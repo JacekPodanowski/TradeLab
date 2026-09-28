@@ -1,0 +1,12 @@
+# Build context for the tradelab image: only pyproject.toml and src/ are copied, the rest is mounted at runtime.
+.git
+.venv
+.env
+vendor
+data
+backups
+results
+research
+**/__pycache__
+**/*.egg-info
+**/.pytest_cache

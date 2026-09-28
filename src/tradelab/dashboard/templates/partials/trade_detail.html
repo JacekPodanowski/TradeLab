@@ -1,0 +1,29 @@
+{% from "_macros.html" import signed_r %}
+{% macro px(v) %}{{ "%.*f" | format(t.digits, v) }}{% endmacro %}
+<div class="scrim" data-close></div>
+<aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" tabindex="-1">
+  <div class="drawer-h">
+    <div><h2 id="drawerTitle"><span class="vname">{{ t.variant | vname }}</span> · <span class="num">{{ t.symbol }} {{ t.timeframe }}</span></h2>
+      <p>{{ t.side | capitalize }} · closed <span class="num">{{ t.closed_at | daytime }} UTC</span> · <span class="chip">{{ t.exit_reason }}</span></p></div>
+    <button class="x" type="button" data-close aria-label="Close trade details">✕</button>
+  </div>
+  <div class="facts">
+    <div><div class="label">Result</div><div class="val">{{ signed_r(t.r) }}</div></div>
+    <div><div class="label">Entry</div><div class="val">{{ px(t.entry.price) }}</div></div>
+    <div><div class="label">Exit</div><div class="val">{{ px(t.exit.price) }}</div></div>
+    <div><div class="label">Stop loss</div><div class="val">{{ px(t.sl) }}</div></div>
+    <div><div class="label">Take profit</div><div class="val">{{ px(t.tp) }}</div></div>
+    <div><div class="label">Bars held</div><div class="val">{{ t.bars_held }}</div></div>
+  </div>
+  <div>
+    <h3 class="sect">Price around the trade</h3>
+    <script type="application/json" id="priceData">{{ t | tojson }}</script>
+    <div class="chart" data-chart="price" data-json="#priceData" role="img" aria-label="Price chart with entry, exit, stop loss and take profit"></div>
+  </div>
+  {% if t.context %}
+  <div>
+    <h3 class="sect">Context at entry</h3>
+    <div class="kv">{% for k, v in t.context.items() %}<span class="k">{{ k }}</span><span class="v num">{{ v }}</span>{% endfor %}</div>
+  </div>
+  {% endif %}
+</aside>

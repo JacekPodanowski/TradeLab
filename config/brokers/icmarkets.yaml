@@ -1,0 +1,26 @@
+# Logical symbol (used in strategy files) -> broker symbol.
+# Check names in MT5 Market Watch (right-click > Show All) and fix them here.
+# `pytest tests/live -m live` verifies every entry against the real terminal.
+broker: IC Markets (Raw Spread, MT5)
+account_mode: hedging
+symbols:
+  EURUSD: EURUSD
+  GBPUSD: GBPUSD
+  USDJPY: USDJPY
+  AUDUSD: AUDUSD
+  USDCHF: USDCHF
+  USDCAD: USDCAD
+  NZDUSD: NZDUSD
+  EURGBP: EURGBP
+  EURJPY: EURJPY
+  GBPJPY: GBPJPY
+  XAUUSD: XAUUSD
+  XAGUSD: XAGUSD
+  US30:   US30
+  NAS100: USTEC
+  US500:  US500
+  GER40:  DE40
+  UK100:  UK100
+  EU50:   STOXX50
+  BTCUSD: BTCUSD
+  ETHUSD: ETHUSD

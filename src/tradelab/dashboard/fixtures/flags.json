@@ -1,0 +1,20 @@
+[
+ {
+  "code": "RETIRE?",
+  "item": "rsi2_reversion@v1",
+  "detail": "Upper CI −0.02R after 71 trades. It will be retired automatically.",
+  "severity": "warn"
+ },
+ {
+  "code": "W-SLIP",
+  "item": "XAUUSD",
+  "detail": "Average slippage 0.08R, 3× the 30-day baseline.",
+  "severity": "warn"
+ },
+ {
+  "code": "W-DECAY",
+  "item": "ema_pullback@v1",
+  "detail": "Last-30 expectancy −0.30R is below the all-time CI low of −0.19R.",
+  "severity": "warn"
+ }
+]

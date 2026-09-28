@@ -1,0 +1,13 @@
+{% from "_macros.html" import review_badge %}
+<div class="rv" id="rv-{{ it.id }}">
+  <div><div class="t">{{ it.title }}</div><div class="d">{{ it.reason }}</div>
+    <div class="toast" role="status">{{ message or "" }}</div></div>
+  <div class="btns" role="group" aria-label="Decision for {{ it.title }}">
+    {% for d in ("keep", "pin", "prune") %}
+    <button class="btn{% if d == it.recommended %} rec{% endif %}{% if d == it.decision %} done{% endif %}" id="rv-{{ it.id }}-{{ d }}"
+      hx-post="/p/review/{{ it.id }}" hx-vals='{"decision": "{{ d }}"}' hx-target="#rv-{{ it.id }}" hx-swap="outerHTML"
+      aria-pressed="{{ 'true' if d == it.decision else 'false' }}"{% if d == it.recommended %} title="Recommended by the agent"{% endif %}>{{ d | capitalize }}</button>
+    {% endfor %}
+  </div>
+</div>
+{% if review_open is defined %}{{ review_badge(review_open, oob=True) }}{% endif %}

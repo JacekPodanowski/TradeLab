@@ -1,0 +1,90 @@
+{% from "_macros.html" import scope_badge, status_mark, signed_r %}
+<section data-view="overview">
+  <div class="page-h">
+    <div><h1>Overview</h1><p>{{ (ov.mode or "demo") | capitalize }} account ({{ ov.start_equity | usd_short }}) · all strategies · results in R (1R = {{ ov.risk_per_trade | usd }} risk per trade)</p></div>
+    <div class="muted" style="font-size:12px">Updated <span class="num">{{ ov.updated_at | stamp }} UTC</span></div>
+  </div>
+
+  <div class="grid g-hero" id="tiles" hx-get="/p/overview/tiles" hx-trigger="every 60s">{% include "partials/tiles.html" %}</div>
+
+  <div class="grid g-main">
+    <div class="card">
+      <div class="card-h">
+        <div><h2>Account equity</h2><div class="hint">Cumulative R, all variants combined</div></div>
+        <div class="seg" role="group" aria-label="Range">
+          <button data-range="30" aria-pressed="false">30D</button><button data-range="60" aria-pressed="true">60D</button><button data-range="all" aria-pressed="false">All</button>
+        </div>
+      </div>
+      <div class="chart" id="equity" data-chart="equity" data-src="/api/equity?range=60" role="img" aria-label="Account equity in R"></div>
+    </div>
+
+    <div class="card note">
+      {% if last_night %}
+      <div class="card-h"><h2>Last night</h2><span class="hint num">{{ last_night.at | day }} · {{ last_night.at | hm }} UTC</span></div>
+      <div class="byline"><span class="avatar">AI</span>Deep review · quick checks every 4h</div>
+      <ul>{% for b in last_night.bullets %}<li>{{ b | imd }}</li>{% endfor %}</ul>
+      <div style="height:14px"></div>
+      {% endif %}
+      <div class="card-h" style="margin-bottom:4px"><h2>Evolution</h2><span class="hint">last 7 days</span></div>
+      <div class="list">
+        {% for e in evolution %}
+        <div class="item"><span class="when">{{ e.date | day }}</span><div class="what">{{ e.event }}<small>{{ e.detail }}</small></div><span></span></div>
+        {% else %}
+        <div class="empty-state">No changes this week.</div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-h">
+      <div><h2>Leaderboard</h2><div class="hint">Active variants, live {{ ov.mode or "demo" }} results, sorted by expectancy</div></div>
+      <div class="legend"><span><i style="background:var(--accent)"></i>champion</span><span><i style="border:1.5px solid var(--accent)"></i>challenger</span></div>
+    </div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Variant</th><th>Status</th><th class="r">Trades</th><th class="r">Win %</th><th class="r">Expectancy</th><th>90% CI</th><th class="r">PF</th><th class="r">Max DD</th><th class="r">Last 30</th><th>Trend</th><th>Timeframes</th><th><span class="sr-only">Flag</span></th></tr></thead>
+      <tbody>
+      {% for v in board %}
+        {% set best = (v.timeframes | sort(attribute="e", reverse=True) | first) if v.timeframes | length > 1 else none %}
+        <tr>
+          <td><span class="vname">{{ v.variant | vname }}</span>{{ scope_badge(v.scope, v.adjusted_for) }}</td>
+          <td>{{ status_mark(v.status) }}</td>
+          <td class="r num">{{ v.n }}</td><td class="r num">{{ v.win_rate | round | int }}</td>
+          <td class="r num">{{ signed_r(v.e) }}</td>
+          <td title="{{ v.ci_lo | r }} … {{ v.ci_hi | r }}"><span data-chart="ci" data-lo="{{ v.ci_lo }}" data-hi="{{ v.ci_hi }}" data-e="{{ v.e }}"></span></td>
+          <td class="r num">{{ "%.1f" | format(v.pf) }}</td><td class="r num">{{ v.max_dd_r | r(1) }}</td>
+          <td class="r num">{{ v.e30 | r }}</td>
+          <td><span data-chart="spark" data-values="{{ v.spark | join(',') }}"></span></td>
+          <td><span class="tfs">{% for x in v.timeframes %}<span class="tfc{% if best and x.tf == best.tf %} best{% endif %}" title="{{ x.tf }}: {{ x.e | r }} over {{ x.n }} trades">{{ x.tf }} <span class="num">{{ x.e | signed }}</span></span>{% endfor %}</span></td>
+          <td>{% if v.flag %}<span class="flag">{{ v.flag }}</span>{% endif %}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="grid g-two">
+    <div class="card">
+      <div class="card-h">
+        <div><h2>Daily result</h2><div class="hint">R per day, last 30 trading days</div></div>
+        <div class="legend"><span><i style="background:var(--gain)"></i>gain</span><span><i style="background:var(--loss)"></i>loss</span></div>
+      </div>
+      <div class="chart" id="daily" data-chart="daily" data-src="/api/daily?days=30" role="img" aria-label="Daily result in R, last 30 trading days"></div>
+    </div>
+    <div class="card">
+      <div class="card-h">
+        <div><h2>Symbol fit</h2><div class="hint">Expectancy per strategy × symbol · ★ favourite · ✕ avoid</div></div>
+        <div class="legend"><span><i style="background:var(--loss)"></i>−0.4R</span><span><i style="background:var(--cell-0)"></i>0</span><span><i style="background:var(--gain)"></i>+0.4R</span></div>
+      </div>
+      <div class="tbl-wrap"><div class="heat" data-chart="heat" data-src="/api/fit"></div></div>
+    </div>
+  </div>
+
+  <div class="grid g-two">
+    <div class="card">
+      <div class="card-h"><h2>Flags</h2><span class="hint">only what needs attention</span></div>
+      <div class="list" id="flags" hx-get="/p/overview/flags" hx-trigger="every 60s">{% include "partials/flags.html" %}</div>
+    </div>
+    <div class="card" id="open" hx-get="/p/overview/positions" hx-trigger="every 60s">{% include "partials/positions.html" %}</div>
+  </div>
+</section>

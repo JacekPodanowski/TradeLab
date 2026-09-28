@@ -1,0 +1,135 @@
+# Evolution: how the bot learns (v1 → v2 → v3)
+
+The bot improves strategies **by itself, but slowly and within limits**. You should see a handful of well-supported versions per strategy, not v100 the next day. The original file never changes. Every new version explains why it exists.
+
+## 1. Vocabulary
+
+| Term | Meaning |
+|---|---|
+| **Family** | All versions of one strategy idea (`london_breakout`) |
+| **Variant** | One version file (`london_breakout@v3`) |
+| **Champion** | The family's current best variant (one per family) |
+| **Challenger** | A variant trading in parallel to prove itself (max 2 per family) |
+| **Candidate** | A variant created by the evolver and backtested, not yet trading |
+| **Retired** | Stopped by the evolver because it is statistically bad. File and data are kept |
+| **Archived** | Removed by the AI agent or you (`prune`). Frees a slot in the cap |
+| **Pinned** | Protected by the AI agent or you. The evolver never retires or replaces it |
+| **R** | Result divided by the initial risk. +2R = won twice what was risked |
+| **Expectancy (E)** | Average R per trade: the main score |
+
+## 2. Lifecycle
+
+```
+            (evolver)                (auto)                    (auto)
+ finding ─► candidate ─backtest OK─► challenger ─beats champ─► champion
+                │                        │                        │
+            rejected                 E clearly < 0            replaced by
+          (logged only)                  ▼                    better challenger
+                                      retired                 (becomes challenger
+                                                               or is retired)
+ agent/you: prune ─► archived     pin ─► pinned     fork ─► new family / manual version
+```
+
+## 3. The limits ("not too often")
+
+All values live in `control/evolution.yaml` (in git). You and the AI agent can tune them, and each change is a visible commit.
+
+| Limit | Default | Why |
+|---|---|---|
+| Variants per family (not archived) | **10** | Hard cap. When it is reached the family becomes `NEEDS_REVIEW` and no new variants are made until you prune |
+| Active per family | 3 (1 champion + 2 challengers) | Enough to compare, few enough that each one gets trades |
+| Min closed trades on parent before a child | 30 | No conclusions from tiny samples |
+| Cooldown between new variants in a family | 5 trading days | Prevents version churn |
+| New variants per day, all families | 3 | Global brake |
+| Changes per new version | ≤ 2 (`max_changes_per_version`) | Every result stays attributable to a specific change |
+| Min live trades before promote/retire | 30 | Same reason as above |
+
+## 4. The nightly pipeline (the `analyzer` service: analyzer → evolver)
+
+It runs at **22:30 UTC** (after the NY close). If the PC slept through that time, it runs once on wake.
+
+1. **Measure.** For every variant: N, win rate, E, profit factor, max drawdown in R, the 90% bootstrap confidence interval of E, and costs (spread and slippage in R).
+2. **Diagnose.** "Learn from mistakes and wins": find where results differ. The analyzer slices trades and skipped decisions by:
+   - hour, weekday, symbol, side, and the volatility regime (ATR percentile) and trend regime (ADX/EMA slope)
+   - every `learn.context` value and every `optional_filter` (evaluated even while off), split into quantiles
+   - **MFE/MAE** (the maximum favourable and adverse move during each trade):
+     - many losers reached more than +1R first → take profit or break-even too far
+     - winners rarely reach the take profit → target too far
+     - many stop-outs, then price went the planned way → stop too tight
+   - **exit reasons** (e.g. `TIME` exits dominating) and **skip codes** (a filter that blocks mostly winners)
+
+   A **finding** is kept only if the segment has ≥ 15 trades, the effect is ≥ 0.15R, and it stays significant after correction for testing many segments (Benjamini–Hochberg, q = 0.1). Findings are stored in the `findings` table whether they are acted on or not.
+3. **Propose.** Turn the strongest finding(s) into at most 2 changes:
+   - change a `tune` param within its bounds, e.g. `rr 2.0 → 1.5` because winners' median MFE is 1.6R
+   - switch on an `optional_filter`, e.g. `adx_min` because trades with ADX < 18 have E = −0.4R
+   - The evolver **cannot** invent new rules, touch `python:`, or edit anything outside `evolution`.
+4. **Validate** (walk-forward backtest on broker history, using the same runtime as live):
+   - The in-sample period is where the finding came from. The **out-of-sample** period is the most recent 30% of history, which was *not* used to find it.
+   - Accept only if, out of sample, E_candidate ≥ E_parent + 0.05R, trade count ≥ 60% of the parent's, and max drawdown is no more than 20% worse.
+   - The candidate must also not be one of the top 5% of neighbouring parameter values only by luck. Its neighbours (±1 step) must also be positive, so that it isn't a lucky spike.
+5. **Deploy.** Write `strategies/<family>/v<N+1>.tsf.yaml` with a `lineage` block and one line in `CHANGELOG.md`. Status: **challenger**, trading on demo right away.
+6. **Promote / retire** (live demo results only):
+   - challenger → **champion** when both have ≥ 30 trades and P(E_challenger > E_champion) ≥ 0.80 (bootstrap)
+   - → **retired** when ≥ 30 trades and the *upper* end of the 90% CI of E is < 0, or drawdown ≤ −15R
+   - v1 can be retired like any other version, but its file always stays
+7. **Report.** Rebuild `results/`, then publish it to git. See [REPORTS.md](REPORTS.md).
+
+## 4a. Symbols and timeframes: favourites, dropping, and adjusted strategies
+
+General strategies try many symbols and timeframes. The analyzer's **fit** table records, per variant and per track (symbol × timeframe), N, E, CI and a verdict: `FAV` (CI > 0), `AVOID` (CI < 0) or `OPEN`. That table drives these automatic actions:
+
+| Action | When | Result |
+|---|---|---|
+| **Snapshot favourites** | Every new version of a general strategy | `market.favorites` / `market.avoid` filled in (information only) |
+| **Drop a track** | ≥ 30 trades on that symbol@timeframe and its verdict is `AVOID` | The next version lists it under `market.avoid`, and the engine skips that track (counts as 1 change) |
+| **Drop a timeframe / symbol** | Every track of that timeframe (or symbol) is `AVOID`, or the timeframe's combined CI is < 0 after ≥ 40 trades | Removed from `market.timeframes` / `market.symbols` in the next version (counts as 1 change) |
+| **Specialize** | ≥ 40 trades on a symbol (or group), **and** a backtest tuned only on that symbol's data beats the general settings on it out of sample (same thresholds as §4 step 4) | A new **adjusted** family `<base>_<tag>` is created: `scope.type: adjusted`, `lineage.origin: specialize`, description `[ADJUSTED: …]` |
+
+**Handover.** At first the general and the adjusted strategy both trade that symbol, head-to-head. When the adjusted one beats the general one *on that symbol* (the promotion rule from §4 step 6), the general strategy stops trading the symbol and the adjusted one owns it. If the adjusted one gets retired, the symbol goes back to the general strategy.
+
+An adjusted strategy may also narrow the timeframes (e.g. only `M15`), when one timeframe clearly wins on that symbol.
+
+**Limits** (`control/evolution.yaml` → `specialize`): at most 5 adjusted families per general strategy, at most 1 new adjusted family per week across the whole library. An adjusted family never specializes further. The AI agent and you can create adjusted strategies by hand at any time (like `london_breakout_au`).
+
+## 5. What a generated version looks like
+
+Only `meta.version`, `meta.lineage` and the changed values differ from the parent:
+
+```yaml
+meta:
+  id: london_breakout
+  version: 3
+  lineage:
+    parent: london_breakout@v2
+    origin: lab
+    created: 2026-10-14T22:31Z
+    changes:
+      - {path: params.rr, from: 2.0, to: 1.5}
+      - {path: evolution.optional_filters.adx_min, from: off, to: on}
+    evidence:                       # compact, fixed keys, for humans and AI
+      finding_ids: [F-0412, F-0419]
+      why: "winners MFE p50=1.6R<TP 2.0R; ADX<20 trades E=-0.38R n=22"
+      is:  {n: 64, E: 0.11, pf: 1.21}         # in-sample, parent
+      oos: {n: 29, E_parent: 0.04, E_new: 0.19, dd_new: -5.5}
+```
+
+## 6. Who does what
+
+The work is split into three tiers:
+
+| Tier | Who | Does | How often |
+|---|---|---|---|
+| Mechanical | **Evolver** (bot) | Parameter tuning and optional filters inside the bounds, promote, retire | nightly, within the limits in §3 |
+| Analyst | **AI agent** | Reads `results/SUMMARY.md` and `REVIEW.md`, then pins and prunes in `control/portfolio.yaml`, adjusts `control/evolution.yaml`, queues research jobs, writes new versions or families (new rules, new code) as PRs | daily plus on `@claude` request |
+| Owner | **You** | Look at the web panel and the agent's daily note, merge PRs, set direction, own `control/safety.yaml` and `.env` | when you want |
+
+- `results/REVIEW.md` lists only the items that need a decision, each with a recommendation (`KEEP`, `PRUNE` or `PIN`). The agent handles them daily; the web panel's **Review** page lets you do the same with buttons.
+- Pruning is how the bad strategies are removed and the best kept. It is also how a capped family starts evolving again.
+- To change the *direction* of a family (new bounds, new optional filters, new logic), the agent or you create a new version (`tradelab fork london_breakout@v3`). The evolver then works inside the new limits.
+
+## 7. Guards against fooling ourselves
+
+- **Overfitting.** The limits in §3, out-of-sample validation, the neighbour-robustness check, multiple-testing correction, and ≤ 2 changes per version.
+- **Costs.** Spread and slippage are measured live and used in backtests. Findings are always computed after costs.
+- **Regime change.** Rolling 30-trade E is shown next to the all-time E. The analyzer flags a champion when its recent E falls below the lower end of its CI (`W-DECAY`).
+- **Data integrity.** A version's hash is locked on first use, so edited files can't mix their results with the old rules.

@@ -1,0 +1,7 @@
+# Account-level safety net. OWNER ONLY: the AI agent must never change this file
+# (enforced by CODEOWNERS + a CI guard that fails any agent commit touching it).
+
+max_open_risk_pct: 10           # max total risk of all open positions, % of equity
+kill_drawdown_pct: 30           # stop ALL trading if equity falls this % below its peak
+max_positions_total: 60
+max_lots_per_order: 5

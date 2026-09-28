@@ -1,0 +1,17 @@
+{
+ "mode": "demo",
+ "risk_per_trade": 100,
+ "equity": 1017517.09,
+ "start_equity": 1000000,
+ "cum_r": 175.17,
+ "today_r": 0.15,
+ "today_trades": 14,
+ "r_5d": -6.77,
+ "e_all": 0.29,
+ "trades_all": 612,
+ "win_rate": 46,
+ "open_risk_pct": 0.06,
+ "open_risk_usd": 600,
+ "open_positions": 6,
+ "updated_at": "2026-09-28T18:42:00Z"
+}

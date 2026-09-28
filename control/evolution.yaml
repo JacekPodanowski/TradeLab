@@ -1,0 +1,45 @@
+# Evolution and analysis rules (docs/EVOLUTION.md). Editable by you and the AI agent.
+
+enabled: true
+
+limits:
+  max_variants_per_family: 10   # then the family needs review (prune) before new variants
+  max_active_per_family: 3      # champion + challengers trading at the same time
+  min_trades_parent: 30         # closed trades on parent before a child can be created
+  cooldown_trading_days: 5      # between new variants in one family
+  max_new_per_day: 3            # across all families
+  max_changes_per_version: 2
+
+symbols:                        # general strategies: favourites / drop tracks, timeframes, symbols (docs/EVOLUTION.md §4a)
+  drop_track_after_trades: 30   # drop a symbol@timeframe track whose E confidence interval is entirely < 0
+  drop_tf_or_symbol_after_trades: 40
+
+specialize:                     # create ADJUSTED strategies <base>_<tag>
+  enabled: true
+  min_symbol_trades: 40
+  max_adjusted_per_general: 5
+  max_new_per_week: 1
+  handover: true                # general stops trading a symbol once its adjusted version wins on it
+
+findings:
+  min_segment_trades: 15
+  min_effect_r: 0.15
+  fdr_q: 0.10                   # Benjamini-Hochberg multiple-testing correction
+
+validation:                     # walk-forward backtest a candidate must pass
+  history_months: 12
+  oos_fraction: 0.30
+  min_e_improvement_r: 0.05
+  min_trade_ratio: 0.60
+  max_dd_worsening: 0.20
+  neighbours_must_be_positive: true
+
+promotion:
+  min_live_trades: 30
+  p_better: 0.80
+  bootstrap_samples: 5000
+
+retirement:
+  min_live_trades: 30
+  ci: 0.90                      # retire when the upper bound of the E confidence interval < 0
+  max_dd_r: -15

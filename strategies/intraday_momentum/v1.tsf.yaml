@@ -1,0 +1,70 @@
+tsf: "1.0"
+
+meta:
+  id: intraday_momentum
+  version: 1
+  name: First Half-Hour Predicts Last Half-Hour
+  author: jacek
+  created: 2026-09-28
+  scope: {type: general}
+  description: >
+    [GENERAL] Works on: NAS100, US30.
+    The return from the previous 16:00 close to 10:00 NY predicts the direction of the
+    last half hour (Gao, Han, Li & Zhou, JFE 2018). Enter at 15:30 in that direction,
+    exit at 15:59. Stronger on volatile days, so a minimum move filter is applied.
+  tags: [momentum, intraday, indices, academic]
+  lineage: {parent: null, origin: human, changes: []}
+
+market:
+  symbols: [NAS100, US30]
+  timeframes: [M5, M15, M30]          # each one runs as its own track
+  context_timeframes: [D1]
+
+session:
+  timezone: America/New_York
+  entry_windows: [["14:55", "15:35"]]     # wide enough for every entry_time choice; filter at_entry picks the bar
+  flatten: {at: "15:59", before_weekend: true}
+
+params:
+  entry_time: "15:30"
+  min_move_atr: 0.15
+  sl_atr: 1.0
+
+indicators:
+  atr:     {fn: atr, length: 14}
+  atr_d:   {fn: atr, length: 14, tf: D1}
+  pclose:  {fn: price_at, time: "16:00", day_offset: -1}
+  px1000:  {fn: price_at, time: "10:00"}
+  px1530:  {fn: price_at, time: "15:30"}
+
+filters:
+  - {name: at_entry,  when: time_is($entry_time)}
+  - {name: big_move,  when: abs(px1000 - pclose) > $min_move_atr * atr_d}
+
+open:
+  long:  {trigger: "px1000 > pclose", order: {type: market}}
+  short: {trigger: "px1000 < pclose", order: {type: market}}
+  max_per_day: 1
+  one_position: true
+
+close:
+  stop_loss: {atr: $sl_atr}
+
+risk:
+  size: default
+
+evolution:
+  tune:
+    min_move_atr: {min: 0.0, max: 0.5, step: 0.05}
+    sl_atr:       {min: 0.5, max: 2.5, step: 0.25}
+    entry_time:   {choices: ["15:00", "15:30"]}
+  optional_filters:
+    - {name: midday_agrees_l, when: "px1530 > px1000", side: long}
+    - {name: midday_agrees_s, when: "px1530 < px1000", side: short}
+  max_changes_per_version: 2
+  objective: expectancy_r
+
+learn:
+  context:
+    first_move_atr_d: (px1000 - pclose) / atr_d
+    midday_move_atr_d: (px1530 - px1000) / atr_d

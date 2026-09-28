@@ -1,0 +1,105 @@
+tsf: "1.0"
+
+meta:
+  id: ema_pullback
+  version: 1
+  name: EMA Stack Pullback Continuation
+  author: jacek
+  created: 2026-09-28
+  scope: {type: general}
+  description: >
+    [GENERAL] Works on: XAUUSD, NAS100, BTCUSD, EURUSD.
+    In an established trend (EMA20 > EMA50, price on the right side of the H1 200 EMA,
+    ADX > 20), enter when a pullback touches EMA20 and the bar closes back in trend
+    direction. Stop beyond the pullback swing, 2R target, break-even at 1R.
+    May hold overnight (max 16h), flat before the weekend.
+  tags: [trend, pullback, gold, indices, crypto, forex]
+  lineage: {parent: null, origin: human, changes: []}
+
+market:
+  symbols: [XAUUSD, NAS100, BTCUSD, EURUSD]
+  timeframes: [M15, M30, H1]          # each one runs as its own track
+  context_timeframes: [H1]
+
+session:
+  timezone: Europe/London
+  entry_windows: [["07:00", "20:00"]]
+  flatten: {before_weekend: true}
+  max_hold: "16h"
+
+params:
+  rr: 2.0
+  adx_min: 20
+  swing_bars: 5
+  sl_pad_atr: 0.2
+  rsi_mid: 50
+
+indicators:
+  atr:    {fn: atr, length: 14}
+  ema20:  {fn: ema, length: 20}
+  ema50:  {fn: ema, length: 50}
+  ema_h1: {fn: ema, length: 200, tf: H1}
+  adx:    {fn: adx, length: 14}
+  rsi:    {fn: rsi, length: 14}
+
+filters:
+  - {name: trending, when: adx.adx > $adx_min}
+
+open:
+  long:
+    trigger:
+      all:
+        - ema20 > ema50
+        - close > ema_h1
+        - low <= ema20
+        - close > ema20
+        - close > open
+  short:
+    trigger:
+      all:
+        - ema20 < ema50
+        - close < ema_h1
+        - high >= ema20
+        - close < ema20
+        - close < open
+  max_per_day: 2
+  one_position: true
+
+close:
+  stop_loss:
+    price:
+      long:  "lowest(low, $swing_bars) - $sl_pad_atr * atr"
+      short: "highest(high, $swing_bars) + $sl_pad_atr * atr"
+    min_atr: 0.5
+    max_atr: 3.0
+  take_profit: {r: $rr}
+  break_even:  {at_r: 1.0, lock_r: 0.05}
+
+risk:
+  size: default
+  daily_loss_limit_r: -3
+
+evolution:
+  tune:
+    rr:         {min: 1.25, max: 3.5, step: 0.25}
+    adx_min:    {min: 15, max: 30, step: 1}
+    swing_bars: {choices: [3, 5, 8]}
+    sl_pad_atr: {min: 0.0, max: 0.5, step: 0.1}
+  optional_filters:
+    - {name: rsi_confirm_l, when: "rsi > $rsi_mid", side: long}
+    - {name: rsi_confirm_s, when: "rsi < $rsi_mid", side: short}
+    - {name: fresh_trend,   when: "bars_since(cross_above(ema20, ema50) or cross_below(ema20, ema50)) < 60"}
+  max_changes_per_version: 2
+  objective: expectancy_r
+
+learn:
+  context:
+    ema_gap_atr: (ema20 - ema50) / atr
+    dist_ema_h1_atr: (close - ema_h1) / atr
+
+overrides:
+  BTCUSD:
+    session:
+      timezone: UTC
+      days: [mon, tue, wed, thu, fri, sat, sun]
+      entry_windows: [["00:00", "23:59"]]

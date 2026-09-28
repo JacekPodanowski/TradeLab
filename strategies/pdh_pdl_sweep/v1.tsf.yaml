@@ -1,0 +1,98 @@
+tsf: "1.0"
+
+meta:
+  id: pdh_pdl_sweep
+  version: 1
+  name: Previous-Day High/Low Sweep Reversal
+  author: jacek
+  created: 2026-09-28
+  scope: {type: general}
+  description: >
+    [GENERAL] Works on: EURUSD, GBPUSD, XAUUSD, US30.
+    Price trades beyond the previous day's low (high), triggering stops, then closes back
+    inside on a reversal bar. Enter against the sweep, stop beyond the sweep extreme,
+    2R target. False-breakout / liquidity-sweep idea ("turtle soup").
+  tags: [reversal, false_breakout, forex, gold, indices]
+  lineage: {parent: null, origin: human, changes: []}
+
+market:
+  symbols: [EURUSD, GBPUSD, XAUUSD, US30]
+  timeframes: [M5, M15]          # each one runs as its own track
+  context_timeframes: [D1]
+
+session:
+  timezone: Europe/London
+  entry_windows: [["07:00", "17:00"]]
+  flatten: {at: "20:00", before_weekend: true}
+
+params:
+  rr: 2.0
+  lookback: 6
+  sl_pad_atr: 0.3
+  max_sweep_atr: 1.0
+
+indicators:
+  atr:   {fn: atr, length: 14}
+  atr_d: {fn: atr, length: 14, tf: D1}
+  pd:    {fn: prev_day, rollover: "17:00", timezone: America/New_York}   # FX daily candle
+  rsi:   {fn: rsi, length: 14}
+
+filters:
+  - {name: spread_ok, when: spread < 0.2 * atr}
+
+open:
+  long:
+    trigger:
+      all:
+        - lowest(low, $lookback) < pd.low
+        - pd.low - lowest(low, $lookback) < $max_sweep_atr * atr
+        - close > pd.low
+        - close > open
+  short:
+    trigger:
+      all:
+        - highest(high, $lookback) > pd.high
+        - highest(high, $lookback) - pd.high < $max_sweep_atr * atr
+        - close < pd.high
+        - close < open
+  max_per_day: 2
+  one_position: true
+
+close:
+  stop_loss:
+    price:
+      long:  "lowest(low, $lookback) - $sl_pad_atr * atr"
+      short: "highest(high, $lookback) + $sl_pad_atr * atr"
+    min_atr: 0.5
+    max_atr: 3.0
+  take_profit: {r: $rr}
+  break_even:  {at_r: 1.0, lock_r: 0.05}
+
+risk:
+  size: default
+  daily_loss_limit_r: -3
+
+evolution:
+  tune:
+    rr:            {min: 1.0, max: 3.5, step: 0.25}
+    lookback:      {choices: [3, 6, 12]}
+    sl_pad_atr:    {min: 0.0, max: 0.6, step: 0.1}
+    max_sweep_atr: {min: 0.3, max: 2.0, step: 0.1}
+  optional_filters:
+    - {name: rsi_div_l, when: "rsi > lowest(rsi, $lookback)", side: long}
+    - {name: rsi_div_s, when: "rsi < highest(rsi, $lookback)", side: short}
+    - {name: pd_range_normal, when: "pd.range < 1.5 * atr_d"}
+  max_changes_per_version: 2
+  objective: expectancy_r
+
+learn:
+  context:
+    sweep_depth_atr: max(pd.low - low, high - pd.high) / atr
+    pd_range_atr_d: pd.range / atr_d
+
+overrides:
+  US30:
+    session:
+      timezone: America/New_York
+      entry_windows: [["09:45", "15:00"]]
+      flatten: {at: "15:55", before_weekend: true}

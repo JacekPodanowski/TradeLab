@@ -1,0 +1,87 @@
+tsf: "1.0"
+
+meta:
+  id: supertrend_adx
+  version: 1
+  name: Supertrend Flip with ADX Confirmation
+  author: jacek
+  created: 2026-09-28
+  scope: {type: general}
+  description: >
+    [GENERAL] Works on: BTCUSD, ETHUSD, NAS100, XAUUSD.
+    Enter when Supertrend flips direction and ADX shows a trend. Initial stop at the
+    Supertrend line, which then trails the position; exit on the opposite flip.
+    Holds up to 48 hours.
+  tags: [trend, volatility_stop, crypto, indices, gold]
+  lineage: {parent: null, origin: human, changes: []}
+
+market:
+  symbols: [BTCUSD, ETHUSD, NAS100, XAUUSD]
+  timeframes: [M15, M30, H1]          # each one runs as its own track
+  context_timeframes: [H4]
+
+session:
+  timezone: UTC
+  days: [mon, tue, wed, thu, fri, sat, sun]
+  entry_windows: [["00:00", "23:59"]]
+  flatten: {before_weekend: false}
+  max_hold: "48h"
+
+params:
+  st_length: 10
+  st_mult: 3.0
+  adx_min: 22
+
+indicators:
+  atr:    {fn: atr, length: 14}
+  st:     {fn: supertrend, length: $st_length, mult: $st_mult}
+  adx:    {fn: adx, length: 14}
+  ema_h4: {fn: ema, length: 50, tf: H4}
+
+filters:
+  - {name: trending, when: adx.adx > $adx_min}
+
+open:
+  long:  {trigger: "st.dir == 1 and st.dir[1] == -1",  order: {type: market}}
+  short: {trigger: "st.dir == -1 and st.dir[1] == 1",  order: {type: market}}
+  max_per_day: 3
+  one_position: true
+
+close:
+  stop_loss: {price: st.line, min_atr: 0.5, max_atr: 5.0}
+  trailing:  {type: price, value: st.line, activate_r: 0}
+  exit_when:
+    long:  st.dir == -1
+    short: st.dir == 1
+
+risk:
+  size: default
+  daily_loss_limit_r: -3
+
+evolution:
+  tune:
+    st_length: {choices: [7, 10, 14, 20]}
+    st_mult:   {min: 1.5, max: 4.5, step: 0.5}
+    adx_min:   {min: 15, max: 35, step: 1}
+  optional_filters:
+    - {name: h4_trend_l, when: "close > ema_h4", side: long}
+    - {name: h4_trend_s, when: "close < ema_h4", side: short}
+    - {name: adx_rising, when: "rising(adx.adx, 3)"}
+  max_changes_per_version: 2
+  objective: expectancy_r
+
+learn:
+  context:
+    st_dist_atr: abs(close - st.line) / atr
+
+overrides:
+  NAS100:
+    session:
+      timezone: America/New_York
+      days: [mon, tue, wed, thu, fri]
+      entry_windows: [["09:45", "15:00"]]
+      flatten: {at: "15:55", before_weekend: true}
+  XAUUSD:
+    session:
+      days: [mon, tue, wed, thu, fri]
+      flatten: {before_weekend: true}

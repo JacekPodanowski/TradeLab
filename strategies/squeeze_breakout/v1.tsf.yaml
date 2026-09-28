@@ -1,0 +1,83 @@
+tsf: "1.0"
+
+meta:
+  id: squeeze_breakout
+  version: 1
+  name: Volatility Squeeze Breakout
+  author: jacek
+  created: 2026-09-28
+  scope: {type: general}
+  description: >
+    [GENERAL] Works on: XAUUSD, GBPUSD, NAS100, BTCUSD.
+    Bollinger Bands contract inside Keltner Channels (squeeze). When the squeeze ends,
+    trade the breakout side if the H1 trend agrees. 2R target, trail after 1.5R.
+  tags: [breakout, volatility, gold, forex, indices, crypto]
+  lineage: {parent: null, origin: human, changes: []}
+
+market:
+  symbols: [XAUUSD, GBPUSD, NAS100, BTCUSD]
+  timeframes: [M15, M30, H1]          # each one runs as its own track
+  context_timeframes: [H1]
+
+session:
+  timezone: Europe/London
+  entry_windows: [["07:00", "19:00"]]
+  flatten: {at: "21:00", before_weekend: true}
+
+params:
+  rr: 2.0
+  sl_atr: 1.5
+  min_squeeze_bars: 6
+  kc_mult: 1.5
+
+indicators:
+  atr:    {fn: atr, length: 14}
+  bb:     {fn: bbands, length: 20, mult: 2.0}
+  sq:     {fn: squeeze, bb_length: 20, bb_mult: 2.0, kc_length: 20, kc_mult: $kc_mult}
+  ema_h1: {fn: ema, length: 50, tf: H1}
+  mom:    {fn: roc, length: 12}
+
+filters:
+  - {name: squeeze_fired, when: sq.fired}
+  - {name: long_enough,   when: "sq.bars_on[1] >= $min_squeeze_bars"}
+
+open:
+  long:  {trigger: "close > bb.upper and close > ema_h1", order: {type: market}}
+  short: {trigger: "close < bb.lower and close < ema_h1", order: {type: market}}
+  max_per_day: 2
+  one_position: true
+
+close:
+  stop_loss:   {atr: $sl_atr}
+  take_profit: {r: $rr}
+  trailing:    {type: atr, mult: 1.5, activate_r: 1.5}
+
+risk:
+  size: default
+  daily_loss_limit_r: -3
+
+evolution:
+  tune:
+    rr:               {min: 1.5, max: 4.0, step: 0.5}
+    sl_atr:           {min: 1.0, max: 2.5, step: 0.25}
+    min_squeeze_bars: {choices: [3, 6, 10, 15]}
+    kc_mult:          {choices: [1.0, 1.25, 1.5, 2.0]}
+  optional_filters:
+    - {name: mom_l, when: "mom > 0", side: long}
+    - {name: mom_s, when: "mom < 0", side: short}
+  max_changes_per_version: 2
+  objective: expectancy_r
+
+learn:
+  context:
+    squeeze_len: sq.bars_on[1]
+    bb_width_atr: bb.width / atr
+
+overrides:
+  BTCUSD:
+    session:
+      timezone: UTC
+      days: [mon, tue, wed, thu, fri, sat, sun]
+      entry_windows: [["00:00", "23:59"]]
+      flatten: {before_weekend: false}
+      max_hold: "12h"

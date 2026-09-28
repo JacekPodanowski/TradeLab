@@ -1,0 +1,12 @@
+{% set gain_usd = ov.equity - ov.start_equity %}
+{% set pct5 = ov.r_5d * ov.risk_per_trade / ov.start_equity * 100 %}
+<div class="card tile hero"><div class="label">Account equity</div><div class="value">{{ ov.equity | usd }}</div>
+  <div class="delta">{{ ov.cum_r | tri }} {{ gain_usd | signed_usd }} since start · {{ ov.cum_r | r(1) }}</div></div>
+<div class="card tile"><div class="label">Today</div><div class="value">{{ ov.today_r | r(1) }}</div>
+  <div class="delta">{{ ov.today_r | tri }} {{ ov.today_trades }} trades closed</div></div>
+<div class="card tile"><div class="label">Last 5 days</div><div class="value">{{ ov.r_5d | r(1) }}</div>
+  <div class="delta">{{ ov.r_5d | tri }} {{ pct5 | signed }}% of equity</div></div>
+<div class="card tile"><div class="label">Expectancy, all trades</div><div class="value">{{ ov.e_all | r }}</div>
+  <div class="delta">{{ ov.trades_all }} trades · win rate {{ ov.win_rate | round | int }}%</div></div>
+<div class="card tile"><div class="label">Open risk</div><div class="value">{{ "%.2f" | format(ov.open_risk_pct) }}%</div>
+  <div class="delta">{{ ov.open_positions }} positions · {{ ov.open_risk_usd | usd }} at risk</div></div>

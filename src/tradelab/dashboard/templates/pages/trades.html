@@ -1,0 +1,20 @@
+{% set labels = {"variant": "Variant", "symbol": "Symbol", "tf": "Timeframe", "side": "Side", "exit": "Exit reason"} %}
+<section data-view="trades">
+  <div class="page-h"><div><h1>Trades</h1><p>Most recent closed trades · click a row for the price chart and context</p></div></div>
+  <div class="card">
+    <form class="filters" hx-get="/p/trades/rows" hx-target="#tradeTable" hx-trigger="change, reset delay:10ms" aria-label="Filter trades">
+      {% for key in ("variant", "symbol", "tf", "side", "exit") %}
+      <label class="field">{{ labels[key] }}
+        <select name="{{ key }}">
+          <option value="">All</option>
+          {% for o in options[key] %}<option value="{{ o }}">{{ o | capitalize if key == "side" else o }}</option>{% endfor %}
+        </select>
+      </label>
+      {% endfor %}
+      <label class="field">From<input type="date" name="from"></label>
+      <label class="field">To<input type="date" name="to"></label>
+      <button class="btn reset" type="reset">Reset</button>
+    </form>
+    <div id="tradeTable">{% include "partials/trade_rows.html" %}</div>
+  </div>
+</section>

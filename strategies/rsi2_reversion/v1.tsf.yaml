@@ -1,0 +1,74 @@
+tsf: "1.0"
+
+meta:
+  id: rsi2_reversion
+  version: 1
+  name: RSI(2) Pullback in Trend (Connors-style, intraday)
+  author: jacek
+  created: 2026-09-28
+  scope: {type: general}
+  description: >
+    [GENERAL] Works on: EURUSD, GBPUSD, USDJPY, AUDUSD.
+    Buy short-term oversold pullbacks (RSI2 < 10) when above the H1 200 EMA, sell overbought
+    rallies when below. Exit when price closes back through the 5-period SMA.
+    Flat before the 17:00 NY rollover (spread widening).
+  tags: [mean_reversion, pullback, forex]
+  lineage: {parent: null, origin: human, changes: []}
+
+market:
+  symbols: [EURUSD, GBPUSD, USDJPY, AUDUSD]
+  timeframes: [M15, M30, H1]          # each one runs as its own track
+  context_timeframes: [H1]
+
+session:
+  timezone: America/New_York
+  entry_windows: [["03:00", "15:00"]]
+  flatten: {at: "16:45", before_weekend: true}
+
+params:
+  rsi_low: 10
+  rsi_high: 90
+  sl_atr: 2.0
+  time_exit: "8h"
+
+indicators:
+  atr:    {fn: atr, length: 14}
+  rsi2:   {fn: rsi, length: 2}
+  sma5:   {fn: sma, length: 5}
+  ema_h1: {fn: ema, length: 200, tf: H1}
+  adx:    {fn: adx, length: 14}
+
+filters: []
+
+open:
+  long:  {trigger: "close > ema_h1 and rsi2 < $rsi_low",  order: {type: market}}
+  short: {trigger: "close < ema_h1 and rsi2 > $rsi_high", order: {type: market}}
+  max_per_day: 3
+  one_position: true
+
+close:
+  stop_loss: {atr: $sl_atr}
+  exit_when:
+    long:  close > sma5
+    short: close < sma5
+  time_exit: $time_exit
+
+risk:
+  size: default
+  daily_loss_limit_r: -3
+
+evolution:
+  tune:
+    rsi_low:   {min: 3, max: 20, step: 1}
+    rsi_high:  {min: 80, max: 97, step: 1}
+    sl_atr:    {min: 1.0, max: 3.5, step: 0.25}
+    time_exit: {choices: ["4h", "8h", "12h"]}
+  optional_filters:
+    - {name: not_strong_trend, when: "adx.adx < 30"}
+    - {name: london_ny_only,   when: 'time_in("03:00", "12:00")'}
+  max_changes_per_version: 2
+  objective: expectancy_r
+
+learn:
+  context:
+    dist_ema_h1_atr: (close - ema_h1) / atr

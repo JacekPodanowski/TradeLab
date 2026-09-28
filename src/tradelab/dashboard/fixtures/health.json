@@ -1,0 +1,46 @@
+{
+ "window_days": 7,
+ "uptime_pct": 99.1,
+ "reconnects": 5,
+ "reconnects_manual": 0,
+ "orders_ok": 425,
+ "orders_rejected": 6,
+ "last_publish": {
+  "at": "2026-09-27T22:45:00Z",
+  "commit": "a1b3c9e"
+ },
+ "gaps": [
+  {
+   "start": "2026-09-26T23:10:00Z",
+   "duration_s": 28500,
+   "positions": 3,
+   "handled": "1 closed offline (SL), 2 resumed"
+  },
+  {
+   "start": "2026-09-24T12:02:00Z",
+   "duration_s": 9660,
+   "positions": 1,
+   "handled": "flatten overdue → closed on wake"
+  },
+  {
+   "start": "2026-09-22T03:15:00Z",
+   "duration_s": 3840,
+   "positions": 0,
+   "handled": "none"
+  }
+ ],
+ "errors": [
+  {
+   "code": "ORD_10016",
+   "count": 4,
+   "last": "2026-09-27T07:00:00Z",
+   "example": "invalid stops XAUUSD (SL inside stop level)"
+  },
+  {
+   "code": "BRIDGE_TMO",
+   "count": 2,
+   "last": "2026-09-26T23:10:00Z",
+   "example": "RPyC timeout right after resume"
+  }
+ ]
+}

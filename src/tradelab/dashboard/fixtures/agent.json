@@ -1,0 +1,82 @@
+{
+ "note": {
+  "date": "2026-09-27",
+  "path": "research/journal/2026-09-27.md",
+  "markdown": "**Seen.** Good day overall (+9.6R). Breakouts carried it and mean reversion lost again. The NY open strategies stay the most reliable edge so far.\n\n**Decided.**\n\n- Pinned `index_orb@v2` in `control/portfolio.yaml`.\n- Pruned `london_breakout@v1`, which is superseded by v2/v3 and frees a slot.\n- Queued `orb-rr-sweep` (rr 2/3/5/10 × range 5/15 min, 2025-01 → 2026-09).\n\n**Watch tomorrow.** rsi2_reversion retirement, and slippage on XAUUSD (3× baseline since Thursday).\n"
+ },
+ "last_night": {
+  "at": "2026-09-28T00:00:00Z",
+  "bullets": [
+   "Pinned `index_orb@v2`. E is +0.31R after 64 trades and the whole CI is above zero.",
+   "`london_breakout_au@v1` leads the general version on XAUUSD, +0.24R vs +0.11R. Handover expected after 2 more trades.",
+   "Queued job `orb-rr-sweep`: is 10R still the best target on NAS100 after costs?",
+   "Watching `rsi2_reversion@v1`. The upper CI is −0.02R, so the evolver will retire it soon."
+  ]
+ },
+ "reviews": [
+  {
+   "time": "2026-09-28T16:00:00Z",
+   "kind": "quick",
+   "outcome": "No action · +2.4R over 9 trades"
+  },
+  {
+   "time": "2026-09-28T12:00:00Z",
+   "kind": "quick",
+   "outcome": "Action · job orb-rr-sweep finished. Recorded verdict: 5R beats 10R on US30 (+0.07R)"
+  },
+  {
+   "time": "2026-09-28T08:00:00Z",
+   "kind": "quick",
+   "outcome": "No action · +1.1R over 6 trades"
+  },
+  {
+   "time": "2026-09-28T04:00:00Z",
+   "kind": "quick",
+   "outcome": "No action · +0.3R over 2 trades"
+  },
+  {
+   "time": "2026-09-28T00:00:00Z",
+   "kind": "deep",
+   "outcome": "Pinned index_orb@v2, pruned london_breakout@v1, queued 1 job"
+  }
+ ],
+ "experiments": [
+  {
+   "status": "open",
+   "id": "orb-rr-sweep",
+   "text": "Is 10R still the best target on NAS100 after costs?"
+  },
+  {
+   "status": "open",
+   "id": "au-handover",
+   "text": "Does the adjusted gold breakout keep its lead over the general one?"
+  },
+  {
+   "status": "done",
+   "id": "vwap-adx-filter",
+   "text": "An ADX < 18 filter did not help (ΔE +0.01R, n = 44). Rejected."
+  },
+  {
+   "status": "done",
+   "id": "squeeze-len",
+   "text": "Squeezes of 6+ bars beat shorter ones (+0.19R). Queued for the evolver."
+  }
+ ],
+ "evolution": [
+  {
+   "date": "2026-09-27",
+   "event": "Promoted index_orb@v2",
+   "detail": "beat v1 with P(better) = 0.86 after 30 trades"
+  },
+  {
+   "date": "2026-09-25",
+   "event": "New challenger london_breakout@v3",
+   "detail": "rr 2.0 → 1.5 · adx_min filter on · findings F-0412, F-0419"
+  },
+  {
+   "date": "2026-09-24",
+   "event": "Dropped USDJPY from rsi2_reversion",
+   "detail": "symbol verdict AVOID after 31 trades"
+  }
+ ]
+}

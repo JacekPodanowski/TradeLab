@@ -1,0 +1,4 @@
+{% from "_macros.html" import status_parts, status_kv, review_badge %}
+{{ status_parts(st, oob=True) }}
+{{ status_kv(st, oob=True) }}
+{{ review_badge(st.review_open, oob=True) }}

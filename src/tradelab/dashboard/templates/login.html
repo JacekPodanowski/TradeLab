@@ -1,0 +1,39 @@
+{% from "_macros.html" import logo %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign in · TradeLab</title>
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/static/tokens.css">
+<link rel="stylesheet" href="/static/panel.css">
+</head>
+<body>
+<main class="login">
+  <div class="card">
+    <div class="logo">{{ logo() }}<b>TradeLab</b><small>MT5</small></div>
+    <h1>Sign in to TradeLab</h1>
+    <p class="sub">The web panel for your trading bot</p>
+    <form method="post" action="/login" novalidate>
+      {% if error %}<div class="error" role="alert" id="loginError">{{ error }}</div>{% endif %}
+      <input type="hidden" name="next" value="{{ next }}">
+      <label>Username
+        <input type="text" name="username" value="{{ username }}" autocomplete="username" autocapitalize="off" spellcheck="false" required {% if not username %}autofocus{% endif %}{% if error %} aria-describedby="loginError"{% endif %}>
+      </label>
+      <label>Password
+        <input type="password" name="password" autocomplete="current-password" required {% if username %}autofocus{% endif %}>
+      </label>
+      <label class="check"><input type="checkbox" name="remember" value="true"> Remember me for 30 days</label>
+      <button class="primary" type="submit">Sign in</button>
+    </form>
+    {% if not configured %}
+    <p class="hint">No password is set yet. Run <code>tradelab dashboard set-password</code> on the server.</p>
+    {% endif %}
+  </div>
+</main>
+</body>
+</html>

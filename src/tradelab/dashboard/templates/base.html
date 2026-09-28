@@ -1,0 +1,58 @@
+{% from "_macros.html" import logo, status_parts, status_kv, review_badge %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TradeLab</title>
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/static/tokens.css">
+<link rel="stylesheet" href="/static/panel.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/htmx/2.0.4/htmx.min.js" integrity="sha384-HGfztofotfshcF7+8n44JQL2oJmowVChPTg48S+jvZoztPfvwD79OC/LTtG6dMp+" crossorigin="anonymous"></script>
+<script src="/static/charts.js" defer></script>
+<script src="/static/app.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="logo" href="#overview" aria-label="TradeLab home">{{ logo() }}<b>TradeLab</b><small>MT5</small></a>
+
+    <nav class="main" aria-label="Main">
+      {% for id, name in pages %}
+      <a href="#{{ id }}" data-page="{{ id }}">{{ name }}{% if id == "review" %} {{ review_badge(st.review_open) }}{% endif %}</a>
+      {% endfor %}
+    </nav>
+
+    <div class="status-wrap">
+      <span class="stale-note" id="staleNote" hidden></span>
+      {% if sample %}<span class="sample">sample data</span>{% endif %}
+      <button class="status" id="statusBtn" aria-expanded="false" aria-controls="statusPop" aria-label="System status">
+        {{ status_parts(st) }}
+      </button>
+      <div class="pop" id="statusPop" hidden>
+        <h4>System</h4>
+        {{ status_kv(st) }}
+        {% if auth_on %}
+        <form class="pop-foot" method="post" action="/logout">
+          <span>Signed in as {{ user }}</span>
+          <button class="btn" type="submit">Log out</button>
+        </form>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</header>
+
+{# status poll: the response is only out-of-band swaps, so the button keeps focus and the popover stays open #}
+<div id="statusPoll" hx-get="/p/status" hx-trigger="every 10s" hx-swap="none" hidden></div>
+
+<main id="main" aria-live="polite"></main>
+<footer id="foot">{% if sample %}Sample data (DASHBOARD_FIXTURES=1). The real panel reads the analyzer's cleaned tables.{% endif %}</footer>
+
+<div class="tip" id="tip" hidden></div>
+<div id="drawerHost"></div>
+</body>
+</html>

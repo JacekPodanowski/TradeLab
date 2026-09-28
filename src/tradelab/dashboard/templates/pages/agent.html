@@ -1,0 +1,33 @@
+<section data-view="agent">
+  <div class="page-h"><div><h1>Agent</h1><p>The AI analyst's notes, decisions and experiments (from <span class="num">research/</span> in the repo)</p></div></div>
+  <div class="grid g-main">
+    <div class="card note">
+      {% if ag.note %}
+      <div class="card-h"><h2>Daily note · {{ ag.note.date | day }} {{ ag.note.date[:4] }}</h2><span class="hint num">{{ ag.note.path or "research/journal/" ~ ag.note.date ~ ".md" }}</span></div>
+      {{ ag.note.markdown | md }}
+      {% else %}
+      <div class="card-h"><h2>Daily note</h2></div>
+      <div class="empty-state">The agent hasn't written a note yet.</div>
+      {% endif %}
+    </div>
+    <div class="card">
+      <div class="card-h"><h2>Reviews today</h2><span class="hint">every 4 hours · reads results/BRIEF.md</span></div>
+      <div class="list">
+        {% for rv in ag.reviews %}
+        <div class="item"><span class="when">{{ rv.time | hm }}</span><div class="what">{{ rv.outcome }}</div><span class="chip{% if rv.kind == 'deep' %} acc{% endif %}">{{ rv.kind }}</span></div>
+        {% else %}
+        <div class="empty-state">No reviews yet today.</div>
+        {% endfor %}
+      </div>
+      <div style="height:18px"></div>
+      <div class="card-h"><h2>Experiments</h2><span class="hint">research/experiments.md</span></div>
+      <div class="list">
+        {% for x in ag.experiments %}
+        <div class="item"><span class="chip{% if x.status == 'open' %} acc{% endif %}">{{ x.status }}</span><div class="what"><span class="num">{{ x.id }}</span><small>{{ x.text }}</small></div><span></span></div>
+        {% else %}
+        <div class="empty-state">No experiments.</div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>

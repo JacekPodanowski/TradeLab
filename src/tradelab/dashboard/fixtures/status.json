@@ -1,0 +1,48 @@
+{
+ "state": "running",
+ "mode": "demo",
+ "heartbeat_age_s": 8,
+ "review_open": 3,
+ "components": [
+  {
+   "name": "MT5 bridge",
+   "state": "ok",
+   "detail": "connected · 42 ms"
+  },
+  {
+   "name": "Trader",
+   "state": "ok",
+   "detail": "22 variants · 84 tracks live"
+  },
+  {
+   "name": "Journal DB",
+   "state": "ok",
+   "detail": "ok"
+  },
+  {
+   "name": "Analyzer",
+   "state": "ok",
+   "detail": "next run 22:15 UTC"
+  },
+  {
+   "name": "AI agent",
+   "state": "ok",
+   "detail": "reviewed 16:00 · next 20:00"
+  },
+  {
+   "name": "Git publish",
+   "state": "ok",
+   "detail": "yesterday 22:45 · a1b3c9e"
+  },
+  {
+   "name": "Last sleep gap",
+   "state": "warn",
+   "detail": "7h 55m · 26 Sep"
+  },
+  {
+   "name": "Kill switch",
+   "state": "ok",
+   "detail": "armed · DD 1.8% / 30%"
+  }
+ ]
+}

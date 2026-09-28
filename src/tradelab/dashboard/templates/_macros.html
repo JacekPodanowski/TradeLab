@@ -1,0 +1,43 @@
+{# Shared bits. `oob` marks an element for an HTMX out-of-band swap (the 10 s status poll). #}
+{% macro logo() %}
+<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
+  <rect x="1" y="1" width="26" height="26" rx="8" fill="none" stroke="#D9826F" stroke-opacity=".45"/>
+  <path d="M6 19 L10 15 L13 17 L17 10 L22 7" fill="none" stroke="#D9826F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="22" cy="7" r="2.2" fill="#D9826F"/>
+</svg>
+{% endmacro %}
+
+{% macro oob_attr(oob) %}{% if oob %} hx-swap-oob="true"{% endif %}{% endmacro %}
+
+{% macro status_parts(st, oob=False) %}
+{% set label = {"running": "Running", "degraded": "Degraded"}.get(st.state, "Stopped") %}
+{% set dot = {"running": "live", "degraded": "warn"}.get(st.state, "off") %}
+<span id="statusDot" class="dot {{ dot }}"{{ oob_attr(oob) }}></span>
+<span id="statusLbl" class="lbl" data-state="{{ st.state }}"{{ oob_attr(oob) }}>{{ label }}</span>
+<span id="hb" class="sub"{% if st.heartbeat_age_s is not none %} data-age="{{ st.heartbeat_age_s }}"{% endif %}{{ oob_attr(oob) }}>{% if st.heartbeat_age_s is not none %}heartbeat {{ st.heartbeat_age_s }}s ago{% else %}no heartbeat{% endif %}</span>
+<span id="modeChip" class="chip"{{ oob_attr(oob) }}>{{ st.mode or "" }}</span>
+{% endmacro %}
+
+{% macro status_kv(st, oob=False) %}
+<div id="statusKv" class="kv"{{ oob_attr(oob) }}>
+  {% for c in st.components %}
+  <span class="k"><i class="sdot {{ 'warn' if c.state == 'warn' else 'down' if c.state in ('down', 'stopped') else '' }}"></i>{{ c.name }}</span><span class="v">{{ c.detail }}</span>
+  {% else %}
+  <span class="k empty">No status from the bot yet.</span><span></span>
+  {% endfor %}
+</div>
+{% endmacro %}
+
+{% macro review_badge(n, oob=False) %}
+<span class="badge" id="reviewCount" aria-label="{{ n if n else 'no' }} open review items"{{ oob_attr(oob) }}>{% if n is none %}{% elif n > 0 %}{{ n }}{% else %}✓{% endif %}</span>
+{% endmacro %}
+
+{% macro scope_badge(scope, adjusted_for, short=False) %}
+{% if scope == "adjusted" %}<span class="scope adj">{{ "ADJ" if short else "ADJ · " ~ (adjusted_for.name if adjusted_for else "") }}</span>{% else %}<span class="scope">GEN</span>{% endif %}
+{% endmacro %}
+
+{% macro status_mark(status) %}
+<span class="st {{ status }}"><i></i>{{ status }}</span>
+{% endmacro %}
+
+{% macro signed_r(x) %}{{ x | tri }} {{ x | r }}{% endmacro %}

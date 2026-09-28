@@ -1,0 +1,35 @@
+[
+ {
+  "id": "rsi2-family",
+  "title": "rsi2_reversion: every variant is below zero",
+  "reason": "v1 has E −0.09R after 71 trades. The agent recommends pausing the family.",
+  "recommended": "prune",
+  "decision": null,
+  "target": {
+   "family": "rsi2_reversion",
+   "version": null
+  }
+ },
+ {
+  "id": "london-v1",
+  "title": "london_breakout: v1 superseded",
+  "reason": "v2 and v3 both beat v1. Pruning frees a slot (3/10 used).",
+  "recommended": "prune",
+  "decision": null,
+  "target": {
+   "family": "london_breakout",
+   "version": 1
+  }
+ },
+ {
+  "id": "orb-v2-pin",
+  "title": "index_orb@v2: consistent edge",
+  "reason": "E +0.31R, CI above zero. Pin to protect it from automatic replacement.",
+  "recommended": "pin",
+  "decision": null,
+  "target": {
+   "family": "index_orb",
+   "version": 2
+  }
+ }
+]

@@ -1,0 +1,18 @@
+{% from "_macros.html" import signed_r %}
+{% if trades %}
+<div class="tbl-wrap"><table>
+  <thead><tr><th>Closed (UTC)</th><th>Variant</th><th>Symbol</th><th>TF</th><th>Side</th><th class="r">Result</th><th>Exit</th><th class="r">Bars</th></tr></thead>
+  <tbody>
+  {% for t in trades %}
+    <tr class="click" tabindex="0" aria-label="Trade {{ t.variant }} {{ t.symbol }} closed {{ t.closed_at | daytime }}, open details"
+        hx-get="/p/trades/{{ t.id }}" hx-target="#drawerHost" hx-trigger="click, keyup[key=='Enter']">
+      <td class="num muted">{{ t.closed_at | daytime }}</td><td class="vname">{{ t.variant | vname }}</td><td class="num">{{ t.symbol }}</td>
+      <td class="num muted">{{ t.timeframe }}</td><td>{{ t.side | capitalize }}</td><td class="r num">{{ signed_r(t.r) }}</td>
+      <td><span class="chip">{{ t.exit_reason }}</span></td><td class="r num">{{ t.bars }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+<div class="count" style="margin-top:10px">{{ trades | length }} trade{{ "" if trades | length == 1 else "s" }}{% if trades | length >= limit %} (the most recent {{ limit }}; narrow the filters to see older ones){% endif %}</div>
+{% else %}
+<div class="empty-state">No trades match these filters.</div>
+{% endif %}

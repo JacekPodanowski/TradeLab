@@ -1,0 +1,77 @@
+tsf: "1.0"
+
+meta:
+  id: vwap_reversion
+  version: 1
+  name: Session VWAP 2-Sigma Reversion
+  author: jacek
+  created: 2026-09-28
+  scope: {type: general}
+  description: >
+    [GENERAL] Works on: NAS100, US30, XAUUSD.
+    In ranging conditions (low ADX), when price closes back inside the 2-sigma VWAP band
+    after being outside it, fade the move back toward VWAP.
+  tags: [mean_reversion, vwap, indices, gold]
+  lineage: {parent: null, origin: human, changes: []}
+
+market:
+  symbols: [NAS100, US30, XAUUSD]
+  timeframes: [M5, M15]          # each one runs as its own track
+  context_timeframes: [H1]
+
+session:
+  timezone: America/New_York
+  entry_windows: [["10:00", "15:00"]]
+  flatten: {at: "15:55", before_weekend: true}
+
+params:
+  adx_max: 22
+  sl_atr: 1.0
+  time_exit: "2h"
+
+indicators:
+  atr:  {fn: atr, length: 14}
+  adx:  {fn: adx, length: 14}
+  vwap: {fn: vwap, anchor: "09:30", bands: [1, 2]}
+  ema_h1: {fn: ema, length: 50, tf: H1}
+
+filters:
+  - {name: ranging, when: adx.adx < $adx_max}
+
+open:
+  long:  {trigger: "cross_above(close, vwap.lower2)", order: {type: market}}
+  short: {trigger: "cross_below(close, vwap.upper2)", order: {type: market}}
+  max_per_day: 3
+  one_position: true
+
+close:
+  stop_loss:
+    price: {long: "lowest(low, 3) - $sl_atr * atr", short: "highest(high, 3) + $sl_atr * atr"}
+    min_atr: 0.5
+    max_atr: 3.0
+  take_profit: {price: vwap.value, update: each_bar}
+  time_exit: $time_exit
+
+risk:
+  size: default
+  daily_loss_limit_r: -3
+
+evolution:
+  tune:
+    adx_max:   {min: 15, max: 30, step: 1}
+    sl_atr:    {min: 0.25, max: 2.0, step: 0.25}
+    time_exit: {choices: ["1h", "2h", "3h", "4h"]}
+  optional_filters:
+    - {name: h1_flat, when: "abs(ema_h1 - ema_h1[3]) < 0.5 * atr"}
+  max_changes_per_version: 2
+  objective: expectancy_r
+
+learn:
+  context:
+    dist_vwap_atr: (close - vwap.value) / atr
+    band_width_atr: (vwap.upper2 - vwap.lower2) / atr
+
+overrides:
+  XAUUSD:
+    session: {timezone: Europe/London, entry_windows: [["08:00", "16:00"]], flatten: {at: "20:00", before_weekend: true}}
+    indicators: {vwap: {fn: vwap, anchor: "07:00", bands: [1, 2]}}

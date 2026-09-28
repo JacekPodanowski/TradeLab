@@ -1,0 +1,17 @@
+<section data-view="strategies">
+  <div class="page-h"><div><h1>Strategies</h1><p>Families, their version lineage, and the symbols each one is good at</p></div></div>
+  <div class="fam-grid">
+  {% for f in families %}
+    <div class="card fam">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3>{{ f.id }}</h3><span class="scope{% if f.scope == 'adjusted' %} adj{% endif %}" style="margin:0">{{ f.scope | upper }}</span></div>
+      <div class="desc">{% if f.scope == "adjusted" and f.adjusted_for %}For {{ f.adjusted_for.name }} ({{ f.adjusted_for.symbols | join(", ") }}){% if f.base %}, based on {{ f.base }}{% endif %}. {% else %}Works on {{ f.symbols | map(attribute="symbol") | join(", ") }}. {% endif %}{{ f.description }}</div>
+      <div class="lineage">{% for v in f.versions %}<span class="vchip {{ v.status }}" title="{{ v.v }} · {{ v.status }}">{{ v.v }}</span>{% endfor %}</div>
+      <div class="syms" style="margin-bottom:8px">{% for t in f.timeframes %}<span class="tfc" title="{{ t.tf }}: average expectancy">{{ t.tf }} <span class="num">{{ t.e | r }}</span></span>{% endfor %}</div>
+      <div class="syms">{% for s in f.symbols %}<span class="sym {{ 'fav' if s.verdict == 'FAV' else 'avoid' if s.verdict == 'AVOID' else '' }}" title="{{ s.verdict }} · {{ s.e | r }} · {{ s.n }} trades">{{ '★ ' if s.verdict == 'FAV' else '✕ ' if s.verdict == 'AVOID' else '' }}{{ s.symbol }}</span>{% endfor %}</div>
+      <div class="cap">versions {{ f.cap_used }}/{{ f.cap_max }} <span class="meter" role="meter" aria-valuenow="{{ f.cap_used }}" aria-valuemin="0" aria-valuemax="{{ f.cap_max }}" aria-label="versions used"><i style="width:{{ (100 * f.cap_used / f.cap_max) | round | int }}%"></i></span></div>
+    </div>
+  {% else %}
+    <div class="card empty-state">No strategy families yet.</div>
+  {% endfor %}
+  </div>
+</section>

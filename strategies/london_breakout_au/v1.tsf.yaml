@@ -1,0 +1,86 @@
+tsf: "1.0"
+
+meta:
+  id: london_breakout_au
+  version: 1
+  name: London Asian-Range Breakout - Gold
+  author: jacek
+  created: 2026-09-28
+  scope:
+    type: adjusted
+    base: london_breakout@v1
+    adjusted_for:
+      group: au
+      symbols: [XAUUSD]
+    why: >
+      Gold's Asian range is wide relative to its daily ATR and the move often continues
+      into the NY open, so the range limits, entry window, target and flatten time are
+      re-tuned for XAUUSD only.
+  description: >
+    [ADJUSTED: gold (XAUUSD)] Based on london_breakout@v1.
+    Break of the 00:00-07:00 London range, entries allowed until the NY open,
+    stop at the range middle, 2R target, flat by 20:00 London.
+  tags: [breakout, session, gold]
+  lineage: {parent: null, origin: human, changes: []}
+
+market:
+  symbols: [XAUUSD]
+  timeframes: [M5, M15]          # each one runs as its own track
+  context_timeframes: [H1, D1]
+
+session:
+  timezone: Europe/London
+  entry_windows: [["07:00", "13:30"]]
+  flatten: {at: "20:00", before_weekend: true}
+
+params:
+  rr: 2.0
+  buffer_atr: 0.15
+  min_range_atr: 0.3
+  max_range_atr: 1.6
+  adx_min: 20
+
+indicators:
+  atr:    {fn: atr, length: 14}
+  atr_d:  {fn: atr, length: 14, tf: D1}
+  ema_h1: {fn: ema, length: 200, tf: H1}
+  adx:    {fn: adx, length: 14}
+  asia:   {fn: session_range, start: "00:00", end: "07:00"}
+
+filters:
+  - {name: range_done, when: asia.complete}
+  - {name: range_min,  when: asia.size > $min_range_atr * atr_d}
+  - {name: range_max,  when: asia.size < $max_range_atr * atr_d}
+  - {name: spread_ok,  when: spread < 0.08 * asia.size}
+
+open:
+  long:  {trigger: "cross_above(close, asia.high + $buffer_atr * atr)", order: {type: market}}
+  short: {trigger: "cross_below(close, asia.low - $buffer_atr * atr)",  order: {type: market}}
+  max_per_day: 1
+  one_position: true
+
+close:
+  stop_loss:   {price: asia.mid, min_atr: 0.8, max_atr: 5.0}
+  take_profit: {r: $rr}
+  break_even:  {at_r: 1.0, lock_r: 0.05}
+
+risk:
+  size: default
+  daily_loss_limit_r: -3
+
+evolution:
+  tune:
+    rr:            {min: 1.25, max: 4.0, step: 0.25}
+    buffer_atr:    {min: 0.0, max: 0.4, step: 0.05}
+    max_range_atr: {min: 0.8, max: 2.5, step: 0.1}
+  optional_filters:
+    - {name: trend_h1_l, when: "close > ema_h1", side: long}
+    - {name: trend_h1_s, when: "close < ema_h1", side: short}
+    - {name: adx_min,    when: "adx.adx > $adx_min"}
+  max_changes_per_version: 2
+  objective: expectancy_r
+
+learn:
+  context:
+    range_atr: asia.size / atr_d
+    dist_ema_h1_atr: (close - ema_h1) / atr

@@ -1,0 +1,537 @@
+[
+ {
+  "id": "index_orb",
+  "scope": "general",
+  "adjusted_for": null,
+  "base": null,
+  "description": "NY 5-min opening range, first candle direction, 10R or close.",
+  "versions": [
+   {
+    "v": "v1",
+    "status": "retired"
+   },
+   {
+    "v": "v2",
+    "status": "champion"
+   }
+  ],
+  "timeframes": [
+   {
+    "tf": "M5",
+    "e": 0.41
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "NAS100",
+    "verdict": "FAV",
+    "e": 0.38,
+    "n": 36
+   },
+   {
+    "symbol": "US30",
+    "verdict": "OPEN",
+    "e": 0.22,
+    "n": 28
+   }
+  ],
+  "cap_used": 2,
+  "cap_max": 10
+ },
+ {
+  "id": "london_breakout",
+  "scope": "general",
+  "adjusted_for": null,
+  "base": null,
+  "description": "Asian range breakout at the London open.",
+  "versions": [
+   {
+    "v": "v1",
+    "status": "retired"
+   },
+   {
+    "v": "v2",
+    "status": "champion"
+   },
+   {
+    "v": "v3",
+    "status": "challenger"
+   }
+  ],
+  "timeframes": [
+   {
+    "tf": "M5",
+    "e": 0.24
+   },
+   {
+    "tf": "M15",
+    "e": -0.07
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "EURUSD",
+    "verdict": "FAV",
+    "e": 0.21,
+    "n": 34
+   },
+   {
+    "symbol": "GBPUSD",
+    "verdict": "OPEN",
+    "e": -0.05,
+    "n": 36
+   },
+   {
+    "symbol": "XAUUSD",
+    "verdict": "OPEN",
+    "e": 0.11,
+    "n": 31
+   }
+  ],
+  "cap_used": 3,
+  "cap_max": 10
+ },
+ {
+  "id": "london_breakout_au",
+  "scope": "adjusted",
+  "adjusted_for": {
+   "group": "au",
+   "name": "gold",
+   "symbols": [
+    "XAUUSD"
+   ]
+  },
+  "base": "london_breakout@v1",
+  "description": "Same idea re-tuned for gold: wider range limits, entries until the NY open.",
+  "versions": [
+   {
+    "v": "v1",
+    "status": "champion"
+   }
+  ],
+  "timeframes": [
+   {
+    "tf": "M5",
+    "e": 0.07
+   },
+   {
+    "tf": "M15",
+    "e": 0.05
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "XAUUSD",
+    "verdict": "FAV",
+    "e": 0.24,
+    "n": 38
+   }
+  ],
+  "cap_used": 1,
+  "cap_max": 10
+ },
+ {
+  "id": "intraday_momentum",
+  "scope": "general",
+  "adjusted_for": null,
+  "base": null,
+  "description": "First half hour predicts the last half hour.",
+  "versions": [
+   {
+    "v": "v1",
+    "status": "champion"
+   }
+  ],
+  "timeframes": [
+   {
+    "tf": "M5",
+    "e": 0.24
+   },
+   {
+    "tf": "M15",
+    "e": 0.07
+   },
+   {
+    "tf": "M30",
+    "e": 0.06
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "NAS100",
+    "verdict": "OPEN",
+    "e": -0.06,
+    "n": 23
+   },
+   {
+    "symbol": "US30",
+    "verdict": "OPEN",
+    "e": -0.08,
+    "n": 25
+   }
+  ],
+  "cap_used": 1,
+  "cap_max": 10
+ },
+ {
+  "id": "vwap_reversion",
+  "scope": "general",
+  "adjusted_for": null,
+  "base": null,
+  "description": "Fade ±2σ VWAP extensions in ranging markets.",
+  "versions": [
+   {
+    "v": "v1",
+    "status": "champion"
+   }
+  ],
+  "timeframes": [
+   {
+    "tf": "M5",
+    "e": 0.13
+   },
+   {
+    "tf": "M15",
+    "e": 0.15
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "NAS100",
+    "verdict": "OPEN",
+    "e": -0.08,
+    "n": 29
+   },
+   {
+    "symbol": "US30",
+    "verdict": "OPEN",
+    "e": -0.03,
+    "n": 24
+   },
+   {
+    "symbol": "XAUUSD",
+    "verdict": "AVOID",
+    "e": -0.27,
+    "n": 32
+   }
+  ],
+  "cap_used": 1,
+  "cap_max": 10
+ },
+ {
+  "id": "rsi2_reversion",
+  "scope": "general",
+  "adjusted_for": null,
+  "base": null,
+  "description": "RSI(2) pullbacks with the H1 trend.",
+  "versions": [
+   {
+    "v": "v1",
+    "status": "champion"
+   }
+  ],
+  "timeframes": [
+   {
+    "tf": "M15",
+    "e": 0.1
+   },
+   {
+    "tf": "M30",
+    "e": -0.2
+   },
+   {
+    "tf": "H1",
+    "e": -0.16
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "EURUSD",
+    "verdict": "OPEN",
+    "e": -0.33,
+    "n": 24
+   },
+   {
+    "symbol": "GBPUSD",
+    "verdict": "OPEN",
+    "e": -0.02,
+    "n": 26
+   },
+   {
+    "symbol": "USDJPY",
+    "verdict": "AVOID",
+    "e": -0.24,
+    "n": 31
+   },
+   {
+    "symbol": "AUDUSD",
+    "verdict": "OPEN",
+    "e": -0.13,
+    "n": 24
+   }
+  ],
+  "cap_used": 1,
+  "cap_max": 10
+ },
+ {
+  "id": "ema_pullback",
+  "scope": "general",
+  "adjusted_for": null,
+  "base": null,
+  "description": "Pullback to EMA20 inside an EMA stack.",
+  "versions": [
+   {
+    "v": "v1",
+    "status": "champion"
+   }
+  ],
+  "timeframes": [
+   {
+    "tf": "M15",
+    "e": 0.18
+   },
+   {
+    "tf": "M30",
+    "e": 0.0
+   },
+   {
+    "tf": "H1",
+    "e": 0.11
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "XAUUSD",
+    "verdict": "OPEN",
+    "e": 0.07,
+    "n": 17
+   },
+   {
+    "symbol": "NAS100",
+    "verdict": "OPEN",
+    "e": -0.23,
+    "n": 22
+   },
+   {
+    "symbol": "BTCUSD",
+    "verdict": "FAV",
+    "e": 0.26,
+    "n": 30
+   },
+   {
+    "symbol": "EURUSD",
+    "verdict": "OPEN",
+    "e": 0.03,
+    "n": 17
+   }
+  ],
+  "cap_used": 1,
+  "cap_max": 10
+ },
+ {
+  "id": "donchian_trend",
+  "scope": "general",
+  "adjusted_for": null,
+  "base": null,
+  "description": "20-bar breakout with chandelier trail.",
+  "versions": [
+   {
+    "v": "v1",
+    "status": "champion"
+   }
+  ],
+  "timeframes": [
+   {
+    "tf": "M30",
+    "e": 0.03
+   },
+   {
+    "tf": "H1",
+    "e": -0.07
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "BTCUSD",
+    "verdict": "OPEN",
+    "e": 0.09,
+    "n": 19
+   },
+   {
+    "symbol": "ETHUSD",
+    "verdict": "OPEN",
+    "e": -0.07,
+    "n": 29
+   },
+   {
+    "symbol": "XAUUSD",
+    "verdict": "OPEN",
+    "e": -0.33,
+    "n": 14
+   }
+  ],
+  "cap_used": 1,
+  "cap_max": 10
+ },
+ {
+  "id": "squeeze_breakout",
+  "scope": "general",
+  "adjusted_for": null,
+  "base": null,
+  "description": "Bollinger-in-Keltner squeeze, then expansion.",
+  "versions": [
+   {
+    "v": "v1",
+    "status": "champion"
+   }
+  ],
+  "timeframes": [
+   {
+    "tf": "M15",
+    "e": 0.16
+   },
+   {
+    "tf": "M30",
+    "e": 0.03
+   },
+   {
+    "tf": "H1",
+    "e": -0.15
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "XAUUSD",
+    "verdict": "OPEN",
+    "e": -0.29,
+    "n": 26
+   },
+   {
+    "symbol": "GBPUSD",
+    "verdict": "OPEN",
+    "e": -0.07,
+    "n": 12
+   },
+   {
+    "symbol": "NAS100",
+    "verdict": "OPEN",
+    "e": -0.11,
+    "n": 10
+   },
+   {
+    "symbol": "BTCUSD",
+    "verdict": "OPEN",
+    "e": -0.23,
+    "n": 26
+   }
+  ],
+  "cap_used": 1,
+  "cap_max": 10
+ },
+ {
+  "id": "pdh_pdl_sweep",
+  "scope": "general",
+  "adjusted_for": null,
+  "base": null,
+  "description": "Previous-day high/low sweep reversal.",
+  "versions": [
+   {
+    "v": "v1",
+    "status": "champion"
+   }
+  ],
+  "timeframes": [
+   {
+    "tf": "M5",
+    "e": 0.04
+   },
+   {
+    "tf": "M15",
+    "e": 0.0
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "EURUSD",
+    "verdict": "OPEN",
+    "e": 0.21,
+    "n": 17
+   },
+   {
+    "symbol": "GBPUSD",
+    "verdict": "OPEN",
+    "e": 0.07,
+    "n": 19
+   },
+   {
+    "symbol": "XAUUSD",
+    "verdict": "OPEN",
+    "e": 0.08,
+    "n": 17
+   },
+   {
+    "symbol": "US30",
+    "verdict": "OPEN",
+    "e": 0.06,
+    "n": 28
+   }
+  ],
+  "cap_used": 1,
+  "cap_max": 10
+ },
+ {
+  "id": "supertrend_adx",
+  "scope": "general",
+  "adjusted_for": null,
+  "base": null,
+  "description": "Supertrend flip confirmed by ADX.",
+  "versions": [
+   {
+    "v": "v1",
+    "status": "champion"
+   }
+  ],
+  "timeframes": [
+   {
+    "tf": "M15",
+    "e": 0.0
+   },
+   {
+    "tf": "M30",
+    "e": 0.16
+   },
+   {
+    "tf": "H1",
+    "e": 0.06
+   }
+  ],
+  "symbols": [
+   {
+    "symbol": "BTCUSD",
+    "verdict": "OPEN",
+    "e": -0.07,
+    "n": 22
+   },
+   {
+    "symbol": "ETHUSD",
+    "verdict": "OPEN",
+    "e": -0.0,
+    "n": 23
+   },
+   {
+    "symbol": "NAS100",
+    "verdict": "OPEN",
+    "e": -0.02,
+    "n": 10
+   },
+   {
+    "symbol": "XAUUSD",
+    "verdict": "OPEN",
+    "e": 0.07,
+    "n": 20
+   }
+  ],
+  "cap_used": 1,
+  "cap_max": 10
+ }
+]

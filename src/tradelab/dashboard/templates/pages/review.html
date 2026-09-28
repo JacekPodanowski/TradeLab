@@ -1,0 +1,10 @@
+<section data-view="review">
+  <div class="page-h"><div><h1>Review</h1><p>Decisions the agent flagged for you. Buttons write to <span class="num">control/portfolio.yaml</span> through git, the same way the agent does.</p></div></div>
+  <div class="card">
+    {% for it in items %}
+      {% include "partials/review_item.html" %}
+    {% else %}
+      <div class="empty-state">Nothing to review. The agent will list items here when it needs your decision.</div>
+    {% endfor %}
+  </div>
+</section>

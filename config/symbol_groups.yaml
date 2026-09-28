@@ -1,0 +1,11 @@
+# Symbol groups = tags for ADJUSTED strategies (<base>_<tag>, e.g. london_breakout_au).
+# Single-symbol adjustments use the lowercase symbol as tag instead (e.g. index_orb_nas100).
+groups:
+  au:     {name: gold,              symbols: [XAUUSD]}
+  ag:     {name: silver,            symbols: [XAGUSD]}
+  fx:     {name: forex majors,      symbols: [EURUSD, GBPUSD, USDJPY, AUDUSD, USDCHF, USDCAD, NZDUSD]}
+  eur:    {name: euro pairs,        symbols: [EURUSD, EURGBP, EURJPY]}
+  jpy:    {name: yen pairs,         symbols: [USDJPY, EURJPY, GBPJPY]}
+  usidx:  {name: US indices,        symbols: [US30, NAS100, US500]}
+  euidx:  {name: European indices,  symbols: [GER40, UK100, EU50]}
+  crypto: {name: crypto,            symbols: [BTCUSD, ETHUSD]}

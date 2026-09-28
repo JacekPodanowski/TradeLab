@@ -1,0 +1,50 @@
+[
+ {
+  "variant": "index_orb@v2",
+  "symbol": "NAS100",
+  "timeframe": "M5",
+  "side": "long",
+  "opened_at": "2026-09-28T14:35:00Z",
+  "open_r": 0.84
+ },
+ {
+  "variant": "london_breakout_au@v1",
+  "symbol": "XAUUSD",
+  "timeframe": "M15",
+  "side": "long",
+  "opened_at": "2026-09-28T08:10:00Z",
+  "open_r": 1.21
+ },
+ {
+  "variant": "squeeze_breakout@v1",
+  "symbol": "BTCUSD",
+  "timeframe": "M30",
+  "side": "short",
+  "opened_at": "2026-09-28T11:45:00Z",
+  "open_r": -0.32
+ },
+ {
+  "variant": "supertrend_adx@v1",
+  "symbol": "ETHUSD",
+  "timeframe": "H1",
+  "side": "long",
+  "opened_at": "2026-09-27T21:00:00Z",
+  "open_r": 0.47
+ },
+ {
+  "variant": "ema_pullback@v1",
+  "symbol": "EURUSD",
+  "timeframe": "M15",
+  "side": "short",
+  "opened_at": "2026-09-28T13:15:00Z",
+  "open_r": -0.18
+ },
+ {
+  "variant": "vwap_reversion@v1",
+  "symbol": "US30",
+  "timeframe": "M5",
+  "side": "long",
+  "opened_at": "2026-09-28T15:05:00Z",
+  "open_r": 0.12
+ }
+]
