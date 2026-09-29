@@ -11,4 +11,4 @@ timezone: Europe/Warsaw
 default: "on"
 windows: []
 once: []
-override: null
+override: {state: "off", until: "2026-09-29T15:19:01", why: meditate}
