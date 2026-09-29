@@ -3,32 +3,37 @@
 # Check strategy and config files
 
 ```
-docker compose run --rm --no-deps tester pytest tests/unit
+docker compose exec lab-sync pytest tests/unit
 ```
 
 # Check web panel (API shapes, pages, login, review buttons)
 
 ```
-docker compose run --rm --no-deps tester pytest tests/dashboard
+docker compose exec lab-sync pytest tests/dashboard
 ```
 
-# Check broker connection and live data (read-only)
+# Check the Trader and the Lab together (real HTTP, fake cTrader broker)
 
 ```
-docker compose up -d mt5
-docker compose run --rm tester pytest tests/live -m live
+docker compose exec lab-sync pytest tests/node
+```
+
+# Check broker connection and live data (read-only; needs the broker keys in .env)
+
+```
+docker compose exec lab-sync pytest tests/live -m live --broker icmarkets
 ```
 
 # Check orders and positions on the demo account
 
 ```
-docker compose run --rm tester pytest tests/live -m live_trading
+docker compose exec lab-sync pytest tests/live -m live_trading --broker icmarkets
 ```
 
-# Run everything that runs without MT5
+# Run everything that runs without the broker
 
 ```
-docker compose run --rm --no-deps tester pytest
+docker compose exec lab-sync pytest
 ```
 
 ---
@@ -40,26 +45,28 @@ docker compose run --rm --no-deps tester pytest
 | `unit/test_strategy_files.py` | nothing | Every strategy file is valid TSF. It checks identity, scope and description, timeframes, params and tune bounds, durations, no hold-forever, anchor times on bar closes (`E_TF_TIME`), known functions and indicators, symbol mapping, override keys, and unique magic numbers | ✅ runs today |
 | `unit/test_config_files.py` | nothing | `control/*.yaml` are sane, the portfolio matches the strategy folders, symbol groups are mapped, `.env.example` covers every compose variable, `.env` is git-ignored, ports avoid 3000/8000 | ✅ runs today |
 | `dashboard/` | nothing | Web panel: every `/api` endpoint matches the documented shape (fixtures), all pages and HTMX fragments render, trade filters and drawer, no login on localhost / refusal on a public address, login page, session cookie, rate limiting, logout, Review POST (and cross-site POSTs refused), `control/portfolio.yaml` writer keeps comments and commits only that file | ✅ runs today |
-| `live/test_connection.py` | `mt5` container | Bridge reachable, terminal connected, **demo** account, **hedging** mode, trading and Algo Trading allowed, USD account, bridge latency < 500 ms, broker clock offset = whole hours | ✅ runs today |
-| `live/test_market_data.py` | `mt5` container | Every symbol used by the strategies exists and is tradable, has a live tick and ≥ 300 closed bars on every timeframe (sorted, aligned, OHLC sane). Warns when the minimum lot is too big for the per-trade risk | ✅ runs today |
-| `live/test_order_lifecycle.py` | `mt5` container, open market | **Open** a market order with server SL/TP → **modify** SL → **close** → **read the result** from deal history. Two positions on one symbol (hedging), pending order place and cancel, invalid stops rejected (10016) with nothing opened | ✅ runs today |
-| `trader/` | Phase 1 code | Position manager with `FakeBroker`: fills, rejections, requotes, SL/TP hit, break-even, trailing, time exit, flatten, weekend, reverse, duplicate-send protection | planned (Phase 1) |
-| `trader/test_recovery_sleep.py` | Phase 1 code | Sleep gaps of 5 min to 3 days with open positions: offline closes found, overdue flatten, trailing catch-up, stale signals ignored | planned (Phase 1) |
+| `unit/test_ctrader_adapter.py` | nothing | The cTrader adapter against a **fake cTrader server** (local WebSocket, JSON): app and account auth, wrong secret refused, expired token refreshed and the rotated pair saved, new `.env` tokens win over the saved file, account list, symbol mapping per broker, bar decoding (low + deltas, closed bars only, paging past the server's cap), market order with relative SL/TP, modify, close, deals, hedging, pending order and cancel, bad stops / volume / market closed, reconnect after a drop, missing keys named | ✅ runs today |
+| `unit/test_trader_store.py` | nothing | The Trader's journal: acknowledgements need a matching count and checksum, recent rows and open positions are kept, unacknowledged rows are never deleted, `store_id`; the settings bundle (what's in it, disabled families and pruned versions left out, damage detected); the Lab's pull slots | ✅ runs today |
+| `unit/test_research_schedule.py` | nothing | Research mode as a pure function: default on/off, quiet windows, past-midnight windows, `24:00`, one-offs beat recurring, overrides with and without `until`, the DST switch, pruning; the config writer commits only `control/research.yaml`; bad input refused | ✅ runs today |
+| `unit/test_backfill.py` | nothing | Backfill: full-month periods, queue order (1M first, then 1Y, then 5Y; new versions jump; failed retried once; done cells never re-run), dates fixed across a pause, checkpoint and resume after a pause, no engine = bars cached and the cell waits, an absent Trader pauses without burning retries, the bar cache fetches only missing ranges, the worker runs when ON and pauses when OFF | ✅ runs today |
+| `node/` | nothing | **The Trader and the Lab over real HTTP** (uvicorn threads, fake cTrader behind the Trader): token required, the Trader connects and records, the Lab collects and acknowledges and the Trader deletes (except open positions), repeated pulls add nothing, wrong checksums delete nothing, bundles applied at the next minute or refused, standby / resume, another Trader's new position forces standby, `/bars`, offline alert and recovery, the worker tick, takeover and handback | ✅ runs today |
+| `dashboard/test_research_trader_pages.py` | nothing | The Research and Trader pages: render, pause / windows / default write `control/research.yaml` and commit only it, invalid times refused, JSON API shapes, cross-site writes refused, the backfill grid, the Trader card from the Lab's state | ✅ runs today |
+| `live/` | broker keys in `.env` | The same checks on any broker through the `Broker` interface: connection, **demo** account, **hedging** mode, every strategy symbol exists, ≥ 300 clean closed bars on every timeframe, and an order lifecycle (open with SL/TP → modify → close → read the deal; hedging; pending place and cancel; invalid stops rejected). Checked against the fake server; they skip until the keys are in `.env` | ✅ ready, needs keys |
+| `execution/` | Phase 1 code | Position manager with `FakeBroker`: fills, rejections, requotes, SL/TP hit, break-even, trailing, time exit, flatten, weekend, reverse, duplicate-send protection | planned (Phase 1) |
+| `execution/test_recovery_sleep.py` | Phase 1 code | Sleep gaps of 5 min to 3 days with open positions: offline closes found, overdue flatten, trailing catch-up, stale signals ignored | planned (Phase 1) |
 | `golden/` | Phase 1 code | Fixed bar files → exactly the expected trades for every strategy × timeframe | planned (Phase 1) |
 | `analyzer/` | Phase 2 code | Known datasets → known E, PF, drawdown, CI, fit table and findings; BRIEF stays under its size budget | planned (Phase 2) |
-| `live/test_position_manager_live.py` | Phase 1 code + `mt5` | TradeLab's own executor and position manager against the real demo: open → break-even → trail → flatten → journal row matches the broker's deals | planned (Phase 1) |
+| `live/test_position_manager_live.py` | Phase 1 code + broker demo | TradeLab's own executor and position manager against the real demo: open → break-even → trail → flatten → journal row matches the broker's deals | planned (Phase 1) |
 
 ## Safety of live trading tests
 
 - They **refuse to run** unless the connected account is a DEMO account (`pytest` exits with code 3).
-- They use the **minimum lot**, magic number `990001` and the comment `tl:test`, so they never touch the bot's own positions.
+- They use the **minimum lot** and the label `tl:test`, so they never touch the Trader's own positions.
 - A teardown closes every test position and cancels every test order, **even when a test fails**.
 - They are never selected by a plain `pytest` run; you must pass `-m live_trading`.
 
 ## Connection details
 
-- Tests run in the **`tester` container** (`docker/tests.Dockerfile`): Python 3.13 plus the MT5 client that matches the mt5 image ([marlonsc/mt5linux](https://github.com/marlonsc/mt5linux), gRPC, pinned commit). That client requires Python 3.13 exactly, so it isn't installed on Windows. The unit tests also run on any local Python 3.12+ with `pip install pytest pyyaml`.
-- Inside Docker, the tests connect to `mt5:8001`. From outside Docker they connect to `localhost:18001` (`MT5_BRIDGE_HOST_PORT` in `.env`, bound to localhost only).
-- To override the address, set `TEST_MT5_HOST` / `TEST_MT5_PORT`.
-- If orders fail with `10027`, **Algo Trading** is off. Turn it on in the terminal (web view at http://localhost:3777, "Algo Trading" toolbar button).
+- Tests run inside any running Lab container (the Lab image includes pytest: `docker compose exec lab-sync pytest`), or on any local Python 3.12+ after `pip install -e .[test]` (Windows: `.venv\Scripts\python -m pytest`). There is no separate tester container any more.
+- Live tests read the broker keys from `.env` ([docs/BROKER_SETUP.md](../docs/BROKER_SETUP.md)) and pick the broker with `--broker <name>` (default: `BROKER` from `.env`).
 - The trading tests pick a market that is open right now (crypto first, since it trades 24/7). If none is open, they skip.

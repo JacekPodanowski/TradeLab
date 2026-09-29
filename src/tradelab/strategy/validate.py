@@ -1,0 +1,546 @@
+"""`tradelab validate`: check TSF files before anything runs them (STRATEGY_FORMAT.md §6).
+
+Checks, in order: the schema and meta rules, symbols and timeframes, session and holding limits, the
+evolution search space, every expression on every track (after overrides), then a run on synthetic bars
+(runtime errors), the mirror test (asymmetric long/short rules), and the file's own `examples`.
+
+A `python:` block is compiled but never executed unless run_python=True (files in strategies/_inbox/
+come from other people and are reviewed first); without it the synthetic run, the mirror test and the
+examples are skipped for that file, with a note.
+"""
+from __future__ import annotations
+
+import math
+import re
+from dataclasses import dataclass, field
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+import numpy as np
+import yaml
+
+from ..broker.base import TF_MINUTES
+from .engine import SIDES, InsufficientData, Track
+from .expr import Env, ExprError, NAN, truth
+from .manage import Rounding
+from .mirror import mirror_test
+from .pyblock import PyBlock, PyError
+from .series import DAYS, parse_duration, parse_hm
+from .spec import ALL_TFS, OVERRIDABLE, OVERRIDE_KEY, RESERVED_TOP, TOP_10, TOP_11, TRADING_TFS, VERSIONS, SpecError, load, tracks
+from . import synthetic
+
+ID = re.compile(r"^[a-z0-9_]+$")
+SHADOW = ("static_bracket", "no_manage", "no_be", "no_trailing")
+OBJECTIVES = ("expectancy_r", "profit_factor", "sharpe_r")
+
+
+@dataclass
+class Issue:
+    code: str
+    message: str
+    path: str = ""
+    level: str = "error"                  # error | warning | note
+
+    def __str__(self) -> str:
+        where = f" [{self.path}]" if self.path else ""
+        return f"{self.level.upper():7s} {self.code}{where}: {self.message}"
+
+
+@dataclass
+class Report:
+    file: str
+    strategy: str = ""
+    issues: list[Issue] = field(default_factory=list)
+
+    @property
+    def errors(self) -> list[Issue]:
+        return [i for i in self.issues if i.level == "error"]
+
+    @property
+    def ok(self) -> bool:
+        return not self.errors
+
+    def add(self, code, message, path="", level="error"):
+        if not any(i.code == code and i.message == message for i in self.issues):
+            self.issues.append(Issue(code, message, path, level))
+
+
+# ---------------- helpers ----------------
+def _root_of(path: Path) -> Path:
+    for p in [path.parent, *path.parents]:
+        if (p / "config" / "symbol_groups.yaml").exists():
+            return p
+    return Path.cwd()
+
+
+def _yaml(p: Path) -> dict:
+    try:
+        return yaml.safe_load(p.read_text(encoding="utf-8")) or {}
+    except (OSError, yaml.YAMLError):
+        return {}
+
+
+def known_symbols(root: Path, broker: str | None = None) -> tuple[set[str], set[str]]:
+    """(symbols mapped by the broker(s), every symbol any config knows)."""
+    mapped, known = set(), set()
+    for g in (_yaml(root / "config/symbol_groups.yaml").get("groups") or {}).values():
+        known |= set(g.get("symbols") or [])
+    for f in (root / "config/brokers").glob("*.yaml"):
+        cfg = _yaml(f)
+        syms = set((cfg.get("symbols") or {}).keys())
+        known |= syms | set((cfg.get("unavailable") or {}).keys())
+        if broker is None or f.stem == broker:
+            mapped |= syms
+    return mapped, known
+
+
+def groups(root: Path) -> dict:
+    return _yaml(root / "config/symbol_groups.yaml").get("groups") or {}
+
+
+# ---------------- the checks ----------------
+def validate_file(path, broker: str | None = None, run_python: bool = False, days: int = 20,
+                  root: Path | None = None) -> Report:
+    path = Path(path)
+    rep = Report(str(path))
+    try:
+        doc = load(path)
+    except (OSError, SpecError) as e:
+        rep.add(getattr(e, "code", "E_SCHEMA"), str(e))
+        return rep
+    root = root or _root_of(path.resolve())
+    meta = doc.get("meta") or {}
+    rep.strategy = f"{meta.get('id')}@v{meta.get('version')}"
+    ver = str(doc.get("tsf", ""))
+    if ver not in VERSIONS:
+        rep.add("E_SCHEMA", f'tsf: must be one of {", ".join(VERSIONS)} (quoted, e.g. tsf: "1.1"), not {doc.get("tsf")!r}', "tsf")
+    for k in doc:
+        if k in RESERVED_TOP:
+            rep.add("E_NOT_SUPPORTED", RESERVED_TOP[k], k)
+        elif k in TOP_11 and ver == "1.0":
+            rep.add("E_SCHEMA", f'{k}: is TSF 1.1; set tsf: "1.1"', k)
+        elif k not in TOP_10 + TOP_11:
+            rep.add("E_SCHEMA", f"unknown section {k}:", k)
+    _meta(rep, doc, path, root)
+    _market(rep, doc, root, broker)
+    _session(rep, doc)
+    _evolution(rep, doc)
+    _overrides(rep, doc)
+    _v11(rep, doc)
+    code = doc.get("python")
+    if code:
+        try:
+            PyBlock(code, rep.strategy)
+        except PyError as e:
+            rep.add("E_PY_SYNTAX", str(e), "python")
+    _times(rep, doc)
+    # every track, after its overrides
+    trs = tracks(doc)
+    compiled = []
+    for sym, tf in trs:
+        try:
+            _, digits, point, pip = synthetic.units(sym)
+            compiled.append(Track(doc, sym, tf, point=point, pip=pip, digits=digits))
+        except SpecError as e:
+            rep.add(e.code, e.message, e.path)
+        except (ValueError, TypeError, KeyError) as e:
+            rep.add("E_SCHEMA", f"{sym}@{tf}: {e}")
+    if rep.errors or not compiled:
+        return rep
+    if code and not run_python:
+        rep.add("N_PYTHON", "has a python: block, so the synthetic run, mirror test and examples were skipped "
+                "(review the code, then run with --run-python)", "python", level="note")
+        return rep
+    _synthetic_run(rep, doc, compiled, days)
+    if not rep.errors:
+        _examples(rep, doc, compiled[0])
+    return rep
+
+
+def _meta(rep, doc, path: Path, root):
+    meta = doc.get("meta")
+    if not isinstance(meta, dict):
+        rep.add("E_SCHEMA", "meta: is required", "meta")
+        return
+    mid, ver = meta.get("id"), meta.get("version")
+    if not isinstance(mid, str) or not ID.match(mid):
+        rep.add("E_SCHEMA", "meta.id must be lowercase letters, digits and _", "meta.id")
+    if not isinstance(ver, int) or isinstance(ver, bool) or ver < 1:
+        rep.add("E_SCHEMA", "meta.version must be a whole number >= 1", "meta.version")
+    in_lib = path.parent.parent.name == "strategies" and path.parent.name != "_inbox"
+    if in_lib and mid and path.parent.name != mid:
+        rep.add("E_SCHEMA", f"meta.id {mid!r} must equal the folder name {path.parent.name!r}", "meta.id")
+    if in_lib and isinstance(ver, int) and path.name != f"v{ver}.tsf.yaml":
+        rep.add("E_SCHEMA", f"file name must be v{ver}.tsf.yaml", "meta.version")
+    scope = meta.get("scope")
+    first = str(meta.get("description") or "").strip().splitlines()[0] if meta.get("description") else ""
+    if not isinstance(scope, dict) or scope.get("type") not in ("general", "adjusted"):
+        rep.add("E_SCOPE", "meta.scope.type must be general or adjusted", "meta.scope")
+        return
+    syms = list((doc.get("market") or {}).get("symbols") or [])
+    if scope["type"] == "general":
+        if not first.startswith("[GENERAL]"):
+            rep.add("E_SCOPE", "the description must start with [GENERAL] Works on: ...", "meta.description")
+    else:
+        af = scope.get("adjusted_for") or {}
+        allowed = list(af.get("symbols") or [])
+        if not first.startswith("[ADJUSTED:"):
+            rep.add("E_SCOPE", "the description must start with [ADJUSTED: <group or symbol> (<symbols>)] Based on <base>.",
+                    "meta.description")
+        extra = [s for s in syms if s not in allowed]
+        if extra:
+            rep.add("E_SCOPE_SYMBOLS", f"trades {extra}, which aren't in scope.adjusted_for.symbols", "market.symbols")
+        base = str(scope.get("base") or "")
+        tag = af.get("group") or (allowed[0].lower() if len(allowed) == 1 else None)
+        if base and tag and mid and mid != f"{base.split('@')[0]}_{tag}":
+            rep.add("E_SCOPE_SYMBOLS", f"an adjusted id must be <base>_<tag>: expected {base.split('@')[0]}_{tag}", "meta.id")
+        if af.get("group") and af["group"] not in groups(root):
+            rep.add("E_SCOPE_SYMBOLS", f"unknown group {af['group']!r} (config/symbol_groups.yaml)", "meta.scope")
+
+
+def _market(rep, doc, root, broker):
+    m = doc.get("market")
+    if not isinstance(m, dict) or not m.get("symbols"):
+        rep.add("E_SCHEMA", "market.symbols is required", "market.symbols")
+        return
+    tfs = m.get("timeframes") or ([m["timeframe"]] if m.get("timeframe") else [])
+    if not tfs:
+        rep.add("E_SCHEMA", "market.timeframes is required", "market.timeframes")
+    for tf in tfs:
+        if tf not in TRADING_TFS:
+            rep.add("E_SCHEMA", f"trading timeframe {tf!r} must be one of {', '.join(TRADING_TFS)}", "market.timeframes")
+    for tf in m.get("context_timeframes") or []:
+        if tf not in ALL_TFS:
+            rep.add("E_SCHEMA", f"context timeframe {tf!r} must be one of {', '.join(ALL_TFS)}", "market.context_timeframes")
+    mapped, known = known_symbols(root, broker)
+    for s in m["symbols"]:
+        if s not in known:
+            rep.add("E_SYMBOL_MAP", f"{s} isn't a known logical symbol (config/symbol_groups.yaml, config/brokers/)", "market.symbols")
+        elif s not in mapped:
+            rep.add("E_SYMBOL_MAP", f"{s} isn't mapped for {'broker ' + broker if broker else 'any broker'}", "market.symbols")
+    # E_TF_ORDER: a context timeframe (tf:) smaller than a trading timeframe would read bars from inside the bar
+    smallest = min((TF_MINUTES[t] for t in tfs if t in TF_MINUTES), default=0)
+    for name, spec in (doc.get("indicators") or {}).items():
+        if not isinstance(spec, dict):
+            continue
+        for tf in spec.get("tfs") or ([spec["tf"]] if spec.get("tf") else []):
+            if tf not in ALL_TFS:
+                rep.add("E_SCHEMA", f"indicator {name}: unknown timeframe {tf!r}", f"indicators.{name}")
+            elif TF_MINUTES[tf] < smallest:
+                rep.add("E_TF_ORDER", f"indicator {name} uses {tf}, smaller than a trading timeframe", f"indicators.{name}")
+            elif tf not in (m.get("context_timeframes") or []) and tf not in tfs:
+                rep.add("E_SCHEMA", f"indicator {name} uses {tf}: add it to market.context_timeframes", f"indicators.{name}")
+
+
+def _session(rep, doc):
+    s = doc.get("session") or {}
+    tz = s.get("timezone")
+    if not tz:
+        rep.add("E_SCHEMA", "session.timezone is required (an IANA zone like Europe/London)", "session.timezone")
+    else:
+        try:
+            ZoneInfo(str(tz))
+        except Exception:                                                     # noqa: BLE001
+            rep.add("E_SCHEMA", f"unknown time zone {tz!r}", "session.timezone")
+    for d in s.get("days") or []:
+        if d not in DAYS:
+            rep.add("E_SCHEMA", f"unknown day {d!r} (mon tue wed thu fri sat sun)", "session.days")
+    for w in s.get("entry_windows") or []:
+        try:
+            parse_hm(w[0]), parse_hm(w[1])
+        except (ValueError, TypeError, IndexError):
+            rep.add("E_SCHEMA", f"entry window {w!r} must be [\"HH:MM\", \"HH:MM\"]", "session.entry_windows")
+    fl = s.get("flatten")
+    at = fl.get("at") if isinstance(fl, dict) else None
+    if at:
+        try:
+            parse_hm(at)
+        except ValueError as e:
+            rep.add("E_SCHEMA", str(e), "session.flatten.at")
+    if s.get("max_hold"):
+        try:
+            parse_duration(_param(doc, s["max_hold"]))
+        except ValueError as e:
+            rep.add("E_SCHEMA", str(e), "session.max_hold")
+    weekend = isinstance(fl, dict) and fl.get("before_weekend")
+    if not at and not s.get("max_hold") and not s.get("max_hold_bars") and not weekend:
+        rep.add("E_HOLD_FOREVER", "set flatten.at, max_hold or flatten.before_weekend so nothing is held forever", "session")
+
+
+def _param(doc, v):
+    if isinstance(v, str) and v.startswith("$"):
+        return (doc.get("params") or {}).get(v[1:], v)
+    return v
+
+
+def _evolution(rep, doc):
+    ev = doc.get("evolution")
+    if not ev:
+        return
+    params = doc.get("params") or {}
+    for name, rng in (ev.get("tune") or {}).items():
+        where = f"evolution.tune.{name}"
+        if name not in params:
+            rep.add("E_TUNE_NOT_PARAM", f"{name} isn't in params", where)
+            continue
+        if not isinstance(rng, dict):
+            rep.add("E_SCHEMA", "a tune range is {min, max, step} or {choices: [...]}", where)
+            continue
+        if "choices" in rng:
+            if not isinstance(rng["choices"], list) or len(rng["choices"]) < 2:
+                rep.add("E_SCHEMA", "choices needs two or more values", where)
+            elif params[name] not in rng["choices"]:
+                rep.add("W_TUNE_DEFAULT", f"the current value {params[name]!r} isn't one of the choices", where, "warning")
+        else:
+            try:
+                lo, hi, st = float(rng["min"]), float(rng["max"]), float(rng["step"])
+                if not (lo < hi and st > 0):
+                    raise ValueError
+                if not lo <= float(params[name]) <= hi:
+                    rep.add("W_TUNE_DEFAULT", f"the current value {params[name]} is outside [{lo}, {hi}]", where, "warning")
+            except (KeyError, TypeError, ValueError):
+                rep.add("E_SCHEMA", "needs min < max and step > 0", where)
+    if ev.get("objective") and ev["objective"] not in OBJECTIVES:
+        rep.add("E_SCHEMA", f"objective must be one of {', '.join(OBJECTIVES)}", "evolution.objective")
+    for f in ev.get("optional_filters") or []:
+        if not isinstance(f, dict) or not f.get("name") or "when" not in f:
+            rep.add("E_SCHEMA", "an optional filter is {name, when, side?}", "evolution.optional_filters")
+        elif f.get("side") not in (None, "long", "short"):
+            rep.add("E_SCHEMA", "side must be long or short", f"evolution.optional_filters.{f['name']}")
+
+
+def _overrides(rep, doc):
+    m = doc.get("market") or {}
+    syms, tfs = set(m.get("symbols") or []), set(m.get("timeframes") or [])
+    for key, val in (doc.get("overrides") or {}).items():
+        mm = OVERRIDE_KEY.match(str(key))
+        if not mm or not (mm["sym"] or mm["tf"]):
+            rep.add("E_SCHEMA", f"override key {key!r} must be SYMBOL, @TF or SYMBOL@TF", f"overrides.{key}")
+            continue
+        if mm["sym"] and mm["sym"] not in syms:
+            rep.add("E_SCHEMA", f"override {key}: {mm['sym']} isn't in market.symbols", f"overrides.{key}")
+        if mm["tf"] and mm["tf"] not in tfs:
+            rep.add("E_SCHEMA", f"override {key}: {mm['tf']} isn't in market.timeframes", f"overrides.{key}")
+        for section in (val or {}):
+            if section not in OVERRIDABLE:
+                rep.add("E_SCHEMA", f"override {key}: {section} can't be overridden (only {', '.join(OVERRIDABLE)})",
+                        f"overrides.{key}.{section}")
+
+
+def _v11(rep, doc):
+    ev = doc.get("evaluation")
+    if ev is not None:
+        if not isinstance(ev, dict):
+            rep.add("E_SCHEMA", "evaluation: {entries: on_bar_close, manage: on_bar_close}", "evaluation")
+        else:
+            for k, v in ev.items():
+                if k not in ("entries", "manage"):
+                    rep.add("E_SCHEMA", f"evaluation.{k}: unknown (entries / manage)", f"evaluation.{k}")
+                elif v != "on_bar_close":
+                    rep.add("E_NOT_SUPPORTED", f"evaluation.{k}: {v!r} - only on_bar_close is built; intrabar "
+                            "evaluation needs an explicit clock and won't match bar backtests", f"evaluation.{k}")
+    if doc.get("rounding") is not None:
+        try:
+            Rounding.from_doc(doc["rounding"])
+        except (ValueError, TypeError) as e:
+            rep.add("E_SCHEMA", str(e), "rounding")
+    sh = doc.get("shadow")
+    if sh is not None and (not isinstance(sh, list) or any(x not in SHADOW for x in sh)):
+        rep.add("E_SCHEMA", f"shadow: a list of {', '.join(SHADOW)}", "shadow")
+    rq = doc.get("requirements")
+    if rq is not None:
+        if not isinstance(rq, dict) or set(rq) - {"history_bars", "ticks"}:
+            rep.add("E_SCHEMA", "requirements: {history_bars: {TF: n}, ticks: false}", "requirements")
+        else:
+            for tf, n in (rq.get("history_bars") or {}).items():
+                if tf not in ALL_TFS or not isinstance(n, int) or n < 1:
+                    rep.add("E_SCHEMA", f"requirements.history_bars.{tf}: a timeframe and a whole number", "requirements")
+            if rq.get("ticks"):
+                rep.add("E_NOT_SUPPORTED", "tick data isn't collected yet (M1 bars are the base)", "requirements.ticks")
+    ex = doc.get("examples")
+    if ex is not None and (not isinstance(ex, list) or any(not isinstance(e, dict) or not {"given", "expect"} <= set(e) for e in ex)):
+        rep.add("E_SCHEMA", "examples: a list of {name, given: {...}, expect: {long|short: signal | {rejected_at: X}}}", "examples")
+
+
+def _times(rep, doc):
+    """E_TF_TIME: a time anchor must be a bar close on every trading timeframe."""
+    tfs = [t for t in ((doc.get("market") or {}).get("timeframes") or []) if t in TF_MINUTES]
+    anchors = []
+    for name, spec in (doc.get("indicators") or {}).items():
+        if not isinstance(spec, dict):
+            continue
+        fn = spec.get("fn")
+        if fn == "session_range":
+            anchors += [(f"indicators.{name}.start", spec.get("start"))]
+            if spec.get("end"):
+                anchors.append((f"indicators.{name}.end", spec["end"]))
+        elif fn == "price_at":
+            anchors.append((f"indicators.{name}.time", spec.get("time")))
+    texts = []
+    for sec in ("filters", "open", "close", "states", "learn"):
+        texts.append(yaml.safe_dump(doc.get(sec)))
+    for m in re.finditer(r'time_is\(\s*["\']?([^"\')]+)["\']?\s*\)', "\n".join(texts)):
+        anchors.append(("time_is", m.group(1)))
+    params = doc.get("params") or {}
+    choices = {k: (v.get("choices") or []) for k, v in ((doc.get("evolution") or {}).get("tune") or {}).items()
+               if isinstance(v, dict)}
+    for where, v in anchors:
+        values = [v]
+        if isinstance(v, str) and v.startswith("$"):
+            values = [params.get(v[1:])] + list(choices.get(v[1:], []))
+        for x in values:
+            try:
+                minute = parse_hm(str(x))
+            except ValueError:
+                continue
+            for tf in tfs:
+                if TF_MINUTES[tf] <= 60 and minute % TF_MINUTES[tf]:
+                    rep.add("E_TF_TIME", f"{x} is never a bar close on {tf}", where)
+
+
+def _synthetic_run(rep, doc, compiled: list[Track], days: int):
+    seen_mirror = set()
+    for tr in compiled:
+        try:
+            data = synthetic.data_for(tr.symbol, tr.needed_tfs(), days=days)
+            tr.prepare(data)
+            tr.scan()
+        except InsufficientData as e:
+            rep.add("W_DATA", str(e), level="warning")
+            continue
+        except (SpecError, ExprError) as e:
+            rep.add(getattr(e, "code", "E_EXPR"), str(e), getattr(e, "path", ""))
+            continue
+        except Exception as e:                                                 # noqa: BLE001
+            rep.add("E_RUNTIME", f"{tr.symbol}@{tr.tf}: {type(e).__name__}: {e}")
+            continue
+        two_sided = ("long" in tr.sides and ("short" in tr.sides or tr.mirror))
+        if two_sided and tr.tf not in seen_mirror:
+            seen_mirror.add(tr.tf)
+            res = mirror_test(doc, tr.symbol, tr.tf, data)
+            if not res.ok:
+                first = res.mismatches[0]
+                msg = (f"{tr.symbol}@{tr.tf}: long and short decisions differ on mirrored prices in "
+                       f"{len(res.mismatches)} of {res.compared} cases (first at bar {first[0]}: {first[1]} {first[2]} {first[3]})")
+                if tr.mirror:
+                    rep.add("E_MIRROR", msg + " - the engine itself isn't symmetric")
+                else:
+                    rep.add("W_ASYMMETRIC", msg + "; fine if intended, otherwise one side has a rule the other lacks",
+                            level="warning")
+
+
+# ---------------- examples (golden tests) ----------------
+def example_env(track: Track, given: dict) -> Env:
+    vals: dict[str, list[float]] = {}
+
+    def num(k, v):
+        if isinstance(v, bool):
+            return 1.0 if v else 0.0
+        if isinstance(v, (int, float)):
+            return float(v)
+        if isinstance(v, str) and v in ("long", "short", "none"):
+            return {"long": 1.0, "short": -1.0, "none": 0.0}[v]
+        raise ValueError(f"{k}: {v!r} must be a number (or long/short/none)")
+
+    minute = weekday = None
+    for k, v in given.items():
+        if k == "time":
+            minute = parse_hm(str(v))
+            continue
+        if k == "weekday":
+            weekday = DAYS.index(str(v))
+            continue
+        if isinstance(v, dict):
+            for sub, x in v.items():
+                key = f"{k}@{sub}" if sub in ALL_TFS else f"{k}.{sub}"
+                vals[key] = [num(key, y) for y in (x if isinstance(x, list) else [x])]
+        else:
+            vals[k] = [num(k, y) for y in (v if isinstance(v, list) else [v])]
+    for k in list(vals):                                   # name@<trading tf> and the plain name are the same values
+        base, _, tf = k.partition("@")
+        if tf == track.tf:
+            vals.setdefault(base, vals[k])
+        elif not tf and f"{k}@{track.tf}" in track.scope.series:
+            vals.setdefault(f"{k}@{track.tf}", vals[k])
+    unknown = [k for k in vals if k not in track.scope.series and k.split("@")[0] not in track.scope.series]
+    if unknown:
+        raise ValueError(f"unknown names in given: {', '.join(unknown)}")
+    n = max([2] + [len(v) for v in vals.values()])
+    series = {}
+    for k in track.scope.series:
+        v = vals.get(k)
+        if v is None:
+            series[k] = np.full(n, NAN)
+        else:
+            full = list(reversed(v))                                   # given newest first
+            series[k] = np.array([full[0]] * (n - len(full)) + full, dtype=np.float64)
+    env = Env(series, n, minute=np.full(n, -1 if minute is None else minute),
+              weekday=np.full(n, -1 if weekday is None else weekday), point=track.point, pip=track.pip,
+              close=series["close"])
+    for name, st in track.states:
+        if name in vals:
+            continue
+        if "value" in st:
+            env.series[name] = np.asarray(st["value"].cached(env), dtype=np.float64) * np.ones(n)
+        else:
+            lo, sh = truth(st["long"].cached(env) * np.ones(n)), truth(st["short"].cached(env) * np.ones(n))
+            env.series[name] = np.where((lo == 1) & (sh != 1), 1.0, np.where((sh == 1) & (lo != 1), -1.0,
+                                        np.where(np.isnan(lo) | np.isnan(sh), NAN, 0.0)))
+    for side in track.sides.values():
+        for stg in side["stages"]:
+            track._stage_values(env, stg)
+    return env
+
+
+def explain(track: Track, side: str, env: Env) -> str:
+    """'signal', or the name of the first rule that said no (trigger, a filter or a stage)."""
+    s, i, st = track.sides[side], env.n - 1, {"position": 0, "trades_today": 0}
+    if s["trigger"] is not None and s["trigger"].at(env, i, st) != 1.0:
+        return "trigger"
+    for name, node in track.filters[side]:
+        if node.at(env, i, st) != 1.0:
+            return name
+    for stg in s["stages"]:
+        if track._stage_pass(env, stg, i) != 1.0:
+            return stg["name"]
+    return "signal"
+
+
+def _examples(rep, doc, track: Track):
+    for k, ex in enumerate(doc.get("examples") or []):
+        name = ex.get("name") or f"example {k + 1}"
+        try:
+            env = example_env(track, ex.get("given") or {})
+        except (ValueError, KeyError) as e:
+            rep.add("E_EXAMPLE", f"{name}: {e}", f"examples[{k}]")
+            continue
+        for side, want in (ex.get("expect") or {}).items():
+            if side not in SIDES:
+                rep.add("E_EXAMPLE", f"{name}: expect has long / short, not {side!r}", f"examples[{k}]")
+                continue
+            if side not in track.sides:
+                rep.add("E_EXAMPLE", f"{name}: the {side} side " + ("mirrors long; write the example for long" if track.mirror
+                        else "doesn't exist"), f"examples[{k}]")
+                continue
+            want_s = "signal" if want == "signal" else (want or {}).get("rejected_at") if isinstance(want, dict) else None
+            if want_s is None:
+                rep.add("E_EXAMPLE", f"{name}: expect.{side} is signal or {{rejected_at: <rule>}}", f"examples[{k}]")
+                continue
+            try:
+                got = explain(track, side, env)
+            except ExprError as e:
+                rep.add("E_EXAMPLE", f"{name}: {e}", f"examples[{k}]")
+                continue
+            if got != want_s:
+                rep.add("E_EXAMPLE", f"{name}: expected {side} " + ("signal" if want_s == "signal" else f"rejected at {want_s}") +
+                        ", got " + ("signal" if got == "signal" else f"rejected at {got}"), f"examples[{k}]")
+
+
+def validate_paths(paths, **kw) -> list[Report]:
+    files: list[Path] = []
+    for p in map(Path, paths):
+        if p.is_dir():
+            files += sorted(f for f in p.rglob("*.tsf.yaml") if "_inbox" not in f.parts or p.name == "_inbox")
+        else:
+            files.append(p)
+    return [validate_file(f, **kw) for f in files]

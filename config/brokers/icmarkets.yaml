@@ -1,7 +1,10 @@
 # Logical symbol (used in strategy files) -> broker symbol.
-# Check names in MT5 Market Watch (right-click > Show All) and fix them here.
-# `pytest tests/live -m live` verifies every entry against the real terminal.
-broker: IC Markets (Raw Spread, MT5)
+# The names are the cTrader ones. Check them with `tradelab broker symbols icmarkets`
+# (it fixes wrong names) or in cTrader's symbol search, and correct them here.
+broker: IC Markets (Raw Spread, cTrader)
+adapter: icmarkets
+platform: ctrader
+env_prefix: ICMARKETS          # ICMARKETS_ACCOUNT_ID, ICMARKETS_ENV in .env
 account_mode: hedging
 symbols:
   EURUSD: EURUSD

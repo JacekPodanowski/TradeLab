@@ -5,9 +5,9 @@
  "review_open": 3,
  "components": [
   {
-   "name": "MT5 bridge",
+   "name": "Broker",
    "state": "ok",
-   "detail": "connected · 42 ms"
+   "detail": "IC Markets demo · 42 ms"
   },
   {
    "name": "Trader",

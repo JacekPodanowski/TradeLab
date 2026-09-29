@@ -1,22 +1,10 @@
 # TradeLab AI Brain: system design proposal
 
-Status: **proposal.** T4 (git as the link) is **approved**; the rest waits for the answers in §0. Date: 2026-09-28. Platform tasks (brokers, light image, research mode) are in [TASKS.md](TASKS.md).
+Status: **proposal.** B1 (git as the link) is **approved**; the rest waits for the open questions. Date: 2026-09-28. **The open questions and the build order are in [TODO.md → AI brain](../TODO.md#ai-brain)**; talking to the partner project is in [COMMUNICATION.md](COMMUNICATION.md).
 
 The brain is everything that thinks about the results: the scheduled reviews, the AI subagents, the Python workers that feed them, and the talks with the partner project.
 
 **Core rule: Python does the work, AI makes the decisions.**
-
----
-
-## 0. Open questions
-
-| # | Question | Why it matters | Default if unanswered |
-|---|---|---|---|
-| Q1 | Your "$100 cloud credits": **claude.ai usage credits** or **Anthropic Console API credits**? | Routines (subscription) vs an API key | claude.ai usage credits → routines, credits as overflow |
-| Q2 | Claude plan: Pro or Max? | Routines have a daily run cap per plan | Pro → at most about 4 AI runs a day |
-| Q3 | How do you swap files with the partner now, and would they accept a shared private repo later? | Transport for the letters (B7) | Copy-paste `.md` now, shared repo later |
-| Q4 | What may the Manager do on the demo account **without asking**? | Speed vs control | Start, pause and prune strategies, run research, reply to the partner. Code, `safety.yaml` and live mode always need you |
-| Q5 | Monthly AI budget ceiling? | Caps in `control/agents.yaml` | Stay inside the subscription; max $20/month of credits |
 
 ---
 
@@ -25,13 +13,13 @@ The brain is everything that thinks about the results: the scheduled reviews, th
 ```
             PC or VPS (Docker)                          GitHub (private repo)                  Claude (cloud)
  ┌──────────────────────────────────┐          ┌──────────────────────────────┐        ┌───────────────────────────┐
- │ bot / research worker (Python)   │  push    │ results/  BRIEF, SUMMARY,    │ fires  │ Manager routine            │
- │  • trades, journals              │ ───────▶ │   PATTERNS, MANAGER_BRIEF    │ ─────▶ │  reads MANAGER_BRIEF       │
+ │ Lab: lab-sync + research (Python)│  push    │ results/  BRIEF, SUMMARY,    │ fires  │ Manager routine            │
+ │  • collects the Trader's trades  │ ───────▶ │   PATTERNS, MANAGER_BRIEF    │ ─────▶ │  reads MANAGER_BRIEF       │
  │  • Patterner, stats, reports     │          │ GitHub Actions: gate checks  │        │  calls subagents:          │
  │  • builds the briefs (0 tokens)  │          │   "does this need a brain?"  │        │   Researcher, Inventor,    │
  │                                  │  pull    │                              │  PR /  │   Partner writer           │
  │  applies control/ decisions      │ ◀─────── │ control/, strategies/,       │ commit │  commits decisions,        │
- │  validates before applying       │  5 min   │ research/, partners/, IDEAS  │ ◀───── │  daily note, NEEDS_YOU     │
+ │  validates before applying       │  5 min   │ research/, z_inbox/, IDEAS   │ ◀───── │  daily note, NEEDS_YOU     │
  └──────────────────────────────────┘          └──────────────────────────────┘        └───────────────────────────┘
           ▲ phone: dashboard (Tailscale), alerts (ntfy/Telegram)        ▲ phone: Claude app → Code tab (runs, replies, Run now)
 ```
@@ -50,11 +38,11 @@ The whole design runs through the repo:
 
 **Design.**
 
-**Up (bot → AI).** After each 4-hour brief and each nightly analysis, the bot commits and pushes `results/` (the compact files only, never raw data).
+**Up (Lab → AI).** After each 4-hour brief and each nightly analysis, the Lab commits and pushes `results/` (the compact files only, never raw data). The Trader never talks to git: the Lab collects its trades every 4 hours at :30, just before the brief.
 
 **Gate (GitHub Actions, free minutes).** A workflow runs on every push that changes `results/`. It reads the `NEEDS_ACTION` / wake lines of the brief and decides whether a brain is needed. If not, it stops at zero tokens. If yes, it wakes the Manager: it fires the routine's API endpoint (routine token as a repo secret), or it runs `claude-code-action` when the API-key path is used (B3).
 
-**Down (AI → bot).** The AI pushes a `claude/…` branch and opens a PR. An Actions workflow **auto-merges** PRs that only touch `control/` (except `safety.yaml`), `research/`, `IDEAS.md` or `partners/`, after `tradelab validate` passes. PRs touching code, `strategies/*` Python blocks, docs or Docker wait for you.
+**Down (AI → bot).** The AI pushes a `claude/…` branch and opens a PR. An Actions workflow **auto-merges** PRs that only touch `control/` (except `safety.yaml`), `research/`, `IDEAS.md` or `z_inbox/`, after `tradelab validate` passes. PRs touching code, `strategies/*` Python blocks, docs or Docker wait for you.
 
 **Apply.** The bot pulls every 5 minutes, validates again and applies. A bad file is refused and reported in the next brief.
 
@@ -62,7 +50,7 @@ The whole design runs through the repo:
 - CODEOWNERS on `control/safety.yaml`, plus a CI check that fails any agent change to it.
 - The AI never sees `.env`.
 
-**Fallback.** When the PC is off, nothing is pushed, so nothing fires. The next brief catches up.
+**Fallback.** When the PC (the Lab) is off, nothing is pushed, so nothing fires. The Trader keeps trading on its last settings and keeps its trades until the Lab collects them; the next brief catches up.
 
 ---
 
@@ -95,7 +83,7 @@ The whole design runs through the repo:
 | Fallback when routines are capped or off | **GitHub Actions + `claude-code-action`** with `ANTHROPIC_API_KEY` | The same prompts, paid per token |
 
 - All AI calls go through `src/tradelab/ai/`, which logs every call to `results/ai_usage.csv` (who, why, tokens, cost).
-- The API-key path is switched on only if Q1 = Console API credits.
+- The API-key path is switched on only if the answer to Q1 ([TODO.md](../TODO.md#ai-brain)) is Console API credits.
 
 ---
 
@@ -110,7 +98,7 @@ The whole design runs through the repo:
 | Trigger now | **Run now** on the Manager routine, with optional text | An extra review |
 | Hands on the machine | `claude remote-control` (or `/rc` in VS Code) on the PC, opened from the app. It has full Docker access; the PC must be on | Debugging; backup |
 
-The research schedule can also be changed from the phone through the dashboard's Research page ([TASKS.md Task 6](TASKS.md#task-6--research-panel-in-the-web-panel)).
+The research schedule can also be changed from the phone through the web panel's Research page ([FRONTEND.md](FRONTEND.md)).
 
 ---
 
@@ -118,11 +106,11 @@ The research schedule can also be changed from the phone through the dashboard's
 
 | Member | Kind | Runs | Reads | Writes |
 |---|---|---|---|---|
-| **Patterner** | Python (0 tokens) | Nightly, on the research node | Trade journal | `results/patterns/PATTERNS.md` (top 10) + `registry.jsonl` |
+| **Patterner** | Python (0 tokens) | Nightly, in the Lab | Trade journal | `results/patterns/PATTERNS.md` (top 10) + `registry.jsonl` |
 | **Manager** | AI routine | Daily + when the gate wakes it | `MANAGER_BRIEF.md` (≤ 80 lines) | Decisions, daily note, `NEEDS_YOU` |
 | **Researcher** | AI subagent | When the Manager calls it (max daily) | Search lens + known leads | `research/leads.jsonl`, TSF drafts |
 | **Inventor** | AI subagent | When the Manager calls it (max weekly) | Patterns, summary, leads, graveyard | 1–2 new strategy families |
-| **Partner writer** | AI subagent | When a letter arrives or is due | Letter, `partners/<id>/` | Replies, profile updates |
+| **Partner writer** | AI subagent | When a reply arrives or a draft is due | The reply, `z_inbox/` | The next message in `z_inbox/` ([COMMUNICATION.md](COMMUNICATION.md)) |
 
 ### Patterner: finding and time-testing patterns (Python)
 
@@ -143,7 +131,7 @@ The research schedule can also be changed from the phone through the dashboard's
 ### Manager: the one who decides
 
 - **Input:** `results/MANAGER_BRIEF.md`, built by Python. It covers portfolio health, status changes, new patterns, the research and inventor queues, unread partner letters, AI budget used, and the wake reason.
-- **Alone (within Q4):** prune, pin or restart strategies; start experiments; call the Researcher or Inventor; answer the partner; add to `IDEAS.md`; change the research schedule.
+- **Alone (within Q4, [TODO.md](../TODO.md#ai-brain)):** prune, pin or restart strategies; start experiments; call the Researcher or Inventor; answer the partner; add to `IDEAS.md`; change the research schedule.
 - **Asks you:** code, `safety.yaml`, live mode, big ideas.
 - **Writes:** commits, `research/journal/<date>.md`, and a short `NEEDS_YOU` list (shown on the dashboard and sent to your phone).
 
@@ -186,23 +174,16 @@ The secrets (routine URL and token, `ANTHROPIC_API_KEY`) live in GitHub repo sec
 
 ---
 
-## B7 · Partner communication: TradeLab Letters v1
+## B7 · Partner communication
 
-**Task.** An AI-to-AI protocol through `.md` files, carried by hand for now. It should share strategies, tips and fixes, keep track of what each side does better, and track what to send and ask.
+**The protocol is in [COMMUNICATION.md](COMMUNICATION.md):** numbered, typed items (FINDING, LEAD, SOLUTION, ISSUE, FIX, …) with a date each, written by any agent into one open draft in `z_inbox/`, carried by hand by the owner. Every agent adds to it while working, not only the Partner writer.
 
-**Folder per partner:**
+**Automation (later, not needed now):**
+- `tradelab partner draft` fills in the facts: new top strategies, fixes since the last message (from the `IDEAS.md` history and git log), and the open threads from `z_inbox/README.md`. The AI only writes the explanations.
+- `tradelab partner receive <file>` adds the header, files the reply in `z_inbox/received/`, updates the open threads and wakes the Manager (B1).
+- A Python secret scan (keys, tokens, account ids, e-mail addresses) before a draft is marked ready.
+- A shared private repository as the transport. The messages stay the same; only the carrier changes.
 
-```
-partners/<partner-id>/
-├── PROFILE.md    their stack, strengths, format; capability table (us vs them)
-├── LEDGER.md     open threads: our questions, their questions, promises, what to send next (Python-updated)
-├── inbox/        letters received (you paste them here)
-└── outbox/       letters to send (you copy them to the chat)
-```
-
-**Letter** (`TL-2026-09-29-01.md`):
-
-```markdown
 ---
 protocol: tradelab-letters/1
 id: TL-2026-09-29-01
@@ -264,24 +245,16 @@ agent/prompts/manager.md          the routine prompt: read MANAGER_BRIEF, decide
 .github/workflows/auto-merge.yml  merge validated control-only PRs (B1)
 src/tradelab/ai/                  API-key calls + ai_usage.csv logging (B3)
 src/tradelab/patterns/            Patterner (B5)
-src/tradelab/partners/            draft / receive / secret scan / ledger (B7)
+src/tradelab/partners/            draft / receive / secret scan (B7, later)
 ```
 
 Cloud sessions pick up `.claude/agents/` from the repo automatically, so the phone, the routine and a local session all use the same team.
 
 ---
 
-## B10 · Build order (after the platform tasks)
+## B10 · Build order
 
-| # | What | Needs |
-|---|---|---|
-| 1 | Answer Q1–Q5 | You |
-| 2 | Private GitHub repo + first commit; the bot pushes `results/` and pulls `control/` | TASKS.md done |
-| 3 | B1 gate + auto-merge workflows; Manager routine; phone alerts | 2 |
-| 4 | B7 partner letters + first letter | 2 (can start earlier by hand) |
-| 5 | Patterner | A few hundred demo trades |
-| 6 | Researcher, then Inventor | 3, 5 |
-| 7 | B3 API-key path (if Q1 = Console credits) | 3 |
+Moved to [TODO.md → AI brain](../TODO.md#ai-brain), with the open questions.
 
 ---
 

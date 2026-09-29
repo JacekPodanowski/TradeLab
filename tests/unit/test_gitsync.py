@@ -1,0 +1,100 @@
+"""The Lab <-> GitHub link against a local bare repository (no network, no GitHub)."""
+import subprocess
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+import pytest
+
+from tradelab.gitsync import GitError, GitLink, GitSettings, _env, _mask_url, publish, pull, status
+
+UTC = timezone.utc
+
+
+def sh(cwd, *args):
+    return subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True, check=True).stdout.strip()
+
+
+@pytest.fixture
+def repos(tmp_path, monkeypatch):
+    for k, v in {"GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@x", "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@x"}.items():
+        monkeypatch.setenv(k, v)
+    bare = tmp_path / "remote.git"
+    sh(tmp_path, "init", "--bare", "-b", "main", str(bare))
+    lab, other = tmp_path / "lab", tmp_path / "other"
+    for d in (lab, other):
+        sh(tmp_path, "clone", "-q", str(bare), str(d))
+        sh(d, "checkout", "-q", "-B", "main")
+    (lab / "README.md").write_text("x")
+    (lab / "control").mkdir()
+    (lab / "control" / "bot.yaml").write_text("git: {publish: true, pull: true}\n")
+    sh(lab, "add", ".")
+    sh(lab, "commit", "-q", "-m", "init")
+    sh(lab, "push", "-q", "origin", "main")
+    sh(other, "pull", "-q", "origin", "main")
+    return lab, other, bare
+
+
+def test_publish_commits_only_results_and_pushes(repos):
+    lab, other, bare = repos
+    s = GitSettings("origin", "main", "")
+    (lab / "results").mkdir()
+    (lab / "results" / "BRIEF.md").write_text("brief")
+    (lab / "notes.txt").write_text("private work in progress")
+    r = publish(lab, "results: test", ["results"], s)
+    assert r["committed"] and r["files"] == 1 and r["pushed"]
+    assert sh(bare, "log", "-1", "--format=%s", "main") == "results: test"
+    assert "notes.txt" not in sh(bare, "ls-tree", "-r", "--name-only", "main")      # only results/ went up
+    assert publish(lab, None, ["results"], s)["committed"] is None                    # nothing changed -> no commit
+
+
+def test_pull_is_fast_forward_only(repos):
+    lab, other, bare = repos
+    s = GitSettings()
+    (other / "control" / "bot.yaml").write_text("git: {publish: true, pull: true}\n# from the AI\n")
+    sh(other, "commit", "-qam", "control: AI change")
+    sh(other, "push", "-q", "origin", "main")
+    r = pull(lab, s)
+    assert r["changed"] and "from the AI" in (lab / "control" / "bot.yaml").read_text()
+    # diverged history: never merged or rewritten, an error instead
+    (other / "README.md").write_text("theirs")
+    sh(other, "commit", "-qam", "theirs")
+    sh(other, "push", "-q", "origin", "main")
+    (lab / "README.md").write_text("ours")
+    sh(lab, "commit", "-qam", "ours")
+    with pytest.raises(GitError):
+        pull(lab, s)
+    assert (lab / "README.md").read_text() == "ours"
+
+
+def test_the_token_goes_only_into_an_environment_header():
+    env = _env(GitSettings("origin", "main", "ghp_secret123"))
+    assert env["GIT_CONFIG_KEY_0"] == "http.https://github.com/.extraheader"
+    assert "ghp_secret123" not in env["GIT_CONFIG_VALUE_0"] and env["GIT_CONFIG_VALUE_0"].startswith("AUTHORIZATION: basic ")
+    assert "GIT_TOKEN" not in env and env["GIT_TERMINAL_PROMPT"] == "0"
+    assert "GIT_CONFIG_COUNT" not in _env(GitSettings())
+    assert _mask_url("https://user:tok@github.com/a/b.git") == "https://***@github.com/a/b.git"
+
+
+def test_status_and_the_worker_clock(repos, monkeypatch):
+    lab, other, bare = repos
+    st = status(lab, GitSettings())
+    assert st["repo"] and st["branch"] == "main" and st["ahead"] == 0 and st["token"] is False
+    (lab / "results").mkdir()
+    (lab / "results" / "x.md").write_text("1")
+    link = GitLink(lab, env={})
+    t0 = datetime(2026, 9, 29, 12, tzinfo=UTC)
+    done = link.tick(t0)
+    assert "git:publish" in done
+    (lab / "results" / "x.md").write_text("2")
+    assert "git:publish" not in link.tick(t0 + timedelta(minutes=10))              # at most hourly
+    assert "git:publish" in link.tick(t0 + timedelta(minutes=61))
+    (lab / "control" / "bot.yaml").write_text("git: {publish: false, pull: false}\n")
+    assert link.tick(t0 + timedelta(hours=5)) == {}                                  # switched off -> nothing
+
+
+def test_a_failure_is_reported_once(repos):
+    lab, other, bare = repos
+    link = GitLink(lab, env={"GIT_REMOTE": str(Path(bare).parent / "missing.git")})
+    t0 = datetime(2026, 9, 29, 12, tzinfo=UTC)
+    assert "git:error" in link.tick(t0)
+    assert "git:error" not in link.tick(t0 + timedelta(hours=2))

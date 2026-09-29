@@ -1,0 +1,14 @@
+<div class="card rs-status" id="researchStatus" hx-get="/p/research/status" hx-trigger="every 10s" hx-swap="outerHTML">
+  <div class="card-h"><h2>Research mode</h2><span class="hint">{{ st.source }}</span></div>
+  <div class="rs-big"><span class="dot {{ 'live' if st.on else 'off' }}"></span><b>{{ "ON" if st.on else "PAUSED" }}</b></div>
+  <div class="rs-why">{{ st.reason }}{% if st.next_change_local %} · {{ "stops" if st.on else "resumes" }} {{ st.next_change_local }}{% endif %}</div>
+  {% if worker_stale %}
+  <div class="rs-job warn">The research worker isn't reporting{% if worker %} (last seen {{ worker.updated_at | daytime }} UTC){% endif %}. Is the <span class="num">research</span> service running?</div>
+  {% elif worker.current_job %}
+  {% set p = (worker.current_job.progress or 0) * 100 %}
+  <div class="rs-job"><div>{{ worker.current_job.title }}</div>
+    <div class="cap"><div class="meter"><i style="width:{{ p }}%"></i></div><span class="num">{{ "%.0f" | format(p) }}%</span></div></div>
+  {% elif worker.idle_reason %}
+  <div class="rs-job muted">{{ worker.idle_reason }}</div>
+  {% endif %}
+</div>

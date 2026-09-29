@@ -7,3 +7,4 @@ __pycache__/
 backups/
 vendor/
 *.egg-info/
+deploy/trader/.env

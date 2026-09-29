@@ -12,10 +12,17 @@
 {% macro status_parts(st, oob=False) %}
 {% set label = {"running": "Running", "degraded": "Degraded"}.get(st.state, "Stopped") %}
 {% set dot = {"running": "live", "degraded": "warn"}.get(st.state, "off") %}
+{# the pill's width comes from a hidden copy of its widest content; what is really shown sits centred on top of it #}
+{% if not oob %}<span class="st-grid"><span class="st-ghost" aria-hidden="true"><span class="dot"></span><span class="lbl">Degraded</span><span class="chip">demo</span></span><span class="st-row">{% endif %}
 <span id="statusDot" class="dot {{ dot }}"{{ oob_attr(oob) }}></span>
 <span id="statusLbl" class="lbl" data-state="{{ st.state }}"{{ oob_attr(oob) }}>{{ label }}</span>
-<span id="hb" class="sub"{% if st.heartbeat_age_s is not none %} data-age="{{ st.heartbeat_age_s }}"{% endif %}{{ oob_attr(oob) }}>{% if st.heartbeat_age_s is not none %}heartbeat {{ st.heartbeat_age_s }}s ago{% else %}no heartbeat{% endif %}</span>
 <span id="modeChip" class="chip"{{ oob_attr(oob) }}>{{ st.mode or "" }}</span>
+{% if not oob %}</span></span>{% endif %}
+{% endmacro %}
+
+{# next to the popover's "System" title: OK while the Trader's heartbeat is fresh, else ERROR #}
+{% macro hb_state(ok, oob=False) %}
+<span id="hbState" class="hb-state{{ '' if ok else ' err' }}" title="Trader heartbeat"{{ oob_attr(oob) }}>{{ "OK" if ok else "ERROR" }}</span>
 {% endmacro %}
 
 {% macro status_kv(st, oob=False) %}
@@ -26,6 +33,23 @@
   <span class="k empty">No status from the bot yet.</span><span></span>
   {% endfor %}
 </div>
+{% endmacro %}
+
+{# meditation: the data the button's countdown runs from (the button itself stays, so the digits roll smoothly) #}
+{% macro med_data(med, oob=False) %}
+<span id="medData" hidden{% if med %} data-left="{{ med.left_s }}" data-until="{{ med.until }}"{% endif %}{{ oob_attr(oob) }}></span>
+{% endmacro %}
+
+{# the meditation button's two icons, stacked and cross-faded: zzz (idle: start) and a sunrise (meditating: wake up) #}
+{% macro med_icons() %}
+<span class="med-ic" aria-hidden="true">
+  <svg class="ic-sleep" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 12.5h7l-7 7.5h7"/><path d="M12.5 6.5h5l-5 5.2h5"/><path d="M18.5 2.5h3l-3 3.4h3"/>
+  </svg>
+  <svg class="ic-wake" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2.5 19.5h19"/><path d="M7 19.5a5 5 0 0 1 10 0"/><path d="M12 8.5v2.2"/><path d="M5.5 11.8l1.5 1.5"/><path d="M18.5 11.8L17 13.3"/><path d="M2.8 16h1.9"/><path d="M19.3 16h1.9"/>
+  </svg>
+</span>
 {% endmacro %}
 
 {% macro review_badge(n, oob=False) %}

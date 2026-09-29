@@ -1,0 +1,155 @@
+"""Research page (TODO.md Task 6) and Trader page (Task 4): render, write control/research.yaml, commit only it."""
+import json
+import re
+import subprocess
+
+import pytest
+import yaml
+
+from .conftest import check_shape
+
+HX = {"HX-Request": "true"}
+
+
+@pytest.fixture
+def repo(tmp_path):
+    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    d = tmp_path / "strategies" / "alpha"
+    d.mkdir(parents=True)
+    (d / "v1.tsf.yaml").write_text("meta: {id: alpha, version: 1}\nmarket: {symbols: [EURUSD], timeframes: [H1]}\n")
+    (tmp_path / "control").mkdir()
+    (tmp_path / "unrelated.txt").write_text("x")
+    return tmp_path
+
+
+@pytest.fixture
+def rc_client(make_client, repo):
+    return make_client(repo_root=repo)
+
+
+def research_yaml(repo):
+    return yaml.safe_load((repo / "control/research.yaml").read_text())
+
+
+def test_nav_has_trader_and_research(client):
+    html = client.get("/").text
+    assert 'href="#trader"' in html and 'href="#research"' in html
+
+
+def test_research_page_renders(rc_client):
+    html = rc_client.get("/p/research").text
+    for needle in ("Research mode", "ON", "default on", "Quick actions", "This week", "Recurring windows",
+                   "One-off windows", "Backfill", "alpha", "Run next", 'hx-trigger="every 10s"', "isn't reporting"):
+        assert needle in html, needle
+    assert html.count('class="wk-row"') == 7
+
+
+def test_pause_writes_the_file_and_commits_only_it(rc_client, repo):
+    res = rc_client.post("/p/research/override", data={"state": "off", "duration": "3h"}, headers=HX)
+    assert res.status_code == 200 and "PAUSED" in res.text and "Saved" in res.text
+    assert research_yaml(repo)["override"]["state"] == "off"
+    log = subprocess.run(["git", "-C", str(repo), "log", "--name-only", "--format=%s"], capture_output=True, text=True).stdout
+    assert "research: pause by hand (owner, web panel)" in log and "unrelated.txt" not in log
+    assert "PAUSED" not in rc_client.post("/p/research/override/clear", headers=HX).text.split("rs-big")[1][:80]
+
+
+def test_meditate_pauses_research_for_two_hours_and_ends_early(rc_client, repo):
+    res = rc_client.post("/p/meditate", data={"on": "true"}, headers=HX)
+    assert res.status_code == 200
+    med = re.search(r'id="medData" hidden data-left="(\d+)" data-until="[^"]+" hx-swap-oob="true"', res.text)
+    assert med and 7190 <= int(med.group(1)) <= 7200
+    o = research_yaml(repo)["override"]
+    assert o["state"] == "off" and o["why"] == "meditate" and "until" in o
+    assert "meditating until" in rc_client.get("/p/research").text
+    log = subprocess.run(["git", "-C", str(repo), "log", "--name-only", "--format=%s"], capture_output=True, text=True).stdout
+    assert "research: meditate 2 h (owner, web panel)" in log
+    res = rc_client.post("/p/meditate", data={"on": "false"}, headers=HX)
+    assert 'id="medData" hidden hx-swap-oob="true"' in res.text and research_yaml(repo)["override"] is None
+
+
+def test_ending_meditation_leaves_an_ordinary_pause_alone(rc_client, repo):
+    rc_client.post("/p/research/override", data={"state": "off", "duration": "3h"}, headers=HX)
+    rc_client.post("/p/meditate", data={"on": "false"}, headers=HX)
+    assert research_yaml(repo)["override"]["state"] == "off"
+    assert rc_client.post("/p/meditate", data={"on": "true"}).status_code == 403
+
+
+def test_meditate_json_api(rc_client, repo):
+    assert rc_client.post("/api/research/meditate").json()["meditation"]["left_s"] > 7000
+    assert rc_client.delete("/api/research/meditate").json()["meditation"] is None
+
+
+def test_windows_add_and_delete(rc_client, repo):
+    res = rc_client.post("/p/research/windows", data={"days": ["mon", "tue"], "start": "09:00", "end": "16:00"}, headers=HX)
+    assert "w1" in res.text
+    assert research_yaml(repo)["windows"][0]["days"] == ["mon", "tue"]
+    rc_client.post("/p/research/windows", data={"date": "2030-01-02", "start": "16:00", "end": "22:00", "state": "on"}, headers=HX)
+    assert research_yaml(repo)["once"][0]["id"] == "o1"
+    rc_client.post("/p/research/windows/w1/delete", headers=HX)
+    assert research_yaml(repo)["windows"] == []
+
+
+def test_invalid_input_shows_an_error_and_changes_nothing(rc_client, repo):
+    res = rc_client.post("/p/research/windows", data={"days": ["mon"], "start": "25:00", "end": "16:00"}, headers=HX)
+    assert res.status_code == 200 and "err" in res.text and "not a time of day" in res.text
+    assert not (repo / "control/research.yaml").exists()
+    assert rc_client.post("/p/research/windows", data={"start": "09:00", "end": "10:00"}, headers=HX).text.count("pick at least one day")
+
+
+def test_htmx_posts_need_the_panel(rc_client):
+    assert rc_client.post("/p/research/override", data={"state": "off"}).status_code == 403
+
+
+def test_json_api(rc_client, repo):
+    data = rc_client.get("/api/research").json()
+    check_shape(data, {"config": {"timezone": str, "default": str, "windows": list, "once": list},
+                       "state": {"state": str, "on": bool, "reason": str, "source": str},
+                       "backfill": {"rows": list, "cells": int, "totals": dict, "engine": bool}, "worker_stale": bool})
+    assert rc_client.post("/api/research/override", json={"state": "off", "until": "2099-01-01T10:00"}).json()["state"]["on"] is False
+    assert rc_client.delete("/api/research/override").json()["state"]["on"] is True
+    got = rc_client.post("/api/research/windows", json={"days": ["sat", "sun"], "start": "10:00", "end": "12:00"}).json()
+    assert got["config"]["windows"][0]["id"] == "w1"
+    assert rc_client.delete("/api/research/windows/w1").json()["config"]["windows"] == []
+    assert rc_client.put("/api/research/default", json={"default": "off"}).json()["config"]["default"] == "off"
+    assert rc_client.put("/api/research/default", json={"default": "maybe"}).status_code == 422
+    assert rc_client.post("/api/research/windows", json={"days": ["mon"], "start": "10:00", "end": "10:00"}).status_code == 422
+    assert rc_client.post("/api/research/backfill/priority", json={"strategy": "alpha", "version": 1}).json()["priority"] == ["alpha@v1"]
+    assert rc_client.put("/api/research/default", json={"default": "on"}, headers={"Origin": "https://evil.example"}).status_code == 403
+
+
+def test_backfill_grid_renders_from_state(rc_client, repo):
+    state = {"cells": {f"alpha@v1|EURUSD|H1|{p}": {"state": "done", "summary": {"r": 2.5, "trades": 7},
+                                                  "period_end": None} for p in ("1M",)}, "priority": [], "known": ["alpha@v1"]}
+    from tradelab.research.backfill import period_range
+    from datetime import datetime, timezone
+    state["cells"]["alpha@v1|EURUSD|H1|1M"]["period_end"] = period_range("1M", datetime.now(timezone.utc))[1].isoformat()
+    d = repo / "data/research/backfill"
+    d.mkdir(parents=True)
+    (d / "state.json").write_text(json.dumps(state))
+    html = rc_client.get("/p/research").text
+    assert "+2.50R · 7 tr" in html and "0/1 empty" in html
+
+
+def test_trader_page_without_trader(rc_client, monkeypatch):
+    monkeypatch.delenv("TRADER_URL", raising=False)
+    assert "No Trader configured" in rc_client.get("/p/trader").text
+
+
+def test_trader_page_shows_lab_state(rc_client, repo, monkeypatch):
+    monkeypatch.setenv("TRADER_URL", "http://127.0.0.1:9")
+    monkeypatch.setenv("TRADER_TOKEN", "x" * 20)
+    status = {"node": "vps1", "mode": "trading", "mode_reason": "start mode", "heartbeat_age_s": 3.0,
+              "broker": {"name": "icmarkets", "connected": True, "error": None, "latency_ms": 12.0},
+              "account": {"login": "5100100", "demo": True, "currency": "USD", "balance": 1e6, "equity": 1000050.0},
+              "positions": [], "orders": 0, "can_open": False, "can_open_reason": "no settings bundle applied yet",
+              "bundle": {"applied": None, "pending": None}, "journal": {"uncollected": 5, "oldest_uncollected": "2026-09-29T10:00:00+00:00"},
+              "disk": {"used_pct": 41.0}, "flags": [], "engine": "not built yet"}
+    (repo / "data/lab").mkdir(parents=True)
+    (repo / "data/lab/traders.json").write_text(json.dumps({"active": "primary", "traders": {"primary": {
+        "url": "http://127.0.0.1:9", "online": True, "last_ok": "2026-09-29T10:00:00+00:00", "status": status}}}))
+    html = rc_client.get("/p/trader").text
+    for needle in ("TRADING", "vps1", "icmarkets", "5100100 demo", "5 rows", "Collect trades", "Send settings"):
+        assert needle in html, needle
+    res = rc_client.post("/p/trader/check", headers=HX)
+    assert res.status_code == 200 and "OFFLINE" in res.text
+    assert rc_client.post("/api/trader/pull").status_code == 502

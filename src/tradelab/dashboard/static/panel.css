@@ -18,30 +18,79 @@ nav.main a[aria-current="page"]{color:var(--text);background:var(--accent-dim);b
 .status-wrap{justify-self:end;position:relative;display:flex;align-items:center;gap:10px}
 .sample{font:500 10px/1 var(--mono);color:var(--faint);letter-spacing:.06em;text-transform:uppercase}
 .status{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--border);
-  border-radius:999px;padding:6px 12px 6px 10px;cursor:pointer}
+  border-radius:999px;padding:6px 12px;cursor:pointer}
 .status:hover{border-color:#3a3336}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--gain);box-shadow:0 0 0 3px rgba(51,166,144,.18);flex:none}
 .dot.warn{background:var(--warn);box-shadow:0 0 0 3px rgba(201,164,92,.18)}            /* added: Degraded */
 .dot.off{background:var(--faint);box-shadow:0 0 0 3px rgba(107,98,96,.18)}             /* added: Stopped */
 @media (prefers-reduced-motion:no-preference){.dot.live{animation:pulse 2.4s ease-in-out infinite}}
 @keyframes pulse{50%{box-shadow:0 0 0 6px rgba(51,166,144,.04)}}
+/* added: the pill never changes size. A hidden copy of its widest content (dot, "Degraded", DEMO chip) sets the width;
+   the real dot, state and chip (when there is one) sit centred on top of it in the same grid cell. */
+.st-grid{display:grid;justify-items:center;align-items:center}
+.st-grid>*{grid-area:1/1;display:flex;align-items:center;gap:10px}
+.st-ghost{visibility:hidden}
 .status .lbl{font-weight:500}
-.status .sub{color:var(--muted);font-size:12px;white-space:nowrap}
-.status .lbl,.sample{white-space:nowrap}
 .status .chip:empty{display:none}
+.status .lbl,.sample{white-space:nowrap}
 .chip{font:500 10.5px/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;border:1px solid var(--border);color:var(--text-2);padding:4px 6px;border-radius:5px}
 .chip.acc{color:var(--accent);border-color:var(--accent-line)}
 .pop{position:absolute;right:0;top:calc(100% + 10px);width:320px;max-width:calc(100vw - 32px);background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:14px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
-.pop h4{margin:0 0 10px;font-size:12px;color:var(--muted);font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+.pop h4{margin:0 0 10px;font-size:12px;color:var(--muted);font-weight:500;letter-spacing:.06em;text-transform:uppercase;
+  display:flex;justify-content:space-between;align-items:center}
+.hb-state{font:500 10.5px/1 var(--mono);letter-spacing:.05em;padding:4px 6px;border-radius:5px;color:var(--gain);border:1px solid rgba(51,166,144,.4)}  /* added */
+.hb-state.err{color:var(--loss);border-color:rgba(156,123,201,.45)}
 .pop .empty{font-size:13px;color:var(--muted)}
 .pop-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid var(--grid);font-size:12px;color:var(--muted)}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;align-items:center;font-size:13px}
 .kv .k{display:flex;gap:8px;align-items:center;color:var(--text-2)}
 .kv .v{text-align:right;color:var(--muted)}
 .sdot{width:7px;height:7px;border-radius:50%;background:var(--gain);flex:none} .sdot.warn{background:var(--warn)} .sdot.down{background:var(--faint)}
+/* added: meditation button (2 h research pause): zzz icon -> sunrise icon, and a rolling countdown that fades in on its left.
+   Fixed width: the countdown's room is kept when idle, so starting one never shifts the bar and the icon stays put. */
+.med{display:flex;flex-direction:row-reverse;align-items:center;justify-content:space-between;gap:8px;width:118px;height:34px;overflow:hidden;
+  padding:0 8px 0 12px;background:transparent;border:1px solid transparent;border-radius:999px;color:var(--muted);cursor:pointer;
+  transition:color .25s,background-color .35s,border-color .35s,transform .12s}
+.med:hover{color:var(--text)}
+.med.on{color:var(--accent);background:var(--accent-dim);border-color:var(--accent-line)}
+.med.on:hover{border-color:var(--accent)}
+.med-ic{display:grid;flex:none}
+.med-ic svg{grid-area:1/1;transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1)}
+.med .ic-wake,.med.on .ic-sleep{opacity:0;transform:rotate(-40deg) scale(.6)}
+.med.on .ic-wake{opacity:1;transform:none}
+.med .odo{opacity:0;transform:translateX(10px);transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1)}
+.med.on .odo{opacity:1;transform:none}
+.odo{display:inline-flex;font-size:13px;line-height:1}
+.odo-d{display:inline-block;height:1.2em;overflow:hidden}
+.odo-d>span{display:flex;flex-direction:column;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.odo-d i{font-style:normal;height:1.2em;line-height:1.2em}
+.odo-c{line-height:1.2em}
+@media (prefers-reduced-motion:reduce){.odo-d>span,.med,.med-ic svg,.med .odo{transition:none}}
 .stale-note{font:500 11px/1 var(--mono);color:var(--muted)}                                /* added: API unreachable */
 body.stale main,body.stale footer{opacity:.5;transition:opacity .2s}
 @media (prefers-reduced-motion:reduce){body.stale main{transition:none}}
+
+/* ---------- motion (added): hover/press feedback, fades for the popover and drawer, cross-fades for swaps ---------- */
+nav.main a,.btn,.x,.status,.chip,.seg button{transition:color .15s,background-color .15s,border-color .15s,box-shadow .15s,opacity .15s,transform .12s}
+.btn:active,.x:active,.status:active,.med:active,nav.main a:active{transform:scale(.96)}
+@keyframes tl-fade-in{from{opacity:0}}
+@keyframes tl-fade-out{to{opacity:0}}
+@keyframes tl-pop-in{from{opacity:0;transform:translateY(-6px) scale(.98)}}
+@keyframes tl-pop-out{to{opacity:0;transform:translateY(-6px) scale(.98)}}
+@keyframes tl-slide-in{from{transform:translateX(40px);opacity:0}}
+@keyframes tl-slide-out{to{transform:translateX(40px);opacity:0}}
+.pop{transform-origin:top right;animation:tl-pop-in .18s cubic-bezier(.2,.8,.2,1)}
+.pop.leaving{animation:tl-pop-out .16s ease-in forwards}
+.scrim{animation:tl-fade-in .2s ease-out}
+.drawer{animation:tl-slide-in .26s cubic-bezier(.2,.8,.2,1)}
+#drawerHost.leaving .scrim{animation:tl-fade-out .2s ease-in forwards}
+#drawerHost.leaving .drawer{animation:tl-slide-out .2s ease-in forwards}
+.toast:not(:empty),.rs-msg{animation:tl-fade-in .3s ease-out}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}      /* the browser's cross-fade, a bit quicker */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:1ms!important;transition-duration:1ms!important}
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
+}
 
 /* ---------- page ---------- */
 main{max-width:1480px;margin:0 auto;padding-inline:24px;padding-block:24px 48px;display:grid;gap:20px}
@@ -62,7 +111,8 @@ main > section{display:grid;gap:20px;min-width:0}
 @media (max-width:760px){
   .topbar-in{grid-template-columns:1fr auto;height:auto;padding-block:10px;row-gap:8px}
   nav.main{grid-column:1/-1;grid-row:2;justify-self:stretch;overflow-x:auto}
-  .sample{display:none} .status .sub{display:none}
+  .sample{display:none}
+  .med:not(.on){width:34px;padding:0 7px}
   .stale-note{position:absolute;right:0;top:calc(100% + 4px);white-space:nowrap}
   main,.topbar-in,footer{padding-inline:16px}
   .g-hero{grid-template-columns:minmax(0,1fr)}
@@ -213,3 +263,47 @@ footer{max-width:1480px;margin:0 auto;padding-inline:24px;padding-block:0 32px;c
 .error{font-size:13px;color:var(--text);background:var(--accent-dim);border:1px solid var(--accent-line);border-radius:8px;padding:9px 12px}
 .login .hint{font-size:12px;color:var(--muted);text-align:center;margin-top:16px}
 .login code{font:12px var(--mono);color:var(--text);background:var(--surface-2);padding:1px 5px;border-radius:4px}
+
+/* research + trader pages (added; TODO.md Tasks 4 and 6) */
+.rs-msg{margin:0;align-self:center;color:var(--text-2)} .rs-msg.err{color:var(--warn)}
+.rs-big{display:flex;align-items:center;gap:12px;margin:2px 0 6px}
+.rs-big b{font-size:34px;font-weight:600;letter-spacing:.01em;line-height:1.1}
+.rs-big .dot{width:12px;height:12px}
+.rs-why{color:var(--text-2);font-size:13px}
+.rs-job{margin-top:14px;padding-top:12px;border-top:1px solid var(--grid);font-size:13px;display:grid;gap:8px}
+.rs-job.warn{color:var(--warn)}
+.rs-job .cap{margin-top:0}
+.rs-actions{display:grid;gap:12px}
+.rs-line{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.rs-lbl{font-size:12px;color:var(--muted);min-width:110px}
+.rs-until,.rs-form{display:flex;align-items:end;gap:8px;flex-wrap:wrap}
+.rs-form{margin-top:14px;padding-top:14px;border-top:1px solid var(--grid)}
+.chips{display:flex;gap:4px;flex-wrap:wrap;align-self:end}
+.chip-cb,.seg-rb{position:relative;cursor:pointer}
+.chip-cb input,.seg-rb input{position:absolute;opacity:0;pointer-events:none}
+.chip-cb span{display:inline-block;font:500 11.5px/1 var(--mono);padding:8px 8px;border-radius:6px;border:1px solid var(--border);color:var(--muted)}
+.chip-cb input:checked + span{background:var(--accent-dim);border-color:var(--accent-line);color:var(--text)}
+.chip-cb input:focus-visible + span,.seg-rb input:focus-visible + span{outline:2px solid var(--accent);outline-offset:2px}
+.seg-rb span{display:inline-block;padding:4px 10px;border-radius:6px;color:var(--muted);font-size:12px}
+.seg-rb input:checked + span{background:var(--surface-2);color:var(--text)}
+.rs-form .seg{align-self:end}
+.week{display:grid;gap:6px;min-width:0}
+.wk-row{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center}
+.wk-d{font:500 11.5px var(--mono);color:var(--muted)} .wk-d.today{color:var(--text)}
+.wk-ticks{position:relative;height:14px}
+.wk-ticks span{position:absolute;transform:translateX(-50%);font:11px var(--mono);color:var(--muted)}
+.wk-ticks span:first-child{transform:none}
+.strip{position:relative;height:18px;background:var(--surface-2);border-radius:5px;overflow:hidden}
+.strip i{position:absolute;top:0;bottom:0;background:var(--accent-dim);box-shadow:inset 0 0 0 1px var(--accent-line)}
+.strip i.once{background:var(--accent);opacity:.55}
+.strip .now{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--text);border-radius:1px}
+.lg{display:inline-block;width:10px;height:10px;border-radius:3px;margin:0 5px 0 10px;vertical-align:-1px}
+.lg.on{background:var(--accent-dim);box-shadow:inset 0 0 0 1px var(--accent-line)} .lg.once{background:var(--accent);opacity:.55} .lg.now{width:2px;background:var(--text)}
+.bf{font:500 11.5px var(--mono);padding:4px 7px;border-radius:5px;background:var(--surface-2);color:var(--muted);white-space:nowrap}
+.bf.s-done{background:var(--accent-dim);color:var(--text)}
+.bf.s-running,.bf.s-paused{box-shadow:inset 0 0 0 1px var(--accent-line);color:var(--accent)}
+.bf.s-failed{background:rgba(201,164,92,.12);color:var(--warn)}
+.bf.s-blocked{color:var(--faint)}
+.tr-kv{margin-top:14px;grid-template-columns:auto minmax(0,1fr)}
+.tr-kv .v{overflow-wrap:anywhere;white-space:normal}
+@media (max-width:760px){.rs-lbl{min-width:0;width:100%}.rs-big b{font-size:28px}}

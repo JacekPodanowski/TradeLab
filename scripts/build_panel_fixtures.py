@@ -153,7 +153,7 @@ def status():
     return {
         "state": "running", "mode": "demo", "heartbeat_age_s": 8, "review_open": 3,
         "components": [
-            {"name": "MT5 bridge", "state": "ok", "detail": "connected · 42 ms"},
+            {"name": "Broker", "state": "ok", "detail": "IC Markets demo · 42 ms"},
             {"name": "Trader", "state": "ok", "detail": "22 variants · 84 tracks live"},
             {"name": "Journal DB", "state": "ok", "detail": "ok"},
             {"name": "Analyzer", "state": "ok", "detail": "next run 22:15 UTC"},
@@ -315,7 +315,7 @@ def health():
         ],
         "errors": [
             {"code": "ORD_10016", "count": 4, "last": "2026-09-27T07:00:00Z", "example": "invalid stops XAUUSD (SL inside stop level)"},
-            {"code": "BRIDGE_TMO", "count": 2, "last": "2026-09-26T23:10:00Z", "example": "RPyC timeout right after resume"},
+            {"code": "BROKER_TMO", "count": 2, "last": "2026-09-26T23:10:00Z", "example": "WebSocket timeout right after resume"},
         ],
     }
 

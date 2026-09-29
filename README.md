@@ -1,15 +1,30 @@
-# TradeLab: an automated trading research bot for MT5
+# TradeLab: an automated trading research bot for cTrader brokers
 
-> **A self-running research platform for intraday trading on MetaTrader 5.
-> The bot does the boring work (trading, recording, cleaning and analysing the data).
+> **A self-running research platform for intraday trading through the cTrader Open API (IC Markets, Pepperstone).
+> The **Trader** trades and records; the **Lab** cleans, analyses and researches (both explained just below).
 > An AI agent in this repository acts as the analyst: every 4 hours it reads a compact brief of the results and decides the next steps.
 > You look at charts and conclusions, and think about the next strategies.**
 
-Status: **design phase**, demo account only. Live trading is blocked unless explicitly enabled.
+Status: **building Phase 1**, demo accounts only. Live trading is blocked unless explicitly enabled.
+
+## The two parts: the Trader and the Lab
+
+TradeLab has two parts. **These two names are used everywhere: in the code, the docs, the panel and when we talk about it.**
+
+| | **Trader** | **Lab** |
+|---|---|---|
+| What it is | **The deployable trading bot.** Small and fast; it trades 24/7 | **The powerful local unit** (this PC). It runs the analysis and research and invents new strategies |
+| Where it runs | This PC during development; **any VPS** later | This PC |
+| What it keeps | Only the trades the Lab hasn't collected yet (a small SQLite file) | The **full history** of every Trader (PostgreSQL), price history, results |
+| What it does | Connects to the broker, trades, records every decision, order and deal, obeys the settings the Lab sends | Collects the Trader's trades every 4 h, analyses, evolves, **backfills** every strategy on the past 1 month / 1 year / 5 years, runs the web panel, talks to the AI agent through git |
+| Talks to the other | Never starts a connection; it only answers the Lab | Checks the Trader every minute, pulls its trades, pushes its settings, and **takes over trading** (a standby Trader on the PC) when the VPS is down |
+| Docker | `deploy/trader/compose.yml` (one container, about 210 MB, no repo needed) | `docker-compose.yml` (`db`, `lab-sync`, `research`, `dashboard`, `autoheal`) |
+
+One repo holds both; the Trader is a smaller entry point into the same Python package. How they talk, clean up and fail over: [docs/DOCKER.md](docs/DOCKER.md#the-trader-and-the-lab) and [TODO.md](TODO.md) Task 4.
 
 > ### 🤖 To the AI agent working here
 >
-> **This repository is your research sandbox.** TradeLab exists so that you can do trading research. The bot collects and cleans the data, and you analyse it, decide, and experiment.
+> **This repository is your research sandbox.** TradeLab exists so that you can do trading research. The Trader collects the data and the Lab cleans it, and you analyse it, decide, and experiment.
 >
 > **You are welcome, and expected, to improve the platform itself** whenever that makes your work better: faster reviews, fewer wasted tokens, clearer data, sharper analysis, less repetitive manual work. If you keep doing something by hand, automate it. If data you need is missing, add it. If a report wastes your time, fix it.
 >
@@ -23,13 +38,13 @@ Status: **design phase**, demo account only. Live trading is blocked unless expl
 
 **What this is:** a **research bot**, not just a trading bot. Its job is to produce trustworthy data about strategies:
 
-1. **Fully automatic.** It runs 24/7 in Docker, trades many strategies in parallel on an MT5 demo account, recovers from PC sleep, crashes and reconnects, and needs nobody to babysit it.
+1. **Fully automatic.** The Trader runs 24/7 in Docker, trades many strategies in parallel on a broker demo account, recovers from PC sleep, crashes and reconnects, and needs nobody to babysit it.
 2. **Records everything.** It stores every decision (including trades it chose *not* to take), every order and trade, and the market context at the time.
 3. **Cleans and analyses by itself.** The raw journal flows into an **analyzer layer**. It cleans the data, computes the statistics, finds patterns, and writes short, grouped reports and charts. Nobody does analysis by hand.
 4. **Develops itself.** An **evolver** makes careful, rule-bound improvements (v1 → v2 → v3 …). An **AI agent** (Claude, working in this private repo) reviews the results every 4 hours and acts like a human analyst: it keeps the winners, prunes the losers, starts experiments and proposes new strategies and code improvements.
 5. **An agent research sandbox.** The agent isn't just a user of the platform. It improves the platform, automating its own repetitive work and sharpening its own analysis through [`IDEAS.md`](IDEAS.md).
-6. **A platform for the AI and for you.** The repo is the shared workspace. The bot publishes results into it, and the agent (and you) answer with decisions, new strategies and research jobs. Every step is a git commit, so it's visible and reversible.
-7. **Server-ready.** Everything is in Docker, so it can move from this PC to a VPS or server without changes.
+6. **A platform for the AI and for you.** The repo is the shared workspace. The Lab publishes results into it, and the agent (and you) answer with decisions, new strategies and research jobs. Every step is a git commit, so it's visible and reversible.
+7. **Server-ready.** The Trader is its own small Docker stack, so it moves from this PC to a VPS without code changes; the Lab stays on the PC.
 
 **Design principle:** *build the foundation once, test it hard, then leave it alone.*
 Connection, orders, position management, recording and recovery must **just work**. After that, all effort goes into **the brain**: analysis, evolution, strategy research and the AI agent.
@@ -39,33 +54,34 @@ Connection, orders, position management, recording and recovery must **just work
 ## 2. The research loop
 
 ```
-        ┌──────────────────────────── runs 24/7 in Docker ────────────────────────────┐
-        │                                                                             │
- MT5 ◄──┤  TRADER  ── every decision, order, trade ──►  JOURNAL (PostgreSQL)          │
- demo   │    ▲                                              │                        │
-        │    │ strategies + control                         ▼                        │
-        │    │                                        ANALYZER  (clean → metrics →    │
-        │    │                                          findings → reports/charts)    │
-        │    │                                              │                        │
-        │    │                                              ▼                        │
-        │    └──────────────── new versions ─────────── EVOLVER (bounded auto-tuning, │
-        │                                               promote / retire, backtests) │
-        │                                                     │                      │
-        └────────────────────────── git push results/ ────────┼──────────────────────┘
-                                                              ▼
-                              ┌──────────────── private GitHub repo ───────────────┐
-                              │ results/   ← published by the bot (BRIEF every 4h) │
-                              │ control/   ← decisions by the AI agent / you       │
-                              │ strategies/← new strategies & versions             │
-                              │ research/  ← agent's notes, experiment log         │
-                              └──────▲───────────────────────────┬─────────────────┘
-                                     │ commits / PRs             │ reads every 4h
-                              ┌──────┴───────────────────────────▼─────────────────┐
-                              │ AI AGENT (Claude): the analyst                     │
-                              │ 4h review → decisions → experiments → PRs           │
-                              └──────▲─────────────────────────────────────────────┘
-                                     │ asks, reviews, approves
-                                    YOU  (dashboard, charts, GitHub on phone or PC)
+          ┌──────────── TRADER (24/7: this PC now, a VPS later) ────────────┐
+ BROKER ◄─┤  strategies ─► signals ─► orders   (settings from the Lab)       │
+  demo    │  records every decision, order, deal ─► small journal (SQLite)   │
+          └──────────────▲──────────────────────────────┬────────────────────┘
+       settings bundle   │ PUT /bundle     GET /export  │ every 4 h, then ACK → the Trader deletes it
+                         │ (on change)     GET /status  │ every minute (offline → alert, takeover)
+          ┌──────────────┴──────────────────────────────▼────────────────────┐
+          │  LAB (this PC)            JOURNAL (PostgreSQL: full history)      │
+          │   ANALYZER (clean → metrics → findings → reports/charts)          │
+          │   EVOLVER (bounded auto-tuning, promote / retire)                 │
+          │   RESEARCH (on by default): backfill 1M / 1Y / 5Y, research jobs  │
+          │   web panel :7777                                                 │
+          └──────────────────────────────┬────────────────────────────────────┘
+                   git push results/  ▲  │  pull decisions (control/, strategies/)
+                                      │  ▼
+                   ┌──────────────── private GitHub repo ───────────────┐
+                   │ results/   ← published by the Lab (BRIEF every 4h) │
+                   │ control/   ← decisions by the AI agent / you       │
+                   │ strategies/← new strategies & versions             │
+                   │ research/  ← agent's notes, experiment log         │
+                   └──────▲───────────────────────────┬─────────────────┘
+                          │ commits / PRs             │ reads every 4h
+                   ┌──────┴───────────────────────────▼─────────────────┐
+                   │ AI AGENT (Claude): the analyst                     │
+                   │ 4h review → decisions → experiments → PRs          │
+                   └──────▲─────────────────────────────────────────────┘
+                          │ asks, reviews, approves
+                         YOU  (web panel, charts, GitHub on phone or PC)
 ```
 
 **One day in the life:**
@@ -73,13 +89,16 @@ Connection, orders, position management, recording and recovery must **just work
 | When (UTC) | Who | What |
 |---|---|---|
 | all day | Trader | Trades every strategy variant on each of its symbols and timeframes on demo, and journals everything |
-| every 4h at :45 (03:45 … 23:45) | Analyzer | Writes `results/BRIEF.md` (≤ 60 lines: what changed, what's near a threshold, `NEEDS_ACTION`) and pushes it |
+| every minute | Lab (`lab-sync`) | Checks the Trader: alive, broker connected, positions, disk. Offline for 5 min → an alert |
+| every 4h at :30 (03:30 … 23:30) | Lab (`lab-sync`) | Collects the Trader's new journal rows into PostgreSQL, then acknowledges them so the Trader can delete them |
+| whenever research is ON (default: always) | Lab (`research`) | Backfills strategies on past data, one cell at a time; you can pause it for a set time in the panel |
+| every 4h at :45 (03:45 … 23:45) | Lab (analyzer) | Writes `results/BRIEF.md` (≤ 60 lines: what changed, what's near a threshold, `NEEDS_ACTION`) and pushes it |
 | every 4h at :00 (00:00 … 20:00) | AI agent | **Quick review**: reads only the BRIEF. Nothing to do → one journal line and stop. Otherwise it follows the pointers and acts |
-| 22:15 | Analyzer | Nightly: cleans the day's data, computes metrics and findings, builds all of `results/` and the charts |
-| 22:30 | Evolver | Runs any due mutations, backtests, promotions and retirements (within strict limits) |
-| 22:45 | Publisher | Commits and pushes `results/` (plus any new versions) to the repo |
+| 22:15 | Lab (analyzer) | Nightly: cleans the day's data, computes metrics and findings, builds all of `results/` and the charts |
+| 22:30 | Lab (evolver) | Runs any due mutations, backtests, promotions and retirements (within strict limits) |
+| 22:45 | Lab (publisher) | Commits and pushes `results/` (plus any new versions) to the repo |
 | 00:00 | AI agent | **Deep review**: SUMMARY, REVIEW, HEALTH, experiments → portfolio decisions, research jobs, PRs, the daily note |
-| within 5 min | Bot | Pulls `main`, validates, and applies the agent's decisions. Research jobs run the next night |
+| within 5 min | Lab → Trader | The Lab pulls `main`, validates, and sends the new settings to the Trader, which applies them at the next bar close. Research jobs run when research is ON |
 | any time | You | Look at the dashboard, read the agent's daily note, give commands by commenting `@claude` on GitHub, merge PRs |
 
 ---
@@ -96,9 +115,9 @@ Connection, orders, position management, recording and recovery must **just work
  ├─────────────────────────────────────────────────────────────────────────────┤
  │  FOUNDATION  (build once, test hard, freeze)                                │
  │   L4 Journal       stores decisions, orders, trades, events                 │
- │   L3 Trader        risk → executor → position manager → reconciler/recovery │
+ │   L3 Execution     risk → executor → position manager → reconciler/recovery │
  │   L2 Strategy      load .tsf.yaml, indicators, expressions, python → Signal │
- │   L1 Market        MT5 connection, symbols, closed bars, broker clock       │
+ │   L1 Market        broker connection, symbols, closed bars, broker clock    │
  │   L0 Platform      settings, logging, Docker, healthchecks                  │
  └─────────────────────────────────────────────────────────────────────────────┘
       Backtester = L1 replaced by historical data + L3 with a simulated broker
@@ -108,12 +127,12 @@ Connection, orders, position management, recording and recovery must **just work
 | Layer | Package | One job | Talks to | Stability |
 |---|---|---|---|---|
 | L0 Platform | `core/` | Secrets from `.env` + behaviour from `control/*.yaml`, logging, clock, heartbeat, healthchecks | everyone | foundation |
-| L1 Market | `market/` | MT5 connection (reconnects), symbol map, **closed-bar feed**, broker time | Broker API | foundation |
+| L1 Market | `market/` + `broker/` | Broker connection through one adapter per broker (reconnects), symbol map, **closed-bar feed**, broker time | Broker API | foundation |
 | L2 Strategy | `strategy/` | Turn a strategy file plus bars into **Signals** (open long/short, close) | L1 | foundation (the format grows slowly) |
-| L3a Risk | `trader/risk.py` | Signal → sized order, or a rejection with a reason code. Caps and the kill switch | L2, L4 | foundation |
-| L3b Executor | `trader/executor.py` | Send orders idempotently, handle retcodes, measure slippage | Broker | foundation |
-| L3c Position manager | `trader/positions.py` | SL/TP, break-even, trailing, time exits, flatten | Broker | foundation |
-| L3d Reconciler | `trader/reconcile.py` | Broker = truth. Sync after restart or sleep; the recovery procedure | Broker, L4 | foundation |
+| L3a Risk | `execution/risk.py` | Signal → sized order, or a rejection with a reason code. Caps and the kill switch | L2, L4 | foundation |
+| L3b Executor | `execution/executor.py` | Send orders idempotently, handle retcodes, measure slippage | Broker | foundation |
+| L3c Position manager | `execution/positions.py` | SL/TP, break-even, trailing, time exits, flatten | Broker | foundation |
+| L3d Reconciler | `execution/reconcile.py` | Broker = truth. Sync after restart or sleep; the recovery procedure | Broker, L4 | foundation |
 | L4 Journal | `journal/` | Append-only record of everything; the schema is a stable contract | DB | foundation |
 | L5 Analyzer | `analyzer/` | **Clean** (dedupe, fix gaps, flag outliers) → **metrics** → **findings** → **reports and charts** | L4 → `results/` | brain |
 | L6 Evolver | `evolver/` | Create and validate variants, promote and retire (rules in [docs/EVOLUTION.md](docs/EVOLUTION.md)) | L5, backtester | brain |
@@ -125,7 +144,8 @@ Connection, orders, position management, recording and recovery must **just work
 - Only through small typed interfaces (`Broker`, `BarFeed`, `Signal`, `OrderRequest`, `TradeRecord`).
 - A layer never reaches two layers down.
 - Strategies never place orders. They only emit Signals, and L3 decides and executes them. That's why a buggy strategy can't break position management.
-- The `Broker` interface has three implementations: `Mt5Broker` (live/demo), `SimBroker` (backtests) and `FakeBroker` (tests).
+- **Where layers run:** the Trader runs L0–L4 (plus its small API in `node/`); the Lab runs L4–L8, research and backfill, and the link to the Trader (`sync/`).
+- The `Broker` interface has three kinds of implementation: one adapter per real broker (`broker/adapters/icmarkets.py`, `pepperstone.py`, both on the shared cTrader Open API code), `SimBroker` (backtests) and `FakeBroker` (tests).
 
 ---
 
@@ -137,18 +157,24 @@ tradelab/                         (private GitHub repo)
 ├── README.md                             ← this file: vision, layers, plan
 ├── CLAUDE.md                             ← entry point for AI agents working in the repo
 ├── IDEAS.md                              ← the agent's ideas for improving TradeLab (open on top, history below)
-├── .env.example                          ← TECHNICAL only: accounts, passwords, ports, git token
+├── TODO.md                               ← what's left to build, and what waits for you
+├── z_inbox/                              ← messages to and from the partner project, carried by hand (docs/COMMUNICATION.md)
+├── .env.example                          ← TECHNICAL only: accounts, passwords, ports; one file for the Lab AND the Trader
 │                                           (the real .env is never committed)
-├── DOCKER.md                             ← copy-paste Docker commands (start, logs, backup …)
-├── docker-compose.yml                    ← mt5, bot, analyzer, dashboard, db, autoheal
-├── Dockerfile                            ← one image for bot / analyzer / dashboard
-├── pyproject.toml
+├── docker-compose.yml                    ← the LAB: db, lab-sync, research, dashboard, autoheal
+├── Dockerfile                            ← two targets: `trader` (code baked in) and `lab` (repo mounted)
+├── deploy/trader/                        ← the TRADER: compose.yml (a VPS needs only this + a copy of .env)
+├── pyproject.toml                        ← core deps = the Trader's; extra [lab] = the Lab's
 │
 ├── docs/
 │   ├── STRATEGY_FORMAT.md                ← TSF spec: the shareable strategy file format
 │   ├── EVOLUTION.md                      ← how versions are created, promoted, retired
 │   ├── REPORTS.md                        ← the results/ layout, codes, legend
 │   ├── FRONTEND.md                       ← web panel spec (design, pages, JSON API) for the agent building it
+│   ├── DOCKER.md                         ← everyday Docker commands for the Trader and the Lab
+│   ├── BROKER_SETUP.md                   ← demo accounts and cTrader API keys, step by step
+│   ├── AI_Brain.md                       ← design of the AI side: reviews, subagents, the git link
+│   ├── COMMUNICATION.md                  ← the partner message format and the z_inbox/ workflow
 │   └── design/panel-reference.html       ← the APPROVED panel design (visual source of truth)
 │
 ├── strategies/                           ← one folder per strategy family
@@ -166,11 +192,13 @@ tradelab/                         (private GitHub repo)
 │   ├── evolution.yaml                    ← evolver limits, finding/validation/promotion thresholds
 │   ├── portfolio.yaml                    ← enable/pause families, pin/prune variants
 │   ├── safety.yaml                       ← OWNER ONLY: kill drawdown, max open risk (agent can't edit)
+│   ├── research.yaml                     ← research mode: on by default, pauses, quiet windows
 │   └── jobs/                             ← research requests: backtest, sweep, compare …
 │       └── 2026-10-05-orb-rr-sweep.yaml
 │
-├── results/                              ← PUBLISHED BY THE BOT (analyzer output)
+├── results/                              ← PUBLISHED BY THE LAB (analyzer output)
 │   ├── BRIEF.md                          ← every 4h: compact brief for the agent (≤ 60 lines)
+│   ├── BACKFILL.md                       ← backtests of every strategy on 1M / 1Y / 5Y (one line each)
 │   ├── SUMMARY.md                        ← nightly: leaderboard, flags, evolution, account
 │   ├── REVIEW.md                         ← only items needing a decision
 │   ├── HEALTH.md                         ← uptime, sleep gaps, errors (grouped)
@@ -195,17 +223,22 @@ tradelab/                         (private GitHub repo)
 │   └── agent-chat.yml                    ← "@claude …" in issues/PRs = remote control
 │
 ├── config/
-│   ├── brokers/icmarkets.yaml            ← logical → broker symbol names
+│   ├── brokers/icmarkets.yaml            ← logical → broker symbol names (+ pepperstone.yaml)
 │   └── symbol_groups.yaml                ← tags for adjusted strategies: au, fx, usidx, crypto …
 │
 ├── src/tradelab/
-│   ├── cli.py                            ← tradelab run | analyze | evolve | publish | dashboard | validate | backtest | job
+│   ├── cli.py                            ← tradelab broker | trader | sync | research | dashboard (+ later: validate, backtest …)
 │   ├── core/          settings.py  logging.py  clock.py  heartbeat.py            (L0)
-│   ├── market/        broker_api.py (interface)  mt5_broker.py  symbols.py
-│   │                  bars.py  history.py                                        (L1)
+│   ├── broker/        base.py (interface)  registry.py  profiles.py              ✅
+│   │                  ctrader/ (client, auth, adapter, fake_server)              ✅
+│   │                  adapters/icmarkets.py  adapters/pepperstone.py   (L1)      ✅
+│   ├── market/        bar_cache.py ✅  symbols.py  bars.py  history.py           (L1)
+│   ├── node/          THE TRADER: api.py  runtime.py  store.py  bundle.py        ✅
+│   ├── sync/          THE LAB's link to it: lab.py  client.py  labdb.py          ✅
+│   ├── research/      schedule.py  config.py  worker.py  backfill.py             ✅
 │   ├── strategy/      loader.py  schema.py  expr.py  indicators/  pyhooks.py
 │   │                  runtime.py  → emits Signal                                 (L2)
-│   ├── trader/        risk.py  executor.py  positions.py  reconcile.py
+│   ├── execution/     risk.py  executor.py  positions.py  reconcile.py
 │   │                  recovery.py  runner.py                                     (L3)
 │   ├── journal/       models.py  repo.py  migrations/                            (L4)
 │   ├── backtest/      sim_broker.py  engine.py  walkforward.py
@@ -213,30 +246,30 @@ tradelab/                         (private GitHub repo)
 │   │                  charts.py  reports.py                                      (L5)
 │   ├── evolver/       mutate.py  validate.py  promote.py                         (L6)
 │   ├── control/       apply.py  jobs.py  gitsync.py                              (L7)
-│   └── dashboard/     app.py  templates/  static/                                (L7)
-│                      prototype/panel.html  ← clickable design prototype (sample data)
+│   └── dashboard/     app.py  templates/  static/  lab_pages.py                  (L7)
 │
 ├── tests/
 │   ├── unit/          test_expr.py  test_indicators.py  test_sessions_dst.py
 │   │                  test_risk_sizing.py  test_schema.py
-│   ├── trader/        test_positions.py  test_executor.py  test_reconcile.py
+│   ├── execution/     test_positions.py  test_executor.py  test_reconcile.py
 │   │                  test_recovery_sleep.py                (all with FakeBroker)
+│   ├── node/          the Trader and the Lab over real HTTP, fake cTrader behind ✅
 │   ├── golden/        fixed bar data → exact expected trades for each example strategy
 │   ├── analyzer/      test_clean.py  test_metrics.py  (known datasets → known numbers)
 │   ├── strategies/    every strategies/**/*.tsf.yaml validates and backtests
-│   └── live/          smoke tests against the real MT5 demo (manual, `-m live`)
+│   └── live/          smoke tests against the real broker demo (manual, `-m live`)
 │
 └── scripts/windows/   install-autostart.ps1  on-resume.ps1
 ```
 
-**Who writes where (so the bot, the agent and you never collide):**
+**Who writes where (so the Trader, the Lab, the agent and you never collide):**
 
 | Path | Written by | How |
 |---|---|---|
-| `results/` | bot (analyzer + publisher) | daily commit `bot: results 2026-10-05` |
-| `strategies/<family>/vN` with `origin: lab` | bot (evolver) | same daily commit |
+| `results/` | the Lab (analyzer + publisher) | daily commit `bot: results 2026-10-05` |
+| `strategies/<family>/vN` with `origin: lab` | the Lab (evolver) | same daily commit |
 | `IDEAS.md` | AI agent (writes), you (decide) | agent adds ideas; you set `APPROVED` / `REJECTED` on big ones |
-| `control/` (except `safety.yaml`), `research/` | AI agent, you | direct commits, validated and applied by the bot within about 5 minutes |
+| `control/` (except `safety.yaml`), `research/` | AI agent, you, the panel | direct commits; the Lab validates them and sends the settings to the Trader within about 5 minutes |
 | `control/safety.yaml` | **only you** | CODEOWNERS + a CI guard that fails any agent change to it |
 | `strategies/` new families or manual versions | AI agent, you | PR, or a direct commit after review |
 | `src/`, `tests/`, `docker*`, `docs/` | AI agent (PR only), you | PR. **Tests must pass. You merge.** |
@@ -248,11 +281,11 @@ tradelab/                         (private GitHub repo)
 
 ## 5. How results flow (no manual analysis)
 
-**The journal** (PostgreSQL, append-only) stores every **decision**, including trades the bot chose *not* to take. That's what makes "learning from mistakes" possible:
+**The journal** (the Trader's SQLite until collected, then the Lab's PostgreSQL, append-only) stores every **decision**, including trades the Trader chose *not* to take. That's what makes "learning from mistakes" possible:
 
 | Table | One row per | Key columns |
 |---|---|---|
-| `accounts` | MT5 login used | `login`, `server`, `started`, `ended`, `reason`: one **epoch** per account. Equity, drawdown and the kill switch reset per epoch; R statistics don't |
+| `accounts` | broker account used | `broker`, `account_id`, `login`, `started`, `ended`, `reason`: one **epoch** per account. Equity, drawdown and the kill switch reset per epoch; R statistics don't |
 | `variants` | strategy version | `family`, `version`, `sha256`, `parent`, `status`, `magic`, `origin` |
 | `decisions` | trigger that fired | `variant`, `symbol`, `timeframe`, `bar_time`, `side`, `outcome` (`OPENED` or a skip code), `context` JSON |
 | `orders` | order request | `request`, `retcode`, `latency_ms`, `slippage_pts` |
@@ -319,7 +352,7 @@ Claude runs **inside this private repo** through GitHub Actions ([`claude-code-a
 
 **Triggers:**
 
-- **Every 4 hours** (00:00, 04:00 … 20:00 UTC), 15 minutes after the bot publishes `results/BRIEF.md`. The 00:00 run is the **deep review**; the other five are **quick reviews**.
+- **Every 4 hours** (00:00, 04:00 … 20:00 UTC), 15 minutes after the Lab publishes `results/BRIEF.md`. The 00:00 run is the **deep review**; the other five are **quick reviews**.
 - **"@claude …" in any issue or PR comment** is remote control from anywhere, including your phone. For example: *"@claude why did index_orb lose this week?"*, *"@claude design a strategy for the NY lunch reversal"*, *"@claude pause all crypto"*.
 
 **Quick review** (5× a day, built to be cheap). It reads **only** `results/BRIEF.md`, which is at most 60 lines ([docs/REPORTS.md](docs/REPORTS.md#briefmd-every-4-hours-for-the-ai-agent)):
@@ -330,7 +363,7 @@ Claude runs **inside this private repo** through GitHub Actions ([`claude-code-a
 **Deep review** (once a day, 00:00 UTC, after the nightly analysis):
 
 1. Read `results/SUMMARY.md`, `REVIEW.md` and `HEALTH.md`, plus `research/experiments.md` for open experiments.
-2. **Health first.** If the bot has problems (gaps, errors, rejected orders), open an issue and stop.
+2. **Health first.** If the Trader or the Lab has problems (gaps, errors, rejected orders), open an issue and stop.
 3. **Portfolio decisions** in `control/portfolio.yaml`: pin strong variants, prune weak ones, pause families with no edge, free slots for the evolver.
 4. **Research.** Read the answers to yesterday's jobs and update `experiments.md` with a verdict. Queue new jobs in `control/jobs/` (backtests, parameter sweeps, variant comparisons).
 5. **Develop.** When the evidence supports it, open a PR with a new strategy family or version, or an analyzer/evolver improvement. Tests must pass.
@@ -368,12 +401,12 @@ The agent is also responsible for making **its own work easier and its analysis 
 - Big `IDEAS.md` items are never started before you mark them `APPROVED`.
 
 - The agent can't touch `.env`, `control/safety.yaml` or live trading.
-- The agent can't change foundation code (`market/`, `trader/`, `journal/`) except by a PR that you merge.
+- The agent can't change foundation code (`market/`, `execution/`, `journal/`, `node/`) except by a PR that you merge.
 - Every action is a commit, so `git revert` undoes anything.
-- The bot validates every `control/` and strategy change before applying it. If validation fails, it keeps the previous state and reports `E-CONTROL` in `HEALTH.md`.
+- The Lab validates every `control/` and strategy change before sending it to the Trader, and the Trader checks the settings bundle again before applying it. If validation fails, it keeps the previous state and reports `E-CONTROL` in `HEALTH.md`.
 - The agent and the evolver share the 10-variants-per-family cap.
 
-**Research jobs** (`control/jobs/*.yaml`) let the agent use the bot as a lab instrument:
+**Research jobs** (`control/jobs/*.yaml`) let the agent use the Lab as a research instrument:
 
 ```yaml
 job: sweep                      # backtest | sweep | walkforward | compare | replay
@@ -428,14 +461,28 @@ All 10 are **general** strategies. There is also one hand-made **adjusted** exam
 
 ## 9. Runtime: Docker, sleep and hibernation, server
 
+**The Trader** (`deploy/trader/compose.yml`, project `tradelab-trader`):
+
 | Service | Image | Job |
 |---|---|---|
-| `mt5` | ours, slim (`docker/mt5`, ~2 GB) | Headless MT5 under Wine 10.0 (64-bit only) + invisible display + gRPC bridge (8001; also `localhost:18001` for tests). Logs in from `.env`, installs/updates MT5 into its volume, restarts terminal and bridge if they die. No web desktop (screenshot command in DOCKER.md) |
-| `bot` | ours | L1–L4 live trading, plus applying `control/` from git |
-| `analyzer` | ours | L5–L7 nightly: clean, analyse, evolve, research jobs, publish to git |
-| `dashboard` | ours | Dark-mode web panel on **`localhost:7777`** ([§5](#web-panel-for-you-httplocalhost7777)): equity curves, leaderboard, lineage, trades, agent notes, health, review |
-| `db` | `postgres:16-alpine` | Journal |
+| `trader` | `tradelab-trader` (~210 MB, code baked in) | The broker connection (cTrader Open API over WebSocket, no terminal), trading (L1–L4 once Phase 1 is built), its journal in the `trader_data` volume, and the API the Lab talks to (`/status`, `/export`, `/ack`, `/bundle`, `/standby`, `/resume`, `/bars`) |
+
+**The Lab** (`docker-compose.yml`, project `tradelab`):
+
+| Service | Image | Job |
+|---|---|---|
+| `db` | `postgres:16-alpine` | The full history of every Trader |
+| `lab-sync` | `tradelab` | The link to the Trader: status every minute, trades every 4 h (then acknowledge → the Trader deletes them), settings push on every change |
+| `research` | `tradelab` | Research mode (on by default, low CPU priority) and the backfill queue |
+| `dashboard` | `tradelab` | Dark-mode web panel on **`localhost:7777`** ([§5](#web-panel-for-you-httplocalhost7777)): equity curves, leaderboard, lineage, trades, **Trader**, **Research**, agent notes, health, review |
+| `analyzer` | `tradelab` | L5–L7 nightly: clean, analyse, evolve, publish to git (Phase 2; not started yet) |
 | `autoheal` | `willfarrell/autoheal` | Restarts containers whose healthcheck fails |
+
+### Research mode and backfill (the Lab)
+
+- **On by default**: the `research` worker always works in the background. You pause it for a set time (1 h, 3 h, 8 h, until hh:mm) on the panel's **Research** page or with `tradelab research off --for 3h`. Optional quiet windows (e.g. "Mon–Fri 09:00–16:00 off") and one-off windows live in `control/research.yaml`, which every change commits.
+- **Backfill** fills an empty grid one cell at a time: every strategy version × symbol × timeframe × **1M / 1Y / 5Y**. All 1-month cells first (a quick answer for every strategy), then 1 year, then 5 years; a new version jumps the queue; failed cells retry once. These are steps, not a rolling window: a done cell stays done, and once a strategy has its 5-year result, that history is enough to judge it. Each cell saves a checkpoint after every month of data, so a pause never loses work.
+- Price history is downloaded once (through the Trader by default, so the Lab needs no broker login of its own) and kept in `data/bars/`. Only **M1** is downloaded (one file per month); every other timeframe is built from it. The backtest engine itself is Phase 3; until then backfill caches the data and waits, and says so in the panel and in `results/BACKFILL.md`.
 
 **Sleep and hibernation-proof** (the PC *will* sleep mid-trade):
 
@@ -444,7 +491,7 @@ All 10 are **general** strategies. There is also one hand-made **adjusted** exam
 3. **Wake detection** from wall-clock jumps and heartbeat age. On wake: pause entries → reconnect → take the time from the broker (WSL2 clocks [drift after sleep](https://github.com/docker/for-win/issues/10347)) → reconcile positions and deals (trades closed while asleep are saved as `OFFLINE_SL/TP`) → enforce overdue flatten, trailing and expiry → backfill bars → **never execute a stale signal** → resume. The gap is logged to `HEALTH.md`.
 4. Missed nightly analysis runs once on wake.
 
-**Server later:** the same `docker compose up -d` works on any Linux VPS. The only changes are to keep `.env` there and point `git` at the same repo. The agent and the repo don't care where the bot runs.
+**Server later:** only the Trader moves to a VPS (a folder with `compose.yml` and `.env`, no repo); the Lab stays on the PC and keeps collecting from it. If the VPS goes down, the PC's standby Trader takes over (`tradelab trader takeover`). Steps: [docs/DOCKER.md](docs/DOCKER.md#move-the-trader-to-a-vps).
 
 ---
 
@@ -461,24 +508,16 @@ The demo phase aims at **clean, comparable data**:
 
 ## 11. Demo account
 
-Open an **MT5 demo with a hedging account type**. Many variants hold positions on the same symbol, and a *netting* account would merge them.
+Open a **cTrader demo with a hedging account type** at each broker. Many variants hold positions on the same symbol, and a *netting* account would merge them.
 
-- Suggested: **IC Markets (Raw Spread, MT5)** or **Pepperstone (Razor, MT5)**. Both offer forex, gold, index CFDs and crypto CFDs, with hedging.
+- Main: **IC Markets (Raw Spread, cTrader)**. Backup: **Pepperstone (Razor, cTrader)**. Both offer forex, gold, index CFDs and crypto CFDs, with hedging.
 - Settings: USD, balance **1,000,000** (or the largest the form allows), leverage 1:100 or higher.
   - A big balance doesn't change the results, because they're measured in R with a fixed $100 risk. What it gives is **margin headroom**: hundreds of tracks can hold positions at once without "not enough money" rejections, which would silently skip trades and bias the research.
-- Paste the login, password and server name (e.g. `ICMarketsSC-Demo`) into `.env`.
-- Check symbol names in Market Watch and fix `config/brokers/<broker>.yaml` if needed (`US30` vs `DJ30`, `NAS100` vs `USTEC`, suffixes).
-- Some brokers expire inactive demo accounts. The bot keeps yours active, but check your broker's policy.
+- The Trader doesn't log in with a password. It uses the **cTrader Open API** with an app key and a token. The step-by-step guide for the accounts and every key is in [docs/BROKER_SETUP.md](docs/BROKER_SETUP.md).
+- `tradelab broker symbols <broker>` checks every name in `config/brokers/<broker>.yaml` against the broker (`US30` vs `DJ30`, `NAS100` vs `USTEC`, suffixes).
+- cTrader demo accounts expire after 90 days without activity. The Trader trades every day, so this only matters for the backup account.
 
-**Fresh account in one command** (out of funds, expired demo, or a clean restart), see [DOCKER.md](DOCKER.md):
-
-| Mode | Command | What happens |
-|---|---|---|
-| Guided | `scripts\new-account.ps1` | Opens the broker's site. You create the demo (about 1 minute) and paste the login, master password and server |
-
-The script pauses the bot, logs the old account in `data/accounts.log`, update `.env`, recreate the mt5 container, wait for it, run `pytest tests/live -m live`, and resume the bot only if the checks pass. **History is never lost:** a new login starts a new account epoch, and every strategy's R statistics carry on.
-
-MetaQuotes-Demo (verified 2026-09-28) trades forex and metals only: its index CFDs are view-only and it has no crypto, so those strategy tracks are skipped there. For indices and crypto, use a broker demo such as IC Markets. With a $1,000,000 demo and the 30% kill switch, running out of funds should be rare anyway.
+**New account** (out of funds, expired demo, or a clean restart): open a new demo, run `tradelab broker accounts` and put the new account ID in `.env`. **History is never lost:** a new account starts a new account epoch, and every strategy's R statistics carry on.
 
 ---
 
@@ -489,14 +528,17 @@ The foundation is only "done" when its tests prove it. **Every push and PR runs 
 | Suite | What it proves | How |
 |---|---|---|
 | `unit/` | Expressions, indicators, sessions/DST, sizing and schema are correct | Indicators are compared to reference values (e.g. TA-Lib/pandas-ta on fixed data); DST switch dates are tested explicitly |
-| `trader/` | **The position manager, executor and reconciler just work** | `FakeBroker` scenario scripts: fill, partial fill, requote, rejection, SL/TP hit, break-even, trailing, flatten, weekend, reverse, duplicate-send protection |
-| `trader/test_recovery_sleep.py` | Sleep and hibernation are handled | Simulates gaps of 5 min to 3 days with positions open: closed offline, flatten overdue, trailing catch-up, stale signals ignored |
+| `execution/` | **The position manager, executor and reconciler just work** | `FakeBroker` scenario scripts: fill, partial fill, requote, rejection, SL/TP hit, break-even, trailing, flatten, weekend, reverse, duplicate-send protection |
+| `execution/test_recovery_sleep.py` | Sleep and hibernation are handled | Simulates gaps of 5 min to 3 days with positions open: closed offline, flatten overdue, trailing catch-up, stale signals ignored |
 | `golden/` | The strategy runtime is deterministic and unchanged | Fixed bar files → the exact expected list of trades for each of the 10 strategies. Any difference fails the build |
 | `analyzer/` | Reports tell the truth | Hand-made datasets with known answers (E, PF, drawdown, CI, segment findings) |
 | `unit/` strategy and config files (**exists now**) | Every strategy and config file in the repo is valid | Schema, expression compile, symbol map, a short backtest runs |
-| `live/` (**exists now**) | Broker connection, live data, and order handling work on the real demo | `test_connection` (demo, hedging, Algo Trading, latency, broker clock), `test_market_data` (every symbol × timeframe the strategies use), `test_order_lifecycle` (open with SL/TP → modify → close → read result from deal history, hedging, pending orders, rejected stops). `pytest tests/live -m live` / `-m live_trading`. See [tests/README.md](tests/README.md) |
+| `unit/test_ctrader_adapter.py` (**exists now**) | The cTrader adapter speaks the protocol right | Against a **fake cTrader server** (local WebSocket): auth, token refresh and rotation, accounts, symbols, bar decoding, market order with relative SL/TP, modify, close, pending order, error codes, reconnect |
+| `node/` (**exists now**) | **The Trader and the Lab work together** | A real Trader API over HTTP with the fake broker behind it: token auth, collect + acknowledge + clean-up, wrong checksums delete nothing, repeated downloads don't duplicate, settings bundles applied or refused, standby / resume, the one-Trader-per-account rule, takeover and handback, offline alerts |
+| `unit/` research and backfill (**exists now**) | Research mode and the backfill queue behave | The schedule as a pure function (windows, past midnight, one-offs, overrides, DST), the config writer, queue order, checkpoints and resume, the bar cache |
+| `live/` (**exists now**) | Broker connection, live data, and order handling work on the real demo | Through the `Broker` interface, on any broker: `test_connection` (demo, hedging, trading allowed, latency), `test_market_data` (every symbol × timeframe the strategies use), `test_order_lifecycle` (open with SL/TP → modify → close → read the deal; hedging; pending orders; rejected stops). `pytest tests/live -m live [--broker pepperstone]` / `-m live_trading`. See [tests/README.md](tests/README.md) |
 
-The target is **≥ 90% coverage on foundation packages** (`core`, `market`, `strategy`, `trader`, `journal`).
+The target is **≥ 90% coverage on foundation packages** (`core`, `broker`, `market`, `strategy`, `execution`, `journal`, `node`).
 
 ---
 
@@ -505,9 +547,10 @@ The target is **≥ 90% coverage on foundation packages** (`core`, `market`, `st
 **Phase 1: Foundation.** *Build it well once, then freeze it.*
 
 1. Repo, Docker skeleton, settings, logging, CI with tests (L0).
-2. `Broker` interface + `FakeBroker` + `Mt5Broker`, symbol map, closed-bar feed, broker clock (L1).
+2. `Broker` interface + `FakeBroker` + the cTrader adapters (IC Markets, Pepperstone) ✅, symbol map, closed-bar feed, broker clock (L1).
+   The Trader / Lab split ✅: the Trader's API and journal, the Lab's collect / acknowledge / settings push, failover, research mode and the backfill queue (2026-09-29).
 3. Strategy loader, schema, expression compiler, built-in indicators, python hooks → Signals (L2), plus golden tests.
-4. Risk, executor, position manager, reconciler and recovery (L3), with the scenario and sleep test suites.
+4. Risk, executor, position manager, reconciler and recovery (L3, `execution/`), with the scenario and sleep test suites.
 5. Journal schema and migrations (L4).
 6. Run all 10 strategies on the demo for a week or more. Fix what the real world reveals. **Then freeze L0–L4**: after this, changes only come through PRs that pass all tests.
 
@@ -523,18 +566,29 @@ The target is **≥ 90% coverage on foundation packages** (`core`, `market`, `st
 
 ---
 
-## 14. Quick start (once Phase 1 exists)
+## 14. Quick start
 
 ```powershell
 # 1. Install Docker Desktop (WSL2) and enable "Start Docker Desktop when you sign in"
-# 2. Clone the private repo and fill in .env (every line marked PASTE)
-docker compose up -d        # first run builds the ~2 GB MT5 image and installs MT5 (a few minutes)
-# 3. docker compose run --rm tester pytest tests/live -m live  → checks the MT5 login, account and data
-# 4. http://localhost:7777 → dashboard
-# 5. Bot behaviour is in control/*.yaml (risk, strategies, evolution); .env is only secrets and ports
-docker compose exec bot tradelab validate strategies/
-docker compose logs -f bot
+# 2. Clone the private repo and fill in .env (every line marked PASTE; broker keys: docs/BROKER_SETUP.md)
+docker compose -f deploy/trader/compose.yml up -d --build    # the Trader
+docker compose up -d --build                                 # the Lab
+# 3. docker compose exec lab-sync tradelab broker check      → broker login, account, a quote, latency
+# 4. docker compose exec lab-sync tradelab trader status     → the Trader as the Lab sees it
+# 5. http://localhost:7777 → web panel (Trader and Research pages)
 ```
+
+| Command | What it does |
+|---|---|
+| `tradelab broker list` / `accounts` / `check` / `symbols [--fix]` / `login` / `use <name>` | Broker profiles, the account IDs for `.env`, a connection check, symbol names, the OAuth helper, switch the main broker |
+| `tradelab trader status` / `pull` / `push-config` | The Trader as the Lab sees it; collect its trades now; send the settings now |
+| `tradelab trader takeover` / `handback` | The PC's standby Trader trades while the VPS is down / the VPS trades again |
+| `tradelab research status` / `on` / `off [--for 3h]` / `auto` | Research mode now, and changing it |
+| `tradelab research add --days mon-fri --start 9 --end 16` / `list` / `remove w1` / `default on` | Quiet or research windows |
+| `tradelab research backfill [--next family@vN]` | The backfill grid and queue |
+| `tradelab broker fake-server` | A fake cTrader server for trying things without keys |
+
+Planned with Phases 1–3:
 
 | Command | What it does |
 |---|---|
@@ -553,21 +607,25 @@ docker compose logs -f bot
 | Topic | Decision |
 |---|---|
 | Purpose | Automated **research** platform; the AI agent is the analyst |
-| Language / runtime | Python 3.13, Docker Compose; MT5 in Docker via Wine + `mt5linux` |
-| Repo | Private GitHub repo = the shared workspace for the bot, the agent and you |
+| Language / runtime | Python 3.13, Docker Compose |
+| Trader and Lab | Two stacks from one repo. The **Trader** is the deployable trading bot (this PC now, a VPS later) and keeps only uncollected trades; the **Lab** is the powerful local unit with the full history, analysis, research and backfill. The Lab always starts the connection |
+| Research | On by default in the Lab, paused by hand for a set time; backfill of every strategy on 1M / 1Y / 5Y, one cell at a time |
+| Brokers | One adapter per broker. Main IC Markets, backup Pepperstone, both through the cTrader Open API (JSON over WebSocket). MT5 was dropped: its Docker image needed Windows emulation (Wine) and was about 2 GB |
+| Repo | Private GitHub repo = the shared workspace for the Lab, the agent and you (the Trader needs no repo) |
 | Markets | Forex majors, XAUUSD, index CFDs, crypto CFDs |
 | Strategy format | TSF YAML + optional Python, reviewed before use (`_inbox/` → commit/PR) |
 | Evolution | Automatic but bounded (cooldowns, min trades, max 10 variants per family). The agent and you prune |
 | End of day | Each strategy decides (`session.flatten`) |
 | Risk | Fixed money per trade, results in R, only a catastrophic kill switch |
 | Monitoring | Web dashboard (`:7777`) + `results/` + the agent's daily journal. (ports 3000 and 8000 are left free) |
-| Config | `.env` = accounts, passwords, ports only. `control/*.yaml` = all bot behaviour (in git) |
-| DB | PostgreSQL 16 |
+| Config | `.env` = accounts, passwords, ports only. `control/*.yaml` = all behaviour of the Trader and the Lab (in git) |
+| DB | The Lab: PostgreSQL 16 (full history). The Trader: SQLite (only uncollected rows) |
 | Tests | Full suite in CI on every push and PR; foundation frozen behind the tests |
+| From the partner (2026-09-29) | TSF 1.1 adds `evaluation`, `rounding`, `close.manage` invariants, `stages`/`score`/`states`, `examples`, `mirror_of`, `requirements`, `shadow`; evolver needs the standard error and ≥ 100 trades, FDR over every try, a 6-month holdout; M1 is the base for all backtest data. Details: TODO.md |
 
 ## 16. Research sources
 
-- MT5 in Docker: [marlonsc/mt5-docker](https://github.com/marlonsc/mt5-docker), [gmag11/MetaTrader5-Docker](https://github.com/gmag11/MetaTrader5-Docker), [mt5linux](https://github.com/lucas-campagna/mt5linux), [pymt5linux](https://github.com/hpdeandrade/pymt5linux)
+- cTrader Open API: [help.ctrader.com/open-api](https://help.ctrader.com/open-api/), [spotware/openapi-proto-messages](https://github.com/spotware/openapi-proto-messages)
 - WSL2 clock drift after sleep: [docker/for-win#10347](https://github.com/docker/for-win/issues/10347), [wsl-clock](https://github.com/stuartleeks/wsl-clock)
 - Intraday momentum: [Gao et al., *Market Intraday Momentum* (SSRN)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2440866)
 - ORB: [FTO: ORB in Forex](https://forextester.com/blog/opening-range-breakout-trading-strategies/), [ORB on NAS100 research project](https://github.com/Mbaka11/OpeningRangeTradingStrategy)

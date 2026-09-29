@@ -1,0 +1,29 @@
+# Logical symbol (used in strategy files) -> broker symbol.
+# The names are the cTrader ones and still need checking: run `tradelab broker symbols pepperstone`
+# (it fixes wrong names) or use cTrader's symbol search, and correct them here.
+broker: Pepperstone (Razor, cTrader)
+adapter: pepperstone
+platform: ctrader
+env_prefix: PEPPERSTONE        # PEPPERSTONE_ACCOUNT_ID, PEPPERSTONE_ENV in .env
+account_mode: hedging
+symbols:
+  EURUSD: EURUSD
+  GBPUSD: GBPUSD
+  USDJPY: USDJPY
+  AUDUSD: AUDUSD
+  USDCHF: USDCHF
+  USDCAD: USDCAD
+  NZDUSD: NZDUSD
+  EURGBP: EURGBP
+  EURJPY: EURJPY
+  GBPJPY: GBPJPY
+  XAUUSD: XAUUSD
+  XAGUSD: XAGUSD
+  US30:   US30
+  NAS100: NAS100
+  US500:  US500
+  GER40:  GER40
+  UK100:  UK100
+  EU50:   EUSTX50
+  BTCUSD: BTCUSD
+  ETHUSD: ETHUSD

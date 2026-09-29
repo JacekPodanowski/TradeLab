@@ -1,10 +1,10 @@
 # TradeLab web panel: frontend specification
 
-This document is the brief for building TradeLab's web panel (the `dashboard` service). It's written so an agent can build the whole frontend **without Docker, MT5 or the bot running**, working from sample data first.
+This document is the brief for building TradeLab's web panel (the `dashboard` service). It's written so an agent can build the whole frontend **without Docker, the broker or the bot running**, working from sample data first.
 
-**Status: built** in `src/tradelab/dashboard/` (runs as the `dashboard` service on http://localhost:7777, sample data while `DASHBOARD_FIXTURES=1`). The real data source plugs in at `AnalyzerSource` in `api.py`.
+**Status: built and in use** in `src/tradelab/dashboard/` (the `dashboard` service on http://localhost:7777). **The real panel is what we use**: `DASHBOARD_FIXTURES=0` (the default) shows live data. The status bar and the Trader and Research pages are live now; Overview, Strategies, Trades, Agent, Health and Review show "No data yet" until the analyzer (Phase 2) fills `AnalyzerSource` in `api.py`. `DASHBOARD_FIXTURES=1` shows the design's sample data everywhere, only for working on the look.
 
-**The approved design is [`docs/design/panel-reference.html`](design/panel-reference.html).** The owner likes it very much. Treat it as the visual source of truth: open it in a browser, match its look and behaviour, and reuse its CSS and chart code. Don't redesign it. (A working copy lives at `src/tradelab/dashboard/prototype/panel.html` and is served by `docker compose --profile preview up -d panel-preview` on http://localhost:7777. The file in `docs/design/` is the frozen reference.)
+**The real panel is the source of truth for the design.** New pages (like Trader and Research) reuse its tokens, cards and components (`static/tokens.css`, `static/panel.css`, `templates/_macros.html`). The original approved mock-up, [`docs/design/panel-reference.html`](design/panel-reference.html), is kept only as the record of that design; the separate mock-up copy and its `panel-preview` container were removed.
 
 ---
 
@@ -66,7 +66,7 @@ No React, no bundler, no CSS framework.
 
 ```
 ┌───────────────────────────────────────────────────────────────────────────────┐
-│ [logo] TradeLab MT5 │  Overview  Strategies  Trades  Agent  Health  Review(3) │  ● Running · heartbeat 8s · DEMO ▾ │
+│ [logo] TradeLab ICM │  Overview  Strategies  Trades  Trader  Research  Agent  Health  Review(3) │  zzz  ( ● Running  DEMO ) │
 ├───────────────────────────────────────────────────────────────────────────────┤
 │                                                                               │
 │   full-width page content (max 1480 px), cards in a responsive grid           │
@@ -75,10 +75,13 @@ No React, no bundler, no CSS framework.
 ```
 
 - **Top bar** (sticky, 60 px): three columns.
-  - **Left:** the logo, a rounded square with a rising line and dot in the accent colour, plus "TradeLab" and a small "MT5" tag.
+  - **Left:** the logo, a rounded square with a rising line and dot in the accent colour, plus "TradeLab" and a small tag with the main broker's name (`BROKER` from `.env`, e.g. "ICMARKETS").
   - **Middle:** navigation. The active item gets `--accent-dim` fill and a 2 px accent underline. Review shows a count badge of open items.
-  - **Right:** the status indicator: a pulsing dot, "Running", the heartbeat age and a DEMO/LIVE chip. Clicking it opens a popover with component states (MT5 bridge + latency, trader, journal DB, analyzer next run, AI agent last/next review, last git publish, last sleep gap, kill switch). States: `Running` (gain dot), `Degraded` (warn dot, e.g. a bridge reconnecting), `Stopped` (faint dot). The pulse respects `prefers-reduced-motion`.
-- **Below 760 px:** the navigation moves to a second row and scrolls sideways within itself (the page itself never scrolls sideways); the status label shortens to the dot and "Running".
+  - **Right:** the **meditation button** and the status indicator.
+    - **Meditation** (zzz icon): one click pauses research and every other heavy Lab job for 2 hours (`override: {state: off, until, why: meditate}` in `control/research.yaml`, committed like any research change); the Trader keeps trading. While it runs, the icon turns into a sunrise and a rolling H:MM:SS countdown fades in on its left; clicking it again wakes the Lab up early (the override is cleared, research follows the schedule). The research worker resumes on its own when the time is up. The button keeps a fixed width, so the bar never shifts.
+    - **Status pill:** a pulsing dot, the state and a DEMO/LIVE chip, nothing else. It is exactly as wide as its longest content ("Degraded", "DEMO") and never changes size; the state is centred in it. States: `Running` (gain dot), `Degraded` (warn dot, e.g. a bridge reconnecting), `Stopped` (faint dot). Clicking it opens a popover: the title "System" with **OK** (the Trader's heartbeat is at most 180 s old) or **ERROR**, then the component rows (Trader, broker + latency, rows not collected, lab-sync, research, analyzer). The settings bundle the Trader runs is shown on the Trader page, not here.
+- **Motion:** swaps you cause (switching pages, a button's result) cross-fade with a view transition; the timed polls swap quietly so nothing flickers. The popover fades and drops in, the trade drawer slides in and out, buttons press in slightly, numbers in the countdown roll like an odometer. Everything respects `prefers-reduced-motion`.
+- **Below 760 px:** the navigation moves to a second row and scrolls sideways within itself (the page itself never scrolls sideways); the "sample data" tag hides and the idle meditation button shrinks to its icon.
 - Pages switch without a full reload (HTMX swap, with the URL updated to `/#page`).
 
 ## 5. Pages
@@ -101,6 +104,25 @@ A card grid, one card per family: name, `GENERAL` / `ADJUSTED` badge, descriptio
 ### Trades
 
 A table of recent closed trades: closed time (UTC), variant, symbol, **timeframe**, side, result R, exit reason chip, bars held. Filters in one row above the table: variant, symbol, timeframe, side, exit reason, date range. Clicking a row opens a detail drawer with a small price chart around the entry and exit, SL/TP lines and the recorded context values.
+
+### Trader
+
+The deployable trading bot as the Lab sees it (data: `data/lab/traders.json`, written every minute by `lab-sync`; this page works in fixture mode too). One card per Trader (primary, and backup when `TRADER_BACKUP_URL` is set): big **TRADING / STANDBY / OFFLINE** with a dot, the node name, the reason and the heartbeat age, then broker + latency, account and equity, open positions and pending orders, whether new trades are allowed (and why not), the applied / pending settings bundle, rows not yet collected, disk use and flags, the last and next collection, and the strategy engine state. Buttons: **Check now**, **Collect trades**, **Send settings**. An **Alerts** card (offline, back online, `DISK_HIGH`, refused settings) and, with a backup Trader, **Take over (PC trades)** / **Hand back** (with a confirm dialog, because they move trading between machines). Without `TRADER_URL` the page explains how to set it up.
+
+### Research
+
+The Lab's background work (TODO.md Task 6). Data: `control/research.yaml`, `data/research/status.json` from the research worker, and the backfill state; this page works in fixture mode too.
+
+| Part | Content |
+|---|---|
+| Status card | Big **ON / PAUSED** with a coral dot when on, the reason ("default on", "paused by hand until Tue 22:00", "window Mon–Fri 09:00–16:00"), the next change, and the current job with a progress meter, or why it's idle. Warns when the worker hasn't reported for 2 minutes. Polls every 10 s |
+| Quick actions | **Pause** 1 h / 3 h / 8 h / until hh:mm, **Resume now** (until the next scheduled change) or for 1 h / 4 h, **Follow schedule** (clears the override), and the default toggle "outside windows: on / off" |
+| This week | 7 rows × 24 h strips: research-on time shaded, one-offs in the accent colour, a "now" line. The manual override isn't drawn |
+| Recurring windows | Table (id, days, start, end, on/off, delete) and an add form (day chips Mon–Sun, start, end, state) |
+| One-off windows | Today / Tomorrow + start + end, or another date; a list with delete. "Today 16:00–22:00" takes two clicks |
+| Backfill | One row per strategy version, columns 1M / 1Y / 5Y: done cells show R and trades, others "done/cells state". **Run next** moves a version to the front of the queue |
+
+Every change rewrites `control/research.yaml` and **commits only that file** (`research: … (owner, web panel)`); invalid times show an inline error and change nothing.
 
 ### Agent
 
@@ -136,6 +158,25 @@ All endpoints are served by the dashboard app under `/api`, are read-only unless
 | `GET /api/review` | `[{id, title, reason, recommended, decision}]` |
 | `POST /api/review/{id}` *(action)* | body `{decision: "keep"\|"pin"\|"prune"}` → `{queued: true, message}`. Writes the decision to `control/portfolio.yaml` and commits it (the same path the AI agent uses) |
 
+**Trader and Research endpoints** (live Lab state, also in fixture mode):
+
+| Endpoint | Returns / does |
+|---|---|
+| `GET /api/trader` | `{active, configured, traders: {primary\|backup: {url, online, last_ok, offline_since, last_error, status: <the Trader's /status>, last_pull, last_push}}, next_pull, alerts: [{time, code, trader, message}]}` |
+| `POST /api/trader/{check\|pull\|push\|takeover\|handback}` *(action)* | Runs it through the Lab and returns `{message, …/api/trader}`; 502 when the Trader can't be reached |
+| `GET /api/research` | `{config, state: {state, on, source, reason, next_change, next_change_local}, worker, worker_stale, backfill, meditation, today, tomorrow}` |
+| `POST /api/research/override` *(action)* | body `{state: "on"\|"off", until?: "HH:MM" or local ISO}`; without `until` it lasts until the next scheduled change |
+| `DELETE /api/research/override` *(action)* | Follow the schedule again |
+| `POST /api/research/meditate` *(action)* | Meditation: research and heavy work off for 2 h (`meditation: {until, left_s}` in the reply) |
+| `DELETE /api/research/meditate` *(action)* | Wake up now (only ends a meditation, never an ordinary pause) |
+| `POST /api/research/windows` *(action)* | body `{days, start, end, state?}` (recurring) or `{date, start, end, state?}` (one-off) |
+| `DELETE /api/research/windows/{id}` *(action)* | Remove a window |
+| `PUT /api/research/default` *(action)* | body `{default: "on"\|"off"}` |
+| `GET /api/research/backfill` | `{rows: [{row, family, version, periods: {1M\|1Y\|5Y: {cells, done, state, states, r, trades}}}], totals, cells, engine, next, priority}` |
+| `POST /api/research/backfill/priority` *(action)* | body `{row: "family@vN"}` or `{strategy, version}` |
+
+Research writes commit only `control/research.yaml`; invalid input returns 422. Cross-site `POST`, `PUT` and `DELETE` requests are refused.
+
 **Fields added while building** (the tests in `tests/dashboard/test_api_shapes.py` pin the full shapes):
 
 - `overview`: `mode`, `risk_per_trade` (for the page subtitle)
@@ -164,14 +205,14 @@ All endpoints are served by the dashboard app under `/api`, are read-only unless
 src/tradelab/dashboard/
 ├── app.py            FastAPI app: pages, /api routes, auth switch, fixture mode
 ├── api.py            reads the analyzer's cleaned tables (or fixtures) → JSON
+├── lab_pages.py      the Trader and Research pages + their API (live Lab state)
 ├── fixtures/         *.json sample data (from the reference) for DASHBOARD_FIXTURES=1
 ├── templates/        base.html (top bar), one partial per page, login.html
 ├── static/
 │   ├── tokens.css    §3.2 tokens + base styles (from the reference)
 │   ├── panel.css     components (from the reference)
 │   └── charts.js     equity, daily, spark, ciBar, heatmap (from the reference)
-└── prototype/panel.html   design prototype (working copy)
-tests/dashboard/      API shape tests against the fixtures, auth switch, review POST
+tests/dashboard/      API shape tests against the fixtures, the real status, auth switch, review POST, Trader and Research pages
 ```
 
 ## 9. Quality bar (definition of done)

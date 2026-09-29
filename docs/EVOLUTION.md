@@ -38,11 +38,11 @@ All values live in `control/evolution.yaml` (in git). You and the AI agent can t
 |---|---|---|
 | Variants per family (not archived) | **10** | Hard cap. When it is reached the family becomes `NEEDS_REVIEW` and no new variants are made until you prune |
 | Active per family | 3 (1 champion + 2 challengers) | Enough to compare, few enough that each one gets trades |
-| Min closed trades on parent before a child | 30 | No conclusions from tiny samples |
+| Min closed trades on parent before a child | 100, and the standard error must show a difference of ≥ 0.1R | With SD ≈ 0.6R per trade, fewer trades can't tell ±0.1R from zero (the partner's 182 trades couldn't) |
 | Cooldown between new variants in a family | 5 trading days | Prevents version churn |
 | New variants per day, all families | 3 | Global brake |
 | Changes per new version | ≤ 2 (`max_changes_per_version`) | Every result stays attributable to a specific change |
-| Min live trades before promote/retire | 30 | Same reason as above |
+| Min live trades before promote / retire | 100 / 30 | Same reason as above; retiring a loser early is the safe direction |
 
 ## 4. The nightly pipeline (the `analyzer` service: analyzer → evolver)
 
@@ -58,18 +58,19 @@ It runs at **22:30 UTC** (after the NY close). If the PC slept through that time
      - many stop-outs, then price went the planned way → stop too tight
    - **exit reasons** (e.g. `TIME` exits dominating) and **skip codes** (a filter that blocks mostly winners)
 
-   A **finding** is kept only if the segment has ≥ 15 trades, the effect is ≥ 0.15R, and it stays significant after correction for testing many segments (Benjamini–Hochberg, q = 0.1). Findings are stored in the `findings` table whether they are acted on or not.
+   A **finding** is kept only if the segment has ≥ 15 trades, the effect is ≥ 0.15R, and it stays significant after correction for testing many segments (Benjamini–Hochberg, q = 0.1). The correction counts **every variant ever tried** in the family, including those never promoted, not just the segments in one report. Findings are stored in the `findings` table whether they are acted on or not.
 3. **Propose.** Turn the strongest finding(s) into at most 2 changes:
    - change a `tune` param within its bounds, e.g. `rr 2.0 → 1.5` because winners' median MFE is 1.6R
    - switch on an `optional_filter`, e.g. `adx_min` because trades with ADX < 18 have E = −0.4R
    - The evolver **cannot** invent new rules, touch `python:`, or edit anything outside `evolution`.
 4. **Validate** (walk-forward backtest on broker history, using the same runtime as live):
-   - The in-sample period is where the finding came from. The **out-of-sample** period is the most recent 30% of history, which was *not* used to find it.
+   - The last **6 months** of history are a **holdout**: no evolver step ever looks at them. A candidate that passes everything below must still be positive there before it goes to demo (the final exam).
+   - The in-sample period is where the finding came from. The **out-of-sample** period is the most recent 30% of the remaining history, which was *not* used to find it.
    - Accept only if, out of sample, E_candidate ≥ E_parent + 0.05R, trade count ≥ 60% of the parent's, and max drawdown is no more than 20% worse.
    - The candidate must also not be one of the top 5% of neighbouring parameter values only by luck. Its neighbours (±1 step) must also be positive, so that it isn't a lucky spike.
 5. **Deploy.** Write `strategies/<family>/v<N+1>.tsf.yaml` with a `lineage` block and one line in `CHANGELOG.md`. Status: **challenger**, trading on demo right away.
 6. **Promote / retire** (live demo results only):
-   - challenger → **champion** when both have ≥ 30 trades and P(E_challenger > E_champion) ≥ 0.80 (bootstrap)
+   - challenger → **champion** when both have ≥ 100 trades, the standard error separates them by at least 0.1R, and P(E_challenger > E_champion) ≥ 0.80 (bootstrap)
    - → **retired** when ≥ 30 trades and the *upper* end of the 90% CI of E is < 0, or drawdown ≤ −15R
    - v1 can be retired like any other version, but its file always stays
 7. **Report.** Rebuild `results/`, then publish it to git. See [REPORTS.md](REPORTS.md).
@@ -81,9 +82,9 @@ General strategies try many symbols and timeframes. The analyzer's **fit** table
 | Action | When | Result |
 |---|---|---|
 | **Snapshot favourites** | Every new version of a general strategy | `market.favorites` / `market.avoid` filled in (information only) |
-| **Drop a track** | ≥ 30 trades on that symbol@timeframe and its verdict is `AVOID` | The next version lists it under `market.avoid`, and the engine skips that track (counts as 1 change) |
-| **Drop a timeframe / symbol** | Every track of that timeframe (or symbol) is `AVOID`, or the timeframe's combined CI is < 0 after ≥ 40 trades | Removed from `market.timeframes` / `market.symbols` in the next version (counts as 1 change) |
-| **Specialize** | ≥ 40 trades on a symbol (or group), **and** a backtest tuned only on that symbol's data beats the general settings on it out of sample (same thresholds as §4 step 4) | A new **adjusted** family `<base>_<tag>` is created: `scope.type: adjusted`, `lineage.origin: specialize`, description `[ADJUSTED: …]` |
+| **Drop a track** | ≥ 100 trades on that symbol@timeframe and its verdict is `AVOID` | The next version lists it under `market.avoid`, and the engine skips that track (counts as 1 change) |
+| **Drop a timeframe / symbol** | Every track of that timeframe (or symbol) is `AVOID`, or the timeframe's combined CI is < 0 after ≥ 100 trades | Removed from `market.timeframes` / `market.symbols` in the next version (counts as 1 change) |
+| **Specialize** | ≥ 100 trades on a symbol (or group), **and** a backtest tuned only on that symbol's data beats the general settings on it out of sample (same thresholds as §4 step 4) | A new **adjusted** family `<base>_<tag>` is created: `scope.type: adjusted`, `lineage.origin: specialize`, description `[ADJUSTED: …]` |
 
 **Handover.** At first the general and the adjusted strategy both trade that symbol, head-to-head. When the adjusted one beats the general one *on that symbol* (the promotion rule from §4 step 6), the general strategy stops trading the symbol and the adjusted one owns it. If the adjusted one gets retired, the symbol goes back to the general strategy.
 

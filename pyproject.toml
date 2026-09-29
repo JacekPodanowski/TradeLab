@@ -5,20 +5,28 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "tradelab"
 version = "0.1.0"
-description = "Self-evolving MT5 trading research bot"
+description = "Self-evolving trading research bot (cTrader brokers)"
 requires-python = ">=3.12"
 dependencies = [
+    # what the Trader needs (its image installs only these)
     "pyyaml>=6",
-    # dashboard (web panel)
-    "fastapi>=0.115",
+    "websockets>=13",          # broker connection: cTrader Open API, JSON over WebSocket
+    "fastapi>=0.115",          # the Trader's API and the Lab's web panel
     "uvicorn>=0.30",
-    "jinja2>=3.1",
-    "python-multipart>=0.0.9",
-    "argon2-cffi>=23.1",
+    "tzdata",                  # time zones on Windows and slim images
+    "numpy>=2",                # the strategy engine: indicators and expressions as float64 arrays
 ]
 
 [project.optional-dependencies]
-test = ["pytest>=8", "httpx>=0.27"]
+# the Lab: web panel, the database of every Trader's history, research
+lab = [
+    "jinja2>=3.1",
+    "python-multipart>=0.0.9",
+    "argon2-cffi>=23.1",
+    "sqlalchemy>=2",
+    "psycopg[binary]>=3.2",
+]
+test = ["tradelab[lab]", "pytest>=8", "httpx>=0.27"]
 
 [project.scripts]
 tradelab = "tradelab.cli:main"
@@ -27,7 +35,7 @@ tradelab = "tradelab.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-"tradelab.dashboard" = ["templates/*.html", "templates/**/*.html", "static/*", "fixtures/*.json", "prototype/*.html"]
+"tradelab.dashboard" = ["templates/*.html", "templates/**/*.html", "static/*", "fixtures/*.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

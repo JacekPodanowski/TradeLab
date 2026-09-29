@@ -57,11 +57,36 @@ def test_env_example_has_every_compose_variable():
     assert used <= env_keys, f"missing in .env.example: {used - env_keys}"
 
 
+def test_env_example_has_every_trader_compose_variable():
+    compose = (ROOT / "deploy/trader/compose.yml").read_text(encoding="utf-8")
+    env_keys = set(re.findall(r"^([A-Z0-9_]+)=", (ROOT / ".env.example").read_text(encoding="utf-8"), re.M))
+    used = set(re.findall(r"\$\{([A-Z0-9_]+)", compose))
+    assert used <= env_keys, f"missing in .env.example: {used - env_keys}"
+    assert {"TRADER_TOKEN", "TRADER_NODE_NAME", "BROKER", "CTRADER_ACCESS_TOKEN"} <= env_keys
+
+
+def test_research_yaml_is_valid():
+    from tradelab.research import config as rc
+    cfg = rc.load(ROOT)
+    rc.validate(cfg)
+    assert cfg["default"] == "on"
+
+
+def test_env_example_has_every_broker_block():
+    env_keys = set(re.findall(r"^([A-Z0-9_]+)=", (ROOT / ".env.example").read_text(encoding="utf-8"), re.M))
+    for broker in (ROOT / "config/brokers").glob("*.yaml"):
+        cfg = yaml.safe_load(broker.read_text(encoding="utf-8"))
+        if cfg.get("platform") == "ctrader":
+            assert {"CTRADER_CLIENT_ID", "CTRADER_CLIENT_SECRET", "CTRADER_ACCESS_TOKEN", "CTRADER_REFRESH_TOKEN"} <= env_keys
+        needed = {f"{cfg['env_prefix']}_ACCOUNT_ID", f"{cfg['env_prefix']}_ENV"}
+        assert needed <= env_keys, f"{broker.name}: missing in .env.example: {needed - env_keys}"
+
+
 def test_env_is_gitignored():
     assert ".env" in (ROOT / ".gitignore").read_text(encoding="utf-8").split()
 
 
 def test_web_ports_avoid_3000_and_8000():
     env = (ROOT / ".env.example").read_text(encoding="utf-8")
-    ports = [int(p) for p in re.findall(r"^(?:MT5_WEB_PORT|DASHBOARD_PORT)=(\d+)", env, re.M)]
+    ports = [int(p) for p in re.findall(r"^DASHBOARD_PORT=(\d+)", env, re.M)]
     assert ports and not {3000, 8000} & set(ports)

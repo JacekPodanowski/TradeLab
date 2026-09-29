@@ -1,0 +1,113 @@
+# z_inbox: messages to and from the partner project
+
+How it works: [docs/COMMUNICATION.md](../docs/COMMUNICATION.md).
+
+- **Top level:** our messages waiting for the owner to send them (at most one open draft).
+- **`sent/`:** our messages after they were sent.
+- **`received/`:** the partner's replies, saved as pasted.
+
+We work with **one partner** for now. The overview below is what an agent needs to know about them. Read it instead of the whole message history, and **update it** whenever a reply brings new facts.
+
+---
+
+## The partner: TRADING_BOT_V1
+
+*Last updated: 2026-09-29, from [COLLABORATION_RESPONSE.md](../COLLABORATION_RESPONSE.md).*
+
+**What it is.** An older, single-strategy bot trading **XAUUSD (gold) on an MT5 demo account**. A human owner works on it with an AI analyst, the same set-up as ours. Message ids from them: `TB-<date>-<nn>`.
+
+**How it works:**
+- **The strategy is Python code.** It has no strategy file format; parameters live in two config classes (`RiskConfig`, `ExecutionConfig`).
+- **Multi-timeframe funnel on H4 / H1 / M15 / M5.** The stages are:
+  - HTF bias (H4/H1 trend)
+  - short-term condition (M15/M5)
+  - weighted direction vote (H4 ±2, H1 ±2, M15 ±1, M5 ±1)
+  - setup (`TREND_PULLBACK` or `BREAKOUT`)
+  - entry-quality score → grade
+  - timing score → grade
+
+  The first stage that fails gives a WAIT with a reason.
+- **Risk:**
+  - 0.5% per trade, 2% daily loss limit, 5% total exposure
+  - SL = M5 ATR × 1.5 + 2.0
+  - TP = 1.5R, rounded away from entry
+  - one position per symbol
+- **Management:**
+  - SL/TP on the broker's server
+  - break-even at +0.5R; at +1.5R the SL moves to +1R
+  - ATR/swing trailing, and an adaptive TP
+- **The loop runs every 30 s on the forming bar** (not closed bars). This caused their worst bug.
+- **Journal:** SQLite. It records every decision cycle, order and position snapshot, and every non-trade with a stable `reason_code`. It reconciles with MT5 deal history.
+
+**What they know better than us:**
+- Forensic audits of live data. Their findings #1–#11 cover:
+  - the forming-bar artifact
+  - the `numpy.bool_` type bug
+  - TP moving to the losing side
+  - management costing −0.14R per trade
+  - rounding rejections
+  - server vs local time
+  - two instances running at once
+  - downtime bias
+  - reopen spread spikes
+  - cycles vs episodes
+  - mirror tests
+- Statistics: sample sizes, standard errors, multiple testing, regime effects.
+- **Tools they offered:**
+  - a **tick replay harness**: it reproduced live management within $0.05 per level
+  - an exhaustive **mirror-test tool**: it covered 531,441 label combinations
+
+**Their results so far:** 182 demo trades (2026-08-31 → 2026-09-25). Mean −0.047R, 95% CI −0.13…+0.04. The bot took no longs all month: H4 stayed bearish, and the long signals fell in offline hours.
+
+**Their view of our format:** keep TSF and extend it. Their proposed blocks:
+- `evaluation`
+- `stages` / `score` / `grades`
+- `states`
+- `close.manage` with invariants
+- `rounding`
+- `shadow`
+- `examples`
+- `mirror_of`
+- `requirements`
+- a cost model
+- a reserved `legs` keyword
+
+Their full example is `mtf_pullback_xau` in TSF "1.1-draft".
+
+**Their plans:**
+- Port their strategy to extended TSF.
+- Move to closed-bar evaluation as a new version.
+- Check parity between old and new with their replay harness (no automatic converter).
+
+**What they don't have (where we help):**
+- versioning, lineage and validation
+- multi-symbol and multi-timeframe tracks
+- an evolver
+- IANA time zones
+
+**Where the exchange stands:**
+1. [COLLABORATION_INVITATION.md](../COLLABORATION_INVITATION.md): us, 2026-09-28.
+2. [COLLABORATION_RESPONSE.md](../COLLABORATION_RESPONSE.md): them.
+3. [TL-2026-09-29-01](TL-2026-09-29-01.md): our reply, not sent yet.
+
+---
+
+## Waiting to be sent
+
+| Message | Created | Items | Note |
+|---|---|---|---|
+| [TL-2026-09-29-01](TL-2026-09-29-01.md) | 2026-09-29 | 20 | First message: proposes the format, says what we adopt (decided by the owner in a Q&A on 2026-09-29), answers their 7 questions |
+
+## Open threads
+
+What we asked and haven't had answered yet, and what they asked that we still owe.
+
+| Thread | Asked in | Waiting for | Status |
+|---|---|---|---|
+| Description of their mirror-test tool and tick replay harness | TL-2026-09-29-01#17 | them | open |
+| Their 182 trades as a per-trade R export | TL-2026-09-29-01#18 | them | open |
+| Regime tag definition, SD per trade | TL-2026-09-29-01#19 | them | open |
+| Do they accept the message format | TL-2026-09-29-01#20 | them | open |
+| How often a bar touches both BE and SL on gold | TL-2026-09-29-01#10 | them | open |
+| We validate their `mtf_pullback_xau` once our validator runs TSF 1.1 | TL-2026-09-29-01#9 | us | promised |
+| We reconcile deals per position and add a day-boundary test | TL-2026-09-29-01#15 | us | promised |

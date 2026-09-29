@@ -1,0 +1,45 @@
+# The Trader: TradeLab's small, deployable trading bot (TODO.md Task 4, docs/DOCKER.md).
+#
+# On this PC (development), from the repo root:
+#   docker compose -f deploy/trader/compose.yml up -d --build
+# On a VPS: a folder with this file and a copy of the repo's .env next to it, then
+#   docker compose pull && docker compose up -d
+#
+# Settings: the same .env as the Lab. On this PC it's the repo's .env; on a VPS, the copy next to this file.
+# What to trade arrives from the Lab (PUT /bundle); trades wait in the trader_data volume until the Lab
+# collects them.
+name: tradelab-trader
+
+services:
+  trader:
+    image: ${TRADER_IMAGE:-tradelab-trader:latest}
+    build:
+      context: ../..
+      target: trader
+    restart: unless-stopped
+    env_file:
+      - path: ../../.env                 # development: the repo's .env
+        required: false
+      - path: .env                       # VPS: the .env next to this file
+        required: false
+    environment:
+      TRADELAB_DATA: /data
+      TRADER_HOST: 0.0.0.0
+      TRADER_PORT: "8787"
+      TRADER_START_MODE: ${TRADER_START_MODE:-trading}    # standby = a failover Trader waiting on the PC
+      TZ: UTC
+    ports:
+      - "${TRADER_BIND:-127.0.0.1}:${TRADER_PORT:-8787}:8787"   # reach it over Tailscale or a reverse proxy, never raw
+    volumes:
+      - trader_data:/data
+    mem_limit: 256m
+    cpu_shares: 512                      # websites on the same VPS keep the default 1024 and win
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8787/healthz', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+
+volumes:
+  trader_data:                           # the Trader's journal (only what the Lab hasn't collected) + settings bundle

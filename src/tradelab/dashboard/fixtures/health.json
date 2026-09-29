@@ -37,10 +37,10 @@
    "example": "invalid stops XAUUSD (SL inside stop level)"
   },
   {
-   "code": "BRIDGE_TMO",
+   "code": "BROKER_TMO",
    "count": 2,
    "last": "2026-09-26T23:10:00Z",
-   "example": "RPyC timeout right after resume"
+   "example": "WebSocket timeout right after resume"
   }
  ]
 }

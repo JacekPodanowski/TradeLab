@@ -181,7 +181,7 @@ footer{max-width:1480px;margin:0 auto;padding-inline:24px;padding-block:0 32px;c
         <path d="M6 19 L10 15 L13 17 L17 10 L22 7" fill="none" stroke="#D9826F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
         <circle cx="22" cy="7" r="2.2" fill="#D9826F"/>
       </svg>
-      <b>TradeLab</b><small>MT5</small>
+      <b>TradeLab</b><small>ICMARKETS</small>
     </a>
 
     <nav class="main" aria-label="Main">
@@ -204,7 +204,7 @@ footer{max-width:1480px;margin:0 auto;padding-inline:24px;padding-block:0 32px;c
       <div class="pop" id="statusPop" hidden>
         <h4>System</h4>
         <div class="kv">
-          <span class="k"><i class="sdot"></i>MT5 bridge</span><span class="v">connected · 42 ms</span>
+          <span class="k"><i class="sdot"></i>Broker</span><span class="v">IC Markets demo · 42 ms</span>
           <span class="k"><i class="sdot"></i>Trader</span><span class="v">22 variants · 84 tracks live</span>
           <span class="k"><i class="sdot"></i>Journal DB</span><span class="v">ok</span>
           <span class="k"><i class="sdot"></i>Analyzer</span><span class="v">next run 22:15 UTC</span>
@@ -605,7 +605,7 @@ function health() {
   $("#gaps").innerHTML = `<thead><tr><th>Start (UTC)</th><th class="r">Duration</th><th class="r">Positions</th><th>Handled</th></tr></thead><tbody>` +
     [["2 Oct 23:10", "7h 55m", 3, "1 closed offline (SL), 2 resumed"], ["30 Sep 12:02", "2h 41m", 1, "flatten overdue → closed on wake"], ["27 Sep 03:15", "1h 04m", 0, "none"]].map(g => `<tr><td class="num">${g[0]}</td><td class="r num">${g[1]}</td><td class="r num">${g[2]}</td><td class="muted">${g[3]}</td></tr>`).join("") + "</tbody>";
   $("#errs").innerHTML = `<thead><tr><th>Code</th><th class="r">Count</th><th>Last</th><th>Example</th></tr></thead><tbody>` +
-    [["ORD_10016", 4, "4 Oct 07:00", "invalid stops XAUUSD (SL inside stop level)"], ["BRIDGE_TMO", 2, "2 Oct 23:10", "RPyC timeout right after resume"]].map(e => `<tr><td class="num">${e[0]}</td><td class="r num">${e[1]}</td><td class="num muted">${e[2]}</td><td class="muted">${e[3]}</td></tr>`).join("") + "</tbody>";
+    [["ORD_10016", 4, "4 Oct 07:00", "invalid stops XAUUSD (SL inside stop level)"], ["BROKER_TMO", 2, "2 Oct 23:10", "WebSocket timeout right after resume"]].map(e => `<tr><td class="num">${e[0]}</td><td class="r num">${e[1]}</td><td class="num muted">${e[2]}</td><td class="muted">${e[3]}</td></tr>`).join("") + "</tbody>";
 }
 function review() {
   const items = [

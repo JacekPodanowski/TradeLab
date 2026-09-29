@@ -25,8 +25,12 @@ def _load_dotenv(path: Path) -> None:
 _load_dotenv(ROOT / ".env")
 
 
+def pytest_addoption(parser):
+    parser.addoption("--broker", default=None, help="live tests: broker profile (default: BROKER from .env)")
+
+
 def pytest_configure(config):
-    config.addinivalue_line("markers", "live: needs the running MT5 container; read-only (no orders)")
+    config.addinivalue_line("markers", "live: talks to the real broker demo account; read-only (no orders)")
     config.addinivalue_line("markers", "live_trading: places and closes minimum-size orders on a DEMO account")
 
 

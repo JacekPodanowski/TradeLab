@@ -120,8 +120,32 @@ def test_trade_filters(client):
     assert got and all(t["closed_at"].startswith("2026-09-27") for t in got)
 
 
-def test_without_fixtures_the_api_says_no_data_yet(make_client):
+def test_without_fixtures_the_api_says_no_data_yet(make_client, monkeypatch):
+    monkeypatch.delenv("TRADER_URL", raising=False)
     c = make_client(fixtures=False)
     res = c.get("/api/overview")
     assert res.status_code == 503 and "analyzer" in res.json()["detail"]
     assert "No data yet" in c.get("/p/overview").text
+    st = c.get("/api/status").json()
+    assert st["state"] == "stopped" and st["components"][0] == {"name": "Trader", "state": "down", "detail": "TRADER_URL not set"}
+    assert "sample data" not in c.get("/").text
+
+
+def test_real_status_comes_from_the_lab(make_client, monkeypatch, tmp_path):
+    import json
+    from datetime import datetime, timezone
+    monkeypatch.setenv("TRADER_URL", "http://127.0.0.1:9")
+    monkeypatch.setenv("TRADER_TOKEN", "x" * 20)
+    now = datetime.now(timezone.utc).isoformat()
+    status = {"node": "pc", "mode": "trading", "heartbeat_age_s": 3.0, "broker": {"name": "icmarkets", "connected": True, "latency_ms": 20.0},
+              "account": {"demo": True}, "bundle": {"applied": {"sha256": "ab" * 32}}, "journal": {"uncollected": 4}, "flags": []}
+    (tmp_path / "data/lab").mkdir(parents=True)
+    (tmp_path / "data/lab/traders.json").write_text(json.dumps(
+        {"active": "primary", "traders": {"primary": {"online": True, "last_ok": now, "status": status}}}))
+    st = make_client(fixtures=False).get("/api/status").json()
+    assert st["state"] == "running" and st["mode"] == "demo" and st["heartbeat_age_s"] >= 3
+    assert [c["name"] for c in st["components"]][:3] == ["Trader", "Broker", "Not collected"]
+    status["broker"] = {"name": "icmarkets", "connected": False, "error": "fill in .env"}
+    (tmp_path / "data/lab/traders.json").write_text(json.dumps(
+        {"active": "primary", "traders": {"primary": {"online": True, "last_ok": now, "status": status}}}))
+    assert make_client(fixtures=False).get("/api/status").json()["state"] == "degraded"

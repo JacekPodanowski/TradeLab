@@ -121,7 +121,7 @@ Items that need a human only. Each has a recommendation and the one-line reason:
 ## ERRORS (grouped)
 |code        |count|first      |last       |example|
 |ORD_10016   |4    |10-01 07:00|10-04 07:00|invalid stops XAUUSD (SL<stop level)|
-|BRIDGE_TMO  |2    |10-02 23:10|10-02 23:10|rpyc timeout after resume|
+|BROKER_TMO  |2    |10-02 23:10|10-02 23:10|websocket timeout after resume|
 ```
 
 ## Codes
@@ -136,8 +136,8 @@ Items that need a human only. Each has a recommendation and the one-line reason:
 | `RETIRE?` / `PROMOTE?` | A threshold is near (it happens automatically when met) |
 | `E-GAP` | Offline gap; positions may have closed without management |
 | `E-RECON` | Broker and journal disagreed and were reconciled |
-| `ORD_<retcode>` | MT5 order rejection, grouped by retcode |
-| `BRIDGE_*` | Connection problems with the MT5 container |
+| `ORD_<code>` | Broker order rejection, grouped by the broker's error code |
+| `BROKER_*` | Connection problems with the broker's API (disconnects, auth, token refresh, rate limits) |
 
 ## trades.csv columns
 

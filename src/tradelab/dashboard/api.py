@@ -141,7 +141,9 @@ class AnalyzerSource:
     then every read reports DataUnavailable and the panel shows an empty state."""
 
     sample = False
-    MESSAGE = "The analyzer hasn't produced results yet. Start the panel with DASHBOARD_FIXTURES=1 to see sample data."
+    MESSAGE = ("The analyzer (README Phase 2) hasn't produced results yet. The Trader and Research pages show live data "
+               "now; DASHBOARD_FIXTURES=1 shows the design's sample data.")
+    LAB_SYNC_STALE_S = 180
 
     def __init__(self, repo_root: Path):
         self.root = repo_root
@@ -149,8 +151,56 @@ class AnalyzerSource:
     def now(self) -> datetime:
         return datetime.now(timezone.utc)
 
+    def status(self) -> dict:
+        """The top bar's status, live: the active Trader as lab-sync last saw it, plus the Lab's own workers."""
+        import os
+
+        from ..research.worker import read_status
+        from ..sync.lab import Lab
+        data = self.root / "data"
+        now = self.now()
+        summary = Lab(self.root, data, os.environ).summary()
+        role = summary["active"]
+        t = summary["traders"].get(role) or {}
+        st = t.get("status") or {}
+        comps, state, age, mode = [], "stopped", None, None
+        if not summary["configured"]:
+            comps.append({"name": "Trader", "state": "down", "detail": "TRADER_URL not set"})
+        elif not t.get("online"):
+            since = t.get("offline_since")
+            comps.append({"name": "Trader", "state": "down",
+                          "detail": f"offline since {parse_ts(since):%d %b %H:%M}" if since else "not checked yet"})
+        else:
+            checked = (now - parse_ts(t["last_ok"])).total_seconds()
+            age = round((st.get("heartbeat_age_s") or 0) + checked)
+            broker = st.get("broker") or {}
+            acc = st.get("account") or {}
+            mode = None if not acc else ("demo" if acc.get("demo") else "live")
+            trading = st.get("mode") == "trading"
+            state = "running" if trading and broker.get("connected") and checked < self.LAB_SYNC_STALE_S else "degraded"
+            comps.append({"name": "Trader", "state": "ok" if trading else "warn",
+                          "detail": f"{st.get('node')} · {st.get('mode')}" + ("" if role == "primary" else f" ({role})")})
+            comps.append({"name": "Broker", "state": "ok" if broker.get("connected") else "warn",
+                          "detail": f"{broker.get('name')} · {broker.get('latency_ms')} ms" if broker.get("connected")
+                          else (broker.get("error") or "not connected")[:60]})
+            j = st.get("journal") or {}
+            comps.append({"name": "Not collected", "state": "warn" if st.get("flags") else "ok",
+                          "detail": f"{j.get('uncollected', 0)} rows" + (f" · {', '.join(st['flags'])}" if st.get("flags") else "")})
+            comps.append({"name": "lab-sync", "state": "ok" if checked < self.LAB_SYNC_STALE_S else "warn",
+                          "detail": f"checked {int(checked)}s ago"})
+        rs = read_status(data)
+        if rs is None or (now - parse_ts(rs["updated_at"])).total_seconds() > self.LAB_SYNC_STALE_S:
+            comps.append({"name": "Research", "state": "warn", "detail": "worker not reporting"})
+        else:
+            job = rs.get("current_job")
+            detail = (f"on · {job['kind']} {round((job.get('progress') or 0) * 100)}%" if job else "on · idle")                 if rs["state"] == "on" else rs.get("reason") or "paused"
+            comps.append({"name": "Research", "state": "ok" if rs["state"] == "on" else "warn", "detail": detail})
+        comps.append({"name": "Analyzer", "state": "stopped", "detail": "not built yet (Phase 2)"})
+        return {"state": state, "mode": mode, "heartbeat_age_s": age, "components": comps, "review_open": None}
+
+
     def __getattr__(self, name):
-        if name in {"status", "overview", "equity", "daily", "leaderboard", "fit", "flags", "positions", "families",
+        if name in {"overview", "equity", "daily", "leaderboard", "fit", "flags", "positions", "families",
                     "trades", "trade_options", "trade", "agent", "health", "review"}:
             def unavailable(*_a, **_k):
                 raise DataUnavailable(self.MESSAGE)

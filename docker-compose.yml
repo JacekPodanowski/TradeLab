@@ -1,52 +1,25 @@
-# TradeLab - see DOCKER.md for commands.
-# Secrets/ports come from .env; bot behaviour from control/*.yaml.
+# The Lab: TradeLab's powerful local unit (analysis, research, backfill, full history, web panel).
+# The Trader (the deployable trading bot) is a separate stack: deploy/trader/compose.yml.
+# Commands: docs/DOCKER.md. Secrets/ports come from .env; behaviour from control/*.yaml.
 # Web ports are bound to 127.0.0.1 only (not reachable from your network).
 name: tradelab
 
 x-app: &app
-  build: .
+  build: {context: ., target: lab}
   image: tradelab:latest
   env_file: .env
   restart: unless-stopped
   working_dir: /repo
   volumes:
-    - .:/repo                     # whole repo: strategies/, control/, results/, research/, .git
+    - .:/repo                     # whole repo: strategies/, control/, results/, research/, .git, data/
+  extra_hosts:
+    - "host.docker.internal:host-gateway"   # the Trader on this PC (TRADER_URL); Docker Desktop has it already
   depends_on:
-    db:  {condition: service_healthy}
-    mt5: {condition: service_started}
+    db: {condition: service_healthy}
   labels: ["autoheal=true"]
 
 services:
-  mt5:                            # slim headless MT5 under 64-bit Wine + gRPC bridge (docker/mt5, ~2 GB)
-    build:
-      context: ./docker/mt5
-    image: tradelab-mt5:slim
-    container_name: tradelab-mt5
-    restart: unless-stopped
-    environment:
-      MT5_LOGIN: ${MT5_LOGIN}
-      MT5_PASSWORD: ${MT5_PASSWORD}
-      MT5_SERVER: ${MT5_SERVER}
-      TZ: UTC
-    ports:
-      - "127.0.0.1:${MT5_BRIDGE_HOST_PORT:-18001}:8001"   # gRPC bridge, for running tests from Windows
-    volumes:
-      - mt5_config:/config          # Wine prefix + MT5 terminal (installed on first boot, keeps its updates)
-    # Required: without these, MetaQuotes' anti-debug protection sees Wine as a debugger and the
-    # installer/terminal stop with "A debugger has been found running in your system".
-    cap_add: [SYS_PTRACE]
-    security_opt: ["seccomp:unconfined"]
-    ulimits:
-      nofile: {soft: 65536, hard: 65536}
-    healthcheck:                  # gRPC bridge answers; first boot installs Wine prefix + MT5 (several minutes)
-      test: ["CMD", "bash", "-c", "echo > /dev/tcp/::1/8002"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 900s
-    labels: ["autoheal=true"]
-
-  db:
+  db:                             # the Lab's database: the full history of every Trader
     image: postgres:16-alpine
     container_name: tradelab-db
     restart: unless-stopped
@@ -62,30 +35,31 @@ services:
       timeout: 5s
       retries: 10
 
-  bot:                            # L1-L4: live trading + applies control/ from git
+  lab-sync:                       # the link to the Trader: status every minute, trades every 4 h, settings push
     <<: *app
-    container_name: tradelab-bot
-    command: ["tradelab", "run"]
-    healthcheck:
-      test: ["CMD", "tradelab", "health"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 120s
+    container_name: tradelab-lab-sync
+    command: ["tradelab", "sync", "worker"]
 
-  analyzer:                       # L5-L7 nightly: clean, analyse, evolve, jobs, publish
+  research:                       # research mode + backfill, on by default; pause it in the panel or CLI
+    <<: *app
+    container_name: tradelab-research
+    command: ["nice", "-n", "19", "tradelab", "research", "worker"]
+    cpu_shares: 128               # everything else on the PC wins
+
+  analyzer:                       # L5-L7 nightly: clean, analyse, evolve, publish (README Phase 2, not built yet)
     <<: *app
     container_name: tradelab-analyzer
+    profiles: ["later"]           # starts only with: docker compose --profile later up -d analyzer
     command: ["tradelab", "analyzer"]
 
   dashboard:                      # web panel -> http://localhost:7777 (docs/FRONTEND.md)
     <<: *app
     container_name: tradelab-dashboard
     command: ["tradelab", "dashboard", "--host", "0.0.0.0", "--port", "7777"]
-    depends_on: {}                # reads files only: starts without MT5 or the database
+    depends_on: {}                # reads files: starts without the database or the Trader
     environment:
       DASHBOARD_HOST: ${DASHBOARD_HOST:-127.0.0.1}        # where the port is published (login safety net)
-      DASHBOARD_FIXTURES: ${DASHBOARD_FIXTURES:-1}        # sample data until the analyzer exists (Phase 2)
+      DASHBOARD_FIXTURES: ${DASHBOARD_FIXTURES:-0}        # 0 = real data; 1 = the design's sample data
     ports:
       - "${DASHBOARD_HOST:-127.0.0.1}:${DASHBOARD_PORT:-7777}:7777"
     healthcheck:
@@ -94,35 +68,6 @@ services:
       timeout: 10s
       retries: 3
       start_period: 20s
-
-  panel-preview:                  # static design prototype; same port as `dashboard`, so stop one to run the other
-    image: nginx:1.27-alpine
-    container_name: tradelab-panel-preview
-    profiles: ["preview"]         # start with: docker compose --profile preview up -d panel-preview
-    restart: unless-stopped
-    ports:
-      - "127.0.0.1:${DASHBOARD_PORT:-7777}:80"   # same port the real dashboard will use -> http://localhost:7777
-    volumes:
-      - ./src/tradelab/dashboard/prototype/panel.html:/src/panel.html:ro
-    command:
-      - sh
-      - -c
-      - |
-        { printf '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body>\n'; cat /src/panel.html; printf '\n</body></html>\n'; } > /usr/share/nginx/html/index.html
-        exec nginx -g 'daemon off;'
-
-  tester:                         # runs tests with Python 3.13 + matching MT5 client: docker compose run --rm tester
-    build:
-      context: .
-      dockerfile: docker/tests.Dockerfile
-    image: tradelab-tester:latest
-    profiles: ["tools"]           # never started by `docker compose up`
-    env_file: .env
-    working_dir: /repo
-    volumes:
-      - .:/repo
-    depends_on:
-      mt5: {condition: service_started}
 
   autoheal:                       # restarts containers whose healthcheck fails
     image: willfarrell/autoheal:latest
@@ -135,5 +80,4 @@ services:
       - /var/run/docker.sock:/var/run/docker.sock
 
 volumes:
-  mt5_config:                     # Wine prefix + MT5 installation + login state
-  pg_data:                        # the journal database
+  pg_data:                        # the Lab's database (every Trader's full history)

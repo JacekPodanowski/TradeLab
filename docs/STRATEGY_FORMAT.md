@@ -1,9 +1,11 @@
-# TSF: Trading Strategy Format, v1.0
+# TSF: Trading Strategy Format, v1.1
+
+**TSF 1.1** (2026-09-29) adds optional blocks for staged entries, scores, higher-timeframe states, managed exits with enforced limits, rounding, golden tests and mirror symmetry. It came out of the exchange with the partner project ([z_inbox/](../z_inbox/README.md)). A `tsf: "1.0"` file stays valid as it is; set `tsf: "1.1"` to use the new blocks (§3.15). The engine that runs these files is `src/tradelab/strategy/`, and `tradelab validate` checks them.
 
 TSF is a single YAML file (`*.tsf.yaml`) that fully describes one version of an intraday strategy.
 It is designed to be:
 
-- **Portable.** No account numbers, lot sizes or broker symbol names. It runs on any MT5 account.
+- **Portable.** No account numbers, lot sizes or broker symbol names. It runs on any broker account.
 - **Readable.** Keywords like `open`, `close`, `trigger`, `filters`, `stop_loss` read almost like English.
 - **Evolvable.** The author declares which parameters the bot may tune and in which ranges. The bot never edits a file; it writes a new version.
 - **Powerful when needed.** An optional `python:` block adds custom indicators, conditions or a full `on_bar` hook. Files are shared between trusted people and reviewed before use.
@@ -14,7 +16,7 @@ It is designed to be:
 ## 1. File skeleton
 
 ```yaml
-tsf: "1.0"            # format version (required)
+tsf: "1.1"            # format version (required): "1.0" or "1.1"
 
 meta:        {...}    # identity, author, description, lineage
 market:      {...}    # symbols and timeframes
@@ -30,6 +32,13 @@ learn:       {...}    # extra values to record for analysis (optional)
 overrides:   {...}    # per-symbol and/or per-timeframe changes (optional)
 python: |             # custom code (optional; reviewed before use)
   ...
+# TSF 1.1, all optional (§3.15):
+states:      {...}    # named higher-timeframe states: bias = long / short / none
+evaluation:  {...}    # when rules run: on_bar_close (the only mode built)
+rounding:    {...}    # how SL/TP are rounded to the tick
+requirements: {...}   # minimum history; a track without it is not evaluated
+shadow:      [...]    # counterfactual outcomes recorded per trade
+examples:    [...]    # golden tests, run by `tradelab validate`
 ```
 
 Sections are evaluated in this order on **every closed bar** of each timeframe in `market.timeframes` (each symbol × timeframe is its own **track**):
@@ -46,7 +55,7 @@ session window? → filters → open.<side>.trigger → risk checks → order
 | Rule | Meaning |
 |---|---|
 | **Closed bars only** | The engine evaluates when a bar **closes**. `close` is the last closed bar's close; the forming bar is never visible. Signals can't repaint. |
-| **Bar time = close time** | A bar's time is its **close** time in `session.timezone`. The M5 bar covering 09:30–09:35 has time `09:35`. (MT5 uses open time; the engine converts.) |
+| **Bar time = close time** | A bar's time is its **close** time in `session.timezone`. The M5 bar covering 09:30–09:35 has time `09:35`. (Brokers give the open time; the engine converts.) |
 | **Lookback** | `close[0]` = `close` = last closed bar, `close[1]` = the bar before, and so on. |
 | **Parameters** | `$name` inserts `params.name` anywhere: in expressions, indicator arguments and numbers. |
 | **Symbols** | Logical names such as `EURUSD`, `XAUUSD`, `US30`, `NAS100`, `GER40`, `BTCUSD`, `ETHUSD`. They are mapped to broker names in `config/brokers/*.yaml`. |
@@ -197,6 +206,8 @@ indicators:
 
 - The key (`atr`, `asia`) is the name used in expressions.
 - `tf:` computes the indicator on a context timeframe. Only **closed** higher-timeframe bars are used, so there's no lookahead.
+- `tfs: [H4, H1, M15]` (TSF 1.1) computes it on several timeframes. Read each one as `name@H4`, `name@H1`; the plain `name` is the trading timeframe's value. Every timeframe must be in `market.timeframes` or `market.context_timeframes`.
+- `fn: model` (machine-learning scores) is **reserved**: the validator rejects it with `E_NOT_SUPPORTED` until it is built.
 - Indicators with several outputs are read with a dot: `asia.high`, `bb.upper`, `adx.plus_di`.
 
 **Built-in library (v1.0)**
@@ -245,8 +256,10 @@ trigger:
 > **YAML quoting rule:** inside inline `{ … }` or `[ … ]` blocks, put the expression in quotes if it contains `,` `[` `]` `{` `}` or `: `.
 > For example: `{name: x, when: "close[1] > highest(high, 5)"}`. On its own line (block style), quotes are optional. `tradelab validate` reports `E_SCHEMA` if you forget.
 
-**Values:** `open high low close volume spread`, indicator names and outputs, `$params`, numbers, `true`/`false`.
+**Values:** `open high low close volume spread`, indicator names and outputs, `name@TF`, states, `$params`, numbers, `true`/`false`, and `long` / `short` / `none` (+1 / −1 / 0, for states).
 **Operators:** `+ - * /`, `< <= > >= == !=`, `and or not`, parentheses, and `x[n]` lookback.
+
+**One number type.** Every value is a 64-bit float; a condition is 1 (true), 0 (false) or *unknown* (not enough history, missing data). Logic is three-valued: `not unknown` stays unknown, and only a true condition opens or closes anything. Dividing by zero gives unknown, not an error. This removes a whole class of bugs (the partner's `numpy.bool_ is True` rule that never fired).
 
 **Functions**
 
@@ -303,7 +316,36 @@ open:
   allow_reverse: false           # true: an opposite trigger closes and reverses
 ```
 
-Omit `long` or `short` for a one-sided strategy.
+Omit `long` or `short` for a one-sided strategy. `short: {mirror_of: long}` (TSF 1.1) makes the short side the exact mirror image of the long side: it runs the long rules on prices mirrored around a reference (up-moves become down-moves), and maps the stop and target back.
+
+**Stages** (TSF 1.1): instead of one `trigger`, an entry can be a list of named stages. They run in order, and the **first one that fails is the journaled reason** (`rejected_at: timing`), so a funnel shows exactly where signals die. The first stage arms the decision: nothing is recorded on bars where it fails.
+
+```yaml
+open:
+  long:
+    stages:
+      - {name: bias, when: bias == long}                     # a plain condition
+      - name: setup                                          # any / all of named sub-conditions
+        any:
+          - {name: pullback, when: "rsi < 40 and close > ema@H1"}
+          - {name: breakout, when: "close > highest(high, 20)[1]"}
+      - name: quality                                        # a score: points -> grades
+        score:
+          - {when: "rsi@H1 > 80", points: -5}
+          - {when: rsi > 50, points: 2, elif: {when: rsi > 40, points: 1}, else: -1}
+          - {when: spread < 0.5 * atr, points: 1}
+        grades: {EXCELLENT: 4, GOOD: 2, MODERATE: 0}         # below the lowest grade -> fails
+        require: MODERATE                                    # default: the lowest grade
+        reject_when: spread > atr                            # fails regardless of points
+      - name: timing
+        score:
+          - {when: close > open, points: 2}
+        grades: {READY: 2, DEVELOPING: 1}
+        require: "READY or (DEVELOPING and quality >= GOOD)"
+  short: {mirror_of: long}
+```
+
+In `require`, a grade on its own means "that stage reached it"; in a comparison, a stage name is its points and a grade is its threshold. Grade names are unique across stages. Filters still run first, before the stages.
 
 ### 3.9 `close`: exits
 
@@ -330,7 +372,17 @@ close:
     long:  cross_below(close, ema20)
     short: cross_above(close, ema20)
   time_exit: "3h"                # optional: close after this long (or time_exit_bars: N)
+  manage:                        # TSF 1.1, optional: rules that move the stop or the target
+    - {name: lock, when: open_r >= 1.5, set_sl: {r: 1.0}}                    # stop to entry + 1R
+    - {name: trail, when: open_r >= 1.5, set_sl: {atr: 1.5, from: price}}
+    - {name: weakening, when: "rsi < 50", set_tp: {atr: 0.5, from: price}, only: tighten}
 ```
+
+**Invariants the engine enforces, whatever a rule asks** (the partner's finding #3: a "take profit" that closed losing trades):
+- a stop only tightens, and stays on the safe side of the current price;
+- a target stays ahead of the price and on the **profit** side of the entry (a rule may opt out with `allow_loss_side: true`);
+- `only: tighten` / `only: extend` restrict which way a target may move;
+- several stop candidates on one bar (break-even, trailing, rules): the most protective valid one wins.
 
 Rules:
 
@@ -407,7 +459,7 @@ python: |
 
   @indicator(outputs=["value"])
   def hurst(df, length=100):
-      ...                           # df: pandas DataFrame of closed bars (open, high, low, close, volume, spread)
+      ...                           # df: closed bars as numpy float64 arrays: df["close"], df.high ... (no pandas)
       return series
 
   @condition
@@ -422,9 +474,53 @@ python: |
 
 - Use them as `fn: py.hurst` in `indicators`, and as `py.calm_market()` in any condition.
 - If `on_bar` is defined, it runs **in addition to** `open` triggers, or instead of them if `open` is omitted.
+- A `@indicator` returns one array, or a dict / tuple for several `outputs`, each the length of `df`.
+- `tradelab validate` compiles the block but **never runs it** unless you pass `--run-python` after reviewing the code; for such a file the synthetic run, the mirror test and the examples are skipped until then.
 - Code **emits Signals only**. It never talks to the broker. Sizing, orders, stop-loss, take-profit, trailing and flatten are always handled by the trader layer, and a stop-loss is still required on every signal. A bug in strategy code can therefore cause a bad signal, but it can't break position management.
 - Any library installed in the bot image can be imported. A call that takes longer than 1 s is logged as a warning (`W-SLOWPY`), and an exception skips that bar for that variant and is logged (`E-PY`). The bot keeps running.
 - The evolver **never** writes or changes Python code. Code changes come from people or the AI agent, as a new version, through a reviewed commit or PR.
+
+### 3.15 TSF 1.1 blocks (optional)
+
+```yaml
+tsf: "1.1"
+
+states:                                   # named values, computed in order, usable everywhere after
+  bias:                                   # a side state: +1 long, -1 short, 0 none (both or neither true)
+    long:  close > ema@H4 and ema@H1 > ema@H4
+    short: close < ema@H4 and ema@H1 < ema@H4
+  range_atr: {value: asia.size / atr_d}   # a named number
+
+evaluation: {entries: on_bar_close, manage: on_bar_close}
+# the only mode built. Intrabar evaluation (every: "30s") is rejected with E_NOT_SUPPORTED: it can't
+# match bar backtests, and evaluating the forming bar created the partner's fake signals (finding #1)
+
+rounding:
+  take_profit: away_from_entry            # default: rounding can only make R:R bigger, never 1.4999
+  stop_loss: nearest_tick                 # default; or away_from_entry / toward_entry
+  rr_tolerance: 1e-9                      # comparisons of R:R use this tolerance
+
+requirements:
+  history_bars: {M15: 300, H4: 60}        # fewer bars -> the track is NOT evaluated (recorded as such,
+                                          # never as a silent "no signal")
+  ticks: false                            # true is E_NOT_SUPPORTED: M1 bars are the finest data kept
+
+shadow: [static_bracket, no_manage]       # also record (backtester + journal) what the untouched first bracket, and the trade
+                                          # without management, would have made (from M1 bars)
+
+examples:                                 # golden tests: run by `tradelab validate`
+  - name: against_the_bias
+    given: {close: 1.0, ema: {M15: 1.05, H1: 1.2}}          # values at the last bar; a list = history,
+    expect: {long: {rejected_at: bias}}                      #   newest first: close: [1.3, 1.2]
+  - name: textbook
+    given: {close: 1.3, open: 1.2, rsi: 55, "rsi@H1": 60, ema: {M15: 1.0, H1: 1.1}, time: "09:30"}
+    expect: {long: signal}
+```
+
+- `given` names are the expression names (`rsi`, `asia.high`, `ema@H1` or `ema: {H1: …}`); anything not given is unknown. `time:` / `weekday:` feed `time_in()` and friends.
+- `expect` per side is `signal` or `{rejected_at: <trigger | filter | stage>}`. A `mirror_of` short side is tested through its long side.
+- **Mirror test.** For every two-sided strategy, the validator runs long and short on synthetic bars and on the same bars mirrored. Long decisions on one must equal short decisions on the other. A difference is a warning (`W_ASYMMETRIC`: one side has a rule the other lacks, fine if intended); for `mirror_of` it's an error (`E_MIRROR`: the engine itself isn't symmetric).
+- `legs:` (multi-leg / portfolio strategies) is **reserved**: `E_NOT_SUPPORTED` until it is built.
 
 ---
 
@@ -457,6 +553,15 @@ python: |
 | `E_SCOPE` | `meta.scope` is missing, or the `[GENERAL]`/`[ADJUSTED: …]` description line doesn't match it |
 | `E_SCOPE_SYMBOLS` | An adjusted strategy lists a symbol that isn't in `scope.adjusted_for.symbols`, or its id isn't `<base>_<tag>` |
 | `E_PY_SYNTAX` | The `python:` block doesn't compile, or `@indicator`/`@condition` signatures are wrong |
+| `E_NOT_SUPPORTED` | A reserved or not-yet-built feature: `legs:`, `fn: model`, intrabar `evaluation`, `requirements.ticks` |
+| `E_EXAMPLE` | One of the file's `examples` gave a different result |
+| `E_MIRROR` | A `mirror_of` strategy isn't symmetric on mirrored prices (an engine bug) |
+| `E_RUNTIME` | The synthetic run crashed |
+| `W_ASYMMETRIC` | Warning: long and short decide differently on mirrored prices |
+| `W_TUNE_DEFAULT` | Warning: a param's current value is outside its `tune` range |
+| `N_PYTHON` | Note: the `python:` block wasn't run (use `--run-python` after reviewing it) |
+
+`tradelab validate` (no arguments = the whole `strategies/` library; `strategies/_inbox/` only when named) prints every issue with its path; `--json` for tools, `--broker icmarkets` to require the symbols to be mapped at that broker. `E_HASH_CHANGED` needs the traded-versions registry, which comes with the journal (README Phase 1 step 5).
 
 ---
 

@@ -1,9 +1,452 @@
-"""tradelab command line. Today: the web panel. Other commands (run, analyze, evolve, ...) arrive with their layers."""
+"""tradelab command line.
+
+  tradelab broker   list | accounts | login | check | symbols | use | fake-server
+  tradelab trader   serve (the Trader's own command) | status | pull | push-config | takeover | handback
+  tradelab sync     worker (the Lab's lab-sync service)
+  tradelab research status | on | off | auto | add | list | remove | default | backfill | worker
+  tradelab dashboard [serve | set-password]
+
+Inside Docker the environment comes from .env (env_file). Run from a local Python, the repo's .env is
+read too (real environment variables win).
+"""
+from __future__ import annotations
+
 import argparse
+import asyncio
+import difflib
 import getpass
+import json
+import logging
+import os
 import sys
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+
+UTC = timezone.utc
+ALIASES = {"NAS100": ["USTEC", "NAS100", "US100", "USTECH", "NDX100"], "GER40": ["DE40", "GER40", "DAX40", "GER30"],
+           "EU50": ["STOXX50", "EUSTX50", "EU50", "ESTX50"], "US30": ["US30", "DJ30", "WS30"],
+           "US500": ["US500", "SPX500", "US500.cash"], "UK100": ["UK100", "FTSE100"]}
 
 
+def _load_dotenv() -> None:
+    from .paths import repo_root
+    path = repo_root() / ".env"
+    if not path.exists():
+        return
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if line and not line.startswith("#") and "=" in line:
+            k, v = line.split("=", 1)
+            os.environ.setdefault(k.strip(), v.strip())
+
+
+def _logging(level: str | None = None) -> None:
+    logging.basicConfig(level=(level or os.environ.get("LOG_LEVEL", "INFO")).upper(),
+                        format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+
+
+def _ok(flag: bool) -> str:
+    return "OK  " if flag else "FAIL"
+
+
+# ======================================================================
+# broker
+# ======================================================================
+def _broker_list(args) -> int:
+    from .broker.profiles import list_profiles, load_profile
+    main, backup = os.environ.get("BROKER", ""), os.environ.get("BROKER_BACKUP", "")
+    for name in list_profiles():
+        p = load_profile(name)
+        role = "main" if name == main else "backup" if name == backup else ""
+        missing = p.missing()
+        state = "configured" if not missing else "missing " + ", ".join(missing)
+        print(f"{name:<12} {role:<7} {p.env:<5} {p.title:<36} {state}")
+    return 0
+
+
+def _open(name: str | None, need_account: bool = True):
+    from .broker.registry import broker_name, open_broker
+    return open_broker(name or broker_name(), need_account=need_account)
+
+
+def _broker_accounts(args) -> int:
+    from .broker.profiles import list_profiles, load_profile
+
+    async def go():
+        async with _open(args.name, need_account=False) as b:
+            return await b.list_accounts()
+    accounts = asyncio.run(go())
+    if not accounts:
+        print("The token reaches no accounts. Did you tick the demo accounts in the Playground?")
+        return 1
+    profiles = {n: load_profile(n) for n in list_profiles()}
+    print(f"{'account id':<12} {'login':<12} {'type':<5} broker")
+    for a in accounts:
+        print(f"{a['account_id']:<12} {a['login']:<12} {'live' if a['live'] else 'demo':<5} {a['broker']}")
+    print("\nPaste into .env:")
+    for name, p in profiles.items():
+        match = [a for a in accounts if name[:5].lower() in a["broker"].lower().replace(" ", "") and not a["live"]]
+        if len(match) == 1:
+            flag = "" if p.account_id == match[0]["account_id"] else "   <- not set yet"
+            print(f"  {p.env_prefix}_ACCOUNT_ID={match[0]['account_id']}{flag}")
+    return 0
+
+
+def _broker_login(args) -> int:
+    from .broker.ctrader.auth import authorize_url, code_from_redirect, exchange_code
+    from .broker.profiles import load_profile
+    from .envfile import set_value
+    from .paths import repo_root
+    profile = load_profile(args.name or os.environ.get("BROKER") or "icmarkets")
+    creds = profile.credentials
+    if not creds.client_id or not creds.client_secret:
+        print(f"Fill in {creds.source}_CLIENT_ID and {creds.source}_CLIENT_SECRET first (docs/BROKER_SETUP.md step 3).")
+        return 1
+    print("1. Open this link, log in with your cTrader ID, tick your accounts and allow access:\n")
+    print("   " + authorize_url(creds.client_id, args.redirect_uri) + "\n")
+    print(f"2. The browser then goes to {args.redirect_uri}?code=... (the page itself may not load; that's fine).")
+    got = input("3. Paste that whole address here: ").strip()
+    data = exchange_code(creds, code_from_redirect(got), args.redirect_uri)
+    print(f"\nNew tokens (valid about {int(data.get('expiresIn', 0)) // 86400} days).")
+    if input(f"Write them into .env as {creds.source}_ACCESS_TOKEN / _REFRESH_TOKEN? [y/N] ").strip().lower() == "y":
+        env = repo_root() / ".env"
+        set_value(env, f"{creds.source}_ACCESS_TOKEN", data["accessToken"])
+        set_value(env, f"{creds.source}_REFRESH_TOKEN", data["refreshToken"])
+        print(f"Saved to {env}. Restart the Trader/Lab containers to use them.")
+    else:
+        print(f"{creds.source}_ACCESS_TOKEN={data['accessToken']}\n{creds.source}_REFRESH_TOKEN={data['refreshToken']}")
+    return 0
+
+
+def _broker_check(args) -> int:
+    async def go():
+        rows = []
+        b = _open(args.name)
+        t0 = time.monotonic()
+        try:
+            await b.connect()
+            rows.append((True, "connect + authorise", f"{(time.monotonic() - t0) * 1000:.0f} ms"))
+            acc = await b.account()
+            rows.append((acc.is_demo or b.profile.env == "live", "account",
+                         f"{acc.login} ({'demo' if acc.is_demo else 'LIVE'}) {acc.currency} {acc.balance:,.2f}"
+                         f" · {acc.broker_title} · leverage 1:{acc.leverage or '?'}"))
+            rows.append((acc.hedging, "hedging account", "yes" if acc.hedging else "NO: netting would merge positions"))
+            rows.append((acc.trading_allowed, "trading allowed", "yes" if acc.trading_allowed else "no"))
+            sym = args.symbol or next(iter(b.profile.symbols), "EURUSD")
+            try:
+                q = await b.quote(sym)
+                rows.append((True, f"quote {sym}", f"{q.bid} / {q.ask}"))
+            except Exception as e:
+                rows.append((False, f"quote {sym}", str(e)))
+            t1 = time.monotonic()
+            await b.account()
+            rows.append((True, "latency", f"{(time.monotonic() - t1) * 1000:.0f} ms"))
+        except Exception as e:
+            rows.append((False, "broker", f"{type(e).__name__}: {e}"))
+        finally:
+            await b.close()
+        return rows
+    rows = asyncio.run(go())
+    for ok, what, detail in rows:
+        print(f"{_ok(ok)} {what:<20} {detail}")
+    return 0 if all(ok for ok, _, _ in rows) else 1
+
+
+def _broker_symbols(args) -> int:
+    from .broker.profiles import profiles_dir
+
+    async def go():
+        async with _open(args.name) as b:
+            return b, await b.broker_symbols()
+    b, names = asyncio.run(go())
+    have = set(names)
+    bad, fixes = 0, {}
+    for logical, name in b.profile.symbols.items():
+        if name in have:
+            print(f"OK   {logical:<8} {name}")
+            continue
+        bad += 1
+        cands = [x for x in ALIASES.get(logical, [logical]) if x in have] or difflib.get_close_matches(name, names, 3, 0.6)
+        print(f"FAIL {logical:<8} {name!r} not offered" + (f"; candidates: {', '.join(cands)}" if cands else ""))
+        if len(cands) == 1:
+            fixes[logical] = cands[0]
+    for logical, reason in b.profile.unavailable.items():
+        print(f"--   {logical:<8} unavailable: {reason}")
+    if fixes and args.fix:
+        path = profiles_dir() / f"{b.name}.yaml"
+        text = path.read_text(encoding="utf-8")
+        import re
+        for logical, name in fixes.items():
+            text = re.sub(rf"^(\s+{logical}:\s*)\S+", rf"\g<1>{name}", text, count=1, flags=re.M)
+        path.write_text(text, encoding="utf-8")
+        print(f"\nFixed {len(fixes)} name(s) in {path}.")
+        bad -= len(fixes)
+    elif fixes:
+        print("\nRun with --fix to write the single-candidate fixes into the profile.")
+    return 0 if bad == 0 else 1
+
+
+def _broker_use(args) -> int:
+    from .broker.profiles import list_profiles
+    from .envfile import set_value
+    from .paths import repo_root
+    if args.name not in list_profiles():
+        print(f"Unknown broker {args.name!r}. Known: {', '.join(list_profiles())}")
+        return 1
+    if not args.yes and input(f"Set BROKER={args.name} in .env (the main broker)? [y/N] ").strip().lower() != "y":
+        return 1
+    set_value(repo_root() / ".env", "BROKER", args.name)
+    print(f"BROKER={args.name}. Restart the Trader to switch: docker compose -f deploy/trader/compose.yml -p tradelab-trader restart")
+    return 0
+
+
+def _broker_fake(args) -> int:
+    from .broker.ctrader.fake_server import serve
+    asyncio.run(serve(args.host, args.port))
+    return 0
+
+
+# ======================================================================
+# trader (the Trader's own serve command + Lab-side controls)
+# ======================================================================
+def _trader_serve(args) -> int:
+    import uvicorn
+
+    from .node.settings import TraderSettings
+    s = TraderSettings.from_env()
+    if reason := s.problem():
+        print(f"tradelab trader: refusing to start. {reason}", file=sys.stderr)
+        return 2
+    _logging()
+    uvicorn.run("tradelab.node.api:create_app", factory=True, host=args.host, port=args.port, log_level="info",
+                access_log=False)
+    return 0
+
+
+def _lab():
+    from .sync.lab import Lab
+    return Lab()
+
+
+def _trader_status(args) -> int:
+    lab = _lab()
+    if not lab.clients():
+        print("No TRADER_URL in .env.")
+        return 1
+    for role in lab.clients():
+        t = lab.check(role)
+        print(f"{role} Trader  {t.get('url')}  active={'yes' if lab.state.get('active', 'primary') == role else 'no'}")
+        if not t.get("online"):
+            print(f"  OFFLINE since {t.get('offline_since')}: {t.get('last_error')}")
+            continue
+        st = t["status"]
+        b, j, acc = st["broker"], st["journal"], st.get("account") or {}
+        print(f"  node {st['node']} · {st['mode'].upper()} ({st.get('mode_reason')}) · heartbeat {st['heartbeat_age_s']}s ago")
+        print(f"  broker {b['name']}: {'connected' if b['connected'] else 'NOT connected: ' + str(b['error'])}"
+              + (f" · account {acc.get('login')} equity {acc.get('equity')}" if acc else ""))
+        print(f"  positions {len(st['positions'])} · pending orders {st['orders']} · can open: {st['can_open']} ({st['can_open_reason']})")
+        applied = (st["bundle"]["applied"] or {}).get("sha256")
+        print(f"  bundle applied {applied[:12] if applied else 'none'}" + (f" · pending {st['bundle']['pending'][:12]}" if st["bundle"]["pending"] else ""))
+        print(f"  journal: {j['uncollected']} rows not collected (oldest {j['oldest_uncollected']}) · disk {st['disk']['used_pct']}%"
+              + (f" · FLAGS {', '.join(st['flags'])}" if st["flags"] else ""))
+    return 0
+
+
+def _trader_pull(args) -> int:
+    res = _lab().pull("backup" if args.backup else "primary")
+    print(json.dumps(res, indent=1))
+    return 0
+
+
+def _trader_push(args) -> int:
+    res = _lab().push(force=args.force)
+    print(json.dumps(res, indent=1))
+    return 0
+
+
+def _trader_mode(args) -> int:
+    lab = _lab()
+    role = "backup" if args.backup else lab.state.get("active", "primary")
+    c = lab.client(role)
+    res = (c.standby if args.action == "standby" else c.resume)(args.reason or "by hand (CLI)")
+    print(f"{role} Trader: {res['mode'].upper()}" + ("" if res.get("changed") else " (it already was)"))
+    return 0
+
+
+def _trader_takeover(args) -> int:
+    if not args.yes and input("Move trading to the backup Trader on this PC? [y/N] ").strip().lower() != "y":
+        return 1
+    for s in _lab().takeover():
+        print("  " + s)
+    return 0
+
+
+def _trader_handback(args) -> int:
+    if not args.yes and input("Move trading back to the primary Trader? [y/N] ").strip().lower() != "y":
+        return 1
+    for s in _lab().handback():
+        print("  " + s)
+    return 0
+
+
+def _sync_worker(args) -> int:
+    import signal
+    import threading
+
+    from .gitsync import GitLink
+    from .paths import repo_root
+    _logging()
+    lab = _lab()
+    gitlink = GitLink(repo_root())
+    lab.state["next_pull"] = {}                  # collect once as soon as the Lab starts, then every 4 h
+    stop = threading.Event()
+    for sig in (signal.SIGTERM, signal.SIGINT):
+        signal.signal(sig, lambda *_: stop.set())
+    logging.getLogger("tradelab.lab").info("lab-sync started: %s", ", ".join(f"{r}={c.url}" for r, c in lab.clients().items())
+                                           or "no TRADER_URL set, idle")
+    while not stop.is_set():
+        try:
+            if lab.clients():
+                for k, v in lab.tick().items():
+                    logging.getLogger("tradelab.lab").info("%s: %s", k, v)
+            for k, v in gitlink.tick().items():
+                if k == "git:error":
+                    lab.alert("GIT_FAILED", v)
+                else:
+                    logging.getLogger("tradelab.lab").info("%s: %s", k, v)
+        except Exception as e:
+            logging.getLogger("tradelab.lab").exception("lab-sync tick: %s", e)
+        stop.wait(lab.cfg()["status_every_s"])
+    return 0
+
+
+# ======================================================================
+# research
+# ======================================================================
+def _rcfg():
+    from .paths import repo_root
+    from .research import config as rc
+    return repo_root(), rc, rc.load(repo_root())
+
+
+def _research_status(args) -> int:
+    from zoneinfo import ZoneInfo
+
+    from .paths import data_dir
+    from .research.schedule import state
+    from .research.worker import read_status
+    root, rc, cfg = _rcfg()
+    st = state(cfg, datetime.now(UTC))
+    print(f"Research {'ON' if st.on else 'OFF'}: {st.reason}")
+    if st.next_change:
+        print(f"  next change: {st.next_change.astimezone(ZoneInfo(cfg['timezone'])):%a %d %b %H:%M} ({cfg['timezone']})")
+    w = read_status(data_dir())
+    if w:
+        job = w.get("current_job")
+        if job:
+            print(f"  working on: {job['title']} ({job.get('progress', 0) * 100:.0f}%)")
+        elif w.get("idle_reason"):
+            print(f"  idle: {w['idle_reason']}")
+        print(f"  worker updated {w['updated_at']}")
+    else:
+        print("  the research worker hasn't written a status yet (is the `research` service running?)")
+    return 0
+
+
+def _until(args, cfg, rc):
+    now = datetime.now(UTC)
+    if args.for_:
+        return now + rc.parse_duration(args.for_)
+    if args.until:
+        return rc.until_local(args.until, cfg["timezone"], now)
+    return None
+
+
+def _research_onoff(args) -> int:
+    root, rc, cfg = _rcfg()
+    state = "on" if args.action == "on" else "off"
+    cfg = rc.set_override(cfg, state, _until(args, cfg, rc))
+    rc.save(root, cfg, f"{'start' if state == 'on' else 'pause'} by hand (CLI)")
+    return _research_status(args)
+
+
+def _research_auto(args) -> int:
+    root, rc, cfg = _rcfg()
+    rc.save(root, rc.clear_override(cfg), "follow the schedule again (CLI)")
+    return _research_status(args)
+
+
+def _research_add(args) -> int:
+    root, rc, cfg = _rcfg()
+    if bool(args.days) == bool(args.date):
+        print("Give either --days (recurring) or --date (one-off).")
+        return 1
+    if args.days:
+        cfg, wid = rc.add_window(cfg, args.days, args.start, args.end, args.state)
+    else:
+        cfg, wid = rc.add_once(cfg, args.date, args.start, args.end, args.state)
+    rc.save(root, cfg, f"add window {wid} (CLI)")
+    print(f"Added {wid}.")
+    return _research_list(args)
+
+
+def _research_list(args) -> int:
+    from .research.schedule import window_on
+    root, rc, cfg = _rcfg()
+    print(f"timezone {cfg['timezone']} · default {cfg['default']} (outside windows)")
+    for w in cfg["windows"]:
+        print(f"  {w['id']:<4} {','.join(w['days']):<28} {w['start']}-{w['end']}  {'on' if window_on(cfg, w) else 'off'}")
+    for w in cfg["once"]:
+        print(f"  {w['id']:<4} {w['date']:<28} {w['start']}-{w['end']}  {'on' if window_on(cfg, w) else 'off'}")
+    if not cfg["windows"] and not cfg["once"]:
+        print("  no windows")
+    if cfg.get("override"):
+        print(f"  override: {cfg['override']}")
+    return 0
+
+
+def _research_remove(args) -> int:
+    root, rc, cfg = _rcfg()
+    rc.save(root, rc.remove_window(cfg, args.id), f"remove window {args.id} (CLI)")
+    return _research_list(args)
+
+
+def _research_default(args) -> int:
+    root, rc, cfg = _rcfg()
+    rc.save(root, rc.set_default(cfg, args.value), f"default {args.value} (CLI)")
+    return _research_list(args)
+
+
+def _research_backfill(args) -> int:
+    from .paths import data_dir, repo_root
+    from .research.backfill import PERIODS, Backfill, load_engine
+    bf = Backfill(repo_root(), data_dir(), None, load_engine())
+    if args.next:
+        bf.prioritize(args.next)
+        print(f"{args.next} moved to the front of the backfill queue.")
+    g = bf.grid()
+    print(f"{g['cells']} cells: " + ", ".join(f"{k} {v}" for k, v in sorted(g["totals"].items()))
+          + ("" if g["engine"] else "   (backtest engine not built yet: bars are cached meanwhile)"))
+    print(f"{'strategy':<28} " + " ".join(f"{p:<18}" for p in PERIODS))
+    for r in g["rows"]:
+        print(f"{r['row']:<28} " + " ".join(f"{str(r['periods'][p]['done']) + '/' + str(r['periods'][p]['cells']) + ' ' + r['periods'][p]['state']:<18}"
+                                             for p in PERIODS))
+    if g["next"]:
+        print("next: " + ", ".join(g["next"][:3]))
+    return 0
+
+
+def _research_worker(args) -> int:
+    from .research.worker import ResearchWorker
+    _logging()
+    ResearchWorker().run_forever()
+    return 0
+
+
+# ======================================================================
+# dashboard
+# ======================================================================
 def _dashboard_serve(args) -> int:
     import uvicorn
 
@@ -45,9 +488,152 @@ def _dashboard_set_password(args) -> int:
     return 0
 
 
-def main(argv: list[str] | None = None) -> int:
+# ---------------- git (the Lab <-> GitHub) ----------------
+def _git(args) -> int:
+    from .gitsync import GitError, GitSettings, config, publish, pull, status
+    from .paths import repo_root
+    root, s = repo_root(), GitSettings.from_env()
+    try:
+        if args.action == "status":
+            st = status(root, s, fetch=args.fetch)
+            cfg = config(root)
+            print(json.dumps({**st, "publish": cfg["publish"], "pull": cfg["pull"]}, indent=1))
+        elif args.action == "publish":
+            print(json.dumps(publish(root, args.message, config(root)["publish_paths"], s, push=not args.no_push), indent=1))
+        else:
+            print(json.dumps(pull(root, s), indent=1))
+    except GitError as e:
+        print(f"tradelab git: {e}", file=sys.stderr)
+        return 1
+    return 0
+
+
+# ---------------- strategies ----------------
+def _validate(args) -> int:
+    import json
+
+    from .broker.registry import broker_name
+    from .paths import repo_root
+    from .strategy.validate import validate_paths
+    broker = args.broker or (broker_name() if args.broker_check else None)
+    reports = validate_paths(args.paths or [str(repo_root() / "strategies")], broker=broker, run_python=args.run_python)
+    if args.json:
+        print(json.dumps([{"file": r.file, "strategy": r.strategy, "ok": r.ok,
+                           "issues": [vars(i) for i in r.issues]} for r in reports], indent=1))
+    else:
+        for r in reports:
+            print(f"{'OK  ' if r.ok else 'FAIL'} {r.strategy:28s} {r.file}")
+            for i in r.issues:
+                print(f"     {i}")
+        bad = sum(not r.ok for r in reports)
+        print(f"\n{len(reports)} file(s), {bad} with errors")
+    return 1 if any(not r.ok for r in reports) else 0
+
+
+# ======================================================================
+def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="tradelab")
     sub = parser.add_subparsers(dest="command", required=True)
+
+    gi = sub.add_parser("git", help="the Lab's GitHub link: status, publish results/, pull control/").add_subparsers(
+        dest="action", required=True)
+    p = gi.add_parser("status", help="branch, ahead/behind, token set?, publish/pull switches")
+    p.add_argument("--fetch", action="store_true", help="ask GitHub first (needs credentials)")
+    p.set_defaults(fn=_git)
+    p = gi.add_parser("publish", help="commit results/ if it changed, then push")
+    p.add_argument("-m", "--message")
+    p.add_argument("--no-push", action="store_true", help="commit only")
+    p.set_defaults(fn=_git)
+    gi.add_parser("pull", help="git pull --ff-only").set_defaults(fn=_git)
+
+    p = sub.add_parser("validate", help="check strategy files (default: the whole strategies/ library)")
+    p.add_argument("paths", nargs="*", help="files or folders (strategies/_inbox/ only when named)")
+    p.add_argument("--broker", help="symbols must be mapped for this broker profile")
+    p.add_argument("--broker-check", action="store_true", help="use the main broker (BROKER in .env)")
+    p.add_argument("--run-python", action="store_true",
+                   help="also run files with a python: block (only after you've reviewed the code)")
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(fn=_validate)
+
+    br = sub.add_parser("broker", help="broker connection: accounts, login, checks").add_subparsers(dest="action", required=True)
+    br.add_parser("list", help="profiles, which are configured, main / backup").set_defaults(fn=_broker_list)
+    p = br.add_parser("accounts", help="every account behind the token, with the IDs for .env")
+    p.add_argument("name", nargs="?")
+    p.set_defaults(fn=_broker_accounts)
+    p = br.add_parser("login", help="OAuth helper: prints the link, saves the tokens")
+    p.add_argument("name", nargs="?")
+    p.add_argument("--redirect-uri", default="http://localhost:5055/callback")
+    p.set_defaults(fn=_broker_login)
+    p = br.add_parser("check", help="connect, account, one quote, latency")
+    p.add_argument("name", nargs="?")
+    p.add_argument("--symbol")
+    p.set_defaults(fn=_broker_check)
+    p = br.add_parser("symbols", help="does every profile symbol exist at the broker?")
+    p.add_argument("name", nargs="?")
+    p.add_argument("--fix", action="store_true", help="write single-candidate fixes into the profile")
+    p.set_defaults(fn=_broker_symbols)
+    p = br.add_parser("use", help="switch the main broker (BROKER in .env)")
+    p.add_argument("name")
+    p.add_argument("--yes", action="store_true")
+    p.set_defaults(fn=_broker_use)
+    p = br.add_parser("fake-server", help="a fake cTrader server for trying things without keys")
+    p.add_argument("--host", default="127.0.0.1")
+    p.add_argument("--port", type=int, default=5036)
+    p.set_defaults(fn=_broker_fake)
+
+    tr = sub.add_parser("trader", help="the Trader: serve it, or control it from the Lab").add_subparsers(dest="action", required=True)
+    p = tr.add_parser("serve", help="run the Trader (its container's command)")
+    p.add_argument("--host", default=os.environ.get("TRADER_HOST", "127.0.0.1"))
+    p.add_argument("--port", type=int, default=int(os.environ.get("TRADER_PORT", "8787")))
+    p.set_defaults(fn=_trader_serve)
+    tr.add_parser("status", help="online?, positions, trades not yet collected, bundle").set_defaults(fn=_trader_status)
+    p = tr.add_parser("pull", help="download, store and acknowledge now")
+    p.add_argument("--backup", action="store_true", help="from the backup Trader")
+    p.set_defaults(fn=_trader_pull)
+    p = tr.add_parser("push-config", help="send the settings bundle now")
+    p.add_argument("--force", action="store_true")
+    p.set_defaults(fn=_trader_push)
+    for name, text in (("standby", "stop opening new trades (open positions stay managed)"), ("resume", "open trades again")):
+        p = tr.add_parser(name, help=text)
+        p.add_argument("--backup", action="store_true", help="the backup Trader instead of the active one")
+        p.add_argument("--reason")
+        p.set_defaults(fn=_trader_mode)
+    for name, fn, text in (("takeover", _trader_takeover, "the PC's backup Trader starts trading (VPS down)"),
+                           ("handback", _trader_handback, "the primary (VPS) Trader trades again")):
+        p = tr.add_parser(name, help=text)
+        p.add_argument("--yes", action="store_true")
+        p.set_defaults(fn=fn)
+
+    sy = sub.add_parser("sync", help="the Lab's link to the Trader").add_subparsers(dest="action", required=True)
+    sy.add_parser("worker", help="the lab-sync loop (docker compose runs it)").set_defaults(fn=_sync_worker)
+
+    rs = sub.add_parser("research", help="research mode and backfill (the Lab)").add_subparsers(dest="action", required=True)
+    rs.add_parser("status", help="ON/OFF, why, next change, current job").set_defaults(fn=_research_status)
+    for name, text in (("on", "start now"), ("off", "pause")):
+        p = rs.add_parser(name, help=text)
+        g = p.add_mutually_exclusive_group()
+        g.add_argument("--for", dest="for_", metavar="DURATION", help="e.g. 2h, 90m, 1d")
+        g.add_argument("--until", metavar="HH:MM", help="local time (the config's timezone)")
+        p.set_defaults(fn=_research_onoff, action=name)
+    rs.add_parser("auto", help="follow the schedule again").set_defaults(fn=_research_auto)
+    p = rs.add_parser("add", help="add a recurring (--days) or one-off (--date) window")
+    p.add_argument("--days", help="mon-fri | sat,sun | all")
+    p.add_argument("--date", help="today | tomorrow | YYYY-MM-DD")
+    p.add_argument("--start", required=True)
+    p.add_argument("--end", required=True)
+    p.add_argument("--state", choices=["on", "off"], help="default: the opposite of `default`")
+    p.set_defaults(fn=_research_add)
+    rs.add_parser("list", help="the windows").set_defaults(fn=_research_list)
+    p = rs.add_parser("remove", help="remove a window by id")
+    p.add_argument("id")
+    p.set_defaults(fn=_research_remove)
+    p = rs.add_parser("default", help="outside windows: on or off")
+    p.add_argument("value", choices=["on", "off"])
+    p.set_defaults(fn=_research_default)
+    p = rs.add_parser("backfill", help="coverage grid and queue")
+    p.add_argument("--next", metavar="STRATEGY@vN", help="move this version to the front")
+    p.set_defaults(fn=_research_backfill)
+    rs.add_parser("worker", help="the research loop (docker compose runs it)").set_defaults(fn=_research_worker)
 
     dash = sub.add_parser("dashboard", help="web panel (http://localhost:7777)")
     dash.add_argument("action", nargs="?", choices=["serve", "set-password"], default="serve")
@@ -56,11 +642,32 @@ def main(argv: list[str] | None = None) -> int:
     dash.add_argument("--reload", action="store_true", help="restart on code changes (development)")
     dash.add_argument("--username", help="set-password: login name (default: ask, 'admin')")
     dash.add_argument("--password-stdin", action="store_true", help="set-password: read the password from stdin")
+    dash.set_defaults(fn=lambda a: _dashboard_set_password(a) if a.action == "set-password" else _dashboard_serve(a))
+    return parser
 
-    args = parser.parse_args(argv)
-    if args.command == "dashboard":
-        return _dashboard_set_password(args) if args.action == "set-password" else _dashboard_serve(args)
-    return 1
+
+def main(argv: list[str] | None = None) -> int:
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError):
+            pass
+    args = build_parser().parse_args(argv)
+    if args.command != "dashboard":              # the panel reads only its own switches from the environment
+        _load_dotenv()
+    try:
+        return args.fn(args)
+    except KeyboardInterrupt:
+        return 130
+    except Exception as e:
+        from .broker.base import BrokerError
+        from .research.config import ConfigError
+        from .sync.client import TraderError, TraderUnreachable
+        from .sync.lab import SyncError
+        if isinstance(e, (BrokerError, ConfigError, TraderError, TraderUnreachable, SyncError)):
+            print(f"tradelab: {e}", file=sys.stderr)
+            return 1
+        raise
 
 
 if __name__ == "__main__":

@@ -3,6 +3,7 @@
 Run locally with sample data:
     DASHBOARD_FIXTURES=1 uvicorn tradelab.dashboard.app:app --port 7777
 """
+import os
 from contextlib import asynccontextmanager
 from datetime import date
 from pathlib import Path
@@ -14,16 +15,18 @@ from fastapi.responses import HTMLResponse, JSONResponse, PlainTextResponse, Red
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
+from . import lab_pages
 from .api import AnalyzerSource, DataUnavailable, FixtureSource, NotFound
 from .auth import COOKIE, Auth
 from .render import make_templates
 from .settings import Settings
 
-PAGES = [("overview", "Overview"), ("strategies", "Strategies"), ("trades", "Trades"),
-         ("agent", "Agent"), ("health", "Health"), ("review", "Review")]
+PAGES = [("overview", "Overview"), ("strategies", "Strategies"), ("trades", "Trades"), ("trader", "Trader"),
+         ("research", "Research"), ("agent", "Agent"), ("health", "Health"), ("review", "Review")]
 PAGE_IDS = {p for p, _ in PAGES}
 PUBLIC = ("/login", "/static/", "/healthz")
 TRADES_PAGE_LIMIT = 50
+HEARTBEAT_OK_S = 180          # the Trader's heartbeat as lab-sync (every minute) last saw it; older = ERROR
 
 
 class Decision(BaseModel):
@@ -57,7 +60,7 @@ def create_app(settings: Settings | None = None, source=None) -> FastAPI:
         if reason := settings.unsafe_reason(server[0]):
             return PlainTextResponse("Refusing to serve: " + reason, status_code=403)
         path = request.url.path
-        if request.method == "POST":
+        if request.method in ("POST", "PUT", "DELETE", "PATCH"):
             origin = request.headers.get("origin")
             if origin and origin != "null" and urlsplit(origin).netloc != request.headers.get("host"):
                 return PlainTextResponse("Cross-site request refused.", status_code=403)
@@ -74,8 +77,11 @@ def create_app(settings: Settings | None = None, source=None) -> FastAPI:
 
     def render(request: Request, name: str, status_code: int = 200, **ctx) -> HTMLResponse:
         ctx.update(sample=source.sample, auth_on=auth is not None, user=getattr(request.state, "user", None),
-                   now=source.now(), pages=PAGES)
+                   now=source.now(), pages=PAGES, broker=os.environ.get("BROKER", "").upper())
         return templates.TemplateResponse(request, name, ctx, status_code=status_code)
+
+    data = settings.repo_root / "data"
+    lab_pages.register(app, render, settings.repo_root, data)
 
     def safe(fn, *a, **k):
         try:
@@ -84,8 +90,9 @@ def create_app(settings: Settings | None = None, source=None) -> FastAPI:
             return None
 
     def status_ctx() -> dict:
-        st = safe(source.status)
-        return {"st": st or {"state": "stopped", "mode": None, "heartbeat_age_s": None, "components": [], "review_open": None}}
+        st = safe(source.status) or {"state": "stopped", "mode": None, "heartbeat_age_s": None, "components": [], "review_open": None}
+        age = st.get("heartbeat_age_s")
+        return {"st": st, "hb_ok": age is not None and age <= HEARTBEAT_OK_S, "med": lab_pages.meditation_state(settings.repo_root)}
 
     # ---------------- shell + pages ----------------
     @app.get("/", response_class=HTMLResponse)
@@ -110,10 +117,22 @@ def create_app(settings: Settings | None = None, source=None) -> FastAPI:
             return {"ag": source.agent()}
         if page == "health":
             return {"h": source.health()}
+        if page == "research":
+            return lab_pages.research_ctx(settings.repo_root, data)
+        if page == "trader":
+            return lab_pages.trader_ctx(settings.repo_root, data)
         return {"items": source.review()}
 
     @app.get("/p/status", response_class=HTMLResponse)
     def p_status(request: Request):
+        return render(request, "partials/status.html", **status_ctx())
+
+    @app.post("/p/meditate", response_class=HTMLResponse)
+    def p_meditate(request: Request, on: bool = Form(...)):
+        """The top bar's meditation button: pause research and heavy work for 2 h, or end it early."""
+        if request.headers.get("hx-request") != "true":
+            return PlainTextResponse("Use the panel's button or POST/DELETE /api/research/meditate.", status_code=403)
+        lab_pages.set_meditation(settings.repo_root, on)
         return render(request, "partials/status.html", **status_ctx())
 
     @app.get("/p/overview/{part}", response_class=HTMLResponse)

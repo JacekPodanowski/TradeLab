@@ -1,0 +1,63 @@
+<section data-view="trader" id="trader">
+  <div class="page-h">
+    <div><h1>Trader</h1><p>The deployable trading bot. The Lab checks it every minute, collects its trades every 4 hours and sends it the settings.</p></div>
+    <div class="btns">
+      {% if message %}<span class="toast rs-msg{% if error %} err{% endif %}" role="status">{{ message }}</span>{% endif %}
+      {% if t.configured %}
+      <button class="btn" hx-post="/p/trader/check" hx-target="#trader" hx-swap="outerHTML">Check now</button>
+      <button class="btn" hx-post="/p/trader/pull" hx-target="#trader" hx-swap="outerHTML">Collect trades</button>
+      <button class="btn" hx-post="/p/trader/push" hx-target="#trader" hx-swap="outerHTML">Send settings</button>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if not t.configured %}
+  <div class="card"><div class="empty-state">No Trader configured. Set <span class="num">TRADER_URL</span> and <span class="num">TRADER_TOKEN</span> in <span class="num">.env</span> and start the Trader stack (<span class="num">docs/DOCKER.md</span>).</div></div>
+  {% else %}
+  <div class="grid g-two">
+    {% for role, x in t.traders.items() %}
+    {% set s = x.status or {} %}
+    <div class="card">
+      <div class="card-h"><h2>{{ role | title }} Trader{% if t.active == role %} <span class="chip acc">active</span>{% endif %}</h2><span class="hint num">{{ x.url or "" }}</span></div>
+      {% if x.online is not defined %}
+      <div class="empty-state">Not checked yet. lab-sync checks every minute, or press Check now.</div>
+      {% elif not x.online %}
+      <div class="rs-big"><span class="dot off"></span><b>OFFLINE</b></div>
+      <div class="rs-why">since {{ x.offline_since | daytime }} UTC · {{ x.last_error }}</div>
+      {% else %}
+      <div class="rs-big"><span class="dot {{ 'live' if s.mode == 'trading' else 'warn' }}"></span><b>{{ s.mode | upper }}</b><span class="chip">{{ s.node }}</span></div>
+      <div class="rs-why">{{ s.mode_reason }} · heartbeat {{ s.heartbeat_age_s }}s ago · checked {{ x.last_ok | hm }} UTC</div>
+      <div class="kv tr-kv">
+        <span class="k">Broker</span><span class="v">{% if s.broker.connected %}{{ s.broker.name }} · {{ s.broker.latency_ms }} ms{% else %}not connected: {{ s.broker.error }}{% endif %}</span>
+        {% if s.account %}<span class="k">Account</span><span class="v num">{{ s.account.login }} {{ "demo" if s.account.demo else "LIVE" }} · {{ s.account.currency }} {{ "{:,.2f}".format(s.account.equity or s.account.balance) }}</span>{% endif %}
+        <span class="k">Positions</span><span class="v num">{{ s.positions | length }} open · {{ s.orders }} pending</span>
+        <span class="k">New trades</span><span class="v">{{ "allowed" if s.can_open else s.can_open_reason }}</span>
+        <span class="k">Settings</span><span class="v num">{% if s.bundle.applied %}{{ s.bundle.applied.sha256[:12] }} since {{ s.bundle.applied.applied_at | daytime }}{% else %}none yet{% endif %}{% if s.bundle.pending %} · pending {{ s.bundle.pending[:12] }}{% endif %}</span>
+        <span class="k">Not collected</span><span class="v num">{{ s.journal.uncollected }} rows{% if s.journal.oldest_uncollected %} since {{ s.journal.oldest_uncollected | daytime }}{% endif %}</span>
+        <span class="k">Disk</span><span class="v num">{{ s.disk.used_pct }}% used{% for f in s.flags %} <span class="flag">{{ f }}</span>{% endfor %}</span>
+        <span class="k">Last collect</span><span class="v num">{% if x.last_pull %}{{ x.last_pull.at | daytime }} · {{ x.last_pull.new_rows }} rows{% else %}never{% endif %}{% if t.next_pull[role] %} · next {{ t.next_pull[role] | hm }}{% endif %}</span>
+        <span class="k">Strategy engine</span><span class="v muted">{{ s.engine }}</span>
+      </div>
+      {% endif %}
+    </div>
+    {% endfor %}
+
+    <div class="card">
+      <div class="card-h"><h2>Alerts</h2><span class="hint">offline, disk, refused settings</span></div>
+      {% if t.alerts %}
+      <div class="list">{% for a in t.alerts %}<div class="item"><span class="when">{{ a.time | daytime }}</span><div class="what">{{ a.code }}<small>{{ a.message }}</small></div><span></span></div>{% endfor %}</div>
+      {% else %}<div class="empty-state">No alerts.</div>{% endif %}
+      {% if has_backup %}
+      <div class="card-h" style="margin-top:18px"><h2>Failover</h2><span class="hint">one Trader trades at a time</span></div>
+      <div class="btns">
+        {% if t.active != "backup" %}
+        <button class="btn" hx-post="/p/trader/takeover" hx-target="#trader" hx-swap="outerHTML" hx-confirm="Move trading to the backup Trader on this PC?">Take over (PC trades)</button>
+        {% else %}
+        <button class="btn rec" hx-post="/p/trader/handback" hx-target="#trader" hx-swap="outerHTML" hx-confirm="Move trading back to the primary Trader?">Hand back</button>
+        {% endif %}
+      </div>
+      {% endif %}
+    </div>
+  </div>
+  {% endif %}
+</section>

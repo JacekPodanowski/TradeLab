@@ -1,17 +1,40 @@
-# One image for bot / analyzer / dashboard (docker-compose.yml, x-app).
-# The repo is mounted at /repo at runtime, and the package is installed in editable mode from that
-# same path, so code, templates and control/ changes are live without rebuilding. Rebuild only
-# when pyproject.toml dependencies change: docker compose build dashboard
-FROM python:3.13-slim
+# TradeLab images: one Dockerfile, two targets.
+#
+#   trader  The Trader: the small, deployable trading bot. Code and broker profiles are baked in, no git,
+#           no repo; its journal lives in the /data volume. Its settings arrive from the Lab (PUT /bundle).
+#           docker build --target trader -t tradelab-trader .          (deploy/trader/compose.yml)
+#
+#   lab     The Lab (default, last stage): the repo is mounted at /repo and the package is installed in
+#           editable mode from that path, so code, templates and control/ changes are live without a
+#           rebuild. Rebuild only when pyproject.toml dependencies change: docker compose build dashboard
+#           It also carries the test tools, so the tests run in any Lab container (no separate tester).
+FROM python:3.13-slim AS base
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 
+# ---------------- the Trader ----------------
+FROM base AS trader
+WORKDIR /app
+COPY pyproject.toml ./
+COPY src ./src
+RUN pip install --no-cache-dir . && rm -rf src build
+COPY config ./config
+RUN useradd --system --uid 10001 trader && mkdir /data && chown trader /data
+USER trader
+ENV TRADELAB_ROOT=/app TRADELAB_DATA=/data TRADER_HOST=0.0.0.0 TRADER_PORT=8787 TZ=UTC
+VOLUME /data
+EXPOSE 8787
+HEALTHCHECK --interval=30s --timeout=10s --start-period=20s --retries=3 \
+  CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8787/healthz', timeout=5)"
+CMD ["tradelab", "trader", "serve"]
+
+# ---------------- the Lab ----------------
+FROM base AS lab
 RUN apt-get update \
  && apt-get install -y --no-install-recommends git \
  && rm -rf /var/lib/apt/lists/* \
  && git config --system --add safe.directory /repo
-
 WORKDIR /repo
 COPY pyproject.toml ./
 COPY src ./src
-RUN pip install --no-cache-dir -e .
-
+RUN pip install --no-cache-dir -e ".[test]"            # the Lab + pytest: docker compose exec lab-sync pytest
 CMD ["tradelab", "--help"]

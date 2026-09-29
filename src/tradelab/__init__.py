@@ -1,1 +1,1 @@
-"""TradeLab: self-evolving MT5 trading research bot."""
+"""TradeLab: self-evolving trading research bot (cTrader brokers)."""

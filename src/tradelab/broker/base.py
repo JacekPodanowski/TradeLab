@@ -45,6 +45,7 @@ class Account:
     leverage: float | None = None
     trading_allowed: bool = True
     broker_title: str = ""
+    equity: float | None = None     # balance + unrealised P/L, when the broker reports it
 
 
 @dataclass(frozen=True)
@@ -236,3 +237,8 @@ class Broker(ABC):
 
     @abstractmethod
     async def deals(self, start: datetime, end: datetime | None = None) -> list[Deal]: ...
+
+    @abstractmethod
+    async def deals_for_position(self, position_id: str) -> list[Deal]:
+        """Every deal of one position, oldest first. Reconcile with this, not with a time window: a window in the
+        wrong clock misses exits (the partner project's finding #6)."""

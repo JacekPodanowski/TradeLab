@@ -9,9 +9,3 @@ uvicorn>=0.30
 jinja2>=3.1
 python-multipart>=0.0.9
 argon2-cffi>=23.1
-
-# Live broker tests need the MT5 client that matches the mt5 image, which requires Python 3.13
-# exactly. They run in the `tester` container instead (docker/tests.Dockerfile):
-#   docker compose run --rm tester pytest tests/live -m live
-# On a machine with Python 3.13 you can install it directly:
-#   pip install "git+https://github.com/marlonsc/mt5linux.git@6e84912a53417d5172657347b18f3dbfb2644754"

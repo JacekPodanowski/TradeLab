@@ -15,7 +15,7 @@
 <body>
 <main class="login">
   <div class="card">
-    <div class="logo">{{ logo() }}<b>TradeLab</b><small>MT5</small></div>
+    <div class="logo">{{ logo() }}<b>TradeLab</b>{% if broker %}<small>{{ broker }}</small>{% endif %}</div>
     <h1>Sign in to TradeLab</h1>
     <p class="sub">The web panel for your trading bot</p>
     <form method="post" action="/login" novalidate>
