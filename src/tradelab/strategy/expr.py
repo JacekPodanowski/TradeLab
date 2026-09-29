@@ -74,7 +74,7 @@ class Env:
         self.point, self.pip = point, pip if pip is not None else point * 10
         self.close = close if close is not None else series.get("close")
         self.py = py or {}
-        self.cache: dict[int, np.ndarray] = {}
+        self.cache: dict[int, tuple] = {}                        # id(node) -> (node, values): holding the node keeps its id
         self.ctx: dict[str, tuple[np.ndarray, np.ndarray]] = {}   # context key -> (its own bars' values, main -> its bar)
 
     def tf_shift(self, key: str, k: int, aligned) -> np.ndarray:
@@ -162,9 +162,10 @@ class Node:
 
     def cached(self, env: Env):
         k = id(self)
-        if k not in env.cache:
-            env.cache[k] = self.series(env)
-        return env.cache[k]
+        hit = env.cache.get(k)
+        if hit is None or hit[0] is not self:                     # a freed node's id can be reused (tools audit A-23)
+            hit = env.cache[k] = (self, self.series(env))
+        return hit[1]
 
 
 class Const(Node):

@@ -533,3 +533,12 @@ def test_calendar_functions_use_the_local_date_of_the_bar_close():
     utc = tr.main.close_local("UTC")
     i = next(k for k in range(len(tr.main)) if ny.day[k] != utc.day[k])
     assert v[i] == float(np.datetime64(int(ny.day[i]), "D").astype(object).day)
+
+
+def test_a_reused_node_id_never_returns_stale_values():
+    """Tools audit A-23: the env caches by id(node); a node freed and replaced by one with the same id must recompute."""
+    env = env_of(a=[1.0, 2.0, 3.0])
+    node = compile_expr("a * 2", Scope(series={"a"}))
+    env.cache[id(node)] = (object(), np.array([9.0, 9.0, 9.0]))           # what a freed node with this id left behind
+    assert node.cached(env).tolist() == [2.0, 4.0, 6.0]
+    assert node.cached(env) is node.cached(env)                             # its own entry is reused

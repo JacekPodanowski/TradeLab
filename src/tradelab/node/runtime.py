@@ -10,8 +10,10 @@ What runs today:
   ANOTHER node that was opened after this Trader started trading means two Traders trade the same
   account, so this one goes to standby by itself.
 
-What is not built yet: the strategy engine and order executor (README Phase 1, L2-L3). Until then
-the Trader connects, records and guards, but opens no trades by itself.
+- trading (execution/trading.py): on every bar close the bundle's strategies run, their positions are
+  managed and their signals become orders through the risk and safety gates; after every poll, positions
+  the broker closed become trade rows. A wall-clock jump (the PC slept) or a lost broker connection is a
+  GAP: entries wait until the next poll has reconciled, and positions closed meanwhile are OFFLINE_.
 """
 from __future__ import annotations
 
@@ -25,13 +27,14 @@ from datetime import datetime, timedelta, timezone
 from ..broker.base import Broker, BrokerError, NotConfigured
 from ..broker.profiles import load_profile
 from ..broker.registry import create_broker
+from ..execution.trading import Trading
 from .bundle import BundleStore
 from .settings import TraderSettings
 from .store import TraderStore, now_iso
 
 log = logging.getLogger("tradelab.trader")
 UTC = timezone.utc
-ENGINE = "not built yet (README Phase 1): the Trader connects, records and guards, but opens no trades by itself"
+ENGINE = "trading: strategies from the bundle, market orders with SL/TP, fixed money risk"
 EQUITY_EVERY_S = 900
 LABEL_PREFIX = "tl"
 
@@ -66,6 +69,8 @@ class TraderRuntime:
         self._backoff = 5.0
         self._last_event: str | None = None
         self._stop = asyncio.Event()
+        self._lost_at: float | None = None
+        self.trading = Trading(self)
         if not store.get("mode"):
             store.set("mode", settings.start_mode)
             store.set("mode_since", now_iso())
@@ -120,15 +125,23 @@ class TraderRuntime:
 
     async def run(self) -> None:
         self._event("TRADER_STARTED", mode=self.mode, broker=self.s.broker or None, engine=ENGINE)
-        last_hb = 0.0
+        last_hb = last_tick = time.time()
         while not self._stop.is_set():
             t = time.time()
+            gap_s = float((self.trading.bot.get("system") or {}).get("gap_detect_s", 30))
+            if t - last_tick > gap_s:                       # the loop didn't run: the PC slept
+                self._event("GAP", start=_iso(datetime.fromtimestamp(last_tick, UTC)),
+                            end=_iso(datetime.fromtimestamp(t, UTC)), seconds=round(t - last_tick))
+                self.trading.note_gap(last_tick, t)
+            last_tick = t
             if t - last_hb >= self.s.heartbeat_s:
                 self.store.set("last_heartbeat", now_iso())
                 last_hb = t
             try:
                 self._maybe_apply_bundle()
                 await self._broker_step()
+                if self.broker is not None:
+                    await self.trading.step()
             except Exception as e:                          # the loop must never die
                 log.exception("trader loop: %s", e)
                 self._event("LOOP_ERROR", error=str(e)[:300])
@@ -185,6 +198,9 @@ class TraderRuntime:
                 return
             self.broker, self.broker_error, self._backoff = b, None, 5.0
             self._event("BROKER_CONNECTED", broker=self.s.broker)
+            if self._lost_at is not None:
+                self.trading.note_gap(self._lost_at, time.time())
+                self._lost_at = None
             self.last_poll = 0.0
         if time.time() - self.last_poll >= self.s.poll_s:
             await self.poll()
@@ -202,6 +218,7 @@ class TraderRuntime:
         except BrokerError as e:
             self.broker_error = str(e)
             self._event("BROKER_LOST", error=str(e)[:300])
+            self._lost_at = self._lost_at or time.time()
             await self._drop_broker()
             self._retry_at = time.time() + 5
             return
@@ -223,6 +240,11 @@ class TraderRuntime:
                                       "positions": len(positions), "orders": len(orders)})
             self.last_equity_row = time.time()
         self._check_foreign(positions)
+        try:
+            await self.trading.reconcile(positions)
+            self.trading.reconciled()
+        except BrokerError as e:
+            self._event("RECONCILE_ERROR", error=str(e)[:300])
 
     def _check_foreign(self, positions) -> None:
         if self.mode != "trading":
@@ -272,5 +294,5 @@ class TraderRuntime:
                           for p in self.positions],
             "orders": len(self.orders),
             "bundle": {"applied": self.bundles.current(), "pending": pending["sha256"] if pending else None},
-            "journal": journal, "disk": disk, "flags": flags,
+            "trading": self.trading.status(), "journal": journal, "disk": disk, "flags": flags,
         }

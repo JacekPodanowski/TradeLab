@@ -1,0 +1,27 @@
+formation: "1"
+id: month_end_fix_reversal
+name: London 4 pm fix on the month's last trading day, reversal of the pre-fix move
+kind: flow
+source:
+  type: paper
+  ref: "Melvin, M. & Prins, J. (2015), Equity hedging and exchange rates at the London 4 p.m. fix, Journal of Financial Markets 22; Evans, M.D.D. (2018), Forex trading and the WMR Fix, Journal of Banking & Finance 87"
+  link: https://doi.org/10.1016/j.finmar.2014.11.001
+  summary: >
+    Melvin & Prins: foreign-equity investors re-hedge at the month-end 4 pm fix, and the currency moves
+    predictably into the fix on the last trading day, then partly reverses (Evans: the pre-fix move
+    frequently reverses after it). The month-end-only version of london_fix_reversal; thresholds are ours.
+description: >
+  On the month's last weekday, at the London 16:05 M5 bar: the 15:30-16:00 move exceeded $pre_move_atr
+  ATR; the detected side is against it.
+market: {symbols: [EURUSD, GBPUSD, USDJPY, XAUUSD], timeframes: [M5]}
+session: {timezone: Europe/London, windows: [["16:05", "16:05"]]}
+params: {pre_move_atr: 0.7}
+indicators:
+  atr:    {fn: atr, length: 14}
+  p_1530: {fn: price_at, time: "15:30", field: close}
+  p_1600: {fn: price_at, time: "16:00", field: close}
+detect:
+  long:  "trading_days_to_month_end() == 0 and time_is(\"16:05\") and p_1530 - p_1600 > $pre_move_atr * atr"
+  short: "trading_days_to_month_end() == 0 and time_is(\"16:05\") and p_1600 - p_1530 > $pre_move_atr * atr"
+claim: {horizon: "1h", direction: with, move_atr: 0.5}
+status: untested

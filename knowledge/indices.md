@@ -21,4 +21,4 @@ The open, the close and the last half hour: K-trends-002, K-trends-003, K-algo-0
 **Applies to:** NAS100, daily bias.
 **Source:** Lakonishok, J. & Smidt, S. (1988), Are Seasonal Anomalies Real? A Ninety-Year Perspective, Review of Financial Studies 1(4); McConnell, J.J. & Xu, W. (2008), Equity Returns at the Turn of the Month, Financial Analysts Journal 64(2).
 **Evidence:** paper (replicated over decades and markets).
-**Use:** a long-bias filter to test on NAS100 strategies; needs a day-of-month function (IDEAS.md).
+**Use:** a long-bias filter to test on NAS100 strategies; `trading_days_to_month_end() == 0` selects the last day; first test: formations/nas100_turn_of_month.yaml.

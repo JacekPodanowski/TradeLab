@@ -1,0 +1,457 @@
+"""The Trader's trading: the bundle's strategies run on every bar close, and L3 acts on what they return.
+
+    trading = Trading(runtime)           # the runtime owns the broker, the journal store and the bundle
+    await trading.step()                 # every loop tick; acts once a minute, SETTLE_S after the minute ends
+    await trading.reconcile(positions)   # after every poll: positions the broker closed -> trade rows
+
+On a bar close, for every track (strategy x symbol x timeframe) whose bar just closed:
+  1. its open positions are managed first: `manage()` on every bar since the last one managed (after a
+     sleep or an outage this catches up an overdue flatten, time exit or trailing stop), then ONE change at
+     the broker per position (close, or new SL/TP);
+  2. then `entry()` on the bar that just closed. A signal becomes a market order only through the gates:
+     can_open (trading mode, broker, bundle) -> live lock -> no gap recovery -> not stale -> spread ->
+     stop still valid at the current price -> size (fixed money risk, rounded down) -> safety limits -> place.
+Every decision (taken or not), order, stop change, close and closed trade is a journal row the Lab collects.
+A signal is never executed twice (client id + `seen`), and never late: a stale one is recorded as STALE.
+"""
+from __future__ import annotations
+
+import hashlib
+import logging
+import math
+import os
+import time
+from dataclasses import dataclass
+from datetime import datetime, timezone
+
+import numpy as np
+import yaml
+
+from ..broker.base import TF_MINUTES, BrokerError, OrderRequest
+from ..market.bar_cache import bucket
+from ..market.feed import LiveBars
+from ..strategy import synthetic
+from ..strategy.engine import InsufficientData, Position as EnginePosition, Track
+from ..strategy.series import BarSeries
+from ..strategy.spec import SpecError, load as load_doc, tracks as doc_tracks
+from ..symbols import active_symbols, trading_day
+from .risk import Book, Safety, check, conversion_pair, quote_currency, size
+
+log = logging.getLogger("tradelab.trading")
+UTC = timezone.utc
+SETTLE_S = 3                        # the broker's bar is complete a moment after the minute ends
+SIDE = {"long": "buy", "short": "sell"}
+SIGN = {"long": 1, "short": -1}
+NEAR_LEVEL = 0.25                   # an exit this close to SL/TP (x the initial risk) counts as that level
+
+
+def iso(t: float) -> str:
+    return datetime.fromtimestamp(t, UTC).isoformat(timespec="seconds")
+
+
+def file_sha(text: str) -> str:
+    return hashlib.sha256(text.replace("\r\n", "\n").encode()).hexdigest()
+
+
+@dataclass
+class Live:
+    key: str                        # strategy@vN|SYMBOL@TF: the journal's and the label's track name
+    strategy: str
+    symbol: str
+    tf: str
+    track: Track
+    need: dict                      # bars per timeframe (the backfill's warm-up plan)
+
+
+class Trading:
+    def __init__(self, runtime):
+        self.rt = runtime
+        self.store = runtime.store
+        self.sha: str | None = None
+        self.live: list[Live] = []
+        self.skipped: list[str] = []
+        self.bot: dict = {}
+        self.safety = Safety()
+        self.feed: LiveBars | None = None
+        self._feed_broker = None
+        self.last_minute: int | None = None
+        self.gap_until = 0.0            # entries wait for a poll that reconciled after a gap
+        self.gaps: list[tuple[float, float]] = []
+        self._said: set[str] = set()
+
+    # ---------------- the bundle ----------------
+    def load(self) -> None:
+        cur = self.rt.bundles.current()
+        sha = cur["sha256"] if cur else None
+        if sha == self.sha:
+            return
+        self.sha, self.live, self.skipped = sha, [], []
+        if not sha:
+            return
+        from ..research.backfill import warmup_plan
+        root = self.rt.bundles.files_dir
+        self.bot = _yaml(root / "control" / "bot.yaml")
+        self.safety = Safety.load(root / "control" / "safety.yaml")
+        active = active_symbols(root)
+        versions = {}
+        for p in sorted((root / "strategies").glob("*/v*.tsf.yaml")):
+            rel = p.relative_to(root).as_posix()
+            try:
+                doc = load_doc(p)
+            except (OSError, SpecError) as e:
+                self.skipped.append(f"{rel}: {e}")
+                continue
+            if doc.get("python"):
+                self.skipped.append(f"{rel}: has a python: block (not run on the Trader)")
+                continue
+            meta = doc.get("meta") or {}
+            versions[f"{meta.get('id')}@v{meta.get('version')}"] = file_sha(p.read_text(encoding="utf-8"))
+            for sym, tf in doc_tracks(doc):
+                if active is not None and sym not in active:
+                    continue
+                try:
+                    _, digits, point, pip = synthetic.units(sym)
+                    t = Track(doc, sym, tf, point=point, pip=pip, digits=digits)
+                    need = {k: v for k, v in warmup_plan(doc, sym, tf).items() if k in TF_MINUTES}
+                except (SpecError, ValueError, KeyError, TypeError) as e:
+                    self.skipped.append(f"{rel} {sym}@{tf}: {e}")
+                    continue
+                self.live.append(Live(f"{t.id}|{sym}@{tf}", t.id, sym, tf, t, need))
+        self.rt._event("TRADING_LOADED", sha256=sha, tracks=len(self.live), versions=versions, skipped=self.skipped[:20])
+
+    # ---------------- the clock ----------------
+    @staticmethod
+    def due(x: Live, minute: int) -> bool:
+        """Did `x`'s bar close when this minute began? (the minute before it and this one fall in different bars)"""
+        day = trading_day(x.symbol) if x.tf in ("H4", "D1") else None
+        return bucket(minute - 60, x.tf, day) != bucket(minute, x.tf, day)
+
+    def note_gap(self, start: float, end: float) -> None:
+        """The Trader was asleep or cut off: entries wait for the next reconciling poll; closes in the gap are OFFLINE_."""
+        self.gaps = [g for g in self.gaps if g[1] > end - 7 * 86400] + [(start, end)]
+        self.gap_until = math.inf
+
+    def reconciled(self) -> None:
+        self.gap_until = 0.0
+
+    async def step(self, now: float | None = None) -> None:
+        now = now or time.time()
+        minute = int(now // 60) * 60
+        if self.last_minute is None:
+            self.last_minute = minute                   # start on the next whole minute
+            return
+        if minute <= self.last_minute or now - minute < SETTLE_S:
+            return
+        missed = (minute - self.last_minute) // 60 - 1
+        self.last_minute = minute
+        self.load()
+        b = self.rt.broker
+        if b is None or not self.live:
+            return
+        if missed > 0:
+            self.rt._event("NOT_EVALUATED", start=iso(minute - 60 * (missed + 1)), end=iso(minute - 60), minutes=missed,
+                           reason="the Trader's loop didn't run (asleep, busy or disconnected)")
+        if self.feed is None or self._feed_broker is not b:
+            self.feed, self._feed_broker = LiveBars(b), b
+        due = [x for x in self.live if self.due(x, minute)]
+        if not due:
+            return
+        positions = {p.position_id: p for p in await b.positions()}
+        at = datetime.fromtimestamp(minute, UTC)
+        for x in due:
+            try:
+                await self._bar_close(x, at, positions)
+            except BrokerError as e:
+                self._say(f"err:{x.key}:{e.code}", "TRACK_ERROR", key=x.key, error=str(e)[:300])
+                if e.code in ("DISCONNECTED", "CONNECT_FAILED"):
+                    return
+            except Exception as e:                      # one bad track must not stop the others
+                log.exception("track %s", x.key)
+                self._say(f"err:{x.key}:{type(e).__name__}", "TRACK_ERROR", key=x.key, error=f"{type(e).__name__}: {e}"[:300])
+
+    def _say(self, key: str, code: str, **data) -> None:
+        """An event once per distinct problem (not every minute)."""
+        if key not in self._said:
+            self._said.add(key)
+            self.rt._event(code, **data)
+
+    # ---------------- one bar close ----------------
+    async def _bar_close(self, x: Live, at: datetime, positions: dict) -> None:
+        b = self.rt.broker
+        data = {tf: BarSeries.from_bars(await self.feed.get(x.symbol, tf, n, at), tf) for tf, n in x.need.items()}
+        main = data[x.tf]
+        if not len(main) or main.close_time[-1] != at.timestamp():
+            return                                       # no bar closed now: the market is shut
+        quote = await b.quote(x.symbol)
+        main.spread[-1] = quote.spread                   # spread filters read the current spread
+        try:
+            x.track.prepare(data)
+        except InsufficientData as e:
+            self._say(f"data:{x.key}", "NOT_EVALUATED", key=x.key, reason=str(e))
+            return
+        i = len(main) - 1
+        tracked = self.store.tracked()
+        mine = {pid: m for pid, m in tracked.items() if m["key"] == x.key and pid in positions}
+        for pid, m in mine.items():
+            await self._manage(x, i, pid, positions[pid], m)
+        open_now = [m for m in self.store.tracked().values() if m["key"] == x.key and not m.get("closing")]
+        net = sum(SIGN[m["side"]] for m in open_now)
+        st = {"position": (net > 0) - (net < 0), "trades_today": self._today(x, i)}
+        for d in x.track.entry(i, st):
+            row = {"key": x.key, "strategy": x.strategy, "symbol": x.symbol, "tf": x.tf, "bar_time": iso(d.time),
+                   "side": d.side, "stages": d.stages, "context": d.context}
+            if d.outcome != "signal":
+                self.store.add("decision", {**row, "outcome": d.code})
+                continue
+            s = d.signal
+            code, extra = await self._open(x, s, i, quote)
+            row.update(outcome=code, entry=s.entry, sl=s.sl, tp=s.tp, reason=s.reason, **extra)
+            self.store.add("decision", row, ref=extra.get("position_id"))
+
+    def _today(self, x: Live, i: int, add: int = 0) -> int:
+        day = int(x.track.local.day[i])
+        k = f"today:{x.key}"
+        d, n = (self.store.get(k) or "0:0").split(":")
+        n = int(n) if int(d) == day else 0
+        if add:
+            self.store.set(k, f"{day}:{n + add}")
+        return n + add
+
+    # ---------------- opening ----------------
+    async def _open(self, x: Live, s, i: int, quote) -> tuple[str, dict]:
+        b, rt = self.rt.broker, self.rt
+        ok, why = rt.can_open()
+        if not ok:
+            return "NOT_TRADING", {"why": why}
+        acc = rt.account
+        if acc is None:
+            return "NO_ACCOUNT", {}
+        mode = self.bot.get("mode", "demo")
+        if not acc.is_demo and not (mode == "live" and os.environ.get("ALLOW_LIVE", "").strip().lower() == "true"):
+            rt.set_mode("standby", "the account is LIVE, but live trading isn't unlocked (mode: live + ALLOW_LIVE=true)", by="self")
+            return "LIVE_LOCKED", {}
+        if time.time() < self.gap_until:
+            return "GAP_RECOVERY", {}
+        stale = int((self.bot.get("system") or {}).get("stale_signal_bars", 1))
+        age = time.time() - s.time
+        if age > stale * TF_MINUTES[x.tf] * 60 + SETTLE_S + 30:
+            return "STALE", {"age_s": round(age)}
+        risk_cfg = self.bot.get("risk") or {}
+        atr = float(x.track.env.series["atr"][i]) if "atr" in x.track.env.series else math.nan
+        msa = risk_cfg.get("max_spread_atr")
+        if msa and atr == atr and quote.spread > float(msa) * atr:
+            return "SPREAD", {"spread": quote.spread, "atr": atr}
+        sgn = SIGN[s.side]
+        entry = quote.ask if sgn > 0 else quote.bid
+        if not sgn * (entry - s.sl) > 0:
+            return "SL_PASSED", {"price": entry}
+        if s.tp is not None and not sgn * (s.tp - entry) > 0:
+            return "TP_PASSED", {"price": entry}
+        info = await b.symbol(x.symbol)
+        to_acc = await self._to_account(x.symbol)
+        if to_acc is None:
+            return "NO_CONVERSION", {"currency": quote_currency(x.symbol)}
+        equity = acc.equity if acc.equity is not None else acc.balance
+        per = float(risk_cfg.get("per_trade", 100))
+        risk_money = equity * per / 100 if risk_cfg.get("mode") == "percent" else per
+        sl, tp = info.round_price(s.sl), (info.round_price(s.tp) if s.tp is not None else None)
+        sz = size(risk_money, entry, sl, info, to_acc, max_risk=risk_money * 1.5)
+        if sz.code:
+            return sz.code, {"risk": round(sz.risk, 2)}
+        book = self._book(equity)
+        if lim := check(self.safety, book, sz.risk, sz.lots):
+            if lim == "KILL_DRAWDOWN":
+                rt.set_mode("standby", f"kill switch: equity {equity:,.0f} is {self.safety.kill_drawdown_pct}% below "
+                            f"its peak {book.peak_equity:,.0f}", by="self")
+            return lim, {"lots": sz.lots, "risk": round(sz.risk, 2)}
+        if mode == "paper":
+            self._today(x, i, add=1)
+            return "PAPER", {"lots": sz.lots, "risk": round(sz.risk, 2)}
+        from ..node.runtime import label_for
+        cid = hashlib.sha1(f"{rt.s.node}|{x.key}|{s.time}|{s.side}".encode()).hexdigest()[:20]
+        if self.store.seen(f"signal:{cid}"):
+            return "DUPLICATE", {}
+        req = OrderRequest(x.symbol, SIDE[s.side], sz.lots, sl=sl, tp=tp, label=label_for(rt.s.node, x.key),
+                           comment=x.strategy, client_id=cid)
+        res = await b.place(req)
+        slip = sgn * (res.price - entry) if res.price is not None else None
+        self.store.add("order", {"key": x.key, "symbol": x.symbol, "side": s.side, "lots": sz.lots, "sl": sl, "tp": tp,
+                                 "client_id": cid, "ok": res.ok, "code": res.code, "message": res.message[:300],
+                                 "latency_ms": res.latency_ms, "bid": quote.bid, "ask": quote.ask, "price": res.price,
+                                 "slippage": slip}, ref=res.position_id)
+        if not res.ok:
+            return f"ORDER_{res.code or 'FAILED'}", {"message": res.message[:200]}
+        fill = res.price if res.price is not None else entry
+        risk_fill = sz.lots * abs(fill - sl) * info.lot_size * to_acc
+        m = {"key": x.key, "strategy": x.strategy, "symbol": x.symbol, "tf": x.tf, "side": s.side, "lots": sz.lots,
+             "entry": fill, "signal_entry": s.entry, "sl": res.sl if res.sl is not None else sl,
+             "tp": res.tp if res.tp is not None else tp, "initial_sl": sl, "initial_tp": tp, "risk_money": risk_fill,
+             "planned_risk": sz.risk, "spread": quote.spread, "slippage": slip, "open_bar": s.time, "last_bar": s.time,
+             "opened_at": iso(time.time()), "be_done": False, "sl_reason": "SL", "reason": s.reason,
+             "context": s.context, "lot_size": info.lot_size, "to_account": to_acc}
+        self.store.track_put(res.position_id, m)
+        self.store.add("open", {"position_id": res.position_id, **m}, ref=res.position_id)
+        self._today(x, i, add=1)
+        if res.code == "STOPS_MISSING":
+            await self._fix_stops(res.position_id, m)
+        return "OPENED", {"position_id": res.position_id, "lots": sz.lots, "risk": round(risk_fill, 2)}
+
+    async def _fix_stops(self, pid: str, m: dict) -> None:
+        """The broker holds no stop for a position we just opened: set it, or close the position. Never unprotected."""
+        b = self.rt.broker
+        res = await b.modify_position(pid, sl=m["initial_sl"], tp=m["initial_tp"])
+        if res.ok:
+            self.rt._event("STOPS_RESENT", position_id=pid, key=m["key"])
+            return
+        m["closing"] = "NO_STOPS"
+        self.store.track_put(pid, m)
+        closed = await b.close_position(pid)
+        self.rt._event("STOPS_MISSING_CLOSED", position_id=pid, key=m["key"], error=res.message[:200], closed=closed.ok)
+
+    async def _to_account(self, symbol: str) -> float | None:
+        pair = conversion_pair(quote_currency(symbol))
+        if pair is None:
+            return 1.0
+        name, invert = pair
+        try:
+            q = await self.rt.broker.quote(name)
+        except BrokerError:
+            return None
+        mid = (q.bid + q.ask) / 2
+        return 1 / mid if invert else mid
+
+    def _book(self, equity: float) -> Book:
+        day = datetime.now(UTC).strftime("%Y-%m-%d")
+        peak = max(float(self.store.get("equity_peak") or 0), equity)
+        self.store.set("equity_peak", peak)
+        if self.store.get("day_start_date") != day:
+            self.store.set("day_start_date", day)
+            self.store.set("day_start_equity", equity)
+        open_risk, n = 0.0, 0
+        for m in self.store.tracked().values():
+            n += 1
+            if SIGN[m["side"]] * (float(m["sl"]) - float(m["entry"])) < 0:      # the stop is still on the loss side
+                open_risk += float(m["risk_money"])
+        return Book(equity, peak, float(self.store.get("day_start_equity") or equity), open_risk,
+                    max(n, len(self.rt.positions)))
+
+    # ---------------- managing ----------------
+    async def _manage(self, x: Live, i: int, pid: str, bpos, m: dict) -> None:
+        if m.get("closing"):
+            return
+        b = self.rt.broker
+        ct = x.track.main.close_time
+        start = int(np.searchsorted(ct, float(m["last_bar"]), side="right"))
+        if start > i:
+            return
+        cur_sl = bpos.sl if bpos.sl is not None else float(m["sl"])
+        cur_tp = bpos.tp if bpos.tp is not None else m.get("tp")
+        ep = EnginePosition(m["side"], float(m["entry"]), cur_sl, cur_tp, float(m["initial_sl"]),
+                            max(0, int(np.searchsorted(ct, float(m["open_bar"]), side="left"))), float(m["open_bar"]),
+                            be_done=bool(m.get("be_done")))
+        close, sl_why, tp_why = None, None, None
+        for j in range(start, i + 1):                    # catch up every bar since the last one managed
+            for a in x.track.manage(j, ep):
+                if a.kind == "close":
+                    close = (a.reason, float(ct[j]))
+                elif a.kind == "set_sl":
+                    ep.sl, sl_why = a.price, a.reason
+                elif a.kind == "set_tp":
+                    ep.tp, tp_why = a.price, a.reason
+            if close:
+                break
+        m["last_bar"], m["be_done"] = float(ct[i]), ep.be_done
+        if close:
+            await self._close(pid, m, close[0], close[1])
+            return
+        if ep.sl != cur_sl or ep.tp != cur_tp:
+            res = await b.modify_position(pid, sl=ep.sl if ep.sl != cur_sl else None, tp=ep.tp if ep.tp != cur_tp else None)
+            self.store.add("manage", {"position_id": pid, "key": x.key, "action": "modify", "sl": ep.sl, "tp": ep.tp,
+                                      "sl_reason": sl_why, "tp_reason": tp_why, "ok": res.ok, "code": res.code,
+                                      "bar_time": iso(float(ct[i]))}, ref=pid)
+            if res.ok:
+                m["sl"], m["tp"] = ep.sl, ep.tp
+                if sl_why:
+                    m["sl_reason"] = sl_why
+            elif res.code and "STOP" in res.code.upper():  # the market already passed the new stop: it would have hit
+                await self._close(pid, m, "STOP_PASSED", float(ct[i]))
+                return
+        self.store.track_put(pid, m)
+
+    async def _close(self, pid: str, m: dict, reason: str, bar_time: float) -> None:
+        m["closing"] = reason
+        self.store.track_put(pid, m)
+        res = await self.rt.broker.close_position(pid)
+        self.store.add("manage", {"position_id": pid, "key": m["key"], "action": "close", "reason": reason, "ok": res.ok,
+                                  "code": res.code, "bar_time": iso(bar_time)}, ref=pid)
+        if not res.ok and res.code != "POSITION_NOT_FOUND":
+            m.pop("closing", None)                        # try again on the next bar
+            self.store.track_put(pid, m)
+
+    # ---------------- closed positions -> trades ----------------
+    async def reconcile(self, positions: list) -> int:
+        """Positions TradeLab opened that the broker no longer holds become one `trade` row each (R from the
+        money result against the risk at the fill). Returns the number of trades written."""
+        b = self.rt.broker
+        live = {p.position_id for p in positions}
+        n = 0
+        for pid, m in self.store.tracked().items():
+            if pid in live:
+                continue
+            try:
+                deals = await b.deals_for_position(pid)
+            except BrokerError as e:
+                self._say(f"recon:{pid}", "RECONCILE_ERROR", position_id=pid, error=str(e)[:200])
+                continue
+            closing = [d for d in deals if d.closing]
+            if not closing:
+                continue                                  # not in the deal history yet: next poll
+            lots = sum(d.lots for d in closing) or 1.0
+            exit_px = sum(d.price * d.lots for d in closing) / lots
+            exit_t = max(d.time for d in closing).timestamp()
+            pnl = sum(d.profit + d.commission + d.swap for d in deals)
+            commission = sum(d.commission for d in deals)
+            reason = m.get("closing") or self._exit_reason(m, exit_px)
+            if any(a <= exit_t <= z for a, z in self.gaps) and not m.get("closing"):
+                reason = "OFFLINE_" + reason
+            risk = float(m["risk_money"]) or math.nan
+            sgn = SIGN[m["side"]]
+            dist = abs(float(m["entry"]) - float(m["initial_sl"])) or math.nan
+            self.store.add("trade", {
+                "position_id": pid, "key": m["key"], "strategy": m["strategy"], "symbol": m["symbol"], "tf": m["tf"],
+                "side": m["side"], "lots": m["lots"], "entry": m["entry"], "exit": exit_px, "initial_sl": m["initial_sl"],
+                "initial_tp": m["initial_tp"], "sl": m["sl"], "tp": m.get("tp"), "open_time": iso(float(m["open_bar"])),
+                "opened_at": m["opened_at"], "exit_time": iso(exit_t), "pnl": round(pnl, 2), "commission": round(commission, 2),
+                "risk_money": round(risk, 2), "r": round(pnl / risk, 4) if risk == risk else None,
+                "price_r": round(sgn * (exit_px - float(m["entry"])) / dist, 4) if dist == dist else None,
+                "exit_reason": reason, "spread_entry": m.get("spread"), "slippage": m.get("slippage"),
+                "reason": m.get("reason"), "context": m.get("context")}, ref=pid, time=iso(exit_t))
+            self.store.track_drop(pid)
+            n += 1
+        return n
+
+    @staticmethod
+    def _exit_reason(m: dict, px: float) -> str:
+        risk = abs(float(m["entry"]) - float(m["initial_sl"])) or 1.0
+        near = []
+        if m.get("sl") is not None:
+            near.append((abs(px - float(m["sl"])), m.get("sl_reason") or "SL"))
+        if m.get("tp") is not None:
+            near.append((abs(px - float(m["tp"])), "TP"))
+        if near:
+            d, why = min(near)
+            if d <= NEAR_LEVEL * risk:
+                return why if why in ("TP", "BE", "TRAIL") else "SL"
+        return "MANUAL"
+
+    def status(self) -> dict:
+        return {"bundle": self.sha[:12] if self.sha else None, "tracks": len(self.live), "skipped": len(self.skipped),
+                "open": len(self.store.tracked()), "gap_recovery": self.gap_until > time.time(),
+                "last_bar_check": iso(self.last_minute) if self.last_minute else None}
+
+
+def _yaml(p) -> dict:
+    try:
+        return yaml.safe_load(open(p, encoding="utf-8").read()) or {}
+    except (OSError, yaml.YAMLError):
+        return {}

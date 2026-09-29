@@ -8,8 +8,8 @@ source:
   link: https://www.nber.org/papers/w22820
   summary: >
     Order-flow and price data around the 9:55 JST fix: USD buying by importers pushes USDJPY up into the
-    fix, most on "gotobi" days (the 5th, 10th ...), and the price tends to fall back after it. We can't
-    select gotobi days yet (no day-of-month function), so this tests all days; thresholds are ours.
+    fix, most on "gotobi" days (the 5th, 10th ...), and the price tends to fall back after it. This tests all days;
+    usdjpy_gotobi_prefix_rise tests the rise before the fix on gotobi days. Thresholds are ours.
 description: >
   On the Tokyo 10:00 M5 bar: USDJPY rose more than $pre_move_atr ATR from 09:00 to 09:55; the detected
   side is short.

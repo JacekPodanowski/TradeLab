@@ -28,6 +28,7 @@ CREATE TABLE IF NOT EXISTS journal (seq INTEGER PRIMARY KEY AUTOINCREMENT, time 
 CREATE INDEX IF NOT EXISTS journal_time ON journal(time);
 CREATE TABLE IF NOT EXISTS open_refs (ref TEXT PRIMARY KEY);
 CREATE TABLE IF NOT EXISTS seen (key TEXT PRIMARY KEY, time TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS tracked (position_id TEXT PRIMARY KEY, data TEXT NOT NULL);
 """
 
 
@@ -123,6 +124,21 @@ class TraderStore:
             self.db.execute("DELETE FROM open_refs")
             self.db.executemany("INSERT INTO open_refs(ref) VALUES(?)", [(str(r),) for r in refs])
             self.db.execute("COMMIT")
+
+    # ---------------- positions TradeLab opened (execution state the broker doesn't keep) ----------------
+    def track_put(self, position_id: str, data: dict) -> None:
+        with self.lock:
+            self.db.execute("INSERT INTO tracked(position_id, data) VALUES(?, ?) ON CONFLICT(position_id) DO UPDATE "
+                            "SET data=excluded.data", (str(position_id), json.dumps(data, sort_keys=True, default=str)))
+
+    def tracked(self) -> dict[str, dict]:
+        with self.lock:
+            got = self.db.execute("SELECT position_id, data FROM tracked").fetchall()
+        return {p: json.loads(d) for p, d in got}
+
+    def track_drop(self, position_id: str) -> None:
+        with self.lock:
+            self.db.execute("DELETE FROM tracked WHERE position_id=?", (str(position_id),))
 
     # ---------------- acknowledge + clean up ----------------
     def ack(self, upto: int, count: int, sha256: str, now: datetime | None = None) -> dict:

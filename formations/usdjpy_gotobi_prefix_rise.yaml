@@ -1,0 +1,29 @@
+formation: "1"
+id: usdjpy_gotobi_prefix_rise
+name: USDJPY rises into the 9:55 Tokyo fix on gotobi days
+kind: flow
+source:
+  type: paper
+  ref: "Ito, T. & Yamada, M. (2017), Puzzles in the Tokyo fixing in the forex market: Order imbalances and biased pricing by banks, Journal of International Money and Finance 77 (NBER WP 22820)"
+  link: https://www.nber.org/papers/w22820
+  summary: >
+    Japanese importers settle on "gotobi" days (the 5th, 10th, 15th, 20th, 25th and the month's end,
+    moved to the business day before when they fall on a weekend) and buy dollars at the 9:55 JST fix:
+    USDJPY rises into the fix on those days more than on others. usdjpy_tokyo_fix_reversal tests the
+    fall after the fix on all days; this one tests the rise before it, on gotobi days only.
+description: >
+  At the Tokyo 09:00 M5 bar on a gotobi day (a Friday stands in for a gotobi day on the weekend); the
+  detected side is long into the fix.
+market: {symbols: [USDJPY], timeframes: [M5]}
+session: {timezone: Asia/Tokyo, windows: [["09:00", "09:00"]]}
+indicators:
+  atr: {fn: atr, length: 14}
+detect:
+  long: >-
+    time_is("09:00") and weekday_in(mon, tue, wed, thu, fri) and (day_of_month() == 5 or day_of_month() == 10
+    or day_of_month() == 15 or day_of_month() == 20 or day_of_month() == 25 or trading_days_to_month_end() == 0
+    or (weekday_in(fri) and (day_of_month() == 3 or day_of_month() == 4 or day_of_month() == 8
+    or day_of_month() == 9 or day_of_month() == 13 or day_of_month() == 14 or day_of_month() == 18
+    or day_of_month() == 19 or day_of_month() == 23 or day_of_month() == 24)))
+claim: {horizon: "55m", direction: with, move_atr: 1.0}
+status: untested

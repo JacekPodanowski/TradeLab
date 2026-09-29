@@ -12,10 +12,9 @@
 ## 2 · Running now
 
 - **The Trader** trades on the IC Markets demo (connected, no strategies yet: execution isn't built). Broker checks, symbol maps and the read-only live tests passed on 2026-09-29; `live_trading` failed only on the SL/TP result, which I-007 fixed: rerun `pytest tests/live -m live_trading` to confirm.
-- **Backfill** caches M1 bars through the Trader: [results/BACKFILL.md](results/BACKFILL.md). Periods 1Y, then 3Y for every track; 5Y and 10Y only where 3Y is promising. The cells show `blocked` until the backtester exists; that's expected.
+- **Backfill** caches M1 bars through the Trader: [results/BACKFILL.md](results/BACKFILL.md). Periods 1Y, then 3Y for every track; 5Y and 10Y only where 3Y is promising; all end where the 6-month holdout begins (I-002). The cells show `blocked` until the backtester exists; that's expected.
 - **History**: M1 from the broker (cTrader), 2016-01 → 2026-09-29 for all 7 symbols (BTCUSD from 2017-06, XTIUSD from 2017-07): 26.3 M bars, 290 MB, no empty or thin months. New days: rerun `bash scripts/history_download_loop.sh` (it only adds); progress: `.venv/Scripts/python scripts/history_download.py --status`. Sources we checked: [research/DATA_SOURCES.md](research/DATA_SOURCES.md).
-- **I-009**, the calendar functions (`day_of_month()`, `trading_days_to_month_end()`, `nth_weekday()`) and their four formations: being built in another session.
-- **Formations** (30, `formations/`) and **the compendium** (11 topics, `knowledge/`) are in: they wait for the Formationer (AI team, step 2). Not covered yet: daily VIX as a signal (the broker has no VIX symbol mapped; needs a source and cross-symbol data in strategies).
+- **Formations** (34, `formations/`, 4 of them on the calendar functions from I-009) and **the compendium** (11 topics, `knowledge/`) are in: they wait for the Formationer (AI team, step 2). Not covered yet: daily VIX as a signal (the broker has no VIX symbol mapped; needs a source and cross-symbol data in strategies).
 
 ## 3 · To build, in order
 

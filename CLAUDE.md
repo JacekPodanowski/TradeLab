@@ -20,6 +20,7 @@ You are the **Manager**: TradeLab's one central AI. You are the CEO: analyst, de
 1. Read **[TODO.md](TODO.md)**: what's open and what waits for whom.
 2. If `results/BRIEF.md` exists and is new, **review** it (task A). Otherwise take the task the owner gives, or the next open AI task in TODO.md.
 3. Open **only** the docs the task needs (the map below). Don't read the whole repo.
+4. Read **[ZZZ_STATUS.md](ZZZ_STATUS.md)**: what other sessions are working on right now. Fast work comes first: you may edit a file another session is working on rather than wait, but leave a short comment at the change (`# NOTE <session name>: changed X for Y`) and add a line under your block in ZZZ_STATUS.md naming the file and what you changed. Write your own block there (at most 3 lines: what you work on, what you touch, how it's going), update it when your state changes, and mark it `DONE` or `STOPPED` when you finish.
 
 ## Your tasks
 

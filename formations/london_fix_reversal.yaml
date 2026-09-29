@@ -9,8 +9,8 @@ source:
   summary: >
     Evans (tick data, 2012-2014): prices move unusually in the minutes before the 4 pm fix and the move
     frequently reverses after it. Melvin & Prins link the pre-fix pressure to equity-hedging flows,
-    strongest at month end. The 30-minute window and the thresholds are ours; month-end can't be
-    selected yet (no day-of-month function).
+    strongest at month end. The 30-minute window and the thresholds are ours; the month-end-only
+    version is month_end_fix_reversal.
 description: >
   On the London 16:05 M5 bar: the 15:30-16:00 move exceeded $pre_move_atr ATR; the detected side is
   against it.

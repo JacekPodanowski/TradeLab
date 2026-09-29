@@ -1,0 +1,27 @@
+formation: "1"
+id: nas100_opex_pin
+name: NAS100 on monthly option-expiry Friday, drift back toward the open
+kind: reversal
+source:
+  type: paper
+  ref: "Baltussen, G., Da, Z., Lammers, S. & Martens, M. (2021), Hedging demand and market intraday momentum, Journal of Financial Economics 142(1); SpotGamma (practitioner) on expiry pinning"
+  link: https://doi.org/10.1016/j.jfineco.2021.04.029
+  summary: >
+    Baltussen et al.: options dealers' gamma hedging moves index prices during the day; when dealers are
+    long gamma their hedging dampens moves. Practitioners (SpotGamma) describe index "pinning" near
+    large open-interest strikes on the monthly expiry, the third Friday. The pin-toward-the-open form
+    and the thresholds are ours, a cheap first test of the expiry-day character.
+description: >
+  On the third Friday of the month, at the 10:30 New York bar: price is more than $dev_atr ATR away
+  from the 09:30 cash open; the detected side is back toward the open.
+market: {symbols: [NAS100], timeframes: [M5, M15]}
+session: {timezone: America/New_York, windows: [["10:30", "10:30"]]}
+params: {dev_atr: 1.5}
+indicators:
+  atr: {fn: atr, length: 14}
+  rth: {fn: session_range, start: "09:30", end: "10:30"}     # rth.open = the 09:30 cash open, rth.close = 10:30
+detect:
+  long:  "nth_weekday(3, fri) and time_is(\"10:30\") and rth.open - rth.close > $dev_atr * atr"
+  short: "nth_weekday(3, fri) and time_is(\"10:30\") and rth.close - rth.open > $dev_atr * atr"
+claim: {horizon: "3h", direction: with, move_atr: 1.0}
+status: untested

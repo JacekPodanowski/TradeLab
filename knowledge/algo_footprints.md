@@ -16,7 +16,7 @@ Most volume is automated. Three kinds of bots leave patterns we can see in bars:
 **Applies to:** EURUSD, GBPUSD, USDJPY (and gold, quoted against the dollar); M1-M5 around 16:00 London.
 **Source:** Evans, M.D.D. (2018), Forex trading and the WMR Fix, Journal of Banking & Finance 87 (tick data 2012-2014); Melvin, M. & Prins, J. (2015), Equity hedging and exchange rates at the London 4 p.m. fix, Journal of Financial Markets 22 (month-end hedging flows). The 2015 widening of the fix window reduced but did not remove the spike (NBER WP 23327, "Did the reform fix the London fix problem?").
 **Evidence:** paper (several independent studies).
-**Use:** no new intraday entries and no tight stops in the minute around 16:00 London; test the post-fix reversal (formations/london_fix_reversal.yaml). The month-end version needs a day-of-month function (IDEAS.md).
+**Use:** no new intraday entries and no tight stops in the minute around 16:00 London; test the post-fix reversal (formations/london_fix_reversal.yaml). The month-end version: formations/month_end_fix_reversal.yaml (`trading_days_to_month_end() == 0`).md).
 
 ### K-algo-003 · Closing auctions and leveraged ETFs push in the direction of the day into the close
 **Rule:** The US closing auction has grown to roughly 10% of daily volume, and leveraged and inverse ETFs must rebalance near the close, buying on up days and selling on down days, so a large intraday move tends to extend into the last 30 minutes.
@@ -30,7 +30,7 @@ Most volume is automated. Three kinds of bots leave patterns we can see in bars:
 **Applies to:** NAS100 (and index futures generally), last 30 minutes.
 **Source:** Baltussen, G., Da, Z., Lammers, S. & Martens, M. (2021), Hedging demand and market intraday momentum, Journal of Financial Economics 142(1): 60+ futures markets, 1974-2020.
 **Evidence:** paper.
-**Use:** we have no options data; the monthly and quarterly option expiries (third Friday) are the only proxy we could use, and that needs a calendar function (IDEAS.md). Until then, context for intraday_momentum.
+**Use:** we have no options data; the monthly and quarterly option expiries (third Friday, `nth_weekday(3, fri)`) are the only proxy we can use: formations/nas100_opex_pin.yaml. Until then, context for intraday_momentum.
 
 ## Stops and liquidity
 

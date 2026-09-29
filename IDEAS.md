@@ -27,19 +27,7 @@ The Manager (TradeLab's AI) writes ideas here for making TradeLab better: automa
 **Your decision:** PROPOSED
 -->
 
-### I-009 · 2026-09-29 · BIG · PROPOSED
-
-**Problem:** Four sourced effects from the kick-off research can't be expressed in TSF because expressions have no calendar: month-end flows at the London 4 pm fix (Melvin & Prins 2015, K-algo-002), the turn of the month in indices (Lakonishok & Smidt 1988, McConnell & Xu 2008, K-indices-003), the USDJPY Tokyo fix on gotobi days (Ito & Yamada 2017, K-fx-001) and option-expiry days in NAS100 (Baltussen et al. 2021, K-algo-004). They wait in research/leads.jsonl as `proposed`.
-
-**Proposal:** three functions in the expression compiler (`src/tradelab/strategy/expr.py`), computed from the bar's close time in `session.timezone`: `day_of_month()` (1-31), `trading_days_to_month_end()` (0 on the month's last weekday, holidays ignored) and `nth_weekday(n, day)` (true on e.g. the third Friday). Tests for month and year ends, DST and time zones; STRATEGY_FORMAT.md §3.6. Then four formations: month-end fix reversal, turn-of-month NAS100, gotobi Tokyo fix, opex-week NAS100 range.
-
-**Benefit:** four sourced, cheap-to-test effects become formations; strategies can also use them as filters.
-
-**Effort:** S · **Risk:** low (new names only; nothing existing changes) · **Touches:** src/tradelab/strategy/expr.py (foundation code), docs/STRATEGY_FORMAT.md, tests
-
-**Po ludzku (PL):** **Co jest nie tak:** nasze strategie „widzą” godzinę i dzień tygodnia, ale nie dzień miesiąca, a kilka dobrze opisanych w badaniach zjawisk zależy właśnie od kalendarza: duże przepływy pieniędzy na koniec miesiąca, wzrosty indeksów na przełomie miesięcy, japońskie firmy kupujące dolary w dni „gotobi” (5., 10., 15. … dzień miesiąca) i dni wygasania opcji (trzeci piątek). Dziś nie możemy ich nawet sprawdzić. **Co proponuję:** dodać trzy proste funkcje (dzień miesiąca, ile dni handlowych do końca miesiąca, „n-ty dzień tygodnia w miesiącu”) i cztery formacje, które z nich korzystają. **Co grozi, jeśli nic nie zrobimy:** nic się nie zepsuje, ale cztery obiecujące efekty zostaną nieprzetestowane. **Co może pójść źle przy zmianie:** niewiele, bo to nowe funkcje, a istniejące strategie działają jak dotąd; trzeba uważać na strefy czasowe i koniec roku, dlatego do tego są testy. **Co zyskujemy:** cztery nowe tematy do testów niskim kosztem i kalendarz jako filtr w każdej strategii.
-
-**Your decision:** PROPOSED
+_No open ideas._
 
 ---
 
@@ -51,6 +39,7 @@ The Manager (TradeLab's AI) writes ideas here for making TradeLab better: automa
 -->
 
 2026-09-29 · owner · SMALL · DONE · backfill periods 1Y / 3Y / 5Y / 10Y (1M dropped): 1Y for every track first, then 3Y, then 5Y and 10Y only where 3Y is promising (> 0R on ≥ 30 trades); M1 history from the broker since 2016 (`scripts/history_download.py`, one source; research/DATA_SOURCES.md)
+2026-09-29 · I-009 · BIG · APPROVED → DONE · calendar functions `day_of_month()`, `trading_days_to_month_end()`, `nth_weekday(n, day)` and four formations: month_end_fix_reversal, nas100_turn_of_month, usdjpy_gotobi_prefix_rise, nas100_opex_pin
 2026-09-29 · I-007 · BIG · APPROVED → DONE · `place()` waits up to 2 s for stops the broker attaches after the fill and returns them; `STOPS_MISSING` when they never come; the fake server sends stops late like the real one
 2026-09-29 · I-003 · BIG · APPROVED → DONE · the trading day per symbol (17:00 New York; UTC for crypto): D1/H4 on it, `prev_day` default, `price_at` trading days, the real week in synthetic data (A-06, A-18, part of A-09)
 2026-09-29 · I-002 · BIG · APPROVED → DONE · backfill periods end where the 6-month holdout begins; `tradelab research holdout family@vN --yes` opens it and records every opening (A-15)

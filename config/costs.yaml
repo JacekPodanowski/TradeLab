@@ -1,0 +1,22 @@
+# The cost model: one line per symbol, shared by the backtester and the Trader (decided 2026-09-29, TODO.md).
+# Every value is in PRICE UNITS of the symbol, so R costs need no lot sizes: cost in R = cost / stop distance.
+#
+#   spread      typical spread (ask - bid) in the hours strategies trade. The backtester buys at bid + spread
+#               (bars are bid bars); the Trader records the real spread on every order and trade, and those
+#               numbers replace these estimates once there are enough of them (the analyzer reports both).
+#   commission  round trip, per unit traded, in price units (IC Markets Raw: $7 per lot of 100,000 = 0.00007;
+#               gold $7 per 100 oz = 0.07; JPY pairs 7 USD per 100,000 USD in yen at ~150 = 0.0105)
+#   slippage    how much worse a market order or a stop fills than its price (a take-profit is a limit: none)
+#
+# Estimates for IC Markets Raw Spread (cTrader), 2026-09. Update them from the Trader's data (analyzer: W-SLIP).
+source: estimate 2026-09-29 (IC Markets Raw, published typical spreads + commission schedule)
+
+symbols:
+  EURUSD: {spread: 0.00002, commission: 0.00007, slippage: 0.00002}
+  GBPUSD: {spread: 0.00004, commission: 0.00007, slippage: 0.00003}
+  USDJPY: {spread: 0.003,   commission: 0.0105,  slippage: 0.003}
+  XAUUSD: {spread: 0.15,    commission: 0.07,    slippage: 0.10}
+  NAS100: {spread: 1.0,     commission: 0.0,     slippage: 0.5}
+  BTCUSD: {spread: 20.0,    commission: 0.0,     slippage: 10.0}
+  XTIUSD: {spread: 0.03,    commission: 0.0,     slippage: 0.02}
+  ETHUSD: {spread: 1.5,     commission: 0.0,     slippage: 1.0}

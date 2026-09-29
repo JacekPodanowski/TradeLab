@@ -283,6 +283,9 @@ trigger:
 | `time_in("HH:MM","HH:MM")` | Bar close time inside the window |
 | `time_is("HH:MM")` | Bar close time equals this (e.g. the 15:30 bar) |
 | `weekday_in(mon, fri)` | Day filter |
+| `day_of_month()` | 1–31: the local date of the bar close (in `session.timezone`), e.g. `day_of_month() == 5` |
+| `trading_days_to_month_end()` | Weekdays left in the month after today: `0` on the month's last weekday (holidays aren't known) |
+| `nth_weekday(n, day)` | True on the n-th such weekday of the month (n = 1…5, or −1 for the last), e.g. `nth_weekday(3, fri)` = monthly option expiry |
 | `pips(n)`, `points(n)`, `pct(n)` | Symbol-aware price distances (`pct(0.5)` = 0.5% of price) |
 | `position` | `1` long, `-1` short, `0` flat (this variant, this symbol) |
 | `trades_today` | Entries today by this variant on this symbol |
@@ -526,7 +529,7 @@ examples:                                 # golden tests: run by `tradelab valid
     expect: {long: signal}
 ```
 
-- `given` names are the expression names (`rsi`, `asia.high`, `ema@H1` or `ema: {H1: …}`); anything not given is unknown. `time:` / `weekday:` feed `time_in()` and friends.
+- `given` names are the expression names (`rsi`, `asia.high`, `ema@H1` or `ema: {H1: …}`); anything not given is unknown. `time:` / `weekday:` feed `time_in()` and friends; `date: "2026-09-30"` feeds the calendar functions (and sets the weekday).
 - `expect` per side is `signal` or `{rejected_at: <trigger | filter | stage>}`. A `mirror_of` short side is tested through its long side.
 - **Mirror test.** For every two-sided strategy, the validator runs long and short on synthetic bars and on the same bars mirrored. Long decisions on one must equal short decisions on the other. A difference is a warning (`W_ASYMMETRIC`: one side has a rule the other lacks, fine if intended); for `mirror_of` it's an error (`E_MIRROR`: the engine itself isn't symmetric). Floating-point ties may flip 0.5% of all decisions, but signals are also counted on their own (at most one tie, or 0.5% of the signals), so an asymmetry can't hide among many rejections.
 - `legs:` (multi-leg / portfolio strategies) is **reserved**: `E_NOT_SUPPORTED` until it is built.
