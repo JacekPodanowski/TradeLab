@@ -9,3 +9,4 @@ groups:
   usidx:  {name: US indices,        symbols: [US30, NAS100, US500]}
   euidx:  {name: European indices,  symbols: [GER40, UK100, EU50]}
   crypto: {name: crypto,            symbols: [BTCUSD, ETHUSD]}
+  energy: {name: energy,            symbols: [XTIUSD]}

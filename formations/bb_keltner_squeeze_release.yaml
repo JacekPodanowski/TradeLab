@@ -1,0 +1,26 @@
+formation: "1"
+id: bb_keltner_squeeze_release
+name: Bollinger-inside-Keltner squeeze release (TTM Squeeze)
+kind: breakout
+source:
+  type: practitioner
+  ref: "Carter, J. (2012), Mastering the Trade, 2nd ed. (the TTM Squeeze), via StockCharts ChartSchool 'TTM Squeeze'"
+  link: https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-indicators/ttm-squeeze
+  summary: >
+    Bollinger Bands (20, 2.0) inside the Keltner Channel (20, 1.5) mark compression; the release starts a
+    move. A "68% within 5 bars" figure seen in search results could not be traced to a source and is not
+    used. probability is ours.
+description: >
+  After a squeeze of at least $min_squeeze_bars bars, the squeeze fires and the close is outside the
+  Bollinger Band on one side.
+market: {symbols: [XAUUSD, GBPUSD, NAS100, BTCUSD, XTIUSD], timeframes: [M15, M30, H1]}
+params: {kc_mult: 1.5, min_squeeze_bars: 6}
+indicators:
+  atr: {fn: atr, length: 14}
+  bb:  {fn: bbands, length: 20, mult: 2.0}
+  sq:  {fn: squeeze, bb_length: 20, bb_mult: 2.0, kc_length: 20, kc_mult: $kc_mult}
+detect:
+  long:  "sq.fired and sq.bars_on[1] >= $min_squeeze_bars and close > bb.upper"
+  short: "sq.fired and sq.bars_on[1] >= $min_squeeze_bars and close < bb.lower"
+claim: {horizon_bars: 5, direction: with, move_atr: 2.0, probability: 0.5}
+status: untested

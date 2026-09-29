@@ -1,0 +1,26 @@
+formation: "1"
+id: xtiusd_eia_reaction_continuation
+name: WTI after the Wednesday EIA inventory report, first reaction continues
+kind: timing
+source:
+  type: practitioner
+  ref: "US EIA, Weekly Petroleum Status Report schedule (Wednesdays 10:30 ET; moved by some holidays)"
+  link: https://www.eia.gov/petroleum/supply/weekly/schedule.php
+  summary: >
+    The release time is fact; that the first 15-minute reaction continues is a common practitioner
+    question with no published hit rate. Without consensus data we can't measure the surprise, so the
+    reaction size is our proxy. Holiday weeks (release moved to Thursday) are noise here.
+description: >
+  On Wednesday's 10:45 New York bar, the 10:30-10:45 move exceeds $react_atr ATR; the detected side
+  follows it.
+market: {symbols: [XTIUSD], timeframes: [M15]}
+session: {timezone: America/New_York, windows: [["10:45", "10:45"]]}
+params: {react_atr: 0.3}
+indicators:
+  atr:    {fn: atr, length: 14}
+  p_1030: {fn: price_at, time: "10:30", field: close}
+detect:
+  long:  "weekday_in(wed) and time_is(\"10:45\") and close - p_1030 > $react_atr * atr[1]"
+  short: "weekday_in(wed) and time_is(\"10:45\") and p_1030 - close > $react_atr * atr[1]"
+claim: {horizon: "2h", direction: with, move_atr: 0.5}
+status: untested

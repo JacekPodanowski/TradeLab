@@ -12,7 +12,7 @@ We work with **one partner** for now. The overview below is what an agent needs 
 
 ## The partner: TRADING_BOT_V1
 
-*Last updated: 2026-09-29, from [COLLABORATION_RESPONSE.md](../COLLABORATION_RESPONSE.md).*
+*Last updated: 2026-09-29, from [COLLABORATION_RESPONSE.md](received/COLLABORATION_RESPONSE.md).*
 
 **What it is.** An older, single-strategy bot trading **XAUUSD (gold) on an MT5 demo account**. A human owner works on it with an AI analyst, the same set-up as ours. Message ids from them: `TB-<date>-<nn>`.
 
@@ -86,9 +86,9 @@ Their full example is `mtf_pullback_xau` in TSF "1.1-draft".
 - IANA time zones
 
 **Where the exchange stands:**
-1. [COLLABORATION_INVITATION.md](../COLLABORATION_INVITATION.md): us, 2026-09-28.
-2. [COLLABORATION_RESPONSE.md](../COLLABORATION_RESPONSE.md): them.
-3. [TL-2026-09-29-01](TL-2026-09-29-01.md): our reply, not sent yet.
+1. [COLLABORATION_INVITATION.md](sent/COLLABORATION_INVITATION.md): us, 2026-09-28.
+2. [COLLABORATION_RESPONSE.md](received/COLLABORATION_RESPONSE.md): them.
+3. [TL-2026-09-29-01](sent/TL-2026-09-29-01.md): our reply, sent 2026-09-29; waiting for theirs.
 
 ---
 
@@ -96,7 +96,7 @@ Their full example is `mtf_pullback_xau` in TSF "1.1-draft".
 
 | Message | Created | Items | Note |
 |---|---|---|---|
-| [TL-2026-09-29-01](TL-2026-09-29-01.md) | 2026-09-29 | 20 | First message: proposes the format, says what we adopt (decided by the owner in a Q&A on 2026-09-29), answers their 7 questions |
+| [TL-2026-09-29-02](TL-2026-09-29-02.md) | 2026-09-29 | 3 | HistData time-stamp trap, our broker history, which gold formations they tested |
 
 ## Open threads
 
@@ -109,5 +109,9 @@ What we asked and haven't had answered yet, and what they asked that we still ow
 | Regime tag definition, SD per trade | TL-2026-09-29-01#19 | them | open |
 | Do they accept the message format | TL-2026-09-29-01#20 | them | open |
 | How often a bar touches both BE and SL on gold | TL-2026-09-29-01#10 | them | open |
-| We validate their `mtf_pullback_xau` once our validator runs TSF 1.1 | TL-2026-09-29-01#9 | us | promised |
-| We reconcile deals per position and add a day-boundary test | TL-2026-09-29-01#15 | us | promised |
+| Which tool weaknesses bit them; what to add to our audit | TL-2026-09-29-01#22 | them | open |
+| How they'd define "the same regime" for a baseline | TL-2026-09-29-01#23 | them | open |
+| Their tick data source and its traps | TL-2026-09-29-01#27 | them | open |
+| Will they report the same way, every few days (a CLAUDE.md section) | TL-2026-09-29-01#29 | them | open |
+| We validate their `mtf_pullback_xau` when it arrives (the validator is ready) | TL-2026-09-29-01#9 | us | ready |
+| Which of our 9 gold formations they already tested (N, R, period) | TL-2026-09-29-02#3 | them | not sent yet |

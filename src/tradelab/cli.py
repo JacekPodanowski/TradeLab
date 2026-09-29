@@ -3,7 +3,7 @@
   tradelab broker   list | accounts | login | check | symbols | use | fake-server
   tradelab trader   serve (the Trader's own command) | status | pull | push-config | takeover | handback
   tradelab sync     worker (the Lab's lab-sync service)
-  tradelab research status | on | off | auto | add | list | remove | default | backfill | worker
+  tradelab research status | on | off | auto | add | list | remove | default | backfill | holdout | worker
   tradelab dashboard [serve | set-password]
 
 Inside Docker the environment comes from .env (env_file). Run from a local Python, the repo's .env is
@@ -437,6 +437,31 @@ def _research_backfill(args) -> int:
     return 0
 
 
+def _research_holdout(args) -> int:
+    """The final check of a version on the sealed last 6 months (I-002). Every opening is recorded."""
+    from .paths import data_dir, repo_root
+    from .research.backfill import HOLDOUT_MONTHS, Backfill, load_engine
+    from .research.worker import make_cache_factory
+    root, data = repo_root(), data_dir()
+    bf = Backfill(root, data, make_cache_factory(root, data), load_engine())
+    opened = (bf.state.get("holdout") or {}).get(args.version, {}).get("opened") or []
+    if not args.yes:
+        print(f"The holdout (the last {HOLDOUT_MONTHS} full months) is the final check of {args.version}: once seen, "
+              "it is no longer out of sample. Open it only when the version is final.")
+        if opened:
+            print(f"Already opened on: {', '.join(opened)}")
+        print("Run again with --yes to open it.")
+        return 1
+    res = bf.open_holdout(args.version)
+    if res["opened_before"]:
+        print(f"note: opened before ({', '.join(res['opened_before'])}); this look is not out of sample any more")
+    for key, c in res["cells"].items():
+        s = c["summary"] or {}
+        what = f"{s['r']:+.2f}R on {s['trades']} trades" if s else c["state"]
+        print(f"{key:<44} {c['start'][:7]} .. {c['end'][:7]}  {what}" + (f"  ! {c['data_warning']}" if c["data_warning"] else ""))
+    return 0
+
+
 def _research_worker(args) -> int:
     from .research.worker import ResearchWorker
     _logging()
@@ -633,6 +658,10 @@ def build_parser() -> argparse.ArgumentParser:
     p = rs.add_parser("backfill", help="coverage grid and queue")
     p.add_argument("--next", metavar="STRATEGY@vN", help="move this version to the front")
     p.set_defaults(fn=_research_backfill)
+    p = rs.add_parser("holdout", help="final check of a version on the sealed last 6 months (recorded)")
+    p.add_argument("version", metavar="STRATEGY@vN")
+    p.add_argument("--yes", action="store_true", help="really open it")
+    p.set_defaults(fn=_research_holdout)
     rs.add_parser("worker", help="the research loop (docker compose runs it)").set_defaults(fn=_research_worker)
 
     dash = sub.add_parser("dashboard", help="web panel (http://localhost:7777)")

@@ -1,0 +1,26 @@
+formation: "1"
+id: asian_range_judas_swing
+name: Asian-range false break at the London open ("Judas swing")
+kind: reversal
+source:
+  type: practitioner
+  ref: "ICT (M. J. Huddleston), the Judas swing concept; retail and prop-firm intraday material"
+  link: null
+  summary: >
+    Claim: the first London move often sweeps the Asian range to trigger stops, then reverses. No
+    published statistics; the mechanism is the stop clustering of Osler (2003). The opposite hypothesis
+    to asian_range_london_breakout on the same range: at most one of the two can hold.
+description: >
+  In the first two London hours a bar trades beyond the 00:00-07:00 range and closes back inside on a
+  body of at least $min_body_atr ATR.
+market: {symbols: [EURUSD, GBPUSD, XAUUSD], timeframes: [M5, M15]}
+session: {timezone: Europe/London, windows: [["07:00", "09:00"]]}
+params: {min_body_atr: 0.15}
+indicators:
+  atr:  {fn: atr, length: 14}
+  asia: {fn: session_range, start: "00:00", end: "07:00"}
+detect:
+  long:  "asia.complete and low < asia.low and close > asia.low and close - open > $min_body_atr * atr"
+  short: "asia.complete and high > asia.high and close < asia.high and open - close > $min_body_atr * atr"
+claim: {horizon: "3h", direction: with, move_atr: 1.0}
+status: untested

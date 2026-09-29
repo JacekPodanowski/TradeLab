@@ -1,6 +1,6 @@
 # Reports: compact, grouped, easy to diagnose
 
-Reports are produced automatically by the **analyzer** layer from the cleaned journal. The bot commits them to `results/` in the repo: `BRIEF.md` **every 4 hours**, and everything else every night. They are written for **two readers**: the AI agent (few tokens, no hunting) and you (the same data as charts on the web panel at `localhost:7777`).
+Reports are produced automatically by the **analyzer** layer from the cleaned journal. The bot commits them to `results/` in the repo: `BRIEF.md` **every 4 hours**, and everything else every night. They are written for **two readers**: the Manager (few tokens, no hunting) and you (the same data as charts on the web panel at `localhost:7777`).
 
 Rules every report follows:
 
@@ -12,6 +12,21 @@ Rules every report follows:
 6. **Size budget:** BRIEF ≤ 60 lines, SUMMARY ≤ 120 lines, each family file ≤ 80 lines. The analyzer's tests fail if a report goes over budget.
 7. **Deltas over totals** in the BRIEF: what changed in the last 4 hours, plus only the top and bottom few. Unchanged things aren't repeated.
 8. **Pointers, not copies.** When something needs a closer look, the BRIEF points to the exact file and section instead of pasting it.
+
+## From journal to reports
+
+```
+journal (raw) ──► CLEAN ──────────► METRICS ─────────► FINDINGS ─────────► REPORT + CHARTS
+                  - dedupe          - per variant:     - segments          - SUMMARY.md (≤120 lines)
+                  - drop test/      N, WR, E(R), PF,     (hour, symbol,    - REVIEW.md (decisions only)
+                    manual trades   DD, CI, E30,         regime, filters)  - families/*.md
+                  - mark offline    cost in R          - MFE/MAE issues    - charts/*.png
+                    closes          - per family,      - significance      - data/*.csv
+                  - fix R when      symbol, day          + multiple-test
+                    lot rounding                         correction
+                    changed risk
+                  - flag outliers
+```
 
 ## Layout
 
@@ -33,9 +48,9 @@ results/
     └── 2026-W40/         weekly frozen copy
 ```
 
-## BRIEF.md (every 4 hours, for the AI agent)
+## BRIEF.md (every 4 hours, for the Manager)
 
-The quick-review input. It is written at 03:45, 07:45 … 23:45 UTC, 15 minutes before each agent run, and replaced each time; the previous one moves to `history/brief/`. It has fixed line prefixes and no legend (the legend lives in `agent/PLAYBOOK.md`, which the agent already knows). Tracks are written `variant SYMBOL@TF`.
+The quick-review input. It is written at 03:45, 07:45 … 23:45 UTC, before the gate decides whether to wake the Manager, and replaced each time; the previous one moves to `history/brief/`. It has fixed line prefixes and no legend (the legend is the Codes section below, which the Manager knows). Tracks are written `variant SYMBOL@TF`.
 
 ```markdown
 # BRIEF 2026-09-28T16:00Z | window 12:00→16:00 | DEMO
@@ -147,4 +162,4 @@ Items that need a human only. Each has a recommendation and the one-line reason:
 
 ## Dashboard pages
 
-The pages and the dark visual style (a single soft coral accent) are specified in [README §5, Web panel](../README.md#web-panel-for-you-httplocalhost7777). The panel reads the same cleaned analyzer tables as these reports, so the charts and `SUMMARY.md` always agree.
+The pages and the dark visual style (a single soft coral accent) are specified in [FRONTEND.md](FRONTEND.md). The panel reads the same cleaned analyzer tables as these reports, so the charts and `SUMMARY.md` always agree.

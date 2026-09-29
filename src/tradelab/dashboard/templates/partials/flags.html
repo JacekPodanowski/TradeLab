@@ -1,5 +1,5 @@
 {% for f in flags %}
 <div class="item flagged"><span class="sev"></span><div class="what">{{ f.item }} <span class="flag" style="margin-left:6px">{{ f.code }}</span><small>{{ f.detail }}</small></div></div>
 {% else %}
-<div class="empty-state">Nothing needs attention.</div>
+<div class="empty-state">{{ "Nothing needs attention." if sample else "No data" }}</div>
 {% endfor %}

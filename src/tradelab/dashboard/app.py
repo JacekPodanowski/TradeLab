@@ -107,7 +107,8 @@ def create_app(settings: Settings | None = None, source=None) -> FastAPI:
         if page == "overview":
             ag = source.agent()
             return {"ov": source.overview(), "board": source.leaderboard(), "last_night": ag.get("last_night"),
-                    "evolution": ag["evolution"], "flags": source.flags(), "positions": source.positions()}
+                    "evolution": ag["evolution"], "note": ag.get("note"), "reviews": ag.get("reviews") or [],
+                    "flags": source.flags(), "positions": source.positions()}
         if page == "strategies":
             return {"families": source.families()}
         if page == "trades":

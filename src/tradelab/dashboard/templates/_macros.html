@@ -13,11 +13,15 @@
 {% set label = {"running": "Running", "degraded": "Degraded"}.get(st.state, "Stopped") %}
 {% set dot = {"running": "live", "degraded": "warn"}.get(st.state, "off") %}
 {# the pill's width comes from a hidden copy of its widest content; what is really shown sits centred on top of it #}
-{% if not oob %}<span class="st-grid"><span class="st-ghost" aria-hidden="true"><span class="dot"></span><span class="lbl">Degraded</span><span class="chip">demo</span></span><span class="st-row">{% endif %}
+{% if not oob %}<span class="st-grid"><span class="st-ghost" aria-hidden="true"><span class="dot"></span><span class="lbl">Degraded</span></span><span class="st-row">{% endif %}
 <span id="statusDot" class="dot {{ dot }}"{{ oob_attr(oob) }}></span>
 <span id="statusLbl" class="lbl" data-state="{{ st.state }}"{{ oob_attr(oob) }}>{{ label }}</span>
-<span id="modeChip" class="chip"{{ oob_attr(oob) }}>{{ st.mode or "" }}</span>
 {% if not oob %}</span></span>{% endif %}
+{% endmacro %}
+
+{# DEMO (purple) / LIVE (green) next to the broker name by the logo: the account the active Trader trades #}
+{% macro mode_chip(st, oob=False) %}
+<span id="modeChip" class="mode {{ st.mode or '' }}"{{ oob_attr(oob) }}>{{ st.mode or "" }}</span>
 {% endmacro %}
 
 {# next to the popover's "System" title: OK while the Trader's heartbeat is fresh, else ERROR #}
@@ -63,5 +67,8 @@
 {% macro status_mark(status) %}
 <span class="st {{ status }}"><i></i>{{ status }}</span>
 {% endmacro %}
+
+{# one full-width row in an empty table, so the table keeps its header and layout #}
+{% macro empty_row(cols, text="No data") %}<tr class="empty-row"><td colspan="{{ cols }}">{{ text }}</td></tr>{% endmacro %}
 
 {% macro signed_r(x) %}{{ x | tri }} {{ x | r }}{% endmacro %}

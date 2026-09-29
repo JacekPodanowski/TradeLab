@@ -1,0 +1,33 @@
+# Symbol policy: the symbols TradeLab trades and researches. OWNER decides; the Manager proposes changes
+# in IDEAS.md with evidence. Strategy files may list more symbols: those tracks are simply skipped
+# (no trading, no backfill, no formation tests), so adding a symbol later is one line here.
+#
+# Start (2026-09-29): a small, diverse set, so every track gathers data fast.
+
+active:
+  - XAUUSD      # gold: the metal; strong trends, session effects, many formations studied on it
+  - NAS100      # US index: the strongest intraday trends; opening-range and intraday-momentum research
+  - EURUSD      # the most liquid FX pair: tight spreads, the London / NY sessions
+  - GBPUSD      # the London-session mover; our London breakout and sweep strategies were built on it
+  - USDJPY      # a different driver (rates, the Asian session): diversification within FX
+  - BTCUSD      # crypto: 24/7, trend-following bots, weekends
+  - XTIUSD      # WTI crude oil: high volatility, long trends, the Wednesday 10:30 NY inventory report
+
+# The trading day (I-003, approved 2026-09-29): when a symbol's day ends. D1 and H4 bars, prev_day and
+# "yesterday" follow it, in the Lab and in the Trader. FX, metals, index and energy CFDs close at 17:00
+# New York (the broker's midnight; the week opens Sunday 17:00 NY), crypto uses the UTC day. Without this
+# section the same rule is built in (src/tradelab/symbols.py).
+trading_day:
+  default: {close: "17:00", timezone: America/New_York}
+  BTCUSD:  {close: "00:00", timezone: UTC}
+
+# Planned:
+#   VIX          - as a SIGNAL, not traded (risk-off days change NAS100 and gold); needs cross-symbol
+#                  data in strategies (TODO.md). VIX CFDs follow futures and decay (contango): not traded.
+#   XNGUSD       - natural gas: very volatile, but monthly rolls, wide spreads and gaps; add once the
+#                  cost model can price it
+# Considered and left out for now:
+#   US500, US30  - move with NAS100; NAS100 covers US index behaviour
+#   ETHUSD       - moves with BTCUSD
+#   GER40        - the European index open; a good later addition (another session to model)
+#   AUDUSD, other FX, XAGUSD - later, when the first six have enough data

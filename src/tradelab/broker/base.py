@@ -166,7 +166,8 @@ class OrderResult:
     price: float | None = None      # fill price (market) or accepted price (pending)
     sl: float | None = None         # the SL/TP the broker actually holds after the request
     tp: float | None = None
-    code: str | None = None         # broker error code when not ok
+    code: str | None = None         # broker error code when not ok; STOPS_MISSING on a fill whose requested SL/TP
+                                    # the broker still doesn't hold a moment later (the executor must react)
     message: str = ""
     latency_ms: float | None = None
     raw: dict = field(default_factory=dict, repr=False, compare=False)

@@ -1,15 +1,13 @@
-{% from "_macros.html" import signed_r %}
+{% from "_macros.html" import signed_r, empty_row %}
 <div class="card-h"><h2>Open positions</h2><span class="hint num">{{ positions | length }} open · risk {{ ov.open_risk_usd | usd }}</span></div>
-{% if positions %}
 <div class="tbl-wrap"><table>
   <thead><tr><th>Variant</th><th>Symbol</th><th>Side</th><th>Opened</th><th class="r">Open R</th></tr></thead>
   <tbody>
   {% for p in positions %}
     <tr><td class="vname">{{ p.variant | vname }}</td><td class="num">{{ p.symbol }}</td><td>{{ p.side | capitalize }}</td>
       <td class="num muted" title="{{ p.opened_at | daytime }} UTC">{{ p.opened_at | when(now) }}</td><td class="r num">{{ signed_r(p.open_r) }}</td></tr>
+  {% else %}
+    {{ empty_row(5, "No open positions") }}
   {% endfor %}
   </tbody>
 </table></div>
-{% else %}
-<div class="empty-state">No open positions.</div>
-{% endif %}

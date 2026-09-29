@@ -1,0 +1,25 @@
+formation: "1"
+id: btc_weekend_monday_fade
+name: BTCUSD weekend move, partly faded from Monday
+kind: reversal
+source:
+  type: lead
+  ref: "Crypto-desk heuristic (thin weekend liquidity, unwinds when Monday volume returns); background: Aharon, D.Y. & Qadan, M. (2019), Bitcoin and the day-of-the-week effect, Finance Research Letters 31"
+  link: null
+  summary: >
+    The paper finds day-of-week effects in BTC returns; whether they point to a Monday reversal of the
+    weekend move was not checked. The direction, size and horizon here are our hypothesis. The weekend
+    liquidity trough itself is in knowledge/crypto.md K-crypto-001.
+description: >
+  On the H4 bar that closes at Monday 00:00 UTC, compare the close with the close 48 hours earlier
+  (Saturday 00:00 UTC); the detected side is against that weekend move, when it exceeds $min_move_atr.
+market: {symbols: [BTCUSD], timeframes: [H4]}
+session: {timezone: UTC, days: [mon, tue, wed, thu, fri, sat, sun]}
+params: {min_move_atr: 1.0}
+indicators:
+  atr: {fn: atr, length: 14}
+detect:
+  long:  "weekday_in(mon) and time_is(\"00:00\") and close[12] - close > $min_move_atr * atr"
+  short: "weekday_in(mon) and time_is(\"00:00\") and close - close[12] > $min_move_atr * atr"
+claim: {horizon: "1d", direction: with, move_atr: 0.5}
+status: untested

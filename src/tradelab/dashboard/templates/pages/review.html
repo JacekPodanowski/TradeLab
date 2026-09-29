@@ -4,7 +4,7 @@
     {% for it in items %}
       {% include "partials/review_item.html" %}
     {% else %}
-      <div class="empty-state">Nothing to review. The agent will list items here when it needs your decision.</div>
+      <div class="empty-state">{{ "Nothing to review." if sample else "No data" }}</div>
     {% endfor %}
   </div>
 </section>

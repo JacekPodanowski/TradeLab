@@ -29,6 +29,7 @@ UTC = timezone.utc
 CHUNK = {"M1": timedelta(days=5), "M5": timedelta(days=20), "M15": timedelta(days=60), "M30": timedelta(days=90),
          "H1": timedelta(days=180), "H4": timedelta(days=360), "D1": timedelta(days=360)}
 DEAL_CHUNK = timedelta(days=7)
+STOPS_WAIT_S = 2.0                                # how long place() waits for stops attached after a fill
 ACCESS_OK = 0                                  # ProtoOAAccessRights.FULL_ACCESS
 
 
@@ -451,10 +452,27 @@ class CTraderBroker(Broker):
         p = msg["payload"]
         order, pos = p.get("order", {}), p.get("position") or {}
         price = order.get("executionPrice") if request.kind == "market" else (order.get("limitPrice") or order.get("stopPrice"))
+        sl = pos.get("stopLoss", order.get("stopLoss")) if pos else order.get("stopLoss")
+        tp = pos.get("takeProfit", order.get("takeProfit")) if pos else order.get("takeProfit")
+        code = message = None
+        if request.kind == "market" and pos and ((request.sl is not None and sl is None) or (request.tp is not None and tp is None)):
+            sl, tp = await self._stops_after_fill(str(pos["positionId"]), request.sl is not None, request.tp is not None, sl, tp)
+            if (request.sl is not None and sl is None) or (request.tp is not None and tp is None):
+                code, message = "STOPS_MISSING", f"the broker holds no {'stop-loss' if sl is None else 'take-profit'} "                                                  f"{STOPS_WAIT_S:g} s after the fill"
+            latency = (time.monotonic() - t0) * 1000
         return OrderResult(ok=True, order_id=str(order.get("orderId")), position_id=str(pos["positionId"]) if pos else None,
-                           price=price, sl=pos.get("stopLoss", order.get("stopLoss")) if pos else order.get("stopLoss"),
-                           tp=pos.get("takeProfit", order.get("takeProfit")) if pos else order.get("takeProfit"),
-                           latency_ms=latency, raw=p)
+                           price=price, sl=sl, tp=tp, code=code, message=message or "", latency_ms=latency, raw=p)
+
+    async def _stops_after_fill(self, position_id: str, want_sl: bool, want_tp: bool, sl, tp) -> tuple:
+        """The real server sends the fill before it attaches relative stops (~0.3 s later): read the position back."""
+        end = time.monotonic() + STOPS_WAIT_S
+        while time.monotonic() < end and ((want_sl and sl is None) or (want_tp and tp is None)):
+            await asyncio.sleep(0.1)
+            p = await self._find(position_id)
+            if p is None:                                              # closed already (stopped out, closed by hand)
+                break
+            sl, tp = p.sl if p.sl is not None else sl, p.tp if p.tp is not None else tp
+        return sl, tp
 
     async def _find(self, position_id: str) -> Position | None:
         return next((p for p in await self.positions() if p.position_id == str(position_id)), None)

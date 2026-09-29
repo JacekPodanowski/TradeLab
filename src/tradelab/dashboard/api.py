@@ -137,13 +137,14 @@ class FixtureSource:
 
 
 class AnalyzerSource:
-    """Reads the analyzer's cleaned tables. The analyzer arrives in Phase 2 (README §13); until
-    then every read reports DataUnavailable and the panel shows an empty state."""
+    """Reads the analyzer's cleaned tables. The analyzer arrives in Phase 2 (README, Plan); until then every read
+    returns empty data in the documented shape, so the pages show their full layout with "no data" in it."""
 
     sample = False
-    MESSAGE = ("The analyzer (README Phase 2) hasn't produced results yet. The Trader and Research pages show live data "
-               "now; DASHBOARD_FIXTURES=1 shows the design's sample data.")
     LAB_SYNC_STALE_S = 180
+    EMPTY_OVERVIEW = dict.fromkeys(("risk_per_trade", "equity", "start_equity", "cum_r", "today_r", "today_trades", "r_5d",
+                                    "e_all", "trades_all", "win_rate", "open_risk_pct", "open_risk_usd", "open_positions",
+                                    "updated_at"))
 
     def __init__(self, repo_root: Path):
         self.root = repo_root
@@ -193,19 +194,65 @@ class AnalyzerSource:
             comps.append({"name": "Research", "state": "warn", "detail": "worker not reporting"})
         else:
             job = rs.get("current_job")
-            detail = (f"on · {job['kind']} {round((job.get('progress') or 0) * 100)}%" if job else "on · idle")                 if rs["state"] == "on" else rs.get("reason") or "paused"
+            detail = (f"on · {job['kind']} {round((job.get('progress') or 0) * 100)}%" if job else "on · idle") \
+                if rs["state"] == "on" else rs.get("reason") or "paused"
             comps.append({"name": "Research", "state": "ok" if rs["state"] == "on" else "warn", "detail": detail})
         comps.append({"name": "Analyzer", "state": "stopped", "detail": "not built yet (Phase 2)"})
+        mode = mode or self._configured_mode(os.environ.get("BROKER", ""))
         return {"state": state, "mode": mode, "heartbeat_age_s": age, "components": comps, "review_open": None}
 
+    def _configured_mode(self, broker: str) -> str | None:
+        """demo / live from <PREFIX>_ENV in .env, for the top bar before the Trader has reported its real account."""
+        from ..broker.profiles import load_profile
+        try:
+            return load_profile(broker.strip().lower(), self.root).env if broker.strip() else None
+        except Exception:
+            return None
 
-    def __getattr__(self, name):
-        if name in {"overview", "equity", "daily", "leaderboard", "fit", "flags", "positions", "families",
-                    "trades", "trade_options", "trade", "agent", "health", "review"}:
-            def unavailable(*_a, **_k):
-                raise DataUnavailable(self.MESSAGE)
-            return unavailable
-        raise AttributeError(name)
+    # ---- the analyzer's tables (Phase 2): empty until it runs ----
+    def overview(self) -> dict:
+        import os
+        return {**self.EMPTY_OVERVIEW, "mode": self._configured_mode(os.environ.get("BROKER", ""))}
+
+    def equity(self, range_: str = "60") -> list[dict]:
+        return []
+
+    def daily(self, days: int = 30) -> list[dict]:
+        return []
+
+    def leaderboard(self) -> list[dict]:
+        return []
+
+    def fit(self) -> dict:
+        return {"symbols": [], "rows": []}
+
+    def flags(self) -> list[dict]:
+        return []
+
+    def positions(self) -> list[dict]:
+        return []
+
+    def families(self) -> list[dict]:
+        return []
+
+    def trades(self, **filters) -> list[dict]:
+        return []
+
+    def trade_options(self) -> dict:
+        return {k: [] for k in ("variant", "symbol", "tf", "side", "exit")}
+
+    def trade(self, trade_id: str) -> dict:
+        raise NotFound(trade_id)
+
+    def agent(self) -> dict:
+        return {"note": None, "last_night": None, "reviews": [], "experiments": [], "evolution": []}
+
+    def health(self) -> dict:
+        return {"window_days": 7, "uptime_pct": None, "reconnects": None, "reconnects_manual": None, "orders_ok": None,
+                "orders_rejected": None, "last_publish": None, "gaps": [], "errors": []}
+
+    def review(self) -> list[dict]:
+        return []
 
     def decide(self, item_id: str, decision: str) -> dict:
         item = next((it for it in self.review() if it["id"] == item_id), None)

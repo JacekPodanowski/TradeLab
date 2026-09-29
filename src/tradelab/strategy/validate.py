@@ -396,6 +396,18 @@ def _times(rep, doc):
             for tf in tfs:
                 if TF_MINUTES[tf] <= 60 and minute % TF_MINUTES[tf]:
                     rep.add("E_TF_TIME", f"{x} is never a bar close on {tf}", where)
+    # W_FLATTEN_EARLY: a flatten time between two bar closes fires at the close before it (not after, A-17)
+    fl = (doc.get("session") or {}).get("flatten")
+    try:
+        at = parse_hm(str(fl["at"])) if isinstance(fl, dict) and fl.get("at") else None
+    except ValueError:
+        at = None
+    for tf in tfs if at is not None else []:
+        step = TF_MINUTES[tf]
+        if step <= 60 and at % step:
+            early = at - at % step
+            rep.add("W_FLATTEN_EARLY", f"flatten.at {fl['at']} isn't a bar close on {tf}: positions close at the "
+                    f"{early // 60:02d}:{early % 60:02d} close", "session.flatten.at", "warning")
 
 
 def _synthetic_run(rep, doc, compiled: list[Track], days: int):
@@ -442,10 +454,14 @@ def example_env(track: Track, given: dict) -> Env:
             return {"long": 1.0, "short": -1.0, "none": 0.0}[v]
         raise ValueError(f"{k}: {v!r} must be a number (or long/short/none)")
 
-    minute = weekday = None
+    minute = weekday = day = None
     for k, v in given.items():
         if k == "time":
             minute = parse_hm(str(v))
+            continue
+        if k == "date":                                    # "2026-09-30": the calendar functions read it
+            d = np.datetime64(str(v), "D")
+            day, weekday = int(d.astype(np.int64)), int((d.astype(np.int64) + 3) % 7)
             continue
         if k == "weekday":
             weekday = DAYS.index(str(v))
@@ -476,6 +492,7 @@ def example_env(track: Track, given: dict) -> Env:
             series[k] = np.array([full[0]] * (n - len(full)) + full, dtype=np.float64)
     env = Env(series, n, minute=np.full(n, -1 if minute is None else minute),
               weekday=np.full(n, -1 if weekday is None else weekday), point=track.point, pip=track.pip,
+              day=None if day is None else np.full(n, day),
               close=series["close"])
     for name, st in track.states:
         if name in vals:

@@ -77,6 +77,7 @@ class FakeCTraderServer:
         self.market_open = True
         self.requests: list[int] = []               # every payloadType received (tests check rate/usage)
         self.deal_page = 1000                       # deals per page before hasMore (tests lower it)
+        self.stops_delay = 0.05                     # relative SL/TP attach this long after the fill (real demo: ~0.3 s)
         self.ids = itertools.count(10_000)
         self.server = None
         self.url = ""
@@ -300,10 +301,16 @@ class FakeCTraderServer:
         pos = {"positionId": pid, "tradeData": trade, "positionStatus": M.POSITION_OPEN, "swap": 0, "price": price,
                "commission": -round(p["volume"] / lot * 350), "moneyDigits": 2, "utcLastUpdateTimestamp": int(now * 1000)}
         sign = 1 if buy else -1
-        for rel, key, direction in (("relativeStopLoss", "stopLoss", -1), ("relativeTakeProfit", "takeProfit", 1)):
-            if p.get(rel):
-                pos[key] = round(price + sign * direction * p[rel] / M.PRICE_SCALE, digits)
+        stops = {key: round(price + sign * direction * p[rel] / M.PRICE_SCALE, digits)
+                 for rel, key, direction in (("relativeStopLoss", "stopLoss", -1), ("relativeTakeProfit", "takeProfit", 1))
+                 if p.get(rel)}
         acc.positions[pid] = pos
+        if stops:                                  # like the real server: the fill event comes first, the stops a moment later
+            async def attach():
+                await asyncio.sleep(self.stops_delay)
+                if pid in acc.positions:
+                    acc.positions[pid].update(stops)
+            asyncio.ensure_future(attach()) if self.stops_delay else pos.update(stops)
         order.update({"orderStatus": 2, "executionPrice": price, "executedVolume": p["volume"], "positionId": pid})
         deal = {"dealId": next(self.ids), "orderId": oid, "positionId": pid, "volume": p["volume"], "filledVolume": p["volume"],
                 "symbolId": p["symbolId"], "createTimestamp": int(now * 1000), "executionTimestamp": int(now * 1000),

@@ -1,0 +1,27 @@
+formation: "1"
+id: fx_weekend_gap_fill
+name: FX and gold weekend gap fills early in the week
+kind: reversal
+source:
+  type: practitioner
+  ref: "FX weekend-gap lore (retail and prop-firm material); no study checked"
+  link: null
+  summary: >
+    Claim: when the Sunday open gaps away from Friday's close, the gap tends to close within a day, since
+    the weekend news is thin and liquidity returns with Tokyo and London. Weak evidence; tested because
+    it is cheap to check and any strategy holding over the weekend depends on it.
+description: >
+  On the first bars after the Sunday 17:00 New York open, the price is more than $min_gap_atr daily ATR
+  away from the previous FX day's close; the detected side is toward that close.
+market: {symbols: [EURUSD, GBPUSD, USDJPY, XAUUSD], timeframes: [M5], context_timeframes: [D1]}
+session: {timezone: America/New_York, days: [sun], windows: [["17:05", "17:30"]]}
+params: {min_gap_atr: 0.15}
+indicators:
+  atr:   {fn: atr, length: 14}
+  atr_d: {fn: atr, length: 14, tf: D1}
+  pd:    {fn: prev_day, rollover: "17:00", timezone: America/New_York}
+detect:
+  long:  "weekday_in(sun) and time_is(\"17:10\") and pd.close - close > $min_gap_atr * atr_d"
+  short: "weekday_in(sun) and time_is(\"17:10\") and close - pd.close > $min_gap_atr * atr_d"
+claim: {horizon: "1d", direction: with, move_atr: 1.0, probability: 0.6}
+status: untested

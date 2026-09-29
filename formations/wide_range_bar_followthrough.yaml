@@ -1,0 +1,23 @@
+formation: "1"
+id: wide_range_bar_followthrough
+name: Wide-range bar follow-through
+kind: continuation
+source:
+  type: book
+  ref: "Brooks, A. (2009), Reading Price Charts Bar by Bar (trend bars vs climax bars)"
+  link: https://www.brookspriceaction.com/
+  summary: >
+    A bar much larger than average that closes near its extreme tends to see follow-through (a "trend
+    bar"); after an extended move the same bar can be exhaustion (a "climax"). Discretionary, no effect
+    size published; this file tests the follow-through case. Thresholds are ours.
+description: >
+  Bar range at least $range_mult ATR, closing in the outer 40% of its own range, in the bar's direction.
+market: {symbols: [XAUUSD, NAS100, GBPUSD, BTCUSD], timeframes: [M15]}
+params: {range_mult: 2.0}
+indicators:
+  atr: {fn: atr, length: 14}
+detect:
+  long:  "high - low > $range_mult * atr[1] and close > open and close - low > 0.6 * (high - low)"
+  short: "high - low > $range_mult * atr[1] and close < open and high - close > 0.6 * (high - low)"
+claim: {horizon: "1h", direction: with, move_atr: 0.5}
+status: untested

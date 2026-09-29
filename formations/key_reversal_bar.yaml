@@ -1,0 +1,24 @@
+formation: "1"
+id: key_reversal_bar
+name: Key reversal bar on H4
+kind: reversal
+source:
+  type: book
+  ref: "Schwager, J.D. (1996), Technical Analysis (Schwager on Futures): reversal days"
+  link: null
+  summary: >
+    A key reversal day makes a new extreme, then closes beyond the previous bar's opposite end: an
+    exhaustion signal in futures lore. Schwager himself warns it is unreliable on its own. Daily bars
+    in the source; H4 and the numbers are ours.
+description: >
+  The bar makes a new $n-bar low, then closes above the previous bar's high. Mirror for a new high
+  closing below the previous low.
+market: {symbols: [XAUUSD, NAS100, EURUSD, GBPUSD, USDJPY, BTCUSD, XTIUSD], timeframes: [H4]}
+params: {n: 10}
+indicators:
+  atr: {fn: atr, length: 14}
+detect:
+  long:  "low < lowest(low, $n)[1] and close > high[1]"
+  short: "high > highest(high, $n)[1] and close < low[1]"
+claim: {horizon_bars: 6, direction: with, move_atr: 1.0}
+status: untested

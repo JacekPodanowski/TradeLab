@@ -7,7 +7,7 @@
       {{ ag.note.markdown | md }}
       {% else %}
       <div class="card-h"><h2>Daily note</h2></div>
-      <div class="empty-state">The agent hasn't written a note yet.</div>
+      <div class="empty-state">No data</div>
       {% endif %}
     </div>
     <div class="card">
@@ -16,7 +16,7 @@
         {% for rv in ag.reviews %}
         <div class="item"><span class="when">{{ rv.time | hm }}</span><div class="what">{{ rv.outcome }}</div><span class="chip{% if rv.kind == 'deep' %} acc{% endif %}">{{ rv.kind }}</span></div>
         {% else %}
-        <div class="empty-state">No reviews yet today.</div>
+        <div class="empty-state">No data</div>
         {% endfor %}
       </div>
       <div style="height:18px"></div>
@@ -25,7 +25,7 @@
         {% for x in ag.experiments %}
         <div class="item"><span class="chip{% if x.status == 'open' %} acc{% endif %}">{{ x.status }}</span><div class="what"><span class="num">{{ x.id }}</span><small>{{ x.text }}</small></div><span></span></div>
         {% else %}
-        <div class="empty-state">No experiments.</div>
+        <div class="empty-state">No data</div>
         {% endfor %}
       </div>
     </div>

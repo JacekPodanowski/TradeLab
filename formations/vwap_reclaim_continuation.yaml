@@ -1,0 +1,25 @@
+formation: "1"
+id: vwap_reclaim_continuation
+name: Intraday VWAP reclaim (loss) and continuation
+kind: continuation
+source:
+  type: practitioner
+  ref: "Shannon, B. (2008), Technical Analysis Using Multiple Timeframes; common day-trading practice"
+  link: null
+  summary: >
+    VWAP is the benchmark execution algorithms track, so a close back above it after trading below is
+    read as buyers taking control, often followed by a push toward the day's high (mirror for a loss).
+    No hit rate published. The opposite premise to vwap_reversion, which fades 2-sigma stretches.
+description: >
+  The close crosses back over the session VWAP (anchored 09:30 New York) after closing on the other
+  side within the last 5 bars.
+market: {symbols: [NAS100], timeframes: [M5, M15]}
+session: {timezone: America/New_York, windows: [["10:00", "15:30"]]}
+indicators:
+  atr:  {fn: atr, length: 14}
+  vwap: {fn: vwap, anchor: "09:30"}
+detect:
+  long:  "cross_above(close, vwap.value) and lowest(close, 5) < vwap.value"
+  short: "cross_below(close, vwap.value) and highest(close, 5) > vwap.value"
+claim: {horizon: "1h", direction: with, move_atr: 0.5}
+status: untested

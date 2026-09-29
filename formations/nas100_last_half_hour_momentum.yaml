@@ -1,0 +1,27 @@
+formation: "1"
+id: nas100_last_half_hour_momentum
+name: NAS100 first half hour predicts the last half hour
+kind: timing
+source:
+  type: paper
+  ref: "Gao, L., Han, Y., Li, S.Z. & Zhou, G. (2018), Market intraday momentum, Journal of Financial Economics 129(2); Baltussen, G., Da, Z., Lammers, S. & Martens, M. (2021), Hedging demand and market intraday momentum, Journal of Financial Economics 142(1)"
+  link: https://doi.org/10.1016/j.jfineco.2018.05.009
+  summary: >
+    SPY 1993-2013: the return from the previous close to 10:00 predicts the 15:30-16:00 return, stronger
+    on volatile days (Gao et al.); Baltussen et al. find the effect across 60 futures markets and tie
+    it to options-dealer gamma hedging. The basis of our intraday_momentum strategy.
+description: >
+  At the 15:30 New York bar: the move from the previous 16:00 close to 10:00 today exceeds $min_move_atr
+  ATR; the detected side follows it into the close.
+market: {symbols: [NAS100], timeframes: [M5, M15, M30]}
+session: {timezone: America/New_York, windows: [["15:30", "15:30"]]}
+params: {min_move_atr: 0.5}
+indicators:
+  atr:     {fn: atr, length: 14}
+  p_1000:  {fn: price_at, time: "10:00", field: close}
+  p_close: {fn: price_at, time: "16:00", day_offset: -1, field: close}
+detect:
+  long:  "time_is(\"15:30\") and p_1000 - p_close > $min_move_atr * atr"
+  short: "time_is(\"15:30\") and p_close - p_1000 > $min_move_atr * atr"
+claim: {horizon: "30m", direction: with, move_atr: 0.3, probability: 0.55}
+status: untested

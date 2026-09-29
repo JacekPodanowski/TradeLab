@@ -314,25 +314,30 @@ def prev_day(s, rollover="00:00", timezone="UTC"):
 
 
 def price_at(s, time, day_offset=0, field="close", timezone="UTC"):
-    """The `field` of the bar that closes at `time` (local), on this trading day or `day_offset` trading days back."""
+    """The `field` of the bar that closes at `time` (local), on this day or `day_offset` trading days back.
+    A trading day counts only if it had a bar closing at `time`, so the Sunday-evening open or a holiday never
+    stands in for "yesterday" (on Monday, day_offset -1 is Friday; tools audit A-18)."""
     t = parse_hm(time)
     off = int(float(day_offset))
     if off > 0:
         raise ValueError("price_at: day_offset must be 0 or negative")
     lt = s.close_local(timezone)
     val = source(s, field)
-    days = np.unique(lt.day)
-    idx = np.searchsorted(days, lt.day)
-    at_day: dict[int, float] = {}
+    hist: list[tuple[int, float]] = []                  # (local day, value) of every day that had the anchor bar
     out = np.full(len(s), NAN)
     for i in range(len(s)):
+        d = int(lt.day[i])
         if lt.minute[i] == t:
-            at_day[int(idx[i])] = val[i]
-        k = int(idx[i]) + off
+            if hist and hist[-1][0] == d:
+                hist[-1] = (d, val[i])
+            else:
+                hist.append((d, val[i]))
+        today = bool(hist) and hist[-1][0] == d
         if off == 0:
-            out[i] = at_day.get(k, NAN) if lt.minute[i] >= t else NAN
+            out[i] = hist[-1][1] if today and lt.minute[i] >= t else NAN
         else:
-            out[i] = at_day.get(k, NAN)
+            k = len(hist) - (1 if today else 0) + off  # `off` days before the last day ending before today
+            out[i] = hist[k][1] if k >= 0 else NAN
     return {"value": out}
 
 

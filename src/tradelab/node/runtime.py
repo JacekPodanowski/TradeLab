@@ -197,6 +197,7 @@ class TraderRuntime:
             orders = await b.orders()
             cursor = self.store.get("deal_cursor")
             since = (datetime.fromisoformat(cursor) - timedelta(minutes=10)) if cursor else datetime.now(UTC) - timedelta(days=2)
+            asked = datetime.now(UTC)
             deals = await b.deals(since)
         except BrokerError as e:
             self.broker_error = str(e)
@@ -207,7 +208,9 @@ class TraderRuntime:
         self.last_poll = time.time()
         self.account, self.positions, self.orders = acc, positions, orders
         self.store.set_open_refs([p.position_id for p in positions])
-        latest = since
+        # every deal before `asked` is in: the next window starts 10 min before it, so the cursor never moves back
+        # (it used to, by 10 min a poll on a quiet account) and an old deal can't outlive `seen` in the window (A-20)
+        latest = max(asked, datetime.fromisoformat(cursor)) if cursor else asked
         for d in deals:
             latest = max(latest, d.time)
             if not self.store.seen(f"deal:{d.deal_id}"):

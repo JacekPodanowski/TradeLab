@@ -1,0 +1,24 @@
+formation: "1"
+id: engulfing_at_extreme
+name: Engulfing bar at a 20-bar extreme
+kind: reversal
+source:
+  type: paper
+  ref: "Nison, S. (1991), Japanese Candlestick Charting Techniques; Marshall, B.R., Young, M.R. & Rose, L.C. (2006), Candlestick technical trading strategies: Can they create value for investors?, Journal of Banking & Finance 30(8)"
+  link: https://doi.org/10.1016/j.jbankfin.2005.08.001
+  summary: >
+    Nison describes the engulfing pattern as a reversal signal. Marshall, Young & Rose tested
+    candlestick patterns on Dow Jones stocks 1992-2002 and found no value. We expect a rejection; kept
+    because it is one of the most-traded retail patterns and the result tells us what to ignore.
+description: >
+  At a 20-bar low, a rising bar whose body engulfs the previous falling bar's body. Mirror at a 20-bar
+  high.
+market: {symbols: [XAUUSD, NAS100, EURUSD, GBPUSD, USDJPY, BTCUSD], timeframes: [M15, H1]}
+params: {n: 20}
+indicators:
+  atr: {fn: atr, length: 14}
+detect:
+  long:  "close[1] < open[1] and close > open and open <= close[1] and close >= open[1] and min(low, low[1]) <= lowest(low, $n)"
+  short: "close[1] > open[1] and close < open and open >= close[1] and close <= open[1] and max(high, high[1]) >= highest(high, $n)"
+claim: {horizon_bars: 10, direction: with, move_atr: 1.0, probability: 0.5}
+status: untested

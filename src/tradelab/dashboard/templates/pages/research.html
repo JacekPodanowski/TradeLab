@@ -114,10 +114,10 @@
       <span class="hint">{{ bf.cells }} cells · {% for k, v in bf.totals | dictsort %}{{ v }} {{ k }}{% if not loop.last %} · {% endif %}{% endfor %}{% if not bf.engine %} · backtest engine not built yet (README Phase 3): bars are cached meanwhile{% endif %}</span></div>
     {% if bf.rows %}
     <div class="tbl-wrap"><table class="bf-grid">
-      <thead><tr><th>Strategy</th><th>1M</th><th>1Y</th><th>5Y</th><th></th></tr></thead>
+      <thead><tr><th>Strategy</th>{% for p in bf.periods %}<th>{{ p }}</th>{% endfor %}<th></th></tr></thead>
       <tbody>{% for row in bf.rows %}<tr><td class="vname">{{ row.family }} <span class="ver">v{{ row.version }}</span>{% if row.row in bf.priority %} <span class="chip acc">next</span>{% endif %}</td>
-        {% for p in ("1M", "1Y", "5Y") %}{% set c = row.periods[p] %}
-        <td><span class="bf s-{{ c.state }}" title="{{ c.states | dictsort | map('join', ': ') | join(', ') }}">{% if c.done == c.cells %}{{ c.r | r }} · {{ c.trades }} tr{% else %}{{ c.done }}/{{ c.cells }} {{ c.state }}{% endif %}</span></td>
+        {% for p in bf.periods %}{% set c = row.periods[p] %}
+        <td><span class="bf s-{{ c.state }}" title="{{ c.states | dictsort | map('join', ': ') | join(', ') }}">{% if c.done and c.done == c.cells - c.states.get('skipped', 0) %}{{ c.r | r }} · {{ c.trades }} tr{% else %}{{ c.done }}/{{ c.cells }} {{ c.state }}{% endif %}</span></td>
         {% endfor %}
         <td class="r"><button class="btn" hx-post="/p/research/backfill/priority" hx-vals='{"row": "{{ row.row }}"}' hx-target="#research" hx-swap="outerHTML">Run next</button></td></tr>{% endfor %}</tbody>
     </table></div>

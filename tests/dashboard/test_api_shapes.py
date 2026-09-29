@@ -120,12 +120,19 @@ def test_trade_filters(client):
     assert got and all(t["closed_at"].startswith("2026-09-27") for t in got)
 
 
-def test_without_fixtures_the_api_says_no_data_yet(make_client, monkeypatch):
+def test_without_fixtures_every_page_shows_its_layout_with_no_data(make_client, monkeypatch):
     monkeypatch.delenv("TRADER_URL", raising=False)
     c = make_client(fixtures=False)
-    res = c.get("/api/overview")
-    assert res.status_code == 503 and "analyzer" in res.json()["detail"]
-    assert "No data yet" in c.get("/p/overview").text
+    assert c.get("/api/overview").json()["equity"] is None and c.get("/api/leaderboard").json() == []
+    for page, needles in {"overview": ["Account equity", "Leaderboard", "<th>Variant</th>", 'class="empty-row"', "No data"],
+                          "strategies": ["No data"], "trades": ["<th>Closed (UTC)</th>", "No data"],
+                          "agent": ["Daily note", "No data"], "health": ["Uptime", "<th>Start (UTC)</th>", "No data"],
+                          "review": ["No data"]}.items():
+        html = c.get(f"/p/{page}").text
+        for needle in needles:
+            assert needle in html, (page, needle)
+    for part in ("tiles", "flags", "positions"):
+        assert c.get(f"/p/overview/{part}").status_code == 200
     st = c.get("/api/status").json()
     assert st["state"] == "stopped" and st["components"][0] == {"name": "Trader", "state": "down", "detail": "TRADER_URL not set"}
     assert "sample data" not in c.get("/").text

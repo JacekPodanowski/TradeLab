@@ -1,12 +1,14 @@
-{% set gain_usd = ov.equity - ov.start_equity %}
-{% set pct5 = ov.r_5d * ov.risk_per_trade / ov.start_equity * 100 %}
+{# Overview tiles. With no results yet (every value missing) each tile shows a dash and "No data". #}
+{% set none_yet = ov.equity is none %}
+{% set gain_usd = none if none_yet or ov.start_equity is none else ov.equity - ov.start_equity %}
+{% set pct5 = none if ov.r_5d is none or not ov.start_equity or ov.risk_per_trade is none else ov.r_5d * ov.risk_per_trade / ov.start_equity * 100 %}
 <div class="card tile hero"><div class="label">Account equity</div><div class="value">{{ ov.equity | usd }}</div>
-  <div class="delta">{{ ov.cum_r | tri }} {{ gain_usd | signed_usd }} since start · {{ ov.cum_r | r(1) }}</div></div>
+  <div class="delta">{% if none_yet %}No data{% else %}{{ ov.cum_r | tri }} {{ gain_usd | signed_usd }} since start · {{ ov.cum_r | r(1) }}{% endif %}</div></div>
 <div class="card tile"><div class="label">Today</div><div class="value">{{ ov.today_r | r(1) }}</div>
-  <div class="delta">{{ ov.today_r | tri }} {{ ov.today_trades }} trades closed</div></div>
+  <div class="delta">{% if ov.today_r is none %}No data{% else %}{{ ov.today_r | tri }} {{ ov.today_trades }} trades closed{% endif %}</div></div>
 <div class="card tile"><div class="label">Last 5 days</div><div class="value">{{ ov.r_5d | r(1) }}</div>
-  <div class="delta">{{ ov.r_5d | tri }} {{ pct5 | signed }}% of equity</div></div>
+  <div class="delta">{% if ov.r_5d is none %}No data{% else %}{{ ov.r_5d | tri }} {{ pct5 | signed }}% of equity{% endif %}</div></div>
 <div class="card tile"><div class="label">Expectancy, all trades</div><div class="value">{{ ov.e_all | r }}</div>
-  <div class="delta">{{ ov.trades_all }} trades · win rate {{ ov.win_rate | round | int }}%</div></div>
-<div class="card tile"><div class="label">Open risk</div><div class="value">{{ "%.2f" | format(ov.open_risk_pct) }}%</div>
-  <div class="delta">{{ ov.open_positions }} positions · {{ ov.open_risk_usd | usd }} at risk</div></div>
+  <div class="delta">{% if ov.trades_all is none %}No data{% else %}{{ ov.trades_all }} trades · win rate {{ ov.win_rate | num }}%{% endif %}</div></div>
+<div class="card tile"><div class="label">Open risk</div><div class="value">{{ ov.open_risk_pct | pct(2) }}</div>
+  <div class="delta">{% if ov.open_positions is none %}No data{% else %}{{ ov.open_positions }} positions · {{ ov.open_risk_usd | usd }} at risk{% endif %}</div></div>

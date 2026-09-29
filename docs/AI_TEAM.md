@@ -1,0 +1,150 @@
+# The AI team
+
+Who does what on TradeLab's thinking side, and how the AI connects to the Lab. Decided with the owner on 2026-09-29. Limits: [control/agents.yaml](../control/agents.yaml). The Manager's working instructions: [CLAUDE.md](../CLAUDE.md).
+
+**One central AI: the Manager.** It uses the Researcher **subagent** to save its context and tokens: the subagent reads the long material in its own context window and returns a short summary. The **Formationer is a Python tool**, not an agent. There are no other AI agents.
+
+**Core rule: Python does the work, AI makes the decisions.** Counting, testing and statistics are Python (0 tokens). The AI reads compact results, then decides, researches and writes.
+
+## The team at a glance
+
+| Who | Kind | Job |
+|---|---|---|
+| **Manager**, the CEO | **The one AI agent.** Opus, effort high | Decides everything. Reviews what research brings, keeps what's useful and **strips the rest**, applies new knowledge to our strategies, and writes the reports and the partner draft |
+| **Researcher** | A subagent the Manager calls (not a separate agent): saves the Manager's context and tokens. Sonnet, effort medium | Reads and proposes: leads, compendium rules, formations, strategy ideas. Reviews the Formationer's results. Works in its own context and returns a short summary. Never decides |
+| **Formationer** | Python tool in the Lab (not an agent) | Tests formations on 5 years of history and discovers new ones |
+| Analyzer | Python (Lab) | Statistics, reports, and where our own strategies win or lose |
+| Evolver | Python (Lab) | Bounded new versions under the statistics rules ([EVOLUTION.md](EVOLUTION.md)) |
+
+```
+             ┌──────────────── Manager (CEO) ─────────────────┐
+             │ decides · curates · applies · reports          │
+             └───▲──────────────┬─────────────────▲───────────┘
+   summary +     │   research   │ accepted         │ BRIEF: results, findings,
+   proposals     │   request    ▼ knowledge        │ formation results
+          ┌──────┴─────┐   knowledge/  formations/  │
+          │ Researcher │   strategies/ (new/vN)     │
+          │ (subagent) │        │                   │
+          └──────▲─────┘        ▼                   │
+      reviews    │     Formationer (Python) ──► results/formations/
+      results    └──────────────┘        Analyzer, Evolver (Python) ──┘
+```
+
+---
+
+## Manager: the CEO
+
+**Vision:** one decider with the whole picture. Research proposes; the Manager decides what enters our knowledge and what changes in trading. **We don't want to drown in noise.**
+
+**Tasks:**
+
+1. **Reviews and decisions.** A quick review when the gate wakes it (reads only `results/BRIEF.md`); a deep review daily at 00:07 UTC. Portfolio decisions, research jobs, new versions. Details: [CLAUDE.md → Your tasks](../CLAUDE.md#your-tasks).
+2. **Curates the knowledge base.** For every proposal from the Researcher (a lead, a compendium rule, a formation, a strategy idea), it decides:
+   - **Keep:** it's specific, sourced, and usable by us (a filter, a strategy, a formation to test, or what not to trade).
+   - **Merge:** it duplicates or refines an existing rule; fold it in and keep the stronger source.
+   - **Drop:** vague, unusable, off-topic, already rejected, or unverifiable. One line in `research/dropped.jsonl` (fingerprint + reason), so it's never proposed again.
+
+   It also prunes: rules our tests rejected are marked `rejected` (kept, one line, so they aren't re-added), stale leads are closed, and duplicates are merged. Every compendium file stays short.
+3. **Applies new knowledge to what we already run.** For each accepted lead, rule or confirmed formation, it asks: **does this change how we see any of our strategies?** Can one be improved (a filter, an exit, a session, a symbol to drop, a timeframe)? The result is one of:
+   - a new version request (validated, then backfilled)
+   - an `optional_filter` experiment
+   - a note in the strategy's `CHANGELOG.md`
+   - "no impact" (logged in the daily note)
+4. **Is skeptical about our own tools.** They're v1 and not yet researched. Each deep review, it challenges one or two of them (where could our results be flattering us?), keeps [research/TOOLS_AUDIT.md](../research/TOOLS_AUDIT.md) up to date, and works on the high-risk items first. Small fixes it makes right away (committed only after the tests pass); big ones go to IDEAS.md as `PROPOSED` ([CLAUDE.md → task E](../CLAUDE.md#e--make-our-tools-professional-skeptic-review-every-deep-review)).
+5. **Commissions research.** It tells the Researcher what to look for, based on gaps: a losing strategy, an untested market, a formation that needs a source.
+6. **Reports:** the daily note, `NEEDS_YOU`, and the partner draft ([COMMUNICATION.md](COMMUNICATION.md)).
+7. Small, tested code fixes; bigger ones go to IDEAS.md.
+
+**Limits:** the permissions table in [CLAUDE.md → Your options](../CLAUDE.md#your-options). It never computes statistics from raw trades.
+
+---
+
+## Researcher (a subagent of the Manager)
+
+**Vision:** bring in real-life market knowledge we can use: **leads in general**, not only strategies. It works in its own context, so long papers never fill the Manager's. It **proposes, never decides**. **Model: Sonnet, effort high.** Reading and summarising papers doesn't need Opus, and Sonnet is lighter on the Pro limits. The Manager (**Opus, effort high**) makes the judgement calls on what the Researcher brings. Definition: `.claude/agents/researcher.md` with `model: sonnet` and `effort: high` in its frontmatter; tools: web search and fetch, reading, `tradelab validate`.
+
+**Sources: anything useful.**
+- Scientific and economic papers (SSRN, arXiv q-fin, NBER, central banks, BIS), market-structure studies, books.
+- Practitioner material: forums, blogs, GitHub backtests, prop-firm notes.
+
+Short documents are preferred; for long ones, only the relevant sections. Keep **links and summaries only**, never PDF files.
+
+**How it hands over:** it writes its proposals, already in their final formats, to `research/inbox/<date>-<nn>.md` (≤ 150 lines), and returns a summary of at most 10 lines. The Manager decides keep / merge / drop per item without re-reading the sources, then deletes the inbox file. The Researcher writes nothing else, apart from one line per lead in `research/leads.jsonl`, and runs only `tradelab validate`. Prompt: [.claude/agents/researcher.md](../.claude/agents/researcher.md).
+
+**What it proposes** (every item says which of our strategies it affects):
+1. **Leads:** source, citation, the idea in 1–3 lines, why it may still work, and **which of our strategies it could affect, and how**.
+2. **Compendium rule proposals** for `knowledge/`: rule, applies to, source, evidence, use ([knowledge/README.md](../knowledge/README.md)).
+3. **Formation proposals** for `formations/`: a detectable definition and a claim ([formations/README.md](../formations/README.md)).
+4. **Its review of the Formationer's results:** which formations look confirmed or rejected, what the discovered shapes are (a name and a description), and what to test next.
+5. **Strategy ideas:** at most 2 a week, built only on confirmed formations, evidenced rules or trusted analyzer findings. Each comes as a validated TSF file with `meta.origin: invented`, a hypothesis and links to its evidence. It checks `strategies/_graveyard.md` first.
+
+**Trading bots.** About 70% of trading is automated, so their footprints are part of the market. Focus:
+- **Execution footprints:** VWAP/TWAP slicing, fixings and closing flows (the 16:00 London FX fix, index closes), month- and quarter-end rebalancing.
+- **Stop hunts and liquidity:** round numbers, previous highs and lows, stop clusters swept and reversed, spread spikes at opens.
+- **Momentum and trend-following bots:** CTA and trend algos after breakouts, volatility-targeting funds cutting risk after spikes.
+
+News and latency algos are out of reach (speed). They're recorded only as what **not** to trade.
+
+**When:** the Manager calls it, at most once a day, and not when more than 6 leads or formations are still untested. Per call: up to 3 items, **or** strategy work.
+
+**Kick-off (one time, in sessions with the owner):** about **30 well-known formations** and about **10 core compendium topics**, including the three bot areas. The Manager curates the result like any other research.
+
+---
+
+## Formationer (Python tool, formerly the Patterner)
+
+**Vision:** find out, honestly and on our data, whether formations really behave as claimed. Formations only. It's code, not an agent; the Researcher reviews its results and the Manager decides.
+
+It runs as jobs in the Lab's research worker (0 tokens), **alternating with backfill** (one backfill cell, then one formation test). Code: `src/tradelab/formations/` (planned).
+
+1. **Test described formations** (`formations/*.yaml`):
+   1. **Event study.** Every occurrence in 5 years of M1-built history, per symbol × timeframe. It measures the move over the claimed horizon in ATR, against a **baseline of random moments at the same hour and regime**.
+   2. **Mini-backtest** (if step 1 shows an edge): a simple stop and target, **after costs**.
+
+   The rules:
+   - at least 100 occurrences
+   - FDR across every test ever run
+   - the last 6 months held out as the final check
+   - results split by regime
+
+   Status: `untested` → `testing` → `confirmed` / `rejected` / `needs_more_data`. Results go to `results/formations/<id>.md`, and the top lines go into the brief.
+2. **Discover new formations.** It scans history for recurring shapes nobody described. Candidates go to `formations/discovered/` with example charts. The Researcher names them, the Manager decides whether to keep them, and they're tested under the same strict rules. Every candidate scanned counts toward the multiple-testing total.
+
+Our own trades (where strategies win or lose) are the **analyzer's** job. Its findings follow a life cycle: candidate → watching (judged only on new trades) → trusted (≥ 30 new trades) → accident (kept so it's never rediscovered). The Manager acts on trusted ones.
+
+---
+
+## How the AI connects to the Lab
+
+The AI never touches the Trader or the Lab's processes; everything goes **through the private GitHub repo** ([GITHUB.md](GITHUB.md)). Every decision is a commit: visible and reversible.
+
+- **Up:** the Lab publishes `results/` (the brief every 4 hours, the nightly reports).
+- **Gate (GitHub Actions, free):** on every push to `results/`, a check reads the brief's `NEEDS_ACTION` / wake lines. It wakes the Manager only for a real reason:
+  - `NEEDS_ACTION`
+  - a newly trusted finding or a confirmed formation
+  - a partner reply
+  - a drawdown alert
+  - an empty research queue
+
+  Otherwise it stops at zero tokens. There is one scheduled deep review a day (00:07 UTC).
+- **Engine:** a Claude Code **routine** running the Manager on **Opus, effort high**, on the Pro subscription (cloud session credits first, until 2026-11-05). No API key, **$0** paid usage, at most about 4 runs a day: a quiet day is 1 run.
+- **Down:** the Manager commits `control/`, `research/`, `knowledge/`, `formations/`, `z_inbox/` changes, or opens a PR for code. Control-only changes that pass `tradelab validate` can be auto-merged; code waits for the owner.
+- **Apply:** the Lab pulls every 5 minutes (fast-forward only), validates, and sends the settings to the Trader. A bad file is refused and reported.
+- **Guards:** the AI never sees `.env` and never edits `control/safety.yaml`.
+- **When the PC is off,** nothing is published and nothing fires. The Trader keeps trading on its last settings.
+
+**From the phone:**
+- the web panel through Tailscale
+- the Claude app's **Code** tab: reply to a routine run, or start a session ("pause all gold strategies")
+- **Run now** on the Manager routine
+- `claude remote-control` on the PC for hands-on work
+
+**Files that wire it up:**
+- `CLAUDE.md`: the Manager's manual ✅
+- `.claude/agents/researcher.md`: the Researcher subagent (`model: sonnet`, `effort: medium`) ✅
+
+Planned:
+- `agent/prompts/manager.md`: the routine's prompt (read the brief, decide, curate, commit); the routine is set to Opus, effort high
+- `.github/workflows/brain-gate.yml`: the gate
+- `.github/workflows/auto-merge.yml`: merges validated control-only changes
+- `src/tradelab/formations/`: the Formationer

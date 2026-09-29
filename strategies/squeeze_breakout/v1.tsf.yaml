@@ -8,14 +8,14 @@ meta:
   created: 2026-09-28
   scope: {type: general}
   description: >
-    [GENERAL] Works on: XAUUSD, GBPUSD, NAS100, BTCUSD.
+    [GENERAL] Works on: XAUUSD, GBPUSD, NAS100, BTCUSD, XTIUSD.
     Bollinger Bands contract inside Keltner Channels (squeeze). When the squeeze ends,
     trade the breakout side if the H1 trend agrees. 2R target, trail after 1.5R.
-  tags: [breakout, volatility, gold, forex, indices, crypto]
+  tags: [breakout, volatility, gold, forex, indices, crypto, oil]
   lineage: {parent: null, origin: human, changes: []}
 
 market:
-  symbols: [XAUUSD, GBPUSD, NAS100, BTCUSD]
+  symbols: [XAUUSD, GBPUSD, NAS100, BTCUSD, XTIUSD]
   timeframes: [M15, M30, H1]          # each one runs as its own track
   context_timeframes: [H1]
 

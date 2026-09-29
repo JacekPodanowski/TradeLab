@@ -1,6 +1,6 @@
 # GitHub: the Lab's link to the repo
 
-The Lab publishes `results/` to the private GitHub repo and pulls `control/` changes back (the AI's decisions, [AI_Brain.md §B1](AI_Brain.md#b1--the-link-git-commits--github-actions--approved)). The Trader never talks to git.
+The Lab publishes `results/` to the private GitHub repo and pulls `control/` changes back (the AI's decisions, [AI_TEAM.md](AI_TEAM.md#how-the-ai-connects-to-the-lab)). The Trader never talks to git.
 
 The repo is `JacekPodanowski/TradeLab` (**private**), and the Lab uses it as `origin`. Git on the PC already has your credentials, so `git push` works for you. The Lab's **container** has none, so it needs a token.
 
@@ -37,5 +37,6 @@ git:
 ## 3. Rules
 
 - **Publish commits only `results/`**, so work in progress elsewhere in the repo is never committed by the Lab. A push also sends any local commits already on `main`: commit your own work normally.
+- **Only on `main`** (or `GIT_BRANCH`). While another branch is checked out, publish and pull do nothing and report it once, so a feature branch is never pushed to `main`.
 - **Pull only fast-forwards.** If your branch and GitHub have both moved on, the Lab changes nothing and raises a `GIT_FAILED` alert on the panel's Trader page. Fix it by hand (`git pull --rebase`), and it continues by itself.
 - **Commands:** `tradelab git status [--fetch]`, `tradelab git publish [-m msg] [--no-push]`, `tradelab git pull`.

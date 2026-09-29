@@ -66,6 +66,22 @@ def test_pull_is_fast_forward_only(repos):
     assert (lab / "README.md").read_text() == "ours"
 
 
+def test_another_checked_out_branch_is_never_published_or_pulled(repos):
+    lab, other, bare = repos
+    s = GitSettings("origin", "main", "")
+    sh(lab, "checkout", "-q", "-b", "feature")
+    (lab / "README.md").write_text("unfinished work")
+    sh(lab, "commit", "-qam", "wip")
+    (lab / "results").mkdir()
+    (lab / "results" / "BRIEF.md").write_text("brief")
+    with pytest.raises(GitError, match="feature"):
+        publish(lab, "results: test", ["results"], s)
+    with pytest.raises(GitError, match="feature"):
+        pull(lab, s)
+    assert sh(bare, "log", "-1", "--format=%s", "main") == "init"                  # main untouched
+    assert "BRIEF.md" not in sh(lab, "ls-tree", "-r", "--name-only", "HEAD")        # nothing committed on the branch
+
+
 def test_the_token_goes_only_into_an_environment_header():
     env = _env(GitSettings("origin", "main", "ghp_secret123"))
     assert env["GIT_CONFIG_KEY_0"] == "http.https://github.com/.extraheader"

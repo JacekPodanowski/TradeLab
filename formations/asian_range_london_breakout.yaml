@@ -1,0 +1,25 @@
+formation: "1"
+id: asian_range_london_breakout
+name: Asian-range breakout at the London open
+kind: breakout
+source:
+  type: practitioner
+  ref: "quantifiedstrategies.com, London Breakout Strategy: Rules and Backtest Performance; alphanex.io, The London Breakout Strategy"
+  link: https://www.quantifiedstrategies.com/london-breakout-strategy/
+  summary: >
+    Reported backtests are mixed: one variant near 49% hits at 1:1.4 R:R, other EURUSD variants weak or
+    unprofitable. Weak evidence; the mechanism (London sets most of the FX day's range) is in
+    knowledge/sessions_and_time.md K-sessions-001. probability is ours.
+description: >
+  Close breaks the 00:00-07:00 London range by a small ATR buffer during the London morning.
+market: {symbols: [EURUSD, GBPUSD, XAUUSD], timeframes: [M5, M15], context_timeframes: [D1]}
+session: {timezone: Europe/London, windows: [["07:00", "10:00"]]}
+params: {buffer_atr: 0.1}
+indicators:
+  atr:  {fn: atr, length: 14}
+  asia: {fn: session_range, start: "00:00", end: "07:00"}
+detect:
+  long:  "asia.complete and cross_above(close, asia.high + $buffer_atr * atr)"
+  short: "asia.complete and cross_below(close, asia.low - $buffer_atr * atr)"
+claim: {horizon: "3h", direction: with, move_atr: 1.0, probability: 0.5}
+status: untested

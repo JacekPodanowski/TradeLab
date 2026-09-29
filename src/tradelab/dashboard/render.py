@@ -129,11 +129,23 @@ def inline_md(text: str) -> Markup:
     return Markup(_inline(text or ""))
 
 
+NONE = "—"
+
+
+def _or_dash(fn):
+    """Missing values (no data yet) render as a dash instead of failing."""
+    def wrapped(x, *a, **k):
+        return NONE if x is None else fn(x, *a, **k)
+    return wrapped
+
+
 def make_templates() -> Jinja2Templates:
     t = Jinja2Templates(directory=str(Path(__file__).parent / "templates"))
-    t.env.filters.update(r=fmt_r, signed=fmt_signed, usd=fmt_usd, usd_short=fmt_usd_short, stamp=fmt_stamp, signed_usd=fmt_signed_usd, tri=tri, day=fmt_day,
-                         daytime=fmt_daytime, hm=fmt_hm, when=fmt_when, relday=fmt_relday, duration=fmt_duration, vname=vname,
-                         md=markdown, imd=inline_md)
+    t.env.filters.update({k: _or_dash(f) for k, f in dict(
+        r=fmt_r, signed=fmt_signed, usd=fmt_usd, usd_short=fmt_usd_short, stamp=fmt_stamp, signed_usd=fmt_signed_usd, day=fmt_day,
+        daytime=fmt_daytime, hm=fmt_hm, when=fmt_when, relday=fmt_relday, duration=fmt_duration, pct=lambda x, d=1: f"{float(x):.{d}f}%",
+        num=lambda x, d=0: f"{float(x):.{d}f}").items()})
+    t.env.filters.update(tri=lambda x: Markup("") if x is None else tri(x), vname=vname, md=markdown, imd=inline_md)
     t.env.trim_blocks = True
     t.env.lstrip_blocks = True
     return t

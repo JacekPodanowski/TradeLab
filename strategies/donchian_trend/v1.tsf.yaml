@@ -8,15 +8,15 @@ meta:
   created: 2026-09-28
   scope: {type: general}
   description: >
-    [GENERAL] Works on: BTCUSD, ETHUSD, XAUUSD.
+    [GENERAL] Works on: BTCUSD, ETHUSD, XAUUSD, XTIUSD.
     Turtle-style breakout shortened to intraday: enter on a close beyond the previous
     20-bar H1 channel, initial stop 2 ATR, trail 3 ATR behind price, no fixed target.
     Holds up to 48 hours.
-  tags: [trend, breakout, crypto, gold]
+  tags: [trend, breakout, crypto, gold, oil]
   lineage: {parent: null, origin: human, changes: []}
 
 market:
-  symbols: [BTCUSD, ETHUSD, XAUUSD]
+  symbols: [BTCUSD, ETHUSD, XAUUSD, XTIUSD]
   timeframes: [M30, H1]          # each one runs as its own track
   context_timeframes: [H4]
 
@@ -74,6 +74,10 @@ learn:
 
 overrides:
   XAUUSD:
+    session:
+      days: [mon, tue, wed, thu, fri]
+      flatten: {before_weekend: true}
+  XTIUSD:
     session:
       days: [mon, tue, wed, thu, fri]
       flatten: {before_weekend: true}

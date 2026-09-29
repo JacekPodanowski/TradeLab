@@ -1,0 +1,25 @@
+formation: "1"
+id: atr_spike_mean_reversion
+name: Volatility spike, partial fade of the shock
+kind: reversal
+source:
+  type: paper
+  ref: "Engle, R.F. (1982), Econometrica 50(4); Bollerslev, T. (1986), Journal of Econometrics 31(3); Harvey et al. (2018), The Impact of Volatility Targeting, Journal of Portfolio Management"
+  link: https://doi.org/10.3905/jpm.2018.45.1.014
+  summary: >
+    Volatility clusters and mean-reverts (ARCH/GARCH, the most replicated result in financial
+    econometrics); volatility-targeting funds cut exposure after a spike (Harvey et al.). A directional
+    fade after a spike is our hypothesis, not a result of these papers; the numbers are ours.
+description: >
+  ATR(3) is above $spike_mult x ATR(20) on a bar; the detected side is against that bar's direction.
+market: {symbols: [XAUUSD, NAS100, EURUSD, GBPUSD, BTCUSD], timeframes: [H4]}
+params: {spike_mult: 2.0}
+indicators:
+  atr:      {fn: atr, length: 14}
+  atr_fast: {fn: atr, length: 3}
+  atr_slow: {fn: atr, length: 20}
+detect:
+  long:  "cross_above(atr_fast, $spike_mult * atr_slow) and close < open"
+  short: "cross_above(atr_fast, $spike_mult * atr_slow) and close > open"
+claim: {horizon: "2d", direction: with, move_atr: 0.5}
+status: untested

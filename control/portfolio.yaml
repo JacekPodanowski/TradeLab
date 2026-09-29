@@ -1,4 +1,4 @@
-# Which strategy families / variants trade. The AI agent's main steering file.
+# Which strategy families / variants trade. The Manager's main steering file.
 # pin:   never retired or replaced by the evolver
 # prune: archived (stops trading, frees a slot in the 10-variant cap; file is kept)
 
@@ -15,6 +15,6 @@ families:
   pdh_pdl_sweep:     {enabled: true}
   supertrend_adx:    {enabled: true}
 
-# Example of later entries written by the agent:
+# Example of later entries written by the Manager:
 #  london_breakout: {enabled: true, pin: [v3], prune: [v2, v5], note: "v3 best E after costs"}
 #  rsi2_reversion:  {enabled: false, note: "E CI < 0 in all 4 variants"}

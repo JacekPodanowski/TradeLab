@@ -65,10 +65,10 @@ function odo(el, text) {
 }
 const hms = s => `${Math.floor(s / 3600)}:${String(Math.floor(s / 60) % 60).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
 const medBtn = $("#medBtn"), medOdo = $("#medOdo");
-let medEl = null, medUntil = null, medLeft0 = 0, medT0 = 0, medAsked = false;
+let medEl = null, medUntil = null, medLeft0 = 0, medT0 = 0, medAsked = false, medBusy = false;
 function medTick() {
   const d = $("#medData"); if (!d) return;
-  if (d !== medEl) { medEl = d;                                  // new data from a poll: keep the running clock if it's the same meditation
+  if (d !== medEl && !medBusy) { medEl = d;                      // new data from a poll: keep the running clock if it's the same meditation
     if (d.dataset.until !== medUntil) { medUntil = d.dataset.until || null; medLeft0 = +d.dataset.left || 0; medT0 = Date.now(); medAsked = false; } }
   const on = medUntil !== null, left = on ? Math.max(0, medLeft0 - Math.floor((Date.now() - medT0) / 1000)) : 0;
   if (medBtn.classList.contains("on") !== on) {
@@ -82,7 +82,13 @@ function medTick() {
 }
 setInterval(medTick, 1000); medTick();
 medBtn.addEventListener("click", () => {
-  htmx.ajax("POST", "/p/meditate", { target: "#statusPoll", swap: "none", values: { on: medUntil === null } }).then(medTick);
+  if (medBusy) return;
+  const start = medUntil === null; medBusy = true;               // switch now; a poll answering meanwhile is ignored
+  medUntil = start ? "starting" : null; medLeft0 = 7200; medT0 = Date.now(); medAsked = false;
+  if (start) medOdo.dataset.shape = "";                          // fresh digits, no roll from the last meditation
+  medTick();
+  htmx.ajax("POST", "/p/meditate", { target: "#statusPoll", swap: "none", values: { on: start } })
+    .finally(() => { medBusy = false; medEl = null; medTick(); });
 });
 
 /* ---------------- API unreachable: Stopped pill, dimmed data, "last updated hh:mm" ---------------- */

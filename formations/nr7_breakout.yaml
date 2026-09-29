@@ -1,0 +1,23 @@
+formation: "1"
+id: nr7_breakout
+name: NR7 narrow-range bar breakout (Crabel)
+kind: breakout
+source:
+  type: book
+  ref: "Crabel, T. (1990), Day Trading with Short-Term Price Patterns and Opening Range Breakout"
+  link: https://chartschool.stockcharts.com/table-of-contents/trading-strategies-and-models/trading-strategies/narrow-range-day-nr7
+  summary: >
+    The narrowest range of the last 7 bars marks contraction, which tends to precede expansion
+    (Crabel's "alternation", daily futures bars). Book out of print; read via StockCharts' summary.
+    Adapted from daily to M15/H1 by us; no checkable hit rate, probability is ours.
+description: >
+  The previous bar has the smallest high-low range of the last 7 bars; the current bar closes beyond it.
+market: {symbols: [XAUUSD, NAS100, EURUSD, GBPUSD, USDJPY, BTCUSD, XTIUSD], timeframes: [M15, H1]}
+params: {n: 7}
+indicators:
+  atr: {fn: atr, length: 14}
+detect:
+  long:  "(high[1] - low[1]) <= lowest(high - low, $n)[1] and close > high[1]"
+  short: "(high[1] - low[1]) <= lowest(high - low, $n)[1] and close < low[1]"
+claim: {horizon_bars: 10, direction: with, move_atr: 1.0, probability: 0.5}
+status: untested

@@ -7,6 +7,7 @@ from tradelab.dashboard.render import fmt_duration, fmt_r, fmt_usd_short, markdo
 
 PAGES = {
     "overview": ["Account equity", "Leaderboard", "Daily result", "Symbol fit", "Flags", "Open positions", "Last night",
+                 "Agent note", "Reviews today", "<b>Decided.</b>",
                  'data-chart="equity"', 'data-chart="spark"', 'data-chart="ci"', 'hx-trigger="every 60s"'],
     "strategies": ["london_breakout_au", "ADJUSTED", "For gold (XAUUSD), based on london_breakout@v1", "versions 3/10"],
     "trades": ["Timeframe", "Exit reason", 'name="from"', 'hx-get="/p/trades/rows"', "tr class=\"click\""],
@@ -21,7 +22,7 @@ def test_shell_has_topbar_status_and_nav(client):
     for id_, _ in [("overview", 0), ("strategies", 0), ("trades", 0), ("agent", 0), ("health", 0), ("review", 0)]:
         assert f'href="#{id_}"' in html
     assert 'id="reviewCount"' in html and ">3</span>" in html
-    assert "Running" in html and ">demo<" in html
+    assert "Running" in html and '<span id="modeChip" class="mode demo">demo</span>' in html
     assert 'id="hbState" class="hb-state" title="Trader heartbeat">OK</span>' in html and "s ago" not in html
     assert 'id="medBtn"' in html and 'id="medData" hidden>' in html
     assert 'hx-trigger="every 10s"' in html

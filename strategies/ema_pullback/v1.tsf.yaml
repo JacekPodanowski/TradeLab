@@ -8,16 +8,16 @@ meta:
   created: 2026-09-28
   scope: {type: general}
   description: >
-    [GENERAL] Works on: XAUUSD, NAS100, BTCUSD, EURUSD.
+    [GENERAL] Works on: XAUUSD, NAS100, BTCUSD, EURUSD, XTIUSD.
     In an established trend (EMA20 > EMA50, price on the right side of the H1 200 EMA,
     ADX > 20), enter when a pullback touches EMA20 and the bar closes back in trend
     direction. Stop beyond the pullback swing, 2R target, break-even at 1R.
     May hold overnight (max 16h), flat before the weekend.
-  tags: [trend, pullback, gold, indices, crypto, forex]
+  tags: [trend, pullback, gold, indices, crypto, forex, oil]
   lineage: {parent: null, origin: human, changes: []}
 
 market:
-  symbols: [XAUUSD, NAS100, BTCUSD, EURUSD]
+  symbols: [XAUUSD, NAS100, BTCUSD, EURUSD, XTIUSD]
   timeframes: [M15, M30, H1]          # each one runs as its own track
   context_timeframes: [H1]
 

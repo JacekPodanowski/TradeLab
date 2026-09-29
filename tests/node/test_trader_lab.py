@@ -77,6 +77,62 @@ def test_recent_rows_are_kept_for_the_safety_limits(traders, lab):
     assert c.status()["journal"]["uncollected"] == 0
 
 
+def test_a_lost_lab_database_raises_an_alert(traders, lab, tmp_path):
+    t = traders()
+    c = TraderClient(t.url, TOKEN)
+    t.wait(lambda: c.status()["journal"]["uncollected"] >= 2)
+    L = lab(t)
+    assert L.pull()["acked"] >= 2 and not L.alerts()
+    from tradelab.sync.labdb import LabDB
+    L._db = LabDB(f"sqlite:///{(tmp_path / 'fresh.db').as_posix()}")          # the Lab database is lost
+    L.pull()
+    assert L.alerts()[0]["code"] == "LAB_HISTORY_GAP"
+    L.pull()
+    assert len(L.alerts()) == 1                                                 # once, not on every pull
+
+
+def test_the_deal_cursor_never_moves_back_and_old_deals_stay_single(tmp_path):
+    import asyncio
+    from types import SimpleNamespace
+    from tradelab.broker.base import Deal
+    from tradelab.node.bundle import BundleStore
+    from tradelab.node.runtime import TraderRuntime
+    from tradelab.node.settings import TraderSettings
+    from tradelab.node.store import TraderStore
+    from .conftest import ROOT
+
+    class Stub:
+        def __init__(self, deals):
+            self.list, self.asked = deals, []
+
+        async def account(self):
+            return SimpleNamespace(balance=1.0, equity=1.0, currency="USD")
+
+        async def positions(self):
+            return []
+
+        async def orders(self):
+            return []
+
+        async def deals(self, since):
+            self.asked.append(since)
+            return [d for d in self.list if d.time >= since]
+    now = datetime.now(UTC)
+    old = Deal("d1", "o1", "p1", "EURUSD", "buy", 0.1, 1.1, now - timedelta(minutes=20), False)
+    store = TraderStore(tmp_path / "trader.db")
+    rt = TraderRuntime(TraderSettings(token=TOKEN, node="vps1", root=ROOT, data=tmp_path, broker="icmarkets"),
+                       store, BundleStore(tmp_path))
+    rt.broker = Stub([old])
+    for _ in range(4):
+        asyncio.run(rt.poll())
+    asked = rt.broker.asked
+    assert asked == sorted(asked) and asked[-1] >= now - timedelta(minutes=11)   # quiet: no drift back in time
+    store.db.execute("DELETE FROM seen")                                          # 30 days later `seen` forgets d1
+    asyncio.run(rt.poll())
+    assert [r["data"]["deal_id"] for r in store.rows(0, 100) if r["kind"] == "deal"] == ["d1"]   # written once
+    store.close()
+
+
 def test_bundle_push_apply_and_refuse(traders, lab):
     t = traders()
     L = lab(t)

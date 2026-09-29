@@ -1,0 +1,26 @@
+formation: "1"
+id: usdjpy_tokyo_fix_reversal
+name: USDJPY rises into the 9:55 Tokyo fix, then gives it back
+kind: flow
+source:
+  type: paper
+  ref: "Ito, T. & Yamada, M. (2017), Puzzles in the Tokyo fixing in the forex market: Order imbalances and biased pricing by banks, Journal of International Money and Finance 77 (NBER WP 22820)"
+  link: https://www.nber.org/papers/w22820
+  summary: >
+    Order-flow and price data around the 9:55 JST fix: USD buying by importers pushes USDJPY up into the
+    fix, most on "gotobi" days (the 5th, 10th ...), and the price tends to fall back after it. We can't
+    select gotobi days yet (no day-of-month function), so this tests all days; thresholds are ours.
+description: >
+  On the Tokyo 10:00 M5 bar: USDJPY rose more than $pre_move_atr ATR from 09:00 to 09:55; the detected
+  side is short.
+market: {symbols: [USDJPY], timeframes: [M5]}
+session: {timezone: Asia/Tokyo, windows: [["10:00", "10:00"]]}
+params: {pre_move_atr: 1.0}
+indicators:
+  atr:    {fn: atr, length: 14}
+  p_0900: {fn: price_at, time: "09:00", field: close}
+  p_0955: {fn: price_at, time: "09:55", field: close}
+detect:
+  short: "time_is(\"10:00\") and p_0955 - p_0900 > $pre_move_atr * atr"
+claim: {horizon: "1h", direction: with, move_atr: 0.5}
+status: untested

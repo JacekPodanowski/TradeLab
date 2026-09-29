@@ -27,3 +27,4 @@ symbols:
   EU50:   STOXX50
   BTCUSD: BTCUSD
   ETHUSD: ETHUSD
+  XTIUSD: XTIUSD         # WTI crude oil (spot CFD); verify the cTrader name with `broker symbols --fix`

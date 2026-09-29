@@ -50,6 +50,20 @@ def test_symbol_groups_are_mapped_by_every_broker():
             assert not missing, f"{broker.name}: group {tag} symbols not mapped: {missing}"
 
 
+def test_symbol_policy_is_consistent():
+    active = set(y("control/symbols.yaml")["active"])
+    assert 1 <= len(active) <= 12, "the policy is a short list"
+    for broker in (ROOT / "config/brokers").glob("*.yaml"):
+        mapped = set(yaml.safe_load(broker.read_text(encoding="utf-8"))["symbols"])
+        assert active <= mapped, f"{broker.name}: active symbols not mapped: {active - mapped}"
+    used = set()
+    for f in (ROOT / "strategies").glob("*/v*.tsf.yaml"):
+        syms = set(yaml.safe_load(f.read_text(encoding="utf-8"))["market"]["symbols"])
+        assert syms & active, f"{f.parent.name} trades no active symbol: it would never run"
+        used |= syms
+    assert active <= used, f"active but no strategy trades them: {active - used}"
+
+
 def test_env_example_has_every_compose_variable():
     compose = (ROOT / "docker-compose.yml").read_text(encoding="utf-8")
     env_keys = set(re.findall(r"^([A-Z0-9_]+)=", (ROOT / ".env.example").read_text(encoding="utf-8"), re.M))

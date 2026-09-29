@@ -1,0 +1,75 @@
+# Commands
+
+The `tradelab` CLI. In the Lab's containers prefix `docker compose exec lab-sync`; on the PC use the project's Python (`.venv\Scripts\python -m tradelab.cli …` or `tradelab …` after `pip install -e .[test]`). Docker commands: [DOCKER.md](DOCKER.md).
+
+## Strategies
+
+| Command | Does |
+|---|---|
+| `tradelab validate` | Checks the whole `strategies/` library: schema, expressions on every track, symbols, times, a synthetic run, the mirror test, `examples` ([STRATEGY_FORMAT.md §6](STRATEGY_FORMAT.md#6-validation-errors-examples)) |
+| `tradelab validate strategies/_inbox/x.tsf.yaml` | A received file (the inbox is checked only when named) |
+| `… --run-python` | Also run files with a `python:` block, **only after reviewing the code** |
+| `… --broker icmarkets` / `--broker-check` | Symbols must be mapped at that broker / at the main broker |
+| `… --json` | Machine-readable |
+
+## Broker
+
+| Command | Does |
+|---|---|
+| `tradelab broker list` | Profiles, which are configured, main / backup |
+| `tradelab broker accounts [name]` | Every account behind the token, with the IDs for `.env` |
+| `tradelab broker check [name] [--symbol X]` | Connect, account, one quote, latency |
+| `tradelab broker symbols [name] [--fix]` | Does every profile symbol exist at the broker? `--fix` writes single-candidate fixes |
+| `tradelab broker login [name]` | OAuth helper: prints the link, saves the tokens |
+| `tradelab broker use <name> [--yes]` | Switch the main broker (`BROKER` in `.env`) |
+| `tradelab broker fake-server` | A fake cTrader server for trying things without keys |
+
+## The Trader
+
+| Command | Does |
+|---|---|
+| `tradelab trader serve` | Run the Trader (its container's command) |
+| `tradelab trader status` | Online?, positions, uncollected trades, bundle |
+| `tradelab trader pull [--backup]` | Collect and acknowledge now |
+| `tradelab trader push-config [--force]` | Send the settings bundle now |
+| `tradelab trader standby` / `resume [--backup] [--reason]` | Stop / start opening trades |
+| `tradelab trader takeover` / `handback [--yes]` | The PC's standby Trader trades while the VPS is down / the VPS trades again |
+| `tradelab sync worker` | The lab-sync loop (the container's command) |
+
+## Research
+
+| Command | Does |
+|---|---|
+| `tradelab research status` | ON / OFF, why, the next change, the current job |
+| `tradelab research on` / `off [--for 3h \| --until 18:00]` / `auto` | Change it now / follow the schedule again |
+| `tradelab research add --days mon-fri --start 9 --end 16` / `--date tomorrow …` | Recurring or one-off windows |
+| `tradelab research list` / `remove w1` / `default on\|off` | The windows |
+| `tradelab research backfill [--next family@vN]` | The backfill grid and queue; move a version to the front |
+| `tradelab research holdout family@vN --yes` | The final check on the sealed last 6 months; every opening is recorded (without `--yes` it only explains) |
+| `tradelab research worker` | The research loop (the container's command) |
+
+## Git (the Lab ↔ GitHub)
+
+| Command | Does |
+|---|---|
+| `tradelab git status [--fetch]` | Branch, ahead / behind, token set?, publish / pull switches |
+| `tradelab git publish [-m msg] [--no-push]` | Commit `results/` if it changed, then push |
+| `tradelab git pull` | `git pull --ff-only` |
+
+## Web panel
+
+| Command | Does |
+|---|---|
+| `tradelab dashboard [--host] [--port 7777] [--reload]` | Serve the panel |
+| `tradelab dashboard set-password [--username]` | The login for `DASHBOARD_AUTH=login` |
+
+## Planned (Phases 1–3)
+
+| Command | Does |
+|---|---|
+| `tradelab backtest <family@vN> --from --to` | Backtest with the same engine as live |
+| `tradelab job <file>` | Run a research job now |
+| `tradelab analyze` | Rebuild `results/` |
+| `tradelab fork <family@vN> [--as new_family]` | Start a new version or family by hand |
+| `tradelab prune` / `pin <family@vN>` | The same as `control/portfolio.yaml` |
+| `tradelab resync` | Run the wake-recovery procedure now |

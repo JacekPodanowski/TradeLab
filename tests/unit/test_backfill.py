@@ -1,11 +1,12 @@
 """Backfill queue, checkpoints and the bar cache (TODO.md Task 8), with a fake bar source and engine."""
 import threading
+import yaml
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from tradelab.broker.base import Bar
 from tradelab.market.bar_cache import BarCache
-from tradelab.research.backfill import NO_ENGINE, Backfill, Cell, discover, period_range
+from tradelab.research.backfill import NO_ENGINE, Backfill, Cell, data_warning, discover, period_range
 from tradelab.research.worker import ResearchWorker, read_status
 from tradelab.sync.client import TraderUnreachable
 
@@ -35,14 +36,17 @@ class Source:
 
 
 class Engine:
-    def start(self, path, symbol, tf, start, end):
-        return {"months": 0, "bars": 0}
+    """A fake backtester with the I-001 interface: warm-up bars first, then every timeframe + M1 per month."""
+    def start(self, path, symbol, tf, start, end, warmup):
+        assert all(b.time < start for bars in warmup.values() for b in bars)          # warm-up lies before the period
+        return {"months": 0, "bars": 0, "warmup": {x: len(v) for x, v in warmup.items()}, "tfs": []}
 
     def run_month(self, state, bars):
-        return {"months": state["months"] + 1, "bars": state["bars"] + len(bars)}
+        return {**state, "months": state["months"] + 1, "bars": state["bars"] + len(bars[state.get("tf", "M1")]),
+                "tfs": sorted(bars)}
 
     def finish(self, state):
-        return {"r": 1.5, "trades": state["months"], "pf": 1.2, "max_dd_r": 2.0}
+        return {"r": 1.5, "trades": state["months"], "pf": 1.2, "max_dd_r": 2.0, "sd_r": 1.0}
 
 
 def mini_repo(tmp_path, versions=(("alpha", 1),)):
@@ -53,31 +57,45 @@ def mini_repo(tmp_path, versions=(("alpha", 1),)):
     return tmp_path
 
 
-def test_periods_are_full_months_up_to_the_current_month():
-    assert period_range("1M", NOW) == (datetime(2026, 8, 1, tzinfo=UTC), datetime(2026, 9, 1, tzinfo=UTC))
-    assert period_range("1Y", NOW) == (datetime(2025, 9, 1, tzinfo=UTC), datetime(2026, 9, 1, tzinfo=UTC))
-    assert period_range("5Y", NOW) == (datetime(2021, 9, 1, tzinfo=UTC), datetime(2026, 9, 1, tzinfo=UTC))
+def test_periods_are_full_months_ending_where_the_holdout_begins():
+    assert period_range("1Y", NOW) == (datetime(2025, 3, 1, tzinfo=UTC), datetime(2026, 3, 1, tzinfo=UTC))
+    assert period_range("3Y", NOW) == (datetime(2023, 3, 1, tzinfo=UTC), datetime(2026, 3, 1, tzinfo=UTC))
+    assert period_range("5Y", NOW) == (datetime(2021, 3, 1, tzinfo=UTC), datetime(2026, 3, 1, tzinfo=UTC))
+    assert period_range("10Y", NOW) == (datetime(2016, 3, 1, tzinfo=UTC), datetime(2026, 3, 1, tzinfo=UTC))
+    assert period_range("HO", NOW) == (datetime(2026, 3, 1, tzinfo=UTC), datetime(2026, 9, 1, tzinfo=UTC))
 
 
 def test_the_real_library_makes_a_grid():
     cells = discover(ROOT)
-    assert cells and {c.period for c in cells} == {"1M", "1Y", "5Y"}
+    assert cells and {c.period for c in cells} == {"1Y", "3Y", "5Y", "10Y"}
     assert any(c.row == "london_breakout@v1" and c.symbol == "XAUUSD" and c.tf == "M15" for c in cells)
 
 
-def test_queue_order_1m_first_then_1y_then_5y_new_versions_jump(tmp_path):
+def test_only_active_symbols_are_backfilled(tmp_path):
+    root = mini_repo(tmp_path)
+    (root / "strategies/alpha/v1.tsf.yaml").write_text(
+        "meta: {id: alpha, version: 1}\nmarket: {symbols: [EURUSD, US30], timeframes: [H1]}\n")
+    assert {c.symbol for c in discover(root)} == {"EURUSD", "US30"}              # no policy: everything
+    (root / "control").mkdir()
+    (root / "control/symbols.yaml").write_text("active: [EURUSD, XAUUSD]\n")
+    assert {c.symbol for c in discover(root)} == {"EURUSD"}
+    policy = set(yaml.safe_load((ROOT / "control/symbols.yaml").read_text())["active"])
+    assert {c.symbol for c in discover(ROOT)} == policy                         # the real library: exactly the policy
+
+
+def test_queue_order_1y_then_3y_new_versions_jump(tmp_path):
     root = mini_repo(tmp_path, [("alpha", 1), ("beta", 1)])
     bf = Backfill(root, tmp_path / "data", None)
     cells = discover(root)
     bf.note_new_versions(cells)
     q = bf.queue(NOW, cells)
-    assert [c.period for c in q] == ["1M", "1M", "1Y", "1Y", "5Y", "5Y"]
-    # a new version appears later -> its 1M cell goes first
+    assert [c.period for c in q] == ["1Y", "1Y", "3Y", "3Y"]                  # 5Y and 10Y wait for a 3Y result
+    # a new version appears later -> its 1Y cell goes first
     root = mini_repo(tmp_path, [("alpha", 2)])
     cells = discover(root)
     bf.note_new_versions(cells)
     q = bf.queue(NOW, cells)
-    assert q[0].key == "alpha@v2|EURUSD|H1|1M"
+    assert q[0].key == "alpha@v2|EURUSD|H1|1Y"
     # done cells leave the queue for good: no re-runs when months or years pass
     for c in cells:
         bf.entry(c).update(state="done", period_end=period_range(c.period, NOW)[1].isoformat())
@@ -85,6 +103,27 @@ def test_queue_order_1m_first_then_1y_then_5y_new_versions_jump(tmp_path):
     assert bf.queue(datetime(2028, 1, 1, tzinfo=UTC), cells) == []
     bf.prioritize("beta@v1")
     assert bf.state["priority"][0] == "beta@v1"
+
+
+def test_5y_and_10y_run_only_behind_a_promising_3y(tmp_path):
+    from tradelab.research.backfill import PROMISING_MIN_TRADES
+    root = mini_repo(tmp_path, [("alpha", 1), ("beta", 1), ("gamma", 1)])
+    bf = Backfill(root, tmp_path / "data", None)
+    cells = discover(root)
+    for c in cells:
+        if c.period in ("1Y", "3Y"):
+            bf.entry(c).update(state="done")
+    enough = PROMISING_MIN_TRADES
+    bf.entry(next(c for c in cells if c.row == "alpha@v1" and c.period == "3Y"))["summary"] = {"r": 4.0, "trades": enough}
+    bf.entry(next(c for c in cells if c.row == "beta@v1" and c.period == "3Y"))["summary"] = {"r": -2.0, "trades": 200}
+    bf.entry(next(c for c in cells if c.row == "gamma@v1" and c.period == "3Y"))["summary"] = {"r": 3.0, "trades": enough - 1}
+    assert [c.key for c in bf.queue(NOW, cells)] == ["alpha@v1|EURUSD|H1|5Y", "alpha@v1|EURUSD|H1|10Y"]
+    long = {c.row: bf.status(c, NOW) for c in cells if c.period == "10Y"}
+    assert long == {"alpha@v1": "empty", "beta@v1": "skipped", "gamma@v1": "skipped"}
+    bf.entry(next(c for c in cells if c.row == "alpha@v1" and c.period == "3Y"))["state"] = "running"
+    assert bf.status(next(c for c in cells if c.row == "alpha@v1" and c.period == "5Y"), NOW) == "held"
+    grid = bf.grid(NOW)
+    assert grid["periods"] == ["1Y", "3Y", "5Y", "10Y"]
 
 
 def test_failed_cell_retried_once_then_waits(tmp_path):
@@ -114,7 +153,7 @@ def test_cell_runs_resumes_from_checkpoint_and_writes_result(tmp_path):
     stop.clear()
     later = datetime(2026, 11, 3, tzinfo=UTC)                                # resumed two months later
     assert bf.run_cell(cell, stop, None, now=later) == "done"
-    assert bf.state["cells"][cell.key]["period_end"] == "2026-09-01T00:00:00+00:00"   # the dates stayed fixed
+    assert bf.state["cells"][cell.key]["period_end"] == "2026-03-01T00:00:00+00:00"   # the dates stayed fixed
     e = bf.state["cells"][cell.key]
     assert e["summary"]["trades"] == 12                                      # 12 months, each run once
     assert (tmp_path / "data/research/backfill/alpha/v1/EURUSD_H1_1Y.json").exists()
@@ -125,12 +164,77 @@ def test_without_engine_bars_are_cached_and_the_cell_waits(tmp_path):
     root = mini_repo(tmp_path)
     src = Source()
     bf = Backfill(root, tmp_path / "data", lambda: BarCache(tmp_path / "bars", src), None, results_dir=tmp_path / "results")
-    cell = next(c for c in discover(root) if c.period == "1M")
+    cell = next(c for c in discover(root) if c.period == "1Y")
     assert bf.run_cell(cell, threading.Event(), now=NOW) == "blocked"
     assert bf.state["cells"][cell.key]["reason"] == NO_ENGINE and cell not in bf.queue(NOW)
-    assert BarCache(tmp_path / "bars", src).load("EURUSD", "H1", *period_range("1M", NOW))
+    assert BarCache(tmp_path / "bars", src).load("EURUSD", "H1", *period_range("1Y", NOW))
     bf.engine = Engine()                                                     # the engine arrives -> queued again
     assert cell in bf.queue(NOW)
+
+
+def test_short_history_and_small_samples_are_flagged(tmp_path):
+    assert data_warning({"2026-01": 30000, "2026-02": 29000}) is None
+    assert data_warning({"2021-09": 0, "2021-10": 0, "2021-11": 31000, "2021-12": 12000, "2022-01": 30000}) == \
+        "2 of 5 months without bars (2021-09 .. 2021-10); 1 thin months (2021-12)"
+    root = mini_repo(tmp_path)
+
+    class LateSource(Source):                                                # the broker's history starts in 2025-09
+        def fetch(self, symbol, tf, start, end):
+            return [b for b in super().fetch(symbol, tf, start, end) if b.time >= datetime(2025, 9, 1, tzinfo=UTC)]
+    bf = Backfill(root, tmp_path / "data", lambda: BarCache(tmp_path / "bars", LateSource()), Engine(),
+                  results_dir=tmp_path / "results")
+    cell = next(c for c in discover(root) if c.period == "1Y")
+    assert bf.run_cell(cell, threading.Event(), now=NOW) == "done"
+    e = bf.state["cells"][cell.key]
+    assert e["m1_bars"]["2025-03"] == 0 and e["m1_bars"]["2026-02"] > 20000
+    assert e["data_warning"].startswith("6 of 12 months without bars (2025-03 .. 2025-08)")
+    md = bf.write_summary(NOW).read_text(encoding="utf-8")
+    assert "12tr (+0.12R/tr ±0.57) n<100 !" in md and "alpha@v1|EURUSD|H1|1Y: 6 of 12 months" in md and "held = waiting for 3Y" in md
+
+
+def test_the_engine_gets_warm_up_every_timeframe_and_m1_and_the_grid_an_interval(tmp_path):
+    from tradelab.research.backfill import pooled, warmup_plan
+    doc = {"meta": {"id": "alpha", "version": 1}, "market": {"symbols": ["EURUSD"], "timeframes": ["H1"]},
+           "params": {"n": 5}, "indicators": {"ema_d": {"fn": "ema", "length": "$n", "tf": "D1"}, "rsi": {"fn": "rsi", "length": 14}},
+           "requirements": {"history_bars": {"H1": 300}}}
+    assert warmup_plan(doc, "EURUSD", "H1") == {"H1": 300, "D1": 50}                  # max(10 x 14, 300) and 10 x $n
+    root = mini_repo(tmp_path)
+    (root / "strategies/alpha/v1.tsf.yaml").write_text(yaml.safe_dump(doc))
+    seen = {}
+
+    class Spy(Engine):
+        def finish(self, state):
+            seen.update(state)
+            return super().finish(state)
+    bf = Backfill(root, tmp_path / "data", lambda: BarCache(tmp_path / "bars", Source()), Spy(), results_dir=tmp_path / "results")
+    cell = next(c for c in discover(root) if c.period == "1Y")
+    assert bf.run_cell(cell, threading.Event(), now=NOW) == "done"
+    assert seen["warmup"] == {"H1": 300, "D1": 50} and seen["tfs"] == ["D1", "H1", "M1"]
+    n, mean, sd = pooled([{"r": 10.0, "trades": 100, "sd_r": 1.0}, {"r": -5.0, "trades": 50, "sd_r": 2.0}])
+    assert n == 150 and abs(mean - 0.0333) < 1e-3 and 1.3 < sd < 1.5
+    assert "+0.12R/tr ±0.57" in bf.write_summary(NOW).read_text(encoding="utf-8")   # 1.5R / 12 trades: ±1.96 x 1/√12
+
+
+def test_the_holdout_is_never_backfilled_and_every_opening_is_recorded(tmp_path):
+    root = mini_repo(tmp_path)
+    src = Source()
+    bf = Backfill(root, tmp_path / "data", lambda: BarCache(tmp_path / "bars", src), Engine(), results_dir=tmp_path / "results")
+    cells = discover(root)
+    assert all(c.period != "HO" for c in cells) and all(c.period != "HO" for c in bf.queue(NOW, cells))
+    for c in cells:                                                         # the backfill never asks for the holdout
+        if c.period in ("1Y", "3Y"):
+            bf.run_cell(c, threading.Event(), now=NOW)
+    assert src.calls and all(e <= datetime(2026, 3, 1, tzinfo=UTC) for *_, e in src.calls)
+    res = bf.open_holdout("alpha@v1", now=NOW)
+    cell = res["cells"]["alpha@v1|EURUSD|H1|HO"]
+    assert cell["state"] == "done" and cell["start"].startswith("2026-03-01") and cell["end"].startswith("2026-09-01")
+    assert res["opened_before"] == [] and bf.open_holdout("alpha@v1", now=NOW)["opened_before"]    # the 2nd look is recorded
+    md = bf.write_summary(NOW).read_text(encoding="utf-8")
+    assert "HO" not in md and "2026-03" not in md                           # never in BACKFILL.md
+    old = next(c for c in cells if c.period == "1Y")                        # a cell dated under the old rule
+    bf.entry(old).update(state="blocked", period_start="2025-09-01T00:00:00+00:00", period_end="2026-09-01T00:00:00+00:00")
+    bf.run_cell(old, threading.Event(), now=NOW)
+    assert bf.state["cells"][old.key]["period_end"] == "2026-03-01T00:00:00+00:00"   # re-dated, the holdout left out
 
 
 def test_bar_source_away_pauses_without_burning_attempts(tmp_path):
@@ -165,16 +269,25 @@ def test_every_timeframe_is_built_from_m1(tmp_path):
     from tradelab.market.bar_cache import resample
     src = Source()
     cache = BarCache(tmp_path, src)
-    a = datetime(2026, 3, 2, tzinfo=UTC)
-    cache.ensure("EURUSD", "M15", a, a + timedelta(days=1))
+    a = datetime(2026, 3, 2, tzinfo=UTC)                                     # a Monday; New York is on EST (UTC-5)
+    cache.ensure("EURUSD", "M15", a, a + timedelta(days=2))
     m1 = cache.load("EURUSD", "M1", a, a + timedelta(days=1))
     m15 = cache.load("EURUSD", "M15", a, a + timedelta(days=1))
-    assert len(m1) == 1440 and len(m15) == 96 and cache.load("EURUSD", "D1", a, a + timedelta(days=1))[0].volume == 1440 * 10
+    assert len(m1) == 1440 and len(m15) == 96
     first = m1[:15]
     assert (m15[0].open, m15[0].high, m15[0].low, m15[0].close) == (first[0].open, max(b.high for b in first),
                                                                     min(b.low for b in first), first[-1].close)
-    # a bar is returned only when the fetched M1 range covers all of it: nothing past the fetched day
-    assert cache.load("EURUSD", "H4", a, a + timedelta(days=2))[-1].time == a + timedelta(hours=20)
+    # D1 and H4 follow the FX trading day (17:00 New York = 22:00 UTC in winter), and only complete bars come back
+    d1 = cache.load("EURUSD", "D1", a, a + timedelta(days=2))
+    assert [b.time for b in d1] == [a + timedelta(hours=22)] and d1[0].volume == 1440 * 10
+    h4 = cache.load("EURUSD", "H4", a, a + timedelta(days=2))
+    assert h4[0].time == a + timedelta(hours=2) and h4[-1].time == a + timedelta(hours=42)   # 22, 02, 06 ... UTC
+    # a bar opening before `end` is complete: its minutes after `end` are read too, but never past `until`
+    assert cache.load("EURUSD", "D1", a, a + timedelta(days=1))[0].time == a + timedelta(hours=22)
+    assert cache.load("EURUSD", "D1", a, a + timedelta(days=1), until=a + timedelta(days=1)) == []
+    # crypto keeps the UTC day
+    cache.ensure("BTCUSD", "M15", a, a + timedelta(days=2))
+    assert [b.time for b in cache.load("BTCUSD", "D1", a, a + timedelta(days=2))] == [a, a + timedelta(days=1)]
     # a start inside a bucket skips the partial bucket
     assert resample(m1, "H1", a + timedelta(minutes=30))[0].time == a + timedelta(hours=1)
 
@@ -192,11 +305,11 @@ def test_worker_runs_when_on_pauses_when_off(tmp_path):
                   results_dir=tmp_path / "results")
     w = ResearchWorker(root, tmp_path / "data", bf, commit=False)
     st = w.tick(NOW)
-    assert st["state"] == "on" and st["current_job"]["title"].startswith("backfill alpha@v1 EURUSD H1 1M")
+    assert st["state"] == "on" and st["current_job"]["title"].startswith("backfill alpha@v1 EURUSD H1 1Y")
     (root / "control/research.yaml").write_text('timezone: UTC\ndefault: "off"\n')
     gate.set()
     st = w.tick(NOW)
     assert st["state"] == "off" and not w.thread.is_alive()
     assert read_status(tmp_path / "data")["state"] == "off"
-    cell_state = bf.state["cells"]["alpha@v1|EURUSD|H1|1M"]["state"]
+    cell_state = bf.state["cells"]["alpha@v1|EURUSD|H1|1Y"]["state"]
     assert cell_state in ("paused", "done")

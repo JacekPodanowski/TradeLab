@@ -24,6 +24,7 @@ from .expr import NAN, Compiler, Const, Env, ExprError, Node, Ref, Scope, STATE_
 from .manage import Rounding, better_sl, round_price, tp_allowed
 from .pyblock import BarCtx, PyBlock, Request, condition_series
 from .series import DAYS, BarSeries, parse_duration, parse_hm
+from ..symbols import trading_day
 from .spec import SpecError, identity, resolve, track_doc
 
 SIDES = ("long", "short")
@@ -103,6 +104,7 @@ class Track:
         self.src = doc
         self.doc = d = track_doc(doc, symbol, tf)
         self.symbol, self.tf, self.id = symbol, tf, identity(doc)
+        self.tf_min = TF_MINUTES[tf]
         self.params = dict(d.get("params") or {})
         ses = d.get("session") or {}
         self.tz = ses.get("timezone", "UTC")
@@ -144,6 +146,9 @@ class Track:
                 raise SpecError("E_SCHEMA", f"indicator {name}: unknown fn {fn!r}", f"indicators.{name}")
             tfs = spec.get("tfs") or ([spec["tf"]] if spec.get("tf") else [self.tf])
             args = {k: resolve(v, self.params) for k, v in spec.items() if k not in ("fn", "tf", "tfs")}
+            if fn == "prev_day" and "rollover" not in args:            # the symbol's trading day (I-003)
+                close, day_tz = trading_day(self.symbol)
+                args.update(rollover=f"{close // 60:02d}:{close % 60:02d}", timezone=day_tz)
             if fn in I.LIBRARY and I.LIBRARY[fn][2]:
                 args.setdefault("timezone", self.tz)
             self.inds[name] = {"fn": fn, "args": args, "tfs": [str(t) for t in tfs], "plain": spec.get("tf"),
@@ -174,12 +179,15 @@ class Track:
                 spec["outputs"] = py_ind[spec["fn"][3:]]
         series = set(BASE_KEYS)
         multi = {}
+        context = set()
         for name, spec in self.inds.items():
             outs = spec["outputs"] or ["value"]
             if len(outs) > 1:
                 multi[name] = outs
-            series |= {k for k, _, _ in self._keys(name, spec)}
-        self.scope = Scope(series=series, multi=multi, params=self.params, py_conditions=set(py_cond))
+            keys = self._keys(name, spec)
+            series |= {k for k, _, _ in keys}
+            context |= {k for k, tf, _ in keys if tf != self.tf}
+        self.scope = Scope(series=series, multi=multi, params=self.params, py_conditions=set(py_cond), context=context)
 
     def _c(self, text, where: str, scope: Scope | None = None) -> Node:
         try:
@@ -391,6 +399,7 @@ class Track:
     def _env(self, data: dict[str, BarSeries]) -> Env:
         main = data[self.tf]
         series = {k: getattr(main, k) for k in BASE_KEYS}
+        ctx = {}
         close_t = main.close_time
         for name, spec in self.inds.items():
             for tf in spec["tfs"]:
@@ -402,6 +411,7 @@ class Track:
                         vals = I.LIBRARY[spec["fn"]][0](src, **spec["args"])
                     except (TypeError, ValueError) as e:
                         raise SpecError("E_SCHEMA", f"indicator {name}: {e}", f"indicators.{name}") from None
+                raw = vals
                 if tf != self.tf:                                            # align: the last context bar CLOSED by now
                     idx = np.searchsorted(src.close_time, close_t, side="right") - 1
                     vals = {o: np.where(idx >= 0, v[np.clip(idx, 0, None)], NAN) if len(v) else np.full(len(main), NAN)
@@ -409,9 +419,12 @@ class Track:
                 for key, ktf, o in self._keys(name, spec):
                     if ktf == tf:
                         series[key] = vals[o]
+                        if tf != self.tf:
+                            ctx[key] = (np.asarray(raw[o], dtype=np.float64), idx)
         lt = main.close_local(self.tz)
-        env = Env(series, len(main), minute=lt.minute, weekday=lt.weekday, point=self.point, pip=self.pip,
+        env = Env(series, len(main), minute=lt.minute, weekday=lt.weekday, day=lt.day, point=self.point, pip=self.pip,
                   close=main.close)
+        env.ctx = ctx
         if self.py is not None:
             env.py = {n: (lambda e, fn=fn: condition_series(fn, e)) for n, fn in self.py.run().conditions.items()}
         for name, st in self.states:                                        # states, in order
@@ -646,8 +659,8 @@ class Track:
               "bars_in_trade": i - pos.open_i, "open_r": open_r}
         t = float(self.main.close_time[i])
         lt_m, lt_wd = int(self.local.minute[i]), int(self.local.weekday[i])
-        # exits
-        if self.flatten_at is not None and lt_wd in self.days and lt_m >= self.flatten_at:
+        # exits (a cutoff fires on the last bar that closes at or before it: the next close would be too late)
+        if self.flatten_at is not None and lt_wd in self.days and lt_m + self.tf_min > self.flatten_at:
             return [Action("close", "FLATTEN")]
         if self.before_weekend and self._weekend_close(i):
             return [Action("close", "FLATTEN")]
@@ -719,11 +732,12 @@ class Track:
         return base + direction * spec["value"] * atr
 
     def _weekend_close(self, i) -> bool:
-        """Before the weekend: Friday at flatten.at, or 16:45 New York (15 min before the FX week ends) without it."""
+        """Before the weekend: Friday at flatten.at, or 16:45 New York (15 min before the FX week ends) without it,
+        on the last bar that closes by then (an H1 track closes at 16:00 NY, not at 17:00 when the market is shut)."""
         if self.flatten_at is not None:
-            return int(self.local.weekday[i]) == 4 and int(self.local.minute[i]) >= self.flatten_at
+            return int(self.local.weekday[i]) == 4 and int(self.local.minute[i]) + self.tf_min > self.flatten_at
         ny = self.main.close_local("America/New_York")
-        return int(ny.weekday[i]) == 4 and int(ny.minute[i]) >= 16 * 60 + 45
+        return int(ny.weekday[i]) == 4 and int(ny.minute[i]) + self.tf_min > 16 * 60 + 45
 
     # ---------------- convenience ----------------
     def scan(self, start: int = 0) -> list[Decision]:

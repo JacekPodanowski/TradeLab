@@ -1,0 +1,26 @@
+formation: "1"
+id: rsi2_oversold_uptrend
+name: RSI(2) pullback in an established trend (Connors)
+kind: continuation
+source:
+  type: book
+  ref: "Connors, L. & Alvarez, C. (2009), Short Term Trading Strategies That Work"
+  link: null
+  summary: >
+    Daily US stocks and ETFs (about 1995-2007): buying RSI(2) extremes while price is above its 200-day
+    average beat unconditional returns over the next few days. Daily equities only; H1 FX and gold is
+    our adaptation. The 10/90 thresholds match rsi2_reversion.
+description: >
+  Close above EMA(200) with RSI(2) below $oversold (long); close below EMA(200) with RSI(2) above
+  $overbought (short).
+market: {symbols: [EURUSD, GBPUSD, USDJPY, XAUUSD], timeframes: [H1]}
+params: {oversold: 10, overbought: 90}
+indicators:
+  atr:    {fn: atr, length: 14}
+  ema200: {fn: ema, source: close, length: 200}
+  rsi2:   {fn: rsi, source: close, length: 2}
+detect:
+  long:  "close > ema200 and cross_below(rsi2, $oversold)"
+  short: "close < ema200 and cross_above(rsi2, $overbought)"
+claim: {horizon: "8h", direction: with, move_atr: 0.5}
+status: untested

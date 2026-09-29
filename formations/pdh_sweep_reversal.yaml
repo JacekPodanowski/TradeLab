@@ -1,0 +1,25 @@
+formation: "1"
+id: pdh_sweep_reversal
+name: Previous-day high/low sweep and reversal
+kind: reversal
+source:
+  type: paper
+  ref: "Osler, C.L. (2003), Currency Orders and Exchange Rate Dynamics: An Explanation for the Predictive Success of Technical Analysis, Journal of Finance 58(5)"
+  link: https://scholar.google.com/scholar?q=Osler+2003+Currency+Orders+and+Exchange+Rate+Dynamics
+  summary: >
+    Interbank FX order data: take-profit orders cluster just before, stop-loss orders just beyond, round
+    numbers and obvious highs and lows; hitting a stop cluster gives a short overshoot. The paper is about
+    round numbers; applying it to the previous day's high/low is ours. move_atr and probability are ours.
+description: >
+  Within the last $lookback bars price traded beyond the previous FX day's low (high) by less than
+  $max_sweep_atr ATR, and this bar closes back inside, in the reversal direction.
+market: {symbols: [EURUSD, GBPUSD, USDJPY, XAUUSD], timeframes: [M5, M15], context_timeframes: [D1]}
+params: {lookback: 6, max_sweep_atr: 1.5}
+indicators:
+  atr: {fn: atr, length: 14}
+  pd:  {fn: prev_day, rollover: "17:00", timezone: America/New_York}
+detect:
+  long:  "lowest(low, $lookback) < pd.low and pd.low - lowest(low, $lookback) < $max_sweep_atr * atr and close > pd.low and close > open"
+  short: "highest(high, $lookback) > pd.high and highest(high, $lookback) - pd.high < $max_sweep_atr * atr and close < pd.high and close < open"
+claim: {horizon: "4h", direction: with, move_atr: 1.0, probability: 0.55}
+status: untested

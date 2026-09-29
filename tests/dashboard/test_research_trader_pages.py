@@ -119,15 +119,15 @@ def test_json_api(rc_client, repo):
 
 def test_backfill_grid_renders_from_state(rc_client, repo):
     state = {"cells": {f"alpha@v1|EURUSD|H1|{p}": {"state": "done", "summary": {"r": 2.5, "trades": 7},
-                                                  "period_end": None} for p in ("1M",)}, "priority": [], "known": ["alpha@v1"]}
+                                                  "period_end": None} for p in ("1Y",)}, "priority": [], "known": ["alpha@v1"]}
     from tradelab.research.backfill import period_range
     from datetime import datetime, timezone
-    state["cells"]["alpha@v1|EURUSD|H1|1M"]["period_end"] = period_range("1M", datetime.now(timezone.utc))[1].isoformat()
+    state["cells"]["alpha@v1|EURUSD|H1|1Y"]["period_end"] = period_range("1Y", datetime.now(timezone.utc))[1].isoformat()
     d = repo / "data/research/backfill"
     d.mkdir(parents=True)
     (d / "state.json").write_text(json.dumps(state))
     html = rc_client.get("/p/research").text
-    assert "+2.50R · 7 tr" in html and "0/1 empty" in html
+    assert "+2.50R · 7 tr" in html and "0/1 empty" in html and "0/1 held" in html and "<th>10Y</th>" in html
 
 
 def test_trader_page_without_trader(rc_client, monkeypatch):

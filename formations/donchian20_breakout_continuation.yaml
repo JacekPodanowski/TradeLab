@@ -1,0 +1,25 @@
+formation: "1"
+id: donchian20_breakout_continuation
+name: 20-bar Donchian breakout continuation (Turtle-style)
+kind: continuation
+source:
+  type: book
+  ref: "Faith, C. (2007), Way of the Turtle (the Turtle rules of Dennis & Eckhardt, 1983)"
+  link: https://blog.traderspost.io/article/donchian-channel-trading-strategies
+  summary: >
+    The Turtles entered on a 20-day breakout and made money from few, large winners (hit rate ~35-40% by
+    common accounts), on daily futures. Intraday M30/H1 is our adaptation; judge it on move size, not
+    the hit rate.
+description: >
+  The close crosses above the highest high (below the lowest low) of the previous 20 bars: the first
+  break only, not every bar of the trend.
+market: {symbols: [XAUUSD, NAS100, EURUSD, GBPUSD, USDJPY, BTCUSD, XTIUSD], timeframes: [M30, H1]}
+params: {channel: 20}
+indicators:
+  atr: {fn: atr, length: 14}
+  dc:  {fn: donchian, length: $channel}
+detect:
+  long:  "cross_above(close, dc.upper[1])"
+  short: "cross_below(close, dc.lower[1])"
+claim: {horizon_bars: 20, direction: with, move_atr: 1.5, probability: 0.4}
+status: untested

@@ -1,0 +1,6 @@
+{"fingerprint": "gold-real-yields-correlation", "title": "Gold vs US real yields (regime-dependent since 2022)", "reason": "needs real-yield data we do not have; a daily macro bias, not usable in our strategies", "date": "2026-09-29"}
+{"fingerprint": "opec-meeting-headline-risk", "title": "OPEC+ meetings as oil volatility events", "reason": "headline-timed, needs a news calendar; citation unverified", "date": "2026-09-29"}
+{"fingerprint": "monday-effect-equities", "title": "The Monday / day-of-week effect", "reason": "weak and faded; no use at our horizons", "date": "2026-09-29"}
+{"fingerprint": "regime-mixing-backtest-bias", "title": "Backtests must be read within one volatility regime", "reason": "already a rule in docs/EVOLUTION.md; the regime definition is TOOLS_AUDIT A-12", "date": "2026-09-29"}
+{"fingerprint": "histdata-m1-source", "title": "HistData.com M1 bars", "reason": "owner: one data source (the broker), duplicates removed; findings kept in research/DATA_SOURCES.md", "date": "2026-09-29"}
+{"fingerprint": "binance-btc-m1-source", "title": "Binance BTCUSDT M1 klines", "reason": "owner: one data source (the broker); exchange spot, not our CFD", "date": "2026-09-29"}

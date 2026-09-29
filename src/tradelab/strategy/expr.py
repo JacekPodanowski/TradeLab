@@ -35,7 +35,8 @@ STATE_ENTRY = ("position", "trades_today")
 STATE_CLOSE = ("entry_price", "bars_in_trade", "open_r")
 CONSTS = {"true": 1.0, "false": 0.0, "True": 1.0, "False": 0.0, "long": 1.0, "short": -1.0, "none": 0.0}
 FUNCS = ("cross_above", "cross_below", "highest", "lowest", "rising", "falling", "bars_since", "between",
-         "abs", "min", "max", "round", "time_in", "time_is", "weekday_in", "pips", "points", "pct")
+         "abs", "min", "max", "round", "time_in", "time_is", "weekday_in", "pips", "points", "pct",
+         "day_of_month", "trading_days_to_month_end", "nth_weekday")
 
 
 class ExprError(ValueError):
@@ -52,10 +53,11 @@ class Scope:
     consts: dict[str, float] = field(default_factory=dict)  # grade thresholds etc.
     bool_names: dict[str, str] = field(default_factory=dict)  # bare name in a boolean place -> key of a 1/0 series
     py_conditions: set[str] = field(default_factory=set)
+    context: set[str] = field(default_factory=set)           # keys from another timeframe than the track's (ema@H4, atr_d)
 
     def with_(self, **kw) -> "Scope":
         s = Scope(set(self.series), dict(self.multi), dict(self.params), set(self.state), dict(self.consts),
-                  dict(self.bool_names), set(self.py_conditions))
+                  dict(self.bool_names), set(self.py_conditions), set(self.context))
         for k, v in kw.items():
             setattr(s, k, v)
         return s
@@ -65,13 +67,23 @@ class Env:
     """The values one track evaluates against: series by key, plus helpers for time and symbol units."""
 
     def __init__(self, series: dict[str, np.ndarray], n: int, minute=None, weekday=None, point: float = 0.00001,
-                 pip: float | None = None, close=None, py: dict[str, Callable] | None = None):
+                 pip: float | None = None, close=None, py: dict[str, Callable] | None = None, day=None):
         self.series, self.n = series, n
         self.minute, self.weekday = minute, weekday
+        self.day = day                                            # local date of the bar close, days since 1970-01-01
         self.point, self.pip = point, pip if pip is not None else point * 10
         self.close = close if close is not None else series.get("close")
         self.py = py or {}
         self.cache: dict[int, np.ndarray] = {}
+        self.ctx: dict[str, tuple[np.ndarray, np.ndarray]] = {}   # context key -> (its own bars' values, main -> its bar)
+
+    def tf_shift(self, key: str, k: int, aligned) -> np.ndarray:
+        """`key[k]` for a context-timeframe value: k bars back on ITS timeframe, then aligned to the track."""
+        if key not in self.ctx:                                   # e.g. an example env: plain values only
+            return shift(_as_series(self, aligned), k)
+        raw, idx = self.ctx[key]
+        j = idx - k
+        return np.where(j >= 0, raw[np.clip(j, 0, None)], NAN) if len(raw) else np.full(self.n, NAN)
 
     def get(self, key: str) -> np.ndarray:
         try:
@@ -270,6 +282,44 @@ def f_time_is(env, a: str):
     return (env.minute == parse_hm(a)).astype(np.float64)
 
 
+DAY, MONTH = np.timedelta64(1, "D"), np.timedelta64(1, "M")
+
+
+def _dates(env):
+    return None if env.day is None else np.asarray(env.day, dtype=np.int64).astype("datetime64[D]")
+
+
+def f_day_of_month(env):
+    """1..31 of the bar close's local date (unknown without a date)."""
+    d = _dates(env)
+    if d is None:
+        return np.full(env.n, NAN)
+    return ((d - d.astype("datetime64[M]")).astype(np.int64) + 1).astype(np.float64)
+
+
+def f_trading_days_to_month_end(env):
+    """Weekdays left in the month after this one: 0 on the month's last weekday (holidays aren't known)."""
+    d = _dates(env)
+    if d is None:
+        return np.full(env.n, NAN)
+    nxt = (d.astype("datetime64[M]") + MONTH).astype("datetime64[D]")          # the 1st of the next month
+    return np.busday_count(d + DAY, nxt).astype(np.float64)
+
+
+def f_nth_weekday(env, n: int, wd: int):
+    """True on the n-th `wd` of the month (n = 1..5), or its last one (n = -1): e.g. the third Friday."""
+    d = _dates(env)
+    if d is None:
+        return np.full(env.n, NAN)
+    dom = (d - d.astype("datetime64[M]")).astype(np.int64) + 1
+    if n > 0:
+        hit = (dom - 1) // 7 + 1 == n
+    else:
+        days = ((d.astype("datetime64[M]") + MONTH).astype("datetime64[D]") - d.astype("datetime64[M]").astype("datetime64[D]")).astype(np.int64)
+        hit = dom + 7 > days
+    return ((np.asarray(env.weekday) == wd) & hit).astype(np.float64)
+
+
 def f_weekday_in(env, *days: str):
     want = [DAYS.index(d) for d in days]
     return np.isin(env.weekday, want).astype(np.float64)
@@ -370,6 +420,11 @@ class Compiler:
         raise ExprError(f"{type(n).__name__} isn't allowed in an expression")
 
     def lookback(self, node: Node, k: int) -> Node:
+        if isinstance(node, Ref) and node.key in self.scope.context:        # ema@H4[1] = the H4 bar before
+            return SeriesFn(lambda env, x, key=node.key: env.tf_shift(key, k, x), node, what="x[n]")
+        if node.names & self.scope.context:
+            raise ExprError("a lookback over another timeframe's value goes on the value itself, "
+                            "e.g. ema@H4[1] - close[1], not (ema@H4 - close)[1]")
         return SeriesFn(lambda env, x: shift(_as_series(env, x), k), node, what="x[n]")
 
     def param(self, name):
@@ -508,6 +563,25 @@ class Compiler:
             if not days:
                 raise ExprError("weekday_in() needs at least one day")
             return SeriesFn(lambda env: f_weekday_in(env, *days))
+        if name in ("day_of_month", "trading_days_to_month_end"):
+            need(0)
+            fn = f_day_of_month if name == "day_of_month" else f_trading_days_to_month_end
+            return SeriesFn(lambda env: fn(env))
+        if name == "nth_weekday":
+            need(2)
+            a0 = args[0]
+            neg = isinstance(a0, ast.UnaryOp) and isinstance(a0.op, ast.USub)
+            k = self.node(a0.operand if neg else a0)
+            if isinstance(k, Const) and not isinstance(k.v, str) and neg:
+                k = Const(-float(k.v))
+            if not isinstance(k, Const) or isinstance(k.v, str) or float(k.v) not in (1, 2, 3, 4, 5, -1):
+                raise ExprError("nth_weekday(n, day): n is 1..5, or -1 for the last one, e.g. nth_weekday(3, fri)")
+            a = args[1]
+            day = a.id if isinstance(a, ast.Name) else a.value if isinstance(a, ast.Constant) else None
+            if not isinstance(day, str) or day.lower() not in DAYS:
+                raise ExprError("nth_weekday(n, day): day is mon tue wed thu fri sat sun")
+            nn, wd = int(k.v), DAYS.index(day.lower())
+            return SeriesFn(lambda env: f_nth_weekday(env, nn, wd))
         if name in ("pips", "points", "pct"):
             need(1)
             x = self.node(args[0])

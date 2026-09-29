@@ -1,0 +1,24 @@
+formation: "1"
+id: round_number_reaction_gold
+name: Round-number ($50) rejection in gold
+kind: reversal
+source:
+  type: paper
+  ref: "Aggarwal, R. & Lucey, B.M. (2007), Psychological Barriers in Gold Prices?"
+  link: https://scholar.google.com/scholar?q=Aggarwal+Lucey+2007+psychological+barriers+gold+prices
+  summary: >
+    Daily gold prices show barriers at round $100 (weaker at $10) levels: approaches slow down and prices
+    cluster below round numbers more than a random walk predicts. Intraday use, the $50 step and the
+    thresholds are ours; the journal details were not re-checked.
+description: >
+  A bar trades through the nearest round $step level and closes back on its original side, on a body
+  of at least $min_body_atr ATR, with the wick no deeper than $touch_pad_atr ATR.
+market: {symbols: [XAUUSD], timeframes: [M15, H1]}
+params: {step: 50, touch_pad_atr: 0.3, min_body_atr: 0.15}
+indicators:
+  atr: {fn: atr, length: 14}
+detect:
+  long:  "low < round(open / $step) * $step and round(open / $step) * $step - low < $touch_pad_atr * atr and close > round(open / $step) * $step and close - open > $min_body_atr * atr"
+  short: "high > round(open / $step) * $step and high - round(open / $step) * $step < $touch_pad_atr * atr and close < round(open / $step) * $step and open - close > $min_body_atr * atr"
+claim: {horizon: "2h", direction: with, move_atr: 0.5}
+status: untested

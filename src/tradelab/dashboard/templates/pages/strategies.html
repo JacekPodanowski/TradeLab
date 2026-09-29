@@ -11,7 +11,7 @@
       <div class="cap">versions {{ f.cap_used }}/{{ f.cap_max }} <span class="meter" role="meter" aria-valuenow="{{ f.cap_used }}" aria-valuemin="0" aria-valuemax="{{ f.cap_max }}" aria-label="versions used"><i style="width:{{ (100 * f.cap_used / f.cap_max) | round | int }}%"></i></span></div>
     </div>
   {% else %}
-    <div class="card empty-state">No strategy families yet.</div>
+    <div class="card empty-state">No data</div>
   {% endfor %}
   </div>
 </section>

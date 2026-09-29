@@ -1,0 +1,23 @@
+formation: "1"
+id: inside_bar_breakout
+name: Inside-bar breakout
+kind: breakout
+source:
+  type: practitioner
+  ref: "priceaction.com, Inside Bar Trading Strategy; forextester.com, Breakout Trading"
+  link: https://priceaction.com/price-action-university/strategies/inside-bar/
+  summary: >
+    Practitioner claims only: intraday breakouts fail (close back inside within ~5 bars) 50-70% of the
+    time, unfiltered inside-bar breakouts said to lose after costs. Not peer-reviewed; the low
+    probability reflects that. A rejection here is informative for every breakout family we run.
+description: >
+  The previous bar sits fully inside the bar before it (the mother bar); the current bar closes beyond
+  the inside bar's high or low.
+market: {symbols: [XAUUSD, NAS100, EURUSD, GBPUSD, USDJPY, BTCUSD], timeframes: [M15, H1]}
+indicators:
+  atr: {fn: atr, length: 14}
+detect:
+  long:  "high[1] < high[2] and low[1] > low[2] and close > high[1]"
+  short: "high[1] < high[2] and low[1] > low[2] and close < low[1]"
+claim: {horizon_bars: 10, direction: with, move_atr: 1.0, probability: 0.4}
+status: untested

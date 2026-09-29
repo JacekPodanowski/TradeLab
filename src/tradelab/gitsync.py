@@ -1,4 +1,4 @@
-"""The Lab's link to GitHub (docs/AI_Brain.md B1, docs/GITHUB.md): push results/ up, pull control/ down.
+"""The Lab's link to GitHub (docs/GITHUB.md, docs/AI_TEAM.md): push results/ up, pull control/ down.
 
 Both are OFF until you switch them on in control/bot.yaml (`git.publish`, `git.pull`). The token
 (GIT_TOKEN in .env) is handed to git through environment variables for one command at a time: it is
@@ -109,10 +109,18 @@ def _mask_url(url: str) -> str:
     return url
 
 
+def _on_branch(root: Path, s: GitSettings, what: str) -> None:
+    """Refuse to work on another branch: `push HEAD:main` from a feature branch would publish that branch's work."""
+    cur = git(root, s, "rev-parse", "--abbrev-ref", "HEAD").stdout.strip()
+    if cur != s.branch:
+        raise GitError(f"{what}: the checked-out branch is {cur!r}, not {s.branch!r}; skipped until you switch back")
+
+
 def publish(root: Path, message: str | None = None, paths: list[str] | None = None, s: GitSettings | None = None,
             push: bool = True) -> dict:
     """Commit the given paths (only those) if they changed, then push. Returns what happened."""
     s = s or GitSettings.from_env()
+    _on_branch(root, s, "publish")
     paths = [p for p in (paths or DEFAULTS["publish_paths"]) if (root / p).exists()]
     if not paths:
         return {"committed": None, "pushed": False, "note": "nothing to publish"}
@@ -133,6 +141,7 @@ def publish(root: Path, message: str | None = None, paths: list[str] | None = No
 def pull(root: Path, s: GitSettings | None = None) -> dict:
     """Fast-forward only: new commits from GitHub (the AI's control/ changes) or nothing."""
     s = s or GitSettings.from_env()
+    _on_branch(root, s, "pull")
     before = git(root, s, "rev-parse", "--short", "HEAD").stdout.strip()
     _ok(git(root, s, "pull", "--ff-only", "--quiet", s.remote, s.branch, timeout=180), s, "git pull --ff-only")
     after = git(root, s, "rev-parse", "--short", "HEAD").stdout.strip()

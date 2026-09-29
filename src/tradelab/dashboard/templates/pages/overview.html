@@ -1,8 +1,8 @@
-{% from "_macros.html" import scope_badge, status_mark, signed_r %}
+{% from "_macros.html" import scope_badge, status_mark, signed_r, empty_row %}
 <section data-view="overview">
   <div class="page-h">
-    <div><h1>Overview</h1><p>{{ (ov.mode or "demo") | capitalize }} account ({{ ov.start_equity | usd_short }}) · all strategies · results in R (1R = {{ ov.risk_per_trade | usd }} risk per trade)</p></div>
-    <div class="muted" style="font-size:12px">Updated <span class="num">{{ ov.updated_at | stamp }} UTC</span></div>
+    <div><h1>Overview</h1><p>{{ (ov.mode or "demo") | capitalize }} account{% if ov.start_equity is not none %} ({{ ov.start_equity | usd_short }}){% endif %} · all strategies · results in R{% if ov.risk_per_trade is not none %} (1R = {{ ov.risk_per_trade | usd }} risk per trade){% endif %}</p></div>
+    <div class="muted" style="font-size:12px">{% if ov.updated_at %}Updated <span class="num">{{ ov.updated_at | stamp }} UTC</span>{% else %}No results yet{% endif %}</div>
   </div>
 
   <div class="grid g-hero" id="tiles" hx-get="/p/overview/tiles" hx-trigger="every 60s">{% include "partials/tiles.html" %}</div>
@@ -30,7 +30,25 @@
         {% for e in evolution %}
         <div class="item"><span class="when">{{ e.date | day }}</span><div class="what">{{ e.event }}<small>{{ e.detail }}</small></div><span></span></div>
         {% else %}
-        <div class="empty-state">No changes this week.</div>
+        <div class="empty-state">No data</div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  {# the agent's latest daily note and today's reviews, as on the Agent page #}
+  <div class="grid g-main">
+    <div class="card note">
+      <div class="card-h"><h2>Agent note{% if note %} · {{ note.date | day }}{% endif %}</h2><a class="hint" href="#agent">Agent page →</a></div>
+      {% if note %}<div class="note-body">{{ note.markdown | md }}</div>{% else %}<div class="empty-state">No data</div>{% endif %}
+    </div>
+    <div class="card">
+      <div class="card-h"><h2>Reviews today</h2><span class="hint">every 4 hours</span></div>
+      <div class="list">
+        {% for rv in reviews %}
+        <div class="item"><span class="when">{{ rv.time | hm }}</span><div class="what">{{ rv.outcome }}</div><span class="chip{% if rv.kind == 'deep' %} acc{% endif %}">{{ rv.kind }}</span></div>
+        {% else %}
+        <div class="empty-state">No data</div>
         {% endfor %}
       </div>
     </div>
@@ -58,6 +76,8 @@
           <td><span class="tfs">{% for x in v.timeframes %}<span class="tfc{% if best and x.tf == best.tf %} best{% endif %}" title="{{ x.tf }}: {{ x.e | r }} over {{ x.n }} trades">{{ x.tf }} <span class="num">{{ x.e | signed }}</span></span>{% endfor %}</span></td>
           <td>{% if v.flag %}<span class="flag">{{ v.flag }}</span>{% endif %}</td>
         </tr>
+      {% else %}
+        {{ empty_row(12) }}
       {% endfor %}
       </tbody>
     </table></div>

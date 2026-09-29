@@ -1,0 +1,26 @@
+formation: "1"
+id: double_bottom_top
+name: Double bottom / double top with a neckline break
+kind: reversal
+source:
+  type: paper
+  ref: "Lo, A.W., Mamaysky, H. & Wang, J. (2000), Foundations of Technical Analysis: Computational Algorithms, Statistical Inference, and Empirical Implementation, Journal of Finance 55(4); Bulkowski (2005), Encyclopedia of Chart Patterns"
+  link: https://doi.org/10.1111/0022-1082.00265
+  summary: >
+    Lo, Mamaysky & Wang detected ten patterns, double tops and bottoms among them, with kernel
+    smoothing on US stocks 1962-1996: several changed the distribution of the next returns, i.e. they
+    carry some information, but the paper does not show a tradable edge after costs. Our window
+    approximation of the two swing lows is cruder than their smoothing.
+description: >
+  Two lows within $tol_atr ATR of each other, one in the last $w bars and one $gap bars earlier; the
+  close breaks the highest high between them (the neckline), which is at least $min_height_atr ATR
+  above the lows. Mirror for a double top.
+market: {symbols: [XAUUSD, NAS100, EURUSD, GBPUSD, USDJPY, BTCUSD, XTIUSD], timeframes: [H1, H4]}
+params: {w: 8, gap: 20, tol_atr: 0.5, min_height_atr: 2.0}
+indicators:
+  atr: {fn: atr, length: 14}
+detect:
+  long:  "abs(lowest(low, $w)[1] - lowest(low, $w)[$gap]) < $tol_atr * atr and highest(high, $gap)[1] - max(lowest(low, $w)[1], lowest(low, $w)[$gap]) > $min_height_atr * atr and cross_above(close, highest(high, $gap)[1])"
+  short: "abs(highest(high, $w)[1] - highest(high, $w)[$gap]) < $tol_atr * atr and min(highest(high, $w)[1], highest(high, $w)[$gap]) - lowest(low, $gap)[1] > $min_height_atr * atr and cross_below(close, lowest(low, $gap)[1])"
+claim: {horizon_bars: 20, direction: with, move_atr: 1.5}
+status: untested

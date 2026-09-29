@@ -12,8 +12,8 @@ The bot improves strategies **by itself, but slowly and within limits**. You sho
 | **Challenger** | A variant trading in parallel to prove itself (max 2 per family) |
 | **Candidate** | A variant created by the evolver and backtested, not yet trading |
 | **Retired** | Stopped by the evolver because it is statistically bad. File and data are kept |
-| **Archived** | Removed by the AI agent or you (`prune`). Frees a slot in the cap |
-| **Pinned** | Protected by the AI agent or you. The evolver never retires or replaces it |
+| **Archived** | Removed by the Manager or you (`prune`). Frees a slot in the cap |
+| **Pinned** | Protected by the Manager or you. The evolver never retires or replaces it |
 | **R** | Result divided by the initial risk. +2R = won twice what was risked |
 | **Expectancy (E)** | Average R per trade: the main score |
 
@@ -32,7 +32,7 @@ The bot improves strategies **by itself, but slowly and within limits**. You sho
 
 ## 3. The limits ("not too often")
 
-All values live in `control/evolution.yaml` (in git). You and the AI agent can tune them, and each change is a visible commit.
+All values live in `control/evolution.yaml` (in git). You and the Manager can tune them, and each change is a visible commit.
 
 | Limit | Default | Why |
 |---|---|---|
@@ -64,7 +64,7 @@ It runs at **22:30 UTC** (after the NY close). If the PC slept through that time
    - switch on an `optional_filter`, e.g. `adx_min` because trades with ADX < 18 have E = −0.4R
    - The evolver **cannot** invent new rules, touch `python:`, or edit anything outside `evolution`.
 4. **Validate** (walk-forward backtest on broker history, using the same runtime as live):
-   - The last **6 months** of history are a **holdout**: no evolver step ever looks at them. A candidate that passes everything below must still be positive there before it goes to demo (the final exam).
+   - The last **6 months** of history are a **holdout**: no evolver step ever looks at them. A candidate that passes everything below must still be positive there before it goes to demo (the final exam). Backfill periods end where the holdout begins; `tradelab research holdout family@vN --yes` opens it for one version and records every opening ([RESEARCH.md](RESEARCH.md#backfill)).
    - The in-sample period is where the finding came from. The **out-of-sample** period is the most recent 30% of the remaining history, which was *not* used to find it.
    - Accept only if, out of sample, E_candidate ≥ E_parent + 0.05R, trade count ≥ 60% of the parent's, and max drawdown is no more than 20% worse.
    - The candidate must also not be one of the top 5% of neighbouring parameter values only by luck. Its neighbours (±1 step) must also be positive, so that it isn't a lucky spike.
@@ -90,7 +90,7 @@ General strategies try many symbols and timeframes. The analyzer's **fit** table
 
 An adjusted strategy may also narrow the timeframes (e.g. only `M15`), when one timeframe clearly wins on that symbol.
 
-**Limits** (`control/evolution.yaml` → `specialize`): at most 5 adjusted families per general strategy, at most 1 new adjusted family per week across the whole library. An adjusted family never specializes further. The AI agent and you can create adjusted strategies by hand at any time (like `london_breakout_au`).
+**Limits** (`control/evolution.yaml` → `specialize`): at most 5 adjusted families per general strategy, at most 1 new adjusted family per week across the whole library. An adjusted family never specializes further. The Manager and you can create adjusted strategies by hand at any time (like `london_breakout_au`).
 
 ## 5. What a generated version looks like
 
@@ -121,12 +121,12 @@ The work is split into three tiers:
 | Tier | Who | Does | How often |
 |---|---|---|---|
 | Mechanical | **Evolver** (bot) | Parameter tuning and optional filters inside the bounds, promote, retire | nightly, within the limits in §3 |
-| Analyst | **AI agent** | Reads `results/SUMMARY.md` and `REVIEW.md`, then pins and prunes in `control/portfolio.yaml`, adjusts `control/evolution.yaml`, queues research jobs, writes new versions or families (new rules, new code) as PRs | daily plus on `@claude` request |
-| Owner | **You** | Look at the web panel and the agent's daily note, merge PRs, set direction, own `control/safety.yaml` and `.env` | when you want |
+| Analyst | **the Manager** (the one AI) | Reads `results/SUMMARY.md` and `REVIEW.md`, then pins and prunes in `control/portfolio.yaml`, adjusts `control/evolution.yaml`, queues research jobs, writes new versions or families (new rules, new code) as PRs | daily deep review, plus when the gate wakes it |
+| Owner | **You** | Look at the web panel and the Manager's daily note, merge PRs, set direction, own `control/safety.yaml` and `.env` | when you want |
 
-- `results/REVIEW.md` lists only the items that need a decision, each with a recommendation (`KEEP`, `PRUNE` or `PIN`). The agent handles them daily; the web panel's **Review** page lets you do the same with buttons.
+- `results/REVIEW.md` lists only the items that need a decision, each with a recommendation (`KEEP`, `PRUNE` or `PIN`). The Manager handles them daily; the web panel's **Review** page lets you do the same with buttons.
 - Pruning is how the bad strategies are removed and the best kept. It is also how a capped family starts evolving again.
-- To change the *direction* of a family (new bounds, new optional filters, new logic), the agent or you create a new version (`tradelab fork london_breakout@v3`). The evolver then works inside the new limits.
+- To change the *direction* of a family (new bounds, new optional filters, new logic), the Manager or you create a new version (`tradelab fork london_breakout@v3`). The evolver then works inside the new limits.
 
 ## 7. Guards against fooling ourselves
 

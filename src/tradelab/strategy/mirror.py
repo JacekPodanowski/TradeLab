@@ -32,6 +32,7 @@ def mirror_data(data: dict[str, BarSeries], ref: float) -> dict[str, BarSeries]:
 @dataclass
 class MirrorResult:
     compared: int = 0                       # decisions compared (both sides)
+    signals: int = 0                        # of which signals
     mismatches: list = field(default_factory=list)
 
     @property
@@ -43,7 +44,9 @@ def mirror_test(doc: dict, symbol: str, tf: str, data: dict[str, BarSeries], tol
     """Compare long decisions on the bars with short decisions on the mirrored bars, and the other way round.
 
     Floating-point ties (a value exactly on a threshold) can flip in rare bars, so up to `tolerance` of
-    the decisions may differ before the result counts as a mismatch."""
+    the decisions may differ before the result counts as a mismatch. Signals are counted on their own as
+    well (at most one tie, or `tolerance` of the signals), so a real asymmetry can't hide among many
+    rejections (tools audit A-10)."""
     from .engine import Track
     ref = reference(data[tf])
     a, b = Track(doc, symbol, tf), Track(doc, symbol, tf)
@@ -54,6 +57,9 @@ def mirror_test(doc: dict, symbol: str, tf: str, data: dict[str, BarSeries], tol
     sa, sb = {key(d, False) for d in da}, {key(d, True) for d in db}
     res = MirrorResult(compared=len(sa | sb))
     diff = sorted(sa ^ sb)
-    if res.compared and len(diff) / res.compared > tolerance:
+    signals = {k for k in sa | sb if k[2] == "signal"}
+    sig_diff = [k for k in diff if k[2] == "signal"]
+    res.signals = len(signals)
+    if res.compared and len(diff) / res.compared > tolerance or len(sig_diff) > max(1, tolerance * len(signals)):
         res.mismatches = diff
     return res

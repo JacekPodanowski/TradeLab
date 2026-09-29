@@ -1,7 +1,14 @@
-# Account-level safety net. OWNER ONLY: the AI agent must never change this file
+# Account-level safety net. OWNER ONLY: the Manager must never change this file
 # (enforced by CODEOWNERS + a CI guard that fails any agent commit touching it).
+#
+# Tuned for the research demo (2026-09-29): ~1,000,000 balance, a fixed $100 risk per trade (0.01%),
+# a few hundred tracks trading at once. Normal research losses must never trip these; they catch BUGS
+# (runaway sizing, a loop opening trades, a broken stop) and stop the damage. Before going live, tighten
+# every value (percent sizing, a small account).
 
-max_open_risk_pct: 10           # max total risk of all open positions, % of equity
-kill_drawdown_pct: 30           # stop ALL trading if equity falls this % below its peak
-max_positions_total: 60
-max_lots_per_order: 5
+max_open_risk_pct: 10           # total risk of all open positions, % of equity (10% = 1,000 open trades of $100)
+kill_drawdown_pct: 20           # stop ALL trading if equity falls this far below its peak (= 2,000R: only a bug gets here)
+daily_loss_pause_pct: 3         # pause new entries for the rest of the UTC day after this loss (= 300R in a day)
+max_positions_total: 400        # all tracks together; room for every variant x symbol x timeframe
+max_risk_per_trade_pct: 0.05    # refuse any order risking more than this (5x the planned $100): catches sizing bugs
+max_lots_per_order: 20          # a sanity cap per order; the money cap above is the real guard

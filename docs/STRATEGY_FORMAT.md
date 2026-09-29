@@ -134,7 +134,7 @@ meta:
 
 Rules (checked by `tradelab validate`):
 
-- `meta.scope` is required. The first line of `description` must match it: `[GENERAL] Works on: …` or `[ADJUSTED: <group or symbol> (<symbols>)] Based on <base>.` That way anyone reading the file, including the bot, the AI agent or a friend you share it with, sees immediately what it is for.
+- `meta.scope` is required. The first line of `description` must match it: `[GENERAL] Works on: …` or `[ADJUSTED: <group or symbol> (<symbols>)] Based on <base>.` That way anyone reading the file, including the bot, the Manager or a friend you share it with, sees immediately what it is for.
 - An adjusted file may only trade symbols listed in `scope.adjusted_for.symbols`, and its id must be `<base family>_<tag>`.
 - The `tag` is either a group from `config/symbol_groups.yaml` (`au` = gold, `ag` = silver, `fx` = forex majors, `jpy` = yen pairs, `usidx` = US indices, `euidx` = EU indices, `crypto`) or a single lowercase symbol (`nas100`, `eurusd`).
 - An adjusted file is a complete standalone file. It doesn't "inherit" at runtime, so it can be shared on its own. `base` is only there to record where it came from.
@@ -181,6 +181,7 @@ session:
 ```
 
 If `before_weekend: true` is set without `at`, positions are closed 15 minutes before the symbol's last session of the week ends.
+A flatten time fires on the **last bar that closes at or before it**: `at: "16:45"` closes an M30 track at the 16:30 close and an H1 track at the 16:00 close, never at 17:00 when the market may already be shut. The validator warns (`W_FLATTEN_EARLY`) when `at` isn't a bar close on a timeframe.
 `flatten` is **per strategy**: some strategies go flat every day, others hold overnight. A strategy that holds overnight must set `max_hold` or `before_weekend`, so that nothing is held forever.
 
 ### 3.4 `params`
@@ -207,6 +208,7 @@ indicators:
 - The key (`atr`, `asia`) is the name used in expressions.
 - `tf:` computes the indicator on a context timeframe. Only **closed** higher-timeframe bars are used, so there's no lookahead.
 - `tfs: [H4, H1, M15]` (TSF 1.1) computes it on several timeframes. Read each one as `name@H4`, `name@H1`; the plain `name` is the trading timeframe's value. Every timeframe must be in `market.timeframes` or `market.context_timeframes`.
+- A lookback on a context value counts **its own** bars: `ema@H4[1]` is the H4 bar before the last closed one, and `atr_d[1]` (with `tf: D1`) is the day before. Put the lookback on the value itself: `(ema@H4 - close)[1]` is `E_EXPR`; write `ema@H4[1] - close[1]`.
 - `fn: model` (machine-learning scores) is **reserved**: the validator rejects it with `E_NOT_SUPPORTED` until it is built.
 - Indicators with several outputs are read with a dot: `asia.high`, `bb.upper`, `adx.plus_di`.
 
@@ -227,12 +229,19 @@ indicators:
 | `squeeze` | `bb_length=20`, `bb_mult=2.0`, `kc_length=20`, `kc_mult=1.5` | `on` (bool), `fired` (bool, first bar after a squeeze ends), `bars_on` |
 | `vwap` | `anchor="00:00"` (session time), `bands=[1,2]` | `value`, `upper1`, `lower1`, `upper2`, `lower2` |
 | `session_range` | `start`, `end` **or** `minutes` | `high`, `low`, `mid`, `size`, `open`, `close`, `complete` (bool), `just_completed` (bool, true only on the bar that completes it) |
-| `prev_day` | `rollover="00:00"` | `open`, `high`, `low`, `close`, `mid`, `range` |
-| `price_at` | `time`, `day_offset=0` (in trading days, so −1 on Monday = Friday), `field=close` | value (NaN until that time has passed) |
+| `prev_day` | `rollover` (default: the symbol's trading day, 17:00 New York for FX/CFDs, UTC midnight for crypto) | `open`, `high`, `low`, `close`, `mid`, `range` |
+| `price_at` | `time`, `day_offset=0` (in trading days: only days that had a bar closing at `time` count, so −1 on Monday = Friday), `field=close` | value (NaN until that time has passed) |
 | `stdev`, `zscore`, `roc` | `source=close`, `length` | value |
 | `highest`, `lowest` | `source`, `length` | value (also available as functions) |
 
-Time-based indicators (`session_range`, `vwap`, `prev_day`, `price_at`) read their times in `session.timezone`. Add `timezone:` to use a different one, e.g. `{fn: prev_day, rollover: "17:00", timezone: America/New_York}` for the FX daily candle.
+Time-based indicators (`session_range`, `vwap`, `prev_day`, `price_at`) read their times in `session.timezone`. Add `timezone:` to use a different one, e.g. `{fn: prev_day, rollover: "17:00", timezone: America/New_York}` for the FX daily candle. **Daily bars and "yesterday"** follow the symbol's trading day (`trading_day:` in [control/symbols.yaml](../control/symbols.yaml)): `tf: D1` / `H4` bars and a `prev_day` without `rollover` use it, so the Sunday-evening open belongs to Monday and never becomes a short day of its own. An explicit midnight `rollover` brings that short Sunday "day" back.
+
+**Conventions** (checked against TA-Lib by `tests/unit/test_indicator_reference.py`; equal to 1e-8 after the warm-up):
+- RSI, ATR and ADX use Wilder's smoothing (alpha = 1/length), seeded with the simple average of the first `length` values; EMA uses alpha = 2/(length + 1), seeded the same way.
+- The first ~10 × length bars are warm-up. Our ATR and ADX start one bar earlier than TA-Lib (bar 0's true range is high − low) and our MACD line starts at bar `slow − 1`, so early values differ by 1–3%. Give a strategy enough history (`requirements.history_bars`) that decisions fall after the warm-up.
+- Standard deviation (`stdev`, `bbands`, `zscore`) is the population one (ddof 0), as Bollinger and TA-Lib use it.
+- Keltner = EMA(close) ± mult × Wilder ATR (the TradingView convention); supertrend follows TradingView's band rules.
+- `highest` / `lowest` include the current bar: compare with `highest(high, 20)[1]` for a breakout.
 
 ### 3.6 Expressions and conditions
 
@@ -478,7 +487,7 @@ python: |
 - `tradelab validate` compiles the block but **never runs it** unless you pass `--run-python` after reviewing the code; for such a file the synthetic run, the mirror test and the examples are skipped until then.
 - Code **emits Signals only**. It never talks to the broker. Sizing, orders, stop-loss, take-profit, trailing and flatten are always handled by the trader layer, and a stop-loss is still required on every signal. A bug in strategy code can therefore cause a bad signal, but it can't break position management.
 - Any library installed in the bot image can be imported. A call that takes longer than 1 s is logged as a warning (`W-SLOWPY`), and an exception skips that bar for that variant and is logged (`E-PY`). The bot keeps running.
-- The evolver **never** writes or changes Python code. Code changes come from people or the AI agent, as a new version, through a reviewed commit or PR.
+- The evolver **never** writes or changes Python code. Code changes come from people or the Manager, as a new version, through a reviewed commit or PR.
 
 ### 3.15 TSF 1.1 blocks (optional)
 
@@ -519,7 +528,7 @@ examples:                                 # golden tests: run by `tradelab valid
 
 - `given` names are the expression names (`rsi`, `asia.high`, `ema@H1` or `ema: {H1: …}`); anything not given is unknown. `time:` / `weekday:` feed `time_in()` and friends.
 - `expect` per side is `signal` or `{rejected_at: <trigger | filter | stage>}`. A `mirror_of` short side is tested through its long side.
-- **Mirror test.** For every two-sided strategy, the validator runs long and short on synthetic bars and on the same bars mirrored. Long decisions on one must equal short decisions on the other. A difference is a warning (`W_ASYMMETRIC`: one side has a rule the other lacks, fine if intended); for `mirror_of` it's an error (`E_MIRROR`: the engine itself isn't symmetric).
+- **Mirror test.** For every two-sided strategy, the validator runs long and short on synthetic bars and on the same bars mirrored. Long decisions on one must equal short decisions on the other. A difference is a warning (`W_ASYMMETRIC`: one side has a rule the other lacks, fine if intended); for `mirror_of` it's an error (`E_MIRROR`: the engine itself isn't symmetric). Floating-point ties may flip 0.5% of all decisions, but signals are also counted on their own (at most one tie, or 0.5% of the signals), so an asymmetry can't hide among many rejections.
 - `legs:` (multi-leg / portfolio strategies) is **reserved**: `E_NOT_SUPPORTED` until it is built.
 
 ---
@@ -535,7 +544,7 @@ examples:                                 # golden tests: run by `tradelab valid
 1. Send the one `.tsf.yaml` file. Any version works; it's self-contained, including any code.
 2. The receiver drops it into `strategies/_inbox/`. **The bot never loads anything from `_inbox/`.**
 3. `tradelab validate strategies/_inbox/x.tsf.yaml` checks the schema, compiles the expressions, checks the symbol map, and runs a short backtest. It also prints the `python:` block for review.
-4. **Review = approval.** `tradelab import strategies/_inbox/x.tsf.yaml` moves it to `strategies/<id>/` (as the next free version with `origin: fork` if the family already exists). Commit it, ideally as a PR so the AI agent can pre-review the code and you can merge it. Once it's committed to `main`, the bot picks it up.
+4. **Review = approval.** `tradelab import strategies/_inbox/x.tsf.yaml` moves it to `strategies/<id>/` (as the next free version with `origin: fork` if the family already exists). Commit it, ideally as a PR so the Manager can pre-review the code and you can merge it. Once it's committed to `main`, the bot picks it up.
 
 ## 6. Validation errors (examples)
 
@@ -559,6 +568,7 @@ examples:                                 # golden tests: run by `tradelab valid
 | `E_RUNTIME` | The synthetic run crashed |
 | `W_ASYMMETRIC` | Warning: long and short decide differently on mirrored prices |
 | `W_TUNE_DEFAULT` | Warning: a param's current value is outside its `tune` range |
+| `W_FLATTEN_EARLY` | Warning: `flatten.at` isn't a bar close on a timeframe, so positions close at the bar close before it |
 | `N_PYTHON` | Note: the `python:` block wasn't run (use `--run-python` after reviewing it) |
 
 `tradelab validate` (no arguments = the whole `strategies/` library; `strategies/_inbox/` only when named) prints every issue with its path; `--json` for tools, `--broker icmarkets` to require the symbols to be mapped at that broker. `E_HASH_CHANGED` needs the traded-versions registry, which comes with the journal (README Phase 1 step 5).

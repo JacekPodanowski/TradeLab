@@ -1,16 +1,24 @@
-"""Backfill: backtest every strategy version on the past month, year and 5 years, one cell at a time.
+"""Backfill: backtest every strategy version on the past 1, 3, 5 and 10 years, one cell at a time.
 
-A cell = strategy version x symbol x timeframe x period (1M, 1Y, 5Y). Its state is one of
-empty, running, paused, done, failed, blocked.
+A cell = strategy version x symbol x timeframe x period (1Y, 3Y, 5Y, 10Y). Its state is one of
+empty, running, paused, done, failed, blocked, and for the long periods also held (waiting for the 3Y
+result) or skipped (the 3Y result wasn't promising).
 
-The periods are steps, not a rolling window: 1M first (fast), then 1Y, then 5Y. A cell's dates are fixed
-when it first starts, and a done cell stays done: five years of history is enough to judge a strategy.
+The periods are steps, not a rolling window (owner, 2026-09-29): 1Y is the goal for every track, then 3Y
+for every track; 5Y and 10Y run in the spare time, only on tracks whose 3Y cell is promising (net R above
+PROMISING_MIN_R on at least PROMISING_MIN_TRADES trades). A cell's dates are fixed when it first starts,
+and a done cell stays done.
 
 Queue order (one cell at a time, in the research worker):
   0. paused/running cells (resume from their checkpoint)
-  1. empty 1M cells of prioritised versions (a new version, or "Run next")
-  2. all other empty 1M cells, then 3. empty 1Y, then 4. empty 5Y
-  5. failed cells, retried once (after that they wait for you)
+  1. empty 1Y cells of prioritised versions (a new version, or "Run next")
+  2. all other empty 1Y cells, then 3. empty 3Y, then 4. 5Y and 5. 10Y of promising tracks
+  6. failed cells, retried once (after that they wait for you)
+
+Every period ends where the HOLDOUT begins: the last 6 full months are never backfilled, ranked or read
+(docs/EVOLUTION.md, I-002). They are the sealed envelope: `open_holdout()` (`tradelab research holdout`)
+runs a version's HO cells only for its final check, keeps the result in data/ (never in results/) and
+records every opening, because a second look is no longer out of sample.
 
 A cell checkpoints after each month of data, so a pause (research OFF) never loses more than a month.
 The backtest engine is README Phase 3 and not built yet: until it exists, a cell still downloads and
@@ -20,10 +28,11 @@ from __future__ import annotations
 
 import json
 import logging
+import math
 import os
 import threading
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Callable, Protocol
 
@@ -33,8 +42,16 @@ from ..sync.client import TraderError, TraderUnreachable
 
 log = logging.getLogger("tradelab.backfill")
 UTC = timezone.utc
-PERIODS = ("1M", "1Y", "5Y")
+PERIODS = ("1Y", "3Y", "5Y", "10Y")
+HOLDOUT = "HO"
+HOLDOUT_MONTHS = 6                # the last full months no backfill, ranking or evolver sees
+MONTHS = {"1Y": 12, "3Y": 36, "5Y": 60, "10Y": 120, HOLDOUT: HOLDOUT_MONTHS}
+GATE = "3Y"                       # 5Y and 10Y run only where this period's result is promising
+LONG = ("5Y", "10Y")
+PROMISING_MIN_R = 0.0             # the 3Y cell's net result must be above this ...
+PROMISING_MIN_TRADES = 30         # ... on at least this many trades (a gate for more testing, not a verdict)
 NO_ENGINE = "bars cached; waiting for the backtest engine (README Phase 3)"
+MIN_TRADES = 100                  # below this nothing is concluded (docs/EVOLUTION.md)
 
 
 class NoBarSource(RuntimeError):
@@ -60,9 +77,21 @@ class Cell:
 
 
 class Engine(Protocol):
-    def start(self, strategy_path: Path, symbol: str, tf: str, start: datetime, end: datetime) -> dict: ...
-    def run_month(self, state: dict, bars: list) -> dict: ...
-    def finish(self, state: dict) -> dict: ...          # {"r": float, "trades": int, "pf": float, "max_dd_r": float}
+    """The backtester's interface (I-001, tools audit A-01/A-02/A-03/A-16).
+
+    - `start` gets the bars BEFORE the period for every timeframe the track reads (`warmup`, {tf: [Bar]}),
+      so indicators are warm on the first bar of the period;
+    - `run_month` gets one month of every timeframe the track reads plus "M1" ({tf: [Bar]}): context
+      timeframes (H1, D1 ...) for the strategy, M1 to settle a stop and a target touched inside one bar;
+    - it fills a signal at the NEXT bar's open plus the cost model (bid bars: a long pays the ask, a short's
+      stop and target trigger on the ask) and measures R from that fill, never from the signal bar's close;
+    - `finish` returns {"r", "trades", "pf", "max_dd_r", "sd_r"} (sd_r = the SD of R per trade), so the
+      grid can show an interval next to every result.
+    The state must be JSON (it is checkpointed after every month)."""
+    def start(self, strategy_path: Path, symbol: str, tf: str, start: datetime, end: datetime,
+              warmup: dict[str, list]) -> dict: ...
+    def run_month(self, state: dict, bars: dict[str, list]) -> dict: ...
+    def finish(self, state: dict) -> dict: ...
 
 
 def load_engine() -> Engine | None:
@@ -83,10 +112,17 @@ def add_months(t: datetime, n: int) -> datetime:
     return t.replace(year=t.year + y, month=m + 1)
 
 
+def holdout_start(now: datetime) -> datetime:
+    return add_months(month_start(now), -HOLDOUT_MONTHS)
+
+
 def period_range(period: str, now: datetime) -> tuple[datetime, datetime]:
-    """The last full month, 12 months or 60 months, ending at the start of the current month."""
-    end = month_start(now)
-    return add_months(end, -{"1M": 1, "1Y": 12, "5Y": 60}[period]), end
+    """12, 36, 60 or 120 full months ending where the holdout begins; HO = the holdout itself (the last 6
+    full months before the current month)."""
+    if period == HOLDOUT:
+        return holdout_start(now), month_start(now)
+    end = holdout_start(now)
+    return add_months(end, -MONTHS[period]), end
 
 
 def months(start: datetime, end: datetime) -> list[tuple[datetime, datetime]]:
@@ -98,8 +134,77 @@ def months(start: datetime, end: datetime) -> list[tuple[datetime, datetime]]:
     return out
 
 
+WARMUP_FACTOR = 10               # EMA/Wilder-type values settle after ~10 x their length (A-05: 1-3% apart before)
+MIN_WARMUP_BARS = 50
+
+
+def warmup_plan(doc: dict, symbol: str, tf: str) -> dict[str, int]:
+    """{timeframe: bars needed before the period} for every timeframe the track reads, from its indicators'
+    longest look-back x WARMUP_FACTOR and `requirements.history_bars`. Reads the file only (no python: block runs)."""
+    from ..strategy.indicators import WARMUP_KEYS
+    from ..strategy.spec import resolve, track_doc
+    d = track_doc(doc, symbol, tf)
+    params = d.get("params") or {}
+    need = {tf: MIN_WARMUP_BARS}
+    for spec in (d.get("indicators") or {}).values():
+        if not isinstance(spec, dict):
+            continue
+        tfs = spec.get("tfs") or ([spec["tf"]] if spec.get("tf") else [tf])
+        longest = 0
+        for k in WARMUP_KEYS:
+            try:
+                longest = max(longest, int(float(resolve(spec.get(k, 0), params) or 0)))
+            except (TypeError, ValueError):
+                pass
+        for x in tfs:
+            need[str(x)] = max(need.get(str(x), MIN_WARMUP_BARS), WARMUP_FACTOR * longest)
+    for x, n in ((d.get("requirements") or {}).get("history_bars") or {}).items():
+        need[str(x)] = max(need.get(str(x), 0), int(n))
+    return need
+
+
+def warmup_days(plan: dict[str, int]) -> int:
+    """Calendar days that hold the plan's bars, with weekends and a margin (5 trading days a week)."""
+    from ..broker.base import TF_MINUTES
+    return max(math.ceil(n * TF_MINUTES[x] / 1440 * 7 / 5) + 3 for x, n in plan.items())
+
+
+def pooled(cells: list[dict]) -> tuple[int, float, float] | None:
+    """(trades, mean R per trade, SD) over several cells' {"r", "trades", "sd_r"}; None without sd_r."""
+    parts = [(int(s["trades"]), float(s["r"]) / int(s["trades"]), float(s["sd_r"]))
+             for s in cells if s.get("trades") and s.get("sd_r") is not None]
+    n = sum(k for k, _, _ in parts)
+    if n < 2 or len(parts) != len([s for s in cells if s.get("trades")]):
+        return None
+    mean = sum(k * m for k, m, _ in parts) / n
+    ss = sum((k - 1) * sd * sd + k * (m - mean) ** 2 for k, m, sd in parts)
+    return n, mean, math.sqrt(ss / (n - 1))
+
+
+def data_warning(m1_bars: dict[str, int], thin: float = 0.5) -> str | None:
+    """Months with no M1 bars or under `thin` x the median month: history shorter than the period, or holes.
+    A '5Y' result on two years of bars must not read as five years (tools audit A-14)."""
+    if not m1_bars:
+        return None
+    full = sorted(n for n in m1_bars.values() if n)
+    if not full:
+        return "no M1 bars at all in the period"
+    median = full[len(full) // 2]
+    empty = [m for m, n in sorted(m1_bars.items()) if not n]
+    low = [m for m, n in sorted(m1_bars.items()) if 0 < n < thin * median]
+    parts = []
+    if empty:
+        parts.append(f"{len(empty)} of {len(m1_bars)} months without bars ({empty[0]}" + (f" .. {empty[-1]})" if len(empty) > 1 else ")"))
+    if low:
+        parts.append(f"{len(low)} thin months ({', '.join(low[:4])}{' ...' if len(low) > 4 else ''})")
+    return "; ".join(parts) or None
+
+
 # ---------------- the grid ----------------
 def discover(root: Path) -> list[Cell]:
+    """Every cell of the grid, for the active symbols only (control/symbols.yaml)."""
+    from ..symbols import active_symbols, is_active
+    active = active_symbols(root)
     cells = []
     for p in sorted((root / "strategies").glob("*/v*.tsf.yaml")):
         if p.parent.name.startswith("_"):
@@ -112,6 +217,8 @@ def discover(root: Path) -> list[Cell]:
             log.warning("backfill: skipping unreadable strategy %s", p)
             continue
         for sym in market.get("symbols", []):
+            if not is_active(sym, active):
+                continue
             for tf in tfs:
                 for period in PERIODS:
                     cells.append(Cell(meta["id"], int(meta["version"]), sym, tf, period, p.relative_to(root).as_posix()))
@@ -150,8 +257,19 @@ class Backfill:
         e = self.state["cells"].get(cell.key) or {}
         s = e.get("state", "empty")
         if s == "blocked" and self.engine is not None and e.get("reason") == NO_ENGINE:
-            return "empty"
+            s = "empty"
+        if s == "empty" and cell.period in LONG:
+            return self.gate(cell)
         return s
+
+    def gate(self, cell: Cell) -> str:
+        """A 5Y/10Y cell may run ("empty") only when its track's 3Y cell is done and promising."""
+        g = self.state["cells"].get(f"{cell.row}|{cell.symbol}|{cell.tf}|{GATE}") or {}
+        if g.get("state") != "done":
+            return "held"
+        summ = g.get("summary") or {}
+        ok = summ.get("r", 0.0) > PROMISING_MIN_R and summ.get("trades", 0) >= PROMISING_MIN_TRADES
+        return "empty" if ok else "skipped"
 
     def note_new_versions(self, cells: list[Cell]) -> None:
         rows = list(dict.fromkeys(c.row for c in cells))
@@ -180,7 +298,7 @@ class Backfill:
             elif s == "empty":
                 k = (1, pr.index(c.row)) if p == 0 and c.row in pr else (2 + p, 0)
             elif s == "failed" and e.get("attempts", 0) < 2:
-                k = (5, 0)
+                k = (6, 0)
             else:
                 continue
             keyed.append((k, i, c))
@@ -191,6 +309,9 @@ class Backfill:
                  now: datetime | None = None) -> str:
         now = now or datetime.now(UTC)
         e = self.entry(cell)
+        if (cell.period != HOLDOUT and e.get("period_end") and e.get("state") != "done"
+                and datetime.fromisoformat(e["period_end"]) > holdout_start(now)):   # dated before the holdout rule
+            e.update(period_start=None, period_end=None, m1_bars={}, data_warning=None)
         if e.get("period_start") and e.get("period_end"):             # fixed when the cell first started
             start, end = datetime.fromisoformat(e["period_start"]), datetime.fromisoformat(e["period_end"])
         else:
@@ -205,21 +326,30 @@ class Backfill:
             if cache is None:
                 raise NoBarSource("no bar source: set TRADER_URL (bars through the Trader) or LAB_BARS_SOURCE=broker")
             engine_state = e.get("engine_state")
+            plan = warmup_plan(yaml.safe_load((self.root / cell.path).read_text(encoding="utf-8")), cell.symbol, cell.tf)
+            tfs = sorted(set(plan) | {"M1"})
             if self.engine is not None and engine_state is None:
-                engine_state = self.engine.start(self.root / cell.path, cell.symbol, cell.tf, start, end)
+                w0 = start - timedelta(days=warmup_days(plan))
+                cache.ensure(cell.symbol, cell.tf, w0, start)
+                warm = {x: cache.load(cell.symbol, x, w0, start, until=end)[-n:] for x, n in plan.items()}
+                e["warmup"] = {x: len(v) for x, v in warm.items()}
+                engine_state = self.engine.start(self.root / cell.path, cell.symbol, cell.tf, start, end, warm)
             for i in range(e.get("checkpoint", 0), len(chunks)):
                 if stop.is_set():
                     e.update(state="paused", engine_state=engine_state)
                     self.save()
                     return "paused"
                 m0, m1 = chunks[i]
-                cache.ensure(cell.symbol, cell.tf, m0, m1)
+                cache.ensure(cell.symbol, cell.tf, m0, min(m1 + timedelta(days=1), end))   # a D1 bar opening on the last evening
+                e.setdefault("m1_bars", {})[f"{m0:%Y-%m}"] = len(cache.load(cell.symbol, "M1", m0, m1))
                 if self.engine is not None:
-                    engine_state = self.engine.run_month(engine_state, cache.load(cell.symbol, cell.tf, m0, m1))
+                    engine_state = self.engine.run_month(engine_state, {x: cache.load(cell.symbol, x, m0, m1, until=end)
+                                                                        for x in tfs})
                 e.update(checkpoint=i + 1, engine_state=engine_state)
                 self.save()
                 if progress:
                     progress((i + 1) / len(chunks))
+            e["data_warning"] = data_warning(e.get("m1_bars") or {})
             if self.engine is None:
                 e.update(state="blocked", reason=NO_ENGINE, finished_at=datetime.now(UTC).isoformat(timespec="seconds"))
                 self.save()
@@ -227,7 +357,8 @@ class Backfill:
             summary = self.engine.finish(engine_state)
             out = self.dir / cell.family / f"v{cell.version}" / f"{cell.symbol}_{cell.tf}_{cell.period}.json"
             out.parent.mkdir(parents=True, exist_ok=True)
-            out.write_text(json.dumps({"cell": cell.key, "start": start.isoformat(), "end": end.isoformat(), **summary},
+            out.write_text(json.dumps({"cell": cell.key, "start": start.isoformat(), "end": end.isoformat(),
+                                       "data_warning": e["data_warning"], **summary},
                                       indent=1), encoding="utf-8")
             e.update(state="done", summary=summary, engine_state=None, checkpoint=0, reason=None,
                      finished_at=datetime.now(UTC).isoformat(timespec="seconds"))
@@ -251,6 +382,36 @@ class Backfill:
             self.save()
             return "failed"
 
+    # ---------------- the holdout (the sealed envelope) ----------------
+    def holdout_cells(self, row: str) -> list[Cell]:
+        """One HO cell per track (symbol x timeframe) of the version `row` (family@vN)."""
+        seen, out = set(), []
+        for c in discover(self.root):
+            if c.row == row and (c.symbol, c.tf) not in seen:
+                seen.add((c.symbol, c.tf))
+                out.append(Cell(c.family, c.version, c.symbol, c.tf, HOLDOUT, c.path))
+        return out
+
+    def open_holdout(self, row: str, stop: threading.Event | None = None, now: datetime | None = None) -> dict:
+        """The final check of a version: run its HO cells and return their results. Every opening is recorded
+        (state["holdout"][row]["opened"]); the results stay in data/ and never reach results/ or BACKFILL.md."""
+        now = now or datetime.now(UTC)
+        cells = self.holdout_cells(row)
+        if not cells:
+            raise ValueError(f"no strategy version {row!r} with active symbols")
+        rec = self.state.setdefault("holdout", {}).setdefault(row, {"opened": []})
+        earlier = list(rec["opened"])
+        rec["opened"].append(now.isoformat(timespec="seconds"))
+        self.save()
+        stop = stop or threading.Event()
+        out = {}
+        for c in cells:
+            state = self.run_cell(c, stop, now=now)
+            e = self.state["cells"].get(c.key) or {}
+            out[c.key] = {"state": state, "start": e.get("period_start"), "end": e.get("period_end"),
+                          "summary": e.get("summary"), "data_warning": e.get("data_warning")}
+        return {"row": row, "opened_before": earlier, "cells": out}
+
     # ---------------- views ----------------
     def grid(self, now: datetime | None = None) -> dict:
         now = now or datetime.now(UTC)
@@ -261,20 +422,30 @@ class Backfill:
             s = self.status(c, now)
             totals[s] = totals.get(s, 0) + 1
             r = rows.setdefault(c.row, {"row": c.row, "family": c.family, "version": c.version,
-                                        "periods": {p: {"cells": 0, "states": {}, "r": 0.0, "trades": 0} for p in PERIODS}})
+                                        "periods": {p: {"cells": 0, "states": {}, "r": 0.0, "trades": 0, "warnings": [],
+                                                        "summaries": []} for p in PERIODS}})
             p = r["periods"][c.period]
             p["cells"] += 1
             p["states"][s] = p["states"].get(s, 0) + 1
-            summ = (self.state["cells"].get(c.key) or {}).get("summary") or {}
+            e = self.state["cells"].get(c.key) or {}
+            if e.get("data_warning"):
+                p["warnings"].append((c.key, e["data_warning"]))
+            summ = e.get("summary") or {}
+            if summ:
+                p["summaries"].append(summ)
             p["r"] += summ.get("r", 0.0)
             p["trades"] += summ.get("trades", 0)
         for r in rows.values():
             for p in r["periods"].values():
                 st = p["states"]
-                p["state"] = next((x for x in ("running", "paused", "failed", "empty", "blocked") if st.get(x)), "done")
+                p["state"] = next((x for x in ("running", "paused", "failed", "empty", "blocked", "held", "skipped")
+                                   if st.get(x)), "done")
                 p["done"] = st.get("done", 0)
+                pool = pooled(p.pop("summaries"))
+                p["mean_r"], p["ci95_r"] = (pool[1], 1.96 * pool[2] / math.sqrt(pool[0])) if pool else (None, None)
         q = self.queue(now, cells)
-        return {"rows": list(rows.values()), "totals": totals, "cells": len(cells), "engine": self.engine is not None,
+        return {"periods": list(PERIODS), "rows": list(rows.values()), "totals": totals, "cells": len(cells),
+                "engine": self.engine is not None,
                 "next": [c.key for c in q[:5]], "priority": self.state.get("priority", [])}
 
     def write_summary(self, now: datetime | None = None) -> Path:
@@ -284,16 +455,26 @@ class Backfill:
         lines = [f"# BACKFILL  {(now or datetime.now(UTC)):%Y-%m-%d %H:%M} UTC",
                  f"cells {g['cells']}: " + ", ".join(f"{k} {v}" for k, v in sorted(t.items())),
                  "engine: " + ("ready" if g["engine"] else "not built yet (README Phase 3) - bars are cached meanwhile"),
-                 "", "| strategy | 1M | 1Y | 5Y |", "|---|---|---|---|"]
+                 f"read: `n<{MIN_TRADES}` = too few trades to conclude anything; (mean R/trade ±95% interval): an edge "
+                 "shows only when the interval stays above 0; ! = data warning (below); "
+                 f"5Y/10Y run only where 3Y is promising (held = waiting for 3Y, skipped = 3Y not promising)",
+                 "", "| strategy | " + " | ".join(PERIODS) + " |", "|---|" + "---|" * len(PERIODS)]
+        warnings = []
         for r in g["rows"]:
             cols = []
             for p in PERIODS:
                 x = r["periods"][p]
-                if x["done"] == x["cells"]:
-                    cols.append(f"{x['r']:+.1f}R {x['trades']}tr")
+                if x["done"] and x["done"] == x["cells"] - x["states"].get("skipped", 0):
+                    ci = f" ({x['mean_r']:+.2f}R/tr ±{x['ci95_r']:.2f})" if x["mean_r"] is not None else ""
+                    cols.append(f"{x['r']:+.1f}R {x['trades']}tr{ci}" + (f" n<{MIN_TRADES}" if x["trades"] < MIN_TRADES else ""))
                 else:
                     cols.append(f"{x['done']}/{x['cells']} {x['state']}")
+                if x["warnings"]:
+                    cols[-1] += " !"
+                    warnings += [f"- {k}: {w}" for k, w in x["warnings"]]
             lines.append(f"| {r['row']} | " + " | ".join(cols) + " |")
+        if warnings:
+            lines += ["", "Data warnings (months without bars or thin ones):", *warnings]
         path = self.results_dir / "BACKFILL.md"
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text("\n".join(lines) + "\n", encoding="utf-8")

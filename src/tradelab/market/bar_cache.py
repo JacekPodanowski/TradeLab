@@ -8,8 +8,11 @@ data/bars/<broker>/<symbol>/M1/coverage.json    ranges already fetched, so weeke
                                                  are never asked for twice
 
 A built bar (M5 ... D1) is returned only when the fetched M1 range covers its whole period, so a bar is
-never half-formed. Buckets are aligned to UTC midnight; D1 = the UTC day (a strategy that needs another
-day boundary uses `prev_day` with its own rollover).
+never half-formed. M5 ... H1 are aligned to UTC hours; D1 and H4 follow the symbol's TRADING DAY
+(src/tradelab/symbols.py, control/symbols.yaml: 17:00 New York for FX, metals, index and energy CFDs,
+the UTC day for crypto), so the Sunday-evening open belongs to Monday and never becomes a 1-2 hour "day"
+of its own, and H4 lines up with the broker's chart (I-003, tools audit A-06). `load()` returns bars that
+OPEN in [start, end); a D1 bar opening on a month's last evening belongs to that month.
 
 Only missing ranges are fetched. The source is the Trader (GET /bars, the default: the Lab needs no
 broker login of its own) or the broker directly (LAB_BARS_SOURCE=broker). The cache is never put in
@@ -27,6 +30,7 @@ from datetime import datetime, timedelta, timezone
 from functools import lru_cache
 from pathlib import Path
 from typing import Protocol
+from zoneinfo import ZoneInfo
 
 from ..broker.base import TF_MINUTES, Bar
 
@@ -79,23 +83,45 @@ def _merge(ranges: list[list[float]]) -> list[list[float]]:
     return out
 
 
-def resample(m1: list[Bar], tf: str, start: datetime | None = None, end: datetime | None = None) -> list[Bar]:
-    """Build `tf` bars from M1 bars (oldest first). Only buckets fully inside [start, end) are returned."""
+@lru_cache(maxsize=4096)
+def _offset(tz: str, hour: int) -> int:
+    """UTC offset in seconds of `tz` during this UTC hour."""
+    return int(datetime.fromtimestamp(hour * 3600, UTC).astimezone(ZoneInfo(tz)).utcoffset().total_seconds())
+
+
+def bucket(t: int, tf: str, day: tuple[int, str] | None = None) -> int:
+    """The UTC open time of the `tf` bar that holds the minute starting at `t`. D1 and H4 follow the trading
+    day `day` = (closing minute, time zone); without it, or for smaller timeframes, UTC-aligned buckets."""
+    step = TF_MINUTES[tf] * 60
+    if day is None or tf not in ("H4", "D1"):
+        return t - t % step
+    close, tz = day
+    off = _offset(tz, t // 3600)
+    shifted = t + off - close * 60                                     # local time, with the day starting at 00:00
+    k = shifted - shifted % step + close * 60 - off                    # back to UTC
+    return k
+
+
+def resample(m1: list[Bar], tf: str, start: datetime | None = None, end: datetime | None = None,
+             day: tuple[int, str] | None = None, covered: datetime | None = None) -> list[Bar]:
+    """Build `tf` bars from M1 bars (oldest first): bars that open in [start, end) and end by `covered`
+    (default `end`), so a bar is never half-formed."""
     a = start.timestamp() if start else float("-inf")
     z = end.timestamp() if end else float("inf")
+    zc = covered.timestamp() if covered else z
     if tf == BASE:
         return [b for b in m1 if a <= b.time.timestamp() < z]
     step = TF_MINUTES[tf] * 60
     out: list[list] = []
     for b in m1:
         t = int(b.time.timestamp())
-        k = t - t % step
+        k = bucket(t, tf, day)
         if out and out[-1][0] == k:
             cur = out[-1]
             cur[2], cur[3], cur[4], cur[5] = max(cur[2], b.high), min(cur[3], b.low), b.close, cur[5] + b.volume
         else:
             out.append([k, b.open, b.high, b.low, b.close, b.volume])
-    return [Bar(datetime.fromtimestamp(k, UTC), o, h, lo, c, v) for k, o, h, lo, c, v in out if k >= a and k + step <= z]
+    return [Bar(datetime.fromtimestamp(k, UTC), o, h, lo, c, v) for k, o, h, lo, c, v in out if a <= k < z and k + step <= zc]
 
 
 class BarCache:
@@ -196,14 +222,19 @@ class BarCache:
                 return datetime.fromtimestamp(e, UTC)
         return at
 
-    def load(self, symbol: str, tf: str, start: datetime, end: datetime) -> list[Bar]:
-        """`tf` bars with open time in [start, end), built from M1; only bars the fetched data fully covers."""
-        end = min(end, self.covered_until(symbol, start))
-        m1, a, z = [], start.timestamp(), end.timestamp()
+    def load(self, symbol: str, tf: str, start: datetime, end: datetime, until: datetime | None = None) -> list[Bar]:
+        """`tf` bars with open time in [start, end), built from M1; only bars the fetched data fully covers
+        (a bar opening before `end` may close after it: its M1 minutes are read up to one bar past `end`, but
+        never past `until`, e.g. a backtest period's end, which the holdout follows)."""
+        from ..symbols import trading_day
+        covered = self.covered_until(symbol, start)
+        end = min(end, covered)
+        stop = min(end + timedelta(minutes=TF_MINUTES[tf]), covered, until or covered)
+        m1, a, z = [], start.timestamp(), stop.timestamp()
         y, m = start.year, start.month
-        while (y, m) <= (end.year, end.month):
+        while (y, m) <= (stop.year, stop.month):
             for t, (o, h, lo, c, v) in sorted(self._read_month(symbol, y, m).items()):
                 if a <= t < z:
                     m1.append(Bar(datetime.fromtimestamp(t, UTC), o, h, lo, c, v))
             y, m = (y + 1, 1) if m == 12 else (y, m + 1)
-        return resample(m1, tf, start, end)
+        return resample(m1, tf, start, end, day=trading_day(symbol), covered=stop)

@@ -1,8 +1,8 @@
 """The settings bundle: what the Trader should trade, sent by the Lab (PUT /bundle).
 
-It holds control/bot.yaml, control/safety.yaml, control/portfolio.yaml, the strategy files the
-portfolio uses (enabled families, without pruned versions), the broker profiles and the symbol
-groups, packed as one JSON with a sha256 over the files. The Trader validates it, keeps it as
+It holds control/bot.yaml, control/safety.yaml, control/portfolio.yaml, control/symbols.yaml (the
+symbol policy: the Trader trades only its active symbols), the strategy files the portfolio uses
+(enabled families, without pruned versions), the broker profiles and the symbol groups, packed as one JSON with a sha256 over the files. The Trader validates it, keeps it as
 "pending" and applies it at the next bar close (the next whole minute). A bad bundle is refused and
 the old one stays.
 """
@@ -45,7 +45,7 @@ def strategy_files(root: Path) -> list[str]:
 
 
 def build(root: Path) -> dict:
-    rels = list(REQUIRED) + strategy_files(root) + ["config/symbol_groups.yaml"]
+    rels = list(REQUIRED) + strategy_files(root) + ["config/symbol_groups.yaml", "control/symbols.yaml"]
     rels += sorted(p.relative_to(root).as_posix() for p in (root / "config" / "brokers").glob("*.yaml"))
     files = {rel: _read(root, rel) for rel in rels if (root / rel).exists()}
     return {"version": 1, "created_at": datetime.now(UTC).isoformat(timespec="seconds"), "files": files,

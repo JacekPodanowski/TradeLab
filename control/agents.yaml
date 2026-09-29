@@ -1,0 +1,44 @@
+# The AI side: limits and permissions (docs/AI_TEAM.md). From your answers of 2026-09-29.
+# Editable by you. The agent may read it, never loosen it.
+
+plan: pro                          # Claude Pro: cloud sessions and routines share its limits
+credits:
+  cloud_session_usd: 100           # included credit, applied automatically to cloud sessions
+  expires: 2026-11-05              # after that the plan's regular usage applies
+paid_usd_per_month: 0              # no API key, no purchased credits: stay inside the subscription
+
+manager:
+  model: opus                      # Claude Opus (currently Opus 5.5), the decider
+  effort: high                     # reasoning effort
+  gate_every_hours: 4              # Python builds the brief; the Manager wakes only for a reason
+  deep_review_at: "00:07"          # one scheduled deep review a day
+  wake_if: [needs_action, new_trusted_pattern, partner_reply, drawdown_alert, research_queue_empty]
+  max_runs_per_day: 4              # Pro's routine cap; quiet day = 1 run
+  may_do_without_asking:           # demo account only
+    - start_pause_prune_strategies   # control/portfolio.yaml
+    - research_schedule_and_jobs     # control/research.yaml, control/jobs/
+    - new_strategy_versions          # after tradelab validate passes
+    - draft_partner_messages         # z_inbox/ (the owner sends them)
+    - small_code_fixes               # tested, agent-writable paths, easy to revert (IDEAS.md "small")
+  needs_owner:
+    - foundation_code                # broker/ market/ strategy/ execution/ journal/ node/ sync/
+    - control/safety.yaml
+    - live_mode
+    - sending_partner_messages
+    - .env
+    - big_ideas                      # IDEAS.md PROPOSED -> APPROVED
+
+researcher:                        # a SUBAGENT the Manager calls (docs/AI_TEAM.md); proposes, never decides. Not built yet
+  model: sonnet                    # Claude Sonnet (currently Sonnet 5): reading and summarising, lighter on the Pro limits
+  effort: medium                   # owner, 2026-09-29: medium is enough for reading and summarising
+  max_calls_per_day: 1             # inside a Manager run, own context window
+  max_items_per_run: 3             # leads, compendium rules or formation files
+  skip_if_untested_over: 6         # untested leads + formations
+  max_new_strategies_per_week: 2   # only from confirmed formations, evidenced rules, trusted findings
+  max_live_invented_families: 3
+  keep_pdfs: false                 # links and summaries only
+formationer:                       # a Python tool in the research worker, not an agent; 0 tokens. Not built yet
+  alternate_with_backfill: true    # one backfill cell, then one formation test
+  min_occurrences: 100
+  holdout_months: 6
+  discovery: true                  # also scan for undescribed shapes -> formations/discovered/

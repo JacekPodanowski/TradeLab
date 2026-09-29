@@ -46,6 +46,22 @@ def test_connect_account_and_accounts_list(tmp_path):
     run(s, tmp=tmp_path)
 
 
+def test_accounts_list_works_with_a_wrong_account_id(tmp_path, monkeypatch):
+    async def main():
+        server = F.FakeCTraderServer()
+        monkeypatch.setenv("CTRADER_URL", await server.start())
+        env = {**ENV, "ICMARKETS_ACCOUNT_ID": "9999"}
+        try:
+            with pytest.raises(BrokerError, match="ACCOUNT_NOT_FOUND"):
+                async with open_broker("icmarkets", root=ROOT, env=env, data=tmp_path):
+                    pass
+            async with open_broker("icmarkets", root=ROOT, env=env, data=tmp_path, need_account=False) as b:
+                return await b.list_accounts()
+        finally:
+            await server.stop()
+    assert {a["account_id"] for a in asyncio.run(main())} == {"1001", "2002"}
+
+
 def test_wrong_app_secret_is_refused(tmp_path):
     async def s(b, server):
         with pytest.raises(BrokerError) as e:
@@ -112,6 +128,23 @@ def test_bars_are_decoded_closed_and_sorted(tmp_path):
         assert len(m1) == 4 * 1440                                     # Mon 12:00 .. Fri 12:00, no weekend inside
         last = await b.last_bars("EURUSD", "H1", 30)
         assert len(last) == 30 and last[-1].time + timedelta(hours=1) <= datetime.now(UTC)
+    run(s, tmp=tmp_path)
+
+
+def test_stops_attached_after_the_fill_are_read_back_or_reported_missing(tmp_path, monkeypatch):
+    from tradelab.broker.ctrader import adapter as A
+    monkeypatch.setattr(A, "STOPS_WAIT_S", 0.5)
+
+    async def s(b, server):
+        q = await b.quote("EURUSD")
+        server.stops_delay = 0.2                                        # the fill event carries no stops (I-007)
+        res = await b.place(OrderRequest("EURUSD", "buy", 0.01, sl=q.ask - 0.0050, tp=q.ask + 0.0100))
+        assert res.ok and res.code is None and res.sl is not None and res.tp is not None
+        server.stops_delay = 60                                         # the broker never attaches them
+        res = await b.place(OrderRequest("EURUSD", "buy", 0.01, sl=q.ask - 0.0050))
+        assert res.ok and res.code == "STOPS_MISSING" and res.sl is None and "stop-loss" in res.message
+        res = await b.place(OrderRequest("EURUSD", "buy", 0.01))       # no stops asked: no waiting, no code
+        assert res.ok and res.code is None and res.latency_ms < 400
     run(s, tmp=tmp_path)
 
 

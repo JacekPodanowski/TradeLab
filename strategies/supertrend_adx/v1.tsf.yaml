@@ -8,15 +8,15 @@ meta:
   created: 2026-09-28
   scope: {type: general}
   description: >
-    [GENERAL] Works on: BTCUSD, ETHUSD, NAS100, XAUUSD.
+    [GENERAL] Works on: BTCUSD, ETHUSD, NAS100, XAUUSD, XTIUSD.
     Enter when Supertrend flips direction and ADX shows a trend. Initial stop at the
     Supertrend line, which then trails the position; exit on the opposite flip.
     Holds up to 48 hours.
-  tags: [trend, volatility_stop, crypto, indices, gold]
+  tags: [trend, volatility_stop, crypto, indices, gold, oil]
   lineage: {parent: null, origin: human, changes: []}
 
 market:
-  symbols: [BTCUSD, ETHUSD, NAS100, XAUUSD]
+  symbols: [BTCUSD, ETHUSD, NAS100, XAUUSD, XTIUSD]
   timeframes: [M15, M30, H1]          # each one runs as its own track
   context_timeframes: [H4]
 
@@ -82,6 +82,10 @@ overrides:
       entry_windows: [["09:45", "15:00"]]
       flatten: {at: "15:55", before_weekend: true}
   XAUUSD:
+    session:
+      days: [mon, tue, wed, thu, fri]
+      flatten: {before_weekend: true}
+  XTIUSD:
     session:
       days: [mon, tue, wed, thu, fri]
       flatten: {before_weekend: true}

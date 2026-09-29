@@ -166,6 +166,11 @@ class Lab:
             rows, h = c.export(after)
             if h["store_id"] != store_id:
                 raise SyncError("the Trader's database changed during the download; try again")
+            if pages == 0 and after < h["acked_upto"] and self._t(role).get("gap_alerted") != store_id:
+                self._t(role)["gap_alerted"] = store_id                     # we acknowledged rows we no longer hold (A-21)
+                self.alert("LAB_HISTORY_GAP", f"{role} Trader: the Lab's journal ends at row {after}, but rows up to "
+                           f"{h['acked_upto']} were acknowledged and may be deleted on the Trader; the Lab database "
+                           "was lost or reset", role)
             stored += self.db.store(node, store_id, rows)
             pages += 1
             after = h["last_seq"]

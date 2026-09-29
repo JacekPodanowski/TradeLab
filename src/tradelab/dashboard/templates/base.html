@@ -1,4 +1,4 @@
-{% from "_macros.html" import logo, status_parts, status_kv, review_badge, med_data, med_icons, hb_state %}
+{% from "_macros.html" import logo, status_parts, mode_chip, status_kv, review_badge, med_data, med_icons, hb_state %}
 <!doctype html>
 <html lang="en">
 <head>
@@ -18,7 +18,7 @@
 <body>
 <header class="topbar">
   <div class="topbar-in">
-    <a class="logo" href="#overview" aria-label="TradeLab home">{{ logo() }}<b>TradeLab</b>{% if broker %}<small>{{ broker }}</small>{% endif %}</a>
+    <a class="logo" href="#overview" aria-label="TradeLab home">{{ logo() }}<b>TradeLab</b><small>{{ broker }}{{ mode_chip(st) }}</small></a>
 
     <nav class="main" aria-label="Main">
       {% for id, name in pages %}

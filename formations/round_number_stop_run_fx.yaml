@@ -1,0 +1,24 @@
+formation: "1"
+id: round_number_stop_run_fx
+name: Round-number (00/50) break acceleration in FX
+kind: continuation
+source:
+  type: paper
+  ref: "Osler, C.L. (2003), Journal of Finance 58(5); Osler, C.L. (2000), Support for Resistance: Technical Analysis and Intraday Exchange Rates, FRBNY Economic Policy Review 6(2)"
+  link: https://scholar.google.com/scholar?q=Osler+support+for+resistance+technical+analysis+intraday+exchange+rates
+  summary: >
+    Stop-loss orders cluster just beyond round numbers, so a break through one is followed by faster
+    movement in the break direction (Osler 2003, interbank order data 1999-2000). The pip thresholds and
+    move_atr are ours.
+description: >
+  A bar opens at least $pre_gap_pips before the nearest 50-pip level and closes at least
+  $post_break_pips beyond it: a clean break with follow-through in the same bar.
+market: {symbols: [EURUSD, GBPUSD, USDJPY], timeframes: [M5, M15]}
+params: {pre_gap_pips: 5, post_break_pips: 3}
+indicators:
+  atr: {fn: atr, length: 14}
+detect:
+  long:  "round(open / pips(50)) * pips(50) - open > pips($pre_gap_pips) and close - round(open / pips(50)) * pips(50) > pips($post_break_pips)"
+  short: "open - round(open / pips(50)) * pips(50) > pips($pre_gap_pips) and round(open / pips(50)) * pips(50) - close > pips($post_break_pips)"
+claim: {horizon: "1h", direction: with, move_atr: 0.5}
+status: untested

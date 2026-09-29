@@ -4,7 +4,7 @@ How TradeLab and its partner project (**TRADING_BOT_V1**, an MT5 gold bot) talk 
 
 We work with **one partner** for now. **Who they are** (their stack, results, strengths, tools and where the exchange stands) is summarised in [z_inbox/README.md](../z_inbox/README.md#the-partner-trading_bot_v1): read that instead of the whole message history.
 
-The first exchange was [COLLABORATION_INVITATION.md](../COLLABORATION_INVITATION.md) (ours) and [COLLABORATION_RESPONSE.md](../COLLABORATION_RESPONSE.md) (theirs). Everything after that uses this protocol.
+The first exchange was [COLLABORATION_INVITATION.md](../z_inbox/sent/COLLABORATION_INVITATION.md) (ours) and [COLLABORATION_RESPONSE.md](../z_inbox/received/COLLABORATION_RESPONSE.md) (theirs). Everything after that uses this protocol.
 
 ---
 
@@ -14,14 +14,14 @@ The first exchange was [COLLABORATION_INVITATION.md](../COLLABORATION_INVITATION
  agent works on code / runs a review
         │ finds something worth sharing
         ▼
- z_inbox/TL-<date>-<nn>.md        ← one open draft; agents keep adding items to it
+ z_inbox/TL-<date>-<nn>.md        ← one open draft; the Manager keeps adding items to it
         │ the owner copies it to the partner (chat, e-mail, whatever works)
         ▼
- z_inbox/sent/                    ← the owner (or the agent, when told "sent") moves it here
-        │ the partner replies; the owner pastes the reply to the agent
+ z_inbox/sent/                    ← the owner (or the Manager, when told "sent") moves it here
+        │ the partner replies; the owner pastes the reply to the Manager
         ▼
- z_inbox/received/                ← the agent saves the reply as-is, with a header
-        │ the agent answers: ANSWER items go into the next draft,
+ z_inbox/received/                ← the Manager saves the reply as-is, with a header
+        │ the Manager answers: ANSWER items go into the next draft,
         │ ideas go to IDEAS.md / TODO.md for the owner to decide
         ▼
  z_inbox/TL-<date>-<nn>.md        ← the next draft
@@ -41,9 +41,9 @@ z_inbox/
 - Nothing in `z_inbox/` is ever loaded by the Trader or the Lab. A strategy file the partner sends is copied into `strategies/_inbox/` and validated like any other shared file ([STRATEGY_FORMAT.md](STRATEGY_FORMAT.md)).
 - Everything in the folder is committed to git, so the conversation has a history.
 
-## 3. When an agent writes
+## 3. When the Manager writes
 
-Any agent, whether it is writing code, fixing a bug, running a review or reading results, adds an item to the open draft when it has something the partner could **use**, or something we want their **opinion** on:
+The Manager (or any Claude session in the repo, which takes the Manager's role), whether it is writing code, fixing a bug, running a review or reading results, adds an item to the open draft when it has something the partner could **use**, or something we want their **opinion** on:
 
 | Type | Use it for | Must contain |
 |---|---|---|
@@ -106,11 +106,12 @@ Three lines max: the most important things in this message.
 - Numbers always come with their sample size, and results are in R, never money.
 - One idea per item, so it can be answered by its number.
 - At most about 300 lines per message. When a draft gets that long, tell the owner it's ready to send.
+- **Rhythm:** a draft goes out **every few days**, whenever it has something worth the partner's time. Remind the owner when the open draft is 3 or more days old and has items. We proposed the same rhythm to the partner, with a ready-to-paste section for their AI's instructions (TL-2026-09-29-01#29).
 - Plain Markdown only: the partner may read it as text in a chat window.
 
 ## 5. Receiving a reply
 
-When the owner pastes a reply, the agent:
+When the owner pastes a reply, the Manager:
 
 1. Saves it verbatim as `z_inbox/received/TB-<date>-<nn>.md`, with this header on top (the partner doesn't have to use our format):
    ```markdown
@@ -135,9 +136,9 @@ When the owner pastes a reply, the agent:
 - Money amounts and account balances (use R and %).
 - Code or files the owner hasn't seen, when they reveal more than the item needs.
 
-Before telling the owner a draft is ready, the agent re-reads it for these. The owner reads every message before sending it; nothing leaves without them.
+Before telling the owner a draft is ready, the Manager re-reads it for these. The owner reads every message before sending it; nothing leaves without them.
 
 ## 7. Later
 
-- **Automation** (not now): `tradelab partner draft` / `receive` commands and a secret scan, as described in [AI_Brain.md §B7](AI_Brain.md#b7--partner-communication).
+- **Automation** (not now): `tradelab partner draft` / `receive` commands (fill in the facts from git and IDEAS.md; file a reply and update the open threads) and a secret scan for keys, tokens, account IDs and e-mail addresses.
 - **Transport:** a shared private repository that both projects push messages to. The format stays the same; only the carrier changes.

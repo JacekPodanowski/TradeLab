@@ -1,0 +1,24 @@
+formation: "1"
+id: pin_bar_rejection
+name: Pin bar (hammer / shooting star) at a 20-bar extreme
+kind: reversal
+source:
+  type: book
+  ref: "Nison, S. (1991), Japanese Candlestick Charting Techniques (hammer, shooting star); Caginalp, G. & Laurent, H. (1998), The predictive power of price patterns, Applied Mathematical Finance 5(3-4)"
+  link: https://doi.org/10.1080/135048698334637
+  summary: >
+    Caginalp & Laurent found some candlestick reversal patterns predictive on S&P 500 stocks 1992-1996;
+    Marshall et al. (2006, see engulfing_at_extreme) did not. Mixed evidence; the long-wick rejection at
+    an extreme is the variant most used by intraday traders. Thresholds are ours.
+description: >
+  A bar at least 1 ATR tall that makes a new 20-bar low with a lower wick of at least two thirds of
+  its range. Mirror at a 20-bar high.
+market: {symbols: [XAUUSD, NAS100, EURUSD, GBPUSD, USDJPY, BTCUSD], timeframes: [M15, H1]}
+params: {n: 20, wick: 0.66}
+indicators:
+  atr: {fn: atr, length: 14}
+detect:
+  long:  "low <= lowest(low, $n) and high - low > atr and min(open, close) - low > $wick * (high - low)"
+  short: "high >= highest(high, $n) and high - low > atr and high - max(open, close) > $wick * (high - low)"
+claim: {horizon_bars: 5, direction: with, move_atr: 0.5, probability: 0.5}
+status: untested

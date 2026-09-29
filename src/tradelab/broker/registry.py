@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import importlib
 import os
+from dataclasses import replace
 from pathlib import Path
 from typing import Mapping
 
@@ -32,6 +33,9 @@ def create_broker(profile: BrokerProfile, data: Path | None = None) -> Broker:
 def open_broker(name: str | None = None, *, backup: bool = False, root: Path | None = None,
                 env: Mapping[str, str] | None = None, data: Path | None = None,
                 need_account: bool = True) -> Broker:
-    """A not-yet-connected Broker; use `async with open_broker() as b:`."""
+    """A not-yet-connected Broker; use `async with open_broker() as b:`. need_account=False
+    (listing the accounts) ignores <PREFIX>_ACCOUNT_ID, so a wrong ID can't block the command that finds the right one."""
     profile = load_profile(name or broker_name(backup, env), root, env).require(need_account)
+    if not need_account:
+        profile = replace(profile, account_id="")
     return create_broker(profile, data)

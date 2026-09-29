@@ -1,0 +1,25 @@
+formation: "1"
+id: breakout_retest_pd_level
+name: Breakout of the previous day's high/low, retest holds
+kind: continuation
+source:
+  type: paper
+  ref: "Osler, C.L. (2000), Support for Resistance: Technical Analysis and Intraday Exchange Rates, FRBNY Economic Policy Review 6(2); Bulkowski (2005) on throwbacks and pullbacks"
+  link: https://www.newyorkfed.org/research/epr/00v06n2/0007osle.html
+  summary: >
+    Osler: support and resistance levels published by FX firms predicted intraday trend interruptions
+    better than chance (1996-1998). That a broken level then acts from the other side (role reversal)
+    is practitioner lore that Bulkowski measures on daily stocks; the intraday version is ours.
+description: >
+  The close broke above the previous FX day's high 2-$max_bars bars ago; this bar dips back to within
+  $tol_atr ATR of that high and closes above it, up. Mirror at the previous day's low.
+market: {symbols: [EURUSD, GBPUSD, USDJPY, XAUUSD, NAS100], timeframes: [M15], context_timeframes: [D1]}
+params: {max_bars: 16, tol_atr: 0.2}
+indicators:
+  atr: {fn: atr, length: 14}
+  pd:  {fn: prev_day, rollover: "17:00", timezone: America/New_York}
+detect:
+  long:  "between(bars_since(cross_above(close, pd.high)), 2, $max_bars) and low <= pd.high + $tol_atr * atr and close > pd.high and close > open"
+  short: "between(bars_since(cross_below(close, pd.low)), 2, $max_bars) and high >= pd.low - $tol_atr * atr and close < pd.low and close < open"
+claim: {horizon: "4h", direction: with, move_atr: 1.0}
+status: untested

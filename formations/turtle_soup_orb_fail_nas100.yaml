@@ -1,0 +1,26 @@
+formation: "1"
+id: turtle_soup_orb_fail_nas100
+name: Failed NY opening-range breakout on NAS100 ("turtle soup")
+kind: reversal
+source:
+  type: book
+  ref: "Raschke, L.B. & Connors, L.A. (1996), Street Smarts: High Probability Short-Term Trading Strategies, the Turtle Soup setup"
+  link: null
+  summary: >
+    Fade a break past a recent extreme (originally the Turtles' 20-day level), betting that it fails. No
+    published hit rate. Applying it to the 5-minute opening range is ours; the opposite hypothesis to
+    nas100_orb_breakout.
+description: >
+  After the 09:30-09:35 range completes, a later bar trades beyond it and closes back inside on a body
+  of at least $min_body_atr ATR.
+market: {symbols: [NAS100], timeframes: [M5]}
+session: {timezone: America/New_York, windows: [["09:40", "11:30"]]}
+params: {range_minutes: 5, min_body_atr: 0.1}
+indicators:
+  atr: {fn: atr, length: 14}
+  orb: {fn: session_range, start: "09:30", minutes: $range_minutes}
+detect:
+  long:  "orb.complete and low < orb.low and close > orb.low and close - open > $min_body_atr * atr"
+  short: "orb.complete and high > orb.high and close < orb.high and open - close > $min_body_atr * atr"
+claim: {horizon: "2h", direction: with, move_atr: 1.0}
+status: untested

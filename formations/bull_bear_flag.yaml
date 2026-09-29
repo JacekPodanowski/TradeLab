@@ -1,0 +1,25 @@
+formation: "1"
+id: bull_bear_flag
+name: Flag after an impulse (continuation)
+kind: continuation
+source:
+  type: book
+  ref: "Bulkowski, T.N. (2005), Encyclopedia of Chart Patterns, 2nd ed., Wiley: flags and pennants"
+  link: https://thepatternsite.com/Flags.html
+  summary: >
+    A flag is a short, tight consolidation after a steep move; Bulkowski's daily US-stock statistics
+    rank flags among the more reliable continuation patterns, but also report that many break the
+    other way. Daily stocks only; the intraday version and the thresholds are ours.
+description: >
+  A pole: the close $flag bars ago is at least $pole_atr ATR beyond the close $pole_start bars ago.
+  A flag: the last $flag bars stay within $flag_atr ATR and give back less than half the pole. The
+  current bar closes beyond the flag.
+market: {symbols: [XAUUSD, NAS100, EURUSD, GBPUSD, USDJPY, BTCUSD, XTIUSD], timeframes: [M15, H1]}
+params: {flag: 5, pole_start: 15, pole_atr: 3.0, flag_atr: 1.5}
+indicators:
+  atr: {fn: atr, length: 14}
+detect:
+  long:  "close[$flag] - close[$pole_start] > $pole_atr * atr and highest(high, $flag)[1] - lowest(low, $flag)[1] < $flag_atr * atr and lowest(low, $flag)[1] > close[$flag] - 0.5 * (close[$flag] - close[$pole_start]) and close > highest(high, $flag)[1]"
+  short: "close[$pole_start] - close[$flag] > $pole_atr * atr and highest(high, $flag)[1] - lowest(low, $flag)[1] < $flag_atr * atr and highest(high, $flag)[1] < close[$flag] + 0.5 * (close[$pole_start] - close[$flag]) and close < lowest(low, $flag)[1]"
+claim: {horizon_bars: 10, direction: with, move_atr: 1.5}
+status: untested

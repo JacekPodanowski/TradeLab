@@ -1,0 +1,28 @@
+formation: "1"
+id: nas100_opening_gap_fill
+name: NAS100 small opening gap fills during the session
+kind: reversal
+source:
+  type: practitioner
+  ref: "Gap-fill lore of index day traders; Bulkowski, gap statistics on daily US stocks (thepatternsite.com, Gaps)"
+  link: https://thepatternsite.com/Gaps.html
+  summary: >
+    The common claim is that small opening gaps usually fill the same day while large ones run
+    (gap-and-go). No peer-reviewed index study was checked. The size bands and horizon are ours;
+    large gaps are left to nas100_orb_breakout.
+description: >
+  At the 09:35 New York bar, the cash-session open (the 09:30 price) sits between $min_gap and $max_gap
+  daily ATR away from the previous 16:00 close; the detected side is toward the previous close.
+market: {symbols: [NAS100], timeframes: [M5], context_timeframes: [D1]}
+session: {timezone: America/New_York, windows: [["09:35", "09:35"]]}
+params: {min_gap: 0.1, max_gap: 0.4}
+indicators:
+  atr:     {fn: atr, length: 14}
+  atr_d:   {fn: atr, length: 14, tf: D1}
+  p_open:  {fn: price_at, time: "09:30", field: close}
+  p_close: {fn: price_at, time: "16:00", day_offset: -1, field: close}
+detect:
+  long:  "time_is(\"09:35\") and between(p_close - p_open, $min_gap * atr_d, $max_gap * atr_d)"
+  short: "time_is(\"09:35\") and between(p_open - p_close, $min_gap * atr_d, $max_gap * atr_d)"
+claim: {horizon: "6h", direction: with, move_atr: 2.0, probability: 0.6}
+status: untested

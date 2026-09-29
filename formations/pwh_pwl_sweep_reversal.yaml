@@ -1,0 +1,26 @@
+formation: "1"
+id: pwh_pwl_sweep_reversal
+name: Previous-week high/low sweep and reversal
+kind: reversal
+source:
+  type: lead
+  ref: "Our extension of Osler (2003) stop clustering from the daily to the weekly high/low"
+  link: null
+  summary: >
+    If stops cluster beyond the previous day's extremes, older and more visible extremes should hold
+    more. A hypothesis only: no study of weekly levels. "Last week" is approximated by the last 5
+    completed D1 (UTC) bars.
+description: >
+  Price trades beyond the highest high / lowest low of the last 5 completed days and closes back inside
+  on a body of at least $min_body_atr ATR.
+market: {symbols: [EURUSD, GBPUSD, USDJPY, XAUUSD], timeframes: [M15, H1], context_timeframes: [D1]}
+params: {lookback_days: 5, min_body_atr: 0.15}
+indicators:
+  atr: {fn: atr, length: 14}
+  pwh: {fn: highest, source: high, length: $lookback_days, tf: D1}
+  pwl: {fn: lowest, source: low, length: $lookback_days, tf: D1}
+detect:
+  long:  "low < pwl and close > pwl and close - open > $min_body_atr * atr"
+  short: "high > pwh and close < pwh and open - close > $min_body_atr * atr"
+claim: {horizon: "2d", direction: with, move_atr: 1.5}
+status: untested

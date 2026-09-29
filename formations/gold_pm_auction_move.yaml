@@ -1,0 +1,25 @@
+formation: "1"
+id: gold_pm_auction_move
+name: Gold LBMA PM auction (15:00 London), the first move continues
+kind: flow
+source:
+  type: paper
+  ref: "Caminschi, A. & Heaney, R. (2014), Fixing a Leaky Fixing: Short-Term Market Reactions to the London PM Gold Price Fixing, Journal of Futures Markets 34(11)"
+  link: https://doi.org/10.1002/fut.21636
+  summary: >
+    Gold futures and GLD (2010-2012) moved significantly in the first minutes after the PM fixing began,
+    in the direction of the eventual fix, before its result was public. The fixing became the
+    LBMA/ICE auction in 2015, which may have removed the leak: that is what this tests. Thresholds ours.
+description: >
+  On the London 15:15 M5 bar: the 15:00-15:15 move exceeded $react_atr ATR; the detected side follows it.
+market: {symbols: [XAUUSD], timeframes: [M5]}
+session: {timezone: Europe/London, windows: [["15:15", "15:15"]]}
+params: {react_atr: 1.0}
+indicators:
+  atr:    {fn: atr, length: 14}
+  p_1500: {fn: price_at, time: "15:00", field: close}
+detect:
+  long:  "time_is(\"15:15\") and close - p_1500 > $react_atr * atr"
+  short: "time_is(\"15:15\") and p_1500 - close > $react_atr * atr"
+claim: {horizon: "1h", direction: with, move_atr: 0.5}
+status: untested

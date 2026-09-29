@@ -137,6 +137,63 @@ def test_context_timeframes_use_only_closed_bars():
         assert ema_h1[i] == full_h1[j] or (math.isnan(ema_h1[i]) and math.isnan(full_h1[j]))
 
 
+def test_a_lookback_on_a_context_value_steps_back_on_its_own_timeframe():
+    ind = {**load(ROOT / "strategies/london_breakout/v1.tsf.yaml")["indicators"], "e4": {"fn": "ema", "length": 5, "tf": "H4"}}
+    doc = mini(**{"market.context_timeframes": ["H1", "D1", "H4"], "indicators": ind})
+    base = synthetic.m1("EURUSD", days=20)
+    data = {tf: synthetic.resample(base, tf) for tf in ("M5", "H1", "H4", "D1")}
+    tr = Track(doc, "EURUSD", "M5")
+    tr.prepare(data)
+    h4, m5 = data["H4"], data["M5"]
+    full = I.ema(h4, length=5)["value"]
+    nodes = [tr._c("e4[1]", "t"), tr._c("e4 > e4[1]", "t")]                  # kept alive: the env caches by id(node)
+    back, rising = (n.cached(tr.env) for n in nodes)
+    for i in range(2000, 2300):
+        j = np.searchsorted(h4.close_time, m5.close_time[i], side="right") - 1
+        assert back[i] == full[j - 1]                                          # the H4 bar before, not the M5 bar before
+    assert np.nansum(rising) > 0.3 * np.sum(~np.isnan(rising))               # was true on 1 bar in 48 (A-19)
+    with pytest.raises(SpecError, match="lookback over another timeframe"):
+        tr._c("(e4 - close)[1]", "t")
+
+
+def test_the_trading_day_leaves_no_sunday_stub_and_yesterday_on_monday_is_friday(tmp_path):
+    """I-003 / A-06 / A-18 on synthetic FX data with the real week (Sunday 17:00 NY -> Friday 17:00 NY)."""
+    from tradelab.symbols import trading_day
+    data = synthetic.data_for("EURUSD", ("M30", "D1"), days=21)
+    m30, d1 = data["M30"], data["D1"]
+    ny = m30.close_local("America/New_York")
+    assert ((ny.weekday == 6) & (ny.minute > 17 * 60)).any() and not (ny.weekday == 5).any()   # Sunday evening, no Saturday
+    hours = np.diff(d1.time) / 3600
+    assert set(np.round(hours).tolist()) <= {24.0, 71.0, 72.0, 73.0}         # whole days; Fri -> Mon (DST weekends +-1 h)
+    assert d1.close_local("America/New_York").minute.tolist() == [17 * 60] * len(d1)
+    # prev_day without a rollover follows the trading day: on Monday it is Friday's candle
+    doc = mini(**{"indicators": {**load(ROOT / "strategies/london_breakout/v1.tsf.yaml")["indicators"],
+                                 "pd": {"fn": "prev_day"}}})
+    tr = Track(doc, "EURUSD", "M30")
+    tr.prepare({**synthetic.data_for("EURUSD", ("M5", "M30", "H1"), days=21), "D1": d1})
+    lt = tr.main.close_local("America/New_York")
+    d1_ny = d1.close_local("America/New_York")
+    checked = 0
+    for mon in [i for i in range(len(tr.main)) if lt.weekday[i] == 0 and lt.minute[i] == 10 * 60]:
+        fris = [j for j in range(len(d1)) if d1.close_time[j] <= tr.main.close_time[mon] and d1_ny.weekday[j] == 4]
+        if fris:                                                              # the first Monday of the data has no Friday
+            assert tr.env.series["pd.high"][mon] == d1.high[fris[-1]] and tr.env.series["pd.low"][mon] == d1.low[fris[-1]]
+            checked += 1
+    assert checked >= 2
+    # price_at one trading day back on a Monday is Friday's 16:00 close (the Sunday evening doesn't count)
+    pc = I.price_at(m30, time="16:00", day_offset=-1, timezone="America/New_York")["value"]
+    mondays = [i for i in range(len(m30)) if ny.weekday[i] == 0 and ny.minute[i] == 10 * 60]
+    for mon30 in mondays[1:]:
+        fri16 = max(i for i in range(mon30) if ny.weekday[i] == 4 and ny.minute[i] == 16 * 60)
+        assert pc[mon30] == m30.close[fri16]
+    assert len(mondays) >= 3
+    # the rule can be overridden per symbol in control/symbols.yaml
+    (tmp_path / "control").mkdir()
+    (tmp_path / "control/symbols.yaml").write_text("trading_day: {default: {close: '16:00', timezone: Europe/London}}\n")
+    assert trading_day("EURUSD", tmp_path) == (16 * 60, "Europe/London") and trading_day("BTCUSD", tmp_path) == (0, "UTC")
+    assert trading_day("EURUSD", ROOT) == (17 * 60, "America/New_York")
+
+
 # ---------------- the library ----------------
 def test_the_whole_library_validates():
     reports = validate_paths([ROOT / "strategies"])
@@ -366,6 +423,38 @@ def test_exits_flatten_time_and_signal():
     assert [a.reason for a in tr.manage(j, old)] == ["TIME"]
 
 
+@pytest.mark.parametrize("family, tf, fires, not_yet", [
+    ("rsi2_reversion", "M30", 16 * 60 + 30, 16 * 60),        # flatten.at 16:45 NY: the 16:30 close, not 17:00
+    ("rsi2_reversion", "H1", 16 * 60, 15 * 60),
+    ("ema_pullback", "H1", 16 * 60, 15 * 60),                # before_weekend only: Friday 16:45 NY -> the 16:00 close
+    ("ema_pullback", "M15", 16 * 60 + 45, 16 * 60 + 30),
+])
+def test_a_cutoff_fires_on_the_last_bar_that_closes_before_it(family, tf, fires, not_yet):
+    doc = load(ROOT / f"strategies/{family}/v1.tsf.yaml")
+    tr = Track(doc, "EURUSD", tf, digits=5)
+    tr.prepare(synthetic.data_for("EURUSD", tr.needed_tfs(), days=20))
+    ny = tr.main.close_local("America/New_York")
+    for minute, want in ((fires, True), (not_yet, False)):
+        i = next(k for k in range(50, len(tr.main)) if ny.weekday[k] == 4 and ny.minute[k] == minute)
+        p = Position("long", 1.1, 1.0, None, 1.0, i - 1, float(tr.main.close_time[i - 1]))
+        assert ("FLATTEN" in [a.reason for a in tr.manage(i, p)]) is want, (minute, want)
+
+
+def test_the_mirror_test_counts_signals_on_their_own(monkeypatch):
+    """1,000 rejections and 10 signals; 2 signals differ = 0.4% of all decisions (the old limit passed it), 20% of signals."""
+    from types import SimpleNamespace as D
+    from tradelab.strategy import engine
+    doc = load(ROOT / "strategies/london_breakout/v1.tsf.yaml")
+    data = synthetic.data_for("EURUSD", ("M5", "H1", "D1"), days=10)
+    rej = [D(i=i, side="long", outcome="rejected", code="F") for i in range(1000)]
+    sig = [D(i=1000 + i, side="long", outcome="signal", code="") for i in range(10)]
+    mirrored = rej + sig[:8] + [D(i=1008, side="long", outcome="rejected", code="F"), D(i=1009, side="long", outcome="rejected", code="F")]
+    runs = iter([rej + sig, [D(i=d.i, side="short", outcome=d.outcome, code=d.code) for d in mirrored]])
+    monkeypatch.setattr(engine.Track, "scan", lambda self, start=0: next(runs))
+    res = mirror_test(doc, "EURUSD", "M5", data)
+    assert res.signals == 10 and len(res.mismatches) / res.compared < 0.005 and not res.ok
+
+
 # ---------------- rounding ----------------
 def test_tp_rounds_away_from_entry_so_rr_never_shrinks():
     entry, sl = 1.10003, 1.09853
@@ -398,3 +487,49 @@ def test_bad_indicator_arguments_are_schema_errors():
     doc = mini(**{"indicators.atr": {"fn": "atr", "length": 0}})
     with pytest.raises(SpecError):
         Track(doc, "EURUSD", "M5").prepare(synthetic.data_for("EURUSD", ("M5", "H1", "D1"), days=5))
+
+
+# ---------------- calendar functions (I-009) ----------------
+def _cal_env(dates, tz="UTC"):
+    """An env whose bars close at noon local time on each date (as the engine builds it from close_local)."""
+    from tradelab.strategy.series import local_time
+    from zoneinfo import ZoneInfo
+    from datetime import datetime
+    t = np.array([datetime.fromisoformat(d + "T12:00").replace(tzinfo=ZoneInfo(tz)).timestamp() for d in dates])
+    lt = local_time(t, tz)
+    return Env({"close": np.ones(len(t))}, len(t), minute=lt.minute, weekday=lt.weekday, day=lt.day)
+
+
+def _cal(text, env):
+    return evaluate(compile_expr(text, Scope(series={"close"})), env).tolist()
+
+
+def test_calendar_functions_across_month_and_year_ends():
+    env = _cal_env(["2026-01-29", "2026-01-30", "2026-01-31", "2026-02-02", "2025-12-31", "2024-02-29"])
+    assert _cal("day_of_month()", env) == [29, 30, 31, 2, 31, 29]
+    # Jan 2026: Thu 29 -> Fri 30 is the last weekday; Sat 31 is after it; Dec 31 2025 is a Wednesday (last weekday)
+    assert _cal("trading_days_to_month_end()", env)[:3] == [1, 0, 0]
+    assert _cal("trading_days_to_month_end()", env)[4:] == [0, 0]                  # a leap day that is the last weekday
+    opex = _cal_env(["2026-09-18", "2026-09-11", "2026-09-25", "2026-10-16", "2026-10-30"])
+    assert _cal("nth_weekday(3, fri)", opex) == [1, 0, 0, 1, 0]                 # third Fridays: Sep 18, Oct 16
+    assert _cal("nth_weekday(-1, fri)", opex) == [0, 0, 1, 0, 1]                # last Fridays: Sep 25, Oct 30
+    gotobi = _cal("day_of_month() == 5 or day_of_month() == 10 or trading_days_to_month_end() == 0",
+                  _cal_env(["2026-03-05", "2026-03-06", "2026-03-10", "2026-03-31"], "Asia/Tokyo"))
+    assert gotobi == [1, 0, 1, 1]
+    for bad in ("nth_weekday(6, fri)", "nth_weekday(3, friday)", "day_of_month(1)"):
+        with pytest.raises(ExprError):
+            compile_expr(bad, Scope(series={"close"}))
+    assert all(math.isnan(x) for x in _cal("day_of_month()", env_of(close=[1.0, 2.0])))   # no date known -> unknown
+
+
+def test_calendar_functions_use_the_local_date_of_the_bar_close():
+    """23:30 New York on Jan 30 is already Jan 31 in UTC: the strategy's own time zone decides the day."""
+    doc = mini(**{"session.timezone": "America/New_York"})
+    tr = Track(doc, "EURUSD", "M5")
+    tr.prepare(synthetic.data_for("EURUSD", tr.needed_tfs(), days=40))
+    dom = tr._c("day_of_month()", "t")
+    v = dom.cached(tr.env)
+    ny = tr.main.close_local("America/New_York")
+    utc = tr.main.close_local("UTC")
+    i = next(k for k in range(len(tr.main)) if ny.day[k] != utc.day[k])
+    assert v[i] == float(np.datetime64(int(ny.day[i]), "D").astype(object).day)

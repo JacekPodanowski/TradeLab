@@ -1,32 +1,29 @@
-{% set total_orders = h.orders_ok + h.orders_rejected %}
+{% from "_macros.html" import empty_row %}
+{% set total_orders = none if h.orders_ok is none else h.orders_ok + h.orders_rejected %}
 {% set gap_s = h.gaps | sum(attribute="duration_s") %}
 <section data-view="health">
   <div class="page-h"><div><h1>Health</h1><p>Last {{ h.window_days or 7 }} days</p></div></div>
   <div class="grid g-hero">
-    <div class="card tile hero"><div class="label">Uptime</div><div class="value">{{ "%.1f" | format(h.uptime_pct) }}%</div><div class="delta">{{ h.window_days or 7 }} days</div></div>
-    <div class="card tile"><div class="label">Offline gaps</div><div class="value">{{ h.gaps | length }}</div><div class="delta">{{ gap_s | duration }} total</div></div>
-    <div class="card tile"><div class="label">Reconnects</div><div class="value">{{ h.reconnects }}</div><div class="delta">{% if not h.reconnects_manual %}all automatic{% else %}{{ h.reconnects_manual }} manual{% endif %}</div></div>
-    <div class="card tile"><div class="label">Orders</div><div class="value">{{ total_orders }}</div><div class="delta">{{ h.orders_rejected }} rejected ({{ "%.1f" | format(100 * h.orders_rejected / total_orders if total_orders else 0) }}%)</div></div>
+    <div class="card tile hero"><div class="label">Uptime</div><div class="value">{{ h.uptime_pct | pct }}</div><div class="delta">{{ h.window_days or 7 }} days</div></div>
+    <div class="card tile"><div class="label">Offline gaps</div><div class="value">{{ h.gaps | length if h.uptime_pct is not none else "—" }}</div><div class="delta">{% if h.uptime_pct is none %}No data{% else %}{{ gap_s | duration }} total{% endif %}</div></div>
+    <div class="card tile"><div class="label">Reconnects</div><div class="value">{{ h.reconnects | num }}</div><div class="delta">{% if h.reconnects is none %}No data{% elif not h.reconnects_manual %}all automatic{% else %}{{ h.reconnects_manual }} manual{% endif %}</div></div>
+    <div class="card tile"><div class="label">Orders</div><div class="value">{{ total_orders | num }}</div><div class="delta">{% if total_orders is none %}No data{% else %}{{ h.orders_rejected }} rejected ({{ "%.1f" | format(100 * h.orders_rejected / total_orders if total_orders else 0) }}%){% endif %}</div></div>
     <div class="card tile"><div class="label">Last publish</div>
       {% if h.last_publish %}<div class="value">{{ h.last_publish.at | hm }}</div><div class="delta">{{ h.last_publish.at | relday(now) }} · <span class="num">{{ h.last_publish.commit }}</span></div>
-      {% else %}<div class="value">–</div><div class="delta">never</div>{% endif %}</div>
+      {% else %}<div class="value">—</div><div class="delta">{{ "never" if sample else "No data" }}</div>{% endif %}</div>
   </div>
   <div class="grid g-two">
     <div class="card"><div class="card-h"><h2>Offline gaps</h2><span class="hint">sleep, hibernation, restarts</span></div>
-      {% if h.gaps %}
       <div class="tbl-wrap"><table>
         <thead><tr><th>Start (UTC)</th><th class="r">Duration</th><th class="r">Positions</th><th>Handled</th></tr></thead>
-        <tbody>{% for g in h.gaps %}<tr><td class="num">{{ g.start | daytime }}</td><td class="r num">{{ g.duration_s | duration }}</td><td class="r num">{{ g.positions }}</td><td class="muted">{{ g.handled }}</td></tr>{% endfor %}</tbody>
+        <tbody>{% for g in h.gaps %}<tr><td class="num">{{ g.start | daytime }}</td><td class="r num">{{ g.duration_s | duration }}</td><td class="r num">{{ g.positions }}</td><td class="muted">{{ g.handled }}</td></tr>{% else %}{{ empty_row(4) }}{% endfor %}</tbody>
       </table></div>
-      {% else %}<div class="empty-state">No offline gaps.</div>{% endif %}
     </div>
     <div class="card"><div class="card-h"><h2>Errors</h2><span class="hint">grouped by type</span></div>
-      {% if h.errors %}
       <div class="tbl-wrap"><table>
         <thead><tr><th>Code</th><th class="r">Count</th><th>Last</th><th>Example</th></tr></thead>
-        <tbody>{% for e in h.errors %}<tr><td class="num">{{ e.code }}</td><td class="r num">{{ e.count }}</td><td class="num muted">{{ e.last | daytime }}</td><td class="muted">{{ e.example }}</td></tr>{% endfor %}</tbody>
+        <tbody>{% for e in h.errors %}<tr><td class="num">{{ e.code }}</td><td class="r num">{{ e.count }}</td><td class="num muted">{{ e.last | daytime }}</td><td class="muted">{{ e.example }}</td></tr>{% else %}{{ empty_row(4) }}{% endfor %}</tbody>
       </table></div>
-      {% else %}<div class="empty-state">No errors.</div>{% endif %}
     </div>
   </div>
 </section>
