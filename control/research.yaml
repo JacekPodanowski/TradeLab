@@ -5,9 +5,10 @@
 # A window's `state` defaults to the opposite of `default` (with default on, windows are quiet hours).
 # A window ending before it starts (22:00-02:00) runs past midnight; "24:00" is allowed.
 # override: {state: on|off, until: <local time>} | {state, set_at} (lasts until the next scheduled change) | null.
+# why: meditate marks the panel's 2-hour meditation (research and other heavy work paused, with a countdown).
 
 timezone: Europe/Warsaw
 default: "on"
 windows: []
 once: []
-override: {state: "on", set_at: "2026-09-29T12:05"}
+override: {state: "off", until: "2026-09-29T15:18:51", why: meditate}
