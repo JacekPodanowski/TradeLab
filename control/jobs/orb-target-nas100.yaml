@@ -1,0 +1,7 @@
+# T-07's first real job: is the 10R target still best on NAS100 after costs? (docs/RESEARCH.md example)
+job: sweep
+question: "Is index_orb's 10R target still best on NAS100 M5 after costs, against 2R, 3R and 5R?"
+strategies: [index_orb@v1]
+symbols: [NAS100]
+periods: [1Y]
+params: {rr: [2, 3, 5, 10]}

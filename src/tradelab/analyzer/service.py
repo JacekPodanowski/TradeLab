@@ -1,0 +1,102 @@
+"""The `analyzer` service: runs on the schedule in control/bot.yaml (UTC).
+
+- BRIEF every `brief_every_hours` at :`brief_minute` (03:45, 07:45 ... 23:45: 15 min after each journal pull,
+  15 min before each Manager review)
+- everything at `analyze_at` (22:15)
+- a run the PC slept through happens once on wake: at start, and whenever the loop notices it missed one
+"""
+from __future__ import annotations
+
+import json
+import logging
+import os
+import threading
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+from . import load
+from .clean import iso, ts
+
+log = logging.getLogger("tradelab.analyzer")
+UTC = timezone.utc
+
+
+def slots(sched: dict) -> tuple[list[tuple[int, int]], tuple[int, int]]:
+    """(brief times, nightly time) as (hour, minute)."""
+    every = int(sched.get("brief_every_hours", 4))
+    minute = int(sched.get("brief_minute", 45))
+    briefs = [(h, minute) for h in range(24) if (h + 1) % every == 0]
+    hh, mm = str(sched.get("analyze_at", "22:15")).split(":")
+    return briefs, (int(hh), int(mm))
+
+
+def last_due(times: list[tuple[int, int]], now: datetime) -> datetime:
+    """The most recent scheduled moment at or before `now`."""
+    best = None
+    for back in (0, 1):
+        day = (now - timedelta(days=back)).date()
+        for h, mi in times:
+            t = datetime(day.year, day.month, day.day, h, mi, tzinfo=UTC)
+            if t <= now and (best is None or t > best):
+                best = t
+    return best
+
+
+def next_due(times: list[tuple[int, int]], now: datetime) -> datetime:
+    return min(datetime(d.year, d.month, d.day, h, mi, tzinfo=UTC)
+               for d in (now.date(), (now + timedelta(days=1)).date()) for h, mi in times
+               if datetime(d.year, d.month, d.day, h, mi, tzinfo=UTC) > now)
+
+
+def due(root: Path, data: Path, now: datetime) -> str | None:
+    """'nightly', 'brief' or None, from the schedule and the last runs in data/analyzer/run.json."""
+    briefs, nightly = slots(load.schedule(root))
+    try:
+        run = json.loads((data / "analyzer" / "run.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        run = {}
+    last_any = ts(run.get("at"))
+    last_night = ts(run.get("last_nightly"))
+    if last_night is None or last_night < last_due([nightly], now):
+        return "nightly"
+    if last_any is None or last_any < last_due(briefs, now):
+        return "brief"
+    return None
+
+
+def worker(root: Path, data: Path, env=None, stop: threading.Event | None = None, poll_s: float = 30.0) -> None:
+    from ..sync.labdb import LabDB, db_url
+    from .run import run
+    env = os.environ if env is None else env
+    stop = stop or threading.Event()
+    db = LabDB(db_url(env, data))
+    while not stop.is_set():
+        now = datetime.now(UTC)
+        kind = due(root, data, now)
+        if kind:
+            try:
+                run(root, db.engine, kind=kind, data=data)
+            except Exception:                                  # the service must keep its schedule
+                log.exception("analyzer run (%s)", kind)
+                _mark_failed(data, now, kind)
+        briefs, nightly = slots(load.schedule(root))
+        _heartbeat(data, now, min(next_due(briefs, now), next_due([nightly], now)))
+        stop.wait(poll_s)
+
+
+def _heartbeat(data: Path, now: datetime, nxt: datetime) -> None:
+    p = data / "analyzer" / "worker.json"
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps({"updated_at": iso(now), "next": iso(nxt)}), encoding="utf-8")
+
+
+def _mark_failed(data: Path, now: datetime, kind: str) -> None:
+    """A failed run counts as done for this slot (no retry loop every 30 s); the panel shows the error."""
+    p = data / "analyzer" / "run.json"
+    try:
+        run = json.loads(p.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        run = {}
+    run.update(at=iso(now), kind=kind, error=True, **({"last_nightly": iso(now)} if kind == "nightly" else {}))
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(run), encoding="utf-8")

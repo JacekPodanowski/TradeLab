@@ -1,0 +1,407 @@
+"""The backtester (README Phase 3): one strategy track over the Lab's M1 history, one month at a time.
+
+    engine = BackfillEngine()
+    state = engine.start(path, "EURUSD", "M15", start, end, warmup)       # warmup = {tf: [Bar]} before the period
+    state = engine.run_month(state, {"M15": [...], "H1": [...], "M1": [...]})   # JSON in, JSON out, per month
+    summary = engine.finish(state)                                          # {r, trades, pf, max_dd_r, sd_r, ...}
+
+It implements the `Engine` protocol of research/backfill.py and runs the Trader's own strategy code
+(strategy.engine.Track), acting on it the way the Trader does (execution/trading.py). On every bar:
+  1. at the bar's OPEN: the closes and the entries decided at the previous close fill (a market order at the
+     next price, never at the signal bar's close; a fill already beyond its stop or target is skipped and
+     counted);
+  2. inside the bar: the stops and targets (backtest/fills.py: bid bars, the cost model, M1 when the bar
+     touches both, the stop first when one minute does);
+  3. at the bar's CLOSE: `manage()` for every open position (close at the next open, or move SL/TP), then
+     `entry()`; a signal becomes an order for the next bar's open.
+R is measured from the fill to the first stop, net of spread, commission and slippage (execution/costs.py).
+Every trade also carries its shadow outcomes, what management added or cost: static_bracket = the first SL
+and TP untouched, held until one fills (none without a first TP: that would be buy-and-hold); no_manage = the same bracket with the strategy's own exits (time
+exit, flatten, exit signal) but no stop or target moves. Both keep running after the real trade closes.
+
+The state keeps only the last N bars per timeframe (N from the warm-up plan) plus the bars not processed
+yet: a main bar is processed once the month's M1 covers it, so a D1 bar opening on a month's last evening
+waits for the next month. Positions, pending orders and the trade list live in the state as well, so a
+month checkpoint gives exactly the result of one run.
+"""
+from __future__ import annotations
+
+import math
+import statistics
+from datetime import datetime, timezone
+from pathlib import Path
+
+import numpy as np
+
+from ..broker.base import Bar
+from ..execution.costs import Costs, costs_for
+from ..strategy import synthetic
+from ..strategy.engine import InsufficientData, Position, Track, _full
+from ..strategy.series import BarSeries
+from ..strategy.spec import SpecError, load, track_doc
+from ..symbols import trading_day
+from .extra import NONE, Extra, carry, extra_for, spread_factor
+from .fills import SIGN, entry_fill, first_exit, market_exit, passed, pending_fill, r_multiple
+
+UTC = timezone.utc
+STATE_VERSION = 1
+COSTS_V = 2                                     # 2 (T-10): swaps, spread by hour, stop/limit entries; 1 before
+TRADE_FIELDS = ["open", "exit", "side", "r", "exit_reason", "static_bracket_r", "no_manage_r"]
+SB, NM = 5, 6                                   # the shadow columns of a trade row
+STRATEGY_EXITS = {"FLATTEN", "TIME", "SIGNAL", "REVERSE", "END"}     # closes at market, not a stop or a target
+
+
+def _iso(t: float) -> str:
+    return datetime.fromtimestamp(t, UTC).isoformat(timespec="seconds")
+
+
+def _rows(bars) -> list[list[float]]:
+    return [[b.time.timestamp(), b.open, b.high, b.low, b.close, b.volume] if isinstance(b, Bar) else list(map(float, b))
+            for b in bars]
+
+
+class BackfillEngine:
+    def __init__(self, costs: dict[str, Costs] | None = None, root: Path | None = None,
+                 extra: dict[str, Extra] | None = None):
+        self.costs_override = costs or {}
+        self.extra_override = extra or {}
+        self.root = root
+        self._tracks: dict[tuple, Track] = {}
+        self._prices: dict[tuple, dict] = {}
+
+    # ---------------- the protocol ----------------
+    def start(self, strategy_path: Path, symbol: str, tf: str, start: datetime, end: datetime,
+              warmup: dict[str, list]) -> dict:
+        from ..research.backfill import warmup_plan
+        doc = load(strategy_path)
+        track = self._track(str(strategy_path), symbol, tf, doc)          # compiles: a bad file fails the cell now
+        d = track_doc(doc, symbol, tf)
+        orders = self._orders(str(strategy_path), symbol, tf, track, d)
+        c = self._costs(symbol)
+        keep = {x: int(n) for x, n in warmup_plan(doc, symbol, tf).items()}
+        keep = {x: n for x, n in keep.items() if x in set(track.needed_tfs()) | {tf}}
+        bars = {x: _rows(warmup.get(x) or []) for x in keep}
+        return {"v": STATE_VERSION, "path": str(strategy_path), "symbol": symbol, "tf": tf,
+                "start": start.timestamp(), "end": end.timestamp(),
+                "costs": {"spread": c.spread, "commission": c.commission, "slippage": c.slippage},
+                "extra": self._extra(symbol).as_state(), "day": list(trading_day(symbol, self.root)), "orders": orders,
+                "keep": keep, "bars": bars, "seen": len(bars[tf]), "m1": [], "done": start.timestamp(), "last": None,
+                "positions": [], "pending": [], "shadows": [], "today": [None, 0], "trades": [],
+                "counts": {"skipped": {}, "exits": {}, "both_in_bar": 0, "stop_first": 0, "not_evaluated_bars": 0,
+                           "signals": 0, "swap_r": 0.0}}
+
+    def run_month(self, state: dict, bars: dict[str, list]) -> dict:
+        s = state
+        tf = s["tf"]
+        c = Costs(s["symbol"], **s["costs"])
+        for x in s["keep"]:                                        # append the new bars to each tail
+            old = s["bars"][x]
+            last = old[-1][0] if old else -math.inf
+            new = [r for r in _rows(bars.get(x) or []) if r[0] > last]
+            s["bars"][x] = old + new
+            if x == tf:
+                s["seen"] += len(new)
+        new_m1 = _rows(bars.get("M1") or [])
+        if "M1" in bars:
+            last = s["m1"][-1][0] if s["m1"] else -math.inf
+            s["m1"] += [r[:4] for r in new_m1 if r[0] > last]
+            limit = new_m1[-1][0] + 60 if new_m1 else s["done"]     # process only bars this month's M1 covers
+        else:
+            limit = math.inf
+
+        track = self._track(s["path"], s["symbol"], tf)
+        e = Extra.from_state(s.get("extra"))
+        data = {x: _series(x, rows, _spreads(rows, c.spread, e)) for x, rows in s["bars"].items()}
+        main = data[tf]
+        try:
+            track.prepare(data)
+            ready = True
+        except InsufficientData:
+            ready = False
+        ct = main.close_time
+        base = s["seen"] - len(main)                               # the global index of main[0]
+        m1 = np.asarray(s["m1"], dtype=np.float64).reshape(-1, 4)
+        mt = m1[:, 0]
+        for j in range(len(main)):
+            t1 = float(ct[j])
+            if t1 <= s["done"] or t1 > limit:
+                continue
+            t0 = float(main.time[j])
+            a, b = np.searchsorted(mt, t0, "left"), np.searchsorted(mt, t1, "left")
+            minutes = (m1[a:b, 0], m1[a:b, 1], m1[a:b, 2], m1[a:b, 3]) if b > a else None
+            bar = (t0, float(main.open[j]), float(main.high[j]), float(main.low[j]))
+            cb = Costs(c.symbol, c.spread * spread_factor(e, t0), c.commission, c.slippage) if e.hour_factors else c
+            self._at_open(s, bar, cb)
+            self._inside(s, bar, minutes, cb)
+            if ready:
+                self._at_close(s, track, j, base + j)
+            else:
+                s["counts"]["not_evaluated_bars"] += 1
+            s["done"], s["last"] = t1, [t1, float(main.close[j])]
+
+        # trim: the last N bars per timeframe, plus the main bars not processed yet and their M1 minutes
+        waiting = int(np.sum(ct > s["done"]))
+        for x, n in s["keep"].items():
+            s["bars"][x] = s["bars"][x][-(n + (waiting if x == tf else 0)):]
+        first = float(main.time[len(main) - waiting]) if waiting else math.inf
+        s["m1"] = [r for r in s["m1"] if r[0] >= first]
+        return s
+
+    def finish(self, state: dict) -> dict:
+        s = state
+        c = Costs(s["symbol"], **s["costs"])
+        if s["last"]:
+            t, px = s["last"]
+            for p in list(s["positions"]):                         # the period ends: close at the last close
+                self._close(s, p, t, market_exit(p["side"], px, c), "END", c)
+            for sh in s["shadows"]:
+                self._resolve(s, sh, market_exit(sh["side"], px, c), c, t)
+        open_static = sum(1 for sh in s["shadows"] if sh["col"] == SB)
+        rs = [t[3] for t in s["trades"]]
+        n = len(rs)
+        wins, losses = sum(x for x in rs if x > 0), -sum(x for x in rs if x < 0)
+        cum = peak = dd = 0.0
+        for x in rs:
+            cum += x
+            peak = max(peak, cum)
+            dd = max(dd, peak - cum)
+        cnt = s["counts"]
+        sb = [t[SB] for t in s["trades"] if t[SB] is not None]
+        nm = [t[NM] for t in s["trades"] if t[NM] is not None]
+        return {"r": round(sum(rs), 4), "trades": n,
+                "pf": round(wins / losses, 3) if losses > 0 else None,
+                "max_dd_r": round(dd, 4),
+                "sd_r": round(statistics.stdev(rs), 4) if n >= 2 else None,
+                "mean_r": round(sum(rs) / n, 4) if n else None,
+                "win_rate": round(sum(1 for x in rs if x > 0) / n, 4) if n else None,
+                "trades_r": rs,
+                "exits": dict(sorted(cnt["exits"].items())),
+                "skipped": sum(cnt["skipped"].values()), "skipped_why": cnt["skipped"],
+                "unfilled": sum(1 for q in s["pending"] if q.get("type", "market") == "market"),
+                "both_in_bar": cnt["both_in_bar"], "stop_first": cnt["stop_first"],
+                "signals": cnt["signals"], "not_evaluated_bars": cnt["not_evaluated_bars"],
+                "shadow": {"static_bracket_r": round(sum(sb), 4), "no_manage_r": round(sum(nm), 4),
+                           "static_open_at_end": open_static,
+                           "static_no_tp": sum(1 for t in s["trades"] if t[SB] is None)},
+                "costs": s["costs"], "costs_v": COSTS_V, "extra": s.get("extra"),
+                "swap_r": round(cnt.get("swap_r", 0.0), 4),
+                "pending_unfilled": sum(1 for q in s["pending"] if q.get("type", "market") != "market"),
+                "trade_fields": TRADE_FIELDS, "trade_log": s["trades"]}
+
+    # ---------------- one bar ----------------
+    def _at_open(self, s: dict, bar, c: Costs) -> None:
+        t0, o = bar[0], bar[1]
+        for p in [p for p in s["positions"] if p["closing"]]:       # closes decided at the last close
+            self._close(s, p, t0, market_exit(p["side"], o, c), p["closing"], c)
+        for sh in [sh for sh in s["shadows"] if sh.get("closing")]:
+            self._resolve(s, sh, market_exit(sh["side"], o, c), c, t0)
+            s["shadows"].remove(sh)
+        pending, s["pending"] = s["pending"], []
+        for q in pending:
+            if q.get("type", "market") != "market":                  # a stop or limit entry: waits for its price
+                s["pending"].append(q)
+                continue
+            why = passed(q["side"], o, q["sl"], q["tp"], c)
+            if why:
+                self._skip(s, why)
+                continue
+            self._open(s, q, entry_fill(q["side"], o, c), t0)
+
+    def _open(self, s: dict, q: dict, fill: float, t: float) -> dict:
+        p = {"side": q["side"], "fill": fill, "risk": abs(fill - q["sl"]), "sl": q["sl"], "tp": q["tp"],
+             "initial_sl": q["sl"], "initial_tp": q["tp"], "open_t": t, "signal_t": q["t"], "open_g": q["g"],
+             "be_done": False, "sl_reason": "SL", "closing": None, "sb": None, "nm": None}
+        s["positions"].append(p)
+        day, n = s["today"]
+        s["today"] = [q["day"], n + 1 if day == q["day"] else 1]
+        return p
+
+    def _skip(self, s: dict, why: str) -> None:
+        s["counts"]["skipped"][why] = s["counts"]["skipped"].get(why, 0) + 1
+
+    def _pending_entries(self, s: dict, bar, minutes, c: Costs) -> None:
+        """Stop and limit entries: a fill at the open (gapped through) or inside the bar (the first M1 minute that
+        reaches the price), then the new position's bracket on the rest of the bar, the fill minute included (the
+        stop first when that minute touches both: the order inside it is unknown)."""
+        keep = []
+        for q in s["pending"]:
+            if q.get("type", "market") == "market":
+                keep.append(q)
+                continue
+            got = pending_fill(q["side"], q["type"], q["price"], bar, minutes, c)
+            if got is None:
+                q["left"] -= 1
+                if q["left"] > 0:
+                    keep.append(q)
+                else:
+                    self._skip(s, "EXPIRED")
+                continue
+            t, fill, k = got
+            bid = fill - c.spread if q["side"] == "long" else fill
+            why = passed(q["side"], bid, q["sl"], q["tp"], c)
+            if why:
+                self._skip(s, why)
+                continue
+            p = self._open(s, q, fill, t)
+            rest = tuple(x[k:] for x in minutes) if minutes is not None and len(minutes[0]) else None
+            if rest is None:
+                sub = (t, bar[1], bar[2], bar[3])
+            else:
+                sub = (t, float(rest[1][0]), float(rest[2].max()), float(rest[3].min()))
+            self._bracket(s, p, sub, rest, c)
+        s["pending"] = keep
+
+    def _inside(self, s: dict, bar, minutes, c: Costs) -> None:
+        for p in list(s["positions"]):
+            self._bracket(s, p, bar, minutes, c)
+        for sh in list(s["shadows"]):                               # first brackets still running after their trade
+            x = first_exit(sh["side"], sh["sl"], sh["tp"], bar, minutes, c)
+            if x is not None:
+                self._resolve(s, sh, x.price, c, x.time)
+                s["shadows"].remove(sh)
+        self._pending_entries(s, bar, minutes, c)
+
+    def _bracket(self, s: dict, p: dict, bar, minutes, c: Costs) -> None:
+        e = first_exit(p["side"], p["sl"], p["tp"], bar, minutes, c)
+        if p["sb"] is None or p["nm"] is None:                      # the first bracket, untouched
+            x = first_exit(p["side"], p["initial_sl"], p["initial_tp"], bar, minutes, c)
+            if x is not None:
+                r = round(self._r(s, p, x.price, x.time, c), 4)
+                p["sb"] = r if p["sb"] is None and p["initial_tp"] is not None else p["sb"]
+                p["nm"] = r if p["nm"] is None else p["nm"]
+        if e is None:
+            return
+        if e.settled == "m1":
+            s["counts"]["both_in_bar"] += 1
+        elif e.settled == "stop_first":
+            s["counts"]["both_in_bar"] += 1
+            s["counts"]["stop_first"] += 1
+        why = "TP" if e.kind == "tp" else (p["sl_reason"] if p["sl_reason"] in ("BE", "TRAIL") else "SL")
+        self._close(s, p, e.time, e.price, why, c)
+
+    def _at_close(self, s: dict, track: Track, j: int, g: int) -> None:
+        base = g - j
+        for p in s["positions"]:
+            if p["closing"]:
+                continue
+            ep = Position(p["side"], p["fill"], p["sl"], p["tp"], p["initial_sl"], p["open_g"] - base, p["signal_t"],
+                          be_done=p["be_done"])
+            for a in track.manage(j, ep):
+                if a.kind == "close":
+                    p["closing"] = a.reason
+                    break
+                if a.kind == "set_sl":
+                    p["sl"], p["sl_reason"] = float(a.price), a.reason
+                elif a.kind == "set_tp":
+                    p["tp"] = float(a.price)
+            p["be_done"] = bool(ep.be_done)
+        for sh in s["shadows"]:                                     # no_manage: only the strategy's own exits
+            if sh["col"] == NM and not sh.get("closing"):
+                ep = Position(sh["side"], sh["fill"], sh["sl"], sh["tp"], sh["sl"], sh["open_g"] - base, sh["signal_t"])
+                sh["closing"] = next((a.reason for a in track.manage(j, ep) if a.kind == "close"), None)
+        live = [p for p in s["positions"] if not p["closing"]]
+        net = sum(SIGN[p["side"]] for p in live)
+        day = int(track.local.day[j])
+        today = s["today"][1] if s["today"][0] == day else 0
+        for d in track.entry(j, {"position": (net > 0) - (net < 0), "trades_today": today}):
+            if d.outcome != "signal":
+                continue
+            sig = d.signal
+            s["counts"]["signals"] += 1
+            if track.allow_reverse:                                 # an opposite signal closes and reverses
+                for p in live:
+                    if p["side"] != sig.side:
+                        p["closing"] = "REVERSE"
+            q = {"side": sig.side, "sl": float(sig.sl), "tp": None if sig.tp is None else float(sig.tp),
+                 "t": float(sig.time), "g": g, "day": day}
+            spec = (s.get("orders") or {}).get(sig.side)
+            if spec:                                                # a stop or limit entry at its price
+                price = self._price(s, track, sig.side, j)
+                if price is None:
+                    self._skip(s, "NO_PRICE")
+                    continue
+                s["pending"] = [x for x in s["pending"] if x["side"] != sig.side or x.get("type", "market") == "market"]
+                q.update(type=spec["type"], price=price, left=int(spec["expire_bars"]))
+            s["pending"].append(q)
+
+    def _r(self, s: dict, p: dict, price: float, t: float, c: Costs, count: bool = False) -> float:
+        """Net R of a position closed at `price` at `t`, the swap of every rollover held included."""
+        sw = carry(Extra.from_state(s.get("extra")), p["side"], p["open_t"], t, tuple(s.get("day") or (1020, "America/New_York")))
+        if count and sw:
+            s["counts"]["swap_r"] = s["counts"].get("swap_r", 0.0) + sw / p["risk"]
+        return r_multiple(p["side"], p["fill"], price, p["risk"], c, sw)
+
+    def _close(self, s: dict, p: dict, t: float, price: float, reason: str, c: Costs) -> None:
+        r = round(self._r(s, p, price, t, c, count=True), 4)
+        if p["nm"] is None and reason in STRATEGY_EXITS:
+            p["nm"] = r                                             # the strategy's own exit: no_manage leaves too
+        s["trades"].append([_iso(p["open_t"]), _iso(t), p["side"], r, reason, p["sb"], p["nm"]])
+        s["counts"]["exits"][reason] = s["counts"]["exits"].get(reason, 0) + 1
+        for col, key in ((SB, "sb"), (NM, "nm")):                   # a moved stop or target closed it: they run on
+            if p[key] is None and not (col == SB and p["initial_tp"] is None):     # no first target: no bracket
+                s["shadows"].append({"k": len(s["trades"]) - 1, "col": col, "side": p["side"], "fill": p["fill"],
+                                     "risk": p["risk"], "sl": p["initial_sl"], "tp": p["initial_tp"], "open_t": p["open_t"],
+                                     "open_g": p["open_g"], "signal_t": p["signal_t"], "closing": None})
+        s["positions"].remove(p)
+
+    def _resolve(self, s: dict, sh: dict, price: float, c: Costs, t: float) -> None:
+        held = sh if "open_t" in sh else {**sh, "open_t": t}           # a shadow from an older state: no swap
+        s["trades"][sh["k"]][sh["col"]] = round(self._r(s, held, price, t, c), 4)
+
+    # ---------------- helpers ----------------
+    def _costs(self, symbol: str) -> Costs:
+        return self.costs_override.get(symbol) or costs_for(symbol, self.root)
+
+    def _extra(self, symbol: str) -> Extra:
+        if symbol in self.extra_override:
+            return self.extra_override[symbol]
+        return NONE if symbol in self.costs_override else extra_for(symbol, self.root)
+
+    def _orders(self, path: str, symbol: str, tf: str, track: Track, d: dict) -> dict:
+        """{side: {type, expire_bars}} of the stop and limit entries; their price expressions compile now."""
+        out, nodes = {}, {}
+        for side, spec in ((d.get("open") or {}).items()):
+            if side not in ("long", "short") or not isinstance(spec, dict):
+                continue
+            o = spec.get("order") or {}
+            kind = o.get("type", "market")
+            if kind == "market":
+                continue
+            if kind not in ("stop", "limit"):
+                raise SpecError("E_NOT_SUPPORTED", f"open.{side}.order: unknown type {kind!r}")
+            if spec.get("mirror_of"):
+                raise SpecError("E_NOT_SUPPORTED", f"open.{side}.order: {kind} orders on a mirrored side aren't backtested")
+            if o.get("price") in (None, ""):
+                raise SpecError("E_SCHEMA", f"open.{side}.order: a {kind} order needs price:")
+            nodes[side] = track._c(str(o["price"]), f"open.{side}.order.price")
+            out[side] = {"type": kind, "expire_bars": int(o.get("expire_bars") or 1)}
+        self._prices[(path, symbol, tf)] = nodes
+        return out
+
+    def _price(self, s: dict, track: Track, side: str, j: int) -> float | None:
+        key = (s["path"], s["symbol"], s["tf"])
+        if key not in self._prices:
+            self._orders(s["path"], s["symbol"], s["tf"], track, track_doc(load(s["path"]), s["symbol"], s["tf"]))
+        v = float(_full(track.env, self._prices[key][side])[j])
+        return None if math.isnan(v) else v
+
+    def _track(self, path: str, symbol: str, tf: str, doc: dict | None = None) -> Track:
+        key = (path, symbol, tf)
+        if key not in self._tracks:
+            if len(self._tracks) > 16:
+                self._tracks.clear()
+            _, digits, point, pip = synthetic.units(symbol)
+            self._tracks[key] = Track(doc if doc is not None else load(path), symbol, tf, point=point, pip=pip, digits=digits)
+        return self._tracks[key]
+
+
+def _spreads(rows: list[list[float]], spread: float, e: Extra):
+    """The spread of every bar: the base spread x its hour's factor (one constant without factors)."""
+    if not e.hour_factors:
+        return spread
+    return np.array([spread * spread_factor(e, r[0]) for r in rows], dtype=np.float64)
+
+
+def _series(tf: str, rows: list[list[float]], spread) -> BarSeries:
+    a = np.asarray(rows, dtype=np.float64).reshape(-1, 6)
+    return BarSeries.from_arrays(tf, a[:, 0], a[:, 1], a[:, 2], a[:, 3], a[:, 4], a[:, 5], spread=spread)

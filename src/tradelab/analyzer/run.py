@@ -1,0 +1,182 @@
+"""One analyzer run: journal -> clean -> metrics -> findings -> results/ and the panel's tables.
+
+    run(root, engine, kind="brief")    every 4 h: results/BRIEF.md + the panel's tables
+    run(root, engine, kind="nightly")  also SUMMARY, REVIEW, HEALTH, families/, data/*.csv, the weekly copy
+
+NEEDS_ACTION is computed here, never guessed (docs/REPORTS.md): the run keeps the flags and review items it
+reported in data/analyzer/state.json, so the next BRIEF knows what is new.
+"""
+from __future__ import annotations
+
+import json
+import logging
+import os
+import re
+import shutil
+import time
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+import yaml
+
+from . import charts, evolution, load, panel, reports, segments, shadow
+from . import jobs as jobs_report
+from .clean import clean_trades, iso, open_positions
+from .flags import flags as find_flags, review as find_review
+from .health import GAP_E_MIN_S, health
+from .metrics import build
+from ..formations.report import brief as formations_brief                  # NOTE T-08
+
+log = logging.getLogger("tradelab.analyzer")
+UTC = timezone.utc
+WINDOW = timedelta(hours=4)
+BRIEF_KEEP_DAYS = 30
+WINDOW_LOSS_R = -10.0
+
+
+def _write(p: Path, text: str) -> None:
+    p.parent.mkdir(parents=True, exist_ok=True)
+    tmp = p.with_name(f".{p.name}.tmp")
+    tmp.write_text(text, encoding="utf-8")
+    os.replace(tmp, p)
+
+
+def _state(p: Path) -> dict:
+    try:
+        return json.loads(p.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def flag_key(f: dict) -> str:
+    return f"{f['code']}:{f['item']}"
+
+
+def jobs(root: Path, data: Path, a: datetime, b: datetime) -> dict:
+    """Research jobs answered or refused in the window, waiting, what the research worker runs now, the backfill
+    cells finished in the window, and the bar cache's freshness (analyzer/jobs.py, T-07)."""
+    return jobs_report.status(root, data, a, b)
+
+
+def needs_action(m, new_flags, open_items, state, window_trades, kill_dd, dd, job) -> list[str]:
+    """The WHY lines; empty = NEEDS_ACTION no (the rules in docs/REPORTS.md)."""
+    why = []
+    for f in new_flags:
+        if f["code"].startswith(("E-", "W-")):
+            where = "HEALTH.md#gaps" if f["code"] == "E-GAP" else "SUMMARY.md#flags"
+            why.append(f"new {f['code']} {f['item']}: {f['detail']} → {where}")
+    hw = m.health.get("window") or {}
+    long_gaps = [g for g in hw.get("gaps") or [] if g["duration_s"] > GAP_E_MIN_S]
+    if long_gaps:
+        why.append(f"{len(long_gaps)} gap(s) over 30 min in the window → HEALTH.md#gaps")
+    errs = sum(e["count"] for e in hw.get("errors") or [])
+    if errs:
+        codes = ", ".join(e["code"] for e in (hw.get("errors") or [])[:3])
+        why.append(f"{errs} errors in the window ({codes}) → HEALTH.md#errors")
+    if kill_dd and dd is not None and dd > 0.5 * kill_dd:
+        why.append(f"drawdown {dd:.1f}% is over half the kill limit {kill_dd:g}% → HEALTH.md")
+    why += job.get("why") or [f"job done {j} → jobs/{j}.md" for j in job["done"]]    # NOTE T-07: + refused, stale bars
+    known = set(state.get("review_ids") or [])
+    for it in open_items:
+        if it["id"] not in known:
+            why.append(f"new review item {it['title']} → REVIEW.md")
+    r = sum(t["r"] for t in window_trades)
+    if r < WINDOW_LOSS_R:
+        why.append(f"R {r:+.1f} in the window (below {WINDOW_LOSS_R:.0f}R) → SUMMARY.md#leaderboard")
+    return why
+
+
+def _archive_brief(results: Path, now: datetime) -> None:
+    """The previous BRIEF.md moves to history/brief/ (named after its own stamp); copies older than
+    BRIEF_KEEP_DAYS are removed."""
+    cur = results / "BRIEF.md"
+    hist = results / "history" / "brief"
+    if cur.exists():
+        m = re.match(r"# BRIEF (\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2})Z", cur.read_text(encoding="utf-8"))
+        name = f"{m[1]}T{m[2]}{m[3]}Z.md" if m else f"{now:%Y-%m-%dT%H%M}Z-prev.md"
+        hist.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(cur, hist / name)
+    cutoff = (now - timedelta(days=BRIEF_KEEP_DAYS)).strftime("%Y-%m-%d")
+    for p in hist.glob("*.md") if hist.is_dir() else []:
+        if p.name[:10] < cutoff:
+            p.unlink()
+
+
+def run(root: Path, engine, kind: str = "nightly", now: datetime | None = None, data: Path | None = None) -> dict:
+    t0 = time.monotonic()
+    now = (now or datetime.now(UTC)).astimezone(UTC).replace(microsecond=0)
+    data = data or root / "data"
+    results = root / "results"
+    out = data / "analyzer"
+
+    j = load.journal(engine, since=iso(now - timedelta(days=30)))
+    trades, dropped = clean_trades(j.trades)
+    shadow.fill(trades, root, data)
+    segments.tag(trades, data)                                # NOTE T-10: MFE/MAE, vol_reg, trend_reg per trade
+    open_ = open_positions(j.opens, j.trades)
+    lib, pf = load.library(root), load.portfolio(root)
+    bot = yaml.safe_load((root / "control" / "bot.yaml").read_text(encoding="utf-8")) if (root / "control" / "bot.yaml").exists() else {}
+    risk = (bot or {}).get("risk") or {}
+    cap = int(((load.evolution(root).get("limits") or {}).get("max_variants_per_family")) or 10)
+    kill_dd = load.safety(root).get("kill_drawdown_pct")
+    m = build(trades, dropped, open_, j.equity, lib, pf, load.model_costs(root), load.backtests(data), now,
+              mode=str((bot or {}).get("mode") or "demo"), cap_max=cap,
+              risk_per_trade=risk.get("per_trade") if risk.get("mode", "fixed_money") == "fixed_money" else None)
+    m.hash_changed, m.registry = j.hash_changed, j.variants
+    m.health = health(j.events, j.equity, j.orders, trades, j.opens, start=now - timedelta(days=7))
+    m.health["window"] = health(j.events, j.equity, j.orders, trades, j.opens, start=now - WINDOW)
+    m.health["journal"] = {"versions": len({v["strategy"] for v in j.variants})}
+    m.flags = find_flags(m, j.decisions, j.events, j.variants)
+    m.review = find_review(m)
+    m.evolution = evolution.load(data, now)                   # NOTE T-06: the evolver's events for BRIEF/SUMMARY
+    m.findings = segments.findings(trades, segments.variants_tried(data, lib))    # NOTE T-10: segment findings
+
+    state_p = out / "state.json"
+    state = _state(state_p)
+    known = set(state.get("flags") or [])
+    new_flags = [f for f in m.flags if flag_key(f) not in known]
+    open_items = [it for it in m.review if not it["decision"]]
+    a = now - WINDOW
+    job = jobs(root, data, a, now)
+    m.health["bars"], m.health["topup"] = job.get("bars"), job.get("topup")        # NOTE T-07: HEALTH ## BAR DATA
+    dd = reports.drawdown_pct(j.equity)
+    why = needs_action(m, new_flags, open_items, state, [t for t in trades if a < t["t_out"] <= now], kill_dd, dd, job)
+    why += evolution.why_lines(m.evolution, a, now)          # NOTE T-06: new / promote / retire / cap
+    job["forms"], forms_why = formations_brief(root, a, now)    # NOTE T-08: the FORMS line, a confirmed formation wakes the Manager
+    why += forms_why
+
+    _archive_brief(results, now)
+    _write(results / "BRIEF.md", reports.brief(m, (a, now), why, new_flags, j.equity, kill_dd, job))
+    written = ["BRIEF.md"]
+    if kind == "nightly":
+        _write(results / "SUMMARY.md", reports.summary(m, j.equity))
+        _write(results / "REVIEW.md", reports.review(m))
+        _write(results / "HEALTH.md", reports.health(m))
+        _write(results / "data" / "trades.csv", reports.trades_csv(m))
+        _write(results / "data" / "variants.csv", reports.variants_csv(m))
+        _write(results / "data" / "backtests.csv", reports.backtests_csv(m))
+        _write(results / "data" / "findings.csv", reports.findings_csv(m))                  # NOTE T-10
+        charts.write(results, {f: [t for t in trades if t["family"] == f] for f in {t["family"] for t in trades}})  # NOTE T-10
+        fams = sorted({s["family"] for s in m.variants.values()} | {b["family"] for b in m.backtests if b["n"]})
+        for fam in fams:
+            _write(results / "families" / f"{fam}.md", reports.family(m, fam))
+        for p in (results / "families").glob("*.md") if (results / "families").is_dir() else []:
+            if p.stem not in fams:
+                p.unlink()
+        week = now.isocalendar()
+        wk = results / "history" / f"{week[0]}-W{week[1]:02d}"
+        wk.mkdir(parents=True, exist_ok=True)
+        for name in ("SUMMARY.md", "REVIEW.md", "HEALTH.md"):
+            shutil.copyfile(results / name, wk / name)
+        written += ["SUMMARY.md", "REVIEW.md", "HEALTH.md", "data/*.csv", f"families/ ({len(fams)})"]
+
+    info = {"at": iso(now), "kind": kind, "trades": len(trades), "open": len(open_), "flags": len(m.flags),
+            "needs_action": bool(why), "written": written, "error": False, "duration_s": round(time.monotonic() - t0, 2)}
+    if kind == "nightly":
+        info["last_nightly"] = iso(now)
+    panel.write(m, out, {**_state(out / "run.json"), **info})
+    _write(state_p, json.dumps({"at": iso(now), "flags": sorted(flag_key(f) for f in m.flags),
+                                "review_ids": sorted(it["id"] for it in open_items)}, indent=1))
+    log.info("analyzer %s: %d trades, %d flags, needs_action=%s (%.1fs)", kind, len(trades), len(m.flags), bool(why),
+             info["duration_s"])
+    return {**info, "why": why}

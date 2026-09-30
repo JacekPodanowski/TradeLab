@@ -60,7 +60,7 @@
       <div class="legend"><span><i style="background:var(--accent)"></i>champion</span><span><i style="border:1.5px solid var(--accent)"></i>challenger</span></div>
     </div>
     <div class="tbl-wrap"><table>
-      <thead><tr><th>Variant</th><th>Status</th><th class="r">Trades</th><th class="r">Win %</th><th class="r">Expectancy</th><th>90% CI</th><th class="r">PF</th><th class="r">Max DD</th><th class="r">Last 30</th><th>Trend</th><th>Timeframes</th><th><span class="sr-only">Flag</span></th></tr></thead>
+      <thead><tr><th>Variant</th><th>Status</th><th class="r">Trades</th><th class="r">Win %</th><th class="r">Expectancy</th><th title="95% interval of E, clustered by trading day">95% CI</th><th class="r">PF</th><th class="r">Max DD</th><th class="r">Last 30</th><th>Trend</th><th>Timeframes</th><th><span class="sr-only">Flag</span></th></tr></thead>
       <tbody>
       {% for v in board %}
         {% set best = (v.timeframes | sort(attribute="e", reverse=True) | first) if v.timeframes | length > 1 else none %}
@@ -69,8 +69,8 @@
           <td>{{ status_mark(v.status) }}</td>
           <td class="r num">{{ v.n }}</td><td class="r num">{{ v.win_rate | round | int }}</td>
           <td class="r num">{{ signed_r(v.e) }}</td>
-          <td title="{{ v.ci_lo | r }} … {{ v.ci_hi | r }}"><span data-chart="ci" data-lo="{{ v.ci_lo }}" data-hi="{{ v.ci_hi }}" data-e="{{ v.e }}"></span></td>
-          <td class="r num">{{ "%.1f" | format(v.pf) }}</td><td class="r num">{{ v.max_dd_r | r(1) }}</td>
+          <td title="{{ v.ci_lo | r }} … {{ v.ci_hi | r }}">{% if v.ci_lo is not none %}<span data-chart="ci" data-lo="{{ v.ci_lo }}" data-hi="{{ v.ci_hi }}" data-e="{{ v.e }}"></span>{% else %}<span class="muted">—</span>{% endif %}</td>
+          <td class="r num">{{ v.pf | num(1) }}</td><td class="r num">{{ v.max_dd_r | r(1) }}</td>
           <td class="r num">{{ v.e30 | r }}</td>
           <td><span data-chart="spark" data-values="{{ v.spark | join(',') }}"></span></td>
           <td><span class="tfs">{% for x in v.timeframes %}<span class="tfc{% if best and x.tf == best.tf %} best{% endif %}" title="{{ x.tf }}: {{ x.e | r }} over {{ x.n }} trades">{{ x.tf }} <span class="num">{{ x.e | signed }}</span></span>{% endfor %}</span></td>

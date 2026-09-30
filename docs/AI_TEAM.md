@@ -95,20 +95,22 @@ News and latency algos are out of reach (speed). They're recorded only as what *
 
 **Vision:** find out, honestly and on our data, whether formations really behave as claimed. Formations only. It's code, not an agent; the Researcher reviews its results and the Manager decides.
 
-It runs as jobs in the Lab's research worker (0 tokens), **alternating with backfill** (one backfill cell, then one formation test). Code: `src/tradelab/formations/` (planned).
+It runs as jobs in the Lab's research worker (0 tokens), **alternating with backfill** (one backfill cell, then one formation test). Code: `src/tradelab/formations/` (`step(root, data, cache, stop)` tests one formation per call; the rules are at the top of `formations/run.py`).
 
-1. **Test described formations** (`formations/*.yaml`):
-   1. **Event study.** Every occurrence in 5 years of M1-built history, per symbol × timeframe. It measures the move over the claimed horizon in ATR, against a **baseline of random moments at the same hour and regime**.
-   2. **Mini-backtest** (if step 1 shows an edge): a simple stop and target, **after costs**.
+1. **Test described formations** (`formations/*.yaml`), on the **10 years before the holdout**:
+   1. **Event study.** Every occurrence in the M1-built history, per symbol × timeframe (the `detect` runs in the strategy engine, inside the formation's session; a new occurrence of the same side counts only after the last one's horizon, so windows never overlap). It measures the move to the claimed horizon in ATR, in the claimed direction, against a **baseline of bars of the same track at the same local hour and volatility regime** (the ATR's tercile among the bars of its year at that hour: low / mid / high), in the same direction. The excess over the baseline is pooled over all tracks, with errors clustered by day.
+   2. **Mini-backtest** (only if step 1 shows an edge): the claim as a trade (1-ATR stop, target at `move_atr`, closed at the horizon) through the backtester, **after costs**.
 
    The rules:
-   - at least 100 occurrences
-   - FDR across every test ever run
-   - the last 6 months held out as the final check
-   - results split by regime
+   - at least 100 occurrences, else `needs_more_data`
+   - FDR (Benjamini–Hochberg, q = 0.10) across every test ever run (`data/formations/tests.jsonl`), with every formation not yet tested counted as p = 1
+   - an edge = passes FDR and points the claimed way; no edge and the 95% CI's top under 0.1 ATR (= 0.1R with a 1-ATR stop) → `rejected`; otherwise `needs_more_data`
+   - an edge whose mini-backtest loses after costs → `rejected`; wins with its 95% CI above 0 on ≥ 100 trades → `confirmed`
+   - the last 6 months are never read (the final check stays sealed)
+   - results split by regime, side, track and the two halves of the period
 
-   Status: `untested` → `testing` → `confirmed` / `rejected` / `needs_more_data`. Results go to `results/formations/<id>.md`, and the top lines go into the brief.
-2. **Discover new formations.** It scans history for recurring shapes nobody described. Candidates go to `formations/discovered/` with example charts. The Researcher names them, the Manager decides whether to keep them, and they're tested under the same strict rules. Every candidate scanned counts toward the multiple-testing total.
+   Status: `untested` → `testing` → `confirmed` / `rejected` / `needs_more_data`, written with `results:` into the formation's file. Reports go to `results/formations/<id>.md` and `results/formations/INDEX.md`, and the BRIEF's `FORMS` line counts them.
+2. **Discover new formations** (not built yet, [IDEAS.md → Ideas for later](../IDEAS.md#ideas-for-later)). It scans history for recurring shapes nobody described. Candidates go to `formations/discovered/` with example charts. The Researcher names them, the Manager decides whether to keep them, and they're tested under the same strict rules. Every candidate scanned counts toward the multiple-testing total.
 
 Our own trades (where strategies win or lose) are the **analyzer's** job. Its findings follow a life cycle: candidate → watching (judged only on new trades) → trusted (≥ 30 new trades) → accident (kept so it's never rediscovered). The Manager acts on trusted ones.
 
@@ -147,4 +149,4 @@ Planned:
 - `agent/prompts/manager.md`: the routine's prompt (read the brief, decide, curate, commit); the routine is set to Opus, effort high
 - `.github/workflows/brain-gate.yml`: the gate
 - `.github/workflows/auto-merge.yml`: merges validated control-only changes
-- `src/tradelab/formations/`: the Formationer
+- ~~`src/tradelab/formations/`: the Formationer~~ built 2026-09-30 (T-08)

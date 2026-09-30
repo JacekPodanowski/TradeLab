@@ -1,0 +1,276 @@
+"""The Formationer (docs/AI_TEAM.md): tests one formation per call, honestly and on our own history.
+
+    from tradelab.formations import step
+    step(root, data, cache, stop)          # -> "pdh_sweep_reversal: rejected (...)", or None = nothing to test
+
+1. The event study (study.py) on every track of the formation (its symbols x timeframes), over the 10 years
+   before the holdout (research.backfill.period_range("10Y")): never the last 6 months.
+2. FDR: the event study's p-value joins every test ever run (data/formations/tests.jsonl); Benjamini-Hochberg
+   at Q over that total, where formations never tested yet count as p = 1.
+3. The mini-backtest (backtest.run.backtest, after costs), only when step 2 shows an edge: the claim as a
+   trade (spec.trade_doc), every track, the trades pooled.
+4. The verdict, written into the formation's `status` and `results` (spec.write_verdict), and the reports
+   results/formations/<id>.md and INDEX.md (report.py):
+     fewer than MIN_EVENTS events                                  -> needs_more_data
+     no edge (q > Q or the excess <= 0): the 95% CI's top < MIN_EFFECT -> rejected (no useful edge)
+                                          otherwise                  -> needs_more_data (inconclusive)
+     an edge, then the mini-backtest: < MIN_EVENTS trades           -> needs_more_data
+                                      mean R <= 0 after costs        -> rejected (doesn't pay)
+                                      95% CI above 0                 -> confirmed
+                                      otherwise                      -> needs_more_data
+MIN_EFFECT is the evidence rule of docs/EVOLUTION.md in ATR: with a 1-ATR stop, 0.1 ATR is 0.1R.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import logging
+import threading
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+
+from ..analyzer.stats import MIN_TRADES, summarize
+from ..research.backfill import period_range, warmup_days, warmup_plan
+from . import data as bars
+from .report import write_index, write_report
+from .spec import detect_doc, files, load, trade_doc, write_verdict
+from .study import Events, bh_qvalues, pooled, study_track
+
+log = logging.getLogger("tradelab.formations")
+UTC = timezone.utc
+PERIOD = "10Y"
+MIN_EVENTS = MIN_TRADES          # 100 (docs/EVOLUTION.md)
+MIN_EFFECT = 0.1                 # ATR
+Q = 0.10                         # the BH level of docs/EVOLUTION.md
+WARMUP_DAYS = 400                # loaded before the period for every track (one memo key per symbol)
+LOCK_STALE_S = 6 * 3600          # a lock older than this was left by a dead process
+
+
+class Stopped(Exception):
+    pass
+
+
+def registry(data: Path) -> Path:
+    return Path(data) / "formations" / "tests.jsonl"
+
+
+def read_tests(data: Path) -> list[dict]:
+    p = registry(data)
+    if not p.exists():
+        return []
+    return [json.loads(ln) for ln in p.read_text(encoding="utf-8").splitlines() if ln.strip()]
+
+
+def fingerprint(f: dict) -> str:
+    """What the test is about: detect, claim, market, session, params, indicators (not the text around it)."""
+    keys = ("detect", "claim", "market", "session", "params", "indicators")
+    return hashlib.sha1(json.dumps({k: f.get(k) for k in keys}, sort_keys=True, default=str).encode()).hexdigest()[:12]
+
+
+def qvalues(root: Path, data: Path) -> dict[int, float]:
+    """{index in the registry: BH q} over every test ever run, plus one p = 1 per formation never tested."""
+    tests = read_tests(data)
+    done = {t["id"] for t in tests}
+    never = sum(1 for p in files(root) if p.stem not in done)
+    ps = [(i, t["p"]) for i, t in enumerate(tests) if t.get("p") is not None]
+    no_p = sum(1 for t in tests if t.get("p") is None)                  # a test without a p-value still counts
+    q = bh_qvalues([p for _, p in ps], m=len(ps) + no_p + never)
+    return {i: qi for (i, _), qi in zip(ps, q)}
+
+
+def pick(root: Path) -> Path | None:
+    """The next formation: one left `testing` (an interrupted run) first, then the untested, in file order."""
+    items = [(load(p).get("status"), p) for p in files(root)]
+    for want in ("testing", "untested"):
+        for st, p in items:
+            if st == want:
+                return p
+    return None
+
+
+def step(root: Path, data: Path, cache=None, stop: threading.Event | None = None, now: datetime | None = None,
+         period: str = PERIOD, backtest=None) -> str | None:
+    """Test the next formation; None when every formation has a verdict. `backtest` defaults to
+    tradelab.backtest.run.backtest; `cache` to the Lab's bar cache."""
+    root, data = Path(root), Path(data)
+    if pick(root) is None:
+        return None
+    lock = data / "formations" / "step.lock"                           # one Formationer at a time (worker + a shell)
+    lock.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        if lock.exists() and (datetime.now(UTC).timestamp() - lock.stat().st_mtime) > LOCK_STALE_S:
+            lock.unlink(missing_ok=True)
+        with lock.open("x", encoding="utf-8") as fh:
+            fh.write(f"{datetime.now(UTC).isoformat(timespec='seconds')}\n")
+    except FileExistsError:
+        return "busy: another Formationer step is running"
+    try:
+        return _step(root, data, cache, stop, now, period, backtest)
+    finally:
+        lock.unlink(missing_ok=True)
+
+
+def _step(root: Path, data: Path, cache, stop, now, period, backtest) -> str | None:
+    path = pick(root)
+    if path is None:
+        return None
+    f = load(path)
+    prev = "untested" if f["status"] == "testing" else f["status"]
+    write_verdict(path, "testing", f.get("results"))
+    try:
+        if cache is None:
+            from ..backtest.run import default_cache
+            cache = default_cache(root, data)
+        status, results, extra = evaluate(root, data, f, cache, stop or threading.Event(), now or datetime.now(UTC),
+                                          period, backtest)
+    except Stopped:
+        write_verdict(path, prev, f.get("results"))
+        return f"{f['id']}: paused"
+    except Exception as err:                                           # one bad formation must not stop the rest
+        log.exception("formation %s failed", f["id"])
+        results = {"tested": f"{date.today()}", "error": f"{type(err).__name__}: {err}"[:300],
+                   "report": f"results/formations/{f['id']}.md"}
+        write_verdict(path, "needs_more_data", results)
+        write_report(root, f, "needs_more_data", results, None)
+        write_index(root, data)
+        return f"{f['id']}: error ({type(err).__name__})"
+    write_verdict(path, status, results)
+    write_report(root, load(path), status, results, extra)
+    write_index(root, data)
+    return f"{f['id']}: {status} ({results['why']})"
+
+
+def evaluate(root: Path, data: Path, f: dict, cache, stop: threading.Event, now: datetime, period: str,
+             backtest=None) -> tuple[str, dict, dict]:
+    """(status, results for the file, extra for the report)."""
+    started = datetime.now(UTC)
+    start, end = period_range(period, now)
+    doc = detect_doc(f)
+    tracks = [(s, tf) for s in f["market"]["symbols"] for tf in f["market"]["timeframes"]]
+    per_track: list[Events] = []
+    for sym, tf in tracks:
+        if stop.is_set():
+            raise Stopped()
+        plan = warmup_plan(doc, sym, tf)
+        w0 = start - timedelta(days=max(WARMUP_DAYS, warmup_days(plan)))
+        series = bars.series(cache, sym, set(plan) | {tf}, w0, end)
+        per_track.append(study_track(f, sym, tf, series, start.timestamp()))
+
+    ev = _concat(per_track)
+    main = pooled(ev.excess, ev.day)
+    hits = pooled([h - b for h, b in zip(ev.hit, ev.base_hit)], ev.day)
+    tests = read_tests(data)
+    rec = {"id": f["id"], "fingerprint": fingerprint(f), "date": f"{now:%Y-%m-%d}", "period": period,
+           "n": main["n"], "days": main["days"], "mean": _r(main["mean"], 5), "se": _r(main["se"], 5),
+           "p": _r(main["p"], 8)}
+    registry(data).parent.mkdir(parents=True, exist_ok=True)
+    with registry(data).open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps(rec) + "\n")
+    q = qvalues(root, data).get(len(tests))
+    tested = {t["id"] for t in tests} | {f["id"]}
+    m_total = len(tests) + 1 + sum(1 for p in files(root) if p.stem not in tested)
+
+    bt = None
+    edge = main["n"] >= MIN_EVENTS and q is not None and q <= Q and (main["mean"] or 0) > 0
+    if main["n"] < MIN_EVENTS:
+        status, why = "needs_more_data", f"{main['n']} events < {MIN_EVENTS}"
+    elif not edge:
+        if main["ci_hi"] is not None and main["ci_hi"] < MIN_EFFECT:
+            status, why = "rejected", f"no edge: excess {_f(main['mean'])} ATR, 95% CI top {_f(main['ci_hi'])} < {MIN_EFFECT}"
+        else:
+            status, why = "needs_more_data", f"inconclusive: excess {_f(main['mean'])} ATR, q {_f(q, 3)}"
+    else:
+        bt = mini_backtest(f, tracks, start, end, cache, stop, backtest)
+        s = bt["summary"]
+        if s["n"] < MIN_EVENTS:
+            status, why = "needs_more_data", f"edge {_f(main['mean'])} ATR (q {_f(q, 3)}), but {s['n']} backtest trades"
+        elif s["e"] <= 0:
+            status, why = "rejected", f"edge {_f(main['mean'])} ATR (q {_f(q, 3)}) doesn't pay: {_f(s['e'])}R after costs"
+        elif s["ci_lo"] is not None and s["ci_lo"] > 0:
+            status, why = "confirmed", f"edge {_f(main['mean'])} ATR (q {_f(q, 3)}), {_f(s['e'])}R/trade after costs"
+        else:
+            status, why = "needs_more_data", f"edge {_f(main['mean'])} ATR (q {_f(q, 3)}), {_f(s['e'])}R/trade, CI spans 0"
+
+    claim = f["claim"]
+    results = {"tested": f"{now:%Y-%m-%d}", "period": f"{start:%Y-%m} .. {end:%Y-%m}", "events": main["n"],
+               "excess_atr": _r(main["mean"], 3), "ci95": [_r(main["ci_lo"], 3), _r(main["ci_hi"], 3)],
+               "p": _r(main["p"], 5), "q": _r(q, 4),
+               "hit": _r(sum(ev.hit) / len(ev.hit), 3) if ev.hit else None,
+               "baseline_hit": _r(sum(ev.base_hit) / len(ev.base_hit), 3) if ev.base_hit else None}
+    if claim.get("probability") is not None:
+        results["claimed_hit"] = claim["probability"]
+    if bt is not None:
+        s = bt["summary"]
+        results["backtest"] = {"trades": s["n"], "e_r": _r(s["e"], 3), "ci95": [_r(s["ci_lo"], 3), _r(s["ci_hi"], 3)],
+                               "pf": _r(s["pf"], 2), "total_r": _r(s["total_r"], 1)}
+    results["why"] = why
+    results["report"] = f"results/formations/{f['id']}.md"
+    extra = {"main": main, "hits": hits, "q": q, "m": m_total, "tracks": per_track, "events": ev,
+             "by_regime": _groups(ev, ev.regime), "by_side": _groups(ev, ev.side), "by_track": _groups(ev, _tracks(ev, per_track)),
+             "by_half": _groups(ev, _halves(ev)), "backtest": bt, "start": start, "end": end,
+             "seconds": (datetime.now(UTC) - started).total_seconds()}
+    return status, results, extra
+
+
+def mini_backtest(f: dict, tracks, start: datetime, end: datetime, cache, stop: threading.Event, backtest=None) -> dict:
+    """The claim as a trade on every track, after costs; the trades pooled and clustered by their exit day."""
+    if backtest is None:
+        from ..backtest.run import backtest
+    doc = trade_doc(f)
+    rs, days, cells = [], [], []
+    for sym, tf in tracks:
+        if stop.is_set():
+            raise Stopped()
+        out = backtest(doc, sym, tf, start, end, cache=cache)
+        log_ = out.get("trade_log")
+        rs += list(out.get("trades_r") or [])
+        if log_:
+            fields = out.get("trade_fields") or ["open", "exit"]
+            k = fields.index("exit")
+            days += [row[k][:10] for row in log_]
+        else:
+            days += [f"{sym}{tf}{i}" for i in range(len(out.get("trades_r") or []))]
+        cells.append({"track": f"{sym}@{tf}", "trades": out.get("trades"), "r": out.get("r"), "pf": out.get("pf"),
+                      "skipped": out.get("skipped"), "data_warning": out.get("data_warning")})
+    return {"summary": summarize(rs, days), "cells": cells}
+
+
+# ---------------- helpers ----------------
+def _concat(parts: list[Events]) -> Events:
+    ev = Events("all")
+    for p in parts:
+        for k in ("excess", "fwd", "hit", "base_hit", "day", "time", "side", "regime"):
+            getattr(ev, k).extend(getattr(p, k))
+        ev.signals += p.signals
+        ev.no_base += p.no_base
+        ev.bars += p.bars
+    return ev
+
+
+def _tracks(ev: Events, parts: list[Events]) -> list[str]:
+    return [p.track for p in parts for _ in p.excess]
+
+
+def _halves(ev: Events) -> list[str]:
+    """The first and the second half of the period by event time: does the edge hold in both?"""
+    if not ev.time:
+        return []
+    mid = sorted(ev.time)[len(ev.time) // 2]
+    return ["1st half" if t < mid else "2nd half" for t in ev.time]
+
+
+def _groups(ev: Events, keys: list[str]) -> dict[str, dict]:
+    out: dict[str, tuple[list, list]] = {}
+    for k, x, d in zip(keys, ev.excess, ev.day):
+        a = out.setdefault(k, ([], []))
+        a[0].append(x)
+        a[1].append(d)
+    return {k: pooled(xs, ds) for k, (xs, ds) in out.items()}
+
+
+def _r(x, d: int):
+    return None if x is None else round(float(x), d)
+
+
+def _f(x, d: int = 2) -> str:
+    return "-" if x is None else f"{x:+.{d}f}" if d <= 2 else f"{x:.{d}f}"

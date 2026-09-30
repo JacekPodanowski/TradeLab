@@ -1,12 +1,14 @@
 """Data for the panel: the analyzer's cleaned tables (or fixtures) as JSON-ready dicts.
 
 Every method returns exactly the shape documented in docs/FRONTEND.md §6. FixtureSource serves
-fixtures/*.json (DASHBOARD_FIXTURES=1); AnalyzerSource is where the analyzer's tables plug in.
+fixtures/*.json (DASHBOARD_FIXTURES=1); AnalyzerSource serves the analyzer's tables (data/analyzer/*.json,
+written by `tradelab analyze`) and the live Lab state.
 """
 import copy
 import json
 import math
 import random
+import re
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Iterable
@@ -137,11 +139,13 @@ class FixtureSource:
 
 
 class AnalyzerSource:
-    """Reads the analyzer's cleaned tables. The analyzer arrives in Phase 2 (README, Plan); until then every read
-    returns empty data in the documented shape, so the pages show their full layout with "no data" in it."""
+    """Reads the analyzer's tables (data/analyzer/*.json, written by `tradelab analyze`) plus the live Lab state.
+    Before the analyzer's first run every read returns empty data in the documented shape, so the pages show their
+    full layout with "no data" in it."""
 
     sample = False
     LAB_SYNC_STALE_S = 180
+    ANALYZER_STALE_S = 5 * 3600               # a BRIEF is due every 4 h
     EMPTY_OVERVIEW = dict.fromkeys(("risk_per_trade", "equity", "start_equity", "cum_r", "today_r", "today_trades", "r_5d",
                                     "e_all", "trades_all", "win_rate", "open_risk_pct", "open_risk_usd", "open_positions",
                                     "updated_at"))
@@ -197,9 +201,10 @@ class AnalyzerSource:
             detail = (f"on · {job['kind']} {round((job.get('progress') or 0) * 100)}%" if job else "on · idle") \
                 if rs["state"] == "on" else rs.get("reason") or "paused"
             comps.append({"name": "Research", "state": "ok" if rs["state"] == "on" else "warn", "detail": detail})
-        comps.append({"name": "Analyzer", "state": "stopped", "detail": "not built yet (Phase 2)"})
-        mode = mode or self._configured_mode(os.environ.get("BROKER", ""))
-        return {"state": state, "mode": mode, "heartbeat_age_s": age, "components": comps, "review_open": None}
+        comps.append(self._analyzer_component(now))
+        mode = mode or self._configured_mode(os.environ.get("BROKER", "")) or             {"demo": "demo", "live": "live"}.get(self._doc("overview", {}).get("mode"))     # control/bot.yaml, via the analyzer
+        return {"state": state, "mode": mode, "heartbeat_age_s": age, "components": comps,
+                "review_open": sum(1 for it in self.review() if not it["decision"])}
 
     def _configured_mode(self, broker: str) -> str | None:
         """demo / live from <PREFIX>_ENV in .env, for the top bar before the Trader has reported its real account."""
@@ -209,50 +214,120 @@ class AnalyzerSource:
         except Exception:
             return None
 
-    # ---- the analyzer's tables (Phase 2): empty until it runs ----
+    # ---- the analyzer's tables: data/analyzer/*.json (tradelab analyze); empty shapes until it has run ----
+    def _doc(self, name: str, default):
+        try:
+            return json.loads((self.root / "data" / "analyzer" / f"{name}.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return copy.deepcopy(default)
+
+    def _analyzer_component(self, now: datetime) -> dict:
+        run, worker = self._doc("run", {}), self._doc("worker", {})
+        if not run.get("at"):
+            return {"name": "Analyzer", "state": "stopped", "detail": "not run yet (tradelab analyze)"}
+        age = (now - parse_ts(run["at"])).total_seconds()
+        nxt = f" · next {parse_ts(worker['next']):%H:%M}" if worker.get("next") else ""
+        state = "warn" if run.get("error") or age > self.ANALYZER_STALE_S else "ok"
+        what = "failed" if run.get("error") else run.get("kind", "run")
+        return {"name": "Analyzer", "state": state, "detail": f"{what} {parse_ts(run['at']):%d %b %H:%M}{nxt}"}
+
     def overview(self) -> dict:
         import os
-        return {**self.EMPTY_OVERVIEW, "mode": self._configured_mode(os.environ.get("BROKER", ""))}
+        doc = self._doc("overview", self.EMPTY_OVERVIEW)
+        return {**self.EMPTY_OVERVIEW, **doc, "mode": self._configured_mode(os.environ.get("BROKER", "")) or doc.get("mode")}
 
     def equity(self, range_: str = "60") -> list[dict]:
-        return []
+        n = EQUITY_RANGES[range_]
+        rows = self._doc("equity", [])
+        return rows if n is None else rows[-n:]
 
     def daily(self, days: int = 30) -> list[dict]:
-        return []
+        return self._doc("daily", [])[-days:]
 
     def leaderboard(self) -> list[dict]:
-        return []
+        return sorted(self._doc("leaderboard", []), key=lambda v: v["e"], reverse=True)
 
     def fit(self) -> dict:
-        return {"symbols": [], "rows": []}
+        return self._doc("fit", {"symbols": [], "rows": []})
 
     def flags(self) -> list[dict]:
-        return []
+        return self._doc("flags", [])
+
+    def _live_positions(self) -> list[dict] | None:
+        """The active Trader's open positions as lab-sync last saw them (None when it isn't online)."""
+        doc = self._doc_at(self.root / "data" / "lab" / "traders.json")
+        t = (doc.get("traders") or {}).get(doc.get("active") or "primary") or {}
+        if not t.get("online") or not t.get("last_ok"):
+            return None
+        if (self.now() - parse_ts(t["last_ok"])).total_seconds() > self.LAB_SYNC_STALE_S:
+            return None
+        return (t.get("status") or {}).get("positions") or []
+
+    @staticmethod
+    def _doc_at(p: Path) -> dict:
+        try:
+            return json.loads(p.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return {}
 
     def positions(self) -> list[dict]:
-        return []
+        """The analyzer's open positions (as of the last pull), narrowed to what the Trader holds now, plus the
+        ones it opened since the pull (from their labels). open_r needs the position's profit from the Trader."""
+        known = {p["id"]: p for p in self._doc("positions", [])}
+        live = self._live_positions()
+        if live is None:
+            rows = list(known.values())
+        else:
+            rows = []
+            for lp in live:
+                p = dict(known.get(str(lp.get("id"))) or {})
+                if not p:
+                    key = str(lp.get("label") or "").split(":", 2)[-1]
+                    variant, _, track = key.partition("|")
+                    p = {"id": str(lp.get("id")), "variant": variant or "manual", "symbol": lp.get("symbol"),
+                         "timeframe": track.partition("@")[2] or None, "opened_at": None, "risk": None}
+                    p["side"] = "long" if lp.get("side") in ("buy", "long") else "short"
+                profit = lp.get("profit")
+                p["open_r"] = round(profit / p["risk"], 2) if profit is not None and p.get("risk") else None
+                rows.append(p)
+        return [{k: p.get(k) for k in ("variant", "symbol", "timeframe", "side", "opened_at", "open_r")}
+                for p in sorted(rows, key=lambda p: p.get("opened_at") or "", reverse=True)]
 
     def families(self) -> list[dict]:
-        return []
+        return self._doc("families", [])
 
     def trades(self, **filters) -> list[dict]:
-        return []
+        return filter_trades(self._doc("trades", []), **filters)
 
     def trade_options(self) -> dict:
-        return {k: [] for k in ("variant", "symbol", "tf", "side", "exit")}
+        rows = self._doc("trades", [])
+        return {k: sorted({t[f] for t in rows}) for k, f in
+                (("variant", "variant"), ("symbol", "symbol"), ("tf", "timeframe"), ("side", "side"), ("exit", "exit_reason"))}
 
     def trade(self, trade_id: str) -> dict:
-        raise NotFound(trade_id)
+        t = next((t for t in self._doc("trades", []) if t["id"] == trade_id), None)
+        if t is None:
+            raise NotFound(trade_id)
+        return trade_detail(t, self.root / "data" / "bars")
 
     def agent(self) -> dict:
-        return {"note": None, "last_night": None, "reviews": [], "experiments": [], "evolution": []}
+        return agent_notes(self.root, self.now())
 
     def health(self) -> dict:
-        return {"window_days": 7, "uptime_pct": None, "reconnects": None, "reconnects_manual": None, "orders_ok": None,
-                "orders_rejected": None, "last_publish": None, "gaps": [], "errors": []}
+        h = self._doc("health", {"window_days": 7, "uptime_pct": None, "reconnects": None, "reconnects_manual": None,
+                                 "orders_ok": None, "orders_rejected": None, "gaps": [], "errors": []})
+        h["last_publish"] = last_publish(self.root)
+        return h
 
     def review(self) -> list[dict]:
-        return []
+        """The analyzer's items, with the decision read from control/portfolio.yaml now (so a click shows at once)."""
+        from ..analyzer.flags import decided
+        from ..analyzer.load import portfolio
+        pf = portfolio(self.root)
+        items = self._doc("review", [])
+        for it in items:
+            it["decision"] = decided(it["target"], pf)
+        return items
 
     def decide(self, item_id: str, decision: str) -> dict:
         item = next((it for it in self.review() if it["id"] == item_id), None)
@@ -261,6 +336,101 @@ class AnalyzerSource:
         t = item["target"]
         write_decision(self.root, Target(t["family"], t.get("version")), decision, item["title"])
         return {"queued": True, "message": decision_message(decision, sample=False)}
+
+
+# ---------------- real data helpers (AnalyzerSource) ----------------
+class _CacheOnly:
+    """A bar source that never fetches: the panel only reads what the Lab's bar cache already holds."""
+
+    def __init__(self, name: str):
+        self.name = name
+
+    def fetch(self, symbol, tf, start, end):
+        return []
+
+
+def _iso(t: datetime) -> str:
+    return t.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def price_digits(symbol: str, price: float | None) -> int:
+    if symbol in SYMBOL_PRICE:
+        return SYMBOL_PRICE[symbol][2]
+    p = abs(price or 0)
+    return 5 if p < 10 else 3 if p < 1000 else 2
+
+
+def trade_bars(bars_root: Path, symbol: str, tf: str, start: datetime, end: datetime) -> list[dict]:
+    """Bid bars from the Lab's cache (data/bars/<broker>/), [] when it doesn't hold that time yet."""
+    import os
+    from ..market.bar_cache import BarCache
+    brokers = [os.environ.get("BROKER", "").strip().lower()] + sorted(p.name for p in bars_root.glob("*") if p.is_dir())
+    for name in [b for b in brokers if b and (bars_root / b / symbol).is_dir()][:1]:
+        try:
+            got = BarCache(bars_root, _CacheOnly(name)).load(symbol, tf, start, end)
+        except Exception:
+            return []
+        return [{"t": _iso(b.time), "o": b.open, "h": b.high, "l": b.low, "c": b.close} for b in got]
+    return []
+
+
+def trade_detail(t: dict, bars_root: Path, before: int = 14, after: int = 8) -> dict:
+    """A live trade for the drawer: the recorded prices, and the bars around it from the Lab's bar cache."""
+    step = timedelta(minutes=TF_MINUTES.get(t["timeframe"], 15))
+    t_out = parse_ts(t["closed_at"])
+    t_in = parse_ts(t["opened_at"]) if t.get("opened_at") else t_out
+    floor = lambda x: datetime.fromtimestamp(x.timestamp() // step.total_seconds() * step.total_seconds(), timezone.utc)
+    bars = trade_bars(bars_root, t["symbol"], t["timeframe"], floor(t_in) - before * step, floor(t_out) + (after + 1) * step)
+    if not bars or parse_ts(bars[0]["t"]) > t_in or parse_ts(bars[-1]["t"]) < floor(t_out):
+        bars = []                                 # the cache doesn't hold the whole trade yet: no chart beats a wrong one
+
+    def at(x: datetime) -> str:                   # the bar that holds x (the chart marks it)
+        held = [b["t"] for b in bars if parse_ts(b["t"]) <= x]
+        return held[-1] if held else _iso(floor(x))
+
+    return {**t, "bars_held": t["bars"], "digits": price_digits(t["symbol"], t.get("entry_price")), "bars": bars,
+            "entry": {"t": at(t_in), "price": t.get("entry_price")}, "exit": {"t": at(t_out), "price": t.get("exit_price")},
+            "sl": t.get("sl"), "tp": t.get("tp")}
+
+
+REVIEW_LINE = re.compile(r"^\s*[-*]?\s*(\d{2}:\d{2})\s*(?:UTC)?\s*[·|:-]?\s*(quick|deep)\b\s*[·|:-]?\s*(.*)$", re.I)
+
+
+def agent_notes(root: Path, now: datetime) -> dict:
+    """The Manager's notes from research/journal/<date>.md: the latest file is the daily note; its '- ' bullets are
+    the "Last night" card; lines like `- 16:00 quick: no action` in today's file are the reviews (docs/FRONTEND.md)."""
+    out = {"note": None, "last_night": None, "reviews": [], "experiments": [], "evolution": []}
+    files = sorted(p for p in (root / "research" / "journal").glob("*.md") if re.fullmatch(r"\d{4}-\d{2}-\d{2}", p.stem))
+    if not files:
+        return out
+    last = files[-1]
+    text = last.read_text(encoding="utf-8")
+    out["note"] = {"date": last.stem, "path": f"research/journal/{last.name}", "markdown": text}
+    bullets = [re.sub(r"^\s*[-*]\s+", "", ln).strip() for ln in text.splitlines()
+               if re.match(r"^\s*[-*]\s+", ln) and not REVIEW_LINE.match(ln)]
+    if bullets:
+        out["last_night"] = {"at": f"{last.stem}T00:00:00Z", "bullets": bullets[:5]}
+    today = root / "research" / "journal" / f"{now:%Y-%m-%d}.md"
+    if today.exists():
+        for ln in today.read_text(encoding="utf-8").splitlines():
+            if m := REVIEW_LINE.match(ln):
+                out["reviews"].append({"time": f"{now:%Y-%m-%d}T{m[1]}:00Z", "kind": m[2].lower(), "outcome": m[3].strip()})
+        out["reviews"].sort(key=lambda r: r["time"], reverse=True)
+    return out
+
+
+def last_publish(root: Path) -> dict | None:
+    """The last commit that touched results/ (what the Manager and GitHub see)."""
+    import subprocess
+    try:
+        got = subprocess.run(["git", "log", "-1", "--format=%cI|%h", "--", "results"], cwd=root, capture_output=True,
+                             text=True, timeout=10)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    if got.returncode or "|" not in got.stdout:
+        return None
+    at, commit = got.stdout.strip().split("|", 1)
+    return {"at": _iso(parse_ts(at)), "commit": commit}
 
 
 # ---------------- sample price bars for the trade drawer ----------------

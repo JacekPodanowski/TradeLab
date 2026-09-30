@@ -5,7 +5,7 @@
 > One central AI **Manager** reads compact briefs of the results and decides the next steps; for reading it calls a research subagent, to save its context and tokens.
 > You look at charts and conclusions, and think about the next strategies.**
 
-Status: **building Phase 1**, demo accounts only; live trading is locked. What's done and what's next: **[TODO.md](TODO.md)**. The AI Manager starts at **[CLAUDE.md](CLAUDE.md)**.
+Status: **Phase 1 built; the Trader trades the strategies on the demo**, live trading is locked. Phases 2 and 3 are being built in parallel. What's done and what's next: **[TODO.md](TODO.md)**. The AI Manager starts at **[CLAUDE.md](CLAUDE.md)**.
 
 ## The two parts: the Trader and the Lab
 
@@ -87,7 +87,7 @@ Status: **building Phase 1**, demo accounts only; live trading is locked. What's
 | The Trader's API and the panel's API | [docs/API.md](docs/API.md) |
 | The web panel (design, pages) | [docs/FRONTEND.md](docs/FRONTEND.md) |
 | CLI commands / Docker commands | [docs/COMMANDS.md](docs/COMMANDS.md) / [docs/DOCKER.md](docs/DOCKER.md) |
-| Broker accounts and cTrader keys | [docs/BROKER_SETUP.md](docs/BROKER_SETUP.md) |
+| Broker accounts and cTrader keys | [docs/BROKER.md](docs/BROKER.md) |
 | GitHub link and token | [docs/GITHUB.md](docs/GITHUB.md) |
 | The AI team (Manager = CEO, Researcher subagent, Formationer tool) and how the AI connects | [docs/AI_TEAM.md](docs/AI_TEAM.md) |
 | Formations under test / market knowledge (the compendium) | [formations/](formations/README.md) / [knowledge/](knowledge/README.md) |
@@ -99,7 +99,7 @@ Status: **building Phase 1**, demo accounts only; live trading is locked. What's
 
 ```powershell
 # 1. Docker Desktop (WSL2), "Start Docker Desktop when you sign in"
-# 2. Fill in .env (every PASTE line; broker keys: docs/BROKER_SETUP.md)
+# 2. Fill in .env (every PASTE line; broker keys: docs/BROKER.md)
 docker compose -f deploy/trader/compose.yml up -d --build    # the Trader
 docker compose up -d --build                                 # the Lab
 docker compose exec lab-sync tradelab broker check           # broker login, account, a quote
@@ -110,11 +110,11 @@ docker compose exec lab-sync tradelab validate               # the strategy libr
 
 ## Plan
 
-**Real data is ready (2026-09-29):** M1 bars from our broker (cTrader, IC Markets) for all 7 symbols, 2016-01 to today (BTCUSD from 2017-06, XTIUSD from 2017-07): 26.3 M bars, no gaps, in `data/bars/icmarkets/<symbol>/M1/`, where the backfill and the Formationer read. Add new days with `bash scripts/history_download_loop.sh`; details: [research/DATA_SOURCES.md](research/DATA_SOURCES.md).
+**Real data is ready (2026-09-29):** M1 bars from our broker (cTrader, IC Markets) for all 7 symbols, 2016-01 to today (BTCUSD from 2017-06, XTIUSD from 2017-07): 26.3 M bars, no gaps, in `data/bars/icmarkets/<symbol>/M1/`, where the backfill and the Formationer read. The research worker tops it up every hour through the Trader (a `BARS_STALE` alert if it falls 2 h behind); details: [research/DATA_SOURCES.md](research/DATA_SOURCES.md).
 
-1. **Phase 1, Foundation:** broker adapters ✅, the Trader / Lab split ✅, the strategy engine core ✅; next: execution (risk, executor, position manager, reconciler, recovery), the journal schema, a week on demo, then freeze L0–L4.
-2. **Phase 2, Eyes:** analyzer and reports, `results/`, the panel's analysis pages, git publishing.
-3. **Phase 3, Brain:** backtester + walk-forward (backfill waits for it), research jobs, evolver, the AI Manager.
+1. **Phase 1, Foundation:** broker adapters ✅, the Trader / Lab split ✅, the strategy engine core ✅, execution (costs, risk and safety limits, orders, position manager, reconciler, gap recovery) ✅ trading on the demo since 2026-09-29, the Lab's journal tables and version hash registry ✅; next: a week on demo, then freeze L0–L4.
+2. **Phase 2, Eyes:** analyzer and reports ✅ (2026-09-30: `results/` BRIEF / SUMMARY / REVIEW / HEALTH / families / CSVs from the Lab's journal and the backfill cells, the panel's pages on real data, the `analyzer` service); the GitHub token is ready (2026-09-30, read and write checked), publish / pull get switched on in T-09; segment findings (MFE/MAE, regime tags, BH) and SVG charts ✅.
+3. **Phase 3, Brain:** backtester ✅ (costs v2: swaps, spread by hour, stop/limit entries), `backtest.run` + research jobs ✅, the research worker's rotation ✅, the evolver ✅ (first pass: 6 of 7 families too few trades on 12 months), the Formationer ✅ (first full pass running); next: the evolver on 36 months with folds (T-15), tracks and adjusted strategies (T-14), the AI Manager running by itself (T-09).
 4. **Phase 4, Growth:** new strategy families, better findings, portfolio selection, a live profile.
 
 ## 15. Decisions log

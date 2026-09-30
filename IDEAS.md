@@ -27,7 +27,48 @@ The Manager (TradeLab's AI) writes ideas here for making TradeLab better: automa
 **Your decision:** PROPOSED
 -->
 
-_No open ideas._
+### I-011 · 2026-09-30 · BIG · PROPOSED
+
+**Problem:** the evolver's evidence rule checks the parent's own margin: its E must be known to within ±0.1R (95%) before any change is tried. In the first real pass (T-06, 2026-09-30) this refused 6 of 7 families (±0.11R to ±0.37R). But a change is decided by the difference between parent and variant, not by the parent alone. A filter or a one-step tune shares most of its trades and days with the parent, so their difference is known far more precisely than either E. The rule's own words in `control/evolution.yaml` say "a change needs a CI that separates it from the parent by this much".
+
+**Proposal:** keep ≥ 100 parent trades. Replace the gate "the parent's 95% half-width ≤ 0.1R" with "the 95% half-width of the paired, day-clustered difference ≤ 0.1R" (`evolver/stats.difference`, already computed for every variant). It would be checked on each candidate in-sample and again out of sample. Keep everything else: BH over every variant ever tried, the out-of-sample thresholds, the neighbours, the holdout. Measure first: on the costs-v2 pass, how many candidates would pass the new gate, and how their out-of-sample results compare. T-15's 36 months already helps under today's rule.
+
+**Benefit:** families with few trades (index_orb, london_breakout_au) can be tuned when a change is clearly measurable. The rule then measures what it's meant to measure.
+
+**Effort:** S · **Risk:** medium: it changes a statistics rule. For a change that removes many trades the difference is less precise, and the rule is stricter there. For a change that keeps most trades it is looser than today. · **Touches:** `evolver/search.py`, `evolver/stats.py`, docs/EVOLUTION.md §3
+
+**Po ludzku (PL):** **Co jest nie tak:** zanim program spróbuje ulepszyć strategię, sprawdza, czy jej wynik jest znany z dokładnością ±0,1R, a przy naszej zmienności to wymaga 500–1400 transakcji, więc prawie każdą strategię odrzuca. **Co proponuję:** mierzyć dokładność różnicy między starą a nową wersją, a nie samej starej: obie grają prawie te same transakcje w te same dni, więc różnicę widać dużo wyraźniej. **Co grozi, jeśli nic nie zrobimy:** strategie z małą liczbą transakcji nigdy nie zostaną ulepszone. **Co może pójść źle przy zmianie:** dla zmian, które niewiele zmieniają, próg będzie łagodniejszy niż dziś, więc łatwiej przepuścić przypadkowy wynik; resztę zabezpieczeń (poprawka na wiele prób, test na nowszych danych) zostawiamy. **Co zyskujemy:** zasada sprawdza to, co naprawdę decyduje o zmianie.
+
+**Your decision:** PROPOSED
+
+---
+
+### I-010 · 2026-09-30 · BIG · PROPOSED
+
+**Problem:** since T-10 the backtester fills stop and limit entry orders (`open.<side>.order.type: stop | limit`), but the Trader still turns every signal into a market order (`execution/trading.py`). A strategy with pending entries would backtest one way and trade another: a limit entry fills better in the backtest than at market live. No strategy uses them today.
+
+**Proposal:** either (a) the Trader places pending orders: the order's price from the signal bar, `expire_bars` as the broker order's expiry, the stop and target attached, the reconciler aware of pending orders (the cTrader adapter already places and cancels them); or (b) `tradelab validate` refuses stop / limit entries in files that can reach `control/portfolio.yaml`, so they stay research-only.
+
+**Benefit:** breakout (stop) and pullback (limit) entries become testable ideas without a silent backtest–live gap.
+
+**Effort:** (a) M, (b) S · **Risk:** (a) medium (trading behaviour), (b) low · **Touches:** (a) `execution/trading.py`, `node/`; (b) `strategy/validate.py` (foundation code either way)
+
+**Po ludzku (PL):** **Co jest nie tak:** program do testów na historii umie już złożyć zlecenie „kup, gdy cena dojdzie do X” (zlecenie oczekujące), a bot na prawdziwym koncie wciąż kupuje od razu po bieżącej cenie. **Co proponuję:** albo nauczyć bota składać takie zlecenia tak samo jak test, albo zablokować strategie z takimi zleceniami, dopóki bot tego nie umie. **Co grozi, jeśli nic nie zrobimy:** strategia z takim zleceniem wyglądałaby w teście lepiej, niż zarabiałaby naprawdę. **Co może pójść źle przy zmianie:** przy wariancie (a) nowy rodzaj zleceń w bocie to nowe błędy (zlecenie wiszące za długo, niezsynchronizowane); wariant (b) jest bezpieczny, ale odkłada tę możliwość. **Co zyskujemy:** uczciwe testy strategii z wejściem „na przebicie” lub „na cofnięcie”.
+
+**Your decision:** PROPOSED
+
+---
+
+## Ideas for later
+
+Not proposals yet: moved from TODO.md on 2026-09-30. When one becomes worth building, write it up under **Open** as `PROPOSED`.
+
+- **VIX as a signal** (not traded): a strategy reads another symbol's values (e.g. `vix@D1 > 25` as a risk-off filter for NAS100 and gold). Needs a VIX source (the broker has no VIX symbol mapped) and cross-symbol data in strategies. Natural gas (`XNGUSD`) could join the symbol policy once the cost model covers it.
+- **Alerts to your phone**: today alerts are on the panel's Trader page and in `data/lab/alerts.jsonl`.
+- **Partner-message automation**: `tradelab partner draft` / `receive` with a secret scan, when doing it by hand gets tedious.
+- **Partner messages through a shared repo** instead of by hand (propose it to the partner).
+- **Formation discovery** (AI_TEAM.md, Formationer part 2): scan the history for recurring shapes nobody described (e.g. clustering normalised N-bar paths before large moves), write candidates with example charts to `formations/discovered/`, and count every candidate scanned in the FDR total (`data/formations/tests.jsonl`). The Formationer tests described formations since T-08 (2026-09-30).
+- **Formation mini-backtest per timeframe cost**: a 1-ATR stop on M5 is often smaller than the round-trip cost (USDJPY: costs ≈ 0.5 M5-ATR), so an M5 formation with a real edge can still lose. A cost-aware bracket (stop ≥ k × costs) would test the claim, not the stop size; decide after the first full pass.
 
 ---
 
@@ -38,6 +79,7 @@ _No open ideas._
 2026-10-04 · I-001 · BIG · REJECTED · separate news-calendar service (you: "later, after Phase 3")
 -->
 
+2026-09-30 · Part 1 · BIG · APPROVED → DONE · Phase 1: execution (config/costs.yaml, sizing rounded down, the safety limits, orders with stops re-sent or closed, position manager with catch-up after gaps, reconciler with OFFLINE_ exits), the Trader trading the bundle on the demo; the Lab's journal tables, reader and version hash registry (E_HASH_CHANGED). Found live and fixed: cTrader refuses deal windows over a week or ending at its (lagging) clock; spot subscriptions per track hit rate limits
 2026-09-29 · owner · SMALL · DONE · backfill periods 1Y / 3Y / 5Y / 10Y (1M dropped): 1Y for every track first, then 3Y, then 5Y and 10Y only where 3Y is promising (> 0R on ≥ 30 trades); M1 history from the broker since 2016 (`scripts/history_download.py`, one source; research/DATA_SOURCES.md)
 2026-09-29 · I-009 · BIG · APPROVED → DONE · calendar functions `day_of_month()`, `trading_days_to_month_end()`, `nth_weekday(n, day)` and four formations: month_end_fix_reversal, nas100_turn_of_month, usdjpy_gotobi_prefix_rise, nas100_opex_pin
 2026-09-29 · I-007 · BIG · APPROVED → DONE · `place()` waits up to 2 s for stops the broker attaches after the fill and returns them; `STOPS_MISSING` when they never come; the fake server sends stops late like the real one

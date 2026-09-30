@@ -1,0 +1,189 @@
+"""T-07: the callable backtest (backtest.run) and research jobs (research.jobs, analyzer.jobs)."""
+import json
+import threading
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+import pytest
+import yaml
+
+from tradelab.backtest.engine import BackfillEngine
+from tradelab.backtest.run import CacheOnly, HoldoutError, backtest
+from tradelab.market.bar_cache import BarCache
+from tradelab.research import jobs as J
+from tradelab.research.backfill import Backfill, Cell
+
+from .test_backtest import Source, breakout, real_like
+
+ROOT = Path(__file__).resolve().parents[2]
+UTC = timezone.utc
+NOW = datetime(2026, 9, 29, tzinfo=UTC)
+
+
+@pytest.fixture(scope="module")
+def m1():
+    return real_like(55, 5)                              # EURUSD M1 from 2026-01-05, ~8 weeks
+
+
+# ---------------- backtest.run ----------------
+def test_backtest_gives_the_numbers_of_a_backfill_cell(tmp_path, m1):
+    root = tmp_path / "repo"
+    (root / "strategies" / "brk").mkdir(parents=True)
+    path = root / "strategies" / "brk" / "v1.tsf.yaml"
+    path.write_text(breakout(tmp_path, "M15").read_text())
+    bf = Backfill(root, tmp_path / "data", lambda: BarCache(tmp_path / "bars", Source(m1)), BackfillEngine(),
+                  results_dir=tmp_path / "results")
+    cell = Cell("brk", 1, "EURUSD", "M15", "1Y", "strategies/brk/v1.tsf.yaml")
+    assert bf.run_cell(cell, threading.Event(), now=NOW) == "done"
+    e = bf.state["cells"][cell.key]
+    cell_out = json.loads((tmp_path / "data/research/backfill/brk/v1/EURUSD_M15_1Y.json").read_text())
+
+    start, end = datetime.fromisoformat(e["period_start"]), datetime.fromisoformat(e["period_end"])
+    s = backtest(path, "EURUSD", "M15", start, end, cache=BarCache(tmp_path / "bars", Source(m1)))
+    assert {"r", "trades", "pf", "max_dd_r", "sd_r", "trades_r", "exits", "skipped"} <= set(s)
+    assert s["trades"] > 0
+    for k in ("r", "trades", "pf", "max_dd_r", "sd_r", "trades_r", "exits", "skipped", "trade_log"):
+        assert s[k] == cell_out[k], k
+    assert s["data_warning"] == cell_out["data_warning"] and s["data_warning"]      # 2 of 12 months have bars
+
+    # a document (an evolver variant) gives the same as its file; nothing is left in the temp dir
+    doc = yaml.safe_load(path.read_text())
+    assert backtest(doc, "EURUSD", "M15", start, end, cache=BarCache(tmp_path / "bars", Source(m1)))["trades_r"] == s["trades_r"]
+
+
+def test_backtest_never_reads_the_holdout(tmp_path, m1):
+    cache = BarCache(tmp_path / "bars", Source(m1))
+    now = datetime.now(UTC)
+    with pytest.raises(HoldoutError):
+        backtest(breakout(tmp_path, "M15"), "EURUSD", "M15", datetime(2025, 1, 1, tzinfo=UTC), now, cache=cache)
+    with pytest.raises(ValueError):
+        backtest(breakout(tmp_path, "M15"), "EURUSD", "M15", datetime(2026, 2, 1, tzinfo=UTC),
+                 datetime(2026, 1, 1, tzinfo=UTC), cache=cache)
+
+
+def test_a_cache_only_source_refuses_to_download(tmp_path):
+    cache = BarCache(tmp_path / "bars", CacheOnly("x"))
+    with pytest.raises(LookupError, match="not in the bar cache"):
+        backtest(breakout(tmp_path, "M15"), "EURUSD", "M15", datetime(2026, 1, 12, tzinfo=UTC),
+                 datetime(2026, 2, 1, tzinfo=UTC), cache=cache)
+
+
+# ---------------- research jobs ----------------
+PERIOD = {"from": "2026-01-12", "to": "2026-02-28"}
+
+
+def job_repo(tmp_path, job: dict, name="j1"):
+    root = tmp_path / "repo"
+    (root / "strategies" / "brk").mkdir(parents=True, exist_ok=True)
+    doc = yaml.safe_load(breakout(tmp_path, "M15").read_text())
+    doc["params"] = {"rr": 1.5}
+    doc["close"]["take_profit"] = {"r": "$rr"}
+    doc["evolution"] = {"tune": {"rr": {"min": 1.0, "max": 3.0, "step": 0.5}}, "max_changes_per_version": 2}
+    (root / "strategies" / "brk" / "v1.tsf.yaml").write_text(yaml.safe_dump(doc))
+    (root / "control" / "jobs").mkdir(parents=True, exist_ok=True)
+    (root / "control" / "jobs" / f"{name}.yaml").write_text(yaml.safe_dump(job))
+    return root
+
+
+def test_a_sweep_runs_every_variant_and_answers(tmp_path, m1):
+    root = job_repo(tmp_path, {"job": "sweep", "question": "which rr?", "strategies": ["brk@v1"], "periods": [PERIOD],
+                               "params": {"rr": [1.5, 2.5]}})
+    data, cache = tmp_path / "data", BarCache(tmp_path / "bars", Source(m1))
+    assert J.step(root, data, cache) == "job j1 done: 2 runs"
+    st = J.load_state(data)["j1"]
+    assert st["state"] == "done" and len(st["runs"]) == 2
+    base, v = (st["runs"][f"brk@v1|{x}|EURUSD|M15|2026-01-12..2026-02-28"] for x in ("base", "rr=2.5"))
+    direct = backtest(root / "strategies/brk/v1.tsf.yaml", "EURUSD", "M15", datetime(2026, 1, 12, tzinfo=UTC),
+                      datetime(2026, 2, 28, tzinfo=UTC), cache=cache)
+    assert base["r"] == direct["r"] and base["trades"] == direct["trades"] > 0
+    assert v["r"] != base["r"]                                   # the target moved
+    md = (root / "results/jobs/j1.md").read_text(encoding="utf-8")
+    assert "# JOB j1 | sweep" in md and "which rr?" in md and "rr=2.5" in md and "n<100" in md
+    assert J.variants_tried(data) == 1                          # base is the version itself, not a variant
+    assert J.variants_tried(data, "brk") == 1 and J.variants_tried(data, "other") == 0
+    row = json.loads((data / "research/jobs/variants.jsonl").read_text())
+    assert row["family"] == "brk" and row["trades"] == v["trades"] and 0 <= row["p"] <= 1
+    assert J.step(root, data, cache) is None                    # answered: nothing more to do
+    # editing the file runs it again
+    (root / "control/jobs/j1.yaml").write_text(yaml.safe_dump({"job": "backtest", "strategies": ["brk@v1"], "periods": [PERIOD]}))
+    assert J.step(root, data, cache) == "job j1 done: 1 runs"
+
+
+def test_a_job_pauses_between_runs_and_resumes(tmp_path, m1):
+    root = job_repo(tmp_path, {"job": "sweep", "strategies": ["brk@v1"], "periods": [PERIOD], "params": {"rr": [2.0, 3.0]}})
+    data, cache = tmp_path / "data", BarCache(tmp_path / "bars", Source(m1))
+    stop = threading.Event()
+    calls = []
+
+    def progress(jid, x):
+        calls.append(x)
+        if len(calls) == 2:
+            stop.set()
+    assert J.step(root, data, cache, stop, progress).startswith("job j1 paused at run 3/3")
+    assert len(J.load_state(data)["j1"]["runs"]) == 2 and J.pending(root, data)
+    assert J.step(root, data, cache) == "job j1 done: 3 runs"
+
+
+@pytest.mark.parametrize("job, reason", [
+    ({"job": "walkforward", "strategies": ["brk@v1"]}, "not built yet"),
+    ({"job": "fly", "strategies": ["brk@v1"]}, "must be one of"),
+    ({"job": "backtest", "strategies": ["nope@v1"]}, "no file"),
+    ({"job": "backtest", "strategies": ["brk@v1"], "symbols": ["XAUUSD"]}, "has no symbols XAUUSD"),
+    ({"job": "backtest", "strategies": ["brk@v1"], "periods": [{"from": "2025-01-01", "to": "2099-01-01"}]}, "holdout"),
+    ({"job": "backtest", "strategies": ["brk@v1"], "periods": ["2Y"]}, "must be one of"),
+    ({"job": "backtest", "strategies": ["brk@v1"], "params": {"rr": [2]}}, "only a sweep"),
+    ({"job": "sweep", "strategies": ["brk@v1"], "params": {"rr": [5]}}, "outside its evolution.tune"),
+    ({"job": "sweep", "strategies": ["brk@v1"], "params": {"rr": [1.7]}}, "outside its evolution.tune"),
+    ({"job": "sweep", "strategies": ["brk@v1"], "params": {"atr": [3]}}, "not in brk@v1's evolution.tune"),
+    ({"job": "backtest", "strategies": ["brk@v1"], "colour": "red"}, "unknown keys: colour"),
+    ({"job": "sweep", "strategies": ["brk@v1"], "periods": ["1Y", "3Y", "5Y", "10Y"],
+      "params": {"rr": [1.0, 1.5, 2.0, 2.5, 3.0]}, "timeframes": ["M15"]}, None),
+])
+def test_a_bad_job_is_refused_with_its_reason(tmp_path, job, reason):
+    root = job_repo(tmp_path, job)
+    if reason is None:                                          # a big but valid one parses
+        assert len(J.parse(root, root / "control/jobs/j1.yaml").runs) == 5 * 4
+        return
+    with pytest.raises(J.JobError, match=reason):
+        J.parse(root, root / "control/jobs/j1.yaml")
+    data = tmp_path / "data"
+    assert J.step(root, data, None).startswith("job j1 refused:")
+    assert "REFUSED" in (root / "results/jobs/j1.md").read_text() and J.step(root, data, None) is None
+
+
+def test_too_many_runs_are_refused(tmp_path, monkeypatch):
+    monkeypatch.setattr(J, "MAX_RUNS", 3)
+    root = job_repo(tmp_path, {"job": "sweep", "strategies": ["brk@v1"], "params": {"rr": [1.0, 2.0, 3.0]}})
+    with pytest.raises(J.JobError, match="at most 3"):
+        J.parse(root, root / "control/jobs/j1.yaml")
+
+
+def test_a_sweep_value_holds_in_the_overrides_too():
+    doc = {"params": {"rr": 2}, "overrides": {"@H1": {"params": {"rr": 2.5}}, "XAUUSD": {"session": {}}}}
+    v = J.variant_doc(doc, {"rr": 3})
+    assert v["params"]["rr"] == 3 and v["overrides"]["@H1"]["params"]["rr"] == 3 and doc["params"]["rr"] == 2
+    assert J.allowed(15, {"choices": [5, 15, 30]}) and not J.allowed(10, {"choices": [5, 15, 30]})
+    assert J.allowed(0.075, {"min": 0.0, "max": 0.2, "step": 0.025}) and not J.allowed(0.07, {"min": 0.0, "max": 0.2, "step": 0.025})
+
+
+# ---------------- in the reports ----------------
+def test_the_brief_and_health_show_jobs_and_the_bar_cache(tmp_path, m1):
+    from tradelab.analyzer import jobs as report
+    root = job_repo(tmp_path, {"job": "backtest", "strategies": ["brk@v1"], "periods": [PERIOD]})
+    (root / "control/jobs/bad.yaml").write_text("job: fly\n")
+    data = tmp_path / "data"
+    cache = BarCache(tmp_path / "bars", Source(m1))
+    J.step(root, data, cache)
+    J.step(root, data, cache)
+    now = datetime.now(UTC)
+    j = report.status(root, data, now - timedelta(hours=4), now + timedelta(minutes=1))
+    assert j["done"] == ["j1"] and j["refused"] == ["bad"] and j["waiting"] == 0
+    line = report.brief_line(j)
+    assert line.startswith("JOBS    done j1 | refused bad | waiting 0 | running -")
+    assert any(w.startswith("job refused bad: job: must be one of") for w in j["why"])
+    bars = {"EURUSD": {"until": "2026-09-30T10:00:00+00:00", "lag_s": 3 * 3600, "stale": True},
+            "BTCUSD": {"until": "2026-09-30T12:58:00+00:00", "lag_s": 120, "stale": False}}
+    h = report.health_lines(bars, {"last_run": "2026-09-30T12:58:10+00:00",
+                                   "symbols": {"EURUSD": {"error": "OSError: x"}}})
+    assert "## BAR DATA" in h[1] and "(through the Trader) | failed: EURUSD" in h[2]
+    assert h[3] == "EURUSD 3.0h STALE | BTCUSD 2m" and h[4] == "stale: EURUSD"

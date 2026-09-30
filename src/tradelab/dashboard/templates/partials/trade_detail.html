@@ -1,5 +1,5 @@
 {% from "_macros.html" import signed_r %}
-{% macro px(v) %}{{ "%.*f" | format(t.digits, v) }}{% endmacro %}
+{% macro px(v) %}{{ "—" if v is none else "%.*f" | format(t.digits, v) }}{% endmacro %}
 <div class="scrim" data-close></div>
 <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" tabindex="-1">
   <div class="drawer-h">

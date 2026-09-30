@@ -13,7 +13,7 @@ Served by `tradelab trader serve` (`src/tradelab/node/api.py`) on port `TRADER_P
 | Endpoint | Does | Returns |
 |---|---|---|
 | `GET /healthz` | Liveness, no auth (Docker healthcheck) | `ok` |
-| `GET /status` | Everything the Lab's minute check needs | `{node, store_id, heartbeat_age_s, mode: trading\|standby, mode_reason, can_open, engine, broker: {name, connected, error, latency_ms}, account: {id, login, demo, currency, balance, equity}, positions: [{id, symbol, side, lots, label}], orders, bundle: {applied, pending}, journal, disk: {used_pct, free_bytes}, flags}` |
+| `GET /status` | Everything the Lab's minute check needs | `{node, store_id, heartbeat_age_s, mode: trading\|standby, mode_reason, can_open, engine, broker: {name, connected, error, latency_ms}, account: {id, login, demo, currency, balance, equity}, positions: [{id, symbol, side, lots, label, profit}], orders, bundle: {applied, pending}, journal, disk: {used_pct, free_bytes}, flags}` |
 | `GET /export?after=<seq>&limit=<n>` | Journal rows after `seq`, max 10,000 per page | gzip JSON lines. Headers: `X-Store-Id`, `X-Acked-Upto`, `X-Count`, `X-Last-Seq`, `X-More: 1\|0` |
 | `POST /ack` | The Lab stored rows up to `upto` | body `{store_id, upto, count, sha256}` (sha256 over the canonical rows). Match → rows acknowledged; they're deleted once older than `TRADER_KEEP_DAYS` (2) and not part of an open position. Wrong `store_id` or checksum → `409`, **nothing deleted** |
 | `PUT /bundle` | New trading settings from the Lab | `{accepted, sha256, applies_at}` (the next minute); invalid → `422 {accepted: false, errors}`; same sha256 → `already applied` |
@@ -31,7 +31,7 @@ Served by `tradelab trader serve` (`src/tradelab/node/api.py`) on port `TRADER_P
 
 ## The web panel's API
 
-All endpoints are served by the dashboard app under `/api`, are read-only unless marked, and return UTC ISO timestamps and R values rounded to 2 decimals. **Until the analyzer exists, each endpoint returns a fixture** from `src/tradelab/dashboard/fixtures/<name>.json` (turned on by `DASHBOARD_FIXTURES=1`). Build the fixtures from the reference's sample data.
+All endpoints are served by the dashboard app under `/api`, are read-only unless marked, and return UTC ISO timestamps and R values rounded to 2 decimals. With real data (`DASHBOARD_FIXTURES=0`, the default) they serve the analyzer's tables `data/analyzer/<name>.json` (written by `tradelab analyze`; [REPORTS.md](REPORTS.md#as-built-2026-09-30)) plus the live Lab state; with `DASHBOARD_FIXTURES=1` the design's sample data from `src/tradelab/dashboard/fixtures/<name>.json`.
 
 | Endpoint | Returns (shape) |
 |---|---|
@@ -78,6 +78,7 @@ Research writes commit only `control/research.yaml`; invalid input returns 422. 
 - `health`: `window_days`, `reconnects_manual`; `gaps[]` is `{start, duration_s, positions, handled}`, `last_publish` is `{at, commit}`
 - `trades/{id}`: `bars` is the candle list here, so the held count moves to `bars_held`; `digits` gives the price precision
 - `review`: `target: {family, version}` (version `null` = the whole family), which the writer uses. Decisions: `pin` / `prune` add the version to that list in `control/portfolio.yaml` (and remove it from the other), `keep` removes it from both; for a whole family `prune` sets `enabled: false`. The commit contains only that file.
+- Real data (the analyzer): `trades[]` also has `opened_at`, `entry_price`, `exit_price`, `sl`, `tp` (for the drawer; `tp` may be `null`); `leaderboard`: `ci_lo`/`ci_hi` are `null` with one trading day, `pf` `null` without a loss, `e30` `null` below 30 trades; `families`: every family in `strategies/`, with `e` `null` for a timeframe or symbol it hasn't traded yet; `positions`: the analyzer's open positions narrowed to what the Trader holds now, `open_r` = the position's `profit` in the Trader's `/status` (net unrealised P/L, from the broker's per-position P/L) over its risk money, `null` when either is unknown (the Trader offline or a position the journal doesn't know); `review[].decision` is read from `control/portfolio.yaml` on every request; the status's `Analyzer` component comes from `data/analyzer/run.json` and `worker.json`.
 - **In fixture mode, Review decisions are kept in memory only** and never touch `control/portfolio.yaml`, so sample-data clicks can't steer the real bot.
 
 **Refresh:** status every 10 s (HTMX `hx-trigger="every 10s"`); overview, positions and flags every 60 s; everything else on page open. If the API is unreachable, the status pill shows `Stopped`, and the last data stays visible, dimmed, with "last updated hh:mm".

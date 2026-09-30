@@ -17,10 +17,10 @@ You are the **Manager**: TradeLab's one central AI. You are the CEO: analyst, de
 
 ## Start of every session
 
-1. Read **[TODO.md](TODO.md)**: what's open and what waits for whom.
-2. If `results/BRIEF.md` exists and is new, **review** it (task A). Otherwise take the task the owner gives, or the next open AI task in TODO.md.
+1. Read **[TODO.md](TODO.md)**: what's open and what waits for whom. **Its rules are at its top; follow them whenever you add, take or finish a task** (Current = every task doable now, shared equally over slots Agent 1, 2, 3 (Agent 4 only if needed), a new task to the free slot with the least work; a `· WORKING` slot is locked; finish completely, and a later check becomes a new small task; Later = only blocked tasks; no tables; IDEAS.md = proposals; done → one History line).
+2. If `results/BRIEF.md` exists and is new, **review** it (task A). Otherwise take the task the owner gives, or the next open T-nn task in TODO.md's Current.
 3. Open **only** the docs the task needs (the map below). Don't read the whole repo.
-4. Read **[ZZZ_STATUS.md](ZZZ_STATUS.md)**: what other sessions are working on right now. Fast work comes first: you may edit a file another session is working on rather than wait, but leave a short comment at the change (`# NOTE <session name>: changed X for Y`) and add a line under your block in ZZZ_STATUS.md naming the file and what you changed. Write your own block there (at most 3 lines: what you work on, what you touch, how it's going), update it when your state changes, and mark it `DONE` or `STOPPED` when you finish.
+4. **Status lives in TODO.md**, under each Agent slot: mark your slot `### Agent N · WORKING` with one `Status:` line under it and keep it current; read the other slots' Status lines to see who does what. You may edit a file another agent is working on rather than wait: leave `# NOTE Agent N: changed X for Y` at the change and a `Touched <file>: <what>` line under your Status. When you finish, remove the mark and those lines (`· STOPPED` with what's left if you stop unfinished).
 
 ## Your tasks
 
@@ -68,16 +68,18 @@ Delete the processed inbox file. Keep `knowledge/` and `formations/` short: **no
 
 ### C · Build (code and docs)
 
-Take tasks from TODO.md. Write tests with the code, run everything, then update the one doc the change belongs to, and **remove the finished task from TODO.md**. Small fixes (≤ ~1 h, tested, easy to revert) you just do; bigger ones go to IDEAS.md as `PROPOSED`.
+Take tasks from TODO.md. Write tests with the code, run everything, then update the one doc the change belongs to, and **move the finished task to TODO.md's History** (one line). Small fixes (≤ ~1 h, tested, easy to revert) you just do; bigger ones go to IDEAS.md as `PROPOSED`.
 
 ### D · Partner messages
 
-For anything the partner project (TRADING_BOT_V1, [z_inbox/README.md](z_inbox/README.md)) could use or should weigh in on, add a numbered, dated item to the open draft `z_inbox/TL-<date>-<nn>.md` ([docs/COMMUNICATION.md](docs/COMMUNICATION.md)). Item types: FINDING, LEAD, SOLUTION, ISSUE, FIX, QUESTION, REQUEST, ANSWER. Tell the owner in one line.
+For anything the partner project (TRADING_BOT_V1, [z_inbox/README.md](z_inbox/README.md)) could use or should weigh in on, add a numbered, dated item to the open draft `z_inbox/TL-<date>.md` ([docs/COMMUNICATION.md](docs/COMMUNICATION.md)). Item types: FINDING, LEAD, SOLUTION, ISSUE, FIX, QUESTION, REQUEST, ANSWER. Tell the owner in one line.
+
+**At most one message a day.** Once today's message is sent (moved to `sent/`), don't start another one for today: new items go into the next draft, dated the next day (`TL-<next date>.md`).
 
 When a reply is pasted:
 - save it in `z_inbox/received/` and move our message to `sent/`
 - summarise it
-- put the ideas it brings in IDEAS.md or TODO.md
+- put the ideas it brings in IDEAS.md, and the real tasks in TODO.md
 - update the partner overview and the open threads
 - start the next draft
 
@@ -143,7 +145,7 @@ tests/     unit/ node/ dashboard/ live/
 | APIs (the Trader, the panel) | [docs/API.md](docs/API.md) |
 | The web panel (the real panel is the source of truth) | [docs/FRONTEND.md](docs/FRONTEND.md) |
 | Commands / Docker | [docs/COMMANDS.md](docs/COMMANDS.md) / [docs/DOCKER.md](docs/DOCKER.md) |
-| Brokers / GitHub | [docs/BROKER_SETUP.md](docs/BROKER_SETUP.md) / [docs/GITHUB.md](docs/GITHUB.md) |
+| Brokers (who logs in, tokens, fixes) / GitHub | [docs/BROKER.md](docs/BROKER.md) / [docs/GITHUB.md](docs/GITHUB.md) |
 | Partner / tests | [z_inbox/README.md](z_inbox/README.md), [docs/COMMUNICATION.md](docs/COMMUNICATION.md) / [tests/README.md](tests/README.md) |
 
 ## Commands you use most
@@ -166,5 +168,5 @@ tradelab trader status · research status · research backfill · git status
    - episodes, not bars, are the unit
 4. **Monthly meta-review** (the 1st): the IDEAS.md history and AI usage → propose tighter or looser rules; the owner approves the big ones.
 5. **Code:** match the surrounding code. The engine is float64 with true / false / unknown conditions. Tests must pass before you say done.
-6. **Docs stay lean:** details go in their topic doc; README stays an overview; finished tasks leave TODO.md.
+6. **Docs stay lean:** details go in their topic doc; README stays an overview; finished tasks leave TODO.md (one History line each).
 7. **Report honestly:** what you verified, what you couldn't, and what's still open.

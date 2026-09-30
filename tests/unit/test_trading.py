@@ -232,6 +232,21 @@ def test_after_a_gap_entries_wait_for_the_reconciling_poll(tmp_path):
     assert sim.placed
 
 
+def test_a_stop_hit_while_asleep_is_offline_even_after_a_restart(tmp_path):
+    sim = SimBroker()
+    rt = make_trader(tmp_path, sim)
+    tick(rt, sim, next_minute())
+    (pid,) = sim.pos
+    asleep = time.time()
+    sim.clock = asleep
+    sim.fill_close(pid, sim.pos[pid].sl)
+    rt.trading.note_gap(asleep - 60, asleep + 60)
+    again = TraderRuntime(rt.s, rt.store, rt.bundles, broker_factory=lambda: sim)     # the Trader restarts
+    again.broker, again.account = sim, rt.account
+    asyncio.run(again.poll())
+    assert rows(again, "trade")[0]["exit_reason"] == "OFFLINE_SL"
+
+
 def test_a_stale_signal_is_recorded_not_traded(tmp_path):
     sim = SimBroker()
     rt = make_trader(tmp_path, sim)
@@ -251,6 +266,38 @@ def test_paper_mode_records_without_orders(tmp_path):
     rt = make_trader(tmp_path, sim, bot={"mode": "paper"})
     tick(rt, sim, next_minute())
     assert rows(rt, "decision")[0]["outcome"] == "PAPER" and not sim.placed
+
+
+def test_a_failing_track_is_reported_once_and_the_others_still_run(tmp_path):
+    sim = SimBroker()
+    rt = make_trader(tmp_path, sim)
+    rt.trading.load()
+    good = rt.trading.live[0]
+    bad = T.Live("bad@v1|GBPUSD@M1", "bad@v1", "NOPE", "M1", good.track, good.need)     # unknown symbol: the broker refuses
+    rt.trading.live.insert(0, bad)
+    m = next_minute()
+    tick(rt, sim, m)
+    tick(rt, sim, m + 60)
+    errs = [r for r in rows(rt, "event") if r["code"] == "TRACK_ERROR"]
+    assert len(errs) == 1 and errs[0]["key"] == "bad@v1|GBPUSD@M1"
+    assert sim.placed and "LOOP_ERROR" not in [r["code"] for r in rows(rt, "event")]
+
+
+def test_a_rate_limited_track_waits_and_tries_again(tmp_path, monkeypatch):
+    from tradelab.broker.base import BrokerError
+    sim = SimBroker()
+    rt = make_trader(tmp_path, sim)
+    monkeypatch.setattr(T, "RATE_PAUSE_S", 0)
+    real, calls = sim.quote, []
+
+    async def once_limited(logical):
+        calls.append(logical)
+        if len(calls) == 1:
+            raise BrokerError("You are being rate limited", "BLOCKED_PAYLOAD_TYPE")
+        return await real(logical)
+    sim.quote = once_limited
+    tick(rt, sim, next_minute())
+    assert sim.placed and "TRACK_ERROR" not in [r["code"] for r in rows(rt, "event")]
 
 
 def test_standby_refuses_new_trades_but_keeps_managing(tmp_path):

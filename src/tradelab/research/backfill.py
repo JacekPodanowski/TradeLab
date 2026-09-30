@@ -324,11 +324,14 @@ class Backfill:
         try:
             cache = self.cache_factory() if self.cache_factory else None
             if cache is None:
-                raise NoBarSource("no bar source: set TRADER_URL (bars through the Trader) or LAB_BARS_SOURCE=broker")
+                raise NoBarSource("no bar source: the Lab gets its bars through the Trader (TRADER_URL, TRADER_TOKEN)")
             engine_state = e.get("engine_state")
             plan = warmup_plan(yaml.safe_load((self.root / cell.path).read_text(encoding="utf-8")), cell.symbol, cell.tf)
             tfs = sorted(set(plan) | {"M1"})
             if self.engine is not None and engine_state is None:
+                # NOTE Part 2 (backtester): no engine state = the engine ran no month yet (a cell that only cached
+                # its bars while `blocked` has its checkpoint at the end): start from the first month
+                e["checkpoint"] = 0
                 w0 = start - timedelta(days=warmup_days(plan))
                 cache.ensure(cell.symbol, cell.tf, w0, start)
                 warm = {x: cache.load(cell.symbol, x, w0, start, until=end)[-n:] for x, n in plan.items()}
@@ -360,7 +363,9 @@ class Backfill:
             out.write_text(json.dumps({"cell": cell.key, "start": start.isoformat(), "end": end.isoformat(),
                                        "data_warning": e["data_warning"], **summary},
                                       indent=1), encoding="utf-8")
-            e.update(state="done", summary=summary, engine_state=None, checkpoint=0, reason=None,
+            # NOTE Part 2 (backtester): the per-trade lists stay in the result file, not in state.json (rewritten every month)
+            e.update(state="done", summary={k: v for k, v in summary.items() if not isinstance(v, list)},
+                     engine_state=None, checkpoint=0, reason=None,
                      finished_at=datetime.now(UTC).isoformat(timespec="seconds"))
             self.save()
             return "done"

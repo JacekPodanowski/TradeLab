@@ -2,7 +2,7 @@
 
 This document is the brief for building TradeLab's web panel (the `dashboard` service). It's written so an agent can build the whole frontend **without Docker, the broker or the bot running**, working from sample data first.
 
-**Status: built and in use** in `src/tradelab/dashboard/` (the `dashboard` service on http://localhost:7777). **The real panel is what we use**: `DASHBOARD_FIXTURES=0` (the default) shows live data. The status bar and the Trader and Research pages are live now; Overview, Strategies, Trades, Agent, Health and Review show their full layout with empty tables, "—" values and "No data" until the analyzer (Phase 2) fills `AnalyzerSource` in `api.py`. `DASHBOARD_FIXTURES=1` shows the design's sample data everywhere, only for working on the look.
+**Status: built and in use** in `src/tradelab/dashboard/` (the `dashboard` service on http://localhost:7777). **The real panel is what we use**: `DASHBOARD_FIXTURES=0` (the default) shows live data. Every page shows real data: the status bar and the Trader and Research pages read the live Lab state; Overview, Strategies, Trades, Health and Review read the analyzer's tables (`data/analyzer/*.json`, rewritten every 4 hours and nightly by the `analyzer` service); Agent reads the Manager's notes in `research/journal/`. Before the analyzer's first run they show their full layout with "—" and "No data". `DASHBOARD_FIXTURES=1` shows the design's sample data everywhere, only for working on the look.
 
 **The real panel is the source of truth for the design.** New pages (like Trader and Research) reuse its tokens, cards and components (`static/tokens.css`, `static/panel.css`, `templates/_macros.html`). The original approved mock-up, [`docs/design/panel-reference.html`](design/panel-reference.html), is kept only as the record of that design; the separate mock-up copy and its `panel-preview` container were removed.
 
@@ -21,7 +21,7 @@ A calm, minimal, dark panel where the owner sees at a glance whether TradeLab is
 | Interactivity | **HTMX** (from cdnjs, pinned version) for partial refresh; small vanilla JS for charts and the status popover | Minimal JS, easy to maintain |
 | Charts | **Hand-written SVG in vanilla JS**, as in the reference (`equity()`, `daily()`, `spark()`, `ciBar()`, heatmap) | Already validated for colour and accessibility; no chart library |
 | Fonts | Geist + Geist Mono (Google Fonts), with system fallbacks | As in the reference |
-| Data | JSON API from the same FastAPI app (§6), fed by the analyzer's cleaned tables; **fixtures** until the analyzer exists | The frontend can be built now |
+| Data | JSON API from the same FastAPI app (§6), fed by the analyzer's tables (`data/analyzer/*.json`: the panel never needs the database); **fixtures** for design work | The panel and the reports always agree |
 
 No React, no bundler, no CSS framework.
 
@@ -94,7 +94,7 @@ Match the reference for each page. Everything not listed as an action is read-on
 2. **Account equity chart** (2/3 width): cumulative R line in the accent colour with a 9% area fill, faint grid, labelled endpoint, and a crosshair tooltip (date, day R, cumulative R, equity $). Range control: 30D / 60D / All.
 3. **"Last night" card** (1/3 width): the Manager's latest deep-review bullets, then an Evolution list (the last 7 days of promotions, new challengers, dropped symbols or timeframes).
 4. **Agent note** (above the leaderboard, so it stays on the first screen as the leaderboard grows; 2/3 width: the Manager's latest daily note, the same as on the Agent page, scrolling when long, with a link to the Agent page) and **Reviews today** (1/3 width: every Manager review today with time, quick/deep chip and outcome).
-5. **Leaderboard table:** variant (with `GEN` or `ADJ · gold` scope badge), status (champion ■ / challenger □), trades, win %, expectancy with a ▲/▼ marker, 90% CI bar (interval coloured gain if fully above 0, loss if fully below, muted otherwise; point in the text colour), PF, max DD in R, last 30 trades E, 30-trade sparkline (muted line, accent endpoint), **timeframe chips** (each TF with its E; best one outlined in accent), flag chip (`RETIRE?`, `W-DECAY` …).
+5. **Leaderboard table:** variant (with `GEN` or `ADJ · gold` scope badge), status (champion ■ / challenger □), trades, win %, expectancy with a ▲/▼ marker, 95% CI bar, clustered by trading day (interval coloured gain if fully above 0, loss if fully below, muted otherwise; point in the text colour; "—" with one trading day), PF, max DD in R, last 30 trades E, 30-trade sparkline (muted line, accent endpoint), **timeframe chips** (each TF with its E; best one outlined in accent), flag chip (`RETIRE?`, `W-DECAY` …).
 6. **Daily result** (column chart, last 30 trading days, gain/loss colours, ≤ 24 px bars, 4 px rounded data end, tooltip) and **Symbol fit heatmap** (strategy × symbol; diverging loss ← `--cell-0` → gain, clamped at ±0.4R; ★ FAV, ✕ AVOID; empty cells dashed; tooltip with E, trades, verdict).
 7. **Flags** (only what needs attention, with a warn stripe) and **Open positions** (variant, symbol, side, opened, open R).
 
@@ -104,7 +104,7 @@ A card grid, one card per family: name, `GENERAL` / `ADJUSTED` badge, descriptio
 
 ### Trades
 
-A table of recent closed trades: closed time (UTC), variant, symbol, **timeframe**, side, result R, exit reason chip, bars held. Filters in one row above the table: variant, symbol, timeframe, side, exit reason, date range. Clicking a row opens a detail drawer with a small price chart around the entry and exit, SL/TP lines and the recorded context values.
+A table of recent closed trades: closed time (UTC), variant, symbol, **timeframe**, side, result R, exit reason chip, bars held. Filters in one row above the table: variant, symbol, timeframe, side, exit reason, date range. Clicking a row opens a detail drawer with a small price chart around the entry and exit, SL/TP lines and the recorded context values. The bars come from the Lab's bar cache (`data/bars/`, bid bars); until the cache covers the whole trade the drawer shows the prices without a chart.
 
 ### Trader
 
@@ -128,6 +128,8 @@ Every change rewrites `control/research.yaml` and **commits only that file** (`r
 ### Agent
 
 The latest deep-review note (from `research/journal/<date>.md`), **"Reviews today"** (every 4-hour review: time, quick/deep chip, one-line outcome), and **Experiments** (open or done chip, id, question or verdict). Later: open ideas from `IDEAS.md` awaiting the owner's decision.
+
+The Manager's journal feeds it by two conventions: the newest `research/journal/YYYY-MM-DD.md` is the daily note, and its `- ` bullets (up to 5) are the Overview's "Last night" card; a line like `- 16:00 quick: no action · +2.4R over 9 trades` (or `deep`) in today's file is one review. Experiments and the Evolution list stay empty until the evolver and research jobs exist.
 
 ### Health
 
@@ -156,7 +158,7 @@ Every `/api` endpoint, its shape and the refresh rules are in **[API.md → The 
 ```
 src/tradelab/dashboard/
 ├── app.py            FastAPI app: pages, /api routes, auth switch, fixture mode
-├── api.py            reads the analyzer's cleaned tables (or fixtures) → JSON
+├── api.py            reads the analyzer's tables data/analyzer/*.json (or fixtures) → JSON
 ├── lab_pages.py      the Trader and Research pages + their API (live Lab state)
 ├── fixtures/         *.json sample data (from the reference) for DASHBOARD_FIXTURES=1
 ├── templates/        base.html (top bar), one partial per page, login.html
@@ -164,7 +166,7 @@ src/tradelab/dashboard/
 │   ├── tokens.css    §3.2 tokens + base styles (from the reference)
 │   ├── panel.css     components (from the reference)
 │   └── charts.js     equity, daily, spark, ciBar, heatmap (from the reference)
-tests/dashboard/      API shape tests against the fixtures, the real status, auth switch, review POST, Trader and Research pages
+tests/dashboard/      API shape tests against the fixtures and against a real analyzer run, the real status, auth switch, review POST, Trader and Research pages
 ```
 
 ## 9. Quality bar (definition of done)

@@ -25,6 +25,7 @@ from . import messages as M
 CLIENT_ID, CLIENT_SECRET = "fake-id", "fake-secret"
 ACCESS, REFRESH = "fake-access", "fake-refresh"
 MINUTES = {1: 1, 5: 5, 7: 15, 8: 30, 9: 60, 10: 240, 12: 1440}          # trendbar period -> minutes
+WEEK_MS = 7 * 86_400_000                                               # the longest deal-list window
 MAX_BARS = 5000                                                         # per response; more -> hasMore
 
 # name: (id, digits, base price, lotSize in cents, spread in points)
@@ -77,6 +78,7 @@ class FakeCTraderServer:
         self.market_open = True
         self.requests: list[int] = []               # every payloadType received (tests check rate/usage)
         self.deal_page = 1000                       # deals per page before hasMore (tests lower it)
+        self.clock_lag_ms = -60_000                 # the server's clock behind ours (the real demo: ~1 s; tests set it)
         self.stops_delay = 0.05                     # relative SL/TP attach this long after the fill (real demo: ~0.3 s)
         self.ids = itertools.count(10_000)
         self.server = None
@@ -202,6 +204,11 @@ class FakeCTraderServer:
             return await send(M.GET_POSITION_UNREALIZED_PNL_RES, {**base, "moneyDigits": 2, "positionUnrealizedPnL": [
                 {"positionId": pid, "grossUnrealizedPnL": self._pnl(x, now), "netUnrealizedPnL": self._pnl(x, now)}
                 for pid, x in acc.positions.items()]})
+        span = p.get("toTimestamp", 2**62) - p.get("fromTimestamp", 0)
+        if pt in (M.DEAL_LIST_REQ, M.DEAL_LIST_BY_POSITION_ID_REQ) and span > WEEK_MS:        # like the real server
+            raise _Err("INCORRECT_BOUNDARIES", "Incorrect period boundaries")
+        if pt == M.DEAL_LIST_BY_POSITION_ID_REQ and p.get("toTimestamp", 0) >= now * 1000 - self.clock_lag_ms:
+            raise _Err("INCORRECT_BOUNDARIES", "Incorrect period boundaries")             # a window ending in its future
         if pt == M.DEAL_LIST_REQ:
             frm, to, cap = p.get("fromTimestamp", 0), p.get("toTimestamp", 2**62), p.get("maxRows", 1000)
             got = [d for d in acc.deals if frm <= d["executionTimestamp"] <= to]

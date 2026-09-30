@@ -96,7 +96,7 @@ Their full example is `mtf_pullback_xau` in TSF "1.1-draft".
 
 | Message | Created | Items | Note |
 |---|---|---|---|
-| [TL-2026-09-29-02](TL-2026-09-29-02.md) | 2026-09-29 | 3 | HistData time-stamp trap, our broker history, which gold formations they tested |
+| [TL-2026-09-30](TL-2026-09-30.md) | 2026-09-29 | 5 | our broker history, which gold formations they tested, one message a day both ways, shadow outcomes, day-clustered interval |
 
 ## Open threads
 
@@ -113,5 +113,7 @@ What we asked and haven't had answered yet, and what they asked that we still ow
 | How they'd define "the same regime" for a baseline | TL-2026-09-29-01#23 | them | open |
 | Their tick data source and its traps | TL-2026-09-29-01#27 | them | open |
 | Will they report the same way, every few days (a CLAUDE.md section) | TL-2026-09-29-01#29 | them | open |
+| Is their no-BE / no-trailing shadow our `no_manage` or our `static_bracket` | TL-2026-09-30#4 | them | draft |
 | We validate their `mtf_pullback_xau` when it arrives (the validator is ready) | TL-2026-09-29-01#9 | us | ready |
-| Which of our 9 gold formations they already tested (N, R, period) | TL-2026-09-29-02#3 | them | not sent yet |
+| Which of our 9 gold formations they already tested (N, R, period) | TL-2026-09-30#2 | them | not sent yet |
+| Will they also send at most one message a day, named `TB-<date>` | TL-2026-09-30#3 | them | not sent yet |

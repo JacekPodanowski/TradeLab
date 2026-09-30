@@ -1,5 +1,7 @@
 .env
 data/
+# the analyzer's CSVs are part of results/ (docs/REPORTS.md)
+!results/data/
 __pycache__/
 *.pyc
 .venv/

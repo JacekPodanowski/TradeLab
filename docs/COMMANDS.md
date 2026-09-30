@@ -47,6 +47,9 @@ The `tradelab` CLI. In the Lab's containers prefix `docker compose exec lab-sync
 | `tradelab research backfill [--next family@vN]` | The backfill grid and queue; move a version to the front |
 | `tradelab research holdout family@vN --yes` | The final check on the sealed last 6 months; every opening is recorded (without `--yes` it only explains) |
 | `tradelab research worker` | The research loop (the container's command) |
+| `tradelab research backtest <file> --symbol --tf --from --to [--json]` | One backtest, the numbers of a backfill cell (never into the holdout) |
+| `tradelab research jobs` / `job <id>` | The research jobs in `control/jobs/` / run one now (answer: `results/jobs/<id>.md`) |
+| `tradelab research topup [--check]` | Fetch the missing M1 minutes up to now, then how current the cache is (`--check`: only that) |
 
 ## Git (the Lab ↔ GitHub)
 
@@ -67,9 +70,7 @@ The `tradelab` CLI. In the Lab's containers prefix `docker compose exec lab-sync
 
 | Command | Does |
 |---|---|
-| `tradelab backtest <family@vN> --from --to` | Backtest with the same engine as live |
-| `tradelab job <file>` | Run a research job now |
-| `tradelab analyze` | Rebuild `results/` |
+| `tradelab analyze [--brief]` | Rebuild `results/` and the panel's tables now (`--brief`: only `BRIEF.md`); `tradelab analyze worker` is the `analyzer` service |
 | `tradelab fork <family@vN> [--as new_family]` | Start a new version or family by hand |
 | `tradelab prune` / `pin <family@vN>` | The same as `control/portfolio.yaml` |
 | `tradelab resync` | Run the wake-recovery procedure now |

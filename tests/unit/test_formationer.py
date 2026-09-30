@@ -1,0 +1,264 @@
+"""The Formationer (src/tradelab/formations/): a planted pattern is confirmed, noise is rejected, FDR counts
+every formation, the holdout is never read, and only `status` and `results` of a formation file change.
+
+The history is synthetic M1 (strategy.synthetic) in a real BarCache on disk, 7 months before the holdout and
+2 months inside it. The planted pattern: every weekday from 10:00 to 11:00 UTC EURUSD drifts up by about two
+M15 ATRs.
+"""
+import threading
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+import numpy as np
+import pytest
+import yaml
+
+from tradelab.broker.base import Bar
+from tradelab.formations import data as fdata
+from tradelab.formations import report as freport
+from tradelab.formations import run as frun
+from tradelab.formations.spec import detect_doc, trade_doc, write_verdict
+from tradelab.formations.study import bh_qvalues, pooled
+from tradelab.market.bar_cache import BarCache
+from tradelab.research.backfill import add_months, holdout_start
+from tradelab.strategy import synthetic
+
+UTC = timezone.utc
+NOW = datetime.now(UTC)
+HO = holdout_start(NOW)
+FIRST = add_months(HO, -7)
+LAST = add_months(HO, 2)
+
+
+def formation(fid, detect, tf, horizon, move=1.0, direction="with", symbols=("EURUSD",)):
+    return {"formation": "1", "id": fid, "name": fid.replace("_", " "), "kind": "timing",
+            "source": {"type": "discovered", "ref": "test", "summary": "test"},
+            "description": "test", "market": {"symbols": list(symbols), "timeframes": [tf]},
+            "indicators": {"atr": {"fn": "atr", "length": 14}},
+            "detect": {"long": detect}, "claim": {"horizon": horizon, "direction": direction, "move_atr": move},
+            "status": "untested"}
+
+
+PLANTED = formation("planted_rise", 'time_is("10:00")', "M15", "1h")
+NOISE = formation("noise_up_bar", "close > open", "M5", "15m")
+
+
+class Source:
+    name = "fake"
+
+    def __init__(self, rows):
+        self.rows = rows
+
+    def fetch(self, symbol, tf, start, end):
+        t = self.rows[:, 0]
+        sel = self.rows[(t >= start.timestamp()) & (t < end.timestamp())]
+        return [Bar(datetime.fromtimestamp(r[0], UTC), *map(float, r[1:])) for r in sel]
+
+
+def planted_m1() -> np.ndarray:
+    s = synthetic.m1("EURUSD", days=(LAST - FIRST).days, seed=11, start=FIRST)
+    minute = (s.time % 86400) // 60
+    wd = ((s.time // 86400 + 3) % 7)                                  # 0 = Monday
+    drift = np.where((minute >= 600) & (minute < 660) & (wd < 5), 0.000027, 0.0)
+    shift = np.cumsum(drift)
+    rows = np.column_stack([s.time, s.open + shift - drift, s.high + shift, s.low + shift - drift, s.close + shift,
+                            s.volume])
+    rows[:, 2] = np.maximum(rows[:, 2], rows[:, [1, 4]].max(axis=1))
+    rows[:, 3] = np.minimum(rows[:, 3], rows[:, [1, 4]].min(axis=1))
+    return rows
+
+
+@pytest.fixture(scope="module")
+def cache(tmp_path_factory):
+    c = BarCache(tmp_path_factory.mktemp("bars"), Source(planted_m1()))
+    c.ensure("EURUSD", "M1", add_months(HO, -13), LAST)
+    return c
+
+
+@pytest.fixture
+def root(tmp_path):
+    (tmp_path / "formations").mkdir()
+    for f in (PLANTED, NOISE):
+        (tmp_path / "formations" / f"{f['id']}.yaml").write_text(
+            "# a comment that must survive\n" + yaml.safe_dump(f, sort_keys=False), encoding="utf-8")
+    return tmp_path
+
+
+def run(root, cache, fid, **kw):
+    f = yaml.safe_load((root / "formations" / f"{fid}.yaml").read_text(encoding="utf-8"))
+    return frun.evaluate(root, root / "data", f, cache, threading.Event(), NOW, "1Y", **kw)
+
+
+# ---------------- the data ----------------
+def test_the_fast_loader_builds_the_same_bars_as_the_bar_cache(cache):
+    a, b = add_months(HO, -3), add_months(HO, -2)
+    got = fdata.series(cache, "EURUSD", ["M15", "H4", "D1"], a, b)
+    for tf in ("M15", "H4", "D1"):
+        ref = cache.load("EURUSD", tf, a, b, until=b)
+        ref = [x for x in ref if x.time.timestamp() + {"M15": 900, "H4": 14400, "D1": 86400}[tf] <= b.timestamp()]
+        s = got[tf]
+        assert len(s) == len(ref) > 0, tf
+        assert np.allclose(s.time, [x.time.timestamp() for x in ref])
+        assert np.allclose(s.high, [x.high for x in ref]) and np.allclose(s.close, [x.close for x in ref])
+
+
+# ---------------- verdicts ----------------
+def test_a_planted_pattern_is_confirmed(root, cache):
+    status, res, extra = run(root, cache, "planted_rise")
+    assert res["events"] >= 100
+    assert res["excess_atr"] > 0.5 and res["ci95"][0] > 0.3          # the same hour's baseline rides part of the drift
+    assert res["q"] < 0.001
+    assert res["backtest"]["trades"] >= 100 and res["backtest"]["e_r"] > 0.1
+    assert status == "confirmed", res["why"]
+
+
+def test_noise_is_rejected_and_never_backtested(root, cache):
+    called = []
+    status, res, _ = run(root, cache, "noise_up_bar", backtest=lambda *a, **k: called.append(a))
+    assert res["events"] > 1000
+    assert abs(res["excess_atr"]) < 0.1 and res["ci95"][1] < frun.MIN_EFFECT
+    assert status == "rejected" and not called
+
+
+def test_the_against_direction_flips_the_edge(root, cache):
+    f = dict(PLANTED, id="planted_fade", claim={"horizon": "1h", "direction": "against", "move_atr": 1.0})
+    (root / "formations" / "planted_fade.yaml").write_text(yaml.safe_dump(f, sort_keys=False), encoding="utf-8")
+    status, res, _ = run(root, cache, "planted_fade", backtest=lambda *a, **k: pytest.fail("no edge, no backtest"))
+    assert res["excess_atr"] < -0.5 and status == "rejected"
+    assert trade_doc(f)["open"] == {"short": {"trigger": 'time_is("10:00")', "order": {"type": "market"}}}
+
+
+def test_too_few_events_need_more_data(root, cache):
+    f = dict(PLANTED, id="rare", detect={"long": 'time_is("10:00") and day_of_month() == 15'})
+    (root / "formations" / "rare.yaml").write_text(yaml.safe_dump(f, sort_keys=False), encoding="utf-8")
+    status, res, _ = run(root, cache, "rare")
+    assert res["events"] < 100 and status == "needs_more_data"
+
+
+def test_an_edge_that_does_not_pay_after_costs_is_rejected(root, cache):
+    fake = lambda doc, sym, tf, a, b, cache=None: {"trades_r": [-0.2] * 60 + [0.1] * 60, "trades": 120}   # noqa: E731
+    status, res, _ = run(root, cache, "planted_rise", backtest=fake)
+    assert status == "rejected" and "doesn't pay" in res["why"]
+
+
+# ---------------- FDR ----------------
+def test_bh_qvalues():
+    assert bh_qvalues([0.01, 0.04, 0.03]) == pytest.approx([0.03, 0.04, 0.04])
+    assert bh_qvalues([0.02], m=34) == pytest.approx([0.68])            # the untested count as p = 1
+    rng = np.random.default_rng(3)
+    q = bh_qvalues(list(rng.uniform(size=200)))
+    assert min(q) > 0.1                                                 # pure noise: nothing passes
+
+
+def test_fdr_counts_every_formation_ever_tested_and_the_untested(root, cache):
+    for i in range(30):                                                 # 30 more formations, never tested
+        f = dict(NOISE, id=f"idle_{i:02d}")
+        (root / "formations" / f"idle_{i:02d}.yaml").write_text(yaml.safe_dump(f, sort_keys=False), encoding="utf-8")
+    data = root / "data"
+    frun.registry(data).parent.mkdir(parents=True)
+    frun.registry(data).write_text('{"id": "old", "p": 0.02}\n', encoding="utf-8")
+    q = frun.qvalues(root, data)
+    assert q[0] == pytest.approx(0.02 * 33)                             # 1 test + 32 formations never tested
+    run(root, cache, "noise_up_bar", backtest=lambda *a, **k: None)
+    assert len(frun.read_tests(data)) == 2                              # every run is recorded
+
+
+def test_pooled_clusters_by_day():
+    xs = [1.0, 1.2, -1.0, -0.8, 0.9, 1.1]
+    one = pooled(xs, list(range(6)))
+    days = pooled(xs, [0, 0, 1, 1, 2, 2])
+    assert one["mean"] == days["mean"] and days["se"] > one["se"] and days["days"] == 3
+
+
+# ---------------- the holdout ----------------
+def test_the_holdout_is_never_read(root, cache, monkeypatch):
+    seen = []
+    m1 = fdata.m1
+    monkeypatch.setattr(fdata, "m1", lambda c, s, a, b: (seen.append(b), m1(c, s, a, b))[1])
+    fdata.clear()
+    ends = []
+
+    def backtest(doc, sym, tf, a, b, cache=None):
+        ends.append(b)
+        return {"trades_r": [0.5, -0.2] * 60, "trades": 120}
+
+    run(root, cache, "planted_rise", backtest=backtest)
+    assert seen and max(seen) <= HO and ends and max(ends) <= HO
+    rows = fdata.m1(cache, "EURUSD", FIRST, HO)
+    assert rows[:, 0].max() < HO.timestamp()
+
+
+# ---------------- the file, step() and the reports ----------------
+def test_write_verdict_changes_only_status_and_results(tmp_path):
+    src = Path(__file__).resolve().parents[2] / "formations" / "pdh_sweep_reversal.yaml"
+    p = tmp_path / "pdh_sweep_reversal.yaml"
+    p.write_text(src.read_text(encoding="utf-8") + "# trailing comment\n", encoding="utf-8")
+    before = yaml.safe_load(p.read_text(encoding="utf-8"))
+    write_verdict(p, "rejected", {"events": 5, "ci95": [0.1, 0.2], "why": "x"})
+    write_verdict(p, "confirmed", {"events": 7, "why": "y"})             # replaces, doesn't stack
+    text = p.read_text(encoding="utf-8")
+    after = yaml.safe_load(text)
+    assert after["status"] == "confirmed" and after["results"] == {"events": 7, "why": "y"}
+    assert {k: v for k, v in after.items() if k not in ("status", "results")} == \
+        {k: v for k, v in before.items() if k not in ("status", "results")}
+    assert text.count("results:") == 1 and "# trailing comment" in text
+    with pytest.raises(ValueError):
+        write_verdict(p, "great", None)
+
+
+def test_step_tests_one_formation_per_call(root, cache):
+    data = root / "data"
+    done = []
+    fake = lambda doc, sym, tf, a, b, cache=None: {"trades_r": [0.4, -0.1] * 60, "trades": 120}   # noqa: E731
+    while (msg := frun.step(root, data, cache, threading.Event(), now=NOW, period="1Y", backtest=fake)) is not None:
+        done.append(msg)
+        assert len(done) <= 2
+    assert [m.split(":")[0] for m in done] == ["noise_up_bar", "planted_rise"]
+    for fid, want in (("noise_up_bar", "rejected"), ("planted_rise", "confirmed")):
+        f = yaml.safe_load((root / "formations" / f"{fid}.yaml").read_text(encoding="utf-8"))
+        assert f["status"] == want and f["results"]["report"] == f"results/formations/{fid}.md"
+        assert (root / "results" / "formations" / f"{fid}.md").exists()
+    index = (root / "results" / "formations" / "INDEX.md").read_text(encoding="utf-8")
+    assert "confirmed 1" in index and "rejected 1" in index
+    assert "# a comment that must survive" in (root / "formations" / "planted_rise.yaml").read_text(encoding="utf-8")
+
+
+def test_one_step_at_a_time_and_the_brief_line(root, cache):
+    data = root / "data"
+    (data / "formations").mkdir(parents=True)
+    (data / "formations" / "step.lock").write_text("x", encoding="utf-8")
+    assert frun.step(root, data, cache, threading.Event(), now=NOW, period="1Y").startswith("busy")
+    (data / "formations" / "step.lock").unlink()
+    fake = lambda doc, sym, tf, a, b, cache=None: {"trades_r": [0.4, -0.1] * 60, "trades": 120}   # noqa: E731
+    before = datetime.now(UTC) - timedelta(seconds=5)
+    frun.step(root, data, cache, threading.Event(), now=NOW, period="1Y", backtest=fake)
+    frun.step(root, data, cache, threading.Event(), now=NOW, period="1Y", backtest=fake)
+    assert not (data / "formations" / "step.lock").exists()
+    line, why = freport.brief(root, before, datetime.now(UTC) + timedelta(seconds=5))
+    assert line.startswith("FORMS   confirmed planted_rise | needs data 0 | rejected 1 | untested 0")
+    assert why == ["formation confirmed planted_rise → formations/planted_rise.md"]
+
+
+def test_a_stopped_step_leaves_the_formation_untested(root, cache):
+    stop = threading.Event()
+    stop.set()
+    assert frun.step(root, root / "data", cache, stop, now=NOW, period="1Y").endswith("paused")
+    assert all(yaml.safe_load(p.read_text(encoding="utf-8"))["status"] == "untested"
+               for p in (root / "formations").glob("*.yaml"))
+
+
+def test_detect_and_trade_documents_carry_the_claim():
+    d, t = detect_doc(PLANTED), trade_doc(PLANTED)
+    assert d["open"]["long"]["trigger"] == 'time_is("10:00")' and d["session"]["max_hold"] == "1h"
+    assert t["close"] == {"stop_loss": {"atr": 1.0}, "take_profit": {"atr": 1.0}, "time_exit": "1h"}
+
+
+def test_the_regime_is_the_atr_tercile_within_its_hour():
+    from tradelab.formations.study import regimes
+    t = np.arange(0, 3600 * 24 * 30, 3600, dtype=np.float64) + 1_750_000_000 // 86400 * 86400
+    hour = ((t // 3600) % 24).astype(np.int64)
+    atr = np.where(hour == 14, 10.0, 1.0) + np.random.default_rng(1).uniform(0, 0.5, len(t))   # 14:00 is always busy
+    reg = regimes(atr, t, hour)
+    for h in (3, 14):
+        got = np.bincount(reg[hour == h], minlength=3)
+        assert got.min() >= 8                                          # every hour has all three regimes

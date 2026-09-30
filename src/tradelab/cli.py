@@ -4,7 +4,9 @@
   tradelab trader   serve (the Trader's own command) | status | pull | push-config | takeover | handback
   tradelab sync     worker (the Lab's lab-sync service)
   tradelab research status | on | off | auto | add | list | remove | default | backfill | holdout | worker
+                    backtest | job | jobs | topup
   tradelab dashboard [serve | set-password]
+  tradelab analyze  [--brief] | worker (the Lab's analyzer service)
 
 Inside Docker the environment comes from .env (env_file). Run from a local Python, the repo's .env is
 read too (real environment variables win).
@@ -101,7 +103,7 @@ def _broker_login(args) -> int:
     profile = load_profile(args.name or os.environ.get("BROKER") or "icmarkets")
     creds = profile.credentials
     if not creds.client_id or not creds.client_secret:
-        print(f"Fill in {creds.source}_CLIENT_ID and {creds.source}_CLIENT_SECRET first (docs/BROKER_SETUP.md step 3).")
+        print(f"Fill in {creds.source}_CLIENT_ID and {creds.source}_CLIENT_SECRET first (docs/BROKER.md).")
         return 1
     print("1. Open this link, log in with your cTrader ID, tick your accounts and allow access:\n")
     print("   " + authorize_url(creds.client_id, args.redirect_uri) + "\n")
@@ -469,6 +471,130 @@ def _research_worker(args) -> int:
     return 0
 
 
+# T-07: one backtest, research jobs, the hourly top-up
+def _research_backtest(args) -> int:
+    from .backtest.run import backtest
+    try:
+        s = backtest(Path(args.file), args.symbol, args.tf, _day(args.from_), _day(args.to))
+    except (ValueError, LookupError) as e:                  # the holdout, a bad file, bars not cached
+        print(f"tradelab: {e}", file=sys.stderr)
+        return 1
+    if args.json:
+        print(json.dumps({k: v for k, v in s.items() if k != "trade_log"}, indent=1))
+        return 0
+    n = s["trades"]
+    ci = f"   mean {s['mean_r']:+.3f}R/trade ±{1.96 * s['sd_r'] / n ** 0.5:.3f} (95%)" if s["sd_r"] is not None else ""
+    print(f"{args.file} {args.symbol} {args.tf}  {s['start'][:10]} .. {s['end'][:10]}")
+    print(f"  {s['r']:+.2f}R on {n} trades   PF {s['pf']}   max DD {s['max_dd_r']:.2f}R{ci}"
+          + ("   (n<100: too few trades to conclude anything)" if n < 100 else ""))
+    print("  exits: " + ", ".join(f"{k} {v}" for k, v in s["exits"].items()) + f"   skipped {s['skipped']}")
+    if s["data_warning"]:
+        print(f"  ! data: {s['data_warning']}")
+    return 0
+
+
+def _day(s: str) -> datetime:
+    return datetime.fromisoformat(s).replace(tzinfo=UTC)
+
+
+def _research_jobs(args) -> int:
+    from .paths import data_dir, repo_root
+    from .research import jobs
+    root, data = repo_root(), data_dir()
+    st, waiting = jobs.load_state(data), {p.stem for p in jobs.pending(root, data)}
+    files = jobs.job_files(root)
+    if not files:
+        print("no research jobs (control/jobs/<id>.yaml; the format is in docs/RESEARCH.md)")
+    for p in files:
+        e = st.get(p.stem) or {}
+        what = "waiting" if p.stem in waiting and not e.get("runs") else (
+            f"{e.get('state')} ({len(e.get('runs') or {})} runs)" if p.stem in waiting else e.get("state"))
+        print(f"{p.stem:<28} {what:<22} " + (e.get("reason") or (f"results/jobs/{p.stem}.md" if e.get("state") == "done" else "")))
+    print(f"sweep variants tried so far: {jobs.variants_tried(data)}")
+    return 0
+
+
+def _research_job(args) -> int:
+    """Run one job now, in the foreground (the research worker would take it in turn)."""
+    from .backtest.run import default_cache
+    from .paths import data_dir, repo_root
+    from .research import jobs
+    root, data = repo_root(), data_dir()
+    path = root / "control" / "jobs" / f"{args.id}.yaml"
+    if not path.exists():
+        print(f"tradelab: no control/jobs/{args.id}.yaml", file=sys.stderr)
+        return 1
+    try:
+        job = jobs.parse(root, path)
+    except jobs.JobError as e:
+        print(f"refused: {e}")
+        return 1
+    print(f"{job.id}: {job.kind}, {len(job.runs)} runs")
+    done = jobs.step(root, data, default_cache(root, data), only=job.id,
+                     progress=lambda _, x: print(f"  {100 * x:.0f}%", end="\r", flush=True))
+    print(done or f"{job.id} was answered already (edit the file to run it again)")
+    print(f"answer: results/jobs/{job.id}.md")
+    return 0
+
+
+def _research_topup(args) -> int:
+    """The hourly top-up now, then the freshness of every symbol's cache."""
+    from .paths import data_dir, repo_root
+    from .research import topup
+    from .research.worker import make_cache_factory
+    root, data = repo_root(), data_dir()
+    if not args.check:
+        cache = make_cache_factory(root, data)()
+        if cache is None:
+            print("tradelab: no bar source: the Lab gets its bars through the Trader (TRADER_URL, TRADER_TOKEN)", file=sys.stderr)
+            return 1
+        print("top-up through the Trader:")
+        try:
+            res = topup.run(root, data, cache)
+        except topup.Busy as e:
+            print(f"tradelab: {e} (the research worker's, probably); try again in a minute", file=sys.stderr)
+            return 1
+        for s, r in res.items():
+            print(f"  {s:<8} +{r['added']:>6} bars" + (f"   ! {r['error']}" if r["error"] else ""))
+    fr = topup.check(root, data)
+    for s, f in fr.items():
+        print(f"  {s:<8} cache until {(f['until'] or '-')[:16].replace('T', ' ')} UTC"
+              + (f"  ({f['lag_s'] / 3600:.1f} h behind)" if f["lag_s"] is not None else "") + ("  STALE" if f["stale"] else ""))
+    return 0
+
+
+# ======================================================================
+# analyze  (Part 3)
+# ======================================================================
+def _analyze(args) -> int:
+    from .analyzer import run
+    from .paths import data_dir, repo_root
+    from .sync.labdb import LabDB, db_url
+    _logging()
+    data = data_dir()
+    got = run(repo_root(), LabDB(db_url(os.environ, data)).engine, kind="brief" if args.brief else "nightly", data=data)
+    print(f"analyzer {got['kind']}: {got['trades']} trades, {got['open']} open, {got['flags']} flags, "
+          f"NEEDS_ACTION {'yes' if got['needs_action'] else 'no'} ({got['duration_s']}s) -> results/{', results/'.join(got['written'])}")
+    for w in got["why"]:
+        print(f"  WHY {w}")
+    return 0
+
+
+def _analyze_worker(args) -> int:
+    import signal
+    import threading
+
+    from .analyzer.service import worker
+    from .paths import data_dir, repo_root
+    _logging()
+    stop = threading.Event()
+    for sig in (signal.SIGTERM, signal.SIGINT):
+        signal.signal(sig, lambda *_: stop.set())
+    logging.getLogger("tradelab.analyzer").info("analyzer worker started")
+    worker(repo_root(), data_dir(), os.environ, stop)
+    return 0
+
+
 # ======================================================================
 # dashboard
 # ======================================================================
@@ -663,6 +789,22 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--yes", action="store_true", help="really open it")
     p.set_defaults(fn=_research_holdout)
     rs.add_parser("worker", help="the research loop (docker compose runs it)").set_defaults(fn=_research_worker)
+    # T-07
+    p = rs.add_parser("backtest", help="backtest one track over a period (never the holdout)")
+    p.add_argument("file")
+    p.add_argument("--symbol", required=True)
+    p.add_argument("--tf", required=True)
+    p.add_argument("--from", dest="from_", required=True, metavar="YYYY-MM-DD")
+    p.add_argument("--to", required=True, metavar="YYYY-MM-DD", help="exclusive")
+    p.add_argument("--json", action="store_true", help="the whole summary as JSON")
+    p.set_defaults(fn=_research_backtest)
+    rs.add_parser("jobs", help="the research jobs in control/jobs/ and their state").set_defaults(fn=_research_jobs)
+    p = rs.add_parser("job", help="run one research job now (answer: results/jobs/<id>.md)")
+    p.add_argument("id")
+    p.set_defaults(fn=_research_job)
+    p = rs.add_parser("topup", help="fetch the missing M1 minutes up to now, then show how current the cache is")
+    p.add_argument("--check", action="store_true", help="only the freshness check, no download")
+    p.set_defaults(fn=_research_topup)
 
     dash = sub.add_parser("dashboard", help="web panel (http://localhost:7777)")
     dash.add_argument("action", nargs="?", choices=["serve", "set-password"], default="serve")
@@ -672,6 +814,13 @@ def build_parser() -> argparse.ArgumentParser:
     dash.add_argument("--username", help="set-password: login name (default: ask, 'admin')")
     dash.add_argument("--password-stdin", action="store_true", help="set-password: read the password from stdin")
     dash.set_defaults(fn=lambda a: _dashboard_set_password(a) if a.action == "set-password" else _dashboard_serve(a))
+
+    # Part 3: the analyzer
+    an = sub.add_parser("analyze", help="the analyzer: journal -> results/ reports and the panel's tables")
+    an.add_argument("action", nargs="?", choices=["run", "worker"], default="run",
+                    help="run once now (default), or the scheduled service (docker compose runs it)")
+    an.add_argument("--brief", action="store_true", help="only BRIEF.md and the panel's tables (the 4-hourly run)")
+    an.set_defaults(fn=lambda a: _analyze_worker(a) if a.action == "worker" else _analyze(a))
     return parser
 
 

@@ -2,10 +2,12 @@
 
     pytest tests/live -m live                          # read-only
     pytest tests/live -m live_trading                  # places and closes minimum-size orders
+    TRADELAB_LIVE_TESTS=1 pytest                       # everything, the live tests included (skipped by default)
     pytest tests/live -m live --broker pepperstone     # another broker (default: BROKER from .env)
 
 Safety: every test refuses to run unless the account is a DEMO account. Test orders use the minimum
-volume and the label "tl:test", and a teardown closes them even when a test fails.
+volume, the label "tl:test" (no Trader name, so the Trader never takes them for its own or another Trader's)
+and the comment TEST_COMMENT, visible in cTrader, and a teardown closes them even when a test fails.
 """
 import asyncio
 from pathlib import Path
@@ -18,6 +20,7 @@ from tradelab.broker.registry import broker_name, open_broker
 
 ROOT = Path(__file__).resolve().parents[2]
 TEST_LABEL = "tl:test"
+TEST_COMMENT = "TEST: TradeLab live test, not a strategy trade"
 
 
 @pytest.fixture(scope="session")

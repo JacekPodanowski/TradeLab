@@ -29,6 +29,8 @@ UTC = timezone.utc
 CHUNK = {"M1": timedelta(days=5), "M5": timedelta(days=20), "M15": timedelta(days=60), "M30": timedelta(days=90),
          "H1": timedelta(days=180), "H4": timedelta(days=360), "D1": timedelta(days=360)}
 DEAL_CHUNK = timedelta(days=7)
+CLOCK_MARGIN_MS = 3000                          # the server's clock runs this much behind ours, at most
+POSITION_WEEKS = 26                             # how far back deals_for_position looks for the opening deal
 STOPS_WAIT_S = 2.0                                # how long place() waits for stops attached after a fill
 ACCESS_OK = 0                                  # ProtoOAAccessRights.FULL_ACCESS
 
@@ -59,6 +61,7 @@ class CTraderBroker(Broker):
         self._by_id: dict[int, str] = {}          # symbolId -> broker symbol name
         self._details: dict[int, dict] = {}       # symbolId -> ProtoOASymbol
         self._assets: dict[int, str] = {}
+        self.unrealized: dict[str, float] = {}   # positionId -> net unrealised P/L, from the last account()  # NOTE T-10
         self._spots: dict[int, dict] = {}         # symbolId -> {"bid": float, "ask": float, "time": datetime}
         self.last_latency_ms: float | None = None
 
@@ -156,8 +159,9 @@ class CTraderBroker(Broker):
         equity = None
         try:
             p = await self._req(M.GET_POSITION_UNREALIZED_PNL_REQ, {})
-            equity = balance + sum(money(x.get("netUnrealizedPnL"), p.get("moneyDigits", digits))
-                                   for x in p.get("positionUnrealizedPnL", []))
+            self.unrealized = {str(x["positionId"]): money(x.get("netUnrealizedPnL"), p.get("moneyDigits", digits))
+                               for x in p.get("positionUnrealizedPnL", [])}          # NOTE T-10: per position, for open_r
+            equity = balance + sum(self.unrealized.values())
         except BrokerError:
             pass
         lev = t.get("leverageInCents")
@@ -340,17 +344,33 @@ class CTraderBroker(Broker):
 
     async def deals_for_position(self, position_id: str) -> list[Deal]:
         await self._load_names()
+        # NOTE Part 1: the real demo (2026-09-30) refuses a window over one week, and one ending at or after ITS clock,
+        # which runs a little behind ours (INCORRECT_BOUNDARIES; the old from=0 .. now+60s always failed). Walk back
+        # week by week until the opening deal is in; a refused "now" is asked again a second earlier (up to CLOCK_MARGIN).
         raw: dict[int, dict] = {}
-        frm = 0
-        while True:
-            p = await self._req(M.DEAL_LIST_BY_POSITION_ID_REQ, {"positionId": int(position_id), "fromTimestamp": frm,
-                                                                 "toTimestamp": ms(datetime.now(UTC)) + 60_000})
-            got = p.get("deal", [])
-            for d in got:
-                raw[int(d["dealId"])] = d
-            if not p.get("hasMore") or not got:
-                break
-            frm = max(int(d["executionTimestamp"]) for d in got) + 1
+        to = ms(datetime.now(UTC))
+        for _ in range(POSITION_WEEKS):
+            start = to - int(DEAL_CHUNK.total_seconds() * 1000) + 1
+            frm = start
+            while True:
+                req = {"positionId": int(position_id), "fromTimestamp": frm, "toTimestamp": to}
+                try:
+                    p = await self._req(M.DEAL_LIST_BY_POSITION_ID_REQ, req)
+                except BrokerError as e:
+                    if e.code != "INCORRECT_BOUNDARIES" or to < ms(datetime.now(UTC)) - CLOCK_MARGIN_MS:
+                        raise
+                    to -= 1000                                     # step back a second at a time
+                    start = frm = to - int(DEAL_CHUNK.total_seconds() * 1000) + 1
+                    continue
+                got = p.get("deal", [])
+                for d in got:
+                    raw[int(d["dealId"])] = d
+                if not p.get("hasMore") or not got:
+                    break
+                frm = max(int(d["executionTimestamp"]) for d in got) + 1
+            if any(d.get("closePositionDetail") is None for d in raw.values()):
+                break                                              # the opening deal is in: the whole position is
+            to = start - 1
         return await self._deals(raw)
 
     async def _deals(self, raw: dict[int, dict]) -> list[Deal]:

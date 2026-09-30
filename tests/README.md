@@ -30,10 +30,16 @@ docker compose exec lab-sync pytest tests/live -m live --broker icmarkets
 docker compose exec lab-sync pytest tests/live -m live_trading --broker icmarkets
 ```
 
-# Run everything that runs without the broker
+# Run everything that runs without the broker (the live tests skip)
 
 ```
 docker compose exec lab-sync pytest
+```
+
+# Run everything, the live tests too
+
+```
+docker compose exec -e TRADELAB_LIVE_TESTS=1 lab-sync pytest
 ```
 
 ---
@@ -55,18 +61,18 @@ docker compose exec lab-sync pytest
 | `execution/` | Phase 1 code | Position manager with `FakeBroker`: fills, rejections, requotes, SL/TP hit, break-even, trailing, time exit, flatten, weekend, reverse, duplicate-send protection | planned (Phase 1) |
 | `execution/test_recovery_sleep.py` | Phase 1 code | Sleep gaps of 5 min to 3 days with open positions: offline closes found, overdue flatten, trailing catch-up, stale signals ignored | planned (Phase 1) |
 | `golden/` | Phase 1 code | Fixed bar files → exactly the expected trades for every strategy × timeframe | planned (Phase 1) |
-| `analyzer/` | Phase 2 code | Known datasets → known E, PF, drawdown, CI, fit table and findings; BRIEF stays under its size budget | planned (Phase 2) |
+| `unit/test_analyzer.py`, `dashboard/test_analyzer_source.py` | nothing | Known journal rows → known E, PF, drawdown, day-clustered CI, fit table, flags, NEEDS_ACTION, shadow outcomes; every report within its size budget; the panel's endpoints on a real analyzer run | ✅ (2026-09-30); segment findings later |
 | `live/test_position_manager_live.py` | Phase 1 code + broker demo | TradeLab's own executor and position manager against the real demo: open → break-even → trail → flatten → journal row matches the broker's deals | planned (Phase 1) |
 
 ## Safety of live trading tests
 
 - They **refuse to run** unless the connected account is a DEMO account (`pytest` exits with code 3).
-- They use the **minimum lot** and the label `tl:test`, so they never touch the Trader's own positions.
+- They use the **minimum lot**, the label `tl:test` and the comment `TEST: TradeLab live test, not a strategy trade` (visible in cTrader), so they are clearly test trades: the Trader never takes them for its own or another Trader's (the label names no Trader), and they never become strategy trades in the journal or `results/`.
 - A teardown closes every test position and cancels every test order, **even when a test fails**.
-- They are never selected by a plain `pytest` run; you must pass `-m live_trading`.
+- A plain `pytest` skips them; run them with `-m live` (read-only), `-m live_trading`, or all with `TRADELAB_LIVE_TESTS=1`. Without the broker keys in `.env` they skip anyway. All 22 passed on the IC Markets demo on 2026-09-30.
 
 ## Connection details
 
 - Tests run inside any running Lab container (the Lab image includes pytest: `docker compose exec lab-sync pytest`), or on any local Python 3.12+ after `pip install -e .[test]` (Windows: `.venv\Scripts\python -m pytest`). There is no separate tester container any more.
-- Live tests read the broker keys from `.env` ([docs/BROKER_SETUP.md](../docs/BROKER_SETUP.md)) and pick the broker with `--broker <name>` (default: `BROKER` from `.env`).
+- Live tests read the broker keys from `.env` ([docs/BROKER.md](../docs/BROKER.md)) and pick the broker with `--broker <name>` (default: `BROKER` from `.env`).
 - The trading tests pick a market that is open right now (crypto first, since it trades 24/7). If none is open, they skip.

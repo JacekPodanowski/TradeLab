@@ -71,6 +71,8 @@ class TraderRuntime:
         self._stop = asyncio.Event()
         self._lost_at: float | None = None
         self.trading = Trading(self)
+        if hb := store.get("last_heartbeat"):                 # the time the Trader was down is a gap too
+            self.trading.note_gap(datetime.fromisoformat(hb).timestamp(), time.time())
         if not store.get("mode"):
             store.set("mode", settings.start_mode)
             store.set("mode_since", now_iso())
@@ -280,6 +282,7 @@ class TraderRuntime:
             flags.append("DISK_HIGH")
         ok, why = self.can_open()
         acc = self.account
+        pnl = getattr(self.broker, "unrealized", None) or {}
         pending = self.bundles.pending()
         return {
             "node": self.s.node, "store_id": self.store.store_id, "started_at": self.started_at,
@@ -290,7 +293,8 @@ class TraderRuntime:
                        "latency_ms": round(getattr(self.broker, "last_latency_ms", 0) or 0, 1) if self.broker else None},
             "account": None if acc is None else {"id": acc.account_id, "login": acc.login, "demo": acc.is_demo,
                                                  "currency": acc.currency, "balance": acc.balance, "equity": acc.equity},
-            "positions": [{"id": p.position_id, "symbol": p.logical, "side": p.side, "lots": p.lots, "label": p.label}
+            "positions": [{"id": p.position_id, "symbol": p.logical, "side": p.side, "lots": p.lots, "label": p.label,
+                           "profit": pnl.get(p.position_id)}                   # NOTE T-10: net unrealised P/L (open_r)
                           for p in self.positions],
             "orders": len(self.orders),
             "bundle": {"applied": self.bundles.current(), "pending": pending["sha256"] if pending else None},

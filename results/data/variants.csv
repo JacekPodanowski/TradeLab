@@ -1,0 +1,5 @@
+variant,family,version,status,scope,n,wr,e,sd,se,days,ci_lo,ci_hi,ci90_hi,pf,dd,e30,cost_r,verdict,retire,shadow_n,e_bracket,e_no_manage
+donchian_trend@v1,donchian_trend,1,champion,general,4,0.0,-1.0633,0.093,,1,,,,0.0,-4.25,,0.0111,n<100,,0,,
+pdh_pdl_sweep@v1,pdh_pdl_sweep,1,champion,general,2,0.0,-1.0277,0.0015,,1,,,,0.0,-2.06,,0.038,n<100,,2,-1.0185,-1.0185
+rsi2_reversion@v1,rsi2_reversion,1,champion,general,6,66.7,0.2929,0.4828,,1,,,,4.23,-0.51,,0.0551,n<100,,0,,
+vwap_reversion@v1,vwap_reversion,1,champion,general,1,100.0,0.4556,,,1,,,,,0.0,,-0.0186,n<100,,1,0.4518,0.4518

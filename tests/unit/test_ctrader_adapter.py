@@ -196,6 +196,24 @@ def test_deals_for_position_pages_and_ignores_the_day_boundary(tmp_path):
     run(s, tmp=tmp_path)
 
 
+def test_deals_for_a_position_held_for_weeks_in_one_week_windows(tmp_path):
+    """The server refuses deal windows over a week (the real demo, 2026-09-30): an old opening is still found."""
+    async def s(b, server):
+        q = await b.quote("EURUSD")
+        a = await b.place(OrderRequest("EURUSD", "buy", 0.01, sl=q.ask - 0.0050))
+        await b.close_position(a.position_id)
+        acc = server.accounts[1001]
+        opening = next(d for d in acc.deals if d["positionId"] == int(a.position_id) and "closePositionDetail" not in d)
+        opening["executionTimestamp"] -= 20 * 86_400_000                 # opened 20 days ago
+        for d in acc.deals:
+            if d["positionId"] == int(a.position_id) and "closePositionDetail" in d:
+                d["executionTimestamp"] -= 10_000                       # closed 10 s ago
+        server.clock_lag_ms = 1000                                     # a window ending "now" is refused
+        mine = await b.deals_for_position(a.position_id)
+        assert [d.closing for d in mine] == [False, True]
+    run(s, tmp=tmp_path)
+
+
 def test_invalid_stops_and_volume_are_rejected_without_opening(tmp_path):
     async def s(b, server):
         q = await b.quote("XAUUSD")
@@ -269,3 +287,13 @@ def test_oauth_helpers():
     assert got["accessToken"] == "a"
     with pytest.raises(RuntimeError):
         exchange_code(creds, "XYZ", "x", fetch=lambda u: {"errorCode": "ACCESS_DENIED"})
+
+
+def test_account_keeps_the_unrealised_result_per_position(tmp_path):
+    async def s(b, server):
+        q = await b.quote("EURUSD")
+        res = await b.place(OrderRequest("EURUSD", "buy", 0.01, sl=q.ask - 0.0050, label="tl:test"))
+        acc = await b.account()
+        assert set(b.unrealized) == {res.position_id}                       # the Trader's /status: profit per position
+        assert acc.equity == pytest.approx(acc.balance + b.unrealized[res.position_id])
+    run(s, tmp=tmp_path)

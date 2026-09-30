@@ -21,4 +21,16 @@ detect:
   long:  "low < lowest(low, $n)[1] and close > high[1]"
   short: "high > highest(high, $n)[1] and close < low[1]"
 claim: {horizon_bars: 6, direction: with, move_atr: 1.0}
-status: untested
+status: needs_more_data
+results:
+  tested: '2026-09-30'
+  period: 2016-03 .. 2026-03
+  events: 1730
+  excess_atr: 0.024
+  ci95: [-0.072, 0.119]
+  p: 0.62671
+  q: 1.0
+  hit: 0.531
+  baseline_hit: 0.519
+  why: 'inconclusive: excess +0.02 ATR, q 1.000'
+  report: results/formations/key_reversal_bar.md

@@ -60,6 +60,11 @@ def apply_decision(entry: dict, target: Target, decision: str) -> dict:
     pin, prune = list(entry.get("pin") or []), list(entry.get("prune") or [])
     pin = [x for x in pin if x != tag]
     prune = [x for x in prune if x != tag]
+    retired = [x for x in entry.get("retired") or [] if x != tag]     # NOTE T-06: a human decision replaces the evolver's retirement
+    if retired:
+        entry["retired"] = retired
+    else:
+        entry.pop("retired", None)
     if decision == "pin":
         pin.append(tag)
     elif decision == "prune":

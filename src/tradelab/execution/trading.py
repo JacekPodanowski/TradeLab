@@ -16,7 +16,9 @@ A signal is never executed twice (client id + `seen`), and never late: a stale o
 """
 from __future__ import annotations
 
+import asyncio
 import hashlib
+import json
 import logging
 import math
 import os
@@ -42,6 +44,8 @@ UTC = timezone.utc
 SETTLE_S = 3                        # the broker's bar is complete a moment after the minute ends
 SIDE = {"long": "buy", "short": "sell"}
 SIGN = {"long": 1, "short": -1}
+RATE_LIMITED = "BLOCKED_PAYLOAD_TYPE"   # cTrader: "You are being rate limited"
+RATE_PAUSE_S = 2.0
 NEAR_LEVEL = 0.25                   # an exit this close to SL/TP (x the initial risk) counts as that level
 
 
@@ -76,8 +80,9 @@ class Trading:
         self._feed_broker = None
         self.last_minute: int | None = None
         self.gap_until = 0.0            # entries wait for a poll that reconciled after a gap
-        self.gaps: list[tuple[float, float]] = []
+        self.gaps: list[tuple[float, float]] = [tuple(g) for g in json.loads(self.store.get("gaps") or "[]")]
         self._said: set[str] = set()
+        self._quotes: dict = {}          # one quote per symbol per bar close (quotes subscribe to spots: rate limits)
 
     # ---------------- the bundle ----------------
     def load(self) -> None:
@@ -129,6 +134,7 @@ class Trading:
     def note_gap(self, start: float, end: float) -> None:
         """The Trader was asleep or cut off: entries wait for the next reconciling poll; closes in the gap are OFFLINE_."""
         self.gaps = [g for g in self.gaps if g[1] > end - 7 * 86400] + [(start, end)]
+        self.store.set("gaps", json.dumps(self.gaps))             # a restart must not forget them (a stop hit asleep)
         self.gap_until = math.inf
 
     def reconciled(self) -> None:
@@ -158,9 +164,16 @@ class Trading:
             return
         positions = {p.position_id: p for p in await b.positions()}
         at = datetime.fromtimestamp(minute, UTC)
+        self._quotes = {}
         for x in due:
             try:
-                await self._bar_close(x, at, positions)
+                try:
+                    await self._bar_close(x, at, positions)
+                except BrokerError as e:
+                    if e.code != RATE_LIMITED:
+                        raise
+                    await asyncio.sleep(RATE_PAUSE_S)              # the broker asked us to slow down: once more
+                    await self._bar_close(x, at, positions)
             except BrokerError as e:
                 self._say(f"err:{x.key}:{e.code}", "TRACK_ERROR", key=x.key, error=str(e)[:300])
                 if e.code in ("DISCONNECTED", "CONNECT_FAILED"):
@@ -169,10 +182,10 @@ class Trading:
                 log.exception("track %s", x.key)
                 self._say(f"err:{x.key}:{type(e).__name__}", "TRACK_ERROR", key=x.key, error=f"{type(e).__name__}: {e}"[:300])
 
-    def _say(self, key: str, code: str, **data) -> None:
+    def _say(self, once: str, code: str, **data) -> None:
         """An event once per distinct problem (not every minute)."""
-        if key not in self._said:
-            self._said.add(key)
+        if once not in self._said:
+            self._said.add(once)
             self.rt._event(code, **data)
 
     # ---------------- one bar close ----------------
@@ -182,7 +195,7 @@ class Trading:
         main = data[x.tf]
         if not len(main) or main.close_time[-1] != at.timestamp():
             return                                       # no bar closed now: the market is shut
-        quote = await b.quote(x.symbol)
+        quote = await self._quote(x.symbol)
         main.spread[-1] = quote.spread                   # spread filters read the current spread
         try:
             x.track.prepare(data)
@@ -308,13 +321,18 @@ class Trading:
         closed = await b.close_position(pid)
         self.rt._event("STOPS_MISSING_CLOSED", position_id=pid, key=m["key"], error=res.message[:200], closed=closed.ok)
 
+    async def _quote(self, symbol: str):
+        if symbol not in self._quotes:
+            self._quotes[symbol] = await self.rt.broker.quote(symbol)
+        return self._quotes[symbol]
+
     async def _to_account(self, symbol: str) -> float | None:
         pair = conversion_pair(quote_currency(symbol))
         if pair is None:
             return 1.0
         name, invert = pair
         try:
-            q = await self.rt.broker.quote(name)
+            q = await self._quote(name)
         except BrokerError:
             return None
         mid = (q.bid + q.ask) / 2

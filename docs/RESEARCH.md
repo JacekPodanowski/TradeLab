@@ -8,10 +8,12 @@ Everything the Lab does in its free time. The statistics rules for changing stra
 - Pause it for a set time on the panel's **Research** page (1 h, 3 h, 8 h, until hh:mm, "meditation" 2 h) or with `tradelab research off --for 3h`.
 - Quiet windows (e.g. Mon–Fri 09:00–16:00 off) and one-off windows live in `control/research.yaml`; every change there is committed.
 - Rule order: override > one-off window > recurring window > default. Windows may cross midnight; DST is handled.
+- **In turn** (`src/tradelab/research/worker.py`): one backfill cell, one [research job](#research-jobs) (to its end), one evolver step (`tradelab.evolver.step`), one Formationer step (`tradelab.formations.step`), then again. A step with nothing to do is asked again after 10 minutes; the evolver and the Formationer are imported lazily. OFF pauses the running step at its next checkpoint.
+- **ON or OFF:** the [hourly top-up](#bar-data-m1-is-the-base) of the bar cache and the stale-data check run anyway (a few small requests an hour).
 
 ## Formations
 
-The worker alternates: one backfill cell, then one formation test from `formations/` (an event study against a baseline, then a mini-backtest), so both keep moving. Details: [AI_TEAM.md → Formationer](AI_TEAM.md#formationer-python-tool-formerly-the-patterner). Not built yet.
+The worker takes one formation test from `formations/` in its turn (after a backfill cell, a job and an evolver step) (an event study against a baseline, then a mini-backtest), so both keep moving. Details: [AI_TEAM.md → Formationer](AI_TEAM.md#formationer-python-tool-formerly-the-patterner). Code: `src/tradelab/formations/` (`tradelab.formations.step(root, data, cache, stop)`, one formation per call); verdicts in each file's `status` / `results`, reports in `results/formations/` (INDEX.md), every test counted in `data/formations/tests.jsonl`.
 
 ## Backfill
 
@@ -21,29 +23,56 @@ Fills an empty grid, one cell at a time: every strategy version × **active** sy
 - **Steps, not a rolling window.** A cell's dates are fixed when it starts: 12 / 36 / 60 / 120 full months ending where the **holdout** begins. A done cell stays done.
 - **The holdout** (the last 6 full months before the current month) is never backfilled, ranked or shown in BACKFILL.md: it is the sealed final exam ([EVOLUTION.md](EVOLUTION.md)). `tradelab research holdout family@vN --yes` runs a version's holdout cells for its final check; the result stays in `data/research/`, and every opening is recorded, because a second look is no longer out of sample. A cell dated under the old rule (ending inside the holdout) is re-dated when it next runs.
 - A checkpoint after every month of data, so a pause never loses work. A failed cell retries once. An unreachable Trader pauses the cell without counting an attempt.
-- Until the backtest engine exists (README Phase 3), cells cache their bars and wait as `blocked`. Progress: `results/BACKFILL.md` and the panel.
-- **What the backtest engine gets** (the `Engine` interface in `src/tradelab/research/backfill.py`, I-001): a warm-up before the period (10 × each indicator's longest length, or `requirements.history_bars`, whichever is more), then every month's bars of **every timeframe the track reads plus M1**. It must fill at the next bar's open plus the cost model (bid bars: a long pays the ask, a short's stop and target trigger on the ask), measure R from that fill, and return `sd_r`, so BACKFILL.md shows the mean R per trade with a 95% interval next to every result.
+- Progress: `results/BACKFILL.md` and the panel. Each done cell writes `data/research/backfill/<family>/v<N>/<SYMBOL>_<TF>_<PERIOD>.json` (the backtester's summary below); `state.json` keeps the summary without the per-trade lists.
+- **What the backtest engine gets** (the `Engine` interface in `src/tradelab/research/backfill.py`, I-001): a warm-up before the period (10 × each indicator's longest length, or `requirements.history_bars`, whichever is more), then every month's bars of **every timeframe the track reads plus M1**.
+
+## The backtester
+
+`src/tradelab/backtest/` (README Phase 3): `engine.py` (`BackfillEngine`, the backfill's engine), `fills.py` (orders, stops and targets on bid bars), `shadow.py` (shadow outcomes of one trade).
+
+- **The Trader's own code.** It runs `strategy.engine.Track` like the Trader does: on every bar close, open positions are managed first (`manage()`: a close goes out at the next open; a new SL/TP applies from the next bar), then `entry()`. `one_position`, `max_per_day` (counted on fills, per local day) and `allow_reverse` (the opposite position closes as `REVERSE`) work as in the Trader.
+- **Fills.** A signal fills at the **next bar's open**, never at the signal bar's close. The bars are bid bars: a long buys at bid + spread and sells at the bid; a short sells at the bid, and its stop and target trigger on the ask (bid + spread). Costs come from `config/costs.yaml` (`execution.costs.costs_for`; a symbol without a line fails the cell): spread, commission (round trip) and slippage on market orders and stops; a take-profit fills at its price. A stop gapped through fills at the first price beyond it. A fill already at or beyond its stop or target is **skipped** and counted (`skipped_why`). **Stop and limit entries** (`open.<side>.order: {type: stop|limit, price: <expr>, expire_bars: N}`, T-10): the price is evaluated on the signal bar; the order waits up to `expire_bars` bars (default 1; a new signal of the same side replaces it) and fills at the first M1 minute that reaches it: a stop `slippage` worse (at the open plus slippage when the bar opens beyond it), a limit at its price (or at a better open); unfilled ones count as `EXPIRED`. The new position's stop and target are checked from the fill minute on, the fill minute included (stop first). Not on a mirrored side. ⚠ **The Trader sends market orders only**: a strategy with stop or limit entries is research-only until the Trader places pending orders (IDEAS.md).
+- **R** is measured from the fill to the first stop, net of all costs: `(move − commission + swaps) / |fill − first stop|`.
+- **Swaps and the spread by hour** (T-10, `backtest/extra.py`, tools audit A-24): `config/costs.yaml` gives each symbol a `swap` per unit per rollover (the trading-day close; `triple: wed` for FX and metals, `fri` for indices and oil, `none` for crypto, charged every day) and a `spread_by_hour` factor table (default: the 17:00 New York rollover ×4, 18:00 ×1.5). Every R (real trades and shadows) pays the swaps of the rollovers held; a bar in a listed hour trades at the wider spread (fills, stop triggers on the ask, and the strategy's `spread` series). The swaps are rough, conservative estimates (a swap the broker would pay counts as 0) until the Trader's recorded swaps replace them. **`costs_v`** in every result: 2 = with these costs; results without it are v1 (before 2026-09-30) and **not comparable** with v2.
+- **Inside a bar**, a bar that touches both levels is settled on its M1 minutes (`both_in_bar`); when one minute touches both, the stop goes first (`stop_first`). An exit is `SL`, `TP`, `BE` or `TRAIL` (a stop moved by break-even or trailing), or the strategy's `FLATTEN`, `TIME`, `SIGNAL`, `REVERSE`; `END` = still open when the period ends (closed at the last close).
+- **Months.** The state (JSON, checkpointed every month) keeps the last N bars per timeframe (N from the warm-up plan), the open positions, the orders for the next open and the trades. A bar is processed once the month's M1 covers it (a D1 or H4 bar opening on a month's last evening waits for the next month), so a checkpointed run gives exactly the result of one run.
+- **Shadow outcomes** of every trade (TSF `shadow:`, from the partner's finding that management cost them 0.14R a trade): `static_bracket` = the first SL and TP untouched, held until one fills (still open at the end: marked at the last close, counted in `static_open_at_end`; none for a trade without a first TP, counted in `static_no_tp`: held to the stop only, it measured buy-and-hold, up to +261R on one gold trade in 2025); `no_manage` = the same bracket with the strategy's own exits (time exit, flatten, exit signal) but no stop or target moves. Both keep running after the real trade closes. `backtest.shadow.outcomes(side, entry, sl, tp, m1_bars, until, costs=)` gives the same two for one live trade (for the analyzer).
+- **The result** (`finish()`): `r` (total), `trades`, `pf`, `max_dd_r`, `sd_r`, `mean_r`, `win_rate`, `trades_r` (in exit order), `exits` (per reason), `skipped`, `skipped_why`, `unfilled`, `both_in_bar`, `stop_first`, `signals`, `not_evaluated_bars` (the track lacked its `requirements` history), `shadow` (the two sums), `costs`, `costs_v`, `extra` (swap and hour factors used), `swap_r` (the swaps' total in R), `pending_unfilled`, and `trade_log` (`open, exit, side, r, exit_reason, static_bracket_r, no_manage_r` per trade).
+- **Not modelled yet:** a spread that varies with news, partial fills, the strategy's `risk.daily_loss_limit_r` (the Trader doesn't apply it either); spreads by hour measured from the Trader's data (today one factor table).
+- Speed: a 1Y cell on M15 or H1 takes about 10 s on the Lab.
 - **Data check:** each cell counts its M1 bars per month. Months without bars (the broker's history starts later) or under half the median month get a data warning, shown as `!` in BACKFILL.md, so a "5Y" result on two years of bars can't pass as five years.
 - **Reading BACKFILL.md:** `n<100` means too few trades to conclude anything ([EVOLUTION.md](EVOLUTION.md)).
 
 ## Bar data (M1 is the base)
 
 - Only **M1** bars are downloaded, kept in `data/bars/<broker>/<symbol>/M1/<yyyy-mm>.csv.gz` with `coverage.json`. Every other timeframe is built from them, so all timeframes come from one source: M5 … H1 on UTC hours, **D1 and H4 on the symbol's trading day** (`trading_day:` in control/symbols.yaml: 17:00 New York for FX, metals, index and energy CFDs, the UTC day for crypto), like the broker's charts. A bar is returned only when complete; one that opens on a month's last evening belongs to that month. About 300 MB for 5 years × ~10 symbols.
-- Bars come through the Trader (`GET /bars`, default `LAB_BARS_SOURCE=trader`), or from the broker with the Lab's own login (`LAB_BARS_SOURCE=broker`).
-- **Bulk download:** `scripts/history_download.py` fills the cache from the broker ahead of the backfill, from **2016-01-01** (about 10 years; later runs only add): 5 symbols at a time, one connection each, well under the broker's request limit (slower by itself when throttled, saved every month; `--status` shows progress). `scripts/history_download_loop.sh` reruns it after a crash. One source only, the broker; what else we checked: [research/DATA_SOURCES.md](../research/DATA_SOURCES.md).
-- **The backtest resolves a bar that touches both the stop and the target with its M1 bars**; when a single minute still touches both, the stop goes first (results can only be too pessimistic), and those cases are counted.
+- **The bar source is the Trader** (`GET /bars`): there is one broker token pair and the Trader holds it; the Lab never logs in to the broker ([BROKER.md → Who logs in](BROKER.md#who-logs-in)). No setting.
+- **The hourly top-up:** every active symbol, the M1 minutes missing from the end of its cache up to now (2 minutes' margin), run by the research worker every hour, also while research is paused; after a top-up where every symbol failed (the Trader away), again after 5 minutes. One at a time (`data/research/topup.lock`). `tradelab research topup` runs it now; `--check` only shows how current the cache is.
+- **Stale data:** a symbol whose cache ends more than 2 h ago while its market has been open for those 2 h (crypto always; the rest Sunday 17:00 → Friday 17:00 New York) → an alert `BARS_STALE` in `data/lab/alerts.jsonl` (the panel; `BARS_CURRENT` when it catches up), a WHY line in the BRIEF and HEALTH.md's `## BAR DATA`.
+- **Bulk download:** `docker compose exec research python scripts/history_download.py` fills the cache through the Trader, from **2016-01-01** (about 10 years, already done; later runs only add, so it is for a new symbol): one symbol at a time, 5 days per request, a 1-second pause, slower by itself when throttled, saved every month (`--status` shows progress). `scripts/history_download_loop.sh` reruns it (in the container) after a crash. One source only, the broker; what else we checked: [research/DATA_SOURCES.md](../research/DATA_SOURCES.md).
+- **The backtest resolves a bar that touches both the stop and the target with its M1 bars**; when a single minute still touches both, the stop goes first (results can only be too pessimistic), and those cases are counted ([the backtester](#the-backtester)).
 - No historical ticks. The Trader records live ticks and spreads from now on, for the cost model and the backtest–live comparison.
 
-## Research jobs (planned, Phase 3)
+## One backtest
 
-`control/jobs/*.yaml` let the Manager use the Lab as an instrument:
+`tradelab.backtest.run.backtest(strategy_path_or_doc, symbol, tf, start, end, cache=None)` gives exactly a backfill cell's numbers for any period (the warm-up, then the engine month by month; the summary above plus `start`, `end`, `data_warning`, `m1_bars`). It takes a file or a TSF document (an evolver variant). A period ending after the holdout begins raises `HoldoutError`. Without `cache` it reads the Lab's bar cache (a missing range is fetched when a source is configured, else refused). The evolver, the Formationer and research jobs all use it. By hand: `tradelab research backtest <file> --symbol --tf --from --to [--json]`.
+
+## Research jobs
+
+`control/jobs/<id>.yaml` let the Manager use the Lab as an instrument (`src/tradelab/research/jobs.py`):
 
 ```yaml
-job: sweep                      # backtest | sweep | walkforward | compare | replay
-target: index_orb@v2
-params: {rr: [2, 3, 5, 10], range_minutes: [5, 15]}
-period: {from: 2025-01-01, to: 2026-09-30}
-question: "Is 10R still best on NAS100 after costs in 2026?"
+job: sweep                        # backtest | sweep  (walkforward, compare, replay: later)
+question: "Is 10R still best on NAS100 after costs?"
+strategies: [index_orb@v1]        # a sweep: exactly one (or target: family@vN)
+symbols: [NAS100]                 # optional: the version's active symbols
+timeframes: [M5]                  # optional: its timeframes
+periods: [1Y]                     # optional (1Y): 1Y 3Y 5Y 10Y (the backfill's) or {from: YYYY-MM-DD, to: YYYY-MM-DD}
+params: {rr: [2, 3, 5, 10]}       # a sweep only: `evolution.tune` params, values inside their bounds
 ```
 
-The answer appears in `results/jobs/<id>.md` with a compact table and a chart. Every variant a job tries counts toward the evolver's multiple-testing total, and no job may use the 6-month holdout ([EVOLUTION.md](EVOLUTION.md)).
+- Every run (version or variant × symbol × timeframe × period) goes through `backtest()`. A sweep also runs the version itself (`base`), and applies each value in the base params and in every override that sets it.
+- **Refused with its reason** (`results/jobs/<id>.md` says `REFUSED`): an unknown key or kind, a missing version, a symbol or timeframe it doesn't trade, a period reaching into the holdout, a param outside `evolution.tune` or a frozen strategy, more params than `max_changes_per_version`, more than 200 runs. Edit the file and it runs again (its content hash changed).
+- **The answer:** `results/jobs/<id>.md`: per variant and period (tracks pooled: N, R, mean R/trade ±95%), then every run (PF, max DD, `n<100`, `!` data warning). A pause checkpoints after each run (`data/research/jobs/state.json`).
+- **Multiple testing:** every sweep variant is appended to `data/research/jobs/variants.jsonl`, which the evolver counts in its total ([EVOLUTION.md](EVOLUTION.md)); the BRIEF's `JOBS` line shows answered, refused and waiting jobs and the variants tried.
+- `tradelab research jobs` lists them; `tradelab research job <id>` runs one now in the foreground.

@@ -8,15 +8,27 @@
 #               gold $7 per 100 oz = 0.07; JPY pairs 7 USD per 100,000 USD in yen at ~150 = 0.0105)
 #   slippage    how much worse a market order or a stop fills than its price (a take-profit is a limit: none)
 #
+# The backtester only (src/tradelab/backtest/extra.py, T-10, tools audit A-24; the Trader pays what the broker charges):
+#   swap        per unit held over one rollover (the trading-day close), in price units; negative = paid.
+#               `triple`: the rollover charged three times (wed: FX and metals, fri: indices and oil; none:
+#               crypto, charged every day). ROUGH ESTIMATES, 2026-09-30, conservative: a swap the broker would
+#               pay us counts as 0, never as income. Replace them with the swaps the Trader records on its deals.
+#   spread_by_hour  the spread x factor for bars that open in that local hour; the 17:00 New York rollover
+#               (and the hour after) is the widest. Top level = every symbol; a symbol's own line overrides it.
+#
 # Estimates for IC Markets Raw Spread (cTrader), 2026-09. Update them from the Trader's data (analyzer: W-SLIP).
-source: estimate 2026-09-29 (IC Markets Raw, published typical spreads + commission schedule)
+source: estimate 2026-09-29 (IC Markets Raw, published typical spreads + commission schedule); swaps and hours 2026-09-30
+
+spread_by_hour: {timezone: America/New_York, factors: {17: 4.0, 18: 1.5}}
 
 symbols:
-  EURUSD: {spread: 0.00002, commission: 0.00007, slippage: 0.00002}
-  GBPUSD: {spread: 0.00004, commission: 0.00007, slippage: 0.00003}
-  USDJPY: {spread: 0.003,   commission: 0.0105,  slippage: 0.003}
-  XAUUSD: {spread: 0.15,    commission: 0.07,    slippage: 0.10}
-  NAS100: {spread: 1.0,     commission: 0.0,     slippage: 0.5}
-  BTCUSD: {spread: 20.0,    commission: 0.0,     slippage: 10.0}
-  XTIUSD: {spread: 0.03,    commission: 0.0,     slippage: 0.02}
-  ETHUSD: {spread: 1.5,     commission: 0.0,     slippage: 1.0}
+  EURUSD: {spread: 0.00002, commission: 0.00007, slippage: 0.00002, swap: {long: -0.00007, short: 0.0, triple: wed}}
+  GBPUSD: {spread: 0.00004, commission: 0.00007, slippage: 0.00003, swap: {long: -0.00004, short: -0.00003, triple: wed}}
+  USDJPY: {spread: 0.003,   commission: 0.0105,  slippage: 0.003,   swap: {long: 0.0, short: -0.012, triple: wed}}
+  XAUUSD: {spread: 0.15,    commission: 0.07,    slippage: 0.10,    swap: {long: -0.45, short: 0.0, triple: wed}}
+  NAS100: {spread: 1.0,     commission: 0.0,     slippage: 0.5,     swap: {long: -3.5, short: -0.5, triple: fri}}
+  BTCUSD: {spread: 20.0,    commission: 0.0,     slippage: 10.0,    swap: {long: -30.0, short: -20.0, triple: none},
+           spread_by_hour: {}}
+  XTIUSD: {spread: 0.03,    commission: 0.0,     slippage: 0.02,    swap: {long: -0.01, short: -0.005, triple: fri}}
+  ETHUSD: {spread: 1.5,     commission: 0.0,     slippage: 1.0,     swap: {long: -1.5, short: -1.0, triple: none},
+           spread_by_hour: {}}

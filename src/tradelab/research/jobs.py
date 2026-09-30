@@ -1,0 +1,458 @@
+"""Research jobs (T-07, docs/RESEARCH.md): the Manager uses the Lab as an instrument.
+
+A job is a file `control/jobs/<id>.yaml`:
+
+    job: sweep                       # backtest | sweep
+    question: "Is 10R still best on NAS100 after costs?"
+    strategies: [index_orb@v1]       # sweep: exactly one
+    symbols: [NAS100]                # optional: the version's active symbols
+    timeframes: [M5]                 # optional: the version's timeframes
+    periods: [1Y, 3Y]                # optional (1Y); or {from: 2020-01-01, to: 2024-01-01}; never into the holdout
+    params: {rr: [2, 3, 5, 10]}      # sweep only: `evolution.tune` params, values inside its bounds
+
+Every run (strategy or variant x symbol x timeframe x period) goes through backtest.run.backtest; the answer is
+`results/jobs/<id>.md`. A bad file is refused with its reason (in the same place), and runs again once it is
+edited (its content hash changes). Runs are checkpointed in data/research/jobs/state.json, so a pause loses
+at most one run. Every variant a sweep tries is appended to data/research/jobs/variants.jsonl: the evolver
+counts them in its multiple-testing total (docs/EVOLUTION.md).
+"""
+from __future__ import annotations
+
+import copy
+import hashlib
+import itertools
+import json
+import logging
+import math
+import os
+import re
+import threading
+import time
+from dataclasses import dataclass, field
+from datetime import date, datetime, timezone
+from pathlib import Path
+from typing import Callable
+
+import yaml
+
+from .backfill import PERIODS, holdout_start, period_range
+
+log = logging.getLogger("tradelab.jobs")
+UTC = timezone.utc
+KINDS = ("backtest", "sweep")
+LATER = ("walkforward", "compare", "replay")
+KEYS = {"job", "question", "strategies", "target", "symbols", "timeframes", "periods", "params"}
+MAX_RUNS = 200                         # one job; more is several jobs
+MIN_TRADES = 100                       # below this nothing is concluded (docs/EVOLUTION.md)
+ID = re.compile(r"^[a-z0-9][a-z0-9_-]{0,63}$")
+
+
+class JobError(ValueError):
+    """The job file is refused; the message is the reason."""
+
+
+@dataclass
+class Run:
+    strategy: str                      # family@vN
+    variant: str                       # "base" or "rr=5,range_minutes=15"
+    symbol: str
+    tf: str
+    period: str                        # 1Y ... or 2020-01-01..2024-01-01
+    start: datetime
+    end: datetime
+
+    @property
+    def key(self) -> str:
+        return f"{self.strategy}|{self.variant}|{self.symbol}|{self.tf}|{self.period}"
+
+
+@dataclass
+class Job:
+    id: str
+    kind: str
+    question: str
+    hash: str
+    runs: list[Run]
+    docs: dict[tuple[str, str], dict] = field(default_factory=dict)      # (strategy, variant) -> TSF document
+    paths: dict[str, Path] = field(default_factory=dict)                  # strategy -> file
+
+
+# ---------------- reading a job ----------------
+def job_files(root: Path) -> list[Path]:
+    return sorted((Path(root) / "control" / "jobs").glob("*.yaml"))
+
+
+def file_hash(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()[:16]
+
+
+def parse(root: Path, path: Path, now: datetime | None = None) -> Job:
+    """The job in `path`, every run spelled out; JobError with the reason when it can't run as written."""
+    from ..symbols import active_symbols, is_active
+    now = now or datetime.now(UTC)
+    root, path = Path(root), Path(path)
+    jid = path.stem
+    if not ID.match(jid):
+        raise JobError(f"the file name {path.name!r} must be a short id: a-z, 0-9, - and _")
+    try:
+        doc = yaml.safe_load(path.read_text(encoding="utf-8"))
+    except yaml.YAMLError as e:
+        raise JobError(f"not valid YAML: {e}".splitlines()[0]) from None
+    if not isinstance(doc, dict):
+        raise JobError("the file must be a YAML mapping (job:, strategies:, ...)")
+    unknown = sorted(set(doc) - KEYS)
+    if unknown:
+        raise JobError(f"unknown keys: {', '.join(unknown)} (allowed: {', '.join(sorted(KEYS))})")
+    kind = str(doc.get("job") or "")
+    if kind in LATER:
+        raise JobError(f"job: {kind} is not built yet (now: {' | '.join(KINDS)})")
+    if kind not in KINDS:
+        raise JobError(f"job: must be one of {' | '.join(KINDS)}, not {kind!r}")
+
+    names = doc.get("strategies") if doc.get("strategies") is not None else doc.get("target")
+    names = [names] if isinstance(names, str) else names
+    if not isinstance(names, list) or not names or not all(isinstance(n, str) for n in names):
+        raise JobError("strategies: a list of family@vN (or target: family@vN)")
+    if kind == "sweep" and len(names) != 1:
+        raise JobError("a sweep varies one strategy version: give exactly one in strategies:")
+    active = active_symbols(root)
+    job = Job(jid, kind, str(doc.get("question") or "").strip(), file_hash(path), [])
+    periods = _periods(doc.get("periods"), now)
+
+    for name in dict.fromkeys(names):
+        m = re.fullmatch(r"([a-z0-9_]+)@v(\d+)", name.strip())
+        if not m:
+            raise JobError(f"{name!r}: write a strategy version as family@vN")
+        sp = root / "strategies" / m[1] / f"v{m[2]}.tsf.yaml"
+        if not sp.exists():
+            raise JobError(f"{name}: no file strategies/{m[1]}/v{m[2]}.tsf.yaml")
+        sdoc = yaml.safe_load(sp.read_text(encoding="utf-8")) or {}
+        market = sdoc.get("market") or {}
+        own_syms = [s for s in market.get("symbols") or [] if is_active(s, active)]
+        own_tfs = list(market.get("timeframes") or [market.get("timeframe")])
+        syms = _pick(doc.get("symbols"), own_syms, "symbols", name)
+        tfs = _pick(doc.get("timeframes"), own_tfs, "timeframes", name)
+        if not syms:
+            raise JobError(f"{name}: none of its symbols is active (control/symbols.yaml)")
+        job.paths[name] = sp
+        variants = _variants(root, name, sdoc, doc.get("params")) if kind == "sweep" else {"base": sdoc}
+        if kind == "backtest" and doc.get("params"):
+            raise JobError("params: only a sweep varies parameters (job: sweep)")
+        for v, vdoc in variants.items():
+            job.docs[(name, v)] = vdoc
+            for s, tf, (pname, a, b) in itertools.product(syms, tfs, periods):
+                job.runs.append(Run(name, v, s, tf, pname, a, b))
+    if len(job.runs) > MAX_RUNS:
+        raise JobError(f"{len(job.runs)} runs; one job may have at most {MAX_RUNS} (split it, or fewer values)")
+    return job
+
+
+def _pick(asked, own: list[str], what: str, name: str) -> list[str]:
+    if asked is None:
+        return own
+    asked = [asked] if isinstance(asked, str) else asked
+    if not isinstance(asked, list):
+        raise JobError(f"{what}: a list")
+    bad = [str(x) for x in asked if str(x) not in own]
+    if bad:
+        raise JobError(f"{name} has no {what} {', '.join(bad)} (it has: {', '.join(own) or 'none active'})")
+    return [str(x) for x in asked]
+
+
+def _day(v, what: str) -> datetime:
+    if isinstance(v, datetime):
+        return v if v.tzinfo else v.replace(tzinfo=UTC)
+    if isinstance(v, date):
+        return datetime(v.year, v.month, v.day, tzinfo=UTC)
+    try:
+        return datetime.fromisoformat(str(v)).replace(tzinfo=UTC)
+    except ValueError:
+        raise JobError(f"periods: {what} {v!r} is not a date (YYYY-MM-DD)") from None
+
+
+def _periods(spec, now: datetime) -> list[tuple[str, datetime, datetime]]:
+    spec = ["1Y"] if spec is None else spec
+    items = spec if isinstance(spec, list) else [spec]
+    out, sealed = [], holdout_start(now)
+    for p in items:
+        if isinstance(p, str) and p in PERIODS:
+            a, b = period_range(p, now)
+            out.append((p, a, b))
+        elif isinstance(p, dict) and set(p) == {"from", "to"}:
+            a, b = _day(p["from"], "from"), _day(p["to"], "to")
+            if b <= a:
+                raise JobError(f"periods: from {a:%Y-%m-%d} must be before to {b:%Y-%m-%d}")
+            if b > sealed:
+                raise JobError(f"periods: to {b:%Y-%m-%d} reaches into the holdout (it begins {sealed:%Y-%m-%d}; "
+                               "the last 6 full months are sealed)")
+            out.append((f"{a:%Y-%m-%d}..{b:%Y-%m-%d}", a, b))
+        else:
+            raise JobError(f"periods: {p!r} must be one of {', '.join(PERIODS)} or {{from: YYYY-MM-DD, to: YYYY-MM-DD}}")
+    return out
+
+
+# ---------------- a sweep's variants ----------------
+def allowed(value, rule: dict) -> bool:
+    """Is `value` inside an `evolution.tune` rule: {choices: [...]} or {min, max, step}?"""
+    if "choices" in rule:
+        return value in rule["choices"]
+    try:
+        x, lo, hi = float(value), float(rule["min"]), float(rule["max"])
+    except (KeyError, TypeError, ValueError):
+        return False
+    if not lo - 1e-9 <= x <= hi + 1e-9:
+        return False
+    step = rule.get("step")
+    return step is None or abs((x - lo) / float(step) - round((x - lo) / float(step))) < 1e-6
+
+
+def _max_changes(root: Path, sdoc: dict) -> int:
+    try:
+        ctl = yaml.safe_load((root / "control" / "evolution.yaml").read_text(encoding="utf-8")) or {}
+    except (OSError, yaml.YAMLError):
+        ctl = {}
+    a = (ctl.get("limits") or {}).get("max_changes_per_version")
+    b = (sdoc.get("evolution") or {}).get("max_changes_per_version")
+    return int(min(x for x in (a, b, 2) if x is not None))
+
+
+def _variants(root: Path, name: str, sdoc: dict, params) -> dict[str, dict]:
+    tune = (sdoc.get("evolution") or {}).get("tune") or {}
+    if not tune:
+        raise JobError(f"{name} has no evolution.tune: it is frozen, a sweep may not vary it")
+    if not isinstance(params, dict) or not params:
+        raise JobError("params: {name: [values]} for a sweep")
+    limit = _max_changes(root, sdoc)
+    if len(params) > limit:
+        raise JobError(f"a sweep may vary at most {limit} parameters at once (max_changes_per_version)")
+    grid = {}
+    for k, vals in params.items():
+        if k not in tune:
+            raise JobError(f"params: {k} is not in {name}'s evolution.tune ({', '.join(tune) or 'nothing'})")
+        vals = vals if isinstance(vals, list) else [vals]
+        bad = [v for v in vals if not allowed(v, tune[k])]
+        if bad:
+            raise JobError(f"params: {k} = {', '.join(map(str, bad))} is outside its evolution.tune range {tune[k]}")
+        grid[k] = list(dict.fromkeys(vals))
+    base = sdoc.get("params") or {}
+    out = {"base": sdoc}
+    for combo in itertools.product(*grid.values()):
+        change = dict(zip(grid, combo))
+        if all(base.get(k) == v for k, v in change.items()):
+            continue                                            # that is the version itself
+        out[",".join(f"{k}={v}" for k, v in change.items())] = variant_doc(sdoc, change)
+    return out
+
+
+def variant_doc(sdoc: dict, change: dict) -> dict:
+    """The version with `change` applied to its params, in the base and in every override that sets them,
+    so the swept value holds on every track."""
+    d = copy.deepcopy(sdoc)
+    d.setdefault("params", {}).update(change)
+    for over in (d.get("overrides") or {}).values():
+        ps = (over or {}).get("params")
+        if isinstance(ps, dict):
+            for k in change:
+                if k in ps:
+                    ps[k] = change[k]
+    return d
+
+
+# ---------------- state ----------------
+def _dir(data: Path) -> Path:
+    return Path(data) / "research" / "jobs"
+
+
+def load_state(data: Path) -> dict:
+    try:
+        return json.loads((_dir(data) / "state.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def _save(data: Path, st: dict) -> None:
+    d = _dir(data)
+    d.mkdir(parents=True, exist_ok=True)
+    tmp = d / "state.tmp"
+    tmp.write_text(json.dumps(st, indent=1, default=str), encoding="utf-8")
+    os.replace(tmp, d / "state.json")
+
+
+def pending(root: Path, data: Path) -> list[Path]:
+    """Job files not answered yet (new, edited since, or paused)."""
+    st = load_state(data)
+    return [p for p in job_files(root) if (st.get(p.stem) or {}).get("hash") != file_hash(p)
+            or (st.get(p.stem) or {}).get("state") not in ("done", "refused")]
+
+
+# ---------------- running ----------------
+def step(root: Path, data: Path, cache, stop: threading.Event | None = None,
+         progress: Callable[[str, float], None] | None = None, now: datetime | None = None,
+         only: str | None = None) -> str | None:
+    """Run (or resume) the first job waiting (or the job `only`); None when every job is answered. Returns what
+    it did."""
+    from ..backtest.run import backtest
+    root, data = Path(root), Path(data)
+    stop = stop or threading.Event()
+    todo = [p for p in pending(root, data) if only is None or p.stem == only]
+    if not todo:
+        return None
+    path = todo[0]
+    st = load_state(data)
+    h = file_hash(path)
+    rec = st.get(path.stem) or {}
+    if rec.get("hash") != h:
+        rec = {"hash": h, "runs": {}, "started_at": None}
+    try:
+        job = parse(root, path, now)
+    except JobError as e:
+        st[path.stem] = {"hash": h, "state": "refused", "reason": str(e),
+                         "finished_at": datetime.now(UTC).isoformat(timespec="seconds")}
+        _save(data, st)
+        write_refused(root, path.stem, str(e))
+        log.warning("job %s refused: %s", path.stem, e)
+        return f"job {path.stem} refused: {e}"
+    rec.update(state="running", kind=job.kind, started_at=rec.get("started_at") or datetime.now(UTC).isoformat(timespec="seconds"))
+    st[job.id] = rec
+    _save(data, st)
+    t0 = time.monotonic()
+    for i, run in enumerate(job.runs):
+        if run.key in rec["runs"]:
+            continue
+        if stop.is_set():
+            rec["state"] = "paused"
+            _save(data, st)
+            return f"job {job.id} paused at run {i + 1}/{len(job.runs)}"
+        if progress:
+            progress(job.id, i / len(job.runs))
+        try:
+            s = backtest(job.docs[(run.strategy, run.variant)] if run.variant != "base" else job.paths[run.strategy],
+                         run.symbol, run.tf, run.start, run.end, cache=cache)
+            rec["runs"][run.key] = {k: v for k, v in s.items() if not isinstance(v, list) and k != "m1_bars"}
+        except Exception as e:                                   # one bad run is reported, the job goes on
+            log.warning("job %s run %s: %s", job.id, run.key, e)
+            rec["runs"][run.key] = {"error": f"{type(e).__name__}: {e}"[:300]}
+        rec["seconds"] = round(rec.get("seconds", 0) + time.monotonic() - t0, 1)
+        t0 = time.monotonic()
+        _save(data, st)
+    rec.update(state="done", finished_at=datetime.now(UTC).isoformat(timespec="seconds"))
+    _save(data, st)
+    if job.kind == "sweep":
+        _count_variants(data, job, rec)
+    write_answer(root, job, rec)
+    return f"job {job.id} done: {len(job.runs)} runs"
+
+
+def _count_variants(data: Path, job: Job, rec: dict) -> None:
+    """One line per variant tried, for the evolver's multiple-testing total (docs/EVOLUTION.md): its family, the
+    pooled trades and R over its runs (the first period only: periods overlap), and p = the two-sided t-test of
+    mean R per trade against 0 (None below 2 trades)."""
+    from ..analyzer.stats import p_two_sided
+    at = datetime.now(UTC).isoformat(timespec="seconds")
+    first = job.runs[0].period if job.runs else None
+    with (_dir(data) / "variants.jsonl").open("a", encoding="utf-8") as f:
+        for (strategy, variant), _ in job.docs.items():
+            if variant == "base":
+                continue
+            runs = [rec["runs"].get(r.key) or {} for r in job.runs
+                    if r.strategy == strategy and r.variant == variant and r.period == first]
+            pool = _pool(runs)
+            n, sd = pool["trades"], pool["sd_r"]
+            p = p_two_sided(pool["r"] / n / (sd / math.sqrt(n)), n - 1) if n >= 2 and sd else None
+            f.write(json.dumps({"at": at, "job": job.id, "hash": job.hash, "family": strategy.split("@")[0],
+                                "strategy": strategy, "variant": variant, "period": first, "runs": len(runs),
+                                "trades": n, "r": round(pool["r"], 4), "p": None if p is None else round(p, 6)}) + "\n")
+
+
+def variants_tried(data: Path, family: str | None = None) -> int:
+    """Sweep variants tried so far (all, or one family's): the evolver adds them to its FDR total."""
+    try:
+        rows = [json.loads(x) for x in (_dir(data) / "variants.jsonl").read_text(encoding="utf-8").splitlines()
+                if x.strip()]
+    except (OSError, ValueError):
+        return 0
+    return sum(1 for r in rows if family is None or r.get("family") == family)
+
+
+# ---------------- the answer ----------------
+def _ci(s: dict) -> tuple[float | None, float | None]:
+    n, sd = s.get("trades") or 0, s.get("sd_r")
+    if not n or sd is None:
+        return (s["r"] / n if n else None), None
+    return s["r"] / n, 1.96 * sd / math.sqrt(n)
+
+
+def _pool(parts: list[dict]) -> dict:
+    """Trades, R, mean and SD over several runs' summaries (the same pooling as the backfill grid)."""
+    from .backfill import pooled
+    ok = [p for p in parts if "error" not in p]
+    n, r = sum(p.get("trades") or 0 for p in ok), sum(p.get("r") or 0.0 for p in ok)
+    pool = pooled(ok)
+    return {"trades": n, "r": r, "sd_r": pool[2] if pool else None}
+
+
+def _fmt(s: dict) -> list[str]:
+    mean, half = _ci(s)
+    return [str(s.get("trades") or 0), f"{s.get('r', 0.0):+.1f}",
+            "-" if mean is None else (f"{mean:+.3f} ±{half:.3f}" if half is not None else f"{mean:+.3f}")]
+
+
+def write_answer(root: Path, job: Job, rec: dict) -> Path:
+    runs = rec["runs"]
+    groups: dict[tuple[str, str, str], list[dict]] = {}
+    for r in job.runs:
+        groups.setdefault((r.strategy, r.variant, r.period), []).append(runs.get(r.key) or {"error": "missing"})
+    errors = sum(1 for x in runs.values() if "error" in x)
+    swept = list(dict.fromkeys(kv.split("=")[0] for (_, v) in job.docs if v != "base" for kv in v.split(",")))
+
+    def label(strategy: str, variant: str) -> str:                  # the version's own values, next to "base"
+        if variant != "base" or not swept:
+            return variant
+        ps = job.docs[(strategy, "base")].get("params") or {}
+        return "base (" + ",".join(f"{k}={ps.get(k)}" for k in swept) + ")"
+    tried = sum(1 for (_, v) in job.docs if v != "base")
+    lines = [f"# JOB {job.id} | {job.kind} | {', '.join(job.paths)} | {rec.get('finished_at', '')[:16].replace('T', ' ')} UTC"
+             f" | {len(job.runs)} runs in {rec.get('seconds', 0):.0f}s" + (f" | {errors} failed" if errors else ""),
+             f"Q: {job.question or '(no question given)'}",
+             "read: mean R per trade ±95% interval (per trade); an edge shows only when the interval stays above 0; "
+             f"`n<{MIN_TRADES}` = too few trades to conclude anything; `!` = data warning; every period ends where "
+             "the holdout begins."]
+    if job.kind == "sweep":
+        lines.append(f"tried {tried} variants besides the version itself: the best of {tried + 1} flatters itself "
+                     "(counted for the evolver's FDR in data/research/jobs/variants.jsonl); a difference inside "
+                     "the intervals is noise.")
+    lines += ["", "## By " + ("variant" if job.kind == "sweep" else "strategy") + " and period (tracks pooled)",
+              "| strategy | variant | period | N | R | mean R/tr ±95% | note |", "|---|---|---|---|---|---|---|"]
+    for (strat, var, per), parts in groups.items():
+        p = _pool(parts)
+        note = [f"n<{MIN_TRADES}"] if p["trades"] < MIN_TRADES else []
+        lines.append(f"| {strat} | {label(strat, var)} | {per} | " + " | ".join(_fmt(p)) + f" | {' '.join(note)} |")
+    lines += ["", "## Runs", "| strategy | variant | symbol | tf | period | N | R | mean R/tr ±95% | PF | max DD R | note |",
+              "|---|---|---|---|---|---|---|---|---|---|---|"]
+    for r in job.runs:
+        s = runs.get(r.key) or {"error": "missing"}
+        if "error" in s:
+            lines.append(f"| {r.strategy} | {label(r.strategy, r.variant)} | {r.symbol} | {r.tf} | {r.period} | - | - | - | - | - | "
+                         f"failed: {s['error'][:120]} |")
+            continue
+        note = ([f"n<{MIN_TRADES}"] if s["trades"] < MIN_TRADES else []) + (["!"] if s.get("data_warning") else [])
+        lines.append(f"| {r.strategy} | {label(r.strategy, r.variant)} | {r.symbol} | {r.tf} | {r.period} | " + " | ".join(_fmt(s))
+                     + f" | {s.get('pf') if s.get('pf') is not None else '-'} | {s.get('max_dd_r', 0):.1f} | {' '.join(note)} |")
+    warns = [f"- {r.key}: {runs[r.key]['data_warning']}" for r in job.runs if (runs.get(r.key) or {}).get("data_warning")]
+    if warns:
+        lines += ["", "Data warnings:", *warns]
+    return _write(root, job.id, "\n".join(lines) + "\n")
+
+
+def write_refused(root: Path, jid: str, reason: str) -> Path:
+    return _write(root, jid, f"# JOB {jid} | REFUSED | {datetime.now(UTC):%Y-%m-%d %H:%M} UTC\n"
+                             f"reason: {reason}\nFix control/jobs/{jid}.yaml; the job runs again once the file changes.\n")
+
+
+def _write(root: Path, jid: str, text: str) -> Path:
+    p = Path(root) / "results" / "jobs" / f"{jid}.md"
+    p.parent.mkdir(parents=True, exist_ok=True)
+    tmp = p.with_suffix(".tmp")
+    tmp.write_text(text, encoding="utf-8")
+    os.replace(tmp, p)
+    return p

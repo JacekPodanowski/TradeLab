@@ -164,7 +164,7 @@ Keys it accepts and its two accounts are listed at the top of `src/tradelab/brok
    ```
 
    Without a registry, copy the image over SSH instead: `docker save tradelab-trader | ssh vps docker load`.
-2. On the VPS, make a folder with `deploy/trader/compose.yml` and a copy of the repo's `.env` (the same file the Lab uses). In that copy change `TRADER_NODE_NAME=vps1` and `TRADER_IMAGE=ghcr.io/<you>/tradelab-trader:latest`, and paste the VPS Trader's **own** cTrader token pair (docs/BROKER_SETUP.md, step 4). `TRADER_TOKEN` stays the same. Then run:
+2. On the VPS, make a folder with `deploy/trader/compose.yml` and a copy of the repo's `.env` (the same file the Lab uses). In that copy change `TRADER_NODE_NAME=vps1` and `TRADER_IMAGE=ghcr.io/<you>/tradelab-trader:latest`, and paste a fresh cTrader token pair ([BROKER.md → Get a new token pair](BROKER.md#get-a-new-token-pair-5-minutes)). There is one pair per app: from then on the VPS Trader holds it, and the PC's Trader must not log in with the old one (a standby Trader on the PC needs a handover design first: TODO.md, the VPS item). `TRADER_TOKEN` stays the same. Then run:
 
    ```
    docker compose pull && docker compose up -d

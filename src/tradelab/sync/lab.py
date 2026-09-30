@@ -186,9 +186,27 @@ class Lab:
             result.update(acked=count, deleted_on_trader=res.get("deleted"), rows_left_on_trader=res.get("rows_left"))
         else:
             result.update(acked=0)
+        result["journal"] = self.import_journal(role)
         self._t(role)["last_pull"] = result
         self.save()
         return result
+
+    def import_journal(self, role: str | None = None) -> dict:
+        """The typed journal tables (journal/) from the rows now in the Lab; a traded version whose file changed
+        is an E_HASH_CHANGED alert. A failed import never breaks collecting: it's an alert, and the next pull retries."""
+        from ..journal import Journal
+        try:
+            got = Journal(self.db.engine).sync()
+        except Exception as e:                                   # noqa: BLE001 - keep the pull's result
+            log.exception("journal import")
+            self.alert("JOURNAL_IMPORT_FAILED", f"{type(e).__name__}: {e}"[:300], role)
+            return {"error": str(e)[:300]}
+        for ch in got["hash_changed"]:
+            if ch["traded"]:
+                self.alert("E_HASH_CHANGED", f"{ch['strategy']} has traded {ch['traded']} times, but its file changed "
+                           f"(sha256 {ch['sha256'][:12]}, was {', '.join(x[:12] for x in ch['before'])}): make a new "
+                           "version instead of editing a traded one", role)
+        return {"rows": got["rows"], "new_versions": got["new_versions"], "hash_changed": len(got["hash_changed"])}
 
     # ---------------- push ----------------
     def bundle(self) -> dict:

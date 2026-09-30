@@ -14,13 +14,12 @@ the UTC day for crypto), so the Sunday-evening open belongs to Monday and never 
 of its own, and H4 lines up with the broker's chart (I-003, tools audit A-06). `load()` returns bars that
 OPEN in [start, end); a D1 bar opening on a month's last evening belongs to that month.
 
-Only missing ranges are fetched. The source is the Trader (GET /bars, the default: the Lab needs no
-broker login of its own) or the broker directly (LAB_BARS_SOURCE=broker). The cache is never put in
-git and never goes to the Trader.
+Only missing ranges are fetched. The source is the Trader (GET /bars): it holds the one broker token pair, and
+the Lab never logs in to the broker itself (docs/BROKER.md -> Who logs in). The cache is never put in git and
+never goes to the Trader.
 """
 from __future__ import annotations
 
-import asyncio
 import csv
 import gzip
 import io
@@ -57,20 +56,7 @@ class TraderBarSource:
         return [Bar(datetime.fromtimestamp(t, UTC), o, h, lo, c, v) for t, o, h, lo, c, v in rows]
 
 
-class BrokerBarSource:
-    """Bars straight from the broker with the Lab's own login (LAB_BARS_SOURCE=broker)."""
-
-    def __init__(self, broker_name: str | None = None):
-        from ..broker.registry import broker_name as main
-        self.name = broker_name or main()
-
-    def fetch(self, symbol, tf, start, end):
-        from ..broker.registry import open_broker
-
-        async def go():
-            async with open_broker(self.name) as b:
-                return await b.bars(symbol, tf, start, end)
-        return asyncio.run(go())
+# NOTE T-07: BrokerBarSource is gone: it logged in with the Trader's token pair (one pair per app, the Trader's)
 
 
 def _merge(ranges: list[list[float]]) -> list[list[float]]:

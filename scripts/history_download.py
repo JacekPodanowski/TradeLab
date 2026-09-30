@@ -1,23 +1,25 @@
 """Download M1 history from the broker into the Lab's bar cache in bulk (the backfill fetches only what one cell needs).
 
-    .venv/Scripts/python scripts/history_download.py                       # every active symbol, 2016-01-01 until now
-    .venv/Scripts/python scripts/history_download.py --symbols EURUSD --log data/logs/history_download.log
+    docker compose exec research python scripts/history_download.py                  # every active symbol, 2016 on
+    docker compose exec research python scripts/history_download.py --symbols EURUSD --log data/logs/history_download.log
 
-One source: our broker's own M1 bars (cTrader, the Lab's login, BROKER in .env), every symbol in
-control/symbols.yaml, into data/bars/<broker>/<symbol>/M1/<yyyy-mm>.csv.gz with coverage.json: exactly where
-the backfill reads them. Only missing ranges are fetched, so a rerun (or a restart after a crash) adds the
-new days and never removes old ones. The broker has M1 from about 2011 (FX), 2012 (gold), 2014 (NAS100) and
-2017 (BTCUSD, XTIUSD); we keep from 2016 (owner, 2026-09-29: about 10 years is enough).
+One source: our broker's own M1 bars (cTrader), fetched THROUGH THE TRADER (GET /bars): there is one broker token
+pair (one per Open API app) and the Trader holds it, so the Lab never logs in to the broker itself (a second login
+would renew the pair and log the Trader out; docs/BROKER.md -> Who logs in). Run it inside the research container,
+where TRADER_URL resolves. Every symbol in control/symbols.yaml, into data/bars/<broker>/<symbol>/M1/<yyyy-mm>.csv.gz
+with coverage.json: exactly where the backfill reads them. Only missing ranges are fetched, so a rerun (or a restart
+after a crash) adds the new days and never removes old ones. The broker has M1 from about 2011 (FX), 2012 (gold),
+2014 (NAS100) and 2017 (BTCUSD, XTIUSD); we keep from 2016 (owner, 2026-09-29: about 10 years is enough). The 10
+years are downloaded already; the research worker's hourly top-up keeps them current, so this is for a new symbol.
 
-Fast but safe (research/DATA_SOURCES.md): workers downloading different symbols at once, one connection each, 5 days per request, a short pause
-after each (about 1 request a second per worker; cTrader allows 5). When the broker throttles or drops us, the pause
-doubles for good and the request waits and retries on a fresh connection; the cache is saved after every
-month. scripts/history_download_loop.sh restarts it if the process dies. Progress: --status.
+Gentle, because the Trader trades on the same broker connection (research/DATA_SOURCES.md): one worker by default,
+5 days per request, a 1-second pause after each (cTrader allows 5 history requests a second per connection). When
+the broker throttles us, the pause doubles for good and the request waits and retries; the cache is saved after
+every month. scripts/history_download_loop.sh restarts it if the process dies. Progress: --status.
 """
 from __future__ import annotations
 
 import argparse
-import asyncio
 import queue
 import sys
 import threading
@@ -35,20 +37,29 @@ from tradelab.paths import data_dir                      # noqa: E402
 UTC = timezone.utc
 
 
+def trader_source():
+    """The Trader's GET /bars, the Lab's only way to the broker. Stops when no Trader is configured."""
+    from tradelab.cli import _load_dotenv
+    from tradelab.research.worker import make_cache_factory
+    _load_dotenv()
+    cache = make_cache_factory(ROOT, data_dir())()
+    if cache is None:
+        raise RuntimeError("no Trader to download through: TRADER_URL / TRADER_TOKEN in .env (run it in the "
+                           "research container: docker compose exec research python scripts/history_download.py)")
+    return cache.source
+
+
 class Broker:
-    """The broker's M1 bars, `days` per request. cTrader allows 5 history requests a second; we stay below and
+    """The broker's M1 bars through the Trader, `days` per request, with a pause after each. cTrader allows 5
+    history requests a second per connection, and the Trader trades on that connection: we stay well below and
     slow down by ourselves when it complains."""
 
     FIRST = {"EURUSD": "2011-02-01", "GBPUSD": "2011-02-01", "USDJPY": "2011-02-01", "XAUUSD": "2012-06-01",
              "NAS100": "2014-07-01", "BTCUSD": "2017-06-01", "XTIUSD": "2017-07-01"}     # measured 2026-09-29
 
-    def __init__(self, pause: float = 0.3, days: int = 5):
-        from tradelab.cli import _load_dotenv
-        from tradelab.broker.registry import broker_name
-        _load_dotenv()
-        self.name, self.pause, self.days = broker_name(), pause, days
-        self.loop = asyncio.new_event_loop()
-        self.b = None
+    def __init__(self, pause: float = 1.0, days: int = 5):
+        self.src = trader_source()
+        self.name, self.pause, self.days = self.src.name, pause, days
 
     @staticmethod
     def active() -> list[str]:
@@ -59,30 +70,20 @@ class Broker:
         return datetime.fromisoformat(self.FIRST.get(symbol, "2011-01-01")).replace(tzinfo=UTC)
 
     def close(self) -> None:
-        if self.b is not None:
-            try:
-                self.loop.run_until_complete(asyncio.wait_for(self.b.close(), 30))
-            except Exception:                                              # noqa: BLE001
-                pass
-            self.b = None
+        pass                                                               # the Trader keeps its connection
 
     def _chunk(self, symbol, a, b) -> list[Bar]:
-        from tradelab.broker.registry import open_broker
         wait = 15
         for _ in range(10):
             try:
-                if self.b is None:
-                    self.b = open_broker(self.name)
-                    self.loop.run_until_complete(asyncio.wait_for(self.b.connect(), 60))
-                bars = self.loop.run_until_complete(asyncio.wait_for(self.b.bars(symbol, "M1", a, b), 120))
-                self.loop.run_until_complete(asyncio.sleep(self.pause))    # the heartbeat keeps running
+                bars = self.src.fetch(symbol, "M1", a, b)
+                time.sleep(self.pause)
                 return bars
             except Exception as e:                                         # noqa: BLE001
                 if "rate limit" in str(e).lower():
-                    self.pause = min(self.pause * 2, 3.0)                       # slower from now on
+                    self.pause = min(self.pause * 2, 5.0)                       # slower from now on
                 print(f"  {symbol} {a:%Y-%m-%d}: {type(e).__name__}: {str(e)[:100]} - waiting {wait}s,"
                       f" pause now {self.pause:.1f}s", flush=True)
-                self.close()
                 time.sleep(wait)
                 wait = min(wait * 2, 1800)
         raise RuntimeError(f"{symbol} {a:%Y-%m-%d}: gave up after 10 tries")
@@ -134,7 +135,8 @@ def main(argv=None) -> int:
     ap.add_argument("--from", dest="start", default="2016-01-01", help="first day (default 2016-01-01)")
     ap.add_argument("--symbols", nargs="*", help="default: every symbol in control/symbols.yaml")
     ap.add_argument("--log", help="also append the progress lines to this file")
-    ap.add_argument("--workers", type=int, default=5, help="symbols downloaded at once, one connection each (default 5)")
+    ap.add_argument("--workers", type=int, default=1,
+                    help="symbols downloaded at once (default 1: the Trader trades on the same broker connection)")
     ap.add_argument("--status", action="store_true", help="show the progress and exit")
     ap.add_argument("--source", nargs="*", choices=["broker"], help=argparse.SUPPRESS)     # older loop scripts
     args = ap.parse_args(argv)
@@ -143,6 +145,11 @@ def main(argv=None) -> int:
     if args.status:
         status(start, Path(args.log or data_dir() / "logs/history_download.log"))
         return 0
+    try:
+        trader_source()
+    except Exception as e:                                                 # noqa: BLE001
+        print(f"history download: {e}", file=sys.stderr)
+        return 2
     log = None
     if args.log:
         Path(args.log).parent.mkdir(parents=True, exist_ok=True)
@@ -199,7 +206,7 @@ def main(argv=None) -> int:
     threads = [threading.Thread(target=worker, name=f"download-{i}") for i in range(max(1, args.workers))]
     for t in threads:
         t.start()
-        time.sleep(2)                                                      # stagger the logins
+        time.sleep(2)                                                      # stagger the workers
     for t in threads:
         t.join()
     say(f"=== {datetime.now(UTC):%Y-%m-%dT%H:%M:%SZ} " + (f"unfinished: {' '.join(failed)}" if failed else "all done"))

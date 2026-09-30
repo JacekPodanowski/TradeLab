@@ -1,6 +1,8 @@
 """Shared pytest setup: repo paths, .env loading, and the `live` / `live_trading` markers.
 
-Live tests never run by accident: they are skipped unless selected with `-m live` or `-m live_trading`.
+Live tests are skipped in a plain `pytest` (owner, 2026-09-30: not needed on every run). Run them with `-m live`
+(read-only), `-m live_trading`, or all of them with TRADELAB_LIVE_TESTS=1. They use the DEMO account only (anything
+else stops the run) and mark every order as a test (label "tl:test", comment "TEST: ...").
 """
 import os
 from pathlib import Path
@@ -35,10 +37,9 @@ def pytest_configure(config):
 
 
 def pytest_collection_modifyitems(config, items):
-    selected = config.getoption("-m") or ""
-    if "live" in selected:
+    if "live" in (config.getoption("-m") or "") or             os.environ.get("TRADELAB_LIVE_TESTS", "").strip().lower() in {"1", "true", "yes", "on"}:
         return
-    skip = pytest.mark.skip(reason="live test - run with: pytest -m live (or -m live_trading)")
+    skip = pytest.mark.skip(reason="live test - run with: pytest -m live, -m live_trading, or TRADELAB_LIVE_TESTS=1")
     for item in items:
         if "live" in item.keywords or "live_trading" in item.keywords:
             item.add_marker(skip)

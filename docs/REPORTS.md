@@ -38,7 +38,7 @@ results/
 ├── HEALTH.md             uptime, sleep gaps, reconnects, errors grouped
 ├── families/
 │   └── london_breakout.md   lineage, variant comparison, best/worst segments, MFE/MAE, skips
-├── charts/               equity curves in R, heatmaps (PNG, dark theme)
+├── charts/               <family>_equity.svg (cumulative R per variant), <family>_hours.svg (E by hour × weekday); SVG, dark theme
 ├── jobs/<job-id>.md      answers to research jobs from control/jobs/
 ├── data/
 │   ├── trades.csv        one row per trade, compact columns (for deep dives)
@@ -54,18 +54,22 @@ The quick-review input. It is written at 03:45, 07:45 … 23:45 UTC, before the 
 
 ```markdown
 # BRIEF 2026-09-28T16:00Z | window 12:00→16:00 | DEMO
-STATUS  ok | eq 101,240 (+0.24%) | open 6 pos, risk 0.6% | kill-DD 1.8/30%
+STATUS  ok | eq 1,012,400 (+0.24% 4h, +12,400 since start; base 1,000,000 demo) | open 6 pos, risk 0.06% (600) | kill-DD 1.8/20%
 NEEDS_ACTION no
-Δ4h     trades 9 | R +2.4 | W/L 5/4 | cost 0.05R/tr
+Δ4h     trades 9 | R +2.4 | P/L +240 | W/L 5/4 | cost 0.05R/tr
 BEST    index_orb@v2 NAS100@M5 +2.1 | london_breakout_au@v1 XAUUSD@M15 +1.0
 WORST   vwap_reversion@v1 US30@M5 -1.0 | ema_pullback@v1 EURUSD@M30 -0.9
 NEAR    rsi2_reversion@v1 RETIRE ~3tr | london_breakout_au@v1 HANDOVER XAUUSD ~2tr
 TF      best today M15 +1.8 | worst M5 -0.4
 FLAGS   new - | open RETIRE?:rsi2_reversion@v1, W-SLIP:XAUUSD
 EVOLVER -
-JOBS    done - | running orb-rr-sweep (ETA 22:30)
+JOBS    done - | running backfill | backfill cells done 8
+FORMS   confirmed - | needs data 3 | rejected 5 | untested 26 → formations/INDEX.md
 HEALTH  gaps 0 | reconnects 0 | errors 0
+DATA    last Trader row 15:30 | trades 612 | open 6
 ```
+
+`FORMS` counts the formations by verdict (the Formationer, [AI_TEAM.md](AI_TEAM.md#formationer-python-tool-formerly-the-patterner)); a formation confirmed in the window adds a `WHY` line.
 
 When `NEEDS_ACTION yes`, a `WHY` block follows, with one line per reason and a pointer:
 
@@ -89,15 +93,15 @@ WHY 3 PROMOTE london_breakout@v3 (P=0.84) → families/london_breakout.md#lineag
 ## SUMMARY.md (example)
 
 ```markdown
-# SUMMARY 2026-10-05 W40 | DEMO | eq 101,240 (+1.2% 7d) | open risk 0.6% | up 99.1%
-LEGEND N=trades WR=win% E=avg R/trade CI=90% CI of E PF=profit factor DD=max DD in R
-       E30=last 30 trades ★=champion ◆=challenger ✕=retired
+# SUMMARY 2026-10-05 W40 | DEMO | eq 1,012,400 (+1.2% 7d, +12,400 since start; base 1,000,000 demo) | open risk 0.06% | up 99.1%
+LEGEND N=trades WR=win% E=avg R/trade CI=95% CI of E, clustered by exit day PF=profit factor DD=max DD in R
+       E30=last 30 trades cost=spread+slippage+commission in R ★=champion ◆=challenger ✕=retired v=verdict (FAV/AVOID/OPEN; n<100: none yet)
 
 ## LEADERBOARD (live demo, sorted by E, N≥10)
-|variant               |st|N  |WR|E    |CI          |PF |DD  |E30  |cost R|
-|index_orb@v2          |★ |64 |31|+0.31|+0.05..+0.58|1.6|-6.1|+0.42|0.04|
-|london_breakout@v3    |◆ |33 |52|+0.19|-0.07..+0.44|1.4|-4.0|+0.19|0.06|
-|rsi2_reversion@v1     |★ |71 |63|-0.09|-0.25..+0.06|0.9|-9.2|-0.21|0.11|
+|variant               |st|N  |WR|E    |CI          |PF |DD  |E30  |cost R|v    |
+|index_orb@v2          |★ |164|31|+0.31|+0.05..+0.58|1.6|-6.1|+0.42|0.04  |FAV  |
+|london_breakout@v3    |◆ |33 |52|+0.19|-0.07..+0.44|1.4|-4.0|+0.19|0.06  |n<100|
+|rsi2_reversion@v1     |★ |71 |63|-0.09|-0.25..+0.06|0.9|-9.2|-0.21|0.11  |n<100|
 ...
 (N<10: 6 variants hidden → variants.csv)
 
@@ -107,13 +111,20 @@ LEGEND N=trades WR=win% E=avg R/trade CI=90% CI of E PF=profit factor DD=max DD 
 |W-SLIP  |XAUUSD                 |slip 0.08R avg (3x base)|
 |W-DECAY |ema_pullback@v1        |E30 -0.30 < CI low -0.05|
 
+## COSTS (recorded vs config/costs.yaml, price units; slippage last 30 days)
+|symbol|N  |spread|model|x   |slip|model|cost R|
+|XAUUSD|212|0.21  |0.15 |1.4x|0.12|0.1  |0.06  |
+
+## BACKTESTS (backfill before the holdout; best 8 / worst 4 by E, N≥30; iid CI)
+|variant|track|period|N|E|CI|PF|DD|v|
+
 ## EVOLUTION 7d
 |when |event   |variant           |change                   |why (finding)|
 |10-03|NEW ◆   |london_breakout@v3|rr 2.0→1.5; +adx_min     |F-0412,F-0419|
 |10-04|PROMOTE |index_orb@v2      |P(better)=0.86           |            |
 
 ## ACCOUNT 7d
-trades 212 | E +0.07 | best day +14.2R | worst -9.8R | gaps 3 (total 11h40m) | errors 4 (see HEALTH)
+trades 212 | E +0.07 | P/L +1,480 | best day +14.2R | worst -9.8R | gaps 3 (total 11h40m) | errors 4 (see HEALTH)
 ```
 
 ## REVIEW.md
@@ -148,7 +159,10 @@ Items that need a human only. Each has a recommendation and the one-line reason:
 | `W-LOWN` | Variant active 10+ days with < 10 trades |
 | `W-DECAY` | Rolling E30 below the lower end of the all-time CI |
 | `W-CAP` | Family at the 10-variant cap |
-| `RETIRE?` / `PROMOTE?` | A threshold is near (it happens automatically when met) |
+| `RETIRE?` / `PROMOTE?` | The rule is met (retire: ≥ 30 trades and the upper end of the 90% CI < 0, or DD ≤ −15R); the evolver acts on it once it exists, until then REVIEW.md recommends a prune |
+| `W-COST` | The recorded median spread is over 1.5× the one in `config/costs.yaml` (≥ 20 trades): the backtests pay too little |
+| `W-MANUAL` | Closed trades without a strategy version (manual or foreign), not counted |
+| `E-HASH` | A traded version's file changed (its numbers would mix two strategies) |
 | `E-GAP` | Offline gap; positions may have closed without management |
 | `E-RECON` | Broker and journal disagreed and were reconciled |
 | `ORD_<code>` | Broker order rejection, grouped by the broker's error code |
@@ -156,9 +170,28 @@ Items that need a human only. Each has a recommendation and the one-line reason:
 
 ## trades.csv columns
 
-`id,variant,sym,side,t_in,t_out,px_in,px_out,sl0,risk,r,mfe_r,mae_r,bars,exit,slip_r,spread_r,hour,wd,vol_reg,trend_reg,ctx`
+`id,variant,sym,side,t_in,t_out,px_in,px_out,sl0,risk,r,mfe_r,mae_r,bars,exit,slip_r,spread_r,hour,wd,vol_reg,trend_reg,ctx`, then (added) `tf,cost_r,static_bracket_r,no_manage_r,outlier,pnl`
 
-`ctx` is compact JSON holding the strategy's `learn.context` values and the on/off state of each optional filter.
+`ctx` is compact JSON holding the strategy's `learn.context` values and the on/off state of each optional filter. `risk` is the stop distance in price units; `pnl` is the money result (demo only); `hour`/`wd` are of the exit (UTC); `outlier` = 1 for a loss beyond 1.5R. `mfe_r` / `mae_r` (the best and worst move between fill and exit, in R), `vol_reg` (the symbol's D1 ATR(14) tercile against its last 252 days: low/mid/high) and `trend_reg` (the D1 EMA(50) slope over 10 days in ATR: up > 0.5, down < −0.5, else flat) come from the Lab's bar cache, read only up to the entry for the regimes (`analyzer/segments.py`, kept in `data/analyzer/tags.json`); they and the shadow columns stay empty until the cache covers the trade.
+
+`findings.csv`: `variant,family,kind,dim,value,n,e,n_rest,e_rest,effect,se,p,q,kept,note`, one row per segment tested (entry hour, weekday, symbol, side, vol_reg, trend_reg, exit; `effect` = the segment's E minus the rest's, day-clustered) and per MFE/MAE check (`losers_mfe_1r`: share of losers that first reached +1R; `winners_reach_tp`: share of winners that hit the first target, `e` = their median MFE). `kept` = the rule of [EVOLUTION.md](EVOLUTION.md) §4: ≥ 15 trades on both sides, |effect| ≥ 0.15R, BH q ≤ 0.1 over the family's segments × its variants ever tried. The kept ones appear in `families/<x>.md` under FINDINGS, with the two charts.
+
+## As built (2026-09-30)
+
+`src/tradelab/analyzer/` (Part 3 of TODO.md §3): `load` (inputs) → `clean` → `metrics` → `flags` → `reports` + `panel`, run by `run.py`.
+
+- **Input.** Part 1's typed journal tables through `tradelab.journal.read` (the run first repeats the idempotent import, so it never misses a pull); Part 2's backfill cells `data/research/backfill/<family>/v<N>/*.json` (the holdout cells `HO` are never read); `strategies/`, `control/portfolio.yaml`, `evolution.yaml`, `safety.yaml`, `bot.yaml`, `config/costs.yaml`.
+- **Clean.** One trade per broker position (a takeover can record it twice), trades without `strategy@vN` dropped and counted (`W-MANUAL`), R = money result / money at risk at the filled lots (price R as the fallback), `OFFLINE_` closes marked, losses beyond 1.5R marked as outliers (kept in the numbers).
+- **Statistics** (`stats.py`). The interval of E is 95%, clustered by the trade's UTC exit day (the CR1 sandwich estimator, Student's t with days − 1 degrees of freedom): episodes, not trades, are independent. No interval with one trading day. Retirement uses the 90% interval. Verdicts (`FAV` / `AVOID` / `OPEN`) only from 100 trades; below that the column says `n<100`. Backtest cells report R per trade without dates, so their intervals are iid (narrower than they would be clustered).
+- **Status** of a version (★ ◆ ✕) comes from `control/portfolio.yaml`, which the evolver writes too: pruned or `retired` = retired; the pinned active version, else `champion:`, else the oldest active one = champion; the rest are challengers.
+- **Health.** Down time = `GAP` events ∪ `NOT_EVALUATED` minutes ∪ restarts (from the Trader's last row before a `TRADER_STARTED`). The window ends at the last collected row, not at now (rows arrive every 4 h). Errors grouped: rejected orders as `ORD_<code>`, and the `LOOP_ERROR`, `TRACK_ERROR`, `RECONCILE_ERROR`, `BROKER_*` … events by code.
+- **NEEDS_ACTION** is computed from the list above; "new" means not in the previous run's `data/analyzer/state.json`. A research job counts as finished when `results/jobs/<id>.md` changed in the window.
+- **Money** (owner, 2026-09-30): on the demo account BRIEF and SUMMARY show equity and P/L in money, with the base stated (the demo's start equity, 1,000,000), and `trades.csv` has `pnl`. On a live account `results/` (which goes to git) shows % change and R only, and `pnl` stays empty. The panel (localhost only) always shows money.
+- **Budgets** (BRIEF 60, SUMMARY 120, REVIEW / HEALTH / family 80 lines): tables are cut to fit with a pointer to the CSV; `tests/unit/test_analyzer.py` fails when a report goes over.
+- **Files.** `BRIEF.md` (the previous one moves to `history/brief/`, kept 30 days); nightly also `SUMMARY.md`, `REVIEW.md` (open items only; decided ones are in `control/portfolio.yaml`), `HEALTH.md`, `families/<family>.md` (families with live trades or backtests), `data/trades.csv`, `data/variants.csv`, `data/backtests.csv`, and the weekly copy `history/<year>-W<nn>/`. The panel's tables go to `data/analyzer/*.json` (docs/API.md).
+- **Schedule.** The `analyzer` service (`tradelab analyze worker`) runs the BRIEF at `schedule.brief_minute` every `brief_every_hours` (03:45 … 23:45) and everything at `schedule.analyze_at` (22:15), from `control/bot.yaml`; a run the PC slept through happens once on wake. By hand: `tradelab analyze [--brief]`.
+
+**Not built yet:** segments by `learn.context` quantiles, optional filters and skip codes (they need the decisions joined to outcomes), the "stopped, then price went the planned way" check (it needs bars after the exit), the shadow outcomes on live trades (waiting for Part 2's `backtest/shadow.py`), `W-SLIP` against a 30-day baseline (today: against `config/costs.yaml`), `PROMOTE?` (needs the evolver's bootstrap), `jobs/`. The EVOLVER line, the EVOLUTION 7d table and their WHY lines come from `analyzer/evolution.py`, which reads the evolver's `data/evolver/events.jsonl`.
 
 ## Dashboard pages
 

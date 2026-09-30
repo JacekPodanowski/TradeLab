@@ -4,6 +4,8 @@ The Lab publishes `results/` to the private GitHub repo and pulls `control/` cha
 
 The repo is `JacekPodanowski/TradeLab` (**private**), and the Lab uses it as `origin`. Git on the PC already has your credentials, so `git push` works for you. The Lab's **container** has none, so it needs a token.
 
+**Status (2026-09-30):** the token is in `.env` and works (fetch and a dry-run push from `lab-sync`); `publish` / `pull` are still off until T-09 switches them on. It expires after 90 days: renew it with step 1.
+
 ## 1. Make a token (5 minutes)
 
 1. GitHub → your picture → **Settings** → **Developer settings** → **Personal access tokens** → **Fine-grained tokens** → **Generate new token**.

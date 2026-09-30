@@ -46,11 +46,10 @@ services:
     command: ["nice", "-n", "19", "tradelab", "research", "worker"]
     cpu_shares: 128               # everything else on the PC wins
 
-  analyzer:                       # L5-L7 nightly: clean, analyse, evolve, publish (README Phase 2, not built yet)
-    <<: *app
+  analyzer:                       # results/ + the panel's tables: BRIEF every 4 h, everything at 22:15 UTC (control/bot.yaml)
+    <<: *app                      # (Part 3; the evolver joins it later)
     container_name: tradelab-analyzer
-    profiles: ["later"]           # starts only with: docker compose --profile later up -d analyzer
-    command: ["tradelab", "analyzer"]
+    command: ["nice", "-n", "10", "tradelab", "analyze", "worker"]
 
   dashboard:                      # web panel -> http://localhost:7777 (docs/FRONTEND.md)
     <<: *app

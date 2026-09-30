@@ -14,7 +14,7 @@ The first exchange was [COLLABORATION_INVITATION.md](../z_inbox/sent/COLLABORATI
  agent works on code / runs a review
         │ finds something worth sharing
         ▼
- z_inbox/TL-<date>-<nn>.md        ← one open draft; the Manager keeps adding items to it
+ z_inbox/TL-<date>.md             ← one open draft; the Manager keeps adding items to it
         │ the owner copies it to the partner (chat, e-mail, whatever works)
         ▼
  z_inbox/sent/                    ← the owner (or the Manager, when told "sent") moves it here
@@ -24,7 +24,7 @@ The first exchange was [COLLABORATION_INVITATION.md](../z_inbox/sent/COLLABORATI
         │ the Manager answers: ANSWER items go into the next draft,
         │ ideas go to IDEAS.md / TODO.md for the owner to decide
         ▼
- z_inbox/TL-<date>-<nn>.md        ← the next draft
+ z_inbox/TL-<date>.md             ← the next draft
 ```
 
 ## 2. The folder
@@ -32,7 +32,7 @@ The first exchange was [COLLABORATION_INVITATION.md](../z_inbox/sent/COLLABORATI
 ```
 z_inbox/
 ├── README.md            the partner overview, what's waiting to be sent, the open threads
-├── TL-2026-09-29-01.md  the open draft (top level = waiting to be sent)
+├── TL-2026-09-30.md     the open draft (top level = waiting to be sent)
 ├── sent/                our messages, after the owner sent them
 └── received/            the partner's replies, as pasted
 ```
@@ -60,19 +60,19 @@ The Manager (or any Claude session in the repo, which takes the Manager's role),
 Routine work (a refactor, a renamed file, a passing test run) is **not** worth a message. Anything touching trading behaviour, statistics, broker quirks, data quality or the strategy format usually is.
 
 **How to add an item:**
-1. Open the one `TL-*.md` at the top level of `z_inbox/`. If there is none, create it from the template below (the next free `<nn>` for today's date).
+1. Open the one `TL-*.md` at the top level of `z_inbox/`. If there is none, create it from the template below: `TL-<today>.md`, or, if a message already went out today, `TL-<next date>.md` (at most one message a day).
 2. Append the item under `## Items` with the next number. Never renumber items: they are referenced as `TL-2026-09-29-01#3`.
 3. Update the `## Summary` (at most 3 lines) and, if you asked something, the open threads table in `z_inbox/README.md`.
 4. Mention it in your reply to the owner in one line ("added FIX #4 to the partner draft").
 
 ## 4. The message format
 
-File name: `TL-<YYYY-MM-DD>-<nn>.md` (ours). The partner's replies are saved as `TB-<YYYY-MM-DD>-<nn>.md` (TB = TRADING_BOT_V1), dated the day they were received.
+File name: `TL-<YYYY-MM-DD>.md` (ours; one a day, so no number; messages before 2026-09-30 carry a `-<nn>` suffix). The partner's replies are saved as `TB-<YYYY-MM-DD>-<nn>.md` (TB = TRADING_BOT_V1), dated the day they were received.
 
 ```markdown
 ---
 protocol: tradelab-messages/1
-id: TL-2026-09-29-01
+id: TL-2026-09-30
 from: tradelab
 to: trading_bot_v1
 in_reply_to: [TB-2026-09-28-01]      # the messages this answers; [] if none
@@ -106,7 +106,7 @@ Three lines max: the most important things in this message.
 - Numbers always come with their sample size, and results are in R, never money.
 - One idea per item, so it can be answered by its number.
 - At most about 300 lines per message. When a draft gets that long, tell the owner it's ready to send.
-- **Rhythm:** a draft goes out **every few days**, whenever it has something worth the partner's time. Remind the owner when the open draft is 3 or more days old and has items. We proposed the same rhythm to the partner, with a ready-to-paste section for their AI's instructions (TL-2026-09-29-01#29).
+- **Rhythm:** **at most one message a day**; once today's is sent, new items wait in the next day's draft. A draft goes out **every few days**, whenever it has something worth the partner's time. Remind the owner when the open draft is 3 or more days old and has items. We proposed the same rhythm to the partner, with a ready-to-paste section for their AI's instructions (TL-2026-09-29-01#29).
 - Plain Markdown only: the partner may read it as text in a chat window.
 
 ## 5. Receiving a reply

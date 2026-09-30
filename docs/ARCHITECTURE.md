@@ -14,7 +14,7 @@ How TradeLab is built: the layers, the code map, the journal, who writes where, 
    L4 Journal       stores decisions, orders, trades, events
    L3 Execution     risk → executor → position manager → reconciler/recovery
    L2 Strategy      .tsf.yaml → indicators, expressions → Signals              STRATEGY_FORMAT.md
-   L1 Market        broker connection, symbols, closed bars, broker clock      BROKER_SETUP.md
+   L1 Market        broker connection, symbols, closed bars, broker clock      BROKER.md
    L0 Platform      settings, logging, Docker, healthchecks                    DOCKER.md
  Backtester = L1 replaced by historical bars + L3 with a simulated broker (same strategy code)
 ```
@@ -24,10 +24,10 @@ How TradeLab is built: the layers, the code map, the journal, who writes where, 
 | L0 Platform | `paths.py`, `envfile.py`, Docker | Secrets from `.env`, behaviour from `control/*.yaml`, healthchecks | partly |
 | L1 Market | `broker/`, `market/` | One adapter per broker (cTrader Open API), symbol map, closed bars, the M1 bar cache | ✅ |
 | L2 Strategy | `strategy/` | TSF file + bars → Decisions and Signals; management actions under invariants | ✅ core (2026-09-29) |
-| L3 Execution | `execution/` | Risk sizing and caps, idempotent orders, position manager, reconciler (deals per position), wake recovery | planned (Phase 1) |
-| L4 Journal | `journal/` (Trader: `node/store.py`) | Append-only record; the schema is a stable contract | Trader side ✅, schema planned |
-| L5 Analyzer | `analyzer/` | Clean → metrics → findings → `results/` | planned (Phase 2) |
-| L6 Evolver | `evolver/` | Variants within the limits of `control/evolution.yaml` | planned (Phase 3) |
+| L3 Execution | `execution/` | Costs, risk sizing and the safety limits, idempotent orders, position manager, reconciler (deals per position), wake recovery | ✅ on the demo (2026-09-30) |
+| L4 Journal | `journal/` (Trader: `node/store.py`) | Append-only record; the schema is a stable contract | ✅ (2026-09-30) |
+| L5 Analyzer | `analyzer/` | Clean → metrics → findings → `results/` | ✅ reports + the panel's tables (2026-09-30); segment findings later ([REPORTS.md](REPORTS.md#as-built-2026-09-30)) <!-- NOTE Part 3: status updated for the analyzer --> |
+| L6 Evolver | `evolver/` | Variants within the limits of `control/evolution.yaml` | built (T-06): one step at a time in the research worker |
 | L7 Control | `cli.py`, `dashboard/`, `gitsync.py`, `research/` | CLI, web panel, GitHub link, research mode and backfill | ✅ |
 | L8 AI Manager | `CLAUDE.md` + a routine | The one AI agent; it calls a research subagent to save context and tokens. The Formationer is Python ([AI_TEAM.md](AI_TEAM.md)) | planned |
 | — | `node/` (the Trader), `sync/` (the Lab's link) | The Trader's API and journal; collect / acknowledge / push / takeover | ✅ |
@@ -49,8 +49,12 @@ src/tradelab/
   strategy/         spec.py (file, overrides) · expr.py (compiler) · indicators.py (22 built-ins)
                     engine.py (Track: decisions, signals, management) · manage.py (invariants, rounding)
                     mirror.py · synthetic.py · pyblock.py · validate.py (tradelab validate)
-  node/             THE TRADER: api.py · runtime.py · store.py (SQLite journal) · bundle.py · settings.py
-  sync/             THE LAB's link: lab.py · client.py · labdb.py (PostgreSQL)
+  market/feed.py    the Trader's live bars: M1-H1 from the broker, H4/D1 built on the trading day
+  execution/        costs.py (config/costs.yaml) · risk.py (sizing, safety limits) · trading.py (the bar-close loop:
+                    manage, enter, reconcile, gaps)
+  node/             THE TRADER: api.py · runtime.py · store.py (SQLite journal + tracked positions) · bundle.py · settings.py
+  sync/             THE LAB's link: lab.py · client.py · labdb.py (PostgreSQL: raw rows)
+  journal/          the Lab's typed tables (schema.py), the import after every pull (store.py), the reader (read.py)
   research/         schedule.py · config.py · worker.py · backfill.py
   gitsync.py        publish results/, pull control/ (GITHUB.md)
   dashboard/        FastAPI + Jinja + HTMX panel (FRONTEND.md, API.md)
@@ -64,7 +68,7 @@ formations/         formations under test (AI_TEAM.md)      knowledge/      the 
 tests/              unit/ · node/ · dashboard/ · live/ (tests/README.md)
 ```
 
-Planned packages: `execution/`, `journal/`, `backtest/`, `analyzer/`, `evolver/`, `agent/` prompts, `.github/workflows/`.
+Planned packages: `backtest/`, `analyzer/` (TODO.md §3, Parts 2 and 3), `evolver/`, `agent/` prompts, `.github/workflows/`.
 
 ## 3. The journal
 
@@ -79,6 +83,8 @@ The Trader's SQLite holds rows until the Lab collects them; the Lab's PostgreSQL
 | `trades` | closed position | entry/exit, `risk_money`, `r_multiple`, `mfe_r`, `mae_r`, spread at entry and exit, `exit_reason`, shadow outcomes (`static_bracket_r`, `no_manage_r`), `context` JSON |
 | `equity` | 5 minutes | balance, equity, open risk |
 | `events` | system event | `GAP`, `RECONNECT`, `ERROR`, `NOT_EVALUATED`, `ACCOUNT_SWITCH`, `PROMOTE`, `RETIRE` … |
+
+**As built (2026-09-30).** The Trader writes one journal row per fact: `decision` (every armed trigger: `outcome` = `OPENED`, `PAPER`, or the rule that said no, e.g. a filter name, `ONE_POSITION`, `STALE`, `SPREAD`, `MAX_RISK_PER_TRADE`), `order` (request, result code, latency, slippage against the quote), `open`, `manage` (stop and target changes, closes with the engine's reason), `trade` (the closed position: R = money result / money at risk at the fill, `price_r`, `exit_reason` `SL`/`TP`/`BE`/`TRAIL`/`TIME`/`FLATTEN`/`SIGNAL`/`MANUAL`, `OFFLINE_` when it closed during a gap), `event`, `equity` and `deal`. The Lab keeps them raw in `trader_journal` and, after every pull, imports them into the typed tables `decisions`, `orders`, `opens`, `trades`, `events`, `equity` (`journal/`; the analyzer reads them with `tradelab.journal.read`). The hash registry `variants` keeps every (version, file sha256) a Trader loaded; a new hash for a version that has traded is an `E_HASH_CHANGED` alert. Shadow outcomes (`static_bracket_r`, `no_manage_r`) are columns of `trades`, filled from M1 bars (the backtester's `shadow.py`, Part 2).
 
 Uptime counts: a bar the Trader never evaluated (offline, no data) is a `NOT_EVALUATED` event, never a rejected decision, so statistics are computed against the signals that were possible.
 
@@ -106,13 +112,13 @@ Uptime counts: a bar the Trader never evaluated (offline, no data) is a `NOT_EVA
 | | `lab-sync` | Trader status every minute, collect every 4 h, settings push, the GitHub link |
 | | `research` | Research mode and backfill (low CPU priority, [RESEARCH.md](RESEARCH.md)) |
 | | `dashboard` | The web panel on `localhost:7777` |
-| | `analyzer` | Nightly analysis, evolution, publish (Phase 2, profile `later`) |
+| | `analyzer` | `tradelab analyze worker`: BRIEF every 4 h, all of `results/` at 22:15 UTC; the evolver joins later <!-- NOTE Part 3: the service runs now --> |
 | | `autoheal` | Restarts unhealthy containers |
 
 **Sleep and hibernation** (the PC *will* sleep mid-trade):
 1. Every position carries a **server-side stop-loss**.
 2. `restart: unless-stopped` + autoheal + Docker Desktop autostart.
-3. **Wake detection** from wall-clock jumps and heartbeat age. On wake: pause entries → reconnect → take the time from the broker → reconcile positions and deals **per position** (trades closed while asleep become `OFFLINE_SL/TP`) → overdue flatten and trailing → backfill bars → **never execute a stale signal** → resume. The gap is logged.
+3. **Wake detection** (built): a wall-clock jump over `system.gap_detect_s`, a lost broker connection, or the time the Trader was down (since its last heartbeat) is a `GAP` event, kept in the Trader's store. Entries then wait (`GAP_RECOVERY`) until a poll has reconciled positions and deals **per position** (trades closed during a gap become `OFFLINE_SL/TP`). The position manager runs `manage()` on every bar since the last one it managed, so an overdue flatten, time exit or trailing stop happens on the first bar after waking. A signal older than `system.stale_signal_bars` is recorded as `STALE`, **never executed**; minutes the loop missed are a `NOT_EVALUATED` event.
 
 **Server later:** only the Trader moves to a VPS ([DOCKER.md](DOCKER.md#move-the-trader-to-a-vps)); the PC keeps a standby Trader for takeover.
 
@@ -128,4 +134,5 @@ Uptime counts: a bar the Trader never evaluated (offline, no data) is a `NOT_EVA
   - 20 lots per order
 
   Strategies may set their own limits.
+- **How it's enforced** (`execution/risk.py`, built 2026-09-30): lots are rounded **down** to the broker's step, so a trade never risks more than planned (a coarse step can mean less: R is always measured against the real risk at the fill); a stop so wide that the minimum lot would risk over 1.5× the plan is refused (`MIN_LOT_TOO_RISKY`). Every new order passes the limits above in this order: kill drawdown (the Trader also goes to standby), daily-loss pause (no new entries for the rest of the UTC day), positions, risk per trade, lots per order, total open risk. A live account trades only with `mode: live` **and** `ALLOW_LIVE=true`; otherwise the Trader stands by (`LIVE_LOCKED`). An order whose stops the broker didn't attach gets them sent again, or the position is closed (`STOPS_MISSING_CLOSED`).
 - Going live needs `risk.mode: percent`, stricter `safety.yaml`, `mode: live` **and** `ALLOW_LIVE=true` in `.env` (only you).

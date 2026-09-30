@@ -23,4 +23,4 @@ detect:
   long:  "asia.complete and low < asia.low and close > asia.low and close - open > $min_body_atr * atr"
   short: "asia.complete and high > asia.high and close < asia.high and open - close > $min_body_atr * atr"
 claim: {horizon: "3h", direction: with, move_atr: 1.0}
-status: untested
+status: testing

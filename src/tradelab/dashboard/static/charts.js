@@ -137,7 +137,8 @@ function price(box, t) {
   const bars = t.bars || []; if (!bars.length) return empty(box, "No price bars recorded for this trade.");
   const dg = t.digits ?? 2, fmtP = v => (+v).toFixed(dg);
   const W = Math.max(300, box.clientWidth), H = 260, m = { l: 8, r: 78, t: 12, b: 26 };
-  const lo0 = Math.min(...bars.map(b => b.l), t.sl, t.tp), hi0 = Math.max(...bars.map(b => b.h), t.sl, t.tp), pad = (hi0 - lo0) * .05;
+  const levels = [["SL", t.sl], ["TP", t.tp]].filter(([, v]) => v != null), lv = levels.map(([, v]) => v);   // a trade may have no TP
+  const lo0 = Math.min(...bars.map(b => b.l), ...lv), hi0 = Math.max(...bars.map(b => b.h), ...lv), pad = (hi0 - lo0) * .05;
   const ticks = niceTicks(lo0 - pad, hi0 + pad, 4), y0 = Math.min(lo0 - pad, ticks[0]), y1 = Math.max(hi0 + pad, ticks[ticks.length - 1]);
   const band = (W - m.l - m.r) / bars.length, bw = Math.max(2, Math.min(10, band * .6));
   const X = i => m.l + band * (i + .5), Y = v => m.t + (1 - (v - y0) / (y1 - y0)) * (H - m.t - m.b);
@@ -147,7 +148,7 @@ function price(box, t) {
   ticks.forEach(v => el("line", { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v), class: "gridline" }, g));
   labelIdx(bars.length - 1, 0, W).forEach(i => { const tx = el("text", { x: X(i), y: H - 8, "text-anchor": "middle" }, g); tx.textContent = fmtHM(new Date(bars[i].t)); });
   el("rect", { x: X(ie), y: m.t, width: Math.max(1, X(ix) - X(ie)), height: H - m.t - m.b, fill: c.surface2 }, s);   // holding period
-  [["SL", t.sl], ["TP", t.tp]].forEach(([k, v]) => {
+  levels.forEach(([k, v]) => {
     el("line", { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v), stroke: c.muted, "stroke-dasharray": "4 4", "stroke-width": 1 }, s);
     const tx = el("text", { x: W - m.r + 8, y: Y(v) + 4, fill: c.muted, "font-size": 11, "font-family": "Geist Mono, monospace" }, s); tx.textContent = `${k} ${fmtP(v)}`; });
   bars.forEach((b, i) => { const up = b.c >= b.o, col = up ? c.text2 : c.muted;
@@ -162,7 +163,7 @@ function price(box, t) {
   const d = t.side === "long" ? 1 : -1;
   lbl(ie, t.entry.price, "Entry", d > 0 ? 18 : -10); lbl(ix, t.exit.price, "Exit", (t.exit.price >= t.entry.price) ? -10 : 18);
   const g2 = el("g", { class: "axis" }, s);
-  ticks.forEach(v => { if (Math.abs(Y(v) - Y(t.sl)) < 12 || Math.abs(Y(v) - Y(t.tp)) < 12) return;
+  ticks.forEach(v => { if (lv.some(l => Math.abs(Y(v) - Y(l)) < 12)) return;
     const tx = el("text", { x: W - m.r + 8, y: Y(v) + 4 }, g2); tx.textContent = fmtP(v); });
   bars.forEach((b, i) => { const hit = el("rect", { x: m.l + band * i, y: m.t, width: band, height: H - m.t - m.b, fill: "transparent" }, s);
     hit.addEventListener("pointermove", ev => showTip(`<div class="t">${fmtD(new Date(b.t))} ${fmtHM(new Date(b.t))} UTC${i === ie ? " · entry" : i === ix ? " · exit" : ""}</div>${row("Open", fmtP(b.o))}${row("High", fmtP(b.h))}${row("Low", fmtP(b.l))}${row("Close", fmtP(b.c))}`, ev.clientX, ev.clientY));

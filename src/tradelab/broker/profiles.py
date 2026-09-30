@@ -64,7 +64,7 @@ class BrokerProfile:
 
     def require(self, need_account: bool = True) -> "BrokerProfile":
         if missing := self.missing(need_account):
-            raise NotConfigured(f"{self.name}: fill in .env: {', '.join(missing)} (see docs/BROKER_SETUP.md)")
+            raise NotConfigured(f"{self.name}: fill in .env: {', '.join(missing)} (see docs/BROKER.md)")
         return self
 
     def logical_for(self, broker_symbol: str) -> str | None:

@@ -75,6 +75,28 @@ It runs at **22:30 UTC** (after the NY close). If the PC slept through that time
    - v1 can be retired like any other version, but its file always stays
 7. **Report.** Rebuild `results/`, then publish it to git. See [REPORTS.md](REPORTS.md).
 
+### 4.1 How the evolver runs it (`src/tradelab/evolver/`, T-06)
+
+The evolver runs in the **research worker's** rotation, not in the nightly analyzer: `tradelab.evolver.step(root, data, stop)` does one unit (one backtest of one track, or one decision) and returns what it did, or `None` when there's nothing to do. A search spans many steps and survives restarts. Only one process steps at a time (`data/evolver/.lock`).
+
+- **Which family.** Every enabled family whose champion has something to tune, once per (parent, window, cost model). The window moves monthly with the holdout, so each family is searched about once a month, and again after the backtester's cost model changes (`costs_v`). A result measured with another cost model is never reused. The parent is the champion: the pinned active version, else `champion:` in `control/portfolio.yaml`, else the oldest active one.
+- **Window.** The last `history_months` before the holdout: IS is the first 70%, OOS is the most recent 30%. Every backtest goes through `tradelab.backtest.run.backtest`, which refuses the holdout.
+- **The evidence rule.** Read as: the parent has at least `min_trades_parent` trades **and** the 95% half-width of its E (clustered by exit day) is ≤ `min_detectable_r`. It is checked on the parent's backfill trades inside IS before anything runs (a cheap refusal), then on the evolver's own parent run. The same half-width rule is used for promotion (1.96 × SE of the difference ≤ `min_detectable_r`).
+- **Candidates and findings.** One variant per single change: each optional filter that is off switched on, and each `tune` param one step down and up. Each one is measured against the parent on IS. The difference of E uses a day-clustered standard error that counts the covariance, because both runs trade the same days. Every variant ever tried (candidates, combinations, neighbours) goes to `data/evolver/registry.jsonl`. A **finding** needs:
+  - d ≥ `findings.min_effect_r`
+  - ≥ `min_trade_ratio` of the parent's trades
+  - its p-value under the Benjamini–Hochberg cut at `fdr_q`, taken over **every variant ever tried in the family**, plus the family's research-job sweep variants (counted as p = 1, so only the total grows). Each new search is stricter than the last.
+- **At most 2 changes.** When two findings touch different things, their combination is tried too (a variant tried as well). The finalist is the finding with the largest d.
+- **Neighbours.** A tuned finalist's next value out (±1 step) and the parent's value must both have E > 0 on IS. Otherwise it's refused as a lucky spike.
+- **OOS and deploy.** The parent and the one finalist are run on OOS only, and the thresholds of step 4 apply. The limits are checked again, then the file is written with its lineage and must pass `tradelab validate`, or it is removed. A line goes to `strategies/<family>/CHANGELOG.md`.
+- **Promote / retire** run once a UTC day on the live trades in `results/data/trades.csv`. A challenger is compared with the champion only over the challenger's own life. They're written by the one writer, `evolver/portfolio.py`:
+  - `champion: vN`
+  - retire = `prune: [vN]` plus `retired: [vN]`. It stops trading and still counts in the cap. A Review decision (prune, pin or keep) clears `retired`, so a prune from the Manager archives it.
+- **Output.** `data/evolver/events.jsonl` (NEW, PROMOTE, RETIRE, REFUSED with its reason, NEEDS_REVIEW, SEARCH) becomes the BRIEF `EVOLVER` line, SUMMARY's `EVOLUTION 7d` table and the WHY lines.
+- **Not built yet:**
+  - the segment findings of step 2 (T-10's analyzer work). The evolver tests whole variants instead.
+  - §4a: favourites, dropping tracks, specialize.
+
 ## 4a. Symbols and timeframes: favourites, dropping, and adjusted strategies
 
 General strategies try many symbols and timeframes. The analyzer's **fit** table records, per variant and per track (symbol × timeframe), N, E, CI and a verdict: `FAV` (CI > 0), `AVOID` (CI < 0) or `OPEN`. That table drives these automatic actions:

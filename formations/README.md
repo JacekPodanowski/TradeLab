@@ -1,6 +1,6 @@
 # Formations
 
-Market formations we are researching: one file per formation, `formations/<id>.yaml`. The Researcher subagent proposes them, and the Manager decides which enter. The Formationer (a Python tool) tests them on 5 years of history, and the Researcher reviews its results ([docs/AI_TEAM.md](../docs/AI_TEAM.md#formationer-python-tool-formerly-the-patterner)). Candidates found by discovery go to `formations/discovered/`. Results: `results/formations/<id>.md`.
+Market formations we are researching: one file per formation, `formations/<id>.yaml`. The Researcher subagent proposes them, and the Manager decides which enter. The Formationer (a Python tool) tests them on the 10 years of history before the holdout, and the Researcher reviews its results ([docs/AI_TEAM.md](../docs/AI_TEAM.md#formationer-python-tool-formerly-the-patterner)). Candidates found by discovery go to `formations/discovered/`. Results: `results/formations/<id>.md`.
 
 A formation is **detectable** (the same TSF expressions and indicators as strategies, [docs/STRATEGY_FORMAT.md](../docs/STRATEGY_FORMAT.md)) and makes a **claim** we can check.
 
@@ -35,7 +35,22 @@ claim:                                 # what should happen next if the formatio
   move_atr: 1.0                        # the move the claim is about, in ATR
   probability: 0.55                    # claimed share of occurrences reaching it (optional)
 status: untested                       # untested | testing | confirmed | rejected | needs_more_data
+results:                               # written by the Formationer only, with status (never by hand)
+  tested: 2026-09-30
+  period: 2016-03 .. 2026-03           # the 10 years before the 6-month holdout
+  events: 713                          # occurrences, windows never overlapping
+  excess_atr: 0.619                    # the move in the claimed direction minus the baseline's, in ATR
+  ci95: [0.279, 0.959]                 # day-clustered
+  p: 0.00038
+  q: 0.0128                            # Benjamini-Hochberg over every test ever run
+  hit: 0.805                           # share reaching move_atr ...
+  baseline_hit: 0.739                  # ... and the baseline's share
+  backtest: {trades: 713, e_r: -0.492, ci95: [-0.56, -0.424], pf: 0.29, total_r: -350.6}   # only with an edge
+  why: "edge +0.62 ATR (q 0.013) doesn't pay: -0.49R after costs"
+  report: results/formations/<id>.md
 ```
+
+The Formationer (`src/tradelab/formations/`, [AI_TEAM.md](../docs/AI_TEAM.md#formationer-python-tool-formerly-the-patterner)) changes only `status` and `results`; every other line stays as written. To re-test a formation, set its `status` back to `untested` (the old test still counts in the FDR total).
 
 Rules:
 - One idea per file. The claim is specific enough to be wrong.
