@@ -422,29 +422,22 @@ class Trading:
             except BrokerError as e:
                 self._say(f"recon:{pid}", "RECONCILE_ERROR", position_id=pid, error=str(e)[:200])
                 continue
-            closing = [d for d in deals if d.closing]
-            if not closing:
+            fig = close_figures(m, deals)
+            if fig is None:
                 continue                                  # not in the deal history yet: next poll
-            lots = sum(d.lots for d in closing) or 1.0
-            exit_px = sum(d.price * d.lots for d in closing) / lots
-            exit_t = max(d.time for d in closing).timestamp()
-            pnl = sum(d.profit + d.commission + d.swap for d in deals)
-            commission = sum(d.commission for d in deals)
-            reason = m.get("closing") or self._exit_reason(m, exit_px)
+            exit_t = fig.pop("exit_t")
+            reason = m.get("closing") or self._exit_reason(m, fig["exit"])
             if any(a <= exit_t <= z for a, z in self.gaps) and not m.get("closing"):
                 reason = "OFFLINE_" + reason
             risk = float(m["risk_money"]) or math.nan
-            sgn = SIGN[m["side"]]
-            dist = abs(float(m["entry"]) - float(m["initial_sl"])) or math.nan
             self.store.add("trade", {
                 "position_id": pid, "key": m["key"], "strategy": m["strategy"], "symbol": m["symbol"], "tf": m["tf"],
-                "side": m["side"], "lots": m["lots"], "entry": m["entry"], "exit": exit_px, "initial_sl": m["initial_sl"],
+                "side": m["side"], "lots": m["lots"], "entry": m["entry"], "exit": fig["exit"], "initial_sl": m["initial_sl"],
                 "initial_tp": m["initial_tp"], "sl": m["sl"], "tp": m.get("tp"), "open_time": iso(float(m["open_bar"])),
-                "opened_at": m["opened_at"], "exit_time": iso(exit_t), "pnl": round(pnl, 2), "commission": round(commission, 2),
-                "risk_money": round(risk, 2), "r": round(pnl / risk, 4) if risk == risk else None,
-                "price_r": round(sgn * (exit_px - float(m["entry"])) / dist, 4) if dist == dist else None,
+                "opened_at": m["opened_at"], "exit_time": fig["exit_time"], "pnl": fig["pnl"], "commission": fig["commission"],
+                "risk_money": round(risk, 2), "r": fig["r"], "price_r": fig["price_r"],
                 "exit_reason": reason, "spread_entry": m.get("spread"), "slippage": m.get("slippage"),
-                "reason": m.get("reason"), "context": m.get("context")}, ref=pid, time=iso(exit_t))
+                "reason": m.get("reason"), "context": m.get("context")}, ref=pid, time=fig["exit_time"])
             self.store.track_drop(pid)
             n += 1
         return n
@@ -467,6 +460,26 @@ class Trading:
         return {"bundle": self.sha[:12] if self.sha else None, "tracks": len(self.live), "skipped": len(self.skipped),
                 "open": len(self.store.tracked()), "gap_recovery": self.gap_until > time.time(),
                 "last_bar_check": iso(self.last_minute) if self.last_minute else None}
+
+
+def close_figures(m: dict, deals) -> dict | None:
+    """A closed position's figures from its broker deals: the exit price (lot-weighted over the closing deals), the
+    exit time (the last closing deal), P/L = profit + commission + swap of every deal, commission, R against
+    `risk_money` and price R against the initial stop. None while no closing deal is known. `m` needs side, entry,
+    initial_sl and risk_money: the reconciler's tracked position, or a trade row (`trader repair-trades`, I-014)."""
+    closing = [d for d in deals if d.closing]
+    if not closing:
+        return None
+    lots = sum(d.lots for d in closing) or 1.0
+    exit_px = sum(d.price * d.lots for d in closing) / lots
+    exit_t = max(d.time for d in closing).timestamp()
+    pnl = sum(d.profit + d.commission + d.swap for d in deals)
+    risk = float(m.get("risk_money") or 0) or math.nan
+    dist = abs(float(m["entry"]) - float(m["initial_sl"])) or math.nan
+    return {"exit": exit_px, "exit_t": exit_t, "exit_time": iso(exit_t), "pnl": round(pnl, 2),
+            "commission": round(sum(d.commission for d in deals), 2),
+            "r": round(pnl / risk, 4) if risk == risk else None,
+            "price_r": round(SIGN[m["side"]] * (exit_px - float(m["entry"])) / dist, 4) if dist == dist else None}
 
 
 def _yaml(p) -> dict:

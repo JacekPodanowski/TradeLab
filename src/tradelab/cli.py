@@ -284,6 +284,34 @@ def _trader_takeover(args) -> int:
     return 0
 
 
+def _trader_repair(args) -> int:
+    """I-014: rebuild every closed trade in the Lab's journal from the broker's deals; --write corrects them."""
+    from .paths import data_dir
+    from .sync import repair
+    lab = _lab()
+    clients = lab.clients()
+    if args.trader not in clients:
+        print(f"No Trader {args.trader!r} in .env (TRADER_URL / TRADER_BACKUP_URL).", file=sys.stderr)
+        return 1
+    client = clients[args.trader]
+    lab.import_journal(args.trader)                          # the typed tables are current first
+    p = repair.plan(lab.db.engine, lambda pid: [repair.deal_from(d) for d in client.deals(pid)], since=args.since)
+    print(repair.report(p))
+    if not args.write:
+        print("dry run: nothing written (add --write to correct these rows; a backup of trade_fixes is made first)")
+        return 0
+    if not p["changes"]:
+        print("nothing to write")
+        return 0
+    try:
+        done = repair.apply(lab.db.engine, p["changes"], data_dir())
+    except RuntimeError as e:
+        print(f"tradelab trader repair-trades: {e}", file=sys.stderr)
+        return 1
+    print(f"wrote {done['written']} corrections (backup: {done['backup']}); the analyzer reads them on its next run")
+    return 0
+
+
 def _trader_handback(args) -> int:
     if not args.yes and input("Move trading back to the primary Trader? [y/N] ").strip().lower() != "y":
         return 1
@@ -839,6 +867,12 @@ def build_parser() -> argparse.ArgumentParser:
         p = tr.add_parser(name, help=text)
         p.add_argument("--yes", action="store_true")
         p.set_defaults(fn=fn)
+
+    p = tr.add_parser("repair-trades", help="rebuild closed trades from the broker's deals; a dry run unless --write (I-014)")
+    p.add_argument("--trader", default="primary", choices=("primary", "backup"), help="the Trader that asks the broker")
+    p.add_argument("--since", help="only trades closed on or after this day (YYYY-MM-DD)")
+    p.add_argument("--write", action="store_true", help="correct the rows that differ (backup first)")
+    p.set_defaults(fn=_trader_repair)
 
     sy = sub.add_parser("sync", help="the Lab's link to the Trader").add_subparsers(dest="action", required=True)
     sy.add_parser("worker", help="the lab-sync loop (docker compose runs it)").set_defaults(fn=_sync_worker)

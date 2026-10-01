@@ -12,7 +12,7 @@ from sqlalchemy import select
 from sqlalchemy.engine import Engine
 
 from .schema import decisions as _decisions, equity as _equity, events as _events, meta, opens as _opens, \
-    orders as _orders, trades as _trades, variants as _variants
+    orders as _orders, trade_fixes as _fixes, trades as _trades, variants as _variants
 
 
 def _rows(engine: Engine, table, since: str | None, time_col: str = "time", **where) -> list[dict]:
@@ -36,8 +36,21 @@ def _rows(engine: Engine, table, since: str | None, time_col: str = "time", **wh
 
 def trades(engine: Engine, since: str | None = None, strategy: str | None = None, key: str | None = None,
            symbol: str | None = None) -> list[dict]:
-    """Closed trades, by exit time (`since` = exit time)."""
-    return _rows(engine, _trades, since, "exit_time", strategy=strategy, key=key, symbol=symbol)
+    """Closed trades, by exit time (`since` = exit time). A trade `trader repair-trades` corrected (table
+    trade_fixes, I-014) carries the corrected figures and `fixed: True`; the journal row itself is never edited."""
+    meta.create_all(engine)
+    with engine.connect() as c:
+        fixes = {(r.node, r.store_id, r.seq): json.loads(r.fields) for r in c.execute(select(_fixes)).all()}
+    if not fixes:
+        return _rows(engine, _trades, since, "exit_time", strategy=strategy, key=key, symbol=symbol)
+    rows = _rows(engine, _trades, None, "exit_time", strategy=strategy, key=key, symbol=symbol)
+    for r in rows:
+        f = fixes.get((r["node"], r["store_id"], r["seq"]))
+        if f:
+            r.update(f, fixed=True)
+    if since:                                                  # a fix can move a trade to its real close day
+        rows = [r for r in rows if (r.get("exit_time") or "") >= since]
+    return sorted(rows, key=lambda r: (r.get("exit_time") or "", r["seq"]))
 
 
 def decisions(engine: Engine, since: str | None = None, key: str | None = None, outcome: str | None = None) -> list[dict]:

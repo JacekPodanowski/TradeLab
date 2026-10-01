@@ -268,6 +268,12 @@ class TraderRuntime:
             raise BrokerError(f"broker not connected: {self.broker_error or 'connecting'}", "DISCONNECTED")
         return await self.broker.bars(symbol, tf, start, end)
 
+    async def deals_for(self, position_id: str) -> list:
+        """A position's deals at the broker (read-only; the Lab's `trader repair-trades`, I-014)."""
+        if self.broker is None:
+            raise BrokerError(f"broker not connected: {self.broker_error or 'connecting'}", "DISCONNECTED")
+        return await self.broker.deals_for_position(position_id)
+
     def status(self) -> dict:
         hb = self.store.get("last_heartbeat")
         age = (datetime.now(UTC) - datetime.fromisoformat(hb)).total_seconds() if hb else None

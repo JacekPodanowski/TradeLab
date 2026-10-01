@@ -25,20 +25,7 @@
 
 ## Current
 
-2026-10-01: the cloud session did every agent task (T-23, T-25, T-26, T-22, T-27, T-09, T-15, T-14), one batch at a time, and merged them into `main`. What needs the Lab's data, Docker or the Trader is below under **Local agent**, one task per batch, in order. T-33 and T-34 (I-014, I-010 option a, approved 2026-10-01) are new agent tasks.
-
-### Agent 1
-
-`You are Agent 1: do every task assigned to you in TODO.md, following CLAUDE.md.`
-
-#### T-33 · Repair old trade rows from the broker's deals (I-014)
-
-The reconciler was fixed at least once (the deal cursor, A-20), but nobody re-checked the `trade` rows the old code had already written; the partner found 21 of 243 wrong after a similar fix (TB-1 #6). Build `tradelab trader repair-trades`: rebuild every closed trade from the broker's deals (looked up by position id, with the reconciler's own rules: `Trading.reconcile` → exit price as the lot-weighted closing deals, P/L = profit + commission + swap of all deals, R against the row's `risk_money`, the exit reason from `_exit_reason`), book it on the real close time, and print the rows that differ (field, old, new) with a total per day. Dry run by default.
-- **Where the rows are:** the Trader keeps a row only until the Lab acknowledges it (+ 2 days); the history is the Lab's `trader_journal` (Postgres, `sync/labdb.py`). The Lab reaches the broker only through the Trader (one token pair per app), so the Trader gets a read-only API route for a position's deals (`node/api.py`, behind the API token like `/export`), and the tool runs on the Lab.
-- **How a fix lands (`--write`):** never edit journal rows (their checksum is the acknowledgement). Write a correction per position id to a separate Lab table (`trade_fixes`: the new values, the old ones, when, why) that the journal reader applies when it builds trades for the analyzer; a second run finds nothing new. Back the table up first (a dump), refuse while another repair runs.
-- Factor the rebuild out of `reconcile` so both use one function (same result for the same deals, tested).
-- **Tests:** the sim broker (`tests/unit/sim_broker.py`) with planted wrong rows: a partial close, a swap left out, a close on the next day; the dry run lists exactly those, `--write` fixes them once, the reader shows the fixed values.
-**Files:** `src/tradelab/execution/trading.py` (the rebuild function), `node/api.py`, `sync/labdb.py` + the journal reader, `cli.py`, tests. **Docs:** COMMANDS.md, API.md, ARCHITECTURE.md (the journal). **⚠ Careful:** foundation code (owner approved I-014); `execution/trading.py` is also T-34's: keep the change to the reconcile function, leave a `# NOTE` if both edit it. Then a local task: the dry run on the real journal (how many rows differ, the days whose totals move); `--write` only after the owner reads that list. MEDIUM.
+2026-10-01: the cloud session did every agent task (T-23, T-25, T-26, T-22, T-27, T-09, T-15, T-14), one batch at a time, and merged them into `main`. What needs the Lab's data, Docker or the Trader is below under **Local agent**, one task per batch, in order. T-34 (I-010 option a, approved 2026-10-01) is the open agent task; T-33 (I-014) is done, its real dry run is T-37.
 
 ### Agent 2
 
@@ -85,7 +72,7 @@ Done: one History line for T-36: the first publish commit (files), the minutes f
 #### T-28 · Check batch 1 on the Lab, then switch the evidence system on (closes T-23, T-25, T-26)
 
 On `main`, after T-36 (it ran the Docker tests). Here:
-1. T-23 step 3: `docker compose restart research analyzer` (only these two: the evolver's and the Formationer's locks), then `docker compose restart trader` at a quiet moment so the Trader runs T-26's fix (the limits read the account at each bar close).
+1. T-23 step 3: `docker compose restart research analyzer` (only these two: the evolver's and the Formationer's locks), then rebuild the Trader at a quiet moment so it runs T-26's fix (the limits read the account at each bar close): `docker compose -f deploy/trader/compose.yml up -d --build` (its code is in its image: a restart alone keeps the old code; T-37 needs the same rebuild, so one rebuild covers both).
 2. T-23 step 4, the real run: one evolver search and one formation through the gates. Report the screen (how many candidates went on, backtests saved), the finding gate's LORD++ levels, the BRIEF `EVIDENCE` line and the size of `data/evidence/ledger.jsonl`. The worker no longer starts a calibrator job when it isn't due (`calibrate.due`): the status shows "nothing to do" again when idle.
 3. T-25: open one `results/families/<x>.md` with live trades and check the MANAGEMENT table has the three SD columns (empty until the M1 cache covers the trades).
 4. T-23 step 5: start the next partner draft, `DRAFT - TL-3.md`, with the first real numbers (TL-2 went out 2026-10-01; its #7 says "the first results on our real data follow").
@@ -113,6 +100,14 @@ On `main`. Do T-30 first (the same restart covers this code).
 3. `results/data/findings.csv` exists (the analyzer writes it nightly): the search's candidate order follows it (the first candidates of a search in `registry.jsonl`).
 4. Handover can't happen until an adjusted family has live trades; nothing to check yet, say so.
 Done: one History line for T-31 with what was dropped, specialized or refused (and why). SMALL.
+
+#### T-37 · The first trade repair on the real journal: a dry run (closes T-33)
+
+On `main`, after T-36. `tradelab trader repair-trades` (T-33, I-014) rebuilds every closed trade from the broker's deals through the Trader's new read-only `GET /deals` route; the journal rows are never edited, corrections go to the table `trade_fixes`. The Trader needs the new route: rebuild and restart it at a quiet moment (`docker compose -f deploy/trader/compose.yml up -d --build`, no open positions mid-entry), then:
+1. `docker compose exec lab-sync tradelab trader repair-trades` (a dry run). Report: how many trades were checked, how many differ (and in which fields), how many have no deals at the broker (older than its 26-week deal lookup), how many failed, and which days' totals move (the dates and the number of trades; **no money amounts** in anything that leaves the PC).
+2. If rows differ: give the owner the list (it stays on the PC) and **don't** write. `--write` only after the owner has read it and says so; then the run prints the backup file, a second dry run says `0 differ`, and the next analyzer run shows the corrected figures.
+3. If nothing differs: say so; nothing to write.
+Done: one History line for T-37 (checked, differ, no deals, failed; written or waiting for the owner). SMALL.
 
 ## Later
 
@@ -148,6 +143,7 @@ SMALL.
 
 ## History
 
+2026-10-01 · T-33 · MEDIUM · DONE (cloud; real dry run T-37) · `tradelab trader repair-trades` (I-014): closed trades rebuilt from the broker's deals via the Trader's read-only `GET /deals` and the reconciler's own `close_figures`; dry run by default, `--write` → `trade_fixes` (backup, lock), applied by `read.trades`; tests with planted wrong rows
 2026-10-01 · T-35 · MEDIUM · DONE (cloud; switch-on and check: T-36) · the Lab's autocommit: publishes everything it writes (results/ + LAB.md, Z_Communication/, formations/, strategies/ without _inbox/, its portfolio lines), pull and publish bring main in by rebase (a conflict changes nothing, GIT_FAILED), Lab workers restart on main's new src/ (`git.reload_code`), CI skips the Lab's report pushes; CLAUDE.md rule 10 (targeted tests)
 2026-10-01 · owner · SMALL · DONE · TL-2 (16 items, TL-3 merged in) sent to the partner by hand
 2026-10-01 · owner · SMALL · DONE · `LAB_BARS_SOURCE` (and `LAB_CTRADER_*`) removed from `.env`
@@ -157,4 +153,3 @@ SMALL.
 2026-10-01 · T-27 · SMALL · DONE · TB-1 (was TB-M002) answered in TL-2 #12–#16 (the TL-3 draft merged into TL-2, which the owner sends by hand) (validator on mtf_pullback_xau, SL+TP in one bar, regime look-ahead, daily-loss fix, SD per mode); PARTNER.md updated
 2026-10-01 · T-22 · MEDIUM · DONE (cloud; Lab case T-29) · `tradelab strategy invert` (stop and target swapped, refuses what doesn't mirror, --drop-management → no_manage), origin invert in the validator, gate screen.invert (AVOID + flip after costs twice), cost_r per backtest cell, the BRIEF INVERT line, the ledger counts the flip
 2026-10-01 · T-26 · SMALL · DONE (cloud; Lab check T-28) · the safety limits read the account fetched at each bar close, not the last poll (a stop hit in between counts: TB-1 #3), with a test that failed before
-2026-10-01 · T-25 · SMALL · DONE (cloud; Lab check T-28) · the SD of the real, bracket and no-manage outcomes per variant (MANAGEMENT table, variants.csv), with a test

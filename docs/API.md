@@ -19,6 +19,7 @@ Served by `tradelab trader serve` (`src/tradelab/node/api.py`) on port `TRADER_P
 | `PUT /bundle` | New trading settings from the Lab | `{accepted, sha256, applies_at}` (the next minute); invalid → `422 {accepted: false, errors}`; same sha256 → `already applied` |
 | `GET /bundle` | What's applied and pending | `{applied, pending}` |
 | `POST /standby`, `POST /resume` | Stop / start opening trades (open positions stay managed) | body `{reason?}` → `{mode, changed}` |
+| `GET /deals?position_id` | A position's deals at the broker, read-only, for `tradelab trader repair-trades` | `[{deal_id, order_id, position_id, logical, side, lots, price, time, closing, profit, commission, swap}, ...]` (time ISO, UTC). Unknown position `[]`, broker down `503` |
 | `GET /bars?symbol&tf&start&end` | Closed bars from the broker, for the Lab's backfill | `[[time, open, high, low, close, volume], ...]` (time = bar open, unix seconds). Range ≤ 31 days for M1 (93 for M5 ...). Unknown symbol `404`, broker down `503` |
 
 **Rules the API enforces:**

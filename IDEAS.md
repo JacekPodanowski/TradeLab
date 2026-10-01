@@ -27,20 +27,6 @@ The Manager (TradeLab's AI) writes ideas here for making TradeLab better: automa
 **Your decision:** PROPOSED
 -->
 
-### I-014 · 2026-10-01 · BIG · APPROVED
-
-**Problem:** we have fixed the Trader's reconciler at least once (the deal cursor, A-20), but nobody re-checked the trade rows the old code had already written. The partner did this after their fix (TB-1 #6): a dry run found 21 of 243 rows wrong and 4 days' totals moved.
-
-**Proposal:** a one-off tool, `tradelab trader repair-trades`: rebuild every closed trade from the broker's deals (looked up by position id, with the reconciler's own classification), book P/L on each trade's real close date, and print the rows that differ. Dry run by default; writing needs `--write`, refuses while the Trader runs, and backs the database up first.
-
-**Benefit:** the analyzer and the demo's forward outcomes (the calibrator, promote / retire) read correct history, not what an old bug wrote.
-
-**Effort:** M · **Risk:** medium: it writes the Trader's journal (only with `--write`, after a backup). · **Touches:** `node/` and `execution/` (foundation code), `cli.py`, tests with planted wrong rows
-
-**Po ludzku (PL):** **Co jest nie tak:** kiedy poprawiliśmy błąd w zapisywaniu zamkniętych transakcji, stare, źle zapisane wiersze zostały jak były. **Co proponuję:** narzędzie, które odbudowuje każdą zamkniętą transakcję z historii brokera i pokazuje różnice; zapisuje dopiero na wyraźne polecenie i po kopii zapasowej. **Co grozi, jeśli nic nie zrobimy:** statystyki i decyzje o strategiach mogą opierać się na błędnych danych. **Co może pójść źle przy zmianie:** narzędzie zmienia dziennik Tradera, więc błąd w nim mógłby go popsuć; dlatego domyślnie tylko pokazuje i zawsze robi kopię. **Co zyskujemy:** pewność, że historia transakcji jest zgodna z brokerem.
-
-**Your decision:** APPROVED (2026-10-01, the owner: "add it to TODO as a task"). It is T-33 in TODO.md: the trades live in the Lab's journal, so the tool runs on the Lab (the deals through the Trader) and writes corrections to their own table instead of the Trader's database.
-
 ### I-013 · 2026-10-01 · BIG · PROPOSED
 
 **Problem:** the Formationer's baseline (tools audit A-12) puts each bar in a volatility regime by ranking its ATR among **all** bars of its calendar year at that hour, including bars that come later. That is a look-ahead: in March the regime already "knows" December's volatility. It can make a formation's edge look different (usually better) than a live trader could have had. The partner proposed the clean version (TB-1 #18): define the regime only from what was known at that moment.
@@ -122,6 +108,7 @@ Not proposals yet: moved from TODO.md on 2026-09-30. When one becomes worth buil
 2026-10-04 · I-001 · BIG · REJECTED · separate news-calendar service (you: "later, after Phase 3")
 -->
 
+2026-10-01 · I-014 · BIG · APPROVED → DONE · `tradelab trader repair-trades` (T-33): every closed trade in the Lab's journal rebuilt from the broker's deals (the Trader's read-only `GET /deals`, the reconciler's own `close_figures`), a dry run listing what differs and the day totals that move; `--write` stores corrections in `trade_fixes` (backup, one at a time), `read.trades` applies them; the real dry run is T-37
 2026-09-30 · Part 1 · BIG · APPROVED → DONE · Phase 1: execution (config/costs.yaml, sizing rounded down, the safety limits, orders with stops re-sent or closed, position manager with catch-up after gaps, reconciler with OFFLINE_ exits), the Trader trading the bundle on the demo; the Lab's journal tables, reader and version hash registry (E_HASH_CHANGED). Found live and fixed: cTrader refuses deal windows over a week or ending at its (lagging) clock; spot subscriptions per track hit rate limits
 2026-09-29 · owner · SMALL · DONE · backfill periods 1Y / 3Y / 5Y / 10Y (1M dropped): 1Y for every track first, then 3Y, then 5Y and 10Y only where 3Y is promising (> 0R on ≥ 30 trades); M1 history from the broker since 2016 (`scripts/history_download.py`, one source; research/DATA_SOURCES.md)
 2026-09-29 · I-009 · BIG · APPROVED → DONE · calendar functions `day_of_month()`, `trading_days_to_month_end()`, `nth_weekday(n, day)` and four formations: month_end_fix_reversal, nas100_turn_of_month, usdjpy_gotobi_prefix_rise, nas100_opex_pin

@@ -183,6 +183,17 @@ def test_bars_endpoint(traders):
     assert e.value.status == 422
 
 
+def test_deals_endpoint_gives_a_positions_deals_read_only(traders, broker):
+    from tradelab.sync.repair import deal_from
+    t = traders()
+    c = TraderClient(t.url, TOKEN)
+    t.wait(lambda: c.status()["broker"]["connected"])
+    pid = market_order(broker, label="tl:other:test")
+    got = [deal_from(d) for d in c.deals(pid)]                          # `trader repair-trades` reads them like this
+    assert [d.position_id for d in got] == [pid] and got[0].side == "buy" and not got[0].closing
+    assert c.deals("999999") == []                                      # an unknown position: no deals, no error
+
+
 def test_lab_status_offline_alert_and_recovery(tmp_path, lab, traders):
     t = traders()
     L = lab(t)
