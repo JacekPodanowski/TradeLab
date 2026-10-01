@@ -56,7 +56,8 @@ src/tradelab/
   sync/             THE LAB's link: lab.py · client.py · labdb.py (PostgreSQL: raw rows)
   journal/          the Lab's typed tables (schema.py), the import after every pull (store.py), the reader (read.py)
   research/         schedule.py · config.py · worker.py · backfill.py
-  gitsync.py        publish results/, pull control/ (GITHUB.md)
+  gitsync.py        publish what the Lab writes, pull main (GITHUB.md)
+  codeversion.py    Lab workers restart on main's new src/; results/LAB.md
   dashboard/        FastAPI + Jinja + HTMX panel (FRONTEND.md, API.md)
 config/             brokers/<name>.yaml (logical → broker symbols) · symbol_groups.yaml
 control/            bot.yaml · evolution.yaml · portfolio.yaml · research.yaml · agents.yaml
@@ -93,7 +94,7 @@ Uptime counts: a bar the Trader never evaluated (offline, no data) is a `NOT_EVA
 
 | Path | Written by | How |
 |---|---|---|
-| `results/` | the Lab (analyzer, publisher) | `tradelab git publish` (commits only `results/`) |
+| `results/` | the Lab (analyzer, publisher) | `tradelab git publish` (commits only `git.publish_paths`) |
 | `strategies/<family>/vN` with `origin: lab` | the Lab (evolver) | the same publish |
 | `IDEAS.md` | the Manager (writes), you (decide) | small ideas done and logged; big ones `PROPOSED` → you decide |
 | `control/` (except `safety.yaml`), `research/`, `docs/PARTNER.md` | the Manager, you, the panel | direct commits; the Lab validates and sends settings to the Trader within ~5 minutes |

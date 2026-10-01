@@ -1,12 +1,15 @@
-"""The Lab's link to GitHub (docs/GITHUB.md, docs/AI_TEAM.md): push results/ up, pull control/ down.
+"""The Lab's link to GitHub (docs/GITHUB.md, docs/AI_TEAM.md): push the Lab's work up, pull main's changes down.
 
 Both are OFF until you switch them on in control/bot.yaml (`git.publish`, `git.pull`). The token
 (GIT_TOKEN in .env) is handed to git through environment variables for one command at a time: it is
 never written to .git/config, a remote URL, a log line or the command line. Without a token, git's own
 credentials are used (they exist on the PC; the Lab's container has none).
 
-- publish: commit only the `publish_paths` (default results/ and Z_Communication/, the partner messages) when they changed, then push
-- pull:    `git pull --ff-only` (never merges or rewrites anything; a diverged branch is an alert)
+- publish: commit only the `publish_paths` (what the Lab writes: results/, Z_Communication/, formations/,
+  strategies/ without _inbox/, control/portfolio.yaml) when they changed, bring main in, then push
+- pull:    fetch main; fast-forward, or replay the Lab's unpushed commits on top of it (a rebase). Local
+  changes to files the incoming commits touch are committed first when they are the Lab's own, else refused.
+  A conflict aborts the rebase (nothing changes) and is an alert to fix by hand.
 """
 from __future__ import annotations
 
@@ -23,7 +26,9 @@ import yaml
 
 log = logging.getLogger("tradelab.git")
 UTC = timezone.utc
-DEFAULTS = {"publish": False, "pull": False, "publish_paths": ["results", "Z_Communication"], "publish_every_min": 60, "pull_every_min": 5}
+DEFAULTS = {"publish": False, "pull": False, "reload_code": True, "publish_every_min": 60, "pull_every_min": 5,
+            "publish_paths": ["results", "Z_Communication", "formations", "strategies", "control/portfolio.yaml"]}
+NEVER = ("strategies/_inbox",)          # received strategy files wait for the owner's review: never published by the Lab
 
 
 class GitError(RuntimeError):
@@ -117,36 +122,124 @@ def _on_branch(root: Path, s: GitSettings, what: str) -> None:
         raise GitError(f"{what}: the checked-out branch is {cur!r}, not {s.branch!r}; skipped until you switch back")
 
 
+def _paths(root: Path, paths: list[str] | None) -> list[str]:
+    return [p for p in (paths or DEFAULTS["publish_paths"]) if (root / p).exists()]
+
+
+def _spec(paths: list[str]) -> list[str]:
+    return [*paths, *(f":(exclude){n}" for n in NEVER if any(n == p or n.startswith(p.rstrip("/") + "/") for p in paths))]
+
+
+def _summary(files: list[str]) -> str:
+    """'results 12, formations 3' - what a Lab commit holds, for anyone reading the log."""
+    count: dict[str, int] = {}
+    for f in files:
+        top = "portfolio" if f == "control/portfolio.yaml" else f.split("/", 1)[0]
+        count[top] = count.get(top, 0) + 1
+    return ", ".join(f"{k} {v}" for k, v in sorted(count.items(), key=lambda kv: -kv[1]))
+
+
+def commit_local(root: Path, paths: list[str] | None = None, s: GitSettings | None = None,
+                 message: str | None = None) -> tuple[str | None, list[str]]:
+    """Commit the publish paths (only those, never strategies/_inbox) if they changed. Returns (short hash, files)."""
+    s = s or GitSettings.from_env()
+    paths = _paths(root, paths)
+    if not paths:
+        return None, []
+    spec = _spec(paths)
+    _ok(git(root, s, "add", "-A", "--", *spec), s, "git add")
+    staged = git(root, s, "diff", "--cached", "--name-only", "-z", "--", *spec).stdout.split("\0")
+    staged = [f for f in staged if f]
+    if not staged:
+        return None, []
+    msg = message or f"lab: {_summary(staged)} ({datetime.now(UTC):%Y-%m-%d %H:%M} UTC)"
+    _ok(git(root, s, "commit", "-m", msg, "--", *spec), s, "git commit")
+    return git(root, s, "rev-parse", "--short", "HEAD").stdout.strip(), staged
+
+
+def _counts(root: Path, s: GitSettings) -> tuple[int, int]:
+    c = git(root, s, "rev-list", "--left-right", "--count", f"HEAD...{_upstream(s)}").stdout.split()
+    return (int(c[0]), int(c[1])) if len(c) == 2 else (0, 0)
+
+
+def _dirty(root: Path, s: GitSettings) -> set[str]:
+    out = set()
+    parts = git(root, s, "status", "--porcelain", "-z", "--untracked-files=all").stdout.split("\0")
+    i = 0
+    while i < len(parts):
+        if len(parts[i]) > 3:
+            out.add(parts[i][3:])
+            if parts[i][0] in "RC":                                   # a rename: the old name follows
+                i += 1
+                out.add(parts[i])
+        i += 1
+    return out
+
+
+def _under(f: str, paths: list[str]) -> bool:
+    return (any(f == p or f.startswith(p.rstrip("/") + "/") for p in paths)
+            and not any(f == n or f.startswith(n + "/") for n in NEVER))
+
+
+def sync(root: Path, s: GitSettings, paths: list[str] | None = None) -> dict:
+    """Bring main in: fetch, then fast-forward or replay our unpushed commits on top (rebase). Never merges,
+    never force-pushes, never loses a local change; a conflict leaves everything as it was and raises."""
+    _ok(git(root, s, "fetch", "--quiet", s.remote, s.branch, timeout=120), s, "fetch")
+    up = _upstream(s)
+    ahead, behind = _counts(root, s)
+    if not behind:
+        return {"ahead": ahead, "behind": 0, "changed": False}
+    incoming = {f for f in git(root, s, "diff", "--name-only", "-z", f"HEAD...{up}").stdout.split("\0") if f}
+    clash = incoming & _dirty(root, s)
+    if clash:
+        mine = _paths(root, paths)
+        foreign = sorted(f for f in clash if not _under(f, mine))
+        if foreign:
+            raise GitError(f"pull: local changes to {', '.join(foreign[:5])} would be overwritten by main's new commits; "
+                           "commit or discard them by hand, the Lab continues by itself after")
+        commit_local(root, paths, s)                                  # the Lab's own work: commit it, then replay
+    r = git(root, s, "rebase", "--autostash", "--quiet", up, timeout=180)
+    stuck = [f for f in git(root, s, "diff", "--name-only", "-z", "--diff-filter=U").stdout.split("\0") if f]
+    if r.returncode != 0 or stuck:
+        if any((root / git(root, s, "rev-parse", "--git-path", d).stdout.strip()).exists() for d in ("rebase-merge", "rebase-apply")):
+            git(root, s, "rebase", "--abort")
+        raise GitError(f"pull: our commits conflict with main's in {', '.join(stuck[:5]) or 'some files'}; "
+                       "fix by hand (git pull --rebase), the Lab continues by itself after")
+    return {"ahead": _counts(root, s)[0], "behind": behind, "changed": True}
+
+
 def publish(root: Path, message: str | None = None, paths: list[str] | None = None, s: GitSettings | None = None,
             push: bool = True) -> dict:
-    """Commit the given paths (only those) if they changed, then push. Returns what happened."""
+    """Commit the given paths (only those) if they changed, bring main in, then push. Returns what happened."""
     s = s or GitSettings.from_env()
     _on_branch(root, s, "publish")
-    paths = [p for p in (paths or DEFAULTS["publish_paths"]) if (root / p).exists()]
-    if not paths:
+    if not _paths(root, paths):
         return {"committed": None, "pushed": False, "note": "nothing to publish"}
-    _ok(git(root, s, "add", "--", *paths), s, "git add")
-    staged = git(root, s, "diff", "--cached", "--name-only", "--", *paths).stdout.split()
-    commit = None
-    if staged:
-        msg = message or f"results: Lab publish {datetime.now(UTC):%Y-%m-%d %H:%M} UTC ({len(staged)} files)"
-        _ok(git(root, s, "commit", "-m", msg, "--", *paths), s, "git commit")
-        commit = git(root, s, "rev-parse", "--short", "HEAD").stdout.strip()
+    commit, staged = commit_local(root, paths, s, message)
     pushed = False
     if push:
-        _ok(git(root, s, "push", s.remote, f"HEAD:{s.branch}", timeout=180), s, "git push")
-        pushed = True
+        for attempt in (1, 2):                                       # main moved between fetch and push: once more
+            if not sync(root, s, paths)["ahead"]:
+                break
+            p = git(root, s, "push", s.remote, f"HEAD:{s.branch}", timeout=180)
+            if p.returncode == 0:
+                pushed = True
+                break
+            if attempt == 2 or "rejected" not in (p.stderr + p.stdout):
+                _ok(p, s, "git push")
+        commit = git(root, s, "rev-parse", "--short", "HEAD").stdout.strip() if commit else None   # after a rebase
     return {"committed": commit, "files": len(staged), "pushed": pushed}
 
 
-def pull(root: Path, s: GitSettings | None = None) -> dict:
-    """Fast-forward only: new commits from GitHub (the AI's control/ changes) or nothing."""
+def pull(root: Path, s: GitSettings | None = None, paths: list[str] | None = None) -> dict:
+    """New commits from main (the AI's control/ changes, a cloud session's code): fast-forward or rebase."""
     s = s or GitSettings.from_env()
     _on_branch(root, s, "pull")
     before = git(root, s, "rev-parse", "--short", "HEAD").stdout.strip()
-    _ok(git(root, s, "pull", "--ff-only", "--quiet", s.remote, s.branch, timeout=180), s, "git pull --ff-only")
+    sync(root, s, paths)
     after = git(root, s, "rev-parse", "--short", "HEAD").stdout.strip()
-    return {"from": before, "to": after, "changed": before != after}
+    code = before != after and bool(git(root, s, "diff", "--name-only", before, after, "--", "src", "pyproject.toml").stdout.strip())
+    return {"from": before, "to": after, "changed": before != after, "code": code}
 
 
 class GitLink:
@@ -165,7 +258,7 @@ class GitLink:
         try:
             if cfg["pull"] and (self.last_pull is None or now - self.last_pull >= timedelta(minutes=cfg["pull_every_min"])):
                 self.last_pull = now
-                r = pull(self.root, self.s)
+                r = pull(self.root, self.s, list(cfg["publish_paths"]))
                 if r["changed"]:
                     done["git:pull"] = r
             if cfg["publish"] and (self.last_publish is None or now - self.last_publish >= timedelta(minutes=cfg["publish_every_min"])):

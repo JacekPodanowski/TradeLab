@@ -30,7 +30,7 @@ containers becomes a small task under TODO.md's **Local agent** slot (TODO.md's 
 3. Anything else (code, docs other than PARTNER.md, the owner's files): a pull request **without** the label,
    and one line in the daily note saying it waits for the owner. Never touch `control/safety.yaml`,
    `control/agents.yaml`, `control/symbols.yaml`, live mode or `.env`.
-4. Run `pytest -q` (and `tradelab validate` for strategy changes) before every commit; if you can't, say so in
+4. Run the tests of what you changed (CLAUDE.md, Rules of work 10; and `tradelab validate` for strategy changes) before every commit; if you can't, say so in
    the pull request and don't add the label.
 
 **Budget:** at most about 4 runs a day (the gate keeps one for this deep review); a quiet day is 1 run. Stop when

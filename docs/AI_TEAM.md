@@ -120,7 +120,7 @@ Our own trades (where strategies win or lose) are the **analyzer's** job. Its fi
 
 The AI never touches the Trader or the Lab's processes; everything goes **through the private GitHub repo** ([GITHUB.md](GITHUB.md)). Every decision is a commit: visible and reversible.
 
-- **Up:** the Lab publishes `results/` (the brief every 4 hours, the nightly reports).
+- **Up:** the Lab publishes what it writes: `results/` (the brief every 4 hours, the nightly reports, `LAB.md`), formation verdicts, evolver versions, partner messages ([GITHUB.md §3](GITHUB.md#3-rules)).
 - **Gate (GitHub Actions, free):** on every push to `results/`, a check reads the brief's `NEEDS_ACTION` / wake lines. It wakes the Manager only for a real reason:
   - `NEEDS_ACTION`
   - a newly trusted finding or a confirmed formation
@@ -131,7 +131,7 @@ The AI never touches the Trader or the Lab's processes; everything goes **throug
   Otherwise it stops at zero tokens. There is one scheduled deep review a day (00:07 UTC).
 - **Engine:** a Claude Code **routine** running the Manager on **Opus, effort high**, on the Pro subscription (cloud session credits first, until 2026-11-05). No API key, **$0** paid usage, at most about 4 runs a day: a quiet day is 1 run.
 - **Down:** the Manager commits `control/`, `research/`, `knowledge/`, `formations/`, `docs/PARTNER.md` changes, or opens a PR for code. Control-only changes that pass `tradelab validate` can be auto-merged; code waits for the owner.
-- **Apply:** the Lab pulls every 5 minutes (fast-forward only), validates, and sends the settings to the Trader. A bad file is refused and reported.
+- **Apply:** the Lab pulls `main` every 5 minutes (its own unpushed commits replayed on top; a conflict changes nothing and is an alert), validates, and sends the settings to the Trader. A bad file is refused and reported. New `src/` restarts the Lab's workers on it ([GITHUB.md §5](GITHUB.md#5-cloud-sessions-and-the-lab)).
 - **Guards:** the AI never sees `.env` and never edits `control/safety.yaml`.
 - **When the PC is off,** nothing is published and nothing fires. The Trader keeps trading on its last settings.
 

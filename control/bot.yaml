@@ -27,9 +27,12 @@ lab:                            # the Lab <-> Trader link (lab-sync; TODO.md Tas
   offline_alert_min: 5          # alert when the Trader is unreachable this long
 
 git:                            # the Lab <-> GitHub link (docs/GITHUB.md). Off until you've set GIT_TOKEN
-  publish: false                # commit + push results/ and Z_Communication/ when they changed (at most every publish_every_min)
-  pull: false                   # git pull --ff-only every pull_every_min: the AI's control/ changes arrive
-  publish_paths: [results, Z_Communication]   # Z_Communication/: every partner message, so cloud sessions see them
+  publish: false                # commit + push the publish_paths when they changed (at most every publish_every_min)
+  pull: false                   # every pull_every_min: main's new commits (the AI's control/ changes, a cloud session's code)
+  reload_code: true             # Lab workers restart by themselves when a pull brings new src/ (not the Trader)
+  # what the Lab writes: reports, partner messages, formation verdicts, evolver versions, its portfolio lines
+  # (strategies/_inbox/ is never published)
+  publish_paths: [results, Z_Communication, formations, strategies, control/portfolio.yaml]
   publish_every_min: 60
   pull_every_min: 5
 

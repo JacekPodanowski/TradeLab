@@ -64,7 +64,9 @@ def due(root: Path, data: Path, now: datetime) -> str | None:
     return None
 
 
-def worker(root: Path, data: Path, env=None, stop: threading.Event | None = None, poll_s: float = 30.0) -> None:
+def worker(root: Path, data: Path, env=None, stop: threading.Event | None = None, poll_s: float = 30.0,
+           watch=None) -> None:
+    """`watch` (codeversion.CodeWatch): between two runs, exit when main brought new src/ (Docker restarts it)."""
     from ..sync.labdb import LabDB, db_url
     from .run import run
     env = os.environ if env is None else env
@@ -81,6 +83,8 @@ def worker(root: Path, data: Path, env=None, stop: threading.Event | None = None
                 _mark_failed(data, now, kind)
         briefs, nightly = slots(load.schedule(root))
         _heartbeat(data, now, min(next_due(briefs, now), next_due([nightly], now)))
+        if watch is not None and watch.check() == "code":
+            return
         stop.wait(poll_s)
 
 
