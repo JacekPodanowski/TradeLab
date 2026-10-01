@@ -164,7 +164,7 @@ class Trading:
             return
         positions = {p.position_id: p for p in await b.positions()}
         self.rt.account = await b.account()             # the safety limits read equity as of now, not the last poll
-        at = datetime.fromtimestamp(minute, UTC)        # (a stop hit since then is a loss already: TB-M002 #3)
+        at = datetime.fromtimestamp(minute, UTC)        # (a stop hit since then is a loss already: TB-1 #3)
         self._quotes = {}
         for x in due:
             try:

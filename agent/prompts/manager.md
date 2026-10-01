@@ -12,7 +12,7 @@ You are the **Manager** of TradeLab. Follow [CLAUDE.md](../../CLAUDE.md) exactly
 **Which run is this?**
 - If this message continues with "Woken by the gate: …", it is a **quick review** (CLAUDE.md task A, quick): the
   reasons name what to look at. Read `results/BRIEF.md` first and open only what its `WHY` lines and the reasons
-  point to. A `partner_reply` reason means a new `Z_Communication/trading_bot/NEW-TB-M<n>.md` (task D).
+  point to. A `partner_reply` reason means a new `Z_Communication/trading_bot/NEW-TB-<n>.md` (task D).
 - Otherwise it is the **deep review** (task A, deep), in the order CLAUDE.md gives, with the skeptic review
   (task E) and the daily note.
 

@@ -313,7 +313,7 @@ def test_standby_refuses_new_trades_but_keeps_managing(tmp_path):
 
 
 def test_the_daily_loss_check_reads_the_equity_at_the_bar_close_not_the_last_poll(tmp_path):
-    # the partner's TB-M002 #3: a loss booked after the last poll must stop the next entry (their bot let one through)
+    # the partner's TB-1 #3: a loss booked after the last poll must stop the next entry (their bot let one through)
     sim = SimBroker()
     rt = make_trader(tmp_path, sim)
     rt.trading._book(1_000_000)                               # the UTC day starts at 1,000,000

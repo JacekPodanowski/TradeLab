@@ -681,6 +681,8 @@ def _partner(args) -> int:
             r = partner.sync(root)
         elif args.action == "send":
             r = partner.send(root, args.name)
+        elif args.action == "renumber":
+            r = partner.renumber(root)
         else:
             r = partner.read(root, args.name)
     except (partner.PartnerError, GitError) as e:
@@ -752,10 +754,12 @@ def build_parser() -> argparse.ArgumentParser:
                                "Z_Communication/").set_defaults(fn=_partner)
     pa.add_parser("sync", help="pull the mailbox: their new messages land in Z_Communication/").set_defaults(fn=_partner)
     p = pa.add_parser("send", help='ONLY after the owner said "send": push the draft into the mailbox')
-    p.add_argument("name", nargs="?", help="the draft (default: the one DRAFT - TL-M<n>.md in the root)")
+    p.add_argument("name", nargs="?", help="the draft (default: the one DRAFT - TL-<n>.md in the root)")
     p.set_defaults(fn=_partner)
+    pa.add_parser("renumber", help="once: the old running ids (TL-M001, TB-M002 ...) to one count per side (TL-1, TB-1 ...), "
+                                   "files and header ids, pushed").set_defaults(fn=_partner)
     p = pa.add_parser("read", help="mark one of their messages read (NEW-x -> x-READ), push the rename")
-    p.add_argument("name", nargs="?", help="TB-M<n> (default: the one unread message)")
+    p.add_argument("name", nargs="?", help="TB-<n> (default: the one unread message)")
     p.set_defaults(fn=_partner)
 
     p = sub.add_parser("validate", help="check strategy files (default: the whole strategies/ library)")

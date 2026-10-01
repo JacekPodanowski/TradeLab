@@ -68,8 +68,8 @@ The `tradelab` CLI. In the Lab's containers prefix `docker compose exec lab-sync
 | `tradelab partner status` | The open draft (items, secret scan), their unread messages, the next free number |
 | `tradelab partner setup` | Once per PC: the mailbox's git data into `data/partner/mailbox.git`, its files in `Z_Communication/` |
 | `tradelab partner sync` | Pull the mailbox: their new messages land in `Z_Communication/` (tracked by this repo) |
-| `tradelab partner send [name]` | The draft goes out as `NEW-TL-M<n>.md` (next free number, today's date): **only after the owner said "send"** (Claude Code asks first) |
-| `tradelab partner read [TB-M<n>]` | We have read one of theirs: rename `NEW-TB-…md` to `TB-M<n>-READ.md` and push that rename |
+| `tradelab partner send [name]` | The draft goes out as `NEW-TL-<n>.md` (next free number, today's date): **only after the owner said "send"** (Claude Code asks first) |
+| `tradelab partner read [TB-<n>]` | We have read one of theirs: rename `NEW-TB-…md` to `TB-<n>-READ.md` and push that rename |
 
 ## Web panel
 

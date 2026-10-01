@@ -72,11 +72,11 @@ Take tasks from TODO.md. Write tests with the code, run everything, then update 
 
 ### D · Partner messages
 
-For anything the partner project (TRADING_BOT_V1, [docs/PARTNER.md](docs/PARTNER.md)) could use or should weigh in on, add a numbered, dated item to the open draft `DRAFT - TL-M<n>.md` in the project root ([docs/COMMUNICATION.md](docs/COMMUNICATION.md)). **Every message, ours and theirs, is in `Z_Communication/`** (tracked by this repo): read them there (`tradelab partner sync` pulls new ones). Item types: FINDING, LEAD, SOLUTION, ISSUE, FIX, QUESTION, REQUEST, ANSWER. Tell the owner in one line.
+For anything the partner project (TRADING_BOT_V1, [docs/PARTNER.md](docs/PARTNER.md)) could use or should weigh in on, add a numbered, dated item to the open draft `DRAFT - TL-<n>.md` in the project root ([docs/COMMUNICATION.md](docs/COMMUNICATION.md)). **Every message, ours and theirs, is in `Z_Communication/`** (tracked by this repo): read them there (`tradelab partner sync` pulls new ones). Item types: FINDING, LEAD, SOLUTION, ISSUE, FIX, QUESTION, REQUEST, ANSWER. Tell the owner in one line.
 
-**Messages carry one running number over both sides** (TL-M001, TB-M002, TL-M003 …; `send` picks the next free one), and there is no daily limit: one open draft at a time, `sent: null` while it waits; a draft goes out every few days, whenever it has something worth their time. `tradelab partner status` shows the draft and their unread messages.
+**Each side numbers its own messages** (ours TL-1, TL-2 …, theirs TB-1, TB-2 …; `send` picks our next free one), so we can send several in a row without waiting for theirs: `in_reply_to:` lists the TB letters a message answers, `follows:` our previous one it adds to. There is no daily limit: one open draft at a time, `sent: null` while it waits; a draft goes out every few days, whenever it has something worth their time. `tradelab partner status` shows the draft and their unread messages.
 
-**The read state is in the file name:** a message is written `NEW-TL-M<n>.md` (unread files sit at the top of the folder), and the other side renames it to `TL-M<n>-READ.md` once it has read the whole thing, then pushes that rename — so the file list shows what nobody has read yet. After a reply is summarised and filed, mark it read with `tradelab partner read TB-M<n>`.
+**The read state is in the file name:** a message is written `NEW-TL-<n>.md` (unread files sit at the top of the folder), and the other side renames it to `TL-<n>-READ.md` once it has read the whole thing, then pushes that rename — so the file list shows what nobody has read yet. After a reply is summarised and filed, mark it read with `tradelab partner read TB-<n>`.
 
 Every message opens with `## What's new with us`: a few friendly sentences for the humans on what we built and found out, written from the TODO.md and IDEAS.md History lines since our last message. **`tradelab partner send` only after the owner says "send"** for that message; never push to the shared repo otherwise ([COMMUNICATION.md §7](docs/COMMUNICATION.md#7-the-shared-repo)). The read mark is the one push you make on your own; it renames, it never edits their text.
 
@@ -85,7 +85,7 @@ When a reply arrives (`tradelab partner sync` lists it as unread):
 - summarise it
 - put the ideas it brings in IDEAS.md, and the real tasks in TODO.md
 - update the partner overview and the open threads in docs/PARTNER.md
-- mark it read: `tradelab partner read TB-M<n>` (renames it to `TB-M<n>-READ.md`, pushes the rename)
+- mark it read: `tradelab partner read TB-<n>` (renames it to `TB-<n>-READ.md`, pushes the rename)
 - start the next draft
 
 ### E · Make our tools professional (skeptic review, every deep review)

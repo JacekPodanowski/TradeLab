@@ -397,7 +397,7 @@ def test_shadow_outcomes_fill_from_the_bar_cache(lab):
 
 def test_shadow_stats_measure_each_management_modes_sd():
     from tradelab.analyzer.metrics import shadow_stats
-    # managed: small wins and full losses; the untouched bracket: -1R / +1.5R (the partner's TB-M002 #14)
+    # managed: small wins and full losses; the untouched bracket: -1R / +1.5R (the partner's TB-1 #14)
     ts_ = [{"r": r, "static_bracket_r": b, "no_manage_r": b} for r, b in
            [(0.3, 1.5), (0.3, 1.5), (0.3, -1.0), (-1.0, -1.0), (0.3, -1.0)] * 20]
     ts_.append({"r": 0.5, "static_bracket_r": None, "no_manage_r": None})            # not settled: left out

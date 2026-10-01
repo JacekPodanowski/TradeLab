@@ -6,7 +6,7 @@ Manager only for a reason from control/agents.yaml → manager.wake_if:
 
     needs_action           the BRIEF says NEEDS_ACTION yes (its WHY lines carry the reasons: a confirmed formation,
                            a drawdown alert, a new invert candidate, ...); once per BRIEF
-    partner_reply          a new NEW-TB-M<n>.md arrived in Z_Communication/trading_bot/
+    partner_reply          a new NEW-TB-<n>.md arrived in Z_Communication/trading_bot/
     research_queue_empty   the BRIEF's JOBS line shows nothing waiting and nothing running; once a day
 
 and at most manager.max_runs_per_day − 1 times a UTC day (one run stays for the scheduled deep review). The state
@@ -56,7 +56,7 @@ def partner_replies(changed: str) -> list[str]:
         if not parts or not parts[0] or parts[0][0] not in "AR":
             continue
         path = parts[-1]
-        if re.fullmatch(r"Z_Communication/trading_bot/NEW-TB-M\d+\.md", path):
+        if re.fullmatch(r"Z_Communication/trading_bot/NEW-TB-\d+\.md", path):
             out.append(path.rsplit("/", 1)[1][4:-3])
     return out
 

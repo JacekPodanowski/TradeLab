@@ -37,7 +37,7 @@ def _sd(xs: list[float]) -> float | None:
 def shadow_stats(ts_: list[dict]) -> dict:
     """What management added: mean R of the real trades against their shadow outcomes (same trades only), and the
     SD of each: management changes the spread too, and the trades needed to pin E down grow with SD² (the partner's
-    TB-M002 #14), so each mode's SD is measured, never borrowed."""
+    TB-1 #14), so each mode's SD is measured, never borrowed."""
     got = [t for t in ts_ if t["static_bracket_r"] is not None and t["no_manage_r"] is not None]
     if not got:
         return {"n": 0, "e": None, "static": None, "no_manage": None, "sd": None, "sd_static": None,

@@ -48,13 +48,13 @@ def test_a_quiet_brief_wakes_nobody_and_needs_action_wakes_once():
 
 
 def test_a_partner_reply_wakes_and_our_read_rename_does_not():
-    changed = ("A\tZ_Communication/trading_bot/NEW-TB-M003.md\n"
-               "R100\tZ_Communication/tradelab/NEW-TL-M003.md\tZ_Communication/tradelab/TL-M003-READ.md\n"
-               "R100\tZ_Communication/trading_bot/NEW-TB-M002.md\tZ_Communication/trading_bot/TB-M002-READ.md\n"
+    changed = ("A\tZ_Communication/trading_bot/NEW-TB-3.md\n"
+               "R100\tZ_Communication/tradelab/NEW-TL-3.md\tZ_Communication/tradelab/TL-3-READ.md\n"
+               "R100\tZ_Communication/trading_bot/NEW-TB-2.md\tZ_Communication/trading_bot/TB-2-READ.md\n"
                "M\tresults/BRIEF.md\n")
-    assert G.partner_replies(changed) == ["TB-M003"]
-    wake, why, _ = G.decide(None, ["TB-M003"], {}, "2026-10-01", 4, set(G.REASONS))
-    assert wake and why == ["partner_reply: TB-M003"]
+    assert G.partner_replies(changed) == ["TB-3"]
+    wake, why, _ = G.decide(None, ["TB-3"], {}, "2026-10-01", 4, set(G.REASONS))
+    assert wake and why == ["partner_reply: TB-3"]
 
 
 def test_the_daily_cap_keeps_one_run_for_the_deep_review():
@@ -81,7 +81,7 @@ def test_the_script_writes_github_outputs(tmp_path, capsys):
 def test_only_the_managers_own_files_merge_by_themselves():
     ok, why = M.check("M\tcontrol/portfolio.yaml\nA\tstrategies/ema_pullback/v2.tsf.yaml\n"
                       "M\tstrategies/ema_pullback/CHANGELOG.md\nA\tresearch/journal/2026-10-01.md\nM\tTODO.md\n"
-                      "M\tDRAFT - TL-M003.md\n")
+                      "M\tDRAFT - TL-3.md\n")
     assert ok, why
     for bad in ("M\tcontrol/safety.yaml", "M\tcontrol/agents.yaml", "M\tsrc/tradelab/cli.py",
                 "M\t.github/workflows/auto-merge.yml", "M\tstrategies/ema_pullback/v1.tsf.yaml",

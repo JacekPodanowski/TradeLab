@@ -6,7 +6,7 @@ a review. Standard library only.
 
     allowed   control/portfolio.yaml, control/research.yaml, control/evolution.yaml, control/jobs/,
               research/, knowledge/, formations/, results/, docs/PARTNER.md, Z_Communication/tradelab/,
-              `DRAFT - TL-M<n>.md` (the partner draft; the owner sends it),
+              `DRAFT - TL-<n>.md` (the partner draft; the owner sends it),
               strategies/<family>/v<N>.tsf.yaml added (a new version or family; never a changed or deleted one:
               versions are immutable), strategies/<family>/CHANGELOG.md, TODO.md, IDEAS.md
     never     everything else: the owner's files (control/safety.yaml, control/agents.yaml, control/symbols.yaml,
@@ -23,7 +23,7 @@ import sys
 ALLOWED = (re.compile(r"control/(portfolio|research|evolution)\.yaml"), re.compile(r"control/jobs/.+"),
            re.compile(r"(research|knowledge|formations|results)/.+"), re.compile(r"docs/PARTNER\.md"),
            re.compile(r"Z_Communication/tradelab/.+"), re.compile(r"strategies/[a-z0-9_]+/CHANGELOG\.md"),
-           re.compile(r"(TODO|IDEAS)\.md"), re.compile(r"DRAFT - TL-M\d+\.md"))
+           re.compile(r"(TODO|IDEAS)\.md"), re.compile(r"DRAFT - TL-\d+\.md"))
 NEW_VERSION = re.compile(r"strategies/[a-z0-9_]+/v\d+\.tsf\.yaml")
 
 

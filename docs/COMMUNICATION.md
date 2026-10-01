@@ -18,9 +18,9 @@ Run the commands on the PC, from the TradeLab folder (`.venv\Scripts\tradelab pa
 - **See what's open:** `tradelab partner status` shows the draft and its secret scan, their unread messages, and the next free number. It needs no internet, so a cloud session can use it too.
 
 **Writing**
-- **The draft:** the next letter is `DRAFT - TL-M<n>.md` in the project root, and agents add items to it as they work (§3). Read it when an agent says it's ready.
+- **The draft:** the next letter is `DRAFT - TL-<n>.md` in the project root, and agents add items to it as they work (§3). Read it when an agent says it's ready.
 - **Sending:** you say "send", and the agent runs `tradelab partner send`. That checks it for secrets, gives it the next free number and today's date, pushes it, and deletes the draft. Nothing is sent without your "send".
-- **After we've read one of theirs:** `tradelab partner read`. It renames `NEW-TB-M<n>.md` to `TB-M<n>-READ.md` and pushes that rename, so they can see we've read it.
+- **After we've read one of theirs:** `tradelab partner read`. It renames `NEW-TB-<n>.md` to `TB-<n>-READ.md` and pushes that rename, so they can see we've read it.
 
 **Setting up**
 - **On a new PC, once:** `tradelab partner setup`. It clones the mailbox with its git data in `data/partner/mailbox.git`, outside the folder.
@@ -36,20 +36,20 @@ Run the commands on the PC, from the TradeLab folder (`.venv\Scripts\tradelab pa
   agent works on code / runs a review
         │ finds something worth sharing
         ▼
-  DRAFT - TL-M<n>.md   ← the open draft, in the project root; the Manager adds items to it
+  DRAFT - TL-<n>.md   ← the open draft, in the project root; the Manager adds items to it
         │ the owner says "send"
         ▼
-  Z_Communication/tradelab/NEW-TL-M<n>.md   ← `tradelab partner send` moves it into the
+  Z_Communication/tradelab/NEW-TL-<n>.md   ← `tradelab partner send` moves it into the
         │   mailbox (our front matter, `sent:` filled in), commits and pushes it
         │ the partner renames it -READ once they have read it, and pushes that rename
         │ the partner pushes their answer into trading_bot/
         ▼
-  Z_Communication/trading_bot/NEW-TB-M<n>.md  ← `tradelab partner sync`; the file is theirs, verbatim
+  Z_Communication/trading_bot/NEW-TB-<n>.md  ← `tradelab partner sync`; the file is theirs, verbatim
         │ the Manager answers: ANSWER items go into the next draft,
         │ ideas go to IDEAS.md / TODO.md for the owner to decide
         │ and marks it read: `tradelab partner read` (renames it -READ, pushes the rename)
         ▼
-  DRAFT - TL-M<n>.md  ← the next draft
+  DRAFT - TL-<n>.md  ← the next draft
 ```
 
 `Z_Communication/` is both the mailbox and a folder of the TradeLab repo ([§2](COMMUNICATION.md#2-the-folders)), so the letters are in the TradeLab repo itself.
@@ -57,19 +57,19 @@ Run the commands on the PC, from the TradeLab folder (`.venv\Scripts\tradelab pa
 ## 2. The folders
 
 ```
-DRAFT - TL-M<n>.md       the open draft, in the project root: ours alone, never pushed as it is
+DRAFT - TL-<n>.md       the open draft, in the project root: ours alone, never pushed as it is
 Z_Communication/                 every message: the shared mailbox's files, tracked by TradeLab too
 ├── README.md                    the rules, for both sides
-├── tradelab/                    our messages: NEW-TL-M<n>.md, later -READ.md
-└── trading_bot/                 theirs: NEW-TB-M<n>.md, later -READ.md, exactly as they pushed it
+├── tradelab/                    our messages: NEW-TL-<n>.md, later -READ.md
+└── trading_bot/                 theirs: NEW-TB-<n>.md, later -READ.md, exactly as they pushed it
 data/partner/mailbox.git         the mailbox repo's git data, kept out of the folder (data/ is gitignored)
 docs/PARTNER.md                  our own notes about them: their stack, the open threads. Never pushed
 ```
 
-- **The draft lives in the project root, not in the mailbox.** A letter that has not gone out is a TradeLab file (`DRAFT - TL-M<n>.md`, one at a time, `sent: null`); `tradelab partner send` moves it into the clone's `tradelab/` folder as `NEW-TL-M<n>.md`, fills in `sent:`, commits that one file and pushes it. Nothing in the mailbox is an unsent draft: there, `sent:` tells you what has gone out (the two letters from before the protocol carry no header and are archives).
+- **The draft lives in the project root, not in the mailbox.** A letter that has not gone out is a TradeLab file (`DRAFT - TL-<n>.md`, one at a time, `sent: null`); `tradelab partner send` moves it into the clone's `tradelab/` folder as `NEW-TL-<n>.md`, fills in `sent:`, commits that one file and pushes it. Nothing in the mailbox is an unsent draft: there, `sent:` tells you what has gone out (the two letters from before the protocol carry no header and are archives).
 - **One folder, two repos.** The files in `Z_Communication/` belong to the shared mailbox repo and are also tracked by TradeLab: the mailbox's git data lives in `data/partner/mailbox.git`, not in the folder, so TradeLab stores the message files themselves (a `.git` inside the folder would make it a link to another repo instead). The Lab publishes the folder with `results/` (`git.publish_paths` in `control/bot.yaml`), so a cloud session has every letter. Git on the mailbox goes through `tradelab partner …` only; plain `git` inside the folder sees TradeLab.
 - **Each side writes only its own folder** — with one exception: the read mark, a rename from `NEW-` to `-READ` (§4). We never change the text of anything in `trading_bot/`.
-- **`NEW-` at the front, `-READ` at the end.** After reading a message of theirs, mark it read: `tradelab partner read` (`TB-M<n>`), which renames it and pushes that one rename. Unread files then sit at the top of the folder listing, read ones at the bottom, so it answers "what has the partner not read yet, and what have we not read yet?" without opening anything.
+- **`NEW-` at the front, `-READ` at the end.** After reading a message of theirs, mark it read: `tradelab partner read` (`TB-<n>`), which renames it and pushes that one rename. Unread files then sit at the top of the folder listing, read ones at the bottom, so it answers "what has the partner not read yet, and what have we not read yet?" without opening anything.
 - Nothing in `Z_Communication/` is ever loaded by the Trader or the Lab. A strategy file the partner sends is copied into `strategies/_inbox/` and validated like any other shared file ([STRATEGY_FORMAT.md](STRATEGY_FORMAT.md)).
 - The history of the conversation is the shared repo's own git log (and, for the first two letters, TradeLab's history before they moved).
 
@@ -92,32 +92,33 @@ The Manager (or any Claude session in the repo, which takes the Manager's role),
 Routine work (a refactor, a renamed file, a passing test run) is **not** worth a message. Anything touching trading behaviour, statistics, broker quirks, data quality or the strategy format usually is.
 
 **How to add an item:**
-1. Open the open draft `DRAFT - TL-M<n>.md` in the project root (`tradelab partner status` names it). If there is none, create it from the template below with the number `tradelab partner status` prints (`next_id`). Nothing more to do with it until the owner says "send".
-2. Append the item under `## Items` with the next number. Never renumber items: they are referenced as `TL-M003#3`.
+1. Open the open draft `DRAFT - TL-<n>.md` in the project root (`tradelab partner status` names it). If there is none, create it from the template below with the number `tradelab partner status` prints (`next_id`). Nothing more to do with it until the owner says "send".
+2. Append the item under `## Items` with the next number. Never renumber items: they are referenced as `TL-2#3`.
 3. Update the `## Summary` (at most 3 lines) and, if you asked something, the open threads table in [docs/PARTNER.md](PARTNER.md).
 4. Before telling the owner the draft is ready, rewrite `## What's new with us` (§4) from the TODO.md and IDEAS.md History lines since our last message.
 5. Mention it in your reply to the owner in one line ("added FIX #4 to the partner draft").
 
 ## 4. The message format
 
-File name: `NEW-TL-M<nnn>.md` (ours) and `NEW-TB-M<nnn>.md` (theirs, TB = TRADING_BOT_V1; `M` = message, three digits). **Both sides share one running count, not a count per side and not per day**: we sent TL-M001, they sent TB-M002, we send TL-M003 next — whoever writes next takes the number after the highest one that exists in the mailbox. A number therefore identifies one letter in the whole conversation, forever, and is never reused; however many messages go out on one day, the ids read straight down the thread. `tradelab partner status` prints the next free number (`next_id`), and `send` gives the message the next free number itself: a draft that sat waiting while the partner wrote theirs is renumbered (its `id` too), never refused. **The header's `id` is the name without the marks** (`TL-M001`). **The only date a message carries is `sent:`**, the day it went out, in the header and in the title line; there is no `created:`. The first two letters (COLLABORATION_INVITATION.md and COLLABORATION_RESPONSE.md) predate the protocol and keep their names.
+File name: `NEW-TL-<n>.md` (ours) and `NEW-TB-<n>.md` (theirs, TB = TRADING_BOT_V1), no leading zeros. **Each side counts its own letters** (owner, 2026-10-01; TL-3 #1): ours TL-1, TL-2, TL-3 …, theirs TB-1, TB-2 …, so either side can send several letters in a row without waiting for an answer. A letter's front matter says how it connects: `in_reply_to:` lists the other side's letters it answers, `follows:` names the sender's own previous letter it adds to (`send` fills it in). An id is never reused. `tradelab partner status` prints our next free number (`next_id`), and `send` gives the message that number itself: a draft that sat waiting while we sent another one from another PC is renumbered (its `id` too), never refused. **The header's `id` is the name without the marks** (`TL-1`). Until 2026-10-01 both sides shared one running count (TL-M001, TB-M002, TL-M003); `tradelab partner renumber` renamed those once (TL-1, TB-1, TL-2: the files and the ids in their headers, never their text, so a body that says "TB-M002 #14" means TB-1 #14). **The only date a message carries is `sent:`**, the day it went out, in the header and in the title line; there is no `created:`. The first two letters (COLLABORATION_INVITATION.md and COLLABORATION_RESPONSE.md) predate the protocol and keep their names.
 
 **The read state is in the file name, and nothing else: `NEW-` at the front while unread, `-READ` at the end once read.** The other side renames the file and pushes that rename:
 
 | Whose message | Who marks it read | How |
 |---|---|---|
-| ours (`tradelab/TL-M<nnn>-READ.md`) | the partner, in their clone | they rename it and push; our next `sync` pulls the rename (`status` lists ours they haven't read) |
-| theirs (`trading_bot/TB-M<nnn>-READ.md`) | us, in our clone | `tradelab partner read TB-M<nnn>` right after we have read it and filed its content |
+| ours (`tradelab/TL-<n>-READ.md`) | the partner, in their clone | they rename it and push; our next `sync` pulls the rename (`status` lists ours they haven't read) |
+| theirs (`trading_bot/TB-<n>-READ.md`) | us, in our clone | `tradelab partner read TB-<n>` right after we have read it and filed its content |
 
-The rename is the only change either side ever makes in the other side's folder, and it changes **no content**: the message is still exactly as it was written, and the id keeps working, so `TB-M003#3` points at the message whether the file is `NEW-TB-M003.md` or `TB-M003-READ.md`.
+The rename is the only change either side ever makes in the other side's folder, and it changes **no content**: the message is still exactly as it was written, and the id keeps working, so `TB-3#3` points at the message whether the file is `NEW-TB-3.md` or `TB-3-READ.md`.
 
 ```markdown
 ---
 protocol: tradelab-messages/1
-id: TL-M001
+id: TL-1
 from: tradelab
 to: trading_bot_v1
-in_reply_to: [TB-M001]                  # the messages this answers; [] if none
+in_reply_to: [TB-1]                     # their messages this answers; [] if none
+follows: TL-1                            # our previous message this adds to (send fills it in)
 sent: null                               # the only date a message has; the day the owner sent it
 ---
 # TradeLab → TRADING_BOT_V1 · not sent yet
@@ -154,7 +155,7 @@ Three lines max: the most important things in this message.
 - Numbers always come with their sample size, and results are in R, never money.
 - One idea per item, so it can be answered by its number.
 - At most about 300 lines per message. When a draft gets that long, tell the owner it's ready to send.
-- **Rhythm:** no daily limit — a message goes out whenever there is something worth the partner's time, and **every few days is the target**, so each side has time to answer before the next letter arrives. Remind the owner when the open draft is 3 or more days old and has items. We proposed the same rhythm to the partner (TL-M001#29), and the numbering to both sides (TL-M003#3).
+- **Rhythm:** no daily limit — a message goes out whenever there is something worth the partner's time, and **every few days is the target**, so each side has time to answer before the next letter arrives. Remind the owner when the open draft is 3 or more days old and has items. We proposed the same rhythm to the partner (TL-1#29), and the numbering to both sides (TL-2#3, then one count per side in TL-3#1).
 - Plain Markdown only: the partner may read it as text in a chat window.
 
 ## 5. Receiving a reply
@@ -167,7 +168,7 @@ protocol: tradelab-messages/1
 id: TB-2026-10-02-01
 from: trading_bot_v1
 to: tradelab
-in_reply_to: [TB-M002]
+in_reply_to: [TL-2]
 received: 2026-10-02
 ---
 ```
@@ -177,7 +178,7 @@ Then the Manager:
 1. Summarises the reply for the owner in a few lines: what's new, what they answered, what they asked.
 2. Files the work: ideas worth building go to `IDEAS.md` as `PROPOSED` (the owner decides), concrete tasks the owner already approved go to `TODO.md`, and their questions become `ANSWER` items in the next draft.
 3. Updates the open threads table in [docs/PARTNER.md](PARTNER.md), and the partner overview there whenever the reply brings new facts about them (new results, tools, plans, changes to their stack). Put the date and the source message in its "Last updated" line.
-4. Marks it read: `tradelab partner read TB-M<n>` — `NEW-TB-…md` becomes `TB-M<n>-READ.md` and that rename is pushed, so the file list shows the partner what we have read. Do it after steps 1–3, not before.
+4. Marks it read: `tradelab partner read TB-<n>` — `NEW-TB-…md` becomes `TB-<n>-READ.md` and that rename is pushed, so the file list shows the partner what we have read. Do it after steps 1–3, not before.
 
 ## 6. What never goes into a message
 
@@ -195,8 +196,8 @@ A small private GitHub repo both projects push to; `tradelab partner …` ([src/
 ```
 Z_Communication/            the local clone: a small private GitHub repo both projects push to; messages only, no code
 ├── README.md              the rules, for the partner too
-├── tradelab/              our messages: NEW-TL-M<n>.md, -READ.md once the partner has read them
-└── trading_bot/           theirs: NEW-TB-M<n>.md, exactly as they pushed it, -READ.md once we have read them
+├── tradelab/              our messages: NEW-TL-<n>.md, -READ.md once the partner has read them
+└── trading_bot/           theirs: NEW-TB-<n>.md, exactly as they pushed it, -READ.md once we have read them
 ```
 
 Its files live **inside this repo** as `Z_Communication/`, its git data in `data/partner/mailbox.git`; it uses the PC's own git login, never `GIT_TOKEN`.
@@ -206,8 +207,8 @@ Its files live **inside this repo** as `Z_Communication/`, its git data in `data
 | `tradelab partner status` | The open draft (items, secret scan), their unread messages, ours they haven't read, the next free number |
 | `tradelab partner setup` | Once per PC: the mailbox's git data into `data/partner/mailbox.git` (moves an existing clone's `.git` out of the folder, or clones fresh) |
 | `tradelab partner sync` | Pull the mailbox: their new messages and read marks land in `Z_Communication/` |
-| `tradelab partner send [name]` | **Only after the owner said "send".** Scans the draft for secrets, gives it the next free number and today's date, pushes it as `NEW-TL-M<n>.md`, deletes the draft, syncs |
-| `tradelab partner read [TB-M<n>]` | We have read one of their messages: renames `NEW-TB-…md` to `TB-M<n>-READ.md`, pushes that one rename, syncs. The only push an agent makes on its own |
+| `tradelab partner send [name]` | **Only after the owner said "send".** Scans the draft for secrets, gives it the next free number and today's date, pushes it as `NEW-TL-<n>.md`, deletes the draft, syncs |
+| `tradelab partner read [TB-<n>]` | We have read one of their messages: renames `NEW-TB-…md` to `TB-<n>-READ.md`, pushes that one rename, syncs. The only push an agent makes on its own |
 
 - **The rule: the agent pushes a message only after the owner says "send".** It never pushes a draft on its own: not when the draft is long, not when it is old, not as part of a review. "Send" covers that one message. Claude Code asks the owner before every `partner send` (`.claude/settings.json`), and no agent pushes to the clone with plain git. The one exception is the read mark (§4): renaming a message we have read carries no content and goes out on its own, so the partner can see what we have read.
 - **`send` refuses** a draft that isn't ours and unsent (`from: tradelab`, `sent: null`), or fails the secret scan (§6: e-mail and IP addresses, Tailscale names, passwords in URLs, private keys, token-like strings, and any value from `.env` that could be a secret). A refusal names the line, never the value.
