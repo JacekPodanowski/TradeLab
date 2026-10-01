@@ -28,13 +28,16 @@ The permission check stopped T-38 mid-way: it treats commands against the Trader
 
 ## Current
 
-2026-10-01: the cloud session did every agent task (T-23, T-25, T-26, T-22, T-27, T-09, T-15, T-14), one batch at a time, and merged them into `main`. What needs the Lab's data, Docker or the Trader is below under **Local agent**. The local agent did T-32, T-36, T-40, T-28 and T-37 the same day. `data/` stays on the PC (publishing it was refused by the permission check as a possible credential leak; `data/lab/` holds the account login), so the Lab now writes what cloud tasks need into `results/` (T-43: BACKFILL.md's Costs section, EVOLVER.md, data/invert.csv, LAB.md's CPU line), and T-41 is done from the published grids. Every remaining cloud task (T-44, T-29, T-12, T-13, T-30, T-31) waits for the Lab's next publishes or runs: see Later. Only T-38 needs the PC.
+2026-10-01: the cloud session did every agent task (T-23, T-25, T-26, T-22, T-27, T-09, T-15, T-14), one batch at a time, and merged them into `main`. What needs the Lab's data, Docker or the Trader is below under **Local agent**. The local agent did T-32, T-36, T-40, T-28 and T-37 the same day. `data/` stays on the PC (publishing it was refused by the permission check as a possible credential leak; `data/lab/` holds the account login), so the Lab now writes what cloud tasks need into `results/` (T-43: BACKFILL.md's Costs section, EVOLVER.md, data/invert.csv, LAB.md's CPU line), and T-41 is done from the published grids. Every remaining cloud task (T-44, T-29, T-12, T-13, T-30, T-31) waits for the Lab's next publishes or runs: see Later. Only T-45 (a Trader rebuild for the reconnect fix) and T-38 need the PC.
 
 ### Local agent
 
 `You are the local agent: do every task under "Local agent" in TODO.md, following CLAUDE.md. You have the Lab's data, Docker and the Trader; the cloud session wrote the code.`
 
 Each task: on `main` (`git checkout main && git pull`), run what it says, report the numbers in its own line under it, and close the cloud task it names (History). The Lab pulls `main` and restarts its workers on new code by itself (T-36): a task's "restart" step is only needed for the Trader and the dashboard.
+
+#### T-45 · Rebuild the Trader for the reconnect fix
+On `main`, at a quiet moment (no position being opened). The cloud session changed the Trader's loop (node/runtime.py, execution/trading.py): a socket that drops in the middle of a bar close is now a reconnect (`BROKER_DISCONNECTED`, then `BROKER_CONNECTED` within ~5 s), not a `LOOP_ERROR`. Those LOOP_ERRORs (17 since 09-29, 5 in the 15:45 BRIEF's window) made the BRIEF say `STATUS error` / `NEEDS_ACTION yes` and would wake the Manager for nothing. The Trader's code is in its image: `docker compose -f deploy/trader/compose.yml up -d --build`, then `tradelab trader status` shows it trading. Check after the next BRIEF: no new `LOOP_ERROR` with `DISCONNECTED`; a drop shows as a reconnect in the BRIEF's HEALTH line. Done: one History line. SMALL.
 
 #### T-38 · Stop and limit entries on the demo Trader (closes T-34)
 
@@ -113,6 +116,7 @@ Done: one History line for T-31 with what was dropped, specialized or refused (a
 
 ## History
 
+2026-10-01 · T-46 · SMALL · DONE (cloud; Trader rebuild: T-45) · a broker socket that drops mid-step is a reconnect (`BROKER_DISCONNECTED` → drop → `BROKER_CONNECTED`, the gap noted), not a `LOOP_ERROR` that set the BRIEF's STATUS error and woke the Manager; tools audit A-03/A-11 and IDEAS I-011/I-012 moved to History
 2026-10-01 · T-41 · SMALL · DONE (cloud) · costs v1 → v2 from the published grids: 3Y −0.069 → −0.074R/tr overall, up to −0.02R on the overnight holders (donchian, supertrend), no family changed sign; 5Y now skipped on donchian, ema_pullback, london_breakout_au, vwap_reversion (partly the new screen.backfill gate); evolver searching again after the rerun; TL-3 #1 got the comparison
 2026-10-01 · T-43 · MEDIUM · DONE (cloud; first publish: T-44) · the Lab writes what cloud tasks need into results/: BACKFILL.md's Costs section (old costs beside new, re-gated tracks), EVOLVER.md after each evolver step, data/invert.csv (every version the invert screen judged), LAB.md's CPU line; a failed 5Y/10Y cell retries only behind an open 3Y gate
 2026-10-01 · T-37 · SMALL · DONE (local) · repair-trades: 39 checked, 2 differ (R in the 4th decimal), 0 without deals, 0 failed; written (owner: demo), second dry run 0 differ
@@ -122,5 +126,4 @@ Done: one History line for T-31 with what was dropped, specialized or refused (a
 2026-10-01 · T-32 · SMALL · DONE (local) · mailbox renumbered (TL-1, TL-2, TB-1) and pushed, no new letter from the partner, TB-1 marked read; status: no draft, next TL-3, TL-2 unread by them
 2026-10-01 · T-42 · SMALL · DONE (owner: "try to invert formations") · a formation moving against its claim (decide.formation on the negated excess, same trial) is rejected "moves the other way" and its inverse is tested in the same step (mini-backtest after costs) → formations/<id>_inverse.yaml; the INVERT screen read `ci95` only (never listed a formation): fixed
 2026-10-01 · T-39 · MEDIUM · DONE (cloud; Lab start T-40) · the backfill reruns cells of an older cost model (stale: fresh dates, old file kept, 5Y/10Y re-gated, `backfill.rerun_old_costs`), fresh cells 6 side by side through the evolver's pool (same numbers, tested), the evolver waits for the 1Y/3Y rerun, the analyzer reads only current-cost cells; I-013: the Formationer's regime from the previous 60 trading days only, old-study verdicts re-tested
-2026-10-01 · T-34 · MEDIUM · DONE (cloud; demo check T-38) · the Trader places stop and limit entries like the backtester (I-010 a): `strategy/orders.py` shared, pending with stops + broker expiry, EXPIRED / REPLACED / ORDER_GONE, a fill → tracked position via the poll, pending risk in the safety limits, kept across a restart; tests on the sim broker
 

@@ -32,6 +32,8 @@ from .bundle import BundleStore
 from .settings import TraderSettings
 from .store import TraderStore, now_iso
 
+LOST = ("DISCONNECTED", "CONNECT_FAILED")             # the socket dropped: reconnect, not an error
+
 log = logging.getLogger("tradelab.trader")
 UTC = timezone.utc
 ENGINE = "trading: strategies from the bundle, market orders with SL/TP, fixed money risk"
@@ -139,20 +141,40 @@ class TraderRuntime:
             if t - last_hb >= self.s.heartbeat_s:
                 self.store.set("last_heartbeat", now_iso())
                 last_hb = t
-            try:
-                self._maybe_apply_bundle()
-                await self._broker_step()
-                if self.broker is not None:
-                    await self.trading.step()
-            except Exception as e:                          # the loop must never die
-                log.exception("trader loop: %s", e)
-                self._event("LOOP_ERROR", error=str(e)[:300])
+            await self._turn()
             try:
                 await asyncio.wait_for(self._stop.wait(), 1.0)
             except asyncio.TimeoutError:
                 pass
         await self._drop_broker()
         self._event("TRADER_STOPPED")
+
+    async def _turn(self) -> None:
+        """One pass of the loop: the bundle, the broker, the bar closes. A dropped socket in the middle of a step
+        is a reconnect (BROKER_DISCONNECTED, then BROKER_CONNECTED: the BRIEF's reconnect count), not a LOOP_ERROR."""
+        try:
+            self._maybe_apply_bundle()
+            await self._broker_step()
+            if self.broker is not None:
+                await self.trading.step()
+        except BrokerError as e:
+            if e.code in LOST:
+                await self._lost(e)
+            else:
+                log.exception("trader loop: %s", e)
+                self._event("LOOP_ERROR", error=str(e)[:300])
+        except Exception as e:                              # the loop must never die
+            log.exception("trader loop: %s", e)
+            self._event("LOOP_ERROR", error=str(e)[:300])
+
+    async def _lost(self, e: BrokerError) -> None:
+        """The broker connection is gone: note when, drop it, and connect again in 5 s (the gap is noted on the
+        reconnect). A dropped socket is BROKER_DISCONNECTED (counted as a reconnect); anything else BROKER_LOST."""
+        self.broker_error = str(e)
+        self._event("BROKER_DISCONNECTED" if e.code in LOST else "BROKER_LOST", error=str(e)[:300])
+        self._lost_at = self._lost_at or time.time()
+        await self._drop_broker()
+        self._retry_at = time.time() + 5
 
     def _maybe_apply_bundle(self) -> None:
         pending = self.bundles.dir / "pending.json"
@@ -218,11 +240,7 @@ class TraderRuntime:
             asked = datetime.now(UTC)
             deals = await b.deals(since)
         except BrokerError as e:
-            self.broker_error = str(e)
-            self._event("BROKER_LOST", error=str(e)[:300])
-            self._lost_at = self._lost_at or time.time()
-            await self._drop_broker()
-            self._retry_at = time.time() + 5
+            await self._lost(e)
             return
         self.last_poll = time.time()
         self.account, self.positions, self.orders = acc, positions, orders
