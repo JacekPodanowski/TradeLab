@@ -33,15 +33,6 @@
 
 Each task: on `main` (`git checkout main && git pull`), run what it says, report the numbers in its own line under it, and close the cloud task it names (History). Order: T-32, T-36 (it runs the one full Docker test suite for all of them and switches the autocommit on), T-40 (the rerun starts: research time matters most), then the rest. Once T-36 is done the Lab pulls `main` and restarts its workers on new code by itself: a later task's "restart" step is then only needed for the Trader and the dashboard.
 
-#### T-32 · Renumber the mailbox; TL-2 goes to the partner by hand (owner, 2026-10-01)
-
-On `main`. The owner changed the message ids to one count per side (TL-1, TL-2 … / TB-1, TB-2 …). The owner merged the TL-3 draft into TL-2 and sent it to the partner by hand on 2026-10-01 (they don't know the shared repo yet; TL-2 #8 proposes it): `Z_Communication/tradelab/NEW-TL-2.md`, 16 items (#3 the new numbering, #12–#16 the answers to TB-1). The cloud session renamed the files in `Z_Communication/` (TL-M001 → TL-1, TL-M003 → TL-2, TB-M002 → TB-1: names and header ids). Run in the project root:
-1. `tradelab partner sync`. If a new letter from them arrived, tell the owner in one line.
-2. `tradelab partner renumber`: commits the renames and TL-2's new text in the mailbox and pushes them (the files here are changed already; it says `committed and pushed`, or `nothing to commit`).
-3. `tradelab partner read TB-1`: TB-1 is answered (TL-2 #12–#16) and filed (docs/PARTNER.md, IDEAS I-013, T-25/T-26).
-4. `tradelab partner status`: no draft, `next_id` TL-3, TL-2 under `ours_not_read_by_them`.
-Done: one History line for T-32. SMALL.
-
 #### T-36 · Switch on the Lab's autocommit and check it end to end (closes T-35, T-09's publishing part)
 
 On `main`. The cloud session built it (2026-10-01, [GITHUB.md §3 and §5](docs/GITHUB.md#5-cloud-sessions-and-the-lab)): the Lab commits what it writes (`results/` with the new `results/LAB.md`, `Z_Communication/`, `formations/`, `strategies/` but never `strategies/_inbox/`, `control/portfolio.yaml`) and pushes it hourly; it pulls `main` every 5 min, replaying its own unpushed commits on top (no merge commits; a conflict changes nothing and raises `GIT_FAILED`); lab-sync, research and analyzer restart by themselves when a pull brings new `src/`. Cloud: targeted tests green (test_gitsync, test_codeversion, the worker tests). In the project root on the PC:
@@ -154,6 +145,7 @@ Done: one History line for T-31 with what was dropped, specialized or refused (a
 
 ## History
 
+2026-10-01 · T-32 · SMALL · DONE (local) · mailbox renumbered (TL-1, TL-2, TB-1) and pushed, no new letter from the partner, TB-1 marked read; status: no draft, next TL-3, TL-2 unread by them
 2026-10-01 · T-42 · SMALL · DONE (owner: "try to invert formations") · a formation moving against its claim (decide.formation on the negated excess, same trial) is rejected "moves the other way" and its inverse is tested in the same step (mini-backtest after costs) → formations/<id>_inverse.yaml; the INVERT screen read `ci95` only (never listed a formation): fixed
 2026-10-01 · T-39 · MEDIUM · DONE (cloud; Lab start T-40) · the backfill reruns cells of an older cost model (stale: fresh dates, old file kept, 5Y/10Y re-gated, `backfill.rerun_old_costs`), fresh cells 6 side by side through the evolver's pool (same numbers, tested), the evolver waits for the 1Y/3Y rerun, the analyzer reads only current-cost cells; I-013: the Formationer's regime from the previous 60 trading days only, old-study verdicts re-tested
 2026-10-01 · T-34 · MEDIUM · DONE (cloud; demo check T-38) · the Trader places stop and limit entries like the backtester (I-010 a): `strategy/orders.py` shared, pending with stops + broker expiry, EXPIRED / REPLACED / ORDER_GONE, a fill → tracked position via the poll, pending risk in the safety limits, kept across a restart; tests on the sim broker
@@ -163,4 +155,3 @@ Done: one History line for T-31 with what was dropped, specialized or refused (a
 2026-10-01 · owner · SMALL · DONE · `LAB_BARS_SOURCE` (and `LAB_CTRADER_*`) removed from `.env`
 2026-10-01 · T-14 · BIG · DONE (cloud; Lab run T-31) · §4a: per-track verdicts on the parent's IS, drops (track / timeframe / symbol) as gated candidates, favourites snapshot, specialize searches → adjusted <family>_<symbol> (limits, weekly cap, adjusted cap), handover through commit.promote on the symbol; candidates ordered by the analyzer's kept findings (LORD++ stream)
 2026-10-01 · T-15 · BIG · DONE (cloud; Lab run T-30) · the evolver on 36 months: 3 walk-forward OOS folds with a 5-day embargo (2 of 3 + pooled, every fold in the registry), 6 backtests side by side (evolver/pool.py, same results as one process), the parent from the backfill's 3Y cells when they split exactly (measured on the engine); PBO merges months into ≤ 16 blocks (36 months hung the holdout exam)
-2026-10-01 · T-09 · MEDIUM · DONE (cloud part; switch-on: owner's steps + T-29) · brain-gate workflow + scripts/brain_gate.py (wake reasons and the daily cap from agents.yaml), ci workflow, auto-merge of `manager` PRs on the Manager's own paths (check read from main), agent/prompts/manager.md, GITHUB.md §4
