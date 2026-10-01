@@ -1,0 +1,69 @@
+# The gate (docs/AI_TEAM.md, T-09): on every push of a BRIEF or a partner message, decide in Python (0 tokens)
+# whether to wake the Manager, and if so fire its Claude Code routine. The routine's API trigger URL and token are
+# repository secrets the owner sets (docs/GITHUB.md §4); without them the gate only reports what it would do.
+name: brain-gate
+
+on:
+  push:
+    branches: [main]
+    paths: ["results/BRIEF.md", "Z_Communication/trading_bot/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: brain-gate
+  cancel-in-progress: false
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: What changed in this push
+        run: |
+          before="${{ github.event.before }}"
+          if [ -z "$before" ] || ! git cat-file -e "$before^{commit}" 2>/dev/null; then before="HEAD~1"; fi
+          git diff --name-status "$before" "${{ github.sha }}" > changed.txt || true
+          cat changed.txt
+
+      - name: Today's gate state
+        uses: actions/cache/restore@v4
+        with:
+          path: .gate
+          key: brain-gate-${{ github.run_id }}
+          restore-keys: brain-gate-
+
+      - name: Decide
+        id: gate
+        run: python3 scripts/brain_gate.py --brief results/BRIEF.md --changed changed.txt --state .gate/state.json --agents control/agents.yaml >> "$GITHUB_OUTPUT"
+
+      - name: Wake the Manager
+        if: steps.gate.outputs.wake == 'true'
+        env:
+          URL: ${{ secrets.MANAGER_ROUTINE_URL }}
+          TOKEN: ${{ secrets.MANAGER_ROUTINE_TOKEN }}
+          REASONS: ${{ steps.gate.outputs.reasons }}
+        run: |
+          if [ -z "$URL" ] || [ -z "$TOKEN" ]; then
+            echo "::warning::MANAGER_ROUTINE_URL / MANAGER_ROUTINE_TOKEN not set (docs/GITHUB.md §4): would wake for: $REASONS"
+            exit 0
+          fi
+          body=$(python3 -c 'import json, os; print(json.dumps({"text": "Woken by the gate: " + os.environ["REASONS"]}))')
+          curl -fsS -X POST "$URL" -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" -d "$body" > /dev/null
+          echo "woke the Manager: $REASONS"
+
+      - name: Report
+        run: echo "wake=${{ steps.gate.outputs.wake }} · ${{ steps.gate.outputs.reasons }}" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Keep today's gate state
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .gate
+          key: brain-gate-${{ github.run_id }}

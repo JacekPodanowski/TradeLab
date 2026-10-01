@@ -147,6 +147,8 @@ def brief(m: Model, window: tuple[datetime, datetime], need: list[str], new_flag
         lines.append(jobs["forms"])                                             # NOTE T-08: the Formationer's line
     if jobs.get("evidence"):
         lines.append(jobs["evidence"])                                          # NOTE T-19: the evidence system
+    if jobs.get("invert"):
+        lines.append(jobs["invert"])                                            # NOTE T-22: invert candidates
     hw = m.health.get("window") or {}
     lines.append(f"HEALTH  gaps {len(hw.get('gaps') or [])} | reconnects {hw.get('reconnects') or 0} | errors "
                  f"{sum(e['count'] for e in hw.get('errors') or [])}")

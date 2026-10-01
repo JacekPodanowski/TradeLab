@@ -20,6 +20,7 @@ Every "is this real?" decision in TradeLab goes through this system: a backfill 
 - **Default:** 80% confidence (one-sided), or ranking only; from 30 trades.
 - **Method:** successive halving. Every candidate is tested on a short window, the best third goes on to a longer window, and so on. Compute goes to the promising ones.
 - **Result:** "test further" or "drop", never a new version, never a trade.
+- **Invert a clear loser** (I-012, T-22): `screen.invert` = AVOID (the 90% interval of E below 0, from 100 trades) and the flip still paying after the costs twice, −(the interval's top) − 2 × costs per trade ≥ `margin_r` (0.05R; owner's bounds 0 to 0.30). The analyzer runs it on every version's backtests (pooled over tracks, the longest period) and lists the passes in the BRIEF's `INVERT` line; `screen.invert_formation` lists formations whose event study clearly points the other way. A pass means "write the inverted family and backtest it" (`tradelab strategy invert`), never a trade: the inverted family goes through the decide tier like any new version, and the flip counts as a variant tried in the parent's family.
 
 ### Tier 2 · Decide: do we act on it in research?
 
@@ -54,7 +55,7 @@ v = gate("decide.evolver_finding").test(sample, family="donchian_trend", subject
 ```
 
 The gates, by tier:
-- `screen.backfill`, `screen.job`, `screen.evolver`
+- `screen.backfill`, `screen.job`, `screen.evolver`, `screen.invert`, `screen.invert_formation`
 - `decide.evolver_finding`, `decide.evolver_oos`, `decide.formation`, `decide.verdict` (the analyzer's FAV / AVOID)
 - `commit.promote`, `commit.retire`, `commit.holdout`, `commit.live`
 
@@ -100,6 +101,7 @@ Each method is a function registered by name (`src/tradelab/evidence/methods/`),
 - `sequential`: an always-valid confidence sequence (the asymptotic one of Waudby-Smith et al. 2021) on E, or on the difference to a base, clustered by day. It holds at every daily look, so it can be checked every day and stops as soon as the answer is clear. A fixed 90% interval checked every day is wrong several times more often than 10% (the test shows it). It replaces the bootstrap for promote and the fixed interval for retire (mSPRT, Johari et al. 2017; confidence sequences, Howard et al. 2021).
 - `dsr`: the Deflated Sharpe Ratio, which corrects the Sharpe for the number of trials in the ledger, for skew and for fat tails (Bailey & López de Prado 2014).
 - `pbo`: the Probability of Backtest Overfitting, by combinatorially symmetric cross-validation over the family's variants (Bailey, Borwein, López de Prado & Zhu 2017).
+- `flip`: the opposite trade's expected R after paying the costs twice, from an earlier `ci` step's top and the caller's costs per trade (`screen.invert`).
 - `cuped`: variance reduction. Each trade's R is adjusted by what was known at entry (volatility, regime), which cuts noise by 20–50% without changing the rules (Deng et al. 2013). Later, and optional per gate.
 
 **Adding a method:**

@@ -34,6 +34,18 @@ gates:
     steps:
       - {method: halving, eta: {value: 3, min: 2, max: 4, auto: true, step: 1}, min_keep: 2, first: 0.34, min_candidates: 5}
 
+  screen.invert:                        # a clear loser whose opposite trade is worth a backtest (I-012, T-22):
+    tier: screen                        # AVOID (the 90% interval below 0, from 100 trades), and the flip after
+    steps:                              # costs, -hi - 2·costs, at least margin_r (EVIDENCE.md §2, the owner's bounds)
+      - {method: floor, n: 100}
+      - {method: ci, conf: 0.90, side: below, bound: 0.0}
+      - {method: flip, margin_r: {value: 0.05, min: 0.0, max: 0.30}}
+  screen.invert_formation:              # a formation whose event study clearly points the other way (no costs
+    tier: screen                        # known here: the flipped claim's mini-backtest pays them)
+    steps:
+      - {method: floor, n: 100}
+      - {method: ci, conf: 0.90, side: below, bound: 0.0}
+
   # ---------------- tier 2 · decide ----------------
   decide.evolver_parent:                # the evidence rule: enough parent trades before a child
     tier: decide

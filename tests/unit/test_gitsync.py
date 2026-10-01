@@ -82,12 +82,18 @@ def test_another_checked_out_branch_is_never_published_or_pulled(repos):
     assert "BRIEF.md" not in sh(lab, "ls-tree", "-r", "--name-only", "HEAD")        # nothing committed on the branch
 
 
-def test_the_token_goes_only_into_an_environment_header():
+def test_the_token_goes_only_into_an_environment_header(monkeypatch):
+    monkeypatch.delenv("GIT_CONFIG_COUNT", raising=False)
     env = _env(GitSettings("origin", "main", "ghp_secret123"))
-    assert env["GIT_CONFIG_KEY_0"] == "http.https://github.com/.extraheader"
+    assert env["GIT_CONFIG_COUNT"] == "1" and env["GIT_CONFIG_KEY_0"] == "http.https://github.com/.extraheader"
     assert "ghp_secret123" not in env["GIT_CONFIG_VALUE_0"] and env["GIT_CONFIG_VALUE_0"].startswith("AUTHORIZATION: basic ")
     assert "GIT_TOKEN" not in env and env["GIT_TERMINAL_PROMPT"] == "0"
     assert "GIT_CONFIG_COUNT" not in _env(GitSettings())
+    monkeypatch.setenv("GIT_CONFIG_COUNT", "2")                       # a machine's own entries stay as they are
+    monkeypatch.setenv("GIT_CONFIG_KEY_0", "http.sslCAInfo")
+    env = _env(GitSettings("origin", "main", "ghp_secret123"))
+    assert env["GIT_CONFIG_COUNT"] == "3" and env["GIT_CONFIG_KEY_0"] == "http.sslCAInfo"
+    assert env["GIT_CONFIG_KEY_2"] == "http.https://github.com/.extraheader"
     assert _mask_url("https://user:tok@github.com/a/b.git") == "https://***@github.com/a/b.git"
 
 

@@ -24,53 +24,17 @@
 `LAB_BARS_SOURCE` is no longer used (the Lab always gets its bars through the Trader: one token pair per app). Delete that line, and `LAB_CTRADER_*` if you added them.
 
 ### Send the partner draft
-[DRAFT - TL-M003.md](<DRAFT - TL-M003.md>) (10 items): read it and say "send" (`tradelab partner send`, [COMMUNICATION.md](docs/COMMUNICATION.md)). Their reply TB-M002 is waiting unread in `Z_Communication/trading_bot/`.
+[DRAFT - TL-M003.md](<DRAFT - TL-M003.md>) (15 items; #11–#15 answer their TB-M002): read it and say "send" (`tradelab partner send`, [COMMUNICATION.md](docs/COMMUNICATION.md)). After sending, mark theirs read: `tradelab partner read TB-M002`.
+
+### Switch on the Manager's routine
+[GITHUB.md §4](docs/GITHUB.md#4-the-managers-routine-the-gate-and-auto-merge-t-09), steps 1–4: the routine (prompt `agent/prompts/manager.md`, Opus high, 00:07 UTC, API trigger), the two repo secrets, auto-merge + branch protection requiring `ci / tests`, the `manager` label. Then the local agent switches publishing on (T-29).
 
 ## Current
 
 2026-10-01: no agent works now. On the owner's request one cloud session (claude.ai/code) does the slots one at a time, Agent 1 → 4, commits and pushes each to its branch, and adds the local checks to **Local agent** as it goes. Cloud sessions never run Docker, the Trader or the Lab's data (the rules above).
 
-### Agent 2 · WORKING
-Status: cloud session, batch 2 of 4: T-22, T-27, then T-09's cloud part.
-
-`You are Agent 2: do every task assigned to you in TODO.md, following CLAUDE.md.`
-
-#### T-22 · Invert the clear losers
-
-[IDEAS.md I-012](IDEAS.md) (approved 2026-09-30). A family or formation that is clearly negative (`AVOID`: the whole 90% interval of E below 0 after ≥ 100 trades) gets its opposite trade tested, but only when its loss before costs is clearly bigger than its costs per trade. Otherwise the flip just loses the costs: E(inverted) ≈ −E(before costs) − costs.
-1. **The inverter:** `tradelab strategy invert family@vN` writes `strategies/<base>_inv/v1.tsf.yaml`: long ↔ short, stop and target mirrored, the same filters and exits, `lineage: {parent: family@vN, origin: invert}`. Refuse when a rule can't be mirrored cleanly (e.g. a trailing or stop-move rule with no mirror) and say which rule. `strategy/validate.py` accepts `origin: invert`.
-2. **The gate:** `screen.invert` in `control/evidence.yaml`: `AVOID` from 100 trades, and the pre-cost loss minus the costs per trade above a margin (bounds as the owner sets them in EVIDENCE.md). The analyzer's verdicts and the Formationer's rejections feed it, and the BRIEF lists the candidates it finds. The Manager (or a research job) creates the inverted family and backtests it as its own candidate. Never estimate it by flipping the sign of R, because swapping the stop and target changes R.
-3. **Count it:** every flip is a variant tried in the ledger (the base's family, for FDR), and the inverted family goes through the decide tier like any new version.
-4. The first real case: pdh_pdl_sweep (−0.24R ±0.11 on 638 trades, costs v1). Rerun it under costs v2 first; invert only if the gate says so.
-
-Tests:
-- an inverted file mirrors a known strategy
-- a planted loser whose loss is mostly costs is refused by the gate
-- a planted strong loser passes, and its flip wins in the backtest
-- the ledger counts the flip
-
-Done when the full suite passes, `tradelab validate` is clean, and pdh_pdl_sweep went through the gate on the Lab's data (report the outcome in the daily note). MEDIUM. The evidence system it needs (T-16) is built.
-
-**Files:** `src/tradelab/strategy/invert.py` (new), `strategy/validate.py` (`origin: invert`, foundation code, approved in I-012), `cli.py`, `control/evidence.yaml` (the `screen.invert` gate), `tests/unit/test_invert.py`, `strategies/<base>_inv/`.
-
-#### T-27 · Answer TB-M002 in the open draft
-
-Add to [DRAFT - TL-M003.md](<DRAFT - TL-M003.md>): (1) ANSWER re TB-M002 #21: our validator on `mtf_pullback_xau` as sent (2026-10-01: `tsf: "1.1-draft"` isn't a version; `py.trend_label` isn't an `@indicator` in the python block: the file has no `python:` block, so `trend_label`, `swing_structure` and `momentum_label` must come with it before anything else can be checked); (2) REQUEST re TB-M002 #10: yes, please measure how often one M5 / M15 bar touches both SL and TP on your ticks (our backtester counts `both_in_bar` and settles it on M1, the stop first when one minute touches both); (3) FINDING re #18: our Formationer's volatility regime ranks the ATR within the whole calendar year (a look-ahead), your trailing-window proposal is in IDEAS.md I-013. Update [docs/PARTNER.md](docs/PARTNER.md) (the mirror test is 59,049 cases, not 531,441; their first 60 trades after the fix: +0.013R, all shorts, one regime; their SD 0.6R is the managed profile). SMALL.
-
-**Files:** `DRAFT - TL-M003.md`, `docs/PARTNER.md`.
-
-#### T-09 · The AI Manager runs by itself (the cloud part)
-
-In the cloud: write the workflows and the Manager routine, and the steps for the local agent. Publishing once by hand and switching `publish` / `pull` on is the local agent's task.
-
-
-The gate and auto-merge workflows (`.github/workflows/`), the Manager routine (`agent/prompts/manager.md`), and git publish / pull on in `control/bot.yaml`, so the Manager reviews the BRIEF on schedule ([AI_TEAM.md](docs/AI_TEAM.md), [GITHUB.md](docs/GITHUB.md)). The token is ready (2026-09-30: fetch and a dry-run push from `lab-sync` work). Start with GITHUB.md step 2: `tradelab git publish --no-push`, check the commit (the first one adds all of `results/`, which isn't in git yet), push it once by hand, then switch `publish` / `pull` on.
-
-**Files:** `.github/workflows/`, `agent/prompts/manager.md`, `control/bot.yaml` (the `git:` switches).
-**Docs:** [AI_TEAM.md](docs/AI_TEAM.md), [GITHUB.md](docs/GITHUB.md).
-**⚠ Careful:** `control/agents.yaml` and `control/safety.yaml` are the owner's: propose changes, never make them.
-
-### Agent 3
+### Agent 3 · WORKING
+Status: cloud session, batch 3 of 4: T-15.
 
 `You are Agent 3: do every task assigned to you in TODO.md, following CLAUDE.md.`
 
@@ -141,6 +105,14 @@ Branch `claude/jolly-wright-upi2yc` (merged into `main` by the owner, or pulled 
 5. T-23 step 5: add the first real numbers to the open partner draft (TL-M003 #7 says "the first results on our real data follow").
 Done: one History line for T-28 with the numbers. SMALL.
 
+#### T-29 · Check batch 2 on the Lab: the inverter's first real case, and the Manager's GitHub link (closes T-22, T-09)
+
+Branch `claude/jolly-wright-upi2yc` (or `main` once merged). Cloud: `pytest -q` 646 passed, 22 skipped, without `env -u GIT_CONFIG_COUNT` now (2026-10-01).
+1. `docker compose exec lab-sync pytest -q`: green.
+2. **T-22, pdh_pdl_sweep:** its backfill cells are costs v1 and carry no `cost_r`, so the gate can't judge them yet. Rerun its 3Y cells under costs v2 (`tradelab research backtest` per track, or let the backfill grid redo them), then run the analyzer (`docker compose restart analyzer` or its next run) and read the BRIEF's `INVERT` line. If pdh_pdl_sweep is listed: `tradelab strategy invert pdh_pdl_sweep@v1 --drop-management` (it has a break-even, so it's judged on its `no_manage` shadow), `tradelab validate`, then backtest `pdh_pdl_sweep_inv@v1` like a new family. Either way, one paragraph in `research/journal/<date>.md`: the gate's numbers (n, E, the interval's top, costs per trade, the flip) and the outcome.
+3. **T-09, after the owner's steps** ("For you" → Switch on the Manager's routine): GITHUB.md §2, `docker compose exec lab-sync tradelab git publish --no-push`, check the commit (the first one adds all of `results/` and `Z_Communication/`), push it once by hand, then `publish: true` and `pull: true` in `control/bot.yaml`. Check the next BRIEF push runs the `brain-gate` workflow (its summary says wake true / false and why). If the owner's steps aren't done yet, leave step 3 in this task and finish the rest.
+Done: one History line for T-29 with the numbers. SMALL.
+
 ## Later
 
 ### T-12 · Review the Formationer's first full pass
@@ -170,10 +142,13 @@ SMALL.
 - Freeze L0–L4 (the foundation code), README Plan Phase 1. **Blocked by:** the week on the demo (from 2026-10-06).
 - The VPS: [DOCKER.md → Move the Trader to a VPS](docs/DOCKER.md#move-the-trader-to-a-vps), then the automatic takeover when the VPS is offline for 15 minutes (the manual `tradelab trader takeover` exists). One token pair per app: the VPS and a standby Trader on the PC can't both hold it, so the takeover needs a design that hands the pair over (or a second Open API app). **Blocked by:** the owner's VPS and its token pair.
 - Re-run the backfill grid under `costs_v` 2 (swaps, the rollover spread; T-10): every result before 2026-09-30 is v1 and not comparable. The Manager decides when (it takes the research worker for days).
-- Review the partner's `mtf_pullback_xau` `python:` block, then `tradelab validate --run-python`. **Blocked by:** the file arriving from the partner.
+- Review the partner's `mtf_pullback_xau` `python:` block, then `tradelab validate --run-python`. **Blocked by:** their `python:` block with `trend_label`, `swing_structure`, `momentum_label` (validated as sent 2026-10-01: no python block; asked in TL-M003 #11).
 
 ## History
 
+2026-10-01 · T-09 · MEDIUM · DONE (cloud part; switch-on: owner's steps + T-29) · brain-gate workflow + scripts/brain_gate.py (wake reasons and the daily cap from agents.yaml), ci workflow, auto-merge of `manager` PRs on the Manager's own paths (check read from main), agent/prompts/manager.md, GITHUB.md §4
+2026-10-01 · T-27 · SMALL · DONE · TB-M002 answered in TL-M003 #11–#15 (validator on mtf_pullback_xau, SL+TP in one bar, regime look-ahead, daily-loss fix, SD per mode); PARTNER.md updated
+2026-10-01 · T-22 · MEDIUM · DONE (cloud; Lab case T-29) · `tradelab strategy invert` (stop and target swapped, refuses what doesn't mirror, --drop-management → no_manage), origin invert in the validator, gate screen.invert (AVOID + flip after costs twice), cost_r per backtest cell, the BRIEF INVERT line, the ledger counts the flip
 2026-10-01 · T-26 · SMALL · DONE (cloud; Lab check T-28) · the safety limits read the account fetched at each bar close, not the last poll (a stop hit in between counts: TB-M002 #3), with a test that failed before
 2026-10-01 · T-25 · SMALL · DONE (cloud; Lab check T-28) · the SD of the real, bracket and no-manage outcomes per variant (MANAGEMENT table, variants.csv), with a test
 2026-10-01 · T-23 · SMALL · DONE (cloud part; the Lab's steps are T-28) · the worker asks `calibrate.due` before starting the calibrator, the rotation tests updated, the verdict-writer test made independent of the file's results; full suite green
@@ -181,6 +156,3 @@ SMALL.
 2026-10-01 · T-24 · SMALL · DONE · the partner inbox made simple: status / sync / send / read, Z_Communication/ tracked by TradeLab (its git data in data/partner/mailbox.git), published with results/; send renumbers instead of refusing
 2026-10-01 · T-20 · MEDIUM · DONE · the holdout exam: `tradelab research holdout` runs commit.holdout (E > 0 on the holdout, Deflated Sharpe over every variant tried, PBO over the search's variants by month)
 2026-10-01 · T-19 · MEDIUM · DONE · the calibrator: weekly in the worker, tier-2 α from the demo's forward outcomes, the screen's eta from its yield, inside the owner's bounds; BRIEF EVIDENCE line, SUMMARY section
-2026-10-01 · T-18 · MEDIUM · DONE · LORD++ online FDR for the evolver's findings (formations keep BH: one batch), successive halving as the evolver's screen stage
-2026-10-01 · T-17 · MEDIUM · DONE · always-valid sequential tests for promote / retire (checked daily without inflating errors), forward outcomes in the ledger
-2026-10-01 · T-16 · BIG · DONE · the evidence system: control/evidence.yaml (17 gates, owner's bounds), the ledger, 18 methods; evolver, Formationer, analyzer, backfill, jobs decide through gates; 90% everywhere (last checks: T-23)

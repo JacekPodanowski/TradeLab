@@ -145,8 +145,9 @@ The AI never touches the Trader or the Lab's processes; everything goes **throug
 - `CLAUDE.md`: the Manager's manual ✅
 - `.claude/agents/researcher.md`: the Researcher subagent (`model: sonnet`, `effort: medium`) ✅
 
-Planned:
-- `agent/prompts/manager.md`: the routine's prompt (read the brief, decide, curate, commit); the routine is set to Opus, effort high
-- `.github/workflows/brain-gate.yml`: the gate
-- `.github/workflows/auto-merge.yml`: merges validated control-only changes
-- ~~`src/tradelab/formations/`: the Formationer~~ built 2026-09-30 (T-08)
+- `agent/prompts/manager.md`: the routine's prompt (read the brief, decide, curate, commit); the routine is set to Opus, effort high ✅ (T-09)
+- `.github/workflows/brain-gate.yml` + `scripts/brain_gate.py`: the gate ✅ (T-09)
+- `.github/workflows/auto-merge.yml` + `scripts/automerge_check.py`: merges the Manager's own changes once `ci` passes ✅ (T-09)
+- `src/tradelab/formations/`: the Formationer ✅ (T-08)
+
+Switched on by the owner's steps in [GITHUB.md §4](GITHUB.md#4-the-managers-routine-the-gate-and-auto-merge-t-09).

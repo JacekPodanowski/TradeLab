@@ -66,9 +66,12 @@ EVOLVER -
 JOBS    done - | running backfill | backfill cells done 8
 FORMS   confirmed - | needs data 3 | rejected 5 | untested 26 → formations/INDEX.md
 EVIDENCE finding α 0.1 | eta 3 | forward good 0 bad 0 | last move -
+INVERT  pdh_pdl_sweep@v1 3Y n 638 E -0.24 flip +0.19 (no_manage) → `tradelab strategy invert`
 HEALTH  gaps 0 | reconnects 0 | errors 0
 DATA    last Trader row 15:30 | trades 612 | open 6
 ```
+
+`INVERT` (only when there is one) lists the versions and formations that pass `screen.invert` / `screen.invert_formation` ([EVIDENCE.md §2](EVIDENCE.md)); a new one adds a `WHY` line once. `(no_manage)` = judged on the no_manage shadow, for `strategy invert --drop-management`. A backtest cell carries `cost_r` (the round-trip costs per trade in R) since T-22; older cells show no candidates until rerun.
 
 `FORMS` counts the formations by verdict (the Formationer, [AI_TEAM.md](AI_TEAM.md#formationer-python-tool-formerly-the-patterner)); a formation confirmed in the window adds a `WHY` line.
 

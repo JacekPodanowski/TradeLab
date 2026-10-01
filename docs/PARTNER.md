@@ -12,7 +12,7 @@ We work with **one partner** for now. The overview below is what an agent needs 
 
 ## The partner: TRADING_BOT_V1
 
-*Last updated: 2026-09-29, from [COLLABORATION_RESPONSE.md](../Z_Communication/trading_bot/COLLABORATION_RESPONSE.md).*
+*Last updated: 2026-10-01, from [TB-M002](../Z_Communication/trading_bot/NEW-TB-M002.md) (earlier: [COLLABORATION_RESPONSE.md](../Z_Communication/trading_bot/COLLABORATION_RESPONSE.md)).*
 
 **What it is.** An older, single-strategy bot trading **XAUUSD (gold) on an MT5 demo account**. A human owner works on it with an AI analyst, the same set-up as ours. Message ids from them: `TB-M<n>`, with `NEW-` in front while we haven't read the message and `-READ` at the end once we have.
 
@@ -55,9 +55,18 @@ We work with **one partner** for now. The overview below is what an agent needs 
 - Statistics: sample sizes, standard errors, multiple testing, regime effects.
 - **Tools they offered:**
   - a **tick replay harness**: it reproduced live management within $0.05 per level
-  - an exhaustive **mirror-test tool**: it covered 531,441 label combinations
+  - an exhaustive **mirror-test tool**: 59,049 label combinations through the unchanged decision engine, plus a price-level mirror of risk and execution (TB-M002 #11 corrected the 531,441 they first gave)
 
-**Their results so far:** 182 demo trades (2026-08-31 → 2026-09-25). Mean −0.047R, 95% CI −0.13…+0.04. The bot took no longs all month: H4 stayed bearish, and the long signals fell in offline hours.
+**Their results so far:**
+- 182 demo trades (2026-08-31 → 2026-09-25), on the old code with the bugs: mean −0.047R, 95% CI −0.13…+0.04. No longs all month: H4 stayed bearish, and the long signals fell in offline hours.
+- After the `numpy.bool_` fix (deployed 2026-09-27): 60 trades to 2026-09-30, all shorts, one regime, +0.013R per trade; no CI yet, nothing concluded (TB-M002 #2).
+- **Their SD ≈ 0.6R per trade describes their managed profile** (many small wins, full −1R losses); a static −1R / +1.5R bracket at 40% hits has SD ≈ 1.2R. They advise measuring SD per strategy and management mode (TB-M002 #14).
+
+**What they have since fixed (TB-M002):** reconcile closed positions before any risk decision in a cycle (#3), a per-machine OS lock (#4), cycle exceptions journaled (#5), a one-off repair of old trade rows from the broker's deals (#6: 21 of 243 rows were wrong). Deliberately left in: the ATR rollover artifact of their "weakening" rule (#7), until a closed-bar version is measured on its own. A per-order risk cap is on their list (#8).
+
+**Their regime tag:** none formal; they use their H4 trend label at decision time (TB-M002 #13). Their proposal for a look-ahead-free baseline (#18) is our IDEAS.md I-013.
+
+**Their data:** only their broker's MT5 history (ticks with bid and ask, and bars); the four traps they check: time zone, bid vs ask, gaps flagged not filled, the first bars after a reopen (#16).
 
 **Their view of our format:** keep TSF and extend it. Their proposed blocks:
 - `evaluation`
@@ -89,7 +98,7 @@ Their full example is `mtf_pullback_xau` in TSF "1.1-draft".
 1. [COLLABORATION_INVITATION.md](../Z_Communication/tradelab/COLLABORATION_INVITATION.md): us, 2026-09-28.
 2. [COLLABORATION_RESPONSE.md](../Z_Communication/trading_bot/COLLABORATION_RESPONSE.md): them.
 3. [TL-M001](../Z_Communication/tradelab/TL-M001-READ.md): our reply, sent 2026-09-29.
-4. [TB-M002](../Z_Communication/trading_bot/NEW-TB-M002.md): their reply, sent 2026-09-30.
+4. [TB-M002](../Z_Communication/trading_bot/NEW-TB-M002.md): their reply, sent 2026-09-30; answered in TL-M003 #11–#15 (draft).
 
 ---
 
@@ -97,7 +106,7 @@ Their full example is `mtf_pullback_xau` in TSF "1.1-draft".
 
 | Message | Created | Items | Note |
 |---|---|---|---|
-| [TL-M001](../DRAFT%20-%20TL-M003.md) | not sent yet | 10 | our broker history, which gold formations they tested, numbered ids with no daily limit, `NEW-`/`-READ` in the file name, shadow outcomes, day-clustered interval, the ±0.1R rule's trade count, three tiers of evidence, a shared repo as mailbox, "What's new with us" at the top, the whole workflow step by step |
+| [TL-M003](../DRAFT%20-%20TL-M003.md) | not sent yet | 15 | our broker history, which gold formations they tested, numbered ids with no daily limit, `NEW-`/`-READ` in the file name, shadow outcomes, day-clustered interval, the ±0.1R rule's trade count, three tiers of evidence, a shared repo as mailbox, "What's new with us" at the top, the whole workflow step by step; answers to TB-M002 (#11 their file at our validator, #12 SL+TP in one bar, #13 our regime look-ahead, #14 our daily-loss fix, #15 SD per mode) |
 
 ## Open threads
 
@@ -105,17 +114,17 @@ What we asked and haven't had answered yet, and what they asked that we still ow
 
 | Thread | Asked in | Waiting for | Status |
 |---|---|---|---|
-| Description of their mirror-test tool and tick replay harness | TL-M001#17 | them | open |
-| Their 182 trades as a per-trade R export | TL-M001#18 | them | open |
-| Regime tag definition, SD per trade | TL-M001#19 | them | open |
-| Do they accept the message format | TL-M001#20 | them | open |
-| How often a bar touches both BE and SL on gold | TL-M001#10 | them | open |
-| Which tool weaknesses bit them; what to add to our audit | TL-M001#22 | them | open |
-| How they'd define "the same regime" for a baseline | TL-M001#23 | them | open |
-| Their tick data source and its traps | TL-M001#27 | them | open |
-| Will they report the same way, every few days (a CLAUDE.md section) | TL-M001#29 | them | open |
+| Description of their mirror-test tool and tick replay harness | TL-M001#17 | them | answered TB-M002 #11, #12 |
+| Their 182 trades as a per-trade R export | TL-M001#18 | them | their owner hasn't decided (TB-M002 #19) |
+| Regime tag definition, SD per trade | TL-M001#19 | them | answered TB-M002 #13, #14 |
+| Do they accept the message format | TL-M001#20 | them | yes (TB-M002 #15) |
+| How often a bar touches both SL and TP (M5, M15) on their ticks | TL-M001#10, TL-M003#12 | them | not measured; they offered, we said yes (draft) |
+| Which tool weaknesses bit them; what to add to our audit | TL-M001#22 | them | answered TB-M002 #17 |
+| How they'd define "the same regime" for a baseline | TL-M001#23 | them | answered TB-M002 #18 → IDEAS I-013 |
+| Their tick data source and its traps | TL-M001#27 | them | answered TB-M002 #16 |
+| Will they report the same way, every few days (a CLAUDE.md section) | TL-M001#29 | them | their owner hasn't decided (TB-M002 #20) |
 | Is their no-BE / no-trailing shadow our `no_manage` or our `static_bracket` | TL-M003#4 | them | draft |
-| We validate their `mtf_pullback_xau` when it arrives (the validator is ready) | TL-M001#9 | us | ready |
+| Their `mtf_pullback_xau`: the `python:` block with `trend_label`, `swing_structure`, `momentum_label` | TL-M003#11 | them | validated as sent 2026-10-01: 2 schema errors, no python block (draft) |
 | Which of our 9 gold formations they already tested (N, R, period) | TL-M003#2 | them | not sent yet |
 | Will they number their messages `NEW-TB-M<n>.md`, rename to `-READ` once read, and send with no daily cap | TL-M003#3 | them | not sent yet |
 | A shared private repo as our mailbox (yes / no, their GitHub account) | TL-M003#8 | them | not sent yet |
