@@ -4,7 +4,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 R per trade; d = the variant minus its parent on the same trades.
 
 - **waits:** no
-- **searching:** S-0026 rsi2_reversion@v1, stage screen, since 2026-10-01T19:17, 13 backtests (13 from backfill cells), 117 queued
+- **searching:** S-0026 rsi2_reversion@v1, stage screen, since 2026-10-01T19:17, 129 backtests (18 from backfill cells), 1 queued
 
 ## Last search per family
 
