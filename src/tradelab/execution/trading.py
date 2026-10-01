@@ -179,9 +179,9 @@ class Trading:
                     await asyncio.sleep(RATE_PAUSE_S)              # the broker asked us to slow down: once more
                     await self._bar_close(x, at, positions)
             except BrokerError as e:
-                self._say(f"err:{x.key}:{e.code}", "TRACK_ERROR", key=x.key, error=str(e)[:300])
                 if e.code in ("DISCONNECTED", "CONNECT_FAILED"):
-                    return
+                    raise                               # the connection, not the track: the runtime reconnects
+                self._say(f"err:{x.key}:{e.code}", "TRACK_ERROR", key=x.key, error=str(e)[:300])
             except Exception as e:                      # one bad track must not stop the others
                 log.exception("track %s", x.key)
                 self._say(f"err:{x.key}:{type(e).__name__}", "TRACK_ERROR", key=x.key, error=f"{type(e).__name__}: {e}"[:300])

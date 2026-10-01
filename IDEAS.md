@@ -27,40 +27,6 @@ The Manager (TradeLab's AI) writes ideas here for making TradeLab better: automa
 **Your decision:** PROPOSED
 -->
 
-### I-012 · 2026-09-30 · BIG · APPROVED
-
-**Problem:** when a strategy or formation is clearly negative (after ≥ 100 trades the whole 90% interval of E is below 0, so it's marked `AVOID`), we only drop or retire it. Nobody checks whether the opposite trade pays. Example: pdh_pdl_sweep, 638 in-sample trades, E −0.24R ±0.11 (costs v1).
-
-**Proposal:** add an "invert" check at the screen tier (docs/EVIDENCE.md, gate `screen.invert`). It fires when a family or formation is clearly negative **and** its loss before costs is clearly bigger than its costs per trade. (Costs are paid on the flipped trades too: E(inverted) ≈ −E(before costs) − costs, so a loser that loses mainly to costs has a losing flip as well.) The Manager or a research job then creates an inverted version: long ↔ short, the stop and target mirrored, the same filters and exits. It is backtested as its own candidate. Its result is never estimated by flipping the sign of R, because swapping the stop and target changes R, and stop moves and trailing don't mirror cleanly. The flip counts as a variant tried in the ledger (FDR) and goes through the decide tier like any new version. The evolver can't invent rules, so an inverted version is a new family (`<base>_inv`, `lineage.origin: invert`). Our formations already have one such pair: the Asian-range breakout and its false-break twin, the "Judas swing".
-
-**Benefit:** a strong, systematic loser can become a winner for the cost of one extra backtest, and dead ends get a second look.
-
-**Effort:** M · **Risk:** medium: costs usually eat the flip, and every flip adds a test to the FDR count. · **Touches:** a research job type or a Manager routine, `strategies/<base>_inv/`, `strategy/validate.py` (the new `origin: invert`, foundation code), the evidence ledger, docs/EVIDENCE.md (the screen tier)
-
-**Po ludzku (PL):** **Co jest nie tak:** gdy strategia wyraźnie traci, tylko ją wyłączamy i nie sprawdzamy, czy odwrotne zagranie (sprzedaż zamiast kupna i odwrotnie) by zarabiało. **Co proponuję:** gdy strategia pewnie traci i jej strata przed kosztami jest wyraźnie większa niż koszty transakcji, automatycznie tworzyć jej odwróconą wersję i testować ją jak każdą nową strategię. **Co grozi, jeśli nic nie zrobimy:** możemy przeoczyć dobre zagranie ukryte w złej strategii. **Co może pójść źle przy zmianie:** koszty (spread, prowizja) płaci się też w odwróconej wersji, więc zwykle ona też traci; każdy taki test dolicza się do liczby prób, przez co wymagania rosną. **Co zyskujemy:** z mocnego przegranego czasem robi się zwycięzca, kosztem jednego testu.
-
-**Your decision:** APPROVED (2026-09-30, the owner: "add it as the next task"). It is T-22 in TODO.md and starts once T-16 has built the ledger.
-
----
-
-### I-011 · 2026-09-30 · BIG · PROPOSED
-
-**Problem:** the evolver's evidence rule checks the parent's own margin: its E must be known to within ±0.1R (95%) before any change is tried. In the first real pass (T-06, 2026-09-30) this refused 6 of 7 families (±0.11R to ±0.37R). But a change is decided by the difference between parent and variant, not by the parent alone. A filter or a one-step tune shares most of its trades and days with the parent, so their difference is known far more precisely than either E. The rule's own words in `control/evolution.yaml` say "a change needs a CI that separates it from the parent by this much".
-
-**Proposal:** keep ≥ 100 parent trades. Replace the gate "the parent's 95% half-width ≤ 0.1R" with "the 95% half-width of the paired, day-clustered difference ≤ 0.1R" (`evolver/stats.difference`, already computed for every variant). It would be checked on each candidate in-sample and again out of sample. Keep everything else: BH over every variant ever tried, the out-of-sample thresholds, the neighbours, the holdout. Measure first: on the costs-v2 pass, how many candidates would pass the new gate, and how their out-of-sample results compare. T-15's 36 months already helps under today's rule.
-
-**Benefit:** families with few trades (index_orb, london_breakout_au) can be tuned when a change is clearly measurable. The rule then measures what it's meant to measure.
-
-**Effort:** S · **Risk:** medium: it changes a statistics rule. For a change that removes many trades the difference is less precise, and the rule is stricter there. For a change that keeps most trades it is looser than today. · **Touches:** `evolver/search.py`, `evolver/stats.py`, docs/EVOLUTION.md §3
-
-**Po ludzku (PL):** **Co jest nie tak:** zanim program spróbuje ulepszyć strategię, sprawdza, czy jej wynik jest znany z dokładnością ±0,1R, a przy naszej zmienności to wymaga 500–1400 transakcji, więc prawie każdą strategię odrzuca. **Co proponuję:** mierzyć dokładność różnicy między starą a nową wersją, a nie samej starej: obie grają prawie te same transakcje w te same dni, więc różnicę widać dużo wyraźniej. **Co grozi, jeśli nic nie zrobimy:** strategie z małą liczbą transakcji nigdy nie zostaną ulepszone. **Co może pójść źle przy zmianie:** dla zmian, które niewiele zmieniają, próg będzie łagodniejszy niż dziś, więc łatwiej przepuścić przypadkowy wynik; resztę zabezpieczeń (poprawka na wiele prób, test na nowszych danych) zostawiamy. **Co zyskujemy:** zasada sprawdza to, co naprawdę decyduje o zmianie.
-
-**Your decision:** SUPERSEDED (2026-09-30): the owner dropped the precision gate and asked for the three-tier evidence system, [docs/EVIDENCE.md](docs/EVIDENCE.md) (T-16 to T-20). The paired difference this item proposes is tier 2's test there.
-
----
-
----
-
 ## Ideas for later
 
 Not proposals yet: moved from TODO.md on 2026-09-30. When one becomes worth building, write it up under **Open** as `PROPOSED`.
@@ -80,6 +46,8 @@ Not proposals yet: moved from TODO.md on 2026-09-30. When one becomes worth buil
 2026-10-04 · I-001 · BIG · REJECTED · separate news-calendar service (you: "later, after Phase 3")
 -->
 
+2026-10-01 · I-012 · BIG · APPROVED → DONE · the strategy inverter (T-22): `screen.invert` on the BRIEF's INVERT line, `tradelab strategy invert` (an `_inv` family, origin invert, counted in the ledger); formations get their inverse tested by the Formationer (T-42); every judged version in results/data/invert.csv (T-43)
+2026-09-30 · I-011 · BIG · SUPERSEDED · the paired-difference evidence rule became tier 2 of the evidence system (docs/EVIDENCE.md, T-16 to T-20)
 2026-10-01 · I-013 · BIG · APPROVED → DONE · (the owner: "do it so it is done professional way", with the backfill rerun) the Formationer's regime is the ATR tercile among the same hour's bars of the previous 60 trading days, earlier bars only; verdicts of the year-tercile study are tested again (`study_v`), each a new FDR trial (T-39; A-12 done). Not built: the optional H4 trend dimension
 2026-10-01 · I-010 · BIG · APPROVED (a) → DONE · the Trader places stop and limit entries like the backtester (T-34): one order reading for both (`strategy/orders.py`), pending at the broker with stops and a safety-net expiry, aged per bar (EXPIRED), replaced by a new signal (REPLACED), a fill seen by the poll becomes a tracked position, pending risk counts in the safety limits, kept across a restart; the demo check is T-38
 2026-10-01 · I-014 · BIG · APPROVED → DONE · `tradelab trader repair-trades` (T-33): every closed trade in the Lab's journal rebuilt from the broker's deals (the Trader's read-only `GET /deals`, the reconciler's own `close_figures`), a dry run listing what differs and the day totals that move; `--write` stores corrections in `trade_fixes` (backup, one at a time), `read.trades` applies them; the real dry run is T-37
