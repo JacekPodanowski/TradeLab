@@ -1,5 +1,10 @@
-variant,family,version,status,scope,n,wr,e,sd,se,days,ci_lo,ci_hi,ci90_hi,pf,dd,e30,cost_r,verdict,retire,shadow_n,e_bracket,e_no_manage
-donchian_trend@v1,donchian_trend,1,champion,general,4,0.0,-1.0633,0.093,,1,,,,0.0,-4.25,,0.0111,n<100,,0,,
-pdh_pdl_sweep@v1,pdh_pdl_sweep,1,champion,general,2,0.0,-1.0277,0.0015,,1,,,,0.0,-2.06,,0.038,n<100,,2,-1.0185,-1.0185
-rsi2_reversion@v1,rsi2_reversion,1,champion,general,6,66.7,0.2929,0.4828,,1,,,,4.23,-0.51,,0.0551,n<100,,0,,
-vwap_reversion@v1,vwap_reversion,1,champion,general,1,100.0,0.4556,,,1,,,,,0.0,,-0.0186,n<100,,1,0.4518,0.4518
+variant,family,version,status,scope,n,wr,e,sd,se,days,ci_lo,ci_hi,ci90_hi,pf,dd,e30,cost_r,verdict,retire,shadow_n,e_bracket,e_no_manage,sd_bracket,sd_no_manage
+donchian_trend@v1,donchian_trend,1,champion,general,7,0.0,-0.9593,0.1972,0.1146,2,-1.6828,-0.2358,-0.2358,0.0,-6.71,,0.0144,n<100,,0,,,,
+ema_pullback@v1,ema_pullback,1,champion,general,5,0.0,-1.0315,0.0274,0.0078,2,-1.0806,-0.9824,-0.9824,0.0,-5.16,,0.0045,n<100,,5,-1.0119,-1.0119,0.0091,0.0091
+index_orb@v1,index_orb,1,champion,general,1,0.0,-0.719,,,1,,,,0.0,-0.72,,-0.025,n<100,,1,-1.006,-0.5024,,
+intraday_momentum@v1,intraday_momentum,1,champion,general,2,0.0,-0.5991,0.7534,,1,,,,0.0,-1.2,,0.0677,n<100,,0,,,,
+pdh_pdl_sweep@v1,pdh_pdl_sweep,1,champion,general,4,50.0,0.4416,1.703,0.8248,2,-4.7658,5.6489,5.6489,1.86,-2.06,,0.0368,n<100,,4,-0.2591,-0.3429,1.5386,1.371
+rsi2_reversion@v1,rsi2_reversion,1,champion,general,12,58.3,-0.0476,0.6868,0.1716,2,-1.1313,1.0361,1.0361,0.84,-2.84,,0.0535,n<100,,0,,,,
+squeeze_breakout@v1,squeeze_breakout,1,champion,general,2,0.0,-1.0223,0.0159,,1,,,,0.0,-2.04,,-0.0128,n<100,,2,-1.0038,-1.0038,0.0006,0.0006
+supertrend_adx@v1,supertrend_adx,1,champion,general,5,0.0,-0.5832,0.2642,,1,,,,0.0,-2.92,,-0.0012,n<100,,0,,,,
+vwap_reversion@v1,vwap_reversion,1,champion,general,1,100.0,0.4556,,,1,,,,,0.0,,-0.0186,n<100,,1,0.4518,0.4518,,

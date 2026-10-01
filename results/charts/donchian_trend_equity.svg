@@ -5,9 +5,9 @@
 <line x1='44' x2='530' y1='40.0' y2='40.0' stroke='#272225' stroke-width='1'/>
 <text x='38' y='44.0' font-size='10' fill='#948A87' text-anchor='end'>0R</text>
 <text x='38' y='44.0' font-size='10' fill='#948A87' text-anchor='end'>+0</text>
-<text x='38' y='236.0' font-size='10' fill='#948A87' text-anchor='end'>-4</text>
-<text x='530' y='252' font-size='10' fill='#948A87' text-anchor='end'>trades → 4</text>
-<polyline points='44.0,40.0 165.5,94.3 287.0,140.6 408.5,186.5 530.0,232.0' fill='none' stroke='#D9826F' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'><title>donchian_trend@v1: -4.3R over 4 trades</title></polyline>
+<text x='38' y='236.0' font-size='10' fill='#948A87' text-anchor='end'>-7</text>
+<text x='530' y='252' font-size='10' fill='#948A87' text-anchor='end'>trades → 7</text>
+<polyline points='44.0,40.0 113.4,74.4 182.9,103.7 252.3,132.8 321.7,161.6 391.1,190.0 460.6,216.0 530.0,232.0' fill='none' stroke='#D9826F' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'><title>donchian_trend@v1: -6.7R over 7 trades</title></polyline>
 <circle cx='530.0' cy='232.0' r='4' fill='#D9826F' stroke='#1C191C' stroke-width='2'/>
-<text x='538' y='236.0' font-size='11' fill='#BDB3AF'>donchian_trend@v1 -4.3R</text>
+<text x='538' y='236.0' font-size='11' fill='#BDB3AF'>donchian_trend@v1 -6.7R</text>
 </svg>

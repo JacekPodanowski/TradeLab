@@ -4,7 +4,7 @@ What the Lab runs, written by lab-sync for cloud sessions (docs/GITHUB.md §3). 
 main; the Lab pulls it within minutes and its workers restart on new src/ by themselves.
 
 - **code:** main @ 4041b14 (the last src/ change)
-- **workers:** lab-sync 4041b14 · research dabf1fb (older: restarts by itself) · analyzer 4041b14
+- **workers:** lab-sync 4041b14 · research 4041b14 · analyzer 4041b14
 - **git:** pull on (every 5 min) · publish on (every 60 min) · reload on new code on
 - **publishes:** results, Z_Communication, formations, strategies, control/portfolio.yaml
 - **last git error:** none
