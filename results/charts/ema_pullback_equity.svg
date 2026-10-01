@@ -6,8 +6,8 @@
 <text x='38' y='44.0' font-size='10' fill='#948A87' text-anchor='end'>0R</text>
 <text x='38' y='44.0' font-size='10' fill='#948A87' text-anchor='end'>+0</text>
 <text x='38' y='236.0' font-size='10' fill='#948A87' text-anchor='end'>-5</text>
-<text x='530' y='252' font-size='10' fill='#948A87' text-anchor='end'>trades → 5</text>
-<polyline points='44.0,40.0 141.2,79.1 238.4,118.4 335.6,157.4 432.8,194.7 530.0,232.0' fill='none' stroke='#D9826F' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'><title>ema_pullback@v1: -5.2R over 5 trades</title></polyline>
-<circle cx='530.0' cy='232.0' r='4' fill='#D9826F' stroke='#1C191C' stroke-width='2'/>
-<text x='538' y='236.0' font-size='11' fill='#BDB3AF'>ema_pullback@v1 -5.2R</text>
+<text x='530' y='252' font-size='10' fill='#948A87' text-anchor='end'>trades → 7</text>
+<polyline points='44.0,40.0 113.4,79.1 182.9,118.4 252.3,157.4 321.7,194.7 391.1,232.0 460.6,163.7 530.0,95.3' fill='none' stroke='#D9826F' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'><title>ema_pullback@v1: -1.5R over 7 trades</title></polyline>
+<circle cx='530.0' cy='95.3' r='4' fill='#D9826F' stroke='#1C191C' stroke-width='2'/>
+<text x='538' y='99.3' font-size='11' fill='#BDB3AF'>ema_pullback@v1 -1.5R</text>
 </svg>

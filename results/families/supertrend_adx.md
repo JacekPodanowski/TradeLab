@@ -3,21 +3,22 @@
 
 ## LINEAGE (live)
 |variant|st|N|WR|E|CI|PF|DD|E30|v|
-|supertrend_adx@v1|★|5|0|-0.58|-|0.0|-2.9|-|n<100|
+|supertrend_adx@v1|★|7|0|-0.70|-|0.0|-4.9|-|n<100|
 
 ## TRACKS (live, by E)
 |variant|track|N|E|CI|v|
 |supertrend_adx@v1|BTCUSD@M15|1|-0.26|-|n<100|
-|supertrend_adx@v1|XTIUSD@M30|1|-0.43|-|n<100|
-|supertrend_adx@v1|XTIUSD@M15|1|-0.60|-|n<100|
 |supertrend_adx@v1|XAUUSD@M15|1|-0.67|-|n<100|
+|supertrend_adx@v1|XTIUSD@M30|2|-0.71|-|n<100|
+|supertrend_adx@v1|XTIUSD@M15|2|-0.79|-|n<100|
 |supertrend_adx@v1|XTIUSD@H1|1|-0.96|-|n<100|
 
 ## EXITS (live)
 |variant|exit|N|avg R|
 |supertrend_adx@v1|OFFLINE_SL|1|-0.96|
 |supertrend_adx@v1|OFFLINE_TRAIL|3|-0.43|
-|supertrend_adx@v1|TRAIL|1|-0.67|
+|supertrend_adx@v1|SL|1|-1.00|
+|supertrend_adx@v1|TRAIL|2|-0.82|
 
 ## MANAGEMENT (live; E and SD of the same trades: real, first bracket untouched, no stop/target moves)
 - (no shadow outcomes yet: the Lab's M1 cache must cover the trades)
@@ -49,4 +50,4 @@
 |supertrend_adx@v1|BTCUSD@H1|3Y|254|-0.09|-0.19..0.00|0.8|OPEN|
 |supertrend_adx@v1|BTCUSD@M30|3Y|458|-0.09|-0.16..-0.03|0.8|AVOID|
 |supertrend_adx@v1|XAUUSD@H1|3Y|194|-0.10|-0.20..+0.01|0.7|OPEN|
-(+6 more → data/backtests.csv)
+(+7 more → data/backtests.csv)

@@ -3,10 +3,12 @@
 
 ## LINEAGE (live)
 |variant|st|N|WR|E|CI|PF|DD|E30|v|
-|ema_pullback@v1|★|5|0|-1.03|-1.08..-0.98|0.0|-5.2|-|n<100|
+|ema_pullback@v1|★|7|29|-0.21|-1.73..+1.30|0.7|-5.2|-|n<100|
 
 ## TRACKS (live, by E)
 |variant|track|N|E|CI|v|
+|ema_pullback@v1|EURUSD@M30|1|+1.84|-|n<100|
+|ema_pullback@v1|EURUSD@M15|1|+1.83|-|n<100|
 |ema_pullback@v1|NAS100@M15|2|-1.03|-1.18..-0.87|n<100|
 |ema_pullback@v1|BTCUSD@M15|2|-1.03|-|n<100|
 |ema_pullback@v1|BTCUSD@H1|1|-1.05|-|n<100|
@@ -15,10 +17,11 @@
 |variant|exit|N|avg R|
 |ema_pullback@v1|OFFLINE_SL|2|-1.05|
 |ema_pullback@v1|SL|3|-1.02|
+|ema_pullback@v1|TP|2|+1.84|
 
 ## MANAGEMENT (live; E and SD of the same trades: real, first bracket untouched, no stop/target moves)
 |variant|N|E real|E bracket|E no-manage|SD real|SD bracket|SD no-manage|
-|ema_pullback@v1|5|-1.03|-1.01|-1.01|+0.03|+0.01|+0.01|
+|ema_pullback@v1|7|-0.21|-0.20|-0.20|+1.40|+1.39|+1.39|
 
 ![equity](../charts/ema_pullback_equity.svg) ![hours](../charts/ema_pullback_hours.svg)
 
@@ -47,4 +50,4 @@
 |ema_pullback@v1|EURUSD@M30|1Y|164|-0.09|-0.25..+0.07|0.9|OPEN|
 |ema_pullback@v1|XTIUSD@H1|1Y|133|-0.10|-0.25..+0.06|0.8|OPEN|
 |ema_pullback@v1|NAS100@H1|1Y|116|-0.10|-0.27..+0.07|0.8|OPEN|
-(+10 more → data/backtests.csv)
+(+11 more → data/backtests.csv)

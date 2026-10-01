@@ -5,9 +5,9 @@
 <line x1='44' x2='530' y1='40.0' y2='40.0' stroke='#272225' stroke-width='1'/>
 <text x='38' y='44.0' font-size='10' fill='#948A87' text-anchor='end'>0R</text>
 <text x='38' y='44.0' font-size='10' fill='#948A87' text-anchor='end'>+0</text>
-<text x='38' y='236.0' font-size='10' fill='#948A87' text-anchor='end'>-3</text>
-<text x='530' y='252' font-size='10' fill='#948A87' text-anchor='end'>trades → 5</text>
-<polyline points='44.0,40.0 141.2,68.0 238.4,84.9 335.6,147.8 432.8,187.6 530.0,232.0' fill='none' stroke='#D9826F' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'><title>supertrend_adx@v1: -2.9R over 5 trades</title></polyline>
+<text x='38' y='236.0' font-size='10' fill='#948A87' text-anchor='end'>-5</text>
+<text x='530' y='252' font-size='10' fill='#948A87' text-anchor='end'>trades → 7</text>
+<polyline points='44.0,40.0 113.4,56.7 182.9,66.7 252.3,104.2 321.7,127.9 391.1,154.4 460.6,192.6 530.0,232.0' fill='none' stroke='#D9826F' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'><title>supertrend_adx@v1: -4.9R over 7 trades</title></polyline>
 <circle cx='530.0' cy='232.0' r='4' fill='#D9826F' stroke='#1C191C' stroke-width='2'/>
-<text x='538' y='236.0' font-size='11' fill='#BDB3AF'>supertrend_adx@v1 -2.9R</text>
+<text x='538' y='236.0' font-size='11' fill='#BDB3AF'>supertrend_adx@v1 -4.9R</text>
 </svg>

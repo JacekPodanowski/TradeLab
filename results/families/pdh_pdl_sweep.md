@@ -3,23 +3,24 @@
 
 ## LINEAGE (live)
 |variant|st|N|WR|E|CI|PF|DD|E30|v|
-|pdh_pdl_sweep@v1|★|4|50|+0.44|-4.77..+5.65|1.9|-2.1|-|n<100|
+|pdh_pdl_sweep@v1|★|5|40|+0.15|-1.79..+2.08|1.2|-2.1|-|n<100|
 
 ## TRACKS (live, by E)
 |variant|track|N|E|CI|v|
 |pdh_pdl_sweep@v1|EURUSD@M15|1|+1.73|-|n<100|
 |pdh_pdl_sweep@v1|XAUUSD@M5|2|+0.53|-9.31..+10.37|n<100|
 |pdh_pdl_sweep@v1|XAUUSD@M15|1|-1.03|-|n<100|
+|pdh_pdl_sweep@v1|GBPUSD@M15|1|-1.03|-|n<100|
 
 ## EXITS (live)
 |variant|exit|N|avg R|
 |pdh_pdl_sweep@v1|FLATTEN|1|+1.73|
-|pdh_pdl_sweep@v1|SL|2|-1.03|
+|pdh_pdl_sweep@v1|SL|3|-1.03|
 |pdh_pdl_sweep@v1|TP|1|+2.09|
 
 ## MANAGEMENT (live; E and SD of the same trades: real, first bracket untouched, no stop/target moves)
 |variant|N|E real|E bracket|E no-manage|SD real|SD bracket|SD no-manage|
-|pdh_pdl_sweep@v1|4|+0.44|-0.26|-0.34|+1.70|+1.54|+1.37|
+|pdh_pdl_sweep@v1|5|+0.15|-0.41|-0.48|+1.62|+1.38|+1.23|
 
 ![equity](../charts/pdh_pdl_sweep_equity.svg) ![hours](../charts/pdh_pdl_sweep_hours.svg)
 
