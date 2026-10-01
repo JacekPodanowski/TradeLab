@@ -1,17 +1,16 @@
 # Formations: the Formationer's verdicts
 
-needs_more_data 15 · rejected 19
+needs_more_data 14 · rejected 20
 
 Excess = the move in the claimed direction vs the baseline, in ATR; q = Benjamini-Hochberg over every test ever run. Backtest = the claim as a trade after costs. Rules: src/tradelab/formations/run.py.
 
-| formation | status | events | excess ATR | 95% CI | q | backtest E | why |
+| formation | status | events | excess ATR | 90% CI | q | backtest E | why |
 |---|---|---|---|---|---|---|---|
 | [nas100_orb_breakout](nas100_orb_breakout.md) | needs_more_data | 2565 | +0.438 | [+0.093, +0.782] | 0.1043 | - | inconclusive: excess +0.44 ATR, q 0.104 |
 | [nas100_opening_gap_fill](nas100_opening_gap_fill.md) | needs_more_data | 1276 | -0.268 | [-0.816, +0.280] | 1.0000 | - | inconclusive: excess -0.27 ATR, q 1.000 |
 | [pwh_pwl_sweep_reversal](pwh_pwl_sweep_reversal.md) | needs_more_data | 5258 | +0.246 | [-0.043, +0.534] | 0.3199 | - | inconclusive: excess +0.25 ATR, q 0.320 |
-| [atr_spike_mean_reversion](atr_spike_mean_reversion.md) | needs_more_data | 168 | -0.133 | [-0.539, +0.274] | 1.0000 | - | inconclusive: excess -0.13 ATR, q 1.000 |
 | [double_bottom_top](double_bottom_top.md) | needs_more_data | 4407 | +0.126 | [+0.019, +0.233] | 0.2311 | - | inconclusive: excess +0.13 ATR, q 0.231 |
-| [asian_range_judas_swing](asian_range_judas_swing.md) | needs_more_data | 9447 | +0.103 | [-0.034, +0.240] | 0.8136 | - | inconclusive: excess +0.10 ATR, q 0.814 |
+| [asian_range_judas_swing](asian_range_judas_swing.md) | needs_more_data | 9447 | +0.102 | [-0.013, +0.217] | 0.3673 | - | inconclusive: excess +0.10 ATR, q 0.367 |
 | [xtiusd_eia_reaction_continuation](xtiusd_eia_reaction_continuation.md) | needs_more_data | 373 | +0.062 | [-0.188, +0.313] | 0.8449 | - | inconclusive: excess +0.06 ATR, q 0.845 |
 | [fx_weekend_gap_fill](fx_weekend_gap_fill.md) | needs_more_data | 321 | -0.052 | [-1.394, +1.290] | 1.0000 | - | inconclusive: excess -0.05 ATR, q 1.000 |
 | [month_end_fix_reversal](month_end_fix_reversal.md) | needs_more_data | 352 | -0.051 | [-0.243, +0.140] | 1.0000 | - | inconclusive: excess -0.05 ATR, q 1.000 |
@@ -23,8 +22,9 @@ Excess = the move in the claimed direction vs the baseline, in ATR; q = Benjamin
 | [turtle_soup_orb_fail_nas100](turtle_soup_orb_fail_nas100.md) | needs_more_data | 3110 | +0.001 | [-0.122, +0.124] | 1.0000 | - | inconclusive: excess +0.00 ATR, q 1.000 |
 | [nas100_opex_pin](nas100_opex_pin.md) | rejected | 143 | -0.987 | [-1.653, -0.321] | 0.0657 | - | no edge: excess -0.99 ATR, 95% CI top -0.32 < 0.1 |
 | [usdjpy_gotobi_prefix_rise](usdjpy_gotobi_prefix_rise.md) | rejected | 713 | +0.606 | [+0.266, +0.945] | 0.0057 | -0.498R | edge +0.61 ATR (q 0.006) doesn't pay: -0.50R after costs |
+| [atr_spike_mean_reversion](atr_spike_mean_reversion.md) | rejected | 141 | -0.291 | [-0.610, +0.028] | 0.3461 | - | no edge: excess -0.29 ATR, 90% CI top +0.03 < 0.1 |
 | [btc_weekend_monday_fade](btc_weekend_monday_fade.md) | rejected | 291 | -0.259 | [-0.501, -0.017] | 0.2880 | - | no edge: excess -0.26 ATR, 95% CI top -0.02 < 0.1 |
-| [asian_range_london_breakout](asian_range_london_breakout.md) | rejected | 13726 | -0.119 | [-0.240, +0.001] | 0.3779 | - | no edge: excess -0.12 ATR, 95% CI top +0.00 < 0.1 |
+| [asian_range_london_breakout](asian_range_london_breakout.md) | rejected | 13726 | -0.120 | [-0.221, -0.019] | 0.1715 | - | no edge: excess -0.12 ATR, 90% CI top -0.02 < 0.1 |
 | [nas100_last_half_hour_momentum](nas100_last_half_hour_momentum.md) | rejected | 6691 | -0.044 | [-0.102, +0.013] | 0.5521 | - | no edge: excess -0.04 ATR, 95% CI top +0.01 < 0.1 |
 | [engulfing_at_extreme](engulfing_at_extreme.md) | rejected | 32035 | -0.040 | [-0.072, -0.008] | 0.1891 | - | no edge: excess -0.04 ATR, 95% CI top -0.01 < 0.1 |
 | [inside_bar_breakout](inside_bar_breakout.md) | rejected | 103594 | -0.030 | [-0.045, -0.016] | 0.0017 | - | no edge: excess -0.03 ATR, 95% CI top -0.02 < 0.1 |

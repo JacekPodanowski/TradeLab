@@ -1,14 +1,14 @@
-# BACKFILL  2026-10-01 13:47 UTC
-cells 316: done 6, failed 4, held 154, stale 152
+# BACKFILL  2026-10-01 13:53 UTC
+cells 316: done 24, failed 4, held 154, stale 134
 engine: ready
 read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge shows only when the interval stays above 0; ! = data warning (below); 5Y/10Y run only where 3Y is promising (held = waiting for 3Y, skipped = 3Y not promising); stale = done under an older cost model, running again under costs v2
 
 | strategy | 1Y | 3Y | 5Y | 10Y |
 |---|---|---|---|---|
 | donchian_trend@v1 | -42.1R 1600tr (-0.03R/tr ±0.07) | 0/6 stale | 0/6 held | 0/6 failed |
-| ema_pullback@v1 | 0/15 stale | 0/15 stale | 0/15 held | 0/15 failed |
-| index_orb@v1 | 0/1 stale | 0/1 stale | 0/1 held | 0/1 held |
-| intraday_momentum@v1 | 0/3 stale | 0/3 stale | 0/3 held | 0/3 held |
+| ema_pullback@v1 | -260.6R 3241tr (-0.08R/tr ±0.04) | 0/15 stale | 0/15 held | 0/15 failed |
+| index_orb@v1 | +17.8R 172tr (+0.10R/tr ±0.24) | 0/1 stale | 0/1 held | 0/1 held |
+| intraday_momentum@v1 | 2/3 stale | 0/3 stale | 0/3 held | 0/3 held |
 | london_breakout@v1 | 0/6 stale | 0/6 stale | 0/6 held | 0/6 held |
 | london_breakout_au@v1 | 0/2 stale | 0/2 stale | 0/2 held | 0/2 held |
 | pdh_pdl_sweep@v1 | 0/6 stale | 0/6 stale | 0/6 held | 0/6 held |

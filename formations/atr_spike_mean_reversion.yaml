@@ -22,16 +22,17 @@ detect:
   long:  "cross_above(atr_fast, $spike_mult * atr_slow) and close < open"
   short: "cross_above(atr_fast, $spike_mult * atr_slow) and close > open"
 claim: {horizon: "2d", direction: with, move_atr: 0.5}
-status: needs_more_data
+status: rejected
 results:
   tested: '2026-10-01'
+  study_v: 2
   period: 2016-04 .. 2026-04
-  events: 168
-  excess_atr: -0.133
-  ci95: [-0.539, 0.274]
-  p: 0.51983
-  q: 1.0
-  hit: 0.768
-  baseline_hit: 0.754
-  why: 'inconclusive: excess -0.13 ATR, q 1.000'
+  events: 141
+  excess_atr: -0.291
+  ci: [-0.61, 0.028]
+  p: 0.13361
+  q: 0.3461
+  hit: 0.759
+  baseline_hit: 0.756
+  why: 'no edge: excess -0.29 ATR, 90% CI top +0.03 < 0.1'
   report: results/formations/atr_spike_mean_reversion.md

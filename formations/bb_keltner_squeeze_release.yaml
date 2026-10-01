@@ -23,7 +23,7 @@ detect:
   long:  "sq.fired and sq.bars_on[1] >= $min_squeeze_bars and close > bb.upper"
   short: "sq.fired and sq.bars_on[1] >= $min_squeeze_bars and close < bb.lower"
 claim: {horizon_bars: 5, direction: with, move_atr: 2.0, probability: 0.5}
-status: rejected
+status: testing
 results:
   tested: '2026-10-01'
   period: 2016-04 .. 2026-04
