@@ -23,13 +23,20 @@ claim: {horizon: "1h", direction: with, move_atr: 0.5}
 status: rejected
 results:
   tested: '2026-10-01'
+  study_v: 2
   period: 2016-04 .. 2026-04
-  events: 35695
-  excess_atr: 0.023
-  ci95: [0.002, 0.044]
-  p: 0.03029
-  q: 0.1186
+  events: 35671
+  excess_atr: 0.024
+  ci: [0.007, 0.042]
+  p: 0.02195
+  q: 0.0936
   hit: 0.754
   baseline_hit: 0.711
-  why: 'no edge: excess +0.02 ATR, 95% CI top +0.04 < 0.1'
+  backtest:
+    trades: 44417
+    e_r: -0.198
+    ci: [-0.204, -0.192]
+    pf: 0.51
+    total_r: -8790.6
+  why: 'edge +0.02 ATR (q 0.094) doesn''t pay: -0.20R after costs'
   report: results/formations/wide_range_bar_followthrough.md

@@ -26,13 +26,14 @@ claim: {horizon: "2h", direction: with, move_atr: 1.0}
 status: needs_more_data
 results:
   tested: '2026-10-01'
+  study_v: 2
   period: 2016-04 .. 2026-04
   events: 3110
   excess_atr: 0.001
-  ci95: [-0.122, 0.124]
-  p: 0.99
-  q: 1.0
+  ci: [-0.102, 0.104]
+  p: 0.98761
+  q: 0.99
   hit: 0.784
-  baseline_hit: 0.789
-  why: 'inconclusive: excess +0.00 ATR, q 1.000'
+  baseline_hit: 0.79
+  why: 'inconclusive: excess +0.00 ATR, q 0.990'
   report: results/formations/turtle_soup_orb_fail_nas100.md

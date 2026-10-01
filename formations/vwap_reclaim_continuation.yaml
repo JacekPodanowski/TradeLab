@@ -25,13 +25,14 @@ claim: {horizon: "1h", direction: with, move_atr: 0.5}
 status: rejected
 results:
   tested: '2026-10-01'
+  study_v: 2
   period: 2016-04 .. 2026-04
   events: 15903
-  excess_atr: 0.015
-  ci95: [-0.014, 0.045]
-  p: 0.31643
-  q: 0.7436
+  excess_atr: 0.016
+  ci: [-0.009, 0.04]
+  p: 0.29714
+  q: 0.6603
   hit: 0.768
   baseline_hit: 0.76
-  why: 'no edge: excess +0.02 ATR, 95% CI top +0.04 < 0.1'
+  why: 'no edge: excess +0.02 ATR, 90% CI top +0.04 < 0.1'
   report: results/formations/vwap_reclaim_continuation.md

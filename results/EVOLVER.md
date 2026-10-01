@@ -4,7 +4,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 R per trade; d = the variant minus its parent on the same trades.
 
 - **waits:** no
-- **searching:** S-0027 squeeze_breakout@v1, stage screen, since 2026-10-01T20:07, 43 backtests (30 from backfill cells), 165 queued
+- **searching:** S-0027 squeeze_breakout@v1, stage candidates, since 2026-10-01T20:07, 236 backtests (30 from backfill cells), 30 queued
 
 ## Last search per family
 
@@ -59,14 +59,14 @@ R per trade; d = the variant minus its parent on the same trades.
 
 no search has reached out of sample yet
 
-## Candidates of the latest search (S-0026)
+## Candidates of the latest search (S-0027)
 
-registry rows: screened 8, candidate 5; the first in order:
-- X-00150 screened rsi_high 90→89: d +0.000, p 0.45
-- X-00151 screened time_exit 8h→4h: d +0.000, p 0.49
-- X-00152 screened time_exit 8h→12h: d +0.000, p 0.16
-- X-00153 screened -GBPUSD@M30: d -0.000, p 0.5
-- X-00154 screened rsi_high 90→91: d -0.000, p 0.51
-- X-00155 screened -EURUSD@M30: d -0.000, p 0.52
-- X-00156 screened +london_ny_only: d -0.007, p 0.88
-- X-00157 screened sl_atr 2.0→1.75: d -0.014, p 1
+registry rows: screened 8; the first in order:
+- X-00163 screened kc_mult 1.5→2.0: d +0.008, p 0.43
+- X-00164 screened rr 2.0→1.5: d +0.004, p 0.42
+- X-00165 screened rr 2.0→2.5: d +0.002, p 0.44
+- X-00166 screened +mom_l: d +0.000, p 1
+- X-00167 screened +mom_s: d +0.000, p 1
+- X-00168 screened sl_atr 1.5→1.25: d -0.013, p 0.71
+- X-00169 screened kc_mult 1.5→1.25: d -0.038, p 0.74
+- X-00170 screened min_squeeze_bars 6→10: d -0.041, p 0.87

@@ -1,0 +1,40 @@
+# Written by the Formationer: the inverse of nr7_breakout (its event study moved against its claim).
+# Rewritten whenever nr7_breakout is tested; change nr7_breakout, not this file.
+formation: '1'
+id: nr7_breakout_inverse
+name: NR7 narrow-range bar breakout (Crabel) (inverse)
+kind: breakout
+source: {type: inverted, ref: nr7_breakout, summary: 'The opposite of nr7_breakout: its event study moved against
+    its claim (2026-10-01). Written and tested by the Formationer together with it, never on its own.'}
+description: 'The previous bar has the smallest high-low range of the last 7 bars; the current bar closes beyond
+  it.
+
+  '
+market:
+  symbols: [XAUUSD, NAS100, EURUSD, GBPUSD, USDJPY, BTCUSD, XTIUSD]
+  timeframes: [M15, H1]
+params: {n: 7}
+indicators:
+  atr: {fn: atr, length: 14}
+detect: {long: '(high[1] - low[1]) <= lowest(high - low, $n)[1] and close > high[1]', short: '(high[1] - low[1])
+    <= lowest(high - low, $n)[1] and close < low[1]'}
+claim: {horizon_bars: 10, direction: against, move_atr: 1.0}
+status: rejected
+results:
+  tested: '2026-10-01'
+  study_v: 2
+  inverted_from: nr7_breakout
+  period: 2016-04 .. 2026-04
+  events: 138965
+  excess_atr: 0.023
+  ci: [0.013, 0.033]
+  p: 9.0e-05
+  q: 0.001
+  backtest:
+    trades: 149368
+    e_r: -0.207
+    ci: [-0.212, -0.202]
+    pf: 0.62
+    total_r: -30920.1
+  why: 'edge +0.02 ATR (q 0.001) doesn''t pay: -0.21R after costs'
+  report: results/formations/nr7_breakout_inverse.md

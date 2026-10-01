@@ -29,19 +29,20 @@ claim: {horizon: "55m", direction: with, move_atr: 1.0}
 status: rejected
 results:
   tested: '2026-10-01'
+  study_v: 2
   period: 2016-04 .. 2026-04
   events: 713
-  excess_atr: 0.606
-  ci95: [0.266, 0.945]
-  p: 0.00049
-  q: 0.0057
+  excess_atr: 0.599
+  ci: [0.315, 0.884]
+  p: 0.00055
+  q: 0.0054
   hit: 0.804
-  baseline_hit: 0.741
+  baseline_hit: 0.742
   backtest:
     trades: 713
     e_r: -0.498
-    ci95: [-0.566, -0.431]
+    ci: [-0.555, -0.442]
     pf: 0.29
     total_r: -355.4
-  why: 'edge +0.61 ATR (q 0.006) doesn''t pay: -0.50R after costs'
+  why: 'edge +0.60 ATR (q 0.005) doesn''t pay: -0.50R after costs'
   report: results/formations/usdjpy_gotobi_prefix_rise.md

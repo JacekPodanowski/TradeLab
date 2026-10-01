@@ -22,17 +22,18 @@ detect:
   long:  "lowest(low, $lookback) < pd.low and pd.low - lowest(low, $lookback) < $max_sweep_atr * atr and close > pd.low and close > open"
   short: "highest(high, $lookback) > pd.high and highest(high, $lookback) - pd.high < $max_sweep_atr * atr and close < pd.high and close < open"
 claim: {horizon: "4h", direction: with, move_atr: 1.0, probability: 0.55}
-status: needs_more_data
+status: rejected
 results:
   tested: '2026-10-01'
+  study_v: 2
   period: 2016-04 .. 2026-04
   events: 26831
-  excess_atr: 0.03
-  ci95: [-0.048, 0.107]
-  p: 0.45309
-  q: 1.0
+  excess_atr: 0.028
+  ci: [-0.037, 0.093]
+  p: 0.47302
+  q: 0.7996
   hit: 0.737
   baseline_hit: 0.736
   claimed_hit: 0.55
-  why: 'inconclusive: excess +0.03 ATR, q 1.000'
+  why: 'no edge: excess +0.03 ATR, 90% CI top +0.09 < 0.1'
   report: results/formations/pdh_sweep_reversal.md

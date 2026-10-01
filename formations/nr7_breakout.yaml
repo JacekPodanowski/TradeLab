@@ -23,14 +23,16 @@ claim: {horizon_bars: 10, direction: with, move_atr: 1.0, probability: 0.5}
 status: rejected
 results:
   tested: '2026-10-01'
+  study_v: 2
   period: 2016-04 .. 2026-04
-  events: 139211
-  excess_atr: -0.024
-  ci95: [-0.036, -0.013]
-  p: 4.0e-05
-  q: 0.0011
+  events: 138965
+  excess_atr: -0.023
+  ci: [-0.033, -0.013]
+  p: 9.0e-05
+  q: 0.001
   hit: 0.532
-  baseline_hit: 0.552
+  baseline_hit: 0.551
   claimed_hit: 0.5
-  why: 'no edge: excess -0.02 ATR, 95% CI top -0.01 < 0.1'
+  why: 'moves the other way: excess -0.02 ATR (q 0.001); the inverse nr7_breakout_inverse: rejected'
   report: results/formations/nr7_breakout.md
+  inverse: {id: nr7_breakout_inverse, status: rejected, file: formations/nr7_breakout_inverse.yaml}

@@ -24,14 +24,15 @@ claim: {horizon_bars: 5, direction: with, move_atr: 0.5, probability: 0.5}
 status: rejected
 results:
   tested: '2026-10-01'
+  study_v: 2
   period: 2016-04 .. 2026-04
-  events: 20456
-  excess_atr: -0.022
-  ci95: [-0.053, 0.01]
-  p: 0.17353
-  q: 0.4798
+  events: 20434
+  excess_atr: -0.021
+  ci: [-0.047, 0.005]
+  p: 0.18846
+  q: 0.4112
   hit: 0.75
   baseline_hit: 0.727
   claimed_hit: 0.5
-  why: 'no edge: excess -0.02 ATR, 95% CI top +0.01 < 0.1'
+  why: 'no edge: excess -0.02 ATR, 90% CI top +0.01 < 0.1'
   report: results/formations/pin_bar_rejection.md

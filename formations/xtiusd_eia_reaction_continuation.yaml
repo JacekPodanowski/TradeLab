@@ -26,13 +26,14 @@ claim: {horizon: "2h", direction: with, move_atr: 0.5}
 status: needs_more_data
 results:
   tested: '2026-10-01'
+  study_v: 2
   period: 2016-04 .. 2026-04
-  events: 373
-  excess_atr: 0.062
-  ci95: [-0.188, 0.313]
-  p: 0.62473
-  q: 0.8449
-  hit: 0.826
-  baseline_hit: 0.815
-  why: 'inconclusive: excess +0.06 ATR, q 0.845'
+  events: 372
+  excess_atr: 0.065
+  ci: [-0.146, 0.275]
+  p: 0.61292
+  q: 0.8599
+  hit: 0.825
+  baseline_hit: 0.814
+  why: 'inconclusive: excess +0.06 ATR, q 0.860'
   report: results/formations/xtiusd_eia_reaction_continuation.md

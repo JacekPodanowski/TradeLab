@@ -3,28 +3,28 @@
 Round-number ($50) rejection in gold (reversal). Claim: with the detected side, 0.5 ATR within 2h.
 Tracks: XAUUSD × M15, H1. Tested 2026-10-01, period 2016-04 .. 2026-04 (the 6-month holdout untouched).
 
-**Verdict:** rejected: no edge: excess +0.00 ATR, 95% CI top +0.06 < 0.1
+**Verdict:** rejected: no edge: excess +0.01 ATR, 90% CI top +0.06 < 0.1
 
 ## Event study
 
-Excess = the move to the horizon's close in the claimed direction, in ATR, minus the baseline's move (bars of the same track at the same local hour and ATR tercile of that hour in the year). Day-clustered errors.
+Excess = the move to the horizon's close in the claimed direction, in ATR, minus the baseline's move (bars of the same track at the same local hour and ATR tercile of that hour over the previous 60 trading days, earlier bars only). Day-clustered errors.
 
-| group | events | days | excess ATR | 95% CI | p |
+| group | events | days | excess ATR | 90% CI | p |
 |---|---|---|---|---|---|
-| **all** | 3049 | 939 | +0.004 | [-0.057, +0.065] | 0.9045 |
-| high | 1535 | 536 | +0.039 | [-0.034, +0.112] | 0.2912 |
-| low | 583 | 267 | -0.094 | [-0.254, +0.066] | 0.2482 |
-| mid | 931 | 440 | +0.007 | [-0.114, +0.128] | 0.9114 |
-| long | 1557 | 729 | +0.037 | [-0.057, +0.130] | 0.4440 |
-| short | 1492 | 709 | -0.031 | [-0.131, +0.069] | 0.5482 |
-| 1st half | 1524 | 533 | +0.015 | [-0.072, +0.102] | 0.7402 |
-| 2nd half | 1525 | 406 | -0.007 | [-0.094, +0.079] | 0.8699 |
-| XAUUSD@H1 | 1159 | 715 | +0.042 | [-0.016, +0.099] | 0.1589 |
-| XAUUSD@M15 | 1890 | 865 | -0.019 | [-0.102, +0.063] | 0.6426 |
+| **all** | 3043 | 939 | +0.005 | [-0.046, +0.057] | 0.8676 |
+| high | 1580 | 548 | +0.003 | [-0.056, +0.063] | 0.9229 |
+| low | 614 | 290 | -0.118 | [-0.249, +0.014] | 0.1415 |
+| mid | 849 | 417 | +0.097 | [-0.010, +0.205] | 0.1361 |
+| long | 1554 | 730 | +0.062 | [-0.017, +0.141] | 0.1936 |
+| short | 1489 | 709 | -0.054 | [-0.139, +0.030] | 0.2914 |
+| 1st half | 1521 | 533 | +0.015 | [-0.058, +0.089] | 0.7359 |
+| 2nd half | 1522 | 406 | -0.005 | [-0.077, +0.068] | 0.9166 |
+| XAUUSD@H1 | 1153 | 712 | +0.044 | [-0.005, +0.093] | 0.1359 |
+| XAUUSD@M15 | 1890 | 865 | -0.018 | [-0.088, +0.051] | 0.6605 |
 
-Reached 0.5 ATR: 65% of events vs 64% baseline (excess +0.004, 95% CI [-0.013, +0.020]).
-FDR: p 0.9045, BH q 1.0000 over 47 tests (every formation ever tested, the untested at p = 1).
-Detected on 3604 bars of 313505; 3049 events after the no-overlap rule.
+Reached 0.5 ATR: 65% of events vs 64% baseline (excess +0.005, 90% CI [-0.009, +0.019]).
+FDR: p 0.8676, BH q 0.9562 over 74 tests (every formation ever tested, the untested at p = 1).
+Detected on 3597 bars of 313505; 3043 events after the no-overlap rule.
 
 ## Mini-backtest
 

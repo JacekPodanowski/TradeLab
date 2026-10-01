@@ -24,13 +24,14 @@ claim: {horizon: "2h", direction: with, move_atr: 0.5}
 status: rejected
 results:
   tested: '2026-10-01'
+  study_v: 2
   period: 2016-04 .. 2026-04
-  events: 3049
-  excess_atr: 0.004
-  ci95: [-0.057, 0.065]
-  p: 0.90451
-  q: 1.0
-  hit: 0.646
+  events: 3043
+  excess_atr: 0.005
+  ci: [-0.046, 0.057]
+  p: 0.86757
+  q: 0.9562
+  hit: 0.647
   baseline_hit: 0.642
-  why: 'no edge: excess +0.00 ATR, 95% CI top +0.06 < 0.1'
+  why: 'no edge: excess +0.01 ATR, 90% CI top +0.06 < 0.1'
   report: results/formations/round_number_reaction_gold.md
