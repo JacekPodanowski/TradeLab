@@ -10,3 +10,6 @@ backups/
 vendor/
 *.egg-info/
 deploy/trader/.env
+
+# Claude Code: this PC's own permissions (the local agent's demo Trader rules)
+.claude/settings.local.json

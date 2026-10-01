@@ -23,9 +23,6 @@
 ### Switch on the Manager's routine
 [GITHUB.md §4](docs/GITHUB.md#4-the-managers-routine-the-gate-and-auto-merge-t-09), steps 1–4: the routine (prompt `agent/prompts/manager.md`, Opus high, 00:07 UTC, API trigger), the two repo secrets, auto-merge + a `main` ruleset requiring `ci / tests` with your admin role and the Claude app on its bypass list (so the Lab and cloud sessions can still push), the `manager` label. The Lab's publishing and pulling are on and checked (T-36). Step 1 is prepared: the routine "TradeLab Manager (deep review)" (https://claude.ai/code/routines/trig_01LSjFFVTdyQGhLpjeMxvZuF: the prompt, Opus 5.5, daily 00:07 UTC) exists **disabled**; on its page add the API trigger (and effort high), then enable it once the secrets are in. Steps 2–4 (secrets, ruleset, label) need your GitHub admin access, and nobody has looked at the Actions tab yet: check that the `lab: …` pushes start no `ci` run and that `brain-gate` runs on a pushed BRIEF.
 
-### Repair two trade rows, or not (T-37)
-The dry run of `tradelab trader repair-trades` on the real journal: 39 closed trades checked, 2 differ, only in the 4th decimal of R (donchian_trend BTCUSD −1.0254 → −1.0253, ema_pullback BTCUSD −1.0007 → −1.0006: rounding), 0 without deals at the broker, 0 failed, no day's total moves visibly. Say "write" and the local agent runs `--write` (a backup first), or leave them.
-
 ### Let the local agent drive the demo Trader for the stop-order check (T-38)
 The permission check stopped T-38 mid-way: it treats commands against the Trader as a production deploy. The setup was rolled back (the Trader is on its original bundle, no order was placed). Allow those Trader commands for the local agent (or run the steps yourself) and T-38 can run.
 
@@ -112,7 +109,7 @@ Done: one History line for T-31 with what was dropped, specialized or refused (a
 
 ## History
 
-2026-10-01 · T-37 · SMALL · DONE (local; write waits for the owner) · repair-trades dry run: 39 checked, 2 differ (R in the 4th decimal), 0 without deals, 0 failed
+2026-10-01 · T-37 · SMALL · DONE (local) · repair-trades: 39 checked, 2 differ (R in the 4th decimal), 0 without deals, 0 failed; written (owner: demo), second dry run 0 differ
 2026-10-01 · T-28 · SMALL · DONE (local) · research/analyzer on new code, Trader rebuilt (T-26/T-33/T-34 code); ledger 147 rows, BRIEF `EVIDENCE eta 3 | finding α 0.1 | forward 0/0`; MANAGEMENT has the SD columns; DRAFT - TL-3 started (first costs-v2 numbers + the regime FIX)
 2026-10-01 · T-40 · SMALL · DONE (local) · costs-v2 rerun of 152 stale cells in ~60 min (≈150 cells/h, 6 then 4 side by side, ~580% CPU at 6, memory steady), 1Y/3Y done, evolver no longer waits; 4 old BTCUSD 10Y failures (adx on months before BTC's first bar) fixed and retried; `*.costs_v1.json` kept; no inverse formation yet (inside_bar_breakout's inverse passed decide, backtest running)
 2026-10-01 · T-36 · SMALL · DONE (local) · Docker suite green (680), first publish (results/LAB.md), publish+pull on; a remote push reached all 3 workers in 4 min 23 s; straight log, ahead/behind 0, no GIT_FAILED; fixed LAB.md committing every hour (names the last src/ change); backfill+evolver now 4 workers (owner)
