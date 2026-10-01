@@ -20,4 +20,16 @@ detect:
   long:  "high - low > $range_mult * atr[1] and close > open and close - low > 0.6 * (high - low)"
   short: "high - low > $range_mult * atr[1] and close < open and high - close > 0.6 * (high - low)"
 claim: {horizon: "1h", direction: with, move_atr: 0.5}
-status: untested
+status: rejected
+results:
+  tested: '2026-10-01'
+  period: 2016-04 .. 2026-04
+  events: 35695
+  excess_atr: 0.023
+  ci95: [0.002, 0.044]
+  p: 0.03029
+  q: 0.1186
+  hit: 0.754
+  baseline_hit: 0.711
+  why: 'no edge: excess +0.02 ATR, 95% CI top +0.04 < 0.1'
+  report: results/formations/wide_range_bar_followthrough.md
