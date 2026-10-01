@@ -1,5 +1,5 @@
 # Research mode: when heavy research (jobs, evolution, backfill) may run in the Lab.
-# Written by the web panel (Research page), by `tradelab research ...`, by you or by the Manager.
+# Written by the web panel (Research page), by `tradelab research ...`, by you or by the AI agent.
 # Priority: override > one-off window > recurring window > default. Times are local to `timezone`.
 # default: on = always working in the background unless paused | off = only inside windows.
 # A window's `state` defaults to the opposite of `default` (with default on, windows are quiet hours).
@@ -11,4 +11,4 @@ timezone: Europe/Warsaw
 default: "on"
 windows: []
 once: []
-override: null
+override: {state: "off", until: "2026-10-01T17:34"}
