@@ -4,16 +4,16 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 R per trade; d = the variant minus its parent on the same trades.
 
 - **waits:** no
-- **searching:** S-0020 ema_pullback@v1, stage candidates, since 2026-10-01T15:53, 323 backtests (30 from backfill cells), 25 queued
+- **searching:** S-0023 london_breakout@v1, stage candidates, since 2026-10-01T17:55, 82 backtests (12 from backfill cells), 2 queued
 
 ## Last search per family
 
 | family | key | at | outcome | hours | backtests | from cells | why |
 |---|---|---|---|---|---|---|---|
 | donchian_trend | donchian_trend@v1 · 2023-04-01 · costs_v2 · ev1 | 2026-10-01T15:52 | refused | 0.69 | 98 | 7 | no finding: best -XTIUSD (symbol): d +0.07R < 0.15 p=0.00164 (11 tried in the family) |
-| ema_pullback | ema_pullback@v1 · 2025-04-01 · costs_v2 | 2026-10-01T11:21 | refused | 1.89 | 180 | 0 | no finding: best sl_pad_atr 0.2→0.3 d +0.02R p=0.0279 (BH cut 0 over 22 tried) |
-| index_orb | index_orb@v1 · 2025-04-01 · costs_v2 | 2026-10-01T11:23 | refused | 0.02 | 1 | 0 | evidence (IS): parent n=121, E +0.06 ±0.37R; needs ≥100 trades and ±≤0.10R |
-| intraday_momentum | intraday_momentum@v1 · 2025-04-01 · costs_v2 | 2026-10-01T11:25 | refused | 0.03 | 3 | 0 | evidence (IS): parent n=389, E -0.09 ±0.14R; needs ≥100 trades and ±≤0.10R |
+| ema_pullback | ema_pullback@v1 · 2023-04-01 · costs_v2 · ev1 | 2026-10-01T17:29 | refused | 1.59 | 348 | 30 | no finding: best -XTIUSD (symbol): d +0.02R < 0.15 p=0.0011 (38 tried in the family) |
+| index_orb | index_orb@v1 · 2023-04-01 · costs_v2 · ev1 | 2026-10-01T17:37 | refused | 0.12 | 12 | 2 | no finding: best range_minutes 5→15: d +0.07R < 0.15 p=0.219 (7 tried in the family) |
+| intraday_momentum | intraday_momentum@v1 · 2023-04-01 · costs_v2 · ev1 | 2026-10-01T17:54 | refused | 0.26 | 40 | 6 | no finding: best entry_time 15:30→15:00: d +0.11R < 0.15 p=0.0231 (9 tried in the family) |
 | london_breakout | london_breakout@v1 · 2025-04-01 · costs_v2 | 2026-10-01T11:30 | refused | 0.07 | 6 | 0 | evidence (IS): parent n=398, E -0.12 ±0.13R; needs ≥100 trades and ±≤0.10R |
 | london_breakout_au | london_breakout_au@v1 · 2025-04-01 · costs_v2 | 2026-10-01T11:32 | refused | 0.03 | 2 | 0 | evidence (IS): parent n=158, E +0.04 ±0.23R; needs ≥100 trades and ±≤0.10R |
 | pdh_pdl_sweep | pdh_pdl_sweep@v1 · 2025-04-01 · costs_v2 | 2026-10-01T11:36 | refused | 0.06 | 6 | 0 | evidence (IS): parent n=662, E -0.24 ±0.11R; needs ≥100 trades and ±≤0.10R |
@@ -24,12 +24,6 @@ R per trade; d = the variant minus its parent on the same trades.
 
 ## Last 30 events
 
-- 2026-09-30T20:27 SEARCH supertrend_adx variant=supertrend_adx@v1 search=S-0005: IS 2025-03-01..2025-11-11, OOS ..2026-03-01, 12 tracks
-- 2026-09-30T22:30 REFUSED supertrend_adx variant=supertrend_adx@v1 search=S-0005: no finding: best +adx_rising d +0.28R p=0.0491 (BH cut 0 over 9 tried)
-- 2026-09-30T22:31 SEARCH vwap_reversion variant=vwap_reversion@v1 search=S-0006: IS 2025-03-01..2025-11-11, OOS ..2026-03-01, 4 tracks
-- 2026-10-01T09:08 REFUSED vwap_reversion variant=vwap_reversion@v1 search=S-0006: no finding: best +h1_flat d +0.11R p=0.000356 (BH cut 0.000356 over 7 tried)
-- 2026-10-01T09:10 SEARCH donchian_trend variant=donchian_trend@v1 search=S-0007: IS 2025-04-01..2025-12-12, OOS ..2026-04-01, 6 tracks
-- 2026-10-01T09:25 REFUSED donchian_trend variant=donchian_trend@v1 search=S-0007: evidence (IS): parent n=1131, E -0.03 ±0.11R; needs ≥100 trades and ±≤0.10R
 - 2026-10-01T09:28 SEARCH ema_pullback variant=ema_pullback@v1 search=S-0008: IS 2025-04-01..2025-12-12, OOS ..2026-04-01, 15 tracks
 - 2026-10-01T11:21 REFUSED ema_pullback variant=ema_pullback@v1 search=S-0008: no finding: best sl_pad_atr 0.2→0.3 d +0.02R p=0.0279 (BH cut 0 over 22 tried)
 - 2026-10-01T11:22 SEARCH index_orb variant=index_orb@v1 search=S-0009: IS 2025-04-01..2025-12-12, OOS ..2026-04-01, 1 tracks
@@ -54,19 +48,23 @@ R per trade; d = the variant minus its parent on the same trades.
 - 2026-10-01T15:11 SEARCH donchian_trend variant=donchian_trend@v1 search=S-0019: IS 2023-04-01..2025-05-07, OOS ..2026-04-01, 6 tracks
 - 2026-10-01T15:52 REFUSED donchian_trend variant=donchian_trend@v1 search=S-0019: no finding: best -XTIUSD (symbol): d +0.07R < 0.15 p=0.00164 (11 tried in the family)
 - 2026-10-01T15:53 SEARCH ema_pullback variant=ema_pullback@v1 search=S-0020: IS 2023-04-01..2025-05-07, OOS ..2026-04-01, 15 tracks
+- 2026-10-01T17:29 REFUSED ema_pullback variant=ema_pullback@v1 search=S-0020: no finding: best -XTIUSD (symbol): d +0.02R < 0.15 p=0.0011 (38 tried in the family)
+- 2026-10-01T17:30 SEARCH index_orb variant=index_orb@v1 search=S-0021: IS 2023-04-01..2025-05-07, OOS ..2026-04-01, 1 tracks
+- 2026-10-01T17:37 REFUSED index_orb variant=index_orb@v1 search=S-0021: no finding: best range_minutes 5→15: d +0.07R < 0.15 p=0.219 (7 tried in the family)
+- 2026-10-01T17:38 SEARCH intraday_momentum variant=intraday_momentum@v1 search=S-0022: IS 2023-04-01..2025-05-07, OOS ..2026-04-01, 3 tracks
+- 2026-10-01T17:54 REFUSED intraday_momentum variant=intraday_momentum@v1 search=S-0022: no finding: best entry_time 15:30→15:00: d +0.11R < 0.15 p=0.0231 (9 tried in the family)
+- 2026-10-01T17:55 SEARCH london_breakout variant=london_breakout@v1 search=S-0023: IS 2023-04-01..2025-05-07, OOS ..2026-04-01, 6 tracks
 
 ## Out of sample
 
 no search has reached out of sample yet
 
-## Candidates of the latest search (S-0020)
+## Candidates of the latest search (S-0023)
 
-registry rows: screened 10; the first in order:
-- X-00087 screened adx_min 20→21: d +0.001, p 0.45
-- X-00088 screened +rsi_confirm_s: d +0.001, p 0.23
-- X-00089 screened sl_pad_atr 0.2→0.3: d +0.001, p 0.48
-- X-00090 screened -EURUSD@M15: d +0.000, p 0.5
-- X-00091 screened +rsi_confirm_l: d -0.003, p 0.97
-- X-00092 screened -EURUSD@M30: d -0.003, p 0.71
-- X-00093 screened adx_min 20→19: d -0.004, p 0.72
-- X-00094 screened sl_pad_atr 0.2→0.1: d -0.007, p 0.78
+registry rows: screened 6; the first in order:
+- X-00119 screened rr 1.5→1.75: d +0.010, p 0.27
+- X-00120 screened buffer_atr 0.1→0.15: d +0.003, p 0.4
+- X-00121 screened max_range_atr 1.2→1.1: d +0.000, p 1
+- X-00122 screened max_range_atr 1.2→1.3: d +0.000, p 1
+- X-00123 screened +trend_h1_s: d -0.016, p 0.69
+- X-00124 screened rr 1.5→1.25: d -0.022, p 0.95
