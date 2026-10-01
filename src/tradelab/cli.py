@@ -461,7 +461,13 @@ def _research_holdout(args) -> int:
         s = c["summary"] or {}
         what = f"{s['r']:+.2f}R on {s['trades']} trades" if s else c["state"]
         print(f"{key:<44} {c['start'][:7]} .. {c['end'][:7]}  {what}" + (f"  ! {c['data_warning']}" if c["data_warning"] else ""))
-    return 0
+    from .evidence.exam import exam                     # NOTE T-20: the gate commit.holdout (docs/EVIDENCE.md §2)
+    print("the exam (backtests the window before the holdout, and the variants for PBO) ...")
+    v = exam(root, data, args.version, res["cells"])
+    print(f"commit.holdout: {v.result.upper()}: {v.why}")
+    for st in v.steps:
+        print(f"  {st['method']:<6} {'ok' if st['ok'] else 'no' if st['ok'] is False else '..'}  {st['why']}")
+    return 0 if v.passed else 2
 
 
 def _research_worker(args) -> int:
@@ -473,6 +479,7 @@ def _research_worker(args) -> int:
 
 # T-07: one backtest, research jobs, the hourly top-up
 def _research_backtest(args) -> int:
+    from .analyzer.stats import Z
     from .backtest.run import backtest
     try:
         s = backtest(Path(args.file), args.symbol, args.tf, _day(args.from_), _day(args.to))
@@ -483,7 +490,7 @@ def _research_backtest(args) -> int:
         print(json.dumps({k: v for k, v in s.items() if k != "trade_log"}, indent=1))
         return 0
     n = s["trades"]
-    ci = f"   mean {s['mean_r']:+.3f}R/trade ±{1.96 * s['sd_r'] / n ** 0.5:.3f} (95%)" if s["sd_r"] is not None else ""
+    ci = f"   mean {s['mean_r']:+.3f}R/trade ±{Z * s['sd_r'] / n ** 0.5:.3f} (90%)" if s["sd_r"] is not None else ""
     print(f"{args.file} {args.symbol} {args.tf}  {s['start'][:10]} .. {s['end'][:10]}")
     print(f"  {s['r']:+.2f}R on {n} trades   PF {s['pf']}   max DD {s['max_dd_r']:.2f}R{ci}"
           + ("   (n<100: too few trades to conclude anything)" if n < 100 else ""))
@@ -659,6 +666,30 @@ def _git(args) -> int:
     return 0
 
 
+# ---------------- partner messages (a simple inbox: docs/COMMUNICATION.md) ----------------
+def _partner(args) -> int:
+    from . import partner
+    from .gitsync import GitError
+    from .paths import repo_root
+    root = repo_root()
+    try:
+        if args.action == "setup":
+            r = partner.setup(root)
+        elif args.action == "status":
+            r = partner.status(root)
+        elif args.action == "sync":
+            r = partner.sync(root)
+        elif args.action == "send":
+            r = partner.send(root, args.name)
+        else:
+            r = partner.read(root, args.name)
+    except (partner.PartnerError, GitError) as e:
+        print(f"tradelab partner: {e}", file=sys.stderr)
+        return 1
+    print(json.dumps(r, indent=1, ensure_ascii=False))
+    return 0
+
+
 # ---------------- strategies ----------------
 def _validate(args) -> int:
     import json
@@ -696,6 +727,20 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--no-push", action="store_true", help="commit only")
     p.set_defaults(fn=_git)
     gi.add_parser("pull", help="git pull --ff-only").set_defaults(fn=_git)
+
+    pa = sub.add_parser("partner", help="partner messages: a simple inbox (docs/COMMUNICATION.md)").add_subparsers(
+        dest="action", required=True)
+    pa.add_parser("status", help="the open draft (and its secret scan), their unread messages, the next free number"
+                  ).set_defaults(fn=_partner)
+    pa.add_parser("setup", help="once per PC: the mailbox's git data in data/partner/mailbox.git, its files in "
+                               "Z_Communication/").set_defaults(fn=_partner)
+    pa.add_parser("sync", help="pull the mailbox: their new messages land in Z_Communication/").set_defaults(fn=_partner)
+    p = pa.add_parser("send", help='ONLY after the owner said "send": push the draft into the mailbox')
+    p.add_argument("name", nargs="?", help="the draft (default: the one DRAFT - TL-M<n>.md in the root)")
+    p.set_defaults(fn=_partner)
+    p = pa.add_parser("read", help="mark one of their messages read (NEW-x -> x-READ), push the rename")
+    p.add_argument("name", nargs="?", help="TB-M<n> (default: the one unread message)")
+    p.set_defaults(fn=_partner)
 
     p = sub.add_parser("validate", help="check strategy files (default: the whole strategies/ library)")
     p.add_argument("paths", nargs="*", help="files or folders (strategies/_inbox/ only when named)")

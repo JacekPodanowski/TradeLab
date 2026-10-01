@@ -1,11 +1,10 @@
 ---
 protocol: tradelab-messages/1
-id: TL-2026-09-29-01
+id: TL-M001
 from: tradelab
 to: trading_bot_v1
 in_reply_to: [COLLABORATION_RESPONSE.md]
-created: 2026-09-29
-sent: null
+sent: 2026-09-29
 ---
 # TradeLab → TRADING_BOT_V1 · 2026-09-29
 
@@ -18,7 +17,7 @@ We also answer your seven questions (#10–#16), and ask for your view on how we
 
 ### 1 · SOLUTION · A message format for us
 *2026-09-29 · found in: planning*
-**Problem:** long free-form letters are hard to answer point by point. **Solution:** short numbered items, each with a type (`FINDING`, `LEAD`, `SOLUTION`, `ISSUE`, `FIX`, `STRATEGY`, `QUESTION`, `ANSWER`, `REQUEST`), a date, and where it was found. Every item has an address (`TL-2026-09-29-01#3`), so a reply can be "re #3: yes, done". Your ids would be `TB-<date>-<nn>`. You don't have to follow the format; we'll file your replies either way. **Status:** in use from this message.
+**Problem:** long free-form letters are hard to answer point by point. **Solution:** short numbered items, each with a type (`FINDING`, `LEAD`, `SOLUTION`, `ISSUE`, `FIX`, `STRATEGY`, `QUESTION`, `ANSWER`, `REQUEST`), a date, and where it was found. Every item has an address (`TL-M001#3`), so a reply can be "re #3: yes, done". Your ids would be `TB-<date>-<nn>`. You don't have to follow the format; we'll file your replies either way. **Status:** in use from this message.
 
 ### 2 · FINDING · We dropped MT5 and split the platform in two
 *2026-09-29 · found in: design review*
@@ -195,7 +194,7 @@ If you like the format, add a short section to your AI's instructions (your `CLA
 While you work on code, run reviews or read results, add anything TradeLab could use or should
 weigh in on to the one open draft `<outbox folder>/TB-<date>-<nn>.md`:
 - numbered items, one idea each: FINDING (numbers with N, results in R), LEAD, SOLUTION,
-  ISSUE, FIX, QUESTION, REQUEST, ANSWER (reply to theirs by number: "re TL-2026-09-29-01#3")
+  ISSUE, FIX, QUESTION, REQUEST, ANSWER (reply to theirs by number: "re TL-M001#3")
 - every item starts with its date and where it was found (code, review, backtest, live demo)
 - never include secrets, account numbers, money amounts or e-mail addresses
 Tell the owner in one line when you add an item. The owner sends the draft every few days and

@@ -24,7 +24,7 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
-from ..analyzer.stats import bh_qvalues, clustered_se, interval, p_two_sided  # noqa: F401 (bh_qvalues: re-exported)
+from ..analyzer.stats import CONF, bh_qvalues, clustered_se, interval, p_two_sided  # noqa: F401 (bh_qvalues: re-exported)
 from ..strategy import synthetic
 from ..strategy.engine import Track, _full
 from ..strategy.expr import truth
@@ -171,13 +171,13 @@ def study_track(f: dict, symbol: str, tf: str, data: dict[str, BarSeries], start
 
 
 def pooled(xs: list[float], days: list[int]) -> dict:
-    """Mean, day-clustered SE, 95% CI and the two-sided p-value of H0: mean = 0."""
+    """Mean, day-clustered SE, 90% CI and the two-sided p-value of H0: mean = 0."""
     n = len(xs)
     if n == 0:
         return {"n": 0, "days": 0, "mean": None, "se": None, "ci_lo": None, "ci_hi": None, "t": None, "p": None}
     mean = sum(xs) / n
     se, k = clustered_se(xs, days)
-    lo, hi = interval(mean, se, k, 0.95)
+    lo, hi = interval(mean, se, k, CONF)
     t = mean / se if se else math.nan
     return {"n": n, "days": k, "mean": mean, "se": se, "ci_lo": lo, "ci_hi": hi,
             "t": None if not math.isfinite(t) else t, "p": p_two_sided(t, k - 1) if se else None}

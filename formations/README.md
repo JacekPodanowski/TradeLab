@@ -42,7 +42,7 @@ results:                               # written by the Formationer only, with s
   excess_atr: 0.619                    # the move in the claimed direction minus the baseline's, in ATR
   ci95: [0.279, 0.959]                 # day-clustered
   p: 0.00038
-  q: 0.0128                            # Benjamini-Hochberg over every test ever run
+  q: 0.0128                            # Benjamini-Hochberg over every test ever run (gate decide.formation)
   hit: 0.805                           # share reaching move_atr ...
   baseline_hit: 0.739                  # ... and the baseline's share
   backtest: {trades: 713, e_r: -0.492, ci95: [-0.56, -0.424], pf: 0.29, total_r: -350.6}   # only with an edge

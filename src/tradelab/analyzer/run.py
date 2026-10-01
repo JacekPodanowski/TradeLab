@@ -20,6 +20,7 @@ from pathlib import Path
 import yaml
 
 from . import charts, evolution, load, panel, reports, segments, shadow
+from . import evidence as evidence_report           # NOTE T-19
 from . import jobs as jobs_report
 from .clean import clean_trades, iso, open_positions
 from .flags import flags as find_flags, review as find_review
@@ -144,6 +145,9 @@ def run(root: Path, engine, kind: str = "nightly", now: datetime | None = None, 
     why += evolution.why_lines(m.evolution, a, now)          # NOTE T-06: new / promote / retire / cap
     job["forms"], forms_why = formations_brief(root, a, now)    # NOTE T-08: the FORMS line, a confirmed formation wakes the Manager
     why += forms_why
+    m.evidence = evidence_report.load(root, data)              # NOTE T-19: the EVIDENCE line, a calibrator move wakes the Manager
+    job["evidence"] = evidence_report.brief_line(m.evidence)
+    why += evidence_report.why_lines(m.evidence, a, now)
 
     _archive_brief(results, now)
     _write(results / "BRIEF.md", reports.brief(m, (a, now), why, new_flags, j.equity, kill_dd, job))

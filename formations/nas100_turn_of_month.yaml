@@ -20,4 +20,16 @@ indicators:
 detect:
   long: "trading_days_to_month_end() == 0 and time_is(\"16:00\")"
 claim: {horizon: "4d", direction: with, move_atr: 0.5}
-status: untested
+status: needs_more_data
+results:
+  tested: '2026-10-01'
+  period: 2016-04 .. 2026-04
+  events: 108
+  excess_atr: 0.017
+  ci95: [-0.208, 0.243]
+  p: 0.87963
+  q: 1.0
+  hit: 0.667
+  baseline_hit: 0.624
+  why: 'inconclusive: excess +0.02 ATR, q 1.000'
+  report: results/formations/nas100_turn_of_month.md

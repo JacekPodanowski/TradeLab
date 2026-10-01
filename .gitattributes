@@ -1,2 +1,4 @@
 * text=auto
 *.sh text eol=lf
+# partner messages: byte for byte, the same files the shared mailbox repo holds (docs/COMMUNICATION.md)
+Z_Communication/** -text

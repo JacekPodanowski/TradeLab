@@ -18,7 +18,7 @@ manager:
     - start_pause_prune_strategies   # control/portfolio.yaml
     - research_schedule_and_jobs     # control/research.yaml, control/jobs/
     - new_strategy_versions          # after tradelab validate passes
-    - draft_partner_messages         # z_inbox/ (the owner sends them)
+    - draft_partner_messages         # Z_Communication/tradelab/ (the owner sends them)
     - small_code_fixes               # tested, agent-writable paths, easy to revert (IDEAS.md "small")
   needs_owner:
     - foundation_code                # broker/ market/ strategy/ execution/ journal/ node/ sync/

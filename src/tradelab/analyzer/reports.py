@@ -12,6 +12,7 @@ import io
 import json
 from datetime import datetime, timedelta
 
+from . import evidence as evidence_report
 from . import evolution
 from . import jobs as jobs_report
 from .clean import iso, ts
@@ -144,6 +145,8 @@ def brief(m: Model, window: tuple[datetime, datetime], need: list[str], new_flag
     lines.append(jobs_report.brief_line(jobs))                                  # NOTE T-07: jobs, waiting, refused
     if jobs.get("forms"):
         lines.append(jobs["forms"])                                             # NOTE T-08: the Formationer's line
+    if jobs.get("evidence"):
+        lines.append(jobs["evidence"])                                          # NOTE T-19: the evidence system
     hw = m.health.get("window") or {}
     lines.append(f"HEALTH  gaps {len(hw.get('gaps') or [])} | reconnects {hw.get('reconnects') or 0} | errors "
                  f"{sum(e['count'] for e in hw.get('errors') or [])}")
@@ -164,7 +167,7 @@ def summary(m: Model, eq_rows: list[dict]) -> str:
           f" base {money(mon[1])} demo)") if mon else f"eq {r2(equity_change(eq_rows, m.now - timedelta(days=7)))}% 7d"
     lines = [f"# SUMMARY {m.now:%Y-%m-%d} W{week[1]:02d} | {m.mode.upper()} | {eq}"
              f" | open risk {'-' if open_risk is None else f'{open_risk:.2f}'}% | up {'-' if up is None else f'{up:.1f}'}%",
-             "LEGEND N=trades WR=win% E=avg R/trade CI=95% CI of E, clustered by exit day PF=profit factor DD=max DD in R",
+             "LEGEND N=trades WR=win% E=avg R/trade CI=90% CI of E, clustered by exit day PF=profit factor DD=max DD in R",
              f"       E30=last 30 trades cost=spread+slippage+commission in R ★=champion ◆=challenger ✕=retired "
              f"v=verdict (FAV/AVOID/OPEN; n<{MIN_TRADES}: none yet)", "",
              f"## LEADERBOARD (live {m.mode}, sorted by E, N≥{LEADER_MIN_N})"]
@@ -195,6 +198,8 @@ def summary(m: Model, eq_rows: list[dict]) -> str:
     lines += table(["variant", "track", "period", "N", "E", "CI", "PF", "DD", "v"], brow, 12, "data/backtests.csv") if brow \
         else ["- (no finished cells with ≥ 30 trades)"]
     lines += ["", "## EVOLUTION 7d", *evolution.summary_lines(getattr(m, "evolution", None), m.now)]     # NOTE T-06
+    if getattr(m, "evidence", None):
+        lines += ["", "## EVIDENCE", *evidence_report.summary_lines(m.evidence)]                          # NOTE T-19
     week_t = [t for t in m.trades if t["t_out"] >= m.now - timedelta(days=7)]
     days: dict = {}
     for t in week_t:

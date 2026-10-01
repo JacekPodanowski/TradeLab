@@ -24,4 +24,16 @@ detect:
   long:  "trading_days_to_month_end() == 0 and time_is(\"16:05\") and p_1530 - p_1600 > $pre_move_atr * atr"
   short: "trading_days_to_month_end() == 0 and time_is(\"16:05\") and p_1600 - p_1530 > $pre_move_atr * atr"
 claim: {horizon: "1h", direction: with, move_atr: 0.5}
-status: untested
+status: needs_more_data
+results:
+  tested: '2026-10-01'
+  period: 2016-04 .. 2026-04
+  events: 352
+  excess_atr: -0.051
+  ci95: [-0.243, 0.14]
+  p: 0.59548
+  q: 1.0
+  hit: 0.759
+  baseline_hit: 0.749
+  why: 'inconclusive: excess -0.05 ATR, q 1.000'
+  report: results/formations/month_end_fix_reversal.md

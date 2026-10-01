@@ -72,15 +72,20 @@ Take tasks from TODO.md. Write tests with the code, run everything, then update 
 
 ### D · Partner messages
 
-For anything the partner project (TRADING_BOT_V1, [z_inbox/README.md](z_inbox/README.md)) could use or should weigh in on, add a numbered, dated item to the open draft `z_inbox/TL-<date>.md` ([docs/COMMUNICATION.md](docs/COMMUNICATION.md)). Item types: FINDING, LEAD, SOLUTION, ISSUE, FIX, QUESTION, REQUEST, ANSWER. Tell the owner in one line.
+For anything the partner project (TRADING_BOT_V1, [docs/PARTNER.md](docs/PARTNER.md)) could use or should weigh in on, add a numbered, dated item to the open draft `DRAFT - TL-M<n>.md` in the project root ([docs/COMMUNICATION.md](docs/COMMUNICATION.md)). **Every message, ours and theirs, is in `Z_Communication/`** (tracked by this repo): read them there (`tradelab partner sync` pulls new ones). Item types: FINDING, LEAD, SOLUTION, ISSUE, FIX, QUESTION, REQUEST, ANSWER. Tell the owner in one line.
 
-**At most one message a day.** Once today's message is sent (moved to `sent/`), don't start another one for today: new items go into the next draft, dated the next day (`TL-<next date>.md`).
+**Messages carry one running number over both sides** (TL-M001, TB-M002, TL-M003 …; `send` picks the next free one), and there is no daily limit: one open draft at a time, `sent: null` while it waits; a draft goes out every few days, whenever it has something worth their time. `tradelab partner status` shows the draft and their unread messages.
 
-When a reply is pasted:
-- save it in `z_inbox/received/` and move our message to `sent/`
+**The read state is in the file name:** a message is written `NEW-TL-M<n>.md` (unread files sit at the top of the folder), and the other side renames it to `TL-M<n>-READ.md` once it has read the whole thing, then pushes that rename — so the file list shows what nobody has read yet. After a reply is summarised and filed, mark it read with `tradelab partner read TB-M<n>`.
+
+Every message opens with `## What's new with us`: a few friendly sentences for the humans on what we built and found out, written from the TODO.md and IDEAS.md History lines since our last message. **`tradelab partner send` only after the owner says "send"** for that message; never push to the shared repo otherwise ([COMMUNICATION.md §7](docs/COMMUNICATION.md#7-the-shared-repo)). The read mark is the one push you make on your own; it renames, it never edits their text.
+
+When a reply arrives (`tradelab partner sync` lists it as unread):
+- it is in `Z_Communication/trading_bot/`, verbatim — never rewrite it
 - summarise it
 - put the ideas it brings in IDEAS.md, and the real tasks in TODO.md
-- update the partner overview and the open threads
+- update the partner overview and the open threads in docs/PARTNER.md
+- mark it read: `tradelab partner read TB-M<n>` (renames it to `TB-M<n>-READ.md`, pushes the rename)
 - start the next draft
 
 ### E · Make our tools professional (skeptic review, every deep review)
@@ -106,7 +111,7 @@ Keep the answers in **[research/TOOLS_AUDIT.md](research/TOOLS_AUDIT.md)**, the 
 |---|---|
 | Pin, prune, pause, restart strategies: `control/portfolio.yaml` | Foundation code: `broker/ market/ strategy/ execution/ journal/ node/ sync/` (a PR) |
 | Research schedule and jobs: `control/research.yaml`, `control/jobs/` | `control/safety.yaml`, `control/agents.yaml`, `control/symbols.yaml` (propose symbol changes in IDEAS.md), `.env`, live mode |
-| Tune within `control/evolution.yaml` limits | Loosening a statistics rule |
+| Tune within `control/evolution.yaml` limits; set `control/evidence.yaml` values inside their bounds | Loosening a statistics rule; the `min` / `max` bounds in `control/evidence.yaml` |
 | New versions or families that pass `tradelab validate` | Big ideas: IDEAS.md `PROPOSED` → `APPROVED` |
 | Keep / merge / drop research; edit `knowledge/`, `formations/` | Sending a partner message (the owner carries it) |
 | Draft partner messages | Spending money (**$0** paid AI usage) |
@@ -128,7 +133,8 @@ data/bars/icmarkets/<symbol>/M1/            REAL M1 history, ready: all 7 symbol
                                             (--status); never add a second source (research/DATA_SOURCES.md)
 research/  TOOLS_AUDIT.md (what's naive in our tools)  journal/<date>.md  leads.jsonl  dropped.jsonl  inbox/
 results/   BRIEF SUMMARY REVIEW HEALTH  formations/  BACKFILL.md   (written by the Lab)
-z_inbox/   partner messages
+Z_Communication/   every partner message: tradelab/ ours · trading_bot/ theirs (the mailbox's git data: data/partner/; docs/COMMUNICATION.md §7)
+docs/PARTNER.md    our notes on the partner project; the open threads
 src/tradelab/  broker/ market/ strategy/ node/(the Trader) sync/(the Lab) research/ dashboard/ gitsync.py cli.py
 tests/     unit/ node/ dashboard/ live/
 ```
@@ -137,7 +143,8 @@ tests/     unit/ node/ dashboard/ live/
 |---|---|
 | The system: layers, journal, who writes where, runtime, risk | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
 | Strategy files, the engine, validation | [docs/STRATEGY_FORMAT.md](docs/STRATEGY_FORMAT.md) |
-| Changing strategies: limits, statistics rules | [docs/EVOLUTION.md](docs/EVOLUTION.md) |
+| Changing strategies: limits, the lifecycle | [docs/EVOLUTION.md](docs/EVOLUTION.md) |
+| Statistics: the three tiers, gates, methods, self-tuning | [docs/EVIDENCE.md](docs/EVIDENCE.md) |
 | Research mode, backfill, bar data, jobs | [docs/RESEARCH.md](docs/RESEARCH.md) |
 | The AI team, the gate, routines | [docs/AI_TEAM.md](docs/AI_TEAM.md) |
 | Formations / the compendium format | [formations/README.md](formations/README.md) / [knowledge/README.md](knowledge/README.md) |
@@ -146,7 +153,7 @@ tests/     unit/ node/ dashboard/ live/
 | The web panel (the real panel is the source of truth) | [docs/FRONTEND.md](docs/FRONTEND.md) |
 | Commands / Docker | [docs/COMMANDS.md](docs/COMMANDS.md) / [docs/DOCKER.md](docs/DOCKER.md) |
 | Brokers (who logs in, tokens, fixes) / GitHub | [docs/BROKER.md](docs/BROKER.md) / [docs/GITHUB.md](docs/GITHUB.md) |
-| Partner / tests | [z_inbox/README.md](z_inbox/README.md), [docs/COMMUNICATION.md](docs/COMMUNICATION.md) / [tests/README.md](tests/README.md) |
+| Partner / tests | [docs/PARTNER.md](docs/PARTNER.md), [docs/COMMUNICATION.md](docs/COMMUNICATION.md) / [tests/README.md](tests/README.md) |
 
 ## Commands you use most
 
@@ -160,8 +167,8 @@ tradelab trader status · research status · research backfill · git status
 
 1. **Sandwich rule:** Python before every AI step (collect, compress) and after it (validate, test, apply).
 2. **Twice = automate:** a manual step done twice becomes a script (IDEAS.md; do it if small).
-3. **Statistics** ([EVOLUTION.md](docs/EVOLUTION.md)):
-   - ≥ 100 trades, and the standard error must show ≥ 0.1R
+3. **Statistics** ([EVIDENCE.md](docs/EVIDENCE.md)): three tiers, loose early and strict late (screen, decide at 90%, commit)
+   - ≥ 100 trades to conclude anything (30 to retire a loser)
    - count every variant ever tried; FDR
    - never touch the 6-month holdout
    - compare only within one regime

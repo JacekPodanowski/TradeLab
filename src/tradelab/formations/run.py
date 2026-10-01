@@ -5,20 +5,23 @@
 
 1. The event study (study.py) on every track of the formation (its symbols x timeframes), over the 10 years
    before the holdout (research.backfill.period_range("10Y")): never the last 6 months.
-2. FDR: the event study's p-value joins every test ever run (data/formations/tests.jsonl); Benjamini-Hochberg
-   at Q over that total, where formations never tested yet count as p = 1.
+2. FDR: the event study's p-value is a trial in the evidence ledger (pool "formations": every test ever run,
+   including data/formations/tests.jsonl from before the ledger); the gate decide.formation runs
+   Benjamini-Hochberg over that total, where formations never tested yet count as p = 1.
 3. The mini-backtest (backtest.run.backtest, after costs), only when step 2 shows an edge: the claim as a
    trade (spec.trade_doc), every track, the trades pooled.
 4. The verdict, written into the formation's `status` and `results` (spec.write_verdict), and the reports
-   results/formations/<id>.md and INDEX.md (report.py):
-     fewer than MIN_EVENTS events                                  -> needs_more_data
-     no edge (q > Q or the excess <= 0): the 95% CI's top < MIN_EFFECT -> rejected (no useful edge)
-                                          otherwise                  -> needs_more_data (inconclusive)
-     an edge, then the mini-backtest: < MIN_EVENTS trades           -> needs_more_data
-                                      mean R <= 0 after costs        -> rejected (doesn't pay)
-                                      95% CI above 0                 -> confirmed
-                                      otherwise                      -> needs_more_data
-MIN_EFFECT is the evidence rule of docs/EVOLUTION.md in ATR: with a 1-ATR stop, 0.1 ATR is 0.1R.
+   results/formations/<id>.md and INDEX.md (report.py). The gates are in control/evidence.yaml:
+     decide.formation fails on its floor (too few events)             -> needs_more_data
+     decide.formation fails otherwise (no edge after BH, or excess <= 0):
+         decide.formation_no_edge passes (the 90% CI's top < 0.1 ATR) -> rejected (no useful edge)
+         otherwise                                                    -> needs_more_data (inconclusive)
+     an edge, then the mini-backtest through decide.formation_trade:
+         its floor fails (too few trades)                             -> needs_more_data
+         its mean fails (E <= 0 after costs)                          -> rejected (doesn't pay)
+         its CI fails (spans 0)                                       -> needs_more_data
+         passes                                                       -> confirmed
+MIN_EFFECT (0.1 ATR) is the smallest edge worth trading: with a 1-ATR stop, 0.1 ATR is 0.1R.
 """
 from __future__ import annotations
 
@@ -30,6 +33,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from ..analyzer.stats import MIN_TRADES, summarize
+from ..evidence import Ledger, Sample, gate
 from ..research.backfill import period_range, warmup_days, warmup_plan
 from . import data as bars
 from .report import write_index, write_report
@@ -40,8 +44,7 @@ log = logging.getLogger("tradelab.formations")
 UTC = timezone.utc
 PERIOD = "10Y"
 MIN_EVENTS = MIN_TRADES          # 100 (docs/EVOLUTION.md)
-MIN_EFFECT = 0.1                 # ATR
-Q = 0.10                         # the BH level of docs/EVOLUTION.md
+MIN_EFFECT = 0.1                 # ATR (the same bound as decide.formation_no_edge in control/evidence.yaml)
 WARMUP_DAYS = 400                # loaded before the period for every track (one memo key per symbol)
 LOCK_STALE_S = 6 * 3600          # a lock older than this was left by a dead process
 
@@ -50,15 +53,17 @@ class Stopped(Exception):
     pass
 
 
+POOL = "formations"
+
+
 def registry(data: Path) -> Path:
+    """The Formationer's test log from before the evidence ledger (imported into it; no longer written)."""
     return Path(data) / "formations" / "tests.jsonl"
 
 
 def read_tests(data: Path) -> list[dict]:
-    p = registry(data)
-    if not p.exists():
-        return []
-    return [json.loads(ln) for ln in p.read_text(encoding="utf-8").splitlines() if ln.strip()]
+    """Every formation test ever run, in order: the ledger's pool "formations" (`id` = the formation)."""
+    return [{**r, "id": r.get("subject")} for r in Ledger(data).pool(POOL)]
 
 
 def fingerprint(f: dict) -> str:
@@ -159,41 +164,46 @@ def evaluate(root: Path, data: Path, f: dict, cache, stop: threading.Event, now:
     ev = _concat(per_track)
     main = pooled(ev.excess, ev.day)
     hits = pooled([h - b for h, b in zip(ev.hit, ev.base_hit)], ev.day)
+    led = Ledger(data)
     tests = read_tests(data)
-    rec = {"id": f["id"], "fingerprint": fingerprint(f), "date": f"{now:%Y-%m-%d}", "period": period,
-           "n": main["n"], "days": main["days"], "mean": _r(main["mean"], 5), "se": _r(main["se"], 5),
-           "p": _r(main["p"], 8)}
-    registry(data).parent.mkdir(parents=True, exist_ok=True)
-    with registry(data).open("a", encoding="utf-8") as fh:
-        fh.write(json.dumps(rec) + "\n")
-    q = qvalues(root, data).get(len(tests))
+    trial = led.trial(POOL, f["id"], main["p"], n=main["n"], fingerprint=fingerprint(f), date=f"{now:%Y-%m-%d}",
+                      period=period, days=main["days"], mean=_r(main["mean"], 5), se=_r(main["se"], 5))
     tested = {t["id"] for t in tests} | {f["id"]}
-    m_total = len(tests) + 1 + sum(1 for p in files(root) if p.stem not in tested)
+    never = sum(1 for p in files(root) if p.stem not in tested)
+    m_total = len(tests) + 1 + never
+    sample = Sample(values=list(ev.excess), days=list(ev.day))
+    ver = gate("decide.formation", root, data).test(sample, family=POOL, subject=f["id"], pool=POOL,
+                                                   trial_id=trial["id"], extra_m=never)
+    q = ver.num.get("q")
 
     bt = None
-    edge = main["n"] >= MIN_EVENTS and q is not None and q <= Q and (main["mean"] or 0) > 0
-    if main["n"] < MIN_EVENTS:
+    failed = ver.steps[-1]["method"] if not ver else None
+    if failed == "floor":
         status, why = "needs_more_data", f"{main['n']} events < {MIN_EVENTS}"
-    elif not edge:
-        if main["ci_hi"] is not None and main["ci_hi"] < MIN_EFFECT:
-            status, why = "rejected", f"no edge: excess {_f(main['mean'])} ATR, 95% CI top {_f(main['ci_hi'])} < {MIN_EFFECT}"
+    elif not ver:
+        if gate("decide.formation_no_edge", root, data).test(sample, family=POOL, subject=f["id"], record=False):
+            status, why = "rejected", f"no edge: excess {_f(main['mean'])} ATR, 90% CI top {_f(main['ci_hi'])} < {MIN_EFFECT}"
         else:
             status, why = "needs_more_data", f"inconclusive: excess {_f(main['mean'])} ATR, q {_f(q, 3)}"
     else:
         bt = mini_backtest(f, tracks, start, end, cache, stop, backtest)
         s = bt["summary"]
-        if s["n"] < MIN_EVENTS:
-            status, why = "needs_more_data", f"edge {_f(main['mean'])} ATR (q {_f(q, 3)}), but {s['n']} backtest trades"
-        elif s["e"] <= 0:
-            status, why = "rejected", f"edge {_f(main['mean'])} ATR (q {_f(q, 3)}) doesn't pay: {_f(s['e'])}R after costs"
-        elif s["ci_lo"] is not None and s["ci_lo"] > 0:
-            status, why = "confirmed", f"edge {_f(main['mean'])} ATR (q {_f(q, 3)}), {_f(s['e'])}R/trade after costs"
+        tv = gate("decide.formation_trade", root, data).test(Sample(values=bt["rs"], days=bt["days"]), family=POOL,
+                                                            subject=f["id"])
+        head = f"edge {_f(main['mean'])} ATR (q {_f(q, 3)})"
+        miss = tv.steps[-1]["method"] if not tv else None
+        if miss == "floor":
+            status, why = "needs_more_data", f"{head}, but {s['n']} backtest trades"
+        elif miss == "mean":
+            status, why = "rejected", f"{head} doesn't pay: {_f(s['e'])}R after costs"
+        elif tv:
+            status, why = "confirmed", f"{head}, {_f(s['e'])}R/trade after costs"
         else:
-            status, why = "needs_more_data", f"edge {_f(main['mean'])} ATR (q {_f(q, 3)}), {_f(s['e'])}R/trade, CI spans 0"
+            status, why = "needs_more_data", f"{head}, {_f(s['e'])}R/trade, CI spans 0"
 
     claim = f["claim"]
     results = {"tested": f"{now:%Y-%m-%d}", "period": f"{start:%Y-%m} .. {end:%Y-%m}", "events": main["n"],
-               "excess_atr": _r(main["mean"], 3), "ci95": [_r(main["ci_lo"], 3), _r(main["ci_hi"], 3)],
+               "excess_atr": _r(main["mean"], 3), "ci": [_r(main["ci_lo"], 3), _r(main["ci_hi"], 3)],
                "p": _r(main["p"], 5), "q": _r(q, 4),
                "hit": _r(sum(ev.hit) / len(ev.hit), 3) if ev.hit else None,
                "baseline_hit": _r(sum(ev.base_hit) / len(ev.base_hit), 3) if ev.base_hit else None}
@@ -201,7 +211,7 @@ def evaluate(root: Path, data: Path, f: dict, cache, stop: threading.Event, now:
         results["claimed_hit"] = claim["probability"]
     if bt is not None:
         s = bt["summary"]
-        results["backtest"] = {"trades": s["n"], "e_r": _r(s["e"], 3), "ci95": [_r(s["ci_lo"], 3), _r(s["ci_hi"], 3)],
+        results["backtest"] = {"trades": s["n"], "e_r": _r(s["e"], 3), "ci": [_r(s["ci_lo"], 3), _r(s["ci_hi"], 3)],
                                "pf": _r(s["pf"], 2), "total_r": _r(s["total_r"], 1)}
     results["why"] = why
     results["report"] = f"results/formations/{f['id']}.md"
@@ -232,7 +242,7 @@ def mini_backtest(f: dict, tracks, start: datetime, end: datetime, cache, stop: 
             days += [f"{sym}{tf}{i}" for i in range(len(out.get("trades_r") or []))]
         cells.append({"track": f"{sym}@{tf}", "trades": out.get("trades"), "r": out.get("r"), "pf": out.get("pf"),
                       "skipped": out.get("skipped"), "data_warning": out.get("data_warning")})
-    return {"summary": summarize(rs, days), "cells": cells}
+    return {"summary": summarize(rs, days), "cells": cells, "rs": rs, "days": days}
 
 
 # ---------------- helpers ----------------

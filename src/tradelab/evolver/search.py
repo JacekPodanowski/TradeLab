@@ -3,14 +3,16 @@
     window   the last `validation.history_months` before the holdout (never the 6 sealed months):
              in-sample (IS) = the first 70%, out-of-sample (OOS) = the most recent 30%
     parent   the family's champion, backtested on IS over every active track, pooled
-             → the evidence rule: ≥ min_trades_parent trades and a 95% half-width of E ≤ min_detectable_r
+             → the gate decide.evolver_parent (≥ 100 trades; control/evidence.yaml, docs/EVIDENCE.md)
+    screen   with enough candidates, successive halving (screen.evolver): every candidate on the first part of
+             IS, the best 1/eta go on to the full IS; the rest count as tests that can't be findings
     candidates  every single change inside `evolution` (an optional filter on, a tune param ±1 step) on IS;
-             each is a variant tried: its p-value goes to the registry, and Benjamini-Hochberg (q) runs over
-             every variant ever tried in the family. A finding needs d ≥ min_effect_r, the BH cut, and
-             ≥ min_trade_ratio of the parent's trades
+             each is a variant tried: a trial in the evidence ledger (pool evolver:<family>) and a row in the
+             registry. A finding passes decide.evolver_finding: d ≥ min_effect_r vs the parent on the same
+             days, ≥ min_trade_ratio of its trades, and online FDR (LORD++) over every variant ever tried
     combo    the best two findings together (when max_changes_per_version allows 2), also a variant tried
-    neighbours  a tuned value's neighbours (±1 step) must be positive too, so it isn't a lucky spike
-    OOS      parent vs the one finalist: E ≥ E_parent + min_e_improvement, trades ≥ min_trade_ratio,
+    neighbours  decide.evolver_neighbours: a tuned value's neighbours (±1 step) must be positive too
+    OOS      decide.evolver_oos: parent vs the one finalist, E better by min_e_improvement, enough trades,
              drawdown at most max_dd_worsening worse
     deploy   strategies/<family>/v<N+1>.tsf.yaml (origin: lab, lineage), `tradelab validate`, CHANGELOG.md
 
@@ -31,14 +33,15 @@ from ..backtest.engine import COSTS_V
 from ..research.backfill import HOLDOUT_MONTHS, add_months, month_start
 from ..strategy.spec import SpecError, load, tracks
 from ..symbols import active_symbols, is_active
+from ..evidence import EVIDENCE_V, Ledger, Sample, gate
+from ..evidence.methods.basic import keep_count
 from . import portfolio as pf
 from . import variants as V
-from .stats import bh_threshold, difference, pooled, resolves
+from .stats import difference, pooled
 from .store import Store
 
 log = logging.getLogger("tradelab.evolver")
 UTC = timezone.utc
-DISCOVERY = ("candidate", "combo", "neighbour")        # the tests the FDR correction counts
 
 
 def _yaml(p: Path) -> dict:
@@ -71,6 +74,11 @@ class Evolver:
         self.val = self.cfg.get("validation") or {}
         self._backtest = backtest_fn
         self.cache = cache
+        self.ledger = Ledger(self.data)
+
+    def g(self, name: str):
+        """A gate of control/evidence.yaml (docs/EVIDENCE.md), recording to this data's ledger."""
+        return gate(name, self.root, self.data)
 
     # ---------------- the library and the portfolio ----------------
     def portfolio(self) -> dict:
@@ -167,7 +175,7 @@ class Evolver:
             doc = _yaml(vs[parent])
             if not V.candidates(doc):
                 continue                                    # frozen: nothing the evolver may change
-            key = f"{fam}@v{parent}|{win['start'][:10]}|costs_v{COSTS_V}"      # a new cost model searches again
+            key = f"{fam}@v{parent}|{win['start'][:10]}|costs_v{COSTS_V}|ev{EVIDENCE_V}"   # new costs or rules: search again
             done = (st.get("done") or {}).get(fam) or {}
             if done.get("key") == key:
                 continue
@@ -228,23 +236,18 @@ class Evolver:
             i_open, i_exit, i_r = fields.index("open"), fields.index("exit"), fields.index("r")
             out += [(t[i_exit], t[i_r]) for t in doc.get("trade_log") or []
                     if t[i_open] >= win["start"][:19] and t[i_exit] < win["oos"][:19]]
-        s = pooled(out)
-        if resolves(s, self.min_r, self.min_n):
+        if self.g("decide.evolver_parent").test(Sample.trades(out), family=fam, record=False):
             return None
-        return self._evidence_why(s, "backfill IS")
-
-    @property
-    def min_r(self) -> float:
-        return float((self.cfg.get("evidence") or {}).get("min_detectable_r") or 0.10)
+        return self._evidence_why(pooled(out), "backfill IS")
 
     @property
     def min_n(self) -> int:
-        return int(self.limits.get("min_trades_parent") or 100)
+        return int(self.g("decide.evolver_parent").param("floor", "n", 100))
 
     def _evidence_why(self, s: dict, where: str) -> str:
         half = "-" if s["half"] is None else f"{s['half']:.2f}"
         return (f"evidence ({where}): parent n={s['n']}, E {_r(s['e'])} ±{half}R; "
-                f"needs ≥{self.min_n} trades and ±≤{self.min_r:.2f}R")
+                f"needs ≥{self.min_n} trades")
 
     # ---------------- one backtest ----------------
     def parent_doc(self, s: dict) -> dict:
@@ -261,7 +264,8 @@ class Evolver:
 
     def unit(self, s: dict, vid: str, sym: str, tf: str, period: str) -> None:
         w = s["window"]
-        a, b = (w["start"], w["oos"]) if period == "is" else (w["oos"], w["end"])
+        a, b = {"is": (w["start"], w["oos"]), "oos": (w["oos"], w["end"]),
+                "short": (w["start"], s.get("short_end") or w["oos"])}[period]
         doc = V.apply(self.parent_doc(s), s["variants"][vid]["changes"])
         key = V.fingerprint([doc, sym, tf, a, b, COSTS_V])           # a new cost model never reuses old results
         res = self.store.run(key)
@@ -315,23 +319,70 @@ class Evolver:
         s["todo"] += [[vid, sym, tf, period] for sym, tf in s["tracks"]]
 
     def _after_parent(self, st, s) -> str:
-        p = pooled(self.trades(s, "P", "is"))
+        par = self.trades(s, "P", "is")
+        p = pooled(par)
         s["parent_is"] = {k: p[k] for k in ("n", "e", "pf", "half", "dd")}
-        if not resolves(p, self.min_r, self.min_n):
+        if not self.g("decide.evolver_parent").test(Sample.trades(par), family=s["family"], subject=s["parent"],
+                                                    record=False):
             return self._done(st, s["family"], s["key"], "refused", self._evidence_why(p, "IS"), refuse=True,
                               variant=s["parent"])
         doc = self.parent_doc(s)
-        for i, ch in enumerate(V.candidates(doc), 1):
+        cands = V.candidates(doc)
+        scr = self.g("screen.evolver")
+        if len(cands) >= int(scr.param("halving", "min_candidates", 5)):
+            w = s["window"]
+            a, b = datetime.fromisoformat(w["start"]), datetime.fromisoformat(w["oos"])
+            s["short_end"] = (a + (b - a) * float(scr.param("halving", "first", 0.34))).replace(
+                hour=0, minute=0, second=0, microsecond=0).isoformat()
+            s["todo"] += [["P", sym, tf, "short"] for sym, tf in s["tracks"]]
+            for i, ch in enumerate(cands, 1):
+                self._add(s, f"C{i}", ch, "candidate", "short")
+            s["stage"] = "screen"
+            return (f"evolver: {s['id']} parent IS n={p['n']} E {_r(p['e'])}: {len(cands)} candidates screened on "
+                    f"IS ..{s['short_end'][:10]} first")
+        for i, ch in enumerate(cands, 1):
             self._add(s, f"C{i}", ch, "candidate")
         s["stage"] = "candidates"
         return f"evolver: {s['id']} parent IS n={p['n']} E {_r(p['e'])}: {len(s['variants']) - 1} candidates queued"
+
+    def _after_screen(self, st, s) -> str:
+        """Successive halving (screen.evolver): rank the candidates by d vs the parent on the short window; the
+        best go on to the full IS, the rest are recorded as tests that can't become findings."""
+        par = self.trades(s, "P", "short")
+        vids = [v for v, x in s["variants"].items() if x["role"] == "candidate" and not x.get("invalid")]
+        meas = {}
+        for vid in vids:
+            mine = self.trades(s, vid, "short")
+            meas[vid] = difference(mine, par)
+        ranked = sorted(vids, key=lambda v: (meas[v]["d"] is None, -(meas[v]["d"] or 0.0), v))
+        scr = self.g("screen.evolver")
+        kept = []
+        for rank, vid in enumerate(ranked):
+            v = scr.test(family=s["family"], subject=f"{s['id']}:{vid}", rank=rank, of=len(ranked))
+            if v:
+                kept.append(vid)
+                continue
+            x = s["variants"][vid]
+            x["screened_out"] = True
+            d = meas[vid]
+            row = self.store.record({"at": self.now.isoformat(timespec="seconds"), "family": s["family"],
+                                     "search": s["id"], "parent": s["parent"], "role": "screened",
+                                     "changes": x["changes"], "window": {**s["window"], "oos": s["short_end"]},
+                                     "d": d["d"], "se": d["se"], "p": d["p"], "ledger": True})
+            self.ledger.trial(f"evolver:{s['family']}", f"{s['id']}:{vid}", d["p"], discovery=False,
+                              effect_r=d["d"], role="screened", registry=row["id"])
+        for vid in kept:
+            s["todo"] += [[vid, sym, tf, "is"] for sym, tf in s["tracks"]]
+        s["stage"] = "candidates"
+        keep = keep_count(len(ranked), float(scr.param("halving", "eta", 3)), int(scr.param("halving", "min_keep", 2)))
+        return f"evolver: {s['id']} screen: {len(kept)} of {len(ranked)} candidates go on to the full IS (keep {keep})"
 
     def _judge(self, s: dict, vids: list[str], role: str) -> None:
         """Measure each variant against the parent on IS and record it in the registry (a variant tried)."""
         par = self.trades(s, "P", "is")
         for vid in vids:
             v = s["variants"][vid]
-            if v.get("invalid"):
+            if v.get("invalid") or v.get("screened_out"):
                 continue
             mine = self.trades(s, vid, "is")
             q = pooled(mine)
@@ -339,8 +390,11 @@ class Evolver:
             row = self.store.record({"at": self.now.isoformat(timespec="seconds"), "family": s["family"],
                                      "search": s["id"], "parent": s["parent"], "role": role, "changes": v["changes"],
                                      "window": s["window"], "n": q["n"], "e": q["e"], "dd": q["dd"],
-                                     "d": d["d"], "se": d["se"], "p": d["p"]})
-            v.update(id=row["id"], n=q["n"], e=q["e"], d=d["d"], p=d["p"], se=d["se"])
+                                     "d": d["d"], "se": d["se"], "p": d["p"], "ledger": True})
+            tr = self.ledger.trial(f"evolver:{s['family']}", f"{s['id']}:{vid}", d["p"],
+                                   discovery=role in ("candidate", "combo"), n=q["n"], effect_r=d["d"],
+                                   sr=(q["e"] / q["sd"]) if q.get("sd") else None, role=role, registry=row["id"])
+            v.update(id=row["id"], n=q["n"], e=q["e"], d=d["d"], p=d["p"], se=d["se"], trial=tr["id"])
 
     def jobs_tried(self, family: str) -> int:
         try:
@@ -349,23 +403,28 @@ class Evolver:
             return 0
         return variants_tried(self.data, family)
 
-    def _findings(self, s: dict) -> tuple[list[str], float]:
-        """Variants of this search that are findings: BH over every variant ever tried in the family."""
-        ps = [r["p"] for r in self.store.registry(s["family"]) if r.get("role") in DISCOVERY and r.get("p") is not None]
-        ps += [1.0] * self.jobs_tried(s["family"])          # research jobs' sweeps count too (as p = 1: only m grows)
-        f = self.cfg.get("findings") or {}
-        thr = bh_threshold(ps, float(f.get("fdr_q") or 0.10))
-        min_eff = float(f.get("min_effect_r") or 0.15)
-        ratio = float(self.val.get("min_trade_ratio") or 0.6)
-        n_p = s["parent_is"]["n"]
-        ok = [vid for vid, v in s["variants"].items()
-              if v["role"] in ("candidate", "combo") and v.get("p") is not None and v["p"] <= thr
-              and (v.get("d") or 0) >= min_eff and v["n"] >= ratio * n_p]
-        return sorted(ok, key=lambda x: -s["variants"][x]["d"]), thr
+    def _findings(self, s: dict, record: bool = False) -> tuple[list[str], dict]:
+        """Variants of this search that pass decide.evolver_finding (vs the parent on IS; the FDR runs over every
+        variant ever tried in the family, plus the research jobs' sweeps as tests that can't be findings).
+        Returns (the findings, best first; {variant: why})."""
+        g = self.g("decide.evolver_finding")
+        par = Sample.trades(self.trades(s, "P", "is"))
+        extra = self.jobs_tried(s["family"])
+        ok, whys = [], {}
+        for vid, v in s["variants"].items():
+            if v["role"] not in ("candidate", "combo") or v.get("d") is None or v.get("screened_out"):
+                continue
+            ver = g.test(Sample.trades(self.trades(s, vid, "is"), base=par), family=s["family"],
+                         subject=f"{s['id']}:{vid}", pool=f"evolver:{s['family']}", trial_id=v.get("trial"),
+                         p=v.get("p"), extra_m=extra, record=record)
+            whys[vid] = ver.why
+            if ver:
+                ok.append(vid)
+        return sorted(ok, key=lambda x: -s["variants"][x]["d"]), whys
 
     def _after_candidates(self, st, s) -> str:
         self._judge(s, [v for v, x in s["variants"].items() if x["role"] == "candidate"], "candidate")
-        ok, thr = self._findings(s)
+        ok, _ = self._findings(s)
         if len(ok) >= 2 and V.max_changes(self.parent_doc(s), self.limits) >= 2:
             a = s["variants"][ok[0]]["changes"]
             b = next((s["variants"][x]["changes"] for x in ok[1:]
@@ -381,13 +440,14 @@ class Evolver:
         return self._finalist(st, s)
 
     def _finalist(self, st, s) -> str:
-        ok, thr = self._findings(s)
-        tried = [v for v in s["variants"].values() if v["role"] in ("candidate", "combo") and v.get("d") is not None]
+        ok, whys = self._findings(s, record=True)
+        tried = [(vid, v) for vid, v in s["variants"].items()
+                 if v["role"] in ("candidate", "combo") and v.get("d") is not None and not v.get("screened_out")]
         if not ok:
-            best = max(tried, key=lambda v: v["d"], default=None)
-            why = "no finding" + (f": best {V.label(best['changes'])} d {_r(best['d'])}R p={best['p']:.3g}"
-                                  f" (BH cut {max(thr, 0):.3g} over {len(self.store.registry(s['family']))} tried)"
-                                  if best and best.get("p") is not None else "")
+            best = max(tried, key=lambda x: x[1]["d"], default=None)
+            why = "no finding" + (f": best {V.label(best[1]['changes'])}: {whys.get(best[0], '')}"
+                                  f" ({len(self.ledger.pool('evolver:' + s['family']))} tried in the family)"
+                                  if best else "")
             return self._done(st, s["family"], s["key"], "refused", why, refuse=True, variant=s["parent"])
         s["finalist"] = ok[0]
         doc = self.parent_doc(s)
@@ -415,15 +475,13 @@ class Evolver:
         self._judge(s, nb, "neighbour")
         fin = s["variants"][s["finalist"]]
         tuned = any(c["path"].startswith("params.") for c in fin["changes"])
-        if self.val.get("neighbours_must_be_positive", True) and tuned:
-            bad = [f"{V.label(s['variants'][v]['changes'])} E {_r(s['variants'][v].get('e'))}" for v in nb
-                   if s["variants"][v].get("invalid") or (s["variants"][v].get("e") or 0) <= 0]
-            if (s["parent_is"]["e"] or 0) <= 0:
-                bad.append(f"the parent's value E {_r(s['parent_is']['e'])}")
-            if bad:
-                return self._done(st, s["family"], s["key"], "refused",
-                                  f"lucky spike: {V.label(fin['changes'])}, neighbours not positive: " + "; ".join(bad),
-                                  refuse=True, variant=s["parent"])
+        ns = [(V.label(s["variants"][v]["changes"]), None if s["variants"][v].get("invalid") else s["variants"][v].get("e"))
+              for v in nb]
+        ver = self.g("decide.evolver_neighbours").test(family=s["family"], subject=f"{s['id']}:{s['finalist']}",
+                                                      tuned=tuned, neighbours=ns, parent_e=s["parent_is"]["e"])
+        if not ver:
+            return self._done(st, s["family"], s["key"], "refused", f"lucky spike: {V.label(fin['changes'])}, {ver.why}",
+                              refuse=True, variant=s["parent"])
         s["todo"] += [["P", sym, tf, "oos"] for sym, tf in s["tracks"]]
         s["todo"] += [[s["finalist"], sym, tf, "oos"] for sym, tf in s["tracks"]]
         s["stage"] = "oos"
@@ -438,16 +496,11 @@ class Evolver:
         self.store.record({"at": self.now.isoformat(timespec="seconds"), "family": s["family"], "search": s["id"],
                            "parent": s["parent"], "role": "oos", "changes": fin["changes"], "window": s["window"],
                            "n": a["n"], "e": a["e"], "dd": a["dd"], "d": d["d"], "se": d["se"], "p": d["p"]})
-        bad = []
-        if a["e"] is None or b["e"] is None or a["e"] < b["e"] + float(self.val.get("min_e_improvement_r") or 0.05):
-            bad.append(f"E {_r(b['e'])}→{_r(a['e'])} (needs +{float(self.val.get('min_e_improvement_r') or 0.05):.2f})")
-        if a["n"] < float(self.val.get("min_trade_ratio") or 0.6) * b["n"]:
-            bad.append(f"trades {a['n']} < {float(self.val.get('min_trade_ratio') or 0.6):.0%} of {b['n']}")
-        if a["dd"] > (1 + float(self.val.get("max_dd_worsening") or 0.2)) * b["dd"] + 1e-9:
-            bad.append(f"drawdown {a['dd']:.1f}R vs {b['dd']:.1f}R")
-        if bad:
+        ver = self.g("decide.evolver_oos").test(Sample.trades(new, base=Sample.trades(old)), family=s["family"],
+                                                subject=f"{s['id']}:{s['finalist']}")
+        if not ver:
             return self._done(st, s["family"], s["key"], "refused", f"out of sample: {V.label(fin['changes'])}: "
-                              + "; ".join(bad), refuse=True, variant=s["parent"])
+                              + ver.why, refuse=True, variant=s["parent"])
         return self.deploy(st, s)
 
     # ---------------- deploy ----------------

@@ -63,7 +63,8 @@ control/            bot.yaml · evolution.yaml · portfolio.yaml · research.yam
                     symbols.yaml (the symbol policy) · safety.yaml (owner only)
 strategies/         <family>/v<N>.tsf.yaml · _inbox/ (never loaded) · README.md (the catalog)
 results/            published by the Lab (REPORTS.md)       research/  the Manager's notebook
-z_inbox/            partner messages (COMMUNICATION.md)     deploy/trader/  the Trader's compose file
+Z_Communication/   the shared partner mailbox, its own git repo, gitignored (COMMUNICATION.md)
+                                                                 deploy/trader/  the Trader's compose file
 formations/         formations under test (AI_TEAM.md)      knowledge/      the market-knowledge compendium
 tests/              unit/ · node/ · dashboard/ · live/ (tests/README.md)
 ```
@@ -95,7 +96,7 @@ Uptime counts: a bar the Trader never evaluated (offline, no data) is a `NOT_EVA
 | `results/` | the Lab (analyzer, publisher) | `tradelab git publish` (commits only `results/`) |
 | `strategies/<family>/vN` with `origin: lab` | the Lab (evolver) | the same publish |
 | `IDEAS.md` | the Manager (writes), you (decide) | small ideas done and logged; big ones `PROPOSED` → you decide |
-| `control/` (except `safety.yaml`), `research/`, `z_inbox/` | the Manager, you, the panel | direct commits; the Lab validates and sends settings to the Trader within ~5 minutes |
+| `control/` (except `safety.yaml`), `research/`, `docs/PARTNER.md` | the Manager, you, the panel | direct commits; the Lab validates and sends settings to the Trader within ~5 minutes |
 | `control/safety.yaml`, `control/symbols.yaml` | **only you** | the Manager proposes symbol changes in IDEAS.md |
 | `strategies/` new families or manual versions | the Manager, you | PR or commit after `tradelab validate` |
 | `src/`, `tests/`, Docker, `docs/` | the Manager (small tested fixes in Manager-writable paths; the rest by PR), you | tests must pass |

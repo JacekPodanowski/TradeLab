@@ -103,9 +103,9 @@ It runs as jobs in the Lab's research worker (0 tokens), **alternating with back
 
    The rules:
    - at least 100 occurrences, else `needs_more_data`
-   - FDR (Benjamini–Hochberg, q = 0.10) across every test ever run (`data/formations/tests.jsonl`), with every formation not yet tested counted as p = 1
-   - an edge = passes FDR and points the claimed way; no edge and the 95% CI's top under 0.1 ATR (= 0.1R with a 1-ATR stop) → `rejected`; otherwise `needs_more_data`
-   - an edge whose mini-backtest loses after costs → `rejected`; wins with its 95% CI above 0 on ≥ 100 trades → `confirmed`
+   - FDR (Benjamini–Hochberg, q = 0.10) across every test ever run (the evidence ledger's pool `formations`, which imported `data/formations/tests.jsonl`), with every formation not yet tested counted as p = 1: the gate `decide.formation` ([EVIDENCE.md](EVIDENCE.md); BH rather than online FDR because the formations are one batch)
+   - an edge = passes FDR and points the claimed way; no edge and the 90% CI's top under 0.1 ATR (= 0.1R with a 1-ATR stop, `decide.formation_no_edge`) → `rejected`; otherwise `needs_more_data`
+   - an edge whose mini-backtest loses after costs → `rejected`; wins with its 90% CI above 0 on ≥ 100 trades (`decide.formation_trade`) → `confirmed`
    - the last 6 months are never read (the final check stays sealed)
    - results split by regime, side, track and the two halves of the period
 
@@ -130,7 +130,7 @@ The AI never touches the Trader or the Lab's processes; everything goes **throug
 
   Otherwise it stops at zero tokens. There is one scheduled deep review a day (00:07 UTC).
 - **Engine:** a Claude Code **routine** running the Manager on **Opus, effort high**, on the Pro subscription (cloud session credits first, until 2026-11-05). No API key, **$0** paid usage, at most about 4 runs a day: a quiet day is 1 run.
-- **Down:** the Manager commits `control/`, `research/`, `knowledge/`, `formations/`, `z_inbox/` changes, or opens a PR for code. Control-only changes that pass `tradelab validate` can be auto-merged; code waits for the owner.
+- **Down:** the Manager commits `control/`, `research/`, `knowledge/`, `formations/`, `docs/PARTNER.md` changes, or opens a PR for code. Control-only changes that pass `tradelab validate` can be auto-merged; code waits for the owner.
 - **Apply:** the Lab pulls every 5 minutes (fast-forward only), validates, and sends the settings to the Trader. A bad file is refused and reported.
 - **Guards:** the AI never sees `.env` and never edits `control/safety.yaml`.
 - **When the PC is off,** nothing is published and nothing fires. The Trader keeps trading on its last settings.

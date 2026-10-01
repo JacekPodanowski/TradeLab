@@ -12,6 +12,8 @@ from statistics import NormalDist
 
 MIN_TRADES = 100          # nothing is concluded below this (docs/EVOLUTION.md §3)
 RETIRE_MIN = 30           # retirement looks at the upper 90% bound from 30 trades on (§4 step 6)
+CONF = 0.90               # every interval and verdict (owner 2026-09-30: 90% is enough for development)
+Z = NormalDist().inv_cdf(0.5 + CONF / 2)   # 1.645: the per-trade (iid) half-width where days aren't known
 
 
 def _t_within(t: float, df: int) -> float:
@@ -128,7 +130,7 @@ def summarize(rs: list[float], days: list | None = None) -> dict:
     e = sum(rs) / n
     sd = math.sqrt(sum((r - e) ** 2 for r in rs) / (n - 1)) if n > 1 else None
     se, k = clustered_se(rs, days)
-    lo, hi = interval(e, se, k, 0.95)
+    lo, hi = interval(e, se, k, CONF)
     lo90, hi90 = interval(e, se, k, 0.90)
     wins = sum(1 for r in rs if r > 0)
     return {"n": n, "wins": wins, "win_rate": 100.0 * wins / n, "e": e, "sd": sd, "se": se, "days": k,
@@ -138,10 +140,15 @@ def summarize(rs: list[float], days: list | None = None) -> dict:
 
 
 def verdict(s: dict) -> str:
-    """FAV (the whole 95% interval above 0), AVOID (below 0) or OPEN; always OPEN below MIN_TRADES."""
-    if not s.get("conclusive") or s.get("ci_lo") is None:
+    """FAV / AVOID / OPEN from a summary: the gates decide.verdict and decide.verdict_avoid of
+    control/evidence.yaml (from 100 trades, the whole 90% interval above / below 0; docs/EVIDENCE.md)."""
+    if not s.get("n") or s.get("se") is None:
         return "OPEN"
-    return "FAV" if s["ci_lo"] > 0 else "AVOID" if s["ci_hi"] < 0 else "OPEN"
+    from ..evidence import Sample, gate
+    smp = Sample.measured(s["n"], s.get("e"), s["se"], s.get("days") or s["n"], s.get("sd"), s.get("max_dd_r"))
+    if gate("decide.verdict").test(smp, record=False):
+        return "FAV"
+    return "AVOID" if gate("decide.verdict_avoid").test(smp, record=False) else "OPEN"
 
 
 def rnd(x, d: int = 2):

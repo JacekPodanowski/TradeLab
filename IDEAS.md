@@ -27,6 +27,22 @@ The Manager (TradeLab's AI) writes ideas here for making TradeLab better: automa
 **Your decision:** PROPOSED
 -->
 
+### I-012 · 2026-09-30 · BIG · APPROVED
+
+**Problem:** when a strategy or formation is clearly negative (after ≥ 100 trades the whole 90% interval of E is below 0, so it's marked `AVOID`), we only drop or retire it. Nobody checks whether the opposite trade pays. Example: pdh_pdl_sweep, 638 in-sample trades, E −0.24R ±0.11 (costs v1).
+
+**Proposal:** add an "invert" check at the screen tier (docs/EVIDENCE.md, gate `screen.invert`). It fires when a family or formation is clearly negative **and** its loss before costs is clearly bigger than its costs per trade. (Costs are paid on the flipped trades too: E(inverted) ≈ −E(before costs) − costs, so a loser that loses mainly to costs has a losing flip as well.) The Manager or a research job then creates an inverted version: long ↔ short, the stop and target mirrored, the same filters and exits. It is backtested as its own candidate. Its result is never estimated by flipping the sign of R, because swapping the stop and target changes R, and stop moves and trailing don't mirror cleanly. The flip counts as a variant tried in the ledger (FDR) and goes through the decide tier like any new version. The evolver can't invent rules, so an inverted version is a new family (`<base>_inv`, `lineage.origin: invert`). Our formations already have one such pair: the Asian-range breakout and its false-break twin, the "Judas swing".
+
+**Benefit:** a strong, systematic loser can become a winner for the cost of one extra backtest, and dead ends get a second look.
+
+**Effort:** M · **Risk:** medium: costs usually eat the flip, and every flip adds a test to the FDR count. · **Touches:** a research job type or a Manager routine, `strategies/<base>_inv/`, `strategy/validate.py` (the new `origin: invert`, foundation code), the evidence ledger, docs/EVIDENCE.md (the screen tier)
+
+**Po ludzku (PL):** **Co jest nie tak:** gdy strategia wyraźnie traci, tylko ją wyłączamy i nie sprawdzamy, czy odwrotne zagranie (sprzedaż zamiast kupna i odwrotnie) by zarabiało. **Co proponuję:** gdy strategia pewnie traci i jej strata przed kosztami jest wyraźnie większa niż koszty transakcji, automatycznie tworzyć jej odwróconą wersję i testować ją jak każdą nową strategię. **Co grozi, jeśli nic nie zrobimy:** możemy przeoczyć dobre zagranie ukryte w złej strategii. **Co może pójść źle przy zmianie:** koszty (spread, prowizja) płaci się też w odwróconej wersji, więc zwykle ona też traci; każdy taki test dolicza się do liczby prób, przez co wymagania rosną. **Co zyskujemy:** z mocnego przegranego czasem robi się zwycięzca, kosztem jednego testu.
+
+**Your decision:** APPROVED (2026-09-30, the owner: "add it as the next task"). It is T-22 in TODO.md and starts once T-16 has built the ledger.
+
+---
+
 ### I-011 · 2026-09-30 · BIG · PROPOSED
 
 **Problem:** the evolver's evidence rule checks the parent's own margin: its E must be known to within ±0.1R (95%) before any change is tried. In the first real pass (T-06, 2026-09-30) this refused 6 of 7 families (±0.11R to ±0.37R). But a change is decided by the difference between parent and variant, not by the parent alone. A filter or a one-step tune shares most of its trades and days with the parent, so their difference is known far more precisely than either E. The rule's own words in `control/evolution.yaml` say "a change needs a CI that separates it from the parent by this much".
@@ -39,7 +55,7 @@ The Manager (TradeLab's AI) writes ideas here for making TradeLab better: automa
 
 **Po ludzku (PL):** **Co jest nie tak:** zanim program spróbuje ulepszyć strategię, sprawdza, czy jej wynik jest znany z dokładnością ±0,1R, a przy naszej zmienności to wymaga 500–1400 transakcji, więc prawie każdą strategię odrzuca. **Co proponuję:** mierzyć dokładność różnicy między starą a nową wersją, a nie samej starej: obie grają prawie te same transakcje w te same dni, więc różnicę widać dużo wyraźniej. **Co grozi, jeśli nic nie zrobimy:** strategie z małą liczbą transakcji nigdy nie zostaną ulepszone. **Co może pójść źle przy zmianie:** dla zmian, które niewiele zmieniają, próg będzie łagodniejszy niż dziś, więc łatwiej przepuścić przypadkowy wynik; resztę zabezpieczeń (poprawka na wiele prób, test na nowszych danych) zostawiamy. **Co zyskujemy:** zasada sprawdza to, co naprawdę decyduje o zmianie.
 
-**Your decision:** PROPOSED
+**Your decision:** SUPERSEDED (2026-09-30): the owner dropped the precision gate and asked for the three-tier evidence system, [docs/EVIDENCE.md](docs/EVIDENCE.md) (T-16 to T-20). The paired difference this item proposes is tier 2's test there.
 
 ---
 
@@ -65,8 +81,7 @@ Not proposals yet: moved from TODO.md on 2026-09-30. When one becomes worth buil
 
 - **VIX as a signal** (not traded): a strategy reads another symbol's values (e.g. `vix@D1 > 25` as a risk-off filter for NAS100 and gold). Needs a VIX source (the broker has no VIX symbol mapped) and cross-symbol data in strategies. Natural gas (`XNGUSD`) could join the symbol policy once the cost model covers it.
 - **Alerts to your phone**: today alerts are on the panel's Trader page and in `data/lab/alerts.jsonl`.
-- **Partner-message automation**: `tradelab partner draft` / `receive` with a secret scan, when doing it by hand gets tedious.
-- **Partner messages through a shared repo** instead of by hand (propose it to the partner).
+- **Partner-message automation**: `tradelab partner draft` (the next draft from the template) and filing a reply's threads automatically, when doing it by hand gets tedious. The shared repo, `receive` and the secret scan are built ([COMMUNICATION.md §7](docs/COMMUNICATION.md#7-the-shared-repo)).
 - **Formation discovery** (AI_TEAM.md, Formationer part 2): scan the history for recurring shapes nobody described (e.g. clustering normalised N-bar paths before large moves), write candidates with example charts to `formations/discovered/`, and count every candidate scanned in the FDR total (`data/formations/tests.jsonl`). The Formationer tests described formations since T-08 (2026-09-30).
 - **Formation mini-backtest per timeframe cost**: a 1-ATR stop on M5 is often smaller than the round-trip cost (USDJPY: costs ≈ 0.5 M5-ATR), so an M5 formation with a real edge can still lose. A cost-aware bracket (stop ≥ k × costs) would test the claim, not the stop size; decide after the first full pass.
 

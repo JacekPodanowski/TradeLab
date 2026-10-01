@@ -3,7 +3,8 @@
 Every 30 s: read control/research.yaml, drop expired one-offs and overrides (committing that file),
 work out ON/OFF, and
 - ON:  keep one step running, in turn (T-07): one backfill cell, one research job (control/jobs, run to its
-       end), one evolver step (tradelab.evolver.step), one Formationer step (tradelab.formations.step). The
+       end), one evolver step (tradelab.evolver.step), one Formationer step (tradelab.formations.step), and the
+       evidence calibrator (tradelab.evidence.calibrate.step: weekly, docs/EVIDENCE.md §6). The
        evolver and the Formationer are imported lazily; a step that returns None had nothing to do and is
        asked again after IDLE_BACKOFF. It never sits idle while any of them has work.
 - OFF: ask the running step to checkpoint and pause; it finishes within 60 s and resumes at the next ON.
@@ -34,7 +35,7 @@ log = logging.getLogger("tradelab.research")
 UTC = timezone.utc
 STOP_GRACE_S = 60
 WAIT_AFTER_SOURCE_PROBLEM = timedelta(minutes=5)
-ROTATION = ("backfill", "jobs", "evolver", "formations")
+ROTATION = ("backfill", "jobs", "evolver", "formations", "calibrate")   # NOTE T-19: + the calibrator
 IDLE_BACKOFF = timedelta(minutes=10)      # a step that had nothing to do is asked again after this
 CHECK_EVERY = timedelta(minutes=5)        # the stale-data check
 
@@ -181,6 +182,9 @@ class ResearchWorker:
             return (f"research job {waiting[0].stem}", waiting[0].stem,
                     lambda: research_jobs.step(self.root, self.data, self._cache(), self.stop_job,
                                                lambda _, x: self._progress(x)))
+        if kind == "calibrate":                                     # NOTE T-19: weekly; None when not due
+            from ..evidence import calibrate
+            return "evidence calibrator", "calibrate", lambda: calibrate.step(self.root, self.data, self.stop_job)
         module = _optional(f"tradelab.{kind}")
         if module is None or not hasattr(module, "step"):
             return None

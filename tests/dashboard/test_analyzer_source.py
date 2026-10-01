@@ -88,7 +88,7 @@ def test_a_decision_in_the_portfolio_file_shows_at_once(analyzed, make_client):
 
 def test_pages_render_real_data(analyzed, make_client):
     c = make_client(fixtures=False, repo_root=analyzed.root)
-    for page, needles in {"overview": ["alpha", "RETIRE?", "95% CI"], "strategies": ["alpha", "beta"],
+    for page, needles in {"overview": ["alpha", "RETIRE?", "90% CI"], "strategies": ["alpha", "beta"],
                           "trades": ["alpha", "EURUSD"], "agent": ["A quiet day", "no action"], "health": ["ORD_10016"],
                           "review": ["beta@v1"]}.items():
         html = c.get(f"/p/{page}").text

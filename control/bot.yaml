@@ -27,11 +27,12 @@ lab:                            # the Lab <-> Trader link (lab-sync; TODO.md Tas
   offline_alert_min: 5          # alert when the Trader is unreachable this long
 
 git:                            # the Lab <-> GitHub link (docs/GITHUB.md). Off until you've set GIT_TOKEN
-  publish: false                # commit + push results/ when it changed (at most every publish_every_min)
+  publish: false                # commit + push results/ and Z_Communication/ when they changed (at most every publish_every_min)
   pull: false                   # git pull --ff-only every pull_every_min: the AI's control/ changes arrive
-  publish_paths: [results]
+  publish_paths: [results, Z_Communication]   # Z_Communication/: every partner message, so cloud sessions see them
   publish_every_min: 60
   pull_every_min: 5
+
 
 # The Manager's cadence, model and limits: control/agents.yaml (docs/AI_TEAM.md)
 

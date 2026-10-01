@@ -13,12 +13,12 @@ from statistics import NormalDist
 
 import numpy as np
 
-from ..analyzer.stats import _t_within, summarize, t_quantile
+from ..analyzer.stats import CONF, _t_within, summarize, t_quantile
 
 
 def pooled(trades: list[tuple[str, float]]) -> dict:
     """analyzer.stats.summarize over [(exit ISO time, R)] in time order, clustered by exit day, plus the
-    95% interval's half-width (`half`) and the drawdown as a positive number (`dd`)."""
+    90% interval's half-width (`half`) and the drawdown as a positive number (`dd`)."""
     trades = sorted(trades)
     s = summarize([r for _, r in trades], [t[:10] for t, _ in trades])
     s["half"] = None if s["ci_hi"] is None else s["ci_hi"] - s["e"]
@@ -26,10 +26,11 @@ def pooled(trades: list[tuple[str, float]]) -> dict:
     return s
 
 
-def resolves(s: dict, min_r: float, min_n: int) -> bool:
-    """The evidence rule (evolution.yaml `evidence`, partner decision 2026-09-29): at least `min_n` trades, and
-    the standard error small enough to show a difference of `min_r`: the 95% half-width of E is ≤ min_r."""
-    return s["n"] >= min_n and s["half"] is not None and s["half"] <= min_r
+def resolves(s: dict, min_n: int) -> bool:
+    """The evidence rule: at least `min_n` trades on the parent. The owner dropped the precision gate (the 95%
+    half-width of E ≤ 0.1R) on 2026-09-30: whether a change helps is judged by the paired difference, BH, OOS
+    and the holdout, at 90% confidence."""
+    return s["n"] >= min_n
 
 
 def p_greater(t: float, df: int) -> float:
@@ -42,7 +43,7 @@ def p_greater(t: float, df: int) -> float:
 
 def difference(new: list[tuple[str, float]], old: list[tuple[str, float]]) -> dict:
     """E(new) - E(old) per trade over the same period: {d, se, days, p, lo, hi}. The standard error is clustered
-    by exit day across both variants (their covariance counts), the interval is 95% with (days - 1) degrees of
+    by exit day across both variants (their covariance counts), the interval is 90% (CONF) with (days - 1) degrees of
     freedom, and p is one-sided (new better). se and p are None when there is too little to measure."""
     na, nb = len(new), len(old)
     if na < 2 or nb < 2:
@@ -66,7 +67,7 @@ def difference(new: list[tuple[str, float]], old: list[tuple[str, float]]) -> di
     se = math.sqrt(max(va + vb - 2 * cov, 0.0))
     if se == 0:
         return {"d": d, "se": 0.0, "days": k, "p": 0.0 if d > 0 else 1.0, "lo": d, "hi": d}
-    h = t_quantile(0.975, k - 1) * se
+    h = t_quantile(0.5 + CONF / 2, k - 1) * se
     return {"d": d, "se": se, "days": k, "p": p_greater(d / se, k - 1), "lo": d - h, "hi": d + h}
 
 

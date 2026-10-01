@@ -38,6 +38,7 @@ from typing import Callable, Protocol
 
 import yaml
 
+from ..analyzer.stats import Z
 from ..sync.client import TraderError, TraderUnreachable
 
 log = logging.getLogger("tradelab.backfill")
@@ -268,7 +269,13 @@ class Backfill:
         if g.get("state") != "done":
             return "held"
         summ = g.get("summary") or {}
-        ok = summ.get("r", 0.0) > PROMISING_MIN_R and summ.get("trades", 0) >= PROMISING_MIN_TRADES
+        n = int(summ.get("trades") or 0)
+        if summ.get("sd_r") is None or not n:          # a cell from before the engine reported its SD: the old rule
+            ok = summ.get("r", 0.0) > PROMISING_MIN_R and n >= PROMISING_MIN_TRADES
+        else:                                          # the gate screen.backfill (control/evidence.yaml)
+            from ..evidence import Sample, gate
+            ok = bool(gate("screen.backfill", self.root).test(Sample.summary(n, summ["r"] / n, summ["sd_r"]),
+                                                               record=False))
         return "empty" if ok else "skipped"
 
     def note_new_versions(self, cells: list[Cell]) -> None:
@@ -447,7 +454,7 @@ class Backfill:
                                    if st.get(x)), "done")
                 p["done"] = st.get("done", 0)
                 pool = pooled(p.pop("summaries"))
-                p["mean_r"], p["ci95_r"] = (pool[1], 1.96 * pool[2] / math.sqrt(pool[0])) if pool else (None, None)
+                p["mean_r"], p["ci_r"] = (pool[1], Z * pool[2] / math.sqrt(pool[0])) if pool else (None, None)
         q = self.queue(now, cells)
         return {"periods": list(PERIODS), "rows": list(rows.values()), "totals": totals, "cells": len(cells),
                 "engine": self.engine is not None,
@@ -460,7 +467,7 @@ class Backfill:
         lines = [f"# BACKFILL  {(now or datetime.now(UTC)):%Y-%m-%d %H:%M} UTC",
                  f"cells {g['cells']}: " + ", ".join(f"{k} {v}" for k, v in sorted(t.items())),
                  "engine: " + ("ready" if g["engine"] else "not built yet (README Phase 3) - bars are cached meanwhile"),
-                 f"read: `n<{MIN_TRADES}` = too few trades to conclude anything; (mean R/trade ±95% interval): an edge "
+                 f"read: `n<{MIN_TRADES}` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge "
                  "shows only when the interval stays above 0; ! = data warning (below); "
                  f"5Y/10Y run only where 3Y is promising (held = waiting for 3Y, skipped = 3Y not promising)",
                  "", "| strategy | " + " | ".join(PERIODS) + " |", "|---|" + "---|" * len(PERIODS)]
@@ -470,7 +477,7 @@ class Backfill:
             for p in PERIODS:
                 x = r["periods"][p]
                 if x["done"] and x["done"] == x["cells"] - x["states"].get("skipped", 0):
-                    ci = f" ({x['mean_r']:+.2f}R/tr ±{x['ci95_r']:.2f})" if x["mean_r"] is not None else ""
+                    ci = f" ({x['mean_r']:+.2f}R/tr ±{x['ci_r']:.2f})" if x["mean_r"] is not None else ""
                     cols.append(f"{x['r']:+.1f}R {x['trades']}tr{ci}" + (f" n<{MIN_TRADES}" if x["trades"] < MIN_TRADES else ""))
                 else:
                     cols.append(f"{x['done']}/{x['cells']} {x['state']}")

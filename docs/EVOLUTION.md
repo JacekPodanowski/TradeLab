@@ -1,6 +1,6 @@
 # Evolution: how the bot learns (v1 → v2 → v3)
 
-The bot improves strategies **by itself, but slowly and within limits**. You should see a handful of well-supported versions per strategy, not v100 the next day. The original file never changes. Every new version explains why it exists.
+The bot improves strategies **by itself, but slowly and within limits**. Every "is this real?" decision here (a finding, a new version, promote, retire) is a gate of the evidence system: [EVIDENCE.md](EVIDENCE.md) (screen, decide at 90%, commit). You should see a handful of well-supported versions per strategy, not v100 the next day. The original file never changes. Every new version explains why it exists.
 
 ## 1. Vocabulary
 
@@ -38,11 +38,11 @@ All values live in `control/evolution.yaml` (in git). You and the Manager can tu
 |---|---|---|
 | Variants per family (not archived) | **10** | Hard cap. When it is reached the family becomes `NEEDS_REVIEW` and no new variants are made until you prune |
 | Active per family | 3 (1 champion + 2 challengers) | Enough to compare, few enough that each one gets trades |
-| Min closed trades on parent before a child | 100, and the standard error must show a difference of ≥ 0.1R | With SD ≈ 0.6R per trade, fewer trades can't tell ±0.1R from zero (the partner's 182 trades couldn't) |
+| Min closed trades on parent before a child | 100 | The floor ([EVIDENCE.md §1](EVIDENCE.md)). The old precision gate (the parent's 95% half-width ≤ 0.1R) was dropped on 2026-09-30: at our SD of 1.1–1.9R per trade it needed 500–1,400 trades, and a change is judged by the paired difference, not by the parent alone |
 | Cooldown between new variants in a family | 5 trading days | Prevents version churn |
 | New variants per day, all families | 3 | Global brake |
 | Changes per new version | ≤ 2 (`max_changes_per_version`) | Every result stays attributable to a specific change |
-| Min live trades before promote / retire | 100 / 30 | Same reason as above; retiring a loser early is the safe direction |
+| Min live trades before promote / retire | 100 / 30 | The floors; the tests are the gates `commit.promote` / `commit.retire` ([EVIDENCE.md §2](EVIDENCE.md)). Retiring a loser early is the safe direction |
 
 ## 4. The nightly pipeline (the `analyzer` service: analyzer → evolver)
 
@@ -70,7 +70,7 @@ It runs at **22:30 UTC** (after the NY close). If the PC slept through that time
    - The candidate must also not be one of the top 5% of neighbouring parameter values only by luck. Its neighbours (±1 step) must also be positive, so that it isn't a lucky spike.
 5. **Deploy.** Write `strategies/<family>/v<N+1>.tsf.yaml` with a `lineage` block and one line in `CHANGELOG.md`. Status: **challenger**, trading on demo right away.
 6. **Promote / retire** (live demo results only):
-   - challenger → **champion** when both have ≥ 100 trades, the standard error separates them by at least 0.1R, and P(E_challenger > E_champion) ≥ 0.80 (bootstrap)
+   - challenger → **champion** when both have ≥ 100 trades and P(E_challenger > E_champion) ≥ 0.90 (bootstrap); planned: the sequential test of `commit.promote` (T-17)
    - → **retired** when ≥ 30 trades and the *upper* end of the 90% CI of E is < 0, or drawdown ≤ −15R
    - v1 can be retired like any other version, but its file always stays
 7. **Report.** Rebuild `results/`, then publish it to git. See [REPORTS.md](REPORTS.md).
@@ -81,15 +81,17 @@ The evolver runs in the **research worker's** rotation, not in the nightly analy
 
 - **Which family.** Every enabled family whose champion has something to tune, once per (parent, window, cost model). The window moves monthly with the holdout, so each family is searched about once a month, and again after the backtester's cost model changes (`costs_v`). A result measured with another cost model is never reused. The parent is the champion: the pinned active version, else `champion:` in `control/portfolio.yaml`, else the oldest active one.
 - **Window.** The last `history_months` before the holdout: IS is the first 70%, OOS is the most recent 30%. Every backtest goes through `tradelab.backtest.run.backtest`, which refuses the holdout.
-- **The evidence rule.** Read as: the parent has at least `min_trades_parent` trades **and** the 95% half-width of its E (clustered by exit day) is ≤ `min_detectable_r`. It is checked on the parent's backfill trades inside IS before anything runs (a cheap refusal), then on the evolver's own parent run. The same half-width rule is used for promotion (1.96 × SE of the difference ≤ `min_detectable_r`).
-- **Candidates and findings.** One variant per single change: each optional filter that is off switched on, and each `tune` param one step down and up. Each one is measured against the parent on IS. The difference of E uses a day-clustered standard error that counts the covariance, because both runs trade the same days. Every variant ever tried (candidates, combinations, neighbours) goes to `data/evolver/registry.jsonl`. A **finding** needs:
-  - d ≥ `findings.min_effect_r`
-  - ≥ `min_trade_ratio` of the parent's trades
-  - its p-value under the Benjamini–Hochberg cut at `fdr_q`, taken over **every variant ever tried in the family**, plus the family's research-job sweep variants (counted as p = 1, so only the total grows). Each new search is stricter than the last.
+Every decision below is a gate of [EVIDENCE.md](EVIDENCE.md), with its numbers in `control/evidence.yaml`.
+- **The evidence rule** (`decide.evolver_parent`). The parent has at least 100 trades (the precision gate was dropped on 2026-09-30). It is checked on the parent's backfill trades inside IS before anything runs (a cheap refusal), then on the evolver's own parent run.
+- **The screen** (`screen.evolver`, successive halving). With 5 or more candidates, each first runs on the first 34% of IS against the parent there; the best 1/η (η = 3, at least 2) go on to the full IS. The rest are recorded as tests that count but can't become findings. About a third fewer backtests per search.
+- **Candidates and findings** (`decide.evolver_finding`). One variant per single change: each optional filter that is off switched on, and each `tune` param one step down and up. Each one is measured against the parent on IS. The difference of E uses a day-clustered standard error that counts the covariance, because both runs trade the same days. Every variant ever tried (candidates, combinations, neighbours, screened-out ones) is a trial in the evidence ledger (pool `evolver:<family>`) and a row in `data/evolver/registry.jsonl`. A **finding** needs:
+  - d ≥ 0.15R vs the parent
+  - ≥ 60% of the parent's trades
+  - online FDR (LORD++ at α = 0.10, tuned by the calibrator inside 0.05–0.20) over **every variant ever tried in the family**, plus the family's research-job sweep variants (tests that count but can't be findings). A family that keeps finding things earns room; a barren one gets stricter.
 - **At most 2 changes.** When two findings touch different things, their combination is tried too (a variant tried as well). The finalist is the finding with the largest d.
-- **Neighbours.** A tuned finalist's next value out (±1 step) and the parent's value must both have E > 0 on IS. Otherwise it's refused as a lucky spike.
-- **OOS and deploy.** The parent and the one finalist are run on OOS only, and the thresholds of step 4 apply. The limits are checked again, then the file is written with its lineage and must pass `tradelab validate`, or it is removed. A line goes to `strategies/<family>/CHANGELOG.md`.
-- **Promote / retire** run once a UTC day on the live trades in `results/data/trades.csv`. A challenger is compared with the champion only over the challenger's own life. They're written by the one writer, `evolver/portfolio.py`:
+- **Neighbours** (`decide.evolver_neighbours`). A tuned finalist's next value out (±1 step) and the parent's value must both have E > 0 on IS. Otherwise it's refused as a lucky spike.
+- **OOS and deploy** (`decide.evolver_oos`). The parent and the one finalist are run on OOS only, and the thresholds of step 4 apply. The limits are checked again, then the file is written with its lineage and must pass `tradelab validate`, or it is removed. A line goes to `strategies/<family>/CHANGELOG.md`.
+- **Promote / retire** (`commit.promote`, `commit.retire`: the sequential test) run once a UTC day on the live trades in `results/data/trades.csv`. A challenger is compared with the champion only over the challenger's own life. A version the evolver made gets its forward outcome in the ledger (good = promoted, bad = retired or clearly worse than the champion): the calibrator's truth. They're written by the one writer, `evolver/portfolio.py`:
   - `champion: vN`
   - retire = `prune: [vN]` plus `retired: [vN]`. It stops trading and still counts in the cap. A Review decision (prune, pin or keep) clears `retired`, so a prune from the Manager archives it.
 - **Output.** `data/evolver/events.jsonl` (NEW, PROMOTE, RETIRE, REFUSED with its reason, NEEDS_REVIEW, SEARCH) becomes the BRIEF `EVOLVER` line, SUMMARY's `EVOLUTION 7d` table and the WHY lines.

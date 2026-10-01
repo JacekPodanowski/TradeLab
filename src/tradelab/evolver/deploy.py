@@ -32,7 +32,8 @@ def document(parent: dict, s: dict, fin: dict, version: int, now: datetime) -> d
         "changes": fin["changes"],
         "evidence": {
             "finding_ids": [fin.get("id")], "search": s["id"],
-            "why": f"IS d={fin['d']:+.2f}R p={fin['p']:.2g} n={fin['n']} (BH over every variant tried in the family)",
+            "why": f"IS d={fin['d']:+.2f}R p={fin['p']:.2g} n={fin['n']} (decide.evolver_finding: online FDR over "
+                   "every variant tried in the family)",
             "window": {"is": [s["window"]["start"][:10], s["window"]["oos"][:10]],
                        "oos": [s["window"]["oos"][:10], s["window"]["end"][:10]]},
             "is": {"n": p["n"], "E": _n(p["e"]), "pf": _n(p["pf"])},

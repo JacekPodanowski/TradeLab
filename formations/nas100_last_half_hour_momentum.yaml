@@ -24,4 +24,17 @@ detect:
   long:  "time_is(\"15:30\") and p_1000 - p_close > $min_move_atr * atr"
   short: "time_is(\"15:30\") and p_close - p_1000 > $min_move_atr * atr"
 claim: {horizon: "30m", direction: with, move_atr: 0.3, probability: 0.55}
-status: untested
+status: rejected
+results:
+  tested: '2026-10-01'
+  period: 2016-04 .. 2026-04
+  events: 6691
+  excess_atr: -0.044
+  ci95: [-0.102, 0.013]
+  p: 0.13085
+  q: 0.5521
+  hit: 0.76
+  baseline_hit: 0.756
+  claimed_hit: 0.55
+  why: 'no edge: excess -0.04 ATR, 95% CI top +0.01 < 0.1'
+  report: results/formations/nas100_last_half_hour_momentum.md

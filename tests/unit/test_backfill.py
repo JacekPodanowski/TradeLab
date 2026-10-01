@@ -189,7 +189,7 @@ def test_short_history_and_small_samples_are_flagged(tmp_path):
     assert e["m1_bars"]["2025-03"] == 0 and e["m1_bars"]["2026-02"] > 20000
     assert e["data_warning"].startswith("6 of 12 months without bars (2025-03 .. 2025-08)")
     md = bf.write_summary(NOW).read_text(encoding="utf-8")
-    assert "12tr (+0.12R/tr ±0.57) n<100 !" in md and "alpha@v1|EURUSD|H1|1Y: 6 of 12 months" in md and "held = waiting for 3Y" in md
+    assert "12tr (+0.12R/tr ±0.47) n<100 !" in md and "alpha@v1|EURUSD|H1|1Y: 6 of 12 months" in md and "held = waiting for 3Y" in md
 
 
 def test_the_engine_gets_warm_up_every_timeframe_and_m1_and_the_grid_an_interval(tmp_path):
@@ -212,7 +212,7 @@ def test_the_engine_gets_warm_up_every_timeframe_and_m1_and_the_grid_an_interval
     assert seen["warmup"] == {"H1": 300, "D1": 50} and seen["tfs"] == ["D1", "H1", "M1"]
     n, mean, sd = pooled([{"r": 10.0, "trades": 100, "sd_r": 1.0}, {"r": -5.0, "trades": 50, "sd_r": 2.0}])
     assert n == 150 and abs(mean - 0.0333) < 1e-3 and 1.3 < sd < 1.5
-    assert "+0.12R/tr ±0.57" in bf.write_summary(NOW).read_text(encoding="utf-8")   # 1.5R / 12 trades: ±1.96 x 1/√12
+    assert "+0.12R/tr ±0.47" in bf.write_summary(NOW).read_text(encoding="utf-8")   # 1.5R / 12 trades: ±1.645 x 1/√12
 
 
 def test_the_holdout_is_never_backfilled_and_every_opening_is_recorded(tmp_path):

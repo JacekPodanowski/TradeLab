@@ -25,4 +25,17 @@ detect:
   long:  "time_is(\"09:35\") and between(p_close - p_open, $min_gap * atr_d, $max_gap * atr_d)"
   short: "time_is(\"09:35\") and between(p_open - p_close, $min_gap * atr_d, $max_gap * atr_d)"
 claim: {horizon: "6h", direction: with, move_atr: 2.0, probability: 0.6}
-status: untested
+status: needs_more_data
+results:
+  tested: '2026-10-01'
+  period: 2016-04 .. 2026-04
+  events: 1276
+  excess_atr: -0.268
+  ci95: [-0.816, 0.28]
+  p: 0.33715
+  q: 1.0
+  hit: 0.793
+  baseline_hit: 0.798
+  claimed_hit: 0.6
+  why: 'inconclusive: excess -0.27 ATR, q 1.000'
+  report: results/formations/nas100_opening_gap_fill.md

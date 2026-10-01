@@ -13,7 +13,6 @@ from .health import GAP_E_MIN_S
 from .metrics import Model
 from .stats import MIN_TRADES, RETIRE_MIN
 
-RETIRE_DD_R = -15.0              # docs/EVOLUTION.md §4 step 6
 DECAY_MIN = 60                   # W-DECAY once E30 is at most half of the sample
 SLIP_MIN, SLIP_X = 10, 2.0       # W-SLIP: ≥ 10 recorded fills in 30 days, mean slippage > 2x the model's
 COST_MIN, COST_X = 20, 1.5       # W-COST: ≥ 20 trades, median recorded spread > 1.5x config/costs.yaml
@@ -26,11 +25,15 @@ def _r(x) -> str:
 
 
 def retire_reason(s: dict) -> str | None:
-    if s["n"] >= RETIRE_MIN and s["ci90_hi"] is not None and s["ci90_hi"] < 0:
-        return f"upper 90% CI {_r(s['ci90_hi'])}R after {s['n']} trades"
-    if s["max_dd_r"] <= RETIRE_DD_R:
-        return f"drawdown {s['max_dd_r']:.1f}R (limit {RETIRE_DD_R:.0f}R)"
-    return None
+    """The evolver's retirement rule, the gate commit.retire (control/evidence.yaml): from 30 trades the
+    always-valid 90% sequence of E entirely below 0, or the drawdown limit. The same gate decides, so the flag
+    and the evolver never disagree."""
+    from ..evidence import Sample, gate
+    if not s.get("n"):
+        return None
+    smp = Sample.measured(s["n"], s.get("e"), s.get("se"), s.get("days") or s["n"], s.get("sd"), s.get("max_dd_r"))
+    v = gate("commit.retire").test(smp, record=False)
+    return v.why if v else None
 
 
 def flags(m: Model, decisions: list[dict], events: list[dict], registry: list[dict]) -> list[dict]:

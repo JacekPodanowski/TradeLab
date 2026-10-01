@@ -1,0 +1,114 @@
+# The evidence system: every "is this real?" decision (docs/EVIDENCE.md). Editable by the Manager inside the
+# bounds; `min` / `max` are the owner's. A parameter is a value or {value, min, max, auto, step}: `auto: true` lets
+# the calibrator move it one `step` at a time inside the bounds (never in the commit tier). A step without `conf`
+# takes its tier's default. Changes here are commits: visible and reversible.
+
+defaults:
+  screen: {conf: 0.80}                  # tier 1: is it worth more testing? (one-sided where a step says so)
+  decide: {conf: 0.90}                  # tier 2: do we act on it in research? (owner 2026-09-30: 90%)
+  commit: {conf: 0.90}                  # tier 3: do we bet on it? (demo; real money has its own gate at 95%)
+
+calibrate:                              # tiers 1 and 2 tune themselves from the demo's forward outcomes (§6)
+  enabled: true
+  every_days: 7
+  target_fdr: 0.20                      # at most this share of tier-2 winners may turn out bad on the demo
+  bound_conf: 0.90                      # a move needs the realised rate's 90% bound on one side of the target
+  min_outcomes: 10                      # forward outcomes since the value's last move
+  min_days_between_moves: 30            # at most one step a month per value
+  screen_yield: {low: 0.10, high: 0.50, min_screened: 20}
+
+gates:
+  # ---------------- tier 1 · screen ----------------
+  screen.backfill:                      # a 3Y cell good enough to earn its 5Y / 10Y cells
+    tier: screen
+    steps:
+      - {method: floor, n: 30}
+      - {method: ci, one_sided: true, side: above, bound: 0.0}
+  screen.job:                           # a research job's result worth a closer look (the jobs' answer marks it)
+    tier: screen
+    steps:
+      - {method: floor, n: 30}
+      - {method: ci, one_sided: true, side: above, bound: 0.0}
+  screen.evolver:                       # successive halving: every candidate on a short window, the best 1/eta go on
+    tier: screen
+    steps:
+      - {method: halving, eta: {value: 3, min: 2, max: 4, auto: true, step: 1}, min_keep: 2, first: 0.34, min_candidates: 5}
+
+  # ---------------- tier 2 · decide ----------------
+  decide.evolver_parent:                # the evidence rule: enough parent trades before a child
+    tier: decide
+    steps:
+      - {method: floor, n: {value: 100, min: 100, max: 1000}}
+  decide.evolver_finding:               # a change worth keeping, vs the parent on the same days
+    tier: decide
+    steps:
+      - {method: paired, min_effect_r: {value: 0.15, min: 0.05, max: 0.30}}
+      - {method: ratio, min: {value: 0.60, min: 0.50, max: 0.90}}
+      - {method: online_fdr, alpha: {value: 0.10, min: 0.05, max: 0.20, auto: true, step: 0.02}, w0: 0.5}
+  decide.evolver_neighbours:            # a tuned value isn't a lucky spike
+    tier: decide
+    steps:
+      - {method: neighbours}
+  decide.evolver_oos:                   # out of sample vs the parent
+    tier: decide
+    steps:
+      - {method: oos, min_e_improvement_r: {value: 0.05, min: 0.0, max: 0.20}, min_trade_ratio: {value: 0.60, min: 0.50, max: 0.90}, max_dd_worsening: {value: 0.20, min: 0.0, max: 0.50}}
+  decide.formation:                     # the event study shows an edge (BH: the formations are one batch, and the
+    tier: decide                        # ones never tested count as p = 1)
+    steps:
+      - {method: floor, n: {value: 100, min: 100, max: 1000}}
+      - {method: mean, above: 0.0}
+      - {method: bh, q: {value: 0.10, min: 0.05, max: 0.20}}
+  decide.formation_no_edge:             # no useful edge: the interval's top is below the smallest edge worth trading
+    tier: decide
+    steps:
+      - {method: floor, n: 100}
+      - {method: ci, side: below, bound: 0.1}
+  decide.formation_trade:               # the claim as a trade pays after costs
+    tier: decide
+    steps:
+      - {method: floor, n: 100}
+      - {method: mean, above: 0.0}
+      - {method: ci, side: above, bound: 0.0}
+  decide.verdict:                       # the analyzer's FAV (an interval entirely above 0)
+    tier: decide
+    steps:
+      - {method: floor, n: 100}
+      - {method: ci, side: above, bound: 0.0}
+  decide.verdict_avoid:                 # the analyzer's AVOID (entirely below 0)
+    tier: decide
+    steps:
+      - {method: floor, n: 100}
+      - {method: ci, side: below, bound: 0.0}
+  decide.segment_finding:               # the analyzer's segment findings (a segment vs the rest of its variant)
+    tier: decide
+    steps:
+      - {method: floor, n: 15}
+      - {method: effect, min_r: 0.15}
+      - {method: bh, q: 0.10}
+
+  # ---------------- tier 3 · commit (never tunes itself) ----------------
+  commit.promote:                       # a challenger beats the champion on the demo (checked daily)
+    tier: commit
+    steps:
+      - {method: floor, n: {value: 100, min: 100, max: 1000}, of: both}
+      - {method: sequential, vs: base, side: above, t_star: 100}
+  commit.retire:                        # a version clearly loses on the demo (checked daily)
+    tier: commit
+    steps:
+      - {method: floor, n: {value: 30, min: 30, max: 100}}
+      - method: any
+        steps:
+          - {method: sequential, vs: zero, side: below, t_star: 60}
+          - {method: drawdown, r: -15}
+  commit.holdout:                       # the final exam before the demo: the sealed 6 months, and luck ruled out
+    tier: commit
+    steps:
+      - {method: mean, above: 0.0}
+      - {method: dsr, min: {value: 0.95, min: 0.90, max: 0.99}}
+      - {method: pbo, max: {value: 0.20, min: 0.05, max: 0.30}}
+  commit.live:                          # real money: the owner's decision, never automatic
+    tier: commit
+    steps:
+      - {method: floor, n: 100}
+      - {method: ci, conf: 0.95, side: above, bound: 0.0}
