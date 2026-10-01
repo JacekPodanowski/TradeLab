@@ -43,7 +43,7 @@ The `tradelab` CLI. In the Lab's containers prefix `docker compose exec lab-sync
 
 | Command | Does |
 |---|---|
-| `tradelab research status` | ON / OFF, why, the next change, the current job |
+| `tradelab research status` | ON / OFF, why, the next change, the current job, the last result, what waits (`waiting.evolver` during a backfill rerun) |
 | `tradelab research on` / `off [--for 3h \| --until 18:00]` / `auto` | Change it now / follow the schedule again |
 | `tradelab research add --days mon-fri --start 9 --end 16` / `--date tomorrow …` | Recurring or one-off windows |
 | `tradelab research list` / `remove w1` / `default on\|off` | The windows |

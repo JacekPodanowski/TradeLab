@@ -154,3 +154,18 @@ def test_cli_helpers():
     assert rc.parse_days("sat-mon") == ["mon", "sat", "sun"] and rc.parse_days("all") == rc.DAYS
     assert rc.parse_duration("90m") == timedelta(minutes=90) and rc.parse_duration("2h") == timedelta(hours=2)
     assert str(rc.parse_date("tomorrow", "Europe/Warsaw", now)) == "2026-09-29"
+
+
+def test_cli_status_shows_the_last_result_and_what_waits(tmp_path, monkeypatch, capsys):
+    import json
+
+    from tradelab.cli import main
+    (tmp_path / "research").mkdir()
+    (tmp_path / "research" / "status.json").write_text(json.dumps({
+        "current_job": None, "idle_reason": "nothing to do", "updated_at": "2026-10-01T14:00:00+00:00",
+        "last_result": {"kind": "backfill", "cell": "batch:x@v1|EURUSD|M5|1Y", "result": "done 6", "at": "t"},
+        "waiting": {"evolver": "waits for 98 1Y/3Y backfill cells to run under the current cost model"}}))
+    monkeypatch.setenv("TRADELAB_DATA", str(tmp_path))
+    assert main(["research", "status"]) == 0
+    out = capsys.readouterr().out
+    assert "last: backfill batch:x@v1|EURUSD|M5|1Y -> done 6" in out and "waiting.evolver: waits for 98" in out

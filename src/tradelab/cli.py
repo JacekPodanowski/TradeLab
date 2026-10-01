@@ -388,6 +388,11 @@ def _research_status(args) -> int:
             print(f"  working on: {job['title']} ({job.get('progress', 0) * 100:.0f}%)")
         elif w.get("idle_reason"):
             print(f"  idle: {w['idle_reason']}")
+        last = w.get("last_result")
+        if last:
+            print(f"  last: {last.get('kind')} {last.get('cell') or ''} -> {last.get('result')} ({last.get('at')})")
+        for kind, why in (w.get("waiting") or {}).items():
+            print(f"  waiting.{kind}: {why}")
         print(f"  worker updated {w['updated_at']}")
     else:
         print("  the research worker hasn't written a status yet (is the `research` service running?)")
