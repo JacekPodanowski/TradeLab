@@ -36,6 +36,7 @@ The `tradelab` CLI. In the Lab's containers prefix `docker compose exec lab-sync
 | `tradelab trader push-config [--force]` | Send the settings bundle now |
 | `tradelab trader standby` / `resume [--backup] [--reason]` | Stop / start opening trades |
 | `tradelab trader takeover` / `handback [--yes]` | The PC's standby Trader trades while the VPS is down / the VPS trades again |
+| `tradelab trader repair-trades [--trader primary\|backup] [--since DAY] [--write]` | Rebuild every closed trade in the Lab's journal from the broker's deals (through the Trader) and list what differs (exit, exit time, P/L, commission, R) and the day totals that move; `--write` stores the corrections in `trade_fixes` (backup first, one repair at a time). The journal rows are never edited (I-014) |
 | `tradelab sync worker` | The lab-sync loop (the container's command) |
 
 ## Research

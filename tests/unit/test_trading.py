@@ -324,3 +324,98 @@ def test_the_daily_loss_check_reads_the_equity_at_the_bar_close_not_the_last_pol
     asyncio.run(rt.trading.step(now=m + 5))                    # no poll in between
     assert not sim.placed and rows(rt, "decision")[0]["outcome"] == "DAILY_LOSS_PAUSE"
     assert rt.account.balance == 960_000
+
+
+# ---------------- stop and limit entries (I-010, T-34) ----------------
+def pending_strategy(kind="stop", price="close + 0.0002", expire_bars=2):
+    doc = yaml.safe_load(yaml.safe_dump(STRATEGY))
+    doc["open"]["long"]["order"] = {"type": kind, "price": price, "expire_bars": expire_bars}
+    doc["close"].pop("time_exit_bars")
+    return doc
+
+
+def outcomes(rt):
+    return [d["outcome"] for d in rows(rt, "decision")]
+
+
+def test_a_stop_entry_waits_at_its_price_and_its_fill_becomes_a_tracked_position(tmp_path):
+    sim = SimBroker()
+    rt = make_trader(tmp_path, sim, strategy=pending_strategy())
+    m = next_minute()
+    tick(rt, sim, m)
+    (req,) = sim.placed
+    q = asyncio.run(sim.quote("EURUSD"))
+    assert req.kind == "stop" and req.price > q.ask and req.sl < req.price < req.tp and req.expires is not None
+    assert outcomes(rt) == ["PENDING"] and not rt.store.tracked() and not rows(rt, "open")
+    (oid,) = rt.trading.pending()
+    assert rows(rt, "order")[0]["order_id"] == oid and rows(rt, "order")[0]["type"] == "stop"
+    book = rt.trading._book(1_000_000)
+    assert book.positions == 1 and book.open_risk == pytest.approx(rt.trading.pending()[oid]["planned_risk"])
+    pid = sim.fill_pending(oid)
+    asyncio.run(rt.poll())                                         # the poll sees the fill
+    assert not rt.trading.pending() and pid in rt.store.tracked()
+    (op,) = rows(rt, "open")
+    assert op["entry"] == pytest.approx(req.price) and op["order_type"] == "stop" and op["slippage"] == pytest.approx(0)
+    assert op["initial_sl"] == req.sl and op["risk_money"] <= 150 and op["open_bar"] < op["last_bar"] + 60
+    tick(rt, sim, m + 60)
+    assert outcomes(rt)[-1] == "ONE_POSITION"                       # a position now, like any other
+    sim.fill_close(pid, sim.pos[pid].sl)
+    asyncio.run(rt.poll())
+    assert rows(rt, "trade")[0]["exit_reason"] == "SL"
+
+
+@pytest.mark.parametrize("bars, first", [(1, "EXPIRED"), (3, "REPLACED")])
+def test_an_entry_expires_after_its_bars_or_a_new_signal_replaces_it(tmp_path, bars, first):
+    sim = SimBroker()
+    rt = make_trader(tmp_path, sim, strategy=pending_strategy(expire_bars=bars))
+    m = next_minute()
+    tick(rt, sim, m)
+    (old,) = rt.trading.pending()
+    tick(rt, sim, m + 60)                                          # one bar later the trigger fires again
+    assert old not in sim.waiting and old not in rt.trading.pending()
+    assert outcomes(rt) == ["PENDING", first, "PENDING"]
+    assert len(rt.trading.pending()) == 1 and len(sim.waiting) == 1
+
+
+def test_a_price_already_reached_trades_at_market_and_a_vanished_order_is_recorded(tmp_path):
+    sim = SimBroker()
+    rt = make_trader(tmp_path, sim, strategy=pending_strategy(price="close - 0.0050"))   # a buy stop far below
+    tick(rt, sim, next_minute())
+    assert sim.placed[0].kind == "market" and outcomes(rt) == ["OPENED"]          # the backtester: the next open
+    sim2 = SimBroker()
+    rt2 = make_trader(tmp_path / "b", sim2, strategy=pending_strategy())
+    tick(rt2, sim2, next_minute())
+    (oid,) = rt2.trading.pending()
+    sim2.waiting.pop(oid)                                          # cancelled at the broker (by hand, or its expiry)
+    asyncio.run(rt2.poll())
+    assert not rt2.trading.pending() and outcomes(rt2)[-1] == "ORDER_GONE" and not rt2.store.tracked()
+
+
+def test_a_waiting_entry_survives_a_restart_and_fills_once(tmp_path):
+    sim = SimBroker()
+    rt = make_trader(tmp_path, sim, strategy=pending_strategy(expire_bars=5))
+    tick(rt, sim, next_minute())
+    (oid,) = rt.trading.pending()
+    again = TraderRuntime(rt.s, rt.store, rt.bundles, broker_factory=lambda: sim)     # the Trader restarts
+    again.broker, again.account = sim, rt.account
+    asyncio.run(again.poll())
+    assert oid in again.trading.pending()                          # still waiting at the broker: kept, not re-placed
+    sim.fill_pending(oid)
+    asyncio.run(again.poll())
+    asyncio.run(again.poll())
+    assert len(rows(again, "open")) == 1 and len(again.store.tracked()) == 1 and len(sim.placed) == 1
+
+
+def test_the_backtester_and_the_trader_read_one_order_spec():
+    from tradelab.strategy.engine import Track
+    from tradelab.strategy.orders import entry_orders, reached
+    doc = pending_strategy("limit", "low - 0.0001", 4)
+    spec = entry_orders(doc, Track(doc, "EURUSD", "M1", point=0.00001, pip=0.0001, digits=5))
+    assert set(spec) == {"long"} and spec["long"]["type"] == "limit" and spec["long"]["expire_bars"] == 4
+    assert reached("long", "stop", 1.1, bid=1.09998, ask=1.1) and not reached("long", "stop", 1.1, 1.0999, 1.09995)
+    assert reached("long", "limit", 1.1, 1.0999, 1.09995) and reached("short", "stop", 1.1, 1.1, 1.10002)
+    assert not reached("short", "limit", 1.1, 1.0999, 1.09995)
+    bad = pending_strategy()
+    bad["open"]["long"]["order"]["type"] = "iceberg"
+    with pytest.raises(Exception, match="unknown type"):
+        entry_orders(bad, Track(bad, "EURUSD", "M1", point=0.00001, pip=0.0001, digits=5))

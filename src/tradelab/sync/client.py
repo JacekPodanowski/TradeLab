@@ -74,6 +74,10 @@ class TraderClient:
     def resume(self, reason: str) -> dict:
         return self._json("POST", "/resume", {"reason": reason})
 
+    def deals(self, position_id: str) -> list[dict]:
+        """A position's deals at the broker (read-only; `trader repair-trades`)."""
+        return self._json("GET", f"/deals?{urlencode({'position_id': position_id})}", timeout=60)
+
     def bars(self, symbol: str, tf: str, start: datetime, end: datetime) -> list[list]:
         q = urlencode({"symbol": symbol, "tf": tf, "start": start.isoformat(), "end": end.isoformat()})
         return self._json("GET", f"/bars?{q}", timeout=180)

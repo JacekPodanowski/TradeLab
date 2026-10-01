@@ -62,6 +62,14 @@ variants = Table(                                         # the traded-versions 
     Column("first_seen", String(40), nullable=False), Column("last_seen", String(40), nullable=False),
     Column("node", String(64)))
 
+trade_fixes = Table(                                      # corrections to trade rows (`trader repair-trades`, I-014)
+    "trade_fixes", meta,                                  # keyed like the trade row they correct, never editing it
+    Column("node", String(64), primary_key=True), Column("store_id", String(32), primary_key=True),
+    Column("seq", BigInteger, primary_key=True), Column("position_id", String(40), index=True),
+    Column("fixed_at", String(40), nullable=False), Column("why", String(80)),
+    Column("fields", Text, nullable=False),               # {column: corrected value}
+    Column("before", Text, nullable=False))               # {column: the value before the first fix}
+
 cursor = Table(
     "journal_cursor", meta,
     Column("node", String(64), primary_key=True), Column("store_id", String(32), primary_key=True),

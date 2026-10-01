@@ -142,6 +142,15 @@ def build(settings: TraderSettings, broker_factory=None, run_loop: bool = True):
             return JSONResponse({"detail": str(e), "code": e.code}, status_code=503)
         return [[int(b.time.timestamp()), b.open, b.high, b.low, b.close, b.volume] for b in got]
 
+    @app.get("/deals")
+    async def deals(position_id: str = Query(..., min_length=1, max_length=40)):
+        """A position's deals at the broker, read-only (the Lab's `trader repair-trades`, I-014)."""
+        try:
+            got = await runtime.deals_for(position_id)
+        except BrokerError as e:
+            return JSONResponse({"detail": str(e), "code": e.code}, status_code=503)
+        return [{**d.__dict__, "time": d.time.astimezone(UTC).isoformat()} for d in got]
+
     return app, runtime, store
 
 
