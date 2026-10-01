@@ -25,14 +25,15 @@ claim: {horizon_bars: 20, direction: with, move_atr: 1.5, probability: 0.4}
 status: rejected
 results:
   tested: '2026-10-01'
+  study_v: 2
   period: 2016-04 .. 2026-04
-  events: 45729
-  excess_atr: 0.021
-  ci95: [-0.024, 0.067]
-  p: 0.35688
-  q: 1.0
+  events: 45659
+  excess_atr: 0.02
+  ci: [-0.018, 0.059]
+  p: 0.38439
+  q: 0.755
   hit: 0.615
   baseline_hit: 0.612
   claimed_hit: 0.4
-  why: 'no edge: excess +0.02 ATR, 95% CI top +0.07 < 0.1'
+  why: 'no edge: excess +0.02 ATR, 90% CI top +0.06 < 0.1'
   report: results/formations/donchian20_breakout_continuation.md

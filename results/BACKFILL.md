@@ -1,5 +1,5 @@
-# BACKFILL  2026-10-01 13:53 UTC
-cells 316: done 24, failed 4, held 154, stale 134
+# BACKFILL  2026-10-01 14:00 UTC
+cells 316: done 48, failed 4, held 154, stale 110
 engine: ready
 read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge shows only when the interval stays above 0; ! = data warning (below); 5Y/10Y run only where 3Y is promising (held = waiting for 3Y, skipped = 3Y not promising); stale = done under an older cost model, running again under costs v2
 
@@ -8,11 +8,11 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | donchian_trend@v1 | -42.1R 1600tr (-0.03R/tr ±0.07) | 0/6 stale | 0/6 held | 0/6 failed |
 | ema_pullback@v1 | -260.6R 3241tr (-0.08R/tr ±0.04) | 0/15 stale | 0/15 held | 0/15 failed |
 | index_orb@v1 | +17.8R 172tr (+0.10R/tr ±0.24) | 0/1 stale | 0/1 held | 0/1 held |
-| intraday_momentum@v1 | 2/3 stale | 0/3 stale | 0/3 held | 0/3 held |
-| london_breakout@v1 | 0/6 stale | 0/6 stale | 0/6 held | 0/6 held |
-| london_breakout_au@v1 | 0/2 stale | 0/2 stale | 0/2 held | 0/2 held |
-| pdh_pdl_sweep@v1 | 0/6 stale | 0/6 stale | 0/6 held | 0/6 held |
-| rsi2_reversion@v1 | 0/9 stale | 0/9 stale | 0/9 held | 0/9 held |
+| intraday_momentum@v1 | -43.7R 554tr (-0.08R/tr ±0.07) | 0/3 stale | 0/3 held | 0/3 held |
+| london_breakout@v1 | -88.4R 551tr (-0.16R/tr ±0.08) | 0/6 stale | 0/6 held | 0/6 held |
+| london_breakout_au@v1 | +6.2R 191tr (+0.03R/tr ±0.14) | 0/2 stale | 0/2 held | 0/2 held |
+| pdh_pdl_sweep@v1 | -157.5R 985tr (-0.16R/tr ±0.06) | 0/6 stale | 0/6 held | 0/6 held |
+| rsi2_reversion@v1 | -215.0R 3228tr (-0.07R/tr ±0.02) | 0/9 stale | 0/9 held | 0/9 held |
 | squeeze_breakout@v1 | 0/15 stale | 0/15 stale | 0/15 held | 0/15 held ! |
 | supertrend_adx@v1 | 0/12 stale | 0/12 stale | 0/12 held | 0/12 failed |
 | vwap_reversion@v1 | 0/4 stale | 0/4 stale | 0/4 held | 0/4 held |

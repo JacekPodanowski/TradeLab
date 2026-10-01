@@ -25,13 +25,14 @@ claim: {horizon: "4h", direction: with, move_atr: 1.0}
 status: rejected
 results:
   tested: '2026-10-01'
+  study_v: 2
   period: 2016-04 .. 2026-04
   events: 6315
-  excess_atr: -0.014
-  ci95: [-0.101, 0.073]
-  p: 0.74965
-  q: 1.0
+  excess_atr: -0.01
+  ci: [-0.083, 0.062]
+  p: 0.81307
+  q: 0.9191
   hit: 0.633
   baseline_hit: 0.651
-  why: 'no edge: excess -0.01 ATR, 95% CI top +0.07 < 0.1'
+  why: 'no edge: excess -0.01 ATR, 90% CI top +0.06 < 0.1'
   report: results/formations/breakout_retest_pd_level.md

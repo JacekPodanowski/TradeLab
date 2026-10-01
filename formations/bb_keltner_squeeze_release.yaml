@@ -23,17 +23,18 @@ detect:
   long:  "sq.fired and sq.bars_on[1] >= $min_squeeze_bars and close > bb.upper"
   short: "sq.fired and sq.bars_on[1] >= $min_squeeze_bars and close < bb.lower"
 claim: {horizon_bars: 5, direction: with, move_atr: 2.0, probability: 0.5}
-status: testing
+status: rejected
 results:
   tested: '2026-10-01'
+  study_v: 2
   period: 2016-04 .. 2026-04
-  events: 15384
-  excess_atr: 0.005
-  ci95: [-0.032, 0.042]
-  p: 0.80683
-  q: 1.0
+  events: 15356
+  excess_atr: 0.006
+  ci: [-0.025, 0.038]
+  p: 0.73431
+  q: 0.9031
   hit: 0.267
   baseline_hit: 0.224
   claimed_hit: 0.5
-  why: 'no edge: excess +0.00 ATR, 95% CI top +0.04 < 0.1'
+  why: 'no edge: excess +0.01 ATR, 90% CI top +0.04 < 0.1'
   report: results/formations/bb_keltner_squeeze_release.md
