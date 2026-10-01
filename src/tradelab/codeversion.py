@@ -137,3 +137,4 @@ def write_lab_md(root: Path, data: Path, git_cfg: dict, last_error: str = "") ->
     except OSError as e:
         log.warning("results/LAB.md: %s", e)
         return False
+# Lab reload check (T-36)
