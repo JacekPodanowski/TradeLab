@@ -36,6 +36,17 @@ def fingerprint(root: Path) -> dict:
     return {"commit": _rev(root, "HEAD"), "src": _rev(root, "HEAD:src"), "deps": _rev(root, "HEAD:pyproject.toml")}
 
 
+def code_commit(root: Path) -> str:
+    """The commit of the last change to src/ or pyproject.toml: what a worker runs. HEAD would move with every
+    Lab publish and make LAB.md (and the workers) look new every hour."""
+    try:
+        p = subprocess.run(["git", "-C", str(root), "log", "-1", "--format=%h", "--abbrev=7", "--", "src", "pyproject.toml"],
+                           capture_output=True, text=True, timeout=10)
+    except (OSError, subprocess.TimeoutExpired):
+        return ""
+    return p.stdout.strip()[:7] if p.returncode == 0 else ""
+
+
 def _dir(data: Path) -> Path:
     return Path(data) / "lab" / "code"
 
@@ -53,7 +64,7 @@ class CodeWatch:
             d = _dir(data)
             try:
                 d.mkdir(parents=True, exist_ok=True)
-                (d / f"{name}.json").write_text(json.dumps({"commit": self.start["commit"][:7],
+                (d / f"{name}.json").write_text(json.dumps({"commit": code_commit(self.root),
                                                             "since": datetime.now(UTC).isoformat(timespec="seconds")}),
                                                 encoding="utf-8")
             except OSError as e:
@@ -86,7 +97,7 @@ def lab_md(root: Path, data: Path, git_cfg: dict, last_error: str = "", now: dat
     """results/LAB.md: what the Lab runs, for cloud sessions. Changes only when the code, a setting or an error
     changes (and once a day), so the hourly publish doesn't commit it for nothing."""
     now = now or datetime.now(UTC)
-    head = fingerprint(root)["commit"][:7] or "?"
+    head = code_commit(root) or "?"
     running = []
     for name in WORKERS:
         try:
@@ -102,7 +113,7 @@ def lab_md(root: Path, data: Path, git_cfg: dict, last_error: str = "", now: dat
         "What the Lab runs, written by lab-sync for cloud sessions (docs/GITHUB.md §3). A cloud session merges into",
         "main; the Lab pulls it within minutes and its workers restart on new src/ by themselves.",
         "",
-        f"- **checkout:** main @ {head}",
+        f"- **code:** main @ {head} (the last src/ change)",
         f"- **workers:** {' · '.join(running)}",
         f"- **git:** pull {onoff('pull')} (every {git_cfg.get('pull_every_min')} min) · publish {onoff('publish')} "
         f"(every {git_cfg.get('publish_every_min')} min) · reload on new code {onoff('reload_code')}",

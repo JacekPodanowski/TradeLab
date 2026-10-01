@@ -60,8 +60,10 @@ def test_lab_md_shows_what_every_worker_runs_and_changes_only_when_that_does(rep
     cfg = config(repo)
     text = lab_md(repo, data, cfg)
     head = fingerprint(repo)["commit"][:7]
-    assert f"main @ {head}" in text and f"lab-sync {head} · research {head} · analyzer not started yet" in text
+    assert f"main @ {head} (the last src/ change)" in text and f"lab-sync {head} · research {head} · analyzer not started yet" in text
     assert write_lab_md(repo, data, cfg) and not write_lab_md(repo, data, cfg)     # same content: no write
+    commit(repo, "control/bot.yaml", "git: {publish: true, pull: true}\n# a publish or a config change\n")
+    assert not write_lab_md(repo, data, cfg)                                       # no new code: no write
     commit(repo, "src/a.py", "x = 3\n")
     assert "research " + head + " (older: restarts by itself)" in lab_md(repo, data, cfg)
     assert write_lab_md(repo, data, cfg, last_error="pull: conflict")
