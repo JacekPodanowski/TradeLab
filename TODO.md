@@ -31,39 +31,7 @@
 
 ## Current
 
-2026-10-01: no agent works now. On the owner's request one cloud session (claude.ai/code) does the slots one at a time, Agent 1 → 4, commits and pushes each to its branch, and adds the local checks to **Local agent** as it goes. Cloud sessions never run Docker, the Trader or the Lab's data (the rules above).
-
-### Agent 4 · WORKING
-Status: cloud session, batch 4 of 4: T-14.
-
-`You are Agent 4: do every task assigned to you in TODO.md, following CLAUDE.md.`
-
-#### T-14 · The evolver's tracks, symbols and adjusted strategies, and proposals from segment findings
-
-The evolver (T-06) tests whole variants: every optional filter on, every `tune` param ±1 step. Two parts of [EVOLUTION.md](docs/EVOLUTION.md) aren't built yet:
-1. **§4a:**
-   - snapshot `market.favorites` / `market.avoid` into each new version
-   - drop a track (symbol@timeframe) whose verdict is `AVOID` after ≥ 100 trades, and a timeframe or symbol whose tracks are all `AVOID`; each drop counts as 1 change
-   - **specialize:** a new adjusted family `<base>_<tag>` (`scope.type: adjusted`, `lineage.origin: specialize`) when a backtest tuned only on one symbol's data beats the general settings on it out of sample. Limits: `control/evolution.yaml` → `specialize`, and a handover once the adjusted family wins the symbol.
-2. **§4 step 3:** use the analyzer's segment findings (T-10, `findings.csv`, BH) to order the candidates, so the search tries the changes the findings point to first. Every candidate still counts as a variant tried.
-
-Keep the evolver's rules:
-- one backtest per `step`
-- the registry counts every variant, and BH runs over every variant ever tried in the family
-- the holdout stays sealed
-- a new file must pass `tradelab validate`
-- the owner's statistics rules are never loosened
-
-Tests:
-- a track planted as `AVOID` is dropped
-- a symbol with a planted edge is specialized once, within the weekly limit
-- a family already at the adjusted cap gets none
-
-Done when the full suite passes and the research worker ran it once on the Lab's data. BIG.
-
-**Files:** `src/tradelab/evolver/`, `tests/unit/test_evolver.py`, `strategies/<base>_<tag>/` (origin specialize), `control/portfolio.yaml` (a new family's line, through `evolver/portfolio.py`).
-**Docs:** [EVOLUTION.md](docs/EVOLUTION.md) §4a and §4.1, [STRATEGY_FORMAT.md](docs/STRATEGY_FORMAT.md) §3.1a (read).
-**⚠ Careful:** done after T-15 (Agent 3), which changes `evolver/search.py` first. The research worker calls `evolver.step` all the time: keep its signature and `data/evolver/` compatible. T-13 reads the same `events.jsonl`.
+2026-10-01: the cloud session did every agent task (T-23, T-25, T-26, T-22, T-27, T-09, T-15, T-14), one batch at a time, each pushed to `claude/jolly-wright-upi2yc`. What needs the Lab's data, Docker or the Trader is below under **Local agent**, one task per batch, in order. Agent slots open again when a new task comes up.
 
 ### Local agent
 
@@ -97,6 +65,15 @@ Cloud: `pytest -q` 652 passed, 22 skipped (2026-10-01). The evolver now reads 36
 3. Let the worker run one family search to its end (`data/evolver/state.json` → `done.<family>`). Report: `duration_s`, `backtests`, `from_cells`, the outcome and its why, and in `registry.jsonl` the three `oos_fold` rows if it got that far. Watch `docker stats tradelab-research` once during the search: the CPU should go well above 100% (the pool); if the container is limited, say so (no limit is set in `docker-compose.yml` today).
 4. T-13's comparison point changed: the costs-v1 pass was 12 months; note in the daily note that searches are 36 months from now on.
 Done: one History line for T-30 with the numbers. SMALL.
+
+#### T-31 · Check batch 4 on the Lab: drops, specialize and handover on real data (closes T-14)
+
+Cloud: `pytest -q` 657 passed, 22 skipped (2026-10-01). Do T-30 first (the same restart covers this code).
+1. While the worker's evolver searches every family again (36 months), watch `data/evolver/events.jsonl` for drops (`NEW` with a `change` like `-EURUSD@M5` or `-M5 (timeframe)`) and for `SEARCH` events with a `symbol` (specialize searches start only after a family's general search of the window, only for families trading 2+ symbols, at most one new adjusted family a week).
+2. If a version or an adjusted family was written: `tradelab validate` is clean, its `meta.lineage` names the change, and an adjusted one has its line in `control/portfolio.yaml`. Report each with its evidence line.
+3. `results/data/findings.csv` exists (the analyzer writes it nightly): the search's candidate order follows it (the first candidates of a search in `registry.jsonl`).
+4. Handover can't happen until an adjusted family has live trades; nothing to check yet, say so.
+Done: one History line for T-31 with what was dropped, specialized or refused (and why). SMALL.
 
 ## Later
 
@@ -132,6 +109,7 @@ SMALL.
 
 ## History
 
+2026-10-01 · T-14 · BIG · DONE (cloud; Lab run T-31) · §4a: per-track verdicts on the parent's IS, drops (track / timeframe / symbol) as gated candidates, favourites snapshot, specialize searches → adjusted <family>_<symbol> (limits, weekly cap, adjusted cap), handover through commit.promote on the symbol; candidates ordered by the analyzer's kept findings (LORD++ stream)
 2026-10-01 · T-15 · BIG · DONE (cloud; Lab run T-30) · the evolver on 36 months: 3 walk-forward OOS folds with a 5-day embargo (2 of 3 + pooled, every fold in the registry), 6 backtests side by side (evolver/pool.py, same results as one process), the parent from the backfill's 3Y cells when they split exactly (measured on the engine); PBO merges months into ≤ 16 blocks (36 months hung the holdout exam)
 2026-10-01 · T-09 · MEDIUM · DONE (cloud part; switch-on: owner's steps + T-29) · brain-gate workflow + scripts/brain_gate.py (wake reasons and the daily cap from agents.yaml), ci workflow, auto-merge of `manager` PRs on the Manager's own paths (check read from main), agent/prompts/manager.md, GITHUB.md §4
 2026-10-01 · T-27 · SMALL · DONE · TB-M002 answered in TL-M003 #11–#15 (validator on mtf_pullback_xau, SL+TP in one bar, regime look-ahead, daily-loss fix, SD per mode); PARTNER.md updated
@@ -141,4 +119,3 @@ SMALL.
 2026-10-01 · T-23 · SMALL · DONE (cloud part; the Lab's steps are T-28) · the worker asks `calibrate.due` before starting the calibrator, the rotation tests updated, the verdict-writer test made independent of the file's results; full suite green
 2026-10-01 · T-21 · MEDIUM · DONE · superseded by T-24 (the simple inbox); test_partner green
 2026-10-01 · T-24 · SMALL · DONE · the partner inbox made simple: status / sync / send / read, Z_Communication/ tracked by TradeLab (its git data in data/partner/mailbox.git), published with results/; send renumbers instead of refusing
-2026-10-01 · T-20 · MEDIUM · DONE · the holdout exam: `tradelab research holdout` runs commit.holdout (E > 0 on the holdout, Deflated Sharpe over every variant tried, PBO over the search's variants by month)

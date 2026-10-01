@@ -220,18 +220,85 @@ class Evolver:
             self.store.event("SEARCH", fam, self.now, variant=f"{fam}@v{parent}", search=st["search"]["id"],
                              why=f"IS {win['start'][:10]}..{win['oos'][:10]}, OOS ..{win['end'][:10]}, {len(trs)} tracks")
             return f"evolver: search {st['search']['id']} {fam}@v{parent} started ({len(trs)} tracks)"
+        return self.start_specialize(st, port, win)
+
+    # ---------------- specialize (docs/EVOLUTION.md §4a, T-14) ----------------
+    def adjusted_of(self, fam: str) -> dict[str, list[str]]:
+        """The adjusted families based on `fam`: {family: its symbols}."""
+        out = {}
+        for d in (self.root / "strategies").iterdir() if (self.root / "strategies").is_dir() else []:
+            for p in sorted(d.glob("v*.tsf.yaml"))[:1]:
+                sc = (_yaml(p).get("meta") or {}).get("scope") or {}
+                if sc.get("type") == "adjusted" and str(sc.get("base") or "").split("@")[0] == fam:
+                    out[d.name] = list((sc.get("adjusted_for") or {}).get("symbols") or [])
+        return out
+
+    def specialized_last_week(self) -> int:
+        cut = (self.now - timedelta(days=7)).isoformat()
+        return sum(1 for e in self.news() if e.get("origin") == "specialize" and e["at"] >= cut)
+
+    def start_specialize(self, st: dict, port: dict, win: dict) -> str | None:
+        """A search tuned on one symbol's tracks only, once the family's general search of this window is done:
+        the symbol with the most parent trades (≥ specialize.min_symbol_trades) that has no adjusted family yet.
+        Limits: specialize.max_adjusted_per_general, max_new_per_week; an adjusted family never specializes."""
+        sp = self.cfg.get("specialize") or {}
+        if not sp.get("enabled") or self.specialized_last_week() >= int(sp.get("max_new_per_week") or 1):
+            return None
+        for fam, entry in sorted(port.items()):
+            entry = entry or {}
+            vs = self.versions(fam)
+            parent = self.champion(entry, self.active(entry, vs))
+            if parent is None:
+                continue
+            doc = _yaml(vs[parent])
+            if ((doc.get("meta") or {}).get("scope") or {}).get("type") != "general" or not V.candidates(doc):
+                continue
+            if len({t[0] for t in self.tracks(doc)}) < 2:
+                continue                                         # one symbol: the general one is already tuned on it
+            general = f"{fam}@v{parent}|{win['start'][:10]}|costs_v{COSTS_V}|ev{EVIDENCE_V}"
+            done = st.get("done") or {}
+            if (done.get(fam) or {}).get("key") != general:
+                continue                                         # the general search of this window comes first
+            adj = self.adjusted_of(fam)
+            if len(adj) >= int(sp.get("max_adjusted_per_general") or 5):
+                continue
+            taken = {x for syms in adj.values() for x in syms}
+            counts = (done.get(fam) or {}).get("symbols") or {}
+            for sym, n in sorted(counts.items(), key=lambda x: (-x[1], x[0])):
+                key = f"{fam}@v{parent}>{sym}|{win['start'][:10]}|costs_v{COSTS_V}|ev{EVIDENCE_V}"
+                if n < int(sp.get("min_symbol_trades") or 100) or sym in taken or \
+                        (done.get(f"{fam}>{sym}") or {}).get("key") == key:
+                    continue
+                trs = [t for t in self.tracks(doc) if t[0] == sym]
+                if not trs or (self.root / "strategies" / f"{fam}_{sym.lower()}").exists():
+                    continue
+                st["seq"] = int(st.get("seq") or 0) + 1
+                st["search"] = {"id": f"S-{st['seq']:04d}", "family": fam, "parent": f"{fam}@v{parent}",
+                                "path": vs[parent].relative_to(self.root).as_posix(), "key": key, "window": win,
+                                "specialize": sym, "done_key": f"{fam}>{sym}",
+                                "tracks": trs, "started_at": self.now.isoformat(timespec="seconds"), "t0": time.time(),
+                                "cpu_s": 0.0, "costs_v": COSTS_V, "stage": "parent",
+                                "variants": {"P": {"changes": [], "role": "parent"}},
+                                "todo": [["P", s_, tf, "is"] for s_, tf in trs], "results": {}, "units": 0}
+                self.store.event("SEARCH", fam, self.now, variant=f"{fam}@v{parent}", search=st["search"]["id"],
+                                 symbol=sym, why=f"specialize on {sym} ({n} parent trades), {len(trs)} tracks")
+                return f"evolver: search {st['search']['id']} {fam}@v{parent} specialize on {sym} started"
         return None
 
     def _done(self, st: dict, fam: str, key: str, outcome: str, why: str, refuse: bool = False, **kw) -> str:
         s = st.get("search") or {}
-        dur = round(time.time() - s["t0"], 1) if s.get("family") == fam and s.get("t0") else 0.0
-        st.setdefault("done", {})[fam] = {"key": key, "at": self.now.isoformat(timespec="seconds"), "outcome": outcome,
+        mine = s.get("family") == fam and s.get("key") == key
+        dur = round(time.time() - s["t0"], 1) if mine and s.get("t0") else 0.0
+        slot = s.get("done_key") or fam if mine else fam             # a specialize search: <family>><symbol>
+        st.setdefault("done", {})[slot] = {"key": key, "at": self.now.isoformat(timespec="seconds"), "outcome": outcome,
+                                           "symbols": s.get("symbols") if mine else None,
                                           "why": why, "search": s.get("id"), "duration_s": dur,
                                           "backtest_s": round(s.get("cpu_s", 0.0), 1), "backtests": s.get("units", 0),
                                           "from_cells": s.get("reused", 0)}
         if refuse:
-            self.store.event("REFUSED", fam, self.now, search=s.get("id"), why=why, **kw)
-        if s.get("family") == fam:
+            self.store.event("REFUSED", fam, self.now, search=s.get("id"), why=why,
+                             **({"symbol": s["specialize"]} if mine and s.get("specialize") else {}), **kw)
+        if mine:
             st["search"] = None
         return f"evolver: {fam} {outcome}: {why}"
 
@@ -258,6 +325,31 @@ class Evolver:
         if self.g("decide.evolver_parent").test(Sample.trades(out), family=fam, record=False):
             return None
         return self._evidence_why(pooled(out), "backfill IS")
+
+    def fit(self, s: dict) -> dict[str, str]:
+        """FAV / AVOID / OPEN per track from the parent's IS trades (decide.verdict / decide.verdict_avoid), each
+        judged from symbols.drop_track_after_trades (100) trades on."""
+        need = int((self.cfg.get("symbols") or {}).get("drop_track_after_trades") or 100)
+        out = {}
+        for sym, tf in s["tracks"]:
+            res = self.store.run(s["results"].get(f"P|{sym}|{tf}|is") or "")
+            tr = [(t, float(r)) for t, r in (res or {}).get("trades") or []]
+            v = "OPEN"
+            if len(tr) >= need:
+                smp = Sample.trades(tr)
+                v = "FAV" if self.g("decide.verdict").test(smp, record=False) else \
+                    "AVOID" if self.g("decide.verdict_avoid").test(smp, record=False) else "OPEN"
+            out[f"{sym}@{tf}"] = v
+        return out
+
+    def findings_for(self, variant: str) -> list[dict]:
+        """The analyzer's kept segment findings and MFE checks of `variant` (results/data/findings.csv, T-10)."""
+        import csv
+        try:
+            with open(self.root / "results" / "data" / "findings.csv", encoding="utf-8", newline="") as f:
+                return [r for r in csv.DictReader(f) if r.get("variant") == variant and r.get("kept") == "1"]
+        except OSError:
+            return []
 
     @property
     def min_n(self) -> int:
@@ -304,7 +396,7 @@ class Evolver:
         """(doc, start, end, key, the result if already known): from an earlier run, or for the parent from the
         backfill's cell when it splits exactly (`segment`)."""
         a, b = self.period(s, period)
-        doc = V.apply(self.parent_doc(s), s["variants"][vid]["changes"])
+        doc = V.apply(self.parent_doc(s), V.run_changes(s["variants"][vid]["changes"]))   # a drop: kept tracks as before
         key = V.fingerprint([doc, sym, tf, a, b, COSTS_V])           # a new cost model never reuses old results
         res = self.store.run(key)
         if res is None and vid == "P":
@@ -346,9 +438,13 @@ class Evolver:
             return None
         return segment(cell, a, b)
 
+    def vtracks(self, s: dict, vid: str) -> list[list[str]]:
+        """The tracks a variant trades (a drop removes some of the search's tracks)."""
+        return V.tracks_after(s["tracks"], s["variants"][vid]["changes"])
+
     def trades(self, s: dict, vid: str, period: str) -> list[tuple[str, float]]:
         out = []
-        for sym, tf in s["tracks"]:
+        for sym, tf in self.vtracks(s, vid):
             key = s["results"].get(f"{vid}|{sym}|{tf}|{period}")
             res = self.store.run(key) if key else None
             out += [(t, float(r)) for t, r in (res or {}).get("trades") or []]
@@ -417,7 +513,7 @@ class Evolver:
 
     def _add(self, s: dict, vid: str, changes: list[dict], role: str, period: str = "is") -> None:
         s["variants"][vid] = {"changes": changes, "role": role}
-        s["todo"] += [[vid, sym, tf, period] for sym, tf in s["tracks"]]
+        s["todo"] += [[vid, sym, tf, period] for sym, tf in self.vtracks(s, vid)]
 
     def _after_parent(self, st, s) -> str:
         par = self.trades(s, "P", "is")
@@ -428,7 +524,12 @@ class Evolver:
             return self._done(st, s["family"], s["key"], "refused", self._evidence_why(p, "IS"), refuse=True,
                               variant=s["parent"])
         doc = self.parent_doc(s)
-        cands = V.candidates(doc)
+        s["fit"] = self.fit(s)                                   # per-track verdicts on the parent's IS (§4a)
+        s["symbols"] = {}
+        for sym, tf in s["tracks"]:
+            res = self.store.run(s["results"].get(f"P|{sym}|{tf}|is") or "")
+            s["symbols"][sym] = s["symbols"].get(sym, 0) + len((res or {}).get("trades") or [])
+        cands = V.order(V.candidates(doc) + V.drops(doc, s["tracks"], s["fit"]), self.findings_for(s["parent"]), doc)
         scr = self.g("screen.evolver")
         if len(cands) >= int(scr.param("halving", "min_candidates", 5)):
             w = s["window"]
@@ -473,7 +574,7 @@ class Evolver:
             self.ledger.trial(f"evolver:{s['family']}", f"{s['id']}:{vid}", d["p"], discovery=False,
                               effect_r=d["d"], role="screened", registry=row["id"])
         for vid in kept:
-            s["todo"] += [[vid, sym, tf, "is"] for sym, tf in s["tracks"]]
+            s["todo"] += [[vid, sym, tf, "is"] for sym, tf in self.vtracks(s, vid)]
         s["stage"] = "candidates"
         keep = keep_count(len(ranked), float(scr.param("halving", "eta", 3)), int(scr.param("halving", "min_keep", 2)))
         return f"evolver: {s['id']} screen: {len(kept)} of {len(ranked)} candidates go on to the full IS (keep {keep})"
@@ -585,7 +686,7 @@ class Evolver:
                               refuse=True, variant=s["parent"])
         for per in self.fold_periods(s):
             s["todo"] += [["P", sym, tf, per] for sym, tf in s["tracks"]]
-            s["todo"] += [[s["finalist"], sym, tf, per] for sym, tf in s["tracks"]]
+            s["todo"] += [[s["finalist"], sym, tf, per] for sym, tf in self.vtracks(s, s["finalist"])]
         s["stage"] = "oos"
         return f"evolver: {s['id']} neighbours ok; out of sample queued ({len(self.fold_periods(s))} folds)"
 
@@ -632,6 +733,8 @@ class Evolver:
 
     # ---------------- deploy ----------------
     def deploy(self, st, s) -> str:
+        if s.get("specialize"):
+            return self.deploy_adjusted(st, s)
         fam = s["family"]
         entry = self.portfolio().get(fam) or {}
         vs = self.versions(fam)
@@ -651,6 +754,30 @@ class Evolver:
                          why=f"IS d {_r(fin['d'])}R p={fin['p']:.2g}; OOS E {_r(s['oos']['e_parent'])}→{_r(s['oos']['e_new'])}"
                              f" n={s['oos']['n']}", path=path)
         return self._done(st, fam, s["key"], "new", f"{name}: {V.label(fin['changes'])}")
+
+
+    def deploy_adjusted(self, st, s) -> str:
+        """A specialize search passed: a new adjusted family <family>_<symbol> (v1, origin specialize), its line in
+        control/portfolio.yaml. The limits are checked again first."""
+        fam, sym = s["family"], s["specialize"]
+        sp = self.cfg.get("specialize") or {}
+        if self.specialized_last_week() >= int(sp.get("max_new_per_week") or 1) or \
+                len(self.adjusted_of(fam)) >= int(sp.get("max_adjusted_per_general") or 5):
+            return self._done(st, fam, s["key"], "refused", "passed, but the specialize limits are reached",
+                              refuse=True, variant=s["parent"])
+        from .deploy import write_adjusted
+        fin = s["variants"][s["finalist"]]
+        try:
+            path, new = write_adjusted(self.root, s, fin, self.now)
+        except ValueError as e:
+            return self._done(st, fam, s["key"], "refused", f"the adjusted file isn't valid: {e}"[:300], refuse=True,
+                              variant=s["parent"])
+        pf.add_family(self.root, new, f"adjusted from {s['parent']} for {sym} by the evolver (T-14)")
+        self.store.event("NEW", new, self.now, variant=f"{new}@v1", parent=s["parent"], search=s["id"],
+                         origin="specialize", symbol=sym, change=V.label(fin["changes"]), findings=[fin.get("id")],
+                         why=f"tuned on {sym}: IS d {_r(fin['d'])}R p={fin['p']:.2g}; OOS E "
+                             f"{_r(s['oos']['e_parent'])}→{_r(s['oos']['e_new'])} n={s['oos']['n']}", path=path)
+        return self._done(st, fam, s["key"], "new", f"{new}@v1 for {sym}: {V.label(fin['changes'])}")
 
 
 def segment(cell: dict, a: str, b: str) -> dict | None:

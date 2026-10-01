@@ -32,7 +32,7 @@ FAM = "london_breakout"
 PORTFOLIO = "# steering file\nfamilies:\n  london_breakout: {enabled: true}      # keep this comment\n"
 
 
-def repo(tmp_path, portfolio=PORTFOLIO, versions=1) -> Path:
+def repo(tmp_path, portfolio=PORTFOLIO, versions=1, symbols=("EURUSD",)) -> Path:
     root = tmp_path / "repo"
     shutil.copytree(ROOT / "config", root / "config")
     (root / "control").mkdir(parents=True)
@@ -41,7 +41,9 @@ def repo(tmp_path, portfolio=PORTFOLIO, versions=1) -> Path:
     set_workers(root, 1)                                        # the fakes record calls here; the pool test sets more
     (root / "control" / "portfolio.yaml").write_text(portfolio, encoding="utf-8")
     doc = yaml.safe_load((ROOT / "strategies" / FAM / "v1.tsf.yaml").read_text(encoding="utf-8"))
-    doc["market"]["symbols"] = ["EURUSD"]                       # two tracks: EURUSD M5 and M15
+    doc["market"]["symbols"] = list(symbols)                    # two tracks a symbol: M5 and M15
+    if len(symbols) > 1:
+        doc["meta"]["description"] = f"[GENERAL] Works on: {', '.join(symbols)}.\nThe London breakout (a test copy)."
     d = root / "strategies" / FAM
     d.mkdir(parents=True)
     for v in range(1, versions + 1):
@@ -64,9 +66,10 @@ class Fake:
     stop working from that day on (a finding that holds in only part of the history). A module-level class, so
     the evolver's process pool can pickle it (T-15)."""
 
-    def __init__(self, features=None, tune=None, per_day=4, sd=1.0, calls=None, edge_until=None):
+    def __init__(self, features=None, tune=None, per_day=4, sd=1.0, calls=None, edge_until=None, shift=None,
+                 sym_tune=None):
         self.features, self.tune, self.per_day, self.sd, self.calls = features or {}, tune, per_day, sd, calls
-        self.edge_until = edge_until
+        self.edge_until, self.shift, self.sym_tune = edge_until, shift or {}, sym_tune   # T-14: per track / symbol
 
     def __getstate__(self):
         return {**self.__dict__, "calls": None}
@@ -88,6 +91,7 @@ class Fake:
                         keep &= ok or name not in on
                     if self.tune:
                         r += self.tune(params, random.Random(zlib.crc32(f"{json.dumps(params, sort_keys=True)}{symbol}{tf}{day}{i}".encode())))
+                    r += self.shift.get(f"{symbol}@{tf}", 0.0) + (self.sym_tune(params, symbol) if self.sym_tune else 0.0)
                     t = day + timedelta(hours=8 + i)
                     if keep:
                         rows.append([t.isoformat(timespec="seconds"), (t + timedelta(minutes=30)).isoformat(timespec="seconds"),
@@ -96,8 +100,8 @@ class Fake:
         return {"trades": len(rows), "trade_fields": TRADE_FIELDS, "trade_log": rows, "data_warning": None}
 
 
-def fake(features=None, tune=None, per_day=4, sd=1.0, calls=None, edge_until=None):
-    return Fake(features, tune, per_day, sd, calls, edge_until)
+def fake(features=None, tune=None, per_day=4, sd=1.0, calls=None, edge_until=None, shift=None, sym_tune=None):
+    return Fake(features, tune, per_day, sd, calls, edge_until, shift, sym_tune)
 
 
 def drive(root, data, bt, now=NOW, limit=400) -> list[str]:
@@ -562,3 +566,105 @@ def test_a_continuous_engine_run_splits_like_separate_runs(tmp_path):
             sep = run(x, y)
             assert got["trades"] == [[t[1], t[3]] for t in sep["trade_log"]]
     assert checked >= 2
+
+
+# ---------------- T-14: drops, specialize, handover, findings first ----------------
+def set_evolution(root: Path, **sections) -> None:
+    p = root / "control" / "evolution.yaml"
+    cfg = yaml.safe_load(p.read_text(encoding="utf-8"))
+    for k, v in sections.items():
+        cfg[k] = {**(cfg.get(k) or {}), **v}
+    p.write_text(yaml.safe_dump(cfg, sort_keys=False), encoding="utf-8")
+
+
+def rr_by_symbol(params, symbol):
+    """rr down pays on EURUSD and costs on GBPUSD (rr up the reverse): nothing general, an edge per symbol."""
+    rr = params.get("rr", 1.5)
+    sign = 1 if symbol == "EURUSD" else -1
+    return 0.1 + (0.4 * sign if rr < 1.5 else -0.4 * sign if rr > 1.5 else 0.0)   # the parent pays a little
+
+
+def test_a_track_planted_as_avoid_is_dropped(tmp_path):
+    root, data = repo(tmp_path, symbols=("EURUSD", "GBPUSD")), tmp_path / "data"
+    set_evolution(root, specialize={"enabled": False})
+    drive(root, data, fake(shift={"EURUSD@M5": -0.7}))
+    (new,) = events(data, "NEW")
+    assert new["change"] == "-EURUSD@M5"
+    doc = yaml.safe_load((root / new["path"]).read_text(encoding="utf-8"))
+    assert doc["market"]["avoid"] == ["EURUSD@M5"] and doc["meta"]["lineage"]["changes"][0]["path"] == "market.avoid"
+    assert validate_file(root / new["path"], root=root).ok
+    st = Store(data).state()
+    assert any(r["role"] == "oos_fold" for r in Store(data).registry())
+
+
+def test_a_symbol_with_a_planted_edge_is_specialized_once(tmp_path):
+    root, data = repo(tmp_path, symbols=("EURUSD", "GBPUSD")), tmp_path / "data"
+    drive(root, data, fake(sym_tune=rr_by_symbol))
+    news = events(data, "NEW")
+    assert [(e["variant"], e.get("origin"), e.get("symbol")) for e in news] == \
+        [("london_breakout_eurusd@v1", "specialize", "EURUSD")]            # GBPUSD waits: one a week
+    p = root / "strategies" / "london_breakout_eurusd" / "v1.tsf.yaml"
+    doc = yaml.safe_load(p.read_text(encoding="utf-8"))
+    assert doc["meta"]["scope"]["type"] == "adjusted" and doc["meta"]["scope"]["base"] == f"{FAM}@v1"
+    assert doc["meta"]["lineage"]["origin"] == "specialize" and doc["market"]["symbols"] == ["EURUSD"]
+    assert doc["params"]["rr"] < 1.5 and validate_file(p, root=root).ok
+    assert "london_breakout_eurusd: {enabled: true}" in (root / "control" / "portfolio.yaml").read_text(encoding="utf-8")
+    assert [e["symbol"] for e in events(data, "SEARCH") if e.get("symbol")] == ["EURUSD"]   # GBPUSD: next week
+    assert Evolver(root, data, now=NOW + timedelta(days=8)).specialized_last_week() == 0
+
+
+def test_a_family_at_the_adjusted_cap_gets_none(tmp_path):
+    root, data = repo(tmp_path, symbols=("EURUSD", "GBPUSD")), tmp_path / "data"
+    set_evolution(root, specialize={"max_adjusted_per_general": 1})
+    adj = yaml.safe_load((root / "strategies" / FAM / "v1.tsf.yaml").read_text(encoding="utf-8"))
+    adj["meta"].update(id=f"{FAM}_xauusd", scope={"type": "adjusted", "base": f"{FAM}@v1",
+                                                  "adjusted_for": {"symbols": ["XAUUSD"]}})
+    (root / "strategies" / f"{FAM}_xauusd").mkdir()
+    (root / "strategies" / f"{FAM}_xauusd" / "v1.tsf.yaml").write_text(yaml.safe_dump(adj), encoding="utf-8")
+    drive(root, data, fake(sym_tune=rr_by_symbol))
+    assert not [e for e in events(data, "SEARCH") if e.get("symbol")] and not events(data, "NEW")
+
+
+def test_an_adjusted_family_that_wins_its_symbol_takes_it_over(tmp_path):
+    port = PORTFOLIO + "  london_breakout_eurusd: {enabled: true}\n"
+    root, data = repo(tmp_path, portfolio=port, symbols=("EURUSD", "GBPUSD")), tmp_path / "data"
+    adj = yaml.safe_load((root / "strategies" / FAM / "v1.tsf.yaml").read_text(encoding="utf-8"))
+    adj["meta"].update(id=f"{FAM}_eurusd", scope={"type": "adjusted", "base": f"{FAM}@v1",
+                                                  "adjusted_for": {"symbols": ["EURUSD"]}},
+                       description=f"[ADJUSTED: EURUSD (EURUSD)] Based on {FAM}@v1.")
+    adj["market"]["symbols"] = ["EURUSD"]
+    (root / "strategies" / f"{FAM}_eurusd").mkdir()
+    (root / "strategies" / f"{FAM}_eurusd" / "v1.tsf.yaml").write_text(yaml.safe_dump(adj), encoding="utf-8")
+    rows = [(v, t, r, "EURUSD") for v, t, r in series(f"{FAM}@v1", 300, 0.0, 0.3)] + \
+           [(v, t, r, "EURUSD") for v, t, r in series(f"{FAM}_eurusd@v1", 300, 0.25, 0.3, seed=2)]
+    p = root / "results" / "data" / "trades.csv"
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text("variant,t_out,r,sym\n" + "".join(f"{v},{t},{r},{s}\n" for v, t, r, s in rows), encoding="utf-8")
+    msg = evolver.step(root, data, now=NOW, backtest_fn=fake(), cache=object())
+    assert msg == "evolver: london_breakout: EURUSD handed over to london_breakout_eurusd"
+    doc = yaml.safe_load((root / "strategies" / FAM / "v2.tsf.yaml").read_text(encoding="utf-8"))
+    assert doc["market"]["symbols"] == ["GBPUSD"] and validate_file(root / "strategies" / FAM / "v2.tsf.yaml", root=root).ok
+    pf_ = yaml.safe_load((root / "control" / "portfolio.yaml").read_text(encoding="utf-8"))["families"][FAM]
+    assert pf_["champion"] == "v2" and pf_["prune"] == ["v1"]
+    assert [e["symbol"] for e in events(data, "HANDOVER")] == ["EURUSD"]
+
+
+def test_the_analyzers_findings_put_their_candidates_first(tmp_path):
+    doc = yaml.safe_load((ROOT / "strategies" / FAM / "v1.tsf.yaml").read_text(encoding="utf-8"))
+    cands = V.candidates(doc)
+    assert cands[0][0]["path"] != "params.rr"
+    findings = [{"variant": f"{FAM}@v1", "kind": "segment", "dim": "trend_reg", "value": "down", "effect": "-0.4",
+                 "kept": "1"},
+                {"variant": f"{FAM}@v1", "kind": "mfe", "dim": "losers_mfe_1r", "value": "0.45", "effect": "",
+                 "kept": "1"}]
+    got = V.order(cands, findings, doc)
+    assert sorted(map(str, got)) == sorted(map(str, cands))                 # every candidate is still tried
+    first = [V.label(c) for c in got[:4]]
+    assert set(first[:3]) == {"+trend_h1_l", "+trend_h1_s", "+adx_min"} and first[3] == "rr 1.5→1.25"   # trend, then MFE
+    root = repo(tmp_path)
+    p = root / "results" / "data" / "findings.csv"
+    p.parent.mkdir(parents=True)
+    p.write_text("variant,family,kind,dim,value,n,e,n_rest,e_rest,effect,se,p,q,kept,note\n"
+                 f"{FAM}@v1,{FAM},segment,trend_reg,down,40,-0.5,200,0.1,-0.6,0.1,0.001,0.01,1,\n"
+                 f"{FAM}@v1,{FAM},segment,hour,9,40,-0.5,200,0.1,-0.6,0.1,0.001,0.3,0,\n", encoding="utf-8")
+    assert [r["dim"] for r in Evolver(root, tmp_path / "data", now=NOW).findings_for(f"{FAM}@v1")] == ["trend_reg"]

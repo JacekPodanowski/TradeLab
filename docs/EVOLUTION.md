@@ -99,9 +99,8 @@ Every decision below is a gate of [EVIDENCE.md](EVIDENCE.md), with its numbers i
   - `champion: vN`
   - retire = `prune: [vN]` plus `retired: [vN]`. It stops trading and still counts in the cap. A Review decision (prune, pin or keep) clears `retired`, so a prune from the Manager archives it.
 - **Output.** `data/evolver/events.jsonl` (NEW, PROMOTE, RETIRE, REFUSED with its reason, NEEDS_REVIEW, SEARCH) becomes the BRIEF `EVOLVER` line, SUMMARY's `EVOLUTION 7d` table and the WHY lines.
-- **Not built yet:**
-  - the segment findings of step 2 (T-10's analyzer work). The evolver tests whole variants instead.
-  - §4a: favourites, dropping tracks, specialize.
+- **Findings first** (§4 step 3, T-14). The parent's kept segment findings and MFE checks in `results/data/findings.csv` order the candidates: a finding on the trend or volatility regime puts the filters about trend (ema, adx, slope …) or volatility (atr, range …) first, a losing side its side's filters, a losing symbol its drop, many losers that first reached +1R (or winners that rarely reach the target) a lower `rr`. Every candidate is still tried and counted; the order matters because LORD++ is a stream, where the first tests get the most alpha-wealth.
+- **§4a, as built (T-14):** see §4a below.
 
 ## 4a. Symbols and timeframes: favourites, dropping, and adjusted strategies
 
@@ -119,6 +118,13 @@ General strategies try many symbols and timeframes. The analyzer's **fit** table
 An adjusted strategy may also narrow the timeframes (e.g. only `M15`), when one timeframe clearly wins on that symbol.
 
 **Limits** (`control/evolution.yaml` → `specialize`): at most 5 adjusted families per general strategy, at most 1 new adjusted family per week across the whole library. An adjusted family never specializes further. The Manager and you can create adjusted strategies by hand at any time (like `london_breakout_au`).
+
+**As built (T-14, `evolver/search.py`, `variants.py`, `deploy.py`, `lifecycle.py`):**
+- **The verdicts** come from the search's own data: each track's parent trades in sample (≥ `symbols.drop_track_after_trades`, 100), judged by `decide.verdict` / `decide.verdict_avoid`. The live fit table has too few trades for this yet.
+- **Snapshot:** a new version gets `market.favorites` (its FAV tracks; information only). `market.avoid` is filled only by a drop, because the engine skips every track listed there.
+- **Drops are candidates** like a filter or a tuned value: one change each (a track → `market.avoid`, a timeframe or symbol whose every track is AVOID → removed), never the last track. A drop must pass the same finding gate (d ≥ 0.15R, ≥ 60% of the parent's trades, LORD++), neighbours (none), and the out-of-sample folds, so a track is dropped only when leaving it out pays out of sample too. Its kept tracks aren't backtested again (the parent's runs are reused).
+- **Specialize:** after a family's general search of the window, one search per symbol, tuned on that symbol's tracks only, against the general settings on the same tracks, through every gate above. The symbol with the most parent trades (≥ `min_symbol_trades`) without an adjusted family goes first; only strategies trading two or more symbols. Its variants count in the base family's FDR pool. A winner becomes `strategies/<family>_<symbol>/v1.tsf.yaml` (`scope.type: adjusted`, `lineage.origin: specialize`, only that symbol and its overrides) and a line in `control/portfolio.yaml`.
+- **Handover** (daily, with promote / retire): `commit.promote` on the symbol's live trades, the adjusted champion against the general champion over the same period. When it wins, the general family's next version leaves the symbol out (validated, one change), becomes its champion, and the old champion is archived (`prune`); a pinned champion is never handed over. When the adjusted family has no active version left, a `NEEDS_REVIEW` asks the Manager to give the symbol back: the evolver only narrows what a strategy trades.
 
 ## 5. What a generated version looks like
 
