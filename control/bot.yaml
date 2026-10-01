@@ -27,7 +27,7 @@ lab:                            # the Lab <-> Trader link (lab-sync; TODO.md Tas
   offline_alert_min: 5          # alert when the Trader is unreachable this long
 
 backfill:                       # the research worker's backfill grid (docs/RESEARCH.md)
-  workers: 6                    # cells that start from nothing run this many side by side (the Lab has 8 cores)
+  workers: 4                    # cells that start from nothing run this many side by side (8 cores; owner: keep headroom)
   rerun_old_costs: true         # a cell done under an older cost model runs again (1Y, then 3Y; 5Y/10Y gated again)
   evolver_waits: true           # the evolver searches only when no 1Y/3Y cell from an older cost model is left
 

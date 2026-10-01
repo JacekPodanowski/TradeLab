@@ -60,7 +60,7 @@ Status: **Phase 1 built; the Trader trades the strategies on the demo**, live tr
 | all day | Trader | Trades every strategy variant on each of its symbols and timeframes on demo, and journals everything |
 | every minute | Lab (`lab-sync`) | Checks the Trader: alive, broker connected, positions, disk. Offline for 5 min → an alert |
 | every 4h at :30 (03:30 … 23:30) | Lab (`lab-sync`) | Collects the Trader's new journal rows into PostgreSQL, then acknowledges them so the Trader can delete them |
-| whenever research is ON (default: always) | Lab (`research`) | Backfills strategies on past data, up to 6 cells side by side (a new cost model reruns them); you can pause it for a set time in the panel |
+| whenever research is ON (default: always) | Lab (`research`) | Backfills strategies on past data, up to 4 cells side by side (a new cost model reruns them); you can pause it for a set time in the panel |
 | every 4h at :45 (03:45 … 23:45) | Lab (analyzer) | Writes `results/BRIEF.md` (≤ 60 lines: what changed, what's near a threshold, `NEEDS_ACTION`) and pushes it |
 | after a brief, only when the gate wakes it (≤ 4 AI runs a day) | Manager | **Quick review**: reads only the BRIEF. Nothing to do → one journal line and stop. Otherwise it follows the pointers and acts |
 | 22:15 | Lab (analyzer) | Nightly: cleans the day's data, computes metrics and findings, builds all of `results/` and the charts |

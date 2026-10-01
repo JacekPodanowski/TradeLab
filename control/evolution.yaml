@@ -32,4 +32,4 @@ validation:                     # the walk-forward window (the thresholds are th
   embargo_days: 5               # each fold starts this long after its boundary
 
 parallel:                       # backtests side by side in one evolver step (the Lab has 8 cores)
-  workers: 6
+  workers: 4                    # owner 2026-10-01: 4 of 8 cores, the PC stays usable

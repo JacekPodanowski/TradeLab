@@ -44,7 +44,7 @@ All values live in `control/evolution.yaml` (in git). You and the Manager can tu
 | Changes per new version | ≤ 2 (`max_changes_per_version`) | Every result stays attributable to a specific change |
 | History a search reads | **36 months** before the holdout (`validation.history_months`; 12 until T-15) | More trades per family; it equals the backfill's 3Y period, whose cells give the parent's trades |
 | Out of sample | the last 30%, in **3 walk-forward folds** with a 5-day embargo (`folds`, `embargo_days`) | A change must hold in 2 of 3 periods, not in one lucky stretch |
-| Backtests side by side | **6** (`parallel.workers`) | The Lab has 8 cores; a 36-month search would otherwise be 3× slower |
+| Backtests side by side | **4** (`parallel.workers`) | 4 of the Lab's 8 cores (owner: the PC stays usable); a 36-month search would otherwise be ~3× slower |
 | Min live trades before promote / retire | 100 / 30 | The floors; the tests are the gates `commit.promote` / `commit.retire` ([EVIDENCE.md §2](EVIDENCE.md)). Retiring a loser early is the safe direction |
 
 ## 4. The nightly pipeline (the `analyzer` service: analyzer → evolver)
