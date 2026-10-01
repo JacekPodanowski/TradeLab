@@ -6,7 +6,7 @@ import itertools
 import math
 from datetime import datetime, timedelta, timezone
 
-from tradelab.broker.base import (TF_MINUTES, Account, Bar, Broker, Deal, OrderRequest, OrderResult,
+from tradelab.broker.base import (TF_MINUTES, Account, Bar, Broker, Deal, OrderRequest, OrderResult, PendingOrder,
                                   Position, Quote, SymbolInfo, SymbolUnavailable)
 
 UTC = timezone.utc
@@ -30,6 +30,7 @@ class SimBroker(Broker):
         self.modified: list[tuple] = []
         self.ids = itertools.count(1)
         self.fail_modify = False
+        self.waiting: dict[str, PendingOrder] = {}     # stop and limit entries; the test fills them (fill_pending)
 
     async def connect(self): ...
     async def close(self): ...
@@ -67,10 +68,15 @@ class SimBroker(Broker):
         return list(self.pos.values())
 
     async def orders(self):
-        return []
+        return list(self.waiting.values())
 
     async def place(self, r: OrderRequest):
         self.placed.append(r)
+        if r.kind != "market":
+            oid = str(next(self.ids))
+            self.waiting[oid] = PendingOrder(oid, r.logical, r.side, r.kind, r.lots, r.price, r.sl, r.tp, r.label,
+                                             r.comment, r.expires)
+            return OrderResult(True, oid, None, r.price, r.sl, r.tp)
         q = await self.quote(r.logical)
         px = q.ask if r.side == "buy" else q.bid
         pid = str(next(self.ids))
@@ -107,7 +113,20 @@ class SimBroker(Broker):
         return OrderResult(True, position_id=position_id, price=px)
 
     async def cancel_order(self, order_id):
-        return OrderResult(False, code="ORDER_NOT_FOUND")
+        if self.waiting.pop(order_id, None) is None:
+            return OrderResult(False, code="ORDER_NOT_FOUND")
+        return OrderResult(True, order_id=order_id)
+
+    def fill_pending(self, order_id, px=None):
+        """The broker fills a waiting stop or limit entry (at its price unless `px`): a position with its stops."""
+        o = self.waiting.pop(order_id)
+        px = o.price if px is None else px
+        pid = str(next(self.ids))
+        at = datetime.fromtimestamp(self.clock, UTC)
+        self.pos[pid] = Position(pid, o.logical, o.side, o.lots, px, at, o.sl, o.tp, o.label)
+        self.deal_log.append(Deal(str(next(self.ids)), order_id, pid, o.logical, o.side, o.lots, px, at, False, 0.0,
+                                  -3.5 * o.lots))
+        return pid
 
     async def deals(self, start, end=None):
         return [d for d in self.deal_log if d.time >= start]

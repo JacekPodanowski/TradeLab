@@ -36,9 +36,10 @@ import numpy as np
 from ..broker.base import Bar
 from ..execution.costs import Costs, costs_for
 from ..strategy import synthetic
-from ..strategy.engine import InsufficientData, Position, Track, _full
+from ..strategy.engine import InsufficientData, Position, Track
+from ..strategy.orders import entry_orders, order_price
 from ..strategy.series import BarSeries
-from ..strategy.spec import SpecError, load, track_doc
+from ..strategy.spec import load, track_doc
 from ..symbols import trading_day
 from .extra import NONE, Extra, carry, extra_for, spread_factor
 from .fills import SIGN, entry_fill, first_exit, market_exit, passed, pending_fill, r_multiple
@@ -360,32 +361,17 @@ class BackfillEngine:
         return NONE if symbol in self.costs_override else extra_for(symbol, self.root)
 
     def _orders(self, path: str, symbol: str, tf: str, track: Track, d: dict) -> dict:
-        """{side: {type, expire_bars}} of the stop and limit entries; their price expressions compile now."""
-        out, nodes = {}, {}
-        for side, spec in ((d.get("open") or {}).items()):
-            if side not in ("long", "short") or not isinstance(spec, dict):
-                continue
-            o = spec.get("order") or {}
-            kind = o.get("type", "market")
-            if kind == "market":
-                continue
-            if kind not in ("stop", "limit"):
-                raise SpecError("E_NOT_SUPPORTED", f"open.{side}.order: unknown type {kind!r}")
-            if spec.get("mirror_of"):
-                raise SpecError("E_NOT_SUPPORTED", f"open.{side}.order: {kind} orders on a mirrored side aren't backtested")
-            if o.get("price") in (None, ""):
-                raise SpecError("E_SCHEMA", f"open.{side}.order: a {kind} order needs price:")
-            nodes[side] = track._c(str(o["price"]), f"open.{side}.order.price")
-            out[side] = {"type": kind, "expire_bars": int(o.get("expire_bars") or 1)}
-        self._prices[(path, symbol, tf)] = nodes
-        return out
+        """{side: {type, expire_bars}} of the stop and limit entries; their price expressions compile now
+        (strategy/orders.py: the same reading as the Trader's)."""
+        specs = entry_orders(d, track)
+        self._prices[(path, symbol, tf)] = specs
+        return {side: {"type": o["type"], "expire_bars": o["expire_bars"]} for side, o in specs.items()}
 
     def _price(self, s: dict, track: Track, side: str, j: int) -> float | None:
         key = (s["path"], s["symbol"], s["tf"])
         if key not in self._prices:
             self._orders(s["path"], s["symbol"], s["tf"], track, track_doc(load(s["path"]), s["symbol"], s["tf"]))
-        v = float(_full(track.env, self._prices[key][side])[j])
-        return None if math.isnan(v) else v
+        return order_price(track, self._prices[key][side], j)
 
     def _track(self, path: str, symbol: str, tf: str, doc: dict | None = None) -> Track:
         key = (path, symbol, tf)

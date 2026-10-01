@@ -25,21 +25,7 @@
 
 ## Current
 
-2026-10-01: the cloud session did every agent task (T-23, T-25, T-26, T-22, T-27, T-09, T-15, T-14), one batch at a time, and merged them into `main`. What needs the Lab's data, Docker or the Trader is below under **Local agent**, one task per batch, in order. T-34 (I-010 option a, approved 2026-10-01) is the open agent task; T-33 (I-014) is done, its real dry run is T-37.
-
-### Agent 2
-
-`You are Agent 2: do every task assigned to you in TODO.md, following CLAUDE.md.`
-
-#### T-34 · The Trader places stop and limit entries like the backtester (I-010 option a)
-
-Since T-10 the backtester fills `open.<side>.order.type: stop | limit` (`backtest/engine.py`: the price expression at the signal bar's close, `expire_bars`, the fill rules), but the Trader turns every signal into a market order (`execution/trading.py`), so such a strategy would backtest one way and trade another. No strategy uses them yet; make the Trader do the same:
-- the signal places a pending order (`OrderRequest(kind="stop"|"limit", price=…, expires=…)`, the stop and target attached, `client_id` as for market orders) through the same gates and sizing (risk from the order price to the stop);
-- pending orders are tracked (`store.track_put` with a pending state): a fill becomes a tracked position (the reconciler and the position manager take over), an expiry after `expire_bars` bars or a cancel is a `decision` row; at most one pending order per track and side, a new signal replaces it the way the backtester does;
-- the safety limits count a pending order's risk as open risk; gap recovery and a restart rebuild the pending state from `broker.orders()` (no duplicate order after a restart);
-- the cTrader adapter already places and cancels pending orders: check `expires` reaches the broker, or cancel by our own clock.
-- **Tests:** the sim broker with pending orders (fill, expiry, replace, restart with one pending), and a mirror test: the same bars give the same entries, prices and expiries in the backtester and the Trader.
-**Files:** `src/tradelab/execution/trading.py`, `execution/risk.py`, `node/runtime.py` if the state needs it, `tests/unit/sim_broker.py`, tests. **Docs:** ARCHITECTURE.md (execution), STRATEGY_FORMAT.md (the `order:` block: live as well as backtested). **⚠ Careful:** foundation code and trading behaviour (owner approved I-010 a); `execution/trading.py` is also T-33's (it changes only the reconcile part). Then a local task: one demo order of each kind on the Trader (a strategy file in `_inbox` aimed far from price, placed and expired or cancelled), the journal rows checked. MEDIUM.
+2026-10-01: the cloud session did every agent task (T-23, T-25, T-26, T-22, T-27, T-09, T-15, T-14), one batch at a time, and merged them into `main`. What needs the Lab's data, Docker or the Trader is below under **Local agent**, one task per batch, in order. T-33 (I-014) and T-34 (I-010 a) are done too; their Lab checks are T-37 and T-38. No agent task is open now: Agent slots open again when a new task comes up.
 
 ### Local agent
 
@@ -109,6 +95,15 @@ On `main`, after T-36. `tradelab trader repair-trades` (T-33, I-014) rebuilds ev
 3. If nothing differs: say so; nothing to write.
 Done: one History line for T-37 (checked, differ, no deals, failed; written or waiting for the owner). SMALL.
 
+#### T-38 · Stop and limit entries on the demo Trader (closes T-34)
+
+On `main`, after T-37 (the same Trader rebuild runs T-34's code). The Trader now places `open.<side>.order: {type: stop | limit, price, expire_bars}` entries as pending orders like the backtester (STRATEGY_FORMAT.md §3.8). No strategy in the library uses them, so check with a throw-away file the owner never deploys for real. **The Lab publishes `strategies/` and `control/portfolio.yaml` by itself (T-36): first set `git.publish: false` in `control/bot.yaml` on the PC (not committed) so the check file never leaves the PC**, and set it back in step 4.
+1. A copy of one simple family as `strategies/zz_pending_check/v1.tsf.yaml` (new `meta.id: zz_pending_check`, EURUSD M5 only) with `open.long.order: {type: stop, price: "close + 20 * atr", expire_bars: 2}`, so the price is far away and won't fill. `tradelab validate` clean. Add `zz_pending_check: {enabled: true}` to `control/portfolio.yaml` **on the PC only, not committed**, and `docker compose exec lab-sync tradelab trader push-config`.
+2. At its next signal: the decision row says `PENDING` with an `order_id`; the cTrader app (or `tradelab trader status`) shows one pending buy stop with SL and TP and an expiry; `"pending": 1` in the Trader's status.
+3. Two M5 bars later: a decision `EXPIRED` (or `REPLACED` if it signalled again), the order is gone at the broker, `"pending": 0`. Nothing filled, no position.
+4. Remove the family from `control/portfolio.yaml` and push the config again; delete `strategies/zz_pending_check/`; `git status` shows nothing from the check; only then put `git.publish` back (`git checkout control/bot.yaml`). Say whether anything surprised you (the broker refusing the order, the expiry not set).
+Done: one History line for T-38 (placed, expired or replaced, cancelled at the broker). SMALL.
+
 ## Later
 
 ### T-12 · Review the Formationer's first full pass
@@ -143,6 +138,7 @@ SMALL.
 
 ## History
 
+2026-10-01 · T-34 · MEDIUM · DONE (cloud; demo check T-38) · the Trader places stop and limit entries like the backtester (I-010 a): `strategy/orders.py` shared, pending with stops + broker expiry, EXPIRED / REPLACED / ORDER_GONE, a fill → tracked position via the poll, pending risk in the safety limits, kept across a restart; tests on the sim broker
 2026-10-01 · T-33 · MEDIUM · DONE (cloud; real dry run T-37) · `tradelab trader repair-trades` (I-014): closed trades rebuilt from the broker's deals via the Trader's read-only `GET /deals` and the reconciler's own `close_figures`; dry run by default, `--write` → `trade_fixes` (backup, lock), applied by `read.trades`; tests with planted wrong rows
 2026-10-01 · T-35 · MEDIUM · DONE (cloud; switch-on and check: T-36) · the Lab's autocommit: publishes everything it writes (results/ + LAB.md, Z_Communication/, formations/, strategies/ without _inbox/, its portfolio lines), pull and publish bring main in by rebase (a conflict changes nothing, GIT_FAILED), Lab workers restart on main's new src/ (`git.reload_code`), CI skips the Lab's report pushes; CLAUDE.md rule 10 (targeted tests)
 2026-10-01 · owner · SMALL · DONE · TL-2 (16 items, TL-3 merged in) sent to the partner by hand
@@ -152,4 +148,3 @@ SMALL.
 2026-10-01 · T-09 · MEDIUM · DONE (cloud part; switch-on: owner's steps + T-29) · brain-gate workflow + scripts/brain_gate.py (wake reasons and the daily cap from agents.yaml), ci workflow, auto-merge of `manager` PRs on the Manager's own paths (check read from main), agent/prompts/manager.md, GITHUB.md §4
 2026-10-01 · T-27 · SMALL · DONE · TB-1 (was TB-M002) answered in TL-2 #12–#16 (the TL-3 draft merged into TL-2, which the owner sends by hand) (validator on mtf_pullback_xau, SL+TP in one bar, regime look-ahead, daily-loss fix, SD per mode); PARTNER.md updated
 2026-10-01 · T-22 · MEDIUM · DONE (cloud; Lab case T-29) · `tradelab strategy invert` (stop and target swapped, refuses what doesn't mirror, --drop-management → no_manage), origin invert in the validator, gate screen.invert (AVOID + flip after costs twice), cost_r per backtest cell, the BRIEF INVERT line, the ledger counts the flip
-2026-10-01 · T-26 · SMALL · DONE (cloud; Lab check T-28) · the safety limits read the account fetched at each bar close, not the last poll (a stop hit in between counts: TB-1 #3), with a test that failed before

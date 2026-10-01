@@ -243,6 +243,7 @@ class TraderRuntime:
             self.last_equity_row = time.time()
         self._check_foreign(positions)
         try:
+            await self.trading.sync_pending(orders, deals)      # stop / limit entries that filled become positions
             await self.trading.reconcile(positions)
             self.trading.reconciled()
         except BrokerError as e:

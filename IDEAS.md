@@ -73,20 +73,6 @@ The Manager (TradeLab's AI) writes ideas here for making TradeLab better: automa
 
 ---
 
-### I-010 · 2026-09-30 · BIG · APPROVED
-
-**Problem:** since T-10 the backtester fills stop and limit entry orders (`open.<side>.order.type: stop | limit`), but the Trader still turns every signal into a market order (`execution/trading.py`). A strategy with pending entries would backtest one way and trade another: a limit entry fills better in the backtest than at market live. No strategy uses them today.
-
-**Proposal:** either (a) the Trader places pending orders: the order's price from the signal bar, `expire_bars` as the broker order's expiry, the stop and target attached, the reconciler aware of pending orders (the cTrader adapter already places and cancels them); or (b) `tradelab validate` refuses stop / limit entries in files that can reach `control/portfolio.yaml`, so they stay research-only.
-
-**Benefit:** breakout (stop) and pullback (limit) entries become testable ideas without a silent backtest–live gap.
-
-**Effort:** (a) M, (b) S · **Risk:** (a) medium (trading behaviour), (b) low · **Touches:** (a) `execution/trading.py`, `node/`; (b) `strategy/validate.py` (foundation code either way)
-
-**Po ludzku (PL):** **Co jest nie tak:** program do testów na historii umie już złożyć zlecenie „kup, gdy cena dojdzie do X” (zlecenie oczekujące), a bot na prawdziwym koncie wciąż kupuje od razu po bieżącej cenie. **Co proponuję:** albo nauczyć bota składać takie zlecenia tak samo jak test, albo zablokować strategie z takimi zleceniami, dopóki bot tego nie umie. **Co grozi, jeśli nic nie zrobimy:** strategia z takim zleceniem wyglądałaby w teście lepiej, niż zarabiałaby naprawdę. **Co może pójść źle przy zmianie:** przy wariancie (a) nowy rodzaj zleceń w bocie to nowe błędy (zlecenie wiszące za długo, niezsynchronizowane); wariant (b) jest bezpieczny, ale odkłada tę możliwość. **Co zyskujemy:** uczciwe testy strategii z wejściem „na przebicie” lub „na cofnięcie”.
-
-**Your decision:** APPROVED, option (a) (2026-10-01, the owner: "add I-010 option a to TODO as a task"). It is T-34 in TODO.md.
-
 ---
 
 ## Ideas for later
@@ -108,6 +94,7 @@ Not proposals yet: moved from TODO.md on 2026-09-30. When one becomes worth buil
 2026-10-04 · I-001 · BIG · REJECTED · separate news-calendar service (you: "later, after Phase 3")
 -->
 
+2026-10-01 · I-010 · BIG · APPROVED (a) → DONE · the Trader places stop and limit entries like the backtester (T-34): one order reading for both (`strategy/orders.py`), pending at the broker with stops and a safety-net expiry, aged per bar (EXPIRED), replaced by a new signal (REPLACED), a fill seen by the poll becomes a tracked position, pending risk counts in the safety limits, kept across a restart; the demo check is T-38
 2026-10-01 · I-014 · BIG · APPROVED → DONE · `tradelab trader repair-trades` (T-33): every closed trade in the Lab's journal rebuilt from the broker's deals (the Trader's read-only `GET /deals`, the reconciler's own `close_figures`), a dry run listing what differs and the day totals that move; `--write` stores corrections in `trade_fixes` (backup, one at a time), `read.trades` applies them; the real dry run is T-37
 2026-09-30 · Part 1 · BIG · APPROVED → DONE · Phase 1: execution (config/costs.yaml, sizing rounded down, the safety limits, orders with stops re-sent or closed, position manager with catch-up after gaps, reconciler with OFFLINE_ exits), the Trader trading the bundle on the demo; the Lab's journal tables, reader and version hash registry (E_HASH_CHANGED). Found live and fixed: cTrader refuses deal windows over a week or ending at its (lagging) clock; spot subscriptions per track hit rate limits
 2026-09-29 · owner · SMALL · DONE · backfill periods 1Y / 3Y / 5Y / 10Y (1M dropped): 1Y for every track first, then 3Y, then 5Y and 10Y only where 3Y is promising (> 0R on ≥ 30 trades); M1 history from the broker since 2016 (`scripts/history_download.py`, one source; research/DATA_SOURCES.md)
