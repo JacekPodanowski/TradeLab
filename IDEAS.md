@@ -27,6 +27,34 @@ The Manager (TradeLab's AI) writes ideas here for making TradeLab better: automa
 **Your decision:** PROPOSED
 -->
 
+### I-014 · 2026-10-01 · BIG · PROPOSED
+
+**Problem:** we have fixed the Trader's reconciler at least once (the deal cursor, A-20), but nobody re-checked the trade rows the old code had already written. The partner did this after their fix (TB-M002 #6): a dry run found 21 of 243 rows wrong and 4 days' totals moved.
+
+**Proposal:** a one-off tool, `tradelab trader repair-trades`: rebuild every closed trade from the broker's deals (looked up by position id, with the reconciler's own classification), book P/L on each trade's real close date, and print the rows that differ. Dry run by default; writing needs `--write`, refuses while the Trader runs, and backs the database up first.
+
+**Benefit:** the analyzer and the demo's forward outcomes (the calibrator, promote / retire) read correct history, not what an old bug wrote.
+
+**Effort:** M · **Risk:** medium: it writes the Trader's journal (only with `--write`, after a backup). · **Touches:** `node/` and `execution/` (foundation code), `cli.py`, tests with planted wrong rows
+
+**Po ludzku (PL):** **Co jest nie tak:** kiedy poprawiliśmy błąd w zapisywaniu zamkniętych transakcji, stare, źle zapisane wiersze zostały jak były. **Co proponuję:** narzędzie, które odbudowuje każdą zamkniętą transakcję z historii brokera i pokazuje różnice; zapisuje dopiero na wyraźne polecenie i po kopii zapasowej. **Co grozi, jeśli nic nie zrobimy:** statystyki i decyzje o strategiach mogą opierać się na błędnych danych. **Co może pójść źle przy zmianie:** narzędzie zmienia dziennik Tradera, więc błąd w nim mógłby go popsuć; dlatego domyślnie tylko pokazuje i zawsze robi kopię. **Co zyskujemy:** pewność, że historia transakcji jest zgodna z brokerem.
+
+**Your decision:** PROPOSED
+
+### I-013 · 2026-10-01 · BIG · PROPOSED
+
+**Problem:** the Formationer's baseline (tools audit A-12) puts each bar in a volatility regime by ranking its ATR among **all** bars of its calendar year at that hour, including bars that come later. That is a look-ahead: in March the regime already "knows" December's volatility. It can make a formation's edge look different (usually better) than a live trader could have had. The partner proposed the clean version (TB-M002 #18): define the regime only from what was known at that moment.
+
+**Proposal:** the ATR tercile against a trailing window (the last 60 trading days at that hour) instead of the calendar year; optionally a second dimension, a trend label from closed H4 bars. Re-test the 34 formations under it as new tests (they count in BH's total), and compare the verdicts with the year-tercile pass.
+
+**Benefit:** formation verdicts a live trader could actually have used; one optimistic bias removed.
+
+**Effort:** M · **Risk:** medium: every formation's verdict may change, and the re-test adds 34 tests to the FDR count. · **Touches:** `src/tradelab/formations/study.py` (the regime), its tests, docs/AI_TEAM.md (the Formationer), research/TOOLS_AUDIT.md A-12
+
+**Po ludzku (PL):** **Co jest nie tak:** gdy sprawdzamy formacje, dzielimy rynek na spokojny / średni / nerwowy, porównując każdy dzień z całym jego rokiem, także z miesiącami, które dopiero nadejdą; to "zaglądanie w przyszłość". **Co proponuję:** porównywać tylko z ostatnimi 60 dniami, czyli z tym, co było wtedy naprawdę wiadomo, i przetestować formacje jeszcze raz. **Co grozi, jeśli nic nie zrobimy:** formacja może wyglądać lepiej niż w prawdziwym handlu. **Co może pójść źle przy zmianie:** werdykty formacji mogą się zmienić, a dodatkowe testy podnoszą wymagania statystyczne. **Co zyskujemy:** wyniki, którym można ufać, bo nie korzystają z wiedzy o przyszłości.
+
+**Your decision:** PROPOSED
+
 ### I-012 · 2026-09-30 · BIG · APPROVED
 
 **Problem:** when a strategy or formation is clearly negative (after ≥ 100 trades the whole 90% interval of E is below 0, so it's marked `AVOID`), we only drop or retire it. Nobody checks whether the opposite trade pays. Example: pdh_pdl_sweep, 638 in-sample trades, E −0.24R ±0.11 (costs v1).

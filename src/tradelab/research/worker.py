@@ -184,6 +184,8 @@ class ResearchWorker:
                                                lambda _, x: self._progress(x)))
         if kind == "calibrate":                                     # NOTE T-19: weekly; None when not due
             from ..evidence import calibrate
+            if not calibrate.due(self.root, self.data, now):        # not due: the rotation moves on (and can idle)
+                return None
             return "evidence calibrator", "calibrate", lambda: calibrate.step(self.root, self.data, self.stop_job)
         module = _optional(f"tradelab.{kind}")
         if module is None or not hasattr(module, "step"):

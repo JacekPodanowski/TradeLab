@@ -336,6 +336,7 @@ def test_the_calibrator_tightens_on_bad_outcomes_and_loosens_on_clean_ones(tmp_p
     assert f"{key} 0.1→0.08" in msg and "tighten" in msg
     assert dict(config(root, data).resolved_steps("decide.evolver_finding"))["online_fdr"]["alpha"] == 0.08
     assert calibrate.step(root, data, now=now + timedelta(days=1)) is None          # weekly
+    assert not calibrate.due(root, data, now + timedelta(days=1)) and calibrate.due(root, data, now + timedelta(days=8))
     _forwards(data, 0, 10)
     msg = calibrate.step(root, data, now=now + timedelta(days=8))
     assert f"{key}" not in msg.split("→")[0] or "nothing to move" in msg           # one step a month

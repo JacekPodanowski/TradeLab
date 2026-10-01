@@ -28,11 +28,75 @@
 
 ## Current
 
-Each agent has its prompt; all run at the same time. Nobody commits; the owner does.
+2026-10-01: no agent works now. On the owner's request one cloud session (claude.ai/code) does the slots one at a time, Agent 1 → 4, commits and pushes each to its branch, and adds the local checks to **Local agent** as it goes. Cloud sessions never run Docker, the Trader or the Lab's data (the rules above).
 
-### Agent 1
+### Agent 2 · WORKING
+Status: cloud session, batch 2 of 4: T-22, T-27, then T-09's cloud part.
 
-`You are Agent 1: do every task assigned to you in TODO.md, following CLAUDE.md.`
+`You are Agent 2: do every task assigned to you in TODO.md, following CLAUDE.md.`
+
+#### T-22 · Invert the clear losers
+
+[IDEAS.md I-012](IDEAS.md) (approved 2026-09-30). A family or formation that is clearly negative (`AVOID`: the whole 90% interval of E below 0 after ≥ 100 trades) gets its opposite trade tested, but only when its loss before costs is clearly bigger than its costs per trade. Otherwise the flip just loses the costs: E(inverted) ≈ −E(before costs) − costs.
+1. **The inverter:** `tradelab strategy invert family@vN` writes `strategies/<base>_inv/v1.tsf.yaml`: long ↔ short, stop and target mirrored, the same filters and exits, `lineage: {parent: family@vN, origin: invert}`. Refuse when a rule can't be mirrored cleanly (e.g. a trailing or stop-move rule with no mirror) and say which rule. `strategy/validate.py` accepts `origin: invert`.
+2. **The gate:** `screen.invert` in `control/evidence.yaml`: `AVOID` from 100 trades, and the pre-cost loss minus the costs per trade above a margin (bounds as the owner sets them in EVIDENCE.md). The analyzer's verdicts and the Formationer's rejections feed it, and the BRIEF lists the candidates it finds. The Manager (or a research job) creates the inverted family and backtests it as its own candidate. Never estimate it by flipping the sign of R, because swapping the stop and target changes R.
+3. **Count it:** every flip is a variant tried in the ledger (the base's family, for FDR), and the inverted family goes through the decide tier like any new version.
+4. The first real case: pdh_pdl_sweep (−0.24R ±0.11 on 638 trades, costs v1). Rerun it under costs v2 first; invert only if the gate says so.
+
+Tests:
+- an inverted file mirrors a known strategy
+- a planted loser whose loss is mostly costs is refused by the gate
+- a planted strong loser passes, and its flip wins in the backtest
+- the ledger counts the flip
+
+Done when the full suite passes, `tradelab validate` is clean, and pdh_pdl_sweep went through the gate on the Lab's data (report the outcome in the daily note). MEDIUM. The evidence system it needs (T-16) is built.
+
+**Files:** `src/tradelab/strategy/invert.py` (new), `strategy/validate.py` (`origin: invert`, foundation code, approved in I-012), `cli.py`, `control/evidence.yaml` (the `screen.invert` gate), `tests/unit/test_invert.py`, `strategies/<base>_inv/`.
+
+#### T-27 · Answer TB-M002 in the open draft
+
+Add to [DRAFT - TL-M003.md](<DRAFT - TL-M003.md>): (1) ANSWER re TB-M002 #21: our validator on `mtf_pullback_xau` as sent (2026-10-01: `tsf: "1.1-draft"` isn't a version; `py.trend_label` isn't an `@indicator` in the python block: the file has no `python:` block, so `trend_label`, `swing_structure` and `momentum_label` must come with it before anything else can be checked); (2) REQUEST re TB-M002 #10: yes, please measure how often one M5 / M15 bar touches both SL and TP on your ticks (our backtester counts `both_in_bar` and settles it on M1, the stop first when one minute touches both); (3) FINDING re #18: our Formationer's volatility regime ranks the ATR within the whole calendar year (a look-ahead), your trailing-window proposal is in IDEAS.md I-013. Update [docs/PARTNER.md](docs/PARTNER.md) (the mirror test is 59,049 cases, not 531,441; their first 60 trades after the fix: +0.013R, all shorts, one regime; their SD 0.6R is the managed profile). SMALL.
+
+**Files:** `DRAFT - TL-M003.md`, `docs/PARTNER.md`.
+
+#### T-09 · The AI Manager runs by itself (the cloud part)
+
+In the cloud: write the workflows and the Manager routine, and the steps for the local agent. Publishing once by hand and switching `publish` / `pull` on is the local agent's task.
+
+
+The gate and auto-merge workflows (`.github/workflows/`), the Manager routine (`agent/prompts/manager.md`), and git publish / pull on in `control/bot.yaml`, so the Manager reviews the BRIEF on schedule ([AI_TEAM.md](docs/AI_TEAM.md), [GITHUB.md](docs/GITHUB.md)). The token is ready (2026-09-30: fetch and a dry-run push from `lab-sync` work). Start with GITHUB.md step 2: `tradelab git publish --no-push`, check the commit (the first one adds all of `results/`, which isn't in git yet), push it once by hand, then switch `publish` / `pull` on.
+
+**Files:** `.github/workflows/`, `agent/prompts/manager.md`, `control/bot.yaml` (the `git:` switches).
+**Docs:** [AI_TEAM.md](docs/AI_TEAM.md), [GITHUB.md](docs/GITHUB.md).
+**⚠ Careful:** `control/agents.yaml` and `control/safety.yaml` are the owner's: propose changes, never make them.
+
+### Agent 3
+
+`You are Agent 3: do every task assigned to you in TODO.md, following CLAUDE.md.`
+
+#### T-15 · The evolver on 36 months: parallel backtests, backfill reuse, three walk-forward folds
+
+The first real pass (T-06) refused 6 of 7 families under the old precision gate (±0.1R), which the owner dropped on 2026-09-30 ([EVIDENCE.md](docs/EVIDENCE.md)). A longer window still matters: more trades per family, three folds instead of one split, and more power for the paired test at 90%. Do all four together, so the search doesn't get 3× slower:
+
+1. **36 months:** `validation.history_months: 36` in `control/evolution.yaml` (the Manager may tune it; note it in its comment).
+2. **Parallel backtests:** the Lab has 8 cores and `evolver.step` runs one backtest at a time. Let a step run the todo units in a process pool (about 6 workers; a setting in `evolution.yaml`), still returning after a bounded amount of work so the research worker's rotation and `stop` keep working. Say in your Status line if the research container needs more CPUs in `docker-compose.yml`.
+3. **Reuse the backfill's 3Y cells for the parent:** the backfill's 3Y period is the same 36 months before the holdout. When every track's 3Y cell exists with the same `costs_v` and dates, take the parent's in-sample and out-of-sample trades from its `trade_log` instead of backtesting it. This is only valid if a split continuous run matches separate runs (the warm-up and positions open at the boundary). Test that first; if it doesn't match, keep running the parent.
+4. **Three walk-forward folds instead of one split:** 3 rolling (in-sample, out-of-sample) pairs over the 36 months. A variant passes only if the out-of-sample rules of EVOLUTION.md §4 step 4 hold in at least 2 of 3 folds, and on the pooled out-of-sample trades. Every fold's test counts in the registry.
+
+Keep: the holdout sealed, one family per search, BH over every variant ever tried, `step(root, data, stop)` unchanged. Tests:
+- the pool gives the same results as one process
+- the fold rule refuses a variant that wins in only one fold
+- the parent's trades from a 3Y cell equal a backtest's, or the evolver runs the parent
+
+Done when the full suite passes and the worker has run one family search at 36 months; report its time and outcome. EVOLUTION.md §3 and §4.1 get the new numbers. BIG.
+
+**Files:** `src/tradelab/evolver/` (search.py, a small pool helper), `tests/unit/test_evolver.py`, `control/evolution.yaml` (`history_months`, the pool size), `docker-compose.yml` (only the research service's CPU limit, if needed).
+**Docs:** [EVOLUTION.md](docs/EVOLUTION.md) §3, §4 step 4, §4.1; [RESEARCH.md](docs/RESEARCH.md) (read: the backfill cells).
+**⚠ Careful:** T-14 (Agent 1) works in `evolver/search.py` too: agree via NOTE comments, and keep `data/evolver/` compatible (a changed window re-searches every family, which is fine). The evidence system is built (T-16 to T-20): the out-of-sample decision is the gate `decide.evolver_oos`, and the `folds` method in `src/tradelab/evidence/methods/basic.py` takes the folds' results (`folds=[True/False per fold]`) with an embargo gap at each fold boundary ([EVIDENCE.md §4](docs/EVIDENCE.md)): add it as a step there. The search now has a screen stage (successive halving) before the full IS. T-13 (Later) compares against the 12-month costs-v1 pass: say in your Status line when the window changes.
+
+### Agent 4
+
+`You are Agent 4: do every task assigned to you in TODO.md, following CLAUDE.md.`
 
 #### T-14 · The evolver's tracks, symbols and adjusted strategies, and proposals from segment findings
 
@@ -59,90 +123,23 @@ Done when the full suite passes and the research worker ran it once on the Lab's
 
 **Files:** `src/tradelab/evolver/`, `tests/unit/test_evolver.py`, `strategies/<base>_<tag>/` (origin specialize), `control/portfolio.yaml` (a new family's line, through `evolver/portfolio.py`).
 **Docs:** [EVOLUTION.md](docs/EVOLUTION.md) §4a and §4.1, [STRATEGY_FORMAT.md](docs/STRATEGY_FORMAT.md) §3.1a (read).
-**⚠ Careful:** the research worker calls `evolver.step` all the time: keep its signature and `data/evolver/` compatible. T-13 reads the same `events.jsonl`.
+**⚠ Careful:** done after T-15 (Agent 3), which changes `evolver/search.py` first. The research worker calls `evolver.step` all the time: keep its signature and `data/evolver/` compatible. T-13 reads the same `events.jsonl`.
 
-### Agent 2
+### Local agent
 
-`You are Agent 2: do every task assigned to you in TODO.md, following CLAUDE.md.`
+`You are the local agent: do every task under "Local agent" in TODO.md, following CLAUDE.md. You have the Lab's data, Docker and the Trader; the cloud session wrote the code.`
 
-#### T-15 · The evolver on 36 months: parallel backtests, backfill reuse, three walk-forward folds
+Each task: pull the branch it names, run what it says, report the numbers in its own line under it, and close the cloud task it names (History).
 
-The first real pass (T-06) refused 6 of 7 families under the old precision gate (±0.1R), which the owner dropped on 2026-09-30 ([EVIDENCE.md](docs/EVIDENCE.md)). A longer window still matters: more trades per family, three folds instead of one split, and more power for the paired test at 90%. Do all four together, so the search doesn't get 3× slower:
+#### T-28 · Check batch 1 on the Lab, then switch the evidence system on (closes T-23, T-25, T-26)
 
-1. **36 months:** `validation.history_months: 36` in `control/evolution.yaml` (the Manager may tune it; note it in its comment).
-2. **Parallel backtests:** the Lab has 8 cores and `evolver.step` runs one backtest at a time. Let a step run the todo units in a process pool (about 6 workers; a setting in `evolution.yaml`), still returning after a bounded amount of work so the research worker's rotation and `stop` keep working. Say in your Status line if the research container needs more CPUs in `docker-compose.yml`.
-3. **Reuse the backfill's 3Y cells for the parent:** the backfill's 3Y period is the same 36 months before the holdout. When every track's 3Y cell exists with the same `costs_v` and dates, take the parent's in-sample and out-of-sample trades from its `trade_log` instead of backtesting it. This is only valid if a split continuous run matches separate runs (the warm-up and positions open at the boundary). Test that first; if it doesn't match, keep running the parent.
-4. **Three walk-forward folds instead of one split:** 3 rolling (in-sample, out-of-sample) pairs over the 36 months. A variant passes only if the out-of-sample rules of EVOLUTION.md §4 step 4 hold in at least 2 of 3 folds, and on the pooled out-of-sample trades. Every fold's test counts in the registry.
-
-Keep: the holdout sealed, one family per search, BH over every variant ever tried, `step(root, data, stop)` unchanged. Tests:
-- the pool gives the same results as one process
-- the fold rule refuses a variant that wins in only one fold
-- the parent's trades from a 3Y cell equal a backtest's, or the evolver runs the parent
-
-Done when the full suite passes and the worker has run one family search at 36 months; report its time and outcome. EVOLUTION.md §3 and §4.1 get the new numbers. BIG.
-
-**Files:** `src/tradelab/evolver/` (search.py, a small pool helper), `tests/unit/test_evolver.py`, `control/evolution.yaml` (`history_months`, the pool size), `docker-compose.yml` (only the research service's CPU limit, if needed).
-**Docs:** [EVOLUTION.md](docs/EVOLUTION.md) §3, §4 step 4, §4.1; [RESEARCH.md](docs/RESEARCH.md) (read: the backfill cells).
-**⚠ Careful:** T-14 (Agent 1) works in `evolver/search.py` too: agree via NOTE comments, and keep `data/evolver/` compatible (a changed window re-searches every family, which is fine). The evidence system is built (T-16 to T-20): the out-of-sample decision is the gate `decide.evolver_oos`, and the `folds` method in `src/tradelab/evidence/methods/basic.py` takes the folds' results (`folds=[True/False per fold]`) with an embargo gap at each fold boundary ([EVIDENCE.md §4](docs/EVIDENCE.md)): add it as a step there. The search now has a screen stage (successive halving) before the full IS. T-13 (Later) compares against the 12-month costs-v1 pass: say in your Status line when the window changes.
-
-### Agent 3 · STOPPED
-Status: T-16 to T-20 built (see History); stopped at the owner's request before the last checks. What's left is T-23 below (small), then T-22.
-
-`You are Agent 3: do every task assigned to you in TODO.md, following CLAUDE.md.`
-
-#### T-23 · The evidence system: the last checks, then switch it on
-
-T-16 to T-20 are built and their own tests pass (test_evidence 22, test_evolver 27, test_formationer + test_formations 85, analyzer / backfill / jobs / dashboard 164). The full suite: 643 passed, 5 failed. Left:
-1. **Two failing tests are ours:** `tests/unit/test_topup.py::test_the_worker_takes_the_kinds_in_turn_and_skips_what_has_nothing_to_do` and `::test_missing_evolver_and_formationer_are_skipped`. The worker's `ROTATION` now ends with `"calibrate"` (`research/worker.py`, `# NOTE T-19`); update the tests to the new rotation (or skip `calibrate` in the "nothing to do" path if that's what they check). The three `test_partner.py` failures in the same run belong to T-21 (Agent 4).
-2. **The full suite** (`pytest -q`, about 10 minutes): green.
-3. **Switch it on:** `docker compose restart research analyzer`, so the worker and the analyzer run the new code. Every family is searched again (the search key now ends `|ev1`), the Formationer goes on with its pass through `decide.formation`, and the ledger imports `registry.jsonl` and `tests.jsonl` on its first read.
-4. **The real run** (T-16's "done"): one evolver search and one formation through the gates on the Lab's data. Report the screen (how many candidates went on, backtests saved), the finding gate's LORD++ levels, the BRIEF `EVIDENCE` line, and the size of `data/evidence/ledger.jsonl`.
-5. Tell the partner the first real numbers (the draft's #7 says "the first results on our real data follow").
-
-SMALL.
-
-**Files:** `tests/unit/test_topup.py`, maybe `research/worker.py`.
-**Docs:** [EVIDENCE.md](docs/EVIDENCE.md).
-**⚠ Careful:** the evolver's lock (`data/evolver/.lock`) and the Formationer's (`data/formations/step.lock`): restart only the two services named.
-
-#### T-22 · Invert the clear losers
-
-[IDEAS.md I-012](IDEAS.md) (approved 2026-09-30). A family or formation that is clearly negative (`AVOID`: the whole 90% interval of E below 0 after ≥ 100 trades) gets its opposite trade tested, but only when its loss before costs is clearly bigger than its costs per trade. Otherwise the flip just loses the costs: E(inverted) ≈ −E(before costs) − costs.
-1. **The inverter:** `tradelab strategy invert family@vN` writes `strategies/<base>_inv/v1.tsf.yaml`: long ↔ short, stop and target mirrored, the same filters and exits, `lineage: {parent: family@vN, origin: invert}`. Refuse when a rule can't be mirrored cleanly (e.g. a trailing or stop-move rule with no mirror) and say which rule. `strategy/validate.py` accepts `origin: invert`.
-2. **The gate:** `screen.invert` in `control/evidence.yaml`: `AVOID` from 100 trades, and the pre-cost loss minus the costs per trade above a margin (bounds as the owner sets them in EVIDENCE.md). The analyzer's verdicts and the Formationer's rejections feed it, and the BRIEF lists the candidates it finds. The Manager (or a research job) creates the inverted family and backtests it as its own candidate. Never estimate it by flipping the sign of R, because swapping the stop and target changes R.
-3. **Count it:** every flip is a variant tried in the ledger (the base's family, for FDR), and the inverted family goes through the decide tier like any new version.
-4. The first real case: pdh_pdl_sweep (−0.24R ±0.11 on 638 trades, costs v1). Rerun it under costs v2 first; invert only if the gate says so.
-
-Tests:
-- an inverted file mirrors a known strategy
-- a planted loser whose loss is mostly costs is refused by the gate
-- a planted strong loser passes, and its flip wins in the backtest
-- the ledger counts the flip
-
-Done when the full suite passes, `tradelab validate` is clean, and pdh_pdl_sweep went through the gate on the Lab's data (report the outcome in the daily note). MEDIUM. The evidence system it needs (T-16) is built.
-
-**Files:** `src/tradelab/strategy/invert.py` (new), `strategy/validate.py` (`origin: invert`, foundation code, approved in I-012), `cli.py`, `control/evidence.yaml` (the `screen.invert` gate), `tests/unit/test_invert.py`, `strategies/<base>_inv/`.
-
-### Agent 4 · WORKING
-Status: T-21 (the owner's request, in the owner's session); T-09 not started.
-NOTE owner's session (2026-10-01, T-24): on the owner's request `partner.py` was rewritten as a simple inbox (status, sync, send, read; ~200 lines) and `Z_Communication/` is tracked by the TradeLab repo (the mailbox's git data moved to `data/partner/mailbox.git`; published with results/). Don't build on the old version.
-
-`You are Agent 4: do every task assigned to you in TODO.md, following CLAUDE.md.`
-
-#### T-21 · Partner messages through a shared repo
-
-`tradelab partner setup / status / send / receive` ([COMMUNICATION.md §7](docs/COMMUNICATION.md)): the clone is the mailbox (`Z_Communication/tradelab/` ours, `trading_bot/` theirs). Send commits and pushes the open draft only after the owner says "send" (secret scan, numbered name and id), receive pulls and reports their new messages. Tests against a local bare repo. MEDIUM.
-
-**Files:** `src/tradelab/partner.py` (new), `src/tradelab/cli.py` (the `partner` commands), `tests/unit/test_partner.py`, `.claude/settings.json` (ask before `partner send`).
-**Docs:** [COMMUNICATION.md](docs/COMMUNICATION.md), [COMMANDS.md](docs/COMMANDS.md).
-
-#### T-09 · The AI Manager runs by itself
-
-The gate and auto-merge workflows (`.github/workflows/`), the Manager routine (`agent/prompts/manager.md`), and git publish / pull on in `control/bot.yaml`, so the Manager reviews the BRIEF on schedule ([AI_TEAM.md](docs/AI_TEAM.md), [GITHUB.md](docs/GITHUB.md)). The token is ready (2026-09-30: fetch and a dry-run push from `lab-sync` work). Start with GITHUB.md step 2: `tradelab git publish --no-push`, check the commit (the first one adds all of `results/`, which isn't in git yet), push it once by hand, then switch `publish` / `pull` on.
-
-**Files:** `.github/workflows/`, `agent/prompts/manager.md`, `control/bot.yaml` (the `git:` switches).
-**Docs:** [AI_TEAM.md](docs/AI_TEAM.md), [GITHUB.md](docs/GITHUB.md).
-**⚠ Careful:** `control/agents.yaml` and `control/safety.yaml` are the owner's: propose changes, never make them.
+Branch `claude/jolly-wright-upi2yc` (merged into `main` by the owner, or pulled as is). The cloud session ran `pytest -q` in a plain venv: 633 passed, 22 skipped (2026-10-01). Here:
+1. `docker compose exec lab-sync pytest -q`: green (about 10 min). A failure here and not in the cloud is the container's: report it.
+2. T-23 step 3: `docker compose restart research analyzer` (only these two: the evolver's and the Formationer's locks), then `docker compose restart trader` at a quiet moment so the Trader runs T-26's fix (the limits read the account at each bar close).
+3. T-23 step 4, the real run: one evolver search and one formation through the gates. Report the screen (how many candidates went on, backtests saved), the finding gate's LORD++ levels, the BRIEF `EVIDENCE` line and the size of `data/evidence/ledger.jsonl`. The worker no longer starts a calibrator job when it isn't due (`calibrate.due`): the status shows "nothing to do" again when idle.
+4. T-25: open one `results/families/<x>.md` with live trades and check the MANAGEMENT table has the three SD columns (empty until the M1 cache covers the trades).
+5. T-23 step 5: add the first real numbers to the open partner draft (TL-M003 #7 says "the first results on our real data follow").
+Done: one History line for T-28 with the numbers. SMALL.
 
 ## Later
 
@@ -177,13 +174,13 @@ SMALL.
 
 ## History
 
+2026-10-01 · T-26 · SMALL · DONE (cloud; Lab check T-28) · the safety limits read the account fetched at each bar close, not the last poll (a stop hit in between counts: TB-M002 #3), with a test that failed before
+2026-10-01 · T-25 · SMALL · DONE (cloud; Lab check T-28) · the SD of the real, bracket and no-manage outcomes per variant (MANAGEMENT table, variants.csv), with a test
+2026-10-01 · T-23 · SMALL · DONE (cloud part; the Lab's steps are T-28) · the worker asks `calibrate.due` before starting the calibrator, the rotation tests updated, the verdict-writer test made independent of the file's results; full suite green
+2026-10-01 · T-21 · MEDIUM · DONE · superseded by T-24 (the simple inbox); test_partner green
 2026-10-01 · T-24 · SMALL · DONE · the partner inbox made simple: status / sync / send / read, Z_Communication/ tracked by TradeLab (its git data in data/partner/mailbox.git), published with results/; send renumbers instead of refusing
 2026-10-01 · T-20 · MEDIUM · DONE · the holdout exam: `tradelab research holdout` runs commit.holdout (E > 0 on the holdout, Deflated Sharpe over every variant tried, PBO over the search's variants by month)
 2026-10-01 · T-19 · MEDIUM · DONE · the calibrator: weekly in the worker, tier-2 α from the demo's forward outcomes, the screen's eta from its yield, inside the owner's bounds; BRIEF EVIDENCE line, SUMMARY section
 2026-10-01 · T-18 · MEDIUM · DONE · LORD++ online FDR for the evolver's findings (formations keep BH: one batch), successive halving as the evolver's screen stage
 2026-10-01 · T-17 · MEDIUM · DONE · always-valid sequential tests for promote / retire (checked daily without inflating errors), forward outcomes in the ledger
 2026-10-01 · T-16 · BIG · DONE · the evidence system: control/evidence.yaml (17 gates, owner's bounds), the ledger, 18 methods; evolver, Formationer, analyzer, backfill, jobs decide through gates; 90% everywhere (last checks: T-23)
-2026-09-30 · T-21 · MEDIUM · DONE · the read state is in the file name: every message `NEW-TL-M<n>.md` (the header id is the name without the marks), and the other side renames it to `TL-M<n>-READ.md` when it has read it and pushes that rename — `tradelab partner read TB-M<n>`, the only push an agent makes on its own; `status` shows read_by_partner, `receive` ignores renames
-2026-09-30 · T-21 · MEDIUM · DONE · the shared partner mailbox: the clone Z_Communication/ is the whole record (tradelab/ ours with the open draft, trading_bot/ theirs verbatim), ids numbered TL-M<n> / TB-M<n> on both sides with no daily limit, `send` checks name+id and the secret scan, our notes in docs/PARTNER.md; z_inbox/ gone
-2026-09-30 · T-11 · SMALL · DONE · research jobs' sweep variants count in the evolver's BH total per family (as p = 1), with a test
-2026-09-30 · T-06 · BIG · DONE · the evolver: single changes + a combo on IS, day-clustered paired test, BH over every variant ever tried, neighbours, OOS, validated v<N+1> + CHANGELOG, promote/retire writer, EVOLVER/EVOLUTION reports; real pass (costs v1): 6 of 7 families refused by the evidence rule, ema_pullback no finding, 31 min for 15 tracks

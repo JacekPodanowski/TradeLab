@@ -1,6 +1,7 @@
 """The calibrator: tiers 1 and 2 tune themselves from what happened on the demo (docs/EVIDENCE.md §6, T-19).
 
     step(root, data, stop=None, now=None) -> str | None     at most once every `calibrate.every_days`; None = not due
+    due(root, data, now=None) -> bool                        whether step would run now (the worker asks first)
 
 Tier 2 (a gate's `alpha` / `q` / `conf` marked auto): the realised false-discovery rate = the share of forward
 outcomes that were bad (a version tier 2 sent to the demo, then retired or clearly worse than its champion).
@@ -123,17 +124,23 @@ def plan(root: Path, data: Path, now: datetime) -> list[dict]:
     return out
 
 
+def due(root: Path, data: Path, now: datetime | None = None) -> bool:
+    """Enabled, and the last run is at least `every_days` old (or there was none)."""
+    now = (now or datetime.now(UTC)).astimezone(UTC)
+    cal = config(Path(root), Path(data)).calibrate or {}
+    if not cal.get("enabled", True):
+        return False
+    last = _load(Path(data) / "evidence" / "calibrate.json", {}).get("last_run")
+    return not last or datetime.fromisoformat(last) <= now - timedelta(days=int(cal.get("every_days", 7)))
+
+
 def step(root: Path, data: Path, stop=None, now: datetime | None = None) -> str | None:
     root, data = Path(root), Path(data)
     now = (now or datetime.now(UTC)).astimezone(UTC)
-    cfg = config(root, data)
-    cal = cfg.calibrate or {}
-    if not cal.get("enabled", True) or (stop is not None and stop.is_set()):
+    if (stop is not None and stop.is_set()) or not due(root, data, now):
         return None
     st_p = data / "evidence" / "calibrate.json"
     st = _load(st_p, {})
-    if st.get("last_run") and datetime.fromisoformat(st["last_run"]) > now - timedelta(days=int(cal.get("every_days", 7))):
-        return None
     moves = plan(root, data, now)
     at = now.isoformat(timespec="seconds")
     done = [m for m in moves if "to" in m]

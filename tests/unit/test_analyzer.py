@@ -393,3 +393,17 @@ def test_shadow_outcomes_fill_from_the_bar_cache(lab):
     assert 1.8 < float(row["static_bracket_r"]) < 2.0 and row["no_manage_r"] == row["static_bracket_r"]   # 2R less costs
     assert "|alpha@v1|1|+0.50|+1." in lab.read("families/alpha.md")
     assert json.loads((lab.data / "analyzer" / "shadow.json").read_text())      # kept: computed once
+
+
+def test_shadow_stats_measure_each_management_modes_sd():
+    from tradelab.analyzer.metrics import shadow_stats
+    # managed: small wins and full losses; the untouched bracket: -1R / +1.5R (the partner's TB-M002 #14)
+    ts_ = [{"r": r, "static_bracket_r": b, "no_manage_r": b} for r, b in
+           [(0.3, 1.5), (0.3, 1.5), (0.3, -1.0), (-1.0, -1.0), (0.3, -1.0)] * 20]
+    ts_.append({"r": 0.5, "static_bracket_r": None, "no_manage_r": None})            # not settled: left out
+    s = shadow_stats(ts_)
+    assert s["n"] == 100 and s["e"] == pytest.approx(0.04) and s["static"] == pytest.approx(0.0)
+    assert s["sd"] == pytest.approx(math.sqrt(0.2704 * 100 / 99))                   # 4 of 5 at +0.3, 1 at -1.0
+    assert s["sd_static"] == pytest.approx(math.sqrt(1.5 * 100 / 99)) == s["sd_no_manage"]   # 2 of 5 at +1.5
+    assert s["sd_static"] > 2 * s["sd"]
+    assert shadow_stats([])["sd_static"] is None
