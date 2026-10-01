@@ -27,14 +27,15 @@ claim: {horizon: "30m", direction: with, move_atr: 0.3, probability: 0.55}
 status: rejected
 results:
   tested: '2026-10-01'
+  study_v: 2
   period: 2016-04 .. 2026-04
   events: 6691
-  excess_atr: -0.044
-  ci95: [-0.102, 0.013]
-  p: 0.13085
-  q: 0.5521
+  excess_atr: -0.045
+  ci: [-0.094, 0.003]
+  p: 0.1223
+  q: 0.3456
   hit: 0.76
   baseline_hit: 0.756
   claimed_hit: 0.55
-  why: 'no edge: excess -0.04 ATR, 95% CI top +0.01 < 0.1'
+  why: 'no edge: excess -0.05 ATR, 90% CI top +0.00 < 0.1'
   report: results/formations/nas100_last_half_hour_momentum.md

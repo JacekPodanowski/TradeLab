@@ -1,34 +1,35 @@
 # Formations: the Formationer's verdicts
 
-needs_more_data 14 · rejected 20
+needs_more_data 13 · rejected 23
 
 Excess = the move in the claimed direction vs the baseline, in ATR; q = Benjamini-Hochberg over every test ever run. Backtest = the claim as a trade after costs. Rules: src/tradelab/formations/run.py.
 
 | formation | status | events | excess ATR | 90% CI | q | backtest E | why |
 |---|---|---|---|---|---|---|---|
-| [nas100_orb_breakout](nas100_orb_breakout.md) | needs_more_data | 2565 | +0.438 | [+0.093, +0.782] | 0.1043 | - | inconclusive: excess +0.44 ATR, q 0.104 |
-| [nas100_opening_gap_fill](nas100_opening_gap_fill.md) | needs_more_data | 1276 | -0.268 | [-0.816, +0.280] | 1.0000 | - | inconclusive: excess -0.27 ATR, q 1.000 |
+| [nas100_opex_pin_inverse](nas100_opex_pin_inverse.md) | needs_more_data | 143 | +0.954 | [+0.403, +1.506] | 0.0432 | +0.046R | edge +0.95 ATR (q 0.043), +0.05R/trade, CI spans 0 |
+| [nas100_opening_gap_fill](nas100_opening_gap_fill.md) | needs_more_data | 1276 | -0.262 | [-0.721, +0.198] | 0.7138 | - | inconclusive: excess -0.26 ATR, q 0.714 |
 | [pwh_pwl_sweep_reversal](pwh_pwl_sweep_reversal.md) | needs_more_data | 5258 | +0.246 | [-0.043, +0.534] | 0.3199 | - | inconclusive: excess +0.25 ATR, q 0.320 |
 | [double_bottom_top](double_bottom_top.md) | needs_more_data | 4273 | +0.130 | [+0.039, +0.221] | 0.1094 | - | inconclusive: excess +0.13 ATR, q 0.109 |
 | [asian_range_judas_swing](asian_range_judas_swing.md) | needs_more_data | 9447 | +0.102 | [-0.013, +0.217] | 0.3673 | - | inconclusive: excess +0.10 ATR, q 0.367 |
 | [xtiusd_eia_reaction_continuation](xtiusd_eia_reaction_continuation.md) | needs_more_data | 373 | +0.062 | [-0.188, +0.313] | 0.8449 | - | inconclusive: excess +0.06 ATR, q 0.845 |
 | [fx_weekend_gap_fill](fx_weekend_gap_fill.md) | needs_more_data | 321 | -0.054 | [-1.177, +1.069] | 0.9729 | - | inconclusive: excess -0.05 ATR, q 0.973 |
-| [month_end_fix_reversal](month_end_fix_reversal.md) | needs_more_data | 352 | -0.051 | [-0.243, +0.140] | 1.0000 | - | inconclusive: excess -0.05 ATR, q 1.000 |
+| [month_end_fix_reversal](month_end_fix_reversal.md) | needs_more_data | 352 | -0.053 | [-0.214, +0.107] | 0.8568 | - | inconclusive: excess -0.05 ATR, q 0.857 |
 | [pdh_sweep_reversal](pdh_sweep_reversal.md) | needs_more_data | 26831 | +0.030 | [-0.048, +0.107] | 1.0000 | - | inconclusive: excess +0.03 ATR, q 1.000 |
 | [gold_pm_auction_move](gold_pm_auction_move.md) | needs_more_data | 1072 | +0.029 | [-0.079, +0.137] | 0.8741 | - | inconclusive: excess +0.03 ATR, q 0.874 |
-| [key_reversal_bar](key_reversal_bar.md) | needs_more_data | 1730 | +0.024 | [-0.072, +0.119] | 1.0000 | - | inconclusive: excess +0.02 ATR, q 1.000 |
 | [usdjpy_tokyo_fix_reversal](usdjpy_tokyo_fix_reversal.md) | needs_more_data | 1063 | +0.021 | [-0.141, +0.184] | 0.9979 | - | inconclusive: excess +0.02 ATR, q 0.998 |
-| [nas100_turn_of_month](nas100_turn_of_month.md) | needs_more_data | 108 | +0.017 | [-0.208, +0.243] | 1.0000 | - | inconclusive: excess +0.02 ATR, q 1.000 |
+| [nas100_turn_of_month](nas100_turn_of_month.md) | needs_more_data | 108 | +0.019 | [-0.169, +0.207] | 0.9602 | - | inconclusive: excess +0.02 ATR, q 0.960 |
 | [turtle_soup_orb_fail_nas100](turtle_soup_orb_fail_nas100.md) | needs_more_data | 3110 | +0.001 | [-0.122, +0.124] | 1.0000 | - | inconclusive: excess +0.00 ATR, q 1.000 |
-| [nas100_opex_pin](nas100_opex_pin.md) | rejected | 143 | -0.987 | [-1.653, -0.321] | 0.0657 | - | no edge: excess -0.99 ATR, 95% CI top -0.32 < 0.1 |
+| [nas100_opex_pin](nas100_opex_pin.md) | rejected | 143 | -0.954 | [-1.506, -0.403] | 0.0432 | - | moves the other way: excess -0.95 ATR (q 0.043); the inverse nas100_opex_pin_inverse: needs_more_data |
 | [usdjpy_gotobi_prefix_rise](usdjpy_gotobi_prefix_rise.md) | rejected | 713 | +0.606 | [+0.266, +0.945] | 0.0057 | -0.498R | edge +0.61 ATR (q 0.006) doesn't pay: -0.50R after costs |
+| [nas100_orb_breakout](nas100_orb_breakout.md) | rejected | 2565 | +0.442 | [+0.153, +0.731] | 0.0754 | -0.144R | edge +0.44 ATR (q 0.075) doesn't pay: -0.14R after costs |
 | [atr_spike_mean_reversion](atr_spike_mean_reversion.md) | rejected | 141 | -0.291 | [-0.610, +0.028] | 0.3461 | - | no edge: excess -0.29 ATR, 90% CI top +0.03 < 0.1 |
 | [btc_weekend_monday_fade](btc_weekend_monday_fade.md) | rejected | 288 | -0.264 | [-0.467, -0.061] | 0.1323 | - | no edge: excess -0.26 ATR, 90% CI top -0.06 < 0.1 |
 | [asian_range_london_breakout](asian_range_london_breakout.md) | rejected | 13726 | -0.120 | [-0.221, -0.019] | 0.1715 | - | no edge: excess -0.12 ATR, 90% CI top -0.02 < 0.1 |
-| [nas100_last_half_hour_momentum](nas100_last_half_hour_momentum.md) | rejected | 6691 | -0.044 | [-0.102, +0.013] | 0.5521 | - | no edge: excess -0.04 ATR, 95% CI top +0.01 < 0.1 |
+| [nas100_last_half_hour_momentum](nas100_last_half_hour_momentum.md) | rejected | 6691 | -0.045 | [-0.094, +0.003] | 0.3456 | - | no edge: excess -0.05 ATR, 90% CI top +0.00 < 0.1 |
 | [engulfing_at_extreme](engulfing_at_extreme.md) | rejected | 32010 | -0.039 | [-0.066, -0.012] | 0.1021 | - | no edge: excess -0.04 ATR, 90% CI top -0.01 < 0.1 |
-| [inside_bar_breakout](inside_bar_breakout.md) | rejected | 103594 | -0.030 | [-0.045, -0.016] | 0.0017 | - | no edge: excess -0.03 ATR, 95% CI top -0.02 < 0.1 |
-| [london_fix_reversal](london_fix_reversal.md) | rejected | 5492 | +0.025 | [-0.037, +0.087] | 1.0000 | - | no edge: excess +0.02 ATR, 95% CI top +0.09 < 0.1 |
+| [inside_bar_breakout](inside_bar_breakout.md) | rejected | 103477 | -0.030 | [-0.042, -0.018] | 0.0008 | - | moves the other way: excess -0.03 ATR (q 0.001); the inverse inside_bar_breakout_inverse: rejected |
+| [inside_bar_breakout_inverse](inside_bar_breakout_inverse.md) | rejected | 103477 | +0.030 | [+0.018, +0.042] | 0.0008 | -0.196R | edge +0.03 ATR (q 0.001) doesn't pay: -0.20R after costs |
+| [london_fix_reversal](london_fix_reversal.md) | rejected | 5492 | +0.025 | [-0.026, +0.077] | 0.7964 | - | no edge: excess +0.03 ATR, 90% CI top +0.08 < 0.1 |
 | [nr7_breakout](nr7_breakout.md) | rejected | 139211 | -0.024 | [-0.036, -0.013] | 0.0011 | - | no edge: excess -0.02 ATR, 95% CI top -0.01 < 0.1 |
 | [wide_range_bar_followthrough](wide_range_bar_followthrough.md) | rejected | 35695 | +0.023 | [+0.002, +0.044] | 0.1186 | - | no edge: excess +0.02 ATR, 95% CI top +0.04 < 0.1 |
 | [pin_bar_rejection](pin_bar_rejection.md) | rejected | 20456 | -0.022 | [-0.053, +0.010] | 0.4798 | - | no edge: excess -0.02 ATR, 95% CI top +0.01 < 0.1 |
@@ -37,6 +38,7 @@ Excess = the move in the claimed direction vs the baseline, in ATR; q = Benjamin
 | [rsi2_oversold_uptrend](rsi2_oversold_uptrend.md) | rejected | 9034 | +0.017 | [-0.037, +0.070] | 0.9539 | - | no edge: excess +0.02 ATR, 95% CI top +0.07 < 0.1 |
 | [vwap_reclaim_continuation](vwap_reclaim_continuation.md) | rejected | 15903 | +0.015 | [-0.014, +0.045] | 0.7436 | - | no edge: excess +0.02 ATR, 95% CI top +0.04 < 0.1 |
 | [breakout_retest_pd_level](breakout_retest_pd_level.md) | rejected | 6315 | -0.010 | [-0.083, +0.062] | 0.9191 | - | no edge: excess -0.01 ATR, 90% CI top +0.06 < 0.1 |
+| [key_reversal_bar](key_reversal_bar.md) | rejected | 1511 | +0.010 | [-0.076, +0.097] | 0.9537 | - | no edge: excess +0.01 ATR, 90% CI top +0.10 < 0.1 |
 | [bb_keltner_squeeze_release](bb_keltner_squeeze_release.md) | rejected | 15356 | +0.006 | [-0.025, +0.038] | 0.9031 | - | no edge: excess +0.01 ATR, 90% CI top +0.04 < 0.1 |
 | [round_number_reaction_gold](round_number_reaction_gold.md) | rejected | 3049 | +0.004 | [-0.057, +0.065] | 1.0000 | - | no edge: excess +0.00 ATR, 95% CI top +0.06 < 0.1 |
 | [round_number_stop_run_fx](round_number_stop_run_fx.md) | rejected | 17886 | +0.002 | [-0.034, +0.038] | 1.0000 | - | no edge: excess +0.00 ATR, 95% CI top +0.04 < 0.1 |

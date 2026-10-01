@@ -23,17 +23,24 @@ detect:
   long:  "orb.just_completed and orb.close > orb.open"
   short: "orb.just_completed and orb.close < orb.open"
 claim: {horizon: "5h", direction: with, move_atr: 1.0, probability: 0.55}
-status: needs_more_data
+status: rejected
 results:
   tested: '2026-10-01'
+  study_v: 2
   period: 2016-04 .. 2026-04
   events: 2565
-  excess_atr: 0.438
-  ci95: [0.093, 0.782]
-  p: 0.01268
-  q: 0.1043
+  excess_atr: 0.442
+  ci: [0.153, 0.731]
+  p: 0.01181
+  q: 0.0754
   hit: 0.9
-  baseline_hit: 0.888
+  baseline_hit: 0.887
   claimed_hit: 0.55
-  why: 'inconclusive: excess +0.44 ATR, q 0.104'
+  backtest:
+    trades: 2564
+    e_r: -0.144
+    ci: [-0.174, -0.115]
+    pf: 0.72
+    total_r: -370.2
+  why: 'edge +0.44 ATR (q 0.075) doesn''t pay: -0.14R after costs'
   report: results/formations/nas100_orb_breakout.md

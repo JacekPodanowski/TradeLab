@@ -4,7 +4,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 R per trade; d = the variant minus its parent on the same trades.
 
 - **waits:** no
-- **searching:** S-0026 rsi2_reversion@v1, stage screen, since 2026-10-01T19:17, 129 backtests (18 from backfill cells), 1 queued
+- **searching:** S-0027 squeeze_breakout@v1, stage screen, since 2026-10-01T20:07, 43 backtests (30 from backfill cells), 165 queued
 
 ## Last search per family
 
@@ -17,15 +17,13 @@ R per trade; d = the variant minus its parent on the same trades.
 | london_breakout | london_breakout@v1 · 2023-04-01 · costs_v2 · ev1 | 2026-10-01T18:23 | refused | 0.47 | 84 | 12 | no finding: best +trend_h1_l: d +0.03R < 0.15 p=0.0758 (9 tried in the family) |
 | london_breakout_au | london_breakout_au@v1 · 2023-04-01 · costs_v2 · ev1 | 2026-10-01T18:37 | refused | 0.21 | 28 | 4 | no finding: best +adx_min: d +0.06R < 0.15 p=0.026 (9 tried in the family) |
 | pdh_pdl_sweep | pdh_pdl_sweep@v1 · 2023-04-01 · costs_v2 · ev1 | 2026-10-01T19:16 | refused | 0.64 | 117 | 12 | no finding: best -EURUSD@M5: d +0.03R < 0.15 p=0.0123 (13 tried in the family) |
-| rsi2_reversion | rsi2_reversion@v1 · 2025-04-01 · costs_v2 | 2026-10-01T12:30 | refused | 0.90 | 99 | 0 | no finding: best sl_atr 2.0→2.25 d +0.01R p=0.0026 (BH cut 0.00654 over 20 tried) |
+| rsi2_reversion | rsi2_reversion@v1 · 2023-04-01 · costs_v2 · ev1 | 2026-10-01T20:06 | refused | 0.82 | 172 | 18 | no finding: best -M15 (timeframe): d +0.02R < 0.15 p=0.0329 (33 tried in the family) |
 | squeeze_breakout | squeeze_breakout@v1 · 2025-04-01 · costs_v2 | 2026-10-01T12:39 | refused | 0.14 | 15 | 0 | evidence (IS): parent n=656, E -0.08 ±0.11R; needs ≥100 trades and ±≤0.10R |
 | supertrend_adx | supertrend_adx@v1 · 2025-04-01 · costs_v2 | 2026-10-01T13:44 | refused | 1.08 | 120 | 0 | no finding: best +adx_rising d +0.17R p=0.132 (BH cut 0 over 18 tried) |
 | vwap_reversion | vwap_reversion@v1 · 2023-04-01 · costs_v2 · ev1 | 2026-10-01T15:10 | refused | 0.39 | 48 | 8 | no finding: best -XAUUSD (symbol): d +0.11R < 0.15 p=0.00028 (15 tried in the family) |
 
 ## Last 30 events
 
-- 2026-10-01T11:26 SEARCH london_breakout variant=london_breakout@v1 search=S-0011: IS 2025-04-01..2025-12-12, OOS ..2026-04-01, 6 tracks
-- 2026-10-01T11:30 REFUSED london_breakout variant=london_breakout@v1 search=S-0011: evidence (IS): parent n=398, E -0.12 ±0.13R; needs ≥100 trades and ±≤0.10R
 - 2026-10-01T11:30 SEARCH london_breakout_au variant=london_breakout_au@v1 search=S-0012: IS 2025-04-01..2025-12-12, OOS ..2026-04-01, 2 tracks
 - 2026-10-01T11:32 REFUSED london_breakout_au variant=london_breakout_au@v1 search=S-0012: evidence (IS): parent n=158, E +0.04 ±0.23R; needs ≥100 trades and ±≤0.10R
 - 2026-10-01T11:32 SEARCH pdh_pdl_sweep variant=pdh_pdl_sweep@v1 search=S-0013: IS 2025-04-01..2025-12-12, OOS ..2026-04-01, 6 tracks
@@ -54,19 +52,21 @@ R per trade; d = the variant minus its parent on the same trades.
 - 2026-10-01T18:38 SEARCH pdh_pdl_sweep variant=pdh_pdl_sweep@v1 search=S-0025: IS 2023-04-01..2025-05-07, OOS ..2026-04-01, 6 tracks
 - 2026-10-01T19:16 REFUSED pdh_pdl_sweep variant=pdh_pdl_sweep@v1 search=S-0025: no finding: best -EURUSD@M5: d +0.03R < 0.15 p=0.0123 (13 tried in the family)
 - 2026-10-01T19:17 SEARCH rsi2_reversion variant=rsi2_reversion@v1 search=S-0026: IS 2023-04-01..2025-05-07, OOS ..2026-04-01, 9 tracks
+- 2026-10-01T20:06 REFUSED rsi2_reversion variant=rsi2_reversion@v1 search=S-0026: no finding: best -M15 (timeframe): d +0.02R < 0.15 p=0.0329 (33 tried in the family)
+- 2026-10-01T20:07 SEARCH squeeze_breakout variant=squeeze_breakout@v1 search=S-0027: IS 2023-04-01..2025-05-07, OOS ..2026-04-01, 15 tracks
 
 ## Out of sample
 
 no search has reached out of sample yet
 
-## Candidates of the latest search (S-0025)
+## Candidates of the latest search (S-0026)
 
 registry rows: screened 8, candidate 5; the first in order:
-- X-00137 screened rr 2.0→2.25: d +0.007, p 0.27
-- X-00138 screened +rsi_div_l: d +0.002, p 0.34
-- X-00139 screened -GBPUSD@M5: d +0.002, p 0.46
-- X-00140 screened +rsi_div_s: d -0.004, p 0.87
-- X-00141 screened lookback 6→12: d -0.009, p 0.63
-- X-00142 screened max_sweep_atr 1.0→0.9: d -0.012, p 0.82
-- X-00143 screened rr 2.0→1.75: d -0.018, p 0.96
-- X-00144 screened sl_pad_atr 0.3→0.2: d -0.026, p 0.94
+- X-00150 screened rsi_high 90→89: d +0.000, p 0.45
+- X-00151 screened time_exit 8h→4h: d +0.000, p 0.49
+- X-00152 screened time_exit 8h→12h: d +0.000, p 0.16
+- X-00153 screened -GBPUSD@M30: d -0.000, p 0.5
+- X-00154 screened rsi_high 90→91: d -0.000, p 0.51
+- X-00155 screened -EURUSD@M30: d -0.000, p 0.52
+- X-00156 screened +london_ny_only: d -0.007, p 0.88
+- X-00157 screened sl_atr 2.0→1.75: d -0.014, p 1

@@ -3,25 +3,25 @@
 NAS100 turn of the month (last trading day to the third of the next month) (timing). Claim: with the detected side, 0.5 ATR within 4d.
 Tracks: NAS100 × H1. Tested 2026-10-01, period 2016-04 .. 2026-04 (the 6-month holdout untouched).
 
-**Verdict:** needs_more_data: inconclusive: excess +0.02 ATR, q 1.000
+**Verdict:** needs_more_data: inconclusive: excess +0.02 ATR, q 0.960
 
 ## Event study
 
-Excess = the move to the horizon's close in the claimed direction, in ATR, minus the baseline's move (bars of the same track at the same local hour and ATR tercile of that hour in the year). Day-clustered errors.
+Excess = the move to the horizon's close in the claimed direction, in ATR, minus the baseline's move (bars of the same track at the same local hour and ATR tercile of that hour over the previous 60 trading days, earlier bars only). Day-clustered errors.
 
-| group | events | days | excess ATR | 95% CI | p |
+| group | events | days | excess ATR | 90% CI | p |
 |---|---|---|---|---|---|
-| **all** | 108 | 108 | +0.017 | [-0.208, +0.243] | 0.8796 |
-| high | 32 | 32 | -0.080 | [-0.540, +0.380] | 0.7262 |
-| low | 38 | 38 | +0.091 | [-0.316, +0.497] | 0.6539 |
-| mid | 38 | 38 | +0.025 | [-0.324, +0.375] | 0.8834 |
-| long | 108 | 108 | +0.017 | [-0.208, +0.243] | 0.8796 |
-| 1st half | 54 | 54 | +0.202 | [-0.105, +0.508] | 0.1921 |
-| 2nd half | 54 | 54 | -0.167 | [-0.501, +0.166] | 0.3191 |
-| NAS100@H1 | 108 | 108 | +0.017 | [-0.208, +0.243] | 0.8796 |
+| **all** | 108 | 108 | +0.019 | [-0.169, +0.207] | 0.8663 |
+| high | 42 | 42 | -0.117 | [-0.501, +0.267] | 0.6112 |
+| low | 44 | 44 | +0.117 | [-0.106, +0.341] | 0.3832 |
+| mid | 22 | 22 | +0.083 | [-0.308, +0.473] | 0.7193 |
+| long | 108 | 108 | +0.019 | [-0.169, +0.207] | 0.8663 |
+| 1st half | 54 | 54 | +0.203 | [-0.054, +0.459] | 0.1916 |
+| 2nd half | 54 | 54 | -0.164 | [-0.440, +0.111] | 0.3226 |
+| NAS100@H1 | 108 | 108 | +0.019 | [-0.169, +0.207] | 0.8663 |
 
-Reached 0.5 ATR: 67% of events vs 62% baseline (excess +0.042, 95% CI [-0.048, +0.132]).
-FDR: p 0.8796, BH q 1.0000 over 47 tests (every formation ever tested, the untested at p = 1).
+Reached 0.5 ATR: 67% of events vs 62% baseline (excess +0.044, 90% CI [-0.032, +0.119]).
+FDR: p 0.8663, BH q 0.9602 over 69 tests (every formation ever tested, the untested at p = 1).
 Detected on 108 bars of 62691; 108 events after the no-overlap rule.
 
 ## Mini-backtest

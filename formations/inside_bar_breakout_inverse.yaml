@@ -1,0 +1,39 @@
+# Written by the Formationer: the inverse of inside_bar_breakout (its event study moved against its claim).
+# Rewritten whenever inside_bar_breakout is tested; change inside_bar_breakout, not this file.
+formation: '1'
+id: inside_bar_breakout_inverse
+name: Inside-bar breakout (inverse)
+kind: breakout
+source: {type: inverted, ref: inside_bar_breakout, summary: 'The opposite of inside_bar_breakout: its event study
+    moved against its claim (2026-10-01). Written and tested by the Formationer together with it, never on its own.'}
+description: 'The previous bar sits fully inside the bar before it (the mother bar); the current bar closes beyond
+  the inside bar''s high or low.
+
+  '
+market:
+  symbols: [XAUUSD, NAS100, EURUSD, GBPUSD, USDJPY, BTCUSD]
+  timeframes: [M15, H1]
+indicators:
+  atr: {fn: atr, length: 14}
+detect: {long: 'high[1] < high[2] and low[1] > low[2] and close > high[1]', short: 'high[1] < high[2] and low[1]
+    > low[2] and close < low[1]'}
+claim: {horizon_bars: 10, direction: against, move_atr: 1.0}
+status: rejected
+results:
+  tested: '2026-10-01'
+  study_v: 2
+  inverted_from: inside_bar_breakout
+  period: 2016-04 .. 2026-04
+  events: 103477
+  excess_atr: 0.03
+  ci: [0.018, 0.042]
+  p: 5.0e-05
+  q: 0.0008
+  backtest:
+    trades: 119099
+    e_r: -0.196
+    ci: [-0.201, -0.191]
+    pf: 0.65
+    total_r: -23373.3
+  why: 'edge +0.03 ATR (q 0.001) doesn''t pay: -0.20R after costs'
+  report: results/formations/inside_bar_breakout_inverse.md

@@ -1,4 +1,4 @@
-# BACKFILL  2026-10-01 16:21 UTC
+# BACKFILL  2026-10-01 19:53 UTC
 cells 316: done 172, skipped 144
 engine: ready
 read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge shows only when the interval stays above 0; ! = data warning (below); 5Y/10Y run only where 3Y is promising (held = waiting for 3Y, skipped = 3Y not promising); stale = done under an older cost model, running again under costs v2
