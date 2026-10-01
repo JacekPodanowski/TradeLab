@@ -12,7 +12,7 @@
 - **A working slot is locked.** Nobody else adds, moves or changes the tasks in a `WORKING` slot, so its package isn't changed mid-way; new or unblocked tasks go to a free slot.
 - **Editing another agent's file.** Fast work comes first: you may edit a file another agent is working on rather than wait, but leave a comment at the change (`# NOTE Agent N: changed X for Y`) and add a line `Touched <file>: <what>` under your own Status line.
 - **Finish completely; don't hang.** A session doesn't leave its slot waiting for one more check, a long run or numbers to arrive. It finishes what it can now, and anything that can only be checked later (a real run's results, a check after a day on the demo) becomes a new small task: in a free slot if it can be done now, in Later with **Blocked by:** if not. Then the session finishes.
-- **Cloud sessions leave the Lab's runs to a local agent.** A cloud session (claude.ai/code) has no `.env`, no `data/` and no running containers. It writes the code and runs `pytest -q` in a plain venv, nothing more. Every step that needs the real data, Docker or the Trader (a real run, `docker compose exec … pytest -q`, a worker pass) becomes a new small task for a local agent: what to run, what counts as passing, and which task it closes. The cloud task finishes, the session merges its branch into `main` and pushes it (CLAUDE.md, Rules of work 9), and the local task, on `main`, closes it.
+- **Cloud sessions leave the Lab's runs to a local agent.** A cloud session (claude.ai/code) has no `.env`, no `data/` and no running containers. It writes the code and runs the tests of what it changed in a plain venv (CLAUDE.md, Rules of work 10), nothing more. Every step that needs the real data, Docker or the Trader (a real run, `docker compose exec … pytest -q`, a worker pass) becomes a new small task for a local agent: what to run, what counts as passing, and which task it closes. The cloud task finishes, the session merges its branch into `main` and pushes it (CLAUDE.md, Rules of work 9), and the local task, on `main`, closes it.
 - **When you finish,** remove `· WORKING`, your Status line and your Touched lines. If you stop unfinished, change it to `· STOPPED` and say in the Status line what's left.
 - Done: delete the task and add one line at the top of History: `date · T-nn · SMALL|BIG · DONE · what, in a few words`. Keep the 10 newest lines.
 
@@ -21,7 +21,7 @@
 ## For you
 
 ### Switch on the Manager's routine
-[GITHUB.md §4](docs/GITHUB.md#4-the-managers-routine-the-gate-and-auto-merge-t-09), steps 1–4: the routine (prompt `agent/prompts/manager.md`, Opus high, 00:07 UTC, API trigger), the two repo secrets, auto-merge + branch protection requiring `ci / tests`, the `manager` label. Then the local agent switches publishing on (T-29).
+[GITHUB.md §4](docs/GITHUB.md#4-the-managers-routine-the-gate-and-auto-merge-t-09), steps 1–4: the routine (prompt `agent/prompts/manager.md`, Opus high, 00:07 UTC, API trigger), the two repo secrets, auto-merge + a `main` ruleset requiring `ci / tests` with your admin role and the Claude app on its bypass list (so the Lab and cloud sessions can still push), the `manager` label. The local agent switches the Lab's publishing on without waiting for this (T-36); the Manager's runs need these steps.
 
 ## Current
 
@@ -58,7 +58,7 @@ Since T-10 the backtester fills `open.<side>.order.type: stop | limit` (`backtes
 
 `You are the local agent: do every task under "Local agent" in TODO.md, following CLAUDE.md. You have the Lab's data, Docker and the Trader; the cloud session wrote the code.`
 
-Each task: pull the branch it names, run what it says, report the numbers in its own line under it, and close the cloud task it names (History).
+Each task: on `main` (`git checkout main && git pull`), run what it says, report the numbers in its own line under it, and close the cloud task it names (History). Order: T-32, T-36 (it runs the one full Docker test suite for all of them and switches the autocommit on), then the rest. Once T-36 is done the Lab pulls `main` and restarts its workers on new code by itself: a later task's "restart" step is then only needed for the Trader and the dashboard.
 
 #### T-32 · Renumber the mailbox; TL-2 goes to the partner by hand (owner, 2026-10-01)
 
@@ -69,36 +69,45 @@ On `main`. The owner changed the message ids to one count per side (TL-1, TL-2 �
 4. `tradelab partner status`: no draft, `next_id` TL-3, TL-2 under `ours_not_read_by_them`.
 Done: one History line for T-32. SMALL.
 
+#### T-36 · Switch on the Lab's autocommit and check it end to end (closes T-35, T-09's publishing part)
+
+On `main`. The cloud session built it (2026-10-01, [GITHUB.md §3 and §5](docs/GITHUB.md#5-cloud-sessions-and-the-lab)): the Lab commits what it writes (`results/` with the new `results/LAB.md`, `Z_Communication/`, `formations/`, `strategies/` but never `strategies/_inbox/`, `control/portfolio.yaml`) and pushes it hourly; it pulls `main` every 5 min, replaying its own unpushed commits on top (no merge commits; a conflict changes nothing and raises `GIT_FAILED`); lab-sync, research and analyzer restart by themselves when a pull brings new `src/`. Cloud: targeted tests green (test_gitsync, test_codeversion, the worker tests). In the project root on the PC:
+1. **Checkout:** `git checkout main && git pull`. `git status`: nothing modified outside the publish paths (stash or commit your own work first: the Lab refuses to pull over it). `.env` has `GIT_TOKEN` (GITHUB.md §1; don't print it).
+2. **Tests, once for every local task:** `docker compose up -d` (picks up the new code), then `docker compose exec lab-sync pytest -q`: green (about 10 min). A failure here and not in the cloud is the container's: report it. T-28 to T-31 don't repeat this.
+3. **Dry run:** `docker compose exec lab-sync tradelab git status --fetch`: `branch: main`, `token: true`, `behind: 0`, `reload_code: true`, the five publish paths. Then `docker compose exec lab-sync tradelab git publish --no-push` and `git show --stat HEAD`: only files under the publish paths, nothing from `data/`, `.env` or `strategies/_inbox/`; the message reads `lab: results N, … (… UTC)`. Look through the diff for anything that must not leave the PC (an account number, a money amount, an e-mail address, a token): if you find one, `git reset --soft HEAD~1`, stop and tell the owner.
+4. **First push, then switch on:** `docker compose exec lab-sync tradelab git publish` (pushes). In `control/bot.yaml` set `git.publish: true` and `git.pull: true`; `git commit -m "Lab: publish and pull on (T-36)" control/bot.yaml && git push`. lab-sync reads it on its next tick (no restart needed).
+5. **Check publish:** `docker compose restart lab-sync` (its first tick publishes at once). Within a minute GitHub's `main` has a `lab: …` commit by `tradelab-lab`, and `results/LAB.md` there shows `checkout: main @ <commit>` and lab-sync, research and analyzer on that commit. The Actions tab: no `ci` run for that push (results only), and if it changed `results/BRIEF.md`, a `brain-gate` run whose summary says wake true / false and why.
+6. **Check pull and the code reload** (a stand-in for a cloud session's merge): in a second clone (`git clone <the repo's URL> /tmp/tl-check`), add one comment line to `src/tradelab/codeversion.py`, commit `test: Lab reload check (T-36)`, push. Within about 6 minutes: `docker compose logs --since 10m lab-sync research analyzer | grep -i "new code"` shows each of the three exiting, `docker compose ps` shows them up again, and after the next publish (or `docker compose restart lab-sync`) `results/LAB.md` on GitHub shows all three on the new commit. Then `git revert HEAD && git push` in the clone (a second reload), and delete the clone.
+7. **Check that main is brought in, not merged over:** while research runs (it writes results/ and formations/), push any small change from the clone to a file the Lab doesn't write (e.g. a line in `research/journal/<today>.md`). After the Lab's next publish, `git log --oneline --graph -8 origin/main` is a straight line (no merge commit) holding both, and `docker compose exec lab-sync tradelab git status`: `ahead: 0, behind: 0`. No `GIT_FAILED` in `data/lab/alerts.jsonl`.
+8. If the owner has set the `main` ruleset (GITHUB.md §4 step 3) by now: the Lab's push in step 5 went through (its token is the admin's, on the bypass list). If it was refused, tell the owner which step is missing.
+Done: one History line for T-36: the first publish commit (files), the minutes from the test push to all three workers on it, and the straight log. SMALL.
+
 #### T-28 · Check batch 1 on the Lab, then switch the evidence system on (closes T-23, T-25, T-26)
 
-On `main`. The cloud session ran `pytest -q` in a plain venv: 633 passed, 22 skipped (2026-10-01). Here:
-1. `docker compose exec lab-sync pytest -q`: green (about 10 min). A failure here and not in the cloud is the container's: report it.
-2. T-23 step 3: `docker compose restart research analyzer` (only these two: the evolver's and the Formationer's locks), then `docker compose restart trader` at a quiet moment so the Trader runs T-26's fix (the limits read the account at each bar close).
-3. T-23 step 4, the real run: one evolver search and one formation through the gates. Report the screen (how many candidates went on, backtests saved), the finding gate's LORD++ levels, the BRIEF `EVIDENCE` line and the size of `data/evidence/ledger.jsonl`. The worker no longer starts a calibrator job when it isn't due (`calibrate.due`): the status shows "nothing to do" again when idle.
-4. T-25: open one `results/families/<x>.md` with live trades and check the MANAGEMENT table has the three SD columns (empty until the M1 cache covers the trades).
-5. T-23 step 5: start the next partner draft, `DRAFT - TL-3.md`, with the first real numbers (TL-2 went out 2026-10-01; its #7 says "the first results on our real data follow").
+On `main`, after T-36 (it ran the Docker tests). Here:
+1. T-23 step 3: `docker compose restart research analyzer` (only these two: the evolver's and the Formationer's locks), then `docker compose restart trader` at a quiet moment so the Trader runs T-26's fix (the limits read the account at each bar close).
+2. T-23 step 4, the real run: one evolver search and one formation through the gates. Report the screen (how many candidates went on, backtests saved), the finding gate's LORD++ levels, the BRIEF `EVIDENCE` line and the size of `data/evidence/ledger.jsonl`. The worker no longer starts a calibrator job when it isn't due (`calibrate.due`): the status shows "nothing to do" again when idle.
+3. T-25: open one `results/families/<x>.md` with live trades and check the MANAGEMENT table has the three SD columns (empty until the M1 cache covers the trades).
+4. T-23 step 5: start the next partner draft, `DRAFT - TL-3.md`, with the first real numbers (TL-2 went out 2026-10-01; its #7 says "the first results on our real data follow").
 Done: one History line for T-28 with the numbers. SMALL.
 
-#### T-29 · Check batch 2 on the Lab: the inverter's first real case, and the Manager's GitHub link (closes T-22, T-09)
+#### T-29 · Check batch 2 on the Lab: the inverter's first real case (closes T-22)
 
-On `main`. Cloud: `pytest -q` 646 passed, 22 skipped, without `env -u GIT_CONFIG_COUNT` now (2026-10-01).
-1. `docker compose exec lab-sync pytest -q`: green.
-2. **T-22, pdh_pdl_sweep:** its backfill cells are costs v1 and carry no `cost_r`, so the gate can't judge them yet. Rerun its 3Y cells under costs v2 (`tradelab research backtest` per track, or let the backfill grid redo them), then run the analyzer (`docker compose restart analyzer` or its next run) and read the BRIEF's `INVERT` line. If pdh_pdl_sweep is listed: `tradelab strategy invert pdh_pdl_sweep@v1 --drop-management` (it has a break-even, so it's judged on its `no_manage` shadow), `tradelab validate`, then backtest `pdh_pdl_sweep_inv@v1` like a new family. Either way, one paragraph in `research/journal/<date>.md`: the gate's numbers (n, E, the interval's top, costs per trade, the flip) and the outcome.
-3. **T-09, after the owner's steps** ("For you" → Switch on the Manager's routine): GITHUB.md §2, `docker compose exec lab-sync tradelab git publish --no-push`, check the commit (the first one adds all of `results/` and `Z_Communication/`), push it once by hand, then `publish: true` and `pull: true` in `control/bot.yaml`. Check the next BRIEF push runs the `brain-gate` workflow (its summary says wake true / false and why). If the owner's steps aren't done yet, leave step 3 in this task and finish the rest.
+On `main`, after T-36.
+1. **T-22, pdh_pdl_sweep:** its backfill cells are costs v1 and carry no `cost_r`, so the gate can't judge them yet. Rerun its 3Y cells under costs v2 (`tradelab research backtest` per track, or let the backfill grid redo them), then run the analyzer (`docker compose restart analyzer` or its next run) and read the BRIEF's `INVERT` line. If pdh_pdl_sweep is listed: `tradelab strategy invert pdh_pdl_sweep@v1 --drop-management` (it has a break-even, so it's judged on its `no_manage` shadow), `tradelab validate`, then backtest `pdh_pdl_sweep_inv@v1` like a new family. Either way, one paragraph in `research/journal/<date>.md`: the gate's numbers (n, E, the interval's top, costs per trade, the flip) and the outcome.
 Done: one History line for T-29 with the numbers. SMALL.
 
 #### T-30 · Check batch 3 on the Lab: one evolver search at 36 months (closes T-15)
 
-Cloud: `pytest -q` 652 passed, 22 skipped (2026-10-01). The evolver now reads 36 months (3 OOS folds, 5-day embargo), runs 6 backtests side by side (`parallel.workers`, a process pool), and takes the parent's trades from the backfill's 3Y cells when they split exactly.
-1. `docker compose exec lab-sync pytest -q`: green.
-2. `docker compose restart research`. A search in flight from before is dropped once ("the window now has walk-forward folds") and starts again; every family is searched again (the window changed).
-3. Let the worker run one family search to its end (`data/evolver/state.json` → `done.<family>`). Report: `duration_s`, `backtests`, `from_cells`, the outcome and its why, and in `registry.jsonl` the three `oos_fold` rows if it got that far. Watch `docker stats tradelab-research` once during the search: the CPU should go well above 100% (the pool); if the container is limited, say so (no limit is set in `docker-compose.yml` today).
-4. T-13's comparison point changed: the costs-v1 pass was 12 months; note in the daily note that searches are 36 months from now on.
+On `main`, after T-36. The evolver now reads 36 months (3 OOS folds, 5-day embargo), runs 6 backtests side by side (`parallel.workers`, a process pool), and takes the parent's trades from the backfill's 3Y cells when they split exactly.
+1. `docker compose restart research` (not needed if T-36's reload already restarted it on this code). A search in flight from before is dropped once ("the window now has walk-forward folds") and starts again; every family is searched again (the window changed).
+2. Let the worker run one family search to its end (`data/evolver/state.json` → `done.<family>`). Report: `duration_s`, `backtests`, `from_cells`, the outcome and its why, and in `registry.jsonl` the three `oos_fold` rows if it got that far. Watch `docker stats tradelab-research` once during the search: the CPU should go well above 100% (the pool); if the container is limited, say so (no limit is set in `docker-compose.yml` today).
+3. T-13's comparison point changed: the costs-v1 pass was 12 months; note in the daily note that searches are 36 months from now on.
 Done: one History line for T-30 with the numbers. SMALL.
 
 #### T-31 · Check batch 4 on the Lab: drops, specialize and handover on real data (closes T-14)
 
-Cloud: `pytest -q` 657 passed, 22 skipped (2026-10-01). Do T-30 first (the same restart covers this code).
+On `main`. Do T-30 first (the same restart covers this code).
 1. While the worker's evolver searches every family again (36 months), watch `data/evolver/events.jsonl` for drops (`NEW` with a `change` like `-EURUSD@M5` or `-M5 (timeframe)`) and for `SEARCH` events with a `symbol` (specialize searches start only after a family's general search of the window, only for families trading 2+ symbols, at most one new adjusted family a week).
 2. If a version or an adjusted family was written: `tradelab validate` is clean, its `meta.lineage` names the change, and an adjusted one has its line in `control/portfolio.yaml`. Report each with its evidence line.
 3. `results/data/findings.csv` exists (the analyzer writes it nightly): the search's candidate order follows it (the first candidates of a search in `registry.jsonl`).
@@ -139,6 +148,7 @@ SMALL.
 
 ## History
 
+2026-10-01 · T-35 · MEDIUM · DONE (cloud; switch-on and check: T-36) · the Lab's autocommit: publishes everything it writes (results/ + LAB.md, Z_Communication/, formations/, strategies/ without _inbox/, its portfolio lines), pull and publish bring main in by rebase (a conflict changes nothing, GIT_FAILED), Lab workers restart on main's new src/ (`git.reload_code`), CI skips the Lab's report pushes; CLAUDE.md rule 10 (targeted tests)
 2026-10-01 · owner · SMALL · DONE · TL-2 (16 items, TL-3 merged in) sent to the partner by hand
 2026-10-01 · owner · SMALL · DONE · `LAB_BARS_SOURCE` (and `LAB_CTRADER_*`) removed from `.env`
 2026-10-01 · T-14 · BIG · DONE (cloud; Lab run T-31) · §4a: per-track verdicts on the parent's IS, drops (track / timeframe / symbol) as gated candidates, favourites snapshot, specialize searches → adjusted <family>_<symbol> (limits, weekly cap, adjusted cap), handover through commit.promote on the symbol; candidates ordered by the analyzer's kept findings (LORD++ stream)
@@ -148,4 +158,3 @@ SMALL.
 2026-10-01 · T-22 · MEDIUM · DONE (cloud; Lab case T-29) · `tradelab strategy invert` (stop and target swapped, refuses what doesn't mirror, --drop-management → no_manage), origin invert in the validator, gate screen.invert (AVOID + flip after costs twice), cost_r per backtest cell, the BRIEF INVERT line, the ledger counts the flip
 2026-10-01 · T-26 · SMALL · DONE (cloud; Lab check T-28) · the safety limits read the account fetched at each bar close, not the last poll (a stop hit in between counts: TB-1 #3), with a test that failed before
 2026-10-01 · T-25 · SMALL · DONE (cloud; Lab check T-28) · the SD of the real, bracket and no-manage outcomes per variant (MANAGEMENT table, variants.csv), with a test
-2026-10-01 · T-23 · SMALL · DONE (cloud part; the Lab's steps are T-28) · the worker asks `calibrate.due` before starting the calibrator, the rotation tests updated, the verdict-writer test made independent of the file's results; full suite green

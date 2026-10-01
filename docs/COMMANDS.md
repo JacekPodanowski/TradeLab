@@ -57,9 +57,9 @@ The `tradelab` CLI. In the Lab's containers prefix `docker compose exec lab-sync
 
 | Command | Does |
 |---|---|
-| `tradelab git status [--fetch]` | Branch, ahead / behind, token set?, publish / pull switches |
-| `tradelab git publish [-m msg] [--no-push]` | Commit `results/` if it changed, then push |
-| `tradelab git pull` | `git pull --ff-only` |
+| `tradelab git status [--fetch]` | Branch, ahead / behind, token set?, publish / pull / reload_code switches, the publish paths |
+| `tradelab git publish [-m msg] [--no-push]` | Commit the publish paths if they changed, bring `main` in, then push |
+| `tradelab git pull` | Bring `main` in: fast-forward, or the local commits replayed on top; a conflict changes nothing |
 
 ## Partner messages (the shared repo, [COMMUNICATION.md §7](COMMUNICATION.md#7-the-shared-repo))
 

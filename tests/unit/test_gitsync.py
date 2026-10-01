@@ -47,23 +47,90 @@ def test_publish_commits_only_results_and_pushes(repos):
     assert publish(lab, None, ["results"], s)["committed"] is None                    # nothing changed -> no commit
 
 
-def test_pull_is_fast_forward_only(repos):
+def test_pull_fast_forwards_and_replays_our_commits_but_never_resolves_a_conflict(repos):
     lab, other, bare = repos
     s = GitSettings()
     (other / "control" / "bot.yaml").write_text("git: {publish: true, pull: true}\n# from the AI\n")
     sh(other, "commit", "-qam", "control: AI change")
     sh(other, "push", "-q", "origin", "main")
     r = pull(lab, s)
-    assert r["changed"] and "from the AI" in (lab / "control" / "bot.yaml").read_text()
-    # diverged history: never merged or rewritten, an error instead
+    assert r["changed"] and not r["code"] and "from the AI" in (lab / "control" / "bot.yaml").read_text()
+    # main moved on and the Lab has an unpushed commit: replayed on top (a rebase), never a merge commit
     (other / "README.md").write_text("theirs")
     sh(other, "commit", "-qam", "theirs")
     sh(other, "push", "-q", "origin", "main")
-    (lab / "README.md").write_text("ours")
-    sh(lab, "commit", "-qam", "ours")
-    with pytest.raises(GitError):
+    (lab / "results").mkdir()
+    (lab / "results" / "x.md").write_text("ours")
+    sh(lab, "add", ".")
+    sh(lab, "commit", "-qm", "ours")
+    assert pull(lab, s)["changed"]
+    assert (lab / "README.md").read_text() == "theirs" and (lab / "results" / "x.md").read_text() == "ours"
+    assert sh(lab, "log", "--format=%s", "-3").splitlines() == ["ours", "theirs", "control: AI change"]
+    # both changed the same lines: nothing changes, an error to fix by hand
+    sh(lab, "push", "-q", "origin", "main")
+    sh(other, "pull", "-q", "origin", "main")
+    (other / "README.md").write_text("theirs again")
+    sh(other, "commit", "-qam", "theirs again")
+    sh(other, "push", "-q", "origin", "main")
+    (lab / "README.md").write_text("ours again")
+    sh(lab, "commit", "-qam", "ours again")
+    head = sh(lab, "rev-parse", "HEAD")
+    with pytest.raises(GitError, match="conflict"):
         pull(lab, s)
-    assert (lab / "README.md").read_text() == "ours"
+    assert (lab / "README.md").read_text() == "ours again" and sh(lab, "rev-parse", "HEAD") == head
+    assert sh(lab, "status", "--porcelain") == ""                                   # no rebase left half-done
+
+
+def test_local_changes_main_touches_are_committed_when_the_labs_else_refused(repos):
+    lab, other, bare = repos
+    s = GitSettings()
+    (lab / "formations").mkdir()
+    (lab / "formations" / "f.yaml").write_text("".join(f"line {i}\n" for i in range(10)))
+    sh(lab, "add", ".")
+    sh(lab, "commit", "-qm", "formation")
+    sh(lab, "push", "-q", "origin", "main")
+    sh(other, "pull", "-q", "origin", "main")
+    (other / "formations" / "f.yaml").write_text("the Manager's note\n" + "".join(f"line {i}\n" for i in range(1, 10)))
+    sh(other, "commit", "-qam", "Manager: note")
+    sh(other, "push", "-q", "origin", "main")
+    # the Formationer wrote its verdict at the end, not committed yet; an unrelated file is dirty too
+    (lab / "formations" / "f.yaml").write_text("".join(f"line {i}\n" for i in range(10)) + "results: [pass]\n")
+    (lab / "notes.txt").write_text("the owner's work in progress")
+    (lab / "results").mkdir()
+    (lab / "results" / "DRAFT - a name with spaces.md").write_text("x")             # names with spaces work
+    r = pull(lab, s, ["results", "formations"])
+    assert r["changed"]
+    text = (lab / "formations" / "f.yaml").read_text()
+    assert text.startswith("the Manager's note") and text.endswith("results: [pass]\n")      # both kept
+    assert (lab / "notes.txt").read_text() == "the owner's work in progress"                 # untouched, uncommitted
+    assert "notes.txt" not in sh(lab, "ls-tree", "-r", "--name-only", "HEAD")
+    # a local change outside the Lab's paths that main also changed: refused, nothing touched
+    (other / "README.md").write_text("theirs")
+    sh(other, "commit", "-qam", "theirs")
+    sh(other, "push", "-q", "origin", "main")
+    (lab / "README.md").write_text("owner's edit")
+    with pytest.raises(GitError, match="README.md"):
+        pull(lab, s, ["results", "formations"])
+    assert (lab / "README.md").read_text() == "owner's edit"
+
+
+def test_publish_brings_main_in_first_and_never_publishes_the_inbox(repos):
+    lab, other, bare = repos
+    s = GitSettings()
+    (other / "control" / "bot.yaml").write_text("git: {publish: true, pull: true}\n# AI\n")
+    sh(other, "commit", "-qam", "control: AI change")
+    sh(other, "push", "-q", "origin", "main")
+    for rel in ("results/BRIEF.md", "strategies/fam/v2.tsf.yaml", "strategies/_inbox/theirs.tsf.yaml",
+                "formations/f.yaml", "control/portfolio.yaml"):
+        (lab / rel).parent.mkdir(parents=True, exist_ok=True)
+        (lab / rel).write_text(rel)
+    r = publish(lab, None, None, s)                                  # the default paths: what the Lab writes
+    assert r["pushed"] and r["files"] == 4
+    up = sh(bare, "ls-tree", "-r", "--name-only", "main").split()
+    assert {"results/BRIEF.md", "strategies/fam/v2.tsf.yaml", "formations/f.yaml", "control/portfolio.yaml"} <= set(up)
+    assert "strategies/_inbox/theirs.tsf.yaml" not in up                            # waits for the owner's review
+    assert sh(bare, "log", "-1", "--format=%s", "main").startswith("lab: ")
+    assert sh(bare, "log", "-2", "--format=%s", "main").splitlines()[1] == "control: AI change"   # rebased, no merge
 
 
 def test_another_checked_out_branch_is_never_published_or_pulled(repos):

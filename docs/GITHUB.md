@@ -1,10 +1,10 @@
 # GitHub: the Lab's link to the repo
 
-The Lab publishes `results/` to the private GitHub repo and pulls `control/` changes back (the AI's decisions, [AI_TEAM.md](AI_TEAM.md#how-the-ai-connects-to-the-lab)). The Trader never talks to git.
+The Lab publishes what it writes (reports, formation verdicts, evolver versions, partner messages) to the private GitHub repo, and pulls `main` back: the AI's decisions ([AI_TEAM.md](AI_TEAM.md#how-the-ai-connects-to-the-lab)) and a cloud session's code, which the Lab's workers then run by themselves (§5). The Trader never talks to git.
 
 The repo is `JacekPodanowski/TradeLab` (**private**), and the Lab uses it as `origin`. Git on the PC already has your credentials, so `git push` works for you. The Lab's **container** has none, so it needs a token.
 
-**Status (2026-09-30):** the token is in `.env` and works (fetch and a dry-run push from `lab-sync`); `publish` / `pull` are still off until T-09 switches them on. It expires after 90 days: renew it with step 1.
+**Status (2026-10-01):** the token is in `.env` and works (fetch and a dry-run push from `lab-sync`); `publish` / `pull` are still off until the local agent switches them on (TODO.md, T-36). It expires after 90 days: renew it with step 1.
 
 ## 1. Make a token (5 minutes)
 
@@ -25,23 +25,24 @@ The token only reaches git as an HTTP header, for one command at a time. It is n
 
 ```bash
 docker compose exec lab-sync tradelab git status --fetch     # token: true, ahead / behind
-docker compose exec lab-sync tradelab git publish --no-push  # commit results/ only, don't push yet
+docker compose exec lab-sync tradelab git publish --no-push  # commit the publish paths only, don't push yet
 ```
 
 When that looks right, switch it on in [control/bot.yaml](../control/bot.yaml):
 
 ```yaml
 git:
-  publish: true      # commit + push results/ when it changed, at most hourly
-  pull: true         # git pull --ff-only every 5 minutes
+  publish: true      # commit + push the publish paths when they changed, at most hourly
+  pull: true         # bring main in every 5 minutes
 ```
 
 ## 3. Rules
 
-- **Publish commits only `results/`**, so work in progress elsewhere in the repo is never committed by the Lab. A push also sends any local commits already on `main`: commit your own work normally.
+- **Publish commits only `git.publish_paths`**: what the Lab writes, `results/` (with `results/LAB.md`, §5), `Z_Communication/`, `formations/` (the Formationer's verdicts), `strategies/` (the evolver's versions) and `control/portfolio.yaml` (its lines for adjusted families). **`strategies/_inbox/` is never published** (received files wait for your review). Work in progress elsewhere in the repo is never committed by the Lab. A commit is named after what it holds (`lab: results 12, formations 1 (… UTC)`). A push also sends any local commits already on `main`: commit your own work normally.
 - **Only on `main`** (or `GIT_BRANCH`). While another branch is checked out, publish and pull do nothing and report it once, so a feature branch is never pushed to `main`.
-- **Pull only fast-forwards.** If your branch and GitHub have both moved on, the Lab changes nothing and raises a `GIT_FAILED` alert on the panel's Trader page. Fix it by hand (`git pull --rebase`), and it continues by itself.
-- **Commands:** `tradelab git status [--fetch]`, `tradelab git publish [-m msg] [--no-push]`, `tradelab git pull`.
+- **Main is brought in, never merged over.** Pull (every 5 min) and publish (before its push) fetch `main`: no local commits → a fast-forward; local commits (the Lab's, the panel's, yours) → they are replayed on top of `main` (a rebase; they were never pushed, so nobody else has them). A local change to a file `main` also changed is committed first when it is under the publish paths, refused otherwise. **A conflict changes nothing:** the rebase is aborted, a `GIT_FAILED` alert names the files (the panel's Trader page, and `results/LAB.md`'s last error). Fix it by hand (`git pull --rebase`, resolve, `git rebase --continue`), and the Lab continues by itself. Never a merge commit, never a force-push.
+- **CI skips the Lab's pushes** that change only `results/`, `Z_Communication/` or `formations/` (`.github/workflows/ci.yml`); pull requests always run.
+- **Commands:** `tradelab git status [--fetch]` (also the switches and the publish paths), `tradelab git publish [-m msg] [--no-push]`, `tradelab git pull`.
 
 ## 4. The Manager's routine, the gate and auto-merge (T-09)
 
@@ -55,6 +56,16 @@ Built 2026-10-01 (cloud session); the switches are yours:
 **Your steps, once:**
 1. claude.ai → Code → **Routines** → new routine on this repository: the prompt from `agent/prompts/manager.md`, Opus, effort high, a schedule at **00:07 UTC** daily, and an **API trigger**. Copy the trigger's URL and token.
 2. GitHub → the repo → **Settings → Secrets and variables → Actions**: `MANAGER_ROUTINE_URL` and `MANAGER_ROUTINE_TOKEN`. Without them the gate only writes what it would have done (a warning in the run).
-3. **Settings → General → Pull Requests:** allow auto-merge. **Settings → Branches:** protect `main`, require the status check `ci / tests` (so nothing merges red).
+3. **Settings → General → Pull Requests:** allow auto-merge. **Settings → Rules → Rulesets** → new branch ruleset on `main`: require the status check `ci / tests` (so no pull request merges red), and add **Repository admin** (your token, which the Lab pushes with) and the **Claude** GitHub App (cloud sessions merge their finished work, CLAUDE.md rule 9) to the **bypass list**, so their direct pushes to `main` aren't refused. Don't turn on "Restrict pushes" without that list.
 4. **Issues → Labels:** create `manager`.
 5. Then the local agent switches publishing on (§2; TODO.md → Local agent).
+
+## 5. Cloud sessions and the Lab
+
+A cloud session (claude.ai/code) has no `.env`, no `data/` and no Docker; the Lab has all three. They talk through `main`:
+
+- **Cloud → Lab:** the cloud session merges its finished work into `main` (CLAUDE.md, rule 9). Within `pull_every_min` the Lab pulls it. **New code runs by itself:** lab-sync, research and analyzer each notice a new `src/` between two steps and exit; Docker (`restart: unless-stopped`) starts them again on the new code (the Lab's image installs the mounted repo in editable mode; a research job checkpoints first). A changed `pyproject.toml` needs `docker compose up -d --build`: the workers keep their code and lab-sync raises `LAB_REBUILD` once. The **dashboard** and the **Trader** don't reload: restart them by hand (the Trader through its own image, docs/DOCKER.md). Off with `git.reload_code: false` in `control/bot.yaml`.
+- **Research questions** go as a job file, `control/jobs/<id>.yaml` ([RESEARCH.md](RESEARCH.md)): the research worker runs it, and its answer comes back in `results/jobs/<id>.md`.
+- **Steps that need a person or the PC** (a real run, a Docker check, a restart) are tasks under TODO.md's **Local agent** slot.
+- **Lab → cloud:** everything the Lab writes reaches `main` within `publish_every_min`: the brief and reports, formation verdicts, evolver versions, partner messages, and **`results/LAB.md`**: the commit the Lab's checkout is on, the commit each worker runs (older = it restarts soon), the git switches and the last git error. A cloud session reads it to know whether its merge has arrived and runs.
+

@@ -296,11 +296,14 @@ def _sync_worker(args) -> int:
     import signal
     import threading
 
-    from .gitsync import GitLink
-    from .paths import repo_root
+    from .codeversion import CodeWatch, write_lab_md
+    from .gitsync import GitLink, config as git_config
+    from .paths import data_dir, repo_root
     _logging()
     lab = _lab()
-    gitlink = GitLink(repo_root())
+    root = repo_root()
+    gitlink = GitLink(root)
+    watch = CodeWatch(root, data_dir(), "lab-sync")
     lab.state["next_pull"] = {}                  # collect once as soon as the Lab starts, then every 4 h
     stop = threading.Event()
     for sig in (signal.SIGTERM, signal.SIGINT):
@@ -312,11 +315,18 @@ def _sync_worker(args) -> int:
             if lab.clients():
                 for k, v in lab.tick().items():
                     logging.getLogger("tradelab.lab").info("%s: %s", k, v)
+            write_lab_md(root, data_dir(), git_config(root), gitlink.last_error)   # results/LAB.md, published with results/
             for k, v in gitlink.tick().items():
                 if k == "git:error":
                     lab.alert("GIT_FAILED", v)
                 else:
                     logging.getLogger("tradelab.lab").info("%s: %s", k, v)
+            new = watch.check()
+            if new == "code":                    # Docker starts lab-sync again on main's new code
+                stop.set()
+                continue
+            if new == "deps":
+                lab.alert("LAB_REBUILD", "pyproject.toml changed on main: docker compose up -d --build")
         except Exception as e:
             logging.getLogger("tradelab.lab").exception("lab-sync tick: %s", e)
         stop.wait(lab.cfg()["status_every_s"])
@@ -597,8 +607,9 @@ def _analyze_worker(args) -> int:
     stop = threading.Event()
     for sig in (signal.SIGTERM, signal.SIGINT):
         signal.signal(sig, lambda *_: stop.set())
+    from .codeversion import CodeWatch
     logging.getLogger("tradelab.analyzer").info("analyzer worker started")
-    worker(repo_root(), data_dir(), os.environ, stop)
+    worker(repo_root(), data_dir(), os.environ, stop, watch=CodeWatch(repo_root(), data_dir(), "analyzer"))
     return 0
 
 
@@ -655,11 +666,11 @@ def _git(args) -> int:
         if args.action == "status":
             st = status(root, s, fetch=args.fetch)
             cfg = config(root)
-            print(json.dumps({**st, "publish": cfg["publish"], "pull": cfg["pull"]}, indent=1))
+            print(json.dumps({**st, **{k: cfg[k] for k in ("publish", "pull", "reload_code", "publish_paths")}}, indent=1))
         elif args.action == "publish":
             print(json.dumps(publish(root, args.message, config(root)["publish_paths"], s, push=not args.no_push), indent=1))
         else:
-            print(json.dumps(pull(root, s), indent=1))
+            print(json.dumps(pull(root, s, config(root)["publish_paths"]), indent=1))
     except GitError as e:
         print(f"tradelab git: {e}", file=sys.stderr)
         return 1

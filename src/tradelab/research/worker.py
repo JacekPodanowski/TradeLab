@@ -286,12 +286,16 @@ class ResearchWorker:
                 signal.signal(sig, stop)
             except ValueError:
                 pass
+        from ..codeversion import CodeWatch
+        watch = CodeWatch(self.root, self.data, "research")
         log.info("research worker started (checks every %ss)", self.check_s)
         while not self._exit.is_set():
             try:
                 self.tick()
             except Exception as e:                       # keep going; the next tick tries again
                 log.exception("research tick: %s", e)
+            if watch.check() == "code":                  # main brought new src/: the job checkpoints, Docker restarts us
+                break
             self._exit.wait(self.check_s)
         self.pause()
         log.info("research worker stopped")

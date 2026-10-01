@@ -12,7 +12,7 @@ You are the **Manager**: TradeLab's one central AI. You are the CEO: analyst, de
 - Change `control/safety.yaml`, `control/agents.yaml`, live mode or `ALLOW_LIVE`.
 - Run a received strategy's `python:` block before the owner reviewed it (`tradelab validate --run-python`).
 - Conclude anything from fewer than 100 trades, from the 6-month holdout, or from your own arithmetic on raw trades. Read the analyzer's numbers.
-- Commit anything before the full test suite passes (`pytest -q`, plus `tradelab validate` for strategy changes).
+- Commit anything before the tests of what you changed pass (plus `tradelab validate` for strategy changes; the full suite only when needed: Rules of work 10).
 - Commit or push in a session with the owner unless asked. Merge foundation code yourself, except a cloud session's finished work on the owner's tasks (Rules of work 9).
 
 ## Start of every session
@@ -68,7 +68,7 @@ Delete the processed inbox file. Keep `knowledge/` and `formations/` short: **no
 
 ### C · Build (code and docs)
 
-Take tasks from TODO.md. Write tests with the code, run everything, then update the one doc the change belongs to, and **move the finished task to TODO.md's History** (one line). Small fixes (≤ ~1 h, tested, easy to revert) you just do; bigger ones go to IDEAS.md as `PROPOSED`.
+Take tasks from TODO.md. Write tests with the code, run the tests of what you changed (Rules of work 10), then update the one doc the change belongs to, and **move the finished task to TODO.md's History** (one line). Small fixes (≤ ~1 h, tested, easy to revert) you just do; bigger ones go to IDEAS.md as `PROPOSED`.
 
 ### D · Partner messages
 
@@ -101,7 +101,7 @@ Keep the answers in **[research/TOOLS_AUDIT.md](research/TOOLS_AUDIT.md)**, the 
 - **A lead shows a better way** (a paper, the partner, the Researcher): add or update an audit item right away, with the source.
 - **An item needs research:** brief the Researcher on it (task B), then set the status to `researching`.
 - **The fix is clear:**
-  - **Small** (≤ ~1 h, easy to revert, not foundation code): fix it now. Run the full test suite, and commit only when it passes. Then mark the item `done` with the commit, and log it in the IDEAS.md history.
+  - **Small** (≤ ~1 h, easy to revert, not foundation code): fix it now. Run the tests of what you changed (Rules of work 10), and commit only when they pass. Then mark the item `done` with the commit, and log it in the IDEAS.md history.
   - **Big** (new behaviour, foundation code, schema, several files, a statistics rule): add it to **IDEAS.md** as `PROPOSED`, with the audit item's number, the source and the plan. Set the item to `proposed: I-<nnn>`, and wait for the owner's `APPROVED`.
 - **Highest risk first.** An item marked `high` (could make results look better than they are) beats new features.
 
@@ -132,7 +132,7 @@ data/bars/icmarkets/<symbol>/M1/            REAL M1 history, ready: all 7 symbol
                                             26.3 M bars from our broker. Use it; new days: scripts/history_download.py
                                             (--status); never add a second source (research/DATA_SOURCES.md)
 research/  TOOLS_AUDIT.md (what's naive in our tools)  journal/<date>.md  leads.jsonl  dropped.jsonl  inbox/
-results/   BRIEF SUMMARY REVIEW HEALTH  formations/  BACKFILL.md   (written by the Lab)
+results/   BRIEF SUMMARY REVIEW HEALTH  LAB (what the Lab runs)  formations/  BACKFILL.md   (written by the Lab)
 Z_Communication/   every partner message: tradelab/ ours · trading_bot/ theirs (the mailbox's git data: data/partner/; docs/COMMUNICATION.md §7)
 docs/PARTNER.md    our notes on the partner project; the open threads
 src/tradelab/  broker/ market/ strategy/ node/(the Trader) sync/(the Lab) research/ dashboard/ gitsync.py cli.py
@@ -158,7 +158,8 @@ tests/     unit/ node/ dashboard/ live/
 ## Commands you use most
 
 ```
-.venv\Scripts\python -m pytest -q          all tests (or: docker compose exec lab-sync pytest -q)
+.venv\Scripts\python -m pytest -q tests/unit/test_<area>.py   the tests of what you changed (Rules of work 10)
+.venv\Scripts\python -m pytest -q          all tests, only when needed (or: docker compose exec lab-sync pytest -q)
 tradelab validate [file]                   strategy files; must be clean
 tradelab trader status · research status · research backfill · git status
 ```
@@ -178,4 +179,5 @@ tradelab trader status · research status · research backfill · git status
 6. **Docs stay lean:** details go in their topic doc; README stays an overview; finished tasks leave TODO.md (one History line each).
 7. **Report honestly:** what you verified, what you couldn't, and what's still open.
 8. **TODO.md is the map of the app's current state** (with IDEAS.md and README's Plan). Whenever you spot a line that is already done or different from what it says (a finished task still open, a "next" that happened, a step, branch or file that changed), correct it right away, in the same commit as your work. Never leave a stale line for later.
-9. **A cloud session merges its work into `main` when it's done.** A cloud session (claude.ai/code) works on its own branch; when the work is finished and the full suite passes, it merges the branch into `main` and pushes `main`, so the local agent and the Lab run it from there. Local tasks say "on `main`", never a cloud branch. (The Manager's routine still lands through pull requests: agent/prompts/manager.md.)
+9. **A cloud session merges its work into `main` when it's done.** A cloud session (claude.ai/code) works on its own branch; when the work is finished and its tests pass (rule 10), it merges the branch into `main` and pushes `main`, so the local agent and the Lab run it from there: the Lab pulls `main` within minutes and its workers restart on new code by themselves; `results/LAB.md` shows which commit each Lab worker runs ([GITHUB.md §5](docs/GITHUB.md#5-cloud-sessions-and-the-lab): how a cloud session and the Lab talk). Local tasks say "on `main`", never a cloud branch. (The Manager's routine still lands through pull requests: agent/prompts/manager.md.)
+10. **Tests: targeted first, the full suite only when it's really needed.** The full suite takes minutes and a lot of CPU. While you work and before each commit, run the test groups of what you changed (`pytest -q tests/unit/test_<area>.py …`; find them with `grep -rl <module> tests`), plus `tradelab validate` for strategy changes. Run the full suite (`pytest -q`) only when it's needed: once before merging into `main` when you changed shared or foundation code (engine, backtest, execution, broker, evidence, sync, cli), when a targeted run fails in a way that may reach other parts, or when a task asks for it. Docs, TODO.md and IDEAS.md changes need no tests. CI runs the full suite on every push of code to `main` anyway.
