@@ -120,12 +120,33 @@ def test_noise_is_rejected_and_never_backtested(root, cache):
     assert status == "rejected" and not called
 
 
-def test_the_against_direction_flips_the_edge(root, cache):
-    f = dict(PLANTED, id="planted_fade", claim={"horizon": "1h", "direction": "against", "move_atr": 1.0})
-    (root / "formations" / "planted_fade.yaml").write_text(yaml.safe_dump(f, sort_keys=False), encoding="utf-8")
-    status, res, _ = run(root, cache, "planted_fade", backtest=lambda *a, **k: pytest.fail("no edge, no backtest"))
-    assert res["excess_atr"] < -0.5 and status == "rejected"
+def test_a_formation_moving_against_its_claim_has_its_inverse_tested(tmp_path, cache):
+    f = dict(PLANTED, id="planted_fade", claim={"horizon": "1h", "direction": "against", "move_atr": 1.0, "probability": 0.6})
     assert trade_doc(f)["open"] == {"short": {"trigger": 'time_is("10:00")', "order": {"type": "market"}}}
+    (tmp_path / "formations").mkdir()
+    (tmp_path / "formations" / "planted_fade.yaml").write_text(yaml.safe_dump(f, sort_keys=False), encoding="utf-8")
+    data = tmp_path / "data"
+    msg = frun.step(tmp_path, data, cache, threading.Event(), now=NOW, period="1Y")      # the real mini-backtest
+    orig = yaml.safe_load((tmp_path / "formations" / "planted_fade.yaml").read_text(encoding="utf-8"))
+    assert orig["status"] == "rejected" and "moves the other way" in orig["results"]["why"], msg
+    assert orig["results"]["excess_atr"] < -0.5 and orig["results"]["q"] < 0.001
+    assert orig["results"]["inverse"] == {"id": "planted_fade_inverse", "status": "confirmed",
+                                          "file": "formations/planted_fade_inverse.yaml"}
+    p = tmp_path / "formations" / "planted_fade_inverse.yaml"
+    inv = yaml.safe_load(p.read_text(encoding="utf-8"))
+    assert p.read_text(encoding="utf-8").startswith("# Written by the Formationer: the inverse of planted_fade")
+    assert inv["status"] == "confirmed" and inv["source"]["type"] == "inverted" and inv["claim"]["direction"] == "with"
+    assert "probability" not in inv["claim"] and inv["detect"] == f["detect"]          # the same detection
+    r = inv["results"]
+    assert r["excess_atr"] == -orig["results"]["excess_atr"] and r["inverted_from"] == "planted_fade"
+    assert r["backtest"]["trades"] >= 100 and r["backtest"]["e_r"] > 0.1 and r["q"] == orig["results"]["q"]
+    assert trade_doc(inv)["open"]["long"]["trigger"] == 'time_is("10:00")'          # the inverse trades the rise
+    assert "Together with [planted_fade]" in (tmp_path / "results/formations/planted_fade_inverse.md").read_text()
+    assert "planted_fade_inverse" in (tmp_path / "results/formations/INDEX.md").read_text()
+    assert len(frun.read_tests(data)) == 1                                           # one trial: p is two-sided
+    assert frun.pick(tmp_path) is None and frun.library(tmp_path) == [tmp_path / "formations" / "planted_fade.yaml"]
+    frun.write_inverse(tmp_path, orig, None, NOW)                                    # a re-test without the move
+    assert yaml.safe_load(p.read_text(encoding="utf-8"))["status"] == "rejected"
 
 
 def test_too_few_events_need_more_data(root, cache):

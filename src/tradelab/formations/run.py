@@ -21,16 +21,24 @@
          its mean fails (E <= 0 after costs)                          -> rejected (doesn't pay)
          its CI fails (spans 0)                                       -> needs_more_data
          passes                                                       -> confirmed
+     a move AGAINST the claim (decide.formation passes on the negated excess: the same BH trial, its p is
+     two-sided, so no new test is counted): the original is rejected ("moves the other way") and its INVERSE,
+     the claim reversed, goes through the mini-backtest and decide.formation_trade like an edge; it is written
+     as formations/<id>_inverse.yaml (source type `inverted`), never picked on its own and rewritten whenever
+     the original is tested.
 MIN_EFFECT (0.1 ATR) is the smallest edge worth trading: with a 1-ATR stop, 0.1 ATR is 0.1R.
 """
 from __future__ import annotations
 
+import copy
 import hashlib
 import json
 import logging
 import threading
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+
+import yaml
 
 from ..analyzer.stats import MIN_TRADES, summarize
 from ..evidence import Ledger, Sample, gate
@@ -76,7 +84,7 @@ def qvalues(root: Path, data: Path) -> dict[int, float]:
     """{index in the registry: BH q} over every test ever run, plus one p = 1 per formation never tested."""
     tests = read_tests(data)
     done = {t["id"] for t in tests}
-    never = sum(1 for p in files(root) if p.stem not in done)
+    never = sum(1 for p in library(root) if p.stem not in done)
     ps = [(i, t["p"]) for i, t in enumerate(tests) if t.get("p") is not None]
     no_p = sum(1 for t in tests if t.get("p") is None)                  # a test without a p-value still counts
     q = bh_qvalues([p for _, p in ps], m=len(ps) + no_p + never)
@@ -90,10 +98,20 @@ def outdated(f: dict) -> bool:
     return f.get("status") not in ("untested", "testing") and bool(res) and int(res.get("study_v") or 1) < STUDY_V
 
 
+def inverted(f: dict) -> bool:
+    """A formation the Formationer wrote as another's inverse: tested only with its original."""
+    return (f.get("source") or {}).get("type") == "inverted"
+
+
+def library(root: Path) -> list[Path]:
+    """The formations tested on their own (every file but the written inverses)."""
+    return [p for p in files(root) if not inverted(load(p))]
+
+
 def pick(root: Path) -> Path | None:
     """The next formation: one left `testing` (an interrupted run) first, then the untested, then one whose verdict
-    is from an older study (I-013), in file order."""
-    items = [(load(p), p) for p in files(root)]
+    is from an older study (I-013), in file order. A written inverse is never picked (its original's test is its)."""
+    items = [(load(p), p) for p in library(root)]
     for want in ("testing", "untested"):
         for f, p in items:
             if f.get("status") == want:
@@ -149,6 +167,7 @@ def _step(root: Path, data: Path, cache, stop, now, period, backtest) -> str | N
         return f"{f['id']}: error ({type(err).__name__})"
     write_verdict(path, status, results)
     write_report(root, load(path), status, results, extra)
+    write_inverse(root, f, extra, now or datetime.now(UTC))
     write_index(root, data)
     return f"{f['id']}: {status} ({results['why']})"
 
@@ -177,17 +196,37 @@ def evaluate(root: Path, data: Path, f: dict, cache, stop: threading.Event, now:
     trial = led.trial(POOL, f["id"], main["p"], n=main["n"], fingerprint=fingerprint(f), date=f"{now:%Y-%m-%d}",
                       period=period, days=main["days"], mean=_r(main["mean"], 5), se=_r(main["se"], 5))
     tested = {t["id"] for t in tests} | {f["id"]}
-    never = sum(1 for p in files(root) if p.stem not in tested)
+    never = sum(1 for p in library(root) if p.stem not in tested)
     m_total = len(tests) + 1 + never
     sample = Sample(values=list(ev.excess), days=list(ev.day))
     ver = gate("decide.formation", root, data).test(sample, family=POOL, subject=f["id"], pool=POOL,
                                                    trial_id=trial["id"], extra_m=never)
     q = ver.num.get("q")
 
-    bt = None
+    bt = inverse = None
     failed = ver.steps[-1]["method"] if not ver else None
+    against = None
+    if failed == "mean" and main["mean"] < 0:                       # does it move the other way? (the same trial)
+        against = gate("decide.formation", root, data).test(
+            Sample(values=[-x for x in ev.excess], days=list(ev.day)), family=POOL, subject=f"{f['id']}~inverse",
+            pool=POOL, trial_id=trial["id"], extra_m=never)
+        q = against.num.get("q", q)
     if failed == "floor":
         status, why = "needs_more_data", f"{main['n']} events < {MIN_EVENTS}"
+    elif against:
+        inv = inverse_doc(f, now)
+        ibt = mini_backtest(inv, tracks, start, end, cache, stop, backtest)
+        istatus, iwhy = trade_verdict(root, data, ibt, f"edge {_f(-main['mean'])} ATR (q {_f(q, 3)})", inv["id"])
+        status = "rejected"
+        why = f"moves the other way: excess {_f(main['mean'])} ATR (q {_f(q, 3)}); the inverse {inv['id']}: {istatus}"
+        s = ibt["summary"]
+        inverse = (inv, istatus, {
+            "tested": f"{now:%Y-%m-%d}", "study_v": STUDY_V, "inverted_from": f["id"],
+            "period": f"{start:%Y-%m} .. {end:%Y-%m}", "events": main["n"], "excess_atr": _r(-main["mean"], 3),
+            "ci": [_r(-main["ci_hi"], 3), _r(-main["ci_lo"], 3)], "p": _r(main["p"], 5), "q": _r(q, 4),
+            "backtest": {"trades": s["n"], "e_r": _r(s["e"], 3), "ci": [_r(s["ci_lo"], 3), _r(s["ci_hi"], 3)],
+                         "pf": _r(s["pf"], 2), "total_r": _r(s["total_r"], 1)},
+            "why": iwhy, "report": f"results/formations/{inv['id']}.md"}, ibt)
     elif not ver:
         if gate("decide.formation_no_edge", root, data).test(sample, family=POOL, subject=f["id"], record=False):
             status, why = "rejected", f"no edge: excess {_f(main['mean'])} ATR, 90% CI top {_f(main['ci_hi'])} < {MIN_EFFECT}"
@@ -195,19 +234,7 @@ def evaluate(root: Path, data: Path, f: dict, cache, stop: threading.Event, now:
             status, why = "needs_more_data", f"inconclusive: excess {_f(main['mean'])} ATR, q {_f(q, 3)}"
     else:
         bt = mini_backtest(f, tracks, start, end, cache, stop, backtest)
-        s = bt["summary"]
-        tv = gate("decide.formation_trade", root, data).test(Sample(values=bt["rs"], days=bt["days"]), family=POOL,
-                                                            subject=f["id"])
-        head = f"edge {_f(main['mean'])} ATR (q {_f(q, 3)})"
-        miss = tv.steps[-1]["method"] if not tv else None
-        if miss == "floor":
-            status, why = "needs_more_data", f"{head}, but {s['n']} backtest trades"
-        elif miss == "mean":
-            status, why = "rejected", f"{head} doesn't pay: {_f(s['e'])}R after costs"
-        elif tv:
-            status, why = "confirmed", f"{head}, {_f(s['e'])}R/trade after costs"
-        else:
-            status, why = "needs_more_data", f"{head}, {_f(s['e'])}R/trade, CI spans 0"
+        status, why = trade_verdict(root, data, bt, f"edge {_f(main['mean'])} ATR (q {_f(q, 3)})", f["id"])
 
     claim = f["claim"]
     results = {"tested": f"{now:%Y-%m-%d}", "study_v": STUDY_V, "period": f"{start:%Y-%m} .. {end:%Y-%m}", "events": main["n"],
@@ -226,8 +253,55 @@ def evaluate(root: Path, data: Path, f: dict, cache, stop: threading.Event, now:
     extra = {"main": main, "hits": hits, "q": q, "m": m_total, "tracks": per_track, "events": ev,
              "by_regime": _groups(ev, ev.regime), "by_side": _groups(ev, ev.side), "by_track": _groups(ev, _tracks(ev, per_track)),
              "by_half": _groups(ev, _halves(ev)), "backtest": bt, "start": start, "end": end,
-             "seconds": (datetime.now(UTC) - started).total_seconds()}
+             "seconds": (datetime.now(UTC) - started).total_seconds(), "inverse": inverse}
+    if inverse:
+        results["inverse"] = {"id": inverse[0]["id"], "status": inverse[1], "file": f"formations/{inverse[0]['id']}.yaml"}
     return status, results, extra
+
+
+def trade_verdict(root: Path, data: Path, bt: dict, head: str, subject: str) -> tuple[str, str]:
+    """The claim as a trade through decide.formation_trade: (status, why)."""
+    s = bt["summary"]
+    tv = gate("decide.formation_trade", root, data).test(Sample(values=bt["rs"], days=bt["days"]), family=POOL,
+                                                        subject=subject)
+    miss = tv.steps[-1]["method"] if not tv else None
+    if miss == "floor":
+        return "needs_more_data", f"{head}, but {s['n']} backtest trades"
+    if miss == "mean":
+        return "rejected", f"{head} doesn't pay: {_f(s['e'])}R after costs"
+    if tv:
+        return "confirmed", f"{head}, {_f(s['e'])}R/trade after costs"
+    return "needs_more_data", f"{head}, {_f(s['e'])}R/trade, CI spans 0"
+
+
+def inverse_doc(f: dict, now: datetime) -> dict:
+    """The formation with its claim reversed: the same detection and horizon, the opposite direction."""
+    inv = copy.deepcopy({k: v for k, v in f.items() if k not in ("status", "results")})
+    inv["id"], inv["name"] = f"{f['id']}_inverse", f"{f['name']} (inverse)"
+    claim = dict(inv["claim"])
+    claim["direction"] = "against" if claim.get("direction", "with") == "with" else "with"
+    claim.pop("probability", None)                                  # the source claimed the other direction
+    inv["claim"] = claim
+    inv["source"] = {"type": "inverted", "ref": f["id"],
+                     "summary": f"The opposite of {f['id']}: its event study moved against its claim ({now:%Y-%m-%d}). "
+                                "Written and tested by the Formationer together with it, never on its own."}
+    return inv
+
+
+def write_inverse(root: Path, f: dict, extra: dict | None, now: datetime) -> None:
+    """Write (or retire) formations/<id>_inverse.yaml after `f` was tested."""
+    path = Path(root) / "formations" / f"{f['id']}_inverse.yaml"
+    if extra and extra.get("inverse"):
+        inv, status, results, bt = extra["inverse"]
+        head = (f"# Written by the Formationer: the inverse of {f['id']} (its event study moved against its claim).\n"
+                f"# Rewritten whenever {f['id']} is tested; change {f['id']}, not this file.\n")
+        path.write_text(head + yaml.safe_dump({**inv, "status": status, "results": results}, sort_keys=False,
+                                              default_flow_style=None, width=110, allow_unicode=True), encoding="utf-8")
+        write_report(root, {**inv, "status": status}, status, results, {"inverse_of": f["id"], "backtest": bt})
+    elif path.exists() and inverted(load(path)):                    # a re-test no longer points the other way
+        results = {**(load(path).get("results") or {}), "tested": f"{now:%Y-%m-%d}", "study_v": STUDY_V,
+                   "why": f"retired: {f['id']} no longer moves the other way (tested {now:%Y-%m-%d})"}
+        write_verdict(path, "rejected", results)
 
 
 def mini_backtest(f: dict, tracks, start: datetime, end: datetime, cache, stop: threading.Event, backtest=None) -> dict:

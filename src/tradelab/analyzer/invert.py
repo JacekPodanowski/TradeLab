@@ -1,10 +1,11 @@
 """Invert candidates (IDEAS.md I-012, T-22): the BRIEF's INVERT line.
 
-    INVERT  pdh_pdl_sweep@v1 3Y n 638 E -0.31 flip +0.19 (no_manage) | formation x (excess -0.12 ATR) → `tradelab strategy invert`
+    INVERT  pdh_pdl_sweep@v1 3Y n 638 E -0.31 flip +0.19 (no_manage) | formation x (excess -0.12 ATR) → strategies: …
 
 A strategy version whose backtests (pooled over its tracks, the longest period with trades) are a clear loser
 and whose flip still pays after paying the costs twice passes the gate `screen.invert`; a formation whose event
-study clearly points the other way passes `screen.invert_formation`. Only versions that can be inverted are
+study clearly points the other way passes `screen.invert_formation` (until the Formationer has tested its inverse:
+it does so whenever the move against the claim passes decide.formation, formations/run.py). Only versions that can be inverted are
 judged: as they are (their real R), or without their stop / target moves (their `no_manage` shadow R, the
 matching evidence for `tradelab strategy invert --drop-management`). A candidate is a screen result, never a
 decision: the Manager (or a research job) writes the inverted family and backtests it as its own candidate.
@@ -66,6 +67,7 @@ def formation_candidates(root: Path, data: Path) -> list[dict]:
     """Formations whose event study clearly points against their claim (gate `screen.invert_formation`)."""
     from ..evidence import Sample, gate
     from ..formations.spec import files, load
+    from .stats import Z
     g = gate("screen.invert_formation", root, data)
     out = []
     for p in files(root):
@@ -74,10 +76,13 @@ def formation_candidates(root: Path, data: Path) -> list[dict]:
         except Exception:                                   # a broken formation file shows in the Formationer's report
             continue
         r = f.get("results") or {}
-        ci, n, e = r.get("ci95"), r.get("events"), r.get("excess_atr")
+        if (f.get("source") or {}).get("type") == "inverted" or r.get("inverse"):
+            continue                                        # the Formationer tested its inverse already
+        ci, n, e = r.get("ci") or r.get("ci95"), r.get("events"), r.get("excess_atr")
         if not (isinstance(ci, list) and len(ci) == 2 and n and e is not None):
             continue
-        se = (float(ci[1]) - float(ci[0])) / (2 * 1.96)
+        z = Z if r.get("ci") else 1.96                      # `ci`: the 90% interval; `ci95`: results before 2026-09-30
+        se = (float(ci[1]) - float(ci[0])) / (2 * z)
         ver = g.test(Sample.measured(int(n), float(e), se, int(n)), family=f"formation:{f['id']}", record=False)
         if ver.passed:
             out.append({"formation": f["id"], "n": int(n), "excess_atr": float(e), "hi": ver.num.get("hi")})
@@ -91,4 +96,6 @@ def brief_line(strats: list[dict], forms: list[dict]) -> str:
     more = len(strats) + len(forms) - len(parts)
     if not parts:
         return "INVERT  -"
-    return "INVERT  " + " | ".join(parts) + (f" | +{more}" if more > 0 else "") + " → `tradelab strategy invert`"
+    tail = " → strategies: `tradelab strategy invert`" if strats else ""
+    tail += "; formations: the Formationer tests the inverse on its next pass" if forms else ""
+    return "INVERT  " + " | ".join(parts) + (f" | +{more}" if more > 0 else "") + tail
