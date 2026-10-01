@@ -56,7 +56,9 @@ class TraderThread:
     def __init__(self, data: Path, node: str, start_mode: str = "trading", keep_days: float = 0.0, broker: str = "icmarkets"):
         self.port = free_port()
         self.url = f"http://127.0.0.1:{self.port}"
+        # disk_warn_pct 101: the flag must not depend on the test machine's own disk (CI runners are nearly full)
         self.settings = TraderSettings(token=TOKEN, node=node, root=ROOT, data=data, broker=broker, start_mode=start_mode,
+                                       disk_warn_pct=101.0,
                                        keep_days=keep_days, heartbeat_s=0.2, poll_s=0.3)
         self.app, self.runtime, self.store = build(self.settings)
         self.server = uvicorn.Server(uvicorn.Config(self.app, host="127.0.0.1", port=self.port, log_level="warning"))
