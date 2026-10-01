@@ -234,3 +234,24 @@ def test_takeover_and_handback(traders, lab, broker):
     steps = L.handback()
     assert cv.status()["mode"] == "trading" and cp.status()["mode"] == "standby" and L.state["active"] == "primary"
     assert any("collected" in s for s in steps)
+
+
+def test_disk_high_is_flagged_only_with_uncollected_rows_on_a_full_disk(tmp_path, monkeypatch):
+    from collections import namedtuple
+
+    from tradelab.node import runtime as R
+    from tradelab.node.bundle import BundleStore
+    from tradelab.node.settings import TraderSettings
+    from tradelab.node.store import TraderStore
+    from .conftest import ROOT
+    usage = namedtuple("usage", "total used free")
+    store = TraderStore(tmp_path / "trader.db")
+    rt = R.TraderRuntime(TraderSettings(token=TOKEN, node="t", root=ROOT, data=tmp_path, broker="icmarkets",
+                                        disk_warn_pct=80.0), store, BundleStore(tmp_path))
+    monkeypatch.setattr(R.shutil, "disk_usage", lambda p: usage(100, 85, 15))
+    assert "DISK_HIGH" not in rt.status()["flags"]                       # full, but nothing waits for the Lab
+    store.add("event", {"code": "TEST"})
+    assert "DISK_HIGH" in rt.status()["flags"]
+    monkeypatch.setattr(R.shutil, "disk_usage", lambda p: usage(100, 50, 50))
+    assert "DISK_HIGH" not in rt.status()["flags"]
+    store.close()
