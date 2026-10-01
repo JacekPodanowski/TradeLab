@@ -21,4 +21,16 @@ detect:
   long:  "round(open / pips(50)) * pips(50) - open > pips($pre_gap_pips) and close - round(open / pips(50)) * pips(50) > pips($post_break_pips)"
   short: "open - round(open / pips(50)) * pips(50) > pips($pre_gap_pips) and round(open / pips(50)) * pips(50) - close > pips($post_break_pips)"
 claim: {horizon: "1h", direction: with, move_atr: 0.5}
-status: untested
+status: rejected
+results:
+  tested: '2026-10-01'
+  period: 2016-04 .. 2026-04
+  events: 17886
+  excess_atr: 0.002
+  ci95: [-0.034, 0.038]
+  p: 0.90409
+  q: 1.0
+  hit: 0.748
+  baseline_hit: 0.731
+  why: 'no edge: excess +0.00 ATR, 95% CI top +0.04 < 0.1'
+  report: results/formations/round_number_stop_run_fx.md

@@ -23,4 +23,16 @@ detect:
   long:  "asia.complete and low < asia.low and close > asia.low and close - open > $min_body_atr * atr"
   short: "asia.complete and high > asia.high and close < asia.high and open - close > $min_body_atr * atr"
 claim: {horizon: "3h", direction: with, move_atr: 1.0}
-status: testing
+status: needs_more_data
+results:
+  tested: '2026-10-01'
+  period: 2016-04 .. 2026-04
+  events: 9447
+  excess_atr: 0.103
+  ci95: [-0.034, 0.24]
+  p: 0.14095
+  q: 0.8136
+  hit: 0.796
+  baseline_hit: 0.79
+  why: 'inconclusive: excess +0.10 ATR, q 0.814'
+  report: results/formations/asian_range_judas_swing.md

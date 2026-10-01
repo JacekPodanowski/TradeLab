@@ -22,4 +22,16 @@ detect:
   long:  "time_is(\"15:15\") and close - p_1500 > $react_atr * atr"
   short: "time_is(\"15:15\") and p_1500 - close > $react_atr * atr"
 claim: {horizon: "1h", direction: with, move_atr: 0.5}
-status: untested
+status: needs_more_data
+results:
+  tested: '2026-10-01'
+  period: 2016-04 .. 2026-04
+  events: 1072
+  excess_atr: 0.028
+  ci95: [-0.101, 0.157]
+  p: 0.66672
+  q: 1.0
+  hit: 0.812
+  baseline_hit: 0.78
+  why: 'inconclusive: excess +0.03 ATR, q 1.000'
+  report: results/formations/gold_pm_auction_move.md

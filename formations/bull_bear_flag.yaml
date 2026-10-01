@@ -22,4 +22,16 @@ detect:
   long:  "close[$flag] - close[$pole_start] > $pole_atr * atr and highest(high, $flag)[1] - lowest(low, $flag)[1] < $flag_atr * atr and lowest(low, $flag)[1] > close[$flag] - 0.5 * (close[$flag] - close[$pole_start]) and close > highest(high, $flag)[1]"
   short: "close[$pole_start] - close[$flag] > $pole_atr * atr and highest(high, $flag)[1] - lowest(low, $flag)[1] < $flag_atr * atr and highest(high, $flag)[1] < close[$flag] + 0.5 * (close[$pole_start] - close[$flag]) and close < lowest(low, $flag)[1]"
 claim: {horizon_bars: 10, direction: with, move_atr: 1.5}
-status: untested
+status: rejected
+results:
+  tested: '2026-10-01'
+  period: 2016-04 .. 2026-04
+  events: 6410
+  excess_atr: 0.016
+  ci95: [-0.047, 0.079]
+  p: 0.61816
+  q: 1.0
+  hit: 0.409
+  baseline_hit: 0.416
+  why: 'no edge: excess +0.02 ATR, 95% CI top +0.08 < 0.1'
+  report: results/formations/bull_bear_flag.md

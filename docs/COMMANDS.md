@@ -45,7 +45,7 @@ The `tradelab` CLI. In the Lab's containers prefix `docker compose exec lab-sync
 | `tradelab research add --days mon-fri --start 9 --end 16` / `--date tomorrow …` | Recurring or one-off windows |
 | `tradelab research list` / `remove w1` / `default on\|off` | The windows |
 | `tradelab research backfill [--next family@vN]` | The backfill grid and queue; move a version to the front |
-| `tradelab research holdout family@vN --yes` | The final check on the sealed last 6 months; every opening is recorded (without `--yes` it only explains) |
+| `tradelab research holdout family@vN --yes` | The final check on the sealed last 6 months, then the exam `commit.holdout` (E > 0 there, Deflated Sharpe, PBO; [EVIDENCE.md](EVIDENCE.md)); exit 2 when it fails. Every opening is recorded (without `--yes` it only explains) |
 | `tradelab research worker` | The research loop (the container's command) |
 | `tradelab research backtest <file> --symbol --tf --from --to [--json]` | One backtest, the numbers of a backfill cell (never into the holdout) |
 | `tradelab research jobs` / `job <id>` | The research jobs in `control/jobs/` / run one now (answer: `results/jobs/<id>.md`) |
@@ -58,6 +58,16 @@ The `tradelab` CLI. In the Lab's containers prefix `docker compose exec lab-sync
 | `tradelab git status [--fetch]` | Branch, ahead / behind, token set?, publish / pull switches |
 | `tradelab git publish [-m msg] [--no-push]` | Commit `results/` if it changed, then push |
 | `tradelab git pull` | `git pull --ff-only` |
+
+## Partner messages (the shared repo, [COMMUNICATION.md §7](COMMUNICATION.md#7-the-shared-repo))
+
+| Command | Does |
+|---|---|
+| `tradelab partner status` | The open draft (items, secret scan), their unread messages, the next free number |
+| `tradelab partner setup` | Once per PC: the mailbox's git data into `data/partner/mailbox.git`, its files in `Z_Communication/` |
+| `tradelab partner sync` | Pull the mailbox: their new messages land in `Z_Communication/` (tracked by this repo) |
+| `tradelab partner send [name]` | The draft goes out as `NEW-TL-M<n>.md` (next free number, today's date): **only after the owner said "send"** (Claude Code asks first) |
+| `tradelab partner read [TB-M<n>]` | We have read one of theirs: rename `NEW-TB-…md` to `TB-M<n>-READ.md` and push that rename |
 
 ## Web panel
 

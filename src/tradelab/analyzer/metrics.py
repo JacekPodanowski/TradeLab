@@ -10,7 +10,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 
 from .clean import iso, ts
-from .stats import MIN_TRADES, summarize, verdict
+from .stats import MIN_TRADES, Z, summarize, verdict
 
 
 def group_stats(trades: list[dict], key) -> dict:
@@ -141,7 +141,7 @@ def backtest_rows(cells: list[dict]) -> list[dict]:
             if n:
                 e = float(c.get("r") or 0) / n
                 se = float(c["sd_r"]) / n ** 0.5 if c.get("sd_r") is not None and n > 1 else None
-                h = 1.96 * se if se is not None else None
+                h = Z * se if se is not None else None
                 s.update(n=n, e=e, se=se, ci_lo=None if h is None else e - h, ci_hi=None if h is None else e + h,
                          pf=c.get("pf"), max_dd_r=c.get("max_dd_r") or 0.0, total_r=float(c.get("r") or 0),
                          conclusive=n >= MIN_TRADES)

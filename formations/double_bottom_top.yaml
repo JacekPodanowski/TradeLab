@@ -23,4 +23,16 @@ detect:
   long:  "abs(lowest(low, $w)[1] - lowest(low, $w)[$gap]) < $tol_atr * atr and highest(high, $gap)[1] - max(lowest(low, $w)[1], lowest(low, $w)[$gap]) > $min_height_atr * atr and cross_above(close, highest(high, $gap)[1])"
   short: "abs(highest(high, $w)[1] - highest(high, $w)[$gap]) < $tol_atr * atr and min(highest(high, $w)[1], highest(high, $w)[$gap]) - lowest(low, $gap)[1] > $min_height_atr * atr and cross_below(close, lowest(low, $gap)[1])"
 claim: {horizon_bars: 20, direction: with, move_atr: 1.5}
-status: untested
+status: needs_more_data
+results:
+  tested: '2026-10-01'
+  period: 2016-04 .. 2026-04
+  events: 4407
+  excess_atr: 0.126
+  ci95: [0.019, 0.233]
+  p: 0.02069
+  q: 0.2311
+  hit: 0.611
+  baseline_hit: 0.594
+  why: 'inconclusive: excess +0.13 ATR, q 0.231'
+  report: results/formations/double_bottom_top.md

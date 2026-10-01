@@ -146,7 +146,7 @@ def test_summary_of_known_trades():
     assert (s["n"], s["wins"], s["win_rate"]) == (5, 2, 40.0)
     assert s["e"] == pytest.approx(0.2) and s["pf"] == pytest.approx(4 / 3) and s["max_dd_r"] == -2.0
     assert s["e30"] is None and s["total_r"] == pytest.approx(1.0) and s["days"] == 3 and not s["conclusive"]
-    assert s["ci_lo"] < s["e"] < s["ci_hi"] and s["ci90_lo"] > s["ci_lo"]
+    assert s["ci_lo"] < s["e"] < s["ci_hi"] and s["ci90_lo"] == s["ci_lo"]      # CONF = 0.90: one level
     assert max_drawdown([1, -2, 1, -1, 3]) == -2 and profit_factor([1, 2]) is None
 
 

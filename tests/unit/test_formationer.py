@@ -106,7 +106,7 @@ def test_the_fast_loader_builds_the_same_bars_as_the_bar_cache(cache):
 def test_a_planted_pattern_is_confirmed(root, cache):
     status, res, extra = run(root, cache, "planted_rise")
     assert res["events"] >= 100
-    assert res["excess_atr"] > 0.5 and res["ci95"][0] > 0.3          # the same hour's baseline rides part of the drift
+    assert res["excess_atr"] > 0.5 and res["ci"][0] > 0.3          # the same hour's baseline rides part of the drift
     assert res["q"] < 0.001
     assert res["backtest"]["trades"] >= 100 and res["backtest"]["e_r"] > 0.1
     assert status == "confirmed", res["why"]
@@ -116,7 +116,7 @@ def test_noise_is_rejected_and_never_backtested(root, cache):
     called = []
     status, res, _ = run(root, cache, "noise_up_bar", backtest=lambda *a, **k: called.append(a))
     assert res["events"] > 1000
-    assert abs(res["excess_atr"]) < 0.1 and res["ci95"][1] < frun.MIN_EFFECT
+    assert abs(res["excess_atr"]) < 0.1 and res["ci"][1] < frun.MIN_EFFECT
     assert status == "rejected" and not called
 
 
@@ -194,7 +194,7 @@ def test_write_verdict_changes_only_status_and_results(tmp_path):
     p = tmp_path / "pdh_sweep_reversal.yaml"
     p.write_text(src.read_text(encoding="utf-8") + "# trailing comment\n", encoding="utf-8")
     before = yaml.safe_load(p.read_text(encoding="utf-8"))
-    write_verdict(p, "rejected", {"events": 5, "ci95": [0.1, 0.2], "why": "x"})
+    write_verdict(p, "rejected", {"events": 5, "ci": [0.1, 0.2], "why": "x"})
     write_verdict(p, "confirmed", {"events": 7, "why": "y"})             # replaces, doesn't stack
     text = p.read_text(encoding="utf-8")
     after = yaml.safe_load(text)

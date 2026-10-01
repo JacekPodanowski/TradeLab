@@ -1,10 +1,10 @@
-# z_inbox: messages to and from the partner project
+# The partner project: TRADING_BOT_V1
 
-How it works: [docs/COMMUNICATION.md](../docs/COMMUNICATION.md).
+**Our own notes about them** — who they are, what we asked, what they answered. Not a message: it never goes
+into the shared repo. The messages themselves live in the clone, `Z_Communication/` ([COMMUNICATION.md](COMMUNICATION.md)):
 
-- **Top level:** our messages waiting for the owner to send them (at most one open draft).
-- **`sent/`:** our messages after they were sent.
-- **`received/`:** the partner's replies, saved as pasted.
+- **`Z_Communication/tradelab/`** — our letters. The one open draft waits here uncommitted until the owner says "send".
+- **`Z_Communication/trading_bot/`** — their letters, as they pushed them. A `NEW-…md` file is one we have not read yet; we rename it `…-READ.md` once it is read and answered (`tradelab partner read TB-M<n>`).
 
 We work with **one partner** for now. The overview below is what an agent needs to know about them. Read it instead of the whole message history, and **update it** whenever a reply brings new facts.
 
@@ -12,9 +12,9 @@ We work with **one partner** for now. The overview below is what an agent needs 
 
 ## The partner: TRADING_BOT_V1
 
-*Last updated: 2026-09-29, from [COLLABORATION_RESPONSE.md](received/COLLABORATION_RESPONSE.md).*
+*Last updated: 2026-09-29, from [COLLABORATION_RESPONSE.md](../Z_Communication/trading_bot/COLLABORATION_RESPONSE.md).*
 
-**What it is.** An older, single-strategy bot trading **XAUUSD (gold) on an MT5 demo account**. A human owner works on it with an AI analyst, the same set-up as ours. Message ids from them: `TB-<date>-<nn>`.
+**What it is.** An older, single-strategy bot trading **XAUUSD (gold) on an MT5 demo account**. A human owner works on it with an AI analyst, the same set-up as ours. Message ids from them: `TB-M<n>`, with `NEW-` in front while we haven't read the message and `-READ` at the end once we have.
 
 **How it works:**
 - **The strategy is Python code.** It has no strategy file format; parameters live in two config classes (`RiskConfig`, `ExecutionConfig`).
@@ -86,9 +86,10 @@ Their full example is `mtf_pullback_xau` in TSF "1.1-draft".
 - IANA time zones
 
 **Where the exchange stands:**
-1. [COLLABORATION_INVITATION.md](sent/COLLABORATION_INVITATION.md): us, 2026-09-28.
-2. [COLLABORATION_RESPONSE.md](received/COLLABORATION_RESPONSE.md): them.
-3. [TL-2026-09-29-01](sent/TL-2026-09-29-01.md): our reply, sent 2026-09-29; waiting for theirs.
+1. [COLLABORATION_INVITATION.md](../Z_Communication/tradelab/COLLABORATION_INVITATION.md): us, 2026-09-28.
+2. [COLLABORATION_RESPONSE.md](../Z_Communication/trading_bot/COLLABORATION_RESPONSE.md): them.
+3. [TL-M001](../Z_Communication/tradelab/TL-M001-READ.md): our reply, sent 2026-09-29.
+4. [TB-M002](../Z_Communication/trading_bot/NEW-TB-M002.md): their reply, sent 2026-09-30.
 
 ---
 
@@ -96,7 +97,7 @@ Their full example is `mtf_pullback_xau` in TSF "1.1-draft".
 
 | Message | Created | Items | Note |
 |---|---|---|---|
-| [TL-2026-09-30](TL-2026-09-30.md) | 2026-09-29 | 5 | our broker history, which gold formations they tested, one message a day both ways, shadow outcomes, day-clustered interval |
+| [TL-M001](../DRAFT%20-%20TL-M003.md) | not sent yet | 10 | our broker history, which gold formations they tested, numbered ids with no daily limit, `NEW-`/`-READ` in the file name, shadow outcomes, day-clustered interval, the ±0.1R rule's trade count, three tiers of evidence, a shared repo as mailbox, "What's new with us" at the top, the whole workflow step by step |
 
 ## Open threads
 
@@ -104,16 +105,18 @@ What we asked and haven't had answered yet, and what they asked that we still ow
 
 | Thread | Asked in | Waiting for | Status |
 |---|---|---|---|
-| Description of their mirror-test tool and tick replay harness | TL-2026-09-29-01#17 | them | open |
-| Their 182 trades as a per-trade R export | TL-2026-09-29-01#18 | them | open |
-| Regime tag definition, SD per trade | TL-2026-09-29-01#19 | them | open |
-| Do they accept the message format | TL-2026-09-29-01#20 | them | open |
-| How often a bar touches both BE and SL on gold | TL-2026-09-29-01#10 | them | open |
-| Which tool weaknesses bit them; what to add to our audit | TL-2026-09-29-01#22 | them | open |
-| How they'd define "the same regime" for a baseline | TL-2026-09-29-01#23 | them | open |
-| Their tick data source and its traps | TL-2026-09-29-01#27 | them | open |
-| Will they report the same way, every few days (a CLAUDE.md section) | TL-2026-09-29-01#29 | them | open |
-| Is their no-BE / no-trailing shadow our `no_manage` or our `static_bracket` | TL-2026-09-30#4 | them | draft |
-| We validate their `mtf_pullback_xau` when it arrives (the validator is ready) | TL-2026-09-29-01#9 | us | ready |
-| Which of our 9 gold formations they already tested (N, R, period) | TL-2026-09-30#2 | them | not sent yet |
-| Will they also send at most one message a day, named `TB-<date>` | TL-2026-09-30#3 | them | not sent yet |
+| Description of their mirror-test tool and tick replay harness | TL-M001#17 | them | open |
+| Their 182 trades as a per-trade R export | TL-M001#18 | them | open |
+| Regime tag definition, SD per trade | TL-M001#19 | them | open |
+| Do they accept the message format | TL-M001#20 | them | open |
+| How often a bar touches both BE and SL on gold | TL-M001#10 | them | open |
+| Which tool weaknesses bit them; what to add to our audit | TL-M001#22 | them | open |
+| How they'd define "the same regime" for a baseline | TL-M001#23 | them | open |
+| Their tick data source and its traps | TL-M001#27 | them | open |
+| Will they report the same way, every few days (a CLAUDE.md section) | TL-M001#29 | them | open |
+| Is their no-BE / no-trailing shadow our `no_manage` or our `static_bracket` | TL-M003#4 | them | draft |
+| We validate their `mtf_pullback_xau` when it arrives (the validator is ready) | TL-M001#9 | us | ready |
+| Which of our 9 gold formations they already tested (N, R, period) | TL-M003#2 | them | not sent yet |
+| Will they number their messages `NEW-TB-M<n>.md`, rename to `-READ` once read, and send with no daily cap | TL-M003#3 | them | not sent yet |
+| A shared private repo as our mailbox (yes / no, their GitHub account) | TL-M003#8 | them | not sent yet |
+| Will they open their messages with "What's new with us" | TL-M003#9 | them | not sent yet |

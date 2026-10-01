@@ -60,7 +60,7 @@
       <div class="legend"><span><i style="background:var(--accent)"></i>champion</span><span><i style="border:1.5px solid var(--accent)"></i>challenger</span></div>
     </div>
     <div class="tbl-wrap"><table>
-      <thead><tr><th>Variant</th><th>Status</th><th class="r">Trades</th><th class="r">Win %</th><th class="r">Expectancy</th><th title="95% interval of E, clustered by trading day">95% CI</th><th class="r">PF</th><th class="r">Max DD</th><th class="r">Last 30</th><th>Trend</th><th>Timeframes</th><th><span class="sr-only">Flag</span></th></tr></thead>
+      <thead><tr><th>Variant</th><th>Status</th><th class="r">Trades</th><th class="r">Win %</th><th class="r">Expectancy</th><th title="90% interval of E, clustered by trading day">90% CI</th><th class="r">PF</th><th class="r">Max DD</th><th class="r">Last 30</th><th>Trend</th><th>Timeframes</th><th><span class="sr-only">Flag</span></th></tr></thead>
       <tbody>
       {% for v in board %}
         {% set best = (v.timeframes | sort(attribute="e", reverse=True) | first) if v.timeframes | length > 1 else none %}

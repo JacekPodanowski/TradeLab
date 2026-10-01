@@ -65,6 +65,7 @@ FLAGS   new - | open RETIRE?:rsi2_reversion@v1, W-SLIP:XAUUSD
 EVOLVER -
 JOBS    done - | running backfill | backfill cells done 8
 FORMS   confirmed - | needs data 3 | rejected 5 | untested 26 → formations/INDEX.md
+EVIDENCE finding α 0.1 | eta 3 | forward good 0 bad 0 | last move -
 HEALTH  gaps 0 | reconnects 0 | errors 0
 DATA    last Trader row 15:30 | trades 612 | open 6
 ```
@@ -94,7 +95,7 @@ WHY 3 PROMOTE london_breakout@v3 (P=0.84) → families/london_breakout.md#lineag
 
 ```markdown
 # SUMMARY 2026-10-05 W40 | DEMO | eq 1,012,400 (+1.2% 7d, +12,400 since start; base 1,000,000 demo) | open risk 0.06% | up 99.1%
-LEGEND N=trades WR=win% E=avg R/trade CI=95% CI of E, clustered by exit day PF=profit factor DD=max DD in R
+LEGEND N=trades WR=win% E=avg R/trade CI=90% CI of E, clustered by exit day PF=profit factor DD=max DD in R
        E30=last 30 trades cost=spread+slippage+commission in R ★=champion ◆=challenger ✕=retired v=verdict (FAV/AVOID/OPEN; n<100: none yet)
 
 ## LEADERBOARD (live demo, sorted by E, N≥10)
@@ -182,7 +183,7 @@ Items that need a human only. Each has a recommendation and the one-line reason:
 
 - **Input.** Part 1's typed journal tables through `tradelab.journal.read` (the run first repeats the idempotent import, so it never misses a pull); Part 2's backfill cells `data/research/backfill/<family>/v<N>/*.json` (the holdout cells `HO` are never read); `strategies/`, `control/portfolio.yaml`, `evolution.yaml`, `safety.yaml`, `bot.yaml`, `config/costs.yaml`.
 - **Clean.** One trade per broker position (a takeover can record it twice), trades without `strategy@vN` dropped and counted (`W-MANUAL`), R = money result / money at risk at the filled lots (price R as the fallback), `OFFLINE_` closes marked, losses beyond 1.5R marked as outliers (kept in the numbers).
-- **Statistics** (`stats.py`). The interval of E is 95%, clustered by the trade's UTC exit day (the CR1 sandwich estimator, Student's t with days − 1 degrees of freedom): episodes, not trades, are independent. No interval with one trading day. Retirement uses the 90% interval. Verdicts (`FAV` / `AVOID` / `OPEN`) only from 100 trades; below that the column says `n<100`. Backtest cells report R per trade without dates, so their intervals are iid (narrower than they would be clustered).
+- **Statistics** (`stats.py`). The interval of E is 90% ([EVIDENCE.md](EVIDENCE.md): the decide tier), clustered by the trade's UTC exit day (the CR1 sandwich estimator, Student's t with days − 1 degrees of freedom): episodes, not trades, are independent. No interval with one trading day. Verdicts come from the gates `decide.verdict` / `decide.verdict_avoid` and the retire flag from `commit.retire` (the evolver's own gates, so the reports and the evolver never disagree). Verdicts (`FAV` / `AVOID` / `OPEN`) only from 100 trades; below that the column says `n<100`. Backtest cells report R per trade without dates, so their intervals are iid (narrower than they would be clustered).
 - **Status** of a version (★ ◆ ✕) comes from `control/portfolio.yaml`, which the evolver writes too: pruned or `retired` = retired; the pinned active version, else `champion:`, else the oldest active one = champion; the rest are challengers.
 - **Health.** Down time = `GAP` events ∪ `NOT_EVALUATED` minutes ∪ restarts (from the Trader's last row before a `TRADER_STARTED`). The window ends at the last collected row, not at now (rows arrive every 4 h). Errors grouped: rejected orders as `ORD_<code>`, and the `LOOP_ERROR`, `TRACK_ERROR`, `RECONCILE_ERROR`, `BROKER_*` … events by code.
 - **NEEDS_ACTION** is computed from the list above; "new" means not in the previous run's `data/analyzer/state.json`. A research job counts as finished when `results/jobs/<id>.md` changed in the window.

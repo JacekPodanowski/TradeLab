@@ -15,6 +15,7 @@ from tradelab import evolver
 from tradelab.analyzer import evolution as AE
 from tradelab.analyzer.metrics import version_status
 from tradelab.backtest.engine import COSTS_V, TRADE_FIELDS
+from tradelab.evidence import Ledger, Sample
 from tradelab.evolver import portfolio as PF
 from tradelab.evolver import stats as S
 from tradelab.evolver import variants as V
@@ -112,7 +113,10 @@ def test_a_planted_filter_edge_is_found_and_written_as_a_valid_version(tmp_path)
     assert {k: v for k, v in doc.items() if k not in ("meta", "filters")} == \
         {k: v for k, v in parent.items() if k not in ("meta", "filters")}      # nothing else changed
     reg = Store(data).registry(FAM)
-    assert len([r for r in reg if r["role"] == "candidate"]) == len(V.candidates(parent))   # every variant counted
+    assert len([r for r in reg if r["role"] in ("candidate", "screened")]) == len(V.candidates(parent))  # every variant counted
+    pool = Ledger(data).pool(f"evolver:{FAM}")
+    assert len([r for r in pool if r["role"] in ("candidate", "screened")]) == len(V.candidates(parent))
+    assert any(r["role"] == "screened" and not r["discovery"] for r in pool)      # the halving screen ran
 
 
 def test_two_findings_are_combined_within_max_changes(tmp_path):
@@ -133,28 +137,33 @@ def test_noise_is_refused_and_nothing_is_written(tmp_path):
         (root / "strategies" / FAM / "v1.tsf.yaml").read_text(encoding="utf-8"))))
 
 
+def _finding_sample():
+    rng = random.Random(9)
+    par = [(f"2025-{1 + i // 20:02d}-{1 + i % 20:02d}T10:00:00", rng.gauss(0, 1)) for i in range(200)]
+    return Sample.trades([(ts, r + 0.25 + rng.gauss(0, 0.2)) for ts, r in par], base=Sample.trades(par))
+
+
 def test_fdr_counts_every_variant_ever_tried(tmp_path):
-    """The same candidate is a finding in a fresh family and refused once 300 earlier tries are in the registry."""
+    """The same candidate is a finding in a fresh family and refused once 300 earlier tries are in the pool."""
     root, data = repo(tmp_path), tmp_path / "data"
     ev = Evolver(root, data, now=NOW)
-    s = {"family": FAM, "parent_is": {"n": 500},
-         "variants": {"C1": {"role": "candidate", "p": 0.002, "d": 0.2, "n": 450, "changes": []}}}
-    ev.store.record({"family": FAM, "role": "candidate", "p": 0.002})
-    assert ev._findings(s)[0] == ["C1"]
+    g, pool = ev.g("decide.evolver_finding"), f"evolver:{FAM}"
+    first = ev.ledger.trial(pool, "C1", 0.002)["id"]
+    assert g.test(_finding_sample(), pool=pool, trial_id=first, record=False)
     for _ in range(300):
-        ev.store.record({"family": FAM, "role": "candidate", "p": 0.6})
-    assert ev._findings(s)[0] == []
+        ev.ledger.trial(pool, "noise", 0.6)
+    late = ev.ledger.trial(pool, "C1 again", 0.002)["id"]
+    v = g.test(_finding_sample(), pool=pool, trial_id=late, record=False)
+    assert not v and "LORD++ test 302" in v.why
 
 
 def test_research_job_sweeps_count_in_the_fdr_total(tmp_path):
     root, data = repo(tmp_path), tmp_path / "data"
     ev = Evolver(root, data, now=NOW)
-    s = {"family": FAM, "parent_is": {"n": 500},
-         "variants": {"C1": {"role": "candidate", "p": 0.002, "d": 0.2, "n": 450, "changes": []}}}
-    ev.store.record({"family": FAM, "role": "candidate", "p": 0.002})
-    assert ev._findings(s)[0] == ["C1"]
-    ev.jobs_tried = lambda family: 300 if family == FAM else 0
-    assert ev._findings(s)[0] == []
+    g, pool = ev.g("decide.evolver_finding"), f"evolver:{FAM}"
+    tid = ev.ledger.trial(pool, "C1", 0.002)["id"]
+    assert g.test(_finding_sample(), pool=pool, trial_id=tid, record=False)
+    assert not g.test(_finding_sample(), pool=pool, trial_id=tid, extra_m=300, record=False)
 
 
 def test_bh_threshold():
@@ -174,12 +183,30 @@ def test_a_tuned_value_needs_positive_neighbours(tmp_path, far, found):
         assert "lucky spike" in events(data, "REFUSED")[-1]["why"]
 
 
+def set_parent_floor(root: Path, n: int) -> None:
+    """The evidence rule's floor (control/evidence.yaml → decide.evolver_parent), raised inside the owner's bounds."""
+    cfg = yaml.safe_load((ROOT / "control" / "evidence.yaml").read_text(encoding="utf-8"))
+    cfg["gates"]["decide.evolver_parent"]["steps"][0]["n"] = {"value": n, "min": 100, "max": n}
+    (root / "control" / "evidence.yaml").write_text(yaml.safe_dump(cfg, sort_keys=False), encoding="utf-8")
+
+
 def test_the_evidence_rule_refuses_a_thin_parent(tmp_path):
+    root, data = repo(tmp_path), tmp_path / "data"
+    set_parent_floor(root, 10_000)                                # more than the parent's ~340 IS trades
+    calls = []
+    drive(root, data, fake({"trend_h1_l": (0.7, 0.35, -0.75)}, per_day=1, sd=2.0, calls=calls))
+    why = events(data, "REFUSED")[-1]["why"]
+    assert "evidence (IS)" in why and "needs ≥10000 trades" in why
+    assert len(calls) == 2                                        # only the parent's two tracks ran
+
+
+def test_a_noisy_parent_with_enough_trades_is_searched(tmp_path):
+    """The owner dropped the precision gate (2026-09-30): SD 2R per trade is no reason to refuse."""
     root, data = repo(tmp_path), tmp_path / "data"
     calls = []
     drive(root, data, fake({"trend_h1_l": (0.7, 0.35, -0.75)}, per_day=1, sd=2.0, calls=calls))
-    assert "evidence (IS)" in events(data, "REFUSED")[-1]["why"]
-    assert len(calls) == 2                                        # only the parent's two tracks ran
+    assert not any("evidence" in e["why"] for e in events(data, "REFUSED"))
+    assert len(calls) > 2                                          # candidates were backtested too
 
 
 def test_the_backfill_gate_refuses_before_any_backtest(tmp_path):
@@ -299,6 +326,20 @@ def test_a_better_challenger_is_promoted(tmp_path):
     assert version_status(FAM, 2, lib, pf) == "champion" and version_status(FAM, 1, lib, pf) == "challenger"
 
 
+def test_forward_outcomes_go_to_the_ledger_for_versions_the_evolver_made(tmp_path):
+    """The calibrator's truth: an evolver-made version promoted = good, retired = bad; a library version = none."""
+    root, data = repo(tmp_path, versions=3), tmp_path / "data"
+    Store(data).event("NEW", FAM, NOW, variant=f"{FAM}@v2", why="test")
+    Store(data).event("NEW", FAM, NOW, variant=f"{FAM}@v3", why="test")
+    trades_csv(root, series(f"{FAM}@v1", 300, 0.0, 0.3) + series(f"{FAM}@v2", 300, 0.2, 0.3, seed=2)
+               + series(f"{FAM}@v3", 60, -0.8, 0.4, seed=3))
+    evolver.step(root, data, now=NOW, backtest_fn=fake(), cache=object())
+    fw = {f["subject"]: f["outcome"] for f in Ledger(data).forwards()}
+    assert fw == {f"{FAM}@v2": "good", f"{FAM}@v3": "bad"}
+    evolver.step(root, data, now=NOW + timedelta(days=1), backtest_fn=fake(), cache=object())
+    assert len(Ledger(data).forwards()) == 2                                       # once per version
+
+
 def test_too_few_live_trades_change_nothing(tmp_path):
     root = repo(tmp_path, versions=2)
     trades_csv(root, series(f"{FAM}@v1", 20, -0.3, 0.1) + series(f"{FAM}@v2", 90, 0.5, 0.3, seed=2))
@@ -359,3 +400,17 @@ def test_a_search_never_mixes_cost_models(tmp_path):
     assert "dropped (cost model changed)" in evolver.step(root, data, now=NOW, backtest_fn=bt, cache=object())
     drive(root, data, bt)
     assert [e["variant"] for e in events(data, "NEW")] == [f"{FAM}@v2"]
+
+
+# ---------------- the holdout exam (T-20) ----------------
+def test_the_holdout_exam_runs_the_gate(tmp_path):
+    from tradelab.evidence.exam import exam
+    root, data = repo(tmp_path, versions=2), tmp_path / "data"
+    bt = fake(tune=lambda params, rng: 0.4)                                        # every trade +0.4R on average
+    good = {"k": {"summary": {"trades": 60, "r": 9.0}}}
+    v = exam(root, data, f"{FAM}@v2", good, backtest=bt, cache=object())
+    assert [s["method"] for s in v.steps] == ["mean", "dsr", "pbo"]
+    assert v.num["dsr"] is not None and v.num["pbo_variants"] == 2
+    assert v.passed == (v.num["dsr"] >= 0.95 and (v.num["pbo"] is None or v.num["pbo"] <= 0.20))
+    bad = exam(root, data, f"{FAM}@v2", {"k": {"summary": {"trades": 60, "r": -3.0}}}, backtest=bt, cache=object())
+    assert not bad and bad.steps[-1]["method"] == "mean"

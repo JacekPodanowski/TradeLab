@@ -5,7 +5,7 @@ Both are OFF until you switch them on in control/bot.yaml (`git.publish`, `git.p
 never written to .git/config, a remote URL, a log line or the command line. Without a token, git's own
 credentials are used (they exist on the PC; the Lab's container has none).
 
-- publish: commit only the `publish_paths` (default results/) when they changed, then push
+- publish: commit only the `publish_paths` (default results/ and Z_Communication/, the partner messages) when they changed, then push
 - pull:    `git pull --ff-only` (never merges or rewrites anything; a diverged branch is an alert)
 """
 from __future__ import annotations
@@ -23,7 +23,7 @@ import yaml
 
 log = logging.getLogger("tradelab.git")
 UTC = timezone.utc
-DEFAULTS = {"publish": False, "pull": False, "publish_paths": ["results"], "publish_every_min": 60, "pull_every_min": 5}
+DEFAULTS = {"publish": False, "pull": False, "publish_paths": ["results", "Z_Communication"], "publish_every_min": 60, "pull_every_min": 5}
 
 
 class GitError(RuntimeError):

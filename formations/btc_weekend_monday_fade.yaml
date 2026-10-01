@@ -22,4 +22,16 @@ detect:
   long:  "weekday_in(mon) and time_is(\"00:00\") and close[12] - close > $min_move_atr * atr"
   short: "weekday_in(mon) and time_is(\"00:00\") and close - close[12] > $min_move_atr * atr"
 claim: {horizon: "1d", direction: with, move_atr: 0.5}
-status: untested
+status: rejected
+results:
+  tested: '2026-10-01'
+  period: 2016-04 .. 2026-04
+  events: 291
+  excess_atr: -0.259
+  ci95: [-0.501, -0.017]
+  p: 0.036
+  q: 0.288
+  hit: 0.704
+  baseline_hit: 0.718
+  why: 'no edge: excess -0.26 ATR, 95% CI top -0.02 < 0.1'
+  report: results/formations/btc_weekend_monday_fade.md

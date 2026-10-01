@@ -27,9 +27,16 @@ from .stats import bh_qvalues, clustered_se, p_two_sided
 
 log = logging.getLogger("tradelab.analyzer")
 UTC = timezone.utc
-MIN_SEG = 15               # trades in a segment (and in the rest)
+MIN_SEG = 15               # defaults; the numbers are the gate decide.segment_finding's (control/evidence.yaml)
 MIN_EFFECT = 0.15          # R
 Q = 0.10
+
+
+def _limits() -> tuple[int, float, float]:
+    """(trades per segment, effect in R, BH q) from the gate decide.segment_finding."""
+    from ..evidence import gate
+    g = gate("decide.segment_finding")
+    return int(g.param("floor", "n", MIN_SEG)), float(g.param("effect", "min_r", MIN_EFFECT)), float(g.param("bh", "q", Q))
 DIMS = ("hour", "wd", "symbol", "side", "vol_reg", "trend_reg", "exit")
 LOSER_MFE_R = 1.0
 LOSER_MFE_SHARE = 0.30     # losers that reached +1R first
@@ -166,6 +173,7 @@ def variants_tried(data: Path, library: dict) -> dict[str, int]:
 def findings(trades: list[dict], tried: dict[str, int] | None = None) -> list[dict]:
     """Every segment tested (kept or not) and every MFE/MAE issue, one row each."""
     tried = tried or {}
+    min_seg, min_effect, q_level = _limits()
     by_var: dict[str, list[dict]] = {}
     for t in trades:
         by_var.setdefault(t["variant"], []).append(t)
@@ -181,7 +189,7 @@ def findings(trades: list[dict], tried: dict[str, int] | None = None) -> list[di
                     groups.setdefault(k, []).append(t)
             for val, seg in groups.items():
                 rest = [t for k, g in groups.items() if k != val for t in g]
-                if len(seg) < MIN_SEG or len(rest) < MIN_SEG:
+                if len(seg) < min_seg or len(rest) < min_seg:
                     continue
                 e1, se1, k1 = _mean_se(seg)
                 e0, se0, k0 = _mean_se(rest)
@@ -200,7 +208,7 @@ def findings(trades: list[dict], tried: dict[str, int] | None = None) -> list[di
         qs = bh_qvalues([r["p"] for r in seg_rows], m=math.ceil(len(seg_rows) * scale))
         for r, q in zip(seg_rows, qs):
             r["q"] = q
-            r["kept"] = abs(r["effect"]) >= MIN_EFFECT and q <= Q
+            r["kept"] = abs(r["effect"]) >= min_effect and q <= q_level
     return rows
 
 

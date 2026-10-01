@@ -26,4 +26,4 @@ detect:
     or day_of_month() == 9 or day_of_month() == 13 or day_of_month() == 14 or day_of_month() == 18
     or day_of_month() == 19 or day_of_month() == 23 or day_of_month() == 24)))
 claim: {horizon: "55m", direction: with, move_atr: 1.0}
-status: untested
+status: testing

@@ -35,6 +35,7 @@ from typing import Callable
 
 import yaml
 
+from ..analyzer.stats import Z
 from .backfill import PERIODS, holdout_start, period_range
 
 log = logging.getLogger("tradelab.jobs")
@@ -379,7 +380,7 @@ def _ci(s: dict) -> tuple[float | None, float | None]:
     n, sd = s.get("trades") or 0, s.get("sd_r")
     if not n or sd is None:
         return (s["r"] / n if n else None), None
-    return s["r"] / n, 1.96 * sd / math.sqrt(n)
+    return s["r"] / n, Z * sd / math.sqrt(n)
 
 
 def _pool(parts: list[dict]) -> dict:
@@ -395,6 +396,15 @@ def _fmt(s: dict) -> list[str]:
     mean, half = _ci(s)
     return [str(s.get("trades") or 0), f"{s.get('r', 0.0):+.1f}",
             "-" if mean is None else (f"{mean:+.3f} ±{half:.3f}" if half is not None else f"{mean:+.3f}")]
+
+
+def screened(root: Path, s: dict) -> bool:
+    """A pooled result worth a closer look: the gate screen.job (control/evidence.yaml)."""
+    n = int(s.get("trades") or 0)
+    if not n or s.get("sd_r") is None:
+        return False
+    from ..evidence import Sample, gate
+    return bool(gate("screen.job", root).test(Sample.summary(n, (s.get("r") or 0.0) / n, s["sd_r"]), record=False))
 
 
 def write_answer(root: Path, job: Job, rec: dict) -> Path:
@@ -414,7 +424,8 @@ def write_answer(root: Path, job: Job, rec: dict) -> Path:
     lines = [f"# JOB {job.id} | {job.kind} | {', '.join(job.paths)} | {rec.get('finished_at', '')[:16].replace('T', ' ')} UTC"
              f" | {len(job.runs)} runs in {rec.get('seconds', 0):.0f}s" + (f" | {errors} failed" if errors else ""),
              f"Q: {job.question or '(no question given)'}",
-             "read: mean R per trade ±95% interval (per trade); an edge shows only when the interval stays above 0; "
+             "read: mean R per trade ±90% interval (per trade); an edge shows only when the interval stays above 0; "
+             "`screen ✓` = worth a closer look (the gate screen.job, docs/EVIDENCE.md: a screen, not a verdict); "
              f"`n<{MIN_TRADES}` = too few trades to conclude anything; `!` = data warning; every period ends where "
              "the holdout begins."]
     if job.kind == "sweep":
@@ -422,12 +433,14 @@ def write_answer(root: Path, job: Job, rec: dict) -> Path:
                      "(counted for the evolver's FDR in data/research/jobs/variants.jsonl); a difference inside "
                      "the intervals is noise.")
     lines += ["", "## By " + ("variant" if job.kind == "sweep" else "strategy") + " and period (tracks pooled)",
-              "| strategy | variant | period | N | R | mean R/tr ±95% | note |", "|---|---|---|---|---|---|---|"]
+              "| strategy | variant | period | N | R | mean R/tr ±90% | note |", "|---|---|---|---|---|---|---|"]
     for (strat, var, per), parts in groups.items():
         p = _pool(parts)
         note = [f"n<{MIN_TRADES}"] if p["trades"] < MIN_TRADES else []
+        if screened(root, p):
+            note.append("screen ✓")
         lines.append(f"| {strat} | {label(strat, var)} | {per} | " + " | ".join(_fmt(p)) + f" | {' '.join(note)} |")
-    lines += ["", "## Runs", "| strategy | variant | symbol | tf | period | N | R | mean R/tr ±95% | PF | max DD R | note |",
+    lines += ["", "## Runs", "| strategy | variant | symbol | tf | period | N | R | mean R/tr ±90% | PF | max DD R | note |",
               "|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in job.runs:
         s = runs.get(r.key) or {"error": "missing"}

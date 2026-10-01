@@ -91,7 +91,7 @@ Status: **Phase 1 built; the Trader trades the strategies on the demo**, live tr
 | GitHub link and token | [docs/GITHUB.md](docs/GITHUB.md) |
 | The AI team (Manager = CEO, Researcher subagent, Formationer tool) and how the AI connects | [docs/AI_TEAM.md](docs/AI_TEAM.md) |
 | Formations under test / market knowledge (the compendium) | [formations/](formations/README.md) / [knowledge/](knowledge/README.md) |
-| Messages with the partner project | [docs/COMMUNICATION.md](docs/COMMUNICATION.md), [z_inbox/](z_inbox/README.md) |
+| Messages with the partner project | [docs/COMMUNICATION.md](docs/COMMUNICATION.md), [docs/PARTNER.md](docs/PARTNER.md) |
 | Tests | [tests/README.md](tests/README.md) |
 | Improvement ideas (agent → you) | [IDEAS.md](IDEAS.md) |
 
@@ -131,6 +131,7 @@ docker compose exec lab-sync tradelab validate               # the strategy libr
 | Markets | A short symbol policy ([control/symbols.yaml](control/symbols.yaml)): XAUUSD, NAS100, EURUSD, GBPUSD, USDJPY, BTCUSD, XTIUSD (WTI oil). VIX planned as a signal, natural gas later. Other symbols in strategy files are skipped until added |
 | Strategy format | TSF YAML + optional Python, reviewed before use (`_inbox/` → commit/PR) |
 | Evolution | Automatic but bounded (cooldowns, min trades, max 10 variants per family). The Manager and you prune |
+| Evidence (2026-09-30) | Three tiers, loose early and strict late: screen, decide at 90% (tunes itself within your bounds), commit (never tunes itself). Every decision is a named gate in `control/evidence.yaml` ([EVIDENCE.md](docs/EVIDENCE.md)) |
 | End of day | Each strategy decides (`session.flatten`) |
 | Risk | Fixed money per trade, results in R, only a catastrophic kill switch |
 | Monitoring | Web dashboard (`:7777`) + `results/` + the Manager's daily note. (ports 3000 and 8000 are left free) |

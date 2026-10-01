@@ -22,4 +22,17 @@ detect:
   long:  "asia.complete and cross_above(close, asia.high + $buffer_atr * atr)"
   short: "asia.complete and cross_below(close, asia.low - $buffer_atr * atr)"
 claim: {horizon: "3h", direction: with, move_atr: 1.0, probability: 0.5}
-status: untested
+status: rejected
+results:
+  tested: '2026-10-01'
+  period: 2016-04 .. 2026-04
+  events: 13726
+  excess_atr: -0.119
+  ci95: [-0.24, 0.001]
+  p: 0.05248
+  q: 0.3779
+  hit: 0.776
+  baseline_hit: 0.781
+  claimed_hit: 0.5
+  why: 'no edge: excess -0.12 ATR, 95% CI top +0.00 < 0.1'
+  report: results/formations/asian_range_london_breakout.md

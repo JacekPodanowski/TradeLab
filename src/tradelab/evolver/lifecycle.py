@@ -3,10 +3,13 @@
 The analyzer computes, the evolver reads: the live trades come from results/data/trades.csv (every closed
 trade, written nightly). A pinned version is never retired or replaced.
 
-    retire   ≥ retirement.min_live_trades and the upper end of the 90% CI of E < 0, or drawdown ≤ max_dd_r
-    promote  challenger and champion both ≥ promotion.min_live_trades over the same period (the challenger's
-             life), the standard error of the difference resolves min_detectable_r, and the day-cluster
-             bootstrap gives P(E_challenger > E_champion) ≥ p_better
+    retire   the gate commit.retire (control/evidence.yaml): from 30 trades, the always-valid 90% sequence of E
+             entirely below 0, or the drawdown limit
+    promote  the gate commit.promote: challenger and champion both ≥ 100 trades over the challenger's life, and
+             the always-valid 90% sequence of their difference entirely above 0 (docs/EVIDENCE.md §2)
+Both are checked every day, which the sequential test allows (a fixed interval checked daily would not). A
+version the evolver made (a NEW event) gets its forward outcome in the evidence ledger: good when promoted, bad
+when retired or clearly worse than the champion; the calibrator learns from them (docs/EVIDENCE.md §6).
 """
 from __future__ import annotations
 
@@ -14,7 +17,7 @@ import csv
 from pathlib import Path
 
 from . import portfolio as pf
-from .stats import difference, p_better, pooled
+from ..evidence import Ledger, Sample, gate
 
 
 def live_trades(root: Path) -> dict[str, list[tuple[str, float]]]:
@@ -37,9 +40,18 @@ def lifecycle(ev, st: dict) -> str | None:
     if st.get("lifecycle_day") == today:
         return None
     st["lifecycle_day"] = today
-    cfg = ev.cfg
-    ret, pro = cfg.get("retirement") or {}, cfg.get("promotion") or {}
     trades = live_trades(ev.root)
+    retire_g = gate("commit.retire", ev.root, ev.data)
+    promote_g = gate("commit.promote", ev.root, ev.data)
+    led = Ledger(ev.data)
+    made = {e.get("variant") for e in ev.store.events() if e.get("event") == "NEW"}   # tier-2 winners
+    judged = {f.get("subject") for f in led.forwards()}
+
+    def forward(name: str, outcome: str, g: str, why: str) -> None:
+        if name in made and name not in judged:
+            led.forward(name, outcome, g, why)
+            judged.add(name)
+
     done = []
     for fam, entry in ev.portfolio().items():
         entry = entry or {}
@@ -47,13 +59,15 @@ def lifecycle(ev, st: dict) -> str | None:
         for v in ev.active(entry, vs):
             if pf.pinned(entry, v):
                 continue
-            s = pooled(trades.get(f"{fam}@v{v}") or [])
-            why = None
-            if s["n"] >= int(ret.get("min_live_trades") or 30) and s["ci90_hi"] is not None and s["ci90_hi"] < 0:
-                why = f"upper 90% CI {s['ci90_hi']:+.2f}R after {s['n']} trades"
-            elif s["n"] and s["max_dd_r"] <= float(ret.get("max_dd_r") or -15):
-                why = f"drawdown {s['max_dd_r']:.1f}R"
+            mine = trades.get(f"{fam}@v{v}") or []
+            if not mine:
+                continue
+            ver = retire_g.test(Sample.trades(mine), family=fam, subject=f"{fam}@v{v}", record=False)
+            why = ver.why if ver else None
             if why:
+                led.decision({"gate": "commit.retire", "tier": "commit", "result": "pass", "why": why, "family": fam,
+                              "subject": f"{fam}@v{v}", "num": ver.num})
+                forward(f"{fam}@v{v}", "bad", "commit.retire", why)
                 entry = pf.write(ev.root, fam, "retire", v)
                 ev.store.event("RETIRE", fam, ev.now, variant=f"{fam}@v{v}", why=why)
                 done.append(f"retired {fam}@v{v}")
@@ -69,18 +83,18 @@ def lifecycle(ev, st: dict) -> str | None:
             if not new:
                 continue
             old = [t for t in trades.get(f"{fam}@v{champ}") or [] if t[0] >= new[0][0]]    # the same period
-            n = int(pro.get("min_live_trades") or 100)
-            if len(new) < n or len(old) < n:
-                continue
-            d = difference(new, old)
-            if d["se"] is None or 1.96 * d["se"] > ev.min_r or (d["d"] or 0) <= 0:
-                continue
-            p = p_better(new, old, int(pro.get("bootstrap_samples") or 5000))
-            if p is not None and p >= float(pro.get("p_better") or 0.8) and (best is None or p > best[1]):
-                best = (v, p, d["d"])
+            ver = promote_g.test(Sample.trades(new, base=Sample.trades(old)), family=fam, subject=f"{fam}@v{v}",
+                                 record=False)
+            if ver.result == "fail" and ver.num.get("side") == "below":
+                forward(f"{fam}@v{v}", "bad", "commit.promote", f"worse than {fam}@v{champ}: {ver.why}")
+            if ver and (best is None or ver.num["cs_lo"] > best[1].num["cs_lo"]):
+                best = (v, ver)
         if best:
-            pf.write(ev.root, fam, "promote", best[0])
-            ev.store.event("PROMOTE", fam, ev.now, variant=f"{fam}@v{best[0]}", replaced=f"{fam}@v{champ}",
-                           why=f"P(better)={best[1]:.2f}, d {best[2]:+.2f}R")
-            done.append(f"promoted {fam}@v{best[0]}")
+            v, ver = best
+            pf.write(ev.root, fam, "promote", v)
+            led.decision({"gate": "commit.promote", "tier": "commit", "result": "pass", "why": ver.why, "family": fam,
+                          "subject": f"{fam}@v{v}", "num": ver.num})
+            forward(f"{fam}@v{v}", "good", "commit.promote", ver.why)
+            ev.store.event("PROMOTE", fam, ev.now, variant=f"{fam}@v{v}", replaced=f"{fam}@v{champ}", why=ver.why)
+            done.append(f"promoted {fam}@v{v}")
     return "evolver: " + ", ".join(done) if done else None

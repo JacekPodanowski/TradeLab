@@ -1,6 +1,6 @@
 # TSF: Trading Strategy Format, v1.1
 
-**TSF 1.1** (2026-09-29) adds optional blocks for staged entries, scores, higher-timeframe states, managed exits with enforced limits, rounding, golden tests and mirror symmetry. It came out of the exchange with the partner project ([z_inbox/](../z_inbox/README.md)). A `tsf: "1.0"` file stays valid as it is; set `tsf: "1.1"` to use the new blocks (§3.15). The engine that runs these files is `src/tradelab/strategy/`, and `tradelab validate` checks them.
+**TSF 1.1** (2026-09-29) adds optional blocks for staged entries, scores, higher-timeframe states, managed exits with enforced limits, rounding, golden tests and mirror symmetry. It came out of the exchange with the partner project ([docs/PARTNER.md](PARTNER.md)). A `tsf: "1.0"` file stays valid as it is; set `tsf: "1.1"` to use the new blocks (§3.15). The engine that runs these files is `src/tradelab/strategy/`, and `tradelab validate` checks them.
 
 TSF is a single YAML file (`*.tsf.yaml`) that fully describes one version of an intraday strategy.
 It is designed to be:

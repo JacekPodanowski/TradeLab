@@ -73,6 +73,6 @@ params: {rr: [2, 3, 5, 10]}       # a sweep only: `evolution.tune` params, value
 
 - Every run (version or variant × symbol × timeframe × period) goes through `backtest()`. A sweep also runs the version itself (`base`), and applies each value in the base params and in every override that sets it.
 - **Refused with its reason** (`results/jobs/<id>.md` says `REFUSED`): an unknown key or kind, a missing version, a symbol or timeframe it doesn't trade, a period reaching into the holdout, a param outside `evolution.tune` or a frozen strategy, more params than `max_changes_per_version`, more than 200 runs. Edit the file and it runs again (its content hash changed).
-- **The answer:** `results/jobs/<id>.md`: per variant and period (tracks pooled: N, R, mean R/trade ±95%), then every run (PF, max DD, `n<100`, `!` data warning). A pause checkpoints after each run (`data/research/jobs/state.json`).
+- **The answer:** `results/jobs/<id>.md`: per variant and period (tracks pooled: N, R, mean R/trade ±90%, and `screen ✓` when the gate `screen.job` says it's worth a closer look), then every run (PF, max DD, `n<100`, `!` data warning). A pause checkpoints after each run (`data/research/jobs/state.json`).
 - **Multiple testing:** every sweep variant is appended to `data/research/jobs/variants.jsonl`, which the evolver counts in its total ([EVOLUTION.md](EVOLUTION.md)); the BRIEF's `JOBS` line shows answered, refused and waiting jobs and the variants tried.
 - `tradelab research jobs` lists them; `tradelab research job <id>` runs one now in the foreground.

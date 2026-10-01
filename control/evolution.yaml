@@ -1,11 +1,10 @@
-# Evolution and analysis rules (docs/EVOLUTION.md). Editable by you and the Manager.
+# Evolution limits (docs/EVOLUTION.md). Editable by you and the Manager.
 
 enabled: true
 
 limits:
   max_variants_per_family: 10   # then the family needs review (prune) before new variants
   max_active_per_family: 3      # champion + challengers trading at the same time
-  min_trades_parent: 100        # floor: closed trades on parent before a child can be created (plus the evidence rule below)
   cooldown_trading_days: 5      # between new variants in one family
   max_new_per_day: 3            # across all families
   max_changes_per_version: 2
@@ -21,29 +20,10 @@ specialize:                     # create ADJUSTED strategies <base>_<tag>
   max_new_per_week: 1
   handover: true                # general stops trading a symbol once its adjusted version wins on it
 
-findings:
-  min_segment_trades: 15
-  min_effect_r: 0.15
-  fdr_q: 0.10                   # Benjamini-Hochberg, counted over EVERY variant ever tried in the family, not per report
+# The statistics (the evidence rule, findings, out of sample, neighbours, promote, retire) live in
+# control/evidence.yaml since 2026-09-30: every decision is a named gate there (docs/EVIDENCE.md).
 
-evidence:                       # partner decision 2026-09-29: act on the standard error, not on a trade count alone
-  min_detectable_r: 0.10        # a change needs a CI that separates it from the parent by this much
-
-validation:                     # walk-forward backtest a candidate must pass
+validation:                     # the walk-forward window (the thresholds are the gate decide.evolver_oos)
   holdout_months: 6             # the last 6 months: never seen by any evolver step; the final exam before demo
   history_months: 12
   oos_fraction: 0.30
-  min_e_improvement_r: 0.05
-  min_trade_ratio: 0.60
-  max_dd_worsening: 0.20
-  neighbours_must_be_positive: true
-
-promotion:
-  min_live_trades: 100
-  p_better: 0.80
-  bootstrap_samples: 5000
-
-retirement:
-  min_live_trades: 30           # stays low: retiring a loser early is the safe direction (the CI rule still applies)
-  ci: 0.90                      # retire when the upper bound of the E confidence interval < 0
-  max_dd_r: -15

@@ -42,7 +42,7 @@ def write_report(root: Path, f: dict, status: str, results: dict, extra: dict | 
     lines += ["## Event study", "",
               "Excess = the move to the horizon's close in the claimed direction, in ATR, minus the baseline's move "
               "(bars of the same track at the same local hour and ATR tercile of that hour in the year). Day-clustered errors.", "",
-              "| group | events | days | excess ATR | 95% CI | p |", "|---|---|---|---|---|---|",
+              "| group | events | days | excess ATR | 90% CI | p |", "|---|---|---|---|---|---|",
               _row("**all**", m)]
     for key in ("by_regime", "by_side", "by_half", "by_track"):
         for name, s in sorted(extra[key].items()):
@@ -50,7 +50,7 @@ def write_report(root: Path, f: dict, status: str, results: dict, extra: dict | 
     h = extra["hits"]
     lines += ["",
               f"Reached {c['move_atr']} ATR: {_pct(results.get('hit'))} of events vs {_pct(results.get('baseline_hit'))} "
-              f"baseline (excess {_n(h['mean'])}, 95% CI {_ci(h)})"
+              f"baseline (excess {_n(h['mean'])}, 90% CI {_ci(h)})"
               + (f"; claimed {c['probability']:.0%}." if c.get("probability") is not None else "."),
               f"FDR: p {_p(m.get('p'))}, BH q {_p(extra['q'])} over {extra['m']} tests (every formation ever tested, "
               "the untested at p = 1).",
@@ -64,7 +64,7 @@ def write_report(root: Path, f: dict, status: str, results: dict, extra: dict | 
         s = bt["summary"]
         pf = "-" if s["pf"] is None else f"{s['pf']:.2f}"
         lines += [f"The claim as a trade (1-ATR stop, target {c['move_atr']} ATR, closed at the horizon), after costs: "
-                  f"{s['n']} trades, E {_n(s['e'])}R, 95% CI {_ci({'ci_lo': s['ci_lo'], 'ci_hi': s['ci_hi']})}, "
+                  f"{s['n']} trades, E {_n(s['e'])}R, 90% CI {_ci({'ci_lo': s['ci_lo'], 'ci_hi': s['ci_hi']})}, "
                   f"PF {pf}, total {s['total_r']:+.1f}R.", "",
                   "| track | trades | R | PF | skipped | data |", "|---|---|---|---|---|---|"]
         for cell in bt["cells"]:
@@ -89,10 +89,10 @@ def write_index(root: Path, data: Path | None = None) -> Path:
              " · ".join(f"{k} {v}" for k, v in sorted(counts.items(), key=lambda kv: ORDER.get(kv[0], 9))), "",
              "Excess = the move in the claimed direction vs the baseline, in ATR; q = Benjamini-Hochberg over every "
              "test ever run. Backtest = the claim as a trade after costs. Rules: src/tradelab/formations/run.py.", "",
-             "| formation | status | events | excess ATR | 95% CI | q | backtest E | why |", "|---|---|---|---|---|---|---|---|"]
+             "| formation | status | events | excess ATR | 90% CI | q | backtest E | why |", "|---|---|---|---|---|---|---|---|"]
     for _, _, p, f in items:
         r = f.get("results") or {}
-        ci = r.get("ci95") or [None, None]
+        ci = r.get("ci") or r.get("ci95") or [None, None]   # ci95: results before 2026-09-30
         bt = r.get("backtest") or {}
         name = f"[{f['id']}]({f['id']}.md)" if r.get("report") else f["id"]
         lines.append(f"| {name} | {f['status']} | {r.get('events', '-')} | {_n(r.get('excess_atr'))} | "

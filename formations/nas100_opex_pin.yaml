@@ -24,4 +24,16 @@ detect:
   long:  "nth_weekday(3, fri) and time_is(\"10:30\") and rth.open - rth.close > $dev_atr * atr"
   short: "nth_weekday(3, fri) and time_is(\"10:30\") and rth.close - rth.open > $dev_atr * atr"
 claim: {horizon: "3h", direction: with, move_atr: 1.0}
-status: untested
+status: rejected
+results:
+  tested: '2026-10-01'
+  period: 2016-04 .. 2026-04
+  events: 143
+  excess_atr: -0.987
+  ci95: [-1.653, -0.321]
+  p: 0.00419
+  q: 0.0657
+  hit: 0.657
+  baseline_hit: 0.739
+  why: 'no edge: excess -0.99 ATR, 95% CI top -0.32 < 0.1'
+  report: results/formations/nas100_opex_pin.md

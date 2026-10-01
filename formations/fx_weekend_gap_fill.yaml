@@ -24,4 +24,17 @@ detect:
   long:  "weekday_in(sun) and time_is(\"17:10\") and pd.close - close > $min_gap_atr * atr_d"
   short: "weekday_in(sun) and time_is(\"17:10\") and close - pd.close > $min_gap_atr * atr_d"
 claim: {horizon: "1d", direction: with, move_atr: 1.0, probability: 0.6}
-status: untested
+status: needs_more_data
+results:
+  tested: '2026-10-01'
+  period: 2016-04 .. 2026-04
+  events: 321
+  excess_atr: -0.052
+  ci95: [-1.394, 1.29]
+  p: 0.93937
+  q: 1.0
+  hit: 0.956
+  baseline_hit: 0.951
+  claimed_hit: 0.6
+  why: 'inconclusive: excess -0.05 ATR, q 1.000'
+  report: results/formations/fx_weekend_gap_fill.md
