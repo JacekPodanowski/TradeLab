@@ -189,6 +189,10 @@ def test_the_analyzer_lists_a_clear_losers_flip(tmp_path):
     csv_text = A.judged_csv(judged)
     assert csv_text.splitlines()[0] == ",".join(A.INVERT_COLS) and csv_text.splitlines()[1].startswith("bt@v1,3Y,as_is,300,")
     assert A.brief_line([], []) == "INVERT  -"
+    judged = []                                          # a 10Y column with one of two tracks isn't the version
+    two = [cell, {**cell, "symbol": "GBPUSD"}, {**cell, "period": "10Y", "trade_log": log[:120]}]
+    A.strategy_candidates(root, tmp_path / "data", two, judged)
+    assert [(j["period"], j["n"]) for j in judged] == [("3Y", 600)]
 
 
 def test_formations_pointing_the_other_way_are_listed_until_their_inverse_is_tested(tmp_path):

@@ -28,7 +28,7 @@ The permission check stopped T-38 mid-way: it treats commands against the Trader
 
 ## Current
 
-2026-10-01: the cloud session did every agent task (T-23, T-25, T-26, T-22, T-27, T-09, T-15, T-14), one batch at a time, and merged them into `main`. What needs the Lab's data, Docker or the Trader is below under **Local agent**. The local agent did T-32, T-36, T-40, T-28 and T-37 the same day. `data/` stays on the PC (publishing it was refused by the permission check as a possible credential leak; `data/lab/` holds the account login), so the Lab now writes what cloud tasks need into `results/` (T-43: BACKFILL.md's Costs section, EVOLVER.md, data/invert.csv, LAB.md's CPU line), and T-41 is done from the published grids. Every remaining cloud task (T-44, T-29, T-12, T-13, T-30, T-31) waits for the Lab's next publishes or runs: see Later. Only T-45 (a Trader rebuild for the reconnect fix) and T-38 need the PC.
+2026-10-01: the cloud session did every agent task (T-23, T-25, T-26, T-22, T-27, T-09, T-15, T-14), one batch at a time, and merged them into `main`. What needs the Lab's data, Docker or the Trader is below under **Local agent**. The local agent did T-32, T-36, T-40, T-28 and T-37 the same day. `data/` stays on the PC (publishing it was refused by the permission check as a possible credential leak; `data/lab/` holds the account login), so the Lab now writes what cloud tasks need into `results/` (T-43: BACKFILL.md's Costs section, EVOLVER.md, data/invert.csv, LAB.md's CPU line), and T-41 is done from the published grids. Every remaining cloud task (T-12, T-13, T-30, T-31) waits for the Lab's next publishes or runs: see Later. Only T-45 (a Trader rebuild for the reconnect fix) and T-38 need the PC.
 
 ### Local agent
 
@@ -50,21 +50,6 @@ Done: one History line for T-38 (placed, expired or replaced, cancelled at the b
 **Waits for:** the owner (For you): on 2026-10-01 the permission check refused the Trader commands after step 1; everything was rolled back. The Trader already runs T-34's code (rebuilt 14:46 UTC).
 
 ## Later
-
-### T-44 · Check the Lab's first publish of T-43's summaries
-Cloud, on `main` (read `results/`). After T-43's merge the Lab pulls it, its workers restart on the new code, and the research worker writes BACKFILL.md at once; the hourly publish brings it in.
-1. `results/LAB.md`: the research worker runs T-43's commit, and the line `research CPU: backfill 4 … · evolver 4 …`.
-2. `results/BACKFILL.md` has `## Costs` (old costs beside v2 per version and period) and its re-gated lists: add one line to the day's journal naming the newly skipped and newly promising 5Y/10Y tracks (T-41 gave them per family only).
-3. `results/EVOLVER.md` exists: the search the evolver started after the rerun (donchian_trend@v1 at 15:45 UTC) and, once a search is done, its `from cells` > 0 (T-41's last check: the parent's trades came from the backfill's 3Y cells).
-4. `results/data/invert.csv` after the next BRIEF (every 4 h): one row per invertible version.
-If a file is missing, read the Lab's log through the local agent (a small Local task). Done: one History line. SMALL.
-Note 2026-10-01 17:21 UTC: steps 1–3 pass (all three workers on dcc5e1c with the CPU line; Costs section with 13 newly skipped tracks, 0 newly promising, named in the journal; EVOLVER.md: donchian_trend's search used 7 backfill cells, vwap_reversion's 8). Only step 4 is left.
-**Blocked by:** the next BRIEF (19:45 UTC) writing `results/data/invert.csv`.
-
-### T-29 · The inverter's first real case: pdh_pdl_sweep (closes T-22)
-Cloud. Its backfill cells are rerun under costs v2 (they carry `cost_r`). Read pdh_pdl_sweep@v1's row in `results/data/invert.csv` (T-43: every version the screen judged, passed or not; it is judged on its `no_manage` shadow because it has a break-even). The 15:45 UTC BRIEF's INVERT line listed only formations, so it didn't pass: one paragraph in `research/journal/<date>.md` with the gate's numbers (n, E, the interval's top `hi`, costs per trade, the flip −hi − 2·costs against the 0.05R margin) and which step stopped it. If it does pass (a later BRIEF lists it): `tradelab strategy invert pdh_pdl_sweep@v1 --drop-management`, `tradelab validate`, merge it; the Lab's backfill tests the new family by itself.
-Done: one History line for T-29 with the numbers. SMALL.
-**Blocked by:** the first BRIEF after T-43's merge (it writes `results/data/invert.csv`).
 
 ### T-12 · Review the Formationer's first full pass
 
@@ -116,6 +101,8 @@ Done: one History line for T-31 with what was dropped, specialized or refused (a
 
 ## History
 
+2026-10-01 · T-29 · SMALL · DONE (cloud) · pdh_pdl_sweep not inverted: 3Y no_manage n 3,219, E −0.14R, 90% high −0.09R, costs 0.15R a trade, flip −0.22R < 0.05R (flat signal, the costs are the loss); the 5 other invertible versions fail too; the screen now judges the longest period holding all of a version's tracks
+2026-10-01 · T-44 · SMALL · DONE (cloud) · the Lab's first publish of T-43's summaries: LAB.md CPU line, BACKFILL.md Costs (13 newly skipped, 0 newly promising), EVOLVER.md (searches use the backfill cells: 7 and 8), data/invert.csv (6 versions)
 2026-10-01 · T-46 · SMALL · DONE (cloud; Trader rebuild: T-45) · a broker socket that drops mid-step is a reconnect (`BROKER_DISCONNECTED` → drop → `BROKER_CONNECTED`, the gap noted), not a `LOOP_ERROR` that set the BRIEF's STATUS error and woke the Manager; tools audit A-03/A-11 and IDEAS I-011/I-012 moved to History
 2026-10-01 · T-41 · SMALL · DONE (cloud) · costs v1 → v2 from the published grids: 3Y −0.069 → −0.074R/tr overall, up to −0.02R on the overnight holders (donchian, supertrend), no family changed sign; 5Y now skipped on donchian, ema_pullback, london_breakout_au, vwap_reversion (partly the new screen.backfill gate); evolver searching again after the rerun; TL-3 #1 got the comparison
 2026-10-01 · T-43 · MEDIUM · DONE (cloud; first publish: T-44) · the Lab writes what cloud tasks need into results/: BACKFILL.md's Costs section (old costs beside new, re-gated tracks), EVOLVER.md after each evolver step, data/invert.csv (every version the invert screen judged), LAB.md's CPU line; a failed 5Y/10Y cell retries only behind an open 3Y gate
@@ -124,6 +111,4 @@ Done: one History line for T-31 with what was dropped, specialized or refused (a
 2026-10-01 · T-40 · SMALL · DONE (local) · costs-v2 rerun of 152 stale cells in ~60 min (≈150 cells/h, 6 then 4 side by side, ~580% CPU at 6, memory steady), 1Y/3Y done, evolver no longer waits; 4 old BTCUSD 10Y failures (adx on months before BTC's first bar) fixed and retried; `*.costs_v1.json` kept; no inverse formation yet (inside_bar_breakout's inverse passed decide, backtest running)
 2026-10-01 · T-36 · SMALL · DONE (local) · Docker suite green (680), first publish (results/LAB.md), publish+pull on; a remote push reached all 3 workers in 4 min 23 s; straight log, ahead/behind 0, no GIT_FAILED; fixed LAB.md committing every hour (names the last src/ change); backfill+evolver now 4 workers (owner)
 2026-10-01 · T-32 · SMALL · DONE (local) · mailbox renumbered (TL-1, TL-2, TB-1) and pushed, no new letter from the partner, TB-1 marked read; status: no draft, next TL-3, TL-2 unread by them
-2026-10-01 · T-42 · SMALL · DONE (owner: "try to invert formations") · a formation moving against its claim (decide.formation on the negated excess, same trial) is rejected "moves the other way" and its inverse is tested in the same step (mini-backtest after costs) → formations/<id>_inverse.yaml; the INVERT screen read `ci95` only (never listed a formation): fixed
-2026-10-01 · T-39 · MEDIUM · DONE (cloud; Lab start T-40) · the backfill reruns cells of an older cost model (stale: fresh dates, old file kept, 5Y/10Y re-gated, `backfill.rerun_old_costs`), fresh cells 6 side by side through the evolver's pool (same numbers, tested), the evolver waits for the 1Y/3Y rerun, the analyzer reads only current-cost cells; I-013: the Formationer's regime from the previous 60 trading days only, old-study verdicts re-tested
 
