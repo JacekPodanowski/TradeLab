@@ -1,9 +1,12 @@
 """The evolver's search: one family, one parent, one history window, one backtest per step (docs/EVOLUTION.md §4).
 
-    window   the last `validation.history_months` before the holdout (never the 6 sealed months):
-             in-sample (IS) = the first 70%, out-of-sample (OOS) = the most recent 30%
+    window   the last `validation.history_months` (36) before the holdout (never the 6 sealed months):
+             in-sample (IS) = the first 70%; out of sample (OOS) = the most recent 30%, in `folds` (3) walk-forward
+             folds, each starting `embargo_days` after its boundary
     parent   the family's champion, backtested on IS over every active track, pooled
-             → the gate decide.evolver_parent (≥ 100 trades; control/evidence.yaml, docs/EVIDENCE.md)
+             → the gate decide.evolver_parent (≥ 100 trades; control/evidence.yaml, docs/EVIDENCE.md). Its
+             trades come from the backfill's cell of the same period (3Y = these 36 months) when that cell's
+             continuous run splits exactly like separate runs would (`from_cell`), else it is backtested
     screen   with enough candidates, successive halving (screen.evolver): every candidate on the first part of
              IS, the best 1/eta go on to the full IS; the rest count as tests that can't be findings
     candidates  every single change inside `evolution` (an optional filter on, a tune param ±1 step) on IS;
@@ -13,11 +16,14 @@
     combo    the best two findings together (when max_changes_per_version allows 2), also a variant tried
     neighbours  decide.evolver_neighbours: a tuned value's neighbours (±1 step) must be positive too
     OOS      decide.evolver_oos: parent vs the one finalist, E better by min_e_improvement, enough trades,
-             drawdown at most max_dd_worsening worse
+             drawdown at most max_dd_worsening worse, on the pooled OOS trades and in at least 2 of the 3 folds
+             (every fold's test is a row in the registry)
     deploy   strategies/<family>/v<N+1>.tsf.yaml (origin: lab, lineage), `tradelab validate`, CHANGELOG.md
 
 A search is refused at the first rule it fails, with the reason in events.jsonl. The limits (cap, active,
-cooldown, per day) are checked when a search starts and again before a file is written.
+cooldown, per day) are checked when a search starts and again before a file is written. One step runs one batch
+of backtest units (`parallel.workers` side by side, pool.py), then returns, so the worker's rotation and `stop`
+keep working.
 """
 from __future__ import annotations
 
@@ -30,11 +36,12 @@ from pathlib import Path
 import yaml
 
 from ..backtest.engine import COSTS_V
-from ..research.backfill import HOLDOUT_MONTHS, add_months, month_start
+from ..research.backfill import HOLDOUT_MONTHS, PERIODS, add_months, month_start
 from ..strategy.spec import SpecError, load, tracks
 from ..symbols import active_symbols, is_active
 from ..evidence import EVIDENCE_V, Ledger, Sample, gate
 from ..evidence.methods.basic import keep_count
+from . import pool
 from . import portfolio as pf
 from . import variants as V
 from .stats import difference, pooled
@@ -110,12 +117,23 @@ class Evolver:
         return int(c[1:]) if c[1:].isdigit() and int(c[1:]) in active else active[0]
 
     def window(self) -> dict:
-        """IS and OOS inside the last history_months before the holdout (at least the 6 sealed months)."""
+        """IS and OOS inside the last history_months before the holdout (at least the 6 sealed months); OOS in
+        `folds` consecutive walk-forward folds, each starting `embargo_days` after its boundary (a trade opened
+        just before a boundary can't lean on the next fold; López de Prado 2018)."""
         end = add_months(month_start(self.now), -max(int(self.val.get("holdout_months") or 0), HOLDOUT_MONTHS))
         start = add_months(end, -int(self.val.get("history_months") or 12))
-        oos = end - (end - start) * float(self.val.get("oos_fraction") or 0.3)
-        oos = oos.replace(hour=0, minute=0, second=0, microsecond=0)
-        return {"start": start.isoformat(), "oos": oos.isoformat(), "end": end.isoformat()}
+        midnight = dict(hour=0, minute=0, second=0, microsecond=0)
+        oos = (end - (end - start) * float(self.val.get("oos_fraction") or 0.3)).replace(**midnight)
+        k, emb = max(1, int(self.val.get("folds") or 1)), timedelta(days=int(self.val.get("embargo_days") or 0))
+        cuts = [(oos + (end - oos) * i / k).replace(**midnight) for i in range(k)] + [end]
+        folds = [[(a + emb).isoformat(), b.isoformat()] for a, b in zip(cuts, cuts[1:])]
+        return {"start": start.isoformat(), "oos": oos.isoformat(), "end": end.isoformat(), "folds": folds}
+
+    def cell_period(self) -> str | None:
+        """The backfill period that covers exactly this window (36 months = 3Y), or None."""
+        months = int(self.val.get("history_months") or 12)
+        p = f"{months // 12}Y"
+        return p if months % 12 == 0 and p in PERIODS else None
 
     def tracks(self, doc: dict) -> list[list[str]]:
         act = active_symbols(self.root)
@@ -209,7 +227,8 @@ class Evolver:
         dur = round(time.time() - s["t0"], 1) if s.get("family") == fam and s.get("t0") else 0.0
         st.setdefault("done", {})[fam] = {"key": key, "at": self.now.isoformat(timespec="seconds"), "outcome": outcome,
                                           "why": why, "search": s.get("id"), "duration_s": dur,
-                                          "backtest_s": round(s.get("cpu_s", 0.0), 1), "backtests": s.get("units", 0)}
+                                          "backtest_s": round(s.get("cpu_s", 0.0), 1), "backtests": s.get("units", 0),
+                                          "from_cells": s.get("reused", 0)}
         if refuse:
             self.store.event("REFUSED", fam, self.now, search=s.get("id"), why=why, **kw)
         if s.get("family") == fam:
@@ -223,7 +242,7 @@ class Evolver:
         out = []
         for s, tf in trs:
             try:
-                doc = json.loads((base / f"{s}_{tf}_1Y.json").read_text(encoding="utf-8"))
+                doc = json.loads((base / f"{s}_{tf}_{self.cell_period() or '1Y'}.json").read_text(encoding="utf-8"))
             except (OSError, ValueError):
                 return None
             if doc.get("costs_v", 1) != COSTS_V:                    # measured with another cost model
@@ -253,33 +272,79 @@ class Evolver:
     def parent_doc(self, s: dict) -> dict:
         return load(self.root / s["path"])
 
+    def workers(self) -> int:
+        """`parallel.workers` in control/evolution.yaml: backtests side by side in one step (1 = one at a time)."""
+        return max(1, int((self.cfg.get("parallel") or {}).get("workers") or 1))
+
     def run_backtest(self, doc, symbol, tf, start, end):
+        fn, cache = self._runner(1)
+        return fn(doc, symbol, tf, start, end, cache=cache)
+
+    def _runner(self, n_jobs: int):
+        """(fn, cache) for pool.run: in a pool the children open their own cache (fn None = the real backtest)."""
+        real = self._backtest is None or getattr(self._backtest, "__module__", "") == "tradelab.backtest.run"
+        if self.workers() > 1 and n_jobs > 1:
+            return (None if real else self._backtest), None
         if self._backtest is None:
             from ..backtest.run import backtest
             self._backtest = backtest
-        if self.cache is None and self._backtest.__module__ == "tradelab.backtest.run":
+        if self.cache is None and real:
             from ..backtest.run import default_cache
             self.cache = default_cache(self.root, self.data)
-        return self._backtest(doc, symbol, tf, start, end, cache=self.cache)
+        return self._backtest, self.cache
 
-    def unit(self, s: dict, vid: str, sym: str, tf: str, period: str) -> None:
+    def period(self, s: dict, period: str) -> tuple[str, str]:
         w = s["window"]
-        a, b = {"is": (w["start"], w["oos"]), "oos": (w["oos"], w["end"]),
+        if period[:1] == "f" and period[1:].isdigit():
+            return tuple(w["folds"][int(period[1:]) - 1])
+        return {"is": (w["start"], w["oos"]), "oos": (w["oos"], w["end"]),
                 "short": (w["start"], s.get("short_end") or w["oos"])}[period]
+
+    def _prepare(self, s: dict, vid: str, sym: str, tf: str, period: str):
+        """(doc, start, end, key, the result if already known): from an earlier run, or for the parent from the
+        backfill's cell when it splits exactly (`segment`)."""
+        a, b = self.period(s, period)
         doc = V.apply(self.parent_doc(s), s["variants"][vid]["changes"])
         key = V.fingerprint([doc, sym, tf, a, b, COSTS_V])           # a new cost model never reuses old results
         res = self.store.run(key)
+        if res is None and vid == "P":
+            res = self.from_cell(s, sym, tf, a, b)
+            if res is not None:
+                self.store.keep_run(key, res)
+                s["reused"] = int(s.get("reused") or 0) + 1
+        return doc, a, b, key, res
+
+    def _keep(self, key: str, out: dict) -> dict:
+        f = out.get("trade_fields") or ["open", "exit", "side", "r"]
+        ie, ir = f.index("exit"), f.index("r")
+        res = {"trades": [[row[ie], row[ir]] for row in out.get("trade_log") or []], "n": out.get("trades"),
+               "data_warning": out.get("data_warning")}
+        self.store.keep_run(key, res)
+        return res
+
+    def unit(self, s: dict, vid: str, sym: str, tf: str, period: str) -> None:
+        """One unit, here (the batch in advance() does the same for several at once)."""
+        doc, a, b, key, res = self._prepare(s, vid, sym, tf, period)
         if res is None:
             t = time.time()
             out = self.run_backtest(doc, sym, tf, datetime.fromisoformat(a), datetime.fromisoformat(b))
             s["cpu_s"] = s.get("cpu_s", 0.0) + time.time() - t
-            f = out.get("trade_fields") or ["open", "exit", "side", "r"]
-            ie, ir = f.index("exit"), f.index("r")
-            res = {"trades": [[row[ie], row[ir]] for row in out.get("trade_log") or []], "n": out.get("trades"),
-                   "data_warning": out.get("data_warning")}
-            self.store.keep_run(key, res)
+            self._keep(key, out)
         s["results"][f"{vid}|{sym}|{tf}|{period}"] = key
         s["units"] += 1
+
+    def from_cell(self, s: dict, sym: str, tf: str, a: str, b: str) -> dict | None:
+        """The parent's trades over [a, b) from the backfill cell of this window's period, or None."""
+        per = self.cell_period()
+        if per is None:
+            return None
+        fam, ver = s["parent"].split("@v")
+        try:
+            cell = json.loads((self.data / "research" / "backfill" / fam / f"v{ver}" / f"{sym}_{tf}_{per}.json")
+                              .read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return None
+        return segment(cell, a, b)
 
     def trades(self, s: dict, vid: str, period: str) -> list[tuple[str, float]]:
         out = []
@@ -296,23 +361,59 @@ class Evolver:
         if s.get("costs_v") != COSTS_V:                         # the cost model changed mid-search: never mix
             st["search"] = None
             return f"evolver: {s['id']} {s['parent']} dropped (cost model changed); it starts again"
+        if "folds" not in s["window"]:                          # a search from before T-15's walk-forward folds
+            st["search"] = None
+            return f"evolver: {s['id']} {s['parent']} dropped (the window now has walk-forward folds); it starts again"
         if s["todo"]:
-            vid, sym, tf, period = s["todo"][0]
-            try:
-                self.unit(s, vid, sym, tf, period)
-            except SpecError as e:
-                if vid == "P":
-                    return self._done(st, fam, s["key"], "error", f"the parent doesn't run: {e}", refuse=True)
-                s["variants"][vid]["invalid"] = str(e)
-                s["todo"] = [x for x in s["todo"] if x[0] != vid]
-                return f"evolver: {s['id']} variant {vid} skipped: {e}"
-            except Exception as e:                            # no bars, a broken cache: try again next window
-                log.exception("evolver backtest")
-                return self._done(st, fam, s["key"], "error", f"{type(e).__name__}: {e}"[:200], refuse=True)
-            s["todo"].pop(0)
-            left = len(s["todo"])
-            return f"evolver: {s['id']} {s['parent']} {s['stage']} {vid} {sym}@{tf} {period} ({left} left in stage)"
+            return self._batch(st, s)
         return getattr(self, f"_after_{s['stage']}")(st, s)
+
+    def _batch(self, st: dict, s: dict) -> str:
+        """The next `workers` units of the stage, side by side (pool.py); results kept in the order of the todo
+        list, so a batch gives exactly what the same units give one at a time."""
+        fam = s["family"]
+        batch = [list(x) for x in s["todo"][: self.workers()]]
+        prepared, jobs = [], []
+        for item in batch:
+            vid, sym, tf, period = item
+            try:
+                doc, a, b, key, res = self._prepare(s, vid, sym, tf, period)
+            except SpecError as e:
+                prepared.append((item, None, None, ("spec", str(e), 0.0)))
+                continue
+            if res is None:
+                prepared.append((item, key, len(jobs), None))
+                jobs.append((doc, sym, tf, a, b))
+            else:
+                prepared.append((item, key, None, ("known", res, 0.0)))
+        fn, cache = self._runner(len(jobs))
+        outs = pool.run(jobs, self.workers(), fn=fn, cache=cache, root=self.root, data=self.data)
+        skipped = []
+        for item, key, j, got in prepared:
+            vid, sym, tf, period = item
+            if s["variants"][vid].get("invalid"):
+                continue                                        # skipped earlier in this batch
+            kind, res, sec = got if got is not None else outs[j]
+            if kind == "spec":
+                if vid == "P":
+                    return self._done(st, fam, s["key"], "error", f"the parent doesn't run: {res}", refuse=True)
+                s["variants"][vid]["invalid"] = res
+                s["todo"] = [x for x in s["todo"] if x[0] != vid]
+                skipped.append(f"{vid} ({res})")
+                continue
+            if kind == "error":                                 # no bars, a broken cache: try again next window
+                log.warning("evolver backtest %s %s@%s %s: %s", vid, sym, tf, period, res)
+                return self._done(st, fam, s["key"], "error", str(res)[:200], refuse=True)
+            if kind == "ok":
+                s["cpu_s"] = s.get("cpu_s", 0.0) + sec
+                self._keep(key, res)
+            s["results"][f"{vid}|{sym}|{tf}|{period}"] = key
+            s["units"] += 1
+            s["todo"].remove(item)
+        left = len(s["todo"])
+        what = f"{len(jobs)} backtest(s)" + (f", {len(batch) - len(jobs) - len(skipped)} known" if len(batch) > len(jobs) else "")
+        return (f"evolver: {s['id']} {s['parent']} {s['stage']} {what} ({left} left in stage)"
+                + (f"; skipped {', '.join(skipped)}" if skipped else ""))
 
     def _add(self, s: dict, vid: str, changes: list[dict], role: str, period: str = "is") -> None:
         s["variants"][vid] = {"changes": changes, "role": role}
@@ -482,25 +583,51 @@ class Evolver:
         if not ver:
             return self._done(st, s["family"], s["key"], "refused", f"lucky spike: {V.label(fin['changes'])}, {ver.why}",
                               refuse=True, variant=s["parent"])
-        s["todo"] += [["P", sym, tf, "oos"] for sym, tf in s["tracks"]]
-        s["todo"] += [[s["finalist"], sym, tf, "oos"] for sym, tf in s["tracks"]]
+        for per in self.fold_periods(s):
+            s["todo"] += [["P", sym, tf, per] for sym, tf in s["tracks"]]
+            s["todo"] += [[s["finalist"], sym, tf, per] for sym, tf in s["tracks"]]
         s["stage"] = "oos"
-        return f"evolver: {s['id']} neighbours ok; out-of-sample queued"
+        return f"evolver: {s['id']} neighbours ok; out of sample queued ({len(self.fold_periods(s))} folds)"
+
+    @staticmethod
+    def fold_periods(s: dict) -> list[str]:
+        return [f"f{i}" for i in range(1, len(s["window"]["folds"]) + 1)]
 
     def _after_oos(self, st, s) -> str:
+        """decide.evolver_oos on the pooled OOS trades, with the folds' own results (each fold: the gate's `oos`
+        step on that fold alone; every fold is a row in the registry)."""
+        from ..evidence.gates import Ctx
+        from ..evidence.methods import METHODS
         fin = s["variants"][s["finalist"]]
-        new, old = self.trades(s, s["finalist"], "oos"), self.trades(s, "P", "oos")
+        g = self.g("decide.evolver_oos")
+        oos_p = next((dict(p) for m, p in g.steps if m == "oos"), None)
+        new, old, fold_ok = [], [], []
+        at = self.now.isoformat(timespec="seconds")
+        for i, per in enumerate(self.fold_periods(s), 1):
+            fn, fo = self.trades(s, s["finalist"], per), self.trades(s, "P", per)
+            new, old = new + fn, old + fo
+            a, d = pooled(fn), difference(fn, fo)
+            step = METHODS["oos"](Sample.trades(fn, base=Sample.trades(fo)), oos_p, Ctx(num={})) if oos_p else None
+            fold_ok.append(bool(step and step.ok))
+            self.store.record({"at": at, "family": s["family"], "search": s["id"], "parent": s["parent"],
+                               "role": "oos_fold", "fold": i, "changes": fin["changes"],
+                               "window": {**s["window"], "fold": s["window"]["folds"][i - 1]}, "n": a["n"], "e": a["e"],
+                               "dd": a["dd"], "d": d["d"], "se": d["se"], "p": d["p"], "ok": fold_ok[-1],
+                               "why": step.why if step else "no oos step"})
+        new, old = sorted(new), sorted(old)
         a, b, d = pooled(new), pooled(old), difference(new, old)
         s["oos"] = {"n": a["n"], "n_parent": b["n"], "e_new": a["e"], "e_parent": b["e"], "dd_new": a["dd"],
-                    "dd_parent": b["dd"], "d": d["d"], "p": d["p"]}
-        self.store.record({"at": self.now.isoformat(timespec="seconds"), "family": s["family"], "search": s["id"],
+                    "dd_parent": b["dd"], "d": d["d"], "p": d["p"], "folds": fold_ok}
+        self.store.record({"at": at, "family": s["family"], "search": s["id"],
                            "parent": s["parent"], "role": "oos", "changes": fin["changes"], "window": s["window"],
-                           "n": a["n"], "e": a["e"], "dd": a["dd"], "d": d["d"], "se": d["se"], "p": d["p"]})
+                           "n": a["n"], "e": a["e"], "dd": a["dd"], "d": d["d"], "se": d["se"], "p": d["p"],
+                           "folds": fold_ok})
         ver = self.g("decide.evolver_oos").test(Sample.trades(new, base=Sample.trades(old)), family=s["family"],
-                                                subject=f"{s['id']}:{s['finalist']}")
+                                                subject=f"{s['id']}:{s['finalist']}", folds=fold_ok)
         if not ver:
+            marks = "".join("+" if x else "-" for x in fold_ok)
             return self._done(st, s["family"], s["key"], "refused", f"out of sample: {V.label(fin['changes'])}: "
-                              + ver.why, refuse=True, variant=s["parent"])
+                              + ver.why + f" (folds {marks})", refuse=True, variant=s["parent"])
         return self.deploy(st, s)
 
     # ---------------- deploy ----------------
@@ -524,3 +651,32 @@ class Evolver:
                          why=f"IS d {_r(fin['d'])}R p={fin['p']:.2g}; OOS E {_r(s['oos']['e_parent'])}→{_r(s['oos']['e_new'])}"
                              f" n={s['oos']['n']}", path=path)
         return self._done(st, fam, s["key"], "new", f"{name}: {V.label(fin['changes'])}")
+
+
+def segment(cell: dict, a: str, b: str) -> dict | None:
+    """The trades a separate backtest over [a, b) would give, taken from a backfill cell's continuous run, or None
+    when the split could differ. Measured 2026-10-01 (tests/unit/test_evolver.py): the engine warms up on a fixed
+    window of bars, so a run started inside the cell sees the same indicators; what differs is state carried over a
+    boundary. So: the cell's cost model, [a, b) inside the cell, no trade open across a (or b, where a separate run
+    would close it at the end), and none opened within a day of a: before it (a day's entry count and cooldowns
+    carry over), at it (a signal on the bar before a fills at a's open, and a separate run's warm-up never trades)
+    or just after it (a pending entry placed before a can fill later)."""
+    if cell.get("costs_v", 1) != COSTS_V:
+        return None
+    f = cell.get("trade_fields") or []
+    if not {"open", "exit", "r"} <= set(f) or not cell.get("start") or not cell.get("end"):
+        return None
+    io, ie, ir = f.index("open"), f.index("exit"), f.index("r")
+    A, B = datetime.fromisoformat(a), datetime.fromisoformat(b)
+    cs, ce = datetime.fromisoformat(cell["start"]), datetime.fromisoformat(cell["end"])
+    if not (cs <= A and B <= ce):
+        return None
+    rows = cell.get("trade_log") or []
+    for t in rows:
+        o, x = datetime.fromisoformat(t[io]), datetime.fromisoformat(t[ie])
+        if A > cs and (o < A <= x or A - timedelta(days=1) <= o < A + timedelta(days=1)):
+            return None
+        if B < ce and o < B < x:
+            return None
+    trades = [[t[ie], t[ir]] for t in rows if A <= datetime.fromisoformat(t[io]) < B]
+    return {"trades": trades, "n": len(trades), "data_warning": cell.get("data_warning"), "from_cell": True}

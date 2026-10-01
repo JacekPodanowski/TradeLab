@@ -65,6 +65,7 @@ gates:
     tier: decide
     steps:
       - {method: oos, min_e_improvement_r: {value: 0.05, min: 0.0, max: 0.20}, min_trade_ratio: {value: 0.60, min: 0.50, max: 0.90}, max_dd_worsening: {value: 0.20, min: 0.0, max: 0.50}}
+      - {method: folds, k: {value: 2, min: 2, max: 3}}          # T-15: the same oos rule in at least k of the 3 folds
   decide.formation:                     # the event study shows an edge (BH: the formations are one batch, and the
     tier: decide                        # ones never tested count as p = 1)
     steps:

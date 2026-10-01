@@ -164,9 +164,11 @@ def test_a_summary_sample_uses_the_per_trade_interval():
 def test_oos_neighbours_folds_halving_drawdown_any():
     base = Sample.trades(trades([0.0, 0.2] * 50))
     better = Sample.trades(trades([0.1, 0.3] * 45), base=base)
-    assert gate("decide.evolver_oos", ROOT).test(better, record=False)
+    assert gate("decide.evolver_oos", ROOT).test(better, folds=[True, False, True], record=False)
+    v = gate("decide.evolver_oos", ROOT).test(better, folds=[True, False, False], record=False)   # T-15: 2 of 3
+    assert not v and "1 of 3 folds" in v.why
     worse = Sample.trades(trades([0.0, 0.1] * 50), base=base)
-    assert "needs +0.05" in gate("decide.evolver_oos", ROOT).test(worse, record=False).why
+    assert "needs +0.05" in gate("decide.evolver_oos", ROOT).test(worse, folds=[True] * 3, record=False).why
     ng = gate("decide.evolver_neighbours", ROOT)
     assert ng.test(tuned=False, record=False)
     assert ng.test(tuned=True, neighbours=[("rr 2.0", 0.1)], parent_e=0.05, record=False)
@@ -298,6 +300,10 @@ def test_pbo_is_high_on_noise_and_low_on_a_planted_edge():
     edge["good"] = [x + 3.0 for x in noise["v0"]]
     assert pbo(edge)["pbo"] < 0.05
     assert pbo({"only": [1, 2, 3, 4]})["pbo"] is None
+    rnd = random.Random(4)                                     # T-15: 36 months merge into 16 blocks, fast
+    long = {f"v{i}": [rnd.gauss(0, 1) for _ in range(36)] for i in range(5)}
+    r = pbo(long)
+    assert r["blocks"] == 16 and r["splits"] == 12870 and 0 <= r["pbo"] <= 1
 
 
 def test_clopper_pearson_bounds():

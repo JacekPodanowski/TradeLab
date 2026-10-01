@@ -29,7 +29,7 @@ Every "is this real?" decision in TradeLab goes through this system: a backfill 
 - **Methods:**
   - the paired, day-clustered difference against the parent
   - the false-discovery rate over every test in the family: online FDR (LORD++) for the evolver, whose searches come as a stream; Benjamini–Hochberg for the formations and the analyzer's segments, which are tested as one batch
-  - out of sample: improvement ≥ 0.05R (the `folds` method, at least 2 of 3 walk-forward folds, is ready for T-15)
+  - out of sample: improvement ≥ 0.05R, pooled and in at least 2 of 3 walk-forward folds (the `folds` step, T-15)
   - neighbours positive
 - **Result:** a new version trades on the demo. The demo is free, so it serves as the confirmation.
 - **Settings:** this tier is easy to set (one block per gate in `control/evidence.yaml`) and **tunes itself** within the owner's bounds (§6): the evolver's FDR level α. The confidence level itself stays at 90% (your decision), so every interval in the reports keeps the same meaning.
@@ -95,7 +95,7 @@ Each method is a function registered by name (`src/tradelab/evidence/methods/`),
 - `neighbours`: a tuned value's ±1 step neighbours are positive too.
 - `mean`, `effect`, `ratio`, `oos`, `drawdown`, `bootstrap_better`: the plain checks (does it pay at all, a big enough effect, enough of the parent's trades, the out-of-sample thresholds, the drawdown limit, the old bootstrap).
 - `any`: passes when one of its sub-steps passes (retire = E clearly below 0, or the drawdown limit).
-- `folds`: k of n walk-forward folds pass out of sample, with an embargo gap at each fold boundary so an open position can't leak (López de Prado 2018). T-15 builds the folds; the method is ready.
+- `folds`: k of n walk-forward folds pass out of sample, with an embargo gap at each fold boundary so an open position can't leak (López de Prado 2018). Used by `decide.evolver_oos` since T-15 (3 folds, a 5-day embargo).
 - `halving`: successive halving across windows, keeping the best 1/η at each rung (Jamieson & Talwalkar 2016; Hyperband, Li et al. 2018).
 - `online_fdr`: LORD++ or SAFFRON. Each family has an alpha-wealth that every test spends and every discovery earns back, so a productive research line gets more room by itself and a barren one less, with the FDR still controlled over time (Foster & Stine 2008; Javanmard & Montanari 2018; Ramdas et al. 2018). This replaces `bh` in tier 2.
 - `sequential`: an always-valid confidence sequence (the asymptotic one of Waudby-Smith et al. 2021) on E, or on the difference to a base, clustered by day. It holds at every daily look, so it can be checked every day and stops as soon as the answer is clear. A fixed 90% interval checked every day is wrong several times more often than 10% (the test shows it). It replaces the bootstrap for promote and the fixed interval for retire (mSPRT, Johari et al. 2017; confidence sequences, Howard et al. 2021).
@@ -153,7 +153,7 @@ It is the trial count for `bh`, `online_fdr` and `dsr`, and the calibrator's inp
 - **Code:** `src/tradelab/evidence/`: `config.py` (the YAML, the bounds, tuned values), `gates.py` (`Sample`, `Verdict`, `gate()`), `methods/`, `ledger.py`, `stats.py`, `calibrate.py` (weekly in the research worker's rotation), `exam.py` (`tradelab research holdout family@vN --yes` runs it after the holdout cells).
 - **Callers:** the evolver (`search.py`: parent, screen, findings, neighbours, OOS; `lifecycle.py`: promote, retire, forward outcomes), the Formationer (`formations/run.py`), the analyzer (verdicts, the retire flag, segment findings, the BRIEF `EVIDENCE` line and SUMMARY's `EVIDENCE` section), the backfill's 5Y/10Y gate (`screen.backfill`), research jobs (`screen ✓`, `screen.job`).
 - **Data:** `data/evidence/ledger.jsonl` (trials, decisions, forward outcomes), `tuned.json` (the calibrator's values), `events.jsonl` (its moves), `calibrate.json` (its last run).
-- **Next:** T-15's folds into `decide.evolver_oos`; `cuped`; real-money results as a forward outcome source.
+- **Next:** `cuped`; real-money results as a forward outcome source.
 
 ## Sources
 
