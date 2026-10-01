@@ -373,10 +373,12 @@ def test_the_evolver_waits_while_the_rerun_runs_and_fresh_cells_go_in_batches(tm
     bf.entry(cells["1Y"]).update(state="done", summary={"r": 1.0, "trades": 50})       # cost model 1
     w = ResearchWorker(root, tmp_path / "data", bf, commit=False)
     assert w._plan("evolver", NOW) is None and "1 1Y/3Y backfill cells" in w.waiting["evolver"]
+    assert "**waits:** waits for 1 1Y/3Y backfill cells" in (root / "results" / "EVOLVER.md").read_text()   # T-43
     title, jid, _ = w._plan("backfill", NOW)
     assert title.startswith("backfill 2 cells side by side") and jid.startswith("batch:")   # 1Y (stale) + 3Y (new)
     bf.entry(cells["1Y"])["summary"] = {"r": 1.0, "trades": 50, "costs_v": 2}
     assert w._plan("evolver", NOW) is not None and "evolver" not in w.waiting
+    assert "**waits:** no" in (root / "results" / "EVOLVER.md").read_text()
     e = bf.entry(cells["3Y"])
     e.update(state="running", batch=True, period_start="x")                            # a batch cut off by a restart
     bf.save()
@@ -400,3 +402,35 @@ def test_a_batch_whose_process_dies_leaves_its_cells_for_one_by_one(tmp_path, mo
         e = bf.state["cells"][c.key]
         assert e["state"] == "empty" and "batch" not in e and not bf.fresh(c, NOW)    # next time alone, checkpointed
     assert [c.period for c in bf.queue(NOW)] == ["1Y", "3Y"]
+
+
+def test_backfill_md_shows_the_old_costs_beside_the_new_and_the_tracks_re_gated(tmp_path):
+    root = mini_repo(tmp_path, [("alpha", 1), ("beta", 1)])
+    bf = Backfill(root, tmp_path / "data", None, EngineV2(), results_dir=tmp_path / "results")
+    cells = {(c.family, c.period): c for c in discover(root)}
+    old = {("alpha", "1Y"): (6.0, 100), ("alpha", "3Y"): (9.0, 300), ("alpha", "5Y"): (5.0, 400),
+           ("alpha", "10Y"): (8.0, 800), ("beta", "1Y"): (-1.0, 50), ("beta", "3Y"): (-2.0, 200)}
+    for k, (r, n) in old.items():                                     # everything done under cost model 1
+        bf.entry(cells[k]).update(state="done", summary={"r": r, "trades": n})
+    assert "## Costs" in bf.write_summary(NOW).read_text()           # old cells alone: listed, nothing redone yet
+    for k, (r, n) in {("alpha", "1Y"): (-2.0, 100), ("alpha", "3Y"): (-3.0, 300), ("beta", "1Y"): (0.5, 50),
+                      ("beta", "3Y"): (4.0, 200)}.items():          # the rerun: alpha turns negative, beta positive
+        e = bf.entry(cells[k])
+        bf._retire(cells[k], e)
+        e.update(state="done", summary={"r": r, "trades": n, "costs_v": 2})
+    ch = bf.cost_change(NOW)
+    a3 = ch["rows"]["alpha@v1"]["3Y"]
+    assert (a3["old_r"], a3["old_n"], a3["new_r"], a3["new_n"], a3["redone"]) == (9.0, 300, -3.0, 300, 1)
+    a10 = ch["rows"]["alpha@v1"]["10Y"]
+    assert (a10["old_n"], a10["redone"], a10["cells"]) == (800, 0, 1)    # its old result, not run again (skipped)
+    rg = {k: [x[0] for x in v] for k, v in ch["regated"].items()}
+    assert rg == {"skipped": ["alpha@v1|EURUSD|H1"], "promising": ["beta@v1|EURUSD|H1"], "held": []}
+    text = bf.write_summary(NOW).read_text()
+    assert "| alpha@v1 | v1 +0.060R/tr n=100 → -0.020R/tr n=100 1/1 | v1 +0.030R/tr n=300 → -0.010R/tr n=300 1/1 |" in text
+    assert "1 newly skipped (they ran under the old costs), 1 newly promising (they never ran), 0 still held" in text
+    assert "- alpha@v1|EURUSD|H1: 3Y +0.030R/tr n=300 → -0.010R/tr n=300" in text
+    assert bf.state["cells"][cells[("alpha", "3Y")].key]["previous"]["sd_r"] is None   # kept from now on
+
+    bf.entry(cells[("alpha", "10Y")]).update(state="failed", attempts=1)     # a failed long cell behind a closed gate
+    assert bf.status(cells[("alpha", "10Y")], NOW) == "skipped" and cells[("alpha", "10Y")] not in bf.queue(NOW)
+    assert not Backfill(mini_repo(tmp_path / "x"), tmp_path / "d2", None, EngineV2()).cost_change(NOW)

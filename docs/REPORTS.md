@@ -36,6 +36,9 @@ results/
 ├── SUMMARY.md            nightly: leaderboard + flags + evolution + account
 ├── REVIEW.md             only the things that need a decision (agent or you)
 ├── HEALTH.md             uptime, sleep gaps, reconnects, errors grouped
+├── BACKFILL.md           the research worker: the backfill grid (+ after a cost model change: old costs beside new)
+├── EVOLVER.md            the research worker, after each evolver step: searches, events, OOS folds (T-43)
+├── LAB.md                lab-sync: the code each Lab worker runs, git switches, CPU (GITHUB.md §5)
 ├── families/
 │   └── london_breakout.md   lineage, variant comparison, best/worst segments, MFE/MAE, skips
 ├── charts/               <family>_equity.svg (cumulative R per variant), <family>_hours.svg (E by hour × weekday); SVG, dark theme
@@ -43,7 +46,9 @@ results/
 ├── data/
 │   ├── trades.csv        one row per trade, compact columns (for deep dives)
 │   ├── variants.csv
-│   └── findings.csv
+│   ├── backtests.csv
+│   ├── findings.csv
+│   └── invert.csv        every version the invert screen judged (written every run)
 └── history/
     └── 2026-W40/         weekly frozen copy
 ```
@@ -71,7 +76,7 @@ HEALTH  gaps 0 | reconnects 0 | errors 0
 DATA    last Trader row 15:30 | trades 612 | open 6
 ```
 
-`INVERT` (only when there is one) lists the versions and formations that pass `screen.invert` / `screen.invert_formation` ([EVIDENCE.md §2](EVIDENCE.md)); a new one adds a `WHY` line once. `(no_manage)` = judged on the no_manage shadow, for `strategy invert --drop-management`. A backtest cell carries `cost_r` (the round-trip costs per trade in R) since T-22; older cells show no candidates until rerun.
+`INVERT` (only when there is one) lists the versions and formations that pass `screen.invert` / `screen.invert_formation` ([EVIDENCE.md §2](EVIDENCE.md)); a new one adds a `WHY` line once. `(no_manage)` = judged on the no_manage shadow, for `strategy invert --drop-management`. A backtest cell carries `cost_r` (the round-trip costs per trade in R) since T-22; older cells show no candidates until rerun. `data/invert.csv` (every run, T-43) lists every version the gate judged, passed or not: `variant,period,mode,n,e,hi,cost_r,flip_r,passed,why` (`flip_r` = −hi − 2·cost_r, shown even when the interval already stopped the gate).
 
 `FORMS` counts the formations by verdict (the Formationer, [AI_TEAM.md](AI_TEAM.md#formationer-python-tool-formerly-the-patterner)); a formation confirmed in the window adds a `WHY` line.
 

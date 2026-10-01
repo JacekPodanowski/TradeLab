@@ -210,10 +210,20 @@ class ResearchWorker:
             if self.backfill.engine is not None and backfill_settings(self.root)["evolver_waits"]:
                 left = self.backfill.rerun_left(now)
                 if left:                                 # its parents' trades come from these cells: no work twice
-                    self.waiting["evolver"] = f"waits for {left} 1Y/3Y backfill cells to run under the current cost model"
+                    why = f"waits for {left} 1Y/3Y backfill cells to run under the current cost model"
+                    if self.waiting.get("evolver") != why:
+                        self.waiting["evolver"] = why
+                        self._evolver_report()
                     return None
-            self.waiting.pop("evolver", None)
-            return "evolver step", "evolver", lambda: module.step(self.root, self.data, self.stop_job)
+            if self.waiting.pop("evolver", None):
+                self._evolver_report()
+
+            def run_evolver():
+                try:
+                    return module.step(self.root, self.data, self.stop_job)
+                finally:
+                    self._evolver_report()
+            return "evolver step", "evolver", run_evolver
         return "Formationer step", "formations", lambda: module.step(self.root, self.data, self._cache(), self.stop_job)
 
     def _start_next(self, now: datetime) -> None:
@@ -258,6 +268,14 @@ class ResearchWorker:
 
         self.thread = threading.Thread(target=run, name="research-job", daemon=True)
         self.thread.start()
+
+    def _evolver_report(self) -> None:
+        """results/EVOLVER.md for cloud sessions (T-43); written only when it changed."""
+        try:
+            from ..evolver import report
+            report.write(self.root, self.data, self.waiting.get("evolver"))
+        except Exception as e:                           # noqa: BLE001 - a report never stops the rotation
+            log.warning("EVOLVER.md: %s", e)
 
     def _progress(self, x: float) -> None:
         if self.job is not None:
@@ -311,6 +329,10 @@ class ResearchWorker:
                 pass
         from ..codeversion import CodeWatch
         watch = CodeWatch(self.root, self.data, "research")
+        try:                                             # new code may change the summary's form: write it now,
+            self.backfill.write_summary()                # not only after the next cell (T-43)
+        except Exception as e:                           # noqa: BLE001
+            log.warning("BACKFILL.md: %s", e)
         log.info("research worker started (checks every %ss)", self.check_s)
         while not self._exit.is_set():
             try:

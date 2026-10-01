@@ -313,7 +313,7 @@ class Backfill:
             s = "empty"
         if cell.period != HOLDOUT and self.old_costs(e):
             s = "stale"
-        if s in ("empty", "stale") and cell.period in LONG:
+        if s in ("empty", "stale", "failed") and cell.period in LONG:   # a failed one retries only while the gate is open
             g = self.gate(cell)
             return s if g == "empty" else g
         return s
@@ -465,7 +465,7 @@ class Backfill:
         if src.exists():
             os.replace(src, src.with_name(f"{src.stem}.costs_v{old_v}.json"))
         summ = e.get("summary") or {}
-        e["previous"] = {"costs_v": old_v, "r": summ.get("r"), "trades": summ.get("trades"),
+        e["previous"] = {"costs_v": old_v, "r": summ.get("r"), "trades": summ.get("trades"), "sd_r": summ.get("sd_r"),
                          "start": e.get("period_start"), "end": e.get("period_end"), "finished_at": e.get("finished_at")}
         e.update(state="empty", period_start=None, period_end=None, checkpoint=0, engine_state=None, m1_bars={},
                  data_warning=None, summary=None, attempts=0)
@@ -601,6 +601,88 @@ class Backfill:
                 "engine": self.engine is not None,
                 "next": [c.key for c in q[:5]], "priority": self.state.get("priority", [])}
 
+    def cost_change(self, now: datetime | None = None) -> dict:
+        """The old cost model's results next to the current ones (T-41, T-43): per version and period, the pooled
+        R and trades of the cells measured under an older cost model (`previous` of a rerun cell, or the summary
+        of an old-cost cell not run again) and of the same cells done again now; and the 5Y/10Y tracks the new
+        3Y result gated differently. Empty when no cell was measured under an older cost model."""
+        now = now or datetime.now(UTC)
+        rows: dict[str, dict] = {}
+        tracks: dict[str, dict] = {}
+        for c in discover(self.root):
+            e = self.state["cells"].get(c.key) or {}
+            summ = e.get("summary") or {}
+            old = e.get("previous") or (summ if self.old_costs(e) else None)
+            st = self.status(c, now)
+            if old and old.get("trades") is not None:
+                p = rows.setdefault(c.row, {}).setdefault(c.period, {"cells": 0, "redone": 0, "old_r": 0.0, "old_n": 0,
+                                                                     "new_r": 0.0, "new_n": 0, "costs_v": set()})
+                p["cells"] += 1
+                p["old_r"] += float(old.get("r") or 0)
+                p["old_n"] += int(old.get("trades") or 0)
+                p["costs_v"].add(int(old.get("costs_v") or 1))
+                if st == "done":
+                    p["redone"] += 1
+                    p["new_r"] += float(summ.get("r") or 0)
+                    p["new_n"] += int(summ.get("trades") or 0)
+            if c.period in LONG:
+                g = self.state["cells"].get(f"{c.row}|{c.symbol}|{c.tf}|{GATE}") or {}
+                if not g.get("previous"):
+                    continue                              # the track had no old-cost 3Y result: nothing re-gated
+                t = tracks.setdefault(f"{c.row}|{c.symbol}|{c.tf}", {"old_ran": False, "now_ran": False,
+                                                                     "gate": self.gate(c), "g_old": g["previous"],
+                                                                     "g_new": g.get("summary") if g.get("state") == "done" else None})
+                t["old_ran"] |= bool(old)
+                t["now_ran"] |= st == "done"
+        regated = {"skipped": [], "promising": [], "held": []}
+        for k, t in sorted(tracks.items()):
+            if t["gate"] == "held":
+                regated["held"].append((k, t))
+            elif t["old_ran"] and t["gate"] == "skipped":
+                regated["skipped"].append((k, t))
+            elif not t["old_ran"] and t["gate"] == "empty":
+                regated["promising"].append((k, t))
+        return {"rows": rows, "regated": regated} if rows else {}
+
+    def _cost_lines(self, now: datetime | None) -> list[str]:
+        ch = self.cost_change(now)
+        if not ch:
+            return []
+        cur = getattr(self.engine, "costs_v", "?")
+
+        def mean(r, n):
+            return f"{r / n:+.3f}R/tr n={n}" if n else "n=0"
+
+        out = ["", f"## Costs: the old cost model next to v{cur}",
+               f"Per period: the cells measured under an older cost model (`costs_v` in brackets): their pooled mean R per "
+               f"trade and trades then, and the same cells under costs v{cur} (`k/m` = redone of them; 5Y/10Y cells the "
+               "new 3Y result skips are not run again).", "",
+               "| strategy | " + " | ".join(PERIODS) + " |", "|---|" + "---|" * len(PERIODS)]
+        for row, per in sorted(ch["rows"].items()):
+            cols = []
+            for p in PERIODS:
+                x = per.get(p)
+                if not x:
+                    cols.append("")
+                    continue
+                vs = ",".join(f"v{v}" for v in sorted(x["costs_v"]))
+                cols.append(f"{vs} {mean(x['old_r'], x['old_n'])} → {mean(x['new_r'], x['new_n'])} "
+                            f"{x['redone']}/{x['cells']}")
+            out.append(f"| {row} | " + " | ".join(cols) + " |")
+
+        def track(k, t):
+            g_new = t["g_new"] or {}
+            return (f"- {k}: 3Y {mean(float(t['g_old'].get('r') or 0), int(t['g_old'].get('trades') or 0))} → "
+                    f"{mean(float(g_new.get('r') or 0), int(g_new.get('trades') or 0)) if g_new else 'not redone'}"
+                    + (" (its 5Y/10Y ran anyway: a retried cell)" if t["now_ran"] and t["gate"] == "skipped" else ""))
+        rg = ch["regated"]
+        out += ["", f"5Y/10Y re-gated on the new 3Y result: {len(rg['skipped'])} newly skipped (they ran under the old "
+                f"costs), {len(rg['promising'])} newly promising (they never ran), {len(rg['held'])} still held"]
+        for name, title in (("skipped", "Newly skipped"), ("promising", "Newly promising")):
+            if rg[name]:
+                out += [f"{title}:", *(track(k, t) for k, t in rg[name])]
+        return out
+
     def write_summary(self, now: datetime | None = None) -> Path:
         """results/BACKFILL.md: one line per strategy version, compact for the BRIEF and the AI."""
         g = self.grid(now)
@@ -627,6 +709,7 @@ class Backfill:
                     cols[-1] += " !"
                     warnings += [f"- {k}: {w}" for k, w in x["warnings"]]
             lines.append(f"| {r['row']} | " + " | ".join(cols) + " |")
+        lines += self._cost_lines(now)
         if warnings:
             lines += ["", "Data warnings (months without bars or thin ones):", *warnings]
         path = self.results_dir / "BACKFILL.md"

@@ -141,6 +141,12 @@ def test_a_planted_filter_edge_is_found_and_written_as_a_valid_version(tmp_path)
     pool = Ledger(data).pool(f"evolver:{FAM}")
     assert len([r for r in pool if r["role"] in ("candidate", "screened")]) == len(V.candidates(parent))
     assert any(r["role"] == "screened" and not r["discovery"] for r in pool)      # the halving screen ran
+    from tradelab.evolver.report import evolver_md
+    md = evolver_md(data, now=NOW)                                       # results/EVOLVER.md for cloud sessions (T-43)
+    assert f"| {FAM} | {FAM}@v1 · " in md and "| new |" in md and "**searching:** nothing" in md
+    assert f"NEW {FAM} variant={FAM}@v2" in md and "change=+trend_h1_l" in md
+    assert md.count("| +trend_h1_l |") >= 4 and "| pooled | +trend_h1_l |" in md       # 3 folds + the pooled row
+    assert "Candidates of the latest search (S-0001)" in md and "candidate" in md
 
 
 def test_two_findings_are_combined_within_max_changes(tmp_path):
