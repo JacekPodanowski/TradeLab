@@ -61,8 +61,9 @@ def _env(s: GitSettings) -> dict:
     env.pop("GIT_TOKEN", None)
     if s.token:
         basic = base64.b64encode(f"x-access-token:{s.token}".encode()).decode()
-        env.update(GIT_CONFIG_COUNT="1", GIT_CONFIG_KEY_0="http.https://github.com/.extraheader",
-                   GIT_CONFIG_VALUE_0=f"AUTHORIZATION: basic {basic}")
+        n = int(env.get("GIT_CONFIG_COUNT") or 0)                   # after any the environment already sets
+        env.update({"GIT_CONFIG_COUNT": str(n + 1), f"GIT_CONFIG_KEY_{n}": "http.https://github.com/.extraheader",
+                    f"GIT_CONFIG_VALUE_{n}": f"AUTHORIZATION: basic {basic}"})
     return env
 
 

@@ -66,9 +66,12 @@ EVOLVER -
 JOBS    done - | running backfill | backfill cells done 8
 FORMS   confirmed - | needs data 3 | rejected 5 | untested 26 → formations/INDEX.md
 EVIDENCE finding α 0.1 | eta 3 | forward good 0 bad 0 | last move -
+INVERT  pdh_pdl_sweep@v1 3Y n 638 E -0.24 flip +0.19 (no_manage) → `tradelab strategy invert`
 HEALTH  gaps 0 | reconnects 0 | errors 0
 DATA    last Trader row 15:30 | trades 612 | open 6
 ```
+
+`INVERT` (only when there is one) lists the versions and formations that pass `screen.invert` / `screen.invert_formation` ([EVIDENCE.md §2](EVIDENCE.md)); a new one adds a `WHY` line once. `(no_manage)` = judged on the no_manage shadow, for `strategy invert --drop-management`. A backtest cell carries `cost_r` (the round-trip costs per trade in R) since T-22; older cells show no candidates until rerun.
 
 `FORMS` counts the formations by verdict (the Formationer, [AI_TEAM.md](AI_TEAM.md#formationer-python-tool-formerly-the-patterner)); a formation confirmed in the window adds a `WHY` line.
 
@@ -174,6 +177,8 @@ Items that need a human only. Each has a recommendation and the one-line reason:
 `id,variant,sym,side,t_in,t_out,px_in,px_out,sl0,risk,r,mfe_r,mae_r,bars,exit,slip_r,spread_r,hour,wd,vol_reg,trend_reg,ctx`, then (added) `tf,cost_r,static_bracket_r,no_manage_r,outlier,pnl`
 
 `ctx` is compact JSON holding the strategy's `learn.context` values and the on/off state of each optional filter. `risk` is the stop distance in price units; `pnl` is the money result (demo only); `hour`/`wd` are of the exit (UTC); `outlier` = 1 for a loss beyond 1.5R. `mfe_r` / `mae_r` (the best and worst move between fill and exit, in R), `vol_reg` (the symbol's D1 ATR(14) tercile against its last 252 days: low/mid/high) and `trend_reg` (the D1 EMA(50) slope over 10 days in ATR: up > 0.5, down < −0.5, else flat) come from the Lab's bar cache, read only up to the entry for the regimes (`analyzer/segments.py`, kept in `data/analyzer/tags.json`); they and the shadow columns stay empty until the cache covers the trade.
+
+`families/<x>.md` → MANAGEMENT: per variant, the E and the SD of the same trades three ways (real, first bracket untouched, no stop/target moves); `variants.csv` carries `e_bracket`, `e_no_manage`, `sd_bracket`, `sd_no_manage`. Management changes the spread as well as the mean, and the trades needed to pin E down grow with SD² (the partner's TB-1 #14), so each mode's SD is measured, never borrowed.
 
 `findings.csv`: `variant,family,kind,dim,value,n,e,n_rest,e_rest,effect,se,p,q,kept,note`, one row per segment tested (entry hour, weekday, symbol, side, vol_reg, trend_reg, exit; `effect` = the segment's E minus the rest's, day-clustered) and per MFE/MAE check (`losers_mfe_1r`: share of losers that first reached +1R; `winners_reach_tp`: share of winners that hit the first target, `e` = their median MFE). `kept` = the rule of [EVOLUTION.md](EVOLUTION.md) §4: ≥ 15 trades on both sides, |effect| ≥ 0.15R, BH q ≤ 0.1 over the family's segments × its variants ever tried. The kept ones appear in `families/<x>.md` under FINDINGS, with the two charts.
 

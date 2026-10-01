@@ -10,6 +10,14 @@ trade, written nightly). A pinned version is never retired or replaced.
 Both are checked every day, which the sequential test allows (a fixed interval checked daily would not). A
 version the evolver made (a NEW event) gets its forward outcome in the evidence ledger: good when promoted, bad
 when retired or clearly worse than the champion; the calibrator learns from them (docs/EVIDENCE.md §6).
+
+    handover the gate commit.promote on one symbol (docs/EVOLUTION.md §4a, T-14): an adjusted family's champion
+             against the general champion's trades on that symbol over the same period. When it wins, the general
+             family gets its next version without the symbol (one change, validated), that version becomes the
+             champion (its rules on the other symbols are the champion's) and the old champion is archived
+             (`prune`). A pinned general champion is never handed over. When the adjusted family has no active
+             version left, a NEEDS_REVIEW asks the Manager to give the symbol back (a version that adds a symbol
+             is not the evolver's to write: it only narrows).
 """
 from __future__ import annotations
 
@@ -32,6 +40,79 @@ def live_trades(root: Path) -> dict[str, list[tuple[str, float]]]:
     except OSError:
         pass
     return {k: sorted(v) for k, v in out.items()}
+
+
+def live_by_symbol(root: Path) -> dict[tuple[str, str], list[tuple[str, float]]]:
+    out: dict[tuple[str, str], list[tuple[str, float]]] = {}
+    try:
+        with open(Path(root) / "results" / "data" / "trades.csv", encoding="utf-8", newline="") as f:
+            for row in csv.DictReader(f):
+                try:
+                    out.setdefault((row["variant"], row["sym"]), []).append((row["t_out"], float(row["r"])))
+                except (KeyError, TypeError, ValueError):
+                    continue
+    except OSError:
+        pass
+    return {k: sorted(v) for k, v in out.items()}
+
+
+def handovers(ev, promote_g) -> list[str]:
+    """Adjusted families that won their symbol: the general family stops trading it (see the module docstring)."""
+    if (ev.cfg.get("specialize") or {}).get("handover", True) is False:
+        return []
+    import yaml
+    from .deploy import write_handover
+    port, bysym, out = ev.portfolio(), live_by_symbol(ev.root), []
+    evs = ev.store.events()
+    handed = {(e["family"], e.get("symbol")): e for e in evs if e.get("event") == "HANDOVER"}
+    asked = {(e["family"], e.get("symbol")) for e in evs if e.get("event") == "NEEDS_REVIEW" and e.get("symbol")}
+    for fam, entry in sorted(port.items()):
+        entry = entry or {}
+        vs = ev.versions(fam)
+        champ = ev.champion(entry, ev.active(entry, vs))
+        if champ is None:
+            continue
+        gdoc = yaml.safe_load(vs[champ].read_text(encoding="utf-8")) or {}
+        if ((gdoc.get("meta") or {}).get("scope") or {}).get("type") != "general":
+            continue
+        for adj, syms in sorted(ev.adjusted_of(fam).items()):
+            if len(syms) != 1:
+                continue
+            sym = syms[0]
+            aent = port.get(adj) or {}
+            achamp = ev.champion(aent, ev.active(aent, ev.versions(adj))) if adj in port else None
+            if (fam, sym) in handed:
+                if achamp is None and (fam, sym) not in asked:      # the owner is gone: give the symbol back
+                    ev.store.event("NEEDS_REVIEW", fam, ev.now, symbol=sym, variant=f"{fam}@v{champ}",
+                                   why=f"{adj} has no active version: give {sym} back to {fam} (a new version with it)")
+                    out.append(f"{fam}: {sym} needs to go back")
+                continue
+            if achamp is None or sym not in ((gdoc.get("market") or {}).get("symbols") or []) or pf.pinned(entry, champ):
+                continue
+            new = bysym.get((f"{adj}@v{achamp}", sym)) or []
+            if not new:
+                continue
+            old = [t for t in bysym.get((f"{fam}@v{champ}", sym)) or [] if t[0] >= new[0][0]]
+            ver = promote_g.test(Sample.trades(new, base=Sample.trades(old)), family=fam,
+                                 subject=f"handover:{adj}@v{achamp}:{sym}", record=False)
+            if not ver or ev.limit(fam, entry, vs):
+                continue
+            nv = max(vs) + 1
+            try:
+                path = write_handover(ev.root, fam, vs[champ], f"{fam}@v{champ}", sym, f"{adj}@v{achamp}", ver.why, nv,
+                                      ev.now)
+            except ValueError as e:
+                ev.store.event("REFUSED", fam, ev.now, symbol=sym, why=f"handover of {sym} to {adj}: {e}"[:300])
+                continue
+            pf.write(ev.root, fam, "promote", nv)
+            pf.write(ev.root, fam, "prune", champ)
+            ev.store.event("NEW", fam, ev.now, variant=f"{fam}@v{nv}", parent=f"{fam}@v{champ}", origin="handover",
+                           change=f"-{sym}", why=f"{sym} handed over to {adj}@v{achamp}", path=path)
+            ev.store.event("HANDOVER", fam, ev.now, variant=f"{fam}@v{nv}", symbol=sym, owner=f"{adj}@v{achamp}",
+                           why=ver.why)
+            out.append(f"{fam}: {sym} handed over to {adj}")
+            break                                                # one new version per family per day
+    return out
 
 
 def lifecycle(ev, st: dict) -> str | None:
@@ -97,4 +178,5 @@ def lifecycle(ev, st: dict) -> str | None:
             forward(f"{fam}@v{v}", "good", "commit.promote", ver.why)
             ev.store.event("PROMOTE", fam, ev.now, variant=f"{fam}@v{v}", replaced=f"{fam}@v{champ}", why=ver.why)
             done.append(f"promoted {fam}@v{v}")
+    done += handovers(ev, promote_g)
     return "evolver: " + ", ".join(done) if done else None

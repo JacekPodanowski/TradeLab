@@ -1,0 +1,30 @@
+# Tests and strategy validation on every pull request and every push to main (T-09). Read-only: it runs the PR's
+# code, so it never gets a write token. Branch protection can require it before anything merges (docs/GITHUB.md §4).
+name: ci
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+    paths-ignore: ["results/**", "Z_Communication/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: pip install -e ".[test]"
+      - name: Validate the strategy library
+        run: tradelab validate
+      - name: Tests
+        run: pytest -q

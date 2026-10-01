@@ -26,14 +26,26 @@ def _cost(ts_: list[dict]) -> float | None:
     return sum(got) / len(got) if got else None
 
 
+def _sd(xs: list[float]) -> float | None:
+    n = len(xs)
+    if n < 2:
+        return None
+    m = sum(xs) / n
+    return (sum((x - m) ** 2 for x in xs) / (n - 1)) ** 0.5
+
+
 def shadow_stats(ts_: list[dict]) -> dict:
-    """What management added: mean R of the real trades against their shadow outcomes (same trades only)."""
+    """What management added: mean R of the real trades against their shadow outcomes (same trades only), and the
+    SD of each: management changes the spread too, and the trades needed to pin E down grow with SD² (the partner's
+    TB-1 #14), so each mode's SD is measured, never borrowed."""
     got = [t for t in ts_ if t["static_bracket_r"] is not None and t["no_manage_r"] is not None]
     if not got:
-        return {"n": 0, "e": None, "static": None, "no_manage": None}
+        return {"n": 0, "e": None, "static": None, "no_manage": None, "sd": None, "sd_static": None,
+                "sd_no_manage": None}
     n = len(got)
-    return {"n": n, "e": sum(t["r"] for t in got) / n, "static": sum(t["static_bracket_r"] for t in got) / n,
-            "no_manage": sum(t["no_manage_r"] for t in got) / n}
+    real, static, nm = ([t[k] for t in got] for k in ("r", "static_bracket_r", "no_manage_r"))
+    return {"n": n, "e": sum(real) / n, "static": sum(static) / n, "no_manage": sum(nm) / n,
+            "sd": _sd(real), "sd_static": _sd(static), "sd_no_manage": _sd(nm)}
 
 
 def spark(ts_: list[dict], n: int = 30) -> list[float]:

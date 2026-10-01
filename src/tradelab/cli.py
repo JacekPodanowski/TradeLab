@@ -681,6 +681,8 @@ def _partner(args) -> int:
             r = partner.sync(root)
         elif args.action == "send":
             r = partner.send(root, args.name)
+        elif args.action == "renumber":
+            r = partner.renumber(root)
         else:
             r = partner.read(root, args.name)
     except (partner.PartnerError, GitError) as e:
@@ -712,6 +714,22 @@ def _validate(args) -> int:
     return 1 if any(not r.ok for r in reports) else 0
 
 
+def _strategy_invert(args) -> int:
+    """I-012 / T-22: write strategies/<family>_inv/v1.tsf.yaml, validate it, count the flip in the ledger."""
+    from .evidence import Ledger
+    from .paths import data_dir, repo_root
+    from .strategy.invert import InvertError, write
+    try:
+        p = write(repo_root(), args.parent, ledger=Ledger(data_dir()), drop_management=args.drop_management)
+    except InvertError as e:
+        print(f"refused: {e}")
+        return 1
+    judge = "against the parent's no_manage shadow" if args.drop_management else "through the decide tier"
+    print(f"wrote {p} (validated; counted in the ledger as a variant tried of {args.parent.split('@')[0]}). "
+          f"Next: backtest it as its own family and judge it {judge}.")
+    return 0
+
+
 # ======================================================================
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="tradelab")
@@ -736,10 +754,12 @@ def build_parser() -> argparse.ArgumentParser:
                                "Z_Communication/").set_defaults(fn=_partner)
     pa.add_parser("sync", help="pull the mailbox: their new messages land in Z_Communication/").set_defaults(fn=_partner)
     p = pa.add_parser("send", help='ONLY after the owner said "send": push the draft into the mailbox')
-    p.add_argument("name", nargs="?", help="the draft (default: the one DRAFT - TL-M<n>.md in the root)")
+    p.add_argument("name", nargs="?", help="the draft (default: the one DRAFT - TL-<n>.md in the root)")
     p.set_defaults(fn=_partner)
+    pa.add_parser("renumber", help="once: the old running ids (TL-M001, TB-M002 ...) to one count per side (TL-1, TB-1 ...), "
+                                   "files and header ids, pushed").set_defaults(fn=_partner)
     p = pa.add_parser("read", help="mark one of their messages read (NEW-x -> x-READ), push the rename")
-    p.add_argument("name", nargs="?", help="TB-M<n> (default: the one unread message)")
+    p.add_argument("name", nargs="?", help="TB-<n> (default: the one unread message)")
     p.set_defaults(fn=_partner)
 
     p = sub.add_parser("validate", help="check strategy files (default: the whole strategies/ library)")
@@ -750,6 +770,15 @@ def build_parser() -> argparse.ArgumentParser:
                    help="also run files with a python: block (only after you've reviewed the code)")
     p.add_argument("--json", action="store_true")
     p.set_defaults(fn=_validate)
+
+    sg = sub.add_parser("strategy", help="strategy files: invert a clear loser (I-012)").add_subparsers(
+        dest="action", required=True)
+    p = sg.add_parser("invert", help="write <family>_inv/v1: the opposite trade on the same signals (stop and target "
+                                      "swapped), validated, counted in the ledger")
+    p.add_argument("parent", help="family@vN")
+    p.add_argument("--drop-management", action="store_true",
+                   help="drop break-even / trailing / manage rules (no clean mirror); judged on the no_manage shadow")
+    p.set_defaults(fn=_strategy_invert)
 
     br = sub.add_parser("broker", help="broker connection: accounts, login, checks").add_subparsers(dest="action", required=True)
     br.add_parser("list", help="profiles, which are configured, main / backup").set_defaults(fn=_broker_list)

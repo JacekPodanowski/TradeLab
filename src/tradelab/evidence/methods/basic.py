@@ -60,6 +60,23 @@ def ci(s, p, ctx) -> Step:
     return Step(hi < bound, f"E {_r(e)}, {label} high {_r(hi)} {'<' if hi < bound else '≥'} {bound:g}", num)
 
 
+@method("flip")
+def flip(s, p, ctx) -> Step:
+    """Is the opposite trade worth a backtest (I-012)? Costs are paid on both sides, so the flip of a loser with
+    E (after costs) and costs c per trade makes about −E − 2c. Uses the interval's top `hi` from an earlier `ci`
+    step (the cautious end: the smallest loss the data allows) and the caller's `cost_r` (costs per trade, in R):
+    passes when −hi − 2·cost_r ≥ margin_r. A loser that loses mostly to costs has a losing flip as well."""
+    hi = ctx["num"].get("hi")
+    cost = ctx.get("cost_r")
+    if hi is None or cost is None:
+        return Step(False, "flip: " + ("no interval" if hi is None else "costs per trade unknown"), {"cost_r": cost})
+    margin = float(p.get("margin_r", 0.0))
+    exp = -hi - 2 * float(cost)
+    ok = exp >= margin
+    return Step(ok, f"flip ≥ {_r(exp)}R after costs ({_r(float(cost))}R a trade, twice)" +
+                ("" if ok else f" < {margin:.2f}"), {"flip_r": exp, "cost_r": float(cost)})
+
+
 @method("paired")
 def paired(s, p, ctx) -> Step:
     """The sample minus its base over the same days (day-clustered, covariance counted): d, se, one-sided p.

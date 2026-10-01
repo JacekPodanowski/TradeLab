@@ -42,6 +42,9 @@ All values live in `control/evolution.yaml` (in git). You and the Manager can tu
 | Cooldown between new variants in a family | 5 trading days | Prevents version churn |
 | New variants per day, all families | 3 | Global brake |
 | Changes per new version | ≤ 2 (`max_changes_per_version`) | Every result stays attributable to a specific change |
+| History a search reads | **36 months** before the holdout (`validation.history_months`; 12 until T-15) | More trades per family; it equals the backfill's 3Y period, whose cells give the parent's trades |
+| Out of sample | the last 30%, in **3 walk-forward folds** with a 5-day embargo (`folds`, `embargo_days`) | A change must hold in 2 of 3 periods, not in one lucky stretch |
+| Backtests side by side | **6** (`parallel.workers`) | The Lab has 8 cores; a 36-month search would otherwise be 3× slower |
 | Min live trades before promote / retire | 100 / 30 | The floors; the tests are the gates `commit.promote` / `commit.retire` ([EVIDENCE.md §2](EVIDENCE.md)). Retiring a loser early is the safe direction |
 
 ## 4. The nightly pipeline (the `analyzer` service: analyzer → evolver)
@@ -65,8 +68,8 @@ It runs at **22:30 UTC** (after the NY close). If the PC slept through that time
    - The evolver **cannot** invent new rules, touch `python:`, or edit anything outside `evolution`.
 4. **Validate** (walk-forward backtest on broker history, using the same runtime as live):
    - The last **6 months** of history are a **holdout**: no evolver step ever looks at them. A candidate that passes everything below must still be positive there before it goes to demo (the final exam). Backfill periods end where the holdout begins; `tradelab research holdout family@vN --yes` opens it for one version and records every opening ([RESEARCH.md](RESEARCH.md#backfill)).
-   - The in-sample period is where the finding came from. The **out-of-sample** period is the most recent 30% of the remaining history, which was *not* used to find it.
-   - Accept only if, out of sample, E_candidate ≥ E_parent + 0.05R, trade count ≥ 60% of the parent's, and max drawdown is no more than 20% worse.
+   - The in-sample period is where the finding came from. The **out-of-sample** period is the most recent 30% of the 36 months, which was *not* used to find it, in **3 walk-forward folds**, each starting 5 days after its boundary (an embargo, López de Prado 2018).
+   - Accept only if, out of sample, E_candidate ≥ E_parent + 0.05R, trade count ≥ 60% of the parent's, and max drawdown is no more than 20% worse, on the pooled out-of-sample trades **and in at least 2 of the 3 folds** (the `folds` step of `decide.evolver_oos`). Every fold's test is a row in the registry.
    - The candidate must also not be one of the top 5% of neighbouring parameter values only by luck. Its neighbours (±1 step) must also be positive, so that it isn't a lucky spike.
 5. **Deploy.** Write `strategies/<family>/v<N+1>.tsf.yaml` with a `lineage` block and one line in `CHANGELOG.md`. Status: **challenger**, trading on demo right away.
 6. **Promote / retire** (live demo results only):
@@ -77,10 +80,11 @@ It runs at **22:30 UTC** (after the NY close). If the PC slept through that time
 
 ### 4.1 How the evolver runs it (`src/tradelab/evolver/`, T-06)
 
-The evolver runs in the **research worker's** rotation, not in the nightly analyzer: `tradelab.evolver.step(root, data, stop)` does one unit (one backtest of one track, or one decision) and returns what it did, or `None` when there's nothing to do. A search spans many steps and survives restarts. Only one process steps at a time (`data/evolver/.lock`).
+The evolver runs in the **research worker's** rotation, not in the nightly analyzer: `tradelab.evolver.step(root, data, stop)` does one unit of work (one batch of up to `parallel.workers` backtests side by side in a process pool, `evolver/pool.py`, or one decision) and returns what it did, or `None` when there's nothing to do. A search spans many steps and survives restarts. Only one process steps at a time (`data/evolver/.lock`).
 
 - **Which family.** Every enabled family whose champion has something to tune, once per (parent, window, cost model). The window moves monthly with the holdout, so each family is searched about once a month, and again after the backtester's cost model changes (`costs_v`). A result measured with another cost model is never reused. The parent is the champion: the pinned active version, else `champion:` in `control/portfolio.yaml`, else the oldest active one.
-- **Window.** The last `history_months` before the holdout: IS is the first 70%, OOS is the most recent 30%. Every backtest goes through `tradelab.backtest.run.backtest`, which refuses the holdout.
+- **Window.** The last `history_months` (36) before the holdout: IS is the first 70%, OOS is the most recent 30% in 3 folds with a 5-day embargo. Every backtest goes through `tradelab.backtest.run.backtest`, which refuses the holdout. A batch gives exactly what the same backtests give one at a time (tested).
+- **The parent from the backfill** (T-15). When the backfill's cell of the same period (3Y) exists for a track with the same cost model, the parent's trades over a stretch are taken from it instead of a backtest, if that stretch splits exactly like a separate run (`search.segment`): no trade open across either end, none opened within a day of its start (a day's entry count carries over, and a signal on the bar before the start fills at its open, which a separate run's warm-up never trades). Measured on the engine (`test_a_continuous_engine_run_splits_like_separate_runs`): a run started inside a cell sees the same indicators (they warm up on a fixed window of bars). Otherwise the parent is backtested. `done.from_cells` in `state.json` counts the reused units.
 Every decision below is a gate of [EVIDENCE.md](EVIDENCE.md), with its numbers in `control/evidence.yaml`.
 - **The evidence rule** (`decide.evolver_parent`). The parent has at least 100 trades (the precision gate was dropped on 2026-09-30). It is checked on the parent's backfill trades inside IS before anything runs (a cheap refusal), then on the evolver's own parent run.
 - **The screen** (`screen.evolver`, successive halving). With 5 or more candidates, each first runs on the first 34% of IS against the parent there; the best 1/η (η = 3, at least 2) go on to the full IS. The rest are recorded as tests that count but can't become findings. About a third fewer backtests per search.
@@ -90,14 +94,13 @@ Every decision below is a gate of [EVIDENCE.md](EVIDENCE.md), with its numbers i
   - online FDR (LORD++ at α = 0.10, tuned by the calibrator inside 0.05–0.20) over **every variant ever tried in the family**, plus the family's research-job sweep variants (tests that count but can't be findings). A family that keeps finding things earns room; a barren one gets stricter.
 - **At most 2 changes.** When two findings touch different things, their combination is tried too (a variant tried as well). The finalist is the finding with the largest d.
 - **Neighbours** (`decide.evolver_neighbours`). A tuned finalist's next value out (±1 step) and the parent's value must both have E > 0 on IS. Otherwise it's refused as a lucky spike.
-- **OOS and deploy** (`decide.evolver_oos`). The parent and the one finalist are run on OOS only, and the thresholds of step 4 apply. The limits are checked again, then the file is written with its lineage and must pass `tradelab validate`, or it is removed. A line goes to `strategies/<family>/CHANGELOG.md`.
+- **OOS and deploy** (`decide.evolver_oos`). The parent and the one finalist are run on each OOS fold, and the thresholds of step 4 apply, pooled and in 2 of 3 folds. The limits are checked again, then the file is written with its lineage and must pass `tradelab validate`, or it is removed. A line goes to `strategies/<family>/CHANGELOG.md`.
 - **Promote / retire** (`commit.promote`, `commit.retire`: the sequential test) run once a UTC day on the live trades in `results/data/trades.csv`. A challenger is compared with the champion only over the challenger's own life. A version the evolver made gets its forward outcome in the ledger (good = promoted, bad = retired or clearly worse than the champion): the calibrator's truth. They're written by the one writer, `evolver/portfolio.py`:
   - `champion: vN`
   - retire = `prune: [vN]` plus `retired: [vN]`. It stops trading and still counts in the cap. A Review decision (prune, pin or keep) clears `retired`, so a prune from the Manager archives it.
 - **Output.** `data/evolver/events.jsonl` (NEW, PROMOTE, RETIRE, REFUSED with its reason, NEEDS_REVIEW, SEARCH) becomes the BRIEF `EVOLVER` line, SUMMARY's `EVOLUTION 7d` table and the WHY lines.
-- **Not built yet:**
-  - the segment findings of step 2 (T-10's analyzer work). The evolver tests whole variants instead.
-  - §4a: favourites, dropping tracks, specialize.
+- **Findings first** (§4 step 3, T-14). The parent's kept segment findings and MFE checks in `results/data/findings.csv` order the candidates: a finding on the trend or volatility regime puts the filters about trend (ema, adx, slope …) or volatility (atr, range …) first, a losing side its side's filters, a losing symbol its drop, many losers that first reached +1R (or winners that rarely reach the target) a lower `rr`. Every candidate is still tried and counted; the order matters because LORD++ is a stream, where the first tests get the most alpha-wealth.
+- **§4a, as built (T-14):** see §4a below.
 
 ## 4a. Symbols and timeframes: favourites, dropping, and adjusted strategies
 
@@ -115,6 +118,13 @@ General strategies try many symbols and timeframes. The analyzer's **fit** table
 An adjusted strategy may also narrow the timeframes (e.g. only `M15`), when one timeframe clearly wins on that symbol.
 
 **Limits** (`control/evolution.yaml` → `specialize`): at most 5 adjusted families per general strategy, at most 1 new adjusted family per week across the whole library. An adjusted family never specializes further. The Manager and you can create adjusted strategies by hand at any time (like `london_breakout_au`).
+
+**As built (T-14, `evolver/search.py`, `variants.py`, `deploy.py`, `lifecycle.py`):**
+- **The verdicts** come from the search's own data: each track's parent trades in sample (≥ `symbols.drop_track_after_trades`, 100), judged by `decide.verdict` / `decide.verdict_avoid`. The live fit table has too few trades for this yet.
+- **Snapshot:** a new version gets `market.favorites` (its FAV tracks; information only). `market.avoid` is filled only by a drop, because the engine skips every track listed there.
+- **Drops are candidates** like a filter or a tuned value: one change each (a track → `market.avoid`, a timeframe or symbol whose every track is AVOID → removed), never the last track. A drop must pass the same finding gate (d ≥ 0.15R, ≥ 60% of the parent's trades, LORD++), neighbours (none), and the out-of-sample folds, so a track is dropped only when leaving it out pays out of sample too. Its kept tracks aren't backtested again (the parent's runs are reused).
+- **Specialize:** after a family's general search of the window, one search per symbol, tuned on that symbol's tracks only, against the general settings on the same tracks, through every gate above. The symbol with the most parent trades (≥ `min_symbol_trades`) without an adjusted family goes first; only strategies trading two or more symbols. Its variants count in the base family's FDR pool. A winner becomes `strategies/<family>_<symbol>/v1.tsf.yaml` (`scope.type: adjusted`, `lineage.origin: specialize`, only that symbol and its overrides) and a line in `control/portfolio.yaml`.
+- **Handover** (daily, with promote / retire): `commit.promote` on the symbol's live trades, the adjusted champion against the general champion over the same period. When it wins, the general family's next version leaves the symbol out (validated, one change), becomes its champion, and the old champion is archived (`prune`); a pinned champion is never handed over. When the adjusted family has no active version left, a `NEEDS_REVIEW` asks the Manager to give the symbol back: the evolver only narrows what a strategy trades.
 
 ## 5. What a generated version looks like
 

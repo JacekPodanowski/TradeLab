@@ -180,20 +180,34 @@ def deflated_sharpe(values: list[float], n_trials: int, var_sr: float | None) ->
     return {"dsr": N01.cdf(z), "sr": sr, "sr0": sr0, "trials": n_trials, "skew": g3, "kurt": g4}
 
 
+PBO_MAX_BLOCKS = 16          # C(16, 8) = 12,870 splits (the paper's S = 16); C(36, 18) would be 9 billion
+
+
+def _group(v: list[float], k: int) -> list[float]:
+    """`v` (one value per month) as k contiguous blocks of nearly equal length, each its mean."""
+    n, out, i = len(v), [], 0
+    for j in range(k):
+        size = n // k + (1 if j < n % k else 0)
+        out.append(sum(v[i:i + size]) / size)
+        i += size
+    return out
+
+
 def pbo(matrix: dict[str, list[float]], blocks: int | None = None) -> dict:
     """The Probability of Backtest Overfitting by combinatorially symmetric cross-validation (Bailey, Borwein,
     López de Prado & Zhu 2017). matrix = {variant: [performance per time block]} (same blocks for all). For every
     half of the blocks as in-sample, the in-sample best variant's rank out of sample; PBO = the share of splits
-    where it lands in the bottom half (logit <= 0)."""
+    where it lands in the bottom half (logit <= 0). More than `blocks` (default 16) months are merged into that
+    many contiguous blocks, so the number of splits stays bounded (T-15: a 36-month window)."""
     names = list(matrix)
     if len(names) < 2:
         return {"pbo": None, "why": "fewer than 2 variants", "splits": 0, "variants": len(names)}
-    s = min(len(v) for v in matrix.values())
-    s = min(s, blocks or s)
+    n = min(len(v) for v in matrix.values())
+    s = min(n, blocks or PBO_MAX_BLOCKS)
     s -= s % 2
     if s < 4:
         return {"pbo": None, "why": f"{s} time blocks (needs 4)", "splits": 0, "variants": len(names)}
-    cols = {k: v[:s] for k, v in matrix.items()}
+    cols = {k: _group(v[:n], s) for k, v in matrix.items()}
     below, splits, logits = 0, 0, []
     for ins in combinations(range(s), s // 2):
         outs = [i for i in range(s) if i not in ins]

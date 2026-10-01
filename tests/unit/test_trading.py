@@ -310,3 +310,17 @@ def test_standby_refuses_new_trades_but_keeps_managing(tmp_path):
         tick(rt, sim, m + 60 * k)
     assert len(sim.placed) == 1 and rows(rt, "trade")[0]["exit_reason"] == "TIME"
     assert "NOT_TRADING" in [d["outcome"] for d in rows(rt, "decision")]
+
+
+def test_the_daily_loss_check_reads_the_equity_at_the_bar_close_not_the_last_poll(tmp_path):
+    # the partner's TB-1 #3: a loss booked after the last poll must stop the next entry (their bot let one through)
+    sim = SimBroker()
+    rt = make_trader(tmp_path, sim)
+    rt.trading._book(1_000_000)                               # the UTC day starts at 1,000,000
+    sim.balance = 960_000                                      # 4% lost since the last poll (the limit is 3%)
+    m = next_minute()
+    sim.clock = m + 5
+    rt.trading.last_minute = m - 60
+    asyncio.run(rt.trading.step(now=m + 5))                    # no poll in between
+    assert not sim.placed and rows(rt, "decision")[0]["outcome"] == "DAILY_LOSS_PAUSE"
+    assert rt.account.balance == 960_000

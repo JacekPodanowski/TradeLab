@@ -54,7 +54,8 @@ def brief_line(evo: dict | None, a: datetime, b: datetime) -> str:
     if caps:
         parts.append("cap " + ", ".join(caps[:3]))
     s = evo.get("search")
-    parts.append(f"searching {s['parent']} ({s['stage']})" if s else "idle")
+    parts.append(f"searching {s['parent']}{' on ' + s['specialize'] if s.get('specialize') else ''} ({s['stage']})"
+                 if s else "idle")
     return "EVOLVER " + " | ".join(parts)
 
 

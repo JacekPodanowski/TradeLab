@@ -32,6 +32,7 @@ from . import synthetic
 ID = re.compile(r"^[a-z0-9_]+$")
 SHADOW = ("static_bracket", "no_manage", "no_be", "no_trailing")
 OBJECTIVES = ("expectancy_r", "profit_factor", "sharpe_r")
+ORIGINS = ("human", "lab", "fork", "specialize", "invert")   # meta.lineage.origin (invert: I-012, T-22)
 
 
 @dataclass
@@ -172,6 +173,18 @@ def _meta(rep, doc, path: Path, root):
         rep.add("E_SCHEMA", f"meta.id {mid!r} must equal the folder name {path.parent.name!r}", "meta.id")
     if in_lib and isinstance(ver, int) and path.name != f"v{ver}.tsf.yaml":
         rep.add("E_SCHEMA", f"file name must be v{ver}.tsf.yaml", "meta.version")
+    lin = meta.get("lineage") or {}
+    origin = lin.get("origin") if isinstance(lin, dict) else None
+    if origin is not None and origin not in ORIGINS:
+        rep.add("E_SCHEMA", f"meta.lineage.origin must be one of {', '.join(ORIGINS)}", "meta.lineage.origin")
+    inverted = origin == "invert"
+    if inverted:                                                 # I-012: <parent family>_inv, the parent named
+        parent = str(lin.get("parent") or "")
+        if not re.fullmatch(r"[a-z0-9_]+@v\d+", parent):
+            rep.add("E_SCHEMA", "an inverted strategy names its parent: lineage.parent: <family>@v<N>", "meta.lineage.parent")
+        elif mid and mid != parent.split("@")[0] + "_inv":
+            rep.add("E_SCHEMA", f"an inverted strategy's id must be <parent family>_inv: expected "
+                                f"{parent.split('@')[0]}_inv", "meta.id")
     scope = meta.get("scope")
     first = str(meta.get("description") or "").strip().splitlines()[0] if meta.get("description") else ""
     if not isinstance(scope, dict) or scope.get("type") not in ("general", "adjusted"):
@@ -192,8 +205,11 @@ def _meta(rep, doc, path: Path, root):
             rep.add("E_SCOPE_SYMBOLS", f"trades {extra}, which aren't in scope.adjusted_for.symbols", "market.symbols")
         base = str(scope.get("base") or "")
         tag = af.get("group") or (allowed[0].lower() if len(allowed) == 1 else None)
-        if base and tag and mid and mid != f"{base.split('@')[0]}_{tag}":
-            rep.add("E_SCOPE_SYMBOLS", f"an adjusted id must be <base>_<tag>: expected {base.split('@')[0]}_{tag}", "meta.id")
+        want = f"{base.split('@')[0]}_{tag}"
+        if inverted:
+            want += "_inv"                                       # an inverted adjusted family: <base>_<tag>_inv
+        if base and tag and mid and mid != want:
+            rep.add("E_SCOPE_SYMBOLS", f"an adjusted id must be <base>_<tag>: expected {want}", "meta.id")
         if af.get("group") and af["group"] not in groups(root):
             rep.add("E_SCOPE_SYMBOLS", f"unknown group {af['group']!r} (config/symbol_groups.yaml)", "meta.scope")
 

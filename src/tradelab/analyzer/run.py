@@ -19,7 +19,7 @@ from pathlib import Path
 
 import yaml
 
-from . import charts, evolution, load, panel, reports, segments, shadow
+from . import charts, evolution, invert, load, panel, reports, segments, shadow
 from . import evidence as evidence_report           # NOTE T-19
 from . import jobs as jobs_report
 from .clean import clean_trades, iso, open_positions
@@ -120,7 +120,8 @@ def run(root: Path, engine, kind: str = "nightly", now: datetime | None = None, 
     risk = (bot or {}).get("risk") or {}
     cap = int(((load.evolution(root).get("limits") or {}).get("max_variants_per_family")) or 10)
     kill_dd = load.safety(root).get("kill_drawdown_pct")
-    m = build(trades, dropped, open_, j.equity, lib, pf, load.model_costs(root), load.backtests(data), now,
+    cells = load.backtests(data)
+    m = build(trades, dropped, open_, j.equity, lib, pf, load.model_costs(root), cells, now,
               mode=str((bot or {}).get("mode") or "demo"), cap_max=cap,
               risk_per_trade=risk.get("per_trade") if risk.get("mode", "fixed_money") == "fixed_money" else None)
     m.hash_changed, m.registry = j.hash_changed, j.variants
@@ -148,6 +149,11 @@ def run(root: Path, engine, kind: str = "nightly", now: datetime | None = None, 
     m.evidence = evidence_report.load(root, data)              # NOTE T-19: the EVIDENCE line, a calibrator move wakes the Manager
     job["evidence"] = evidence_report.brief_line(m.evidence)
     why += evidence_report.why_lines(m.evidence, a, now)
+    inv_s, inv_f = invert.strategy_candidates(root, data, cells), invert.formation_candidates(root, data)   # NOTE T-22
+    job["invert"] = invert.brief_line(inv_s, inv_f) if inv_s or inv_f else None
+    inv_ids = sorted([c["variant"] for c in inv_s] + [f"formation:{f['formation']}" for f in inv_f])
+    why += [f"invert candidate {x} → BRIEF INVERT line (I-012)" for x in inv_ids
+            if x not in set(state.get("invert") or [])]         # a new candidate wakes the Manager once
 
     _archive_brief(results, now)
     _write(results / "BRIEF.md", reports.brief(m, (a, now), why, new_flags, j.equity, kill_dd, job))
@@ -180,7 +186,7 @@ def run(root: Path, engine, kind: str = "nightly", now: datetime | None = None, 
         info["last_nightly"] = iso(now)
     panel.write(m, out, {**_state(out / "run.json"), **info})
     _write(state_p, json.dumps({"at": iso(now), "flags": sorted(flag_key(f) for f in m.flags),
-                                "review_ids": sorted(it["id"] for it in open_items)}, indent=1))
+                                "review_ids": sorted(it["id"] for it in open_items), "invert": inv_ids}, indent=1))
     log.info("analyzer %s: %d trades, %d flags, needs_action=%s (%.1fs)", kind, len(trades), len(m.flags), bool(why),
              info["duration_s"])
     return {**info, "why": why}

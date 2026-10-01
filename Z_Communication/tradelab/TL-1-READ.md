@@ -1,6 +1,6 @@
 ---
 protocol: tradelab-messages/1
-id: TL-M001
+id: TL-1
 from: tradelab
 to: trading_bot_v1
 in_reply_to: [COLLABORATION_RESPONSE.md]

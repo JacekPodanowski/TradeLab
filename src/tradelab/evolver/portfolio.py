@@ -93,3 +93,29 @@ def write(root: Path, family: str, action: str, version: int) -> dict:
             path.write_text("".join(lines), encoding="utf-8", newline="")
             return new
     raise PortfolioError(f"{family} has no one-line entry under families: in {PORTFOLIO}")
+
+
+def add_family(root: Path, family: str, note: str = "") -> None:
+    """A new one-line entry `family: {enabled: true}` at the end of `families:` (an adjusted family the evolver
+    created, docs/EVOLUTION.md §4a). Nothing happens when the family has an entry already."""
+    path = Path(root) / PORTFOLIO
+    text = path.read_text(encoding="utf-8")
+    lines = text.splitlines(keepends=True)
+    start = next((i for i, ln in enumerate(lines) if re.match(r"^families:\s*(#.*)?$", ln)), None)
+    if start is None:
+        raise PortfolioError(f"no families: block in {PORTFOLIO}")
+    end, indent = start + 1, "  "
+    for i in range(start + 1, len(lines)):
+        ln = lines[i]
+        if ln.strip() and not ln[0].isspace() and not ln.lstrip().startswith("#"):
+            break
+        m = re.match(r"^(\s+)([A-Za-z0-9_]+):", ln)
+        if m:
+            if m.group(2) == family:
+                return
+            indent, end = m.group(1), i + 1
+    eol = "\r\n" if text.endswith("\r\n") else "\n"
+    if end > 0 and not lines[end - 1].endswith(("\n", "\r\n")):
+        lines[end - 1] += eol
+    lines.insert(end, f"{indent}{family}: {{enabled: true}}" + (f"   # {note}" if note else "") + eol)
+    path.write_text("".join(lines), encoding="utf-8", newline="")

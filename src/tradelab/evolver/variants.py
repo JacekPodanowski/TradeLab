@@ -1,8 +1,10 @@
 """Variants of a strategy version, only inside its `evolution` block (docs/EVOLUTION.md §4 step 3).
 
-A change is {"path": "params.rr", "from": 1.5, "to": 1.75} (a `tune` param, one step) or
-{"path": "evolution.optional_filters.adx_min", "from": "off", "to": "on"} (an optional filter switched on).
-The evolver can't invent rules, touch `python:`, or change anything outside params and filters.
+A change is {"path": "params.rr", "from": 1.5, "to": 1.75} (a `tune` param, one step),
+{"path": "evolution.optional_filters.adx_min", "from": "off", "to": "on"} (an optional filter switched on), or a
+drop (docs/EVOLUTION.md §4a, T-14): {"path": "market.avoid", "from": [...], "to": [..., "EURUSD@M5"]} (a track),
+{"path": "market.timeframes" | "market.symbols", "from": [...], "to": [... without one]}. Drops only narrow what a
+strategy trades. The evolver can't invent rules, touch `python:`, or change anything else.
 """
 from __future__ import annotations
 
@@ -12,6 +14,7 @@ import json
 from decimal import Decimal
 
 FILTER = "evolution.optional_filters."
+MARKET = ("market.avoid", "market.timeframes", "market.symbols")
 
 
 def _step(v, step, k: int):
@@ -86,9 +89,100 @@ def apply(doc: dict, changes: list[dict]) -> dict:
             if spec is None:
                 raise ValueError(f"{path} isn't an optional filter")
             _switch_on(out, spec)
+        elif path in MARKET:
+            key = path.split(".", 1)[1]
+            old, new = list((out.get("market") or {}).get(key) or []), list(c["to"])
+            if key == "avoid" and not set(old) <= set(new) or key != "avoid" and not (set(new) < set(old) and new):
+                raise ValueError(f"{path}: the evolver only narrows what a strategy trades")
+            out.setdefault("market", {})[key] = new
         else:
             raise ValueError(f"the evolver can't change {path}")
     return out
+
+
+def run_changes(changes: list[dict]) -> list[dict]:
+    """The changes a backtest of one track sees: a drop only removes tracks, so a kept track runs as before."""
+    return [c for c in changes if c["path"] not in MARKET]
+
+
+def tracks_after(tracks: list[list[str]], changes: list[dict]) -> list[list[str]]:
+    """The search's tracks a variant still trades."""
+    out = [list(t) for t in tracks]
+    for c in changes:
+        key = c["path"].split(".", 1)[1] if c["path"] in MARKET else None
+        if key == "avoid":
+            out = [t for t in out if f"{t[0]}@{t[1]}" not in set(c["to"])]
+        elif key == "timeframes":
+            out = [t for t in out if t[1] in set(c["to"])]
+        elif key == "symbols":
+            out = [t for t in out if t[0] in set(c["to"])]
+    return out
+
+
+def drops(doc: dict, tracks: list[list[str]], verdicts: dict[str, str]) -> list[list[dict]]:
+    """Single-change drops from the parent's per-track verdicts ({"EURUSD@M5": "AVOID", ...}, judged on ≥ 100
+    trades): a symbol or a timeframe whose every track is AVOID goes as a whole, else each AVOID track. Never
+    the last track."""
+    m = doc.get("market") or {}
+    syms, tfs = list(m.get("symbols") or []), list(m.get("timeframes") or [])
+    bad = {k for k, v in verdicts.items() if v == "AVOID"}
+    live = [f"{s}@{tf}" for s, tf in tracks]
+    if not bad or set(live) <= bad:
+        return []
+    out, covered = [], set()
+    for sym in sorted({t[0] for t in tracks}):
+        mine = [k for k in live if k.startswith(sym + "@")]
+        if mine and set(mine) <= bad and len(syms) > 1:
+            out.append([{"path": "market.symbols", "from": syms, "to": [x for x in syms if x != sym]}])
+            covered |= set(mine)
+    for tf in sorted({t[1] for t in tracks}):
+        mine = [k for k in live if k.endswith("@" + tf)]
+        if mine and set(mine) <= bad and len(tfs) > 1 and not set(mine) <= covered:
+            out.append([{"path": "market.timeframes", "from": tfs, "to": [x for x in tfs if x != tf]}])
+            covered |= set(mine)
+    avoid = list(m.get("avoid") or [])
+    for k in sorted(bad - covered):
+        if k in live:
+            out.append([{"path": "market.avoid", "from": avoid, "to": avoid + [k]}])
+    return out
+
+
+def order(cands: list[list[dict]], findings: list[dict], doc: dict) -> list[list[dict]]:
+    """The candidates the analyzer's kept segment findings point to first (docs/EVOLUTION.md §4 step 3, T-14).
+    Every candidate is still tried; the order matters because the evolver's FDR (LORD++) is a stream: the first
+    tests get the most alpha-wealth. findings = the parent's kept rows of results/data/findings.csv."""
+    ev = doc.get("evolution") or {}
+    filt = {f.get("name"): f for f in ev.get("optional_filters") or [] if isinstance(f, dict)}
+    words = {"trend_reg": ("trend", "adx", "ema", "sma", "slope", "supertrend"),
+             "vol_reg": ("atr", "vol", "range", "bb", "keltner", "squeeze"),
+             "hour": ("time", "hour", "session", "window"), "wd": ("weekday", "day")}
+
+    def score(ch: list[dict]) -> float:
+        total = 0.0
+        for f in findings:
+            eff, dim, val = abs(float(f.get("effect") or 0)), f.get("dim"), str(f.get("value") or "")
+            for c in ch:
+                path = c["path"]
+                if path in MARKET:
+                    gone = set(c["from"]) - set(c["to"]) if path != "market.avoid" else set(c["to"]) - set(c["from"])
+                    if dim == "symbol" and float(f.get("effect") or 0) < 0 and any(val == g.split("@")[0] for g in gone):
+                        total += eff
+                elif path.startswith(FILTER):
+                    spec = filt.get(path[len(FILTER):]) or {}
+                    text = f"{spec.get('name', '')} {spec.get('when', '')}".lower()
+                    if dim == "side" and float(f.get("effect") or 0) < 0 and spec.get("side") == val:
+                        total += eff
+                    elif any(w in text for w in words.get(dim, ())):
+                        total += eff
+                elif path.startswith("params.") and f.get("kind") == "mfe":
+                    name = path.split(".", 1)[1].lower()
+                    if name in ("rr", "tp_r", "target_r") and c["to"] < c["from"] and \
+                            dim in ("losers_mfe_1r", "winners_reach_tp"):
+                        total += eff or 0.1
+        return total
+
+    ranked = sorted(enumerate(cands), key=lambda x: (-score(x[1]), x[0]))
+    return [c for _, c in ranked]
 
 
 def _switch_on(doc: dict, spec: dict) -> None:
@@ -114,6 +208,10 @@ def label(changes: list[dict]) -> str:
     for c in changes:
         if c["path"].startswith(FILTER):
             parts.append("+" + c["path"][len(FILTER):])
+        elif c["path"] == "market.avoid":
+            parts.append("-" + ",".join(sorted(set(c["to"]) - set(c["from"]))))
+        elif c["path"] in MARKET:
+            parts.append(f"-{','.join(x for x in c['from'] if x not in c['to'])} ({c['path'].split('.')[1][:-1]})")
         else:
             parts.append(f"{c['path'].split('.', 1)[1]} {c['from']}→{c['to']}")
     return "; ".join(parts)

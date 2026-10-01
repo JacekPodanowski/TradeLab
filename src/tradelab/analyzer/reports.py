@@ -147,6 +147,8 @@ def brief(m: Model, window: tuple[datetime, datetime], need: list[str], new_flag
         lines.append(jobs["forms"])                                             # NOTE T-08: the Formationer's line
     if jobs.get("evidence"):
         lines.append(jobs["evidence"])                                          # NOTE T-19: the evidence system
+    if jobs.get("invert"):
+        lines.append(jobs["invert"])                                            # NOTE T-22: invert candidates
     hw = m.health.get("window") or {}
     lines.append(f"HEALTH  gaps {len(hw.get('gaps') or [])} | reconnects {hw.get('reconnects') or 0} | errors "
                  f"{sum(e['count'] for e in hw.get('errors') or [])}")
@@ -272,10 +274,11 @@ def family(m: Model, fam: str) -> str:
             ex.setdefault((s["variant"], t["exit"]), []).append(t["r"])
     rows = [[v, e, len(rs), r2(sum(rs) / len(rs))] for (v, e), rs in sorted(ex.items())]
     lines += table(["variant", "exit", "N", "avg R"], rows, 12, "data/trades.csv") if rows else ["-"]
-    lines += ["", "## MANAGEMENT (live; E of the same trades: real, first bracket untouched, no stop/target moves)"]
-    rows = [[s["variant"], s["shadow"]["n"], r2(s["shadow"]["e"]), r2(s["shadow"]["static"]), r2(s["shadow"]["no_manage"])]
-            for s in vs if s["shadow"]["n"]]
-    lines += table(["variant", "N", "E real", "E bracket", "E no-manage"], rows, 10, "data/trades.csv") if rows else         ["- (no shadow outcomes yet: the Lab's M1 cache must cover the trades)"]
+    lines += ["", "## MANAGEMENT (live; E and SD of the same trades: real, first bracket untouched, no stop/target moves)"]
+    rows = [[s["variant"], h["n"], r2(h["e"]), r2(h["static"]), r2(h["no_manage"]), r2(h["sd"]), r2(h["sd_static"]),
+             r2(h["sd_no_manage"])] for s in vs if (h := s["shadow"])["n"]]
+    lines += table(["variant", "N", "E real", "E bracket", "E no-manage", "SD real", "SD bracket", "SD no-manage"], rows,
+                   10, "data/trades.csv") if rows else         ["- (no shadow outcomes yet: the Lab's M1 cache must cover the trades)"]
     if vs and any(s["n"] for s in vs):                                       # NOTE T-10: the charts (analyzer/charts.py)
         lines += ["", f"![equity](../charts/{fam}_equity.svg) ![hours](../charts/{fam}_hours.svg)"]
     lines += ["", "## FINDINGS (live; kept: >= 15 trades, |effect| >= 0.15R, BH q <= 0.1; MFE/MAE checks)"]   # NOTE T-10
@@ -327,12 +330,14 @@ def variants_csv(m: Model) -> str:
     buf = io.StringIO()
     w = csv.writer(buf, lineterminator="\n")
     w.writerow(["variant", "family", "version", "status", "scope", "n", "wr", "e", "sd", "se", "days", "ci_lo", "ci_hi",
-                "ci90_hi", "pf", "dd", "e30", "cost_r", "verdict", "retire", "shadow_n", "e_bracket", "e_no_manage"])
+                "ci90_hi", "pf", "dd", "e30", "cost_r", "verdict", "retire", "shadow_n", "e_bracket", "e_no_manage",
+                "sd_bracket", "sd_no_manage"])
     for v, s in sorted(m.variants.items()):
         w.writerow([v, s["family"], s["version"], s["status"], s["scope"], s["n"], _num(s["win_rate"], 1), _num(s["e"]),
                     _num(s["sd"]), _num(s["se"]), s["days"], _num(s["ci_lo"]), _num(s["ci_hi"]), _num(s["ci90_hi"]),
                     _num(s["pf"], 2), _num(s["max_dd_r"], 2), _num(s["e30"]), _num(s["cost_r"]), ev(s), retire_reason(s) or "",
-                    s["shadow"]["n"], _num(s["shadow"]["static"]), _num(s["shadow"]["no_manage"])])
+                    s["shadow"]["n"], _num(s["shadow"]["static"]), _num(s["shadow"]["no_manage"]),
+                    _num(s["shadow"]["sd_static"]), _num(s["shadow"]["sd_no_manage"])])
     return buf.getvalue()
 
 

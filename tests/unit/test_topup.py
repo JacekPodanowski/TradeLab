@@ -157,7 +157,7 @@ def test_the_worker_takes_the_kinds_in_turn_and_skips_what_has_nothing_to_do(tmp
     def fake_plan(kind, now):
         if kind in w.backoff and now < w.backoff[kind]:
             return None
-        if kind == "jobs":
+        if kind in ("jobs", "calibrate"):                     # no job waiting, the calibrator not due
             return None
         return kind, kind, (lambda: ran.append(kind) or (None if kind == "evolver" else "did"))
     monkeypatch.setattr(w, "_plan", fake_plan)
@@ -167,7 +167,7 @@ def test_the_worker_takes_the_kinds_in_turn_and_skips_what_has_nothing_to_do(tmp
         w.thread.join(5)
         now += timedelta(seconds=30)
     assert ran == ["backfill", "evolver", "formations", "backfill", "formations"]   # evolver backed off after None
-    assert ROTATION == ("backfill", "jobs", "evolver", "formations")
+    assert ROTATION == ("backfill", "jobs", "evolver", "formations", "calibrate")
     assert read_status(data)["last_result"]["kind"] == "formations"
 
 
@@ -176,6 +176,8 @@ def test_missing_evolver_and_formationer_are_skipped(tmp_path, monkeypatch):
     root, data = mini_root(tmp_path), tmp_path / "data"
     w = ResearchWorker(root, data, NoWork(root, data, None, None), commit=False, topup_on=False)
     monkeypatch.setattr(W, "_optional", lambda name: None)
+    (data / "evidence").mkdir(parents=True, exist_ok=True)                  # the calibrator ran today: not due
+    (data / "evidence" / "calibrate.json").write_text(json.dumps({"last_run": WED.isoformat()}))
     st = w.tick(WED)
     assert st["current_job"] is None and st["idle_reason"].startswith("nothing to do")
     assert W._optional.__name__ == "<lambda>"

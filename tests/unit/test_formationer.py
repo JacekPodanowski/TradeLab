@@ -192,7 +192,8 @@ def test_the_holdout_is_never_read(root, cache, monkeypatch):
 def test_write_verdict_changes_only_status_and_results(tmp_path):
     src = Path(__file__).resolve().parents[2] / "formations" / "pdh_sweep_reversal.yaml"
     p = tmp_path / "pdh_sweep_reversal.yaml"
-    p.write_text(src.read_text(encoding="utf-8") + "# trailing comment\n", encoding="utf-8")
+    p.write_text("# a comment\n" + src.read_text(encoding="utf-8"), encoding="utf-8")   # (the real file may already
+    # carry a results: block from the Formationer's pass, which a comment after it would belong to)
     before = yaml.safe_load(p.read_text(encoding="utf-8"))
     write_verdict(p, "rejected", {"events": 5, "ci": [0.1, 0.2], "why": "x"})
     write_verdict(p, "confirmed", {"events": 7, "why": "y"})             # replaces, doesn't stack
@@ -201,7 +202,7 @@ def test_write_verdict_changes_only_status_and_results(tmp_path):
     assert after["status"] == "confirmed" and after["results"] == {"events": 7, "why": "y"}
     assert {k: v for k, v in after.items() if k not in ("status", "results")} == \
         {k: v for k, v in before.items() if k not in ("status", "results")}
-    assert text.count("results:") == 1 and "# trailing comment" in text
+    assert text.count("results:") == 1 and text.startswith("# a comment\n")
     with pytest.raises(ValueError):
         write_verdict(p, "great", None)
 

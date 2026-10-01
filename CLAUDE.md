@@ -13,11 +13,11 @@ You are the **Manager**: TradeLab's one central AI. You are the CEO: analyst, de
 - Run a received strategy's `python:` block before the owner reviewed it (`tradelab validate --run-python`).
 - Conclude anything from fewer than 100 trades, from the 6-month holdout, or from your own arithmetic on raw trades. Read the analyzer's numbers.
 - Commit anything before the full test suite passes (`pytest -q`, plus `tradelab validate` for strategy changes).
-- Commit or push in a session with the owner unless asked. Merge foundation code yourself.
+- Commit or push in a session with the owner unless asked. Merge foundation code yourself, except a cloud session's finished work on the owner's tasks (Rules of work 9).
 
 ## Start of every session
 
-1. Read **[TODO.md](TODO.md)**: what's open and what waits for whom. **Its rules are at its top; follow them whenever you add, take or finish a task** (Current = every task doable now, shared equally over slots Agent 1, 2, 3 (Agent 4 only if needed), a new task to the free slot with the least work; a `· WORKING` slot is locked; finish completely, and a later check becomes a new small task; Later = only blocked tasks; no tables; IDEAS.md = proposals; done → one History line).
+1. Read **[TODO.md](TODO.md)**: what's open and what waits for whom. **Its rules are at its top; follow them whenever you add, take or finish a task** (Current = every task doable now, shared equally over slots Agent 1, 2, 3 (Agent 4 only if needed), a new task to the free slot with the least work; a `· WORKING` slot is locked; finish completely, and a later check becomes a new small task; Later = only blocked tasks; no tables; IDEAS.md = proposals; done → one History line). If anything in it is already done or no longer true, correct it now (Rules of work 8).
 2. If `results/BRIEF.md` exists and is new, **review** it (task A). Otherwise take the task the owner gives, or the next open T-nn task in TODO.md's Current.
 3. Open **only** the docs the task needs (the map below). Don't read the whole repo.
 4. **Status lives in TODO.md**, under each Agent slot: mark your slot `### Agent N · WORKING` with one `Status:` line under it and keep it current; read the other slots' Status lines to see who does what. You may edit a file another agent is working on rather than wait: leave `# NOTE Agent N: changed X for Y` at the change and a `Touched <file>: <what>` line under your Status. When you finish, remove the mark and those lines (`· STOPPED` with what's left if you stop unfinished).
@@ -72,11 +72,11 @@ Take tasks from TODO.md. Write tests with the code, run everything, then update 
 
 ### D · Partner messages
 
-For anything the partner project (TRADING_BOT_V1, [docs/PARTNER.md](docs/PARTNER.md)) could use or should weigh in on, add a numbered, dated item to the open draft `DRAFT - TL-M<n>.md` in the project root ([docs/COMMUNICATION.md](docs/COMMUNICATION.md)). **Every message, ours and theirs, is in `Z_Communication/`** (tracked by this repo): read them there (`tradelab partner sync` pulls new ones). Item types: FINDING, LEAD, SOLUTION, ISSUE, FIX, QUESTION, REQUEST, ANSWER. Tell the owner in one line.
+For anything the partner project (TRADING_BOT_V1, [docs/PARTNER.md](docs/PARTNER.md)) could use or should weigh in on, add a numbered, dated item to the open draft `DRAFT - TL-<n>.md` in the project root ([docs/COMMUNICATION.md](docs/COMMUNICATION.md)). **Every message, ours and theirs, is in `Z_Communication/`** (tracked by this repo): read them there (`tradelab partner sync` pulls new ones). Item types: FINDING, LEAD, SOLUTION, ISSUE, FIX, QUESTION, REQUEST, ANSWER. Tell the owner in one line.
 
-**Messages carry one running number over both sides** (TL-M001, TB-M002, TL-M003 …; `send` picks the next free one), and there is no daily limit: one open draft at a time, `sent: null` while it waits; a draft goes out every few days, whenever it has something worth their time. `tradelab partner status` shows the draft and their unread messages.
+**Each side numbers its own messages** (ours TL-1, TL-2 …, theirs TB-1, TB-2 …; `send` picks our next free one), so we can send several in a row without waiting for theirs: `in_reply_to:` lists the TB letters a message answers, `follows:` our previous one it adds to. There is no daily limit: one open draft at a time, `sent: null` while it waits; a draft goes out every few days, whenever it has something worth their time. `tradelab partner status` shows the draft and their unread messages.
 
-**The read state is in the file name:** a message is written `NEW-TL-M<n>.md` (unread files sit at the top of the folder), and the other side renames it to `TL-M<n>-READ.md` once it has read the whole thing, then pushes that rename — so the file list shows what nobody has read yet. After a reply is summarised and filed, mark it read with `tradelab partner read TB-M<n>`.
+**The read state is in the file name:** a message is written `NEW-TL-<n>.md` (unread files sit at the top of the folder), and the other side renames it to `TL-<n>-READ.md` once it has read the whole thing, then pushes that rename — so the file list shows what nobody has read yet. After a reply is summarised and filed, mark it read with `tradelab partner read TB-<n>`.
 
 Every message opens with `## What's new with us`: a few friendly sentences for the humans on what we built and found out, written from the TODO.md and IDEAS.md History lines since our last message. **`tradelab partner send` only after the owner says "send"** for that message; never push to the shared repo otherwise ([COMMUNICATION.md §7](docs/COMMUNICATION.md#7-the-shared-repo)). The read mark is the one push you make on your own; it renames, it never edits their text.
 
@@ -85,7 +85,7 @@ When a reply arrives (`tradelab partner sync` lists it as unread):
 - summarise it
 - put the ideas it brings in IDEAS.md, and the real tasks in TODO.md
 - update the partner overview and the open threads in docs/PARTNER.md
-- mark it read: `tradelab partner read TB-M<n>` (renames it to `TB-M<n>-READ.md`, pushes the rename)
+- mark it read: `tradelab partner read TB-<n>` (renames it to `TB-<n>-READ.md`, pushes the rename)
 - start the next draft
 
 ### E · Make our tools professional (skeptic review, every deep review)
@@ -177,3 +177,5 @@ tradelab trader status · research status · research backfill · git status
 5. **Code:** match the surrounding code. The engine is float64 with true / false / unknown conditions. Tests must pass before you say done.
 6. **Docs stay lean:** details go in their topic doc; README stays an overview; finished tasks leave TODO.md (one History line each).
 7. **Report honestly:** what you verified, what you couldn't, and what's still open.
+8. **TODO.md is the map of the app's current state** (with IDEAS.md and README's Plan). Whenever you spot a line that is already done or different from what it says (a finished task still open, a "next" that happened, a step, branch or file that changed), correct it right away, in the same commit as your work. Never leave a stale line for later.
+9. **A cloud session merges its work into `main` when it's done.** A cloud session (claude.ai/code) works on its own branch; when the work is finished and the full suite passes, it merges the branch into `main` and pushes `main`, so the local agent and the Lab run it from there. Local tasks say "on `main`", never a cloud branch. (The Manager's routine still lands through pull requests: agent/prompts/manager.md.)

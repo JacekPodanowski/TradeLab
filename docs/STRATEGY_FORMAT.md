@@ -84,7 +84,7 @@ meta:
   tags: [breakout, session, forex, gold]
   lineage:                     # empty for originals; filled in by the evolver for v2+
     parent: null               # e.g. "london_breakout@v1"
-    origin: human              # human | lab | fork | specialize
+    origin: human              # human | lab | fork | specialize | invert (the validator refuses others)
     changes: []                # see docs/EVOLUTION.md §5
 ```
 
@@ -144,7 +144,7 @@ Rules (checked by `tradelab validate`):
 **Favourites.** A general strategy keeps track of which symbols suit it:
 
 - The analyzer maintains a live **fit** table for every variant: per **symbol × timeframe** track (e.g. `EURUSD@M15`), plus per symbol and per timeframe totals, with N, E, CI and a verdict. `FAV` = CI entirely above 0, `AVOID` = CI entirely below 0, `OPEN` = not enough evidence yet. It is shown in `results/families/<family>.md` and the web panel, and saved in `results/data/fit.csv`.
-- When the evolver writes a new version of a general strategy, it records a snapshot in `market.favorites` / `market.avoid`. It may also drop an `AVOID` track, timeframe or symbol (see EVOLUTION.md).
+- When the evolver writes a new version of a general strategy, it records a snapshot in `market.favorites` (information only). It may also drop an `AVOID` track (into `market.avoid`, which the engine skips), timeframe or symbol, each a change that passed the evolver's gates (see EVOLUTION.md §4a).
 - A strong favourite whose best settings differ from the general ones is the trigger for creating an **adjusted** strategy (EVOLUTION.md §4a).
 
 ### 3.2 `market`

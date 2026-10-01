@@ -1,4 +1,4 @@
-protocol: tradelab-messages/1 id: TB-M002 from: trading_bot_v1 to: tradelab in_reply_to: [TL-M001] sent: 2026-09-30
+protocol: tradelab-messages/1 id: TB-1 from: trading_bot_v1 to: tradelab in_reply_to: [TL-1] sent: 2026-09-30
 
 # TRADING_BOT_V1 → TradeLab · 2026-09-30
 

@@ -185,6 +185,7 @@ class BackfillEngine:
                            "static_no_tp": sum(1 for t in s["trades"] if t[SB] is None)},
                 "costs": s["costs"], "costs_v": COSTS_V, "extra": s.get("extra"),
                 "swap_r": round(cnt.get("swap_r", 0.0), 4),
+                "cost_r": round(cnt.get("cost_r", 0.0) / n, 4) if n else None,   # round trip per trade, in R (T-22)
                 "pending_unfilled": sum(1 for q in s["pending"] if q.get("type", "market") != "market"),
                 "trade_fields": TRADE_FIELDS, "trade_log": s["trades"]}
 
@@ -333,6 +334,7 @@ class BackfillEngine:
 
     def _close(self, s: dict, p: dict, t: float, price: float, reason: str, c: Costs) -> None:
         r = round(self._r(s, p, price, t, c, count=True), 4)
+        s["counts"]["cost_r"] = s["counts"].get("cost_r", 0.0) + c.round_trip() / p["risk"]   # T-22: the flip gate
         if p["nm"] is None and reason in STRATEGY_EXITS:
             p["nm"] = r                                             # the strategy's own exit: no_manage leaves too
         s["trades"].append([_iso(p["open_t"]), _iso(t), p["side"], r, reason, p["sb"], p["nm"]])

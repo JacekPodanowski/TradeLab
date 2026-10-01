@@ -34,6 +34,18 @@ gates:
     steps:
       - {method: halving, eta: {value: 3, min: 2, max: 4, auto: true, step: 1}, min_keep: 2, first: 0.34, min_candidates: 5}
 
+  screen.invert:                        # a clear loser whose opposite trade is worth a backtest (I-012, T-22):
+    tier: screen                        # AVOID (the 90% interval below 0, from 100 trades), and the flip after
+    steps:                              # costs, -hi - 2·costs, at least margin_r (EVIDENCE.md §2, the owner's bounds)
+      - {method: floor, n: 100}
+      - {method: ci, conf: 0.90, side: below, bound: 0.0}
+      - {method: flip, margin_r: {value: 0.05, min: 0.0, max: 0.30}}
+  screen.invert_formation:              # a formation whose event study clearly points the other way (no costs
+    tier: screen                        # known here: the flipped claim's mini-backtest pays them)
+    steps:
+      - {method: floor, n: 100}
+      - {method: ci, conf: 0.90, side: below, bound: 0.0}
+
   # ---------------- tier 2 · decide ----------------
   decide.evolver_parent:                # the evidence rule: enough parent trades before a child
     tier: decide
@@ -53,6 +65,7 @@ gates:
     tier: decide
     steps:
       - {method: oos, min_e_improvement_r: {value: 0.05, min: 0.0, max: 0.20}, min_trade_ratio: {value: 0.60, min: 0.50, max: 0.90}, max_dd_worsening: {value: 0.20, min: 0.0, max: 0.50}}
+      - {method: folds, k: {value: 2, min: 2, max: 3}}          # T-15: the same oos rule in at least k of the 3 folds
   decide.formation:                     # the event study shows an edge (BH: the formations are one batch, and the
     tier: decide                        # ones never tested count as p = 1)
     steps:
