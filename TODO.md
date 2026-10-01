@@ -55,7 +55,8 @@ Cloud, on `main` (read `results/`). After T-43's merge the Lab pulls it, its wor
 3. `results/EVOLVER.md` exists: the search the evolver started after the rerun (donchian_trend@v1 at 15:45 UTC) and, once a search is done, its `from cells` > 0 (T-41's last check: the parent's trades came from the backfill's 3Y cells).
 4. `results/data/invert.csv` after the next BRIEF (every 4 h): one row per invertible version.
 If a file is missing, read the Lab's log through the local agent (a small Local task). Done: one History line. SMALL.
-**Blocked by:** the Lab's next publish (within an hour of the merge; invert.csv with the next BRIEF).
+Note 2026-10-01 17:21 UTC: steps 1–3 pass (all three workers on dcc5e1c with the CPU line; Costs section with 13 newly skipped tracks, 0 newly promising, named in the journal; EVOLVER.md: donchian_trend's search used 7 backfill cells, vwap_reversion's 8). Only step 4 is left.
+**Blocked by:** the next BRIEF (19:45 UTC) writing `results/data/invert.csv`.
 
 ### T-29 · The inverter's first real case: pdh_pdl_sweep (closes T-22)
 Cloud. Its backfill cells are rerun under costs v2 (they carry `cost_r`). Read pdh_pdl_sweep@v1's row in `results/data/invert.csv` (T-43: every version the screen judged, passed or not; it is judged on its `no_manage` shadow because it has a break-even). The 15:45 UTC BRIEF's INVERT line listed only formations, so it didn't pass: one paragraph in `research/journal/<date>.md` with the gate's numbers (n, E, the interval's top `hi`, costs per trade, the flip −hi − 2·costs against the 0.05R margin) and which step stopped it. If it does pass (a later BRIEF lists it): `tradelab strategy invert pdh_pdl_sweep@v1 --drop-management`, `tradelab validate`, merge it; the Lab's backfill tests the new family by itself.
