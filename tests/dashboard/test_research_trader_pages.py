@@ -118,7 +118,8 @@ def test_json_api(rc_client, repo):
 
 
 def test_backfill_grid_renders_from_state(rc_client, repo):
-    state = {"cells": {f"alpha@v1|EURUSD|H1|{p}": {"state": "done", "summary": {"r": 2.5, "trades": 7},
+    from tradelab.backtest.engine import COSTS_V
+    state = {"cells": {f"alpha@v1|EURUSD|H1|{p}": {"state": "done", "summary": {"r": 2.5, "trades": 7, "costs_v": COSTS_V},
                                                   "period_end": None} for p in ("1Y",)}, "priority": [], "known": ["alpha@v1"]}
     from tradelab.research.backfill import period_range
     from datetime import datetime, timezone
@@ -128,6 +129,10 @@ def test_backfill_grid_renders_from_state(rc_client, repo):
     (d / "state.json").write_text(json.dumps(state))
     html = rc_client.get("/p/research").text
     assert "+2.50R · 7 tr" in html and "0/1 empty" in html and "0/1 held" in html and "<th>10Y</th>" in html
+    state["cells"]["alpha@v1|EURUSD|H1|1Y"]["summary"].pop("costs_v")          # measured under cost model 1
+    (d / "state.json").write_text(json.dumps(state))
+    html = rc_client.get("/p/research").text
+    assert "0/1 stale" in html and "+2.50R" not in html                          # rerun pending, old numbers hidden
 
 
 def test_trader_page_without_trader(rc_client, monkeypatch):

@@ -325,3 +325,27 @@ def test_without_a_first_target_there_is_no_static_bracket(tmp_path):
     o = outcomes("long", 1.1, 1.099, None, bars([(1.1, 1.1005, 1.0989, 1.0995)]), None)
     assert o["static_bracket_r"] is None and o["static_bracket_exit"] == "NO_TP"
     assert o["no_manage_r"] == pytest.approx(-1.0) and o["no_manage_exit"] == "SL"
+
+
+def test_a_batch_gives_a_cells_numbers_and_a_cell_from_an_older_cost_model_runs_again(tmp_path):
+    root = tmp_path / "repo"
+    (root / "strategies" / "brk").mkdir(parents=True)
+    (root / "strategies" / "brk" / "v1.tsf.yaml").write_text(breakout(tmp_path, "M15").read_text())
+    now = datetime(2026, 9, 29, tzinfo=UTC)
+    m1 = real_like(55, 5)
+    cell = Cell("brk", 1, "EURUSD", "M15", "1Y", "strategies/brk/v1.tsf.yaml")
+    one = Backfill(root, tmp_path / "one", lambda: BarCache(tmp_path / "bars", Source(m1)), BackfillEngine(root=ROOT))
+    assert one.run_cell(cell, threading.Event(), now=now) == "done"
+    many = Backfill(root, tmp_path / "many", None, BackfillEngine(root=ROOT))
+    many.batch_cache = BarCache(tmp_path / "bars", Source(m1))
+    assert many.run_batch([cell], 1, now=now) == {cell.key: "done"}
+    name = "research/backfill/brk/v1/EURUSD_M15_1Y.json"
+    a, b = (json.loads((tmp_path / d / name).read_text()) for d in ("one", "many"))
+    assert a == b and a["costs_v"] == BackfillEngine.costs_v                     # the same numbers, trade by trade
+    assert one.state["cells"][cell.key]["summary"] == many.state["cells"][cell.key]["summary"]
+    one.state["cells"][cell.key]["summary"].pop("costs_v")                       # as if measured under cost model 1
+    assert one.status(cell, now) == "stale"
+    one.batch_cache = BarCache(tmp_path / "bars", Source(m1))
+    assert one.run_batch([cell], 1, now=now) == {cell.key: "done"}             # a rerun in a batch
+    assert (tmp_path / "one" / name.replace(".json", ".costs_v1.json")).exists()
+    assert one.state["cells"][cell.key]["summary"]["costs_v"] == BackfillEngine.costs_v and one.status(cell, now) == "done"

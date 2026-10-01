@@ -25,13 +25,13 @@
 
 ## Current
 
-2026-10-01: the cloud session did every agent task (T-23, T-25, T-26, T-22, T-27, T-09, T-15, T-14), one batch at a time, and merged them into `main`. What needs the Lab's data, Docker or the Trader is below under **Local agent**, one task per batch, in order. T-33 (I-014) and T-34 (I-010 a) are done too; their Lab checks are T-37 and T-38. No agent task is open now: Agent slots open again when a new task comes up.
+2026-10-01: the cloud session did every agent task (T-23, T-25, T-26, T-22, T-27, T-09, T-15, T-14), one batch at a time, and merged them into `main`. What needs the Lab's data, Docker or the Trader is below under **Local agent**, one task per batch, in order. T-33 (I-014), T-34 (I-010 a) and T-39 (the backfill rerun + I-013) are done too; their Lab checks are T-37, T-38 and T-40. No agent task is open now: Agent slots open again when a new task comes up.
 
 ### Local agent
 
 `You are the local agent: do every task under "Local agent" in TODO.md, following CLAUDE.md. You have the Lab's data, Docker and the Trader; the cloud session wrote the code.`
 
-Each task: on `main` (`git checkout main && git pull`), run what it says, report the numbers in its own line under it, and close the cloud task it names (History). Order: T-32, T-36 (it runs the one full Docker test suite for all of them and switches the autocommit on), then the rest. Once T-36 is done the Lab pulls `main` and restarts its workers on new code by itself: a later task's "restart" step is then only needed for the Trader and the dashboard.
+Each task: on `main` (`git checkout main && git pull`), run what it says, report the numbers in its own line under it, and close the cloud task it names (History). Order: T-32, T-36 (it runs the one full Docker test suite for all of them and switches the autocommit on), T-40 (the rerun starts: research time matters most), then the rest. Once T-36 is done the Lab pulls `main` and restarts its workers on new code by itself: a later task's "restart" step is then only needed for the Trader and the dashboard.
 
 #### T-32 · Renumber the mailbox; TL-2 goes to the partner by hand (owner, 2026-10-01)
 
@@ -55,37 +55,23 @@ On `main`. The cloud session built it (2026-10-01, [GITHUB.md §3 and §5](docs/
 8. If the owner has set the `main` ruleset (GITHUB.md §4 step 3) by now: the Lab's push in step 5 went through (its token is the admin's, on the bypass list). If it was refused, tell the owner which step is missing.
 Done: one History line for T-36: the first publish commit (files), the minutes from the test push to all three workers on it, and the straight log. SMALL.
 
+#### T-40 · Start the backfill rerun under costs v2 and check it runs right (closes T-39)
+
+On `main`, after T-36 (the research worker restarts on the new code by itself; else `docker compose restart research`). T-39 built it ([RESEARCH.md → Backfill](docs/RESEARCH.md#backfill)): every done cell from cost model 1 (all 190 of them) is `stale` and runs again, 1Y then 3Y (5Y/10Y re-gated on the new 3Y), 6 cells side by side (`backfill.workers` in `control/bot.yaml`); the evolver waits until no 1Y/3Y cell from cost model 1 is left; the Formationer re-tests every formation verdict from the old study (I-013) after the untested ones. Cloud: targeted tests green (backfill, backtest, formationer, analyzer, worker).
+1. `docker compose exec research tradelab research status`: the job reads `backfill 6 cells side by side (…)`, and `waiting.evolver` says how many 1Y/3Y cells it waits for.
+2. `docker stats tradelab-research` once: CPU well above 100% (6 processes), memory steady. If the PC struggles (memory near its limit, the Trader's or the panel's response slow), set `backfill.workers: 4` in `control/bot.yaml`, commit and push it, and say so.
+3. After an hour: `results/BACKFILL.md` counts fewer `stale` cells; for one rerun cell `data/research/backfill/<family>/v1/` holds both `<…>_1Y.json` (with `"costs_v": 2`) and `<…>_1Y.costs_v1.json`. Report the cells done per hour and the hours left for 1Y + 3Y (cells left ÷ rate). Failed cells: their `error` in `state.json`.
+4. `results/formations/INDEX.md`: formations still untested come first; formations re-tested later carry `study_v: 2` in their `results:`.
+Done: one History line for T-40 (cells per hour, hours left, failures). SMALL.
+
 #### T-28 · Check batch 1 on the Lab, then switch the evidence system on (closes T-23, T-25, T-26)
 
 On `main`, after T-36 (it ran the Docker tests). Here:
 1. T-23 step 3: `docker compose restart research analyzer` (only these two: the evolver's and the Formationer's locks), then rebuild the Trader at a quiet moment so it runs T-26's fix (the limits read the account at each bar close): `docker compose -f deploy/trader/compose.yml up -d --build` (its code is in its image: a restart alone keeps the old code; T-37 needs the same rebuild, so one rebuild covers both).
-2. T-23 step 4, the real run: one evolver search and one formation through the gates. Report the screen (how many candidates went on, backtests saved), the finding gate's LORD++ levels, the BRIEF `EVIDENCE` line and the size of `data/evidence/ledger.jsonl`. The worker no longer starts a calibrator job when it isn't due (`calibrate.due`): the status shows "nothing to do" again when idle.
+2. T-23 step 4, the real run: one formation through the gates (the evolver's search waits for the backfill rerun, T-40; its gates are checked in T-30). Report the BRIEF `EVIDENCE` line and the size of `data/evidence/ledger.jsonl`. The worker no longer starts a calibrator job when it isn't due (`calibrate.due`): the status shows "nothing to do" again when idle.
 3. T-25: open one `results/families/<x>.md` with live trades and check the MANAGEMENT table has the three SD columns (empty until the M1 cache covers the trades).
-4. T-23 step 5: start the next partner draft, `DRAFT - TL-3.md`, with the first real numbers (TL-2 went out 2026-10-01; its #7 says "the first results on our real data follow").
+4. T-23 step 5: start the next partner draft, `DRAFT - TL-3.md`, with the first real numbers (TL-2 went out 2026-10-01; its #7 says "the first results on our real data follow"), and a FIX item: their trailing-window regime (TB-1 #18, our TL-2 #14) is built (I-013), every formation is re-tested under it, and the backfill reruns under costs v2.
 Done: one History line for T-28 with the numbers. SMALL.
-
-#### T-29 · Check batch 2 on the Lab: the inverter's first real case (closes T-22)
-
-On `main`, after T-36.
-1. **T-22, pdh_pdl_sweep:** its backfill cells are costs v1 and carry no `cost_r`, so the gate can't judge them yet. Rerun its 3Y cells under costs v2 (`tradelab research backtest` per track, or let the backfill grid redo them), then run the analyzer (`docker compose restart analyzer` or its next run) and read the BRIEF's `INVERT` line. If pdh_pdl_sweep is listed: `tradelab strategy invert pdh_pdl_sweep@v1 --drop-management` (it has a break-even, so it's judged on its `no_manage` shadow), `tradelab validate`, then backtest `pdh_pdl_sweep_inv@v1` like a new family. Either way, one paragraph in `research/journal/<date>.md`: the gate's numbers (n, E, the interval's top, costs per trade, the flip) and the outcome.
-Done: one History line for T-29 with the numbers. SMALL.
-
-#### T-30 · Check batch 3 on the Lab: one evolver search at 36 months (closes T-15)
-
-On `main`, after T-36. The evolver now reads 36 months (3 OOS folds, 5-day embargo), runs 6 backtests side by side (`parallel.workers`, a process pool), and takes the parent's trades from the backfill's 3Y cells when they split exactly.
-1. `docker compose restart research` (not needed if T-36's reload already restarted it on this code). A search in flight from before is dropped once ("the window now has walk-forward folds") and starts again; every family is searched again (the window changed).
-2. Let the worker run one family search to its end (`data/evolver/state.json` → `done.<family>`). Report: `duration_s`, `backtests`, `from_cells`, the outcome and its why, and in `registry.jsonl` the three `oos_fold` rows if it got that far. Watch `docker stats tradelab-research` once during the search: the CPU should go well above 100% (the pool); if the container is limited, say so (no limit is set in `docker-compose.yml` today).
-3. T-13's comparison point changed: the costs-v1 pass was 12 months; note in the daily note that searches are 36 months from now on.
-Done: one History line for T-30 with the numbers. SMALL.
-
-#### T-31 · Check batch 4 on the Lab: drops, specialize and handover on real data (closes T-14)
-
-On `main`. Do T-30 first (the same restart covers this code).
-1. While the worker's evolver searches every family again (36 months), watch `data/evolver/events.jsonl` for drops (`NEW` with a `change` like `-EURUSD@M5` or `-M5 (timeframe)`) and for `SEARCH` events with a `symbol` (specialize searches start only after a family's general search of the window, only for families trading 2+ symbols, at most one new adjusted family a week).
-2. If a version or an adjusted family was written: `tradelab validate` is clean, its `meta.lineage` names the change, and an adjusted one has its line in `control/portfolio.yaml`. Report each with its evidence line.
-3. `results/data/findings.csv` exists (the analyzer writes it nightly): the search's candidate order follows it (the first candidates of a search in `registry.jsonl`).
-4. Handover can't happen until an adjusted family has live trades; nothing to check yet, say so.
-Done: one History line for T-31 with what was dropped, specialized or refused (and why). SMALL.
 
 #### T-37 · The first trade repair on the real journal: a dry run (closes T-33)
 
@@ -108,15 +94,15 @@ Done: one History line for T-38 (placed, expired or replaced, cancelled at the b
 
 ### T-12 · Review the Formationer's first full pass
 
-The research worker tests the 34 formations one per rotation turn (started 2026-09-30 17:34 UTC; verdicts in each `formations/<id>.yaml`, `results/formations/INDEX.md` and the BRIEF `FORMS` line). When it has finished: read INDEX.md, name the strongest and weakest formations with their numbers (events, excess ATR, CI, q, backtest E), and check two things. (1) Do M5 formations with a real edge fail only because a 1-ATR stop is smaller than the costs? (USDJPY gotobi in a trial run: +0.62 ATR edge, −0.49R after costs; IDEAS.md → cost-aware bracket.) (2) The FDR total: the evidence ledger's pool `formations` (imported from `data/formations/tests.jsonl`) also holds 13 tests from a trial pass on 2026-09-30, before the regime was fixed to year × hour (their verdicts were reset); they still count in BH's total, which is stricter, never looser. Say whether any formation's q would pass without them. Then add a FINDING to the partner draft (they asked which gold formations we tested: TL-2 #2). SMALL.
-**Blocked by:** the pass finishing (no `status: untested` or `testing` left in `formations/`).
+The research worker tests the 34 formations one per rotation turn (started 2026-09-30 17:34 UTC; verdicts in each `formations/<id>.yaml`, `results/formations/INDEX.md` and the BRIEF `FORMS` line). When it has finished: read INDEX.md, name the strongest and weakest formations with their numbers (events, excess ATR, CI, q, backtest E), and check two things. (1) Do M5 formations with a real edge fail only because a 1-ATR stop is smaller than the costs? (USDJPY gotobi in a trial run: +0.62 ATR edge, −0.49R after costs; IDEAS.md → cost-aware bracket.) (2) The FDR total: the evidence ledger's pool `formations` also holds the 13 tests of a trial pass on 2026-09-30 and every test of the year-tercile study (before I-013's trailing regime; those verdicts were tested again); they all still count in BH's total, which is stricter, never looser. Say whether any formation's q would pass counting only the study-2 tests, and compare the study-1 and study-2 verdicts (how many changed; the look-ahead's effect). Then add a FINDING to the partner draft (they asked which gold formations we tested: TL-2 #2). SMALL.
+**Blocked by:** the pass finishing under the trailing regime: no `status: untested` or `testing` left in `formations/`, and every verdict's `results` has `study_v: 2`.
 
 **Files:** `DRAFT - TL-<n>.md`, the Manager's note; `formations/*.yaml` only through the Formationer.
 **Docs:** [AI_TEAM.md → Formationer](docs/AI_TEAM.md#formationer-python-tool-formerly-the-patterner).
 
 ### T-13 · Read the evolver's first pass under costs v2
 
-The research worker runs `evolver.step` in its rotation, with the current code and cost model. The first manual pass (2026-09-30) used costs v1. Its search results can't be reused, so the worker searches every family again (`data/evolver/state.json` → `done`, keys ending in `costs_v2|ev1`: the new evidence rules search every family again). All backfill cells are still costs v1, so the evolver's early evidence check is skipped and each family's parent is backtested first.
+The research worker runs `evolver.step` in its rotation, with the current code and cost model. The first manual pass (2026-09-30) used costs v1. Its search results can't be reused, so the worker searches every family again (`data/evolver/state.json` → `done`, keys ending in `costs_v2|ev1`: the new evidence rules search every family again). It waits until the backfill's 1Y/3Y cells are rerun under costs v2 (T-39/T-40), then uses them for its early evidence check and its parents' trades.
 
 When every family has a `done` entry with `costs_v2|ev1`, read `data/evolver/events.jsonl`, `registry.jsonl` and the `duration_s` / `backtests` in `state.json`. Then:
 - write in the daily note which families were refused by the evidence rule (n and ±), which were searched, any finding or new version, and the hours a full pass takes
@@ -125,19 +111,50 @@ When every family has a `done` entry with `costs_v2|ev1`, read `data/evolver/eve
 - if a version was written: check its lineage and that `tradelab validate` is clean.
 
 SMALL.
-**Blocked by:** the worker's first full evolver pass under costs v2. It takes several hours: about 30 min for each family the evidence rule doesn't refuse, and the evolver only gets its turn in the rotation.
+**Blocked by:** the rerun (T-41), then the worker's first full evolver pass under costs v2 (several hours: the evolver only gets its turn in the rotation).
 
 **Files:** `research/journal/<date>.md` (the Manager's note), `DRAFT - TL-<n>.md` if it changes TL-2 #6.
 **Docs:** [EVOLUTION.md §4.1](docs/EVOLUTION.md).
 
+### T-41 · The rerun's 1Y and 3Y are done: compare old and new costs, then the evolver starts
+
+When `waiting.evolver` is gone from `tradelab research status` (no 1Y/3Y cell from cost model 1 left): one paragraph in `research/journal/<date>.md` from `results/BACKFILL.md` and the kept `*.costs_v1.json` files: per family, the 3Y mean R per trade under costs 1 and 2 (how much swaps and the rollover spread cost; which families changed sign), and which 5Y/10Y tracks were re-gated (newly skipped, newly promising). Then check the evolver took its turn (`data/evolver/events.jsonl`: a `SEARCH` after the rerun) and that its first parent used the cells (`from_cells` > 0 in `state.json`). A FINDING for the partner draft if costs changed a verdict. SMALL.
+**Blocked by:** the rerun's 1Y and 3Y cells (T-40 says how long).
+
+### T-29 · Check batch 2 on the Lab: the inverter's first real case (closes T-22)
+
+On `main`.
+1. **T-22, pdh_pdl_sweep:** its backfill cells are rerun under costs v2 by T-39/T-40 (they carry `cost_r` then). When they are done, run the analyzer (`docker compose restart analyzer` or its next run) and read the BRIEF's `INVERT` line. If pdh_pdl_sweep is listed: `tradelab strategy invert pdh_pdl_sweep@v1 --drop-management` (it has a break-even, so it's judged on its `no_manage` shadow), `tradelab validate`, then backtest `pdh_pdl_sweep_inv@v1` like a new family. Either way, one paragraph in `research/journal/<date>.md`: the gate's numbers (n, E, the interval's top, costs per trade, the flip) and the outcome.
+Done: one History line for T-29 with the numbers. SMALL.
+**Blocked by:** pdh_pdl_sweep's 3Y cells under costs v2 (T-40's rerun).
+
+### T-30 · Check batch 3 on the Lab: one evolver search at 36 months (closes T-15)
+
+On `main`. The evolver now reads 36 months (3 OOS folds, 5-day embargo), runs 6 backtests side by side (`parallel.workers`, a process pool), and takes the parent's trades from the backfill's 3Y cells when they split exactly.
+1. `docker compose restart research` (not needed if T-36's reload already restarted it on this code). A search in flight from before is dropped once ("the window now has walk-forward folds") and starts again; every family is searched again (the window changed).
+2. Let the worker run one family search to its end (`data/evolver/state.json` → `done.<family>`). Report: `duration_s`, `backtests`, `from_cells`, the outcome and its why, and in `registry.jsonl` the three `oos_fold` rows if it got that far. Watch `docker stats tradelab-research` once during the search: the CPU should go well above 100% (the pool); if the container is limited, say so (no limit is set in `docker-compose.yml` today).
+3. T-13's comparison point changed: the costs-v1 pass was 12 months; note in the daily note that searches are 36 months from now on.
+Done: one History line for T-30 with the numbers. SMALL.
+**Blocked by:** the evolver's first search after the rerun (T-41).
+
+### T-31 · Check batch 4 on the Lab: drops, specialize and handover on real data (closes T-14)
+
+On `main`. Do T-30 first (the same restart covers this code).
+1. While the worker's evolver searches every family again (36 months), watch `data/evolver/events.jsonl` for drops (`NEW` with a `change` like `-EURUSD@M5` or `-M5 (timeframe)`) and for `SEARCH` events with a `symbol` (specialize searches start only after a family's general search of the window, only for families trading 2+ symbols, at most one new adjusted family a week).
+2. If a version or an adjusted family was written: `tradelab validate` is clean, its `meta.lineage` names the change, and an adjusted one has its line in `control/portfolio.yaml`. Report each with its evidence line.
+3. `results/data/findings.csv` exists (the analyzer writes it nightly): the search's candidate order follows it (the first candidates of a search in `registry.jsonl`).
+4. Handover can't happen until an adjusted family has live trades; nothing to check yet, say so.
+Done: one History line for T-31 with what was dropped, specialized or refused (and why). SMALL.
+**Blocked by:** T-30.
+
 ### Rough, not yet packages
 - Freeze L0–L4 (the foundation code), README Plan Phase 1. **Blocked by:** the week on the demo (from 2026-10-06).
 - The VPS: [DOCKER.md → Move the Trader to a VPS](docs/DOCKER.md#move-the-trader-to-a-vps), then the automatic takeover when the VPS is offline for 15 minutes (the manual `tradelab trader takeover` exists). One token pair per app: the VPS and a standby Trader on the PC can't both hold it, so the takeover needs a design that hands the pair over (or a second Open API app). **Blocked by:** the owner's VPS and its token pair.
-- Re-run the backfill grid under `costs_v` 2 (swaps, the rollover spread; T-10): every result before 2026-09-30 is v1 and not comparable. The Manager decides when (it takes the research worker for days).
 - Review the partner's `mtf_pullback_xau` `python:` block, then `tradelab validate --run-python`. **Blocked by:** their `python:` block with `trend_label`, `swing_structure`, `momentum_label` (validated as sent 2026-10-01: no python block; asked in TL-2 #12).
 
 ## History
 
+2026-10-01 · T-39 · MEDIUM · DONE (cloud; Lab start T-40) · the backfill reruns cells of an older cost model (stale: fresh dates, old file kept, 5Y/10Y re-gated, `backfill.rerun_old_costs`), fresh cells 6 side by side through the evolver's pool (same numbers, tested), the evolver waits for the 1Y/3Y rerun, the analyzer reads only current-cost cells; I-013: the Formationer's regime from the previous 60 trading days only, old-study verdicts re-tested
 2026-10-01 · T-34 · MEDIUM · DONE (cloud; demo check T-38) · the Trader places stop and limit entries like the backtester (I-010 a): `strategy/orders.py` shared, pending with stops + broker expiry, EXPIRED / REPLACED / ORDER_GONE, a fill → tracked position via the poll, pending risk in the safety limits, kept across a restart; tests on the sim broker
 2026-10-01 · T-33 · MEDIUM · DONE (cloud; real dry run T-37) · `tradelab trader repair-trades` (I-014): closed trades rebuilt from the broker's deals via the Trader's read-only `GET /deals` and the reconciler's own `close_figures`; dry run by default, `--write` → `trade_fixes` (backup, lock), applied by `read.trades`; tests with planted wrong rows
 2026-10-01 · T-35 · MEDIUM · DONE (cloud; switch-on and check: T-36) · the Lab's autocommit: publishes everything it writes (results/ + LAB.md, Z_Communication/, formations/, strategies/ without _inbox/, its portfolio lines), pull and publish bring main in by rebase (a conflict changes nothing, GIT_FAILED), Lab workers restart on main's new src/ (`git.reload_code`), CI skips the Lab's report pushes; CLAUDE.md rule 10 (targeted tests)
@@ -147,4 +164,3 @@ SMALL.
 2026-10-01 · T-15 · BIG · DONE (cloud; Lab run T-30) · the evolver on 36 months: 3 walk-forward OOS folds with a 5-day embargo (2 of 3 + pooled, every fold in the registry), 6 backtests side by side (evolver/pool.py, same results as one process), the parent from the backfill's 3Y cells when they split exactly (measured on the engine); PBO merges months into ≤ 16 blocks (36 months hung the holdout exam)
 2026-10-01 · T-09 · MEDIUM · DONE (cloud part; switch-on: owner's steps + T-29) · brain-gate workflow + scripts/brain_gate.py (wake reasons and the daily cap from agents.yaml), ci workflow, auto-merge of `manager` PRs on the Manager's own paths (check read from main), agent/prompts/manager.md, GITHUB.md §4
 2026-10-01 · T-27 · SMALL · DONE · TB-1 (was TB-M002) answered in TL-2 #12–#16 (the TL-3 draft merged into TL-2, which the owner sends by hand) (validator on mtf_pullback_xau, SL+TP in one bar, regime look-ahead, daily-loss fix, SD per mode); PARTNER.md updated
-2026-10-01 · T-22 · MEDIUM · DONE (cloud; Lab case T-29) · `tradelab strategy invert` (stop and target swapped, refuses what doesn't mirror, --drop-management → no_manage), origin invert in the validator, gate screen.invert (AVOID + flip after costs twice), cost_r per backtest cell, the BRIEF INVERT line, the ledger counts the flip

@@ -8,8 +8,9 @@ Per track (symbol x timeframe), on closed bars:
        fwd = the move from close[i] to the close of the last bar within the horizon
        hit = the best price within the horizon reached `move_atr` (1 or 0)
   3. The baseline: bars of the same track at the same local hour and in the same volatility regime (the ATR's
-     tercile among the bars of its calendar year at that hour: low / mid / high; tools audit A-12), in the same
-     direction. Up to
+     tercile among the same hour's bars of the previous REGIME_DAYS trading days: low / mid / high; only what a
+     trader knew at that bar, I-013 / tools audit A-12; before 2026-10-01 it was the whole calendar year, a
+     look-ahead), in the same direction. Up to
      BASELINE_N of them, sampled with a fixed seed. An event's excess = its outcome - its stratum's mean.
      Events whose stratum has fewer than MIN_BASE baseline bars are left out (counted).
   4. The events of every track are pooled: the mean excess, its standard error clustered by the event's UTC
@@ -20,6 +21,8 @@ Nothing after `end` is loaded (data.series), and an event whose horizon doesn't 
 from __future__ import annotations
 
 import math
+from bisect import bisect_left, bisect_right, insort
+from collections import deque
 from dataclasses import dataclass, field
 
 import numpy as np
@@ -35,6 +38,9 @@ BASELINE_N = 20_000        # baseline bars sampled per track
 MIN_BASE = 30              # a stratum needs this many baseline bars, or its events are left out
 SEED = 20260930
 REGIMES = ("low", "mid", "high")
+STUDY_V = 2                # 2 (I-013, 2026-10-01): the trailing regime; a verdict from an older study is tested again
+REGIME_DAYS = 60           # trading days of history a bar's regime is ranked in (the partner's TB-1 #18)
+REGIME_MIN = 20            # fewer earlier bars at that hour: no regime yet (the bar is left out)
 SIGN = {"long": 1.0, "short": -1.0}
 
 
@@ -68,19 +74,30 @@ def session_mask(track: Track) -> np.ndarray:
     return ok & np.isin(lt.weekday, track.days)
 
 
-def regimes(atr: np.ndarray, t: np.ndarray, hour: np.ndarray | None = None) -> np.ndarray:
-    """0/1/2 = the ATR's tercile among the bars of the same UTC calendar year and the same local hour (-1 where
-    the ATR is unknown). Per hour, because an intraday ATR follows the clock: 15:15 London is always busier
-    than 03:00, so a tercile over all hours would mostly measure the time of day, not the regime."""
+def regimes(atr: np.ndarray, t: np.ndarray, hour: np.ndarray | None = None, days: int = REGIME_DAYS,
+            min_n: int = REGIME_MIN) -> np.ndarray:
+    """0/1/2 = the ATR's tercile among the EARLIER bars of the same local hour within the last `days` trading days
+    (days x 7/5 calendar days): what a trader knew at that bar, never a later bar (I-013, tools audit A-12; the
+    calendar-year tercile before it looked ahead). -1 where the ATR is unknown or fewer than `min_n` earlier bars
+    exist. Per hour, because an intraday ATR follows the clock: 15:15 London is always busier than 03:00, so a
+    tercile over all hours would mostly measure the time of day, not the regime. `t` must be in time order."""
     out = np.full(len(atr), -1, dtype=np.int64)
-    year = np.asarray(t, dtype=np.int64).astype("datetime64[s]").astype("datetime64[Y]").astype(np.int64)
-    hour = np.zeros(len(atr), dtype=np.int64) if hour is None else hour
+    t = np.asarray(t, dtype=np.float64)
+    hour = np.zeros(len(atr), dtype=np.int64) if hour is None else np.asarray(hour)
     good = np.isfinite(atr) & (atr > 0)
-    key = year * 24 + hour
-    for k in np.unique(key[good]):
-        sel = good & (key == k)
-        q1, q2 = np.quantile(atr[sel], [1 / 3, 2 / 3])
-        out[sel] = np.where(atr[sel] <= q1, 0, np.where(atr[sel] <= q2, 1, 2))
+    span = days * 7 / 5 * 86400
+    for h in np.unique(hour[good]):
+        win: list[float] = []                                       # the window's ATRs, sorted
+        order: deque = deque()                                      # (time, atr) in time order
+        for i in np.flatnonzero(good & (hour == h)):
+            ti, x = float(t[i]), float(atr[i])
+            while order and order[0][0] < ti - span:
+                del win[bisect_left(win, order.popleft()[1])]
+            if len(win) >= min_n:
+                rank = bisect_right(win, x) / len(win)
+                out[i] = 0 if rank <= 1 / 3 else (1 if rank <= 2 / 3 else 2)
+            insort(win, x)
+            order.append((ti, x))
     return out
 
 
