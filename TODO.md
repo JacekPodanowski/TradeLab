@@ -36,16 +36,14 @@
 
 Each task: pull the branch it names, run what it says, report the numbers in its own line under it, and close the cloud task it names (History).
 
-#### T-32 · Renumber the mailbox and send TL-3 (the owner said "send", 2026-10-01)
+#### T-32 · Renumber the mailbox; TL-2 goes to the partner by hand (owner, 2026-10-01)
 
-Branch `claude/jolly-wright-upi2yc`. The owner changed the message ids to one count per side (TL-1, TL-2 … / TB-1, TB-2 …) and asked to send the draft that tells the partner. The cloud session renamed the files in `Z_Communication/` (TL-M001 → TL-1, TL-M003 → TL-2, TB-M002 → TB-1: names and header ids only) and wrote `DRAFT - TL-3.md` (6 items: #1 the new numbering, #2–#6 the answers to TB-1 that TL-2 went out without). Run in the project root:
-1. `tradelab partner sync`. If a new letter from them arrived (`NEW-TB-…` other than TB-1), tell the owner in one line before going on.
-2. `tradelab partner renumber`: commits the renames in the mailbox and pushes them (the files here are renamed already; it says `committed and pushed`, or `nothing to commit` if done).
-3. `tradelab partner status`: the draft is `DRAFT - TL-3.md`, 6 items, secret scan `clean`, `next_id` TL-3.
-4. `tradelab partner send` (the owner's "send" for TL-3 is this task): it becomes `Z_Communication/tradelab/NEW-TL-3.md` with `follows: TL-2` and today's date, pushed.
-5. `tradelab partner read TB-1`: TB-1 is answered and filed (docs/PARTNER.md, IDEAS I-013, TODO T-25/T-26).
-6. The TradeLab repo now has the renamed and new files in `Z_Communication/` and no draft: they go out with the next `git publish` (or commit them with the owner).
-Done: one History line for T-32 (sent as, the renumber result). SMALL.
+Branch `claude/jolly-wright-upi2yc`. The owner changed the message ids to one count per side (TL-1, TL-2 … / TB-1, TB-2 …). The partner hasn't got TL-2 yet (they don't know the shared repo; TL-2 #8 proposes it), so the owner merged the TL-3 draft into it and sends TL-2 by hand: `Z_Communication/tradelab/NEW-TL-2.md`, 16 items (#3 the new numbering, #12–#16 the answers to TB-1). The cloud session renamed the files in `Z_Communication/` (TL-M001 → TL-1, TL-M003 → TL-2, TB-M002 → TB-1: names and header ids). Run in the project root:
+1. `tradelab partner sync`. If a new letter from them arrived, tell the owner in one line.
+2. `tradelab partner renumber`: commits the renames and TL-2's new text in the mailbox and pushes them (the files here are changed already; it says `committed and pushed`, or `nothing to commit`).
+3. `tradelab partner read TB-1`: TB-1 is answered (TL-2 #12–#16) and filed (docs/PARTNER.md, IDEAS I-013, T-25/T-26).
+4. `tradelab partner status`: no draft, `next_id` TL-3, TL-2 under `ours_not_read_by_them`.
+Done: one History line for T-32. SMALL.
 
 #### T-28 · Check batch 1 on the Lab, then switch the evidence system on (closes T-23, T-25, T-26)
 
@@ -54,7 +52,7 @@ Branch `claude/jolly-wright-upi2yc` (merged into `main` by the owner, or pulled 
 2. T-23 step 3: `docker compose restart research analyzer` (only these two: the evolver's and the Formationer's locks), then `docker compose restart trader` at a quiet moment so the Trader runs T-26's fix (the limits read the account at each bar close).
 3. T-23 step 4, the real run: one evolver search and one formation through the gates. Report the screen (how many candidates went on, backtests saved), the finding gate's LORD++ levels, the BRIEF `EVIDENCE` line and the size of `data/evidence/ledger.jsonl`. The worker no longer starts a calibrator job when it isn't due (`calibrate.due`): the status shows "nothing to do" again when idle.
 4. T-25: open one `results/families/<x>.md` with live trades and check the MANAGEMENT table has the three SD columns (empty until the M1 cache covers the trades).
-5. T-23 step 5: add the first real numbers to the open partner draft, `DRAFT - TL-4.md` once T-32 sent TL-3 (TL-2 #7 says "the first results on our real data follow").
+5. T-23 step 5: add the first real numbers to the open partner draft, `DRAFT - TL-3.md` (TL-2 has gone out) (TL-2 #7 says "the first results on our real data follow").
 Done: one History line for T-28 with the numbers. SMALL.
 
 #### T-29 · Check batch 2 on the Lab: the inverter's first real case, and the Manager's GitHub link (closes T-22, T-09)
@@ -120,7 +118,7 @@ SMALL.
 2026-10-01 · T-14 · BIG · DONE (cloud; Lab run T-31) · §4a: per-track verdicts on the parent's IS, drops (track / timeframe / symbol) as gated candidates, favourites snapshot, specialize searches → adjusted <family>_<symbol> (limits, weekly cap, adjusted cap), handover through commit.promote on the symbol; candidates ordered by the analyzer's kept findings (LORD++ stream)
 2026-10-01 · T-15 · BIG · DONE (cloud; Lab run T-30) · the evolver on 36 months: 3 walk-forward OOS folds with a 5-day embargo (2 of 3 + pooled, every fold in the registry), 6 backtests side by side (evolver/pool.py, same results as one process), the parent from the backfill's 3Y cells when they split exactly (measured on the engine); PBO merges months into ≤ 16 blocks (36 months hung the holdout exam)
 2026-10-01 · T-09 · MEDIUM · DONE (cloud part; switch-on: owner's steps + T-29) · brain-gate workflow + scripts/brain_gate.py (wake reasons and the daily cap from agents.yaml), ci workflow, auto-merge of `manager` PRs on the Manager's own paths (check read from main), agent/prompts/manager.md, GITHUB.md §4
-2026-10-01 · T-27 · SMALL · DONE · TB-1 (was TB-1) answered in TL-3 #2–#6 (TL-2 went out without them) (validator on mtf_pullback_xau, SL+TP in one bar, regime look-ahead, daily-loss fix, SD per mode); PARTNER.md updated
+2026-10-01 · T-27 · SMALL · DONE · TB-1 (was TB-M002) answered in TL-2 #12–#16 (the TL-3 draft merged into TL-2, which the owner sends by hand) (validator on mtf_pullback_xau, SL+TP in one bar, regime look-ahead, daily-loss fix, SD per mode); PARTNER.md updated
 2026-10-01 · T-22 · MEDIUM · DONE (cloud; Lab case T-29) · `tradelab strategy invert` (stop and target swapped, refuses what doesn't mirror, --drop-management → no_manage), origin invert in the validator, gate screen.invert (AVOID + flip after costs twice), cost_r per backtest cell, the BRIEF INVERT line, the ledger counts the flip
 2026-10-01 · T-26 · SMALL · DONE (cloud; Lab check T-28) · the safety limits read the account fetched at each bar close, not the last poll (a stop hit in between counts: TB-1 #3), with a test that failed before
 2026-10-01 · T-25 · SMALL · DONE (cloud; Lab check T-28) · the SD of the real, bracket and no-manage outcomes per variant (MANAGEMENT table, variants.csv), with a test

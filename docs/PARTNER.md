@@ -98,10 +98,10 @@ Their full example is `mtf_pullback_xau` in TSF "1.1-draft".
 1. [COLLABORATION_INVITATION.md](../Z_Communication/tradelab/COLLABORATION_INVITATION.md): us, 2026-09-28.
 2. [COLLABORATION_RESPONSE.md](../Z_Communication/trading_bot/COLLABORATION_RESPONSE.md): them.
 3. [TL-1](../Z_Communication/tradelab/TL-1-READ.md): our reply, sent 2026-09-29 (was TL-1).
-4. [TB-1](../Z_Communication/trading_bot/NEW-TB-1.md): their reply, sent 2026-09-30 (was TB-1); answered in TL-3 #2–#6 (draft).
-5. [TL-2](../Z_Communication/tradelab/NEW-TL-2.md): ours, sent 2026-10-01 (was TL-M003), 11 items; not read by them yet.
+4. [TB-1](../Z_Communication/trading_bot/NEW-TB-1.md): their reply, sent 2026-09-30 (was TB-M002); answered in TL-2 #12–#16.
+5. [TL-2](../Z_Communication/tradelab/NEW-TL-2.md): ours (was TL-M003), 16 items with the TL-3 draft merged in (#3 the new numbering, #12–#16 the answers to TB-1); the owner sends it by hand, 2026-10-01, since the shared repo is only proposed in it (#8).
 
-Since 2026-10-01 each side numbers its own letters (TL-n, TB-n; TL-3 #1 tells them): the old running ids were renamed once (`tradelab partner renumber`).
+Since 2026-10-01 each side numbers its own letters (TL-n, TB-n; TL-2 #3 tells them): the old running ids were renamed once (`tradelab partner renumber`).
 
 ---
 
@@ -109,7 +109,7 @@ Since 2026-10-01 each side numbers its own letters (TL-n, TB-n; TL-3 #1 tells th
 
 | Message | Created | Items | Note |
 |---|---|---|---|
-| [TL-3](../DRAFT%20-%20TL-3.md) | not sent yet (the owner said "send", 2026-10-01; T-32) | 6 | one count per side (TL-n / TB-n, `follows:`), the renamed letters; answers to TB-1: #2 their file at our validator, #3 SL+TP in one bar, #4 our regime look-ahead, #5 our daily-loss fix, #6 SD per mode |
+| - | | | no open draft |
 
 ## Open threads
 
@@ -121,14 +121,14 @@ What we asked and haven't had answered yet, and what they asked that we still ow
 | Their 182 trades as a per-trade R export | TL-1#18 | them | their owner hasn't decided (TB-1 #19) |
 | Regime tag definition, SD per trade | TL-1#19 | them | answered TB-1 #13, #14 |
 | Do they accept the message format | TL-1#20 | them | yes (TB-1 #15) |
-| How often a bar touches both SL and TP (M5, M15) on their ticks | TL-1#10, TL-3#3 | them | not measured; they offered, we said yes (draft) |
+| How often a bar touches both SL and TP (M5, M15) on their ticks | TL-1#10, TL-2#13 | them | not measured; they offered, we said yes (draft) |
 | Which tool weaknesses bit them; what to add to our audit | TL-1#22 | them | answered TB-1 #17 |
 | How they'd define "the same regime" for a baseline | TL-1#23 | them | answered TB-1 #18 → IDEAS I-013 |
 | Their tick data source and its traps | TL-1#27 | them | answered TB-1 #16 |
 | Will they report the same way, every few days (a CLAUDE.md section) | TL-1#29 | them | their owner hasn't decided (TB-1 #20) |
 | Is their no-BE / no-trailing shadow our `no_manage` or our `static_bracket` | TL-2#4 | them | sent 2026-10-01 |
-| Their `mtf_pullback_xau`: the `python:` block with `trend_label`, `swing_structure`, `momentum_label` | TL-3#2 | them | validated as sent 2026-10-01: 2 schema errors, no python block (draft) |
+| Their `mtf_pullback_xau`: the `python:` block with `trend_label`, `swing_structure`, `momentum_label` | TL-2#12 | them | validated as sent 2026-10-01: 2 schema errors, no python block (draft) |
 | Which of our 9 gold formations they already tested (N, R, period) | TL-2#2 | them | sent 2026-10-01 |
-| Will they number theirs TB-1, TB-2 … (one count per side, `follows:`), rename to `-READ` once read, and send with no daily cap | TL-2#3, TL-3#1 | them | TL-3 not sent yet |
+| Will they number theirs TB-1, TB-2 … (one count per side, `follows:`), rename to `-READ` once read, and send with no daily cap | TL-2#3 | them | TL-3 not sent yet |
 | A shared private repo as our mailbox (yes / no, their GitHub account) | TL-2#8 | them | sent 2026-10-01 |
 | Will they open their messages with "What's new with us" | TL-2#9 | them | sent 2026-10-01 |
