@@ -27,7 +27,7 @@ The Manager (TradeLab's AI) writes ideas here for making TradeLab better: automa
 **Your decision:** PROPOSED
 -->
 
-### I-014 · 2026-10-01 · BIG · PROPOSED
+### I-014 · 2026-10-01 · BIG · APPROVED
 
 **Problem:** we have fixed the Trader's reconciler at least once (the deal cursor, A-20), but nobody re-checked the trade rows the old code had already written. The partner did this after their fix (TB-1 #6): a dry run found 21 of 243 rows wrong and 4 days' totals moved.
 
@@ -39,7 +39,7 @@ The Manager (TradeLab's AI) writes ideas here for making TradeLab better: automa
 
 **Po ludzku (PL):** **Co jest nie tak:** kiedy poprawiliśmy błąd w zapisywaniu zamkniętych transakcji, stare, źle zapisane wiersze zostały jak były. **Co proponuję:** narzędzie, które odbudowuje każdą zamkniętą transakcję z historii brokera i pokazuje różnice; zapisuje dopiero na wyraźne polecenie i po kopii zapasowej. **Co grozi, jeśli nic nie zrobimy:** statystyki i decyzje o strategiach mogą opierać się na błędnych danych. **Co może pójść źle przy zmianie:** narzędzie zmienia dziennik Tradera, więc błąd w nim mógłby go popsuć; dlatego domyślnie tylko pokazuje i zawsze robi kopię. **Co zyskujemy:** pewność, że historia transakcji jest zgodna z brokerem.
 
-**Your decision:** PROPOSED
+**Your decision:** APPROVED (2026-10-01, the owner: "add it to TODO as a task"). It is T-33 in TODO.md: the trades live in the Lab's journal, so the tool runs on the Lab (the deals through the Trader) and writes corrections to their own table instead of the Trader's database.
 
 ### I-013 · 2026-10-01 · BIG · PROPOSED
 
@@ -87,7 +87,7 @@ The Manager (TradeLab's AI) writes ideas here for making TradeLab better: automa
 
 ---
 
-### I-010 · 2026-09-30 · BIG · PROPOSED
+### I-010 · 2026-09-30 · BIG · APPROVED
 
 **Problem:** since T-10 the backtester fills stop and limit entry orders (`open.<side>.order.type: stop | limit`), but the Trader still turns every signal into a market order (`execution/trading.py`). A strategy with pending entries would backtest one way and trade another: a limit entry fills better in the backtest than at market live. No strategy uses them today.
 
@@ -99,7 +99,7 @@ The Manager (TradeLab's AI) writes ideas here for making TradeLab better: automa
 
 **Po ludzku (PL):** **Co jest nie tak:** program do testów na historii umie już złożyć zlecenie „kup, gdy cena dojdzie do X” (zlecenie oczekujące), a bot na prawdziwym koncie wciąż kupuje od razu po bieżącej cenie. **Co proponuję:** albo nauczyć bota składać takie zlecenia tak samo jak test, albo zablokować strategie z takimi zleceniami, dopóki bot tego nie umie. **Co grozi, jeśli nic nie zrobimy:** strategia z takim zleceniem wyglądałaby w teście lepiej, niż zarabiałaby naprawdę. **Co może pójść źle przy zmianie:** przy wariancie (a) nowy rodzaj zleceń w bocie to nowe błędy (zlecenie wiszące za długo, niezsynchronizowane); wariant (b) jest bezpieczny, ale odkłada tę możliwość. **Co zyskujemy:** uczciwe testy strategii z wejściem „na przebicie” lub „na cofnięcie”.
 
-**Your decision:** PROPOSED
+**Your decision:** APPROVED, option (a) (2026-10-01, the owner: "add I-010 option a to TODO as a task"). It is T-34 in TODO.md.
 
 ---
 

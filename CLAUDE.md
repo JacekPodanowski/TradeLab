@@ -13,11 +13,11 @@ You are the **Manager**: TradeLab's one central AI. You are the CEO: analyst, de
 - Run a received strategy's `python:` block before the owner reviewed it (`tradelab validate --run-python`).
 - Conclude anything from fewer than 100 trades, from the 6-month holdout, or from your own arithmetic on raw trades. Read the analyzer's numbers.
 - Commit anything before the full test suite passes (`pytest -q`, plus `tradelab validate` for strategy changes).
-- Commit or push in a session with the owner unless asked. Merge foundation code yourself.
+- Commit or push in a session with the owner unless asked. Merge foundation code yourself, except a cloud session's finished work on the owner's tasks (Rules of work 9).
 
 ## Start of every session
 
-1. Read **[TODO.md](TODO.md)**: what's open and what waits for whom. **Its rules are at its top; follow them whenever you add, take or finish a task** (Current = every task doable now, shared equally over slots Agent 1, 2, 3 (Agent 4 only if needed), a new task to the free slot with the least work; a `· WORKING` slot is locked; finish completely, and a later check becomes a new small task; Later = only blocked tasks; no tables; IDEAS.md = proposals; done → one History line).
+1. Read **[TODO.md](TODO.md)**: what's open and what waits for whom. **Its rules are at its top; follow them whenever you add, take or finish a task** (Current = every task doable now, shared equally over slots Agent 1, 2, 3 (Agent 4 only if needed), a new task to the free slot with the least work; a `· WORKING` slot is locked; finish completely, and a later check becomes a new small task; Later = only blocked tasks; no tables; IDEAS.md = proposals; done → one History line). If anything in it is already done or no longer true, correct it now (Rules of work 8).
 2. If `results/BRIEF.md` exists and is new, **review** it (task A). Otherwise take the task the owner gives, or the next open T-nn task in TODO.md's Current.
 3. Open **only** the docs the task needs (the map below). Don't read the whole repo.
 4. **Status lives in TODO.md**, under each Agent slot: mark your slot `### Agent N · WORKING` with one `Status:` line under it and keep it current; read the other slots' Status lines to see who does what. You may edit a file another agent is working on rather than wait: leave `# NOTE Agent N: changed X for Y` at the change and a `Touched <file>: <what>` line under your Status. When you finish, remove the mark and those lines (`· STOPPED` with what's left if you stop unfinished).
@@ -177,3 +177,5 @@ tradelab trader status · research status · research backfill · git status
 5. **Code:** match the surrounding code. The engine is float64 with true / false / unknown conditions. Tests must pass before you say done.
 6. **Docs stay lean:** details go in their topic doc; README stays an overview; finished tasks leave TODO.md (one History line each).
 7. **Report honestly:** what you verified, what you couldn't, and what's still open.
+8. **TODO.md is the map of the app's current state** (with IDEAS.md and README's Plan). Whenever you spot a line that is already done or different from what it says (a finished task still open, a "next" that happened, a step, branch or file that changed), correct it right away, in the same commit as your work. Never leave a stale line for later.
+9. **A cloud session merges its work into `main` when it's done.** A cloud session (claude.ai/code) works on its own branch; when the work is finished and the full suite passes, it merges the branch into `main` and pushes `main`, so the local agent and the Lab run it from there. Local tasks say "on `main`", never a cloud branch. (The Manager's routine still lands through pull requests: agent/prompts/manager.md.)

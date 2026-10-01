@@ -12,7 +12,7 @@
 - **A working slot is locked.** Nobody else adds, moves or changes the tasks in a `WORKING` slot, so its package isn't changed mid-way; new or unblocked tasks go to a free slot.
 - **Editing another agent's file.** Fast work comes first: you may edit a file another agent is working on rather than wait, but leave a comment at the change (`# NOTE Agent N: changed X for Y`) and add a line `Touched <file>: <what>` under your own Status line.
 - **Finish completely; don't hang.** A session doesn't leave its slot waiting for one more check, a long run or numbers to arrive. It finishes what it can now, and anything that can only be checked later (a real run's results, a check after a day on the demo) becomes a new small task: in a free slot if it can be done now, in Later with **Blocked by:** if not. Then the session finishes.
-- **Cloud sessions leave the Lab's runs to a local agent.** A cloud session (claude.ai/code) has no `.env`, no `data/` and no running containers. It writes the code and runs `pytest -q` in a plain venv, nothing more. Every step that needs the real data, Docker or the Trader (a real run, `docker compose exec … pytest -q`, a worker pass) becomes a new small task for a local agent: what to run, what counts as passing, and which task it closes. The cloud task finishes; the local task closes it.
+- **Cloud sessions leave the Lab's runs to a local agent.** A cloud session (claude.ai/code) has no `.env`, no `data/` and no running containers. It writes the code and runs `pytest -q` in a plain venv, nothing more. Every step that needs the real data, Docker or the Trader (a real run, `docker compose exec … pytest -q`, a worker pass) becomes a new small task for a local agent: what to run, what counts as passing, and which task it closes. The cloud task finishes, the session merges its branch into `main` and pushes it (CLAUDE.md, Rules of work 9), and the local task, on `main`, closes it.
 - **When you finish,** remove `· WORKING`, your Status line and your Touched lines. If you stop unfinished, change it to `· STOPPED` and say in the Status line what's left.
 - Done: delete the task and add one line at the top of History: `date · T-nn · SMALL|BIG · DONE · what, in a few words`. Keep the 10 newest lines.
 
@@ -20,15 +20,39 @@
 
 ## For you
 
-### Two lines out of `.env`
-`LAB_BARS_SOURCE` is no longer used (the Lab always gets its bars through the Trader: one token pair per app). Delete that line, and `LAB_CTRADER_*` if you added them.
-
 ### Switch on the Manager's routine
 [GITHUB.md §4](docs/GITHUB.md#4-the-managers-routine-the-gate-and-auto-merge-t-09), steps 1–4: the routine (prompt `agent/prompts/manager.md`, Opus high, 00:07 UTC, API trigger), the two repo secrets, auto-merge + branch protection requiring `ci / tests`, the `manager` label. Then the local agent switches publishing on (T-29).
 
 ## Current
 
-2026-10-01: the cloud session did every agent task (T-23, T-25, T-26, T-22, T-27, T-09, T-15, T-14), one batch at a time, each pushed to `claude/jolly-wright-upi2yc`. What needs the Lab's data, Docker or the Trader is below under **Local agent**, one task per batch, in order. Agent slots open again when a new task comes up.
+2026-10-01: the cloud session did every agent task (T-23, T-25, T-26, T-22, T-27, T-09, T-15, T-14), one batch at a time, and merged them into `main`. What needs the Lab's data, Docker or the Trader is below under **Local agent**, one task per batch, in order. T-33 and T-34 (I-014, I-010 option a, approved 2026-10-01) are new agent tasks.
+
+### Agent 1
+
+`You are Agent 1: do every task assigned to you in TODO.md, following CLAUDE.md.`
+
+#### T-33 · Repair old trade rows from the broker's deals (I-014)
+
+The reconciler was fixed at least once (the deal cursor, A-20), but nobody re-checked the `trade` rows the old code had already written; the partner found 21 of 243 wrong after a similar fix (TB-1 #6). Build `tradelab trader repair-trades`: rebuild every closed trade from the broker's deals (looked up by position id, with the reconciler's own rules: `Trading.reconcile` → exit price as the lot-weighted closing deals, P/L = profit + commission + swap of all deals, R against the row's `risk_money`, the exit reason from `_exit_reason`), book it on the real close time, and print the rows that differ (field, old, new) with a total per day. Dry run by default.
+- **Where the rows are:** the Trader keeps a row only until the Lab acknowledges it (+ 2 days); the history is the Lab's `trader_journal` (Postgres, `sync/labdb.py`). The Lab reaches the broker only through the Trader (one token pair per app), so the Trader gets a read-only API route for a position's deals (`node/api.py`, behind the API token like `/export`), and the tool runs on the Lab.
+- **How a fix lands (`--write`):** never edit journal rows (their checksum is the acknowledgement). Write a correction per position id to a separate Lab table (`trade_fixes`: the new values, the old ones, when, why) that the journal reader applies when it builds trades for the analyzer; a second run finds nothing new. Back the table up first (a dump), refuse while another repair runs.
+- Factor the rebuild out of `reconcile` so both use one function (same result for the same deals, tested).
+- **Tests:** the sim broker (`tests/unit/sim_broker.py`) with planted wrong rows: a partial close, a swap left out, a close on the next day; the dry run lists exactly those, `--write` fixes them once, the reader shows the fixed values.
+**Files:** `src/tradelab/execution/trading.py` (the rebuild function), `node/api.py`, `sync/labdb.py` + the journal reader, `cli.py`, tests. **Docs:** COMMANDS.md, API.md, ARCHITECTURE.md (the journal). **⚠ Careful:** foundation code (owner approved I-014); `execution/trading.py` is also T-34's: keep the change to the reconcile function, leave a `# NOTE` if both edit it. Then a local task: the dry run on the real journal (how many rows differ, the days whose totals move); `--write` only after the owner reads that list. MEDIUM.
+
+### Agent 2
+
+`You are Agent 2: do every task assigned to you in TODO.md, following CLAUDE.md.`
+
+#### T-34 · The Trader places stop and limit entries like the backtester (I-010 option a)
+
+Since T-10 the backtester fills `open.<side>.order.type: stop | limit` (`backtest/engine.py`: the price expression at the signal bar's close, `expire_bars`, the fill rules), but the Trader turns every signal into a market order (`execution/trading.py`), so such a strategy would backtest one way and trade another. No strategy uses them yet; make the Trader do the same:
+- the signal places a pending order (`OrderRequest(kind="stop"|"limit", price=…, expires=…)`, the stop and target attached, `client_id` as for market orders) through the same gates and sizing (risk from the order price to the stop);
+- pending orders are tracked (`store.track_put` with a pending state): a fill becomes a tracked position (the reconciler and the position manager take over), an expiry after `expire_bars` bars or a cancel is a `decision` row; at most one pending order per track and side, a new signal replaces it the way the backtester does;
+- the safety limits count a pending order's risk as open risk; gap recovery and a restart rebuild the pending state from `broker.orders()` (no duplicate order after a restart);
+- the cTrader adapter already places and cancels pending orders: check `expires` reaches the broker, or cancel by our own clock.
+- **Tests:** the sim broker with pending orders (fill, expiry, replace, restart with one pending), and a mirror test: the same bars give the same entries, prices and expiries in the backtester and the Trader.
+**Files:** `src/tradelab/execution/trading.py`, `execution/risk.py`, `node/runtime.py` if the state needs it, `tests/unit/sim_broker.py`, tests. **Docs:** ARCHITECTURE.md (execution), STRATEGY_FORMAT.md (the `order:` block: live as well as backtested). **⚠ Careful:** foundation code and trading behaviour (owner approved I-010 a); `execution/trading.py` is also T-33's (it changes only the reconcile part). Then a local task: one demo order of each kind on the Trader (a strategy file in `_inbox` aimed far from price, placed and expired or cancelled), the journal rows checked. MEDIUM.
 
 ### Local agent
 
@@ -38,7 +62,7 @@ Each task: pull the branch it names, run what it says, report the numbers in its
 
 #### T-32 · Renumber the mailbox; TL-2 goes to the partner by hand (owner, 2026-10-01)
 
-Branch `claude/jolly-wright-upi2yc`. The owner changed the message ids to one count per side (TL-1, TL-2 … / TB-1, TB-2 …). The partner hasn't got TL-2 yet (they don't know the shared repo; TL-2 #8 proposes it), so the owner merged the TL-3 draft into it and sends TL-2 by hand: `Z_Communication/tradelab/NEW-TL-2.md`, 16 items (#3 the new numbering, #12–#16 the answers to TB-1). The cloud session renamed the files in `Z_Communication/` (TL-M001 → TL-1, TL-M003 → TL-2, TB-M002 → TB-1: names and header ids). Run in the project root:
+On `main`. The owner changed the message ids to one count per side (TL-1, TL-2 … / TB-1, TB-2 …). The owner merged the TL-3 draft into TL-2 and sent it to the partner by hand on 2026-10-01 (they don't know the shared repo yet; TL-2 #8 proposes it): `Z_Communication/tradelab/NEW-TL-2.md`, 16 items (#3 the new numbering, #12–#16 the answers to TB-1). The cloud session renamed the files in `Z_Communication/` (TL-M001 → TL-1, TL-M003 → TL-2, TB-M002 → TB-1: names and header ids). Run in the project root:
 1. `tradelab partner sync`. If a new letter from them arrived, tell the owner in one line.
 2. `tradelab partner renumber`: commits the renames and TL-2's new text in the mailbox and pushes them (the files here are changed already; it says `committed and pushed`, or `nothing to commit`).
 3. `tradelab partner read TB-1`: TB-1 is answered (TL-2 #12–#16) and filed (docs/PARTNER.md, IDEAS I-013, T-25/T-26).
@@ -47,17 +71,17 @@ Done: one History line for T-32. SMALL.
 
 #### T-28 · Check batch 1 on the Lab, then switch the evidence system on (closes T-23, T-25, T-26)
 
-Branch `claude/jolly-wright-upi2yc` (merged into `main` by the owner, or pulled as is). The cloud session ran `pytest -q` in a plain venv: 633 passed, 22 skipped (2026-10-01). Here:
+On `main`. The cloud session ran `pytest -q` in a plain venv: 633 passed, 22 skipped (2026-10-01). Here:
 1. `docker compose exec lab-sync pytest -q`: green (about 10 min). A failure here and not in the cloud is the container's: report it.
 2. T-23 step 3: `docker compose restart research analyzer` (only these two: the evolver's and the Formationer's locks), then `docker compose restart trader` at a quiet moment so the Trader runs T-26's fix (the limits read the account at each bar close).
 3. T-23 step 4, the real run: one evolver search and one formation through the gates. Report the screen (how many candidates went on, backtests saved), the finding gate's LORD++ levels, the BRIEF `EVIDENCE` line and the size of `data/evidence/ledger.jsonl`. The worker no longer starts a calibrator job when it isn't due (`calibrate.due`): the status shows "nothing to do" again when idle.
 4. T-25: open one `results/families/<x>.md` with live trades and check the MANAGEMENT table has the three SD columns (empty until the M1 cache covers the trades).
-5. T-23 step 5: add the first real numbers to the open partner draft, `DRAFT - TL-3.md` (TL-2 has gone out) (TL-2 #7 says "the first results on our real data follow").
+5. T-23 step 5: start the next partner draft, `DRAFT - TL-3.md`, with the first real numbers (TL-2 went out 2026-10-01; its #7 says "the first results on our real data follow").
 Done: one History line for T-28 with the numbers. SMALL.
 
 #### T-29 · Check batch 2 on the Lab: the inverter's first real case, and the Manager's GitHub link (closes T-22, T-09)
 
-Branch `claude/jolly-wright-upi2yc` (or `main` once merged). Cloud: `pytest -q` 646 passed, 22 skipped, without `env -u GIT_CONFIG_COUNT` now (2026-10-01).
+On `main`. Cloud: `pytest -q` 646 passed, 22 skipped, without `env -u GIT_CONFIG_COUNT` now (2026-10-01).
 1. `docker compose exec lab-sync pytest -q`: green.
 2. **T-22, pdh_pdl_sweep:** its backfill cells are costs v1 and carry no `cost_r`, so the gate can't judge them yet. Rerun its 3Y cells under costs v2 (`tradelab research backtest` per track, or let the backfill grid redo them), then run the analyzer (`docker compose restart analyzer` or its next run) and read the BRIEF's `INVERT` line. If pdh_pdl_sweep is listed: `tradelab strategy invert pdh_pdl_sweep@v1 --drop-management` (it has a break-even, so it's judged on its `no_manage` shadow), `tradelab validate`, then backtest `pdh_pdl_sweep_inv@v1` like a new family. Either way, one paragraph in `research/journal/<date>.md`: the gate's numbers (n, E, the interval's top, costs per trade, the flip) and the outcome.
 3. **T-09, after the owner's steps** ("For you" → Switch on the Manager's routine): GITHUB.md §2, `docker compose exec lab-sync tradelab git publish --no-push`, check the commit (the first one adds all of `results/` and `Z_Communication/`), push it once by hand, then `publish: true` and `pull: true` in `control/bot.yaml`. Check the next BRIEF push runs the `brain-gate` workflow (its summary says wake true / false and why). If the owner's steps aren't done yet, leave step 3 in this task and finish the rest.
@@ -111,10 +135,12 @@ SMALL.
 - Freeze L0–L4 (the foundation code), README Plan Phase 1. **Blocked by:** the week on the demo (from 2026-10-06).
 - The VPS: [DOCKER.md → Move the Trader to a VPS](docs/DOCKER.md#move-the-trader-to-a-vps), then the automatic takeover when the VPS is offline for 15 minutes (the manual `tradelab trader takeover` exists). One token pair per app: the VPS and a standby Trader on the PC can't both hold it, so the takeover needs a design that hands the pair over (or a second Open API app). **Blocked by:** the owner's VPS and its token pair.
 - Re-run the backfill grid under `costs_v` 2 (swaps, the rollover spread; T-10): every result before 2026-09-30 is v1 and not comparable. The Manager decides when (it takes the research worker for days).
-- Review the partner's `mtf_pullback_xau` `python:` block, then `tradelab validate --run-python`. **Blocked by:** their `python:` block with `trend_label`, `swing_structure`, `momentum_label` (validated as sent 2026-10-01: no python block; asked in TL-2 #11).
+- Review the partner's `mtf_pullback_xau` `python:` block, then `tradelab validate --run-python`. **Blocked by:** their `python:` block with `trend_label`, `swing_structure`, `momentum_label` (validated as sent 2026-10-01: no python block; asked in TL-2 #12).
 
 ## History
 
+2026-10-01 · owner · SMALL · DONE · TL-2 (16 items, TL-3 merged in) sent to the partner by hand
+2026-10-01 · owner · SMALL · DONE · `LAB_BARS_SOURCE` (and `LAB_CTRADER_*`) removed from `.env`
 2026-10-01 · T-14 · BIG · DONE (cloud; Lab run T-31) · §4a: per-track verdicts on the parent's IS, drops (track / timeframe / symbol) as gated candidates, favourites snapshot, specialize searches → adjusted <family>_<symbol> (limits, weekly cap, adjusted cap), handover through commit.promote on the symbol; candidates ordered by the analyzer's kept findings (LORD++ stream)
 2026-10-01 · T-15 · BIG · DONE (cloud; Lab run T-30) · the evolver on 36 months: 3 walk-forward OOS folds with a 5-day embargo (2 of 3 + pooled, every fold in the registry), 6 backtests side by side (evolver/pool.py, same results as one process), the parent from the backfill's 3Y cells when they split exactly (measured on the engine); PBO merges months into ≤ 16 blocks (36 months hung the holdout exam)
 2026-10-01 · T-09 · MEDIUM · DONE (cloud part; switch-on: owner's steps + T-29) · brain-gate workflow + scripts/brain_gate.py (wake reasons and the daily cap from agents.yaml), ci workflow, auto-merge of `manager` PRs on the Manager's own paths (check read from main), agent/prompts/manager.md, GITHUB.md §4
@@ -123,5 +149,3 @@ SMALL.
 2026-10-01 · T-26 · SMALL · DONE (cloud; Lab check T-28) · the safety limits read the account fetched at each bar close, not the last poll (a stop hit in between counts: TB-1 #3), with a test that failed before
 2026-10-01 · T-25 · SMALL · DONE (cloud; Lab check T-28) · the SD of the real, bracket and no-manage outcomes per variant (MANAGEMENT table, variants.csv), with a test
 2026-10-01 · T-23 · SMALL · DONE (cloud part; the Lab's steps are T-28) · the worker asks `calibrate.due` before starting the calibrator, the rotation tests updated, the verdict-writer test made independent of the file's results; full suite green
-2026-10-01 · T-21 · MEDIUM · DONE · superseded by T-24 (the simple inbox); test_partner green
-2026-10-01 · T-24 · SMALL · DONE · the partner inbox made simple: status / sync / send / read, Z_Communication/ tracked by TradeLab (its git data in data/partner/mailbox.git), published with results/; send renumbers instead of refusing
