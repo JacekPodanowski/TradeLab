@@ -2,7 +2,7 @@
 
     INVERT  pdh_pdl_sweep@v1 3Y n 638 E -0.31 flip +0.19 (no_manage) | formation x (excess -0.12 ATR) → strategies: …
 
-A strategy version whose backtests (pooled over its tracks, the longest period with trades) are a clear loser
+A strategy version whose backtests (pooled over its tracks, the longest period that holds all of them) are a clear loser
 and whose flip still pays after paying the costs twice passes the gate `screen.invert`; a formation whose event
 study clearly points the other way passes `screen.invert_formation` (until the Formationer has tested its inverse:
 it does so whenever the move against the claim passes decide.formation, formations/run.py). Only versions that can be inverted are
@@ -43,8 +43,10 @@ def strategy_candidates(root: Path, data: Path, cells: list[dict], judged: list 
         if c.get("trade_log") and c.get("period") in PERIOD_ORDER:
             by.setdefault((c["variant"], c["period"]), []).append(c)
     best: dict[str, tuple[str, list[dict]]] = {}
+    tracks = {v: max(len(x) for (w, _), x in by.items() if w == v) for v, _ in by}
     for (v, per), cs in by.items():
-        if v not in best or PERIOD_ORDER[per] > PERIOD_ORDER[best[v][0]]:
+        # the longest period that holds all of the version's tracks: a 10Y column of one retried track isn't it (T-29)
+        if len(cs) == tracks[v] and (v not in best or PERIOD_ORDER[per] > PERIOD_ORDER[best[v][0]]):
             best[v] = (per, cs)
     g = gate("screen.invert", root, data)
     out = []
