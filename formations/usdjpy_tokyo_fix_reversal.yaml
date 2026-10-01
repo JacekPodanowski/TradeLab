@@ -23,4 +23,16 @@ indicators:
 detect:
   short: "time_is(\"10:00\") and p_0955 - p_0900 > $pre_move_atr * atr"
 claim: {horizon: "1h", direction: with, move_atr: 0.5}
-status: untested
+status: needs_more_data
+results:
+  tested: '2026-10-01'
+  period: 2016-04 .. 2026-04
+  events: 1063
+  excess_atr: 0.021
+  ci95: [-0.141, 0.184]
+  p: 0.7958
+  q: 0.9979
+  hit: 0.84
+  baseline_hit: 0.804
+  why: 'inconclusive: excess +0.02 ATR, q 0.998'
+  report: results/formations/usdjpy_tokyo_fix_reversal.md
