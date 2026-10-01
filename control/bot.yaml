@@ -26,6 +26,11 @@ lab:                            # the Lab <-> Trader link (lab-sync; TODO.md Tas
   pull_at_minute: 30
   offline_alert_min: 5          # alert when the Trader is unreachable this long
 
+backfill:                       # the research worker's backfill grid (docs/RESEARCH.md)
+  workers: 6                    # cells that start from nothing run this many side by side (the Lab has 8 cores)
+  rerun_old_costs: true         # a cell done under an older cost model runs again (1Y, then 3Y; 5Y/10Y gated again)
+  evolver_waits: true           # the evolver searches only when no 1Y/3Y cell from an older cost model is left
+
 git:                            # the Lab <-> GitHub link (docs/GITHUB.md). Off until you've set GIT_TOKEN
   publish: false                # commit + push the publish_paths when they changed (at most every publish_every_min)
   pull: false                   # every pull_every_min: main's new commits (the AI's control/ changes, a cloud session's code)

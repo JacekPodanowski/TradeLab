@@ -60,7 +60,7 @@ Status: **Phase 1 built; the Trader trades the strategies on the demo**, live tr
 | all day | Trader | Trades every strategy variant on each of its symbols and timeframes on demo, and journals everything |
 | every minute | Lab (`lab-sync`) | Checks the Trader: alive, broker connected, positions, disk. Offline for 5 min → an alert |
 | every 4h at :30 (03:30 … 23:30) | Lab (`lab-sync`) | Collects the Trader's new journal rows into PostgreSQL, then acknowledges them so the Trader can delete them |
-| whenever research is ON (default: always) | Lab (`research`) | Backfills strategies on past data, one cell at a time; you can pause it for a set time in the panel |
+| whenever research is ON (default: always) | Lab (`research`) | Backfills strategies on past data, up to 6 cells side by side (a new cost model reruns them); you can pause it for a set time in the panel |
 | every 4h at :45 (03:45 … 23:45) | Lab (analyzer) | Writes `results/BRIEF.md` (≤ 60 lines: what changed, what's near a threshold, `NEEDS_ACTION`) and pushes it |
 | after a brief, only when the gate wakes it (≤ 4 AI runs a day) | Manager | **Quick review**: reads only the BRIEF. Nothing to do → one journal line and stop. Otherwise it follows the pointers and acts |
 | 22:15 | Lab (analyzer) | Nightly: cleans the day's data, computes metrics and findings, builds all of `results/` and the charts |
@@ -125,7 +125,7 @@ docker compose exec lab-sync tradelab validate               # the strategy libr
 | AI team | One central AI **Manager** (Opus, effort high) reads and decides. It calls a **research subagent** (Sonnet, effort medium) for reading, so long papers stay out of its context and cost fewer tokens. The **Formationer** is a Python tool, not an agent. ([AI_TEAM.md](docs/AI_TEAM.md)) |
 | Language / runtime | Python 3.13, Docker Compose |
 | Trader and Lab | Two stacks from one repo. The **Trader** is the deployable trading bot (this PC now, a VPS later) and keeps only uncollected trades; the **Lab** is the powerful local unit with the full history, analysis, research and backfill. The Lab always starts the connection |
-| Research | On by default in the Lab, paused by hand for a set time; backfill of every strategy on 1Y, then 3Y; 5Y and 10Y only for promising ones; one cell at a time |
+| Research | On by default in the Lab, paused by hand for a set time; backfill of every strategy on 1Y, then 3Y; 5Y and 10Y only for promising ones; cells side by side; a new cost model reruns the grid |
 | Brokers | One adapter per broker. Main IC Markets, backup Pepperstone, both through the cTrader Open API (JSON over WebSocket). MT5 was dropped: its Docker image needed Windows emulation (Wine) and was about 2 GB |
 | Repo | Private GitHub repo = the shared workspace for the Lab, the Manager and you (the Trader needs no repo) |
 | Markets | A short symbol policy ([control/symbols.yaml](control/symbols.yaml)): XAUUSD, NAS100, EURUSD, GBPUSD, USDJPY, BTCUSD, XTIUSD (WTI oil). VIX planned as a signal, natural gas later. Other symbols in strategy files are skipped until added |

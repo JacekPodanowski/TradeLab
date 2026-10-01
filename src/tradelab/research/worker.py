@@ -28,7 +28,7 @@ from ..paths import data_dir, repo_root
 from . import config as rc
 from . import jobs as research_jobs
 from . import topup
-from .backfill import Backfill, discover, load_engine
+from .backfill import Backfill, discover, load_engine, settings as backfill_settings
 from .schedule import prune, state
 
 log = logging.getLogger("tradelab.research")
@@ -97,6 +97,7 @@ class ResearchWorker:
         self.backoff: dict[str, datetime] = {}          # kind -> not asked again before
         self.checked_at: datetime | None = None
         self._exit = threading.Event()
+        self.waiting: dict[str, str] = {}               # kind -> why it waits (the evolver while the backfill reruns)
 
     # ---------------- one check ----------------
     def tick(self, now: datetime | None = None) -> dict:
@@ -163,6 +164,21 @@ class ResearchWorker:
             if not queue:
                 return None
             cell = queue[0]
+            workers = int(backfill_settings(self.root)["workers"])
+            if workers > 1 and self.backfill.fresh(cell, now):
+                batch = [c for c in queue if self.backfill.fresh(c, now)][:workers]
+
+                def run_batch() -> str:
+                    got = self.backfill.run_batch(batch, workers)
+                    if "waiting" in got.values():
+                        self.retry_at = datetime.now(UTC) + WAIT_AFTER_SOURCE_PROBLEM
+                    try:
+                        self.backfill.write_summary()
+                    except OSError as e:
+                        log.warning("BACKFILL.md: %s", e)
+                    return ", ".join(f"{v} {sum(1 for x in got.values() if x == v)}" for v in sorted(set(got.values())))
+                return (f"backfill {len(batch)} cells side by side ({cell.row} {cell.period} …)",
+                        "batch:" + cell.key, run_batch)
 
             def run_cell() -> str:
                 result = self.backfill.run_cell(cell, self.stop_job, self._progress)
@@ -191,6 +207,12 @@ class ResearchWorker:
         if module is None or not hasattr(module, "step"):
             return None
         if kind == "evolver":
+            if self.backfill.engine is not None and backfill_settings(self.root)["evolver_waits"]:
+                left = self.backfill.rerun_left(now)
+                if left:                                 # its parents' trades come from these cells: no work twice
+                    self.waiting["evolver"] = f"waits for {left} 1Y/3Y backfill cells to run under the current cost model"
+                    return None
+            self.waiting.pop("evolver", None)
             return "evolver step", "evolver", lambda: module.step(self.root, self.data, self.stop_job)
         return "Formationer step", "formations", lambda: module.step(self.root, self.data, self._cache(), self.stop_job)
 
@@ -268,6 +290,7 @@ class ResearchWorker:
                "current_job": dict(self.job) if self.job else None,
                "idle_reason": None if self.job else (self.idle_reason if st.on else "research is paused"),
                "last_result": self.last_result, "jobs_waiting": jobs_waiting, "jobs_note": None,
+               "waiting": dict(self.waiting),
                "topup": {"last_run": tu.get("last_run"), "stale": sorted(tu.get("stale") or {})},
                "updated_at": now.isoformat(timespec="seconds")}
         p = status_path(self.data)

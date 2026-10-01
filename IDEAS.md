@@ -27,20 +27,6 @@ The Manager (TradeLab's AI) writes ideas here for making TradeLab better: automa
 **Your decision:** PROPOSED
 -->
 
-### I-013 · 2026-10-01 · BIG · PROPOSED
-
-**Problem:** the Formationer's baseline (tools audit A-12) puts each bar in a volatility regime by ranking its ATR among **all** bars of its calendar year at that hour, including bars that come later. That is a look-ahead: in March the regime already "knows" December's volatility. It can make a formation's edge look different (usually better) than a live trader could have had. The partner proposed the clean version (TB-1 #18): define the regime only from what was known at that moment.
-
-**Proposal:** the ATR tercile against a trailing window (the last 60 trading days at that hour) instead of the calendar year; optionally a second dimension, a trend label from closed H4 bars. Re-test the 34 formations under it as new tests (they count in BH's total), and compare the verdicts with the year-tercile pass.
-
-**Benefit:** formation verdicts a live trader could actually have used; one optimistic bias removed.
-
-**Effort:** M · **Risk:** medium: every formation's verdict may change, and the re-test adds 34 tests to the FDR count. · **Touches:** `src/tradelab/formations/study.py` (the regime), its tests, docs/AI_TEAM.md (the Formationer), research/TOOLS_AUDIT.md A-12
-
-**Po ludzku (PL):** **Co jest nie tak:** gdy sprawdzamy formacje, dzielimy rynek na spokojny / średni / nerwowy, porównując każdy dzień z całym jego rokiem, także z miesiącami, które dopiero nadejdą; to "zaglądanie w przyszłość". **Co proponuję:** porównywać tylko z ostatnimi 60 dniami, czyli z tym, co było wtedy naprawdę wiadomo, i przetestować formacje jeszcze raz. **Co grozi, jeśli nic nie zrobimy:** formacja może wyglądać lepiej niż w prawdziwym handlu. **Co może pójść źle przy zmianie:** werdykty formacji mogą się zmienić, a dodatkowe testy podnoszą wymagania statystyczne. **Co zyskujemy:** wyniki, którym można ufać, bo nie korzystają z wiedzy o przyszłości.
-
-**Your decision:** PROPOSED
-
 ### I-012 · 2026-09-30 · BIG · APPROVED
 
 **Problem:** when a strategy or formation is clearly negative (after ≥ 100 trades the whole 90% interval of E is below 0, so it's marked `AVOID`), we only drop or retire it. Nobody checks whether the opposite trade pays. Example: pdh_pdl_sweep, 638 in-sample trades, E −0.24R ±0.11 (costs v1).
@@ -94,6 +80,7 @@ Not proposals yet: moved from TODO.md on 2026-09-30. When one becomes worth buil
 2026-10-04 · I-001 · BIG · REJECTED · separate news-calendar service (you: "later, after Phase 3")
 -->
 
+2026-10-01 · I-013 · BIG · APPROVED → DONE · (the owner: "do it so it is done professional way", with the backfill rerun) the Formationer's regime is the ATR tercile among the same hour's bars of the previous 60 trading days, earlier bars only; verdicts of the year-tercile study are tested again (`study_v`), each a new FDR trial (T-39; A-12 done). Not built: the optional H4 trend dimension
 2026-10-01 · I-010 · BIG · APPROVED (a) → DONE · the Trader places stop and limit entries like the backtester (T-34): one order reading for both (`strategy/orders.py`), pending at the broker with stops and a safety-net expiry, aged per bar (EXPIRED), replaced by a new signal (REPLACED), a fill seen by the poll becomes a tracked position, pending risk counts in the safety limits, kept across a restart; the demo check is T-38
 2026-10-01 · I-014 · BIG · APPROVED → DONE · `tradelab trader repair-trades` (T-33): every closed trade in the Lab's journal rebuilt from the broker's deals (the Trader's read-only `GET /deals`, the reconciler's own `close_figures`), a dry run listing what differs and the day totals that move; `--write` stores corrections in `trade_fixes` (backup, one at a time), `read.trades` applies them; the real dry run is T-37
 2026-09-30 · Part 1 · BIG · APPROVED → DONE · Phase 1: execution (config/costs.yaml, sizing rounded down, the safety limits, orders with stops re-sent or closed, position manager with catch-up after gaps, reconciler with OFFLINE_ exits), the Trader trading the bundle on the demo; the Lab's journal tables, reader and version hash registry (E_HASH_CHANGED). Found live and fixed: cTrader refuses deal windows over a week or ending at its (lagging) clock; spot subscriptions per track hit rate limits

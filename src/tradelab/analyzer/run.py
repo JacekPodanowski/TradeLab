@@ -120,7 +120,8 @@ def run(root: Path, engine, kind: str = "nightly", now: datetime | None = None, 
     risk = (bot or {}).get("risk") or {}
     cap = int(((load.evolution(root).get("limits") or {}).get("max_variants_per_family")) or 10)
     kill_dd = load.safety(root).get("kill_drawdown_pct")
-    cells = load.backtests(data)
+    from ..backtest.engine import COSTS_V
+    cells = load.backtests(data, costs_v=COSTS_V)              # old cost model: left out while it reruns
     m = build(trades, dropped, open_, j.equity, lib, pf, load.model_costs(root), cells, now,
               mode=str((bot or {}).get("mode") or "demo"), cap_max=cap,
               risk_per_trade=risk.get("per_trade") if risk.get("mode", "fixed_money") == "fixed_money" else None)

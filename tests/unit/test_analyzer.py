@@ -323,11 +323,13 @@ def test_backtest_cells_are_read_and_the_holdout_never(lab):
     (d / "EURUSD_M15_1Y.json").write_text(json.dumps({"cell": "alpha@v1|EURUSD|M15|1Y", "start": "2025-01-01T00:00:00+00:00",
                                                       "end": "2026-01-01T00:00:00+00:00", "r": sum(rs), "trades": len(rs),
                                                       "pf": 1.2, "max_dd_r": -8.0, "sd_r": 1.4, "trades_r": rs,
-                                                      "exits": {"SL": 60, "TP": 60}, "skipped": 0}))
+                                                      "exits": {"SL": 60, "TP": 60}, "skipped": 0, "costs_v": 2}))
+    (d / "GBPUSD_M15_1Y.json").write_text(json.dumps({"r": 50.0, "trades": 150, "sd_r": 1.0, "trades_r": [1 / 3] * 150}))
+    (d / "EURUSD_M15_1Y.costs_v1.json").write_text(json.dumps({"r": 77.0, "trades": 300}))   # kept old result
     (d / "EURUSD_M15_HO.json").write_text(json.dumps({"r": 99.0, "trades": 200, "sd_r": 1.0, "trades_r": [0.5] * 200}))
     lab.run()
     rows = list(csv.DictReader(io.StringIO(lab.read("data/backtests.csv"))))
-    assert [(r["variant"], r["period"], r["n"]) for r in rows] == [("alpha@v1", "1Y", "120")]
+    assert [(r["variant"], r["period"], r["n"]) for r in rows] == [("alpha@v1", "1Y", "120")]   # GBPUSD: cost model 1
     assert float(rows[0]["e"]) == pytest.approx(sum(rs) / 120, abs=1e-4) and rows[0]["verdict"] in ("OPEN", "FAV")
     assert "alpha@v1|EURUSD@M15|1Y|120|" in lab.read("SUMMARY.md") and "HO" not in lab.read("families/alpha.md")
 

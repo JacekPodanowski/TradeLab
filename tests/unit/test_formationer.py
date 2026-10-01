@@ -254,12 +254,45 @@ def test_detect_and_trade_documents_carry_the_claim():
     assert t["close"] == {"stop_loss": {"atr": 1.0}, "take_profit": {"atr": 1.0}, "time_exit": "1h"}
 
 
-def test_the_regime_is_the_atr_tercile_within_its_hour():
-    from tradelab.formations.study import regimes
-    t = np.arange(0, 3600 * 24 * 30, 3600, dtype=np.float64) + 1_750_000_000 // 86400 * 86400
+def test_the_regime_is_the_atr_tercile_within_its_hour_from_earlier_bars_only():
+    from tradelab.formations.study import REGIME_MIN, regimes
+    t = np.arange(0, 3600 * 24 * 150, 3600, dtype=np.float64) + 1_750_000_000 // 86400 * 86400
     hour = ((t // 3600) % 24).astype(np.int64)
     atr = np.where(hour == 14, 10.0, 1.0) + np.random.default_rng(1).uniform(0, 0.5, len(t))   # 14:00 is always busy
     reg = regimes(atr, t, hour)
     for h in (3, 14):
-        got = np.bincount(reg[hour == h], minlength=3)
-        assert got.min() >= 8                                          # every hour has all three regimes
+        got = np.bincount(reg[(hour == h) & (reg >= 0)], minlength=3)
+        assert got.min() >= 25                                         # every hour has all three regimes
+        assert (reg[hour == h][:REGIME_MIN] == -1).all()               # no regime before enough history
+    # no look-ahead (I-013): what comes later never changes an earlier bar's regime
+    later = atr.copy()
+    later[len(t) // 2:] *= 5                                           # a volatile second half
+    assert (regimes(later, t, hour)[: len(t) // 2] == reg[: len(t) // 2]).all()
+    for k in (500, 1700, 3000):
+        assert (regimes(atr[:k], t[:k], hour[:k]) == reg[:k]).all()
+    # it adapts: deep in the volatile half, a bar of the old size reads as a calm one
+    k = int(np.flatnonzero((hour == 3) & (t > t[-1] - 20 * 86400))[0])
+    quiet = later.copy()
+    quiet[k] = atr[k]
+    assert regimes(quiet, t, hour)[k] == 0
+
+
+def test_a_verdict_from_an_older_study_is_tested_again_after_the_untested(root, cache):
+    from tradelab.formations.study import STUDY_V
+    data = root / "data"
+    fake = lambda doc, sym, tf, a, b, cache=None: {"trades_r": [0.4, -0.1] * 60, "trades": 120}   # noqa: E731
+    while frun.step(root, data, cache, threading.Event(), now=NOW, period="1Y", backtest=fake) is not None:
+        pass
+    p = root / "formations" / "planted_rise.yaml"
+    f = yaml.safe_load(p.read_text(encoding="utf-8"))
+    assert f["results"]["study_v"] == STUDY_V and frun.pick(root) is None
+    old = {k: v for k, v in f["results"].items() if k != "study_v"}               # as the year-tercile pass wrote it
+    write_verdict(p, "confirmed", old)
+    hand = root / "formations" / "noise_up_bar.yaml"
+    write_verdict(hand, "rejected", None)                                         # rejected by hand: no results
+    assert frun.pick(root) == p
+    msg = frun.step(root, data, cache, threading.Event(), now=NOW, period="1Y", backtest=fake)
+    assert msg.startswith("planted_rise: ")
+    assert yaml.safe_load(p.read_text(encoding="utf-8"))["results"]["study_v"] == STUDY_V
+    assert frun.pick(root) is None                                                # the hand verdict stays
+    assert len(frun.read_tests(data)) == 3                                        # the re-test is a new trial (FDR)

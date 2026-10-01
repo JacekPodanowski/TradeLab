@@ -313,3 +313,86 @@ def test_worker_runs_when_on_pauses_when_off(tmp_path):
     assert read_status(tmp_path / "data")["state"] == "off"
     cell_state = bf.state["cells"]["alpha@v1|EURUSD|H1|1Y"]["state"]
     assert cell_state in ("paused", "done")
+
+
+class EngineV2(Engine):
+    """The fake backtester under cost model 2: cells it finished say so."""
+    costs_v = 2
+
+    def finish(self, state):
+        return {"r": 1.5, "trades": state["months"], "pf": 1.2, "max_dd_r": 2.0, "costs_v": 2}
+
+
+def test_cells_from_an_older_cost_model_run_again_1y_then_3y_and_the_long_ones_wait(tmp_path):
+    root = mini_repo(tmp_path)
+    bf = Backfill(root, tmp_path / "data", lambda: BarCache(tmp_path / "bars", Source()), EngineV2(),
+                  results_dir=tmp_path / "results")
+    cells = {c.period: c for c in discover(root)}
+    for p, c in cells.items():                                       # everything done under cost model 1
+        bf.entry(c).update(state="done", period_start="2025-02-01T00:00:00+00:00",
+                           period_end="2026-02-01T00:00:00+00:00", summary={"r": 9.0, "trades": 300})
+        out = bf._path(c)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text('{"r": 9.0}')
+    st = {p: bf.status(c, NOW) for p, c in cells.items()}
+    assert st == {"1Y": "stale", "3Y": "stale", "5Y": "held", "10Y": "held"}          # long cells wait for the new 3Y
+    assert [c.period for c in bf.queue(NOW)] == ["1Y", "3Y"] and bf.rerun_left(NOW) == 2
+    assert bf.grid(NOW)["rows"][0]["periods"]["1Y"]["r"] == 0.0                       # old numbers never mix in
+    assert "stale = done under an older cost model, running again under costs v2" in bf.write_summary(NOW).read_text()
+
+    assert bf.run_cell(cells["1Y"], threading.Event(), now=NOW) == "done"
+    e = bf.state["cells"][cells["1Y"].key]
+    assert e["summary"]["costs_v"] == 2 and e["previous"]["costs_v"] == 1 and e["previous"]["r"] == 9.0
+    assert e["period_end"] == "2026-03-01T00:00:00+00:00"                              # fresh dates, not the old ones
+    kept = bf._path(cells["1Y"]).with_name("EURUSD_H1_1Y.costs_v1.json")
+    assert kept.read_text() == '{"r": 9.0}' and bf._path(cells["1Y"]).exists()          # the old result kept beside it
+    assert bf.rerun_left(NOW) == 1
+    assert bf.run_cell(cells["3Y"], threading.Event(), now=NOW) == "done"               # 36 trades, +1.5R: promising
+    assert bf.rerun_left(NOW) == 0
+    assert {p: bf.status(cells[p], NOW) for p in ("5Y", "10Y")} == {"5Y": "stale", "10Y": "stale"}   # gated again
+    bf.entry(cells["3Y"])["summary"] = {"r": -3.0, "trades": 36, "costs_v": 2}
+    assert bf.status(cells["5Y"], NOW) == "skipped"                                  # not promising any more
+
+    (root / "control").mkdir()
+    (root / "control/bot.yaml").write_text("backfill: {rerun_old_costs: false}\n")
+    bf.entry(cells["1Y"])["summary"] = {"r": 9.0, "trades": 300}
+    assert bf.status(cells["1Y"], NOW) == "done"                                    # switched off: old cells stay
+
+
+def test_the_evolver_waits_while_the_rerun_runs_and_fresh_cells_go_in_batches(tmp_path):
+    root = mini_repo(tmp_path)
+    (root / "control").mkdir()
+    (root / "control/bot.yaml").write_text("backfill: {workers: 2}\n")
+    bf = Backfill(root, tmp_path / "data", lambda: BarCache(tmp_path / "bars", Source()), EngineV2(),
+                  results_dir=tmp_path / "results")
+    cells = {c.period: c for c in discover(root)}
+    bf.entry(cells["1Y"]).update(state="done", summary={"r": 1.0, "trades": 50})       # cost model 1
+    w = ResearchWorker(root, tmp_path / "data", bf, commit=False)
+    assert w._plan("evolver", NOW) is None and "1 1Y/3Y backfill cells" in w.waiting["evolver"]
+    title, jid, _ = w._plan("backfill", NOW)
+    assert title.startswith("backfill 2 cells side by side") and jid.startswith("batch:")   # 1Y (stale) + 3Y (new)
+    bf.entry(cells["1Y"])["summary"] = {"r": 1.0, "trades": 50, "costs_v": 2}
+    assert w._plan("evolver", NOW) is not None and "evolver" not in w.waiting
+    e = bf.entry(cells["3Y"])
+    e.update(state="running", batch=True, period_start="x")                            # a batch cut off by a restart
+    bf.save()
+    again = Backfill(root, tmp_path / "data", None, EngineV2())
+    assert again.state["cells"][cells["3Y"].key]["state"] == "empty" and again.fresh(cells["3Y"], NOW)
+
+
+def test_a_batch_whose_process_dies_leaves_its_cells_for_one_by_one(tmp_path, monkeypatch):
+    from concurrent.futures.process import BrokenProcessPool
+
+    from tradelab.evolver import pool
+
+    def boom(*a, **k):
+        raise BrokenProcessPool("a child died")
+    monkeypatch.setattr(pool, "run", boom)
+    root = mini_repo(tmp_path)
+    bf = Backfill(root, tmp_path / "data", None, EngineV2())
+    cells = [c for c in discover(root) if c.period in ("1Y", "3Y")]
+    assert bf.run_batch(cells, 2, now=NOW) == {c.key: "waiting" for c in cells}
+    for c in cells:
+        e = bf.state["cells"][c.key]
+        assert e["state"] == "empty" and "batch" not in e and not bf.fresh(c, NOW)    # next time alone, checkpointed
+    assert [c.period for c in bf.queue(NOW)] == ["1Y", "3Y"]

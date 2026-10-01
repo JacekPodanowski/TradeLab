@@ -62,6 +62,8 @@ def _rows(bars) -> list[list[float]]:
 
 
 class BackfillEngine:
+    costs_v = COSTS_V                               # the backfill re-runs cells measured under an older one
+
     def __init__(self, costs: dict[str, Costs] | None = None, root: Path | None = None,
                  extra: dict[str, Extra] | None = None):
         self.costs_override = costs or {}

@@ -2,18 +2,24 @@
 
 A cell = strategy version x symbol x timeframe x period (1Y, 3Y, 5Y, 10Y). Its state is one of
 empty, running, paused, done, failed, blocked, and for the long periods also held (waiting for the 3Y
-result) or skipped (the 3Y result wasn't promising).
+result) or skipped (the 3Y result wasn't promising). A done cell measured under an older cost model
+(`costs_v` below the backtester's COSTS_V) is `stale`: it runs again on fresh dates, its old result file kept
+as `<name>.costs_v<N>.json` for comparison; a stale 3Y cell holds its 5Y/10Y cells until it is redone, and
+they are gated again on the new result (`backfill.rerun_old_costs` in control/bot.yaml).
 
 The periods are steps, not a rolling window (owner, 2026-09-29): 1Y is the goal for every track, then 3Y
 for every track; 5Y and 10Y run in the spare time, only on tracks whose 3Y cell is promising (net R above
 PROMISING_MIN_R on at least PROMISING_MIN_TRADES trades). A cell's dates are fixed when it first starts,
-and a done cell stays done.
+and a done cell stays done (unless the cost model changed: stale, above).
 
-Queue order (one cell at a time, in the research worker):
+Queue order (in the research worker):
   0. paused/running cells (resume from their checkpoint)
   1. empty 1Y cells of prioritised versions (a new version, or "Run next")
-  2. all other empty 1Y cells, then 3. empty 3Y, then 4. 5Y and 5. 10Y of promising tracks
+  2. all other empty and stale 1Y cells, then 3. 3Y, then 4. 5Y and 5. 10Y of promising tracks
   6. failed cells, retried once (after that they wait for you)
+Cells that start from nothing run `backfill.workers` at a time in a process pool (`run_batch`, the evolver's
+pool: the same numbers as one by one, without monthly checkpoints, so a pause finishes the batch first); a
+paused cell resumes alone from its checkpoint (`run_cell`).
 
 Every period ends where the HOLDOUT begins: the last 6 full months are never backfilled, ranked or read
 (docs/EVOLUTION.md, I-002). They are the sealed envelope: `open_holdout()` (`tradelab research holdout`)
@@ -55,8 +61,37 @@ NO_ENGINE = "bars cached; waiting for the backtest engine (README Phase 3)"
 MIN_TRADES = 100                  # below this nothing is concluded (docs/EVOLUTION.md)
 
 
+DEFAULTS = {"workers": 1, "rerun_old_costs": True, "evolver_waits": True}
+NO_SOURCE_ERRORS = ("LookupError", "TraderUnreachable", "TraderError", "NoBarSource")   # a batch cell's bar problems
+
+
 class NoBarSource(RuntimeError):
     pass
+
+
+_SETTINGS: dict = {}
+
+
+def settings(root: Path) -> dict:
+    """control/bot.yaml `backfill:` (workers, rerun_old_costs, evolver_waits) over the defaults; read again only
+    when the file changed (the queue asks for every cell)."""
+    p = Path(root) / "control" / "bot.yaml"
+    try:
+        stamp = p.stat().st_mtime_ns
+    except OSError:
+        return dict(DEFAULTS)
+    hit = _SETTINGS.get(str(p))
+    if hit and hit[0] == stamp:
+        return hit[1]
+    try:
+        bot = yaml.safe_load(p.read_text(encoding="utf-8")) or {}
+    except (OSError, yaml.YAMLError):
+        bot = {}
+    out = {**DEFAULTS, **(bot.get("backfill") or {})}
+    _SETTINGS[str(p)] = (stamp, out)
+    return out
+
+
 
 
 @dataclass(frozen=True)
@@ -235,7 +270,11 @@ class Backfill:
         self.dir = self.data / "research" / "backfill"
         self.results_dir = results_dir if results_dir is not None else self.root / "results"
         self.lock = threading.Lock()
+        self.batch_cache = None                         # run_batch's bar cache in one process (tests); None = the Lab's
         self.state = self._load()
+        for e in self.state["cells"].values():          # a batch cut off (a restart, new code): queued again
+            if e.pop("batch", None) and e.get("state") == "running":
+                e.update(state="empty", period_start=None, period_end=None, checkpoint=0, engine_state=None)
 
     # ---------------- state ----------------
     def _load(self) -> dict:
@@ -254,19 +293,30 @@ class Backfill:
     def entry(self, cell: Cell) -> dict:
         return self.state["cells"].setdefault(cell.key, {})
 
+    def old_costs(self, e: dict) -> bool:
+        """A done cell measured under an older cost model than the engine's (and the rerun is switched on). A
+        result without `costs_v` is from cost model 1."""
+        now_v = getattr(self.engine, "costs_v", None)
+        return (now_v is not None and e.get("state") == "done" and settings(self.root)["rerun_old_costs"]
+                and int((e.get("summary") or {}).get("costs_v") or 1) < int(now_v))
+
     def status(self, cell: Cell, now: datetime) -> str:
         e = self.state["cells"].get(cell.key) or {}
         s = e.get("state", "empty")
         if s == "blocked" and self.engine is not None and e.get("reason") == NO_ENGINE:
             s = "empty"
-        if s == "empty" and cell.period in LONG:
-            return self.gate(cell)
+        if cell.period != HOLDOUT and self.old_costs(e):
+            s = "stale"
+        if s in ("empty", "stale") and cell.period in LONG:
+            g = self.gate(cell)
+            return s if g == "empty" else g
         return s
 
     def gate(self, cell: Cell) -> str:
-        """A 5Y/10Y cell may run ("empty") only when its track's 3Y cell is done and promising."""
+        """A 5Y/10Y cell may run ("empty") only when its track's 3Y cell is done under the current cost model
+        and promising."""
         g = self.state["cells"].get(f"{cell.row}|{cell.symbol}|{cell.tf}|{GATE}") or {}
-        if g.get("state") != "done":
+        if g.get("state") != "done" or self.old_costs(g):
             return "held"
         summ = g.get("summary") or {}
         n = int(summ.get("trades") or 0)
@@ -302,7 +352,7 @@ class Backfill:
             e = self.state["cells"].get(c.key) or {}
             if s in ("paused", "running"):
                 k = (0, 0)
-            elif s == "empty":
+            elif s in ("empty", "stale"):
                 k = (1, pr.index(c.row)) if p == 0 and c.row in pr else (2 + p, 0)
             elif s == "failed" and e.get("attempts", 0) < 2:
                 k = (6, 0)
@@ -316,6 +366,8 @@ class Backfill:
                  now: datetime | None = None) -> str:
         now = now or datetime.now(UTC)
         e = self.entry(cell)
+        if cell.period != HOLDOUT and self.old_costs(e):
+            self._retire(cell, e)
         if (cell.period != HOLDOUT and e.get("period_end") and e.get("state") != "done"
                 and datetime.fromisoformat(e["period_end"]) > holdout_start(now)):   # dated before the holdout rule
             e.update(period_start=None, period_end=None, m1_bars={}, data_warning=None)
@@ -364,17 +416,7 @@ class Backfill:
                 e.update(state="blocked", reason=NO_ENGINE, finished_at=datetime.now(UTC).isoformat(timespec="seconds"))
                 self.save()
                 return "blocked"
-            summary = self.engine.finish(engine_state)
-            out = self.dir / cell.family / f"v{cell.version}" / f"{cell.symbol}_{cell.tf}_{cell.period}.json"
-            out.parent.mkdir(parents=True, exist_ok=True)
-            out.write_text(json.dumps({"cell": cell.key, "start": start.isoformat(), "end": end.isoformat(),
-                                       "data_warning": e["data_warning"], **summary},
-                                      indent=1), encoding="utf-8")
-            # NOTE Part 2 (backtester): the per-trade lists stay in the result file, not in state.json (rewritten every month)
-            e.update(state="done", summary={k: v for k, v in summary.items() if not isinstance(v, list)},
-                     engine_state=None, checkpoint=0, reason=None,
-                     finished_at=datetime.now(UTC).isoformat(timespec="seconds"))
-            self.save()
+            self._finish(cell, e, start, end, self.engine.finish(engine_state))
             return "done"
         except NoBarSource as err:
             e.update(state="empty", reason=str(err))
@@ -393,6 +435,99 @@ class Backfill:
             e.update(state="failed", error=f"{type(err).__name__}: {err}"[:300], attempts=e.get("attempts", 0) + 1)
             self.save()
             return "failed"
+
+    def _path(self, cell: Cell) -> Path:
+        return self.dir / cell.family / f"v{cell.version}" / f"{cell.symbol}_{cell.tf}_{cell.period}.json"
+
+    def _finish(self, cell: Cell, e: dict, start: datetime, end: datetime, summary: dict) -> None:
+        out = self._path(cell)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps({"cell": cell.key, "start": start.isoformat(), "end": end.isoformat(),
+                                   "data_warning": e.get("data_warning"), **summary},
+                                  indent=1), encoding="utf-8")
+        # NOTE Part 2 (backtester): the per-trade lists stay in the result file, not in state.json (rewritten every month)
+        e.update(state="done", summary={k: v for k, v in summary.items() if not isinstance(v, list)},
+                 engine_state=None, checkpoint=0, reason=None, error=None,
+                 finished_at=datetime.now(UTC).isoformat(timespec="seconds"))
+        self.save()
+
+    def _retire(self, cell: Cell, e: dict) -> None:
+        """A stale cell runs again: its old result file is kept as <name>.costs_v<N>.json, and the cell starts
+        over on fresh dates (the period ends where the holdout begins today)."""
+        old_v = int((e.get("summary") or {}).get("costs_v") or 1)
+        src = self._path(cell)
+        if src.exists():
+            os.replace(src, src.with_name(f"{src.stem}.costs_v{old_v}.json"))
+        summ = e.get("summary") or {}
+        e["previous"] = {"costs_v": old_v, "r": summ.get("r"), "trades": summ.get("trades"),
+                         "start": e.get("period_start"), "end": e.get("period_end"), "finished_at": e.get("finished_at")}
+        e.update(state="empty", period_start=None, period_end=None, checkpoint=0, engine_state=None, m1_bars={},
+                 data_warning=None, summary=None, attempts=0)
+
+    def fresh(self, cell: Cell, now: datetime) -> bool:
+        """A cell that starts from nothing (empty or stale, no checkpoint): it can run in a batch."""
+        e = self.state["cells"].get(cell.key) or {}
+        return (cell.period != HOLDOUT and self.status(cell, now) in ("empty", "stale")
+                and not e.get("checkpoint") and not e.get("engine_state") and not e.get("no_batch"))
+
+    def run_batch(self, cells: list[Cell], workers: int, now: datetime | None = None) -> dict[str, str]:
+        """Run fresh cells side by side (evolver/pool.py, the real `backtest.run.backtest` in each process): the
+        same numbers as `run_cell`, without its monthly checkpoints. Returns {cell key: done | failed}."""
+        from ..evolver import pool
+        now = now or datetime.now(UTC)
+        jobs, todo = [], []
+        for c in cells:
+            e = self.entry(c)
+            if self.old_costs(e):
+                self._retire(c, e)
+            start, end = period_range(c.period, now)
+            e.update(state="running", period_start=start.isoformat(), period_end=end.isoformat(), checkpoint=0,
+                     engine_state=None, started_at=now.isoformat(timespec="seconds"), error=None, batch=True)
+            jobs.append((str(self.root / c.path), c.symbol, c.tf, start.isoformat(), end.isoformat()))
+            todo.append((c, e, start, end))
+        self.save()
+        try:
+            got = pool.run(jobs, workers, cache=self.batch_cache, root=self.root, data=self.data)
+        except Exception as err:                              # a process died (out of memory?): one by one from now on
+            log.warning("backfill batch of %d failed (%s): its cells run alone next", len(todo), err)
+            for c, e, _, _ in todo:
+                e.pop("batch", None)
+                e.update(state="empty", period_start=None, period_end=None, no_batch=True,
+                         reason=f"batch failed: {type(err).__name__}"[:300])
+            self.save()
+            return {c.key: "waiting" for c, *_ in todo}
+        out = {}
+        for (c, e, start, end), (kind, res, _secs) in zip(todo, got):
+            e.pop("batch", None)
+            if kind == "ok":
+                e["m1_bars"] = res.pop("m1_bars", {})
+                e["data_warning"] = res.pop("data_warning", None)
+                for k in ("start", "end"):
+                    res.pop(k, None)
+                self._finish(c, e, start, end, res)
+                out[c.key] = "done"
+            elif str(res).startswith(NO_SOURCE_ERRORS):          # bars missing or the Trader away: not the cell's
+                e.update(state="empty", period_start=None, period_end=None, reason=str(res)[:300], no_batch=True)
+                out[c.key] = "waiting"                           # fault; next time alone, with run_cell's handling
+            else:
+                log.warning("backfill %s failed: %s", c.key, res)
+                e.update(state="failed", error=str(res)[:300], attempts=e.get("attempts", 0) + 1)
+                out[c.key] = "failed"
+        self.save()
+        return out
+
+    def rerun_left(self, now: datetime | None = None, periods: tuple = ("1Y", GATE)) -> int:
+        """1Y/3Y cells still measured under an older cost model (the evolver waits for them: `evolver_waits`)."""
+        now = now or datetime.now(UTC)
+        left = 0
+        for c in discover(self.root):
+            if c.period not in periods:
+                continue
+            e = self.state["cells"].get(c.key) or {}
+            s = self.status(c, now)
+            redoing = e.get("previous") and s not in ("done", "skipped") and not (s == "failed" and e.get("attempts", 0) >= 2)
+            left += bool(self.old_costs(e) or redoing)
+        return left
 
     # ---------------- the holdout (the sealed envelope) ----------------
     def holdout_cells(self, row: str) -> list[Cell]:
@@ -442,7 +577,7 @@ class Backfill:
             e = self.state["cells"].get(c.key) or {}
             if e.get("data_warning"):
                 p["warnings"].append((c.key, e["data_warning"]))
-            summ = e.get("summary") or {}
+            summ = (e.get("summary") or {}) if s == "done" else {}     # an old cost model's numbers never mix in
             if summ:
                 p["summaries"].append(summ)
             p["r"] += summ.get("r", 0.0)
@@ -450,7 +585,7 @@ class Backfill:
         for r in rows.values():
             for p in r["periods"].values():
                 st = p["states"]
-                p["state"] = next((x for x in ("running", "paused", "failed", "empty", "blocked", "held", "skipped")
+                p["state"] = next((x for x in ("running", "paused", "failed", "stale", "empty", "blocked", "held", "skipped")
                                    if st.get(x)), "done")
                 p["done"] = st.get("done", 0)
                 pool = pooled(p.pop("summaries"))
@@ -469,7 +604,8 @@ class Backfill:
                  "engine: " + ("ready" if g["engine"] else "not built yet (README Phase 3) - bars are cached meanwhile"),
                  f"read: `n<{MIN_TRADES}` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge "
                  "shows only when the interval stays above 0; ! = data warning (below); "
-                 f"5Y/10Y run only where 3Y is promising (held = waiting for 3Y, skipped = 3Y not promising)",
+                 f"5Y/10Y run only where 3Y is promising (held = waiting for 3Y, skipped = 3Y not promising); "
+                 f"stale = done under an older cost model, running again under costs v{getattr(self.engine, 'costs_v', '?')}",
                  "", "| strategy | " + " | ".join(PERIODS) + " |", "|---|" + "---|" * len(PERIODS)]
         warnings = []
         for r in g["rows"]:

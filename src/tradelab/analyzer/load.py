@@ -44,9 +44,11 @@ def journal(engine: Engine, since: str | None = None, sync: bool = True) -> Jour
                    variants=read.variants(engine), hash_changed=changed)
 
 
-def backtests(data: Path) -> list[dict]:
+def backtests(data: Path, costs_v: int | None = None) -> list[dict]:
     """Part 2's finished cells: data/research/backfill/<family>/v<N>/<SYMBOL>_<TF>_<PERIOD>.json. Holdout
-    cells (HO) are never read: the holdout stays sealed (docs/EVOLUTION.md §4)."""
+    cells (HO) are never read: the holdout stays sealed (docs/EVOLUTION.md §4). With `costs_v`, a cell measured
+    under an older cost model is left out (the backfill runs it again; its numbers must not mix with the new
+    ones); a kept old result (`*.costs_v<N>.json`) is never read."""
     root = data / "research" / "backfill"
     out = []
     for p in sorted(root.glob("*/v*/*.json")):
@@ -57,6 +59,8 @@ def backtests(data: Path) -> list[dict]:
             doc = json.loads(p.read_text(encoding="utf-8"))
             version = int(p.parent.name[1:])
         except (OSError, ValueError):
+            continue
+        if costs_v is not None and int(doc.get("costs_v") or 1) < costs_v:
             continue
         out.append({**doc, "family": p.parent.parent.name, "version": version, "variant": f"{p.parent.parent.name}@v{version}",
                     "symbol": m["symbol"], "tf": m["tf"], "period": m["period"]})

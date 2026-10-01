@@ -38,7 +38,7 @@ from ..research.backfill import period_range, warmup_days, warmup_plan
 from . import data as bars
 from .report import write_index, write_report
 from .spec import detect_doc, files, load, trade_doc, write_verdict
-from .study import Events, bh_qvalues, pooled, study_track
+from .study import STUDY_V, Events, bh_qvalues, pooled, study_track
 
 log = logging.getLogger("tradelab.formations")
 UTC = timezone.utc
@@ -83,14 +83,22 @@ def qvalues(root: Path, data: Path) -> dict[int, float]:
     return {i: qi for (i, _), qi in zip(ps, q)}
 
 
+def outdated(f: dict) -> bool:
+    """A verdict the Formationer gave under an older study (results without `study_v` are study 1): it is tested
+    again under the current one, after every untested formation. A status set by hand (no results) stays."""
+    res = f.get("results") or {}
+    return f.get("status") not in ("untested", "testing") and bool(res) and int(res.get("study_v") or 1) < STUDY_V
+
+
 def pick(root: Path) -> Path | None:
-    """The next formation: one left `testing` (an interrupted run) first, then the untested, in file order."""
-    items = [(load(p).get("status"), p) for p in files(root)]
+    """The next formation: one left `testing` (an interrupted run) first, then the untested, then one whose verdict
+    is from an older study (I-013), in file order."""
+    items = [(load(p), p) for p in files(root)]
     for want in ("testing", "untested"):
-        for st, p in items:
-            if st == want:
+        for f, p in items:
+            if f.get("status") == want:
                 return p
-    return None
+    return next((p for f, p in items if outdated(f)), None)
 
 
 def step(root: Path, data: Path, cache=None, stop: threading.Event | None = None, now: datetime | None = None,
@@ -133,7 +141,7 @@ def _step(root: Path, data: Path, cache, stop, now, period, backtest) -> str | N
         return f"{f['id']}: paused"
     except Exception as err:                                           # one bad formation must not stop the rest
         log.exception("formation %s failed", f["id"])
-        results = {"tested": f"{date.today()}", "error": f"{type(err).__name__}: {err}"[:300],
+        results = {"tested": f"{date.today()}", "study_v": STUDY_V, "error": f"{type(err).__name__}: {err}"[:300],
                    "report": f"results/formations/{f['id']}.md"}
         write_verdict(path, "needs_more_data", results)
         write_report(root, f, "needs_more_data", results, None)
@@ -202,7 +210,7 @@ def evaluate(root: Path, data: Path, f: dict, cache, stop: threading.Event, now:
             status, why = "needs_more_data", f"{head}, {_f(s['e'])}R/trade, CI spans 0"
 
     claim = f["claim"]
-    results = {"tested": f"{now:%Y-%m-%d}", "period": f"{start:%Y-%m} .. {end:%Y-%m}", "events": main["n"],
+    results = {"tested": f"{now:%Y-%m-%d}", "study_v": STUDY_V, "period": f"{start:%Y-%m} .. {end:%Y-%m}", "events": main["n"],
                "excess_atr": _r(main["mean"], 3), "ci": [_r(main["ci_lo"], 3), _r(main["ci_hi"], 3)],
                "p": _r(main["p"], 5), "q": _r(q, 4),
                "hit": _r(sum(ev.hit) / len(ev.hit), 3) if ev.hit else None,
