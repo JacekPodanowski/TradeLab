@@ -12,10 +12,13 @@ from __future__ import annotations
 
 import json
 import logging
+import os
 import subprocess
 import time
 from datetime import datetime, timezone
 from pathlib import Path
+
+import yaml
 
 log = logging.getLogger("tradelab.code")
 UTC = timezone.utc
@@ -118,10 +121,24 @@ def lab_md(root: Path, data: Path, git_cfg: dict, last_error: str = "", now: dat
         f"- **git:** pull {onoff('pull')} (every {git_cfg.get('pull_every_min')} min) · publish {onoff('publish')} "
         f"(every {git_cfg.get('publish_every_min')} min) · reload on new code {onoff('reload_code')}",
         f"- **publishes:** {', '.join(git_cfg.get('publish_paths') or [])}",
+        f"- **research CPU:** {cpu_line(root)}",
         f"- **last git error:** {last_error or 'none'}",
         "",
     ]
     return "\n".join(lines)
+
+
+def cpu_line(root: Path) -> str:
+    """The research worker's processes side by side: backfill.workers (control/bot.yaml) and parallel.workers
+    (control/evolution.yaml)."""
+    from .research.backfill import settings
+    try:
+        evo = yaml.safe_load((Path(root) / "control" / "evolution.yaml").read_text(encoding="utf-8")) or {}
+    except (OSError, yaml.YAMLError):
+        evo = {}
+    par = (evo.get("parallel") or {}).get("workers", 1)
+    return (f"backfill {settings(root)['workers']} backtests side by side (`backfill.workers`) · evolver {par} "
+            f"(`parallel.workers`) · {os.cpu_count() or '?'} cores")
 
 
 def write_lab_md(root: Path, data: Path, git_cfg: dict, last_error: str = "") -> bool:

@@ -150,7 +150,9 @@ def run(root: Path, engine, kind: str = "nightly", now: datetime | None = None, 
     m.evidence = evidence_report.load(root, data)              # NOTE T-19: the EVIDENCE line, a calibrator move wakes the Manager
     job["evidence"] = evidence_report.brief_line(m.evidence)
     why += evidence_report.why_lines(m.evidence, a, now)
-    inv_s, inv_f = invert.strategy_candidates(root, data, cells), invert.formation_candidates(root, data)   # NOTE T-22
+    judged: list[dict] = []
+    inv_s, inv_f = invert.strategy_candidates(root, data, cells, judged), invert.formation_candidates(root, data)   # NOTE T-22
+    _write(results / "data" / "invert.csv", invert.judged_csv(judged))    # every version judged, for cloud sessions (T-29)
     job["invert"] = invert.brief_line(inv_s, inv_f) if inv_s or inv_f else None
     inv_ids = sorted([c["variant"] for c in inv_s] + [f"formation:{f['formation']}" for f in inv_f])
     why += [f"invert candidate {x} → BRIEF INVERT line (I-012)" for x in inv_ids

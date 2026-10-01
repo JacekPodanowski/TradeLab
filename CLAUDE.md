@@ -132,7 +132,8 @@ data/bars/icmarkets/<symbol>/M1/            REAL M1 history, ready: all 7 symbol
                                             26.3 M bars from our broker. Use it; new days: scripts/history_download.py
                                             (--status); never add a second source (research/DATA_SOURCES.md)
 research/  TOOLS_AUDIT.md (what's naive in our tools)  journal/<date>.md  leads.jsonl  dropped.jsonl  inbox/
-results/   BRIEF SUMMARY REVIEW HEALTH  LAB (what the Lab runs)  formations/  BACKFILL.md   (written by the Lab)
+results/   BRIEF SUMMARY REVIEW HEALTH  LAB (what the Lab runs)  EVOLVER  BACKFILL.md  formations/   (written by the Lab;
+           data/ stays on the PC: what a cloud task needs from it comes as a summary here, GITHUB.md §5)
 Z_Communication/   every partner message: tradelab/ ours · trading_bot/ theirs (the mailbox's git data: data/partner/; docs/COMMUNICATION.md §7)
 docs/PARTNER.md    our notes on the partner project; the open threads
 src/tradelab/  broker/ market/ strategy/ node/(the Trader) sync/(the Lab) research/ dashboard/ gitsync.py cli.py

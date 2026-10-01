@@ -11,6 +11,7 @@ The research worker calls `step` in its rotation. Modules:
     portfolio.py  the one writer of control/portfolio.yaml
     deploy.py     strategies/<family>/v<N+1>.tsf.yaml with its lineage, validated
     store.py      data/evolver/: state, the registry of every variant tried, events, backtest results
+    report.py     results/EVOLVER.md: what it did, for cloud sessions (T-43)
 """
 from __future__ import annotations
 

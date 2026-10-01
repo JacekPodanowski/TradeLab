@@ -178,7 +178,16 @@ def test_the_analyzer_lists_a_clear_losers_flip(tmp_path):
     got = A.strategy_candidates(root, tmp_path / "data", [cell, {**cell, "period": "1Y", "trade_log": log[:50]}])
     assert [(c["variant"], c["period"], c["mode"]) for c in got] == [("bt@v1", "3Y", "as_is")]
     assert A.brief_line(got, []).startswith("INVERT  bt@v1 3Y n 300 E -0.")
-    assert A.strategy_candidates(root, tmp_path / "data", [{**cell, "cost_r": None}]) == []   # an old cell
+    judged = []
+    assert A.strategy_candidates(root, tmp_path / "data", [{**cell, "cost_r": None}], judged) == []   # an old cell
+    assert judged[0]["cost_r"] is None and not judged[0]["passed"] and "costs per trade unknown" in judged[0]["why"]
+    judged = []
+    A.strategy_candidates(root, tmp_path / "data", [{**cell, "trade_log": [[t, t, "long", -0.1 if i % 2 else 0.05, "SL",
+                                                                            None, None] for i, (t, _) in enumerate(_days(range(300)))]}], judged)
+    (j,) = judged                                      # a weak loser: the gate stops at its interval, the flip is still shown
+    assert not j["passed"] and j["flip_r"] == pytest.approx(-j["hi"] - 2 * 0.08)
+    csv_text = A.judged_csv(judged)
+    assert csv_text.splitlines()[0] == ",".join(A.INVERT_COLS) and csv_text.splitlines()[1].startswith("bt@v1,3Y,as_is,300,")
     assert A.brief_line([], []) == "INVERT  -"
 
 

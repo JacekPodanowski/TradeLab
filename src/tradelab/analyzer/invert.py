@@ -29,8 +29,13 @@ def _doc(root: Path, variant: str) -> dict | None:
         return None
 
 
-def strategy_candidates(root: Path, data: Path, cells: list[dict]) -> list[dict]:
-    """[{variant, period, n, e, hi, flip_r, mode, why}] for the versions that pass `screen.invert`, best first."""
+INVERT_COLS = ["variant", "period", "mode", "n", "e", "hi", "cost_r", "flip_r", "passed", "why"]
+
+
+def strategy_candidates(root: Path, data: Path, cells: list[dict], judged: list | None = None) -> list[dict]:
+    """[{variant, period, n, e, hi, flip_r, mode, why}] for the versions that pass `screen.invert`, best first.
+    `judged` (a list) gets every version the gate judged, passed or not (results/data/invert.csv, T-29), with
+    the flip worked out from the interval's top even when an earlier step stopped the gate."""
     from ..evidence import Sample, gate
     from ..strategy.invert import invertible
     by: dict[tuple[str, str], list[dict]] = {}
@@ -57,6 +62,13 @@ def strategy_candidates(root: Path, data: Path, cells: list[dict]) -> list[dict]
         else:
             cost = sum(n * x for n, x in n_cost) / max(1, sum(n for n, _ in n_cost))
         ver = g.test(Sample.trades(pts), family=v.split("@")[0], subject=f"invert:{v}", record=False, cost_r=cost)
+        if judged is not None:
+            hi = ver.num.get("hi")
+            flip = ver.num.get("flip_r")
+            if flip is None and hi is not None and cost is not None:
+                flip = -hi - 2 * cost
+            judged.append({"variant": v, "period": per, "mode": mode, "n": len(pts), "e": ver.num.get("e"), "hi": hi,
+                           "cost_r": cost, "flip_r": flip, "passed": bool(ver.passed), "why": ver.why})
         if ver.passed:
             out.append({"variant": v, "period": per, "n": len(pts), "e": ver.num.get("e"), "hi": ver.num.get("hi"),
                         "flip_r": ver.num.get("flip_r"), "mode": mode, "why": ver.why})
@@ -87,6 +99,20 @@ def formation_candidates(root: Path, data: Path) -> list[dict]:
         if ver.passed:
             out.append({"formation": f["id"], "n": int(n), "excess_atr": float(e), "hi": ver.num.get("hi")})
     return sorted(out, key=lambda x: x["excess_atr"])
+
+
+def judged_csv(rows: list[dict]) -> str:
+    """results/data/invert.csv: every version `screen.invert` judged, so a cloud session reads the numbers (T-29)."""
+    import csv
+    import io
+    buf = io.StringIO()
+    w = csv.writer(buf, lineterminator="\n")
+    w.writerow(INVERT_COLS)
+    for r in sorted(rows, key=lambda x: x["variant"]):
+        w.writerow([r["variant"], r["period"], r["mode"], r["n"],
+                    *("" if r[k] is None else f"{r[k]:.4f}" for k in ("e", "hi", "cost_r", "flip_r")),
+                    int(r["passed"]), r["why"]])
+    return buf.getvalue()
 
 
 def brief_line(strats: list[dict], forms: list[dict]) -> str:
