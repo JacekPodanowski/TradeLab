@@ -9,13 +9,13 @@ Excess = the move in the claimed direction vs the baseline, in ATR; q = Benjamin
 | [nas100_orb_breakout](nas100_orb_breakout.md) | needs_more_data | 2565 | +0.438 | [+0.093, +0.782] | 0.1043 | - | inconclusive: excess +0.44 ATR, q 0.104 |
 | [nas100_opening_gap_fill](nas100_opening_gap_fill.md) | needs_more_data | 1276 | -0.268 | [-0.816, +0.280] | 1.0000 | - | inconclusive: excess -0.27 ATR, q 1.000 |
 | [pwh_pwl_sweep_reversal](pwh_pwl_sweep_reversal.md) | needs_more_data | 5258 | +0.246 | [-0.043, +0.534] | 0.3199 | - | inconclusive: excess +0.25 ATR, q 0.320 |
-| [double_bottom_top](double_bottom_top.md) | needs_more_data | 4407 | +0.126 | [+0.019, +0.233] | 0.2311 | - | inconclusive: excess +0.13 ATR, q 0.231 |
+| [double_bottom_top](double_bottom_top.md) | needs_more_data | 4273 | +0.130 | [+0.039, +0.221] | 0.1094 | - | inconclusive: excess +0.13 ATR, q 0.109 |
 | [asian_range_judas_swing](asian_range_judas_swing.md) | needs_more_data | 9447 | +0.102 | [-0.013, +0.217] | 0.3673 | - | inconclusive: excess +0.10 ATR, q 0.367 |
 | [xtiusd_eia_reaction_continuation](xtiusd_eia_reaction_continuation.md) | needs_more_data | 373 | +0.062 | [-0.188, +0.313] | 0.8449 | - | inconclusive: excess +0.06 ATR, q 0.845 |
-| [fx_weekend_gap_fill](fx_weekend_gap_fill.md) | needs_more_data | 321 | -0.052 | [-1.394, +1.290] | 1.0000 | - | inconclusive: excess -0.05 ATR, q 1.000 |
+| [fx_weekend_gap_fill](fx_weekend_gap_fill.md) | needs_more_data | 321 | -0.054 | [-1.177, +1.069] | 0.9729 | - | inconclusive: excess -0.05 ATR, q 0.973 |
 | [month_end_fix_reversal](month_end_fix_reversal.md) | needs_more_data | 352 | -0.051 | [-0.243, +0.140] | 1.0000 | - | inconclusive: excess -0.05 ATR, q 1.000 |
 | [pdh_sweep_reversal](pdh_sweep_reversal.md) | needs_more_data | 26831 | +0.030 | [-0.048, +0.107] | 1.0000 | - | inconclusive: excess +0.03 ATR, q 1.000 |
-| [gold_pm_auction_move](gold_pm_auction_move.md) | needs_more_data | 1072 | +0.028 | [-0.101, +0.157] | 1.0000 | - | inconclusive: excess +0.03 ATR, q 1.000 |
+| [gold_pm_auction_move](gold_pm_auction_move.md) | needs_more_data | 1072 | +0.029 | [-0.079, +0.137] | 0.8741 | - | inconclusive: excess +0.03 ATR, q 0.874 |
 | [key_reversal_bar](key_reversal_bar.md) | needs_more_data | 1730 | +0.024 | [-0.072, +0.119] | 1.0000 | - | inconclusive: excess +0.02 ATR, q 1.000 |
 | [usdjpy_tokyo_fix_reversal](usdjpy_tokyo_fix_reversal.md) | needs_more_data | 1063 | +0.021 | [-0.141, +0.184] | 0.9979 | - | inconclusive: excess +0.02 ATR, q 0.998 |
 | [nas100_turn_of_month](nas100_turn_of_month.md) | needs_more_data | 108 | +0.017 | [-0.208, +0.243] | 1.0000 | - | inconclusive: excess +0.02 ATR, q 1.000 |
@@ -26,7 +26,7 @@ Excess = the move in the claimed direction vs the baseline, in ATR; q = Benjamin
 | [btc_weekend_monday_fade](btc_weekend_monday_fade.md) | rejected | 288 | -0.264 | [-0.467, -0.061] | 0.1323 | - | no edge: excess -0.26 ATR, 90% CI top -0.06 < 0.1 |
 | [asian_range_london_breakout](asian_range_london_breakout.md) | rejected | 13726 | -0.120 | [-0.221, -0.019] | 0.1715 | - | no edge: excess -0.12 ATR, 90% CI top -0.02 < 0.1 |
 | [nas100_last_half_hour_momentum](nas100_last_half_hour_momentum.md) | rejected | 6691 | -0.044 | [-0.102, +0.013] | 0.5521 | - | no edge: excess -0.04 ATR, 95% CI top +0.01 < 0.1 |
-| [engulfing_at_extreme](engulfing_at_extreme.md) | rejected | 32035 | -0.040 | [-0.072, -0.008] | 0.1891 | - | no edge: excess -0.04 ATR, 95% CI top -0.01 < 0.1 |
+| [engulfing_at_extreme](engulfing_at_extreme.md) | rejected | 32010 | -0.039 | [-0.066, -0.012] | 0.1021 | - | no edge: excess -0.04 ATR, 90% CI top -0.01 < 0.1 |
 | [inside_bar_breakout](inside_bar_breakout.md) | rejected | 103594 | -0.030 | [-0.045, -0.016] | 0.0017 | - | no edge: excess -0.03 ATR, 95% CI top -0.02 < 0.1 |
 | [london_fix_reversal](london_fix_reversal.md) | rejected | 5492 | +0.025 | [-0.037, +0.087] | 1.0000 | - | no edge: excess +0.02 ATR, 95% CI top +0.09 < 0.1 |
 | [nr7_breakout](nr7_breakout.md) | rejected | 139211 | -0.024 | [-0.036, -0.013] | 0.0011 | - | no edge: excess -0.02 ATR, 95% CI top -0.01 < 0.1 |

@@ -25,13 +25,14 @@ claim: {horizon: "1h", direction: with, move_atr: 0.5}
 status: needs_more_data
 results:
   tested: '2026-10-01'
+  study_v: 2
   period: 2016-04 .. 2026-04
   events: 1072
-  excess_atr: 0.028
-  ci95: [-0.101, 0.157]
-  p: 0.66672
-  q: 1.0
+  excess_atr: 0.029
+  ci: [-0.079, 0.137]
+  p: 0.65915
+  q: 0.8741
   hit: 0.812
   baseline_hit: 0.78
-  why: 'inconclusive: excess +0.03 ATR, q 1.000'
+  why: 'inconclusive: excess +0.03 ATR, q 0.874'
   report: results/formations/gold_pm_auction_move.md

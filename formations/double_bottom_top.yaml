@@ -26,13 +26,14 @@ claim: {horizon_bars: 20, direction: with, move_atr: 1.5}
 status: needs_more_data
 results:
   tested: '2026-10-01'
+  study_v: 2
   period: 2016-04 .. 2026-04
-  events: 4407
-  excess_atr: 0.126
-  ci95: [0.019, 0.233]
-  p: 0.02069
-  q: 0.2311
-  hit: 0.611
-  baseline_hit: 0.594
-  why: 'inconclusive: excess +0.13 ATR, q 0.231'
+  events: 4273
+  excess_atr: 0.13
+  ci: [0.039, 0.221]
+  p: 0.01927
+  q: 0.1094
+  hit: 0.61
+  baseline_hit: 0.593
+  why: 'inconclusive: excess +0.13 ATR, q 0.109'
   report: results/formations/double_bottom_top.md
