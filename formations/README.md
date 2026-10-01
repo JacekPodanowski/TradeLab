@@ -10,7 +10,7 @@ id: pdh_sweep_reversal                 # [a-z0-9_]+, equals the file name
 name: Previous-day high/low sweep and reversal
 kind: reversal                         # reversal | continuation | breakout | timing | flow
 source:
-  type: paper                          # paper | book | lead | practitioner | discovered
+  type: paper                          # paper | book | lead | practitioner | discovered | inverted (written by the Formationer)
   ref: "Author (year), title"          # citation
   link: https://...                    # links and summaries only, no PDFs
   summary: >
@@ -47,6 +47,7 @@ results:                               # written by the Formationer only, with s
   baseline_hit: 0.739                  # ... and the baseline's share
   backtest: {trades: 713, e_r: -0.492, ci95: [-0.56, -0.424], pf: 0.29, total_r: -350.6}   # only with an edge
   why: "edge +0.62 ATR (q 0.013) doesn't pay: -0.49R after costs"
+  # inverse: {id, status, file}        # when the market moved AGAINST the claim: its inverse was tested (below)
   report: results/formations/<id>.md
 ```
 
@@ -56,3 +57,8 @@ Rules:
 - One idea per file. The claim is specific enough to be wrong.
 - Every occurrence counts against the baseline (random moments at the same hour and regime).
 - The multiple-testing total includes every formation and every discovery candidate ever tested.
+
+## Inverses
+
+When a formation's market moves clearly **against** its claim (the event study passes `decide.formation` on the negated excess), the Formationer marks it `rejected` ("moves the other way") and tests its **inverse** in the same step: the same detection and horizon with `claim.direction` reversed, as a trade after costs. It writes `formations/<id>_inverse.yaml` (`source.type: inverted`, `results.inverted_from`) with that verdict. Don't edit an inverse: change the original; the inverse is rewritten whenever the original is tested, and retired if a re-test no longer shows the move. It is never tested on its own (the original's two-sided p-value is its test, so the FDR total doesn't grow).
+

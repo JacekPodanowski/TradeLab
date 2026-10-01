@@ -38,10 +38,21 @@ def write_report(root: Path, f: dict, status: str, results: dict, extra: dict | 
         lines += ["The test failed before any number: see the error above and the research worker's log."]
         out.write_text("\n".join(lines) + "\n", encoding="utf-8")
         return out
+    if extra.get("inverse_of"):                                     # written with its original (run.write_inverse)
+        o, ci = extra["inverse_of"], results.get("ci") or [None, None]
+        lines += ["## How it was tested", "",
+                  f"Together with [{o}]({o}.md), on the same events and baseline with the claim reversed, so its event "
+                  f"study is that one's, negated: {results.get('events')} events, excess {_n(results.get('excess_atr'))} ATR, "
+                  f"90% CI [{_n(ci[0])}, {_n(ci[1])}], p {_p(results.get('p'))}, BH q {_p(results.get('q'))} (the same "
+                  "trial: its p-value is two-sided, so the inverse adds no test to the FDR total)."]
+        _backtest(lines, extra.get("backtest"), c)
+        out.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        return out
     m, ev = extra["main"], extra["events"]
     lines += ["## Event study", "",
               "Excess = the move to the horizon's close in the claimed direction, in ATR, minus the baseline's move "
-              "(bars of the same track at the same local hour and ATR tercile of that hour in the year). Day-clustered errors.", "",
+              "(bars of the same track at the same local hour and ATR tercile of that hour over the previous 60 trading "
+              "days, earlier bars only). Day-clustered errors.", "",
               "| group | events | days | excess ATR | 90% CI | p |", "|---|---|---|---|---|---|",
               _row("**all**", m)]
     for key in ("by_regime", "by_side", "by_half", "by_track"):
@@ -56,23 +67,32 @@ def write_report(root: Path, f: dict, status: str, results: dict, extra: dict | 
               "the untested at p = 1).",
               f"Detected on {ev.signals} bars of {ev.bars}; {m['n']} events after the no-overlap rule"
               + (f"; {ev.no_base} left out (too few baseline bars in their stratum)" if ev.no_base else "") + "."]
-    bt = extra.get("backtest")
-    lines += ["", "## Mini-backtest", ""]
-    if bt is None:
-        lines.append("Not run: the event study shows no edge that passes FDR.")
+    if extra.get("inverse"):
+        inv = extra["inverse"][0]["id"]
+        lines += ["", "## Mini-backtest", "",
+                  f"Not run for this claim: the market moves the other way. The inverse was tested as a trade: "
+                  f"[{inv}]({inv}.md) ({extra['inverse'][1]})."]
     else:
-        s = bt["summary"]
-        pf = "-" if s["pf"] is None else f"{s['pf']:.2f}"
-        lines += [f"The claim as a trade (1-ATR stop, target {c['move_atr']} ATR, closed at the horizon), after costs: "
-                  f"{s['n']} trades, E {_n(s['e'])}R, 90% CI {_ci({'ci_lo': s['ci_lo'], 'ci_hi': s['ci_hi']})}, "
-                  f"PF {pf}, total {s['total_r']:+.1f}R.", "",
-                  "| track | trades | R | PF | skipped | data |", "|---|---|---|---|---|---|"]
-        for cell in bt["cells"]:
-            lines.append(f"| {cell['track']} | {cell['trades']} | {_n(cell['r'], 1)} | {cell['pf'] or '-'} | "
-                         f"{cell['skipped']} | {cell['data_warning'] or 'ok'} |")
+        _backtest(lines, extra.get("backtest"), c)
     lines += ["", f"_Run time {extra['seconds']:.0f} s._"]
     out.write_text("\n".join(lines) + "\n", encoding="utf-8")
     return out
+
+
+def _backtest(lines: list[str], bt: dict | None, c: dict) -> None:
+    lines += ["", "## Mini-backtest", ""]
+    if bt is None:
+        lines.append("Not run: the event study shows no edge that passes FDR.")
+        return
+    s = bt["summary"]
+    pf = "-" if s["pf"] is None else f"{s['pf']:.2f}"
+    lines += [f"The claim as a trade (1-ATR stop, target {c['move_atr']} ATR, closed at the horizon), after costs: "
+              f"{s['n']} trades, E {_n(s['e'])}R, 90% CI {_ci({'ci_lo': s['ci_lo'], 'ci_hi': s['ci_hi']})}, "
+              f"PF {pf}, total {s['total_r']:+.1f}R.", "",
+              "| track | trades | R | PF | skipped | data |", "|---|---|---|---|---|---|"]
+    for cell in bt["cells"]:
+        lines.append(f"| {cell['track']} | {cell['trades']} | {_n(cell['r'], 1)} | {cell['pf'] or '-'} | "
+                     f"{cell['skipped']} | {cell['data_warning'] or 'ok'} |")
 
 
 def write_index(root: Path, data: Path | None = None) -> Path:
