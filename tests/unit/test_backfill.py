@@ -134,6 +134,10 @@ def test_failed_cell_retried_once_then_waits(tmp_path):
     assert c in bf.queue(NOW)
     bf.entry(c).update(attempts=2)
     assert c not in bf.queue(NOW)
+    bf.code = "b829aca"                                  # new code since it failed: one more try
+    assert c in bf.queue(NOW)
+    bf.entry(c).update(attempts=3, code="b829aca")       # failed again on this code: waits for the next
+    assert c not in bf.queue(NOW)
 
 
 def test_cell_runs_resumes_from_checkpoint_and_writes_result(tmp_path):

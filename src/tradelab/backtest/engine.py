@@ -117,6 +117,8 @@ class BackfillEngine:
         data = {x: _series(x, rows, _spreads(rows, c.spread, e)) for x, rows in s["bars"].items()}
         main = data[tf]
         try:
+            if any(len(v) == 0 for v in data.values()):            # months before the symbol's first bar (BTC, XTI 10Y)
+                raise InsufficientData("no bars yet")
             track.prepare(data)
             ready = True
         except InsufficientData:

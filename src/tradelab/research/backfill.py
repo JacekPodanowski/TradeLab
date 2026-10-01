@@ -45,6 +45,7 @@ from typing import Callable, Protocol
 import yaml
 
 from ..analyzer.stats import Z
+from ..codeversion import code_commit
 from ..sync.client import TraderError, TraderUnreachable
 
 log = logging.getLogger("tradelab.backfill")
@@ -272,9 +273,14 @@ class Backfill:
         self.lock = threading.Lock()
         self.batch_cache = None                         # run_batch's bar cache in one process (tests); None = the Lab's
         self.state = self._load()
+        self.code = code_commit(self.root)              # a cell that failed twice gets one more try on new code
         for e in self.state["cells"].values():          # a batch cut off (a restart, new code): queued again
             if e.pop("batch", None) and e.get("state") == "running":
                 e.update(state="empty", period_start=None, period_end=None, checkpoint=0, engine_state=None)
+
+    def may_retry(self, e: dict) -> bool:
+        """A failed cell runs again: twice, then once more each time the code changes (a fix may have landed)."""
+        return e.get("attempts", 0) < 2 or (e.get("code") or "") != self.code
 
     # ---------------- state ----------------
     def _load(self) -> dict:
@@ -354,7 +360,7 @@ class Backfill:
                 k = (0, 0)
             elif s in ("empty", "stale"):
                 k = (1, pr.index(c.row)) if p == 0 and c.row in pr else (2 + p, 0)
-            elif s == "failed" and e.get("attempts", 0) < 2:
+            elif s == "failed" and self.may_retry(e):
                 k = (6, 0)
             else:
                 continue
@@ -424,7 +430,7 @@ class Backfill:
             return "no-source"
         except (TraderUnreachable, TraderError) as err:            # the Trader is away: not the cell's fault
             if isinstance(err, TraderError) and err.status not in (502, 503, 504):
-                e.update(state="failed", error=f"Trader refused: {err}"[:300], attempts=e.get("attempts", 0) + 1)
+                e.update(state="failed", error=f"Trader refused: {err}"[:300], attempts=e.get("attempts", 0) + 1, code=self.code)
                 self.save()
                 return "failed"
             e.update(state="paused", reason=f"bar source unavailable: {err}"[:300])
@@ -432,7 +438,7 @@ class Backfill:
             return "waiting"
         except Exception as err:                                     # one bad cell must not stop the queue
             log.exception("backfill %s failed", cell.key)
-            e.update(state="failed", error=f"{type(err).__name__}: {err}"[:300], attempts=e.get("attempts", 0) + 1)
+            e.update(state="failed", error=f"{type(err).__name__}: {err}"[:300], attempts=e.get("attempts", 0) + 1, code=self.code)
             self.save()
             return "failed"
 
@@ -511,7 +517,7 @@ class Backfill:
                 out[c.key] = "waiting"                           # fault; next time alone, with run_cell's handling
             else:
                 log.warning("backfill %s failed: %s", c.key, res)
-                e.update(state="failed", error=str(res)[:300], attempts=e.get("attempts", 0) + 1)
+                e.update(state="failed", error=str(res)[:300], attempts=e.get("attempts", 0) + 1, code=self.code)
                 out[c.key] = "failed"
         self.save()
         return out
@@ -525,7 +531,7 @@ class Backfill:
                 continue
             e = self.state["cells"].get(c.key) or {}
             s = self.status(c, now)
-            redoing = e.get("previous") and s not in ("done", "skipped") and not (s == "failed" and e.get("attempts", 0) >= 2)
+            redoing = e.get("previous") and s not in ("done", "skipped") and not (s == "failed" and not self.may_retry(e))
             left += bool(self.old_costs(e) or redoing)
         return left
 
