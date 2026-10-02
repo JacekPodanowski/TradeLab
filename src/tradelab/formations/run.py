@@ -55,6 +55,13 @@ MIN_EVENTS = MIN_TRADES          # 100 (docs/EVOLUTION.md)
 MIN_EFFECT = 0.1                 # ATR (the same bound as decide.formation_no_edge in control/evidence.yaml)
 WARMUP_DAYS = 400                # loaded before the period for every track (one memo key per symbol)
 LOCK_STALE_S = 6 * 3600          # a lock older than this was left by a dead process
+# The cost-aware bracket (I-015, owner 2026-10-02): an edge that passed decide.formation but whose 1-ATR trade
+# doesn't pay is traded once more with a stop of BRACKET_COST_X x its round-trip costs (in ATR), between
+# BRACKET_MIN_ATR and BRACKET_MAX_ATR: fixed in advance, one extra test (counted), never a sweep.
+BRACKET_COST_X = 5.0
+BRACKET_MIN_ATR = 1.5            # narrower than this is the same test as the 1-ATR one: not run
+BRACKET_MAX_ATR = 4.0
+RANK = {"rejected": 0, "needs_more_data": 1, "confirmed": 2}
 
 
 class Stopped(Exception):
@@ -98,6 +105,13 @@ def outdated(f: dict) -> bool:
     return f.get("status") not in ("untested", "testing") and bool(res) and int(res.get("study_v") or 1) < STUDY_V
 
 
+def needs_bracket(f: dict) -> bool:
+    """A verdict whose 1-ATR trade was tested before the cost-aware bracket (I-015): it gets that one extra
+    backtest, not a new event study (which would add a test to the FDR count for nothing)."""
+    bt = (f.get("results") or {}).get("backtest") or {}
+    return bool(bt) and "bracket" not in bt and f.get("status") not in ("untested", "testing", "confirmed")
+
+
 def inverted(f: dict) -> bool:
     """A formation the Formationer wrote as another's inverse: tested only with its original."""
     return (f.get("source") or {}).get("type") == "inverted"
@@ -116,7 +130,8 @@ def pick(root: Path) -> Path | None:
         for f, p in items:
             if f.get("status") == want:
                 return p
-    return next((p for f, p in items if outdated(f)), None)
+    old = next((p for f, p in items if outdated(f)), None)
+    return old or next((p for p in files(root) if needs_bracket(load(p))), None)   # inverses too
 
 
 def step(root: Path, data: Path, cache=None, stop: threading.Event | None = None, now: datetime | None = None,
@@ -146,6 +161,9 @@ def _step(root: Path, data: Path, cache, stop, now, period, backtest) -> str | N
     if path is None:
         return None
     f = load(path)
+    if f["status"] not in ("testing", "untested") and not outdated(f) and needs_bracket(f):
+        return _bracket_step(root, data, path, f, cache, stop or threading.Event(), now or datetime.now(UTC), period,
+                             backtest)
     prev = "untested" if f["status"] == "testing" else f["status"]
     write_verdict(path, "testing", f.get("results"))
     try:
@@ -170,6 +188,50 @@ def _step(root: Path, data: Path, cache, stop, now, period, backtest) -> str | N
     write_inverse(root, f, extra, now or datetime.now(UTC))
     write_index(root, data)
     return f"{f['id']}: {status} ({results['why']})"
+
+
+def _bracket_step(root: Path, data: Path, path: Path, f: dict, cache, stop, now: datetime, period: str,
+                  backtest) -> str:
+    """The cost-aware bracket for a verdict from before it (I-015): the 1-ATR trade again (for its costs, not
+    judged again), then the bracket's trade, judged; the better verdict counts."""
+    if cache is None:
+        from ..backtest.run import default_cache
+        cache = default_cache(root, data)
+    res = dict(f.get("results") or {})
+    start, end = period_range(period, now)
+    tracks = [(s, tf) for s in f["market"]["symbols"] for tf in f["market"]["timeframes"]]
+    try:
+        bt = mini_backtest(f, tracks, start, end, cache, stop, backtest)
+        w = bracket_atr(bt.get("cost_atr"))
+        status, why, br = f["status"], res.get("why", ""), None
+        if w is not None:
+            head = f"edge {_f(res.get('excess_atr'))} ATR (q {_f(res.get('q'), 3)})"
+            wbt = mini_backtest(f, tracks, start, end, cache, stop, backtest, stop_atr=w)
+            wstatus, wwhy = trade_verdict(root, data, wbt, f"{head}, with a {w:g}-ATR stop", f"{f['id']}~bracket")
+            s = wbt["summary"]
+            br = {"stop_atr": w, "cost_atr": _r(bt["cost_atr"], 3), "trades": s["n"], "e_r": _r(s["e"], 3),
+                  "ci": [_r(s["ci_lo"], 3), _r(s["ci_hi"], 3)], "pf": _r(s["pf"], 2), "total_r": _r(s["total_r"], 1),
+                  "status": wstatus}
+            if RANK[wstatus] > RANK.get(status, 0):
+                status, why = wstatus, wwhy
+            else:
+                why = f"{why}; with a {w:g}-ATR stop {_f(s['e'])}R"
+    except Stopped:
+        return f"{f['id']}: paused"
+    res["backtest"] = {**res.get("backtest", {}), "cost_atr": _r(bt["cost_atr"], 3) if bt.get("cost_atr") else None,
+                       "bracket": br or "not needed"}
+    res["why"] = why
+    write_verdict(path, status, res)
+    orig = res.get("inverted_from")
+    if inverted(f) and orig and (root / "formations" / f"{orig}.yaml").exists():
+        op = root / "formations" / f"{orig}.yaml"
+        o = load(op)
+        ores = dict(o.get("results") or {})
+        if isinstance(ores.get("inverse"), dict) and ores["inverse"].get("status") != status:
+            ores["inverse"] = {**ores["inverse"], "status": status}
+            write_verdict(op, o["status"], ores)
+    write_index(root, data)
+    return f"{f['id']}: bracket {br['stop_atr'] if br else '-'} ATR → {status} ({why})"
 
 
 def evaluate(root: Path, data: Path, f: dict, cache, stop: threading.Event, now: datetime, period: str,
@@ -203,7 +265,7 @@ def evaluate(root: Path, data: Path, f: dict, cache, stop: threading.Event, now:
                                                    trial_id=trial["id"], extra_m=never)
     q = ver.num.get("q")
 
-    bt = inverse = None
+    bt = inverse = br = None
     failed = ver.steps[-1]["method"] if not ver else None
     against = None
     if failed == "mean" and main["mean"] < 0:                       # does it move the other way? (the same trial)
@@ -215,17 +277,16 @@ def evaluate(root: Path, data: Path, f: dict, cache, stop: threading.Event, now:
         status, why = "needs_more_data", f"{main['n']} events < {MIN_EVENTS}"
     elif against:
         inv = inverse_doc(f, now)
-        ibt = mini_backtest(inv, tracks, start, end, cache, stop, backtest)
-        istatus, iwhy = trade_verdict(root, data, ibt, f"edge {_f(-main['mean'])} ATR (q {_f(q, 3)})", inv["id"])
+        ibt, istatus, iwhy, ibr = trade_test(root, data, inv, tracks, start, end, cache, stop, backtest,
+                                             f"edge {_f(-main['mean'])} ATR (q {_f(q, 3)})", inv["id"])
+        ibt["bracket"] = ibr
         status = "rejected"
         why = f"moves the other way: excess {_f(main['mean'])} ATR (q {_f(q, 3)}); the inverse {inv['id']}: {istatus}"
-        s = ibt["summary"]
         inverse = (inv, istatus, {
             "tested": f"{now:%Y-%m-%d}", "study_v": STUDY_V, "inverted_from": f["id"],
             "period": f"{start:%Y-%m} .. {end:%Y-%m}", "events": main["n"], "excess_atr": _r(-main["mean"], 3),
             "ci": [_r(-main["ci_hi"], 3), _r(-main["ci_lo"], 3)], "p": _r(main["p"], 5), "q": _r(q, 4),
-            "backtest": {"trades": s["n"], "e_r": _r(s["e"], 3), "ci": [_r(s["ci_lo"], 3), _r(s["ci_hi"], 3)],
-                         "pf": _r(s["pf"], 2), "total_r": _r(s["total_r"], 1)},
+            "backtest": _bt_results(ibt, ibr),
             "why": iwhy, "report": f"results/formations/{inv['id']}.md"}, ibt)
     elif not ver:
         if gate("decide.formation_no_edge", root, data).test(sample, family=POOL, subject=f["id"], record=False):
@@ -233,8 +294,8 @@ def evaluate(root: Path, data: Path, f: dict, cache, stop: threading.Event, now:
         else:
             status, why = "needs_more_data", f"inconclusive: excess {_f(main['mean'])} ATR, q {_f(q, 3)}"
     else:
-        bt = mini_backtest(f, tracks, start, end, cache, stop, backtest)
-        status, why = trade_verdict(root, data, bt, f"edge {_f(main['mean'])} ATR (q {_f(q, 3)})", f["id"])
+        bt, status, why, br = trade_test(root, data, f, tracks, start, end, cache, stop, backtest,
+                                         f"edge {_f(main['mean'])} ATR (q {_f(q, 3)})", f["id"])
 
     claim = f["claim"]
     results = {"tested": f"{now:%Y-%m-%d}", "study_v": STUDY_V, "period": f"{start:%Y-%m} .. {end:%Y-%m}", "events": main["n"],
@@ -245,9 +306,8 @@ def evaluate(root: Path, data: Path, f: dict, cache, stop: threading.Event, now:
     if claim.get("probability") is not None:
         results["claimed_hit"] = claim["probability"]
     if bt is not None:
-        s = bt["summary"]
-        results["backtest"] = {"trades": s["n"], "e_r": _r(s["e"], 3), "ci": [_r(s["ci_lo"], 3), _r(s["ci_hi"], 3)],
-                               "pf": _r(s["pf"], 2), "total_r": _r(s["total_r"], 1)}
+        results["backtest"] = _bt_results(bt, br)
+        bt["bracket"] = br
     results["why"] = why
     results["report"] = f"results/formations/{f['id']}.md"
     extra = {"main": main, "hits": hits, "q": q, "m": m_total, "tracks": per_track, "events": ev,
@@ -304,12 +364,15 @@ def write_inverse(root: Path, f: dict, extra: dict | None, now: datetime) -> Non
         write_verdict(path, "rejected", results)
 
 
-def mini_backtest(f: dict, tracks, start: datetime, end: datetime, cache, stop: threading.Event, backtest=None) -> dict:
-    """The claim as a trade on every track, after costs; the trades pooled and clustered by their exit day."""
+def mini_backtest(f: dict, tracks, start: datetime, end: datetime, cache, stop: threading.Event, backtest=None,
+                  stop_atr: float = 1.0) -> dict:
+    """The claim as a trade on every track, after costs; the trades pooled and clustered by their exit day.
+    `cost_atr` = the round-trip costs per trade in ATR (cost in R x the stop in ATR), for the bracket (I-015)."""
     if backtest is None:
         from ..backtest.run import backtest
-    doc = trade_doc(f)
+    doc = trade_doc(f, stop_atr)
     rs, days, cells = [], [], []
+    cost, n_cost = 0.0, 0
     for sym, tf in tracks:
         if stop.is_set():
             raise Stopped()
@@ -324,7 +387,51 @@ def mini_backtest(f: dict, tracks, start: datetime, end: datetime, cache, stop: 
             days += [f"{sym}{tf}{i}" for i in range(len(out.get("trades_r") or []))]
         cells.append({"track": f"{sym}@{tf}", "trades": out.get("trades"), "r": out.get("r"), "pf": out.get("pf"),
                       "skipped": out.get("skipped"), "data_warning": out.get("data_warning")})
-    return {"summary": summarize(rs, days), "cells": cells, "rs": rs, "days": days}
+        if out.get("cost_r") is not None and out.get("trades"):
+            cost += float(out["cost_r"]) * int(out["trades"])
+            n_cost += int(out["trades"])
+    return {"summary": summarize(rs, days), "cells": cells, "rs": rs, "days": days, "stop_atr": stop_atr,
+            "cost_atr": cost / n_cost * stop_atr if n_cost else None}
+
+
+def bracket_atr(cost_atr: float | None) -> float | None:
+    """The cost-aware stop in ATR (I-015), or None when it wouldn't differ from the 1-ATR test."""
+    if not cost_atr:
+        return None
+    w = min(BRACKET_MAX_ATR, BRACKET_COST_X * cost_atr)
+    return round(w, 2) if w >= BRACKET_MIN_ATR else None
+
+
+def trade_test(root: Path, data: Path, f: dict, tracks, start: datetime, end: datetime, cache, stop, backtest,
+               head: str, subject: str) -> tuple[dict, str, str, dict | None]:
+    """The claim as a trade (1-ATR stop) and, when that doesn't confirm it, once more with the cost-aware stop.
+    Returns (the 1-ATR backtest, status, why, the bracket's numbers or None). The better verdict counts."""
+    bt = mini_backtest(f, tracks, start, end, cache, stop, backtest)
+    status, why = trade_verdict(root, data, bt, head, subject)
+    if status == "confirmed":
+        return bt, status, why, None
+    w = bracket_atr(bt.get("cost_atr"))
+    if w is None:
+        return bt, status, why, None
+    wbt = mini_backtest(f, tracks, start, end, cache, stop, backtest, stop_atr=w)
+    wstatus, wwhy = trade_verdict(root, data, wbt, f"{head}, with a {w:g}-ATR stop", f"{subject}~bracket")
+    s = wbt["summary"]
+    br = {"stop_atr": w, "cost_atr": _r(bt["cost_atr"], 3), "trades": s["n"], "e_r": _r(s["e"], 3),
+          "ci": [_r(s["ci_lo"], 3), _r(s["ci_hi"], 3)], "pf": _r(s["pf"], 2), "total_r": _r(s["total_r"], 1),
+          "status": wstatus}
+    if RANK[wstatus] > RANK[status]:
+        return bt, wstatus, wwhy, br
+    return bt, status, f"{why}; with a {w:g}-ATR stop {_f(s['e'])}R", br
+
+
+def _bt_results(bt: dict, bracket: dict | None) -> dict:
+    s = bt["summary"]
+    out = {"trades": s["n"], "e_r": _r(s["e"], 3), "ci": [_r(s["ci_lo"], 3), _r(s["ci_hi"], 3)],
+           "pf": _r(s["pf"], 2), "total_r": _r(s["total_r"], 1)}
+    if bt.get("cost_atr") is not None:
+        out["cost_atr"] = _r(bt["cost_atr"], 3)
+    out["bracket"] = bracket or "not needed"
+    return out
 
 
 # ---------------- helpers ----------------

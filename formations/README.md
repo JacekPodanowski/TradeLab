@@ -60,5 +60,7 @@ Rules:
 
 ## Inverses
 
+**The cost-aware stop** (I-015, 2026-10-02): an edge whose claim, traded with a 1-ATR stop, doesn't confirm is traded once more with a stop of 5 × its round-trip costs in ATR (between 1.5 and 4 ATR; fixed in advance, one extra test, the better verdict counts). On M5 a 1-ATR stop is often smaller than the costs, so this tests the claim, not the stop size. The file's `results.backtest` keeps both: `cost_atr` and `bracket` (`not needed` when the costs are small).
+
 When a formation's market moves clearly **against** its claim (the event study passes `decide.formation` on the negated excess), the Formationer marks it `rejected` ("moves the other way") and tests its **inverse** in the same step: the same detection and horizon with `claim.direction` reversed, as a trade after costs. It writes `formations/<id>_inverse.yaml` (`source.type: inverted`, `results.inverted_from`) with that verdict. Don't edit an inverse: change the original; the inverse is rewritten whenever the original is tested, and retired if a re-test no longer shows the move. It is never tested on its own (the original's two-sided p-value is its test, so the FDR total doesn't grow).
 

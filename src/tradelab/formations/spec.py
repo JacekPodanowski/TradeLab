@@ -70,12 +70,14 @@ def trade_sides(f: dict) -> dict[str, str]:
     return {side: OPPOSITE[side] if flip else side for side in f["detect"]}
 
 
-def trade_doc(f: dict) -> dict:
+def trade_doc(f: dict, stop_atr: float = 1.0) -> dict:
+    """The claim as a trade: a `stop_atr`-ATR stop (1 by default; wider for the cost-aware bracket, I-015), the
+    claimed move as the target, closed at the horizon."""
     d = _base(f, f"formation_{f['id']}_trade", "Formation mini-backtest (the Formationer): its claim as a trade.")
     d["open"] = {trade: {"trigger": f["detect"][side], "order": {"type": "market"}}
                  for side, trade in trade_sides(f).items()}
     dur, bars = horizon(f)
-    close = {"stop_loss": {"atr": 1.0}, "take_profit": {"atr": float(f["claim"]["move_atr"])}}
+    close = {"stop_loss": {"atr": float(stop_atr)}, "take_profit": {"atr": float(f["claim"]["move_atr"])}}
     close.update({"time_exit": dur} if dur else {"time_exit_bars": bars})
     d["close"] = close
     return d

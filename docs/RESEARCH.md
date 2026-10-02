@@ -8,7 +8,7 @@ Everything the Lab does in its free time. The statistics rules for changing stra
 - Pause it for a set time on the panel's **Research** page (1 h, 3 h, 8 h, until hh:mm, "meditation" 2 h) or with `tradelab research off --for 3h`.
 - Quiet windows (e.g. Mon–Fri 09:00–16:00 off) and one-off windows live in `control/research.yaml`; every change there is committed.
 - Rule order: override > one-off window > recurring window > default. Windows may cross midnight; DST is handled.
-- **In turn** (`src/tradelab/research/worker.py`): one backfill cell, one [research job](#research-jobs) (to its end), one evolver step (`tradelab.evolver.step`), one Formationer step (`tradelab.formations.step`), then again. A step with nothing to do is asked again after 10 minutes; the evolver and the Formationer are imported lazily. OFF pauses the running step at its next checkpoint.
+- **In turn** (`src/tradelab/research/worker.py`): one backfill cell, one [research job](#research-jobs) (to its end), one evolver step (`tradelab.evolver.step`), one Formationer step (`tradelab.formations.step`), the evidence calibrator (weekly) and the **bar data check** (weekly, `research/datacheck.py`: broken bars, wick spikes and minute-to-minute jumps in the M1 cache → `results/DATA.md`, report only, only changed months read again; tools audit A-13), then again. A step with nothing to do is asked again after 10 minutes; the evolver and the Formationer are imported lazily. OFF pauses the running step at its next checkpoint.
 - **ON or OFF:** the [hourly top-up](#bar-data-m1-is-the-base) of the bar cache and the stale-data check run anyway (a few small requests an hour).
 
 ## Formations

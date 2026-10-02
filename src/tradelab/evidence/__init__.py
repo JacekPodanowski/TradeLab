@@ -17,6 +17,7 @@ from .config import Config, EvidenceError
 from .gates import Gate, Sample, Verdict, config, gate
 from .ledger import Ledger
 
-EVIDENCE_V = 1          # the decision rules' version: a search measured under other rules is run again (like costs_v)
+EVIDENCE_V = 2          # the decision rules' version: a search measured under other rules is run again (like costs_v)
+                        # 2: the evolver's minimum effect 0.15 → 0.10R (owner, 2026-10-02)
 
 __all__ = ["EVIDENCE_V", "Config", "EvidenceError", "Gate", "Ledger", "Sample", "Verdict", "config", "gate"]

@@ -27,22 +27,6 @@ The Manager (TradeLab's AI) writes ideas here for making TradeLab better: automa
 **Your decision:** PROPOSED
 -->
 
-### I-015 · 2026-10-02 · BIG · PROPOSED
-
-**Problem:** the Formationer's mini-backtest trades a formation with a 1-ATR stop on its own timeframe. On M5 the round-trip costs are a large part of 1 ATR (USDJPY ≈ 0.5 M5-ATR), so a formation with a real edge loses anyway: in the first full pass (T-12) the two strongest edges, usdjpy_gotobi_prefix_rise (+0.60 ATR, 713 events, q 0.005) and nas100_orb_breakout (+0.44 ATR, q 0.075), lost −0.50R and −0.14R a trade (PF 0.29 for gotobi). We test the stop size, not the claim.
-
-**Proposal:** a cost-aware bracket in the mini-backtest: the stop is at least k × the round-trip cost (k from control/evidence.yaml with bounds, e.g. 5), the target keeps the formation's R multiple, and the result is reported beside today's 1-ATR one. Only formations whose event study already passed decide.formation get it, so it adds no test to the FDR count for the event study; the bracket choice is fixed in advance (one k, not a sweep), so it isn't a search.
-
-**Benefit:** a real edge on a short timeframe is judged on whether it can pay its costs at a sensible stop, not on an arbitrary 1 ATR; the two M5 edges get a fair second look.
-
-**Effort:** S · **Risk:** medium: a wider stop is a second backtest of the same formation (a mild multiple-test; one fixed k keeps it to one); the costs are our model's (A-02, cautious). · **Touches:** `formations/run.py` (mini_backtest, trade_verdict), `control/evidence.yaml` (k with bounds), formations/README.md
-
-**Po ludzku (PL):** **Co jest nie tak:** sprawdzamy formacje z bardzo ciasnym stop-lossem (1 ATR na wykresie 5-minutowym), a przy tak małym stopie koszty transakcji zjadają każdy zysk; dwie formacje z prawdziwą przewagą (jen w dni gotobi, wybicie otwarcia NAS100) wychodzą przez to na minus. **Co proponuję:** dodatkowy test z szerszym stopem, ustalonym z góry jako wielokrotność kosztów, obok obecnego. **Co grozi, jeśli nic nie zrobimy:** odrzucimy dobre pomysły tylko przez zły rozmiar stopu. **Co może pójść źle przy zmianie:** każdy dodatkowy test to szansa na przypadkowy wynik, dlatego tylko jeden, z góry ustalony wariant i tylko dla formacji, które już przeszły test statystyczny. **Co zyskujemy:** uczciwą ocenę, czy przewaga formacji pokrywa koszty.
-
-**Your decision:** PROPOSED
-
----
-
 ## Ideas for later
 
 Not proposals yet: moved from TODO.md on 2026-09-30. When one becomes worth building, write it up under **Open** as `PROPOSED`.
@@ -61,6 +45,9 @@ Not proposals yet: moved from TODO.md on 2026-09-30. When one becomes worth buil
 2026-10-04 · I-001 · BIG · REJECTED · separate news-calendar service (you: "later, after Phase 3")
 -->
 
+2026-10-02 · I-015 · BIG · APPROVED → DONE · (owner: "I approve any improvements to formation testing") a cost-aware bracket: an edge whose 1-ATR trade doesn't confirm is traded once more with a stop of 5 × its round-trip costs (1.5–4 ATR), fixed in advance, the better verdict counts; older verdicts get only this backtest, no new event study
+2026-10-02 · evolver minimum effect · DECIDED (owner: "+0.1 is good enough") · decide.evolver_finding's min_effect_r 0.15 → 0.10R; the rules' version EVIDENCE_V 2, so every family is searched again (cached backtests reused)
+2026-10-02 · A-13 bar check · DONE (owner: research improvements without real risk) · weekly suspect-bar report results/DATA.md (broken bars, wick spikes, jumps), report only
 2026-10-01 · I-012 · BIG · APPROVED → DONE · the strategy inverter (T-22): `screen.invert` on the BRIEF's INVERT line, `tradelab strategy invert` (an `_inv` family, origin invert, counted in the ledger); formations get their inverse tested by the Formationer (T-42); every judged version in results/data/invert.csv (T-43)
 2026-09-30 · I-011 · BIG · SUPERSEDED · the paired-difference evidence rule became tier 2 of the evidence system (docs/EVIDENCE.md, T-16 to T-20)
 2026-10-01 · I-013 · BIG · APPROVED → DONE · (the owner: "do it so it is done professional way", with the backfill rerun) the Formationer's regime is the ATR tercile among the same hour's bars of the previous 60 trading days, earlier bars only; verdicts of the year-tercile study are tested again (`study_v`), each a new FDR trial (T-39; A-12 done). Not built: the optional H4 trend dimension

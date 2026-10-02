@@ -54,7 +54,7 @@ gates:
   decide.evolver_finding:               # a change worth keeping, vs the parent on the same days
     tier: decide
     steps:
-      - {method: paired, min_effect_r: {value: 0.15, min: 0.05, max: 0.30}}
+      - {method: paired, min_effect_r: {value: 0.10, min: 0.05, max: 0.30}}   # owner 2026-10-02: +0.10R is worth keeping (was 0.15)
       - {method: ratio, min: {value: 0.60, min: 0.50, max: 0.90}}
       - {method: online_fdr, alpha: {value: 0.10, min: 0.05, max: 0.20, auto: true, step: 0.02}, w0: 0.5}
   decide.evolver_neighbours:            # a tuned value isn't a lucky spike
