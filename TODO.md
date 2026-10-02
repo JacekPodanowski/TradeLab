@@ -40,7 +40,8 @@ Each task: on `main` (`git checkout main && git pull`), run what it says, report
 
 ### Read the Lab's runs under the new research rules (T-47)
 Cloud, from `results/`. (1) **The evolver at +0.10R:** when every family in `results/EVOLVER.md` has a `costs_v2 · ev2` line, list what passed the finding gate, what reached out of sample (the fold rows) and any new version or adjusted family (`tradelab validate` clean, its lineage names the change, an adjusted one has its portfolio line); the first pass's near misses were +0.10 to +0.14R (vwap_reversion −XAUUSD p 0.0003, intraday_momentum entry 15:00, supertrend_adx +adx_rising, squeeze_breakout on gold and oil). (2) **The cost-aware stop:** in `results/formations/INDEX.md`, the formations with a "/ …R at N ATR" backtest (USDJPY gotobi, NAS100 opening range, wide-range bar, the inverses): did any confirm? A confirmed one is a strategy idea (task B). (3) **The bar check:** `results/DATA.md`: suspect months per symbol; a month with many wick spikes or jumps → a local task to fetch it again. Journal paragraph, a FINDING in the partner draft if anything passed, one History line. SMALL.
-**Blocked by:** the Lab's passes (the evolver's re-search, mostly cached backtests: a few hours; the bracket: about 6 backtests; the bar check: its first weekly turn).
+Note 2026-10-02 16:46 UTC: (1) the general searches, (2) and (3) are read (journal 2026-10-02): nothing passed, the cost-aware stop leaves gotobi at −0.19R, no broken bars. Left: the 25 per-symbol searches under `ev2`.
+**Blocked by:** the per-symbol (specialize) searches finishing under `ev2` (~3 h from 16:30 UTC).
 
 ### Rough, not yet packages
 - Freeze L0–L4 (the foundation code), README Plan Phase 1. **Blocked by:** the week on the demo (from 2026-10-06).
