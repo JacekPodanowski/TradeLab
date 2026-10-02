@@ -4,7 +4,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 R per trade; d = the variant minus its parent on the same trades.
 
 - **waits:** no
-- **searching:** nothing
+- **searching:** S-0056 vwap_reversion@v1, stage parent, since 2026-10-02T10:45, 0 backtests (0 from backfill cells), 4 queued
 
 ## Last search per family
 
@@ -51,7 +51,6 @@ R per trade; d = the variant minus its parent on the same trades.
 
 ## Last 30 events
 
-- 2026-10-02T00:06 SEARCH pdh_pdl_sweep variant=pdh_pdl_sweep@v1 search=S-0041 symbol=XAUUSD: specialize on XAUUSD (704 parent trades), 2 tracks
 - 2026-10-02T00:13 REFUSED pdh_pdl_sweep variant=pdh_pdl_sweep@v1 search=S-0041 symbol=XAUUSD: no finding: best +rsi_div_l: d +0.00R < 0.15 p=0.16 (48 tried in the family)
 - 2026-10-02T00:14 SEARCH rsi2_reversion variant=rsi2_reversion@v1 search=S-0042 symbol=EURUSD: specialize on EURUSD (2340 parent trades), 3 tracks
 - 2026-10-02T00:23 REFUSED rsi2_reversion variant=rsi2_reversion@v1 search=S-0042 symbol=EURUSD: no finding: best +not_strong_trend: d +0.02R < 0.15 p=0.0292 (45 tried in the family)
@@ -81,6 +80,7 @@ R per trade; d = the variant minus its parent on the same trades.
 - 2026-10-02T02:13 REFUSED vwap_reversion variant=vwap_reversion@v1 search=S-0054 symbol=XAUUSD: no finding: best +h1_flat: d +0.03R < 0.15 p=0.0619 (22 tried in the family)
 - 2026-10-02T02:14 SEARCH vwap_reversion variant=vwap_reversion@v1 search=S-0055 symbol=NAS100: specialize on NAS100 (552 parent trades), 2 tracks
 - 2026-10-02T02:20 REFUSED vwap_reversion variant=vwap_reversion@v1 search=S-0055 symbol=NAS100: no finding: best time_exit 2h→1h: d +0.01R < 0.15 p=0.268 (29 tried in the family)
+- 2026-10-02T10:45 SEARCH vwap_reversion variant=vwap_reversion@v1 search=S-0056: IS 2023-04-01..2025-05-07, OOS ..2026-04-01, 4 tracks
 
 ## Out of sample
 
