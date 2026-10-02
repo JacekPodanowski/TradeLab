@@ -44,7 +44,6 @@ from typing import Callable, Protocol
 
 import yaml
 
-from ..analyzer.stats import Z
 from ..codeversion import code_commit
 from ..sync.client import TraderError, TraderUnreachable
 
@@ -595,6 +594,8 @@ class Backfill:
                                    if st.get(x)), "done")
                 p["done"] = st.get("done", 0)
                 pool = pooled(p.pop("summaries"))
+                from ..analyzer.stats import Z   # here, not at the top: the Trader imports warmup_plan, and
+                #                                  the analyzer package needs sqlalchemy, which its image hasn't got
                 p["mean_r"], p["ci_r"] = (pool[1], Z * pool[2] / math.sqrt(pool[0])) if pool else (None, None)
         q = self.queue(now, cells)
         return {"periods": list(PERIODS), "rows": list(rows.values()), "totals": totals, "cells": len(cells),

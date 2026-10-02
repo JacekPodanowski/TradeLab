@@ -434,3 +434,15 @@ def test_backfill_md_shows_the_old_costs_beside_the_new_and_the_tracks_re_gated(
     bf.entry(cells[("alpha", "10Y")]).update(state="failed", attempts=1)     # a failed long cell behind a closed gate
     assert bf.status(cells[("alpha", "10Y")], NOW) == "skipped" and cells[("alpha", "10Y")] not in bf.queue(NOW)
     assert not Backfill(mini_repo(tmp_path / "x"), tmp_path / "d2", None, EngineV2()).cost_change(NOW)
+
+
+def test_the_traders_imports_need_no_lab_only_packages():
+    """The Trader's image has no sqlalchemy: its strategy loader imports warmup_plan from here (it broke on 2026-10-01)."""
+    import subprocess
+    import sys
+    code = ("import builtins\nreal = builtins.__import__\n"
+            "def imp(n, *a, **k):\n    if n.split('.')[0] in ('sqlalchemy', 'psycopg'):\n        raise ModuleNotFoundError(n)\n"
+            "    return real(n, *a, **k)\nbuiltins.__import__ = imp\n"
+            "import tradelab.execution.trading, tradelab.node.runtime\nfrom tradelab.research.backfill import warmup_plan\n")
+    r = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr[-800:]
