@@ -27,6 +27,22 @@ The Manager (TradeLab's AI) writes ideas here for making TradeLab better: automa
 **Your decision:** PROPOSED
 -->
 
+### I-015 · 2026-10-02 · BIG · PROPOSED
+
+**Problem:** the Formationer's mini-backtest trades a formation with a 1-ATR stop on its own timeframe. On M5 the round-trip costs are a large part of 1 ATR (USDJPY ≈ 0.5 M5-ATR), so a formation with a real edge loses anyway: in the first full pass (T-12) the two strongest edges, usdjpy_gotobi_prefix_rise (+0.60 ATR, 713 events, q 0.005) and nas100_orb_breakout (+0.44 ATR, q 0.075), lost −0.50R and −0.14R a trade (PF 0.29 for gotobi). We test the stop size, not the claim.
+
+**Proposal:** a cost-aware bracket in the mini-backtest: the stop is at least k × the round-trip cost (k from control/evidence.yaml with bounds, e.g. 5), the target keeps the formation's R multiple, and the result is reported beside today's 1-ATR one. Only formations whose event study already passed decide.formation get it, so it adds no test to the FDR count for the event study; the bracket choice is fixed in advance (one k, not a sweep), so it isn't a search.
+
+**Benefit:** a real edge on a short timeframe is judged on whether it can pay its costs at a sensible stop, not on an arbitrary 1 ATR; the two M5 edges get a fair second look.
+
+**Effort:** S · **Risk:** medium: a wider stop is a second backtest of the same formation (a mild multiple-test; one fixed k keeps it to one); the costs are our model's (A-02, cautious). · **Touches:** `formations/run.py` (mini_backtest, trade_verdict), `control/evidence.yaml` (k with bounds), formations/README.md
+
+**Po ludzku (PL):** **Co jest nie tak:** sprawdzamy formacje z bardzo ciasnym stop-lossem (1 ATR na wykresie 5-minutowym), a przy tak małym stopie koszty transakcji zjadają każdy zysk; dwie formacje z prawdziwą przewagą (jen w dni gotobi, wybicie otwarcia NAS100) wychodzą przez to na minus. **Co proponuję:** dodatkowy test z szerszym stopem, ustalonym z góry jako wielokrotność kosztów, obok obecnego. **Co grozi, jeśli nic nie zrobimy:** odrzucimy dobre pomysły tylko przez zły rozmiar stopu. **Co może pójść źle przy zmianie:** każdy dodatkowy test to szansa na przypadkowy wynik, dlatego tylko jeden, z góry ustalony wariant i tylko dla formacji, które już przeszły test statystyczny. **Co zyskujemy:** uczciwą ocenę, czy przewaga formacji pokrywa koszty.
+
+**Your decision:** PROPOSED
+
+---
+
 ## Ideas for later
 
 Not proposals yet: moved from TODO.md on 2026-09-30. When one becomes worth building, write it up under **Open** as `PROPOSED`.
@@ -35,7 +51,6 @@ Not proposals yet: moved from TODO.md on 2026-09-30. When one becomes worth buil
 - **Alerts to your phone**: today alerts are on the panel's Trader page and in `data/lab/alerts.jsonl`.
 - **Partner-message automation**: `tradelab partner draft` (the next draft from the template) and filing a reply's threads automatically, when doing it by hand gets tedious. The shared repo, `receive` and the secret scan are built ([COMMUNICATION.md §7](docs/COMMUNICATION.md#7-the-shared-repo)).
 - **Formation discovery** (AI_TEAM.md, Formationer part 2): scan the history for recurring shapes nobody described (e.g. clustering normalised N-bar paths before large moves), write candidates with example charts to `formations/discovered/`, and count every candidate scanned in the FDR total (`data/formations/tests.jsonl`). The Formationer tests described formations since T-08 (2026-09-30).
-- **Formation mini-backtest per timeframe cost**: a 1-ATR stop on M5 is often smaller than the round-trip cost (USDJPY: costs ≈ 0.5 M5-ATR), so an M5 formation with a real edge can still lose. A cost-aware bracket (stop ≥ k × costs) would test the claim, not the stop size; decide after the first full pass.
 
 ---
 

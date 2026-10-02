@@ -203,7 +203,8 @@ def test_formations_pointing_the_other_way_are_listed_until_their_inverse_is_tes
     rows = {"opex": {"events": 143, "excess_atr": -0.987, "ci": [-1.653, -0.321]},           # the 90% interval
             "old": {"events": 143, "excess_atr": -0.987, "ci95": [-1.653, -0.321]},           # before 2026-09-30
             "flat": {"events": 5000, "excess_atr": 0.01, "ci": [-0.02, 0.04]},
-            "done": {"events": 143, "excess_atr": -0.987, "ci": [-1.653, -0.321], "inverse": {"id": "done_inverse"}}}
+            "done": {"events": 143, "excess_atr": -0.987, "ci": [-1.653, -0.321], "inverse": {"id": "done_inverse"}},
+            "judged": {"events": 288, "excess_atr": -0.264, "ci": [-0.467, -0.061], "study_v": 2}}   # against: q too high
     for fid, res in rows.items():
         (tmp_path / "formations" / f"{fid}.yaml").write_text(yaml.safe_dump({**base, "id": fid, "results": res}))
     (tmp_path / "formations" / "done_inverse.yaml").write_text(yaml.safe_dump(
@@ -211,5 +212,5 @@ def test_formations_pointing_the_other_way_are_listed_until_their_inverse_is_tes
     got = A.formation_candidates(tmp_path, tmp_path / "data")
     assert [f["formation"] for f in got] == ["old", "opex"]                      # not flat, not done, no inverse file
     line = A.brief_line([], got)
-    assert "formation opex (excess -0.99 ATR)" in line and "the Formationer tests the inverse" in line
+    assert "formation opex (excess -0.99 ATR)" in line and "the Formationer judges them (and any inverse)" in line
     assert "strategy invert" not in line

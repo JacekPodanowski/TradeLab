@@ -23,12 +23,15 @@
 ### Switch on the Manager's routine
 [GITHUB.md §4](docs/GITHUB.md#4-the-managers-routine-the-gate-and-auto-merge-t-09), steps 1–4: the routine (prompt `agent/prompts/manager.md`, Opus high, 00:07 UTC, API trigger), the two repo secrets, auto-merge + a `main` ruleset requiring `ci / tests` with your admin role and the Claude app on its bypass list (so the Lab and cloud sessions can still push), the `manager` label. The Lab's publishing and pulling are on and checked (T-36). Step 1 is prepared: the routine "TradeLab Manager (deep review)" (https://claude.ai/code/routines/trig_01LSjFFVTdyQGhLpjeMxvZuF: the prompt, Opus 5.5, daily 00:07 UTC) exists **disabled**; on its page add the API trigger (and effort high), then enable it once the secrets are in. Steps 2–4 (secrets, ruleset, label) need your GitHub admin access, and nobody has looked at the Actions tab yet: check that the `lab: …` pushes start no `ci` run and that `brain-gate` runs on a pushed BRIEF.
 
+### Decide I-015 (a cost-aware bracket for formations)
+[IDEAS.md I-015](IDEAS.md): the Formationer's two strongest edges (USDJPY gotobi, the NAS100 opening range) lose only because a 1-ATR stop on M5 is too small for the costs. APPROVED makes it a cloud task.
+
 ### Let the local agent drive the demo Trader for the stop-order check (T-38)
 The permission check stopped T-38 mid-way: it treats commands against the Trader as a production deploy. The setup was rolled back (the Trader is on its original bundle, no order was placed). Allow those Trader commands for the local agent (or run the steps yourself) and T-38 can run.
 
 ## Current
 
-2026-10-01: the cloud session did every agent task (T-23, T-25, T-26, T-22, T-27, T-09, T-15, T-14), one batch at a time, and merged them into `main`. What needs the Lab's data, Docker or the Trader is below under **Local agent**. The local agent did T-32, T-36, T-40, T-28 and T-37 the same day. `data/` stays on the PC (publishing it was refused by the permission check as a possible credential leak; `data/lab/` holds the account login), so the Lab now writes what cloud tasks need into `results/` (T-43: BACKFILL.md's Costs section, EVOLVER.md, data/invert.csv, LAB.md's CPU line), and T-41 is done from the published grids. Every remaining cloud task (T-12, T-13, T-30, T-31) waits for the Lab's next publishes or runs: see Later. Only T-45 (a Trader rebuild for the reconnect fix) and T-38 need the PC.
+2026-10-01: the cloud session did every agent task (T-23, T-25, T-26, T-22, T-27, T-09, T-15, T-14), one batch at a time, and merged them into `main`. What needs the Lab's data, Docker or the Trader is below under **Local agent**. The local agent did T-32, T-36, T-40, T-28 and T-37 the same day. `data/` stays on the PC (publishing it was refused by the permission check as a possible credential leak; `data/lab/` holds the account login), so the Lab now writes what cloud tasks need into `results/` (T-43: BACKFILL.md's Costs section, EVOLVER.md, data/invert.csv, LAB.md's CPU line), and T-41 is done from the published grids. The first full passes are read (T-12, T-13, T-30, T-31, 2026-10-02): no new version, no confirmed formation. No cloud task is open; T-45 (a Trader rebuild for the reconnect fix) and T-38 need the PC, and I-015 waits for your decision.
 
 ### Local agent
 
@@ -51,49 +54,6 @@ Done: one History line for T-38 (placed, expired or replaced, cancelled at the b
 
 ## Later
 
-### T-12 · Review the Formationer's first full pass
-
-The research worker tests the 34 formations one per rotation turn (started 2026-09-30 17:34 UTC; verdicts in each `formations/<id>.yaml`, `results/formations/INDEX.md` and the BRIEF `FORMS` line). When it has finished: read INDEX.md, name the strongest and weakest formations with their numbers (events, excess ATR, CI, q, backtest E), and check two things. (1) Do M5 formations with a real edge fail only because a 1-ATR stop is smaller than the costs? (USDJPY gotobi in a trial run: +0.62 ATR edge, −0.49R after costs; IDEAS.md → cost-aware bracket.) (2) The FDR total: the evidence ledger's pool `formations` also holds the 13 tests of a trial pass on 2026-09-30 and every test of the year-tercile study (before I-013's trailing regime; those verdicts were tested again); they all still count in BH's total, which is stricter, never looser. Say whether any formation's q would pass counting only the study-2 tests, and compare the study-1 and study-2 verdicts (how many changed; the look-ahead's effect). (3) The inverses (T-42): which formations moved against their claim, and did their inverse pay after costs (`formations/*_inverse.yaml`)? A confirmed inverse is a strategy idea for the Manager (task B). Then add a FINDING to the partner draft (they asked which gold formations we tested: TL-2 #2). SMALL.
-**Blocked by:** the pass finishing under the trailing regime: no `status: untested` or `testing` left in `formations/`, and every verdict's `results` has `study_v: 2`.
-
-**Files:** `DRAFT - TL-<n>.md`, the Manager's note; `formations/*.yaml` only through the Formationer.
-**Docs:** [AI_TEAM.md → Formationer](docs/AI_TEAM.md#formationer-python-tool-formerly-the-patterner).
-
-### T-13 · Read the evolver's first pass under costs v2
-
-The research worker runs `evolver.step` in its rotation, with the current code and cost model. The first manual pass (2026-09-30) used costs v1. Its search results can't be reused, so the worker searches every family again (`data/evolver/state.json` → `done`, keys ending in `costs_v2|ev1`: the new evidence rules search every family again). It waits until the backfill's 1Y/3Y cells are rerun under costs v2 (T-39/T-40), then uses them for its early evidence check and its parents' trades.
-
-When every family has a `done` entry with `costs_v2|ev1`, read `results/EVOLVER.md` (T-43: per family the last search with its hours, backtests, `from cells`, outcome and why; the last events; the latest out-of-sample folds). Then:
-- write in the daily note which families were refused by the evidence rule (n and ±), which were searched, any finding or new version, and the hours a full pass takes
-- compare with the costs-v1 pass: 6 of 7 families refused by the evidence rule, and ema_pullback's 11 single-change variants found nothing (best d +0.02R), 31 min for 15 tracks
-- note that the window is now 36 months with 3 OOS folds (T-15), so the number of trades and the time per search aren't comparable one to one
-- if a version was written: check its lineage and that `tradelab validate` is clean.
-
-SMALL.
-**Blocked by:** the worker's first full evolver pass under costs v2 (it started after the rerun, 2026-10-01 ~15:40 UTC; several hours: the evolver only gets its turn in the rotation).
-
-**Files:** `research/journal/<date>.md` (the Manager's note), `DRAFT - TL-<n>.md` if it changes TL-2 #6.
-**Docs:** [EVOLUTION.md §4.1](docs/EVOLUTION.md).
-
-### T-30 · Check batch 3 on the Lab: one evolver search at 36 months (closes T-15)
-
-On `main`. The evolver now reads 36 months (3 OOS folds, 5-day embargo), runs 6 backtests side by side (`parallel.workers`, a process pool), and takes the parent's trades from the backfill's 3Y cells when they split exactly.
-1. `docker compose restart research` (not needed if T-36's reload already restarted it on this code). A search in flight from before is dropped once ("the window now has walk-forward folds") and starts again; every family is searched again (the window changed).
-2. (Cloud: read `results/EVOLVER.md`, T-43.) Let the worker run one family search to its end (`data/evolver/state.json` → `done.<family>`). Report: `duration_s`, `backtests`, `from_cells`, the outcome and its why, and in `registry.jsonl` the three `oos_fold` rows if it got that far. Watch `docker stats tradelab-research` once during the search: the CPU should go well above 100% (the pool); if the container is limited, say so (no limit is set in `docker-compose.yml` today).
-3. T-13's comparison point changed: the costs-v1 pass was 12 months; note in the daily note that searches are 36 months from now on.
-Done: one History line for T-30 with the numbers. SMALL.
-**Blocked by:** the evolver's first search after the rerun finishing (`results/EVOLVER.md` → its family's line). Steps 2–3 are cloud work from EVOLVER.md; only the `docker stats` look needs the PC (a small Local task then, or skip it: LAB.md shows 4 workers and T-40 saw ~580% CPU at 6).
-
-### T-31 · Check batch 4 on the Lab: drops, specialize and handover on real data (closes T-14)
-
-On `main`. Do T-30 first (the same restart covers this code).
-1. While the worker's evolver searches every family again (36 months), watch the events in `results/EVOLVER.md` for drops (`NEW` with a `change` like `-EURUSD@M5` or `-M5 (timeframe)`) and for `SEARCH` events with a `symbol` (specialize searches start only after a family's general search of the window, only for families trading 2+ symbols, at most one new adjusted family a week).
-2. If a version or an adjusted family was written: `tradelab validate` is clean, its `meta.lineage` names the change, and an adjusted one has its line in `control/portfolio.yaml`. Report each with its evidence line.
-3. `results/data/findings.csv` exists (the analyzer writes it nightly): the search's candidate order follows it (the first candidates of a search in `registry.jsonl`).
-4. Handover can't happen until an adjusted family has live trades; nothing to check yet, say so.
-Done: one History line for T-31 with what was dropped, specialized or refused (and why). SMALL.
-**Blocked by:** T-30.
-
 ### Rough, not yet packages
 - Freeze L0–L4 (the foundation code), README Plan Phase 1. **Blocked by:** the week on the demo (from 2026-10-06).
 - The VPS: [DOCKER.md → Move the Trader to a VPS](docs/DOCKER.md#move-the-trader-to-a-vps), then the automatic takeover when the VPS is offline for 15 minutes (the manual `tradelab trader takeover` exists). One token pair per app: the VPS and a standby Trader on the PC can't both hold it, so the takeover needs a design that hands the pair over (or a second Open API app). **Blocked by:** the owner's VPS and its token pair.
@@ -101,6 +61,8 @@ Done: one History line for T-31 with what was dropped, specialized or refused (a
 
 ## History
 
+2026-10-02 · T-12 · SMALL · DONE (cloud) · Formationer pass (37 verdicts, study 2): 0 confirmed, 12 needs data, 25 rejected; the real M5 edges (gotobi +0.60 ATR, NAS100 ORB +0.44) die on costs (→ I-015); study 1→2 changed 4 verdicts, no edge from the look-ahead; inverses: 3 tested, none pays; BRIEF INVERT no longer lists formations the current study judged; TL-3 #4
+2026-10-02 · T-13, T-30, T-31 · SMALL · DONE (cloud) · evolver pass under costs v2 (36 months): 11 general + 25 specialize searches, ~2,600 backtests, ~11 h, 148 parent runs from backfill cells; all refused (best d +0.14R < 0.15), none reached OOS, no drops or adjusted families kept, no handover; TL-3 #3
 2026-10-01 · T-29 · SMALL · DONE (cloud) · pdh_pdl_sweep not inverted: 3Y no_manage n 3,219, E −0.14R, 90% high −0.09R, costs 0.15R a trade, flip −0.22R < 0.05R (flat signal, the costs are the loss); the 5 other invertible versions fail too; the screen now judges the longest period holding all of a version's tracks
 2026-10-01 · T-44 · SMALL · DONE (cloud) · the Lab's first publish of T-43's summaries: LAB.md CPU line, BACKFILL.md Costs (13 newly skipped, 0 newly promising), EVOLVER.md (searches use the backfill cells: 7 and 8), data/invert.csv (6 versions)
 2026-10-01 · T-46 · SMALL · DONE (cloud; Trader rebuild: T-45) · a broker socket that drops mid-step is a reconnect (`BROKER_DISCONNECTED` → drop → `BROKER_CONNECTED`, the gap noted), not a `LOOP_ERROR` that set the BRIEF's STATUS error and woke the Manager; tools audit A-03/A-11 and IDEAS I-011/I-012 moved to History
@@ -109,6 +71,4 @@ Done: one History line for T-31 with what was dropped, specialized or refused (a
 2026-10-01 · T-37 · SMALL · DONE (local) · repair-trades: 39 checked, 2 differ (R in the 4th decimal), 0 without deals, 0 failed; written (owner: demo), second dry run 0 differ
 2026-10-01 · T-28 · SMALL · DONE (local) · research/analyzer on new code, Trader rebuilt (T-26/T-33/T-34 code); ledger 147 rows, BRIEF `EVIDENCE eta 3 | finding α 0.1 | forward 0/0`; MANAGEMENT has the SD columns; DRAFT - TL-3 started (first costs-v2 numbers + the regime FIX)
 2026-10-01 · T-40 · SMALL · DONE (local) · costs-v2 rerun of 152 stale cells in ~60 min (≈150 cells/h, 6 then 4 side by side, ~580% CPU at 6, memory steady), 1Y/3Y done, evolver no longer waits; 4 old BTCUSD 10Y failures (adx on months before BTC's first bar) fixed and retried; `*.costs_v1.json` kept; no inverse formation yet (inside_bar_breakout's inverse passed decide, backtest running)
-2026-10-01 · T-36 · SMALL · DONE (local) · Docker suite green (680), first publish (results/LAB.md), publish+pull on; a remote push reached all 3 workers in 4 min 23 s; straight log, ahead/behind 0, no GIT_FAILED; fixed LAB.md committing every hour (names the last src/ change); backfill+evolver now 4 workers (owner)
-2026-10-01 · T-32 · SMALL · DONE (local) · mailbox renumbered (TL-1, TL-2, TB-1) and pushed, no new letter from the partner, TB-1 marked read; status: no draft, next TL-3, TL-2 unread by them
 
