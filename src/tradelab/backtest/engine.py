@@ -15,6 +15,8 @@ It implements the `Engine` protocol of research/backfill.py and runs the Trader'
   3. at the bar's CLOSE: `manage()` for every open position (close at the next open, or move SL/TP), then
      `entry()`; a signal becomes an order for the next bar's open.
 R is measured from the fill to the first stop, net of spread, commission and slippage (execution/costs.py).
+No loss limit, ever (owner, 2026-10-02): `risk.daily_loss_limit_r` and the safety limits are the Trader's live
+safety; a backtest takes every trade the strategy would take, so it measures the raw edge and the worst days.
 Every trade also carries its shadow outcomes, what management added or cost: static_bracket = the first SL
 and TP untouched, held until one fills (none without a first TP: that would be buy-and-hold); no_manage = the same bracket with the strategy's own exits (time
 exit, flatten, exit signal) but no stop or target moves. Both keep running after the real trade closes.
