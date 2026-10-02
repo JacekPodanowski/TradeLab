@@ -41,5 +41,7 @@ results:
     ci: [-0.139, 0.231]
     pf: 1.1
     total_r: 6.6
+    cost_atr: 0.12
+    bracket: not needed
   why: edge +0.95 ATR (q 0.043), +0.05R/trade, CI spans 0
   report: results/formations/nas100_opex_pin_inverse.md

@@ -38,5 +38,7 @@ results:
     ci: [-0.204, -0.192]
     pf: 0.51
     total_r: -8790.6
+    cost_atr: 0.23
+    bracket: not needed
   why: 'edge +0.02 ATR (q 0.094) doesn''t pay: -0.20R after costs'
   report: results/formations/wide_range_bar_followthrough.md

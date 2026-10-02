@@ -4,13 +4,13 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 R per trade; d = the variant minus its parent on the same trades.
 
 - **waits:** no
-- **searching:** S-0056 vwap_reversion@v1, stage parent, since 2026-10-02T10:45, 0 backtests (0 from backfill cells), 4 queued
+- **searching:** S-0058 ema_pullback@v1, stage screen, since 2026-10-02T13:01, 203 backtests (0 from backfill cells), 60 queued
 
 ## Last search per family
 
 | family | key | at | outcome | hours | backtests | from cells | why |
 |---|---|---|---|---|---|---|---|
-| donchian_trend | donchian_trend@v1 · 2023-04-01 · costs_v2 · ev1 | 2026-10-01T15:52 | refused | 0.69 | 98 | 7 | no finding: best -XTIUSD (symbol): d +0.07R < 0.15 p=0.00164 (11 tried in the family) |
+| donchian_trend | donchian_trend@v1 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T13:00 | refused | 0.29 | 98 | 0 | no finding: best -XTIUSD (symbol): d +0.07R < 0.10 p=0.00164 (52 tried in the family) |
 | donchian_trend>BTCUSD | donchian_trend@v1>BTCUSD · 2023-04-01 · costs_v2 · ev1 | 2026-10-01T22:37 | refused | 0.12 | 32 | 0 | no finding: best adx_min 18→16: d +0.02R < 0.15 p=0.0975 (31 tried in the family) |
 | donchian_trend>XAUUSD | donchian_trend@v1>XAUUSD · 2023-04-01 · costs_v2 · ev1 | 2026-10-01T22:44 | refused | 0.12 | 32 | 0 | no finding: best +h4_trend_s: d +0.06R < 0.15 p=0.00262 (41 tried in the family) |
 | donchian_trend>XTIUSD | donchian_trend@v1>XTIUSD · 2023-04-01 · costs_v2 · ev1 | 2026-10-01T22:29 | refused | 0.11 | 32 | 0 | no finding: best channel 20→10: d +0.06R < 0.15 p=0.00418 (21 tried in the family) |
@@ -45,17 +45,13 @@ R per trade; d = the variant minus its parent on the same trades.
 | supertrend_adx>NAS100 | supertrend_adx@v1>NAS100 · 2023-04-01 · costs_v2 · ev1 | 2026-10-02T02:07 | refused | 0.14 | 42 | 0 | no finding: best +h4_trend_l: d +0.03R < 0.15 p=0.0134 (71 tried in the family) |
 | supertrend_adx>XAUUSD | supertrend_adx@v1>XAUUSD · 2023-04-01 · costs_v2 · ev1 | 2026-10-02T01:58 | refused | 0.14 | 47 | 0 | no finding: best +adx_rising: d +0.13R < 0.15 p=0.182 (62 tried in the family) |
 | supertrend_adx>XTIUSD | supertrend_adx@v1>XTIUSD · 2023-04-01 · costs_v2 · ev1 | 2026-10-02T01:40 | refused | 0.15 | 48 | 0 | no finding: best +adx_rising: trades 52 of 1095 < 60% (42 tried in the family) |
-| vwap_reversion | vwap_reversion@v1 · 2023-04-01 · costs_v2 · ev1 | 2026-10-01T15:10 | refused | 0.39 | 48 | 8 | no finding: best -XAUUSD (symbol): d +0.11R < 0.15 p=0.00028 (15 tried in the family) |
+| vwap_reversion | vwap_reversion@v1 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T12:42 | refused | 1.96 | 48 | 0 | no finding: best -XAUUSD (symbol): trades 552 of 1625 < 60% (37 tried in the family) |
 | vwap_reversion>NAS100 | vwap_reversion@v1>NAS100 · 2023-04-01 · costs_v2 · ev1 | 2026-10-02T02:20 | refused | 0.10 | 24 | 0 | no finding: best time_exit 2h→1h: d +0.01R < 0.15 p=0.268 (29 tried in the family) |
 | vwap_reversion>XAUUSD | vwap_reversion@v1>XAUUSD · 2023-04-01 · costs_v2 · ev1 | 2026-10-02T02:13 | refused | 0.09 | 24 | 0 | no finding: best +h1_flat: d +0.03R < 0.15 p=0.0619 (22 tried in the family) |
+| zz_pending_check | zz_pending_check@v1 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T13:01 | refused | 0.00 | 0 | 0 | evidence (backfill IS): parent n=1, E +0.08 ±-R; needs ≥100 trades |
 
 ## Last 30 events
 
-- 2026-10-02T00:13 REFUSED pdh_pdl_sweep variant=pdh_pdl_sweep@v1 search=S-0041 symbol=XAUUSD: no finding: best +rsi_div_l: d +0.00R < 0.15 p=0.16 (48 tried in the family)
-- 2026-10-02T00:14 SEARCH rsi2_reversion variant=rsi2_reversion@v1 search=S-0042 symbol=EURUSD: specialize on EURUSD (2340 parent trades), 3 tracks
-- 2026-10-02T00:23 REFUSED rsi2_reversion variant=rsi2_reversion@v1 search=S-0042 symbol=EURUSD: no finding: best +not_strong_trend: d +0.02R < 0.15 p=0.0292 (45 tried in the family)
-- 2026-10-02T00:24 SEARCH rsi2_reversion variant=rsi2_reversion@v1 search=S-0043 symbol=GBPUSD: specialize on GBPUSD (2304 parent trades), 3 tracks
-- 2026-10-02T00:34 REFUSED rsi2_reversion variant=rsi2_reversion@v1 search=S-0043 symbol=GBPUSD: no finding: best -M15 (timeframe): d +0.02R < 0.15 p=0.0533 (57 tried in the family)
 - 2026-10-02T00:34 SEARCH rsi2_reversion variant=rsi2_reversion@v1 search=S-0044 symbol=USDJPY: specialize on USDJPY (2258 parent trades), 3 tracks
 - 2026-10-02T00:43 REFUSED rsi2_reversion variant=rsi2_reversion@v1 search=S-0044 symbol=USDJPY: no finding: best -M15 (timeframe): d +0.01R < 0.15 p=0.137 (68 tried in the family)
 - 2026-10-02T00:44 SEARCH squeeze_breakout variant=squeeze_breakout@v1 search=S-0045 symbol=BTCUSD: specialize on BTCUSD (790 parent trades), 3 tracks
@@ -81,18 +77,24 @@ R per trade; d = the variant minus its parent on the same trades.
 - 2026-10-02T02:14 SEARCH vwap_reversion variant=vwap_reversion@v1 search=S-0055 symbol=NAS100: specialize on NAS100 (552 parent trades), 2 tracks
 - 2026-10-02T02:20 REFUSED vwap_reversion variant=vwap_reversion@v1 search=S-0055 symbol=NAS100: no finding: best time_exit 2h→1h: d +0.01R < 0.15 p=0.268 (29 tried in the family)
 - 2026-10-02T10:45 SEARCH vwap_reversion variant=vwap_reversion@v1 search=S-0056: IS 2023-04-01..2025-05-07, OOS ..2026-04-01, 4 tracks
+- 2026-10-02T12:42 REFUSED vwap_reversion variant=vwap_reversion@v1 search=S-0056: no finding: best -XAUUSD (symbol): trades 552 of 1625 < 60% (37 tried in the family)
+- 2026-10-02T12:43 SEARCH donchian_trend variant=donchian_trend@v1 search=S-0057: IS 2023-04-01..2025-05-07, OOS ..2026-04-01, 6 tracks
+- 2026-10-02T13:00 REFUSED donchian_trend variant=donchian_trend@v1 search=S-0057: no finding: best -XTIUSD (symbol): d +0.07R < 0.10 p=0.00164 (52 tried in the family)
+- 2026-10-02T13:01 REFUSED zz_pending_check variant=zz_pending_check@v1: evidence (backfill IS): parent n=1, E +0.08 ±-R; needs ≥100 trades
+- 2026-10-02T13:01 SEARCH ema_pullback variant=ema_pullback@v1 search=S-0058: IS 2023-04-01..2025-05-07, OOS ..2026-04-01, 15 tracks
 
 ## Out of sample
 
 no search has reached out of sample yet
 
-## Candidates of the latest search (S-0055)
+## Candidates of the latest search (S-0057)
 
-registry rows: screened 4, candidate 3; the first in order:
-- X-00464 screened adx_max 22→21: d -0.011, p 0.76
-- X-00465 screened adx_max 22→23: d -0.016, p 0.77
-- X-00466 screened sl_atr 1.0→1.25: d -0.027, p 0.94
-- X-00467 screened sl_atr 1.0→0.75: d -0.049, p 0.95
-- X-00468 candidate +h1_flat: n 356, d +0.002, p 0.47
-- X-00469 candidate time_exit 2h→1h: n 561, d +0.008, p 0.27
-- X-00470 candidate time_exit 2h→3h: n 552, d +0.001, p 0.44
+registry rows: screened 7, candidate 4; the first in order:
+- X-00479 screened trail_atr 3.0→3.5: d +0.002, p 0.46
+- X-00480 screened adx_min 18→16: d -0.002, p 0.55
+- X-00481 screened channel 20→10: d -0.004, p 0.57
+- X-00482 screened adx_min 18→20: d -0.005, p 0.6
+- X-00483 screened trail_atr 3.0→2.5: d -0.012, p 0.68
+- X-00484 screened +h4_trend_l: d -0.025, p 0.88
+- X-00485 screened sl_atr 2.0→1.5: d -0.028, p 0.88
+- X-00486 candidate +h4_trend_s: n 2834, d +0.019, p 0.089

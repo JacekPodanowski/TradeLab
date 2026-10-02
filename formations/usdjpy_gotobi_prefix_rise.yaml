@@ -44,5 +44,15 @@ results:
     ci: [-0.555, -0.442]
     pf: 0.29
     total_r: -355.4
-  why: 'edge +0.60 ATR (q 0.005) doesn''t pay: -0.50R after costs'
+    cost_atr: 0.552
+    bracket:
+      stop_atr: 2.76
+      cost_atr: 0.552
+      trades: 713
+      e_r: -0.194
+      ci: [-0.229, -0.158]
+      pf: 0.37
+      total_r: -138.0
+      status: rejected
+  why: 'edge +0.60 ATR (q 0.005) doesn''t pay: -0.50R after costs; with a 2.76-ATR stop -0.19R'
   report: results/formations/usdjpy_gotobi_prefix_rise.md

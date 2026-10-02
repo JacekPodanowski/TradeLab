@@ -19,7 +19,7 @@ Excess = the move in the claimed direction vs the baseline, in ATR; q = Benjamin
 | [usdjpy_tokyo_fix_reversal](usdjpy_tokyo_fix_reversal.md) | needs_more_data | 1063 | +0.011 | [-0.126, +0.147] | 0.9656 | - | inconclusive: excess +0.01 ATR, q 0.966 |
 | [turtle_soup_orb_fail_nas100](turtle_soup_orb_fail_nas100.md) | needs_more_data | 3110 | +0.001 | [-0.102, +0.104] | 0.9900 | - | inconclusive: excess +0.00 ATR, q 0.990 |
 | [nas100_opex_pin](nas100_opex_pin.md) | rejected | 143 | -0.954 | [-1.506, -0.403] | 0.0432 | - | moves the other way: excess -0.95 ATR (q 0.043); the inverse nas100_opex_pin_inverse: needs_more_data |
-| [usdjpy_gotobi_prefix_rise](usdjpy_gotobi_prefix_rise.md) | rejected | 713 | +0.599 | [+0.315, +0.884] | 0.0054 | -0.498R | edge +0.60 ATR (q 0.005) doesn't pay: -0.50R after costs |
+| [usdjpy_gotobi_prefix_rise](usdjpy_gotobi_prefix_rise.md) | rejected | 713 | +0.599 | [+0.315, +0.884] | 0.0054 | -0.498R / -0.194R at 2.76 ATR | edge +0.60 ATR (q 0.005) doesn't pay: -0.50R after costs; with a 2.76-ATR stop -0.19R |
 | [nas100_orb_breakout](nas100_orb_breakout.md) | rejected | 2565 | +0.442 | [+0.153, +0.731] | 0.0754 | -0.144R | edge +0.44 ATR (q 0.075) doesn't pay: -0.14R after costs |
 | [atr_spike_mean_reversion](atr_spike_mean_reversion.md) | rejected | 141 | -0.291 | [-0.610, +0.028] | 0.3461 | - | no edge: excess -0.29 ATR, 90% CI top +0.03 < 0.1 |
 | [btc_weekend_monday_fade](btc_weekend_monday_fade.md) | rejected | 288 | -0.264 | [-0.467, -0.061] | 0.1323 | - | no edge: excess -0.26 ATR, 90% CI top -0.06 < 0.1 |

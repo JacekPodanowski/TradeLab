@@ -42,5 +42,7 @@ results:
     ci: [-0.174, -0.115]
     pf: 0.72
     total_r: -370.2
+    cost_atr: 0.241
+    bracket: not needed
   why: 'edge +0.44 ATR (q 0.075) doesn''t pay: -0.14R after costs'
   report: results/formations/nas100_orb_breakout.md

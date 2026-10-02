@@ -35,5 +35,7 @@ results:
     ci: [-0.201, -0.191]
     pf: 0.65
     total_r: -23373.3
+    cost_atr: 0.223
+    bracket: not needed
   why: 'edge +0.03 ATR (q 0.001) doesn''t pay: -0.20R after costs'
   report: results/formations/inside_bar_breakout_inverse.md
