@@ -1,11 +1,11 @@
-# BACKFILL  2026-10-02 18:36 UTC
-cells 332: done 179, held 2, paused 1, skipped 150
+# BACKFILL  2026-10-02 19:34 UTC
+cells 332: done 180, skipped 152
 engine: ready
 read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge shows only when the interval stays above 0; ! = data warning (below); 5Y/10Y run only where 3Y is promising (held = waiting for 3Y, skipped = 3Y not promising); stale = done under an older cost model, running again under costs v2
 
 | strategy | 1Y | 3Y | 5Y | 10Y |
 |---|---|---|---|---|
-| btc_night_drift@v1 | -8.3R 260tr (-0.03R/tr ±0.05) | 0/1 paused | 0/1 held | 0/1 held |
+| btc_night_drift@v1 | -8.3R 260tr (-0.03R/tr ±0.05) | -15.8R 734tr (-0.02R/tr ±0.03) | 0/1 skipped | 0/1 skipped |
 | donchian_trend@v1 | -42.1R 1600tr (-0.03R/tr ±0.07) | -247.3R 4683tr (-0.05R/tr ±0.04) | 0/6 skipped | -358.3R 4333tr (-0.08R/tr ±0.05) ! |
 | ema_pullback@v1 | -260.6R 3241tr (-0.08R/tr ±0.04) | -928.0R 9612tr (-0.10R/tr ±0.02) | 0/15 skipped | -273.0R 1610tr (-0.17R/tr ±0.05) ! |
 | fx_post_fix_drift@v1 | -32.4R 515tr (-0.06R/tr ±0.05) | -40.5R 1536tr (-0.03R/tr ±0.03) | 0/2 skipped | 0/2 skipped |
