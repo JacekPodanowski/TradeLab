@@ -1,6 +1,6 @@
 # Formations: the Formationer's verdicts
 
-needs_more_data 12 · rejected 25
+needs_more_data 14 · rejected 26
 
 Excess = the move in the claimed direction vs the baseline, in ATR; q = Benjamini-Hochberg over every test ever run. Backtest = the claim as a trade after costs. Rules: src/tradelab/formations/run.py.
 
@@ -12,8 +12,10 @@ Excess = the move in the claimed direction vs the baseline, in ATR; q = Benjamin
 | [double_bottom_top](double_bottom_top.md) | needs_more_data | 4273 | +0.130 | [+0.039, +0.221] | 0.1094 | - | inconclusive: excess +0.13 ATR, q 0.109 |
 | [asian_range_judas_swing](asian_range_judas_swing.md) | needs_more_data | 9447 | +0.102 | [-0.013, +0.217] | 0.3673 | - | inconclusive: excess +0.10 ATR, q 0.367 |
 | [xtiusd_eia_reaction_continuation](xtiusd_eia_reaction_continuation.md) | needs_more_data | 372 | +0.065 | [-0.146, +0.275] | 0.8599 | - | inconclusive: excess +0.06 ATR, q 0.860 |
+| [btc_overnight_10d_high](btc_overnight_10d_high.md) | needs_more_data | 51 | +0.054 | [-0.107, +0.216] | - | - | 51 events < 100 |
 | [fx_weekend_gap_fill](fx_weekend_gap_fill.md) | needs_more_data | 321 | -0.054 | [-1.177, +1.069] | 0.9729 | - | inconclusive: excess -0.05 ATR, q 0.973 |
 | [month_end_fix_reversal](month_end_fix_reversal.md) | needs_more_data | 352 | -0.053 | [-0.214, +0.107] | 0.8568 | - | inconclusive: excess -0.05 ATR, q 0.857 |
+| [btc_night_drift](btc_night_drift.md) | needs_more_data | 2269 | +0.043 | [-0.029, +0.115] | 0.6985 | - | inconclusive: excess +0.04 ATR, q 0.699 |
 | [gold_pm_auction_move](gold_pm_auction_move.md) | needs_more_data | 1072 | +0.029 | [-0.079, +0.137] | 0.8741 | - | inconclusive: excess +0.03 ATR, q 0.874 |
 | [nas100_turn_of_month](nas100_turn_of_month.md) | needs_more_data | 108 | +0.019 | [-0.169, +0.207] | 0.9602 | - | inconclusive: excess +0.02 ATR, q 0.960 |
 | [usdjpy_tokyo_fix_reversal](usdjpy_tokyo_fix_reversal.md) | needs_more_data | 1063 | +0.011 | [-0.126, +0.147] | 0.9656 | - | inconclusive: excess +0.01 ATR, q 0.966 |
@@ -33,6 +35,7 @@ Excess = the move in the claimed direction vs the baseline, in ATR; q = Benjamin
 | [wide_range_bar_followthrough](wide_range_bar_followthrough.md) | rejected | 35671 | +0.024 | [+0.007, +0.042] | 0.0936 | -0.198R | edge +0.02 ATR (q 0.094) doesn't pay: -0.20R after costs |
 | [nr7_breakout](nr7_breakout.md) | rejected | 138965 | -0.023 | [-0.033, -0.013] | 0.0010 | - | moves the other way: excess -0.02 ATR (q 0.001); the inverse nr7_breakout_inverse: rejected |
 | [nr7_breakout_inverse](nr7_breakout_inverse.md) | rejected | 138965 | +0.023 | [+0.013, +0.033] | 0.0010 | -0.207R | edge +0.02 ATR (q 0.001) doesn't pay: -0.21R after costs |
+| [xtiusd_last_half_hour_momentum](xtiusd_last_half_hour_momentum.md) | rejected | 5847 | -0.023 | [-0.046, -0.000] | 0.2893 | - | no edge: excess -0.02 ATR, 90% CI top -0.00 < 0.1 |
 | [pin_bar_rejection](pin_bar_rejection.md) | rejected | 20434 | -0.021 | [-0.047, +0.005] | 0.4112 | - | no edge: excess -0.02 ATR, 90% CI top +0.01 < 0.1 |
 | [donchian20_breakout_continuation](donchian20_breakout_continuation.md) | rejected | 45659 | +0.020 | [-0.018, +0.059] | 0.7550 | - | no edge: excess +0.02 ATR, 90% CI top +0.06 < 0.1 |
 | [rsi2_oversold_uptrend](rsi2_oversold_uptrend.md) | rejected | 9034 | +0.019 | [-0.026, +0.064] | 0.8367 | - | no edge: excess +0.02 ATR, 90% CI top +0.06 < 0.1 |

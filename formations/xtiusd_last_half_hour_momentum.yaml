@@ -1,0 +1,42 @@
+formation: "1"
+id: xtiusd_last_half_hour_momentum
+name: XTIUSD first half hour predicts the last half hour
+kind: timing
+source:
+  type: paper
+  ref: "Wen, Z., Gong, X., Ma, D. & Xu, Y. (2021), Intraday momentum and return predictability: Evidence from the crude oil market, Economic Modelling 95; Baltussen et al. (2021) find the same effect across 60 futures markets"
+  link: https://ideas.repec.org/a/eee/ecmode/v95y2021icp374-384.html
+  summary: >
+    USO 2006-2018: the first 30 minutes of the US session predict the last 30 minutes, in and out of
+    sample, about 6x stronger on volatile and big-news days; gross 1.85% a year, no costs (paper read only
+    through summaries). The NAS100 version of this formation was rejected on 10 years. Found by the
+    forums research run 2026-10-02 (research inbox 2026-10-02-03 #1).
+description: >
+  At the 15:30 New York bar: the move from the previous 16:00 close to 10:00 today exceeds $min_move_atr
+  ATR; the detected side follows it into the 16:00 close. Same detection as nas100_last_half_hour_momentum.
+market: {symbols: [XTIUSD], timeframes: [M5, M15, M30]}
+session: {timezone: America/New_York, windows: [["15:30", "15:30"]]}
+params: {min_move_atr: 0.5}
+indicators:
+  atr:     {fn: atr, length: 14}
+  p_1000:  {fn: price_at, time: "10:00", field: close}
+  p_close: {fn: price_at, time: "16:00", day_offset: -1, field: close}
+detect:
+  long:  "time_is(\"15:30\") and p_1000 - p_close > $min_move_atr * atr"
+  short: "time_is(\"15:30\") and p_close - p_1000 > $min_move_atr * atr"
+claim: {horizon: "30m", direction: with, move_atr: 0.3, probability: 0.55}
+status: rejected
+results:
+  tested: '2026-10-02'
+  study_v: 2
+  period: 2016-04 .. 2026-04
+  events: 5847
+  excess_atr: -0.023
+  ci: [-0.046, -0.0]
+  p: 0.09512
+  q: 0.2893
+  hit: 0.508
+  baseline_hit: 0.511
+  claimed_hit: 0.55
+  why: 'no edge: excess -0.02 ATR, 90% CI top -0.00 < 0.1'
+  report: results/formations/xtiusd_last_half_hour_momentum.md

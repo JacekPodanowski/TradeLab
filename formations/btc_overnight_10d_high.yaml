@@ -1,0 +1,38 @@
+formation: "1"
+id: btc_overnight_10d_high
+name: BTCUSD on a 10-day high, held over the US night (Mon, Tue, Fri closes)
+kind: timing
+source:
+  type: lead
+  ref: "Quantpedia, How To Profitably Trade Bitcoin's Overnight Sessions? (summary of a paper; the paper not read)"
+  link: https://quantpedia.com/how-to-profitably-trade-bitcoins-overnight-sessions/
+  summary: >
+    BTC returns accrue outside the NYSE session since the ETFs; holding the Fri->Mon, Mon->Tue and
+    Tue->Wed nights from the 16:00 ET close, only when BTC is at a 10-day high, claimed 35%+ out of sample
+    after 2021-10 (DD -12%); costs and trade count unknown, the 10-day filter may be tuned. Found by the
+    Reddit research run 2026-10-02 (research inbox 2026-10-02-02 #1). Opposite sign to btc_weekend_monday_fade.
+description: >
+  At the 16:00 New York H1 close on Monday, Tuesday or Friday, when the close is the highest of the last
+  10 daily closes; the detected side is long until the next cash open (17.5 hours, 65.5 over the weekend:
+  the study uses one horizon, so 17h).
+market: {symbols: [BTCUSD], timeframes: [H1], context_timeframes: [D1]}
+session: {timezone: America/New_York, days: [mon, tue, fri], windows: [["16:00", "16:00"]]}
+indicators:
+  atr: {fn: atr, length: 14, tf: D1}
+detect:
+  long: "time_is(\"16:00\") and close >= highest(close, 240)"
+claim: {horizon: "17h", direction: with, move_atr: 0.3}
+status: needs_more_data
+results:
+  tested: '2026-10-02'
+  study_v: 2
+  period: 2016-04 .. 2026-04
+  events: 51
+  excess_atr: 0.054
+  ci: [-0.107, 0.216]
+  p: 0.57536
+  q: null
+  hit: 0.51
+  baseline_hit: 0.423
+  why: 51 events < 100
+  report: results/formations/btc_overnight_10d_high.md

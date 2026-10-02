@@ -1,5 +1,5 @@
-# BACKFILL  2026-10-02 12:58 UTC
-cells 320: done 174, skipped 146
+# BACKFILL  2026-10-02 13:35 UTC
+cells 316: done 172, skipped 144
 engine: ready
 read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge shows only when the interval stays above 0; ! = data warning (below); 5Y/10Y run only where 3Y is promising (held = waiting for 3Y, skipped = 3Y not promising); stale = done under an older cost model, running again under costs v2
 
@@ -16,7 +16,6 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | squeeze_breakout@v1 | -38.5R 943tr (-0.04R/tr ±0.07) | -228.3R 2999tr (-0.08R/tr ±0.04) | +51.7R 490tr (+0.11R/tr ±0.08) | -5.2R 851tr (-0.01R/tr ±0.06) ! |
 | supertrend_adx@v1 | -89.8R 1750tr (-0.05R/tr ±0.04) | -288.3R 5185tr (-0.06R/tr ±0.02) | +44.7R 636tr (+0.07R/tr ±0.06) | -321.5R 3480tr (-0.09R/tr ±0.03) ! |
 | vwap_reversion@v1 | -3.6R 793tr (-0.00R/tr ±0.04) | -139.6R 2345tr (-0.06R/tr ±0.03) | 0/4 skipped | 0/4 skipped |
-| zz_pending_check@v1 | -0.2R 2tr (-0.10R/tr ±0.29) n<100 | -0.1R 3tr (-0.04R/tr ±0.19) n<100 | 0/1 skipped | 0/1 skipped |
 
 ## Costs: the old cost model next to v2
 Per period: the cells measured under an older cost model (`costs_v` in brackets): their pooled mean R per trade and trades then, and the same cells under costs v2 (`k/m` = redone of them; 5Y/10Y cells the new 3Y result skips are not run again).
