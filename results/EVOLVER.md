@@ -4,7 +4,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 R per trade; d = the variant minus its parent on the same trades.
 
 - **waits:** no
-- **searching:** S-0058 ema_pullback@v1, stage screen, since 2026-10-02T13:01, 203 backtests (0 from backfill cells), 60 queued
+- **searching:** S-0058 ema_pullback@v1, stage screen, since 2026-10-02T13:01, 227 backtests (0 from backfill cells), 36 queued
 
 ## Last search per family
 
