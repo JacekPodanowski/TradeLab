@@ -1,4 +1,4 @@
-# LAB · 2026-10-01
+# LAB · 2026-10-02
 
 What the Lab runs, written by lab-sync for cloud sessions (docs/GITHUB.md §3). A cloud session merges into
 main; the Lab pulls it within minutes and its workers restart on new src/ by themselves.
