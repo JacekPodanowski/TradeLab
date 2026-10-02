@@ -13,26 +13,27 @@ source:
     Reddit research run 2026-10-02 (research inbox 2026-10-02-02 #1). Opposite sign to btc_weekend_monday_fade.
 description: >
   At the 16:00 New York H1 close on Monday, Tuesday or Friday, when the close is the highest of the last
-  10 daily closes; the detected side is long until the next cash open (17.5 hours, 65.5 over the weekend:
+  10 finished daily closes; the detected side is long until the next cash open (17.5 hours, 65.5 over the weekend:
   the study uses one horizon, so 17h).
 market: {symbols: [BTCUSD], timeframes: [H1], context_timeframes: [D1]}
 session: {timezone: America/New_York, days: [mon, tue, fri], windows: [["16:00", "16:00"]]}
 indicators:
   atr: {fn: atr, length: 14, tf: D1}
+  hi10: {fn: highest, source: close, length: 10, tf: D1}    # the last 10 finished daily closes
 detect:
-  long: "time_is(\"16:00\") and close >= highest(close, 240)"
+  long: "time_is(\"16:00\") and close > hi10"
 claim: {horizon: "17h", direction: with, move_atr: 0.3}
 status: needs_more_data
 results:
   tested: '2026-10-02'
   study_v: 2
   period: 2016-04 .. 2026-04
-  events: 51
-  excess_atr: 0.054
-  ci: [-0.107, 0.216]
-  p: 0.57536
-  q: null
-  hit: 0.51
-  baseline_hit: 0.423
-  why: 51 events < 100
+  events: 266
+  excess_atr: 0.081
+  ci: [0.001, 0.161]
+  p: 0.09684
+  q: 0.2872
+  hit: 0.429
+  baseline_hit: 0.422
+  why: 'inconclusive: excess +0.08 ATR, q 0.287'
   report: results/formations/btc_overnight_10d_high.md

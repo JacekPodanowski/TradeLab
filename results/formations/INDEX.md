@@ -11,8 +11,8 @@ Excess = the move in the claimed direction vs the baseline, in ATR; q = Benjamin
 | [pwh_pwl_sweep_reversal](pwh_pwl_sweep_reversal.md) | needs_more_data | 5257 | +0.232 | [-0.011, +0.475] | 0.3261 | - | inconclusive: excess +0.23 ATR, q 0.326 |
 | [double_bottom_top](double_bottom_top.md) | needs_more_data | 4273 | +0.130 | [+0.039, +0.221] | 0.1094 | - | inconclusive: excess +0.13 ATR, q 0.109 |
 | [asian_range_judas_swing](asian_range_judas_swing.md) | needs_more_data | 9447 | +0.102 | [-0.013, +0.217] | 0.3673 | - | inconclusive: excess +0.10 ATR, q 0.367 |
+| [btc_overnight_10d_high](btc_overnight_10d_high.md) | needs_more_data | 266 | +0.081 | [+0.001, +0.161] | 0.2872 | - | inconclusive: excess +0.08 ATR, q 0.287 |
 | [xtiusd_eia_reaction_continuation](xtiusd_eia_reaction_continuation.md) | needs_more_data | 372 | +0.065 | [-0.146, +0.275] | 0.8599 | - | inconclusive: excess +0.06 ATR, q 0.860 |
-| [btc_overnight_10d_high](btc_overnight_10d_high.md) | needs_more_data | 51 | +0.054 | [-0.107, +0.216] | - | - | 51 events < 100 |
 | [fx_weekend_gap_fill](fx_weekend_gap_fill.md) | needs_more_data | 321 | -0.054 | [-1.177, +1.069] | 0.9729 | - | inconclusive: excess -0.05 ATR, q 0.973 |
 | [month_end_fix_reversal](month_end_fix_reversal.md) | needs_more_data | 352 | -0.053 | [-0.214, +0.107] | 0.8568 | - | inconclusive: excess -0.05 ATR, q 0.857 |
 | [btc_night_drift](btc_night_drift.md) | needs_more_data | 2269 | +0.043 | [-0.029, +0.115] | 0.6985 | - | inconclusive: excess +0.04 ATR, q 0.699 |
