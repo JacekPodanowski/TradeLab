@@ -28,17 +28,6 @@
 
 The research tools of Phase 3 are built and ran their first full passes on the Lab (2026-10-01/02): no tuned version, no confirmed formation. On 2026-10-02 the owner lowered the evolver's bar to +0.10R a trade and approved better formation testing and safe research improvements; the cloud session built them (History) and merged them into `main`, and the Lab runs them by itself: the evolver searches every family again, the Formationer re-tests its edges with the cost-aware stop, the bar check writes results/DATA.md. Reading those runs is a cloud task in Later. Two tasks need the PC, below. `data/` stays on the PC; what a cloud task needs comes as a summary in `results/` (GITHUB.md §5).
 
-### Agent 1
-
-`You are Agent 1: do every task assigned to you in TODO.md, following CLAUDE.md.`
-
-#### Fix the stop and limit entries' stop-loss and orphan orders (T-52)
-Cloud code task, MEDIUM, found by the demo test (T-38, 2026-10-02). **⚠ Careful:** the Trader's code (execution/), foundation: a PR the owner merges, then the local agent rebuilds the Trader.
-1. **The stop-loss is set from the signal bar's close, not from the order price.** A buy stop at 1.14153 went to the broker with SL 1.12342 = close 1.12507 − 2 ATR, and the lots were sized on that small distance: filled at 1.14153 the risk would be ~11× the planned 1R. Set SL/TP and the size from the order's price (as the backtester does? check `strategy/orders.py` and the backtester, and test both with the same numbers).
-2. **Removing a family from the portfolio leaves its pending order at the broker** (it then lived until the broker's expiry). On a bundle that drops a strategy, cancel its pending orders (decision `CANCELLED`, reason `removed`).
-3. Small: `tradelab research auto` crashed with `GitError` when its commit had nothing to commit (research.yaml unchanged); treat "nothing to commit" as success in `gitutil.commit_file`.
-Tests on the sim broker. Then a local task: rebuild the Trader and repeat the T-38 test (with an always-true trigger it takes 10 minutes).
-
 ### Local agent
 
 `You are the local agent: do every task under "Local agent" in TODO.md, following CLAUDE.md. You have the Lab's data, Docker and the Trader; the cloud session wrote the code.`
@@ -60,6 +49,7 @@ Cloud, from `results/`. (1) **The evolver at +0.10R:** when every family in `res
 
 ## History
 
+2026-10-02 · Fix the stop and limit entries' stop-loss and orphan orders (T-52) · SMALL · DONE (local) · a dropped track's waiting entry is CANCELLED at once (checked on the demo: cancelled at the broker the minute the bundle applied); the SL rule is the backtester's (levels from the signal bar, lots sized from the order price, 1R kept): documented, not changed; research auto's nothing-to-commit crash fixed
 2026-10-02 · Test stop and limit entries on the demo Trader (T-38) · SMALL · DONE (local) · placed as a broker stop with expiry (PENDING, order id), REPLACED at the next signal (old cancelled, 1 pending), the broker expired it on its own; found: SL from the close not the order price (≈11× risk if filled), a removed family keeps its pending order → T-52
 2026-10-02 · Rebuild the Trader for the reconnect fix (T-45) · SMALL · DONE (local) · rebuilt; found the Trader could not load strategies since 10-01 14:47 (LOOP_ERROR no module sqlalchemy via research.backfill → analyzer: every bundle change) → fixed b754d6f + guard test; no disconnect since, so the reconnect path is not yet seen in a BRIEF
 2026-10-02 · Name every task by what it does (T-51) · SMALL · DONE (owner) · titles first in TODO.md headings, History, status and reports; the id only as a tag (TODO rules, CLAUDE.md)
@@ -69,4 +59,3 @@ Cloud, from `results/`. (1) **The evolver at +0.10R:** when every family in `res
 2026-10-02 · Read the Formationer's first full pass (T-12) · SMALL · DONE (cloud) · Formationer pass (37 verdicts, study 2): 0 confirmed, 12 needs data, 25 rejected; the real M5 edges (gotobi +0.60 ATR, NAS100 ORB +0.44) die on costs (→ I-015); study 1→2 changed 4 verdicts, no edge from the look-ahead; inverses: 3 tested, none pays; BRIEF INVERT no longer lists formations the current study judged; TL-3 #4
 2026-10-02 · Read the evolver's first full pass (T-13, T-30, T-31) · SMALL · DONE (cloud) · evolver pass under costs v2 (36 months): 11 general + 25 specialize searches, ~2,600 backtests, ~11 h, 148 parent runs from backfill cells; all refused (best d +0.14R < 0.15), none reached OOS, no drops or adjusted families kept, no handover; TL-3 #3
 2026-10-01 · Check whether pdh_pdl_sweep pays inverted (T-29) · SMALL · DONE (cloud) · pdh_pdl_sweep not inverted: 3Y no_manage n 3,219, E −0.14R, 90% high −0.09R, costs 0.15R a trade, flip −0.22R < 0.05R (flat signal, the costs are the loss); the 5 other invertible versions fail too; the screen now judges the longest period holding all of a version's tracks
-2026-10-01 · Check the Lab's first publish of the new summaries (T-44) · SMALL · DONE (cloud) · the Lab's first publish of T-43's summaries: LAB.md CPU line, BACKFILL.md Costs (13 newly skipped, 0 newly promising), EVOLVER.md (searches use the backfill cells: 7 and 8), data/invert.csv (6 versions)
