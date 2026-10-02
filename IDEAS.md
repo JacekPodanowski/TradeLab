@@ -45,6 +45,7 @@ Not proposals yet: moved from TODO.md on 2026-09-30. When one becomes worth buil
 2026-10-04 · I-001 · BIG · REJECTED · separate news-calendar service (you: "later, after Phase 3")
 -->
 
+2026-10-02 · loss limit in backtests · DECIDED (owner: "backtester should not have loss limit") · never: backtests take every trade to measure the raw edge; loss limits stay the Trader's live safety (STRATEGY_FORMAT.md §3.10, RESEARCH.md, tools audit A-24)
 2026-10-02 · I-015 · BIG · APPROVED → DONE · (owner: "I approve any improvements to formation testing") a cost-aware bracket: an edge whose 1-ATR trade doesn't confirm is traded once more with a stop of 5 × its round-trip costs (1.5–4 ATR), fixed in advance, the better verdict counts; older verdicts get only this backtest, no new event study
 2026-10-02 · evolver minimum effect · DECIDED (owner: "+0.1 is good enough") · decide.evolver_finding's min_effect_r 0.15 → 0.10R; the rules' version EVIDENCE_V 2, so every family is searched again (cached backtests reused)
 2026-10-02 · A-13 bar check · DONE (owner: research improvements without real risk) · weekly suspect-bar report results/DATA.md (broken bars, wick spikes, jumps), report only

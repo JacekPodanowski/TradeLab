@@ -411,9 +411,11 @@ Rules:
 risk:
   size: default                  # default = control/bot.yaml risk; or {money: 100} | {percent: 0.5} | {lots: 0.01}
   max_open: 3                    # this variant, all symbols
-  daily_loss_limit_r: -3         # this variant stops for the day after -3R
+  daily_loss_limit_r: -3         # this variant stops for the day after -3R (live only, see below)
   cooldown_bars_after_loss: 0
 ```
+
+**No loss limit in backtests** (owner, 2026-10-02): the backtester never applies `daily_loss_limit_r` or any other loss limit. It measures the strategy's raw edge, every trade it would take; a limit that skips trades after losses would make results depend on the order of losses and hide how bad the bad days are. Loss limits belong to the Trader's live safety (`control/safety.yaml`).
 
 ### 3.11 `evolution` (optional)
 
