@@ -4,8 +4,8 @@
 
 A strategy version whose backtests (pooled over its tracks, the longest period that holds all of them) are a clear loser
 and whose flip still pays after paying the costs twice passes the gate `screen.invert`; a formation whose event
-study clearly points the other way passes `screen.invert_formation` (until the Formationer has tested its inverse:
-it does so whenever the move against the claim passes decide.formation, formations/run.py). Only versions that can be inverted are
+study clearly points the other way passes `screen.invert_formation` until the current study has judged it (the
+Formationer tests its inverse whenever the move against the claim passes decide.formation, formations/run.py). Only versions that can be inverted are
 judged: as they are (their real R), or without their stop / target moves (their `no_manage` shadow R, the
 matching evidence for `tradelab strategy invert --drop-management`). A candidate is a screen result, never a
 decision: the Manager (or a research job) writes the inverted family and backtests it as its own candidate.
@@ -81,6 +81,7 @@ def formation_candidates(root: Path, data: Path) -> list[dict]:
     """Formations whose event study clearly points against their claim (gate `screen.invert_formation`)."""
     from ..evidence import Sample, gate
     from ..formations.spec import files, load
+    from ..formations.study import STUDY_V
     from .stats import Z
     g = gate("screen.invert_formation", root, data)
     out = []
@@ -92,6 +93,9 @@ def formation_candidates(root: Path, data: Path) -> list[dict]:
         r = f.get("results") or {}
         if (f.get("source") or {}).get("type") == "inverted" or r.get("inverse"):
             continue                                        # the Formationer tested its inverse already
+        if int(r.get("study_v") or 1) >= STUDY_V:
+            continue                                        # judged by the current study: its move against the claim
+                                                            # didn't pass decide.formation, so no inverse comes (T-12)
         ci, n, e = r.get("ci") or r.get("ci95"), r.get("events"), r.get("excess_atr")
         if not (isinstance(ci, list) and len(ci) == 2 and n and e is not None):
             continue
@@ -125,5 +129,5 @@ def brief_line(strats: list[dict], forms: list[dict]) -> str:
     if not parts:
         return "INVERT  -"
     tail = " → strategies: `tradelab strategy invert`" if strats else ""
-    tail += "; formations: the Formationer tests the inverse on its next pass" if forms else ""
+    tail += "; formations: the Formationer judges them (and any inverse) on its next pass" if forms else ""
     return "INVERT  " + " | ".join(parts) + (f" | +{more}" if more > 0 else "") + tail
