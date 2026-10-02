@@ -4,7 +4,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 R per trade; d = the variant minus its parent on the same trades.
 
 - **waits:** no
-- **searching:** S-0087 squeeze_breakout@v1 on XAUUSD, stage screen, since 2026-10-02T19:39, 3 backtests (0 from backfill cells), 33 queued
+- **searching:** nothing
 
 ## Last search per family
 
@@ -38,33 +38,20 @@ R per trade; d = the variant minus its parent on the same trades.
 | squeeze_breakout>BTCUSD | squeeze_breakout@v1>BTCUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T19:06 | refused | 0.14 | 49 | 0 | no finding: best kc_mult 1.5→2.0: d +0.07R < 0.10 p=0.0505 (87 tried in the family) |
 | squeeze_breakout>GBPUSD | squeeze_breakout@v1>GBPUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T19:26 | refused | 0.14 | 48 | 0 | no finding: best min_squeeze_bars 6→3: d +0.06R < 0.10 p=0.0564 (107 tried in the family) |
 | squeeze_breakout>NAS100 | squeeze_breakout@v1>NAS100 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T19:16 | refused | 0.14 | 48 | 0 | no finding: best min_squeeze_bars 6→3: d +0.01R < 0.10 p=0.399 (97 tried in the family) |
-| squeeze_breakout>XAUUSD | squeeze_breakout@v1>XAUUSD · 2023-04-01 · costs_v2 · ev1 | 2026-10-02T01:31 | refused | 0.15 | 48 | 0 | no finding: best kc_mult 1.5→1.25: d +0.14R < 0.15 p=0.0906 (64 tried in the family) |
+| squeeze_breakout>XAUUSD | squeeze_breakout@v1>XAUUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T19:48 | refused | 0.15 | 48 | 0 | no finding: best kc_mult 1.5→1.25: trades 132 of 305 < 60% (128 tried in the family) |
 | squeeze_breakout>XTIUSD | squeeze_breakout@v1>XTIUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T19:38 | refused | 0.17 | 49 | 0 | no finding: best -M15 (timeframe): p 0.0173 > level 1.76e-05 (LORD++ test 118, 0 earlier discoveries) (118 tried in the family) |
 | supertrend_adx | supertrend_adx@v1 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T16:32 | refused | 0.59 | 235 | 0 | no finding: best +adx_rising: trades 251 of 3610 < 60% (84 tried in the family) |
-| supertrend_adx>BTCUSD | supertrend_adx@v1>BTCUSD · 2023-04-01 · costs_v2 · ev1 | 2026-10-02T01:49 | refused | 0.14 | 47 | 0 | no finding: best +adx_rising: d +0.09R < 0.15 p=0.225 (52 tried in the family) |
-| supertrend_adx>NAS100 | supertrend_adx@v1>NAS100 · 2023-04-01 · costs_v2 · ev1 | 2026-10-02T02:07 | refused | 0.14 | 42 | 0 | no finding: best +h4_trend_l: d +0.03R < 0.15 p=0.0134 (71 tried in the family) |
-| supertrend_adx>XAUUSD | supertrend_adx@v1>XAUUSD · 2023-04-01 · costs_v2 · ev1 | 2026-10-02T01:58 | refused | 0.14 | 47 | 0 | no finding: best +adx_rising: d +0.13R < 0.15 p=0.182 (62 tried in the family) |
-| supertrend_adx>XTIUSD | supertrend_adx@v1>XTIUSD · 2023-04-01 · costs_v2 · ev1 | 2026-10-02T01:40 | refused | 0.15 | 48 | 0 | no finding: best +adx_rising: trades 52 of 1095 < 60% (42 tried in the family) |
+| supertrend_adx>BTCUSD | supertrend_adx@v1>BTCUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T20:06 | refused | 0.13 | 47 | 0 | no finding: best +adx_rising: d +0.09R < 0.10 p=0.225 (105 tried in the family) |
+| supertrend_adx>NAS100 | supertrend_adx@v1>NAS100 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T20:25 | refused | 0.14 | 42 | 0 | no finding: best +h4_trend_l: d +0.03R < 0.10 p=0.0134 (124 tried in the family) |
+| supertrend_adx>XAUUSD | supertrend_adx@v1>XAUUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T20:15 | refused | 0.14 | 47 | 0 | no finding: best +adx_rising: trades 74 of 901 < 60% (115 tried in the family) |
+| supertrend_adx>XTIUSD | supertrend_adx@v1>XTIUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T19:57 | refused | 0.14 | 48 | 0 | no finding: best +adx_rising: trades 52 of 1095 < 60% (95 tried in the family) |
 | vwap_reversion | vwap_reversion@v1 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T12:42 | refused | 1.96 | 48 | 0 | no finding: best -XAUUSD (symbol): trades 552 of 1625 < 60% (37 tried in the family) |
-| vwap_reversion>NAS100 | vwap_reversion@v1>NAS100 · 2023-04-01 · costs_v2 · ev1 | 2026-10-02T02:20 | refused | 0.10 | 24 | 0 | no finding: best time_exit 2h→1h: d +0.01R < 0.15 p=0.268 (29 tried in the family) |
-| vwap_reversion>XAUUSD | vwap_reversion@v1>XAUUSD · 2023-04-01 · costs_v2 · ev1 | 2026-10-02T02:13 | refused | 0.09 | 24 | 0 | no finding: best +h1_flat: d +0.03R < 0.15 p=0.0619 (22 tried in the family) |
+| vwap_reversion>NAS100 | vwap_reversion@v1>NAS100 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T20:37 | refused | 0.09 | 24 | 0 | no finding: best time_exit 2h→1h: d +0.01R < 0.10 p=0.268 (51 tried in the family) |
+| vwap_reversion>XAUUSD | vwap_reversion@v1>XAUUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T20:31 | refused | 0.10 | 24 | 0 | no finding: best +h1_flat: d +0.03R < 0.10 p=0.0619 (44 tried in the family) |
 | zz_pending_check | zz_pending_check@v1 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T13:01 | refused | 0.00 | 0 | 0 | evidence (backfill IS): parent n=1, E +0.08 ±-R; needs ≥100 trades |
 
 ## Last 30 events
 
-- 2026-10-02T17:24 REFUSED ema_pullback variant=ema_pullback@v1 search=S-0072 symbol=XTIUSD: no finding: best +fresh_trend: d +0.04R < 0.10 p=0.0848 (148 tried in the family)
-- 2026-10-02T17:25 SEARCH ema_pullback variant=ema_pullback@v1 search=S-0073 symbol=XAUUSD: specialize on XAUUSD (1114 parent trades), 3 tracks
-- 2026-10-02T17:34 REFUSED ema_pullback variant=ema_pullback@v1 search=S-0073 symbol=XAUUSD: no finding: best swing_bars 5→8: d +0.02R < 0.10 p=0.0789 (159 tried in the family)
-- 2026-10-02T17:34 SEARCH ema_pullback variant=ema_pullback@v1 search=S-0074 symbol=EURUSD: specialize on EURUSD (1085 parent trades), 3 tracks
-- 2026-10-02T17:44 REFUSED ema_pullback variant=ema_pullback@v1 search=S-0074 symbol=EURUSD: no finding: best +fresh_trend: d +0.07R < 0.10 p=0.00776 (172 tried in the family)
-- 2026-10-02T17:45 SEARCH london_breakout variant=london_breakout@v1 search=S-0075 symbol=GBPUSD: specialize on GBPUSD (412 parent trades), 2 tracks
-- 2026-10-02T17:51 REFUSED london_breakout variant=london_breakout@v1 search=S-0075 symbol=GBPUSD: no finding: best +trend_h1_l: d +0.07R < 0.10 p=0.0471 (45 tried in the family)
-- 2026-10-02T17:51 SEARCH london_breakout variant=london_breakout@v1 search=S-0076 symbol=EURUSD: specialize on EURUSD (382 parent trades), 2 tracks
-- 2026-10-02T17:58 REFUSED london_breakout variant=london_breakout@v1 search=S-0076 symbol=EURUSD: no finding: best +trend_h1_l: d +0.04R < 0.10 p=0.17 (54 tried in the family)
-- 2026-10-02T17:58 SEARCH pdh_pdl_sweep variant=pdh_pdl_sweep@v1 search=S-0077 symbol=GBPUSD: specialize on GBPUSD (830 parent trades), 2 tracks
-- 2026-10-02T18:06 REFUSED pdh_pdl_sweep variant=pdh_pdl_sweep@v1 search=S-0077 symbol=GBPUSD: no finding: best -M5 (timeframe): d +0.10R < 0.10 p=0.00451 (73 tried in the family)
-- 2026-10-02T18:06 SEARCH pdh_pdl_sweep variant=pdh_pdl_sweep@v1 search=S-0078 symbol=EURUSD: specialize on EURUSD (776 parent trades), 2 tracks
-- 2026-10-02T18:14 REFUSED pdh_pdl_sweep variant=pdh_pdl_sweep@v1 search=S-0078 symbol=EURUSD: no finding: best -M5 (timeframe): d +0.10R < 0.10 p=0.00933 (85 tried in the family)
 - 2026-10-02T18:14 SEARCH pdh_pdl_sweep variant=pdh_pdl_sweep@v1 search=S-0079 symbol=XAUUSD: specialize on XAUUSD (704 parent trades), 2 tracks
 - 2026-10-02T18:21 REFUSED pdh_pdl_sweep variant=pdh_pdl_sweep@v1 search=S-0079 symbol=XAUUSD: no finding: best +rsi_div_l: d +0.00R < 0.10 p=0.16 (96 tried in the family)
 - 2026-10-02T18:21 SEARCH rsi2_reversion variant=rsi2_reversion@v1 search=S-0080 symbol=EURUSD: specialize on EURUSD (2340 parent trades), 3 tracks
@@ -82,19 +69,31 @@ R per trade; d = the variant minus its parent on the same trades.
 - 2026-10-02T19:28 SEARCH squeeze_breakout variant=squeeze_breakout@v1 search=S-0086 symbol=XTIUSD: specialize on XTIUSD (320 parent trades), 3 tracks
 - 2026-10-02T19:38 REFUSED squeeze_breakout variant=squeeze_breakout@v1 search=S-0086 symbol=XTIUSD: no finding: best -M15 (timeframe): p 0.0173 > level 1.76e-05 (LORD++ test 118, 0 earlier discoveries) (118 tried in the family)
 - 2026-10-02T19:39 SEARCH squeeze_breakout variant=squeeze_breakout@v1 search=S-0087 symbol=XAUUSD: specialize on XAUUSD (305 parent trades), 3 tracks
+- 2026-10-02T19:48 REFUSED squeeze_breakout variant=squeeze_breakout@v1 search=S-0087 symbol=XAUUSD: no finding: best kc_mult 1.5→1.25: trades 132 of 305 < 60% (128 tried in the family)
+- 2026-10-02T19:49 SEARCH supertrend_adx variant=supertrend_adx@v1 search=S-0088 symbol=XTIUSD: specialize on XTIUSD (1095 parent trades), 3 tracks
+- 2026-10-02T19:57 REFUSED supertrend_adx variant=supertrend_adx@v1 search=S-0088 symbol=XTIUSD: no finding: best +adx_rising: trades 52 of 1095 < 60% (95 tried in the family)
+- 2026-10-02T19:58 SEARCH supertrend_adx variant=supertrend_adx@v1 search=S-0089 symbol=BTCUSD: specialize on BTCUSD (1031 parent trades), 3 tracks
+- 2026-10-02T20:06 REFUSED supertrend_adx variant=supertrend_adx@v1 search=S-0089 symbol=BTCUSD: no finding: best +adx_rising: d +0.09R < 0.10 p=0.225 (105 tried in the family)
+- 2026-10-02T20:07 SEARCH supertrend_adx variant=supertrend_adx@v1 search=S-0090 symbol=XAUUSD: specialize on XAUUSD (901 parent trades), 3 tracks
+- 2026-10-02T20:15 REFUSED supertrend_adx variant=supertrend_adx@v1 search=S-0090 symbol=XAUUSD: no finding: best +adx_rising: trades 74 of 901 < 60% (115 tried in the family)
+- 2026-10-02T20:16 SEARCH supertrend_adx variant=supertrend_adx@v1 search=S-0091 symbol=NAS100: specialize on NAS100 (583 parent trades), 3 tracks
+- 2026-10-02T20:25 REFUSED supertrend_adx variant=supertrend_adx@v1 search=S-0091 symbol=NAS100: no finding: best +h4_trend_l: d +0.03R < 0.10 p=0.0134 (124 tried in the family)
+- 2026-10-02T20:25 SEARCH vwap_reversion variant=vwap_reversion@v1 search=S-0092 symbol=XAUUSD: specialize on XAUUSD (1073 parent trades), 2 tracks
+- 2026-10-02T20:31 REFUSED vwap_reversion variant=vwap_reversion@v1 search=S-0092 symbol=XAUUSD: no finding: best +h1_flat: d +0.03R < 0.10 p=0.0619 (44 tried in the family)
+- 2026-10-02T20:32 SEARCH vwap_reversion variant=vwap_reversion@v1 search=S-0093 symbol=NAS100: specialize on NAS100 (552 parent trades), 2 tracks
+- 2026-10-02T20:37 REFUSED vwap_reversion variant=vwap_reversion@v1 search=S-0093 symbol=NAS100: no finding: best time_exit 2h→1h: d +0.01R < 0.10 p=0.268 (51 tried in the family)
 
 ## Out of sample
 
 no search has reached out of sample yet
 
-## Candidates of the latest search (S-0086)
+## Candidates of the latest search (S-0093)
 
-registry rows: screened 7, candidate 4; the first in order:
-- X-00799 screened +mom_l: d +0.000, p 1
-- X-00800 screened +mom_s: d +0.000, p 1
-- X-00801 screened min_squeeze_bars 6→3: d -0.011, p 0.57
-- X-00802 screened rr 2.0→1.5: d -0.027, p 0.7
-- X-00803 screened kc_mult 1.5→2.0: d -0.101, p 0.8
-- X-00804 screened min_squeeze_bars 6→10: d -0.121, p 0.86
-- X-00805 screened kc_mult 1.5→1.25: d -0.260, p 0.93
-- X-00806 candidate rr 2.0→2.5: n 320, d +0.014, p 0.27
+registry rows: screened 4, candidate 3; the first in order:
+- X-00867 screened adx_max 22→21: d -0.011, p 0.76
+- X-00868 screened adx_max 22→23: d -0.016, p 0.77
+- X-00869 screened sl_atr 1.0→1.25: d -0.027, p 0.94
+- X-00870 screened sl_atr 1.0→0.75: d -0.049, p 0.95
+- X-00871 candidate +h1_flat: n 356, d +0.002, p 0.47
+- X-00872 candidate time_exit 2h→1h: n 561, d +0.008, p 0.27
+- X-00873 candidate time_exit 2h→3h: n 552, d +0.001, p 0.44
