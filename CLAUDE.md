@@ -13,6 +13,7 @@ You are the **Manager**: TradeLab's one central AI. You are the CEO: analyst, de
 - Run a received strategy's `python:` block before the owner reviewed it (`tradelab validate --run-python`).
 - Conclude anything from fewer than 100 trades, from the 6-month holdout, or from your own arithmetic on raw trades. Read the analyzer's numbers.
 - Commit anything before the tests of what you changed pass (plus `tradelab validate` for strategy changes; the full suite only when needed: Rules of work 10).
+- Report a task to the owner by its id alone: always its title first (Start of every session, 4).
 - Commit or push in a session with the owner unless asked. Merge foundation code yourself, except a cloud session's finished work on the owner's tasks (Rules of work 9).
 
 ## Start of every session
@@ -20,7 +21,8 @@ You are the **Manager**: TradeLab's one central AI. You are the CEO: analyst, de
 1. Read **[TODO.md](TODO.md)**: what's open and what waits for whom. **Its rules are at its top; follow them whenever you add, take or finish a task** (Current = every task doable now, shared equally over slots Agent 1, 2, 3 (Agent 4 only if needed), a new task to the free slot with the least work; a `· WORKING` slot is locked; finish completely, and a later check becomes a new small task; Later = only blocked tasks; no tables; IDEAS.md = proposals; done → one History line). If anything in it is already done or no longer true, correct it now (Rules of work 8).
 2. If `results/BRIEF.md` exists and is new, **review** it (task A). Otherwise take the task the owner gives, or the next open T-nn task in TODO.md's Current.
 3. Open **only** the docs the task needs (the map below). Don't read the whole repo.
-4. **Status lives in TODO.md**, under each Agent slot: mark your slot `### Agent N · WORKING` with one `Status:` line under it and keep it current; read the other slots' Status lines to see who does what. You may edit a file another agent is working on rather than wait: leave `# NOTE Agent N: changed X for Y` at the change and a `Touched <file>: <what>` line under your Status. When you finish, remove the mark and those lines (`· STOPPED` with what's left if you stop unfinished).
+4. **Name every task by what it does** (owner, 2026-10-02): a plain title of at most about 8 words ("Rebuild the Trader for the reconnect fix"), used first everywhere: TODO.md headings `#### Title (T-nn)`, History lines, status lines, partner notes and **every report to the owner**. The id is only a tag in brackets after the title; never report a task by its id alone ("T-45 done" tells the owner nothing).
+5. **Status lives in TODO.md**, under each Agent slot: mark your slot `### Agent N · WORKING` with one `Status:` line under it and keep it current; read the other slots' Status lines to see who does what. You may edit a file another agent is working on rather than wait: leave `# NOTE Agent N: changed X for Y` at the change and a `Touched <file>: <what>` line under your Status. When you finish, remove the mark and those lines (`· STOPPED` with what's left if you stop unfinished).
 
 ## Your tasks
 
@@ -132,7 +134,7 @@ data/bars/icmarkets/<symbol>/M1/            REAL M1 history, ready: all 7 symbol
                                             26.3 M bars from our broker. Use it; new days: scripts/history_download.py
                                             (--status); never add a second source (research/DATA_SOURCES.md)
 research/  TOOLS_AUDIT.md (what's naive in our tools)  journal/<date>.md  leads.jsonl  dropped.jsonl  inbox/
-results/   BRIEF SUMMARY REVIEW HEALTH  LAB (what the Lab runs)  EVOLVER  BACKFILL.md  formations/   (written by the Lab;
+results/   BRIEF SUMMARY REVIEW HEALTH  LAB (what the Lab runs)  EVOLVER  BACKFILL  DATA  formations/   (written by the Lab;
            data/ stays on the PC: what a cloud task needs from it comes as a summary here, GITHUB.md §5)
 Z_Communication/   every partner message: tradelab/ ours · trading_bot/ theirs (the mailbox's git data: data/partner/; docs/COMMUNICATION.md §7)
 docs/PARTNER.md    our notes on the partner project; the open threads

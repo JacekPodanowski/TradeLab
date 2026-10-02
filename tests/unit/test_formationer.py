@@ -162,6 +162,45 @@ def test_an_edge_that_does_not_pay_after_costs_is_rejected(root, cache):
     assert status == "rejected" and "doesn't pay" in res["why"]
 
 
+def _costly(doc, sym, tf, a, b, cache=None):
+    """A market where the round trip costs 0.5 ATR: a 1-ATR stop loses, a wide one keeps the edge (I-015)."""
+    w = doc["close"]["stop_loss"]["atr"]
+    rs = [-0.2] * 60 + [0.1] * 60 if w == 1.0 else [0.3] * 80 + [-0.1] * 40
+    return {"trades_r": rs, "trades": len(rs), "cost_r": round(0.5 / w, 4)}
+
+
+def test_an_edge_that_loses_on_a_1_atr_stop_gets_one_cost_aware_bracket(root, cache):
+    stops = []
+
+    def bt(doc, *a, **k):
+        stops.append(doc["close"]["stop_loss"]["atr"])
+        return _costly(doc, *a, **k)
+    status, res, extra = run(root, cache, "planted_rise", backtest=bt)
+    assert stops == [1.0, 2.5]                                             # 5 x 0.5 ATR of costs, once, no sweep
+    b = res["backtest"]
+    assert b["e_r"] < 0 and b["cost_atr"] == 0.5 and b["bracket"]["stop_atr"] == 2.5
+    assert b["bracket"]["status"] == "confirmed" and status == "confirmed" and "2.5-ATR stop" in res["why"]
+    freport.write_report(root, yaml.safe_load((root / "formations/planted_rise.yaml").read_text()), status, res, extra)
+    assert "traded once more with a 2.5-ATR stop" in (root / "results/formations/planted_rise.md").read_text()
+    cheap = lambda doc, *a, **k: {**_costly(doc, *a, **k), "cost_r": 0.1}   # noqa: E731 - 0.1 ATR: no bracket
+    status, res, _ = run(root, cache, "planted_rise", backtest=cheap)
+    assert status == "rejected" and res["backtest"]["bracket"] == "not needed"
+
+
+def test_a_verdict_from_before_the_bracket_gets_only_the_bracket_test(root, cache):
+    p = root / "formations" / "planted_rise.yaml"
+    old = {"tested": "2026-10-01", "study_v": frun.STUDY_V, "events": 713, "excess_atr": 0.6, "q": 0.005,
+           "backtest": {"trades": 120, "e_r": -0.05}, "why": "edge +0.60 ATR (q 0.005) doesn't pay: -0.05R after costs"}
+    write_verdict(p, "rejected", old)
+    (root / "formations" / "noise_up_bar.yaml").unlink()
+    assert frun.pick(root) == p
+    msg = frun.step(root, root / "data", cache, threading.Event(), now=NOW, period="1Y", backtest=_costly)
+    f = yaml.safe_load(p.read_text(encoding="utf-8"))
+    assert f["status"] == "confirmed" and f["results"]["backtest"]["bracket"]["stop_atr"] == 2.5, msg
+    assert f["results"]["excess_atr"] == 0.6 and not frun.read_tests(root / "data")   # no new event study
+    assert frun.pick(root) is None
+
+
 # ---------------- FDR ----------------
 def test_bh_qvalues():
     assert bh_qvalues([0.01, 0.04, 0.03]) == pytest.approx([0.03, 0.04, 0.04])

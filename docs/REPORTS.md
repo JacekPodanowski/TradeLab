@@ -39,6 +39,7 @@ results/
 ├── BACKFILL.md           the research worker: the backfill grid (+ after a cost model change: old costs beside new)
 ├── EVOLVER.md            the research worker, after each evolver step: searches, events, OOS folds (T-43)
 ├── LAB.md                lab-sync: the code each Lab worker runs, git switches, CPU (GITHUB.md §5)
+├── DATA.md               the research worker, weekly: suspect M1 bars per symbol (broken, wick spikes, jumps)
 ├── families/
 │   └── london_breakout.md   lineage, variant comparison, best/worst segments, MFE/MAE, skips
 ├── charts/               <family>_equity.svg (cumulative R per variant), <family>_hours.svg (E by hour × weekday); SVG, dark theme

@@ -79,6 +79,11 @@ def write_report(root: Path, f: dict, status: str, results: dict, extra: dict | 
     return out
 
 
+def _wide(bt: dict) -> str:
+    br = bt.get("bracket") if bt else None
+    return f" / {_n(br['e_r'])}R at {br['stop_atr']:g} ATR" if isinstance(br, dict) else ""
+
+
 def _backtest(lines: list[str], bt: dict | None, c: dict) -> None:
     lines += ["", "## Mini-backtest", ""]
     if bt is None:
@@ -93,6 +98,11 @@ def _backtest(lines: list[str], bt: dict | None, c: dict) -> None:
     for cell in bt["cells"]:
         lines.append(f"| {cell['track']} | {cell['trades']} | {_n(cell['r'], 1)} | {cell['pf'] or '-'} | "
                      f"{cell['skipped']} | {cell['data_warning'] or 'ok'} |")
+    br = bt.get("bracket")
+    if isinstance(br, dict):                                      # I-015: the cost-aware stop, one fixed test
+        lines += ["", f"Costs {br['cost_atr']} ATR a round trip, so the claim was traded once more with a "
+                      f"{br['stop_atr']:g}-ATR stop (5 x the costs): {br['trades']} trades, E {_n(br['e_r'])}R, "
+                      f"90% CI [{_n(br['ci'][0])}, {_n(br['ci'][1])}], PF {br['pf']}: {br['status']}."]
 
 
 def write_index(root: Path, data: Path | None = None) -> Path:
@@ -117,7 +127,7 @@ def write_index(root: Path, data: Path | None = None) -> Path:
         name = f"[{f['id']}]({f['id']}.md)" if r.get("report") else f["id"]
         lines.append(f"| {name} | {f['status']} | {r.get('events', '-')} | {_n(r.get('excess_atr'))} | "
                      f"{'-' if ci[0] is None else f'[{ci[0]:+.3f}, {ci[1]:+.3f}]'} | {_p(r.get('q'))} | "
-                     f"{_n(bt.get('e_r')) + 'R' if bt else '-'} | {r.get('why') or r.get('error') or ''} |")
+                     f"{_n(bt.get('e_r')) + 'R' if bt else '-'}{_wide(bt)} | {r.get('why') or r.get('error') or ''} |")
     out = root / "results" / "formations" / "INDEX.md"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text("\n".join(lines) + "\n", encoding="utf-8")

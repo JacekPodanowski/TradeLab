@@ -157,7 +157,7 @@ def test_the_worker_takes_the_kinds_in_turn_and_skips_what_has_nothing_to_do(tmp
     def fake_plan(kind, now):
         if kind in w.backoff and now < w.backoff[kind]:
             return None
-        if kind in ("jobs", "calibrate"):                     # no job waiting, the calibrator not due
+        if kind in ("jobs", "calibrate", "datacheck"):        # no job waiting, the weekly ones not due
             return None
         return kind, kind, (lambda: ran.append(kind) or (None if kind == "evolver" else "did"))
     monkeypatch.setattr(w, "_plan", fake_plan)
@@ -167,7 +167,7 @@ def test_the_worker_takes_the_kinds_in_turn_and_skips_what_has_nothing_to_do(tmp
         w.thread.join(5)
         now += timedelta(seconds=30)
     assert ran == ["backfill", "evolver", "formations", "backfill", "formations"]   # evolver backed off after None
-    assert ROTATION == ("backfill", "jobs", "evolver", "formations", "calibrate")
+    assert ROTATION == ("backfill", "jobs", "evolver", "formations", "calibrate", "datacheck")
     assert read_status(data)["last_result"]["kind"] == "formations"
 
 
