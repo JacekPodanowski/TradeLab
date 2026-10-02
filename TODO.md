@@ -24,12 +24,20 @@
 ### Switch on the Manager's routine
 [GITHUB.md §4](docs/GITHUB.md#4-the-managers-routine-the-gate-and-auto-merge-t-09), steps 1–4: the routine (prompt `agent/prompts/manager.md`, Opus high, 00:07 UTC, API trigger), the two repo secrets, auto-merge + a `main` ruleset requiring `ci / tests` with your admin role and the Claude app on its bypass list (so the Lab and cloud sessions can still push), the `manager` label. The Lab's publishing and pulling are on and checked (T-36). Step 1 is prepared: the routine "TradeLab Manager (deep review)" (https://claude.ai/code/routines/trig_01LSjFFVTdyQGhLpjeMxvZuF: the prompt, Opus 5.5, daily 00:07 UTC) exists **disabled**; on its page add the API trigger (and effort high), then enable it once the secrets are in. Steps 2–4 (secrets, ruleset, label) need your GitHub admin access, and nobody has looked at the Actions tab yet: check that the `lab: …` pushes start no `ci` run and that `brain-gate` runs on a pushed BRIEF.
 
-### Allow the local agent's Trader commands for the stop-order test
-The permission check stopped "Test stop and limit entries on the demo Trader" (T-38) mid-way: it treats commands against the Trader as a production deploy. The setup was rolled back (the Trader is on its original bundle, no order was placed). Allow those Trader commands for the local agent (or run the steps yourself) and the test can run.
-
 ## Current
 
 The research tools of Phase 3 are built and ran their first full passes on the Lab (2026-10-01/02): no tuned version, no confirmed formation. On 2026-10-02 the owner lowered the evolver's bar to +0.10R a trade and approved better formation testing and safe research improvements; the cloud session built them (History) and merged them into `main`, and the Lab runs them by itself: the evolver searches every family again, the Formationer re-tests its edges with the cost-aware stop, the bar check writes results/DATA.md. Reading those runs is a cloud task in Later. Two tasks need the PC, below. `data/` stays on the PC; what a cloud task needs comes as a summary in `results/` (GITHUB.md §5).
+
+### Agent 1
+
+`You are Agent 1: do every task assigned to you in TODO.md, following CLAUDE.md.`
+
+#### Fix the stop and limit entries' stop-loss and orphan orders (T-52)
+Cloud code task, MEDIUM, found by the demo test (T-38, 2026-10-02). **⚠ Careful:** the Trader's code (execution/), foundation: a PR the owner merges, then the local agent rebuilds the Trader.
+1. **The stop-loss is set from the signal bar's close, not from the order price.** A buy stop at 1.14153 went to the broker with SL 1.12342 = close 1.12507 − 2 ATR, and the lots were sized on that small distance: filled at 1.14153 the risk would be ~11× the planned 1R. Set SL/TP and the size from the order's price (as the backtester does? check `strategy/orders.py` and the backtester, and test both with the same numbers).
+2. **Removing a family from the portfolio leaves its pending order at the broker** (it then lived until the broker's expiry). On a bundle that drops a strategy, cancel its pending orders (decision `CANCELLED`, reason `removed`).
+3. Small: `tradelab research auto` crashed with `GitError` when its commit had nothing to commit (research.yaml unchanged); treat "nothing to commit" as success in `gitutil.commit_file`.
+Tests on the sim broker. Then a local task: rebuild the Trader and repeat the T-38 test (with an always-true trigger it takes 10 minutes).
 
 ### Local agent
 
@@ -37,18 +45,7 @@ The research tools of Phase 3 are built and ran their first full passes on the L
 
 Each task: on `main` (`git checkout main && git pull`), run what it says, report the numbers in its own line under it, and add its History line (by its title). The Lab pulls `main` and restarts its workers on new code by itself: a task's "restart" step is only needed for the Trader and the dashboard.
 
-#### Rebuild the Trader for the reconnect fix (T-45)
-On `main`, at a quiet moment (no position being opened). The cloud session changed the Trader's loop (node/runtime.py, execution/trading.py): a socket that drops in the middle of a bar close is now a reconnect (`BROKER_DISCONNECTED`, then `BROKER_CONNECTED` within ~5 s), not a `LOOP_ERROR`. Those LOOP_ERRORs (17 since 09-29, 5 in the 15:45 BRIEF's window) made the BRIEF say `STATUS error` / `NEEDS_ACTION yes` and would wake the Manager for nothing. The Trader's code is in its image: `docker compose -f deploy/trader/compose.yml up -d --build`, then `tradelab trader status` shows it trading. Check after the next BRIEF: no new `LOOP_ERROR` with `DISCONNECTED`; a drop shows as a reconnect in the BRIEF's HEALTH line. Done: one History line. SMALL.
-
-#### Test stop and limit entries on the demo Trader (T-38)
-
-On `main`, after "Rebuild the Trader for the reconnect fix". The Trader places `open.<side>.order: {type: stop | limit, price, expire_bars}` entries as pending orders like the backtester (STRATEGY_FORMAT.md §3.8). No strategy in the library uses them, so check with a throw-away file the owner never deploys for real. **The Lab publishes `strategies/` and `control/portfolio.yaml` by itself: first set `git.publish: false` in `control/bot.yaml` on the PC (not committed) so the check file never leaves the PC**, and set it back in step 4.
-1. A copy of one simple family as `strategies/zz_pending_check/v1.tsf.yaml` (new `meta.id: zz_pending_check`, EURUSD M5 only) with `open.long.order: {type: stop, price: "close + 20 * atr", expire_bars: 2}`, so the price is far away and won't fill. `tradelab validate` clean. Add `zz_pending_check: {enabled: true}` to `control/portfolio.yaml` **on the PC only, not committed**, and `docker compose exec lab-sync tradelab trader push-config`.
-2. At its next signal: the decision row says `PENDING` with an `order_id`; the cTrader app (or `tradelab trader status`) shows one pending buy stop with SL and TP and an expiry; `"pending": 1` in the Trader's status.
-3. Two M5 bars later: a decision `EXPIRED` (or `REPLACED` if it signalled again), the order is gone at the broker, `"pending": 0`. Nothing filled, no position.
-4. Remove the family from `control/portfolio.yaml` and push the config again; delete `strategies/zz_pending_check/`; `git status` shows nothing from the check; only then put `git.publish` back (`git checkout control/bot.yaml`). Say whether anything surprised you (the broker refusing the order, the expiry not set).
-Done: one History line (placed, expired or replaced, cancelled at the broker). SMALL.
-**Waits for:** the owner (For you: allow the Trader commands); on 2026-10-01 the permission check refused them after step 1 and everything was rolled back.
+(No local task open: the next one comes after T-52.)
 
 ## Later
 
@@ -63,6 +60,8 @@ Cloud, from `results/`. (1) **The evolver at +0.10R:** when every family in `res
 
 ## History
 
+2026-10-02 · Test stop and limit entries on the demo Trader (T-38) · SMALL · DONE (local) · placed as a broker stop with expiry (PENDING, order id), REPLACED at the next signal (old cancelled, 1 pending), the broker expired it on its own; found: SL from the close not the order price (≈11× risk if filled), a removed family keeps its pending order → T-52
+2026-10-02 · Rebuild the Trader for the reconnect fix (T-45) · SMALL · DONE (local) · rebuilt; found the Trader could not load strategies since 10-01 14:47 (LOOP_ERROR no module sqlalchemy via research.backfill → analyzer: every bundle change) → fixed b754d6f + guard test; no disconnect since, so the reconnect path is not yet seen in a BRIEF
 2026-10-02 · Name every task by what it does (T-51) · SMALL · DONE (owner) · titles first in TODO.md headings, History, status and reports; the id only as a tag (TODO rules, CLAUDE.md)
 2026-10-02 · Check the bar data weekly for bad bars (T-50) · SMALL · DONE (cloud) · the research worker writes results/DATA.md weekly: broken bars, wick spikes, minute jumps per symbol, report only (tools audit A-13)
 2026-10-02 · Trade formation edges with a cost-aware stop (T-49) · SMALL · DONE (cloud; I-015) · an edge whose 1-ATR trade doesn't confirm is traded once more with a 5×-costs stop (1.5–4 ATR); old verdicts get only that backtest
@@ -71,6 +70,3 @@ Cloud, from `results/`. (1) **The evolver at +0.10R:** when every family in `res
 2026-10-02 · Read the evolver's first full pass (T-13, T-30, T-31) · SMALL · DONE (cloud) · evolver pass under costs v2 (36 months): 11 general + 25 specialize searches, ~2,600 backtests, ~11 h, 148 parent runs from backfill cells; all refused (best d +0.14R < 0.15), none reached OOS, no drops or adjusted families kept, no handover; TL-3 #3
 2026-10-01 · Check whether pdh_pdl_sweep pays inverted (T-29) · SMALL · DONE (cloud) · pdh_pdl_sweep not inverted: 3Y no_manage n 3,219, E −0.14R, 90% high −0.09R, costs 0.15R a trade, flip −0.22R < 0.05R (flat signal, the costs are the loss); the 5 other invertible versions fail too; the screen now judges the longest period holding all of a version's tracks
 2026-10-01 · Check the Lab's first publish of the new summaries (T-44) · SMALL · DONE (cloud) · the Lab's first publish of T-43's summaries: LAB.md CPU line, BACKFILL.md Costs (13 newly skipped, 0 newly promising), EVOLVER.md (searches use the backfill cells: 7 and 8), data/invert.csv (6 versions)
-2026-10-01 · Treat a dropped broker socket as a reconnect (T-46) · SMALL · DONE (cloud; Trader rebuild: T-45) · a broker socket that drops mid-step is a reconnect (`BROKER_DISCONNECTED` → drop → `BROKER_CONNECTED`, the gap noted), not a `LOOP_ERROR` that set the BRIEF's STATUS error and woke the Manager; tools audit A-03/A-11 and IDEAS I-011/I-012 moved to History
-2026-10-01 · Compare the backfill under old and new costs (T-41) · SMALL · DONE (cloud) · costs v1 → v2 from the published grids: 3Y −0.069 → −0.074R/tr overall, up to −0.02R on the overnight holders (donchian, supertrend), no family changed sign; 5Y now skipped on donchian, ema_pullback, london_breakout_au, vwap_reversion (partly the new screen.backfill gate); evolver searching again after the rerun; TL-3 #1 got the comparison
-
