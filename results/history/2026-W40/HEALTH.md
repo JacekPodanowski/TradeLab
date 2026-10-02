@@ -1,5 +1,5 @@
-# HEALTH 7d | uptime 62.5% | gaps 6 | reconnects 2 | orders 45 ok / 0 rejected
-window 09-29 09:37 → 10-01 20:34 UTC (ends at the Trader's last collected row)
+# HEALTH 7d | uptime 73.0% | gaps 6 | reconnects 2 | orders 76 ok / 0 rejected
+window 09-29 09:37 → 10-02 19:24 UTC (ends at the Trader's last collected row)
 
 ## GAPS (asleep, offline or stopped: bars not evaluated)
 |start UTC|dur|why|positions affected|handled|
@@ -12,7 +12,7 @@ window 09-29 09:37 → 10-01 20:34 UTC (ends at the Trader's last collected row)
 
 ## ERRORS (grouped)
 |code|count|first|last|example|
-|LOOP_ERROR|24|09-29 20:45|10-01 15:48|No module named 'sqlalchemy'|
+|LOOP_ERROR|26|09-29 20:45|10-02 11:24|No module named 'sqlalchemy'|
 |TRACK_ERROR|7|09-30 10:25|09-30 10:25|BLOCKED_PAYLOAD_TYPE: You are being rate limited|
 |BROKER_LOST|5|09-30 10:09|09-30 14:37|BLOCKED_PAYLOAD_TYPE: You are being rate limited|
 |BROKER_NOT_CONFIGURED|3|09-29 09:37|09-29 13:40|icmarkets: fill in .env: CTRADER_ACCESS_TOKEN, CTRADER_REFRESH_TOKEN (see docs/B|
@@ -20,9 +20,9 @@ window 09-29 09:37 → 10-01 20:34 UTC (ends at the Trader's last collected row)
 |RECONCILE_ERROR|2|09-30 10:09|09-30 10:15|INCORRECT_BOUNDARIES: Incorrect period boundaries|
 
 ## JOURNAL
-trades 44 | open 1 | dropped 0 | hash changes 0 | versions loaded 11
+trades 61 | open 14 | dropped 0 | hash changes 0 | versions loaded 12
 
 ## BAR DATA (the Lab's M1 cache; topped up hourly; stale = over 2 h behind on a trading day)
-last top-up 2026-10-01 22:11 UTC (through the Trader) | failed: XAUUSD, XTIUSD
-BTCUSD 6m | EURUSD 6m | GBPUSD 6m | NAS100 6m | USDJPY 6m | XAUUSD 66m | XTIUSD 66m
+last top-up 2026-10-02 21:17 UTC (through the Trader) | failed: XAUUSD, XTIUSD
+BTCUSD 59m | EURUSD 59m | GBPUSD 59m | NAS100 59m | USDJPY 59m | XAUUSD 2.0h | XTIUSD 2.0h
 stale: none

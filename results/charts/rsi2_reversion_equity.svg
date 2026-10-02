@@ -2,12 +2,12 @@
 <title>rsi2_reversion: cumulative R per variant (live)</title>
 <rect width='640' height='260' rx='8' fill='#1C191C'/>
 <text x='16' y='24' font-size='13' fill='#E6DFDC'>rsi2_reversion: cumulative R per variant (live)</text>
-<line x1='44' x2='530' y1='193.3' y2='193.3' stroke='#272225' stroke-width='1'/>
-<text x='38' y='197.3' font-size='10' fill='#948A87' text-anchor='end'>0R</text>
+<line x1='44' x2='530' y1='143.5' y2='143.5' stroke='#272225' stroke-width='1'/>
+<text x='38' y='147.5' font-size='10' fill='#948A87' text-anchor='end'>0R</text>
 <text x='38' y='44.0' font-size='10' fill='#948A87' text-anchor='end'>+2</text>
-<text x='38' y='236.0' font-size='10' fill='#948A87' text-anchor='end'>-1</text>
-<text x='530' y='252' font-size='10' fill='#948A87' text-anchor='end'>trades → 12</text>
-<polyline points='44.0,193.3 84.5,159.1 125.0,161.5 165.5,117.5 206.0,92.9 246.5,40.0 287.0,74.3 327.5,146.2 368.0,138.1 408.5,112.6 449.0,91.4 489.5,161.9 530.0,232.0' fill='none' stroke='#D9826F' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'><title>rsi2_reversion@v1: -0.6R over 12 trades</title></polyline>
-<circle cx='530.0' cy='232.0' r='4' fill='#D9826F' stroke='#1C191C' stroke-width='2'/>
-<text x='538' y='236.0' font-size='11' fill='#BDB3AF'>rsi2_reversion@v1 -0.6R</text>
+<text x='38' y='236.0' font-size='10' fill='#948A87' text-anchor='end'>-2</text>
+<text x='530' y='252' font-size='10' fill='#948A87' text-anchor='end'>trades → 22</text>
+<polyline points='44.0,143.5 66.1,120.4 88.2,122.1 110.3,92.3 132.4,75.7 154.5,40.0 176.5,63.2 198.6,111.7 220.7,106.2 242.8,89.0 264.9,74.7 287.0,122.3 309.1,169.6 331.2,143.4 353.3,87.4 375.4,136.5 397.5,183.8 419.5,232.0 441.6,224.3 463.7,190.2 485.8,161.9 507.9,143.5 530.0,138.5' fill='none' stroke='#D9826F' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'><title>rsi2_reversion@v1: +0.1R over 22 trades</title></polyline>
+<circle cx='530.0' cy='138.5' r='4' fill='#D9826F' stroke='#1C191C' stroke-width='2'/>
+<text x='538' y='142.5' font-size='11' fill='#BDB3AF'>rsi2_reversion@v1 +0.1R</text>
 </svg>

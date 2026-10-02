@@ -3,20 +3,22 @@
 
 ## LINEAGE (live)
 |variant|st|N|WR|E|CI|PF|DD|E30|v|
-|squeeze_breakout@v1|★|2|0|-1.02|-|0.0|-2.0|-|n<100|
+|squeeze_breakout@v1|★|4|0|-1.03|-1.11..-0.96|0.0|-4.1|-|n<100|
 
 ## TRACKS (live, by E)
 |variant|track|N|E|CI|v|
 |squeeze_breakout@v1|NAS100@H1|1|-1.01|-|n<100|
+|squeeze_breakout@v1|XAUUSD@M15|1|-1.03|-|n<100|
 |squeeze_breakout@v1|NAS100@M30|1|-1.03|-|n<100|
+|squeeze_breakout@v1|GBPUSD@M15|1|-1.06|-|n<100|
 
 ## EXITS (live)
 |variant|exit|N|avg R|
-|squeeze_breakout@v1|SL|2|-1.02|
+|squeeze_breakout@v1|SL|4|-1.03|
 
 ## MANAGEMENT (live; E and SD of the same trades: real, first bracket untouched, no stop/target moves)
 |variant|N|E real|E bracket|E no-manage|SD real|SD bracket|SD no-manage|
-|squeeze_breakout@v1|2|-1.02|-1.00|-1.00|+0.02|0.00|0.00|
+|squeeze_breakout@v1|4|-1.03|-1.02|-1.02|+0.02|+0.03|+0.03|
 
 ![equity](../charts/squeeze_breakout_equity.svg) ![hours](../charts/squeeze_breakout_hours.svg)
 
