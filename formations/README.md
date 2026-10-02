@@ -56,6 +56,7 @@ The Formationer (`src/tradelab/formations/`, [AI_TEAM.md](../docs/AI_TEAM.md#for
 Rules:
 - One idea per file. The claim is specific enough to be wrong.
 - Every occurrence counts against the baseline (random moments at the same hour and regime).
+- **An effect that fires every day at the same hour can't be a formation:** its baseline is that same hour on earlier days, so it is measured against itself. Test it as a strategy (`strategies/`), after costs.
 - The multiple-testing total includes every formation and every discovery candidate ever tested.
 
 ## Inverses

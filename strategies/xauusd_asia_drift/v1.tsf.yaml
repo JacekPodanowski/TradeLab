@@ -1,0 +1,56 @@
+tsf: "1.0"
+
+meta:
+  id: xauusd_asia_drift
+  version: 1
+  name: Gold Asia-session drift
+  author: researcher
+  created: 2026-10-02
+  scope: {type: general}
+  description: >
+    [GENERAL] Works on: XAUUSD. Gold's return comes mostly in Asian hours, US hours are flat or negative
+    (SSRN 7257240, hourly 2024-2026: Asia 77% of the log return; Blose et al. on COMEX 1985-2012:
+    overnight positive, day negative; evtradelabs M1 2003-2026: Asia +0.029% a session, p<0.001, said to be
+    below costs). Long at 00:00 UTC, flat at 07:45. Found by the free search agent 2026-10-02.
+  tags: [seasonality, gold, session, research]
+  lineage: {parent: null, origin: lab, changes: []}
+
+market:
+  symbols: [XAUUSD]
+  timeframes: [M15]
+  context_timeframes: [D1]
+
+session:
+  timezone: UTC
+  entry_windows: [["00:00", "00:30"]]
+  flatten: {at: "07:45", before_weekend: true}
+
+params:
+  entry_time: "00:00"
+  sl_atr: 3.0
+
+indicators:
+  atr:    {fn: atr, length: 14}
+  sma200: {fn: sma, length: 200, tf: D1}
+
+filters:
+  - {name: at_entry, when: time_is($entry_time)}
+
+open:
+  long: {trigger: "close > 0", order: {type: market}}
+  max_per_day: 1
+  one_position: true
+
+close:
+  stop_loss: {atr: $sl_atr}
+
+risk:
+  size: default
+
+evolution:
+  tune:
+    sl_atr: {min: 2.0, max: 4.0, step: 0.5}
+  optional_filters:
+    - {name: uptrend, when: "close > sma200", side: long}
+  max_changes_per_version: 1
+  objective: expectancy_r

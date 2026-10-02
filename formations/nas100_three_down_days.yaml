@@ -1,0 +1,42 @@
+formation: "1"
+id: nas100_three_down_days
+name: NAS100 after three down days, one of them a strong one
+kind: reversal
+source:
+  type: lead
+  ref: "Algomatic Trading, 3 best mean reversion strategies (3-down-3-up on the Nasdaq)"
+  link: https://www.algomatictrading.com/post/3-best-mean-reversion-strategies
+  summary: >
+    Nasdaq daily 1986-2024: buy after three bearish days (close < open) when one has a body over 70% of its
+    range, exit after three bullish days; 283 trades, 75% wins, R:R 1.2, about 10 days held; no costs, no
+    out-of-sample. Found by the free search agent 2026-10-02. Our horizon is 5 days.
+description: >
+  At the 16:00 New York cash close (the M30 bar from 15:30) of the third cash session in a row that closed
+  below its 09:30 open; the detected side is long for 5 days. Simplified: the source's "one body over 70%
+  of its range" condition is left out (no session high/low indicator).
+market: {symbols: [NAS100], timeframes: [M30], context_timeframes: [D1]}
+session: {timezone: America/New_York, windows: [["15:30", "15:30"]]}
+indicators:
+  atr: {fn: atr, length: 14, tf: D1}
+  o0:  {fn: price_at, time: "09:30", field: open}
+  o1:  {fn: price_at, time: "09:30", day_offset: -1, field: open}
+  c1:  {fn: price_at, time: "15:30", day_offset: -1, field: close}
+  o2:  {fn: price_at, time: "09:30", day_offset: -2, field: open}
+  c2:  {fn: price_at, time: "15:30", day_offset: -2, field: close}
+detect:
+  long: "time_is(\"15:30\") and close < o0 and c1 < o1 and c2 < o2"
+claim: {horizon: "5d", direction: with, move_atr: 0.5}
+status: needs_more_data
+results:
+  tested: '2026-10-02'
+  study_v: 2
+  period: 2016-04 .. 2026-04
+  events: 112
+  excess_atr: -0.075
+  ci: [-0.278, 0.128]
+  p: 0.54042
+  q: 0.8518
+  hit: 0.714
+  baseline_hit: 0.693
+  why: 'inconclusive: excess -0.07 ATR, q 0.852'
+  report: results/formations/nas100_three_down_days.md

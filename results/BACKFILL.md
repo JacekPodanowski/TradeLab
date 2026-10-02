@@ -1,12 +1,14 @@
-# BACKFILL  2026-10-02 13:35 UTC
-cells 316: done 172, skipped 144
+# BACKFILL  2026-10-02 18:36 UTC
+cells 332: done 179, held 2, paused 1, skipped 150
 engine: ready
 read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge shows only when the interval stays above 0; ! = data warning (below); 5Y/10Y run only where 3Y is promising (held = waiting for 3Y, skipped = 3Y not promising); stale = done under an older cost model, running again under costs v2
 
 | strategy | 1Y | 3Y | 5Y | 10Y |
 |---|---|---|---|---|
+| btc_night_drift@v1 | -8.3R 260tr (-0.03R/tr ±0.05) | 0/1 paused | 0/1 held | 0/1 held |
 | donchian_trend@v1 | -42.1R 1600tr (-0.03R/tr ±0.07) | -247.3R 4683tr (-0.05R/tr ±0.04) | 0/6 skipped | -358.3R 4333tr (-0.08R/tr ±0.05) ! |
 | ema_pullback@v1 | -260.6R 3241tr (-0.08R/tr ±0.04) | -928.0R 9612tr (-0.10R/tr ±0.02) | 0/15 skipped | -273.0R 1610tr (-0.17R/tr ±0.05) ! |
+| fx_post_fix_drift@v1 | -32.4R 515tr (-0.06R/tr ±0.05) | -40.5R 1536tr (-0.03R/tr ±0.03) | 0/2 skipped | 0/2 skipped |
 | index_orb@v1 | +17.8R 172tr (+0.10R/tr ±0.24) | +60.9R 514tr (+0.12R/tr ±0.16) | +125.2R 868tr (+0.14R/tr ±0.12) | +252.5R 1687tr (+0.15R/tr ±0.09) |
 | intraday_momentum@v1 | -43.7R 554tr (-0.08R/tr ±0.07) | -123.6R 1599tr (-0.08R/tr ±0.04) | 0/3 skipped | 0/3 skipped |
 | london_breakout@v1 | -88.4R 551tr (-0.16R/tr ±0.08) | -173.8R 1647tr (-0.11R/tr ±0.05) | 0/6 skipped | 0/6 skipped |
@@ -16,6 +18,7 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | squeeze_breakout@v1 | -38.5R 943tr (-0.04R/tr ±0.07) | -228.3R 2999tr (-0.08R/tr ±0.04) | +51.7R 490tr (+0.11R/tr ±0.08) | -5.2R 851tr (-0.01R/tr ±0.06) ! |
 | supertrend_adx@v1 | -89.8R 1750tr (-0.05R/tr ±0.04) | -288.3R 5185tr (-0.06R/tr ±0.02) | +44.7R 636tr (+0.07R/tr ±0.06) | -321.5R 3480tr (-0.09R/tr ±0.03) ! |
 | vwap_reversion@v1 | -3.6R 793tr (-0.00R/tr ±0.04) | -139.6R 2345tr (-0.06R/tr ±0.03) | 0/4 skipped | 0/4 skipped |
+| xauusd_asia_drift@v1 | +25.2R 256tr (+0.10R/tr ±0.13) | +25.3R 771tr (+0.03R/tr ±0.07) | 0/1 skipped | 0/1 skipped |
 
 ## Costs: the old cost model next to v2
 Per period: the cells measured under an older cost model (`costs_v` in brackets): their pooled mean R per trade and trades then, and the same cells under costs v2 (`k/m` = redone of them; 5Y/10Y cells the new 3Y result skips are not run again).

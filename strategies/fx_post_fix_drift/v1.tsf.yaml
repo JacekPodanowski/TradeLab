@@ -1,0 +1,52 @@
+tsf: "1.0"
+
+meta:
+  id: fx_post_fix_drift
+  version: 1
+  name: EUR and GBP drift up after the London fix
+  author: researcher
+  created: 2026-10-02
+  scope: {type: general}
+  description: >
+    [GENERAL] Works on: EURUSD, GBPUSD. Krohn, Mueller & Whelan (2024), Foreign exchange fixings and returns
+    around the clock, Journal of Finance 79(1): the dollar rises into the fixes and falls after them,
+    t 4.5-11.7 over 1999-2019, ~2 bps a leg, most windows negative at full spread. One leg only (the cheapest
+    to trade, one trade a day): long EUR/GBP from 16:15 London to 21:45. Found by the free search agent 2026-10-02.
+  tags: [fx, fix, time-of-day, research]
+  lineage: {parent: null, origin: lab, changes: []}
+
+market:
+  symbols: [EURUSD, GBPUSD]
+  timeframes: [M15]
+
+session:
+  timezone: Europe/London
+  entry_windows: [["16:15", "16:45"]]
+  flatten: {at: "21:45", before_weekend: true}
+
+params:
+  entry_time: "16:15"
+  sl_atr: 3.0
+
+indicators:
+  atr: {fn: atr, length: 14}
+
+filters:
+  - {name: at_entry, when: time_is($entry_time)}
+
+open:
+  long: {trigger: "close > 0", order: {type: market}}
+  max_per_day: 1
+  one_position: true
+
+close:
+  stop_loss: {atr: $sl_atr}
+
+risk:
+  size: default
+
+evolution:
+  tune:
+    sl_atr: {min: 2.0, max: 4.0, step: 0.5}
+  max_changes_per_version: 1
+  objective: expectancy_r
