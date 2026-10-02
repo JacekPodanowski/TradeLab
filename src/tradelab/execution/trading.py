@@ -84,6 +84,7 @@ class Trading:
         self.gap_until = 0.0            # entries wait for a poll that reconciled after a gap
         self.gaps: list[tuple[float, float]] = [tuple(g) for g in json.loads(self.store.get("gaps") or "[]")]
         self._said: set[str] = set()
+        self._orphans_for: str | None = None   # the bundle whose orphaned waiting entries were cancelled
         self._quotes: dict = {}          # one quote per symbol per bar close (quotes subscribe to spots: rate limits)
 
     # ---------------- the bundle ----------------
@@ -155,7 +156,11 @@ class Trading:
         self.last_minute = minute
         self.load()
         b = self.rt.broker
-        if b is None or not self.live:
+        if b is None:
+            return
+        if self._orphans_for != self.sha:                 # a bundle without a track: its waiting entries go (they
+            await self._cancel_orphans()                  # would wait for the broker's expiry, aged by nobody)
+        if not self.live:
             return
         if missed > 0:
             self.rt._event("NOT_EVALUATED", start=iso(minute - 60 * (missed + 1)), end=iso(minute - 60), minutes=missed,
@@ -374,6 +379,16 @@ class Trading:
                                     "bar_time": iso(float(m["open_bar"])), "side": m["side"], "outcome": why,
                                     "order_id": oid, "type": m["type"], "price": m["price"]})
         return True
+
+    async def _cancel_orphans(self) -> None:
+        """Waiting entries of tracks the current bundle no longer has (a family removed or paused): CANCELLED."""
+        keys = {x.key for x in self.live}
+        done = True
+        for oid, m in self.pending().items():
+            if m["key"] not in keys and not await self._cancel_pending(oid, m, "CANCELLED"):
+                done = False                              # filled or gone meanwhile: the poll decides; retry next time
+        if done:
+            self._orphans_for = self.sha
 
     async def _replace_pending(self, key: str, side: str) -> None:
         for oid, m in self.pending().items():

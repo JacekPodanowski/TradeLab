@@ -377,6 +377,22 @@ def test_an_entry_expires_after_its_bars_or_a_new_signal_replaces_it(tmp_path, b
     assert len(rt.trading.pending()) == 1 and len(sim.waiting) == 1
 
 
+def test_a_family_dropped_from_the_bundle_has_its_waiting_entry_cancelled(tmp_path):
+    """Found on the demo (T-38): a removed family's stop entry stayed at the broker until its expiry, aged by nobody."""
+    sim = SimBroker()
+    rt = make_trader(tmp_path, sim, strategy=pending_strategy(expire_bars=5))
+    m = next_minute()
+    tick(rt, sim, m)
+    (oid,) = rt.trading.pending()
+    root = tmp_path / "repo"
+    shutil.rmtree(root / "strategies" / "test_always")
+    (root / "control" / "portfolio.yaml").write_text("families: {}\n", encoding="utf-8")
+    rt.bundles.set_pending(build(root))
+    rt.bundles.apply_pending()
+    tick(rt, sim, m + 60)
+    assert not rt.trading.pending() and oid not in sim.waiting and outcomes(rt)[-1] == "CANCELLED"
+
+
 def test_a_price_already_reached_trades_at_market_and_a_vanished_order_is_recorded(tmp_path):
     sim = SimBroker()
     rt = make_trader(tmp_path, sim, strategy=pending_strategy(price="close - 0.0050"))   # a buy stop far below

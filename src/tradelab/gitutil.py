@@ -24,6 +24,8 @@ def commit_file(root: Path, rel: str, message: str) -> str | None:
     if git(root, "rev-parse", "--is-inside-work-tree").returncode != 0:
         return None
     git(root, "add", "--", rel)
+    if git(root, "diff", "--cached", "--quiet", "--", rel).returncode == 0:
+        return None                                   # unchanged (git's own wording varies, and warnings come first)
     done = git(root, "commit", "-m", message, "--", rel)
     if done.returncode != 0:
         if "nothing" in (done.stdout + done.stderr).lower():
