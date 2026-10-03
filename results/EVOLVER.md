@@ -4,7 +4,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 R per trade; d = the variant minus its parent on the same trades.
 
 - **waits:** no
-- **searching:** nothing
+- **searching:** S-0095 london_breakout_au@v1, stage candidates, since 2026-10-03T15:53, 22 backtests (0 from backfill cells), 6 queued
 
 ## Last search per family
 
@@ -20,7 +20,7 @@ R per trade; d = the variant minus its parent on the same trades.
 | ema_pullback>NAS100 | ema_pullback@v1>NAS100 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T17:14 | refused | 0.15 | 51 | 0 | no finding: best swing_bars 5→8: d +0.01R < 0.10 p=0.105 (137 tried in the family) |
 | ema_pullback>XAUUSD | ema_pullback@v1>XAUUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T17:34 | refused | 0.15 | 51 | 0 | no finding: best swing_bars 5→8: d +0.02R < 0.10 p=0.0789 (159 tried in the family) |
 | ema_pullback>XTIUSD | ema_pullback@v1>XTIUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T17:24 | refused | 0.15 | 51 | 0 | no finding: best +fresh_trend: d +0.04R < 0.10 p=0.0848 (148 tried in the family) |
-| index_orb | index_orb@v1 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T13:57 | refused | 0.07 | 12 | 0 | no finding: best range_minutes 5→15: d +0.07R < 0.10 p=0.219 (14 tried in the family) |
+| index_orb | index_orb@v1 · 2021-04-01 · costs_v2 · ev2 | 2026-10-03T15:52 | refused | 0.08 | 12 | 2 | no finding: best +with_prev_day_s: d +0.01R < 0.10 p=0.45 (21 tried in the family) |
 | intraday_momentum | intraday_momentum@v1 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T14:05 | refused | 0.13 | 40 | 0 | no finding: best entry_time 15:30→15:00: p 0.0231 > level 0.000113 (LORD++ test 18, 0 earlier discoveries) (18 tried in the family) |
 | london_breakout | london_breakout@v1 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T14:21 | refused | 0.25 | 84 | 0 | no finding: best +trend_h1_l: d +0.03R < 0.10 p=0.0758 (36 tried in the family) |
 | london_breakout>EURUSD | london_breakout@v1>EURUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T17:58 | refused | 0.11 | 28 | 0 | no finding: best +trend_h1_l: d +0.04R < 0.10 p=0.17 (54 tried in the family) |
@@ -52,9 +52,6 @@ R per trade; d = the variant minus its parent on the same trades.
 
 ## Last 30 events
 
-- 2026-10-02T18:14 SEARCH pdh_pdl_sweep variant=pdh_pdl_sweep@v1 search=S-0079 symbol=XAUUSD: specialize on XAUUSD (704 parent trades), 2 tracks
-- 2026-10-02T18:21 REFUSED pdh_pdl_sweep variant=pdh_pdl_sweep@v1 search=S-0079 symbol=XAUUSD: no finding: best +rsi_div_l: d +0.00R < 0.10 p=0.16 (96 tried in the family)
-- 2026-10-02T18:21 SEARCH rsi2_reversion variant=rsi2_reversion@v1 search=S-0080 symbol=EURUSD: specialize on EURUSD (2340 parent trades), 3 tracks
 - 2026-10-02T18:34 REFUSED rsi2_reversion variant=rsi2_reversion@v1 search=S-0080 symbol=EURUSD: no finding: best +not_strong_trend: d +0.02R < 0.10 p=0.0292 (93 tried in the family)
 - 2026-10-02T18:35 SEARCH rsi2_reversion variant=rsi2_reversion@v1 search=S-0081 symbol=GBPUSD: specialize on GBPUSD (2304 parent trades), 3 tracks
 - 2026-10-02T18:45 REFUSED rsi2_reversion variant=rsi2_reversion@v1 search=S-0081 symbol=GBPUSD: no finding: best -M15 (timeframe): d +0.02R < 0.10 p=0.0533 (105 tried in the family)
@@ -82,18 +79,20 @@ R per trade; d = the variant minus its parent on the same trades.
 - 2026-10-02T20:31 REFUSED vwap_reversion variant=vwap_reversion@v1 search=S-0092 symbol=XAUUSD: no finding: best +h1_flat: d +0.03R < 0.10 p=0.0619 (44 tried in the family)
 - 2026-10-02T20:32 SEARCH vwap_reversion variant=vwap_reversion@v1 search=S-0093 symbol=NAS100: specialize on NAS100 (552 parent trades), 2 tracks
 - 2026-10-02T20:37 REFUSED vwap_reversion variant=vwap_reversion@v1 search=S-0093 symbol=NAS100: no finding: best time_exit 2h→1h: d +0.01R < 0.10 p=0.268 (51 tried in the family)
+- 2026-10-03T15:48 SEARCH index_orb variant=index_orb@v1 search=S-0094: IS 2021-04-01..2024-09-30, OOS ..2026-04-01, 1 tracks
+- 2026-10-03T15:52 REFUSED index_orb variant=index_orb@v1 search=S-0094: no finding: best +with_prev_day_s: d +0.01R < 0.10 p=0.45 (21 tried in the family)
+- 2026-10-03T15:53 SEARCH london_breakout_au variant=london_breakout_au@v1 search=S-0095: IS 2021-04-01..2024-09-30, OOS ..2026-04-01, 2 tracks
 
 ## Out of sample
 
 no search has reached out of sample yet
 
-## Candidates of the latest search (S-0093)
+## Candidates of the latest search (S-0095)
 
-registry rows: screened 4, candidate 3; the first in order:
-- X-00867 screened adx_max 22→21: d -0.011, p 0.76
-- X-00868 screened adx_max 22→23: d -0.016, p 0.77
-- X-00869 screened sl_atr 1.0→1.25: d -0.027, p 0.94
-- X-00870 screened sl_atr 1.0→0.75: d -0.049, p 0.95
-- X-00871 candidate +h1_flat: n 356, d +0.002, p 0.47
-- X-00872 candidate time_exit 2h→1h: n 561, d +0.008, p 0.27
-- X-00873 candidate time_exit 2h→3h: n 552, d +0.001, p 0.44
+registry rows: screened 6; the first in order:
+- X-00881 screened rr 2.0→1.75: d +0.000, p 0.49
+- X-00882 screened max_range_atr 1.6→1.5: d +0.000, p 1
+- X-00883 screened max_range_atr 1.6→1.7: d +0.000, p 1
+- X-00884 screened +trend_h1_l: d -0.006, p 0.58
+- X-00885 screened rr 2.0→2.25: d -0.007, p 0.63
+- X-00886 screened buffer_atr 0.15→0.1: d -0.012, p 0.84

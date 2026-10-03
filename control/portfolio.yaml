@@ -3,17 +3,8 @@
 # prune: archived (stops trading, frees a slot in the 10-variant cap; file is kept)
 
 families:
-  london_breakout:   {enabled: true}
   london_breakout_au: {enabled: true}      # ADJUSTED for gold (XAUUSD)
   index_orb:         {enabled: true}
-  intraday_momentum: {enabled: true}
-  vwap_reversion:    {enabled: true}
-  rsi2_reversion:    {enabled: true}
-  ema_pullback:      {enabled: true}
-  donchian_trend:    {enabled: true}
-  squeeze_breakout:  {enabled: true}
-  pdh_pdl_sweep:     {enabled: true}
-  supertrend_adx:    {enabled: true}
 
 # Example of later entries written by the Manager:
 #  london_breakout: {enabled: true, pin: [v3], prune: [v2, v5], note: "v3 best E after costs"}

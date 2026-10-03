@@ -1,0 +1,49 @@
+# usdjpy-tokyo-session-patterns
+Searched: academic papers (Ito & Hashimoto 2006, Ito & Yamada 2017, NBER), practitioner backtests (YuRa Trading, KruegerAlgorithms 2026), FX microstructure studies, session volatility analyses. Result: 5 items. Blocked or empty sites: none.
+
+## 1 · FORMATION · Asian Session Range Breakout (London Open)
+**Rules:** Measure Asian session range (00:00–06:00 UTC / 09:00–15:00 JST) high/low on M15 bars. At London open (07:00 UTC / 16:00 JST), enter long if last completed M15 close > Asian high; enter short if last completed M15 close < Asian low. One trade per day, first trigger only. Hard SL 1.5× session range or fixed 30 pips; TP 1× range or trail. Skip if range < 15 pips or > 120 pips. Filter: avoid Gotobi days (5th, 10th, 15th, 20th, 25th, 30th) and BoJ meeting days.
+**Source:** YuRa Trading, "Asian Session Range Breakout - Backtest Results", https://yuratrading.com/results/range-breakout (opened); Ito & Hashimoto (2006) "Intraday seasonality in activities of the foreign exchange markets", J Japanese Intl Economies 20(4):637-664 (NBER w12413).
+**Evidence:** YuRa: Dukascopy tick data, IS 2019–2022, OOS 2022–2026, $10k → $20.2k, PF 1.163, WR 45.75%, max DD 23.7%, 1% risk/trade, $3.50/side/lot commission. Retained 96% of IS edge OOS. Passed 10k Monte Carlo (4% chance of loss). Ito & Hashimoto: EBS data 1999–2004, confirmed U-shaped volume/volatility for Tokyo participants; Tokyo range defines liquidity for London open.
+**Critique:** YuRa's 23.7% DD exceeds their 20% live gate; PF 1.16 below their 1.30 minimum. Range filter thresholds optimized IS; may not hold. Gotobi/BoJ filters not tested separately. No slippage model beyond fixed commission.
+**Survives costs?** Marginal. 1.16 PF on 1% risk with $3.50 commission means average trade must clear ~2.5 pips net. Typical Tokyo range 30–60 pips; breakout capture ~15–30 pips gross. After spread (0.5–1.5 pips), commission (0.7 pips), slippage (0.5–1 pip), net ~12–27 pips. Edge survives only if win rate holds >42% and losers don't exceed 1.5R.
+**Next step:** TradeLab should backtest with variable spreads, explicit slippage, and test Gotobi/BoJ day exclusion as separate ablation. Test range filter 20–100 pips. Test M5 vs M15 range definition. Run walk-forward 2019–2026 with monthly re-optimization.
+
+## 2 · FORMATION · Tokyo Morning Open Momentum (09:00–10:00 JST)
+**Rules:** At 09:00 JST (Tokyo cash equity open), if first M15 bar closes > open by > 5 pips and volume > 1.2× prior 5-day avg for that bar, enter long at next M15 open. SL = low of entry bar; TP = 1.5× risk or 09:55 fix (whichever first). Inverse for short: first M15 close < open by > 5 pips. Max 1 trade/day. Filter: skip if overnight NY range > 80 pips (gap risk).
+**Source:** acy.com "How the Asian Session Shapes USD/JPY" (opened); Ito & Hashimoto (2006) Fig 2-1/2-2 showing volume/volatility spike at Hour 0 (Tokyo open); fxopenhours.com "Tokyo Forex Session Hours" noting tightest spreads first 3 hours.
+**Evidence:** Ito & Hashimoto: EBS 1999–2004, USD/JPY shows distinct activity/volatility peak at Tokyo open (Hour 0 GMT = 09:00 JST), U-shape confirmed for Tokyo participants. acy.com: volatility spikes sharply at 08:00–09:00 JST as Japanese banks/funds enter; Asia high/low often defined in first hour. fxopenhours: spreads tightest 09:00–12:00 JST.
+**Critique:** Based on aggregate seasonality, not a tested strategy. No OOS backtest found. First-bar direction may be noisy; 5-pip threshold arbitrary. Volume data from EBS not available to retail CFD traders (no true volume). Overnight gap filter untested.
+**Survives costs?** Unknown. 5-pip move on M15 is small; spread 0.5–1.5 pips + commission 0.7 pips + slippage 0.5 pip = ~2 pips round-trip friction. Need >7 pip gross move for 2R. Plausible but unproven.
+**Next step:** TradeLab should backtest on M15 Dukascopy 2019–2026 with tick volume proxy (trade count). Test entry thresholds 3–10 pips. Test SL at entry bar low vs fixed 10 pips. Test holding to 09:55 fix vs fixed R-multiple.
+
+## 3 · RULE · Tokyo Lunch Volatility Collapse (11:30–12:30 JST) as Filter
+**Rules:** Do not enter new USDJPY trades 11:30–12:30 JST. Reduce position size 50% for existing trades. Widen stops 20% if holding through lunch. Resume normal sizing at 12:30 JST.
+**Source:** Ito & Hashimoto (2006) Section 3.3: "activities are quite low during the lunch hours of Tokyo"; fxopenhours.com "Volatility tends to decrease after the Tokyo lunch break (11:30 AM–12:30 PM JST) before picking up again in the afternoon"; Bauwens (2005) IMES DP 2005-E-3 on TSE lunch break duration patterns.
+**Evidence:** Ito & Hashimoto: EBS data shows quote/deal frequency drops sharply 11:30–12:30 JST (Hours 2–3 GMT), spread widens. Bauwens: TSE lunch 11:30–12:30 creates inverted-U duration pattern; afternoon session starts with higher durations (lower activity). fxopenhours: practitioner confirmation of volatility drop.
+**Critique:** Well-established microstructure fact, not a trade signal. Useful as risk filter only. No direct P&L evidence.
+**Survives costs?** N/A — it's a cost-avoidance rule. Wider spreads + lower liquidity = higher slippage probability. Avoiding trades or reducing size during this window should improve expectancy.
+**Next step:** TradeLab should measure slippage/spread expansion 11:30–12:30 vs adjacent hours in their execution data. Implement as filter in all USDJPY strategies and A/B test.
+
+## 4 · LEAD · Tokyo Fix Post-Fix Reversal (Non-Gotobi Days)
+**Rules:** On non-Gotobi days, if USDJPY rises > 8 pips in the 30 min into 09:55 JST (09:25–09:55), enter short at 09:55:30 JST (post-fix). SL = 09:55 high + 3 pips. TP = 50% retrace of pre-fix move or 10:25 JST (30 min), whichever first. Max 1 trade/day.
+**Source:** Ito & Yamada (2017) "Puzzles in the Tokyo fixing in the forex market", J Japanese Intl Economies 46:637-664 (ScienceDirect); KruegerAlgorithms (2026) "897,000 Tests...", https://kruegeralgorithms.com/en/research/fresh-scan-150-pattern-families (opened); EBC Gotobi strategy page noting "USD/JPY weakening after the fix... does not occur on every Gotobi Day".
+**Evidence:** Ito & Yamada: tick data shows order imbalance biased toward USD buying pre-fix; banks with private order flow buy at 09:54, sell at 09:55 spike. Spike frequency: 1 per 4 days. KruegerAlgorithms: 11 years M1 data, Tokyo fix in USDJPY +4.5 to +5.6 bps/trade on real ticks pre-fix; "not confirmed globally, pre-registered forward test until Sep 2027". EBC: academic studies find post-fix weakening but not consistent.
+**Critique:** TradeLab already tests `usdjpy_tokyo_fix_reversal` (formation) and archived `usdjpy_gotobi_prefix_rise` (failed). This lead isolates non-Gotobi days where fix flow is smaller but reversal may be cleaner. Krueger's edge is pre-fix long, not post-fix short. No OOS backtest for post-fix short on non-Gotobi.
+**Survives costs?** Unclear. Pre-fix move 8 pips is small; post-fix retrace may be 3–5 pips. Round-trip costs ~2 pips. Need >60% win rate. Ito & Yamada show spike every 4 days; if only 25% of days qualify, sample is thin.
+**Next step:** TradeLab should segment existing `usdjpy_tokyo_fix_reversal` backtest by Gotobi vs non-Gotobi. Test post-fix short on non-Gotobi with 8-pip pre-fix threshold. Compare to pre-fix long on Gotobi (Krueger's finding).
+
+## 5 · NOT-TO-TRADE · Tokyo Afternoon Fade (13:00–15:00 JST) Without London Catalyst
+**Rules:** Avoid new USDJPY trend-following entries 13:00–15:00 JST unless: (a) London open (16:00 JST) is < 60 min away, or (b) major JPY/US news scheduled, or (c) price breaks Asian session high/low with M15 close confirmation. Otherwise, only mean-reversion to Tokyo session VWAP allowed.
+**Source:** clearfx.substack.com "USD/JPY – Tokyo Recap & London/NY Outlook" (opened) showing Tokyo builds structure, London decides direction; Ito & Hashimoto (2006) showing Tokyo afternoon activity lower than morning, no U-shape end-of-day; YuRa Asian Range Breakout OOS trades triggered at London open, not Tokyo afternoon.
+**Evidence:** clearfx (May 2026): "Tokyo built the structure — London decides the direction, New York delivers the volatility." Tokyo session 08:00–16:00 JST showed consolidation after 10:00 JST breakout attempt. Ito & Hashimoto: Tokyo participants show U-shape (high open, low midday, high close) but close peak smaller than open; NY participants show no U-shape. YuRa: all Asian range breakout entries trigger at London open (07:00 UTC / 16:00 JST), none in Tokyo afternoon.
+**Critique:** Observational, not a tested rule. "Without London catalyst" is vague. Afternoon consolidation may still offer range-trade opportunities. Intervention risk (BoJ) often appears in Tokyo afternoon.
+**Survives costs?** As a filter, yes — avoiding low-volatility chop reduces commission/slippage drag. As a mean-reversion signal to VWAP, untested.
+**Next step:** TradeLab should analyze existing strategy trades by Tokyo hour-of-day. Quantify expectancy 13:00–15:00 JST vs 09:00–11:30 and 16:00+. Test VWAP reversion in afternoon window separately.
+
+## Good places for future searches
+- https://yuratrading.com/results/range-breakout — only OOS backtest of Asian range breakout on USDJPY with real costs; forward-test candidate
+- https://kruegeralgorithms.com/en/research/fresh-scan-150-pattern-families — large-scale pattern scan with pre-registered forward test on Tokyo fix; unique tick-level cost modeling
+- Ito & Yamada (2017) "Puzzles in the Tokyo fixing" — full paper has spike frequency tables, order imbalance stats, bank pricing bias; microstructure gold standard
+- clearfx.substack.com — practitioner session recaps with levels; may yield discretionary pattern labels for systematic testing
+- https://www.ebc.com/forex/gotobi-strategy — summarizes academic findings on Gotobi/fix; references Rime/Sarno/Sojli and BoJ/BIS working papers

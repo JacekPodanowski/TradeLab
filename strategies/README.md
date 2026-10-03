@@ -1,6 +1,6 @@
 # The strategy library
 
-One folder per family, one file per version (`<family>/v<N>.tsf.yaml`). Format: [docs/STRATEGY_FORMAT.md](../docs/STRATEGY_FORMAT.md). Check everything with `tradelab validate`. Files from other people go to `_inbox/`, which nothing loads until you review and move them.
+One folder per family, one file per version (`<family>/v<N>.tsf.yaml`). Format: [docs/STRATEGY_FORMAT.md](../docs/STRATEGY_FORMAT.md). Check everything with `tradelab validate`. Files from other people go to `_inbox/`, which nothing loads until you review and move them. Families that failed go to `archive/` (`tradelab archive`, its `ARCHIVE.md` says why): never loaded, backfilled, evolved or traded.
 
 These are starting hypotheses: a mix of edges, all intraday or short-term. The Lab and the Manager find out which ones work after costs.
 
