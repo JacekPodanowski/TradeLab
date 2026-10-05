@@ -107,7 +107,7 @@ def test_queue_order_1y_then_3y_new_versions_jump(tmp_path):
 
 def test_5y_and_10y_run_only_behind_a_promising_3y(tmp_path):
     from tradelab.research.backfill import PROMISING_MIN_TRADES
-    root = mini_repo(tmp_path, [("alpha", 1), ("beta", 1), ("gamma", 1)])
+    root = mini_repo(tmp_path, [("alpha", 1), ("beta", 1), ("gamma", 1), ("delta", 1)])
     bf = Backfill(root, tmp_path / "data", None)
     cells = discover(root)
     for c in cells:
@@ -117,9 +117,12 @@ def test_5y_and_10y_run_only_behind_a_promising_3y(tmp_path):
     bf.entry(next(c for c in cells if c.row == "alpha@v1" and c.period == "3Y"))["summary"] = {"r": 4.0, "trades": enough}
     bf.entry(next(c for c in cells if c.row == "beta@v1" and c.period == "3Y"))["summary"] = {"r": -2.0, "trades": 200}
     bf.entry(next(c for c in cells if c.row == "gamma@v1" and c.period == "3Y"))["summary"] = {"r": 3.0, "trades": enough - 1}
-    assert [c.key for c in bf.queue(NOW, cells)] == ["alpha@v1|EURUSD|H1|5Y", "alpha@v1|EURUSD|H1|10Y"]
+    bf.entry(next(c for c in cells if c.row == "delta@v1" and c.period == "3Y"))["summary"] = {"r": -5.0, "trades": 300}
+    bf.entry(next(c for c in cells if c.row == "delta@v1" and c.period == "1Y"))["summary"] = {"r": 2.0, "trades": 90}
     long = {c.row: bf.status(c, NOW) for c in cells if c.period == "10Y"}
-    assert long == {"alpha@v1": "empty", "beta@v1": "skipped", "gamma@v1": "skipped"}
+    # owner, 2026-10-05: a positive 1Y or 3Y never leaves 5Y/10Y skipped (gamma: few trades; delta: only 1Y up)
+    assert long == {"alpha@v1": "empty", "beta@v1": "skipped", "gamma@v1": "empty", "delta@v1": "empty"}
+    assert {c.key for c in bf.queue(NOW, cells)} == {f"{r}@v1|EURUSD|H1|{p}" for r in ("alpha", "gamma", "delta") for p in ("5Y", "10Y")}
     bf.entry(next(c for c in cells if c.row == "alpha@v1" and c.period == "3Y"))["state"] = "running"
     assert bf.status(next(c for c in cells if c.row == "alpha@v1" and c.period == "5Y"), NOW) == "held"
     grid = bf.grid(NOW)
@@ -355,6 +358,7 @@ def test_cells_from_an_older_cost_model_run_again_1y_then_3y_and_the_long_ones_w
     assert bf.rerun_left(NOW) == 0
     assert {p: bf.status(cells[p], NOW) for p in ("5Y", "10Y")} == {"5Y": "stale", "10Y": "stale"}   # gated again
     bf.entry(cells["3Y"])["summary"] = {"r": -3.0, "trades": 36, "costs_v": 2}
+    bf.entry(cells["1Y"])["summary"] = {"r": -1.0, "trades": 12, "costs_v": 2}          # a positive 1Y would keep it open
     assert bf.status(cells["5Y"], NOW) == "skipped"                                  # not promising any more
 
     (root / "control").mkdir()
@@ -412,7 +416,7 @@ def test_backfill_md_shows_the_old_costs_beside_the_new_and_the_tracks_re_gated(
            ("alpha", "10Y"): (8.0, 800), ("beta", "1Y"): (-1.0, 50), ("beta", "3Y"): (-2.0, 200)}
     for k, (r, n) in old.items():                                     # everything done under cost model 1
         bf.entry(cells[k]).update(state="done", summary={"r": r, "trades": n})
-    assert "## Costs" in bf.write_summary(NOW).read_text()           # old cells alone: listed, nothing redone yet
+    assert "## Costs" in bf.write_summary(NOW).read_text(encoding="utf-8")           # old cells alone: listed, nothing redone yet
     for k, (r, n) in {("alpha", "1Y"): (-2.0, 100), ("alpha", "3Y"): (-3.0, 300), ("beta", "1Y"): (0.5, 50),
                       ("beta", "3Y"): (4.0, 200)}.items():          # the rerun: alpha turns negative, beta positive
         e = bf.entry(cells[k])
@@ -425,7 +429,7 @@ def test_backfill_md_shows_the_old_costs_beside_the_new_and_the_tracks_re_gated(
     assert (a10["old_n"], a10["redone"], a10["cells"]) == (800, 0, 1)    # its old result, not run again (skipped)
     rg = {k: [x[0] for x in v] for k, v in ch["regated"].items()}
     assert rg == {"skipped": ["alpha@v1|EURUSD|H1"], "promising": ["beta@v1|EURUSD|H1"], "held": []}
-    text = bf.write_summary(NOW).read_text()
+    text = bf.write_summary(NOW).read_text(encoding="utf-8")
     assert "| alpha@v1 | v1 +0.060R/tr n=100 → -0.020R/tr n=100 1/1 | v1 +0.030R/tr n=300 → -0.010R/tr n=300 1/1 |" in text
     assert "1 newly skipped (they ran under the old costs), 1 newly promising (they never ran), 0 still held" in text
     assert "- alpha@v1|EURUSD|H1: 3Y +0.030R/tr n=300 → -0.010R/tr n=300" in text

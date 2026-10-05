@@ -8,8 +8,8 @@ as `<name>.costs_v<N>.json` for comparison; a stale 3Y cell holds its 5Y/10Y cel
 they are gated again on the new result (`backfill.rerun_old_costs` in control/bot.yaml).
 
 The periods are steps, not a rolling window (owner, 2026-09-29): 1Y is the goal for every track, then 3Y
-for every track; 5Y and 10Y run in the spare time, only on tracks whose 3Y cell is promising (net R above
-PROMISING_MIN_R on at least PROMISING_MIN_TRADES trades). A cell's dates are fixed when it first starts,
+for every track; 5Y and 10Y run in the spare time, once the 3Y cell is done, on tracks whose 3Y cell is promising
+(the screen) or whose 1Y or 3Y net result is positive (owner, 2026-10-05). A cell's dates are fixed when it first starts,
 and a done cell stays done (unless the cost model changed: stale, above).
 
 Queue order (in the research worker):
@@ -318,8 +318,9 @@ class Backfill:
         return s
 
     def gate(self, cell: Cell) -> str:
-        """A 5Y/10Y cell may run ("empty") only when its track's 3Y cell is done under the current cost model
-        and promising."""
+        """A 5Y/10Y cell may run ("empty") once its track's 3Y cell is done under the current cost model, when
+        the 3Y result is promising or the 1Y or 3Y net result is positive (owner, 2026-10-05: a positive
+        period is never left untested on the long ones)."""
         g = self.state["cells"].get(f"{cell.row}|{cell.symbol}|{cell.tf}|{GATE}") or {}
         if g.get("state") != "done" or self.old_costs(g):
             return "held"
@@ -331,7 +332,18 @@ class Backfill:
             from ..evidence import Sample, gate
             ok = bool(gate("screen.backfill", self.root).test(Sample.summary(n, summ["r"] / n, summ["sd_r"]),
                                                                record=False))
+        if not ok:
+            ok = any(r > 0 for r in self._net_r(cell, ("1Y", GATE)))
         return "empty" if ok else "skipped"
+
+    def _net_r(self, cell: Cell, periods: tuple) -> list[float]:
+        """Net R of this track's done cells (current cost model) in these periods."""
+        out = []
+        for per in periods:
+            e = self.state["cells"].get(f"{cell.row}|{cell.symbol}|{cell.tf}|{per}") or {}
+            if e.get("state") == "done" and not self.old_costs(e) and (e.get("summary") or {}).get("trades"):
+                out.append(float(e["summary"].get("r") or 0.0))
+        return out
 
     def note_new_versions(self, cells: list[Cell]) -> None:
         rows = list(dict.fromkeys(c.row for c in cells))
@@ -693,7 +705,7 @@ class Backfill:
                  "engine: " + ("ready" if g["engine"] else "not built yet (README Phase 3) - bars are cached meanwhile"),
                  f"read: `n<{MIN_TRADES}` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge "
                  "shows only when the interval stays above 0; ! = data warning (below); "
-                 f"5Y/10Y run only where 3Y is promising (held = waiting for 3Y, skipped = 3Y not promising); "
+                 f"5Y/10Y run where 3Y is promising or 1Y or 3Y is positive (held = waiting for 3Y, skipped = neither); "
                  f"stale = done under an older cost model, running again under costs v{getattr(self.engine, 'costs_v', '?')}",
                  "", "| strategy | " + " | ".join(PERIODS) + " |", "|---|" + "---|" * len(PERIODS)]
         warnings = []

@@ -86,10 +86,29 @@ Only with new Lab results since your last run (0.3).
 ## End of every run
 
 1. Update PLAN.md: Last run (UTC time, Lab online or offline), what you did, what you wait for, the next step.
-2. Run the tests of what you changed (CLAUDE.md, Rules of work 10) and `tradelab validate` for strategy files.
+2. **Write the review: `research/review.md`**, overwritten every run. It is the Agent review on the panel's
+   Overview, so the owner reads it first: **short and plain** (a headline, then 3–6 one-line items, each
+   under ~20 words, numbers from the analyzer), never a block of text. Exactly this shape:
+
+   ```markdown
+   ---
+   at: 2026-10-05 18:07 UTC
+   lab: online
+   ---
+   # One line: the most important thing this run
+   - **Tested:** what the Lab finished and its result (+0.03R a trade on 771 trades)
+   - **Archived:** what failed and why, or "nothing"
+   - **Built:** the strategies, formations or app improvements you pushed
+   - **Research:** topics sent out, or results you read
+   - **Next:** what the next run does
+   ```
+
+   Labels are yours to choose; keep the order: results first, next step last. The full story belongs in the
+   journal, not here.
+3. Run the tests of what you changed (CLAUDE.md, Rules of work 10) and `tradelab validate` for strategy files.
    **Commit and push to `main`** (the owner's choice, 2026-10-05): one commit per run, message
    `manager: <what> (<UTC date> <hh>:07)`. If a test fails, fix it or leave that change out, and say so.
-3. The run note in `research/journal/<date>.md`: what you verified, what you couldn't, what's still open.
+4. The run note in `research/journal/<date>.md`: what you verified, what you couldn't, what's still open.
    Anything only the owner can do → TODO.md's "For you".
 
 **Budget:** 4 runs a day (control/agents.yaml). A run with nothing new and the Lab offline can be short:

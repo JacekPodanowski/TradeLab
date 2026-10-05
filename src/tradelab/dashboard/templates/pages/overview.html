@@ -19,8 +19,19 @@
       <div class="chart" id="equity" data-chart="equity" data-src="/api/equity?range=60" role="img" aria-label="Account equity in R"></div>
     </div>
     <div class="card note review">
-      <div class="card-h"><h2>Agent review{% if note %} · {{ note.date | day }}{% endif %}</h2><a class="hint" href="#agent">Agent page →</a></div>
-      {% if note %}<div class="note-body">{{ note.markdown | md }}</div>{% else %}<div class="empty-state">No data</div>{% endif %}
+      {% if review %}
+      <div class="card-h"><h2>Agent review</h2><span class="hint num">{% if review.at %}{{ review.at }}{% endif %}{% if review.lab %} · Lab {{ review.lab }}{% endif %}</span></div>
+      <div class="note-body rv">
+        {% if review.headline %}<p class="rv-head">{{ review.headline | imd }}</p>{% endif %}
+        <dl class="rv-list">{% for i in review.items %}<dt>{{ i.label }}</dt><dd>{{ i.text | imd }}</dd>{% endfor %}</dl>
+      </div>
+      <a class="hint rv-more" href="#agent">Full note on the Agent page →</a>
+      {% elif note %}
+      <div class="card-h"><h2>Agent review · {{ note.date | day }}</h2><a class="hint" href="#agent">Agent page →</a></div>
+      <div class="note-body">{{ note.markdown | md }}</div>
+      {% else %}
+      <div class="card-h"><h2>Agent review</h2></div><div class="empty-state">No data</div>
+      {% endif %}
     </div>
   </div>
 

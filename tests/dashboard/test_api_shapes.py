@@ -167,3 +167,17 @@ def test_the_leaderboard_hides_retired_versions_and_archived_families(tmp_path):
             {"variant": "gone@v1", "e": 0.2, "status": "champion"}]
     (tmp_path / "data" / "analyzer" / "leaderboard.json").write_text(_json.dumps(rows), encoding="utf-8")
     assert [v["variant"] for v in AnalyzerSource(tmp_path).leaderboard()] == ["orb@v1"]
+
+
+def test_the_managers_review_is_parsed_for_the_overview(tmp_path):
+    from tradelab.dashboard.api import manager_review
+    (tmp_path / "research").mkdir()
+    assert manager_review(tmp_path) is None
+    (tmp_path / "research" / "review.md").write_text(
+        "---\nat: 2026-10-05 18:07 UTC\nlab: online\n---\n# Two strategies archived, one new to test\n\n"
+        "- **Tested:** 5Y of xauusd_asia_drift: +0.03R a trade\n- **Next:** support levels\nnot an item\n", encoding="utf-8")
+    r = manager_review(tmp_path)
+    assert r["at"] == "2026-10-05 18:07 UTC" and r["lab"] == "online"
+    assert r["headline"] == "Two strategies archived, one new to test"
+    assert r["items"] == [{"label": "Tested", "text": "5Y of xauusd_asia_drift: +0.03R a trade"},
+                          {"label": "Next", "text": "support levels"}]

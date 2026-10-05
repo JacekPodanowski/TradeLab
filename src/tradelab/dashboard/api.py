@@ -401,10 +401,40 @@ def trade_detail(t: dict, bars_root: Path, before: int = 14, after: int = 8) -> 
 REVIEW_LINE = re.compile(r"^\s*[-*]?\s*(\d{2}:\d{2})\s*(?:UTC)?\s*[·|:-]?\s*(quick|deep)\b\s*[·|:-]?\s*(.*)$", re.I)
 
 
+REVIEW_ITEM = re.compile(r"^\s*[-*]\s+\*\*([^*:]+):?\*\*:?\s*(.+)$")
+
+
+def manager_review(root: Path) -> dict | None:
+    """research/review.md, the Manager's short summary of its last run (MANAGER.md, end of every run):
+    a front matter (`at`, `lab`), a `# headline`, then `- **Label:** one line` items."""
+    p = root / "research" / "review.md"
+    try:
+        text = p.read_text(encoding="utf-8")
+    except OSError:
+        return None
+    meta, body = {}, text
+    if text.startswith("---"):
+        head, _, body = text[3:].partition("\n---")
+        for ln in head.splitlines():
+            k, sep, v = ln.partition(":")
+            if sep:
+                meta[k.strip()] = v.strip()
+    headline, items = None, []
+    for ln in body.splitlines():
+        if ln.startswith("# ") and headline is None:
+            headline = ln[2:].strip()
+        elif m := REVIEW_ITEM.match(ln):
+            items.append({"label": m[1].strip(), "text": m[2].strip()})
+    if not headline and not items:
+        return None
+    return {"at": meta.get("at"), "lab": meta.get("lab"), "headline": headline, "items": items[:6]}
+
+
 def agent_notes(root: Path, now: datetime) -> dict:
     """The Manager's notes from research/journal/<date>.md: the latest file is the daily note; its '- ' bullets are
     the "Last night" card; lines like `- 16:00 quick: no action` in today's file are the reviews (docs/FRONTEND.md)."""
-    out = {"note": None, "last_night": None, "reviews": [], "experiments": [], "evolution": []}
+    out = {"note": None, "last_night": None, "reviews": [], "experiments": [], "evolution": [],
+           "review": manager_review(root)}
     files = sorted(p for p in (root / "research" / "journal").glob("*.md") if re.fullmatch(r"\d{4}-\d{2}-\d{2}", p.stem))
     if not files:
         return out
