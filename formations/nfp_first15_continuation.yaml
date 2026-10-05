@@ -22,4 +22,17 @@ detect:
   long:  "time_is(\"08:45\") and nth_weekday(1, fri) and close - open >= 0.15 * atr"
   short: "time_is(\"08:45\") and nth_weekday(1, fri) and open - close >= 0.15 * atr"
 claim: {horizon: "4h", direction: with, move_atr: 0.5}
-status: untested
+status: rejected
+results:
+  tested: '2026-10-05'
+  study_v: 2
+  period: 2016-04 .. 2026-04
+  events: 192
+  excess_atr: -0.004
+  ci: [-0.096, 0.088]
+  p: 0.94037
+  q: 0.9836
+  hit: 0.281
+  baseline_hit: 0.179
+  why: 'no edge: excess -0.00 ATR, 90% CI top +0.09 < 0.1'
+  report: results/formations/nfp_first15_continuation.md

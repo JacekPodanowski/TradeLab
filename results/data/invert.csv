@@ -1,3 +1,3 @@
 variant,period,mode,n,e,hi,cost_r,flip_r,passed,why
 index_orb@v1,10Y,as_is,1687,0.1497,0.2400,0.0946,-0.4292,0,"E +0.15, 90% high +0.24 ≥ 0"
-london_breakout_au@v1,3Y,drop_management,566,-0.0105,0.0994,0.0481,-0.1955,0,"E -0.01, 90% high +0.10 ≥ 0"
+london_breakout_au@v1,10Y,drop_management,2126,-0.0757,-0.0176,0.0837,-0.1498,0,"flip ≥ -0.15R after costs (+0.08R a trade, twice) < 0.05"
