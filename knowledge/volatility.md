@@ -11,7 +11,7 @@
 ### K-volatility-002 · Intraday volatility is U-shaped
 **Rule:** Volatility, volume and spreads are highest near a session's open and close and lowest at midday.
 **Applies to:** NAS100 (the cash session); FX around the Tokyo, London and New York opens (Ito & Hashimoto 2006, K-sessions-001).
-**Source:** Andersen, T.G. & Bollerslev, T. (1997), Intraday periodicity and volatility persistence in financial markets, Journal of Empirical Finance 4(2-3); Admati & Pfleiderer (1988), K-algo-001. Caveat: Barardehi & Bernhardt, Revisiting the U-shaped patterns in volatility and price impacts, SSRN 3202021: part of the U is a measurement effect.
+**Source:** Andersen, T.G. & Bollerslev, T. (1997), Intraday periodicity and volatility persistence in financial markets, Journal of Empirical Finance 4(2-3); Admati & Pfleiderer (1988), K-algo-001. Caveat: Barardehi & Bernhardt, Revisiting the U-shaped patterns in volatility and price impacts, SSRN 3202021: part of the U is a measurement effect. Tokyo has a second dip at its lunch break (Ito, T. & Hashimoto, Y. (2006), Intraday seasonality in activity, quotations and trades in the foreign exchange market, Journal of the Japanese and International Economies 20(4)), so USDJPY's curve is W-shaped in Asian hours.
 **Evidence:** paper.
 **Tested by:** nothing yet: test being built (PLAN.md, Build tests for the knowledge rules)
 **Use:** an ATR measured over the whole day understates the open and overstates midday: session-open strategies (london_breakout, index_orb, pdh_pdl_sweep) should use stops sized from their own window, and the cost model needs costs by hour (TOOLS_AUDIT A-02).

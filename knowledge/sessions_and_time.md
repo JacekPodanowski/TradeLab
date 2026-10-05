@@ -23,5 +23,5 @@ Session opens and closes, the FX day, time-zone shifts, scheduled releases. The 
 **Applies to:** EURUSD, GBPUSD, USDJPY, XAUUSD, NAS100; M1-M30.
 **Source:** our own measurement on HistData EURUSD 2023 (research/DATA_SOURCES.md); practitioner reports of gold spreads widening many times over (magnitudes not verified).
 **Evidence:** tested by us (the spike exists); practitioner (the spreads).
-**Tested by:** nothing yet: test being built (PLAN.md, Build tests for the knowledge rules)
+**Tested by:** formation nfp_first15_continuation (untested; the NFP Friday's first 15 minutes, followed 4 h)
 **Use:** no entries in the release minute; the cost model must widen costs there (TOOLS_AUDIT A-02). A news calendar would let strategies stand aside: not planned yet.

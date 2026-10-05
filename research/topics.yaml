@@ -10,33 +10,6 @@
 #   focus / skip / where: optional, one line each
 
 topics:
-  - id: gold-london-ny-overlap-patterns
-    topic: XAUUSD behaviour in the London-New York overlap (12:00-16:00 UTC) that someone measured on intraday data, with numbers after costs
-    where: Reddit r/algotrading and r/Daytrading (through search snippets), MQL5 articles, blogs
-
-  - id: nas100-daily-mean-reversion-rules
-    topic: NAS100 / Nasdaq daily-bar mean-reversion rules (pullbacks in an uptrend, consecutive down days, gaps) with long backtests that include costs
-    skip: RSI(2), our three-down-days formation
-
-  - id: usdjpy-tokyo-session-patterns
-    topic: USDJPY patterns around the Tokyo session (open, 9:55 fix, lunch, close) beyond the gotobi and Tokyo-fix reversal we test, with intraday evidence
-
-  - id: oil-weekly-and-session-seasonality
-    topic: WTI crude (XTIUSD / CL) day-of-week, session and month-end patterns with intraday evidence, excluding the EIA report itself
-
-  - id: btc-weekend-and-funding-effects
-    topic: BTCUSD weekend, Monday and funding-rate-driven patterns that can be traded on a CFD, with out-of-sample numbers
-
-  - id: fx-intraday-reversal-after-news-spikes
-    topic: EURUSD and GBPUSD behaviour in the hour after large scheduled-news spikes (NFP, CPI, central-bank decisions) using price only, no consensus data
-
-  - id: volatility-filters-that-improve-breakouts
-    topic: Filters that measurably improve intraday breakout systems after costs (volatility regime, ATR percentile, time of day, day of week), from forums or papers with numbers
-
-  - id: forum-threads-live-results-2025-2026
-    topic: Forum threads (Elite Trader, Trade2Win, Forex Factory, MQL5, Reddit) where traders post live results of a systematic strategy on our symbols for 6+ months in 2025-2026
-
-  # Manager 2026-10-05: PLAN.md direction 1 (support and resistance), direction 4 (index_orb), direction 7 (the evolver)
   - id: sr-level-hold-break-rates
     topic: "Measured hold-versus-break rates of intraday support and resistance levels (prior week high/low, H1/H4 swing highs and lows, the overnight high/low, round numbers) on FX, gold or index futures, and what decides a hold (first touch vs retest, time of day, approach speed), with sample sizes"
     searches: 25

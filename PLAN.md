@@ -7,14 +7,14 @@ waits for the Lab. Kept short and current; finished directions leave with one li
 **Where we stand (2026-10-05):** one proven edge, index_orb (NAS100 opening-range breakout: +0.14 to +0.15R a
 trade on 5 and 10 years after costs). 9 textbook families and 23 formations failed and are archived
 (knowledge/failed.md). Under test: london_breakout_au (paused), btc_night_drift, xauusd_asia_drift, fx_post_fix_drift, us_open_orb, xtiusd_pit_orb
-and 15 formations.
+and 18 formations.
 
 ## Last run
 
 - 2026-10-05 18:07 UTC · Lab online (last `lab:` 15:17 UTC) · the first routine run. Read every result since
   10-02: london_breakout_au **paused** (5Y −0.09R/tr ±0.06, 10Y −0.09 ±0.04: it lost before 2023), nothing to
   archive by the rule, the evolver's 36 ev2 searches all refused (T-47 closed). The 9 free-inbox results
-  reviewed (journal). Built: **us_open_orb** and **xtiusd_pit_orb** (index_orb's rules on gold/oil/bitcoin at
+  reviewed: 3 formations kept, 17 dropped (journal). Built: **us_open_orb** and **xtiusd_pit_orb** (index_orb's rules on gold/oil/bitcoin at
   the US open, and on oil at its 09:00 ET open), `archive suggest` → a `watch:` list (5Y/10Y below 0), audit
   **A-25** (NAS100 slippage 13.6× the model on 13 fills: index_orb at risk), 4 research topics (levels,
   value area, ORB follow-ups, how to search variants). MANAGER.md: the PC is often off (not an alarm), only
@@ -26,7 +26,8 @@ and 15 formations.
   1Y and 3Y: inconclusive to slightly negative), and the Formationer's verdicts on the 15 open formations.
 - The evolver's first pass on 60 months: index_orb and london_breakout_au ran at 60 months (10-03, refused);
   the other families are archived, so the evolver has only the 5 live families left.
-- The backfill of the 2 new families us_open_orb and xtiusd_pit_orb (1Y, 3Y, then 5Y/10Y).
+- The backfill of the 2 new families us_open_orb and xtiusd_pit_orb (1Y, 3Y, then 5Y/10Y), and the
+  Formationer's verdicts on nas100_down_week_long, xtiusd_friday_afternoon_long, nfp_first15_continuation.
 - The 4 new topics: sr-level-hold-break-rates, sr-volume-profile-value-area, orb-improvements-after-2023,
   strategy-variant-search-methods (research/topics.yaml).
 
@@ -63,7 +64,12 @@ and 15 formations.
    Medium: research/jobs.py, backtest/run.py and engine.py, tests.
 2. **The evolver searches wider** once strategy-variant-search-methods is back: a coarse grid over every
    `tune` value (not ±1 step) with a plateau rule (a finding must hold for its neighbours too), per fold.
-3. **Families stuck in the backfill:** btc_night_drift and fx_post_fix_drift never get 5Y/10Y (3Y not
+3. **index_orb's opening-range size filter** (free inbox 2026-10-05): an optional filter `orb.size` between two
+   multiples of the daily ATR, thresholds from our own 20th/80th percentiles; goes in with index_orb's next
+   version (the evolver tries it). Distrust a gain that sits in one year.
+4. **A plain-MA control** beside every family's backfill (an untuned moving-average rule on the same track):
+   a strategy that doesn't beat it has no edge of its own (free inbox; audit item when built).
+5. **Families stuck in the backfill:** btc_night_drift and fx_post_fix_drift never get 5Y/10Y (3Y not
    promising) and never meet the archive rule (3Y interval touches 0): decide them by hand or add a rule.
 
 ## Knowledge rules waiting for a test (Task 2, step 4)
@@ -71,7 +77,6 @@ and 15 formations.
 Each needs a formation or a strategy that tests it (knowledge/README.md); the cost rules may become one
 formation that checks our cost model's assumptions against the bars.
 
-- K-algo-001 · Execution algorithms trade the open and the close hardest
 - K-algo-003 · Closing auctions and leveraged ETFs push in the direction of the day into the close
 - K-algo-005 · Triggered stops cascade: breaks through stop clusters run further than normal moves
 - K-algo-006 · Managed-futures (CTA) returns are mostly 1-12-month trend following
@@ -87,7 +92,6 @@ formation that checks our cost model's assumptions against the bars.
 - K-liquidity-003 · EUR and GBP are thin in Asian hours; that is where flash crashes happen
 - K-sessions-002 · The FX day ends at 17:00 New York
 - K-sessions-003 · For two to three weeks a year, London and New York are one hour closer
-- K-sessions-004 · Scheduled US releases spike volatility and spreads at a fixed minute
 - K-trends-001 · 1-12-month moves tend to continue (time-series momentum)
 - K-trends-004 · Short horizons reverse, medium horizons continue
 - K-trends-005 · Trend following crashes after a fall plus a volatility spike

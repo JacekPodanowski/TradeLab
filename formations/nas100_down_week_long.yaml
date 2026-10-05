@@ -1,0 +1,25 @@
+formation: "1"
+id: nas100_down_week_long
+name: NAS100 long after a down week
+kind: reversal
+source:
+  type: lead
+  ref: "StatOasis, weekly mean reversion on the Nasdaq-100 (free search agent 2026-10-03, nas100-daily-mean-reversion-rules)"
+  link: https://statoasis.com
+  summary: >
+    Buy the Nasdaq-100 at the Friday close of a week that closed lower than the week before, hold about a
+    week. The source's backtests have no costs and no out-of-sample split; the page exists (search snippet),
+    its numbers were not read (the proxy blocks it). Manager 2026-10-05.
+description: >
+  At the 16:00 New York cash close (the M30 bar from 15:30) on a Friday whose close is below the close five
+  trading days earlier (the previous Friday in a normal week; a holiday week shifts it by a day); the
+  detected side is long for 5 days. A one-week hold pays about 5 nights of swap, which the backtest charges.
+market: {symbols: [NAS100], timeframes: [M30], context_timeframes: [D1]}
+session: {timezone: America/New_York, windows: [["15:30", "15:30"]]}
+indicators:
+  atr: {fn: atr, length: 14, tf: D1}
+  c5:  {fn: price_at, time: "15:30", day_offset: -5, field: close}
+detect:
+  long: "time_is(\"15:30\") and weekday_in(fri, fri) and close < c5"
+claim: {horizon: "5d", direction: with, move_atr: 0.5}
+status: untested

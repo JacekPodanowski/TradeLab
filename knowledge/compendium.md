@@ -26,7 +26,7 @@ Rules (full text in the topic files):
 - **K-liquidity-002 · The previous day's high and low attract stops like round numbers** · formation pwh_pwl_sweep_reversal (needs_more_data) · [liquidity_and_stops.md](liquidity_and_stops.md)
 
 Rules whose test is still to be built (PLAN.md):
-- **K-algo-001 · Execution algorithms trade the open and the close hardest** · test being built (PLAN.md) · [algo_footprints.md](algo_footprints.md)
+- **K-algo-001 · Execution algorithms trade the open and the close hardest** · strategy us_open_orb, strategy xtiusd_pit_orb (backfill pending) · [algo_footprints.md](algo_footprints.md)
 - **K-algo-003 · Closing auctions and leveraged ETFs push in the direction of the day into the close** · test being built (PLAN.md) · [algo_footprints.md](algo_footprints.md)
 - **K-algo-005 · Triggered stops cascade: breaks through stop clusters run further than normal moves** · test being built (PLAN.md) · [algo_footprints.md](algo_footprints.md)
 - **K-algo-006 · Managed-futures (CTA) returns are mostly 1-12-month trend following** · test being built (PLAN.md) · [algo_footprints.md](algo_footprints.md)
@@ -42,7 +42,7 @@ Rules whose test is still to be built (PLAN.md):
 - **K-liquidity-003 · EUR and GBP are thin in Asian hours; that is where flash crashes happen** · test being built (PLAN.md) · [liquidity_and_stops.md](liquidity_and_stops.md)
 - **K-sessions-002 · The FX day ends at 17:00 New York** · test being built (PLAN.md) · [sessions_and_time.md](sessions_and_time.md)
 - **K-sessions-003 · For two to three weeks a year, London and New York are one hour closer** · test being built (PLAN.md) · [sessions_and_time.md](sessions_and_time.md)
-- **K-sessions-004 · Scheduled US releases spike volatility and spreads at a fixed minute** · test being built (PLAN.md) · [sessions_and_time.md](sessions_and_time.md)
+- **K-sessions-004 · Scheduled US releases spike volatility and spreads at a fixed minute** · formation nfp_first15_continuation (untested) · [sessions_and_time.md](sessions_and_time.md)
 - **K-trends-001 · 1-12-month moves tend to continue (time-series momentum)** · test being built (PLAN.md) · [trends.md](trends.md)
 - **K-trends-004 · Short horizons reverse, medium horizons continue** · test being built (PLAN.md) · [trends.md](trends.md)
 - **K-trends-005 · Trend following crashes after a fall plus a volatility spike** · test being built (PLAN.md) · [trends.md](trends.md)

@@ -1,0 +1,25 @@
+formation: "1"
+id: nfp_first15_continuation
+name: The first 15 minutes after the US jobs report set the direction
+kind: continuation
+source:
+  type: lead
+  ref: "K-sessions-004 (scheduled US releases spike volatility at a fixed minute); free search agent 2026-10-03 (fx-intraday-reversal-after-news-spikes, gold-london-ny-overlap-patterns)"
+  link: knowledge/sessions.md
+  summary: >
+    The agents' claim that the first 15 minutes after NFP hold for 4 hours has no source we could find, and
+    Andersen et al. (2003) / Ederington & Lee (1995) show a jump then little drift: so this tests K-sessions-004
+    with low prior odds. Manager 2026-10-05.
+description: >
+  On the first Friday of the month (the NFP date in about 85-90% of months; no calendar), at the close of the
+  08:30-08:45 New York M15 bar, if its body is at least 0.15 daily ATR, the detected side is the bar's
+  direction for 4 hours.
+market: {symbols: [EURUSD, GBPUSD, XAUUSD], timeframes: [M15], context_timeframes: [D1]}
+session: {timezone: America/New_York, windows: [["08:45", "08:45"]]}
+indicators:
+  atr: {fn: atr, length: 14, tf: D1}
+detect:
+  long:  "time_is(\"08:45\") and nth_weekday(1, fri) and close - open >= 0.15 * atr"
+  short: "time_is(\"08:45\") and nth_weekday(1, fri) and open - close >= 0.15 * atr"
+claim: {horizon: "4h", direction: with, move_atr: 0.5}
+status: untested

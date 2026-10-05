@@ -1,0 +1,24 @@
+formation: "1"
+id: xtiusd_friday_afternoon_long
+name: WTI rises into Friday's settlement
+kind: timing
+source:
+  type: lead
+  ref: "Rückert, 'Weekend Oil'; Meek & Hoelscher (2023), day-of-week effects in WTI (free search agent 2026-10-03, oil-weekly-and-session-seasonality)"
+  link: https://www.tandfonline.com
+  summary: >
+    Long WTI on Friday late morning into the afternoon, before the weekend. Meek & Hoelscher 2023 and Górska
+    & Krawiec 2015 find a positive Friday effect; Hoelscher et al. 2017 ("TGIF?") find Friday flat: contested.
+    Sources exist (search snippets); numbers not read. Manager 2026-10-05.
+description: >
+  On Friday, at the close of the 10:30-11:00 New York M30 bar, the detected side is long for 3 hours (to
+  14:00, before the 14:30 settlement). The baseline is the same hour on the other weekdays, so a Friday-only
+  effect is measured against them.
+market: {symbols: [XTIUSD], timeframes: [M30], context_timeframes: [D1]}
+session: {timezone: America/New_York, windows: [["11:00", "11:00"]]}
+indicators:
+  atr: {fn: atr, length: 14, tf: D1}
+detect:
+  long: "time_is(\"11:00\") and weekday_in(fri, fri)"
+claim: {horizon: "3h", direction: with, move_atr: 0.3}
+status: untested

@@ -9,7 +9,7 @@ Most volume is automated. Three kinds of bots leave patterns we can see in bars:
 **Applies to:** NAS100 (the cash session) and FX around the London and New York opens; M5-M30.
 **Source:** Admati, A. & Pfleiderer, P. (1988), A Theory of Intraday Patterns: Volume and Price Variability, Review of Financial Studies 1(1). The U-shape itself: K-volatility-002.
 **Evidence:** paper (the standard reference, widely replicated).
-**Tested by:** nothing yet: test being built (PLAN.md, Build tests for the knowledge rules)
+**Tested by:** strategy us_open_orb and strategy xtiusd_pit_orb (backfill pending: does index_orb's open edge carry to gold, oil and bitcoin at the US open, and to oil's own 09:00 open?)
 **Use:** don't assume one slippage figure for the whole day: midday fills are thinner. Supports keeping index_orb and intraday_momentum at the edges of the session; vwap_reversion should test an hour filter.
 
 ### K-algo-002 · The London 4 pm WM/R fix: pressure before, reversal after, strongest at month end
