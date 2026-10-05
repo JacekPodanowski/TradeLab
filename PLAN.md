@@ -6,19 +6,29 @@ waits for the Lab. Kept short and current; finished directions leave with one li
 **Goal:** strategies that make the most profit after costs, proven on our data (knowledge/README.md: Proven).
 **Where we stand (2026-10-05):** one proven edge, index_orb (NAS100 opening-range breakout: +0.14 to +0.15R a
 trade on 5 and 10 years after costs). 9 textbook families and 23 formations failed and are archived
-(knowledge/failed.md). Under test: london_breakout_au, btc_night_drift, xauusd_asia_drift, fx_post_fix_drift
+(knowledge/failed.md). Under test: london_breakout_au (paused), btc_night_drift, xauusd_asia_drift, fx_post_fix_drift, us_open_orb, xtiusd_pit_orb
 and 15 formations.
 
 ## Last run
 
-- (none yet: the first routine run fills this in: UTC time · Lab online/offline · what was done)
+- 2026-10-05 18:07 UTC · Lab online (last `lab:` 15:17 UTC) · the first routine run. Read every result since
+  10-02: london_breakout_au **paused** (5Y −0.09R/tr ±0.06, 10Y −0.09 ±0.04: it lost before 2023), nothing to
+  archive by the rule, the evolver's 36 ev2 searches all refused (T-47 closed). The 9 free-inbox results
+  reviewed (journal). Built: **us_open_orb** and **xtiusd_pit_orb** (index_orb's rules on gold/oil/bitcoin at
+  the US open, and on oil at its 09:00 ET open), `archive suggest` → a `watch:` list (5Y/10Y below 0), audit
+  **A-25** (NAS100 slippage 13.6× the model on 13 fills: index_orb at risk), 4 research topics (levels,
+  value area, ORB follow-ups, how to search variants). MANAGER.md: the PC is often off (not an alarm), only
+  good news goes to the owner's phone, cloud start-up tips.
 
 ## Waiting for the Lab
 
 - The first backtests of btc_night_drift, xauusd_asia_drift and fx_post_fix_drift on 5Y and 10Y (they ran on
   1Y and 3Y: inconclusive to slightly negative), and the Formationer's verdicts on the 15 open formations.
-- The WebHarvester's 8 first topics (results/HARVESTER.md); results in research/inbox/free/.
-- The evolver's first pass on 60 months (changed from 36 on 2026-10-03).
+- The evolver's first pass on 60 months: index_orb and london_breakout_au ran at 60 months (10-03, refused);
+  the other families are archived, so the evolver has only the 5 live families left.
+- The backfill of the 2 new families us_open_orb and xtiusd_pit_orb (1Y, 3Y, then 5Y/10Y).
+- The 4 new topics: sr-level-hold-break-rates, sr-volume-profile-value-area, orb-improvements-after-2023,
+  strategy-variant-search-methods (research/topics.yaml).
 
 ## Directions (pick the top one that isn't waiting; one at a time)
 
@@ -45,6 +55,16 @@ and 15 formations.
    symbols), and whether 60 months find more than 36 did.
 8. **Evolve the winners.** index_orb (and every strategy that becomes proven) gets one improvement a week:
    through the evolver or a research-job sweep (control/jobs/), or by hand as a new version with its reason.
+
+## Next improvements (task G)
+
+1. **Cost stress in research jobs** (audit A-25): `costs: {NAS100: {slippage: 7}}` in a job file, passed through
+   backtest.run to the engine's costs, so index_orb's 5Y/10Y can run at the Trader's recorded slippage.
+   Medium: research/jobs.py, backtest/run.py and engine.py, tests.
+2. **The evolver searches wider** once strategy-variant-search-methods is back: a coarse grid over every
+   `tune` value (not ±1 step) with a plateau rule (a finding must hold for its neighbours too), per fold.
+3. **Families stuck in the backfill:** btc_night_drift and fx_post_fix_drift never get 5Y/10Y (3Y not
+   promising) and never meet the archive rule (3Y interval touches 0): decide them by hand or add a rule.
 
 ## Knowledge rules waiting for a test (Task 2, step 4)
 

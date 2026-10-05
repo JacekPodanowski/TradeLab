@@ -13,11 +13,16 @@ Research is no longer yours to run: the Lab's free agents (the WebHarvester) res
 
 ## 0 · Start
 
-1. `git pull` on `main`. Read TODO.md's rules and the Agent slots' Status lines (another session may be
-   working; don't touch what a `· WORKING` slot holds). Read PLAN.md.
-2. Set up the tools: `pip install -e ".[test]"` (once per run), so `tradelab validate`, `tradelab archive`,
-   `tradelab knowledge check` and the tests work. You have no `.env`, no `data/` and no Docker: you read
-   what the Lab publishes (`results/`, `formations/`, `strategies/`, `research/inbox/`).
+1. **Get `main`:** `git fetch origin main && git checkout -B main origin/main`. (The cloud clone starts on a
+   detached HEAD at origin/main and its local `main` can be a stale, diverged branch: a plain `git pull`
+   then fails with "divergent branches". Reset to origin, never merge the stale one.) Read TODO.md's rules and
+   the Agent slots' Status lines (another session may be working; don't touch what a `· WORKING` slot holds).
+   Read PLAN.md.
+2. **Set up the tools** (once per run, ~1 min): the project needs Python ≥ 3.12 and the container's default
+   is 3.11, so: `python3.12 -m venv .venv && .venv/bin/pip install -q -e ".[test]"`, then call
+   `.venv/bin/tradelab …` and `.venv/bin/python -m pytest …` (no `activate`; the Windows paths in CLAUDE.md
+   are the Lab's). You have no `.env`, no `data/` and no Docker: you read what the Lab publishes
+   (`results/`, `formations/`, `strategies/`, `research/inbox/`).
 3. **Is the Lab online?** Compare the newest `lab:` commit on main (`git log -1 --grep '^lab:' --format=%cI`)
    with your last run (PLAN.md → Last run). **No `lab:` commit since your last run = the PC is off:** the
    tests, backfill and research you're waiting for haven't moved. Don't wait inside the run: note "Lab
@@ -25,6 +30,33 @@ Research is no longer yours to run: the Lab's free agents (the WebHarvester) res
    the free inbox), and go on with what doesn't (task 2: the plan, new strategies and formations, research
    topics, code). The skipped parts wait in PLAN.md → Waiting for the Lab, and the first run after the Lab is
    back does them first.
+4. **The PC going offline is normal** (owner, 2026-10-05): it is often off or asleep (nights, weekends), and
+   the Trader runs on it for now. So a stale Trader (`DATA last Trader row` hours or days old in the BRIEF,
+   gaps, `NOT_EVALUATED`, an old `STATUS error`) or a silent Lab is **not a health alarm and not a reason to
+   notify the owner**. It is a problem only when the Lab **is** publishing (fresh `lab:` commits, the bar
+   top-up current) while the Trader's rows stay old across trading hours for more than a day: then one line
+   in the run note and a Local agent task, no notification (0.5).
+
+5. **Notifications to the owner's phone: only good news** (owner, 2026-10-05). Send one (the PushNotification
+   tool) only when a run finds something positive: a strategy or version whose interval stays above 0 on
+   ≥ 100 trades after costs, a formation `confirmed`, the evolver keeping a new version or adjusted family, a
+   research lead that passed its first test, or a big step finished. Problems, failures, archives, a quiet run
+   and an offline PC go to the run note, `research/review.md` and TODO.md, never to the phone.
+
+**Cloud tips** (they save time every run):
+- `research/topics.yaml` and other YAML: quote any value that contains `: ` (a colon and a space), or the
+  file stops parsing; check with `.venv/bin/python -c "import yaml; yaml.safe_load(open('research/topics.yaml'))"`.
+- Read the Lab's numbers from `results/data/*.csv` (backtests.csv: every cell with n, e, ci_lo, ci_hi) rather
+  than parsing the markdown tables; `results/history/brief/` holds the older BRIEFs to see a trend.
+- Hand slow, independent work (checking the free inbox's sources on the web, a code search across many files)
+  to a background subagent and build meanwhile; the inbox's URLs and numbers are often invented.
+- The tests of a change: `grep -rl <module> tests` finds them; `tests/unit/test_config_files.py` and
+  `test_strategy_engine.py` cover strategy files and `control/portfolio.yaml` in a few seconds.
+- A new strategy family: copy the closest existing `v1.tsf.yaml`, change `meta` (id, description with the
+  hypothesis and its evidence, `lineage.origin: lab`), add it to `control/portfolio.yaml` as
+  `{enabled: false}  # under test`, then `.venv/bin/tradelab validate <file>`; the Lab backfills it by itself.
+- Push: `git push -u origin main`; on a network error retry 4 times (2, 4, 8, 16 s). A rejected push =
+  the Lab published meanwhile: `git pull --rebase origin main` and push again.
 
 ## Task 1 · Summary of the recent tests, and clean-up
 
@@ -34,7 +66,7 @@ Only with new Lab results since your last run (0.3).
    after costs), `results/EVOLVER.md` (what the evolver tried and kept), `results/formations/INDEX.md` and
    the new verdicts, `results/jobs/` (answers to your research jobs), `results/families/`, `results/HEALTH.md`
    and `results/BRIEF.md`. **Health first:** something broken → TODO.md's Local agent slot (the owner's PC
-   work) and the run note.
+   work) and the run note (a PC that was off is not broken: 0.4).
 2. **Write the summary** in `research/journal/<UTC date>.md` (≤ 30 lines a run): what was tested, what
    changed, numbers from the analyzer only (never your own arithmetic on raw trades; ≥ 100 trades to conclude).
 3. **Clean up what failed:** `tradelab archive suggest` lists the candidates. For **each**, before archiving:

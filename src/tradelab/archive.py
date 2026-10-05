@@ -173,9 +173,11 @@ def _status(p: Path) -> str | None:
 
 
 def suggest(root: Path) -> dict[str, list[tuple[str, str]]]:
-    """{"strategies": [(family, why)], "formations": [(id, why)]}: what the rules say should be archived."""
+    """{"strategies": [(family, why)], "formations": [(id, why)], "watch": [(family, why)]}: what the rules say
+    should be archived; "watch" (not a rule, for the Manager's judgement) = a family the 3Y rule keeps whose
+    5Y or 10Y interval (>= 100 trades) is wholly below 0."""
     root = Path(root)
-    out: dict[str, list[tuple[str, str]]] = {"strategies": [], "formations": []}
+    out: dict[str, list[tuple[str, str]]] = {"strategies": [], "formations": [], "watch": []}
     fdir = root / "formations"
     for p in sorted(fdir.glob("*.yaml")):
         if p.stem.endswith("_inverse"):
@@ -185,12 +187,15 @@ def suggest(root: Path) -> dict[str, list[tuple[str, str]]]:
             out["formations"].append((p.stem, "rejected" + (" (its inverse too)" if inv.exists() else "")))
     bf = root / "results" / "BACKFILL.md"
     rows: dict[str, list[str]] = {}
+    longer: dict[str, list[str]] = {}
     for line in (bf.read_text(encoding="utf-8").splitlines() if bf.exists() else []):
         m = ROW.match(line)
         if m:
             cells = [c.strip() for c in m["cells"].split("|")]
             if len(cells) >= 2:
                 rows.setdefault(m["fam"], []).append(cells[1])          # the 3Y column
+                longer.setdefault(m["fam"], []).extend(
+                    f"{per} {c}" for per, c in zip(("5Y", "10Y"), cells[2:4]))
         elif line.startswith("## "):
             if rows:
                 break                                                    # only the first table
@@ -206,4 +211,12 @@ def suggest(root: Path) -> dict[str, list[tuple[str, str]]]:
         else:
             if whys:
                 out["strategies"].append((fam, "; ".join(whys) + ": the 90% interval is below 0"))
+                continue
+        below = []
+        for c in longer.get(fam, []):
+            m = CELL.search(c)
+            if m and int(m["n"]) >= MIN_TRADES and float(m["m"]) + float(m["h"]) < 0:
+                below.append(f"{c.split()[0]} {m['m']}R/tr ±{m['h']} on {m['n']} trades")
+        if below:
+            out["watch"].append((fam, "; ".join(below) + ": below 0 on the longer periods, the 3Y rule keeps it"))
     return out

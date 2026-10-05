@@ -28,7 +28,8 @@ def _repo(tmp_path):
     (tmp_path / "results" / "BACKFILL.md").write_text(
         "| strategy | 1Y | 3Y | 5Y | 10Y |\n|---|---|---|---|---|\n"
         "| bad@v1 | x | -10.0R 500tr (-0.05R/tr ±0.03) | | |\n"
-        "| good@v1 | x | +1.0R 500tr (-0.01R/tr ±0.03) | | |\n"
+        "| good@v1 | x | +1.0R 500tr (-0.01R/tr ±0.03) | -9.0R 900tr (-0.01R/tr ±0.02) "
+        "| -50.0R 2000tr (-0.05R/tr ±0.02) |\n"
         "| gone@v1 | x | -10.0R 500tr (-0.05R/tr ±0.03) | | |\n"
         "\n## Costs\n| good@v1 | x | -99.0R 999tr (-0.50R/tr ±0.01) | | |\n", encoding="utf-8")
     return tmp_path
@@ -38,6 +39,7 @@ def test_suggest_follows_the_rules(tmp_path):
     s = ar.suggest(_repo(tmp_path))
     assert [f for f, _ in s["strategies"]] == ["bad"]      # the interval of good reaches 0; gone has no folder
     assert [f for f, _ in s["formations"]] == ["f1"]       # the inverse of f2 is still open
+    assert [(f, w.split(":")[0]) for f, w in s["watch"]] == [("good", "10Y -0.05R/tr ±0.02 on 2000 trades")]
 
 
 def test_a_strategy_moves_with_its_reports_and_leaves_the_portfolio(tmp_path):

@@ -26,7 +26,7 @@ The routine "TradeLab Manager" (https://claude.ai/code/routines/trig_01KPfqSEA7L
 
 ## Current
 
-The research tools of Phase 3 are built and ran their first full passes on the Lab (2026-10-01/02): no tuned version, no confirmed formation. On 2026-10-02 the owner lowered the evolver's bar to +0.10R a trade and approved better formation testing and safe research improvements; the cloud session built them (History) and merged them into `main`, and the Lab runs them by itself: the evolver searches every family again, the Formationer re-tests its edges with the cost-aware stop, the bar check writes results/DATA.md. Reading those runs is a cloud task in Later. Two tasks need the PC, below. `data/` stays on the PC; what a cloud task needs comes as a summary in `results/` (GITHUB.md §5).
+The research tools of Phase 3 are built and ran their first full passes on the Lab (2026-10-01/02): no tuned version, no confirmed formation. On 2026-10-02 the owner lowered the evolver's bar to +0.10R a trade and approved better formation testing and safe research improvements; the cloud session built them (History) and merged them into `main`, and the Lab runs them by itself: the evolver searches every family again, the Formationer re-tests its edges with the cost-aware stop, the bar check writes results/DATA.md. Their results are read (History, 2026-10-05): nothing passed; the Manager's routine now reads the Lab's results every run (MANAGER.md). Tasks that need the PC go under Local agent. `data/` stays on the PC; what a cloud task needs comes as a summary in `results/` (GITHUB.md §5).
 
 ### Local agent
 
@@ -34,15 +34,9 @@ The research tools of Phase 3 are built and ran their first full passes on the L
 
 Each task: on `main` (`git checkout main && git pull`), run what it says, report the numbers in its own line under it, and add its History line (by its title). The Lab pulls `main` and restarts its workers on new code by itself: a task's "restart" step is only needed for the Trader and the dashboard.
 
-(No local task open: the next one comes after T-52.)
+(No local task open.)
 
 ## Later
-
-### Read the Lab's runs under the new research rules (T-47)
-Cloud, from `results/`. (1) **The evolver at +0.10R:** when every family in `results/EVOLVER.md` has a `costs_v2 · ev2` line, list what passed the finding gate, what reached out of sample (the fold rows) and any new version or adjusted family (`tradelab validate` clean, its lineage names the change, an adjusted one has its portfolio line); the first pass's near misses were +0.10 to +0.14R (vwap_reversion −XAUUSD p 0.0003, intraday_momentum entry 15:00, supertrend_adx +adx_rising, squeeze_breakout on gold and oil). (2) **The cost-aware stop:** in `results/formations/INDEX.md`, the formations with a "/ …R at N ATR" backtest (USDJPY gotobi, NAS100 opening range, wide-range bar, the inverses): did any confirm? A confirmed one is a strategy idea (task B). (3) **The bar check:** `results/DATA.md`: suspect months per symbol; a month with many wick spikes or jumps → a local task to fetch it again. Journal paragraph, a FINDING in the partner draft if anything passed, one History line. SMALL.
-Note 2026-10-02 16:46 UTC: (1) the general searches, (2) and (3) are read (journal 2026-10-02): nothing passed, the cost-aware stop leaves gotobi at −0.19R, no broken bars. Left: the 25 per-symbol searches under `ev2`. 20:31 UTC: the Lab hasn't published since 16:36 UTC (no 19:45 BRIEF on `main`, the per-symbol searches still at S-0067): the PC off or asleep, or a git error; if it is still silent tomorrow morning, check `tradelab git status` on the PC.
-2026-10-05: the silence was the local session's uncommitted TODO.md and journal edits blocking the Lab's pull (GIT_FAILED in lab-sync); committed and pushed 6468772, the Lab publishes again. Its results since 10-02 are now on main.
-**Blocked by:** the per-symbol (specialize) searches finishing under `ev2` (~3 h from 16:30 UTC).
 
 ### Rough, not yet packages
 - Freeze L0–L4 (the foundation code), README Plan Phase 1. **Blocked by:** the week on the demo (from 2026-10-06).
@@ -51,6 +45,7 @@ Note 2026-10-02 16:46 UTC: (1) the general searches, (2) and (3) are read (journ
 
 ## History
 
+2026-10-05 · Read the Lab's runs under the new research rules (T-47) · SMALL · DONE (Manager routine) · every family has its `costs_v2 · ev2` search (the 25 per-symbol ones finished 10-02 20:37, index_orb and london_breakout_au at 60 months 10-03): all refused, nothing reached out of sample, no new version or adjusted family; best near misses +0.07 to +0.10R (journal 2026-10-05)
 2026-10-05 · Make the Manager the app's developer · SMALL · DONE (owner, local) · MANAGER.md (the routine: task 1 summary + clean-up with a why before each archive, task 2 development; skips Lab-dependent work while the PC is off), PLAN.md (its plan), knowledge split into compendium.md (1 proven: index_orb) / topic files (7 under test, 23 waiting for a test) / failed.md, `tradelab knowledge check`, free agents take any testable lead; routine every 6 h, pushes to main
 2026-10-03 · Let the Lab run free research agents (WebHarvester) · SMALL · DONE (owner, local) · the Manager no longer launches research: it sets research/topics.yaml; the harvester service runs one OpenCode free agent at a time in the WebHarvester repo (only that folder mounted), the research worker queues topics and brings results to research/inbox/free/ (results/HARVESTER.md); the Researcher subagent is retired (docs/FREE_RESEARCH.md)
 2026-10-03 · Archive what failed; evolver reads 5 years · SMALL · DONE (owner, local) · tradelab archive (suggest / strategy / formation / restore): 9 families with a 3Y interval below 0 and 23 rejected formations moved to archive/ with their reports, out of the portfolio (the Trader keeps index_orb, london_breakout_au); validation.history_months 36 → 60
@@ -60,4 +55,3 @@ Note 2026-10-02 16:46 UTC: (1) the general searches, (2) and (3) are read (journ
 2026-10-02 · Name every task by what it does (T-51) · SMALL · DONE (owner) · titles first in TODO.md headings, History, status and reports; the id only as a tag (TODO rules, CLAUDE.md)
 2026-10-02 · Check the bar data weekly for bad bars (T-50) · SMALL · DONE (cloud) · the research worker writes results/DATA.md weekly: broken bars, wick spikes, minute jumps per symbol, report only (tools audit A-13)
 2026-10-02 · Trade formation edges with a cost-aware stop (T-49) · SMALL · DONE (cloud; I-015) · an edge whose 1-ATR trade doesn't confirm is traded once more with a 5×-costs stop (1.5–4 ATR); old verdicts get only that backtest
-2026-10-02 · Lower the evolver's bar to +0.10R (T-48) · SMALL · DONE (owner) · decide.evolver_finding min effect 0.15 → 0.10R, rules version 2: every family is searched again

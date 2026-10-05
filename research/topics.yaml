@@ -35,3 +35,23 @@ topics:
 
   - id: forum-threads-live-results-2025-2026
     topic: Forum threads (Elite Trader, Trade2Win, Forex Factory, MQL5, Reddit) where traders post live results of a systematic strategy on our symbols for 6+ months in 2025-2026
+
+  # Manager 2026-10-05: PLAN.md direction 1 (support and resistance), direction 4 (index_orb), direction 7 (the evolver)
+  - id: sr-level-hold-break-rates
+    topic: "Measured hold-versus-break rates of intraday support and resistance levels (prior week high/low, H1/H4 swing highs and lows, the overnight high/low, round numbers) on FX, gold or index futures, and what decides a hold (first touch vs retest, time of day, approach speed), with sample sizes"
+    searches: 25
+    skip: "prior-day high/low sweeps and round-number stop runs (we tested and rejected them)"
+    where: "papers (SSRN, arXiv), Quantpedia, quant blogs, Reddit r/algotrading, Elite Trader"
+
+  - id: sr-volume-profile-value-area
+    topic: "Prior-day value area (VAH, VAL, POC) and high/low-volume nodes as levels on NAS100/ES or gold: published backtests of the \"80% rule\", value-area rejection or POC magnet trades, and whether tick volume reproduces them"
+    searches: 10
+
+  - id: orb-improvements-after-2023
+    topic: "Follow-ups to Zarattini, Barbon & Aziz's 5-minute opening range breakout (2023-2026) for Nasdaq/QQQ: exits (ATR stop, trailing, time), filters (relative volume, gap, prior-day level near the range, volatility regime) and other markets, with numbers after costs"
+    searches: 10
+
+  - id: strategy-variant-search-methods
+    topic: "How professional and open-source quants search strategy variants without overfitting: walk-forward optimisation, parameter-stability plateaus, combinatorial purged cross-validation, deflated Sharpe ratio, genetic or Bayesian search; concrete rules (how many folds, plateau width, acceptance thresholds) and open-source implementations"
+    searches: 25
+    where: "Lopez de Prado's papers, Bailey et al., Quantopian/QuantConnect forums, GitHub (mlfinlab, vectorbt, optuna examples)"
