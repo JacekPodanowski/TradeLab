@@ -7,7 +7,7 @@ from tradelab.dashboard.render import fmt_duration, fmt_r, fmt_usd_short, markdo
 
 PAGES = {
     "overview": ["Account equity", "Leaderboard", "Daily result", "Symbol fit", "Flags", "Open positions", "Evolution",
-                 "Agent review", "g-review", "<b>Decided.</b>",
+                 "Agent review", "g-review", "rv-head", "rv-text", "<b>+0.15R a trade on 1,687 trades</b>",
                  'data-chart="equity"', 'data-chart="spark"', 'data-chart="ci"', 'hx-trigger="every 60s"'],
     "strategies": ["london_breakout_au", "ADJUSTED", "For gold (XAUUSD), based on london_breakout@v1", "versions 3/10"],
     "trades": ["Timeframe", "Exit reason", 'name="from"', 'hx-get="/p/trades/rows"', "tr class=\"click\""],

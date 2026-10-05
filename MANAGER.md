@@ -87,24 +87,22 @@ Only with new Lab results since your last run (0.3).
 
 1. Update PLAN.md: Last run (UTC time, Lab online or offline), what you did, what you wait for, the next step.
 2. **Write the review: `research/review.md`**, overwritten every run. It is the Agent review on the panel's
-   Overview, so the owner reads it first: **short and plain** (a headline, then 3–6 one-line items, each
-   under ~20 words, numbers from the analyzer), never a block of text. Exactly this shape:
+   Overview, so the owner reads it first: **a title and a summary of at most 5 sentences** of this run's work,
+   with **the important things in bold** (results, what was archived or built, the next step). Plain sentences,
+   numbers from the analyzer, no lists, no block of text (the panel shows 5 sentences at most). Exactly this shape:
 
    ```markdown
    ---
    at: 2026-10-05 18:07 UTC
    lab: online
    ---
-   # One line: the most important thing this run
-   - **Tested:** what the Lab finished and its result (+0.03R a trade on 771 trades)
-   - **Archived:** what failed and why, or "nothing"
-   - **Built:** the strategies, formations or app improvements you pushed
-   - **Research:** topics sent out, or results you read
-   - **Next:** what the next run does
+   # The most important thing this run, in one line
+   The Lab finished xauusd_asia_drift's 5-year test: **+0.03R a trade on 771 trades**, not proven. **pdh_sweep
+   was archived**: costs eat its edge. I built **a support-level formation** and sent **2 research topics** on
+   Fibonacci levels. Next run reads their results.
    ```
 
-   Labels are yours to choose; keep the order: results first, next step last. The full story belongs in the
-   journal, not here.
+   The full story belongs in the journal, not here.
 3. Run the tests of what you changed (CLAUDE.md, Rules of work 10) and `tradelab validate` for strategy files.
    **Commit and push to `main`** (the owner's choice, 2026-10-05): one commit per run, message
    `manager: <what> (<UTC date> <hh>:07)`. If a test fails, fix it or leave that change out, and say so.

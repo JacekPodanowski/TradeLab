@@ -401,12 +401,13 @@ def trade_detail(t: dict, bars_root: Path, before: int = 14, after: int = 8) -> 
 REVIEW_LINE = re.compile(r"^\s*[-*]?\s*(\d{2}:\d{2})\s*(?:UTC)?\s*[·|:-]?\s*(quick|deep)\b\s*[·|:-]?\s*(.*)$", re.I)
 
 
-REVIEW_ITEM = re.compile(r"^\s*[-*]\s+\*\*([^*:]+):?\*\*:?\s*(.+)$")
+SENTENCE_END = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9*(])")
 
 
 def manager_review(root: Path) -> dict | None:
-    """research/review.md, the Manager's short summary of its last run (MANAGER.md, end of every run):
-    a front matter (`at`, `lab`), a `# headline`, then `- **Label:** one line` items."""
+    """research/review.md, the Manager's short summary of its last run (MANAGER.md, end of every run): a front
+    matter (`at`, `lab`), a `# title`, then one paragraph of at most 5 sentences with the important things in
+    **bold**. More than 5 sentences are cut to 5."""
     p = root / "research" / "review.md"
     try:
         text = p.read_text(encoding="utf-8")
@@ -419,15 +420,16 @@ def manager_review(root: Path) -> dict | None:
             k, sep, v = ln.partition(":")
             if sep:
                 meta[k.strip()] = v.strip()
-    headline, items = None, []
+    title, rest = None, []
     for ln in body.splitlines():
-        if ln.startswith("# ") and headline is None:
-            headline = ln[2:].strip()
-        elif m := REVIEW_ITEM.match(ln):
-            items.append({"label": m[1].strip(), "text": m[2].strip()})
-    if not headline and not items:
+        if ln.startswith("# ") and title is None:
+            title = ln[2:].strip()
+        elif ln.strip() and not ln.lstrip().startswith("#"):
+            rest.append(re.sub(r"^\s*[-*]\s+", "", ln).strip())
+    summary = " ".join(SENTENCE_END.split(" ".join(rest))[:5]).strip()
+    if not title and not summary:
         return None
-    return {"at": meta.get("at"), "lab": meta.get("lab"), "headline": headline, "items": items[:6]}
+    return {"at": meta.get("at"), "lab": meta.get("lab"), "title": title, "summary": summary}
 
 
 def agent_notes(root: Path, now: datetime) -> dict:
