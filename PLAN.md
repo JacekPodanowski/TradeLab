@@ -39,9 +39,10 @@ and 15 formations.
 7. **Evolve the evolver.** Its first passes found nothing to keep (36 searches, ~2,600 backtests, best +0.14R
    under a +0.15R bar, then +0.10R). Find out why and make it useful: research how professionals search
    strategy variants (walk-forward optimisation, parameter-stability plateaus, combinatorial purged
-   cross-validation, genetic or Bayesian search, regime-conditioned parameters), then propose changes in
-   IDEAS.md (foundation code needs the owner). Start with index_orb: which of its changes the evolver should
-   try (exits, filters, sessions, symbols), and whether 60 months find more than 36 did.
+   cross-validation, genetic or Bayesian search, regime-conditioned parameters), then **upgrade it directly**:
+   no IDEAS.md proposal, it doesn't really work now and there is nothing to lose (owner, 2026-10-05; CLAUDE.md
+   task G). Start with index_orb: which of its changes the evolver should try (exits, filters, sessions,
+   symbols), and whether 60 months find more than 36 did.
 8. **Evolve the winners.** index_orb (and every strategy that becomes proven) gets one improvement a week:
    through the evolver or a research-job sweep (control/jobs/), or by hand as a new version with its reason.
 

@@ -5,7 +5,7 @@
 #
 #   id:     lowercase-with-dashes, at most 80 characters: the result file's name
 #   topic:  what to research (one or two sentences)
-#   searches: your estimate of the web searches it needs: ~10 medium (the default), ~25 big (max 40).
+#   searches: your estimate of the web searches it needs: ~10 medium (the default), ~25 big (max 50).
 #             Small questions (1-3 searches) you answer yourself, in your run (MANAGER.md).
 #   focus / skip / where: optional, one line each
 

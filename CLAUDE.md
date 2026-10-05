@@ -106,6 +106,8 @@ Keep the answers in **[research/TOOLS_AUDIT.md](research/TOOLS_AUDIT.md)**, the 
 | **Medium** | up to a run's work: a new feature inside one part (a new indicator, an evolver option, a report, a CLI command, a dashboard view, a smarter search), several files, foundation code too | **Do it now**, in this run or the next; the full test suite before you push |
 | **Big** | changes how the system works as a whole: a new service or data source, the journal or database schema, how orders reach the broker, loosening a statistics rule, anything for real money or live mode, spending money | **IDEAS.md `PROPOSED`**, then wait for the owner's `APPROVED` |
 
+**What doesn't really work now needs no approval, whatever its size** (owner, 2026-10-05): a tool that gives no useful result (the evolver kept nothing in all its passes), a broken feature, a report nobody can use. There is nothing to lose: change it, rebuild it or replace it directly, even when the change is big. **Broken things are fixed fast**, first thing in the run that finds them. The only limits that stay: the "Never" list, real money and live mode, and loosening a statistics rule.
+
 Every change: tests with the code (Rules of work 10), the one doc it belongs to, then commit and push to `main`. A change the Trader runs (`broker/ execution/ node/ market/ strategy/`) reaches it only after a rebuild on the PC: add a small task under TODO.md's Local agent slot. When unsure between medium and big, it's medium if one run can finish it, test it and revert it.
 
 ## Your options

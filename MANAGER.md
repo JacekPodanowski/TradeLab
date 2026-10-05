@@ -74,7 +74,8 @@ Only with new Lab results since your last run (0.3).
 4. **Evolve what works best:** the strategies with the best results (index_orb first) get better through the
    evolver (`control/evolution.yaml`: its window, limits and search) or by your hand (a new version with one
    change and its reason; a research job sweep for a parameter). Never at the cost of the statistics rules.
-   **Evolve the evolver too** (PLAN.md): what it searches, how it decides, why it found nothing so far.
+   **Evolve the evolver too** (PLAN.md): what it searches, how it decides, why it found nothing so far. It
+   doesn't really work yet, so **upgrade it directly**, without asking (CLAUDE.md task G).
 5. **Build the missing tests:** PLAN.md lists the knowledge rules still waiting for a test; take one or two a
    run (a formation, or a strategy that trades the rule).
 6. **Improve the app, right away** (CLAUDE.md task G): whatever would make the Lab find better strategies

@@ -34,7 +34,7 @@ def _fake_opencode(monkeypatch, answer_on=("m2",)):
         if cmd[1] == "run" and cmd[3] in answer_on:
             tid = cmd[4].split("results/")[1].split(".md")[0]
             (cwd / "results" / f"{tid}.md").write_text("# result\n" + "x" * 300)
-        return subprocess.CompletedProcess(cmd, 0, "", "")
+        return subprocess.CompletedProcess(cmd, 0, '◈ Exa Web Search "gold asia"\n% WebFetch https://example.org\ndone\n', "")
     monkeypatch.setattr(hv.subprocess, "run", run)
     return calls
 
@@ -45,7 +45,7 @@ def test_sync_queues_valid_topics_and_writes_known(tmp_path):
     assert r["queued"] == ["gold-asia", "oil-eia"]                     # "Bad Id" is skipped
     assert "**Focus:** EIA" in (work / "queue" / "oil-eia.md").read_text()
     assert "about 10 web searches" in (work / "queue" / "oil-eia.md").read_text()          # no estimate: medium
-    assert [hv.searches({"searches": x}) for x in (25, "3", 500, "x")] == [25, 3, 40, 10]
+    assert [hv.searches({"searches": x}) for x in (25, "3", 500, "x")] == [25, 3, 50, 10]
     known = (work / "known.md").read_text()
     assert "index_orb" in known and "rsi2_reversion" in known and "Old dropped idea" in known
     assert hv.sync(root, work, root / "data")["queued"] == []           # once only
@@ -61,12 +61,14 @@ def test_a_step_tries_models_until_one_answers_then_sync_collects(tmp_path, monk
     assert not (work / "queue" / "gold-asia.md").exists()
     st = hv.read_state(work)
     assert st["topics"]["gold-asia"]["status"] == "done" and st["topics"]["gold-asia"]["model"] == "m2"
+    assert st["topics"]["gold-asia"]["searches"] == 4 and st["topics"]["gold-asia"]["budget"] == 10   # 2 a run, 2 runs
     res = work / "results" / "gold-asia.md"
     os.utime(res, (time.time() - 60, time.time() - 60))                  # finished writing
     r = hv.sync(root, work, root / "data")
     assert r["collected"] == ["gold-asia"] and not res.exists()
     assert (root / "research" / "inbox" / "free" / "gold-asia.md").read_text().startswith("# result")
     assert "research/inbox/free/gold-asia.md" in (root / "results" / "HARVESTER.md").read_text()
+    assert "4 searches of about 10" in (root / "results" / "HARVESTER.md").read_text()
     assert hv.sync(root, work, root / "data")["queued"] == []           # a collected topic is not run again
 
 

@@ -36,7 +36,7 @@ LIMIT_AFTER = 2                  # topics failing in a row = the limit
 IDLE_S = 60                      # an empty queue is looked at again after this
 MIN_RESULT_BYTES = 200
 DEFAULT_SEARCHES = 10            # a topic without `searches:` is a medium one (small 1-3 the Manager does itself)
-MAX_SEARCHES = 40
+MAX_SEARCHES = 50
 PREFERRED = ("opencode/nemotron-3-ultra-free", "opencode/mimo-v2.6-flash-free")
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{1,79}$")
 
@@ -82,23 +82,35 @@ def free_models(opencode: str = "opencode") -> list[str]:
     return [m for m in PREFERRED if m in found] + [m for m in found if m not in PREFERRED] or list(PREFERRED)
 
 
+SEARCH_LINE = re.compile(r"web ?search|web ?fetch", re.I)      # OpenCode prints one line per search / page read
+
+
+def count_searches(output: str) -> int:
+    """Web searches and page reads in an `opencode run` output (failed ones count too: they were tried)."""
+    return sum(1 for ln in output.splitlines() if SEARCH_LINE.search(ln) and not ln.lstrip().startswith("Error"))
+
+
 def run_topic(work: Path, tid: str, models: list[str], opencode: str = "opencode",
-              timeout_s: int = RUN_TIMEOUT_S) -> str | None:
-    """Try each model until results/<tid>.md appears. Returns the model that answered, or None."""
+              timeout_s: int = RUN_TIMEOUT_S) -> tuple[str | None, int]:
+    """Try each model until results/<tid>.md appears. Returns (the model that answered or None, the searches
+    used over every attempt)."""
     out = work / "results" / f"{tid}.md"
+    used = 0
     for m in models:
         try:
             r = subprocess.run([opencode, "run", "-m", m, PROMPT.format(id=tid)], cwd=work, capture_output=True,
                                text=True, encoding="utf-8", errors="replace", timeout=timeout_s)
-            tail = (r.stdout + r.stderr)[-300:].strip().replace("\n", " ")
+            text = (r.stdout or "") + "\n" + (r.stderr or "")
+            used += count_searches(text)
+            tail = text[-300:].strip().replace("\n", " ")
         except subprocess.TimeoutExpired:
             tail = "timeout"
         except OSError as e:
             tail = str(e)
         if out.exists() and out.stat().st_size >= MIN_RESULT_BYTES:
-            return m
+            return m, used
         log.info("harvester: %s on %s gave no result (%s)", tid, m, tail[-160:])
-    return None
+    return None, used
 
 
 def _git_commit(work: Path, msg: str) -> None:
@@ -127,8 +139,12 @@ def step(work: Path, opencode: str = "opencode", models: list[str] | None = None
     tid = q.stem
     st.update(running=tid, started=now_iso(), limited_until=None)
     _write_state(work, st)
-    model = run_topic(work, tid, models or free_models(opencode), opencode)
+    budget = re.search(r"about (\d+) web searches", q.read_text(encoding="utf-8"))
+    model, used = run_topic(work, tid, models or free_models(opencode), opencode)
     t = topics.setdefault(tid, {"tries": 0})
+    t["searches"] = t.get("searches", 0) + used
+    if budget:
+        t["budget"] = int(budget[1])
     t["last"] = now_iso()
     st["running"] = None
     if model:
@@ -201,7 +217,7 @@ def searches(t: dict) -> int:
 
 def _topic_md(t: dict) -> str:
     lines = [f"# {t['id']}", "", f"**Topic:** {str(t['topic']).strip()}",
-             f"**Search budget:** about {searches(t)} web searches or page reads; stop near it"]
+             f"**Search budget:** about {searches(t)} web searches or page reads; stop near it, unless a lead is promising: then dig deeper, past the budget if the search is going great"]
     for k in ("focus", "skip", "where"):
         if t.get(k):
             lines.append(f"**{k.capitalize()}:** {str(t[k]).strip()}")
@@ -295,6 +311,8 @@ def report(topics: list[dict], ledger: dict, st: dict) -> str:
         l = ledger.get(tid, {})
         if l.get("status") == "collected":
             what = f"result in research/inbox/free/{tid}.md ({l['at'][:10]})"
+            if s.get("searches") is not None:
+                what += f" · {s['searches']} searches" + (f" of about {s['budget']}" if s.get("budget") else "")
         elif s.get("status") == "failed":
             what = f"failed ({s.get('tries')} tries): give it a new id to run it again"
         elif st.get("running") == tid:
