@@ -2,12 +2,12 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** running `github-session-open-repos` since 2026-10-05T16:54:22Z
+**Agent:** running `github-gold-fx-intraday-repos` since 2026-10-05T17:39:32Z
 
 | topic | state |
 |---|---|
-| `github-session-open-repos` | running |
-| `github-gold-fx-intraday-repos` | queued |
+| `github-session-open-repos` | queued |
+| `github-gold-fx-intraday-repos` | running |
 | `github-placebo-and-plateau-code` | queued |
 | `validatedstrategies-orb-placebo` | queued |
 | `repo-purged-cv` | queued |
