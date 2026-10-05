@@ -156,3 +156,14 @@ def test_real_status_comes_from_the_lab(make_client, monkeypatch, tmp_path):
     (tmp_path / "data/lab/traders.json").write_text(json.dumps(
         {"active": "primary", "traders": {"primary": {"online": True, "last_ok": now, "status": status}}}))
     assert make_client(fixtures=False).get("/api/status").json()["state"] == "degraded"
+
+
+def test_the_leaderboard_hides_retired_versions_and_archived_families(tmp_path):
+    import json as _json
+    from tradelab.dashboard.api import AnalyzerSource
+    (tmp_path / "data" / "analyzer").mkdir(parents=True)
+    (tmp_path / "strategies" / "archive" / "gone").mkdir(parents=True)
+    rows = [{"variant": "orb@v1", "e": 0.1, "status": "champion"}, {"variant": "orb@v2", "e": 0.3, "status": "retired"},
+            {"variant": "gone@v1", "e": 0.2, "status": "champion"}]
+    (tmp_path / "data" / "analyzer" / "leaderboard.json").write_text(_json.dumps(rows), encoding="utf-8")
+    assert [v["variant"] for v in AnalyzerSource(tmp_path).leaderboard()] == ["orb@v1"]

@@ -30,8 +30,15 @@ JOBS    done - | waiting 0 | running - | backfill cells done 8
 """
 
 
+AGENTS = """manager:
+  max_runs_per_day: 4
+  wake_if: [needs_action, new_trusted_pattern, partner_reply, drawdown_alert, research_queue_empty]
+"""
+
 def test_the_gate_reads_the_owners_limits():
     runs, wake = G.agents_limits((ROOT / "control/agents.yaml").read_text(encoding="utf-8"))
+    assert runs == 4 and wake == set()                  # 2026-10-05: the schedule runs the Manager, the gate wakes nobody
+    runs, wake = G.agents_limits(AGENTS)
     assert runs == 4 and {"needs_action", "partner_reply", "research_queue_empty"} <= wake
 
 
@@ -71,8 +78,9 @@ def test_the_daily_cap_keeps_one_run_for_the_deep_review():
 
 def test_the_script_writes_github_outputs(tmp_path, capsys):
     (tmp_path / "BRIEF.md").write_text(ACTION, encoding="utf-8")
+    (tmp_path / "agents.yaml").write_text(AGENTS, encoding="utf-8")
     assert G.main(["--brief", str(tmp_path / "BRIEF.md"), "--state", str(tmp_path / "s.json"),
-                   "--agents", str(ROOT / "control/agents.yaml"), "--today", "2026-10-01"]) == 0
+                   "--agents", str(tmp_path / "agents.yaml"), "--today", "2026-10-01"]) == 0
     out = capsys.readouterr().out.splitlines()
     assert out[0] == "wake=true" and out[1].startswith("reasons=needs_action: formation confirmed")
     assert json.loads((tmp_path / "s.json").read_text())["runs"] == 1

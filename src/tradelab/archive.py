@@ -4,7 +4,8 @@
     strategies/<family>/                -> strategies/archive/<family>/
     results/families/<family>.md        -> results/families/archive/
     results/charts/<family>_*.svg       -> results/charts/archive/
-    control/portfolio.yaml              the family's line is removed: it stops trading
+    control/portfolio.yaml              the family's line is removed and it joins `archived:`: it stops trading,
+                                        and the Trader closes its open positions (execution/trading.py)
     formations/<id>.yaml (+ _inverse)   -> formations/archive/
     results/formations/<id>.md (+ inv.) -> results/formations/archive/
 
@@ -66,6 +67,28 @@ def _portfolio_drop(root: Path, fam: str) -> bool:
     return True
 
 
+ARCHIVED_HEAD = "# Archived families (tradelab archive): never traded; the Trader closes their open positions.\n"
+
+
+def _archived_list(root: Path, fam: str, add: bool) -> None:
+    """Add `fam` to (or remove it from) the portfolio's one-line `archived: [...]`, keeping every comment."""
+    p = root / "control" / "portfolio.yaml"
+    if not p.exists():
+        return
+    lines = p.read_text(encoding="utf-8").splitlines(keepends=True)
+    i = next((k for k, x in enumerate(lines) if x.startswith("archived:")), None)
+    names = list(yaml.safe_load(lines[i]).get("archived") or []) if i is not None else []
+    names = sorted(set(names) | {fam}) if add else [n for n in names if n != fam]
+    line = f"archived: [{', '.join(names)}]\n"
+    if i is not None:
+        lines[i] = line
+    elif add:
+        if lines and not lines[-1].endswith("\n"):
+            lines[-1] += "\n"
+        lines += ["\n", ARCHIVED_HEAD, line]
+    p.write_text("".join(lines), encoding="utf-8")
+
+
 def _portfolio_add(root: Path, fam: str) -> None:
     p = root / "control" / "portfolio.yaml"
     lines = p.read_text(encoding="utf-8").splitlines(keepends=True)
@@ -95,6 +118,7 @@ def strategy(root: Path, fam: str, why: str, today: date | None = None) -> list[
             moved.append(f"results/charts/{c.name}")
     if _portfolio_drop(root, fam):
         moved.append("control/portfolio.yaml (line removed)")
+    _archived_list(root, fam, add=True)
     _log(root / "strategies", f"- {(today or date.today()).isoformat()} · **{fam}** · {why}")
     return moved
 
@@ -126,6 +150,7 @@ def restore(root: Path, kind: str, name: str) -> list[str]:
         for c in sorted((root / "results" / "charts" / "archive").glob(f"{name}_*.svg")):
             _move(c, root / "results" / "charts" / c.name)
         _portfolio_add(root, name)
+        _archived_list(root, name, add=False)
         _log(root / "strategies", f"- {date.today().isoformat()} · **{name}** · restored")
     elif kind == "formation":
         for i in (name, f"{name}_inverse"):

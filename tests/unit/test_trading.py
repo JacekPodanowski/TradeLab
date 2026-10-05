@@ -393,6 +393,26 @@ def test_a_family_dropped_from_the_bundle_has_its_waiting_entry_cancelled(tmp_pa
     assert not rt.trading.pending() and oid not in sim.waiting and outcomes(rt)[-1] == "CANCELLED"
 
 
+def test_an_archived_familys_open_position_is_closed(tmp_path):
+    """The owner (2026-10-05): when a strategy is archived, its positions close; a family only dropped keeps them."""
+    for archived, closed in ((["test_always"], True), ([], False)):
+        sim = SimBroker()
+        rt = make_trader(tmp_path / str(closed), sim, bot={"risk": {"max_positions": 1}})
+        m = next_minute()
+        tick(rt, sim, m)
+        (pid,) = rt.store.tracked()
+        root = tmp_path / str(closed) / "repo"
+        shutil.rmtree(root / "strategies" / "test_always")
+        (root / "control" / "portfolio.yaml").write_text(f"families: {{}}\narchived: {archived}\n", encoding="utf-8")
+        rt.bundles.set_pending(build(root))
+        rt.bundles.apply_pending()
+        tick(rt, sim, m + 60)
+        closes = [r for r in rows(rt, "manage") if r["action"] == "close"]
+        assert (pid not in sim.pos) is closed and bool(closes) is closed
+        if closed:
+            assert closes[0]["reason"] == "ARCHIVED"
+
+
 def test_a_price_already_reached_trades_at_market_and_a_vanished_order_is_recorded(tmp_path):
     sim = SimBroker()
     rt = make_trader(tmp_path, sim, strategy=pending_strategy(price="close - 0.0050"))   # a buy stop far below

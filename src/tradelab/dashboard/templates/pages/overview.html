@@ -7,7 +7,8 @@
 
   <div class="grid g-hero" id="tiles" hx-get="/p/overview/tiles" hx-trigger="every 60s">{% include "partials/tiles.html" %}</div>
 
-  <div class="grid g-main">
+  {# one row: the equity graph (1/3) and the agent's latest review (2/3), no taller than the graph #}
+  <div class="grid g-review">
     <div class="card">
       <div class="card-h">
         <div><h2>Account equity</h2><div class="hint">Cumulative R, all variants combined</div></div>
@@ -17,46 +18,15 @@
       </div>
       <div class="chart" id="equity" data-chart="equity" data-src="/api/equity?range=60" role="img" aria-label="Account equity in R"></div>
     </div>
-
-    <div class="card note">
-      {% if last_night %}
-      <div class="card-h"><h2>Last night</h2><span class="hint num">{{ last_night.at | day }} · {{ last_night.at | hm }} UTC</span></div>
-      <div class="byline"><span class="avatar">AI</span>Deep review · quick checks every 4h</div>
-      <ul>{% for b in last_night.bullets %}<li>{{ b | imd }}</li>{% endfor %}</ul>
-      <div style="height:14px"></div>
-      {% endif %}
-      <div class="card-h" style="margin-bottom:4px"><h2>Evolution</h2><span class="hint">last 7 days</span></div>
-      <div class="list">
-        {% for e in evolution %}
-        <div class="item"><span class="when">{{ e.date | day }}</span><div class="what">{{ e.event }}<small>{{ e.detail }}</small></div><span></span></div>
-        {% else %}
-        <div class="empty-state">No data</div>
-        {% endfor %}
-      </div>
-    </div>
-  </div>
-
-  {# the agent's latest daily note and today's reviews, as on the Agent page #}
-  <div class="grid g-main">
-    <div class="card note">
-      <div class="card-h"><h2>Agent note{% if note %} · {{ note.date | day }}{% endif %}</h2><a class="hint" href="#agent">Agent page →</a></div>
+    <div class="card note review">
+      <div class="card-h"><h2>Agent review{% if note %} · {{ note.date | day }}{% endif %}</h2><a class="hint" href="#agent">Agent page →</a></div>
       {% if note %}<div class="note-body">{{ note.markdown | md }}</div>{% else %}<div class="empty-state">No data</div>{% endif %}
-    </div>
-    <div class="card">
-      <div class="card-h"><h2>Reviews today</h2><span class="hint">every 4 hours</span></div>
-      <div class="list">
-        {% for rv in reviews %}
-        <div class="item"><span class="when">{{ rv.time | hm }}</span><div class="what">{{ rv.outcome }}</div><span class="chip{% if rv.kind == 'deep' %} acc{% endif %}">{{ rv.kind }}</span></div>
-        {% else %}
-        <div class="empty-state">No data</div>
-        {% endfor %}
-      </div>
     </div>
   </div>
 
   <div class="card">
     <div class="card-h">
-      <div><h2>Leaderboard</h2><div class="hint">Active variants, live {{ ov.mode or "demo" }} results, sorted by expectancy</div></div>
+      <div><h2>Leaderboard</h2><div class="hint">Active variants (no retired or archived), live {{ ov.mode or "demo" }} results, sorted by expectancy</div></div>
       <div class="legend"><span><i style="background:var(--accent)"></i>champion</span><span><i style="border:1.5px solid var(--accent)"></i>challenger</span></div>
     </div>
     <div class="tbl-wrap"><table>
@@ -105,6 +75,17 @@
       <div class="card-h"><h2>Flags</h2><span class="hint">only what needs attention</span></div>
       <div class="list" id="flags" hx-get="/p/overview/flags" hx-trigger="every 60s">{% include "partials/flags.html" %}</div>
     </div>
-    <div class="card" id="open" hx-get="/p/overview/positions" hx-trigger="every 60s">{% include "partials/positions.html" %}</div>
+    <div class="card">
+      <div class="card-h"><h2>Evolution</h2><span class="hint">last 7 days</span></div>
+      <div class="list">
+        {% for e in evolution %}
+        <div class="item"><span class="when">{{ e.date | day }}</span><div class="what">{{ e.event }}<small>{{ e.detail }}</small></div><span></span></div>
+        {% else %}
+        <div class="empty-state">No data</div>
+        {% endfor %}
+      </div>
+    </div>
   </div>
+
+  <div class="card" id="open" hx-get="/p/overview/positions" hx-trigger="every 60s">{% include "partials/positions.html" %}</div>
 </section>

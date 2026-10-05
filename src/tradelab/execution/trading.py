@@ -85,6 +85,8 @@ class Trading:
         self.gaps: list[tuple[float, float]] = [tuple(g) for g in json.loads(self.store.get("gaps") or "[]")]
         self._said: set[str] = set()
         self._orphans_for: str | None = None   # the bundle whose orphaned waiting entries were cancelled
+        self.archived: set[str] = set()        # families the portfolio marks archived: their positions close
+        self._archived_for: str | None = None  # the bundle whose archived families' positions were closed
         self._quotes: dict = {}          # one quote per symbol per bar close (quotes subscribe to spots: rate limits)
 
     # ---------------- the bundle ----------------
@@ -99,6 +101,7 @@ class Trading:
         from ..research.backfill import warmup_plan
         root = self.rt.bundles.files_dir
         self.bot = _yaml(root / "control" / "bot.yaml")
+        self.archived = set(_yaml(root / "control" / "portfolio.yaml").get("archived") or [])
         self.safety = Safety.load(root / "control" / "safety.yaml")
         active = active_symbols(root)
         versions = {}
@@ -160,6 +163,8 @@ class Trading:
             return
         if self._orphans_for != self.sha:                 # a bundle without a track: its waiting entries go (they
             await self._cancel_orphans()                  # would wait for the broker's expiry, aged by nobody)
+        if self._archived_for != self.sha:                # an archived family (tradelab archive): its positions close
+            await self._close_archived(minute)
         if not self.live:
             return
         if missed > 0:
@@ -389,6 +394,18 @@ class Trading:
                 done = False                              # filled or gone meanwhile: the poll decides; retry next time
         if done:
             self._orphans_for = self.sha
+
+    async def _close_archived(self, minute: float) -> None:
+        """Open positions of families the portfolio lists under `archived:` close now (reason ARCHIVED)."""
+        done = True
+        if self.archived:
+            positions = {p.position_id for p in await self.rt.broker.positions()}
+            for pid, m in self.store.tracked().items():
+                if pid in positions and m["key"].split("@")[0] in self.archived and not m.get("closing"):
+                    await self._close(pid, m, "ARCHIVED", minute)
+                    done = done and m.get("closing") == "ARCHIVED"   # a refused close is tried again next minute
+        if done:
+            self._archived_for = self.sha
 
     async def _replace_pending(self, key: str, side: str) -> None:
         for oid, m in self.pending().items():

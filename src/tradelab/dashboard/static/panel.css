@@ -110,8 +110,12 @@ main > section{display:grid;gap:20px;min-width:0}
 .g-hero{grid-template-columns:minmax(260px,1.1fr) repeat(4,minmax(150px,1fr))}
 .g-main{grid-template-columns:minmax(0,2.2fr) minmax(300px,1fr)}
 .g-two{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
+.g-review{grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:stretch}                 /* the graph 1/3, the agent review 2/3 */
+.g-review>.review{contain:size;display:flex;flex-direction:column;min-height:0}                  /* the graph sets the row's height */
+.g-review>.review .note-body{flex:1;min-height:0;max-height:none;overflow-y:auto}
 @media (max-width:1180px){.sample{display:none}}
 @media (max-width:1180px){.g-hero{grid-template-columns:repeat(2,minmax(0,1fr))}.g-hero .hero{grid-column:1/-1}.g-main,.g-two{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){.g-review{grid-template-columns:minmax(0,1fr)}.g-review>.review{contain:none}.g-review>.review .note-body{max-height:320px}}
 @media (max-width:760px){
   .topbar-in{grid-template-columns:1fr auto;height:auto;padding-block:10px;row-gap:8px}
   nav.main{grid-column:1/-1;grid-row:2;justify-self:stretch;overflow-x:auto}

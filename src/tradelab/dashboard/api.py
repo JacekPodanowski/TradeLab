@@ -245,7 +245,12 @@ class AnalyzerSource:
         return self._doc("daily", [])[-days:]
 
     def leaderboard(self) -> list[dict]:
-        return sorted(self._doc("leaderboard", []), key=lambda v: v["e"], reverse=True)
+        """Live variants only: no retired version, no archived family (strategies/archive/, archive.py)."""
+        adir = self.root / "strategies" / "archive"
+        arch = {d.name for d in adir.iterdir() if d.is_dir()} if adir.is_dir() else set()
+        rows = [v for v in self._doc("leaderboard", [])
+                if v.get("status") != "retired" and str(v.get("variant", "")).split("@")[0] not in arch]
+        return sorted(rows, key=lambda v: v["e"], reverse=True)
 
     def fit(self) -> dict:
         return self._doc("fit", {"symbols": [], "rows": []})

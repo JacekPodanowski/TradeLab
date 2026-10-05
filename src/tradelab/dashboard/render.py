@@ -146,6 +146,8 @@ def make_templates() -> Jinja2Templates:
         daytime=fmt_daytime, hm=fmt_hm, when=fmt_when, relday=fmt_relday, duration=fmt_duration, pct=lambda x, d=1: f"{float(x):.{d}f}%",
         num=lambda x, d=0: f"{float(x):.{d}f}").items()})
     t.env.filters.update(tri=lambda x: Markup("") if x is None else tri(x), vname=vname, md=markdown, imd=inline_md)
+    static = Path(__file__).parent / "static"                    # ?v=<mtime>: a changed file is fetched again, never cached
+    t.env.globals["asset"] = lambda name: f"/static/{name}?v={int((static / name).stat().st_mtime)}"
     t.env.trim_blocks = True
     t.env.lstrip_blocks = True
     return t

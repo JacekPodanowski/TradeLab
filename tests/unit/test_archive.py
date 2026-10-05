@@ -2,6 +2,7 @@
 from datetime import date
 
 import pytest
+import yaml
 
 from tradelab import archive as ar
 
@@ -47,11 +48,13 @@ def test_a_strategy_moves_with_its_reports_and_leaves_the_portfolio(tmp_path):
     assert (root / "results" / "families" / "archive" / "bad.md").exists()
     assert (root / "results" / "charts" / "archive" / "bad_equity.svg").exists()
     pf = (root / "control" / "portfolio.yaml").read_text()
-    assert "bad:" not in pf and "good: {enabled: true}" in pf and "# tail" in pf
+    assert "  bad:" not in pf and "good: {enabled: true}" in pf and "# tail" in pf
+    assert yaml.safe_load(pf)["archived"] == ["bad"]                  # the Trader closes its positions
     assert "**bad** · 3Y -0.05R" in (root / "strategies" / "archive" / "ARCHIVE.md").read_text(encoding="utf-8")
     ar.restore(root, "strategy", "bad")
     assert (root / "strategies" / "bad" / "v1.tsf.yaml").exists()
     assert "  bad: {enabled: true}" in (root / "control" / "portfolio.yaml").read_text()
+    assert yaml.safe_load((root / "control" / "portfolio.yaml").read_text())["archived"] == []
 
 
 def test_a_formation_moves_with_its_inverse_and_report(tmp_path):

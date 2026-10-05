@@ -12,3 +12,6 @@ families:
 # Example of later entries written by the Manager:
 #  london_breakout: {enabled: true, pin: [v3], prune: [v2, v5], note: "v3 best E after costs"}
 #  rsi2_reversion:  {enabled: false, note: "E CI < 0 in all 4 variants"}
+
+# Archived families (tradelab archive): never traded; the Trader closes their open positions.
+archived: [donchian_trend, ema_pullback, intraday_momentum, london_breakout, pdh_pdl_sweep, rsi2_reversion, squeeze_breakout, supertrend_adx, vwap_reversion]

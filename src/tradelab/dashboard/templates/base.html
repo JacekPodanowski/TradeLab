@@ -9,11 +9,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/static/tokens.css">
-<link rel="stylesheet" href="/static/panel.css">
+<link rel="stylesheet" href="{{ asset('tokens.css') }}">
+<link rel="stylesheet" href="{{ asset('panel.css') }}">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/htmx/2.0.4/htmx.min.js" integrity="sha384-HGfztofotfshcF7+8n44JQL2oJmowVChPTg48S+jvZoztPfvwD79OC/LTtG6dMp+" crossorigin="anonymous"></script>
 <script src="/static/charts.js" defer></script>
-<script src="/static/app.js" defer></script>
+<script src="{{ asset('app.js') }}" defer></script>
 </head>
 <body>
 <header class="topbar">

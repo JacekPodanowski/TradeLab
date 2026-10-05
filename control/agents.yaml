@@ -1,4 +1,5 @@
-# The AI side: limits and permissions (docs/AI_TEAM.md). From your answers of 2026-09-29.
+# The AI side: limits and permissions (docs/AI_TEAM.md). Owner's answers of 2026-09-29, updated 2026-10-05
+# for the developer Manager (MANAGER.md) and the free research agents (docs/FREE_RESEARCH.md).
 # Editable by you. The agent may read it, never loosen it.
 
 plan: pro                          # Claude Pro: cloud sessions and routines share its limits
@@ -7,37 +8,43 @@ credits:
   expires: 2026-11-05              # after that the plan's regular usage applies
 paid_usd_per_month: 0              # no API key, no purchased credits: stay inside the subscription
 
-manager:
-  model: opus                      # Claude Opus (currently Opus 5.5), the decider
+manager:                           # the one Claude agent: the app's developer (MANAGER.md, its plan in PLAN.md)
+  model: opus                      # Claude Opus (currently Opus 5.5)
   effort: high                     # reasoning effort
-  gate_every_hours: 4              # Python builds the brief; the Manager wakes only for a reason
-  deep_review_at: "00:07"          # one scheduled deep review a day
-  wake_if: [needs_action, new_trusted_pattern, partner_reply, drawdown_alert, research_queue_empty]
-  max_runs_per_day: 4              # Pro's routine cap; quiet day = 1 run
+  routine: "7 */6 * * *"           # a claude.ai routine every 6 h: 00:07, 06:07, 12:07, 18:07 UTC (owner, 2026-10-05)
+  max_runs_per_day: 4              # = the schedule; no extra wakes
+  wake_if: []                      # the gate (.github/workflows/brain-gate.yml) wakes nobody: the schedule runs it
+  lands_on: main                   # commits and pushes straight to main after its tests pass (owner, 2026-10-05)
+  max_new_families_per_run: 2      # each with a hypothesis that names its evidence (MANAGER.md, task 2)
+  own_web_research: small          # a specific search of its own is fine; anything bigger is a topic for the free agents
   may_do_without_asking:           # demo account only
     - start_pause_prune_strategies   # control/portfolio.yaml
-    - research_schedule_and_jobs     # control/research.yaml, control/jobs/
-    - new_strategy_versions          # after tradelab validate passes
+    - archive_failed_work            # tradelab archive, after finding why it failed (MANAGER.md, task 1)
+    - research_topics_jobs_schedule  # research/topics.yaml, control/jobs/, control/research.yaml
+    - new_strategies_and_formations  # after tradelab validate passes
+    - knowledge                      # knowledge/: compendium.md, failed.md, the topic files (every rule names its test)
     - draft_partner_messages         # Z_Communication/tradelab/ (the owner sends them)
-    - small_code_fixes               # tested, agent-writable paths, easy to revert (IDEAS.md "small")
+    - small_code_fixes               # tested, easy to revert (IDEAS.md "small")
   needs_owner:
     - foundation_code                # broker/ market/ strategy/ execution/ journal/ node/ sync/
     - control/safety.yaml
+    - control/agents.yaml
+    - control/symbols.yaml
     - live_mode
     - sending_partner_messages
     - .env
     - big_ideas                      # IDEAS.md PROPOSED -> APPROVED
+    - opening_the_webharvester       # a black box: topics in, results out (docs/FREE_RESEARCH.md)
 
-researcher:                        # a SUBAGENT the Manager calls (docs/AI_TEAM.md); proposes, never decides. Not built yet
-  model: sonnet                    # Claude Sonnet (currently Sonnet 5): reading and summarising, lighter on the Pro limits
-  effort: medium                   # owner, 2026-09-29: medium is enough for reading and summarising
-  max_calls_per_day: 1             # inside a Manager run, own context window
-  max_items_per_run: 3             # leads, compendium rules or formation files
-  skip_if_untested_over: 6         # untested leads + formations
-  max_new_strategies_per_week: 2   # only from confirmed formations, evidenced rules, trusted findings
-  max_live_invented_families: 3
-  keep_pdfs: false                 # links and summaries only
-formationer:                       # a Python tool in the research worker, not an agent; 0 tokens. Not built yet
+free_research:                     # the WebHarvester: OpenCode's free models, launched by the Lab, not Claude ($0)
+  runs_on: lab                     # the harvester service on the PC; nothing runs while the PC is off
+  agents_at_once: 1                # one topic at a time, until the topics run out or the free limit
+  cooldown_after_limit_hours: 2    # two topics failing in a row = the free limit
+  topics: research/topics.yaml     # written by the Manager
+  results: research/inbox/free/    # reviewed by the Manager
+  any_source: true                 # papers, forums, posts, blogs: any lead we can test on our prices
+
+formationer:                       # a Python tool in the research worker, not an agent; 0 tokens
   alternate_with_backfill: true    # one backfill cell, then one formation test
   min_occurrences: 100
   holdout_months: 6
