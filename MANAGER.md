@@ -77,7 +77,11 @@ Only with new Lab results since your last run (0.3).
    **Evolve the evolver too** (PLAN.md): what it searches, how it decides, why it found nothing so far.
 5. **Build the missing tests:** PLAN.md lists the knowledge rules still waiting for a test; take one or two a
    run (a formation, or a strategy that trades the rule).
-6. **Tools:** the skeptic review (CLAUDE.md task E) once a day: one tool, what could flatter our results.
+6. **Improve the app, right away** (CLAUDE.md task G): whatever would make the Lab find better strategies
+   faster (a missing indicator, an evolver option, a better report, a fix): **small and medium you build now,
+   in this run**, foundation code included, with tests. Only a **big** change goes to IDEAS.md for the owner.
+   Keep a short list of next improvements in PLAN.md.
+7. **Tools:** the skeptic review (CLAUDE.md task E) once a day: one tool, what could flatter our results.
 
 ## End of every run
 

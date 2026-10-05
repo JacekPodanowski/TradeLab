@@ -24,16 +24,15 @@ manager:                           # the one Claude agent: the app's developer (
     - new_strategies_and_formations  # after tradelab validate passes
     - knowledge                      # knowledge/: compendium.md, failed.md, the topic files (every rule names its test)
     - draft_partner_messages         # Z_Communication/tradelab/ (the owner sends them)
-    - small_code_fixes               # tested, easy to revert (IDEAS.md "small")
+    - small_and_medium_improvements  # any code, foundation included, done right away with tests (CLAUDE.md task G)
   needs_owner:
-    - foundation_code                # broker/ market/ strategy/ execution/ journal/ node/ sync/
     - control/safety.yaml
     - control/agents.yaml
     - control/symbols.yaml
     - live_mode
     - sending_partner_messages
     - .env
-    - big_ideas                      # IDEAS.md PROPOSED -> APPROVED
+    - big_changes                    # CLAUDE.md task G: IDEAS.md PROPOSED -> APPROVED
     - opening_the_webharvester       # a black box: topics in, results out (docs/FREE_RESEARCH.md)
 
 free_research:                     # the WebHarvester: OpenCode's free models, launched by the Lab, not Claude ($0)
