@@ -81,8 +81,9 @@ def test_meditate_json_api(rc_client, repo):
 
 
 def test_windows_add_and_delete(rc_client, repo):
+    # the page no longer lists the windows (owner, 2026-10-05: only a sleep mode there); the API still keeps them
     res = rc_client.post("/p/research/windows", data={"days": ["mon", "tue"], "start": "09:00", "end": "16:00"}, headers=HX)
-    assert "w1" in res.text
+    assert res.status_code == 200
     assert research_yaml(repo)["windows"][0]["days"] == ["mon", "tue"]
     rc_client.post("/p/research/windows", data={"date": "2030-01-02", "start": "16:00", "end": "22:00", "state": "on"}, headers=HX)
     assert research_yaml(repo)["once"][0]["id"] == "o1"

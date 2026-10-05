@@ -14,6 +14,8 @@ adds a line whenever a test fails (knowledge/README.md). The full files are in `
 - **K-volatility-003 · Compression comes before expansion, not before a direction** · tested by formation nr7_breakout, bb_keltner_squeeze_release → rejected · nr7_breakout: moves the other way: excess -0.02 ATR (q 0.001); the inverse nr7_breakout_inverse: rejected; bb_keltner_squeeze_release: no edge: excess +0.01 ATR, 90% CI top +0.04 < 0.1
 
 ## Formations
+- **The first 15 minutes after NFP set the direction (continuation)** · formation nfp_first15_continuation → rejected: no edge: excess -0.00 ATR on 192 events, 90% CI top +0.09 < 0.1; only the volatility shows (28% vs 18% reach 0.5 ATR) (2026-10-05)
+- **WTI rises into Friday's settlement** · formation xtiusd_friday_afternoon_long → rejected: no edge: excess +0.02 ATR on 439 Fridays, 90% CI top +0.04 < 0.1; 2nd half -0.02 (2026-10-05)
 - **Breakout of the previous day's high/low, retest holds** · formation breakout_retest_pd_level → rejected: no edge: excess -0.01 ATR, 90% CI top +0.06 < 0.1 (2026-10-03)
 - **Flag after an impulse (continuation)** · formation bull_bear_flag → rejected: no edge: excess +0.02 ATR, 90% CI top +0.07 < 0.1 (2026-10-03)
 - **20-bar Donchian breakout continuation (Turtle-style)** · formation donchian20_breakout_continuation → rejected: no edge: excess +0.02 ATR, 90% CI top +0.06 < 0.1 (2026-10-03)

@@ -8,23 +8,27 @@
 #   searches: your estimate of the web searches it needs: ~10 medium (the default), ~25 big (max 50).
 #             Small questions (1-3 searches) you answer yourself, in your run (MANAGER.md).
 #   focus / skip / where: optional, one line each
+#
+# GitHub repos first (owner, 2026-10-05): repos with code and published results are the top source.
 
 topics:
-  - id: sr-level-hold-break-rates
-    topic: "Measured hold-versus-break rates of intraday support and resistance levels (prior week high/low, H1/H4 swing highs and lows, the overnight high/low, round numbers) on FX, gold or index futures, and what decides a hold (first touch vs retest, time of day, approach speed), with sample sizes"
+  - id: github-session-open-repos
+    topic: "GitHub repos (2020-2026) with code AND published results for opening-range or session-open strategies on Nasdaq/NQ/QQQ, S&P/ES, gold, crude oil or FX: the exact rules, trade count, period, the cost and slippage model, and any placebo, slippage-sweep or out-of-sample test. Give each repo's URL, licence, and the file that produced its numbers"
     searches: 25
-    skip: "prior-day high/low sweeps and round-number stop runs (we tested and rejected them)"
-    where: "papers (SSRN, arXiv), Quantpedia, quant blogs, Reddit r/algotrading, Elite Trader"
+    skip: "repos without results files; martingale or grid EAs; AI clone farms (identical descriptions)"
+    where: "GitHub search (2-4 word queries: 'opening range breakout backtest', 'ORB NQ', 'session breakout gold'), then README and results files"
 
-  - id: sr-volume-profile-value-area
-    topic: "Prior-day value area (VAH, VAL, POC) and high/low-volume nodes as levels on NAS100/ES or gold: published backtests of the \"80% rule\", value-area rejection or POC magnet trades, and whether tick volume reproduces them"
-    searches: 10
-
-  - id: orb-improvements-after-2023
-    topic: "Follow-ups to Zarattini, Barbon & Aziz's 5-minute opening range breakout (2023-2026) for Nasdaq/QQQ: exits (ATR stop, trailing, time), filters (relative volume, gap, prior-day level near the range, volatility regime) and other markets, with numbers after costs"
-    searches: 10
-
-  - id: strategy-variant-search-methods
-    topic: "How professional and open-source quants search strategy variants without overfitting: walk-forward optimisation, parameter-stability plateaus, combinatorial purged cross-validation, deflated Sharpe ratio, genetic or Bayesian search; concrete rules (how many folds, plateau width, acceptance thresholds) and open-source implementations"
+  - id: github-gold-fx-intraday-repos
+    topic: "GitHub repos with intraday (M1-H1) strategies on XAUUSD, EURUSD, GBPUSD, USDJPY, BTCUSD or WTI that publish results after spread, commission and slippage over at least 3 years: rules, trade count, numbers, licence, and what made them survive costs"
     searches: 25
-    where: "Lopez de Prado's papers, Bailey et al., Quantopian/QuantConnect forums, GitHub (mlfinlab, vectorbt, optuna examples)"
+    skip: "repos with no cost model or no results; martingale, grid, order-flow or tick-data strategies; AI clone farms"
+    where: "GitHub search, then each repo's README, results and backtest files"
+
+  - id: github-placebo-and-plateau-code
+    topic: "Open-source (MIT/BSD/Apache) code that tests a trading strategy against a random-entry or random-direction placebo (permutation tests, Monte Carlo of shuffled signals) and picks parameters from a plateau rather than the best point: how each computes its p-value or plateau, the number of permutations, and example results"
+    searches: 10
+    where: "GitHub (purgedcv, plateau-robustness, backtest-audit, vectorbt examples), the repos' docs"
+
+  - id: validatedstrategies-orb-placebo
+    topic: "validatedstrategies.com: its opening-range breakout page (a gold New York ORB said to be retired after scoring below a random-permutation placebo) and its list of validation gates; the exact numbers, data, period and how the placebo was built. Our proxy blocks the site, so quote the page's text and numbers"
+    searches: 10

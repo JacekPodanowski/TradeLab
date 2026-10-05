@@ -10,6 +10,7 @@ families:
   fx_post_fix_drift: {enabled: false}    # under test
   us_open_orb:       {enabled: false}    # under test (Manager 2026-10-05): index_orb on gold, oil, bitcoin
   xtiusd_pit_orb:    {enabled: false}    # under test (Manager 2026-10-05): index_orb at oil's 09:00 ET open
+  nas100_orb_retrace: {enabled: false}   # under test (Manager 2026-10-05): 15-min ORB break, limit at the range middle
 
 # Example of later entries written by the Manager:
 #  london_breakout: {enabled: true, pin: [v3], prune: [v2, v5], note: "v3 best E after costs"}

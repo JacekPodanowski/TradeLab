@@ -1,0 +1,81 @@
+tsf: "1.0"
+
+meta:
+  id: nas100_orb_retrace
+  version: 1
+  name: NAS100 15-minute ORB, break then retrace to the range middle
+  author: manager
+  created: 2026-10-05
+  scope: {type: general}
+  description: >
+    [GENERAL] Works on: NAS100. Builds on index_orb (+0.15R a trade, 1,687 trades on 10 years after costs,
+    results/BACKFILL.md): the opening range sets the day's direction. Here the 15-minute range (09:30-09:45 ET)
+    must first break by a quarter of its size on a bar close; then a limit order waits at the range's middle
+    (a stand-in for the range's volume point of control), stop at the range's other end (half a range of
+    risk), target 3R (one range beyond the broken end). Fewer, larger trades, a structural stop and a limit
+    fill: costs per R lower than a market breakout. Evidence: dws-data/nas-orb-backtester (GitHub, checked
+    2026-10-05): NQ 1m 2021-2026, ORB 09:30-09:45, break then retrace to the range's VAH/POC/VAL,
+    long +0.42R on 198 trades, short +0.56R on 80 (futures costs, levels chosen in sample). Manager
+    2026-10-05 (PLAN.md directions 0 and 4).
+  tags: [breakout, orb, pullback, limit, indices]
+  lineage: {parent: null, origin: lab, changes: []}
+
+market:
+  symbols: [NAS100]
+  timeframes: [M5]
+  context_timeframes: [D1]
+
+session:
+  timezone: America/New_York
+  entry_windows: [["09:45", "11:30"]]
+  flatten: {at: "15:55", before_weekend: true}
+
+params:
+  rr: 3
+  break_frac: 0.25
+  expire: 12
+  min_range_atr: 0.1
+
+indicators:
+  atr:   {fn: atr, length: 14}
+  atr_d: {fn: atr, length: 14, tf: D1}
+  orb:   {fn: session_range, start: "09:30", minutes: 15}
+  pd:    {fn: prev_day, rollover: "16:00"}
+
+filters:
+  - {name: orb_done,  when: orb.complete}
+  - {name: orb_size,  when: orb.size > $min_range_atr * atr_d}
+
+open:
+  long:
+    trigger: cross_above(close, orb.high + $break_frac * orb.size)
+    order: {type: limit, price: orb.mid, expire_bars: $expire}
+  short:
+    trigger: cross_below(close, orb.low - $break_frac * orb.size)
+    order: {type: limit, price: orb.mid, expire_bars: $expire}
+  max_per_day: 1
+  one_position: true
+
+close:
+  stop_loss:   {price: {long: orb.low, short: orb.high}, min_atr: 0.5, max_atr: 12.0}
+  take_profit: {r: $rr}
+
+risk:
+  size: default
+
+evolution:
+  tune:
+    rr:            {choices: [2, 3, 4]}
+    break_frac:    {min: 0.0, max: 0.5, step: 0.125}
+    expire:        {choices: [6, 12, 24]}
+    min_range_atr: {min: 0.0, max: 0.3, step: 0.05}
+  optional_filters:
+    - {name: with_prev_day_l, when: "orb.close > pd.close", side: long}
+    - {name: with_prev_day_s, when: "orb.close < pd.close", side: short}
+  max_changes_per_version: 2
+  objective: expectancy_r
+
+learn:
+  context:
+    orb_size_atr_d: orb.size / atr_d
+    gap_atr: (orb.open - pd.close) / atr

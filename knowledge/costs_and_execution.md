@@ -27,7 +27,7 @@
 ### K-costs-004 · Short targets need a big edge: cost over 20-25% of the target is a warning
 **Rule:** When the round-trip cost (spread, commission and expected slippage) exceeds roughly 20-25% of the average target distance, the edge rarely survives live trading; targets under about 1 ATR on M5 are the most exposed.
 **Applies to:** M5-M15 strategies with small ATR targets.
-**Source:** practitioner cost-modelling articles (e.g. arrowalgo.com, Transaction Cost Modelling: Realistic Backtests); a heuristic, not derived.
+**Source:** practitioner cost-modelling articles (e.g. arrowalgo.com, Transaction Cost Modelling: Realistic Backtests); a heuristic, not derived. The same gate in code: n30dyn4m1c/gold-pro-scalper (GitHub, XAUUSD M1 mean reversion, checked 2026-10-05) trades only when the dispersion is ≥ 3× and the target ≥ 4× the round-trip cost (no published results).
 **Evidence:** practitioner (weak: the threshold is a rule of thumb).
 **Tested by:** nothing yet: test being built (PLAN.md, Build tests for the knowledge rules)
 **Use:** the analyzer should report cost / target per track and flag anything above 20% (index_orb, london_breakout, pdh_pdl_sweep, squeeze_breakout first).

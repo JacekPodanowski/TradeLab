@@ -25,3 +25,5 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-03 · **vwap_reclaim_continuation** · rejected: no edge: excess +0.02 ATR, 90% CI top +0.04 < 0.1
 - 2026-10-03 · **wide_range_bar_followthrough** · rejected: edge +0.02 ATR (q 0.094) doesn't pay: -0.20R after costs
 - 2026-10-03 · **xtiusd_last_half_hour_momentum** · rejected: no edge: excess -0.02 ATR, 90% CI top -0.00 < 0.1
+- 2026-10-05 · **nfp_first15_continuation** · no direction after NFP: excess -0.00 ATR on 192 events (90% CI [-0.10,+0.09]), q 0.98, no symbol or half positive; only volatility: 28% vs 18% reach 0.5 ATR
+- 2026-10-05 · **xtiusd_friday_afternoon_long** · no edge: excess +0.02 ATR on 439 Fridays (90% CI [-0.01,+0.04]), q 0.62; 1st half +0.05, 2nd half -0.02: faded

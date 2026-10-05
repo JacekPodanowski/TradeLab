@@ -377,6 +377,18 @@ def test_an_entry_expires_after_its_bars_or_a_new_signal_replaces_it(tmp_path, b
     assert len(rt.trading.pending()) == 1 and len(sim.waiting) == 1
 
 
+def test_an_entrys_expiry_can_be_a_param(tmp_path):
+    """Found by the library test (2026-10-05): `expire_bars: $expire` failed to load; a $param is read like a number."""
+    doc = pending_strategy(expire_bars="$expire")
+    doc.setdefault("params", {})["expire"] = 1
+    sim = SimBroker()
+    rt = make_trader(tmp_path, sim, strategy=doc)
+    m = next_minute()
+    tick(rt, sim, m)
+    tick(rt, sim, m + 60)
+    assert outcomes(rt)[:2] == ["PENDING", "EXPIRED"]
+
+
 def test_a_family_dropped_from_the_bundle_has_its_waiting_entry_cancelled(tmp_path):
     """Found on the demo (T-38): a removed family's stop entry stayed at the broker until its expiry, aged by nobody."""
     sim = SimBroker()

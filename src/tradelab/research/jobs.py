@@ -9,6 +9,8 @@ A job is a file `control/jobs/<id>.yaml`:
     timeframes: [M5]                 # optional: the version's timeframes
     periods: [1Y, 3Y]                # optional (1Y); or {from: 2020-01-01, to: 2024-01-01}; never into the holdout
     params: {rr: [2, 3, 5, 10]}      # sweep only: `evolution.tune` params, values inside its bounds
+    costs: {NAS100: {slippage: 7}}   # optional cost stress (tools audit A-25): spread / commission / slippage set
+                                     # over config/costs.yaml for this job's runs; never below the model's values
 
 Every run (strategy or variant x symbol x timeframe x period) goes through backtest.run.backtest; the answer is
 `results/jobs/<id>.md`. A bad file is refused with its reason (in the same place), and runs again once it is
@@ -42,7 +44,8 @@ log = logging.getLogger("tradelab.jobs")
 UTC = timezone.utc
 KINDS = ("backtest", "sweep")
 LATER = ("walkforward", "compare", "replay")
-KEYS = {"job", "question", "strategies", "target", "symbols", "timeframes", "periods", "params"}
+KEYS = {"job", "question", "strategies", "target", "symbols", "timeframes", "periods", "params", "costs"}
+COST_KEYS = ("spread", "commission", "slippage")
 MAX_RUNS = 200                         # one job; more is several jobs
 MIN_TRADES = 100                       # below this nothing is concluded (docs/EVOLUTION.md)
 ID = re.compile(r"^[a-z0-9][a-z0-9_-]{0,63}$")
@@ -76,6 +79,7 @@ class Job:
     runs: list[Run]
     docs: dict[tuple[str, str], dict] = field(default_factory=dict)      # (strategy, variant) -> TSF document
     paths: dict[str, Path] = field(default_factory=dict)                  # strategy -> file
+    costs: dict[str, dict] = field(default_factory=dict)                  # symbol -> stressed cost values
 
 
 # ---------------- reading a job ----------------
@@ -119,6 +123,7 @@ def parse(root: Path, path: Path, now: datetime | None = None) -> Job:
     active = active_symbols(root)
     job = Job(jid, kind, str(doc.get("question") or "").strip(), file_hash(path), [])
     periods = _periods(doc.get("periods"), now)
+    job.costs = _stress(doc.get("costs"))
 
     for name in dict.fromkeys(names):
         m = re.fullmatch(r"([a-z0-9_]+)@v(\d+)", name.strip())
@@ -143,9 +148,40 @@ def parse(root: Path, path: Path, now: datetime | None = None) -> Job:
             job.docs[(name, v)] = vdoc
             for s, tf, (pname, a, b) in itertools.product(syms, tfs, periods):
                 job.runs.append(Run(name, v, s, tf, pname, a, b))
+    unused = sorted(set(job.costs) - {r.symbol for r in job.runs})
+    if unused:
+        raise JobError(f"costs: {', '.join(unused)} is not a symbol this job runs")
     if len(job.runs) > MAX_RUNS:
         raise JobError(f"{len(job.runs)} runs; one job may have at most {MAX_RUNS} (split it, or fewer values)")
     return job
+
+
+def _stress(spec) -> dict[str, dict]:
+    """costs: {SYMBOL: {spread|commission|slippage: number}}: a stress test, so never cheaper than the model
+    (config/costs.yaml); a cheaper value would flatter the strategy."""
+    from ..execution.costs import NoCosts, costs_for
+    if spec is None:
+        return {}
+    if not isinstance(spec, dict):
+        raise JobError("costs: a mapping of symbol to {spread, commission, slippage}")
+    out = {}
+    for sym, vals in spec.items():
+        if not isinstance(vals, dict) or not vals:
+            raise JobError(f"costs: {sym}: give spread, commission and/or slippage")
+        bad = sorted(set(vals) - set(COST_KEYS))
+        if bad:
+            raise JobError(f"costs: {sym}: unknown {', '.join(bad)} (allowed: {', '.join(COST_KEYS)})")
+        try:
+            model = costs_for(str(sym))
+        except NoCosts as e:
+            raise JobError(f"costs: {e}") from None
+        for k, v in vals.items():
+            if isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v):
+                raise JobError(f"costs: {sym}.{k} must be a number")
+            if v < getattr(model, k):
+                raise JobError(f"costs: {sym}.{k} {v:g} is below the model's {getattr(model, k):g}: a stress test only adds costs")
+        out[str(sym)] = {k: float(v) for k, v in vals.items()}
+    return out
 
 
 def _pick(asked, own: list[str], what: str, name: str) -> list[str]:
@@ -328,7 +364,7 @@ def step(root: Path, data: Path, cache, stop: threading.Event | None = None,
             progress(job.id, i / len(job.runs))
         try:
             s = backtest(job.docs[(run.strategy, run.variant)] if run.variant != "base" else job.paths[run.strategy],
-                         run.symbol, run.tf, run.start, run.end, cache=cache)
+                         run.symbol, run.tf, run.start, run.end, cache=cache, costs=job.costs or None)
             rec["runs"][run.key] = {k: v for k, v in s.items() if not isinstance(v, list) and k != "m1_bars"}
         except Exception as e:                                   # one bad run is reported, the job goes on
             log.warning("job %s run %s: %s", job.id, run.key, e)
@@ -428,6 +464,9 @@ def write_answer(root: Path, job: Job, rec: dict) -> Path:
              "`screen ✓` = worth a closer look (the gate screen.job, docs/EVIDENCE.md: a screen, not a verdict); "
              f"`n<{MIN_TRADES}` = too few trades to conclude anything; `!` = data warning; every period ends where "
              "the holdout begins."]
+    if job.costs:
+        lines.append("costs stressed (over config/costs.yaml): " + "; ".join(
+            f"{sym} " + ", ".join(f"{k} {v:g}" for k, v in vals.items()) for sym, vals in job.costs.items()))
     if job.kind == "sweep":
         lines.append(f"tried {tried} variants besides the version itself: the best of {tried + 1} flatters itself "
                      "(counted for the evolver's FDR in data/research/jobs/variants.jsonl); a difference inside "

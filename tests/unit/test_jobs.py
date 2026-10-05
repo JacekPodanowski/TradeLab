@@ -9,6 +9,7 @@ import yaml
 
 from tradelab.backtest.engine import BackfillEngine
 from tradelab.backtest.run import CacheOnly, HoldoutError, backtest
+from tradelab.execution.costs import costs_for
 from tradelab.market.bar_cache import BarCache
 from tradelab.research import jobs as J
 from tradelab.research.backfill import Backfill, Cell
@@ -109,6 +110,23 @@ def test_a_sweep_runs_every_variant_and_answers(tmp_path, m1):
     assert J.step(root, data, cache) == "job j1 done: 1 runs"
 
 
+def test_a_cost_stress_job_runs_with_higher_costs_only(tmp_path, m1):
+    # tools audit A-25: rerun a version at the Trader's recorded slippage; the swaps and hourly spreads stay
+    root = job_repo(tmp_path, {"job": "backtest", "strategies": ["brk@v1"], "periods": [PERIOD],
+                               "costs": {"EURUSD": {"slippage": 0.0005}}})
+    data, cache = tmp_path / "data", BarCache(tmp_path / "bars", Source(m1))
+    assert J.step(root, data, cache) == "job j1 done: 1 runs"
+    run = J.load_state(data)["j1"]["runs"]["brk@v1|base|EURUSD|M15|2026-01-12..2026-02-28"]
+    a, b = datetime(2026, 1, 12, tzinfo=UTC), datetime(2026, 2, 28, tzinfo=UTC)
+    plain = backtest(root / "strategies/brk/v1.tsf.yaml", "EURUSD", "M15", a, b, cache=cache)
+    assert run["trades"] > 0 and plain["trades"] > 0 and run["r"] < plain["r"]   # (a fill past its stop is skipped)
+    assert run["stress"] == {"slippage": 0.0005} and "stress" not in plain
+    same = backtest(root / "strategies/brk/v1.tsf.yaml", "EURUSD", "M15", a, b, cache=cache,
+                    costs={"EURUSD": {"slippage": costs_for("EURUSD").slippage}})
+    assert same["r"] == pytest.approx(plain["r"])              # the model's own values: the same result
+    assert "costs stressed (over config/costs.yaml): EURUSD slippage 0.0005" in (root / "results/jobs/j1.md").read_text()
+
+
 def test_a_job_pauses_between_runs_and_resumes(tmp_path, m1):
     root = job_repo(tmp_path, {"job": "sweep", "strategies": ["brk@v1"], "periods": [PERIOD], "params": {"rr": [2.0, 3.0]}})
     data, cache = tmp_path / "data", BarCache(tmp_path / "bars", Source(m1))
@@ -136,6 +154,10 @@ def test_a_job_pauses_between_runs_and_resumes(tmp_path, m1):
     ({"job": "sweep", "strategies": ["brk@v1"], "params": {"rr": [1.7]}}, "outside its evolution.tune"),
     ({"job": "sweep", "strategies": ["brk@v1"], "params": {"atr": [3]}}, "not in brk@v1's evolution.tune"),
     ({"job": "backtest", "strategies": ["brk@v1"], "colour": "red"}, "unknown keys: colour"),
+    ({"job": "backtest", "strategies": ["brk@v1"], "costs": {"EURUSD": {"slippage": 0.0}}}, "below the model"),
+    ({"job": "backtest", "strategies": ["brk@v1"], "costs": {"EURUSD": {"swap": 1}}}, "unknown swap"),
+    ({"job": "backtest", "strategies": ["brk@v1"], "costs": {"NAS100": {"slippage": 7}}}, "not a symbol this job runs"),
+    ({"job": "backtest", "strategies": ["brk@v1"], "costs": {"EURUSD": {"slippage": "lots"}}}, "must be a number"),
     ({"job": "sweep", "strategies": ["brk@v1"], "periods": ["1Y", "3Y", "5Y", "10Y"],
       "params": {"rr": [1.0, 1.5, 2.0, 2.5, 3.0]}, "timeframes": ["M15"]}, None),
 ])

@@ -23,5 +23,5 @@ Session opens and closes, the FX day, time-zone shifts, scheduled releases. The 
 **Applies to:** EURUSD, GBPUSD, USDJPY, XAUUSD, NAS100; M1-M30.
 **Source:** our own measurement on HistData EURUSD 2023 (research/DATA_SOURCES.md); practitioner reports of gold spreads widening many times over (magnitudes not verified).
 **Evidence:** tested by us (the spike exists); practitioner (the spreads).
-**Tested by:** formation nfp_first15_continuation (untested; the NFP Friday's first 15 minutes, followed 4 h)
+**Tested by:** nothing yet: test being built (PLAN.md). The Formationer measures direction, not range: nfp_first15_continuation (direction after NFP) was rejected and archived 2026-10-05, but on its 192 events 28% reached 0.5 ATR against 18% of the baseline (90% CI of the excess [+0.03, +0.18]): the spike shows; a range test (a `reach` claim) is still needed
 **Use:** no entries in the release minute; the cost model must widen costs there (TOOLS_AUDIT A-02). A news calendar would let strategies stand aside: not planned yet.

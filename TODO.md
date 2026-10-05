@@ -24,6 +24,7 @@
 
 <!-- Jacek: write anything you noticed here, one bullet each, e.g. "- the Strategies page shows no 10Y for index_orb". The Manager takes these first. -->
 research\inbox\free\git-repos-auto-trading-scan.md see this and reiview it. i think git hub repos could be a wa yto go, add them t othe paln and to resrch lis tat top piority. (if you need more dtail form speciic repo serch it by your own (add this to rules, free agents wil lfind the repo but you can also use them by your won for more detail knowlagne as yo uare the much smarter model, free agnts just find it for you))
+  → Manager 2026-10-05 16:35: done: the scan reviewed (every repo checked; journal 2026-10-05), GitHub repos are PLAN.md direction 0 (top priority), the 4 new research topics all ask for repos, and its leads became nas100_orb_retrace, audit A-26 and index_orb filter candidates. Left for you: the routine may not edit its own instructions (MANAGER.md, CLAUDE.md were refused as self-modification), so please paste the rule yourself, e.g. in MANAGER.md after "Research sizes": "**GitHub repos first** (owner, 2026-10-05): repos with code and published results are the top research source. The free agents find them; the Manager may open a specific repo itself (README, the code its tests import, its results) for deeper detail. Licence first: a paid or 'no AI' licence → describe the method, never copy its code. A repo's numbers are a lead; our backtest decides." Then delete this bullet.
 
 
 ## For you
@@ -41,7 +42,8 @@ The research tools of Phase 3 are built and ran their first full passes on the L
 
 Each task: on `main` (`git checkout main && git pull`), run what it says, report the numbers in its own line under it, and add its History line (by its title). The Lab pulls `main` and restarts its workers on new code by itself: a task's "restart" step is only needed for the Trader and the dashboard.
 
-(No local task open.)
+#### Rebuild the Trader for the order-expiry param fix (T-53)
+`strategy/orders.py` now reads `expire_bars: $param` (Manager 2026-10-05; numbers work as before). On `main`: rebuild and restart the Trader; passing = the Trader loads its bundle without LOOP_ERROR (BRIEF/HEALTH) and the next BRIEF is normal. **Files:** none. **Docs:** none. Small, no hurry: no live family uses a `$param` expiry.
 
 ## Later
 
@@ -52,6 +54,8 @@ Each task: on `main` (`git checkout main && git pull`), run what it says, report
 
 ## History
 
+2026-10-05 · Review GitHub repos and make them top research (owner's finding) · SMALL · DONE (Manager routine) except the rule text in MANAGER.md/CLAUDE.md (the routine can't edit them: under Owner's findings) · PLAN direction 0, 4 GitHub topics, nas100_orb_retrace, audit A-26
+2026-10-05 · Stress-test costs in research jobs (A-25) · SMALL · DONE (Manager routine) · `costs:` in a job file (never below the model); jobs index-orb-slippage-3/-7 run index_orb 5Y/10Y at 3 and 7 points; `expire_bars: $param` loads; tests broken on main by the proven-only bundle and research page fixed
 2026-10-05 · Read the Lab's runs under the new research rules (T-47) · SMALL · DONE (Manager routine) · every family has its `costs_v2 · ev2` search (the 25 per-symbol ones finished 10-02 20:37, index_orb and london_breakout_au at 60 months 10-03): all refused, nothing reached out of sample, no new version or adjusted family; best near misses +0.07 to +0.10R (journal 2026-10-05)
 2026-10-05 · Make the Manager the app's developer · SMALL · DONE (owner, local) · MANAGER.md (the routine: task 1 summary + clean-up with a why before each archive, task 2 development; skips Lab-dependent work while the PC is off), PLAN.md (its plan), knowledge split into compendium.md (1 proven: index_orb) / topic files (7 under test, 23 waiting for a test) / failed.md, `tradelab knowledge check`, free agents take any testable lead; routine every 6 h, pushes to main
 2026-10-03 · Let the Lab run free research agents (WebHarvester) · SMALL · DONE (owner, local) · the Manager no longer launches research: it sets research/topics.yaml; the harvester service runs one OpenCode free agent at a time in the WebHarvester repo (only that folder mounted), the research worker queues topics and brings results to research/inbox/free/ (results/HARVESTER.md); the Researcher subagent is retired (docs/FREE_RESEARCH.md)
@@ -60,5 +64,3 @@ Each task: on `main` (`git checkout main && git pull`), run what it says, report
 2026-10-02 · Test stop and limit entries on the demo Trader (T-38) · SMALL · DONE (local) · placed as a broker stop with expiry (PENDING, order id), REPLACED at the next signal (old cancelled, 1 pending), the broker expired it on its own; found: SL from the close not the order price (≈11× risk if filled), a removed family keeps its pending order → T-52
 2026-10-02 · Rebuild the Trader for the reconnect fix (T-45) · SMALL · DONE (local) · rebuilt; found the Trader could not load strategies since 10-01 14:47 (LOOP_ERROR no module sqlalchemy via research.backfill → analyzer: every bundle change) → fixed b754d6f + guard test; no disconnect since, so the reconnect path is not yet seen in a BRIEF
 2026-10-02 · Name every task by what it does (T-51) · SMALL · DONE (owner) · titles first in TODO.md headings, History, status and reports; the id only as a tag (TODO rules, CLAUDE.md)
-2026-10-02 · Check the bar data weekly for bad bars (T-50) · SMALL · DONE (cloud) · the research worker writes results/DATA.md weekly: broken bars, wick spikes, minute jumps per symbol, report only (tools audit A-13)
-2026-10-02 · Trade formation edges with a cost-aware stop (T-49) · SMALL · DONE (cloud; I-015) · an edge whose 1-ATR trade doesn't confirm is traded once more with a 5×-costs stop (1.5–4 ATR); old verdicts get only that backtest

@@ -73,7 +73,10 @@ symbols: [NAS100]                 # optional: the version's active symbols
 timeframes: [M5]                  # optional: its timeframes
 periods: [1Y]                     # optional (1Y): 1Y 3Y 5Y 10Y (the backfill's) or {from: YYYY-MM-DD, to: YYYY-MM-DD}
 params: {rr: [2, 3, 5, 10]}       # a sweep only: `evolution.tune` params, values inside their bounds
+costs: {NAS100: {slippage: 7}}    # optional cost stress: spread / commission / slippage over config/costs.yaml
 ```
+
+- **Cost stress** (`costs:`, tools audit A-25): the job's runs use these values for the named symbols instead of `config/costs.yaml`'s (swaps and the hourly spread factors stay the symbol's own). A stress test only adds costs: a value below the model's, an unknown field or a symbol the job doesn't run is refused. The answer names the stressed costs under its question.
 
 - Every run (version or variant × symbol × timeframe × period) goes through `backtest()`. A sweep also runs the version itself (`base`), and applies each value in the base params and in every override that sets it.
 - **Refused with its reason** (`results/jobs/<id>.md` says `REFUSED`): an unknown key or kind, a missing version, a symbol or timeframe it doesn't trade, a period reaching into the holdout, a param outside `evolution.tune` or a frozen strategy, more params than `max_changes_per_version`, more than 200 runs. Edit the file and it runs again (its content hash changed).

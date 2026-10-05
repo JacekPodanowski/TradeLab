@@ -32,7 +32,15 @@ def entry_orders(doc: dict, track: Track) -> dict:
             raise SpecError("E_NOT_SUPPORTED", f"open.{side}.order: {kind} orders on a mirrored side aren't backtested")
         if o.get("price") in (None, ""):
             raise SpecError("E_SCHEMA", f"open.{side}.order: a {kind} order needs price:")
-        out[side] = {"type": kind, "expire_bars": int(o.get("expire_bars") or 1),
+        exp = o.get("expire_bars") or 1
+        if isinstance(exp, str) and exp.startswith("$"):                 # a param, so the evolver can tune it
+            exp = (doc.get("params") or {}).get(exp[1:])
+        try:
+            exp = int(exp)
+        except (TypeError, ValueError):
+            raise SpecError("E_SCHEMA", f"open.{side}.order.expire_bars: a whole number of bars or a $param, "
+                                        f"not {o.get('expire_bars')!r}") from None
+        out[side] = {"type": kind, "expire_bars": exp,
                      "node": track._c(str(o["price"]), f"open.{side}.order.price")}
     return out
 

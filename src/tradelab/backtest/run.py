@@ -10,7 +10,9 @@ is the engine's summary plus `start`, `end`, `data_warning` and `m1_bars` (bars 
 
 The 6-month holdout is sealed: a period ending after it begins is refused (HoldoutError). Only the backfill's
 recorded `tradelab research holdout` opens it. The evolver (T-06), the Formationer (T-08) and research jobs
-all call this function; its signature stays as it is.
+all call this function; its signature stays as it is. `costs` (research jobs' cost stress, tools audit A-25) sets
+some of a symbol's cost values ({"NAS100": {"slippage": 7}}) over config/costs.yaml for this backtest only; the
+swaps and the hourly spread factors stay the symbol's own.
 """
 from __future__ import annotations
 
@@ -23,7 +25,9 @@ import yaml
 
 from ..research.backfill import data_warning, holdout_start, months, warmup_days, warmup_plan
 from ..strategy.spec import load
+from ..execution.costs import Costs, costs_for
 from .engine import BackfillEngine
+from .extra import extra_for
 
 UTC = timezone.utc
 
@@ -64,7 +68,8 @@ def default_cache(root: Path | None = None, data: Path | None = None):
     return BarCache(data / "bars", CacheOnly(name))
 
 
-def backtest(strategy_path_or_doc, symbol: str, tf: str, start: datetime, end: datetime, cache=None) -> dict:
+def backtest(strategy_path_or_doc, symbol: str, tf: str, start: datetime, end: datetime, cache=None,
+             costs: dict[str, dict] | None = None) -> dict:
     """Backtest one track (symbol x timeframe) of a strategy over [start, end). `strategy_path_or_doc` is a TSF
     file or an already loaded document (e.g. an evolver variant). Returns the engine's summary
     ({r, trades, pf, max_dd_r, sd_r, trades_r, exits, skipped, ...}) plus start, end, data_warning, m1_bars."""
@@ -86,15 +91,20 @@ def backtest(strategy_path_or_doc, symbol: str, tf: str, start: datetime, end: d
         path, temp = Path(strategy_path_or_doc), False
         doc = load(path)
     try:
-        return _run(path, doc, symbol, tf, start, end, cache)
+        return _run(path, doc, symbol, tf, start, end, cache, (costs or {}).get(symbol))
     finally:
         if temp:
             path.unlink(missing_ok=True)
 
 
-def _run(path: Path, doc: dict, symbol: str, tf: str, start: datetime, end: datetime, cache) -> dict:
+def _run(path: Path, doc: dict, symbol: str, tf: str, start: datetime, end: datetime, cache,
+         stress: dict | None = None) -> dict:
     # the same steps as research.backfill.Backfill.run_cell (without its checkpoints)
     engine = BackfillEngine()
+    if stress:                                  # the engine drops a symbol's extra when its costs are overridden
+        c = costs_for(symbol)
+        c = Costs(symbol, **{k: float(stress.get(k, getattr(c, k))) for k in ("spread", "commission", "slippage")})
+        engine = BackfillEngine(costs={symbol: c}, extra={symbol: extra_for(symbol)})
     plan = warmup_plan(doc, symbol, tf)
     tfs = sorted(set(plan) | {"M1"})
     w0 = start - timedelta(days=warmup_days(plan))
@@ -106,7 +116,7 @@ def _run(path: Path, doc: dict, symbol: str, tf: str, start: datetime, end: date
         cache.ensure(symbol, tf, m0, min(m1 + timedelta(days=1), end))      # a D1 bar opening on the last evening
         m1_bars[f"{m0:%Y-%m}"] = len(cache.load(symbol, "M1", m0, m1))
         state = engine.run_month(state, {x: cache.load(symbol, x, m0, m1, until=end) for x in tfs})
-    return {**engine.finish(state), "start": start.isoformat(), "end": end.isoformat(),
+    return {**engine.finish(state), "start": start.isoformat(), "end": end.isoformat(), **({"stress": stress} if stress else {}),
             "data_warning": data_warning(m1_bars), "m1_bars": m1_bars}
 
 

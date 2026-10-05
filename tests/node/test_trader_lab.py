@@ -15,6 +15,14 @@ from .conftest import TOKEN, market_order
 UTC = timezone.utc
 
 
+@pytest.fixture(autouse=True)
+def every_version_proven(monkeypatch):
+    """The Lab sends only versions its 10Y backfill proved (owner, 2026-10-05; tested in test_trader_store.py).
+    These tests have no backfill, so every enabled version counts as proven here."""
+    import tradelab.research.backfill as backfill
+    monkeypatch.setattr(backfill, "proven_versions", lambda root, data: None)
+
+
 def get(url, token=None):
     req = urllib.request.Request(url, headers={"Authorization": f"Bearer {token}"} if token else {})
     try:

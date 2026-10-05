@@ -42,7 +42,7 @@ Rules whose test is still to be built (PLAN.md):
 - **K-liquidity-003 · EUR and GBP are thin in Asian hours; that is where flash crashes happen** · test being built (PLAN.md) · [liquidity_and_stops.md](liquidity_and_stops.md)
 - **K-sessions-002 · The FX day ends at 17:00 New York** · test being built (PLAN.md) · [sessions_and_time.md](sessions_and_time.md)
 - **K-sessions-003 · For two to three weeks a year, London and New York are one hour closer** · test being built (PLAN.md) · [sessions_and_time.md](sessions_and_time.md)
-- **K-sessions-004 · Scheduled US releases spike volatility and spreads at a fixed minute** · formation nfp_first15_continuation (untested) · [sessions_and_time.md](sessions_and_time.md)
+- **K-sessions-004 · Scheduled US releases spike volatility and spreads at a fixed minute** · nothing yet: test being built (direction rejected 2026-10-05) · [sessions_and_time.md](sessions_and_time.md)
 - **K-trends-001 · 1-12-month moves tend to continue (time-series momentum)** · test being built (PLAN.md) · [trends.md](trends.md)
 - **K-trends-004 · Short horizons reverse, medium horizons continue** · test being built (PLAN.md) · [trends.md](trends.md)
 - **K-trends-005 · Trend following crashes after a fall plus a volatility spike** · test being built (PLAN.md) · [trends.md](trends.md)
