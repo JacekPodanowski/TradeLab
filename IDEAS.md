@@ -32,7 +32,6 @@ The Manager (TradeLab's AI) writes ideas here for making TradeLab better: automa
 Not proposals yet: moved from TODO.md on 2026-09-30. When one becomes worth building, write it up under **Open** as `PROPOSED`.
 
 - **VIX as a signal** (not traded): a strategy reads another symbol's values (e.g. `vix@D1 > 25` as a risk-off filter for NAS100 and gold). Needs a VIX source (the broker has no VIX symbol mapped) and cross-symbol data in strategies. Natural gas (`XNGUSD`) could join the symbol policy once the cost model covers it.
-- **Alerts to your phone**: today alerts are on the panel's Trader page and in `data/lab/alerts.jsonl`.
 - **Partner-message automation**: `tradelab partner draft` (the next draft from the template) and filing a reply's threads automatically, when doing it by hand gets tedious. The shared repo, `receive` and the secret scan are built ([COMMUNICATION.md §7](docs/COMMUNICATION.md#7-the-shared-repo)).
 - **Formation discovery** (AI_TEAM.md, Formationer part 2): scan the history for recurring shapes nobody described (e.g. clustering normalised N-bar paths before large moves), write candidates with example charts to `formations/discovered/`, and count every candidate scanned in the FDR total (`data/formations/tests.jsonl`). The Formationer tests described formations since T-08 (2026-09-30).
 
