@@ -1,26 +1,27 @@
-# SUMMARY 2026-10-02 W40 | DEMO | eq 999,097 (-0.09% 7d, -903 since start; base 1,000,000 demo) | open risk 0.14% | up 73.0%
+# SUMMARY 2026-10-05 W41 | DEMO | eq 998,864 (-0.11% 7d, -1,136 since start; base 1,000,000 demo) | open risk 0.03% | up 76.9%
 LEGEND N=trades WR=win% E=avg R/trade CI=90% CI of E, clustered by exit day PF=profit factor DD=max DD in R
        E30=last 30 trades cost=spread+slippage+commission in R ★=champion ◆=challenger ✕=retired v=verdict (FAV/AVOID/OPEN; n<100: none yet)
 
 ## LEADERBOARD (live demo, sorted by E, N≥10)
 |variant|st|N|WR|E|CI|PF|DD|E30|cost R|v|
-|ema_pullback@v1|★|12|50|+0.13|-0.74..+1.01|1.3|-5.2|-|0.06|n<100|
-|rsi2_reversion@v1|★|22|64|+0.01|-0.25..+0.26|1.0|-4.2|-|0.05|n<100|
-(N<10: 7 variants hidden → data/variants.csv)
+|ema_pullback@v1|✕|14|43|+0.08|-0.57..+0.74|1.2|-5.2|-|0.05|n<100|
+|rsi2_reversion@v1|✕|23|61|-0.01|-0.24..+0.23|1.0|-4.2|-|0.05|n<100|
+|supertrend_adx@v1|✕|11|36|-0.25|-1.52..+1.01|0.4|-4.9|-|0.01|n<100|
+(N<10: 6 variants hidden → data/variants.csv)
 
 ## FLAGS
 |code|item|detail|
-|W-SLIP|NAS100|slippage 8.42 avg (16.8x the cost model)|
+|W-SLIP|NAS100|slippage 6.8077 avg (13.6x the cost model)|
 
 ## COSTS (recorded vs config/costs.yaml, price units; slippage last 30 days)
 |symbol|N|spread|model|x|slip|model|cost R|
-|BTCUSD|5|5|20|0.2x|-7.492|10|0.00|
-|EURUSD|12|1e-05|2e-05|0.5x|3.4167e-05|2e-05|0.05|
-|GBPUSD|8|2e-05|4e-05|0.5x|5e-06|3e-05|0.05|
-|NAS100|10|0.95|1|1.0x|8.42|0.5|0.07|
+|BTCUSD|9|5|20|0.2x|1.4922|10|0.02|
+|EURUSD|13|1e-05|2e-05|0.5x|3.1538e-05|2e-05|0.05|
+|GBPUSD|9|2e-05|4e-05|0.5x|5.5556e-06|3e-05|0.05|
+|NAS100|13|0.9|1|0.9x|6.8077|0.5|0.06|
 |USDJPY|7|0.001|0.003|0.3x|0.0011429|0.003|0.04|
-|XAUUSD|9|0.06|0.15|0.4x|-0.34778|0.1|0.01|
-|XTIUSD|10|0.02|0.03|0.7x|-0.002|0.02|0.02|
+|XAUUSD|10|0.06|0.15|0.4x|-0.288|0.1|0.01|
+|XTIUSD|13|0.02|0.03|0.7x|0.0038462|0.02|0.02|
 
 ## BACKTESTS (backfill before the holdout; 182 cells; best 8 / worst 4 by E, N≥30; iid CI)
 |variant|track|period|N|E|CI|PF|DD|v|
@@ -39,8 +40,6 @@ LEGEND N=trades WR=win% E=avg R/trade CI=90% CI of E, clustered by exit day PF=p
 
 ## EVOLUTION 7d
 |when |event    |variant|change|why|
-|10-02|refused|pdh_pdl_sweep@v1|-|no finding: best +rsi_div_l: d +0.00R < 0.10 p=0.16 (96 tried in the family)|
-|10-02|refused|rsi2_reversion@v1|-|no finding: best +not_strong_trend: d +0.02R < 0.10 p=0.0292 (93 tried in the family)|
 |10-02|refused|rsi2_reversion@v1|-|no finding: best -M15 (timeframe): d +0.02R < 0.10 p=0.0533 (105 tried in the family)|
 |10-02|refused|rsi2_reversion@v1|-|no finding: best -M15 (timeframe): d +0.01R < 0.10 p=0.137 (116 tried in the family)|
 |10-02|refused|squeeze_breakout@v1|-|no finding: best kc_mult 1.5→2.0: d +0.07R < 0.10 p=0.0505 (87 tried in the family)|
@@ -54,7 +53,9 @@ LEGEND N=trades WR=win% E=avg R/trade CI=90% CI of E, clustered by exit day PF=p
 |10-02|refused|supertrend_adx@v1|-|no finding: best +h4_trend_l: d +0.03R < 0.10 p=0.0134 (124 tried in the family)|
 |10-02|refused|vwap_reversion@v1|-|no finding: best +h1_flat: d +0.03R < 0.10 p=0.0619 (44 tried in the family)|
 |10-02|refused|vwap_reversion@v1|-|no finding: best time_exit 2h→1h: d +0.01R < 0.10 p=0.268 (51 tried in the family)|
-(+83 more → data/evolver/events.jsonl)
+|10-03|refused|index_orb@v1|-|no finding: best +with_prev_day_s: d +0.01R < 0.10 p=0.45 (21 tried in the family)|
+|10-03|refused|london_breakout_au@v1|-|no finding: best +adx_min: d +0.05R < 0.10 p=0.0251 (27 tried in the family)|
+(+85 more → data/evolver/events.jsonl)
 
 ## EVIDENCE
 forward outcomes (tier-2 winners on the demo): good 0, bad 0; calibrator last run 2026-10-01T13:49
@@ -83,4 +84,4 @@ Held last run:
 - decide.evolver_finding.online_fdr.alpha: 0 forward outcomes since the last move (needs 10)
 
 ## ACCOUNT 7d
-trades 61 | E -0.24 | P/L -1,317 | best day +1.6R | worst -10.3R | gaps 6 (total 22h04m) | errors 45 (see HEALTH)
+trades 74 | E -0.17 | P/L -1,110 | best day +2.3R | worst -10.3R | gaps 73 (total 24h23m) | errors 55 (see HEALTH)

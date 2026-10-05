@@ -1,4 +1,4 @@
-# EVOLVER · 2026-10-03
+# EVOLVER · 2026-10-05
 
 Written by the research worker after each evolver step (T-43), from data/evolver/ (docs/EVOLUTION.md).
 R per trade; d = the variant minus its parent on the same trades.

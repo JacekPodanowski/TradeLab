@@ -1,28 +1,48 @@
-# HEALTH 7d | uptime 73.0% | gaps 6 | reconnects 2 | orders 76 ok / 0 rejected
-window 09-29 09:37 → 10-02 19:24 UTC (ends at the Trader's last collected row)
+# HEALTH 7d | uptime 76.9% | gaps 73 | reconnects 10 | orders 80 ok / 0 rejected
+window 09-29 09:37 → 10-03 19:17 UTC (ends at the Trader's last collected row)
 
 ## GAPS (asleep, offline or stopped: bars not evaluated)
 |start UTC|dur|why|positions affected|handled|
-|09-30 23:05|10h02m|GAP+NOT_EVALUATED|7|7 closed offline (SL, TRAIL)|
-|09-30 14:28|0h01m|GAP|5|5 resumed|
-|09-30 12:52|0h05m|NOT_EVALUATED|2|2 resumed|
-|09-30 10:10|0h05m|RESTART|2|2 resumed|
-|09-29 22:20|11h49m|GAP+NOT_EVALUATED|1|1 resumed|
-|09-29 09:46|0h03m|RESTART|0|none|
+|10-03 16:30|0h16m|NOT_EVALUATED|3|3 resumed|
+|10-03 15:45|0h01m|GAP|3|3 resumed|
+|10-03 15:30|0h01m|GAP|3|3 resumed|
+|10-03 15:00|0h01m|GAP|3|3 resumed|
+|10-03 14:45|0h01m|GAP|2|2 resumed|
+|10-03 14:30|0h01m|GAP|3|3 resumed|
+|10-03 14:15|0h01m|GAP|3|3 resumed|
+|10-03 14:00|0h01m|GAP|3|3 resumed|
+|10-03 13:45|0h01m|GAP|3|3 resumed|
+|10-03 13:30|0h01m|GAP|4|4 resumed|
+|10-03 13:15|0h01m|GAP|4|4 resumed|
+|10-03 13:00|0h01m|GAP|4|4 resumed|
+|10-03 12:45|0h01m|GAP|4|4 resumed|
+|10-03 12:30|0h01m|GAP|4|4 resumed|
+|10-03 12:15|0h01m|GAP|5|5 resumed|
+|10-03 12:00|0h01m|GAP|5|5 resumed|
+|10-03 11:45|0h01m|GAP|5|5 resumed|
+|10-03 11:30|0h01m|GAP|5|5 resumed|
+|10-03 11:15|0h01m|GAP|5|5 resumed|
+|10-03 11:00|0h01m|GAP|5|5 resumed|
+|10-03 10:45|0h01m|GAP|5|5 resumed|
+|10-03 10:30|0h01m|GAP|5|5 resumed|
+|10-03 10:15|0h01m|GAP|5|5 resumed|
+|10-03 10:00|0h01m|GAP|5|5 resumed|
+|10-03 09:23|0h31m|NOT_EVALUATED|5|5 resumed|
+(+48 more → the panel's Health page)
 
 ## ERRORS (grouped)
 |code|count|first|last|example|
 |LOOP_ERROR|26|09-29 20:45|10-02 11:24|No module named 'sqlalchemy'|
+|BROKER_LOST|10|09-30 10:09|10-03 17:23|CANT_ROUTE_REQUEST: Cannot route request|
+|BROKER_ERROR|7|09-30 12:52|10-03 17:30|CANT_ROUTE_REQUEST: Cannot route request|
 |TRACK_ERROR|7|09-30 10:25|09-30 10:25|BLOCKED_PAYLOAD_TYPE: You are being rate limited|
-|BROKER_LOST|5|09-30 10:09|09-30 14:37|BLOCKED_PAYLOAD_TYPE: You are being rate limited|
 |BROKER_NOT_CONFIGURED|3|09-29 09:37|09-29 13:40|icmarkets: fill in .env: CTRADER_ACCESS_TOKEN, CTRADER_REFRESH_TOKEN (see docs/B|
-|BROKER_ERROR|2|09-30 12:52|09-30 14:29|CONNECT_FAILED: cannot connect to wss://demo.ctraderapi.com:5036:|
 |RECONCILE_ERROR|2|09-30 10:09|09-30 10:15|INCORRECT_BOUNDARIES: Incorrect period boundaries|
 
 ## JOURNAL
-trades 61 | open 14 | dropped 0 | hash changes 0 | versions loaded 12
+trades 74 | open 3 | dropped 0 | hash changes 0 | versions loaded 12
 
 ## BAR DATA (the Lab's M1 cache; topped up hourly; stale = over 2 h behind on a trading day)
-last top-up 2026-10-02 21:17 UTC (through the Trader) | failed: XAUUSD, XTIUSD
-BTCUSD 59m | EURUSD 59m | GBPUSD 59m | NAS100 59m | USDJPY 59m | XAUUSD 2.0h | XTIUSD 2.0h
+last top-up 2026-10-05 14:07 UTC (through the Trader)
+BTCUSD 2m | EURUSD 2m | GBPUSD 2m | NAS100 2m | USDJPY 2m | XAUUSD 2m | XTIUSD 2m
 stale: none

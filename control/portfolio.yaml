@@ -5,6 +5,9 @@
 families:
   london_breakout_au: {enabled: true}      # ADJUSTED for gold (XAUUSD)
   index_orb:         {enabled: true}
+  btc_night_drift:   {enabled: false}    # under test (backfill only) until proven
+  xauusd_asia_drift: {enabled: false}    # under test
+  fx_post_fix_drift: {enabled: false}    # under test
 
 # Example of later entries written by the Manager:
 #  london_breakout: {enabled: true, pin: [v3], prune: [v2, v5], note: "v3 best E after costs"}
