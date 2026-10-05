@@ -615,7 +615,7 @@ def test_a_symbol_with_a_planted_edge_is_specialized_once(tmp_path):
     assert doc["meta"]["scope"]["type"] == "adjusted" and doc["meta"]["scope"]["base"] == f"{FAM}@v1"
     assert doc["meta"]["lineage"]["origin"] == "specialize" and doc["market"]["symbols"] == ["EURUSD"]
     assert doc["params"]["rr"] < 1.5 and validate_file(p, root=root).ok
-    assert "london_breakout_eurusd: {enabled: true}" in (root / "control" / "portfolio.yaml").read_text(encoding="utf-8")
+    assert "london_breakout_eurusd: {enabled: false}" in (root / "control" / "portfolio.yaml").read_text(encoding="utf-8")
     assert [e["symbol"] for e in events(data, "SEARCH") if e.get("symbol")] == ["EURUSD"]   # GBPUSD: next week
     assert Evolver(root, data, now=NOW + timedelta(days=8)).specialized_last_week() == 0
 

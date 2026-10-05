@@ -7,105 +7,26 @@
   <div class="grid g-two">
     {% include "partials/research_status.html" %}
 
+    {# the Lab always works (owner, 2026-10-05): only a sleep mode here; the schedule (windows, pause until, the
+       default) stays in control/research.yaml, the CLI and the API, off the page #}
     <div class="card">
-      <div class="card-h"><h2>Quick actions</h2><span class="hint">times in {{ cfg.timezone }}</span></div>
+      <div class="card-h"><h2>Quick actions</h2><span class="hint">the Lab always works; sleep pauses it</span></div>
       <div class="rs-actions">
         <div class="rs-line">
-          <span class="rs-lbl">Pause</span>
+          <span class="rs-lbl">Sleep</span>
           <div class="btns">
-            {% for d, label in (("1h", "1 h"), ("3h", "3 h"), ("8h", "8 h")) %}
-            <button class="btn" hx-post="/p/research/override" hx-vals='{"state": "off", "duration": "{{ d }}"}' hx-target="#research" hx-swap="outerHTML">{{ label }}</button>
-            {% endfor %}
-          </div>
-          <form class="rs-until" hx-post="/p/research/override" hx-target="#research" hx-swap="outerHTML">
-            <input type="hidden" name="state" value="off">
-            <label class="field">until<input type="time" name="until" required></label>
-            <button class="btn" type="submit">Pause</button>
-          </form>
-        </div>
-        <div class="rs-line">
-          <span class="rs-lbl">Start</span>
-          <div class="btns">
-            <button class="btn rec" hx-post="/p/research/override" hx-vals='{"state": "on"}' hx-target="#research" hx-swap="outerHTML" title="Until the next scheduled change">Resume now</button>
-            {% for d, label in (("1h", "1 h"), ("4h", "4 h")) %}
-            <button class="btn" hx-post="/p/research/override" hx-vals='{"state": "on", "duration": "{{ d }}"}' hx-target="#research" hx-swap="outerHTML">for {{ label }}</button>
+            {% for h in (1, 2, 4, 6, 12) %}
+            <button class="btn" hx-post="/p/research/override" hx-vals='{"state": "off", "duration": "{{ h }}h"}' hx-target="#research" hx-swap="outerHTML">{{ h }} h</button>
             {% endfor %}
           </div>
         </div>
         <div class="rs-line">
-          <span class="rs-lbl">Schedule</span>
+          <span class="rs-lbl">Wake</span>
           <div class="btns">
-            <button class="btn{% if not cfg.override %} done{% endif %}" hx-post="/p/research/override/clear" hx-target="#research" hx-swap="outerHTML" aria-pressed="{{ 'false' if cfg.override else 'true' }}">Follow schedule</button>
-          </div>
-        </div>
-        <div class="rs-line">
-          <span class="rs-lbl">Outside windows</span>
-          <div class="seg" role="group" aria-label="Default outside windows">
-            {% for v in ("on", "off") %}
-            <button hx-post="/p/research/default" hx-vals='{"value": "{{ v }}"}' hx-target="#research" hx-swap="outerHTML" aria-pressed="{{ 'true' if cfg.default == v else 'false' }}">{{ v }}</button>
-            {% endfor %}
+            <button class="btn rec" hx-post="/p/research/override/clear" hx-target="#research" hx-swap="outerHTML"{% if not cfg.override %} disabled{% endif %}>Wake now</button>
           </div>
         </div>
       </div>
-    </div>
-  </div>
-
-  <div class="card">
-    <div class="card-h"><h2>This week</h2><span class="hint"><i class="lg on"></i>research on <i class="lg once"></i>one-off <i class="lg now"></i>now · the manual override isn't drawn</span></div>
-    <div class="week" role="img" aria-label="When research runs this week">
-      <div class="wk-row wk-h"><span></span><div class="wk-ticks">{% for h in (0, 3, 6, 9, 12, 15, 18, 21) %}<span style="left:{{ h / 24 * 100 }}%">{{ "%02d" | format(h) }}</span>{% endfor %}</div></div>
-      {% for d in week %}
-      <div class="wk-row"><span class="wk-d{% if d.today %} today{% endif %}">{{ d.name }}</span>
-        <div class="strip">{% for s in d.segs %}<i class="{{ s.kind }}" style="left:{{ s.left }}%;width:{{ s.width }}%" title="{{ s.title }}"></i>{% endfor %}{% if d.now is not none %}<b class="now" style="left:{{ d.now }}%"></b>{% endif %}</div>
-      </div>
-      {% endfor %}
-    </div>
-  </div>
-
-  <div class="grid g-two">
-    <div class="card">
-      <div class="card-h"><h2>Recurring windows</h2><span class="hint">{{ "quiet hours (research off)" if cfg.default == "on" else "research on" }} unless set otherwise</span></div>
-      {% if windows %}
-      <div class="tbl-wrap"><table>
-        <thead><tr><th>Id</th><th>Days</th><th>Start</th><th>End</th><th>Research</th><th></th></tr></thead>
-        <tbody>{% for w in windows %}<tr><td class="num">{{ w.id }}</td><td>{{ w.days | map("title") | join(", ") }}</td><td class="num">{{ w.start }}</td><td class="num">{{ w.end }}</td><td>{{ "on" if w.on else "off" }}</td>
-          <td class="r"><button class="btn" hx-post="/p/research/windows/{{ w.id }}/delete" hx-target="#research" hx-swap="outerHTML" aria-label="Delete window {{ w.id }}">Delete</button></td></tr>{% endfor %}</tbody>
-      </table></div>
-      {% else %}<div class="empty-state">No recurring windows: research follows the default ({{ cfg.default }}).</div>{% endif %}
-      <form class="rs-form" hx-post="/p/research/windows" hx-target="#research" hx-swap="outerHTML">
-        <div class="chips" role="group" aria-label="Days">{% for d in days %}<label class="chip-cb"><input type="checkbox" name="days" value="{{ d }}"{% if d in ("mon", "tue", "wed", "thu", "fri") %} checked{% endif %}><span>{{ d | title }}</span></label>{% endfor %}</div>
-        <label class="field">Start<input type="time" name="start" value="09:00" required></label>
-        <label class="field">End<input type="time" name="end" value="16:00" required></label>
-        <label class="field">Research<select name="state"><option value="">{{ "off" if cfg.default == "on" else "on" }} (default)</option><option value="on">on</option><option value="off">off</option></select></label>
-        <button class="btn rec" type="submit">Add window</button>
-      </form>
-    </div>
-
-    <div class="card">
-      <div class="card-h"><h2>One-off windows</h2><span class="hint">removed automatically once over</span></div>
-      {% if once %}
-      <div class="tbl-wrap"><table>
-        <thead><tr><th>Id</th><th>Date</th><th>Start</th><th>End</th><th>Research</th><th></th></tr></thead>
-        <tbody>{% for w in once %}<tr><td class="num">{{ w.id }}</td><td class="num">{{ w.date }}</td><td class="num">{{ w.start }}</td><td class="num">{{ w.end }}</td><td>{{ "on" if w.on else "off" }}</td>
-          <td class="r"><button class="btn" hx-post="/p/research/windows/{{ w.id }}/delete" hx-target="#research" hx-swap="outerHTML" aria-label="Delete window {{ w.id }}">Delete</button></td></tr>{% endfor %}</tbody>
-      </table></div>
-      {% else %}<div class="empty-state">No one-off windows.</div>{% endif %}
-      <form class="rs-form" hx-post="/p/research/windows" hx-target="#research" hx-swap="outerHTML">
-        <div class="seg" role="group" aria-label="Day">
-          <label class="seg-rb"><input type="radio" name="date" value="{{ r.today }}" checked><span>Today</span></label>
-          <label class="seg-rb"><input type="radio" name="date" value="{{ r.tomorrow }}"><span>Tomorrow</span></label>
-        </div>
-        <label class="field">Start<input type="time" name="start" value="16:00" required></label>
-        <label class="field">End<input type="time" name="end" value="22:00" required></label>
-        <label class="field">Research<select name="state"><option value="">{{ "off" if cfg.default == "on" else "on" }} (default)</option><option value="on">on</option><option value="off">off</option></select></label>
-        <button class="btn rec" type="submit">Add</button>
-      </form>
-      <form class="rs-form" hx-post="/p/research/windows" hx-target="#research" hx-swap="outerHTML">
-        <label class="field">Other date<input type="date" name="date" min="{{ r.today }}" required></label>
-        <label class="field">Start<input type="time" name="start" value="16:00" required></label>
-        <label class="field">End<input type="time" name="end" value="22:00" required></label>
-        <button class="btn" type="submit">Add</button>
-      </form>
     </div>
   </div>
 
@@ -117,7 +38,8 @@
       <thead><tr><th>Strategy</th>{% for p in bf.periods %}<th>{{ p }}</th>{% endfor %}<th></th></tr></thead>
       <tbody>{% for row in bf.rows %}<tr><td class="vname">{{ row.family }} <span class="ver">v{{ row.version }}</span>{% if row.row in bf.priority %} <span class="chip acc">next</span>{% endif %}</td>
         {% for p in bf.periods %}{% set c = row.periods[p] %}
-        <td><span class="bf s-{{ c.state }}" title="{{ c.states | dictsort | map('join', ': ') | join(', ') }}">{% if c.done and c.done == c.cells - c.states.get('skipped', 0) %}{{ c.r | r }} · {{ c.trades }} tr{% else %}{{ c.done }}/{{ c.cells }} {{ c.state }}{% endif %}</span></td>
+        {% set full = c.done and c.done == c.cells - c.states.get('skipped', 0) %}
+        <td><span class="bf s-{{ c.state }}{% if full and c.r > 0 %} pos{% elif full and c.r < 0 %} neg{% endif %}" title="{{ c.states | dictsort | map('join', ': ') | join(', ') }}">{% if full %}{{ c.r | r }} · {{ c.trades }} tr{% else %}{{ c.done }}/{{ c.cells }} {{ c.state }}{% endif %}</span></td>
         {% endfor %}
         <td class="r"><button class="btn" hx-post="/p/research/backfill/priority" hx-vals='{"row": "{{ row.row }}"}' hx-target="#research" hx-swap="outerHTML">Run next</button></td></tr>{% endfor %}</tbody>
     </table></div>

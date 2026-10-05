@@ -8,7 +8,7 @@
 # why: meditate marks the panel's 2-hour meditation (research and other heavy work paused, with a countdown).
 
 timezone: Europe/Warsaw
-default: "off"
+default: "on"
 windows: []
 once: []
-override: {state: "on", set_at: "2026-10-05T18:07"}
+override: null

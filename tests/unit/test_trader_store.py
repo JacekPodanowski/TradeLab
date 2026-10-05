@@ -85,6 +85,9 @@ def test_bundle_skips_disabled_families_and_pruned_versions(tmp_path):
             (d / f"v{v}.tsf.yaml").write_text(f"meta: {{id: {fam}}}\nmarket: {{symbols: [EURUSD]}}\n")
     (tmp_path / "control/portfolio.yaml").write_text("families:\n  a: {enabled: true, prune: [v1]}\n  b: {enabled: false}\n")
     assert strategy_files(tmp_path) == ["strategies/a/v2.tsf.yaml"]
+    assert strategy_files(tmp_path, proven={"a@v1", "b@v2"}) == []          # proven, but pruned or disabled
+    (tmp_path / "control/portfolio.yaml").write_text("families:\n  a: {enabled: true}\n")
+    assert strategy_files(tmp_path, proven={"a@v2"}) == ["strategies/a/v2.tsf.yaml"]   # only proven versions trade
 
 
 def test_bundle_validation_catches_damage():

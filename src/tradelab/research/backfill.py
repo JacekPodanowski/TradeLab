@@ -59,6 +59,7 @@ PROMISING_MIN_R = 0.0             # the 3Y cell's net result must be above this 
 PROMISING_MIN_TRADES = 30         # ... on at least this many trades (a gate for more testing, not a verdict)
 NO_ENGINE = "bars cached; waiting for the backtest engine (README Phase 3)"
 MIN_TRADES = 100                  # below this nothing is concluded (docs/EVOLUTION.md)
+PROOF = "10Y"                     # a version trades live only once this period is done and proven (owner, 2026-10-05)
 
 
 DEFAULTS = {"workers": 1, "rerun_old_costs": True, "evolver_waits": True}
@@ -729,3 +730,19 @@ class Backfill:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text("\n".join(lines) + "\n", encoding="utf-8")
         return path
+
+
+# ---------------- live proof ----------------
+def is_proven(period: dict | None) -> bool:
+    """A grid period (Backfill.grid) proves a version: every cell done under the current costs, at least
+    MIN_TRADES trades, and the pooled 90% interval of R per trade wholly above 0."""
+    p = period or {}
+    return (p.get("state") == "done" and (p.get("trades") or 0) >= MIN_TRADES and p.get("mean_r") is not None
+            and p["mean_r"] - (p.get("ci_r") or 0.0) > 0)
+
+
+def proven_versions(root: Path, data: Path) -> set[str]:
+    """{"family@vN"} whose full PROOF backtest proves them: the only versions the Lab sends to the Trader (with
+    their family enabled in control/portfolio.yaml). Everything else runs only in backtests."""
+    grid = Backfill(root, data, None, load_engine()).grid()
+    return {r["row"] for r in grid["rows"] if is_proven(r["periods"].get(PROOF))}

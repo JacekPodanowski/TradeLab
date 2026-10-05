@@ -6,7 +6,7 @@ import pytest
 from tradelab.dashboard.render import fmt_duration, fmt_r, fmt_usd_short, markdown
 
 PAGES = {
-    "overview": ["Account equity", "Leaderboard", "Symbol fit", "Flags", "Open positions", "Evolution",
+    "overview": ["Account equity", "Leaderboard", "Flags", "Open positions", "Evolution",
                  "Agent review", "g-review", "rv-head", "rv-text", "<b>+0.15R a trade on 1,687 trades</b>",
                  'data-chart="equity"', 'data-chart="spark"', 'data-chart="ci"', 'hx-trigger="every 60s"'],
     "strategies": ["london_breakout_au", "ADJUSTED", "For gold (XAUUSD), based on london_breakout@v1", "3/10 used", "<details class=\"srow\">", "srow-head"],

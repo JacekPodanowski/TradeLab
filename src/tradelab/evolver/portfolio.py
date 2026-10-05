@@ -96,8 +96,9 @@ def write(root: Path, family: str, action: str, version: int) -> dict:
 
 
 def add_family(root: Path, family: str, note: str = "") -> None:
-    """A new one-line entry `family: {enabled: true}` at the end of `families:` (an adjusted family the evolver
-    created, docs/EVOLUTION.md §4a). Nothing happens when the family has an entry already."""
+    """A new one-line entry `family: {enabled: false}` at the end of `families:` (an adjusted family the evolver
+    created, docs/EVOLUTION.md §4a): backtests only until its 10Y backtest proves it and the Manager enables it.
+    Nothing happens when the family has an entry already."""
     path = Path(root) / PORTFOLIO
     text = path.read_text(encoding="utf-8")
     lines = text.splitlines(keepends=True)
@@ -117,5 +118,5 @@ def add_family(root: Path, family: str, note: str = "") -> None:
     eol = "\r\n" if text.endswith("\r\n") else "\n"
     if end > 0 and not lines[end - 1].endswith(("\n", "\r\n")):
         lines[end - 1] += eol
-    lines.insert(end, f"{indent}{family}: {{enabled: true}}" + (f"   # {note}" if note else "") + eol)
+    lines.insert(end, f"{indent}{family}: {{enabled: false}}" + (f"   # {note}" if note else "") + eol)
     path.write_text("".join(lines), encoding="utf-8", newline="")

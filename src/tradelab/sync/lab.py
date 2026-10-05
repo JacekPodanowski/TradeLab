@@ -210,7 +210,10 @@ class Lab:
 
     # ---------------- push ----------------
     def bundle(self) -> dict:
-        return build_bundle(self.root)
+        """The Trader's settings: only versions proven by their full 10Y backtest, of families enabled in
+        control/portfolio.yaml; everything else stays in backtests (owner, 2026-10-05)."""
+        from ..research.backfill import proven_versions
+        return build_bundle(self.root, proven_versions(self.root, self.data))
 
     def push(self, role: str | None = None, force: bool = False) -> dict:
         role = role or self.state.get("active", "primary")

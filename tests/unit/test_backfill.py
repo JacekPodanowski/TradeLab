@@ -6,7 +6,7 @@ from pathlib import Path
 
 from tradelab.broker.base import Bar
 from tradelab.market.bar_cache import BarCache
-from tradelab.research.backfill import NO_ENGINE, Backfill, Cell, data_warning, discover, period_range
+from tradelab.research.backfill import NO_ENGINE, Backfill, Cell, data_warning, discover, is_proven, period_range
 from tradelab.research.worker import ResearchWorker, read_status
 from tradelab.sync.client import TraderUnreachable
 
@@ -450,3 +450,12 @@ def test_the_traders_imports_need_no_lab_only_packages():
             "import tradelab.execution.trading, tradelab.node.runtime\nfrom tradelab.research.backfill import warmup_plan\n")
     r = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True)
     assert r.returncode == 0, r.stderr[-800:]
+
+
+def test_live_proof_needs_a_done_10y_with_100_trades_and_its_interval_above_0():
+    ok = {"state": "done", "trades": 1687, "mean_r": 0.15, "ci_r": 0.09}
+    assert is_proven(ok)
+    assert not is_proven({**ok, "state": "running"}) and not is_proven({**ok, "state": "held"})
+    assert not is_proven({**ok, "trades": 99})
+    assert not is_proven({**ok, "ci_r": 0.16})                       # the interval reaches below 0
+    assert not is_proven({**ok, "mean_r": None}) and not is_proven(None)

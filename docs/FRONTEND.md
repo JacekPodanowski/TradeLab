@@ -93,12 +93,12 @@ Match the reference for each page. Everything not listed as an action is read-on
 1. **Tiles row:** hero "Account equity" (money, change since start in $ and R), "Today" (R, trades closed), "Last 5 days" (R, % of equity), "Expectancy, all trades" (R per trade, trade count, win rate), "Open risk" (% and $, open positions).
 2. **One row (owner, 2026-10-05): the account equity chart and the Agent review, equal widths.** The chart: cumulative R line in the accent colour with a 9% area fill, and under it each day's R as gain/loss bars on their own scale, faint grid, labelled endpoint, and a crosshair tooltip (date, day R, cumulative R, equity $); range control 30D / 60D / All. The Agent review: `research/review.md`, the Manager's short summary of its last run (MANAGER.md: a title and a summary of at most 5 sentences, the important things in bold; the panel cuts anything longer to 5; the latest daily note until the first review exists), never taller than the chart (it scrolls inside; CSS `contain: size` lets the chart set the row's height), with a link to the Agent page. Below 760 px wide they stack. There is no separate deep-review or "Reviews today" window.
 5. **Leaderboard table** (live variants only: no retired version, no archived family): variant (with `GEN` or `ADJ · gold` scope badge), status (champion ■ / challenger □), trades, win %, expectancy with a ▲/▼ marker, 90% CI bar, clustered by trading day (interval coloured gain if fully above 0, loss if fully below, muted otherwise; point in the text colour; "—" with one trading day), PF, max DD in R, last 30 trades E, 30-trade sparkline (muted line, accent endpoint), **timeframe chips** (each TF with its E; best one outlined in accent), flag chip (`RETIRE?`, `W-DECAY` …).
-6. **Symbol fit heatmap** (full width; the daily results are bars under the equity line in item 2, owner 2026-10-05) (strategy × symbol; diverging loss ← `--cell-0` → gain, clamped at ±0.4R; ★ FAV, ✕ AVOID; empty cells dashed; tooltip with E, trades, verdict).
+6. *(The Symbol fit heatmap is gone, owner 2026-10-05: each family's symbols with their verdicts show on the Strategies page.)*
 7. **Flags** (only what needs attention, with a warn stripe) and the **Evolution** list (the last 7 days of promotions, new challengers, dropped symbols or timeframes), then **Open positions** (variant, symbol, side, opened, open R).
 
 ### Strategies
 
-A card grid, one card per family: name, `GENERAL` / `ADJUSTED` badge, description (for adjusted: "For gold (XAUUSD), based on london_breakout@v1"), version lineage chips (champion filled with accent-dim, challenger outlined, retired struck through), a **timeframe row** (each TF with its average E), symbol chips (★ favourite = gain outline, ✕ avoid = loss outline), and a "versions n/10" meter.
+A card grid, one card per family: name, `GENERAL` / `ADJUSTED` badge, description (for adjusted: "For gold (XAUUSD), based on london_breakout@v1"), version lineage chips (champion filled with accent-dim, challenger outlined, retired struck through), a **timeframe row** (each TF with its average E), symbol chips (★ favourite = gain outline, ✕ avoid = loss outline), and a "versions n/10" meter. Live results and the backtest periods show **total R** with the trade count (owner, 2026-10-05), not R per trade.
 
 ### Trades
 
@@ -115,10 +115,7 @@ The Lab's background work (TODO.md Task 6). Data: `control/research.yaml`, `data
 | Part | Content |
 |---|---|
 | Status card | Big **ON / PAUSED** with a coral dot when on, the reason ("default on", "paused by hand until Tue 22:00", "window Mon–Fri 09:00–16:00"), the next change, and the current job with a progress meter, or why it's idle. Warns when the worker hasn't reported for 2 minutes. Polls every 10 s |
-| Quick actions | **Pause** 1 h / 3 h / 8 h / until hh:mm, **Resume now** (until the next scheduled change) or for 1 h / 4 h, **Follow schedule** (clears the override), and the default toggle "outside windows: on / off" |
-| This week | 7 rows × 24 h strips: research-on time shaded, one-offs in the accent colour, a "now" line. The manual override isn't drawn |
-| Recurring windows | Table (id, days, start, end, on/off, delete) and an add form (day chips Mon–Sun, start, end, state) |
-| One-off windows | Today / Tomorrow + start + end, or another date; a list with delete. "Today 16:00–22:00" takes two clicks |
+| Quick actions | The Lab always works (owner, 2026-10-05): **Sleep** 1 / 2 / 4 / 6 / 12 h pauses it, **Wake now** clears the pause. The schedule (recurring and one-off windows, pause until, the default) stays in `control/research.yaml`, `tradelab research` and the API, not on the page |
 | Backfill | One row per strategy version, columns 1Y / 3Y / 5Y / 10Y: done cells show R and trades, others "done/cells state" (5Y/10Y: `held` until 3Y is done, `skipped` when 3Y isn't promising). **Run next** moves a version to the front of the queue |
 
 Every change rewrites `control/research.yaml` and **commits only that file** (`research: … (owner, web panel)`); invalid times show an inline error and change nothing.

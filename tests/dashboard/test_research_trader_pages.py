@@ -38,10 +38,11 @@ def test_nav_has_trader_and_research(client):
 
 def test_research_page_renders(rc_client):
     html = rc_client.get("/p/research").text
-    for needle in ("Research mode", "ON", "default on", "Quick actions", "This week", "Recurring windows",
-                   "One-off windows", "Backfill", "alpha", "Run next", 'hx-trigger="every 10s"', "isn't reporting"):
+    for needle in ("Research mode", "ON", "default on", "Quick actions", "Sleep", "12 h", "Wake now",
+                   "Backfill", "alpha", "Run next", 'hx-trigger="every 10s"', "isn't reporting"):
         assert needle in html, needle
-    assert html.count('class="wk-row"') == 7
+    for gone in ("This week", "Recurring windows", "One-off windows", "Follow schedule", 'name="until"'):
+        assert gone not in html, gone                    # the schedule stays in the file and the API, off the page
 
 
 def test_pause_writes_the_file_and_commits_only_it(rc_client, repo):

@@ -1,7 +1,6 @@
-{% from "_macros.html" import signed_r %}
-{% macro bt_cell(p) %}{% if p and p.trades %}<span class="num {{ 'gain' if p.mean_r > 0 else 'loss' if p.mean_r < 0 else '' }}">{{ p.mean_r | signed }}</span><small>{{ p.trades }} tr</small>{% elif p and p.state %}<span class="muted">{{ p.state }}</span>{% else %}<span class="muted">—</span>{% endif %}{% endmacro %}
+{% macro bt_cell(p) %}{% if p and p.trades %}<span class="num {{ 'gain' if p.r > 0 else 'loss' if p.r < 0 else '' }}">{{ p.r | r(1) }}</span><small>{{ p.trades }} tr</small>{% elif p and p.state %}<span class="muted">{{ p.state }}</span>{% else %}<span class="muted">—</span>{% endif %}{% endmacro %}
 <section data-view="strategies">
-  <div class="page-h"><div><h1>Strategies</h1><p>One row each: live results on the Trader, backtests after costs (R per trade, the newest version), versions. Click a row for its description.</p></div></div>
+  <div class="page-h"><div><h1>Strategies</h1><p>One row each: live results on the Trader, backtests after costs (total R, the newest version), versions. Click a row for its description.</p></div></div>
   <div class="card srows">
     <div class="srow-grid srow-head">
       <span>Strategy</span><span>Status</span><span>Versions</span><span class="r">Live</span>
@@ -13,7 +12,7 @@
         <span class="sname"><b>{{ f.id }}</b><span class="scope{% if f.scope == 'adjusted' %} adj{% endif %}">{{ f.scope | upper }}</span></span>
         <span>{% if f.trading %}<span class="chip acc">trading</span>{% elif f.trading is sameas false %}<span class="chip">backtest only</span>{% else %}<span class="muted">—</span>{% endif %}</span>
         <span class="lineage">{% for v in f.versions %}<span class="vchip {{ v.status }}" title="{{ v.v }} · {{ v.status }}">{{ v.v }}</span>{% endfor %}</span>
-        <span class="r">{% if f.live.n %}<span class="num">{{ signed_r(f.live.e) }}</span><small>{{ f.live.n }} tr</small>{% else %}<span class="muted">no trades</span>{% endif %}</span>
+        <span class="r">{% if f.live.n and f.live.e is not none %}{% set lr = f.live.e * f.live.n %}<span class="num">{{ lr | tri }} {{ lr | r(1) }}</span><small>{{ f.live.n }} tr</small>{% else %}<span class="muted">no trades</span>{% endif %}</span>
         {% for p in periods %}<span class="r">{{ bt_cell(f.bt.get(p)) }}</span>{% endfor %}
         <span class="chev" aria-hidden="true">▾</span>
       </summary>
@@ -26,11 +25,11 @@
           <div><span class="k">Versions</span><span>{{ f.cap_used }}/{{ f.cap_max }} used</span></div>
         </div>
         <div class="tbl-wrap"><table class="vtable">
-          <thead><tr><th>Version</th><th>Status</th><th class="r">Live trades</th><th class="r">Live E</th>{% for p in periods %}<th class="r">{{ p }} (R/tr · trades)</th>{% endfor %}</tr></thead>
+          <thead><tr><th>Version</th><th>Status</th><th class="r">Live trades</th><th class="r">Live R</th>{% for p in periods %}<th class="r">{{ p }} (R · trades)</th>{% endfor %}</tr></thead>
           <tbody>
           {% for v in f.version_rows %}
             <tr><td class="num">{{ v.v }}</td><td>{{ v.status }}</td>
-              <td class="r num">{{ v.live.n if v.live else 0 }}</td><td class="r num">{{ signed_r(v.live.e) if v.live else "—" }}</td>
+              <td class="r num">{{ v.live.n if v.live else 0 }}</td><td class="r num">{% if v.live and v.live.n and v.live.e is not none %}{% set lr = v.live.e * v.live.n %}{{ lr | tri }} {{ lr | r(1) }}{% else %}—{% endif %}</td>
               {% for p in periods %}<td class="r">{{ bt_cell(v.bt.get(p)) }}</td>{% endfor %}</tr>
           {% endfor %}
           </tbody>

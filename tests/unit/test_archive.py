@@ -55,7 +55,7 @@ def test_a_strategy_moves_with_its_reports_and_leaves_the_portfolio(tmp_path):
     assert "**bad** · 3Y -0.05R" in (root / "strategies" / "archive" / "ARCHIVE.md").read_text(encoding="utf-8")
     ar.restore(root, "strategy", "bad")
     assert (root / "strategies" / "bad" / "v1.tsf.yaml").exists()
-    assert "  bad: {enabled: true}" in (root / "control" / "portfolio.yaml").read_text()
+    assert "  bad: {enabled: false}" in (root / "control" / "portfolio.yaml").read_text()
     assert yaml.safe_load((root / "control" / "portfolio.yaml").read_text())["archived"] == []
 
 

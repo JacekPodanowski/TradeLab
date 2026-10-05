@@ -100,7 +100,7 @@ def _portfolio_add(root: Path, fam: str) -> None:
     j = i + 1
     while j < len(lines) and lines[j].startswith("  "):
         j += 1
-    lines.insert(j, f"  {fam}: {{enabled: true}}\n")
+    lines.insert(j, f"  {fam}: {{enabled: false}}   # restored: backtests only until the Manager enables it\n")
     p.write_text("".join(lines), encoding="utf-8")
 
 

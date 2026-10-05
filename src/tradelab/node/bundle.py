@@ -29,8 +29,9 @@ def _read(root: Path, rel: str) -> str:
     return (root / rel).read_text(encoding="utf-8").replace("\r\n", "\n")
 
 
-def strategy_files(root: Path) -> list[str]:
-    """Strategy files of enabled portfolio families, without pruned versions."""
+def strategy_files(root: Path, proven: set[str] | None = None) -> list[str]:
+    """Strategy files of enabled portfolio families, without pruned versions; with `proven` ({"family@vN"}),
+    only those versions (the Lab sends only what its 10Y backtest proved, research/backfill.py)."""
     portfolio = yaml.safe_load(_read(root, "control/portfolio.yaml")) or {}
     out = []
     for family, entry in (portfolio.get("families") or {}).items():
@@ -39,13 +40,14 @@ def strategy_files(root: Path) -> list[str]:
             continue
         pruned = set(entry.get("prune") or [])
         for p in sorted((root / "strategies" / family).glob("v*.tsf.yaml")):
-            if p.name.split(".")[0] not in pruned:
+            v = p.name.split(".")[0]
+            if v not in pruned and (proven is None or f"{family}@{v}" in proven):
                 out.append(p.relative_to(root).as_posix())
     return out
 
 
-def build(root: Path) -> dict:
-    rels = list(REQUIRED) + strategy_files(root) + ["config/symbol_groups.yaml", "control/symbols.yaml"]
+def build(root: Path, proven: set[str] | None = None) -> dict:
+    rels = list(REQUIRED) + strategy_files(root, proven) + ["config/symbol_groups.yaml", "control/symbols.yaml"]
     rels += sorted(p.relative_to(root).as_posix() for p in (root / "config" / "brokers").glob("*.yaml"))
     files = {rel: _read(root, rel) for rel in rels if (root / rel).exists()}
     return {"version": 1, "created_at": datetime.now(UTC).isoformat(timespec="seconds"), "files": files,
