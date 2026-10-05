@@ -48,6 +48,9 @@ git:
 
 Built 2026-10-01 (cloud session); the switches are yours:
 
+**Since 2026-10-05 (owner):** the routine runs the Manager **every 6 hours (00:07, 06:07, 12:07, 18:07 UTC)**, its prompt says "follow MANAGER.md", and it **commits and pushes straight to `main`** (no pull request, no label). So step 1 is that schedule instead of the daily one with an API trigger, steps 2 and 4 are only needed if the gate is switched on again, and in step 3 the Claude GitHub App must be on the bypass list. The gate and auto-merge below stay built but unused.
+
+
 - **`.github/workflows/brain-gate.yml`** (the gate): on every push of `results/BRIEF.md` or a partner message to `main`, `scripts/brain_gate.py` decides in Python whether to wake the Manager: `NEEDS_ACTION yes` (once per BRIEF), a new `NEW-TB-<n>.md`, an empty research queue (once a day), at most `max_runs_per_day − 1` wakes a UTC day from [control/agents.yaml](../control/agents.yaml) (one run stays for the deep review). Its state lives in the workflow's cache.
 - **`.github/workflows/ci.yml`**: `tradelab validate` and `pytest -q` on every pull request and push to `main` (read-only).
 - **`.github/workflows/auto-merge.yml`**: a pull request labelled `manager` whose every path is the Manager's own (`scripts/automerge_check.py`, read from `main`, never from the PR) gets GitHub's auto-merge, so it merges when `ci / tests` passes. Anything else waits for you.

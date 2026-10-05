@@ -169,8 +169,10 @@ def run(root: Path, engine, kind: str = "nightly", now: datetime | None = None, 
         _write(results / "data" / "variants.csv", reports.variants_csv(m))
         _write(results / "data" / "backtests.csv", reports.backtests_csv(m))
         _write(results / "data" / "findings.csv", reports.findings_csv(m))                  # NOTE T-10
-        charts.write(results, {f: [t for t in trades if t["family"] == f] for f in {t["family"] for t in trades}})  # NOTE T-10
-        fams = sorted({s["family"] for s in m.variants.values()} | {b["family"] for b in m.backtests if b["n"]})
+        adir = root / "strategies" / "archive"                         # archived families: their reports stay frozen
+        arch = {d.name for d in adir.iterdir() if d.is_dir()} if adir.is_dir() else set()   # in archive/ (archive.py)
+        charts.write(results, {f: [t for t in trades if t["family"] == f] for f in {t["family"] for t in trades} - arch})  # NOTE T-10
+        fams = sorted(({s["family"] for s in m.variants.values()} | {b["family"] for b in m.backtests if b["n"]}) - arch)
         for fam in fams:
             _write(results / "families" / f"{fam}.md", reports.family(m, fam))
         for p in (results / "families").glob("*.md") if (results / "families").is_dir() else []:

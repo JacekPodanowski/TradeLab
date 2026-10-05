@@ -121,7 +121,7 @@ def test_no_indicator_looks_ahead(fn):
 
 
 def test_context_timeframes_use_only_closed_bars():
-    doc = load(ROOT / "strategies/london_breakout/v1.tsf.yaml")
+    doc = load(ROOT / "strategies/archive/london_breakout/v1.tsf.yaml")
     base = synthetic.m1("EURUSD", days=20)
     data = {tf: synthetic.resample(base, tf) for tf in ("M5", "M15", "H1", "D1")}
     tr = Track(doc, "EURUSD", "M5")
@@ -138,7 +138,7 @@ def test_context_timeframes_use_only_closed_bars():
 
 
 def test_a_lookback_on_a_context_value_steps_back_on_its_own_timeframe():
-    ind = {**load(ROOT / "strategies/london_breakout/v1.tsf.yaml")["indicators"], "e4": {"fn": "ema", "length": 5, "tf": "H4"}}
+    ind = {**load(ROOT / "strategies/archive/london_breakout/v1.tsf.yaml")["indicators"], "e4": {"fn": "ema", "length": 5, "tf": "H4"}}
     doc = mini(**{"market.context_timeframes": ["H1", "D1", "H4"], "indicators": ind})
     base = synthetic.m1("EURUSD", days=20)
     data = {tf: synthetic.resample(base, tf) for tf in ("M5", "H1", "H4", "D1")}
@@ -167,7 +167,7 @@ def test_the_trading_day_leaves_no_sunday_stub_and_yesterday_on_monday_is_friday
     assert set(np.round(hours).tolist()) <= {24.0, 71.0, 72.0, 73.0}         # whole days; Fri -> Mon (DST weekends +-1 h)
     assert d1.close_local("America/New_York").minute.tolist() == [17 * 60] * len(d1)
     # prev_day without a rollover follows the trading day: on Monday it is Friday's candle
-    doc = mini(**{"indicators": {**load(ROOT / "strategies/london_breakout/v1.tsf.yaml")["indicators"],
+    doc = mini(**{"indicators": {**load(ROOT / "strategies/archive/london_breakout/v1.tsf.yaml")["indicators"],
                                  "pd": {"fn": "prev_day"}}})
     tr = Track(doc, "EURUSD", "M30")
     tr.prepare({**synthetic.data_for("EURUSD", ("M5", "M30", "H1"), days=21), "D1": d1})
@@ -197,13 +197,13 @@ def test_the_trading_day_leaves_no_sunday_stub_and_yesterday_on_monday_is_friday
 # ---------------- the library ----------------
 def test_the_whole_library_validates():
     reports = validate_paths([ROOT / "strategies"])
-    assert len(reports) >= 11
+    assert len(reports) >= 3                     # the live library (failed families sit in archive/)
     bad = {r.strategy: [str(i) for i in r.errors] for r in reports if not r.ok}
     assert not bad, bad
 
 
 def mini(**changes):
-    doc = load(ROOT / "strategies/london_breakout/v1.tsf.yaml")
+    doc = load(ROOT / "strategies/archive/london_breakout/v1.tsf.yaml")
     doc = copy.deepcopy(doc)
     for path, v in changes.items():
         d = doc
@@ -349,7 +349,7 @@ def test_mirror_of_short_is_exactly_the_mirrored_long():
 
 
 def test_mirror_test_catches_an_asymmetric_rule():
-    doc = load(ROOT / "strategies/london_breakout/v1.tsf.yaml")
+    doc = load(ROOT / "strategies/archive/london_breakout/v1.tsf.yaml")
     data = synthetic.data_for("EURUSD", ("M5", "H1", "D1"), days=40)
     assert mirror_test(doc, "EURUSD", "M5", data).ok
     bad = copy.deepcopy(doc)
@@ -411,7 +411,7 @@ def test_manage_rules_obey_invariants_and_mirror():
 
 
 def test_exits_flatten_time_and_signal():
-    doc = load(ROOT / "strategies/rsi2_reversion/v1.tsf.yaml")
+    doc = load(ROOT / "strategies/archive/rsi2_reversion/v1.tsf.yaml")
     tr = Track(doc, "EURUSD", "M15", digits=5)
     tr.prepare(synthetic.data_for("EURUSD", tr.needed_tfs(), days=20))
     ny = tr.local
@@ -430,7 +430,7 @@ def test_exits_flatten_time_and_signal():
     ("ema_pullback", "M15", 16 * 60 + 45, 16 * 60 + 30),
 ])
 def test_a_cutoff_fires_on_the_last_bar_that_closes_before_it(family, tf, fires, not_yet):
-    doc = load(ROOT / f"strategies/{family}/v1.tsf.yaml")
+    doc = load(ROOT / f"strategies/archive/{family}/v1.tsf.yaml")
     tr = Track(doc, "EURUSD", tf, digits=5)
     tr.prepare(synthetic.data_for("EURUSD", tr.needed_tfs(), days=20))
     ny = tr.main.close_local("America/New_York")
@@ -444,7 +444,7 @@ def test_the_mirror_test_counts_signals_on_their_own(monkeypatch):
     """1,000 rejections and 10 signals; 2 signals differ = 0.4% of all decisions (the old limit passed it), 20% of signals."""
     from types import SimpleNamespace as D
     from tradelab.strategy import engine
-    doc = load(ROOT / "strategies/london_breakout/v1.tsf.yaml")
+    doc = load(ROOT / "strategies/archive/london_breakout/v1.tsf.yaml")
     data = synthetic.data_for("EURUSD", ("M5", "H1", "D1"), days=10)
     rej = [D(i=i, side="long", outcome="rejected", code="F") for i in range(1000)]
     sig = [D(i=1000 + i, side="long", outcome="signal", code="") for i in range(10)]
@@ -468,7 +468,7 @@ def test_tp_rounds_away_from_entry_so_rr_never_shrinks():
 
 
 def test_overrides_merge_in_order():
-    doc = load(ROOT / "strategies/pdh_pdl_sweep/v1.tsf.yaml")
+    doc = load(ROOT / "strategies/archive/pdh_pdl_sweep/v1.tsf.yaml")
     d = track_doc(doc, "US30", "M5")
     assert d["session"]["timezone"] == "America/New_York" and d["session"]["flatten"]["at"] == "15:55"
     assert track_doc(doc, "EURUSD", "M5")["session"]["timezone"] == "Europe/London"

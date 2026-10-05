@@ -587,6 +587,75 @@ def _research_job(args) -> int:
     return 0
 
 
+def _research_harvester(args) -> int:
+    """The WebHarvester (docs/FREE_RESEARCH.md): sync = the Lab's half once; run = the agents' loop; status."""
+    from .paths import data_dir, repo_root
+    from .research import harvester as hv
+    root = repo_root()
+    work = Path(args.dir) if args.dir else hv.harvester_dir(root)
+    if args.what == "run":
+        logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+        if args.once:
+            print(hv.step(work))
+            return 0
+        hv.run_forever(work)
+        return 0
+    if args.what == "sync":
+        print(json.dumps(hv.sync(root, work, data_dir()), indent=1))
+        return 0
+    st = hv.read_state(work)
+    print(f"WebHarvester: {work}")
+    print(f"agent: {'running ' + st['running'] if st.get('running') else 'limited until ' + st['limited_until'] if st.get('limited_until') else 'idle'}")
+    print(f"queue: {', '.join(sorted(q.stem for q in (work / 'queue').glob('*.md'))) or '-'}")
+    for tid, s in sorted((st.get("topics") or {}).items()):
+        print(f"  {tid}: {s.get('status')} ({s.get('model') or s.get('tries', 0)}) {s.get('last', '')}")
+    return 0
+
+
+def _knowledge_check(args) -> int:
+    """Every knowledge rule names its test, and sits where its test's state says (knowledge/README.md)."""
+    from .knowledge import check
+    from .paths import repo_root
+    r = check(repo_root())
+    labels = {"missing": "MISSING (fix now)", "prove": "PROVEN: move to compendium.md's Proven",
+              "fail": "FAILED: one line in failed.md, out of its topic file", "stale": "PROVEN BUT ITS TEST FAILED",
+              "build": "waiting for a test (PLAN.md)"}
+    for k, lab in labels.items():
+        if r[k]:
+            print(f"{lab}: {len(r[k])}")
+            for x in r[k]:
+                print(f"  {x}")
+    if not any(r[k] for k in ("missing", "prove", "fail", "stale")):
+        print("knowledge: every rule is where its test says")
+    return 1 if r["missing"] or r["stale"] else 0
+
+
+def _archive(args) -> int:
+    """Move what doesn't work to archive/ (src/tradelab/archive.py), bring it back, or list what the rules suggest."""
+    from . import archive as ar
+    from .paths import repo_root
+    root = repo_root()
+    try:
+        if args.what == "suggest":
+            s = ar.suggest(root)
+            for kind in ("strategies", "formations"):
+                print(f"{kind}:")
+                for name, why in s[kind]:
+                    print(f"  {name}: {why}")
+            return 0
+        if args.what == "restore":
+            moved = ar.restore(root, args.kind, args.name)
+        elif args.what == "strategy":
+            moved = ar.strategy(root, args.name, args.why)
+        else:
+            moved = ar.formation(root, args.name, args.why)
+    except ar.ArchiveError as e:
+        print(f"tradelab: {e}", file=sys.stderr)
+        return 1
+    print("moved: " + ", ".join(moved))
+    return 0
+
+
 def _research_topup(args) -> int:
     """The hourly top-up now, then the freshness of every symbol's cache."""
     from .paths import data_dir, repo_root
@@ -913,6 +982,25 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--yes", action="store_true", help="really open it")
     p.set_defaults(fn=_research_holdout)
     rs.add_parser("worker", help="the research loop (docker compose runs it)").set_defaults(fn=_research_worker)
+    p = rs.add_parser("harvester", help="the free research agents (WebHarvester): status | sync | run")
+    p.add_argument("what", choices=("status", "sync", "run"), nargs="?", default="status")
+    p.add_argument("--dir", help="the WebHarvester repo (default: next to this repo, /harvester in a container)")
+    p.add_argument("--once", action="store_true", help="run: one topic, then stop")
+    p.set_defaults(fn=_research_harvester)
+    kn = sub.add_parser("knowledge", help="the compendium's rules and their tests").add_subparsers(dest="action", required=True)
+    kn.add_parser("check", help="every rule names its test; what to move to Proven or failed.md").set_defaults(fn=_knowledge_check)
+    ar = sub.add_parser("archive", help="move a failed strategy / formation and its reports to archive/")
+    a = ar.add_subparsers(dest="what", required=True)
+    for kind in ("strategy", "formation"):
+        q = a.add_parser(kind, help=f"archive a {kind}")
+        q.add_argument("name")
+        q.add_argument("--why", required=True, help="one line: the numbers behind it")
+        q.set_defaults(fn=_archive)
+    q = a.add_parser("restore", help="bring one back")
+    q.add_argument("kind", choices=("strategy", "formation"))
+    q.add_argument("name")
+    q.set_defaults(fn=_archive)
+    a.add_parser("suggest", help="what the rules say should go").set_defaults(fn=_archive)
     # T-07
     p = rs.add_parser("backtest", help="backtest one track over a period (never the holdout)")
     p.add_argument("file")

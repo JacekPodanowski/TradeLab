@@ -1,0 +1,91 @@
+"""The WebHarvester (src/tradelab/research/harvester.py): topics in, one agent at a time, results back to the inbox."""
+import json
+import os
+import subprocess
+import time
+from datetime import datetime, timezone
+
+from tradelab.research import harvester as hv
+
+NOW = datetime(2026, 10, 3, 12, 0, tzinfo=timezone.utc)
+
+
+def _setup(tmp_path):
+    root, work = tmp_path / "TradeLab", tmp_path / "WebHarvester"
+    (root / "research").mkdir(parents=True)
+    (root / "results").mkdir()
+    (root / "strategies" / "index_orb").mkdir(parents=True)
+    (root / "strategies" / "archive" / "rsi2_reversion").mkdir(parents=True)
+    (root / "formations").mkdir()
+    (root / "research" / "dropped.jsonl").write_text(json.dumps({"title": "Old dropped idea"}) + "\n")
+    (root / "research" / "topics.yaml").write_text(
+        "topics:\n  - {id: gold-asia, topic: Gold in Asia}\n  - {id: Bad Id, topic: x}\n"
+        "  - {id: oil-eia, topic: Oil, focus: EIA}\n")
+    work.mkdir()
+    (work / "researcher.md").write_text("instructions")
+    return root, work
+
+
+def _fake_opencode(monkeypatch, answer_on=("m2",)):
+    calls = []
+
+    def run(cmd, cwd=None, **kw):
+        calls.append(cmd)
+        if cmd[1] == "run" and cmd[3] in answer_on:
+            tid = cmd[4].split("results/")[1].split(".md")[0]
+            (cwd / "results" / f"{tid}.md").write_text("# result\n" + "x" * 300)
+        return subprocess.CompletedProcess(cmd, 0, "", "")
+    monkeypatch.setattr(hv.subprocess, "run", run)
+    return calls
+
+
+def test_sync_queues_valid_topics_and_writes_known(tmp_path):
+    root, work = _setup(tmp_path)
+    r = hv.sync(root, work, root / "data")
+    assert r["queued"] == ["gold-asia", "oil-eia"]                     # "Bad Id" is skipped
+    assert "**Focus:** EIA" in (work / "queue" / "oil-eia.md").read_text()
+    known = (work / "known.md").read_text()
+    assert "index_orb" in known and "rsi2_reversion" in known and "Old dropped idea" in known
+    assert hv.sync(root, work, root / "data")["queued"] == []           # once only
+    assert "`gold-asia` | queued" in (root / "results" / "HARVESTER.md").read_text()
+
+
+def test_a_step_tries_models_until_one_answers_then_sync_collects(tmp_path, monkeypatch):
+    root, work = _setup(tmp_path)
+    hv.sync(root, work, root / "data")
+    calls = _fake_opencode(monkeypatch)
+    assert hv.step(work, models=["m1", "m2"], now=NOW) == "done"
+    assert [c[3] for c in calls if c[1] == "run"] == ["m1", "m2"]
+    assert not (work / "queue" / "gold-asia.md").exists()
+    st = hv.read_state(work)
+    assert st["topics"]["gold-asia"]["status"] == "done" and st["topics"]["gold-asia"]["model"] == "m2"
+    res = work / "results" / "gold-asia.md"
+    os.utime(res, (time.time() - 60, time.time() - 60))                  # finished writing
+    r = hv.sync(root, work, root / "data")
+    assert r["collected"] == ["gold-asia"] and not res.exists()
+    assert (root / "research" / "inbox" / "free" / "gold-asia.md").read_text().startswith("# result")
+    assert "research/inbox/free/gold-asia.md" in (root / "results" / "HARVESTER.md").read_text()
+    assert hv.sync(root, work, root / "data")["queued"] == []           # a collected topic is not run again
+
+
+def test_two_failing_topics_in_a_row_mean_the_limit(tmp_path, monkeypatch):
+    root, work = _setup(tmp_path)
+    hv.sync(root, work, root / "data")
+    _fake_opencode(monkeypatch, answer_on=())
+    assert hv.step(work, models=["m1"], now=NOW) == "retry"
+    assert hv.step(work, models=["m1"], now=NOW) == "retry"
+    assert hv.read_state(work)["limited_until"] == "2026-10-03T14:00:00Z"
+    assert hv.step(work, models=["m1"], now=NOW) == "limited"
+    later = datetime(2026, 10, 3, 14, 1, tzinfo=timezone.utc)
+    assert hv.step(work, models=["m1"], now=later) == "failed"           # second round: out to failed/
+    assert len(list((work / "failed").glob("*.md"))) == 1
+
+
+def test_an_empty_queue_is_idle(tmp_path):
+    work = tmp_path / "w"
+    (work / "queue").mkdir(parents=True)
+    assert hv.step(work, models=["m1"], now=NOW) == "idle"
+
+
+def test_sync_without_the_repo_does_nothing(tmp_path):
+    assert hv.sync(tmp_path, tmp_path / "nope")["ok"] is False

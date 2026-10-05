@@ -68,7 +68,7 @@ def test_periods_are_full_months_ending_where_the_holdout_begins():
 def test_the_real_library_makes_a_grid():
     cells = discover(ROOT)
     assert cells and {c.period for c in cells} == {"1Y", "3Y", "5Y", "10Y"}
-    assert any(c.row == "london_breakout@v1" and c.symbol == "XAUUSD" and c.tf == "M15" for c in cells)
+    assert any(c.row == "index_orb@v1" and c.symbol == "NAS100" for c in cells)
 
 
 def test_only_active_symbols_are_backfilled(tmp_path):
@@ -80,7 +80,7 @@ def test_only_active_symbols_are_backfilled(tmp_path):
     (root / "control/symbols.yaml").write_text("active: [EURUSD, XAUUSD]\n")
     assert {c.symbol for c in discover(root)} == {"EURUSD"}
     policy = set(yaml.safe_load((ROOT / "control/symbols.yaml").read_text())["active"])
-    assert {c.symbol for c in discover(ROOT)} == policy                         # the real library: exactly the policy
+    assert {c.symbol for c in discover(ROOT)} <= policy                         # the real library: only the policy
 
 
 def test_queue_order_1y_then_3y_new_versions_jump(tmp_path):

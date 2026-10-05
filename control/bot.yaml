@@ -37,7 +37,7 @@ git:                            # the Lab <-> GitHub link (docs/GITHUB.md). Off 
   reload_code: true             # Lab workers restart by themselves when a pull brings new src/ (not the Trader)
   # what the Lab writes: reports, partner messages, formation verdicts, evolver versions, its portfolio lines
   # (strategies/_inbox/ is never published)
-  publish_paths: [results, Z_Communication, formations, strategies, control/portfolio.yaml]
+  publish_paths: [results, Z_Communication, formations, strategies, control/portfolio.yaml, research/inbox]
   publish_every_min: 60
   pull_every_min: 5
 

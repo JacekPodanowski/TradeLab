@@ -43,8 +43,22 @@ services:
   research:                       # research mode + backfill, on by default; pause it in the panel or CLI
     <<: *app
     container_name: tradelab-research
+    volumes:
+      - .:/repo
+      - ../WebHarvester:/harvester  # the free research agents' repo: topics in, results out (research/harvester.py)
     command: ["nice", "-n", "19", "tradelab", "research", "worker"]
     cpu_shares: 128               # everything else on the PC wins
+
+  harvester:                      # the free research agents: one OpenCode agent at a time over research/topics.yaml
+    build: {context: ., target: harvester}
+    image: tradelab-harvester:latest
+    container_name: tradelab-harvester
+    restart: unless-stopped
+    cpu_shares: 128
+    volumes:                      # only these: never the TradeLab repo or .env (docs/FREE_RESEARCH.md)
+      - ../WebHarvester:/work
+      - ./src:/app/src:ro
+      - ${USERPROFILE:-${HOME}}/.local/share/opencode/auth.json:/root/.local/share/opencode/auth.json:ro
 
   analyzer:                       # results/ + the panel's tables: BRIEF every 4 h, everything at 22:15 UTC (control/bot.yaml)
     <<: *app                      # (Part 3; the evolver joins it later)

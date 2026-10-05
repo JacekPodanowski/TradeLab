@@ -253,7 +253,7 @@ def test_months_before_the_symbols_first_bar_are_skipped():
     """A 10Y cell starts before BTC's first bar: empty months must not reach the indicators (adx on [] failed)."""
     from tradelab.research.backfill import warmup_plan
     from tradelab.strategy.spec import load
-    p = ROOT / "strategies" / "donchian_trend" / "v1.tsf.yaml"
+    p = ROOT / "strategies" / "archive" / "donchian_trend" / "v1.tsf.yaml"
     eng = BackfillEngine()
     plan = warmup_plan(load(p), "BTCUSD", "H1")
     st = eng.start(p, "BTCUSD", "H1", datetime(2016, 3, 1, tzinfo=UTC), datetime(2016, 6, 1, tzinfo=UTC),

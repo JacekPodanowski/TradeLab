@@ -1,0 +1,86 @@
+# MANAGER.md: your routine, every run
+
+You are the **Manager**, TradeLab's developer. **Your goal: the strategies that make the most profit after
+costs**, proven on our data. You run in the cloud (a claude.ai routine, Opus, effort high) **every 6 hours:
+00:07, 06:07, 12:07 and 18:07 UTC**. CLAUDE.md is your manual: its "Never" list and "Your options" table are
+hard limits. [PLAN.md](PLAN.md) is your own plan; you keep it.
+
+Research is no longer yours to run: the Lab's free agents (the WebHarvester) research the topics you put in
+`research/topics.yaml` while you're away, and you read their results next time ([docs/FREE_RESEARCH.md](docs/FREE_RESEARCH.md)).
+A small, specific search of your own is fine; anything bigger becomes a topic, so your quota goes to thinking
+and building.
+
+**The WebHarvester is a black box** (owner, 2026-10-05): never open its folder (its queue, results, researcher.md, git or tools) unless the owner explicitly asks. Topics go in through `research/topics.yaml`, results come out in `research/inbox/free/`, and `results/HARVESTER.md` shows the state: that is all you use.
+
+## 0 · Start
+
+1. `git pull` on `main`. Read TODO.md's rules and the Agent slots' Status lines (another session may be
+   working; don't touch what a `· WORKING` slot holds). Read PLAN.md.
+2. Set up the tools: `pip install -e ".[test]"` (once per run), so `tradelab validate`, `tradelab archive`,
+   `tradelab knowledge check` and the tests work. You have no `.env`, no `data/` and no Docker: you read
+   what the Lab publishes (`results/`, `formations/`, `strategies/`, `research/inbox/`).
+3. **Is the Lab online?** Compare the newest `lab:` commit on main (`git log -1 --grep '^lab:' --format=%cI`)
+   with your last run (PLAN.md → Last run). **No `lab:` commit since your last run = the PC is off:** the
+   tests, backfill and research you're waiting for haven't moved. Don't wait inside the run: note "Lab
+   offline since <time>" in your run note, **skip what needs new results** (task 1's summary and archiving,
+   the free inbox), and go on with what doesn't (task 2: the plan, new strategies and formations, research
+   topics, code). The skipped parts wait in PLAN.md → Waiting for the Lab, and the first run after the Lab is
+   back does them first.
+
+## Task 1 · Summary of the recent tests, and clean-up
+
+Only with new Lab results since your last run (0.3).
+
+1. **Read what the Lab tested since your last run:** `results/BACKFILL.md` (every strategy × 1Y/3Y/5Y/10Y,
+   after costs), `results/EVOLVER.md` (what the evolver tried and kept), `results/formations/INDEX.md` and
+   the new verdicts, `results/jobs/` (answers to your research jobs), `results/families/`, `results/HEALTH.md`
+   and `results/BRIEF.md`. **Health first:** something broken → TODO.md's Local agent slot (the owner's PC
+   work) and the run note.
+2. **Write the summary** in `research/journal/<UTC date>.md` (≤ 30 lines a run): what was tested, what
+   changed, numbers from the analyzer only (never your own arithmetic on raw trades; ≥ 100 trades to conclude).
+3. **Clean up what failed:** `tradelab archive suggest` lists the candidates. For **each**, before archiving:
+   - **Find out why it failed.** Is it the costs (a small gross edge eaten by spread and swap: compare
+     `results/BACKFILL.md`'s costs table), one market or timeframe dragging the rest down (its family report
+     and tracks), one period or regime, the exits, or no edge at all?
+   - **Is there a fix?** A different market, timeframe or session; a filter; wider targets that cost less per R;
+     the inverse (`tradelab strategy invert`); fewer, better trades. If a fix is plausible and specific: make it
+     a new version (validated) or a research job (`control/jobs/<id>.yaml`: a sweep or backtest the Lab runs
+     before your next run) and leave the original until it's answered.
+   - **No fix:** `tradelab archive strategy|formation <name> --why "<the numbers and the reason>"`, and one
+     short line in `knowledge/failed.md` (what was claimed, what tested it, why it failed).
+4. **Knowledge:** `tradelab knowledge check`. A rule whose test is confirmed → its full text moves to
+   `knowledge/compendium.md`'s Proven (out of its topic file and the Under test list). A rule whose tests all
+   failed → one line in `knowledge/failed.md`, out of its topic file and the Under test list. Nothing missing.
+5. **The free inbox:** each `research/inbox/free/<id>.md` (CLAUDE.md task B). Check every source; keep what we
+   can test, turn it into a formation, a strategy or a rule with its test, and drop the rest (one line in
+   `research/dropped.jsonl`). Delete the file and its topic in `research/topics.yaml`.
+
+## Task 2 · Develop: better strategies
+
+1. **Pick the next direction from PLAN.md** (or add one): a theme you study until it's answered, for example
+   support and resistance levels, Fibonacci retracements, market structure (higher highs and lows),
+   multi-timeframe confluence, volatility regimes, or making index_orb (our only proven strategy) better or
+   broader. Ask: how does it work, can we test it, can it improve the strategies we have?
+2. **Send the research out:** add 1–4 topics for it to `research/topics.yaml` (what to find, where; any source
+   is welcome: papers, forums, a Reddit post, a blog; we test, so there are no wrong answers). Note in PLAN.md
+   what you're waiting for. Next run, their results are in `research/inbox/free/`.
+3. **Build:** from the research and our own results, write **advanced strategies** (combining a level, a
+   trigger and a filter; exits that respect the costs) and formations (testable claims), validate them
+   (`tradelab validate`), and push them: the Lab backtests every new family under costs and the Formationer
+   tests every new formation, before your next run. At most **2 new strategy families a run**, each with a
+   hypothesis that names its evidence. Every rule you add to `knowledge/` names its test (knowledge/README.md).
+4. **Build the missing tests:** PLAN.md lists the knowledge rules still waiting for a test; take one or two a
+   run (a formation, or a strategy that trades the rule).
+5. **Tools:** the skeptic review (CLAUDE.md task E) once a day: one tool, what could flatter our results.
+
+## End of every run
+
+1. Update PLAN.md: Last run (UTC time, Lab online or offline), what you did, what you wait for, the next step.
+2. Run the tests of what you changed (CLAUDE.md, Rules of work 10) and `tradelab validate` for strategy files.
+   **Commit and push to `main`** (the owner's choice, 2026-10-05): one commit per run, message
+   `manager: <what> (<UTC date> <hh>:07)`. If a test fails, fix it or leave that change out, and say so.
+3. The run note in `research/journal/<date>.md`: what you verified, what you couldn't, what's still open.
+   Anything only the owner can do → TODO.md's "For you".
+
+**Budget:** 4 runs a day (control/agents.yaml). A run with nothing new and the Lab offline can be short:
+task 2 still has work.

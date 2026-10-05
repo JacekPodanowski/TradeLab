@@ -4,6 +4,10 @@
 #           no repo; its journal lives in the /data volume. Its settings arrive from the Lab (PUT /bundle).
 #           docker build --target trader -t tradelab-trader .          (deploy/trader/compose.yml)
 #
+#   harvester  The WebHarvester's free research agents (OpenCode + its free models), one at a time. It mounts
+#           only the WebHarvester repo (/work), the source (read-only) and OpenCode's login: no TradeLab repo,
+#           no .env (docs/FREE_RESEARCH.md). Stdlib Python only.
+#
 #   lab     The Lab (default, last stage): the repo is mounted at /repo and the package is installed in
 #           editable mode from that path, so code, templates and control/ changes are live without a
 #           rebuild. Rebuild only when pyproject.toml dependencies change: docker compose build dashboard
@@ -26,6 +30,13 @@ EXPOSE 8787
 HEALTHCHECK --interval=30s --timeout=10s --start-period=20s --retries=3 \
   CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8787/healthz', timeout=5)"
 CMD ["tradelab", "trader", "serve"]
+
+# ---------------- the WebHarvester ----------------
+FROM base AS harvester
+RUN apt-get update  && apt-get install -y --no-install-recommends git nodejs npm ca-certificates  && rm -rf /var/lib/apt/lists/*  && npm install -g opencode-ai@1.18.33 && npm cache clean --force  && git config --system --add safe.directory /work
+ENV PYTHONPATH=/app/src
+WORKDIR /work
+CMD ["python", "-m", "tradelab.research.harvester", "/work"]
 
 # ---------------- the Lab ----------------
 FROM base AS lab

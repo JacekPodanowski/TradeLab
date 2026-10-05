@@ -72,7 +72,7 @@ def test_bundle_has_what_the_trader_needs():
     b = build(ROOT)
     assert validate(b) == []
     assert {"control/bot.yaml", "control/safety.yaml", "control/portfolio.yaml", "config/brokers/icmarkets.yaml"} <= set(b["files"])
-    assert "strategies/london_breakout/v1.tsf.yaml" in b["files"]
+    assert "strategies/index_orb/v1.tsf.yaml" in b["files"]
     assert b["sha256"] == files_sha(b["files"])
 
 

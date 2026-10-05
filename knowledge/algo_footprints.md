@@ -9,6 +9,7 @@ Most volume is automated. Three kinds of bots leave patterns we can see in bars:
 **Applies to:** NAS100 (the cash session) and FX around the London and New York opens; M5-M30.
 **Source:** Admati, A. & Pfleiderer, P. (1988), A Theory of Intraday Patterns: Volume and Price Variability, Review of Financial Studies 1(1). The U-shape itself: K-volatility-002.
 **Evidence:** paper (the standard reference, widely replicated).
+**Tested by:** nothing yet: test being built (PLAN.md, Build tests for the knowledge rules)
 **Use:** don't assume one slippage figure for the whole day: midday fills are thinner. Supports keeping index_orb and intraday_momentum at the edges of the session; vwap_reversion should test an hour filter.
 
 ### K-algo-002 · The London 4 pm WM/R fix: pressure before, reversal after, strongest at month end
@@ -16,6 +17,7 @@ Most volume is automated. Three kinds of bots leave patterns we can see in bars:
 **Applies to:** EURUSD, GBPUSD, USDJPY (and gold, quoted against the dollar); M1-M5 around 16:00 London.
 **Source:** Evans, M.D.D. (2018), Forex trading and the WMR Fix, Journal of Banking & Finance 87 (tick data 2012-2014); Melvin, M. & Prins, J. (2015), Equity hedging and exchange rates at the London 4 p.m. fix, Journal of Financial Markets 22 (month-end hedging flows). The 2015 widening of the fix window reduced but did not remove the spike (NBER WP 23327, "Did the reform fix the London fix problem?").
 **Evidence:** paper (several independent studies).
+**Tested by:** formation month_end_fix_reversal (needs_more_data)
 **Use:** no new intraday entries and no tight stops in the minute around 16:00 London; test the post-fix reversal (formations/london_fix_reversal.yaml). The month-end version: formations/month_end_fix_reversal.yaml (`trading_days_to_month_end() == 0`).md).
 
 ### K-algo-003 · Closing auctions and leveraged ETFs push in the direction of the day into the close
@@ -23,6 +25,7 @@ Most volume is automated. Three kinds of bots leave patterns we can see in bars:
 **Applies to:** NAS100, last 30 minutes of the cash session.
 **Source:** Cheng, M. & Madhavan, A. (2009), The Dynamics of Leveraged and Inverse Exchange-Traded Funds, SSRN 1539120; NYSE Data Insights (closing-auction share ~3% of volume in 2010, ~9-10% in 2024). The same late-day direction is K-trends-002.
 **Evidence:** paper plus exchange data.
+**Tested by:** nothing yet: test being built (PLAN.md, Build tests for the knowledge rules)
 **Use:** don't fade NAS100 into the close on big trend days (vwap_reversion); supports intraday_momentum's timing.
 
 ### K-algo-004 · Dealer gamma hedging drives the last half hour of index futures
@@ -30,6 +33,7 @@ Most volume is automated. Three kinds of bots leave patterns we can see in bars:
 **Applies to:** NAS100 (and index futures generally), last 30 minutes.
 **Source:** Baltussen, G., Da, Z., Lammers, S. & Martens, M. (2021), Hedging demand and market intraday momentum, Journal of Financial Economics 142(1): 60+ futures markets, 1974-2020.
 **Evidence:** paper.
+**Tested by:** formation nas100_opex_pin_inverse (needs_more_data; the original nas100_opex_pin was rejected: the move went the other way)
 **Use:** we have no options data; the monthly and quarterly option expiries (third Friday, `nth_weekday(3, fri)`) are the only proxy we can use: formations/nas100_opex_pin.yaml. Until then, context for intraday_momentum.
 
 ## Stops and liquidity
@@ -39,6 +43,7 @@ Most volume is automated. Three kinds of bots leave patterns we can see in bars:
 **Applies to:** FX majors on all timeframes; very likely every liquid market with visible levels.
 **Source:** Osler, C.L. (2005), Stop-loss orders and price cascades in currency markets, Journal of International Money and Finance 24(2); order data from a large FX dealing bank.
 **Evidence:** paper (real order-flow data).
+**Tested by:** nothing yet: test being built (PLAN.md, Build tests for the knowledge rules)
 **Use:** a sweep that closes back inside (pdh_pdl_sweep) can be the start of a real cascade: require the reversal bar, don't fade the first bar of a break. The same mechanism is why breakouts can run (donchian_trend, squeeze_breakout). Where stops sit: knowledge/liquidity_and_stops.md.
 
 ## Trend-following and volatility-targeting funds
@@ -48,11 +53,5 @@ Most volume is automated. Three kinds of bots leave patterns we can see in bars:
 **Applies to:** every liquid futures market: indices, FX, gold, oil; days to months.
 **Source:** Hurst, B., Ooi, Y.H. & Pedersen, L.H. (2013), Demystifying Managed Futures, Journal of Investment Management 11(3); the momentum itself: K-trends-001.
 **Evidence:** paper.
+**Tested by:** nothing yet: test being built (PLAN.md, Build tests for the knowledge rules)
 **Use:** CTA flow is a slow tailwind for H1-H4 trend trades in the direction of the multi-month trend (optional filter for donchian_trend, supertrend_adx, ema_pullback), not an intraday signal.
-
-### K-algo-007 · Volatility-targeting funds cut equity exposure after volatility spikes
-**Rule:** Volatility-targeting and risk-parity portfolios scale positions down as realized volatility rises; this reduces extreme returns for equity indices and credit, but has little effect in FX and commodities.
-**Applies to:** NAS100 over the days after a volatility spike; not FX.
-**Source:** Harvey, C.R., Hoyle, E., Korgaonkar, R., Rattray, S., Sargaison, M. & Van Hemert, O. (2018), The Impact of Volatility Targeting, Journal of Portfolio Management 45(1).
-**Evidence:** paper (multi-asset, decades).
-**Use:** after a NAS100 volatility spike expect de-risking flow over the next days, not a clean V; a post-spike filter is testable (formations/atr_spike_mean_reversion.yaml). No effect expected on our FX pairs.

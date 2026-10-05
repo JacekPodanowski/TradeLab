@@ -250,7 +250,7 @@ def test_the_holdout_is_never_read(root, cache, monkeypatch):
 
 # ---------------- the file, step() and the reports ----------------
 def test_write_verdict_changes_only_status_and_results(tmp_path):
-    src = Path(__file__).resolve().parents[2] / "formations" / "pdh_sweep_reversal.yaml"
+    src = Path(__file__).resolve().parents[2] / "formations" / "archive" / "pdh_sweep_reversal.yaml"
     p = tmp_path / "pdh_sweep_reversal.yaml"
     p.write_text("# a comment\n" + src.read_text(encoding="utf-8"), encoding="utf-8")   # (the real file may already
     # carry a results: block from the Formationer's pass, which a comment after it would belong to)

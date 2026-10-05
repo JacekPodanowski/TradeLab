@@ -1,0 +1,72 @@
+"""The archive (src/tradelab/archive.py): failed strategies / formations and their reports leave the live folders."""
+from datetime import date
+
+import pytest
+
+from tradelab import archive as ar
+
+
+def _repo(tmp_path):
+    (tmp_path / "strategies" / "bad").mkdir(parents=True)
+    (tmp_path / "strategies" / "bad" / "v1.tsf.yaml").write_text("x")
+    (tmp_path / "strategies" / "good").mkdir()
+    (tmp_path / "strategies" / "good" / "v1.tsf.yaml").write_text("x")
+    (tmp_path / "results" / "families").mkdir(parents=True)
+    (tmp_path / "results" / "families" / "bad.md").write_text("r")
+    (tmp_path / "results" / "charts").mkdir()
+    (tmp_path / "results" / "charts" / "bad_equity.svg").write_text("s")
+    (tmp_path / "control").mkdir()
+    (tmp_path / "control" / "portfolio.yaml").write_text(
+        "# head\nfamilies:\n  bad:  {enabled: true}\n  good: {enabled: true}\n\n# tail\n")
+    (tmp_path / "formations").mkdir()
+    for fid, st in (("f1", "rejected"), ("f1_inverse", "rejected"), ("f2", "rejected"),
+                    ("f2_inverse", "needs_more_data"), ("f3", "needs_more_data")):
+        (tmp_path / "formations" / f"{fid}.yaml").write_text(f"id: {fid}\nstatus: {st}\n")
+    (tmp_path / "results" / "formations").mkdir()
+    (tmp_path / "results" / "formations" / "f1.md").write_text("r")
+    (tmp_path / "results" / "BACKFILL.md").write_text(
+        "| strategy | 1Y | 3Y | 5Y | 10Y |\n|---|---|---|---|---|\n"
+        "| bad@v1 | x | -10.0R 500tr (-0.05R/tr ±0.03) | | |\n"
+        "| good@v1 | x | +1.0R 500tr (-0.01R/tr ±0.03) | | |\n"
+        "| gone@v1 | x | -10.0R 500tr (-0.05R/tr ±0.03) | | |\n"
+        "\n## Costs\n| good@v1 | x | -99.0R 999tr (-0.50R/tr ±0.01) | | |\n", encoding="utf-8")
+    return tmp_path
+
+
+def test_suggest_follows_the_rules(tmp_path):
+    s = ar.suggest(_repo(tmp_path))
+    assert [f for f, _ in s["strategies"]] == ["bad"]      # the interval of good reaches 0; gone has no folder
+    assert [f for f, _ in s["formations"]] == ["f1"]       # the inverse of f2 is still open
+
+
+def test_a_strategy_moves_with_its_reports_and_leaves_the_portfolio(tmp_path):
+    root = _repo(tmp_path)
+    ar.strategy(root, "bad", "3Y -0.05R ±0.03", today=date(2026, 10, 3))
+    assert (root / "strategies" / "archive" / "bad" / "v1.tsf.yaml").exists()
+    assert not (root / "strategies" / "bad").exists()
+    assert (root / "results" / "families" / "archive" / "bad.md").exists()
+    assert (root / "results" / "charts" / "archive" / "bad_equity.svg").exists()
+    pf = (root / "control" / "portfolio.yaml").read_text()
+    assert "bad:" not in pf and "good: {enabled: true}" in pf and "# tail" in pf
+    assert "**bad** · 3Y -0.05R" in (root / "strategies" / "archive" / "ARCHIVE.md").read_text(encoding="utf-8")
+    ar.restore(root, "strategy", "bad")
+    assert (root / "strategies" / "bad" / "v1.tsf.yaml").exists()
+    assert "  bad: {enabled: true}" in (root / "control" / "portfolio.yaml").read_text()
+
+
+def test_a_formation_moves_with_its_inverse_and_report(tmp_path):
+    root = _repo(tmp_path)
+    moved = ar.formation(root, "f1", "rejected")
+    assert set(moved) == {"formations/f1.yaml", "formations/f1_inverse.yaml", "results/formations/f1.md"}
+    assert sorted(p.name for p in (root / "formations").glob("*.yaml")) == ["f2.yaml", "f2_inverse.yaml", "f3.yaml"]
+    with pytest.raises(ar.ArchiveError):
+        ar.formation(root, "f1", "again")
+
+
+def test_the_loaders_never_see_the_archive(tmp_path):
+    from tradelab.formations.spec import files
+    root = _repo(tmp_path)
+    ar.formation(root, "f1", "rejected")
+    ar.strategy(root, "bad", "x")
+    assert all("archive" not in p.parts for p in files(root))
+    assert [p.parent.name for p in sorted((root / "strategies").glob("*/v*.tsf.yaml"))] == ["good"]

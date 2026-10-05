@@ -573,7 +573,8 @@ def validate_paths(paths, **kw) -> list[Report]:
     files: list[Path] = []
     for p in map(Path, paths):
         if p.is_dir():
-            files += sorted(f for f in p.rglob("*.tsf.yaml") if "_inbox" not in f.parts or p.name == "_inbox")
+            files += sorted(f for f in p.rglob("*.tsf.yaml") if ("_inbox" not in f.parts or p.name == "_inbox")
+                           and ("archive" not in f.parts or p.name == "archive"))    # archive/: only when named
         else:
             files.append(p)
     return [validate_file(f, **kw) for f in files]

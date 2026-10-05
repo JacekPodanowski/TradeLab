@@ -2,7 +2,7 @@
 
 Who does what on TradeLab's thinking side, and how the AI connects to the Lab. Decided with the owner on 2026-09-29. Limits: [control/agents.yaml](../control/agents.yaml). The Manager's working instructions: [CLAUDE.md](../CLAUDE.md).
 
-**One central AI: the Manager.** It uses the Researcher **subagent** to save its context and tokens: the subagent reads the long material in its own context window and returns a short summary. The **Formationer is a Python tool**, not an agent. There are no other AI agents.
+**One central AI: the Manager, the app's developer** (a routine every 6 h: [MANAGER.md](../MANAGER.md), its plan in [PLAN.md](../PLAN.md)). Web research runs on **free agents** (OpenCode's free models) that the Lab launches by itself in the WebHarvester repo: the Manager only sets their topics and reviews their results ([FREE_RESEARCH.md](FREE_RESEARCH.md); since 2026-10-03, the Researcher subagent is retired). The **Formationer is a Python tool**, not an agent.
 
 **Core rule: Python does the work, AI makes the decisions.** Counting, testing and statistics are Python (0 tokens). The AI reads compact results, then decides, researches and writes.
 
@@ -11,7 +11,7 @@ Who does what on TradeLab's thinking side, and how the AI connects to the Lab. D
 | Who | Kind | Job |
 |---|---|---|
 | **Manager**, the CEO | **The one AI agent.** Opus, effort high | Decides everything. Reviews what research brings, keeps what's useful and **strips the rest**, applies new knowledge to our strategies, and writes the reports and the partner draft |
-| **Researcher** | A subagent the Manager calls (not a separate agent): saves the Manager's context and tokens. Sonnet, effort medium | Reads and proposes: leads, compendium rules, formations, strategy ideas. Reviews the Formationer's results. Works in its own context and returns a short summary. Never decides |
+| **Free research agents** (WebHarvester) | OpenCode free models, launched by the Lab one at a time ($0) | Research the Manager's topics (`research/topics.yaml`) on the web and write proposals; the Lab brings them to `research/inbox/free/`. Never decide |
 | **Formationer** | Python tool in the Lab (not an agent) | Tests formations on 5 years of history and discovers new ones |
 | Analyzer | Python (Lab) | Statistics, reports, and where our own strategies win or lose |
 | Evolver | Python (Lab) | Bounded new versions under the statistics rules ([EVOLUTION.md](EVOLUTION.md)) |
@@ -59,7 +59,9 @@ Who does what on TradeLab's thinking side, and how the AI connects to the Lab. D
 
 ---
 
-## Researcher (a subagent of the Manager)
+## Researcher (retired 2026-10-03: the WebHarvester's free agents do this now, [FREE_RESEARCH.md](FREE_RESEARCH.md))
+
+Kept for the history of what research is for; the agents' instructions are WebHarvester's `researcher.md`.
 
 **Vision:** bring in real-life market knowledge we can use: **leads in general**, not only strategies. It works in its own context, so long papers never fill the Manager's. It **proposes, never decides**. **Model: Sonnet, effort high.** Reading and summarising papers doesn't need Opus, and Sonnet is lighter on the Pro limits. The Manager (**Opus, effort high**) makes the judgement calls on what the Researcher brings. Definition: `.claude/agents/researcher.md` with `model: sonnet` and `effort: high` in its frontmatter; tools: web search and fetch, reading, `tradelab validate`.
 
@@ -145,7 +147,7 @@ The AI never touches the Trader or the Lab's processes; everything goes **throug
 
 **Files that wire it up:**
 - `CLAUDE.md`: the Manager's manual ✅
-- `.claude/agents/researcher.md`: the Researcher subagent (`model: sonnet`, `effort: medium`) ✅
+- WebHarvester's `researcher.md` and the `harvester` service: the free research agents ([FREE_RESEARCH.md](FREE_RESEARCH.md)) ✅
 
 - `agent/prompts/manager.md`: the routine's prompt (read the brief, decide, curate, commit); the routine is set to Opus, effort high ✅ (T-09)
 - `.github/workflows/brain-gate.yml` + `scripts/brain_gate.py`: the gate ✅ (T-09)

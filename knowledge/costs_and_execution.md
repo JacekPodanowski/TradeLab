@@ -5,6 +5,7 @@
 **Applies to:** every strategy and backtest.
 **Source:** standard practice in backtesting engines, e.g. backtrader executes market orders at the next bar's open by default (backtrader documentation, Order execution logic, backtrader.com/docu/order-creation-execution/order-creation-execution/).
 **Evidence:** practitioner (industry standard).
+**Tested by:** nothing yet: test being built (PLAN.md, Build tests for the knowledge rules)
 **Use:** the backtester must fill at the next open plus costs (TOOLS_AUDIT A-01, high risk).
 
 ### K-costs-002 · Published raw spreads are a floor, not an average
@@ -12,6 +13,7 @@
 **Applies to:** all our symbols, IC Markets Raw and Pepperstone Razor (our brokers).
 **Source:** IC Markets, Raw Spread account page; Pepperstone, Trading spreads, swap rates and commissions page (both read 2026-09-29).
 **Evidence:** practitioner (broker-published).
+**Tested by:** nothing yet: test being built (PLAN.md, Build tests for the knowledge rules)
 **Use:** a lower bound only. The cost model uses the spreads the Trader records, per hour (TOOLS_AUDIT A-02); until then assume 1.5-2x the published figure.
 
 ### K-costs-003 · Spreads and slippage jump exactly when breakouts fire
@@ -19,6 +21,7 @@
 **Applies to:** stop and market entries on all our symbols in those windows.
 **Source:** broker documentation of rollover and weekend-open spreads; practitioner reports on NFP and FOMC spreads (magnitudes not verified). The Trader's own spread records will measure it for us.
 **Evidence:** practitioner (the direction is undisputed, the size is not verified).
+**Tested by:** nothing yet: test being built (PLAN.md, Build tests for the knowledge rules)
 **Use:** costs by hour and a slippage premium on breakout bars in the cost model (TOOLS_AUDIT A-02); affects london_breakout, index_orb, pdh_pdl_sweep, squeeze_breakout, donchian_trend, supertrend_adx.
 
 ### K-costs-004 · Short targets need a big edge: cost over 20-25% of the target is a warning
@@ -26,6 +29,7 @@
 **Applies to:** M5-M15 strategies with small ATR targets.
 **Source:** practitioner cost-modelling articles (e.g. arrowalgo.com, Transaction Cost Modelling: Realistic Backtests); a heuristic, not derived.
 **Evidence:** practitioner (weak: the threshold is a rule of thumb).
+**Tested by:** nothing yet: test being built (PLAN.md, Build tests for the knowledge rules)
 **Use:** the analyzer should report cost / target per track and flag anything above 20% (index_orb, london_breakout, pdh_pdl_sweep, squeeze_breakout first).
 
 ### K-costs-005 · Holding overnight costs swap, three times on Wednesdays
@@ -33,4 +37,5 @@
 **Applies to:** donchian_trend, ema_pullback, supertrend_adx (hold up to 48 h); not the flat-by-evening strategies.
 **Source:** Pepperstone, FX Swap Trading: How Do Forex Swaps Work?; EBC Financial Group, Triple swap Wednesday (ebc.com). Per-symbol rates: the broker's symbol data.
 **Evidence:** practitioner (broker mechanics).
+**Tested by:** nothing yet: test being built (PLAN.md, Build tests for the knowledge rules)
 **Use:** the cost model needs a swap term per symbol and side, tripled on Wednesdays, for every trade held over 17:00 New York.

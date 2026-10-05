@@ -1,0 +1,17 @@
+- 2026-10-02 (run leads-reddit): https://algotr.substack.com - NQ daily systems, 1999+ history, walk-forward/Monte Carlo claims.
+- 2026-10-02 (run leads-reddit): https://quantpedia.com/blog - paper summaries with in/out-of-sample splits (BTC, index sessions).
+- 2026-10-02 (run leads-reddit): https://www.mql5.com/en/articles - honest CFD backtests with swap/spread detail.
+- 2026-10-02 (run leads-reddit): NOTE reddit.com is blocked for WebSearch/WebFetch; needs another route.
+- 2026-10-02 (run github-strategies): https://github.com/paperswithbacktest/awesome-systematic-trading - curated strategies with code (Quantpedia mirror).
+- 2026-10-02 (run github-strategies): https://github.com/francesco-nicolo/intraday-momentum-replication - independent cost model, Deflated Sharpe, slippage levels; for audit A-02.
+- 2026-10-02 (run github-strategies): https://github.com/codecat-ops/zarattini-2024-momentum-spy - replication with ex-ante anti-overfitting protocol.
+- 2026-10-02 (run github-strategies): https://github.com/anthonymakarewicz/bitcoin-momentum-trading - 5-min BTC time-series momentum.
+- 2026-10-02 (run github-strategies): https://concretumgroup.com/papers/ - Zarattini/Aziz papers with explicit rules.
+- 2026-10-02 (run leads-forums): https://www.quantifiedstrategies.com - rule lists, best paywalled; NQ gap-down rebound example.
+- 2026-10-02 (run leads-forums): https://www.quantconnect.com/forum - comment threads give honest cost critique of seasonal strategies.
+- 2026-10-02 (run leads-forums): https://arxiv.org/list/q-fin.TR/recent - 2026 intraday falsification studies; use abs pages, PDF text can be unreadable.
+- 2026-10-02 (run leads-forums): NOTE forexfactory.com returns 403 to WebFetch (search snippets only); Trade2Win/Elite Trader/MQL5 forum not tried.
+- 2026-10-02 (free-agent sweep, 16 runs): Reddit is readable only through search-engine snippets (Exa); direct fetch returns an empty shell. Most-cited places: mql5.com articles/codebase (12), ideas.repec.org (8), elitetrader.com (5), trade2win.com (4), forexfactory.com (3, fetch blocked), nexusfi.com, quantpedia.com.
+- 2026-10-02 (free-agent sweep): https://statoasis.com/overfit/research/ict-backtest-what-survives - 648 controlled backtests of ICT entries (sweeps, order blocks, FVGs); limited access.
+- 2026-10-02 (free-agent sweep): https://evtradelabs.com/blog/xauusd-seasonality-day-month-session - XAUUSD M1 2003-2026 day / month / session statistics.
+- 2026-10-02 (free-agent sweep): https://acfr.aut.ac.nz/__data/assets/pdf_file/0003/29946/Hong-Luo-CLInventoryNews.pdf - free paper on crude oil around EIA inventory news.

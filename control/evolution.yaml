@@ -25,8 +25,8 @@ specialize:                     # create ADJUSTED strategies <base>_<tag>
 
 validation:                     # the walk-forward window (the thresholds are the gate decide.evolver_oos)
   holdout_months: 6             # the last 6 months: never seen by any evolver step; the final exam before demo
-  history_months: 36            # T-15 (2026-10-01): 36 = the backfill's 3Y period, whose cells give the parent's
-                                # trades; more trades per family (12 before). The Manager may tune it (12, 36, 60)
+  history_months: 60            # owner 2026-10-03: 60 = the backfill's 5Y period, whose cells give the parent's
+                                # trades (36 before, 12 before that). The Manager may tune it (12, 36, 60)
   oos_fraction: 0.30            # in-sample = the first 70%, out of sample = the last 30% ...
   folds: 3                      # ... in 3 walk-forward folds: a finding must hold in 2 of 3 and pooled
   embargo_days: 5               # each fold starts this long after its boundary

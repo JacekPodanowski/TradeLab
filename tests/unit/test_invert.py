@@ -45,7 +45,7 @@ def lib_root(tmp_path) -> Path:
 
 # ---------------- the file ----------------
 def test_an_inverted_file_mirrors_a_known_strategy(tmp_path):
-    doc = yaml.safe_load((ROOT / "strategies/pdh_pdl_sweep/v1.tsf.yaml").read_text(encoding="utf-8"))
+    doc = yaml.safe_load((ROOT / "strategies/archive/pdh_pdl_sweep/v1.tsf.yaml").read_text(encoding="utf-8"))
     with pytest.raises(InvertError, match="close.break_even"):
         invert(doc, "pdh_pdl_sweep@v1")                                 # names the rule
     out = invert(doc, "pdh_pdl_sweep@v1", "2026-10-01", drop_management=True)
@@ -61,7 +61,7 @@ def test_an_inverted_file_mirrors_a_known_strategy(tmp_path):
     sides = {f["name"]: f.get("side") for f in out["evolution"]["optional_filters"]}
     assert sides == {"rsi_div_l": "short", "rsi_div_s": "long", "pd_range_normal": None}
     root = lib_root(tmp_path)
-    shutil.copytree(ROOT / "strategies/pdh_pdl_sweep", root / "strategies/pdh_pdl_sweep")
+    shutil.copytree(ROOT / "strategies/archive/pdh_pdl_sweep", root / "strategies/pdh_pdl_sweep")
     p = write(root, "pdh_pdl_sweep@v1", drop_management=True)
     assert p == root / "strategies/pdh_pdl_sweep_inv/v1.tsf.yaml"
     with pytest.raises(InvertError, match="exists already"):

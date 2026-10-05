@@ -53,6 +53,9 @@ The `tradelab` CLI. In the Lab's containers prefix `docker compose exec lab-sync
 | `tradelab research backtest <file> --symbol --tf --from --to [--json]` | One backtest, the numbers of a backfill cell (never into the holdout) |
 | `tradelab research jobs` / `job <id>` | The research jobs in `control/jobs/` / run one now (answer: `results/jobs/<id>.md`) |
 | `tradelab research topup [--check]` | Fetch the missing M1 minutes up to now, then how current the cache is (`--check`: only that) |
+| `tradelab research harvester [status\|sync\|run --once]` | The free research agents: state / the Lab's half once / one topic now ([FREE_RESEARCH.md](FREE_RESEARCH.md)) |
+| `tradelab archive suggest` | What the rules say should go to the archive (rejected formations, families with a 3Y interval below 0) |
+| `tradelab archive strategy\|formation <name> --why "…"` / `restore strategy\|formation <name>` | Move one (and its reports; a family also leaves the portfolio) to `archive/`, or bring it back (CLAUDE.md task F) |
 
 ## Git (the Lab ↔ GitHub)
 

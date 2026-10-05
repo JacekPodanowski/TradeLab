@@ -89,7 +89,7 @@ Status: **Phase 1 built; the Trader trades the strategies on the demo**, live tr
 | CLI commands / Docker commands | [docs/COMMANDS.md](docs/COMMANDS.md) / [docs/DOCKER.md](docs/DOCKER.md) |
 | Broker accounts and cTrader keys | [docs/BROKER.md](docs/BROKER.md) |
 | GitHub link and token | [docs/GITHUB.md](docs/GITHUB.md) |
-| The AI team (Manager = CEO, Researcher subagent, Formationer tool) and how the AI connects | [docs/AI_TEAM.md](docs/AI_TEAM.md) |
+| The AI team (Manager = CEO, the WebHarvester's free research agents, Formationer tool) and how the AI connects | [docs/AI_TEAM.md](docs/AI_TEAM.md) |
 | Formations under test / market knowledge (the compendium) | [formations/](formations/README.md) / [knowledge/](knowledge/README.md) |
 | Messages with the partner project | [docs/COMMUNICATION.md](docs/COMMUNICATION.md), [docs/PARTNER.md](docs/PARTNER.md) |
 | Tests | [tests/README.md](tests/README.md) |

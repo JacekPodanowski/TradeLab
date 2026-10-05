@@ -7,7 +7,7 @@ Run every command from the project folder. Never run `docker compose down -v`: i
 TradeLab runs as two Docker stacks from this one repo:
 
 - **The Trader** is the deployable trading bot: `deploy/trader/compose.yml` (project `tradelab-trader`, one container). It runs on this PC now and on a VPS later.
-- **The Lab** is the powerful local unit: `docker-compose.yml` (project `tradelab`). It holds `db`, `lab-sync`, `research`, `dashboard` and `autoheal`.
+- **The Lab** is the powerful local unit: `docker-compose.yml` (project `tradelab`). It holds `db`, `lab-sync`, `research`, `harvester` (the free research agents: it mounts only `../WebHarvester`, [FREE_RESEARCH.md](FREE_RESEARCH.md)), `analyzer`, `dashboard` and `autoheal`.
 
 The Lab always starts the connection. Every minute it checks the Trader's status (`TRADER_URL` in `.env`). Every 4 hours it collects the Trader's new trades and acknowledges them, so the Trader can delete them. It also sends the trading settings whenever `control/` or the strategies change. The Trader never calls the Lab; it only answers, with `TRADER_TOKEN`.
 

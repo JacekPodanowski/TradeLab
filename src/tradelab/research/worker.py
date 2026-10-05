@@ -11,6 +11,8 @@ work out ON/OFF, and
 - OFF: ask the running step to checkpoint and pause; it finishes within 60 s and resumes at the next ON.
 - ON or OFF: the hourly top-up of the bar cache and the stale-data check (research/topup.py): a few small
   requests an hour, so the cache stays current even through a quiet window.
+- ON or OFF: the WebHarvester's Lab half (research/harvester.py): topics to its queue, its results to
+  research/inbox/free/.
 It writes data/research/status.json for the panel, the CLI and the BRIEF.
 """
 from __future__ import annotations
@@ -110,12 +112,22 @@ class ResearchWorker:
         st = state(cfg, now)
         if self.topup_on:
             self._topup(now)
+            self._harvest()
         running = self.thread is not None and self.thread.is_alive()
         if st.on and not running:
             self._start_next(now)
         elif not st.on and running:
             self.pause()
         return self._write_status(cfg, st, now)
+
+    def _harvest(self) -> None:
+        try:
+            from .harvester import sync
+            r = sync(self.root, data=self.data)
+            if r.get("collected") or r.get("queued"):
+                log.info("harvester: collected %s, queued %s", r.get("collected"), r.get("queued"))
+        except Exception as e:                           # noqa: BLE001  never stops the research loop
+            log.warning("harvester sync: %s", e)
 
     # ---------------- the bar cache stays current (ON or OFF) ----------------
     def _topup(self, now: datetime) -> None:

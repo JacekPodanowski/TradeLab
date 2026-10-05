@@ -40,7 +40,7 @@ def repo(tmp_path, portfolio=PORTFOLIO, versions=1, symbols=("EURUSD",)) -> Path
         shutil.copy(ROOT / "control" / f, root / "control" / f)
     set_workers(root, 1)                                        # the fakes record calls here; the pool test sets more
     (root / "control" / "portfolio.yaml").write_text(portfolio, encoding="utf-8")
-    doc = yaml.safe_load((ROOT / "strategies" / FAM / "v1.tsf.yaml").read_text(encoding="utf-8"))
+    doc = yaml.safe_load((ROOT / "strategies" / "archive" / FAM / "v1.tsf.yaml").read_text(encoding="utf-8"))
     doc["market"]["symbols"] = list(symbols)                    # two tracks a symbol: M5 and M15
     if len(symbols) > 1:
         doc["meta"]["description"] = f"[GENERAL] Works on: {', '.join(symbols)}.\nThe London breakout (a test copy)."
@@ -56,6 +56,7 @@ def set_workers(root: Path, n: int) -> None:
     p = root / "control" / "evolution.yaml"
     cfg = yaml.safe_load(p.read_text(encoding="utf-8"))
     cfg["parallel"] = {"workers": n}
+    cfg.setdefault("validation", {})["history_months"] = 36     # these tests pin the T-15 window (the repo may tune it)
     p.write_text(yaml.safe_dump(cfg, sort_keys=False), encoding="utf-8")
 
 
@@ -299,7 +300,7 @@ def test_active_cooldown_and_daily_limits(tmp_path):
 
 
 def test_candidates_stay_inside_the_evolution_block():
-    doc = yaml.safe_load((ROOT / "strategies" / FAM / "v1.tsf.yaml").read_text(encoding="utf-8"))
+    doc = yaml.safe_load((ROOT / "strategies" / "archive" / FAM / "v1.tsf.yaml").read_text(encoding="utf-8"))
     tune = doc["evolution"]["tune"]
     for ch in V.candidates(doc):
         (c,) = ch
@@ -316,7 +317,7 @@ def test_candidates_stay_inside_the_evolution_block():
 
 
 def test_a_switched_on_filter_compiles():
-    doc = yaml.safe_load((ROOT / "strategies" / FAM / "v1.tsf.yaml").read_text(encoding="utf-8"))
+    doc = yaml.safe_load((ROOT / "strategies" / "archive" / FAM / "v1.tsf.yaml").read_text(encoding="utf-8"))
     new = V.apply(doc, [{"path": "evolution.optional_filters.trend_h1_s", "from": "off", "to": "on"},
                         {"path": "evolution.optional_filters.adx_min", "from": "off", "to": "on"}])
     t = Track(new, "EURUSD", "M15")
@@ -656,7 +657,7 @@ def test_an_adjusted_family_that_wins_its_symbol_takes_it_over(tmp_path):
 
 
 def test_the_analyzers_findings_put_their_candidates_first(tmp_path):
-    doc = yaml.safe_load((ROOT / "strategies" / FAM / "v1.tsf.yaml").read_text(encoding="utf-8"))
+    doc = yaml.safe_load((ROOT / "strategies" / "archive" / FAM / "v1.tsf.yaml").read_text(encoding="utf-8"))
     cands = V.candidates(doc)
     assert cands[0][0]["path"] != "params.rr"
     findings = [{"variant": f"{FAM}@v1", "kind": "segment", "dim": "trend_reg", "value": "down", "effect": "-0.4",
