@@ -1,17 +1,44 @@
+{% from "_macros.html" import signed_r %}
+{% macro bt_cell(p) %}{% if p and p.trades %}<span class="num {{ 'gain' if p.mean_r > 0 else 'loss' if p.mean_r < 0 else '' }}">{{ p.mean_r | signed }}</span><small>{{ p.trades }} tr</small>{% elif p and p.state %}<span class="muted">{{ p.state }}</span>{% else %}<span class="muted">—</span>{% endif %}{% endmacro %}
 <section data-view="strategies">
-  <div class="page-h"><div><h1>Strategies</h1><p>Families, their version lineage, and the symbols each one is good at</p></div></div>
-  <div class="fam-grid">
-  {% for f in families %}
-    <div class="card fam">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3>{{ f.id }}</h3><span class="scope{% if f.scope == 'adjusted' %} adj{% endif %}" style="margin:0">{{ f.scope | upper }}</span></div>
-      <div class="desc">{% if f.scope == "adjusted" and f.adjusted_for %}For {{ f.adjusted_for.name }} ({{ f.adjusted_for.symbols | join(", ") }}){% if f.base %}, based on {{ f.base }}{% endif %}. {% else %}Works on {{ f.symbols | map(attribute="symbol") | join(", ") }}. {% endif %}{{ f.description }}</div>
-      <div class="lineage">{% for v in f.versions %}<span class="vchip {{ v.status }}" title="{{ v.v }} · {{ v.status }}">{{ v.v }}</span>{% endfor %}</div>
-      <div class="syms" style="margin-bottom:8px">{% for t in f.timeframes %}<span class="tfc" title="{{ t.tf }}: average expectancy">{{ t.tf }} <span class="num">{{ t.e | r }}</span></span>{% endfor %}</div>
-      <div class="syms">{% for s in f.symbols %}<span class="sym {{ 'fav' if s.verdict == 'FAV' else 'avoid' if s.verdict == 'AVOID' else '' }}" title="{{ s.verdict }} · {{ s.e | r }} · {{ s.n }} trades">{{ '★ ' if s.verdict == 'FAV' else '✕ ' if s.verdict == 'AVOID' else '' }}{{ s.symbol }}</span>{% endfor %}</div>
-      <div class="cap">versions {{ f.cap_used }}/{{ f.cap_max }} <span class="meter" role="meter" aria-valuenow="{{ f.cap_used }}" aria-valuemin="0" aria-valuemax="{{ f.cap_max }}" aria-label="versions used"><i style="width:{{ (100 * f.cap_used / f.cap_max) | round | int }}%"></i></span></div>
+  <div class="page-h"><div><h1>Strategies</h1><p>One row each: live results on the Trader, backtests after costs (R per trade, the newest version), versions. Click a row for its description.</p></div></div>
+  <div class="card srows">
+    <div class="srow-grid srow-head">
+      <span>Strategy</span><span>Status</span><span>Versions</span><span class="r">Live</span>
+      {% for p in periods %}<span class="r">{{ p }}</span>{% endfor %}<span></span>
     </div>
-  {% else %}
-    <div class="card empty-state">No data</div>
-  {% endfor %}
+    {% for f in rows %}
+    <details class="srow">
+      <summary class="srow-grid">
+        <span class="sname"><b>{{ f.id }}</b><span class="scope{% if f.scope == 'adjusted' %} adj{% endif %}">{{ f.scope | upper }}</span></span>
+        <span>{% if f.trading %}<span class="chip acc">trading</span>{% elif f.trading is sameas false %}<span class="chip">backtest only</span>{% else %}<span class="muted">—</span>{% endif %}</span>
+        <span class="lineage">{% for v in f.versions %}<span class="vchip {{ v.status }}" title="{{ v.v }} · {{ v.status }}">{{ v.v }}</span>{% endfor %}</span>
+        <span class="r">{% if f.live.n %}<span class="num">{{ signed_r(f.live.e) }}</span><small>{{ f.live.n }} tr</small>{% else %}<span class="muted">no trades</span>{% endif %}</span>
+        {% for p in periods %}<span class="r">{{ bt_cell(f.bt.get(p)) }}</span>{% endfor %}
+        <span class="chev" aria-hidden="true">▾</span>
+      </summary>
+      <div class="sdetail">
+        <p class="desc">{% if f.scope == "adjusted" and f.adjusted_for %}For {{ f.adjusted_for.name }} ({{ f.adjusted_for.symbols | join(", ") }}){% if f.base %}, based on {{ f.base }}{% endif %}. {% endif %}{{ f.description }}</p>
+        <div class="sfacts">
+          <div><span class="k">Symbols</span><span class="syms">{% for s in f.symbols %}<span class="sym {{ 'fav' if s.verdict == 'FAV' else 'avoid' if s.verdict == 'AVOID' else '' }}" title="{{ s.verdict }} · {{ s.e | r }} · {{ s.n }} trades">{{ '★ ' if s.verdict == 'FAV' else '✕ ' if s.verdict == 'AVOID' else '' }}{{ s.symbol }}</span>{% endfor %}</span></div>
+          <div><span class="k">Timeframes</span><span class="syms">{% for t in f.timeframes %}<span class="tfc" title="{{ t.tf }}: live expectancy">{{ t.tf }} <span class="num">{{ t.e | r }}</span></span>{% endfor %}</span></div>
+          <div><span class="k">Live</span><span>{% if f.live.n %}{{ f.live.n }} trades · win {{ f.live.win_rate | round | int }}%{% else %}no trades yet{% endif %}</span></div>
+          <div><span class="k">Versions</span><span>{{ f.cap_used }}/{{ f.cap_max }} used</span></div>
+        </div>
+        <div class="tbl-wrap"><table class="vtable">
+          <thead><tr><th>Version</th><th>Status</th><th class="r">Live trades</th><th class="r">Live E</th>{% for p in periods %}<th class="r">{{ p }} (R/tr · trades)</th>{% endfor %}</tr></thead>
+          <tbody>
+          {% for v in f.version_rows %}
+            <tr><td class="num">{{ v.v }}</td><td>{{ v.status }}</td>
+              <td class="r num">{{ v.live.n if v.live else 0 }}</td><td class="r num">{{ signed_r(v.live.e) if v.live else "—" }}</td>
+              {% for p in periods %}<td class="r">{{ bt_cell(v.bt.get(p)) }}</td>{% endfor %}</tr>
+          {% endfor %}
+          </tbody>
+        </table></div>
+      </div>
+    </details>
+    {% else %}
+    <div class="empty-state">No data</div>
+    {% endfor %}
   </div>
 </section>

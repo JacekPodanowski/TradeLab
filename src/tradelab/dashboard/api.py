@@ -103,6 +103,12 @@ class FixtureSource:
     def families(self) -> list[dict]:
         return self._load("families")
 
+    def backtests(self) -> dict:
+        return {}
+
+    def trading(self) -> dict:
+        return {}
+
     def trades(self, **filters) -> list[dict]:
         return filter_trades(self._load("trades"), **filters)
 
@@ -301,6 +307,24 @@ class AnalyzerSource:
     def families(self) -> list[dict]:
         return self._doc("families", [])
 
+    def backtests(self) -> dict:
+        """{"family@vN": {period: {r, trades, mean_r, ci_r, state}}}: the Lab's backfill grid."""
+        try:
+            from ..research.backfill import Backfill, load_engine
+            grid = Backfill(self.root, self.root / "data", None, load_engine()).grid()
+        except Exception:                                # noqa: BLE001  the page shows "—" without it
+            return {}
+        return {r["row"]: r["periods"] for r in grid.get("rows", [])}
+
+    def trading(self) -> dict:
+        """{family: True (trades on the Trader) | False (backtests only)} from control/portfolio.yaml."""
+        try:
+            import yaml
+            fams = (yaml.safe_load((self.root / "control" / "portfolio.yaml").read_text(encoding="utf-8")) or {}).get("families") or {}
+        except (OSError, ValueError):
+            return {}
+        return {k: (v or {}).get("enabled", True) is not False for k, v in fams.items()}
+
     def trades(self, **filters) -> list[dict]:
         return filter_trades(self._doc("trades", []), **filters)
 
@@ -398,6 +422,27 @@ def trade_detail(t: dict, bars_root: Path, before: int = 14, after: int = 8) -> 
             "sl": t.get("sl"), "tp": t.get("tp")}
 
 
+def strategy_rows(families: list[dict], board: list[dict], backtests: dict, trading: dict) -> list[dict]:
+    """The Strategies page: one row per family with its live results (all its versions' trades together), the
+    newest version's backtest per period, and per-version detail for the expanded view."""
+    out = []
+    for f in families:
+        fam = f["id"]
+        live = [v for v in board if v.get("family") == fam or str(v.get("variant", "")).split("@")[0] == fam]
+        n = sum(v.get("n") or 0 for v in live)
+        e = sum((v.get("e") or 0) * (v.get("n") or 0) for v in live) / n if n else None
+        win = sum((v.get("win_rate") or 0) * (v.get("n") or 0) for v in live) / n if n else None
+        versions = []
+        for v in f.get("versions") or []:
+            key = f"{fam}@{v['v']}"
+            lv = next((x for x in live if x.get("variant") == key), None)
+            versions.append({**v, "key": key, "live": lv, "bt": backtests.get(key) or {}})
+        newest = next((x for x in reversed(versions) if x["bt"]), versions[-1] if versions else None)
+        out.append({**f, "trading": trading.get(fam), "live": {"n": n, "e": e, "win_rate": win},
+                    "bt": (newest or {}).get("bt") or {}, "bt_version": (newest or {}).get("v"), "version_rows": versions})
+    return sorted(out, key=lambda r: (r["trading"] is not True, -(((r["bt"].get("3Y") or {}).get("mean_r")) or -9)))
+
+
 REVIEW_LINE = re.compile(r"^\s*[-*]?\s*(\d{2}:\d{2})\s*(?:UTC)?\s*[·|:-]?\s*(quick|deep)\b\s*[·|:-]?\s*(.*)$", re.I)
 
 
@@ -426,10 +471,11 @@ def manager_review(root: Path) -> dict | None:
             title = ln[2:].strip()
         elif ln.strip() and not ln.lstrip().startswith("#"):
             rest.append(re.sub(r"^\s*[-*]\s+", "", ln).strip())
-    summary = " ".join(SENTENCE_END.split(" ".join(rest))[:5]).strip()
+    sentences = [s.strip() for s in SENTENCE_END.split(" ".join(rest)) if s.strip()][:5]
+    summary = " ".join(sentences)
     if not title and not summary:
         return None
-    return {"at": meta.get("at"), "lab": meta.get("lab"), "title": title, "summary": summary}
+    return {"at": meta.get("at"), "lab": meta.get("lab"), "title": title, "summary": summary, "sentences": sentences}
 
 
 def agent_notes(root: Path, now: datetime) -> dict:

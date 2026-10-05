@@ -179,3 +179,4 @@ def test_the_managers_review_is_parsed_for_the_overview(tmp_path):
     r = manager_review(tmp_path)
     assert r["at"] == "2026-10-05 18:07 UTC" and r["lab"] == "online" and r["title"] == "Two archived, one new to test"
     assert r["summary"] == "One. **Two** is bold. Three. Four. Five."                 # at most 5 sentences
+    assert r["sentences"] == ["One.", "**Two** is bold.", "Three.", "Four.", "Five."]    # one a line on the panel

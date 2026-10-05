@@ -89,7 +89,7 @@ Only with new Lab results since your last run (0.3).
 2. **Write the review: `research/review.md`**, overwritten every run. It is the Agent review on the panel's
    Overview, so the owner reads it first: **a title and a summary of at most 5 sentences** of this run's work,
    with **the important things in bold** (results, what was archived or built, the next step). Plain sentences,
-   numbers from the analyzer, no lists, no block of text (the panel shows 5 sentences at most). Exactly this shape:
+   numbers from the analyzer, no lists. The panel shows the title on one line and **each sentence on its own line**, so make each sentence one thing (at most 5). Exactly this shape:
 
    ```markdown
    ---

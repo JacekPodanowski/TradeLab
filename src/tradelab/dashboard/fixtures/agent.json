@@ -83,6 +83,11 @@
   "at": "2026-10-05 18:07 UTC",
   "lab": "online",
   "title": "index_orb holds on 10 years; two families archived",
-  "summary": "The Lab finished index_orb's 10-year test: **+0.15R a trade on 1,687 trades** after costs. rsi2_reversion and ema_pullback were **archived**: their 3-year interval sits below 0. Next run starts **support and resistance levels**."
+  "summary": "The Lab finished index_orb's 10-year test: **+0.15R a trade on 1,687 trades** after costs. rsi2_reversion and ema_pullback were **archived**: their 3-year interval sits below 0. Next run starts **support and resistance levels**.",
+  "sentences": [
+   "The Lab finished index_orb's 10-year test: **+0.15R a trade on 1,687 trades** after costs.",
+   "rsi2_reversion and ema_pullback were **archived**: their 3-year interval sits below 0.",
+   "Next run starts **support and resistance levels**."
+  ]
  }
 }

@@ -110,7 +110,9 @@ def create_app(settings: Settings | None = None, source=None) -> FastAPI:
                     "evolution": ag["evolution"], "note": ag.get("note"), "review": ag.get("review"), "reviews": ag.get("reviews") or [],
                     "flags": source.flags(), "positions": source.positions()}
         if page == "strategies":
-            return {"families": source.families()}
+            from .api import strategy_rows
+            return {"rows": strategy_rows(source.families(), source.leaderboard(), source.backtests(), source.trading()),
+                    "periods": ["1Y", "3Y", "5Y", "10Y"]}
         if page == "trades":
             return {"options": source.trade_options(), "trades": source.trades(limit=TRADES_PAGE_LIMIT),
                     "limit": TRADES_PAGE_LIMIT, "f": {}}

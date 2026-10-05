@@ -9,7 +9,7 @@ PAGES = {
     "overview": ["Account equity", "Leaderboard", "Daily result", "Symbol fit", "Flags", "Open positions", "Evolution",
                  "Agent review", "g-review", "rv-head", "rv-text", "<b>+0.15R a trade on 1,687 trades</b>",
                  'data-chart="equity"', 'data-chart="spark"', 'data-chart="ci"', 'hx-trigger="every 60s"'],
-    "strategies": ["london_breakout_au", "ADJUSTED", "For gold (XAUUSD), based on london_breakout@v1", "versions 3/10"],
+    "strategies": ["london_breakout_au", "ADJUSTED", "For gold (XAUUSD), based on london_breakout@v1", "3/10 used", "<details class=\"srow\">", "srow-head"],
     "trades": ["Timeframe", "Exit reason", 'name="from"', 'hx-get="/p/trades/rows"', "tr class=\"click\""],
     "agent": ["Daily note", "Reviews today", "Experiments", "<b>Decided.</b>", "<code>index_orb@v2</code>"],
     "health": ["Uptime", "Offline gaps", "Errors", "7h 55m", "ORD_10016"],
