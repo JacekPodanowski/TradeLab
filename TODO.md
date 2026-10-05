@@ -22,7 +22,7 @@
 ## For you
 
 ### Check the Manager's first routine runs
-The routine "TradeLab Manager" (https://claude.ai/code/routines/trig_01LSjFFVTdyQGhLpjeMxvZuF) runs MANAGER.md every 6 hours (00:07, 06:07, 12:07, 18:07 UTC) and pushes straight to `main` (your choice, 2026-10-05). On its page, check the effort is **high** (the API can't set it). If a `main` ruleset exists, the Claude GitHub App must be on its bypass list, or the Manager's pushes are refused (GITHUB.md §4). `control/agents.yaml` (your file) still describes the retired Researcher subagent and the 4-hourly gate: update it when you have a minute; 4 runs a day still fits.
+The routine "TradeLab Manager" (https://claude.ai/code/routines/trig_01KPfqSEA7LeR4iY9ygXKjsy) runs MANAGER.md every 6 hours (00:07, 06:07, 12:07, 18:07 UTC) and pushes straight to `main` (your choice, 2026-10-05). On its page, check the effort is **high** (the API can't set it). If a `main` ruleset exists, the Claude GitHub App must be on its bypass list, or the Manager's pushes are refused (GITHUB.md §4). `control/agents.yaml` (your file) still describes the retired Researcher subagent and the 4-hourly gate: update it when you have a minute; 4 runs a day still fits.
 
 ## Current
 
