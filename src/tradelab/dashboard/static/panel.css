@@ -216,7 +216,7 @@ tr.click[aria-selected="true"] td{background:var(--accent-dim)}
 .srow{border-bottom:1px solid var(--border)} .srow:last-child{border-bottom:0}
 .srow>summary{cursor:pointer;list-style:none} .srow>summary::-webkit-details-marker{display:none}
 .srow>summary:hover{background:var(--surface-2,rgba(255,255,255,.03))}
-.srow .r{text-align:right} .srow small,.srow-grid small{display:block;font-size:11px;color:var(--muted)}
+.srow-grid .r{text-align:right} .srow small,.srow-grid small{display:block;font-size:11px;color:var(--muted)}
 .srow .sname{display:flex;align-items:center;gap:8px;min-width:0} .srow .sname b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .srow .sname .scope{margin:0}
 .srow .gain{color:var(--gain)} .srow .loss{color:var(--loss)}

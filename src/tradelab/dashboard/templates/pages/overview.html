@@ -11,7 +11,7 @@
   <div class="grid g-review">
     <div class="card">
       <div class="card-h">
-        <div><h2>Account equity</h2><div class="hint">Cumulative R, all variants combined</div></div>
+        <div><h2>Account equity</h2><div class="hint">Cumulative R (line) and each day's R (bars)</div></div>
         <div class="seg" role="group" aria-label="Range">
           <button data-range="30" aria-pressed="false">30D</button><button data-range="60" aria-pressed="true">60D</button><button data-range="all" aria-pressed="false">All</button>
         </div>
@@ -64,21 +64,13 @@
     </table></div>
   </div>
 
-  <div class="grid g-two">
-    <div class="card">
-      <div class="card-h">
-        <div><h2>Daily result</h2><div class="hint">R per day, last 30 trading days</div></div>
-        <div class="legend"><span><i style="background:var(--gain)"></i>gain</span><span><i style="background:var(--loss)"></i>loss</span></div>
-      </div>
-      <div class="chart" id="daily" data-chart="daily" data-src="/api/daily?days=30" role="img" aria-label="Daily result in R, last 30 trading days"></div>
+  {# the daily results are bars inside the equity chart (owner, 2026-10-05) #}
+  <div class="card">
+    <div class="card-h">
+      <div><h2>Symbol fit</h2><div class="hint">Expectancy per strategy × symbol · ★ favourite · ✕ avoid</div></div>
+      <div class="legend"><span><i style="background:var(--loss)"></i>−0.4R</span><span><i style="background:var(--cell-0)"></i>0</span><span><i style="background:var(--gain)"></i>+0.4R</span></div>
     </div>
-    <div class="card">
-      <div class="card-h">
-        <div><h2>Symbol fit</h2><div class="hint">Expectancy per strategy × symbol · ★ favourite · ✕ avoid</div></div>
-        <div class="legend"><span><i style="background:var(--loss)"></i>−0.4R</span><span><i style="background:var(--cell-0)"></i>0</span><span><i style="background:var(--gain)"></i>+0.4R</span></div>
-      </div>
-      <div class="tbl-wrap"><div class="heat" data-chart="heat" data-src="/api/fit"></div></div>
-    </div>
+    <div class="tbl-wrap"><div class="heat" data-chart="heat" data-src="/api/fit"></div></div>
   </div>
 
   <div class="grid g-two">

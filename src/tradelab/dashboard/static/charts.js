@@ -45,18 +45,27 @@ function equity(box, data) {
   if (!data || !data.length) return empty(box, "No equity data yet.");
   const base = data[0].cum_r - data[0].day_r;
   const pts = [{ d: null, cum: 0 }, ...data.map(p => ({ d: toDate(p.date), r: p.day_r, cum: p.cum_r - base, eq: p.equity }))];
-  const W = Math.max(320, box.clientWidth), H = 280, m = { l: 48, r: 64, t: 14, b: 28 };
+  const W = Math.max(320, box.clientWidth), H = 300, m = { l: 48, r: 64, t: 14, b: 28 };
+  const BH = 64, GAP = 12, LB = H - m.b - BH - GAP;             /* the daily bars' strip under the line (owner, 2026-10-05) */
   const ys = pts.map(p => p.cum), lo = Math.min(0, ...ys), hi = Math.max(...ys);
   const ticks = niceTicks(lo, hi, 4), y0 = Math.min(lo, ticks[0]), y1 = Math.max(hi, ticks[ticks.length - 1]);
   const n = pts.length - 1;
-  const X = i => m.l + (i / n) * (W - m.l - m.r), Y = v => m.t + (1 - (v - y0) / (y1 - y0)) * (H - m.t - m.b);
+  const X = i => m.l + (i / n) * (W - m.l - m.r), Y = v => m.t + (1 - (v - y0) / (y1 - y0)) * (LB - m.t);
   const s = svg(W, H); box.appendChild(s);
   const g = el("g", { class: "axis" }, s);
   ticks.forEach(t => { el("line", { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), class: t === 0 ? "zero" : "gridline" }, g);
     const tx = el("text", { x: m.l - 8, y: Y(t) + 4, "text-anchor": "end" }, g); tx.textContent = (t > 0 ? "+" : t < 0 ? MINUS : "") + Math.abs(t) + "R"; });
   labelIdx(n, 1, W).forEach(i => { const tx = el("text", { x: X(i), y: H - 8, "text-anchor": i === n ? "end" : "middle" }, g); tx.textContent = fmtD(pts[i].d); });
   const line = pts.map((p, i) => `${i ? "L" : "M"}${X(i).toFixed(1)},${Y(p.cum).toFixed(1)}`).join("");
-  el("path", { d: `${line}L${X(n)},${H - m.b}L${X(0)},${H - m.b}Z`, fill: c.accent, "fill-opacity": .09 }, s);
+  el("path", { d: `${line}L${X(n)},${LB}L${X(0)},${LB}Z`, fill: c.accent, "fill-opacity": .09 }, s);
+  /* each day's R as gain / loss bars on their own scale, zero in the middle of the strip */
+  const dmax = Math.max(1e-9, ...pts.slice(1).map(p => Math.abs(p.r || 0))), bz = LB + GAP + BH / 2;
+  el("line", { x1: m.l, x2: W - m.r, y1: bz, y2: bz, class: "zero" }, g);
+  const bl = el("text", { x: m.l - 8, y: bz + 4, "text-anchor": "end" }, g); bl.textContent = "day";
+  const bw = Math.max(1.5, Math.min(10, (W - m.l - m.r) / Math.max(n, 1) * .62));
+  pts.slice(1).forEach((p, k) => { const v = p.r || 0, h = Math.abs(v) / dmax * (BH / 2);
+    if (h > 0) el("rect", { x: X(k + 1) - bw / 2, y: v >= 0 ? bz - h : bz, width: bw, height: h, rx: Math.min(2, bw / 2),
+                            fill: v >= 0 ? c.gain : c.loss, "fill-opacity": .85 }, s); });
   el("path", { d: line, fill: "none", stroke: c.accent, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }, s);
   const end = pts[n];
   el("circle", { cx: X(n), cy: Y(end.cum), r: 4.5, fill: c.accent, stroke: c.surface, "stroke-width": 2 }, s);
