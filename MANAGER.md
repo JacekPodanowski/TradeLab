@@ -30,14 +30,19 @@ Research is no longer yours to run: the Lab's free agents (the WebHarvester) res
    the free inbox), and go on with what doesn't (task 2: the plan, new strategies and formations, research
    topics, code). The skipped parts wait in PLAN.md → Waiting for the Lab, and the first run after the Lab is
    back does them first.
-4. **The PC going offline is normal** (owner, 2026-10-05): it is often off or asleep (nights, weekends), and
+4. **The owner's findings come first** (owner, 2026-10-05): TODO.md → **Owner's findings** holds what the
+   owner noticed (a bug, an odd result, an idea, a question). Handle every bullet before task 1 and task 2:
+   investigate, fix it (small and medium now, task G), answer it, or turn it into a task; then delete the
+   bullet, add a History line by its title, and name it in research/review.md. If one is too big for the run,
+   do what you can, leave a `→ Manager <date>: <what was done, what's left>` line under the bullet, and go on.
+5. **The PC going offline is normal** (owner, 2026-10-05): it is often off or asleep (nights, weekends), and
    the Trader runs on it for now. So a stale Trader (`DATA last Trader row` hours or days old in the BRIEF,
    gaps, `NOT_EVALUATED`, an old `STATUS error`) or a silent Lab is **not a health alarm and not a reason to
    notify the owner**. It is a problem only when the Lab **is** publishing (fresh `lab:` commits, the bar
    top-up current) while the Trader's rows stay old across trading hours for more than a day: then one line
-   in the run note and a Local agent task, no notification (0.5).
+   in the run note and a Local agent task, no notification (0.6).
 
-5. **Notifications to the owner's phone: only good news** (owner, 2026-10-05). Send one (the PushNotification
+6. **Notifications to the owner's phone: only good news** (owner, 2026-10-05). Send one (the PushNotification
    tool) only when a run finds something positive: a strategy or version whose interval stays above 0 on
    ≥ 100 trades after costs, a formation `confirmed`, the evolver keeping a new version or adjusted family, a
    research lead that passed its first test, or a big step finished. Problems, failures, archives, a quiet run
@@ -66,7 +71,7 @@ Only with new Lab results since your last run (0.3).
    after costs), `results/EVOLVER.md` (what the evolver tried and kept), `results/formations/INDEX.md` and
    the new verdicts, `results/jobs/` (answers to your research jobs), `results/families/`, `results/HEALTH.md`
    and `results/BRIEF.md`. **Health first:** something broken → TODO.md's Local agent slot (the owner's PC
-   work) and the run note (a PC that was off is not broken: 0.4).
+   work) and the run note (a PC that was off is not broken: 0.5).
 2. **Write the summary** in `research/journal/<UTC date>.md` (≤ 30 lines a run): what was tested, what
    changed, numbers from the analyzer only (never your own arithmetic on raw trades; ≥ 100 trades to conclude).
 3. **Clean up what failed:** `tradelab archive suggest` lists the candidates. For **each**, before archiving:
@@ -118,7 +123,14 @@ Only with new Lab results since your last run (0.3).
 
 ## End of every run
 
-1. Update PLAN.md: Last run (UTC time, Lab online or offline), what you did, what you wait for, the next step.
+1. **Mark your work in PLAN.md** (owner, 2026-10-05), as the last edit of the run, before the commit:
+   - **Last run:** UTC time, Lab online or offline, what you did, what you wait for, the next step.
+   - **Every item you worked on** (a direction, a next improvement, a knowledge rule waiting for a test):
+     add `· <date>: <what was done>, <what's left>` to its line. A finished one leaves for **Done** with
+     one dated line; one that now waits for the Lab moves to **Waiting for the Lab**, saying what it waits for.
+   - **Waiting for the Lab:** remove what arrived and was read this run; add what you just sent (new
+     strategies, formations, topics).
+   - **Where we stand:** correct it when this run changed it (a family proven, paused or archived).
 2. **Write the review: `research/review.md`**, overwritten every run. It is the Agent review on the panel's
    Overview, so the owner reads it first: **a title and a summary of at most 5 sentences** of this run's work,
    with **the important things in bold** (results, what was archived or built, the next step). Plain sentences,

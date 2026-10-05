@@ -3,7 +3,8 @@
 ## Rules for this file
 
 - Only real tasks. [IDEAS.md](IDEAS.md) holds proposals for development and improvements, for the owner to decide; they become tasks here only when approved. No tables.
-- Order: Rules · For you · Current · Later · History.
+- Order: Rules · Owner's findings · For you · Current · Later · History.
+- **Owner's findings**: what the owner noticed (a bug, an odd result, an idea, a question), one bullet each, in any words. **Top priority:** the Manager handles every one first, before anything else in its run, then deletes the bullet and adds a History line saying what was done.
 - **For you**: the owner's tasks, each `### Title` and a short description, no numbers.
 - **Current**: every task that can be done now. Slots `### Agent 1`, `### Agent 2`, `### Agent 3`, one per session, so the owner can run them at once; each slot starts with the same prompt to paste, only the number changes (`You are Agent N: do every task assigned to you in TODO.md, following CLAUDE.md.`). The slot is only a grouping: under it are the real tasks (`#### Title (T-nn)`: what to do, **Files** it writes, **Docs**, and **⚠ Careful** when it touches files or contracts another task uses).
 - **Share the work equally.** Every slot holds about the same amount of work, in a package one session can finish: at most 3 tasks and never two big ones (for example one big, one big and one medium, one medium and two small, three small; small ≈ 1 h, medium ≈ a few hours, big ≈ a whole session). A new task goes to the free slot (not `WORKING`) with the least work. When the slots are full and there is still work that can be done now, open `### Agent 4` rather than overfill a slot or postpone the task; but aim for three.
@@ -18,6 +19,12 @@
 - Done: delete the task and add one line at the top of History: `date · Title (T-nn) · SMALL|BIG · DONE · what came out, in a few words`. Keep the 10 newest lines.
 
 **Names:** the **Trader** is the trading bot (trades, keeps only its journal); the **Lab** is the PC that holds the history, runs research and analysis, and hosts the AI Manager ([CLAUDE.md](CLAUDE.md)).
+
+## Owner's findings
+
+<!-- Jacek: write anything you noticed here, one bullet each, e.g. "- the Strategies page shows no 10Y for index_orb". The Manager takes these first. -->
+research\inbox\free\git-repos-auto-trading-scan.md see this and reiview it. i think git hub repos could be a wa yto go, add them t othe paln and to resrch lis tat top piority. (if you need more dtail form speciic repo serch it by your own (add this to rules, free agents wil lfind the repo but you can also use them by your won for more detail knowlagne as yo uare the much smarter model, free agnts just find it for you))
+
 
 ## For you
 
