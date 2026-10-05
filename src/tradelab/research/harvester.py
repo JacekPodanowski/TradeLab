@@ -35,6 +35,8 @@ MAX_TRIES = 2                    # rounds of every model before a topic counts a
 LIMIT_AFTER = 2                  # topics failing in a row = the limit
 IDLE_S = 60                      # an empty queue is looked at again after this
 MIN_RESULT_BYTES = 200
+DEFAULT_SEARCHES = 10            # a topic without `searches:` is a medium one (small 1-3 the Manager does itself)
+MAX_SEARCHES = 40
 PREFERRED = ("opencode/nemotron-3-ultra-free", "opencode/mimo-v2.6-flash-free")
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{1,79}$")
 
@@ -188,8 +190,18 @@ def load_topics(root: Path) -> list[dict]:
     return out
 
 
+def searches(t: dict) -> int:
+    """The topic's search budget: the Manager's estimate (`searches:`), DEFAULT_SEARCHES without one, 1..MAX."""
+    try:
+        n = int(t.get("searches") or DEFAULT_SEARCHES)
+    except (TypeError, ValueError):
+        n = DEFAULT_SEARCHES
+    return max(1, min(MAX_SEARCHES, n))
+
+
 def _topic_md(t: dict) -> str:
-    lines = [f"# {t['id']}", "", f"**Topic:** {str(t['topic']).strip()}"]
+    lines = [f"# {t['id']}", "", f"**Topic:** {str(t['topic']).strip()}",
+             f"**Search budget:** about {searches(t)} web searches or page reads; stop near it"]
     for k in ("focus", "skip", "where"):
         if t.get(k):
             lines.append(f"**{k.capitalize()}:** {str(t[k]).strip()}")

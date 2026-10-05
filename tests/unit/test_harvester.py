@@ -44,6 +44,8 @@ def test_sync_queues_valid_topics_and_writes_known(tmp_path):
     r = hv.sync(root, work, root / "data")
     assert r["queued"] == ["gold-asia", "oil-eia"]                     # "Bad Id" is skipped
     assert "**Focus:** EIA" in (work / "queue" / "oil-eia.md").read_text()
+    assert "about 10 web searches" in (work / "queue" / "oil-eia.md").read_text()          # no estimate: medium
+    assert [hv.searches({"searches": x}) for x in (25, "3", 500, "x")] == [25, 3, 40, 10]
     known = (work / "known.md").read_text()
     assert "index_orb" in known and "rsi2_reversion" in known and "Old dropped idea" in known
     assert hv.sync(root, work, root / "data")["queued"] == []           # once only

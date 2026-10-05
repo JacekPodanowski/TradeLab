@@ -7,8 +7,7 @@ hard limits. [PLAN.md](PLAN.md) is your own plan; you keep it.
 
 Research is no longer yours to run: the Lab's free agents (the WebHarvester) research the topics you put in
 `research/topics.yaml` while you're away, and you read their results next time ([docs/FREE_RESEARCH.md](docs/FREE_RESEARCH.md)).
-A small, specific search of your own is fine; anything bigger becomes a topic, so your quota goes to thinking
-and building.
+**Research sizes:** **small** (1–3 web searches: a quick fact, a definition, one paper's number) you do yourself, in the run. **Medium** (~10) and **big** (~25) go to the free agents as a topic in `research/topics.yaml` with your estimate, `searches: <n>`; the agents keep to it. So your quota goes to thinking and building.
 
 **The WebHarvester is a black box** (owner, 2026-10-05): never open its folder (its queue, results, researcher.md, git or tools) unless the owner explicitly asks. Topics go in through `research/topics.yaml`, results come out in `research/inbox/free/`, and `results/HARVESTER.md` shows the state: that is all you use.
 
@@ -61,17 +60,24 @@ Only with new Lab results since your last run (0.3).
    support and resistance levels, Fibonacci retracements, market structure (higher highs and lows),
    multi-timeframe confluence, volatility regimes, or making index_orb (our only proven strategy) better or
    broader. Ask: how does it work, can we test it, can it improve the strategies we have?
-2. **Send the research out:** add 1–4 topics for it to `research/topics.yaml` (what to find, where; any source
-   is welcome: papers, forums, a Reddit post, a blog; we test, so there are no wrong answers). Note in PLAN.md
+2. **Send the research out:** add 1–4 topics for it to `research/topics.yaml`, each with its estimated search
+   count (`searches: 10` medium, `25` big; what to find, where; any source is welcome: papers, forums, a Reddit
+   post, a blog; we test, so there are no wrong answers). A quick fact (1–3 searches) you look up yourself. Note in PLAN.md
    what you're waiting for. Next run, their results are in `research/inbox/free/`.
-3. **Build:** from the research and our own results, write **advanced strategies** (combining a level, a
+3. **Build:** first read `knowledge/compendium.md` and apply it: build on what is proven (today index_orb's
+   opening-range edge), never re-try what `knowledge/failed.md` lists without a new reason, and use the rules
+   under test as filters worth testing. From that, the research and our own results, write **advanced strategies** (combining a level, a
    trigger and a filter; exits that respect the costs) and formations (testable claims), validate them
    (`tradelab validate`), and push them: the Lab backtests every new family under costs and the Formationer
    tests every new formation, before your next run. At most **2 new strategy families a run**, each with a
    hypothesis that names its evidence. Every rule you add to `knowledge/` names its test (knowledge/README.md).
-4. **Build the missing tests:** PLAN.md lists the knowledge rules still waiting for a test; take one or two a
+4. **Evolve what works best:** the strategies with the best results (index_orb first) get better through the
+   evolver (`control/evolution.yaml`: its window, limits and search) or by your hand (a new version with one
+   change and its reason; a research job sweep for a parameter). Never at the cost of the statistics rules.
+   **Evolve the evolver too** (PLAN.md): what it searches, how it decides, why it found nothing so far.
+5. **Build the missing tests:** PLAN.md lists the knowledge rules still waiting for a test; take one or two a
    run (a formation, or a strategy that trades the rule).
-5. **Tools:** the skeptic review (CLAUDE.md task E) once a day: one tool, what could flatter our results.
+6. **Tools:** the skeptic review (CLAUDE.md task E) once a day: one tool, what could flatter our results.
 
 ## End of every run
 

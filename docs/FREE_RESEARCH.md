@@ -10,7 +10,7 @@ For the Manager and every agent session the WebHarvester is a **black box**: nev
 
 | Piece | Where | Who writes it |
 |---|---|---|
-| The topic list | `research/topics.yaml` | the Manager |
+| The topic list | `research/topics.yaml`: each topic with the Manager's estimate `searches: <n>` (~10 medium, the default; ~25 big; max 40), written into the topic file as its search budget | the Manager |
 | The agents' repo | `WebHarvester/` next to TradeLab on the PC (its own git repo) | the owner: `researcher.md` (the agents' instructions), `tools/` (tools for them, empty for now) |
 | A topic waiting | `WebHarvester/queue/<id>.md` | the Lab, from the topic list |
 | An agent's answer | `WebHarvester/results/<id>.md` | the agent |

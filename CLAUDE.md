@@ -34,7 +34,7 @@ You **never launch research agents yourself**. The Lab runs free research agents
 - **The WebHarvester is a black box** (owner, 2026-10-05): never open its folder (its queue, results, researcher.md, git or tools) unless the owner explicitly asks. Topics go in through `research/topics.yaml`, results come out in `research/inbox/free/`, and `results/HARVESTER.md` shows the state: that is all you use.
 - **Set the topics** in [research/topics.yaml](research/topics.yaml): the gaps (a losing strategy, an untested market, a formation that needs a source, a tool audit item). One or two sentences each, with an `id` (the result's file name). A topic runs once; remove it when its result is reviewed. `results/HARVESTER.md` shows each topic's state.
 - **Review the results** in `research/inbox/free/<id>.md`, as before. The free models invent URLs and numbers: check each item's source before you keep it.
-- Any lead is welcome (a paper, a forum post, a blog): we look for hidden gems, so if it's testable on our prices, test it. A small, specific search of your own is fine; anything bigger becomes a topic, so your quota goes to building.
+- Any lead is welcome (a paper, a forum post, a blog): we look for hidden gems, so if it's testable on our prices, test it. Research sizes: small (1–3 web searches) you do yourself; medium (~10) and big (~25) are topics with your estimate, `searches: <n>`, which the free agents keep to.
 
 Then **you decide every item**:
 
