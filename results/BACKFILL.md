@@ -1,5 +1,5 @@
-# BACKFILL  2026-10-05 15:03 UTC
-cells 28: done 21, empty 1, skipped 6
+# BACKFILL  2026-10-05 15:08 UTC
+cells 28: done 21, paused 1, skipped 6
 engine: ready
 read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge shows only when the interval stays above 0; ! = data warning (below); 5Y/10Y run where 3Y is promising or 1Y or 3Y is positive (held = waiting for 3Y, skipped = neither); stale = done under an older cost model, running again under costs v2
 
@@ -9,7 +9,7 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | fx_post_fix_drift@v1 | -32.4R 515tr (-0.06R/tr ±0.05) | -40.5R 1536tr (-0.03R/tr ±0.03) | 0/2 skipped | 0/2 skipped |
 | index_orb@v1 | +17.8R 172tr (+0.10R/tr ±0.24) | +60.9R 514tr (+0.12R/tr ±0.16) | +125.2R 868tr (+0.14R/tr ±0.12) | +252.5R 1687tr (+0.15R/tr ±0.09) |
 | london_breakout_au@v1 | +6.2R 191tr (+0.03R/tr ±0.14) | +0.8R 566tr (+0.00R/tr ±0.08) | -99.3R 1057tr (-0.09R/tr ±0.06) | -182.2R 2126tr (-0.09R/tr ±0.04) |
-| xauusd_asia_drift@v1 | +25.2R 256tr (+0.10R/tr ±0.13) | +25.3R 771tr (+0.03R/tr ±0.07) | -10.1R 1286tr (-0.01R/tr ±0.05) | 0/1 empty |
+| xauusd_asia_drift@v1 | +25.2R 256tr (+0.10R/tr ±0.13) | +25.3R 771tr (+0.03R/tr ±0.07) | -10.1R 1286tr (-0.01R/tr ±0.05) | 0/1 paused |
 
 ## Costs: the old cost model next to v2
 Per period: the cells measured under an older cost model (`costs_v` in brackets): their pooled mean R per trade and trades then, and the same cells under costs v2 (`k/m` = redone of them; 5Y/10Y cells the new 3Y result skips are not run again).
