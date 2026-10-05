@@ -21,7 +21,7 @@
     <div class="card note review">
       {% if review %}
       <div class="card-h"><h2>Agent review</h2><span class="hint num">{% if review.at %}{{ review.at }}{% endif %}{% if review.lab %} · Lab {{ review.lab }}{% endif %}</span></div>
-      <div class="note-body rv">
+      <div class="note-body mrv-body">
         {% if review.title %}<p class="rv-head" title="{{ review.title }}">{{ review.title | imd }}</p>{% endif %}
         <div class="rv-text">{% for s in review.sentences or [review.summary] %}<p>{{ s | imd }}</p>{% endfor %}</div>
       </div>
