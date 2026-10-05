@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** idle
+**Agent:** running `sr-level-hold-break-rates` since 2026-10-05T15:28:50Z
 
 | topic | state |
 |---|---|
@@ -14,3 +14,7 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `fx-intraday-reversal-after-news-spikes` | result in research/inbox/free/fx-intraday-reversal-after-news-spikes.md (2026-10-03) |
 | `volatility-filters-that-improve-breakouts` | result in research/inbox/free/volatility-filters-that-improve-breakouts.md (2026-10-03) |
 | `forum-threads-live-results-2025-2026` | result in research/inbox/free/forum-threads-live-results-2025-2026.md (2026-10-03) |
+| `sr-level-hold-break-rates` | running |
+| `sr-volume-profile-value-area` | queued |
+| `orb-improvements-after-2023` | queued |
+| `strategy-variant-search-methods` | queued |
