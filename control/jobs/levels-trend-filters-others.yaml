@@ -1,3 +1,4 @@
+# Sent again 2026-10-06 after the filter job code reached main (the first try ran on old code: REFUSED).
 # PLAN direction 1 (owner, 2026-10-06): the same three detector filters on the other families under test
 # (levels-trend-filters-orb has index_orb and nas100_orb_retrace). +name = the trades a filter keeps, -name =
 # the trades it removes; room_h1 drops trades with no H1 level on that side from both (see the orb job).

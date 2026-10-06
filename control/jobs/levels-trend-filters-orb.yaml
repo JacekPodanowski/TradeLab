@@ -1,3 +1,4 @@
+# Sent again 2026-10-06 after the filter job code reached main (the first try ran on old code: REFUSED).
 # PLAN direction 1 (owner, 2026-10-06): do the new detectors make our strategies better? Our one proven edge
 # and its sibling first. Each filter runs as +name (the trades it keeps) and -name (the trades it removes).
 # room_h1: a level touched twice or more within 1 H1 ATR against the trade blocks it; a trade with no level on that side at all is
