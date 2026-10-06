@@ -78,12 +78,15 @@ Only with new Lab results since your last run (0.3).
    run (BACKFILL.md, EVOLVER.md, formations/INDEX.md, jobs/), numbers from the analyzer only, ≥ 100 trades to
    conclude.
 2. **Archive by the rules** (CLAUDE.md task F): `tradelab archive suggest` lists the candidates under
-   `strategies:` and `formations:`. **The rules** (owner, 2026-10-06): a family goes when it **lost money in 2
-   or more** of its backfill periods (1Y, 3Y, 5Y, 10Y: a total R below 0 on ≥ 100 trades), in every version; a
-   formation goes when it is `rejected` (and its inverse too, if it has one). `watch:` (a family with **one**
-   losing period): not archived; one line in PLAN.md → For the Inventor, which investigates it.
+   `strategies (archive)` and `formations (archive)`. **The rule for families** (owner, 2026-10-06; the code
+   applies it, you don't recompute it): does it work **now** (3Y, or 5Y when 3Y has under 100 trades: above
+   +0.02R a trade) and did it work **overall** (10Y total above 0)? Not now and not overall, or a recent 90%
+   interval wholly below 0 → archive. Works now but lost overall, or earned overall but not now → `watch (the
+   Inventor's)`: one line in PLAN.md → For the Inventor; after 7 days without a new version or `# iterating` on
+   its portfolio line, the rule lists it for archive. Both kept → nothing. `owner`: a family trading on the demo
+   the rule would archive → TODO.md's For you, never archived by you. A formation goes when it is `rejected` (and
+   its inverse too, if it has one).
    `watch_formations:` (inconclusive on the full 10 years): the table in step 3. For each candidate:
-   - a family that PLAN.md → Inventions marks `iterating` → leave it, and note it for the Inventor;
    - a formation whose verdict **looks wrong** (zero events; the event study and the backtest far apart, more
      than the costs explain; a session or detection that can't fire) → don't archive: PLAN.md → For the Inventor;
    - otherwise: `tradelab archive strategy|formation <name> --why "<the numbers>"`, and one line in

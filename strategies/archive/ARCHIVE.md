@@ -25,3 +25,7 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-06 · **fx_ema_cross_daily_trend** · lost money in 2 periods: 1Y -0.2R on 106, 10Y -22.6R (-0.02R/tr ±0.07) on 981 (3Y +0.04, 5Y +0.04 ±0.11)
 - 2026-10-06 · **macd_rsi_stoch_daily_breakout** · lost money in 3 periods: 3Y -0.06R/tr ±0.13 on 166, 5Y -0.04 ±0.09 on 276, 10Y -0.01 ±0.07 on 481
 - 2026-10-06 · **xauusd_asia_drift** · lost money in 2 periods: 5Y -0.01R/tr ±0.05 on 1286, 10Y -0.06 ±0.04 on 2576 (beat its placebo, p 0.006, but doesn't pay over 10 years)
+- 2026-10-06 · **fx_ema_cross_daily_trend** · restored
+- 2026-10-06 · **xauusd_asia_drift** · restored
+- 2026-10-06 · **nas100_orb_retrace** · no edge now: 3Y +0.003R/tr on 228; none overall: 10Y -74.7R (-0.11R/tr ±0.12) on 701; no better than its random-direction placebo
+- 2026-10-06 · **nas100_overnight_drift** · no edge now: 3Y +0.017R/tr on 743 (under +0.02); none overall: 10Y -49.7R (-0.02R/tr ±0.01) on 2468

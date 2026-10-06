@@ -39,15 +39,6 @@ comes in only with its test (knowledge/README.md).
 
 ## Indices (NAS100)
 
-### K-indices-001 · Trend profits come overnight, reversal profits intraday
-**Rule:** Across well-known US equity strategies, momentum earns its return overnight (close to open), while reversal and most other anomalies earn theirs intraday (open to close), often with the opposite sign in the other window.
-**Applies to:** US stocks in the source; NAS100 as an index is our extension (not confirmed).
-**Source:** Lou, D., Polk, C. & Skouras, S. (2019), A Tug of War: Overnight versus Intraday Expected Returns, Journal of Financial Economics 134(1).
-**Evidence:** paper (single stocks, large sample).
-**Tested by:** strategy nas100_overnight_drift (built 2026-10-06: its overnight half; backfill pending)
-**Result (strategy nas100_overnight_drift, 2026-10-06):** v1 1Y +0.013 ±0.038R/tr, 248 trades; 3Y +0.017 ±0.023R/tr, 743 trades; 5Y +0.003 ±0.018R/tr, 1230 trades; 10Y -0.020 ±0.012R/tr, 2468 trades → results/BACKFILL.md
-**Use:** a reason to test holding the trend family (ema_pullback, supertrend_adx) through the night on NAS100 and to keep reversal trades intraday; check whether index_orb's edge sits in one window.
-
 ### K-indices-003 · The turn of the month is when stocks rise
 **Rule:** Index returns concentrate in the window from the last trading day of a month to the first three trading days of the next (pension and payroll inflows, rebalancing).
 **Applies to:** NAS100, daily bias.

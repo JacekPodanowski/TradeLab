@@ -98,6 +98,10 @@ its formation verdict, its research job's answer, and what the evolver did with 
 - **fails** → **why?** The costs, one symbol or session dragging the rest down, the exits, the regime, or no
   move at all? That answer is the next invention (another symbol, the inverse, better exits, a filter), or the
   idea is dead: say so in its Inventions line. The Manager archives failed families by the rules; you don't.
+- **sent to you by the archive rule** (PLAN.md → For the Inventor; `tradelab archive suggest` → watch): a family
+  that works now but lost over 10 years, or earned over 10 years but not now. You have **7 days**: a new version
+  that tests your answer (it keeps the family while its backfill runs), or `# iterating: <why>` on its line in
+  control/portfolio.yaml while you work on it; otherwise the rule archives it. Remove the mark when you're done.
 - **a test that looks wrong** (zero events, the event study and the backtest disagreeing by far more than the
   costs, a session or detection that can't fire) → fix the tool and run the test again (CLAUDE.md task G).
 

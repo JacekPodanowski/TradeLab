@@ -662,8 +662,11 @@ def _archive(args) -> int:
     try:
         if args.what == "suggest":
             s = ar.suggest(root)
-            for kind in ("strategies", "formations", "watch", "watch_formations"):
-                print(f"{kind}:")
+            ar.record_watch(root, s)                 # research/archive_watch.json: when each went to the Inventor
+            for kind, head in (("strategies", "strategies (archive)"), ("formations", "formations (archive)"),
+                               ("watch", "watch (the Inventor's)"), ("watch_formations", "watch_formations"),
+                               ("owner", "owner (trading on the demo: the owner decides)")):
+                print(f"{head}:")
                 for name, why in s[kind]:
                     print(f"  {name}: {why}")
             return 0

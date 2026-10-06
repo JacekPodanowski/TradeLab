@@ -27,6 +27,7 @@ adds a line whenever a test fails (knowledge/README.md). The full files are in `
 
 - **K-indices-004 · A quiet rise outside the home session keeps drifting** (the JPN225 Quiet Drift EA) · tested by strategy nas100_quiet_drift → archived · 5Y -0.11R/tr ±0.10 on 138, 10Y -0.10R/tr ±0.05 on 464: the Nikkei EA's edge doesn't carry to NAS100 after costs (2026-10-06)
 - **K-gold-004 · Gold's London session continues the move since the previous London close** (tsmom-backtest) · tested by strategy xauusd_london_continuation → archived · 5Y -0.04R/tr ±0.03 on 2,590, 10Y -0.15R/tr ±0.02 on 4,787: the repo's +27% came from fills at the signal bar's close (2026-10-06)
+- **K-indices-001 · Trend profits come overnight, reversal profits intraday** (Lou, Polk & Skouras 2019) · tested by strategy nas100_overnight_drift → archived · 3Y +0.017R/tr on 743 (under the +0.02 working bar), 10Y -0.02R/tr ±0.01 on 2,468: the overnight drift doesn't pay on NAS100 after costs (2026-10-06)
 ## Formations
 - **A failed NY opening-range breakout reverses (turtle soup, NAS100)** · formation turtle_soup_orb_fail_nas100 → archived: flat, excess +0.00 ATR on 3,110 events, 90% CI [-0.10,+0.10], q 0.99 (2026-10-06)
 - **USDJPY rises into the 9:55 Tokyo fix, then gives it back** · formation usdjpy_tokyo_fix_reversal → archived: flat, excess +0.01 ATR on 1,063 days, q 0.97 (2026-10-06)
@@ -84,9 +85,8 @@ adds a line whenever a test fails (knowledge/README.md). The full files are in `
 
 - **london_breakout_au** · strategy → 5Y -0.09R/tr ±0.06 on 1,057, 10Y -0.09R/tr ±0.04 on 2,126; 3Y +0.00 (both long periods below 0, the new rule; archived 2026-10-06)
 - **utbot_stc_h1** (TradingView UT Bot + STC, H1) · strategy → 3Y -0.06R/tr ±0.05 on 2,042; 10Y -0.06 ±0.03 on 6,715: below 0 in every period (archived 2026-10-06)
-- **fx_ema_cross_daily_trend** (MIT repo replication, EURUSD/GBPUSD H1) · strategy → lost money in 2 periods: 1Y -0.2R on 106, 10Y -0.02R/tr ±0.07 on 981 (3Y and 5Y +0.04, intervals across 0) (archived 2026-10-06)
 - **macd_rsi_stoch_daily_breakout** (TradingView scan, slow) · strategy → lost money in 3 periods: 3Y -0.06R/tr ±0.13, 5Y -0.04 ±0.09, 10Y -0.01 ±0.07 on 481 (archived 2026-10-06)
-- **Gold drifts in the Asian session** · strategy xauusd_asia_drift → lost money in 2 periods: 5Y -0.01R/tr ±0.05 on 1,286, 10Y -0.06 ±0.04 on 2,576; it beat its random-direction placebo (p 0.006) but doesn't pay over 10 years (archived 2026-10-06)
+- **nas100_orb_retrace** (15-min ORB break, limit at the range middle) · strategy → 3Y +0.003R/tr on 228, 10Y -0.11R/tr ±0.12 on 701; no better than its random-direction placebo (archived 2026-10-06)
 ## Filters
 - **H4 / daily market-structure trend, room to the next H1 level** (levels-trend-filters-orb, -others, 2026-10-06) · no family improved: + and - within each other's intervals (index_orb 10Y +trend_d1 +0.16 vs -trend_d1 +0.14)
 - **Narrow CPR, beyond yesterday's high/low, easier open, daily EMA 50/200, beyond yesterday's first 5-minute bar** (orb-research-filters, 2026-10-06) · none passes for index_orb or nas100_orb30_break; narrow CPR was the worse side (index_orb 10Y +0.06 vs wide +0.22, intervals overlapping)

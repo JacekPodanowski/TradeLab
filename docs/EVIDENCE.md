@@ -155,6 +155,29 @@ It is the trial count for `bh`, `online_fdr` and `dsr`, and the calibrator's inp
 - **Data:** `data/evidence/ledger.jsonl` (trials, decisions, forward outcomes), `tuned.json` (the calibrator's values), `events.jsonl` (its moves), `calibrate.json` (its last run).
 - **Next:** `cuped`; real-money results as a forward outcome source.
 
+
+## 9. The archive rule for families (owner, 2026-10-06)
+
+`tradelab archive suggest` (src/tradelab/archive.py) judges each version of a family on two questions, from
+results/BACKFILL.md, never counting the same years twice (the periods are nested: 10Y holds 5Y holds 3Y):
+
+| Now (3Y; 5Y when 3Y has under `min_trades`; never 1Y) | Overall (10Y total) | Decision |
+|---|---|---|
+| 90% interval wholly below 0 | anything | archive: it loses today, with proof |
+| at most `working_r` a trade | not above 0 | archive: no edge now, none overall |
+| at most `working_r` | above 0 | the Inventor: an edge that faded? |
+| above `working_r` | not above 0 | the Inventor: a new regime, or luck? |
+| above `working_r` | above 0 | keep |
+
+A period counts from `min_trades`; until both are in, the family waits (10Y finished under `min_trades`: the
+Inventor, it can't conclude). A family goes only when every version says archive. One sent to the Inventor is
+archived after `inventor_days` unless it gets a new version or `# iterating` on its control/portfolio.yaml line
+(research/archive_watch.json keeps the day it was sent). A family trading on the demo is never archived by the
+rule: it is listed for the owner. Numbers: control/evidence.yaml → `archive` (`min_trades` 100, `working_r`
++0.02R, `inventor_days` 7; the bounds are the owner's). `working_r`: an edge under +0.02R a trade is eaten by a
+small cost misjudgement (audit A-25). Archived files keep their tests in the ledger; `tradelab archive restore`
+brings one back.
+
 ## Sources
 
 - Benjamini & Hochberg (1995), *Controlling the false discovery rate*, JRSS B.

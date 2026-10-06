@@ -48,10 +48,12 @@ done, what it waits for`.
 Handoffs from the Manager (a test that looks wrong, a failure with a plausible fix, a repo to take, an owner's
 finding that is a strategy idea), one line each; the Inventor removes what it took.
 
-- 2026-10-06 · (owner session) **One losing period each, yours to investigate** (the archive rule, owner: 2 losing
-  periods = archived, 1 = the Inventor's): nas100_orb30_break (10Y -62.0R on 2,276; 3Y and 5Y +0.05/+0.06R),
-  nas100_orb_retrace (10Y -74.7R on 701), nas100_overnight_drift (10Y -49.7R on 2,468), tsmom_12m (10Y -3.1R on
-  665). All four lose only on the oldest years: a regime change, or an edge that faded?
+- 2026-10-06 · (owner session) **The archive rule sends you these** (owner: "the most professional way"; works now
+  vs overall, INVENTOR.md task 1; 7 days each, then archived unless a new version or `# iterating`):
+  nas100_orb30_break (3Y +0.05R/tr on 694, 10Y -62.0R on 2,276), tsmom_12m (3Y +0.06R/tr on 207, 10Y -3.1R on
+  665); restored from the archive: fx_ema_cross_daily_trend (3Y +0.04R/tr, 10Y -22.6R on 981) and
+  xauusd_asia_drift (3Y +0.03R/tr, 10Y -148.2R on 2,576; beat its placebo, p 0.006). All four earn in recent
+  years and lost in the older ones: a new regime, or luck?
 
 ## For the Manager
 
@@ -61,7 +63,7 @@ Handoffs from the Inventor (a Manager task it saw undone), one line each; the Ma
 
 The Inventor's current work (INVENTOR.md, tasks 2 and 3; a strategy that works in every period is marked `works:`): each idea with its hypothesis and mechanism, its test, what
 would prove or kill it, then `· <date>: <what was done, what's left>`. A family still being worked on is marked
-`iterating` (the Manager doesn't archive it).
+`# iterating: <why>` on its control/portfolio.yaml line (the archive rule then keeps it).
 
 1. **A family on support levels and trend** (owner, 2026-10-06: invent it, many variants if needed). v1 levels
    and breaks of structure beat random bars nowhere (Direction 1 below); the claim worth building is a level's
