@@ -57,25 +57,7 @@ comes in only with its test (knowledge/README.md).
 **Result (formation nas100_turn_of_month, 2026-10-06):** needs_more_data: inconclusive: excess +0.06 R, q 0.654; as a trade +0.04R after costs on 109 → results/formations/nas100_turn_of_month.md
 **Use:** a long-bias filter to test on NAS100 strategies; `trading_days_to_month_end() == 0` selects the last day; first test: formations/nas100_turn_of_month.yaml.
 
-### K-indices-004 · A quiet rise outside the home session keeps drifting
-**Rule:** An index future that leans up on low volume for its time of day, outside its home cash session, keeps drifting up for the next few hours; a rise on loud volume is a reaction that fades.
-**Applies to:** NAS100 in the European morning (04:00-09:30 New York), M15.
-**Source:** the JPN225 Quiet Drift EA (mql5.com/en/code/78027, open code, 2026-10-04; rules checked 2026-10-06): Nikkei M15 in the same European hours, 2021-2026, 309 long trades, PF 1.68, costs not stated (free inbox nerd-forum-strategies-scan, marked important by the owner).
-**Evidence:** practitioner backtest.
-**Tested by:** strategy nas100_quiet_drift (built 2026-10-06; backfill pending)
-**Result (strategy nas100_quiet_drift, 2026-10-06):** v1 1Y -0.065 ±0.339R/tr, 12 trades n<100; 3Y -0.100 ±0.147R/tr, 67 trades n<100; 5Y -0.112 ±0.100R/tr, 138 trades; 10Y -0.095 ±0.050R/tr, 464 trades → results/BACKFILL.md
-**Use:** if it holds, the quiet-volume gate (`volume < 0.6 * tod_mean`) is a filter to test on other families' calm-hour entries.
-
 ## Gold (XAUUSD)
-
-### K-gold-004 · Gold's London session continues the move since the previous London close
-**Rule:** At the London open (08:00 UTC), gold tends to keep going in the direction it moved since the previous day's London close (16:00 UTC) until the London close; the same rule loses in the Asian and US sessions.
-**Applies to:** XAUUSD (also BTCUSD), M1-M5, 08:00-16:00 UTC.
-**Source:** JuliusScheuerer/tsmom-backtest (GitHub, MIT, a Univ. Cologne course project; read by the free agent 2026-10-06, the repo checked): M1 2020-2024, a fee near our round trip: XAUUSD London +27% (Sharpe 0.36 on daily returns, 1,860 trades, max DD 32%), BTCUSD London +27%, but XAUUSD Asian -29% and US -11%. Fills at the signal bar's close; the session split may be chosen after the fact; no data committed, so not reproducible.
-**Evidence:** practitioner
-**Tested by:** strategy xauusd_london_continuation (backfill)
-**Result (strategy xauusd_london_continuation, 2026-10-06):** v1 1Y -0.035 ±0.069R/tr, 519 trades; 3Y -0.011 ±0.038R/tr, 1552 trades; 5Y -0.036 ±0.029R/tr, 2590 trades; 10Y -0.146 ±0.021R/tr, 4787 trades → results/BACKFILL.md
-**Use:** a low-cost session strategy (a 0.5% stop is ~$20 on gold, so the round trip is a few % of R); if its direction fails the placebo, the session's volatility is all there is.
 
 ## Energy (XTIUSD)
 

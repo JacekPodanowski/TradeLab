@@ -76,7 +76,9 @@ would prove or kill it, then `· <date>: <what was done, what's left>`. A family
    - **1e d1_level_break_h4:** the H4 close crosses a daily level touched 3+ times, in the daily structure trend
      → 2 ATR in 30 H4 bars (slow: costs negligible).
    Any confirmed one becomes a family with a structural stop (as Inventions 2); a by-track edge on one symbol a
-   formation of its own. Waits for: the 4 verdicts (results/formations/).
+   formation of its own. · 2026-10-06 (owner session): level_compression_break, level_failed_break_trap and
+   level_magnet_approach rejected (no edge, -0.10 to -0.12R a trade after costs) and archived; d1_level_break_h4
+   inconclusive on 10 years (+0.08 R, q 0.41; -0.01R as a trade): yours to keep, change or drop.
 2. **double_bottom_measured: the double bottom's move, with a stop that pays for it** (Inventor, 2026-10-06).
    double_bottom_top is the one level pattern with a real move: +0.07R over random bars (q 0.003, 4,273 events,
    both halves and sides, 11 of 14 tracks above 0) but -0.06R as a 1-ATR trade, because the costs (~0.11 ATR)
@@ -86,7 +88,9 @@ would prove or kill it, then `· <date>: <what was done, what's left>`. A family
    evolver tries rr, the hold, the height, the buffer and the D1 trend as a filter. Proves: 3Y and 5Y above 0 on
    100+ trades, then its random-direction placebo. Kills: 3Y/5Y below 0 (then: does the move scale with the
    stop at all? read the learned range_atr). · 2026-10-06: built, validated, in the portfolio (enabled: false).
-   Waits for: its backfill, 1Y to 10Y.
+   · 2026-10-06 (owner session): **killed**: 3Y -0.02R/tr on 1,200, 5Y -0.04 ±0.03 on 2,033, 10Y -0.05 ±0.02 on
+   3,737 (both long periods below 0): archived with double_bottom_top. Next question for you: does the move
+   scale with the stop at all (the learned range_atr)?
 3. **works: index_orb and supertrend_ema200_trend** (owner, 2026-10-06: evolve what is profitable in every
    period, 1Y to 10Y; INVENTOR.md task 2). Variations with one real change, other symbols and timeframes,
    placebo and cost stress, combinations. Status: to start.

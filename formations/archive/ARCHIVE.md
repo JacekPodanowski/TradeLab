@@ -47,3 +47,8 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-06 · **xauusd_london_session_continuation** · 2,580 events, excess -0.04 R [-0.10,+0.01]; as a trade -0.24R [-0.29,-0.19] after costs
 - 2026-10-06 · **xtiusd_eia_reaction_continuation** · 372 events, excess -0.01 R [-0.07,+0.05]; as a trade -0.24R [-0.30,-0.18] after costs
 - 2026-10-06 · **camarilla_h4_l4_breakout** · no edge: excess -0.01 R, 90% CI top +0.01; as a trade -0.22R after costs on 14,379: Camarilla H4/L4 breaks run no further than random bars
+- 2026-10-06 · **double_bottom_top** · edge +0.07R over random bars (q 0.003, 4273 events) but -0.06R as a trade after costs; double_bottom_measured's wider exits lost too
+- 2026-10-06 · **level_compression_break** · no edge: excess -0.01R, CI top +0.02 (6771 events); -0.12R a trade after costs
+- 2026-10-06 · **level_failed_break_trap** · no edge: excess +0.01R, CI top +0.04 (6187 events); -0.11R a trade after costs
+- 2026-10-06 · **level_magnet_approach** · no edge: excess +0.00R, CI top +0.02 (14428 events); -0.10R a trade after costs
+- 2026-10-06 · **xtiusd_eia_day_last_half_hour** (+ its inverse) · no edge: excess -0.06R (299 events), -0.33R a trade; its inverse retired (-0.23R a trade after costs)

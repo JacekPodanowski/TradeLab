@@ -17,3 +17,8 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-06 · **xtiusd_pit_orb** · 3Y -0.21R/tr ±0.16 (417 tr), 5Y -0.23 ±0.12 (721); placebo p 0.26; no trend or level filter helped (levels-trend-filters-others)
 - 2026-10-06 · **sr_trend_bounce** · 3Y -0.21R/tr ±0.02 (13,472 tr), 5Y -0.21 ±0.01 (22,579); its formation sr_multi_touch_bounce: levels hold no more than random bars
 - 2026-10-06 · **nas100_close_momentum** · 3Y -0.06R/tr ±0.04 (465 tr), 5Y -0.03 ±0.03 (802), 10Y -0.03 ±0.02 (1,488): the close's direction doesn't pay NAS100's costs
+- 2026-10-06 · **double_bottom_measured** · 5Y -0.04R/tr ±0.03 on 2033, 10Y -0.05R/tr ±0.02 on 3737: both long periods below 0 (3Y -0.02 on 1200)
+- 2026-10-06 · **london_breakout_au** · 5Y -0.09R/tr ±0.06 on 1057, 10Y -0.09R/tr ±0.04 on 2126: both long periods below 0 (3Y +0.00 on 566)
+- 2026-10-06 · **nas100_quiet_drift** · 5Y -0.11R/tr ±0.10 on 138, 10Y -0.10R/tr ±0.05 on 464: both long periods below 0
+- 2026-10-06 · **utbot_stc_h1** · 3Y -0.06R/tr ±0.05 on 2042 (10Y -0.06 ±0.03 on 6715): below 0 in every period
+- 2026-10-06 · **xauusd_london_continuation** · 5Y -0.04R/tr ±0.03 on 2590, 10Y -0.15R/tr ±0.02 on 4787: both long periods below 0

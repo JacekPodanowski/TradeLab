@@ -3,24 +3,19 @@
 # prune: archived (stops trading, frees a slot in the 10-variant cap; file is kept)
 
 families:
-  london_breakout_au: {enabled: false}     # ADJUSTED for gold (XAUUSD). Paused 2026-10-05 (Manager): 5Y -0.09R/tr ±0.06 (1,057 tr), 10Y -0.09R/tr ±0.04 (2,126 tr) after costs; 3Y flat (+0.00 ±0.08)
   index_orb:         {enabled: true}
   xauusd_asia_drift: {enabled: false}    # under test
   nas100_orb_retrace: {enabled: false}   # under test (Manager 2026-10-05): 15-min ORB break, limit at the range middle
-  xauusd_london_continuation: {enabled: false}   # under test (owner session 2026-10-06): trade London in the direction of the move since yesterday's London close (tsmom-backtest, MIT)
   tsmom_12m:         {enabled: false}    # under test (owner session 2026-10-06): 12-month momentum, monthly; tests K-trends-001, K-algo-006
   nas100_overnight_drift: {enabled: false}   # under test (owner session 2026-10-06): long the cash close to 09:00; tests K-indices-001
   nas100_orb30_break: {enabled: false}   # under test (Manager 2026-10-06): 30-min ORB break, stop at the middle: index_orb made cost-robust
-  nas100_quiet_drift: {enabled: false}   # under test (Manager 2026-10-06): long a calm, quiet-volume rise before NY (JPN225 Quiet Drift EA, mql5)
   fx_ema_cross_daily_trend: {enabled: false}   # under test (Manager 2026-10-06): H1 EMA 21/50 cross in the daily EMA-200 trend (MIT repo replication)
-  utbot_stc_h1: {enabled: false}   # under test (owner session 2026-10-06): UT Bot flip + Schaff Trend Cycle floor/ceiling on FX H1 (TradingView, WellmanApex)
   supertrend_ema200_trend: {enabled: false}   # under test (owner session 2026-10-06): Supertrend flip in the EMA-200 trend, held to the flip back, BTCUSD/XAUUSD H1+H4 (TradingView SuperFlip)
   macd_rsi_stoch_daily_breakout: {enabled: false}   # under test (owner session 2026-10-06): daily MACD+RSI+Stoch agree, buy-stop above the prior day's high, XTIUSD/XAUUSD H4 (TradingView, x001tk)
-  double_bottom_measured: {enabled: false}   # under test (Inventor 2026-10-06): double bottom/top neckline break, stop beyond both lows, ~measured-move target (H1/H4, 7 symbols)
 
 # Example of later entries written by the Manager:
 #  london_breakout: {enabled: true, pin: [v3], prune: [v2, v5], note: "v3 best E after costs"}
 #  rsi2_reversion:  {enabled: false, note: "E CI < 0 in all 4 variants"}
 
 # Archived families (tradelab archive): never traded; the Trader closes their open positions.
-archived: [btc_night_drift, donchian_trend, ema_pullback, fx_post_fix_drift, intraday_momentum, london_breakout, nas100_close_momentum, pdh_pdl_sweep, rsi2_reversion, squeeze_breakout, sr_trend_bounce, supertrend_adx, us_open_orb, vwap_reversion, xtiusd_pit_orb]
+archived: [btc_night_drift, donchian_trend, double_bottom_measured, ema_pullback, fx_post_fix_drift, intraday_momentum, london_breakout, london_breakout_au, nas100_close_momentum, nas100_quiet_drift, pdh_pdl_sweep, rsi2_reversion, squeeze_breakout, sr_trend_bounce, supertrend_adx, us_open_orb, utbot_stc_h1, vwap_reversion, xauusd_london_continuation, xtiusd_pit_orb]
