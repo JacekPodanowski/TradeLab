@@ -41,10 +41,10 @@ def write_report(root: Path, f: dict, status: str, results: dict, extra: dict | 
     if extra.get("inverse_of"):                                     # written with its original (run.write_inverse)
         o, ci = extra["inverse_of"], results.get("ci") or [None, None]
         lines += ["## How it was tested", "",
-                  f"Together with [{o}]({o}.md), on the same events and baseline with the claim reversed, so its event "
-                  f"study is that one's, negated: {results.get('events')} events, excess {_n(excess(results))} R, "
+                  f"Together with [{o}]({o}.md), on the same events, each traded the other way against the other way's "
+                  f"baseline: {results.get('events')} events, excess {_n(excess(results))} R, "
                   f"90% CI [{_n(ci[0])}, {_n(ci[1])}], p {_p(results.get('p'))}, BH q {_p(results.get('q'))} (the same "
-                  "trial: its p-value is two-sided, so the inverse adds no test to the FDR total)."]
+                  "events and the same trial, so the inverse adds no test to the FDR total)."]
         _backtest(lines, extra.get("backtest"), c)
         out.write_text("\n".join(lines) + "\n", encoding="utf-8")
         return out

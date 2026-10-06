@@ -1,0 +1,29 @@
+# Free inbox 2026-10-06 (sr-levels-as-trade-filters, tv-strategies-scan, multi-timeframe-trend-alignment-evidence):
+# five opening-range filters from outside studies, tried on our proven edge and its cost-robust sibling.
+#   cpr_narrow  a narrow central pivot range (yesterday closed near its middle) = a trend day (Ochoa, Secrets of a
+#               Pivot Boss; AuctionFoundry CPR panel): |TC - BC| = |2C - H - L| / 3 under 0.1 daily ATR
+#   pd_cleared  the entry is already beyond yesterday's high (long) / low (short) (WPI ORB study; Shibui: as a signal
+#               on its own no edge, so only as a filter)
+#   easier_day  the day opened in the half of yesterday's range away from the trade (WPI's "buy easier day":
+#               PF 1.05 -> 1.26 on 250 stocks 2005-2010, 40% fewer trades)
+#   trend_d1_ema  the daily EMA 50 above / below the daily EMA 200 (MQL5 XAUUSD H4 study: cut ~40% of false signals)
+#   prev_orb    the entry is beyond yesterday's first 5-minute bar (Alpha Algo Trading, NQ 25 years: the prior day's
+#               opening range as the trigger, PF 1.07 -> 1.39 with a paywalled daily filter; checked 2026-10-06)
+# A filter whose `+` beats the base and whose `-` falls below it (100+ trades each, 5Y and 10Y agree) becomes
+# that family's next version (TODO: Turn the ORB filter job into versions).
+job: filter
+question: "Do index_orb and nas100_orb30_break do better on narrow-CPR days, beyond yesterday's high/low or first 5-minute bar, on an 'easier' open, or in the daily EMA trend?"
+strategies: [index_orb@v1, nas100_orb30_break@v1]
+symbols: [NAS100]
+periods: [5Y, 10Y]
+indicators:
+  ema50_d:  {fn: ema, length: 50, tf: D1}
+  ema200_d: {fn: ema, length: 200, tf: D1}
+  prev_orh: {fn: price_at, time: "09:35", day_offset: -1, field: high}
+  prev_orl: {fn: price_at, time: "09:35", day_offset: -1, field: low}
+filters:
+  cpr_narrow:   "abs(2 * pd.close - pd.high - pd.low) / 3 < 0.1 * atr_d"
+  pd_cleared:   {long: "close > pd.high", short: "close < pd.low"}
+  easier_day:   {long: "orb.open < pd.mid", short: "orb.open > pd.mid"}
+  trend_d1_ema: {long: "ema50_d > ema200_d", short: "ema50_d < ema200_d"}
+  prev_orb:     {long: "close > prev_orh", short: "close < prev_orl"}

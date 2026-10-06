@@ -3,7 +3,7 @@ mode too.
 
 Research: control/research.yaml (every write commits only that file), data/research/status.json from the
 research worker, and the backfill grid. Meditation (the top bar's button) is a 2-hour research pause in that file.
-Formations: formations/*.yaml (the Formationer writes each verdict into its file) and formations/archive/.
+Formations: formations/*.yaml (the Formationer writes each verdict into its file); archived ones are not shown.
 Trader: data/lab/traders.json written by lab-sync, plus buttons that call the Trader through the Lab.
 """
 from __future__ import annotations
@@ -230,8 +230,9 @@ def _formation_row(f: dict) -> dict:
 
 
 def formations_ctx(root: Path) -> dict:
-    """The Formations page: every formation under test with its verdict, best first, and the archived ones."""
-    from ..formations.spec import excess, load
+    """The Formations page: every formation under test with its verdict, best first. Archived ones are not shown
+    (owner, 2026-10-06): they live in formations/archive/ and knowledge/failed.md."""
+    from ..formations.spec import load
     rows, broken = [], []
     for p in sorted((Path(root) / "formations").glob("*.yaml")) + sorted((Path(root) / "formations" / "discovered").glob("*.yaml")):
         try:
@@ -242,18 +243,8 @@ def formations_ctx(root: Path) -> dict:
     counts: dict[str, int] = {}
     for x in rows:
         counts[x["status"]] = counts.get(x["status"], 0) + 1
-    archived = []
-    for p in sorted((Path(root) / "formations" / "archive").glob("*.yaml")):
-        try:
-            f = load(p)
-        except Exception:
-            continue
-        r = f.get("results") or {}
-        archived.append({"id": f.get("id") or p.stem, "name": f.get("name") or p.stem, "status": f.get("status"),
-                         "excess": excess(r), "unit": "R" if "excess_r" in r else "ATR", "events": r.get("events"),
-                         "why": r.get("why")})
     return {"rows": rows, "counts": sorted(counts.items(), key=lambda kv: FORMATION_ORDER.get(kv[0], 9)),
-            "archived": archived, "broken": broken}
+            "broken": broken}
 
 
 def _apply(root: Path, change, message: str) -> str:

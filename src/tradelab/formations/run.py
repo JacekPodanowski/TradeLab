@@ -24,8 +24,9 @@
          its mean fails (E <= 0 after costs)                          -> rejected (doesn't pay)
          its CI fails (spans 0)                                       -> needs_more_data
          passes                                                       -> confirmed
-     a move AGAINST the claim (decide.formation passes on the negated excess: the same BH trial, its p is
-     two-sided, so no new test is counted): the original is rejected ("moves the other way") and its INVERSE,
+     a move AGAINST the claim (the excess below 0 and the same events traded the other way above their own
+     baseline, study 4: decide.formation passes on that inverse sample, under the same BH trial, so no new test
+     is counted; study 3 negated the excess, wrong for a bracket whose target isn't its stop): the original is rejected ("moves the other way") and its INVERSE,
      the claim reversed, goes through the mini-backtest and decide.formation_trade like an edge; it is written
      as formations/<id>_inverse.yaml (source type `inverted`), never picked on its own and rewritten whenever
      the original is tested.
@@ -136,33 +137,38 @@ def library(root: Path) -> list[Path]:
     return [p for p in files(root) if not inverted(load(p))]
 
 
-def pick(root: Path) -> Path | None:
-    """The next formation: one left `testing` (an interrupted run) first, then the untested, then one whose verdict
-    is from an older study (I-013), in file order; last, one whose test errored on an earlier day. A written inverse is never picked (its original's test is its)."""
+def queue(root: Path) -> list[tuple[Path, str]]:
+    """Every formation test due, in order, with a short title: one left `testing` (an interrupted run) first, then
+    the untested, then one whose verdict is from an older study (I-013), in file order; then a wider-stop bracket
+    (inverses too); last, one whose test errored on an earlier day. A written inverse is never tested on its own
+    (its original's test is its). The research service runs several side by side (research/planners.py)."""
     items = [(load(p), p) for p in library(root)]
+    out: list[tuple[Path, str]] = []
     for want in ("testing", "untested"):
-        for f, p in items:
-            if f.get("status") == want:
-                return p
-    old = next((p for f, p in items if outdated(f)), None)
-    old = old or next((p for p in files(root) if needs_bracket(load(p))), None)   # inverses too
-    return old or next((p for f, p in items if errored(f)), None)
+        out += [(p, f"test {f['id']}") for f, p in items if f.get("status") == want]
+    out += [(p, f"re-test {f['id']} (new study)") for f, p in items if outdated(f)]
+    out += [(p, f"wider-stop test {load(p)['id']}") for p in files(root) if needs_bracket(load(p))]
+    out += [(p, f"retry {f['id']} (errored)") for f, p in items if errored(f)]
+    seen: dict[Path, str] = {}
+    for p, t in out:
+        seen.setdefault(p, t)
+    return list(seen.items())
+
+
+def base_id(fid: str) -> str:
+    """A formation and its written inverse share this: never tested side by side (one rewrites the other)."""
+    return fid[:-len("_inverse")] if fid.endswith("_inverse") else fid
+
+
+def pick(root: Path) -> Path | None:
+    """The next formation to test (queue()'s first)."""
+    q = queue(root)
+    return q[0][0] if q else None
 
 
 def upcoming(root: Path, n: int = 4) -> list[str]:
-    """The next `n` formation tests in pick()'s order, as short titles (the panel's core columns, 2026-10-06)."""
-    items = [(load(p), p) for p in library(root)]
-    out: list[str] = []
-    for want, verb in (("testing", "test"), ("untested", "test")):
-        out += [f"{verb} {f['id']}" for f, _ in items if f.get("status") == want]
-    out += [f"re-test {f['id']} (new study)" for f, _ in items if outdated(f)]
-    out += [f"wider-stop test {load(p)['id']}" for p in files(root) if needs_bracket(load(p))]
-    out += [f"retry {f['id']} (errored)" for f, _ in items if errored(f)]
-    seen: list[str] = []
-    for t in out:
-        if t not in seen:
-            seen.append(t)
-    return seen[:n]
+    """The next `n` formation tests in queue()'s order, as short titles."""
+    return [t for _, t in queue(root)[:n]]
 
 
 def step(root: Path, data: Path, cache=None, stop: threading.Event | None = None, now: datetime | None = None,
@@ -386,7 +392,7 @@ def evaluate(root: Path, data: Path, f: dict, cache, stop: threading.Event, now:
     start, end = period_range(period, now)
     doc = detect_doc(f)
     tracks = [(s, tf) for s in f["market"]["symbols"] for tf in f["market"]["timeframes"]]
-    mine = {"fingerprint": fingerprint(f), "period": f"{start:%Y-%m}..{end:%Y-%m}"}
+    mine = {"fingerprint": fingerprint(f), "period": f"{start:%Y-%m}..{end:%Y-%m}", "study_v": STUDY_V}
     same = bool(resume) and all(resume.get(k) == v for k, v in mine.items())
     per_track: list[Events] = list(resume.get("study") or []) if same else []
     for k, (sym, tf) in enumerate(tracks):
@@ -401,7 +407,9 @@ def evaluate(root: Path, data: Path, f: dict, cache, stop: threading.Event, now:
         plan = warmup_plan(doc, sym, tf)
         w0 = start - timedelta(days=max(WARMUP_DAYS, warmup_days(plan)))
         series = bars.series(cache, sym, set(plan) | {tf}, w0, end)
-        per_track.append(study_track(f, sym, tf, series, start.timestamp()))
+        m1 = bars.m1(cache, sym, start, end) if tf != "M1" else None    # settles bars touching stop and target
+        per_track.append(study_track(f, sym, tf, series, start.timestamp(), m1))
+        del m1
     with progress.shielded():                                         # the trial is recorded next: run to the end
         progress.part(len(tracks), 2 * len(tracks), outer=True)
         return _judge(root, data, f, tracks, per_track, cache, stop, now, period, backtest, start, end, started)
@@ -429,26 +437,27 @@ def _judge(root: Path, data: Path, f: dict, tracks: list, per_track: list[Events
     bt = inverse = br = None
     failed = ver.steps[-1]["method"] if not ver else None
     against = None
-    if failed == "mean" and main["mean"] < 0:                       # does it move the other way? (the same trial)
-        against = gate("decide.formation", root, data).test(
-            Sample(values=[-x for x in ev.excess], days=list(ev.day)), family=POOL, subject=f"{f['id']}~inverse",
+    inv = pooled(ev.inv_excess, ev.day)                             # the inverse's own sample (study 4)
+    if failed == "mean" and main["mean"] < 0 and inv["n"] and inv["mean"] > 0:   # does it move the other way?
+        against = gate("decide.formation", root, data).test(                     # (the same events: the same trial)
+            Sample(values=list(ev.inv_excess), days=list(ev.day)), family=POOL, subject=f"{f['id']}~inverse",
             pool=POOL, trial_id=trial["id"], extra_m=never)
         q = against.num.get("q", q)
     if failed == "floor":
         status, why = "needs_more_data", f"{main['n']} events < {MIN_EVENTS}"
     elif against:
-        inv = inverse_doc(f, now)
-        ibt, istatus, iwhy, ibr = trade_test(root, data, inv, tracks, start, end, cache, stop, backtest,
-                                             f"edge {_f(-main['mean'])} R (q {_f(q, 3)})", inv["id"])
+        idoc = inverse_doc(f, now)
+        ibt, istatus, iwhy, ibr = trade_test(root, data, idoc, tracks, start, end, cache, stop, backtest,
+                                             f"edge {_f(inv['mean'])} R (q {_f(q, 3)})", idoc["id"])
         ibt["bracket"] = ibr
         status = "rejected"
-        why = f"moves the other way: excess {_f(main['mean'])} R (q {_f(q, 3)}); the inverse {inv['id']}: {istatus}"
-        inverse = (inv, istatus, {
+        why = f"moves the other way: excess {_f(main['mean'])} R (q {_f(q, 3)}); the inverse {idoc['id']}: {istatus}"
+        inverse = (idoc, istatus, {
             "tested": f"{now:%Y-%m-%d}", "study_v": STUDY_V, "inverted_from": f["id"],
-            "period": f"{start:%Y-%m} .. {end:%Y-%m}", "events": main["n"], "excess_r": _r(-main["mean"], 3),
-            "ci": [_r(-main["ci_hi"], 3), _r(-main["ci_lo"], 3)], "p": _r(main["p"], 5), "q": _r(q, 4),
+            "period": f"{start:%Y-%m} .. {end:%Y-%m}", "events": inv["n"], "excess_r": _r(inv["mean"], 3),
+            "ci": [_r(inv["ci_lo"], 3), _r(inv["ci_hi"], 3)], "p": _r(inv["p"], 5), "q": _r(q, 4),
             "backtest": _bt_results(ibt, ibr),
-            "why": iwhy, "report": f"results/formations/{inv['id']}.md"}, ibt)
+            "why": iwhy, "report": f"results/formations/{idoc['id']}.md"}, ibt)
     elif not ver:
         bt = mini_backtest(f, tracks, start, end, cache, stop, backtest)   # the screen: numbers, no FDR trial
         s_ = bt["summary"]
@@ -617,7 +626,7 @@ def _bt_results(bt: dict, bracket: dict | None) -> dict:
 def _concat(parts: list[Events]) -> Events:
     ev = Events("all")
     for p in parts:
-        for k in ("excess", "fwd", "hit", "base_hit", "day", "time", "side", "regime"):
+        for k in ("excess", "inv_excess", "fwd", "hit", "base_hit", "day", "time", "side", "regime"):
             getattr(ev, k).extend(getattr(p, k))
         ev.signals += p.signals
         ev.no_base += p.no_base

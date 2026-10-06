@@ -41,6 +41,14 @@ def test_each_rule_lands_in_the_right_bucket(tmp_path):
     assert out["test"] == ["K-gold-002 · rule 2 · formation open (needs_more_data) (gold.md)"]   # listed, never kept by hand
 
 
+def test_a_negative_rule_is_proven_by_its_failed_test(tmp_path):
+    neg = "**Kind:** negative\n**Tested by:** strategy gone"
+    root = _repo(tmp_path, r(1, neg), proven=r(2, neg))
+    out = check(root)
+    assert [x.split(" ·")[0] for x in out["prove"]] == ["K-gold-001"]           # "no edge", and the test lost
+    assert out["fail"] == [] and out["stale"] == []
+
+
 def test_a_tool_fact_is_tested_by_a_unit_test_or_an_audit_item(tmp_path):
     root = _repo(tmp_path, "".join([
         r(1, "**Tested by:** test test_fills_never_on_the_signal_close"),

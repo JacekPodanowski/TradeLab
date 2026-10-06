@@ -106,15 +106,28 @@ Only with new Lab results since your last run (0.3).
      before your next run) and leave the original until it's answered.
    - **No fix:** `tradelab archive strategy|formation <name> --why "<the numbers and the reason>"`, and one
      short line in `knowledge/failed.md` (what was claimed, what tested it, why it failed).
-4. **Knowledge:** `tradelab knowledge check`. A rule whose test is confirmed → its full text moves to
-   `knowledge/compendium.md` (out of `knowledge/under_test.md`). A rule whose tests all failed → one line in
-   `knowledge/failed.md`, out of under_test.md. Nothing missing, nothing waiting for a test.
+4. **Knowledge: empty the waiting room, every run** (owner, 2026-10-06: `knowledge/under_test.md` must never
+   hang and grow). `tradelab knowledge check`, then read every rule's `**Result (…)**` lines in under_test.md
+   and decide **each rule whose test has answered**, in this run:
+   - confirmed → its full text moves to `knowledge/compendium.md` (out of under_test.md);
+   - all its tests failed → one line in `knowledge/failed.md`, out of under_test.md;
+   - a negative rule (`**Kind:** negative`: "X has no edge") whose test failed → it is proven: compendium;
+   - answered but undecided (inconclusive on its full period, too few events, a test that looks broken or
+     wrong) → **fix and retest now**: correct the test, or give it more symbols, timeframes or events, or a
+     strategy version that trades it better; send it to the Lab in this run and write under the rule what
+     changed. One fix and retest; if that fails too, failed.md.
+   Nothing missing, nothing whose test answered left as it was: the check ends the run showing nothing to move,
+   and under_test.md holds only rules whose tests are still running.
 5. **The free inbox:** review each `research/inbox/free/<id>.md` as CLAUDE.md task B says (sources checked;
    keep, merge or drop every item; the file and its topic removed).
 6. **Every formation with a verdict becomes a strategy or leaves** (owner, 2026-10-06): formations are where
    strategies come from, so none sits in `results/formations/INDEX.md` for long. The Formationer tests each
    one on 10 years (the event study, FDR over every test; then a mini-backtest after costs, only when the
-   event study shows an edge). For each new or changed verdict:
+   event study shows an edge). **First ask whether our test could be wrong** (owner, 2026-10-06; that day an
+   oil "edge" at q 0.000 was an artefact of the study): the event study and the M1 backtest disagreeing by far
+   more than the costs, zero events, an inverse whose edge its backtest doesn't show, a session or detection
+   that can't fire. A test that looks wrong is fixed (CLAUDE.md task G) and re-run before anything is archived.
+   For each new or changed verdict:
    - **`confirmed`** → build a strategy on it within this run or the next (its `detect` as the entry; a stop,
      exits and hours that respect the costs), validated; it goes into the backfill.
    - **An edge whose trade fails** (the event study passes, the mini-backtest's interval spans 0, e.g. an
@@ -134,9 +147,13 @@ Only with new Lab results since your last run (0.3).
    support and resistance levels, Fibonacci retracements, market structure (higher highs and lows),
    multi-timeframe confluence, volatility regimes, or making index_orb (our only proven strategy) better or
    broader. Ask: how does it work, can we test it, can it improve the strategies we have?
-2. **Send the research out:** 1–4 topics for it in `research/topics.yaml` (CLAUDE.md task B: sizes, GitHub
-   repos first; any source is welcome, we test, so there are no wrong answers). Note in PLAN.md what you're
-   waiting for. Next run, their results are in `research/inbox/free/`.
+2. **Plan the research yourself and keep the topic list full** (owner, 2026-10-06: the app develops itself,
+   without the owner's action). Every run adds **a few new topics** to `research/topics.yaml` in the direction
+   of your research, so the list is never empty and the free agents never idle (CLAUDE.md task B: sizes; strategy
+   ideas from the platforms' strategy databases, TradingView first; reasons from economics publications;
+   GitHub for technical tools; any source is welcome, we test, so there are no wrong answers). Write your
+   research plan in PLAN.md → **Research plan**: what you're researching now, why, the topics sent, what you
+   wait for, and your next 2-3 steps; update it every run. Next run, the results are in `research/inbox/free/`.
 3. **Build:** read `knowledge/compendium.md` first and apply it: build on what is proven (today index_orb's
    opening-range edge), never re-try what `knowledge/failed.md` lists without a new reason, and use the rules
    under test as filters worth testing. Write **advanced strategies** (a level, a trigger and a filter; exits

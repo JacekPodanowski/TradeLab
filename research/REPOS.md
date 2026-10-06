@@ -53,33 +53,45 @@ Topic ids in brackets; ★ = expected most useful, read first when the answer co
 
 **Fills and costs** (audit A-02, A-24, A-25)
 - mementum/backtrader, cloudQuant/backtrader (GPL-3.0) · reviewed 2026-10-06 → nothing new: next-open fills, gap-aware stops and swaps are ours already (A-01, A-24); dropped
-- ★ kernc/backtesting.py · queued (repo-backtestingpy-fills-optimize)
-- quantopian/zipline, quarkfin/qf-lib · queued (repo-zipline-qflib-cost-models)
+- kernc/backtesting.py (AGPL-3.0) · reviewed 2026-10-06 → nothing new: next-open fills, stop before target when one bar
+  touches both, a gapped stop at the open are ours already (backtest/fills.py); dropped
+- quantopian/zipline, quarkfin/qf-lib · reviewed 2026-10-06 → nothing for us: volume-share and square-root impact
+  slippage are for size that moves a market, not our CFD lots; dropped
 
 **Search and robustness** (the evolver, direction 7)
-- TonyMa1/walk-forward-backtester, nieledran/backtesting-engine, zachisit/july-backtester, warren618/AlphaForge ·
-  queued (repo-walk-forward-engines)
-- ★ titouannwtt/freqtrade-ultimate, Roboquant-AI/tradingview-optimizer, shoemoney/shoemoneyx,
-  zhangsensen/etf-rotation-strategy · queued (repo-optimizers-robustness)
+- nieledran/backtesting-engine · reviewed 2026-10-06 → maybe (licence to check): purged walk-forward folds with a PASS
+  rule (≥ 3 profitable OOS folds, 2 in a row, median degradation > −40%, mean DSR > 0.6): a reference for T-59 (A-28)
+- TonyMa1/walk-forward-backtester, zachisit/july-backtester, warren618/AlphaForge · reviewed 2026-10-06 → nothing
+  beyond A-28's references (no costed OOS results); dropped
+- freqtrade lookahead-analysis (GPL-3.0), titouannwtt/freqtrade-ultimate, shoemoney/shoemoneyx · reviewed 2026-10-06 →
+  methods only: a whole-strategy lookahead check (recompute each signal on data cut at its bar: audit A-30), the
+  never-reset trial count (ours: the evidence ledger, A-11), an IS/OOS rank check (T-58)
+- Roboquant-AI/tradingview-optimizer, zhangsensen/etf-rotation-strategy · reviewed 2026-10-06 → nothing new (rolling
+  windows and a shuffle placebo: A-28, A-26); dropped
 
 **Live and backtest parity** (the Trader ↔ Lab mirror test)
 - barter-rs/barter-rs, Lumiwealth/lumibot, blankly-finance/blankly, coding-kitties/investing-algorithm-framework,
-  Drakkar-Software/OctoBot · queued (repo-live-backtest-parity)
+  Drakkar-Software/OctoBot · reviewed 2026-10-06 → nothing to take: our Trader and backtester already run one
+  engine (strategy/engine.py, one reading of stops and fills); dropped
 
 **Strategies and analytics**
-- ArturSepp/QuantInvestStrats · queued (repo-quantinveststrats-trend; knowledge rules K-trends-001/005, K-algo-006)
+- ArturSepp/QuantInvestStrats (MIT; TrendFollowingSystems GPL-3.0) · reviewed 2026-10-06 → maybe: an EWM, vol-scaled
+  trend signal (long 250 / short 20 days) is tsmom_12m's next version if its 10Y holds (84 futures, net Sharpe
+  0.47-0.55, no CFD costs); its bear-quarter Sharpe is the check for K-trends-005
 - santoshlite/EigenLedger, eliasswu/AlphaPurify, eryk/squant, FLOX-Foundation/flox, cinar/indicator,
-  cinar/indicatorts, goldspanlabs/optopsy · queued (repo-analytics-indicators)
+  cinar/indicatorts, goldspanlabs/optopsy · reviewed 2026-10-06 → nothing we need now (metrics and indicators no
+  strategy asks for; cross-sectional factor tests); dropped
 
 **Quick scans** (low expectation: a validation tool or a costed result on our symbols, else dropped)
 - OpenByteInc/QuantDinger, Superalgos/Superalgos, chrisleekr/binance-trading-bot, diogomatoschaves/MyCryptoBot,
   TheFourGreatErrors/alpha-rptr, ZENALC/algobot, idanya/algo-trader, 51bitquant/howtrader, constverum/Quantdom ·
-  queued (repo-trading-platforms-scan)
+  reviewed 2026-10-06 → nothing (no validation tool, no costed result on our symbols); dropped
 - ricequant/rqalpha, fasiondog/hikyuu, zvtvz/zvt, akfamily/akquant, itriones/AI-Quant-Framework,
-  YuminQuant/YuminQuant · queued (repo-china-frameworks-scan)
+  YuminQuant/YuminQuant · reviewed 2026-10-06 → nothing (A-share cost rules; next-open fills we have); dropped
 - Yvictor/TradingGym, gaurav1086/dl-algo-trader, amin-sharifi-github/quant-rl-trading-agent,
   kimtth/agent-quant-stock-invest, mirror29/inalpha, anxxos/sp500-prediction-sentiment-xgboost,
-  sachahuberty/Portfolio-Optimization-Machine-Learning · queued (repo-ml-rl-scan)
+  sachahuberty/Portfolio-Optimization-Machine-Learning · reviewed 2026-10-06 → nothing to trade; mirror29/inalpha and
+  sachahuberty (`cpcv_pipeline.py`) are extra CPCV references for T-59 (licences to check); the rest dropped
 
 **Strategy and S/R repos** (reviewed 2026-10-06; leads to test on our data, never their numbers)
 - JuliusScheuerer/tsmom-backtest · reviewed → **take the rule** (MIT, results files checked): session

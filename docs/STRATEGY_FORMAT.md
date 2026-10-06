@@ -231,6 +231,7 @@ indicators:
 | `session_range` | `start`, `end` **or** `minutes` | `high`, `low`, `mid`, `size`, `open`, `close`, `complete` (bool), `just_completed` (bool, true only on the bar that completes it) |
 | `prev_day` | `rollover` (default: the symbol's trading day, 17:00 New York for FX/CFDs, UTC midnight for crypto) | `open`, `high`, `low`, `close`, `mid`, `range` |
 | `price_at` | `time`, `day_offset=0` (in trading days: only days that had a bar closing at `time` count, so −1 on Monday = Friday), `field=close` | value (NaN until that time has passed) |
+| `tod_mean` | `source=volume`, `days=20` | value: the mean of `source` at this bar's time of day over the last `days` earlier days (today not in it; NaN until that many). Quiet volume for the hour: `volume < 0.6 * tvol`. Set `requirements.history_bars` to hold the days (e.g. `{M15: 2400}` for 20 days) |
 | `stdev`, `zscore`, `roc` | `source=close`, `length` | value |
 | `highest`, `lowest` | `source`, `length` | value (also available as functions) |
 | `sr_levels` | `left=5`, `right=5` (swing pivot bars each side), `lookback=300`, `tol_atr=0.25`, `min_touches=1`, `atr_length=14` | `support`, `resistance` (the nearest level below / above the close), `support_touches`, `resistance_touches`, `support_age`, `resistance_age` (bars since the level's first pivot), `count` |

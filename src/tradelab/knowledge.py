@@ -121,6 +121,10 @@ def record_result(root: Path, kind: str, name: str, text: str, link: str | None 
     return done
 
 
+# a rule that claims something does NOT work ("no direction edge"): its test failing is what proves it
+NEGATIVE = "**Kind:** negative"
+
+
 def _rules(text: str) -> list[tuple[str, str]]:
     return [(b.splitlines()[0][4:].strip(), b) for b in BLOCK.split(text)[1:]]
 
@@ -158,7 +162,9 @@ def check(root: Path) -> dict[str, list[str]]:
             st = states(title, block)
             if not st:
                 continue
-            if "confirmed" in st:
+            if NEGATIVE in block and all(s in ("rejected", "archived") for s in st):
+                out["prove"].append(f"{title} ({f.name})")              # a negative rule: its test failing proves it
+            elif "confirmed" in st:
                 out["prove"].append(f"{title} ({f.name})")
             elif all(s in ("rejected", "archived") for s in st):
                 out["fail"].append(f"{title} ({f.name})")
@@ -170,7 +176,7 @@ def check(root: Path) -> dict[str, list[str]]:
         proven = text.split("## Proven", 1)[-1].split("\n## ", 1)[0] if "## Proven" in text else ""
         for title, block in _rules(proven):
             st = states(title, block)
-            if st and any(s in ("rejected", "archived") for s in st):
+            if st and NEGATIVE not in block and any(s in ("rejected", "archived") for s in st):
                 out["stale"].append(title)
     return out
 

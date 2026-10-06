@@ -51,13 +51,4 @@
     {% endfor %}
   </div>
   {% if broken %}<p class="fwarn"><span class="flag">broken</span> {{ broken | join(', ') }}: the file doesn't load</p>{% endif %}
-  {% if archived %}
-  <details class="card farchive">
-    <summary>Archived ({{ archived | length }}): failed, never tested again; their tests still count</summary>
-    <div class="tbl-wrap"><table class="vtable">
-      <thead><tr><th>Formation</th><th class="r">Events</th><th class="r">Excess</th><th>Why</th></tr></thead>
-      <tbody>{% for a in archived %}<tr><td class="num">{{ a.id }}</td><td class="r num">{{ a.events if a.events is not none else '—' }}</td><td class="r">{{ sgn(a.excess, 3) }} <small class="muted">{{ a.unit }}</small></td><td>{{ a.why or '—' }}</td></tr>{% endfor %}</tbody>
-    </table></div>
-  </details>
-  {% endif %}
 </section>

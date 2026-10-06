@@ -385,6 +385,26 @@ def test_the_bracket_trade_in_r():
     assert r[0] == pytest.approx(-2.0)                                  # a gap through the stop fills at the open
 
 
+def test_a_bar_touching_both_is_settled_on_its_minutes_and_the_inverse_is_measured_not_negated():
+    """Study 4: bar 1 (M30, opens at t=1800) touches the target (102) and the stop (99) of a long entered at 100;
+    its minutes decide (the short's 101 stop and 98 target too). And the short side of the same bar is its own trade, not the long's R negated."""
+    o, c = np.array([100.0, 100.0, 100.0]), np.array([100.0, 100.0, 100.0])
+    h, lo = np.array([100.0, 102.5, 100.0]), np.array([100.0, 97.5, 100.0])
+    atr, end = np.ones(3), np.array([2, 2, 2])
+    t_open, t_close = np.array([0.0, 1800.0, 3600.0]), np.array([1800.0, 3600.0, 5400.0])
+    up_first = np.array([[1800, 100, 102.5, 100.0, 102], [1860, 102, 102.0, 97.5, 99]], dtype=float)
+    down_first = np.array([[1800, 100, 100.0, 97.5, 99], [1860, 99, 102.5, 99.0, 102]], dtype=float)
+    both_in_one = np.array([[1800, 100, 102.5, 97.5, 100]], dtype=float)
+    inside = lambda m: (m[:, 0], m[:, 2], m[:, 3], t_open, t_close)   # noqa: E731
+    r = lambda sgn, m: bracket(np.array([0]), sgn, o, h, lo, c, end, atr, 2.0, inside=inside(m))[0][0]   # noqa: E731
+    assert r(1.0, up_first) == pytest.approx(2.0)                       # its minutes reached the target first
+    assert r(1.0, down_first) == pytest.approx(-1.0)                    # the stop first
+    assert r(1.0, both_in_one) == pytest.approx(-1.0)                   # one minute touched both: the stop
+    assert r(-1.0, up_first) == pytest.approx(-1.0) and r(-1.0, down_first) == pytest.approx(2.0)
+    # without M1 both sides lose on that bar: the inverse of a claim isn't its excess negated
+    assert bracket(np.array([0]), 1.0, o, h, lo, c, end, atr, 2.0)[0][0] == bracket(np.array([0]), -1.0, o, h, lo, c, end, atr, 2.0)[0][0] == -1.0
+
+
 def test_claim_warnings():
     f = formation("x", "close > open", "M15", "2d")
     assert any("192 bars of the M15 ATR" in w for w in claim_warnings(f))
@@ -395,7 +415,7 @@ def test_claim_warnings():
 
 
 def test_an_inconclusive_formation_whose_trade_surely_loses_is_rejected(root, cache, monkeypatch):
-    def noisy(f, sym, tf, data, start):                                 # an event study that decides nothing
+    def noisy(f, sym, tf, data, start, m1=None):                               # an event study that decides nothing
         x = np.random.default_rng(1).normal(0, 3.0, 300)
         x = x - x.mean() + 0.05                                         # mean +0.05 R, the interval about ±0.3
         ev = Events(f"{sym}@{tf}", bars=1000, signals=300)

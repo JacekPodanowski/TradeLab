@@ -13,6 +13,39 @@
 # GitHub repos first (owner, 2026-10-05): repos with code and published results are the top source.
 
 topics:
+  # Strategy databases first (owner, 2026-10-06): trading platforms' public libraries hold thousands of
+  # strategies with rules and often a backtest; GitHub is for technical tools. Each scan: our 7 symbols only,
+  # intraday to daily, rules exact enough to code, any published numbers (period, trades, costs); skip what
+  # knowledge/failed.md lists unless the rule differs.
+  - id: tv-strategy-library-indices-gold
+    topic: "Broad scan of TradingView's public strategy scripts (open source, type strategy) for NAS100/US100/NQ and XAUUSD/gold: the most-used and most-liked of the last 2 years. Per script: the exact entry, exit and stop rules, timeframe, and the Strategy Tester numbers the author shows (period, trades, profit factor, commission and slippage settings)"
+    searches: 25
+    focus: "Rules exact enough to code; scripts with costs set and 100+ trades first; repainting scripts (security() lookahead, pivots confirmed late) flagged"
+    where: "tradingview.com/scripts filtered by strategy and symbol; TradingView ideas linking open strategies"
+
+  - id: tv-strategy-library-fx-oil-btc
+    topic: "The same TradingView strategy-script scan for EURUSD, GBPUSD, USDJPY, WTI oil (XTIUSD/CL) and BTCUSD: the most-used open-source strategies of the last 2 years with their rules and Strategy Tester numbers"
+    searches: 25
+    focus: "Rules exact enough to code; costs set; 100+ trades; session-based and volatility-based rules over plain indicator crosses"
+    where: "tradingview.com/scripts filtered by strategy and symbol"
+
+  - id: broker-platform-strategy-libraries
+    topic: "Scan the strategy libraries of trading platforms other than TradingView: MQL5 CodeBase and Market (free EAs with backtests), cTrader's cBot library (ctrader.com/algos), ProRealCode's library, NinjaTrader ecosystem, QuantConnect's strategy library and Darwinex/Myfxbook public systems. Which strategies on our 7 symbols publish rules and long backtests or live track records?"
+    searches: 30
+    focus: "Per strategy: the platform, link, rules, symbol and timeframe, the published result (period, trades, PF, costs or live record length); free open code first"
+
+  - id: live-track-record-strategies
+    topic: "Strategies with a public live (not backtested) track record of a year or more on gold, Nasdaq, oil, the major FX pairs or bitcoin: Myfxbook and Darwinex verified accounts, MQL5 signals, prop-firm published systems. What style do the survivors trade (session, holding time, stop size, how often)?"
+    searches: 20
+    focus: "Verified records only; the style and rules where disclosed; drawdown and trade count"
+
+  # Economics and market-structure publications (owner, 2026-10-06): reasons an edge exists
+  - id: economics-publications-intraday-edges
+    topic: "Recent (2018-2026) academic and central-bank publications on predictable intraday and multi-day price patterns in equity index futures, FX, gold, oil or bitcoin: order flow at fixings and auctions, dealer hedging, macro announcement drift, overnight vs intraday returns, seasonality, funding and month-end flows. Which effects are documented out of sample with effect sizes large enough to trade after costs?"
+    searches: 30
+    focus: "Per paper: the effect, the market and period, the size per trade or per day, out-of-sample or replication status, and the exact rule to test"
+    where: "SSRN, NBER, BIS, Fed/ECB/BoE working papers, Journal of Finance/JFE/RFS, arXiv q-fin"
+
   # Support and resistance levels, trend detection (owner, 2026-10-06: PLAN direction 1): the detectors
   # sr_levels and structure are built (v1); these topics decide their v2 and the strategies built on them.
   # (detection, hold-break evidence and GitHub S/R backtests came back 2026-10-06: T-56)
@@ -22,66 +55,8 @@ topics:
     focus: "Per method: the exact rule, its parameters, the evidence (instrument, period, trades, with and without the filter), code with licence (e.g. the smart-money-concepts Python library)"
     where: "papers (SSRN, arXiv, Journal of Technical Analysis), GitHub, practitioner backtests with numbers"
 
-  - id: multi-timeframe-trend-alignment-evidence
-    topic: "Does trading only in the direction of the higher-timeframe trend (H4, daily, weekly) make intraday entries better (breakouts, pullbacks, opening-range breakouts, level bounces) on indices, FX, gold, oil or bitcoin? Studies or backtests with numbers and trade counts, and where it hurts (mean-reversion entries, trend turns)"
-    searches: 15
-    focus: "Per source: the strategy, the trend definition and timeframe, results with and without the filter, trade count, period, costs"
-
-  - id: sr-levels-as-trade-filters
-    topic: "Can levels make existing intraday strategies better: skip a breakout entry just under a resistance (or above a support for a short), put the target at the next level, the stop beyond a level, an opening-range breakout that also clears the prior day's high or low? Studies or backtests with numbers"
-    searches: 15
-    focus: "Per source: the base strategy, the level rule, results with and without it, trade count, period, costs"
-
-  # The owner's repo list (2026-10-05, research/REPOS.md): one topic per valuable repo, small ones grouped.
-  # Every repo topic answers in the same short form, so the review stays cheap: per repo at most ~12 lines.
-  - id: repo-backtestingpy-fills-optimize
-    topic: "Read kernc/backtesting.py on GitHub: how it fills stop and limit orders, which of stop-loss and take-profit wins when both are inside one bar, spread and commission, trade_on_close, and its optimize() (heatmaps, constraints, random sampling) for picking a parameter plateau instead of the best point"
-    searches: 10
-    focus: "URL, licence (AGPL: describe, never copy), verdict, the same-bar SL/TP rule and its file, the optimize options, GitHub issues about optimistic fills"
-
-  - id: repo-zipline-qflib-cost-models
-    topic: "Read the slippage and commission models of quantopian/zipline (or its maintained fork zipline-reloaded) and quarkfin/qf-lib: fixed, basis-point, volume-share and square-root impact slippage, how each fills market and stop orders, and how they prevent lookahead. Anything for intraday or futures we could apply to M1 CFDs"
-    searches: 15
-    focus: "Per repo: URL, licence, verdict, each cost model in one line with its formula and file, the lookahead guard"
-
-  - id: repo-live-backtest-parity
-    topic: "Read barter-rs/barter-rs, Lumiwealth/lumibot, blankly-finance/blankly, coding-kitties/investing-algorithm-framework and Drakkar-Software/OctoBot on GitHub: how each runs the same strategy code in backtest and live, how it checks both give the same signals, its order states and reconnect handling. We run a live Trader and a Lab backtester and compare their signals"
-    searches: 20
-    focus: "Per repo: URL, licence, verdict, the parity mechanism in 2-3 lines with its file"
-    skip: "exchange connectors, UI, installation"
-
-  - id: repo-walk-forward-engines
-    topic: "Read TonyMa1/walk-forward-backtester, nieledran/backtesting-engine, zachisit/july-backtester and warren618/AlphaForge on GitHub: their walk-forward windows (anchored or rolling, in- and out-of-sample lengths), how they choose parameters per window, robustness tests (Monte Carlo, noise, parameter neighbours) and any published out-of-sample results with costs"
-    searches: 15
-    focus: "Per repo: URL, licence, verdict, the method in 2-3 lines with its file, published numbers with trade count and period"
-
-  - id: repo-optimizers-robustness
-    topic: "Read titouannwtt/freqtrade-ultimate (and freqtrade's own lookahead-analysis and recursive-analysis tools), Roboquant-AI/tradingview-optimizer, shoemoney/shoemoneyx and zhangsensen/etf-rotation-strategy on GitHub: how they search parameters, how they detect lookahead or overfitting, and whether their results hold out of sample"
-    searches: 15
-    focus: "Per repo: URL, licence, verdict, how the lookahead check works (freqtrade especially), the search method, out-of-sample numbers"
-
-  - id: repo-quantinveststrats-trend
-    topic: "Read ArturSepp/QuantInvestStrats on GitHub: its trend-following (CTA) and volatility-targeting code, the signal horizons, its performance reports and any results on gold, oil, FX, equity indices or bitcoin. We have untested rules: 1-12-month trends continue; trend following crashes after a fall plus a volatility spike"
-    searches: 10
-    focus: "URL, licence, verdict, the signal formulas and files, the published results (instrument, period, Sharpe, costs)"
-
-  - id: repo-analytics-indicators
-    topic: "Read briefly on GitHub: santoshlite/EigenLedger, eliasswu/AlphaPurify, eryk/squant, FLOX-Foundation/flox, cinar/indicator, cinar/indicatorts, goldspanlabs/optopsy. Any report metric, factor test or indicator we lack? (We have a strategy engine with TA-Lib-checked indicators and per-trade R reports)"
+  # Pivot levels (free inbox 2026-10-06: formations camarilla_h3_l3_fade and camarilla_h4_l4_breakout are testing)
+  - id: pivot-levels-evidence
+    topic: "Is there published, reproducible evidence that floor-trader pivots, Camarilla levels or the central pivot range (CPR width as a trend-day predictor) work on index futures, gold, FX or bitcoin intraday? Studies or GitHub backtests with trade counts and costs, and any comparison against random levels"
     searches: 12
-    focus: "Per repo: URL, licence, verdict in 2-3 lines; most will be 'nothing': say so and move on"
-
-  - id: repo-trading-platforms-scan
-    topic: "Scan briefly on GitHub: OpenByteInc/QuantDinger, Superalgos/Superalgos, chrisleekr/binance-trading-bot, diogomatoschaves/MyCryptoBot, TheFourGreatErrors/alpha-rptr, ZENALC/algobot, idanya/algo-trader, 51bitquant/howtrader, constverum/Quantdom. Two questions only: does it have a validation tool (lookahead check, walk-forward, Monte Carlo, placebo), and does it publish a strategy result after costs on gold, Nasdaq, oil, EUR, GBP, JPY or bitcoin?"
-    searches: 15
-    focus: "Per repo: URL, licence, verdict in 2-3 lines; most will be 'nothing': say so and move on"
-    skip: "exchange connectors, UI, installation"
-
-  - id: repo-china-frameworks-scan
-    topic: "Scan briefly on GitHub: ricequant/rqalpha, fasiondog/hikyuu, zvtvz/zvt, akfamily/akquant, itriones/AI-Quant-Framework, YuminQuant/YuminQuant. Only: their fill and cost model, any validation tool (walk-forward, an overfitting test), and any intraday strategy result that isn't specific to A-shares"
-    searches: 12
-    focus: "Per repo: URL, licence, verdict in 2-3 lines; most will be 'nothing': say so and move on"
-
-  - id: repo-ml-rl-scan
-    topic: "Scan briefly on GitHub: Yvictor/TradingGym, gaurav1086/dl-algo-trader, amin-sharifi-github/quant-rl-trading-agent, kimtth/agent-quant-stock-invest, mirror29/inalpha, anxxos/sp500-prediction-sentiment-xgboost, sachahuberty/Portfolio-Optimization-Machine-Learning. Only: does any report out-of-sample results after costs with a leakage-safe split (purged or walk-forward), and is any feature usable as a filter on intraday breakouts?"
-    searches: 12
-    focus: "Per repo: URL, licence, verdict in 2-3 lines; most will be 'nothing': say so and move on"
+    focus: "Per source: the level rule, the trade (fade or break), the market and period, trades, results with costs, a placebo or random-level control; code with licence"

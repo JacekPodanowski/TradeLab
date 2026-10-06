@@ -3,9 +3,9 @@
 XTIUSD on EIA Wednesdays, the 10:30-11:00 move continues into the afternoon (timing). Claim: with the detected side, 0.3 ATR within 3h.
 Tracks: XTIUSD × M30. Tested 2026-10-06, period 2016-04 .. 2026-04 (the 6-month holdout untouched).
 
-**Verdict:** rejected: moves the other way: excess -0.23 R (q 0.000); the inverse xtiusd_eia_day_last_half_hour_inverse: rejected
+**Verdict:** rejected: no edge: excess -0.06 R, 90% CI top -0.01 < 0.1; as a trade -0.33R after costs on 239
 
-**Claim warning:** random bars reach the 0.3-ATR target first 63% of the time (> 60%): a wider target makes it a real claim.
+**Claim warning:** random bars reach the 0.3-ATR target first 76% of the time (> 60%): a wider target makes it a real claim.
 
 ## Event study
 
@@ -13,22 +13,28 @@ Excess = the claim as a trade (entry at the next bar's open, 1-ATR stop, target 
 
 | group | events | days | excess R | 90% CI | p |
 |---|---|---|---|---|---|
-| **all** | 299 | 299 | -0.227 | [-0.289, -0.165] | 0.0000 |
-| high | 93 | 93 | -0.158 | [-0.270, -0.045] | 0.0220 |
-| low | 114 | 114 | -0.254 | [-0.354, -0.154] | 0.0001 |
-| mid | 92 | 92 | -0.264 | [-0.376, -0.152] | 0.0002 |
-| long | 143 | 143 | -0.155 | [-0.245, -0.065] | 0.0050 |
-| short | 156 | 156 | -0.293 | [-0.378, -0.208] | 0.0000 |
-| 1st half | 149 | 149 | -0.255 | [-0.343, -0.168] | 0.0000 |
-| 2nd half | 150 | 150 | -0.198 | [-0.286, -0.111] | 0.0003 |
-| XTIUSD@M30 | 299 | 299 | -0.227 | [-0.289, -0.165] | 0.0000 |
+| **all** | 299 | 299 | -0.064 | [-0.120, -0.007] | 0.0647 |
+| high | 93 | 93 | -0.045 | [-0.147, +0.056] | 0.4607 |
+| low | 114 | 114 | -0.123 | [-0.219, -0.027] | 0.0361 |
+| mid | 92 | 92 | -0.009 | [-0.107, +0.089] | 0.8803 |
+| long | 143 | 143 | -0.010 | [-0.088, +0.068] | 0.8336 |
+| short | 156 | 156 | -0.113 | [-0.195, -0.031] | 0.0240 |
+| 1st half | 149 | 149 | -0.117 | [-0.201, -0.034] | 0.0213 |
+| 2nd half | 150 | 150 | -0.010 | [-0.087, +0.066] | 0.8244 |
+| XTIUSD@M30 | 299 | 299 | -0.064 | [-0.120, -0.007] | 0.0647 |
 
-Target before stop: 46% of events vs 63% baseline (excess -0.175, 90% CI [-0.222, -0.127]).
-FDR: p 0.0000, BH q 0.0000 over 113 tests (every formation ever tested, the untested at p = 1).
+Target before stop: 71% of events vs 76% baseline (excess -0.049, 90% CI [-0.093, -0.005]).
+FDR: p 0.0647, BH q - over 124 tests (every formation ever tested, the untested at p = 1).
 Detected on 299 bars of 102331; 299 events after the no-overlap rule.
 
 ## Mini-backtest
 
-Not run for this claim: the market moves the other way. The inverse was tested as a trade: [xtiusd_eia_day_last_half_hour_inverse](xtiusd_eia_day_last_half_hour_inverse.md) (rejected).
+A screen (the event study passed no FDR edge, so this adds no test): what the claim earns as a trade; a 90% interval wholly below 0 rejects the formation.
 
-_Run time 14 s._
+The claim as a trade (1-ATR stop, target 0.3 ATR, closed at the horizon), after costs: 239 trades, E -0.331R, 90% CI [-0.405, -0.258], PF 0.29, total -79.2R.
+
+| track | trades | R | PF | skipped | data |
+|---|---|---|---|---|---|
+| XTIUSD@M30 | 239 | -79.2 | 0.286 | 61 | 15 of 120 months without bars (2016-04 .. 2017-06); 1 thin months (2017-07) |
+
+_Run time 11 s._

@@ -355,6 +355,31 @@ def price_at(s, time, day_offset=0, field="close", timezone="UTC"):
     return {"value": np.array(out, dtype=np.float64)}
 
 
+def tod_mean(s, source="volume", days=20, timezone="UTC"):
+    """The mean of `source` at this bar's time of day (its local open minute) over the last `days` earlier days
+    that had a bar at that minute; today's bar is not in it. NaN until `days` such days exist. "Is the volume
+    quiet for this time of day?" = `volume < 0.6 * tvol` (the JPN225 Quiet Drift EA, free inbox 2026-10-06)."""
+    n = _int(days, "days")
+    lt = s.open_local(timezone)
+    val = np.asarray(globals()["source"](s, source), dtype=np.float64).tolist()
+    hist: dict[int, list[float]] = {}                   # minute of day -> the last n values (earlier days)
+    last_day: dict[int, int] = {}
+    out = [NAN] * len(s)
+    for i, (d, m) in enumerate(zip(lt.day.tolist(), lt.minute.tolist())):
+        h = hist.setdefault(m, [])
+        if len(h) == n:
+            out[i] = sum(h) / n
+        if val[i] == val[i]:
+            if last_day.get(m) == d and h:              # a second bar at this minute on one day: keep the last
+                h[-1] = val[i]
+            else:
+                h.append(val[i])
+                last_day[m] = d
+                if len(h) > n:
+                    del h[0]
+    return {"value": np.array(out, dtype=np.float64)}
+
+
 def stdev(s, source="close", length=20):
     return {"value": stdev_(globals()["source"](s, source), _int(length, "length"))}
 
@@ -544,7 +569,7 @@ LIBRARY = {
     "vwap": (vwap, ["value", "upper1", "lower1", "upper2", "lower2"], True),
     "session_range": (session_range, ["high", "low", "mid", "size", "open", "close", "complete", "just_completed"], True),
     "prev_day": (prev_day, ["open", "high", "low", "close", "mid", "range"], True),
-    "price_at": (price_at, ["value"], True),
+    "price_at": (price_at, ["value"], True), "tod_mean": (tod_mean, ["value"], True),
     "stdev": (stdev, ["value"], False), "zscore": (zscore, ["value"], False), "roc": (roc, ["value"], False),
     "highest": (highest, ["value"], False), "lowest": (lowest, ["value"], False),
     "sr_levels": (sr_levels, ["support", "resistance", "support_touches", "resistance_touches", "support_age",

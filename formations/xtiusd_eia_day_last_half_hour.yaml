@@ -26,17 +26,25 @@ claim: {horizon: "3h", direction: with, move_atr: 0.3}
 status: rejected
 results:
   tested: '2026-10-06'
-  study_v: 3
+  study_v: 4
   period: 2016-04 .. 2026-04
   events: 299
-  excess_r: -0.227
-  ci: [-0.289, -0.165]
-  p: 0.0
-  q: 0.0
-  hit: 0.458
-  baseline_hit: 0.633
-  warnings: ['random bars reach the 0.3-ATR target first 63% of the time (> 60%): a wider target makes it a real
+  excess_r: -0.064
+  ci: [-0.12, -0.007]
+  p: 0.06474
+  q: null
+  hit: 0.706
+  baseline_hit: 0.755
+  warnings: ['random bars reach the 0.3-ATR target first 76% of the time (> 60%): a wider target makes it a real
       claim']
-  why: 'moves the other way: excess -0.23 R (q 0.000); the inverse xtiusd_eia_day_last_half_hour_inverse: rejected'
+  backtest:
+    trades: 239
+    e_r: -0.331
+    ci: [-0.405, -0.258]
+    pf: 0.29
+    total_r: -79.2
+    cost_atr: 0.264
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.06 R, 90% CI top -0.01 < 0.1; as a trade -0.33R after costs on 239'
   report: results/formations/xtiusd_eia_day_last_half_hour.md
-  inverse: {id: xtiusd_eia_day_last_half_hour_inverse, status: rejected, file: formations/xtiusd_eia_day_last_half_hour_inverse.yaml}

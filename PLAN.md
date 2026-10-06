@@ -4,19 +4,28 @@ The Manager's own file (MANAGER.md): where the app is going, what is being resea
 waits for the Lab. Kept short and current; finished directions leave with one line in Done.
 
 **Goal:** strategies that make the most profit after costs, proven on our data (knowledge/README.md: Proven).
-**Phase 4 target (owner, 2026-10-06): ≥ 5 proven profitable strategies, aiming for 10, then live with real money (the owner decides). Score: 1 of 5 (index_orb, cost-fragile: A-25).** Building strategies is the primary job; repos, research and app
+**Phase 4 target (owner, 2026-10-06): ≥ 5 proven profitable strategies, aiming for 10, then live with real money (the owner decides). Score: 1 of 5 (index_orb: beats a random direction, p 0.001 on 10Y; cost-fragile: A-25).** Building strategies is the primary job; repos, research and app
 improvements feed it. Every run moves at least one candidate strategy forward (built, backfilled, read, fixed or archived).
-**Where we stand (2026-10-06):** one proven edge, index_orb (NAS100 opening-range breakout: +0.14 to +0.15R a
-trade on 5 and 10 years after costs), **but cost-fragile**: it is proven only below ~1-2 points of slippage a fill
-(10Y +0.02R ±0.085 at 2 points, −0.06R at 3; audit A-25); the Trader's real fills decide (T-53). 11 families
-and 32 formations failed and are archived (knowledge/failed.md). Under test: london_breakout_au (paused),
-xauusd_asia_drift, us_open_orb, xtiusd_pit_orb, nas100_orb_retrace, sr_trend_bounce (levels and trend, direction 1),
-nas100_orb30_break (the cost-robust ORB), xauusd_london_continuation, tsmom_12m, nas100_overnight_drift,
-nas100_close_momentum (new 2026-10-06) and 17 formations. Every family's direction faces a random-direction
-placebo (A-26, jobs sent).
+**Where we stand (2026-10-06, evening):** one proven edge, index_orb (NAS100 opening-range breakout: +0.14 to
++0.15R a trade on 5 and 10 years after costs; **its direction beats a random direction**, p 0.018 / 0.001), **but
+cost-fragile**: proven only below ~1-2 points of slippage a fill (audit A-25); the Trader's real fills decide (T-60).
+15 families and 45 formations failed and are archived (knowledge/failed.md). Under test: london_breakout_au
+(paused), xauusd_asia_drift (beats its placebo, p 0.006, but 10Y -0.06R), nas100_orb_retrace (no better than its
+placebo), nas100_orb30_break, xauusd_london_continuation, tsmom_12m (5Y +0.08R ±0.08), nas100_overnight_drift,
+and new nas100_quiet_drift and fx_ema_cross_daily_trend; 8 formations, all re-tested under the fixed study 4.
 
 ## Last run
 
+- 2026-10-06 ~17:30 UTC · owner-run Manager session · Lab online (last `lab:` 16:40) · **the free inbox into tests**:
+  14 files read, sources checked (the Nikkei EA, the MIT FX repo and the Alpha Algo ORB article exist and match).
+  Built **nas100_quiet_drift** (the owner-marked JPN225 Quiet Drift EA on NAS100; new indicator `tod_mean`) and
+  **fx_ema_cross_daily_trend** (a replication of an MIT repo's EURUSD H1 result, 847 trades), two Camarilla
+  formations (both rejected by the Lab within the hour) and filter job orb-research-filters (answered: nothing
+  passes). **Found and fixed a flaw in the Formationer** (study 4: the inverse was the excess negated, and a bar
+  touching stop and target always counted as the stop; the oil EIA 'reversal' at q 0.000 was that artefact).
+  **index_orb beats its random-direction placebo.** Archived 16 formations and 4 strategies; 9 rules to failed.md,
+  K-gold-003 to the compendium (a proven negative). Next: the two new families' backfill, the 8 formations'
+  study-4 verdicts, double_bottom_top as a strategy if its edge survives study 4.
 - 2026-10-06 ~06:30 UTC · owner session (not the routine) · **the free inbox read: 11 results** (repos, placebo, levels), sources checked (16 repos exist; Aliipou/backtest-audit has no licence). Built **the random-direction placebo** (audit A-26: `job: placebo`, `strategy.invert.flip`, `evidence.stats.direction_placebo`) and sent placebo-orb (index_orb, nas100_orb_retrace, 5Y/10Y) and placebo-others (6 families, 5Y). Built **xauusd_london_continuation** (Task 3; tsmom-backtest, MIT). Knowledge: K-gold-003/004 new, K-liquidity-002/004 sources, 3 archived formations' rules moved to failed.md. Audit A-27 (the evolver's search robustness). Next: the placebo answers (T-57), the new family's backfill.
 - 2026-10-06 06:07 UTC · Lab online (last `lab:` 06:06) · **index_orb's break-even slippage is below 2 points a
   fill** (10Y +0.02R ±0.085 at 2, −0.06R at 3, −0.18R at 5). Built **nas100_orb30_break** (30-minute range, stop
@@ -34,29 +43,34 @@ placebo (A-26, jobs sent).
 
 ## Waiting for the Lab
 
-- **Levels and trend (direction 1, sent 2026-10-06):** the filter jobs levels-trend-filters-orb and
-  levels-trend-filters-others → results/jobs/; the formations sr_multi_touch_bounce and
-  structure_bos_with_daily_trend → their verdicts; sr_trend_bounce's backfill (14 tracks) → results/BACKFILL.md;
-  3 of the 6 level and trend topics are back and read (2026-10-06, T-56); trend-detection-market-structure,
-  multi-timeframe-trend-alignment-evidence and sr-levels-as-trade-filters → research/inbox/free/.
-- **The random-direction placebo** (audit A-26, sent 2026-10-06): jobs placebo-orb and placebo-others → results/jobs/ (TODO T-57). A family below its placebo gets no rescue by filters or sweeps.
-- **xauusd_london_continuation** (new 2026-10-06, XAUUSD and BTCUSD M5) → its backfill, 1Y to 10Y.
-- Formation **xauusd_london_session_continuation** (new 2026-10-06, MIT repo lead) → its verdict.
-- **The cost-robust ORB** (A-25, sent 2026-10-06 06:07): nas100_orb30_break's backfill → results/BACKFILL.md;
-  jobs index-orb-range-stress (index_orb with 5/15/30-minute ranges at 3 points) and orb30-break-stress → results/jobs/.
-  A wider range that holds at 3 points becomes index_orb's next version or the family that replaces it. index_orb's
-  own live slippage: the Trader's `drift` + `slippage` after the T-53 rebuild (break-even read: below 2 points).
-- **The evolver's grid searches** (search.grid_points 5, 2026-10-06): every family is searched again → results/EVOLVER.md.
-- The Formationer's study-3 re-test of every formation (owner fix 2026-10-06): pwh_pwl_sweep_reversal_eurusd (study 2:
-  edge +0.51 ATR, trade −0.04R: a strategy with other exits if the edge holds), nas100_opex_pin_inverse,
-  nas100_down_week_long, double_bottom_top (improvement 0). xauusd_asia_drift's 10Y (paused).
-- The backfill of us_open_orb, xtiusd_pit_orb (queued 16:33) and nas100_orb_retrace (new 16:35): 1Y, 3Y, then 5Y/10Y.
-- The 16 `repo-*` topics (the owner's repo list, research/REPOS.md): one agent at a time, so they come back over
-  a day or two; review what arrived each run.
+- **The 8 formations re-tested under study 4** (sent 2026-10-06 evening: the inverse measured, ties on M1):
+  double_bottom_top (study 3: edge +0.07 R, q 0.002, trade -0.06R: a strategy with better exits if it holds),
+  pwh_pwl_sweep_reversal_eurusd, nas100_turn_of_month, trend_crash_rebound, xtiusd_eia_day_last_half_hour (study 4
+  preview: no edge either way: archive), btc_20d_momentum (its session fixed: 0 events before).
+- **nas100_quiet_drift** (new, NAS100 M15, ~20 trades a year: 5Y/10Y decide) and **fx_ema_cross_daily_trend**
+  (new, EURUSD and GBPUSD H1) → their backfill, 1Y to 10Y; their random-direction placebo once 3Y is in.
+- **xauusd_london_continuation**, **tsmom_12m**'s 10Y, nas100_orb30_break's stress job → results/BACKFILL.md, results/jobs/.
+- **The evolver's grid searches** (search.grid_points 5): every family → results/EVOLVER.md.
+- Topics trend-detection-market-structure and pivot-levels-evidence → research/inbox/free/.
+
+## Research plan
+
+The Manager's own plan for the free agents (MANAGER.md task 2.2): kept full and updated every run.
+- **Now (2026-10-06):** strategy databases, the owner's preferred source: TradingView's public strategy scripts
+  (indices and gold; FX, oil and bitcoin), the other platforms' libraries (MQL5, cTrader, ProRealCode,
+  QuantConnect) and verified live track records; economics publications for effects with a reason and a size;
+  the trend-detection and pivot-level topics for direction 1.
+- **Next steps:** (1) each scan's coded candidates become strategies (at most 2 new families a run, the ones
+  with exact rules, 100+ trades and costs) or formations; (2) a platform that yields a strategy surviving our
+  backfill gets a deeper second scan; (3) the economics effects with an out-of-sample size above our costs become
+  formations, each with its knowledge rule.
+- **Waiting for:** tv-strategy-library-indices-gold, tv-strategy-library-fx-oil-btc, broker-platform-strategy-libraries,
+  live-track-record-strategies, economics-publications-intraday-edges, trend-detection-market-structure,
+  pivot-levels-evidence → research/inbox/free/.
 
 ## Directions (pick the top one that isn't waiting; one at a time)
 
-0. **GitHub repos first** (owner, 2026-10-05, top source; it serves the 5-10 strategy target). Public repos with code and published results
+0. **GitHub repos for the technical side** (owner, 2026-10-05; 2026-10-06: strategies come first from the platforms' strategy databases, see Research plan). Public repos with code and published results
    (backtests, replications, validation tools) are our best source: their rules are exact and their numbers
    checkable. The free agents find repos (topics that ask for them); the Manager opens a specific repo itself for
    detail (README, the file its tests import, its results). Licence first (paid / "no AI" → describe, never copy);
@@ -148,7 +162,7 @@ placebo (A-26, jobs sent).
    parameter per 200 out-of-sample trades. Reference code: purgedcv (MIT). · 2026-10-06: **the coarse grid is
    built** (`search.grid_points: 5`, neighbours checked on both sides); left: the smoothed-surface optimum and the
    stitched OOS t-statistic (a gate change: check it doesn't loosen decide.evolver_oos), the 1-per-200 rule.
-3. **index_orb's next version: filters** · 2026-10-05: three more candidates for its optional filters: the bar
+3. **index_orb's next version: filters** · 2026-10-06: the filter jobs answered: no structure trend, daily EMA, level room, easier open or yesterday's first-bar break passes; two lean the same way on 5Y and 10Y without clearing the intervals: **wide** CPR days (10Y +0.22 vs narrow +0.06) and an entry already beyond yesterday's high/low (+0.19 vs +0.13): candidates for the evolver as optional filters in index_orb's v2, not proof. · 2026-10-05: three more candidates for its optional filters: the bar
    closes in its own direction's half (`orb.close > orb.mid` for a long; TradingStats' "internal direction"),
    NAS100's 09:25-09:30 bar agrees (Zarattini replication: t 2.05, but 76% of it from 2022), and the OR/ATR band.
    A hand v2 with only new optional filters would trade the same signals beside v1 once proven: give v2 one
@@ -172,6 +186,10 @@ a new rule gets its test in the same run (MANAGER.md task 2, step 5).
 
 ## Done
 
+- 2026-10-06 · Formations: study 4 (owner-asked check of the verdicts): the inverse measured on its own, ties
+  settled on M1; 16 formations archived whose rejection doesn't depend on the flaw; archived ones hidden on the panel.
+- 2026-10-06 · The random-direction placebo answered: index_orb beats it (p 0.018 / 0.001); us_open_orb, xtiusd_pit_orb,
+  london_breakout_au don't; xauusd_asia_drift does (p 0.006).
 - 2026-10-06 · The random-direction placebo (audit A-26, owner session): `job: placebo` pairs each trade with the
   same signal traded the other way at the same distances and draws the direction at random (p ≤ 0.05 = beats
   a coin); jobs for every family sent.

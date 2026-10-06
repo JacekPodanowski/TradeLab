@@ -3,7 +3,7 @@
 Previous-week high/low sweep and reversal, EURUSD only (reversal). Claim: with the detected side, 1.5 ATR within 2d.
 Tracks: EURUSD × H1. Tested 2026-10-06, period 2016-04 .. 2026-04 (the 6-month holdout untouched).
 
-**Verdict:** needs_more_data: inconclusive: excess +0.07 R, q 0.394; as a trade -0.04R after costs on 1201
+**Verdict:** needs_more_data: inconclusive: excess +0.07 R, q 0.403; as a trade -0.04R after costs on 1201
 
 ## Event study
 
@@ -11,19 +11,19 @@ Excess = the claim as a trade (entry at the next bar's open, 1-ATR stop, target 
 
 | group | events | days | excess R | 90% CI | p |
 |---|---|---|---|---|---|
-| **all** | 619 | 615 | +0.074 | [-0.006, +0.154] | 0.1297 |
-| high | 230 | 228 | -0.023 | [-0.152, +0.107] | 0.7739 |
-| low | 180 | 180 | +0.071 | [-0.080, +0.223] | 0.4360 |
-| mid | 209 | 209 | +0.182 | [+0.043, +0.321] | 0.0315 |
-| long | 330 | 330 | +0.024 | [-0.086, +0.133] | 0.7214 |
-| short | 289 | 289 | +0.131 | [+0.013, +0.250] | 0.0692 |
-| 1st half | 309 | 306 | +0.023 | [-0.090, +0.135] | 0.7402 |
-| 2nd half | 310 | 309 | +0.125 | [+0.010, +0.239] | 0.0730 |
-| EURUSD@H1 | 619 | 615 | +0.074 | [-0.006, +0.154] | 0.1297 |
+| **all** | 619 | 615 | +0.071 | [-0.009, +0.152] | 0.1439 |
+| high | 230 | 228 | -0.016 | [-0.146, +0.114] | 0.8396 |
+| low | 180 | 180 | +0.053 | [-0.098, +0.205] | 0.5613 |
+| mid | 209 | 209 | +0.183 | [+0.044, +0.322] | 0.0308 |
+| long | 330 | 330 | +0.028 | [-0.082, +0.138] | 0.6736 |
+| short | 289 | 289 | +0.121 | [+0.002, +0.239] | 0.0943 |
+| 1st half | 309 | 306 | +0.019 | [-0.093, +0.132] | 0.7763 |
+| 2nd half | 310 | 309 | +0.123 | [+0.008, +0.238] | 0.0775 |
+| EURUSD@H1 | 619 | 615 | +0.071 | [-0.009, +0.152] | 0.1439 |
 
-Target before stop: 41% of events vs 37% baseline (excess +0.036, 90% CI [+0.003, +0.068]).
-FDR: p 0.1297, BH q 0.3938 over 112 tests (every formation ever tested, the untested at p = 1).
-Detected on 1449 bars of 65545; 619 events after the no-overlap rule.
+Target before stop: 41% of events vs 38% baseline (excess +0.035, 90% CI [+0.002, +0.067]).
+FDR: p 0.1439, BH q 0.4031 over 122 tests (every formation ever tested, the untested at p = 1).
+Detected on 1449 bars of 66361; 619 events after the no-overlap rule.
 
 ## Mini-backtest
 
@@ -35,4 +35,4 @@ The claim as a trade (1-ATR stop, target 1.5 ATR, closed at the horizon), after 
 |---|---|---|---|---|---|
 | EURUSD@H1 | 1201 | -43.4 | 0.94 | 0 | ok |
 
-_Run time 12 s._
+_Run time 16 s._

@@ -103,7 +103,7 @@ A card grid, one card per family: name, `GENERAL` / `ADJUSTED` badge, descriptio
 
 ### Formations
 
-The patterns under test (owner, 2026-10-06), one row each like Strategies, best first (confirmed, then needs more data, then testing and untested, then rejected; within each the largest excess). Data: `formations/*.yaml` (the Formationer writes each verdict into its file) and `formations/archive/`; this page works in fixture mode too (`lab_pages.formations_ctx`).
+The patterns under test (owner, 2026-10-06), one row each like Strategies, best first (confirmed, then needs more data, then testing and untested, then rejected; within each the largest excess). Data: `formations/*.yaml` (the Formationer writes each verdict into its file) (archived formations are not shown, owner 2026-10-06: they are in `formations/archive/` and knowledge/failed.md); this page works in fixture mode too (`lab_pages.formations_ctx`).
 
 | Column | Shows |
 |---|---|
@@ -113,7 +113,7 @@ The patterns under test (owner, 2026-10-06), one row each like Strategies, best 
 | After costs | the claim traded through the backtester: R per trade and trades; `screen` when it had no FDR edge |
 | Next | what MANAGER.md task 1 step 6 does with it: build a strategy · strategy: better exits · strategy test · watch: strategy or archive · more symbols or timeframes · archive · re-test queued · test queued / testing now |
 
-A row opens to the description, the verdict line, the claim warnings, the claim (target, stop, horizon), the target hit rate against random bars, the source, and the after-costs table (with the cost-aware bracket when it ran). Under the list, **Archived (n)** folds out the archived formations with their events, excess and why.
+A row opens to the description, the verdict line, the claim warnings, the claim (target, stop, horizon), the target hit rate against random bars, the source, and the after-costs table (with the cost-aware bracket when it ran).
 
 ### Trades
 

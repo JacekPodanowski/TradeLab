@@ -111,13 +111,23 @@ def test_indicator_reference_values():
 def test_no_indicator_looks_ahead(fn):
     s = bars(900)
     args = {"session_range": {"start": "08:00", "end": "10:00"}, "price_at": {"time": "10:00", "day_offset": -1},
-            "vwap": {"anchor": "00:00"}}.get(fn, {})
+            "vwap": {"anchor": "00:00"}, "tod_mean": {"days": 2}}.get(fn, {})
     full = I.LIBRARY[fn][0](s, **args)
     cut = 500
     part = I.LIBRARY[fn][0](s.slice(cut), **args)
     for out, v in full.items():
         assert v.dtype == np.float64, out
         np.testing.assert_array_equal(v[:cut], part[out], err_msg=f"{fn}.{out} changed when later bars were added")
+
+
+def test_tod_mean_averages_the_same_minute_on_earlier_days_only():
+    day = 288                                                                  # M5 bars a day
+    vol = np.arange(4 * day, dtype=np.float64)
+    s = BarSeries.from_arrays("M5", np.arange(4 * day) * 300, vol, vol, vol, vol, volume=vol)
+    v = I.tod_mean(s, days=2)["value"]
+    assert np.isnan(v[: 2 * day]).all()                                        # two earlier days needed
+    assert v[2 * day + 7] == (vol[7] + vol[day + 7]) / 2                       # days 1 and 2 at 00:35, not today
+    assert v[3 * day + 7] == (vol[day + 7] + vol[2 * day + 7]) / 2             # the window rolls
 
 
 def test_context_timeframes_use_only_closed_bars():
