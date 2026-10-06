@@ -48,6 +48,10 @@ done, what it waits for`.
 Handoffs from the Manager (a test that looks wrong, a failure with a plausible fix, a repo to take, an owner's
 finding that is a strategy idea), one line each; the Inventor removes what it took.
 
+- 2026-10-06 · (owner session) **One losing period each, yours to investigate** (the archive rule, owner: 2 losing
+  periods = archived, 1 = the Inventor's): nas100_orb30_break (10Y -62.0R on 2,276; 3Y and 5Y +0.05/+0.06R),
+  nas100_orb_retrace (10Y -74.7R on 701), nas100_overnight_drift (10Y -49.7R on 2,468), tsmom_12m (10Y -3.1R on
+  665). All four lose only on the oldest years: a regime change, or an edge that faded?
 
 ## For the Manager
 

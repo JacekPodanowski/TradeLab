@@ -43,8 +43,11 @@ A knowledge rule names its test (`**Tested by:** …`) and its answer is written
    `.venv/bin/tradelab …` and `.venv/bin/python -m pytest …`. You have no `.env`, no `data/`, no Docker: you
    read what the Lab publishes.
 3. **Is the Lab online?** The newest `lab:` commit (`git log -1 --grep '^lab:' --format=%cI`) against your last
-   run (PLAN.md → Last runs). **None since = the PC is off** (normal: nights, weekends). Note "Lab offline since
-   <time>", skip what needs new results, do the rest.
+   run (PLAN.md → Last runs). **None since = the PC is off.** Note "Lab offline since <time>" in your Last runs
+   line. **The Lab can be offline for many days** (owner, 2026-10-06: the PC is often off, for nights, weekends or
+   longer): that is normal, never a problem to report. Do what you can without new results and skip what needs
+   them; it waits in PLAN.md → Waiting for the Lab. The Lab is fast: when it comes back it catches up several
+   days of work in one day, so keep sending it work meanwhile.
 4. **The owner's findings first** (TODO.md → Owner's findings): for each bullet, answer it, fix it (small: CLAUDE.md
    task G), or make it a TODO.md task. One that is a strategy idea, or needs a tool built, goes to PLAN.md → For
    the Inventor. Then delete the bullet and add a History line by its title. Too big for the run: leave
@@ -75,13 +78,11 @@ Only with new Lab results since your last run (0.3).
    run (BACKFILL.md, EVOLVER.md, formations/INDEX.md, jobs/), numbers from the analyzer only, ≥ 100 trades to
    conclude.
 2. **Archive by the rules** (CLAUDE.md task F): `tradelab archive suggest` lists the candidates under
-   `strategies:` and `formations:`. **The rules** (owner, 2026-10-06): a family goes when, on ≥ 100 trades, its
-   3Y 90% interval is wholly below 0, **or both** its 5Y and 10Y intervals are (two long periods agreeing it
-   loses); a formation goes when it is `rejected` (and its inverse too, if it has one). `watch:` (a family with
-   one long period below 0): not archived by rule; one line in PLAN.md → For the Inventor, which keeps, changes
-   or drops it. `watch_formations:` (inconclusive on the full 10 years): the table in step 3. A family whose
-   intervals all still touch 0 is never archived by rule: it waits for trades, or the Inventor drops it. For each
-   candidate:
+   `strategies:` and `formations:`. **The rules** (owner, 2026-10-06): a family goes when it **lost money in 2
+   or more** of its backfill periods (1Y, 3Y, 5Y, 10Y: a total R below 0 on ≥ 100 trades), in every version; a
+   formation goes when it is `rejected` (and its inverse too, if it has one). `watch:` (a family with **one**
+   losing period): not archived; one line in PLAN.md → For the Inventor, which investigates it.
+   `watch_formations:` (inconclusive on the full 10 years): the table in step 3. For each candidate:
    - a family that PLAN.md → Inventions marks `iterating` → leave it, and note it for the Inventor;
    - a formation whose verdict **looks wrong** (zero events; the event study and the backtest far apart, more
      than the costs explain; a session or detection that can't fire) → don't archive: PLAN.md → For the Inventor;

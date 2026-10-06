@@ -22,3 +22,6 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-06 · **nas100_quiet_drift** · 5Y -0.11R/tr ±0.10 on 138, 10Y -0.10R/tr ±0.05 on 464: both long periods below 0
 - 2026-10-06 · **utbot_stc_h1** · 3Y -0.06R/tr ±0.05 on 2042 (10Y -0.06 ±0.03 on 6715): below 0 in every period
 - 2026-10-06 · **xauusd_london_continuation** · 5Y -0.04R/tr ±0.03 on 2590, 10Y -0.15R/tr ±0.02 on 4787: both long periods below 0
+- 2026-10-06 · **fx_ema_cross_daily_trend** · lost money in 2 periods: 1Y -0.2R on 106, 10Y -22.6R (-0.02R/tr ±0.07) on 981 (3Y +0.04, 5Y +0.04 ±0.11)
+- 2026-10-06 · **macd_rsi_stoch_daily_breakout** · lost money in 3 periods: 3Y -0.06R/tr ±0.13 on 166, 5Y -0.04 ±0.09 on 276, 10Y -0.01 ±0.07 on 481
+- 2026-10-06 · **xauusd_asia_drift** · lost money in 2 periods: 5Y -0.01R/tr ±0.05 on 1286, 10Y -0.06 ±0.04 on 2576 (beat its placebo, p 0.006, but doesn't pay over 10 years)

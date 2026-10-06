@@ -83,6 +83,12 @@ origin/main`), set up the tools (`python3.12 -m venv .venv && .venv/bin/pip inst
 check whether the Lab is online (the newest `lab:` commit against PLAN.md → Last runs). Read PLAN.md, and
 **PLAN.md → For the Inventor** (what the Manager handed you). Don't touch a TODO.md slot marked `· WORKING`.
 
+**The Lab can be offline for many days** (owner, 2026-10-06: the PC is often off, for nights, weekends or
+longer): that is normal, never a problem to report. Do what you can without new results and skip what needs
+them; it waits in PLAN.md → Waiting for the Lab. The Lab is fast: when it comes back it catches up several
+days of work in one day, so keep sending it work meanwhile. An offline Lab is a good run for inventing: build
+the next ideas, they queue up for it.
+
 ### 1 · Read what your inventions brought back
 
 For every item in PLAN.md → **Inventions** that waits for the Lab: its backfill (BACKFILL.md, backtests.csv),

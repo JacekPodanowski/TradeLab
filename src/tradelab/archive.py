@@ -28,8 +28,10 @@ from pathlib import Path
 import yaml
 
 ROW = re.compile(r"^\| (?P<fam>[a-z0-9_]+)@v(?P<v>\d+) \|(?P<cells>.*)\|\s*$")
-CELL = re.compile(r"(?P<n>\d+)tr \((?P<m>[+-]?\d+\.\d+)R/tr ±(?P<h>\d+\.\d+)\)")
+CELL = re.compile(r"(?P<t>[+-]?\d+\.\d+)R (?P<n>\d+)tr \((?P<m>[+-]?\d+\.\d+)R/tr ±(?P<h>\d+\.\d+)\)")
 MIN_TRADES = 100
+PERIODS = ("1Y", "3Y", "5Y", "10Y")
+NEGATIVE_TO_ARCHIVE = 2        # owner, 2026-10-06: 2+ losing periods = archived; 1 = the Inventor investigates
 
 
 class ArchiveError(RuntimeError):
@@ -174,10 +176,10 @@ def _status(p: Path) -> str | None:
 
 def suggest(root: Path) -> dict[str, list[tuple[str, str]]]:
     """{"strategies": [(family, why)], "formations": [(id, why)], "watch": [(family, why)],
-    "watch_formations": [(id, why)]}: what the rules say should be archived. A family goes when its 3Y interval
-    (>= 100 trades) is wholly below 0, or when **both** its 5Y and its 10Y intervals (>= 100 trades each) are
-    (owner, 2026-10-06: two long periods agreeing it loses outweigh a 3Y interval that still touches 0);
-    "watch" (not a rule, for the Manager's judgement) = a family with only one of 5Y / 10Y wholly below 0;
+    "watch_formations": [(id, why)]}: what the rules say should be archived. A family goes when it lost money
+    (a total R below 0 on >= 100 trades) in NEGATIVE_TO_ARCHIVE or more of its backfill periods 1Y / 3Y / 5Y / 10Y,
+    every version of it (owner, 2026-10-06); "watch" = a family with one losing period: not archived, the Inventor
+    investigates it;
     "watch_formations" (the same) = a formation the current study left inconclusive on the full period with
     >= 100 events: no more data is coming, so it becomes a strategy or leaves (MANAGER.md task 1, step 6)."""
     from .formations.study import STUDY_V
@@ -196,39 +198,28 @@ def suggest(root: Path) -> dict[str, list[tuple[str, str]]]:
                     and str(res.get("why", "")).startswith("inconclusive")):
                 out["watch_formations"].append((p.stem, res["why"]))
     bf = root / "results" / "BACKFILL.md"
-    rows: dict[str, list[str]] = {}
-    longer: dict[str, list[str]] = {}
+    rows: dict[str, list[list[str]]] = {}                   # family -> one list of period cells per version
     for line in (bf.read_text(encoding="utf-8").splitlines() if bf.exists() else []):
         m = ROW.match(line)
         if m:
-            cells = [c.strip() for c in m["cells"].split("|")]
-            if len(cells) >= 2:
-                rows.setdefault(m["fam"], []).append(cells[1])          # the 3Y column
-                longer.setdefault(m["fam"], []).extend(
-                    f"{per} {c}" for per, c in zip(("5Y", "10Y"), cells[2:4]))
+            rows.setdefault(m["fam"], []).append([c.strip() for c in m["cells"].split("|")])
         elif line.startswith("## "):
             if rows:
                 break                                                    # only the first table
-    for fam, cells in rows.items():
+    for fam, versions in rows.items():
         if not (root / "strategies" / fam).is_dir():
             continue
-        whys = []
-        for c in cells:
-            m = CELL.search(c)
-            if not m or int(m["n"]) < MIN_TRADES or float(m["m"]) + float(m["h"]) >= 0:
-                break
-            whys.append(f"3Y {m['m']}R/tr ±{m['h']} on {m['n']} trades")
-        else:
-            if whys:
-                out["strategies"].append((fam, "; ".join(whys) + ": the 90% interval is below 0"))
-                continue
-        below = []
-        for c in longer.get(fam, []):
-            m = CELL.search(c)
-            if m and int(m["n"]) >= MIN_TRADES and float(m["m"]) + float(m["h"]) < 0:
-                below.append(f"{c.split()[0]} {m['m']}R/tr ±{m['h']} on {m['n']} trades")
-        if {b.split()[0] for b in below} >= {"5Y", "10Y"}:
-            out["strategies"].append((fam, "; ".join(below) + ": the 90% interval is below 0 on both long periods"))
-        elif below:
-            out["watch"].append((fam, "; ".join(below) + ": below 0 on one long period only"))
+        losing = []                                                      # per version: its losing periods
+        for cells in versions:
+            lost = []
+            for per, c in zip(PERIODS, cells):
+                m = CELL.search(c)
+                if m and int(m["n"]) >= MIN_TRADES and float(m["t"]) < 0:
+                    lost.append(f"{per} {m['t']}R ({m['m']}R/tr ±{m['h']}) on {m['n']} trades")
+            losing.append(lost)
+        if all(len(lost) >= NEGATIVE_TO_ARCHIVE for lost in losing):
+            out["strategies"].append((fam, "; ".join(losing[0]) + f": lost money in {len(losing[0])} periods"))
+        elif any(losing):
+            one = next(lost for lost in losing if lost)
+            out["watch"].append((fam, "; ".join(one) + ": one losing period, for the Inventor"))
     return out
