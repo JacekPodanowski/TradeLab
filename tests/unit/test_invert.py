@@ -196,6 +196,7 @@ def test_the_analyzer_lists_a_clear_losers_flip(tmp_path):
 
 
 def test_formations_pointing_the_other_way_are_listed_until_their_inverse_is_tested(tmp_path):
+    from tradelab.formations.study import STUDY_V
     (tmp_path / "control").mkdir()
     shutil.copy(ROOT / "control" / "evidence.yaml", tmp_path / "control" / "evidence.yaml")
     (tmp_path / "formations").mkdir()
@@ -204,7 +205,7 @@ def test_formations_pointing_the_other_way_are_listed_until_their_inverse_is_tes
             "old": {"events": 143, "excess_atr": -0.987, "ci95": [-1.653, -0.321]},           # before 2026-09-30
             "flat": {"events": 5000, "excess_atr": 0.01, "ci": [-0.02, 0.04]},
             "done": {"events": 143, "excess_atr": -0.987, "ci": [-1.653, -0.321], "inverse": {"id": "done_inverse"}},
-            "judged": {"events": 288, "excess_atr": -0.264, "ci": [-0.467, -0.061], "study_v": 2}}   # against: q too high
+            "judged": {"events": 288, "excess_atr": -0.264, "ci": [-0.467, -0.061], "study_v": STUDY_V}}   # against: q too high
     for fid, res in rows.items():
         (tmp_path / "formations" / f"{fid}.yaml").write_text(yaml.safe_dump({**base, "id": fid, "results": res}))
     (tmp_path / "formations" / "done_inverse.yaml").write_text(yaml.safe_dump(

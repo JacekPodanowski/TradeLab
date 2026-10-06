@@ -10,7 +10,7 @@ improvements feed it. Every run moves at least one candidate strategy forward (b
 trade on 5 and 10 years after costs), **but cost-fragile**: at 7 points of slippage a fill it loses (audit A-25);
 its break-even slippage is being measured. 9 textbook families and 23 formations failed and are archived
 (knowledge/failed.md). Under test: london_breakout_au (paused), btc_night_drift, xauusd_asia_drift, fx_post_fix_drift, us_open_orb, xtiusd_pit_orb,
-nas100_orb_retrace and 16 formations (25 archived).
+nas100_orb_retrace, sr_trend_bounce (new: levels and trend, direction 1) and 17 formations (31 archived).
 
 ## Last run
 
@@ -30,6 +30,10 @@ nas100_orb_retrace and 16 formations (25 archived).
 
 ## Waiting for the Lab
 
+- **Levels and trend (direction 1, sent 2026-10-06):** the filter jobs levels-trend-filters-orb and
+  levels-trend-filters-others → results/jobs/; the formations sr_multi_touch_bounce and
+  structure_bos_with_daily_trend → their verdicts; sr_trend_bounce's backfill (14 tracks) → results/BACKFILL.md;
+  the 6 level and trend topics (top of research/topics.yaml) → research/inbox/free/.
 - **index_orb's break-even slippage** (A-25): jobs index-orb-slippage-2, -3 and -5 (5Y and 10Y; sent 2026-10-06;
   -7 read: it loses) → results/jobs/. If it breaks even below ~3 points, index_orb's live slippage decides it:
   the Trader's `drift` + `slippage` after the T-53 rebuild.
@@ -38,8 +42,9 @@ nas100_orb_retrace and 16 formations (25 archived).
 - The first backtests of btc_night_drift, xauusd_asia_drift and fx_post_fix_drift on 5Y and 10Y, and the
   Formationer's verdicts on the 16 open formations.
 - The backfill of us_open_orb, xtiusd_pit_orb (queued 16:33) and nas100_orb_retrace (new 16:35): 1Y, 3Y, then 5Y/10Y.
-- 3 GitHub topics: github-gold-fx-intraday-repos (running), github-placebo-and-plateau-code,
-  validatedstrategies-orb-placebo (research/topics.yaml).
+- Back, waiting for review in research/inbox/free/ (topics removed 2026-10-06): github-gold-fx-intraday-repos,
+  github-placebo-and-plateau-code, validatedstrategies-orb-placebo, repo-purged-cv, repo-backtest-overfit,
+  repo-backtest-audit, repo-triple-barrier-meta-labeling.
 - The 16 `repo-*` topics (the owner's repo list, research/REPOS.md): one agent at a time, so they come back over
   a day or two; review what arrived each run.
 
@@ -63,18 +68,39 @@ nas100_orb_retrace and 16 formations (25 archived).
    strategy; task G sizes). ★ first: purged CV, backtest-overfit (PBO/DSR), backtest-audit, backtrader's and
    backtesting.py's fill rules, freqtrade's lookahead check. A repo whose part passed our tests becomes a
    **proven source** in REPOS.md. Done when every repo in REPOS.md is proven or dropped.
-1. **Support and resistance levels.** · 2026-10-05: the first results are weak (Osler's 1996-98 levels, practitioner
-   heuristics, an unfound "reach" table); the testable lead is Chung & Bellotti (arXiv 2101.07410): bounce
-   chance rises with prior touches and fades with age. Needs a level indicator (swing levels with a touch count
-   and age) before a formation: an app improvement. Volume-profile levels on CFD tick volume are suspect.
-   How do levels form (prior day, week, swing highs and lows, round
-   numbers, volume nodes), how often do they hold or break, and can a level make our entries better (index_orb
-   entries near a level, stops beyond one)? Research topics → a formation per level type → a strategy that
-   trades the best one.
+1. **Support and resistance levels, and the trend detectors** (owner, 2026-10-06: a level detector, a trend
+   detector for small and big trends by timeframe, a strategy on them, and whether they make our other
+   strategies better). Lead: Chung & Bellotti (arXiv 2101.07410): bounces rise with a level's touches and fade
+   with its age (Osler's FX levels weaker; volume-profile levels on CFD tick volume are suspect). In stages:
+   - **A · The detectors, v1 (done 2026-10-06):** `sr_levels` (swing pivots grouped into zones: support and
+     resistance with touches and age) and `structure` (the market-structure trend: the last break of a swing
+     point; the same detector on M15/H1 is the small trend, on H4/D1 the big one), built into the engine
+     (STRATEGY_FORMAT.md §3.5): exactly mirror-symmetric, no lookahead, a finite memory.
+   - **B · Do they hold at all?** Formations sr_multi_touch_bounce (a level touched 3+ times holds) and
+     structure_bos_with_daily_trend (an H1 break in the daily trend continues) → the Formationer's verdicts.
+     If levels don't beat random prices there, D gets no new versions until E brings a better detector.
+   - **C · Do they make our families better?** Filter jobs levels-trend-filters-orb (index_orb,
+     nas100_orb_retrace; 5Y and 10Y) and levels-trend-filters-others (the 6 other families; 5Y): the H4 trend
+     agrees, the daily trend agrees, room to the next tested H1 level → results/jobs/. A filter whose `+` beats
+     the base and whose `-` falls below it (100+ trades each, outside the intervals, 5Y and 10Y agree) becomes
+     that family's next version (one real change, its reason in the lineage); a filter that helps nowhere is
+     one line in knowledge/failed.md.
+   - **D · The strategy:** sr_trend_bounce v1 (a bounce off a level tested twice, in the big trend's direction;
+     M15 inside H4, H1 inside D1; all 7 symbols; stop beyond the level, 2R) → backfill 1Y to 10Y, then the
+     evolver (touches, target, buffer; optional filters: the small trend agrees, room to the next level, a
+     young level). Its learned context (touches, age, room) shows whether Chung & Bellotti's effect is there.
+   - **E · Detectors v2 from research:** the 6 topics at the top of research/topics.yaml (detection
+     algorithms, hold/break evidence, GitHub S/R backtests, trend detection, multi-timeframe alignment, levels
+     as filters). Candidates: other level types (prior day and week high/low, round numbers), zone width,
+     broken-level handling, a zigzag or efficiency-ratio trend. Each one tested as a new formation or filter
+     job before it goes into a strategy.
+   - Next: read B and C as they come back; D after its 3Y backfill; E as the topics return.
 2. **Fibonacci retracements and extensions.** Do 38.2 / 50 / 61.8% retracements of a measured swing hold more
    than other levels on our symbols? A formation first; worth a strategy only if it beats a random level.
+   (The swing points can now come from `structure`'s last_high / last_low.)
 3. **Market structure.** Higher highs and higher lows, breaks of structure, pullbacks within a trend on H1/H4,
-   entries on M15. A cleaner trend filter than the EMA ones that failed.
+   entries on M15. A cleaner trend filter than the EMA ones that failed. · 2026-10-06: the `structure`
+   detector is built and tested as a trend filter on every family (direction 1, stages B and C).
 4. **Make index_orb better and broader.** Its exits (target, time stop), a volatility filter, the same idea on
    other session opens (London for EURUSD/GBPUSD, the Tokyo open for USDJPY, the US open for XTIUSD and
    XAUUSD). Use research jobs (control/jobs/) for sweeps.
@@ -94,13 +120,12 @@ nas100_orb_retrace and 16 formations (25 archived).
 
 ## Next improvements (task G)
 
-0. **Formations → strategies, first pass** (owner, 2026-10-06; MANAGER.md task 1 step 6): of 19 verdicts, 16 sit
-   in needs_more_data. Build strategies on nas100_opex_pin_inverse (the only FDR edge, q 0.043; its plain trade
-   +0.05R spans 0: exits), nas100_down_week_long and double_bottom_top (intervals above 0, q ≈ 0.11). The ones
-   inconclusive on 10 years (interval spans 0: opening gap fill, EIA last half hour, three down days, EIA
-   continuation, weekend gap fill, month-end fix, PM auction, turn of month, Tokyo fix, turtle soup ORB fail;
-   asian_range_judas_swing, pwh_pwl_sweep_reversal, btc_overnight_10d_high borderline): the step 3 questions,
-   then archive what has no fix. A small app fix to go with it: `tradelab archive suggest` lists those too.
+0. **Formations → strategies, first pass** (owner, 2026-10-06; MANAGER.md task 1 step 6). The Formationer is
+   fixed (study 3, Done below), so every formation is re-tested by itself, now with an after-costs number each.
+   Next run: read the new verdicts; build strategies on nas100_opex_pin_inverse (its plain trade +0.05R spans 0:
+   exits), nas100_down_week_long and double_bottom_top if they still show an edge in R; archive what
+   `tradelab archive suggest` lists (rejected, and `watch_formations`: inconclusive on the full period) unless
+   another symbol, timeframe or session is a specific fix. New: pwh_pwl_sweep_reversal_eurusd (EURUSD only).
 1. **A random-direction placebo** (audit A-26): N seeded runs of a family with the direction drawn at random at the
    same entries; the real result's rank is its p-value. Medium: an engine option + a job kind `placebo`. Waits
    for github-placebo-and-plateau-code for the method.
@@ -153,6 +178,13 @@ formation that checks our cost model's assumptions against the bars.
 
 ## Done
 
+- 2026-10-06 · Level and trend detectors (direction 1 A, owner): `sr_levels` and `structure` in the engine;
+  the filter job kind (`job: filter`: +kept / -removed beside the base); sr_trend_bounce, 2 formations, 2 jobs;
+  the harvester runs topics in topics.yaml's order (top first).
+- 2026-10-06 · The Formationer fixed (study 3, owner): each event is the claim's trade in R against the same
+  trade on random bars (a placebo), so the rejection rule can fire; the after-costs backtest runs for every
+  formation (a screen; a sure loser is rejected); claim warnings; `archive suggest` lists the inconclusive ones;
+  4 flat formations archived (turtle soup, Tokyo fix, PM auction, month-end fix).
 - 2026-10-06 · The evolver's coarse grid (improvement 2, first half): each tune param tries 5 values over its range.
 - 2026-10-05 · Cost stress for research jobs (audit A-25): `costs:` in a job file, never cheaper than the model.
 

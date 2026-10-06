@@ -40,6 +40,21 @@ def test_suggest_follows_the_rules(tmp_path):
     assert [f for f, _ in s["strategies"]] == ["bad"]      # the interval of good reaches 0; gone has no folder
     assert [f for f, _ in s["formations"]] == ["f1"]       # the inverse of f2 is still open
     assert [(f, w.split(":")[0]) for f, w in s["watch"]] == [("good", "10Y -0.05R/tr ±0.02 on 2000 trades")]
+    assert s["watch_formations"] == []                    # f3 has no verdict from the current study
+
+
+def test_suggest_watches_a_formation_inconclusive_on_the_full_period(tmp_path):
+    from tradelab.formations.study import STUDY_V
+    root = _repo(tmp_path)
+    res = {"study_v": STUDY_V, "events": 900, "why": "inconclusive: excess +0.03 R, q 0.6"}
+    (root / "formations" / "f4.yaml").write_text(yaml.safe_dump({"id": "f4", "status": "needs_more_data",
+                                                                 "results": res}), encoding="utf-8")
+    (root / "formations" / "f5.yaml").write_text(yaml.safe_dump({"id": "f5", "status": "needs_more_data",   # too few
+                                                                 "results": {**res, "events": 40}}), encoding="utf-8")
+    old = {**res, "study_v": STUDY_V - 1}                                                   # waits for its re-test
+    (root / "formations" / "f6.yaml").write_text(yaml.safe_dump({"id": "f6", "status": "needs_more_data",
+                                                                 "results": old}), encoding="utf-8")
+    assert ar.suggest(root)["watch_formations"] == [("f4", res["why"])]
 
 
 def test_a_strategy_moves_with_its_reports_and_leaves_the_portfolio(tmp_path):

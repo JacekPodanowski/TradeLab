@@ -14,6 +14,10 @@ adds a line whenever a test fails (knowledge/README.md). The full files are in `
 - **K-volatility-003 · Compression comes before expansion, not before a direction** · tested by formation nr7_breakout, bb_keltner_squeeze_release → rejected · nr7_breakout: moves the other way: excess -0.02 ATR (q 0.001); the inverse nr7_breakout_inverse: rejected; bb_keltner_squeeze_release: no edge: excess +0.01 ATR, 90% CI top +0.04 < 0.1
 
 ## Formations
+- **A failed NY opening-range breakout reverses (turtle soup, NAS100)** · formation turtle_soup_orb_fail_nas100 → archived: flat, excess +0.00 ATR on 3,110 events, 90% CI [-0.10,+0.10], q 0.99 (2026-10-06)
+- **USDJPY rises into the 9:55 Tokyo fix, then gives it back** · formation usdjpy_tokyo_fix_reversal → archived: flat, excess +0.01 ATR on 1,063 days, q 0.97 (2026-10-06)
+- **Gold's LBMA PM auction: the first move continues** · formation gold_pm_auction_move → archived: flat, excess +0.03 ATR on 1,072 days, q 0.87, halves disagree (2026-10-06)
+- **Month-end London 4 pm fix reverses the pre-fix move** · formation month_end_fix_reversal → archived: flat, excess -0.05 ATR on 118 month-ends, q 0.86 (2026-10-06)
 - **The first 15 minutes after NFP set the direction (continuation)** · formation nfp_first15_continuation → rejected: no edge: excess -0.00 ATR on 192 events, 90% CI top +0.09 < 0.1; only the volatility shows (28% vs 18% reach 0.5 ATR) (2026-10-05)
 - **WTI rises into Friday's settlement** · formation xtiusd_friday_afternoon_long → rejected: no edge: excess +0.02 ATR on 439 Fridays, 90% CI top +0.04 < 0.1; 2nd half -0.02 (2026-10-05)
 - **Breakout of the previous day's high/low, retest holds** · formation breakout_retest_pd_level → rejected: no edge: excess -0.01 ATR, 90% CI top +0.06 < 0.1 (2026-10-03)

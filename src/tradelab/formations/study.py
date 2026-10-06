@@ -4,14 +4,21 @@ Per track (symbol x timeframe), on closed bars:
   1. Detection: the formation's `detect` in the strategy engine (spec.detect_doc), inside its session. An
      event is a bar where it is true; a later bar of the same side counts again only after the first one's
      horizon has passed, so the windows never overlap and one move is never counted twice.
-  2. The outcome of a bar i, in its ATR (the formation's `atr`, at the event), in the claimed direction:
-       fwd = the move from close[i] to the close of the last bar within the horizon
-       hit = the best price within the horizon reached `move_atr` (1 or 0)
+  2. The outcome of a bar i is the claim as a trade, in R before costs (study 3, owner 2026-10-06): entry at the
+     next bar's open, a STOP_ATR stop and a `move_atr` target (in the formation's `atr` at the event), closed at
+     the last bar within the horizon. A bar that touches both the stop and the target counts as the stop; a gap
+     through the stop fills at the open. So the outcome is bounded (-1 .. move_atr/STOP_ATR R, a little more on a
+     gap) whatever the horizon and timeframe: before it, the outcome was the drift to the horizon's close in the
+     bar's ATR, whose noise grew with the horizon (2 days on M15 = 192 bars), so no interval ever got narrow
+     enough to reject anything. Costs are the same for the event and its baseline, so they cancel in the excess;
+     the mini-backtest (run.py) judges the trade after costs.
+       r   = the trade's R;  hit = the target came before the stop (1 or 0)
   3. The baseline: bars of the same track at the same local hour and in the same volatility regime (the ATR's
      tercile among the same hour's bars of the previous REGIME_DAYS trading days: low / mid / high; only what a
      trader knew at that bar, I-013 / tools audit A-12; before 2026-10-01 it was the whole calendar year, a
      look-ahead), in the same direction. Up to
-     BASELINE_N of them, sampled with a fixed seed. An event's excess = its outcome - its stratum's mean.
+     BASELINE_N of them, sampled with a fixed seed, each traded the same way on the same side: the placebo
+     (random entries at the same time of day and volatility). An event's excess = its R - its stratum's mean R.
      Events whose stratum has fewer than MIN_BASE baseline bars are left out (counted).
   4. The events of every track are pooled: the mean excess, its standard error clustered by the event's UTC
      day (analyzer.stats: CR1, Student's t with days - 1 df), and the two-sided p-value.
@@ -38,7 +45,9 @@ BASELINE_N = 20_000        # baseline bars sampled per track
 MIN_BASE = 30              # a stratum needs this many baseline bars, or its events are left out
 SEED = 20260930
 REGIMES = ("low", "mid", "high")
-STUDY_V = 2                # 2 (I-013, 2026-10-01): the trailing regime; a verdict from an older study is tested again
+STUDY_V = 3                # 3 (2026-10-06): the outcome is the bracket trade in R; 2 (I-013): the trailing regime;
+                           # a verdict from an older study is tested again
+STOP_ATR = 1.0             # the event study's stop, in ATR: 1 R
 REGIME_DAYS = 60           # trading days of history a bar's regime is ranked in (the partner's TB-1 #18)
 REGIME_MIN = 20            # fewer earlier bars at that hour: no regime yet (the bar is left out)
 SIGN = {"long": 1.0, "short": -1.0}
@@ -48,8 +57,8 @@ SIGN = {"long": 1.0, "short": -1.0}
 class Events:
     """The events of one track, one row each."""
     track: str
-    excess: list = field(default_factory=list)       # fwd - baseline fwd, ATR
-    fwd: list = field(default_factory=list)
+    excess: list = field(default_factory=list)       # r - the baseline's mean r, R
+    fwd: list = field(default_factory=list)          # the trade's r, R (gross)
     hit: list = field(default_factory=list)          # 1/0
     base_hit: list = field(default_factory=list)     # the stratum's hit rate
     day: list = field(default_factory=list)          # UTC day number of the event (the cluster)
@@ -112,7 +121,7 @@ def study_track(f: dict, symbol: str, tf: str, data: dict[str, BarSeries], start
     ev = Events(f"{symbol}@{tf}", bars=n)
     if n < 3:
         return ev
-    ct, close, high, low = main.close_time, main.close, main.high, main.low
+    ct, close, high, low, opn = main.close_time, main.close, main.high, main.low, main.open
     atr = np.asarray(track.env.series["atr"], dtype=np.float64)
     dur, hb = horizon(f)
     if dur:
@@ -152,19 +161,17 @@ def study_track(f: dict, symbol: str, tf: str, data: dict[str, BarSeries], start
         pool = np.sort(np.random.default_rng(SEED).choice(pool, BASELINE_N, replace=False))
 
     def outcome(ix: np.ndarray, sgn: float) -> tuple[np.ndarray, np.ndarray]:
-        fwd = sgn * (close[end[ix]] - close[ix]) / atr[ix]
-        best = np.array([(high[i + 1:end[i] + 1].max() - close[i]) if sgn > 0 else (close[i] - low[i + 1:end[i] + 1].min())
-                         for i in ix], dtype=np.float64) / atr[ix] if len(ix) else np.zeros(0)
-        return fwd, (best >= move).astype(np.float64)
+        return bracket(ix, sgn, opn, high, low, close, end, atr, move)
 
-    b_fwd, b_hit_long = outcome(pool, 1.0)
-    _, b_hit_short = outcome(pool, -1.0)
-    base: dict[int, tuple[int, float, float, float]] = {}           # stratum -> (n, mean fwd long, hit long, hit short)
+    b_long, b_hit_long = outcome(pool, 1.0)
+    b_short, b_hit_short = outcome(pool, -1.0)
+    base: dict[int, tuple] = {}                     # stratum -> (n, mean r long, mean r short, hit long, hit short)
     for s in strata:
         sel = stratum[pool] == s
         k = int(sel.sum())
         if k:
-            base[int(s)] = (k, float(b_fwd[sel].mean()), float(b_hit_long[sel].mean()), float(b_hit_short[sel].mean()))
+            base[int(s)] = (k, float(b_long[sel].mean()), float(b_short[sel].mean()),
+                            float(b_hit_long[sel].mean()), float(b_hit_short[sel].mean()))
 
     for trade, ix in raw.items():
         if not len(ix):
@@ -176,15 +183,48 @@ def study_track(f: dict, symbol: str, tf: str, data: dict[str, BarSeries], start
             if b is None or b[0] < MIN_BASE:
                 ev.no_base += 1
                 continue
-            ev.excess.append(float(x - sgn * b[1]))
+            ev.excess.append(float(x - (b[1] if sgn > 0 else b[2])))
             ev.fwd.append(float(x))
             ev.hit.append(float(h))
-            ev.base_hit.append(b[2] if sgn > 0 else b[3])
+            ev.base_hit.append(b[3] if sgn > 0 else b[4])
             ev.day.append(int(ct[i] // 86400))
             ev.time.append(float(ct[i]))
             ev.side.append(trade)
             ev.regime.append(REGIMES[int(reg[i])])
     return ev
+
+
+def bracket(ix: np.ndarray, sgn: float, opn, high, low, close, end, atr, move: float,
+            stop_atr: float = STOP_ATR) -> tuple[np.ndarray, np.ndarray]:
+    """(R, target hit) of the trade entered at bar i+1's open for every i in `ix`, on side `sgn` (+1 long, -1
+    short): a `stop_atr` x atr[i] stop, a `move` x atr[i] target, closed at close[end[i]]. A bar touching both
+    counts as the stop (we can't see inside it); a bar opening beyond the stop fills at its open."""
+    r = np.zeros(len(ix), dtype=np.float64)
+    hit = np.zeros(len(ix), dtype=np.float64)
+    for k, i in enumerate(ix):
+        a, b = int(i) + 1, int(end[i]) + 1
+        entry, risk = float(opn[a]), stop_atr * float(atr[i])
+        if sgn > 0:
+            stop, tgt = entry - risk, entry + move * float(atr[i])
+            s_at = np.flatnonzero(low[a:b] <= stop)
+            t_at = np.flatnonzero(high[a:b] >= tgt)
+        else:
+            stop, tgt = entry + risk, entry - move * float(atr[i])
+            s_at = np.flatnonzero(high[a:b] >= stop)
+            t_at = np.flatnonzero(low[a:b] <= tgt)
+        s0 = int(s_at[0]) if len(s_at) else None
+        t0 = int(t_at[0]) if len(t_at) else None
+        if s0 is not None and (t0 is None or s0 <= t0):
+            o = float(opn[a + s0])
+            px = min(o, stop) if sgn > 0 else max(o, stop)          # a gap through the stop fills at the open
+            if s0 == 0:
+                px = stop                                           # the entry bar's own open is the entry
+        elif t0 is not None:
+            px, hit[k] = tgt, 1.0
+        else:
+            px = float(close[b - 1])
+        r[k] = sgn * (px - entry) / risk
+    return r, hit
 
 
 def pooled(xs: list[float], days: list[int]) -> dict:

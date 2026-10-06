@@ -6,6 +6,8 @@ verdict.
     trade_doc(f)    the mini-backtest: the claim as a trade, a 1-ATR stop, a target at the claim's move_atr,
                     closed at the claim's horizon; the detected side, or its opposite for `direction: against`
     write_verdict() rewrites only `status:` and `results:` in the file, and checks nothing else moved
+    claim_warnings()  a claim that can't measure much: a horizon of more than MAX_HORIZON_BARS bars of the
+                    ATR its stop and target are in, or a target random bars already reach first more than EASY_HIT of the time
 """
 from __future__ import annotations
 
@@ -15,6 +17,8 @@ from pathlib import Path
 import yaml
 
 STATUSES = ("untested", "testing", "confirmed", "rejected", "needs_more_data")
+MAX_HORIZON_BARS = 50      # longer: the trade is decided by its stop and target long before; the time exit says little
+EASY_HIT = 0.60            # the baseline reaches the target before the stop this often: the claim is no claim
 OPPOSITE = {"long": "short", "short": "long"}
 
 
@@ -32,6 +36,33 @@ def horizon(f: dict) -> tuple[str | None, int | None]:
     """(duration, bars) of the claim: one of them is set."""
     c = f["claim"]
     return (str(c["horizon"]), None) if c.get("horizon") else (None, int(c["horizon_bars"]))
+
+
+TF_MIN = {"M1": 1, "M5": 5, "M15": 15, "M30": 30, "H1": 60, "H4": 240, "D1": 1440}
+
+
+def excess(results: dict) -> float | None:
+    """The event study's excess: `excess_r` (study 3 on, in R), or `excess_atr` from an older study (in ATR)."""
+    r = results or {}
+    return r.get("excess_r", r.get("excess_atr"))
+
+
+def claim_warnings(f: dict, baseline_hit: float | None = None) -> list[str]:
+    """What makes the claim a weak test (formations/README.md: the claim), one plain line each."""
+    from ..strategy.series import parse_duration
+    out = []
+    dur, bars = horizon(f)
+    atr_tf = ((f.get("indicators") or {}).get("atr") or {}).get("tf")     # the stop and target are in this ATR
+    for tf in f["market"]["timeframes"]:
+        unit = atr_tf or tf
+        n = (bars * TF_MIN.get(tf, 0) / TF_MIN[unit] if bars else parse_duration(dur) / TF_MIN[unit])             if unit in TF_MIN else None
+        if n and n > MAX_HORIZON_BARS:
+            out.append(f"horizon {dur or f'{bars} bars'} is {n:.0f} bars of the {unit} ATR on {tf} "
+                       f"(> {MAX_HORIZON_BARS}): a higher timeframe, a daily ATR or a shorter horizon")
+    if baseline_hit is not None and baseline_hit > EASY_HIT:
+        out.append(f"random bars reach the {f['claim']['move_atr']}-ATR target first {baseline_hit:.0%} of the time "
+                   f"(> {EASY_HIT:.0%}): a wider target makes it a real claim")
+    return out
 
 
 def _base(f: dict, sid: str, what: str) -> dict:

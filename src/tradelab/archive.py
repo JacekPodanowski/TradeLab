@@ -173,11 +173,14 @@ def _status(p: Path) -> str | None:
 
 
 def suggest(root: Path) -> dict[str, list[tuple[str, str]]]:
-    """{"strategies": [(family, why)], "formations": [(id, why)], "watch": [(family, why)]}: what the rules say
-    should be archived; "watch" (not a rule, for the Manager's judgement) = a family the 3Y rule keeps whose
-    5Y or 10Y interval (>= 100 trades) is wholly below 0."""
+    """{"strategies": [(family, why)], "formations": [(id, why)], "watch": [(family, why)],
+    "watch_formations": [(id, why)]}: what the rules say should be archived; "watch" (not a rule, for the
+    Manager's judgement) = a family the 3Y rule keeps whose 5Y or 10Y interval (>= 100 trades) is wholly below 0;
+    "watch_formations" (the same) = a formation the current study left inconclusive on the full period with
+    >= 100 events: no more data is coming, so it becomes a strategy or leaves (MANAGER.md task 1, step 6)."""
+    from .formations.study import STUDY_V
     root = Path(root)
-    out: dict[str, list[tuple[str, str]]] = {"strategies": [], "formations": [], "watch": []}
+    out: dict[str, list[tuple[str, str]]] = {"strategies": [], "formations": [], "watch": [], "watch_formations": []}
     fdir = root / "formations"
     for p in sorted(fdir.glob("*.yaml")):
         if p.stem.endswith("_inverse"):
@@ -185,6 +188,11 @@ def suggest(root: Path) -> dict[str, list[tuple[str, str]]]:
         inv = fdir / f"{p.stem}_inverse.yaml"
         if _status(p) == "rejected" and (not inv.exists() or _status(inv) == "rejected"):
             out["formations"].append((p.stem, "rejected" + (" (its inverse too)" if inv.exists() else "")))
+        elif _status(p) == "needs_more_data":
+            res = (yaml.safe_load(p.read_text(encoding="utf-8")) or {}).get("results") or {}
+            if (int(res.get("study_v") or 1) >= STUDY_V and int(res.get("events") or 0) >= MIN_TRADES
+                    and str(res.get("why", "")).startswith("inconclusive")):
+                out["watch_formations"].append((p.stem, res["why"]))
     bf = root / "results" / "BACKFILL.md"
     rows: dict[str, list[str]] = {}
     longer: dict[str, list[str]] = {}

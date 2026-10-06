@@ -638,7 +638,7 @@ def _archive(args) -> int:
     try:
         if args.what == "suggest":
             s = ar.suggest(root)
-            for kind in ("strategies", "formations", "watch"):
+            for kind in ("strategies", "formations", "watch", "watch_formations"):
                 print(f"{kind}:")
                 for name, why in s[kind]:
                     print(f"  {name}: {why}")

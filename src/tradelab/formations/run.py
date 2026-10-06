@@ -3,18 +3,21 @@
     from tradelab.formations import step
     step(root, data, cache, stop)          # -> "pdh_sweep_reversal: rejected (...)", or None = nothing to test
 
-1. The event study (study.py) on every track of the formation (its symbols x timeframes), over the 10 years
+1. The event study (study.py: each event as the claim's trade in R, against the same trade on baseline bars) on every track of the formation (its symbols x timeframes), over the 10 years
    before the holdout (research.backfill.period_range("10Y")): never the last 6 months.
 2. FDR: the event study's p-value is a trial in the evidence ledger (pool "formations": every test ever run,
    including data/formations/tests.jsonl from before the ledger); the gate decide.formation runs
    Benjamini-Hochberg over that total, where formations never tested yet count as p = 1.
-3. The mini-backtest (backtest.run.backtest, after costs), only when step 2 shows an edge: the claim as a
-   trade (spec.trade_doc), every track, the trades pooled.
+3. The mini-backtest (backtest.run.backtest, after costs): the claim as a trade (spec.trade_doc), every track,
+   the trades pooled. It judges an edge that passed step 2; for every other formation with enough events it is a
+   screen (owner 2026-10-06): its numbers go in the results, so each formation shows what it earns after costs,
+   and an inconclusive one whose trade loses for sure (decide.verdict_avoid) is rejected.
 4. The verdict, written into the formation's `status` and `results` (spec.write_verdict), and the reports
    results/formations/<id>.md and INDEX.md (report.py). The gates are in control/evidence.yaml:
      decide.formation fails on its floor (too few events)             -> needs_more_data
      decide.formation fails otherwise (no edge after BH, or excess <= 0):
-         decide.formation_no_edge passes (the 90% CI's top < 0.1 ATR) -> rejected (no useful edge)
+         decide.formation_no_edge passes (the 90% CI's top < 0.1 R)  -> rejected (no useful edge)
+         the screen's trade: decide.verdict_avoid passes (CI below 0) -> rejected (doesn't pay)
          otherwise                                                    -> needs_more_data (inconclusive)
      an edge, then the mini-backtest through decide.formation_trade:
          its floor fails (too few trades)                             -> needs_more_data
@@ -26,7 +29,7 @@
      the claim reversed, goes through the mini-backtest and decide.formation_trade like an edge; it is written
      as formations/<id>_inverse.yaml (source type `inverted`), never picked on its own and rewritten whenever
      the original is tested.
-MIN_EFFECT (0.1 ATR) is the smallest edge worth trading: with a 1-ATR stop, 0.1 ATR is 0.1R.
+MIN_EFFECT (0.1 R) is the smallest edge worth trading.
 """
 from __future__ import annotations
 
@@ -45,14 +48,14 @@ from ..evidence import Ledger, Sample, gate
 from ..research.backfill import period_range, warmup_days, warmup_plan
 from . import data as bars
 from .report import write_index, write_report
-from .spec import detect_doc, files, load, trade_doc, write_verdict
+from .spec import claim_warnings, detect_doc, excess, files, load, trade_doc, write_verdict
 from .study import STUDY_V, Events, bh_qvalues, pooled, study_track
 
 log = logging.getLogger("tradelab.formations")
 UTC = timezone.utc
 PERIOD = "10Y"
 MIN_EVENTS = MIN_TRADES          # 100 (docs/EVOLUTION.md)
-MIN_EFFECT = 0.1                 # ATR (the same bound as decide.formation_no_edge in control/evidence.yaml)
+MIN_EFFECT = 0.1                 # R (the same bound as decide.formation_no_edge in control/evidence.yaml)
 WARMUP_DAYS = 400                # loaded before the period for every track (one memo key per symbol)
 LOCK_STALE_S = 6 * 3600          # a lock older than this was left by a dead process
 # The cost-aware bracket (I-015, owner 2026-10-02): an edge that passed decide.formation but whose 1-ATR trade
@@ -205,7 +208,7 @@ def _bracket_step(root: Path, data: Path, path: Path, f: dict, cache, stop, now:
         w = bracket_atr(bt.get("cost_atr"))
         status, why, br = f["status"], res.get("why", ""), None
         if w is not None:
-            head = f"edge {_f(res.get('excess_atr'))} ATR (q {_f(res.get('q'), 3)})"
+            head = f"edge {_f(excess(res))} R (q {_f(res.get('q'), 3)})"
             wbt = mini_backtest(f, tracks, start, end, cache, stop, backtest, stop_atr=w)
             wstatus, wwhy = trade_verdict(root, data, wbt, f"{head}, with a {w:g}-ATR stop", f"{f['id']}~bracket")
             s = wbt["summary"]
@@ -278,35 +281,48 @@ def evaluate(root: Path, data: Path, f: dict, cache, stop: threading.Event, now:
     elif against:
         inv = inverse_doc(f, now)
         ibt, istatus, iwhy, ibr = trade_test(root, data, inv, tracks, start, end, cache, stop, backtest,
-                                             f"edge {_f(-main['mean'])} ATR (q {_f(q, 3)})", inv["id"])
+                                             f"edge {_f(-main['mean'])} R (q {_f(q, 3)})", inv["id"])
         ibt["bracket"] = ibr
         status = "rejected"
-        why = f"moves the other way: excess {_f(main['mean'])} ATR (q {_f(q, 3)}); the inverse {inv['id']}: {istatus}"
+        why = f"moves the other way: excess {_f(main['mean'])} R (q {_f(q, 3)}); the inverse {inv['id']}: {istatus}"
         inverse = (inv, istatus, {
             "tested": f"{now:%Y-%m-%d}", "study_v": STUDY_V, "inverted_from": f["id"],
-            "period": f"{start:%Y-%m} .. {end:%Y-%m}", "events": main["n"], "excess_atr": _r(-main["mean"], 3),
+            "period": f"{start:%Y-%m} .. {end:%Y-%m}", "events": main["n"], "excess_r": _r(-main["mean"], 3),
             "ci": [_r(-main["ci_hi"], 3), _r(-main["ci_lo"], 3)], "p": _r(main["p"], 5), "q": _r(q, 4),
             "backtest": _bt_results(ibt, ibr),
             "why": iwhy, "report": f"results/formations/{inv['id']}.md"}, ibt)
     elif not ver:
+        bt = mini_backtest(f, tracks, start, end, cache, stop, backtest)   # the screen: numbers, no FDR trial
+        s_ = bt["summary"]
+        pays = f"; as a trade {_f(s_['e'])}R after costs on {s_['n']}"
         if gate("decide.formation_no_edge", root, data).test(sample, family=POOL, subject=f["id"], record=False):
-            status, why = "rejected", f"no edge: excess {_f(main['mean'])} ATR, 90% CI top {_f(main['ci_hi'])} < {MIN_EFFECT}"
+            status, why = "rejected", f"no edge: excess {_f(main['mean'])} R, 90% CI top {_f(main['ci_hi'])} < {MIN_EFFECT}{pays}"
+        elif gate("decide.verdict_avoid", root, data).test(Sample(values=bt["rs"], days=bt["days"]), family=POOL,
+                                                          subject=f"{f['id']}~screen", record=False):
+            status, why = "rejected", (f"doesn't pay: excess {_f(main['mean'])} R (q {_f(q, 3)}), but as a trade "
+                                       f"{_f(s_['e'])}R after costs, 90% CI top {_f(s_['ci_hi'])} < 0 on {s_['n']}")
         else:
-            status, why = "needs_more_data", f"inconclusive: excess {_f(main['mean'])} ATR, q {_f(q, 3)}"
+            status, why = "needs_more_data", f"inconclusive: excess {_f(main['mean'])} R, q {_f(q, 3)}{pays}"
+        bt["screen"] = True
     else:
         bt, status, why, br = trade_test(root, data, f, tracks, start, end, cache, stop, backtest,
-                                         f"edge {_f(main['mean'])} ATR (q {_f(q, 3)})", f["id"])
+                                         f"edge {_f(main['mean'])} R (q {_f(q, 3)})", f["id"])
 
     claim = f["claim"]
     results = {"tested": f"{now:%Y-%m-%d}", "study_v": STUDY_V, "period": f"{start:%Y-%m} .. {end:%Y-%m}", "events": main["n"],
-               "excess_atr": _r(main["mean"], 3), "ci": [_r(main["ci_lo"], 3), _r(main["ci_hi"], 3)],
+               "excess_r": _r(main["mean"], 3), "ci": [_r(main["ci_lo"], 3), _r(main["ci_hi"], 3)],
                "p": _r(main["p"], 5), "q": _r(q, 4),
                "hit": _r(sum(ev.hit) / len(ev.hit), 3) if ev.hit else None,
                "baseline_hit": _r(sum(ev.base_hit) / len(ev.base_hit), 3) if ev.base_hit else None}
     if claim.get("probability") is not None:
         results["claimed_hit"] = claim["probability"]
+    warn = claim_warnings(f, results.get("baseline_hit"))
+    if warn:
+        results["warnings"] = warn
     if bt is not None:
         results["backtest"] = _bt_results(bt, br)
+        if bt.get("screen"):
+            results["backtest"]["screen"] = True
         bt["bracket"] = br
     results["why"] = why
     results["report"] = f"results/formations/{f['id']}.md"
