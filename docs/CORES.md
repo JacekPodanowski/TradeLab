@@ -25,7 +25,8 @@ it picks it up within minutes (at once after a pull, at most 5 minutes later).
 - **Run a job again:** change its file (a comment is enough): a job runs once per file content.
 - **Watch it:** the Research page's Cores card (live; its headline: every task still to do and when all are done,
   from each lane's learned seconds per year of data: `Scheduler.left()`; the evolver counts only its current
-  stage); `tradelab research status` (each core's task); a cloud
+  stage; formation tests run one at a time, so their work isn't spread over the cores, and the ones waiting their
+  turn show under the formations core); `tradelab research status` (each core's task); a cloud
   session reads `results/LAB.md` (which commit the Lab runs) and the answers above.
 - **Give the PC back:** Sleep (1-12 h) or the meditation button on the panel, or `tradelab research off --for 3h`:
   every task saves its place and the heavy work stops; Wake (or the time running out) resumes it.
@@ -51,7 +52,7 @@ stays usable:
 | Core | Lane | Works on |
 |---|---|---|
 | 1 | **backtests** | the backfill grid: every strategy version × symbol × timeframe on 1Y / 3Y / 5Y / 10Y (results/BACKFILL.md) |
-| 2 | **formations** | the Formationer: formation tests, several side by side on free cores (results/formations/) |
+| 2 | **formations** | the Formationer: one formation test after another (results/formations/) |
 | 3 | **evolver** | the evolver's searches for better versions, one backtest unit per task (results/EVOLVER.md) |
 | 4 | **knowledge** | research jobs in `control/jobs/` (filters, placebos, cost stress, sweeps: tests of what we know), one run per task; the weekly evidence calibrator and bar data check |
 | 5, 6 | any lane | the task that has waited longest |
@@ -62,9 +63,7 @@ stays usable:
 - Tasks are short, so a core that helps comes back to its own lane **within one task**. No lending, no budget, no
   waiting for a borrower: the limit is simply the number of workers.
 - A lane may have several tasks in flight when they're independent (backfill cells, job runs, the evolver's units
-  of one stage, formation tests: owner 2026-10-06, a test still running counts as never tested (p = 1) in the
-  others' FDR correction, so side by side is only stricter; a formation and its inverse never run together). An
-  **exclusive** task (the calibrator, the bar check) runs alone in its lane: the
+  of one stage). An **exclusive** task (a formation test, the calibrator, the bar check) runs alone in its lane: the
   lane gets no other task until it ends, and it starts only once the lane's other tasks have ended.
 - A **spare** task is free-time work (owner, 2026-10-06: the 5Y/10Y backfill of a track whose 3Y isn't promising):
   a core takes it only when no lane, its own included, has another task waiting. A planner lists its spare tasks
@@ -77,7 +76,7 @@ A planner builds its queue the same way every time, so what the card shows is th
 | Lane | Order |
 |---|---|
 | backtests | `Backfill.queue`: a stopped cell first (it resumes), then priority rows ("Run next" on the Research page), then the shortest period first (1Y, 3Y, then 5Y/10Y once 3Y earns them), in the library's order; then the 5Y/10Y of the tracks 3Y didn't earn them, as `spare` tasks (free time: a core takes one only when no lane has other work) |
-| formations | `formations.run.queue` (several taken at once): a test interrupted mid-way, then the untested, then the ones whose verdict came from an older study (re-tests), then the wider-stop tests, last a test that errored on an earlier day |
+| formations | `formations.run.pick`: a test interrupted mid-way, then the untested, then the ones whose verdict came from an older study (re-tests), then the wider-stop tests, last a test that errored on an earlier day |
 | evolver | the running search's units of the current stage; between stages (and between searches) the planner decides itself: the daily lifecycle, the next stage once every unit is in, the next family to search (oldest search first). It searches only families that **trade** (`enabled` in control/portfolio.yaml), or are under test with a 3Y backfill that earns it, and haven't been searched under the current rules. While 1Y/3Y backfill cells from an older cost model are left, it waits (`backfill.evolver_waits`) |
 | knowledge | the calibrator and the bar check when their week is due (short, first, so job runs never starve them), then every unanswered research job's runs (`control/jobs/*.yaml`, file order) |
 

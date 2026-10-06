@@ -25,7 +25,7 @@
       {% else %}
       <div class="rc-b idle"><span class="rc-t">{{ "asleep" if not st.on else "free" }}</span></div>
       {% endif %}
-      {% for t in c.next %}<div class="rc-b next" title="{{ t.title }}"><span class="rc-t">{% if t.lane != c.lane %}<em class="rc-lane">{{ t.lane }}</em> {% endif %}{{ t.title }}</span></div>{% endfor %}
+      {% for t in c.next %}<div class="rc-b next" title="{{ t.title }}{% if t.waits %} (waits its turn: one at a time in this lane){% endif %}"><span class="rc-t">{% if t.lane != c.lane %}<em class="rc-lane">{{ t.lane }}</em> {% endif %}{{ t.title }}</span></div>{% endfor %}
     </div>
     {% endfor %}
   </div></div>

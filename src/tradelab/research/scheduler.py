@@ -13,7 +13,7 @@
   and record a result (`done`). They are the single writer of every state file, so workers need no locks.
 - **The rule**: a free core n (1-4) takes its own lane's next task (lanes.home(n)); only when its lane has none, the
   task of the lane that has waited longest. Cores past 4 always take the longest-waiting task. An `exclusive` task
-  (the calibrator, the bar check) runs alone in its lane. A `spare` task (the 5Y/10Y backfill of a track that
+  (a formation test, the calibrator) runs alone in its lane. A `spare` task (the 5Y/10Y backfill of a track that
   isn't promising) runs only when no lane has another task waiting: the Lab's free time. Tasks are short, so a core lent to another lane comes
   back within one task: no lending, no budget, the limit is simply the number of workers.
 - **Sleep** (research OFF: the panel's Sleep, meditation, the schedule; new code): no new task; each running task
@@ -504,6 +504,8 @@ class Scheduler:
             out += [{"title": t.title, "lane": t.lane} for t in self.available(lane, k - len(out))]
             if len(out) >= k:
                 break
+        if not out and slot.home in self.planners:       # its lane's tasks waiting their turn (one at a time)
+            out = [{"title": t, "lane": slot.home, "waits": True} for t in getattr(self.planners[slot.home], "queued", [])]
         return out[:k]
 
     def status(self) -> dict:
@@ -534,8 +536,9 @@ class Scheduler:
     def left(self) -> dict:
         """{tasks, by_lane, eta_s, unknown}: every task still to do (queued and running), and the seconds until all
         are done on all the cores at the learned rates; `unknown` = lanes with work but no rate of their own yet,
-        estimated at the other lanes' mean rate (eta_s None while no lane has a rate)."""
-        by_lane, work, unknown = {}, 0.0, []
+        estimated at the other lanes' mean rate (eta_s None while no lane has a rate). A `serial` lane (formation
+        tests: one at a time) can't spread over the cores: everything ends no sooner than its own work does."""
+        by_lane, work, unknown, serial = {}, 0.0, [], 0.0
         now = self.clock()
         mean = sum(self.rates.values()) / len(self.rates) if self.rates else None
         for lane, p in self.planners.items():
@@ -556,5 +559,7 @@ class Scheduler:
                 done = need * s.progress if s.progress is not None else now - s.started
                 mine += max(need - done, 0.0)
             work += mine
+            if getattr(p, "serial", False):
+                serial = max(serial, mine)
         return {"tasks": sum(by_lane.values()), "by_lane": by_lane, "unknown": unknown,
-                "eta_s": round(work / max(len(self.slots), 1)) if mean is not None else None}
+                "eta_s": round(max(work / max(len(self.slots), 1), serial)) if mean is not None else None}
