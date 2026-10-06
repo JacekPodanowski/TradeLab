@@ -1,0 +1,27 @@
+formation: "1"
+id: camarilla_h3_l3_fade
+name: Price turns back at yesterday's Camarilla H3 / L3 level
+kind: reversal
+source:
+  type: practitioner
+  ref: "Camarilla pivot points (Nick Scott, 1989); HPotter, Camarilla Pivot Points V2 Backtest (TradingView, open source)"
+  link: https://www.tradingview.com/scripts/camarilla/
+  summary: >
+    Camarilla traders fade the first touch of H3 (short) and L3 (long), with the stop beyond H4 / L4: levels
+    from yesterday's high, low and close (H3 = C + 0.275 x range, H4 = C + 0.55 x range). No published trade
+    counts (free inbox 2026-10-06, tv-strategies-scan). A level type of its own: round numbers and prior-day
+    highs and lows failed against placebo levels (knowledge/failed.md), derived pivot levels were never tested.
+description: >
+  On M15, a bar reaches yesterday's H3 (short) or L3 (long) and closes back inside, without reaching H4 / L4.
+  Claim: price turns back by 1 ATR within 2 hours.
+market:
+  symbols: [XAUUSD, NAS100, EURUSD, GBPUSD, USDJPY, XTIUSD, BTCUSD]
+  timeframes: [M15]
+indicators:
+  atr: {fn: atr, length: 14}
+  pd:  {fn: prev_day}
+detect:
+  short: "high >= pd.close + 0.275 * pd.range and high < pd.close + 0.55 * pd.range and close < pd.close + 0.275 * pd.range"
+  long:  "low <= pd.close - 0.275 * pd.range and low > pd.close - 0.55 * pd.range and close > pd.close - 0.275 * pd.range"
+claim: {horizon: "2h", direction: with, move_atr: 1.0}
+status: untested

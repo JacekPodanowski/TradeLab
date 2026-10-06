@@ -1,0 +1,81 @@
+tsf: "1.1"
+
+meta:
+  id: nas100_quiet_drift
+  version: 1
+  name: NAS100 quiet-volume drift before New York (long)
+  author: manager
+  created: 2026-10-06
+  scope: {type: general}
+  description: >
+    [GENERAL] Works on: NAS100. In the European morning (bars closing 04:15-08:00 New York), buy when the
+    index leans up (close more than half a standard deviation above its 34-bar average), momentum is not
+    stretched (MACD histogram under 0.2 ATR) and tick volume is quiet (under 60% of the normal for that
+    time of day over the last 20 days); stop 4 ATR, target 3.5 ATR, flat before the 09:30 cash open.
+    Hypothesis: a calm, unhurried rise outside the home session is drift, not news, so it keeps going and
+    rarely reverses hard; a loud one is a reaction that reverts. Evidence: the JPN225 Quiet Drift EA
+    (mql5.com/en/code/78027, open code, 2026-10-04; rules checked on its page): Nikkei M15, signals 11:00-15:00
+    server time (the same European hours), 2021-2026, 309 long trades, PF 1.68, 61.8% won; costs not stated.
+    The owner marked this one important. Changes for NAS100: our symbol list has no JPN225; flat at 09:30 New
+    York instead of 17:00 server (10:00 New York), so the NY open's own move stays out. Long only as published:
+    an index's upward drift helps it, and the random-direction placebo job tells drift from skill. Costs: a
+    4-ATR M15 stop is several times NAS100's round trip.
+  tags: [drift, volume, session, indices, forum]
+  lineage: {parent: null, origin: lab, changes: []}
+
+market:
+  symbols: [NAS100]
+  timeframes: [M15]
+
+session:
+  timezone: America/New_York
+  entry_windows: [["04:00", "08:00"]]
+  flatten: {at: "09:30", before_weekend: true}
+
+params:
+  lean_sd: 0.5
+  macd_max_atr: 0.2
+  quiet: 0.6
+  sl_atr: 4.0
+  tp_atr: 3.5
+
+indicators:
+  atr:   {fn: atr, length: 14}
+  avg:   {fn: sma, length: 34}
+  sd:    {fn: stdev, length: 34}
+  macd:  {fn: macd}
+  tvol:  {fn: tod_mean, source: volume, days: 20}
+
+requirements:
+  history_bars: {M15: 2400}      # tod_mean: 20 days of M15 bars at each time of day
+
+filters:
+  - {name: quiet, when: "volume < $quiet * tvol"}
+  - {name: not_stretched, when: "macd.hist < $macd_max_atr * atr"}
+
+open:
+  long:  {trigger: "close > avg + $lean_sd * sd", order: {type: market}}
+  max_per_day: 1
+  one_position: true
+
+close:
+  stop_loss:   {atr: $sl_atr}
+  take_profit: {atr: $tp_atr}
+
+risk:
+  size: default
+
+evolution:
+  tune:
+    quiet:  {min: 0.4, max: 0.8, step: 0.1}
+    sl_atr: {min: 2.0, max: 5.0, step: 1.0}
+    tp_atr: {min: 2.0, max: 5.0, step: 0.5}
+  optional_filters:
+    - {name: up_day, when: "close > open[4]"}
+  max_changes_per_version: 2
+  objective: expectancy_r
+
+learn:
+  context:
+    vol_ratio: volume / tvol
+    lean_sd: (close - avg) / sd

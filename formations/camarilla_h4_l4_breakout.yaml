@@ -1,0 +1,27 @@
+formation: "1"
+id: camarilla_h4_l4_breakout
+name: A close beyond yesterday's Camarilla H4 / L4 level runs on
+kind: breakout
+source:
+  type: practitioner
+  ref: "Camarilla pivot points (Nick Scott, 1989); HPotter, Camarilla Pivot Points V2 Backtest (TradingView, open source)"
+  link: https://www.tradingview.com/scripts/camarilla/
+  summary: >
+    The Camarilla rule's other half: a close beyond H4 (long) or L4 (short), H4 = C + 0.55 x yesterday's range,
+    turns the fade into a breakout trade. No published trade counts (free inbox 2026-10-06, tv-strategies-scan).
+    Our break of yesterday's plain high / low moved the other way (pdh_pdl_break_continuation): this level sits
+    at a different distance and is the claim's own.
+description: >
+  On M15, the first close above yesterday's H4 (long) or below its L4 (short), not more than half an ATR beyond
+  it. Claim: price runs on by 1 ATR within 4 hours.
+market:
+  symbols: [XAUUSD, NAS100, EURUSD, GBPUSD, USDJPY, XTIUSD, BTCUSD]
+  timeframes: [M15]
+indicators:
+  atr: {fn: atr, length: 14}
+  pd:  {fn: prev_day}
+detect:
+  long:  "close > pd.close + 0.55 * pd.range and close[1] <= pd.close + 0.55 * pd.range and close - (pd.close + 0.55 * pd.range) < 0.5 * atr"
+  short: "close < pd.close - 0.55 * pd.range and close[1] >= pd.close - 0.55 * pd.range and (pd.close - 0.55 * pd.range) - close < 0.5 * atr"
+claim: {horizon: "4h", direction: with, move_atr: 1.0}
+status: untested

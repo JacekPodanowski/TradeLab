@@ -15,7 +15,7 @@ comes in only with its test (knowledge/README.md).
 **Source:** Moskowitz, T.J., Ooi, Y.H. & Pedersen, L.H. (2012), Time Series Momentum, Journal of Financial Economics 104(2). For BTC: K-crypto-002.
 **Evidence:** paper (widely replicated; the basis of CTA returns, K-algo-006).
 **Tested by:** strategy tsmom_12m (built 2026-10-06; backfill pending)
-**Result (strategy tsmom_12m, 2026-10-06):** v1 1Y +0.194 ±0.185R/tr, 66 trades n<100; 3Y +0.065 ±0.109R/tr, 207 trades → results/BACKFILL.md
+**Result (strategy tsmom_12m, 2026-10-06):** v1 1Y +0.194 ±0.185R/tr, 66 trades n<100; 3Y +0.065 ±0.109R/tr, 207 trades; 5Y +0.080 ±0.084R/tr, 348 trades → results/BACKFILL.md
 **Use:** optional filter for donchian_trend, supertrend_adx and ema_pullback: trade only in the direction of the sign of the last ~3-month return.
 
 ### K-trends-004 · Short horizons reverse, medium horizons continue
@@ -24,7 +24,7 @@ comes in only with its test (knowledge/README.md).
 **Source:** Jegadeesh, N. (1990), Journal of Finance 45(3); Lehmann, B. (1990), Quarterly Journal of Economics 105(1); Jegadeesh, Luo, Subrahmanyam & Titman, Short-Term Reversals and Longer-Term Momentum Around the World, SSRN 4069575.
 **Evidence:** paper.
 **Tested by:** formation nas100_down_week_long (the short-horizon reversal) and strategy tsmom_12m (the medium-horizon continuation)
-**Result (strategy tsmom_12m, 2026-10-06):** v1 1Y +0.194 ±0.185R/tr, 66 trades n<100; 3Y +0.065 ±0.109R/tr, 207 trades → results/BACKFILL.md
+**Result (strategy tsmom_12m, 2026-10-06):** v1 1Y +0.194 ±0.185R/tr, 66 trades n<100; 3Y +0.065 ±0.109R/tr, 207 trades; 5Y +0.080 ±0.084R/tr, 348 trades → results/BACKFILL.md
 **Result (formation nas100_down_week_long, 2026-10-06):** rejected: no edge: excess -0.07 R, 90% CI top +0.02 < 0.1; as a trade -0.09R after costs on 183 → results/formations/nas100_down_week_long.md
 **Use:** why our reversal family (rsi2_reversion, vwap_reversion, pdh_pdl_sweep) and trend family (donchian_trend, supertrend_adx, ema_pullback) must be judged on their own horizons. No change to any file.
 
@@ -147,7 +147,7 @@ comes in only with its test (knowledge/README.md).
 **Source:** Chung, D. & Bellotti, A. (2021), Evidence and Behaviour of Support and Resistance Levels in Financial Time Series, arXiv 2101.07410 (EURUSD, LLOY, Brent M1 2018: the bounce probability rises with prior bounces, above a shuffled baseline; a 1-bounce level decays to a coin by ~350 minutes, a 4-bounce one by ~900); Garzarelli et al. (2014), Memory effects in stock price dynamics, Scientific Reports 4, 4487 (9 LSE stocks, tick data 2002: the same rise with prior bounces at 45-90 s scales, gone at 180 s); Osler, C. (2000), FRBNY Economic Policy Review 6(2) (FX 1996-98: published levels bounce 60.8% vs 56.2% for arbitrary ones, 15 minutes). Against it: Krüger, T. (2026), Gaps, Shocks, Levels (kruegeralgorithms.com, 15 CFD markets M1 2015-2026 with a holdout): first touches of prior-day highs and lows, prior closes and weekly opens are touched no more than placebo levels, and their follow-through loses after costs; it never tested touch counts or age, which is this rule's claim (free inbox 2026-10-06, sources checked).
 **Evidence:** paper.
 **Tested by:** formation sr_multi_touch_bounce (untested), strategy sr_trend_bounce (backfill)
-**Result (strategy sr_trend_bounce, 2026-10-06):** v1 1Y -0.198 ±0.031R/tr, 4536 trades; 3Y -0.208 ±0.018R/tr, 13472 trades → results/BACKFILL.md
+**Result (strategy sr_trend_bounce, 2026-10-06):** v1 1Y -0.198 ±0.031R/tr, 4536 trades; 3Y -0.208 ±0.018R/tr, 13472 trades; 5Y -0.215 ±0.014R/tr, 22579 trades → results/BACKFILL.md
 **Result (formation sr_multi_touch_bounce, 2026-10-06):** rejected: no edge: excess +0.00 R, 90% CI top +0.01 < 0.1; as a trade -0.23R after costs on 154612 → results/formations/sr_multi_touch_bounce.md
 **Use:** the sr_levels detector (touches, age) and sr_trend_bounce; levels as filters for the other families (control/jobs/levels-trend-filters-*.yaml). A level's single first touch is no edge (Krüger): only the count and the youth may be; a level type of its own (round numbers, prior-day high/low) needs its own test against a placebo level first.
 
@@ -169,7 +169,7 @@ comes in only with its test (knowledge/README.md).
 **Source:** Cheng, M. & Madhavan, A. (2009), The Dynamics of Leveraged and Inverse Exchange-Traded Funds, SSRN 1539120; NYSE Data Insights (closing-auction share ~3% of volume in 2010, ~9-10% in 2024). The same late-day direction is K-trends-002.
 **Evidence:** paper plus exchange data.
 **Tested by:** strategy nas100_close_momentum (built 2026-10-06; backfill pending)
-**Result (strategy nas100_close_momentum, 2026-10-06):** v1 1Y -0.067 ±0.057R/tr, 156 trades; 3Y -0.058 ±0.037R/tr, 465 trades → results/BACKFILL.md
+**Result (strategy nas100_close_momentum, 2026-10-06):** v1 1Y -0.067 ±0.057R/tr, 156 trades; 3Y -0.058 ±0.037R/tr, 465 trades; 5Y -0.032 ±0.028R/tr, 802 trades → results/BACKFILL.md
 **Use:** don't fade NAS100 into the close on big trend days (vwap_reversion); supports intraday_momentum's timing.
 
 ### K-algo-004 · Dealer gamma hedging drives the last half hour of index futures
@@ -196,7 +196,7 @@ comes in only with its test (knowledge/README.md).
 **Source:** Hurst, B., Ooi, Y.H. & Pedersen, L.H. (2013), Demystifying Managed Futures, Journal of Investment Management 11(3); the momentum itself: K-trends-001.
 **Evidence:** paper.
 **Tested by:** strategy tsmom_12m (built 2026-10-06: 12-month momentum on all 7 symbols, the CTA core signal; backfill pending)
-**Result (strategy tsmom_12m, 2026-10-06):** v1 1Y +0.194 ±0.185R/tr, 66 trades n<100; 3Y +0.065 ±0.109R/tr, 207 trades → results/BACKFILL.md
+**Result (strategy tsmom_12m, 2026-10-06):** v1 1Y +0.194 ±0.185R/tr, 66 trades n<100; 3Y +0.065 ±0.109R/tr, 207 trades; 5Y +0.080 ±0.084R/tr, 348 trades → results/BACKFILL.md
 **Use:** CTA flow is a slow tailwind for H1-H4 trend trades in the direction of the multi-month trend (optional filter for donchian_trend, supertrend_adx, ema_pullback), not an intraday signal.
 
 ## Costs and execution (facts our tools are built on)

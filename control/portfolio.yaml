@@ -15,6 +15,8 @@ families:
   nas100_overnight_drift: {enabled: false}   # under test (owner session 2026-10-06): long the cash close to 09:00; tests K-indices-001
   nas100_close_momentum: {enabled: false}    # under test (owner session 2026-10-06): the last half hour in the day's direction; tests K-algo-003
   nas100_orb30_break: {enabled: false}   # under test (Manager 2026-10-06): 30-min ORB break, stop at the middle: index_orb made cost-robust
+  nas100_quiet_drift: {enabled: false}   # under test (Manager 2026-10-06): long a calm, quiet-volume rise before NY (JPN225 Quiet Drift EA, mql5)
+  fx_ema_cross_daily_trend: {enabled: false}   # under test (Manager 2026-10-06): H1 EMA 21/50 cross in the daily EMA-200 trend (MIT repo replication)
 
 # Example of later entries written by the Manager:
 #  london_breakout: {enabled: true, pin: [v3], prune: [v2, v5], note: "v3 best E after costs"}
