@@ -25,6 +25,11 @@ The state keeps only the last N bars per timeframe (N from the warm-up plan) plu
 yet: a main bar is processed once the month's M1 covers it, so a D1 bar opening on a month's last evening
 waits for the next month. Positions, pending orders and the trade list live in the state as well, so a
 month checkpoint gives exactly the result of one run.
+
+Speed (2026-10-06, the same numbers: 44 real cells, 7,893 trades, every field compared with the old loop): a bar
+with no position, pending order or shadow skips the fills and exits (nothing can happen in it); every bar's M1
+range comes from one searchsorted a month; the bars are read as plain floats; the hourly spread factors are
+computed for all rows at once (extra.spread_factors); entry() is asked only where it can decide (Track.may_enter).
 """
 from __future__ import annotations
 
@@ -43,7 +48,7 @@ from ..strategy.orders import entry_orders, order_price
 from ..strategy.series import BarSeries
 from ..strategy.spec import load, track_doc
 from ..symbols import trading_day
-from .extra import NONE, Extra, carry, extra_for, spread_factor
+from .extra import NONE, Extra, carry, extra_for, spread_factors
 from .fills import SIGN, entry_fill, first_exit, market_exit, passed, pending_fill, r_multiple
 
 UTC = timezone.utc
@@ -133,22 +138,30 @@ class BackfillEngine:
         base = s["seen"] - len(main)                               # the global index of main[0]
         m1 = np.asarray(s["m1"], dtype=np.float64).reshape(-1, 4)
         mt = m1[:, 0]
+        # every bar's M1 range at once, and the bars as plain floats (2026-10-06: the same numbers, ~2x faster)
+        lo_i = np.searchsorted(mt, main.time, "left").tolist()
+        hi_i = np.searchsorted(mt, ct, "left").tolist()
+        t0s, t1s, opens, highs, lows, closes = (main.time.tolist(), ct.tolist(), main.open.tolist(),
+                                                main.high.tolist(), main.low.tolist(), main.close.tolist())
+        spreads = main.spread.tolist() if e.hour_factors else None    # _series: c.spread x the hour's factor
+        days = track.local.day.tolist() if ready else None
         for j in range(len(main)):
-            t1 = float(ct[j])
+            t1 = t1s[j]
             if t1 <= s["done"] or t1 > limit:
                 continue
-            t0 = float(main.time[j])
-            a, b = np.searchsorted(mt, t0, "left"), np.searchsorted(mt, t1, "left")
-            minutes = (m1[a:b, 0], m1[a:b, 1], m1[a:b, 2], m1[a:b, 3]) if b > a else None
-            bar = (t0, float(main.open[j]), float(main.high[j]), float(main.low[j]))
-            cb = Costs(c.symbol, c.spread * spread_factor(e, t0), c.commission, c.slippage) if e.hour_factors else c
-            self._at_open(s, bar, cb)
-            self._inside(s, bar, minutes, cb)
+            if s["positions"] or s["pending"] or s["shadows"]:    # something can fill or exit in this bar
+                t0 = t0s[j]
+                a, b = lo_i[j], hi_i[j]
+                minutes = (m1[a:b, 0], m1[a:b, 1], m1[a:b, 2], m1[a:b, 3]) if b > a else None
+                bar = (t0, opens[j], highs[j], lows[j])
+                cb = Costs(c.symbol, spreads[j], c.commission, c.slippage) if spreads is not None else c
+                self._at_open(s, bar, cb)
+                self._inside(s, bar, minutes, cb)
             if ready:
-                self._at_close(s, track, j, base + j)
+                self._at_close(s, track, j, base + j, days[j], track.may_enter(j))   # in session and warm
             else:
                 s["counts"]["not_evaluated_bars"] += 1
-            s["done"], s["last"] = t1, [t1, float(main.close[j])]
+            s["done"], s["last"] = t1, [t1, closes[j]]
 
         # trim: the last N bars per timeframe, plus the main bars not processed yet and their M1 minutes
         waiting = int(np.sum(ct > s["done"]))
@@ -291,7 +304,7 @@ class BackfillEngine:
         why = "TP" if e.kind == "tp" else (p["sl_reason"] if p["sl_reason"] in ("BE", "TRAIL") else "SL")
         self._close(s, p, e.time, e.price, why, c)
 
-    def _at_close(self, s: dict, track: Track, j: int, g: int) -> None:
+    def _at_close(self, s: dict, track: Track, j: int, g: int, day: int | None = None, may: bool = True) -> None:
         base = g - j
         for p in s["positions"]:
             if p["closing"]:
@@ -311,9 +324,11 @@ class BackfillEngine:
             if sh["col"] == NM and not sh.get("closing"):
                 ep = Position(sh["side"], sh["fill"], sh["sl"], sh["tp"], sh["sl"], sh["open_g"] - base, sh["signal_t"])
                 sh["closing"] = next((a.reason for a in track.manage(j, ep) if a.kind == "close"), None)
+        if not may:                                                 # out of session or not warm: entry() is []
+            return
         live = [p for p in s["positions"] if not p["closing"]]
         net = sum(SIGN[p["side"]] for p in live)
-        day = int(track.local.day[j])
+        day = int(track.local.day[j]) if day is None else int(day)
         today = s["today"][1] if s["today"][0] == day else 0
         for d in track.entry(j, {"position": (net > 0) - (net < 0), "trades_today": today}):
             if d.outcome != "signal":
@@ -397,7 +412,8 @@ def _spreads(rows: list[list[float]], spread: float, e: Extra):
     """The spread of every bar: the base spread x its hour's factor (one constant without factors)."""
     if not e.hour_factors:
         return spread
-    return np.array([spread * spread_factor(e, r[0]) for r in rows], dtype=np.float64)
+    t = np.asarray(rows, dtype=np.float64).reshape(-1, 6)[:, 0]
+    return spread * spread_factors(e, t)                       # the same products, every row at once
 
 
 def _series(tf: str, rows: list[list[float]], spread) -> BarSeries:

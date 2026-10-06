@@ -72,6 +72,31 @@ def _hour(t: int, tz: str) -> int:
     return datetime.fromtimestamp(t, UTC).astimezone(ZoneInfo(tz)).hour
 
 
+@lru_cache(maxsize=65536)
+def _utc_offset(t: int, tz: str) -> int:
+    """UTC offset in seconds of `tz` at the instant `t`."""
+    return int(datetime.fromtimestamp(t, UTC).astimezone(ZoneInfo(tz)).utcoffset().total_seconds())
+
+
+def spread_factors(e: Extra, ts) -> "np.ndarray":
+    """`spread_factor` for many bar open times at once (the same values): the local hour from each UTC hour's
+    offset; an hour whose offset changes inside it (a DST switch) is looked up minute by minute."""
+    import numpy as np
+    ts = np.asarray(ts, dtype=np.float64)
+    if not e.hour_factors or not len(ts):
+        return np.ones(len(ts), dtype=np.float64)
+    m = (ts.astype(np.int64) // 60) * 60
+    uh, inv = np.unique(m // 3600, return_inverse=True)
+    a = np.array([_utc_offset(int(h) * 3600, e.hour_tz) for h in uh], dtype=np.int64)
+    b = np.array([_utc_offset(int(h) * 3600 + 3599, e.hour_tz) for h in uh], dtype=np.int64)
+    hours = ((m + a[inv]) // 3600) % 24
+    for k in np.flatnonzero(a != b):                           # a switch inside this hour: minute by minute
+        for i in np.flatnonzero(inv == k):
+            hours[i] = _hour(int(m[i]), e.hour_tz)
+    table = np.array([e.hour_factors.get(h, 1.0) for h in range(24)], dtype=np.float64)
+    return table[hours]
+
+
 def spread_factor(e: Extra, t: float) -> float:
     """The spread factor for a bar opening at `t` (unix seconds)."""
     if not e.hour_factors:

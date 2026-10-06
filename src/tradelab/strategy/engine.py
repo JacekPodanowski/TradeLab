@@ -489,6 +489,10 @@ class Track:
                 return True
         return False
 
+    def may_enter(self, i: int) -> bool:
+        """Can bar `i` give a decision at all (warm and in session)? When False, entry() returns []."""
+        return bool(self._ready[i]) and self.in_session(i)
+
     def entry(self, i: int, state: dict | None = None) -> list[Decision]:
         st = {"position": 0, "trades_today": 0, **(state or {})}
         if not self._ready[i] or not self.in_session(i):

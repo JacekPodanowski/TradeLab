@@ -67,7 +67,13 @@ class BarSeries:
 
     @property
     def close_time(self) -> np.ndarray:
-        return self.time + TF_MINUTES[self.tf] * 60
+        """The bar close times, computed once per `time` array (the backtester reads it on every bar)."""
+        hit = self._local.get("close_time")
+        if hit is None or hit[0] is not self.time:
+            ct = self.time + TF_MINUTES[self.tf] * 60
+            ct.setflags(write=False)
+            hit = self._local["close_time"] = (self.time, ct)
+        return hit[1]
 
     def close_local(self, tz: str) -> "LocalTime":
         """The bar close time in `tz`: minute of day, weekday, and a day number (local date)."""

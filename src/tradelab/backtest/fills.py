@@ -89,15 +89,23 @@ def first_exit(side: str, sl: float, tp: float | None, bar: tuple[float, float, 
     """The first fill of the bracket (sl, tp) inside one bar. `bar` = (open time, open, high, low) in bid
     prices; `minutes` = the bar's M1 (time, open, high, low) arrays, or None."""
     t0, o, h, lo = bar
-    one = (np.array([t0]), np.array([o]), np.array([h]), np.array([lo]))
-    sl_hit, tp_hit = _touches(side, sl, tp, one, c)
-    if not sl_hit[0] and not tp_hit[0]:
+    sl_hit, tp_hit = _touch1(side, sl, tp, h, lo, c)              # the bar first, in plain floats (the same IEEE
+    if not sl_hit and not tp_hit:                                 # doubles as the arrays: most bars end here)
         return None
     if minutes is not None and len(minutes[0]):
         got = _walk(side, sl, tp, minutes, c)
         if got is not None:
-            return Exit(got.time, got.price, got.kind, got.settled or ("m1" if sl_hit[0] and tp_hit[0] else ""))
+            return Exit(got.time, got.price, got.kind, got.settled or ("m1" if sl_hit and tp_hit else ""))
+    one = (np.array([t0]), np.array([o]), np.array([h]), np.array([lo]))
     return _walk(side, sl, tp, one, c)                            # no M1 (or M1 disagrees): the bar decides
+
+
+def _touch1(side, sl, tp, h, lo, c) -> tuple[bool, bool]:
+    """`_touches` for one bar of floats."""
+    sp = 0.0 if side == "long" else c.spread
+    if side == "long":
+        return lo + sp <= sl, (h + sp >= tp) if tp is not None else False
+    return h + sp >= sl, (lo + sp <= tp) if tp is not None else False
 
 
 def _touches(side, sl, tp, m, c):
