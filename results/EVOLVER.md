@@ -4,7 +4,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 R per trade; d = the variant minus its parent on the same trades.
 
 - **waits:** no
-- **searching:** S-0099 nas100_overnight_drift@v1, stage screen, since 2026-10-06T14:29, 1 backtests (0 from backfill cells), 7 queued
+- **searching:** S-0100 tsmom_12m@v1, stage screen, since 2026-10-06T14:49, 7 backtests (5 from backfill cells), 56 queued
 
 ## Last search per family
 
@@ -28,6 +28,7 @@ R per trade; d = the variant minus its parent on the same trades.
 | london_breakout_au | london_breakout_au@v1 · 2021-04-01 · costs_v2 · ev2 | 2026-10-03T16:01 | refused | 0.14 | 28 | 0 | no finding: best +adx_min: d +0.05R < 0.10 p=0.0251 (27 tried in the family) |
 | nas100_orb30_break | nas100_orb30_break@v1 · 2021-04-01 · costs_v2 · ev2 · g5 | 2026-10-06T13:52 | refused | 0.56 | 20 | 0 | no finding: best min_range_atr 0.15→0.4: d +0.10R < 0.10 p=0.0804 (13 tried in the family) |
 | nas100_orb_retrace | nas100_orb_retrace@v1 · 2021-04-01 · costs_v2 · ev2 · g5 | 2026-10-06T14:29 | refused | 0.63 | 22 | 0 | no finding: best break_frac 0.25→0.0: p 0.136 > level 0.000134 (LORD++ test 15, 0 earlier discoveries) (15 tried in the family) |
+| nas100_overnight_drift | nas100_overnight_drift@v1 · 2021-04-01 · costs_v2 · ev2 · g5 | 2026-10-06T14:49 | refused | 0.33 | 10 | 0 | no finding: best sl_atr 1.0→0.5: d +0.00R < 0.10 p=0.395 (6 tried in the family) |
 | pdh_pdl_sweep | pdh_pdl_sweep@v1 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T14:48 | refused | 0.32 | 117 | 0 | no finding: best -EURUSD@M5: d +0.03R < 0.10 p=0.0123 (61 tried in the family) |
 | pdh_pdl_sweep>EURUSD | pdh_pdl_sweep@v1>EURUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T18:14 | refused | 0.12 | 34 | 0 | no finding: best -M5 (timeframe): d +0.10R < 0.10 p=0.00933 (85 tried in the family) |
 | pdh_pdl_sweep>GBPUSD | pdh_pdl_sweep@v1>GBPUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T18:06 | refused | 0.12 | 34 | 0 | no finding: best -M5 (timeframe): d +0.10R < 0.10 p=0.00451 (73 tried in the family) |
@@ -54,8 +55,6 @@ R per trade; d = the variant minus its parent on the same trades.
 
 ## Last 30 events
 
-- 2026-10-02T19:16 REFUSED squeeze_breakout variant=squeeze_breakout@v1 search=S-0084 symbol=NAS100: no finding: best min_squeeze_bars 6→3: d +0.01R < 0.10 p=0.399 (97 tried in the family)
-- 2026-10-02T19:18 SEARCH squeeze_breakout variant=squeeze_breakout@v1 search=S-0085 symbol=GBPUSD: specialize on GBPUSD (338 parent trades), 3 tracks
 - 2026-10-02T19:26 REFUSED squeeze_breakout variant=squeeze_breakout@v1 search=S-0085 symbol=GBPUSD: no finding: best min_squeeze_bars 6→3: d +0.06R < 0.10 p=0.0564 (107 tried in the family)
 - 2026-10-02T19:28 SEARCH squeeze_breakout variant=squeeze_breakout@v1 search=S-0086 symbol=XTIUSD: specialize on XTIUSD (320 parent trades), 3 tracks
 - 2026-10-02T19:38 REFUSED squeeze_breakout variant=squeeze_breakout@v1 search=S-0086 symbol=XTIUSD: no finding: best -M15 (timeframe): p 0.0173 > level 1.76e-05 (LORD++ test 118, 0 earlier discoveries) (118 tried in the family)
@@ -84,19 +83,19 @@ R per trade; d = the variant minus its parent on the same trades.
 - 2026-10-06T13:52 SEARCH nas100_orb_retrace variant=nas100_orb_retrace@v1 search=S-0098: IS 2021-04-01..2024-09-30, OOS ..2026-04-01, 1 tracks
 - 2026-10-06T14:29 REFUSED nas100_orb_retrace variant=nas100_orb_retrace@v1 search=S-0098: no finding: best break_frac 0.25→0.0: p 0.136 > level 0.000134 (LORD++ test 15, 0 earlier discoveries) (15 tried in the family)
 - 2026-10-06T14:29 SEARCH nas100_overnight_drift variant=nas100_overnight_drift@v1 search=S-0099: IS 2021-04-01..2024-09-30, OOS ..2026-04-01, 1 tracks
+- 2026-10-06T14:49 REFUSED nas100_overnight_drift variant=nas100_overnight_drift@v1 search=S-0099: no finding: best sl_atr 1.0→0.5: d +0.00R < 0.10 p=0.395 (6 tried in the family)
+- 2026-10-06T14:49 SEARCH tsmom_12m variant=tsmom_12m@v1 search=S-0100: IS 2021-04-01..2024-09-30, OOS ..2026-04-01, 7 tracks
 
 ## Out of sample
 
 no search has reached out of sample yet
 
-## Candidates of the latest search (S-0098)
+## Candidates of the latest search (S-0099)
 
-registry rows: screened 10, candidate 5; the first in order:
-- X-00917 screened min_range_atr 0.1→0.2: d +0.069, p 0.28
-- X-00918 screened +with_prev_day_s: d +0.064, p 0.3
-- X-00919 screened min_range_atr 0.1→0.05: d +0.000, p 1
-- X-00920 screened rr 3→2: d +0.000, p 1
-- X-00921 screened rr 3→4: d +0.000, p 1
-- X-00922 screened min_range_atr 0.1→0.0: d -0.014, p 0.84
-- X-00923 screened +with_prev_day_l: d -0.059, p 0.67
-- X-00924 screened expire 12→6: d -0.108, p 0.75
+registry rows: screened 4, candidate 2; the first in order:
+- X-00932 screened sl_atr 1.0→1.5: d -0.000, p 0.52
+- X-00933 screened sl_atr 1.0→1.25: d -0.002, p 0.64
+- X-00934 screened sl_atr 1.0→0.75: d -0.012, p 0.77
+- X-00935 screened +uptrend: d -0.035, p 0.6
+- X-00936 candidate sl_atr 1.0→0.5: n 859, d +0.004, p 0.4
+- X-00937 candidate sl_atr 1.0→2.0: n 859, d +0.000, p 0.47

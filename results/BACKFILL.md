@@ -1,5 +1,5 @@
-# BACKFILL  2026-10-06 14:37 UTC
-cells 140: done 81, empty 18, running 1, skipped 40
+# BACKFILL  2026-10-06 14:54 UTC
+cells 140: done 89, empty 10, running 1, skipped 40
 engine: ready
 read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge shows only when the interval stays above 0; ! = data warning (below); 5Y/10Y run where 3Y is promising or 1Y or 3Y is positive (held = waiting for 3Y, skipped = neither); stale = done under an older cost model, running again under costs v2
 
@@ -8,14 +8,14 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | index_orb@v1 | +17.8R 172tr (+0.10R/tr ±0.24) | +60.9R 514tr (+0.12R/tr ±0.16) | +125.2R 868tr (+0.14R/tr ±0.12) | +252.5R 1687tr (+0.15R/tr ±0.09) |
 | london_breakout_au@v1 | +6.2R 191tr (+0.03R/tr ±0.14) | +0.8R 566tr (+0.00R/tr ±0.08) | -99.3R 1057tr (-0.09R/tr ±0.06) | -182.2R 2126tr (-0.09R/tr ±0.04) |
 | nas100_close_momentum@v1 | -10.4R 156tr (-0.07R/tr ±0.06) | -27.2R 465tr (-0.06R/tr ±0.04) | 0/1 skipped | 0/1 skipped |
-| nas100_orb30_break@v1 | +8.9R 228tr (+0.04R/tr ±0.14) | +35.3R 694tr (+0.05R/tr ±0.08) | +71.5R 1155tr (+0.06R/tr ±0.06) | 0/1 empty |
+| nas100_orb30_break@v1 | +8.9R 228tr (+0.04R/tr ±0.14) | +35.3R 694tr (+0.05R/tr ±0.08) | +71.5R 1155tr (+0.06R/tr ±0.06) | 0/1 running |
 | nas100_orb_retrace@v1 | +4.5R 71tr (+0.06R/tr ±0.37) n<100 | +0.6R 228tr (+0.00R/tr ±0.23) | +3.2R 354tr (+0.01R/tr ±0.18) | 0/1 empty |
 | nas100_overnight_drift@v1 | +3.2R 248tr (+0.01R/tr ±0.04) | +12.7R 743tr (+0.02R/tr ±0.02) | +3.6R 1230tr (+0.00R/tr ±0.02) | 0/1 empty |
-| sr_trend_bounce@v1 | -895.9R 4536tr (-0.20R/tr ±0.03) | -2806.2R 13472tr (-0.21R/tr ±0.02) | 0/14 running | 0/14 empty |
-| tsmom_12m@v1 | +12.8R 66tr (+0.19R/tr ±0.18) n<100 | +13.5R 207tr (+0.06R/tr ±0.11) | 0/7 empty | 0/7 empty |
-| us_open_orb@v1 | -39.8R 365tr (-0.11R/tr ±0.20) | -148.3R 1103tr (-0.13R/tr ±0.11) | 0/3 empty | 0/3 empty |
+| sr_trend_bounce@v1 | -895.9R 4536tr (-0.20R/tr ±0.03) | -2806.2R 13472tr (-0.21R/tr ±0.02) | -32.6R 916tr (-0.04R/tr ±0.07) | 0/14 empty |
+| tsmom_12m@v1 | +12.8R 66tr (+0.19R/tr ±0.18) n<100 | +13.5R 207tr (+0.06R/tr ±0.11) | +33.3R 289tr (+0.12R/tr ±0.09) | 0/7 empty |
+| us_open_orb@v1 | -39.8R 365tr (-0.11R/tr ±0.20) | -148.3R 1103tr (-0.13R/tr ±0.11) | -47.2R 641tr (-0.07R/tr ±0.14) | 0/3 empty |
 | xauusd_asia_drift@v1 | +25.2R 256tr (+0.10R/tr ±0.13) | +25.3R 771tr (+0.03R/tr ±0.07) | -10.1R 1286tr (-0.01R/tr ±0.05) | -148.2R 2576tr (-0.06R/tr ±0.04) |
-| xauusd_london_continuation@v1 | -18.2R 519tr (-0.04R/tr ±0.07) | -17.0R 1552tr (-0.01R/tr ±0.04) | 0/2 empty | 0/2 empty |
+| xauusd_london_continuation@v1 | -18.2R 519tr (-0.04R/tr ±0.07) | -17.0R 1552tr (-0.01R/tr ±0.04) | +13.4R 1289tr (+0.01R/tr ±0.04) | 0/2 empty |
 | xtiusd_pit_orb@v1 | -33.2R 136tr (-0.24R/tr ±0.27) | -87.1R 417tr (-0.21R/tr ±0.16) | 0/1 skipped | 0/1 skipped |
 
 ## Costs: the old cost model next to v2
