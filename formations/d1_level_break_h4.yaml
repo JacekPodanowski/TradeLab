@@ -24,4 +24,26 @@ detect:
   long:  "trend.dir == 1 and lvd.resistance_touches >= $touches and close > lvd.resistance and close[1] <= lvd.resistance"
   short: "trend.dir == -1 and lvd.support_touches >= $touches and close < lvd.support and close[1] >= lvd.support"
 claim: {horizon_bars: 30, direction: with, move_atr: 2.0}
-status: untested
+status: needs_more_data
+results:
+  tested: '2026-10-06'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 665
+  excess_r: 0.082
+  ci: [-0.009, 0.173]
+  p: 0.13925
+  q: 0.4045
+  hit: 0.362
+  baseline_hit: 0.336
+  backtest:
+    trades: 1368
+    e_r: -0.007
+    ci: [-0.07, 0.056]
+    pf: 0.99
+    total_r: -9.2
+    cost_atr: 0.061
+    bracket: not needed
+    screen: true
+  why: 'inconclusive: excess +0.08 R, q 0.405; as a trade -0.01R after costs on 1368'
+  report: results/formations/d1_level_break_h4.md

@@ -22,4 +22,26 @@ detect:
   long:  "lv.resistance_touches >= $touches and between(lv.resistance - close, $min_atr * atr, $near_atr * atr) and close > close[1] and close > open"
   short: "lv.support_touches >= $touches and between(close - lv.support, $min_atr * atr, $near_atr * atr) and close < close[1] and close < open"
 claim: {horizon_bars: 20, direction: with, move_atr: 1.5}
-status: untested
+status: rejected
+results:
+  tested: '2026-10-06'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 14428
+  excess_r: 0.003
+  ci: [-0.013, 0.02]
+  p: 0.74264
+  q: 0.9052
+  hit: 0.394
+  baseline_hit: 0.393
+  backtest:
+    trades: 21541
+    e_r: -0.104
+    ci: [-0.118, -0.09]
+    pf: 0.84
+    total_r: -2238.6
+    cost_atr: 0.116
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.00 R, 90% CI top +0.02 < 0.1; as a trade -0.10R after costs on 21541'
+  report: results/formations/level_magnet_approach.md

@@ -25,4 +25,26 @@ detect:
   long:  "lv.resistance_touches[1] >= $touches and close > lv.resistance[1] and lowest(low, $w)[1] > lowest(low, $w)[$w_prev] + $rise_atr * atr"
   short: "lv.support_touches[1] >= $touches and close < lv.support[1] and highest(high, $w)[1] < highest(high, $w)[$w_prev] - $rise_atr * atr"
 claim: {horizon_bars: 20, direction: with, move_atr: 1.5}
-status: untested
+status: rejected
+results:
+  tested: '2026-10-06'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 6771
+  excess_r: -0.008
+  ci: [-0.033, 0.017]
+  p: 0.59404
+  q: 0.8218
+  hit: 0.393
+  baseline_hit: 0.396
+  backtest:
+    trades: 9539
+    e_r: -0.123
+    ci: [-0.144, -0.102]
+    pf: 0.81
+    total_r: -1172.5
+    cost_atr: 0.119
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.01 R, 90% CI top +0.02 < 0.1; as a trade -0.12R after costs on 9539'
+  report: results/formations/level_compression_break.md

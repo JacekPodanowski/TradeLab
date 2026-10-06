@@ -23,4 +23,26 @@ detect:
   long:  "lv.support_touches[2] >= $touches and close[1] < lv.support[2] and close > lv.support[2]"
   short: "lv.resistance_touches[2] >= $touches and close[1] > lv.resistance[2] and close < lv.resistance[2]"
 claim: {horizon_bars: 20, direction: with, move_atr: 1.5}
-status: untested
+status: rejected
+results:
+  tested: '2026-10-06'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 6187
+  excess_r: 0.014
+  ci: [-0.011, 0.039]
+  p: 0.36325
+  q: 0.6994
+  hit: 0.399
+  baseline_hit: 0.393
+  backtest:
+    trades: 6911
+    e_r: -0.111
+    ci: [-0.135, -0.086]
+    pf: 0.83
+    total_r: -765.8
+    cost_atr: 0.116
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.01 R, 90% CI top +0.04 < 0.1; as a trade -0.11R after costs on 6911'
+  report: results/formations/level_failed_break_trap.md
