@@ -36,6 +36,10 @@ def _months(start: datetime, end: datetime):
 def m1(cache, symbol: str, start: datetime, end: datetime) -> np.ndarray:
     """M1 rows (time, open, high, low, close, volume) with open time in [start, end), oldest first."""
     a, z = start.timestamp(), end.timestamp()
+    if hasattr(cache, "_arrays"):                                          # the Lab's BarCache: its parsed months
+        parts = [cache._arrays(symbol, y, m) for y, m in _months(start, end)]
+        rows = np.concatenate([p for p in parts if len(p)]) if any(len(p) for p in parts) else np.zeros((0, 6))
+        return rows[(rows[:, 0] >= a) & (rows[:, 0] < z)]
     folder = cache.dir(symbol) if hasattr(cache, "dir") else None
     if folder is not None and folder.is_dir() and any(folder.glob("*.csv.gz")):
         parts = []

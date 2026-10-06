@@ -14,6 +14,15 @@ the UTC day for crypto), so the Sunday-evening open belongs to Monday and never 
 of its own, and H4 lines up with the broker's chart (I-003, tools audit A-06). `load()` returns bars that
 OPEN in [start, end); a D1 bar opening on a month's last evening belongs to that month.
 
+Fast path (2026-10-06, measured: a 1Y M15 backtest spent 43 of its 48 s here): each month file is parsed once into
+numpy arrays (np.loadtxt: bit-identical to the csv/float path, tested), kept per process (MONTHS_KEPT), sliced
+with searchsorted, and resampled with numpy (`load_rows`: plain [time, o, h, l, c, v] rows, what the backtester
+reads); `load` wraps the same rows in Bars for everyone else. The numbers are exactly the old ones (tests).
+A parsed month is also kept beside its file as `<yyyy-mm>.npy` (the same array, loaded in milliseconds instead of
+~0.1 s; ~1.4 MB a month), used only while it is at least as new as the .csv.gz and written again when the month
+changes. Deleting the .npy files is always safe. `load_rows_multi` reads a range once for several timeframes
+(a backtest's warm-up reaches years back for a slow indicator: once, not once per timeframe).
+
 Only missing ranges are fetched. The source is the Trader (GET /bars): it holds the one broker token pair, and
 the Lab never logs in to the broker itself (docs/BROKER.md -> Who logs in). The cache is never put in git and
 never goes to the Trader.
@@ -32,12 +41,16 @@ from pathlib import Path
 from typing import Protocol
 from zoneinfo import ZoneInfo
 
+import numpy as np
+
 from ..broker.base import TF_MINUTES, Bar
 
 UTC = timezone.utc
 BASE = "M1"
 SLICE_DAYS = 28                                   # M1 days per fetch (~40k bars)
 FLUSH_BARS = 200_000                               # bars kept in memory before writing to disk
+MONTHS_KEPT = 36                                   # parsed M1 months kept per process (~2 MB each)
+EMPTY = np.empty((0, 6), dtype=np.float64)
 
 
 class BarSource(Protocol):
@@ -111,10 +124,49 @@ def resample(m1: list[Bar], tf: str, start: datetime | None = None, end: datetim
     return [Bar(datetime.fromtimestamp(k, UTC), o, h, lo, c, v) for k, o, h, lo, c, v in out if a <= k < z and k + step <= zc]
 
 
+def resample_rows(m1: np.ndarray, tf: str, a: float, z: float, zc: float,
+                  day: tuple[int, str] | None = None) -> np.ndarray:
+    """`resample` on an (n, 6) array of M1 rows [time, open, high, low, close, volume] (oldest first): the same
+    bars, as rows. Consecutive minutes with the same bucket make one bar (open first, high max, low min, close
+    last, volume summed)."""
+    if tf == BASE:
+        t = m1[:, 0]
+        return m1[(t >= a) & (t < z)]
+    if not len(m1):
+        return EMPTY
+    step = TF_MINUTES[tf] * 60
+    t = m1[:, 0].astype(np.int64)
+    if day is None or tf not in ("H4", "D1"):
+        k = t - t % step
+    else:
+        close, tz = day
+        hours = t // 3600
+        uh, inv = np.unique(hours, return_inverse=True)
+        off = np.array([_offset(tz, int(h)) for h in uh], dtype=np.int64)[inv]
+        shifted = t + off - close * 60
+        k = shifted - shifted % step + close * 60 - off
+    starts = np.flatnonzero(np.r_[True, k[1:] != k[:-1]])
+    ends = np.r_[starts[1:] - 1, len(k) - 1]
+    out = np.empty((len(starts), 6), dtype=np.float64)
+    out[:, 0] = k[starts]
+    out[:, 1] = m1[starts, 1]
+    out[:, 2] = np.maximum.reduceat(m1[:, 2], starts)
+    out[:, 3] = np.minimum.reduceat(m1[:, 3], starts)
+    out[:, 4] = m1[ends, 4]
+    out[:, 5] = np.add.reduceat(m1[:, 5], starts)
+    kk = out[:, 0]
+    return out[(kk >= a) & (kk < z) & (kk + step <= zc)]
+
+
+def to_bars(rows: np.ndarray) -> list[Bar]:
+    return [Bar(datetime.fromtimestamp(t, UTC), o, h, lo, c, v) for t, o, h, lo, c, v in rows.tolist()]
+
+
 class BarCache:
     def __init__(self, root: Path, source: BarSource):
         self.root, self.source = Path(root), source
         self._month = lru_cache(maxsize=8)(self._read_month_uncached)
+        self._arrays = lru_cache(maxsize=MONTHS_KEPT)(self._month_arrays_uncached)
 
     def dir(self, symbol: str, tf: str = BASE) -> Path:
         return self.root / self.source.name / symbol / BASE
@@ -169,6 +221,45 @@ class BarCache:
     def _read_month(self, symbol, year, month) -> dict[int, tuple]:
         return self._month(symbol, year, month)
 
+    def _month_arrays_uncached(self, symbol, year, month) -> np.ndarray:
+        """A month's M1 rows as an (n, 6) float64 array, oldest first (the fast path): from its .npy when that
+        is current, else parsed from the .csv.gz and kept as .npy for next time."""
+        p = self._month_file(symbol, year, month)
+        try:
+            src = p.stat().st_mtime_ns
+        except OSError:
+            return EMPTY
+        npy = p.with_name(p.name[:-len(".csv.gz")] + ".npy")
+        a = None
+        try:
+            if npy.stat().st_mtime_ns >= src:
+                a = np.load(npy, allow_pickle=False)
+        except (OSError, ValueError):
+            a = None
+        if a is None or a.ndim != 2 or a.shape[1] != 6:
+            a = np.loadtxt(io.BytesIO(gzip.decompress(p.read_bytes())), delimiter=",", skiprows=1, dtype=np.float64,
+                           ndmin=2)                   # one decompress: 40% faster than gzip's line by line
+            if len(a):
+                a = a[np.argsort(a[:, 0], kind="stable")]
+            self._keep_npy(npy, a)
+        if not len(a):
+            return EMPTY
+        a.setflags(write=False)                       # shared by every load of this process: never changed
+        return a
+
+    @staticmethod
+    def _keep_npy(npy: Path, a: np.ndarray) -> None:
+        tmp = npy.with_name(f".{npy.stem}.{os.getpid()}.{threading.get_ident()}.npy")
+        try:
+            with open(tmp, "wb") as f:
+                np.save(f, np.ascontiguousarray(a, dtype=np.float64), allow_pickle=False)
+            os.replace(tmp, npy)
+        except OSError:                               # a read-only cache: parse every time, as before
+            try:
+                tmp.unlink(missing_ok=True)
+            except OSError:
+                pass
+
     def _read_month_uncached(self, symbol, year, month) -> dict[int, tuple]:
         p = self._month_file(symbol, year, month)
         if not p.exists():
@@ -199,6 +290,7 @@ class BarCache:
                 f.write(buf.getvalue())
             os.replace(tmp, p)
         self._month.cache_clear()
+        self._arrays.cache_clear()                    # the .npy is older than its new .csv.gz now: parsed again
         return added
 
     def covered_until(self, symbol: str, at: datetime) -> datetime:
@@ -213,15 +305,49 @@ class BarCache:
         """`tf` bars with open time in [start, end), built from M1; only bars the fetched data fully covers
         (a bar opening before `end` may close after it: its M1 minutes are read up to one bar past `end`, but
         never past `until`, e.g. a backtest period's end, which the holdout follows)."""
+        return to_bars(self.load_rows(symbol, tf, start, end, until))
+
+    def load_rows(self, symbol: str, tf: str, start: datetime, end: datetime,
+                  until: datetime | None = None) -> np.ndarray:
+        """`load` as an (n, 6) array of rows [open time (unix s), open, high, low, close, volume]: the same bars,
+        without building a Bar per minute (the backtester's path)."""
         from ..symbols import trading_day
         covered = self.covered_until(symbol, start)
         end = min(end, covered)
         stop = min(end + timedelta(minutes=TF_MINUTES[tf]), covered, until or covered)
-        m1, a, z = [], start.timestamp(), stop.timestamp()
+        a, z = start.timestamp(), stop.timestamp()
+        parts = []
         y, m = start.year, start.month
         while (y, m) <= (stop.year, stop.month):
-            for t, (o, h, lo, c, v) in sorted(self._read_month(symbol, y, m).items()):
-                if a <= t < z:
-                    m1.append(Bar(datetime.fromtimestamp(t, UTC), o, h, lo, c, v))
+            arr = self._arrays(symbol, y, m)
+            if len(arr):
+                t = arr[:, 0]
+                parts.append(arr[np.searchsorted(t, a, "left"):np.searchsorted(t, z, "left")])
             y, m = (y + 1, 1) if m == 12 else (y, m + 1)
-        return resample(m1, tf, start, end, day=trading_day(symbol), covered=stop)
+        m1 = np.concatenate(parts) if parts else EMPTY
+        return resample_rows(m1, tf, a, end.timestamp(), z, day=trading_day(symbol))
+
+    def load_rows_multi(self, symbol: str, tfs, start: datetime, end: datetime,
+                        until: datetime | None = None) -> dict[str, np.ndarray]:
+        """{tf: load_rows(symbol, tf, start, end, until)} with the month files read once for all of them."""
+        from ..symbols import trading_day
+        covered = self.covered_until(symbol, start)
+        end = min(end, covered)
+        stops = {tf: min(end + timedelta(minutes=TF_MINUTES[tf]), covered, until or covered) for tf in tfs}
+        last = max(stops.values())
+        a = start.timestamp()
+        parts = []
+        y, m = start.year, start.month
+        while (y, m) <= (last.year, last.month):
+            arr = self._arrays(symbol, y, m)
+            if len(arr):
+                t = arr[:, 0]
+                parts.append(arr[np.searchsorted(t, a, "left"):np.searchsorted(t, last.timestamp(), "left")])
+            y, m = (y + 1, 1) if m == 12 else (y, m + 1)
+        m1 = np.concatenate(parts) if parts else EMPTY
+        day = trading_day(symbol)
+        out = {}
+        for tf, stop in stops.items():
+            z = stop.timestamp()
+            out[tf] = resample_rows(m1[:np.searchsorted(m1[:, 0], z, "left")], tf, a, end.timestamp(), z, day=day)
+        return out

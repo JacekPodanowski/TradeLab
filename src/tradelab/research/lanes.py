@@ -1,6 +1,6 @@
 """The research lanes and the core count (owner, 2026-10-06; docs/CORES.md).
 
-All research moves forward at once, on at most `research.cores` of the Lab's cores (control/bot.yaml; 5 of 8, the
+All research moves forward at once, on at most `research.cores` of the Lab's cores (control/bot.yaml; 6 of 8, the
 PC stays usable). The work comes in four lanes, each with its own queue (research/planners.py):
 
     backtests   the backfill grid: strategy backtests on 1Y / 3Y / 5Y / 10Y
@@ -23,7 +23,7 @@ LANES: dict[str, tuple[str, ...]] = {          # lane -> the kinds of task it ru
     "evolver": ("evolver",),
     "knowledge": ("jobs", "calibrate", "datacheck"),
 }
-DEFAULTS = {"cores": 5}
+DEFAULTS = {"cores": 6}
 
 
 def settings(root: Path) -> dict:

@@ -78,3 +78,23 @@ def test_a_tests_answer_is_written_into_every_rule_that_names_it(tmp_path):
     assert ("control/jobs/levels-trend-filters-*.yaml\n**Result (job levels-trend-filters-orb, 2026-10-06):** "
             "+trend_h4 1Y: +0.050R/tr → results/jobs/x.md\n**Use:** y") in text
     assert record_result(root, "job", "nobody-names-it", "x") == []
+
+
+def test_every_named_test_gets_its_current_answer(tmp_path):
+    from tradelab.knowledge import named_tests, sync_results
+    root = _repo(tmp_path, "".join([
+        r(1, "**Tested by:** formation conf"),
+        r(2, "**Tested by:** strategy orb"),
+        r(3, "**Tested by:** formation open; control/jobs/pl-*.yaml"),
+    ]))
+    (root / "formations" / "conf.yaml").write_text(
+        "status: confirmed\nresults: {tested: 2026-10-05, why: 'edge +0.30 R, +0.12R/trade after costs'}\n")
+    (root / "results" / "jobs").mkdir(parents=True)
+    (root / "results" / "jobs" / "pl-orb.md").write_text("# JOB pl-orb | placebo\n")
+    assert named_tests(root) == {("formation", "conf"), ("strategy", "orb"), ("formation", "open"), ("job", "pl-orb")}
+    done = sync_results(root, tmp_path / "data")
+    text = (root / "knowledge" / "gold.md").read_text(encoding="utf-8")
+    assert "**Result (formation conf, 2026-10-05):** confirmed: edge +0.30 R" in text and done == ["formation conf"]
+    assert "formation open" not in text.split("**Tested by:** formation open")[1].split("###")[0].replace(
+        "**Tested by:** formation open", "")                   # no verdict yet: nothing written
+    assert sync_results(root, tmp_path / "data") == []          # nothing new: no file changes

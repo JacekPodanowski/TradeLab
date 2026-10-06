@@ -19,8 +19,8 @@ it picks it up within minutes (at once after a pull, at most 5 minutes later).
 | a question answered (a filter, a sweep, a cost stress, a placebo) | `control/jobs/<id>.yaml` (RESEARCH.md → Research jobs) | knowledge | results/jobs/<id>.md |
 | a better version of a trading family | nothing: the evolver searches `enabled` families by itself | evolver | results/EVOLVER.md, a new `vN` file |
 
-- **Link the test to its knowledge rule**: `**Tested by:** job <id>` (or `formation <id>`) in the rule, and the
-  answer's one line is written under it by itself (Results into knowledge, below).
+- **Link the test to its knowledge rule**: `**Tested by:** job <id>` (or `formation <id>`, `strategy <family>`) in
+  the rule, and the answer's one line is written under it by itself (Results into knowledge, below).
 - **Jump the queue:** "Run next" on the Research page, or `tradelab research backfill --next family@vN`.
 - **Run a job again:** change its file (a comment is enough): a job runs once per file content.
 - **Watch it:** the Research page's Cores card (live); `tradelab research status` (each core's task); a cloud
@@ -32,10 +32,11 @@ it picks it up within minutes (at once after a pull, at most 5 minutes later).
 
 ## The idea
 
-All research moves forward **at the same time**, on **at most 5 of the PC's 8 cores**, so the PC stays usable:
+All research moves forward **at the same time**, on **at most 6 of the PC's 8 cores** (`research.cores`), so the PC
+stays usable:
 **one scheduler, one task shape, one rule.**
 
-- **Five workers, one per core** (`research.cores`): long-lived processes. A worker belongs to no kind of work: it
+- **Six workers, one per core** (`research.cores`): long-lived processes. A worker belongs to no kind of work: it
   runs the task it is handed (CPU only: a backtest, an event study) and sends the result back. Workers write no
   state files.
 - **Every piece of research is a task** of one shape, a few minutes at most: a backfill cell, one run of a research
@@ -51,11 +52,11 @@ All research moves forward **at the same time**, on **at most 5 of the PC's 8 co
 | 2 | **formations** | the Formationer: one formation test after another (results/formations/) |
 | 3 | **evolver** | the evolver's searches for better versions, one backtest unit per task (results/EVOLVER.md) |
 | 4 | **knowledge** | research jobs in `control/jobs/` (filters, placebos, cost stress, sweeps: tests of what we know), one run per task; the weekly evidence calibrator and bar data check |
-| 5 | any lane | the task that has waited longest |
+| 5, 6 | any lane | the task that has waited longest |
 
 - A free core takes **its own lane's next task**. Only when its lane has none does it help: it takes the task of
   the lane that has waited longest ("helping <lane>" on the card).
-- Core 5 (and any core past 4) always takes the longest-waiting task.
+- Cores 5 and 6 (any core past 4) always take the longest-waiting task, whatever its lane.
 - Tasks are short, so a core that helps comes back to its own lane **within one task**. No lending, no budget, no
   waiting for a borrower: the limit is simply the number of workers.
 - A lane may have several tasks in flight when they're independent (backfill cells, job runs, the evolver's units
@@ -141,10 +142,12 @@ CLI, the BRIEF and the status bar read (`current_job`, `jobs_running`, `last_res
 
 ## Results into knowledge
 
-When a research job is answered or a formation gets its verdict, one line of the answer goes into every knowledge
-rule whose `**Tested by:**` names it (`job <id>`, a `control/jobs/<id>.yaml` path, `*` allowed, or `formation <id>`):
-`**Result (job placebo-orb, 2026-10-07):** … → results/jobs/placebo-orb.md`, replacing that test's earlier line
-(`knowledge.record_result`; knowledge/README.md). Moving a rule to the compendium or failed.md stays a decision. The
+Every test a knowledge rule's `**Tested by:**` names (`job <id>`, a `control/jobs/<id>.yaml` path, `*` allowed,
+`formation <id>`, `strategy <family>`) gets its current answer as one line under it: a job's answer, a formation's
+verdict, a strategy's finished backfill periods (mean R per trade ±90%, trades):
+`**Result (job placebo-orb, 2026-10-07):** … → results/jobs/placebo-orb.md`, replacing that test's earlier line,
+dated by the test itself. A job or a verdict writes its line the moment it ends; the coordinator checks every named
+test every 10 minutes (`knowledge.sync_results`; by hand: `tradelab knowledge results`). Moving a rule to the compendium or failed.md stays a decision. The
 Lab publishes `knowledge/` with its results (`git.publish_paths`).
 
 ## Settings and keeping it running
@@ -152,11 +155,13 @@ Lab publishes `knowledge/` with its results (`git.publish_paths`).
 ```yaml
 # control/bot.yaml
 research:
-  cores: 5        # all research together: this many worker processes, one per core
+  cores: 6        # all research together: this many worker processes, one per core (owner, 2026-10-06)
 backfill:
   workers: 4      # only a shell's batch (`tradelab research backfill`, a job run by hand): backtests side by side
 ```
 
+- **A change of `research.cores`**: the service notices it within 30 s, every task saves its place, and it
+  starts again with that many workers.
 - **A worker that dies** (out of memory): its task goes back to its queue, the worker starts again, logged.
 - **New code on `main`**: every task saves its place, the service exits, Docker starts it on the new code.
 - **A crashed service** (any of the Lab's containers): `scripts/lab_watchdog.py` starts it again within 5 minutes

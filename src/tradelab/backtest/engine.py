@@ -59,6 +59,10 @@ def _iso(t: float) -> str:
 
 
 def _rows(bars) -> list[list[float]]:
+    if bars is None:
+        return []
+    if isinstance(bars, np.ndarray):                    # BarCache.load_rows: already rows, converted in C
+        return bars.tolist()
     return [[b.time.timestamp(), b.open, b.high, b.low, b.close, b.volume] if isinstance(b, Bar) else list(map(float, b))
             for b in bars]
 
@@ -85,7 +89,7 @@ class BackfillEngine:
         c = self._costs(symbol)
         keep = {x: int(n) for x, n in warmup_plan(doc, symbol, tf).items()}
         keep = {x: n for x, n in keep.items() if x in set(track.needed_tfs()) | {tf}}
-        bars = {x: _rows(warmup.get(x) or []) for x in keep}
+        bars = {x: _rows(warmup.get(x)) for x in keep}
         return {"v": STATE_VERSION, "path": str(strategy_path), "symbol": symbol, "tf": tf,
                 "start": start.timestamp(), "end": end.timestamp(),
                 "costs": {"spread": c.spread, "commission": c.commission, "slippage": c.slippage},
@@ -102,11 +106,11 @@ class BackfillEngine:
         for x in s["keep"]:                                        # append the new bars to each tail
             old = s["bars"][x]
             last = old[-1][0] if old else -math.inf
-            new = [r for r in _rows(bars.get(x) or []) if r[0] > last]
+            new = [r for r in _rows(bars.get(x)) if r[0] > last]
             s["bars"][x] = old + new
             if x == tf:
                 s["seen"] += len(new)
-        new_m1 = _rows(bars.get("M1") or [])
+        new_m1 = _rows(bars.get("M1"))
         if "M1" in bars:
             last = s["m1"][-1][0] if s["m1"] else -math.inf
             s["m1"] += [r[:4] for r in new_m1 if r[0] > last]

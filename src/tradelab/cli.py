@@ -633,6 +633,16 @@ def _knowledge_check(args) -> int:
     return 1 if r["missing"] or r["stale"] else 0
 
 
+def _knowledge_results(args) -> int:
+    """Write every named test's current answer into its knowledge rules now (the research service does it every
+    10 minutes)."""
+    from .knowledge import sync_results
+    from .paths import data_dir, repo_root
+    done = sync_results(repo_root(), data_dir())
+    print(f"knowledge: {len(done)} tests' answers written" if done else "knowledge: every result line is up to date")
+    return 0
+
+
 def _archive(args) -> int:
     """Move what doesn't work to archive/ (src/tradelab/archive.py), bring it back, or list what the rules suggest."""
     from . import archive as ar
@@ -1003,6 +1013,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.set_defaults(fn=_research_harvester)
     kn = sub.add_parser("knowledge", help="the compendium's rules and their tests").add_subparsers(dest="action", required=True)
     kn.add_parser("check", help="every rule names its test; what to move to Proven or failed.md").set_defaults(fn=_knowledge_check)
+    kn.add_parser("results", help="write every named test's current answer into its rules").set_defaults(fn=_knowledge_results)
     ar = sub.add_parser("archive", help="move a failed strategy / formation and its reports to archive/")
     a = ar.add_subparsers(dest="what", required=True)
     for kind in ("strategy", "formation"):

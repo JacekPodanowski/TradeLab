@@ -26,7 +26,7 @@ owner asks (CLAUDE.md task D).
 
 ## How you use the Lab's research
 
-The Lab runs all research at once on 5 cores, by itself, around the clock (unless the owner put it to sleep):
+The Lab runs all research at once on 6 cores, by itself, around the clock (unless the owner put it to sleep):
 backtests, formation tests, the evolver and research jobs, each on its own core ([docs/CORES.md](docs/CORES.md)).
 **You give it work by committing files**, never by running research yourself; it picks them up within minutes of
 your push, and the answers are in `results/` by your next run:
@@ -36,8 +36,9 @@ your push, and the answers are in `results/` by your next run:
 - **a research job** (`control/jobs/<id>.yaml`: backtest, sweep, filter, placebo, cost stress) → `results/jobs/<id>.md`;
   to run it again, change the file;
 - **the evolver** needs nothing: it searches the trading families itself → `results/EVOLVER.md`.
-Name each rule's test in knowledge (`**Tested by:** job <id>` / `formation <id>`): the answer's line is written into
-the rule by itself, so task 1's knowledge step only has to decide (prove, fail, keep). What the Lab is doing now:
+Name each rule's test in knowledge (`**Tested by:** job <id>` / `formation <id>` / `strategy <family>`): its current
+answer (a job's, a formation's verdict, a strategy's finished backfill periods) is written under it by itself as a
+`**Result (…)**` line within 10 minutes, so task 1's knowledge step only has to decide (prove, fail, keep). What the Lab is doing now:
 `results/LAB.md` and the Research page's Cores card (the owner's view).
 
 ## 0 · Start

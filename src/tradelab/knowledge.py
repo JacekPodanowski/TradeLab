@@ -173,3 +173,98 @@ def check(root: Path) -> dict[str, list[str]]:
             if st and any(s in ("rejected", "archived") for s in st):
                 out["stale"].append(title)
     return out
+
+
+# ---------------- every named test's current answer (the research coordinator, every 10 minutes) ----------------
+def named_tests(root: Path) -> set[tuple[str, str]]:
+    """(kind, name) of every formation, strategy and job a rule's Tested by line names (a job's path with `*`
+    expanded over control/jobs/ and the answers in results/jobs/)."""
+    root = Path(root)
+    jobs = {p.stem for p in (root / "control" / "jobs").glob("*.yaml")} | \
+           {p.stem for p in (root / "results" / "jobs").glob("*.md")}
+    out = set()
+    for f in sorted((root / "knowledge").glob("*.md")):
+        if f.name in ("README.md", "failed.md"):
+            continue
+        for m in TESTED.finditer(f.read_text(encoding="utf-8")):
+            out |= {(k, n) for k, n in REF.findall(m[1]) if k in ("formation", "strategy", "job") and KIND_OK[k](n)}
+            out |= {("job", j) for pat in JOB_PATH.findall(m[1]) for j in jobs if fnmatch.fnmatchcase(j, pat)}
+    return out
+
+
+def _formation_result(root: Path, fid: str) -> tuple[str, str, str] | None:
+    for p in (root / "formations" / f"{fid}.yaml", root / "formations" / "archive" / f"{fid}.yaml"):
+        if p.exists():
+            f = yaml.safe_load(p.read_text(encoding="utf-8")) or {}
+            res = f.get("results") or {}
+            if f.get("status") in (None, "untested", "testing") or not res.get("tested"):
+                return None
+            where = " (archived)" if "archive" in p.parts else ""
+            return f"{f['status']}{where}: {res.get('why', '')}", f"results/formations/{fid}.md", str(res["tested"])[:10]
+    return None
+
+
+_JOB_CACHE: dict[tuple, str] = {}
+
+
+def _job_result(root: Path, data: Path, jid: str) -> tuple[str, str, str] | None:
+    from .research import jobs as J
+    rec = J.load_state(data).get(jid) or {}
+    day = str(rec.get("finished_at") or "")[:10]
+    if rec.get("state") == "refused":
+        return f"refused: {rec.get('reason', '')}", f"results/jobs/{jid}.md", day
+    path = root / "control" / "jobs" / f"{jid}.yaml"
+    if rec.get("state") != "done" or not path.exists() or J.file_hash(path) != rec.get("hash"):
+        return None                                    # not answered, or its file changed since (it runs again)
+    key = (jid, rec.get("hash"), rec.get("finished_at"))
+    if key not in _JOB_CACHE:
+        _JOB_CACHE[key] = J.summary(root, J.parse(root, path), rec)
+    return _JOB_CACHE[key], f"results/jobs/{jid}.md", day
+
+
+def _strategy_result(grid: dict, cells: dict, fam: str) -> tuple[str, str, str] | None:
+    """Each version's finished backfill periods: mean R per trade ±90%, trades (the pooled grid)."""
+    parts, days = [], []
+    for row in grid["rows"]:
+        if row["family"] != fam:
+            continue
+        done = [f"{per} {p['mean_r']:+.3f} ±{p['ci_r']:.3f}R/tr, {p['trades']} trades" + (" n<100" if p["trades"] < 100 else "")
+                for per, p in row["periods"].items()
+                if p["done"] and p["done"] == p["cells"] - p["states"].get("skipped", 0) and p["mean_r"] is not None]
+        if done:
+            parts.append(f"v{row['version']} " + "; ".join(done))
+    if not parts:
+        return None
+    days = [str(e.get("finished_at") or "")[:10] for k, e in cells.items() if k.startswith(f"{fam}@v") and e.get("state") == "done"]
+    return " · ".join(parts), "results/BACKFILL.md", max(days) if days else f"{date.today()}"
+
+
+def sync_results(root: Path, data: Path) -> list[str]:
+    """The current answer of every test a rule names, written into the rules (record_result): formations' verdicts,
+    research jobs' answers, strategies' finished backfill periods. A line changes only when its answer does (its
+    date is the test's own). Returns the tests with an answer when a file changed, else []. The research
+    coordinator runs it every 10 minutes; `tradelab knowledge results` by hand."""
+    root, data = Path(root), Path(data)
+    files = sorted((root / "knowledge").glob("*.md"))
+    before = {f: f.read_text(encoding="utf-8") for f in files}
+    grid = cells = None
+    out = []
+    for kind, name in sorted(named_tests(root)):
+        try:
+            if kind == "formation":
+                r = _formation_result(root, name)
+            elif kind == "job":
+                r = _job_result(root, data, name)
+            else:
+                if grid is None:
+                    from .research.backfill import Backfill, load_engine
+                    bf = Backfill(root, data, None, load_engine())
+                    grid, cells = bf.grid(), bf.state.get("cells") or {}
+                r = _strategy_result(grid, cells, name)
+        except Exception:                              # noqa: BLE001  one unreadable test never stops the others
+            continue
+        if r:
+            record_result(root, kind, name, r[0], link=r[1], day=r[2])
+            out.append(f"{kind} {name}")
+    changed = [f.name for f in files if f.read_text(encoding="utf-8") != before[f]]
+    return out if changed else []

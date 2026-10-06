@@ -11,7 +11,7 @@ Everything the Lab does in its free time. The statistics rules for changing stra
 - **All at once** (`src/tradelab/research/worker.py`, the scheduler: [Cores](#cores-all-research-at-once-at-most-5)): backfill cells, [research job](#research-jobs) runs, the evolver's backtest units, formation tests, the evidence calibrator (weekly) and the **bar data check** (weekly, `research/datacheck.py`: broken bars, wick spikes and minute-to-minute jumps in the M1 cache → `results/DATA.md`, report only, only changed months read again; tools audit A-13). A lane with nothing to do looks again after 5 minutes.
 - **OFF = asleep** (Sleep, meditation, a quiet window): every running task saves its place and stops (it resumes there), the worker processes end, and the heavy work waits: the [hourly top-up](#bar-data-m1-is-the-base), the WebHarvester's agents and the analyzer's scheduled runs ([CORES.md → Sleep](CORES.md#sleep-the-research-stops-its-place-saved-the-lab-goes-light)). ON: the top-up and the stale-data check run as before.
 
-## Cores: all research at once, at most 5
+## Cores: all research at once, at most 6
 
 The full picture (the rule, each lane's queue, Sleep, the panel's Cores card): [CORES.md](CORES.md).
 
@@ -24,7 +24,7 @@ The full picture (the rule, each lane's queue, Sleep, the panel's Cores card): [
 | evolver | the evolver's backtest units, one per task |
 | knowledge | research jobs (filters, placebos, cost stress, sweeps: tests of what we know), the weekly evidence calibrator and bar check |
 
-All research together uses at most **`research.cores` (5 of the PC's 8)**. Core 1-4 belong to the four lanes and take their own lane's next task first; only when its lane is empty does a core help another (the longest-waiting); core 5 always takes the longest-waiting task. The planners (one per lane, in the coordinator) are the single writer of every result; the coordinator also keeps the schedule file, the top-up, the harvester and `data/research/status.json` (each core's task now and next, shown live on the panel's Research page). `backfill.workers` and `parallel.workers` now only set how many backtests a shell's command runs side by side.
+All research together uses at most **`research.cores` (6 of the PC's 8)**. Core 1-4 belong to the four lanes and take their own lane's next task first; only when its lane is empty does a core help another (the longest-waiting); cores 5 and 6 always take the longest-waiting task. The planners (one per lane, in the coordinator) are the single writer of every result; the coordinator also keeps the schedule file, the top-up, the harvester and `data/research/status.json` (each core's task now and next, shown live on the panel's Research page). `backfill.workers` and `parallel.workers` now only set how many backtests a shell's command runs side by side.
 
 ## Formations
 
@@ -65,6 +65,7 @@ Fills an empty grid: every strategy version × **active** symbol ([control/symbo
 ## Bar data (M1 is the base)
 
 - Only **M1** bars are downloaded, kept in `data/bars/<broker>/<symbol>/M1/<yyyy-mm>.csv.gz` with `coverage.json`. Every other timeframe is built from them, so all timeframes come from one source: M5 … H1 on UTC hours, **D1 and H4 on the symbol's trading day** (`trading_day:` in control/symbols.yaml: 17:00 New York for FX, metals, index and energy CFDs, the UTC day for crypto), like the broker's charts. A bar is returned only when complete; one that opens on a month's last evening belongs to that month. About 300 MB for 5 years × ~10 symbols.
+- **Fast reads** (2026-10-06; `market/bar_cache.py`): a month is parsed once into numpy arrays and kept beside its file as `<yyyy-mm>.npy` (~1.4 MB a month, ~1.3 GB for the whole history; used only while at least as new as the .csv.gz, rewritten when the month changes, safe to delete), timeframes are built with numpy, a backtest reads a range once for all its timeframes and gets plain rows, not a Python object per minute. Measured on real cells: 3-30× faster (a 1Y index_orb M5 cell 30 s → 7 s, nas100_overnight_drift M30 135 s → 4.5 s), every number identical (tested against the old path). The Formationer's event study reads the same arrays. What's left is the engine's bar-by-bar loop.
 - **The bar source is the Trader** (`GET /bars`): there is one broker token pair and the Trader holds it; the Lab never logs in to the broker ([BROKER.md → Who logs in](BROKER.md#who-logs-in)). No setting.
 - **The hourly top-up:** every active symbol, the M1 minutes missing from the end of its cache up to now (2 minutes' margin), run by the research worker every hour, also while research is paused; after a top-up where every symbol failed (the Trader away), again after 5 minutes. One at a time (`data/research/topup.lock`). `tradelab research topup` runs it now; `--check` only shows how current the cache is.
 - **Stale data:** a symbol whose cache ends more than 2 h ago while its market has been open for those 2 h (crypto always; the rest Sunday 17:00 → Friday 17:00 New York) → an alert `BARS_STALE` in `data/lab/alerts.jsonl` (the panel; `BARS_CURRENT` when it catches up), a WHY line in the BRIEF and HEALTH.md's `## BAR DATA`.

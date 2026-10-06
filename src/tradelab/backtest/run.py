@@ -125,13 +125,18 @@ def _run(path: Path, doc: dict, symbol: str, tf: str, start: datetime, end: date
     else:
         w0 = start - timedelta(days=warmup_days(plan))
         ensure(cache, symbol, tf, w0, start, warmup=True)
-        warm = {x: cache.load(symbol, x, w0, start, until=end)[-n:] for x, n in plan.items()}
+        multi = getattr(cache, "load_rows_multi", None)       # the warm-up's months read once for every timeframe
+        got = multi(symbol, list(plan), w0, start, until=end) if multi else \
+            {x: _load(cache, symbol, x, w0, start, until=end) for x in plan}
+        warm = {x: got[x][-n:] for x, n in plan.items()}
         state, m1_bars, first = engine.start(path, symbol, tf, start, end, warm), {}, 0
     for i in range(first, len(chunks)):
         m0, m1 = chunks[i]
         ensure(cache, symbol, tf, m0, min(m1 + timedelta(days=1), end))     # a D1 bar opening on the last evening
-        m1_bars[f"{m0:%Y-%m}"] = len(cache.load(symbol, "M1", m0, m1))
-        state = engine.run_month(state, {x: cache.load(symbol, x, m0, m1, until=end) for x in tfs})
+        multi = getattr(cache, "load_rows_multi", None)
+        month = multi(symbol, tfs, m0, m1, until=end) if multi else {x: _load(cache, symbol, x, m0, m1, until=end) for x in tfs}
+        m1_bars[f"{m0:%Y-%m}"] = len(month["M1"])                          # the same minutes as before
+        state = engine.run_month(state, month)
         if i + 1 < len(chunks):
             try:
                 progress.part(i + 1, len(chunks))
@@ -143,6 +148,12 @@ def _run(path: Path, doc: dict, symbol: str, tf: str, start: datetime, end: date
                 progress.part(i + 1, len(chunks))
     return {**engine.finish(state), "start": start.isoformat(), "end": end.isoformat(), **({"stress": stress} if stress else {}),
             "data_warning": data_warning(m1_bars), "m1_bars": m1_bars}
+
+
+def _load(cache, symbol: str, tf: str, a: datetime, b: datetime, until: datetime | None = None):
+    """The bars as rows (BarCache.load_rows, the fast path) when the cache has them, else as Bars."""
+    rows = getattr(cache, "load_rows", None)
+    return rows(symbol, tf, a, b, until=until) if rows else cache.load(symbol, tf, a, b, until=until)
 
 
 def ensure(cache, symbol: str, tf: str, a: datetime, b: datetime, warmup: bool = False) -> None:

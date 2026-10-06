@@ -27,9 +27,10 @@ lab:                            # the Lab <-> Trader link (lab-sync; TODO.md Tas
   offline_alert_min: 5          # alert when the Trader is unreachable this long
 
 research:                       # one scheduler for the research cores (docs/CORES.md; owner, 2026-10-06)
-  cores: 5                      # ALL research together: this many worker processes, one per core, of the PC's 8.
-                                # Cores 1-4 serve backtests, formations, evolver, knowledge first; the rest take the
-                                # task that has waited longest. Asleep (Sleep, meditation) the workers end.
+  cores: 6                      # ALL research together: this many worker processes, one per core, of the PC's 8
+                                # (owner, 2026-10-06: 6). Cores 1-4 serve backtests, formations, evolver, knowledge
+                                # first; cores 5-6 take the task that has waited longest, any lane. Asleep (Sleep,
+                                # meditation) the workers end.
 
 backfill:                       # the research worker's backfill grid (docs/RESEARCH.md)
   workers: 4                    # a shell's batch (`tradelab research backfill`, a job run by hand): this many

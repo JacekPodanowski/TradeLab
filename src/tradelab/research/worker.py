@@ -39,6 +39,7 @@ from .schedule import prune, state
 log = logging.getLogger("tradelab.research")
 UTC = timezone.utc
 CHECK_EVERY = timedelta(minutes=5)        # the stale-data check
+KNOWLEDGE_EVERY = timedelta(minutes=10)   # every named test's answer into knowledge/ (knowledge.sync_results)
 
 
 def status_path(data: Path) -> Path:
@@ -94,6 +95,7 @@ class ResearchWorker:
         self.sched = None
         self.topup_thread: threading.Thread | None = None
         self.checked_at: datetime | None = None
+        self.knowledge_at: datetime | None = None
         self.cfg: dict | None = None
         self.st = None
         self.head = ""
@@ -122,6 +124,7 @@ class ResearchWorker:
             if st.on:
                 self._topup(now)                         # asleep: the cache waits too (a few requests an hour)
             self._harvest(asleep=not st.on)
+            self._knowledge(now)
         sch = self.scheduler()
         sch.set_on(st.on)
         sch.step(now)
@@ -136,6 +139,19 @@ class ResearchWorker:
         if changed:
             self._write_status(datetime.now(UTC))
         return changed
+
+    def _knowledge(self, now: datetime) -> None:
+        """Every test a knowledge rule names gets its current answer written in (light: files only)."""
+        if self.knowledge_at is not None and now - self.knowledge_at < KNOWLEDGE_EVERY:
+            return
+        self.knowledge_at = now
+        try:
+            from ..knowledge import sync_results
+            done = sync_results(self.root, self.data)
+            if done:
+                log.info("knowledge: results written for %d tests", len(done))
+        except Exception as e:                           # noqa: BLE001  never stops the research loop
+            log.warning("knowledge results: %s", e)
 
     def _harvest(self, asleep: bool = False) -> None:
         try:
@@ -255,6 +271,11 @@ class ResearchWorker:
                 next_check = time.monotonic() + self.check_s
                 if watch.check() == "code":              # main brought new src/: tasks save, Docker restarts us
                     break
+                from .lanes import settings
+                if self.cores is None and settings(self.root)["cores"] != len(sch.slots):
+                    log.info("research.cores changed to %d: every task saves its place, the service restarts on it",
+                             settings(self.root)["cores"])
+                    break                                # Docker starts it again with the new number of workers
                 if self._new_commits():
                     sch.kick()
             if sch.ex is not None or sch.running():      # awake (or going to sleep): the cores every second

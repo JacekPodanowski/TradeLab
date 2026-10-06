@@ -28,13 +28,26 @@ UTC_DAY = ("00:00", "UTC")
 UTC_DAY_SYMBOLS = {"BTCUSD", "ETHUSD"}
 
 
+_SYMBOLS_DOC: dict[str, tuple[int, dict]] = {}
+
+
+def _symbols_doc(p: Path) -> dict:
+    """control/symbols.yaml, read again only when it changed (every bar load asks: 2026-10-06, 1 s a backtest)."""
+    stamp = p.stat().st_mtime_ns
+    hit = _SYMBOLS_DOC.get(str(p))
+    if hit is None or hit[0] != stamp:
+        hit = (stamp, yaml.safe_load(p.read_text(encoding="utf-8")) or {})
+        _SYMBOLS_DOC[str(p)] = hit
+    return hit[1]
+
+
 def trading_day(symbol: str, root: Path | None = None) -> tuple[int, str]:
     """(minute of the day the trading day closes, its time zone) for `symbol`: `trading_day:` in
     control/symbols.yaml (per symbol, or `default`), else the built-in rule above."""
     close, tz = UTC_DAY if symbol in UTC_DAY_SYMBOLS else DEFAULT_DAY
     try:
         from .paths import repo_root
-        doc = yaml.safe_load((Path(root or repo_root()) / "control" / "symbols.yaml").read_text(encoding="utf-8")) or {}
+        doc = _symbols_doc(Path(root or repo_root()) / "control" / "symbols.yaml")
         cfg = doc.get("trading_day") or {}
         spec = cfg.get(symbol) or (cfg.get("default") if symbol not in UTC_DAY_SYMBOLS else None)
         if isinstance(spec, dict):
