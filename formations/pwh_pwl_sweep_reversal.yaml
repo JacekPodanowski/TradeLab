@@ -23,17 +23,26 @@ detect:
   long:  "low < pwl and close > pwl and close - open > $min_body_atr * atr"
   short: "high > pwh and close < pwh and open - close > $min_body_atr * atr"
 claim: {horizon: "2d", direction: with, move_atr: 1.5}
-status: needs_more_data
+status: rejected
 results:
-  tested: '2026-10-01'
-  study_v: 2
+  tested: '2026-10-06'
+  study_v: 3
   period: 2016-04 .. 2026-04
-  events: 5257
-  excess_atr: 0.232
-  ci: [-0.011, 0.475]
-  p: 0.11614
-  q: 0.3261
-  hit: 0.751
-  baseline_hit: 0.745
-  why: 'inconclusive: excess +0.23 ATR, q 0.326'
+  events: 2446
+  excess_r: 0.016
+  ci: [-0.026, 0.057]
+  p: 0.52792
+  q: 0.8314
+  hit: 0.383
+  baseline_hit: 0.375
+  backtest:
+    trades: 4648
+    e_r: -0.102
+    ci: [-0.133, -0.07]
+    pf: 0.84
+    total_r: -472.0
+    cost_atr: 0.103
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.02 R, 90% CI top +0.06 < 0.1; as a trade -0.10R after costs on 4648'
   report: results/formations/pwh_pwl_sweep_reversal.md

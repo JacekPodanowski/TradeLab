@@ -22,17 +22,28 @@ indicators:
 detect:
   long: "time_is(\"15:30\") and weekday_in(fri, fri) and close < c5"
 claim: {horizon: "5d", direction: with, move_atr: 0.5}
-status: needs_more_data
+status: rejected
 results:
-  tested: '2026-10-05'
-  study_v: 2
+  tested: '2026-10-06'
+  study_v: 3
   period: 2016-04 .. 2026-04
   events: 209
-  excess_atr: 0.198
-  ci: [0.054, 0.341]
-  p: 0.02365
-  q: 0.1076
-  hit: 0.722
-  baseline_hit: 0.689
-  why: 'inconclusive: excess +0.20 ATR, q 0.108'
+  excess_r: -0.066
+  ci: [-0.147, 0.016]
+  p: 0.18359
+  q: 0.4634
+  hit: 0.636
+  baseline_hit: 0.642
+  warnings: ['random bars reach the 0.5-ATR target first 64% of the time (> 60%): a wider target makes it a real
+      claim']
+  backtest:
+    trades: 183
+    e_r: -0.094
+    ci: [-0.181, -0.007]
+    pf: 0.74
+    total_r: -17.2
+    cost_atr: 0.013
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.07 R, 90% CI top +0.02 < 0.1; as a trade -0.09R after costs on 183'
   report: results/formations/nas100_down_week_long.md

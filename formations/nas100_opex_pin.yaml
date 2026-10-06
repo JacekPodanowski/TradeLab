@@ -26,16 +26,24 @@ detect:
 claim: {horizon: "3h", direction: with, move_atr: 1.0}
 status: rejected
 results:
-  tested: '2026-10-01'
-  study_v: 2
+  tested: '2026-10-06'
+  study_v: 3
   period: 2016-04 .. 2026-04
   events: 143
-  excess_atr: -0.954
-  ci: [-1.506, -0.403]
-  p: 0.00515
-  q: 0.0432
-  hit: 0.657
-  baseline_hit: 0.739
-  why: 'moves the other way: excess -0.95 ATR (q 0.043); the inverse nas100_opex_pin_inverse: needs_more_data'
+  excess_r: -0.117
+  ci: [-0.307, 0.073]
+  p: 0.30976
+  q: 0.6742
+  hit: 0.434
+  baseline_hit: 0.491
+  backtest:
+    trades: 143
+    e_r: -0.225
+    ci: [-0.408, -0.041]
+    pf: 0.63
+    total_r: -32.1
+    cost_atr: 0.121
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.12 R, 90% CI top +0.07 < 0.1; as a trade -0.22R after costs on 143'
   report: results/formations/nas100_opex_pin.md
-  inverse: {id: nas100_opex_pin_inverse, status: needs_more_data, file: formations/nas100_opex_pin_inverse.yaml}

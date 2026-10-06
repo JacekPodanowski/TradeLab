@@ -1,0 +1,48 @@
+# Written by the Formationer: the inverse of xtiusd_eia_day_last_half_hour (its event study moved against its claim).
+# Rewritten whenever xtiusd_eia_day_last_half_hour is tested; change xtiusd_eia_day_last_half_hour, not this file.
+formation: '1'
+id: xtiusd_eia_day_last_half_hour_inverse
+name: XTIUSD on EIA Wednesdays, the 10:30-11:00 move continues into the afternoon (inverse)
+kind: timing
+source: {type: inverted, ref: xtiusd_eia_day_last_half_hour, summary: 'The opposite of xtiusd_eia_day_last_half_hour:
+    its event study moved against its claim (2026-10-06). Written and tested by the Formationer together with it,
+    never on its own.'}
+description: 'On Wednesday''s M30 bar from 10:30 to 11:00 New York: its body exceeds $min_move_atr ATR; the detected
+  side follows it for 3 hours (to about 14:00, before the NYMEX settle).
+
+  '
+market:
+  symbols: [XTIUSD]
+  timeframes: [M30]
+session:
+  timezone: America/New_York
+  days: [wed]
+  windows:
+  - ['10:30', '10:30']
+params: {min_move_atr: 0.3}
+indicators:
+  atr: {fn: atr, length: 14}
+detect: {long: 'weekday_in(wed) and time_is("10:30") and close - open > $min_move_atr * atr', short: 'weekday_in(wed)
+    and time_is("10:30") and open - close > $min_move_atr * atr'}
+claim: {horizon: 3h, direction: against, move_atr: 0.3}
+status: rejected
+results:
+  tested: '2026-10-06'
+  study_v: 3
+  inverted_from: xtiusd_eia_day_last_half_hour
+  period: 2016-04 .. 2026-04
+  events: 299
+  excess_r: 0.227
+  ci: [0.165, 0.289]
+  p: 0.0
+  q: 0.0
+  backtest:
+    trades: 241
+    e_r: -0.228
+    ci: [-0.297, -0.158]
+    pf: 0.4
+    total_r: -54.8
+    cost_atr: 0.251
+    bracket: not needed
+  why: 'edge +0.23 R (q 0.000) doesn''t pay: -0.23R after costs'
+  report: results/formations/xtiusd_eia_day_last_half_hour_inverse.md

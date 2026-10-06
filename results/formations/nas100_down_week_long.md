@@ -1,31 +1,39 @@
-# nas100_down_week_long · NEEDS_MORE_DATA
+# nas100_down_week_long · REJECTED
 
 NAS100 long after a down week (reversal). Claim: with the detected side, 0.5 ATR within 5d.
-Tracks: NAS100 × M30. Tested 2026-10-05, period 2016-04 .. 2026-04 (the 6-month holdout untouched).
+Tracks: NAS100 × M30. Tested 2026-10-06, period 2016-04 .. 2026-04 (the 6-month holdout untouched).
 
-**Verdict:** needs_more_data: inconclusive: excess +0.20 ATR, q 0.108
+**Verdict:** rejected: no edge: excess -0.07 R, 90% CI top +0.02 < 0.1; as a trade -0.09R after costs on 183
+
+**Claim warning:** random bars reach the 0.5-ATR target first 64% of the time (> 60%): a wider target makes it a real claim.
 
 ## Event study
 
-Excess = the move to the horizon's close in the claimed direction, in ATR, minus the baseline's move (bars of the same track at the same local hour and ATR tercile of that hour over the previous 60 trading days, earlier bars only). Day-clustered errors.
+Excess = the claim as a trade (entry at the next bar's open, 1-ATR stop, target 0.5 ATR, closed at the horizon) in R before costs, minus the same trade's mean R on baseline bars (the same track, side, local hour and ATR tercile of that hour over the previous 60 trading days, earlier bars only): a placebo of random entries. Day-clustered errors.
 
-| group | events | days | excess ATR | 90% CI | p |
+| group | events | days | excess R | 90% CI | p |
 |---|---|---|---|---|---|
-| **all** | 209 | 209 | +0.198 | [+0.054, +0.341] | 0.0236 |
-| high | 102 | 102 | +0.220 | [+0.014, +0.426] | 0.0791 |
-| low | 61 | 61 | +0.284 | [+0.011, +0.558] | 0.0875 |
-| mid | 46 | 46 | +0.033 | [-0.273, +0.339] | 0.8554 |
-| long | 209 | 209 | +0.198 | [+0.054, +0.341] | 0.0236 |
-| 1st half | 104 | 104 | +0.195 | [-0.030, +0.420] | 0.1531 |
-| 2nd half | 105 | 105 | +0.201 | [+0.019, +0.382] | 0.0696 |
-| NAS100@M30 | 209 | 209 | +0.198 | [+0.054, +0.341] | 0.0236 |
+| **all** | 209 | 209 | -0.066 | [-0.147, +0.016] | 0.1836 |
+| high | 102 | 102 | -0.035 | [-0.152, +0.082] | 0.6217 |
+| low | 61 | 61 | -0.092 | [-0.244, +0.059] | 0.3120 |
+| mid | 46 | 46 | -0.098 | [-0.276, +0.080] | 0.3607 |
+| long | 209 | 209 | -0.066 | [-0.147, +0.016] | 0.1836 |
+| 1st half | 104 | 104 | -0.075 | [-0.191, +0.041] | 0.2847 |
+| 2nd half | 105 | 105 | -0.056 | [-0.171, +0.059] | 0.4214 |
+| NAS100@M30 | 209 | 209 | -0.066 | [-0.147, +0.016] | 0.1836 |
 
-Reached 0.5 ATR: 72% of events vs 69% baseline (excess +0.033, 90% CI [-0.018, +0.085]).
-FDR: p 0.0236, BH q 0.1076 over 91 tests (every formation ever tested, the untested at p = 1).
-Detected on 209 bars of 125092; 209 events after the no-overlap rule.
+Target before stop: 64% of events vs 64% baseline (excess -0.006, 90% CI [-0.061, +0.049]).
+FDR: p 0.1836, BH q 0.4634 over 106 tests (every formation ever tested, the untested at p = 1).
+Detected on 209 bars of 130166; 209 events after the no-overlap rule.
 
 ## Mini-backtest
 
-Not run: the event study shows no edge that passes FDR.
+A screen (the event study passed no FDR edge, so this adds no test): what the claim earns as a trade; a 90% interval wholly below 0 rejects the formation.
 
-_Run time 9 s._
+The claim as a trade (1-ATR stop, target 0.5 ATR, closed at the horizon), after costs: 183 trades, E -0.094R, 90% CI [-0.181, -0.007], PF 0.74, total -17.2R.
+
+| track | trades | R | PF | skipped | data |
+|---|---|---|---|---|---|
+| NAS100@M30 | 183 | -17.2 | 0.742 | 0 | ok |
+
+_Run time 38 s._

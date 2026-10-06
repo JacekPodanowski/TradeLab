@@ -4,7 +4,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 R per trade; d = the variant minus its parent on the same trades.
 
 - **waits:** no
-- **searching:** S-0100 tsmom_12m@v1, stage candidates, since 2026-10-06T14:49, 63 backtests (5 from backfill cells), 21 queued
+- **searching:** nothing
 
 ## Last search per family
 
@@ -25,7 +25,7 @@ R per trade; d = the variant minus its parent on the same trades.
 | london_breakout | london_breakout@v1 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T14:21 | refused | 0.25 | 84 | 0 | no finding: best +trend_h1_l: d +0.03R < 0.10 p=0.0758 (36 tried in the family) |
 | london_breakout>EURUSD | london_breakout@v1>EURUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T17:58 | refused | 0.11 | 28 | 0 | no finding: best +trend_h1_l: d +0.04R < 0.10 p=0.17 (54 tried in the family) |
 | london_breakout>GBPUSD | london_breakout@v1>GBPUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T17:51 | refused | 0.10 | 28 | 0 | no finding: best +trend_h1_l: d +0.07R < 0.10 p=0.0471 (45 tried in the family) |
-| london_breakout_au | london_breakout_au@v1 · 2021-04-01 · costs_v2 · ev2 | 2026-10-03T16:01 | refused | 0.14 | 28 | 0 | no finding: best +adx_min: d +0.05R < 0.10 p=0.0251 (27 tried in the family) |
+| london_breakout_au | london_breakout_au@v1 · 2021-04-01 · costs_v2 · ev2 · g5 | 2026-10-06T15:36 | refused | 0.02 | 58 | 0 | no finding: best +adx_min: d +0.05R < 0.10 p=0.0251 (47 tried in the family) |
 | nas100_orb30_break | nas100_orb30_break@v1 · 2021-04-01 · costs_v2 · ev2 · g5 | 2026-10-06T13:52 | refused | 0.56 | 20 | 0 | no finding: best min_range_atr 0.15→0.4: d +0.10R < 0.10 p=0.0804 (13 tried in the family) |
 | nas100_orb_retrace | nas100_orb_retrace@v1 · 2021-04-01 · costs_v2 · ev2 · g5 | 2026-10-06T14:29 | refused | 0.63 | 22 | 0 | no finding: best break_frac 0.25→0.0: p 0.136 > level 0.000134 (LORD++ test 15, 0 earlier discoveries) (15 tried in the family) |
 | nas100_overnight_drift | nas100_overnight_drift@v1 · 2021-04-01 · costs_v2 · ev2 · g5 | 2026-10-06T14:49 | refused | 0.33 | 10 | 0 | no finding: best sl_atr 1.0→0.5: d +0.00R < 0.10 p=0.395 (6 tried in the family) |
@@ -48,18 +48,15 @@ R per trade; d = the variant minus its parent on the same trades.
 | supertrend_adx>NAS100 | supertrend_adx@v1>NAS100 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T20:25 | refused | 0.14 | 42 | 0 | no finding: best +h4_trend_l: d +0.03R < 0.10 p=0.0134 (124 tried in the family) |
 | supertrend_adx>XAUUSD | supertrend_adx@v1>XAUUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T20:15 | refused | 0.14 | 47 | 0 | no finding: best +adx_rising: trades 74 of 901 < 60% (115 tried in the family) |
 | supertrend_adx>XTIUSD | supertrend_adx@v1>XTIUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T19:57 | refused | 0.14 | 48 | 0 | no finding: best +adx_rising: trades 52 of 1095 < 60% (95 tried in the family) |
+| tsmom_12m | tsmom_12m@v1 · 2021-04-01 · costs_v2 · ev2 · g5 | 2026-10-06T15:35 | refused | 0.76 | 84 | 5 | no finding: best sl_atr 3.0→2.5: d -0.02R < 0.10 p=0.676 (7 tried in the family) |
 | vwap_reversion | vwap_reversion@v1 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T12:42 | refused | 1.96 | 48 | 0 | no finding: best -XAUUSD (symbol): trades 552 of 1625 < 60% (37 tried in the family) |
 | vwap_reversion>NAS100 | vwap_reversion@v1>NAS100 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T20:37 | refused | 0.09 | 24 | 0 | no finding: best time_exit 2h→1h: d +0.01R < 0.10 p=0.268 (51 tried in the family) |
 | vwap_reversion>XAUUSD | vwap_reversion@v1>XAUUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T20:31 | refused | 0.10 | 24 | 0 | no finding: best +h1_flat: d +0.03R < 0.10 p=0.0619 (44 tried in the family) |
+| xauusd_asia_drift | xauusd_asia_drift@v1 · 2021-04-01 · costs_v2 · ev2 · g5 | 2026-10-06T15:35 | refused | 0.01 | 9 | 2 | no finding: best sl_atr 3.0→4.0: d +0.02R < 0.10 p=0.124 (5 tried in the family) |
 | zz_pending_check | zz_pending_check@v1 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T13:01 | refused | 0.00 | 0 | 0 | evidence (backfill IS): parent n=1, E +0.08 ±-R; needs ≥100 trades |
 
 ## Last 30 events
 
-- 2026-10-02T19:26 REFUSED squeeze_breakout variant=squeeze_breakout@v1 search=S-0085 symbol=GBPUSD: no finding: best min_squeeze_bars 6→3: d +0.06R < 0.10 p=0.0564 (107 tried in the family)
-- 2026-10-02T19:28 SEARCH squeeze_breakout variant=squeeze_breakout@v1 search=S-0086 symbol=XTIUSD: specialize on XTIUSD (320 parent trades), 3 tracks
-- 2026-10-02T19:38 REFUSED squeeze_breakout variant=squeeze_breakout@v1 search=S-0086 symbol=XTIUSD: no finding: best -M15 (timeframe): p 0.0173 > level 1.76e-05 (LORD++ test 118, 0 earlier discoveries) (118 tried in the family)
-- 2026-10-02T19:39 SEARCH squeeze_breakout variant=squeeze_breakout@v1 search=S-0087 symbol=XAUUSD: specialize on XAUUSD (305 parent trades), 3 tracks
-- 2026-10-02T19:48 REFUSED squeeze_breakout variant=squeeze_breakout@v1 search=S-0087 symbol=XAUUSD: no finding: best kc_mult 1.5→1.25: trades 132 of 305 < 60% (128 tried in the family)
 - 2026-10-02T19:49 SEARCH supertrend_adx variant=supertrend_adx@v1 search=S-0088 symbol=XTIUSD: specialize on XTIUSD (1095 parent trades), 3 tracks
 - 2026-10-02T19:57 REFUSED supertrend_adx variant=supertrend_adx@v1 search=S-0088 symbol=XTIUSD: no finding: best +adx_rising: trades 52 of 1095 < 60% (95 tried in the family)
 - 2026-10-02T19:58 SEARCH supertrend_adx variant=supertrend_adx@v1 search=S-0089 symbol=BTCUSD: specialize on BTCUSD (1031 parent trades), 3 tracks
@@ -85,15 +82,24 @@ R per trade; d = the variant minus its parent on the same trades.
 - 2026-10-06T14:29 SEARCH nas100_overnight_drift variant=nas100_overnight_drift@v1 search=S-0099: IS 2021-04-01..2024-09-30, OOS ..2026-04-01, 1 tracks
 - 2026-10-06T14:49 REFUSED nas100_overnight_drift variant=nas100_overnight_drift@v1 search=S-0099: no finding: best sl_atr 1.0→0.5: d +0.00R < 0.10 p=0.395 (6 tried in the family)
 - 2026-10-06T14:49 SEARCH tsmom_12m variant=tsmom_12m@v1 search=S-0100: IS 2021-04-01..2024-09-30, OOS ..2026-04-01, 7 tracks
+- 2026-10-06T15:35 REFUSED tsmom_12m variant=tsmom_12m@v1 search=S-0100: no finding: best sl_atr 3.0→2.5: d -0.02R < 0.10 p=0.676 (7 tried in the family)
+- 2026-10-06T15:35 SEARCH xauusd_asia_drift variant=xauusd_asia_drift@v1 search=S-0101: IS 2021-04-01..2024-09-30, OOS ..2026-04-01, 1 tracks
+- 2026-10-06T15:35 REFUSED xauusd_asia_drift variant=xauusd_asia_drift@v1 search=S-0101: no finding: best sl_atr 3.0→4.0: d +0.02R < 0.10 p=0.124 (5 tried in the family)
+- 2026-10-06T15:35 SEARCH london_breakout_au variant=london_breakout_au@v1 search=S-0102: IS 2021-04-01..2024-09-30, OOS ..2026-04-01, 2 tracks
+- 2026-10-06T15:36 REFUSED london_breakout_au variant=london_breakout_au@v1 search=S-0102: no finding: best +adx_min: d +0.05R < 0.10 p=0.0251 (47 tried in the family)
 
 ## Out of sample
 
 no search has reached out of sample yet
 
-## Candidates of the latest search (S-0100)
+## Candidates of the latest search (S-0102)
 
-registry rows: screened 4; the first in order:
-- X-00938 screened sl_atr 3.0→3.5: d -0.048, p 0.77
-- X-00939 screened sl_atr 3.0→4.0: d -0.062, p 0.78
-- X-00940 screened sl_atr 3.0→5.0: d -0.068, p 0.76
-- X-00941 screened lookback 252→63: d -0.096, p 0.88
+registry rows: screened 13, candidate 7; the first in order:
+- X-00950 screened rr 2.0→1.75: d +0.000, p 0.49
+- X-00951 screened max_range_atr 1.6→1.5: d +0.000, p 1
+- X-00952 screened max_range_atr 1.6→1.7: d +0.000, p 1
+- X-00953 screened max_range_atr 1.6→1.2: d +0.000, p 1
+- X-00954 screened buffer_atr 0.15→0.0: d -0.003, p 0.55
+- X-00955 screened max_range_atr 1.6→2.1: d -0.003, p 0.84
+- X-00956 screened max_range_atr 1.6→2.5: d -0.003, p 0.84
+- X-00957 screened +trend_h1_l: d -0.006, p 0.58

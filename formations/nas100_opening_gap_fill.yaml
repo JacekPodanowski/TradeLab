@@ -25,18 +25,28 @@ detect:
   long:  "time_is(\"09:35\") and between(p_close - p_open, $min_gap * atr_d, $max_gap * atr_d)"
   short: "time_is(\"09:35\") and between(p_open - p_close, $min_gap * atr_d, $max_gap * atr_d)"
 claim: {horizon: "6h", direction: with, move_atr: 2.0, probability: 0.6}
-status: needs_more_data
+status: rejected
 results:
-  tested: '2026-10-01'
-  study_v: 2
+  tested: '2026-10-06'
+  study_v: 3
   period: 2016-04 .. 2026-04
   events: 1276
-  excess_atr: -0.262
-  ci: [-0.721, 0.198]
-  p: 0.34809
-  q: 0.7138
-  hit: 0.793
-  baseline_hit: 0.797
+  excess_r: 0.058
+  ci: [-0.007, 0.123]
+  p: 0.14001
+  q: 0.3867
+  hit: 0.332
+  baseline_hit: 0.313
   claimed_hit: 0.6
-  why: 'inconclusive: excess -0.26 ATR, q 0.714'
+  warnings: ['horizon 6h is 72 bars of the M5 ATR on M5 (> 50): a higher timeframe, a daily ATR or a shorter horizon']
+  backtest:
+    trades: 1271
+    e_r: -0.232
+    ci: [-0.291, -0.172]
+    pf: 0.69
+    total_r: -294.5
+    cost_atr: 0.264
+    bracket: not needed
+    screen: true
+  why: 'doesn''t pay: excess +0.06 R (q 0.387), but as a trade -0.23R after costs, 90% CI top -0.17 < 0 on 1271'
   report: results/formations/nas100_opening_gap_fill.md

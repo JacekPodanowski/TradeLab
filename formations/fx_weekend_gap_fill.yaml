@@ -24,18 +24,29 @@ detect:
   long:  "weekday_in(sun) and time_is(\"17:10\") and pd.close - close > $min_gap_atr * atr_d"
   short: "weekday_in(sun) and time_is(\"17:10\") and close - pd.close > $min_gap_atr * atr_d"
 claim: {horizon: "1d", direction: with, move_atr: 0.3, probability: 0.6}
-status: testing
+status: rejected
 results:
-  tested: '2026-10-01'
-  study_v: 2
+  tested: '2026-10-06'
+  study_v: 3
   period: 2016-04 .. 2026-04
   events: 321
-  excess_atr: -0.054
-  ci: [-1.177, 1.069]
-  p: 0.93622
-  q: 0.9729
-  hit: 0.956
-  baseline_hit: 0.951
+  excess_r: 0.019
+  ci: [-0.025, 0.063]
+  p: 0.47763
+  q: 0.8222
+  hit: 0.657
+  baseline_hit: 0.613
   claimed_hit: 0.6
-  why: 'inconclusive: excess -0.05 ATR, q 0.973'
+  warnings: ['random bars reach the 0.3-ATR target first 61% of the time (> 60%): a wider target makes it a real
+      claim']
+  backtest:
+    trades: 321
+    e_r: -0.003
+    ci: [-0.048, 0.041]
+    pf: 0.98
+    total_r: -1.1
+    cost_atr: 0.022
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.02 R, 90% CI top +0.06 < 0.1; as a trade -0.00R after costs on 321'
   report: results/formations/fx_weekend_gap_fill.md

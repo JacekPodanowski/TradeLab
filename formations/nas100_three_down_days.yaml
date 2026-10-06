@@ -26,17 +26,28 @@ indicators:
 detect:
   long: "time_is(\"15:30\") and close < o0 and c1 < o1 and c2 < o2"
 claim: {horizon: "5d", direction: with, move_atr: 0.5}
-status: needs_more_data
+status: rejected
 results:
-  tested: '2026-10-02'
-  study_v: 2
+  tested: '2026-10-06'
+  study_v: 3
   period: 2016-04 .. 2026-04
   events: 112
-  excess_atr: -0.075
-  ci: [-0.278, 0.128]
-  p: 0.54042
-  q: 0.8518
-  hit: 0.714
-  baseline_hit: 0.693
-  why: 'inconclusive: excess -0.07 ATR, q 0.852'
+  excess_r: -0.081
+  ci: [-0.192, 0.029]
+  p: 0.22595
+  q: 0.5354
+  hit: 0.607
+  baseline_hit: 0.648
+  warnings: ['random bars reach the 0.5-ATR target first 65% of the time (> 60%): a wider target makes it a real
+      claim']
+  backtest:
+    trades: 155
+    e_r: -0.072
+    ci: [-0.164, 0.021]
+    pf: 0.79
+    total_r: -11.1
+    cost_atr: 0.014
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.08 R, 90% CI top +0.03 < 0.1; as a trade -0.07R after costs on 155'
   report: results/formations/nas100_three_down_days.md

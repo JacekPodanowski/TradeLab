@@ -22,15 +22,24 @@ detect:
 claim: {horizon: "4d", direction: with, move_atr: 0.5}
 status: needs_more_data
 results:
-  tested: '2026-10-01'
-  study_v: 2
+  tested: '2026-10-06'
+  study_v: 3
   period: 2016-04 .. 2026-04
   events: 108
-  excess_atr: 0.019
-  ci: [-0.169, 0.207]
-  p: 0.86628
-  q: 0.9602
-  hit: 0.667
-  baseline_hit: 0.623
-  why: 'inconclusive: excess +0.02 ATR, q 0.960'
+  excess_r: 0.063
+  ci: [-0.036, 0.162]
+  p: 0.29199
+  q: 0.6613
+  hit: 0.648
+  baseline_hit: 0.587
+  backtest:
+    trades: 109
+    e_r: 0.039
+    ci: [-0.058, 0.136]
+    pf: 1.16
+    total_r: 4.3
+    cost_atr: 0.015
+    bracket: not needed
+    screen: true
+  why: 'inconclusive: excess +0.06 R, q 0.661; as a trade +0.04R after costs on 109'
   report: results/formations/nas100_turn_of_month.md

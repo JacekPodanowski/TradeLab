@@ -1,33 +1,40 @@
 # nas100_opex_pin · REJECTED
 
 NAS100 on monthly option-expiry Friday, drift back toward the open (reversal). Claim: with the detected side, 1.0 ATR within 3h.
-Tracks: NAS100 × M5, M15. Tested 2026-10-01, period 2016-04 .. 2026-04 (the 6-month holdout untouched).
+Tracks: NAS100 × M5, M15. Tested 2026-10-06, period 2016-04 .. 2026-04 (the 6-month holdout untouched).
 
-**Verdict:** rejected: moves the other way: excess -0.95 ATR (q 0.043); the inverse nas100_opex_pin_inverse: needs_more_data
+**Verdict:** rejected: no edge: excess -0.12 R, 90% CI top +0.07 < 0.1; as a trade -0.22R after costs on 143
 
 ## Event study
 
-Excess = the move to the horizon's close in the claimed direction, in ATR, minus the baseline's move (bars of the same track at the same local hour and ATR tercile of that hour over the previous 60 trading days, earlier bars only). Day-clustered errors.
+Excess = the claim as a trade (entry at the next bar's open, 1-ATR stop, target 1.0 ATR, closed at the horizon) in R before costs, minus the same trade's mean R on baseline bars (the same track, side, local hour and ATR tercile of that hour over the previous 60 trading days, earlier bars only): a placebo of random entries. Day-clustered errors.
 
-| group | events | days | excess ATR | 90% CI | p |
+| group | events | days | excess R | 90% CI | p |
 |---|---|---|---|---|---|
-| **all** | 143 | 77 | -0.954 | [-1.506, -0.403] | 0.0052 |
-| high | 56 | 33 | -0.164 | [-1.026, +0.697] | 0.7489 |
-| low | 22 | 13 | -1.337 | [-2.490, -0.184] | 0.0610 |
-| mid | 65 | 37 | -1.505 | [-2.349, -0.661] | 0.0047 |
-| long | 94 | 50 | -1.349 | [-2.082, -0.617] | 0.0033 |
-| short | 49 | 27 | -0.197 | [-0.969, +0.576] | 0.6675 |
-| 1st half | 71 | 39 | -0.602 | [-1.415, +0.211] | 0.2196 |
-| 2nd half | 72 | 38 | -1.302 | [-2.065, -0.538] | 0.0067 |
-| NAS100@M15 | 66 | 66 | -0.855 | [-1.383, -0.327] | 0.0088 |
-| NAS100@M5 | 77 | 77 | -1.039 | [-1.628, -0.451] | 0.0044 |
+| **all** | 143 | 77 | -0.117 | [-0.307, +0.073] | 0.3098 |
+| high | 56 | 33 | -0.173 | [-0.478, +0.133] | 0.3453 |
+| low | 22 | 13 | -0.070 | [-0.607, +0.468] | 0.8210 |
+| mid | 65 | 37 | -0.084 | [-0.363, +0.194] | 0.6121 |
+| long | 94 | 50 | -0.157 | [-0.393, +0.080] | 0.2728 |
+| short | 49 | 27 | -0.040 | [-0.375, +0.295] | 0.8404 |
+| 1st half | 71 | 39 | -0.109 | [-0.383, +0.166] | 0.5084 |
+| 2nd half | 72 | 38 | -0.124 | [-0.398, +0.149] | 0.4470 |
+| NAS100@M15 | 66 | 66 | -0.124 | [-0.329, +0.080] | 0.3138 |
+| NAS100@M5 | 77 | 77 | -0.110 | [-0.300, +0.080] | 0.3375 |
 
-Reached 1.0 ATR: 66% of events vs 74% baseline (excess -0.081, 90% CI [-0.172, +0.009]).
-FDR: p 0.0052, BH q 0.0432 over 67 tests (every formation ever tested, the untested at p = 1).
-Detected on 143 bars of 993471; 143 events after the no-overlap rule.
+Target before stop: 43% of events vs 49% baseline (excess -0.058, 90% CI [-0.153, +0.037]).
+FDR: p 0.3098, BH q 0.6742 over 108 tests (every formation ever tested, the untested at p = 1).
+Detected on 143 bars of 1033095; 143 events after the no-overlap rule.
 
 ## Mini-backtest
 
-Not run for this claim: the market moves the other way. The inverse was tested as a trade: [nas100_opex_pin_inverse](nas100_opex_pin_inverse.md) (needs_more_data).
+A screen (the event study passed no FDR edge, so this adds no test): what the claim earns as a trade; a 90% interval wholly below 0 rejects the formation.
 
-_Run time 142 s._
+The claim as a trade (1-ATR stop, target 1.0 ATR, closed at the horizon), after costs: 143 trades, E -0.225R, 90% CI [-0.408, -0.041], PF 0.63, total -32.1R.
+
+| track | trades | R | PF | skipped | data |
+|---|---|---|---|---|---|
+| NAS100@M5 | 77 | -16.7 | 0.633 | 0 | ok |
+| NAS100@M15 | 66 | -15.4 | 0.616 | 0 | ok |
+
+_Run time 50 s._

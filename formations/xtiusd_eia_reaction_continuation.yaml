@@ -23,17 +23,28 @@ detect:
   long:  "weekday_in(wed) and time_is(\"10:45\") and close - p_1030 > $react_atr * atr[1]"
   short: "weekday_in(wed) and time_is(\"10:45\") and p_1030 - close > $react_atr * atr[1]"
 claim: {horizon: "2h", direction: with, move_atr: 0.5}
-status: needs_more_data
+status: rejected
 results:
-  tested: '2026-10-01'
-  study_v: 2
+  tested: '2026-10-06'
+  study_v: 3
   period: 2016-04 .. 2026-04
   events: 372
-  excess_atr: 0.065
-  ci: [-0.146, 0.275]
-  p: 0.61292
-  q: 0.8599
-  hit: 0.825
-  baseline_hit: 0.814
-  why: 'inconclusive: excess +0.06 ATR, q 0.860'
+  excess_r: -0.008
+  ci: [-0.07, 0.054]
+  p: 0.83159
+  q: 0.9645
+  hit: 0.613
+  baseline_hit: 0.621
+  warnings: ['random bars reach the 0.5-ATR target first 62% of the time (> 60%): a wider target makes it a real
+      claim']
+  backtest:
+    trades: 373
+    e_r: -0.24
+    ci: [-0.299, -0.182]
+    pf: 0.44
+    total_r: -89.7
+    cost_atr: 0.265
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.01 R, 90% CI top +0.05 < 0.1; as a trade -0.24R after costs on 373'
   report: results/formations/xtiusd_eia_reaction_continuation.md

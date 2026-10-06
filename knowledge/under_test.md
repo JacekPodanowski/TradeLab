@@ -15,7 +15,7 @@ comes in only with its test (knowledge/README.md).
 **Source:** Moskowitz, T.J., Ooi, Y.H. & Pedersen, L.H. (2012), Time Series Momentum, Journal of Financial Economics 104(2). For BTC: K-crypto-002.
 **Evidence:** paper (widely replicated; the basis of CTA returns, K-algo-006).
 **Tested by:** strategy tsmom_12m (built 2026-10-06; backfill pending)
-**Result (strategy tsmom_12m, 2026-10-06):** v1 1Y +0.194 ±0.185R/tr, 66 trades n<100; 3Y +0.065 ±0.109R/tr, 207 trades; 5Y +0.115 ±0.093R/tr, 289 trades → results/BACKFILL.md
+**Result (strategy tsmom_12m, 2026-10-06):** v1 1Y +0.194 ±0.185R/tr, 66 trades n<100; 3Y +0.065 ±0.109R/tr, 207 trades; 5Y +0.115 ±0.093R/tr, 289 trades; 10Y +0.003 ±0.066R/tr, 558 trades → results/BACKFILL.md
 **Use:** optional filter for donchian_trend, supertrend_adx and ema_pullback: trade only in the direction of the sign of the last ~3-month return.
 
 ### K-trends-004 · Short horizons reverse, medium horizons continue
@@ -24,8 +24,8 @@ comes in only with its test (knowledge/README.md).
 **Source:** Jegadeesh, N. (1990), Journal of Finance 45(3); Lehmann, B. (1990), Quarterly Journal of Economics 105(1); Jegadeesh, Luo, Subrahmanyam & Titman, Short-Term Reversals and Longer-Term Momentum Around the World, SSRN 4069575.
 **Evidence:** paper.
 **Tested by:** formation nas100_down_week_long (the short-horizon reversal) and strategy tsmom_12m (the medium-horizon continuation)
-**Result (strategy tsmom_12m, 2026-10-06):** v1 1Y +0.194 ±0.185R/tr, 66 trades n<100; 3Y +0.065 ±0.109R/tr, 207 trades; 5Y +0.115 ±0.093R/tr, 289 trades → results/BACKFILL.md
-**Result (formation nas100_down_week_long, 2026-10-05):** needs_more_data: inconclusive: excess +0.20 ATR, q 0.108 → results/formations/nas100_down_week_long.md
+**Result (strategy tsmom_12m, 2026-10-06):** v1 1Y +0.194 ±0.185R/tr, 66 trades n<100; 3Y +0.065 ±0.109R/tr, 207 trades; 5Y +0.115 ±0.093R/tr, 289 trades; 10Y +0.003 ±0.066R/tr, 558 trades → results/BACKFILL.md
+**Result (formation nas100_down_week_long, 2026-10-06):** rejected: no edge: excess -0.07 R, 90% CI top +0.02 < 0.1; as a trade -0.09R after costs on 183 → results/formations/nas100_down_week_long.md
 **Use:** why our reversal family (rsi2_reversion, vwap_reversion, pdh_pdl_sweep) and trend family (donchian_trend, supertrend_adx, ema_pullback) must be judged on their own horizons. No change to any file.
 
 ### K-trends-005 · Trend following crashes after a fall plus a volatility spike
@@ -56,7 +56,7 @@ comes in only with its test (knowledge/README.md).
 **Source:** Lou, D., Polk, C. & Skouras, S. (2019), A Tug of War: Overnight versus Intraday Expected Returns, Journal of Financial Economics 134(1).
 **Evidence:** paper (single stocks, large sample).
 **Tested by:** strategy nas100_overnight_drift (built 2026-10-06: its overnight half; backfill pending)
-**Result (strategy nas100_overnight_drift, 2026-10-06):** v1 1Y +0.013 ±0.038R/tr, 248 trades; 3Y +0.017 ±0.023R/tr, 743 trades; 5Y +0.003 ±0.018R/tr, 1230 trades → results/BACKFILL.md
+**Result (strategy nas100_overnight_drift, 2026-10-06):** v1 1Y +0.013 ±0.038R/tr, 248 trades; 3Y +0.017 ±0.023R/tr, 743 trades; 5Y +0.003 ±0.018R/tr, 1230 trades; 10Y -0.020 ±0.012R/tr, 2468 trades → results/BACKFILL.md
 **Use:** a reason to test holding the trend family (ema_pullback, supertrend_adx) through the night on NAS100 and to keep reversal trades intraday; check whether index_orb's edge sits in one window.
 
 ### K-indices-003 · The turn of the month is when stocks rise
@@ -65,7 +65,7 @@ comes in only with its test (knowledge/README.md).
 **Source:** Lakonishok, J. & Smidt, S. (1988), Are Seasonal Anomalies Real? A Ninety-Year Perspective, Review of Financial Studies 1(4); McConnell, J.J. & Xu, W. (2008), Equity Returns at the Turn of the Month, Financial Analysts Journal 64(2).
 **Evidence:** paper (replicated over decades and markets).
 **Tested by:** formation nas100_turn_of_month (needs_more_data)
-**Result (formation nas100_turn_of_month, 2026-10-01):** needs_more_data: inconclusive: excess +0.02 ATR, q 0.960 → results/formations/nas100_turn_of_month.md
+**Result (formation nas100_turn_of_month, 2026-10-06):** needs_more_data: inconclusive: excess +0.06 R, q 0.661; as a trade +0.04R after costs on 109 → results/formations/nas100_turn_of_month.md
 **Use:** a long-bias filter to test on NAS100 strategies; `trading_days_to_month_end() == 0` selects the last day; first test: formations/nas100_turn_of_month.yaml.
 
 ## Gold (XAUUSD)
@@ -76,8 +76,8 @@ comes in only with its test (knowledge/README.md).
 **Source:** Validated Research Team (2026-06-19), Opening Range Breakout (XAUUSD) Backtest: 2/11 Gates, validatedstrategies.com/strategy/ORB (Dukascopy M5 2017-2026, 2,390 trades, PF 0.934 at $0.40 round trip; real PF below the 95th percentile of 200 random-direction runs: 11.5% of them beat it; retired); walkforwardhq.com/orb (47.5M ORB variants, 7 markets incl. gold: none beats a coin-flip placebo after multiple-testing correction; not read by us). Free inbox 2026-10-06, the first source checked.
 **Evidence:** practitioner
 **Tested by:** strategy us_open_orb (its XAUUSD track, backfill) and its random-direction placebo, control/jobs/placebo-others.yaml
+**Result (strategy us_open_orb, 2026-10-06):** v1 1Y -0.109 ±0.201R/tr, 365 trades; 3Y -0.134 ±0.111R/tr, 1103 trades; 5Y -0.074 ±0.144R/tr, 641 trades; 10Y -0.129 ±0.102R/tr, 1196 trades → results/BACKFILL.md
 **Result (job placebo-others, 2026-10-06):** us_open_orb@v1 5Y: no better than a random direction (p 0.734, 1773 signals); xtiusd_pit_orb@v1 5Y: no better than a random direction (p 0.255, 721 signals); london_breakout_au@v1 5Y: no better than a random direction (p 0.841, 1057 signals); xauusd_asia_drift@v1 5Y: beats the placebo (p 0.006, 1286 signals) → results/jobs/placebo-others.md
-**Result (strategy us_open_orb, 2026-10-06):** v1 1Y -0.109 ±0.201R/tr, 365 trades; 3Y -0.134 ±0.111R/tr, 1103 trades; 5Y -0.074 ±0.144R/tr, 641 trades → results/BACKFILL.md
 **Use:** what not to trade: no filter or sweep rescues an archetype that fails its placebo (the source's pre-registered rule); index_orb on NAS100 faces the same test (control/jobs/placebo-orb.yaml).
 
 ### K-gold-004 · Gold's London session continues the move since the previous London close
@@ -86,7 +86,7 @@ comes in only with its test (knowledge/README.md).
 **Source:** JuliusScheuerer/tsmom-backtest (GitHub, MIT, a Univ. Cologne course project; read by the free agent 2026-10-06, the repo checked): M1 2020-2024, a fee near our round trip: XAUUSD London +27% (Sharpe 0.36 on daily returns, 1,860 trades, max DD 32%), BTCUSD London +27%, but XAUUSD Asian -29% and US -11%. Fills at the signal bar's close; the session split may be chosen after the fact; no data committed, so not reproducible.
 **Evidence:** practitioner
 **Tested by:** strategy xauusd_london_continuation (backfill)
-**Result (strategy xauusd_london_continuation, 2026-10-06):** v1 1Y -0.035 ±0.069R/tr, 519 trades; 3Y -0.011 ±0.038R/tr, 1552 trades; 5Y +0.010 ±0.040R/tr, 1289 trades → results/BACKFILL.md
+**Result (strategy xauusd_london_continuation, 2026-10-06):** v1 1Y -0.035 ±0.069R/tr, 519 trades; 3Y -0.011 ±0.038R/tr, 1552 trades; 5Y +0.010 ±0.040R/tr, 1289 trades; 10Y -0.027 ±0.027R/tr, 2579 trades → results/BACKFILL.md
 **Use:** a low-cost session strategy (a 0.5% stop is ~$20 on gold, so the round trip is a few % of R); if its direction fails the placebo, the session's volatility is all there is.
 
 ## Energy (XTIUSD)
@@ -97,7 +97,7 @@ comes in only with its test (knowledge/README.md).
 **Source:** US EIA, Weekly Petroleum Status Report schedule (eia.gov/petroleum/supply/weekly/schedule.php). The size of the reaction: practitioner reports only.
 **Evidence:** practitioner (the schedule is fact) → formations/xtiusd_eia_reaction_continuation.yaml (untested)
 **Tested by:** formation xtiusd_eia_reaction_continuation (needs_more_data)
-**Result (formation xtiusd_eia_reaction_continuation, 2026-10-01):** needs_more_data: inconclusive: excess +0.06 ATR, q 0.860 → results/formations/xtiusd_eia_reaction_continuation.md
+**Result (formation xtiusd_eia_reaction_continuation, 2026-10-06):** rejected: no edge: excess -0.01 R, 90% CI top +0.05 < 0.1; as a trade -0.24R after costs on 373 → results/formations/xtiusd_eia_reaction_continuation.md
 **Use:** no entries into 10:30 New York on Wednesdays for the XTIUSD tracks of donchian_trend, squeeze_breakout, ema_pullback and supertrend_adx (an optional filter: `not (weekday_in(wed) and time_in("10:15", "11:00"))`); test whether the first reaction continues.
 
 ## Crypto (BTCUSD)
@@ -138,7 +138,7 @@ comes in only with its test (knowledge/README.md).
 **Source:** our extension of Osler (2003/2005) to prior highs and lows (the papers study round numbers and technical levels generally); practitioner convention.
 **Evidence:** practitioner (extrapolated) → formations/pdh_sweep_reversal.yaml, formations/pwh_pwl_sweep_reversal.yaml (untested)
 **Tested by:** formation pwh_pwl_sweep_reversal (needs_more_data)
-**Result (formation pwh_pwl_sweep_reversal, 2026-10-01):** needs_more_data: inconclusive: excess +0.23 ATR, q 0.326 → results/formations/pwh_pwl_sweep_reversal.md
+**Result (formation pwh_pwl_sweep_reversal, 2026-10-06):** rejected: no edge: excess +0.02 R, 90% CI top +0.06 < 0.1; as a trade -0.10R after costs on 4648 → results/formations/pwh_pwl_sweep_reversal.md
 **Use:** the basis of pdh_pdl_sweep. A sweep of a previous-day high/low that is also a round number should be the stronger case: an optional filter to test.
 
 ### K-liquidity-004 · A level touched more often holds more often; an old one less
@@ -147,7 +147,7 @@ comes in only with its test (knowledge/README.md).
 **Source:** Chung, D. & Bellotti, A. (2021), Evidence and Behaviour of Support and Resistance Levels in Financial Time Series, arXiv 2101.07410 (EURUSD, LLOY, Brent M1 2018: the bounce probability rises with prior bounces, above a shuffled baseline; a 1-bounce level decays to a coin by ~350 minutes, a 4-bounce one by ~900); Garzarelli et al. (2014), Memory effects in stock price dynamics, Scientific Reports 4, 4487 (9 LSE stocks, tick data 2002: the same rise with prior bounces at 45-90 s scales, gone at 180 s); Osler, C. (2000), FRBNY Economic Policy Review 6(2) (FX 1996-98: published levels bounce 60.8% vs 56.2% for arbitrary ones, 15 minutes). Against it: Krüger, T. (2026), Gaps, Shocks, Levels (kruegeralgorithms.com, 15 CFD markets M1 2015-2026 with a holdout): first touches of prior-day highs and lows, prior closes and weekly opens are touched no more than placebo levels, and their follow-through loses after costs; it never tested touch counts or age, which is this rule's claim (free inbox 2026-10-06, sources checked).
 **Evidence:** paper.
 **Tested by:** formation sr_multi_touch_bounce (untested), strategy sr_trend_bounce (backfill)
-**Result (strategy sr_trend_bounce, 2026-10-06):** v1 1Y -0.198 ±0.031R/tr, 4536 trades; 3Y -0.208 ±0.018R/tr, 13472 trades; 5Y -0.036 ±0.070R/tr, 916 trades → results/BACKFILL.md
+**Result (strategy sr_trend_bounce, 2026-10-06):** v1 1Y -0.198 ±0.031R/tr, 4536 trades; 3Y -0.208 ±0.018R/tr, 13472 trades; 5Y -0.036 ±0.070R/tr, 916 trades; 10Y -0.066 ±0.047R/tr, 1897 trades → results/BACKFILL.md
 **Result (formation sr_multi_touch_bounce, 2026-10-06):** rejected: no edge: excess +0.00 R, 90% CI top +0.01 < 0.1; as a trade -0.23R after costs on 154612 → results/formations/sr_multi_touch_bounce.md
 **Use:** the sr_levels detector (touches, age) and sr_trend_bounce; levels as filters for the other families (control/jobs/levels-trend-filters-*.yaml). A level's single first touch is no edge (Krüger): only the count and the youth may be; a level type of its own (round numbers, prior-day high/low) needs its own test against a placebo level first.
 
@@ -160,7 +160,7 @@ comes in only with its test (knowledge/README.md).
 **Evidence:** paper (the standard reference, widely replicated).
 **Tested by:** strategy us_open_orb and strategy xtiusd_pit_orb (backfill pending: does index_orb's open edge carry to gold, oil and bitcoin at the US open, and to oil's own 09:00 open?)
 **Result (strategy xtiusd_pit_orb, 2026-10-06):** v1 1Y -0.244 ±0.265R/tr, 136 trades; 3Y -0.209 ±0.158R/tr, 417 trades → results/BACKFILL.md
-**Result (strategy us_open_orb, 2026-10-06):** v1 1Y -0.109 ±0.201R/tr, 365 trades; 3Y -0.134 ±0.111R/tr, 1103 trades; 5Y -0.074 ±0.144R/tr, 641 trades → results/BACKFILL.md
+**Result (strategy us_open_orb, 2026-10-06):** v1 1Y -0.109 ±0.201R/tr, 365 trades; 3Y -0.134 ±0.111R/tr, 1103 trades; 5Y -0.074 ±0.144R/tr, 641 trades; 10Y -0.129 ±0.102R/tr, 1196 trades → results/BACKFILL.md
 **Use:** don't assume one slippage figure for the whole day: midday fills are thinner. Supports keeping index_orb and intraday_momentum at the edges of the session; vwap_reversion should test an hour filter.
 
 ### K-algo-003 · Closing auctions and leveraged ETFs push in the direction of the day into the close
@@ -178,7 +178,7 @@ comes in only with its test (knowledge/README.md).
 **Source:** Baltussen, G., Da, Z., Lammers, S. & Martens, M. (2021), Hedging demand and market intraday momentum, Journal of Financial Economics 142(1): 60+ futures markets, 1974-2020.
 **Evidence:** paper.
 **Tested by:** formation nas100_opex_pin_inverse (needs_more_data; the original nas100_opex_pin was rejected: the move went the other way)
-**Result (formation nas100_opex_pin_inverse, 2026-10-01):** needs_more_data: edge +0.95 ATR (q 0.043), +0.05R/trade, CI spans 0 → results/formations/nas100_opex_pin_inverse.md
+**Result (formation nas100_opex_pin_inverse, 2026-10-06):** rejected: retired: nas100_opex_pin no longer moves the other way (tested 2026-10-06) → results/formations/nas100_opex_pin_inverse.md
 **Use:** we have no options data; the monthly and quarterly option expiries (third Friday, `nth_weekday(3, fri)`) are the only proxy we can use: formations/nas100_opex_pin.yaml. Until then, context for intraday_momentum.
 
 ### K-algo-005 · Triggered stops cascade: breaks through stop clusters run further than normal moves
@@ -196,7 +196,7 @@ comes in only with its test (knowledge/README.md).
 **Source:** Hurst, B., Ooi, Y.H. & Pedersen, L.H. (2013), Demystifying Managed Futures, Journal of Investment Management 11(3); the momentum itself: K-trends-001.
 **Evidence:** paper.
 **Tested by:** strategy tsmom_12m (built 2026-10-06: 12-month momentum on all 7 symbols, the CTA core signal; backfill pending)
-**Result (strategy tsmom_12m, 2026-10-06):** v1 1Y +0.194 ±0.185R/tr, 66 trades n<100; 3Y +0.065 ±0.109R/tr, 207 trades; 5Y +0.115 ±0.093R/tr, 289 trades → results/BACKFILL.md
+**Result (strategy tsmom_12m, 2026-10-06):** v1 1Y +0.194 ±0.185R/tr, 66 trades n<100; 3Y +0.065 ±0.109R/tr, 207 trades; 5Y +0.115 ±0.093R/tr, 289 trades; 10Y +0.003 ±0.066R/tr, 558 trades → results/BACKFILL.md
 **Use:** CTA flow is a slow tailwind for H1-H4 trend trades in the direction of the multi-month trend (optional filter for donchian_trend, supertrend_adx, ema_pullback), not an intraday signal.
 
 ## Costs and execution (facts our tools are built on)
