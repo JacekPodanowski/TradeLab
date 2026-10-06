@@ -3,8 +3,8 @@
 What the Lab runs, written by lab-sync for cloud sessions (docs/GITHUB.md §3). A cloud session merges into
 main; the Lab pulls it within minutes and its workers restart on new src/ by themselves.
 
-- **code:** main @ 4f79142 (the last src/ change)
-- **workers:** lab-sync 4f79142 · research 4f79142 · analyzer 4f79142 · dashboard 4f79142
+- **code:** main @ 0338afe (the last src/ change)
+- **workers:** lab-sync 0338afe · research 4f79142 (older: restarts by itself) · analyzer 0338afe · dashboard 0338afe
 - **git:** pull on (every 5 min) · publish on (every 15 min) · reload on new code on
 - **publishes:** results, Z_Communication, formations, strategies, control/portfolio.yaml, research/inbox, knowledge
 - **research CPU:** at most **6 of the PC's 8 cores** for all research (`research.cores`): 6 workers under one scheduler; cores 1-4 serve their lanes first (backtests, formations, evolver, knowledge), the rest take the task that has waited longest; asleep, the workers end

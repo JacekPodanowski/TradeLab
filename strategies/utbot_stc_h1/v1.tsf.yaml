@@ -1,0 +1,71 @@
+tsf: "1.1"
+
+meta:
+  id: utbot_stc_h1
+  version: 1
+  name: UT Bot flip with a Schaff Trend Cycle floor or ceiling, H1
+  author: manager
+  created: 2026-10-06
+  scope: {type: general}
+  description: >
+    [GENERAL] Works on: GBPUSD, EURUSD, USDJPY. On H1, inside 08:00-19:00 UTC, go long when an ATR trailing stop
+    (UT Bot: key 1, ATR 10) flips up while the Schaff Trend Cycle was at its oversold floor (< 25) in the last 8
+    bars; short on a flip down after the ceiling (> 75). Stop 1.5 ATR, target 3 ATR, stop to break-even at +2R.
+    Source: WellmanApex, "UT Bot + STC Conjunction Strategy Tester v4.8", TradingView (open source, GBPUSD 1H,
+    2023-01 to 2026-06: 134 trades, PF 1.93, 38.8% won, avg win/loss 3.0, avg hold ~2 days, zero costs, no
+    out-of-sample split). The script's own thresholds are not public on the page, so this is only its core:
+    the UT Bot flip is our supertrend(10, 1.0) (an ATR trailing stop that flips on the close, within a few bars
+    of the original), the STC is the usual 12/26/50 with the 25/75 floor and ceiling, and the volume, candle
+    and regime gates of the original are left out. A longer-timeframe test (CLAUDE.md: H1, H4, D1 and slower are
+    welcome): ~2-day holds, so spread costs are small against the stop and the swap is charged. Tested by the
+    backfill; the placebo to beat is the same flips with the STC gate removed (a job).
+  tags: [trend, stc, supertrend, fx, h1, tradingview]
+  lineage: {parent: null, origin: lab, changes: []}
+
+market:
+  symbols: [GBPUSD, EURUSD, USDJPY]
+  timeframes: [H1]
+
+session:
+  timezone: UTC
+  flatten: {before_weekend: true}
+  max_hold: "5d"
+
+params:
+  st_len: 10
+  st_mult: 1.0
+  floor: 25
+  ceiling: 75
+  recent: 8
+  sl_atr: 1.5
+  tp_atr: 3.0
+
+indicators:
+  atr: {fn: atr, length: 14}
+  st:  {fn: supertrend, length: $st_len, mult: $st_mult}
+  stc: {fn: stc, length: 12, fast: 26, slow: 50}
+
+filters:
+  - {name: window, when: "time_in(\"08:00\", \"19:00\")"}
+
+open:
+  long:  {trigger: "st.dir == 1 and st.dir[1] == -1 and lowest(stc, $recent) < $floor", order: {type: market}}
+  short: {trigger: "st.dir == -1 and st.dir[1] == 1 and highest(stc, $recent) > $ceiling", order: {type: market}}
+  max_per_day: 2
+  one_position: true
+
+close:
+  stop_loss:   {atr: $sl_atr}
+  take_profit: {atr: $tp_atr}
+  break_even:  {at_r: 2.0, lock_r: 0.0}
+
+risk:
+  size: default
+
+evolution:
+  tune:
+    st_mult: {choices: [1.0, 1.5, 2.0]}
+    sl_atr:  {min: 1.0, max: 3.0, step: 0.5}
+    tp_atr:  {min: 2.0, max: 5.0, step: 1.0}
+  max_changes_per_version: 1
+  objective: expectancy_r

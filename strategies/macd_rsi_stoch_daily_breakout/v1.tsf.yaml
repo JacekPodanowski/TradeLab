@@ -1,0 +1,72 @@
+tsf: "1.1"
+
+meta:
+  id: macd_rsi_stoch_daily_breakout
+  version: 1
+  name: Daily MACD, RSI and Stochastic agree, buy-stop above the prior day's high
+  author: manager
+  created: 2026-10-06
+  scope: {type: general}
+  description: >
+    [GENERAL] Works on: XTIUSD, XAUUSD. Trading on H4 with daily momentum: when the daily MACD line is above its
+    signal, the daily RSI(14) above 50 and the daily Stochastic %K(14) above 50, place a buy-stop at the prior
+    day's high (short: all three below, a sell-stop at the prior day's low); the order lives one day (6 H4
+    bars). Stop 2 daily ATR(10) from the order price, closed when the daily MACD crosses back (or after 15 days).
+    Source: x001tk, "Powerfull strategy MACD RSI STOCH ATR stop best on Crude Oil" (TradingView, 2019; "best on
+    Daily, not a scalper"): report 72 trades, PF 2.07, period not stated, 55% drawdown, no spread or slippage:
+    a lead, not evidence. The indicator lengths are not on the page, so the standard 12/26/9, 14 and 14 are
+    used. Closest failed lines are the intraday prior-day-break families (pdh_pdl_break_continuation,
+    xtiusd_pit_orb): this one is a multi-day daily-momentum hold, a different test. A slower-timeframe test
+    (CLAUDE.md: H1, H4, D1 and slower are welcome).
+  tags: [trend, momentum, daily, oil, gold, tradingview]
+  lineage: {parent: null, origin: lab, changes: []}
+
+market:
+  symbols: [XTIUSD, XAUUSD]
+  timeframes: [H4]
+  context_timeframes: [D1]
+
+session:
+  timezone: America/New_York
+  days: [mon, tue, wed, thu, fri, sat, sun]
+  flatten: {before_weekend: false}
+  max_hold: "15d"
+
+params:
+  sl_atr: 2.0
+
+indicators:
+  atr_d:   {fn: atr, length: 10, tf: D1}
+  macd_d:  {fn: macd, tf: D1}
+  rsi_d:   {fn: rsi, length: 14, tf: D1}
+  stoch_d: {fn: stoch, k: 14, d: 3, smooth: 1, tf: D1}
+  pd:      {fn: prev_day, rollover: "17:00"}
+
+open:
+  long:
+    trigger: "macd_d.line > macd_d.signal and rsi_d > 50 and stoch_d.k > 50"
+    order: {type: stop, price: pd.high, expire_bars: 6}
+  short:
+    trigger: "macd_d.line < macd_d.signal and rsi_d < 50 and stoch_d.k < 50"
+    order: {type: stop, price: pd.low, expire_bars: 6}
+  max_per_day: 1
+  one_position: true
+
+close:
+  stop_loss:
+    price: {long: "pd.high - $sl_atr * atr_d", short: "pd.low + $sl_atr * atr_d"}
+  exit_when:
+    long:  macd_d.line < macd_d.signal
+    short: macd_d.line > macd_d.signal
+
+risk:
+  size: default
+
+requirements:
+  history_bars: {D1: 80}
+
+evolution:
+  tune:
+    sl_atr: {min: 1.5, max: 4.0, step: 0.5}
+  max_changes_per_version: 1
+  objective: expectancy_r

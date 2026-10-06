@@ -13,6 +13,9 @@ families:
   nas100_orb30_break: {enabled: false}   # under test (Manager 2026-10-06): 30-min ORB break, stop at the middle: index_orb made cost-robust
   nas100_quiet_drift: {enabled: false}   # under test (Manager 2026-10-06): long a calm, quiet-volume rise before NY (JPN225 Quiet Drift EA, mql5)
   fx_ema_cross_daily_trend: {enabled: false}   # under test (Manager 2026-10-06): H1 EMA 21/50 cross in the daily EMA-200 trend (MIT repo replication)
+  utbot_stc_h1: {enabled: false}   # under test (owner session 2026-10-06): UT Bot flip + Schaff Trend Cycle floor/ceiling on FX H1 (TradingView, WellmanApex)
+  supertrend_ema200_trend: {enabled: false}   # under test (owner session 2026-10-06): Supertrend flip in the EMA-200 trend, held to the flip back, BTCUSD/XAUUSD H1+H4 (TradingView SuperFlip)
+  macd_rsi_stoch_daily_breakout: {enabled: false}   # under test (owner session 2026-10-06): daily MACD+RSI+Stoch agree, buy-stop above the prior day's high, XTIUSD/XAUUSD H4 (TradingView, x001tk)
 
 # Example of later entries written by the Manager:
 #  london_breakout: {enabled: true, pin: [v3], prune: [v2, v5], note: "v3 best E after costs"}
