@@ -10,6 +10,11 @@ credentials are used (they exist on the PC; the Lab's container has none).
 - pull:    fetch main; fast-forward, or replay the Lab's unpushed commits on top of it (a rebase). Local
   changes to files the incoming commits touch are committed first when they are the Lab's own, else refused.
   A conflict aborts the rebase (nothing changes) and is an alert to fix by hand.
+- blocked: someone's uncommitted edits touch files main changed (an agent session at work in this checkout), so
+  the rebase can't run (2026-10-06: the Lab's results stayed on the PC for hours). publish then pushes aside: the
+  Lab's own commits (only files under its paths) are replayed onto main in a temporary worktree inside .git and
+  pushed from there; nobody's working files are touched. The local branch catches up once the edits are
+  committed: its rebase drops the commits main already has.
 """
 from __future__ import annotations
 
@@ -33,6 +38,10 @@ NEVER = ("strategies/_inbox",)          # received strategy files wait for the o
 
 class GitError(RuntimeError):
     pass
+
+
+class Blocked(GitError):
+    """A pull that local uncommitted changes outside the Lab's paths block (nothing was touched)."""
 
 
 @dataclass
@@ -195,7 +204,7 @@ def sync(root: Path, s: GitSettings, paths: list[str] | None = None) -> dict:
         mine = _paths(root, paths)
         foreign = sorted(f for f in clash if not _under(f, mine))
         if foreign:
-            raise GitError(f"pull: local changes to {', '.join(foreign[:5])} would be overwritten by main's new commits; "
+            raise Blocked(f"pull: local changes to {', '.join(foreign[:5])} would be overwritten by main's new commits; "
                            "commit or discard them by hand, the Lab continues by itself after")
         commit_local(root, paths, s)                                  # the Lab's own work: commit it, then replay
     r = git(root, s, "rebase", "--autostash", "--quiet", up, timeout=180)
@@ -219,7 +228,12 @@ def publish(root: Path, message: str | None = None, paths: list[str] | None = No
     pushed = False
     if push:
         for attempt in (1, 2):                                       # main moved between fetch and push: once more
-            if not sync(root, s, paths)["ahead"]:
+            try:
+                ahead = sync(root, s, paths)["ahead"]
+            except Blocked as e:
+                n = push_aside(root, s, paths)
+                return {"committed": commit, "files": len(staged), "pushed": n > 0, "aside": n, "blocked": str(e)}
+            if not ahead:
                 break
             p = git(root, s, "push", s.remote, f"HEAD:{s.branch}", timeout=180)
             if p.returncode == 0:
@@ -229,6 +243,46 @@ def publish(root: Path, message: str | None = None, paths: list[str] | None = No
                 _ok(p, s, "git push")
         commit = git(root, s, "rev-parse", "--short", "HEAD").stdout.strip() if commit else None   # after a rebase
     return {"committed": commit, "files": len(staged), "pushed": pushed}
+
+
+def push_aside(root: Path, s: GitSettings, paths: list[str] | None = None) -> int:
+    """Push the Lab's own unpushed commits without touching the working tree: replay them onto main in a
+    temporary worktree (inside .git) and push from there. Only commits whose every file is under the Lab's paths
+    go; a commit main already has is skipped; a conflict pushes nothing and raises. Returns the commits pushed."""
+    up = git(root, s, "rev-parse", _upstream(s)).stdout.strip()
+    mine = _paths(root, paths)
+    todo = []
+    for c in git(root, s, "rev-list", "--reverse", f"{up}..HEAD").stdout.split():
+        files = [f for f in git(root, s, "diff-tree", "--no-commit-id", "--name-only", "-r", "-z", c).stdout.split("\0") if f]
+        if files and all(_under(f, mine) for f in files):
+            todo.append(c)
+    if not todo:
+        return 0
+    tmp = Path(git(root, s, "rev-parse", "--git-path", "lab-aside").stdout.strip())
+    tmp = tmp if tmp.is_absolute() else root / tmp
+    git(root, s, "worktree", "remove", "--force", str(tmp))
+    git(root, s, "worktree", "prune")
+    _ok(git(root, s, "worktree", "add", "--detach", "--quiet", str(tmp), up, timeout=120), s, "worktree add")
+    try:
+        n = 0
+        for c in todo:
+            r = git(tmp, s, "cherry-pick", "--allow-empty", c, timeout=120)
+            if r.returncode != 0:
+                if git(tmp, s, "diff", "--name-only", "--diff-filter=U").stdout.strip():
+                    git(tmp, s, "cherry-pick", "--abort")
+                    raise GitError(f"push aside: the Lab's commit {c[:7]} conflicts with main; fix by hand")
+                git(tmp, s, "cherry-pick", "--skip")                     # already on main: nothing to add
+                continue
+            if git(tmp, s, "diff", "--quiet", "HEAD~1", "HEAD").returncode == 0:
+                git(tmp, s, "reset", "--quiet", "--hard", "HEAD~1")    # became empty: main has it
+                continue
+            n += 1
+        if n:
+            _ok(git(tmp, s, "push", s.remote, f"HEAD:{s.branch}", timeout=180), s, "git push (aside)")
+        return n
+    finally:
+        git(root, s, "worktree", "remove", "--force", str(tmp))
+        git(root, s, "worktree", "prune")
 
 
 def pull(root: Path, s: GitSettings | None = None, paths: list[str] | None = None) -> dict:
@@ -256,16 +310,22 @@ class GitLink:
         cfg = config(self.root)
         done = {}
         try:
+            blocked = ""
             if cfg["pull"] and (self.last_pull is None or now - self.last_pull >= timedelta(minutes=cfg["pull_every_min"])):
                 self.last_pull = now
-                r = pull(self.root, self.s, list(cfg["publish_paths"]))
-                if r["changed"]:
-                    done["git:pull"] = r
+                try:
+                    r = pull(self.root, self.s, list(cfg["publish_paths"]))
+                    if r["changed"]:
+                        done["git:pull"] = r
+                except Blocked as e:                                 # publishing still goes on (aside)
+                    blocked = str(e)
             if cfg["publish"] and (self.last_publish is None or now - self.last_publish >= timedelta(minutes=cfg["publish_every_min"])):
                 self.last_publish = now
                 r = publish(self.root, paths=list(cfg["publish_paths"]), s=self.s)
-                if r.get("committed"):
+                if r.get("committed") or r.get("aside"):
                     done["git:publish"] = r
+            if blocked:
+                raise Blocked(blocked)
             self.last_error = ""
         except (GitError, subprocess.TimeoutExpired) as e:
             if str(e) != self.last_error:                                # report a new problem once, not every tick

@@ -187,3 +187,50 @@ def test_a_failure_is_reported_once(repos):
     t0 = datetime(2026, 9, 29, 12, tzinfo=UTC)
     assert "git:error" in link.tick(t0)
     assert "git:error" not in link.tick(t0 + timedelta(hours=2))
+
+
+def test_a_blocked_pull_still_publishes_the_labs_commits_aside(repos):
+    """2026-10-06: an agent session's uncommitted edits to a file main changed blocked every pull, so the Lab's
+    results stayed on the PC. Now its own commits go up through a temporary worktree; nobody's files move."""
+    lab, other, bare = repos
+    s = GitSettings()
+    (other / "README.md").write_text("theirs")
+    sh(other, "commit", "-qam", "theirs")
+    sh(other, "push", "-q", "origin", "main")
+    (lab / "README.md").write_text("a session's work in progress")               # blocks the rebase
+    (lab / "src.py").write_text("an owner commit, not the Lab's")
+    sh(lab, "add", "src.py")
+    sh(lab, "commit", "-qm", "owner: local work")                                # never pushed by the Lab
+    (lab / "results").mkdir()
+    (lab / "results" / "BRIEF.md").write_text("brief 1")
+    r = publish(lab, "lab: results 1", ["results"], s)
+    assert r["pushed"] and r["aside"] == 1 and "README.md" in r["blocked"]
+    remote = sh(bare, "ls-tree", "-r", "--name-only", "main").split()
+    assert "results/BRIEF.md" in remote and "src.py" not in remote             # only the Lab's own commit
+    assert sh(bare, "show", "main:README.md") == "theirs"                         # on top of main
+    assert (lab / "README.md").read_text() == "a session's work in progress"     # untouched
+    assert sh(lab, "log", "-1", "--format=%s") == "lab: results 1" and not (lab / ".git" / "lab-aside").exists()
+    assert publish(lab, None, ["results"], s)["aside"] == 0                       # already up: nothing pushed twice
+    (lab / "results" / "BRIEF.md").write_text("brief 2")
+    assert publish(lab, "lab: results 2", ["results"], s)["aside"] == 1
+    assert sh(bare, "show", "main:results/BRIEF.md") == "brief 2"
+    # the session commits its edit: the next pull replays only what main doesn't have yet
+    sh(lab, "checkout", "-q", "README.md")
+    assert pull(lab, s)["changed"]
+    assert sh(lab, "show", "HEAD:results/BRIEF.md") == "brief 2" and (lab / "src.py").exists()
+    assert sh(lab, "rev-list", "--count", "origin/main..HEAD") == "1"            # only the owner's commit left
+
+
+def test_the_worker_publishes_even_when_its_pull_is_blocked(repos):
+    lab, other, bare = repos
+    (other / "README.md").write_text("theirs")
+    sh(other, "commit", "-qam", "theirs")
+    sh(other, "push", "-q", "origin", "main")
+    (lab / "control" / "bot.yaml").write_text("git: {publish: true, pull: true, publish_paths: [results]}\n")
+    sh(lab, "commit", "-qam", "settings")
+    (lab / "README.md").write_text("in progress")                                # uncommitted: blocks the pull
+    (lab / "results").mkdir()
+    (lab / "results" / "BRIEF.md").write_text("brief")
+    done = GitLink(lab, {}).tick()
+    assert "git:error" in done and "README.md" in done["git:error"]
+    assert done["git:publish"]["aside"] == 1 and "results/BRIEF.md" in sh(bare, "ls-tree", "-r", "--name-only", "main")
