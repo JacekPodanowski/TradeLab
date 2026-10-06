@@ -50,6 +50,8 @@ R per trade; d = the variant minus its parent on the same trades.
 | supertrend_adx>XAUUSD | supertrend_adx@v1>XAUUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T20:15 | refused | 0.14 | 47 | 0 | no finding: best +adx_rising: trades 74 of 901 < 60% (115 tried in the family) |
 | supertrend_adx>XTIUSD | supertrend_adx@v1>XTIUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T19:57 | refused | 0.14 | 48 | 0 | no finding: best +adx_rising: trades 52 of 1095 < 60% (95 tried in the family) |
 | supertrend_ema200_trend | supertrend_ema200_trend@v1 · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 | 2026-10-06T20:06 | refused | 0.01 | 20 | 0 | no finding: best st_mult 3.0→5.0: d +0.07R < 0.10 p=0.179 (4 tried in the family) |
+| supertrend_ema200_trend>BTCUSD | supertrend_ema200_trend@v1>BTCUSD · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 | 2026-10-06T21:23 | refused | 0.00 | 10 | 0 | no finding: best st_mult 3.0→2.0: d +0.09R < 0.10 p=0.0562 (12 tried in the family) |
+| supertrend_ema200_trend>XAUUSD | supertrend_ema200_trend@v1>XAUUSD · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 | 2026-10-06T21:23 | refused | 0.00 | 10 | 0 | no finding: best st_mult 3.0→5.0: d +0.07R < 0.10 p=0.24 (8 tried in the family) |
 | tsmom_12m | tsmom_12m@v1 · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 | 2026-10-06T17:25 | refused | 0.00 | 84 | 0 | no finding: best sl_atr 3.0→2.5: d -0.02R < 0.10 p=0.676 (14 tried in the family) |
 | vwap_reversion | vwap_reversion@v1 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T12:42 | refused | 1.96 | 48 | 0 | no finding: best -XAUUSD (symbol): trades 552 of 1625 < 60% (37 tried in the family) |
 | vwap_reversion>NAS100 | vwap_reversion@v1>NAS100 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T20:37 | refused | 0.09 | 24 | 0 | no finding: best time_exit 2h→1h: d +0.01R < 0.10 p=0.268 (51 tried in the family) |
@@ -59,10 +61,6 @@ R per trade; d = the variant minus its parent on the same trades.
 
 ## Last 30 events
 
-- 2026-10-06T13:52 SEARCH nas100_orb_retrace variant=nas100_orb_retrace@v1 search=S-0098: IS 2021-04-01..2024-09-30, OOS ..2026-04-01, 1 tracks
-- 2026-10-06T14:29 REFUSED nas100_orb_retrace variant=nas100_orb_retrace@v1 search=S-0098: no finding: best break_frac 0.25→0.0: p 0.136 > level 0.000134 (LORD++ test 15, 0 earlier discoveries) (15 tried in the family)
-- 2026-10-06T14:29 SEARCH nas100_overnight_drift variant=nas100_overnight_drift@v1 search=S-0099: IS 2021-04-01..2024-09-30, OOS ..2026-04-01, 1 tracks
-- 2026-10-06T14:49 REFUSED nas100_overnight_drift variant=nas100_overnight_drift@v1 search=S-0099: no finding: best sl_atr 1.0→0.5: d +0.00R < 0.10 p=0.395 (6 tried in the family)
 - 2026-10-06T14:49 SEARCH tsmom_12m variant=tsmom_12m@v1 search=S-0100: IS 2021-04-01..2024-09-30, OOS ..2026-04-01, 7 tracks
 - 2026-10-06T15:35 REFUSED tsmom_12m variant=tsmom_12m@v1 search=S-0100: no finding: best sl_atr 3.0→2.5: d -0.02R < 0.10 p=0.676 (7 tried in the family)
 - 2026-10-06T15:35 SEARCH xauusd_asia_drift variant=xauusd_asia_drift@v1 search=S-0101: IS 2021-04-01..2024-09-30, OOS ..2026-04-01, 1 tracks
@@ -89,6 +87,10 @@ R per trade; d = the variant minus its parent on the same trades.
 - 2026-10-06T17:25 REFUSED fx_ema_cross_daily_trend variant=fx_ema_cross_daily_trend@v1 search=S-0111: no finding: best tp_atr 3.0→2.0: d +0.01R < 0.10 p=0.444 (18 tried in the family)
 - 2026-10-06T20:05 SEARCH supertrend_ema200_trend variant=supertrend_ema200_trend@v1 search=S-0112: IS 2021-04-01..2024-09-30, OOS ..2026-04-01, 4 tracks
 - 2026-10-06T20:06 REFUSED supertrend_ema200_trend variant=supertrend_ema200_trend@v1 search=S-0112: no finding: best st_mult 3.0→5.0: d +0.07R < 0.10 p=0.179 (4 tried in the family)
+- 2026-10-06T21:23 SEARCH supertrend_ema200_trend variant=supertrend_ema200_trend@v1 search=S-0113 symbol=XAUUSD: specialize on XAUUSD (336 parent trades), 2 tracks
+- 2026-10-06T21:23 REFUSED supertrend_ema200_trend variant=supertrend_ema200_trend@v1 search=S-0113 symbol=XAUUSD: no finding: best st_mult 3.0→5.0: d +0.07R < 0.10 p=0.24 (8 tried in the family)
+- 2026-10-06T21:23 SEARCH supertrend_ema200_trend variant=supertrend_ema200_trend@v1 search=S-0114 symbol=BTCUSD: specialize on BTCUSD (327 parent trades), 2 tracks
+- 2026-10-06T21:23 REFUSED supertrend_ema200_trend variant=supertrend_ema200_trend@v1 search=S-0114 symbol=BTCUSD: no finding: best st_mult 3.0→2.0: d +0.09R < 0.10 p=0.0562 (12 tried in the family)
 
 ## Out of sample
 
@@ -106,10 +108,10 @@ The search's choice redone on every split of the window into N groups with K tes
 
 no search has reached CPCV yet
 
-## Candidates of the latest search (S-0112)
+## Candidates of the latest search (S-0114)
 
 registry rows: candidate 4; the first in order:
-- X-01068 candidate st_mult 3.0→2.0: n 1062, d +0.038, p 0.15
-- X-01069 candidate st_mult 3.0→4.0: n 526, d -0.050, p 0.81
-- X-01070 candidate st_mult 3.0→5.0: n 414, d +0.073, p 0.18
-- X-01071 candidate st_len 10→20: n 658, d +0.041, p 0.11
+- X-01076 candidate st_mult 3.0→2.0: n 509, d +0.094, p 0.056
+- X-01077 candidate st_mult 3.0→4.0: n 267, d -0.036, p 0.64
+- X-01078 candidate st_mult 3.0→5.0: n 205, d +0.075, p 0.26
+- X-01079 candidate st_len 10→20: n 323, d +0.048, p 0.22
