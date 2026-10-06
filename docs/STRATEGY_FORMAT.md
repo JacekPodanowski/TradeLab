@@ -222,6 +222,7 @@ indicators:
 | `adx` | `length=14` | `adx`, `plus_di`, `minus_di` |
 | `macd` | `fast=12`, `slow=26`, `signal=9` | `line`, `signal`, `hist` |
 | `stoch` | `k=14`, `d=3`, `smooth=3` | `k`, `d` |
+| `stc` | `length=12`, `fast=26`, `slow=50`, `factor=0.5` | `value` (Schaff Trend Cycle, 0–100; the usual floor 25, ceiling 75) |
 | `bbands` | `length=20`, `mult=2.0` | `upper`, `mid`, `lower`, `width` |
 | `keltner` | `length=20`, `mult=1.5` | `upper`, `mid`, `lower` |
 | `donchian` | `length=20` | `upper`, `lower`, `mid` |

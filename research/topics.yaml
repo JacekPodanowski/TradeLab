@@ -15,19 +15,19 @@
 topics:
   # Strategy databases first (owner, 2026-10-06): trading platforms' public libraries hold thousands of
   # strategies with rules and often a backtest; GitHub is for technical tools. Each scan: our 7 symbols only,
-  # intraday to daily, rules exact enough to code, any published numbers (period, trades, costs); skip what
+  # any timeframe from M15 to monthly (slow H1, H4, D1, weekly and monthly strategies are as welcome as intraday ones), rules exact enough to code, any published numbers (period, trades, costs); skip what
   # knowledge/failed.md lists unless the rule differs.
   - id: tv-strategy-library-indices-gold
     topic: "Broad scan of TradingView's public strategy scripts (open source, type strategy) for NAS100/US100/NQ and XAUUSD/gold: the most-used and most-liked of the last 2 years. Per script: the exact entry, exit and stop rules, timeframe, and the Strategy Tester numbers the author shows (period, trades, profit factor, commission and slippage settings)"
     searches: 25
     focus: "Rules exact enough to code; scripts with costs set and 100+ trades first; repainting scripts (security() lookahead, pivots confirmed late) flagged"
-    where: "tradingview.com/scripts filtered by strategy and symbol; TradingView ideas linking open strategies"
+    where: "tradingview.com/scripts filtered by strategy and symbol; TradingView ideas linking open strategies; fetch a script page with format=html: the Strategy Tester report (period, trades, PF, commission, slippage, calc_on_every_tick) sits in the raw HTML as reportData, the markdown render drops it"
 
-  - id: tv-strategy-library-fx-oil-btc
-    topic: "The same TradingView strategy-script scan for EURUSD, GBPUSD, USDJPY, WTI oil (XTIUSD/CL) and BTCUSD: the most-used open-source strategies of the last 2 years with their rules and Strategy Tester numbers"
+  - id: tv-slow-timeframe-strategies
+    topic: "TradingView, MQL5 CodeBase and QuantConnect strategies on slow timeframes (H4, daily, weekly, monthly) for our 7 symbols: trend following, momentum, breakout of N-day highs, seasonality and calendar rules, mean reversion on daily closes. Per strategy: exact rules, timeframe, hold time, trades per year, and the published numbers with costs"
     searches: 25
-    focus: "Rules exact enough to code; costs set; 100+ trades; session-based and volatility-based rules over plain indicator crosses"
-    where: "tradingview.com/scripts filtered by strategy and symbol"
+    focus: "Few trades a year is fine (owner, 2026-10-06: slow timeframes welcome); rules exact enough to code on our engine (H4 trading with D1 context); a report of 10+ years or 100+ trades with commission and slippage set first"
+    where: "tradingview.com/scripts (strategies, daily/weekly), mql5.com/en/code, quantconnect.com/research and forum"
 
   - id: broker-platform-strategy-libraries
     topic: "Scan the strategy libraries of trading platforms other than TradingView: MQL5 CodeBase and Market (free EAs with backtests), cTrader's cBot library (ctrader.com/algos), ProRealCode's library, NinjaTrader ecosystem, QuantConnect's strategy library and Darwinex/Myfxbook public systems. Which strategies on our 7 symbols publish rules and long backtests or live track records?"

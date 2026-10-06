@@ -376,6 +376,7 @@ def test_indicators_are_symmetric_under_mirroring():
     np.testing.assert_allclose(I.atr(m)["value"], I.atr(s)["value"], atol=1e-9)
     np.testing.assert_allclose(I.ema(m, length=20)["value"], 2 * ref - I.ema(s, length=20)["value"], atol=1e-9)
     np.testing.assert_array_equal(I.supertrend(m)["dir"][50:], -I.supertrend(s)["dir"][50:])
+    np.testing.assert_allclose(I.stc(m)["value"][120:], 100 - I.stc(s)["value"][120:], atol=1e-6)
 
 
 def _series(prices, tf="M15"):
@@ -604,3 +605,11 @@ def test_a_reused_node_id_never_returns_stale_values():
     env.cache[id(node)] = (object(), np.array([9.0, 9.0, 9.0]))           # what a freed node with this id left behind
     assert node.cached(env).tolist() == [2.0, 4.0, 6.0]
     assert node.cached(env) is node.cached(env)                             # its own entry is reused
+
+
+def test_stc_stays_in_0_100_and_swings_with_the_trend():
+    s = bars(3000, tf="M5")
+    v = I.stc(s)["value"]
+    ok = v[~np.isnan(v)]
+    assert len(ok) > 500 and ok.min() >= -1e-9 and ok.max() <= 100 + 1e-9
+    assert ok.max() > 75 and ok.min() < 25

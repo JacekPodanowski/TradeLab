@@ -177,6 +177,36 @@ def _nan_sma(x, n):
     return out
 
 
+def stc(s, length=12, fast=26, slow=50, factor=0.5, source="close"):
+    """Schaff Trend Cycle (0-100): the MACD line put through two smoothed stochastics (the TradingView / Pine form)."""
+    n, f, sl = _int(length, "length"), _int(fast, "fast"), _int(slow, "slow")
+    x = globals()["source"](s, source)
+    line = ema_(x, f) - ema_(x, sl)
+
+    def stage(v):
+        lo, hi = _nan_window(v, n, np.min), _nan_window(v, n, np.max)
+        out, prev_raw, prev = [NAN] * len(v), 0.0, NAN
+        for i in range(len(v)):
+            if lo[i] != lo[i]:
+                continue
+            rng = hi[i] - lo[i]
+            raw = (v[i] - lo[i]) / rng * 100 if rng > 0 else prev_raw
+            prev = raw if prev != prev else prev + float(factor) * (raw - prev)
+            out[i], prev_raw = prev, raw
+        return np.array(out, dtype=np.float64)
+
+    return {"value": stage(stage(line))}
+
+
+def _nan_window(x, n, fn):
+    """Rolling `fn` over a series that starts with NaNs (NaN until n valid values)."""
+    out = np.full(len(x), NAN)
+    valid = np.flatnonzero(~np.isnan(x))
+    if len(valid):
+        out[valid[0]:] = _window(x[valid[0]:], n, fn)
+    return out
+
+
 def bbands(s, length=20, mult=2.0, source="close"):
     n, x = _int(length, "length"), globals()["source"](s, source)
     mid, sd = sma_(x, n), stdev_(x, n)
@@ -563,6 +593,7 @@ LIBRARY = {
     "rsi": (rsi, ["value"], False), "atr": (atr, ["value"], False),
     "adx": (adx, ["adx", "plus_di", "minus_di"], False),
     "macd": (macd, ["line", "signal", "hist"], False), "stoch": (stoch, ["k", "d"], False),
+    "stc": (stc, ["value"], False),
     "bbands": (bbands, ["upper", "mid", "lower", "width"], False),
     "keltner": (keltner, ["upper", "mid", "lower"], False), "donchian": (donchian, ["upper", "lower", "mid"], False),
     "supertrend": (supertrend, ["line", "dir"], False), "squeeze": (squeeze, ["on", "fired", "bars_on"], False),
