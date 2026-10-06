@@ -107,7 +107,7 @@ def run(data: Path, bars: Path, now: datetime | None = None, stop=None) -> dict:
         if stop is not None and stop.is_set():
             break
         try:
-            progress.part(i, len(files))          # a scheduler worker's 20% steps; stopped: the months so far are kept
+            progress.part(i, len(files))          # a scheduler worker's 10% steps; stopped: the months so far are kept
         except progress.Cancelled:
             _save(data, st)
             raise

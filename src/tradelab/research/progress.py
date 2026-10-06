@@ -1,4 +1,4 @@
-"""A research task's real progress, in 20% steps, and its save-and-stop point (owner, 2026-10-06; docs/CORES.md).
+"""A research task's real progress, in 10% steps (owner, 2026-10-06: smoother bars, ~10 small messages a task), and its save-and-stop point (owner, 2026-10-06; docs/CORES.md).
 
 The work measures itself: a backtest by the months the engine has finished out of the period's (backtest/run.py),
 a formation test by its tracks (formations/run.py), the bar check by its month files. It calls
@@ -6,7 +6,7 @@ a formation test by its tracks (formations/run.py), the bar check by its month f
     progress.part(done, total)             # an inner loop (a backtest's months)
     progress.part(done, total, outer=True) # the task's own loop: from then on, inner loops only check `stop`
 
-and a scheduler worker (research/scheduler.py) hears about it only when the share crosses a 20% step: at most 5
+and a scheduler worker (research/scheduler.py) hears about it only when the share crosses a 10% step: at most 10
 messages a task, never per bar or per trade. Outside a worker (the CLI, the tests) nothing listens and a call costs
 one comparison.
 
@@ -20,7 +20,7 @@ from __future__ import annotations
 
 from contextlib import contextmanager
 
-STEPS = 5                                # 20, 40, 60, 80, 100 %
+STEPS = 10                               # 10, 20, ... 100 %
 
 
 class Cancelled(BaseException):

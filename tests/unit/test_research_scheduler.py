@@ -240,14 +240,14 @@ def test_a_planner_that_breaks_never_stops_the_other_lanes():
     assert ("formations", "f1") in on_cores(s) and "planning failed" in s.planners["backtests"].why_idle
 
 
-# ---------------- progress: 20% steps, the stop point ----------------
-def test_progress_reports_exactly_the_20_percent_steps_and_stops_on_request():
+# ---------------- progress: 10% steps, the stop point ----------------
+def test_progress_reports_exactly_the_10_percent_steps_and_stops_on_request():
     got, stop = [], threading.Event()
     progress.begin(got.append, stop)
     try:
         for i in range(1, 13):
             progress.part(i, 12)
-        assert got == [0.2, 0.4, 0.6, 0.8, 1.0]
+        assert got == [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
         progress.part(2, 4, outer=True)                                              # the task's own loop speaks
         progress.part(12, 12)                                                        # an inner one doesn't
         stop.set()

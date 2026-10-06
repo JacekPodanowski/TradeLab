@@ -27,7 +27,7 @@
   Task.weight); the scheduler learns each lane's seconds per year of data from the tasks that end (`rates`, carried
   over a restart by research/worker.py) and estimates when everything queued now is done on all the cores. The
   evolver counts only its current search stage: it searches on by itself after that.
-- **Progress**: a worker reports a task's 20% steps (research/progress.py) over the result queue; `status()` holds
+- **Progress**: a worker reports a task's 10% steps (research/progress.py) over the result queue; `status()` holds
   them with a sequence number `seq` that goes up on every change (the panel's live card asks for it every 2 s).
 """
 from __future__ import annotations
@@ -209,7 +209,7 @@ class Slot:
 
 
 def msg_progress(slot: Slot, task: Task) -> float | None:
-    """The share a stopped task had reached (its last 20% step), None for one that can't measure itself."""
+    """The share a stopped task had reached (its last 10% step), None for one that can't measure itself."""
     return slot.last_progress if task.measured else None
 
 

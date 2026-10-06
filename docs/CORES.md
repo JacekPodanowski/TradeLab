@@ -126,7 +126,7 @@ starts it on the new code. A `docker stop` / restart gives the tasks 50 of the s
 ## What the panel shows
 
 The Research page's **Cores** card is live: one column per core, side by side. On top the task on that core **now**
-(its lane, or "helping <lane>"), its title and a progress bar in **20% steps** measured by the work itself (a
+(its lane, or "helping <lane>"), its title and a progress bar in **10% steps** measured by the work itself (a
 backtest's months, a formation's tracks, the bar check's month files); a task that can't measure itself (the
 calibrator) shows only since when it runs. Below it, **the next 3 tasks that core will take** (its lane's, or, when
 its lane is empty, the longest-waiting lanes', each with its lane's name). An idle core shows "free".
@@ -137,7 +137,7 @@ the Research mode card says the tasks saved their places and the workers stopped
 The card asks `/p/research/cores?v=<the version it shows>` every 2 s; the server answers **204 No Content** while
 nothing changed (htmx keeps the card; an idle Lab costs one small file read) and the new card when it did, so a task
 appears within ~2 s of its start without reloading the page. The version is the scheduler's `seq`, which goes up on
-every event (a task started, ended, stopped, a 20% step), its run, and ON/OFF.
+every event (a task started, ended, stopped, a 10% step), its run, and ON/OFF.
 
 The coordinator writes `data/research/status.json` on every event: `cores: [{n, lane, now: {title, lane, kind,
 helping, progress, started_at}, stopped, next: [{title, lane}]}]`, `cores_limit`, `cores_in_use`, `asleep`, `workers`,

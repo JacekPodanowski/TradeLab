@@ -132,9 +132,10 @@ async function liveTick() {
 setInterval(liveTick, LIVE_MS);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) liveTick(); });
 
-/* progress bars glide between the 20% steps a task reports, at the task's expected pace (data-expect: the
+/* progress bars glide between the 10% steps a task reports (research/progress.py STEPS), at the task's expected pace (data-expect: the
    scheduler's learned seconds) or its pace so far, never past its next step: one transform animation per bar,
    run by the compositor, so a smooth bar costs no script time per frame */
+const STEP = 0.1;                                              // one progress step: a bar never runs past the next
 const scaleOf = el => { const m = getComputedStyle(el).transform; return m && m.startsWith("matrix(") ? +m.slice(7).split(",")[0] : 0; };
 function glide(i) {
   const p = +i.dataset.p || 0, key = i.dataset.key;
@@ -145,7 +146,7 @@ function glide(i) {
   i.style.transform = `scaleX(${cur})`;
   const el = (Date.now() - Date.parse(i.dataset.since)) / 1000, exp = +i.dataset.expect || 0;
   const speed = exp ? 1 / exp : p > 0 && el > 0 ? p / el : 0;   // share of the task per second
-  const cap = Math.min(p + 0.2, 0.97);
+  const cap = Math.min(p + STEP, 0.97);
   if (calm() || i.hasAttribute("data-hold") || !speed || cur >= cap) return;
   const secs = Math.max(cap / speed - el, 0.4);
   i._anim = i.animate([{ transform: `scaleX(${cur})` }, { transform: `scaleX(${cap})` }],

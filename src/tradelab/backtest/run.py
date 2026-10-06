@@ -18,7 +18,7 @@ The cached-bars rule (owner, 2026-10-06): when the bar source is away (the Trade
 or rate limiting: 502-504) or the cache may not download (CacheOnly: a scheduler worker without a source), a gap is
 not an error: the warm-up runs on the bars that are cached (a warm-up reaching before the broker's history, 2015,
 has no more to give), and a month of the period runs on its cached bars; only a month with no cached M1 bar at all
-raises. Each finished month is reported to research/progress.py (a scheduler worker's 20% steps and cancel point).
+raises. Each finished month is reported to research/progress.py (a scheduler worker's 10% steps and cancel point).
 """
 from __future__ import annotations
 
