@@ -30,6 +30,10 @@ validation:                     # the walk-forward window (the thresholds are th
   oos_fraction: 0.30            # in-sample = the first 70%, out of sample = the last 30% ...
   folds: 3                      # ... in 3 walk-forward folds: a finding must hold in 2 of 3 and pooled
   embargo_days: 5               # each fold starts this long after its boundary
+  cpcv:                         # T-59 / audit A-28: then the selection redone on purged combinatorial splits
+    groups: 6                   # the whole window in 6 groups (0 = off), 2 test groups a split: 15 splits,
+    test_groups: 2              # 5 out-of-sample paths
+    min_share: 0.6              # the pick must beat the parent on >= 60% of the paths (an extra rule: tighter only)
 
 search:                         # what the candidates are (docs/EVOLUTION.md §4 step 3)
   grid_points: 5                # each tune param: ±1 step, then up to 5 values over its whole range (0 = ±1 only).

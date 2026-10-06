@@ -18,7 +18,9 @@
     neighbours  decide.evolver_neighbours: a tuned value's neighbours (±1 step, both sides) must be positive too
     OOS      decide.evolver_oos: parent vs the one finalist, E better by min_e_improvement, enough trades,
              drawdown at most max_dd_worsening worse, on the pooled OOS trades and in at least 2 of the 3 folds
-             (every fold's test is a row in the registry)
+             (every fold's test is a row in the registry); then CPCV (cpcv.py, A-28): the selection redone on
+             C(N, K) purged splits of the whole window must beat the parent on `validation.cpcv.min_share` of
+             its C(N-1, K-1) out-of-sample paths (an extra rule: decide.evolver_oos is unchanged)
     deploy   strategies/<family>/v<N+1>.tsf.yaml (origin: lab, lineage), `tradelab validate`, CHANGELOG.md
 
 A search is refused at the first rule it fails, with the reason in events.jsonl. The limits (cap, active,
@@ -48,6 +50,7 @@ from ..evidence.methods.basic import keep_count
 from . import pool
 from . import portfolio as pf
 from . import variants as V
+from .cpcv import cpcv
 from .stats import difference, plateau, pooled, spearman
 from .store import Store
 
@@ -93,6 +96,17 @@ class Evolver:
         self.ledger = Ledger(self.data)
         self.grid_points = int((self.cfg.get("search") or {}).get("grid_points") or 0)
         self.plateau_min = float((self.cfg.get("search") or {}).get("plateau_min", PLATEAU_MIN))
+        self.cpcv_cfg = dict(self.val.get("cpcv") or {})
+
+    def search_key(self, fam: str, parent: int, win: dict, symbol: str | None = None) -> str:
+        """A family (or its specialization on `symbol`) is searched once per key: new costs, evidence rules, grid or
+        CPCV search it again. One builder for both, so a specialization finds its general search's key."""
+        key = f"{fam}@v{parent}{'>' + symbol if symbol else ''}|{win['start'][:10]}|costs_v{COSTS_V}|ev{EVIDENCE_V}"
+        if self.grid_points >= 2:
+            key += f"|g{self.grid_points}"
+        if int(self.cpcv_cfg.get("groups") or 0) >= 3:
+            key += f"|cpcv{int(self.cpcv_cfg['groups'])}"
+        return key
 
     def g(self, name: str):
         """A gate of control/evidence.yaml (docs/EVIDENCE.md), recording to this data's ledger."""
@@ -237,9 +251,7 @@ class Evolver:
             parent = self.searchable(fam, entry, vs)
             if parent is None or not V.candidates(_yaml(vs[parent])):
                 continue
-            key = f"{fam}@v{parent}|{win['start'][:10]}|costs_v{COSTS_V}|ev{EVIDENCE_V}"
-            if self.grid_points >= 2:
-                key += f"|g{self.grid_points}"
+            key = self.search_key(fam, parent, win)
             done = (st.get("done") or {}).get(fam) or {}
             if done.get("key") == key:
                 continue
@@ -263,9 +275,7 @@ class Evolver:
             doc = _yaml(vs[parent])
             if not V.candidates(doc):
                 continue                                    # frozen: nothing the evolver may change
-            key = f"{fam}@v{parent}|{win['start'][:10]}|costs_v{COSTS_V}|ev{EVIDENCE_V}"   # new costs or rules: search again
-            if self.grid_points >= 2:
-                key += f"|g{self.grid_points}"              # a wider search: every family again
+            key = self.search_key(fam, parent, win)          # new costs, rules, grid or CPCV: search again
             done = (st.get("done") or {}).get(fam) or {}
             if done.get("key") == key:
                 continue
@@ -327,7 +337,7 @@ class Evolver:
                 continue
             if len({t[0] for t in self.tracks(doc)}) < 2:
                 continue                                         # one symbol: the general one is already tuned on it
-            general = f"{fam}@v{parent}|{win['start'][:10]}|costs_v{COSTS_V}|ev{EVIDENCE_V}"
+            general = self.search_key(fam, parent, win)    # was built without the grid suffix: never matched
             done = st.get("done") or {}
             if (done.get(fam) or {}).get("key") != general:
                 continue                                         # the general search of this window comes first
@@ -337,7 +347,7 @@ class Evolver:
             taken = {x for syms in adj.values() for x in syms}
             counts = (done.get(fam) or {}).get("symbols") or {}
             for sym, n in sorted(counts.items(), key=lambda x: (-x[1], x[0])):
-                key = f"{fam}@v{parent}>{sym}|{win['start'][:10]}|costs_v{COSTS_V}|ev{EVIDENCE_V}"
+                key = self.search_key(fam, parent, win, sym)
                 if n < int(sp.get("min_symbol_trades") or 100) or sym in taken or \
                         (done.get(f"{fam}>{sym}") or {}).get("key") == key:
                     continue
@@ -405,7 +415,7 @@ class Evolver:
         out = {}
         for sym, tf in s["tracks"]:
             res = self.store.run(s["results"].get(f"P|{sym}|{tf}|is") or "")
-            tr = [(t, float(r)) for t, r in (res or {}).get("trades") or []]
+            tr = [(t[0], float(t[1])) for t in (res or {}).get("trades") or []]
             v = "OPEN"
             if len(tr) >= need:
                 smp = Sample.trades(tr)
@@ -481,7 +491,8 @@ class Evolver:
     def _keep(self, key: str, out: dict) -> dict:
         f = out.get("trade_fields") or ["open", "exit", "side", "r"]
         ie, ir = f.index("exit"), f.index("r")
-        res = {"trades": [[row[ie], row[ir]] for row in out.get("trade_log") or []], "n": out.get("trades"),
+        io = f.index("open") if "open" in f else ie
+        res = {"trades": [[row[ie], row[ir], row[io]] for row in out.get("trade_log") or []], "n": out.get("trades"),
                "data_warning": out.get("data_warning")}
         self.store.keep_run(key, res)
         return res
@@ -519,8 +530,23 @@ class Evolver:
         for sym, tf in self.vtracks(s, vid):
             key = s["results"].get(f"{vid}|{sym}|{tf}|{period}")
             res = self.store.run(key) if key else None
-            out += [(t, float(r)) for t, r in (res or {}).get("trades") or []]
+            out += [(t[0], float(t[1])) for t in (res or {}).get("trades") or []]
         return sorted(out)
+
+    def spans(self, s: dict, vid: str, periods: list[str]) -> list[tuple[str, str, float]]:
+        """[(open, exit, R)] of a variant over these periods (a run kept before open times were stored: its exit)."""
+        out = []
+        for per in periods:
+            for sym, tf in self.vtracks(s, vid):
+                key = s["results"].get(f"{vid}|{sym}|{tf}|{per}")
+                res = self.store.run(key) if key else None
+                out += [(t[2] if len(t) > 2 else t[0], t[0], float(t[1])) for t in (res or {}).get("trades") or []]
+        return sorted(out)
+
+    def selection(self, s: dict) -> list[str]:
+        """The variants the search chose among on the full IS: candidates and the combination, judged."""
+        return [v for v, x in s["variants"].items() if x["role"] in ("candidate", "combo") and x.get("d") is not None
+                and not x.get("screened_out") and not x.get("invalid")]
 
     # ---------------- the stages ----------------
     def advance(self, st: dict) -> str:
@@ -836,6 +862,9 @@ class Evolver:
             for v in nb:                                    # the neighbours too: does the IS ranking hold OOS?
                 if not s["variants"][v].get("invalid"):
                     s["todo"] += [[v, sym, tf, per] for sym, tf in self.vtracks(s, v)]
+        if int(self.cpcv_cfg.get("groups") or 0) >= 3:      # CPCV: the parent and every candidate over the whole OOS
+            for v in ["P"] + self.selection(s):
+                s["todo"] += [[v, sym, tf, "oos"] for sym, tf in self.vtracks(s, v)]
         s["stage"] = "oos"
         return f"evolver: {s['id']} neighbours ok; out of sample queued ({len(self.fold_periods(s))} folds)"
 
@@ -879,7 +908,35 @@ class Evolver:
             marks = "".join("+" if x else "-" for x in fold_ok)
             return self._done(st, s["family"], s["key"], "refused", f"out of sample: {V.label(fin['changes'])}: "
                               + ver.why + f" (folds {marks})", refuse=True, variant=s["parent"])
+        why = self.cpcv_check(s)
+        if why:
+            return self._done(st, s["family"], s["key"], "refused", f"CPCV: {V.label(fin['changes'])}: {why}",
+                              refuse=True, variant=s["parent"])
         return self.deploy(st, s)
+
+    def cpcv_check(self, s: dict) -> str | None:
+        """CPCV of the search's selection over the whole window (cpcv.py): None when it passes or is off, else why."""
+        c = self.cpcv_cfg
+        n = int(c.get("groups") or 0)
+        if n < 3:
+            return None
+        k = int(c.get("test_groups") or 2)
+        need = float(c.get("min_share") or 0.6)
+        w = s["window"]
+        cands = {v: self.spans(s, v, ["is", "oos"]) for v in self.selection(s)}
+        res = cpcv(self.spans(s, "P", ["is", "oos"]), cands, w["start"], w["end"], n, k,
+                   float(self.val.get("embargo_days") or 0))
+        ok = res["share"] is not None and res["share"] >= need
+        s["cpcv"] = {**res, "ok": ok}
+        self.store.record({"at": self.now.isoformat(timespec="seconds"), "family": s["family"], "search": s["id"],
+                           "parent": s["parent"], "role": "cpcv", "changes": s["variants"][s["finalist"]]["changes"],
+                           "window": w, "paths": res["paths"], "beat": res["beat"], "share": res["share"],
+                           "d": res["mean_d"], "picks": res["picks"], "min": need, "ok": ok})
+        if ok:
+            return None
+        share = "?" if res["share"] is None else f"{res['beat']} of {res['paths']} paths"
+        return (f"the selection beats the parent on {share} (< {need:.0%}; N {n}, K {k}, mean d "
+                f"{_r(res['mean_d'], 3)}R)")
 
     def rank_agreement(self, s: dict) -> float | None:
         """Spearman of in-sample vs pooled out-of-sample E over the parent, the finalist and its neighbours (the
@@ -971,5 +1028,5 @@ def segment(cell: dict, a: str, b: str) -> dict | None:
             return None
         if B < ce and o < B < x:
             return None
-    trades = [[t[ie], t[ir]] for t in rows if A <= datetime.fromisoformat(t[io]) < B]
+    trades = [[t[ie], t[ir], t[io]] for t in rows if A <= datetime.fromisoformat(t[io]) < B]
     return {"trades": trades, "n": len(trades), "data_warning": cell.get("data_warning"), "from_cell": True}

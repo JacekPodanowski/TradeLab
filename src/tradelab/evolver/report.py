@@ -105,6 +105,19 @@ def evolver_md(data: Path, waiting: str | None = None, now: datetime | None = No
     else:
         lines.append("no finalist with a tuned value yet")
 
+    cps = [r for r in reg if r.get("role") == "cpcv"][-CANDIDATES:]
+    lines += ["", "## CPCV: does the selection hold on purged paths? (tools audit A-28)", "",
+              "The search's choice redone on every split of the window into N groups with K test groups (purged, "
+              "embargoed); paths = C(N-1, K-1) out-of-sample paths; kept when the pick beats the parent on enough of them.", ""]
+    if cps:
+        lines += ["| search | finalist | paths beating the parent | mean d | picks | kept |", "|---|---|---|---|---|---|"]
+        for r in cps:
+            picks = ", ".join(f"{k} {v}" for k, v in sorted((r.get("picks") or {}).items(), key=lambda kv: -kv[1]))
+            lines.append(f"| {r.get('search')} | {_changes(r)} | {r.get('beat')} of {r.get('paths')} | "
+                         f"{_n(r.get('d'))} | {picks} | {'yes' if r.get('ok') else 'no'} |")
+    else:
+        lines.append("no search has reached CPCV yet")
+
     lines += ["", f"## Candidates of the latest search{f' ({last})' if last else ''}", ""]
     rows = [r for r in reg if last and r.get("search") == last]
     if rows:

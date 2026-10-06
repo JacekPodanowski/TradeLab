@@ -29,7 +29,7 @@ Every "is this real?" decision in TradeLab goes through this system: a backfill 
 - **Methods:**
   - the paired, day-clustered difference against the parent
   - the false-discovery rate over every test in the family: online FDR (LORD++) for the evolver, whose searches come as a stream; Benjamini–Hochberg for the formations and the analyzer's segments, which are tested as one batch
-  - out of sample: improvement ≥ 0.05R, pooled and in at least 2 of 3 walk-forward folds (the `folds` step, T-15)
+  - out of sample: improvement ≥ 0.05R, pooled and in at least 2 of 3 walk-forward folds (the `folds` step, T-15); then, in the evolver itself, a plateau (neighbours ≥ 70% of the finalist's E) and CPCV (the selection beats the parent on ≥ 60% of 5 purged paths; T-58, T-59, docs/EVOLUTION.md): extra rules, tighter only
   - neighbours positive
 - **Result:** a new version trades on the demo. The demo is free, so it serves as the confirmation.
 - **Settings:** this tier is easy to set (one block per gate in `control/evidence.yaml`) and **tunes itself** within the owner's bounds (§6): the evolver's FDR level α. The confidence level itself stays at 90% (your decision), so every interval in the reports keeps the same meaning.

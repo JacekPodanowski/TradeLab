@@ -31,8 +31,7 @@
 
 The research tools of Phase 3 are built and ran their first full passes on the Lab (2026-10-01/02): no tuned version, no confirmed formation. On 2026-10-02 the owner lowered the evolver's bar to +0.10R a trade and approved better formation testing and safe research improvements; the cloud session built them (History) and merged them into `main`, and the Lab runs them by itself: the evolver searches every family again, the Formationer re-tests its edges with the cost-aware stop, the bar check writes results/DATA.md. Their results are read (History, 2026-10-05): nothing passed; the Manager's routine now reads the Lab's results every run (MANAGER.md). Tasks that need the PC go under Local agent. `data/` stays on the PC; what a cloud task needs comes as a summary in `results/` (GITHUB.md §5).
 
-### Local agent · WORKING
-Status: T-60 and T-58 done; T-62 (watch the scheduler) next, then T-59.
+### Local agent
 
 `You are the local agent: do every task under "Local agent" in TODO.md, following CLAUDE.md. You have the Lab's data, Docker and the Trader; the cloud session wrote the code.`
 
@@ -40,14 +39,11 @@ Each task: on `main` (`git checkout main && git pull`), run what it says, report
 
 #### Watch the new research scheduler on the Lab for an hour (T-62)
 The research service now runs one scheduler over 6 worker processes (T-61, docs/CORES.md; the 6th core added the same day). On `main`: check `results/LAB.md` shows research and the dashboard on the newest commit (both restart by themselves on new code), then watch the Research page's Cores card for an hour of normal research. Passing: a core shows "helping <lane>" only while its own lane's next list is empty; never more than 6 tasks at once; every lane with work has its own core working; a new task appears within ~2 s without reloading; the bars move in 20% steps. Then Sleep 1 h on the panel: within ~10 min every core shows its stopped task grey with a zzz, `docker top tradelab-research` shows one python process (the workers ended), `WebHarvester/paused` exists; Wake now: the stopped tasks resume (a backfill cell `paused` → done with the same numbers as before). Report what you saw here; problems become a task. **Files:** none. Small.
+→ Local agent 2026-10-06 17:25 UTC: all workers on the newest commit (b106e7a); the Lab was idle (every cell, formation and job done), so nothing to watch. The CPCV search key (T-59) makes the evolver search every family again: watch then. Note: progress now moves in 10% steps (85a7504) and formation tests run side by side (b106e7a), so check those instead of 20% steps and one-at-a-time.
 
-### Agent 1 · WORKING
-Status: taken by the local agent session: T-59 (CPCV) after T-62.
+### Agent 1
 
 `You are Agent 1: do every task assigned to you in TODO.md, following CLAUDE.md.`
-
-#### Give the evolver combinatorial purged cross-validation (T-59)
-Audit A-28 (CPCV; it was A-27 part 2 before the merge with the cloud run). Replace the 3 walk-forward folds (36 months in-sample, a 5-day embargo) with CPCV: N contiguous groups, K test groups a fold, C(N-1,K-1) out-of-sample paths, a purge of trades whose holding period overlaps a test group and an embargo after it. Reference: eslazarev/purged-cross-validation (MIT, `_cpcv.py`, `_purge.py`, `_paths.py`; credit it in the code) or landtml/purgedcv (MIT); a trade's label span is its open → exit. The decision becomes the share of paths whose out-of-sample mean beats the parent (and the pooled t), never looser than decide.evolver_oos today. The evolver hasn't kept a version yet, so this needs no approval (CLAUDE.md task G). **Files:** src/tradelab/evolver/, src/tradelab/evidence/, tests. **Docs:** docs/EVOLUTION.md, docs/EVIDENCE.md. Big (a whole session). **⚠ Careful:** the Lab runs the evolver all the time: keep the state file compatible or bump the search key so every family is searched again.
 
 ## Later
 
@@ -63,6 +59,7 @@ Build what the research shows better into `sr_levels` / `structure`, each tested
 
 ## History
 
+2026-10-06 · Give the evolver combinatorial purged cross-validation (T-59) · BIG · DONE (local agent) · after decide.evolver_oos (unchanged), the search's selection redone on 15 purged, embargoed splits of the whole window must beat the parent on ≥ 60% of 5 paths (`evolver/cpcv.py`, `validation.cpcv`); every family is searched again; found and fixed: specializations never started since grid_points 5 (key mismatch)
 2026-10-06 · Add a WebHarvester page to the panel · SMALL · DONE (owner asked) · the agent's state, what it works on now, the topic list with each topic's state, and the recent results with their items; the sync now writes data/research/harvester_status.json and keeps each result's items in data/research/harvester.json (they stayed only in the inbox before); read from TradeLab's side only (docs/FRONTEND.md)
 2026-10-06 · Score the evolver's finalists for overfitting (T-58) · SMALL · DONE (local agent) · a tuned finalist must sit on a plateau: its neighbours' mean E ≥ 70% of its own (`search.plateau_min`, A-27; CyberTraderX idea, MIT), else refused as a spike; the neighbours run the OOS folds too and the Spearman of IS vs OOS E is reported; results/EVOLVER.md → Finalists
 2026-10-06 · Report the first NAS100 fill's drift and quote age (T-60) · SMALL · DONE (local agent) · index_orb's NAS100 short at 13:35 UTC: slippage -0.6 points (in our favour), drift 0.0, quote age -0.08 s (fresh, tiny clock skew), spread 0.9, latency 518 ms: the old 6.8 points look like the stale quote; ~20 fills decide A-25
@@ -72,5 +69,3 @@ Build what the research shows better into `sr_levels` / `structure`, each tested
 2026-10-06 · Fix the Formationer's inverse and tie rule (study 4) · SMALL · DONE (owner asked) · study 3 negated the excess for the inverse and counted every bar touching stop and target as the stop: on real data the oil EIA 'reversal' (q 0.000) was that artefact (inverse measured -0.17 R, with M1 ties -0.00 R); now the inverse is measured on its own and ties are settled on M1; every formation is re-tested by itself; btc_20d_momentum fixed (its Saturday detection sat outside a mon-fri session: 0 events)
 2026-10-06 · Archive what failed; hide archived formations on the panel · SMALL · DONE (owner asked) · 16 formations whose rejection holds whatever the study flaw (event study tight on 0, after-costs CI below 0) and 4 strategies (us_open_orb, xtiusd_pit_orb: placebo p 0.73/0.26; sr_trend_bounce, nas100_close_momentum) archived; 9 rules to failed.md, K-gold-003 (a proven negative, new `**Kind:** negative`) to the compendium; the Formations page no longer lists archived ones
 2026-10-06 · Read the placebo and the level/trend filter jobs (T-57, T-54, T-55) · SMALL · DONE (Manager run) · index_orb beats a random direction (p 0.018 on 5Y, 0.001 on 10Y): its proof stands; no level or trend filter helped any family (failed.md); the level formations and sr_trend_bounce failed
-2026-10-06 · Report task progress every 10% instead of 20% · SMALL · DONE (owner asked) · research/progress.py STEPS 10: ~10 small worker messages a task instead of 5 (no checkpoint per step, no measurable cost); the panel's bars glide one 10% step ahead at most
-2026-10-06 · Make the panel's pages update themselves, with animations · MEDIUM · DONE (owner asked) · the open page refreshes every 10 s while visible (204 while unchanged: X-Live-Hash) and merges new HTML in place (Idiomorph): changed numbers count to their new value and glow, new rows ease in, charts redraw only on new data; progress bars glide between the 20% steps at the task's expected pace (compositor transform); the per-part 10 s / 60 s polls are gone (docs/FRONTEND.md §4)
