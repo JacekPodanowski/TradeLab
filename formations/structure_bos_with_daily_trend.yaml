@@ -25,4 +25,4 @@ detect:
   long:  "small.bos == 1 and big.dir == 1"
   short: "small.bos == -1 and big.dir == -1"
 claim: {horizon_bars: 20, direction: with, move_atr: 1.5}
-status: untested
+status: testing

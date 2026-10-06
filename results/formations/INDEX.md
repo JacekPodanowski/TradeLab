@@ -1,6 +1,6 @@
 # Formations: the Formationer's verdicts
 
-needs_more_data 12 · rejected 5 · untested 4
+needs_more_data 12 · rejected 6 · untested 3
 
 Excess = the claim's trade in R before costs vs the same trade on random bars at the same hour and volatility (study 3; a value marked ATR is from an older study, waiting for its re-test); q = Benjamini-Hochberg over every test ever run. Backtest = the claim as a trade after costs (a screen unless the excess passed FDR). Rules: src/tradelab/formations/run.py.
 
@@ -23,7 +23,7 @@ Excess = the claim's trade in R before costs vs the same trade on random bars at
 | [pdh_pdl_break_continuation](pdh_pdl_break_continuation.md) | rejected | 15641 | -0.023 R | [-0.036, -0.010] | 0.0385 | - | moves the other way: excess -0.02 R (q 0.039); the inverse pdh_pdl_break_continuation_inverse: rejected |
 | [pdh_pdl_break_continuation_inverse](pdh_pdl_break_continuation_inverse.md) | rejected | 15641 | +0.023 R | [+0.010, +0.036] | 0.0385 | -0.213R | edge +0.02 R (q 0.039) doesn't pay: -0.21R after costs |
 | [asian_range_judas_swing](asian_range_judas_swing.md) | rejected | 9447 | -0.012 R | [-0.031, +0.008] | 0.7128 | -0.301R | no edge: excess -0.01 R, 90% CI top +0.01 < 0.1; as a trade -0.30R after costs on 14653 |
-| sr_multi_touch_bounce | untested | - | - | - | - | - |  |
+| [sr_multi_touch_bounce](sr_multi_touch_bounce.md) | rejected | 75234 | +0.002 R | [-0.005, +0.009] | 0.8982 | -0.226R | no edge: excess +0.00 R, 90% CI top +0.01 < 0.1; as a trade -0.23R after costs on 154612 |
 | structure_bos_with_daily_trend | untested | - | - | - | - | - |  |
 | trend_crash_rebound | untested | - | - | - | - | - |  |
 | xauusd_london_session_continuation | untested | - | - | - | - | - |  |
