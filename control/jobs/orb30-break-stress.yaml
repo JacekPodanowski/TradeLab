@@ -1,0 +1,8 @@
+# nas100_orb30_break (new 2026-10-06) is built to survive real fills: its risk is half a 30-minute range.
+# The backfill tests it at the model's costs; this job at 3 points of slippage a fill (audit A-25). Manager 2026-10-06.
+job: backtest
+question: "Does nas100_orb30_break keep its result under 3 points of NAS100 slippage a fill instead of 0.5?"
+strategies: [nas100_orb30_break@v1]
+symbols: [NAS100]
+periods: [5Y, 10Y]
+costs: {NAS100: {slippage: 3}}

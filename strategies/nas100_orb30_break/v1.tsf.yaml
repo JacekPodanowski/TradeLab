@@ -1,0 +1,80 @@
+tsf: "1.0"
+
+meta:
+  id: nas100_orb30_break
+  version: 1
+  name: NAS100 30-minute opening range break, stop at the range middle
+  author: manager
+  created: 2026-10-06
+  scope: {type: general}
+  description: >
+    [GENERAL] Works on: NAS100. index_orb's opening-order-imbalance edge (+0.15R a trade, 1,687 trades on 10
+    years after costs, results/BACKFILL.md), rebuilt to survive real fills. The cost stress jobs show index_orb
+    is cost-fragile: its 5-minute-bar stop is small, so 2 points of slippage a fill cut its 10-year result to
+    +0.02R ±0.085 and 3 points to -0.06R ±0.08 (results/jobs/index-orb-slippage-2/-3.md), while the Trader
+    measured several points a fill on NAS100 (audit A-25). Here the range is the first 30 minutes
+    (09:30-10:00 ET), a bar close beyond it is the entry (the side the opening flow chose, not the first bar's
+    colour), the stop sits at the range middle and the target is 2R. Hypothesis: the same imbalance carries,
+    and a risk of half a 30-minute range (several times the 5-minute bar) makes a few points of slippage a
+    small fraction of R (K-costs-004: costs under 20-25% of the target). Fewer whipsaws too: one decision a
+    day, after the noisiest minutes. Manager 2026-10-06 (PLAN.md direction 4, Task 3).
+  tags: [breakout, orb, momentum, indices, cost-robust]
+  lineage: {parent: null, origin: lab, changes: []}
+
+market:
+  symbols: [NAS100]
+  timeframes: [M5]
+  context_timeframes: [D1]
+
+session:
+  timezone: America/New_York
+  entry_windows: [["10:00", "12:00"]]
+  flatten: {at: "15:55", before_weekend: true}
+
+params:
+  rr: 2
+  min_range_atr: 0.15
+  gap_max_atr: 1.5
+
+indicators:
+  atr:   {fn: atr, length: 14}
+  atr_d: {fn: atr, length: 14, tf: D1}
+  orb:   {fn: session_range, start: "09:30", minutes: 30}
+  pd:    {fn: prev_day, rollover: "16:00"}
+  big:   {fn: structure, swing: 3, tf: D1}
+
+filters:
+  - {name: orb_done, when: orb.complete}
+  - {name: orb_size, when: orb.size > $min_range_atr * atr_d}
+
+open:
+  long:  {trigger: "cross_above(close, orb.high)", order: {type: market}}
+  short: {trigger: "cross_below(close, orb.low)", order: {type: market}}
+  max_per_day: 1
+  one_position: true
+
+close:
+  stop_loss:   {price: {long: orb.mid, short: orb.mid}, min_atr: 0.5, max_atr: 12.0}
+  take_profit: {r: $rr}
+
+risk:
+  size: default
+
+evolution:
+  tune:
+    rr:            {choices: [1.5, 2, 3, 4]}
+    min_range_atr: {min: 0.0, max: 0.4, step: 0.05}
+  optional_filters:
+    - {name: gap_small, when: "abs(orb.open - pd.close) < $gap_max_atr * atr_d"}
+    - {name: daily_trend_l, when: "big.dir == 1", side: long}
+    - {name: daily_trend_s, when: "big.dir == -1", side: short}
+    - {name: with_prev_day_l, when: "close > pd.close", side: long}
+    - {name: with_prev_day_s, when: "close < pd.close", side: short}
+  max_changes_per_version: 2
+  objective: expectancy_r
+
+learn:
+  context:
+    orb_size_atr_d: orb.size / atr_d
+    gap_atr_d: (orb.open - pd.close) / atr_d
+    daily_trend: big.dir

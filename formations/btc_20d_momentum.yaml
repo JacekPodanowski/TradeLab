@@ -25,4 +25,17 @@ detect:
   long:  "time_is(\"00:00\") and weekday_in(sat, sat) and close > day[20]"
   short: "time_is(\"00:00\") and weekday_in(sat, sat) and close < day[20]"
 claim: {horizon: "8d", direction: with, move_atr: 1.0}
-status: untested
+status: needs_more_data
+results:
+  tested: '2026-10-06'
+  study_v: 3
+  period: 2016-04 .. 2026-04
+  events: 0
+  excess_r: null
+  ci: [null, null]
+  p: null
+  q: null
+  hit: null
+  baseline_hit: null
+  why: 0 events < 100
+  report: results/formations/btc_20d_momentum.md

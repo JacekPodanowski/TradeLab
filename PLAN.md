@@ -7,15 +7,23 @@ waits for the Lab. Kept short and current; finished directions leave with one li
 **Phase 4 target (owner, 2026-10-06): ≥ 5 proven profitable strategies, aiming for 10, then live with real money (the owner decides). Score: 1 of 5 (index_orb, cost-fragile: A-25).** Building strategies is the primary job; repos, research and app
 improvements feed it. Every run moves at least one candidate strategy forward (built, backfilled, read, fixed or archived).
 **Where we stand (2026-10-06):** one proven edge, index_orb (NAS100 opening-range breakout: +0.14 to +0.15R a
-trade on 5 and 10 years after costs), **but cost-fragile**: at 7 points of slippage a fill it loses (audit A-25);
-its break-even slippage is being measured. 9 textbook families and 23 formations failed and are archived
-(knowledge/failed.md). Under test: london_breakout_au (paused), btc_night_drift, xauusd_asia_drift, fx_post_fix_drift, us_open_orb, xtiusd_pit_orb,
-nas100_orb_retrace, sr_trend_bounce (new: levels and trend, direction 1), xauusd_london_continuation (new 2026-10-06)
-and 17 formations (31 archived). Every family's direction faces a random-direction placebo (A-26, jobs sent).
+trade on 5 and 10 years after costs), **but cost-fragile**: it is proven only below ~1-2 points of slippage a fill
+(10Y +0.02R ±0.085 at 2 points, −0.06R at 3; audit A-25); the Trader's real fills decide (T-53). 11 families
+and 32 formations failed and are archived (knowledge/failed.md). Under test: london_breakout_au (paused),
+xauusd_asia_drift, us_open_orb, xtiusd_pit_orb, nas100_orb_retrace, sr_trend_bounce (levels and trend, direction 1),
+nas100_orb30_break (the cost-robust ORB), xauusd_london_continuation, tsmom_12m, nas100_overnight_drift,
+nas100_close_momentum (new 2026-10-06) and 17 formations. Every family's direction faces a random-direction
+placebo (A-26, jobs sent).
 
 ## Last run
 
 - 2026-10-06 ~06:30 UTC · owner session (not the routine) · **the free inbox read: 11 results** (repos, placebo, levels), sources checked (16 repos exist; Aliipou/backtest-audit has no licence). Built **the random-direction placebo** (audit A-26: `job: placebo`, `strategy.invert.flip`, `evidence.stats.direction_placebo`) and sent placebo-orb (index_orb, nas100_orb_retrace, 5Y/10Y) and placebo-others (6 families, 5Y). Built **xauusd_london_continuation** (Task 3; tsmom-backtest, MIT). Knowledge: K-gold-003/004 new, K-liquidity-002/004 sources, 3 archived formations' rules moved to failed.md. Audit A-27 (the evolver's search robustness). Next: the placebo answers (T-57), the new family's backfill.
+- 2026-10-06 06:07 UTC · Lab online (last `lab:` 06:06) · **index_orb's break-even slippage is below 2 points a
+  fill** (10Y +0.02R ±0.085 at 2, −0.06R at 3, −0.18R at 5). Built **nas100_orb30_break** (30-minute range, stop
+  at its middle: several times index_orb's risk, so costs are a small share of R) and 2 stress jobs at 3 points.
+  Archived btc_night_drift, fx_post_fix_drift (stuck, no edge) and ny_sweep_london_range_reversal; 3 fixing rules
+  → failed.md; the Formationer retries an errored test daily. Free inbox: see the journal. Next: the stress jobs,
+  the filter jobs, the study-3 formation verdicts, the new families' backfill.
 - 2026-10-06 00:07 UTC · Lab online until 18:10 UTC (results since the last run) · **index_orb loses at 7 points
   of NAS100 slippage** (5Y −0.13R ±0.105 on 868, 10Y −0.29R ±0.07 on 1,687); the 3-point job was refused by old
   code, so jobs at 2, 3 and 5 points are sent. Found why the Trader's 6.8 points may overstate: slippage was
@@ -23,12 +31,6 @@ and 17 formations (31 archived). Every family's direction faces a random-directi
   the evolver's coarse grid (improvement 2, first half) and formation ny_sweep_london_range_reversal (direction 0).
   Inbox: 2 new files reviewed (5 items dropped, placebo references to A-26), 5 old ones deleted. Next: the
   slippage break-even, the grid searches, the new formation's verdict.
-- 2026-10-05 16:35 UTC · Lab online (last `lab:` 16:23 UTC) · the owner's finding first: the GitHub repo scan
-  reviewed, **GitHub repos are direction 0** and the 4 new topics ask for repos (the rule text waits for the owner:
-  the routine can't edit MANAGER.md/CLAUDE.md). Archived 2 rejected formations (NFP continuation, WTI Friday).
-  The 4 other inbox files reviewed: built **nas100_orb_retrace**; audit A-26 (placebo). Built the **cost stress
-  for research jobs** (A-25) and sent index-orb-slippage-3 / -7. Fixed the tests main had broken (4). Next: read the
-  slippage jobs, the new families' backfill, the 4 GitHub topics.
 
 ## Waiting for the Lab
 
@@ -37,15 +39,17 @@ and 17 formations (31 archived). Every family's direction faces a random-directi
   structure_bos_with_daily_trend → their verdicts; sr_trend_bounce's backfill (14 tracks) → results/BACKFILL.md;
   3 of the 6 level and trend topics are back and read (2026-10-06, T-56); trend-detection-market-structure,
   multi-timeframe-trend-alignment-evidence and sr-levels-as-trade-filters → research/inbox/free/.
-- **index_orb's break-even slippage** (A-25): jobs index-orb-slippage-2, -3 and -5 (5Y and 10Y; sent 2026-10-06;
-  -7 read: it loses) → results/jobs/. If it breaks even below ~3 points, index_orb's live slippage decides it:
-  the Trader's `drift` + `slippage` after the T-53 rebuild.
-- **The evolver's grid searches** (search.grid_points 5, 2026-10-06): every family is searched again → results/EVOLVER.md.
 - **The random-direction placebo** (audit A-26, sent 2026-10-06): jobs placebo-orb and placebo-others → results/jobs/ (TODO T-57). A family below its placebo gets no rescue by filters or sweeps.
 - **xauusd_london_continuation** (new 2026-10-06, XAUUSD and BTCUSD M5) → its backfill, 1Y to 10Y.
-- Formation **ny_sweep_london_range_reversal** (new 2026-10-06) → the Formationer's verdict.
-- The first backtests of btc_night_drift, xauusd_asia_drift and fx_post_fix_drift on 5Y and 10Y, and the
-  Formationer's verdicts on the 16 open formations.
+- Formation **xauusd_london_session_continuation** (new 2026-10-06, MIT repo lead) → its verdict.
+- **The cost-robust ORB** (A-25, sent 2026-10-06 06:07): nas100_orb30_break's backfill → results/BACKFILL.md;
+  jobs index-orb-range-stress (index_orb with 5/15/30-minute ranges at 3 points) and orb30-break-stress → results/jobs/.
+  A wider range that holds at 3 points becomes index_orb's next version or the family that replaces it. index_orb's
+  own live slippage: the Trader's `drift` + `slippage` after the T-53 rebuild (break-even read: below 2 points).
+- **The evolver's grid searches** (search.grid_points 5, 2026-10-06): every family is searched again → results/EVOLVER.md.
+- The Formationer's study-3 re-test of every formation (owner fix 2026-10-06): pwh_pwl_sweep_reversal_eurusd (study 2:
+  edge +0.51 ATR, trade −0.04R: a strategy with other exits if the edge holds), nas100_opex_pin_inverse,
+  nas100_down_week_long, double_bottom_top (improvement 0). xauusd_asia_drift's 10Y (paused).
 - The backfill of us_open_orb, xtiusd_pit_orb (queued 16:33) and nas100_orb_retrace (new 16:35): 1Y, 3Y, then 5Y/10Y.
 - The 16 `repo-*` topics (the owner's repo list, research/REPOS.md): one agent at a time, so they come back over
   a day or two; review what arrived each run.
@@ -62,7 +66,7 @@ and 17 formations (31 archived). Every family's direction faces a random-directi
    · 2026-10-06: github-session-open-repos read (5 repos, none with costs and enough trades: dropped; nothing new
    beyond nas100_orb_retrace); LiquiditySweep built as formation ny_sweep_london_range_reversal (both sides,
    NAS100/XAUUSD/EURUSD M5); 3 GitHub topics still queued.
-   · 2026-10-06: 7 repo/GitHub results read (REPOS.md): taking purgedcv and overfit-detector (A-27) and
+   · 2026-10-06: 7 repo/GitHub results read (REPOS.md): taking purgedcv (A-28) and overfit-detector (A-27) and
    tsmom-backtest (xauusd_london_continuation); the rest methods only or dropped. 9 `repo-*` topics still queued.
    **Next task: the owner's 57-repo list** (2026-10-05, research/REPOS.md, the register). Piece by piece:
    the free agents scan every repo (16 `repo-*` topics: one per valuable repo, the small ones grouped, each
@@ -133,7 +137,7 @@ and 17 formations (31 archived). Every family's direction faces a random-directi
    exits), nas100_down_week_long and double_bottom_top if they still show an edge in R; archive what
    `tradelab archive suggest` lists (rejected, and `watch_formations`: inconclusive on the full period) unless
    another symbol, timeframe or session is a specific fix. New: pwh_pwl_sweep_reversal_eurusd (EURUSD only).
-1. **The evolver's search, scored for overfitting** (audit A-27, free inbox 2026-10-06): a plateau score on the
+1. **The evolver's search, scored for overfitting** (audit A-27 plateau and search on noise, A-28 CPCV; free inbox 2026-10-06): a plateau score on the
    finalist (the mean of its grid neighbours over its own result, ≥ 0.7; CyberTraderX/overfit-detector, MIT) and
    the in-sample/out-of-sample rank agreement of the whole grid (Spearman ≥ 0.5), then combinatorial purged
    cross-validation in place of the 3 walk-forward folds (eslazarev/purged-cross-validation, MIT). TODO T-58, T-59.
@@ -154,8 +158,9 @@ and 17 formations (31 archived). Every family's direction faces a random-directi
    2026-10-06): trade only when the premarket (03:00-09:29 ET) trend agrees with the bar.
 4. **A plain-MA control** beside every family's backfill (an untuned moving-average rule on the same track):
    a strategy that doesn't beat it has no edge of its own (free inbox; audit item when built).
-5. **Families stuck in the backfill:** btc_night_drift and fx_post_fix_drift never get 5Y/10Y (3Y not
-   promising) and never meet the archive rule (3Y interval touches 0): decide them by hand or add a rule.
+5. **Families stuck in the backfill** (a 3Y interval that touches 0 from below never meets the archive rule):
+   decide them by hand. · 2026-10-06: btc_night_drift and fx_post_fix_drift archived by hand; a rule for it
+   (e.g. 3Y upper bound < +0.02R on 500+ trades) is left for the monthly meta-review (a statistics rule: owner).
 
 ## Knowledge rules and their tests
 
@@ -170,6 +175,8 @@ a new rule gets its test in the same run (MANAGER.md task 2, step 5).
 - 2026-10-06 · The random-direction placebo (audit A-26, owner session): `job: placebo` pairs each trade with the
   same signal traded the other way at the same distances and draws the direction at random (p ≤ 0.05 = beats
   a coin); jobs for every family sent.
+- 2026-10-06 · The Formationer retries a test that errored (once a day, last), so new code reaches it without a hand reset.
+
 - 2026-10-06 · Level and trend detectors (direction 1 A, owner): `sr_levels` and `structure` in the engine;
   the filter job kind (`job: filter`: +kept / -removed beside the base); sr_trend_bounce, 2 formations, 2 jobs;
   the harvester runs topics in topics.yaml's order (top first).

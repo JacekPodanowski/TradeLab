@@ -24,4 +24,18 @@ detect:
   long:  "close > pd.high and close[1] <= pd.high and close - pd.high < 0.5 * atr"
   short: "close < pd.low and close[1] >= pd.low and pd.low - close < 0.5 * atr"
 claim: {horizon: "4h", direction: with, move_atr: 1.0}
-status: untested
+status: rejected
+results:
+  tested: '2026-10-06'
+  study_v: 3
+  period: 2016-04 .. 2026-04
+  events: 15641
+  excess_r: -0.023
+  ci: [-0.036, -0.01]
+  p: 0.00418
+  q: 0.0385
+  hit: 0.462
+  baseline_hit: 0.471
+  why: 'moves the other way: excess -0.02 R (q 0.039); the inverse pdh_pdl_break_continuation_inverse: rejected'
+  report: results/formations/pdh_pdl_break_continuation.md
+  inverse: {id: pdh_pdl_break_continuation_inverse, status: rejected, file: formations/pdh_pdl_break_continuation_inverse.yaml}

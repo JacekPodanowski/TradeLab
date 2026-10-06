@@ -8,7 +8,7 @@ meta:
   created: 2026-10-06
   scope: {type: general}
   description: >
-    [GENERAL] Works on: all 7 symbols. On the last trading day of each month, go long when the close is above
+    [GENERAL] Works on: XAUUSD, NAS100, EURUSD, GBPUSD, USDJPY, BTCUSD, XTIUSD. On the last trading day of each month, go long when the close is above
     the close 12 months (252 trading days) earlier, short when below; hold about four weeks, a 3-ATR daily stop.
     Hypothesis: 1-12-month trends continue (time-series momentum: Moskowitz, Ooi & Pedersen 2012, J. Financial
     Economics 104(2), 58 futures 1965-2009; Hurst, Ooi & Pedersen 2017, a century of evidence), and CTA returns

@@ -1,15 +1,14 @@
-# BACKFILL  2026-10-06 07:06 UTC
-cells 148: done 21, empty 60, held 60, paused 1, skipped 6
+# BACKFILL  2026-10-06 07:47 UTC
+cells 140: done 15, empty 62, held 62, paused 1
 engine: ready
 read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge shows only when the interval stays above 0; ! = data warning (below); 5Y/10Y run where 3Y is promising or 1Y or 3Y is positive (held = waiting for 3Y, skipped = neither); stale = done under an older cost model, running again under costs v2
 
 | strategy | 1Y | 3Y | 5Y | 10Y |
 |---|---|---|---|---|
-| btc_night_drift@v1 | -8.3R 260tr (-0.03R/tr ±0.05) | -15.8R 734tr (-0.02R/tr ±0.03) | 0/1 skipped | 0/1 skipped |
-| fx_post_fix_drift@v1 | -32.4R 515tr (-0.06R/tr ±0.05) | -40.5R 1536tr (-0.03R/tr ±0.03) | 0/2 skipped | 0/2 skipped |
 | index_orb@v1 | +17.8R 172tr (+0.10R/tr ±0.24) | +60.9R 514tr (+0.12R/tr ±0.16) | +125.2R 868tr (+0.14R/tr ±0.12) | +252.5R 1687tr (+0.15R/tr ±0.09) |
 | london_breakout_au@v1 | +6.2R 191tr (+0.03R/tr ±0.14) | +0.8R 566tr (+0.00R/tr ±0.08) | -99.3R 1057tr (-0.09R/tr ±0.06) | -182.2R 2126tr (-0.09R/tr ±0.04) |
 | nas100_close_momentum@v1 | 0/1 empty | 0/1 empty | 0/1 held | 0/1 held |
+| nas100_orb30_break@v1 | 0/1 empty | 0/1 empty | 0/1 held | 0/1 held |
 | nas100_orb_retrace@v1 | 0/1 empty | 0/1 empty | 0/1 held | 0/1 held |
 | nas100_overnight_drift@v1 | 0/1 empty | 0/1 empty | 0/1 held | 0/1 held |
 | sr_trend_bounce@v1 | 0/14 empty | 0/14 empty | 0/14 held | 0/14 held |

@@ -16,7 +16,7 @@ meta:
     XAUUSD London +27% (Sharpe 0.36, 1,860 trades), BTCUSD London +27%; the same rule lost in the Asian and US
     sessions, so the session split may be chosen after the fact, and it filled at the signal bar's close (ours:
     the next bar's open). Its re-entry after a stop is left out: it lost in 17 of 18 cells. Costs: a 0.5% stop
-    is ~$20 on gold, so the round trip is a few % of R. The placebo job (control/jobs) checks the direction.
+    is about 20 dollars on gold, so the round trip is a few % of R. The placebo job (control/jobs) checks the direction.
   tags: [momentum, session, gold, bitcoin, github]
   lineage: {parent: null, origin: lab, changes: []}
 

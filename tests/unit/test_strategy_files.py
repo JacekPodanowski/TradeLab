@@ -10,6 +10,9 @@ from pathlib import Path
 import pytest
 import yaml
 
+from tradelab.strategy.expr import FUNCS
+from tradelab.strategy.spec import VERSIONS
+
 ROOT = Path(__file__).resolve().parents[2]
 FILES = sorted(p for p in (ROOT / "strategies").glob("*/v*.tsf.yaml") if not p.parent.name.startswith("_"))
 BROKERS = {p.stem: yaml.safe_load(p.read_text(encoding="utf-8")) for p in (ROOT / "config/brokers").glob("*.yaml")}
@@ -19,8 +22,7 @@ TF_MIN = {"M1": 1, "M5": 5, "M15": 15, "M30": 30, "H1": 60, "H4": 240, "D1": 144
 INDICATORS = {"sma", "ema", "wma", "rsi", "atr", "adx", "macd", "stoch", "bbands", "keltner", "donchian", "supertrend",
               "squeeze", "vwap", "session_range", "prev_day", "price_at", "stdev", "zscore", "roc", "highest", "lowest",
               "sr_levels", "structure"}
-FUNCTIONS = {"cross_above", "cross_below", "highest", "lowest", "rising", "falling", "bars_since", "between", "abs",
-             "min", "max", "round", "time_in", "time_is", "weekday_in", "pips", "points", "pct"}
+FUNCTIONS = set(FUNCS)                            # the engine's own list (strategy/expr.py)
 DURATION = re.compile(r"^\d+[mhd]$")
 
 
@@ -58,7 +60,7 @@ def test_library_not_empty():
 @pytest.mark.parametrize("path", FILES, ids=ids)
 def test_identity_and_required_sections(path):
     s = load(path)
-    assert s.get("tsf") == "1.0"
+    assert s.get("tsf") in VERSIONS                  # "1.0" or "1.1" (docs/STRATEGY_FORMAT.md)
     for key in ("meta", "market", "session", "indicators", "open", "close"):
         assert key in s, f"missing section `{key}`"
     assert s["meta"]["id"] == path.parent.name, "meta.id must equal the folder name"

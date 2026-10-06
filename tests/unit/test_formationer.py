@@ -6,7 +6,7 @@ The history is synthetic M1 (strategy.synthetic) in a real BarCache on disk, 7 m
 M15 ATRs.
 """
 import threading
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import numpy as np
@@ -434,3 +434,15 @@ def test_a_lock_left_by_a_restarted_worker_is_stale(tmp_path):
     assert not frun.lock_stale(lock)                                    # an old-format lock: only its age
     os.utime(lock, (0, 0))
     assert frun.lock_stale(lock)
+
+
+def test_a_test_that_errored_is_tried_again_the_next_day(root):
+    p = root / "formations" / "planted_rise.yaml"
+    for q in (root / "formations").glob("*.yaml"):
+        if q != p:
+            write_verdict(q, "rejected", None)                                    # hand verdicts: never picked
+    err = {"tested": "2026-10-05", "study_v": frun.STUDY_V, "error": "SpecError: indicator lv: unknown fn 'sr_levels'"}
+    write_verdict(p, "needs_more_data", err)
+    assert frun.pick(root) == p                                                   # an earlier day: tried again
+    write_verdict(p, "needs_more_data", {**err, "tested": f"{date.today()}"})
+    assert frun.pick(root) is None                                                # today's error waits a day

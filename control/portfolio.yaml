@@ -5,9 +5,7 @@
 families:
   london_breakout_au: {enabled: false}     # ADJUSTED for gold (XAUUSD). Paused 2026-10-05 (Manager): 5Y -0.09R/tr ±0.06 (1,057 tr), 10Y -0.09R/tr ±0.04 (2,126 tr) after costs; 3Y flat (+0.00 ±0.08)
   index_orb:         {enabled: true}
-  btc_night_drift:   {enabled: false}    # under test (backfill only) until proven
   xauusd_asia_drift: {enabled: false}    # under test
-  fx_post_fix_drift: {enabled: false}    # under test
   us_open_orb:       {enabled: false}    # under test (Manager 2026-10-05): index_orb on gold, oil, bitcoin
   xtiusd_pit_orb:    {enabled: false}    # under test (Manager 2026-10-05): index_orb at oil's 09:00 ET open
   nas100_orb_retrace: {enabled: false}   # under test (Manager 2026-10-05): 15-min ORB break, limit at the range middle
@@ -16,10 +14,11 @@ families:
   tsmom_12m:         {enabled: false}    # under test (owner session 2026-10-06): 12-month momentum, monthly; tests K-trends-001, K-algo-006
   nas100_overnight_drift: {enabled: false}   # under test (owner session 2026-10-06): long the cash close to 09:00; tests K-indices-001
   nas100_close_momentum: {enabled: false}    # under test (owner session 2026-10-06): the last half hour in the day's direction; tests K-algo-003
+  nas100_orb30_break: {enabled: false}   # under test (Manager 2026-10-06): 30-min ORB break, stop at the middle: index_orb made cost-robust
 
 # Example of later entries written by the Manager:
 #  london_breakout: {enabled: true, pin: [v3], prune: [v2, v5], note: "v3 best E after costs"}
 #  rsi2_reversion:  {enabled: false, note: "E CI < 0 in all 4 variants"}
 
 # Archived families (tradelab archive): never traded; the Trader closes their open positions.
-archived: [donchian_trend, ema_pullback, intraday_momentum, london_breakout, pdh_pdl_sweep, rsi2_reversion, squeeze_breakout, supertrend_adx, vwap_reversion]
+archived: [btc_night_drift, donchian_trend, ema_pullback, fx_post_fix_drift, intraday_momentum, london_breakout, pdh_pdl_sweep, rsi2_reversion, squeeze_breakout, supertrend_adx, vwap_reversion]

@@ -1,0 +1,43 @@
+# Written by the Formationer: the inverse of pdh_pdl_break_continuation (its event study moved against its claim).
+# Rewritten whenever pdh_pdl_break_continuation is tested; change pdh_pdl_break_continuation, not this file.
+formation: '1'
+id: pdh_pdl_break_continuation_inverse
+name: A first close beyond yesterday's high or low runs on (stop cascade) (inverse)
+kind: continuation
+source: {type: inverted, ref: pdh_pdl_break_continuation, summary: 'The opposite of pdh_pdl_break_continuation:
+    its event study moved against its claim (2026-10-06). Written and tested by the Formationer together with it,
+    never on its own.'}
+description: 'On M15, the first close above the previous trading day''s high (long) or below its low (short), not
+  more than half an ATR beyond it (a fresh break, not a gap). Claim: price runs on by 1 ATR within 4 hours.
+
+  '
+market:
+  symbols: [XAUUSD, NAS100, EURUSD, GBPUSD, USDJPY, XTIUSD, BTCUSD]
+  timeframes: [M15]
+indicators:
+  atr: {fn: atr, length: 14}
+  pd: {fn: prev_day}
+detect: {long: 'close > pd.high and close[1] <= pd.high and close - pd.high < 0.5 * atr', short: 'close < pd.low
+    and close[1] >= pd.low and pd.low - close < 0.5 * atr'}
+claim: {horizon: 4h, direction: against, move_atr: 1.0}
+status: rejected
+results:
+  tested: '2026-10-06'
+  study_v: 3
+  inverted_from: pdh_pdl_break_continuation
+  period: 2016-04 .. 2026-04
+  events: 15641
+  excess_r: 0.023
+  ci: [0.01, 0.036]
+  p: 0.00418
+  q: 0.0385
+  backtest:
+    trades: 20520
+    e_r: -0.213
+    ci: [-0.225, -0.202]
+    pf: 0.63
+    total_r: -4377.8
+    cost_atr: 0.243
+    bracket: not needed
+  why: 'edge +0.02 R (q 0.039) doesn''t pay: -0.21R after costs'
+  report: results/formations/pdh_pdl_break_continuation_inverse.md

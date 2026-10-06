@@ -23,17 +23,26 @@ detect:
   long:  "asia.complete and low < asia.low and close > asia.low and close - open > $min_body_atr * atr"
   short: "asia.complete and high > asia.high and close < asia.high and open - close > $min_body_atr * atr"
 claim: {horizon: "3h", direction: with, move_atr: 1.0}
-status: testing
+status: rejected
 results:
-  tested: '2026-10-01'
-  study_v: 2
+  tested: '2026-10-06'
+  study_v: 3
   period: 2016-04 .. 2026-04
   events: 9447
-  excess_atr: 0.102
-  ci: [-0.013, 0.217]
-  p: 0.14538
-  q: 0.3673
-  hit: 0.796
-  baseline_hit: 0.79
-  why: 'inconclusive: excess +0.10 ATR, q 0.367'
+  excess_r: -0.012
+  ci: [-0.031, 0.008]
+  p: 0.32463
+  q: 0.7128
+  hit: 0.485
+  baseline_hit: 0.491
+  backtest:
+    trades: 14653
+    e_r: -0.301
+    ci: [-0.317, -0.285]
+    pf: 0.52
+    total_r: -4406.4
+    cost_atr: 0.315
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.01 R, 90% CI top +0.01 < 0.1; as a trade -0.30R after costs on 14653'
   report: results/formations/asian_range_judas_swing.md

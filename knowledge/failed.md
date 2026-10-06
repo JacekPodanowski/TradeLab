@@ -5,9 +5,6 @@ adds a line whenever a test fails (knowledge/README.md). The full files are in `
 `strategies/archive/` (`tradelab archive restore` brings one back if new evidence appears).
 
 ## Rules from the compendium
-- **K-algo-002 · The London 4 pm WM/R fix: pressure before, reversal after, strongest at month end** · tested by formation month_end_fix_reversal → archived · month_end_fix_reversal: flat: excess -0.05 ATR on 352 events / 118 month-ends (90% CI [-0.21,+0.11]), q 0.86; no side positive (archived 2026-10-06)
-- **K-fx-001 · USDJPY rises into the 9:55 Tokyo fix and falls back after it** · tested by formation usdjpy_tokyo_fix_reversal → archived · usdjpy_tokyo_fix_reversal: flat: excess +0.01 ATR on 1063 days (90% CI [-0.13,+0.15]), q 0.97; both halves ~0 (archived 2026-10-06)
-- **K-gold-001 · The London PM fixing moves gold in its first minutes** · tested by formation gold_pm_auction_move → archived · gold_pm_auction_move: flat: excess +0.03 ATR on 1072 days (90% CI [-0.08,+0.14]), q 0.87; halves disagree (archived 2026-10-06)
 - **K-algo-007 · Volatility-targeting funds cut equity exposure after volatility spikes** · tested by formation atr_spike_mean_reversion → rejected · atr_spike_mean_reversion: no edge: excess -0.29 ATR, 90% CI top +0.03 < 0.1
 - **K-crypto-001 · Bitcoin is thinnest and quietest at weekends** · tested by formation btc_weekend_monday_fade → rejected · btc_weekend_monday_fade: no edge: excess -0.26 ATR, 90% CI top -0.06 < 0.1
 - **K-gold-002 · Round $100 levels slow gold down** · tested by formation round_number_reaction_gold → rejected · round_number_reaction_gold: no edge: excess +0.01 ATR, 90% CI top +0.06 < 0.1 · outside studies agree (2026-10-06): Tech Kick (2026, XAUUSD M5, 35,002 approaches) round $10-$100 levels reject 56.6% vs 56.1% at control levels
@@ -15,6 +12,9 @@ adds a line whenever a test fails (knowledge/README.md). The full files are in `
 - **K-sessions-001 · London and the London-New York overlap carry the FX day** · tested by formation asian_range_london_breakout → rejected · asian_range_london_breakout: no edge: excess -0.12 ATR, 90% CI top -0.02 < 0.1
 - **K-trends-002 · The first half hour predicts the last half hour** · tested by formation nas100_last_half_hour_momentum → rejected · nas100_last_half_hour_momentum: no edge: excess -0.05 ATR, 90% CI top +0.00 < 0.1
 - **K-volatility-003 · Compression comes before expansion, not before a direction** · tested by formation nr7_breakout, bb_keltner_squeeze_release → rejected · nr7_breakout: moves the other way: excess -0.02 ATR (q 0.001); the inverse nr7_breakout_inverse: rejected; bb_keltner_squeeze_release: no edge: excess +0.01 ATR, 90% CI top +0.04 < 0.1
+- **K-algo-002 · The London 4 pm WM/R fix: pressure before, reversal after, strongest at month end** · tested by formation london_fix_reversal, month_end_fix_reversal → rejected / flat · london_fix_reversal: no edge, excess +0.03 ATR, 90% CI top +0.08; month_end_fix_reversal: excess -0.05 ATR on 352 events, 90% CI [-0.21, +0.11] (archived 2026-10-06)
+- **K-fx-001 · USDJPY rises into the 9:55 Tokyo fix and falls back after it** · tested by formation usdjpy_gotobi_prefix_rise, usdjpy_tokyo_fix_reversal → rejected / flat · gotobi rise: +0.60 ATR (q 0.005) doesn't pay, -0.50R after costs; fix reversal: excess +0.01 ATR on 1,063 days, 90% CI [-0.13, +0.15] (archived 2026-10-06)
+- **K-gold-001 · The London PM fixing moves gold in its first minutes** · tested by formation gold_pm_auction_move → flat · excess +0.03 ATR on 1,072 days, 90% CI [-0.08, +0.14], halves disagree (archived 2026-10-06)
 
 ## Formations
 - **A failed NY opening-range breakout reverses (turtle soup, NAS100)** · formation turtle_soup_orb_fail_nas100 → archived: flat, excess +0.00 ATR on 3,110 events, 90% CI [-0.10,+0.10], q 0.99 (2026-10-06)
@@ -38,6 +38,7 @@ adds a line whenever a test fails (knowledge/README.md). The full files are in `
 - **Intraday VWAP reclaim (loss) and continuation** · formation vwap_reclaim_continuation → rejected: no edge: excess +0.02 ATR, 90% CI top +0.04 < 0.1 (2026-10-03)
 - **Wide-range bar follow-through** · formation wide_range_bar_followthrough → rejected: edge +0.02 ATR (q 0.094) doesn't pay: -0.20R after costs (2026-10-03)
 - **XTIUSD first half hour predicts the last half hour** · formation xtiusd_last_half_hour_momentum → rejected: no edge: excess -0.02 ATR, 90% CI top -0.00 < 0.1 (2026-10-03)
+- **New York sweeps the London range, then reverts to its other end** (LiquiditySweep repo) · formation ny_sweep_london_range_reversal → rejected: no edge: 4,931 events, excess -0.02 ATR, 90% CI top +0.07 < 0.1 (2026-10-06)
 
 ## Strategies
 - **donchian_trend** · strategy → 3Y -0.05R/tr ±0.04 on 4683 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02) (archived 2026-10-03)
@@ -49,3 +50,5 @@ adds a line whenever a test fails (knowledge/README.md). The full files are in `
 - **squeeze_breakout** · strategy → 3Y -0.08R/tr ±0.04 on 2999 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02) (archived 2026-10-03)
 - **supertrend_adx** · strategy → 3Y -0.06R/tr ±0.02 on 5185 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02) (archived 2026-10-03)
 - **vwap_reversion** · strategy → 3Y -0.06R/tr ±0.03 on 2345 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02) (archived 2026-10-03)
+- **Bitcoin drifts up 22:00-24:00 UTC** (Padysak & Vojtko) · strategy btc_night_drift → 3Y -0.02R/tr, 90% CI [-0.05, +0.01] on 734 trades: the gross effect doesn't pay BTC's spread and slippage on a 1h45m hold (archived 2026-10-06)
+- **FX drifts after the 16:00 London fix** · strategy fx_post_fix_drift → 3Y -0.03R/tr ±0.03 on 1,536 trades (EURUSD, GBPUSD): no edge after costs (archived 2026-10-06)

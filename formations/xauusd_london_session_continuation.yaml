@@ -1,0 +1,27 @@
+formation: "1"
+id: xauusd_london_session_continuation
+name: Gold's London session continues the move since yesterday's London close
+kind: timing
+source:
+  type: lead
+  ref: "JuliusScheuerer/tsmom-backtest (MIT), session time-series momentum, results files checked 2026-10-06"
+  link: https://github.com/JuliusScheuerer/tsmom-backtest
+  summary: >
+    At the London session's first bar, long if gold is above the previous day's London close, else short;
+    0.5% stop and target, out at 16:00 UTC. Published: XAUUSD London +27% over 2020-01..2024-11 on 1,860 trades
+    (48.9% wins, Sharpe 0.36, max DD 32%, ~1 bp fee); the Asian (-29%) and US (-11%) sessions lose, so the
+    London one may be one of nine splits. A lead: our 10 years, the placebo and costs decide. Manager 2026-10-06.
+description: >
+  On the M15 bar closing at 08:15 London, gold is above (long) or below (short) its 16:00 London close of the
+  previous trading day by at least $min_gap_atr ATR; the detected side follows it to the London close (8h).
+market: {symbols: [XAUUSD], timeframes: [M15]}
+session: {timezone: Europe/London, days: [mon, tue, wed, thu, fri], windows: [["08:15", "08:15"]]}
+params: {min_gap_atr: 0.0}
+indicators:
+  atr: {fn: atr, length: 14}
+  lc:  {fn: price_at, time: "16:00", day_offset: -1}
+detect:
+  long:  "time_is(\"08:15\") and close > lc + $min_gap_atr * atr"
+  short: "time_is(\"08:15\") and close < lc - $min_gap_atr * atr"
+claim: {horizon: "8h", direction: with, move_atr: 3.0}
+status: untested
