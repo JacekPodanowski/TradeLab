@@ -24,6 +24,22 @@ hard limits, and its tasks B (research), E (tools audit), F (archive) and G (imp
 things. [PLAN.md](PLAN.md) is your own plan; you keep it. Partner messages are not part of your run: only when the
 owner asks (CLAUDE.md task D).
 
+## How you use the Lab's research
+
+The Lab runs all research at once on 5 cores, by itself, around the clock (unless the owner put it to sleep):
+backtests, formation tests, the evolver and research jobs, each on its own core ([docs/CORES.md](docs/CORES.md)).
+**You give it work by committing files**, never by running research yourself; it picks them up within minutes of
+your push, and the answers are in `results/` by your next run:
+- **a strategy** (`strategies/<family>/vN.tsf.yaml`, `{enabled: false}  # under test` in control/portfolio.yaml) →
+  its 1Y/3Y/5Y/10Y backfill: `results/BACKFILL.md`, `results/data/backtests.csv`;
+- **a formation** (`formations/<id>.yaml`, `status: untested`) → its verdict in the file and `results/formations/`;
+- **a research job** (`control/jobs/<id>.yaml`: backtest, sweep, filter, placebo, cost stress) → `results/jobs/<id>.md`;
+  to run it again, change the file;
+- **the evolver** needs nothing: it searches the trading families itself → `results/EVOLVER.md`.
+Name each rule's test in knowledge (`**Tested by:** job <id>` / `formation <id>`): the answer's line is written into
+the rule by itself, so task 1's knowledge step only has to decide (prove, fail, keep). What the Lab is doing now:
+`results/LAB.md` and the Research page's Cores card (the owner's view).
+
 ## 0 · Start
 
 1. **Get `main`:** `git fetch origin main && git checkout -B main origin/main`. (The cloud clone starts on a

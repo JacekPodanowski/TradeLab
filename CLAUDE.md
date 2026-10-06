@@ -51,6 +51,22 @@ Agents **never launch research agents themselves**. The Lab runs free research a
 
 For every kept item, ask whether it changes any of our strategies: a new version, an `optional_filter` experiment, a research job, or "no impact" in the journal. Then delete the inbox file and its topic. Keep `knowledge/` and `formations/` short: **no noise**.
 
+### C · Give the Lab work: the research cores (owner, 2026-10-06)
+
+The Lab's `research` service runs all research at once on 5 cores, one task at a time per core, by itself
+([docs/CORES.md → How to use it](docs/CORES.md#how-to-use-it-agents-the-manager-the-owner)). You never start
+research processes: **you write a file to `main`** and its lane picks it up within minutes:
+- a strategy `strategies/<family>/vN.tsf.yaml` (validated, `{enabled: false}` in control/portfolio.yaml) → its
+  backfill on 1Y/3Y/5Y/10Y (results/BACKFILL.md);
+- a formation `formations/<id>.yaml` (`status: untested`) → its verdict (results/formations/);
+- a research job `control/jobs/<id>.yaml` → its answer (results/jobs/<id>.md); edit the file to run it again;
+- the evolver searches the `enabled` families by itself (results/EVOLVER.md).
+
+Name a rule's test (`**Tested by:** job <id>` / `formation <id>`) and its answer is written into the rule by
+itself. "Run next" on the Research page (or `tradelab research backfill --next family@vN`) jumps the queue.
+Sleep / meditation on the panel (or `tradelab research off --for 3h`) stops research and the heavy work, every
+task's place saved. Never edit `data/research/` or `data/evolver/` by hand.
+
 ### D · Partner messages: only when the owner asks (owner, 2026-10-06)
 
 The partner project is TRADING_BOT_V1 ([docs/PARTNER.md](docs/PARTNER.md)); every message, ours and theirs, is in `Z_Communication/`. **Nobody drafts, reads, files or sends partner messages on their own**, the Manager's routine included. When the owner asks, follow [docs/COMMUNICATION.md](docs/COMMUNICATION.md): the draft `DRAFT - TL-<n>.md`, `tradelab partner status | sync | send | read`; a reply is kept verbatim, summarised, its ideas go to IDEAS.md and its tasks to TODO.md, docs/PARTNER.md is updated, then it is marked read. **`tradelab partner send` only after the owner says "send"** for that message.

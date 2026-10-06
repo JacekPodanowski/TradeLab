@@ -7,6 +7,29 @@ and the rule), `research/planners.py` (each lane's queue and the one writer of i
 (the lanes, `research.cores`), `research/progress.py` (progress and the save-and-stop point), `research/worker.py`
 (the coordinator), `dashboard/lab_pages.py` `core_columns` (the card).
 
+## How to use it (agents, the Manager, the owner)
+
+You never start research yourself: **you give the Lab work by writing a file to `main`**, and the lane that owns
+it picks it up within minutes (at once after a pull, at most 5 minutes later).
+
+| To get … | Write | Its lane | The answer |
+|---|---|---|---|
+| a strategy backtested on 1Y/3Y/5Y/10Y | `strategies/<family>/vN.tsf.yaml` (validated) + `control/portfolio.yaml` `{enabled: false}  # under test` | backtests | results/BACKFILL.md, results/data/backtests.csv |
+| a claim tested (an edge vs random bars, after costs) | `formations/<id>.yaml` with `status: untested` | formations | the file's `status`/`results`, results/formations/<id>.md |
+| a question answered (a filter, a sweep, a cost stress, a placebo) | `control/jobs/<id>.yaml` (RESEARCH.md → Research jobs) | knowledge | results/jobs/<id>.md |
+| a better version of a trading family | nothing: the evolver searches `enabled` families by itself | evolver | results/EVOLVER.md, a new `vN` file |
+
+- **Link the test to its knowledge rule**: `**Tested by:** job <id>` (or `formation <id>`) in the rule, and the
+  answer's one line is written under it by itself (Results into knowledge, below).
+- **Jump the queue:** "Run next" on the Research page, or `tradelab research backfill --next family@vN`.
+- **Run a job again:** change its file (a comment is enough): a job runs once per file content.
+- **Watch it:** the Research page's Cores card (live); `tradelab research status` (each core's task); a cloud
+  session reads `results/LAB.md` (which commit the Lab runs) and the answers above.
+- **Give the PC back:** Sleep (1-12 h) or the meditation button on the panel, or `tradelab research off --for 3h`:
+  every task saves its place and the heavy work stops; Wake (or the time running out) resumes it.
+- **Don't:** run long research by hand in a shell while the service runs (the shell commands are for one-off
+  checks), edit `data/research/` or `data/evolver/` state files, or change `research.cores` above 5 without the owner.
+
 ## The idea
 
 All research moves forward **at the same time**, on **at most 5 of the PC's 8 cores**, so the PC stays usable:
