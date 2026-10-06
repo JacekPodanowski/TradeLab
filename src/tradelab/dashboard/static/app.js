@@ -1,5 +1,6 @@
 /* TradeLab panel behaviour: hash navigation (HTMX swaps into <main>, URL = /#page), the status popover,
-   the meditation button, smooth transitions, "API unreachable" dimming, the equity range control and the trade drawer. */
+   the meditation button, smooth transitions, "API unreachable" dimming, the equity range control, the trade drawer,
+   and live pages: the open page refreshes itself and new values animate in (owner, 2026-10-06). */
 (() => {
 "use strict";
 const $ = (s, el = document) => el.querySelector(s);
@@ -11,7 +12,7 @@ const PAGES = links.map(a => a.dataset.page);
 const pageFromHash = () => { const p = location.hash.slice(1); return PAGES.includes(p) ? p : "overview"; };
 function go(page) {
   links.forEach(a => a.dataset.page === page ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
-  closeDrawer(false); TLCharts.hideTip();
+  closeDrawer(false); TLCharts.hideTip(); liveHash = null; liveDirty = false;
   htmx.ajax("GET", "/p/" + page, { target: main, swap: "innerHTML" }).then(() => {
     document.title = page === "overview" ? "TradeLab" : `${links.find(a => a.dataset.page === page).firstChild.textContent.trim()} · TradeLab`;
   });
@@ -43,6 +44,115 @@ function fadeOut(el) {
   if (el.hidden) return; el.classList.add("leaving");
   el._fade = setTimeout(() => { el.hidden = true; el.classList.remove("leaving"); }, calm() ? 0 : FADE_MS);
 }
+
+/* ---------------- live pages: new results appear by themselves, changed values animate ----------------
+   Every LIVE_MS while the tab is visible the open page asks the server again with the hash of what it shows
+   (X-Live-Hash): 204 while nothing changed, else the new HTML is merged into the page in place (Idiomorph), so only
+   what changed moves: a changed number counts to its new value and glows, a new row or card eases in. Charts are
+   redrawn only when their data changed. No refresh while a form on the page is being filled in. Elements marked
+   data-morph (the Cores card's own 2 s poll) are merged the same way. */
+const LIVE_MS = 15000, MAX_ANIM = 80;
+let liveHash = null, liveDirty = false, liveBusy = false;
+const NUM = /(?<![\w.:\/-])[+\-−]?\d[\d,]*(?:\.\d+)?/g;
+const CLOCKY = /\d{1,2}:\d{2}|\d{4}-\d{2}-\d{2}/;               // times and dates change, they never count
+function fmtLike(x, tmpl) {                                     // x written the way tmpl is: decimals, sign, commas
+  const dec = (tmpl.split(".")[1] || "").length, signed = /^[+\-−]/.test(tmpl);
+  let s = Math.abs(x).toFixed(dec);
+  if (tmpl.includes(",")) s = s.replace(/^\d+/, d => (+d).toLocaleString("en-US"));
+  const neg = x < 0 && +s.replace(/,/g, "") !== 0;
+  return (neg ? (tmpl.startsWith("-") ? "-" : "−") : signed ? "+" : "") + s;
+}
+function countTo(node, from, to) {                              // a text's numbers count from their old values
+  if (calm() || CLOCKY.test(from) || CLOCKY.test(to)) return;
+  const a = from.match(NUM), b = to.match(NUM);
+  if (!a || !b || a.length !== b.length || from.replace(NUM, "#") !== to.replace(NUM, "#")) return;
+  const val = s => +s.replace(/,/g, "").replace("−", "-"), parts = to.split(NUM);
+  const x0 = a.map(val), x1 = b.map(val);
+  if (x0.every((v, i) => v === x1[i])) return;
+  const t0 = performance.now(), T = 650;
+  const frame = t => {
+    if (node.nodeValue !== node._tl) return;                    // something newer wrote it meanwhile
+    const k = Math.min(1, (t - t0) / T), e = 1 - (1 - k) ** 3;
+    node.nodeValue = node._tl = k < 1 ? parts.map((p, i) => i < b.length ? p + fmtLike(x0[i] + (x1[i] - x0[i]) * e, b[i]) : p).join("") : to;
+    if (k < 1) requestAnimationFrame(frame);
+  };
+  node.nodeValue = node._tl = from; requestAnimationFrame(frame);
+}
+const flash = el => { if (!el || calm()) return; el.classList.remove("live-hl"); void el.offsetWidth; el.classList.add("live-hl"); };
+const one = el => ({ querySelectorAll: () => [el] });
+function morph(target, html, style) {
+  const texts = [], added = [], charts = [];
+  Idiomorph.morph(target, html, { morphStyle: style, ignoreActiveValue: true, callbacks: {
+    beforeNodeMorphed(old, nu) {
+      if (old.nodeType === 3) { if (old.nodeValue !== nu.nodeValue) texts.push([old, old.nodeValue, nu.nodeValue]); return true; }
+      if (old.nodeType === 1 && old.hasAttribute("data-chart")) { // drawn here: keep the drawing unless its data changed
+        const same = old.attributes.length === nu.attributes.length && [...nu.attributes].every(x => old.getAttribute(x.name) === x.value);
+        if (!same) { [...nu.attributes].forEach(x => old.setAttribute(x.name, x.value)); charts.push(old); }
+        return false;
+      }
+      return true;
+    },
+    afterNodeAdded(n) { if (n.nodeType === 1) added.push(n); },
+  }});
+  htmx.process(style === "outerHTML" ? document.getElementById(target.id) || main : target);
+  charts.forEach(c => TLCharts.hydrate(one(c)));
+  added.forEach(n => TLCharts.hydrate(n));
+  if (texts.length + added.length <= MAX_ANIM) {                // a whole new page just appears: no confetti
+    for (const [node, from, to] of texts) { if (!node.isConnected) continue; countTo(node, from, to); flash(node.parentElement); }
+    if (!calm()) added.forEach(n => { if (n.isConnected) n.classList.add("live-in"); });
+  }
+  glideAll(style === "outerHTML" ? document.getElementById(target.id) || main : target);
+}
+document.body.addEventListener("htmx:beforeSwap", e => {        // data-morph elements merge their poll's answer
+  const t = e.detail.target;
+  if (!t || !t.hasAttribute || !t.hasAttribute("data-morph") || e.detail.xhr.status !== 200) return;
+  e.detail.shouldSwap = false;
+  morph(t, e.detail.serverResponse, "outerHTML");
+});
+document.body.addEventListener("htmx:afterRequest", e => {
+  if (e.detail.target === main && e.detail.successful) liveHash = e.detail.xhr.getResponseHeader("X-Live-Hash");
+});
+main.addEventListener("input", e => { if (e.target.closest("form")) liveDirty = true; });
+main.addEventListener("submit", () => { liveDirty = false; });
+async function liveTick() {
+  if (document.hidden || liveBusy || liveDirty || stale) return;
+  const a = document.activeElement;
+  if (a && main.contains(a) && /^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName)) return;
+  const page = pageFromHash();
+  liveBusy = true;
+  try {
+    const res = await fetch("/p/" + page, { headers: { "HX-Request": "true", "X-Live-Hash": liveHash || "" } });
+    if (res.status !== 200 || page !== pageFromHash() || liveDirty) return;
+    const html = await res.text();
+    if (page !== pageFromHash() || liveDirty) return;
+    liveHash = res.headers.get("X-Live-Hash");
+    morph(main, html, "innerHTML");
+  } catch (_) { /* an unreachable API: the status poll shows it */ } finally { liveBusy = false; }
+}
+setInterval(liveTick, LIVE_MS);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) liveTick(); });
+
+/* progress bars glide between the 20% steps a task reports, at the task's expected pace (data-expect: the
+   scheduler's learned seconds) or its pace so far, never past its next step: one transform animation per bar,
+   run by the compositor, so a smooth bar costs no script time per frame */
+const scaleOf = el => { const m = getComputedStyle(el).transform; return m && m.startsWith("matrix(") ? +m.slice(7).split(",")[0] : 0; };
+function glide(i) {
+  const p = +i.dataset.p || 0, key = i.dataset.key;
+  const fresh = i._key !== key;                                 // a new task on this core's bar: start from its own value
+  const cur = fresh ? p : Math.max(scaleOf(i), p);
+  i._key = key;
+  if (i._anim) i._anim.cancel();
+  i.style.transform = `scaleX(${cur})`;
+  const el = (Date.now() - Date.parse(i.dataset.since)) / 1000, exp = +i.dataset.expect || 0;
+  const speed = exp ? 1 / exp : p > 0 && el > 0 ? p / el : 0;   // share of the task per second
+  const cap = Math.min(p + 0.2, 0.97);
+  if (calm() || i.hasAttribute("data-hold") || !speed || cur >= cap) return;
+  const secs = Math.max(cap / speed - el, 0.4);
+  i._anim = i.animate([{ transform: `scaleX(${cur})` }, { transform: `scaleX(${cap})` }],
+                      { duration: secs * 1000, easing: "linear", fill: "forwards" });
+}
+function glideAll(root) { (root && root.querySelectorAll ? root : document).querySelectorAll("[data-glide]").forEach(glide); }
+htmx.onLoad(node => { if (node.nodeType === 1) glideAll(node); });
 
 /* ---------------- status popover ---------------- */
 const sb = $("#statusBtn"), pop = $("#statusPop");

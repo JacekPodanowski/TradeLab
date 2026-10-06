@@ -139,11 +139,14 @@ def tasks_left(worker: dict | None, tz: str, on: bool = True) -> dict | None:
         end = datetime.fromisoformat(worker["updated_at"]) + timedelta(seconds=left["eta_s"])
         local = end.astimezone(ZoneInfo(tz))
         when = f"{local:%H:%M}" if left["eta_s"] < 20 * 3600 else f"{local:%a %d %b %H:%M}"
-        text += f" · all done in {'over ' if unknown else '~'}{_span(left['eta_s'])} ({'after' if unknown else 'about'} {when})"
+        text += f" · done in ~{_span(left['eta_s'])} ({when})"
     else:
         text += " · time estimate after the first tasks end"
     by = ", ".join(f"{lane} {k:,}" for lane, k in (left.get("by_lane") or {}).items())
-    title = by + (f"; no timing yet for {', '.join(unknown)}" if unknown else "") +         ("; the evolver counts only its current stage" if "evolver" in (left.get("by_lane") or {}) else "")
+    title = by + (f"; {', '.join(unknown)} timed at the other lanes' mean pace until a task of theirs ends"
+                  if unknown else "")
+    if "evolver" in (left.get("by_lane") or {}):
+        title += "; the evolver counts only its current stage"
     return {"text": text, "title": title}
 
 

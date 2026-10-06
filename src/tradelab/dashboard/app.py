@@ -3,6 +3,7 @@
 Run locally with sample data:
     DASHBOARD_FIXTURES=1 uvicorn tradelab.dashboard.app:app --port 7777
 """
+import hashlib
 import os
 from contextlib import asynccontextmanager
 from datetime import date
@@ -191,8 +192,17 @@ def create_app(settings: Settings | None = None, source=None) -> FastAPI:
         try:
             ctx = page_ctx(page)
         except DataUnavailable as e:
-            return render(request, "partials/unavailable.html", page=page, title=dict(PAGES)[page], message=str(e))
-        return render(request, f"pages/{page}.html", **ctx)
+            return live(request, render(request, "partials/unavailable.html", page=page, title=dict(PAGES)[page], message=str(e)))
+        return live(request, render(request, f"pages/{page}.html", **ctx))
+
+    def live(request: Request, resp: HTMLResponse) -> Response:
+        """The open page refreshes itself (static/app.js, owner 2026-10-06): every page carries the hash of its HTML
+        (X-Live-Hash); a refresh that sends the hash of what it shows gets 204 while nothing changed."""
+        h = hashlib.sha1(resp.body).hexdigest()[:16]
+        if request.headers.get("x-live-hash") == h:
+            return Response(status_code=204, headers={"X-Live-Hash": h})
+        resp.headers["X-Live-Hash"] = h
+        return resp
 
     # ---------------- JSON API (docs/FRONTEND.md §6) ----------------
     @app.exception_handler(DataUnavailable)

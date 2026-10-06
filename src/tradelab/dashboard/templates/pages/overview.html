@@ -5,7 +5,7 @@
     <div class="muted" style="font-size:12px">{% if ov.updated_at %}Updated <span class="num">{{ ov.updated_at | stamp }} UTC</span>{% else %}No results yet{% endif %}</div>
   </div>
 
-  <div class="grid g-hero" id="tiles" hx-get="/p/overview/tiles" hx-trigger="every 60s">{% include "partials/tiles.html" %}</div>
+  <div class="grid g-hero" id="tiles">{% include "partials/tiles.html" %}</div>
 
   {# one row: the equity graph and the agent's latest review, equal widths, no taller than the graph #}
   <div class="grid g-review">
@@ -68,7 +68,7 @@
   <div class="grid g-two">
     <div class="card">
       <div class="card-h"><h2>Flags</h2><span class="hint">only what needs attention</span></div>
-      <div class="list" id="flags" hx-get="/p/overview/flags" hx-trigger="every 60s">{% include "partials/flags.html" %}</div>
+      <div class="list" id="flags">{% include "partials/flags.html" %}</div>
     </div>
     <div class="card">
       <div class="card-h"><h2>Evolution</h2><span class="hint">last 7 days</span></div>
@@ -82,5 +82,5 @@
     </div>
   </div>
 
-  <div class="card" id="open" hx-get="/p/overview/positions" hx-trigger="every 60s">{% include "partials/positions.html" %}</div>
+  <div class="card" id="open">{% include "partials/positions.html" %}</div>
 </section>

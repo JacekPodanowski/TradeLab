@@ -164,11 +164,12 @@ def test_the_tasks_left_and_the_finish_estimate_from_the_learned_rates():
     s.step(NOW)
     left = s.status()["left"]
     assert left["tasks"] == 4 and left["unknown"] == ["formations"] and s.rates == {"backtests": 60.0}
-    # b2 just started on core 1 (60 s left), b3 and b10y queued (11 years = 660 s): 720 s over 2 cores
-    assert left["eta_s"] == 360
+    # b2 just started on core 1 (60 s left), b3 and b10y queued (11 years = 660 s), f1 at the mean pace (60 s):
+    # 780 s over 2 cores
+    assert left["eta_s"] == 390
     t[0] += 30
     s.slots[0].progress = 0.5
-    assert s.status()["left"]["eta_s"] == 345                                         # b2 half done
+    assert s.status()["left"]["eta_s"] == 375                    # b2 half done; f1 reported no step yet: 60 s
 
 
 def test_inline_tasks_run_and_their_results_reach_the_planner():

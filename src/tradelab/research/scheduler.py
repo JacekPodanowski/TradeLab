@@ -511,8 +511,10 @@ class Scheduler:
         for s in self.slots:
             now = None
             if s.task is not None:
+                rate = self.rates.get(s.task.lane)
                 now = {"title": s.task.title, "lane": s.task.lane, "kind": s.task.kind, "id": s.task.key,
-                       "helping": s.helping, "progress": s.progress, "started_at": s.started_at}
+                       "helping": s.helping, "progress": s.progress, "started_at": s.started_at,
+                       "expect_s": round(s.task.weight * rate) if rate else None}   # the panel's smooth progress bar
             cores.append({"n": s.n, "lane": s.home, "now": now, "next": self.next_for(s),
                           "stopped": dict(s.stopped) if s.stopped and now is None else None})
         running = [dict(c["now"]) for c in cores if c["now"]]
@@ -531,10 +533,11 @@ class Scheduler:
 
     def left(self) -> dict:
         """{tasks, by_lane, eta_s, unknown}: every task still to do (queued and running), and the seconds until all
-        are done on all the cores at the learned rates; `unknown` = lanes with work but no rate yet (eta_s is then a
-        lower bound, None when no lane has a rate)."""
+        are done on all the cores at the learned rates; `unknown` = lanes with work but no rate of their own yet,
+        estimated at the other lanes' mean rate (eta_s None while no lane has a rate)."""
         by_lane, work, unknown = {}, 0.0, []
         now = self.clock()
+        mean = sum(self.rates.values()) / len(self.rates) if self.rates else None
         for lane, p in self.planners.items():
             run = [s for s in self.slots if s.task is not None and s.task.lane == lane]
             n = int(getattr(p, "left", 0)) + len(run)
@@ -544,12 +547,13 @@ class Scheduler:
             rate = self.rates.get(lane)
             if rate is None:
                 unknown.append(lane)
-                continue
+                if mean is None:
+                    continue
+                rate = mean
             work += float(getattr(p, "left_work", 0.0)) * rate
             for s in run:                                    # what a running task still needs
                 need = s.task.weight * rate
                 done = need * s.progress if s.progress is not None else now - s.started
                 work += max(need - done, 0.0)
-        known = len(unknown) < len(by_lane)
         return {"tasks": sum(by_lane.values()), "by_lane": by_lane, "unknown": unknown,
-                "eta_s": round(work / max(len(self.slots), 1)) if known else None}
+                "eta_s": round(work / max(len(self.slots), 1)) if mean is not None else None}

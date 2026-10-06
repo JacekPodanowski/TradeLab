@@ -8,7 +8,7 @@ from tradelab.dashboard.render import fmt_duration, fmt_r, fmt_usd_short, markdo
 PAGES = {
     "overview": ["Account equity", "Leaderboard", "Flags", "Open positions", "Evolution",
                  "Agent review", "g-review", "rv-head", "rv-text", "<b>+0.15R a trade on 1,687 trades</b>",
-                 'data-chart="equity"', 'data-chart="spark"', 'data-chart="ci"', 'hx-trigger="every 60s"'],
+                 'data-chart="equity"', 'data-chart="spark"', 'data-chart="ci"', 'id="tiles"'],
     "strategies": ["london_breakout_au", "ADJUSTED", "For gold (XAUUSD), based on london_breakout@v1", "3/10 used", "<details class=\"srow\">", "srow-head"],
     "trades": ["Timeframe", "Exit reason", 'name="from"', 'hx-get="/p/trades/rows"', "tr class=\"click\""],
     "agent": ["Daily note", "Reviews today", "Experiments", "<b>Decided.</b>", "<code>index_orb@v2</code>"],
@@ -27,7 +27,7 @@ def test_shell_has_topbar_status_and_nav(client):
     assert 'id="medBtn"' in html and 'id="medData" hidden>' in html
     assert 'hx-trigger="every 10s"' in html
     assert "sample data" in html
-    assert "integrity=" in html and "htmx/2.0.4" in html
+    assert "integrity=" in html and "htmx/2.0.4" in html and "idiomorph@0.7.3" in html
 
 
 @pytest.mark.parametrize("page", PAGES)
@@ -78,3 +78,13 @@ def test_markdown_escapes_html():
     out = markdown("**Seen.** <script>x</script> `a<b`\n\n- one\n- two")
     assert "<script>" not in out and "&lt;script&gt;" in out
     assert "<b>Seen.</b>" in out and "<code>a&lt;b</code>" in out and "<ul><li>one</li><li>two</li></ul>" in out
+
+
+def test_a_live_refresh_gets_204_while_the_page_is_unchanged(client):
+    """static/app.js refreshes the open page with the hash of what it shows (owner, 2026-10-06)."""
+    r = client.get("/p/overview")
+    h = r.headers["x-live-hash"]
+    assert r.status_code == 200 and len(h) == 16
+    again = client.get("/p/overview", headers={"X-Live-Hash": h})
+    assert again.status_code == 204 and again.text == ""
+    assert client.get("/p/overview", headers={"X-Live-Hash": "something-else"}).status_code == 200
