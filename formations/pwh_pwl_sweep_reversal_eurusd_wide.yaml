@@ -1,0 +1,26 @@
+# Written by the Formationer (formations/widen.py): pwh_pwl_sweep_reversal_eurusd on more symbols and timeframes,
+# because its own test was inconclusive on the full 10 years. Tested like any formation.
+formation: '1'
+id: pwh_pwl_sweep_reversal_eurusd_wide
+name: Previous-week high/low sweep and reversal, EURUSD only (widened)
+kind: reversal
+source: {type: widened, ref: pwh_pwl_sweep_reversal_eurusd, summary: 'pwh_pwl_sweep_reversal_eurusd on more data:
+    + H4 (its own test was inconclusive on the full 10 years: inconclusive: excess +0.07 R, q 0.403; as a trade
+    -0.04R after costs on 1201). Written by the Formationer 2026-10-06, tested like any formation.'}
+description: 'EURUSD trades beyond the highest high / lowest low of the last 5 completed days and closes back inside
+  on a body of at least $min_body_atr ATR.
+
+  '
+market:
+  symbols: [EURUSD]
+  timeframes: [H1, H4]
+  context_timeframes: [D1]
+params: {lookback_days: 5, min_body_atr: 0.15}
+indicators:
+  atr: {fn: atr, length: 14}
+  pwh: {fn: highest, source: high, length: $lookback_days, tf: D1}
+  pwl: {fn: lowest, source: low, length: $lookback_days, tf: D1}
+detect: {long: low < pwl and close > pwl and close - open > $min_body_atr * atr, short: high > pwh and close < pwh
+    and open - close > $min_body_atr * atr}
+claim: {horizon: 2d, direction: with, move_atr: 1.5}
+status: testing

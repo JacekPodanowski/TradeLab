@@ -1,0 +1,27 @@
+# Written by the Formationer (formations/widen.py): nas100_turn_of_month on more symbols and timeframes,
+# because its own test was inconclusive on the full 10 years. Tested like any formation.
+formation: '1'
+id: nas100_turn_of_month_wide
+name: NAS100 turn of the month (last trading day to the third of the next month) (widened)
+kind: timing
+source: {type: widened, ref: nas100_turn_of_month, summary: 'nas100_turn_of_month on more data: + BTCUSD, EURUSD,
+    GBPUSD, US500, USDJPY, XAUUSD, XTIUSD (its own test was inconclusive on the full 10 years: inconclusive: excess
+    +0.06 R, q 0.654; as a trade +0.04R after costs on 109). Written by the Formationer 2026-10-06, tested like
+    any formation.'}
+description: 'At the 16:00 New York H1 close on the month''s last weekday; the detected side is long into the first
+  three trading days of the next month.
+
+  '
+market:
+  symbols: [NAS100, BTCUSD, EURUSD, GBPUSD, US500, USDJPY, XAUUSD, XTIUSD]
+  timeframes: [H1]
+  context_timeframes: [D1]
+session:
+  timezone: America/New_York
+  windows:
+  - ['16:00', '16:00']
+indicators:
+  atr: {fn: atr, length: 14, tf: D1}
+detect: {long: 'trading_days_to_month_end() == 0 and time_is("16:00")'}
+claim: {horizon: 4d, direction: with, move_atr: 0.5}
+status: testing

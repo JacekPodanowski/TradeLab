@@ -1,0 +1,27 @@
+# Written by the Formationer (formations/widen.py): trend_crash_rebound on more symbols and timeframes,
+# because its own test was inconclusive on the full 10 years. Tested like any formation.
+formation: '1'
+id: trend_crash_rebound_wide
+name: A fall with a volatility spike rebounds (trend followers' crash) (widened)
+kind: reversal
+source: {type: widened, ref: trend_crash_rebound, summary: 'trend_crash_rebound on more data: + BTCUSD, US500 (its
+    own test was inconclusive on the full 10 years: 71 events < 100). Written by the Formationer 2026-10-06, tested
+    like any formation.'}
+description: 'At the trading day''s close (the H4 bar closing 17:00 New York), price is more than 2 daily ATR below
+  the daily close 20 days earlier and the 5-day ATR is over 1.5 times the 60-day ATR. Claim: a long rebounds by
+  1 daily ATR within 8 days (48 H4 bars). Bitcoin is left out: its trading day ends at UTC midnight.
+
+  '
+market:
+  symbols: [NAS100, XAUUSD, XTIUSD, EURUSD, GBPUSD, USDJPY, BTCUSD, US500]
+  timeframes: [H4]
+  context_timeframes: [D1]
+session: {timezone: America/New_York}
+indicators:
+  atr: {fn: atr, length: 14, tf: D1}
+  atr_fast: {fn: atr, length: 5, tf: D1}
+  atr_slow: {fn: atr, length: 60, tf: D1}
+  day: {fn: sma, length: 1, tf: D1}
+detect: {long: 'time_is("17:00") and close < day[20] - 2 * atr and atr_fast > 1.5 * atr_slow'}
+claim: {horizon: 8d, direction: with, move_atr: 1.0}
+status: testing

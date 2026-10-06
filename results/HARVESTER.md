@@ -2,10 +2,12 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** idle
+**Agent:** running `broker-costs-comparison` since 2026-10-06T21:44:22Z
 
 | topic | state |
 |---|---|
+| `broker-costs-comparison` | running |
+| `best-broker-for-automated-trading` | queued |
 | `tv-strategy-library-indices-gold` | result in research/inbox/free/tv-strategy-library-indices-gold.md (2026-10-06) · 40 searches of about 25 |
 | `tv-slow-timeframe-strategies` | result in research/inbox/free/tv-slow-timeframe-strategies.md (2026-10-06) · 21 searches of about 25 |
 | `broker-platform-strategy-libraries` | result in research/inbox/free/broker-platform-strategy-libraries.md (2026-10-06) · 36 searches of about 30 |

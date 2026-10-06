@@ -1,0 +1,28 @@
+# Written by the Formationer (formations/widen.py): btc_20d_momentum on more symbols and timeframes,
+# because its own test was inconclusive on the full 10 years. Tested like any formation.
+formation: '1'
+id: btc_20d_momentum_wide
+name: Bitcoin's 4-week trend continues for two more weeks (widened)
+kind: continuation
+source: {type: widened, ref: btc_20d_momentum, summary: 'btc_20d_momentum on more data: + EURUSD, GBPUSD, NAS100,
+    US500, USDJPY, XAUUSD, XTIUSD (its own test was inconclusive on the full 10 years: inconclusive: excess +0.08
+    R, q 0.450; as a trade -0.08R after costs on 365). Written by the Formationer 2026-10-06, tested like any formation.'}
+description: 'Every Friday''s daily close on BTCUSD (the H4 bar closing at 00:00 UTC, its trading day''s end): long
+  when the close is above the daily close 20 days earlier, short when below. Claim: the move goes on by 1 daily
+  ATR within 8 days (48 H4 bars).
+
+  '
+market:
+  symbols: [BTCUSD, EURUSD, GBPUSD, NAS100, US500, USDJPY, XAUUSD, XTIUSD]
+  timeframes: [H4]
+  context_timeframes: [D1]
+session:
+  timezone: UTC
+  days: [mon, tue, wed, thu, fri, sat, sun]
+indicators:
+  atr: {fn: atr, length: 14, tf: D1}
+  day: {fn: sma, length: 1, tf: D1}
+detect: {long: 'time_is("00:00") and weekday_in(sat, sat) and close > day[20]', short: 'time_is("00:00") and weekday_in(sat,
+    sat) and close < day[20]'}
+claim: {horizon: 8d, direction: with, move_atr: 1.0}
+status: testing
