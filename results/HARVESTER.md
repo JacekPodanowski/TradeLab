@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** running `repo-live-backtest-parity` since 2026-10-06T07:21:47Z
+**Agent:** running `repo-quantinveststrats-trend` since 2026-10-06T07:49:07Z
 
 | topic | state |
 |---|---|
@@ -11,11 +11,11 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `sr-levels-as-trade-filters` | result in research/inbox/free/sr-levels-as-trade-filters.md (2026-10-06) · 20 searches of about 15 |
 | `repo-backtestingpy-fills-optimize` | result in research/inbox/free/repo-backtestingpy-fills-optimize.md (2026-10-06) · 0 searches of about 10 |
 | `repo-zipline-qflib-cost-models` | result in research/inbox/free/repo-zipline-qflib-cost-models.md (2026-10-06) · 20 searches of about 15 |
-| `repo-live-backtest-parity` | running |
+| `repo-live-backtest-parity` | queued |
 | `repo-walk-forward-engines` | queued |
 | `repo-optimizers-robustness` | queued |
-| `repo-quantinveststrats-trend` | queued |
+| `repo-quantinveststrats-trend` | running |
 | `repo-analytics-indicators` | queued |
-| `repo-trading-platforms-scan` | queued |
+| `repo-trading-platforms-scan` | result in research/inbox/free/repo-trading-platforms-scan.md (2026-10-06) |
 | `repo-china-frameworks-scan` | queued |
 | `repo-ml-rl-scan` | queued |

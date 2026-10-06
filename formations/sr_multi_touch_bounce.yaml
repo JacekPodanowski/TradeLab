@@ -25,4 +25,4 @@ detect:
   long:  "lv.support_touches >= $touches and low <= lv.support + $near_atr * atr and close > lv.support"
   short: "lv.resistance_touches >= $touches and high >= lv.resistance - $near_atr * atr and close < lv.resistance"
 claim: {horizon_bars: 20, direction: with, move_atr: 1.5}
-status: untested
+status: testing
