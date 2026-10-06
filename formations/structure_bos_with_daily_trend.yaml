@@ -1,0 +1,28 @@
+formation: "1"
+id: structure_bos_with_daily_trend
+name: An H1 break of structure in the daily trend's direction continues
+kind: continuation
+source:
+  type: practitioner
+  ref: "Market-structure trading (higher highs and higher lows, break of structure), as taught by Dow theory and today's smart-money-concepts practitioners; multi-timeframe alignment (Elder's triple screen, 1985)"
+  link: https://en.wikipedia.org/wiki/Dow_theory
+  summary: >
+    Practitioners trade a close beyond the last swing point in the direction of the higher timeframe's trend
+    as a continuation. No published out-of-sample evidence on our markets yet (topics
+    trend-detection-market-structure and multi-timeframe-trend-alignment-evidence ask for it).
+description: >
+  Our trend detector (structure): on H1 the close breaks the last swing high (pivots of $swing bars each
+  side; each swing point breaks once) while the daily structure trend is up (its last break was upward).
+  Mirror for a break down in a daily downtrend. Tests the detector itself, small trend inside the big one.
+  Manager 2026-10-06 (PLAN directions 1 and 3).
+market: {symbols: [XAUUSD, NAS100, EURUSD, GBPUSD, USDJPY, BTCUSD, XTIUSD], timeframes: [H1], context_timeframes: [D1]}
+params: {swing: 3, swing_big: 3}
+indicators:
+  atr:   {fn: atr, length: 14}
+  small: {fn: structure, swing: $swing}
+  big:   {fn: structure, swing: $swing_big, tf: D1}
+detect:
+  long:  "small.bos == 1 and big.dir == 1"
+  short: "small.bos == -1 and big.dir == -1"
+claim: {horizon_bars: 20, direction: with, move_atr: 1.5}
+status: untested

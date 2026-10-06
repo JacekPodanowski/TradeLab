@@ -1,0 +1,28 @@
+formation: "1"
+id: sr_multi_touch_bounce
+name: A level tested three times or more holds on the next touch
+kind: reversal
+source:
+  type: paper
+  ref: "Chung, D. & Bellotti, A. (2021), Evidence and Behaviour of Support and Resistance Levels in Financial Time Series, arXiv 2101.07410; Osler, C. (2000), Support for Resistance: Technical Analysis and Intraday Exchange Rates, FRBNY Economic Policy Review 6(2)"
+  link: https://arxiv.org/abs/2101.07410
+  summary: >
+    Chung and Bellotti found on stocks that price bounces off a level more often than off a random price,
+    more so the more times the level was touched before, less so the older it is. Osler found published FX
+    support and resistance levels stopped intraday trends more often than arbitrary levels. Neither shows a
+    tradable edge after costs.
+description: >
+  Our level detector (sr_levels: swing pivots of 5 bars each side from the last 300 bars, grouped into zones
+  of 0.25 ATR): the bar's low comes within $near_atr ATR of a support with at least $touches pivots and the
+  bar closes above it. Mirror at a resistance. Tests the detector itself: if levels don't hold here, no
+  strategy built on them will. Manager 2026-10-06 (PLAN direction 1).
+market: {symbols: [XAUUSD, NAS100, EURUSD, GBPUSD, USDJPY, BTCUSD, XTIUSD], timeframes: [M15, H1]}
+params: {touches: 3, near_atr: 0.25}
+indicators:
+  atr: {fn: atr, length: 14}
+  lv:  {fn: sr_levels, left: 5, right: 5, lookback: 300, tol_atr: 0.25}
+detect:
+  long:  "lv.support_touches >= $touches and low <= lv.support + $near_atr * atr and close > lv.support"
+  short: "lv.resistance_touches >= $touches and high >= lv.resistance - $near_atr * atr and close < lv.resistance"
+claim: {horizon_bars: 20, direction: with, move_atr: 1.5}
+status: untested

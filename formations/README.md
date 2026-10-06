@@ -32,21 +32,22 @@ detect:                                # the bar on which the formation is compl
 claim:                                 # what should happen next if the formation is real
   horizon: "2h"                        # or horizon_bars: 24
   direction: with                      # with = in the detected side's direction
-  move_atr: 1.0                        # the move the claim is about, in ATR
+  move_atr: 1.0                        # the target, in ATR: the claim is traded with a 1-ATR stop and this target
   probability: 0.55                    # claimed share of occurrences reaching it (optional)
 status: untested                       # untested | testing | confirmed | rejected | needs_more_data
 results:                               # written by the Formationer only, with status (never by hand)
   tested: 2026-09-30
   period: 2016-03 .. 2026-03           # the 10 years before the 6-month holdout
   events: 713                          # occurrences, windows never overlapping
-  excess_atr: 0.619                    # the move in the claimed direction minus the baseline's, in ATR
-  ci95: [0.279, 0.959]                 # day-clustered
+  excess_r: 0.142                      # the claim's trade in R before costs minus the same trade on baseline bars
+  ci: [0.061, 0.223]                   # 90%, day-clustered (excess_atr / ci95: older studies)
   p: 0.00038
   q: 0.0128                            # Benjamini-Hochberg over every test ever run (gate decide.formation)
-  hit: 0.805                           # share reaching move_atr ...
+  hit: 0.405                           # share reaching the target before the stop ...
   baseline_hit: 0.739                  # ... and the baseline's share
-  backtest: {trades: 713, e_r: -0.492, ci95: [-0.56, -0.424], pf: 0.29, total_r: -350.6}   # only with an edge
-  why: "edge +0.62 ATR (q 0.013) doesn't pay: -0.49R after costs"
+  backtest: {trades: 713, e_r: -0.092, ci: [-0.16, -0.024], pf: 0.89, total_r: -65.6}   # after costs; screen: true without an FDR edge
+  warnings: [...]                      # claim warnings (below)
+  why: "edge +0.14 R (q 0.013) doesn't pay: -0.09R after costs"
   # inverse: {id, status, file}        # when the market moved AGAINST the claim: its inverse was tested (below)
   report: results/formations/<id>.md
 ```
@@ -55,6 +56,8 @@ The Formationer (`src/tradelab/formations/`, [AI_TEAM.md](../docs/AI_TEAM.md#for
 
 Rules:
 - One idea per file. The claim is specific enough to be wrong.
+- **A claim that can measure something:** a horizon of at most ~50 bars of each timeframe (a 2-day claim belongs on H1, not M15), and a target that random bars don't reach before a 1-ATR stop most of the time. The report warns otherwise.
+- **An edge on one market only:** pooled over its tracks a formation may show nothing while one symbol shows a clear edge (the report's by-track rows). Test that as a new formation on that symbol: it counts as a new test, so it's honest.
 - Every occurrence counts against the baseline (random moments at the same hour and regime).
 - **An effect that fires every day at the same hour can't be a formation:** its baseline is that same hour on earlier days, so it is measured against itself. Test it as a strategy (`strategies/`), after costs.
 - **Rejected formations go to `archive/`** (with their inverse when it is rejected too; their reports to `results/formations/archive/`): `tradelab archive formation <id> --why …`. Never loaded or re-tested; their tests stay in the ledger, so the multiple-testing count keeps them.

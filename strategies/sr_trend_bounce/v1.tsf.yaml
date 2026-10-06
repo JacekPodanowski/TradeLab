@@ -1,0 +1,99 @@
+tsf: "1.0"
+
+meta:
+  id: sr_trend_bounce
+  version: 1
+  name: Bounce off a tested level in the direction of the big trend
+  author: manager
+  created: 2026-10-06
+  scope: {type: general}
+  description: >
+    [GENERAL] Works on: XAUUSD, NAS100, EURUSD, GBPUSD, USDJPY, BTCUSD, XTIUSD. The two detectors of PLAN
+    direction 1 (owner, 2026-10-06) in one trade: when the big trend is up (the market structure on H4 for the
+    M15 track, on D1 for the H1 track: the direction of the last close beyond a swing point), a bar that dips
+    to a support tested at least twice (sr_levels: swing pivots grouped into zones) and closes back above it
+    and up is bought; the stop goes a quarter ATR beyond the level, the target 2R; mirrored for shorts at
+    resistance in a downtrend. Lead: Chung and Bellotti 2021 (arXiv 2101.07410): a level's bounce chance rises
+    with its touches and fades with its age (learned below; evolver filters). Low turnover by design (one
+    level, one trade, a structural stop; costs killed the textbook families). Manager 2026-10-06.
+  tags: [support, resistance, levels, trend, market-structure, pullback]
+  lineage: {parent: null, origin: lab, changes: []}
+
+market:
+  symbols: [XAUUSD, NAS100, EURUSD, GBPUSD, USDJPY, BTCUSD, XTIUSD]
+  timeframes: [M15, H1]
+  context_timeframes: [H4, D1]
+
+session:
+  timezone: America/New_York
+  entry_windows: [["02:00", "15:30"]]          # London open to the New York afternoon: not the thin, costly hours
+  flatten: {at: "16:00", before_weekend: true}
+
+params:
+  rr: 2
+  touches_min: 2
+  near_atr: 0.25
+  buffer_atr: 0.25
+  lookback: 300
+  tol_atr: 0.25
+  swing_big: 3
+
+indicators:
+  atr:   {fn: atr, length: 14}
+  lv:    {fn: sr_levels, left: 5, right: 5, lookback: $lookback, tol_atr: $tol_atr}
+  big:   {fn: structure, swing: $swing_big, tf: H4}
+  small: {fn: structure, swing: 3}
+
+open:
+  long:
+    trigger: "big.dir == 1 and lv.support_touches >= $touches_min and low <= lv.support + $near_atr * atr and close > lv.support and close > open"
+    order: {type: market}
+  short:
+    trigger: "big.dir == -1 and lv.resistance_touches >= $touches_min and high >= lv.resistance - $near_atr * atr and close < lv.resistance and close < open"
+    order: {type: market}
+  max_per_day: 2
+  one_position: true
+
+close:
+  stop_loss:   {price: {long: "lv.support - $buffer_atr * atr", short: "lv.resistance + $buffer_atr * atr"}, min_atr: 0.5, max_atr: 3.0}
+  take_profit: {r: $rr}
+  exit_when:
+    long:  big.dir == -1
+    short: big.dir == 1
+
+overrides:
+  "@H1":
+    indicators:
+      big: {fn: structure, swing: $swing_big, tf: D1}
+
+risk:
+  size: default
+
+evolution:
+  tune:
+    rr:          {min: 1.0, max: 4.0, step: 0.5}
+    touches_min: {choices: [1, 2, 3, 4]}
+    near_atr:    {min: 0.1, max: 0.5, step: 0.05}
+    buffer_atr:  {min: 0.1, max: 0.5, step: 0.05}
+    lookback:    {choices: [150, 300, 600]}
+    swing_big:   {choices: [2, 3, 5]}
+  optional_filters:
+    - {name: small_agrees_l, when: "small.dir == 1", side: long}
+    - {name: small_agrees_s, when: "small.dir == -1", side: short}
+    - {name: room_l, when: "lv.resistance - close > $rr * (close - lv.support + $buffer_atr * atr)", side: long}
+    - {name: room_s, when: "close - lv.support > $rr * (lv.resistance + $buffer_atr * atr - close)", side: short}
+    - {name: young_level_l, when: "lv.support_age < 150", side: long}
+    - {name: young_level_s, when: "lv.resistance_age < 150", side: short}
+  max_changes_per_version: 2
+  objective: expectancy_r
+
+learn:
+  context:
+    support_touches: lv.support_touches
+    support_age: lv.support_age
+    resistance_touches: lv.resistance_touches
+    resistance_age: lv.resistance_age
+    room_up_atr: (lv.resistance - close) / atr
+    room_down_atr: (close - lv.support) / atr
+    big_trend_bars: big.bars
+    small_dir: small.dir

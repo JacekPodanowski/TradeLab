@@ -27,3 +27,7 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-03 · **xtiusd_last_half_hour_momentum** · rejected: no edge: excess -0.02 ATR, 90% CI top -0.00 < 0.1
 - 2026-10-05 · **nfp_first15_continuation** · no direction after NFP: excess -0.00 ATR on 192 events (90% CI [-0.10,+0.09]), q 0.98, no symbol or half positive; only volatility: 28% vs 18% reach 0.5 ATR
 - 2026-10-05 · **xtiusd_friday_afternoon_long** · no edge: excess +0.02 ATR on 439 Fridays (90% CI [-0.01,+0.04]), q 0.62; 1st half +0.05, 2nd half -0.02: faded
+- 2026-10-06 · **turtle_soup_orb_fail_nas100** · flat: excess +0.00 ATR on 3110 events (90% CI [-0.10,+0.10]), q 0.99; no regime, side or half significant
+- 2026-10-06 · **usdjpy_tokyo_fix_reversal** · flat: excess +0.01 ATR on 1063 days (90% CI [-0.13,+0.15]), q 0.97; both halves ~0
+- 2026-10-06 · **gold_pm_auction_move** · flat: excess +0.03 ATR on 1072 days (90% CI [-0.08,+0.14]), q 0.87; halves disagree (-0.04 / +0.09)
+- 2026-10-06 · **month_end_fix_reversal** · flat: excess -0.05 ATR on 352 events / 118 month-ends (90% CI [-0.21,+0.11]), q 0.86; no side positive

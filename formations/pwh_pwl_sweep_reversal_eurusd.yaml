@@ -1,0 +1,27 @@
+formation: "1"
+id: pwh_pwl_sweep_reversal_eurusd
+name: Previous-week high/low sweep and reversal, EURUSD only
+kind: reversal
+source:
+  type: lead
+  ref: "pwh_pwl_sweep_reversal's by-track rows (Formationer, 2026-10-01)"
+  link: null
+  summary: >
+    Pooled over EURUSD, GBPUSD, USDJPY and XAUUSD the weekly sweep showed nothing (+0.23 ATR, q 0.33), but
+    EURUSD alone showed +0.51 ATR on H1 (p 0.0035) and +1.00 on M15 (p 0.0034); the others were flat. Picked
+    after seeing the data, so it is a new test in the FDR total (owner, 2026-10-06). H1 only: a 2-day claim is
+    48 H1 bars, while on M15 it would be 192.
+description: >
+  EURUSD trades beyond the highest high / lowest low of the last 5 completed days and closes back inside
+  on a body of at least $min_body_atr ATR.
+market: {symbols: [EURUSD], timeframes: [H1], context_timeframes: [D1]}
+params: {lookback_days: 5, min_body_atr: 0.15}
+indicators:
+  atr: {fn: atr, length: 14}
+  pwh: {fn: highest, source: high, length: $lookback_days, tf: D1}
+  pwl: {fn: lowest, source: low, length: $lookback_days, tf: D1}
+detect:
+  long:  "low < pwl and close > pwl and close - open > $min_body_atr * atr"
+  short: "high > pwh and close < pwh and open - close > $min_body_atr * atr"
+claim: {horizon: "2d", direction: with, move_atr: 1.5}
+status: testing

@@ -13,7 +13,7 @@ source:
 description: >
   Price trades beyond the highest high / lowest low of the last 5 completed days and closes back inside
   on a body of at least $min_body_atr ATR.
-market: {symbols: [EURUSD, GBPUSD, USDJPY, XAUUSD], timeframes: [M15, H1], context_timeframes: [D1]}
+market: {symbols: [EURUSD, GBPUSD, USDJPY, XAUUSD], timeframes: [H1], context_timeframes: [D1]}   # M15 dropped 2026-10-06: 2 days = 192 bars
 params: {lookback_days: 5, min_body_atr: 0.15}
 indicators:
   atr: {fn: atr, length: 14}
