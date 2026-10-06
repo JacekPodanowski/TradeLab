@@ -169,6 +169,15 @@ def test_the_leaderboard_hides_retired_versions_and_archived_families(tmp_path):
     assert [v["variant"] for v in AnalyzerSource(tmp_path).leaderboard()] == ["orb@v1"]
     (tmp_path / "data" / "analyzer" / "families.json").write_text(_json.dumps([{"id": "orb"}, {"id": "gone"}]))
     assert [f["id"] for f in AnalyzerSource(tmp_path).families()] == ["orb"]     # the Strategies page too
+    (tmp_path / "strategies" / "fresh").mkdir()                    # new today: the analyzer hasn't listed it yet
+    (tmp_path / "strategies" / "fresh" / "v1.tsf.yaml").write_text(
+        "meta: {id: fresh, version: 1, description: '[GENERAL] Works on: XAUUSD.'}\n"
+        "market: {symbols: [XAUUSD], timeframes: [H1]}\n", encoding="utf-8")
+    (tmp_path / "control").mkdir()
+    (tmp_path / "control" / "portfolio.yaml").write_text("families:\n  fresh: {enabled: true}\n", encoding="utf-8")
+    fams = AnalyzerSource(tmp_path).families()
+    assert [f["id"] for f in fams] == ["orb", "fresh"]
+    assert fams[1]["versions"] == [{"v": "v1", "status": "champion"}] and fams[1]["symbols"][0]["symbol"] == "XAUUSD"
 
 
 def test_the_managers_review_is_parsed_for_the_overview(tmp_path):

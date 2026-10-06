@@ -312,10 +312,37 @@ class AnalyzerSource:
                 for p in sorted(rows, key=lambda p: p.get("opened_at") or "", reverse=True)]
 
     def families(self) -> list[dict]:
-        """The analyzer's families without the archived ones (its table is refreshed every few hours, an archive
-        shows at once)."""
+        """The analyzer's families without the archived ones, plus every library family it hasn't listed yet (its
+        table is refreshed every few hours; a new or archived family shows at once)."""
         arch = self._archived()
-        return [f for f in self._doc("families", []) if f.get("id") not in arch]
+        rows = [f for f in self._doc("families", []) if f.get("id") not in arch]
+        return rows + self._library_families({f.get("id") for f in rows} | arch)
+
+    def _library_families(self, skip: set) -> list[dict]:
+        """strategies/<family>/vN.tsf.yaml the analyzer doesn't know yet, in the analyzer's row shape."""
+        import yaml
+        sdir = self.root / "strategies"
+        trading = self.trading()
+        out = []
+        for d in sorted(sdir.iterdir() if sdir.is_dir() else []):
+            vers = sorted(d.glob("v*.tsf.yaml"), key=lambda p: int(re.sub(r"\D", "", p.name.split(".")[0]) or 0))
+            if not d.is_dir() or d.name in skip or d.name.startswith("_") or d.name == "archive" or not vers:
+                continue
+            try:
+                doc = yaml.safe_load(vers[-1].read_text(encoding="utf-8")) or {}
+            except (OSError, ValueError):
+                continue
+            meta, market = doc.get("meta") or {}, doc.get("market") or {}
+            scope = meta.get("scope") or {}
+            on = trading.get(d.name) is True
+            out.append({"id": d.name, "scope": scope.get("type", "general"),
+                        "adjusted_for": scope.get("adjusted_for"), "base": scope.get("base"),
+                        "description": str(meta.get("description") or "").strip(),
+                        "versions": [{"v": p.name.split(".")[0], "status": "champion" if on else "candidate"} for p in vers],
+                        "timeframes": [{"tf": tf, "e": None} for tf in market.get("timeframes") or []],
+                        "symbols": [{"symbol": sym, "verdict": "OPEN", "e": None, "n": 0} for sym in market.get("symbols") or []],
+                        "cap_used": len(vers), "cap_max": 10})
+        return out
 
     def backtests(self) -> dict:
         """{"family@vN": {period: {r, trades, mean_r, ci_r, state}}}: the Lab's backfill grid."""
