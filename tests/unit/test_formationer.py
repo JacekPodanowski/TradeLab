@@ -420,3 +420,17 @@ def test_an_inconclusive_formation_whose_trade_surely_loses_is_rejected(root, ca
     status, res, _ = run(root, cache, "planted_rise", backtest=lambda *a, **k: {"trades_r": [0.1, -0.1] * 150,
                                                                                 "trades": 300})
     assert status == "needs_more_data" and res["why"].startswith("inconclusive"), res["why"]
+
+
+def test_a_lock_left_by_a_restarted_worker_is_stale(tmp_path):
+    import os
+    import socket
+    lock = tmp_path / "step.lock"
+    lock.write_text(f"2026-10-06T05:09:06+00:00 {os.getpid()} {socket.gethostname()}\n", encoding="utf-8")
+    assert frun.lock_stale(lock)                                        # our own pid: a dead predecessor's lock
+    lock.write_text(f"2026-10-06T05:09:06+00:00 {os.getpid()} another-host\n", encoding="utf-8")
+    assert not frun.lock_stale(lock)                                    # another host's step: wait
+    lock.write_text("2026-10-06T05:09:06+00:00\n", encoding="utf-8")
+    assert not frun.lock_stale(lock)                                    # an old-format lock: only its age
+    os.utime(lock, (0, 0))
+    assert frun.lock_stale(lock)

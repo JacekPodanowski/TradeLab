@@ -37,6 +37,8 @@ import copy
 import hashlib
 import json
 import logging
+import os
+import socket
 import threading
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -147,16 +149,44 @@ def step(root: Path, data: Path, cache=None, stop: threading.Event | None = None
     lock = data / "formations" / "step.lock"                           # one Formationer at a time (worker + a shell)
     lock.parent.mkdir(parents=True, exist_ok=True)
     try:
-        if lock.exists() and (datetime.now(UTC).timestamp() - lock.stat().st_mtime) > LOCK_STALE_S:
+        if lock.exists() and lock_stale(lock):
             lock.unlink(missing_ok=True)
         with lock.open("x", encoding="utf-8") as fh:
-            fh.write(f"{datetime.now(UTC).isoformat(timespec='seconds')}\n")
+            fh.write(f"{datetime.now(UTC).isoformat(timespec='seconds')} {os.getpid()} {socket.gethostname()}\n")
     except FileExistsError:
         return "busy: another Formationer step is running"
     try:
         return _step(root, data, cache, stop, now, period, backtest)
     finally:
         lock.unlink(missing_ok=True)
+
+
+def _alive(pid: int) -> bool:
+    if os.name == "nt":                                                # no safe signal-0 check on Windows
+        return True
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        return True
+    return True
+
+
+def lock_stale(lock: Path) -> bool:
+    """A lock left by a dead step (2026-10-06: the Lab restarts its workers on new code, and a step killed
+    mid-way kept the lock for 6 hours): older than LOCK_STALE_S, or from this host with its process gone or
+    with our own pid (a restarted worker reusing its predecessor's id never holds the lock between steps)."""
+    try:
+        if datetime.now(UTC).timestamp() - lock.stat().st_mtime > LOCK_STALE_S:
+            return True
+        parts = lock.read_text(encoding="utf-8").split()
+    except OSError:
+        return False
+    if len(parts) < 3 or parts[2] != socket.gethostname():
+        return False                                                   # an old-format lock, or another host's
+    pid = int(parts[1]) if parts[1].isdigit() else -1
+    return pid == os.getpid() or not _alive(pid)
 
 
 def _step(root: Path, data: Path, cache, stop, now, period, backtest) -> str | None:
