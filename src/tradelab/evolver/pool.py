@@ -2,7 +2,8 @@
 
     run(jobs, workers, fn=None, cache=None, root=None, data=None) -> [(kind, result, seconds)]
 
-`jobs` are (doc, symbol, tf, start ISO, end ISO). Each result is ("ok", the backtest's summary, s), ("spec", the
+`jobs` are (doc, symbol, tf, start ISO, end ISO), optionally with a 6th item, a dict of keyword arguments for the
+backtest (a research job's `costs`). Used by the evolver, the backfill, research jobs and the Formationer. Each result is ("ok", the backtest's summary, s), ("spec", the
 SpecError's text, s) or ("error", "<type>: <text>", s), in the order of `jobs`, so a batch gives exactly what the
 same units would give one by one. With one worker or one job everything runs here, with the caller's `fn` and
 `cache` (the tests' fakes, the old behaviour). Otherwise a process pool: `forkserver` on Linux (the research
@@ -26,10 +27,11 @@ _CHILD_CACHE: dict = {}
 
 def _one(fn, cache, job) -> tuple[str, object, float]:
     from ..strategy.spec import SpecError
-    doc, sym, tf, a, b = job
+    doc, sym, tf, a, b, *more = job
+    kw = more[0] if more else {}
     t = time.time()
     try:
-        return "ok", fn(doc, sym, tf, datetime.fromisoformat(a), datetime.fromisoformat(b), cache=cache), time.time() - t
+        return "ok", fn(doc, sym, tf, datetime.fromisoformat(a), datetime.fromisoformat(b), cache=cache, **kw), time.time() - t
     except SpecError as e:
         return "spec", str(e), time.time() - t
     except Exception as e:                                  # no bars, a broken cache: the search decides
