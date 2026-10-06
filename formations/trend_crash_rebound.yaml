@@ -10,16 +10,20 @@ source:
     Momentum strategies crash in rebounds that follow a market fall during high volatility: the losers bounce
     hard. On our bars: after a sharp 20-day fall with short-term volatility spiking, price rebounds.
 description: >
-  On a daily close, price is more than 2 ATR below its close 20 trading days earlier and the 5-day ATR is over
-  1.5 times the 60-day ATR. Claim: a long rebounds by 1 ATR within 10 trading days.
+  At the trading day's close (the H4 bar closing 17:00 New York), price is more than 2 daily ATR below the
+  daily close 20 days earlier and the 5-day ATR is over 1.5 times the 60-day ATR. Claim: a long rebounds by 1
+  daily ATR within 8 days (48 H4 bars). Bitcoin is left out: its trading day ends at UTC midnight.
 market:
-  symbols: [NAS100, XAUUSD, XTIUSD, BTCUSD, EURUSD, GBPUSD, USDJPY]
-  timeframes: [D1]
+  symbols: [NAS100, XAUUSD, XTIUSD, EURUSD, GBPUSD, USDJPY]
+  timeframes: [H4]
+  context_timeframes: [D1]
+session: {timezone: America/New_York}
 indicators:
-  atr:      {fn: atr, length: 14}
-  atr_fast: {fn: atr, length: 5}
-  atr_slow: {fn: atr, length: 60}
+  atr:      {fn: atr, length: 14, tf: D1}
+  atr_fast: {fn: atr, length: 5, tf: D1}
+  atr_slow: {fn: atr, length: 60, tf: D1}
+  day:      {fn: sma, length: 1, tf: D1}
 detect:
-  long: "close < close[20] - 2 * atr and atr_fast > 1.5 * atr_slow"
-claim: {horizon_bars: 10, direction: with, move_atr: 1.0}
+  long: "time_is(\"17:00\") and close < day[20] - 2 * atr and atr_fast > 1.5 * atr_slow"
+claim: {horizon: "8d", direction: with, move_atr: 1.0}
 status: untested

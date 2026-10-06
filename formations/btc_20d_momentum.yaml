@@ -10,15 +10,19 @@ source:
     Cryptocurrency returns show time-series momentum at 1-4 week horizons (weekly data 2011-2018): a coin that
     rose over the past weeks tends to keep rising over the next ones.
 description: >
-  Every Friday's daily close on BTCUSD: long when the close is above the close 20 trading days earlier, short
-  when below. Claim: the move goes on by 1 daily ATR within 10 trading days.
+  Every Friday's daily close on BTCUSD (the H4 bar closing at 00:00 UTC, its trading day's end): long when the
+  close is above the daily close 20 days earlier, short when below. Claim: the move goes on by 1 daily ATR
+  within 8 days (48 H4 bars).
 market:
   symbols: [BTCUSD]
-  timeframes: [D1]
+  timeframes: [H4]
+  context_timeframes: [D1]
+session: {timezone: UTC}
 indicators:
-  atr: {fn: atr, length: 14}
+  atr: {fn: atr, length: 14, tf: D1}
+  day: {fn: sma, length: 1, tf: D1}
 detect:
-  long:  "weekday_in(fri, fri) and close > close[20]"
-  short: "weekday_in(fri, fri) and close < close[20]"
-claim: {horizon_bars: 10, direction: with, move_atr: 1.0}
+  long:  "time_is(\"00:00\") and weekday_in(sat, sat) and close > day[20]"
+  short: "time_is(\"00:00\") and weekday_in(sat, sat) and close < day[20]"
+claim: {horizon: "8d", direction: with, move_atr: 1.0}
 status: untested
