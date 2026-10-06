@@ -12,6 +12,7 @@ families:
   xtiusd_pit_orb:    {enabled: false}    # under test (Manager 2026-10-05): index_orb at oil's 09:00 ET open
   nas100_orb_retrace: {enabled: false}   # under test (Manager 2026-10-05): 15-min ORB break, limit at the range middle
   sr_trend_bounce:   {enabled: false}    # under test (owner/Manager 2026-10-06): bounce off a tested level in the big trend (PLAN direction 1)
+  xauusd_london_continuation: {enabled: false}   # under test (owner session 2026-10-06): trade London in the direction of the move since yesterday's London close (tsmom-backtest, MIT)
 
 # Example of later entries written by the Manager:
 #  london_breakout: {enabled: true, pin: [v3], prune: [v2, v5], note: "v3 best E after costs"}

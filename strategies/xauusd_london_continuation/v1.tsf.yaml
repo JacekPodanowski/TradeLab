@@ -1,0 +1,65 @@
+tsf: "1.0"
+
+meta:
+  id: xauusd_london_continuation
+  version: 1
+  name: Gold London-session continuation
+  author: manager
+  created: 2026-10-06
+  scope: {type: general}
+  description: >
+    [GENERAL] Works on: XAUUSD, BTCUSD. At the London open (08:00 UTC) trade in the direction price moved since
+    the previous day's London close (16:00 UTC): above it long, below it short; stop 0.5% of the price, target 1R,
+    flat at 16:00 UTC (no swap). Hypothesis: the overnight move into London is information (Asian demand for gold,
+    news while Europe slept) that London's liquidity continues rather than reverses. Evidence: JuliusScheuerer/
+    tsmom-backtest (MIT, GitHub; Univ. Cologne course project), M1 2020-2024 with a fee at about our round trip:
+    XAUUSD London +27% (Sharpe 0.36, 1,860 trades), BTCUSD London +27%; the same rule lost in the Asian and US
+    sessions, so the session split may be chosen after the fact, and it filled at the signal bar's close (ours:
+    the next bar's open). Its re-entry after a stop is left out: it lost in 17 of 18 cells. Costs: a 0.5% stop
+    is ~$20 on gold, so the round trip is a few % of R. The placebo job (control/jobs) checks the direction.
+  tags: [momentum, session, gold, bitcoin, github]
+  lineage: {parent: null, origin: lab, changes: []}
+
+market:
+  symbols: [XAUUSD, BTCUSD]
+  timeframes: [M5]
+
+session:
+  timezone: UTC
+  entry_windows: [["08:00", "08:30"]]
+  flatten: {at: "16:00", before_weekend: true}
+
+params:
+  entry_time: "08:00"
+  sl_pct: 0.5
+  rr: 1
+
+indicators:
+  atr:       {fn: atr, length: 14}
+  prev_ldn:  {fn: price_at, time: "16:00", day_offset: -1}
+
+filters:
+  - {name: at_entry, when: time_is($entry_time)}
+
+open:
+  long:  {trigger: "close > prev_ldn", order: {type: market}}
+  short: {trigger: "close < prev_ldn", order: {type: market}}
+  max_per_day: 1
+  one_position: true
+
+close:
+  stop_loss:   {pct: $sl_pct}
+  take_profit: {r: $rr}
+
+risk:
+  size: default
+
+evolution:
+  tune:
+    sl_pct: {min: 0.3, max: 1.0, step: 0.1}
+    rr:     {choices: [1, 1.5, 2, 3]}
+  optional_filters:
+    - {name: big_move_l, when: "close - prev_ldn > 0.5 * atr", side: long}
+    - {name: big_move_s, when: "prev_ldn - close > 0.5 * atr", side: short}
+  max_changes_per_version: 2
+  objective: expectancy_r

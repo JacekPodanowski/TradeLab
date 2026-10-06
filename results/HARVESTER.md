@@ -2,17 +2,13 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** running `trend-detection-market-structure` since 2026-10-06T06:01:54Z
+**Agent:** running `sr-levels-as-trade-filters` since 2026-10-06T06:31:10Z
 
 | topic | state |
 |---|---|
-| `sr-level-detection-algorithms` | result in research/inbox/free/sr-level-detection-algorithms.md (2026-10-06) · 12 searches of about 25 |
-| `sr-level-hold-break-evidence` | result in research/inbox/free/sr-level-hold-break-evidence.md (2026-10-06) · 8 searches of about 25 |
-| `github-support-resistance-backtests` | result in research/inbox/free/github-support-resistance-backtests.md (2026-10-06) · 36 searches of about 20 |
-| `trend-detection-market-structure` | running |
-| `multi-timeframe-trend-alignment-evidence` | queued |
-| `sr-levels-as-trade-filters` | queued |
-| `repo-backtrader-broker-model` | result in research/inbox/free/repo-backtrader-broker-model.md (2026-10-06) · 9 searches of about 12 |
+| `trend-detection-market-structure` | result in research/inbox/free/trend-detection-market-structure.md (2026-10-06) · 20 searches of about 25 |
+| `multi-timeframe-trend-alignment-evidence` | result in research/inbox/free/multi-timeframe-trend-alignment-evidence.md (2026-10-06) · 17 searches of about 15 |
+| `sr-levels-as-trade-filters` | running |
 | `repo-backtestingpy-fills-optimize` | queued |
 | `repo-zipline-qflib-cost-models` | queued |
 | `repo-live-backtest-parity` | queued |
