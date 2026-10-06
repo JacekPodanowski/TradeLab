@@ -6,7 +6,6 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 
 | topic | state |
 |---|---|
-| `github-session-open-repos` | result in research/inbox/free/github-session-open-repos.md (2026-10-05) · 21 searches of about 25 |
 | `github-gold-fx-intraday-repos` | result in research/inbox/free/github-gold-fx-intraday-repos.md (2026-10-05) · 0 searches of about 25 |
 | `github-placebo-and-plateau-code` | running |
 | `validatedstrategies-orb-placebo` | queued |
