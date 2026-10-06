@@ -1,5 +1,5 @@
-# BACKFILL  2026-10-06 17:00 UTC
-cells 152: done 152
+# BACKFILL  2026-10-06 17:03 UTC
+cells 76: done 76
 engine: ready
 read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge shows only when the interval stays above 0; ! = data warning (below); 5Y/10Y run first where 3Y is promising or 1Y or 3Y is positive, the other tracks last in the Lab's free time (held = waiting for 3Y); stale = done under an older cost model, running again under costs v2
 
@@ -8,17 +8,13 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | fx_ema_cross_daily_trend@v1 | -0.2R 106tr (-0.00R/tr ±0.26) | +11.7R 319tr (+0.04R/tr ±0.14) | +18.4R 446tr (+0.04R/tr ±0.11) | -22.6R 981tr (-0.02R/tr ±0.07) |
 | index_orb@v1 | +17.8R 172tr (+0.10R/tr ±0.24) | +60.9R 514tr (+0.12R/tr ±0.16) | +125.2R 868tr (+0.14R/tr ±0.12) | +252.5R 1687tr (+0.15R/tr ±0.09) |
 | london_breakout_au@v1 | +6.2R 191tr (+0.03R/tr ±0.14) | +0.8R 566tr (+0.00R/tr ±0.08) | -99.3R 1057tr (-0.09R/tr ±0.06) | -182.2R 2126tr (-0.09R/tr ±0.04) |
-| nas100_close_momentum@v1 | -10.4R 156tr (-0.07R/tr ±0.06) | -27.2R 465tr (-0.06R/tr ±0.04) | -25.3R 802tr (-0.03R/tr ±0.03) | -51.2R 1488tr (-0.03R/tr ±0.02) |
 | nas100_orb30_break@v1 | +8.9R 228tr (+0.04R/tr ±0.14) | +35.3R 694tr (+0.05R/tr ±0.08) | +71.5R 1155tr (+0.06R/tr ±0.06) | -62.0R 2276tr (-0.03R/tr ±0.04) |
 | nas100_orb_retrace@v1 | +4.5R 71tr (+0.06R/tr ±0.37) n<100 | +0.6R 228tr (+0.00R/tr ±0.23) | +3.2R 354tr (+0.01R/tr ±0.18) | -74.7R 701tr (-0.11R/tr ±0.12) |
 | nas100_overnight_drift@v1 | +3.2R 248tr (+0.01R/tr ±0.04) | +12.7R 743tr (+0.02R/tr ±0.02) | +3.6R 1230tr (+0.00R/tr ±0.02) | -49.7R 2468tr (-0.02R/tr ±0.01) |
 | nas100_quiet_drift@v1 | -0.8R 12tr (-0.07R/tr ±0.34) n<100 | -6.7R 67tr (-0.10R/tr ±0.15) n<100 | -15.5R 138tr (-0.11R/tr ±0.10) | -44.2R 464tr (-0.10R/tr ±0.05) |
-| sr_trend_bounce@v1 | -895.9R 4536tr (-0.20R/tr ±0.03) | -2806.2R 13472tr (-0.21R/tr ±0.02) | -4851.1R 22579tr (-0.21R/tr ±0.01) | -11170.4R 43171tr (-0.26R/tr ±0.01) ! |
 | tsmom_12m@v1 | +12.8R 66tr (+0.19R/tr ±0.18) n<100 | +13.5R 207tr (+0.06R/tr ±0.11) | +27.9R 348tr (+0.08R/tr ±0.08) | -3.1R 665tr (-0.00R/tr ±0.06) ! |
-| us_open_orb@v1 | -39.8R 365tr (-0.11R/tr ±0.20) | -148.3R 1103tr (-0.13R/tr ±0.11) | -250.1R 1773tr (-0.14R/tr ±0.08) | -563.9R 2883tr (-0.20R/tr ±0.06) ! |
 | xauusd_asia_drift@v1 | +25.2R 256tr (+0.10R/tr ±0.13) | +25.3R 771tr (+0.03R/tr ±0.07) | -10.1R 1286tr (-0.01R/tr ±0.05) | -148.2R 2576tr (-0.06R/tr ±0.04) |
 | xauusd_london_continuation@v1 | -18.2R 519tr (-0.04R/tr ±0.07) | -17.0R 1552tr (-0.01R/tr ±0.04) | -92.5R 2590tr (-0.04R/tr ±0.03) | -697.4R 4787tr (-0.15R/tr ±0.02) ! |
-| xtiusd_pit_orb@v1 | -33.2R 136tr (-0.24R/tr ±0.27) | -87.1R 417tr (-0.21R/tr ±0.16) | -167.2R 721tr (-0.23R/tr ±0.12) | -188.8R 1252tr (-0.15R/tr ±0.10) ! |
 
 ## Costs: the old cost model next to v2
 Per period: the cells measured under an older cost model (`costs_v` in brackets): their pooled mean R per trade and trades then, and the same cells under costs v2 (`k/m` = redone of them; 5Y/10Y cells the new 3Y result finds not promising run again last, in the Lab's free time).
@@ -33,13 +29,6 @@ Newly promising:
 - london_breakout_au@v1|XAUUSD|M5: 3Y -0.022R/tr n=206 → -0.012R/tr n=202
 
 Data warnings (months without bars or thin ones):
-- sr_trend_bounce@v1|BTCUSD|M15|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
-- sr_trend_bounce@v1|BTCUSD|H1|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
-- sr_trend_bounce@v1|XTIUSD|M15|10Y: 15 of 120 months without bars (2016-04 .. 2017-06); 1 thin months (2017-07)
-- sr_trend_bounce@v1|XTIUSD|H1|10Y: 15 of 120 months without bars (2016-04 .. 2017-06); 1 thin months (2017-07)
 - tsmom_12m@v1|BTCUSD|H4|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
 - tsmom_12m@v1|XTIUSD|H4|10Y: 15 of 120 months without bars (2016-04 .. 2017-06); 1 thin months (2017-07)
-- us_open_orb@v1|XTIUSD|M5|10Y: 15 of 120 months without bars (2016-04 .. 2017-06); 1 thin months (2017-07)
-- us_open_orb@v1|BTCUSD|M5|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
 - xauusd_london_continuation@v1|BTCUSD|M5|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
-- xtiusd_pit_orb@v1|XTIUSD|M5|10Y: 15 of 120 months without bars (2016-04 .. 2017-06); 1 thin months (2017-07)
