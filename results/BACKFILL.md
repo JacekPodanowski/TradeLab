@@ -1,5 +1,5 @@
-# BACKFILL  2026-10-06 16:48 UTC
-cells 152: done 148, failed 2, held 2
+# BACKFILL  2026-10-06 16:58 UTC
+cells 152: done 152
 engine: ready
 read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge shows only when the interval stays above 0; ! = data warning (below); 5Y/10Y run first where 3Y is promising or 1Y or 3Y is positive, the other tracks last in the Lab's free time (held = waiting for 3Y); stale = done under an older cost model, running again under costs v2
 
@@ -12,7 +12,7 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | nas100_orb30_break@v1 | +8.9R 228tr (+0.04R/tr ±0.14) | +35.3R 694tr (+0.05R/tr ±0.08) | +71.5R 1155tr (+0.06R/tr ±0.06) | -62.0R 2276tr (-0.03R/tr ±0.04) |
 | nas100_orb_retrace@v1 | +4.5R 71tr (+0.06R/tr ±0.37) n<100 | +0.6R 228tr (+0.00R/tr ±0.23) | +3.2R 354tr (+0.01R/tr ±0.18) | -74.7R 701tr (-0.11R/tr ±0.12) |
 | nas100_overnight_drift@v1 | +3.2R 248tr (+0.01R/tr ±0.04) | +12.7R 743tr (+0.02R/tr ±0.02) | +3.6R 1230tr (+0.00R/tr ±0.02) | -49.7R 2468tr (-0.02R/tr ±0.01) |
-| nas100_quiet_drift@v1 | 0/1 failed | 0/1 failed | 0/1 held | 0/1 held |
+| nas100_quiet_drift@v1 | -0.8R 12tr (-0.07R/tr ±0.34) n<100 | -6.7R 67tr (-0.10R/tr ±0.15) n<100 | -15.5R 138tr (-0.11R/tr ±0.10) | -44.2R 464tr (-0.10R/tr ±0.05) |
 | sr_trend_bounce@v1 | -895.9R 4536tr (-0.20R/tr ±0.03) | -2806.2R 13472tr (-0.21R/tr ±0.02) | -4851.1R 22579tr (-0.21R/tr ±0.01) | -11170.4R 43171tr (-0.26R/tr ±0.01) ! |
 | tsmom_12m@v1 | +12.8R 66tr (+0.19R/tr ±0.18) n<100 | +13.5R 207tr (+0.06R/tr ±0.11) | +27.9R 348tr (+0.08R/tr ±0.08) | -3.1R 665tr (-0.00R/tr ±0.06) ! |
 | us_open_orb@v1 | -39.8R 365tr (-0.11R/tr ±0.20) | -148.3R 1103tr (-0.13R/tr ±0.11) | -250.1R 1773tr (-0.14R/tr ±0.08) | -563.9R 2883tr (-0.20R/tr ±0.06) ! |

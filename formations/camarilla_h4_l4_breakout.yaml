@@ -24,4 +24,26 @@ detect:
   long:  "close > pd.close + 0.55 * pd.range and close[1] <= pd.close + 0.55 * pd.range and close - (pd.close + 0.55 * pd.range) < 0.5 * atr"
   short: "close < pd.close - 0.55 * pd.range and close[1] >= pd.close - 0.55 * pd.range and (pd.close - 0.55 * pd.range) - close < 0.5 * atr"
 claim: {horizon: "4h", direction: with, move_atr: 1.0}
-status: untested
+status: rejected
+results:
+  tested: '2026-10-06'
+  study_v: 3
+  period: 2016-04 .. 2026-04
+  events: 10919
+  excess_r: -0.005
+  ci: [-0.021, 0.011]
+  p: 0.60115
+  q: 0.8294
+  hit: 0.471
+  baseline_hit: 0.468
+  backtest:
+    trades: 14379
+    e_r: -0.222
+    ci: [-0.236, -0.208]
+    pf: 0.62
+    total_r: -3192.5
+    cost_atr: 0.231
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.01 R, 90% CI top +0.01 < 0.1; as a trade -0.22R after costs on 14379'
+  report: results/formations/camarilla_h4_l4_breakout.md

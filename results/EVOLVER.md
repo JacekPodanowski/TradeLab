@@ -20,6 +20,7 @@ R per trade; d = the variant minus its parent on the same trades.
 | ema_pullback>NAS100 | ema_pullback@v1>NAS100 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T17:14 | refused | 0.15 | 51 | 0 | no finding: best swing_bars 5→8: d +0.01R < 0.10 p=0.105 (137 tried in the family) |
 | ema_pullback>XAUUSD | ema_pullback@v1>XAUUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T17:34 | refused | 0.15 | 51 | 0 | no finding: best swing_bars 5→8: d +0.02R < 0.10 p=0.0789 (159 tried in the family) |
 | ema_pullback>XTIUSD | ema_pullback@v1>XTIUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T17:24 | refused | 0.15 | 51 | 0 | no finding: best +fresh_trend: d +0.04R < 0.10 p=0.0848 (148 tried in the family) |
+| fx_ema_cross_daily_trend | fx_ema_cross_daily_trend@v1 · 2021-04-01 · costs_v2 · ev2 · g5 | 2026-10-06T16:52 | refused | 0.04 | 28 | 4 | no finding: best tp_atr 3.0→2.0: d +0.01R < 0.10 p=0.444 (9 tried in the family) |
 | index_orb | index_orb@v1 · 2021-04-01 · costs_v2 · ev2 · g5 | 2026-10-06T04:49 | refused | 0.35 | 21 | 0 | no finding: best min_bar_atr 0.05→0.2: d +0.09R < 0.10 p=0.34 (35 tried in the family) |
 | intraday_momentum | intraday_momentum@v1 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T14:05 | refused | 0.13 | 40 | 0 | no finding: best entry_time 15:30→15:00: p 0.0231 > level 0.000113 (LORD++ test 18, 0 earlier discoveries) (18 tried in the family) |
 | london_breakout | london_breakout@v1 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T14:21 | refused | 0.25 | 84 | 0 | no finding: best +trend_h1_l: d +0.03R < 0.10 p=0.0758 (36 tried in the family) |
@@ -57,8 +58,6 @@ R per trade; d = the variant minus its parent on the same trades.
 
 ## Last 30 events
 
-- 2026-10-02T19:49 SEARCH supertrend_adx variant=supertrend_adx@v1 search=S-0088 symbol=XTIUSD: specialize on XTIUSD (1095 parent trades), 3 tracks
-- 2026-10-02T19:57 REFUSED supertrend_adx variant=supertrend_adx@v1 search=S-0088 symbol=XTIUSD: no finding: best +adx_rising: trades 52 of 1095 < 60% (95 tried in the family)
 - 2026-10-02T19:58 SEARCH supertrend_adx variant=supertrend_adx@v1 search=S-0089 symbol=BTCUSD: specialize on BTCUSD (1031 parent trades), 3 tracks
 - 2026-10-02T20:06 REFUSED supertrend_adx variant=supertrend_adx@v1 search=S-0089 symbol=BTCUSD: no finding: best +adx_rising: d +0.09R < 0.10 p=0.225 (105 tried in the family)
 - 2026-10-02T20:07 SEARCH supertrend_adx variant=supertrend_adx@v1 search=S-0090 symbol=XAUUSD: specialize on XAUUSD (901 parent trades), 3 tracks
@@ -87,19 +86,21 @@ R per trade; d = the variant minus its parent on the same trades.
 - 2026-10-06T15:35 REFUSED xauusd_asia_drift variant=xauusd_asia_drift@v1 search=S-0101: no finding: best sl_atr 3.0→4.0: d +0.02R < 0.10 p=0.124 (5 tried in the family)
 - 2026-10-06T15:35 SEARCH london_breakout_au variant=london_breakout_au@v1 search=S-0102: IS 2021-04-01..2024-09-30, OOS ..2026-04-01, 2 tracks
 - 2026-10-06T15:36 REFUSED london_breakout_au variant=london_breakout_au@v1 search=S-0102: no finding: best +adx_min: d +0.05R < 0.10 p=0.0251 (47 tried in the family)
+- 2026-10-06T16:49 SEARCH fx_ema_cross_daily_trend variant=fx_ema_cross_daily_trend@v1 search=S-0103: IS 2021-04-01..2024-09-30, OOS ..2026-04-01, 2 tracks
+- 2026-10-06T16:52 REFUSED fx_ema_cross_daily_trend variant=fx_ema_cross_daily_trend@v1 search=S-0103: no finding: best tp_atr 3.0→2.0: d +0.01R < 0.10 p=0.444 (9 tried in the family)
 
 ## Out of sample
 
 no search has reached out of sample yet
 
-## Candidates of the latest search (S-0102)
+## Candidates of the latest search (S-0103)
 
-registry rows: screened 13, candidate 7; the first in order:
-- X-00950 screened rr 2.0→1.75: d +0.000, p 0.49
-- X-00951 screened max_range_atr 1.6→1.5: d +0.000, p 1
-- X-00952 screened max_range_atr 1.6→1.7: d +0.000, p 1
-- X-00953 screened max_range_atr 1.6→1.2: d +0.000, p 1
-- X-00954 screened buffer_atr 0.15→0.0: d -0.003, p 0.55
-- X-00955 screened max_range_atr 1.6→2.1: d -0.003, p 0.84
-- X-00956 screened max_range_atr 1.6→2.5: d -0.003, p 0.84
-- X-00957 screened +trend_h1_l: d -0.006, p 0.58
+registry rows: screened 6, candidate 3; the first in order:
+- X-00970 screened tp_atr 3.0→5.0: d +0.038, p 0.41
+- X-00971 screened sl_atr 1.5→3.0: d +0.016, p 0.46
+- X-00972 screened sl_atr 1.5→2.0: d +0.014, p 0.45
+- X-00973 screened +clear_of_daily: d +0.000, p 1
+- X-00974 screened sl_atr 1.5→2.5: d -0.000, p 0.5
+- X-00975 screened sl_atr 1.5→1.0: d -0.273, p 0.93
+- X-00976 candidate tp_atr 3.0→2.0: n 292, d +0.009, p 0.44
+- X-00977 candidate tp_atr 3.0→4.0: n 291, d -0.033, p 0.67

@@ -32,3 +32,17 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-06 · **gold_pm_auction_move** · flat: excess +0.03 ATR on 1072 days (90% CI [-0.08,+0.14]), q 0.87; halves disagree (-0.04 / +0.09)
 - 2026-10-06 · **month_end_fix_reversal** · flat: excess -0.05 ATR on 352 events / 118 month-ends (90% CI [-0.21,+0.11]), q 0.86; no side positive
 - 2026-10-06 · **ny_sweep_london_range_reversal** · study 2 (2026-10-06): 4,931 events on NAS100/XAUUSD/EURUSD M5 over 10 years, excess -0.02 ATR, 90% CI [-0.105, +0.067], q 0.92: no edge; the LiquiditySweep repo's claim doesn't hold on our data
+- 2026-10-06 · **asian_range_judas_swing** · 9,447 events, excess -0.01 R [-0.03,+0.01]; as a trade -0.30R after costs on 14,653
+- 2026-10-06 · **btc_overnight_10d_high** · 266 events, excess -0.00 R [-0.04,+0.03]; as a trade -0.09R [-0.13,-0.05] after costs
+- 2026-10-06 · **camarilla_h3_l3_fade** · 42,863 events, excess -0.00 R [-0.01,+0.00]; as a trade -0.24R after costs on 64,275: Camarilla H3/L3 is no better than random bars
+- 2026-10-06 · **fx_weekend_gap_fill** · 321 events, excess +0.02 R [-0.03,+0.06] < 0.1; as a trade -0.00R after costs; 10 years, no more data coming
+- 2026-10-06 · **nas100_down_week_long** · 209 events, excess -0.07 R [-0.15,+0.02]; as a trade -0.09R [-0.18,-0.01] after costs on 183
+- 2026-10-06 · **nas100_opening_gap_fill** · 1,276 events, excess +0.06 R (q 0.39); as a trade -0.23R [-0.29,-0.17] after costs on 1,271
+- 2026-10-06 · **nas100_opex_pin** (+ its inverse) · 143 events, excess -0.12 R [-0.31,+0.07]; as a trade -0.22R [-0.41,-0.04]; its inverse +0.05R [-0.14,+0.23] after costs: 10 years, too few events to ever decide
+- 2026-10-06 · **nas100_three_down_days** · 112 events, excess -0.08 R [-0.19,+0.03]; as a trade -0.07R [-0.16,+0.02] after costs: 10 years, no edge
+- 2026-10-06 · **pdh_pdl_break_continuation** (+ its inverse) · 15,641 events, excess -0.02 R [-0.04,-0.01]; the inverse (fade) -0.21R after costs on 20,520: neither direction pays
+- 2026-10-06 · **pwh_pwl_sweep_reversal** · 2,446 events, excess +0.02 R [-0.03,+0.06]; as a trade -0.10R [-0.13,-0.07] after costs on 4,648
+- 2026-10-06 · **sr_multi_touch_bounce** · 75,234 events, excess +0.00 R [-0.01,+0.01]; as a trade -0.23R after costs on 154,612: multi-touch levels hold no more than random bars
+- 2026-10-06 · **structure_bos_with_daily_trend** · 9,602 events, excess -0.01 R [-0.03,+0.02]; as a trade -0.13R [-0.15,-0.11] after costs on 13,938
+- 2026-10-06 · **xauusd_london_session_continuation** · 2,580 events, excess -0.04 R [-0.10,+0.01]; as a trade -0.24R [-0.29,-0.19] after costs
+- 2026-10-06 · **xtiusd_eia_reaction_continuation** · 372 events, excess -0.01 R [-0.07,+0.05]; as a trade -0.24R [-0.30,-0.18] after costs

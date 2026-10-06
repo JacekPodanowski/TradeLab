@@ -24,4 +24,26 @@ detect:
   short: "high >= pd.close + 0.275 * pd.range and high < pd.close + 0.55 * pd.range and close < pd.close + 0.275 * pd.range"
   long:  "low <= pd.close - 0.275 * pd.range and low > pd.close - 0.55 * pd.range and close > pd.close - 0.275 * pd.range"
 claim: {horizon: "2h", direction: with, move_atr: 1.0}
-status: untested
+status: rejected
+results:
+  tested: '2026-10-06'
+  study_v: 3
+  period: 2016-04 .. 2026-04
+  events: 42863
+  excess_r: -0.004
+  ci: [-0.012, 0.004]
+  p: 0.40246
+  q: 0.7653
+  hit: 0.445
+  baseline_hit: 0.444
+  backtest:
+    trades: 64275
+    e_r: -0.236
+    ci: [-0.244, -0.229]
+    pf: 0.59
+    total_r: -15198.5
+    cost_atr: 0.252
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.00 R, 90% CI top +0.00 < 0.1; as a trade -0.24R after costs on 64275'
+  report: results/formations/camarilla_h3_l3_fade.md

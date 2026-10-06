@@ -17,7 +17,7 @@ market:
   symbols: [BTCUSD]
   timeframes: [H4]
   context_timeframes: [D1]
-session: {timezone: UTC}
+session: {timezone: UTC, days: [mon, tue, wed, thu, fri, sat, sun]}   # bitcoin trades all week (the default mon-fri found 0 Saturday events)
 indicators:
   atr: {fn: atr, length: 14, tf: D1}
   day: {fn: sma, length: 1, tf: D1}
@@ -30,12 +30,21 @@ results:
   tested: '2026-10-06'
   study_v: 3
   period: 2016-04 .. 2026-04
-  events: 0
-  excess_r: null
-  ci: [null, null]
-  p: null
-  q: null
-  hit: null
-  baseline_hit: null
-  why: 0 events < 100
+  events: 260
+  excess_r: 0.08
+  ci: [-0.016, 0.177]
+  p: 0.1718
+  q: 0.4512
+  hit: 0.469
+  baseline_hit: 0.452
+  backtest:
+    trades: 365
+    e_r: -0.076
+    ci: [-0.201, 0.049]
+    pf: 0.85
+    total_r: -27.8
+    cost_atr: 0.061
+    bracket: not needed
+    screen: true
+  why: 'inconclusive: excess +0.08 R, q 0.451; as a trade -0.08R after costs on 365'
   report: results/formations/btc_20d_momentum.md
