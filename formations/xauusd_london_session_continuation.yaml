@@ -3,7 +3,7 @@ id: xauusd_london_session_continuation
 name: Gold's London session continues the move since yesterday's London close
 kind: timing
 source:
-  type: repo
+  type: lead
   ref: "JuliusScheuerer/tsmom-backtest (MIT), session time-series momentum, results files checked 2026-10-06"
   link: https://github.com/JuliusScheuerer/tsmom-backtest
   summary: >
