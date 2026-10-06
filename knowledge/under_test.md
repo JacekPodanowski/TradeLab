@@ -76,6 +76,7 @@ comes in only with its test (knowledge/README.md).
 **Source:** Validated Research Team (2026-06-19), Opening Range Breakout (XAUUSD) Backtest: 2/11 Gates, validatedstrategies.com/strategy/ORB (Dukascopy M5 2017-2026, 2,390 trades, PF 0.934 at $0.40 round trip; real PF below the 95th percentile of 200 random-direction runs: 11.5% of them beat it; retired); walkforwardhq.com/orb (47.5M ORB variants, 7 markets incl. gold: none beats a coin-flip placebo after multiple-testing correction; not read by us). Free inbox 2026-10-06, the first source checked.
 **Evidence:** practitioner
 **Tested by:** strategy us_open_orb (its XAUUSD track, backfill) and its random-direction placebo, control/jobs/placebo-others.yaml
+**Result (job placebo-others, 2026-10-06):** us_open_orb@v1 5Y: no better than a random direction (p 0.734, 1773 signals); xtiusd_pit_orb@v1 5Y: no better than a random direction (p 0.255, 721 signals); london_breakout_au@v1 5Y: no better than a random direction (p 0.841, 1057 signals); xauusd_asia_drift@v1 5Y: beats the placebo (p 0.006, 1286 signals) → results/jobs/placebo-others.md
 **Result (strategy us_open_orb, 2026-10-06):** v1 1Y -0.109 ±0.201R/tr, 365 trades; 3Y -0.134 ±0.111R/tr, 1103 trades; 5Y -0.074 ±0.144R/tr, 641 trades → results/BACKFILL.md
 **Use:** what not to trade: no filter or sweep rescues an archetype that fails its placebo (the source's pre-registered rule); index_orb on NAS100 faces the same test (control/jobs/placebo-orb.yaml).
 

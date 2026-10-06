@@ -24,7 +24,7 @@ detect:
   long:  "weekday_in(sun) and time_is(\"17:10\") and pd.close - close > $min_gap_atr * atr_d"
   short: "weekday_in(sun) and time_is(\"17:10\") and close - pd.close > $min_gap_atr * atr_d"
 claim: {horizon: "1d", direction: with, move_atr: 0.3, probability: 0.6}
-status: needs_more_data
+status: testing
 results:
   tested: '2026-10-01'
   study_v: 2

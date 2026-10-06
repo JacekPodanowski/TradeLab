@@ -23,17 +23,25 @@ detect:
   long:  "abs(lowest(low, $w)[1] - lowest(low, $w)[$gap]) < $tol_atr * atr and highest(high, $gap)[1] - max(lowest(low, $w)[1], lowest(low, $w)[$gap]) > $min_height_atr * atr and cross_above(close, highest(high, $gap)[1])"
   short: "abs(highest(high, $w)[1] - highest(high, $w)[$gap]) < $tol_atr * atr and min(highest(high, $w)[1], highest(high, $w)[$gap]) - lowest(low, $gap)[1] > $min_height_atr * atr and cross_below(close, lowest(low, $gap)[1])"
 claim: {horizon_bars: 20, direction: with, move_atr: 1.5}
-status: testing
+status: rejected
 results:
-  tested: '2026-10-01'
-  study_v: 2
+  tested: '2026-10-06'
+  study_v: 3
   period: 2016-04 .. 2026-04
   events: 4273
-  excess_atr: 0.13
-  ci: [0.039, 0.221]
-  p: 0.01927
-  q: 0.1094
-  hit: 0.61
-  baseline_hit: 0.593
-  why: 'inconclusive: excess +0.13 ATR, q 0.109'
+  excess_r: 0.073
+  ci: [0.041, 0.105]
+  p: 0.00014
+  q: 0.0021
+  hit: 0.417
+  baseline_hit: 0.387
+  backtest:
+    trades: 4835
+    e_r: -0.058
+    ci: [-0.087, -0.029]
+    pf: 0.91
+    total_r: -279.5
+    cost_atr: 0.112
+    bracket: not needed
+  why: 'edge +0.07 R (q 0.002) doesn''t pay: -0.06R after costs'
   report: results/formations/double_bottom_top.md

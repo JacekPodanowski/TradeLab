@@ -4,7 +4,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 R per trade; d = the variant minus its parent on the same trades.
 
 - **waits:** no
-- **searching:** S-0100 tsmom_12m@v1, stage screen, since 2026-10-06T14:49, 7 backtests (5 from backfill cells), 56 queued
+- **searching:** S-0100 tsmom_12m@v1, stage candidates, since 2026-10-06T14:49, 63 backtests (5 from backfill cells), 21 queued
 
 ## Last search per family
 
@@ -90,12 +90,10 @@ R per trade; d = the variant minus its parent on the same trades.
 
 no search has reached out of sample yet
 
-## Candidates of the latest search (S-0099)
+## Candidates of the latest search (S-0100)
 
-registry rows: screened 4, candidate 2; the first in order:
-- X-00932 screened sl_atr 1.0→1.5: d -0.000, p 0.52
-- X-00933 screened sl_atr 1.0→1.25: d -0.002, p 0.64
-- X-00934 screened sl_atr 1.0→0.75: d -0.012, p 0.77
-- X-00935 screened +uptrend: d -0.035, p 0.6
-- X-00936 candidate sl_atr 1.0→0.5: n 859, d +0.004, p 0.4
-- X-00937 candidate sl_atr 1.0→2.0: n 859, d +0.000, p 0.47
+registry rows: screened 4; the first in order:
+- X-00938 screened sl_atr 3.0→3.5: d -0.048, p 0.77
+- X-00939 screened sl_atr 3.0→4.0: d -0.062, p 0.78
+- X-00940 screened sl_atr 3.0→5.0: d -0.068, p 0.76
+- X-00941 screened lookback 252→63: d -0.096, p 0.88

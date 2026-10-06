@@ -1,6 +1,6 @@
 # Formations: the Formationer's verdicts
 
-needs_more_data 12 · rejected 9
+needs_more_data 11 · rejected 10
 
 Excess = the claim's trade in R before costs vs the same trade on random bars at the same hour and volatility (study 3; a value marked ATR is from an older study, waiting for its re-test); q = Benjamini-Hochberg over every test ever run. Backtest = the claim as a trade after costs (a screen unless the excess passed FDR). Rules: src/tradelab/formations/run.py.
 
@@ -11,7 +11,6 @@ Excess = the claim's trade in R before costs vs the same trade on random bars at
 | [pwh_pwl_sweep_reversal](pwh_pwl_sweep_reversal.md) | needs_more_data | 5257 | +0.232 ATR | [-0.011, +0.475] | 0.3261 | - | inconclusive: excess +0.23 ATR, q 0.326 |
 | [nas100_down_week_long](nas100_down_week_long.md) | needs_more_data | 209 | +0.198 ATR | [+0.054, +0.341] | 0.1076 | - | inconclusive: excess +0.20 ATR, q 0.108 |
 | [xtiusd_eia_day_last_half_hour](xtiusd_eia_day_last_half_hour.md) | needs_more_data | 299 | +0.131 ATR | [-0.134, +0.395] | 0.7839 | - | inconclusive: excess +0.13 ATR, q 0.784 |
-| [double_bottom_top](double_bottom_top.md) | needs_more_data | 4273 | +0.130 ATR | [+0.039, +0.221] | 0.1094 | - | inconclusive: excess +0.13 ATR, q 0.109 |
 | [trend_crash_rebound](trend_crash_rebound.md) | needs_more_data | 70 | +0.078 R | [-0.104, +0.260] | - | - | 70 events < 100 |
 | [nas100_three_down_days](nas100_three_down_days.md) | needs_more_data | 112 | -0.075 ATR | [-0.278, +0.128] | 0.8518 | - | inconclusive: excess -0.07 ATR, q 0.852 |
 | [xtiusd_eia_reaction_continuation](xtiusd_eia_reaction_continuation.md) | needs_more_data | 372 | +0.065 ATR | [-0.146, +0.275] | 0.8599 | - | inconclusive: excess +0.06 ATR, q 0.860 |
@@ -20,6 +19,7 @@ Excess = the claim's trade in R before costs vs the same trade on random bars at
 | [btc_20d_momentum](btc_20d_momentum.md) | needs_more_data | 0 | - R | - | - | - | 0 events < 100 |
 | [nas100_opex_pin](nas100_opex_pin.md) | rejected | 143 | -0.954 ATR | [-1.506, -0.403] | 0.0432 | - | moves the other way: excess -0.95 ATR (q 0.043); the inverse nas100_opex_pin_inverse: needs_more_data |
 | [pwh_pwl_sweep_reversal_eurusd](pwh_pwl_sweep_reversal_eurusd.md) | rejected | 619 | +0.512 ATR | [+0.224, +0.800] | 0.0369 | -0.036R | edge +0.51 ATR (q 0.037) doesn't pay: -0.04R after costs |
+| [double_bottom_top](double_bottom_top.md) | rejected | 4273 | +0.073 R | [+0.041, +0.105] | 0.0021 | -0.058R | edge +0.07 R (q 0.002) doesn't pay: -0.06R after costs |
 | [xauusd_london_session_continuation](xauusd_london_session_continuation.md) | rejected | 2580 | -0.043 R | [-0.099, +0.012] | 0.4898 | -0.239R | no edge: excess -0.04 R, 90% CI top +0.01 < 0.1; as a trade -0.24R after costs on 2580 |
 | [pdh_pdl_break_continuation](pdh_pdl_break_continuation.md) | rejected | 15641 | -0.023 R | [-0.036, -0.010] | 0.0385 | - | moves the other way: excess -0.02 R (q 0.039); the inverse pdh_pdl_break_continuation_inverse: rejected |
 | [pdh_pdl_break_continuation_inverse](pdh_pdl_break_continuation_inverse.md) | rejected | 15641 | +0.023 R | [+0.010, +0.036] | 0.0385 | -0.213R | edge +0.02 R (q 0.039) doesn't pay: -0.21R after costs |

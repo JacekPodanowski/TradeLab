@@ -1,5 +1,5 @@
-# BACKFILL  2026-10-06 15:08 UTC
-cells 140: done 95, empty 4, running 1, skipped 40
+# BACKFILL  2026-10-06 15:18 UTC
+cells 140: done 100, skipped 40
 engine: ready
 read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge shows only when the interval stays above 0; ! = data warning (below); 5Y/10Y run where 3Y is promising or 1Y or 3Y is positive (held = waiting for 3Y, skipped = neither); stale = done under an older cost model, running again under costs v2
 
@@ -12,10 +12,10 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | nas100_orb_retrace@v1 | +4.5R 71tr (+0.06R/tr ±0.37) n<100 | +0.6R 228tr (+0.00R/tr ±0.23) | +3.2R 354tr (+0.01R/tr ±0.18) | -74.7R 701tr (-0.11R/tr ±0.12) |
 | nas100_overnight_drift@v1 | +3.2R 248tr (+0.01R/tr ±0.04) | +12.7R 743tr (+0.02R/tr ±0.02) | +3.6R 1230tr (+0.00R/tr ±0.02) | -49.7R 2468tr (-0.02R/tr ±0.01) |
 | sr_trend_bounce@v1 | -895.9R 4536tr (-0.20R/tr ±0.03) | -2806.2R 13472tr (-0.21R/tr ±0.02) | -32.6R 916tr (-0.04R/tr ±0.07) | -125.3R 1897tr (-0.07R/tr ±0.05) |
-| tsmom_12m@v1 | +12.8R 66tr (+0.19R/tr ±0.18) n<100 | +13.5R 207tr (+0.06R/tr ±0.11) | +33.3R 289tr (+0.12R/tr ±0.09) | 2/7 running |
-| us_open_orb@v1 | -39.8R 365tr (-0.11R/tr ±0.20) | -148.3R 1103tr (-0.13R/tr ±0.11) | -47.2R 641tr (-0.07R/tr ±0.14) | 0/3 empty |
+| tsmom_12m@v1 | +12.8R 66tr (+0.19R/tr ±0.18) n<100 | +13.5R 207tr (+0.06R/tr ±0.11) | +33.3R 289tr (+0.12R/tr ±0.09) | +1.9R 558tr (+0.00R/tr ±0.07) ! |
+| us_open_orb@v1 | -39.8R 365tr (-0.11R/tr ±0.20) | -148.3R 1103tr (-0.13R/tr ±0.11) | -47.2R 641tr (-0.07R/tr ±0.14) | -154.4R 1196tr (-0.13R/tr ±0.10) |
 | xauusd_asia_drift@v1 | +25.2R 256tr (+0.10R/tr ±0.13) | +25.3R 771tr (+0.03R/tr ±0.07) | -10.1R 1286tr (-0.01R/tr ±0.05) | -148.2R 2576tr (-0.06R/tr ±0.04) |
-| xauusd_london_continuation@v1 | -18.2R 519tr (-0.04R/tr ±0.07) | -17.0R 1552tr (-0.01R/tr ±0.04) | +13.4R 1289tr (+0.01R/tr ±0.04) | 0/2 empty |
+| xauusd_london_continuation@v1 | -18.2R 519tr (-0.04R/tr ±0.07) | -17.0R 1552tr (-0.01R/tr ±0.04) | +13.4R 1289tr (+0.01R/tr ±0.04) | -70.5R 2579tr (-0.03R/tr ±0.03) |
 | xtiusd_pit_orb@v1 | -33.2R 136tr (-0.24R/tr ±0.27) | -87.1R 417tr (-0.21R/tr ±0.16) | 0/1 skipped | 0/1 skipped |
 
 ## Costs: the old cost model next to v2
@@ -29,3 +29,6 @@ Per period: the cells measured under an older cost model (`costs_v` in brackets)
 5Y/10Y re-gated on the new 3Y result: 0 newly skipped (they ran under the old costs), 1 newly promising (they never ran), 0 still held
 Newly promising:
 - london_breakout_au@v1|XAUUSD|M5: 3Y -0.022R/tr n=206 → -0.012R/tr n=202
+
+Data warnings (months without bars or thin ones):
+- tsmom_12m@v1|XTIUSD|H4|10Y: 15 of 120 months without bars (2016-04 .. 2017-06); 1 thin months (2017-07)
