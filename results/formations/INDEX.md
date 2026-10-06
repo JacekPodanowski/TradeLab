@@ -1,6 +1,6 @@
 # Formations: the Formationer's verdicts
 
-needs_more_data 16 · rejected 3
+needs_more_data 16 · rejected 2
 
 Excess = the move in the claimed direction vs the baseline, in ATR; q = Benjamini-Hochberg over every test ever run. Backtest = the claim as a trade after costs. Rules: src/tradelab/formations/run.py.
 
@@ -23,5 +23,4 @@ Excess = the move in the claimed direction vs the baseline, in ATR; q = Benjamin
 | [usdjpy_tokyo_fix_reversal](usdjpy_tokyo_fix_reversal.md) | needs_more_data | 1063 | +0.011 | [-0.126, +0.147] | 0.9656 | - | inconclusive: excess +0.01 ATR, q 0.966 |
 | [turtle_soup_orb_fail_nas100](turtle_soup_orb_fail_nas100.md) | needs_more_data | 3110 | +0.001 | [-0.102, +0.104] | 0.9900 | - | inconclusive: excess +0.00 ATR, q 0.990 |
 | [nas100_opex_pin](nas100_opex_pin.md) | rejected | 143 | -0.954 | [-1.506, -0.403] | 0.0432 | - | moves the other way: excess -0.95 ATR (q 0.043); the inverse nas100_opex_pin_inverse: needs_more_data |
-| [xtiusd_friday_afternoon_long](xtiusd_friday_afternoon_long.md) | rejected | 439 | +0.016 | [-0.008, +0.040] | 0.6217 | - | no edge: excess +0.02 ATR, 90% CI top +0.04 < 0.1 |
-| [nfp_first15_continuation](nfp_first15_continuation.md) | rejected | 192 | -0.004 | [-0.096, +0.088] | 0.9836 | - | no edge: excess -0.00 ATR, 90% CI top +0.09 < 0.1 |
+| [ny_sweep_london_range_reversal](ny_sweep_london_range_reversal.md) | rejected | 4931 | -0.019 | [-0.105, +0.067] | 0.9194 | - | no edge: excess -0.02 ATR, 90% CI top +0.07 < 0.1 |

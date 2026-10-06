@@ -4,7 +4,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 R per trade; d = the variant minus its parent on the same trades.
 
 - **waits:** no
-- **searching:** nothing
+- **searching:** S-0096 index_orb@v1, stage screen, since 2026-10-06T04:28, 1 backtests (0 from backfill cells), 15 queued
 
 ## Last search per family
 
@@ -52,7 +52,6 @@ R per trade; d = the variant minus its parent on the same trades.
 
 ## Last 30 events
 
-- 2026-10-02T18:35 SEARCH rsi2_reversion variant=rsi2_reversion@v1 search=S-0081 symbol=GBPUSD: specialize on GBPUSD (2304 parent trades), 3 tracks
 - 2026-10-02T18:45 REFUSED rsi2_reversion variant=rsi2_reversion@v1 search=S-0081 symbol=GBPUSD: no finding: best -M15 (timeframe): d +0.02R < 0.10 p=0.0533 (105 tried in the family)
 - 2026-10-02T18:47 SEARCH rsi2_reversion variant=rsi2_reversion@v1 search=S-0082 symbol=USDJPY: specialize on USDJPY (2258 parent trades), 3 tracks
 - 2026-10-02T18:56 REFUSED rsi2_reversion variant=rsi2_reversion@v1 search=S-0082 symbol=USDJPY: no finding: best -M15 (timeframe): d +0.01R < 0.10 p=0.137 (116 tried in the family)
@@ -82,6 +81,7 @@ R per trade; d = the variant minus its parent on the same trades.
 - 2026-10-03T15:52 REFUSED index_orb variant=index_orb@v1 search=S-0094: no finding: best +with_prev_day_s: d +0.01R < 0.10 p=0.45 (21 tried in the family)
 - 2026-10-03T15:53 SEARCH london_breakout_au variant=london_breakout_au@v1 search=S-0095: IS 2021-04-01..2024-09-30, OOS ..2026-04-01, 2 tracks
 - 2026-10-03T16:01 REFUSED london_breakout_au variant=london_breakout_au@v1 search=S-0095: no finding: best +adx_min: d +0.05R < 0.10 p=0.0251 (27 tried in the family)
+- 2026-10-06T04:28 SEARCH index_orb variant=index_orb@v1 search=S-0096: IS 2021-04-01..2024-09-30, OOS ..2026-04-01, 1 tracks
 
 ## Out of sample
 
