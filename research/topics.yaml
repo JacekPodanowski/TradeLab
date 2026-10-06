@@ -13,8 +13,22 @@
 # GitHub repos first (owner, 2026-10-05): repos with code and published results are the top source.
 
 topics:
+  # Costs first (owner, 2026-10-06): our cost model must not be one broker's, since live money may go to another
+  # broker with better spreads. The answer sets config/costs.yaml to a conservative figure across good brokers.
+  - id: broker-costs-comparison
+    topic: "Compare the real trading costs of reputable CFD brokers for our symbols: XAUUSD, XAGUSD, NAS100 (US Tech 100), US500, GER40 (DAX), EURUSD, GBPUSD, USDJPY, AUDUSD, USDCAD, BTCUSD, ETHUSD and WTI oil (XTIUSD). Brokers: IC Markets (Raw/cTrader), Pepperstone (Razor), FP Markets (Raw), Tickmill (Raw), Darwinex, Interactive Brokers, IG, Fusion Markets, Vantage, OANDA, and any other well-regulated ECN broker. Per broker and symbol: the typical and the peak spread (and when it peaks: rollover, the open, news), the commission per round trip, the overnight swap long and short (and its triple day), and any published slippage or execution statistics"
+    searches: 40
+    focus: "Numbers from the brokers' own published pages (spread tables, average-spread statistics, swap tables, execution-quality reports) and independent measurements (e.g. comparison sites that log live spreads), each with its date; say which are typical, average or minimum; the cost in price units per one unit of the symbol, so they compare directly; flag symbols a broker doesn't offer"
+    where: "broker websites (spreads, swaps, execution reports), ForexBrokers.com and similar comparisons, Myfxbook/FXBlue spread logs, cTrader and MT5 symbol specs pages, Reddit r/Forex and r/algotrading broker threads"
+
+  - id: best-broker-for-automated-trading
+    topic: "Which broker is best for a small automated trading system run by a private trader living in the EU (Poland)? Any broker that accepts EU residents counts, EU-regulated or not, and US brokers too (futures or spot instead of CFDs if that is what they offer)? What we need: an API our own Python trading app can drive unattended, 24/7 (any kind: REST, WebSocket, FIX, cTrader Open API, MT5 through its Python package or a bridge; we adapt our app to it, so the API's type doesn't matter, only that it works well), the lowest all-in costs (spread, commission, swap, slippage) on our symbols (gold, silver, NAS100, US500, DAX, EURUSD, GBPUSD, USDJPY, AUDUSD, USDCAD, BTC, ETH, WTI oil), and safety: tier-1 regulation (FCA, CySEC/EU, ASIC), segregated funds, negative-balance protection, a good record on withdrawals. Make a ranked list of the best 8-10 with each one's pros and cons, and say which one you would pick for us and why"
+    searches: 30
+    focus: "Per broker: which API(s) a program can use without a desktop terminal, and their limits (rate limits, reconnects, server-side stop and take-profit, stop and limit entries, M1 history through the API, a demo account on the same API, hedging); all-in costs for our symbols (link to broker-costs-comparison's numbers where it has them); minimum position size (0.01 lot); rules on automated trading or scalping; whether EU residents are accepted (and under which entity and regulator: ESMA leverage limits, or not), account currency, platform or data fees; execution quality (reported slippage, stop fills); known problems from user reports"
+    where: "broker websites (API docs, legal pages), cTrader's broker list (ctrader.com), ForexBrokers.com, BrokerChooser, regulators' registers (FCA, CySEC, KNF warnings), Reddit r/algotrading and r/Forex, Trustpilot / ForexPeaceArmy patterns"
+
   # Strategy databases first (owner, 2026-10-06): trading platforms' public libraries hold thousands of
-  # strategies with rules and often a backtest; GitHub is for technical tools. Each scan: our 7 symbols only,
+  # strategies with rules and often a backtest; GitHub is for technical tools. Each scan: our symbols only (control/symbols.yaml),
   # any timeframe from M15 to monthly (slow H1, H4, D1, weekly and monthly strategies are as welcome as intraday ones), rules exact enough to code, any published numbers (period, trades, costs); skip what
   # knowledge/failed.md lists unless the rule differs.
   - id: tv-strategy-library-indices-gold
@@ -24,13 +38,13 @@ topics:
     where: "tradingview.com/scripts filtered by strategy and symbol; TradingView ideas linking open strategies; fetch a script page with format=html: the Strategy Tester report (period, trades, PF, commission, slippage, calc_on_every_tick) sits in the raw HTML as reportData, the markdown render drops it"
 
   - id: tv-slow-timeframe-strategies
-    topic: "TradingView, MQL5 CodeBase and QuantConnect strategies on slow timeframes (H4, daily, weekly, monthly) for our 7 symbols: trend following, momentum, breakout of N-day highs, seasonality and calendar rules, mean reversion on daily closes. Per strategy: exact rules, timeframe, hold time, trades per year, and the published numbers with costs"
+    topic: "TradingView, MQL5 CodeBase and QuantConnect strategies on slow timeframes (H4, daily, weekly, monthly) for our symbols: trend following, momentum, breakout of N-day highs, seasonality and calendar rules, mean reversion on daily closes. Per strategy: exact rules, timeframe, hold time, trades per year, and the published numbers with costs"
     searches: 25
     focus: "Few trades a year is fine (owner, 2026-10-06: slow timeframes welcome); rules exact enough to code on our engine (H4 trading with D1 context); a report of 10+ years or 100+ trades with commission and slippage set first"
     where: "tradingview.com/scripts (strategies, daily/weekly), mql5.com/en/code, quantconnect.com/research and forum"
 
   - id: broker-platform-strategy-libraries
-    topic: "Scan the strategy libraries of trading platforms other than TradingView: MQL5 CodeBase and Market (free EAs with backtests), cTrader's cBot library (ctrader.com/algos), ProRealCode's library, NinjaTrader ecosystem, QuantConnect's strategy library and Darwinex/Myfxbook public systems. Which strategies on our 7 symbols publish rules and long backtests or live track records?"
+    topic: "Scan the strategy libraries of trading platforms other than TradingView: MQL5 CodeBase and Market (free EAs with backtests), cTrader's cBot library (ctrader.com/algos), ProRealCode's library, NinjaTrader ecosystem, QuantConnect's strategy library and Darwinex/Myfxbook public systems. Which strategies on our symbols publish rules and long backtests or live track records?"
     searches: 30
     focus: "Per strategy: the platform, link, rules, symbol and timeframe, the published result (period, trades, PF, costs or live record length); free open code first"
 
