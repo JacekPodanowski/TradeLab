@@ -1,0 +1,25 @@
+formation: "1"
+id: trend_crash_rebound
+name: A fall with a volatility spike rebounds (trend followers' crash)
+kind: reversal
+source:
+  type: paper
+  ref: "Daniel, K. & Moskowitz, T. (2016), Momentum crashes, Journal of Financial Economics 122(2); knowledge K-trends-005"
+  link: https://doi.org/10.1016/j.jfineco.2015.12.002
+  summary: >
+    Momentum strategies crash in rebounds that follow a market fall during high volatility: the losers bounce
+    hard. On our bars: after a sharp 20-day fall with short-term volatility spiking, price rebounds.
+description: >
+  On a daily close, price is more than 2 ATR below its close 20 trading days earlier and the 5-day ATR is over
+  1.5 times the 60-day ATR. Claim: a long rebounds by 1 ATR within 10 trading days.
+market:
+  symbols: [NAS100, XAUUSD, XTIUSD, BTCUSD, EURUSD, GBPUSD, USDJPY]
+  timeframes: [D1]
+indicators:
+  atr:      {fn: atr, length: 14}
+  atr_fast: {fn: atr, length: 5}
+  atr_slow: {fn: atr, length: 60}
+detect:
+  long: "close < close[20] - 2 * atr and atr_fast > 1.5 * atr_slow"
+claim: {horizon_bars: 10, direction: with, move_atr: 1.0}
+status: untested

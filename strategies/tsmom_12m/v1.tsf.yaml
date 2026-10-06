@@ -1,0 +1,62 @@
+tsf: "1.1"
+
+meta:
+  id: tsmom_12m
+  version: 1
+  name: 12-month time-series momentum, monthly
+  author: manager
+  created: 2026-10-06
+  scope: {type: general}
+  description: >
+    [GENERAL] Works on: all 7 symbols. On the last trading day of each month, go long when the close is above
+    the close 12 months (252 trading days) earlier, short when below; hold about four weeks, a 3-ATR daily stop.
+    Hypothesis: 1-12-month trends continue (time-series momentum: Moskowitz, Ooi & Pedersen 2012, J. Financial
+    Economics 104(2), 58 futures 1965-2009; Hurst, Ooi & Pedersen 2017, a century of evidence), and CTA returns
+    are mostly this signal. Low turnover: 12 trades a year a symbol, so spread costs barely matter; the swaps of
+    ~20 nights a trade are charged. Tests knowledge K-trends-001 and K-algo-006.
+  tags: [trend, momentum, monthly, low-turnover]
+  lineage: {parent: null, origin: lab, changes: []}
+
+market:
+  symbols: [XAUUSD, NAS100, EURUSD, GBPUSD, USDJPY, BTCUSD, XTIUSD]
+  timeframes: [H4]               # D1 can't be traded: the last H4 bar of the trading day (17:00 New York)
+  context_timeframes: [D1]
+
+session:
+  timezone: America/New_York
+  days: [mon, tue, wed, thu, fri, sat, sun]
+  flatten: {before_weekend: false}
+  max_hold: "27d"
+
+params:
+  lookback: 252
+  sl_atr: 3.0
+
+indicators:
+  atr_d: {fn: atr, length: 14, tf: D1}
+  day:   {fn: sma, length: 1, tf: D1}          # the daily close
+
+filters:
+  - {name: month_end, when: "trading_days_to_month_end() == 0 and time_is(\"17:00\")"}
+
+open:
+  long:  {trigger: "close > day[$lookback]", order: {type: market}}
+  short: {trigger: "close < day[$lookback]", order: {type: market}}
+  max_per_day: 1
+  one_position: true
+
+close:
+  stop_loss: {price: {long: "close - $sl_atr * atr_d", short: "close + $sl_atr * atr_d"}}
+
+risk:
+  size: default
+
+requirements:
+  history_bars: {D1: 270}          # 12 months of daily closes before the first decision
+
+evolution:
+  tune:
+    lookback: {choices: [63, 126, 252]}
+    sl_atr:   {min: 2.0, max: 5.0, step: 0.5}
+  max_changes_per_version: 1
+  objective: expectancy_r

@@ -1,0 +1,27 @@
+formation: "1"
+id: pdh_pdl_break_continuation
+name: A first close beyond yesterday's high or low runs on (stop cascade)
+kind: continuation
+source:
+  type: paper
+  ref: "Osler, C. (2005), Stop-loss orders and price cascades in currency markets, J. Int. Money and Finance 24(2); knowledge K-algo-005"
+  link: https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr150.pdf
+  summary: >
+    Stop orders cluster just beyond obvious levels; when price breaks through, the triggered stops push it
+    further than a normal move (FX order data 1999-2000, the effect lasting about 2 hours). Krüger (2026, 15 CFD
+    markets) found first touches of prior-day highs and lows no better than placebo levels after costs: this
+    tests the cascade claim on our bars.
+description: >
+  On M15, the first close above the previous trading day's high (long) or below its low (short), not more than
+  half an ATR beyond it (a fresh break, not a gap). Claim: price runs on by 1 ATR within 4 hours.
+market:
+  symbols: [XAUUSD, NAS100, EURUSD, GBPUSD, USDJPY, XTIUSD, BTCUSD]
+  timeframes: [M15]
+indicators:
+  atr: {fn: atr, length: 14}
+  pd:  {fn: prev_day}
+detect:
+  long:  "close > pd.high and close[1] <= pd.high and close - pd.high < 0.5 * atr"
+  short: "close < pd.low and close[1] >= pd.low and pd.low - close < 0.5 * atr"
+claim: {horizon: "4h", direction: with, move_atr: 1.0}
+status: untested

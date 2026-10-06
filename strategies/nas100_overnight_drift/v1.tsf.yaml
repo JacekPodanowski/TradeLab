@@ -1,0 +1,58 @@
+tsf: "1.0"
+
+meta:
+  id: nas100_overnight_drift
+  version: 1
+  name: NAS100 overnight drift (close to open)
+  author: manager
+  created: 2026-10-06
+  scope: {type: general}
+  description: >
+    [GENERAL] Works on: NAS100. Long at the 16:00 New York cash close, out at 09:00 the next morning, before
+    the open. Hypothesis: US equity index returns come almost entirely overnight, while the cash session is
+    flat or reverses (Lou, Polk & Skouras 2019, A tug of war: overnight versus intraday expected returns, J.
+    Financial Economics 134(1); Kelly & Clark 2011 for index ETFs). Costs: one spread and one night's swap a
+    trade, about 250 trades a year. Tests knowledge K-indices-001 (its overnight half).
+  tags: [seasonality, overnight, indices]
+  lineage: {parent: null, origin: lab, changes: []}
+
+market:
+  symbols: [NAS100]
+  timeframes: [M30]
+  context_timeframes: [D1]
+
+session:
+  timezone: America/New_York
+  entry_windows: [["15:30", "16:00"]]
+  flatten: {before_weekend: true}
+  max_hold: "18h"
+
+params:
+  sl_atr: 1.0
+
+indicators:
+  atr_d:  {fn: atr, length: 14, tf: D1}
+  sma200: {fn: sma, length: 200, tf: D1}
+
+filters:
+  - {name: at_close, when: time_is("15:30")}
+
+open:
+  long: {trigger: "close > 0", order: {type: market}}
+  max_per_day: 1
+  one_position: true
+
+close:
+  stop_loss: {price: {long: "close - $sl_atr * atr_d"}}
+  exit_when: {long: "time_is(\"09:00\")"}
+
+risk:
+  size: default
+
+evolution:
+  tune:
+    sl_atr: {min: 0.5, max: 2.0, step: 0.25}
+  optional_filters:
+    - {name: uptrend, when: "close > sma200", side: long}
+  max_changes_per_version: 1
+  objective: expectancy_r

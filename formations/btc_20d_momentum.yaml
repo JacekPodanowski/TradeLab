@@ -1,0 +1,24 @@
+formation: "1"
+id: btc_20d_momentum
+name: Bitcoin's 4-week trend continues for two more weeks
+kind: continuation
+source:
+  type: paper
+  ref: "Liu, Y. & Tsyvinski, A. (2021), Risks and Returns of Cryptocurrency, Review of Financial Studies 34(6); knowledge K-crypto-002"
+  link: https://doi.org/10.1093/rfs/hhaa113
+  summary: >
+    Cryptocurrency returns show time-series momentum at 1-4 week horizons (weekly data 2011-2018): a coin that
+    rose over the past weeks tends to keep rising over the next ones.
+description: >
+  Every Friday's daily close on BTCUSD: long when the close is above the close 20 trading days earlier, short
+  when below. Claim: the move goes on by 1 daily ATR within 10 trading days.
+market:
+  symbols: [BTCUSD]
+  timeframes: [D1]
+indicators:
+  atr: {fn: atr, length: 14}
+detect:
+  long:  "weekday_in(fri, fri) and close > close[20]"
+  short: "weekday_in(fri, fri) and close < close[20]"
+claim: {horizon_bars: 10, direction: with, move_atr: 1.0}
+status: untested
