@@ -10,9 +10,10 @@ How markets really behave, as **short rules we can test on our data**. Three fil
 
 ## The rule: everything is testable
 
-- **Every rule names its test**: a market claim `**Tested by:** formation <id>` or `strategy <family>`; a fact our tools are built on (fills, swaps, the trading day) `test <test_name>` (the unit test that applies it) or `audit A-nn` (measured through research/TOOLS_AUDIT.md); `nothing yet: test being built (PLAN.md)` only for the run in which its test is being written. A rule that can't be tested on our data doesn't go in at all (a reason not to trade can be tested too: a formation whose claim is "no edge"); a design heuristic belongs in MANAGER.md's task 3, not here.
+- **Every rule names its test**: a market claim `**Tested by:** formation <id>`, `strategy <family>` or `job <id>` (a research job in control/jobs/; its file's path works too, `*` allowed); a fact our tools are built on (fills, swaps, the trading day) `test <test_name>` (the unit test that applies it) or `audit A-nn` (measured through research/TOOLS_AUDIT.md); `nothing yet: test being built (PLAN.md)` only for the run in which its test is being written. A rule that can't be tested on our data doesn't go in at all (a reason not to trade can be tested too: a formation whose claim is "no edge"); a design heuristic belongs in MANAGER.md's task 3, not here.
 - **Proven** (its full text moves from under_test.md to compendium.md's Proven): a formation `confirmed` (event study, FDR over every test, after costs), or a strategy whose Lab backfill over 3 years or more has ≥ 100 trades and a 90% interval of R per trade wholly above 0 after costs (results/BACKFILL.md; 5Y and 10Y must agree where they ran). The holdout exam comes before real money, not before the compendium.
 - **Failed** (one line in failed.md, the rule leaves under_test.md): its formation is `rejected` or its strategy is archived (CLAUDE.md task F). Before that, the Manager checks why it failed and whether a fix exists (MANAGER.md, task 1).
+- **Results come in by themselves** (owner, 2026-10-06): when a research job is answered or a formation gets its verdict, the Lab writes one line under the `Tested by` line of every rule that names it, `**Result (job placebo-orb, 2026-10-07):** <the answer in one line> → results/jobs/placebo-orb.md`, replacing that test's earlier line (`knowledge.record_result`; the Lab publishes knowledge/). Moving the rule is still a decision (MANAGER.md task 1).
 - **Under test**: everything else. It stays in under_test.md, under its topic's heading, with its `Tested by` line; `tradelab knowledge check` lists every rule under test with its tests' state (no list is kept by hand).
 
 
@@ -24,7 +25,8 @@ How markets really behave, as **short rules we can test on our data**. Three fil
 **Applies to:** markets, timeframes, conditions.
 **Source:** Author (year), title, link; or a forum post, a blog, a video: any lead is welcome. Summary of the evidence.
 **Evidence:** paper | practitioner | forum | tested by us
-**Tested by:** formation <id> | strategy <family> | test <test_name> | audit A-nn
+**Tested by:** formation <id> | strategy <family> | job <id> | test <test_name> | audit A-nn
+**Result (formation <id>, 2026-10-07):** written by the Lab when the test answers (one line per test, the latest)
 **Use:** how we use it: a filter, a strategy idea, or what not to trade.
 ```
 
