@@ -81,4 +81,4 @@ def test_the_formationer_backtests_its_tracks_one_after_another_and_reports_its_
     finally:
         progress.end()
     assert called == ["EURUSD", "GBPUSD"] and bt["rs"] == [0.5, -0.2] * 2
-    assert shares == [0.6, 1.0]                                  # the second half of the test: 3 and 4 of 4 tracks
+    assert shares == [0.7, 1.0]                                  # the second half of the test: 3 and 4 of 4 tracks (10% steps)

@@ -31,7 +31,8 @@
 
 The research tools of Phase 3 are built and ran their first full passes on the Lab (2026-10-01/02): no tuned version, no confirmed formation. On 2026-10-02 the owner lowered the evolver's bar to +0.10R a trade and approved better formation testing and safe research improvements; the cloud session built them (History) and merged them into `main`, and the Lab runs them by itself: the evolver searches every family again, the Formationer re-tests its edges with the cost-aware stop, the bar check writes results/DATA.md. Their results are read (History, 2026-10-05): nothing passed; the Manager's routine now reads the Lab's results every run (MANAGER.md). Tasks that need the PC go under Local agent. `data/` stays on the PC; what a cloud task needs comes as a summary in `results/` (GITHUB.md §5).
 
-### Local agent
+### Local agent · WORKING
+Status: T-60 first (today's NAS100 fill), then T-58, T-62, T-59.
 
 `You are the local agent: do every task under "Local agent" in TODO.md, following CLAUDE.md. You have the Lab's data, Docker and the Trader; the cloud session wrote the code.`
 
@@ -43,7 +44,8 @@ The Trader runs the fresh-quote fix since 2026-10-06 06:41 UTC (T-53). After the
 #### Watch the new research scheduler on the Lab for an hour (T-62)
 The research service now runs one scheduler over 6 worker processes (T-61, docs/CORES.md; the 6th core added the same day). On `main`: check `results/LAB.md` shows research and the dashboard on the newest commit (both restart by themselves on new code), then watch the Research page's Cores card for an hour of normal research. Passing: a core shows "helping <lane>" only while its own lane's next list is empty; never more than 6 tasks at once; every lane with work has its own core working; a new task appears within ~2 s without reloading; the bars move in 20% steps. Then Sleep 1 h on the panel: within ~10 min every core shows its stopped task grey with a zzz, `docker top tradelab-research` shows one python process (the workers ended), `WebHarvester/paused` exists; Wake now: the stopped tasks resume (a backfill cell `paused` → done with the same numbers as before). Report what you saw here; problems become a task. **Files:** none. Small.
 
-### Agent 1
+### Agent 1 · WORKING
+Status: taken by the local agent session (T-58, then T-59).
 
 `You are Agent 1: do every task assigned to you in TODO.md, following CLAUDE.md.`
 
@@ -67,6 +69,7 @@ Build what the research shows better into `sr_levels` / `structure`, each tested
 
 ## History
 
+2026-10-06 · Run formation tests side by side on free cores · SMALL · DONE (owner asked) · they ran one at a time (one task offered, the lock taken per test, `exclusive`): now every free core takes one; a running test counts as never tested (p = 1) in the others' FDR correction, so side by side is only stricter; a formation and its inverse never run together; the lock is held while any test runs (formations.run.queue, FormationsPlanner); the one-at-a-time display and estimate are gone
 2026-10-06 · Show waiting formation tests and time them one at a time · SMALL · DONE (owner asked) · the Cores card counted 5 tasks but showed 1: formation tests run one at a time, so the 4 waiting ones now show under the formations core, and the finish estimate no longer spreads their work over 6 cores (Planner.serial, Planner.queued)
 2026-10-06 · Manager run: the free inbox into strategies and tests · SMALL · DONE (owner asked) · 14 inbox files reviewed, sources checked: strategies nas100_quiet_drift (the JPN225 Quiet Drift EA, owner-marked; new indicator `tod_mean`) and fx_ema_cross_daily_trend (MIT repo replication), formations camarilla_h3_l3_fade/h4_l4_breakout (both rejected by the Lab the same day), filter job orb-research-filters (nothing passes; wide CPR and pd_cleared lean better for index_orb), audit A-30; 12 topics done, 1 new
 2026-10-06 · Fix the Formationer's inverse and tie rule (study 4) · SMALL · DONE (owner asked) · study 3 negated the excess for the inverse and counted every bar touching stop and target as the stop: on real data the oil EIA 'reversal' (q 0.000) was that artefact (inverse measured -0.17 R, with M1 ties -0.00 R); now the inverse is measured on its own and ties are settled on M1; every formation is re-tested by itself; btc_20d_momentum fixed (its Saturday detection sat outside a mon-fri session: 0 events)

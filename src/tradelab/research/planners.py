@@ -59,7 +59,6 @@ class Planner:
         self.inflight: dict[str, Task] = {}
         self.why_idle: str | None = None
         self.left, self.left_work = 0, 0.0
-        self.queued: list[str] = []                      # titles of tasks it can't offer yet (they wait their turn)
 
     def count(self, weights) -> None:
         """The queue's size: `weights` = one weight per task still queued."""
@@ -196,36 +195,42 @@ class BackfillPlanner(Planner):
             self.bf.reset(task.meta["cell"], keep_dates=checkpoint is not None)
 
 
-# ---------------- formations: one test per task ----------------
+# ---------------- formations: one test per task, several side by side ----------------
 class FormationsPlanner(Planner):
+    """Formation tests side by side on any free core (owner, 2026-10-06; they ran one at a time before): each test's
+    FDR trial is recorded by its worker, and a test still running counts as never tested (p = 1) in the others' BH
+    correction, so parallel tests can only make it stricter; the verdicts, reports and index are written here, one
+    at a time. A formation and its written inverse never run together (one rewrites the other). The Formationer's
+    lock (data/formations/step.lock: a shell's `tradelab formations step` waits) is held while any test runs."""
     lane = "formations"
-    serial = True                                       # one test at a time: the finish estimate can't spread it
+
+    def __init__(self, root: Path, data: Path):
+        super().__init__(root, data)
+        self.holding = False                             # this planner holds data/formations/step.lock
 
     def refresh(self, now: datetime) -> None:
         from ..formations import run as frun
-        up = [t for t in frun.upcoming(self.root, 10 ** 6) if not set(t.split()) & set(self.inflight)]
-        self.queued = up[:3]                                     # shown under the formations core while one runs
-        if self.inflight:
-            self.count([1.0] * len(up))
-            return
-        self.count([1.0] * len(up))
+        busy = {frun.base_id(k) for k in self.inflight}
+        due = [(p, t) for p, t in frun.queue(self.root) if p.stem not in self.inflight]
+        self.count([1.0] * len(due))
         lock = frun._lock(self.data)
-        if lock.exists() and not frun.lock_stale(lock):
+        if not self.holding and lock.exists() and not frun.lock_stale(lock):
             self.tasks, self.why_idle = [], "a shell's Formationer step holds data/formations/step.lock"
             return
-        path = frun.pick(self.root)
-        if path is None:
-            self.tasks, self.why_idle = [], "every formation has a verdict"
-            return
-        nxt = frun.upcoming(self.root, 1)
-        self.tasks = [Task(self.lane, path.stem, nxt[0] if nxt else f"test {path.stem}", frun.task, (),
-                           kind="formations", exclusive=True, meta={"path": path})]
-        self.why_idle = None
+        free = [(p, t) for p, t in due if frun.base_id(p.stem) not in busy]
+        self.tasks = [Task(self.lane, p.stem, t, frun.task, (), kind="formations", meta={"path": p})
+                      for p, t in free[:SHOWN]]
+        self.why_idle = None if self.tasks or self.inflight else (
+            "the formations left wait for their inverse's test to end" if due else "every formation has a verdict")
 
     def started(self, task: Task) -> None:
         from ..formations import run as frun
-        if not frun.take_lock(self.data):
-            raise RuntimeError("another Formationer step holds the lock")
+        if any(frun.base_id(k) == frun.base_id(task.key) for k in self.inflight):
+            raise RuntimeError("its original or inverse is being tested")
+        if not self.holding:
+            if not frun.take_lock(self.data):
+                raise RuntimeError("another Formationer step holds the lock")
+            self.holding = True
         path = task.meta["path"]
         try:
             task.meta["prev"] = frun.begin(path)
@@ -235,9 +240,16 @@ class FormationsPlanner(Planner):
             task.args = (str(self.root), str(self.data), str(path), now.isoformat(), frun.PERIOD,
                          self.checkpoint(task.meta["ckey"]))
         except Exception:
-            frun.release_lock(self.data)
+            self._release()
             raise
         super().started(task)
+
+    def _release(self) -> None:
+        """The lock goes once no test of this lane runs any more."""
+        from ..formations import run as frun
+        if self.holding and not self.inflight:
+            frun.release_lock(self.data)
+            self.holding = False
 
     def record(self, task: Task, status: str, value, secs: float) -> str:
         from ..formations import run as frun
@@ -245,7 +257,7 @@ class FormationsPlanner(Planner):
             out = value if status == "ok" else {"kind": "error", "error": str(value)[:300]}
             return frun.apply(self.root, self.data, task.meta["path"], out)
         finally:
-            frun.release_lock(self.data)
+            self._release()
 
     def cancelled(self, task: Task, checkpoint: dict | None = None) -> None:
         from ..formations import run as frun
@@ -254,7 +266,7 @@ class FormationsPlanner(Planner):
             if "prev" in task.meta:
                 frun.restore(task.meta["path"], task.meta["prev"])
         finally:
-            frun.release_lock(self.data)
+            self._release()
 
 
 # ---------------- evolver: one task per backtest unit ----------------

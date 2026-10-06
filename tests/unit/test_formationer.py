@@ -471,3 +471,31 @@ def test_a_test_that_errored_is_tried_again_the_next_day(root):
 def test_upcoming_lists_the_next_tests_in_pick_order(root):
     assert frun.upcoming(root) == ["test noise_up_bar", "test planted_rise"]
     assert frun.upcoming(root, 1) == ["test noise_up_bar"]
+
+
+def test_the_research_service_runs_several_formation_tests_side_by_side(root):
+    """Owner, 2026-10-06: free cores take formation tests at once (they ran one at a time); a formation and its
+    inverse never together; the lock is held while any runs."""
+    from tradelab.research.planners import FormationsPlanner
+    twin = formation("planted_rise_inverse", 'time_is("10:00")', "M15", "1h")   # shares its original's base id
+    (root / "formations" / "planted_rise_inverse.yaml").write_text(yaml.safe_dump(twin, sort_keys=False), encoding="utf-8")
+    data = root / "data"
+    p = FormationsPlanner(root, data)
+    p.refresh(NOW)
+    assert [t.key for t in p.tasks] == ["noise_up_bar", "planted_rise", "planted_rise_inverse"]
+    assert not any(t.exclusive for t in p.tasks) and p.left == 3
+    a, b = p.next(2)
+    p.started(a)
+    p.started(b)                                                     # two at once
+    assert frun._lock(data).exists() and set(p.inflight) == {"noise_up_bar", "planted_rise"}
+    p.refresh(NOW)
+    assert p.tasks == [] and p.left == 1                             # the inverse waits for its original
+    twin_task = type(a)(a.lane, "planted_rise_inverse", "t", a.fn, (), kind="formations",
+                        meta={"path": root / "formations" / "planted_rise_inverse.yaml"})
+    with pytest.raises(RuntimeError):
+        p.started(twin_task)                                         # refused even if a stale list offered it
+    p.done(a, "error", "boom", 1.0)
+    assert frun._lock(data).exists()                                 # b still runs
+    p.done(b, "error", "boom", 1.0)
+    assert not frun._lock(data).exists()
+    assert yaml.safe_load((root / "formations" / "noise_up_bar.yaml").read_text())["status"] == "needs_more_data"
