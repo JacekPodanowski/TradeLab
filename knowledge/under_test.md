@@ -40,6 +40,7 @@ comes in only with its test (knowledge/README.md).
 **Source:** practitioner (Dow theory, market-structure trading; Elder's triple screen, 1985); no published out-of-sample evidence on our markets yet (research topics trend-detection-market-structure, multi-timeframe-trend-alignment-evidence).
 **Evidence:** practitioner.
 **Tested by:** formation structure_bos_with_daily_trend (untested); as a filter on our families: control/jobs/levels-trend-filters-*.yaml
+**Result (job levels-trend-filters-others, 2026-10-06):** us_open_orb@v1 base 5Y: -0.141 ±0.084R/tr, 1773 trades; us_open_orb@v1 +trend_h4 5Y: -0.176 ±0.118R/tr, 885 trades; us_open_orb@v1 -trend_h4 5Y: -0.106 ±0.120R/tr, 888 trades; us_open_orb@v1 +trend_d1 5Y: -0.156 ±0.119R/tr, 880 trades; us_open_orb@v1 -trend_d1 5Y: -0.127 ±0.119R/tr, 894 trades; us_open_orb@v1 +room_h1 5Y: -0.108 ±0.148R/tr, 660 trades; … 22 more → results/jobs/levels-trend-filters-others.md
 **Result (formation structure_bos_with_daily_trend, 2026-10-06):** rejected: no edge: excess -0.01 R, 90% CI top +0.01 < 0.1; as a trade -0.13R after costs on 13938 → results/formations/structure_bos_with_daily_trend.md
 **Use:** the structure detector as the trend filter that replaces the EMA filters that failed (PLAN direction 3).
 
