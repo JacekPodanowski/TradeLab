@@ -1,21 +1,23 @@
-# SUMMARY 2026-10-05 W41 | DEMO | eq 998,864 (-0.11% 7d, -1,136 since start; base 1,000,000 demo) | open risk 0.03% | up 76.9%
+# SUMMARY 2026-10-06 W41 | DEMO | eq 998,667 (-0.13% 7d, -1,333 since start; base 1,000,000 demo) | open risk 0.00% | up 53.6%
 LEGEND N=trades WR=win% E=avg R/trade CI=90% CI of E, clustered by exit day PF=profit factor DD=max DD in R
        E30=last 30 trades cost=spread+slippage+commission in R ★=champion ◆=challenger ✕=retired v=verdict (FAV/AVOID/OPEN; n<100: none yet)
 
 ## LEADERBOARD (live demo, sorted by E, N≥10)
 |variant|st|N|WR|E|CI|PF|DD|E30|cost R|v|
-|ema_pullback@v1|✕|14|43|+0.08|-0.57..+0.74|1.2|-5.2|-|0.05|n<100|
+|ema_pullback@v1|✕|15|40|-0.01|-0.59..+0.58|1.0|-5.2|-|0.05|n<100|
 |rsi2_reversion@v1|✕|23|61|-0.01|-0.24..+0.23|1.0|-4.2|-|0.05|n<100|
-|supertrend_adx@v1|✕|11|36|-0.25|-1.52..+1.01|0.4|-4.9|-|0.01|n<100|
-(N<10: 6 variants hidden → data/variants.csv)
+|supertrend_adx@v1|✕|12|33|-0.24|-1.13..+0.66|0.4|-4.9|-|0.01|n<100|
+|donchian_trend@v1|✕|10|10|-0.71|-1.31..-0.12|0.1|-7.1|-|0.02|n<100|
+(N<10: 5 variants hidden → data/variants.csv)
 
 ## FLAGS
 |code|item|detail|
 |W-SLIP|NAS100|slippage 6.8077 avg (13.6x the cost model)|
+|E-GAP|10-05 18:18|offline 9h58m, 0 positions, none|
 
 ## COSTS (recorded vs config/costs.yaml, price units; slippage last 30 days)
 |symbol|N|spread|model|x|slip|model|cost R|
-|BTCUSD|9|5|20|0.2x|1.4922|10|0.02|
+|BTCUSD|12|5|20|0.2x|0.62667|10|0.01|
 |EURUSD|13|1e-05|2e-05|0.5x|3.1538e-05|2e-05|0.05|
 |GBPUSD|9|2e-05|4e-05|0.5x|5.5556e-06|3e-05|0.05|
 |NAS100|13|0.9|1|0.9x|6.8077|0.5|0.06|
@@ -23,7 +25,7 @@ LEGEND N=trades WR=win% E=avg R/trade CI=90% CI of E, clustered by exit day PF=p
 |XAUUSD|10|0.06|0.15|0.4x|-0.288|0.1|0.01|
 |XTIUSD|13|0.02|0.03|0.7x|0.0038462|0.02|0.02|
 
-## BACKTESTS (backfill before the holdout; 182 cells; best 8 / worst 4 by E, N≥30; iid CI)
+## BACKTESTS (backfill before the holdout; 187 cells; best 8 / worst 4 by E, N≥30; iid CI)
 |variant|track|period|N|E|CI|PF|DD|v|
 |squeeze_breakout@v1|NAS100@H1|3Y|45|+0.22|-0.08..+0.52|1.5|-7.7|n<100|
 |squeeze_breakout@v1|XTIUSD@H1|3Y|64|+0.20|-0.02..+0.43|1.6|-4.6|n<100|
@@ -84,4 +86,4 @@ Held last run:
 - decide.evolver_finding.online_fdr.alpha: 0 forward outcomes since the last move (needs 10)
 
 ## ACCOUNT 7d
-trades 74 | E -0.17 | P/L -1,110 | best day +2.3R | worst -10.3R | gaps 73 (total 24h23m) | errors 55 (see HEALTH)
+trades 77 | E -0.20 | P/L -1,333 | best day +2.3R | worst -10.3R | gaps 75 (total 75h25m) | errors 60 (see HEALTH)

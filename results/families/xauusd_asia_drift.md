@@ -20,3 +20,4 @@
 |variant|track|period|N|E|CI|PF|v|
 |xauusd_asia_drift@v1|XAUUSD@M15|1Y|256|+0.10|-0.03..+0.23|1.2|OPEN|
 |xauusd_asia_drift@v1|XAUUSD@M15|3Y|771|+0.03|-0.04..+0.10|1.1|OPEN|
+|xauusd_asia_drift@v1|XAUUSD@M15|5Y|1286|-0.01|-0.06..+0.05|1.0|OPEN|

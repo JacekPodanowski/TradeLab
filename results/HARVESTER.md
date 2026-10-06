@@ -2,13 +2,13 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** running `github-gold-fx-intraday-repos` since 2026-10-05T17:39:32Z
+**Agent:** running `github-placebo-and-plateau-code` since 2026-10-05T18:12:45Z
 
 | topic | state |
 |---|---|
 | `github-session-open-repos` | result in research/inbox/free/github-session-open-repos.md (2026-10-05) · 21 searches of about 25 |
-| `github-gold-fx-intraday-repos` | running |
-| `github-placebo-and-plateau-code` | queued |
+| `github-gold-fx-intraday-repos` | result in research/inbox/free/github-gold-fx-intraday-repos.md (2026-10-05) · 0 searches of about 25 |
+| `github-placebo-and-plateau-code` | running |
 | `validatedstrategies-orb-placebo` | queued |
 | `repo-purged-cv` | queued |
 | `repo-backtest-overfit` | queued |
