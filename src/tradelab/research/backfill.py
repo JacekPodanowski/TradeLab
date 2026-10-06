@@ -385,13 +385,14 @@ class Backfill:
             e = self.state["cells"].get(c.key) or {}
             if s in ("paused", "running"):
                 k = (0, 0)
-            elif s in ("empty", "stale"):
-                k = (1, pr.index(c.row)) if p == 0 and c.row in pr else (2 + p, 0)
+            elif s in ("empty", "stale"):              # a priority row ("Run next", a new version): every waiting
+                k = (1, pr.index(c.row) * len(PERIODS) + p) if c.row in pr else (2 + p, 0)   # cell, shortest first
             elif s == "failed" and self.may_retry(e):
                 k = (6, 0)
             else:
                 continue
-            keyed.append(((self.spare(c), *k), i, c))     # spare cells after all the others, in the same order
+            spare = self.spare(c) and c.row not in pr                # "Run next" means now, not in free time
+            keyed.append(((spare, *k), i, c))             # spare cells after all the others, in the same order
         return [c for _, _, c in sorted(keyed, key=lambda x: (x[0], x[1]))]
 
     # ---------------- running one cell ----------------
@@ -685,7 +686,9 @@ class Backfill:
         q = self.queue(now, cells)
         return {"periods": list(PERIODS), "rows": list(rows.values()), "totals": totals, "cells": len(cells),
                 "engine": self.engine is not None,
-                "next": [c.key for c in q[:5]], "priority": self.state.get("priority", [])}
+                "next": [c.key for c in q[:5]],
+                # the panel's "next" chip: a priority row only while it still has cells waiting
+                "priority": [r for r in self.state.get("priority", []) if r in {c.row for c in q}]}
 
     def cost_change(self, now: datetime | None = None) -> dict:
         """The old cost model's results next to the current ones (T-41, T-43): per version and period, the pooled

@@ -253,10 +253,14 @@ class AnalyzerSource:
     def daily(self, days: int = 30) -> list[dict]:
         return self._doc("daily", [])[-days:]
 
+    def _archived(self) -> set[str]:
+        """Families in strategies/archive/ (archive.py): the panel never shows them."""
+        adir = self.root / "strategies" / "archive"
+        return {d.name for d in adir.iterdir() if d.is_dir()} if adir.is_dir() else set()
+
     def leaderboard(self) -> list[dict]:
         """Live variants only: no retired version, no archived family (strategies/archive/, archive.py)."""
-        adir = self.root / "strategies" / "archive"
-        arch = {d.name for d in adir.iterdir() if d.is_dir()} if adir.is_dir() else set()
+        arch = self._archived()
         rows = [v for v in self._doc("leaderboard", [])
                 if v.get("status") != "retired" and str(v.get("variant", "")).split("@")[0] not in arch]
         return sorted(rows, key=lambda v: v["e"], reverse=True)
@@ -308,7 +312,10 @@ class AnalyzerSource:
                 for p in sorted(rows, key=lambda p: p.get("opened_at") or "", reverse=True)]
 
     def families(self) -> list[dict]:
-        return self._doc("families", [])
+        """The analyzer's families without the archived ones (its table is refreshed every few hours, an archive
+        shows at once)."""
+        arch = self._archived()
+        return [f for f in self._doc("families", []) if f.get("id") not in arch]
 
     def backtests(self) -> dict:
         """{"family@vN": {period: {r, trades, mean_r, ci_r, state}}}: the Lab's backfill grid."""

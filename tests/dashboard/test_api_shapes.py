@@ -167,6 +167,8 @@ def test_the_leaderboard_hides_retired_versions_and_archived_families(tmp_path):
             {"variant": "gone@v1", "e": 0.2, "status": "champion"}]
     (tmp_path / "data" / "analyzer" / "leaderboard.json").write_text(_json.dumps(rows), encoding="utf-8")
     assert [v["variant"] for v in AnalyzerSource(tmp_path).leaderboard()] == ["orb@v1"]
+    (tmp_path / "data" / "analyzer" / "families.json").write_text(_json.dumps([{"id": "orb"}, {"id": "gone"}]))
+    assert [f["id"] for f in AnalyzerSource(tmp_path).families()] == ["orb"]     # the Strategies page too
 
 
 def test_the_managers_review_is_parsed_for_the_overview(tmp_path):

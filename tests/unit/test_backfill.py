@@ -103,6 +103,20 @@ def test_queue_order_1y_then_3y_new_versions_jump(tmp_path):
     assert bf.queue(datetime(2028, 1, 1, tzinfo=UTC), cells) == []
     bf.prioritize("beta@v1")
     assert bf.state["priority"][0] == "beta@v1"
+    assert bf.grid(NOW)["priority"] == []              # every cell done: no "next" chip on the panel
+
+
+def test_run_next_lifts_every_waiting_cell_of_the_row_not_only_its_1y(tmp_path):
+    root = mini_repo(tmp_path, [("alpha", 1), ("beta", 1)])
+    bf = Backfill(root, tmp_path / "data", None)
+    cells = discover(root)
+    for c in cells:
+        if c.period == "1Y":
+            bf.entry(c).update(state="done", period_end=period_range(c.period, NOW)[1].isoformat())
+    bf.prioritize("beta@v1")
+    q = bf.queue(NOW, cells)
+    assert q[0].row == "beta@v1" and q[0].period == "3Y"
+    assert bf.grid(NOW)["priority"] == ["beta@v1"]     # cells still waiting: the chip shows
 
 
 def test_5y_and_10y_run_first_behind_a_promising_3y_the_rest_in_free_time(tmp_path):
