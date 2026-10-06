@@ -23,6 +23,10 @@
   CANCEL_GRACE_S is killed. Then the worker processes end: a sleeping Lab holds no research memory and no CPU.
   Each core keeps showing the task it stopped (`stopped`: the panel greys it with a zzz). A worker that dies (out
   of memory) is started again and its task goes back to its queue.
+- **Tasks left** (`status()["left"]`): every planner counts its whole queue (`left`, `left_work` in years of data,
+  Task.weight); the scheduler learns each lane's seconds per year of data from the tasks that end (`rates`, carried
+  over a restart by research/worker.py) and estimates when everything queued now is done on all the cores. The
+  evolver counts only its current search stage: it searches on by itself after that.
 - **Progress**: a worker reports a task's 20% steps (research/progress.py) over the result queue; `status()` holds
   them with a sequence number `seq` that goes up on every change (the panel's live card asks for it every 2 s).
 """
@@ -43,6 +47,7 @@ log = logging.getLogger("tradelab.research")
 UTC = timezone.utc
 CANCEL_GRACE_S = 600           # a stopped task that hasn't saved its place by then is killed with its worker (a
                                # formation test whose FDR trial is recorded finishes its mini-backtests first)
+RATE_KEEP = 0.8                # a lane's seconds per weight: this much of the old value, the rest from the new task
 ACTIVE_REFRESH_S = 60          # a planner with work looks at its queue again at least this often
 IDLE_REFRESH_S = 300           # a planner with nothing to do looks again after this (owner, 2026-10-06: 5 minutes)
 
@@ -57,6 +62,7 @@ class Task:
     kind: str = ""             # backfill | jobs | evolver | formations | calibrate | datacheck
     exclusive: bool = False    # runs alone in its lane
     spare: bool = False        # free-time work: taken only when no lane has a task that isn't spare
+    weight: float = 1.0        # its work, in years of data for a backtest (the finish estimate)
     measured: bool = True      # reports its progress (False: only its elapsed time is shown)
     meta: dict = field(default_factory=dict)   # the planner's own notes, never sent to a worker
 
@@ -230,6 +236,7 @@ class Scheduler:
         self._tid = 0
         self.last_result: dict | None = None
         self.lane_result: dict[str, dict] = {}
+        self.rates: dict[str, float] = {}                    # lane -> seconds per weight (Task.weight), learned
 
     # ---------------- what is running ----------------
     def running(self) -> list[Slot]:
@@ -336,6 +343,9 @@ class Scheduler:
         except Exception as e:                                 # noqa: BLE001  a broken record never stops the cores
             log.exception("research %s: recording %s failed", task.lane, task.key)
             said = f"failed to record: {type(e).__name__}: {e}"[:300]
+        if status == "ok" and secs > 0 and not task.meta.get("resumed"):
+            r, old = secs / max(task.weight, 1e-6), self.rates.get(task.lane)
+            self.rates[task.lane] = r if old is None else RATE_KEEP * old + (1 - RATE_KEEP) * r
         res = {"kind": task.kind, "lane": task.lane, "id": task.key, "title": task.title,
                "result": said or status, "at": now_iso(), "seconds": round(secs, 1)}
         if task.kind == "backfill":
@@ -515,5 +525,31 @@ class Scheduler:
                              "idle_reason": None if mine or p.tasks else p.why_idle,
                              "last_result": self.lane_result.get(lane)}
         return {"seq": self.seq, "cores": cores, "cores_limit": len(self.slots), "cores_in_use": len(running),
-                "asleep": self.paused, "workers": self.ex is not None,
+                "asleep": self.paused, "workers": self.ex is not None, "left": self.left(),
+                "rates": {k: round(v, 2) for k, v in self.rates.items()},
                 "jobs_running": running, "lanes": by_lane, "last_result": self.last_result}
+
+    def left(self) -> dict:
+        """{tasks, by_lane, eta_s, unknown}: every task still to do (queued and running), and the seconds until all
+        are done on all the cores at the learned rates; `unknown` = lanes with work but no rate yet (eta_s is then a
+        lower bound, None when no lane has a rate)."""
+        by_lane, work, unknown = {}, 0.0, []
+        now = self.clock()
+        for lane, p in self.planners.items():
+            run = [s for s in self.slots if s.task is not None and s.task.lane == lane]
+            n = int(getattr(p, "left", 0)) + len(run)
+            if not n:
+                continue
+            by_lane[lane] = n
+            rate = self.rates.get(lane)
+            if rate is None:
+                unknown.append(lane)
+                continue
+            work += float(getattr(p, "left_work", 0.0)) * rate
+            for s in run:                                    # what a running task still needs
+                need = s.task.weight * rate
+                done = need * s.progress if s.progress is not None else now - s.started
+                work += max(need - done, 0.0)
+        known = len(unknown) < len(by_lane)
+        return {"tasks": sum(by_lane.values()), "by_lane": by_lane, "unknown": unknown,
+                "eta_s": round(work / max(len(self.slots), 1)) if known else None}

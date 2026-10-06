@@ -5,7 +5,7 @@
   {% if worker_stale %}
   <div class="rs-job warn">The research worker isn't reporting{% if worker %} (last seen {{ worker.updated_at | daytime }} UTC){% endif %}. Is the <span class="num">research</span> service running?</div>
   {% elif worker.cores_limit %}
-  <div class="rs-job{{ ' muted' if not st.on }}"><div>{% if st.on %}cores <span class="num">{{ worker.cores_in_use }} of {{ worker.cores_limit }}</span> working{% elif worker.workers %}going to sleep: the tasks save their places{% else %}asleep: the tasks saved their places, the workers and the heavy work stopped{% endif %} (Cores below)</div></div>
+  <div class="rs-job{{ ' muted' if not st.on }}"><div>{% if st.on and left %}<span title="{{ left.title }}">{{ left.text }}</span>{% elif st.on %}cores <span class="num">{{ worker.cores_in_use }} of {{ worker.cores_limit }}</span> working{% elif worker.workers %}going to sleep: the tasks save their places{% else %}asleep: the tasks saved their places, the workers and the heavy work stopped{% endif %} (Cores below)</div></div>
   {% elif worker.current_job %}
   {% set p = (worker.current_job.progress or 0) * 100 %}
   <div class="rs-job"><div>{{ worker.current_job.title }}</div>

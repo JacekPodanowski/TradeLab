@@ -11,6 +11,8 @@ A planner lives in the research coordinator (research/worker.py), the single wri
                         formation's verdict); returns a short line for the panel
     cancelled(task, checkpoint)   research stopped it: its place is saved (data/research/checkpoints/), and the
                         task goes back to the front of its queue, resuming there
+    left, left_work     every task still queued (not only the SHOWN ones, not those in flight) and their work in
+                        years of data (Task.weight): the panel's "tasks left" and finish estimate
 
     backtests   the backfill grid (Backfill.queue): one task per cell, the whole period through backtest()
     formations  one formation test per task (exclusive): formations.run.compute in the worker, apply here
@@ -27,12 +29,20 @@ import pickle
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from .backfill import MONTHS
 from .scheduler import Task
 
 log = logging.getLogger("tradelab.research")
 UTC = timezone.utc
 WAIT_AFTER_SOURCE_PROBLEM = timedelta(minutes=5)   # a cell whose bars can't come now: to the back, retried after this
 SHOWN = 40                                         # tasks a planner keeps ready (far more than there are cores)
+
+
+def years(start, end) -> float:
+    """A backtest's length in years (a task's weight: its time grows with the bars it reads)."""
+    a = start if isinstance(start, datetime) else datetime.fromisoformat(str(start))
+    b = end if isinstance(end, datetime) else datetime.fromisoformat(str(end))
+    return max((b - a).days / 365.25, 1 / 12)
 
 
 def _unit_fn():
@@ -48,6 +58,12 @@ class Planner:
         self.tasks: list[Task] = []
         self.inflight: dict[str, Task] = {}
         self.why_idle: str | None = None
+        self.left, self.left_work = 0, 0.0
+
+    def count(self, weights) -> None:
+        """The queue's size: `weights` = one weight per task still queued."""
+        w = list(weights)
+        self.left, self.left_work = len(w), float(sum(w))
 
     # ---------------- the scheduler's calls ----------------
     def refresh(self, now: datetime) -> None:
@@ -58,6 +74,8 @@ class Planner:
 
     def started(self, task: Task) -> None:
         self.inflight[task.key] = task
+        if self.left:                                    # counted as running now, until the next refresh counts again
+            self.left, self.left_work = self.left - 1, max(self.left_work - task.weight, 0.0)
 
     def done(self, task: Task, status: str, value, secs: float) -> str | None:
         self._end(task)
@@ -126,6 +144,7 @@ class BackfillPlanner(Planner):
         bf.state = bf._load()                           # the panel's "Run next" writes it
         if bf.engine is None:
             self.tasks, self.why_idle = [], "the backfill waits for the backtest engine"
+            self.count([])
             return
         cells = discover(self.root)
         known = list(bf.state.get("known") or [])
@@ -138,13 +157,14 @@ class BackfillPlanner(Planner):
         queue = [c for c in full if c.key not in self.cell_wait] or \
                 [c for c in full if now >= self.cell_wait[c.key]]
         self.tasks = [self._task(c) for c in queue if c.key not in self.inflight][:SHOWN]
+        self.count(MONTHS[c.period] / 12 for c in full if c.key not in self.inflight)
         self.why_idle = None if self.tasks else (
             f"{len(full)} cells wait for their bars (the bar source is away)" if full else "every backfill cell is done")
 
     def _task(self, c) -> Task:
         spare = self.bf.spare(c)
         return Task(self.lane, c.key, f"backfill {c.row} {c.symbol} {c.tf} {c.period}" + (" (free time)" if spare else ""),
-                    _unit_fn(), (), kind="backfill", spare=spare, meta={"cell": c})
+                    _unit_fn(), (), kind="backfill", spare=spare, weight=MONTHS[c.period] / 12, meta={"cell": c})
 
     def started(self, task: Task) -> None:
         c = task.meta["cell"]
@@ -181,8 +201,11 @@ class FormationsPlanner(Planner):
 
     def refresh(self, now: datetime) -> None:
         from ..formations import run as frun
+        n = len(frun.upcoming(self.root, 10 ** 6))
         if self.inflight:
+            self.count([1.0] * max(n - len(self.inflight), 0))
             return
+        self.count([1.0] * n)
         lock = frun._lock(self.data)
         if lock.exists() and not frun.lock_stale(lock):
             self.tasks, self.why_idle = [], "a shell's Formationer step holds data/formations/step.lock"
@@ -299,8 +322,10 @@ class EvolverPlanner(Planner):
         self.tasks = [Task(self.lane, ev.unit_key(s, u["item"]),
                            f"evolver {s['parent']} {s['stage']}: {u['item'][0]} {u['item'][1]} {u['item'][2]} {u['item'][3]}",
                            _unit_fn(), (self.fn, str(self.root), str(self.data), u["unit"]), kind="evolver",
+                           weight=years(u["unit"][3], u["unit"][4]),
                            meta={"item": u["item"], "key": u["key"], "search": s["id"], "ckey": u["key"]})
                       for u in units][:SHOWN] if s else []
+        self.count([years(u["unit"][3], u["unit"][4]) for u in units] if s else [])   # the current stage only
         self.why_idle = None if self.tasks or self.inflight else "no family to search now (each is done for this window)"
 
     def started(self, task: Task) -> None:
@@ -344,7 +369,7 @@ class KnowledgePlanner(Planner):
     def refresh(self, now: datetime) -> None:
         from . import datacheck, jobs
         from ..evidence import calibrate
-        tasks = []
+        tasks, weights = [], []
         if calibrate.due(self.root, self.data, now):     # weekly, short: first, so job runs never starve them
             tasks.append(Task(self.lane, "calibrate", "evidence calibrator (weekly)", calibrate.step,
                               (self.root, self.data), kind="calibrate", exclusive=True, measured=False))
@@ -365,12 +390,16 @@ class KnowledgePlanner(Planner):
                 continue
             for r in left:
                 key = f"{job.id}|{r.key}"
-                tasks.append(Task(self.lane, key, f"job {job.id}: {r.strategy} {r.variant} {r.symbol} {r.tf} {r.period}",
-                                  _unit_fn(), (self.fn, str(self.root), str(self.data), jobs.unit(job, r)), kind="jobs",
-                                  meta={"job": job.id, "run": r, "ckey": f"{job.hash}|{r.key}"}))
-            if len(tasks) >= SHOWN:
-                break
+                if key in self.inflight:
+                    continue
+                weights.append(years(r.start, r.end))
+                if len(tasks) < SHOWN:                   # the rest only counted (the panel's tasks left)
+                    tasks.append(Task(self.lane, key, f"job {job.id}: {r.strategy} {r.variant} {r.symbol} {r.tf} {r.period}",
+                                      _unit_fn(), (self.fn, str(self.root), str(self.data), jobs.unit(job, r)),
+                                      kind="jobs", weight=weights[-1],
+                                      meta={"job": job.id, "run": r, "ckey": f"{job.hash}|{r.key}"}))
         self.tasks = [t for t in tasks if t.key not in self.inflight][:SHOWN]
+        self.count([1.0] * sum(t.kind != "jobs" and t.key not in self.inflight for t in tasks) + weights)
         self.why_idle = None if self.tasks else "every research job is answered; the calibrator and the bar check aren't due"
 
     def _job(self, path: Path, now: datetime):

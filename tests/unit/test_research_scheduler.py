@@ -37,8 +37,9 @@ class Fake(Planner):
 
     def refresh(self, now):
         self.tasks = [Task(self.lane, k, f"{self.lane} {k}", echo, (k,), kind=self.lane, exclusive=k.startswith("!"),
-                           spare=k.startswith("~"))
+                           spare=k.startswith("~"), weight=10.0 if k.endswith("10y") else 1.0)
                       for k in self.keys if k not in self.inflight]
+        self.count(t.weight for t in self.tasks)
 
     def record(self, task, status, value, secs):
         self.keys.remove(task.key)
@@ -147,6 +148,27 @@ def test_a_spare_task_runs_only_when_no_lane_has_other_work():
     ex.end(1, value="f2")
     s.step(NOW)
     assert on_cores(s)[0] == ("backtests", "b1")                                     # a normal task first again
+
+
+def test_the_tasks_left_and_the_finish_estimate_from_the_learned_rates():
+    bt, fm = Fake("backtests", ["b1", "b2", "b3", "b10y"]), Fake("formations", ["f1"])
+    t = [1000.0]
+    s = Scheduler({p.lane: p for p in (bt, fm, Fake("evolver"), Fake("knowledge"))}, 2, Manual, clock=lambda: t[0])
+    s.set_on(True)
+    s.step(NOW)
+    left = s.status()["left"]
+    assert left == {"tasks": 5, "by_lane": {"backtests": 4, "formations": 1}, "unknown": ["backtests", "formations"],
+                    "eta_s": None}                                                   # no task has ended yet
+    ex = Manual.made[-1]
+    ex.msgs.append(("done", 1, s.slots[0].tid, pickle.dumps(("ok", "b1")), 60.0))    # 60 s for one year of data
+    s.step(NOW)
+    left = s.status()["left"]
+    assert left["tasks"] == 4 and left["unknown"] == ["formations"] and s.rates == {"backtests": 60.0}
+    # b2 just started on core 1 (60 s left), b3 and b10y queued (11 years = 660 s): 720 s over 2 cores
+    assert left["eta_s"] == 360
+    t[0] += 30
+    s.slots[0].progress = 0.5
+    assert s.status()["left"]["eta_s"] == 345                                         # b2 half done
 
 
 def test_inline_tasks_run_and_their_results_reach_the_planner():
@@ -304,6 +326,17 @@ def test_a_backfill_cell_through_the_scheduler_gives_the_numbers_of_run_cell(tmp
         assert a[k] == b[k], k
     assert bf.state["cells"][cell.key]["state"] == "done" and "batch" not in bf.state["cells"][cell.key]
     assert (tmp_path / "r2" / "BACKFILL.md").exists()
+
+
+def test_the_backfill_lane_counts_its_whole_queue_in_years_of_data(tmp_path):
+    root = tmp_path
+    (root / "strategies" / "a").mkdir(parents=True)
+    (root / "strategies" / "a" / "v1.tsf.yaml").write_text("meta: {id: a, version: 1}\nmarket: {symbols: [EURUSD], timeframes: [H1]}\n")
+    p = BackfillPlanner(root, tmp_path / "data", Backfill(root, tmp_path / "data", None, object()))
+    p.refresh(NOW)
+    assert (p.left, p.left_work) == (2, 4.0)                  # 1Y and 3Y; 5Y/10Y are held until 3Y is done
+    p.started(p.next()[0])
+    assert (p.left, p.left_work) == (1, 3.0)
 
 
 def test_a_stopped_cell_keeps_its_dates_and_resumes(tmp_path):

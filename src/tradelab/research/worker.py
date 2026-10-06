@@ -109,6 +109,7 @@ class ResearchWorker:
             from .scheduler import Scheduler
             n = self.cores or settings(self.root)["cores"]
             self.sched = Scheduler(make(self.root, self.data, self.backfill, self.fn), n, self.executor)
+            self.sched.rates = {k: float(v) for k, v in ((read_status(self.data) or {}).get("rates") or {}).items()}
         return self.sched
 
     # ---------------- one check (every check_s) ----------------

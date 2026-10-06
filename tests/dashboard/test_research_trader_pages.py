@@ -239,6 +239,23 @@ def test_research_status_shows_the_cores_working(rc_client, repo):
     assert "3 of 5" in html and "working" in html
 
 
+def test_the_cores_card_shows_the_tasks_left_and_when_all_are_done(rc_client, repo):
+    from tradelab.dashboard.lab_pages import tasks_left
+    st = {**_core_status(), "updated_at": "2026-10-06T16:00:00+00:00",
+          "left": {"tasks": 1234, "by_lane": {"backtests": 1200, "evolver": 34}, "unknown": [], "eta_s": 3 * 3600 + 1200}}
+    got = tasks_left(st, "UTC")
+    assert got["text"] == "1,234 tasks left · all done in ~3 h 20 min (about 19:20)"
+    assert "backtests 1,200" in got["title"] and "current stage" in got["title"]
+    part = tasks_left({**st, "left": {**st["left"], "unknown": ["evolver"]}}, "UTC")["text"]
+    assert part.endswith("all done in over 3 h 20 min (after 19:20)")
+    assert tasks_left({**st, "left": {**st["left"], "eta_s": None}}, "UTC")["text"].endswith("after the first tasks end")
+    assert tasks_left(st, "UTC", on=False)["text"] == "1,234 tasks left · asleep"
+    assert tasks_left({**st, "left": {"tasks": 0}}, "UTC")["text"] == "no tasks left" and tasks_left(_core_status(), "UTC") is None
+    _write(repo, {**st, "updated_at": __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat()})
+    for html in (rc_client.get("/p/research/cores").text, rc_client.get("/p/research/status").text):
+        assert "1,234 tasks left · all done in ~3 h 20 min" in html and "3 of 5" not in html
+
+
 def test_core_columns_show_what_the_scheduler_wrote():
     from tradelab.dashboard.lab_pages import core_columns
     cols = core_columns(_core_status())

@@ -114,6 +114,39 @@ def core_columns(worker: dict | None, on: bool = True) -> list[dict]:
     return out
 
 
+def _span(s: float) -> str:
+    m = max(int(round(s / 60)), 1)
+    d, rest = divmod(m, 1440)
+    h, m = divmod(rest, 60)
+    return (f"{d} d {h} h" if d else f"{h} h {m:02d} min" if h else f"{m} min")
+
+
+def tasks_left(worker: dict | None, tz: str, on: bool = True) -> dict | None:
+    """The Cores card's headline (owner, 2026-10-06): every research task still to do and when all are done, from
+    the scheduler's `left` (research/scheduler.py: learned seconds per year of data, spread over the cores).
+    {"text", "title"}; None for a status from before it."""
+    left = (worker or {}).get("left")
+    if not isinstance(left, dict):
+        return None
+    n = int(left.get("tasks") or 0)
+    if not n:
+        return {"text": "no tasks left", "title": "every lane's queue is empty"}
+    text = f"{n:,} task{'s' if n != 1 else ''} left"
+    unknown = left.get("unknown") or []
+    if not on:
+        text += " · asleep"
+    elif left.get("eta_s") is not None:
+        end = datetime.fromisoformat(worker["updated_at"]) + timedelta(seconds=left["eta_s"])
+        local = end.astimezone(ZoneInfo(tz))
+        when = f"{local:%H:%M}" if left["eta_s"] < 20 * 3600 else f"{local:%a %d %b %H:%M}"
+        text += f" · all done in {'over ' if unknown else '~'}{_span(left['eta_s'])} ({'after' if unknown else 'about'} {when})"
+    else:
+        text += " · time estimate after the first tasks end"
+    by = ", ".join(f"{lane} {k:,}" for lane, k in (left.get("by_lane") or {}).items())
+    title = by + (f"; no timing yet for {', '.join(unknown)}" if unknown else "") +         ("; the evolver counts only its current stage" if "evolver" in (left.get("by_lane") or {}) else "")
+    return {"text": text, "title": title}
+
+
 def cores_ctx(root: Path, data: Path, now: datetime | None = None) -> dict:
     """What the Cores card needs, cheaply (it asks every 2 s): the status file and the schedule's ON/OFF.
     `cores_v` changes whenever the card would: the scheduler's `seq`, its run, ON/OFF, a silent worker."""
@@ -123,7 +156,8 @@ def cores_ctx(root: Path, data: Path, now: datetime | None = None) -> dict:
     worker = read_status(data)
     stale = worker is None or (now - datetime.fromisoformat(worker["updated_at"])).total_seconds() > WORKER_STALE_S
     v = "stale" if stale else f"{worker.get('run', '')}.{worker.get('seq', '')}.{int(on)}"
-    return {"worker": worker, "worker_stale": stale, "st": {"on": on}, "cores": core_columns(worker, on), "cores_v": v}
+    return {"worker": worker, "worker_stale": stale, "st": {"on": on}, "cores": core_columns(worker, on), "cores_v": v,
+            "left": tasks_left(worker, cfg["timezone"], on)}
 
 
 def research_ctx(root: Path, data: Path, message: str | None = None, error: bool = False) -> dict:
@@ -132,7 +166,7 @@ def research_ctx(root: Path, data: Path, message: str | None = None, error: bool
     cfg = d["config"]
     return {"r": d, "cfg": cfg, "st": d["state"], "worker": d["worker"], "worker_stale": d["worker_stale"],
             "cores": core_columns(d["worker"], d["state"]["on"]),
-            "cores_v": cores_ctx(root, data, now)["cores_v"],
+            "cores_v": cores_ctx(root, data, now)["cores_v"], "left": tasks_left(d["worker"], cfg["timezone"], d["state"]["on"]),
             "bf": d["backfill"], "week": week_view(cfg, now), "days": DAYS, "message": message, "error": error,
             "windows": [{**w, "on": window_on(cfg, w)} for w in cfg["windows"]],
             "once": [{**w, "on": window_on(cfg, w)} for w in cfg["once"]]}
