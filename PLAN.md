@@ -48,6 +48,11 @@ done, what it waits for`.
 Handoffs from the Manager (a test that looks wrong, a failure with a plausible fix, a repo to take, an owner's
 finding that is a strategy idea), one line each; the Inventor removes what it took.
 
+- 2026-10-06 · (owner session) **supertrend_ema200_trend is on the demo** (owner): positive 1Y to 10Y, beats its
+  placebo (p 0.030 on 5Y, 0.001 on 10Y), but at 3× slippage only +0.018 / +0.006R a trade, and **BTCUSD H1**
+  turns negative (5Y -0.015, 10Y -0.033R; even at the model's costs +0.009R on 5Y), while XAUUSD H4 and BTCUSD H4
+  hold (+0.11 / +0.08R). Build and test a version without BTCUSD H1 (or with a filter that saves it) as a real
+  hypothesis, not a pick from these numbers (results/jobs/placebo-supertrend.md, supertrend-cost-stress.md).
 - 2026-10-06 · (owner session) **The archive rule sends you these** (owner: "the most professional way"; works now
   vs overall, INVENTOR.md task 1; 7 days each, then archived unless a new version or `# iterating`):
   nas100_orb30_break (3Y +0.05R/tr on 694, 10Y -62.0R on 2,276), tsmom_12m (3Y +0.06R/tr on 207, 10Y -3.1R on

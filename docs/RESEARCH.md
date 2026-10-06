@@ -79,6 +79,13 @@ Fills an empty grid: every strategy version × **active** symbol ([control/symbo
 
 ## Research jobs
 
+**Candidates test themselves** (owner, 2026-10-06; `src/tradelab/research/candidates.py`): a strategy version
+profitable in every backfill period (1Y, 3Y, 5Y and 10Y finished, a total above 0 in each, ≥ 100 trades from 3Y
+on) is a candidate for a good strategy. Within 10 minutes the research worker writes its two jobs,
+`auto-placebo-<family>-v<N>.yaml` (its direction against a coin, 5Y and 10Y) and `auto-stress-<family>-v<N>.yaml`
+(5Y and 10Y at 3 times the model's slippage on its symbols), unless a job of that kind already names it; the Lab
+publishes them with their answers. `tradelab research candidates [--write]` lists them (and writes what's missing).
+
 `control/jobs/<id>.yaml` let the Manager use the Lab as an instrument (`src/tradelab/research/jobs.py`):
 
 ```yaml

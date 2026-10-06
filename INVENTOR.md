@@ -110,8 +110,9 @@ its formation verdict, its research job's answer, and what the evolver did with 
 A strategy **works** (owner, 2026-10-06) when it is profitable in **every backfill period: 1Y, 3Y, 5Y and 10Y**
 (results/BACKFILL.md, results/data/backtests.csv: a positive total in each, ≥ 100 trades from 3Y on). These
 are our best material: an edge that has held for ten years is worth more variants than a new idea. On
-2026-10-06 that is index_orb and supertrend_ema200_trend (whose 5Y and 10Y intervals still touch 0). Each run,
-take one of them, and over the runs all of them, a step further:
+2026-10-06 that is index_orb and supertrend_ema200_trend (whose 5Y and 10Y intervals still touch 0). The Lab
+gives every such version its placebo and 3× slippage tests by itself (results/jobs/auto-*): read them first.
+Each run, take one of them, and over the runs all of them, a step further:
 - **variations:** a new version with one real change and its reason (exits, a filter, the session, the
   timeframe), or a research job that sweeps one parameter (`control/jobs/`);
 - **other symbols and timeframes:** the same idea where it hasn't been tried (a new family, or an adjusted

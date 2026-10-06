@@ -86,13 +86,19 @@ Only with new Lab results since your last run (0.3).
    its portfolio line, the rule lists it for archive. Both kept → nothing. `owner`: a family trading on the demo
    the rule would archive → TODO.md's For you, never archived by you. A formation goes when it is `rejected` (and
    its inverse too, if it has one).
-   `watch_formations:` (inconclusive on the full 10 years): the table in step 3. For each candidate:
+   `watch_formations:` (inconclusive on the full 10 years): the table in step 4. For each candidate:
    - a formation whose verdict **looks wrong** (zero events; the event study and the backtest far apart, more
      than the costs explain; a session or detection that can't fire) → don't archive: PLAN.md → For the Inventor;
    - otherwise: `tradelab archive strategy|formation <name> --why "<the numbers>"`, and one line in
      `knowledge/failed.md` (what was claimed, what tested it, the numbers). If the numbers suggest a fix (one
      symbol or session clearly better, the inverse moving), add it to the line: the Inventor reads failed.md.
-3. **Formation verdicts → strategies** (owner, 2026-10-06: no formation sits in INDEX.md for long):
+3. **Candidates' tests** (owner, 2026-10-06): a version profitable in every backfill period gets its placebo
+   and 3× slippage jobs from the Lab by itself (`results/jobs/auto-placebo-*`, `auto-stress-*`; RESEARCH.md →
+   Research jobs). When both answer for a version that doesn't trade yet: the placebo's p ≤ 0.05 on 5Y and 10Y
+   **and** the stressed 5Y and 10Y totals above 0 → good news to the owner's phone and a "For you" task in TODO.md
+   ("Switch <family> on for the demo?", with the numbers); either fails → one line in PLAN.md → For the Inventor.
+   You never switch a strategy on yourself.
+4. **Formation verdicts → strategies** (owner, 2026-10-06: no formation sits in INDEX.md for long):
 
    | Verdict | Do |
    |---|---|

@@ -6,7 +6,7 @@ families:
   index_orb:         {enabled: true}
   tsmom_12m:         {enabled: false}    # under test (owner session 2026-10-06): 12-month momentum, monthly; tests K-trends-001, K-algo-006
   nas100_orb30_break: {enabled: false}   # under test (Manager 2026-10-06): 30-min ORB break, stop at the middle: index_orb made cost-robust
-  supertrend_ema200_trend: {enabled: false}   # under test (owner session 2026-10-06): Supertrend flip in the EMA-200 trend, held to the flip back, BTCUSD/XAUUSD H1+H4 (TradingView SuperFlip)
+  supertrend_ema200_trend: {enabled: true}    # on the demo (owner, 2026-10-06): positive 1Y-10Y, beats its placebo (p 0.03/0.001), survives 3x slippage only barely (BTCUSD H1 turns negative): the demo measures its real fills
   fx_ema_cross_daily_trend: {enabled: false}   # restored: backtests only until the Manager enables it
   xauusd_asia_drift: {enabled: false}   # restored: backtests only until the Manager enables it
 

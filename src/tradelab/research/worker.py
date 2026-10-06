@@ -153,6 +153,11 @@ class ResearchWorker:
                 log.info("knowledge: results written for %d tests", len(done))
         except Exception as e:                           # noqa: BLE001  never stops the research loop
             log.warning("knowledge results: %s", e)
+        try:                                             # a version profitable in every period: its placebo and
+            from .candidates import write_jobs           # cost-stress jobs at once (owner, 2026-10-06)
+            write_jobs(self.root)
+        except Exception as e:                           # noqa: BLE001  never stops the research loop
+            log.warning("candidates: %s", e)
 
     def _harvest(self, asleep: bool = False) -> None:
         try:

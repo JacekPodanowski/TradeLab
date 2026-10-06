@@ -590,6 +590,18 @@ def _research_job(args) -> int:
     return 0
 
 
+def _research_candidates(args) -> int:
+    """Versions profitable in every backfill period, and their placebo / cost-stress jobs (research/candidates.py)."""
+    from .paths import repo_root
+    from .research import candidates as cd
+    root = repo_root()
+    names = cd.candidates(root)
+    print("candidates (profitable in 1Y, 3Y, 5Y and 10Y): " + (", ".join(names) or "none"))
+    if args.write:
+        print("jobs written: " + (", ".join(cd.write_jobs(root)) or "none (each is covered already)"))
+    return 0
+
+
 def _research_harvester(args) -> int:
     """The WebHarvester (docs/FREE_RESEARCH.md): sync = the Lab's half once; run = the agents' loop; status."""
     from .paths import data_dir, repo_root
@@ -1020,6 +1032,9 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--yes", action="store_true", help="really open it")
     p.set_defaults(fn=_research_holdout)
     rs.add_parser("worker", help="the research loop (docker compose runs it)").set_defaults(fn=_research_worker)
+    p = rs.add_parser("candidates", help="versions profitable in every backfill period (the Lab tests them itself)")
+    p.add_argument("--write", action="store_true", help="write their missing placebo and cost-stress jobs now")
+    p.set_defaults(fn=_research_candidates)
     p = rs.add_parser("harvester", help="the free research agents (WebHarvester): status | sync | run | check <inbox file>")
     p.add_argument("what", choices=("status", "sync", "run", "check"), nargs="?", default="status")
     p.add_argument("file", nargs="?", help="check: an inbox file (research/inbox/free/<id>.md)")
