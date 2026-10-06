@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** running `repo-analytics-indicators` since 2026-10-06T10:56:50Z
+**Agent:** running `repo-china-frameworks-scan` since 2026-10-06T11:18:12Z
 
 | topic | state |
 |---|---|
@@ -15,7 +15,7 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `repo-walk-forward-engines` | queued |
 | `repo-optimizers-robustness` | queued |
 | `repo-quantinveststrats-trend` | result in research/inbox/free/repo-quantinveststrats-trend.md (2026-10-06) · 12 searches of about 10 |
-| `repo-analytics-indicators` | running |
-| `repo-trading-platforms-scan` | result in research/inbox/free/repo-trading-platforms-scan.md (2026-10-06) |
-| `repo-china-frameworks-scan` | queued |
+| `repo-analytics-indicators` | result in research/inbox/free/repo-analytics-indicators.md (2026-10-06) · 37 searches of about 12 |
+| `repo-trading-platforms-scan` | result in research/inbox/free/repo-trading-platforms-scan.md (2026-10-06) · 0 searches of about 15 |
+| `repo-china-frameworks-scan` | running |
 | `repo-ml-rl-scan` | queued |
