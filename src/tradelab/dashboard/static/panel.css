@@ -341,3 +341,22 @@ footer{max-width:1480px;margin:0 auto;padding-inline:24px;padding-block:0 32px;c
 .tr-kv{margin-top:14px;grid-template-columns:auto minmax(0,1fr)}
 .tr-kv .v{overflow-wrap:anywhere;white-space:normal}
 @media (max-width:760px){.rs-lbl{min-width:0;width:100%}.rs-big b{font-size:28px}}
+/* ---------------- Formations page (the Strategies rows, one column set of its own) ---------------- */
+.frow-grid{display:grid;grid-template-columns:minmax(170px,2fr) minmax(96px,.9fr) minmax(120px,1.3fr) minmax(56px,.6fr) minmax(70px,.7fr) minmax(108px,1fr) minmax(52px,.5fr) minmax(96px,.9fr) minmax(130px,1.2fr) 20px;gap:10px;align-items:center;padding:11px 16px}
+.frow-grid .r{text-align:right} .frow-grid small{display:block;font-size:11px;color:var(--muted)}
+.fmkt{min-width:0} .fmkt .num{font-size:12px;color:var(--text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.frow-grid .ci{font-size:12px}
+.fcounts{display:flex;gap:6px;flex-wrap:wrap}
+.fst{font:500 10.5px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase;padding:4px 6px;border-radius:5px;border:1px solid var(--border);color:var(--text-2);white-space:nowrap}
+.fst.confirmed{color:var(--gain);border-color:rgba(51,166,144,.45)}
+.fst.rejected{color:var(--loss);border-color:rgba(156,123,201,.45)}
+.fst.needs_more_data{color:var(--warn);border-color:rgba(201,164,92,.45)}
+.fst.testing,.fst.untested{color:var(--muted)}
+.fnext{font-size:12px;color:var(--text-2)} .fnext.acc{color:var(--accent)} .fnext.loss{color:var(--loss)} .fnext.warn{color:var(--warn)}
+.fwhy,.fwarn{margin:0 0 10px;font-size:13px;color:var(--text-2);line-height:1.5} .fwhy .k{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-right:6px}
+.farchive{margin-top:16px} .farchive>summary{cursor:pointer;color:var(--muted);font-size:13px;padding:2px 0}
+.farchive .vtable td:last-child{white-space:normal}
+@media (max-width:900px){.frow-grid{grid-template-columns:minmax(140px,1.6fr) minmax(84px,.8fr) minmax(64px,.7fr) minmax(84px,.9fr) minmax(110px,1fr) 16px}
+  .frow-grid>:nth-child(3),.frow-grid>:nth-child(4),.frow-grid>:nth-child(6),.frow-grid>:nth-child(7){display:none}}
+@media (max-width:600px){.frow-grid{grid-template-columns:minmax(0,1.5fr) minmax(64px,.7fr) minmax(76px,.8fr) 16px;padding:11px 12px}
+  .frow-grid>:nth-child(2),.frow-grid>:nth-child(9){display:none}}

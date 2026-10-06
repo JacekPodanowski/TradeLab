@@ -21,7 +21,7 @@ from .auth import COOKIE, Auth
 from .render import make_templates
 from .settings import Settings
 
-PAGES = [("overview", "Overview"), ("strategies", "Strategies"), ("trades", "Trades"), ("trader", "Trader"),
+PAGES = [("overview", "Overview"), ("strategies", "Strategies"), ("formations", "Formations"), ("trades", "Trades"), ("trader", "Trader"),
          ("research", "Research"), ("agent", "Agent"), ("health", "Health"), ("review", "Review")]
 PAGE_IDS = {p for p, _ in PAGES}
 PUBLIC = ("/login", "/static/", "/healthz")
@@ -122,6 +122,8 @@ def create_app(settings: Settings | None = None, source=None) -> FastAPI:
             return {"h": source.health()}
         if page == "research":
             return lab_pages.research_ctx(settings.repo_root, data)
+        if page == "formations":
+            return lab_pages.formations_ctx(settings.repo_root)
         if page == "trader":
             return lab_pages.trader_ctx(settings.repo_root, data)
         return {"items": source.review()}

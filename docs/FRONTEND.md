@@ -2,7 +2,7 @@
 
 This document is the brief for building TradeLab's web panel (the `dashboard` service). It's written so an agent can build the whole frontend **without Docker, the broker or the bot running**, working from sample data first.
 
-**Status: built and in use** in `src/tradelab/dashboard/` (the `dashboard` service on http://localhost:7777). **The real panel is what we use**: `DASHBOARD_FIXTURES=0` (the default) shows live data. Every page shows real data: the status bar and the Trader and Research pages read the live Lab state; Overview, Strategies, Trades, Health and Review read the analyzer's tables (`data/analyzer/*.json`, rewritten every 4 hours and nightly by the `analyzer` service); Agent reads the Manager's notes in `research/journal/`. Before the analyzer's first run they show their full layout with "—" and "No data". `DASHBOARD_FIXTURES=1` shows the design's sample data everywhere, only for working on the look.
+**Status: built and in use** in `src/tradelab/dashboard/` (the `dashboard` service on http://localhost:7777). **The real panel is what we use**: `DASHBOARD_FIXTURES=0` (the default) shows live data. Every page shows real data: the status bar and the Trader, Research and Formations pages read the live Lab state; Overview, Strategies, Trades, Health and Review read the analyzer's tables (`data/analyzer/*.json`, rewritten every 4 hours and nightly by the `analyzer` service); Agent reads the Manager's notes in `research/journal/`. Before the analyzer's first run they show their full layout with "—" and "No data". `DASHBOARD_FIXTURES=1` shows the design's sample data everywhere, only for working on the look.
 
 **The real panel is the source of truth for the design.** New pages (like Trader and Research) reuse its tokens, cards and components (`static/tokens.css`, `static/panel.css`, `templates/_macros.html`). The original approved mock-up, [`docs/design/panel-reference.html`](design/panel-reference.html), is kept only as the record of that design; the separate mock-up copy and its `panel-preview` container were removed.
 
@@ -66,7 +66,7 @@ No React, no bundler, no CSS framework.
 
 ```
 ┌───────────────────────────────────────────────────────────────────────────────┐
-│ [logo] TradeLab ICMARKETS DEMO │  Overview  Strategies  Trades  Trader  Research  Agent  Health  Review(3) │  zzz  ( ● Running ) │
+│ [logo] TradeLab ICMARKETS DEMO │  Overview  Strategies  Formations  Trades  Trader  Research  Agent  Health  Review(3) │  zzz  ( ● Running ) │
 ├───────────────────────────────────────────────────────────────────────────────┤
 │                                                                               │
 │   full-width page content (max 1480 px), cards in a responsive grid           │
@@ -99,6 +99,20 @@ Match the reference for each page. Everything not listed as an action is read-on
 ### Strategies
 
 A card grid, one card per family: name, `GENERAL` / `ADJUSTED` badge, description (for adjusted: "For gold (XAUUSD), based on london_breakout@v1"), version lineage chips (champion filled with accent-dim, challenger outlined, retired struck through), a **timeframe row** (each TF with its average E), symbol chips (★ favourite = gain outline, ✕ avoid = loss outline), and a "versions n/10" meter. Live results and the backtest periods show **total R** with the trade count (owner, 2026-10-05), not R per trade.
+
+### Formations
+
+The patterns under test (owner, 2026-10-06), one row each like Strategies, best first (confirmed, then needs more data, then testing and untested, then rejected; within each the largest excess). Data: `formations/*.yaml` (the Formationer writes each verdict into its file) and `formations/archive/`; this page works in fixture mode too (`lab_pages.formations_ctx`).
+
+| Column | Shows |
+|---|---|
+| Formation, Status | the id with its kind, the status chip (confirmed gain, needs more data warn, rejected loss) |
+| Market | the first three symbols (+n) and the timeframes |
+| Events · Excess · 90% CI · q | the event study: the claim's trade in R against the same trade on random bars at the same hour and volatility (a value marked ATR is from an older study, waiting for its re-test), its interval, and the FDR q |
+| After costs | the claim traded through the backtester: R per trade and trades; `screen` when it had no FDR edge |
+| Next | what MANAGER.md task 1 step 6 does with it: build a strategy · strategy: better exits · strategy test · watch: strategy or archive · more symbols or timeframes · archive · re-test queued · test queued / testing now |
+
+A row opens to the description, the verdict line, the claim warnings, the claim (target, stop, horizon), the target hit rate against random bars, the source, and the after-costs table (with the cost-aware bracket when it ran). Under the list, **Archived (n)** folds out the archived formations with their events, excess and why.
 
 ### Trades
 

@@ -1,0 +1,63 @@
+{% macro sgn(x, d=2) %}{% if x is none %}<span class="muted">—</span>{% else %}<span class="num {{ 'gain' if x > 0 else 'loss' if x < 0 else '' }}">{{ x | signed(d) }}</span>{% endif %}{% endmacro %}
+{% macro ci(c) %}{% if c and c[0] is not none %}<span class="num ci {{ 'gain' if c[0] > 0 else 'loss' if c[1] < 0 else '' }}">[{{ c[0] | signed(2) }}, {{ c[1] | signed(2) }}]</span>{% else %}<span class="muted">—</span>{% endif %}{% endmacro %}
+<section data-view="formations">
+  <div class="page-h"><div><h1>Formations</h1><p>Patterns under test, best first. Excess = the claim's trade against the same trade on random bars at the same hour and volatility; after costs = the claim traded through the backtester. Next = what the Manager does with it (MANAGER.md task 1, step 6). Click a row for its claim and numbers.</p></div>
+    <div class="fcounts">{% for st, n in counts %}<span class="fst {{ st }}">{{ st | replace('_', ' ') }} {{ n }}</span>{% endfor %}</div></div>
+  <div class="card srows">
+    <div class="frow-grid srow-head">
+      <span>Formation</span><span>Status</span><span>Market</span><span class="r">Events</span><span class="r">Excess</span>
+      <span class="r">90% CI</span><span class="r">q</span><span class="r">After costs</span><span>Next</span><span></span>
+    </div>
+    {% for f in rows %}
+    <details class="srow">
+      <summary class="frow-grid">
+        <span class="sname"><b title="{{ f.name }}">{{ f.id }}</b>{% if f.kind %}<span class="scope">{{ f.kind | upper }}</span>{% endif %}</span>
+        <span><span class="fst {{ f.status }}">{{ f.status | replace('_', ' ') }}</span></span>
+        <span class="fmkt" title="{{ f.symbols | join(', ') }}"><span class="num">{{ f.symbols[:3] | join(' ') }}{% if f.symbols | length > 3 %} <span class="muted">+{{ f.symbols | length - 3 }}</span>{% endif %}</span><small>{{ f.timeframes | join(' · ') }}</small></span>
+        <span class="r num">{{ f.events if f.events is not none else '—' }}</span>
+        <span class="r">{{ sgn(f.excess, 3) }}{% if f.unit %}<small>{{ f.unit }}</small>{% endif %}</span>
+        <span class="r">{{ ci(f.ci) }}</span>
+        <span class="r num">{{ '%.3f' | format(f.q) if f.q is not none else '—' }}</span>
+        <span class="r">{% if f.bt and f.bt.trades %}{{ sgn(f.bt.e) }}<small>R/tr · {{ f.bt.trades }} tr{{ ' · screen' if f.bt.screen }}</small>{% else %}<span class="muted">—</span>{% endif %}</span>
+        <span><span class="fnext {{ f.next_kind }}">{{ f.next }}</span></span>
+        <span class="chev" aria-hidden="true">▾</span>
+      </summary>
+      <div class="sdetail">
+        <p class="desc"><b>{{ f.name }}.</b> {{ f.description }}</p>
+        {% if f.why %}<p class="fwhy"><span class="k">Verdict</span> {{ f.why }}</p>{% endif %}
+        {% for w in f.warnings %}<p class="fwarn"><span class="flag">claim</span> {{ w }}</p>{% endfor %}
+        <div class="sfacts">
+          <div><span class="k">Claim</span><span>{{ f.claim.direction }} the detected side, {{ f.claim.move_atr }} ATR target, 1-ATR stop, within {{ f.claim.horizon }}{% if f.claim.probability is not none %}, claimed {{ (f.claim.probability * 100) | round | int }}%{% endif %}</span></div>
+          <div><span class="k">Target hit</span><span>{% if f.hit is not none %}{{ (f.hit * 100) | round | int }}% of events vs {{ (f.baseline_hit * 100) | round | int if f.baseline_hit is not none else '—' }}% random{% else %}—{% endif %}</span></div>
+          <div><span class="k">Tested</span><span>{{ f.tested or 'not yet' }}{% if f.period %} · {{ f.period }}{% endif %}{% if f.p is not none %} · p {{ '%.4f' | format(f.p) }}{% endif %}</span></div>
+          <div><span class="k">Market</span><span class="syms">{% for s in f.symbols %}<span class="sym">{{ s }}</span>{% endfor %}<span class="tfc">{{ f.timeframes | join(' · ') }}</span></span></div>
+          <div><span class="k">Source</span><span>{{ f.source.type }}{% if f.source.ref %}: {% if f.source.link %}<a href="{{ f.source.link }}" target="_blank" rel="noopener noreferrer">{{ f.source.ref }}</a>{% else %}{{ f.source.ref }}{% endif %}{% endif %}</span></div>
+          {% if f.inverse_of %}<div><span class="k">Inverse of</span><span class="num">{{ f.inverse_of }}</span></div>{% endif %}
+          {% if f.inverse %}<div><span class="k">Inverse</span><span class="num">{{ f.inverse }}</span></div>{% endif %}
+        </div>
+        {% if f.bt and f.bt.trades %}
+        <div class="tbl-wrap"><table class="vtable">
+          <thead><tr><th>Trade after costs</th><th class="r">Trades</th><th class="r">R per trade</th><th class="r">90% CI</th><th class="r">PF</th><th class="r">Total R</th></tr></thead>
+          <tbody>
+            <tr><td>1-ATR stop{{ ' (a screen: no FDR edge)' if f.bt.screen }}</td><td class="r num">{{ f.bt.trades }}</td><td class="r">{{ sgn(f.bt.e, 3) }}</td><td class="r">{{ ci(f.bt.ci) }}</td><td class="r num">{{ f.bt.pf if f.bt.pf is not none else '—' }}</td><td class="r">{{ sgn(f.bt.total, 1) }}</td></tr>
+            {% if f.bt.bracket %}{% set b = f.bt.bracket %}<tr><td>{{ b.stop_atr }}-ATR stop (5 × costs)</td><td class="r num">{{ b.trades }}</td><td class="r">{{ sgn(b.e_r, 3) }}</td><td class="r">{{ ci(b.ci) }}</td><td class="r num">{{ b.pf if b.pf is not none else '—' }}</td><td class="r">{{ sgn(b.total_r, 1) }}</td></tr>{% endif %}
+          </tbody>
+        </table></div>
+        {% endif %}
+      </div>
+    </details>
+    {% else %}
+    <div class="empty-state">No formations under test</div>
+    {% endfor %}
+  </div>
+  {% if broken %}<p class="fwarn"><span class="flag">broken</span> {{ broken | join(', ') }}: the file doesn't load</p>{% endif %}
+  {% if archived %}
+  <details class="card farchive">
+    <summary>Archived ({{ archived | length }}): failed, never tested again; their tests still count</summary>
+    <div class="tbl-wrap"><table class="vtable">
+      <thead><tr><th>Formation</th><th class="r">Events</th><th class="r">Excess</th><th>Why</th></tr></thead>
+      <tbody>{% for a in archived %}<tr><td class="num">{{ a.id }}</td><td class="r num">{{ a.events if a.events is not none else '—' }}</td><td class="r">{{ sgn(a.excess, 3) }} <small class="muted">{{ a.unit }}</small></td><td>{{ a.why or '—' }}</td></tr>{% endfor %}</tbody>
+    </table></div>
+  </details>
+  {% endif %}
+</section>

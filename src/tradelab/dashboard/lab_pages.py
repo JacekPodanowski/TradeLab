@@ -1,7 +1,9 @@
-"""The panel's Research and Trader pages: live Lab state, not analyzer tables, so they work in fixture mode too.
+"""The panel's Research, Formations and Trader pages: live Lab state, not analyzer tables, so they work in fixture
+mode too.
 
 Research: control/research.yaml (every write commits only that file), data/research/status.json from the
 research worker, and the backfill grid. Meditation (the top bar's button) is a 2-hour research pause in that file.
+Formations: formations/*.yaml (the Formationer writes each verdict into its file) and formations/archive/.
 Trader: data/lab/traders.json written by lab-sync, plus buttons that call the Trader through the Lab.
 """
 from __future__ import annotations
@@ -105,6 +107,87 @@ def research_ctx(root: Path, data: Path, message: str | None = None, error: bool
             "bf": d["backfill"], "week": week_view(cfg, now), "days": DAYS, "message": message, "error": error,
             "windows": [{**w, "on": window_on(cfg, w)} for w in cfg["windows"]],
             "once": [{**w, "on": window_on(cfg, w)} for w in cfg["once"]]}
+
+
+# ---------------- formations ----------------
+FORMATION_ORDER = {"confirmed": 0, "needs_more_data": 1, "testing": 2, "untested": 3, "rejected": 4}
+
+
+def formation_next(f: dict) -> tuple[str, str]:
+    """(label, css kind): what MANAGER.md task 1 step 6 does with a formation next."""
+    from ..formations.run import MIN_EVENTS, outdated
+    st, r = f.get("status"), f.get("results") or {}
+    if st == "testing":
+        return "testing now", ""
+    if st == "untested":
+        return "test queued", ""
+    if outdated(f):
+        return "re-test queued", ""
+    if st == "confirmed":
+        return "build a strategy", "acc"
+    if st == "rejected":
+        return "archive", "loss"
+    ci = r.get("ci") or [None, None]
+    if str(r.get("why", "")).startswith("edge"):
+        return "strategy: better exits", "acc"
+    if ci[0] is not None and ci[0] > 0:
+        return "strategy test", "acc"
+    if int(r.get("events") or 0) < MIN_EVENTS:
+        return "more symbols or timeframes", ""
+    return "watch: strategy or archive", "warn"
+
+
+def _formation_row(f: dict) -> dict:
+    from ..formations.spec import claim_warnings, excess
+    r = f.get("results") or {}
+    bt = r.get("backtest") or {}
+    c = f.get("claim") or {}
+    nxt, kind = formation_next(f)
+    unit = "R" if "excess_r" in r else ("ATR" if "excess_atr" in r else "")
+    br = bt.get("bracket")
+    return {"id": f["id"], "name": f.get("name") or f["id"], "kind": f.get("kind"), "status": f.get("status"),
+            "description": f.get("description"), "source": f.get("source") or {},
+            "symbols": (f.get("market") or {}).get("symbols") or [],
+            "timeframes": (f.get("market") or {}).get("timeframes") or [],
+            "claim": {"direction": c.get("direction"), "move_atr": c.get("move_atr"),
+                      "horizon": c.get("horizon") or (f"{c['horizon_bars']} bars" if c.get("horizon_bars") else None),
+                      "probability": c.get("probability")},
+            "tested": r.get("tested"), "period": r.get("period"), "events": r.get("events"),
+            "excess": excess(r), "unit": unit, "ci": r.get("ci") or r.get("ci95"), "p": r.get("p"), "q": r.get("q"),
+            "hit": r.get("hit"), "baseline_hit": r.get("baseline_hit"),
+            "bt": {"trades": bt.get("trades"), "e": bt.get("e_r"), "ci": bt.get("ci") or bt.get("ci95"),
+                   "pf": bt.get("pf"), "total": bt.get("total_r"), "screen": bool(bt.get("screen")),
+                   "bracket": br if isinstance(br, dict) else None} if bt else None,
+            "why": r.get("why") or r.get("error"), "warnings": r.get("warnings") or claim_warnings(f),
+            "inverse_of": r.get("inverted_from"), "inverse": (r.get("inverse") or {}).get("id"),
+            "next": nxt, "next_kind": kind}
+
+
+def formations_ctx(root: Path) -> dict:
+    """The Formations page: every formation under test with its verdict, best first, and the archived ones."""
+    from ..formations.spec import excess, load
+    rows, broken = [], []
+    for p in sorted((Path(root) / "formations").glob("*.yaml")) + sorted((Path(root) / "formations" / "discovered").glob("*.yaml")):
+        try:
+            rows.append(_formation_row(load(p)))
+        except Exception:                                   # one broken file never breaks the page
+            broken.append(p.name)
+    rows.sort(key=lambda x: (FORMATION_ORDER.get(x["status"], 9), -abs(x["excess"] or 0), x["id"]))
+    counts: dict[str, int] = {}
+    for x in rows:
+        counts[x["status"]] = counts.get(x["status"], 0) + 1
+    archived = []
+    for p in sorted((Path(root) / "formations" / "archive").glob("*.yaml")):
+        try:
+            f = load(p)
+        except Exception:
+            continue
+        r = f.get("results") or {}
+        archived.append({"id": f.get("id") or p.stem, "name": f.get("name") or p.stem, "status": f.get("status"),
+                         "excess": excess(r), "unit": "R" if "excess_r" in r else "ATR", "events": r.get("events"),
+                         "why": r.get("why")})
+    return {"rows": rows, "counts": sorted(counts.items(), key=lambda kv: FORMATION_ORDER.get(kv[0], 9)),
+            "archived": archived, "broken": broken}
 
 
 def _apply(root: Path, change, message: str) -> str:

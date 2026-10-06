@@ -160,3 +160,46 @@ def test_trader_page_shows_lab_state(rc_client, repo, monkeypatch):
     res = rc_client.post("/p/trader/check", headers=HX)
     assert res.status_code == 200 and "OFFLINE" in res.text
     assert rc_client.post("/api/trader/pull").status_code == 502
+
+
+# ---------------- Formations page (owner, 2026-10-06) ----------------
+def _formation(repo, fid, status, results=None, folder="formations"):
+    from tradelab.formations.study import STUDY_V
+    d = repo / folder
+    d.mkdir(parents=True, exist_ok=True)
+    f = {"formation": "1", "id": fid, "name": fid.replace("_", " "), "kind": "reversal",
+         "source": {"type": "paper", "ref": "Someone (2020)", "summary": "s"}, "description": f"{fid} described",
+         "market": {"symbols": ["EURUSD", "GBPUSD", "XAUUSD", "NAS100"], "timeframes": ["H1"]},
+         "detect": {"long": "close > open"}, "claim": {"horizon": "4h", "direction": "with", "move_atr": 1.5},
+         "status": status}
+    if results is not None:
+        f["results"] = {"study_v": STUDY_V, "tested": "2026-10-06", **results}
+    (d / f"{fid}.yaml").write_text(yaml.safe_dump(f, sort_keys=False), encoding="utf-8")
+
+
+def test_formations_page_shows_each_verdict_and_what_comes_next(rc_client, repo):
+    _formation(repo, "good_one", "confirmed", {"events": 400, "excess_r": 0.21, "ci": [0.1, 0.32], "q": 0.01,
+               "backtest": {"trades": 400, "e_r": 0.12, "ci": [0.03, 0.21], "pf": 1.3, "total_r": 48.0},
+               "why": "edge +0.21 R (q 0.010), +0.12R/trade after costs"})
+    _formation(repo, "real_move", "needs_more_data", {"events": 300, "excess_r": 0.15, "ci": [0.05, 0.25], "q": 0.04,
+               "backtest": {"trades": 300, "e_r": 0.02, "ci": [-0.05, 0.09], "pf": 1.0, "total_r": 6.0},
+               "why": "edge +0.15 R (q 0.040), +0.02R/trade, CI spans 0"})
+    _formation(repo, "flat_one", "needs_more_data", {"events": 900, "excess_r": 0.01, "ci": [-0.08, 0.12], "q": 0.9,
+               "backtest": {"trades": 900, "e_r": -0.03, "ci": [-0.09, 0.03], "screen": True},
+               "why": "inconclusive: excess +0.01 R, q 0.900"})
+    _formation(repo, "old_study", "needs_more_data", {"events": 200, "excess_atr": 0.3, "ci": [-0.1, 0.7], "study_v": 1})
+    _formation(repo, "fresh", "untested")
+    _formation(repo, "gone", "rejected", {"events": 500, "excess_r": -0.01, "why": "no edge"}, folder="formations/archive")
+    html = rc_client.get("/p/formations").text
+    assert 'href="#formations"' in rc_client.get("/").text
+    order = [html.index(f"<b title=\"{n.replace('_', ' ')}\">{n}</b>") for n in ("good_one", "real_move", "flat_one", "fresh")]
+    assert order == sorted(order)                                       # confirmed first, best excess first
+    for needle in ("build a strategy", "strategy: better exits", "watch: strategy or archive", "re-test queued",
+                   "test queued", "+0.210", "R/tr · 400 tr", "screen", "EURUSD GBPUSD XAUUSD", "+1",
+                   "edge +0.21 R (q 0.010)", "Archived (1)", "gone", "Someone (2020)"):
+        assert needle in html, needle
+    assert "ATR" in html.split("old_study")[1][:600]                    # an older study's value keeps its unit
+
+
+def test_formations_page_without_formations(rc_client):
+    assert "No formations under test" in rc_client.get("/p/formations").text
