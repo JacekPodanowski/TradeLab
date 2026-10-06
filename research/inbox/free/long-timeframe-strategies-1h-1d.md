@@ -1,11 +1,16 @@
 # long-timeframe-strategies-1h-1d
-Searched: GitHub REST API (3 repo search calls + 5 repos read to source level), TradingView script listings (/1h/, /4h/, /daily/, /swing/), QuantConnect Strategy Library index. Result: 26 items. Blocked or empty sites: none.
+Searched: GitHub REST API (5 repo search calls + 5 repos read to source level), TradingView script listings (/1h/, /4h/, /daily/, /swing/, /weekly/, /monthly/), QuantConnect Strategy Library index. Result: 36 items. Blocked or empty sites: none.
 
 > **PER USER INSTRUCTION — EXTEND THE SYMBOL LIST.** The user explicitly asked this search to cover strategies for
 > longer timeframes (1h and 1d) "even for the symbol we don't trade now", and to state in the report that the symbol
 > list should be extended. Items below therefore include symbols outside our current 7 (USDCAD, GBPJPY, BTC/ETH/SOL/BNB,
 > US index ETFs/futures, commodity futures, single stocks). Manager to decide which get added to the testable universe.
 > Note: 1h/1d holds pay overnight swap on our CFDs — every item below is judged against that.
+>
+> **PER USER REQUEST (follow-up) — WEEKLY/MONTHLY ADDED "JUST FOR FUN AND RESEARCH" (items 27–36).** These are longer-timeframe
+> (W1/MO1/monthly-rebalance) leads explicitly requested for research/curiosity, not for the live intraday book. Several
+> hold for weeks/months, which on our CFDs means swap dominates; treat them as research candidates and methodology
+> references, not trade-ready.
 
 ## 1 · STRATEGY · Spike Trader — fade daily spikes, USDCAD D1 (EarnForex EA)
 **Rules:** (code, SpikeTrader.mq4) on D1: SELL when bar[1] high > high of each of the 3 prior bars AND (high[1]-high[2])/high[2] ≥ 0.003 AND close in bottom 50% of the bar (ThirdOrHalf=0.5); BUY is the mirror. No SL/TP. Exit = opposite signal or after Hold=11 bars. Entry/exit via market orders at next tick after bar close.
@@ -27,7 +32,7 @@ Searched: GitHub REST API (3 repo search calls + 5 repos read to source level), 
 **Rules:** (strategies.py, read) all D1, re-buy/sell-off percentages. fixed_threshold: sell +3%, re-buy on −3% dip or 10 flat days. trailing_stop: sell on 5% trail from peak (after >1% gain), re-buy −3%/10 flat days. rsi_swing: sell RSI14 ≥70 & ≥2% gain, buy ≤35. bollinger_mean_revert: sell close ≥ upper BB(20,2σ) & >1% gain, buy ≤ lower. adaptive_volatility: thresholds scale with ATR/price (vol_ratio clamp 0.5–3.0). ma_crossover_swing: hold only when SMA10 > SMA30, sell at +3% or trend loss. dca_swing: periodic buys + sell threshold (skip). grid_trading: excluded (grid family banned).
 **Source:** https://github.com/DTennant/crypto-swing-backtest
 **Evidence:** none committed — data gitignored, zero results files, Yahoo OHLCV, no fee/spread model. Claims absent.
-**Critique:** toy engine; identical gold could be DB.September-honest. Useful as the *test matrix* — 6 clean daily swing shells to run on BTCUSD.
+**Critique:** toy engine; useful as the *test matrix* — 6 clean daily swing shells to run on BTCUSD.
 **Survives costs?** %-thresholds (3–5%) vs ~0.05% BTC cost: wide margin, but no proof.
 **Next step:** run the 6 non-grid shells on BTCUSD M1-built daily bars, next-open fills, swap + spread; compare vs buy-and-hold.
 
@@ -215,8 +220,90 @@ Searched: GitHub REST API (3 repo search calls + 5 repos read to source level), 
 **Survives costs?** On CFDs the swap on multiple legs would be the issue; effect is small.
 **Next step:** park behind tsmom_12m.
 
+## 27 · STRATEGY (fun/research) · Swing VWAP Weekly — long/short on weekly VWAP side
+**Rules:** (listing description) crypto/stocks, best on 8h+ bars: close above the *weekly-anchored* VWAP → long; close below → short; exit on the reverse condition. No built-in risk management.
+**Source:** https://in.tradingview.com/scripts/weekly/?script_type=strategies (script "Swing VWAP Weekly Stock and Crypto Strategy", exlux)
+**Evidence:** none.
+**Critique:** weekly-VWAP side is a *slow* trend filter, not the daily/intraday VWAP-reclaim that failed (vwap_reclaim_continuation) — flag the difference plainly. Weekly-hold = swap drag.
+**Survives costs?** On CFDs, no: weekly holds pay ~7× daily swap. Research-only.
+**Next step:** if Manager wants, test on XAUUSD weekly-built bars vs buy-and-hold using a swap-free proxy (or accept the swap hit).
+
+## 28 · STRATEGY (fun/research) · Monthly MA Close — monthly close vs signal MA
+**Rules:** (listing description) long-only; buy when the *monthly* candle closes above the signal MA (SMA or EMA, period user-set, defaults in script); exit/stand aside when it closes below. Author's stated goal: minimize losses, and it can outperform B&H in multi-month bear trends.
+**Source:** https://in.tradingview.com/scripts/weekly/?script_type=strategies (script "Monthly MA Close", universique)
+**Evidence:** none.
+**Critique:** a monthly-regime MA filter; the intent is "long only in bull regimes" — the same edge source as adaptive-trend (item 2) one scale up.
+**Survives costs?** ~0.5–2 trades/yr: swap is negligible relative to position size. The question is whether it adds over B&H.
+**Next step:** NAS100/BTCUSD monthly bars: MA10 close-filter long; compare vs buy-and-hold (research).
+
+## 29 · LEAD (fun/research) · Monthly Performance / Seasonality strategy (calendar-month patterns)
+**Rules:** (listing description) automated calendar-seasonality: trade recurring monthly patterns (tax deadlines, holidays, month-specific effects); customizable months/periods.
+**Source:** https://in.tradingview.com/scripts/monthly/?script_type=strategies (script "Unlock the Power of Seasonality: Monthly Performance Strategy", exlux)
+**Evidence:** none published.
+**Critique:** "seasonality" is a big family — month-of-year mean returns are the classic object; our own month-end fix work (month_end_fix_reversal, archived) touched one corner of it.
+**Survives costs?** Few trades/yr — cost-trivial as a research item.
+**Next step:** compute plain mean-return-by-calendar-month on XAUUSD/NAS100 daily data first (descriptive, no strategy) and only then gate a trade rule.
+
+## 30 · NOT-TO-TRADE (research) · GLD vs TLT monthly relative momentum — gold-relevant honest reject
+**Rules:** (memo.md, read) monthly: at prior month-end, pick the higher of GLD vs TLT trailing 20-trading-day return; hold 100% of it for the month; long-only, single-asset.
+**Source:** https://github.com/rohan-joshua-git/GLD-TLT-Relative-Momentum-Backtest
+**Evidence:** 2005-03 to 2026-07, Yahoo daily; net (7bps GLD / 3bps TLT one-way + fund expense ratios) Sharpe **0.25** (gross 0.30) vs **0.58** for 60/40 SPY/TLT and 0.41 for a naive 50/50 GLD/TLT; net max DD −52.6%; ~6.3x turnover ≈ 85bps/yr cost drag. Lookback sensitivity: Sharpe 0.11–0.25 across 15/20/25/30d. Did NOT decay OOS (0.09 → 0.43).
+**Evidence source code:** committed CSVs + notebook; reproducible.
+**Critique:** the model of an honest negative — mechanism stated, sensitivity shown, OOS shown, conclusion blunt. Regime-persistence story failed net of costs.
+**Survives costs?** No — trailing a do-nothing static blend is the killer, not costs alone.
+**Next step:** reuse the memo/notebook as the template for any XAUUSD monthly-rotation test; do not re-derive the GLD/TLT switch.
+
+## 31 · STRATEGY (research) · Monthly S&P momentum, point-in-time + walk-forward
+**Rules:** (description) monthly-rebalanced momentum strategy on S&P 500 stocks; point-in-time universe, transaction costs, walk-forward validation on the last segment. 2010–2025.
+**Source:** https://github.com/Matthew2006Aba/momentum-backtest
+**Evidence:** claims walk-forward + PIT + costs in description; numbers not read this pass.
+**Critique:** classic cross-sectional 12-1 momentum; already related to known.md's daily/crypto momentum family but this one is monthly and transaction-cost honest.
+**Survives costs?** Monthly turnover costs are the crux — it claims to model them.
+**Next step:** if a stock-universe test is ever run, this repo's PIT+WF machinery is the harness to lift (research repo).
+
+## 32 · STRATEGY (research) · GEM — global equity momentum, monthly vs biweekly rebalance
+**Rules:** (description) Global Equity Momentum rotation over global equity + bond ETFs; gem_1month.py vs gem_2weeks.py compares rebalance frequency impact on return/DD/robustness.
+**Source:** https://github.com/majonez-getc/Global-Momentum-Rebalancing-GEM-Strategy-with-Monthly-Biweekly-Rotation
+**Evidence:** none read this pass.
+**Critique:** the *rebalance-frequency* comparison is the value — it tests whether 2-week rotation beats 1-month (turnover vs signal freshness).
+**Survives costs?** ETF-level, out-of-CFD scope; research only.
+**Next step:** nothing on our book; keep as a method note for rebalance-frequency tests.
+
+## 33 · STRATEGY (research) · DAX 40 Jegadeesh-Titman 12-1 momentum
+**Rules:** (description) cross-sectional 12-month-minus-1-month momentum on DAX 40 constituents, monthly rebalance, ATR/sharpe/drawdown + monthly-return heatmap.
+**Source:** https://github.com/iamzaheen/dax-momentum-backtest
+**Evidence:** none read this pass.
+**Critique:** J-T 12-1 is the canonical factor; DAX is a new index corner if the symbol list ever extends to Europe.
+**Survives costs?** Index CFD has no constituent cross-section for us — research-only.
+**Next step:** skip unless the Manager adds the DAX40 universe; keep as a factor replication reference.
+
+## 34 · STRATEGY (research) · Nasdaq never-sell hybrid — B&H vs GEM vs hybrid
+**Rules:** (description) monthly backtest comparing Nasdaq buy-and-hold, Expanded GEM, and a hybrid that never fully sells a Nasdaq core; modelled with taxes, fees, CPI-adjusted contributions.
+**Source:** https://github.com/Kostee/gem-nasdaq-hybrid-backtest
+**Evidence:** none read this pass.
+**Critique:** a "core-and-satellite" wrapper — directly relevant to NAS100 if we ever run a weekly/monthly regime sleeve.
+**Survives costs?** Research-only on CFDs.
+**Next step:** read if a NAS100 monthly regime sleeve is proposed; otherwise park.
+
+## 35 · STRATEGY (research) · Cross-sectional ETF momentum, monthly, cost-modelled
+**Rules:** (description) cross-sectional momentum over an ETF universe, monthly rebalance, transaction-cost modelling, robustness tests across parameters (python/pandas/statsmodels).
+**Source:** https://github.com/minckr/etf-momentum-strategy
+**Evidence:** none read this pass.
+**Critique:** ETF-universe momentum; same cost-discipline theme as items 30-34.
+**Survives costs?** Research-only.
+**Next step:** method repo (cost model + robustness), not a trade.
+
+## 36 · LEAD (research) · Sector ETF momentum, monthly, vs SPY
+**Rules:** (description) monthly sector-ETF momentum rotation backtested vs SPY benchmark.
+**Source:** https://github.com/alpha4em/sector-momentum-backtest
+**Evidence:** educational; none read this pass.
+**Critique:** sector rotation is the monthly-classic; relation to NAS100 is via index momentum only.
+**Survives costs?** Research-only.
+**Next step:** skip; covered by items 31-35's method.
+
 ## Good places for future searches
-- https://in.tradingview.com/scripts/1h/?script_type=strategies · /4h/ · /daily/ · /swing/ — plain fetch, full rules in listing descriptions (verified again this pass).
+- https://in.tradingview.com/scripts/1h/?script_type=strategies · /4h/ · /daily/ · /swing/ · /weekly/ · /monthly/ — plain fetch, full rules in listing descriptions (verified again this pass).
 - https://www.quantconnect.com/tutorials/strategy-library/ — 83 educational strategies with concrete rules + honest reporting template (no per-strategy stats on index; grab the article page for numbers).
 - https://github.com/EarnForex/Spike-Trader — complete MT4/5 EA with exact coded defaults (D1 USDCAD).
-- Search pattern that worked: GitHub `q=daily+timeframe+strategy+backtest`, `q=swing+trading+strategy+backtest`, `q=h1+strategy+backtest+forex` — all returned fresh, non-clone-farm repos.
+- https://github.com/rohan-joshua-git/GLD-TLT-Relative-Momentum-Backtest — model honest negative: memo + committed data + lookback-sensitivity + OOS split (gold-relevant).
+- Search patterns that worked: GitHub `q=daily+timeframe+strategy+backtest`, `q=swing+trading+strategy+backtest`, `q=h1+strategy+backtest+forex`, `q=weekly+timeframe+strategy+backtest`, `q=monthly+momentum+strategy+backtest` — all returned fresh, non-clone-farm repos.
