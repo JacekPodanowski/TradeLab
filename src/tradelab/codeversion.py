@@ -1,7 +1,7 @@
 """The Lab runs the code on main (docs/GITHUB.md §3).
 
 When a pull brings new `src/` (a cloud session merged its work), each Lab worker notices it between two steps
-and exits; Docker (`restart: unless-stopped`) starts it again on the new code, because the Lab's image installs
+and exits (the dashboard too: `stop_on_new_code`, within a minute); Docker (`restart: unless-stopped`) starts it again on the new code, because the Lab's image installs
 the mounted repo in editable mode. A changed `pyproject.toml` needs a new image instead: the worker keeps the
 code it has and lab-sync raises `LAB_REBUILD` once. Off with `git.reload_code: false` in control/bot.yaml.
 
@@ -21,7 +21,7 @@ from pathlib import Path
 
 log = logging.getLogger("tradelab.code")
 UTC = timezone.utc
-WORKERS = ("lab-sync", "research", "analyzer")
+WORKERS = ("lab-sync", "research", "analyzer", "dashboard")
 
 
 def _rev(root: Path, spec: str) -> str:
@@ -93,6 +93,17 @@ class CodeWatch:
                      self.name, self.start["commit"][:7], now["commit"][:7])
             return "code"
         return None
+
+
+def stop_on_new_code(server, watch: "CodeWatch", poll_s: float = 5.0) -> None:
+    """The dashboard's watcher thread (2026-10-06: the research service restarted on new code and wrote a status
+    the old dashboard couldn't read, a 500 until someone restarted it): when `watch` says "code", the uvicorn
+    `server` shuts down cleanly and Docker starts the dashboard again on the new code, like the workers."""
+    while not server.should_exit:
+        if watch.check() == "code":
+            server.should_exit = True
+            return
+        time.sleep(poll_s)
 
 
 def lab_md(root: Path, data: Path, git_cfg: dict, last_error: str = "", now: datetime | None = None) -> str:

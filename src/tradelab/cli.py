@@ -736,8 +736,19 @@ def _dashboard_serve(args) -> int:
             print("tradelab dashboard: DASHBOARD_AUTH=login but no password is set. "
                   "Run: tradelab dashboard set-password", file=sys.stderr)
             return 2
-    uvicorn.run("tradelab.dashboard.app:app", host=args.host, port=args.port, reload=args.reload,
-                proxy_headers=True, log_level="info")
+    if args.reload:                                   # development: uvicorn reloads on every change itself
+        uvicorn.run("tradelab.dashboard.app:app", host=args.host, port=args.port, reload=True,
+                    proxy_headers=True, log_level="info")
+        return 0
+    import threading
+
+    from .codeversion import CodeWatch, stop_on_new_code
+    from .paths import data_dir
+    server = uvicorn.Server(uvicorn.Config("tradelab.dashboard.app:app", host=args.host, port=args.port,
+                                           proxy_headers=True, log_level="info"))
+    watch = CodeWatch(settings.repo_root, data_dir(), "dashboard")    # new src/ on main: Docker restarts it
+    threading.Thread(target=stop_on_new_code, args=(server, watch), name="code-watch", daemon=True).start()
+    server.run()
     return 0
 
 

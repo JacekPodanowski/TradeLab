@@ -82,3 +82,23 @@ def test_pull_says_when_it_brought_code(repo, tmp_path):
     sh(repo, "push", "-q", "origin", "main")
     r = pull(lab, GitSettings())
     assert r["changed"] and r["code"]
+
+
+def test_the_dashboard_shuts_down_cleanly_when_new_code_lands():
+    from tradelab.codeversion import stop_on_new_code
+
+    class Server:
+        should_exit = False
+
+    class Watch:
+        n = 0
+
+        def check(self):
+            self.n += 1
+            return "code" if self.n == 3 else None
+    s, w = Server(), Watch()
+    stop_on_new_code(s, w, poll_s=0)
+    assert s.should_exit and w.n == 3                  # uvicorn exits, Docker starts it on the new code
+    s2 = Server()
+    s2.should_exit = True
+    stop_on_new_code(s2, Watch(), poll_s=0)            # a server already stopping: the watcher just ends
