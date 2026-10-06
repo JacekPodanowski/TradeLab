@@ -1,0 +1,28 @@
+formation: "1"
+id: level_compression_break
+name: A flat level touched three times, squeezed by rising lows, breaks and runs
+kind: breakout
+source:
+  type: lead
+  ref: "Inventor 2026-10-06 (PLAN Inventions 1b); Osler, C. (2003), Currency Orders and Exchange Rate Dynamics: An Explanation for the Predictive Success of Technical Analysis, Journal of Finance 58(5)"
+  link: https://doi.org/10.1111/1540-6261.00594
+  summary: >
+    Osler found stop-loss orders cluster just beyond levels and, when hit, make price run further (trend
+    continuation), while take-profits cluster at the levels (reversals). A level tested many times collects
+    more stops beyond it; lows rising into it (an ascending triangle) mean buyers already lean on it.
+description: >
+  Our level detector (sr_levels on the trading timeframe): the last bar's nearest resistance was touched at
+  least $touches times, the lows of the last $w bars sit at least $rise_atr ATR above the lows of the $w bars
+  before them ($w_prev bars back: compression into the level), and this bar closes beyond the level. Mirror for a support with
+  falling highs. Not the plain multi-touch bounce (rejected: levels hold no more than random prices): the
+  claim is the break, after compression, where the stops are.
+market: {symbols: [XAUUSD, NAS100, EURUSD, GBPUSD, USDJPY, BTCUSD, XTIUSD], timeframes: [H1, H4]}
+params: {touches: 3, w: 10, w_prev: 11, rise_atr: 0.5}
+indicators:
+  atr: {fn: atr, length: 14}
+  lv:  {fn: sr_levels, left: 5, right: 5, lookback: 300, tol_atr: 0.25}
+detect:
+  long:  "lv.resistance_touches[1] >= $touches and close > lv.resistance[1] and lowest(low, $w)[1] > lowest(low, $w)[$w_prev] + $rise_atr * atr"
+  short: "lv.support_touches[1] >= $touches and close < lv.support[1] and highest(high, $w)[1] < highest(high, $w)[$w_prev] - $rise_atr * atr"
+claim: {horizon_bars: 20, direction: with, move_atr: 1.5}
+status: untested

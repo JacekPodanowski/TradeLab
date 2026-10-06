@@ -16,6 +16,7 @@ families:
   utbot_stc_h1: {enabled: false}   # under test (owner session 2026-10-06): UT Bot flip + Schaff Trend Cycle floor/ceiling on FX H1 (TradingView, WellmanApex)
   supertrend_ema200_trend: {enabled: false}   # under test (owner session 2026-10-06): Supertrend flip in the EMA-200 trend, held to the flip back, BTCUSD/XAUUSD H1+H4 (TradingView SuperFlip)
   macd_rsi_stoch_daily_breakout: {enabled: false}   # under test (owner session 2026-10-06): daily MACD+RSI+Stoch agree, buy-stop above the prior day's high, XTIUSD/XAUUSD H4 (TradingView, x001tk)
+  double_bottom_measured: {enabled: false}   # under test (Inventor 2026-10-06): double bottom/top neckline break, stop beyond both lows, ~measured-move target (H1/H4, 7 symbols)
 
 # Example of later entries written by the Manager:
 #  london_breakout: {enabled: true, pin: [v3], prune: [v2, v5], note: "v3 best E after costs"}

@@ -126,6 +126,16 @@ def test_time_exit_closes_at_the_next_open(tmp_path):
     assert s["exits"] == {"TIME": 1} and s["r"] == pytest.approx(0.5, abs=1e-4)
 
 
+def test_time_exit_bars_reads_a_param(tmp_path):
+    # `time_exit_bars: $n` (and `session.max_hold_bars`) resolve from params, as every other number does
+    p = strategy(tmp_path, time_exit_bars="$n")
+    doc = yaml.safe_load(p.read_text(encoding="utf-8"))
+    doc["params"] = {"n": 2}
+    p.write_text(yaml.safe_dump(doc), encoding="utf-8")
+    s = run(p, [(1.1, 1.1, 7, ()), (1.1, 1.1, 0, ()), (1.1, 1.1003, 0, ()), (1.1005, 1.1005, 0, ())] + flat(1.1005, 2))
+    assert s["exits"] == {"TIME": 1} and s["r"] == pytest.approx(0.5, abs=1e-4)
+
+
 def test_flatten_closes_at_the_next_open(tmp_path):
     p = strategy(tmp_path, session={"flatten": {"at": "00:45"}, "entry_windows": [["00:00", "00:20"]]})
     s = run(p, [(1.1, 1.1, 7, ()), (1.1, 1.1, 0, ()), (1.1, 1.1, 0, ()), (1.0996, 1.0996, 0, ())] + flat(1.0996, 2))

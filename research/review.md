@@ -1,10 +1,11 @@
 ---
-at: 2026-10-06 17:30 UTC
+at: 2026-10-06 21:00 UTC
 lab: online
+by: Inventor
 ---
-# index_orb beats a random direction; a flaw in formation testing found and fixed
-The placebo job shows **index_orb's direction beats a coin (p 0.001 on 10 years)**, so our one proven edge is real direction, not only the open's volatility.
-I turned the research inbox into **two new strategies**: **nas100_quiet_drift** (the Nikkei quiet-volume EA you marked, on NAS100) and **fx_ema_cross_daily_trend** (a replication of an MIT repo's EURUSD result on 847 trades).
-Checking the formation verdicts found **a flaw in the Formationer**: an oil "edge" at q 0.000 was an artefact of how it priced the inverse and bars touching both stop and target; it is fixed and every formation is re-tested.
-**16 formations and 4 strategies were archived** where the failure holds anyway, and archived formations no longer show on the panel.
-Next run reads the two new backfills and the re-tested formations, with double_bottom_top as the next strategy if its edge survives.
+# The Inventor's first run: a level strategy built where the data shows a real move
+Every first-generation level test failed (bounces, breaks of structure, filters, sr_trend_bounce at **-0.21R a trade**), so a level doesn't repel price on our data.
+The one level pattern with a real move, the double bottom (**+0.07R over random bars, q 0.003, 4,273 events**), lost only to costs on a 1-ATR stop, so I built **double_bottom_measured**: the same signal with a stop beyond both lows, where the costs are a third as large in R.
+**Four new level formations** test the opposite idea, that the stops beyond a level pull price through it: a squeeze into a level, a failed break that traps traders, the approach to a level, and a daily level broken on H4.
+I also **fixed an engine bug**: a time exit written as a parameter passed validation but crashed the backtest.
+Next run reads the family's backfill and the four verdicts.

@@ -1,0 +1,27 @@
+formation: "1"
+id: d1_level_break_h4
+name: An H4 close beyond a daily level touched three times, in the daily trend, runs
+kind: breakout
+source:
+  type: lead
+  ref: "Inventor 2026-10-06 (PLAN Inventions 1d)"
+  summary: >
+    Slow levels gather the most stops and the most attention (weeks of swing points on the daily chart); a
+    break in the daily market-structure trend's direction is where trend followers add and the other side's
+    stops sit. On H4 the costs are a small share of the move. Our intraday version (structure_bos_with_daily_trend)
+    was rejected; this one uses daily levels, not H1 swing points.
+description: >
+  sr_levels on D1 (swing pivots of 3 days each side over 250 days): the H4 close crosses above the daily
+  resistance of the last closed day, touched at least $touches times, while the daily structure trend is up.
+  Mirror for a support in a down trend.
+market: {symbols: [XAUUSD, NAS100, EURUSD, GBPUSD, USDJPY, BTCUSD, XTIUSD], timeframes: [H4], context_timeframes: [D1]}
+params: {touches: 3}
+indicators:
+  atr:   {fn: atr, length: 14}
+  lvd:   {fn: sr_levels, left: 3, right: 3, lookback: 250, tol_atr: 0.25, tf: D1}
+  trend: {fn: structure, swing: 3, tf: D1}
+detect:
+  long:  "trend.dir == 1 and lvd.resistance_touches >= $touches and close > lvd.resistance and close[1] <= lvd.resistance"
+  short: "trend.dir == -1 and lvd.support_touches >= $touches and close < lvd.support and close[1] >= lvd.support"
+claim: {horizon_bars: 30, direction: with, move_atr: 2.0}
+status: untested

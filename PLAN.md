@@ -14,12 +14,19 @@ cost-fragile**: proven only below ~1-2 points of slippage a fill (audit A-25); t
 (paused), xauusd_asia_drift (beats its placebo, p 0.006, but 10Y -0.06R), nas100_orb_retrace (no better than its
 placebo), nas100_orb30_break, xauusd_london_continuation, tsmom_12m (5Y +0.08R ±0.08), nas100_overnight_drift,
 and new nas100_quiet_drift and fx_ema_cross_daily_trend; 8 formations, all re-tested under the fixed study 4.
+**The Inventor's first inventions (2026-10-06):** double_bottom_measured (the one level pattern with a real move,
+traded with a structural stop) and 4 level formations (compression break, failed-break trap, magnet approach, a
+daily level broken on H4).
 
 ## Last runs
 
 One line a run, newest first, the 6 newest kept: `Manager|Inventor · <UTC time> · Lab online/offline · what was
 done, what it waits for`.
 
+- Inventor · 2026-10-06 ~21:00 UTC · Lab online (last `lab:` 20:40) · first run: levels v1 all failed (bounce,
+  break of structure, filters, sr_trend_bounce), so built **double_bottom_measured** (Inventions 2) and 4 level
+  formations (Inventions 1b-1e); **fixed an engine bug**: `time_exit_bars` / `max_hold_bars` given as `$param`
+  passed validation but crashed the backtest. Waits for: the family's backfill, the 4 verdicts.
 - Owner session · 2026-10-06 ~20:30 UTC · **the roles split**: the Manager (Sonnet, 06:07/18:07, MANAGER.md) keeps the app
   healthy and turns research into tests; the Inventor (Opus, 00:07/12:07, INVENTOR.md) invents and develops; the
   free agents see only WebHarvester/brief/ and their draft files are validated by Python. Next: the Inventor's
@@ -41,8 +48,6 @@ done, what it waits for`.
 Handoffs from the Manager (a test that looks wrong, a failure with a plausible fix, a repo to take, an owner's
 finding that is a strategy idea), one line each; the Inventor removes what it took.
 
-- 2026-10-06 · (owner) The roles split: the Inventor invents strategies and develops the app (INVENTOR.md); TODO.md
-  → Detectors v2 (T-56) is yours now. Start with the family on support levels and trend (Inventions 1).
 
 ## For the Manager
 
@@ -57,10 +62,36 @@ would prove or kill it, then `· <date>: <what was done, what's left>`. A family
 1. **A family on support levels and trend** (owner, 2026-10-06: invent it, many variants if needed). v1 levels
    and breaks of structure beat random bars nowhere (Direction 1 below); the claim worth building is a level's
    touch count, youth and lifecycle (a close-confirmed break, flip, expiry), and what traders trapped at a level
-   must do. Hypotheses, tests and results go here. Status: to start (detectors v2, TODO.md T-56).
+   must do. Hypotheses, tests and results go here. · 2026-10-06 (Inventor, first run): v1 is dead as a bounce or
+   a continuation (sr_multi_touch_bounce excess +0.00R on 75,234 events, structure_bos_with_daily_trend -0.01R,
+   sr_trend_bounce 5Y -0.21R, no filter helped): a level doesn't repel price. So the stops beyond it are the
+   claim now (Osler 2003: stops cluster beyond levels and make price run; Krüger 2026: round levels break more
+   often than placebo levels). Four formations, H1/H4 (costs a small share), all 7 symbols, each a new FDR test:
+   - **1b level_compression_break:** a resistance touched 3+ times, lows rising ≥ 0.5 ATR into it (an ascending
+     triangle), the close breaks it → 1.5 ATR in 20 bars. Proves: an edge in R beyond random bars; kills: none.
+   - **1c level_failed_break_trap:** a close beyond a 3-touch level, back inside on the next bar → the trapped
+     breakout traders' stops drive it back. Kills: none, like pdh_sweep and turtle soup.
+   - **1d level_magnet_approach:** an up bar within 0.25-1 ATR under a 3-touch resistance → runs through it (the
+     stop run). If levels pull rather than repel, this shows it; its inverse would mean they repel after all.
+   - **1e d1_level_break_h4:** the H4 close crosses a daily level touched 3+ times, in the daily structure trend
+     → 2 ATR in 30 H4 bars (slow: costs negligible).
+   Any confirmed one becomes a family with a structural stop (as Inventions 2); a by-track edge on one symbol a
+   formation of its own. Waits for: the 4 verdicts (results/formations/).
+2. **double_bottom_measured: the double bottom's move, with a stop that pays for it** (Inventor, 2026-10-06).
+   double_bottom_top is the one level pattern with a real move: +0.07R over random bars (q 0.003, 4,273 events,
+   both halves and sides, 11 of 14 tracks above 0) but -0.06R as a 1-ATR trade, because the costs (~0.11 ATR)
+   are ~0.13R on a 1-ATR stop. Mechanism: a low defended twice; the break of the neckline forces out the shorts
+   whose stops sit above it. The family stops a quarter ATR beyond both lows (≥ 2.25 ATR: costs ~0.03-0.06R; on
+   a random walk 0.027R), targets 1R (≈ the measured move), exits after 40 bars; H1 and H4, 7 symbols; the
+   evolver tries rr, the hold, the height, the buffer and the D1 trend as a filter. Proves: 3Y and 5Y above 0 on
+   100+ trades, then its random-direction placebo. Kills: 3Y/5Y below 0 (then: does the move scale with the
+   stop at all? read the learned range_atr). · 2026-10-06: built, validated, in the portfolio (enabled: false).
+   Waits for: its backfill, 1Y to 10Y.
 
 ## Waiting for the Lab
 
+- **The Inventor's (2026-10-06):** double_bottom_measured's backfill (1Y to 10Y); the verdicts of formations
+  level_compression_break, level_failed_break_trap, level_magnet_approach, d1_level_break_h4.
 - **The 8 formations re-tested under study 4** (sent 2026-10-06 evening: the inverse measured, ties on M1):
   double_bottom_top (study 3: edge +0.07 R, q 0.002, trade -0.06R: a strategy with better exits if it holds),
   pwh_pwl_sweep_reversal_eurusd, nas100_turn_of_month, trend_crash_rebound, xtiusd_eia_day_last_half_hour (study 4
@@ -169,7 +200,8 @@ The Manager keeps the free agents' topics full (MANAGER.md task 5); the Inventor
 0. **Formations → strategies, first pass** (owner, 2026-10-06; MANAGER.md task 1 step 6). The Formationer is
    fixed (study 3, Done below), so every formation is re-tested by itself, now with an after-costs number each.
    Next run: read the new verdicts; build strategies on nas100_opex_pin_inverse (its plain trade +0.05R spans 0:
-   exits), nas100_down_week_long and double_bottom_top if they still show an edge in R; archive what
+   exits), nas100_down_week_long and double_bottom_top if they still show an edge in R (double_bottom_top:
+   built as double_bottom_measured, 2026-10-06); archive what
    `tradelab archive suggest` lists (rejected, and `watch_formations`: inconclusive on the full period) unless
    another symbol, timeframe or session is a specific fix. New: pwh_pwl_sweep_reversal_eurusd (EURUSD only).
 1. **The evolver's search, scored for overfitting** (audit A-27 plateau and search on noise, A-28 CPCV; free inbox 2026-10-06): a plateau score on the

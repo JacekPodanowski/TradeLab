@@ -114,7 +114,8 @@ class Track:
         self.flatten_at = parse_hm(fl["at"]) if isinstance(fl, dict) and fl.get("at") else None
         self.before_weekend = bool(isinstance(fl, dict) and fl.get("before_weekend"))
         self.max_hold = parse_duration(resolve(ses["max_hold"], self.params)) if ses.get("max_hold") else None
-        self.max_hold_bars = ses.get("max_hold_bars")
+        mhb = ses.get("max_hold_bars")
+        self.max_hold_bars = int(_num(mhb, self.params, "session.max_hold_bars")) if mhb is not None else None
         self.point = point or 0.00001
         self.pip = pip or self.point * 10
         self.digits = digits
@@ -251,7 +252,8 @@ class Track:
                           for side, v in _sided(cl.get("exit_when")).items() if v is not None} if cl.get("exit_when") else {}
         te = cl.get("time_exit")
         self.time_exit = parse_duration(resolve(te, self.params)) if te else None
-        self.time_exit_bars = cl.get("time_exit_bars")
+        teb = cl.get("time_exit_bars")
+        self.time_exit_bars = int(_num(teb, self.params, "close.time_exit_bars")) if teb is not None else None
         self.manage_rules = [self._manage_rule(r, k) for k, r in enumerate(cl.get("manage") or [])]
         needs_atr = ("atr" in self.sl) or self.sl.get("min_atr") or self.sl.get("max_atr") or (
             self.tp and "atr" in self.tp) or (self.trail and self.trail.get("type", "atr") == "atr")
@@ -673,7 +675,7 @@ class Track:
             if lim is not None and held_min >= lim - 1e-9:
                 return [Action("close", "TIME")]
         for lim in (self.max_hold_bars, self.time_exit_bars):
-            if lim is not None and i - pos.open_i >= int(lim):
+            if lim is not None and i - pos.open_i >= lim:
                 return [Action("close", "TIME")]
         node = self.exit_when.get(side)
         if node is not None and node.at(env, i, st) == 1.0:

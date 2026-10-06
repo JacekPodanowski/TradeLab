@@ -1,0 +1,86 @@
+tsf: "1.1"
+
+meta:
+  id: double_bottom_measured
+  version: 1
+  name: Double bottom / top neckline break, stop beyond both lows, measured-move target
+  author: inventor
+  created: 2026-10-06
+  scope: {type: general}
+  description: >
+    [GENERAL] Works on: XAUUSD, NAS100, EURUSD, GBPUSD, USDJPY, BTCUSD, XTIUSD (H1, H4). Two lows within
+    half an ATR of each other, one in the last $w bars and one $gap bars earlier (a support touched twice);
+    the close breaks the highest high between them (the neckline, at least $min_height_atr ATR above the
+    lows): buy, stop a quarter ATR below the lower of the two lows, target $rr times that risk (about the
+    measured move: the pattern's height above the neckline), closed after $max_bars bars. Mirror for a double
+    top. Hypothesis (Inventor, PLAN Inventions 2): the formation double_bottom_top found a real move, +0.07R a
+    trade over random bars (q 0.003, 4,273 events, both halves, both sides, 11 of 14 tracks positive), that its
+    1-ATR trade couldn't pay for (-0.06R: costs ~0.11 ATR, ~0.13R on a 1-ATR stop). Mechanism: the second
+    test of a low is where the shorts who sold the first low's break attempt and the late shorts stack their
+    stops just above the neckline; the break forces them to buy, and the buyers who defended the low twice
+    now have a level to lean on. The stop beyond both lows is 2-4 ATR wide, so the same costs are ~0.03-0.06R:
+    if the move scales with the pattern, the edge survives them. Killed if 3Y/5Y stay below 0 on 100+ trades.
+  tags: [invented, support, resistance, levels, double-bottom, measured-move, h1, h4]
+  lineage: {parent: null, origin: lab, changes: []}
+
+market:
+  symbols: [XAUUSD, NAS100, EURUSD, GBPUSD, USDJPY, BTCUSD, XTIUSD]
+  timeframes: [H1, H4]
+  context_timeframes: [D1]
+
+session:
+  timezone: America/New_York
+  max_hold: "20d"
+
+params:
+  w: 8
+  gap: 20
+  tol_atr: 0.5
+  min_height_atr: 2.0
+  buffer_atr: 0.25
+  rr: 1.0
+  max_bars: 40
+
+indicators:
+  atr:   {fn: atr, length: 14}
+  trend: {fn: structure, swing: 3, tf: D1}
+
+open:
+  long:
+    trigger: "abs(lowest(low, $w)[1] - lowest(low, $w)[$gap]) < $tol_atr * atr and highest(high, $gap)[1] - max(lowest(low, $w)[1], lowest(low, $w)[$gap]) > $min_height_atr * atr and cross_above(close, highest(high, $gap)[1])"
+    order: {type: market}
+  short:
+    trigger: "abs(highest(high, $w)[1] - highest(high, $w)[$gap]) < $tol_atr * atr and min(highest(high, $w)[1], highest(high, $w)[$gap]) - lowest(low, $gap)[1] > $min_height_atr * atr and cross_below(close, lowest(low, $gap)[1])"
+    order: {type: market}
+  max_per_day: 1
+  one_position: true
+
+close:
+  stop_loss:
+    price:
+      long:  "min(lowest(low, $w)[1], lowest(low, $w)[$gap]) - $buffer_atr * atr"
+      short: "max(highest(high, $w)[1], highest(high, $w)[$gap]) + $buffer_atr * atr"
+    min_atr: 1.0
+    max_atr: 6.0
+  take_profit: {r: $rr}
+  time_exit_bars: $max_bars
+
+risk:
+  size: default
+
+evolution:
+  tune:
+    rr:             {choices: [0.75, 1.0, 1.5, 2.0]}
+    max_bars:       {choices: [20, 40, 80]}
+    min_height_atr: {choices: [1.5, 2.0, 3.0]}
+    buffer_atr:     {choices: [0.1, 0.25, 0.5]}
+  optional_filters:
+    - {name: d1_trend_l, when: "trend.dir == 1", side: long}
+    - {name: d1_trend_s, when: "trend.dir == -1", side: short}
+  max_changes_per_version: 1
+  objective: expectancy_r
+
+learn:
+  context:
+    range_atr: (highest(high, $gap)[1] - lowest(low, $gap)[1]) / atr
+    d1_trend: trend.dir

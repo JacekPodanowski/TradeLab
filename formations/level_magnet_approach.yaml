@@ -1,0 +1,25 @@
+formation: "1"
+id: level_magnet_approach
+name: Price moving toward a thrice-touched level runs through it (the stop run)
+kind: continuation
+source:
+  type: paper
+  ref: "Osler, C. (2003), Journal of Finance 58(5); Krüger (2026): round levels break more often than placebo levels (bounce 43.8% vs 47.5%, 15 markets)"
+  link: https://doi.org/10.1111/1540-6261.00594
+  summary: >
+    Stops cluster beyond known levels; if they are what moves price, a level does not repel price but pulls
+    it through. Our own bounce test agrees that levels don't repel (sr_multi_touch_bounce: no edge). This
+    tests the other half: the approach, before the touch.
+description: >
+  The nearest resistance (sr_levels, touched at least $touches times) lies between $min_atr and $near_atr ATR
+  above the close and this bar closed up: long, for a run through the level. Mirror toward a support.
+market: {symbols: [XAUUSD, NAS100, EURUSD, GBPUSD, USDJPY, BTCUSD, XTIUSD], timeframes: [H1, H4]}
+params: {touches: 3, near_atr: 1.0, min_atr: 0.25}
+indicators:
+  atr: {fn: atr, length: 14}
+  lv:  {fn: sr_levels, left: 5, right: 5, lookback: 300, tol_atr: 0.25}
+detect:
+  long:  "lv.resistance_touches >= $touches and between(lv.resistance - close, $min_atr * atr, $near_atr * atr) and close > close[1] and close > open"
+  short: "lv.support_touches >= $touches and between(close - lv.support, $min_atr * atr, $near_atr * atr) and close < close[1] and close < open"
+claim: {horizon_bars: 20, direction: with, move_atr: 1.5}
+status: untested

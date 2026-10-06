@@ -1,0 +1,26 @@
+formation: "1"
+id: level_failed_break_trap
+name: A close beyond a thrice-touched level, reclaimed on the next bar, reverses
+kind: reversal
+source:
+  type: lead
+  ref: "Inventor 2026-10-06 (PLAN Inventions 1c)"
+  summary: >
+    The breakout traders who bought the close beyond a well-known level are trapped when the next bar closes
+    back inside: their stops sit just under the level, so the reclaim forces them out, the other way.
+    The plain prior-day sweep (pdh_sweep_reversal) and the opening-range turtle soup were rejected; this
+    tests the same mechanism on levels the market itself tested three times (our sr_levels), with a full
+    close beyond, not a wick.
+description: >
+  The bar before closed above the resistance that sr_levels held two bars ago (touched at least $touches
+  times), and this bar closes back below it: short. Mirror at a support.
+market: {symbols: [XAUUSD, NAS100, EURUSD, GBPUSD, USDJPY, BTCUSD, XTIUSD], timeframes: [H1, H4]}
+params: {touches: 3}
+indicators:
+  atr: {fn: atr, length: 14}
+  lv:  {fn: sr_levels, left: 5, right: 5, lookback: 300, tol_atr: 0.25}
+detect:
+  long:  "lv.support_touches[2] >= $touches and close[1] < lv.support[2] and close > lv.support[2]"
+  short: "lv.resistance_touches[2] >= $touches and close[1] > lv.resistance[2] and close < lv.resistance[2]"
+claim: {horizon_bars: 20, direction: with, move_atr: 1.5}
+status: untested
