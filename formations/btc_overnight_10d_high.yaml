@@ -23,17 +23,26 @@ indicators:
 detect:
   long: "time_is(\"16:00\") and close > hi10"
 claim: {horizon: "17h", direction: with, move_atr: 0.3}
-status: needs_more_data
+status: rejected
 results:
-  tested: '2026-10-02'
-  study_v: 2
+  tested: '2026-10-06'
+  study_v: 3
   period: 2016-04 .. 2026-04
   events: 266
-  excess_atr: 0.081
-  ci: [0.001, 0.161]
-  p: 0.09684
-  q: 0.2872
+  excess_r: -0.001
+  ci: [-0.035, 0.033]
+  p: 0.95504
+  q: 0.9936
   hit: 0.429
-  baseline_hit: 0.422
-  why: 'inconclusive: excess +0.08 ATR, q 0.287'
+  baseline_hit: 0.421
+  backtest:
+    trades: 267
+    e_r: -0.086
+    ci: [-0.126, -0.045]
+    pf: 0.56
+    total_r: -22.8
+    cost_atr: 0.062
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.00 R, 90% CI top +0.03 < 0.1; as a trade -0.09R after costs on 267'
   report: results/formations/btc_overnight_10d_high.md

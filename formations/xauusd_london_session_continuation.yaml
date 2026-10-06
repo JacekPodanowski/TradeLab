@@ -24,4 +24,26 @@ detect:
   long:  "time_is(\"08:15\") and close > lc + $min_gap_atr * atr"
   short: "time_is(\"08:15\") and close < lc - $min_gap_atr * atr"
 claim: {horizon: "8h", direction: with, move_atr: 3.0}
-status: untested
+status: rejected
+results:
+  tested: '2026-10-06'
+  study_v: 3
+  period: 2016-04 .. 2026-04
+  events: 2580
+  excess_r: -0.043
+  ci: [-0.099, 0.012]
+  p: 0.20167
+  q: 0.4898
+  hit: 0.244
+  baseline_hit: 0.255
+  backtest:
+    trades: 2580
+    e_r: -0.239
+    ci: [-0.289, -0.189]
+    pf: 0.71
+    total_r: -616.7
+    cost_atr: 0.248
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.04 R, 90% CI top +0.01 < 0.1; as a trade -0.24R after costs on 2580'
+  report: results/formations/xauusd_london_session_continuation.md

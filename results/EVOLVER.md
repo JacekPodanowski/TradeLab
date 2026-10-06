@@ -4,7 +4,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 R per trade; d = the variant minus its parent on the same trades.
 
 - **waits:** no
-- **searching:** S-0098 nas100_orb_retrace@v1, stage parent, since 2026-10-06T13:52, 0 backtests (0 from backfill cells), 1 queued
+- **searching:** S-0098 nas100_orb_retrace@v1, stage candidates, since 2026-10-06T13:52, 17 backtests (0 from backfill cells), 5 queued
 
 ## Last search per family
 
@@ -88,14 +88,14 @@ R per trade; d = the variant minus its parent on the same trades.
 
 no search has reached out of sample yet
 
-## Candidates of the latest search (S-0097)
+## Candidates of the latest search (S-0098)
 
-registry rows: screened 8, candidate 5; the first in order:
-- X-00904 screened +with_prev_day_s: d +0.013, p 0.34
-- X-00905 screened min_range_atr 0.15→0.3: d +0.011, p 0.42
-- X-00906 screened +daily_trend_l: d +0.010, p 0.4
-- X-00907 screened +gap_small: d +0.000, p 1
-- X-00908 screened min_range_atr 0.15→0.1: d -0.004, p 0.84
-- X-00909 screened min_range_atr 0.15→0.0: d -0.008, p 0.91
-- X-00910 screened +daily_trend_s: d -0.014, p 0.62
-- X-00911 screened rr 2→1.5: d -0.016, p 0.71
+registry rows: screened 10; the first in order:
+- X-00917 screened min_range_atr 0.1→0.2: d +0.069, p 0.28
+- X-00918 screened +with_prev_day_s: d +0.064, p 0.3
+- X-00919 screened min_range_atr 0.1→0.05: d +0.000, p 1
+- X-00920 screened rr 3→2: d +0.000, p 1
+- X-00921 screened rr 3→4: d +0.000, p 1
+- X-00922 screened min_range_atr 0.1→0.0: d -0.014, p 0.84
+- X-00923 screened +with_prev_day_l: d -0.059, p 0.67
+- X-00924 screened expire 12→6: d -0.108, p 0.75

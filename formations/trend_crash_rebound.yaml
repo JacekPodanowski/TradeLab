@@ -26,4 +26,17 @@ indicators:
 detect:
   long: "time_is(\"17:00\") and close < day[20] - 2 * atr and atr_fast > 1.5 * atr_slow"
 claim: {horizon: "8d", direction: with, move_atr: 1.0}
-status: untested
+status: needs_more_data
+results:
+  tested: '2026-10-06'
+  study_v: 3
+  period: 2016-04 .. 2026-04
+  events: 70
+  excess_r: 0.078
+  ci: [-0.104, 0.26]
+  p: 0.47603
+  q: null
+  hit: 0.529
+  baseline_hit: 0.466
+  why: 70 events < 100
+  report: results/formations/trend_crash_rebound.md

@@ -31,6 +31,7 @@ comes in only with its test (knowledge/README.md).
 **Source:** Daniel, K. & Moskowitz, T.J. (2016), Momentum Crashes, Journal of Financial Economics 122(2).
 **Evidence:** paper.
 **Tested by:** formation trend_crash_rebound (built 2026-10-06; untested)
+**Result (formation trend_crash_rebound, 2026-10-06):** needs_more_data: 70 events < 100 → results/formations/trend_crash_rebound.md
 **Use:** optional veto for donchian_trend, supertrend_adx and ema_pullback: no new trend entries after a large drawdown combined with a high ATR percentile.
 
 ### K-trends-007 · A break of structure in the higher timeframe's trend continues
@@ -39,6 +40,7 @@ comes in only with its test (knowledge/README.md).
 **Source:** practitioner (Dow theory, market-structure trading; Elder's triple screen, 1985); no published out-of-sample evidence on our markets yet (research topics trend-detection-market-structure, multi-timeframe-trend-alignment-evidence).
 **Evidence:** practitioner.
 **Tested by:** formation structure_bos_with_daily_trend (untested); as a filter on our families: control/jobs/levels-trend-filters-*.yaml
+**Result (formation structure_bos_with_daily_trend, 2026-10-06):** rejected: no edge: excess -0.01 R, 90% CI top +0.01 < 0.1; as a trade -0.13R after costs on 13938 → results/formations/structure_bos_with_daily_trend.md
 **Use:** the structure detector as the trend filter that replaces the EMA filters that failed (PLAN direction 3).
 
 ## Indices (NAS100)

@@ -1,5 +1,5 @@
-# BACKFILL  2026-10-06 14:07 UTC
-cells 140: done 73, empty 25, held 10, skipped 32
+# BACKFILL  2026-10-06 14:18 UTC
+cells 140: done 78, empty 22, skipped 40
 engine: ready
 read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge shows only when the interval stays above 0; ! = data warning (below); 5Y/10Y run where 3Y is promising or 1Y or 3Y is positive (held = waiting for 3Y, skipped = neither); stale = done under an older cost model, running again under costs v2
 
@@ -13,10 +13,10 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | nas100_overnight_drift@v1 | +3.2R 248tr (+0.01R/tr ±0.04) | +12.7R 743tr (+0.02R/tr ±0.02) | 0/1 empty | 0/1 empty |
 | sr_trend_bounce@v1 | -895.9R 4536tr (-0.20R/tr ±0.03) | -2806.2R 13472tr (-0.21R/tr ±0.02) | 0/14 empty | 0/14 empty |
 | tsmom_12m@v1 | +12.8R 66tr (+0.19R/tr ±0.18) n<100 | +13.5R 207tr (+0.06R/tr ±0.11) | 0/7 empty | 0/7 empty |
-| us_open_orb@v1 | -39.8R 365tr (-0.11R/tr ±0.20) | 1/3 empty | 0/3 empty | 0/3 empty |
+| us_open_orb@v1 | -39.8R 365tr (-0.11R/tr ±0.20) | -148.3R 1103tr (-0.13R/tr ±0.11) | 0/3 empty | 0/3 empty |
 | xauusd_asia_drift@v1 | +25.2R 256tr (+0.10R/tr ±0.13) | +25.3R 771tr (+0.03R/tr ±0.07) | -10.1R 1286tr (-0.01R/tr ±0.05) | -148.2R 2576tr (-0.06R/tr ±0.04) |
-| xauusd_london_continuation@v1 | -18.2R 519tr (-0.04R/tr ±0.07) | 0/2 empty | 0/2 held | 0/2 held |
-| xtiusd_pit_orb@v1 | -33.2R 136tr (-0.24R/tr ±0.27) | 0/1 empty | 0/1 held | 0/1 held |
+| xauusd_london_continuation@v1 | -18.2R 519tr (-0.04R/tr ±0.07) | -17.0R 1552tr (-0.01R/tr ±0.04) | 0/2 empty | 0/2 empty |
+| xtiusd_pit_orb@v1 | -33.2R 136tr (-0.24R/tr ±0.27) | -87.1R 417tr (-0.21R/tr ±0.16) | 0/1 skipped | 0/1 skipped |
 
 ## Costs: the old cost model next to v2
 Per period: the cells measured under an older cost model (`costs_v` in brackets): their pooled mean R per trade and trades then, and the same cells under costs v2 (`k/m` = redone of them; 5Y/10Y cells the new 3Y result skips are not run again).

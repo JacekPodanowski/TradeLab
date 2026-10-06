@@ -1,31 +1,37 @@
-# btc_overnight_10d_high · NEEDS_MORE_DATA
+# btc_overnight_10d_high · REJECTED
 
 BTCUSD on a 10-day high, held over the US night (Mon, Tue, Fri closes) (timing). Claim: with the detected side, 0.3 ATR within 17h.
-Tracks: BTCUSD × H1. Tested 2026-10-02, period 2016-04 .. 2026-04 (the 6-month holdout untouched).
+Tracks: BTCUSD × H1. Tested 2026-10-06, period 2016-04 .. 2026-04 (the 6-month holdout untouched).
 
-**Verdict:** needs_more_data: inconclusive: excess +0.08 ATR, q 0.287
+**Verdict:** rejected: no edge: excess -0.00 R, 90% CI top +0.03 < 0.1; as a trade -0.09R after costs on 267
 
 ## Event study
 
-Excess = the move to the horizon's close in the claimed direction, in ATR, minus the baseline's move (bars of the same track at the same local hour and ATR tercile of that hour over the previous 60 trading days, earlier bars only). Day-clustered errors.
+Excess = the claim as a trade (entry at the next bar's open, 1-ATR stop, target 0.3 ATR, closed at the horizon) in R before costs, minus the same trade's mean R on baseline bars (the same track, side, local hour and ATR tercile of that hour over the previous 60 trading days, earlier bars only): a placebo of random entries. Day-clustered errors.
 
-| group | events | days | excess ATR | 90% CI | p |
+| group | events | days | excess R | 90% CI | p |
 |---|---|---|---|---|---|
-| **all** | 266 | 266 | +0.081 | [+0.001, +0.161] | 0.0968 |
-| high | 106 | 106 | +0.097 | [-0.012, +0.206] | 0.1412 |
-| low | 118 | 118 | +0.125 | [-0.020, +0.270] | 0.1551 |
-| mid | 42 | 42 | -0.084 | [-0.220, +0.051] | 0.3012 |
-| long | 266 | 266 | +0.081 | [+0.001, +0.161] | 0.0968 |
-| 1st half | 133 | 133 | +0.175 | [+0.037, +0.312] | 0.0375 |
-| 2nd half | 133 | 133 | -0.013 | [-0.094, +0.068] | 0.7898 |
-| BTCUSD@H1 | 266 | 266 | +0.081 | [+0.001, +0.161] | 0.0968 |
+| **all** | 266 | 266 | -0.001 | [-0.035, +0.033] | 0.9550 |
+| high | 106 | 106 | +0.007 | [-0.048, +0.061] | 0.8380 |
+| low | 118 | 118 | +0.004 | [-0.047, +0.054] | 0.8974 |
+| mid | 42 | 42 | -0.035 | [-0.128, +0.057] | 0.5226 |
+| long | 266 | 266 | -0.001 | [-0.035, +0.033] | 0.9550 |
+| 1st half | 133 | 133 | +0.039 | [-0.010, +0.088] | 0.1922 |
+| 2nd half | 133 | 133 | -0.041 | [-0.088, +0.006] | 0.1518 |
+| BTCUSD@H1 | 266 | 266 | -0.001 | [-0.035, +0.033] | 0.9550 |
 
-Reached 0.3 ATR: 43% of events vs 42% baseline (excess +0.006, 90% CI [-0.044, +0.056]).
-FDR: p 0.0968, BH q 0.2872 over 86 tests (every formation ever tested, the untested at p = 1).
+Target before stop: 43% of events vs 42% baseline (excess +0.007, 90% CI [-0.043, +0.058]).
+FDR: p 0.9550, BH q 0.9936 over 103 tests (every formation ever tested, the untested at p = 1).
 Detected on 266 bars of 59557; 266 events after the no-overlap rule.
 
 ## Mini-backtest
 
-Not run: the event study shows no edge that passes FDR.
+A screen (the event study passed no FDR edge, so this adds no test): what the claim earns as a trade; a 90% interval wholly below 0 rejects the formation.
 
-_Run time 1 s._
+The claim as a trade (1-ATR stop, target 0.3 ATR, closed at the horizon), after costs: 267 trades, E -0.086R, 90% CI [-0.126, -0.045], PF 0.56, total -22.8R.
+
+| track | trades | R | PF | skipped | data |
+|---|---|---|---|---|---|
+| BTCUSD@H1 | 267 | -22.8 | 0.56 | 0 | 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06) |
+
+_Run time 502 s._
