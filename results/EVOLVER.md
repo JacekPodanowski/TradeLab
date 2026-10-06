@@ -49,6 +49,7 @@ R per trade; d = the variant minus its parent on the same trades.
 | supertrend_adx>NAS100 | supertrend_adx@v1>NAS100 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T20:25 | refused | 0.14 | 42 | 0 | no finding: best +h4_trend_l: d +0.03R < 0.10 p=0.0134 (124 tried in the family) |
 | supertrend_adx>XAUUSD | supertrend_adx@v1>XAUUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T20:15 | refused | 0.14 | 47 | 0 | no finding: best +adx_rising: trades 74 of 901 < 60% (115 tried in the family) |
 | supertrend_adx>XTIUSD | supertrend_adx@v1>XTIUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T19:57 | refused | 0.14 | 48 | 0 | no finding: best +adx_rising: trades 52 of 1095 < 60% (95 tried in the family) |
+| supertrend_ema200_trend | supertrend_ema200_trend@v1 · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 | 2026-10-06T20:06 | refused | 0.01 | 20 | 0 | no finding: best st_mult 3.0→5.0: d +0.07R < 0.10 p=0.179 (4 tried in the family) |
 | tsmom_12m | tsmom_12m@v1 · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 | 2026-10-06T17:25 | refused | 0.00 | 84 | 0 | no finding: best sl_atr 3.0→2.5: d -0.02R < 0.10 p=0.676 (14 tried in the family) |
 | vwap_reversion | vwap_reversion@v1 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T12:42 | refused | 1.96 | 48 | 0 | no finding: best -XAUUSD (symbol): trades 552 of 1625 < 60% (37 tried in the family) |
 | vwap_reversion>NAS100 | vwap_reversion@v1>NAS100 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T20:37 | refused | 0.09 | 24 | 0 | no finding: best time_exit 2h→1h: d +0.01R < 0.10 p=0.268 (51 tried in the family) |
@@ -58,8 +59,6 @@ R per trade; d = the variant minus its parent on the same trades.
 
 ## Last 30 events
 
-- 2026-10-06T13:18 SEARCH nas100_orb30_break variant=nas100_orb30_break@v1 search=S-0097: IS 2021-04-01..2024-09-30, OOS ..2026-04-01, 1 tracks
-- 2026-10-06T13:52 REFUSED nas100_orb30_break variant=nas100_orb30_break@v1 search=S-0097: no finding: best min_range_atr 0.15→0.4: d +0.10R < 0.10 p=0.0804 (13 tried in the family)
 - 2026-10-06T13:52 SEARCH nas100_orb_retrace variant=nas100_orb_retrace@v1 search=S-0098: IS 2021-04-01..2024-09-30, OOS ..2026-04-01, 1 tracks
 - 2026-10-06T14:29 REFUSED nas100_orb_retrace variant=nas100_orb_retrace@v1 search=S-0098: no finding: best break_frac 0.25→0.0: p 0.136 > level 0.000134 (LORD++ test 15, 0 earlier discoveries) (15 tried in the family)
 - 2026-10-06T14:29 SEARCH nas100_overnight_drift variant=nas100_overnight_drift@v1 search=S-0099: IS 2021-04-01..2024-09-30, OOS ..2026-04-01, 1 tracks
@@ -88,6 +87,8 @@ R per trade; d = the variant minus its parent on the same trades.
 - 2026-10-06T17:25 REFUSED london_breakout_au variant=london_breakout_au@v1 search=S-0110: no finding: best +adx_min: d +0.05R < 0.10 p=0.0251 (67 tried in the family)
 - 2026-10-06T17:25 SEARCH fx_ema_cross_daily_trend variant=fx_ema_cross_daily_trend@v1 search=S-0111: IS 2021-04-01..2024-09-30, OOS ..2026-04-01, 2 tracks
 - 2026-10-06T17:25 REFUSED fx_ema_cross_daily_trend variant=fx_ema_cross_daily_trend@v1 search=S-0111: no finding: best tp_atr 3.0→2.0: d +0.01R < 0.10 p=0.444 (18 tried in the family)
+- 2026-10-06T20:05 SEARCH supertrend_ema200_trend variant=supertrend_ema200_trend@v1 search=S-0112: IS 2021-04-01..2024-09-30, OOS ..2026-04-01, 4 tracks
+- 2026-10-06T20:06 REFUSED supertrend_ema200_trend variant=supertrend_ema200_trend@v1 search=S-0112: no finding: best st_mult 3.0→5.0: d +0.07R < 0.10 p=0.179 (4 tried in the family)
 
 ## Out of sample
 
@@ -105,14 +106,10 @@ The search's choice redone on every split of the window into N groups with K tes
 
 no search has reached CPCV yet
 
-## Candidates of the latest search (S-0111)
+## Candidates of the latest search (S-0112)
 
-registry rows: screened 6, candidate 3; the first in order:
-- X-01059 screened tp_atr 3.0→5.0: d +0.038, p 0.41
-- X-01060 screened sl_atr 1.5→3.0: d +0.016, p 0.46
-- X-01061 screened sl_atr 1.5→2.0: d +0.014, p 0.45
-- X-01062 screened +clear_of_daily: d +0.000, p 1
-- X-01063 screened sl_atr 1.5→2.5: d -0.000, p 0.5
-- X-01064 screened sl_atr 1.5→1.0: d -0.273, p 0.93
-- X-01065 candidate tp_atr 3.0→2.0: n 292, d +0.009, p 0.44
-- X-01066 candidate tp_atr 3.0→4.0: n 291, d -0.033, p 0.67
+registry rows: candidate 4; the first in order:
+- X-01068 candidate st_mult 3.0→2.0: n 1062, d +0.038, p 0.15
+- X-01069 candidate st_mult 3.0→4.0: n 526, d -0.050, p 0.81
+- X-01070 candidate st_mult 3.0→5.0: n 414, d +0.073, p 0.18
+- X-01071 candidate st_len 10→20: n 658, d +0.041, p 0.11
