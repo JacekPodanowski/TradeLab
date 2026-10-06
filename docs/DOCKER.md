@@ -123,8 +123,9 @@ docker compose exec research tradelab research backfill
 # The Trader updates itself
 
 An hour after each routine run (01:07, 07:07, 13:07, 19:07 UTC; the Inventor runs at 00:07 and 12:07, the Manager at 06:07 and 18:07),
-`scripts/trader_autodeploy.py` checks whether `main` changed the Trader's code (`src/`, `Dockerfile`, `pyproject.toml`,
-`deploy/trader/`) since its image was built (the image's `tradelab.code` label). If so, and the Trader holds no
+`scripts/trader_autodeploy.py` checks whether `main` changed the Trader's code (`src/`, `config/`, `Dockerfile`,
+`pyproject.toml`, `deploy/trader/`; `config/` since 2026-10-06: the image copies the broker symbol maps and the costs)
+since its image was built (the image's `tradelab.code` label). If so, and the Trader holds no
 position and no pending order, it builds the image from a clean checkout of `main` (`data/trader-build`, never the
 working copy) and recreates the container; busy = it waits for the next slot. Strategies and `control/` don't need
 it: the Lab sends them as the bundle. Windows Task Scheduler runs it every hour at :07 (task "TradeLab Trader

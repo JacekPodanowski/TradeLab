@@ -28,8 +28,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-HOURS_UTC = (1, 7, 13, 19)                      # an hour after the Manager's routine (7 */6 * * *)
-CODE_PATHS = ("src", "Dockerfile", "pyproject.toml", "deploy/trader")
+HOURS_UTC = (1, 7, 13, 19)                      # an hour after each routine run (the Inventor 00:07, 12:07; the Manager 06:07, 18:07)
+CODE_PATHS = ("src", "config", "Dockerfile", "pyproject.toml", "deploy/trader")   # config/: the image copies it
+                                                                                  # (broker symbol maps, costs)
 IMAGE = "tradelab-trader:latest"
 LABEL = "tradelab.code"
 COMPOSE = ["docker", "compose", "-f", str(ROOT / "deploy" / "trader" / "compose.yml")]

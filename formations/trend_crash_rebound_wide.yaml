@@ -24,4 +24,17 @@ indicators:
   day: {fn: sma, length: 1, tf: D1}
 detect: {long: 'time_is("17:00") and close < day[20] - 2 * atr and atr_fast > 1.5 * atr_slow'}
 claim: {horizon: 8d, direction: with, move_atr: 1.0}
-status: testing
+status: needs_more_data
+results:
+  tested: '2026-10-06'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 84
+  excess_r: 0.083
+  ci: [-0.09, 0.255]
+  p: 0.42752
+  q: null
+  hit: 0.536
+  baseline_hit: 0.467
+  why: 84 events < 100
+  report: results/formations/trend_crash_rebound_wide.md

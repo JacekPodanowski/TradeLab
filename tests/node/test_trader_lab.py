@@ -191,6 +191,14 @@ def test_bars_endpoint(traders):
     assert e.value.status == 422
 
 
+def test_symbols_endpoint_lists_the_brokers_names(traders):
+    t = traders()
+    c = TraderClient(t.url, TOKEN)
+    t.wait(lambda: c.status()["broker"]["connected"])
+    names = c.symbols()
+    assert "EURUSD" in names and names == sorted(names)
+
+
 def test_deals_endpoint_gives_a_positions_deals_read_only(traders, broker):
     from tradelab.sync.repair import deal_from
     t = traders()

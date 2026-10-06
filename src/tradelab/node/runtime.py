@@ -287,6 +287,12 @@ class TraderRuntime:
             raise BrokerError(f"broker not connected: {self.broker_error or 'connecting'}", "DISCONNECTED")
         return await self.broker.bars(symbol, tf, start, end)
 
+    async def broker_symbols(self) -> list[str]:
+        """The broker's own symbol names (read-only): to map a new symbol in config/brokers/ without a second login."""
+        if self.broker is None:
+            raise BrokerError(f"broker not connected: {self.broker_error or 'connecting'}", "DISCONNECTED")
+        return await self.broker.broker_symbols()
+
     async def deals_for(self, position_id: str) -> list:
         """A position's deals at the broker (read-only; the Lab's `trader repair-trades`, I-014)."""
         if self.broker is None:

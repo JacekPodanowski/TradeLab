@@ -24,4 +24,6 @@ indicators:
   atr: {fn: atr, length: 14, tf: D1}
 detect: {long: 'trading_days_to_month_end() == 0 and time_is("16:00")'}
 claim: {horizon: 4d, direction: with, move_atr: 0.5}
-status: testing
+status: needs_more_data
+results: {tested: '2026-10-06', study_v: 4, error: 'TraderError: HTTP 503: BLOCKED_PAYLOAD_TYPE: You are being rate
+    limited', report: results/formations/nas100_turn_of_month_wide.md}

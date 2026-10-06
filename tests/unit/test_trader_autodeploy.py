@@ -27,6 +27,6 @@ def test_it_restarts_only_on_new_code_and_an_idle_trader():
 
 
 def test_the_fingerprint_covers_the_traders_code_only():
-    assert D.CODE_PATHS == ("src", "Dockerfile", "pyproject.toml", "deploy/trader")
+    assert D.CODE_PATHS == ("src", "config", "Dockerfile", "pyproject.toml", "deploy/trader")   # config: in the image
     fp = D.fingerprint("HEAD")
-    assert len(fp.split(",")) == 4 and "-" not in fp.split(",")
+    assert len(fp.split(",")) == 5 and "-" not in fp.split(",")

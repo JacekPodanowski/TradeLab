@@ -78,6 +78,10 @@ class TraderClient:
         """A position's deals at the broker (read-only; `trader repair-trades`)."""
         return self._json("GET", f"/deals?{urlencode({'position_id': position_id})}", timeout=60)
 
+    def symbols(self) -> list[str]:
+        """The broker's own symbol names, through the Trader (read-only)."""
+        return self._json("GET", "/symbols", timeout=60)
+
     def bars(self, symbol: str, tf: str, start: datetime, end: datetime) -> list[list]:
         q = urlencode({"symbol": symbol, "tf": tf, "start": start.isoformat(), "end": end.isoformat()})
         return self._json("GET", f"/bars?{q}", timeout=180)

@@ -142,6 +142,15 @@ def build(settings: TraderSettings, broker_factory=None, run_loop: bool = True):
             return JSONResponse({"detail": str(e), "code": e.code}, status_code=503)
         return [[int(b.time.timestamp()), b.open, b.high, b.low, b.close, b.volume] for b in got]
 
+    @app.get("/symbols")
+    async def symbols():
+        """The broker's symbol names (read-only): the Lab maps a new symbol from them (config/brokers/<name>.yaml)
+        through the Trader, which holds the one login (docs/BROKER.md -> Who logs in)."""
+        try:
+            return await runtime.broker_symbols()
+        except BrokerError as e:
+            return JSONResponse({"detail": str(e), "code": e.code}, status_code=503)
+
     @app.get("/deals")
     async def deals(position_id: str = Query(..., min_length=1, max_length=40)):
         """A position's deals at the broker, read-only (the Lab's `trader repair-trades`, I-014)."""
