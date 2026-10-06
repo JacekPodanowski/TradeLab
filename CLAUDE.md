@@ -5,11 +5,12 @@ TradeLab exists to **make profit**: it finds the trading strategies that make th
 **Names:** the **Trader** is the small, deployable trading bot (24/7, this PC now, a VPS later). The **Lab** is the local PC: history, analysis, research, backfill. Use these names everywhere.
 
 **Who works here:**
-- **The Manager:** the one central AI, a claude.ai routine every 6 hours. Its role is to make profit with strategies; it develops the app only as far as that needs. Its role and its run: **[MANAGER.md](MANAGER.md)**; its plan: [PLAN.md](PLAN.md).
+- **The Manager** (Sonnet, a claude.ai routine at 06:07 and 18:07 UTC): keeps the app healthy and the research flowing: the owner's findings, health, the free agents' research turned into formations and strategies, archiving what failed, the knowledge tests, small TODO tasks. **[MANAGER.md](MANAGER.md)**.
+- **The Inventor** (Opus, a claude.ai routine at 00:07 and 12:07 UTC; owner, 2026-10-06): invents strategies nobody publishes, from our own data and tools, and develops the app as far as its inventions need. **[INVENTOR.md](INVENTOR.md)**; its plan: [PLAN.md](PLAN.md). Neither does the other's work: they hand over through PLAN.md (For the Inventor, For the Manager).
 - **Sessions with the owner:** do the owner's task.
 - **The local agent:** the tasks that need the PC, Docker or the Trader (TODO.md → Local agent).
 - **Cloud sessions** (claude.ai/code): code on a branch, merged into `main` when done (Rules of work 9).
-- **The free research agents** (the WebHarvester) run on the Lab by themselves; agents only give them topics (task B).
+- **The free research agents** (the WebHarvester) run on the Lab by themselves; agents only give them topics (task B). They see only `WebHarvester/brief/`, copies the Lab writes from `research/brief/` (the format, generic examples) plus failed.md, our costs and the engine's vocabulary: never our results or strategies.
 
 ## Never
 
@@ -19,14 +20,14 @@ TradeLab exists to **make profit**: it finds the trading strategies that make th
 - Conclude anything from fewer than 100 trades, from the 6-month holdout, or from your own arithmetic on raw trades. Read the analyzer's numbers.
 - Commit anything before the tests of what you changed pass (plus `tradelab validate` for strategy changes; the full suite only when needed: Rules of work 10).
 - Report a task to the owner by its id alone: always its title first (Start of every session, 4).
-- Commit or push in a session with the owner unless asked. (The Manager's routine commits and pushes to `main` itself: MANAGER.md.)
+- Commit or push in a session with the owner unless asked. (The Manager's and the Inventor's routines commit and push to `main` themselves.)
 - Draft, read, file or send partner messages unless the owner asks (task D).
 
 ## Start of every session
 
-0. **Get the newest `main` before anything else, and again before every new task** (owner, 2026-10-06: avoids merge conflicts with the cloud Manager, other sessions and the Lab's commits): `git fetch origin main`, then `git pull --rebase origin main` (a cloud session: `git checkout -B main origin/main`). Local uncommitted edits block it: commit your finished work first (or `git stash`, pull, `git stash pop`). Pull again right before you commit and push; never leave finished work uncommitted in the shared checkout (the Lab can't sync past it).
+0. **Get the newest `main` before anything else, and again before every new task** (owner, 2026-10-06: avoids merge conflicts with the cloud Manager and Inventor, other sessions and the Lab's commits): `git fetch origin main`, then `git pull --rebase origin main` (a cloud session: `git checkout -B main origin/main`). Local uncommitted edits block it: commit your finished work first (or `git stash`, pull, `git stash pop`). Pull again right before you commit and push; never leave finished work uncommitted in the shared checkout (the Lab can't sync past it).
 1. Read **[TODO.md](TODO.md)**: what's open and what waits for whom. **Its rules are at its top; follow them whenever you add, take or finish a task** (Current = every task doable now, shared equally over slots Agent 1, 2, 3 (Agent 4 only if needed), a new task to the free slot with the least work; a `· WORKING` slot is locked; finish completely, and a later check becomes a new small task; Later = only blocked tasks; no tables; IDEAS.md = proposals; done → one History line). If anything in it is already done or no longer true, correct it now (Rules of work 8).
-2. **TODO.md → Owner's findings first** (top priority). Then the owner's task, or the next open task in your slot of TODO.md's Current. (The Manager's run: MANAGER.md.)
+2. **TODO.md → Owner's findings first** (top priority). Then the owner's task, or the next open task in your slot of TODO.md's Current. (The routines' runs: MANAGER.md, INVENTOR.md.)
 3. Open **only** the docs the task needs (the maps below). Don't read the whole repo. **Working on strategies (a new one, a version, a formation, a filter): read [knowledge/compendium.md](knowledge/compendium.md) first** (only what is proven: build on it), and check [knowledge/failed.md](knowledge/failed.md) before you try an idea.
 4. **Name every task by what it does** (owner, 2026-10-02): a plain title of at most about 8 words ("Rebuild the Trader for the reconnect fix"), used first everywhere: TODO.md headings `#### Title (T-nn)`, History lines, status lines and **every report to the owner**. The id is only a tag in brackets after the title; never report a task by its id alone ("T-45 done" tells the owner nothing).
 5. **Status lives in TODO.md**, under each Agent slot: mark your slot `### Agent N · WORKING` with one `Status:` line under it and keep it current; read the other slots' Status lines to see who does what. You may edit a file another agent is working on rather than wait: leave `# NOTE Agent N: changed X for Y` at the change and a `Touched <file>: <what>` line under your Status. When you finish, remove the mark and those lines (`· STOPPED` with what's left if you stop unfinished).
@@ -37,11 +38,12 @@ TradeLab exists to **make profit**: it finds the trading strategies that make th
 
 Agents **never launch research agents themselves**. The Lab runs free research agents (OpenCode's free models, in the WebHarvester repo next to TradeLab) by itself, one at a time, until the topics run out or the free limit is hit: [docs/FREE_RESEARCH.md](docs/FREE_RESEARCH.md).
 - **The WebHarvester is a black box** (owner, 2026-10-05): never open its folder (its queue, results, researcher.md, git or tools) unless the owner explicitly asks. Topics go in through `research/topics.yaml`, results come out in `research/inbox/free/`, and `results/HARVESTER.md` shows each topic's state: that is all you use.
-- **Topics** in [research/topics.yaml](research/topics.yaml): the gaps (a losing strategy, an untested market, a formation that needs a source, a tool audit item). One or two sentences each, an `id` (the result's file name) and `searches: <n>`. **Sizes:** small (1–3 web searches: a fact, one paper's number) you do yourself; medium (~10) and big (~25) are topics. The list's order is the priority. A topic runs once; remove it when its result is reviewed. Quote any YAML value that contains `: `.
+- **Topics** in [research/topics.yaml](research/topics.yaml): the gaps (a losing strategy, an untested market, a formation that needs a source, a tool audit item). One or two sentences each, an `id` (the result's file name) and `searches: <n>`; `for: inventor` on the Inventor's own questions (they stay on top). **Sizes:** small (1–3 web searches: a fact, one paper's number) you do yourself; medium (~10) and big (~25) are topics. The list's order is the priority. A topic runs once; remove it when its result is reviewed. Quote any YAML value that contains `: `.
 - **Where to look** (owner, 2026-10-06): **strategies come from the trading platforms' strategy databases** (TradingView's public strategy scripts, MQL5 CodeBase, cTrader cBots, ProRealCode, QuantConnect, verified live records on Myfxbook/Darwinex): broad `tv-*` / platform scans, our 7 symbols, rules exact enough to code. **Reasons an edge exists** come from economics and market-structure publications (papers, central-bank research). **GitHub repos are best for the technical side** (validation, fills, costs, search methods): repos with code and published results. The free agents scan them (a `repo-*` topic per repo, small ones grouped, answered in a fixed short form); you open a repo yourself only when its answer says `take`, and only the files it names. Licence first: MIT/BSD/Apache may be adapted with credit; GPL/AGPL, paid or "no AI" → describe the method, write our own. A repo's numbers are a lead; our tests decide. **[research/REPOS.md](research/REPOS.md)** is the register: every repo's state, and the **proven sources** (repos whose part passed our tests), the first place to look for the next solution.
+- **Slow strategies are welcome** (owner, 2026-10-06): H1, H4, D1, weekly and monthly strategies count as much as intraday ones and may bring new insights (few trades a year, costs matter little, swaps are charged and in the backtest). Scan and test every timeframe: the engine trades M1 to H4 and reads D1 as context; a daily, weekly or monthly rule is written on H4 with D1 context (`strategies/tsmom_12m` is the example). A slow strategy still needs ≥ 100 trades to conclude, so it gets all 7 symbols and the 10Y backfill.
 - Any lead is welcome (a paper, a forum post, a blog): if it's testable on our prices, test it.
 
-**Reviewing a result** (`research/inbox/free/<id>.md`): the free models invent URLs and numbers, so check each item's source first. Then decide every item:
+**Reviewing a result** (`research/inbox/free/<id>.md`): judge each item on its rules and evidence (owner, 2026-10-06: the agents don't invent data; no source checks). Each result arrives with a **draft check** (every draft formation or strategy block run through our validator); an older file: `tradelab research harvester check <file>` (MANAGER.md task 4). Then decide every item:
 
 | Decision | When | Do |
 |---|---|---|
@@ -69,7 +71,7 @@ task's place saved. Never edit `data/research/` or `data/evolver/` by hand.
 
 ### D · Partner messages: only when the owner asks (owner, 2026-10-06)
 
-The partner project is TRADING_BOT_V1 ([docs/PARTNER.md](docs/PARTNER.md)); every message, ours and theirs, is in `Z_Communication/`. **Nobody drafts, reads, files or sends partner messages on their own**, the Manager's routine included. When the owner asks, follow [docs/COMMUNICATION.md](docs/COMMUNICATION.md): the draft `DRAFT - TL-<n>.md`, `tradelab partner status | sync | send | read`; a reply is kept verbatim, summarised, its ideas go to IDEAS.md and its tasks to TODO.md, docs/PARTNER.md is updated, then it is marked read. **`tradelab partner send` only after the owner says "send"** for that message.
+The partner project is TRADING_BOT_V1 ([docs/PARTNER.md](docs/PARTNER.md)); every message, ours and theirs, is in `Z_Communication/`. **Nobody drafts, reads, files or sends partner messages on their own**, the Manager's and the Inventor's routines included. When the owner asks, follow [docs/COMMUNICATION.md](docs/COMMUNICATION.md): the draft `DRAFT - TL-<n>.md`, `tradelab partner status | sync | send | read`; a reply is kept verbatim, summarised, its ideas go to IDEAS.md and its tasks to TODO.md, docs/PARTNER.md is updated, then it is marked read. **`tradelab partner send` only after the owner says "send"** for that message.
 
 ### E · Make our tools professional (the tools audit)
 
@@ -111,7 +113,7 @@ Every change: tests with the code (Rules of work 10), the one doc it belongs to,
 ## Project map
 
 ```
-MANAGER.md  PLAN.md                        the Manager's role and run · its development plan
+MANAGER.md  INVENTOR.md  PLAN.md           the Manager's run · the Inventor's run · the Inventor's plan (inventions, directions)
 TODO.md  IDEAS.md  README.md                what's open · ideas for the owner · overview
 control/   bot.yaml portfolio.yaml evolution.yaml research.yaml · owner: symbols.yaml agents.yaml safety.yaml
            symbols.yaml = we trade and research only XAUUSD NAS100 EURUSD GBPUSD USDJPY BTCUSD XTIUSD
@@ -161,12 +163,12 @@ Signposts, so you open the right file first. Each module's docstring says the re
 | A statistics gate or its numbers | `evidence/gates.py`, `evidence/methods/`, `control/evidence.yaml` (min/max bounds: the owner's) | EVIDENCE.md |
 | A report line or table | `analyzer/reports.py` (+ the module that computes it, above) | REPORTS.md |
 | A panel page | `dashboard/app.py`, `dashboard/templates/`, `lab_pages.py` | FRONTEND.md, API.md |
-| The Trader's loop, its API, the bundle | `node/runtime.py`, `node/api.py`, `node/bundle.py` (a change reaches the Trader by itself an hour after the Manager's run: `scripts/trader_autodeploy.py`) | ARCHITECTURE.md, API.md |
+| The Trader's loop, its API, the bundle | `node/runtime.py`, `node/api.py`, `node/bundle.py` (a change reaches the Trader by itself an hour after each routine run: `scripts/trader_autodeploy.py`) | ARCHITECTURE.md, API.md |
 | Broker connection, tokens, symbols | `broker/ctrader/` (`adapter.py`, `client.py`, `auth.py`; tests use `fake_server.py`), `config/brokers/` | BROKER.md |
 | Archiving, the knowledge check | `archive.py` (`tradelab archive …`), `knowledge.py` (`tradelab knowledge check`) | knowledge/README.md |
 | A CLI command | `cli.py` (every `tradelab …` command starts here) | COMMANDS.md |
 
-**Where the state lives:** the repo holds what the owner and the Manager steer (`control/`, `strategies/`, `formations/`, `knowledge/`, `research/`) and what the Lab publishes (`results/`). `data/` (on the PC only) holds the bar cache, the backfill cells, `data/research/jobs/state.json`, `data/evolver/`, `data/evidence/ledger.jsonl` and the Lab's database; a cloud session reads its summaries in `results/` (`results/data/*.csv` for numbers).
+**Where the state lives:** the repo holds what the owner and the agents steer (`control/`, `strategies/`, `formations/`, `knowledge/`, `research/`) and what the Lab publishes (`results/`). `data/` (on the PC only) holds the bar cache, the backfill cells, `data/research/jobs/state.json`, `data/evolver/`, `data/evidence/ledger.jsonl` and the Lab's database; a cloud session reads its summaries in `results/` (`results/data/*.csv` for numbers).
 
 | For … | Read |
 |---|---|
@@ -205,7 +207,7 @@ tradelab trader status · research status · research backfill · git status
    - never touch the 6-month holdout
    - compare only within one regime
    - episodes, not bars, are the unit
-4. **Rules change on evidence:** once a month the Manager proposes tighter or looser rules from what happened (MANAGER.md); the owner approves the big ones.
+4. **Rules change on evidence:** once a month the Inventor proposes tighter or looser rules from what happened (INVENTOR.md); the owner approves the big ones.
 5. **Code:** match the surrounding code. The engine is float64 with true / false / unknown conditions. Tests must pass before you say done.
 6. **Docs stay lean:** details go in their topic doc; README stays an overview; finished tasks leave TODO.md (one History line each).
 7. **Report honestly:** what you verified, what you couldn't, and what's still open.

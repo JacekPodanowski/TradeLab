@@ -150,3 +150,45 @@ def test_sync_keeps_each_results_items_and_writes_the_state_for_the_panel(tmp_pa
     snap = json.loads((root / "data" / "research" / "harvester_status.json").read_text())
     assert snap["paused"] == "research is asleep" and snap["running"] is None and snap["waiting"] == ["oil-eia"]
     assert snap["topics"]["gold-asia"]["status"] == "done"
+
+
+def test_sync_writes_only_the_brief_copies_and_checks_draft_blocks(tmp_path, monkeypatch):
+    root, work = _setup(tmp_path)
+    (root / "research" / "brief").mkdir()
+    (root / "research" / "brief" / "format.md").write_text("the format")
+    (root / "research" / "brief" / "README.md").write_text("for us, not them")
+    (root / "knowledge").mkdir()
+    (root / "knowledge" / "failed.md").write_text("- rsi2 failed")
+    (root / "knowledge" / "compendium.md").write_text("our proven edge")
+    (work / "brief").mkdir()
+    (work / "brief" / "old.md").write_text("stale")
+    monkeypatch.setattr(hv, "check_drafts", lambda text, root: "## TradeLab draft check\n- `formations/x.yaml`: valid\n")
+    hv.sync(root, work, root / "data")
+    assert sorted(p.name for p in (work / "brief").iterdir()) == ["failed.md", "format.md", "vocabulary.md"]   # no costs.yaml here
+    assert "our proven edge" not in "".join(p.read_text() for p in (work / "brief").iterdir())
+    _fake_opencode(monkeypatch)
+    hv.step(work, models=["m2"], now=NOW)
+    res = work / "results" / "gold-asia.md"
+    os.utime(res, (time.time() - 60, time.time() - 60))
+    st = hv.read_state(work)
+    st["running"] = "gold-asia"                                          # its agent still runs
+    hv._write_state(work, st)
+    assert hv.sync(root, work, root / "data")["collected"] == []
+    st["running"] = None
+    hv._write_state(work, st)
+    assert hv.sync(root, work, root / "data")["collected"] == ["gold-asia"]
+    assert "draft check" in (root / "research" / "inbox" / "free" / "gold-asia.md").read_text()
+
+
+def test_the_draft_check_validates_formation_and_strategy_blocks():
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[2]
+    f = (root / "research" / "brief" / "formation_example.yaml").read_text(encoding="utf-8")
+    s = (root / "research" / "brief" / "strategy_example.tsf.yaml").read_text(encoding="utf-8")
+    text = (f"## 1 · FORMATION · a\n```yaml\n{f}```\n## 2 · STRATEGY · b\n```yaml\n{s}```\n"
+            "```yaml\n# formations/bad.yaml\nid: bad\n```\n")
+    out = hv.check_drafts(text, root)
+    assert "`formations/inside_bar_breakout.yaml`: valid" in out
+    assert "`strategies/donchian_trend/v1.tsf.yaml`: valid" in out
+    assert "`formations/bad.yaml`: 1 error(s): missing name" in out
+    assert hv.check_drafts("## 1 · LEAD · nothing to compile\n", root) == ""

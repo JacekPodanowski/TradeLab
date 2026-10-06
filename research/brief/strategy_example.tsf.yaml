@@ -1,0 +1,57 @@
+# strategies/donchian_trend/v1.tsf.yaml
+# A generic example of a strategy draft (a textbook idea; TradeLab already tested and rejected this one).
+tsf: "1.0"
+
+meta:
+  id: donchian_trend                   # equals the folder name
+  version: 1
+  name: Donchian Breakout with Chandelier Trail
+  author: webharvester
+  created: 2026-10-06
+  scope: {type: general}
+  description: >
+    [GENERAL] Works on: BTCUSD, XAUUSD, XTIUSD.
+    Turtle-style breakout: enter on a close beyond the previous 20-bar H1 channel, initial stop 2 ATR,
+    trail 3 ATR behind price, no fixed target. Source: <author, URL>.
+  tags: [trend, breakout]
+  lineage: {parent: null, origin: lab, changes: []}
+
+market:
+  symbols: [BTCUSD, XAUUSD, XTIUSD]
+  timeframes: [M30, H1]                # each one runs as its own track; M1 to H4
+  context_timeframes: [H4]             # higher timeframes read as context (D1 too)
+
+session:
+  timezone: UTC
+  days: [mon, tue, wed, thu, fri]
+  entry_windows: [["00:00", "23:59"]]
+  flatten: {before_weekend: false}
+  max_hold: "48h"
+
+params:
+  channel: 20
+  sl_atr: 2.0
+  trail_atr: 3.0
+  adx_min: 18
+
+indicators:
+  atr:    {fn: atr, length: 14}
+  dc:     {fn: donchian, length: $channel}
+  adx:    {fn: adx, length: 14}
+  ema_h4: {fn: ema, length: 50, tf: H4}
+
+filters:
+  - {name: trending, when: adx.adx > $adx_min}
+
+open:
+  long:  {trigger: "close > dc.upper[1]", order: {type: market}}
+  short: {trigger: "close < dc.lower[1]", order: {type: market}}
+  max_per_day: 2
+  one_position: true
+
+close:
+  stop_loss: {atr: $sl_atr}
+  trailing:  {type: atr, mult: $trail_atr, activate_r: 0}
+
+risk:
+  size: default

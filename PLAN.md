@@ -1,11 +1,12 @@
-# PLAN.md: the Manager's development plan
+# PLAN.md: the Inventor's plan
 
-The Manager's own file (MANAGER.md): where the app is going, what is being researched and built, and what
-waits for the Lab. Kept short and current; finished directions leave with one line in Done.
+The Inventor's file (INVENTOR.md, owner 2026-10-06): where the app is going, what is being invented, researched
+and built, and what waits for the Lab. The Manager (MANAGER.md) writes only its Last runs line, Waiting for the
+Lab, the Research plan and For the Inventor. Kept short and current; finished items leave with one line in Done.
 
 **Goal:** strategies that make the most profit after costs, proven on our data (knowledge/README.md: Proven).
 **Phase 4 target (owner, 2026-10-06): ≥ 5 proven profitable strategies, aiming for 10, then live with real money (the owner decides). Score: 1 of 5 (index_orb: beats a random direction, p 0.001 on 10Y; cost-fragile: A-25).** Building strategies is the primary job; repos, research and app
-improvements feed it. Every run moves at least one candidate strategy forward (built, backfilled, read, fixed or archived).
+improvements feed it. Every Inventor run moves at least one invention forward (built, backfilled, read, fixed or dropped).
 **Where we stand (2026-10-06, evening):** one proven edge, index_orb (NAS100 opening-range breakout: +0.14 to
 +0.15R a trade on 5 and 10 years after costs; **its direction beats a random direction**, p 0.018 / 0.001), **but
 cost-fragile**: proven only below ~1-2 points of slippage a fill (audit A-25); the Trader's real fills decide (T-60).
@@ -14,8 +15,15 @@ cost-fragile**: proven only below ~1-2 points of slippage a fill (audit A-25); t
 placebo), nas100_orb30_break, xauusd_london_continuation, tsmom_12m (5Y +0.08R ±0.08), nas100_overnight_drift,
 and new nas100_quiet_drift and fx_ema_cross_daily_trend; 8 formations, all re-tested under the fixed study 4.
 
-## Last run
+## Last runs
 
+One line a run, newest first, the 6 newest kept: `Manager|Inventor · <UTC time> · Lab online/offline · what was
+done, what it waits for`.
+
+- Owner session · 2026-10-06 ~20:30 UTC · **the roles split**: the Manager (Sonnet, 06:07/18:07, MANAGER.md) keeps the app
+  healthy and turns research into tests; the Inventor (Opus, 00:07/12:07, INVENTOR.md) invents and develops; the
+  free agents see only WebHarvester/brief/ and their draft files are validated by Python. Next: the Inventor's
+  first run (Inventions 1, levels and trend).
 - 2026-10-06 ~17:30 UTC · owner-run Manager session · Lab online (last `lab:` 16:40) · **the free inbox into tests**:
   14 files read, sources checked (the Nikkei EA, the MIT FX repo and the Alpha Algo ORB article exist and match).
   Built **nas100_quiet_drift** (the owner-marked JPN225 Quiet Drift EA on NAS100; new indicator `tod_mean`) and
@@ -27,19 +35,29 @@ and new nas100_quiet_drift and fx_ema_cross_daily_trend; 8 formations, all re-te
   K-gold-003 to the compendium (a proven negative). Next: the two new families' backfill, the 8 formations'
   study-4 verdicts, double_bottom_top as a strategy if its edge survives study 4.
 - 2026-10-06 ~06:30 UTC · owner session (not the routine) · **the free inbox read: 11 results** (repos, placebo, levels), sources checked (16 repos exist; Aliipou/backtest-audit has no licence). Built **the random-direction placebo** (audit A-26: `job: placebo`, `strategy.invert.flip`, `evidence.stats.direction_placebo`) and sent placebo-orb (index_orb, nas100_orb_retrace, 5Y/10Y) and placebo-others (6 families, 5Y). Built **xauusd_london_continuation** (Task 3; tsmom-backtest, MIT). Knowledge: K-gold-003/004 new, K-liquidity-002/004 sources, 3 archived formations' rules moved to failed.md. Audit A-27 (the evolver's search robustness). Next: the placebo answers (T-57), the new family's backfill.
-- 2026-10-06 06:07 UTC · Lab online (last `lab:` 06:06) · **index_orb's break-even slippage is below 2 points a
-  fill** (10Y +0.02R ±0.085 at 2, −0.06R at 3, −0.18R at 5). Built **nas100_orb30_break** (30-minute range, stop
-  at its middle: several times index_orb's risk, so costs are a small share of R) and 2 stress jobs at 3 points.
-  Archived btc_night_drift, fx_post_fix_drift (stuck, no edge) and ny_sweep_london_range_reversal; 3 fixing rules
-  → failed.md; the Formationer retries an errored test daily. Free inbox: see the journal. Next: the stress jobs,
-  the filter jobs, the study-3 formation verdicts, the new families' backfill.
-- 2026-10-06 00:07 UTC · Lab online until 18:10 UTC (results since the last run) · **index_orb loses at 7 points
-  of NAS100 slippage** (5Y −0.13R ±0.105 on 868, 10Y −0.29R ±0.07 on 1,687); the 3-point job was refused by old
-  code, so jobs at 2, 3 and 5 points are sent. Found why the Trader's 6.8 points may overstate: slippage was
-  measured from a quote seconds old; fixed (fresh quote, `drift` and `quote_age_s` recorded; T-53 rebuild). Built
-  the evolver's coarse grid (improvement 2, first half) and formation ny_sweep_london_range_reversal (direction 0).
-  Inbox: 2 new files reviewed (5 items dropped, placebo references to A-26), 5 old ones deleted. Next: the
-  slippage break-even, the grid searches, the new formation's verdict.
+
+## For the Inventor
+
+Handoffs from the Manager (a test that looks wrong, a failure with a plausible fix, a repo to take, an owner's
+finding that is a strategy idea), one line each; the Inventor removes what it took.
+
+- 2026-10-06 · (owner) The roles split: the Inventor invents strategies and develops the app (INVENTOR.md); TODO.md
+  → Detectors v2 (T-56) is yours now. Start with the family on support levels and trend (Inventions 1).
+
+## For the Manager
+
+Handoffs from the Inventor (a Manager task it saw undone), one line each; the Manager removes what it did.
+
+## Inventions
+
+The Inventor's current work (INVENTOR.md, task 2): each idea with its hypothesis and mechanism, its test, what
+would prove or kill it, then `· <date>: <what was done, what's left>`. A family still being worked on is marked
+`iterating` (the Manager doesn't archive it).
+
+1. **A family on support levels and trend** (owner, 2026-10-06: invent it, many variants if needed). v1 levels
+   and breaks of structure beat random bars nowhere (Direction 1 below); the claim worth building is a level's
+   touch count, youth and lifecycle (a close-confirmed break, flip, expiry), and what traders trapped at a level
+   must do. Hypotheses, tests and results go here. Status: to start (detectors v2, TODO.md T-56).
 
 ## Waiting for the Lab
 
@@ -55,7 +73,7 @@ and new nas100_quiet_drift and fx_ema_cross_daily_trend; 8 formations, all re-te
 
 ## Research plan
 
-The Manager's own plan for the free agents (MANAGER.md task 2.2): kept full and updated every run.
+The Manager keeps the free agents' topics full (MANAGER.md task 5); the Inventor's own questions (`for: inventor`) go on top.
 - **Now (2026-10-06):** strategy databases, the owner's preferred source: TradingView's public strategy scripts
   (indices and gold; FX, oil and bitcoin), the other platforms' libraries (MQL5, cTrader, ProRealCode,
   QuantConnect) and verified live track records; economics publications for effects with a reason and a size;
@@ -64,11 +82,11 @@ The Manager's own plan for the free agents (MANAGER.md task 2.2): kept full and 
   with exact rules, 100+ trades and costs) or formations; (2) a platform that yields a strategy surviving our
   backfill gets a deeper second scan; (3) the economics effects with an out-of-sample size above our costs become
   formations, each with its knowledge rule.
-- **Waiting for:** tv-strategy-library-indices-gold, tv-strategy-library-fx-oil-btc, broker-platform-strategy-libraries,
+- **Waiting for:** tv-strategy-library-indices-gold, tv-slow-timeframe-strategies, broker-platform-strategy-libraries,
   live-track-record-strategies, economics-publications-intraday-edges, trend-detection-market-structure,
   pivot-levels-evidence → research/inbox/free/.
 
-## Directions (pick the top one that isn't waiting; one at a time)
+## Directions (the Inventor's: pick the top one that isn't waiting)
 
 0. **GitHub repos for the technical side** (owner, 2026-10-05; 2026-10-06: strategies come first from the platforms' strategy databases, see Research plan). Public repos with code and published results
    (backtests, replications, validation tools) are our best source: their rules are exact and their numbers
@@ -130,7 +148,10 @@ The Manager's own plan for the free agents (MANAGER.md task 2.2): kept full and 
    other session opens (London for EURUSD/GBPUSD, the Tokyo open for USDJPY, the US open for XTIUSD and
    XAUUSD). Use research jobs (control/jobs/) for sweeps.
 5. **Low-turnover designs.** Costs killed the textbook families: fewer, larger moves (daily and H4 swing
-   setups, wider targets), and strategies that skip the expensive hours (rollover, news minutes).
+   setups, wider targets), and strategies that skip the expensive hours (rollover, news minutes). Owner,
+   2026-10-06: **longer timeframes (H1, H4, D1, weekly, monthly) are acceptable and may bring new insights**:
+   build them from the research (2026-10-06: utbot_stc_h1, supertrend_ema200_trend and
+   macd_rsi_stoch_daily_breakout from the TradingView scan, beside tsmom_12m and fx_ema_cross_daily_trend).
 6. **Read the new knowledge tests** as they come back (`tradelab knowledge check`): a confirmed rule moves to the compendium and is built on; a failed one leaves.
 7. **Evolve the evolver.** Its first passes found nothing to keep (36 searches, ~2,600 backtests, best +0.14R
    under a +0.15R bar, then +0.10R). Find out why and make it useful: research how professionals search
@@ -143,7 +164,7 @@ The Manager's own plan for the free agents (MANAGER.md task 2.2): kept full and 
 8. **Evolve the winners.** index_orb (and every strategy that becomes proven) gets one improvement a week:
    through the evolver or a research-job sweep (control/jobs/), or by hand as a new version with its reason.
 
-## Next improvements (task G)
+## Next improvements (task G, the Inventor's)
 
 0. **Formations → strategies, first pass** (owner, 2026-10-06; MANAGER.md task 1 step 6). The Formationer is
    fixed (study 3, Done below), so every formation is re-tested by itself, now with an after-costs number each.

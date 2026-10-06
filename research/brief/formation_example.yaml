@@ -1,0 +1,28 @@
+# formations/inside_bar_breakout.yaml
+# A generic example of a formation draft (a textbook idea; TradeLab already tested and rejected this one).
+formation: "1"
+id: inside_bar_breakout
+name: Inside-bar breakout
+kind: breakout                         # reversal | continuation | breakout | timing | flow
+source:
+  type: practitioner                   # paper | book | lead | practitioner
+  ref: "priceaction.com, Inside Bar Trading Strategy"
+  link: https://priceaction.com/price-action-university/strategies/inside-bar/
+  summary: >
+    Practitioner claim: a close beyond an inside bar starts a move in that direction.
+description: >
+  The previous bar sits fully inside the bar before it (the mother bar); the current bar closes beyond
+  the inside bar's high or low.
+market: {symbols: [XAUUSD, NAS100, EURUSD], timeframes: [M15, H1]}
+session: {timezone: Europe/London, windows: [["07:00", "17:00"]]}   # optional: where it is looked for
+params: {}
+indicators:
+  atr: {fn: atr, length: 14}
+detect:                                # the bar on which the formation is complete, per side
+  long:  "high[1] < high[2] and low[1] > low[2] and close > high[1]"
+  short: "high[1] < high[2] and low[1] > low[2] and close < low[1]"
+claim:                                 # what should happen next if the formation is real
+  horizon_bars: 10                     # or horizon: "2h"; at most ~50 bars
+  direction: with                      # with = in the detected side's direction; against = the opposite
+  move_atr: 1.0                        # the target in ATR (traded with a 1-ATR stop)
+status: untested

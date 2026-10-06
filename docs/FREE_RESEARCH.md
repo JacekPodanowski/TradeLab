@@ -1,7 +1,8 @@
 # Research: the WebHarvester's free agents
 
 Web research runs on **OpenCode's free models**, not on our Claude quota (owner, 2026-10-02/03). The Lab
-runs the agents by itself; the Manager only sets the topics and reviews the results. Nobody launches a
+runs the agents by itself; the Manager sets the topics (the Inventor adds its questions, `for: inventor`) and
+reviews the results. Nobody launches a
 research agent by hand any more (the Researcher subagent is retired).
 
 ## The pieces
@@ -14,15 +15,16 @@ For the Manager and every agent session the WebHarvester is a **black box**: nev
 | The agents' repo | `WebHarvester/` next to TradeLab on the PC (its own git repo) | the owner: `researcher.md` (the agents' instructions), `tools/` (tools for them, empty for now) |
 | A topic waiting | `WebHarvester/queue/<id>.md` | the Lab, from the topic list |
 | An agent's answer | `WebHarvester/results/<id>.md` | the agent |
-| The answer for review | `research/inbox/free/<id>.md` | the Lab copies it here and deletes it from WebHarvester (its git history keeps it) |
+| The answer for review | `research/inbox/free/<id>.md`, with Python's **draft check** at its end | the Lab copies it here and deletes it from WebHarvester (its git history keeps it) |
+| What the agents see of TradeLab | `WebHarvester/brief/`: copies of `research/brief/*` (the result format, generic examples), `knowledge/failed.md`, our cost table and the engine's vocabulary | the Lab (`write_brief`), every sync |
 | The state | `results/HARVESTER.md` (and `tradelab research harvester status`); the panel's WebHarvester page | the Lab |
 
 ## How it runs
 
 1. **The `harvester` service** (docker-compose.yml) runs one agent at a time, all the time: the first topic
    in `queue/` **in the Manager's order** (its place in `research/topics.yaml`, top first; a retried topic goes
-   behind the untried ones) → `opencode run -m <free model>`, told to read `researcher.md` and `known.md` and write
-   `results/<id>.md`. A model that brings no file → the next free model (`opencode models`, `-free`).
+   behind the untried ones) → `opencode run -m <free model>`, told to read `researcher.md`, `known.md` and `brief/`
+   and write `results/<id>.md`. A model that brings no file → the next free model (`opencode models`, `-free`).
    A topic no model answers twice → `failed/`. **Two topics failing in a row = the free limit:** it waits
    2 hours, then goes on. An empty queue: it looks again every minute. **While research is asleep** (the
    panel's Sleep, meditation) the Lab writes `paused` in the WebHarvester folder: no agent starts, a running one is
@@ -30,29 +32,41 @@ For the Manager and every agent session the WebHarvester is a **black box**: nev
 2. **The research worker** (every 30 s, research ON or OFF; `research/harvester.py`): the `paused` flag (set
    while research is asleep, removed on waking), new topics → `queue/`
    (each file carries its place in the list; a waiting topic's place is updated when the list is reordered),
-   finished results → `research/inbox/free/`, `known.md` (our strategies, formations, archived ones, leads
+   finished results → `research/inbox/free/` (with the **draft check**: every `# formations/<id>.yaml` or
+   `# strategies/<family>/vN.tsf.yaml` block run through our validator, appended as `## TradeLab draft check`),
+   `brief/` (refreshed), `known.md` (our strategies, formations, archived ones, leads
    and drops: what the agents skip), `results/HARVESTER.md`. The Lab publishes `research/inbox/` with its
    reports, so a cloud Manager sees the results too.
-3. **The Manager** reviews each result like any inbox file (CLAUDE.md task B: keep / merge / drop, apply),
+3. **The Manager** reviews each result like any inbox file (CLAUDE.md task B, MANAGER.md task 4: keep / merge /
+   drop; an item with a valid draft is copied as it is),
    deletes it, and removes the topic from `research/topics.yaml`. A topic runs once; to run it again, give
    it a new id.
 
 ## Safety
 
-- The `harvester` container sees **only** the WebHarvester repo, the source code (read-only) and OpenCode's
-  login file: never the TradeLab repo, `.env` or `data/`. The agents get topics and names, nothing private.
-- WebHarvester's `opencode.json` sets the shell and files outside its folder to `ask`, which a headless run
-  refuses. (Denying a tool outright makes OpenCode's free tier refuse the run.)
-- Free models invent URLs and numbers: check every item's source before keeping it.
+The free models' providers may use what the agents read to train their models (owner, 2026-10-06), so the agents
+see **only what we copy for them**, never a path into TradeLab:
+- The `harvester` container mounts **only** the WebHarvester repo, the source code (read-only, for the runner)
+  and OpenCode's login file: never the TradeLab repo, `.env` or `data/`. What they need from TradeLab is in
+  `brief/`, as copies: the format, generic examples (archived textbook ideas), failed.md, our costs, the engine's
+  vocabulary. **Never** the compendium, under_test.md, our strategies or formations, results or numbers of ours
+  beyond failed.md. `research/brief/README.md` says what may go in.
+- WebHarvester's `opencode.json` allows the shell (the agents use `curl` for the GitHub API and Reddit's RSS),
+  `ask`s for any folder outside theirs (a headless run refuses it) and denies the TradeLab folder. The shell is
+  why **the agents never run on the PC itself**: there it could read TradeLab and `.env`. `tradelab research
+  harvester run` refuses outside the container unless `--on-host` is given. (Residual: in the container the
+  shell can read the mounted source code and the OpenCode login; no secrets of ours.)
+- No source checks (owner, 2026-10-06: the agents don't invent data); the Manager judges each item on its rules and evidence.
 - The agents use their tools as they are: no disguised browsers, no getting around a site's block. Reddit
-  is read through the search tool's snippets; a blocked site is reported as blocked.
+  is read through its RSS, one request at a time; a blocked site is reported as blocked.
 
 ## Commands
 
 ```
 tradelab research harvester status        the agent, the queue, each topic's state
 tradelab research harvester sync          the Lab's half once (the worker does it every 30 s)
-tradelab research harvester run --once    one topic now, on this PC (needs opencode installed)
+tradelab research harvester check <file> an inbox file's draft blocks validated by hand
+docker compose restart harvester          the agents' runner picks up new code (it doesn't restart by itself)
 docker compose up -d harvester            start the agents (docker compose logs -f harvester)
 ```
 

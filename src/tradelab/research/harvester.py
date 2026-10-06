@@ -16,7 +16,10 @@ Two halves:
 - sync(root, work)     the Lab's half (the research worker, every tick): the Manager's research/topics.yaml ->
                         queue/<id>.md for each topic not yet run; results/<id>.md -> research/inbox/free/<id>.md,
                         then deleted from WebHarvester; known.md (what we have, so the agents skip it);
-                        results/HARVESTER.md (the state); the `paused` flag while research is asleep. The
+                        brief/ (the only TradeLab files the agents see, as copies: the result format, failed.md,
+                        our costs, the engine's vocabulary; never the compendium, strategies or results); a draft check under
+                        each collected result (its formation/strategy blocks validated); results/HARVESTER.md
+                        (the state); the `paused` flag while research is asleep. The
                         Manager reviews the inbox as before. For the panel's WebHarvester page it also writes
                         data/research/harvester_status.json (the runner's state, TradeLab's side) and keeps each
                         result's items in data/research/harvester.json, so they stay after the inbox is reviewed.
@@ -48,8 +51,11 @@ ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{1,79}$")
 PAUSED = "paused"                # the flag file: research is asleep, no agent runs
 POLL_S = 5                       # a running agent looks for the flag this often
 
-PROMPT = ("Read researcher.md in this folder and follow it exactly. Also read known.md (what we already have). "
+PROMPT = ("Read researcher.md in this folder and follow it exactly. Also read known.md (what we already have) and "
+          "brief/ (what TradeLab expects: the result format, the failed list, our costs and our engine's vocabulary). "
           "Your topic is in queue/{id}.md. Write your result to results/{id}.md (that exact name), then stop.")
+BRIEF = "brief"                  # WebHarvester/brief/: copies the Lab writes, the only TradeLab files the agents see
+DRAFT_HEAD = "## TradeLab draft check"
 
 
 def now_iso() -> str:
@@ -305,6 +311,120 @@ def _known_md(root: Path) -> str:
     return "\n".join(out) + "\n"
 
 
+def _brief_files(root: Path) -> dict[str, str]:
+    """WebHarvester/brief/: what the agents may see of TradeLab, as copies (the free models' providers may train
+    on what they read, owner 2026-10-06). Exactly: research/brief/* (the format and generic examples), the failed
+    list, our cost table and the engine's vocabulary. Never the compendium, under_test, strategies or results."""
+    root = Path(root)
+    out = {p.name: p.read_text(encoding="utf-8") for p in sorted((root / "research" / "brief").glob("*"))
+           if p.is_file() and p.name != "README.md"}
+    failed = root / "knowledge" / "failed.md"
+    if failed.exists():
+        out["failed.md"] = failed.read_text(encoding="utf-8")
+    try:
+        import yaml
+        costs = (yaml.safe_load((root / "config" / "costs.yaml").read_text(encoding="utf-8")) or {}).get("symbols") or {}
+        syms = ("XAUUSD", "NAS100", "EURUSD", "GBPUSD", "USDJPY", "BTCUSD", "XTIUSD")
+        def n(x):
+            return format(float(x), "f").rstrip("0").rstrip(".") if isinstance(x, (int, float)) else "?"
+        rows = [f"| {s} | {n(c.get('spread'))} | {n(c.get('commission'))} | {n(c.get('slippage'))} | "
+                f"{n((c.get('swap') or {}).get('long'))} / {n((c.get('swap') or {}).get('short'))} |"
+                for s, c in costs.items() if s in syms]
+        out["costs.md"] = "\n".join([
+            "# Our costs per trade (CFDs), in price units of each symbol", "",
+            "A trade pays the spread and the commission (round trip) once, slippage on every market or stop fill, "
+            "and the swap for every night held (three nights on Wednesday for FX and gold, Friday for NAS100 and oil). "
+            "An edge smaller than about 4 x (spread + commission + slippage) per trade rarely survives.", "",
+            "| symbol | spread | commission | slippage | swap a night, long / short |", "|---|---|---|---|---|", *rows]) + "\n"
+    except (OSError, ValueError, AttributeError):
+        pass
+    try:
+        from ..strategy.expr import FUNCS
+        from ..strategy.indicators import LIBRARY
+        out["vocabulary.md"] = "\n".join([
+            "# What TradeLab's strategy engine can express", "",
+            "A draft strategy or formation (format.md) may use only these. Anything else needs new code: write it "
+            "as rules in words instead, and say what is missing.", "",
+            "**Indicators** (`name: {fn: <fn>, <args>}`, outputs as `name.<output>`; `tf: H4` reads a higher timeframe):", "",
+            *[f"- `{k}` → {', '.join(v[1])}" for k, v in LIBRARY.items()], "",
+            "**Functions in conditions:** " + ", ".join(f"`{f}`" for f in FUNCS), "",
+            "**Bars:** `open high low close` (bid), `x[1]` = one bar back, `x@H4` = the H4 value. Timeframes M1 to H4 trade; "
+            "D1 is context. Sessions in any timezone (`session.timezone`)."]) + "\n"
+    except ImportError:
+        pass
+    return out
+
+
+def write_brief(root: Path, work: Path) -> None:
+    """Refresh WebHarvester/brief/ (only changed files are written; files no longer listed are removed)."""
+    d = Path(work) / BRIEF
+    d.mkdir(exist_ok=True)
+    files = _brief_files(root)
+    for name, text in files.items():
+        _write_if_changed(d / name, text)
+    for p in d.iterdir():
+        if p.is_file() and p.name not in files:
+            p.unlink()
+
+
+DRAFT = re.compile(r"```ya?ml[^\n]*\n\s*#\s*((?:formations/[a-z0-9_]+\.yaml)|(?:strategies/[a-z0-9_]+/v\d+\.tsf\.yaml))"
+                   r"[^\n]*\n(.*?)```", re.S)
+
+
+def _check_formation(doc, root: Path) -> list[str]:
+    from ..formations.spec import detect_doc, horizon
+    from ..strategy.validate import validate_file
+    import tempfile
+    import yaml
+    if not isinstance(doc, dict):
+        return ["not a YAML mapping"]
+    miss = [k for k in ("id", "name", "description", "market", "detect", "claim") if not doc.get(k)]
+    if miss:
+        return [f"missing {', '.join(miss)}"]
+    claim = doc["claim"] if isinstance(doc["claim"], dict) else {}
+    errs = []
+    if claim.get("direction") not in ("with", "against"):
+        errs.append("claim.direction must be with or against")
+    if not isinstance(claim.get("move_atr"), (int, float)):
+        errs.append("claim.move_atr must be a number")
+    if horizon(doc) == (None, None):
+        errs.append("claim needs horizon_bars or horizon")
+    if errs:
+        return errs
+    with tempfile.TemporaryDirectory() as tmp:
+        p = Path(tmp) / "formation.tsf.yaml"
+        p.write_text(yaml.safe_dump(detect_doc(doc), sort_keys=False), encoding="utf-8")
+        return [str(i) for i in validate_file(p, root=root).errors]
+
+
+def check_drafts(text: str, root: Path) -> str:
+    """The draft check section: every `# formations/<id>.yaml` or `# strategies/<family>/vN.tsf.yaml` block in a
+    result, compiled by our own validator (a formation as the Formationer runs it). '' when there are none."""
+    from ..strategy.validate import validate_file
+    import tempfile
+    import yaml
+    lines = []
+    for target, body in DRAFT.findall(text):
+        try:
+            doc = yaml.safe_load(body)
+            if target.startswith("formations/"):
+                errs = _check_formation(doc, root)
+            else:
+                with tempfile.TemporaryDirectory() as tmp:
+                    p = Path(tmp) / target
+                    p.parent.mkdir(parents=True)
+                    p.write_text(body, encoding="utf-8")
+                    errs = [str(i) for i in validate_file(p, root=root).errors]
+        except Exception as e:                           # noqa: BLE001  a broken draft is the answer, not a crash
+            errs = [f"{type(e).__name__}: {e}"]
+        lines.append(f"- `{target}`: " + ("valid: copy it as it is" if not errs else
+                                         f"{len(errs)} error(s): " + "; ".join(e.strip() for e in errs[:3])))
+    if not lines:
+        return ""
+    return "\n".join([DRAFT_HEAD, "", "Python ran `tradelab validate` on each draft block (a formation as the "
+                      "Formationer compiles it).", "", *lines]) + "\n"
+
+
 ITEM = re.compile(r"^##\s*\d+\s*·\s*([A-Za-z-]+)\s*·\s*(.+?)\s*$")
 
 
@@ -351,10 +471,18 @@ def sync(root: Path, work: Path | None = None, data: Path | None = None, paused:
     st = read_state(work)
     for r in sorted((work / "results").glob("*.md")):
         tid = r.stem
-        if r.stat().st_size < MIN_RESULT_BYTES or time.time() - r.stat().st_mtime < 30:
-            continue                                     # still being written
+        if r.stat().st_size < MIN_RESULT_BYTES or time.time() - r.stat().st_mtime < 30 or st.get("running") == tid:
+            continue                                     # still being written, or its agent still runs
         inbox.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(r, inbox / f"{tid}.md")
+        try:
+            drafts = check_drafts(r.read_text(encoding="utf-8", errors="replace"), root)
+        except Exception as e:                           # noqa: BLE001  the result arrives anyway
+            drafts = ""
+            log.warning("harvester: draft check of %s failed: %s", tid, e)
+        if drafts:
+            p = inbox / f"{tid}.md"
+            p.write_text(p.read_text(encoding="utf-8", errors="replace").rstrip() + "\n\n" + drafts, encoding="utf-8")
         s = (st.get("topics") or {}).get(tid, {})
         ledger[tid] = {"status": "collected", "at": now_iso(), **digest(r.read_text(encoding="utf-8", errors="replace")),
                        **{k: s[k] for k in ("searches", "budget", "model") if s.get(k) is not None}}
@@ -378,6 +506,7 @@ def sync(root: Path, work: Path | None = None, data: Path | None = None, paused:
         ledger[tid] = {"status": "queued", "at": now_iso()}
         queued.append(tid)
     _write_if_changed(work / "known.md", _known_md(root))
+    write_brief(root, work)
     ledger_p.parent.mkdir(parents=True, exist_ok=True)
     ledger_p.write_text(json.dumps(ledger, indent=1), encoding="utf-8")
     _write_if_changed(root / "results" / "HARVESTER.md", report(topics, ledger, st))

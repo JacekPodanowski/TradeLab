@@ -453,8 +453,8 @@ SENTENCE_END = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9*(])")
 
 
 def manager_review(root: Path) -> dict | None:
-    """research/review.md, the Manager's short summary of its last run (MANAGER.md, end of every run): a front
-    matter (`at`, `lab`), a `# title`, then one paragraph of at most 5 sentences with the important things in
+    """research/review.md, the last agent run's short summary (MANAGER.md / INVENTOR.md, end of every run): a front
+    matter (`at`, `lab`, `by`: Manager or Inventor), a `# title`, then one paragraph of at most 5 sentences with the important things in
     **bold**. More than 5 sentences are cut to 5."""
     p = root / "research" / "review.md"
     try:
@@ -478,7 +478,7 @@ def manager_review(root: Path) -> dict | None:
     summary = " ".join(sentences)
     if not title and not summary:
         return None
-    return {"at": meta.get("at"), "lab": meta.get("lab"), "title": title, "summary": summary, "sentences": sentences}
+    return {"at": meta.get("at"), "lab": meta.get("lab"), "by": meta.get("by"), "title": title, "summary": summary, "sentences": sentences}
 
 
 def agent_notes(root: Path, now: datetime) -> dict:

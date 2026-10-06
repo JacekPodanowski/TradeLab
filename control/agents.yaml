@@ -1,5 +1,5 @@
 # The AI side: limits and permissions (docs/AI_TEAM.md). Owner's answers of 2026-09-29, updated 2026-10-05 and 2026-10-06
-# for the developer Manager (MANAGER.md) and the free research agents (docs/FREE_RESEARCH.md).
+# for the Manager (MANAGER.md), the Inventor (INVENTOR.md, 2026-10-06) and the free research agents (docs/FREE_RESEARCH.md).
 # Editable by you. The agent may read it, never loosen it.
 
 plan: pro                          # Claude Pro: cloud sessions and routines share its limits
@@ -8,43 +8,57 @@ credits:
   expires: 2026-11-05              # after that the plan's regular usage applies
 paid_usd_per_month: 0              # no API key, no purchased credits: stay inside the subscription
 
-manager:                           # the one Claude agent: the app's developer (MANAGER.md, its plan in PLAN.md)
-  model: opus                      # Claude Opus (currently Opus 5.5)
-  effort: high                     # reasoning effort
-  routine: "7 */6 * * *"           # a claude.ai routine every 6 h: 00:07, 06:07, 12:07, 18:07 UTC (owner, 2026-10-05)
-  routine_name: "TradeLab Manager" # https://claude.ai/code/routines/trig_01KPfqSEA7LeR4iY9ygXKjsy; checked by the owner
-                                   # 2026-10-06: it runs, effort high (set on the routine page: the API can't)
-  max_runs_per_day: 4              # = the schedule; no extra wakes
+manager:                           # keeps the app healthy and the research flowing (MANAGER.md; owner, 2026-10-06)
+  model: sonnet                    # Claude Sonnet (currently Sonnet 5.5)
+  effort: high                     # high for its first runs, then medium once it handles the research well (owner, 2026-10-06)
+  routine: "7 6,18 * * *"          # a claude.ai routine at 06:07 and 18:07 UTC, between the Inventor's runs
+  routine_name: "TradeLab Manager" # https://claude.ai/code/routines/trig_01KPfqSEA7LeR4iY9ygXKjsy (effort: set on the routine page)
+  max_runs_per_day: 2              # = the schedule; no extra wakes
   wake_if: []                      # the gate (.github/workflows/brain-gate.yml) wakes nobody: the schedule runs it
   lands_on: main                   # commits and pushes straight to main after its tests pass (owner, 2026-10-05)
-  max_new_families_per_run: 2      # each with a hypothesis that names its evidence (MANAGER.md, task 2)
-  min_new_strategies_per_run: 1    # a new family or a real new version every run, Lab online or not (MANAGER.md, task 3)
-  todo_tasks_when_idle: true       # tasks 1-3 done and time left: open TODO.md tasks in free slots (MANAGER.md, task 4)
-  goal: "Phase 4: >= 5 proven strategies (aim 10) before the owner decides on live money"   # owner, 2026-10-06
-  own_web_research: small          # a specific search of its own is fine; anything bigger is a topic for the free agents
+  todo_tasks_when_idle: small      # only small TODO tasks; medium and big are the Inventor's or a session's
+  own_web_research: small          # one fetch to verify a source; anything bigger is a topic for the free agents
   may_do_without_asking:           # demo account only
     - start_pause_prune_strategies   # control/portfolio.yaml
-    - archive_failed_work            # tradelab archive, after finding why it failed (MANAGER.md, task 1)
+    - archive_failed_work            # tradelab archive, by the rules (MANAGER.md, task 2)
     - research_topics_jobs_schedule  # research/topics.yaml, control/jobs/, control/research.yaml
-    - new_strategies_and_formations  # after tradelab validate passes
+    - new_strategies_and_formations  # from the research and the formation verdicts, after tradelab validate
     - knowledge                      # knowledge/: compendium.md (proven), under_test.md (waiting for tests), failed.md
+    - small_improvements             # fixes it can finish and test in its run (CLAUDE.md task G)
+
+inventor:                          # invents strategies nobody publishes, develops the app (INVENTOR.md; owner, 2026-10-06)
+  model: opus                      # Claude Opus (currently Opus 5.5)
+  effort: high
+  routine: "7 0,12 * * *"          # a claude.ai routine at 00:07 and 12:07 UTC
+  routine_name: "TradeLab Inventor" # https://claude.ai/code/routines/trig_014AoyCrVnZvSipuDWx4E4wq (effort: set on the routine page)
+  max_runs_per_day: 2
+  lands_on: main
+  max_new_families_per_run: 4      # each with a hypothesis that names its mechanism and evidence (owner, 2026-10-06)
+  goal: "Phase 4: >= 5 proven strategies (aim 10) before the owner decides on live money"   # owner, 2026-10-06
+  own_web_research: small          # a specific search of its own is fine; bigger: a topic with `for: inventor`
+  may_do_without_asking:           # demo account only
+    - new_strategies_and_formations  # its inventions, after tradelab validate
+    - research_jobs                  # control/jobs/
+    - knowledge                      # a rule with its test
     - small_and_medium_improvements  # any code, foundation included, done right away with tests (CLAUDE.md task G)
     - fix_or_rebuild_what_doesnt_work # any size, e.g. the evolver: nothing to lose; broken things fixed fast
-  needs_owner:
-    - control/safety.yaml
-    - control/agents.yaml
-    - control/symbols.yaml
-    - live_mode
-    - partner_messages               # written, read and sent only when the owner asks (2026-10-06)
-    - .env
-    - big_changes                    # to what works (CLAUDE.md task G): IDEAS.md PROPOSED -> APPROVED
-    - opening_the_webharvester       # a black box: topics in, results out (docs/FREE_RESEARCH.md)
+
+needs_owner:                       # for every agent
+  - control/safety.yaml
+  - control/agents.yaml
+  - control/symbols.yaml
+  - live_mode
+  - partner_messages               # written, read and sent only when the owner asks (2026-10-06)
+  - .env
+  - big_changes                    # to what works (CLAUDE.md task G): IDEAS.md PROPOSED -> APPROVED
+  - opening_the_webharvester       # a black box: topics in, results out (docs/FREE_RESEARCH.md)
 
 free_research:                     # the WebHarvester: OpenCode's free models, launched by the Lab, not Claude ($0)
   runs_on: lab                     # the harvester service on the PC; nothing runs while the PC is off
   agents_at_once: 1                # one topic at a time, until the topics run out or the free limit
   cooldown_after_limit_hours: 2    # two topics failing in a row = the free limit
-  topics: research/topics.yaml     # written by the Manager
+  topics: research/topics.yaml     # written by the Manager (the Inventor adds its questions)
+  sees: research/brief/            # copied to WebHarvester/brief/ with failed.md, costs, vocabulary: nothing else of TradeLab
   results: research/inbox/free/    # reviewed by the Manager
   any_source: true                 # papers, forums, posts, blogs: any lead we can test on our prices
 

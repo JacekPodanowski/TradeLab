@@ -1,8 +1,9 @@
 # The Manager's routine prompt
 
-The prompt of the claude.ai routine that runs the Manager (docs/GITHUB.md §4): this repository, **Opus, effort
-high**, every 6 hours at **00:07, 06:07, 12:07 and 18:07 UTC** (cron `7 */6 * * *`). The routine itself lives in
-the repo: MANAGER.md, so changing the routine never needs the routine's settings touched.
+The prompt of the claude.ai routine "TradeLab Manager" (docs/GITHUB.md §4): this repository, **Sonnet 5.5, effort
+high** (medium once its runs handle the research well; owner, 2026-10-06), at **06:07 and 18:07 UTC**
+(cron `7 6,18 * * *`). The role itself lives in the repo: MANAGER.md, so changing it never needs the routine's
+settings touched.
 
 ---
 

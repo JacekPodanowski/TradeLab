@@ -2,7 +2,7 @@
 
 Who does what on TradeLab's thinking side, and how the AI connects to the Lab. Decided with the owner on 2026-09-29. Limits: [control/agents.yaml](../control/agents.yaml). The Manager's working instructions: [CLAUDE.md](../CLAUDE.md).
 
-**One central AI: the Manager, the app's developer** (a routine every 6 h: [MANAGER.md](../MANAGER.md), its plan in [PLAN.md](../PLAN.md)). Web research runs on **free agents** (OpenCode's free models) that the Lab launches by itself in the WebHarvester repo: the Manager only sets their topics and reviews their results ([FREE_RESEARCH.md](FREE_RESEARCH.md); since 2026-10-03, the Researcher subagent is retired). The **Formationer is a Python tool**, not an agent.
+**Two Claude agents since 2026-10-06 (owner):** the **Manager** keeps the app healthy and the research flowing (Sonnet, 06:07 and 18:07 UTC: [MANAGER.md](../MANAGER.md)), and the **Inventor** invents strategies nobody publishes and develops the app (Opus, 00:07 and 12:07 UTC: [INVENTOR.md](../INVENTOR.md), its plan in [PLAN.md](../PLAN.md)). Web research runs on **free agents** (OpenCode's free models) that the Lab launches by itself in the WebHarvester repo: the Manager sets their topics (the Inventor adds its questions) and reviews their results ([FREE_RESEARCH.md](FREE_RESEARCH.md); since 2026-10-03, the Researcher subagent is retired). The **Formationer is a Python tool**, not an agent.
 
 **Core rule: Python does the work, AI makes the decisions.** Counting, testing and statistics are Python (0 tokens). The AI reads compact results, then decides, researches and writes.
 
@@ -10,8 +10,9 @@ Who does what on TradeLab's thinking side, and how the AI connects to the Lab. D
 
 | Who | Kind | Job |
 |---|---|---|
-| **Manager**, the CEO | **The one AI agent.** Opus, effort high | Decides everything. Reviews what research brings, keeps what's useful and **strips the rest**, applies new knowledge to our strategies, and writes the reports (partner messages only when the owner asks) |
-| **Free research agents** (WebHarvester) | OpenCode free models, launched by the Lab one at a time ($0) | Research the Manager's topics (`research/topics.yaml`) on the web and write proposals; the Lab brings them to `research/inbox/free/`. Never decide |
+| **Manager** | Claude Sonnet, effort high (medium later), twice a day | Keeps the app healthy: the owner's findings, health, the free agents' results turned into formations and strategies (**strips the rest**), archiving by the rules, the knowledge waiting room, topics, small TODO tasks |
+| **Inventor** | Claude Opus, effort high, twice a day | Invents strategy families from our data and tools (up to 4 a run), reads their results, develops the app as far as they need (detectors, the evolver, the Formationer, the tools audit), keeps PLAN.md |
+| **Free research agents** (WebHarvester) | OpenCode free models, launched by the Lab one at a time ($0) | Research the topics (`research/topics.yaml`) on the web and write proposals, often with draft files that Python validates; the Lab brings them to `research/inbox/free/`. See only `brief/`. Never decide |
 | **Formationer** | Python tool in the Lab (not an agent) | Tests formations on 5 years of history and discovers new ones |
 | Analyzer | Python (Lab) | Statistics, reports, and where our own strategies win or lose |
 | Evolver | Python (Lab) | Bounded new versions under the statistics rules ([EVOLUTION.md](EVOLUTION.md)) |
@@ -32,30 +33,35 @@ Who does what on TradeLab's thinking side, and how the AI connects to the Lab. D
 
 ---
 
-## Manager: the CEO
+## Manager: keeps the app healthy (MANAGER.md)
 
-**Vision:** one decider with the whole picture. Research proposes; the Manager decides what enters our knowledge and what changes in trading. **We don't want to drown in noise.**
+**Vision** (owner, 2026-10-06): a dependable caretaker, light enough for Sonnet. It works by checklists and
+decision tables; what doesn't fit them goes to the Inventor (PLAN.md → For the Inventor), never improvised.
 
-**Tasks:**
+**Tasks, each run:** the owner's findings; the Lab's health; the summary of what the Lab tested; archiving by the
+rules (`tradelab archive suggest`), with a line in failed.md; formation verdicts into strategies; the knowledge
+waiting room emptied; the free inbox reviewed (keep / merge / drop, helped by Python's draft check)
+into formations, strategies, rules or drops; at least 5 topics waiting for the free agents; small TODO tasks
+when the run is quiet; the review and the journal.
 
-1. **Reviews and decisions.** A routine run every 6 hours (00:07, 06:07, 12:07, 18:07 UTC) following [MANAGER.md](../MANAGER.md): the owner's findings, the Lab's results, development, one new strategy a run, open TODO.md tasks. Portfolio decisions, research jobs, new versions. Details: [CLAUDE.md → Your tasks](../CLAUDE.md#your-tasks).
-2. **Curates the knowledge base.** For every proposal from the Researcher (a lead, a compendium rule, a formation, a strategy idea), it decides:
-   - **Keep:** it's specific, sourced, and usable by us (a filter, a strategy, a formation to test, or what not to trade).
-   - **Merge:** it duplicates or refines an existing rule; fold it in and keep the stronger source.
-   - **Drop:** vague, unusable, off-topic, already rejected, or unverifiable. One line in `research/dropped.jsonl` (fingerprint + reason), so it's never proposed again.
+**Why Sonnet is enough:** the judgement-heavy parts were moved out of its run. The free agents' drafts are
+compiled by our validator, and the deep questions (is a test wrong, why did it fail, what could fix it, which
+tool to build) are the Inventor's. Effort high for its first runs, then medium (control/agents.yaml).
 
-   It also prunes: rules our tests rejected are marked `rejected` (kept, one line, so they aren't re-added), stale leads are closed, and duplicates are merged. Every compendium file stays short.
-3. **Applies new knowledge to what we already run.** For each accepted lead, rule or confirmed formation, it asks: **does this change how we see any of our strategies?** Can one be improved (a filter, an exit, a session, a symbol to drop, a timeframe)? The result is one of:
-   - a new version request (validated, then backfilled)
-   - an `optional_filter` experiment
-   - a note in the strategy's `CHANGELOG.md`
-   - "no impact" (logged in the daily note)
-4. **Is skeptical about our own tools.** They're v1 and not yet researched. Each deep review, it challenges one or two of them (where could our results be flattering us?), keeps [research/TOOLS_AUDIT.md](../research/TOOLS_AUDIT.md) up to date, and works on the high-risk items first. Small fixes it makes right away (committed only after the tests pass); big ones go to IDEAS.md as `PROPOSED` ([CLAUDE.md → task E](../CLAUDE.md#e--make-our-tools-professional-skeptic-review-every-deep-review)).
-5. **Commissions research.** It tells the Researcher what to look for, based on gaps: a losing strategy, an untested market, a formation that needs a source.
-6. **Reports:** the run's review and journal note. Partner messages only when the owner asks ([COMMUNICATION.md](COMMUNICATION.md)).
-7. Small, tested code fixes; bigger ones go to IDEAS.md.
+---
 
-**Limits:** the permissions table in [CLAUDE.md → Your options](../CLAUDE.md#your-options). It never computes statistics from raw trades.
+## Inventor: invents what nobody publishes (INVENTOR.md)
+
+**Vision** (owner, 2026-10-06): public strategies mostly don't work (published edges are traded away or were
+fitted to the past; ours from the web failed after costs, knowledge/failed.md), so the edge must come from our own
+data, tools and reasoning. **The app is its playground**: new detectors, research jobs, many variants; the
+statistics rules are what make a find real, so they never bend.
+
+**Tasks, each run:** read what its inventions brought back and decide the next step for each; invent (the
+hypothesis and mechanism first, in PLAN.md → Inventions), build up to 4 families a run plus formations and
+research jobs; develop whatever the inventions need (CLAUDE.md task G, the tools audit, the evolver, the
+Formationer); ask the free agents for facts (`for: inventor` topics). It doesn't do the Manager's tasks. First
+direction: a family on support levels and trend analysis.
 
 ---
 
@@ -133,8 +139,8 @@ The AI never touches the Trader or the Lab's processes; everything goes **throug
   - a drawdown alert
   - an empty research queue
 
-  Otherwise it stops at zero tokens. **Off since 2026-10-05:** the routine runs on its schedule instead, every 6 hours at 00:07, 06:07, 12:07 and 18:07 UTC ([GITHUB.md §4](GITHUB.md)); the gate stays built but unused.
-- **Engine:** a Claude Code **routine** running the Manager on **Opus, effort high**, on the Pro subscription (cloud session credits first, until 2026-11-05). No API key, **$0** paid usage, at most about 4 runs a day: a quiet day is 1 run.
+  Otherwise it stops at zero tokens. **Off since 2026-10-05:** the routines run on their schedules instead (since 2026-10-06: the Inventor at 00:07 and 12:07, the Manager at 06:07 and 18:07 UTC; [GITHUB.md §4](GITHUB.md)); the gate stays built but unused.
+- **Engine:** two Claude Code **routines** on the Pro subscription (cloud session credits first, until 2026-11-05): the Inventor on **Opus, effort high** (00:07, 12:07 UTC) and the Manager on **Sonnet** (06:07, 18:07 UTC). No API key, **$0** paid usage, 4 runs a day in all.
 - **Down:** the Manager commits its work (code included, after its tests pass) and pushes straight to `main` (owner, 2026-10-05). The Trader picks up new code an hour after each run (01:07, 07:07, 13:07, 19:07 UTC) when it is idle ([DOCKER.md](DOCKER.md#the-trader-updates-itself)).
 - **Apply:** the Lab pulls `main` every 5 minutes (its own unpushed commits replayed on top; a conflict changes nothing and is an alert), validates, and sends the settings to the Trader. A bad file is refused and reported. New `src/` restarts the Lab's workers on it ([GITHUB.md §5](GITHUB.md#5-cloud-sessions-and-the-lab)).
 - **Guards:** the AI never sees `.env` and never edits `control/safety.yaml`.
@@ -150,7 +156,7 @@ The AI never touches the Trader or the Lab's processes; everything goes **throug
 - `CLAUDE.md`: the Manager's manual ✅
 - WebHarvester's `researcher.md` and the `harvester` service: the free research agents ([FREE_RESEARCH.md](FREE_RESEARCH.md)) ✅
 
-- `agent/prompts/manager.md`: the routine's prompt (read the brief, decide, curate, commit); the routine is set to Opus, effort high ✅ (T-09)
+- `agent/prompts/manager.md` and `agent/prompts/inventor.md`: the routines' prompts ("follow MANAGER.md" / "follow INVENTOR.md"); the models and efforts are set on the routines' pages ✅ (T-09; the Inventor 2026-10-06)
 - `.github/workflows/brain-gate.yml` + `scripts/brain_gate.py`: the gate ✅ (T-09)
 - `.github/workflows/auto-merge.yml` + `scripts/automerge_check.py`: merges the Manager's own changes once `ci` passes ✅ (T-09)
 - `src/tradelab/formations/`: the Formationer ✅ (T-08)

@@ -2,7 +2,7 @@
 
 > **A self-running research platform for intraday trading through the cTrader Open API (IC Markets, Pepperstone).
 > The Trader trades and records; the Lab cleans, analyses and researches.
-> One central AI **Manager** reads compact briefs of the results and decides the next steps; for reading it calls a research subagent, to save its context and tokens.
+> Two AI agents: the **Inventor** invents strategies nobody publishes and develops the app; the **Manager** keeps the app healthy and turns the free research agents' findings into tests.
 > You look at charts and conclusions, and think about the next strategies.**
 
 Status: **Phase 1 built; the Trader trades the strategies on the demo**, live trading is locked. Phases 2 and 3 are being built in parallel. What's done and what's next: **[TODO.md](TODO.md)**. The AI Manager starts at **[CLAUDE.md](CLAUDE.md)**.
@@ -65,8 +65,9 @@ Status: **Phase 1 built; the Trader trades the strategies on the demo**, live tr
 | 22:15 | Lab (analyzer) | Nightly: cleans the day's data, computes metrics and findings, builds all of `results/` and the charts |
 | whenever research is ON | Lab (evolver, Formationer, jobs) | In the research worker's rotation: new versions within strict limits, formation tests, the Manager's research jobs |
 | 22:45 | Lab (publisher) | Commits and pushes `results/` (plus any new versions) to the repo |
-| 00:07, 06:07, 12:07, 18:07 | Manager | **A routine run** ([MANAGER.md](MANAGER.md)): your findings first, then the Lab's new results summarised and cleaned up, development (research topics, jobs, code), one new strategy, open TODO.md tasks if time is left; commits and pushes to `main` |
-| 01:07, 07:07, 13:07, 19:07 | PC (Task Scheduler) | The Trader updates itself, an hour after the Manager: if `main` changed its code and it holds no position or order, its image is rebuilt from `main` and it restarts ([DOCKER.md](docs/DOCKER.md#the-trader-updates-itself)) |
+| 00:07, 12:07 | Inventor | **A routine run** ([INVENTOR.md](INVENTOR.md), Opus): reads what its inventions brought back, invents and builds new strategy families (up to 4), develops the app as far as they need; commits and pushes to `main` |
+| 06:07, 18:07 | Manager | **A routine run** ([MANAGER.md](MANAGER.md), Sonnet): your findings first, health, the Lab's results summarised, failures archived, the knowledge tests decided, the free research turned into formations and strategies, topics kept full, small TODO tasks; commits and pushes to `main` |
+| 01:07, 07:07, 13:07, 19:07 | PC (Task Scheduler) | The Trader updates itself, an hour after each routine run: if `main` changed its code and it holds no position or order, its image is rebuilt from `main` and it restarts ([DOCKER.md](docs/DOCKER.md#the-trader-updates-itself)) |
 | within 5 min | Lab → Trader | The Lab pulls `main`, validates, and sends the new settings to the Trader, which applies them at the next bar close. Research jobs run when research is ON |
 | any time | You | Look at the dashboard, read the Manager's daily note, steer it from the Claude app (Code tab) or the panel, merge PRs |
 
@@ -89,7 +90,7 @@ Status: **Phase 1 built; the Trader trades the strategies on the demo**, live tr
 | CLI commands / Docker commands | [docs/COMMANDS.md](docs/COMMANDS.md) / [docs/DOCKER.md](docs/DOCKER.md) |
 | Broker accounts and cTrader keys | [docs/BROKER.md](docs/BROKER.md) |
 | GitHub link and token | [docs/GITHUB.md](docs/GITHUB.md) |
-| The AI team (Manager = CEO, the WebHarvester's free research agents, Formationer tool) and how the AI connects | [docs/AI_TEAM.md](docs/AI_TEAM.md) |
+| The AI team (the Manager, the Inventor, the WebHarvester's free research agents, the Formationer tool) and how the AI connects | [docs/AI_TEAM.md](docs/AI_TEAM.md) |
 | Formations under test / market knowledge (the compendium) | [formations/](formations/README.md) / [knowledge/](knowledge/README.md) |
 | Messages with the partner project | [docs/COMMUNICATION.md](docs/COMMUNICATION.md), [docs/PARTNER.md](docs/PARTNER.md) |
 | Tests | [tests/README.md](tests/README.md) |

@@ -597,6 +597,10 @@ def _research_harvester(args) -> int:
     root = repo_root()
     work = Path(args.dir) if args.dir else hv.harvester_dir(root)
     if args.what == "run":
+        if not Path("/.dockerenv").exists() and not args.on_host:   # on the PC an agent's shell reaches TradeLab
+            print("the agents run only in their container (the harvester service: docker compose up -d harvester); "
+                  "on this PC their shell could read TradeLab and .env. --on-host to run anyway.")
+            return 2
         logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
         if args.once:
             print(hv.step(work))
@@ -605,6 +609,13 @@ def _research_harvester(args) -> int:
         return 0
     if args.what == "sync":
         print(json.dumps(hv.sync(root, work, data_dir()), indent=1))
+        return 0
+    if args.what == "check":                         # an inbox file by hand: its draft blocks validated
+        if not args.file:
+            print("usage: tradelab research harvester check research/inbox/free/<id>.md")
+            return 2
+        text = Path(args.file).read_text(encoding="utf-8", errors="replace")
+        print(hv.check_drafts(text, root) or "no draft blocks")
         return 0
     st = hv.read_state(work)
     print(f"WebHarvester: {work}")
@@ -1006,8 +1017,10 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--yes", action="store_true", help="really open it")
     p.set_defaults(fn=_research_holdout)
     rs.add_parser("worker", help="the research loop (docker compose runs it)").set_defaults(fn=_research_worker)
-    p = rs.add_parser("harvester", help="the free research agents (WebHarvester): status | sync | run")
-    p.add_argument("what", choices=("status", "sync", "run"), nargs="?", default="status")
+    p = rs.add_parser("harvester", help="the free research agents (WebHarvester): status | sync | run | check <inbox file>")
+    p.add_argument("what", choices=("status", "sync", "run", "check"), nargs="?", default="status")
+    p.add_argument("file", nargs="?", help="check: an inbox file (research/inbox/free/<id>.md)")
+    p.add_argument("--on-host", action="store_true", help="run: allow it outside the harvester container")
     p.add_argument("--dir", help="the WebHarvester repo (default: next to this repo, /harvester in a container)")
     p.add_argument("--once", action="store_true", help="run: one topic, then stop")
     p.set_defaults(fn=_research_harvester)
