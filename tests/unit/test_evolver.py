@@ -19,6 +19,7 @@ from tradelab.evidence import Ledger, Sample
 from tradelab.evolver import portfolio as PF
 from tradelab.evolver import stats as S
 from tradelab.evolver import variants as V
+from tradelab.evolver.report import evolver_md
 from tradelab.evolver.search import Evolver
 from tradelab.evolver.store import Store
 from tradelab.research.backfill import holdout_start
@@ -203,16 +204,33 @@ def test_bh_threshold():
     assert S.bh_threshold([0.04, 0.5], 0.05) == -1
 
 
-@pytest.mark.parametrize("far, found", [(-0.5, False), (0.1, True)])
-def test_a_tuned_value_needs_positive_neighbours(tmp_path, far, found):
+@pytest.mark.parametrize("far, why", [(-0.5, "lucky spike"), (0.1, "a spike, not a plateau"), (0.28, None)])
+def test_a_tuned_value_needs_positive_neighbours_on_a_plateau(tmp_path, far, why):
+    """decide.evolver_neighbours (both neighbours positive), then the plateau score (A-27): the neighbours must
+    earn >= 70% of the finalist's E; a +0.3R peak (rr 1.75; the parent's 1.5 is its other side) beside +0.1R at
+    rr 2.0 is a spike."""
     root, data = repo(tmp_path), tmp_path / "data"
-    drive(root, data, fake({"trend_h1_s": (0.9, 0.12, -0.2)}, tune=lambda p, rng: {1.75: 0.3, 2.0: far}.get(p["rr"], 0.0)))
-    if found:
+    drive(root, data, fake({"trend_h1_s": (0.9, 0.12, -0.2)},
+                           tune=lambda p, rng: {1.75: 0.3, 2.0: far}.get(p["rr"], 0.0)))
+    if why is None:
         doc = yaml.safe_load((root / "strategies" / FAM / "v2.tsf.yaml").read_text(encoding="utf-8"))
         assert doc["params"]["rr"] == 1.75
+        plat = [r for r in Store(data).registry(FAM) if r["role"] == "plateau"]
+        assert plat and plat[-1]["ok"] and plat[-1]["score"] >= 0.7
+        md = evolver_md(data)
+        assert "## Finalists: plateau or spike" in md and "| yes |" in md
     else:
         assert not events(data, "NEW")
-        assert "lucky spike" in events(data, "REFUSED")[-1]["why"]
+        assert why in events(data, "REFUSED")[-1]["why"]
+
+
+def test_plateau_and_spearman():
+    assert S.plateau(0.3, [0.27, 0.28]) == pytest.approx(0.9166, abs=1e-3)
+    assert S.plateau(0.3, [0.0, 0.1]) == pytest.approx(1 / 6)
+    assert S.plateau(-0.1, [0.2]) is None and S.plateau(0.3, [None]) is None
+    assert S.spearman([1, 2, 3, 4], [10, 20, 30, 40]) == pytest.approx(1.0)
+    assert S.spearman([1, 2, 3, 4], [4, 3, 2, 1]) == pytest.approx(-1.0)
+    assert S.spearman([1, 2], [1, 2]) is None and S.spearman([1, 1, 1], [1, 2, 3]) is None
 
 
 def set_parent_floor(root: Path, n: int) -> None:

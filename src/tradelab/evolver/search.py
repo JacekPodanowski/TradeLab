@@ -48,12 +48,16 @@ from ..evidence.methods.basic import keep_count
 from . import pool
 from . import portfolio as pf
 from . import variants as V
-from .stats import difference, pooled
+from .stats import difference, plateau, pooled, spearman
 from .store import Store
 
 log = logging.getLogger("tradelab.evolver")
 UTC = timezone.utc
 UNDER_TEST_MIN_TRADES = 100   # a family under test is searched once its 3Y backfill has this many trades (owner, 2026-10-06)
+
+
+PLATEAU_MIN = 0.7      # a finalist's neighbours must earn >= 70% of its E (A-27; tighter than the neighbour gate alone)
+RANKS_HOLD = 0.5       # Spearman of IS vs OOS over the finalist, its neighbours and the parent: the ranking holds
 
 
 def _yaml(p: Path) -> dict:
@@ -88,6 +92,7 @@ class Evolver:
         self.cache = cache
         self.ledger = Ledger(self.data)
         self.grid_points = int((self.cfg.get("search") or {}).get("grid_points") or 0)
+        self.plateau_min = float((self.cfg.get("search") or {}).get("plateau_min", PLATEAU_MIN))
 
     def g(self, name: str):
         """A gate of control/evidence.yaml (docs/EVIDENCE.md), recording to this data's ledger."""
@@ -813,9 +818,24 @@ class Evolver:
         if not ver:
             return self._done(st, s["family"], s["key"], "refused", f"lucky spike: {V.label(fin['changes'])}, {ver.why}",
                               refuse=True, variant=s["parent"])
+        if tuned:                                           # the plateau score (A-27): a peak or a plateau?
+            score = plateau(fin.get("e"), [e for _, e in ns])
+            kept = score is not None and score >= self.plateau_min
+            s["plateau"] = {"score": score, "kept": kept}
+            self.store.record({"at": self.now.isoformat(timespec="seconds"), "family": s["family"], "search": s["id"],
+                               "parent": s["parent"], "role": "plateau", "changes": fin["changes"], "e": fin.get("e"),
+                               "neighbours_e": [e for _, e in ns], "score": score, "min": self.plateau_min, "ok": kept})
+            if not kept:
+                return self._done(st, s["family"], s["key"], "refused",
+                                  f"a spike, not a plateau: {V.label(fin['changes'])}, neighbours earn "
+                                  + ("?" if score is None else f"{score:.0%}") + f" of its E (< {self.plateau_min:.0%})",
+                                  refuse=True, variant=s["parent"])
         for per in self.fold_periods(s):
             s["todo"] += [["P", sym, tf, per] for sym, tf in s["tracks"]]
             s["todo"] += [[s["finalist"], sym, tf, per] for sym, tf in self.vtracks(s, s["finalist"])]
+            for v in nb:                                    # the neighbours too: does the IS ranking hold OOS?
+                if not s["variants"][v].get("invalid"):
+                    s["todo"] += [[v, sym, tf, per] for sym, tf in self.vtracks(s, v)]
         s["stage"] = "oos"
         return f"evolver: {s['id']} neighbours ok; out of sample queued ({len(self.fold_periods(s))} folds)"
 
@@ -846,12 +866,13 @@ class Evolver:
                                "why": step.why if step else "no oos step"})
         new, old = sorted(new), sorted(old)
         a, b, d = pooled(new), pooled(old), difference(new, old)
+        ranks = self.rank_agreement(s)
         s["oos"] = {"n": a["n"], "n_parent": b["n"], "e_new": a["e"], "e_parent": b["e"], "dd_new": a["dd"],
-                    "dd_parent": b["dd"], "d": d["d"], "p": d["p"], "folds": fold_ok}
+                    "dd_parent": b["dd"], "d": d["d"], "p": d["p"], "folds": fold_ok, "spearman": ranks}
         self.store.record({"at": at, "family": s["family"], "search": s["id"],
                            "parent": s["parent"], "role": "oos", "changes": fin["changes"], "window": s["window"],
                            "n": a["n"], "e": a["e"], "dd": a["dd"], "d": d["d"], "se": d["se"], "p": d["p"],
-                           "folds": fold_ok})
+                           "folds": fold_ok, "spearman": ranks})
         ver = self.g("decide.evolver_oos").test(Sample.trades(new, base=Sample.trades(old)), family=s["family"],
                                                 subject=f"{s['id']}:{s['finalist']}", folds=fold_ok)
         if not ver:
@@ -859,6 +880,22 @@ class Evolver:
             return self._done(st, s["family"], s["key"], "refused", f"out of sample: {V.label(fin['changes'])}: "
                               + ver.why + f" (folds {marks})", refuse=True, variant=s["parent"])
         return self.deploy(st, s)
+
+    def rank_agreement(self, s: dict) -> float | None:
+        """Spearman of in-sample vs pooled out-of-sample E over the parent, the finalist and its neighbours (the
+        variants that have both): does the search's in-sample ranking hold out of sample? A report line (A-27),
+        not a gate: 3-5 points are a hint, the gate is decide.evolver_oos."""
+        ins, outs = [], []
+        for vid in ["P", s.get("finalist")] + [v for v, x in s["variants"].items() if x["role"] == "neighbour"]:
+            if not vid or s["variants"].get(vid, {}).get("invalid"):
+                continue
+            e_is = s["parent_is"]["e"] if vid == "P" else s["variants"][vid].get("e")
+            oos = [t for per in self.fold_periods(s) for t in self.trades(s, vid, per)]
+            e_oos = pooled(oos)["e"] if oos else None
+            if e_is is not None and e_oos is not None:
+                ins.append(e_is)
+                outs.append(e_oos)
+        return spearman(ins, outs)
 
     # ---------------- deploy ----------------
     def deploy(self, st, s) -> str:

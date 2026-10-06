@@ -35,6 +35,7 @@ search:                         # what the candidates are (docs/EVOLUTION.md §4
   grid_points: 5                # each tune param: ±1 step, then up to 5 values over its whole range (0 = ±1 only).
                                 # Manager 2026-10-06: ±1 never left a local hill (36 searches, nothing kept);
                                 # a coarse grid is the first half of PLAN improvement 2 (research: plateau search)
+  plateau_min: 0.7              # a tuned finalist's neighbours must earn >= 70% of its E (A-27; tighter only)
 
 parallel:                       # backtests side by side in one evolver step (the Lab has 8 cores)
   workers: 4                    # owner 2026-10-01: 4 of 8 cores, the PC stays usable

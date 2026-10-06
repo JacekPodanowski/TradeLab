@@ -101,3 +101,42 @@ def p_better(new: list[tuple[str, float]], old: list[tuple[str, float]], samples
     if a is None or b is None:
         return None
     return float(np.mean(a > b))
+
+
+def plateau(finalist_e: float | None, neighbour_es: list[float | None]) -> float | None:
+    """The plateau score (tools audit A-27; CyberTraderX/overfit-detector `params.py` `parameter_stability`, MIT,
+    the idea adapted): the mean E of the finalist's grid neighbours over the finalist's own E. >= 0.7 = a plateau
+    (the neighbours earn most of what it earns), below = a spike. None when it can't be measured (no valid
+    neighbour, or the finalist's E isn't above 0)."""
+    es = [e for e in neighbour_es if e is not None]
+    if not es or finalist_e is None or finalist_e <= 0:
+        return None
+    return (sum(es) / len(es)) / finalist_e
+
+
+def spearman(xs: list[float], ys: list[float]) -> float | None:
+    """Spearman's rank correlation of paired values (average ranks for ties); None with fewer than 3 pairs or
+    no spread. Used to ask whether a search's in-sample ranking holds out of sample (>= 0.5: it holds)."""
+    if len(xs) != len(ys) or len(xs) < 3:
+        return None
+
+    def ranks(v):
+        order = sorted(range(len(v)), key=lambda i: v[i])
+        r = [0.0] * len(v)
+        i = 0
+        while i < len(order):
+            j = i
+            while j + 1 < len(order) and v[order[j + 1]] == v[order[i]]:
+                j += 1
+            for k in range(i, j + 1):
+                r[order[k]] = (i + j) / 2 + 1
+            i = j + 1
+        return r
+
+    a, b = ranks(xs), ranks(ys)
+    ma, mb = sum(a) / len(a), sum(b) / len(b)
+    sab = sum((x - ma) * (y - mb) for x, y in zip(a, b))
+    saa, sbb = sum((x - ma) ** 2 for x in a), sum((y - mb) ** 2 for y in b)
+    if saa == 0 or sbb == 0:
+        return None
+    return sab / (saa * sbb) ** 0.5

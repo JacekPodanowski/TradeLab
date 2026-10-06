@@ -89,6 +89,22 @@ def evolver_md(data: Path, waiting: str | None = None, now: datetime | None = No
     else:
         lines.append("no search has reached out of sample yet")
 
+    plats = [r for r in reg if r.get("role") == "plateau"][-CANDIDATES:]
+    lines += ["", "## Finalists: plateau or spike (tools audit A-27)", "",
+              "score = the mean E of the finalist's grid neighbours / its own E (>= 0.7 = a plateau, kept); "
+              "ranks = Spearman of IS vs OOS E over the parent, the finalist and its neighbours (>= 0.5: the ranking holds).", ""]
+    if plats:
+        oos_by = {r.get("search"): r for r in reg if r.get("role") == "oos"}
+        lines += ["| search | changes | E | neighbours E | score | kept | ranks |", "|---|---|---|---|---|---|---|"]
+        for r in plats:
+            sc = r.get("score")
+            nb = ", ".join(_n(e) for e in r.get("neighbours_e") or [])
+            rk = (oos_by.get(r.get("search")) or {}).get("spearman")
+            lines.append(f"| {r.get('search')} | {_changes(r)} | {_n(r.get('e'))} | {nb or '?'} | "
+                         f"{'?' if sc is None else f'{sc:.2f}'} | {'yes' if r.get('ok') else 'no'} | {_n(rk, 2)} |")
+    else:
+        lines.append("no finalist with a tuned value yet")
+
     lines += ["", f"## Candidates of the latest search{f' ({last})' if last else ''}", ""]
     rows = [r for r in reg if last and r.get("search") == last]
     if rows:
