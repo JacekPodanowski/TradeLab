@@ -298,8 +298,13 @@ def suggest(root: Path, today: date | None = None) -> dict[str, list[tuple[str, 
         if p.stem.endswith("_inverse"):
             continue
         inv = fdir / f"{p.stem}_inverse.yaml"
+        wide = fdir / f"{p.stem}_wide.yaml"                        # formations/widen.py: its copy on more data
         if _status(p) == "rejected" and (not inv.exists() or _status(inv) == "rejected"):
             out["formations"].append((p.stem, "rejected" + (" (its inverse too)" if inv.exists() else "")))
+        elif wide.exists():
+            if _status(wide) not in ("untested", "testing"):         # the wider test answered: it decides now
+                out["formations"].append((p.stem, f"superseded by {wide.stem} (the same claim on more data: "
+                                                  f"{_status(wide)})"))
         elif _status(p) == "needs_more_data":
             res = (yaml.safe_load(p.read_text(encoding="utf-8")) or {}).get("results") or {}
             if (int(res.get("study_v") or 1) >= STUDY_V and int(res.get("events") or 0) >= MIN_TRADES

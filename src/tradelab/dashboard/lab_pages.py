@@ -179,10 +179,16 @@ def research_ctx(root: Path, data: Path, message: str | None = None, error: bool
 FORMATION_ORDER = {"confirmed": 0, "needs_more_data": 1, "testing": 2, "untested": 3, "rejected": 4}
 
 
-def formation_next(f: dict) -> tuple[str, str]:
-    """(label, css kind): what MANAGER.md task 1 step 6 does with a formation next."""
+def formation_next(f: dict, wide: str | None = None) -> tuple[str, str]:
+    """(label, css kind): what MANAGER.md task 2 step 4 does with a formation next; `wide` = the status of its
+    copy on more data (formations/widen.py), if it has one."""
     from ..formations.run import MIN_EVENTS, outdated
+    from ..formations.widen import due
     st, r = f.get("status"), f.get("results") or {}
+    if wide in ("untested", "testing"):
+        return "testing on more data", ""
+    if wide:
+        return "superseded by its wider test", "loss"
     if st == "testing":
         return "testing now", ""
     if st == "untested":
@@ -198,17 +204,17 @@ def formation_next(f: dict) -> tuple[str, str]:
         return "strategy: better exits", "acc"
     if ci[0] is not None and ci[0] > 0:
         return "strategy test", "acc"
-    if int(r.get("events") or 0) < MIN_EVENTS:
-        return "more symbols or timeframes", ""
+    if due(f):                                    # widen_all found nothing to add (it runs every 10 minutes)
+        return "no more data: strategy or archive", "warn"
     return "watch: strategy or archive", "warn"
 
 
-def _formation_row(f: dict) -> dict:
+def _formation_row(f: dict, wide: str | None = None) -> dict:
     from ..formations.spec import claim_warnings, excess
     r = f.get("results") or {}
     bt = r.get("backtest") or {}
     c = f.get("claim") or {}
-    nxt, kind = formation_next(f)
+    nxt, kind = formation_next(f, wide)
     unit = "R" if "excess_r" in r else ("ATR" if "excess_atr" in r else "")
     br = bt.get("bracket")
     return {"id": f["id"], "name": f.get("name") or f["id"], "kind": f.get("kind"), "status": f.get("status"),
@@ -234,9 +240,16 @@ def formations_ctx(root: Path) -> dict:
     (owner, 2026-10-06): they live in formations/archive/ and knowledge/failed.md."""
     from ..formations.spec import load
     rows, broken = [], []
-    for p in sorted((Path(root) / "formations").glob("*.yaml")) + sorted((Path(root) / "formations" / "discovered").glob("*.yaml")):
+    paths = sorted((Path(root) / "formations").glob("*.yaml")) + sorted((Path(root) / "formations" / "discovered").glob("*.yaml"))
+    status = {}
+    for p in paths:
         try:
-            rows.append(_formation_row(load(p)))
+            status[p.stem] = load(p).get("status")
+        except Exception:                                   # noqa: BLE001  reported below
+            pass
+    for p in paths:
+        try:
+            rows.append(_formation_row(load(p), status.get(f"{p.stem}_wide")))
         except Exception:                                   # one broken file never breaks the page
             broken.append(p.name)
     rows.sort(key=lambda x: (FORMATION_ORDER.get(x["status"], 9), -abs(x["excess"] or 0), x["id"]))

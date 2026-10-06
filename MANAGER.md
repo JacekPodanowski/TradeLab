@@ -105,7 +105,8 @@ Only with new Lab results since your last run (0.3).
    | `confirmed` | a strategy in this run: its `detect` as the entry, a stop and target from the claim (stop ≥ the formation's stop, target ≥ `move_atr`), its session and symbols; validated, into the backfill |
    | an edge whose trade fails (event study passes, the mini-backtest's interval spans 0) | a strategy with wider exits (a 2-3 ATR stop, a 2R target, the claim's horizon as `max_hold`); the backfill decides |
    | `needs_more_data`, interval wholly above 0 | a strategy only if it would trade ≥ 100 times in 3 years; else wait |
-   | `rejected`, or inconclusive on the full 10 years | archive (step 2) |
+   | inconclusive on the full 10 years (or too few events) | the Lab writes `<id>_wide.yaml` by itself: the same claim on more symbols and timeframes, tested like any (formations/README.md → More data); the original is listed "superseded" once the wide one answers. Page says "no more data" (nothing to widen) → a strategy test if its interval is above 0, else archive |
+   | `rejected` | archive (step 2) |
 
 ## Task 3 · Knowledge: empty the waiting room, every run
 

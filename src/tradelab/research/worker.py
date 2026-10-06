@@ -158,6 +158,11 @@ class ResearchWorker:
             write_jobs(self.root)
         except Exception as e:                           # noqa: BLE001  never stops the research loop
             log.warning("candidates: %s", e)
+        try:                                             # an inconclusive formation: one copy on more symbols and
+            from ..formations.widen import widen_all     # timeframes, tested like any (owner, 2026-10-06)
+            widen_all(self.root, self.data)
+        except Exception as e:                           # noqa: BLE001  never stops the research loop
+            log.warning("formations widen: %s", e)
 
     def _harvest(self, asleep: bool = False) -> None:
         try:

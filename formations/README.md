@@ -63,6 +63,19 @@ Rules:
 - **Rejected formations go to `archive/`** (with their inverse when it is rejected too; their reports to `results/formations/archive/`): `tradelab archive formation <id> --why …`. Never loaded or re-tested; their tests stay in the ledger, so the multiple-testing count keeps them.
 - The multiple-testing total includes every formation and every discovery candidate ever tested.
 
+## More data: the widened copy
+
+A test that ends `needs_more_data` because the full 10 years couldn't settle it (inconclusive, or too few events)
+can't get more data from time: the study already reads every bar before the holdout. So the Lab writes **one
+widened copy** by itself (owner, 2026-10-06; `src/tradelab/formations/widen.py`, every 10 minutes in the research
+worker): `formations/<id>_wide.yaml` (`source.type: widened`), the same detection and claim on every active symbol
+whose history is downloaded, and on the neighbouring timeframes (M15 / M30 / H1 / H4) where the horizon is 3 to 50
+bars; a horizon in bars becomes the same time. Symbols stay when an archived formation with the same `detect`
+already tested them; a `timing` formation keeps its timeframe (a calendar event has the same count on every one).
+The copy is tested like any formation, a new trial in the FDR total, and is never widened again. Once it has a
+verdict, `tradelab archive suggest` lists the original as superseded. Nothing to add (every symbol, no timeframe
+the horizon allows) → the Formations page says "no more data": a strategy test or the archive.
+
 ## Inverses
 
 **The cost-aware stop** (I-015, 2026-10-02): an edge whose claim, traded with a 1-ATR stop, doesn't confirm is traded once more with a stop of 5 × its round-trip costs in ATR (between 1.5 and 4 ATR; fixed in advance, one extra test, the better verdict counts). On M5 a 1-ATR stop is often smaller than the costs, so this tests the claim, not the stop size. The file's `results.backtest` keeps both: `cost_atr` and `bracket` (`not needed` when the costs are small).

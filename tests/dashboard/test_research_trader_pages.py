@@ -194,7 +194,7 @@ def test_formations_page_shows_each_verdict_and_what_comes_next(rc_client, repo)
     assert 'href="#formations"' in rc_client.get("/").text
     order = [html.index(f"<b title=\"{n.replace('_', ' ')}\">{n}</b>") for n in ("good_one", "real_move", "flat_one", "fresh")]
     assert order == sorted(order)                                       # confirmed first, best excess first
-    for needle in ("build a strategy", "strategy: better exits", "watch: strategy or archive", "re-test queued",
+    for needle in ("build a strategy", "strategy: better exits", "no more data: strategy or archive", "re-test queued",
                    "test queued", "+0.210", "R/tr · 400 tr", "screen", "EURUSD GBPUSD XAUUSD", "+1",
                    "edge +0.21 R (q 0.010)", "Someone (2020)"):
         assert needle in html, needle
