@@ -23,7 +23,7 @@ from .render import make_templates
 from .settings import Settings
 
 PAGES = [("overview", "Overview"), ("strategies", "Strategies"), ("formations", "Formations"), ("trades", "Trades"), ("trader", "Trader"),
-         ("research", "Research"), ("agent", "Agent"), ("health", "Health"), ("review", "Review")]
+         ("research", "Research"), ("harvester", "WebHarvester"), ("agent", "Agent"), ("health", "Health"), ("review", "Review")]
 PAGE_IDS = {p for p, _ in PAGES}
 PUBLIC = ("/login", "/static/", "/healthz")
 TRADES_PAGE_LIMIT = 50
@@ -127,6 +127,8 @@ def create_app(settings: Settings | None = None, source=None) -> FastAPI:
             return lab_pages.formations_ctx(settings.repo_root)
         if page == "trader":
             return lab_pages.trader_ctx(settings.repo_root, data)
+        if page == "harvester":
+            return lab_pages.harvester_ctx(settings.repo_root, data)
         return {"items": source.review()}
 
     @app.get("/p/status", response_class=HTMLResponse)

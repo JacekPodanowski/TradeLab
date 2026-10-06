@@ -299,3 +299,33 @@ def test_asleep_the_cores_show_the_stopped_tasks_grey_with_a_zzz(rc_client, repo
     assert "asleep: the tasks saved their places" in status
 
 
+
+
+def test_the_webharvester_page_shows_the_agent_the_topics_and_recent_work(rc_client, repo):
+    import datetime as dt
+    now = dt.datetime.now(dt.timezone.utc)
+    iso = lambda t: t.strftime("%Y-%m-%dT%H:%M:%SZ")
+    (repo / "research" / "inbox" / "free").mkdir(parents=True)
+    (repo / "research" / "topics.yaml").write_text(
+        "topics:\n  - {id: gold-asia, topic: Gold in the Asian session, searches: 25}\n"
+        "  - {id: oil-eia, topic: Oil after the EIA report}\n  - {id: pivots, topic: Pivot levels}\n")
+    (repo / "research" / "inbox" / "free" / "pivots.md").write_text("# pivots\n")
+    d = repo / "data" / "research"
+    d.mkdir(parents=True)
+    (d / "harvester_status.json").write_text(json.dumps({
+        "at": iso(now), "running": "gold-asia", "started": iso(now - dt.timedelta(minutes=7)), "limited_until": None,
+        "paused": None, "waiting": ["gold-asia", "oil-eia"], "topics": {"pivots": {"status": "done", "searches": 14, "budget": 12}}}))
+    (d / "harvester.json").write_text(json.dumps({
+        "pivots": {"status": "collected", "at": iso(now - dt.timedelta(hours=2)), "searches": 14, "budget": 12,
+                   "items": [{"kind": "FORMATION", "title": "Standard pivots hold"}, {"kind": "STRATEGY", "title": "Camarilla breakout"}]},
+        "old-topic": {"status": "collected", "at": iso(now - dt.timedelta(days=3))}}))
+    html = rc_client.get("/p/harvester").text
+    for needle in ("WebHarvester", "WORKING", "Working on now", "gold-asia", "Gold in the Asian session", "7 min",
+                   "budget about 25 searches", "oil-eia", "queued", "to review", "Standard pivots hold",
+                   "14 searches of about 12", "Recent work", "reviewed"):
+        assert needle in html, needle
+    assert 'href="#harvester"' in rc_client.get("/").text
+    (d / "harvester_status.json").write_text(json.dumps({"at": iso(now), "running": None, "paused": "research is asleep",
+                                                         "topics": {}, "waiting": []}))
+    html = rc_client.get("/p/harvester").text
+    assert "ASLEEP" in html and "Nothing right now" in html

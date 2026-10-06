@@ -17,7 +17,9 @@ Two halves:
                         queue/<id>.md for each topic not yet run; results/<id>.md -> research/inbox/free/<id>.md,
                         then deleted from WebHarvester; known.md (what we have, so the agents skip it);
                         results/HARVESTER.md (the state); the `paused` flag while research is asleep. The
-                        Manager reviews the inbox as before.
+                        Manager reviews the inbox as before. For the panel's WebHarvester page it also writes
+                        data/research/harvester_status.json (the runner's state, TradeLab's side) and keeps each
+                        result's items in data/research/harvester.json, so they stay after the inbox is reviewed.
 """
 from __future__ import annotations
 
@@ -303,6 +305,21 @@ def _known_md(root: Path) -> str:
     return "\n".join(out) + "\n"
 
 
+ITEM = re.compile(r"^##\s*\d+\s*·\s*([A-Za-z-]+)\s*·\s*(.+?)\s*$")
+
+
+def digest(text: str) -> dict:
+    """A result's gist for the panel: where it searched and its items ({kind, title}), from the fixed form the
+    agents write (researcher.md: '## n · KIND · title')."""
+    searched = next((ln.strip() for ln in text.splitlines() if ln.startswith("Searched:")), None)
+    items = []
+    for ln in text.splitlines():
+        m = ITEM.match(ln)
+        if m:
+            items.append({"kind": m[1].upper(), "title": m[2][:160]})
+    return {"searched": searched[:400] if searched else None, "items": items}
+
+
 def _write_if_changed(p: Path, text: str) -> None:
     if not p.exists() or p.read_text(encoding="utf-8") != text:
         p.write_text(text, encoding="utf-8")
@@ -331,16 +348,18 @@ def sync(root: Path, work: Path | None = None, data: Path | None = None, paused:
             ledger = {}
     inbox = root / "research" / "inbox" / "free"
     collected = []
+    st = read_state(work)
     for r in sorted((work / "results").glob("*.md")):
         tid = r.stem
         if r.stat().st_size < MIN_RESULT_BYTES or time.time() - r.stat().st_mtime < 30:
             continue                                     # still being written
         inbox.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(r, inbox / f"{tid}.md")
+        s = (st.get("topics") or {}).get(tid, {})
+        ledger[tid] = {"status": "collected", "at": now_iso(), **digest(r.read_text(encoding="utf-8", errors="replace")),
+                       **{k: s[k] for k in ("searches", "budget", "model") if s.get(k) is not None}}
         r.unlink()
-        ledger[tid] = {"status": "collected", "at": now_iso()}
         collected.append(tid)
-    st = read_state(work)
     queued = []
     topics = load_topics(root)
     for pos, t in enumerate(topics, 1):
@@ -362,6 +381,12 @@ def sync(root: Path, work: Path | None = None, data: Path | None = None, paused:
     ledger_p.parent.mkdir(parents=True, exist_ok=True)
     ledger_p.write_text(json.dumps(ledger, indent=1), encoding="utf-8")
     _write_if_changed(root / "results" / "HARVESTER.md", report(topics, ledger, st))
+    snap = {"at": now_iso(), "running": st.get("running"), "started": st.get("started"),
+            "limited_until": st.get("limited_until"), "paused": paused or None,
+            "waiting": sorted(p.stem for p in (work / "queue").glob("*.md")),
+            "topics": {k: {x: v[x] for x in ("status", "tries", "searches", "budget", "last", "model") if x in v}
+                       for k, v in (st.get("topics") or {}).items()}}
+    _write_if_changed(ledger_p.with_name("harvester_status.json"), json.dumps(snap, indent=1))
     return {"ok": True, "collected": collected, "queued": queued}
 
 

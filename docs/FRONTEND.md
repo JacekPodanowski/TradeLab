@@ -137,6 +137,10 @@ The Lab's background work (TODO.md Task 6). Data: `control/research.yaml`, `data
 
 Every change rewrites `control/research.yaml` and **commits only that file** (`research: … (owner, web panel)`); invalid times show an inline error and change nothing.
 
+### WebHarvester
+
+The free research agents (owner, 2026-10-06; [FREE_RESEARCH.md](FREE_RESEARCH.md); `lab_pages.harvester_ctx`). Top: the agent's state (WORKING, IDLE, WAITING for the free models' limit, ASLEEP with research) and tiles for results in 24 h / 7 days, items found, web searches and results waiting for review. **Working on now**: the running topic, its text, budget and minutes so far. **Topics**: research/topics.yaml in the Manager's order, each running / queued (retry n) / to review / reviewed / failed. **Recent work**: the last 12 results, newest first, with their item kinds; click one for where it searched and its items. Read from TradeLab's side only (the WebHarvester is a black box): topics.yaml, research/inbox/free/, and what the research worker's sync writes, `data/research/harvester_status.json` (the runner's state) and `data/research/harvester.json` (each result's items, kept after the inbox is reviewed).
+
 ### Agent
 
 The latest deep-review note (from `research/journal/<date>.md`), **"Reviews today"** (every 4-hour review: time, quick/deep chip, one-line outcome), and **Experiments** (open or done chip, id, question or verdict). Later: open ideas from `IDEAS.md` awaiting the owner's decision.

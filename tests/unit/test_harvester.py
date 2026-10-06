@@ -132,3 +132,21 @@ def test_asleep_no_agent_runs_and_a_running_one_stops_without_counting(tmp_path,
     st = hv.read_state(work)
     assert (work / "queue" / "gold-asia.md").exists() and "gold-asia" not in st.get("topics", {})   # nothing counted
     assert st["running"] is None
+
+
+def test_sync_keeps_each_results_items_and_writes_the_state_for_the_panel(tmp_path, monkeypatch):
+    root, work = _setup(tmp_path)
+    hv.sync(root, work, root / "data")
+    _fake_opencode(monkeypatch)
+    hv.step(work, models=["m2"], now=NOW)
+    res = work / "results" / "gold-asia.md"
+    res.write_text("# gold-asia\n\nSearched: GitHub, SSRN. Result: 2 items.\n\n## 1 · FORMATION · Asia range fade\n"
+                   + "text " * 60 + "\n## 2 · NOT-TO-TRADE · Tokyo fix drift\nmore\n", encoding="utf-8")
+    os.utime(res, (time.time() - 60, time.time() - 60))
+    hv.sync(root, work, root / "data", paused="research is asleep")
+    led = json.loads((root / "data" / "research" / "harvester.json").read_text())["gold-asia"]
+    assert led["items"] == [{"kind": "FORMATION", "title": "Asia range fade"}, {"kind": "NOT-TO-TRADE", "title": "Tokyo fix drift"}]
+    assert led["searched"].startswith("Searched: GitHub") and led["searches"] == 2 and led["budget"] == 10
+    snap = json.loads((root / "data" / "research" / "harvester_status.json").read_text())
+    assert snap["paused"] == "research is asleep" and snap["running"] is None and snap["waiting"] == ["oil-eia"]
+    assert snap["topics"]["gold-asia"]["status"] == "done"

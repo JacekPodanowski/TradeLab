@@ -395,3 +395,31 @@ footer{max-width:1480px;margin:0 auto;padding-inline:24px;padding-block:0 32px;c
 .rc-b.stopped .meter i{background:var(--muted)}
 .rc-since{font:500 10.5px var(--mono);color:var(--muted)}
 .rc-lane{font:500 10px var(--mono);font-style:normal;text-transform:uppercase;letter-spacing:.04em;color:var(--accent)}
+
+/* the WebHarvester page (pages/harvester.html) */
+.hv-tiles{grid-template-columns:minmax(260px,1.1fr) repeat(4,minmax(150px,1fr))}
+.hv-st{font:500 10.5px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase;padding:4px 6px;border-radius:5px;border:1px solid var(--border);color:var(--muted);white-space:nowrap;display:inline-block}
+.hv-st.running{color:var(--accent);border-color:var(--accent-line);background:var(--accent-dim)}
+.hv-st.to-review{color:var(--warn);border-color:rgba(201,164,92,.45)}
+.hv-st.reviewed{color:var(--gain);border-color:rgba(51,166,144,.45)}
+.hv-st.failed{color:var(--loss);border-color:rgba(156,123,201,.45)}
+.hv-now{display:grid;gap:8px} .hv-now>b{font-size:15px} .hv-now p{margin:0;font-size:13px;color:var(--text-2);max-width:90ch}
+.hv-now .chip{margin-left:8px;vertical-align:1px}
+.hv-topics td{white-space:normal;vertical-align:top} .hv-topics td:first-child,.hv-topics td:last-child{white-space:nowrap}
+.hv-topics tr.hv-cur td{background:var(--accent-dim)}
+.hv-text{font-size:12.5px;color:var(--muted);margin-top:3px;max-width:70ch}
+.hv-note{font-size:11.5px;color:var(--faint);margin-top:4px}
+.hv-res{border-bottom:1px solid var(--grid);padding:10px 0} .hv-res:last-child{border-bottom:0}
+.hv-res summary{list-style:none;cursor:pointer;display:grid;gap:5px} .hv-res summary::-webkit-details-marker{display:none}
+.hv-res-h{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.hv-res-m{font-size:12px;color:var(--muted)}
+.hv-kinds{display:flex;gap:5px;flex-wrap:wrap}
+.hv-items{margin:8px 0 2px;padding-left:20px;display:grid;gap:6px;font-size:12.5px;color:var(--text-2)}
+.hv-items .chip{margin-right:4px}
+/* the running agent: no measurable progress, so a soft sweep (a compositor transform, paused for reduced motion) */
+.meter.hv-run{position:relative;max-width:420px}
+.meter.hv-run i{position:absolute;inset:0;width:30%;transform:none;animation:hv-sweep 2.4s ease-in-out infinite}
+@keyframes hv-sweep{from{transform:translateX(-100%)}to{transform:translateX(340%)}}
+@media (prefers-reduced-motion:reduce){.meter.hv-run i{animation:none;width:100%;opacity:.5}}
+@media (max-width:1180px){.hv-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.hv-tiles .hero{grid-column:1/-1}}
+@media (max-width:760px){.hv-tiles{grid-template-columns:minmax(0,1fr)}}

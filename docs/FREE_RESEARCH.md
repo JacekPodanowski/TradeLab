@@ -15,7 +15,7 @@ For the Manager and every agent session the WebHarvester is a **black box**: nev
 | A topic waiting | `WebHarvester/queue/<id>.md` | the Lab, from the topic list |
 | An agent's answer | `WebHarvester/results/<id>.md` | the agent |
 | The answer for review | `research/inbox/free/<id>.md` | the Lab copies it here and deletes it from WebHarvester (its git history keeps it) |
-| The state | `results/HARVESTER.md` (and `tradelab research harvester status`) | the Lab |
+| The state | `results/HARVESTER.md` (and `tradelab research harvester status`); the panel's WebHarvester page | the Lab |
 
 ## How it runs
 

@@ -1,0 +1,74 @@
+{# The WebHarvester page (owner, 2026-10-06; lab_pages.harvester_ctx): the free research agents' state, what they
+   work on now, the topic list in the Manager's order, and their recent results. Read from TradeLab's side only. #}
+<section data-view="harvester" id="harvester">
+  <div class="page-h">
+    <div><h1>WebHarvester</h1><p>Free research agents the Lab runs by itself, one topic at a time, in the order of research/topics.yaml. Results land in research/inbox/free/ for the Manager to review.</p></div>
+    <div class="fcounts">{% for st, n in h.counts | dictsort %}<span class="hv-st {{ st | replace(' ', '-') }}">{{ st }} {{ n }}</span>{% endfor %}</div>
+  </div>
+
+  <div class="grid g-hero hv-tiles">
+    <div class="card hero">
+      <div class="card-h"><h2>Agent</h2>{% if h.at %}<span class="hint">synced {{ h.at | hm }} UTC</span>{% endif %}</div>
+      <div class="rs-big"><span class="dot {{ {'working': 'live', 'waiting': 'warn', 'idle': 'warn'}.get(h.state, 'off') }}"></span><b>{{ h.state | upper }}</b></div>
+      <div class="rs-why">{{ h.why }}</div>
+      {% if h.stale %}<div class="rs-job warn">The state is older than 10 minutes: is the <span class="num">research</span> service running?</div>{% endif %}
+    </div>
+    <div class="card tile"><div class="label">Results, last 24 h</div><div class="value num">{{ h.day }}</div><div class="delta">{{ h.week }} in 7 days · {{ h.total }} ever</div></div>
+    <div class="card tile"><div class="label">Items found, 7 days</div><div class="value num">{{ h.items_week }}</div><div class="delta">leads, formations, strategies, tools</div></div>
+    <div class="card tile"><div class="label">Web searches, 7 days</div><div class="value num">{{ h.searches_week }}</div><div class="delta">free models, $0</div></div>
+    <div class="card tile"><div class="label">Waiting for review</div><div class="value num">{{ h.to_review }}</div><div class="delta">{{ h.failed }} topic{{ 's' if h.failed != 1 }} failed</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-h"><h2>Working on now</h2>{% if h.current and h.current.budget %}<span class="hint">budget about {{ h.current.budget }} searches</span>{% endif %}</div>
+    {% if h.current %}
+    {% set c = h.current %}
+    <div class="hv-now">
+      <b class="num">{{ c.id }}</b>{% if c.minutes is not none %}<span class="chip acc">{{ c.minutes }} min</span>{% endif %}{% if c.tries %}<span class="chip">retry {{ c.tries }}</span>{% endif %}
+      {% if c.topic %}<p>{{ c.topic }}</p>{% endif %}
+      {% if c.focus %}<p class="muted"><span class="k">Focus</span> {{ c.focus }}</p>{% endif %}
+      <div class="meter hv-run"><i></i></div>
+    </div>
+    {% else %}
+    <div class="empty-state">Nothing right now: {{ h.why }}.</div>
+    {% endif %}
+  </div>
+
+  <div class="grid g-two">
+    <div class="card">
+      <div class="card-h"><h2>Topics</h2><span class="hint">the Manager's order · research/topics.yaml</span></div>
+      {% if h.rows %}
+      <div class="tbl-wrap"><table class="vtable hv-topics">
+        <thead><tr><th class="r">#</th><th>Topic</th><th>State</th><th class="r">Budget</th></tr></thead>
+        <tbody>{% for t in h.rows %}
+          <tr class="{{ 'hv-cur' if t.state == 'running' }}">
+            <td class="r num muted">{{ t.n }}</td>
+            <td><b class="num">{{ t.id }}</b>{% if t.topic %}<div class="hv-text">{{ t.topic }}</div>{% endif %}</td>
+            <td><span class="hv-st {{ t.state | replace(' ', '-') }}">{{ t.state }}</span>{% if t.note %}<div class="hv-note">{{ t.note }}</div>{% endif %}</td>
+            <td class="r num">{{ t.budget }}</td>
+          </tr>{% endfor %}</tbody>
+      </table></div>
+      {% else %}<div class="empty-state">No topics in research/topics.yaml: the agent has nothing to do.</div>{% endif %}
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h2>Recent work</h2><span class="hint">newest first · click for the items</span></div>
+      {% if h.recent %}
+      <div class="list hv-recent">
+        {% for r in h.recent %}
+        <details class="hv-res">
+          <summary>
+            <span class="hv-res-h"><b class="num">{{ r.id }}</b><span class="hv-st {{ 'to-review' if r.to_review else 'reviewed' }}">{{ 'to review' if r.to_review else 'reviewed' }}</span></span>
+            <span class="hv-res-m">{% if r.at %}{{ r.at | when(h.now) }} UTC{% endif %}{% if r.found %} · {{ r.found | length }} item{{ 's' if r.found | length != 1 }}{% endif %}{% if r.searches is not none %} · {{ r.searches }} searches{% if r.budget %} of about {{ r.budget }}{% endif %}{% endif %}</span>
+            {% if r.kinds %}<span class="hv-kinds">{% for k, n in r.kinds %}<span class="chip">{{ k | lower | replace('-', ' ') }} {{ n }}</span>{% endfor %}</span>{% endif %}
+          </summary>
+          {% if r.searched %}<p class="hv-text">{{ r.searched }}</p>{% endif %}
+          {% if r.found %}<ol class="hv-items">{% for it in r.found %}<li><span class="chip">{{ it.kind | lower | replace('-', ' ') }}</span> {{ it.title }}</li>{% endfor %}</ol>
+          {% else %}<p class="empty-state">No item list kept for this result (collected before the panel stored them).</p>{% endif %}
+        </details>
+        {% endfor %}
+      </div>
+      {% else %}<div class="empty-state">No results collected yet.</div>{% endif %}
+    </div>
+  </div>
+</section>

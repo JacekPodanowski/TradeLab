@@ -253,6 +253,108 @@ def _apply(root: Path, change, message: str) -> str:
     return f"Saved{' · commit ' + commit if commit else ''}."
 
 
+# ---------------- the WebHarvester ----------------
+HARVESTER_STALE_S = 600          # the research worker syncs every tick: an older snapshot means it isn't running
+RECENT = 12                      # results shown under Recent work
+
+
+def _iso(s: str | None) -> datetime | None:
+    try:
+        return datetime.fromisoformat(str(s).replace("Z", "+00:00")) if s else None
+    except ValueError:
+        return None
+
+
+def harvester_ctx(root: Path, data: Path, now: datetime | None = None) -> dict:
+    """The WebHarvester page (owner, 2026-10-06): the free research agents' state, the topic list in the Manager's
+    order with each topic's state, what the agent works on now, and its recent results with their items. Read only
+    from TradeLab's side (CLAUDE.md task B: the WebHarvester is a black box): research/topics.yaml,
+    research/inbox/free/, and what the research worker's sync writes, data/research/harvester_status.json (the
+    runner's state) and data/research/harvester.json (each result, its items kept after the inbox is reviewed)."""
+    import json
+    from ..research.harvester import digest, load_topics, searches
+    now = now or _now()
+    root, data = Path(root), Path(data)
+
+    def read(p: Path) -> dict:
+        try:
+            return json.loads(p.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return {}
+    snap = read(data / "research" / "harvester_status.json")
+    ledger = read(data / "research" / "harvester.json")
+    inbox = root / "research" / "inbox" / "free"
+    st_topics = snap.get("topics") or {}
+    at = _iso(snap.get("at"))
+    stale = at is None or (now - at).total_seconds() > HARVESTER_STALE_S
+    limited = _iso(snap.get("limited_until"))
+    topics = load_topics(root)
+    by_id = {t["id"]: t for t in topics}
+
+    if not snap:
+        state, why = "unknown", "the research worker hasn't written the WebHarvester's state yet"
+    elif snap.get("paused"):
+        state, why = "asleep", f"research is asleep: {snap['paused']}"
+    elif snap.get("running"):
+        state, why = "working", f"since {_iso(snap.get('started')):%H:%M} UTC" if _iso(snap.get("started")) else "working"
+    elif limited and limited > now:
+        state, why = "waiting", f"the free models' limit: tries again at {limited:%H:%M} UTC"
+    else:
+        state, why = "idle", "no topic waiting" if not snap.get("waiting") else "about to take the next topic"
+
+    def topic_state(tid: str) -> tuple[str, str]:
+        s, l = st_topics.get(tid, {}), ledger.get(tid, {})
+        if snap.get("running") == tid:
+            return "running", ""
+        if l.get("status") == "collected":
+            return ("to review", "result in the inbox") if (inbox / f"{tid}.md").exists() else ("reviewed", "")
+        if s.get("status") == "failed":
+            return "failed", f"{s.get('tries')} tries: give it a new id to run it again"
+        if s.get("tries"):
+            return "queued", f"retry {s['tries']}"
+        return "queued", ""
+
+    rows = []
+    for pos, t in enumerate(topics, 1):
+        kind, note = topic_state(t["id"])
+        rows.append({"n": pos, "id": t["id"], "topic": str(t.get("topic") or "").strip(), "budget": searches(t),
+                     "state": kind, "note": note})
+    cur = None
+    if snap.get("running"):
+        t = by_id.get(snap["running"], {})
+        started = _iso(snap.get("started"))
+        cur = {"id": snap["running"], "topic": str(t.get("topic") or "").strip(), "budget": searches(t) if t else None,
+               "focus": str(t.get("focus") or "").strip(), "started": started,
+               "minutes": int((now - started).total_seconds() // 60) if started else None,
+               "tries": st_topics.get(snap["running"], {}).get("tries", 0)}
+
+    recent = []
+    for tid, l in ledger.items():
+        if l.get("status") != "collected":
+            continue
+        f = inbox / f"{tid}.md"
+        g = l if "items" in l else (digest(f.read_text(encoding="utf-8", errors="replace")) if f.exists() else {})
+        kinds: dict[str, int] = {}
+        for it in g.get("items") or []:
+            kinds[it["kind"]] = kinds.get(it["kind"], 0) + 1
+        s = st_topics.get(tid, {})
+        recent.append({"id": tid, "at": _iso(l.get("at")), "to_review": f.exists(), "found": g.get("items") or [],
+                       "kinds": sorted(kinds.items(), key=lambda kv: -kv[1]), "searched": g.get("searched"),
+                       "searches": l.get("searches", s.get("searches")), "budget": l.get("budget", s.get("budget"))})
+    recent.sort(key=lambda r: r["at"] or datetime.min.replace(tzinfo=timezone.utc), reverse=True)
+    week = [r for r in recent if r["at"] and now - r["at"] <= timedelta(days=7)]
+    day = [r for r in week if now - r["at"] <= timedelta(days=1)]
+    counts: dict[str, int] = {}
+    for r in rows:
+        counts[r["state"]] = counts.get(r["state"], 0) + 1
+    return {"h": {"now": now, "state": state, "why": why, "stale": stale and bool(snap), "at": at, "current": cur, "rows": rows,
+                  "counts": counts, "recent": recent[:RECENT], "total": len(recent),
+                  "day": len(day), "week": len(week), "items_week": sum(len(r["found"]) for r in week),
+                  "searches_week": sum(r["searches"] or 0 for r in week),
+                  "to_review": sum(r["to_review"] for r in recent),
+                  "failed": sum(1 for s in st_topics.values() if s.get("status") == "failed")}}
+
+
 # ---------------- trader ----------------
 def trader_ctx(root: Path, data: Path, message: str | None = None, error: bool = False) -> dict:
     lab = Lab(root, data, os.environ)
