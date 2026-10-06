@@ -110,6 +110,14 @@ def outdated(f: dict) -> bool:
     return f.get("status") not in ("untested", "testing") and bool(res) and int(res.get("study_v") or 1) < STUDY_V
 
 
+def errored(f: dict, today: date | None = None) -> bool:
+    """A test that failed before any number (results.error, e.g. a detector the Lab's code didn't have yet): tried
+    again once a day, after everything else, so new code reaches it without a hand reset."""
+    res = f.get("results") or {}
+    return bool(res.get("error")) and f.get("status") not in ("untested", "testing") \
+        and str(res.get("tested") or "") < f"{today or date.today()}"
+
+
 def needs_bracket(f: dict) -> bool:
     """A verdict whose 1-ATR trade was tested before the cost-aware bracket (I-015): it gets that one extra
     backtest, not a new event study (which would add a test to the FDR count for nothing)."""
@@ -129,14 +137,15 @@ def library(root: Path) -> list[Path]:
 
 def pick(root: Path) -> Path | None:
     """The next formation: one left `testing` (an interrupted run) first, then the untested, then one whose verdict
-    is from an older study (I-013), in file order. A written inverse is never picked (its original's test is its)."""
+    is from an older study (I-013), in file order; last, one whose test errored on an earlier day. A written inverse is never picked (its original's test is its)."""
     items = [(load(p), p) for p in library(root)]
     for want in ("testing", "untested"):
         for f, p in items:
             if f.get("status") == want:
                 return p
     old = next((p for f, p in items if outdated(f)), None)
-    return old or next((p for p in files(root) if needs_bracket(load(p))), None)   # inverses too
+    old = old or next((p for p in files(root) if needs_bracket(load(p))), None)   # inverses too
+    return old or next((p for f, p in items if errored(f)), None)
 
 
 def step(root: Path, data: Path, cache=None, stop: threading.Event | None = None, now: datetime | None = None,

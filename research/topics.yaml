@@ -15,23 +15,6 @@
 topics:
   # Support and resistance levels, trend detection (owner, 2026-10-06: PLAN direction 1): the detectors
   # sr_levels and structure are built (v1); these topics decide their v2 and the strategies built on them.
-  - id: sr-level-detection-algorithms
-    topic: "How do professionals and open-source code detect support and resistance levels automatically on intraday and daily bars: swing pivots or fractals, zigzag, clustering of pivots (k-means, DBSCAN, kernel density, histograms), touch counting with a tolerance zone, the zone's width (in ATR?), when a level counts as broken or flipped (support becomes resistance), and when it expires. Our v1: pivots of 5 bars each side, grouped within 0.25 ATR, levels from the last 300 bars, touches = pivots in the zone"
-    searches: 25
-    focus: "Per method: how a level is born, merged, counted, aged and removed; its parameters; code (GitHub, licence first: MIT/BSD/Apache) and any measured hold or break rate with its sample"
-    where: "GitHub (support-resistance, pivot, zigzag, level detection repos), papers (arXiv, SSRN), TradingView open-source scripts"
-
-  - id: sr-level-hold-break-evidence
-    topic: "Empirical evidence that support and resistance levels hold on FX, gold, equity indices, oil or bitcoin: how often price bounces or breaks at a level, by the number of prior touches, the level's age, its type (swing high/low, prior day or week high/low, round numbers, volume nodes) and timeframe, and how far price goes after a hold or a break. Known: Osler 2000 and 2003 (FX levels, stop clusters at round numbers), Chung and Bellotti 2021 (arXiv 2101.07410: bounces rise with touches, fade with age). Find their follow-ups and replications with numbers"
-    searches: 25
-    focus: "Per study: instrument, period, timeframe, how levels were defined, the bounce/break rates against a random-level baseline, the sample size, costs if traded"
-
-  - id: github-support-resistance-backtests
-    topic: "GitHub repos that trade support and resistance (a bounce at a level or a breakout through it) on FX, gold, indices, oil or bitcoin and publish a backtest after spread and commission: the exact entry, stop and target rules, timeframe, trade count, results and licence, and what made it survive costs"
-    searches: 20
-    skip: "repos with no results or no cost model; martingale, grid or AI clone farms"
-    focus: "Per repo: URL, licence, verdict (take / maybe / nothing), the rules in 3-5 lines, the numbers with trade count and period"
-
   - id: trend-detection-market-structure
     topic: "How to detect a trend objectively, from M15 up to daily: market structure (higher highs and higher lows, break of structure, change of character), zigzag with an ATR threshold, Kaufman's efficiency ratio, regression slope t-statistic, ADX. Which ones have published out-of-sample evidence as a trend filter, and which swing size fits which timeframe? Our v1: swing pivots of 5 bars, the trend is the direction of the last close beyond a swing point"
     searches: 25
@@ -50,11 +33,6 @@ topics:
 
   # The owner's repo list (2026-10-05, research/REPOS.md): one topic per valuable repo, small ones grouped.
   # Every repo topic answers in the same short form, so the review stays cheap: per repo at most ~12 lines.
-  - id: repo-backtrader-broker-model
-    topic: "Read mementum/backtrader's broker simulation (and what cloudQuant/backtrader changed): slippage options (perc, fixed, slip_open, slip_limit, slip_match, slip_out), how stop and limit orders fill on gaps and inside a bar, cheat-on-open, commission schemes and the interest (financing) charge. Our backtester fills at the next bar's open plus spread and slippage, with no swaps"
-    searches: 12
-    focus: "URL, licence (GPL: describe, never copy), each fill rule in one line with its file, what it does that a plain next-open fill misses"
-
   - id: repo-backtestingpy-fills-optimize
     topic: "Read kernc/backtesting.py on GitHub: how it fills stop and limit orders, which of stop-loss and take-profit wins when both are inside one bar, spread and commission, trade_on_close, and its optimize() (heatmaps, constraints, random sampling) for picking a parameter plateau instead of the best point"
     searches: 10

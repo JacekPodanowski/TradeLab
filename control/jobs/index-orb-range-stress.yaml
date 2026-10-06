@@ -1,0 +1,10 @@
+# Tools audit A-25: index_orb breaks even below 2 points of NAS100 slippage a fill (10Y +0.02R at 2, -0.06R at 3;
+# results/jobs/index-orb-slippage-*.md): its 5-minute-bar stop is small, so a few points are a big share of R.
+# Does a 15- or 30-minute opening range (a wider stop) keep the edge under the same 3-point stress? Manager 2026-10-06.
+job: sweep
+question: "Under 3 points of NAS100 slippage a fill, does index_orb with a 15- or 30-minute opening range survive where the 5-minute one doesn't?"
+strategies: [index_orb@v1]
+symbols: [NAS100]
+periods: [5Y, 10Y]
+params: {range_minutes: [5, 15, 30]}
+costs: {NAS100: {slippage: 3}}

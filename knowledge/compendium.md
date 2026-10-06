@@ -17,11 +17,8 @@ knowledge/README.md); everything still being tested is listed under **Under test
 ## Under test (loose topics: not proven yet)
 
 Rules (full text in the topic files):
-- **K-algo-002 · The London 4 pm WM/R fix: pressure before, reversal after, strongest at month end** · formation month_end_fix_reversal (needs_more_data) · [algo_footprints.md](algo_footprints.md)
 - **K-algo-004 · Dealer gamma hedging drives the last half hour of index futures** · formation nas100_opex_pin_inverse (needs_more_data; the original nas100_opex_pin was rejected: the move went the other way) · [algo_footprints.md](algo_footprints.md)
 - **K-energy-001 · The Wednesday EIA report is a scheduled oil shock** · formation xtiusd_eia_reaction_continuation (needs_more_data) · [energy.md](energy.md)
-- **K-fx-001 · USDJPY rises into the 9:55 Tokyo fix and falls back after it** · formation usdjpy_tokyo_fix_reversal (needs_more_data) · [fx.md](fx.md)
-- **K-gold-001 · The London PM fixing moves gold in its first minutes** · formation gold_pm_auction_move (needs_more_data) · [gold.md](gold.md)
 - **K-indices-003 · The turn of the month is when stocks rise** · formation nas100_turn_of_month (needs_more_data) · [indices.md](indices.md)
 - **K-liquidity-002 · The previous day's high and low attract stops like round numbers** · formation pwh_pwl_sweep_reversal (needs_more_data) · [liquidity_and_stops.md](liquidity_and_stops.md)
 
@@ -53,11 +50,9 @@ Rules whose test is still to be built (PLAN.md):
 - **K-volatility-004 · Index volatility rises after falls; gold's after rises** · test being built (PLAN.md) · [volatility.md](volatility.md)
 
 Strategies under test without a compendium rule yet:
-- **btc_night_drift** · strategy (BTC long 22:00-23:45 UTC, SSRN 4081000)
 - **xauusd_asia_drift** · strategy (gold long in Asian hours)
-- **fx_post_fix_drift** · strategy (EUR and GBP drift up after the London fix, Krohn et al. 2024)
 - **london_breakout_au** · strategy (London breakout adjusted for gold)
 
 ## Failed
 
-31 entries in [failed.md](failed.md): one short line each.
+43 entries in [failed.md](failed.md): one short line each.

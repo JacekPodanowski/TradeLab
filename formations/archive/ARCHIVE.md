@@ -31,3 +31,4 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-06 · **usdjpy_tokyo_fix_reversal** · flat: excess +0.01 ATR on 1063 days (90% CI [-0.13,+0.15]), q 0.97; both halves ~0
 - 2026-10-06 · **gold_pm_auction_move** · flat: excess +0.03 ATR on 1072 days (90% CI [-0.08,+0.14]), q 0.87; halves disagree (-0.04 / +0.09)
 - 2026-10-06 · **month_end_fix_reversal** · flat: excess -0.05 ATR on 352 events / 118 month-ends (90% CI [-0.21,+0.11]), q 0.86; no side positive
+- 2026-10-06 · **ny_sweep_london_range_reversal** · study 2 (2026-10-06): 4,931 events on NAS100/XAUUSD/EURUSD M5 over 10 years, excess -0.02 ATR, 90% CI [-0.105, +0.067], q 0.92: no edge; the LiquiditySweep repo's claim doesn't hold on our data

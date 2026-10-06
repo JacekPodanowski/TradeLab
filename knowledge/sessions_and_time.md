@@ -1,6 +1,6 @@
 # Sessions and time
 
-Session opens and closes, the FX day, time-zone shifts, scheduled releases. The fixings are in algo_footprints.md (London 4 pm, K-algo-002), fx.md (Tokyo 9:55, K-fx-001) and gold.md (the LBMA auctions).
+Session opens and closes, the FX day, time-zone shifts, scheduled releases. The fixing rules (London 4 pm, Tokyo 9:55, the LBMA gold auctions) failed our tests: failed.md.
 
 ### K-sessions-002 · The FX day ends at 17:00 New York
 **Rule:** Brokers roll positions and charge swap at 17:00 New York (the FX daily candle boundary, a 5-day week); spreads widen for some minutes around it (K-costs-003).

@@ -12,14 +12,6 @@ Most volume is automated. Three kinds of bots leave patterns we can see in bars:
 **Tested by:** strategy us_open_orb and strategy xtiusd_pit_orb (backfill pending: does index_orb's open edge carry to gold, oil and bitcoin at the US open, and to oil's own 09:00 open?)
 **Use:** don't assume one slippage figure for the whole day: midday fills are thinner. Supports keeping index_orb and intraday_momentum at the edges of the session; vwap_reversion should test an hour filter.
 
-### K-algo-002 · The London 4 pm WM/R fix: pressure before, reversal after, strongest at month end
-**Rule:** FX volume and volatility spike in the minutes around the 16:00 London fix, as asset managers execute benchmarked orders; the price tends to move in the direction of the net fix flow before 16:00 and partly reverse after it. The effect is largest at month end, when equity-hedging flows concentrate.
-**Applies to:** EURUSD, GBPUSD, USDJPY (and gold, quoted against the dollar); M1-M5 around 16:00 London.
-**Source:** Evans, M.D.D. (2018), Forex trading and the WMR Fix, Journal of Banking & Finance 87 (tick data 2012-2014); Melvin, M. & Prins, J. (2015), Equity hedging and exchange rates at the London 4 p.m. fix, Journal of Financial Markets 22 (month-end hedging flows). The 2015 widening of the fix window reduced but did not remove the spike (NBER WP 23327, "Did the reform fix the London fix problem?").
-**Evidence:** paper (several independent studies).
-**Tested by:** formation month_end_fix_reversal (needs_more_data)
-**Use:** no new intraday entries and no tight stops in the minute around 16:00 London; test the post-fix reversal (formations/london_fix_reversal.yaml). The month-end version: formations/month_end_fix_reversal.yaml (`trading_days_to_month_end() == 0`).md).
-
 ### K-algo-003 · Closing auctions and leveraged ETFs push in the direction of the day into the close
 **Rule:** The US closing auction has grown to roughly 10% of daily volume, and leveraged and inverse ETFs must rebalance near the close, buying on up days and selling on down days, so a large intraday move tends to extend into the last 30 minutes.
 **Applies to:** NAS100, last 30 minutes of the cash session.
