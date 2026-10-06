@@ -25,7 +25,7 @@ comes in only with its test (knowledge/README.md).
 **Evidence:** paper.
 **Tested by:** formation nas100_down_week_long (the short-horizon reversal) and strategy tsmom_12m (the medium-horizon continuation)
 **Result (strategy tsmom_12m, 2026-10-06):** v1 1Y +0.194 ±0.185R/tr, 66 trades n<100; 3Y +0.065 ±0.109R/tr, 207 trades; 5Y +0.080 ±0.084R/tr, 348 trades; 10Y -0.005 ±0.059R/tr, 665 trades → results/BACKFILL.md
-**Result (formation nas100_down_week_long, 2026-10-06):** rejected: no edge: excess -0.07 R, 90% CI top +0.02 < 0.1; as a trade -0.09R after costs on 183 → results/formations/nas100_down_week_long.md
+**Result (formation nas100_down_week_long, 2026-10-06):** rejected (archived): no edge: excess -0.07 R, 90% CI top +0.02 < 0.1; as a trade -0.09R after costs on 183 → results/formations/nas100_down_week_long.md
 **Use:** why our reversal family (rsi2_reversion, vwap_reversion, pdh_pdl_sweep) and trend family (donchian_trend, supertrend_adx, ema_pullback) must be judged on their own horizons. No change to any file.
 
 ### K-trends-005 · Trend following crashes after a fall plus a volatility spike
@@ -36,17 +36,6 @@ comes in only with its test (knowledge/README.md).
 **Tested by:** formation trend_crash_rebound (built 2026-10-06; untested)
 **Result (formation trend_crash_rebound, 2026-10-06):** needs_more_data: 70 events < 100 → results/formations/trend_crash_rebound.md
 **Use:** optional veto for donchian_trend, supertrend_adx and ema_pullback: no new trend entries after a large drawdown combined with a high ATR percentile.
-
-### K-trends-007 · A break of structure in the higher timeframe's trend continues
-**Rule:** When the daily market structure is up (its last close beyond a swing point was upward), an H1 close above the last H1 swing high continues further than a random moment does; mirrored in a downtrend.
-**Applies to:** all our symbols, H1 inside D1 (the same detector on M15 inside H4 for faster strategies).
-**Source:** practitioner (Dow theory, market-structure trading; Elder's triple screen, 1985); no published out-of-sample evidence on our markets yet (research topics trend-detection-market-structure, multi-timeframe-trend-alignment-evidence).
-**Evidence:** practitioner.
-**Tested by:** formation structure_bos_with_daily_trend (untested); as a filter on our families: control/jobs/levels-trend-filters-*.yaml
-**Result (job levels-trend-filters-others, 2026-10-06):** us_open_orb@v1 base 5Y: -0.141 ±0.084R/tr, 1773 trades; us_open_orb@v1 +trend_h4 5Y: -0.176 ±0.118R/tr, 885 trades; us_open_orb@v1 -trend_h4 5Y: -0.106 ±0.120R/tr, 888 trades; us_open_orb@v1 +trend_d1 5Y: -0.156 ±0.119R/tr, 880 trades; us_open_orb@v1 -trend_d1 5Y: -0.127 ±0.119R/tr, 894 trades; us_open_orb@v1 +room_h1 5Y: -0.108 ±0.148R/tr, 660 trades; … 22 more → results/jobs/levels-trend-filters-others.md
-**Result (job levels-trend-filters-orb, 2026-10-06):** index_orb@v1 base 5Y: +0.144 ±0.122R/tr, 868 trades screen ✓; index_orb@v1 base 10Y: +0.150 ±0.090R/tr, 1687 trades screen ✓; index_orb@v1 +trend_h4 5Y: +0.123 ±0.170R/tr, 436 trades screen ✓; index_orb@v1 +trend_h4 10Y: +0.146 ±0.127R/tr, 824 trades screen ✓; index_orb@v1 -trend_h4 5Y: +0.166 ±0.175R/tr, 432 trades screen ✓; index_orb@v1 -trend_h4 10Y: +0.153 ±0.128R/tr, 863 trades screen ✓; … 22 more → results/jobs/levels-trend-filters-orb.md
-**Result (formation structure_bos_with_daily_trend, 2026-10-06):** rejected: no edge: excess -0.01 R, 90% CI top +0.01 < 0.1; as a trade -0.13R after costs on 13938 → results/formations/structure_bos_with_daily_trend.md
-**Use:** the structure detector as the trend filter that replaces the EMA filters that failed (PLAN direction 3).
 
 ## Indices (NAS100)
 
@@ -79,16 +68,6 @@ comes in only with its test (knowledge/README.md).
 
 ## Gold (XAUUSD)
 
-### K-gold-003 · Gold's New York opening-range breakout has no direction edge
-**Rule:** Trading XAUUSD in the direction of a break of its first New York half hour (13:30-14:00 UTC, stop at the range's other side, 2R) does no better than the same trades in a random direction: the breakout's timing catches volatility, its direction carries nothing.
-**Applies to:** XAUUSD, M5, the New York cash open.
-**Source:** Validated Research Team (2026-06-19), Opening Range Breakout (XAUUSD) Backtest: 2/11 Gates, validatedstrategies.com/strategy/ORB (Dukascopy M5 2017-2026, 2,390 trades, PF 0.934 at $0.40 round trip; real PF below the 95th percentile of 200 random-direction runs: 11.5% of them beat it; retired); walkforwardhq.com/orb (47.5M ORB variants, 7 markets incl. gold: none beats a coin-flip placebo after multiple-testing correction; not read by us). Free inbox 2026-10-06, the first source checked.
-**Evidence:** practitioner
-**Tested by:** strategy us_open_orb (its XAUUSD track, backfill) and its random-direction placebo, control/jobs/placebo-others.yaml
-**Result (strategy us_open_orb, 2026-10-06):** v1 1Y -0.109 ±0.201R/tr, 365 trades; 3Y -0.134 ±0.111R/tr, 1103 trades; 5Y -0.141 ±0.084R/tr, 1773 trades; 10Y -0.196 ±0.064R/tr, 2883 trades → results/BACKFILL.md
-**Result (job placebo-others, 2026-10-06):** us_open_orb@v1 5Y: no better than a random direction (p 0.734, 1773 signals); xtiusd_pit_orb@v1 5Y: no better than a random direction (p 0.255, 721 signals); london_breakout_au@v1 5Y: no better than a random direction (p 0.841, 1057 signals); xauusd_asia_drift@v1 5Y: beats the placebo (p 0.006, 1286 signals) → results/jobs/placebo-others.md
-**Use:** what not to trade: no filter or sweep rescues an archetype that fails its placebo (the source's pre-registered rule); index_orb on NAS100 faces the same test (control/jobs/placebo-orb.yaml).
-
 ### K-gold-004 · Gold's London session continues the move since the previous London close
 **Rule:** At the London open (08:00 UTC), gold tends to keep going in the direction it moved since the previous day's London close (16:00 UTC) until the London close; the same rule loses in the Asian and US sessions.
 **Applies to:** XAUUSD (also BTCUSD), M1-M5, 08:00-16:00 UTC.
@@ -100,15 +79,6 @@ comes in only with its test (knowledge/README.md).
 
 ## Energy (XTIUSD)
 
-### K-energy-001 · The Wednesday EIA report is a scheduled oil shock
-**Rule:** The EIA Weekly Petroleum Status Report comes out at 10:30 New York, most Wednesdays (moved by US holidays); WTI jumps on the surprise against expectations (a build when a draw was expected is bearish, whatever the size).
-**Applies to:** XTIUSD, M5-M15, Wednesday 10:30-11:00 New York.
-**Source:** US EIA, Weekly Petroleum Status Report schedule (eia.gov/petroleum/supply/weekly/schedule.php). The size of the reaction: practitioner reports only.
-**Evidence:** practitioner (the schedule is fact) → formations/xtiusd_eia_reaction_continuation.yaml (untested)
-**Tested by:** formation xtiusd_eia_reaction_continuation (needs_more_data)
-**Result (formation xtiusd_eia_reaction_continuation, 2026-10-06):** rejected: no edge: excess -0.01 R, 90% CI top +0.05 < 0.1; as a trade -0.24R after costs on 373 → results/formations/xtiusd_eia_reaction_continuation.md
-**Use:** no entries into 10:30 New York on Wednesdays for the XTIUSD tracks of donchian_trend, squeeze_breakout, ema_pullback and supertrend_adx (an optional filter: `not (weekday_in(wed) and time_in("10:15", "11:00"))`); test whether the first reaction continues.
-
 ## Crypto (BTCUSD)
 
 ### K-crypto-002 · Bitcoin trends over 1-4 weeks
@@ -117,7 +87,7 @@ comes in only with its test (knowledge/README.md).
 **Source:** Liu, Y. & Tsyvinski, A. (2021), Risks and Returns of Cryptocurrency, Review of Financial Studies 34(6) (NBER WP 24877).
 **Evidence:** paper.
 **Tested by:** formation btc_20d_momentum (built 2026-10-06; untested)
-**Result (formation btc_20d_momentum, 2026-10-06):** needs_more_data: inconclusive: excess +0.08 R, q 0.451; as a trade -0.08R after costs on 365 → results/formations/btc_20d_momentum.md
+**Result (formation btc_20d_momentum, 2026-10-06):** needs_more_data: inconclusive: excess +0.08 R, q 0.450; as a trade -0.08R after costs on 365 → results/formations/btc_20d_momentum.md
 **Use:** supports trend following on BTC (donchian_trend, supertrend_adx): let winners run with a wide trail rather than taking profit early. No change proposed.
 
 ## Sessions and time
@@ -140,74 +110,7 @@ comes in only with its test (knowledge/README.md).
 
 ## Liquidity and stops
 
-### K-liquidity-002 · The previous day's high and low attract stops like round numbers
-*Doubt (free inbox 2026-10-06):* Krüger (2026, kruegeralgorithms.com: 15 CFD markets, M1 2015-2026, placebo levels shifted by a quarter step) finds prior-day highs and lows touched no more than placebo levels (|t| < 2 in 30 tests) and the follow-through after a first touch negative after costs (US prior-day high/low, 15 min: -1.54 bps net, t -3.3). Our formation decides; a sweep strategy needs more than the level.
-**Rule:** Traders commonly place stops just beyond the previous day's (and week's) high and low, so these levels behave like the round-number clusters: swept, then either reversed or cascaded.
-**Applies to:** FX majors, XAUUSD, NAS100; M5-M15.
-**Source:** our extension of Osler (2003/2005) to prior highs and lows (the papers study round numbers and technical levels generally); practitioner convention.
-**Evidence:** practitioner (extrapolated) → formations/pdh_sweep_reversal.yaml, formations/pwh_pwl_sweep_reversal.yaml (untested)
-**Tested by:** formation pwh_pwl_sweep_reversal (needs_more_data)
-**Result (formation pwh_pwl_sweep_reversal, 2026-10-06):** rejected: no edge: excess +0.02 R, 90% CI top +0.06 < 0.1; as a trade -0.10R after costs on 4648 → results/formations/pwh_pwl_sweep_reversal.md
-**Use:** the basis of pdh_pdl_sweep. A sweep of a previous-day high/low that is also a round number should be the stronger case: an optional filter to test.
-
-### K-liquidity-004 · A level touched more often holds more often; an old one less
-**Rule:** Price turns at a support or resistance level more often than at a random price, and the more times the level was touched before, the likelier the next touch holds; the effect fades with the level's age.
-**Applies to:** all our symbols, M15-H1 (levels from swing pivots of the last ~300 bars).
-**Source:** Chung, D. & Bellotti, A. (2021), Evidence and Behaviour of Support and Resistance Levels in Financial Time Series, arXiv 2101.07410 (EURUSD, LLOY, Brent M1 2018: the bounce probability rises with prior bounces, above a shuffled baseline; a 1-bounce level decays to a coin by ~350 minutes, a 4-bounce one by ~900); Garzarelli et al. (2014), Memory effects in stock price dynamics, Scientific Reports 4, 4487 (9 LSE stocks, tick data 2002: the same rise with prior bounces at 45-90 s scales, gone at 180 s); Osler, C. (2000), FRBNY Economic Policy Review 6(2) (FX 1996-98: published levels bounce 60.8% vs 56.2% for arbitrary ones, 15 minutes). Against it: Krüger, T. (2026), Gaps, Shocks, Levels (kruegeralgorithms.com, 15 CFD markets M1 2015-2026 with a holdout): first touches of prior-day highs and lows, prior closes and weekly opens are touched no more than placebo levels, and their follow-through loses after costs; it never tested touch counts or age, which is this rule's claim (free inbox 2026-10-06, sources checked).
-**Evidence:** paper.
-**Tested by:** formation sr_multi_touch_bounce (untested), strategy sr_trend_bounce (backfill)
-**Result (strategy sr_trend_bounce, 2026-10-06):** v1 1Y -0.198 ±0.031R/tr, 4536 trades; 3Y -0.208 ±0.018R/tr, 13472 trades; 5Y -0.215 ±0.014R/tr, 22579 trades; 10Y -0.259 ±0.010R/tr, 43171 trades → results/BACKFILL.md
-**Result (formation sr_multi_touch_bounce, 2026-10-06):** rejected: no edge: excess +0.00 R, 90% CI top +0.01 < 0.1; as a trade -0.23R after costs on 154612 → results/formations/sr_multi_touch_bounce.md
-**Use:** the sr_levels detector (touches, age) and sr_trend_bounce; levels as filters for the other families (control/jobs/levels-trend-filters-*.yaml). A level's single first touch is no edge (Krüger): only the count and the youth may be; a level type of its own (round numbers, prior-day high/low) needs its own test against a placebo level first.
-
-### K-liquidity-005 · Camarilla pivot levels: H3 / L3 turn price, H4 / L4 breaks run
-**Rule:** Levels derived from yesterday's high, low and close (H3/L3 = close ± 0.275 × range, H4/L4 = close ± 0.55 × range) are watched by enough traders that price turns at the first touch of H3/L3 and runs on after a close beyond H4/L4.
-**Applies to:** every symbol, intraday (M15).
-**Source:** Camarilla pivot points (Nick Scott, 1989); HPotter's open Camarilla backtest on TradingView (free inbox tv-strategies-scan, 2026-10-06); no published trade counts.
-**Evidence:** practitioner.
-**Tested by:** formation camarilla_h3_l3_fade, formation camarilla_h4_l4_breakout (both untested)
-**Result (formation camarilla_h4_l4_breakout, 2026-10-06):** rejected: no edge: excess -0.01 R, 90% CI top +0.01 < 0.1; as a trade -0.22R after costs on 14379 → results/formations/camarilla_h4_l4_breakout.md
-**Result (formation camarilla_h3_l3_fade, 2026-10-06):** rejected: no edge: excess -0.00 R, 90% CI top +0.00 < 0.1; as a trade -0.24R after costs on 64275 → results/formations/camarilla_h3_l3_fade.md
-**Use:** a level type of its own (K-liquidity-004's Use: it must beat placebo levels first); if one holds, a strategy and a filter for the ORB families.
-
 ## Algo footprints
-
-### K-algo-001 · Execution algorithms trade the open and the close hardest
-**Rule:** VWAP/TWAP algorithms slice big orders along the day's volume curve, which is U-shaped (heavy at the open and close, thin at midday), so the open and the close carry the most liquidity and the most algorithmic flow.
-**Applies to:** NAS100 (the cash session) and FX around the London and New York opens; M5-M30.
-**Source:** Admati, A. & Pfleiderer, P. (1988), A Theory of Intraday Patterns: Volume and Price Variability, Review of Financial Studies 1(1).
-**Evidence:** paper (the standard reference, widely replicated).
-**Tested by:** strategy us_open_orb and strategy xtiusd_pit_orb (backfill pending: does index_orb's open edge carry to gold, oil and bitcoin at the US open, and to oil's own 09:00 open?)
-**Result (strategy xtiusd_pit_orb, 2026-10-06):** v1 1Y -0.244 ±0.265R/tr, 136 trades; 3Y -0.209 ±0.158R/tr, 417 trades; 5Y -0.232 ±0.119R/tr, 721 trades; 10Y -0.151 ±0.095R/tr, 1252 trades → results/BACKFILL.md
-**Result (strategy us_open_orb, 2026-10-06):** v1 1Y -0.109 ±0.201R/tr, 365 trades; 3Y -0.134 ±0.111R/tr, 1103 trades; 5Y -0.141 ±0.084R/tr, 1773 trades; 10Y -0.196 ±0.064R/tr, 2883 trades → results/BACKFILL.md
-**Use:** don't assume one slippage figure for the whole day: midday fills are thinner. Supports keeping index_orb and intraday_momentum at the edges of the session; vwap_reversion should test an hour filter.
-
-### K-algo-003 · Closing auctions and leveraged ETFs push in the direction of the day into the close
-**Rule:** The US closing auction has grown to roughly 10% of daily volume, and leveraged and inverse ETFs must rebalance near the close, buying on up days and selling on down days, so a large intraday move tends to extend into the last 30 minutes.
-**Applies to:** NAS100, last 30 minutes of the cash session.
-**Source:** Cheng, M. & Madhavan, A. (2009), The Dynamics of Leveraged and Inverse Exchange-Traded Funds, SSRN 1539120; NYSE Data Insights (closing-auction share ~3% of volume in 2010, ~9-10% in 2024). The same late-day direction is K-trends-002.
-**Evidence:** paper plus exchange data.
-**Tested by:** strategy nas100_close_momentum (built 2026-10-06; backfill pending)
-**Result (strategy nas100_close_momentum, 2026-10-06):** v1 1Y -0.067 ±0.057R/tr, 156 trades; 3Y -0.058 ±0.037R/tr, 465 trades; 5Y -0.032 ±0.028R/tr, 802 trades; 10Y -0.034 ±0.023R/tr, 1488 trades → results/BACKFILL.md
-**Use:** don't fade NAS100 into the close on big trend days (vwap_reversion); supports intraday_momentum's timing.
-
-### K-algo-004 · Dealer gamma hedging drives the last half hour of index futures
-**Rule:** When options dealers are short gamma, their hedging buys into rises and sells into falls, and the market's intraday momentum (the first part of the day predicting the last half hour) is stronger; when they are long gamma it is weaker.
-**Applies to:** NAS100 (and index futures generally), last 30 minutes.
-**Source:** Baltussen, G., Da, Z., Lammers, S. & Martens, M. (2021), Hedging demand and market intraday momentum, Journal of Financial Economics 142(1): 60+ futures markets, 1974-2020.
-**Evidence:** paper.
-**Tested by:** formation nas100_opex_pin_inverse (needs_more_data; the original nas100_opex_pin was rejected: the move went the other way)
-**Result (formation nas100_opex_pin_inverse, 2026-10-06):** rejected: retired: nas100_opex_pin no longer moves the other way (tested 2026-10-06) → results/formations/nas100_opex_pin_inverse.md
-**Use:** we have no options data; the monthly and quarterly option expiries (third Friday, `nth_weekday(3, fri)`) are the only proxy we can use: formations/nas100_opex_pin.yaml. Until then, context for intraday_momentum.
-
-### K-algo-005 · Triggered stops cascade: breaks through stop clusters run further than normal moves
-**Rule:** When price reaches a cluster of stop-loss orders, the following move is faster and lasts longer than after a take-profit cluster: the stops execute automatically and feed the move (a positive-feedback cascade), sometimes in waves.
-**Applies to:** FX majors on all timeframes; very likely every liquid market with visible levels.
-**Source:** Osler, C.L. (2005), Stop-loss orders and price cascades in currency markets, Journal of International Money and Finance 24(2); order data from a large FX dealing bank.
-**Evidence:** paper (real order-flow data).
-**Tested by:** formation pdh_pdl_break_continuation (built 2026-10-06; untested)
-**Result (formation pdh_pdl_break_continuation, 2026-10-06):** rejected: moves the other way: excess -0.02 R (q 0.039); the inverse pdh_pdl_break_continuation_inverse: rejected → results/formations/pdh_pdl_break_continuation.md
-**Use:** a sweep that closes back inside (pdh_pdl_sweep) can be the start of a real cascade: require the reversal bar, don't fade the first bar of a break. The same mechanism is why breakouts can run (donchian_trend, squeeze_breakout). Where stops sit: knowledge/the Liquidity and stops section.
 
 ### K-algo-006 · Managed-futures (CTA) returns are mostly 1-12-month trend following
 **Rule:** The returns of managed-futures funds and CTAs are largely explained by simple time-series momentum over 1-, 3- and 12-month lookbacks, so their collective flows follow multi-month trends and change slowly.

@@ -24,7 +24,7 @@ detect:
   long:  "close > pd.close + 0.55 * pd.range and close[1] <= pd.close + 0.55 * pd.range and close - (pd.close + 0.55 * pd.range) < 0.5 * atr"
   short: "close < pd.close - 0.55 * pd.range and close[1] >= pd.close - 0.55 * pd.range and (pd.close - 0.55 * pd.range) - close < 0.5 * atr"
 claim: {horizon: "4h", direction: with, move_atr: 1.0}
-status: rejected
+status: testing
 results:
   tested: '2026-10-06'
   study_v: 3

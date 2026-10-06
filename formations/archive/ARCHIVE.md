@@ -46,3 +46,4 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-06 · **structure_bos_with_daily_trend** · 9,602 events, excess -0.01 R [-0.03,+0.02]; as a trade -0.13R [-0.15,-0.11] after costs on 13,938
 - 2026-10-06 · **xauusd_london_session_continuation** · 2,580 events, excess -0.04 R [-0.10,+0.01]; as a trade -0.24R [-0.29,-0.19] after costs
 - 2026-10-06 · **xtiusd_eia_reaction_continuation** · 372 events, excess -0.01 R [-0.07,+0.05]; as a trade -0.24R [-0.30,-0.18] after costs
+- 2026-10-06 · **camarilla_h4_l4_breakout** · no edge: excess -0.01 R, 90% CI top +0.01; as a trade -0.22R after costs on 14,379: Camarilla H4/L4 breaks run no further than random bars

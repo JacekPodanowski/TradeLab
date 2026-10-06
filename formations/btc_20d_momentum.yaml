@@ -28,13 +28,13 @@ claim: {horizon: "8d", direction: with, move_atr: 1.0}
 status: needs_more_data
 results:
   tested: '2026-10-06'
-  study_v: 3
+  study_v: 4
   period: 2016-04 .. 2026-04
   events: 260
   excess_r: 0.08
-  ci: [-0.016, 0.177]
-  p: 0.1718
-  q: 0.4512
+  ci: [-0.017, 0.177]
+  p: 0.17539
+  q: 0.4499
   hit: 0.469
   baseline_hit: 0.452
   backtest:
@@ -46,5 +46,5 @@ results:
     cost_atr: 0.061
     bracket: not needed
     screen: true
-  why: 'inconclusive: excess +0.08 R, q 0.451; as a trade -0.08R after costs on 365'
+  why: 'inconclusive: excess +0.08 R, q 0.450; as a trade -0.08R after costs on 365'
   report: results/formations/btc_20d_momentum.md

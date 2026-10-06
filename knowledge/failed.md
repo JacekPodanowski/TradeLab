@@ -15,6 +15,15 @@ adds a line whenever a test fails (knowledge/README.md). The full files are in `
 - **K-algo-002 · The London 4 pm WM/R fix: pressure before, reversal after, strongest at month end** · tested by formation london_fix_reversal, month_end_fix_reversal → rejected / flat · london_fix_reversal: no edge, excess +0.03 ATR, 90% CI top +0.08; month_end_fix_reversal: excess -0.05 ATR on 352 events, 90% CI [-0.21, +0.11] (archived 2026-10-06)
 - **K-fx-001 · USDJPY rises into the 9:55 Tokyo fix and falls back after it** · tested by formation usdjpy_gotobi_prefix_rise, usdjpy_tokyo_fix_reversal → rejected / flat · gotobi rise: +0.60 ATR (q 0.005) doesn't pay, -0.50R after costs; fix reversal: excess +0.01 ATR on 1,063 days, 90% CI [-0.13, +0.15] (archived 2026-10-06)
 - **K-gold-001 · The London PM fixing moves gold in its first minutes** · tested by formation gold_pm_auction_move → flat · excess +0.03 ATR on 1,072 days, 90% CI [-0.08, +0.14], halves disagree (archived 2026-10-06)
+- **K-trends-007 · A break of structure in the higher timeframe's trend continues** · tested by formation structure_bos_with_daily_trend → rejected · 9,602 events, excess -0.01 R [-0.03,+0.02]; as a trade -0.13R after costs (2026-10-06)
+- **K-energy-001 · The Wednesday EIA report is a scheduled oil shock** · tested by formations xtiusd_eia_reaction_continuation, xtiusd_eia_day_last_half_hour → rejected · the reaction doesn't continue (-0.01 R, as a trade -0.24R); the afternoon after the report: no edge either way once the study settles bars on M1 (study 4: -0.06 R / inverse -0.00 R; study 3's 'q 0.000 reversal' was the tie artefact) (2026-10-06)
+- **K-liquidity-002 · The previous day's high and low attract stops like round numbers** · tested by formation pdh_pdl_break_continuation (and its inverse) → rejected · 15,641 events, excess -0.02 R; the fade -0.21R after costs: neither direction pays (2026-10-06)
+- **K-liquidity-004 · A level touched more often holds more often; an old one less** · tested by formation sr_multi_touch_bounce, strategy sr_trend_bounce → rejected / archived · 75,234 events, excess +0.00 R [-0.01,+0.01]; the strategy 5Y -0.21R/tr ±0.01 on 22,579 trades (2026-10-06)
+- **K-liquidity-005 · Camarilla pivot levels: H3 / L3 turn price, H4 / L4 breaks run** · tested by formations camarilla_h3_l3_fade, camarilla_h4_l4_breakout → rejected · 42,863 and ~10k events, excess -0.00 / -0.01 R; as trades -0.24R and -0.22R after costs (free inbox 2026-10-06, tested the same day) (2026-10-06)
+- **K-algo-001 · Execution algorithms trade the open and the close hardest** · tested by strategies us_open_orb, xtiusd_pit_orb → archived · 5Y -0.14R/tr ±0.08 and -0.23 ±0.12; both no better than a random direction (placebo p 0.73, 0.26): the open's volatility is real, a direction from it isn't, except NAS100 (index_orb) (2026-10-06)
+- **K-algo-003 · Closing auctions and leveraged ETFs push in the direction of the day into the close** · tested by strategy nas100_close_momentum → archived · 3Y -0.06R/tr ±0.04, 10Y -0.03 ±0.02 on 1,488 trades (2026-10-06)
+- **K-algo-004 · Dealer gamma hedging drives the last half hour of index futures** · tested by formation nas100_opex_pin (and its inverse) → archived · 143 events in 10 years, excess -0.12 R; inverse as a trade +0.05R [-0.14,+0.23]: too few events to ever decide (2026-10-06)
+- **K-algo-005 · Triggered stops cascade: breaks through stop clusters run further than normal moves** · tested by formation pdh_pdl_break_continuation → rejected · breaks of yesterday's high/low run no further than random bars (excess -0.02 R on 15,641) (2026-10-06)
 
 ## Formations
 - **A failed NY opening-range breakout reverses (turtle soup, NAS100)** · formation turtle_soup_orb_fail_nas100 → archived: flat, excess +0.00 ATR on 3,110 events, 90% CI [-0.10,+0.10], q 0.99 (2026-10-06)
@@ -39,6 +48,18 @@ adds a line whenever a test fails (knowledge/README.md). The full files are in `
 - **Wide-range bar follow-through** · formation wide_range_bar_followthrough → rejected: edge +0.02 ATR (q 0.094) doesn't pay: -0.20R after costs (2026-10-03)
 - **XTIUSD first half hour predicts the last half hour** · formation xtiusd_last_half_hour_momentum → rejected: no edge: excess -0.02 ATR, 90% CI top -0.00 < 0.1 (2026-10-03)
 - **New York sweeps the London range, then reverts to its other end** (LiquiditySweep repo) · formation ny_sweep_london_range_reversal → rejected: no edge: 4,931 events, excess -0.02 ATR, 90% CI top +0.07 < 0.1 (2026-10-06)
+- **Camarilla H3/L3 fade** · formation camarilla_h3_l3_fade → archived: 42,863 events, excess -0.00 R; -0.24R after costs on 64,275 (2026-10-06)
+- **Camarilla H4/L4 breakout** · formation camarilla_h4_l4_breakout → archived: excess -0.01 R; -0.22R after costs on 14,379 (2026-10-06)
+- **Asian range Judas swing** · formation asian_range_judas_swing → archived: 9,447 events, excess -0.01 R; -0.30R after costs (2026-10-06)
+- **Bitcoin overnight 10-day high** · formation btc_overnight_10d_high → archived: 266 events, excess -0.00 R; -0.09R after costs (2026-10-06)
+- **FX weekend gap fill** · formation fx_weekend_gap_fill → archived: 321 events, excess +0.02 R, CI top +0.06 < 0.1; -0.00R after costs (2026-10-06)
+- **NAS100 long after a down week** · formation nas100_down_week_long → archived: 209 events, excess -0.07 R; -0.09R after costs (2026-10-06)
+- **NAS100 long after three down days** · formation nas100_three_down_days → archived: 112 events, excess -0.08 R; -0.07R after costs (2026-10-06)
+- **NAS100 opening gap fills** · formation nas100_opening_gap_fill → archived: 1,276 events, excess +0.06 R (q 0.39); -0.23R after costs, CI top -0.17 (2026-10-06)
+- **NAS100 option-expiry pin (and its inverse)** · formation nas100_opex_pin → archived: 143 events in 10 years, too few to decide (2026-10-06)
+- **Previous-week high/low sweep reversal** · formation pwh_pwl_sweep_reversal → archived: 2,446 events, excess +0.02 R; -0.10R after costs (2026-10-06)
+- **Gold London session continuation (formation)** · formation xauusd_london_session_continuation → archived: 2,580 events, excess -0.04 R; -0.24R after costs (2026-10-06)
+- **Oil's EIA reaction continues** · formation xtiusd_eia_reaction_continuation → archived: 372 events, excess -0.01 R; -0.24R after costs (2026-10-06)
 
 ## Strategies
 - **donchian_trend** · strategy → 3Y -0.05R/tr ±0.04 on 4683 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02) (archived 2026-10-03)
@@ -52,3 +73,11 @@ adds a line whenever a test fails (knowledge/README.md). The full files are in `
 - **vwap_reversion** · strategy → 3Y -0.06R/tr ±0.03 on 2345 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02) (archived 2026-10-03)
 - **Bitcoin drifts up 22:00-24:00 UTC** (Padysak & Vojtko) · strategy btc_night_drift → 3Y -0.02R/tr, 90% CI [-0.05, +0.01] on 734 trades: the gross effect doesn't pay BTC's spread and slippage on a 1h45m hold (archived 2026-10-06)
 - **FX drifts after the 16:00 London fix** · strategy fx_post_fix_drift → 3Y -0.03R/tr ±0.03 on 1,536 trades (EURUSD, GBPUSD): no edge after costs (archived 2026-10-06)
+- **us_open_orb** (index_orb on gold, oil, bitcoin) · strategy → 5Y -0.14R/tr ±0.08 on 1,773; placebo p 0.73 (archived 2026-10-06)
+- **xtiusd_pit_orb** · strategy → 5Y -0.23R/tr ±0.12 on 721; placebo p 0.26 (archived 2026-10-06)
+- **sr_trend_bounce** · strategy → 5Y -0.21R/tr ±0.01 on 22,579 (archived 2026-10-06)
+- **nas100_close_momentum** · strategy → 10Y -0.03R/tr ±0.02 on 1,488 (archived 2026-10-06)
+
+## Filters
+- **H4 / daily market-structure trend, room to the next H1 level** (levels-trend-filters-orb, -others, 2026-10-06) · no family improved: + and - within each other's intervals (index_orb 10Y +trend_d1 +0.16 vs -trend_d1 +0.14)
+- **Narrow CPR, beyond yesterday's high/low, easier open, daily EMA 50/200, beyond yesterday's first 5-minute bar** (orb-research-filters, 2026-10-06) · none passes for index_orb or nas100_orb30_break; narrow CPR was the worse side (index_orb 10Y +0.06 vs wide +0.22, intervals overlapping)
