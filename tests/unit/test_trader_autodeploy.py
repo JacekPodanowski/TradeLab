@@ -1,0 +1,32 @@
+"""The Trader updates itself an hour after each Manager run, only when idle (scripts/trader_autodeploy.py)."""
+import importlib.util
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+spec = importlib.util.spec_from_file_location("trader_autodeploy", ROOT / "scripts" / "trader_autodeploy.py")
+D = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(D)
+UTC = timezone.utc
+
+
+def test_it_acts_only_an_hour_after_the_managers_runs():
+    days = [datetime(2026, 10, 6, h, 7, tzinfo=UTC) for h in range(24)]
+    assert [d.hour for d in days if D.due(d)] == [1, 7, 13, 19]
+    warsaw = timezone(timedelta(hours=2))                            # the PC's local time, summer
+    assert D.due(datetime(2026, 10, 6, 15, 7, tzinfo=warsaw))        # 13:07 UTC
+    assert not D.due(datetime(2026, 10, 6, 13, 7, tzinfo=warsaw))    # 11:07 UTC
+
+
+def test_it_restarts_only_on_new_code_and_an_idle_trader():
+    assert D.decide("a,b", "a,b", True, "idle")[0] == "skip"
+    assert D.decide("a,c", "a,b", False, "busy: 1 position(s), 0 pending order(s)") == \
+        ("wait", "busy: 1 position(s), 0 pending order(s)")
+    assert D.decide("a,c", "a,b", True, "idle")[0] == "deploy"
+    assert D.decide("a,c", None, True, "idle")[0] == "deploy"        # an image built by hand: no label
+
+
+def test_the_fingerprint_covers_the_traders_code_only():
+    assert D.CODE_PATHS == ("src", "Dockerfile", "pyproject.toml", "deploy/trader")
+    fp = D.fingerprint("HEAD")
+    assert len(fp.split(",")) == 4 and "-" not in fp.split(",")

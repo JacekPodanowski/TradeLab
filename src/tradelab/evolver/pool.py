@@ -71,14 +71,20 @@ def run(jobs: list[tuple], workers: int, fn=None, cache=None, root: Path | None 
         data: Path | None = None) -> list[tuple[str, object, float]]:
     if not jobs:
         return []
-    if workers <= 1 or len(jobs) == 1:
-        if fn is None:
-            from ..backtest.run import backtest as fn
-        return [_one(fn, cache, j) for j in jobs]
-    r, d = (str(root) if root else None), (str(data) if data else None)
+    from ..research import cores
+    got = cores.extra(min(workers, len(jobs)) - 1) if workers > 1 and len(jobs) > 1 else 0
+    workers = 1 + got                                      # in a research lane: its own core + the spare ones it got
     try:
-        futs = [_pool(workers).submit(_child, fn, r, d, j) for j in jobs]
-        return [f.result() for f in futs]
-    except BrokenProcessPool:                              # a child died (out of memory?): start a fresh pool next time
-        shutdown()
-        raise
+        if workers <= 1:
+            if fn is None:
+                from ..backtest.run import backtest as fn
+            return [_one(fn, cache, j) for j in jobs]
+        r, d = (str(root) if root else None), (str(data) if data else None)
+        try:
+            futs = [_pool(workers).submit(_child, fn, r, d, j) for j in jobs]
+            return [f.result() for f in futs]
+        except BrokenProcessPool:                          # a child died (out of memory?): start a fresh pool next time
+            shutdown()
+            raise
+    finally:
+        cores.give_back(got)

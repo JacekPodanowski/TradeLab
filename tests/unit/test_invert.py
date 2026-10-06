@@ -14,7 +14,8 @@ from tradelab.broker.base import Bar
 from tradelab.evidence import Ledger, Sample, gate
 from tradelab.execution.costs import Costs
 from tradelab.market.bar_cache import resample
-from tradelab.strategy.invert import InvertError, invert, invertible, write
+from tradelab.evidence.stats import direction_placebo
+from tradelab.strategy.invert import InvertError, flip, invert, invertible, write
 
 ROOT = Path(__file__).resolve().parents[2]
 UTC = timezone.utc
@@ -135,6 +136,48 @@ def test_a_planted_strong_losers_flip_wins_in_the_backtest(tmp_path):
     inv = _run(tmp_path, invert(base_doc(), "bt@v1"), "inv", _bars(prices, signals))
     assert orig["trades"] >= 20 and orig["mean_r"] == pytest.approx(-1.0, abs=0.05)
     assert inv["mean_r"] == pytest.approx(0.5, abs=0.05)              # TP at the old stop: d over a 2d risk
+
+
+def test_the_placebo_flip_trades_the_other_way_at_the_same_distances(tmp_path):
+    # tools audit A-26: the random-direction placebo needs each signal traded the other way in the same R unit
+    rnd = random.Random(11)
+    prices, px = [1.1], 1.1
+    for _ in range(15 * 1500):
+        px += rnd.choice((-1, 1)) * 0.0001
+        prices.append(round(px, 5))
+    signals = {k: rnd.choice((7, 8)) for k in range(0, 1500, 40)}         # 10 h apart: trades rarely overlap
+    grid = base_doc(stop_loss={"price": {"long": "close - 0.0011", "short": "close + 0.0011"}})
+    fl = flip(grid, "bt@v1")
+    assert fl["meta"]["id"] == "bt_flip" and fl["meta"]["lineage"]["origin"] == "placebo"
+    assert fl["close"]["stop_loss"]["price"] == {"short": "(2 * close - (close - 0.0011))",
+                                                 "long": "(2 * close - (close + 0.0011))"}
+    assert fl["close"]["take_profit"] == {"r": 2} and fl["filters"] == {"short": ["volume >= 0"]}
+    orig = _run(tmp_path, grid, "orig", _bars(prices, signals))
+    other = _run(tmp_path, fl, "flip", _bars(prices, signals))
+    # one position at a time: the flip exits at other times, so a few later signals differ (the job counts
+    # them as unpaired); the signals both took are the same entries from the other side
+    theirs = {t[0]: t for t in other["trade_log"]}
+    both = [(a, theirs[a[0]]) for a in orig["trade_log"] if a[0] in theirs]
+    assert orig["trades"] >= 20 and len(both) >= 0.9 * orig["trades"]
+    for a, b in both:
+        assert {a[2], b[2]} == {"long", "short"}                             # same entry, the other side
+        assert -1.05 <= b[3] <= 2.05 and -1.05 <= a[3] <= 2.05                # the same R unit: stop 1R, target 2R
+    assert flip(base_doc(trailing={"type": "atr", "mult": 2}), "bt@v1")["close"]["trailing"] == {"type": "atr", "mult": 2}
+    with pytest.raises(InvertError, match="manage"):
+        flip(base_doc(manage=[{"when": "close > 1", "stop": "low"}]), "bt@v1")
+    with pytest.raises(InvertError, match="mirror_of"):
+        flip({**base_doc(), "open": {"long": {"trigger": "volume == 7"}, "short": {"mirror_of": "long"}}}, "bt@v1")
+
+
+def test_the_direction_placebo_tells_a_real_direction_from_a_coin():
+    rnd = random.Random(3)
+    edge = [(1.0 + rnd.gauss(0, 0.5), -1.0 + rnd.gauss(0, 0.5)) for _ in range(300)]    # the direction is right
+    coin = [(x, y) for x, y in ((rnd.gauss(0, 1), rnd.gauss(0, 1)) for _ in range(300))]  # it doesn't matter
+    a, b = direction_placebo(edge, 1000), direction_placebo(coin, 1000)
+    assert a["n"] == 300 and a["p"] < 0.01 and a["real"] > a["p95"]
+    assert b["p"] > 0.05 and abs(b["median"] - (b["real"] + b["flipped"]) / 2) < 0.1
+    assert direction_placebo(edge, 1000) == a                                  # seeded: the same answer twice
+    assert direction_placebo([], 500)["p"] is None
 
 
 # ---------------- the gate and the count ----------------

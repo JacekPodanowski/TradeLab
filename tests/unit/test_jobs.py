@@ -131,6 +131,29 @@ def test_a_filter_job_runs_each_filter_kept_and_removed_beside_the_base(tmp_path
     assert "# JOB j1 | filter" in md and "| +trend |" in md and "| -trend |" in md and "the trades it removes" in md
 
 
+def test_a_placebo_job_pairs_each_trade_with_its_flip_and_draws_the_direction(tmp_path, m1):
+    # tools audit A-26: does the version's direction beat a coin at the same moments and distances?
+    root = job_repo(tmp_path, {"job": "placebo", "question": "direction or timing?", "strategies": ["brk@v1"],
+                               "periods": [PERIOD], "draws": 500})
+    job = J.parse(root, root / "control/jobs/j1.yaml")
+    assert job.draws == 500 and set(v for (_, v) in job.docs) == {"base", "flip"}
+    data, cache = tmp_path / "data", BarCache(tmp_path / "bars", Source(m1))
+    assert J.step(root, data, cache) == "job j1 done: 2 runs"
+    runs = J.load_state(data)["j1"]["runs"]
+    base, fl = (runs[f"brk@v1|{v}|EURUSD|M15|2026-01-12..2026-02-28"] for v in ("base", "flip"))
+    assert base["trades"] > 0 and len(base["log"]) == base["trades"] and len(fl["log"]) == fl["trades"]
+    pairs, only_a, only_b = J.placebo_pairs(job, runs, "brk@v1", "2026-01-12..2026-02-28")
+    assert pairs and len(pairs) + only_a == base["trades"] and len(pairs) + only_b == fl["trades"]
+    md = (root / "results/jobs/j1.md").read_text(encoding="utf-8")
+    assert "# JOB j1 | placebo" in md and "## Placebo: the direction drawn at random (500 draws" in md
+    assert "beats the placebo" in md or "no better than a random direction" in md
+    assert J.variants_tried(data) == 0                                     # a test of the version, not a variant
+    (root / "control/jobs/j1.yaml").write_text(yaml.safe_dump({"job": "backtest", "strategies": ["brk@v1"],
+                                                               "periods": [PERIOD], "draws": 500}))
+    with pytest.raises(J.JobError, match="draws: belongs to a placebo job"):
+        J.parse(root, root / "control/jobs/j1.yaml")
+
+
 def test_a_filter_with_an_override_list_holds_on_its_tracks_too():
     d = {"filters": [{"name": "a", "when": "x"}], "overrides": {"XAUUSD": {"filters": ["y"]}, "@H1": {"params": {}}}}
     J._add_filter(d, "long", {"name": "job_f", "when": "z"})

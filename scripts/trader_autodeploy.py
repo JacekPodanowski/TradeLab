@@ -1,0 +1,142 @@
+"""The Trader updates itself (owner, 2026-10-06): an hour after each Manager run, new code on `main` reaches it.
+
+The Lab pulls `main` within minutes and its workers restart on new code by themselves, but the Trader runs from a
+built image: before this, a Trader fix waited for someone to rebuild it by hand (T-53 waited a day). Windows Task
+Scheduler runs this script every hour at :07 (local time shifts with daylight saving, so the script itself picks the
+hours): it acts only at 01:07, 07:07, 13:07 and 19:07 UTC, an hour after the Manager's routine (00:07, 06:07, 12:07,
+18:07 UTC), so the Trader restarts at most 4 times a day and only after the Manager pushed.
+
+    .venv\\Scripts\\python scripts/trader_autodeploy.py            the scheduled run (does nothing outside its hours)
+    .venv\\Scripts\\python scripts/trader_autodeploy.py --now      check and deploy now, whatever the hour
+    .venv\\Scripts\\python scripts/trader_autodeploy.py --dry-run  say what it would do
+
+Each run: `git fetch origin main`; the Trader's code fingerprint on origin/main (the git trees of src/, Dockerfile,
+pyproject.toml, deploy/trader/) against the `tradelab.code` label of the image the Trader runs. The same → nothing.
+Different → only when the Trader is idle (online, no open position, no pending order; asked through the Lab's
+`lab-sync` container, which holds the token): build the image from a clean checkout of origin/main
+(data/trader-build, a git worktree: never the working copy, which may hold someone's unfinished work), label it, and
+recreate the container (`docker compose -f deploy/trader/compose.yml up -d --no-build`). Busy → it waits for the next
+slot. Strategies and control/ never need this: the Lab sends them as the bundle. Every run is one line in
+data/trader_autodeploy.log. Docker Desktop must be running.
+"""
+from __future__ import annotations
+
+import argparse
+import subprocess
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+HOURS_UTC = (1, 7, 13, 19)                      # an hour after the Manager's routine (7 */6 * * *)
+CODE_PATHS = ("src", "Dockerfile", "pyproject.toml", "deploy/trader")
+IMAGE = "tradelab-trader:latest"
+LABEL = "tradelab.code"
+COMPOSE = ["docker", "compose", "-f", str(ROOT / "deploy" / "trader" / "compose.yml")]
+BUILD_DIR = ROOT / "data" / "trader-build"
+LOG = ROOT / "data" / "trader_autodeploy.log"
+NO_WINDOW = 0x08000000 if sys.platform == "win32" else 0          # no console flashing from the scheduled task
+IDLE_PROBE = ("from tradelab.sync.lab import Lab; t = Lab().check('primary'); s = t.get('status') or {}; "
+              "print(int(bool(t.get('online'))), len(s.get('positions') or []), int(s.get('orders') or 0))")
+
+
+def run(cmd: list[str], cwd: Path = ROOT, timeout: int = 900) -> str:
+    out = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=timeout, creationflags=NO_WINDOW)
+    if out.returncode:
+        raise RuntimeError(f"{' '.join(cmd[:4])}…: {(out.stderr or out.stdout).strip()[-300:]}")
+    return out.stdout.strip()
+
+
+def due(now: datetime, hours=HOURS_UTC) -> bool:
+    """The scheduled slot: the task fires at :07 every hour; act only in the hours after the Manager's runs."""
+    return now.astimezone(timezone.utc).hour in hours
+
+
+def fingerprint(ref: str = "origin/main") -> str:
+    """The Trader's code on `ref`: its trees' ids, so a change anywhere in them (and only there) changes it."""
+    ids = []
+    for p in CODE_PATHS:
+        try:
+            ids.append(run(["git", "rev-parse", f"{ref}:{p}"]))
+        except RuntimeError:
+            ids.append("-")                     # a path that doesn't exist on ref
+    return ",".join(i[:12] for i in ids)
+
+
+def running_code() -> str | None:
+    """The fingerprint the image was built from (None: an image built by hand, without the label)."""
+    try:
+        v = run(["docker", "image", "inspect", IMAGE, "--format", f'{{{{index .Config.Labels "{LABEL}"}}}}'])
+    except RuntimeError:
+        return None
+    return v if v and v != "<no value>" else None
+
+
+def idle() -> tuple[bool, str]:
+    """(may restart now, why): online with no position and no pending order, asked through lab-sync."""
+    try:
+        online, pos, orders = map(int, run(COMPOSE[:2] + ["exec", "-T", "lab-sync", "python", "-c", IDLE_PROBE],
+                                           timeout=120).split()[-3:])
+    except (RuntimeError, ValueError, subprocess.TimeoutExpired) as e:
+        return False, f"can't ask the Trader ({e})"
+    if not online:
+        return True, "the Trader is offline: start it on the new code"
+    if pos or orders:
+        return False, f"busy: {pos} position(s), {orders} pending order(s)"
+    return True, "idle"
+
+
+def decide(new: str, current: str | None, may: bool, why: str) -> tuple[str, str]:
+    """("skip" | "wait" | "deploy", reason)."""
+    if new == current:
+        return "skip", "the Trader runs main's code"
+    if not may:
+        return "wait", why
+    return "deploy", f"new code ({current or 'unlabelled image'} -> {new}); {why}"
+
+
+def deploy(fp: str, sha: str) -> None:
+    if (BUILD_DIR / ".git").exists():
+        run(["git", "checkout", "--detach", "--force", sha], cwd=BUILD_DIR)
+    else:
+        BUILD_DIR.parent.mkdir(parents=True, exist_ok=True)
+        run(["git", "worktree", "prune"])
+        run(["git", "worktree", "add", "--detach", "--force", str(BUILD_DIR), sha])
+    run(["docker", "build", "-q", "--target", "trader", "--label", f"{LABEL}={fp}", "--label", f"tradelab.commit={sha}",
+         "-t", IMAGE, str(BUILD_DIR)], timeout=1800)
+    run(COMPOSE + ["up", "-d", "--no-build"], timeout=300)
+
+
+def log(line: str) -> None:
+    LOG.parent.mkdir(parents=True, exist_ok=True)
+    with LOG.open("a", encoding="utf-8") as f:
+        f.write(f"{datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC  {line}\n")
+    print(line)
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description="Rebuild and restart the Trader when main changed its code.")
+    ap.add_argument("--now", action="store_true", help="check now, whatever the hour")
+    ap.add_argument("--dry-run", action="store_true", help="say what it would do, change nothing")
+    a = ap.parse_args(argv)
+    if not (a.now or a.dry_run or due(datetime.now(timezone.utc))):
+        return 0
+    try:
+        run(["git", "fetch", "-q", "origin", "main"], timeout=300)
+        sha = run(["git", "rev-parse", "origin/main"])[:12]
+        new, current = fingerprint(), running_code()
+        may, why = idle() if new != current else (True, "")
+        action, reason = decide(new, current, may, why)
+        if action == "deploy" and not a.dry_run:
+            deploy(new, sha)
+            log(f"deployed main {sha}: {reason}")
+        else:
+            log(f"{'dry run: would ' if a.dry_run else ''}{action} (main {sha}): {reason}")
+    except Exception as e:                                      # one line in the log; the next slot tries again
+        log(f"error: {type(e).__name__}: {e}")
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

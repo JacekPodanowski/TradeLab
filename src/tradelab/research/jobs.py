@@ -2,7 +2,7 @@
 
 A job is a file `control/jobs/<id>.yaml`:
 
-    job: sweep                       # backtest | sweep | filter
+    job: sweep                       # backtest | sweep | filter | placebo
     question: "Is 10R still best on NAS100 after costs?"
     strategies: [index_orb@v1]       # sweep: exactly one; backtest, filter: any number
     symbols: [NAS100]                # optional: the version's active symbols
@@ -13,11 +13,20 @@ A job is a file `control/jobs/<id>.yaml`:
                                      # over config/costs.yaml for this job's runs; never below the model's values
     indicators: {big: {fn: structure, swing: 3, tf: H4}}            # filter only: added to every strategy
     filters: {trend_h4: {long: "big.dir == 1", short: "big.dir == -1"}, room: "lv.count > 2"}   # filter only
+    draws: 2000                      # placebo only: random direction draws (200-20000)
 
 A filter job asks whether a condition (a detector: levels, the trend) makes existing strategies better: each
 filter runs as two variants beside the version itself, `+name` (the version with the filter added: the trades
 it keeps) and `-name` (with its negation: the trades it removes). It helps when `+` beats the base and `-` is
 below it, both by more than the noise. Every `+` variant is counted for the evolver's FDR like a sweep's.
+
+A placebo job (tools audit A-26) asks whether a version's direction carries an edge, or only its timing: it runs
+the version and its flip (strategy.invert.flip: the same signals traded the other way, the same stop and target
+distances), pairs their trades by entry time, and draws the direction at random per signal `draws` times
+(evidence.stats.direction_placebo). The real mean R ranks among the draws: p <= 0.05 = the direction beats a coin;
+otherwise the result comes from when it trades (volatility, a session), and a version that can't beat its placebo
+has no edge of its own (validatedstrategies.com retires an archetype at this gate). Nothing is counted for the FDR:
+it tests a version, it tries no new one.
 
 Every run (strategy or variant x symbol x timeframe x period) goes through backtest.run.backtest; the answer is
 `results/jobs/<id>.md`. A bad file is refused with its reason (in the same place), and runs again once it is
@@ -49,13 +58,14 @@ from .backfill import PERIODS, holdout_start, period_range
 
 log = logging.getLogger("tradelab.jobs")
 UTC = timezone.utc
-KINDS = ("backtest", "sweep", "filter")
+KINDS = ("backtest", "sweep", "filter", "placebo")
 LATER = ("walkforward", "compare", "replay")
 KEYS = {"job", "question", "strategies", "target", "symbols", "timeframes", "periods", "params", "costs",
-        "indicators", "filters"}
+        "indicators", "filters", "draws"}
 COST_KEYS = ("spread", "commission", "slippage")
 MAX_RUNS = 200                         # one job; more is several jobs
 MIN_TRADES = 100                       # below this nothing is concluded (docs/EVOLUTION.md)
+PLACEBO_P = 0.05                       # a placebo job's bar: the real direction beats 95% of random ones
 ID = re.compile(r"^[a-z0-9][a-z0-9_-]{0,63}$")
 
 
@@ -88,6 +98,7 @@ class Job:
     docs: dict[tuple[str, str], dict] = field(default_factory=dict)      # (strategy, variant) -> TSF document
     paths: dict[str, Path] = field(default_factory=dict)                  # strategy -> file
     costs: dict[str, dict] = field(default_factory=dict)                  # symbol -> stressed cost values
+    draws: int = 2000                                                     # placebo: random direction draws
 
 
 # ---------------- reading a job ----------------
@@ -132,6 +143,13 @@ def parse(root: Path, path: Path, now: datetime | None = None) -> Job:
     job = Job(jid, kind, str(doc.get("question") or "").strip(), file_hash(path), [])
     periods = _periods(doc.get("periods"), now)
     job.costs = _stress(doc.get("costs"))
+    if doc.get("draws") is not None:
+        d = doc["draws"]
+        if kind != "placebo":
+            raise JobError("draws: belongs to a placebo job (job: placebo)")
+        if isinstance(d, bool) or not isinstance(d, int) or not 200 <= d <= 20000:
+            raise JobError("draws: a whole number from 200 to 20000")
+        job.draws = d
 
     for name in dict.fromkeys(names):
         m = re.fullmatch(r"([a-z0-9_]+)@v(\d+)", name.strip())
@@ -157,6 +175,8 @@ def parse(root: Path, path: Path, now: datetime | None = None) -> Job:
             variants = _variants(root, name, sdoc, doc.get("params"))
         elif kind == "filter":
             variants = _filter_variants(name, sdoc, doc.get("indicators"), doc.get("filters"), syms[0], tfs[0])
+        elif kind == "placebo":
+            variants = _placebo_variants(name, sdoc, syms[0], tfs[0])
         else:
             variants = {"base": sdoc}
         for v, vdoc in variants.items():
@@ -368,6 +388,43 @@ def _add_filter(d: dict, side: str, f: dict) -> None:
             add(over)
 
 
+# ---------------- a placebo job's twin ----------------
+def _placebo_variants(name: str, sdoc: dict, symbol: str, tf: str) -> dict[str, dict]:
+    """base and `flip` (the same signals the other way, the same distances: strategy.invert.flip)."""
+    from ..strategy.engine import Track
+    from ..strategy.invert import InvertError, flip
+    from ..strategy.spec import SpecError
+    try:
+        d = flip(sdoc, name)
+    except InvertError as e:
+        raise JobError(f"{name} has no clean flip for a placebo: {e}") from None
+    if not d.get("python"):
+        try:
+            Track(d, symbol, tf)
+        except (SpecError, ValueError, KeyError, TypeError) as e:
+            raise JobError(f"{name}'s flip doesn't compile: {e}") from None
+    return {"base": sdoc, "flip": d}
+
+
+def placebo_pairs(job: Job, runs: dict, strategy: str, period: str) -> tuple[list[tuple[float, float]], int, int]:
+    """(R as traded, R flipped) for every signal both took, over the strategy's tracks in `period`, and the
+    trades only one of the two took (an exit apart in time changed what came next): (pairs, base only, flip only)."""
+    pairs, only_a, only_b = [], 0, 0
+    tracks = dict.fromkeys((r.symbol, r.tf) for r in job.runs if r.strategy == strategy and r.period == period)
+    for sym, tf in tracks:
+        a = (runs.get(f"{strategy}|base|{sym}|{tf}|{period}") or {}).get("log") or []
+        b = {t: r for t, r in (runs.get(f"{strategy}|flip|{sym}|{tf}|{period}") or {}).get("log") or []}
+        seen = set()
+        for t, r in a:
+            if t in b:
+                pairs.append((r, b[t]))
+                seen.add(t)
+            else:
+                only_a += 1
+        only_b += len(set(b) - seen)
+    return pairs, only_a, only_b
+
+
 # ---------------- state ----------------
 def _dir(data: Path) -> Path:
     return Path(data) / "research" / "jobs"
@@ -572,6 +629,11 @@ def write_answer(root: Path, job: Job, rec: dict) -> Path:
                      "negation (the trades it removes; a condition still unknown, e.g. in warm-up, blocks both). A filter "
                      "helps when + beats base and - is below it, both by more than the intervals; every + variant is "
                      "counted for the evolver's FDR (data/research/jobs/variants.jsonl).")
+    if job.kind == "placebo":
+        lines.append("placebo: `flip` = the same signals traded the other way, the same stop and target distances; the "
+                     "table below draws the direction at random per signal. p = the share of random directions doing at "
+                     f"least as well as the real one: p <= {PLACEBO_P} = the direction beats a coin; above it the result "
+                     "comes from when the version trades, not which way.")
     if job.kind == "sweep":
         lines.append(f"tried {tried} variants besides the version itself: the best of {tried + 1} flatters itself "
                      "(counted for the evolver's FDR in data/research/jobs/variants.jsonl); a difference inside "
@@ -584,6 +646,24 @@ def write_answer(root: Path, job: Job, rec: dict) -> Path:
         if screened(root, p):
             note.append("screen ✓")
         lines.append(f"| {strat} | {label(strat, var)} | {per} | " + " | ".join(_fmt(p)) + f" | {' '.join(note)} |")
+    if job.kind == "placebo":
+        from ..evidence.stats import direction_placebo
+        lines += ["", f"## Placebo: the direction drawn at random ({job.draws} draws a row, tracks pooled)",
+                  "| strategy | period | signals paired | real mean R | flipped mean R | random median | random 95% | p | verdict |",
+                  "|---|---|---|---|---|---|---|---|---|"]
+        for strat, per in dict.fromkeys((r.strategy, r.period) for r in job.runs):
+            pairs, only_a, only_b = placebo_pairs(job, runs, strat, per)
+            t = direction_placebo(pairs, job.draws)
+            if not t["n"]:
+                lines.append(f"| {strat} | {per} | 0 | - | - | - | - | - | no trades to pair |")
+                continue
+            verdict = ("too few to conclude" if t["n"] < MIN_TRADES else
+                       "beats the placebo" if t["p"] <= PLACEBO_P else "no better than a random direction")
+            if (only_a + only_b) > 0.2 * (2 * t["n"] + only_a + only_b):
+                verdict += "; weak pairing: over 20% of trades unpaired (positions block later signals)"
+            extra = f" ({only_a} + {only_b} unpaired)" if only_a or only_b else ""
+            lines.append(f"| {strat} | {per} | {t['n']}{extra} | {t['real']:+.3f} | {t['flipped']:+.3f} | "
+                         f"{t['median']:+.3f} | {t['p95']:+.3f} | {t['p']:.3f} | {verdict} |")
     lines += ["", "## Runs", "| strategy | variant | symbol | tf | period | N | R | mean R/tr ±90% | PF | max DD R | note |",
               "|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in job.runs:

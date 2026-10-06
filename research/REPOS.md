@@ -19,7 +19,7 @@ raw log of places the agents found; this file holds the decisions.
 
 ## Proven sources
 
-(none yet)
+(none yet; taking: the placebo method, audit A-26, built 2026-10-06; the repos below decide once its jobs answer)
 
 ## Under research
 
@@ -27,14 +27,14 @@ Lifted from the owner's GitHub scan (research/inbox/free/github-search-results-r
 Topic ids in brackets; ★ = expected most useful, read first when the answer comes back.
 
 **Validation and overfitting** (audit A-26, PLAN.md improvements 1-2, direction 7)
-- ★ eslazarev/purged-cross-validation, landtml/purgedcv, martex-dev/purged-cv · queued (repo-purged-cv)
-- ★ quantskills/skill-backtest-overfit · queued (repo-backtest-overfit)
-- ★ Aliipou/backtest-audit · queued (repo-backtest-audit)
-- nkonts/barrier-method, AhmedElkhateeb11/afml-multi-stock-pipeline, aurelien-gentile/crypto-meta-labeling-pipeline,
-  ITheClixs/crypto-return-predictability · queued (repo-triple-barrier-meta-labeling)
+- ★ eslazarev/purged-cross-validation (MIT), landtml/purgedcv (MIT) · reviewed 2026-10-06 → **taking**: CPCV for the evolver (audit A-27, TODO.md); martex-dev/purged-cv · dropped (PurgedKFold only, the two above cover it)
+- quantskills/skill-backtest-overfit (GPL-3.0) · reviewed 2026-10-06 → method only: DSR, PBO (we have both in the holdout exam), the Harvey-Liu haircut and MinTRL (not yet: audit A-27's next step)
+- Aliipou/backtest-audit (no licence on GitHub, the agent said MIT) · reviewed 2026-10-06 → method only: its permutation test became our placebo (A-26, built our own way)
+- AhmedElkhateeb11/afml-multi-stock-pipeline (no licence) · reviewed 2026-10-06 → an idea: meta-labelling as a filter (IDEAS.md, ideas for later); nkonts/barrier-method, aurelien-gentile/crypto-meta-labeling-pipeline · dropped (no results, no costs); ITheClixs/crypto-return-predictability (MIT) · a negative result (daily crypto ML loses after costs; its validation battery = what we already run)
+- Placebo and plateau code (topic github-placebo-and-plateau-code, reviewed 2026-10-06): CyberTraderX/overfit-detector (MIT) → taking the plateau score (A-27); falsify-quant/falsify (AGPL), Joevue123/parameter-sensitivity-overfitting-auditor, strix-systems/permutation-testing-tutorial (no licence), Sarru991/backtest-audit-toolkit (all rights reserved) → methods only (A-26 built, A-27)
 
 **Fills and costs** (audit A-02, A-24, A-25)
-- ★ mementum/backtrader, cloudQuant/backtrader · queued (repo-backtrader-broker-model)
+- mementum/backtrader, cloudQuant/backtrader (GPL-3.0) · reviewed 2026-10-06 → nothing new: next-open fills, gap-aware stops and swaps are ours already (A-01, A-24); dropped
 - ★ kernc/backtesting.py · queued (repo-backtestingpy-fills-optimize)
 - quantopian/zipline, quarkfin/qf-lib · queued (repo-zipline-qflib-cost-models)
 
@@ -62,6 +62,13 @@ Topic ids in brackets; ★ = expected most useful, read first when the answer co
 - Yvictor/TradingGym, gaurav1086/dl-algo-trader, amin-sharifi-github/quant-rl-trading-agent,
   kimtth/agent-quant-stock-invest, mirror29/inalpha, anxxos/sp500-prediction-sentiment-xgboost,
   sachahuberty/Portfolio-Optimization-Machine-Learning · queued (repo-ml-rl-scan)
+
+**Strategy repos** (topics github-gold-fx-intraday-repos, github-support-resistance-backtests, reviewed 2026-10-06)
+- JuliusScheuerer/tsmom-backtest (MIT) · **taking** → strategy xauusd_london_continuation (backfill)
+- wa2s95/goldlab, hoangduong6210/Independent-Backtest-Audits (MIT), ilahuerta-IA/backtrader-pullback-window-usdjpy (MIT) · negative results: gold M15-H4 families fail the deflated Sharpe; a 6-month start shift moves PF 44% (we already require 5Y and 10Y to agree); dropped
+- eamonnkennedy93-blip/GoldEA (no licence) · sweep-and-reclaim with a naive-entry control, no costs: our ny_sweep_london_range_reversal formation tests the core; dropped
+- S/R repos (kilogrampaliwa x2, sameepkulkarni, Sahil-Maurya-19, jasgin, NadirAliOfficial, jayadevrana, tanishkkumar466) · none with a cost model and a published result; dropped
+- S/R detectors (pablobrocal/pkg-support-resistance MIT, fortunato/pymarket-structure MIT, ednunezg/pytrendline MIT, Reed-Schimmel/support_resistance_finder) · ideas for detectors v2 (T-56: a close-confirmed break, flip and expiry; a double-touch strength score); not taken yet
 
 **Reviewed earlier** (the first scan, 2026-10-05; leads under test, not proven)
 - giovannibrusco/nq-intraday-breakout, zarattini-2023-orb-qqq, nas-orb-backtester · reviewed → nas100_orb_retrace

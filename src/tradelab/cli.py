@@ -618,8 +618,8 @@ def _knowledge_check(args) -> int:
     from .paths import repo_root
     r = check(repo_root())
     labels = {"missing": "MISSING (fix now)", "prove": "PROVEN: move to compendium.md's Proven",
-              "fail": "FAILED: one line in failed.md, out of its topic file", "stale": "PROVEN BUT ITS TEST FAILED",
-              "build": "waiting for a test (PLAN.md)"}
+              "fail": "FAILED: one line in failed.md, out of under_test.md", "stale": "PROVEN BUT ITS TEST FAILED",
+              "build": "waiting for a test (PLAN.md)", "test": "under test (their tests' state)"}
     for k, lab in labels.items():
         if r[k]:
             print(f"{lab}: {len(r[k])}")

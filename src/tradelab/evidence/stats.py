@@ -222,3 +222,28 @@ def pbo(matrix: dict[str, list[float]], blocks: int | None = None) -> dict:
         splits += 1
     return {"pbo": below / splits, "splits": splits, "variants": len(names), "blocks": s,
             "median_logit": sorted(logits)[len(logits) // 2]}
+
+
+def direction_placebo(pairs: list[tuple[float, float]], draws: int = 2000, seed: int = 0) -> dict:
+    """The random-direction placebo (tools audit A-26): `pairs` = (R as traded, R of the same signal traded the
+    other way with the same distances), one per signal both took. Each draw takes one of the two at random for
+    every signal (a coin per signal: the strategy's timing, a random direction); p = (1 + draws whose mean R is
+    at least the real one) / (draws + 1), one-sided. A real direction edge has a small p; p near 0.5 = the
+    direction carries nothing beyond when the strategy trades (a paired sign-flip permutation test)."""
+    import numpy as np
+    n = len(pairs)
+    if n == 0:
+        return {"n": 0, "real": None, "flipped": None, "median": None, "p95": None, "p": None, "draws": draws}
+    a = np.array([p[0] for p in pairs], dtype=float)
+    b = np.array([p[1] for p in pairs], dtype=float)
+    real = float(a.mean())
+    rng = np.random.default_rng(seed)
+    means = np.empty(draws)
+    for i in range(0, draws, 200):                              # in blocks: a 10-year track has ~2,500 signals
+        k = min(200, draws - i)
+        pick = rng.random((k, n)) < 0.5
+        means[i:i + k] = np.where(pick, a, b).mean(axis=1)
+    beaten = int(np.sum(means >= real - 1e-12))
+    return {"n": n, "real": round(real, 4), "flipped": round(float(b.mean()), 4),
+            "median": round(float(np.median(means)), 4), "p95": round(float(np.quantile(means, 0.95)), 4),
+            "p": round((1 + beaten) / (draws + 1), 4), "draws": draws}

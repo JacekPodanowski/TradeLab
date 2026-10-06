@@ -129,16 +129,22 @@ def lab_md(root: Path, data: Path, git_cfg: dict, last_error: str = "", now: dat
 
 
 def cpu_line(root: Path) -> str:
-    """The research worker's processes side by side: backfill.workers (control/bot.yaml) and parallel.workers
-    (control/evolution.yaml)."""
+    """How much CPU research may use: the lanes' shared limit (`research.cores`), and what one step may take of the
+    spare cores (`backfill.workers`, `parallel.workers`)."""
     from .research.backfill import settings
+    from .research.lanes import LANES, settings as lane_settings
     try:
         evo = yaml.safe_load((Path(root) / "control" / "evolution.yaml").read_text(encoding="utf-8")) or {}
     except (OSError, yaml.YAMLError):
         evo = {}
     par = (evo.get("parallel") or {}).get("workers", 1)
-    return (f"backfill {settings(root)['workers']} backtests side by side (`backfill.workers`) · evolver {par} "
-            f"(`parallel.workers`) · {os.cpu_count() or '?'} cores")
+    ls = lane_settings(root)
+    total = os.cpu_count() or "?"
+    if not ls["lanes"]:
+        return f"one step at a time, up to {settings(root)['workers']} backtests side by side · the PC has {total} cores"
+    return (f"at most **{ls['cores']} of the PC's {total} cores** for all research (`research.cores`): "
+            f"{len(LANES)} lanes at once ({', '.join(LANES)}), 1 core each while working; idle lanes' cores go to a "
+            f"step that can use them (a backfill batch or job up to {settings(root)['workers']}, the evolver up to {par})")
 
 
 def write_lab_md(root: Path, data: Path, git_cfg: dict, last_error: str = "") -> bool:

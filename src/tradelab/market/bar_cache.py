@@ -25,6 +25,7 @@ import gzip
 import io
 import json
 import os
+import threading
 from datetime import datetime, timedelta, timezone
 from functools import lru_cache
 from pathlib import Path
@@ -127,7 +128,7 @@ class BarCache:
     def _save_coverage(self, symbol, tf, ranges) -> None:
         p = self.dir(symbol, tf) / "coverage.json"
         p.parent.mkdir(parents=True, exist_ok=True)
-        tmp = p.with_suffix(".tmp")
+        tmp = p.with_suffix(f".{os.getpid()}.{threading.get_ident()}.tmp")
         tmp.write_text(json.dumps(_merge(ranges)), encoding="utf-8")
         os.replace(tmp, p)
 
@@ -193,7 +194,7 @@ class BarCache:
                 w.writerow([t, *rows[t]])
             p = self._month_file(symbol, year, month)
             p.parent.mkdir(parents=True, exist_ok=True)
-            tmp = p.with_suffix(".tmp")
+            tmp = p.with_suffix(f".{os.getpid()}.{threading.get_ident()}.tmp")
             with gzip.open(tmp, "wt", newline="") as f:
                 f.write(buf.getvalue())
             os.replace(tmp, p)

@@ -10,7 +10,7 @@ Who does what on TradeLab's thinking side, and how the AI connects to the Lab. D
 
 | Who | Kind | Job |
 |---|---|---|
-| **Manager**, the CEO | **The one AI agent.** Opus, effort high | Decides everything. Reviews what research brings, keeps what's useful and **strips the rest**, applies new knowledge to our strategies, and writes the reports and the partner draft |
+| **Manager**, the CEO | **The one AI agent.** Opus, effort high | Decides everything. Reviews what research brings, keeps what's useful and **strips the rest**, applies new knowledge to our strategies, and writes the reports (partner messages only when the owner asks) |
 | **Free research agents** (WebHarvester) | OpenCode free models, launched by the Lab one at a time ($0) | Research the Manager's topics (`research/topics.yaml`) on the web and write proposals; the Lab brings them to `research/inbox/free/`. Never decide |
 | **Formationer** | Python tool in the Lab (not an agent) | Tests formations on 5 years of history and discovers new ones |
 | Analyzer | Python (Lab) | Statistics, reports, and where our own strategies win or lose |
@@ -38,7 +38,7 @@ Who does what on TradeLab's thinking side, and how the AI connects to the Lab. D
 
 **Tasks:**
 
-1. **Reviews and decisions.** A quick review when the gate wakes it (reads only `results/BRIEF.md`); a deep review daily at 00:07 UTC. Portfolio decisions, research jobs, new versions. Details: [CLAUDE.md → Your tasks](../CLAUDE.md#your-tasks).
+1. **Reviews and decisions.** A routine run every 6 hours (00:07, 06:07, 12:07, 18:07 UTC) following [MANAGER.md](../MANAGER.md): the owner's findings, the Lab's results, development, one new strategy a run, open TODO.md tasks. Portfolio decisions, research jobs, new versions. Details: [CLAUDE.md → Your tasks](../CLAUDE.md#your-tasks).
 2. **Curates the knowledge base.** For every proposal from the Researcher (a lead, a compendium rule, a formation, a strategy idea), it decides:
    - **Keep:** it's specific, sourced, and usable by us (a filter, a strategy, a formation to test, or what not to trade).
    - **Merge:** it duplicates or refines an existing rule; fold it in and keep the stronger source.
@@ -52,7 +52,7 @@ Who does what on TradeLab's thinking side, and how the AI connects to the Lab. D
    - "no impact" (logged in the daily note)
 4. **Is skeptical about our own tools.** They're v1 and not yet researched. Each deep review, it challenges one or two of them (where could our results be flattering us?), keeps [research/TOOLS_AUDIT.md](../research/TOOLS_AUDIT.md) up to date, and works on the high-risk items first. Small fixes it makes right away (committed only after the tests pass); big ones go to IDEAS.md as `PROPOSED` ([CLAUDE.md → task E](../CLAUDE.md#e--make-our-tools-professional-skeptic-review-every-deep-review)).
 5. **Commissions research.** It tells the Researcher what to look for, based on gaps: a losing strategy, an untested market, a formation that needs a source.
-6. **Reports:** the daily note, `NEEDS_YOU`, and the partner draft ([COMMUNICATION.md](COMMUNICATION.md)).
+6. **Reports:** the run's review and journal note. Partner messages only when the owner asks ([COMMUNICATION.md](COMMUNICATION.md)).
 7. Small, tested code fixes; bigger ones go to IDEAS.md.
 
 **Limits:** the permissions table in [CLAUDE.md → Your options](../CLAUDE.md#your-options). It never computes statistics from raw trades.
@@ -133,9 +133,9 @@ The AI never touches the Trader or the Lab's processes; everything goes **throug
   - a drawdown alert
   - an empty research queue
 
-  Otherwise it stops at zero tokens. There is one scheduled deep review a day (00:07 UTC).
+  Otherwise it stops at zero tokens. **Off since 2026-10-05:** the routine runs on its schedule instead, every 6 hours at 00:07, 06:07, 12:07 and 18:07 UTC ([GITHUB.md §4](GITHUB.md)); the gate stays built but unused.
 - **Engine:** a Claude Code **routine** running the Manager on **Opus, effort high**, on the Pro subscription (cloud session credits first, until 2026-11-05). No API key, **$0** paid usage, at most about 4 runs a day: a quiet day is 1 run.
-- **Down:** the Manager commits `control/`, `research/`, `knowledge/`, `formations/`, `docs/PARTNER.md` changes, or opens a PR for code. Control-only changes that pass `tradelab validate` can be auto-merged; code waits for the owner.
+- **Down:** the Manager commits its work (code included, after its tests pass) and pushes straight to `main` (owner, 2026-10-05). The Trader picks up new code an hour after each run (01:07, 07:07, 13:07, 19:07 UTC) when it is idle ([DOCKER.md](DOCKER.md#the-trader-updates-itself)).
 - **Apply:** the Lab pulls `main` every 5 minutes (its own unpushed commits replayed on top; a conflict changes nothing and is an alert), validates, and sends the settings to the Trader. A bad file is refused and reported. New `src/` restarts the Lab's workers on it ([GITHUB.md §5](GITHUB.md#5-cloud-sessions-and-the-lab)).
 - **Guards:** the AI never sees `.env` and never edits `control/safety.yaml`.
 - **When the PC is off,** nothing is published and nothing fires. The Trader keeps trading on its last settings.

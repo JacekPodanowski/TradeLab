@@ -26,9 +26,14 @@ lab:                            # the Lab <-> Trader link (lab-sync; TODO.md Tas
   pull_at_minute: 30
   offline_alert_min: 5          # alert when the Trader is unreachable this long
 
+research:                       # the research lanes (docs/RESEARCH.md; owner, 2026-10-06)
+  cores: 5                      # ALL research together uses at most this many of the PC's 8 cores
+  lanes: true                   # backtests, formations, evolver, knowledge tests run at once, 1 core each; idle
+                                # lanes' cores go to whichever step can run backtests side by side
+
 backfill:                       # the research worker's backfill grid (docs/RESEARCH.md)
-  workers: 4                    # backtests side by side (8 cores; owner: keep headroom): backfill cells that start
-                                # from nothing, a research job's runs, a formation's tracks (2026-10-06: 3.1x faster)
+  workers: 4                    # at most this many backtests side by side in one step, if spare cores are free:
+                                # backfill cells that start from nothing, a research job's runs, a formation's tracks
   rerun_old_costs: true         # a cell done under an older cost model runs again (1Y, then 3Y; 5Y/10Y gated again)
   evolver_waits: true           # the evolver searches only when no 1Y/3Y cell from an older cost model is left
 

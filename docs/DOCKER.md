@@ -120,6 +120,23 @@ docker compose exec research tradelab research add --days mon-fri --start 9 --en
 docker compose exec research tradelab research backfill
 ```
 
+# The Trader updates itself
+
+An hour after each Manager run (01:07, 07:07, 13:07, 19:07 UTC; the routine runs at 00:07, 06:07, 12:07, 18:07),
+`scripts/trader_autodeploy.py` checks whether `main` changed the Trader's code (`src/`, `Dockerfile`, `pyproject.toml`,
+`deploy/trader/`) since its image was built (the image's `tradelab.code` label). If so, and the Trader holds no
+position and no pending order, it builds the image from a clean checkout of `main` (`data/trader-build`, never the
+working copy) and recreates the container; busy = it waits for the next slot. Strategies and `control/` don't need
+it: the Lab sends them as the bundle. Windows Task Scheduler runs it every hour at :07 (task "TradeLab Trader
+autodeploy"); the script itself picks the UTC hours, so daylight saving and a late start after sleep do no harm.
+Each run is a line in `data/trader_autodeploy.log`.
+
+```
+.venv\Scripts\python scripts/trader_autodeploy.py --dry-run     what it would do now
+.venv\Scripts\python scripts/trader_autodeploy.py --now         check and deploy now (still only when idle)
+Get-ScheduledTask -TaskName "TradeLab Trader autodeploy" | Get-ScheduledTaskInfo      (PowerShell) its next run
+```
+
 # Restart the Trader
 
 ```

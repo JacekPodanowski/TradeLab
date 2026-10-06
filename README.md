@@ -44,10 +44,10 @@ Status: **Phase 1 built; the Trader trades the strategies on the demo**, live tr
                    │ strategies/← new strategies & versions             │
                    │ research/  ← agent's notes, experiment log         │
                    └──────▲───────────────────────────┬─────────────────┘
-                          │ commits / PRs             │ reads every 4h
+                          │ commits to main           │ reads every 6 h
                    ┌──────┴───────────────────────────▼─────────────────┐
-                   │ AI MANAGER (Opus) + research subagent (Sonnet)     │
-                   │ woken by the gate → decides → curates → PRs        │
+                   │ AI MANAGER (Opus), a routine every 6 h             │
+                   │ reads results → decides → builds → pushes main     │
                    └──────▲─────────────────────────────────────────────┘
                           │ asks, reviews, approves
                          YOU  (web panel, charts, GitHub on phone or PC)
@@ -62,11 +62,11 @@ Status: **Phase 1 built; the Trader trades the strategies on the demo**, live tr
 | every 4h at :30 (03:30 … 23:30) | Lab (`lab-sync`) | Collects the Trader's new journal rows into PostgreSQL, then acknowledges them so the Trader can delete them |
 | whenever research is ON (default: always) | Lab (`research`) | Backfills strategies on past data, up to 4 cells side by side (a new cost model reruns them); you can pause it for a set time in the panel |
 | every 4h at :45 (03:45 … 23:45) | Lab (analyzer) | Writes `results/BRIEF.md` (≤ 60 lines: what changed, what's near a threshold, `NEEDS_ACTION`) and pushes it |
-| after a brief, only when the gate wakes it (≤ 4 AI runs a day) | Manager | **Quick review**: reads only the BRIEF. Nothing to do → one journal line and stop. Otherwise it follows the pointers and acts |
 | 22:15 | Lab (analyzer) | Nightly: cleans the day's data, computes metrics and findings, builds all of `results/` and the charts |
-| 22:30 | Lab (evolver) | Runs any due mutations, backtests, promotions and retirements (within strict limits) |
+| whenever research is ON | Lab (evolver, Formationer, jobs) | In the research worker's rotation: new versions within strict limits, formation tests, the Manager's research jobs |
 | 22:45 | Lab (publisher) | Commits and pushes `results/` (plus any new versions) to the repo |
-| 00:07 | Manager | **Deep review**: SUMMARY, REVIEW, HEALTH, experiments → portfolio decisions, research jobs, PRs, the daily note; calls the research subagent when research is due and curates what it brings |
+| 00:07, 06:07, 12:07, 18:07 | Manager | **A routine run** ([MANAGER.md](MANAGER.md)): your findings first, then the Lab's new results summarised and cleaned up, development (research topics, jobs, code), one new strategy, open TODO.md tasks if time is left; commits and pushes to `main` |
+| 01:07, 07:07, 13:07, 19:07 | PC (Task Scheduler) | The Trader updates itself, an hour after the Manager: if `main` changed its code and it holds no position or order, its image is rebuilt from `main` and it restarts ([DOCKER.md](docs/DOCKER.md#the-trader-updates-itself)) |
 | within 5 min | Lab → Trader | The Lab pulls `main`, validates, and sends the new settings to the Trader, which applies them at the next bar close. Research jobs run when research is ON |
 | any time | You | Look at the dashboard, read the Manager's daily note, steer it from the Claude app (Code tab) or the panel, merge PRs |
 

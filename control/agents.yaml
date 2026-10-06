@@ -1,4 +1,4 @@
-# The AI side: limits and permissions (docs/AI_TEAM.md). Owner's answers of 2026-09-29, updated 2026-10-05
+# The AI side: limits and permissions (docs/AI_TEAM.md). Owner's answers of 2026-09-29, updated 2026-10-05 and 2026-10-06
 # for the developer Manager (MANAGER.md) and the free research agents (docs/FREE_RESEARCH.md).
 # Editable by you. The agent may read it, never loosen it.
 
@@ -12,18 +12,22 @@ manager:                           # the one Claude agent: the app's developer (
   model: opus                      # Claude Opus (currently Opus 5.5)
   effort: high                     # reasoning effort
   routine: "7 */6 * * *"           # a claude.ai routine every 6 h: 00:07, 06:07, 12:07, 18:07 UTC (owner, 2026-10-05)
+  routine_name: "TradeLab Manager" # https://claude.ai/code/routines/trig_01KPfqSEA7LeR4iY9ygXKjsy; checked by the owner
+                                   # 2026-10-06: it runs, effort high (set on the routine page: the API can't)
   max_runs_per_day: 4              # = the schedule; no extra wakes
   wake_if: []                      # the gate (.github/workflows/brain-gate.yml) wakes nobody: the schedule runs it
   lands_on: main                   # commits and pushes straight to main after its tests pass (owner, 2026-10-05)
   max_new_families_per_run: 2      # each with a hypothesis that names its evidence (MANAGER.md, task 2)
+  min_new_strategies_per_run: 1    # a new family or a real new version every run, Lab online or not (MANAGER.md, task 3)
+  todo_tasks_when_idle: true       # tasks 1-3 done and time left: open TODO.md tasks in free slots (MANAGER.md, task 4)
+  goal: "Phase 4: >= 5 proven strategies (aim 10) before the owner decides on live money"   # owner, 2026-10-06
   own_web_research: small          # a specific search of its own is fine; anything bigger is a topic for the free agents
   may_do_without_asking:           # demo account only
     - start_pause_prune_strategies   # control/portfolio.yaml
     - archive_failed_work            # tradelab archive, after finding why it failed (MANAGER.md, task 1)
     - research_topics_jobs_schedule  # research/topics.yaml, control/jobs/, control/research.yaml
     - new_strategies_and_formations  # after tradelab validate passes
-    - knowledge                      # knowledge/: compendium.md, failed.md, the topic files (every rule names its test)
-    - draft_partner_messages         # Z_Communication/tradelab/ (the owner sends them)
+    - knowledge                      # knowledge/: compendium.md (proven), under_test.md (waiting for tests), failed.md
     - small_and_medium_improvements  # any code, foundation included, done right away with tests (CLAUDE.md task G)
     - fix_or_rebuild_what_doesnt_work # any size, e.g. the evolver: nothing to lose; broken things fixed fast
   needs_owner:
@@ -31,7 +35,7 @@ manager:                           # the one Claude agent: the app's developer (
     - control/agents.yaml
     - control/symbols.yaml
     - live_mode
-    - sending_partner_messages
+    - partner_messages               # written, read and sent only when the owner asks (2026-10-06)
     - .env
     - big_changes                    # to what works (CLAUDE.md task G): IDEAS.md PROPOSED -> APPROVED
     - opening_the_webharvester       # a black box: topics in, results out (docs/FREE_RESEARCH.md)

@@ -203,3 +203,17 @@ def test_formations_page_shows_each_verdict_and_what_comes_next(rc_client, repo)
 
 def test_formations_page_without_formations(rc_client):
     assert "No formations under test" in rc_client.get("/p/formations").text
+
+
+def test_research_status_shows_every_lane_and_the_cores(rc_client, repo):
+    from tradelab.research import lanes
+    st = lanes.merge_status({"state": "on", "idle_reason": None, "updated_at": __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat()},
+                            {"backtests": {"current_job": {"title": "backfill index_orb 10Y", "progress": 0.5}},
+                             "formations": {"current_job": {"title": "Formationer step", "progress": 0.0}}},
+                            {"backtests": 3, "formations": 1}, 5)
+    p = repo / "data" / "research" / "status.json"
+    p.parent.mkdir(parents=True)
+    p.write_text(json.dumps(st))
+    html = rc_client.get("/p/research/status").text
+    for needle in ("4 of 5", "backtests", "backfill index_orb 10Y", "3 cores", "formations", "evolver", "knowledge", "50%"):
+        assert needle in html, needle

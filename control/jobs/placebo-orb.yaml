@@ -1,0 +1,11 @@
+# Tools audit A-26 (free inbox 2026-10-06: validatedstrategies retired a gold NY opening-range breakout because its
+# direction did no better than a coin; walkforwardhq found the same across 7 markets). Is index_orb, our one proven
+# edge, an edge of direction, or only of when it trades (the open's volatility)? Each trade is paired with the same
+# signal traded the other way at the same stop and target distances; the direction is drawn at random 2,000 times.
+# p <= 0.05: the direction beats a coin. Above it: index_orb's +0.15R comes from timing, and its proof is in doubt.
+job: placebo
+question: "Does index_orb's (and nas100_orb_retrace's) direction beat a random direction at the same moments and distances?"
+strategies: [index_orb@v1, nas100_orb_retrace@v1]
+symbols: [NAS100]
+periods: [5Y, 10Y]
+draws: 2000

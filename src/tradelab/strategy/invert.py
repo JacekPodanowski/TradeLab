@@ -2,6 +2,7 @@
 
     invert(doc, parent="family@vN") -> dict          the inverted file (raises InvertError naming the rule)
     write(root, "family@vN", ledger=None) -> Path    strategies/<family>_inv/v1.tsf.yaml, validated, counted
+    flip(doc, parent="family@vN") -> dict            the placebo's twin: the other direction, the same distances
 
 Where the original goes long, the inverted strategy goes short on the same bar, and the other way round. Its
 stop sits where the original's target was and its target where the original's stop was, so each inverted trade
@@ -210,6 +211,86 @@ def invert(doc: dict, parent: str, today: str | None = None, drop_management: bo
     for ex in out.get("examples") or []:
         if isinstance(ex, dict) and isinstance(ex.get("expect"), dict):
             ex["expect"] = {OPP.get(k, k): v for k, v in ex["expect"].items()}
+    return out
+
+
+def _mirror(v, what: str) -> dict:
+    """A price level per side -> the same distance from the signal bar's close on the opposite side."""
+    p = _sided(v)
+    out = {}
+    for side in ("long", "short"):
+        e = p.get(side, p.get("both"))
+        if e is not None:
+            out[OPP[side]] = f"(2 * close - {_k(e)})"
+    if not out:
+        raise InvertError(f"{what}.price has no side")
+    return out
+
+
+def flip(doc: dict, parent: str, today: str | None = None) -> dict:
+    """The random-direction placebo's twin of `doc` (audit A-26): the same signals traded the other way, each
+    trade's stop and target at the same distance from the entry as the original's, so its R is in the same unit
+    (unlike `invert`, whose stop is the original's target). A research job `placebo` pairs the two trade lists and
+    draws the direction at random. Distance levels (atr, pct, pips, r) and break-even and trailing (in R and ATR)
+    carry over as they are; a price level is mirrored around the signal bar's close. Refused: `manage` rules and
+    `update: each_bar` levels (expressions of the side), `mirror_of`, a Python `on_bar` hook, an override of the
+    stop or target."""
+    cl = doc.get("close") or {}
+    if cl.get("manage"):
+        raise InvertError("close.manage: its rules are written for one side; they have no clean flip")
+    if not isinstance(cl.get("stop_loss"), dict):
+        raise InvertError("close.stop_loss is missing")
+    for name in ("stop_loss", "take_profit"):
+        if isinstance(cl.get(name), dict) and cl[name].get("update") == "each_bar":
+            raise InvertError(f"close.{name}.update: each_bar moves the level by a side's expression; no clean flip")
+    op = doc.get("open") or {}
+    for side in ("long", "short"):
+        if isinstance(op.get(side), dict) and op[side].get("mirror_of"):
+            raise InvertError(f"open.{side}.mirror_of: write both sides out first")
+    if "def on_bar" in str(doc.get("python") or ""):
+        raise InvertError("python: on_bar emits its own signals and levels; they can't be flipped from the file")
+    for key, ov in (doc.get("overrides") or {}).items():
+        c = (ov or {}).get("close") or {}
+        bad = [k for k in ("stop_loss", "take_profit", "manage") if k in c]
+        if bad:
+            raise InvertError(f"overrides.{key}.close.{bad[0]}: an override of the stop or target can't be flipped")
+
+    out = copy.deepcopy(doc)
+    fam = parent.split("@")[0]
+    meta = out.setdefault("meta", {})
+    meta["id"], meta["version"] = f"{fam}_flip", 1
+    meta["name"] = f"{meta.get('name') or fam} (direction flipped)"
+    meta["created"] = today or datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    meta["lineage"] = {"parent": parent, "origin": "placebo", "changes": []}
+
+    op = out.get("open") or {}
+    sides = [s for s in ("long", "short") if s in op]
+    flipped = {}
+    for side in sides:
+        block = copy.deepcopy(op[side])
+        order = block.get("order") if isinstance(block, dict) else None
+        if isinstance(order, dict) and order.get("type") in FLIP_ORDER:
+            order["type"] = FLIP_ORDER[order["type"]]           # a buy stop at P = a sell limit at P
+        flipped[OPP[side]] = block
+    for side in sides:
+        op.pop(side)
+    op.update(flipped)
+
+    cl = out["close"]
+    for name in ("stop_loss", "take_profit"):
+        if isinstance(cl.get(name), dict) and "price" in cl[name]:
+            cl[name]["price"] = _mirror(cl[name]["price"], f"close.{name}")
+    if isinstance(cl.get("exit_when"), dict):
+        cl["exit_when"] = _swap_filters(cl["exit_when"])
+    if out.get("filters") is not None:
+        out["filters"] = _swap_filters(out["filters"])
+    for ov in (out.get("overrides") or {}).values():
+        if isinstance(ov, dict) and "filters" in ov:
+            ov["filters"] = _swap_filters(ov["filters"])
+    ev = out.get("evolution")
+    if isinstance(ev, dict) and ev.get("optional_filters"):
+        ev["optional_filters"] = _swap_side_items(ev["optional_filters"])
+    out.pop("examples", None)                                   # golden examples describe the original's sides
     return out
 
 

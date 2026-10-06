@@ -360,3 +360,8 @@ footer{max-width:1480px;margin:0 auto;padding-inline:24px;padding-block:0 32px;c
   .frow-grid>:nth-child(3),.frow-grid>:nth-child(4),.frow-grid>:nth-child(6),.frow-grid>:nth-child(7){display:none}}
 @media (max-width:600px){.frow-grid{grid-template-columns:minmax(0,1.5fr) minmax(64px,.7fr) minmax(76px,.8fr) 16px;padding:11px 12px}
   .frow-grid>:nth-child(2),.frow-grid>:nth-child(9){display:none}}
+/* the research lanes (2026-10-06): one row per lane, its job and cores */
+.rs-lanes{gap:6px} .rs-cores{font-size:12px}
+.rs-lane{display:grid;grid-template-columns:86px minmax(0,1fr) 40px;gap:10px;align-items:baseline}
+.rs-lname{font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.rs-ljob{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .rs-lane .num{text-align:right}

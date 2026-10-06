@@ -14,6 +14,12 @@ work out ON/OFF, and
 - ON or OFF: the WebHarvester's Lab half (research/harvester.py): topics to its queue, its results to
   research/inbox/free/.
 It writes data/research/status.json for the panel, the CLI and the BRIEF.
+
+Lanes (owner, 2026-10-06; research/lanes.py): as the Lab's service the worker is a coordinator. Four lane
+processes each run this same rotation over their own kinds, side by side: strategy backtests (the backfill),
+formations, the evolver, and knowledge tests (research jobs, the calibrator, the bar check). Each lane owns one
+core while it works; spare cores go to whichever step can use them (research/cores.py), up to `research.cores`.
+The coordinator keeps the schedule file, the top-up, the harvester and the status (with every lane's job).
 """
 from __future__ import annotations
 
@@ -47,11 +53,19 @@ def status_path(data: Path) -> Path:
     return data / "research" / "status.json"
 
 
-def read_status(data: Path) -> dict | None:
+def lane_status_path(data: Path, lane: str) -> Path:
+    return data / "research" / "lanes" / f"{lane}.json"
+
+
+def read_json(p: Path) -> dict | None:
     try:
-        return json.loads(status_path(data).read_text(encoding="utf-8"))
+        return json.loads(p.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return None
+
+
+def read_status(data: Path) -> dict | None:
+    return read_json(status_path(data))
 
 
 def make_cache_factory(root: Path, data: Path, env: Mapping[str, str] | None = None):
@@ -82,7 +96,8 @@ def _optional(name: str):
 
 class ResearchWorker:
     def __init__(self, root: Path | None = None, data: Path | None = None, backfill: Backfill | None = None,
-                 check_s: float = 30.0, commit: bool = True, topup_on: bool = True):
+                 check_s: float = 30.0, commit: bool = True, topup_on: bool = True, kinds: tuple = ROTATION,
+                 lane: str | None = None, budget=None):
         self.root = root or repo_root()
         self.data = data or data_dir()
         self.backfill = backfill or Backfill(self.root, self.data, make_cache_factory(self.root, self.data), load_engine())
@@ -101,18 +116,24 @@ class ResearchWorker:
         self.checked_at: datetime | None = None
         self._exit = threading.Event()
         self.waiting: dict[str, str] = {}               # kind -> why it waits (the evolver while the backfill reruns)
+        self.kinds = tuple(kinds)                       # this worker's rotation (a lane runs only its own kinds)
+        self.lane, self.budget = lane, budget           # in a lane process: its name and the shared core budget
+        self.lanes = None                               # the coordinator: research/lanes.Lanes (runs no step itself)
 
     # ---------------- one check ----------------
     def tick(self, now: datetime | None = None) -> dict:
         now = now or datetime.now(UTC)
         cfg = rc.load(self.root)
         cfg, changed = prune(cfg, now)
-        if changed:
+        if changed and self.lane is None:                # only the coordinator writes the schedule file
             rc.save(self.root, cfg, "remove expired one-off windows / override", commit=self.commit)
         st = state(cfg, now)
         if self.topup_on:
             self._topup(now)
             self._harvest()
+        if self.lanes is not None:                      # the coordinator: the lanes run the steps
+            self.lanes.keep_running()
+            return self._write_status(cfg, st, now)
         running = self.thread is not None and self.thread.is_alive()
         if st.on and not running:
             self._start_next(now)
@@ -225,6 +246,8 @@ class ResearchWorker:
         if module is None or not hasattr(module, "step"):
             return None
         if kind == "evolver":
+            if self.lane is not None and "backfill" not in self.kinds:
+                self.backfill.state = self.backfill._load()     # the backtests lane writes it: read it fresh
             if self.backfill.engine is not None and backfill_settings(self.root)["evolver_waits"]:
                 left = self.backfill.rerun_left(now)
                 if left:                                 # its parents' trades come from these cells: no work twice
@@ -246,8 +269,8 @@ class ResearchWorker:
 
     def _start_next(self, now: datetime) -> None:
         plan = kind = None
-        for i in range(len(ROTATION)):
-            kind = ROTATION[(self.turn + i) % len(ROTATION)]
+        for i in range(len(self.kinds)):
+            kind = self.kinds[(self.turn + i) % len(self.kinds)]
             try:
                 plan = self._plan(kind, now)
             except Exception as e:                       # one broken kind must not stop the others
@@ -259,24 +282,33 @@ class ResearchWorker:
         if plan is None:
             self.job = None
             if not (self.retry_at and now < self.retry_at):
-                self.idle_reason = ("nothing to do: every backfill cell is done, no research job waiting, the evolver "
-                                    "and the Formationer have nothing to test" if self.backfill.engine else
-                                    "nothing to do: all bars are cached; backfill waits for the backtest engine")
+                if self.lane is not None:
+                    self.idle_reason = f"nothing to do: {', '.join(self.kinds)} have no work now"
+                else:
+                    self.idle_reason = ("nothing to do: every backfill cell is done, no research job waiting, the "
+                                        "evolver and the Formationer have nothing to test" if self.backfill.engine else
+                                        "nothing to do: all bars are cached; backfill waits for the backtest engine")
             return
         title, jid, step = plan
-        self.turn = (ROTATION.index(kind) + 1) % len(ROTATION)
+        self.turn = (self.kinds.index(kind) + 1) % len(self.kinds)
         self.idle_reason = None
         self.stop_job.clear()
         self.job = {"id": jid, "title": title, "kind": kind, "progress": 0.0,
                     "started_at": now.isoformat(timespec="seconds")}
 
         def run() -> None:
+            if self.budget is not None and not self.budget.start(self.lane, self.stop_job):
+                self.job = None                          # paused while it waited for a core: nothing ran
+                return
             try:
                 result = step()
             except Exception as e:                       # a failing step: logged, backed off, the rotation goes on
                 log.exception("research %s: %s", kind, e)
                 result = f"failed: {type(e).__name__}: {e}"[:300]
                 self.backoff[kind] = datetime.now(UTC) + IDLE_BACKOFF
+            finally:
+                if self.budget is not None:
+                    self.budget.stop(self.lane)
             if result is None:
                 self.backoff[kind] = datetime.now(UTC) + IDLE_BACKOFF
             else:
@@ -329,9 +361,15 @@ class ResearchWorker:
                "waiting": dict(self.waiting),
                "topup": {"last_run": tu.get("last_run"), "stale": sorted(tu.get("stale") or {})},
                "updated_at": now.isoformat(timespec="seconds")}
-        p = status_path(self.data)
+        if self.lane is not None:
+            out["lane"], out["kinds"] = self.lane, list(self.kinds)
+        if self.lanes is not None:
+            from . import lanes as research_lanes
+            out = research_lanes.merge_status(out, research_lanes.lane_statuses(self.data), self.lanes.cores(),
+                                              self.lanes.budget.total.value)
+        p = status_path(self.data) if self.lane is None else lane_status_path(self.data, self.lane)
         p.parent.mkdir(parents=True, exist_ok=True)
-        tmp = p.with_suffix(".tmp")
+        tmp = p.with_suffix(f".{os.getpid()}.tmp")
         tmp.write_text(json.dumps(out, indent=1), encoding="utf-8")
         os.replace(tmp, p)
         return out
@@ -351,7 +389,14 @@ class ResearchWorker:
             self.backfill.write_summary()                # not only after the next cell (T-43)
         except Exception as e:                           # noqa: BLE001
             log.warning("BACKFILL.md: %s", e)
-        log.info("research worker started (checks every %ss)", self.check_s)
+        from . import lanes as research_lanes
+        lane_cfg = research_lanes.settings(self.root)
+        if lane_cfg["lanes"] and self.lane is None:
+            self.lanes = research_lanes.Lanes(self.root, self.data, lane_cfg["cores"], self.check_s)
+            log.info("research worker started: %d lanes on at most %d cores (checks every %ss)",
+                     len(research_lanes.LANES), lane_cfg["cores"], self.check_s)
+        else:
+            log.info("research worker started (checks every %ss)", self.check_s)
         while not self._exit.is_set():
             try:
                 self.tick()
@@ -360,5 +405,7 @@ class ResearchWorker:
             if watch.check() == "code":                  # main brought new src/: the job checkpoints, Docker restarts us
                 break
             self._exit.wait(self.check_s)
+        if self.lanes is not None:
+            self.lanes.stop()
         self.pause()
         log.info("research worker stopped")

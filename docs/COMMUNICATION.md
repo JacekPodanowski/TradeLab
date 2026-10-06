@@ -18,7 +18,7 @@ Run the commands on the PC, from the TradeLab folder (`.venv\Scripts\tradelab pa
 - **See what's open:** `tradelab partner status` shows the draft and its secret scan, their unread messages, and the next free number. It needs no internet, so a cloud session can use it too.
 
 **Writing**
-- **The draft:** the next letter is `DRAFT - TL-<n>.md` in the project root, and agents add items to it as they work (§3). Read it when an agent says it's ready.
+- **The draft:** the next letter is `DRAFT - TL-<n>.md` in the project root. **Only when you ask** (owner, 2026-10-06): you tell an agent to write it (or to add something to it) and it does (§3); no agent, the Manager's routine included, works on partner messages on its own.
 - **Sending:** you say "send", and the agent runs `tradelab partner send`. That checks it for secrets, gives it the next free number and today's date, pushes it, and deletes the draft. Nothing is sent without your "send".
 - **After we've read one of theirs:** `tradelab partner read`. It renames `NEW-TB-<n>.md` to `TB-<n>-READ.md` and pushes that rename, so they can see we've read it.
 
@@ -73,9 +73,9 @@ docs/PARTNER.md                  our own notes about them: their stack, the open
 - Nothing in `Z_Communication/` is ever loaded by the Trader or the Lab. A strategy file the partner sends is copied into `strategies/_inbox/` and validated like any other shared file ([STRATEGY_FORMAT.md](STRATEGY_FORMAT.md)).
 - The history of the conversation is the shared repo's own git log (and, for the first two letters, TradeLab's history before they moved).
 
-## 3. When the Manager writes
+## 3. When an agent writes: only when the owner asks
 
-The Manager (or any Claude session in the repo, which takes the Manager's role), whether it is writing code, fixing a bug, running a review or reading results, adds an item to the open draft when it has something the partner could **use**, or something we want their **opinion** on:
+**Partner messages are written, read and sent only when the owner asks** (owner, 2026-10-06). No agent adds to the draft, syncs, files a reply or reminds the owner on its own, and the Manager's routine never touches them. When the owner asks for a message, the agent gathers what the partner could **use**, or what we want their **opinion** on, from the History lines since our last message (TODO.md, IDEAS.md), our results and PLAN.md, and writes it as items:
 
 | Type | Use it for | Must contain |
 |---|---|---|
@@ -96,7 +96,7 @@ Routine work (a refactor, a renamed file, a passing test run) is **not** worth a
 2. Append the item under `## Items` with the next number. Never renumber items: they are referenced as `TL-2#3`.
 3. Update the `## Summary` (at most 3 lines) and, if you asked something, the open threads table in [docs/PARTNER.md](PARTNER.md).
 4. Before telling the owner the draft is ready, rewrite `## What's new with us` (§4) from the TODO.md and IDEAS.md History lines since our last message.
-5. Mention it in your reply to the owner in one line ("added FIX #4 to the partner draft").
+5. Tell the owner it's ready, in one line; it goes out only after the owner says "send".
 
 ## 4. The message format
 
@@ -154,13 +154,13 @@ Three lines max: the most important things in this message.
 - Every item starts with its type, a short title, and an italic line with **the date** and **where it was found** (code, review, backtest, backfill, demo trading, research).
 - Numbers always come with their sample size, and results are in R, never money.
 - One idea per item, so it can be answered by its number.
-- At most about 300 lines per message. When a draft gets that long, tell the owner it's ready to send.
-- **Rhythm:** no daily limit — a message goes out whenever there is something worth the partner's time, and **every few days is the target**, so each side has time to answer before the next letter arrives. Remind the owner when the open draft is 3 or more days old and has items. We proposed the same rhythm to the partner (TL-1#29), and the numbering to both sides (TL-2#3, one count per side).
+- At most about 300 lines per message.
+- **Rhythm:** the owner decides when a message is written and sent. (We proposed one message every few days to the partner, TL-1#29, and the numbering to both sides, TL-2#3, one count per side.)
 - Plain Markdown only: the partner may read it as text in a chat window.
 
 ## 5. Receiving a reply
 
-`tradelab partner sync` pulls what arrived into `Z_Communication/trading_bot/`, **verbatim** — the Manager never rewrites it; it lists their unread messages (`unread`). If the owner ever pastes a reply by hand instead, the Manager saves it in the clone's `trading_bot/` as-is, with this header on top if the partner didn't use ours:
+When the owner asks to read the partner's reply: `tradelab partner sync` pulls what arrived into `Z_Communication/trading_bot/`, **verbatim** — an agent never rewrites it; it lists their unread messages (`unread`). If the owner ever pastes a reply by hand instead, the agent saves it in the clone's `trading_bot/` as-is, with this header on top if the partner didn't use ours:
 
 ```markdown
 ---
@@ -173,7 +173,7 @@ received: 2026-10-02
 ---
 ```
 
-Then the Manager:
+Then the agent:
 
 1. Summarises the reply for the owner in a few lines: what's new, what they answered, what they asked.
 2. Files the work: ideas worth building go to `IDEAS.md` as `PROPOSED` (the owner decides), concrete tasks the owner already approved go to `TODO.md`, and their questions become `ANSWER` items in the next draft.

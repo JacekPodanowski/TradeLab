@@ -10,7 +10,7 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `multi-timeframe-trend-alignment-evidence` | result in research/inbox/free/multi-timeframe-trend-alignment-evidence.md (2026-10-06) · 17 searches of about 15 |
 | `sr-levels-as-trade-filters` | result in research/inbox/free/sr-levels-as-trade-filters.md (2026-10-06) · 20 searches of about 15 |
 | `repo-backtestingpy-fills-optimize` | result in research/inbox/free/repo-backtestingpy-fills-optimize.md (2026-10-06) · 0 searches of about 10 |
-| `repo-zipline-qflib-cost-models` | queued |
+| `repo-zipline-qflib-cost-models` | result in research/inbox/free/repo-zipline-qflib-cost-models.md (2026-10-06) · 20 searches of about 15 |
 | `repo-live-backtest-parity` | running |
 | `repo-walk-forward-engines` | queued |
 | `repo-optimizers-robustness` | queued |

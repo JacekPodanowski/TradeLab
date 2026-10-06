@@ -1,13 +1,17 @@
 """`tradelab knowledge check`: every knowledge rule names its test, and its place matches the test's state
 (knowledge/README.md).
 
-For each `### K-…` rule in knowledge/<topic>.md and in compendium.md's Proven section, the `**Tested by:**`
-line names `formation <id>` / `strategy <family>` (or "test being built"). The check reports:
+compendium.md holds only what is proven; the rules under test wait in under_test.md, and this check lists
+them (so no hand-kept list goes stale). For each `### K-…` rule in knowledge/under_test.md and in compendium.md,
+the `**Tested by:**` line names `formation <id>` / `strategy <family>` for a market claim, or, for a fact our
+tools are built on (fills, swaps, the trading day), `test <test_name>` (a unit test that applies it: `applied`)
+or `audit A-nn` (measured through research/TOOLS_AUDIT.md); or "test being built". The check reports:
   missing   a rule without a Tested by line, or naming a test that doesn't exist anywhere
   prove     a rule under test whose formation is `confirmed`: move it to compendium.md's Proven
   fail      a rule under test whose tests are all rejected or archived: one line in failed.md, out of its file
   stale     a Proven rule whose test is now archived or rejected
   build     rules still waiting for a test (PLAN.md)
+  test      rules under test: each test and its state (needs_more_data, live, ...)
 """
 from __future__ import annotations
 
@@ -18,7 +22,9 @@ import yaml
 
 BLOCK = re.compile(r"(?m)^(?=### K-)")
 TESTED = re.compile(r"(?m)^\*\*Tested by:\*\*(.*)$")
-REF = re.compile(r"\b(formation|strategy) ([a-z0-9_]+)")
+REF = re.compile(r"\b(formation|strategy|test|audit) (test_\w+|A-\d+|[a-z0-9_]+)")
+KIND_OK = {"formation": lambda n: not n.startswith(("test_", "A-")), "strategy": lambda n: not n.startswith(("test_", "A-")),
+           "test": lambda n: n.startswith("test_"), "audit": lambda n: n.startswith("A-")}
 SKIP = {"README.md", "compendium.md", "failed.md"}
 
 
@@ -36,13 +42,36 @@ def _strategy(root: Path, fam: str) -> str | None:
     return "archived" if (root / "strategies" / "archive" / fam).is_dir() else None
 
 
+def _test(root: Path, name: str) -> str | None:
+    """'applied' when a unit test of that name exists (CI runs every test on every push)."""
+    pat = re.compile(rf"(?m)^def {re.escape(name)}\(")
+    for f in (root / "tests").rglob("test_*.py"):
+        if pat.search(f.read_text(encoding="utf-8", errors="ignore")):
+            return "applied"
+    return None
+
+
+def _audit(root: Path, aid: str) -> str | None:
+    """The tools audit item's state: 'done' (a done line in its History), 'open' (a row in its table), None."""
+    p = root / "research" / "TOOLS_AUDIT.md"
+    if not p.exists():
+        return None
+    text = p.read_text(encoding="utf-8")
+    if re.search(rf"(?m)^- [0-9-]+ · (?:[A-Z0-9-]+, )*{re.escape(aid)}\b[^\n]*?· done", text):
+        return "done"
+    return "open" if re.search(rf"(?m)^\| {re.escape(aid)} \|", text) else None
+
+
+STATE = {"formation": _formation, "strategy": _strategy, "test": _test, "audit": _audit}
+
+
 def _rules(text: str) -> list[tuple[str, str]]:
     return [(b.splitlines()[0][4:].strip(), b) for b in BLOCK.split(text)[1:]]
 
 
 def check(root: Path) -> dict[str, list[str]]:
     root = Path(root)
-    out: dict[str, list[str]] = {"missing": [], "prove": [], "fail": [], "stale": [], "build": []}
+    out: dict[str, list[str]] = {"missing": [], "prove": [], "fail": [], "stale": [], "build": [], "test": []}
 
     def states(title: str, block: str) -> list[str] | None:
         m = TESTED.search(block)
@@ -52,16 +81,18 @@ def check(root: Path) -> dict[str, list[str]]:
         if "being built" in m[1]:
             out["build"].append(title)
             return None
-        refs = REF.findall(m[1])
+        refs = [(k, n) for k, n in REF.findall(m[1]) if KIND_OK[k](n)]
         if not refs:
             out["missing"].append(f"{title}: Tested by names no formation or strategy")
             return None
-        st = []
+        st, named = [], []
         for kind, name in refs:
-            s = _formation(root, name) if kind == "formation" else _strategy(root, name)
+            s = STATE[kind](root, name)
             if s is None:
                 out["missing"].append(f"{title}: {kind} {name} doesn't exist")
             st.append(s or "missing")
+            named.append(f"{kind} {name} ({s or 'missing'})")
+        states.named = named
         return st
 
     for f in sorted((root / "knowledge").glob("*.md")):
@@ -75,6 +106,8 @@ def check(root: Path) -> dict[str, list[str]]:
                 out["prove"].append(f"{title} ({f.name})")
             elif all(s in ("rejected", "archived") for s in st):
                 out["fail"].append(f"{title} ({f.name})")
+            elif "missing" not in st:                                # a missing test is reported as missing
+                out["test"].append(f"{title} · {', '.join(states.named)} ({f.name})")
     comp = root / "knowledge" / "compendium.md"
     if comp.exists():
         text = comp.read_text(encoding="utf-8")

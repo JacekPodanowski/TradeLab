@@ -10,10 +10,12 @@ improvements feed it. Every run moves at least one candidate strategy forward (b
 trade on 5 and 10 years after costs), **but cost-fragile**: at 7 points of slippage a fill it loses (audit A-25);
 its break-even slippage is being measured. 9 textbook families and 23 formations failed and are archived
 (knowledge/failed.md). Under test: london_breakout_au (paused), btc_night_drift, xauusd_asia_drift, fx_post_fix_drift, us_open_orb, xtiusd_pit_orb,
-nas100_orb_retrace, sr_trend_bounce (new: levels and trend, direction 1) and 17 formations (31 archived).
+nas100_orb_retrace, sr_trend_bounce (new: levels and trend, direction 1), xauusd_london_continuation (new 2026-10-06)
+and 17 formations (31 archived). Every family's direction faces a random-direction placebo (A-26, jobs sent).
 
 ## Last run
 
+- 2026-10-06 ~06:30 UTC · owner session (not the routine) · **the free inbox read: 11 results** (repos, placebo, levels), sources checked (16 repos exist; Aliipou/backtest-audit has no licence). Built **the random-direction placebo** (audit A-26: `job: placebo`, `strategy.invert.flip`, `evidence.stats.direction_placebo`) and sent placebo-orb (index_orb, nas100_orb_retrace, 5Y/10Y) and placebo-others (6 families, 5Y). Built **xauusd_london_continuation** (Task 3; tsmom-backtest, MIT). Knowledge: K-gold-003/004 new, K-liquidity-002/004 sources, 3 archived formations' rules moved to failed.md. Audit A-27 (the evolver's search robustness). Next: the placebo answers (T-57), the new family's backfill.
 - 2026-10-06 00:07 UTC · Lab online until 18:10 UTC (results since the last run) · **index_orb loses at 7 points
   of NAS100 slippage** (5Y −0.13R ±0.105 on 868, 10Y −0.29R ±0.07 on 1,687); the 3-point job was refused by old
   code, so jobs at 2, 3 and 5 points are sent. Found why the Trader's 6.8 points may overstate: slippage was
@@ -33,18 +35,18 @@ nas100_orb_retrace, sr_trend_bounce (new: levels and trend, direction 1) and 17 
 - **Levels and trend (direction 1, sent 2026-10-06):** the filter jobs levels-trend-filters-orb and
   levels-trend-filters-others → results/jobs/; the formations sr_multi_touch_bounce and
   structure_bos_with_daily_trend → their verdicts; sr_trend_bounce's backfill (14 tracks) → results/BACKFILL.md;
-  the 6 level and trend topics (top of research/topics.yaml) → research/inbox/free/.
+  3 of the 6 level and trend topics are back and read (2026-10-06, T-56); trend-detection-market-structure,
+  multi-timeframe-trend-alignment-evidence and sr-levels-as-trade-filters → research/inbox/free/.
 - **index_orb's break-even slippage** (A-25): jobs index-orb-slippage-2, -3 and -5 (5Y and 10Y; sent 2026-10-06;
   -7 read: it loses) → results/jobs/. If it breaks even below ~3 points, index_orb's live slippage decides it:
   the Trader's `drift` + `slippage` after the T-53 rebuild.
 - **The evolver's grid searches** (search.grid_points 5, 2026-10-06): every family is searched again → results/EVOLVER.md.
+- **The random-direction placebo** (audit A-26, sent 2026-10-06): jobs placebo-orb and placebo-others → results/jobs/ (TODO T-57). A family below its placebo gets no rescue by filters or sweeps.
+- **xauusd_london_continuation** (new 2026-10-06, XAUUSD and BTCUSD M5) → its backfill, 1Y to 10Y.
 - Formation **ny_sweep_london_range_reversal** (new 2026-10-06) → the Formationer's verdict.
 - The first backtests of btc_night_drift, xauusd_asia_drift and fx_post_fix_drift on 5Y and 10Y, and the
   Formationer's verdicts on the 16 open formations.
 - The backfill of us_open_orb, xtiusd_pit_orb (queued 16:33) and nas100_orb_retrace (new 16:35): 1Y, 3Y, then 5Y/10Y.
-- Back, waiting for review in research/inbox/free/ (topics removed 2026-10-06): github-gold-fx-intraday-repos,
-  github-placebo-and-plateau-code, validatedstrategies-orb-placebo, repo-purged-cv, repo-backtest-overfit,
-  repo-backtest-audit, repo-triple-barrier-meta-labeling.
 - The 16 `repo-*` topics (the owner's repo list, research/REPOS.md): one agent at a time, so they come back over
   a day or two; review what arrived each run.
 
@@ -60,6 +62,8 @@ nas100_orb_retrace, sr_trend_bounce (new: levels and trend, direction 1) and 17 
    · 2026-10-06: github-session-open-repos read (5 repos, none with costs and enough trades: dropped; nothing new
    beyond nas100_orb_retrace); LiquiditySweep built as formation ny_sweep_london_range_reversal (both sides,
    NAS100/XAUUSD/EURUSD M5); 3 GitHub topics still queued.
+   · 2026-10-06: 7 repo/GitHub results read (REPOS.md): taking purgedcv and overfit-detector (A-27) and
+   tsmom-backtest (xauusd_london_continuation); the rest methods only or dropped. 9 `repo-*` topics still queued.
    **Next task: the owner's 57-repo list** (2026-10-05, research/REPOS.md, the register). Piece by piece:
    the free agents scan every repo (16 `repo-*` topics: one per valuable repo, the small ones grouped, each
    answered in a fixed short form so the review stays cheap); each run the Manager reads the answers that came
@@ -94,7 +98,10 @@ nas100_orb_retrace, sr_trend_bounce (new: levels and trend, direction 1) and 17 
      as filters). Candidates: other level types (prior day and week high/low, round numbers), zone width,
      broken-level handling, a zigzag or efficiency-ratio trend. Each one tested as a new formation or filter
      job before it goes into a strategy.
-   - Next: read B and C as they come back; D after its 3Y backfill; E as the topics return.
+   - Next: read B and C as they come back; D after its 3Y backfill; E as the topics return. · 2026-10-06: 3 topics
+     back (T-56 holds them): first touches of structural levels and round numbers are no better than placebo
+     levels (Krüger 2026, 15 markets); touch count and youth are the claim worth testing (Chung & Bellotti,
+     Garzarelli); v2 candidates: a close-confirmed break, flip and expiry, a double-touch strength score.
 2. **Fibonacci retracements and extensions.** Do 38.2 / 50 / 61.8% retracements of a measured swing hold more
    than other levels on our symbols? A formation first; worth a strategy only if it beats a random level.
    (The swing points can now come from `structure`'s last_high / last_low.)
@@ -106,7 +113,7 @@ nas100_orb_retrace, sr_trend_bounce (new: levels and trend, direction 1) and 17 
    XAUUSD). Use research jobs (control/jobs/) for sweeps.
 5. **Low-turnover designs.** Costs killed the textbook families: fewer, larger moves (daily and H4 swing
    setups, wider targets), and strategies that skip the expensive hours (rollover, news minutes).
-6. **Build tests for the knowledge rules** (below): one or two a run.
+6. **Read the new knowledge tests** as they come back (`tradelab knowledge check`): a confirmed rule moves to the compendium and is built on; a failed one leaves.
 7. **Evolve the evolver.** Its first passes found nothing to keep (36 searches, ~2,600 backtests, best +0.14R
    under a +0.15R bar, then +0.10R). Find out why and make it useful: research how professionals search
    strategy variants (walk-forward optimisation, parameter-stability plateaus, combinatorial purged
@@ -126,9 +133,11 @@ nas100_orb_retrace, sr_trend_bounce (new: levels and trend, direction 1) and 17 
    exits), nas100_down_week_long and double_bottom_top if they still show an edge in R; archive what
    `tradelab archive suggest` lists (rejected, and `watch_formations`: inconclusive on the full period) unless
    another symbol, timeframe or session is a specific fix. New: pwh_pwl_sweep_reversal_eurusd (EURUSD only).
-1. **A random-direction placebo** (audit A-26): N seeded runs of a family with the direction drawn at random at the
-   same entries; the real result's rank is its p-value. Medium: an engine option + a job kind `placebo`. Waits
-   for github-placebo-and-plateau-code for the method.
+1. **The evolver's search, scored for overfitting** (audit A-27, free inbox 2026-10-06): a plateau score on the
+   finalist (the mean of its grid neighbours over its own result, ≥ 0.7; CyberTraderX/overfit-detector, MIT) and
+   the in-sample/out-of-sample rank agreement of the whole grid (Spearman ≥ 0.5), then combinatorial purged
+   cross-validation in place of the 3 walk-forward folds (eslazarev/purged-cross-validation, MIT). TODO T-58, T-59.
+   (The random-direction placebo, A-26: built 2026-10-06, Done.)
 2. **The evolver searches wider** (strategy-variant-search-methods read 2026-10-05): a coarse grid over every
    `tune` value (not ±1 step); pick the optimum of the smoothed surface (bandwidth ≈ 0.06 of the axis), not the
    raw best; judge by the stitched out-of-sample t-statistic (not walk-forward efficiency); at most 1 free
@@ -148,36 +157,19 @@ nas100_orb_retrace, sr_trend_bounce (new: levels and trend, direction 1) and 17 
 5. **Families stuck in the backfill:** btc_night_drift and fx_post_fix_drift never get 5Y/10Y (3Y not
    promising) and never meet the archive rule (3Y interval touches 0): decide them by hand or add a rule.
 
-## Knowledge rules waiting for a test (Task 2, step 4)
+## Knowledge rules and their tests
 
-Each needs a formation or a strategy that tests it (knowledge/README.md); the cost rules may become one
-formation that checks our cost model's assumptions against the bars.
-
-- K-algo-003 · Closing auctions and leveraged ETFs push in the direction of the day into the close
-- K-algo-005 · Triggered stops cascade: breaks through stop clusters run further than normal moves
-- K-algo-006 · Managed-futures (CTA) returns are mostly 1-12-month trend following
-- K-costs-001 · The fill is the next price, not the signal bar's close
-- K-costs-002 · Published raw spreads are a floor, not an average
-- K-costs-003 · Spreads and slippage jump exactly when breakouts fire
-- K-costs-004 · Short targets need a big edge: cost over 20-25% of the target is a warning
-- K-costs-005 · Holding overnight costs swap, three times on Wednesdays
-- K-crypto-002 · Bitcoin trends over 1-4 weeks
-- K-fx-002 · Risk-off unwinds carry trades: the yen jumps
-- K-indices-001 · Trend profits come overnight, reversal profits intraday
-- K-indices-002 · The pre-FOMC drift has faded since publication
-- K-liquidity-003 · EUR and GBP are thin in Asian hours; that is where flash crashes happen
-- K-sessions-002 · The FX day ends at 17:00 New York
-- K-sessions-004 · Scheduled US releases spike volatility (direction rejected 2026-10-05; needs a range claim)
-- K-sessions-003 · For two to three weeks a year, London and New York are one hour closer
-- K-trends-001 · 1-12-month moves tend to continue (time-series momentum)
-- K-trends-004 · Short horizons reverse, medium horizons continue
-- K-trends-005 · Trend following crashes after a fall plus a volatility spike
-- K-volatility-001 · Volatility clusters and changes slowly
-- K-volatility-002 · Intraday volatility is U-shaped
-- K-volatility-004 · Index volatility rises after falls; gold's after rises
+Every rule in knowledge/ has a test since 2026-10-06 (owner session): 6 new tests built (formations
+pdh_pdl_break_continuation, btc_20d_momentum, trend_crash_rebound; strategies tsmom_12m, nas100_overnight_drift,
+nas100_close_momentum), the tool facts tied to the unit test or audit item that applies them, 8 untestable rules
+moved out (research/dropped.jsonl). `tradelab knowledge check` lists every rule under test with its tests' state;
+a new rule gets its test in the same run (MANAGER.md task 2, step 5).
 
 ## Done
 
+- 2026-10-06 · The random-direction placebo (audit A-26, owner session): `job: placebo` pairs each trade with the
+  same signal traded the other way at the same distances and draws the direction at random (p ≤ 0.05 = beats
+  a coin); jobs for every family sent.
 - 2026-10-06 · Level and trend detectors (direction 1 A, owner): `sr_levels` and `structure` in the engine;
   the filter job kind (`job: filter`: +kept / -removed beside the base); sr_trend_bounce, 2 formations, 2 jobs;
   the harvester runs topics in topics.yaml's order (top first).

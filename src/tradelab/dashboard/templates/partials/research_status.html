@@ -4,6 +4,18 @@
   <div class="rs-why">{{ st.reason }}{% if st.next_change_local %} · {{ "stops" if st.on else "resumes" }} {{ st.next_change_local }}{% endif %}</div>
   {% if worker_stale %}
   <div class="rs-job warn">The research worker isn't reporting{% if worker %} (last seen {{ worker.updated_at | daytime }} UTC){% endif %}. Is the <span class="num">research</span> service running?</div>
+  {% elif worker.lanes %}
+  <div class="rs-job rs-lanes">
+    <div class="rs-cores muted">Cores: <span class="num">{{ worker.cores.in_use }} of {{ worker.cores.limit }}</span> in use</div>
+    {% for name, l in worker.lanes.items() %}
+    <div class="rs-lane"><span class="rs-lname">{{ name }}</span>
+      {% if l.current_job %}{% set p = (l.current_job.progress or 0) * 100 %}
+      <span class="rs-ljob">{{ l.current_job.title }}{% if l.cores > 1 %} <span class="chip acc">{{ l.cores }} cores</span>{% endif %}</span>
+      <span class="num">{{ "%.0f" | format(p) }}%</span>
+      {% else %}<span class="rs-ljob muted">{{ "paused" if not st.on else "idle" }}</span><span></span>{% endif %}
+    </div>
+    {% endfor %}
+  </div>
   {% elif worker.current_job %}
   {% set p = (worker.current_job.progress or 0) * 100 %}
   <div class="rs-job"><div>{{ worker.current_job.title }}</div>

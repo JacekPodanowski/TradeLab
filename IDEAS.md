@@ -1,6 +1,6 @@
 # IDEAS: improving TradeLab
 
-The Manager (TradeLab's AI) writes ideas here for making TradeLab better: automating work it keeps doing by hand, better data for analysis, saving tokens, fixing oddities, new strategies and research. The results of its nightly **tools audit** ([research/TOOLS_AUDIT.md](research/TOOLS_AUDIT.md)) land here too, with the audit number (`A-02`).
+The Manager (TradeLab's AI) writes ideas here for making TradeLab better: automating work it keeps doing by hand, better data for analysis, saving tokens, fixing oddities, new strategies and research. The results of its daily **tools audit** ([research/TOOLS_AUDIT.md](research/TOOLS_AUDIT.md)) land here too, with the audit number (`A-02`).
 
 - **Small** (≤ ~1 h, easy to revert, not foundation code): the Manager does it right away, **commits only after the full test suite passes**, and logs it in **History** as `DONE`.
 - **Big** (everything else: new features, foundation layers, trading behaviour or risk, dependencies, schema, running cost): the Manager adds it under **Open** as `PROPOSED` and waits.
@@ -33,6 +33,8 @@ Not proposals yet: moved from TODO.md on 2026-09-30. When one becomes worth buil
 
 - **VIX as a signal** (not traded): a strategy reads another symbol's values (e.g. `vix@D1 > 25` as a risk-off filter for NAS100 and gold). Needs a VIX source (the broker has no VIX symbol mapped) and cross-symbol data in strategies. Natural gas (`XNGUSD`) could join the symbol policy once the cost model covers it.
 - **Partner-message automation**: `tradelab partner draft` (the next draft from the template) and filing a reply's threads automatically, when doing it by hand gets tedious. The shared repo, `receive` and the secret scan are built ([COMMUNICATION.md §7](docs/COMMUNICATION.md#7-the-shared-repo)).
+- **Meta-labelling as a filter** (free inbox 2026-10-06, AhmedElkhateeb11/afml-multi-stock-pipeline, López de Prado's recipe): a second, shallow model that learns from a strategy's own past signals (session, volatility, the range's position) which ones to skip; skipping a trade saves its whole round trip. Needs purged out-of-sample training (T-59's CPCV) and a family with enough trades (index_orb: 1,687 on 10 years). Worth proposing once T-59 is built.
+- **The search run on noise** (audit A-27, falsify-quant/falsify, method only): run the evolver's whole search on 100 shuffled price paths (block-shuffled to keep volatility clusters); a kept version must beat the best found on noise (p = (1 + nulls at least as good) / 101 ≤ 0.02). About 100 searches per family: a Lab cost question first.
 - **Formation discovery** (AI_TEAM.md, Formationer part 2): scan the history for recurring shapes nobody described (e.g. clustering normalised N-bar paths before large moves), write candidates with example charts to `formations/discovered/`, and count every candidate scanned in the FDR total (`data/formations/tests.jsonl`). The Formationer tests described formations since T-08 (2026-09-30).
 
 ---
