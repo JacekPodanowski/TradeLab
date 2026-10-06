@@ -1,5 +1,6 @@
 # Tools audit A-25: the Trader recorded 6.8 points of NAS100 slippage on 13 fills, 13.6x the model's 0.5.
-# Does index_orb's proven edge survive 3 points a fill (market entry and stop exit each)? Manager 2026-10-05.
+# At 7 points a fill index_orb loses (5Y -0.13R, 10Y -0.29R; results/jobs/index-orb-slippage-7.md). Where is its
+# break-even? This job: 3 points a fill (market entry and stop exit each). Manager 2026-10-06.
 job: backtest
 question: "Does index_orb's +0.15R a trade on NAS100 survive 3 points of slippage a fill instead of 0.5?"
 strategies: [index_orb@v1]

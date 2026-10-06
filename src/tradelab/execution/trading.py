@@ -47,6 +47,7 @@ SIDE = {"long": "buy", "short": "sell"}
 SIGN = {"long": 1, "short": -1}
 RATE_LIMITED = "BLOCKED_PAYLOAD_TYPE"   # cTrader: "You are being rate limited"
 RATE_PAUSE_S = 2.0
+FRESH_QUOTE_S = 1.0                 # a market order older than this prices from a new quote (tools audit A-25)
 NEAR_LEVEL = 0.25                   # an exit this close to SL/TP (x the initial risk) counts as that level
 
 
@@ -280,6 +281,13 @@ class Trading:
             await self._replace_pending(x.key, s.side)    # a new signal replaces the side's waiting order
             if reached(s.side, spec["type"], price, quote.bid, quote.ask):
                 spec = None                               # already there: the backtester fills at the next open; here at market
+        timing = {}
+        if not spec:                                      # a market order: its slippage is measured from a quote taken
+            q0 = quote                                    # now, not the bar close's (A-25: the open moves in seconds)
+            quote = await self._fresh_quote(x.symbol, quote)
+            side_px = (lambda q: q.ask) if sgn > 0 else (lambda q: q.bid)
+            timing = {"quote_age_s": round(time.time() - quote.time.timestamp(), 2),
+                      "drift": sgn * (side_px(quote) - side_px(q0))}   # what the delay since the bar close cost
         entry = price if spec else (quote.ask if sgn > 0 else quote.bid)
         if not sgn * (entry - s.sl) > 0:
             return "SL_PASSED", {"price": entry}
@@ -318,7 +326,7 @@ class Trading:
         self.store.add("order", {"key": x.key, "symbol": x.symbol, "side": s.side, "lots": sz.lots, "sl": sl, "tp": tp,
                                  "client_id": cid, "ok": res.ok, "code": res.code, "message": res.message[:300],
                                  "latency_ms": res.latency_ms, "bid": quote.bid, "ask": quote.ask, "price": res.price,
-                                 "slippage": slip}, ref=res.position_id)
+                                 "slippage": slip, **timing}, ref=res.position_id)
         if not res.ok:
             return f"ORDER_{res.code or 'FAILED'}", {"message": res.message[:200]}
         fill = res.price if res.price is not None else entry
@@ -490,6 +498,18 @@ class Trading:
     async def _quote(self, symbol: str):
         if symbol not in self._quotes:
             self._quotes[symbol] = await self.rt.broker.quote(symbol)
+        return self._quotes[symbol]
+
+    async def _fresh_quote(self, symbol: str, quote):
+        """The quote again when the bar close's one is over FRESH_QUOTE_S old (the old one if the broker fails)."""
+        if time.time() - quote.time.timestamp() <= FRESH_QUOTE_S:
+            return quote
+        try:
+            self._quotes[symbol] = await self.rt.broker.quote(symbol)
+        except BrokerError as e:
+            if e.code in ("DISCONNECTED", "CONNECT_FAILED"):
+                raise
+            return quote
         return self._quotes[symbol]
 
     async def _to_account(self, symbol: str) -> float | None:

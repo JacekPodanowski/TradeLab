@@ -300,6 +300,26 @@ def test_a_rate_limited_track_waits_and_tries_again(tmp_path, monkeypatch):
     assert sim.placed and "TRACK_ERROR" not in [r["code"] for r in rows(rt, "event")]
 
 
+def test_a_market_order_prices_from_a_fresh_quote_and_records_the_drift(tmp_path):
+    from tradelab.broker.base import Quote
+    sim = SimBroker()
+    rt = make_trader(tmp_path, sim)
+    real, calls = sim.quote, []
+
+    async def stale_then_fresh(logical):              # the bar close's quote is 10 s old and 0.001 lower
+        q = await real(logical)
+        calls.append(logical)
+        if len(calls) == 1:
+            return Quote(logical, q.bid - 0.001, q.ask - 0.001, datetime.fromtimestamp(time.time() - 10, UTC))
+        return q
+    sim.quote = stale_then_fresh
+    tick(rt, sim, next_minute())
+    assert len(sim.placed) == 1 and len(calls) >= 2
+    (order,) = rows(rt, "order")
+    assert order["drift"] == pytest.approx(0.001) and order["quote_age_s"] < 1
+    assert order["slippage"] == pytest.approx(order["price"] - order["ask"])
+
+
 def test_standby_refuses_new_trades_but_keeps_managing(tmp_path):
     sim = SimBroker()
     rt = make_trader(tmp_path, sim)

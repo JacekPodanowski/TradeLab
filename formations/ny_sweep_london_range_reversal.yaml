@@ -1,0 +1,32 @@
+formation: "1"
+id: ny_sweep_london_range_reversal
+name: New York sweeps the London range, breaks structure back, and reverses
+kind: reversal
+source:
+  type: lead
+  ref: "JamesRPowell/LiquiditySweep (GitHub), a London-low sweep state machine on NQ, ES, YM, RTY, GC, EURUSD"
+  link: https://github.com/JamesRPowell/LiquiditySweep
+  summary: >
+    Fixed UTC sessions (London 08:00-14:00, New York 14:00-18:00): New York trades below the London low, then
+    a 5-minute close above a swing high (a break of structure) starts a long to the London high. Test-period
+    Sharpe beat buy-and-hold on all six markets, but on only 60 days of M5, no costs and no stop; the four
+    US indices are correlated. Long-only in the source; mirrored here for the London high. Free inbox
+    git-repos-auto-trading-scan, reviewed 2026-10-05 (PLAN direction 0).
+description: >
+  In New York's first four hours (14:00-18:00 UTC) a bar of the last hour traded beyond the completed London
+  range (08:00-14:00 UTC), and this bar closes back inside it and beyond the highest high (lowest low) of the
+  $swing bars before it: the sweep failed and structure broke back. The claim: the move continues toward the
+  London range's other side.
+market: {symbols: [NAS100, XAUUSD, EURUSD], timeframes: [M5]}
+session: {timezone: UTC, windows: [["14:00", "18:00"]]}
+params: {lookback: 12, swing: 6}
+indicators:
+  atr:    {fn: atr, length: 14}
+  london: {fn: session_range, start: "08:00", end: "14:00"}
+  hh:     {fn: highest, source: high, length: $swing}
+  ll:     {fn: lowest, source: low, length: $swing}
+detect:
+  long:  "london.complete and lowest(low, $lookback) < london.low and close > london.low and close > hh[1]"
+  short: "london.complete and highest(high, $lookback) > london.high and close < london.high and close < ll[1]"
+claim: {horizon: "3h", direction: with, move_atr: 2.0}
+status: untested

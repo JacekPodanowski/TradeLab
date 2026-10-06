@@ -9,12 +9,13 @@
              continuous run splits exactly like separate runs would (`from_cell`), else it is backtested
     screen   with enough candidates, successive halving (screen.evolver): every candidate on the first part of
              IS, the best 1/eta go on to the full IS; the rest count as tests that can't be findings
-    candidates  every single change inside `evolution` (an optional filter on, a tune param ±1 step) on IS;
+    candidates  every single change inside `evolution` (an optional filter on, a tune param ±1 step, then its
+             coarse grid: `search.grid_points` values over its whole range) on IS;
              each is a variant tried: a trial in the evidence ledger (pool evolver:<family>) and a row in the
              registry. A finding passes decide.evolver_finding: d ≥ min_effect_r vs the parent on the same
              days, ≥ min_trade_ratio of its trades, and online FDR (LORD++) over every variant ever tried
     combo    the best two findings together (when max_changes_per_version allows 2), also a variant tried
-    neighbours  decide.evolver_neighbours: a tuned value's neighbours (±1 step) must be positive too
+    neighbours  decide.evolver_neighbours: a tuned value's neighbours (±1 step, both sides) must be positive too
     OOS      decide.evolver_oos: parent vs the one finalist, E better by min_e_improvement, enough trades,
              drawdown at most max_dd_worsening worse, on the pooled OOS trades and in at least 2 of the 3 folds
              (every fold's test is a row in the registry)
@@ -82,6 +83,7 @@ class Evolver:
         self._backtest = backtest_fn
         self.cache = cache
         self.ledger = Ledger(self.data)
+        self.grid_points = int((self.cfg.get("search") or {}).get("grid_points") or 0)
 
     def g(self, name: str):
         """A gate of control/evidence.yaml (docs/EVIDENCE.md), recording to this data's ledger."""
@@ -194,6 +196,8 @@ class Evolver:
             if not V.candidates(doc):
                 continue                                    # frozen: nothing the evolver may change
             key = f"{fam}@v{parent}|{win['start'][:10]}|costs_v{COSTS_V}|ev{EVIDENCE_V}"   # new costs or rules: search again
+            if self.grid_points >= 2:
+                key += f"|g{self.grid_points}"              # a wider search: every family again
             done = (st.get("done") or {}).get(fam) or {}
             if done.get("key") == key:
                 continue
@@ -529,7 +533,7 @@ class Evolver:
         for sym, tf in s["tracks"]:
             res = self.store.run(s["results"].get(f"P|{sym}|{tf}|is") or "")
             s["symbols"][sym] = s["symbols"].get(sym, 0) + len((res or {}).get("trades") or [])
-        cands = V.order(V.candidates(doc) + V.drops(doc, s["tracks"], s["fit"]), self.findings_for(s["parent"]), doc)
+        cands = V.order(V.candidates(doc, self.grid_points) + V.drops(doc, s["tracks"], s["fit"]), self.findings_for(s["parent"]), doc)
         scr = self.g("screen.evolver")
         if len(cands) >= int(scr.param("halving", "min_candidates", 5)):
             w = s["window"]
@@ -659,11 +663,11 @@ class Evolver:
             if not c["path"].startswith("params."):
                 continue
             name = c["path"].split(".", 1)[1]
-            k = 1 if self._order(doc, name, c["to"]) > self._order(doc, name, c["from"]) else -1
-            far = V.neighbour(doc, name, c["to"], k)
-            if far is not None:
-                n += 1
-                self._add(s, f"N{n}", fin[:i] + [{**c, "to": far}] + fin[i + 1:], "neighbour")
+            for k in (-1, 1):                               # both sides of the new value; the parent's own
+                far = V.neighbour(doc, name, c["to"], k)     # value is known (a ±1 step's near side)
+                if far is not None and far != c["from"]:
+                    n += 1
+                    self._add(s, f"N{n}", fin[:i] + [{**c, "to": far}] + fin[i + 1:], "neighbour")
         s["stage"] = "neighbours"
         return f"evolver: {s['id']} finalist {V.label(fin)} (d {_r(s['variants'][ok[0]]['d'])}R); {n} neighbours queued"
 
