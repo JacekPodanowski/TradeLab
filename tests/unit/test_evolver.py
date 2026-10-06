@@ -56,6 +56,7 @@ def set_workers(root: Path, n: int) -> None:
     p = root / "control" / "evolution.yaml"
     cfg = yaml.safe_load(p.read_text(encoding="utf-8"))
     cfg["parallel"] = {"workers": n}
+    cfg["search"] = {"grid_points": 0}                          # ... and the ±1 search (the grid has its own tests)
     cfg.setdefault("validation", {})["history_months"] = 36     # these tests pin the T-15 window (the repo may tune it)
     p.write_text(yaml.safe_dump(cfg, sort_keys=False), encoding="utf-8")
 
@@ -314,6 +315,18 @@ def test_candidates_stay_inside_the_evolution_block():
         V.apply(doc, [{"path": "params.adx_min", "from": 20, "to": 25}])      # a param without a tune range
     frozen = {k: v for k, v in doc.items() if k != "evolution"}
     assert V.candidates(frozen) == []
+
+
+def test_the_coarse_grid_spreads_over_the_whole_range_nearest_first():
+    doc = yaml.safe_load((ROOT / "strategies" / "index_orb" / "v1.tsf.yaml").read_text(encoding="utf-8"))
+    assert V.grid(doc, "min_bar_atr", 5) == [0.0, 0.05, 0.1, 0.15, 0.2]
+    assert V.grid(doc, "rr", 3) == [2, 3, 5, 10]                    # a choices list: every choice
+    assert V.grid(doc, "min_bar_atr", 0) == []
+    plain = [c[0]["to"] for c in V.candidates(doc) if c[0]["path"] == "params.min_bar_atr"]
+    wide = [c[0]["to"] for c in V.candidates(doc, 5) if c[0]["path"] == "params.min_bar_atr"]
+    assert plain == [0.025, 0.075] and wide == [0.025, 0.075, 0.0, 0.1, 0.15, 0.2]   # ±1 first, then by distance
+    rr = [c[0]["to"] for c in V.candidates(doc, 5) if c[0]["path"] == "params.rr"]
+    assert rr == [5, 3, 2] and len({V.fingerprint(c) for c in V.candidates(doc, 5)}) == len(V.candidates(doc, 5))
 
 
 def test_a_switched_on_filter_compiles():

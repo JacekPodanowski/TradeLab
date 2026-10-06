@@ -4,31 +4,39 @@ The Manager's own file (MANAGER.md): where the app is going, what is being resea
 waits for the Lab. Kept short and current; finished directions leave with one line in Done.
 
 **Goal:** strategies that make the most profit after costs, proven on our data (knowledge/README.md: Proven).
-**Where we stand (2026-10-05):** one proven edge, index_orb (NAS100 opening-range breakout: +0.14 to +0.15R a
-trade on 5 and 10 years after costs). 9 textbook families and 23 formations failed and are archived
+**Where we stand (2026-10-06):** one proven edge, index_orb (NAS100 opening-range breakout: +0.14 to +0.15R a
+trade on 5 and 10 years after costs), **but cost-fragile**: at 7 points of slippage a fill it loses (audit A-25);
+its break-even slippage is being measured. 9 textbook families and 23 formations failed and are archived
 (knowledge/failed.md). Under test: london_breakout_au (paused), btc_night_drift, xauusd_asia_drift, fx_post_fix_drift, us_open_orb, xtiusd_pit_orb,
 nas100_orb_retrace and 16 formations (25 archived).
 
 ## Last run
 
+- 2026-10-06 00:07 UTC · Lab online until 18:10 UTC (results since the last run) · **index_orb loses at 7 points
+  of NAS100 slippage** (5Y −0.13R ±0.105 on 868, 10Y −0.29R ±0.07 on 1,687); the 3-point job was refused by old
+  code, so jobs at 2, 3 and 5 points are sent. Found why the Trader's 6.8 points may overstate: slippage was
+  measured from a quote seconds old; fixed (fresh quote, `drift` and `quote_age_s` recorded; T-53 rebuild). Built
+  the evolver's coarse grid (improvement 2, first half) and formation ny_sweep_london_range_reversal (direction 0).
+  Inbox: 2 new files reviewed (5 items dropped, placebo references to A-26), 5 old ones deleted. Next: the
+  slippage break-even, the grid searches, the new formation's verdict.
 - 2026-10-05 16:35 UTC · Lab online (last `lab:` 16:23 UTC) · the owner's finding first: the GitHub repo scan
   reviewed, **GitHub repos are direction 0** and the 4 new topics ask for repos (the rule text waits for the owner:
   the routine can't edit MANAGER.md/CLAUDE.md). Archived 2 rejected formations (NFP continuation, WTI Friday).
   The 4 other inbox files reviewed: built **nas100_orb_retrace**; audit A-26 (placebo). Built the **cost stress
   for research jobs** (A-25) and sent index-orb-slippage-3 / -7. Fixed the tests main had broken (4). Next: read the
   slippage jobs, the new families' backfill, the 4 GitHub topics.
-- 2026-10-05 ~15:30 UTC (labelled 18:07) · the first routine run: london_breakout_au paused, us_open_orb and
-  xtiusd_pit_orb built, audit A-25, 4 topics (all read 16:35).
 
 ## Waiting for the Lab
 
-- **index_orb under slippage stress** (A-25): jobs index-orb-slippage-3 and -7 (5Y and 10Y at 3 and 7 points a
-  fill, model 0.5) → results/jobs/. If the Lab refused them as "unknown keys: costs", it ran old code: edit the
-  files (any change) so they run again.
+- **index_orb's break-even slippage** (A-25): jobs index-orb-slippage-2, -3 and -5 (5Y and 10Y; sent 2026-10-06;
+  -7 read: it loses) → results/jobs/. If it breaks even below ~3 points, index_orb's live slippage decides it:
+  the Trader's `drift` + `slippage` after the T-53 rebuild.
+- **The evolver's grid searches** (search.grid_points 5, 2026-10-06): every family is searched again → results/EVOLVER.md.
+- Formation **ny_sweep_london_range_reversal** (new 2026-10-06) → the Formationer's verdict.
 - The first backtests of btc_night_drift, xauusd_asia_drift and fx_post_fix_drift on 5Y and 10Y, and the
   Formationer's verdicts on the 16 open formations.
 - The backfill of us_open_orb, xtiusd_pit_orb (queued 16:33) and nas100_orb_retrace (new 16:35): 1Y, 3Y, then 5Y/10Y.
-- The 4 GitHub topics: github-session-open-repos, github-gold-fx-intraday-repos, github-placebo-and-plateau-code,
+- 3 GitHub topics: github-gold-fx-intraday-repos (running), github-placebo-and-plateau-code,
   validatedstrategies-orb-placebo (research/topics.yaml).
 
 ## Directions (pick the top one that isn't waiting; one at a time)
@@ -40,6 +48,9 @@ nas100_orb_retrace and 16 formations (25 archived).
    a repo's numbers are a lead, our backtest decides. · 2026-10-05: the first scan read (nq-intraday-breakout,
    zarattini-2023-orb-qqq, nas-orb-backtester → nas100_orb_retrace; LiquiditySweep → a formation candidate:
    NY sweeps the same day's London low, a 5-min break of structure, long to the London high); 4 topics sent.
+   · 2026-10-06: github-session-open-repos read (5 repos, none with costs and enough trades: dropped; nothing new
+   beyond nas100_orb_retrace); LiquiditySweep built as formation ny_sweep_london_range_reversal (both sides,
+   NAS100/XAUUSD/EURUSD M5); 3 GitHub topics still queued.
 1. **Support and resistance levels.** · 2026-10-05: the first results are weak (Osler's 1996-98 levels, practitioner
    heuristics, an unfound "reach" table); the testable lead is Chung & Bellotti (arXiv 2101.07410): bounce
    chance rises with prior touches and fades with age. Needs a level indicator (swing levels with a touch count
@@ -77,14 +88,17 @@ nas100_orb_retrace and 16 formations (25 archived).
 2. **The evolver searches wider** (strategy-variant-search-methods read 2026-10-05): a coarse grid over every
    `tune` value (not ±1 step); pick the optimum of the smoothed surface (bandwidth ≈ 0.06 of the axis), not the
    raw best; judge by the stitched out-of-sample t-statistic (not walk-forward efficiency); at most 1 free
-   parameter per 200 out-of-sample trades. Reference code: purgedcv (MIT). Medium; next run's build.
+   parameter per 200 out-of-sample trades. Reference code: purgedcv (MIT). · 2026-10-06: **the coarse grid is
+   built** (`search.grid_points: 5`, neighbours checked on both sides); left: the smoothed-surface optimum and the
+   stitched OOS t-statistic (a gate change: check it doesn't loosen decide.evolver_oos), the 1-per-200 rule.
 3. **index_orb's next version: filters** · 2026-10-05: three more candidates for its optional filters: the bar
    closes in its own direction's half (`orb.close > orb.mid` for a long; TradingStats' "internal direction"),
    NAS100's 09:25-09:30 bar agrees (Zarattini replication: t 2.05, but 76% of it from 2022), and the OR/ATR band.
    A hand v2 with only new optional filters would trade the same signals beside v1 once proven: give v2 one
    real change (or retire v1 with it). **The opening-range size filter** (free inbox 2026-10-05): an optional filter `orb.size` between two
    multiples of the daily ATR, thresholds from our own 20th/80th percentiles; goes in with index_orb's next
-   version (the evolver tries it). Distrust a gain that sits in one year.
+   version (the evolver tries it). Distrust a gain that sits in one year. Untested idea (Wojtek0110's ES ORB repo,
+   2026-10-06): trade only when the premarket (03:00-09:29 ET) trend agrees with the bar.
 4. **A plain-MA control** beside every family's backfill (an untuned moving-average rule on the same track):
    a strategy that doesn't beat it has no edge of its own (free inbox; audit item when built).
 5. **Families stuck in the backfill:** btc_night_drift and fx_post_fix_drift never get 5Y/10Y (3Y not
@@ -120,6 +134,7 @@ formation that checks our cost model's assumptions against the bars.
 
 ## Done
 
+- 2026-10-06 · The evolver's coarse grid (improvement 2, first half): each tune param tries 5 values over its range.
 - 2026-10-05 · Cost stress for research jobs (audit A-25): `costs:` in a job file, never cheaper than the model.
 
 - 2026-10-03 · Archived 9 failed families and 23 rejected formations; the knowledge folder split into

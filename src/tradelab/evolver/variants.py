@@ -46,9 +46,29 @@ def filters_on(doc: dict) -> set[str]:
     return {x.get("name") for x in items if isinstance(x, dict)}
 
 
-def candidates(doc: dict) -> list[list[dict]]:
+def grid(doc: dict, name: str, points: int) -> list:
+    """Up to `points` values of a `tune` param spread over its whole range, on its step lattice and both ends
+    included (a choices list: every choice). [] when the param has no usable range."""
+    spec = ((doc.get("evolution") or {}).get("tune") or {}).get(name) or {}
+    if "choices" in spec:
+        return list(spec["choices"])
+    try:
+        lo, hi, step = spec["min"], spec["max"], spec["step"]
+        n = int(round((Decimal(str(hi)) - Decimal(str(lo))) / Decimal(str(step))))
+    except (KeyError, TypeError, ArithmeticError):
+        return []
+    if points < 2 or n < 1:
+        return []
+    ks = range(n + 1) if n + 1 <= points else sorted({round(i * n / (points - 1)) for i in range(points)})
+    return [v for v in (_step(lo, step, k) for k in ks) if lo <= v <= hi]
+
+
+def candidates(doc: dict, grid_points: int = 0) -> list[list[dict]]:
     """Every single-change variant of `doc`: each optional filter that is off switched on, then each `tune`
-    param one step down and one step up. Frozen files (no `evolution:`) have none."""
+    param one step down and one step up, then (grid_points ≥ 2, control/evolution.yaml search.grid_points) the
+    param's coarse grid over its whole range, nearest first: a ±1 step never leaves a local hill, the grid
+    looks across the range (the neighbours gate still checks a grid value's plateau). Frozen files (no
+    `evolution:`) have none."""
     ev = doc.get("evolution") or {}
     params = doc.get("params") or {}
     out = []
@@ -59,10 +79,22 @@ def candidates(doc: dict) -> list[list[dict]]:
     for name in ev.get("tune") or {}:
         if name not in params:
             continue
+        cur, seen = params[name], {params[name]}
         for k in (-1, 1):
-            v = neighbour(doc, name, params[name], k)
-            if v is not None:
-                out.append([{"path": f"params.{name}", "from": params[name], "to": v}])
+            v = neighbour(doc, name, cur, k)
+            if v is not None and v not in seen:
+                seen.add(v)
+                out.append([{"path": f"params.{name}", "from": cur, "to": v}])
+        far = [v for v in grid(doc, name, grid_points) if v not in seen] if grid_points >= 2 else []
+        spec = ev["tune"][name] or {}
+        pos = (lambda v: list(spec["choices"]).index(v)) if "choices" in spec else (lambda v: v)
+        try:
+            far.sort(key=lambda v: abs(pos(v) - pos(cur)))
+        except (TypeError, ValueError):
+            pass
+        for v in far:
+            seen.add(v)
+            out.append([{"path": f"params.{name}", "from": cur, "to": v}])
     return out
 
 

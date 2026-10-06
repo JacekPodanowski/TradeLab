@@ -12,12 +12,6 @@
 # GitHub repos first (owner, 2026-10-05): repos with code and published results are the top source.
 
 topics:
-  - id: github-session-open-repos
-    topic: "GitHub repos (2020-2026) with code AND published results for opening-range or session-open strategies on Nasdaq/NQ/QQQ, S&P/ES, gold, crude oil or FX: the exact rules, trade count, period, the cost and slippage model, and any placebo, slippage-sweep or out-of-sample test. Give each repo's URL, licence, and the file that produced its numbers"
-    searches: 25
-    skip: "repos without results files; martingale or grid EAs; AI clone farms (identical descriptions)"
-    where: "GitHub search (2-4 word queries: 'opening range breakout backtest', 'ORB NQ', 'session breakout gold'), then README and results files"
-
   - id: github-gold-fx-intraday-repos
     topic: "GitHub repos with intraday (M1-H1) strategies on XAUUSD, EURUSD, GBPUSD, USDJPY, BTCUSD or WTI that publish results after spread, commission and slippage over at least 3 years: rules, trade count, numbers, licence, and what made them survive costs"
     searches: 25

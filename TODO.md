@@ -42,8 +42,8 @@ The research tools of Phase 3 are built and ran their first full passes on the L
 
 Each task: on `main` (`git checkout main && git pull`), run what it says, report the numbers in its own line under it, and add its History line (by its title). The Lab pulls `main` and restarts its workers on new code by itself: a task's "restart" step is only needed for the Trader and the dashboard.
 
-#### Rebuild the Trader for the order-expiry param fix (T-53)
-`strategy/orders.py` now reads `expire_bars: $param` (Manager 2026-10-05; numbers work as before). On `main`: rebuild and restart the Trader; passing = the Trader loads its bundle without LOOP_ERROR (BRIEF/HEALTH) and the next BRIEF is normal. **Files:** none. **Docs:** none. Small, no hurry: no live family uses a `$param` expiry.
+#### Rebuild the Trader for the expiry and fresh-quote fixes (T-53)
+`strategy/orders.py` reads `expire_bars: $param` (Manager 2026-10-05), and `execution/trading.py` now prices a market order from a quote taken just before it, recording `drift` and `quote_age_s` in the order row (Manager 2026-10-06, audit A-25: index_orb loses at 7 points of slippage, and the 6.8 points recorded on NAS100 were measured against a quote seconds old). On `main`: rebuild and restart the Trader; passing = the Trader loads its bundle without LOOP_ERROR (BRIEF/HEALTH), the next BRIEF is normal, and the next market order's `order` row carries `drift` and `quote_age_s` (report the first NAS100 values here). **Files:** none. **Docs:** none. Small; the sooner the better: every NAS100 fill before it is measured the old way.
 
 ## Later
 
@@ -54,6 +54,8 @@ Each task: on `main` (`git checkout main && git pull`), run what it says, report
 
 ## History
 
+2026-10-06 · Measure the Trader's slippage from a fresh quote (A-25) · SMALL · DONE (Manager routine) · market orders price from a quote taken just before them and record drift and quote age; the Trader needs the T-53 rebuild
+2026-10-06 · Let the evolver search a coarse grid · SMALL · DONE (Manager routine) · `search.grid_points: 5` in control/evolution.yaml: each tune param also tries 5 values over its whole range; neighbours checked on both sides; every family is searched again
 2026-10-05 · Review GitHub repos and make them top research (owner's finding) · SMALL · DONE (Manager routine) except the rule text in MANAGER.md/CLAUDE.md (the routine can't edit them: under Owner's findings) · PLAN direction 0, 4 GitHub topics, nas100_orb_retrace, audit A-26
 2026-10-05 · Stress-test costs in research jobs (A-25) · SMALL · DONE (Manager routine) · `costs:` in a job file (never below the model); jobs index-orb-slippage-3/-7 run index_orb 5Y/10Y at 3 and 7 points; `expire_bars: $param` loads; tests broken on main by the proven-only bundle and research page fixed
 2026-10-05 · Read the Lab's runs under the new research rules (T-47) · SMALL · DONE (Manager routine) · every family has its `costs_v2 · ev2` search (the 25 per-symbol ones finished 10-02 20:37, index_orb and london_breakout_au at 60 months 10-03): all refused, nothing reached out of sample, no new version or adjusted family; best near misses +0.07 to +0.10R (journal 2026-10-05)
@@ -62,5 +64,3 @@ Each task: on `main` (`git checkout main && git pull`), run what it says, report
 2026-10-03 · Archive what failed; evolver reads 5 years · SMALL · DONE (owner, local) · tradelab archive (suggest / strategy / formation / restore): 9 families with a 3Y interval below 0 and 23 rejected formations moved to archive/ with their reports, out of the portfolio (the Trader keeps index_orb, london_breakout_au); validation.history_months 36 → 60
 2026-10-02 · Fix the stop and limit entries' stop-loss and orphan orders (T-52) · SMALL · DONE (local) · a dropped track's waiting entry is CANCELLED at once (checked on the demo: cancelled at the broker the minute the bundle applied); the SL rule is the backtester's (levels from the signal bar, lots sized from the order price, 1R kept): documented, not changed; research auto's nothing-to-commit crash fixed
 2026-10-02 · Test stop and limit entries on the demo Trader (T-38) · SMALL · DONE (local) · placed as a broker stop with expiry (PENDING, order id), REPLACED at the next signal (old cancelled, 1 pending), the broker expired it on its own; found: SL from the close not the order price (≈11× risk if filled), a removed family keeps its pending order → T-52
-2026-10-02 · Rebuild the Trader for the reconnect fix (T-45) · SMALL · DONE (local) · rebuilt; found the Trader could not load strategies since 10-01 14:47 (LOOP_ERROR no module sqlalchemy via research.backfill → analyzer: every bundle change) → fixed b754d6f + guard test; no disconnect since, so the reconnect path is not yet seen in a BRIEF
-2026-10-02 · Name every task by what it does (T-51) · SMALL · DONE (owner) · titles first in TODO.md headings, History, status and reports; the id only as a tag (TODO rules, CLAUDE.md)
