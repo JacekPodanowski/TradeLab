@@ -142,8 +142,9 @@ class BackfillPlanner(Planner):
             f"{len(full)} cells wait for their bars (the bar source is away)" if full else "every backfill cell is done")
 
     def _task(self, c) -> Task:
-        return Task(self.lane, c.key, f"backfill {c.row} {c.symbol} {c.tf} {c.period}", _unit_fn(), (), kind="backfill",
-                    meta={"cell": c})
+        spare = self.bf.spare(c)
+        return Task(self.lane, c.key, f"backfill {c.row} {c.symbol} {c.tf} {c.period}" + (" (free time)" if spare else ""),
+                    _unit_fn(), (), kind="backfill", spare=spare, meta={"cell": c})
 
     def started(self, task: Task) -> None:
         c = task.meta["cell"]

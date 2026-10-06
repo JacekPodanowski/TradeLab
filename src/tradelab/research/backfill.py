@@ -2,14 +2,15 @@
 
 A cell = strategy version x symbol x timeframe x period (1Y, 3Y, 5Y, 10Y). Its state is one of
 empty, running, paused, done, failed, blocked, and for the long periods also held (waiting for the 3Y
-result) or skipped (the 3Y result wasn't promising). A done cell measured under an older cost model
+result). A done cell measured under an older cost model
 (`costs_v` below the backtester's COSTS_V) is `stale`: it runs again on fresh dates, its old result file kept
 as `<name>.costs_v<N>.json` for comparison; a stale 3Y cell holds its 5Y/10Y cells until it is redone, and
-they are gated again on the new result (`backfill.rerun_old_costs` in control/bot.yaml).
+their place in the queue is decided again on the new result (`backfill.rerun_old_costs` in control/bot.yaml).
 
 The periods are steps, not a rolling window (owner, 2026-09-29): 1Y is the goal for every track, then 3Y
-for every track; 5Y and 10Y run in the spare time, once the 3Y cell is done, on tracks whose 3Y cell is promising
-(the screen) or whose 1Y or 3Y net result is positive (owner, 2026-10-05). A cell's dates are fixed when it first starts,
+for every track; 5Y and 10Y run in the spare time once the 3Y cell is done: first on tracks whose 3Y cell is promising
+(the screen) or whose 1Y or 3Y net result is positive (owner, 2026-10-05), the other tracks last, as `spare` tasks that
+take a core only when no lane has other work (owner, 2026-10-06: the faster engine affords them). A cell's dates are fixed when it first starts,
 and a done cell stays done (unless the cost model changed: stale, above).
 
 Queue order (the research scheduler's backtests lane, research/planners.py):
@@ -17,6 +18,7 @@ Queue order (the research scheduler's backtests lane, research/planners.py):
   1. empty 1Y cells of prioritised versions (a new version, or "Run next")
   2. all other empty and stale 1Y cells, then 3. 3Y, then 4. 5Y and 5. 10Y of promising tracks
   6. failed cells, retried once (after that they wait for you)
+  then the same order again for the 5Y/10Y cells of the other tracks (spare: only when the whole Lab has nothing else to do)
 In the Lab every cell is one task on the research scheduler's cores (docs/CORES.md): `begin`, then the whole cell
 through backtest.run.backtest in a worker, then `record`; a stopped cell (research asleep) keeps its place and
 resumes from that month (`reset`, research/planners.py).
@@ -55,7 +57,7 @@ PERIODS = ("1Y", "3Y", "5Y", "10Y")
 HOLDOUT = "HO"
 HOLDOUT_MONTHS = 6                # the last full months no backfill, ranking or evolver sees
 MONTHS = {"1Y": 12, "3Y": 36, "5Y": 60, "10Y": 120, HOLDOUT: HOLDOUT_MONTHS}
-GATE = "3Y"                       # 5Y and 10Y run only where this period's result is promising
+GATE = "3Y"                       # 5Y and 10Y run first where this period's result is promising, the rest last
 LONG = ("5Y", "10Y")
 PROMISING_MIN_R = 0.0             # the 3Y cell's net result must be above this ...
 PROMISING_MIN_TRADES = 30         # ... on at least this many trades (a gate for more testing, not a verdict)
@@ -322,15 +324,15 @@ class Backfill:
             s = "empty"
         if cell.period != HOLDOUT and self.old_costs(e):
             s = "stale"
-        if s in ("empty", "stale", "failed") and cell.period in LONG:   # a failed one retries only while the gate is open
-            g = self.gate(cell)
-            return s if g == "empty" else g
+        if s in ("empty", "stale", "failed") and cell.period in LONG and self.gate(cell) == "held":
+            return "held"
         return s
 
     def gate(self, cell: Cell) -> str:
-        """A 5Y/10Y cell may run ("empty") once its track's 3Y cell is done under the current cost model, when
-        the 3Y result is promising or the 1Y or 3Y net result is positive (owner, 2026-10-05: a positive
-        period is never left untested on the long ones)."""
+        """A 5Y/10Y cell may run once its track's 3Y cell is done under the current cost model ("held" before):
+        "empty" when the 3Y result is promising or the 1Y or 3Y net result is positive (owner, 2026-10-05: a positive
+        period is never left untested on the long ones), else "spare": last in the queue, only in the Lab's free time
+        (owner, 2026-10-06)."""
         g = self.state["cells"].get(f"{cell.row}|{cell.symbol}|{cell.tf}|{GATE}") or {}
         if g.get("state") != "done" or self.old_costs(g):
             return "held"
@@ -344,7 +346,11 @@ class Backfill:
                                                                record=False))
         if not ok:
             ok = any(r > 0 for r in self._net_r(cell, ("1Y", GATE)))
-        return "empty" if ok else "skipped"
+        return "empty" if ok else "spare"
+
+    def spare(self, cell: Cell) -> bool:
+        """A 5Y/10Y cell of a track that isn't promising: it runs only when nothing else waits (Task.spare)."""
+        return cell.period in LONG and self.gate(cell) == "spare"
 
     def _net_r(self, cell: Cell, periods: tuple) -> list[float]:
         """Net R of this track's done cells (current cost model) in these periods."""
@@ -385,7 +391,7 @@ class Backfill:
                 k = (6, 0)
             else:
                 continue
-            keyed.append((k, i, c))
+            keyed.append(((self.spare(c), *k), i, c))     # spare cells after all the others, in the same order
         return [c for _, _, c in sorted(keyed, key=lambda x: (x[0], x[1]))]
 
     # ---------------- running one cell ----------------
@@ -609,7 +615,7 @@ class Backfill:
                 continue
             e = self.state["cells"].get(c.key) or {}
             s = self.status(c, now)
-            redoing = e.get("previous") and s not in ("done", "skipped") and not (s == "failed" and not self.may_retry(e))
+            redoing = e.get("previous") and s != "done" and not (s == "failed" and not self.may_retry(e))
             left += bool(self.old_costs(e) or redoing)
         return left
 
@@ -669,7 +675,7 @@ class Backfill:
         for r in rows.values():
             for p in r["periods"].values():
                 st = p["states"]
-                p["state"] = next((x for x in ("running", "paused", "failed", "stale", "empty", "blocked", "held", "skipped")
+                p["state"] = next((x for x in ("running", "paused", "failed", "stale", "empty", "blocked", "held")
                                    if st.get(x)), "done")
                 p["done"] = st.get("done", 0)
                 pool = pooled(p.pop("summaries"))
@@ -714,12 +720,12 @@ class Backfill:
                                                                      "g_new": g.get("summary") if g.get("state") == "done" else None})
                 t["old_ran"] |= bool(old)
                 t["now_ran"] |= st == "done"
-        regated = {"skipped": [], "promising": [], "held": []}
+        regated = {"spare": [], "promising": [], "held": []}
         for k, t in sorted(tracks.items()):
             if t["gate"] == "held":
                 regated["held"].append((k, t))
-            elif t["old_ran"] and t["gate"] == "skipped":
-                regated["skipped"].append((k, t))
+            elif t["old_ran"] and t["gate"] == "spare":
+                regated["spare"].append((k, t))
             elif not t["old_ran"] and t["gate"] == "empty":
                 regated["promising"].append((k, t))
         return {"rows": rows, "regated": regated} if rows else {}
@@ -736,7 +742,7 @@ class Backfill:
         out = ["", f"## Costs: the old cost model next to v{cur}",
                f"Per period: the cells measured under an older cost model (`costs_v` in brackets): their pooled mean R per "
                f"trade and trades then, and the same cells under costs v{cur} (`k/m` = redone of them; 5Y/10Y cells the "
-               "new 3Y result skips are not run again).", "",
+               "new 3Y result finds not promising run again last, in the Lab's free time).", "",
                "| strategy | " + " | ".join(PERIODS) + " |", "|---|" + "---|" * len(PERIODS)]
         for row, per in sorted(ch["rows"].items()):
             cols = []
@@ -753,12 +759,11 @@ class Backfill:
         def track(k, t):
             g_new = t["g_new"] or {}
             return (f"- {k}: 3Y {mean(float(t['g_old'].get('r') or 0), int(t['g_old'].get('trades') or 0))} → "
-                    f"{mean(float(g_new.get('r') or 0), int(g_new.get('trades') or 0)) if g_new else 'not redone'}"
-                    + (" (its 5Y/10Y ran anyway: a retried cell)" if t["now_ran"] and t["gate"] == "skipped" else ""))
+                    f"{mean(float(g_new.get('r') or 0), int(g_new.get('trades') or 0)) if g_new else 'not redone'}")
         rg = ch["regated"]
-        out += ["", f"5Y/10Y re-gated on the new 3Y result: {len(rg['skipped'])} newly skipped (they ran under the old "
-                f"costs), {len(rg['promising'])} newly promising (they never ran), {len(rg['held'])} still held"]
-        for name, title in (("skipped", "Newly skipped"), ("promising", "Newly promising")):
+        out += ["", f"5Y/10Y re-gated on the new 3Y result: {len(rg['spare'])} newly last in the queue (they ran under "
+                f"the old costs), {len(rg['promising'])} newly promising (they never ran), {len(rg['held'])} still held"]
+        for name, title in (("spare", "Newly last in the queue"), ("promising", "Newly promising")):
             if rg[name]:
                 out += [f"{title}:", *(track(k, t) for k, t in rg[name])]
         return out
@@ -772,7 +777,8 @@ class Backfill:
                  "engine: " + ("ready" if g["engine"] else "not built yet (README Phase 3) - bars are cached meanwhile"),
                  f"read: `n<{MIN_TRADES}` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge "
                  "shows only when the interval stays above 0; ! = data warning (below); "
-                 f"5Y/10Y run where 3Y is promising or 1Y or 3Y is positive (held = waiting for 3Y, skipped = neither); "
+                 "5Y/10Y run first where 3Y is promising or 1Y or 3Y is positive, the other tracks last in the Lab's free "
+                 "time (held = waiting for 3Y); "
                  f"stale = done under an older cost model, running again under costs v{getattr(self.engine, 'costs_v', '?')}",
                  "", "| strategy | " + " | ".join(PERIODS) + " |", "|---|" + "---|" * len(PERIODS)]
         warnings = []
@@ -780,7 +786,7 @@ class Backfill:
             cols = []
             for p in PERIODS:
                 x = r["periods"][p]
-                if x["done"] and x["done"] == x["cells"] - x["states"].get("skipped", 0):
+                if x["done"] and x["done"] == x["cells"]:
                     ci = f" ({x['mean_r']:+.2f}R/tr ±{x['ci_r']:.2f})" if x["mean_r"] is not None else ""
                     cols.append(f"{x['r']:+.1f}R {x['trades']}tr{ci}" + (f" n<{MIN_TRADES}" if x["trades"] < MIN_TRADES else ""))
                 else:

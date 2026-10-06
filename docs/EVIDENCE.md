@@ -151,7 +151,7 @@ It is the trial count for `bh`, `online_fdr` and `dsr`, and the calibrator's inp
 ## 8. Where it lives
 
 - **Code:** `src/tradelab/evidence/`: `config.py` (the YAML, the bounds, tuned values), `gates.py` (`Sample`, `Verdict`, `gate()`), `methods/`, `ledger.py`, `stats.py`, `calibrate.py` (weekly in the research worker's rotation), `exam.py` (`tradelab research holdout family@vN --yes` runs it after the holdout cells).
-- **Callers:** the evolver (`search.py`: parent, screen, findings, neighbours, OOS; `lifecycle.py`: promote, retire, forward outcomes), the Formationer (`formations/run.py`), the analyzer (verdicts, the retire flag, segment findings, the BRIEF `EVIDENCE` line and SUMMARY's `EVIDENCE` section), the backfill's 5Y/10Y gate (`screen.backfill`), research jobs (`screen ✓`, `screen.job`).
+- **Callers:** the evolver (`search.py`: parent, screen, findings, neighbours, OOS; `lifecycle.py`: promote, retire, forward outcomes), the Formationer (`formations/run.py`), the analyzer (verdicts, the retire flag, segment findings, the BRIEF `EVIDENCE` line and SUMMARY's `EVIDENCE` section), the backfill's 5Y/10Y order (`screen.backfill`: promising tracks first, the rest in free time), research jobs (`screen ✓`, `screen.job`).
 - **Data:** `data/evidence/ledger.jsonl` (trials, decisions, forward outcomes), `tuned.json` (the calibrator's values), `events.jsonl` (its moves), `calibrate.json` (its last run).
 - **Next:** `cuped`; real-money results as a forward outcome source.
 

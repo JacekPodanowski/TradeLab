@@ -13,7 +13,8 @@
   and record a result (`done`). They are the single writer of every state file, so workers need no locks.
 - **The rule**: a free core n (1-4) takes its own lane's next task (lanes.home(n)); only when its lane has none, the
   task of the lane that has waited longest. Cores past 4 always take the longest-waiting task. An `exclusive` task
-  (a formation test, the calibrator) runs alone in its lane. Tasks are short, so a core lent to another lane comes
+  (a formation test, the calibrator) runs alone in its lane. A `spare` task (the 5Y/10Y backfill of a track that
+  isn't promising) runs only when no lane has another task waiting: the Lab's free time. Tasks are short, so a core lent to another lane comes
   back within one task: no lending, no budget, the limit is simply the number of workers.
 - **Sleep** (research OFF: the panel's Sleep, meditation, the schedule; new code): no new task; each running task
   saves its place at its next progress step (research/progress.py: a backtest's engine state after the month it
@@ -55,6 +56,7 @@ class Task:
     args: tuple = ()
     kind: str = ""             # backfill | jobs | evolver | formations | calibrate | datacheck
     exclusive: bool = False    # runs alone in its lane
+    spare: bool = False        # free-time work: taken only when no lane has a task that isn't spare
     measured: bool = True      # reports its progress (False: only its elapsed time is shown)
     meta: dict = field(default_factory=dict)   # the planner's own notes, never sent to a worker
 
@@ -423,14 +425,21 @@ class Scheduler:
                       key=lambda ln: (self.waiting_since[ln], order.index(ln)))
 
     def pick(self, slot: Slot, helping: bool = True) -> tuple[Task | None, bool]:
-        """(the task core `slot` takes now, whether it helps another lane); helping=False: only its own lane's."""
-        if slot.home is not None:
-            own = self.available(slot.home)
-            if own:
-                return own[0], False
+        """(the task core `slot` takes now, whether it helps another lane); helping=False: only its own lane's. A
+        spare task is taken only when no lane has another task waiting (a planner lists its spare tasks last)."""
+        own = self.available(slot.home) if slot.home is not None else []
+        if own and not own[0].spare:
+            return own[0], False
         if not helping:
             return None, False
-        for lane in self._by_wait(exclude=slot.home):
+        lanes_ = self._by_wait(exclude=slot.home)
+        for lane in lanes_:
+            got = self.available(lane)
+            if got and not got[0].spare:
+                return got[0], True
+        if own:
+            return own[0], False
+        for lane in lanes_:
             got = self.available(lane)
             if got:
                 return got[0], True

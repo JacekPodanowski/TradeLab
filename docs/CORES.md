@@ -62,6 +62,9 @@ stays usable:
 - A lane may have several tasks in flight when they're independent (backfill cells, job runs, the evolver's units
   of one stage). An **exclusive** task (a formation test, the calibrator, the bar check) runs alone in its lane: the
   lane gets no other task until it ends, and it starts only once the lane's other tasks have ended.
+- A **spare** task is free-time work (owner, 2026-10-06: the 5Y/10Y backfill of a track whose 3Y isn't promising):
+  a core takes it only when no lane, its own included, has another task waiting. A planner lists its spare tasks
+  last; a running spare task is never stopped for new work (it is short).
 
 ## Each lane's queue: what comes next
 
@@ -69,7 +72,7 @@ A planner builds its queue the same way every time, so what the card shows is th
 
 | Lane | Order |
 |---|---|
-| backtests | `Backfill.queue`: a stopped cell first (it resumes), then priority rows ("Run next" on the Research page), then the shortest period first (1Y, 3Y, then 5Y/10Y once 3Y earns them), in the library's order |
+| backtests | `Backfill.queue`: a stopped cell first (it resumes), then priority rows ("Run next" on the Research page), then the shortest period first (1Y, 3Y, then 5Y/10Y once 3Y earns them), in the library's order; then the 5Y/10Y of the tracks 3Y didn't earn them, as `spare` tasks (free time: a core takes one only when no lane has other work) |
 | formations | `formations.run.pick`: a test interrupted mid-way, then the untested, then the ones whose verdict came from an older study (re-tests), then the wider-stop tests, last a test that errored on an earlier day |
 | evolver | the running search's units of the current stage; between stages (and between searches) the planner decides itself: the daily lifecycle, the next stage once every unit is in, the next family to search (oldest search first). It searches only families that **trade** (`enabled` in control/portfolio.yaml), or are under test with a 3Y backfill that earns it, and haven't been searched under the current rules. While 1Y/3Y backfill cells from an older cost model are left, it waits (`backfill.evolver_waits`) |
 | knowledge | the calibrator and the bar check when their week is due (short, first, so job runs never starve them), then every unanswered research job's runs (`control/jobs/*.yaml`, file order) |

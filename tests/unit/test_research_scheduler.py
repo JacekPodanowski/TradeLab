@@ -29,14 +29,15 @@ def echo(x):
 
 
 class Fake(Planner):
-    """A lane whose queue is a list of keys; a key starting with '!' is exclusive."""
+    """A lane whose queue is a list of keys; a key starting with '!' is exclusive, with '~' spare."""
 
     def __init__(self, lane, keys=()):
         super().__init__(".", ".")
         self.lane, self.keys, self.got, self.back = lane, list(keys), [], []
 
     def refresh(self, now):
-        self.tasks = [Task(self.lane, k, f"{self.lane} {k}", echo, (k,), kind=self.lane, exclusive=k.startswith("!"))
+        self.tasks = [Task(self.lane, k, f"{self.lane} {k}", echo, (k,), kind=self.lane, exclusive=k.startswith("!"),
+                           spare=k.startswith("~"))
                       for k in self.keys if k not in self.inflight]
 
     def record(self, task, status, value, secs):
@@ -130,6 +131,22 @@ def test_an_exclusive_task_runs_alone_in_its_lane():
     Manual.made[-1].end(4)
     s.step(NOW)
     assert sorted(x[1] for x in on_cores(s) if x) == ["k1", "k2"]                    # then the runs, on any free core
+
+
+def test_a_spare_task_runs_only_when_no_lane_has_other_work():
+    bt, fm = Fake("backtests", ["~b10y"]), Fake("formations", ["f1", "f2"])
+    s = sched([bt, fm, Fake("evolver"), Fake("knowledge")], cores=2, ex=Manual)
+    s.step(NOW)
+    assert on_cores(s) == [("formations", "f2"), ("formations", "f1")]               # core 1 helps instead of its spare
+    ex = Manual.made[-1]
+    ex.end(2, value="f1")
+    s.step(NOW)
+    assert on_cores(s) == [("formations", "f2"), ("backtests", "~b10y")]             # nothing else left: free time
+    bt.keys += ["b1"]
+    s.dirty.add("backtests")
+    ex.end(1, value="f2")
+    s.step(NOW)
+    assert on_cores(s)[0] == ("backtests", "b1")                                     # a normal task first again
 
 
 def test_inline_tasks_run_and_their_results_reach_the_planner():
