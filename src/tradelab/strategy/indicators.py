@@ -7,6 +7,8 @@ from __future__ import annotations
 
 from bisect import bisect_left, bisect_right
 
+import math
+
 import numpy as np
 from numpy.lib.stride_tricks import sliding_window_view
 
@@ -63,13 +65,14 @@ def ema_(x, n, alpha=None):
     if s0 + n > len(x):
         return out
     v = float(np.mean(x[s0:s0 + n]))
-    out[s0 + n - 1] = v
-    for i in range(s0 + n, len(x)):
-        xi = x[i]
+    o, xs = out.tolist(), x.tolist()                   # plain floats: the same doubles, no numpy scalar a bar
+    o[s0 + n - 1] = v
+    for i in range(s0 + n, len(xs)):
+        xi = xs[i]
         if xi == xi:                                   # not NaN
             v = v + a * (xi - v)
-        out[i] = v
-    return out
+        o[i] = v
+    return np.array(o, dtype=np.float64)
 
 
 def rma_(x, n):
@@ -198,24 +201,25 @@ def supertrend(s, length=10, mult=3.0):
     a = rma_(true_range(s), n)
     hl2 = (s.high + s.low) / 2
     ub, lb = hl2 + m * a, hl2 - m * a
-    line, dirn = np.full(len(s), NAN), np.full(len(s), NAN)
+    line, dirn = [NAN] * len(s), [NAN] * len(s)
     fu = fl = NAN
     d = 1.0
+    a, ub, lb, hl2, close = a.tolist(), ub.tolist(), lb.tolist(), hl2.tolist(), s.close.tolist()
     for i in range(len(s)):
         if a[i] != a[i]:
             continue
-        pc = s.close[i - 1] if i else NAN
+        pc = close[i - 1] if i else NAN
         fu = ub[i] if (fu != fu or ub[i] < fu or pc > fu) else fu
         fl = lb[i] if (fl != fl or lb[i] > fl or pc < fl) else fl
         first = i == 0 or dirn[i - 1] != dirn[i - 1]
         if first:
-            d = 1.0 if s.close[i] >= hl2[i] else -1.0
-        elif d == 1.0 and s.close[i] < fl:
+            d = 1.0 if close[i] >= hl2[i] else -1.0
+        elif d == 1.0 and close[i] < fl:
             d = -1.0
-        elif d == -1.0 and s.close[i] > fu:
+        elif d == -1.0 and close[i] > fu:
             d = 1.0
         dirn[i], line[i] = d, (fl if d == 1.0 else fu)
-    return {"line": line, "dir": dirn}
+    return {"line": np.array(line, dtype=np.float64), "dir": np.array(dirn, dtype=np.float64)}
 
 
 def squeeze(s, bb_length=20, bb_mult=2.0, kc_length=20, kc_mult=1.5):
@@ -224,14 +228,15 @@ def squeeze(s, bb_length=20, bb_mult=2.0, kc_length=20, kc_mult=1.5):
     on = np.where(known, ((bb["upper"] < kc["upper"]) & (bb["lower"] > kc["lower"])).astype(np.float64), NAN)
     prev = np.concatenate(([NAN], on[:-1]))
     fired = np.where(known & (prev == prev), ((prev == 1.0) & (on == 0.0)).astype(np.float64), NAN)
-    bars_on = np.full(len(s), NAN)
+    bars_on = [NAN] * len(s)
     c = 0.0
+    on_l = on.tolist()
     for i in range(len(s)):
-        if on[i] != on[i]:
+        if on_l[i] != on_l[i]:
             continue
-        c = c + 1.0 if on[i] == 1.0 else 0.0
+        c = c + 1.0 if on_l[i] == 1.0 else 0.0
         bars_on[i] = c
-    return {"on": on, "fired": fired, "bars_on": bars_on}
+    return {"on": on, "fired": fired, "bars_on": np.array(bars_on, dtype=np.float64)}
 
 
 def vwap(s, anchor="00:00", bands=(1, 2), timezone="UTC"):
@@ -240,9 +245,10 @@ def vwap(s, anchor="00:00", bands=(1, 2), timezone="UTC"):
     key = np.floor_divide(lt.day * 1440 + lt.minute - a, 1440)          # the anchored "day" each bar belongs to
     tp = (s.high + s.low + s.close) / 3
     w = s.volume if np.nansum(s.volume) > 0 else np.ones(len(s))
-    out_v, out_sd = np.full(len(s), NAN), np.full(len(s), NAN)
+    out_v, out_sd = [NAN] * len(s), [NAN] * len(s)
     cw = cpv = cpv2 = 0.0
     last = None
+    key, w, tp = key.tolist(), np.asarray(w, dtype=np.float64).tolist(), tp.tolist()
     for i in range(len(s)):
         if key[i] != last:
             cw = cpv = cpv2 = 0.0
@@ -252,7 +258,8 @@ def vwap(s, anchor="00:00", bands=(1, 2), timezone="UTC"):
         cpv2 += w[i] * tp[i] * tp[i]
         if cw > 0:
             v = cpv / cw
-            out_v[i], out_sd[i] = v, np.sqrt(max(cpv2 / cw - v * v, 0.0))
+            out_v[i], out_sd[i] = v, math.sqrt(max(cpv2 / cw - v * v, 0.0))   # IEEE sqrt: the same as np.sqrt
+    out_v, out_sd = np.array(out_v, dtype=np.float64), np.array(out_sd, dtype=np.float64)
     res = {"value": out_v}
     for k in (1, 2):
         m = float(list(bands)[k - 1]) if len(list(bands)) >= k else float(k)
@@ -270,27 +277,29 @@ def session_range(s, start, end=None, minutes=None, timezone="UTC"):
     tfm = TF_MINUTES[s.tf]
     close_min = lt.minute + tfm
     names = ("high", "low", "mid", "size", "open", "close", "complete", "just_completed")
-    out = {k: np.full(len(s), NAN) for k in names}
+    out = {k: [NAN] * len(s) for k in names}
     day, hi, lo, op, cl, done = None, NAN, NAN, NAN, NAN, 0.0
+    days, mins, cmin = lt.day.tolist(), lt.minute.tolist(), close_min.tolist()
+    sh, sl, so, sc = s.high.tolist(), s.low.tolist(), s.open.tolist(), s.close.tolist()
+    o_hi, o_lo, o_mid, o_size, o_op, o_cl, o_cp, o_jc = (out[k] for k in names)
     for i in range(len(s)):
-        if lt.day[i] != day:
-            day, hi, lo, op, cl, done = lt.day[i], NAN, NAN, NAN, NAN, 0.0
-        inside = lt.minute[i] >= a and close_min[i] <= b
+        if days[i] != day:
+            day, hi, lo, op, cl, done = days[i], NAN, NAN, NAN, NAN, 0.0
+        inside = mins[i] >= a and cmin[i] <= b
         just = 0.0
         if inside:
-            hi = s.high[i] if hi != hi else max(hi, s.high[i])
-            lo = s.low[i] if lo != lo else min(lo, s.low[i])
-            op = s.open[i] if op != op else op
-            cl = s.close[i]
-        if not done and hi == hi and close_min[i] >= b:
+            hi = sh[i] if hi != hi else max(hi, sh[i])
+            lo = sl[i] if lo != lo else min(lo, sl[i])
+            op = so[i] if op != op else op
+            cl = sc[i]
+        if not done and hi == hi and cmin[i] >= b:
             done, just = 1.0, 1.0
         if hi != hi:
-            out["complete"][i] = out["just_completed"][i] = 0.0
+            o_cp[i] = o_jc[i] = 0.0
             continue
-        o = out
-        o["high"][i], o["low"][i], o["mid"][i], o["size"][i] = hi, lo, (hi + lo) / 2, hi - lo
-        o["open"][i], o["close"][i], o["complete"][i], o["just_completed"][i] = op, cl, done, just
-    return out
+        o_hi[i], o_lo[i], o_mid[i], o_size[i] = hi, lo, (hi + lo) / 2, hi - lo
+        o_op[i], o_cl[i], o_cp[i], o_jc[i] = op, cl, done, just
+    return {k: np.array(v, dtype=np.float64) for k, v in out.items()}
 
 
 def prev_day(s, rollover="00:00", timezone="UTC"):
@@ -298,21 +307,23 @@ def prev_day(s, rollover="00:00", timezone="UTC"):
     lt = s.open_local(timezone)
     key = np.floor_divide(lt.day * 1440 + lt.minute - parse_hm(rollover), 1440)
     names = ("open", "high", "low", "close", "mid", "range")
-    out = {k: np.full(len(s), NAN) for k in names}
+    out = {k: [NAN] * len(s) for k in names}
     prev = None
     cur_key, o, h, lo, c = None, NAN, NAN, NAN, NAN
+    key, so, sh, sl, sc = key.tolist(), s.open.tolist(), s.high.tolist(), s.low.tolist(), s.close.tolist()
+    o_op, o_hi, o_lo, o_cl, o_mid, o_rng = (out[k] for k in names)
     for i in range(len(s)):
         if key[i] != cur_key:
             if cur_key is not None:
                 prev = (o, h, lo, c)
-            cur_key, o, h, lo, c = key[i], s.open[i], s.high[i], s.low[i], s.close[i]
+            cur_key, o, h, lo, c = key[i], so[i], sh[i], sl[i], sc[i]
         else:
-            h, lo, c = max(h, s.high[i]), min(lo, s.low[i]), s.close[i]
+            h, lo, c = max(h, sh[i]), min(lo, sl[i]), sc[i]
         if prev:
             po, ph, pl, pc = prev
-            out["open"][i], out["high"][i], out["low"][i], out["close"][i] = po, ph, pl, pc
-            out["mid"][i], out["range"][i] = (ph + pl) / 2, ph - pl
-    return out
+            o_op[i], o_hi[i], o_lo[i], o_cl[i] = po, ph, pl, pc
+            o_mid[i], o_rng[i] = (ph + pl) / 2, ph - pl
+    return {k: np.array(v, dtype=np.float64) for k, v in out.items()}
 
 
 def price_at(s, time, day_offset=0, field="close", timezone="UTC"):
@@ -326,21 +337,22 @@ def price_at(s, time, day_offset=0, field="close", timezone="UTC"):
     lt = s.close_local(timezone)
     val = source(s, field)
     hist: list[tuple[int, float]] = []                  # (local day, value) of every day that had the anchor bar
-    out = np.full(len(s), NAN)
+    out = [NAN] * len(s)
+    days, mins, vals = lt.day.tolist(), lt.minute.tolist(), np.asarray(val, dtype=np.float64).tolist()
     for i in range(len(s)):
-        d = int(lt.day[i])
-        if lt.minute[i] == t:
+        d = int(days[i])
+        if mins[i] == t:
             if hist and hist[-1][0] == d:
-                hist[-1] = (d, val[i])
+                hist[-1] = (d, vals[i])
             else:
-                hist.append((d, val[i]))
+                hist.append((d, vals[i]))
         today = bool(hist) and hist[-1][0] == d
         if off == 0:
-            out[i] = hist[-1][1] if today and lt.minute[i] >= t else NAN
+            out[i] = hist[-1][1] if today and mins[i] >= t else NAN
         else:
             k = len(hist) - (1 if today else 0) + off  # `off` days before the last day ending before today
             out[i] = hist[k][1] if k >= 0 else NAN
-    return {"value": out}
+    return {"value": np.array(out, dtype=np.float64)}
 
 
 def stdev(s, source="close", length=20):
@@ -486,12 +498,13 @@ def structure(s, swing=5):
     w = _int(swing, "swing")
     n = len(s)
     names = ("dir", "bos", "bars", "swing", "last_high", "last_low")
-    out = {o: np.full(n, NAN) for o in names}
+    out = {o: [NAN] * n for o in names}
     ph, pl = pivots(s, w, w)
+    ph, pl = ph.tolist(), pl.tolist()                             # plain floats: the same doubles, faster a bar
     h1 = h2 = l1 = l2 = NAN
     hb = lb = True                                                # nothing to break yet
     d, since = NAN, 0.0
-    c = s.close
+    c = s.close.tolist()
     for i in range(n):
         j = i - w
         if j >= 0:
@@ -516,7 +529,7 @@ def structure(s, swing=5):
         out["last_high"][i], out["last_low"][i] = h2, l2
         if h1 == h1 and l1 == l1:
             out["swing"][i] = 1.0 if (h2 > h1 and l2 > l1) else -1.0 if (h2 < h1 and l2 < l1) else 0.0
-    return out
+    return {o: np.array(v, dtype=np.float64) for o, v in out.items()}
 
 
 # name -> (function, outputs, time-based: reads `timezone`)

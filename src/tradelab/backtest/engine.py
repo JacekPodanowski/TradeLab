@@ -30,6 +30,8 @@ Speed (2026-10-06, the same numbers: 44 real cells, 7,893 trades, every field co
 with no position, pending order or shadow skips the fills and exits (nothing can happen in it); every bar's M1
 range comes from one searchsorted a month; the bars are read as plain floats; the hourly spread factors are
 computed for all rows at once (extra.spread_factors); entry() is asked only where it can decide (Track.may_enter).
+A month works on float64 arrays; the state keeps JSON lists of only what it carries on (the trimmed tails and the
+waiting bars' minutes), so no month converts its ~30k M1 minutes to lists and back.
 """
 from __future__ import annotations
 
@@ -72,6 +74,13 @@ def _rows(bars) -> list[list[float]]:
             for b in bars]
 
 
+def _arr(bars) -> np.ndarray:
+    """Bars as an (n, 6) float64 array: BarCache.load_rows' arrays as they are, Bars or rows converted."""
+    if isinstance(bars, np.ndarray):
+        return bars.astype(np.float64, copy=False).reshape(-1, 6)
+    return np.asarray(_rows(bars), dtype=np.float64).reshape(-1, 6)
+
+
 class BackfillEngine:
     costs_v = COSTS_V                               # the backfill re-runs cells measured under an older one
 
@@ -108,24 +117,31 @@ class BackfillEngine:
         s = state
         tf = s["tf"]
         c = Costs(s["symbol"], **s["costs"])
+        # the month works on arrays; the state keeps lists (JSON) of only what it carries to the next month (the
+        # trimmed tails below): 2026-10-06, the same values (a list <-> float64 array round trip is exact)
+        arrs = {}
         for x in s["keep"]:                                        # append the new bars to each tail
-            old = s["bars"][x]
-            last = old[-1][0] if old else -math.inf
-            new = [r for r in _rows(bars.get(x)) if r[0] > last]
-            s["bars"][x] = old + new
+            old = np.asarray(s["bars"][x], dtype=np.float64).reshape(-1, 6)
+            last = old[-1, 0] if len(old) else -math.inf
+            add = _arr(bars.get(x))
+            add = add[add[:, 0] > last]
+            arrs[x] = np.concatenate([old, add]) if len(add) else old
             if x == tf:
-                s["seen"] += len(new)
-        new_m1 = _rows(bars.get("M1"))
+                s["seen"] += len(add)
+        prev = np.asarray(s["m1"], dtype=np.float64).reshape(-1, 4)
         if "M1" in bars:
-            last = s["m1"][-1][0] if s["m1"] else -math.inf
-            s["m1"] += [r[:4] for r in new_m1 if r[0] > last]
-            limit = new_m1[-1][0] + 60 if new_m1 else s["done"]     # process only bars this month's M1 covers
+            new_m1 = _arr(bars.get("M1"))
+            last = prev[-1, 0] if len(prev) else -math.inf
+            add = new_m1[new_m1[:, 0] > last][:, :4]
+            m1 = np.concatenate([prev, add]) if len(add) else prev
+            limit = float(new_m1[-1, 0]) + 60 if len(new_m1) else s["done"]   # only bars this month's M1 covers
         else:
+            m1 = prev
             limit = math.inf
 
         track = self._track(s["path"], s["symbol"], tf)
         e = Extra.from_state(s.get("extra"))
-        data = {x: _series(x, rows, _spreads(rows, c.spread, e)) for x, rows in s["bars"].items()}
+        data = {x: _series(x, rows, _spreads(rows, c.spread, e)) for x, rows in arrs.items()}
         main = data[tf]
         try:
             if any(len(v) == 0 for v in data.values()):            # months before the symbol's first bar (BTC, XTI 10Y)
@@ -136,7 +152,6 @@ class BackfillEngine:
             ready = False
         ct = main.close_time
         base = s["seen"] - len(main)                               # the global index of main[0]
-        m1 = np.asarray(s["m1"], dtype=np.float64).reshape(-1, 4)
         mt = m1[:, 0]
         # every bar's M1 range at once, and the bars as plain floats (2026-10-06: the same numbers, ~2x faster)
         lo_i = np.searchsorted(mt, main.time, "left").tolist()
@@ -166,9 +181,9 @@ class BackfillEngine:
         # trim: the last N bars per timeframe, plus the main bars not processed yet and their M1 minutes
         waiting = int(np.sum(ct > s["done"]))
         for x, n in s["keep"].items():
-            s["bars"][x] = s["bars"][x][-(n + (waiting if x == tf else 0)):]
+            s["bars"][x] = arrs[x][-(n + (waiting if x == tf else 0)):].tolist()
         first = float(main.time[len(main) - waiting]) if waiting else math.inf
-        s["m1"] = [r for r in s["m1"] if r[0] >= first]
+        s["m1"] = m1[m1[:, 0] >= first].tolist()
         return s
 
     def finish(self, state: dict) -> dict:
