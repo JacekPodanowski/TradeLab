@@ -398,9 +398,9 @@ def pending(root: Path, data: Path) -> list[Path]:
 # ---------------- running ----------------
 def step(root: Path, data: Path, cache, stop: threading.Event | None = None,
          progress: Callable[[str, float], None] | None = None, now: datetime | None = None,
-         only: str | None = None) -> str | None:
+         only: str | None = None, workers: int | None = None) -> str | None:
     """Run (or resume) the first job waiting (or the job `only`); None when every job is answered. Returns what
-    it did."""
+    it did. Its runs go `workers` side by side (default: control/bot.yaml `backfill.workers`)."""
     from ..backtest.run import backtest
     root, data = Path(root), Path(data)
     stop = stop or threading.Event()
@@ -426,22 +426,37 @@ def step(root: Path, data: Path, cache, stop: threading.Event | None = None,
     st[job.id] = rec
     _save(data, st)
     t0 = time.monotonic()
-    for i, run in enumerate(job.runs):
-        if run.key in rec["runs"]:
-            continue
+    todo = [r for r in job.runs if r.key not in rec["runs"]]
+    n = workers if workers is not None else _workers(root)
+    kw = {"costs": job.costs} if job.costs else {}
+    for b in range(0, len(todo), max(1, n)):                     # `n` runs side by side (2026-10-06: 1 before)
+        batch = todo[b:b + max(1, n)]
+        done = len(job.runs) - len(todo) + b
         if stop.is_set():
             rec["state"] = "paused"
             _save(data, st)
-            return f"job {job.id} paused at run {i + 1}/{len(job.runs)}"
+            return f"job {job.id} paused at run {done + 1}/{len(job.runs)}"
         if progress:
-            progress(job.id, i / len(job.runs))
-        try:
-            s = backtest(job.docs[(run.strategy, run.variant)] if run.variant != "base" else job.paths[run.strategy],
-                         run.symbol, run.tf, run.start, run.end, cache=cache, costs=job.costs or None)
-            rec["runs"][run.key] = {k: v for k, v in s.items() if not isinstance(v, list) and k != "m1_bars"}
-        except Exception as e:                                   # one bad run is reported, the job goes on
-            log.warning("job %s run %s: %s", job.id, run.key, e)
-            rec["runs"][run.key] = {"error": f"{type(e).__name__}: {e}"[:300]}
+            progress(job.id, done / len(job.runs))
+        units = [(job.docs[(r.strategy, r.variant)] if r.variant != "base" else str(job.paths[r.strategy]),
+                  r.symbol, r.tf, r.start.isoformat(), r.end.isoformat(), kw) for r in batch]
+        got = None
+        if n > 1 and len(units) > 1:
+            from ..evolver import pool
+            try:
+                got = pool.run(units, n, root=root, data=data)
+            except Exception as err:                             # a process died (out of memory?): one by one
+                log.warning("job %s: %d runs side by side failed (%s), one by one", job.id, len(units), err)
+        if got is None:
+            got = [_one_run(backtest, cache, u) for u in units]
+        for r, (kind, s, _secs) in zip(batch, got):
+            if kind == "ok":
+                rec["runs"][r.key] = {k: v for k, v in s.items() if not isinstance(v, list) and k != "m1_bars"}
+                if job.kind == "placebo":                        # the trades' entry times and R, to pair them
+                    rec["runs"][r.key]["log"] = [[t[0], t[3]] for t in s.get("trade_log") or []]
+            else:                                                # one bad run is reported, the job goes on
+                log.warning("job %s run %s: %s", job.id, r.key, s)
+                rec["runs"][r.key] = {"error": str(s)[:300]}
         rec["seconds"] = round(rec.get("seconds", 0) + time.monotonic() - t0, 1)
         t0 = time.monotonic()
         _save(data, st)
@@ -451,6 +466,17 @@ def step(root: Path, data: Path, cache, stop: threading.Event | None = None,
         _count_variants(data, job, rec)
     write_answer(root, job, rec)
     return f"job {job.id} done: {len(job.runs)} runs"
+
+
+def _workers(root: Path) -> int:
+    from .backfill import settings
+    return max(1, int(settings(root)["workers"]))
+
+
+def _one_run(backtest, cache, unit) -> tuple[str, object, float]:
+    """One run here, in this process (the same result shape as evolver/pool.run)."""
+    from ..evolver.pool import _one
+    return _one(backtest, cache, unit)
 
 
 def _count_variants(data: Path, job: Job, rec: dict) -> None:

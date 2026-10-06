@@ -67,6 +67,13 @@ BRACKET_COST_X = 5.0
 BRACKET_MIN_ATR = 1.5            # narrower than this is the same test as the 1-ATR one: not run
 BRACKET_MAX_ATR = 4.0
 RANK = {"rejected": 0, "needs_more_data": 1, "confirmed": 2}
+ROOT_FOR_POOL: dict = {}         # the step's root and data, for the pool's children (each opens the Lab's bar cache)
+
+
+def _workers() -> int:
+    from ..research.backfill import settings
+    root = ROOT_FOR_POOL.get("root")
+    return max(1, int(settings(Path(root))["workers"])) if root else 1
 
 
 class Stopped(Exception):
@@ -156,8 +163,10 @@ def step(root: Path, data: Path, cache=None, stop: threading.Event | None = None
     except FileExistsError:
         return "busy: another Formationer step is running"
     try:
+        ROOT_FOR_POOL.update(root=root, data=data)
         return _step(root, data, cache, stop, now, period, backtest)
     finally:
+        ROOT_FOR_POOL.clear()
         lock.unlink(missing_ok=True)
 
 
@@ -413,16 +422,34 @@ def write_inverse(root: Path, f: dict, extra: dict | None, now: datetime) -> Non
 def mini_backtest(f: dict, tracks, start: datetime, end: datetime, cache, stop: threading.Event, backtest=None,
                   stop_atr: float = 1.0) -> dict:
     """The claim as a trade on every track, after costs; the trades pooled and clustered by their exit day.
-    `cost_atr` = the round-trip costs per trade in ATR (cost in R x the stop in ATR), for the bracket (I-015)."""
+    `cost_atr` = the round-trip costs per trade in ATR (cost in R x the stop in ATR), for the bracket (I-015).
+    With the real backtest the tracks run side by side (control/bot.yaml `backfill.workers`, 2026-10-06)."""
+    doc = trade_doc(f, stop_atr)
+    if stop.is_set():
+        raise Stopped()
+    outs = None
+    workers = _workers() if backtest is None else 1
+    if workers > 1 and len(tracks) > 1:
+        from ..evolver import pool
+        try:
+            got = pool.run([(doc, s, tf, start.isoformat(), end.isoformat()) for s, tf in tracks], workers,
+                           root=ROOT_FOR_POOL.get("root"), data=ROOT_FOR_POOL.get("data"))
+        except Exception as err:                                       # a process died (out of memory?): one by one
+            log.warning("formation %s: tracks side by side failed (%s), one by one", f["id"], err)
+            got = None
+        if got is not None:
+            bad = next((res for kind, res, _ in got if kind != "ok"), None)
+            if bad is not None:
+                raise RuntimeError(f"mini-backtest: {bad}")
+            outs = [res for _, res, _ in got]
     if backtest is None:
         from ..backtest.run import backtest
-    doc = trade_doc(f, stop_atr)
     rs, days, cells = [], [], []
     cost, n_cost = 0.0, 0
-    for sym, tf in tracks:
+    for k, (sym, tf) in enumerate(tracks):
         if stop.is_set():
             raise Stopped()
-        out = backtest(doc, sym, tf, start, end, cache=cache)
+        out = outs[k] if outs is not None else backtest(doc, sym, tf, start, end, cache=cache)
         log_ = out.get("trade_log")
         rs += list(out.get("trades_r") or [])
         if log_:
