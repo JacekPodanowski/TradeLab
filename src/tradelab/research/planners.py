@@ -59,6 +59,7 @@ class Planner:
         self.inflight: dict[str, Task] = {}
         self.why_idle: str | None = None
         self.left, self.left_work = 0, 0.0
+        self.queued: list[str] = []                      # titles of tasks it can't offer yet (they wait their turn)
 
     def count(self, weights) -> None:
         """The queue's size: `weights` = one weight per task still queued."""
@@ -198,14 +199,16 @@ class BackfillPlanner(Planner):
 # ---------------- formations: one test per task ----------------
 class FormationsPlanner(Planner):
     lane = "formations"
+    serial = True                                       # one test at a time: the finish estimate can't spread it
 
     def refresh(self, now: datetime) -> None:
         from ..formations import run as frun
-        n = len(frun.upcoming(self.root, 10 ** 6))
+        up = [t for t in frun.upcoming(self.root, 10 ** 6) if not set(t.split()) & set(self.inflight)]
+        self.queued = up[:3]                                     # shown under the formations core while one runs
         if self.inflight:
-            self.count([1.0] * max(n - len(self.inflight), 0))
+            self.count([1.0] * len(up))
             return
-        self.count([1.0] * n)
+        self.count([1.0] * len(up))
         lock = frun._lock(self.data)
         if lock.exists() and not frun.lock_stale(lock):
             self.tasks, self.why_idle = [], "a shell's Formationer step holds data/formations/step.lock"

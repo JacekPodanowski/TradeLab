@@ -172,6 +172,27 @@ def test_the_tasks_left_and_the_finish_estimate_from_the_learned_rates():
     assert s.status()["left"]["eta_s"] == 375                    # b2 half done; f1 reported no step yet: 60 s
 
 
+def test_a_one_at_a_time_lane_shows_what_waits_and_isnt_spread_over_the_cores():
+    fm = Fake("formations", ["!f1"])
+    fm.serial, fm.left_extra = True, 4
+    orig = fm.refresh
+    def refresh(now):
+        orig(now)
+        fm.count([1.0] * (len(fm.tasks) + fm.left_extra))         # 4 more formation tests behind f1
+        fm.queued = ["test f2", "test f3", "test f4"]
+    fm.refresh = refresh
+    s = Scheduler({p.lane: p for p in (Fake("backtests"), fm, Fake("evolver"), Fake("knowledge"))}, 6, Manual,
+                  clock=lambda: 1000.0)
+    s.set_on(True)
+    s.step(NOW)
+    s.rates = {"formations": 60.0}
+    st = s.status()
+    core2 = st["cores"][1]
+    assert core2["now"]["title"] == "formations !f1" and [x["title"] for x in core2["next"]] == ["test f2", "test f3", "test f4"]
+    assert all(x["waits"] for x in core2["next"])
+    assert st["left"]["tasks"] == 5 and st["left"]["eta_s"] == 300      # 5 x 60 s one after another, not / 6 cores
+
+
 def test_inline_tasks_run_and_their_results_reach_the_planner():
     bt = Fake("backtests", ["b1", "b2"])
     s = sched([bt, Fake("formations"), Fake("evolver"), Fake("knowledge")], cores=2)

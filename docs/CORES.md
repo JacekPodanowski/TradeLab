@@ -25,7 +25,8 @@ it picks it up within minutes (at once after a pull, at most 5 minutes later).
 - **Run a job again:** change its file (a comment is enough): a job runs once per file content.
 - **Watch it:** the Research page's Cores card (live; its headline: every task still to do and when all are done,
   from each lane's learned seconds per year of data: `Scheduler.left()`; the evolver counts only its current
-  stage); `tradelab research status` (each core's task); a cloud
+  stage; formation tests run one at a time, so their work isn't spread over the cores, and the ones waiting their
+  turn show under the formations core); `tradelab research status` (each core's task); a cloud
   session reads `results/LAB.md` (which commit the Lab runs) and the answers above.
 - **Give the PC back:** Sleep (1-12 h) or the meditation button on the panel, or `tradelab research off --for 3h`:
   every task saves its place and the heavy work stops; Wake (or the time running out) resumes it.

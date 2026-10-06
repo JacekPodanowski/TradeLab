@@ -504,6 +504,8 @@ class Scheduler:
             out += [{"title": t.title, "lane": t.lane} for t in self.available(lane, k - len(out))]
             if len(out) >= k:
                 break
+        if not out and slot.home in self.planners:       # its lane's tasks waiting their turn (one at a time)
+            out = [{"title": t, "lane": slot.home, "waits": True} for t in getattr(self.planners[slot.home], "queued", [])]
         return out[:k]
 
     def status(self) -> dict:
@@ -534,8 +536,9 @@ class Scheduler:
     def left(self) -> dict:
         """{tasks, by_lane, eta_s, unknown}: every task still to do (queued and running), and the seconds until all
         are done on all the cores at the learned rates; `unknown` = lanes with work but no rate of their own yet,
-        estimated at the other lanes' mean rate (eta_s None while no lane has a rate)."""
-        by_lane, work, unknown = {}, 0.0, []
+        estimated at the other lanes' mean rate (eta_s None while no lane has a rate). A `serial` lane (formation
+        tests: one at a time) can't spread over the cores: everything ends no sooner than its own work does."""
+        by_lane, work, unknown, serial = {}, 0.0, [], 0.0
         now = self.clock()
         mean = sum(self.rates.values()) / len(self.rates) if self.rates else None
         for lane, p in self.planners.items():
@@ -550,10 +553,13 @@ class Scheduler:
                 if mean is None:
                     continue
                 rate = mean
-            work += float(getattr(p, "left_work", 0.0)) * rate
+            mine = float(getattr(p, "left_work", 0.0)) * rate
             for s in run:                                    # what a running task still needs
                 need = s.task.weight * rate
                 done = need * s.progress if s.progress is not None else now - s.started
-                work += max(need - done, 0.0)
+                mine += max(need - done, 0.0)
+            work += mine
+            if getattr(p, "serial", False):
+                serial = max(serial, mine)
         return {"tasks": sum(by_lane.values()), "by_lane": by_lane, "unknown": unknown,
-                "eta_s": round(work / max(len(self.slots), 1)) if mean is not None else None}
+                "eta_s": round(max(work / max(len(self.slots), 1), serial)) if mean is not None else None}
