@@ -4,7 +4,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 R per trade; d = the variant minus its parent on the same trades.
 
 - **waits:** no
-- **searching:** S-0097 nas100_orb30_break@v1, stage candidates, since 2026-10-06T13:18, 15 backtests (0 from backfill cells), 5 queued
+- **searching:** S-0098 nas100_orb_retrace@v1, stage parent, since 2026-10-06T13:52, 0 backtests (0 from backfill cells), 1 queued
 
 ## Last search per family
 
@@ -26,6 +26,7 @@ R per trade; d = the variant minus its parent on the same trades.
 | london_breakout>EURUSD | london_breakout@v1>EURUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T17:58 | refused | 0.11 | 28 | 0 | no finding: best +trend_h1_l: d +0.04R < 0.10 p=0.17 (54 tried in the family) |
 | london_breakout>GBPUSD | london_breakout@v1>GBPUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T17:51 | refused | 0.10 | 28 | 0 | no finding: best +trend_h1_l: d +0.07R < 0.10 p=0.0471 (45 tried in the family) |
 | london_breakout_au | london_breakout_au@v1 · 2021-04-01 · costs_v2 · ev2 | 2026-10-03T16:01 | refused | 0.14 | 28 | 0 | no finding: best +adx_min: d +0.05R < 0.10 p=0.0251 (27 tried in the family) |
+| nas100_orb30_break | nas100_orb30_break@v1 · 2021-04-01 · costs_v2 · ev2 · g5 | 2026-10-06T13:52 | refused | 0.56 | 20 | 0 | no finding: best min_range_atr 0.15→0.4: d +0.10R < 0.10 p=0.0804 (13 tried in the family) |
 | pdh_pdl_sweep | pdh_pdl_sweep@v1 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T14:48 | refused | 0.32 | 117 | 0 | no finding: best -EURUSD@M5: d +0.03R < 0.10 p=0.0123 (61 tried in the family) |
 | pdh_pdl_sweep>EURUSD | pdh_pdl_sweep@v1>EURUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T18:14 | refused | 0.12 | 34 | 0 | no finding: best -M5 (timeframe): d +0.10R < 0.10 p=0.00933 (85 tried in the family) |
 | pdh_pdl_sweep>GBPUSD | pdh_pdl_sweep@v1>GBPUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T18:06 | refused | 0.12 | 34 | 0 | no finding: best -M5 (timeframe): d +0.10R < 0.10 p=0.00451 (73 tried in the family) |
@@ -52,8 +53,6 @@ R per trade; d = the variant minus its parent on the same trades.
 
 ## Last 30 events
 
-- 2026-10-02T18:56 REFUSED rsi2_reversion variant=rsi2_reversion@v1 search=S-0082 symbol=USDJPY: no finding: best -M15 (timeframe): d +0.01R < 0.10 p=0.137 (116 tried in the family)
-- 2026-10-02T18:57 SEARCH squeeze_breakout variant=squeeze_breakout@v1 search=S-0083 symbol=BTCUSD: specialize on BTCUSD (790 parent trades), 3 tracks
 - 2026-10-02T19:06 REFUSED squeeze_breakout variant=squeeze_breakout@v1 search=S-0083 symbol=BTCUSD: no finding: best kc_mult 1.5→2.0: d +0.07R < 0.10 p=0.0505 (87 tried in the family)
 - 2026-10-02T19:08 SEARCH squeeze_breakout variant=squeeze_breakout@v1 search=S-0084 symbol=NAS100: specialize on NAS100 (389 parent trades), 3 tracks
 - 2026-10-02T19:16 REFUSED squeeze_breakout variant=squeeze_breakout@v1 search=S-0084 symbol=NAS100: no finding: best min_squeeze_bars 6→3: d +0.01R < 0.10 p=0.399 (97 tried in the family)
@@ -82,6 +81,8 @@ R per trade; d = the variant minus its parent on the same trades.
 - 2026-10-06T04:28 SEARCH index_orb variant=index_orb@v1 search=S-0096: IS 2021-04-01..2024-09-30, OOS ..2026-04-01, 1 tracks
 - 2026-10-06T04:49 REFUSED index_orb variant=index_orb@v1 search=S-0096: no finding: best min_bar_atr 0.05→0.2: d +0.09R < 0.10 p=0.34 (35 tried in the family)
 - 2026-10-06T13:18 SEARCH nas100_orb30_break variant=nas100_orb30_break@v1 search=S-0097: IS 2021-04-01..2024-09-30, OOS ..2026-04-01, 1 tracks
+- 2026-10-06T13:52 REFUSED nas100_orb30_break variant=nas100_orb30_break@v1 search=S-0097: no finding: best min_range_atr 0.15→0.4: d +0.10R < 0.10 p=0.0804 (13 tried in the family)
+- 2026-10-06T13:52 SEARCH nas100_orb_retrace variant=nas100_orb_retrace@v1 search=S-0098: IS 2021-04-01..2024-09-30, OOS ..2026-04-01, 1 tracks
 
 ## Out of sample
 
@@ -89,7 +90,7 @@ no search has reached out of sample yet
 
 ## Candidates of the latest search (S-0097)
 
-registry rows: screened 8; the first in order:
+registry rows: screened 8, candidate 5; the first in order:
 - X-00904 screened +with_prev_day_s: d +0.013, p 0.34
 - X-00905 screened min_range_atr 0.15→0.3: d +0.011, p 0.42
 - X-00906 screened +daily_trend_l: d +0.010, p 0.4
