@@ -1,0 +1,10 @@
+# supertrend_ema200_trend is profitable in every backfill period (1Y +0.12, 3Y +0.09 ±0.07 on 639, 5Y +0.04, 10Y
+# +0.04R a trade on 1,754), but only its 3Y interval clears 0. Before it trades on the demo (owner session
+# 2026-10-06): does its direction beat a coin at the same moments and distances, or is the profit only when it
+# trades? p <= 0.05: the direction is real.
+job: placebo
+question: "Does supertrend_ema200_trend's direction beat a random direction at the same moments and distances?"
+strategies: [supertrend_ema200_trend@v1]
+symbols: [BTCUSD, XAUUSD]
+periods: [5Y, 10Y]
+draws: 2000

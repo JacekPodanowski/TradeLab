@@ -1,0 +1,9 @@
+# supertrend_ema200_trend before the demo (owner session 2026-10-06): does it survive fills three times worse than
+# the cost model's slippage (audit A-25: our breakout fills were worse than modelled)? Gold 0.10 -> 0.30, bitcoin
+# 10 -> 30 a fill.
+job: backtest
+question: "Does supertrend_ema200_trend keep its result at three times the model's slippage?"
+strategies: [supertrend_ema200_trend@v1]
+symbols: [BTCUSD, XAUUSD]
+periods: [5Y, 10Y]
+costs: {XAUUSD: {slippage: 0.30}, BTCUSD: {slippage: 30}}
