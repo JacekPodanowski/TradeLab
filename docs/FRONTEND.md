@@ -99,7 +99,7 @@ Match the reference for each page. Everything not listed as an action is read-on
 
 ### Strategies
 
-A card grid, one card per family: name, `GENERAL` / `ADJUSTED` badge, description (for adjusted: "For gold (XAUUSD), based on london_breakout@v1"), version lineage chips (champion filled with accent-dim, challenger outlined, retired struck through), a **timeframe row** (each TF with its average E), symbol chips (★ favourite = gain outline, ✕ avoid = loss outline), and a "versions n/10" meter. Live results and the backtest periods show **total R** with the trade count (owner, 2026-10-05), not R per trade.
+A card grid, one card per family: name, `GENERAL` / `ADJUSTED` badge, description (for adjusted: "For gold (XAUUSD), based on london_breakout@v1"), version lineage chips (champion filled with accent-dim, challenger outlined, retired struck through), a **timeframe row** (each TF with its average E), symbol chips (★ favourite = gain outline, ✕ avoid = loss outline), and a "versions n/10" meter. Live results and the backtest periods show **total R** with the trade count (owner, 2026-10-05), not R per trade. The families are the analyzer's, without the archived ones, plus every family in `strategies/` it hasn't listed yet (owner, 2026-10-06): a strategy added to the code appears on the open page at its next 10-second refresh (§4), with its versions as `candidate` until the analyzer's next run.
 
 ### Formations
 

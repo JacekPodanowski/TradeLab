@@ -191,3 +191,18 @@ def test_the_managers_review_is_parsed_for_the_overview(tmp_path):
     assert r["at"] == "2026-10-05 18:07 UTC" and r["lab"] == "online" and r["title"] == "Two archived, one new to test"
     assert r["summary"] == "One. **Two** is bold. Three. Four. Five."                 # at most 5 sentences
     assert r["sentences"] == ["One.", "**Two** is bold.", "Three.", "Four.", "Five."]    # one a line on the panel
+
+
+def test_a_new_strategy_reaches_the_open_strategies_page_on_its_next_refresh(make_client, tmp_path):
+    (tmp_path / "control").mkdir()
+    (tmp_path / "control" / "portfolio.yaml").write_text("families: {}\n", encoding="utf-8")
+    c = make_client(fixtures=False)
+    first = c.get("/p/strategies")
+    h = first.headers["X-Live-Hash"]
+    assert c.get("/p/strategies", headers={"X-Live-Hash": h}).status_code == 204       # nothing new: no reload
+    (tmp_path / "strategies" / "fresh").mkdir(parents=True)                           # a strategy added to the code
+    (tmp_path / "strategies" / "fresh" / "v1.tsf.yaml").write_text(
+        "meta: {id: fresh, version: 1, description: '[GENERAL] Works on: XAUUSD.'}\n"
+        "market: {symbols: [XAUUSD], timeframes: [H1]}\n", encoding="utf-8")
+    again = c.get("/p/strategies", headers={"X-Live-Hash": h})
+    assert again.status_code == 200 and "fresh" in again.text and "fresh" not in first.text
