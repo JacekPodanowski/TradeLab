@@ -17,7 +17,8 @@ GROUPS = yaml.safe_load((ROOT / "config/symbol_groups.yaml").read_text(encoding=
 
 TF_MIN = {"M1": 1, "M5": 5, "M15": 15, "M30": 30, "H1": 60, "H4": 240, "D1": 1440}
 INDICATORS = {"sma", "ema", "wma", "rsi", "atr", "adx", "macd", "stoch", "bbands", "keltner", "donchian", "supertrend",
-              "squeeze", "vwap", "session_range", "prev_day", "price_at", "stdev", "zscore", "roc", "highest", "lowest"}
+              "squeeze", "vwap", "session_range", "prev_day", "price_at", "stdev", "zscore", "roc", "highest", "lowest",
+              "sr_levels", "structure"}
 FUNCTIONS = {"cross_above", "cross_below", "highest", "lowest", "rising", "falling", "bars_since", "between", "abs",
              "min", "max", "round", "time_in", "time_is", "weekday_in", "pips", "points", "pct"}
 DURATION = re.compile(r"^\d+[mhd]$")

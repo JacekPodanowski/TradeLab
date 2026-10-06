@@ -1,0 +1,18 @@
+# PLAN direction 1 (owner, 2026-10-06): do the new detectors make our strategies better? Our one proven edge
+# and its sibling first. Each filter runs as +name (the trades it keeps) and -name (the trades it removes).
+# room_h1: a level touched twice or more within 1 H1 ATR against the trade blocks it; a trade with no level on that side at all is
+# unknown, so it falls out of both + and - (new highs / lows): compare + and - with each other, not with base.
+job: filter
+question: "Do index_orb and nas100_orb_retrace do better when the H4 or daily market-structure trend agrees, or with room to the next H1 level?"
+strategies: [index_orb@v1, nas100_orb_retrace@v1]
+symbols: [NAS100]
+periods: [5Y, 10Y]
+indicators:
+  st_h4:     {fn: structure, swing: 3, tf: H4}
+  st_d1:     {fn: structure, swing: 3, tf: D1}
+  lv_h1:     {fn: sr_levels, left: 5, right: 5, lookback: 300, tol_atr: 0.25, min_touches: 2, tf: H1}
+  atr_lv_h1: {fn: atr, length: 14, tf: H1}
+filters:
+  trend_h4: {long: "st_h4.dir == 1", short: "st_h4.dir == -1"}
+  trend_d1: {long: "st_d1.dir == 1", short: "st_d1.dir == -1"}
+  room_h1:  {long: "lv_h1.resistance - close > atr_lv_h1", short: "close - lv_h1.support > atr_lv_h1"}

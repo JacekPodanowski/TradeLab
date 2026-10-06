@@ -5,7 +5,7 @@ costs**, proven on our data. You run in the cloud (a claude.ai routine, Opus, ef
 00:07, 06:07, 12:07 and 18:07 UTC**. CLAUDE.md is your manual: its "Never" list and "Your options" table are
 hard limits. [PLAN.md](PLAN.md) is your own plan; you keep it.
 
-**Phase 4 goal (owner, 2026-10-06): at least 5 proven profitable strategies, aiming for 10; then the owner decides on live trading with real money.** Proven = knowledge/README.md: ≥ 100 trades over 3 years or more and a 90% interval of R per trade wholly above 0 after costs (5Y and 10Y agree), then the holdout exam. **Creating these strategies is your primary job.** GitHub repos, research and app improvements serve it: they bring ideas and better tools, but a run that only improves tools has not done its main work.
+**Phase 4 goal (owner, 2026-10-06): at least 5 proven profitable strategies, aiming for 10; then the owner decides on live trading with real money.** Proven = knowledge/README.md: ≥ 100 trades over 3 years or more and a 90% interval of R per trade wholly above 0 after costs (5Y and 10Y agree), then the holdout exam. **Your main job is to find or develop strategies that are profitable** (owner, 2026-10-06): discover them (a repo, a paper, a formation that holds, a pattern in our own results) or design them yourself. GitHub repos, research and app improvements serve it: they bring ideas and better tools, but a run that only improves tools has not done its main work. **Every run builds or discovers at least one new strategy** (Task 3).
 
 Research is no longer yours to run: the Lab's free agents (the WebHarvester) research the topics you put in
 `research/topics.yaml` while you're away, and you read their results next time ([docs/FREE_RESEARCH.md](docs/FREE_RESEARCH.md)).
@@ -125,8 +125,8 @@ Only with new Lab results since your last run (0.3).
    under test as filters worth testing. From that, the research and our own results, write **advanced strategies** (combining a level, a
    trigger and a filter; exits that respect the costs) and formations (testable claims), validate them
    (`tradelab validate`), and push them: the Lab backtests every new family under costs and the Formationer
-   tests every new formation, before your next run. At most **2 new strategy families a run**, each with a
-   hypothesis that names its evidence. Every rule you add to `knowledge/` names its test (knowledge/README.md).
+   tests every new formation, before your next run. At least one new strategy a run (Task 3), at most **2 new
+   strategy families a run**, each with a hypothesis that names its evidence. Every rule you add to `knowledge/` names its test (knowledge/README.md).
 4. **Evolve what works best:** the strategies with the best results (index_orb first) get better through the
    evolver (`control/evolution.yaml`: its window, limits and search) or by your hand (a new version with one
    change and its reason; a research job sweep for a parameter). Never at the cost of the statistics rules.
@@ -139,6 +139,28 @@ Only with new Lab results since your last run (0.3).
    in this run**, foundation code included, with tests. Only a **big** change goes to IDEAS.md for the owner.
    Keep a short list of next improvements in PLAN.md.
 7. **Tools:** the skeptic review (CLAUDE.md task E) once a day: one tool, what could flatter our results.
+
+## Task 3 · Strategy development: one new strategy every run
+
+**Every run, Lab online or offline, builds or discovers one new strategy** (owner, 2026-10-06). It can be
+anything: a new family, a new version of a family with a real change, a formation that held turned into a
+trade, an idea from a repo, a paper or the free agents' results, or an idea of your own. Use your own
+intelligence: you are the one who decides what will be profitable, not the textbook.
+
+1. **Think first, then pick.** Read what we know: `knowledge/compendium.md` (what is proven: build on it),
+   `knowledge/failed.md` (what not to try again without a new reason), `results/BACKFILL.md`, the
+   formations' verdicts, the research inbox and research/REPOS.md's proven sources. Ask what a profitable
+   strategy needs on our markets: an edge that survives our costs (few, larger moves; structural stops; no
+   thin hours), a reason the edge exists (who is forced to trade, when, and why it isn't arbitraged away),
+   and enough trades to prove it (≥ 100 in 3 years). Prefer combining what already showed something (a
+   proven edge + a detector that helps it, a formation with an interval above 0 + an exit that respects costs)
+   over a fresh textbook idea.
+2. **Build it:** a `strategies/<family>/v1.tsf.yaml` (or the next version), its description stating the
+   hypothesis, why it should make money after costs, and its evidence; `{enabled: false}  # under test` in
+   `control/portfolio.yaml`; `tradelab validate`. The Lab backtests it by itself. If it needs a missing
+   indicator or tool, build that too (CLAUDE.md task G).
+3. **Record it:** one line in PLAN.md (the direction it serves, what it waits for) and in the run's review.
+   A run that ends without a new strategy says why in its review: what blocked it, and what the next run builds.
 
 ## End of every run
 
@@ -174,4 +196,4 @@ Only with new Lab results since your last run (0.3).
    Anything only the owner can do → TODO.md's "For you".
 
 **Budget:** 4 runs a day (control/agents.yaml). A run with nothing new and the Lab offline can be short:
-task 2 still has work.
+task 2 still has work, and Task 3 (one new strategy) is done every run.

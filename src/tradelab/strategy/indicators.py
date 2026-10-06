@@ -5,6 +5,8 @@ indicator), NaN until enough bars exist, booleans as 1.0 / 0.0.
 """
 from __future__ import annotations
 
+from bisect import bisect_left, bisect_right
+
 import numpy as np
 from numpy.lib.stride_tricks import sliding_window_view
 
@@ -371,6 +373,152 @@ def lowest(s, source="low", length=20):
     return {"value": lowest_(globals()["source"](s, source), _int(length, "length"))}
 
 
+# ---------------- levels and market structure (PLAN direction 1 and 3, 2026-10-06) ----------------
+def pivots(s: BarSeries, left: int, right: int) -> tuple[np.ndarray, np.ndarray]:
+    """Swing highs and lows at the bar they happen (NaN elsewhere): a high above the `left` bars before it and
+    not below the `right` bars after it (a low mirrored). It is only KNOWN `right` bars later: callers read a
+    pivot at bar j from bar j + right on, never before."""
+    n = len(s)
+    ph, pl = np.full(n, NAN), np.full(n, NAN)
+    if n < left + right + 1:
+        return ph, pl
+    j = np.arange(left, n - right)
+    hl = sliding_window_view(s.high, left)[: n - left - right].max(axis=1) if left else np.full(len(j), -np.inf)
+    hr = sliding_window_view(s.high[left + 1:], right).max(axis=1)[: len(j)] if right else np.full(len(j), -np.inf)
+    ll = sliding_window_view(s.low, left)[: n - left - right].min(axis=1) if left else np.full(len(j), np.inf)
+    lr = sliding_window_view(s.low[left + 1:], right).min(axis=1)[: len(j)] if right else np.full(len(j), np.inf)
+    hi, lo = s.high[j], s.low[j]
+    is_h, is_l = (hi > hl) & (hi >= hr), (lo < ll) & (lo <= lr)
+    ph[j[is_h]], pl[j[is_l]] = hi[is_h], lo[is_l]
+    return ph, pl
+
+
+def _clusters(p: list[float], tol: float) -> list[tuple[int, int]]:
+    """Index ranges [a, b) of the sorted prices `p`: a gap over `tol` splits; a range wider than 2 x tol is split
+    again at its largest gap (the one nearest the middle on a tie), so it is the same up and down (the mirror
+    test). Plain lists: a window holds a few dozen pivots, where numpy's per-call cost would dominate.
+    Prices sit on a tick grid, so equal gaps (and a gap equal to the tolerance) are common: every comparison
+    allows `eps`, or float noise would group the same prices differently up and down."""
+    if not p:
+        return []
+    eps = 1e-9 * max(abs(p[0]), abs(p[-1]))
+    out, todo, a = [], [], 0
+    for i in range(1, len(p)):
+        if p[i] - p[i - 1] > tol + eps:
+            todo.append((a, i))
+            a = i
+    todo.append((a, len(p)))
+    while todo:
+        a, b = todo.pop()
+        if b - a < 2 or p[b - 1] - p[a] <= 2 * tol + eps:
+            out.append((a, b))
+            continue
+        top = max(p[i + 1] - p[i] for i in range(a, b - 1))
+        mid = (p[a] + p[b - 1]) / 2
+        far = {i: abs((p[i] + p[i + 1]) / 2 - mid) for i in range(a, b - 1) if p[i + 1] - p[i] >= top - eps}
+        near = min(far.values())
+        cuts = [a] + [i + 1 for i in sorted(far) if far[i] <= near + eps] + [b]   # two equally central: cut both
+        todo += list(zip(cuts[:-1], cuts[1:]))
+    return out
+
+
+def sr_levels(s, left=5, right=5, lookback=300, tol_atr=0.25, min_touches=1, atr_length=14):
+    """Support and resistance from swing pivots (Chung & Bellotti 2021, arXiv 2101.07410: a level's touches
+    and age). The pivots (highs and lows alike) known at bar i and born in its last `lookback` bars are grouped
+    by price into zones (`_clusters`, tolerance tol_atr x the simple-average true range); each zone is a level:
+    its price the mean of its pivots, its touches the number of pivots, its age the bars since its first one.
+    A level below the close is support, above it resistance (a broken level changes role by itself; one exactly
+    at the close is neither). Outputs
+    the nearest support and resistance with at least `min_touches`, their touches and age, and how many such
+    levels there are. Memory is finite (the window and an SMA of the true range): once `lookback + left` bars
+    exist a value doesn't depend on where the data starts, and it is NaN before that."""
+    left, right, lookback, k = _int(left, "left"), _int(right, "right"), _int(lookback, "lookback"), _int(atr_length, "atr_length")
+    if right >= lookback:
+        raise ValueError("sr_levels: right must be below lookback")
+    tol_atr, min_t = float(tol_atr), float(min_touches)
+    n = len(s)
+    names = ("support", "resistance", "support_touches", "resistance_touches", "support_age", "resistance_age", "count")
+    out = {o: np.full(n, NAN) for o in names}
+    ph, pl = pivots(s, left, right)
+    pj = np.concatenate((np.flatnonzero(~np.isnan(ph)), np.flatnonzero(~np.isnan(pl))))
+    pp = np.concatenate((ph[~np.isnan(ph)], pl[~np.isnan(pl)]))
+    order = np.argsort(pj, kind="stable")
+    pj, pp = pj[order], pp[order]
+    rng = sma_(true_range(s), k)
+    start = lookback + left - 1                                   # the first bar with a whole window behind it
+    if start >= n:
+        return out
+    changes = np.unique(np.concatenate(([start], pj + right, pj + lookback)))
+    changes = changes[(changes >= start) & (changes < n)]
+    bounds = np.append(changes, n).tolist()
+    pj_l, pp_l, close, ends = pj.tolist(), pp.tolist(), s.close.tolist(), (pj + right).tolist()
+    cols = {o: [NAN] * n for o in names}
+    sup, res, sut, ret, sua, rea, cnt = (cols[o] for o in names)
+    for a, b in zip(bounds[:-1], bounds[1:]):
+        if rng[a] != rng[a]:
+            continue
+        lo, hi = bisect_right(pj_l, a - lookback), bisect_right(ends, a)
+        win = sorted(zip(pp_l[lo:hi], pj_l[lo:hi]))
+        p = [x[0] for x in win]
+        lv = [(sum(p[u:v]) / (v - u), float(v - u), min(x[1] for x in win[u:v]))
+              for u, v in _clusters(p, tol_atr * rng[a]) if v - u >= min_t]
+        lv.sort()
+        price = [x[0] for x in lv]
+        for i in range(a, b):
+            cnt[i] = float(len(lv))
+            eps = 1e-9 * abs(close[i])                            # a level AT the close is neither side
+            k, h = bisect_left(price, close[i] - eps), bisect_right(price, close[i] + eps)
+            if k:
+                sup[i], sut[i], sua[i] = lv[k - 1][0], lv[k - 1][1], float(i - lv[k - 1][2])
+            if h < len(lv):
+                res[i], ret[i], rea[i] = lv[h][0], lv[h][1], float(i - lv[h][2])
+    out = {o: np.array(cols[o], dtype=np.float64) for o in names}
+    return out
+
+
+def structure(s, swing=5):
+    """The market-structure trend (higher highs and lows): swing pivots of `swing` bars on each side, known
+    `swing` bars after they happen. A close beyond the last swing high is a break of structure up (`bos` +1,
+    each swing point breaks once), beyond the last swing low one down (-1); `dir` is the direction of the last
+    break (NaN before the first), `bars` the bars since it turned. `swing` = +1 when the last two swing highs and
+    lows both rose, -1 when both fell, 0 when mixed. `last_high` / `last_low`: the last swing points (where a
+    long's stop goes). Small and big trends are the same detector on different timeframes (`tfs: [M15, H4, D1]`)."""
+    w = _int(swing, "swing")
+    n = len(s)
+    names = ("dir", "bos", "bars", "swing", "last_high", "last_low")
+    out = {o: np.full(n, NAN) for o in names}
+    ph, pl = pivots(s, w, w)
+    h1 = h2 = l1 = l2 = NAN
+    hb = lb = True                                                # nothing to break yet
+    d, since = NAN, 0.0
+    c = s.close
+    for i in range(n):
+        j = i - w
+        if j >= 0:
+            if ph[j] == ph[j]:
+                h1, h2, hb = h2, ph[j], False
+            if pl[j] == pl[j]:
+                l1, l2, lb = l2, pl[j], False
+        up = not hb and c[i] > h2
+        dn = not lb and c[i] < l2
+        bos = 0.0
+        if up and dn:                                             # both at once (a swing low above the swing high)
+            hb = lb = True
+        elif up:
+            hb, bos = True, 1.0
+        elif dn:
+            lb, bos = True, -1.0
+        if bos and bos != d:
+            d, since = bos, 0.0
+        elif d == d:
+            since += 1.0
+        out["dir"][i], out["bos"][i], out["bars"][i] = d, (bos if j >= 0 else NAN), (since if d == d else NAN)
+        out["last_high"][i], out["last_low"][i] = h2, l2
+        if h1 == h1 and l1 == l1:
+            out["swing"][i] = 1.0 if (h2 > h1 and l2 > l1) else -1.0 if (h2 < h1 and l2 < l1) else 0.0
+    return out
+
+
 # name -> (function, outputs, time-based: reads `timezone`)
 LIBRARY = {
     "sma": (sma, ["value"], False), "ema": (ema, ["value"], False), "wma": (wma, ["value"], False),
@@ -386,7 +534,15 @@ LIBRARY = {
     "price_at": (price_at, ["value"], True),
     "stdev": (stdev, ["value"], False), "zscore": (zscore, ["value"], False), "roc": (roc, ["value"], False),
     "highest": (highest, ["value"], False), "lowest": (lowest, ["value"], False),
+    "sr_levels": (sr_levels, ["support", "resistance", "support_touches", "resistance_touches", "support_age",
+                              "resistance_age", "count"], False),
+    "structure": (structure, ["dir", "bos", "bars", "swing", "last_high", "last_low"], False),
 }
 RESERVED = {"model": "ML model indicators (fn: model) are reserved for a later version"}
 # the longest look-back each indicator needs, in bars, for `requirements` and warm-up
 WARMUP_KEYS = ("length", "slow", "k", "bb_length", "kc_length")
+# indicators whose warm-up isn't ~10 x a length: the exact bars they need (args already resolved)
+WARMUP_BARS = {
+    "sr_levels": lambda a: sum(int(float(a.get(k, d))) for k, d in (("lookback", 300), ("left", 5), ("atr_length", 14))),
+    "structure": lambda a: 40 * int(float(a.get("swing", 5))),          # a few swings and a break on each side
+}

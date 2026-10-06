@@ -205,6 +205,11 @@ def test_the_engine_gets_warm_up_every_timeframe_and_m1_and_the_grid_an_interval
            "params": {"n": 5}, "indicators": {"ema_d": {"fn": "ema", "length": "$n", "tf": "D1"}, "rsi": {"fn": "rsi", "length": 14}},
            "requirements": {"history_bars": {"H1": 300}}}
     assert warmup_plan(doc, "EURUSD", "H1") == {"H1": 300, "D1": 50}                  # max(10 x 14, 300) and 10 x $n
+    doc["indicators"] = {"lv": {"fn": "sr_levels", "lookback": "$n", "left": 3}, "st": {"fn": "structure", "swing": 3, "tf": "H4"}}
+    doc["params"]["n"] = 400
+    assert warmup_plan(doc, "EURUSD", "H1") == {"H1": 417, "H4": 120}                  # their exact need (400 + 3 + 14, 40 x 3)
+    doc["indicators"] = {"ema_d": {"fn": "ema", "length": "$n", "tf": "D1"}, "rsi": {"fn": "rsi", "length": 14}}
+    doc["params"]["n"] = 5
     root = mini_repo(tmp_path)
     (root / "strategies/alpha/v1.tsf.yaml").write_text(yaml.safe_dump(doc))
     seen = {}

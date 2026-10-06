@@ -6,7 +6,8 @@ queue/<id>.md (a topic), results/<id>.md (their answer), state.json (the runner'
 Two halves:
 
 - run_forever(work)    the `harvester` service. It sees only the WebHarvester repo, never TradeLab, .env or
-                        data/. One agent at a time: the oldest topic in queue/ -> `opencode run` with a free
+                        data/. One agent at a time: the first topic in queue/ (the Manager's order in
+                        topics.yaml, a retried one behind the rest) -> `opencode run` with a free
                         model, told to read researcher.md and write results/<id>.md. A model that brings no file:
                         the next free model. A topic no model answers: a failure (MAX_TRIES -> failed). Two
                         topics failing in a row = the free limit: it waits COOLDOWN, then goes on. Stdlib only.
@@ -130,7 +131,8 @@ def step(work: Path, opencode: str = "opencode", models: list[str] | None = None
     until = st.get("limited_until")
     if until and datetime.fromisoformat(until.replace("Z", "+00:00")) > now:
         return "limited"
-    queue = sorted((work / "queue").glob("*.md"), key=lambda p: (p.stat().st_mtime, p.name))
+    queue = sorted((work / "queue").glob("*.md"), key=lambda p: (topics.get(p.stem, {}).get("tries", 0), _order(p),
+                                                                  p.stat().st_mtime, p.name))
     if not queue:
         st.update(running=None, limited_until=None)
         _write_state(work, st)
@@ -215,8 +217,20 @@ def searches(t: dict) -> int:
     return max(1, min(MAX_SEARCHES, n))
 
 
-def _topic_md(t: dict) -> str:
-    lines = [f"# {t['id']}", "", f"**Topic:** {str(t['topic']).strip()}",
+ORDER = re.compile(r"^<!-- order: (\d+) -->")
+
+
+def _order(p: Path) -> int:
+    """The topic's place in the Manager's list (written by sync); a file without one goes after the rest."""
+    try:
+        m = ORDER.match(p.read_text(encoding="utf-8"))
+    except OSError:
+        m = None
+    return int(m[1]) if m else 10**6
+
+
+def _topic_md(t: dict, order: int | None = None) -> str:
+    lines = ([f"<!-- order: {order} -->"] if order is not None else []) + [f"# {t['id']}", "", f"**Topic:** {str(t['topic']).strip()}",
              f"**Search budget:** about {searches(t)} web searches or page reads; stop near it, unless a lead is promising: then dig deeper, past the budget if the search is going great"]
     for k in ("focus", "skip", "where"):
         if t.get(k):
@@ -283,12 +297,19 @@ def sync(root: Path, work: Path | None = None, data: Path | None = None) -> dict
     st = read_state(work)
     queued = []
     topics = load_topics(root)
-    for t in topics:
+    for pos, t in enumerate(topics, 1):
         tid = t["id"]
         state = (st.get("topics") or {}).get(tid, {}).get("status")
-        if tid in ledger or state in ("done", "failed") or (work / "queue" / f"{tid}.md").exists():
+        q = work / "queue" / f"{tid}.md"
+        if state in ("done", "failed"):
             continue
-        (work / "queue" / f"{tid}.md").write_text(_topic_md(t), encoding="utf-8")
+        if q.exists():                                   # waiting: its place in the list may have changed
+            if st.get("running") != tid:                 # (never touch the one an agent is working on)
+                _write_if_changed(q, _topic_md(t, pos))
+            continue
+        if tid in ledger:
+            continue
+        q.write_text(_topic_md(t, pos), encoding="utf-8")
         ledger[tid] = {"status": "queued", "at": now_iso()}
         queued.append(tid)
     _write_if_changed(work / "known.md", _known_md(root))

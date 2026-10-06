@@ -110,6 +110,35 @@ def test_a_sweep_runs_every_variant_and_answers(tmp_path, m1):
     assert J.step(root, data, cache) == "job j1 done: 1 runs"
 
 
+def test_a_filter_job_runs_each_filter_kept_and_removed_beside_the_base(tmp_path, m1):
+    # PLAN direction 1 (2026-10-06): do the level and trend detectors make our other strategies better?
+    root = job_repo(tmp_path, {"job": "filter", "question": "trend agrees?", "strategies": ["brk@v1"], "periods": [PERIOD],
+                               "indicators": {"st": {"fn": "structure", "swing": 3, "tf": "H1"}},
+                               "filters": {"trend": {"long": "st.dir == 1", "short": "st.dir == -1"}}})
+    job = J.parse(root, root / "control/jobs/j1.yaml")
+    plus = job.docs[("brk@v1", "+trend")]
+    assert plus["market"]["context_timeframes"] == ["H1"] and "st" in plus["indicators"]
+    assert plus["filters"]["long"] == [{"name": "job_trend", "when": "st.dir == 1"}]
+    assert job.docs[("brk@v1", "-trend")]["filters"]["short"] == [{"name": "job_trend", "when": "not (st.dir == -1)"}]
+    assert "st" not in (job.docs[("brk@v1", "base")].get("indicators") or {})         # the version itself, untouched
+    data, cache = tmp_path / "data", BarCache(tmp_path / "bars", Source(m1))
+    assert J.step(root, data, cache) == "job j1 done: 3 runs"
+    runs = J.load_state(data)["j1"]["runs"]
+    base, kept, gone = (runs[f"brk@v1|{v}|EURUSD|M15|2026-01-12..2026-02-28"] for v in ("base", "+trend", "-trend"))
+    assert kept["trades"] > 0 and gone["trades"] > 0 and kept["trades"] < base["trades"]
+    assert J.variants_tried(data, "brk") == 1                                         # + counted, - is the same split
+    md = (root / "results/jobs/j1.md").read_text(encoding="utf-8")
+    assert "# JOB j1 | filter" in md and "| +trend |" in md and "| -trend |" in md and "the trades it removes" in md
+
+
+def test_a_filter_with_an_override_list_holds_on_its_tracks_too():
+    d = {"filters": [{"name": "a", "when": "x"}], "overrides": {"XAUUSD": {"filters": ["y"]}, "@H1": {"params": {}}}}
+    J._add_filter(d, "long", {"name": "job_f", "when": "z"})
+    assert d["filters"] == {"both": [{"name": "a", "when": "x"}], "long": [{"name": "job_f", "when": "z"}]}
+    assert d["overrides"]["XAUUSD"]["filters"] == {"both": ["y"], "long": [{"name": "job_f", "when": "z"}]}
+    assert "filters" not in d["overrides"]["@H1"]
+
+
 def test_a_cost_stress_job_runs_with_higher_costs_only(tmp_path, m1):
     # tools audit A-25: rerun a version at the Trader's recorded slippage; the swaps and hourly spreads stay
     root = job_repo(tmp_path, {"job": "backtest", "strategies": ["brk@v1"], "periods": [PERIOD],
@@ -158,6 +187,13 @@ def test_a_job_pauses_between_runs_and_resumes(tmp_path, m1):
     ({"job": "backtest", "strategies": ["brk@v1"], "costs": {"EURUSD": {"swap": 1}}}, "unknown swap"),
     ({"job": "backtest", "strategies": ["brk@v1"], "costs": {"NAS100": {"slippage": 7}}}, "not a symbol this job runs"),
     ({"job": "backtest", "strategies": ["brk@v1"], "costs": {"EURUSD": {"slippage": "lots"}}}, "must be a number"),
+    ({"job": "backtest", "strategies": ["brk@v1"], "filters": {"f": "close > open"}}, "belong to a filter job"),
+    ({"job": "filter", "strategies": ["brk@v1"]}, "for a filter job"),
+    ({"job": "filter", "strategies": ["brk@v1"], "filters": {"f": "close >> open"}}, "filters: f on brk@v1"),
+    ({"job": "filter", "strategies": ["brk@v1"], "filters": {"f": "nope.dir == 1"}}, "filters: f on brk@v1"),
+    ({"job": "filter", "strategies": ["brk@v1"], "indicators": {"atr": {"fn": "atr"}}, "filters": {"f": "atr > 0"}},
+     "already exists"),
+    ({"job": "filter", "strategies": ["brk@v1"], "filters": {"Bad Name": "close > open"}}, "a short name"),
     ({"job": "sweep", "strategies": ["brk@v1"], "periods": ["1Y", "3Y", "5Y", "10Y"],
       "params": {"rr": [1.0, 1.5, 2.0, 2.5, 3.0]}, "timeframes": ["M15"]}, None),
 ])

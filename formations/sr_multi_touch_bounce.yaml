@@ -25,5 +25,4 @@ detect:
   long:  "lv.support_touches >= $touches and low <= lv.support + $near_atr * atr and close > lv.support"
   short: "lv.resistance_touches >= $touches and high >= lv.resistance - $near_atr * atr and close < lv.resistance"
 claim: {horizon_bars: 20, direction: with, move_atr: 1.5}
-status: needs_more_data
-results: {tested: '2026-10-06', study_v: 2, error: 'SpecError: indicator lv: unknown fn ''sr_levels''', report: results/formations/sr_multi_touch_bounce.md}
+status: untested

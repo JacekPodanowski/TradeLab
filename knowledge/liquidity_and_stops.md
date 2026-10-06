@@ -17,3 +17,11 @@ Why stops trigger where they do, and when liquidity is thin. The cascade that fo
 **Evidence:** paper (central-bank reports).
 **Tested by:** nothing yet: test being built (PLAN.md, Build tests for the knowledge rules)
 **Use:** don't read a big Asian-hours move in EUR or GBP as a breakout; our London-session strategies already wait for London. Size stops for rare gaps if a strategy holds GBP overnight.
+
+### K-liquidity-004 · A level touched more often holds more often; an old one less
+**Rule:** Price turns at a support or resistance level more often than at a random price, and the more times the level was touched before, the likelier the next touch holds; the effect fades with the level's age.
+**Applies to:** all our symbols, M15-H1 (levels from swing pivots of the last ~300 bars).
+**Source:** Chung, D. & Bellotti, A. (2021), Evidence and Behaviour of Support and Resistance Levels in Financial Time Series, arXiv 2101.07410 (stocks); Osler, C. (2000), FRBNY Economic Policy Review 6(2) (FX).
+**Evidence:** paper.
+**Tested by:** formation sr_multi_touch_bounce (untested), strategy sr_trend_bounce (backfill)
+**Use:** the sr_levels detector (touches, age) and sr_trend_bounce; levels as filters for the other families (control/jobs/levels-trend-filters-*.yaml).

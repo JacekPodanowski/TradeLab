@@ -368,6 +368,58 @@ def test_indicators_are_symmetric_under_mirroring():
     np.testing.assert_array_equal(I.supertrend(m)["dir"][50:], -I.supertrend(s)["dir"][50:])
 
 
+def _series(prices, tf="M15"):
+    x = np.asarray(prices, dtype=np.float64)
+    return BarSeries.from_arrays(tf, 1_700_000_000 + np.arange(len(x)) * 900, x, x + 0.05, x - 0.05, x)
+
+
+def test_sr_levels_find_a_range_its_touches_and_age():
+    wave = np.concatenate([np.linspace(100, 110, 11), np.linspace(109, 101, 9)])     # 100..110..100, 20 bars a cycle
+    s = _series(np.tile(wave, 12))
+    lv = I.sr_levels(s, left=3, right=3, lookback=120, tol_atr=0.5)
+    i = len(s) - 6                                                                     # mid-range, rising
+    assert lv["support"][i] == pytest.approx(99.95) and lv["resistance"][i] == pytest.approx(110.05)
+    assert lv["support_touches"][i] == lv["resistance_touches"][i] == 6               # 120 bars = 6 cycles
+    assert 100 <= lv["support_age"][i] <= 120 and lv["count"][i] == 2
+    assert np.isnan(lv["support"][:120 + 3 - 1]).all()                                # no whole window yet
+    many = I.sr_levels(s, left=3, right=3, lookback=120, tol_atr=0.5, min_touches=7)
+    assert np.isnan(many["support"][i]) and many["count"][i] == 0                      # nothing touched 7 times
+
+
+def test_structure_follows_breaks_of_swing_points():
+    up = np.concatenate([np.linspace(100 + 4 * k, 106 + 4 * k, 7)[:-1].tolist() + np.linspace(106 + 4 * k, 104 + 4 * k, 3)[:-1].tolist()
+                         for k in range(8)])                                           # higher highs, higher lows
+    down = up[-1] - (up - up[0])                                                        # then the mirror image down
+    st = I.structure(_series(np.concatenate([up, down])), swing=2)
+    n = len(up)
+    assert st["dir"][n - 1] == 1 and st["swing"][n - 1] == 1 and (st["bos"][:n] == 1).sum() >= 5
+    assert st["dir"][-1] == -1 and st["swing"][-1] == -1 and (st["bos"][n:] == -1).sum() >= 5
+    turn = n + np.flatnonzero(st["bos"][n:] == -1)[0]
+    assert st["bars"][turn] == 0 and st["bars"][-1] == len(st["dir"]) - 1 - turn       # bars since it turned
+    assert st["last_low"][n - 1] < st["last_high"][n - 1] < up.max()
+
+
+@pytest.mark.parametrize("fn,args", [("sr_levels", {"lookback": 200}), ("structure", {"swing": 4})])
+def test_levels_and_structure_are_mirrored_and_start_free_after_their_warm_up(fn, args):
+    for sym, seed in (("EURUSD", 5), ("XAUUSD", 2), ("NAS100", 1)):                   # prices on a tick grid: ties
+        s = bars(4000, seed=seed, tf="M15", symbol=sym)
+        ref = reference(s)
+        a, b = I.LIBRARY[fn][0](s, **args), I.LIBRARY[fn][0](mirror_data({"M15": s}, ref)["M15"], **args)
+        if fn == "sr_levels":
+            np.testing.assert_allclose(b["support"], 2 * ref - a["resistance"], rtol=0, atol=1e-9 * ref)
+            for x, y in (("support_touches", "resistance_touches"), ("resistance_age", "support_age"), ("count", "count")):
+                np.testing.assert_array_equal(b[x], a[y])
+        else:
+            for o in ("dir", "bos", "swing"):
+                np.testing.assert_array_equal(b[o], -a[o])
+            np.testing.assert_allclose(b["last_high"], 2 * ref - a["last_low"], rtol=0, atol=1e-9 * ref)
+        off, w = 1000, I.WARMUP_BARS[fn](args)
+        tail = BarSeries.from_arrays("M15", s.time[off:], s.open[off:], s.high[off:], s.low[off:], s.close[off:])
+        late = I.LIBRARY[fn][0](tail, **args)
+        for o in a:
+            np.testing.assert_array_equal(late[o][w:], a[o][off + w:], err_msg=f"{fn}.{o} depends on where the data starts")
+
+
 # ---------------- management invariants ----------------
 def test_invariants_on_random_price_paths_both_sides():
     rng = np.random.default_rng(1)

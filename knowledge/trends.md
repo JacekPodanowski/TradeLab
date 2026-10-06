@@ -23,3 +23,11 @@
 **Evidence:** paper.
 **Tested by:** nothing yet: test being built (PLAN.md, Build tests for the knowledge rules)
 **Use:** optional veto for donchian_trend, supertrend_adx and ema_pullback: no new trend entries after a large drawdown combined with a high ATR percentile.
+
+### K-trends-007 · A break of structure in the higher timeframe's trend continues
+**Rule:** When the daily market structure is up (its last close beyond a swing point was upward), an H1 close above the last H1 swing high continues further than a random moment does; mirrored in a downtrend.
+**Applies to:** all our symbols, H1 inside D1 (the same detector on M15 inside H4 for faster strategies).
+**Source:** practitioner (Dow theory, market-structure trading; Elder's triple screen, 1985); no published out-of-sample evidence on our markets yet (research topics trend-detection-market-structure, multi-timeframe-trend-alignment-evidence).
+**Evidence:** practitioner.
+**Tested by:** formation structure_bos_with_daily_trend (untested); as a filter on our families: control/jobs/levels-trend-filters-*.yaml
+**Use:** the structure detector as the trend filter that replaces the EMA filters that failed (PLAN direction 3).

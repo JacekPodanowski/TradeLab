@@ -178,7 +178,7 @@ MIN_WARMUP_BARS = 50
 def warmup_plan(doc: dict, symbol: str, tf: str) -> dict[str, int]:
     """{timeframe: bars needed before the period} for every timeframe the track reads, from its indicators'
     longest look-back x WARMUP_FACTOR and `requirements.history_bars`. Reads the file only (no python: block runs)."""
-    from ..strategy.indicators import WARMUP_KEYS
+    from ..strategy.indicators import WARMUP_BARS, WARMUP_KEYS
     from ..strategy.spec import resolve, track_doc
     d = track_doc(doc, symbol, tf)
     params = d.get("params") or {}
@@ -193,8 +193,15 @@ def warmup_plan(doc: dict, symbol: str, tf: str) -> dict[str, int]:
                 longest = max(longest, int(float(resolve(spec.get(k, 0), params) or 0)))
             except (TypeError, ValueError):
                 pass
+        bars = WARMUP_FACTOR * longest
+        if spec.get("fn") in WARMUP_BARS:                        # levels, structure: their exact need
+            try:
+                args = {k: resolve(v, params) for k, v in spec.items() if k not in ("fn", "tf", "tfs")}
+                bars = max(bars, WARMUP_BARS[spec["fn"]](args))
+            except (TypeError, ValueError):
+                pass
         for x in tfs:
-            need[str(x)] = max(need.get(str(x), MIN_WARMUP_BARS), WARMUP_FACTOR * longest)
+            need[str(x)] = max(need.get(str(x), MIN_WARMUP_BARS), bars)
     for x, n in ((d.get("requirements") or {}).get("history_bars") or {}).items():
         need[str(x)] = max(need.get(str(x), 0), int(n))
     return need

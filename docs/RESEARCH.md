@@ -66,7 +66,7 @@ Fills an empty grid: every strategy version × **active** symbol ([control/symbo
 `control/jobs/<id>.yaml` let the Manager use the Lab as an instrument (`src/tradelab/research/jobs.py`):
 
 ```yaml
-job: sweep                        # backtest | sweep  (walkforward, compare, replay: later)
+job: sweep                        # backtest | sweep | filter  (walkforward, compare, replay: later)
 question: "Is 10R still best on NAS100 after costs?"
 strategies: [index_orb@v1]        # a sweep: exactly one (or target: family@vN)
 symbols: [NAS100]                 # optional: the version's active symbols
@@ -74,6 +74,16 @@ timeframes: [M5]                  # optional: its timeframes
 periods: [1Y]                     # optional (1Y): 1Y 3Y 5Y 10Y (the backfill's) or {from: YYYY-MM-DD, to: YYYY-MM-DD}
 params: {rr: [2, 3, 5, 10]}       # a sweep only: `evolution.tune` params, values inside their bounds
 costs: {NAS100: {slippage: 7}}    # optional cost stress: spread / commission / slippage over config/costs.yaml
+```
+
+- **Filter jobs** (`job: filter`, 2026-10-06): does a condition make existing strategies better? `indicators:` are added to every listed strategy (a name it already uses is refused; their timeframes become context timeframes), and each entry of `filters:` (a condition, or `{long: ..., short: ...}`) runs as two variants beside the version: `+name` with the filter added (the trades it keeps) and `-name` with its negation (the trades it removes). It helps when `+` beats the base and `-` is below it, by more than the intervals. A condition still unknown (a NaN level, the warm-up) blocks both. Every `+` variant is counted for the evolver's FDR like a sweep's. Example: `control/jobs/levels-trend-filters-orb.yaml`.
+
+```yaml
+job: filter
+strategies: [index_orb@v1, nas100_orb_retrace@v1]
+periods: [5Y, 10Y]
+indicators: {st_h4: {fn: structure, swing: 3, tf: H4}}
+filters: {trend_h4: {long: "st_h4.dir == 1", short: "st_h4.dir == -1"}}
 ```
 
 - **Cost stress** (`costs:`, tools audit A-25): the job's runs use these values for the named symbols instead of `config/costs.yaml`'s (swaps and the hourly spread factors stay the symbol's own). A stress test only adds costs: a value below the model's, an unknown field or a symbol the job doesn't run is refused. The answer names the stressed costs under its question.

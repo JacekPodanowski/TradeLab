@@ -2,15 +2,22 @@
 
 A job is a file `control/jobs/<id>.yaml`:
 
-    job: sweep                       # backtest | sweep
+    job: sweep                       # backtest | sweep | filter
     question: "Is 10R still best on NAS100 after costs?"
-    strategies: [index_orb@v1]       # sweep: exactly one
+    strategies: [index_orb@v1]       # sweep: exactly one; backtest, filter: any number
     symbols: [NAS100]                # optional: the version's active symbols
     timeframes: [M5]                 # optional: the version's timeframes
     periods: [1Y, 3Y]                # optional (1Y); or {from: 2020-01-01, to: 2024-01-01}; never into the holdout
     params: {rr: [2, 3, 5, 10]}      # sweep only: `evolution.tune` params, values inside its bounds
     costs: {NAS100: {slippage: 7}}   # optional cost stress (tools audit A-25): spread / commission / slippage set
                                      # over config/costs.yaml for this job's runs; never below the model's values
+    indicators: {big: {fn: structure, swing: 3, tf: H4}}            # filter only: added to every strategy
+    filters: {trend_h4: {long: "big.dir == 1", short: "big.dir == -1"}, room: "lv.count > 2"}   # filter only
+
+A filter job asks whether a condition (a detector: levels, the trend) makes existing strategies better: each
+filter runs as two variants beside the version itself, `+name` (the version with the filter added: the trades
+it keeps) and `-name` (with its negation: the trades it removes). It helps when `+` beats the base and `-` is
+below it, both by more than the noise. Every `+` variant is counted for the evolver's FDR like a sweep's.
 
 Every run (strategy or variant x symbol x timeframe x period) goes through backtest.run.backtest; the answer is
 `results/jobs/<id>.md`. A bad file is refused with its reason (in the same place), and runs again once it is
@@ -42,9 +49,10 @@ from .backfill import PERIODS, holdout_start, period_range
 
 log = logging.getLogger("tradelab.jobs")
 UTC = timezone.utc
-KINDS = ("backtest", "sweep")
+KINDS = ("backtest", "sweep", "filter")
 LATER = ("walkforward", "compare", "replay")
-KEYS = {"job", "question", "strategies", "target", "symbols", "timeframes", "periods", "params", "costs"}
+KEYS = {"job", "question", "strategies", "target", "symbols", "timeframes", "periods", "params", "costs",
+        "indicators", "filters"}
 COST_KEYS = ("spread", "commission", "slippage")
 MAX_RUNS = 200                         # one job; more is several jobs
 MIN_TRADES = 100                       # below this nothing is concluded (docs/EVOLUTION.md)
@@ -141,9 +149,16 @@ def parse(root: Path, path: Path, now: datetime | None = None) -> Job:
         if not syms:
             raise JobError(f"{name}: none of its symbols is active (control/symbols.yaml)")
         job.paths[name] = sp
-        variants = _variants(root, name, sdoc, doc.get("params")) if kind == "sweep" else {"base": sdoc}
-        if kind == "backtest" and doc.get("params"):
+        if kind != "sweep" and doc.get("params"):
             raise JobError("params: only a sweep varies parameters (job: sweep)")
+        if kind != "filter" and (doc.get("filters") or doc.get("indicators")):
+            raise JobError("filters: / indicators: belong to a filter job (job: filter)")
+        if kind == "sweep":
+            variants = _variants(root, name, sdoc, doc.get("params"))
+        elif kind == "filter":
+            variants = _filter_variants(name, sdoc, doc.get("indicators"), doc.get("filters"), syms[0], tfs[0])
+        else:
+            variants = {"base": sdoc}
         for v, vdoc in variants.items():
             job.docs[(name, v)] = vdoc
             for s, tf, (pname, a, b) in itertools.product(syms, tfs, periods):
@@ -295,6 +310,64 @@ def variant_doc(sdoc: dict, change: dict) -> dict:
     return d
 
 
+# ---------------- a filter job's variants ----------------
+def _filter_variants(name: str, sdoc: dict, indicators, filters, symbol: str, tf: str) -> dict[str, dict]:
+    """base, then `+f` (filter f added) and `-f` (its negation added) for every filter: a condition string for
+    both sides or {long: ..., short: ...}. The job's indicators are added under their own names (a clash with the
+    version's is refused) and their timeframes become context timeframes."""
+    from ..strategy.engine import Track
+    from ..strategy.spec import SpecError
+    if not isinstance(filters, dict) or not filters:
+        raise JobError("filters: {name: condition} or {name: {long: condition, short: condition}} for a filter job")
+    indicators = indicators or {}
+    if not isinstance(indicators, dict) or not all(isinstance(s, dict) for s in indicators.values()):
+        raise JobError("indicators: a mapping of name to {fn: ..., ...}, as in a strategy file")
+    clash = sorted(set(indicators) & (set(sdoc.get("indicators") or {}) | set(sdoc.get("params") or {})))
+    if clash:
+        raise JobError(f"indicators: {', '.join(clash)} already exists in {name}: give the job's another name")
+    base = copy.deepcopy(sdoc)
+    base.setdefault("indicators", {}).update(copy.deepcopy(indicators))
+    mk = base.setdefault("market", {})
+    own = set(mk.get("timeframes") or []) | set(mk.get("context_timeframes") or [])
+    for spec in indicators.values():
+        for x in spec.get("tfs") or ([spec["tf"]] if spec.get("tf") else []):
+            if x not in own:
+                mk.setdefault("context_timeframes", []).append(x)
+                own.add(x)
+    out = {"base": sdoc}
+    for fname, cond in filters.items():
+        if not re.fullmatch(r"[a-z0-9_]{1,40}", str(fname)):
+            raise JobError(f"filters: {fname!r}: a short name (a-z, 0-9, _)")
+        sides = cond if isinstance(cond, dict) else {"both": cond}
+        if not sides or set(sides) - {"long", "short", "both"} or not all(isinstance(c, str) and c.strip() for c in sides.values()):
+            raise JobError(f"filters: {fname}: a condition string, or {{long: ..., short: ...}}")
+        for sign in ("+", "-"):
+            d = copy.deepcopy(base)
+            for side, c in sides.items():
+                _add_filter(d, side, {"name": f"job_{fname}", "when": c if sign == "+" else f"not ({c})"})
+            if not d.get("python"):                              # compile it now: a typo is refused, not 100 failed runs
+                try:
+                    Track(d, symbol, tf)
+                except (SpecError, ValueError, KeyError, TypeError) as e:
+                    raise JobError(f"filters: {fname} on {name}: {e}") from None
+            out[f"{sign}{fname}"] = d
+    return out
+
+
+def _add_filter(d: dict, side: str, f: dict) -> None:
+    """Append a filter on `side` (long / short / both) to the base and to every override that sets filters
+    (an override's list replaces the base's on its tracks)."""
+    def add(holder: dict) -> None:
+        fl = holder.get("filters")
+        if fl is None or isinstance(fl, list):
+            fl = holder["filters"] = {"both": list(fl or [])}
+        fl.setdefault(side, []).append(dict(f))
+    add(d)
+    for over in (d.get("overrides") or {}).values():
+        if isinstance(over, dict) and "filters" in over:
+            add(over)
+
+
 # ---------------- state ----------------
 def _dir(data: Path) -> Path:
     return Path(data) / "research" / "jobs"
@@ -374,7 +447,7 @@ def step(root: Path, data: Path, cache, stop: threading.Event | None = None,
         _save(data, st)
     rec.update(state="done", finished_at=datetime.now(UTC).isoformat(timespec="seconds"))
     _save(data, st)
-    if job.kind == "sweep":
+    if job.kind in ("sweep", "filter"):
         _count_variants(data, job, rec)
     write_answer(root, job, rec)
     return f"job {job.id} done: {len(job.runs)} runs"
@@ -389,7 +462,7 @@ def _count_variants(data: Path, job: Job, rec: dict) -> None:
     first = job.runs[0].period if job.runs else None
     with (_dir(data) / "variants.jsonl").open("a", encoding="utf-8") as f:
         for (strategy, variant), _ in job.docs.items():
-            if variant == "base":
+            if variant == "base" or variant.startswith("-"):      # a filter's `-` is the same split as its `+`
                 continue
             runs = [rec["runs"].get(r.key) or {} for r in job.runs
                     if r.strategy == strategy and r.variant == variant and r.period == first]
@@ -449,7 +522,8 @@ def write_answer(root: Path, job: Job, rec: dict) -> Path:
     for r in job.runs:
         groups.setdefault((r.strategy, r.variant, r.period), []).append(runs.get(r.key) or {"error": "missing"})
     errors = sum(1 for x in runs.values() if "error" in x)
-    swept = list(dict.fromkeys(kv.split("=")[0] for (_, v) in job.docs if v != "base" for kv in v.split(",")))
+    swept = list(dict.fromkeys(kv.split("=")[0] for (_, v) in job.docs if v != "base" for kv in v.split(","))) \
+        if job.kind == "sweep" else []
 
     def label(strategy: str, variant: str) -> str:                  # the version's own values, next to "base"
         if variant != "base" or not swept:
@@ -467,11 +541,16 @@ def write_answer(root: Path, job: Job, rec: dict) -> Path:
     if job.costs:
         lines.append("costs stressed (over config/costs.yaml): " + "; ".join(
             f"{sym} " + ", ".join(f"{k} {v:g}" for k, v in vals.items()) for sym, vals in job.costs.items()))
+    if job.kind == "filter":
+        lines.append("filters: `+name` = the version with the filter added (the trades it keeps), `-name` = with its "
+                     "negation (the trades it removes; a condition still unknown, e.g. in warm-up, blocks both). A filter "
+                     "helps when + beats base and - is below it, both by more than the intervals; every + variant is "
+                     "counted for the evolver's FDR (data/research/jobs/variants.jsonl).")
     if job.kind == "sweep":
         lines.append(f"tried {tried} variants besides the version itself: the best of {tried + 1} flatters itself "
                      "(counted for the evolver's FDR in data/research/jobs/variants.jsonl); a difference inside "
                      "the intervals is noise.")
-    lines += ["", "## By " + ("variant" if job.kind == "sweep" else "strategy") + " and period (tracks pooled)",
+    lines += ["", "## By " + ("variant" if job.kind != "backtest" else "strategy") + " and period (tracks pooled)",
               "| strategy | variant | period | N | R | mean R/tr ±90% | note |", "|---|---|---|---|---|---|---|"]
     for (strat, var, per), parts in groups.items():
         p = _pool(parts)

@@ -2,6 +2,7 @@
 # free agent at a time over it (the WebHarvester) and puts each result in research/inbox/free/<id>.md,
 # which the Manager reviews like any inbox file. A topic runs once: to run it again, give it a new id.
 # Remove a topic once its result is reviewed. results/HARVESTER.md shows each topic's state.
+# The order is the priority: the agents take the topic nearest the top first (2026-10-06).
 #
 #   id:     lowercase-with-dashes, at most 80 characters: the result file's name
 #   topic:  what to research (one or two sentences)
@@ -12,43 +13,43 @@
 # GitHub repos first (owner, 2026-10-05): repos with code and published results are the top source.
 
 topics:
-  - id: github-gold-fx-intraday-repos
-    topic: "GitHub repos with intraday (M1-H1) strategies on XAUUSD, EURUSD, GBPUSD, USDJPY, BTCUSD or WTI that publish results after spread, commission and slippage over at least 3 years: rules, trade count, numbers, licence, and what made them survive costs"
+  # Support and resistance levels, trend detection (owner, 2026-10-06: PLAN direction 1): the detectors
+  # sr_levels and structure are built (v1); these topics decide their v2 and the strategies built on them.
+  - id: sr-level-detection-algorithms
+    topic: "How do professionals and open-source code detect support and resistance levels automatically on intraday and daily bars: swing pivots or fractals, zigzag, clustering of pivots (k-means, DBSCAN, kernel density, histograms), touch counting with a tolerance zone, the zone's width (in ATR?), when a level counts as broken or flipped (support becomes resistance), and when it expires. Our v1: pivots of 5 bars each side, grouped within 0.25 ATR, levels from the last 300 bars, touches = pivots in the zone"
     searches: 25
-    skip: "repos with no cost model or no results; martingale, grid, order-flow or tick-data strategies; AI clone farms"
-    where: "GitHub search, then each repo's README, results and backtest files"
+    focus: "Per method: how a level is born, merged, counted, aged and removed; its parameters; code (GitHub, licence first: MIT/BSD/Apache) and any measured hold or break rate with its sample"
+    where: "GitHub (support-resistance, pivot, zigzag, level detection repos), papers (arXiv, SSRN), TradingView open-source scripts"
 
-  - id: github-placebo-and-plateau-code
-    topic: "Open-source (MIT/BSD/Apache) code that tests a trading strategy against a random-entry or random-direction placebo (permutation tests, Monte Carlo of shuffled signals) and picks parameters from a plateau rather than the best point: how each computes its p-value or plateau, the number of permutations, and example results"
-    searches: 10
-    where: "GitHub (purgedcv, plateau-robustness, backtest-audit, vectorbt examples), the repos' docs"
+  - id: sr-level-hold-break-evidence
+    topic: "Empirical evidence that support and resistance levels hold on FX, gold, equity indices, oil or bitcoin: how often price bounces or breaks at a level, by the number of prior touches, the level's age, its type (swing high/low, prior day or week high/low, round numbers, volume nodes) and timeframe, and how far price goes after a hold or a break. Known: Osler 2000 and 2003 (FX levels, stop clusters at round numbers), Chung and Bellotti 2021 (arXiv 2101.07410: bounces rise with touches, fade with age). Find their follow-ups and replications with numbers"
+    searches: 25
+    focus: "Per study: instrument, period, timeframe, how levels were defined, the bounce/break rates against a random-level baseline, the sample size, costs if traded"
 
-  - id: validatedstrategies-orb-placebo
-    topic: "validatedstrategies.com: its opening-range breakout page (a gold New York ORB said to be retired after scoring below a random-permutation placebo) and its list of validation gates; the exact numbers, data, period and how the placebo was built. Our proxy blocks the site, so quote the page's text and numbers"
-    searches: 10
+  - id: github-support-resistance-backtests
+    topic: "GitHub repos that trade support and resistance (a bounce at a level or a breakout through it) on FX, gold, indices, oil or bitcoin and publish a backtest after spread and commission: the exact entry, stop and target rules, timeframe, trade count, results and licence, and what made it survive costs"
+    searches: 20
+    skip: "repos with no results or no cost model; martingale, grid or AI clone farms"
+    focus: "Per repo: URL, licence, verdict (take / maybe / nothing), the rules in 3-5 lines, the numbers with trade count and period"
+
+  - id: trend-detection-market-structure
+    topic: "How to detect a trend objectively, from M15 up to daily: market structure (higher highs and higher lows, break of structure, change of character), zigzag with an ATR threshold, Kaufman's efficiency ratio, regression slope t-statistic, ADX. Which ones have published out-of-sample evidence as a trend filter, and which swing size fits which timeframe? Our v1: swing pivots of 5 bars, the trend is the direction of the last close beyond a swing point"
+    searches: 25
+    focus: "Per method: the exact rule, its parameters, the evidence (instrument, period, trades, with and without the filter), code with licence (e.g. the smart-money-concepts Python library)"
+    where: "papers (SSRN, arXiv, Journal of Technical Analysis), GitHub, practitioner backtests with numbers"
+
+  - id: multi-timeframe-trend-alignment-evidence
+    topic: "Does trading only in the direction of the higher-timeframe trend (H4, daily, weekly) make intraday entries better (breakouts, pullbacks, opening-range breakouts, level bounces) on indices, FX, gold, oil or bitcoin? Studies or backtests with numbers and trade counts, and where it hurts (mean-reversion entries, trend turns)"
+    searches: 15
+    focus: "Per source: the strategy, the trend definition and timeframe, results with and without the filter, trade count, period, costs"
+
+  - id: sr-levels-as-trade-filters
+    topic: "Can levels make existing intraday strategies better: skip a breakout entry just under a resistance (or above a support for a short), put the target at the next level, the stop beyond a level, an opening-range breakout that also clears the prior day's high or low? Studies or backtests with numbers"
+    searches: 15
+    focus: "Per source: the base strategy, the level rule, results with and without it, trade count, period, costs"
 
   # The owner's repo list (2026-10-05, research/REPOS.md): one topic per valuable repo, small ones grouped.
   # Every repo topic answers in the same short form, so the review stays cheap: per repo at most ~12 lines.
-  - id: repo-purged-cv
-    topic: "Read eslazarev/purged-cross-validation, landtml/purgedcv and martex-dev/purged-cv on GitHub: how each purges and embargoes overlapping trades, how combinatorial purged CV (CPCV) builds its paths, and how a walk-forward parameter search would call it. We want to upgrade a strategy-variant search that now uses 3 plain walk-forward folds"
-    searches: 10
-    focus: "Per repo: URL, licence, last commit, verdict (take / maybe / nothing), the file and function to take, its tests, how it differs from plain walk-forward. Read the code, not the README"
-
-  - id: repo-backtest-overfit
-    topic: "Read quantskills/skill-backtest-overfit on GitHub: its Probability of Backtest Overfitting (CSCV) and Deflated Sharpe Ratio code, the inputs each needs (all variants' returns? the number of trials?), and whether its formulas match Bailey and Lopez de Prado's papers. We count every variant ever tried and want a PBO/DSR gate"
-    searches: 10
-    focus: "URL, licence, verdict, the files and functions, the formulas as the code writes them, any error against the papers, its tests"
-
-  - id: repo-backtest-audit
-    topic: "Read Aliipou/backtest-audit on GitHub: every check it runs on a backtest (lookahead, leakage, costs, survivorship, small samples, overfitting) and how each works in code. Which checks does a bar-based M1 CFD backtester most often miss?"
-    searches: 8
-    focus: "URL, licence, verdict, one line per check (name, what it detects, the function), whether it needs a trade list or bar data"
-
-  - id: repo-triple-barrier-meta-labeling
-    topic: "Read nkonts/barrier-method, AhmedElkhateeb11/afml-multi-stock-pipeline, aurelien-gentile/crypto-meta-labeling-pipeline and ITheClixs/crypto-return-predictability on GitHub: triple-barrier labels (target, stop, time limit) and meta-labeling (a second model that decides whether to take a primary signal). We want better exits for an opening-range breakout and a filter that skips its weak signals"
-    searches: 15
-    focus: "Per repo: URL, licence, verdict, the labelling and meta-label code, how barriers are sized (volatility?), out-of-sample results with costs if any, leakage handling"
-
   - id: repo-backtrader-broker-model
     topic: "Read mementum/backtrader's broker simulation (and what cloudQuant/backtrader changed): slippage options (perc, fixed, slip_open, slip_limit, slip_match, slip_out), how stop and limit orders fill on gaps and inside a bar, cheat-on-open, commission schemes and the interest (financing) charge. Our backtester fills at the next bar's open plus spread and slippage, with no swaps"
     searches: 12

@@ -93,3 +93,23 @@ def test_an_empty_queue_is_idle(tmp_path):
 
 def test_sync_without_the_repo_does_nothing(tmp_path):
     assert hv.sync(tmp_path, tmp_path / "nope")["ok"] is False
+
+
+def test_the_queue_runs_in_the_managers_order_and_a_retry_goes_last(tmp_path, monkeypatch):
+    root, work = _setup(tmp_path)
+    hv.sync(root, work, root / "data")                                  # gold-asia, oil-eia queued
+    (root / "research" / "topics.yaml").write_text(
+        "topics:\n  - {id: urgent, topic: New first}\n  - {id: oil-eia, topic: Oil, focus: EIA}\n"
+        "  - {id: gold-asia, topic: Gold in Asia}\n")
+    assert hv.sync(root, work, root / "data")["queued"] == ["urgent"]  # the newest file, but first in the list
+    assert (work / "queue" / "oil-eia.md").read_text().startswith("<!-- order: 2 -->")     # moved up
+    calls = _fake_opencode(monkeypatch, answer_on=())
+    assert hv.step(work, models=["m1"], now=NOW) == "retry"
+    assert hv.step(work, models=["m1"], now=NOW) == "retry"
+    assert [c[4].split("queue/")[1].split(".md")[0] for c in calls if c[1] == "run"] == ["urgent", "oil-eia"]
+    st = hv.read_state(work)
+    st["limited_until"] = None
+    hv._write_state(work, st)
+    _fake_opencode(monkeypatch)
+    hv.step(work, models=["m2"], now=NOW)
+    assert hv.read_state(work)["topics"]["gold-asia"]["status"] == "done"          # untried first, retries after
