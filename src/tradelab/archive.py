@@ -174,8 +174,10 @@ def _status(p: Path) -> str | None:
 
 def suggest(root: Path) -> dict[str, list[tuple[str, str]]]:
     """{"strategies": [(family, why)], "formations": [(id, why)], "watch": [(family, why)],
-    "watch_formations": [(id, why)]}: what the rules say should be archived; "watch" (not a rule, for the
-    Manager's judgement) = a family the 3Y rule keeps whose 5Y or 10Y interval (>= 100 trades) is wholly below 0;
+    "watch_formations": [(id, why)]}: what the rules say should be archived. A family goes when its 3Y interval
+    (>= 100 trades) is wholly below 0, or when **both** its 5Y and its 10Y intervals (>= 100 trades each) are
+    (owner, 2026-10-06: two long periods agreeing it loses outweigh a 3Y interval that still touches 0);
+    "watch" (not a rule, for the Manager's judgement) = a family with only one of 5Y / 10Y wholly below 0;
     "watch_formations" (the same) = a formation the current study left inconclusive on the full period with
     >= 100 events: no more data is coming, so it becomes a strategy or leaves (MANAGER.md task 1, step 6)."""
     from .formations.study import STUDY_V
@@ -225,6 +227,8 @@ def suggest(root: Path) -> dict[str, list[tuple[str, str]]]:
             m = CELL.search(c)
             if m and int(m["n"]) >= MIN_TRADES and float(m["m"]) + float(m["h"]) < 0:
                 below.append(f"{c.split()[0]} {m['m']}R/tr ±{m['h']} on {m['n']} trades")
-        if below:
-            out["watch"].append((fam, "; ".join(below) + ": below 0 on the longer periods, the 3Y rule keeps it"))
+        if {b.split()[0] for b in below} >= {"5Y", "10Y"}:
+            out["strategies"].append((fam, "; ".join(below) + ": the 90% interval is below 0 on both long periods"))
+        elif below:
+            out["watch"].append((fam, "; ".join(below) + ": below 0 on one long period only"))
     return out

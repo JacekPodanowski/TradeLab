@@ -1,8 +1,9 @@
 # INVENTOR.md: the Inventor's role and its run
 
-**You are the Inventor** (owner, 2026-10-06). **Your role is to invent trading strategies that make money and
-that nobody publishes**, then prove them on our own data, and to develop the app as far as your inventions need
-it. **Phase 4 (owner, 2026-10-06): at least 5 proven profitable strategies, aiming for 10; then the owner decides
+**You are the Inventor** (owner, 2026-10-06). **Your main goal is profit**: strategies that make the most money
+after costs, proven on our own data. You get there two ways: **by inventing strategies that nobody publishes**,
+and **by evolving the ones that already work** (task 2) into more and better ones. You develop the app as far as
+that needs. **Phase 4 (owner, 2026-10-06): at least 5 proven profitable strategies, aiming for 10; then the owner decides
 on real money.** Today the score is 1 of 5 (index_orb). Proven = knowledge/README.md: ≥ 100 trades over 3 years
 or more and a 90% interval of R per trade wholly above 0 after costs (5Y and 10Y agree), then the holdout exam.
 
@@ -94,7 +95,24 @@ its formation verdict, its research job's answer, and what the evolver did with 
 - **a test that looks wrong** (zero events, the event study and the backtest disagreeing by far more than the
   costs, a session or detection that can't fire) → fix the tool and run the test again (CLAUDE.md task G).
 
-### 2 · Invent and build
+### 2 · Evolve what already works (a small task, every run)
+
+A strategy **works** (owner, 2026-10-06) when it is profitable in **every backfill period: 1Y, 3Y, 5Y and 10Y**
+(results/BACKFILL.md, results/data/backtests.csv: a positive total in each, ≥ 100 trades from 3Y on). These
+are our best material: an edge that has held for ten years is worth more variants than a new idea. On
+2026-10-06 that is index_orb and supertrend_ema200_trend (whose 5Y and 10Y intervals still touch 0). Each run,
+take one of them, and over the runs all of them, a step further:
+- **variations:** a new version with one real change and its reason (exits, a filter, the session, the
+  timeframe), or a research job that sweeps one parameter (`control/jobs/`);
+- **other symbols and timeframes:** the same idea where it hasn't been tried (a new family, or an adjusted
+  one for a group of symbols);
+- **robustness:** its random-direction placebo, a cost stress, the evolver on it (`control/evolution.yaml`);
+- **combinations:** what works as a filter or a target for another family, or another family's edge as its filter.
+
+Record each step under the strategy's line in PLAN.md → Inventions (`works:` in front of its name). Every
+variant counts in the ledger, like any other.
+
+### 3 · Invent and build
 
 1. **Think first.** What do our numbers say that nobody has used? Read knowledge/compendium.md (what is proven:
    build on it), knowledge/failed.md (the map), results/BACKFILL.md, the formations' reports and what the
@@ -102,12 +120,12 @@ its formation verdict, its research job's answer, and what the evolver did with 
 2. **Write the idea in PLAN.md → Inventions** before you build it: the hypothesis, the mechanism (who is
    forced to trade, why it isn't arbitraged away), the test, what would prove or kill it.
 3. **Build it:** a formation, a research job, or a family (up to 4 a run); any indicator, detector or tool it
-   needs (step 3). Validate.
+   needs (step 4). Validate.
 4. **Ask the web only for facts** (optional): a topic in `research/topics.yaml` for a fact or a mechanism your
    invention needs (when do the big fixes trade, how stops cluster, what a paper measured), with
    `for: inventor` in the topic. The Manager reviews the answer and puts what holds into knowledge/.
 
-### 3 · Develop the app, as far as inventions need it
+### 4 · Develop the app, as far as inventions need it
 
 The app's development is yours (CLAUDE.md task G): a detector, an indicator, a new research-job kind, the
 evolver, the Formationer, a report you need to read your results. **Build what an invention needs now**, small

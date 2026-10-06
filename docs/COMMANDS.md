@@ -54,7 +54,7 @@ The `tradelab` CLI. In the Lab's containers prefix `docker compose exec lab-sync
 | `tradelab research jobs` / `job <id>` | The research jobs in `control/jobs/` / run one now (answer: `results/jobs/<id>.md`) |
 | `tradelab research topup [--check]` | Fetch the missing M1 minutes up to now, then how current the cache is (`--check`: only that) |
 | `tradelab research harvester [status\|sync\|check <file>]` | The free research agents: state / the Lab's half once / an inbox file's draft blocks validated ([FREE_RESEARCH.md](FREE_RESEARCH.md)); `run` is the container's (refused on the PC without `--on-host`) |
-| `tradelab archive suggest` | What the rules say should go to the archive (rejected formations, families with a 3Y interval below 0); `watch:` families the 3Y rule keeps whose 5Y or 10Y interval is below 0, for the Manager to judge |
+| `tradelab archive suggest` | What the rules say should go to the archive (rejected formations; families whose 3Y interval, or both 5Y and 10Y intervals, are below 0 on ≥ 100 trades); `watch:` families with only one long period below 0, for the Manager to judge |
 | `tradelab archive strategy\|formation <name> --why "…"` / `restore strategy\|formation <name>` | Move one (and its reports; a family also leaves the portfolio) to `archive/`, or bring it back (CLAUDE.md task F) |
 
 ## Git (the Lab ↔ GitHub)

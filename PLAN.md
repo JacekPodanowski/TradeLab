@@ -55,7 +55,7 @@ Handoffs from the Inventor (a Manager task it saw undone), one line each; the Ma
 
 ## Inventions
 
-The Inventor's current work (INVENTOR.md, task 2): each idea with its hypothesis and mechanism, its test, what
+The Inventor's current work (INVENTOR.md, tasks 2 and 3; a strategy that works in every period is marked `works:`): each idea with its hypothesis and mechanism, its test, what
 would prove or kill it, then `· <date>: <what was done, what's left>`. A family still being worked on is marked
 `iterating` (the Manager doesn't archive it).
 
@@ -87,6 +87,9 @@ would prove or kill it, then `· <date>: <what was done, what's left>`. A family
    100+ trades, then its random-direction placebo. Kills: 3Y/5Y below 0 (then: does the move scale with the
    stop at all? read the learned range_atr). · 2026-10-06: built, validated, in the portfolio (enabled: false).
    Waits for: its backfill, 1Y to 10Y.
+3. **works: index_orb and supertrend_ema200_trend** (owner, 2026-10-06: evolve what is profitable in every
+   period, 1Y to 10Y; INVENTOR.md task 2). Variations with one real change, other symbols and timeframes,
+   placebo and cost stress, combinations. Status: to start.
 
 ## Waiting for the Lab
 

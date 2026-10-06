@@ -74,7 +74,14 @@ Only with new Lab results since your last run (0.3).
 1. **The summary** in `research/journal/<UTC date>.md` (≤ 30 lines a run): what the Lab tested since your last
    run (BACKFILL.md, EVOLVER.md, formations/INDEX.md, jobs/), numbers from the analyzer only, ≥ 100 trades to
    conclude.
-2. **Archive by the rules** (CLAUDE.md task F): `tradelab archive suggest` lists the candidates. For each:
+2. **Archive by the rules** (CLAUDE.md task F): `tradelab archive suggest` lists the candidates under
+   `strategies:` and `formations:`. **The rules** (owner, 2026-10-06): a family goes when, on ≥ 100 trades, its
+   3Y 90% interval is wholly below 0, **or both** its 5Y and 10Y intervals are (two long periods agreeing it
+   loses); a formation goes when it is `rejected` (and its inverse too, if it has one). `watch:` (a family with
+   one long period below 0): not archived by rule; one line in PLAN.md → For the Inventor, which keeps, changes
+   or drops it. `watch_formations:` (inconclusive on the full 10 years): the table in step 3. A family whose
+   intervals all still touch 0 is never archived by rule: it waits for trades, or the Inventor drops it. For each
+   candidate:
    - a family that PLAN.md → Inventions marks `iterating` → leave it, and note it for the Inventor;
    - a formation whose verdict **looks wrong** (zero events; the event study and the backtest far apart, more
      than the costs explain; a session or detection that can't fire) → don't archive: PLAN.md → For the Inventor;
