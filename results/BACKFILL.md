@@ -1,5 +1,5 @@
-# BACKFILL  2026-10-06 06:14 UTC
-cells 104: done 21, empty 38, held 38, paused 1, skipped 6
+# BACKFILL  2026-10-06 06:46 UTC
+cells 112: done 21, empty 42, held 42, paused 1, skipped 6
 engine: ready
 read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge shows only when the interval stays above 0; ! = data warning (below); 5Y/10Y run where 3Y is promising or 1Y or 3Y is positive (held = waiting for 3Y, skipped = neither); stale = done under an older cost model, running again under costs v2
 
@@ -13,6 +13,7 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | sr_trend_bounce@v1 | 0/14 empty | 0/14 empty | 0/14 held | 0/14 held |
 | us_open_orb@v1 | 0/3 empty | 0/3 empty | 0/3 held | 0/3 held |
 | xauusd_asia_drift@v1 | +25.2R 256tr (+0.10R/tr ±0.13) | +25.3R 771tr (+0.03R/tr ±0.07) | -10.1R 1286tr (-0.01R/tr ±0.05) | 0/1 paused |
+| xauusd_london_continuation@v1 | 0/2 empty | 0/2 empty | 0/2 held | 0/2 held |
 | xtiusd_pit_orb@v1 | 0/1 empty | 0/1 empty | 0/1 held | 0/1 held |
 
 ## Costs: the old cost model next to v2
