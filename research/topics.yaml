@@ -26,3 +26,82 @@ topics:
   - id: validatedstrategies-orb-placebo
     topic: "validatedstrategies.com: its opening-range breakout page (a gold New York ORB said to be retired after scoring below a random-permutation placebo) and its list of validation gates; the exact numbers, data, period and how the placebo was built. Our proxy blocks the site, so quote the page's text and numbers"
     searches: 10
+
+  # The owner's repo list (2026-10-05, research/REPOS.md): one topic per valuable repo, small ones grouped.
+  # Every repo topic answers in the same short form, so the review stays cheap: per repo at most ~12 lines.
+  - id: repo-purged-cv
+    topic: "Read eslazarev/purged-cross-validation, landtml/purgedcv and martex-dev/purged-cv on GitHub: how each purges and embargoes overlapping trades, how combinatorial purged CV (CPCV) builds its paths, and how a walk-forward parameter search would call it. We want to upgrade a strategy-variant search that now uses 3 plain walk-forward folds"
+    searches: 10
+    focus: "Per repo: URL, licence, last commit, verdict (take / maybe / nothing), the file and function to take, its tests, how it differs from plain walk-forward. Read the code, not the README"
+
+  - id: repo-backtest-overfit
+    topic: "Read quantskills/skill-backtest-overfit on GitHub: its Probability of Backtest Overfitting (CSCV) and Deflated Sharpe Ratio code, the inputs each needs (all variants' returns? the number of trials?), and whether its formulas match Bailey and Lopez de Prado's papers. We count every variant ever tried and want a PBO/DSR gate"
+    searches: 10
+    focus: "URL, licence, verdict, the files and functions, the formulas as the code writes them, any error against the papers, its tests"
+
+  - id: repo-backtest-audit
+    topic: "Read Aliipou/backtest-audit on GitHub: every check it runs on a backtest (lookahead, leakage, costs, survivorship, small samples, overfitting) and how each works in code. Which checks does a bar-based M1 CFD backtester most often miss?"
+    searches: 8
+    focus: "URL, licence, verdict, one line per check (name, what it detects, the function), whether it needs a trade list or bar data"
+
+  - id: repo-triple-barrier-meta-labeling
+    topic: "Read nkonts/barrier-method, AhmedElkhateeb11/afml-multi-stock-pipeline, aurelien-gentile/crypto-meta-labeling-pipeline and ITheClixs/crypto-return-predictability on GitHub: triple-barrier labels (target, stop, time limit) and meta-labeling (a second model that decides whether to take a primary signal). We want better exits for an opening-range breakout and a filter that skips its weak signals"
+    searches: 15
+    focus: "Per repo: URL, licence, verdict, the labelling and meta-label code, how barriers are sized (volatility?), out-of-sample results with costs if any, leakage handling"
+
+  - id: repo-backtrader-broker-model
+    topic: "Read mementum/backtrader's broker simulation (and what cloudQuant/backtrader changed): slippage options (perc, fixed, slip_open, slip_limit, slip_match, slip_out), how stop and limit orders fill on gaps and inside a bar, cheat-on-open, commission schemes and the interest (financing) charge. Our backtester fills at the next bar's open plus spread and slippage, with no swaps"
+    searches: 12
+    focus: "URL, licence (GPL: describe, never copy), each fill rule in one line with its file, what it does that a plain next-open fill misses"
+
+  - id: repo-backtestingpy-fills-optimize
+    topic: "Read kernc/backtesting.py on GitHub: how it fills stop and limit orders, which of stop-loss and take-profit wins when both are inside one bar, spread and commission, trade_on_close, and its optimize() (heatmaps, constraints, random sampling) for picking a parameter plateau instead of the best point"
+    searches: 10
+    focus: "URL, licence (AGPL: describe, never copy), verdict, the same-bar SL/TP rule and its file, the optimize options, GitHub issues about optimistic fills"
+
+  - id: repo-zipline-qflib-cost-models
+    topic: "Read the slippage and commission models of quantopian/zipline (or its maintained fork zipline-reloaded) and quarkfin/qf-lib: fixed, basis-point, volume-share and square-root impact slippage, how each fills market and stop orders, and how they prevent lookahead. Anything for intraday or futures we could apply to M1 CFDs"
+    searches: 15
+    focus: "Per repo: URL, licence, verdict, each cost model in one line with its formula and file, the lookahead guard"
+
+  - id: repo-live-backtest-parity
+    topic: "Read barter-rs/barter-rs, Lumiwealth/lumibot, blankly-finance/blankly, coding-kitties/investing-algorithm-framework and Drakkar-Software/OctoBot on GitHub: how each runs the same strategy code in backtest and live, how it checks both give the same signals, its order states and reconnect handling. We run a live Trader and a Lab backtester and compare their signals"
+    searches: 20
+    focus: "Per repo: URL, licence, verdict, the parity mechanism in 2-3 lines with its file"
+    skip: "exchange connectors, UI, installation"
+
+  - id: repo-walk-forward-engines
+    topic: "Read TonyMa1/walk-forward-backtester, nieledran/backtesting-engine, zachisit/july-backtester and warren618/AlphaForge on GitHub: their walk-forward windows (anchored or rolling, in- and out-of-sample lengths), how they choose parameters per window, robustness tests (Monte Carlo, noise, parameter neighbours) and any published out-of-sample results with costs"
+    searches: 15
+    focus: "Per repo: URL, licence, verdict, the method in 2-3 lines with its file, published numbers with trade count and period"
+
+  - id: repo-optimizers-robustness
+    topic: "Read titouannwtt/freqtrade-ultimate (and freqtrade's own lookahead-analysis and recursive-analysis tools), Roboquant-AI/tradingview-optimizer, shoemoney/shoemoneyx and zhangsensen/etf-rotation-strategy on GitHub: how they search parameters, how they detect lookahead or overfitting, and whether their results hold out of sample"
+    searches: 15
+    focus: "Per repo: URL, licence, verdict, how the lookahead check works (freqtrade especially), the search method, out-of-sample numbers"
+
+  - id: repo-quantinveststrats-trend
+    topic: "Read ArturSepp/QuantInvestStrats on GitHub: its trend-following (CTA) and volatility-targeting code, the signal horizons, its performance reports and any results on gold, oil, FX, equity indices or bitcoin. We have untested rules: 1-12-month trends continue; trend following crashes after a fall plus a volatility spike"
+    searches: 10
+    focus: "URL, licence, verdict, the signal formulas and files, the published results (instrument, period, Sharpe, costs)"
+
+  - id: repo-analytics-indicators
+    topic: "Read briefly on GitHub: santoshlite/EigenLedger, eliasswu/AlphaPurify, eryk/squant, FLOX-Foundation/flox, cinar/indicator, cinar/indicatorts, goldspanlabs/optopsy. Any report metric, factor test or indicator we lack? (We have a strategy engine with TA-Lib-checked indicators and per-trade R reports)"
+    searches: 12
+    focus: "Per repo: URL, licence, verdict in 2-3 lines; most will be 'nothing': say so and move on"
+
+  - id: repo-trading-platforms-scan
+    topic: "Scan briefly on GitHub: OpenByteInc/QuantDinger, Superalgos/Superalgos, chrisleekr/binance-trading-bot, diogomatoschaves/MyCryptoBot, TheFourGreatErrors/alpha-rptr, ZENALC/algobot, idanya/algo-trader, 51bitquant/howtrader, constverum/Quantdom. Two questions only: does it have a validation tool (lookahead check, walk-forward, Monte Carlo, placebo), and does it publish a strategy result after costs on gold, Nasdaq, oil, EUR, GBP, JPY or bitcoin?"
+    searches: 15
+    focus: "Per repo: URL, licence, verdict in 2-3 lines; most will be 'nothing': say so and move on"
+    skip: "exchange connectors, UI, installation"
+
+  - id: repo-china-frameworks-scan
+    topic: "Scan briefly on GitHub: ricequant/rqalpha, fasiondog/hikyuu, zvtvz/zvt, akfamily/akquant, itriones/AI-Quant-Framework, YuminQuant/YuminQuant. Only: their fill and cost model, any validation tool (walk-forward, an overfitting test), and any intraday strategy result that isn't specific to A-shares"
+    searches: 12
+    focus: "Per repo: URL, licence, verdict in 2-3 lines; most will be 'nothing': say so and move on"
+
+  - id: repo-ml-rl-scan
+    topic: "Scan briefly on GitHub: Yvictor/TradingGym, gaurav1086/dl-algo-trader, amin-sharifi-github/quant-rl-trading-agent, kimtth/agent-quant-stock-invest, mirror29/inalpha, anxxos/sp500-prediction-sentiment-xgboost, sachahuberty/Portfolio-Optimization-Machine-Learning. Only: does any report out-of-sample results after costs with a leakage-safe split (purged or walk-forward), and is any feature usable as a filter on intraday breakouts?"
+    searches: 12
+    focus: "Per repo: URL, licence, verdict in 2-3 lines; most will be 'nothing': say so and move on"

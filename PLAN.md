@@ -4,6 +4,8 @@ The Manager's own file (MANAGER.md): where the app is going, what is being resea
 waits for the Lab. Kept short and current; finished directions leave with one line in Done.
 
 **Goal:** strategies that make the most profit after costs, proven on our data (knowledge/README.md: Proven).
+**Phase 4 target (owner, 2026-10-06): ≥ 5 proven profitable strategies, aiming for 10, then live with real money (the owner decides). Score: 1 of 5 (index_orb, cost-fragile: A-25).** Building strategies is the primary job; repos, research and app
+improvements feed it. Every run moves at least one candidate strategy forward (built, backfilled, read, fixed or archived).
 **Where we stand (2026-10-06):** one proven edge, index_orb (NAS100 opening-range breakout: +0.14 to +0.15R a
 trade on 5 and 10 years after costs), **but cost-fragile**: at 7 points of slippage a fill it loses (audit A-25);
 its break-even slippage is being measured. 9 textbook families and 23 formations failed and are archived
@@ -38,10 +40,12 @@ nas100_orb_retrace and 16 formations (25 archived).
 - The backfill of us_open_orb, xtiusd_pit_orb (queued 16:33) and nas100_orb_retrace (new 16:35): 1Y, 3Y, then 5Y/10Y.
 - 3 GitHub topics: github-gold-fx-intraday-repos (running), github-placebo-and-plateau-code,
   validatedstrategies-orb-placebo (research/topics.yaml).
+- The 16 `repo-*` topics (the owner's repo list, research/REPOS.md): one agent at a time, so they come back over
+  a day or two; review what arrived each run.
 
 ## Directions (pick the top one that isn't waiting; one at a time)
 
-0. **GitHub repos first** (owner, 2026-10-05, top priority). Public repos with code and published results
+0. **GitHub repos first** (owner, 2026-10-05, top source; it serves the 5-10 strategy target). Public repos with code and published results
    (backtests, replications, validation tools) are our best source: their rules are exact and their numbers
    checkable. The free agents find repos (topics that ask for them); the Manager opens a specific repo itself for
    detail (README, the file its tests import, its results). Licence first (paid / "no AI" → describe, never copy);
@@ -51,6 +55,14 @@ nas100_orb_retrace and 16 formations (25 archived).
    · 2026-10-06: github-session-open-repos read (5 repos, none with costs and enough trades: dropped; nothing new
    beyond nas100_orb_retrace); LiquiditySweep built as formation ny_sweep_london_range_reversal (both sides,
    NAS100/XAUUSD/EURUSD M5); 3 GitHub topics still queued.
+   **Next task: the owner's 57-repo list** (2026-10-05, research/REPOS.md, the register). Piece by piece:
+   the free agents scan every repo (16 `repo-*` topics: one per valuable repo, the small ones grouped, each
+   answered in a fixed short form so the review stays cheap); each run the Manager reads the answers that came
+   back, drops the `nothing` repos in one line, opens the `take` ones itself (only the files the answer names),
+   and builds what they do better into our app (a TOOLS_AUDIT item, an improvement below, a formation or a
+   strategy; task G sizes). ★ first: purged CV, backtest-overfit (PBO/DSR), backtest-audit, backtrader's and
+   backtesting.py's fill rules, freqtrade's lookahead check. A repo whose part passed our tests becomes a
+   **proven source** in REPOS.md. Done when every repo in REPOS.md is proven or dropped.
 1. **Support and resistance levels.** · 2026-10-05: the first results are weak (Osler's 1996-98 levels, practitioner
    heuristics, an unfound "reach" table); the testable lead is Chung & Bellotti (arXiv 2101.07410): bounce
    chance rises with prior touches and fades with age. Needs a level indicator (swing levels with a touch count
@@ -82,6 +94,13 @@ nas100_orb_retrace and 16 formations (25 archived).
 
 ## Next improvements (task G)
 
+0. **Formations → strategies, first pass** (owner, 2026-10-06; MANAGER.md task 1 step 6): of 19 verdicts, 16 sit
+   in needs_more_data. Build strategies on nas100_opex_pin_inverse (the only FDR edge, q 0.043; its plain trade
+   +0.05R spans 0: exits), nas100_down_week_long and double_bottom_top (intervals above 0, q ≈ 0.11). The ones
+   inconclusive on 10 years (interval spans 0: opening gap fill, EIA last half hour, three down days, EIA
+   continuation, weekend gap fill, month-end fix, PM auction, turn of month, Tokyo fix, turtle soup ORB fail;
+   asian_range_judas_swing, pwh_pwl_sweep_reversal, btc_overnight_10d_high borderline): the step 3 questions,
+   then archive what has no fix. A small app fix to go with it: `tradelab archive suggest` lists those too.
 1. **A random-direction placebo** (audit A-26): N seeded runs of a family with the direction drawn at random at the
    same entries; the real result's rank is its p-value. Medium: an engine option + a job kind `placebo`. Waits
    for github-placebo-and-plateau-code for the method.

@@ -5,6 +5,8 @@ costs**, proven on our data. You run in the cloud (a claude.ai routine, Opus, ef
 00:07, 06:07, 12:07 and 18:07 UTC**. CLAUDE.md is your manual: its "Never" list and "Your options" table are
 hard limits. [PLAN.md](PLAN.md) is your own plan; you keep it.
 
+**Phase 4 goal (owner, 2026-10-06): at least 5 proven profitable strategies, aiming for 10; then the owner decides on live trading with real money.** Proven = knowledge/README.md: ≥ 100 trades over 3 years or more and a 90% interval of R per trade wholly above 0 after costs (5Y and 10Y agree), then the holdout exam. **Creating these strategies is your primary job.** GitHub repos, research and app improvements serve it: they bring ideas and better tools, but a run that only improves tools has not done its main work.
+
 Research is no longer yours to run: the Lab's free agents (the WebHarvester) research the topics you put in
 `research/topics.yaml` while you're away, and you read their results next time ([docs/FREE_RESEARCH.md](docs/FREE_RESEARCH.md)).
 **Research sizes:** **small** (1–3 web searches: a quick fact, a definition, one paper's number) you do yourself, in the run. **Medium** (~10) and **big** (~25) go to the free agents as a topic in `research/topics.yaml` with your estimate, `searches: <n>`; the agents keep to it. So your quota goes to thinking and building.
@@ -90,6 +92,23 @@ Only with new Lab results since your last run (0.3).
 5. **The free inbox:** each `research/inbox/free/<id>.md` (CLAUDE.md task B). Check every source; keep what we
    can test, turn it into a formation, a strategy or a rule with its test, and drop the rest (one line in
    `research/dropped.jsonl`). Delete the file and its topic in `research/topics.yaml`.
+6. **Every formation with a verdict becomes a strategy or leaves** (owner, 2026-10-06): formations are where
+   strategies come from, so none sits in `results/formations/INDEX.md` for long. The Formationer tests each
+   one on 10 years (the event study, FDR over every test; then a mini-backtest after costs, only when the
+   event study shows an edge). For each new or changed verdict:
+   - **`confirmed`** → build a strategy on it within this run or the next (its `detect` as the entry; a stop,
+     exits and hours that respect the costs), validated; it goes into the backfill. It counts as one of the
+     run's 2 new families (task 2, step 3).
+   - **An edge whose trade fails** (the event study passes, the mini-backtest's interval spans 0, e.g. an
+     `_inverse`): the move is real, the plain claim-trade isn't. Build a strategy that tries better exits
+     (the evolver searches them); the backfill decides.
+   - **`needs_more_data` with the excess's 90% interval wholly above 0** (it misses FDR only): worth one
+     strategy test if it trades often enough for ≥ 100 trades on 3 years, or is low-turnover so costs barely
+     matter. Otherwise wait.
+   - **`rejected`**, or **`needs_more_data` that stays inconclusive on the full 10 years** (the interval spans
+     0, no more data is coming): run the step 3 questions (another symbol, timeframe, session, the inverse?);
+     no fix → archive it with its numbers (`tradelab archive formation <id> --why …`) and a line in
+     `knowledge/failed.md`. Too few events → a fix is more symbols or timeframes, not waiting.
 
 ## Task 2 · Develop: better strategies
 

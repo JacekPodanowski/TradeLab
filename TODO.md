@@ -23,8 +23,6 @@
 ## Owner's findings
 
 <!-- Jacek: write anything you noticed here, one bullet each, e.g. "- the Strategies page shows no 10Y for index_orb". The Manager takes these first. -->
-research\inbox\free\git-repos-auto-trading-scan.md see this and reiview it. i think git hub repos could be a wa yto go, add them t othe paln and to resrch lis tat top piority. (if you need more dtail form speciic repo serch it by your own (add this to rules, free agents wil lfind the repo but you can also use them by your won for more detail knowlagne as yo uare the much smarter model, free agnts just find it for you))
-  → Manager 2026-10-05 16:35: done: the scan reviewed (every repo checked; journal 2026-10-05), GitHub repos are PLAN.md direction 0 (top priority), the 4 new research topics all ask for repos, and its leads became nas100_orb_retrace, audit A-26 and index_orb filter candidates. Left for you: the routine may not edit its own instructions (MANAGER.md, CLAUDE.md were refused as self-modification), so please paste the rule yourself, e.g. in MANAGER.md after "Research sizes": "**GitHub repos first** (owner, 2026-10-05): repos with code and published results are the top research source. The free agents find them; the Manager may open a specific repo itself (README, the code its tests import, its results) for deeper detail. Licence first: a paid or 'no AI' licence → describe the method, never copy its code. A repo's numbers are a lead; our backtest decides." Then delete this bullet.
 
 
 ## For you
@@ -54,6 +52,7 @@ Each task: on `main` (`git checkout main && git pull`), run what it says, report
 
 ## History
 
+2026-10-06 · Research the owner's 57 GitHub repos; Phase 4 target · SMALL · DONE (owner session) · 16 `repo-*` topics (research/topics.yaml), the register research/REPOS.md (states, proven sources), the GitHub rule in CLAUDE.md task B; Phase 4 = ≥ 5 proven strategies (aim 10) before live, the Manager's primary job (MANAGER.md, PLAN.md, README); routine step: every formation with a verdict becomes a strategy or leaves (MANAGER.md task 1.6)
 2026-10-06 · Measure the Trader's slippage from a fresh quote (A-25) · SMALL · DONE (Manager routine) · market orders price from a quote taken just before them and record drift and quote age; the Trader needs the T-53 rebuild
 2026-10-06 · Let the evolver search a coarse grid · SMALL · DONE (Manager routine) · `search.grid_points: 5` in control/evolution.yaml: each tune param also tries 5 values over its whole range; neighbours checked on both sides; every family is searched again
 2026-10-05 · Review GitHub repos and make them top research (owner's finding) · SMALL · DONE (Manager routine) except the rule text in MANAGER.md/CLAUDE.md (the routine can't edit them: under Owner's findings) · PLAN direction 0, 4 GitHub topics, nas100_orb_retrace, audit A-26
