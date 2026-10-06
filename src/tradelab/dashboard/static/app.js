@@ -51,7 +51,7 @@ function fadeOut(el) {
    what changed moves: a changed number counts to its new value and glows, a new row or card eases in. Charts are
    redrawn only when their data changed. No refresh while a form on the page is being filled in. Elements marked
    data-morph (the Cores card's own 2 s poll) are merged the same way. */
-const LIVE_MS = 15000, MAX_ANIM = 80;
+const LIVE_MS = 10000, MAX_ANIM = 80;
 let liveHash = null, liveDirty = false, liveBusy = false;
 const NUM = /(?<![\w.:\/-])[+\-−]?\d[\d,]*(?:\.\d+)?/g;
 const CLOCKY = /\d{1,2}:\d{2}|\d{4}-\d{2}-\d{2}/;               // times and dates change, they never count
