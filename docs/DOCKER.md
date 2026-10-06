@@ -137,6 +137,18 @@ Each run is a line in `data/trader_autodeploy.log`.
 Get-ScheduledTask -TaskName "TradeLab Trader autodeploy" | Get-ScheduledTaskInfo      (PowerShell) its next run
 ```
 
+# A crashed Lab service starts again
+
+`restart: unless-stopped` gives up after a crash loop, and stops retrying while Docker Desktop is paused (2026-10-06:
+lab-sync was down 3 hours). Windows Task Scheduler runs `scripts/lab_watchdog.py` every 5 minutes (task "TradeLab Lab
+watchdog"): a TradeLab container that exited **with an error** is started again; one you stopped yourself (exit 0,
+137, 143) is left alone. Each restart is a line in `data/lab_watchdog.log`. A broken `control/bot.yaml` no longer
+crashes the workers: they keep its last good settings (`tradelab/botcfg.py`).
+
+```
+.venv\Scripts\python scripts/lab_watchdog.py --dry-run     what it would start now
+```
+
 # Restart the Trader
 
 ```

@@ -204,8 +204,11 @@ class AnalyzerSource:
             comps.append({"name": "Research", "state": "warn", "detail": "worker not reporting"})
         else:
             job = rs.get("current_job")
-            detail = (f"on · {job['kind']} {round((job.get('progress') or 0) * 100)}%" if job else "on · idle") \
-                if rs["state"] == "on" else rs.get("reason") or "paused"
+            if rs.get("cores_limit"):                            # the research scheduler (docs/CORES.md)
+                on = f"on · {rs.get('cores_in_use', 0)}/{rs['cores_limit']} cores"
+            else:
+                on = f"on · {job.get('kind', 'job')} {round((job.get('progress') or 0) * 100)}%" if job else "on · idle"
+            detail = on if rs["state"] == "on" else rs.get("reason") or "paused"
             comps.append({"name": "Research", "state": "ok" if rs["state"] == "on" else "warn", "detail": detail})
         comps.append(self._analyzer_component(now))
         mode = mode or self._configured_mode(os.environ.get("BROKER", "")) or             {"demo": "demo", "live": "live"}.get(self._doc("overview", {}).get("mode"))     # control/bot.yaml, via the analyzer

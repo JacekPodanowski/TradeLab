@@ -365,3 +365,27 @@ footer{max-width:1480px;margin:0 auto;padding-inline:24px;padding-block:0 32px;c
 .rs-lane{display:grid;grid-template-columns:86px minmax(0,1fr) 40px;gap:10px;align-items:baseline}
 .rs-lname{font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
 .rs-ljob{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .rs-lane .num{text-align:right}
+/* the Research page's core columns (2026-10-06): Core 1..N side by side, now on top, then up to 3 next */
+.rc-card{margin-top:16px}
+.rc-scroll{overflow-x:auto;margin:0 -2px;padding:0 2px 4px}
+.rc-grid{display:grid;grid-template-columns:repeat(var(--cores,5),minmax(140px,1fr));gap:10px;min-width:calc(var(--cores,5) * 150px)}
+.rc-col{display:flex;flex-direction:column;gap:6px;min-width:0}
+.rc-h{display:flex;justify-content:space-between;align-items:baseline;gap:6px;padding-bottom:4px;border-bottom:1px solid var(--grid)}
+.rc-h b{font-size:13px} .rc-h span{font:500 10.5px var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.rc-b{border:1px solid var(--border);border-radius:7px;padding:8px 9px;font-size:12.5px;display:grid;gap:6px;min-width:0}
+.rc-b .rc-t{overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.35}
+.rc-b.now{border-color:var(--accent-line);background:var(--accent-dim);color:var(--text)}
+.rc-b.now.help{border-style:dashed}
+.rc-b.now{height:74px;align-content:center;gap:5px}                 /* every task now: the same height */
+.rc-b.now .rc-t{display:block;white-space:nowrap;-webkit-line-clamp:unset}
+.rc-b.next{color:var(--text-2);background:var(--surface-2)}
+.rc-b.next,.rc-b.idle{height:36px;padding-top:0;padding-bottom:0;align-content:center}   /* queued: one line each, all the same height */
+.rc-b.next .rc-t,.rc-b.idle .rc-t{display:block;white-space:nowrap;-webkit-line-clamp:unset}
+.rc-b.idle{color:var(--muted);border-style:dashed}
+.rc-b .meter{margin:0}
+.rc-tag{font:500 10px var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--accent)}
+.rc-b.now.stopped{border-color:var(--border);border-style:dashed;background:var(--surface-2);color:var(--muted)}  /* asleep: the task it stopped */
+.rc-b.stopped .rc-tag{color:var(--muted);display:flex;align-items:center;gap:5px}
+.rc-b.stopped .meter i{background:var(--muted)}
+.rc-since{font:500 10.5px var(--mono);color:var(--muted)}
+.rc-lane{font:500 10px var(--mono);font-style:normal;text-transform:uppercase;letter-spacing:.04em;color:var(--accent)}

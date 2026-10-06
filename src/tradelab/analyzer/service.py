@@ -4,6 +4,8 @@
   15 min before each Manager review)
 - everything at `analyze_at` (22:15)
 - a run the PC slept through happens once on wake: at start, and whenever the loop notices it missed one
+- while research is asleep (the panel's Sleep, meditation; research/schedule.asleep) a due run waits, and runs once
+  the Lab wakes (owner, 2026-10-06: Sleep stops all heavy work)
 """
 from __future__ import annotations
 
@@ -71,10 +73,18 @@ def worker(root: Path, data: Path, env=None, stop: threading.Event | None = None
     from .run import run
     env = os.environ if env is None else env
     stop = stop or threading.Event()
+    from ..research.schedule import asleep
     db = LabDB(db_url(env, data))
+    waiting = False
     while not stop.is_set():
         now = datetime.now(UTC)
         kind = due(root, data, now)
+        if kind and asleep(root, now):
+            if not waiting:
+                log.info("analyzer: the %s run waits while research is asleep", kind)
+            waiting, kind = True, None
+        else:
+            waiting = False
         if kind:
             try:
                 run(root, db.engine, kind=kind, data=data)

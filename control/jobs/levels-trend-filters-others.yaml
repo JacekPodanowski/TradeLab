@@ -4,7 +4,7 @@
 # the trades it removes; room_h1 drops trades with no H1 level on that side from both (see the orb job).
 job: filter
 question: "Do our other families do better when the H4 or daily market-structure trend agrees, or with room to the next H1 level?"
-strategies: [us_open_orb@v1, xtiusd_pit_orb@v1, london_breakout_au@v1, xauusd_asia_drift@v1, btc_night_drift@v1, fx_post_fix_drift@v1]
+strategies: [us_open_orb@v1, xtiusd_pit_orb@v1, london_breakout_au@v1, xauusd_asia_drift@v1]  # btc_night_drift, fx_post_fix_drift archived 2026-10-06
 periods: [5Y]
 indicators:
   st_h4:     {fn: structure, swing: 3, tf: H4}

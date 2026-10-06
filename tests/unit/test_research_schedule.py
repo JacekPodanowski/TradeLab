@@ -169,3 +169,14 @@ def test_cli_status_shows_the_last_result_and_what_waits(tmp_path, monkeypatch, 
     assert main(["research", "status"]) == 0
     out = capsys.readouterr().out
     assert "last: backfill batch:x@v1|EURUSD|M5|1Y -> done 6" in out and "waiting.evolver: waits for 98" in out
+
+
+def test_asleep_is_research_off_and_never_a_broken_file(tmp_path):
+    from tradelab.research.schedule import asleep
+    (tmp_path / "control").mkdir()
+    (tmp_path / "control" / "research.yaml").write_text('timezone: UTC\ndefault: "off"\n')
+    assert asleep(tmp_path)
+    (tmp_path / "control" / "research.yaml").write_text('timezone: UTC\ndefault: "on"\n')
+    assert not asleep(tmp_path)
+    (tmp_path / "control" / "research.yaml").write_text("timezone: [broken\n")
+    assert not asleep(tmp_path)                                    # a file that can't be read never sleeps the Lab

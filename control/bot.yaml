@@ -26,14 +26,14 @@ lab:                            # the Lab <-> Trader link (lab-sync; TODO.md Tas
   pull_at_minute: 30
   offline_alert_min: 5          # alert when the Trader is unreachable this long
 
-research:                       # the research lanes (docs/RESEARCH.md; owner, 2026-10-06)
-  cores: 5                      # ALL research together uses at most this many of the PC's 8 cores
-  lanes: true                   # backtests, formations, evolver, knowledge tests run at once, 1 core each; idle
-                                # lanes' cores go to whichever step can run backtests side by side
+research:                       # one scheduler for the research cores (docs/CORES.md; owner, 2026-10-06)
+  cores: 5                      # ALL research together: this many worker processes, one per core, of the PC's 8.
+                                # Cores 1-4 serve backtests, formations, evolver, knowledge first; the rest take the
+                                # task that has waited longest. Asleep (Sleep, meditation) the workers end.
 
 backfill:                       # the research worker's backfill grid (docs/RESEARCH.md)
-  workers: 4                    # at most this many backtests side by side in one step, if spare cores are free:
-                                # backfill cells that start from nothing, a research job's runs, a formation's tracks
+  workers: 4                    # a shell's batch (`tradelab research backfill`, a job run by hand): this many
+                                # backtests side by side; the research service uses research.cores
   rerun_old_costs: true         # a cell done under an older cost model runs again (1Y, then 3Y; 5Y/10Y gated again)
   evolver_waits: true           # the evolver searches only when no 1Y/3Y cell from an older cost model is left
 
@@ -41,9 +41,10 @@ git:                            # the Lab <-> GitHub link (docs/GITHUB.md). Off 
   publish: true                 # commit + push the publish_paths when they changed (at most every publish_every_min)
   pull: true                    # every pull_every_min: main's new commits (the AI's control/ changes, a cloud session's code)
   reload_code: true             # Lab workers restart by themselves when a pull brings new src/ (not the Trader)
-  # what the Lab writes: reports, partner messages, formation verdicts, evolver versions, its portfolio lines
+  # what the Lab writes: reports, partner messages, formation verdicts, evolver versions, its portfolio lines,
+  # the tests' result lines in knowledge/
   # (strategies/_inbox/ is never published)
-  publish_paths: [results, Z_Communication, formations, strategies, control/portfolio.yaml, research/inbox]
+  publish_paths: [results, Z_Communication, formations, strategies, control/portfolio.yaml, research/inbox, knowledge]
   publish_every_min: 15
   pull_every_min: 5
 

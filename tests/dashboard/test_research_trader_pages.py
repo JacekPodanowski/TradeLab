@@ -205,15 +205,79 @@ def test_formations_page_without_formations(rc_client):
     assert "No formations under test" in rc_client.get("/p/formations").text
 
 
-def test_research_status_shows_every_lane_and_the_cores(rc_client, repo):
-    from tradelab.research import lanes
-    st = lanes.merge_status({"state": "on", "idle_reason": None, "updated_at": __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat()},
-                            {"backtests": {"current_job": {"title": "backfill index_orb 10Y", "progress": 0.5}},
-                             "formations": {"current_job": {"title": "Formationer step", "progress": 0.0}}},
-                            {"backtests": 3, "formations": 1}, 5)
+def _core_status(seq=7):
+    """data/research/status.json as the research scheduler writes it (research/scheduler.Scheduler.status)."""
+    import datetime as dt
+    now = {"title": "backfill index_orb@v1 NAS100 M15 10Y", "lane": "backtests", "kind": "backfill", "helping": False,
+           "progress": 0.4, "started_at": "2026-10-06T10:00:00+00:00"}
+    cores = [{"n": 1, "lane": "backtests", "now": now, "stopped": None,
+              "next": [{"title": "backfill a 1Y", "lane": "backtests"}, {"title": "backfill b 1Y", "lane": "backtests"},
+                       {"title": "backfill c 1Y", "lane": "backtests"}, {"title": "backfill d 1Y", "lane": "backtests"}]},
+             {"n": 2, "lane": "formations", "now": {**now, "title": "test double_bottom_top", "lane": "formations",
+                                                     "progress": None}, "stopped": None, "next": []},
+             {"n": 3, "lane": "evolver", "now": {**now, "title": "backfill index_orb@v1 NAS100 M15 5Y", "helping": True},
+              "stopped": None, "next": [{"title": "backfill a 1Y", "lane": "backtests"}]},
+             {"n": 4, "lane": "knowledge", "now": None, "stopped": None,
+              "next": [{"title": "job placebo-orb: index_orb@v1 base NAS100 M15 5Y", "lane": "knowledge"}]},
+             {"n": 5, "lane": None, "now": None, "stopped": {"title": "evolver index_orb@v1 candidates: C3 NAS100 M15 is",
+                                                             "lane": "evolver", "progress": 0.6, "saved": True},
+              "next": []}]
+    return {"state": "on", "idle_reason": None, "updated_at": dt.datetime.now(dt.timezone.utc).isoformat(), "seq": seq,
+            "run": "20261006100000", "cores": cores, "cores_limit": 5, "cores_in_use": 3, "asleep": False,
+            "workers": True, "jobs_running": [c["now"] for c in cores if c["now"]], "lanes": {}}
+
+
+def _write(repo, st):
     p = repo / "data" / "research" / "status.json"
-    p.parent.mkdir(parents=True)
+    p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(json.dumps(st))
+
+
+def test_research_status_shows_the_cores_working(rc_client, repo):
+    _write(repo, _core_status())
     html = rc_client.get("/p/research/status").text
-    for needle in ("4 of 5", "backtests", "backfill index_orb 10Y", "3 cores", "formations", "evolver", "knowledge", "50%"):
-        assert needle in html, needle
+    assert "3 of 5" in html and "working" in html
+
+
+def test_core_columns_show_what_the_scheduler_wrote():
+    from tradelab.dashboard.lab_pages import core_columns
+    cols = core_columns(_core_status())
+    assert [c["n"] for c in cols] == [1, 2, 3, 4, 5] and [c["lane"] for c in cols] == \
+        ["backtests", "formations", "evolver", "knowledge", None]
+    assert cols[0]["now"]["title"].startswith("backfill index_orb") and len(cols[0]["next"]) == 3   # up to 3 next
+    assert cols[2]["now"]["helping"] and cols[3]["now"] is None
+    assert cols[4]["stopped"] is None                                     # awake: a stopped task isn't shown
+    asleep = core_columns(_core_status(), on=False)
+    assert asleep[0]["next"] == [] and asleep[4]["stopped"]["title"].startswith("evolver")
+    assert core_columns({"cores": {"limit": 5, "in_use": 1}}) == []      # a status from before the scheduler
+
+
+def test_the_research_page_shows_the_cores_live(rc_client, repo):
+    _write(repo, _core_status(seq=7))
+    for html in (rc_client.get("/p/research").text, rc_client.get("/p/research/cores").text):
+        for needle in ("Core 1", "Core 5", "any lane", "helping backtests", "backfill a 1Y", "test double_bottom_top",
+                       "job placebo-orb", "3 of 5 in use", 'hx-trigger="every 2s"', "since 10:00"):
+            assert needle in html, needle
+    v = "20261006100000.7.1"
+    assert f'/p/research/cores?v={v}' in rc_client.get("/p/research/cores").text
+    assert rc_client.get(f"/p/research/cores?v={v}").status_code == 204          # nothing changed: htmx keeps it
+    _write(repo, _core_status(seq=8))
+    r = rc_client.get(f"/p/research/cores?v={v}")
+    assert r.status_code == 200 and "?v=20261006100000.8.1" in r.text            # a change: the new card
+
+
+def test_asleep_the_cores_show_the_stopped_tasks_grey_with_a_zzz(rc_client, repo):
+    (repo / "control" / "research.yaml").write_text('timezone: UTC\ndefault: "off"\n')
+    st = {**_core_status(), "state": "off", "asleep": True, "workers": False, "cores_in_use": 0}
+    for c in st["cores"]:
+        c["now"], c["next"] = None, []
+    st["cores"][0]["stopped"] = {"title": "backfill index_orb@v1 NAS100 M15 10Y", "lane": "backtests",
+                                 "progress": 0.4, "saved": True}
+    _write(repo, st)
+    html = rc_client.get("/p/research/cores").text
+    assert html.count("rc-b now stopped") == 2 and "rc-zzz" in html and "backtests · asleep" in html
+    assert "its place saved" in html and ">asleep<" in html
+    status = rc_client.get("/p/research/status").text
+    assert "asleep: the tasks saved their places" in status
+
+

@@ -304,27 +304,25 @@ def test_every_timeframe_is_built_from_m1(tmp_path):
     assert resample(m1, "H1", a + timedelta(minutes=30))[0].time == a + timedelta(hours=1)
 
 
-def test_worker_runs_when_on_pauses_when_off(tmp_path):
+def fake_bt(doc, symbol, tf, a, b, cache=None, **kw):
+    """A backtest unit's result without bars (a module-level function, as the scheduler's workers need)."""
+    return {"r": 1.5, "trades": 12, "pf": 1.2, "max_dd_r": 2.0, "sd_r": 1.0, "m1_bars": {}, "data_warning": None}
+
+
+def test_worker_runs_when_on_and_sleeps_light_when_off(tmp_path):
     root = mini_repo(tmp_path)
     (root / "control").mkdir()
-    gate = threading.Event()
-
-    class SlowSource(Source):
-        def fetch(self, *a):
-            gate.wait(5)
-            return super().fetch(*a)
-    bf = Backfill(root, tmp_path / "data", lambda: BarCache(tmp_path / "bars", SlowSource()), Engine(),
-                  results_dir=tmp_path / "results")
-    w = ResearchWorker(root, tmp_path / "data", bf, commit=False)
+    bf = Backfill(root, tmp_path / "data", None, Engine(), results_dir=tmp_path / "results")
+    w = ResearchWorker(root, tmp_path / "data", bf, commit=False, topup_on=False, fn=fake_bt, cores=2)
     st = w.tick(NOW)
-    assert st["state"] == "on" and st["current_job"]["title"].startswith("backfill alpha@v1 EURUSD H1 1Y")
+    assert st["state"] == "on" and st["cores_limit"] == 2
+    assert "backfill alpha@v1 EURUSD H1 1Y" in [c["now"]["title"] for c in st["cores"] if c["now"]]
+    w.pump()
+    assert bf.state["cells"]["alpha@v1|EURUSD|H1|1Y"]["state"] == "done"
     (root / "control/research.yaml").write_text('timezone: UTC\ndefault: "off"\n')
-    gate.set()
     st = w.tick(NOW)
-    assert st["state"] == "off" and not w.thread.is_alive()
-    assert read_status(tmp_path / "data")["state"] == "off"
-    cell_state = bf.state["cells"]["alpha@v1|EURUSD|H1|1Y"]["state"]
-    assert cell_state in ("paused", "done")
+    assert st["state"] == "off" and st["asleep"] and not st["workers"] and "asleep" in st["idle_reason"]
+    assert read_status(tmp_path / "data")["state"] == "off" and w.sched.ex is None      # the workers ended
 
 
 class EngineV2(Engine):
@@ -372,24 +370,27 @@ def test_cells_from_an_older_cost_model_run_again_1y_then_3y_and_the_long_ones_w
     assert bf.status(cells["1Y"], NOW) == "done"                                    # switched off: old cells stay
 
 
-def test_the_evolver_waits_while_the_rerun_runs_and_fresh_cells_go_in_batches(tmp_path):
+def test_the_evolver_waits_while_the_rerun_runs_and_the_rerun_cells_come_first(tmp_path):
+    from tradelab.research.planners import BackfillPlanner, EvolverPlanner
     root = mini_repo(tmp_path)
     (root / "control").mkdir()
-    (root / "control/bot.yaml").write_text("backfill: {workers: 2}\n")
-    bf = Backfill(root, tmp_path / "data", lambda: BarCache(tmp_path / "bars", Source()), EngineV2(),
-                  results_dir=tmp_path / "results")
+    bf = Backfill(root, tmp_path / "data", None, EngineV2(), results_dir=tmp_path / "results")
     cells = {c.period: c for c in discover(root)}
     bf.entry(cells["1Y"]).update(state="done", summary={"r": 1.0, "trades": 50})       # cost model 1
-    w = ResearchWorker(root, tmp_path / "data", bf, commit=False)
-    assert w._plan("evolver", NOW) is None and "1 1Y/3Y backfill cells" in w.waiting["evolver"]
+    bf.save()
+    ev = EvolverPlanner(root, tmp_path / "data", bf)
+    ev.refresh(NOW)
+    assert ev.tasks == [] and "1 1Y/3Y backfill cells" in ev.waiting and ev.why_idle == ev.waiting
     assert "**waits:** waits for 1 1Y/3Y backfill cells" in (root / "results" / "EVOLVER.md").read_text()   # T-43
-    title, jid, _ = w._plan("backfill", NOW)
-    assert title.startswith("backfill 2 cells side by side") and jid.startswith("batch:")   # 1Y (stale) + 3Y (new)
+    bp = BackfillPlanner(root, tmp_path / "data", bf)
+    bp.refresh(NOW)
+    assert [t.title for t in bp.tasks] == ["backfill alpha@v1 EURUSD H1 1Y", "backfill alpha@v1 EURUSD H1 3Y"]
     bf.entry(cells["1Y"])["summary"] = {"r": 1.0, "trades": 50, "costs_v": 2}
-    assert w._plan("evolver", NOW) is not None and "evolver" not in w.waiting
-    assert "**waits:** no" in (root / "results" / "EVOLVER.md").read_text()
+    bf.save()
+    ev.refresh(NOW)
+    assert ev.waiting is None and "**waits:** no" in (root / "results" / "EVOLVER.md").read_text()
     e = bf.entry(cells["3Y"])
-    e.update(state="running", batch=True, period_start="x")                            # a batch cut off by a restart
+    e.update(state="running", batch=True, period_start="x")                            # a task cut off by a restart
     bf.save()
     again = Backfill(root, tmp_path / "data", None, EngineV2())
     assert again.state["cells"][cells["3Y"].key]["state"] == "empty" and again.fresh(cells["3Y"], NOW)
@@ -464,3 +465,18 @@ def test_live_proof_needs_a_done_10y_with_100_trades_and_its_interval_above_0():
     assert not is_proven({**ok, "trades": 99})
     assert not is_proven({**ok, "ci_r": 0.16})                       # the interval reaches below 0
     assert not is_proven({**ok, "mean_r": None}) and not is_proven(None)
+
+
+def test_a_cell_runs_on_the_cached_bars_when_the_source_is_away(tmp_path):
+    """2026-10-06: the broker rate-limited the Trader and one 10Y cell's warm-up (before the broker's history)
+    paused the whole backtests lane. Backfill periods end before the holdout: their bars are cached long ago."""
+    root = mini_repo(tmp_path)
+    src = Source()
+    bf = Backfill(root, tmp_path / "data", lambda: BarCache(tmp_path / "bars", src), Engine())
+    cell = discover(root)[0]
+    start, end = period_range(cell.period, NOW)
+    BarCache(tmp_path / "bars", src).ensure(cell.symbol, cell.tf, start, end)      # the period's bars are cached
+    src.fail = TraderUnreachable("rate limited")                                    # the warm-up gap can't be filled
+    assert bf.run_cell(cell, threading.Event(), now=NOW) == "done"
+    e = bf.state["cells"][cell.key]
+    assert e["state"] == "done" and "ran on the cached bars" in e["cache_only"]

@@ -1,5 +1,6 @@
-"""Research jobs and the Formationer's backtests run side by side (owner, 2026-10-06: up to 4 cores, like the
-backfill and the evolver): the same numbers as one at a time, and one by one again when a process dies."""
+"""A shell's research job runs side by side (evolver/pool.py): the same numbers as one at a time, and one by one again
+when a process dies. In the Lab every run is a task of the research scheduler (test_research_scheduler.py); a
+formation test is one task, its tracks one after another."""
 import threading
 from datetime import datetime, timezone
 
@@ -63,26 +64,21 @@ def test_the_pool_passes_keyword_arguments_to_the_backtest():
     assert pool._one(lambda *a, cache=None: "five", None, ("d", "S", "M5", "2026-01-01", "2026-01-02"))[1] == "five"
 
 
-def test_the_formationer_backtests_its_tracks_side_by_side(monkeypatch):
+def test_the_formationer_backtests_its_tracks_one_after_another_and_reports_its_progress():
+    from tradelab.research import progress
     f = {"id": "x", "name": "x", "market": {"symbols": ["EURUSD", "GBPUSD"], "timeframes": ["H1"]},
          "detect": {"long": "close > open"}, "claim": {"horizon": "4h", "direction": "with", "move_atr": 1.0}}
     a, b = datetime(2025, 1, 1, tzinfo=UTC), datetime(2026, 1, 1, tzinfo=UTC)
-    seen = []
+    called, shares = [], []
 
-    def fake_pool(units, n, root=None, data=None):
-        seen.append((n, [u[1] for u in units]))
-        return [("ok", {"trades_r": [0.5, -0.2], "trades": 2, "trade_log": [["2025-03-01T10:00", "2025-03-01T12:00"]] * 2,
-                        "trade_fields": ["open", "exit"]}, 0.1) for _ in units]
-    monkeypatch.setattr(pool, "run", fake_pool)
-    monkeypatch.setattr(frun, "_workers", lambda: 4)
-    bt = frun.mini_backtest(f, [("EURUSD", "H1"), ("GBPUSD", "H1")], a, b, None, threading.Event())
-    assert seen == [(4, ["EURUSD", "GBPUSD"])] and bt["rs"] == [0.5, -0.2] * 2
-
-    def broken(*a_, **k):
-        raise pool.BrokenProcessPool("a child died")
-    monkeypatch.setattr(pool, "run", broken)
-    called = []
-    monkeypatch.setattr("tradelab.backtest.run.backtest",
-                        lambda doc, s, tf, x, y, cache=None: called.append(s) or {"trades_r": [0.1], "trades": 1})
-    bt = frun.mini_backtest(f, [("EURUSD", "H1"), ("GBPUSD", "H1")], a, b, None, threading.Event())
-    assert called == ["EURUSD", "GBPUSD"] and bt["rs"] == [0.1, 0.1]           # one by one after the pool died
+    def fake(doc, s, tf, x, y, cache=None):
+        called.append(s)
+        return {"trades_r": [0.5, -0.2], "trades": 2, "trade_log": [["2025-03-01T10:00", "2025-03-01T12:00"]] * 2,
+                "trade_fields": ["open", "exit"]}
+    progress.begin(shares.append)
+    try:
+        bt = frun.mini_backtest(f, [("EURUSD", "H1"), ("GBPUSD", "H1")], a, b, None, threading.Event(), backtest=fake)
+    finally:
+        progress.end()
+    assert called == ["EURUSD", "GBPUSD"] and bt["rs"] == [0.5, -0.2] * 2
+    assert shares == [0.6, 1.0]                                  # the second half of the test: 3 and 4 of 4 tracks

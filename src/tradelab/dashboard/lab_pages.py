@@ -99,11 +99,40 @@ def research_data(root: Path, data: Path, now: datetime | None = None) -> dict:
             "tomorrow": (now.astimezone(tz).date() + timedelta(days=1)).isoformat()}
 
 
+def core_columns(worker: dict | None, on: bool = True) -> list[dict]:
+    """The Research page's Cores card (owner, 2026-10-06; docs/CORES.md): data/research/status.json's `cores` as the
+    research scheduler writes them, one column per core: the task on it now (its own lane's, or "helping <lane>"),
+    or while research is asleep the task it stopped there (grey, with a zzz), then the next 3 it will take. Only
+    shown, never guessed."""
+    out = []
+    for c in (worker or {}).get("cores") or []:
+        if not isinstance(c, dict):
+            return []                                   # a status from before the scheduler
+        now = c.get("now")
+        out.append({"n": c.get("n"), "lane": c.get("lane"), "now": now,
+                    "stopped": None if now or on else c.get("stopped"), "next": (c.get("next") or [])[:3] if on else []})
+    return out
+
+
+def cores_ctx(root: Path, data: Path, now: datetime | None = None) -> dict:
+    """What the Cores card needs, cheaply (it asks every 2 s): the status file and the schedule's ON/OFF.
+    `cores_v` changes whenever the card would: the scheduler's `seq`, its run, ON/OFF, a silent worker."""
+    now = now or _now()
+    cfg = rc.load(root)
+    on = state(cfg, now).on
+    worker = read_status(data)
+    stale = worker is None or (now - datetime.fromisoformat(worker["updated_at"])).total_seconds() > WORKER_STALE_S
+    v = "stale" if stale else f"{worker.get('run', '')}.{worker.get('seq', '')}.{int(on)}"
+    return {"worker": worker, "worker_stale": stale, "st": {"on": on}, "cores": core_columns(worker, on), "cores_v": v}
+
+
 def research_ctx(root: Path, data: Path, message: str | None = None, error: bool = False) -> dict:
     now = _now()
     d = research_data(root, data, now)
     cfg = d["config"]
     return {"r": d, "cfg": cfg, "st": d["state"], "worker": d["worker"], "worker_stale": d["worker_stale"],
+            "cores": core_columns(d["worker"], d["state"]["on"]),
+            "cores_v": cores_ctx(root, data, now)["cores_v"],
             "bf": d["backfill"], "week": week_view(cfg, now), "days": DAYS, "message": message, "error": error,
             "windows": [{**w, "on": window_on(cfg, w)} for w in cfg["windows"]],
             "once": [{**w, "on": window_on(cfg, w)} for w in cfg["once"]]}
@@ -226,6 +255,14 @@ def register(app: FastAPI, render, root: Path, data: Path) -> None:
     @app.get("/p/research/status", response_class=HTMLResponse)
     def p_research_status(request: Request):
         return render(request, "partials/research_status.html", **research_ctx(root, data))
+
+    @app.get("/p/research/cores", response_class=HTMLResponse)
+    def p_research_cores(request: Request, v: str | None = None):
+        """The live Cores card: 204 (htmx keeps what it shows) while nothing changed, the new card when it did."""
+        ctx = cores_ctx(root, data)
+        if v is not None and v == ctx["cores_v"]:
+            return Response(status_code=204)
+        return render(request, "partials/research_cores.html", **ctx)
 
     @app.post("/p/research/override", response_class=HTMLResponse)
     def p_override(request: Request, state: str = Form(...), duration: str = Form(""), until: str = Form("")):

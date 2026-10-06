@@ -36,6 +36,7 @@ def _fake_opencode(monkeypatch, answer_on=("m2",)):
             (cwd / "results" / f"{tid}.md").write_text("# result\n" + "x" * 300)
         return subprocess.CompletedProcess(cmd, 0, '◈ Exa Web Search "gold asia"\n% WebFetch https://example.org\ndone\n', "")
     monkeypatch.setattr(hv.subprocess, "run", run)
+    monkeypatch.setattr(hv, "_agent", lambda cmd, work, timeout_s: run(cmd, cwd=work).stdout)
     return calls
 
 
@@ -113,3 +114,21 @@ def test_the_queue_runs_in_the_managers_order_and_a_retry_goes_last(tmp_path, mo
     _fake_opencode(monkeypatch)
     hv.step(work, models=["m2"], now=NOW)
     assert hv.read_state(work)["topics"]["gold-asia"]["status"] == "done"          # untried first, retries after
+
+
+def test_asleep_no_agent_runs_and_a_running_one_stops_without_counting(tmp_path, monkeypatch):
+    root, work = _setup(tmp_path)
+    hv.sync(root, work, root / "data", paused="research is asleep")
+    assert (work / "paused").exists()
+    calls = _fake_opencode(monkeypatch)
+    assert hv.step(work, models=["m1"], now=NOW) == "paused" and calls == []          # no agent starts
+
+    def stopped(cmd, work, timeout_s):                                               # asleep while it ran
+        raise hv.Paused()
+    monkeypatch.setattr(hv, "_agent", stopped)
+    hv.sync(root, work, root / "data")                                               # awake: the flag goes
+    assert not (work / "paused").exists()
+    assert hv.step(work, models=["m1", "m2"], now=NOW) == "paused"
+    st = hv.read_state(work)
+    assert (work / "queue" / "gold-asia.md").exists() and "gold-asia" not in st.get("topics", {})   # nothing counted
+    assert st["running"] is None

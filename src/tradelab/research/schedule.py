@@ -155,6 +155,17 @@ def state(cfg: dict, now: datetime) -> ResearchState:
     return ResearchState(on, source, label, next_base_change(cfg, now))
 
 
+def asleep(root, now: datetime | None = None) -> bool:
+    """Research is OFF (the panel's Sleep, meditation, the schedule): the Lab's heavy work waits too (owner,
+    2026-10-06: the research service ends its workers, the analyzer's scheduled runs and the WebHarvester's agents
+    wait). A control/research.yaml that can't be read never puts the Lab to sleep."""
+    from . import config as rc
+    try:
+        return not state(rc.load(root), now or datetime.now(timezone.utc)).on
+    except Exception:                                    # noqa: BLE001
+        return False
+
+
 def prune(cfg: dict, now: datetime) -> tuple[dict, bool]:
     """Remove one-off windows that have ended and an override that has run out."""
     tz = ZoneInfo(cfg.get("timezone", "UTC"))

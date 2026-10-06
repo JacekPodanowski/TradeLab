@@ -17,7 +17,6 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Mapping
 
-import yaml
 
 from ..node.bundle import build as build_bundle
 from ..paths import data_dir, repo_root
@@ -72,11 +71,8 @@ class Lab:
         return self._db
 
     def cfg(self) -> dict:
-        try:
-            bot = yaml.safe_load((self.root / "control" / "bot.yaml").read_text(encoding="utf-8")) or {}
-        except OSError:
-            bot = {}
-        return {**DEFAULTS, **(bot.get("lab") or {})}
+        from ..botcfg import bot                     # a broken file keeps the last good settings (never a crash)
+        return {**DEFAULTS, **(bot(self.root).get("lab") or {})}
 
     def clients(self) -> dict[str, TraderClient]:
         token = self.env.get("TRADER_TOKEN", "").strip()

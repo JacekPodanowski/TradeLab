@@ -57,3 +57,24 @@ def test_a_tool_fact_is_tested_by_a_unit_test_or_an_audit_item(tmp_path):
                            "K-gold-002 · rule 2 · audit A-25 (open), audit A-01 (done) (gold.md)"]
     assert [x.split(":")[0].split(" ·")[0] for x in out["missing"]] == ["K-gold-003"]
     assert not out["prove"] and not out["fail"]                 # tool facts never prove or fail a market rule
+
+
+def test_a_tests_answer_is_written_into_every_rule_that_names_it(tmp_path):
+    from tradelab.knowledge import record_result
+    root = _repo(tmp_path, "".join([
+        r(1, "**Tested by:** formation open (needs_more_data)"),
+        r(2, "**Tested by:** strategy orb; as a filter: control/jobs/levels-trend-filters-*.yaml"),
+        r(3, "**Tested by:** job placebo-orb"),
+    ]))
+    (root / "control" / "jobs").mkdir(parents=True)
+    (root / "control" / "jobs" / "placebo-orb.yaml").write_text("job: placebo\n")
+    assert "K-gold-003 · rule 3 · job placebo-orb (waiting)" in " ".join(check(root)["test"])   # a job is a test
+    assert record_result(root, "job", "levels-trend-filters-orb", "+trend_h4 1Y: +0.050R/tr", link="results/jobs/x.md",
+                         day="2026-10-06") == ["K-gold-002 · rule 2"]
+    assert record_result(root, "formation", "open", "rejected: no edge", day="2026-10-06") == ["K-gold-001 · rule 1"]
+    record_result(root, "formation", "open", "needs_more_data: 80 events", day="2026-10-07")     # replaces its line
+    text = (root / "knowledge" / "gold.md").read_text(encoding="utf-8")
+    assert text.count("**Result (formation open,") == 1 and "**Result (formation open, 2026-10-07):** needs_more_data" in text
+    assert ("control/jobs/levels-trend-filters-*.yaml\n**Result (job levels-trend-filters-orb, 2026-10-06):** "
+            "+trend_h4 1Y: +0.050R/tr → results/jobs/x.md\n**Use:** y") in text
+    assert record_result(root, "job", "nobody-names-it", "x") == []

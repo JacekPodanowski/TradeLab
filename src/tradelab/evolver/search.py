@@ -22,9 +22,12 @@
     deploy   strategies/<family>/v<N+1>.tsf.yaml (origin: lab, lineage), `tradelab validate`, CHANGELOG.md
 
 A search is refused at the first rule it fails, with the reason in events.jsonl. The limits (cap, active,
-cooldown, per day) are checked when a search starts and again before a file is written. One step runs one batch
-of backtest units (`parallel.workers` side by side, pool.py), then returns, so the worker's rotation and `stop`
-keep working.
+cooldown, per day) are checked when a search starts and again before a file is written.
+
+Two ways to run it: in the Lab, the research scheduler's evolver lane (research/planners.py) hands each backtest
+unit of the current stage to a core as its own task (`units`, then `unit_done` with its result) and takes the
+decisions between stages itself (`decide`: the lifecycle, a new search, the next stage once every unit is in). In a
+shell, `step` runs one batch of units (`parallel.workers` side by side, pool.py), then returns.
 """
 from __future__ import annotations
 
@@ -50,6 +53,7 @@ from .store import Store
 
 log = logging.getLogger("tradelab.evolver")
 UTC = timezone.utc
+UNDER_TEST_MIN_TRADES = 100   # a family under test is searched once its 3Y backfill has this many trades (owner, 2026-10-06)
 
 
 def _yaml(p: Path) -> dict:
@@ -182,6 +186,65 @@ class Evolver:
         finally:
             self.store.unlock()
 
+    def searchable(self, fam: str, entry: dict, versions) -> int | None:
+        """The version the evolver searches from, or None. A trading family: its champion. A family under test
+        (`enabled: false`; owner 2026-10-06): once its 3Y backfill, pooled over its tracks under the current cost
+        model, has at least UNDER_TEST_MIN_TRADES trades and a positive total. Its new versions are backfilled and
+        judged like any version, never traded (the Trader's bundle takes only enabled families)."""
+        if entry.get("enabled", True) is not False:
+            return self.champion(entry, self.active(entry, versions))
+        on = {**entry, "enabled": True}
+        parent = self.champion(on, self.active(on, versions))
+        if parent is None:
+            return None
+        trades, r = self.backfill_3y(fam, parent)
+        return parent if trades >= UNDER_TEST_MIN_TRADES and r > 0 else None
+
+    def backfill_3y(self, fam: str, parent: int) -> tuple[int, float]:
+        """(trades, total R) of a version's 3Y backfill cells under the current cost model, all tracks pooled."""
+        n, r = 0, 0.0
+        for p in (self.data / "research" / "backfill" / fam / f"v{parent}").glob("*_3Y.json"):
+            try:
+                doc = json.loads(p.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                continue
+            if doc.get("costs_v", 1) == COSTS_V:
+                n += int(doc.get("trades") or 0)
+                r += float(doc.get("r") or 0.0)
+        return n, r
+
+    def upcoming(self, n: int = 4) -> list[str]:
+        """What the evolver does next, read only (the panel's core columns, 2026-10-06): the running search's next
+        units, then the families start() would search next, in its order."""
+        st = self.store.state()
+        out = []
+        cur = st.get("search")
+        if cur:
+            left = len(cur.get("todo") or [])
+            out.append(f"search {cur.get('parent')}: {cur.get('stage')}, {left} backtests left")
+        win = self.window()
+        todo = []
+        for fam, entry in self.portfolio().items():
+            entry = entry or {}
+            if cur and fam == cur.get("family"):
+                continue
+            vs = self.versions(fam)
+            parent = self.searchable(fam, entry, vs)
+            if parent is None or not V.candidates(_yaml(vs[parent])):
+                continue
+            key = f"{fam}@v{parent}|{win['start'][:10]}|costs_v{COSTS_V}|ev{EVIDENCE_V}"
+            if self.grid_points >= 2:
+                key += f"|g{self.grid_points}"
+            done = (st.get("done") or {}).get(fam) or {}
+            if done.get("key") == key:
+                continue
+            lim = self.limit(fam, entry, vs)
+            if lim and lim[0] == "wait":
+                continue
+            todo.append((done.get("at") or "", fam, parent))
+        out += [f"search {fam}@v{parent}" for _, fam, parent in sorted(todo)]
+        return out[:n]
+
     def start(self, st: dict) -> str | None:
         win = self.window()
         port = self.portfolio()
@@ -189,7 +252,7 @@ class Evolver:
         for fam, entry in port.items():
             entry = entry or {}
             vs = self.versions(fam)
-            parent = self.champion(entry, self.active(entry, vs))
+            parent = self.searchable(fam, entry, vs)          # under-test families too, once their 3Y earns it
             if parent is None:
                 continue
             doc = _yaml(vs[parent])
@@ -471,7 +534,6 @@ class Evolver:
     def _batch(self, st: dict, s: dict) -> str:
         """The next `workers` units of the stage, side by side (pool.py); results kept in the order of the todo
         list, so a batch gives exactly what the same units give one at a time."""
-        fam = s["family"]
         batch = [list(x) for x in s["todo"][: self.workers()]]
         prepared, jobs = [], []
         for item in batch:
@@ -490,30 +552,93 @@ class Evolver:
         outs = pool.run(jobs, self.workers(), fn=fn, cache=cache, root=self.root, data=self.data)
         skipped = []
         for item, key, j, got in prepared:
-            vid, sym, tf, period = item
+            vid = item[0]
             if s["variants"][vid].get("invalid"):
                 continue                                        # skipped earlier in this batch
-            kind, res, sec = got if got is not None else outs[j]
-            if kind == "spec":
-                if vid == "P":
-                    return self._done(st, fam, s["key"], "error", f"the parent doesn't run: {res}", refuse=True)
-                s["variants"][vid]["invalid"] = res
-                s["todo"] = [x for x in s["todo"] if x[0] != vid]
-                skipped.append(f"{vid} ({res})")
-                continue
-            if kind == "error":                                 # no bars, a broken cache: try again next window
-                log.warning("evolver backtest %s %s@%s %s: %s", vid, sym, tf, period, res)
-                return self._done(st, fam, s["key"], "error", str(res)[:200], refuse=True)
-            if kind == "ok":
-                s["cpu_s"] = s.get("cpu_s", 0.0) + sec
-                self._keep(key, res)
-            s["results"][f"{vid}|{sym}|{tf}|{period}"] = key
-            s["units"] += 1
-            s["todo"].remove(item)
+            got = got if got is not None else outs[j]
+            ended = self.unit_done(st, item, key, got)
+            if ended:
+                return ended
+            if got[0] == "spec":
+                skipped.append(f"{vid} ({got[1]})")
         left = len(s["todo"])
         what = f"{len(jobs)} backtest(s)" + (f", {len(batch) - len(jobs) - len(skipped)} known" if len(batch) > len(jobs) else "")
         return (f"evolver: {s['id']} {s['parent']} {s['stage']} {what} ({left} left in stage)"
                 + (f"; skipped {', '.join(skipped)}" if skipped else ""))
+
+    # ---------------- the research scheduler's side (research/planners.py) ----------------
+    @staticmethod
+    def unit_key(s: dict, item: list) -> str:
+        return f"{s['id']}|" + "|".join(str(x) for x in item)
+
+    def units(self, st: dict, busy: set[str] | frozenset = frozenset()) -> tuple[list[dict], str | None]:
+        """The current stage's units that need a backtest, in todo order (not those in `busy`): [{"item", "key",
+        "unit": (doc, symbol, tf, start, end)}]. A unit whose result is already known (an earlier run, the parent's
+        backfill cell) or whose variant doesn't compile is recorded here at once. Returns (units, a message when
+        the search ended on one of them)."""
+        s = st.get("search")
+        if not s or not s.get("todo") or s.get("costs_v") != COSTS_V or "folds" not in s["window"]:
+            return [], None                                     # nothing, or a search decide() drops
+        out = []
+        for item in [list(x) for x in s["todo"]]:
+            if self.unit_key(s, item) in busy or item not in s["todo"]:
+                continue
+            vid, sym, tf, period = item
+            try:
+                doc, a, b, key, res = self._prepare(s, vid, sym, tf, period)
+            except SpecError as e:
+                doc, key, res = None, None, ("spec", str(e), 0.0)
+            else:
+                res = ("known", res, 0.0) if res is not None else None
+            if res is not None:
+                ended = self.unit_done(st, item, key, res)
+                if ended:
+                    return [], ended
+                continue
+            out.append({"item": item, "key": key, "unit": (doc, sym, tf, a, b)})
+        return out, None
+
+    def unit_done(self, st: dict, item: list, key: str | None, got: tuple) -> str | None:
+        """One unit's result, (kind, result, seconds) with kind ok | known | spec | error: kept, the unit off the
+        todo list. A parent that doesn't compile or a backtest error ends the search (the message is returned)."""
+        s = st.get("search")
+        if not s or item not in s["todo"] or s["variants"][item[0]].get("invalid"):
+            return None
+        fam = s["family"]
+        vid, sym, tf, period = item
+        kind, res, sec = got
+        if kind == "spec":
+            if vid == "P":
+                return self._done(st, fam, s["key"], "error", f"the parent doesn't run: {res}", refuse=True)
+            s["variants"][vid]["invalid"] = res
+            s["todo"] = [x for x in s["todo"] if x[0] != vid]
+            return None
+        if kind == "error":                                     # no bars, a broken cache: try again next window
+            log.warning("evolver backtest %s %s@%s %s: %s", vid, sym, tf, period, res)
+            return self._done(st, fam, s["key"], "error", str(res)[:200], refuse=True)
+        if kind == "ok":
+            s["cpu_s"] = s.get("cpu_s", 0.0) + sec
+            self._keep(key, res)
+        s["results"][f"{vid}|{sym}|{tf}|{period}"] = key
+        s["units"] += 1
+        s["todo"].remove(item)
+        return None
+
+    def decide(self, st: dict) -> str | None:
+        """One decision without a backtest, when no unit of the search is waiting or in flight: the daily
+        lifecycle, a new search, or the next stage. None when there is nothing to decide."""
+        if self.cfg.get("enabled") is False:
+            return None
+        from .lifecycle import lifecycle
+        msg = lifecycle(self, st)
+        if msg:
+            return msg
+        s = st.get("search")
+        if not s:
+            return self.start(st)
+        if s.get("todo") and s.get("costs_v") == COSTS_V and "folds" in s["window"]:
+            return None
+        return self.advance(st)                                 # the next stage, or a search from older rules dropped
 
     def _add(self, s: dict, vid: str, changes: list[dict], role: str, period: str = "is") -> None:
         s["variants"][vid] = {"changes": changes, "role": role}

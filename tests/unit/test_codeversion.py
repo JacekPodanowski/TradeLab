@@ -66,12 +66,9 @@ def test_lab_md_shows_what_every_worker_runs_and_changes_only_when_that_does(rep
     assert not write_lab_md(repo, data, cfg)                                       # no new code: no write
     commit(repo, "src/a.py", "x = 3\n")
     assert "research " + head + " (older: restarts by itself)" in lab_md(repo, data, cfg)
-    assert "research CPU:** at most **5 of the PC" in text and "the evolver up to 1" in text   # the defaults
-    (repo / "control" / "bot.yaml").write_text("git: {publish: true, pull: true}\nbackfill: {workers: 4}\n")
-    (repo / "control" / "evolution.yaml").write_text("parallel: {workers: 3}\n")
-    assert "(a backfill batch or job up to 4, the evolver up to 3)" in lab_md(repo, data, cfg)
-    (repo / "control" / "bot.yaml").write_text("git: {publish: true, pull: true}\nresearch: {cores: 3, lanes: false}\n")
-    assert "one step at a time, up to 1 backtests side by side" in lab_md(repo, data, cfg)
+    assert "research CPU:** at most **5 of the PC" in text and "5 workers under one scheduler" in text   # the default
+    (repo / "control" / "bot.yaml").write_text("git: {publish: true, pull: true}\nresearch: {cores: 3}\n")
+    assert "at most **3 of the PC" in lab_md(repo, data, cfg) and "cores 1-3 serve their lanes first" in lab_md(repo, data, cfg)
     assert write_lab_md(repo, data, cfg, last_error="pull: conflict")
     assert "pull: conflict" in (repo / "results" / "LAB.md").read_text()
 

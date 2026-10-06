@@ -24,8 +24,11 @@ For the Manager and every agent session the WebHarvester is a **black box**: nev
    behind the untried ones) → `opencode run -m <free model>`, told to read `researcher.md` and `known.md` and write
    `results/<id>.md`. A model that brings no file → the next free model (`opencode models`, `-free`).
    A topic no model answers twice → `failed/`. **Two topics failing in a row = the free limit:** it waits
-   2 hours, then goes on. An empty queue: it looks again every minute.
-2. **The research worker** (every 30 s, research ON or OFF; `research/harvester.py`): new topics → `queue/`
+   2 hours, then goes on. An empty queue: it looks again every minute. **While research is asleep** (the
+   panel's Sleep, meditation) the Lab writes `paused` in the WebHarvester folder: no agent starts, a running one is
+   stopped and its topic stays first in the queue, nothing counted (owner, 2026-10-06: Sleep stops the heavy work).
+2. **The research worker** (every 30 s, research ON or OFF; `research/harvester.py`): the `paused` flag (set
+   while research is asleep, removed on waking), new topics → `queue/`
    (each file carries its place in the list; a waiting topic's place is updated when the list is reordered),
    finished results → `research/inbox/free/`, `known.md` (our strategies, formations, archived ones, leads
    and drops: what the agents skip), `results/HARVESTER.md`. The Lab publishes `research/inbox/` with its

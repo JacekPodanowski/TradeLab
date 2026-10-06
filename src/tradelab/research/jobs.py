@@ -29,9 +29,11 @@ has no edge of its own (validatedstrategies.com retires an archetype at this gat
 it tests a version, it tries no new one.
 
 Every run (strategy or variant x symbol x timeframe x period) goes through backtest.run.backtest; the answer is
-`results/jobs/<id>.md`. A bad file is refused with its reason (in the same place), and runs again once it is
-edited (its content hash changes). Runs are checkpointed in data/research/jobs/state.json, so a pause loses
-at most one run. Every variant a sweep tries is appended to data/research/jobs/variants.jsonl: the evolver
+`results/jobs/<id>.md`, and one line of it goes into every knowledge rule whose `Tested by` names the job
+(knowledge.record_result: `job <id>`). A bad file is refused with its reason (in the same place), and runs again
+once it is edited (its content hash changes). In the Lab each run is one task on the research scheduler's cores
+(research/planners.py); runs are saved in data/research/jobs/state.json as they end, so a pause loses at most the
+runs in flight. Every variant a sweep tries is appended to data/research/jobs/variants.jsonl: the evolver
 counts them in its multiple-testing total (docs/EVOLUTION.md).
 """
 from __future__ import annotations
@@ -453,18 +455,9 @@ def pending(root: Path, data: Path) -> list[Path]:
 
 
 # ---------------- running ----------------
-def step(root: Path, data: Path, cache, stop: threading.Event | None = None,
-         progress: Callable[[str, float], None] | None = None, now: datetime | None = None,
-         only: str | None = None, workers: int | None = None) -> str | None:
-    """Run (or resume) the first job waiting (or the job `only`); None when every job is answered. Returns what
-    it did. Its runs go `workers` side by side (default: control/bot.yaml `backfill.workers`)."""
-    from ..backtest.run import backtest
-    root, data = Path(root), Path(data)
-    stop = stop or threading.Event()
-    todo = [p for p in pending(root, data) if only is None or p.stem == only]
-    if not todo:
-        return None
-    path = todo[0]
+def open_job(root: Path, data: Path, path: Path, now: datetime | None = None) -> tuple[Job | None, str | None]:
+    """(the job, None) ready to run, its record `running` in the state; or (None, what happened) when the file is
+    refused: answered with its reason in results/jobs/<id>.md, never run again until the file changes."""
     st = load_state(data)
     h = file_hash(path)
     rec = st.get(path.stem) or {}
@@ -478,14 +471,88 @@ def step(root: Path, data: Path, cache, stop: threading.Event | None = None,
         _save(data, st)
         write_refused(root, path.stem, str(e))
         log.warning("job %s refused: %s", path.stem, e)
-        return f"job {path.stem} refused: {e}"
-    rec.update(state="running", kind=job.kind, started_at=rec.get("started_at") or datetime.now(UTC).isoformat(timespec="seconds"))
-    st[job.id] = rec
+        return None, f"job {path.stem} refused: {e}"
+    if rec.get("state") != "running" or job.id not in st:
+        rec.update(state="running", kind=job.kind,
+                   started_at=rec.get("started_at") or datetime.now(UTC).isoformat(timespec="seconds"))
+        st[job.id] = rec
+        _save(data, st)
+    return job, None
+
+
+def unit(job: Job, r: Run) -> tuple:
+    """One run as a backtest unit (evolver/pool._one's job tuple), the cost stress included."""
+    kw = {"costs": job.costs} if job.costs else {}
+    return (job.docs[(r.strategy, r.variant)] if r.variant != "base" else str(job.paths[r.strategy]),
+            r.symbol, r.tf, r.start.isoformat(), r.end.isoformat(), kw)
+
+
+def store_run(job: Job, rec: dict, r: Run, got: tuple) -> None:
+    """A run's result into the job's record: got = (kind, summary or error, seconds)."""
+    kind, s, _secs = got
+    if kind == "ok":
+        rec["runs"][r.key] = {k: v for k, v in s.items() if not isinstance(v, list) and k != "m1_bars"}
+        if job.kind == "placebo":                                # the trades' entry times and R, to pair them
+            rec["runs"][r.key]["log"] = [[t[0], t[3]] for t in s.get("trade_log") or []]
+    else:                                                        # one bad run is reported, the job goes on
+        log.warning("job %s run %s: %s", job.id, r.key, s)
+        rec["runs"][r.key] = {"error": str(s)[:300]}
+
+
+def record(root: Path, data: Path, job: Job, r: Run, got: tuple, seconds: float = 0.0) -> str | None:
+    """One run's result (the research scheduler's knowledge lane), saved at once; when it was the job's last run,
+    the job is answered (close_job). Returns the answer's message then, else None."""
+    st = load_state(data)
+    rec = st.get(job.id)
+    if not rec or rec.get("hash") != job.hash:
+        return None                                              # the file changed meanwhile: its runs start over
+    rec.setdefault("runs", {})
+    store_run(job, rec, r, got)
+    rec["seconds"] = round(rec.get("seconds", 0) + seconds, 1)
     _save(data, st)
+    if all(x.key in rec["runs"] for x in job.runs):
+        return close_job(root, data, job)
+    return None
+
+
+def close_job(root: Path, data: Path, job: Job) -> str:
+    """Every run is in: the job is done, its sweep or filter variants are counted, its answer written to
+    results/jobs/<id>.md and into every knowledge rule it tests (knowledge.record_result)."""
+    st = load_state(data)
+    rec = st[job.id]
+    rec.update(state="done", finished_at=datetime.now(UTC).isoformat(timespec="seconds"))
+    _save(data, st)
+    if job.kind in ("sweep", "filter"):
+        _count_variants(data, job, rec)
+    write_answer(root, job, rec)
+    try:
+        from ..knowledge import record_result
+        record_result(root, "job", job.id, summary(root, job, rec), link=f"results/jobs/{job.id}.md")
+    except Exception as e:                                        # noqa: BLE001  the answer stands without it
+        log.warning("job %s: knowledge result line: %s", job.id, e)
+    return f"job {job.id} done: {len(job.runs)} runs"
+
+
+def step(root: Path, data: Path, cache, stop: threading.Event | None = None,
+         progress: Callable[[str, float], None] | None = None, now: datetime | None = None,
+         only: str | None = None, workers: int | None = None) -> str | None:
+    """Run (or resume) the first job waiting (or the job `only`) in this shell; None when every job is answered.
+    Returns what it did. Its runs go `workers` side by side (default: control/bot.yaml `backfill.workers`). The
+    Lab's research service runs the same runs one task each on its cores (research/planners.py)."""
+    from ..backtest.run import backtest
+    root, data = Path(root), Path(data)
+    stop = stop or threading.Event()
+    todo = [p for p in pending(root, data) if only is None or p.stem == only]
+    if not todo:
+        return None
+    job, said = open_job(root, data, todo[0], now)
+    if job is None:
+        return said
+    st = load_state(data)
+    rec = st[job.id]
     t0 = time.monotonic()
     todo = [r for r in job.runs if r.key not in rec["runs"]]
     n = workers if workers is not None else _workers(root)
-    kw = {"costs": job.costs} if job.costs else {}
     for b in range(0, len(todo), max(1, n)):                     # `n` runs side by side (2026-10-06: 1 before)
         batch = todo[b:b + max(1, n)]
         done = len(job.runs) - len(todo) + b
@@ -495,8 +562,7 @@ def step(root: Path, data: Path, cache, stop: threading.Event | None = None,
             return f"job {job.id} paused at run {done + 1}/{len(job.runs)}"
         if progress:
             progress(job.id, done / len(job.runs))
-        units = [(job.docs[(r.strategy, r.variant)] if r.variant != "base" else str(job.paths[r.strategy]),
-                  r.symbol, r.tf, r.start.isoformat(), r.end.isoformat(), kw) for r in batch]
+        units = [unit(job, r) for r in batch]
         got = None
         if n > 1 and len(units) > 1:
             from ..evolver import pool
@@ -506,23 +572,12 @@ def step(root: Path, data: Path, cache, stop: threading.Event | None = None,
                 log.warning("job %s: %d runs side by side failed (%s), one by one", job.id, len(units), err)
         if got is None:
             got = [_one_run(backtest, cache, u) for u in units]
-        for r, (kind, s, _secs) in zip(batch, got):
-            if kind == "ok":
-                rec["runs"][r.key] = {k: v for k, v in s.items() if not isinstance(v, list) and k != "m1_bars"}
-                if job.kind == "placebo":                        # the trades' entry times and R, to pair them
-                    rec["runs"][r.key]["log"] = [[t[0], t[3]] for t in s.get("trade_log") or []]
-            else:                                                # one bad run is reported, the job goes on
-                log.warning("job %s run %s: %s", job.id, r.key, s)
-                rec["runs"][r.key] = {"error": str(s)[:300]}
+        for r, g in zip(batch, got):
+            store_run(job, rec, r, g)
         rec["seconds"] = round(rec.get("seconds", 0) + time.monotonic() - t0, 1)
         t0 = time.monotonic()
         _save(data, st)
-    rec.update(state="done", finished_at=datetime.now(UTC).isoformat(timespec="seconds"))
-    _save(data, st)
-    if job.kind in ("sweep", "filter"):
-        _count_variants(data, job, rec)
-    write_answer(root, job, rec)
-    return f"job {job.id} done: {len(job.runs)} runs"
+    return close_job(root, data, job)
 
 
 def _workers(root: Path) -> int:
@@ -679,6 +734,36 @@ def write_answer(root: Path, job: Job, rec: dict) -> Path:
     if warns:
         lines += ["", "Data warnings:", *warns]
     return _write(root, job.id, "\n".join(lines) + "\n")
+
+
+def summary(root: Path, job: Job, rec: dict, most: int = 6) -> str:
+    """The answer in one line, for the knowledge rules the job tests: a placebo's verdict per strategy and period,
+    else each strategy x variant x period pooled (mean R per trade ±90%, trades, `screen ✓`)."""
+    runs = rec["runs"]
+    parts = []
+    if job.kind == "placebo":
+        from ..evidence.stats import direction_placebo
+        for strat, per in dict.fromkeys((r.strategy, r.period) for r in job.runs):
+            pairs, _, _ = placebo_pairs(job, runs, strat, per)
+            t = direction_placebo(pairs, job.draws)
+            if not t["n"]:
+                parts.append(f"{strat} {per}: no trades to pair")
+                continue
+            verdict = ("too few to conclude" if t["n"] < MIN_TRADES else
+                       "beats the placebo" if t["p"] <= PLACEBO_P else "no better than a random direction")
+            parts.append(f"{strat} {per}: {verdict} (p {t['p']:.3f}, {t['n']} signals)")
+    else:
+        groups: dict[tuple[str, str, str], list[dict]] = {}
+        for r in job.runs:
+            groups.setdefault((r.strategy, r.variant, r.period), []).append(runs.get(r.key) or {"error": "missing"})
+        for (strat, var, per), g in groups.items():
+            p = _pool(g)
+            mean, half = _ci(p) if p["trades"] else (None, None)
+            num = "no trades" if mean is None else f"{mean:+.3f}" + (f" ±{half:.3f}" if half is not None else "") + "R/tr"
+            note = (f" n<{MIN_TRADES}" if p["trades"] < MIN_TRADES else "") + (" screen ✓" if screened(root, p) else "")
+            parts.append(f"{strat} {var} {per}: {num}, {p['trades']} trades{note}")
+    more = f"; … {len(parts) - most} more" if len(parts) > most else ""
+    return "; ".join(parts[:most]) + more
 
 
 def write_refused(root: Path, jid: str, reason: str) -> Path:

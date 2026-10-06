@@ -688,3 +688,28 @@ def test_the_analyzers_findings_put_their_candidates_first(tmp_path):
                  f"{FAM}@v1,{FAM},segment,trend_reg,down,40,-0.5,200,0.1,-0.6,0.1,0.001,0.01,1,\n"
                  f"{FAM}@v1,{FAM},segment,hour,9,40,-0.5,200,0.1,-0.6,0.1,0.001,0.3,0,\n", encoding="utf-8")
     assert [r["dim"] for r in Evolver(root, tmp_path / "data", now=NOW).findings_for(f"{FAM}@v1")] == ["trend_reg"]
+
+
+def test_a_family_under_test_is_searched_once_its_3y_backfill_earns_it(tmp_path):
+    """Owner, 2026-10-06: the evolver also searches `enabled: false` families (under test, never traded) once
+    their 3Y backfill has >= 100 trades and a positive total under the current cost model."""
+    from tradelab.backtest.engine import COSTS_V
+    root = repo(tmp_path, portfolio=f"families:\n  {FAM}: {{enabled: false}}\n")
+    data = tmp_path / "data"
+    ev = Evolver(root, data, now=NOW)
+    vs = ev.versions(FAM)
+    assert ev.searchable(FAM, {"enabled": False}, vs) is None                      # no 3Y backfill yet
+    cells = data / "research" / "backfill" / FAM / "v1"
+    cells.mkdir(parents=True)
+
+    def cell(sym, trades, r, costs_v=COSTS_V):
+        (cells / f"{sym}_M5_3Y.json").write_text(json.dumps({"trades": trades, "r": r, "costs_v": costs_v}))
+    cell("EURUSD", 60, 4.0)
+    assert ev.searchable(FAM, {"enabled": False}, vs) is None                      # 60 trades: too few
+    cell("GBPUSD", 50, 1.0)
+    assert ev.searchable(FAM, {"enabled": False}, vs) == 1                         # 110 trades, +5R: searched
+    cell("GBPUSD", 50, -9.0)
+    assert ev.searchable(FAM, {"enabled": False}, vs) is None                      # pooled total below 0
+    cell("GBPUSD", 50, 1.0, costs_v=COSTS_V - 1)
+    assert ev.searchable(FAM, {"enabled": False}, vs) is None                      # an old cost model doesn't count
+    assert ev.searchable(FAM, {"enabled": True}, vs) == 1                          # a trading family: as before

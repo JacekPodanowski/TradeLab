@@ -17,7 +17,6 @@ import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-import yaml
 
 from . import charts, evolution, invert, load, panel, reports, segments, shadow
 from . import evidence as evidence_report           # NOTE T-19
@@ -116,7 +115,8 @@ def run(root: Path, engine, kind: str = "nightly", now: datetime | None = None, 
     segments.tag(trades, data)                                # NOTE T-10: MFE/MAE, vol_reg, trend_reg per trade
     open_ = open_positions(j.opens, j.trades)
     lib, pf = load.library(root), load.portfolio(root)
-    bot = yaml.safe_load((root / "control" / "bot.yaml").read_text(encoding="utf-8")) if (root / "control" / "bot.yaml").exists() else {}
+    from ..botcfg import bot as read_bot
+    bot = read_bot(root)
     risk = (bot or {}).get("risk") or {}
     cap = int(((load.evolution(root).get("limits") or {}).get("max_variants_per_family")) or 10)
     kill_dd = load.safety(root).get("kill_drawdown_pct")

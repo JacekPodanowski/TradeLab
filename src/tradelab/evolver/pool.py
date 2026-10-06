@@ -1,9 +1,11 @@
-"""Parallel backtests for the evolver (T-15): one step runs a batch of units side by side, then returns.
+"""Parallel backtests in one shell command (T-15): a batch of units side by side, then returns.
 
     run(jobs, workers, fn=None, cache=None, root=None, data=None) -> [(kind, result, seconds)]
 
 `jobs` are (doc, symbol, tf, start ISO, end ISO), optionally with a 6th item, a dict of keyword arguments for the
-backtest (a research job's `costs`). Used by the evolver, the backfill, research jobs and the Formationer. Each result is ("ok", the backtest's summary, s), ("spec", the
+backtest (a research job's `costs`). Used by the CLI's evolver step, backfill batch and research job, and the tests;
+the Lab's research service runs the same units as tasks on its scheduler's workers (research/scheduler.py, whose
+workers call `_child`). Each result is ("ok", the backtest's summary, s), ("spec", the
 SpecError's text, s) or ("error", "<type>: <text>", s), in the order of `jobs`, so a batch gives exactly what the
 same units would give one by one. With one worker or one job everything runs here, with the caller's `fn` and
 `cache` (the tests' fakes, the old behaviour). Otherwise a process pool: `forkserver` on Linux (the research
@@ -71,20 +73,15 @@ def run(jobs: list[tuple], workers: int, fn=None, cache=None, root: Path | None 
         data: Path | None = None) -> list[tuple[str, object, float]]:
     if not jobs:
         return []
-    from ..research import cores
-    got = cores.extra(min(workers, len(jobs)) - 1) if workers > 1 and len(jobs) > 1 else 0
-    workers = 1 + got                                      # in a research lane: its own core + the spare ones it got
+    workers = min(workers, len(jobs))
+    if workers <= 1:
+        if fn is None:
+            from ..backtest.run import backtest as fn
+        return [_one(fn, cache, j) for j in jobs]
+    r, d = (str(root) if root else None), (str(data) if data else None)
     try:
-        if workers <= 1:
-            if fn is None:
-                from ..backtest.run import backtest as fn
-            return [_one(fn, cache, j) for j in jobs]
-        r, d = (str(root) if root else None), (str(data) if data else None)
-        try:
-            futs = [_pool(workers).submit(_child, fn, r, d, j) for j in jobs]
-            return [f.result() for f in futs]
-        except BrokenProcessPool:                          # a child died (out of memory?): start a fresh pool next time
-            shutdown()
-            raise
-    finally:
-        cores.give_back(got)
+        futs = [_pool(workers).submit(_child, fn, r, d, j) for j in jobs]
+        return [f.result() for f in futs]
+    except BrokenProcessPool:                              # a child died (out of memory?): start a fresh pool next time
+        shutdown()
+        raise

@@ -48,6 +48,7 @@ services:
       - ../WebHarvester:/harvester  # the free research agents' repo: topics in, results out (research/harvester.py)
     command: ["nice", "-n", "19", "tradelab", "research", "worker"]
     cpu_shares: 128               # everything else on the PC wins
+    stop_grace_period: 60s        # a stop lets every running task save its place first (docs/CORES.md)
 
   harvester:                      # the free research agents: one OpenCode agent at a time over research/topics.yaml
     build: {context: ., target: harvester}

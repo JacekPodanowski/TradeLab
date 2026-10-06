@@ -3,6 +3,6 @@
 # validatedstrategies rule: placebo fail -> retire the archetype, no rescue by filters).
 job: placebo
 question: "Does each family's direction beat a random direction at the same moments and distances?"
-strategies: [us_open_orb@v1, xtiusd_pit_orb@v1, london_breakout_au@v1, btc_night_drift@v1, xauusd_asia_drift@v1, fx_post_fix_drift@v1]
+strategies: [us_open_orb@v1, xtiusd_pit_orb@v1, london_breakout_au@v1, xauusd_asia_drift@v1]  # btc_night_drift, fx_post_fix_drift archived 2026-10-06
 periods: [5Y]
 draws: 2000

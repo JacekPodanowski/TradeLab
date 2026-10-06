@@ -13,6 +13,12 @@ recorded `tradelab research holdout` opens it. The evolver (T-06), the Formation
 all call this function; its signature stays as it is. `costs` (research jobs' cost stress, tools audit A-25) sets
 some of a symbol's cost values ({"NAS100": {"slippage": 7}}) over config/costs.yaml for this backtest only; the
 swaps and the hourly spread factors stay the symbol's own.
+
+The cached-bars rule (owner, 2026-10-06): when the bar source is away (the Trader offline, the broker disconnected
+or rate limiting: 502-504) or the cache may not download (CacheOnly: a scheduler worker without a source), a gap is
+not an error: the warm-up runs on the bars that are cached (a warm-up reaching before the broker's history, 2015,
+has no more to give), and a month of the period runs on its cached bars; only a month with no cached M1 bar at all
+raises. Each finished month is reported to research/progress.py (a scheduler worker's 20% steps and cancel point).
 """
 from __future__ import annotations
 
@@ -23,10 +29,12 @@ from pathlib import Path
 
 import yaml
 
+from ..research import progress
 from ..research.backfill import data_warning, holdout_start, months, warmup_days, warmup_plan
+from ..sync.client import TraderError, TraderUnreachable
 from ..strategy.spec import load
 from ..execution.costs import Costs, costs_for
-from .engine import BackfillEngine
+from .engine import COSTS_V, BackfillEngine
 from .extra import extra_for
 
 UTC = timezone.utc
@@ -69,10 +77,12 @@ def default_cache(root: Path | None = None, data: Path | None = None):
 
 
 def backtest(strategy_path_or_doc, symbol: str, tf: str, start: datetime, end: datetime, cache=None,
-             costs: dict[str, dict] | None = None) -> dict:
+             costs: dict[str, dict] | None = None, resume: dict | None = None) -> dict:
     """Backtest one track (symbol x timeframe) of a strategy over [start, end). `strategy_path_or_doc` is a TSF
     file or an already loaded document (e.g. an evolver variant). Returns the engine's summary
-    ({r, trades, pf, max_dd_r, sd_r, trades_r, exits, skipped, ...}) plus start, end, data_warning, m1_bars."""
+    ({r, trades, pf, max_dd_r, sd_r, trades_r, exits, skipped, ...}) plus start, end, data_warning, m1_bars.
+    Stopped by a scheduler worker (research/progress.py) it raises Cancelled with its checkpoint (the engine state
+    after the last whole month); `resume` = that checkpoint goes on from there, with the same numbers."""
     start, end = _utc(start), _utc(end)
     if end <= start:
         raise ValueError(f"empty period: {start:%Y-%m-%d} .. {end:%Y-%m-%d}")
@@ -91,15 +101,15 @@ def backtest(strategy_path_or_doc, symbol: str, tf: str, start: datetime, end: d
         path, temp = Path(strategy_path_or_doc), False
         doc = load(path)
     try:
-        return _run(path, doc, symbol, tf, start, end, cache, (costs or {}).get(symbol))
+        return _run(path, doc, symbol, tf, start, end, cache, (costs or {}).get(symbol), resume)
     finally:
         if temp:
             path.unlink(missing_ok=True)
 
 
 def _run(path: Path, doc: dict, symbol: str, tf: str, start: datetime, end: datetime, cache,
-         stress: dict | None = None) -> dict:
-    # the same steps as research.backfill.Backfill.run_cell (without its checkpoints)
+         stress: dict | None = None, resume: dict | None = None) -> dict:
+    # the same steps as research.backfill.Backfill.run_cell; its checkpoint only when a scheduler worker stops it
     engine = BackfillEngine()
     if stress:                                  # the engine drops a symbol's extra when its costs are overridden
         c = costs_for(symbol)
@@ -107,17 +117,43 @@ def _run(path: Path, doc: dict, symbol: str, tf: str, start: datetime, end: date
         engine = BackfillEngine(costs={symbol: c}, extra={symbol: extra_for(symbol)})
     plan = warmup_plan(doc, symbol, tf)
     tfs = sorted(set(plan) | {"M1"})
-    w0 = start - timedelta(days=warmup_days(plan))
-    cache.ensure(symbol, tf, w0, start)
-    warm = {x: cache.load(symbol, x, w0, start, until=end)[-n:] for x, n in plan.items()}
-    state = engine.start(path, symbol, tf, start, end, warm)
-    m1_bars = {}
-    for m0, m1 in months(start, end):
-        cache.ensure(symbol, tf, m0, min(m1 + timedelta(days=1), end))      # a D1 bar opening on the last evening
+    chunks = months(start, end)
+    if resume and resume.get("costs_v") == COSTS_V and resume.get("months") == len(chunks):
+        state, m1_bars, first = resume["state"], dict(resume["m1_bars"]), int(resume["month"])
+        state["path"] = str(path)                          # a variant's document is written to a new temp file
+        engine._track(str(path), symbol, tf, doc)
+    else:
+        w0 = start - timedelta(days=warmup_days(plan))
+        ensure(cache, symbol, tf, w0, start, warmup=True)
+        warm = {x: cache.load(symbol, x, w0, start, until=end)[-n:] for x, n in plan.items()}
+        state, m1_bars, first = engine.start(path, symbol, tf, start, end, warm), {}, 0
+    for i in range(first, len(chunks)):
+        m0, m1 = chunks[i]
+        ensure(cache, symbol, tf, m0, min(m1 + timedelta(days=1), end))     # a D1 bar opening on the last evening
         m1_bars[f"{m0:%Y-%m}"] = len(cache.load(symbol, "M1", m0, m1))
         state = engine.run_month(state, {x: cache.load(symbol, x, m0, m1, until=end) for x in tfs})
+        if i + 1 < len(chunks):
+            try:
+                progress.part(i + 1, len(chunks))
+            except progress.Cancelled:                    # stopped: save the place, the next run goes on from it
+                raise progress.Cancelled({"month": i + 1, "months": len(chunks), "state": state, "m1_bars": m1_bars,
+                                          "costs_v": COSTS_V}) from None
+        else:
+            with progress.shielded():
+                progress.part(i + 1, len(chunks))
     return {**engine.finish(state), "start": start.isoformat(), "end": end.isoformat(), **({"stress": stress} if stress else {}),
             "data_warning": data_warning(m1_bars), "m1_bars": m1_bars}
+
+
+def ensure(cache, symbol: str, tf: str, a: datetime, b: datetime, warmup: bool = False) -> None:
+    """Fill the cache's gaps in [a, b) from its source; the cached-bars rule (above) when it can't."""
+    try:
+        cache.ensure(symbol, tf, a, b)
+    except (TraderUnreachable, TraderError, LookupError) as err:
+        if isinstance(err, TraderError) and err.status not in (502, 503, 504):
+            raise
+        if not warmup and not cache.load(symbol, "M1", a, b):
+            raise
 
 
 def _utc(t: datetime) -> datetime:

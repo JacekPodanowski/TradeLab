@@ -383,10 +383,13 @@ def _research_status(args) -> int:
         print(f"  next change: {st.next_change.astimezone(ZoneInfo(cfg['timezone'])):%a %d %b %H:%M} ({cfg['timezone']})")
     w = read_status(data_dir())
     if w:
-        job = w.get("current_job")
-        if job:
-            print(f"  working on: {job['title']} ({job.get('progress', 0) * 100:.0f}%)")
-        elif w.get("idle_reason"):
+        running = w.get("jobs_running") or ([w["current_job"]] if w.get("current_job") else [])
+        for c in w.get("cores") or []:
+            if isinstance(c, dict) and c.get("now"):
+                job = c["now"]
+                p = "" if job.get("progress") is None else f" ({job['progress'] * 100:.0f}%)"
+                print(f"  core {c['n']}: {job['title']}{p}" + (f" (helping {job['lane']})" if job.get("helping") else ""))
+        if not running and w.get("idle_reason"):
             print(f"  idle: {w['idle_reason']}")
         last = w.get("last_result")
         if last:

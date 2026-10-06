@@ -1,0 +1,410 @@
+"""The research lanes' planners (owner, 2026-10-06; docs/CORES.md): what each lane does next, and the one place its
+results are written.
+
+A planner lives in the research coordinator (research/worker.py), the single writer of every state file:
+
+    refresh(now)        look at the lane's queue again (after its own results, every minute while it has work,
+                        every 5 minutes when it has none, at once when a pull brings new commits)
+    next(n)             its next tasks in their order (research/scheduler.Task), without those in flight
+    started(task)       a core took it: mark it (a cell `running`, a formation `testing`), add its saved place
+    done(task, ...)     its result: written (the cell file, the job's state and answer, the evolver's store, the
+                        formation's verdict); returns a short line for the panel
+    cancelled(task, checkpoint)   research stopped it: its place is saved (data/research/checkpoints/), and the
+                        task goes back to the front of its queue, resuming there
+
+    backtests   the backfill grid (Backfill.queue): one task per cell, the whole period through backtest()
+    formations  one formation test per task (exclusive): formations.run.compute in the worker, apply here
+    evolver     one task per backtest unit of the running search's stage; the decisions between stages here
+    knowledge   one task per run of a research job (control/jobs/); the weekly calibrator and bar check (exclusive)
+
+Workers only compute: a backtest unit runs evolver/pool._child (the real backtest with the worker's own bar cache).
+"""
+from __future__ import annotations
+
+import hashlib
+import logging
+import pickle
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+from .scheduler import Task
+
+log = logging.getLogger("tradelab.research")
+UTC = timezone.utc
+WAIT_AFTER_SOURCE_PROBLEM = timedelta(minutes=5)   # a cell whose bars can't come now: to the back, retried after this
+SHOWN = 40                                         # tasks a planner keeps ready (far more than there are cores)
+
+
+def _unit_fn():
+    from ..evolver.pool import _child
+    return _child
+
+
+class Planner:
+    lane = ""
+
+    def __init__(self, root: Path, data: Path):
+        self.root, self.data = Path(root), Path(data)
+        self.tasks: list[Task] = []
+        self.inflight: dict[str, Task] = {}
+        self.why_idle: str | None = None
+
+    # ---------------- the scheduler's calls ----------------
+    def refresh(self, now: datetime) -> None:
+        raise NotImplementedError
+
+    def next(self, n: int = 1) -> list[Task]:
+        return [t for t in self.tasks if t.key not in self.inflight][:n]
+
+    def started(self, task: Task) -> None:
+        self.inflight[task.key] = task
+
+    def done(self, task: Task, status: str, value, secs: float) -> str | None:
+        self._end(task)
+        if task.meta.get("ckey"):
+            self.drop_checkpoint(task.meta["ckey"])
+        return self.record(task, status, value, secs)
+
+    def record(self, task: Task, status: str, value, secs: float) -> str | None:
+        raise NotImplementedError
+
+    def cancelled(self, task: Task, checkpoint: dict | None = None) -> None:
+        self._end(task)
+        if checkpoint is not None and task.meta.get("ckey"):
+            self.save_checkpoint(task.meta["ckey"], checkpoint)
+
+    def _end(self, task: Task) -> None:
+        self.inflight.pop(task.key, None)
+        self.tasks = [t for t in self.tasks if t.key != task.key]
+
+    # ---------------- a stopped task's place ----------------
+    def _ckpt(self, ckey: str) -> Path:
+        h = hashlib.sha1(ckey.encode()).hexdigest()[:20]
+        return self.data / "research" / "checkpoints" / self.lane / f"{h}.pkl"
+
+    def save_checkpoint(self, ckey: str, checkpoint: dict) -> None:
+        p = self._ckpt(ckey)
+        p.parent.mkdir(parents=True, exist_ok=True)
+        tmp = p.with_suffix(".tmp")
+        tmp.write_bytes(pickle.dumps({"ckey": ckey, "at": datetime.now(UTC).isoformat(timespec="seconds"),
+                                      "checkpoint": checkpoint}))
+        tmp.replace(p)
+
+    def checkpoint(self, ckey: str) -> dict | None:
+        try:
+            rec = pickle.loads(self._ckpt(ckey).read_bytes())
+        except (OSError, pickle.UnpicklingError, EOFError, AttributeError, ImportError):
+            return None
+        return rec.get("checkpoint") if rec.get("ckey") == ckey else None
+
+    def drop_checkpoint(self, ckey: str) -> None:
+        self._ckpt(ckey).unlink(missing_ok=True)
+
+    def _resume_unit(self, task: Task) -> None:
+        """A backtest unit stopped earlier goes on from its saved month (backtest(resume=...))."""
+        ck = self.checkpoint(task.meta["ckey"])
+        if ck is not None:
+            fn, root, data, job = task.args
+            kw = dict(job[5]) if len(job) > 5 else {}
+            task.args = (fn, root, data, (*job[:5], {**kw, "resume": ck}))
+            task.meta["resumed"] = ck.get("month")
+
+
+# ---------------- backtests: the backfill grid ----------------
+class BackfillPlanner(Planner):
+    lane = "backtests"
+
+    def __init__(self, root: Path, data: Path, backfill, fn=None):
+        super().__init__(root, data)
+        self.bf = backfill
+        self.fn = fn                                    # None = the real backtest in the worker
+        self.cell_wait: dict[str, datetime] = {}
+
+    def refresh(self, now: datetime) -> None:
+        from .backfill import discover
+        bf = self.bf
+        bf.state = bf._load()                           # the panel's "Run next" writes it
+        if bf.engine is None:
+            self.tasks, self.why_idle = [], "the backfill waits for the backtest engine"
+            return
+        cells = discover(self.root)
+        known = list(bf.state.get("known") or [])
+        bf.note_new_versions(cells)
+        if bf.state.get("known") != known:
+            bf.save()
+        full = bf.queue(now, cells)
+        # a cell waiting for its bars goes to the back: the lane takes the next one at once and retries the waiting
+        # ones only when nothing else is left (then at most every WAIT_AFTER_SOURCE_PROBLEM)
+        queue = [c for c in full if c.key not in self.cell_wait] or \
+                [c for c in full if now >= self.cell_wait[c.key]]
+        self.tasks = [self._task(c) for c in queue if c.key not in self.inflight][:SHOWN]
+        self.why_idle = None if self.tasks else (
+            f"{len(full)} cells wait for their bars (the bar source is away)" if full else "every backfill cell is done")
+
+    def _task(self, c) -> Task:
+        return Task(self.lane, c.key, f"backfill {c.row} {c.symbol} {c.tf} {c.period}", _unit_fn(), (), kind="backfill",
+                    meta={"cell": c})
+
+    def started(self, task: Task) -> None:
+        c = task.meta["cell"]
+        start, end = self.bf.begin(c)
+        task.meta.update(start=start, end=end, ckey=f"{c.key}|{start.isoformat()}|{end.isoformat()}")
+        task.args = (self.fn, str(self.root), str(self.data),
+                     (str(self.root / c.path), c.symbol, c.tf, start.isoformat(), end.isoformat()))
+        self._resume_unit(task)
+        super().started(task)
+
+    def record(self, task: Task, status: str, value, secs: float) -> str:
+        c = task.meta["cell"]
+        got = value if status == "ok" else ("error", value, secs)
+        out = self.bf.record(c, task.meta["start"], task.meta["end"], got)
+        if out == "waiting":
+            self.cell_wait[c.key] = datetime.now(UTC) + WAIT_AFTER_SOURCE_PROBLEM
+        else:
+            self.cell_wait.pop(c.key, None)
+        try:
+            self.bf.write_summary()
+        except OSError as e:
+            log.warning("BACKFILL.md: %s", e)
+        return out
+
+    def cancelled(self, task: Task, checkpoint: dict | None = None) -> None:
+        super().cancelled(task, checkpoint)
+        if "start" in task.meta:
+            self.bf.reset(task.meta["cell"], keep_dates=checkpoint is not None)
+
+
+# ---------------- formations: one test per task ----------------
+class FormationsPlanner(Planner):
+    lane = "formations"
+
+    def refresh(self, now: datetime) -> None:
+        from ..formations import run as frun
+        if self.inflight:
+            return
+        lock = frun._lock(self.data)
+        if lock.exists() and not frun.lock_stale(lock):
+            self.tasks, self.why_idle = [], "a shell's Formationer step holds data/formations/step.lock"
+            return
+        path = frun.pick(self.root)
+        if path is None:
+            self.tasks, self.why_idle = [], "every formation has a verdict"
+            return
+        nxt = frun.upcoming(self.root, 1)
+        self.tasks = [Task(self.lane, path.stem, nxt[0] if nxt else f"test {path.stem}", frun.task, (),
+                           kind="formations", exclusive=True, meta={"path": path})]
+        self.why_idle = None
+
+    def started(self, task: Task) -> None:
+        from ..formations import run as frun
+        if not frun.take_lock(self.data):
+            raise RuntimeError("another Formationer step holds the lock")
+        path = task.meta["path"]
+        try:
+            task.meta["prev"] = frun.begin(path)
+            f = frun.load(path)
+            task.meta["ckey"] = f"{f['id']}|{frun.fingerprint(f)}"
+            now = datetime.now(UTC)
+            task.args = (str(self.root), str(self.data), str(path), now.isoformat(), frun.PERIOD,
+                         self.checkpoint(task.meta["ckey"]))
+        except Exception:
+            frun.release_lock(self.data)
+            raise
+        super().started(task)
+
+    def record(self, task: Task, status: str, value, secs: float) -> str:
+        from ..formations import run as frun
+        try:
+            out = value if status == "ok" else {"kind": "error", "error": str(value)[:300]}
+            return frun.apply(self.root, self.data, task.meta["path"], out)
+        finally:
+            frun.release_lock(self.data)
+
+    def cancelled(self, task: Task, checkpoint: dict | None = None) -> None:
+        from ..formations import run as frun
+        super().cancelled(task, checkpoint)
+        try:
+            if "prev" in task.meta:
+                frun.restore(task.meta["path"], task.meta["prev"])
+        finally:
+            frun.release_lock(self.data)
+
+
+# ---------------- evolver: one task per backtest unit ----------------
+class EvolverPlanner(Planner):
+    lane = "evolver"
+    MAX_DECISIONS = 50                     # decisions in one refresh (refused families, known units, stages)
+
+    def __init__(self, root: Path, data: Path, backfill=None, fn=None):
+        super().__init__(root, data)
+        self.bf = backfill
+        self.fn = fn
+        self.waiting: str | None = None    # why the evolver waits (the backfill reruns), for the status and EVOLVER.md
+
+    def _evolver(self, now: datetime | None = None):
+        from ..evolver.search import Evolver
+        return Evolver(self.root, self.data, now=now)
+
+    def _waits(self, now: datetime) -> str | None:
+        from .backfill import settings
+        if self.bf is None or self.bf.engine is None or not settings(self.root)["evolver_waits"]:
+            return None
+        left = self.bf.rerun_left(now)
+        return f"waits for {left} 1Y/3Y backfill cells to run under the current cost model" if left else None
+
+    def report(self) -> None:
+        try:
+            from ..evolver import report
+            report.write(self.root, self.data, self.waiting)
+        except Exception as e:                           # noqa: BLE001  a report never stops the lane
+            log.warning("EVOLVER.md: %s", e)
+
+    def refresh(self, now: datetime) -> None:
+        ev = self._evolver(now)
+        if ev.cfg.get("enabled") is False:
+            self.tasks, self.why_idle = [], "the evolver is switched off (control/evolution.yaml)"
+            return
+        waits = self._waits(now)
+        if waits != self.waiting:
+            self.waiting = waits
+            self.report()
+        if waits:
+            self.tasks, self.why_idle = [], waits
+            return
+        if not ev.store.lock():
+            self.tasks, self.why_idle = [], "a shell's evolver step holds data/evolver/.lock"
+            return
+        said = []
+        try:
+            st = ev.store.state()
+            for _ in range(self.MAX_DECISIONS):
+                units, ended = ev.units(st, set(self.inflight))
+                if ended:
+                    said.append(ended)
+                if units or self.inflight:
+                    break
+                msg = ev.decide(st)
+                if not msg:
+                    break
+                said.append(msg)
+            ev.store.save(st)
+        finally:
+            ev.store.unlock()
+        for m in said:
+            log.info("%s", m)
+        if said:
+            self.report()
+        s = st.get("search") or {}
+        self.tasks = [Task(self.lane, ev.unit_key(s, u["item"]),
+                           f"evolver {s['parent']} {s['stage']}: {u['item'][0]} {u['item'][1]} {u['item'][2]} {u['item'][3]}",
+                           _unit_fn(), (self.fn, str(self.root), str(self.data), u["unit"]), kind="evolver",
+                           meta={"item": u["item"], "key": u["key"], "search": s["id"], "ckey": u["key"]})
+                      for u in units][:SHOWN] if s else []
+        self.why_idle = None if self.tasks or self.inflight else "no family to search now (each is done for this window)"
+
+    def started(self, task: Task) -> None:
+        self._resume_unit(task)
+        super().started(task)
+
+    def record(self, task: Task, status: str, value, secs: float) -> str:
+        ev = self._evolver()
+        for _ in range(50):                              # a shell's step holds the lock for a moment at most
+            if ev.store.lock():
+                break
+            import time
+            time.sleep(0.1)
+        else:
+            return "not recorded: data/evolver/.lock is held (the unit runs again)"
+        try:
+            st = ev.store.state()
+            if (st.get("search") or {}).get("id") != task.meta["search"]:
+                return "its search has ended"
+            got = value if status == "ok" else ("error", value, secs)
+            ended = ev.unit_done(st, task.meta["item"], task.meta["key"], got)
+            ev.store.save(st)
+        finally:
+            ev.store.unlock()
+        if ended:
+            log.info("%s", ended)
+            self.report()
+        return ended or got[0]
+
+
+# ---------------- knowledge: research jobs, the calibrator, the bar check ----------------
+class KnowledgePlanner(Planner):
+    lane = "knowledge"
+
+    def __init__(self, root: Path, data: Path, fn=None):
+        super().__init__(root, data)
+        self.fn = fn
+        self.jobs: dict[str, tuple] = {}                 # stem -> ((hash, month), Job)
+        self.waiting_jobs = 0
+
+    def refresh(self, now: datetime) -> None:
+        from . import datacheck, jobs
+        from ..evidence import calibrate
+        tasks = []
+        if calibrate.due(self.root, self.data, now):     # weekly, short: first, so job runs never starve them
+            tasks.append(Task(self.lane, "calibrate", "evidence calibrator (weekly)", calibrate.step,
+                              (self.root, self.data), kind="calibrate", exclusive=True, measured=False))
+        if datacheck.ready(self.data, now):
+            tasks.append(Task(self.lane, "datacheck", "bar data check (weekly)", datacheck.step, (self.root, self.data),
+                              kind="datacheck", exclusive=True))
+        pending = jobs.pending(self.root, self.data)
+        self.waiting_jobs = len(pending)
+        st = jobs.load_state(self.data)
+        for path in pending:
+            job = self._job(path, now)
+            if job is None:
+                continue
+            have = (st.get(job.id) or {}).get("runs") or {}
+            left = [r for r in job.runs if r.key not in have]
+            if not left and not any(t.meta.get("job") == job.id for t in self.inflight.values()):
+                log.info("%s", jobs.close_job(self.root, self.data, job))     # every run in already: answer it
+                continue
+            for r in left:
+                key = f"{job.id}|{r.key}"
+                tasks.append(Task(self.lane, key, f"job {job.id}: {r.strategy} {r.variant} {r.symbol} {r.tf} {r.period}",
+                                  _unit_fn(), (self.fn, str(self.root), str(self.data), jobs.unit(job, r)), kind="jobs",
+                                  meta={"job": job.id, "run": r, "ckey": f"{job.hash}|{r.key}"}))
+            if len(tasks) >= SHOWN:
+                break
+        self.tasks = [t for t in tasks if t.key not in self.inflight][:SHOWN]
+        self.why_idle = None if self.tasks else "every research job is answered; the calibrator and the bar check aren't due"
+
+    def _job(self, path: Path, now: datetime):
+        from . import jobs
+        stamp = (jobs.file_hash(path), f"{now:%Y-%m}")
+        hit = self.jobs.get(path.stem)
+        if hit and hit[0] == stamp:
+            return hit[1]
+        job, said = jobs.open_job(self.root, self.data, path, now)
+        if job is None:
+            log.info("%s", said)
+            self.jobs.pop(path.stem, None)
+            return None
+        self.jobs[path.stem] = (stamp, job)
+        return job
+
+    def started(self, task: Task) -> None:
+        if task.kind == "jobs":
+            self._resume_unit(task)
+        super().started(task)
+
+    def record(self, task: Task, status: str, value, secs: float) -> str | None:
+        from . import jobs
+        if task.kind != "jobs":
+            return value if status == "ok" else f"failed: {value}"
+        hit = self.jobs.get(task.meta["job"])
+        if hit is None:
+            return "its job file changed meanwhile"
+        got = value if status == "ok" else ("error", value, secs)
+        return jobs.record(self.root, self.data, hit[1], task.meta["run"], got, secs) or got[0]
+
+
+def make(root: Path, data: Path, backfill, fn=None) -> dict[str, Planner]:
+    """The four planners in lane order (research/lanes.LANES)."""
+    return {"backtests": BackfillPlanner(root, data, backfill, fn),
+            "formations": FormationsPlanner(root, data),
+            "evolver": EvolverPlanner(root, data, backfill, fn),
+            "knowledge": KnowledgePlanner(root, data, fn)}

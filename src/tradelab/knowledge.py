@@ -3,28 +3,38 @@
 
 compendium.md holds only what is proven; the rules under test wait in under_test.md, and this check lists
 them (so no hand-kept list goes stale). For each `### K-…` rule in knowledge/under_test.md and in compendium.md,
-the `**Tested by:**` line names `formation <id>` / `strategy <family>` for a market claim, or, for a fact our
-tools are built on (fills, swaps, the trading day), `test <test_name>` (a unit test that applies it: `applied`)
-or `audit A-nn` (measured through research/TOOLS_AUDIT.md); or "test being built". The check reports:
+the `**Tested by:**` line names `formation <id>` / `strategy <family>` / `job <id>` (a research job in control/jobs/)
+for a market claim, or, for a fact our tools are built on (fills, swaps, the trading day), `test <test_name>` (a unit
+test that applies it: `applied`) or `audit A-nn` (measured through research/TOOLS_AUDIT.md); or "test being built".
+The check reports:
   missing   a rule without a Tested by line, or naming a test that doesn't exist anywhere
   prove     a rule under test whose formation is `confirmed`: move it to compendium.md's Proven
   fail      a rule under test whose tests are all rejected or archived: one line in failed.md, out of its file
   stale     a Proven rule whose test is now archived or rejected
   build     rules still waiting for a test (PLAN.md)
   test      rules under test: each test and its state (needs_more_data, live, ...)
+
+Results are written in by the tests themselves (owner, 2026-10-06): when a research job is answered or a formation
+gets its verdict, `record_result` puts one line under the `Tested by` line of every rule that names it:
+`**Result (job placebo-orb, 2026-10-07):** index_orb@v1 5Y: beats the placebo (p 0.012, 412 signals) → results/jobs/placebo-orb.md`,
+replacing that test's earlier line. Moving a rule (to compendium.md or failed.md) stays a decision (MANAGER.md).
 """
 from __future__ import annotations
 
+import fnmatch
 import re
+from datetime import date
 from pathlib import Path
 
 import yaml
 
 BLOCK = re.compile(r"(?m)^(?=### K-)")
 TESTED = re.compile(r"(?m)^\*\*Tested by:\*\*(.*)$")
-REF = re.compile(r"\b(formation|strategy|test|audit) (test_\w+|A-\d+|[a-z0-9_]+)")
+REF = re.compile(r"\b(formation|strategy|test|audit|job) (test_\w+|A-\d+|[a-z0-9][a-z0-9_-]*)")
 KIND_OK = {"formation": lambda n: not n.startswith(("test_", "A-")), "strategy": lambda n: not n.startswith(("test_", "A-")),
-           "test": lambda n: n.startswith("test_"), "audit": lambda n: n.startswith("A-")}
+           "test": lambda n: n.startswith("test_"), "audit": lambda n: n.startswith("A-"),
+           "job": lambda n: not n.startswith(("test_", "A-"))}
+JOB_PATH = re.compile(r"control/jobs/([a-z0-9_*-]+)\.yaml")       # a rule may name its jobs by path (a * matches)
 SKIP = {"README.md", "compendium.md", "failed.md"}
 
 
@@ -62,7 +72,53 @@ def _audit(root: Path, aid: str) -> str | None:
     return "open" if re.search(rf"(?m)^\| {re.escape(aid)} \|", text) else None
 
 
-STATE = {"formation": _formation, "strategy": _strategy, "test": _test, "audit": _audit}
+def _job(root: Path, jid: str) -> str | None:
+    """'answered' (results/jobs/<id>.md holds its answer), 'refused', 'waiting' (the file waits for the Lab), or
+    'done' for a job whose file was removed after its answer; None when neither exists."""
+    ans = root / "results" / "jobs" / f"{jid}.md"
+    if ans.exists():
+        return "refused" if "| REFUSED |" in ans.read_text(encoding="utf-8").split("\n", 1)[0] else "answered"
+    return "waiting" if (root / "control" / "jobs" / f"{jid}.yaml").exists() else None
+
+
+STATE = {"formation": _formation, "strategy": _strategy, "test": _test, "audit": _audit, "job": _job}
+
+
+def _names(line: str, kind: str, name: str) -> bool:
+    """Does a Tested by line name this test (`job placebo-orb`, or for a job its file, a * matching any part)?"""
+    if any(k == kind and n == name for k, n in REF.findall(line)):
+        return True
+    return kind == "job" and any(fnmatch.fnmatchcase(name, pat) for pat in JOB_PATH.findall(line))
+
+
+def record_result(root: Path, kind: str, name: str, text: str, link: str | None = None, day: str | None = None) -> list[str]:
+    """Write a test's answer into every knowledge rule whose Tested by line names it (`kind` formation | job |
+    strategy): one `**Result (<kind> <name>, <day>):** <text> → <link>` line under the Tested by line, replacing
+    that test's earlier one. Returns the rules written. The rule stays where it is: moving it is a decision."""
+    root = Path(root)
+    day = day or f"{date.today()}"
+    line = f"**Result ({kind} {name}, {day}):** {' '.join(text.split())}" + (f" → {link}" if link else "")
+    mine = re.compile(rf"(?m)^\*\*Result \({re.escape(kind)} {re.escape(name)}, [^)]*\):\*\*.*\n?")
+    done = []
+    for f in sorted((root / "knowledge").glob("*.md")):
+        if f.name in ("README.md", "failed.md"):
+            continue
+        old = f.read_text(encoding="utf-8")
+        parts = BLOCK.split(old)
+        for i, block in enumerate(parts[1:], 1):
+            m = TESTED.search(block)
+            if not m or not _names(m[1], kind, name):
+                continue
+            block = mine.sub("", block)
+            m = TESTED.search(block)
+            nl = block.find("\n", m.end())
+            at = len(block) if nl < 0 else nl + 1
+            parts[i] = block[:at] + ("" if block[:at].endswith("\n") else "\n") + line + "\n" + block[at:]
+            done.append(block.splitlines()[0][4:].strip())
+        new = "".join(parts)
+        if new != old:
+            f.write_text(new, encoding="utf-8", newline="\n")
+    return done
 
 
 def _rules(text: str) -> list[tuple[str, str]]:

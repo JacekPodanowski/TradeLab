@@ -446,3 +446,8 @@ def test_a_test_that_errored_is_tried_again_the_next_day(root):
     assert frun.pick(root) == p                                                   # an earlier day: tried again
     write_verdict(p, "needs_more_data", {**err, "tested": f"{date.today()}"})
     assert frun.pick(root) is None                                                # today's error waits a day
+
+
+def test_upcoming_lists_the_next_tests_in_pick_order(root):
+    assert frun.upcoming(root) == ["test noise_up_bar", "test planted_rise"]
+    assert frun.upcoming(root, 1) == ["test noise_up_bar"]

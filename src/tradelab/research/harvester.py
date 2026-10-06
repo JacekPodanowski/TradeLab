@@ -10,11 +10,14 @@ Two halves:
                         topics.yaml, a retried one behind the rest) -> `opencode run` with a free
                         model, told to read researcher.md and write results/<id>.md. A model that brings no file:
                         the next free model. A topic no model answers: a failure (MAX_TRIES -> failed). Two
-                        topics failing in a row = the free limit: it waits COOLDOWN, then goes on. Stdlib only.
+                        topics failing in a row = the free limit: it waits COOLDOWN, then goes on. While the
+                        file `paused` exists (research asleep, owner 2026-10-06) it starts no agent and stops a
+                        running one; that topic stays first in the queue, nothing counted. Stdlib only.
 - sync(root, work)     the Lab's half (the research worker, every tick): the Manager's research/topics.yaml ->
                         queue/<id>.md for each topic not yet run; results/<id>.md -> research/inbox/free/<id>.md,
                         then deleted from WebHarvester; known.md (what we have, so the agents skip it);
-                        results/HARVESTER.md (the state). The Manager reviews the inbox as before.
+                        results/HARVESTER.md (the state); the `paused` flag while research is asleep. The
+                        Manager reviews the inbox as before.
 """
 from __future__ import annotations
 
@@ -40,6 +43,8 @@ DEFAULT_SEARCHES = 10            # a topic without `searches:` is a medium one (
 MAX_SEARCHES = 50
 PREFERRED = ("opencode/nemotron-3-ultra-free", "opencode/mimo-v2.6-flash-free")
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{1,79}$")
+PAUSED = "paused"                # the flag file: research is asleep, no agent runs
+POLL_S = 5                       # a running agent looks for the flag this often
 
 PROMPT = ("Read researcher.md in this folder and follow it exactly. Also read known.md (what we already have). "
           "Your topic is in queue/{id}.md. Write your result to results/{id}.md (that exact name), then stop.")
@@ -91,17 +96,44 @@ def count_searches(output: str) -> int:
     return sum(1 for ln in output.splitlines() if SEARCH_LINE.search(ln) and not ln.lstrip().startswith("Error"))
 
 
+class Paused(Exception):
+    """Research went to sleep while an agent ran: it was stopped, the topic waits."""
+
+
+def paused(work: Path) -> bool:
+    return (Path(work) / PAUSED).exists()
+
+
+def _agent(cmd: list[str], work: Path, timeout_s: int) -> str:
+    """One `opencode run`: its output; stopped (Paused) when the `paused` flag appears, TimeoutExpired past
+    timeout_s."""
+    p = subprocess.Popen(cmd, cwd=work, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+                         encoding="utf-8", errors="replace")
+    end = time.monotonic() + timeout_s
+    while True:
+        try:
+            out, _ = p.communicate(timeout=POLL_S)
+            return out or ""
+        except subprocess.TimeoutExpired:
+            if paused(work) or time.monotonic() > end:
+                p.kill()
+                p.communicate()
+                if paused(work):
+                    raise Paused() from None
+                raise
+
+
 def run_topic(work: Path, tid: str, models: list[str], opencode: str = "opencode",
               timeout_s: int = RUN_TIMEOUT_S) -> tuple[str | None, int]:
     """Try each model until results/<tid>.md appears. Returns (the model that answered or None, the searches
-    used over every attempt)."""
+    used over every attempt). Raises Paused when research went to sleep meanwhile."""
     out = work / "results" / f"{tid}.md"
     used = 0
     for m in models:
+        if paused(work):
+            raise Paused()
         try:
-            r = subprocess.run([opencode, "run", "-m", m, PROMPT.format(id=tid)], cwd=work, capture_output=True,
-                               text=True, encoding="utf-8", errors="replace", timeout=timeout_s)
-            text = (r.stdout or "") + "\n" + (r.stderr or "")
+            text = _agent([opencode, "run", "-m", m, PROMPT.format(id=tid)], work, timeout_s)
             used += count_searches(text)
             tail = text[-300:].strip().replace("\n", " ")
         except subprocess.TimeoutExpired:
@@ -124,8 +156,10 @@ def _git_commit(work: Path, msg: str) -> None:
 
 
 def step(work: Path, opencode: str = "opencode", models: list[str] | None = None, now: datetime | None = None) -> str:
-    """One topic, or nothing. Returns what happened: idle | limited | done | failed | retry."""
+    """One topic, or nothing. Returns what happened: idle | paused | limited | done | failed | retry."""
     now = now or datetime.now(UTC)
+    if paused(work):
+        return "paused"
     st = read_state(work)
     topics = st.setdefault("topics", {})
     until = st.get("limited_until")
@@ -142,7 +176,13 @@ def step(work: Path, opencode: str = "opencode", models: list[str] | None = None
     st.update(running=tid, started=now_iso(), limited_until=None)
     _write_state(work, st)
     budget = re.search(r"about (\d+) web searches", q.read_text(encoding="utf-8"))
-    model, used = run_topic(work, tid, models or free_models(opencode), opencode)
+    try:
+        model, used = run_topic(work, tid, models or free_models(opencode), opencode)
+    except Paused:                                       # research asleep: the topic waits, nothing counted
+        st["running"] = None
+        _write_state(work, st)
+        log.info("harvester: %s stopped, research is asleep", tid)
+        return "paused"
     t = topics.setdefault(tid, {"tries": 0})
     t["searches"] = t.get("searches", 0) + used
     if budget:
@@ -187,7 +227,7 @@ def run_forever(work: Path, opencode: str = "opencode") -> None:
         except Exception as e:                           # noqa: BLE001  keep going; the next step tries again
             log.exception("harvester step: %s", e)
             what = "error"
-        if what in ("idle", "limited", "error"):
+        if what in ("idle", "paused", "limited", "error"):
             time.sleep(IDLE_S)
 
 
@@ -268,12 +308,18 @@ def _write_if_changed(p: Path, text: str) -> None:
         p.write_text(text, encoding="utf-8")
 
 
-def sync(root: Path, work: Path | None = None, data: Path | None = None) -> dict:
-    """Topics -> queue, results -> research/inbox/free/, known.md, results/HARVESTER.md. Returns a summary."""
+def sync(root: Path, work: Path | None = None, data: Path | None = None, paused: str | None = None) -> dict:
+    """Topics -> queue, results -> research/inbox/free/, known.md, results/HARVESTER.md, and the `paused` flag
+    (`paused` = why research is asleep; None removes it). Returns a summary."""
     root = Path(root)
     work = Path(work) if work else harvester_dir(root)
     if not (work / "researcher.md").exists():
         return {"ok": False, "why": f"no WebHarvester repo at {work}"}
+    flag = work / PAUSED
+    if paused and not flag.exists():
+        flag.write_text(f"{now_iso()} {paused}\n", encoding="utf-8")
+    elif not paused:
+        flag.unlink(missing_ok=True)
     for d in ("queue", "results", "tools"):
         (work / d).mkdir(exist_ok=True)
     ledger_p = Path(data or root / "data") / "research" / "harvester.json"

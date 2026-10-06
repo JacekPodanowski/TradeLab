@@ -10,7 +10,7 @@
     {# the Lab always works (owner, 2026-10-05): only a sleep mode here; the schedule (windows, pause until, the
        default) stays in control/research.yaml, the CLI and the API, off the page #}
     <div class="card">
-      <div class="card-h"><h2>Quick actions</h2><span class="hint">the Lab always works; sleep pauses it</span></div>
+      <div class="card-h"><h2>Quick actions</h2><span class="hint">the Lab always works; sleep stops research and the heavy work, their places saved</span></div>
       <div class="rs-actions">
         <div class="rs-line">
           <span class="rs-lbl">Sleep</span>
@@ -45,4 +45,6 @@
     </table></div>
     {% else %}<div class="empty-state">No strategies in strategies/.</div>{% endif %}
   </div>
+
+  {% include "partials/research_cores.html" %}
 </section>

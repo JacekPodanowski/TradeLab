@@ -12,21 +12,23 @@ for every track; 5Y and 10Y run in the spare time, once the 3Y cell is done, on 
 (the screen) or whose 1Y or 3Y net result is positive (owner, 2026-10-05). A cell's dates are fixed when it first starts,
 and a done cell stays done (unless the cost model changed: stale, above).
 
-Queue order (in the research worker):
+Queue order (the research scheduler's backtests lane, research/planners.py):
   0. paused/running cells (resume from their checkpoint)
   1. empty 1Y cells of prioritised versions (a new version, or "Run next")
   2. all other empty and stale 1Y cells, then 3. 3Y, then 4. 5Y and 5. 10Y of promising tracks
   6. failed cells, retried once (after that they wait for you)
-Cells that start from nothing run `backfill.workers` at a time in a process pool (`run_batch`, the evolver's
-pool: the same numbers as one by one, without monthly checkpoints, so a pause finishes the batch first); a
-paused cell resumes alone from its checkpoint (`run_cell`).
+In the Lab every cell is one task on the research scheduler's cores (docs/CORES.md): `begin`, then the whole cell
+through backtest.run.backtest in a worker, then `record`; a stopped cell (research asleep) keeps its place and
+resumes from that month (`reset`, research/planners.py).
+A shell's batch (`run_batch`) does the same side by side; `run_cell` (month by month, checkpointed) remains for the
+holdout and the tests.
 
 Every period ends where the HOLDOUT begins: the last 6 full months are never backfilled, ranked or read
 (docs/EVOLUTION.md, I-002). They are the sealed envelope: `open_holdout()` (`tradelab research holdout`)
 runs a version's HO cells only for its final check, keeps the result in data/ (never in results/) and
 records every opening, because a second look is no longer out of sample.
 
-A cell checkpoints after each month of data, so a pause (research OFF) never loses more than a month.
+`run_cell` checkpoints after each month of data, so a pause never loses more than a month.
 The backtest engine is README Phase 3 and not built yet: until it exists, a cell still downloads and
 caches its bars, then waits as `blocked`. Nothing is faked.
 """
@@ -417,7 +419,7 @@ class Backfill:
                 # its bars while `blocked` has its checkpoint at the end): start from the first month
                 e["checkpoint"] = 0
                 w0 = start - timedelta(days=warmup_days(plan))
-                cache.ensure(cell.symbol, cell.tf, w0, start)
+                self._ensure(cache, cell, w0, start, e, warmup=True)
                 warm = {x: cache.load(cell.symbol, x, w0, start, until=end)[-n:] for x, n in plan.items()}
                 e["warmup"] = {x: len(v) for x, v in warm.items()}
                 engine_state = self.engine.start(self.root / cell.path, cell.symbol, cell.tf, start, end, warm)
@@ -427,7 +429,7 @@ class Backfill:
                     self.save()
                     return "paused"
                 m0, m1 = chunks[i]
-                cache.ensure(cell.symbol, cell.tf, m0, min(m1 + timedelta(days=1), end))   # a D1 bar opening on the last evening
+                self._ensure(cache, cell, m0, min(m1 + timedelta(days=1), end), e)   # a D1 bar opening on the last evening
                 e.setdefault("m1_bars", {})[f"{m0:%Y-%m}"] = len(cache.load(cell.symbol, "M1", m0, m1))
                 if self.engine is not None:
                     engine_state = self.engine.run_month(engine_state, {x: cache.load(cell.symbol, x, m0, m1, until=end)
@@ -461,10 +463,26 @@ class Backfill:
             self.save()
             return "failed"
 
+    @staticmethod
+    def _ensure(cache, cell: Cell, a: datetime, b: datetime, e: dict, warmup: bool = False) -> None:
+        """Fill the cache's gaps in [a, b) from the bar source; when the source is away (the Trader offline, the
+        broker disconnected or rate limiting: 502-504), go on with the cached bars instead of waiting (owner,
+        2026-10-06: backfill periods end before the 6-month holdout, so their history is cached long ago; a gap
+        is a warm-up reaching before the broker's history, which no source fills). Only a month of the period
+        with no cached bars at all still waits. A month short of bars is flagged by `data_warning` as before."""
+        try:
+            cache.ensure(cell.symbol, cell.tf, a, b)
+        except (TraderUnreachable, TraderError) as err:
+            if isinstance(err, TraderError) and err.status not in (502, 503, 504):
+                raise
+            if not warmup and not cache.load(cell.symbol, "M1", a, b):
+                raise
+            e["cache_only"] = f"the bar source was away ({str(err)[:80]}): ran on the cached bars"
+
     def _path(self, cell: Cell) -> Path:
         return self.dir / cell.family / f"v{cell.version}" / f"{cell.symbol}_{cell.tf}_{cell.period}.json"
 
-    def _finish(self, cell: Cell, e: dict, start: datetime, end: datetime, summary: dict) -> None:
+    def _finish(self, cell: Cell, e: dict, start: datetime, end: datetime, summary: dict, save: bool = True) -> None:
         out = self._path(cell)
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(json.dumps({"cell": cell.key, "start": start.isoformat(), "end": end.isoformat(),
@@ -474,7 +492,8 @@ class Backfill:
         e.update(state="done", summary={k: v for k, v in summary.items() if not isinstance(v, list)},
                  engine_state=None, checkpoint=0, reason=None, error=None,
                  finished_at=datetime.now(UTC).isoformat(timespec="seconds"))
-        self.save()
+        if save:
+            self.save()
 
     def _retire(self, cell: Cell, e: dict) -> None:
         """A stale cell runs again: its old result file is kept as <name>.costs_v<N>.json, and the cell starts
@@ -495,49 +514,89 @@ class Backfill:
         return (cell.period != HOLDOUT and self.status(cell, now) in ("empty", "stale")
                 and not e.get("checkpoint") and not e.get("engine_state") and not e.get("no_batch"))
 
+    def begin(self, cell: Cell, now: datetime | None = None, save: bool = True) -> tuple[datetime, datetime]:
+        """A cell starts as one task (the research scheduler's, or a CLI batch's): marked running (`batch`, so a
+        restart queues it again), its dates fixed. Returns (start, end). A cell that started under the old monthly
+        checkpoints runs again whole: its dates are kept when they end before the holdout."""
+        now = now or datetime.now(UTC)
+        e = self.entry(cell)
+        if self.old_costs(e):
+            self._retire(cell, e)
+        if (e.get("period_start") and e.get("period_end") and e.get("state") != "done"
+                and datetime.fromisoformat(e["period_end"]) <= holdout_start(now)):
+            start, end = datetime.fromisoformat(e["period_start"]), datetime.fromisoformat(e["period_end"])
+        else:
+            start, end = period_range(cell.period, now)
+        e.update(state="running", period_start=start.isoformat(), period_end=end.isoformat(), checkpoint=0,
+                 engine_state=None, started_at=now.isoformat(timespec="seconds"), error=None, batch=True)
+        if save:
+            self.save()
+        return start, end
+
+    def record(self, cell: Cell, start: datetime, end: datetime, got: tuple, alone_next: bool = False,
+               save: bool = True) -> str:
+        """A cell's task ended: `got` = (kind, result, seconds) from evolver/pool._one. Returns done | failed |
+        waiting (its bars aren't cached and the source is away: not the cell's fault, it goes back to the queue)."""
+        e = self.entry(cell)
+        e.pop("batch", None)
+        kind, res, _secs = got
+        if kind == "ok":
+            res = dict(res)
+            e["m1_bars"] = res.pop("m1_bars", {})
+            e["data_warning"] = res.pop("data_warning", None)
+            for k in ("start", "end"):
+                res.pop(k, None)
+            self._finish(cell, e, start, end, res, save=save)
+            return "done"
+        if str(res).startswith(NO_SOURCE_ERRORS):              # bars missing or the Trader away
+            e.update(state="empty", period_start=None, period_end=None, reason=str(res)[:300])
+            if alone_next:
+                e["no_batch"] = True                           # the CLI: next time alone, with run_cell's handling
+            out = "waiting"
+        else:
+            log.warning("backfill %s failed: %s", cell.key, res)
+            e.update(state="failed", error=str(res)[:300], attempts=e.get("attempts", 0) + 1, code=self.code)
+            out = "failed"
+        if save:
+            self.save()
+        return out
+
+    def reset(self, cell: Cell, keep_dates: bool = False) -> None:
+        """A cell's task was stopped: `paused` with its dates when its place was saved (research/planners.py keeps
+        the engine state; the cell resumes first, from that month), else back to the queue from the start (a
+        worker that died)."""
+        e = self.entry(cell)
+        e.pop("batch", None)
+        if keep_dates:
+            e.update(state="paused", checkpoint=0, engine_state=None)
+        else:
+            e.update(state="empty", period_start=None, period_end=None, checkpoint=0, engine_state=None)
+        self.save()
+
     def run_batch(self, cells: list[Cell], workers: int, now: datetime | None = None) -> dict[str, str]:
-        """Run fresh cells side by side (evolver/pool.py, the real `backtest.run.backtest` in each process): the
-        same numbers as `run_cell`, without its monthly checkpoints. Returns {cell key: done | failed}."""
+        """Run fresh cells side by side in one shell command (evolver/pool.py, the real `backtest.run.backtest` in
+        each process): the same numbers as `run_cell`, without its monthly checkpoints. Returns {cell key: done |
+        failed | waiting}."""
         from ..evolver import pool
         now = now or datetime.now(UTC)
         jobs, todo = [], []
         for c in cells:
-            e = self.entry(c)
-            if self.old_costs(e):
-                self._retire(c, e)
-            start, end = period_range(c.period, now)
-            e.update(state="running", period_start=start.isoformat(), period_end=end.isoformat(), checkpoint=0,
-                     engine_state=None, started_at=now.isoformat(timespec="seconds"), error=None, batch=True)
+            start, end = self.begin(c, now, save=False)
             jobs.append((str(self.root / c.path), c.symbol, c.tf, start.isoformat(), end.isoformat()))
-            todo.append((c, e, start, end))
+            todo.append((c, start, end))
         self.save()
         try:
             got = pool.run(jobs, workers, cache=self.batch_cache, root=self.root, data=self.data)
         except Exception as err:                              # a process died (out of memory?): one by one from now on
             log.warning("backfill batch of %d failed (%s): its cells run alone next", len(todo), err)
-            for c, e, _, _ in todo:
+            for c, _, _ in todo:
+                e = self.entry(c)
                 e.pop("batch", None)
                 e.update(state="empty", period_start=None, period_end=None, no_batch=True,
                          reason=f"batch failed: {type(err).__name__}"[:300])
             self.save()
             return {c.key: "waiting" for c, *_ in todo}
-        out = {}
-        for (c, e, start, end), (kind, res, _secs) in zip(todo, got):
-            e.pop("batch", None)
-            if kind == "ok":
-                e["m1_bars"] = res.pop("m1_bars", {})
-                e["data_warning"] = res.pop("data_warning", None)
-                for k in ("start", "end"):
-                    res.pop(k, None)
-                self._finish(c, e, start, end, res)
-                out[c.key] = "done"
-            elif str(res).startswith(NO_SOURCE_ERRORS):          # bars missing or the Trader away: not the cell's
-                e.update(state="empty", period_start=None, period_end=None, reason=str(res)[:300], no_batch=True)
-                out[c.key] = "waiting"                           # fault; next time alone, with run_cell's handling
-            else:
-                log.warning("backfill %s failed: %s", c.key, res)
-                e.update(state="failed", error=str(res)[:300], attempts=e.get("attempts", 0) + 1, code=self.code)
-                out[c.key] = "failed"
+        out = {c.key: self.record(c, start, end, g, alone_next=True, save=False) for (c, start, end), g in zip(todo, got)}
         self.save()
         return out
 

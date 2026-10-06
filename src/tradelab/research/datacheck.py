@@ -101,9 +101,16 @@ def run(data: Path, bars: Path, now: datetime | None = None, stop=None) -> dict:
     now = now or datetime.now(UTC)
     st = _load(data)
     months = st.setdefault("months", {})
-    for p in sorted(Path(bars).glob("*/M1/*.csv.gz")):
+    from . import progress
+    files = sorted(Path(bars).glob("*/M1/*.csv.gz"))
+    for i, p in enumerate(files):
         if stop is not None and stop.is_set():
             break
+        try:
+            progress.part(i, len(files))          # a scheduler worker's 20% steps; stopped: the months so far are kept
+        except progress.Cancelled:
+            _save(data, st)
+            raise
         key = f"{p.parent.parent.name}/{p.name[:7]}"
         stamp = p.stat().st_mtime_ns
         if (months.get(key) or {}).get("stamp") == stamp:

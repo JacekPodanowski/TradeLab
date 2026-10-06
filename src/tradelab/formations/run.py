@@ -47,6 +47,7 @@ import yaml
 
 from ..analyzer.stats import MIN_TRADES, summarize
 from ..evidence import Ledger, Sample, gate
+from ..research import progress
 from ..research.backfill import period_range, warmup_days, warmup_plan
 from . import data as bars
 from .report import write_index, write_report
@@ -67,13 +68,6 @@ BRACKET_COST_X = 5.0
 BRACKET_MIN_ATR = 1.5            # narrower than this is the same test as the 1-ATR one: not run
 BRACKET_MAX_ATR = 4.0
 RANK = {"rejected": 0, "needs_more_data": 1, "confirmed": 2}
-ROOT_FOR_POOL: dict = {}         # the step's root and data, for the pool's children (each opens the Lab's bar cache)
-
-
-def _workers() -> int:
-    from ..research.backfill import settings
-    root = ROOT_FOR_POOL.get("root")
-    return max(1, int(settings(Path(root))["workers"])) if root else 1
 
 
 class Stopped(Exception):
@@ -155,28 +149,59 @@ def pick(root: Path) -> Path | None:
     return old or next((p for f, p in items if errored(f)), None)
 
 
+def upcoming(root: Path, n: int = 4) -> list[str]:
+    """The next `n` formation tests in pick()'s order, as short titles (the panel's core columns, 2026-10-06)."""
+    items = [(load(p), p) for p in library(root)]
+    out: list[str] = []
+    for want, verb in (("testing", "test"), ("untested", "test")):
+        out += [f"{verb} {f['id']}" for f, _ in items if f.get("status") == want]
+    out += [f"re-test {f['id']} (new study)" for f, _ in items if outdated(f)]
+    out += [f"wider-stop test {load(p)['id']}" for p in files(root) if needs_bracket(load(p))]
+    out += [f"retry {f['id']} (errored)" for f, _ in items if errored(f)]
+    seen: list[str] = []
+    for t in out:
+        if t not in seen:
+            seen.append(t)
+    return seen[:n]
+
+
 def step(root: Path, data: Path, cache=None, stop: threading.Event | None = None, now: datetime | None = None,
          period: str = PERIOD, backtest=None) -> str | None:
-    """Test the next formation; None when every formation has a verdict. `backtest` defaults to
-    tradelab.backtest.run.backtest; `cache` to the Lab's bar cache."""
+    """Test the next formation in this process (a shell's `tradelab formations step`); None when every formation
+    has a verdict. `backtest` defaults to tradelab.backtest.run.backtest; `cache` to the Lab's bar cache. The
+    Lab's research service runs the same halves as one task (research/planners.py): begin, compute in a worker,
+    apply in the coordinator."""
     root, data = Path(root), Path(data)
     if pick(root) is None:
         return None
-    lock = data / "formations" / "step.lock"                           # one Formationer at a time (worker + a shell)
+    if not take_lock(data):
+        return "busy: another Formationer step is running"
+    try:
+        return _step(root, data, cache, stop, now, period, backtest)
+    finally:
+        release_lock(data)
+
+
+def _lock(data: Path) -> Path:
+    return Path(data) / "formations" / "step.lock"
+
+
+def take_lock(data: Path) -> bool:
+    """One Formationer at a time (the research service + a shell). False while another holds it."""
+    lock = _lock(data)
     lock.parent.mkdir(parents=True, exist_ok=True)
     try:
         if lock.exists() and lock_stale(lock):
             lock.unlink(missing_ok=True)
         with lock.open("x", encoding="utf-8") as fh:
             fh.write(f"{datetime.now(UTC).isoformat(timespec='seconds')} {os.getpid()} {socket.gethostname()}\n")
+        return True
     except FileExistsError:
-        return "busy: another Formationer step is running"
-    try:
-        ROOT_FOR_POOL.update(root=root, data=data)
-        return _step(root, data, cache, stop, now, period, backtest)
-    finally:
-        ROOT_FOR_POOL.clear()
-        lock.unlink(missing_ok=True)
+        return False
+
+
+def release_lock(data: Path) -> None:
+    _lock(data).unlink(missing_ok=True)
 
 
 def _alive(pid: int) -> bool:
@@ -207,70 +232,136 @@ def lock_stale(lock: Path) -> bool:
     return pid == os.getpid() or not _alive(pid)
 
 
-def _step(root: Path, data: Path, cache, stop, now, period, backtest) -> str | None:
-    path = pick(root)
-    if path is None:
-        return None
+def bracket_due(f: dict) -> bool:
+    """The test is only the cost-aware bracket for an older verdict (I-015), not a new event study."""
+    return f["status"] not in ("testing", "untested") and not outdated(f) and needs_bracket(f)
+
+
+def begin(path: Path) -> str | None:
+    """Before a test: the formation is marked `testing`. Returns the status to put back if it is stopped (None for
+    a bracket, which changes nothing before its verdict)."""
     f = load(path)
-    if f["status"] not in ("testing", "untested") and not outdated(f) and needs_bracket(f):
-        return _bracket_step(root, data, path, f, cache, stop or threading.Event(), now or datetime.now(UTC), period,
-                             backtest)
+    if bracket_due(f):
+        return None
     prev = "untested" if f["status"] == "testing" else f["status"]
     write_verdict(path, "testing", f.get("results"))
+    return prev
+
+
+def restore(path: Path, prev: str | None) -> None:
+    """A stopped test: the formation's status as it was."""
+    if prev is not None and Path(path).exists():
+        f = load(path)
+        write_verdict(path, prev, f.get("results"))
+
+
+def compute(root: Path, data: Path, path: Path, cache=None, stop: threading.Event | None = None,
+            now: datetime | None = None, period: str = PERIOD, backtest=None, resume: dict | None = None) -> dict:
+    """The CPU half of a test (a scheduler worker runs it): the numbers and the verdict, nothing written but the
+    evidence ledger's rows (safe from any process). {"kind": "test", status, results, extra} | {"kind": "bracket",
+    ...} | {"kind": "error", "error"}. Stopped (Stopped here, progress.Cancelled in a worker) it raises; a worker's
+    Cancelled carries the event study's tracks done so far, which `resume` takes up again."""
+    root, data, path = Path(root), Path(data), Path(path)
+    stop = stop or threading.Event()
+    now = now or datetime.now(UTC)
+    f = load(path)
+    if bracket_due(f):
+        if cache is None:
+            from ..backtest.run import default_cache
+            cache = default_cache(root, data)
+        return _bracket_compute(root, data, f, cache, stop, now, period, backtest)
     try:
         if cache is None:
             from ..backtest.run import default_cache
             cache = default_cache(root, data)
-        status, results, extra = evaluate(root, data, f, cache, stop or threading.Event(), now or datetime.now(UTC),
-                                          period, backtest)
+        status, results, extra = evaluate(root, data, f, cache, stop, now, period, backtest, resume)
     except Stopped:
-        write_verdict(path, prev, f.get("results"))
-        return f"{f['id']}: paused"
+        raise
     except Exception as err:                                           # one bad formation must not stop the rest
         log.exception("formation %s failed", f["id"])
-        results = {"tested": f"{date.today()}", "study_v": STUDY_V, "error": f"{type(err).__name__}: {err}"[:300],
+        return {"kind": "error", "error": f"{type(err).__name__}: {err}"[:300]}
+    return {"kind": "test", "status": status, "results": results, "extra": extra}
+
+
+def task(root: str, data: str, path: str, now: str, period: str = PERIOD, resume: dict | None = None) -> dict:
+    """A formation test as a research scheduler task (research/planners.py): compute() in a worker."""
+    return compute(Path(root), Path(data), Path(path), now=datetime.fromisoformat(now), period=period, resume=resume)
+
+
+def apply(root: Path, data: Path, path: Path, out: dict, now: datetime | None = None) -> str:
+    """The writing half (the research coordinator, or the shell): the verdict into formations/<id>.yaml, the
+    reports, the inverse, the index, and the result line in every knowledge rule the formation tests."""
+    root, path = Path(root), Path(path)
+    now = now or datetime.now(UTC)
+    f = load(path)
+    if out["kind"] == "bracket":
+        return _bracket_apply(root, data, path, f, out)
+    if out["kind"] == "error":
+        results = {"tested": f"{date.today()}", "study_v": STUDY_V, "error": out["error"],
                    "report": f"results/formations/{f['id']}.md"}
         write_verdict(path, "needs_more_data", results)
         write_report(root, f, "needs_more_data", results, None)
         write_index(root, data)
-        return f"{f['id']}: error ({type(err).__name__})"
+        return f"{f['id']}: error ({out['error'].split(':')[0]})"
+    status, results, extra = out["status"], out["results"], out["extra"]
     write_verdict(path, status, results)
     write_report(root, load(path), status, results, extra)
-    write_inverse(root, f, extra, now or datetime.now(UTC))
+    write_inverse(root, f, extra, now)
     write_index(root, data)
+    _knowledge(root, f["id"], status, results)
     return f"{f['id']}: {status} ({results['why']})"
 
 
-def _bracket_step(root: Path, data: Path, path: Path, f: dict, cache, stop, now: datetime, period: str,
-                  backtest) -> str:
+def _knowledge(root: Path, fid: str, status: str, results: dict) -> None:
+    try:
+        from ..knowledge import record_result
+        record_result(root, "formation", fid, f"{status}: {results.get('why', '')}", link=f"results/formations/{fid}.md")
+    except Exception as e:                                             # noqa: BLE001  the verdict stands without it
+        log.warning("formation %s: knowledge result line: %s", fid, e)
+
+
+def _step(root: Path, data: Path, cache, stop, now, period, backtest) -> str | None:
+    path = pick(root)
+    if path is None:
+        return None
+    prev = begin(path)
+    try:
+        out = compute(root, data, path, cache, stop, now, period, backtest)
+    except Stopped:
+        restore(path, prev)
+        return f"{path.stem}: paused"
+    return apply(root, data, path, out, now)
+
+
+def _bracket_compute(root: Path, data: Path, f: dict, cache, stop, now: datetime, period: str, backtest) -> dict:
     """The cost-aware bracket for a verdict from before it (I-015): the 1-ATR trade again (for its costs, not
     judged again), then the bracket's trade, judged; the better verdict counts."""
-    if cache is None:
-        from ..backtest.run import default_cache
-        cache = default_cache(root, data)
     res = dict(f.get("results") or {})
     start, end = period_range(period, now)
     tracks = [(s, tf) for s in f["market"]["symbols"] for tf in f["market"]["timeframes"]]
-    try:
-        bt = mini_backtest(f, tracks, start, end, cache, stop, backtest)
-        w = bracket_atr(bt.get("cost_atr"))
-        status, why, br = f["status"], res.get("why", ""), None
-        if w is not None:
-            head = f"edge {_f(excess(res))} R (q {_f(res.get('q'), 3)})"
-            wbt = mini_backtest(f, tracks, start, end, cache, stop, backtest, stop_atr=w)
-            wstatus, wwhy = trade_verdict(root, data, wbt, f"{head}, with a {w:g}-ATR stop", f"{f['id']}~bracket")
-            s = wbt["summary"]
-            br = {"stop_atr": w, "cost_atr": _r(bt["cost_atr"], 3), "trades": s["n"], "e_r": _r(s["e"], 3),
-                  "ci": [_r(s["ci_lo"], 3), _r(s["ci_hi"], 3)], "pf": _r(s["pf"], 2), "total_r": _r(s["total_r"], 1),
-                  "status": wstatus}
-            if RANK[wstatus] > RANK.get(status, 0):
-                status, why = wstatus, wwhy
-            else:
-                why = f"{why}; with a {w:g}-ATR stop {_f(s['e'])}R"
-    except Stopped:
-        return f"{f['id']}: paused"
-    res["backtest"] = {**res.get("backtest", {}), "cost_atr": _r(bt["cost_atr"], 3) if bt.get("cost_atr") else None,
-                       "bracket": br or "not needed"}
+    bt = mini_backtest(f, tracks, start, end, cache, stop, backtest)
+    w = bracket_atr(bt.get("cost_atr"))
+    status, why, br = f["status"], res.get("why", ""), None
+    if w is not None:
+        head = f"edge {_f(excess(res))} R (q {_f(res.get('q'), 3)})"
+        wbt = mini_backtest(f, tracks, start, end, cache, stop, backtest, stop_atr=w)
+        wstatus, wwhy = trade_verdict(root, data, wbt, f"{head}, with a {w:g}-ATR stop", f"{f['id']}~bracket")
+        s = wbt["summary"]
+        br = {"stop_atr": w, "cost_atr": _r(bt["cost_atr"], 3), "trades": s["n"], "e_r": _r(s["e"], 3),
+              "ci": [_r(s["ci_lo"], 3), _r(s["ci_hi"], 3)], "pf": _r(s["pf"], 2), "total_r": _r(s["total_r"], 1),
+              "status": wstatus}
+        if RANK[wstatus] > RANK.get(status, 0):
+            status, why = wstatus, wwhy
+        else:
+            why = f"{why}; with a {w:g}-ATR stop {_f(s['e'])}R"
+    return {"kind": "bracket", "status": status, "why": why, "br": br,
+            "cost_atr": _r(bt["cost_atr"], 3) if bt.get("cost_atr") else None}
+
+
+def _bracket_apply(root: Path, data: Path, path: Path, f: dict, out: dict) -> str:
+    status, why, br = out["status"], out["why"], out["br"]
+    res = dict(f.get("results") or {})
+    res["backtest"] = {**res.get("backtest", {}), "cost_atr": out["cost_atr"], "bracket": br or "not needed"}
     res["why"] = why
     write_verdict(path, status, res)
     orig = res.get("inverted_from")
@@ -286,20 +377,39 @@ def _bracket_step(root: Path, data: Path, path: Path, f: dict, cache, stop, now:
 
 
 def evaluate(root: Path, data: Path, f: dict, cache, stop: threading.Event, now: datetime, period: str,
-             backtest=None) -> tuple[str, dict, dict]:
-    """(status, results for the file, extra for the report)."""
+             backtest=None, resume: dict | None = None) -> tuple[str, dict, dict]:
+    """(status, results for the file, extra for the report). The event study's tracks report the first half of
+    the progress, the mini-backtest's the second (research/progress.py). Stopped during the study, a worker saves
+    the tracks done (`resume` goes on from them); once the FDR trial is recorded the test runs to its end, so the
+    trial is never counted twice."""
     started = datetime.now(UTC)
     start, end = period_range(period, now)
     doc = detect_doc(f)
     tracks = [(s, tf) for s in f["market"]["symbols"] for tf in f["market"]["timeframes"]]
-    per_track: list[Events] = []
-    for sym, tf in tracks:
+    mine = {"fingerprint": fingerprint(f), "period": f"{start:%Y-%m}..{end:%Y-%m}"}
+    same = bool(resume) and all(resume.get(k) == v for k, v in mine.items())
+    per_track: list[Events] = list(resume.get("study") or []) if same else []
+    for k, (sym, tf) in enumerate(tracks):
+        if k < len(per_track):
+            continue
         if stop.is_set():
             raise Stopped()
+        try:
+            progress.part(k, 2 * len(tracks), outer=True)
+        except progress.Cancelled:                                    # save the tracks done, then stop
+            raise progress.Cancelled({**mine, "study": per_track}) from None
         plan = warmup_plan(doc, sym, tf)
         w0 = start - timedelta(days=max(WARMUP_DAYS, warmup_days(plan)))
         series = bars.series(cache, sym, set(plan) | {tf}, w0, end)
         per_track.append(study_track(f, sym, tf, series, start.timestamp()))
+    with progress.shielded():                                         # the trial is recorded next: run to the end
+        progress.part(len(tracks), 2 * len(tracks), outer=True)
+        return _judge(root, data, f, tracks, per_track, cache, stop, now, period, backtest, start, end, started)
+
+
+def _judge(root: Path, data: Path, f: dict, tracks: list, per_track: list[Events], cache, stop, now: datetime,
+           period: str, backtest, start: datetime, end: datetime, started: datetime) -> tuple[str, dict, dict]:
+    """The study's verdict through the gates, then the mini-backtest: evaluate()'s second half."""
 
     ev = _concat(per_track)
     main = pooled(ev.excess, ev.day)
@@ -432,25 +542,11 @@ def mini_backtest(f: dict, tracks, start: datetime, end: datetime, cache, stop: 
                   stop_atr: float = 1.0) -> dict:
     """The claim as a trade on every track, after costs; the trades pooled and clustered by their exit day.
     `cost_atr` = the round-trip costs per trade in ATR (cost in R x the stop in ATR), for the bracket (I-015).
-    With the real backtest the tracks run side by side (control/bot.yaml `backfill.workers`, 2026-10-06)."""
+    The tracks run one after another (a formation test is one task on one core, docs/CORES.md); each reports the
+    second half of the test's progress."""
     doc = trade_doc(f, stop_atr)
     if stop.is_set():
         raise Stopped()
-    outs = None
-    workers = _workers() if backtest is None else 1
-    if workers > 1 and len(tracks) > 1:
-        from ..evolver import pool
-        try:
-            got = pool.run([(doc, s, tf, start.isoformat(), end.isoformat()) for s, tf in tracks], workers,
-                           root=ROOT_FOR_POOL.get("root"), data=ROOT_FOR_POOL.get("data"))
-        except Exception as err:                                       # a process died (out of memory?): one by one
-            log.warning("formation %s: tracks side by side failed (%s), one by one", f["id"], err)
-            got = None
-        if got is not None:
-            bad = next((res for kind, res, _ in got if kind != "ok"), None)
-            if bad is not None:
-                raise RuntimeError(f"mini-backtest: {bad}")
-            outs = [res for _, res, _ in got]
     if backtest is None:
         from ..backtest.run import backtest
     rs, days, cells = [], [], []
@@ -458,7 +554,8 @@ def mini_backtest(f: dict, tracks, start: datetime, end: datetime, cache, stop: 
     for k, (sym, tf) in enumerate(tracks):
         if stop.is_set():
             raise Stopped()
-        out = outs[k] if outs is not None else backtest(doc, sym, tf, start, end, cache=cache)
+        out = backtest(doc, sym, tf, start, end, cache=cache)
+        progress.part(len(tracks) + k + 1, 2 * len(tracks), outer=True)
         log_ = out.get("trade_log")
         rs += list(out.get("trades_r") or [])
         if log_:

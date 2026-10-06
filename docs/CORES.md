@@ -1,0 +1,148 @@
+# Cores and queues: how the Lab's research runs
+
+How the `research` service splits its work over the PC's cores, what each core works on next, what happens when
+research sleeps, and what you see on the panel's Research page (the **Cores** card). Owner, 2026-10-06 (TODO
+"Rebuild research as one scheduler for the cores", T-61). Code: `src/tradelab/research/scheduler.py` (the workers
+and the rule), `research/planners.py` (each lane's queue and the one writer of its results), `research/lanes.py`
+(the lanes, `research.cores`), `research/progress.py` (progress and the save-and-stop point), `research/worker.py`
+(the coordinator), `dashboard/lab_pages.py` `core_columns` (the card).
+
+## The idea
+
+All research moves forward **at the same time**, on **at most 5 of the PC's 8 cores**, so the PC stays usable:
+**one scheduler, one task shape, one rule.**
+
+- **Five workers, one per core** (`research.cores`): long-lived processes. A worker belongs to no kind of work: it
+  runs the task it is handed (CPU only: a backtest, an event study) and sends the result back. Workers write no
+  state files.
+- **Every piece of research is a task** of one shape, a few minutes at most: a backfill cell, one run of a research
+  job, one backtest unit of an evolver search, one formation test, the weekly calibrator or bar check.
+- **Planners, one per lane, in the coordinator**: they say what comes next and record each result. All writing
+  happens in that one process, so nothing needs a lock.
+
+## The rule: a core serves its own lane first
+
+| Core | Lane | Works on |
+|---|---|---|
+| 1 | **backtests** | the backfill grid: every strategy version × symbol × timeframe on 1Y / 3Y / 5Y / 10Y (results/BACKFILL.md) |
+| 2 | **formations** | the Formationer: one formation test after another (results/formations/) |
+| 3 | **evolver** | the evolver's searches for better versions, one backtest unit per task (results/EVOLVER.md) |
+| 4 | **knowledge** | research jobs in `control/jobs/` (filters, placebos, cost stress, sweeps: tests of what we know), one run per task; the weekly evidence calibrator and bar data check |
+| 5 | any lane | the task that has waited longest |
+
+- A free core takes **its own lane's next task**. Only when its lane has none does it help: it takes the task of
+  the lane that has waited longest ("helping <lane>" on the card).
+- Core 5 (and any core past 4) always takes the longest-waiting task.
+- Tasks are short, so a core that helps comes back to its own lane **within one task**. No lending, no budget, no
+  waiting for a borrower: the limit is simply the number of workers.
+- A lane may have several tasks in flight when they're independent (backfill cells, job runs, the evolver's units
+  of one stage). An **exclusive** task (a formation test, the calibrator, the bar check) runs alone in its lane: the
+  lane gets no other task until it ends, and it starts only once the lane's other tasks have ended.
+
+## Each lane's queue: what comes next
+
+A planner builds its queue the same way every time, so what the card shows is the real order:
+
+| Lane | Order |
+|---|---|
+| backtests | `Backfill.queue`: a stopped cell first (it resumes), then priority rows ("Run next" on the Research page), then the shortest period first (1Y, 3Y, then 5Y/10Y once 3Y earns them), in the library's order |
+| formations | `formations.run.pick`: a test interrupted mid-way, then the untested, then the ones whose verdict came from an older study (re-tests), then the wider-stop tests, last a test that errored on an earlier day |
+| evolver | the running search's units of the current stage; between stages (and between searches) the planner decides itself: the daily lifecycle, the next stage once every unit is in, the next family to search (oldest search first). It searches only families that **trade** (`enabled` in control/portfolio.yaml), or are under test with a 3Y backfill that earns it, and haven't been searched under the current rules. While 1Y/3Y backfill cells from an older cost model are left, it waits (`backfill.evolver_waits`) |
+| knowledge | the calibrator and the bar check when their week is due (short, first, so job runs never starve them), then every unanswered research job's runs (`control/jobs/*.yaml`, file order) |
+
+### When a task can't run, fails or has nothing to do
+
+- **A backfill cell whose bars the broker can't deliver right now** (the Trader offline, the broker disconnected or
+  rate limiting): backfill periods end before the 6-month holdout, so their bars are cached long ago. The cell runs
+  on the cached bars (`backtest/run.py` `ensure`: a warm-up reaching before the broker's history runs on what is
+  cached, a month runs on its cached bars). Only a month with **no** cached bars at all waits; that cell goes to the
+  **back of the line**, the lane takes the next cell at once, and waiting cells are retried only when nothing else is
+  left (then at most every 5 minutes).
+- **A research job that can't run** (a strategy it names was archived, a key it doesn't know) is **refused** with its
+  reason in `results/jobs/<id>.md` and never runs again until its file changes.
+- **A task that fails** is recorded by its planner (a failed cell, a run's error, a search refused, a formation's
+  error verdict) and the core takes the next task **at once**. A lane whose planning itself breaks shows the error
+  and looks again later; the other lanes go on.
+- **Nothing to do**: a lane looks again every **5 minutes**, and at once when a pull brings new commits to `main`
+  (new jobs, strategies, formations). A lane with work looks again after each of its results and at least every
+  minute.
+
+## Sleep: the research stops, its place saved, the Lab goes light
+
+Research is **asleep** when it is OFF: the panel's **Sleep** (1-12 h), the **meditation** button (zzz, 2 h), or the
+schedule in `control/research.yaml`. Then (owner, 2026-10-06) research and all heavy work stop and the Lab uses as
+little of the PC as it can:
+
+1. **Each running task saves its place, then stops** (`research/progress.py`, at its next progress step):
+   - a backtest (a backfill cell, a job run, an evolver unit) saves the engine's state after the month it reached;
+     next time it resumes from that month with the same numbers (`backtest(resume=...)`; a stopped backfill cell
+     is `paused` with its dates kept, first in the queue);
+   - a formation test saves the event-study tracks it finished; once its FDR trial is recorded it finishes instead
+     (a few minutes of mini-backtests), so the trial is never counted twice;
+   - the bar check keeps the months it checked; the calibrator (seconds) runs again.
+   The saved places live in `data/research/checkpoints/<lane>/`. A task that hasn't stopped within 10 minutes is
+   killed and starts over.
+2. **The worker processes end**: no research process, no research memory, no research CPU.
+3. **The other heavy work waits**: the bar cache's hourly top-up, the WebHarvester's free agents (the coordinator
+   writes the `paused` flag in its folder: no agent starts, a running one is stopped and its topic waits, nothing
+   counted), and the analyzer's scheduled runs (a due BRIEF or nightly run happens once the Lab wakes).
+   What keeps running is light: the coordinator's check every 30 s, lab-sync (the Trader's status and journal; the
+   Trader keeps trading), git sync and the panel.
+4. **Waking**: fresh workers start and the stopped tasks resume where they saved their place.
+
+New code on `main` stops research the same way (every task saves its place), then the service exits and Docker
+starts it on the new code. A `docker stop` / restart gives the tasks 50 of the service's 60 seconds
+(`stop_grace_period` in docker-compose.yml) to save their places; one still running then starts over.
+
+## What the panel shows
+
+The Research page's **Cores** card is live: one column per core, side by side. On top the task on that core **now**
+(its lane, or "helping <lane>"), its title and a progress bar in **20% steps** measured by the work itself (a
+backtest's months, a formation's tracks, the bar check's month files); a task that can't measure itself (the
+calibrator) shows only since when it runs. Below it, **the next 3 tasks that core will take** (its lane's, or, when
+its lane is empty, the longest-waiting lanes', each with its lane's name). An idle core shows "free".
+
+**Asleep**, each core shows the task it stopped **greyed out with a zzz** (and how far it had come), or "asleep";
+the Research mode card says the tasks saved their places and the workers stopped.
+
+The card asks `/p/research/cores?v=<the version it shows>` every 2 s; the server answers **204 No Content** while
+nothing changed (htmx keeps the card; an idle Lab costs one small file read) and the new card when it did, so a task
+appears within ~2 s of its start without reloading the page. The version is the scheduler's `seq`, which goes up on
+every event (a task started, ended, stopped, a 20% step), its run, and ON/OFF.
+
+The coordinator writes `data/research/status.json` on every event: `cores: [{n, lane, now: {title, lane, kind,
+helping, progress, started_at}, stopped, next: [{title, lane}]}]`, `cores_limit`, `cores_in_use`, `asleep`, `workers`,
+`seq`, `run`, `lanes` (each lane's running count, its next 3, why it's idle, its last result), and the fields the
+CLI, the BRIEF and the status bar read (`current_job`, `jobs_running`, `last_result`, `idle_reason`,
+`jobs_waiting`, `waiting`, `topup`).
+
+## Results into knowledge
+
+When a research job is answered or a formation gets its verdict, one line of the answer goes into every knowledge
+rule whose `**Tested by:**` names it (`job <id>`, a `control/jobs/<id>.yaml` path, `*` allowed, or `formation <id>`):
+`**Result (job placebo-orb, 2026-10-07):** … → results/jobs/placebo-orb.md`, replacing that test's earlier line
+(`knowledge.record_result`; knowledge/README.md). Moving a rule to the compendium or failed.md stays a decision. The
+Lab publishes `knowledge/` with its results (`git.publish_paths`).
+
+## Settings and keeping it running
+
+```yaml
+# control/bot.yaml
+research:
+  cores: 5        # all research together: this many worker processes, one per core
+backfill:
+  workers: 4      # only a shell's batch (`tradelab research backfill`, a job run by hand): backtests side by side
+```
+
+- **A worker that dies** (out of memory): its task goes back to its queue, the worker starts again, logged.
+- **New code on `main`**: every task saves its place, the service exits, Docker starts it on the new code.
+- **A crashed service** (any of the Lab's containers): `scripts/lab_watchdog.py` starts it again within 5 minutes
+  (Windows task "TradeLab Lab watchdog", [DOCKER.md](DOCKER.md)).
+- **A broken `control/bot.yaml`** (a merge in progress): the workers keep its last good settings (`tradelab/botcfg.py`).
+- **A shell** (`tradelab research job`, `tradelab research backfill`, the evolver and Formationer commands) runs the
+  same code in one process (`jobs.step`, `Backfill.run_batch`, `Evolver.step`, `formations.step`), side by side
+  through `evolver/pool.run`; the Formationer and the evolver take their locks, so a shell and the service never
+  test the same thing at once.
+
+Details of each kind of work: [RESEARCH.md](RESEARCH.md) (backfill, jobs, formations), [EVOLUTION.md](EVOLUTION.md)
+(the evolver).

@@ -11,7 +11,7 @@ from tradelab.broker.base import Bar
 from tradelab.market.bar_cache import BarCache, TraderBarSource
 from tradelab.research import topup
 from tradelab.research.backfill import Backfill
-from tradelab.research.worker import ROTATION, ResearchWorker, make_cache_factory, read_status
+from tradelab.research.worker import ResearchWorker, make_cache_factory, read_status
 
 ROOT = Path(__file__).resolve().parents[2]
 UTC = timezone.utc
@@ -134,7 +134,7 @@ class NoWork(Backfill):
         return []
 
 
-def test_the_worker_tops_up_even_when_research_is_off(tmp_path):
+def test_the_worker_tops_up_while_awake_and_not_while_asleep(tmp_path):
     root, data = mini_root(tmp_path, ("EURUSD",)), tmp_path / "data"
     (root / "control/research.yaml").write_text('timezone: UTC\ndefault: "off"\n')
     src = Minutes()
@@ -143,43 +143,21 @@ def test_the_worker_tops_up_even_when_research_is_off(tmp_path):
     cache.ensure("EURUSD", "M1", now - timedelta(hours=5), now - timedelta(hours=4))
     w = ResearchWorker(root, data, NoWork(root, data, lambda: cache, None), commit=False)
     st = w.tick(now)
+    assert st["state"] == "off" and w.topup_thread is None and len(src.calls) == 1   # asleep: the Lab stays light
+    (root / "control/research.yaml").write_text('timezone: UTC\ndefault: "on"\n')
+    st = w.tick(now)
     w.topup_thread.join(10)
-    assert st["state"] == "off" and topup.read_state(data)["symbols"]["EURUSD"]["added"] > 0
+    assert st["state"] == "on" and topup.read_state(data)["symbols"]["EURUSD"]["added"] > 0
     assert w.tick(now + timedelta(minutes=1))["topup"]["last_run"]
     assert w.topup_thread.is_alive() is False and len(src.calls) == 2         # not again within the hour
 
 
-def test_the_worker_takes_the_kinds_in_turn_and_skips_what_has_nothing_to_do(tmp_path, monkeypatch):
+def test_with_nothing_to_do_the_status_says_why_for_each_lane(tmp_path):
     root, data = mini_root(tmp_path), tmp_path / "data"
-    w = ResearchWorker(root, data, NoWork(root, data, None, None), commit=False, topup_on=False)
-    ran = []
-
-    def fake_plan(kind, now):
-        if kind in w.backoff and now < w.backoff[kind]:
-            return None
-        if kind in ("jobs", "calibrate", "datacheck"):        # no job waiting, the weekly ones not due
-            return None
-        return kind, kind, (lambda: ran.append(kind) or (None if kind == "evolver" else "did"))
-    monkeypatch.setattr(w, "_plan", fake_plan)
-    now = WED
-    for _ in range(5):
-        w.tick(now)
-        w.thread.join(5)
-        now += timedelta(seconds=30)
-    assert ran == ["backfill", "evolver", "formations", "backfill", "formations"]   # evolver backed off after None
-    assert ROTATION == ("backfill", "jobs", "evolver", "formations", "calibrate", "datacheck")
-    assert read_status(data)["last_result"]["kind"] == "formations"
-
-
-def test_missing_evolver_and_formationer_are_skipped(tmp_path, monkeypatch):
-    import tradelab.research.worker as W
-    root, data = mini_root(tmp_path), tmp_path / "data"
-    w = ResearchWorker(root, data, NoWork(root, data, None, None), commit=False, topup_on=False)
-    monkeypatch.setattr(W, "_optional", lambda name: None)
     (data / "evidence").mkdir(parents=True, exist_ok=True)                  # the calibrator ran today: not due
     (data / "evidence" / "calibrate.json").write_text(json.dumps({"last_run": WED.isoformat()}))
+    w = ResearchWorker(root, data, NoWork(root, data, None, None), commit=False, topup_on=False)
     st = w.tick(WED)
     assert st["current_job"] is None and st["idle_reason"].startswith("nothing to do")
-    assert W._optional.__name__ == "<lambda>"
-    monkeypatch.undo()
-    assert W._optional("tradelab.no_such_module_t07") is None
+    assert "backtests the backfill waits for the backtest engine" in st["idle_reason"]
+    assert "knowledge every research job is answered" in st["idle_reason"]

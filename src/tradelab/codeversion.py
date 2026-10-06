@@ -18,7 +18,6 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
-import yaml
 
 log = logging.getLogger("tradelab.code")
 UTC = timezone.utc
@@ -129,22 +128,14 @@ def lab_md(root: Path, data: Path, git_cfg: dict, last_error: str = "", now: dat
 
 
 def cpu_line(root: Path) -> str:
-    """How much CPU research may use: the lanes' shared limit (`research.cores`), and what one step may take of the
-    spare cores (`backfill.workers`, `parallel.workers`)."""
-    from .research.backfill import settings
+    """How much CPU research may use: `research.cores` worker processes, one per core, under one scheduler
+    (docs/CORES.md)."""
     from .research.lanes import LANES, settings as lane_settings
-    try:
-        evo = yaml.safe_load((Path(root) / "control" / "evolution.yaml").read_text(encoding="utf-8")) or {}
-    except (OSError, yaml.YAMLError):
-        evo = {}
-    par = (evo.get("parallel") or {}).get("workers", 1)
-    ls = lane_settings(root)
+    n = lane_settings(root)["cores"]
     total = os.cpu_count() or "?"
-    if not ls["lanes"]:
-        return f"one step at a time, up to {settings(root)['workers']} backtests side by side · the PC has {total} cores"
-    return (f"at most **{ls['cores']} of the PC's {total} cores** for all research (`research.cores`): "
-            f"{len(LANES)} lanes at once ({', '.join(LANES)}), 1 core each while working; idle lanes' cores go to a "
-            f"step that can use them (a backfill batch or job up to {settings(root)['workers']}, the evolver up to {par})")
+    return (f"at most **{n} of the PC's {total} cores** for all research (`research.cores`): {n} workers under one "
+            f"scheduler; cores 1-{min(n, len(LANES))} serve their lanes first ({', '.join(list(LANES)[:n])}), the rest "
+            "take the task that has waited longest; asleep, the workers end")
 
 
 def write_lab_md(root: Path, data: Path, git_cfg: dict, last_error: str = "") -> bool:
