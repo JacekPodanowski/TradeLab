@@ -23,7 +23,7 @@ detect:
   long:  "abs(lowest(low, $w)[1] - lowest(low, $w)[$gap]) < $tol_atr * atr and highest(high, $gap)[1] - max(lowest(low, $w)[1], lowest(low, $w)[$gap]) > $min_height_atr * atr and cross_above(close, highest(high, $gap)[1])"
   short: "abs(highest(high, $w)[1] - highest(high, $w)[$gap]) < $tol_atr * atr and min(highest(high, $w)[1], highest(high, $w)[$gap]) - lowest(low, $gap)[1] > $min_height_atr * atr and cross_below(close, lowest(low, $gap)[1])"
 claim: {horizon_bars: 20, direction: with, move_atr: 1.5}
-status: rejected
+status: testing
 results:
   tested: '2026-10-06'
   study_v: 3
