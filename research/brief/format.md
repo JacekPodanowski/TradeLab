@@ -6,7 +6,8 @@ repos, strategy libraries.
 
 **The draft check.** A FORMATION or STRATEGY item may carry a draft file in a fenced `yaml` block whose
 first line names the target file (`# formations/<id>.yaml` or `# strategies/<family>/v1.tsf.yaml`).
-Python runs TradeLab's validator on it. A valid draft goes straight into testing. Use only what
+Python runs TradeLab's validator on it, and TradeLab's Manager reviews it against your Rules before it is
+tested: a valid draft that matches the Rules saves it the most work. Use only what
 `vocabulary.md` lists. If the idea needs something that isn't there, give the rules in words and say what is
 missing; that is fine.
 

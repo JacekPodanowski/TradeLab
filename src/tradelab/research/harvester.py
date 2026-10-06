@@ -417,12 +417,13 @@ def check_drafts(text: str, root: Path) -> str:
                     errs = [str(i) for i in validate_file(p, root=root).errors]
         except Exception as e:                           # noqa: BLE001  a broken draft is the answer, not a crash
             errs = [f"{type(e).__name__}: {e}"]
-        lines.append(f"- `{target}`: " + ("valid: copy it as it is" if not errs else
+        lines.append(f"- `{target}`: " + ("valid (compiles): review it against the item's Rules" if not errs else
                                          f"{len(errs)} error(s): " + "; ".join(e.strip() for e in errs[:3])))
     if not lines:
         return ""
     return "\n".join([DRAFT_HEAD, "", "Python ran `tradelab validate` on each draft block (a formation as the "
-                      "Formationer compiles it).", "", *lines]) + "\n"
+                      "Formationer compiles it). Valid = it compiles, not that it codes the item's claim: the "
+                      "Manager checks that (MANAGER.md task 4).", "", *lines]) + "\n"
 
 
 ITEM = re.compile(r"^##\s*\d+\s*·\s*([A-Za-z-]+)\s*·\s*(.+?)\s*$")

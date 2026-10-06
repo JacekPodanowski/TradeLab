@@ -188,7 +188,7 @@ def test_the_draft_check_validates_formation_and_strategy_blocks():
     text = (f"## 1 · FORMATION · a\n```yaml\n{f}```\n## 2 · STRATEGY · b\n```yaml\n{s}```\n"
             "```yaml\n# formations/bad.yaml\nid: bad\n```\n")
     out = hv.check_drafts(text, root)
-    assert "`formations/inside_bar_breakout.yaml`: valid" in out
-    assert "`strategies/donchian_trend/v1.tsf.yaml`: valid" in out
+    assert "`formations/inside_bar_breakout.yaml`: valid (compiles)" in out
+    assert "`strategies/donchian_trend/v1.tsf.yaml`: valid (compiles)" in out
     assert "`formations/bad.yaml`: 1 error(s): missing name" in out
     assert hv.check_drafts("## 1 · LEAD · nothing to compile\n", root) == ""

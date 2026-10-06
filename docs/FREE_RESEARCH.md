@@ -38,7 +38,8 @@ For the Manager and every agent session the WebHarvester is a **black box**: nev
    and drops: what the agents skip), `results/HARVESTER.md`. The Lab publishes `research/inbox/` with its
    reports, so a cloud Manager sees the results too.
 3. **The Manager** reviews each result like any inbox file (CLAUDE.md task B, MANAGER.md task 4: keep / merge /
-   drop; an item with a valid draft is copied as it is),
+   drop; a valid draft is reviewed against the item's rules, then kept: nothing enters testing without the
+   Manager),
    deletes it, and removes the topic from `research/topics.yaml`. A topic runs once; to run it again, give
    it a new id.
 

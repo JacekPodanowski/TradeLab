@@ -114,7 +114,7 @@ For each `research/inbox/free/<id>.md`, decide every item (CLAUDE.md task B):
 
 | The item | Do |
 |---|---|
-| a **valid** draft | **Keep:** copy the draft into `formations/<id>.yaml` (`status: untested`) or `strategies/<family>/v1.tsf.yaml` (+ portfolio.yaml `{enabled: false}  # under test`), `tradelab validate`, done. Check it isn't in failed.md under another name |
+| a **valid** draft | "Valid" only means it compiles. **Review it before it goes in:** (1) does `detect` / the entry code the item's **Rules** as written (the right side, level, session and timeframe, not a looser or different idea)? (2) symbols and timeframes where the source saw it, and a claim (`direction`, `move_atr`, horizon) that matches the source's; (3) not in failed.md under another name; (4) a target well above the round trip (brief costs). Fix what is off, then **keep:** `formations/<id>.yaml` (`status: untested`) or `strategies/<family>/v1.tsf.yaml` (+ portfolio.yaml `{enabled: false}  # under test`), `tradelab validate`. Can't tell whether it matches the source → write it yourself from the Rules, or drop it |
 | no draft, or an invalid one | **Keep** if its rules are exact: write the formation (a claim: "after X, price moves Y within Z") or the strategy yourself, from the closest existing file; validate. A RULE: into `knowledge/under_test.md` with its test. Not exact enough → drop |
 | a NOT-TO-TRADE item | one line in knowledge/failed.md (a claim the web already disproved), or drop it if we hold it already |
 | a repo answer (`repo-*`) | research/REPOS.md: its state; a `take` → PLAN.md → For the Inventor (it builds tools) |
