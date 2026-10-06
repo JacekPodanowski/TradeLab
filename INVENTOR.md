@@ -28,7 +28,7 @@ nearly 50 formations archived: knowledge/failed.md). The one proven edge, index_
 honestly on our data.
 
 So your edge comes from what the web doesn't have:
-- **our data:** 26 M M1 bars of our 7 symbols since 2016, from our own broker, with our real costs;
+- **our data:** M1 bars of our symbols since 2016 (control/symbols.yaml: 13 since 2026-10-06), from our own broker, with our real costs;
 - **our tools:** the Formationer's event study (any claim against the same trade on random bars), research jobs
   (sweep, filter, placebo, cost stress), the backfill on every symbol × timeframe × 1Y/3Y/5Y/10Y, the evolver,
   the analyzer's view of where a family wins and loses (by symbol, hour, regime, side);

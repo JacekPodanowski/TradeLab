@@ -286,6 +286,15 @@ def _topic_md(t: dict, order: int | None = None) -> str:
     return "\n".join(lines) + "\n"
 
 
+def _symbols(root: Path) -> list[str]:
+    """control/symbols.yaml's active symbols (the 7 we started with when it can't be read)."""
+    try:
+        from ..symbols import active_symbols
+        return sorted(active_symbols(Path(root)))      # sorted: the brief stays byte-identical between syncs
+    except Exception:                                    # noqa: BLE001  the brief is written anyway
+        return ["XAUUSD", "NAS100", "EURUSD", "GBPUSD", "USDJPY", "BTCUSD", "XTIUSD"]
+
+
 def _known_md(root: Path) -> str:
     """What we already have or dropped: the agents skip it (names only, nothing private)."""
     root = Path(root)
@@ -304,7 +313,7 @@ def _known_md(root: Path) -> str:
             except ValueError:
                 pass
     out = ["# What TradeLab already has (skip these unless you bring new evidence)", "",
-           "Our symbols: XAUUSD NAS100 EURUSD GBPUSD USDJPY BTCUSD XTIUSD (CFDs: spread, commission, slippage, swaps).", "",
+           f"Our symbols: {' '.join(_symbols(root))} (CFDs: spread, commission, slippage, swaps).", "",
            "## Strategies we test now", ", ".join(fam), "", "## Strategies that failed (archived)", ", ".join(arch), "",
            "## Formations we test now", ", ".join(forms), "", "## Formations that failed (archived)", ", ".join(farch), "",
            "## Leads already seen or dropped"] + [f"- {t}" for t in titles if t]
@@ -324,7 +333,7 @@ def _brief_files(root: Path) -> dict[str, str]:
     try:
         import yaml
         costs = (yaml.safe_load((root / "config" / "costs.yaml").read_text(encoding="utf-8")) or {}).get("symbols") or {}
-        syms = ("XAUUSD", "NAS100", "EURUSD", "GBPUSD", "USDJPY", "BTCUSD", "XTIUSD")
+        syms = _symbols(root)
         def n(x):
             return format(float(x), "f").rstrip("0").rstrip(".") if isinstance(x, (int, float)) else "?"
         rows = [f"| {s} | {n(c.get('spread'))} | {n(c.get('commission'))} | {n(c.get('slippage'))} | "

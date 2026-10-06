@@ -12,6 +12,13 @@ active:
   - USDJPY      # a different driver (rates, the Asian session): diversification within FX
   - BTCUSD      # crypto: 24/7, trend-following bots, weekends
   - XTIUSD      # WTI crude oil: high volatility, long trends, the Wednesday 10:30 NY inventory report
+  # Added 2026-10-06 (owner: "download more symbols, the best ones for our research"):
+  - US500       # S&P 500: index_orb (our one proven edge) tested on a second US index, out of sample
+  - GER40       # DAX: the European open, a different session and driver; the opening-range idea where it's classic
+  - XAGUSD      # silver: a second metal with its own volatility; gold's strategies checked on it
+  - AUDUSD      # the Asian session and commodity currency: a different driver within FX
+  - USDCAD      # the oil currency: pairs with XTIUSD research (the free inbox's first slow-timeframe lead)
+  - ETHUSD      # the second crypto: bitcoin's strategies (supertrend_ema200_trend) checked on it; UTC day like BTC
 
 # The trading day (I-003, approved 2026-09-29): when a symbol's day ends. D1 and H4 bars, prev_day and
 # "yesterday" follow it, in the Lab and in the Trader. FX, metals, index and energy CFDs close at 17:00
@@ -20,6 +27,7 @@ active:
 trading_day:
   default: {close: "17:00", timezone: America/New_York}
   BTCUSD:  {close: "00:00", timezone: UTC}
+  ETHUSD:  {close: "00:00", timezone: UTC}
 
 # Planned:
 #   VIX          - as a SIGNAL, not traded (risk-off days change NAS100 and gold); needs cross-symbol
@@ -27,7 +35,5 @@ trading_day:
 #   XNGUSD       - natural gas: very volatile, but monthly rolls, wide spreads and gaps; add once the
 #                  cost model can price it
 # Considered and left out for now:
-#   US500, US30  - move with NAS100; NAS100 covers US index behaviour
-#   ETHUSD       - moves with BTCUSD
-#   GER40        - the European index open; a good later addition (another session to model)
-#   AUDUSD, other FX, XAGUSD - later, when the first six have enough data
+#   US30         - moves with NAS100 and US500; and index_orb lists it, so activating it would trade it untested
+#   UK100, EU50, other FX crosses (GBPJPY, EURJPY) - later, if the research asks for them

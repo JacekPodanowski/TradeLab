@@ -48,8 +48,7 @@ Searched: <where, in a few words>. Result: <n> items. Blocked or empty sites: <l
 - **FORMATION or STRATEGY?** If it has entry, stop and exit, it's a STRATEGY. If it says "after X, price
   tends to move Y within Z", it's a FORMATION. The claim is traded with a 1-ATR stop and a `move_atr` target,
   over a horizon of at most ~50 bars.
-- **Our markets:** XAUUSD, NAS100, EURUSD, GBPUSD, USDJPY, BTCUSD, XTIUSD. Bars from M1 to H4 trade; D1 is
-  context. Slow strategies (H1 to weekly) are as welcome as intraday ones.
+- **Our markets:** the symbols in `known.md` (and `costs.md`). Bars from M1 to H4 trade; D1 is context. Slow strategies (H1 to weekly) are as welcome as intraday ones.
 - **Draft ids:** lowercase letters, digits and `_`. The id equals the file name (formation) or the folder
   name (strategy).
 - Never invent a URL or a number. Write "unknown" where you don't know.

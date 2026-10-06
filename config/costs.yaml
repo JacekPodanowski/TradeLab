@@ -17,6 +17,8 @@
 #               (and the hour after) is the widest. Top level = every symbol; a symbol's own line overrides it.
 #
 # Estimates for IC Markets Raw Spread (cTrader), 2026-09. Update them from the Trader's data (analyzer: W-SLIP).
+# Not one broker's for good (owner, 2026-10-06: live money may go to a broker with better spreads): research topic
+# broker-costs-comparison compares the good brokers; then each value becomes a conservative cross-broker figure.
 source: estimate 2026-09-29 (IC Markets Raw, published typical spreads + commission schedule); swaps and hours 2026-09-30
 
 spread_by_hour: {timezone: America/New_York, factors: {17: 4.0, 18: 1.5}}
@@ -32,3 +34,10 @@ symbols:
   XTIUSD: {spread: 0.03,    commission: 0.0,     slippage: 0.02,    swap: {long: -0.01, short: -0.005, triple: fri}}
   ETHUSD: {spread: 1.5,     commission: 0.0,     slippage: 1.0,     swap: {long: -1.5, short: -1.0, triple: none},
            spread_by_hour: {}}
+  # Added 2026-10-06 with the new symbols: rough IC Markets Raw estimates, conservative (a swap paid to us = 0),
+  # scaled from the nearest symbol we measure; broker-costs-comparison and the Trader's own fills replace them.
+  US500:  {spread: 0.5,     commission: 0.0,     slippage: 0.3,     swap: {long: -1.0, short: -0.2, triple: fri}}
+  GER40:  {spread: 1.2,     commission: 0.0,     slippage: 0.6,     swap: {long: -3.0, short: -0.5, triple: fri}}
+  XAGUSD: {spread: 0.025,   commission: 0.0014,  slippage: 0.015,   swap: {long: -0.008, short: 0.0, triple: wed}}
+  AUDUSD: {spread: 0.00002, commission: 0.00007, slippage: 0.00002, swap: {long: -0.00003, short: -0.00002, triple: wed}}
+  USDCAD: {spread: 0.00003, commission: 0.0001,  slippage: 0.00003, swap: {long: 0.0, short: -0.00006, triple: wed}}
