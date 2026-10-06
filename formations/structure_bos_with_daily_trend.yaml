@@ -25,4 +25,5 @@ detect:
   long:  "small.bos == 1 and big.dir == 1"
   short: "small.bos == -1 and big.dir == -1"
 claim: {horizon_bars: 20, direction: with, move_atr: 1.5}
-status: untested
+status: needs_more_data
+results: {tested: '2026-10-06', study_v: 2, error: 'SpecError: indicator small: unknown fn ''structure''', report: results/formations/structure_bos_with_daily_trend.md}
