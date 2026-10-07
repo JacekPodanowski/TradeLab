@@ -4,7 +4,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 R per trade; d = the variant minus its parent on the same trades.
 
 - **waits:** no
-- **searching:** S-0116 supertrend_ema200_trend@v2, stage candidates, since 2026-10-07T12:23, 4 backtests (1 from backfill cells), 16 queued
+- **searching:** nothing
 
 ## Last search per family
 
@@ -50,9 +50,9 @@ R per trade; d = the variant minus its parent on the same trades.
 | supertrend_adx>NAS100 | supertrend_adx@v1>NAS100 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T20:25 | refused | 0.14 | 42 | 0 | no finding: best +h4_trend_l: d +0.03R < 0.10 p=0.0134 (124 tried in the family) |
 | supertrend_adx>XAUUSD | supertrend_adx@v1>XAUUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T20:15 | refused | 0.14 | 47 | 0 | no finding: best +adx_rising: trades 74 of 901 < 60% (115 tried in the family) |
 | supertrend_adx>XTIUSD | supertrend_adx@v1>XTIUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T19:57 | refused | 0.14 | 48 | 0 | no finding: best +adx_rising: trades 52 of 1095 < 60% (95 tried in the family) |
-| supertrend_ema200_trend | supertrend_ema200_trend@v1 · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 | 2026-10-06T20:06 | refused | 0.01 | 20 | 0 | no finding: best st_mult 3.0→5.0: d +0.07R < 0.10 p=0.179 (4 tried in the family) |
-| supertrend_ema200_trend>BTCUSD | supertrend_ema200_trend@v1>BTCUSD · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 | 2026-10-06T21:23 | refused | 0.00 | 10 | 0 | no finding: best st_mult 3.0→2.0: d +0.09R < 0.10 p=0.0562 (12 tried in the family) |
-| supertrend_ema200_trend>XAUUSD | supertrend_ema200_trend@v1>XAUUSD · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 | 2026-10-06T21:23 | refused | 0.00 | 10 | 0 | no finding: best st_mult 3.0→5.0: d +0.07R < 0.10 p=0.24 (8 tried in the family) |
+| supertrend_ema200_trend | supertrend_ema200_trend@v2 · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 | 2026-10-07T12:23 | refused | 0.01 | 20 | 1 | no finding: best st_len 10→20: d +0.05R < 0.10 p=0.0424 (16 tried in the family) |
+| supertrend_ema200_trend>BTCUSD | supertrend_ema200_trend@v2>BTCUSD · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 | 2026-10-07T12:23 | refused | 0.00 | 10 | 0 | no finding: best st_len 10→20: d +0.06R < 0.10 p=0.125 (20 tried in the family) |
+| supertrend_ema200_trend>XAUUSD | supertrend_ema200_trend@v2>XAUUSD · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 | 2026-10-07T12:23 | refused | 0.00 | 10 | 0 | no finding: best st_mult 3.0→5.0: d +0.04R < 0.10 p=0.361 (24 tried in the family) |
 | tsmom_12m | tsmom_12m@v1 · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 | 2026-10-06T17:25 | refused | 0.00 | 84 | 0 | no finding: best sl_atr 3.0→2.5: d -0.02R < 0.10 p=0.676 (14 tried in the family) |
 | vwap_reversion | vwap_reversion@v1 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T12:42 | refused | 1.96 | 48 | 0 | no finding: best -XAUUSD (symbol): trades 552 of 1625 < 60% (37 tried in the family) |
 | vwap_reversion>NAS100 | vwap_reversion@v1>NAS100 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T20:37 | refused | 0.09 | 24 | 0 | no finding: best time_exit 2h→1h: d +0.01R < 0.10 p=0.268 (51 tried in the family) |
@@ -62,11 +62,6 @@ R per trade; d = the variant minus its parent on the same trades.
 
 ## Last 30 events
 
-- 2026-10-06T15:35 REFUSED xauusd_asia_drift variant=xauusd_asia_drift@v1 search=S-0101: no finding: best sl_atr 3.0→4.0: d +0.02R < 0.10 p=0.124 (5 tried in the family)
-- 2026-10-06T15:35 SEARCH london_breakout_au variant=london_breakout_au@v1 search=S-0102: IS 2021-04-01..2024-09-30, OOS ..2026-04-01, 2 tracks
-- 2026-10-06T15:36 REFUSED london_breakout_au variant=london_breakout_au@v1 search=S-0102: no finding: best +adx_min: d +0.05R < 0.10 p=0.0251 (47 tried in the family)
-- 2026-10-06T16:49 SEARCH fx_ema_cross_daily_trend variant=fx_ema_cross_daily_trend@v1 search=S-0103: IS 2021-04-01..2024-09-30, OOS ..2026-04-01, 2 tracks
-- 2026-10-06T16:52 REFUSED fx_ema_cross_daily_trend variant=fx_ema_cross_daily_trend@v1 search=S-0103: no finding: best tp_atr 3.0→2.0: d +0.01R < 0.10 p=0.444 (9 tried in the family)
 - 2026-10-06T17:25 SEARCH index_orb variant=index_orb@v1 search=S-0104: IS 2021-04-01..2024-09-30, OOS ..2026-04-01, 1 tracks
 - 2026-10-06T17:25 REFUSED index_orb variant=index_orb@v1 search=S-0104: no finding: best min_bar_atr 0.05→0.2: d +0.09R < 0.10 p=0.34 (49 tried in the family)
 - 2026-10-06T17:25 SEARCH nas100_orb30_break variant=nas100_orb30_break@v1 search=S-0105: IS 2021-04-01..2024-09-30, OOS ..2026-04-01, 1 tracks
@@ -92,6 +87,11 @@ R per trade; d = the variant minus its parent on the same trades.
 - 2026-10-07T11:11 SEARCH ger40_orb variant=ger40_orb@v1 search=S-0115: IS 2021-04-01..2024-09-30, OOS ..2026-04-01, 1 tracks
 - 2026-10-07T11:11 REFUSED ger40_orb variant=ger40_orb@v1 search=S-0115: no finding: best min_bar_atr 0.05→0.15: trades 147 of 533 < 60% (14 tried in the family)
 - 2026-10-07T12:23 SEARCH supertrend_ema200_trend variant=supertrend_ema200_trend@v2 search=S-0116: IS 2021-04-01..2024-09-30, OOS ..2026-04-01, 4 tracks
+- 2026-10-07T12:23 REFUSED supertrend_ema200_trend variant=supertrend_ema200_trend@v2 search=S-0116: no finding: best st_len 10→20: d +0.05R < 0.10 p=0.0424 (16 tried in the family)
+- 2026-10-07T12:23 SEARCH supertrend_ema200_trend variant=supertrend_ema200_trend@v2 search=S-0117 symbol=BTCUSD: specialize on BTCUSD (254 parent trades), 2 tracks
+- 2026-10-07T12:23 REFUSED supertrend_ema200_trend variant=supertrend_ema200_trend@v2 search=S-0117 symbol=BTCUSD: no finding: best st_len 10→20: d +0.06R < 0.10 p=0.125 (20 tried in the family)
+- 2026-10-07T12:23 SEARCH supertrend_ema200_trend variant=supertrend_ema200_trend@v2 search=S-0118 symbol=XAUUSD: specialize on XAUUSD (251 parent trades), 2 tracks
+- 2026-10-07T12:23 REFUSED supertrend_ema200_trend variant=supertrend_ema200_trend@v2 search=S-0118 symbol=XAUUSD: no finding: best st_mult 3.0→5.0: d +0.04R < 0.10 p=0.361 (24 tried in the family)
 
 ## Out of sample
 
@@ -109,14 +109,10 @@ The search's choice redone on every split of the window into N groups with K tes
 
 no search has reached CPCV yet
 
-## Candidates of the latest search (S-0115)
+## Candidates of the latest search (S-0118)
 
-registry rows: screened 9, candidate 5; the first in order:
-- X-01080 screened min_bar_atr 0.05→0.075: d +0.091, p 0.094
-- X-01081 screened rr 10→3: d +0.079, p 0.18
-- X-01082 screened min_bar_atr 0.05→0.025: d +0.067, p 0.24
-- X-01083 screened rr 10→2: d +0.040, p 0.34
-- X-01084 screened min_bar_atr 0.05→0.0: d +0.031, p 0.38
-- X-01085 screened +gap_small: d +0.028, p 0.46
-- X-01086 screened range_minutes 5→15: d +0.022, p 0.43
-- X-01087 screened +with_prev_day_l: d +0.007, p 0.45
+registry rows: candidate 4; the first in order:
+- X-01102 candidate st_mult 3.0→2.0: n 421, d -0.054, p 0.84
+- X-01103 candidate st_mult 3.0→4.0: n 191, d -0.085, p 0.88
+- X-01104 candidate st_mult 3.0→5.0: n 139, d +0.045, p 0.36
+- X-01105 candidate st_len 10→20: n 255, d +0.044, p 0.072

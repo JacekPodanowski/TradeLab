@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** running `explore-20261007-1203` since 2026-10-07T12:04:15Z
+**Agent:** idle
 
 | topic | state |
 |---|---|
@@ -14,4 +14,4 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `slow-fx-carry-trend-gold-swing-rules` | result in research/inbox/free/slow-fx-carry-trend-gold-swing-rules.md (2026-10-07) · 9 searches of about 12 |
 | `nasdaq-open-slippage-evidence` | result in research/inbox/free/nasdaq-open-slippage-evidence.md (2026-10-07) · 9 searches of about 10 |
 | `placebo-and-edge-or-luck-tests-in-practice` | result in research/inbox/free/placebo-and-edge-or-luck-tests-in-practice.md (2026-10-07) · 12 searches of about 12 |
-| `explore-20261007-1203` | running |
+| `explore-20261007-1203` | result in research/inbox/free/explore-20261007-1203.md (2026-10-07) · 12 searches of about 15 |
