@@ -12,8 +12,12 @@ after a crash) adds the new days and never removes old ones. The broker has M1 f
 2014 (NAS100) and 2017 (BTCUSD, XTIUSD); we keep from 2016 (owner, 2026-09-29: about 10 years is enough). The 10
 years are downloaded already; the research worker's hourly top-up keeps them current, so this is for a new symbol.
 
-Gentle, because the Trader trades on the same broker connection (research/DATA_SOURCES.md): one worker by default,
-5 days per request, a 1-second pause after each (cTrader allows 5 history requests a second per connection). When
+Gentle, because the Trader trades on the same broker connection (research/DATA_SOURCES.md): three workers by default
+(three symbols at once, about 3 requests a second; owner, 2026-10-07: measured without throttling), 5 days per
+request, a 1-second pause after each (cTrader allows 5 history requests a second per connection). Run it in its own
+container, so a restart of the research service doesn't end it:
+    docker compose run -d --rm --no-deps --name tradelab-history-download research python scripts/history_download.py --symbols ...
+ When
 the broker throttles us, the pause doubles for good and the request waits and retries; the cache is saved after
 every month. scripts/history_download_loop.sh restarts it if the process dies. Progress: --status.
 """
@@ -135,8 +139,9 @@ def main(argv=None) -> int:
     ap.add_argument("--from", dest="start", default="2016-01-01", help="first day (default 2016-01-01)")
     ap.add_argument("--symbols", nargs="*", help="default: every symbol in control/symbols.yaml")
     ap.add_argument("--log", help="also append the progress lines to this file")
-    ap.add_argument("--workers", type=int, default=1,
-                    help="symbols downloaded at once (default 1: the Trader trades on the same broker connection)")
+    ap.add_argument("--workers", type=int, default=3,
+                    help="symbols downloaded at once (default 3, ~3 requests a second, under cTrader's 5; the Trader "
+                         "trades on the same connection, so never more)")
     ap.add_argument("--status", action="store_true", help="show the progress and exit")
     ap.add_argument("--source", nargs="*", choices=["broker"], help=argparse.SUPPRESS)     # older loop scripts
     args = ap.parse_args(argv)

@@ -92,6 +92,10 @@ Only with new Lab results since your last run (0.3).
    - otherwise: `tradelab archive strategy|formation <name> --why "<the numbers>"`, and one line in
      `knowledge/failed.md` (what was claimed, what tested it, the numbers). If the numbers suggest a fix (one
      symbol or session clearly better, the inverse moving), add it to the line: the Inventor reads failed.md.
+2b. **A better version replaces the older one** (CLAUDE.md task F; owner, 2026-10-07): for every family trading on
+   the demo with a newer version: better on 3Y, 5Y and 10Y (≥ 100 trades each, a higher mean R a trade in all three
+   and a higher 10Y total) **and** its placebo and 3× slippage tests passed → `pin: [vNew], prune: [vOld]` in
+   control/portfolio.yaml, a line in the review. Don't ask: it's the rule. Not all of it → leave it under test.
 3. **Candidates' tests** (owner, 2026-10-06): a version profitable in every backfill period gets its placebo
    and 3× slippage jobs from the Lab by itself (`results/jobs/auto-placebo-*`, `auto-stress-*`; RESEARCH.md →
    Research jobs). When both answer for a version that doesn't trade yet: the placebo's p ≤ 0.05 on 5Y and 10Y

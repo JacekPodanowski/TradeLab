@@ -6,7 +6,7 @@ families:
   index_orb:         {enabled: true}
   tsmom_12m:         {enabled: false}    # under test (owner session 2026-10-06): 12-month momentum, monthly; tests K-trends-001, K-algo-006
   nas100_orb30_break: {enabled: false}   # under test (Manager 2026-10-06): 30-min ORB break, stop at the middle: index_orb made cost-robust
-  supertrend_ema200_trend: {enabled: true}    # on the demo (owner, 2026-10-06): positive 1Y-10Y, beats its placebo (p 0.03/0.001), survives 3x slippage only barely (BTCUSD H1 turns negative): the demo measures its real fills
+  supertrend_ema200_trend: {enabled: true, pin: [v2], prune: [v1]}    # on the demo (owner, 2026-10-06); v2 replaces v1 (owner, 2026-10-07: a better version is used instead): the H4 trend must agree, 10Y +0.09R/tr ±0.06 on 1,312 (v1 +0.04 ±0.05), above 0 from 3Y on, beats its placebo (p 0.011/0.001), 3x slippage 10Y +0.054
   fx_ema_cross_daily_trend: {enabled: false}   # restored: backtests only until the Manager enables it
   xauusd_asia_drift: {enabled: false}   # restored: backtests only until the Manager enables it
   supertrend_h4_diversified: {enabled: false}   # under test (Inventor 2026-10-07): supertrend_ema200_trend's rule on H4, 11 new symbols, out of sample
