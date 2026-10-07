@@ -94,3 +94,4 @@ def test_the_formations_page_says_what_happens_next():
     assert formation_next(_f(), "untested")[0] == "testing on more data"
     assert formation_next(_f(), "needs_more_data")[0] == "superseded by its wider test"
     assert formation_next(_f(), None)[0] == "no more data: strategy or archive"
+    assert formation_next(_f(), None, downloads=True)[0] == "more data after the downloads"
