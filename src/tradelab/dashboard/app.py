@@ -112,7 +112,8 @@ def create_app(settings: Settings | None = None, source=None) -> FastAPI:
                     "flags": source.flags(), "positions": source.positions()}
         if page == "strategies":
             from .api import strategy_rows
-            return {"rows": strategy_rows(source.families(), source.leaderboard(), source.backtests(), source.trading()),
+            traded = source.traded_versions() if hasattr(source, "traded_versions") else None
+            return {"rows": strategy_rows(source.families(), source.leaderboard(), source.backtests(), source.trading(), traded),
                     "periods": ["1Y", "3Y", "5Y", "10Y"]}
         if page == "trades":
             return {"options": source.trade_options(), "trades": source.trades(limit=TRADES_PAGE_LIMIT),

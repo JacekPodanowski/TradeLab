@@ -32,6 +32,30 @@ document.addEventListener("click", e => { const b = e.target.closest("[data-rang
    Swaps you cause (page switch, a button's result) cross-fade with a view transition; the 10 s / 60 s polls
    swap quietly so nothing flickers. Popover and drawer fade (and slide) in and out. */
 const calm = () => !document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* the Strategies page's version switch (owner, 2026-10-07): the filled chip is the version shown (at first the one
+   that trades); clicking another shows its status and results, counting to the new numbers; the choice survives the
+   live refresh (beforeNodeMorphed above); a family with one version has nothing to switch */
+const shownIn = cell => [...cell.children].find(x => x.classList.contains("vv") && getComputedStyle(x).display !== "none");
+const textsOf = el => { const out = [], w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  for (let n = w.nextNode(); n; n = w.nextNode()) if (n.nodeValue.trim()) out.push(n); return out; };
+main.addEventListener("click", e => {
+  const chip = e.target.closest(".srow .vchip[data-v]");
+  if (!chip) return;
+  e.preventDefault();                                          // the chip sits in <summary>: no open / close
+  const row = chip.closest(".srow"), v = chip.dataset.v;
+  if (row.dataset.sel === v || chip.parentElement.children.length < 2) return;   // shown already, or the only one
+  const cells = [...row.querySelectorAll(":scope > summary > span")].filter(c => c.querySelector(":scope > .vv"));
+  const before = cells.map(c => { const s = shownIn(c); return s ? textsOf(s).map(n => n.nodeValue) : []; });
+  row.dataset.sel = v; row.dataset.userSel = "1";
+  if (calm()) return;
+  cells.forEach((c, i) => {                                    // numbers count from the old version's, labels ease in
+    const s = shownIn(c);
+    if (!s) return;
+    const now = textsOf(s);
+    now.forEach((n, j) => { const from = before[i][j]; if (from !== undefined && from !== n.nodeValue) countTo(n, from, n.nodeValue); });
+    [...s.children].forEach(k => { k.classList.remove("vv-in"); void k.offsetWidth; k.classList.add("vv-in"); });
+  });
+});
 document.body.addEventListener("htmx:beforeSwap", e => {
   const elt = e.detail.elt; if (calm() || !elt.getAttribute || e.detail.target === drawerHost) return;
   if ((elt.getAttribute("hx-trigger") || "").includes("every")) return;
@@ -84,6 +108,9 @@ function morph(target, html, style) {
   const texts = [], added = [], charts = [];
   Idiomorph.morph(target, html, { morphStyle: style, ignoreActiveValue: true, callbacks: {
     beforeNodeMorphed(old, nu) {
+      if (old.nodeType === 1 && old.dataset && old.dataset.userSel && old.classList.contains("srow")) {
+        nu.dataset.sel = old.dataset.sel; nu.dataset.userSel = "1";       // the version the owner picked stays
+      }
       if (old.nodeType === 3) { if (old.nodeValue !== nu.nodeValue) texts.push([old, old.nodeValue, nu.nodeValue]); return true; }
       if (old.nodeType === 1 && old.hasAttribute("data-chart")) { // drawn here: keep the drawing unless its data changed
         const same = old.attributes.length === nu.attributes.length && [...nu.attributes].every(x => old.getAttribute(x.name) === x.value);

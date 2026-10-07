@@ -206,3 +206,15 @@ def test_a_new_strategy_reaches_the_open_strategies_page_on_its_next_refresh(mak
         "market: {symbols: [XAUUSD], timeframes: [H1]}\n", encoding="utf-8")
     again = c.get("/p/strategies", headers={"X-Live-Hash": h})
     assert again.status_code == 200 and "fresh" in again.text and "fresh" not in first.text
+
+
+def test_each_version_carries_its_own_status_and_results_for_the_version_switch():
+    from tradelab.dashboard.api import strategy_rows
+    fams = [{"id": "st", "versions": [{"v": "v1", "status": "champion"}, {"v": "v2", "status": "challenger"}]}]
+    board = [{"variant": "st@v1", "family": "st", "n": 10, "e": 0.2}, {"variant": "st@v2", "family": "st", "n": 4, "e": -0.1}]
+    bt = {"st@v1": {"3Y": {"r": 5.0, "trades": 100}}, "st@v2": {"3Y": {"r": 9.0, "trades": 120}}}
+    row = strategy_rows(fams, board, bt, {"st": True}, {"st": {"v2"}})[0]          # v1 pruned: v2 trades
+    v1, v2 = row["version_rows"]
+    assert (v1["state"], v2["state"]) == ("not traded", "trading")
+    assert v1["live"]["n"] == 10 and v2["bt"]["3Y"]["r"] == 9.0
+    assert strategy_rows(fams, board, bt, {"st": False})[0]["version_rows"][0]["state"] == "backtest only"

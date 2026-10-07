@@ -316,7 +316,20 @@ class AnalyzerSource:
         table is refreshed every few hours; a new or archived family shows at once)."""
         arch = self._archived()
         rows = [f for f in self._doc("families", []) if f.get("id") not in arch]
+        for f in rows:                                   # a version file the analyzer hasn't listed yet joins too
+            have = {v.get("v") for v in f.get("versions") or []}
+            for p in self._version_files(f.get("id", "")):
+                v = p.name.split(".")[0]
+                if v not in have:
+                    f["versions"] = [*(f.get("versions") or []), {"v": v, "status": "candidate"}]
         return rows + self._library_families({f.get("id") for f in rows} | arch)
+
+    def _version_files(self, family: str) -> list:
+        """strategies/<family>/vN.tsf.yaml, in version order."""
+        d = self.root / "strategies" / family
+        if not family or not d.is_dir():
+            return []
+        return sorted(d.glob("v*.tsf.yaml"), key=lambda p: int(re.sub(r"\D", "", p.name.split(".")[0]) or 0))
 
     def _library_families(self, skip: set) -> list[dict]:
         """strategies/<family>/vN.tsf.yaml the analyzer doesn't know yet, in the analyzer's row shape."""
@@ -325,7 +338,7 @@ class AnalyzerSource:
         trading = self.trading()
         out = []
         for d in sorted(sdir.iterdir() if sdir.is_dir() else []):
-            vers = sorted(d.glob("v*.tsf.yaml"), key=lambda p: int(re.sub(r"\D", "", p.name.split(".")[0]) or 0))
+            vers = self._version_files(d.name)
             if not d.is_dir() or d.name in skip or d.name.startswith("_") or d.name == "archive" or not vers:
                 continue
             try:
@@ -352,6 +365,22 @@ class AnalyzerSource:
         except Exception:                                # noqa: BLE001  the page shows "—" without it
             return {}
         return {r["row"]: r["periods"] for r in grid.get("rows", [])}
+
+    def traded_versions(self) -> dict:
+        """{family: {"v1", ...}}: the versions the Trader's bundle carries (an enabled family's files minus `prune`),
+        as node/bundle.py picks them."""
+        try:
+            import yaml
+            fams = (yaml.safe_load((self.root / "control" / "portfolio.yaml").read_text(encoding="utf-8")) or {}).get("families") or {}
+        except (OSError, ValueError):
+            return {}
+        out = {}
+        for fam, entry in fams.items():
+            entry = entry or {}
+            if entry.get("enabled", True) is not False:
+                pruned = set(entry.get("prune") or [])
+                out[fam] = {p.name.split(".")[0] for p in self._version_files(fam)} - pruned
+        return out
 
     def trading(self) -> dict:
         """{family: True (trades on the Trader) | False (backtests only)} from control/portfolio.yaml."""
@@ -459,9 +488,11 @@ def trade_detail(t: dict, bars_root: Path, before: int = 14, after: int = 8) -> 
             "sl": t.get("sl"), "tp": t.get("tp")}
 
 
-def strategy_rows(families: list[dict], board: list[dict], backtests: dict, trading: dict) -> list[dict]:
+def strategy_rows(families: list[dict], board: list[dict], backtests: dict, trading: dict,
+                  traded: dict | None = None) -> list[dict]:
     """The Strategies page: one row per family with its live results (all its versions' trades together), the
-    newest version's backtest per period, and per-version detail for the expanded view."""
+    newest version's backtest per period, and per-version detail for the expanded view and the version switch
+    (owner, 2026-10-07: clicking a version shows its results and its own status: trading, not traded, backtest only)."""
     out = []
     for f in families:
         fam = f["id"]
@@ -473,10 +504,15 @@ def strategy_rows(families: list[dict], board: list[dict], backtests: dict, trad
         for v in f.get("versions") or []:
             key = f"{fam}@{v['v']}"
             lv = next((x for x in live if x.get("variant") == key), None)
-            versions.append({**v, "key": key, "live": lv, "bt": backtests.get(key) or {}})
+            on = trading.get(fam) is True and (traded is None or fam not in traded or v["v"] in traded[fam])
+            state = "trading" if on else "not traded" if trading.get(fam) is True else "backtest only"
+            versions.append({**v, "key": key, "live": lv, "bt": backtests.get(key) or {}, "state": state})
         newest = next((x for x in reversed(versions) if x["bt"]), versions[-1] if versions else None)
+        # the version shown first (owner, 2026-10-07): the one that trades (the newest of them), else the newest tested
+        sel = next((x for x in reversed(versions) if x["state"] == "trading"), newest)
         out.append({**f, "trading": trading.get(fam), "live": {"n": n, "e": e, "win_rate": win},
-                    "bt": (newest or {}).get("bt") or {}, "bt_version": (newest or {}).get("v"), "version_rows": versions})
+                    "bt": (newest or {}).get("bt") or {}, "bt_version": (newest or {}).get("v"), "version_rows": versions,
+                    "sel": (sel or {}).get("v")})
     return sorted(out, key=lambda r: (r["trading"] is not True, -(((r["bt"].get("3Y") or {}).get("mean_r")) or -9)))
 
 
