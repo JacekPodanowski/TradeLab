@@ -232,6 +232,7 @@ tr.click[aria-selected="true"] td{background:var(--accent-dim)}
    the version shown has its own border made thicker (no second outline) */
 .srow .vchip.champion{background:none}
 .srow .vchip.on{background:var(--accent-dim);border-color:var(--accent-line);color:var(--text)}
+.srow .vchip.replaced{text-decoration:line-through;color:var(--faint)}  /* pruned in a trading family: replaced */
 .srow[data-sel="v1"] .vchip[data-v="v1"],.srow[data-sel="v2"] .vchip[data-v="v2"],.srow[data-sel="v3"] .vchip[data-v="v3"],.srow[data-sel="v4"] .vchip[data-v="v4"],.srow[data-sel="v5"] .vchip[data-v="v5"],.srow[data-sel="v6"] .vchip[data-v="v6"],.srow[data-sel="v7"] .vchip[data-v="v7"],.srow[data-sel="v8"] .vchip[data-v="v8"],.srow[data-sel="v9"] .vchip[data-v="v9"],.srow[data-sel="v10"] .vchip[data-v="v10"]{border-width:2px;padding:3px 7px;border-color:var(--accent);color:var(--text)}
 .srow .vchip[data-v]:only-child{cursor:default}  /* one version: it is the one shown */
 .chip.off{color:var(--muted);border-style:dashed}

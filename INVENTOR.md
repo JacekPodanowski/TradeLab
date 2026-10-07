@@ -69,6 +69,19 @@ carefully crafted, and passes all of these before you commit it:
 Four careful strategies beat ten sloppy ones: if a run can't reach 4 at this bar, build fewer and say why in the
 review. Then go on to your own directions in PLAN.md.
 
+**One change per version, on the parent's markets** (owner, 2026-10-07), so every result is clear and easy to read
+later:
+- **A version changes one thing** from its parent (a rule and its mirror on the other side count as one). Two ideas
+  are **two versions, each from the same parent** (v2 with change A, v3 with change B), never one version with both:
+  then nobody can tell which change helped or hurt (tsmom_12m v2 bundled a bitcoin fix with six new symbols, and its
+  worse numbers say nothing about either).
+- **A version trades its parent's symbols and timeframes**, so it compares like for like. New markets are a **new
+  family** built on the idea (supertrend_h4_diversified is the example), not a version.
+- **The limit gives way to this:** splitting changes into one-change versions may take a run past 10 new
+  strategies, and that is allowed. Never merge changes to stay under the limit.
+- `tradelab validate` warns (`W_ONE_CHANGE`, `W_SAME_MARKETS`) on a version that breaks either: fix it before you
+  commit.
+
 ## The rules of the playground
 
 What you build is free; **how we judge it is not.** These make a find real, so they never bend:
@@ -128,7 +141,7 @@ a version better, with why it worked (supertrend v2: the next timeframe up must 
 change on the other strategies first, and write each new version's `lineage.evidence.why` so its own entry can be
 written when it wins.
 Each run, take one of them, and over the runs all of them, a step further:
-- **variations:** a new version with one real change and its reason (exits, a filter, the session, the
+- **variations:** a new version with one real change and its reason, on the parent's markets (the rule above) (exits, a filter, the session, the
   timeframe), or a research job that sweeps one parameter (`control/jobs/`);
 - **other symbols and timeframes:** the same idea where it hasn't been tried (a new family, or an adjusted
   one for a group of symbols);

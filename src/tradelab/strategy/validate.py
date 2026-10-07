@@ -185,6 +185,7 @@ def _meta(rep, doc, path: Path, root):
         elif mid and mid != parent.split("@")[0] + "_inv":
             rep.add("E_SCHEMA", f"an inverted strategy's id must be <parent family>_inv: expected "
                                 f"{parent.split('@')[0]}_inv", "meta.id")
+    _one_change(rep, doc, mid, lin, origin, root)
     scope = meta.get("scope")
     first = str(meta.get("description") or "").strip().splitlines()[0] if meta.get("description") else ""
     if not isinstance(scope, dict) or scope.get("type") not in ("general", "adjusted"):
@@ -212,6 +213,34 @@ def _meta(rep, doc, path: Path, root):
             rep.add("E_SCOPE_SYMBOLS", f"an adjusted id must be <base>_<tag>: expected {want}", "meta.id")
         if af.get("group") and af["group"] not in groups(root):
             rep.add("E_SCOPE_SYMBOLS", f"unknown group {af['group']!r} (config/symbol_groups.yaml)", "meta.scope")
+
+
+def _one_change(rep, doc, mid, lin, origin, root) -> None:
+    """A hand-made version of a family (origin lab or human; owner, 2026-10-07): one real change, and the parent's
+    markets, so it compares like for like with its parent. Two ideas are two versions; new symbols or timeframes
+    are a new family. Warnings, so `tradelab validate` shows them before the file is committed."""
+    if origin not in ("lab", "human") or not isinstance(lin, dict):
+        return
+    parent = str(lin.get("parent") or "")
+    m = re.fullmatch(r"([a-z0-9_]+)@v(\d+)", parent)
+    if not m or m[1] != mid:                                     # a new family built on another one: free to differ
+        return
+    sides = re.compile(r"\b(long|short)\b")                     # a rule and its mirror on the other side: one change
+    ideas = {sides.sub("side", str((c or {}).get("path", c))) for c in lin.get("changes") or []}
+    if len(ideas) > 1:
+        rep.add("W_ONE_CHANGE", f"{len(ideas)} changes from {parent}: one version per change, each from the "
+                "same parent, so each one's effect can be measured (INVENTOR.md)", "meta.lineage.changes", level="warning")
+    pf = Path(root) / "strategies" / m[1] / f"v{m[2]}.tsf.yaml"
+    try:
+        pm = (yaml.safe_load(pf.read_text(encoding="utf-8")) or {}).get("market") or {}
+    except (OSError, yaml.YAMLError):
+        return
+    mine = doc.get("market") or {}
+    for key in ("symbols", "timeframes"):
+        if sorted(mine.get(key) or []) != sorted(pm.get(key) or []):
+            rep.add("W_SAME_MARKETS", f"market.{key} differ from {parent}'s: a version trades its parent's markets, so "
+                    "it compares like for like; new markets are a new family (INVENTOR.md)", f"market.{key}",
+                    level="warning")
 
 
 def _market(rep, doc, root, broker):

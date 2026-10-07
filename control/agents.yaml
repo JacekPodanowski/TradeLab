@@ -34,7 +34,8 @@ inventor:                          # invents strategies nobody publishes, develo
   max_runs_per_day: 2
   lands_on: main
   min_new_strategies_per_run: 4    # new families or versions with one real change (owner, 2026-10-07: speed research up)
-  max_new_strategies_per_run: 10   # each thought through: hypothesis and mechanism, not a repeat, costs, testable (INVENTOR.md)
+  max_new_strategies_per_run: 10   # each thought through: hypothesis and mechanism, not a repeat, costs, testable (INVENTOR.md);
+                                   # one change per version: splitting changes may go past 10 (owner, 2026-10-07)
   goal: "Phase 4: >= 5 proven strategies (aim 10) before the owner decides on live money"   # owner, 2026-10-06
   own_web_research: small          # a specific search of its own is fine; bigger: a topic with `for: inventor`
   may_do_without_asking:           # demo account only

@@ -194,3 +194,25 @@ def test_magic_numbers_unique():
         magic = zlib.crc32(key.encode()) & 0x7FFFFFFF
         assert magic not in seen, f"magic collision: {key} vs {seen[magic]}"
         seen[magic] = key
+
+
+def test_a_hand_made_version_has_one_change_on_its_parents_markets(tmp_path):
+    """INVENTOR.md (owner, 2026-10-07): two ideas are two versions; new markets are a new family."""
+    from tradelab.strategy.validate import validate_file
+    parent = yaml.safe_load((ROOT / "strategies" / "index_orb" / "v1.tsf.yaml").read_text(encoding="utf-8"))
+
+    def version(changes, symbols=None):
+        doc = yaml.safe_load(yaml.safe_dump(parent))
+        doc["meta"]["version"] = 9
+        doc["meta"]["lineage"] = {"parent": "index_orb@v1", "origin": "lab", "changes": changes}
+        if symbols:
+            doc["market"]["symbols"] = symbols
+        p = tmp_path / "strategies" / "index_orb" / "v9.tsf.yaml"
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(yaml.safe_dump(doc, sort_keys=False), encoding="utf-8")
+        return {i.code for i in validate_file(p, root=ROOT).issues}
+    mirror = [{"path": "open.long.trigger", "from": "a", "to": "b"}, {"path": "open.short.trigger", "from": "c", "to": "d"}]
+    assert not {"W_ONE_CHANGE", "W_SAME_MARKETS"} & version(mirror)               # a rule and its mirror: one change
+    two = [{"path": "filters.x", "from": "none", "to": "y"}, {"path": "close.stop_loss", "from": 1, "to": 2}]
+    assert "W_ONE_CHANGE" in version(two)
+    assert "W_SAME_MARKETS" in version(mirror[:1], symbols=["NAS100", "US500"])
