@@ -228,8 +228,11 @@ tr.click[aria-selected="true"] td{background:var(--accent-dim)}
 .srow .vv{display:none} .srow:not([data-sel]) .vv[data-v="d"]{display:contents}
 .srow[data-sel="v1"] .vv[data-v="v1"],.srow[data-sel="v2"] .vv[data-v="v2"],.srow[data-sel="v3"] .vv[data-v="v3"],.srow[data-sel="v4"] .vv[data-v="v4"],.srow[data-sel="v5"] .vv[data-v="v5"],.srow[data-sel="v6"] .vv[data-v="v6"],.srow[data-sel="v7"] .vv[data-v="v7"],.srow[data-sel="v8"] .vv[data-v="v8"],.srow[data-sel="v9"] .vv[data-v="v9"],.srow[data-sel="v10"] .vv[data-v="v10"]{display:contents}
 .srow .vchip[data-v]{cursor:pointer}
-.srow .vchip.champion{background:none}  /* in a strategy row the fill marks the version shown, not the champion */
-.srow[data-sel="v1"] .vchip[data-v="v1"],.srow[data-sel="v2"] .vchip[data-v="v2"],.srow[data-sel="v3"] .vchip[data-v="v3"],.srow[data-sel="v4"] .vchip[data-v="v4"],.srow[data-sel="v5"] .vchip[data-v="v5"],.srow[data-sel="v6"] .vchip[data-v="v6"],.srow[data-sel="v7"] .vchip[data-v="v7"],.srow[data-sel="v8"] .vchip[data-v="v8"],.srow[data-sel="v9"] .vchip[data-v="v9"],.srow[data-sel="v10"] .vchip[data-v="v10"]{background:var(--accent-dim);color:var(--text);transition:background .25s,color .25s}
+/* version chips in a strategy row (owner, 2026-10-07): filled orange = the version trades, plain = it doesn't;
+   the version shown has its own border made thicker (no second outline) */
+.srow .vchip.champion{background:none}
+.srow .vchip.on{background:var(--accent-dim);border-color:var(--accent-line);color:var(--text)}
+.srow[data-sel="v1"] .vchip[data-v="v1"],.srow[data-sel="v2"] .vchip[data-v="v2"],.srow[data-sel="v3"] .vchip[data-v="v3"],.srow[data-sel="v4"] .vchip[data-v="v4"],.srow[data-sel="v5"] .vchip[data-v="v5"],.srow[data-sel="v6"] .vchip[data-v="v6"],.srow[data-sel="v7"] .vchip[data-v="v7"],.srow[data-sel="v8"] .vchip[data-v="v8"],.srow[data-sel="v9"] .vchip[data-v="v9"],.srow[data-sel="v10"] .vchip[data-v="v10"]{border-width:2px;padding:3px 7px;border-color:var(--accent);color:var(--text)}
 .srow .vchip[data-v]:only-child{cursor:default}  /* one version: it is the one shown */
 .chip.off{color:var(--muted);border-style:dashed}
 .vv > .vv-in{animation:vvIn .35s ease} @keyframes vvIn{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
