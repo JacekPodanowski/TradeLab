@@ -435,6 +435,34 @@ def check_drafts(text: str, root: Path) -> str:
                       "Manager checks that (MANAGER.md task 4).", "", *lines]) + "\n"
 
 
+# ---------------- the idle topic (owner, 2026-10-07) ----------------
+# With nothing waiting in the queue and no agent running, the Lab queues the one idle topic as `explore-<time>`,
+# at most every EXPLORE_EVERY, so the agents never idle; the agent chooses the direction and the sources itself.
+# Its result is reviewed like any (research/inbox/free/).
+EXPLORE_EVERY = timedelta(minutes=10)
+EXPLORE_SEARCHES = 15
+IDLE_TOPIC = ("Search for the strategies we haven't tested yet: search in a random direction, search random "
+              "sources. Skip everything in known.md and brief/failed.md.")
+
+
+def _explore(root: Path, work: Path, st: dict, ledger: dict, now: datetime | None = None) -> str | None:
+    """Queue the idle topic when nothing waits and no agent runs (at most every EXPLORE_EVERY); its id or None."""
+    now = now or datetime.now(UTC)
+    if any((work / "queue").glob("*.md")) or st.get("running") or paused(work):
+        return None
+    until = st.get("limited_until")
+    if until and datetime.fromisoformat(until.replace("Z", "+00:00")) > now:
+        return None
+    last = max((v.get("at", "") for k, v in ledger.items() if k.startswith("explore-")), default="")
+    if last and now - datetime.fromisoformat(last.replace("Z", "+00:00")) < EXPLORE_EVERY:
+        return None
+    tid = f"explore-{now:%Y%m%d-%H%M}"
+    (work / "queue" / f"{tid}.md").write_text(_topic_md({"id": tid, "searches": EXPLORE_SEARCHES, "topic": IDLE_TOPIC}),
+                                              encoding="utf-8")
+    ledger[tid] = {"status": "queued", "at": now_iso()}
+    return tid
+
+
 ITEM = re.compile(r"^##\s*\d+\s*·\s*([A-Za-z-]+)\s*·\s*(.+?)\s*$")
 
 
@@ -515,6 +543,9 @@ def sync(root: Path, work: Path | None = None, data: Path | None = None, paused:
         q.write_text(_topic_md(t, pos), encoding="utf-8")
         ledger[tid] = {"status": "queued", "at": now_iso()}
         queued.append(tid)
+    explored = _explore(root, work, st, ledger)
+    if explored:
+        queued.append(explored)
     _write_if_changed(work / "known.md", _known_md(root))
     write_brief(root, work)
     ledger_p.parent.mkdir(parents=True, exist_ok=True)
@@ -536,7 +567,8 @@ def report(topics: list[dict], ledger: dict, st: dict) -> str:
     elif st.get("limited_until"):
         agent = f"free limit hit: waiting until {st['limited_until']}"
     rows = []
-    for t in topics:
+    explores = sorted(k for k in ledger if k.startswith("explore-"))[-5:]          # the latest explorations
+    for t in topics + [{"id": k} for k in explores]:
         tid = t["id"]
         s = (st.get("topics") or {}).get(tid, {})
         l = ledger.get(tid, {})

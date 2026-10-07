@@ -192,3 +192,22 @@ def test_the_draft_check_validates_formation_and_strategy_blocks():
     assert "`strategies/donchian_trend/v1.tsf.yaml`: valid (compiles)" in out
     assert "`formations/bad.yaml`: 1 error(s): missing name" in out
     assert hv.check_drafts("## 1 · LEAD · nothing to compile\n", root) == ""
+
+
+def test_an_empty_list_queues_the_idle_topic_at_most_every_ten_minutes(tmp_path):
+    from datetime import timedelta
+    root, work = _setup(tmp_path)
+    (work / "queue").mkdir()
+    ledger, st = {}, {}
+    (work / "queue" / "gold-asia.md").write_text("waiting")
+    assert hv._explore(root, work, st, ledger, NOW) is None                  # a topic waits: no exploring
+    (work / "queue" / "gold-asia.md").unlink()
+    assert hv._explore(root, work, {"running": "x"}, ledger, NOW) is None    # an agent runs
+    tid = hv._explore(root, work, st, ledger, NOW)
+    assert tid == "explore-20261003-1200" and ledger[tid]["status"] == "queued"
+    text = (work / "queue" / f"{tid}.md").read_text(encoding="utf-8")
+    assert "search in a random direction, search random sources" in text and "about 15 web searches" in text
+    (work / "queue" / f"{tid}.md").unlink()                                  # the agent took it
+    ledger[tid]["at"] = NOW.strftime("%Y-%m-%dT%H:%M:%SZ")
+    assert hv._explore(root, work, st, ledger, NOW + timedelta(minutes=5)) is None
+    assert hv._explore(root, work, st, ledger, NOW + timedelta(minutes=11)) == "explore-20261003-1211"

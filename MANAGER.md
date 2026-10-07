@@ -137,6 +137,16 @@ For each `research/inbox/free/<id>.md`, decide every item (CLAUDE.md task B):
 | a NOT-TO-TRADE item | one line in knowledge/failed.md (a claim the web already disproved), or drop it if we hold it already |
 | a repo answer (`repo-*`) | research/REPOS.md: its state; a `take` → PLAN.md → For the Inventor (it builds tools) |
 
+**A topic marked `for: owner`** (in research/topics.yaml, e.g. the broker research): besides the review, save its
+answer as a **For you** task in TODO.md (owner, 2026-10-07: so it doesn't get lost): `### <Title>` with the
+answer in a few lines (the ranking, the numbers that decide, what you recommend) and the inbox file's content kept
+in `research/owner/<id>.md` (the inbox file is deleted after review). A broker-costs answer also updates
+config/costs.yaml toward a conservative figure across the good brokers (never cheaper than the best broker's
+typical cost), each changed value with its source in a comment.
+
+**`explore-*` results** come from the Lab's idle topic (queued when the list is empty): review them
+like any; there is no topic line to remove.
+
 **Prefer a formation to a strategy** when the source gives a pattern but no exact exits: it is the cheaper test.
 Then delete the inbox file and remove its topic from `research/topics.yaml`. Ask of every kept item whether it
 changes a strategy we run; if it might, one line in PLAN.md → For the Inventor.

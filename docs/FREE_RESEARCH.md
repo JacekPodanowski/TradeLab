@@ -37,6 +37,10 @@ For the Manager and every agent session the WebHarvester is a **black box**: nev
    `brief/` (refreshed), `known.md` (our strategies, formations, archived ones, leads
    and drops: what the agents skip), `results/HARVESTER.md`. The Lab publishes `research/inbox/` with its
    reports, so a cloud Manager sees the results too.
+2b. **The idle topic** (owner, 2026-10-07): with nothing waiting in the queue and no agent running, the sync queues
+   `explore-<date>-<time>` at most every 10 minutes, always the same topic: "Search for the strategies we haven't
+   tested yet: search in a random direction, search random sources" (the agent picks both; it skips known.md and
+   failed.md). The free agents never idle; HARVESTER.md lists the latest five.
 3. **The Manager** reviews each result like any inbox file (CLAUDE.md task B, MANAGER.md task 4: keep / merge /
    drop; a valid draft is reviewed against the item's rules, then kept: nothing enters testing without the
    Manager),
