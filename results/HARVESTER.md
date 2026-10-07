@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** running `explore-20261007-1304` since 2026-10-07T13:05:30Z
+**Agent:** idle
 
 | topic | state |
 |---|---|
@@ -16,4 +16,4 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `placebo-and-edge-or-luck-tests-in-practice` | result in research/inbox/free/placebo-and-edge-or-luck-tests-in-practice.md (2026-10-07) · 12 searches of about 12 |
 | `explore-20261007-1203` | result in research/inbox/free/explore-20261007-1203.md (2026-10-07) · 12 searches of about 15 |
 | `explore-20261007-1240` | result in research/inbox/free/explore-20261007-1240.md (2026-10-07) · 3 searches of about 15 |
-| `explore-20261007-1304` | running |
+| `explore-20261007-1304` | result in research/inbox/free/explore-20261007-1304.md (2026-10-07) · 15 searches of about 15 |
