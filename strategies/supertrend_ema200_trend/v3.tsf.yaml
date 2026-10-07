@@ -1,0 +1,81 @@
+tsf: "1.1"
+
+meta:
+  id: supertrend_ema200_trend
+  version: 3
+  name: Supertrend flip in the EMA-200 trend, held until the H4 Supertrend flips back (H1 and H4)
+  author: inventor
+  created: 2026-10-07
+  scope: {type: general}
+  description: >
+    [GENERAL] Works on: BTCUSD, XAUUSD. On H1 and H4, go long when the Supertrend (10, 3) flips up while the
+    close is above the EMA 200 and the H4 Supertrend points up (short: the mirror); no target, the trade is held
+    until the H4 Supertrend flips back,
+    with a wide 5-ATR safety stop. Source: "Bitcoin SuperFlip" (TradingView, open source, BTCUSD 1H): its report
+    ran 2011-2026 with 107 trades, PF 2.45 and, unlike almost every other script on the site, a commission of
+    0.075% and one tick of slippage; the Supertrend length and factor are not stated on the page, so the usual
+    10 and 3 are used and tuned. Hypothesis: our supertrend_adx failed on short timeframes (-0.06R over 5,185
+    trades); a slow trend-follower on H1 and H4 trades ~10 times a year, so costs matter little and the few big
+    winners of a trending market (bitcoin, gold) can pay for many small losses. Tested by the backfill.
+  tags: [trend, supertrend, ema, btc, gold, h1, h4, tradingview, invented]
+  lineage:
+    parent: supertrend_ema200_trend@v2
+    origin: lab
+    changes:
+      - {path: close.exit_when.long, from: "st.dir == -1", to: "st.dir@H4 == -1"}
+      - {path: close.exit_when.short, from: "st.dir == 1", to: "st.dir@H4 == 1"}
+    evidence:
+      why: >
+        One real change (Inventor, 2026-10-07, 12:07 run): every trade is held until the H4 Supertrend flips back,
+        not the H1 one. v2 (H1 flips only with the H4 trend) is the first version above 0 in every period (10Y +0.09R
+        ±0.06 on 1,312, placebo p 0.001), so the entry is right; the exit is the next question. Mechanism: an H1
+        flip back inside an intact H4 trend is a pullback, not the trend's end; v2 pays a round trip to leave and,
+        if the trend resumes, a worse price on the next H1 flip (or misses the leg). Holding to the H4 flip makes an
+        H1 entry an early entry into the H4 trend: fewer round trips, the fat right tail kept. The H4 track is
+        unchanged (its own Supertrend already is the H4 one). Risk: deeper give-backs before the H4 flip, and the
+        5-ATR(H1) safety stop is hit more often. Proves: the H1 track's mean R per trade above v2's on 5Y and 10Y
+        (both symbols), the pooled interval still above 0; kills: H1 no better than v2's, or the pooled 5Y interval
+        touching 0.
+      is: {n: 1312, E: 0.087}
+
+market:
+  symbols: [BTCUSD, XAUUSD]
+  timeframes: [H1, H4]
+
+session:
+  timezone: UTC
+  days: [mon, tue, wed, thu, fri, sat, sun]
+  flatten: {before_weekend: false}
+  max_hold: "60d"
+
+params:
+  st_len: 10
+  st_mult: 3.0
+  sl_atr: 5.0
+
+indicators:
+  atr:   {fn: atr, length: 14}
+  st:    {fn: supertrend, length: $st_len, mult: $st_mult, tfs: [H1, H4]}
+  ema_t: {fn: ema, length: 200}
+
+open:
+  long:  {trigger: "st.dir == 1 and st.dir[1] == -1 and close > ema_t and st.dir@H4 == 1", order: {type: market}}
+  short: {trigger: "st.dir == -1 and st.dir[1] == 1 and close < ema_t and st.dir@H4 == -1", order: {type: market}}
+  max_per_day: 1
+  one_position: true
+
+close:
+  stop_loss: {atr: $sl_atr}
+  exit_when:
+    long:  st.dir@H4 == -1
+    short: st.dir@H4 == 1
+
+risk:
+  size: default
+
+evolution:
+  tune:
+    st_mult: {choices: [2.0, 3.0, 4.0, 5.0]}
+    st_len:  {choices: [10, 20]}
+  max_changes_per_version: 1
+  objective: expectancy_r

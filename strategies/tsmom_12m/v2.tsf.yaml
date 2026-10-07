@@ -1,0 +1,94 @@
+tsf: "1.1"
+
+meta:
+  id: tsmom_12m
+  version: 2
+  name: 12-month time-series momentum, monthly, on all 13 symbols (crypto on its UTC day)
+  author: inventor
+  created: 2026-10-07
+  scope: {type: general}
+  description: >
+    [GENERAL] Works on: XAUUSD, NAS100, EURUSD, GBPUSD, USDJPY, BTCUSD, XTIUSD, US500, GER40, XAGUSD, AUDUSD,
+    USDCAD, ETHUSD. On the last trading day of each month, go long when the close is above
+    the close 12 months (252 trading days) earlier, short when below; hold about four weeks, a 3-ATR daily stop.
+    Hypothesis: 1-12-month trends continue (time-series momentum: Moskowitz, Ooi & Pedersen 2012, J. Financial
+    Economics 104(2), 58 futures 1965-2009; Hurst, Ooi & Pedersen 2017, a century of evidence), and CTA returns
+    are mostly this signal. Low turnover: 12 trades a year a symbol, so spread costs barely matter; the swaps of
+    ~20 nights a trade are charged. Tests knowledge K-trends-001 and K-algo-006.
+  tags: [trend, momentum, monthly, low-turnover]
+  lineage:
+    parent: tsmom_12m@v1
+    origin: lab
+    changes:
+      - {path: overrides.BTCUSD/ETHUSD, from: "none: the 17:00 New York month-end bar", to: "the 20:00 UTC bar, a 365-day lookback"}
+      - {path: market.symbols, from: "7 symbols", to: "13: + US500, GER40, XAGUSD, AUDUSD, USDCAD, ETHUSD"}
+    evidence:
+      why: >
+        A fix and the universe the rule was written for (Inventor, 2026-10-07; the archive rule sent tsmom_12m to the
+        Inventor, PLAN.md For the Inventor). **v1 never traded BTCUSD**: 0 trades in every period
+        (results/data/backtests.csv), because bitcoin's day ends at 00:00 UTC, so no BTCUSD H4 bar closes at 17:00
+        New York and the month-end filter can't fire; its D1 bars also run 7 days a week, so 252 of them are 8
+        months, not 12. v2 gives the crypto symbols their own month-end bar (20:00 UTC, the last H4 close of the
+        UTC day before midnight) and a 365-day lookback. And it trades all 13 symbols: time-series momentum is a
+        diversified result (Moskowitz, Ooi & Pedersen 2012: 58 futures; one symbol's 12 trades a year never reach
+        100 trades in 3 years), and v1's 3Y had 207 trades on 6 symbols. Not a pick from the numbers: no symbol is
+        dropped (v1 loses on EURUSD and GBPUSD and earns on gold, oil and USDJPY: they stay). Proves: pooled 3Y
+        and 5Y intervals above 0 and the 10Y total positive; kills: 10Y still at or below 0 with the full universe
+        (then the 3Y/5Y gain is the 2020s' regime, and the family goes to the archive).
+      is: {n: 665, E: -0.00}
+
+market:
+  symbols: [XAUUSD, NAS100, EURUSD, GBPUSD, USDJPY, BTCUSD, XTIUSD, US500, GER40, XAGUSD, AUDUSD, USDCAD, ETHUSD]
+  timeframes: [H4]               # D1 can't be traded: the last H4 bar of the trading day (17:00 New York)
+  context_timeframes: [D1]
+
+session:
+  timezone: America/New_York
+  days: [mon, tue, wed, thu, fri, sat, sun]
+  flatten: {before_weekend: false}
+  max_hold: "27d"
+
+params:
+  lookback: 252
+  sl_atr: 3.0
+
+indicators:
+  atr_d: {fn: atr, length: 14, tf: D1}
+  day:   {fn: sma, length: 1, tf: D1}          # the daily close
+
+filters:
+  - {name: month_end, when: "trading_days_to_month_end() == 0 and time_is(\"17:00\")"}
+
+open:
+  long:  {trigger: "close > day[$lookback]", order: {type: market}}
+  short: {trigger: "close < day[$lookback]", order: {type: market}}
+  max_per_day: 1
+  one_position: true
+
+close:
+  stop_loss: {price: {long: "close - $sl_atr * atr_d", short: "close + $sl_atr * atr_d"}}
+
+risk:
+  size: default
+
+requirements:
+  history_bars: {D1: 380}          # 12 months of daily closes before the first decision (crypto: 365 days)
+
+evolution:
+  tune:
+    lookback: {choices: [63, 126, 252]}
+    sl_atr:   {min: 2.0, max: 5.0, step: 0.5}
+  max_changes_per_version: 1
+  objective: expectancy_r
+
+overrides:
+  BTCUSD:            # the UTC trading day: the last H4 close before midnight; 365 daily bars a year
+    session: {timezone: UTC}
+    params: {lookback: 365}
+    filters:
+      - {name: month_end, when: "trading_days_to_month_end() == 0 and time_is(\"20:00\")"}
+  ETHUSD:
+    session: {timezone: UTC}
+    params: {lookback: 365}
+    filters:
+      - {name: month_end, when: "trading_days_to_month_end() == 0 and time_is(\"20:00\")"}

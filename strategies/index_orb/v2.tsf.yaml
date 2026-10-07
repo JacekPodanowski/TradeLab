@@ -1,0 +1,94 @@
+tsf: "1.0"
+
+meta:
+  id: index_orb
+  version: 2
+  name: NY 5-Minute Opening Range Breakout, skipping the narrowest opening bars (indices)
+  author: inventor
+  created: 2026-10-07
+  scope: {type: general}
+  description: >
+    [GENERAL] Works on: NAS100, US30.
+    After the first 5-minute bar of the New York cash session, enter in the direction of
+    that bar (bullish -> long, bearish -> short). Stop beyond the opposite end of the bar,
+    target 10R, otherwise exit at the close. Based on Zarattini, Barbon & Aziz (2023). v2: no trade when the
+    opening bar's range is under 0.08 of the daily ATR.
+  tags: [breakout, orb, momentum, indices]
+  lineage:
+    parent: index_orb@v1
+    origin: lab
+    changes:
+      - {path: filters.orb_range, from: "none", to: "orb.size >= $min_range_atr * atr_d (0.08)"}
+    evidence:
+      why: >
+        One real change for cost robustness (Inventor, 2026-10-07; PLAN.md Inventions 3, Next improvements 3): v1 is
+        our proven edge (10Y +0.15R ±0.09 on 1,687, placebo p 0.001) but breaks even at ~2-3 points of slippage a
+        fill (jobs index-orb-slippage-*, audit A-25), and a 15/30-minute range didn't help. Why it is fragile: a
+        trade's risk is the opening bar's range while its costs are fixed in points, so on the narrowest bars
+        (a few points wide) the spread and slippage are a large share of 1R and a point of extra slippage moves
+        the result by a lot; those bars are also the opens with the least imbalance to carry. v2 skips a bar
+        under 0.08 of the daily ATR (~20-30 points on today's NAS100), capping costs at a small share of 1R.
+        Proves: v2's mean R per trade at 3x slippage (its auto stress job) above v1's (+0.02R at 2 points), with
+        its pooled 5Y and 10Y intervals above 0; kills: v2 no more robust than v1, or the filter costing more
+        than it saves (v2's 10Y mean below v1's). The evolver tries 0.05 and 0.12.
+      is: {n: 1687, E: 0.15}
+
+market:
+  symbols: [NAS100, US30]
+  timeframes: [M5]          # each one runs as its own track
+  context_timeframes: [D1]
+
+session:
+  timezone: America/New_York
+  entry_windows: [["09:35", "10:05"]]     # covers range_minutes 5/15/30; filter orb_now picks the bar
+  flatten: {at: "15:55", before_weekend: true}
+
+params:
+  rr: 10
+  range_minutes: 5
+  min_bar_atr: 0.05
+  gap_max_atr: 1.5
+  min_range_atr: 0.08
+
+indicators:
+  atr:   {fn: atr, length: 14}
+  atr_d: {fn: atr, length: 14, tf: D1}
+  orb:   {fn: session_range, start: "09:30", minutes: $range_minutes}
+  pd:    {fn: prev_day, rollover: "16:00"}
+
+filters:
+  - {name: orb_now,   when: orb.just_completed}
+  - {name: bar_body,  when: abs(orb.close - orb.open) > $min_bar_atr * atr_d}
+  - {name: orb_range, when: orb.size >= $min_range_atr * atr_d}
+
+open:
+  long:  {trigger: "orb.close > orb.open", order: {type: market}}
+  short: {trigger: "orb.close < orb.open", order: {type: market}}
+  max_per_day: 1
+  one_position: true
+
+close:
+  stop_loss:   {price: {long: orb.low, short: orb.high}, min_atr: 0.2, max_atr: 6.0}
+  take_profit: {r: $rr}
+
+risk:
+  size: default
+
+evolution:
+  tune:
+    rr:            {choices: [2, 3, 5, 10]}
+    range_minutes: {choices: [5, 15, 30]}
+    min_bar_atr:   {min: 0.0, max: 0.2, step: 0.025}
+    min_range_atr: {choices: [0.05, 0.08, 0.12]}
+  optional_filters:
+    - {name: gap_small, when: "abs(orb.open - pd.close) < $gap_max_atr * atr"}
+    - {name: with_prev_day_l, when: "orb.close > pd.close", side: long}
+    - {name: with_prev_day_s, when: "orb.close < pd.close", side: short}
+  max_changes_per_version: 2
+  objective: expectancy_r
+
+learn:
+  context:
+    orb_body_atr_d: abs(orb.close - orb.open) / atr_d
+    gap_atr: (orb.open - pd.close) / atr
+    orb_range_atr_d: orb.size / atr_d

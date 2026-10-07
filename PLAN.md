@@ -5,9 +5,9 @@ and built, and what waits for the Lab. The Manager (MANAGER.md) writes only its 
 Lab, the Research plan and For the Inventor. Kept short and current; finished items leave with one line in Done.
 
 **Goal:** strategies that make the most profit after costs, proven on our data (knowledge/README.md: Proven).
-**Phase 4 target (owner, 2026-10-06): ≥ 5 proven profitable strategies, aiming for 10, then live with real money (the owner decides). Score: 1 of 5 (index_orb: beats a random direction, p 0.001 on 10Y; cost-fragile: A-25).** Building strategies is the primary job; repos, research and app
+**Phase 4 target (owner, 2026-10-06): ≥ 5 proven profitable strategies, aiming for 10, then live with real money (the owner decides). Score: 2 of 5 (index_orb: beats a random direction, p 0.001 on 10Y; cost-fragile: A-25; supertrend_ema200_trend@v2 since 2026-10-07: interval above 0 on 3Y, 5Y and 10Y, placebo p 0.001; the holdout exam for both before real money).** Building strategies is the primary job; repos, research and app
 improvements feed it. Every Inventor run moves at least one invention forward (built, backfilled, read, fixed or dropped).
-**Where we stand (2026-10-06, evening):** one proven edge, index_orb (NAS100 opening-range breakout: +0.14 to
+**Where we stand (2026-10-07, 12:07):** **two proven edges.** New: **supertrend_ema200_trend@v2** (an H1 or H4 Supertrend flip with the EMA-200 and the H4 trend, held to the flip back; BTCUSD and XAUUSD): 3Y +0.11R ±0.08 on 471, 5Y +0.08 ±0.07 on 755, 10Y +0.09 ±0.06 on 1,312, beats a random direction (p 0.011 / 0.001), +0.05R at 3x slippage (10Y, the interval just touching 0); caveat: two symbols, the ones v1 was picked for (supertrend_h1_siblings and supertrend_h4_diversified test it out of sample). index_orb did not carry to US500 (10Y -0.08R) or GER40 (-0.02R): its edge is NAS100's alone so far. Then (2026-10-06, evening): one proven edge, index_orb (NAS100 opening-range breakout: +0.14 to
 +0.15R a trade on 5 and 10 years after costs; **its direction beats a random direction**, p 0.018 / 0.001), **but
 cost-fragile**: proven only below ~1-2 points of slippage a fill (audit A-25); the Trader's real fills decide (T-60).
 15 families and 45 formations failed and are archived (knowledge/failed.md). Under test: london_breakout_au
@@ -23,7 +23,8 @@ daily level broken on H4).
 One line a run, newest first, the 6 newest kept: `Manager|Inventor · <UTC time> · Lab online/offline · what was
 done, what it waits for`.
 
-- Inventor · 2026-10-07 12:07 UTC · Lab online (last `lab:` 10:49) · evolved supertrend (**v2: H1 flips only with the H4 Supertrend**), built 3 families out of sample by symbol (**supertrend_h4_diversified** on 11 symbols, **us500_orb**, **ger40_orb**), and the backfill now waits for a symbol's download. Waits for: their backfill (the new symbols once downloaded), d1_level_break_h4_wide.
+- Inventor · 2026-10-07 12:22 UTC · Lab online (last `lab:` 12:07) · read: **supertrend_ema200_trend@v2 meets Proven** (score 2 of 5), us500_orb and ger40_orb fail (index_orb's edge stays NAS100's). Built 5: **supertrend_ema200_trend@v3** (held to the H4 flip), **supertrend_h1_siblings** (XAGUSD, ETHUSD H1), **d1_breakout_55_h4** (13 symbols), **tsmom_12m@v2** (**v1 never traded BTCUSD**: a 17:00 New York filter on a UTC-day symbol; fixed, 13 symbols), **index_orb@v2** (skips opening bars under 0.08 daily ATR: cost robustness). Waits for: their backfill.
+- Inventor · 2026-10-07 11:04 UTC (the 12:07 slot, early) · Lab online (last `lab:` 10:49) · evolved supertrend (**v2: H1 flips only with the H4 Supertrend**), built 3 families out of sample by symbol (**supertrend_h4_diversified** on 11 symbols, **us500_orb**, **ger40_orb**), and the backfill now waits for a symbol's download. Waits for: their backfill (the new symbols once downloaded), d1_level_break_h4_wide.
 - Manager · 2026-10-07 06:07 UTC · Lab offline (last `lab:` 2026-10-06 21:52) · read the slippage jobs (**index_orb breaks even at about 2-3 points**: 10Y +0.02R at 2, −0.06R at 3; a 15/30-minute range doesn't fix it), reviewed the 7-file inbox (1 formation built, 6 files dropped, 2 failed.md lines), sent 4 topics, fixed the formation schema test for `widened`. Waits for: xauusd_us_to_asia_continuation's verdict, the 3 `_wide` retests (broker rate limit), new topics.
 - Inventor · 2026-10-06 ~21:00 UTC · Lab online (last `lab:` 20:40) · first run: levels v1 all failed (bounce,
   break of structure, filters, sr_trend_bounce), so built **double_bottom_measured** (Inventions 2) and 4 level
@@ -43,7 +44,6 @@ done, what it waits for`.
   **index_orb beats its random-direction placebo.** Archived 16 formations and 4 strategies; 9 rules to failed.md,
   K-gold-003 to the compendium (a proven negative). Next: the two new families' backfill, the 8 formations'
   study-4 verdicts, double_bottom_top as a strategy if its edge survives study 4.
-- 2026-10-06 ~06:30 UTC · owner session (not the routine) · **the free inbox read: 11 results** (repos, placebo, levels), sources checked (16 repos exist; Aliipou/backtest-audit has no licence). Built **the random-direction placebo** (audit A-26: `job: placebo`, `strategy.invert.flip`, `evidence.stats.direction_placebo`) and sent placebo-orb (index_orb, nas100_orb_retrace, 5Y/10Y) and placebo-others (6 families, 5Y). Built **xauusd_london_continuation** (Task 3; tsmom-backtest, MIT). Knowledge: K-gold-003/004 new, K-liquidity-002/004 sources, 3 archived formations' rules moved to failed.md. Audit A-27 (the evolver's search robustness). Next: the placebo answers (T-57), the new family's backfill.
 
 ## For the Inventor
 
@@ -54,14 +54,16 @@ finding that is a strategy idea), one line each; the Inventor removes what it to
 
 - 2026-10-06 · (owner session) **The archive rule sends you these** (owner: "the most professional way"; works now
   vs overall, INVENTOR.md task 1; 7 days each, then archived unless a new version or `# iterating`):
-  nas100_orb30_break (3Y +0.05R/tr on 694, 10Y -62.0R on 2,276), tsmom_12m (3Y +0.06R/tr on 207, 10Y -3.1R on
-  665); restored from the archive: fx_ema_cross_daily_trend (3Y +0.04R/tr, 10Y -22.6R on 981) and
+  nas100_orb30_break (3Y +0.05R/tr on 694, 10Y -62.0R on 2,276); restored from the archive: fx_ema_cross_daily_trend (3Y +0.04R/tr, 10Y -22.6R on 981) and
   xauusd_asia_drift (3Y +0.03R/tr, 10Y -148.2R on 2,576; beat its placebo, p 0.006). All four earn in recent
-  years and lost in the older ones: a new regime, or luck?
+  years and lost in the older ones: a new regime, or luck? (tsmom_12m taken 2026-10-07: v2, Inventions 8.)
 
 ## For the Manager
 
 Handoffs from the Inventor (a Manager task it saw undone), one line each; the Manager removes what it did.
+
+- 2026-10-07 (Inventor) · **supertrend_ema200_trend@v2 meets knowledge/README.md's Proven** (3Y, 5Y and 10Y intervals above 0, placebo p 0.001): the compendium's Proven gets its rule (a strategy rule, `Tested by: strategy supertrend_ema200_trend`); the holdout exam before real money. Whether v2 joins v1 on the demo is the owner's call.
+- 2026-10-07 (Inventor) · **us500_orb and ger40_orb are dead in my view** (US500 3Y -0.11R, 10Y -0.08R ±0.09; GER40 5Y -0.02, 10Y -0.02 after +0.04 on 3Y): no new version from me; archive them when the rule lists them (GER40 will show up as "works now, lost over 10Y": I don't take it). index_orb's rule in the compendium should say NAS100 only (gold, oil, bitcoin, US500 and GER40 opens all failed).
 
 ## Inventions
 
@@ -112,6 +114,15 @@ would prove or kill it, then `· <date>: <what was done, what's left>`. A family
    and 10Y; kills: no better. Waits for: its backfill (only a version proven on 10Y reaches the Trader). Next:
    index_orb (its placebo and stress are read: break-even ~2-3 points of slippage; a cost-robust change is the
    step: range_minutes 15/30 didn't fix it, so a stop beyond the range plus a buffer or a later, calmer entry).
+   · 2026-10-07 12:22 (Inventor): **v2 holds: proven** (3Y +0.11 ±0.08, 5Y +0.08 ±0.07, 10Y +0.09 ±0.06; H1 now
+   +0.06 to +0.10 a trade where v1's BTCUSD H1 was +0.02; placebo p 0.011 / 0.001; 3x slippage 10Y +0.05 ±0.06).
+   Built **supertrend_ema200_trend@v3**: every trade held to the **H4** flip back (one change: the exit). Why: an
+   H1 flip back inside an intact H4 trend is a pullback; v2 pays a round trip to leave and re-enters worse.
+   Proves: H1 above v2's on 5Y and 10Y, pooled still above 0; kills: no better, or 5Y touching 0.
+   Built **index_orb@v2**: skips an opening bar narrower than 0.08 of the daily ATR (one change). Why: risk = the
+   bar's range, costs are fixed points, so the narrowest bars carry the cost fragility (break-even ~2-3 points).
+   Proves: its 3x-slippage result above v1's with 5Y and 10Y above 0; kills: no more robust, or 10Y below v1's.
+   Waits for: both backfills (v3, v2), then their auto placebo and stress jobs.
 
 4. **supertrend_h4_diversified: time-series momentum on slow bars, across asset classes** (Inventor,
    2026-10-07). supertrend_ema200_trend's rule unchanged, H4 only, on the 11 symbols that never chose it (NAS100,
@@ -119,7 +130,9 @@ would prove or kill it, then `· <date>: <what was done, what's left>`. A family
    Pedersen 2012; Hurst, Ooi & Pedersen): hedgers and slow money adjust late and in steps; on H4 a round trip is a
    small share of a 5-ATR stop. Proves: pooled 3Y and 5Y above 0 on 100+ trades, then its placebo; kills: 5Y and
    10Y below 0 (the edge is only gold's and bitcoin's decade). · 2026-10-07: built, validated, enabled: false.
-   Waits for: the backfill (the 6 new symbols' cells wait for their downloads).
+   Waits for: the backfill (the 6 new symbols' cells wait for their downloads). · 2026-10-07 12:22: still no
+   cell done (BACKFILL.md: 1Y and 3Y "7/11 empty", the rest held); next run: if still empty while us500_orb's
+   US500 cells ran, find out why (a cell that errors is reset to empty with a reason in its state).
 5. **The cash-open auction beyond NAS100: us500_orb and ger40_orb** (Inventor, 2026-10-07). index_orb's rule
    unchanged on US500 (the same NY open: a replication out of sample, Zarattini et al. found it on SPY too) and at
    the Xetra open 09:00 Berlin on GER40 (its own opening auction; the CFD trades from early morning, so only the
@@ -128,11 +141,39 @@ would prove or kill it, then `· <date>: <what was done, what's left>`. A family
    xtiusd_pit_orb); if US500 fails too, the edge is NAS100's alone (and less likely real). GER40's costs are
    heavier (~2.4 points a round trip on a 20-40 point bar): the evolver's range_minutes 15/30 is its cost test.
    · 2026-10-07: built, validated, enabled: false. Waits for: US500 and GER40 downloads, then the backfill.
+   · 2026-10-07 12:22: **both dead.** us500_orb 1Y -0.12, 3Y -0.11 ±0.15, 5Y -0.03, 10Y -0.08 ±0.09 on 1,504;
+   ger40_orb 1Y +0.19, 3Y +0.04, 5Y -0.02, 10Y -0.02 ±0.09 on 1,522. The cash-open auction carries nowhere but
+   NAS100 (6 opens tried): index_orb stays a one-symbol result, so its evidence is the placebo and the 10Y, not
+   a mechanism shown elsewhere. No new versions; the Manager archives by the rule.
+6. **d1_breakout_55_h4: the multi-month extreme as the level that matters** (Inventor, 2026-10-07; the owner's
+   levels-and-trend direction). An H4 close beyond the 55-day high (low) → long (short), out at the 20-day
+   opposite extreme, a 2 x daily-ATR stop; all 13 symbols. Hypothesis: intraday levels are no edge (Inventions
+   1, failed.md), but slow trend is (supertrend v2, tsmom 5Y); the one level the whole market watches is the
+   multi-month extreme: shorts' stops and the trend-followers' entries sit beyond it, and the flows that make
+   the trend premium (hedgers, stops, CTAs, risk-parity rebalancing) are forced, so it isn't arbitraged away.
+   Not a repeat: donchian_trend was 20 bars on M30/H1, donchian20_breakout_continuation a 20-bar intraday
+   formation. Costs under 3% of the stop; swaps on month-long holds ~0.1-0.2R (charged). ~150 trades in 3Y.
+   Proves: pooled 3Y and 5Y above 0 on 100+ trades, 10Y agreeing, then its placebo; kills: 5Y and 10Y below 0.
+   · 2026-10-07: built, validated (signals checked on synthetic bars), enabled: false. Waits for: the backfill.
+7. **supertrend_h1_siblings: is supertrend v2 the asset class's edge or two symbols' luck?** (Inventor,
+   2026-10-07). v2's rule unchanged on H1 on XAGUSD and ETHUSD (silver and ether: the closest siblings of gold
+   and bitcoin; their H4 runs in supertrend_h4_diversified). Mechanism: precious metals and crypto trend in long
+   legs (late momentum money, hedgers and miners selling in steps). Costs ~2-7% of the 5-ATR(H1) stop. Proves:
+   pooled 3Y and 5Y above 0 on 100+ trades; kills: 5Y and 10Y below 0 (v2 stays a two-symbol result).
+   · 2026-10-07: built, validated, enabled: false. Waits for: XAGUSD and ETHUSD downloads, then the backfill.
+8. **tsmom_12m (sent by the archive rule, 7 days from 2026-10-06)** · 2026-10-07 (Inventor): **a broken test,
+   fixed**: v1 never traded BTCUSD (0 trades in every period): bitcoin's day ends at 00:00 UTC, so no H4 bar
+   closes at 17:00 New York and the month-end filter never fired; its 7-day weeks also made 252 daily bars 8
+   months. **v2**: crypto gets its own month-end bar (20:00 UTC) and a 365-day lookback, and the rule runs on all
+   13 symbols (time-series momentum is a diversified result; v1's 3Y had 207 trades on 6 symbols). No symbol
+   dropped (v1 loses on EURUSD and GBPUSD). Proves: pooled 3Y and 5Y above 0, 10Y positive; kills: 10Y still at
+   or below 0 → archive. Waits for: its backfill (the new version keeps the family meanwhile).
 
 ## Waiting for the Lab
 
-- **The Inventor's (2026-10-07):** supertrend_ema200_trend@v2's backfill; supertrend_h4_diversified, us500_orb,
-  ger40_orb's backfill (cells on US500, GER40, XAGUSD, AUDUSD, USDCAD, ETHUSD `held` until their downloads end).
+- **The Inventor's (2026-10-07, 12:22):** the backfill of supertrend_ema200_trend@v3, index_orb@v2, tsmom_12m@v2,
+  d1_breakout_55_h4, supertrend_h1_siblings, and supertrend_h4_diversified (none done yet); cells on the new
+  symbols `held` until their downloads end.
 - **xauusd_us_to_asia_continuation** (new 2026-10-07, XAUUSD and XAGUSD H1) → the Formationer's verdict; the 3 `_wide` formation retests (rate-limited) → rerun by themselves.
 
 - **The 8 formations re-tested under study 4** (sent 2026-10-06 evening: the inverse measured, ties on M1):
@@ -264,7 +305,7 @@ The Manager keeps the free agents' topics full (MANAGER.md task 5); the Inventor
    A hand v2 with only new optional filters would trade the same signals beside v1 once proven: give v2 one
    real change (or retire v1 with it). **The opening-range size filter** (free inbox 2026-10-05): an optional filter `orb.size` between two
    multiples of the daily ATR, thresholds from our own 20th/80th percentiles; goes in with index_orb's next
-   version (the evolver tries it). Distrust a gain that sits in one year. Untested idea (Wojtek0110's ES ORB repo,
+   version (the evolver tries it; 2026-10-07: its 0.08 daily-ATR floor is index_orb@v2's one change). Distrust a gain that sits in one year. Untested idea (Wojtek0110's ES ORB repo,
    2026-10-06): trade only when the premarket (03:00-09:29 ET) trend agrees with the bar.
 4. **A plain-MA control** beside every family's backfill (an untuned moving-average rule on the same track):
    a strategy that doesn't beat it has no edge of its own (free inbox; audit item when built).
