@@ -216,9 +216,11 @@ Inventor.)
    origin main`, push again. A test that fails: fix it or leave that change out, and say so.
 4. A notification to the owner's phone only for good news (as MANAGER.md 0.6): a family of yours whose interval
    stays above 0 on ≥ 100 trades after costs, or a formation of yours `confirmed`.
-5. **Improve yourself** (owner, 2026-10-07): last, think for a minute about how this run went: what slowed you,
-   what you would have needed, what in this prompt (INVENTOR.md) or the tools made you do the wrong thing or waste
-   time, and what change would make your next runs find profitable strategies faster. When you have a concrete
-   idea, write it as a short task in TODO.md → **For you**: `### Inventor's idea: <title>`, two or three lines:
-   the problem you saw (with the run's example), the change you propose (to the prompt or the app), and what it
-   would gain. One idea a run at most, only when it is worth the owner's time; the owner decides.
+5. **Improve yourself** (owner, 2026-10-07): last, think about how you and the app could do better. Both kinds
+   count, and the positive kind most: **new possibilities** (a capability, a tool, a data source, a way of working
+   or a kind of research that would let you find profitable strategies you can't reach today) as much as **fixes**
+   (what slowed you, misled you or wasted time in this prompt, INVENTOR.md, or in the tools). When you have a
+   concrete idea, write it in TODO.md → **For you** as `### Inventor's idea: <title>`, as long as it needs: what
+   you saw or what is possible (with this run's example), what you propose (to the prompt, the app or the
+   process), how it would work, and what it would gain for profit. Only ideas worth the owner's time; the owner
+   decides.
