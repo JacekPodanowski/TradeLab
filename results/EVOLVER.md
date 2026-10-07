@@ -4,7 +4,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 R per trade; d = the variant minus its parent on the same trades.
 
 - **waits:** no
-- **searching:** nothing
+- **searching:** S-0116 supertrend_ema200_trend@v2, stage candidates, since 2026-10-07T12:23, 4 backtests (1 from backfill cells), 16 queued
 
 ## Last search per family
 
@@ -62,7 +62,6 @@ R per trade; d = the variant minus its parent on the same trades.
 
 ## Last 30 events
 
-- 2026-10-06T15:35 SEARCH xauusd_asia_drift variant=xauusd_asia_drift@v1 search=S-0101: IS 2021-04-01..2024-09-30, OOS ..2026-04-01, 1 tracks
 - 2026-10-06T15:35 REFUSED xauusd_asia_drift variant=xauusd_asia_drift@v1 search=S-0101: no finding: best sl_atr 3.0→4.0: d +0.02R < 0.10 p=0.124 (5 tried in the family)
 - 2026-10-06T15:35 SEARCH london_breakout_au variant=london_breakout_au@v1 search=S-0102: IS 2021-04-01..2024-09-30, OOS ..2026-04-01, 2 tracks
 - 2026-10-06T15:36 REFUSED london_breakout_au variant=london_breakout_au@v1 search=S-0102: no finding: best +adx_min: d +0.05R < 0.10 p=0.0251 (47 tried in the family)
@@ -92,6 +91,7 @@ R per trade; d = the variant minus its parent on the same trades.
 - 2026-10-06T21:23 REFUSED supertrend_ema200_trend variant=supertrend_ema200_trend@v1 search=S-0114 symbol=BTCUSD: no finding: best st_mult 3.0→2.0: d +0.09R < 0.10 p=0.0562 (12 tried in the family)
 - 2026-10-07T11:11 SEARCH ger40_orb variant=ger40_orb@v1 search=S-0115: IS 2021-04-01..2024-09-30, OOS ..2026-04-01, 1 tracks
 - 2026-10-07T11:11 REFUSED ger40_orb variant=ger40_orb@v1 search=S-0115: no finding: best min_bar_atr 0.05→0.15: trades 147 of 533 < 60% (14 tried in the family)
+- 2026-10-07T12:23 SEARCH supertrend_ema200_trend variant=supertrend_ema200_trend@v2 search=S-0116: IS 2021-04-01..2024-09-30, OOS ..2026-04-01, 4 tracks
 
 ## Out of sample
 

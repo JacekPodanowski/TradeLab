@@ -1,5 +1,5 @@
-# BACKFILL  2026-10-07 12:07 UTC
-cells 132: done 116, empty 2, held 14
+# BACKFILL  2026-10-07 12:21 UTC
+cells 132: done 120, held 12
 engine: ready
 read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge shows only when the interval stays above 0; ! = data warning (below); 5Y/10Y run first where 3Y is promising or 1Y or 3Y is positive, the other tracks last in the Lab's free time (held = waiting for 3Y, or for its symbol's history to finish downloading); stale = done under an older cost model, running again under costs v2
 
@@ -11,7 +11,7 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | nas100_orb30_break@v1 | +8.9R 228tr (+0.04R/tr ±0.14) | +35.3R 694tr (+0.05R/tr ±0.08) | +71.5R 1155tr (+0.06R/tr ±0.06) | -62.0R 2276tr (-0.03R/tr ±0.04) |
 | supertrend_ema200_trend@v1 | +26.3R 223tr (+0.12R/tr ±0.12) | +56.7R 639tr (+0.09R/tr ±0.07) | +36.0R 1004tr (+0.04R/tr ±0.05) | +69.6R 1754tr (+0.04R/tr ±0.05) ! |
 | supertrend_ema200_trend@v2 | +28.7R 169tr (+0.17R/tr ±0.15) | +51.0R 471tr (+0.11R/tr ±0.08) | +57.9R 755tr (+0.08R/tr ±0.07) | +114.7R 1312tr (+0.09R/tr ±0.06) ! |
-| supertrend_h4_diversified@v1 | 7/11 empty | 7/11 empty | 7/11 held | 7/11 held ! |
+| supertrend_h4_diversified@v1 | 8/11 held | 8/11 held | 8/11 held | 8/11 held ! |
 | tsmom_12m@v1 | +12.8R 66tr (+0.19R/tr ±0.18) n<100 | +13.5R 207tr (+0.06R/tr ±0.11) | +27.9R 348tr (+0.08R/tr ±0.08) | -3.1R 665tr (-0.00R/tr ±0.06) ! |
 | us500_orb@v1 | -17.9R 151tr (-0.12R/tr ±0.23) | -50.1R 469tr (-0.11R/tr ±0.15) | -25.0R 784tr (-0.03R/tr ±0.13) | -114.5R 1504tr (-0.08R/tr ±0.09) |
 | xauusd_asia_drift@v1 | +25.2R 256tr (+0.10R/tr ±0.13) | +25.3R 771tr (+0.03R/tr ±0.07) | -10.1R 1286tr (-0.01R/tr ±0.05) | -148.2R 2576tr (-0.06R/tr ±0.04) |
