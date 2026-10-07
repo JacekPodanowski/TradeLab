@@ -55,8 +55,19 @@ Build a family (or several) on **support and resistance levels and trend analysi
   into a level; the same idea on slow timeframes (H4 with a D1 trend; slow strategies are as welcome as
   intraday ones).
 
-Make many: one idea can become several families, and a family several versions. **Up to 4 new families a run**
-(control/agents.yaml), each with its hypothesis. Then go on to your own directions in PLAN.md.
+Make many: one idea can become several families, and a family several versions. **At least 4 and at most 10 new
+strategies every run** (owner, 2026-10-07, to speed research up; control/agents.yaml): new families, or new
+versions with one real change, counted together. **Speed never replaces care:** each one is thought through and
+carefully crafted, and passes all of these before you commit it:
+- **a hypothesis with its mechanism** (who is forced to trade, when, why it isn't arbitraged away) and the
+  evidence it builds on (our numbers, a formation, a paper), written in PLAN.md → Inventions first;
+- **not a repeat:** checked against knowledge/failed.md and the archive, or it says plainly what is different;
+- **costs respected:** the target well above the round trip on every symbol it trades (config/costs.yaml), no
+  thin hours, the swap counted on holds over the rollover;
+- **testable:** symbols and timeframes where it can reach 100 trades in 3 years, `tradelab validate` clean, and
+  one sentence on what result would prove it and what would kill it.
+Four careful strategies beat ten sloppy ones: if a run can't reach 4 at this bar, build fewer and say why in the
+review. Then go on to your own directions in PLAN.md.
 
 ## The rules of the playground
 
@@ -130,8 +141,8 @@ variant counts in the ledger, like any other.
    Manager put in knowledge/ from the research.
 2. **Write the idea in PLAN.md → Inventions** before you build it: the hypothesis, the mechanism (who is
    forced to trade, why it isn't arbitraged away), the test, what would prove or kill it.
-3. **Build it:** a formation, a research job, or a family (up to 4 a run); any indicator, detector or tool it
-   needs (step 4). Validate.
+3. **Build it:** a formation, a research job, or a strategy (4 to 10 new strategies a run, each passing the bar
+   above); any indicator, detector or tool it needs (step 4). Validate.
 4. **Ask the web only for facts** (optional): a topic in `research/topics.yaml` for a fact or a mechanism your
    invention needs (when do the big fixes trade, how stops cluster, what a paper measured), with
    `for: inventor` in the topic. The Manager reviews the answer and puts what holds into knowledge/.

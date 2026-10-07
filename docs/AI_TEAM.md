@@ -11,7 +11,7 @@ Who does what on TradeLab's thinking side, and how the AI connects to the Lab. D
 | Who | Kind | Job |
 |---|---|---|
 | **Manager** | Claude Sonnet, effort high (medium later), twice a day | Keeps the app healthy: the owner's findings, health, the free agents' results turned into formations and strategies (**strips the rest**), archiving by the rules, the knowledge waiting room, topics, small TODO tasks |
-| **Inventor** | Claude Opus, effort high, twice a day | Invents strategy families from our data and tools (up to 4 a run), reads their results, develops the app as far as they need (detectors, the evolver, the Formationer, the tools audit), keeps PLAN.md |
+| **Inventor** | Claude Opus, effort high, twice a day | Invents strategy families from our data and tools (4 to 10 a run, each carefully crafted), reads their results, develops the app as far as they need (detectors, the evolver, the Formationer, the tools audit), keeps PLAN.md |
 | **Free research agents** (WebHarvester) | OpenCode free models, launched by the Lab one at a time ($0) | Research the topics (`research/topics.yaml`) on the web and write proposals, often with draft files that Python validates; the Lab brings them to `research/inbox/free/`. See only `brief/`. Never decide |
 | **Formationer** | Python tool in the Lab (not an agent) | Tests formations on 5 years of history and discovers new ones |
 | Analyzer | Python (Lab) | Statistics, reports, and where our own strategies win or lose |
@@ -58,7 +58,7 @@ data, tools and reasoning. **The app is its playground**: new detectors, researc
 statistics rules are what make a find real, so they never bend.
 
 **Tasks, each run:** read what its inventions brought back and decide the next step for each; invent (the
-hypothesis and mechanism first, in PLAN.md → Inventions), build up to 4 families a run plus formations and
+hypothesis and mechanism first, in PLAN.md → Inventions), build 4 to 10 new strategies a run (each passing INVENTOR.md's bar) plus formations and
 research jobs; develop whatever the inventions need (CLAUDE.md task G, the tools audit, the evolver, the
 Formationer); ask the free agents for facts (`for: inventor` topics). It doesn't do the Manager's tasks. First
 direction: a family on support levels and trend analysis.
