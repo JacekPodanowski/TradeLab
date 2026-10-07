@@ -1,0 +1,79 @@
+tsf: "1.0"
+
+meta:
+  id: ger40_orb
+  version: 1
+  name: Xetra 5-Minute Opening Range Breakout on the DAX
+  author: inventor
+  created: 2026-10-07
+  scope: {type: general}
+  description: >
+    [GENERAL] Works on: GER40. index_orb's rule at the Xetra open: after the first 5-minute bar of the Frankfurt
+    cash session (09:00-09:05 Berlin), enter in its direction, stop beyond its other end, target 10R, out at
+    17:25 (Xetra closes at 17:30).
+    Hypothesis (Inventor, 2026-10-07): index_orb's edge (NAS100 +0.15R a trade on 10Y, placebo p 0.001) comes
+    from the cash open's auction: the overnight orders and the day's institutional flow, executed in the first
+    minutes, keep pushing the same way. The DAX has its own cash open with its own auction (Xetra's opening
+    auction at 09:00), and the CFD trades from early morning, so the auction's imbalance shows in the first bar
+    after 09:00, not in the CFD's first bar of the day. If the mechanism is the cash open, it holds here; if it is
+    something about New York, it fails. Costs are heavier (spread 1.2, slippage 0.6 a point on a ~20-40 point
+    bar): the evolver may try range_minutes 15 and 30 (a wider stop). Proves: 3Y and 5Y intervals above 0 on 100+
+    trades, then its placebo; kills: 5Y and 10Y below 0 at every range length the evolver tries.
+  tags: [breakout, orb, momentum, indices, ger40, europe, invented]
+  lineage: {parent: null, origin: lab, changes: []}
+
+market:
+  symbols: [GER40]
+  timeframes: [M5]          # each one runs as its own track
+  context_timeframes: [D1]
+
+session:
+  timezone: Europe/Berlin
+  entry_windows: [["09:05", "09:35"]]     # covers range_minutes 5/15/30; filter orb_now picks the bar
+  flatten: {at: "17:25", before_weekend: true}
+
+params:
+  rr: 10
+  range_minutes: 5
+  min_bar_atr: 0.05
+  gap_max_atr: 1.5
+
+indicators:
+  atr:   {fn: atr, length: 14}
+  atr_d: {fn: atr, length: 14, tf: D1}
+  orb:   {fn: session_range, start: "09:00", minutes: $range_minutes}
+  pd:    {fn: prev_day, rollover: "17:30"}
+
+filters:
+  - {name: orb_now,   when: orb.just_completed}
+  - {name: bar_body,  when: abs(orb.close - orb.open) > $min_bar_atr * atr_d}
+
+open:
+  long:  {trigger: "orb.close > orb.open", order: {type: market}}
+  short: {trigger: "orb.close < orb.open", order: {type: market}}
+  max_per_day: 1
+  one_position: true
+
+close:
+  stop_loss:   {price: {long: orb.low, short: orb.high}, min_atr: 0.2, max_atr: 6.0}
+  take_profit: {r: $rr}
+
+risk:
+  size: default
+
+evolution:
+  tune:
+    rr:            {choices: [2, 3, 5, 10]}
+    range_minutes: {choices: [5, 15, 30]}
+    min_bar_atr:   {min: 0.0, max: 0.2, step: 0.025}
+  optional_filters:
+    - {name: gap_small, when: "abs(orb.open - pd.close) < $gap_max_atr * atr"}
+    - {name: with_prev_day_l, when: "orb.close > pd.close", side: long}
+    - {name: with_prev_day_s, when: "orb.close < pd.close", side: short}
+  max_changes_per_version: 2
+  objective: expectancy_r
+
+learn:
+  context:
+    orb_body_atr_d: abs(orb.close - orb.open) / atr_d
+    gap_atr: (orb.open - pd.close) / atr

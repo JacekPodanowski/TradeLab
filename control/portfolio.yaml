@@ -9,6 +9,9 @@ families:
   supertrend_ema200_trend: {enabled: true}    # on the demo (owner, 2026-10-06): positive 1Y-10Y, beats its placebo (p 0.03/0.001), survives 3x slippage only barely (BTCUSD H1 turns negative): the demo measures its real fills
   fx_ema_cross_daily_trend: {enabled: false}   # restored: backtests only until the Manager enables it
   xauusd_asia_drift: {enabled: false}   # restored: backtests only until the Manager enables it
+  supertrend_h4_diversified: {enabled: false}   # under test (Inventor 2026-10-07): supertrend_ema200_trend's rule on H4, 11 new symbols, out of sample
+  us500_orb: {enabled: false}   # under test (Inventor 2026-10-07): index_orb's rule unchanged on US500 (out of sample)
+  ger40_orb: {enabled: false}   # under test (Inventor 2026-10-07): index_orb's rule at the Xetra 09:00 open
 
 # Example of later entries written by the Manager:
 #  london_breakout: {enabled: true, pin: [v3], prune: [v2, v5], note: "v3 best E after costs"}

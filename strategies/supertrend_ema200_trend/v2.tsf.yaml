@@ -1,0 +1,78 @@
+tsf: "1.1"
+
+meta:
+  id: supertrend_ema200_trend
+  version: 2
+  name: Supertrend flip in the EMA-200 trend, held until the flip back (H1 and H4)
+  author: inventor
+  created: 2026-10-07
+  scope: {type: general}
+  description: >
+    [GENERAL] Works on: BTCUSD, XAUUSD. On H1 and H4, go long when the Supertrend (10, 3) flips up while the
+    close is above the EMA 200 (short: the mirror); no target, the trade is held until the Supertrend flips back,
+    with a wide 5-ATR safety stop. Source: "Bitcoin SuperFlip" (TradingView, open source, BTCUSD 1H): its report
+    ran 2011-2026 with 107 trades, PF 2.45 and, unlike almost every other script on the site, a commission of
+    0.075% and one tick of slippage; the Supertrend length and factor are not stated on the page, so the usual
+    10 and 3 are used and tuned. Hypothesis: our supertrend_adx failed on short timeframes (-0.06R over 5,185
+    trades); a slow trend-follower on H1 and H4 trades ~10 times a year, so costs matter little and the few big
+    winners of a trending market (bitcoin, gold) can pay for many small losses. Tested by the backfill.
+  tags: [trend, supertrend, ema, btc, gold, h1, h4, tradingview, invented]
+  lineage:
+    parent: supertrend_ema200_trend@v1
+    origin: lab
+    changes:
+      - {path: open.long.trigger, from: "st.dir == 1 and st.dir[1] == -1 and close > ema_t", to: "... and st.dir@H4 == 1"}
+      - {path: open.short.trigger, from: "st.dir == -1 and st.dir[1] == 1 and close < ema_t", to: "... and st.dir@H4 == -1"}
+    evidence:
+      why: >
+        One real change (Inventor, 2026-10-07): an H1 flip is taken only when the H4 Supertrend points the same way.
+        v1's direction is real (placebo p 0.001 on 10Y: the flipped trades lose -0.13R, the real ones earn +0.04R,
+        so the signal is worth ~0.17R before costs) but on H1 the costs eat most of it (BTCUSD H1 +0.02R at the
+        model's costs, -0.03R at 3x slippage) while H4 keeps +0.08 to +0.12R. Hypothesis: an H1 flip against the
+        H4 trend is a counter-trend wiggle that flips back within hours and pays the round trip for nothing; one
+        with the H4 trend is the start of the next leg. The H4 track is unchanged (its own Supertrend is the H4 one).
+        Not a pick from the numbers: no symbol or track is dropped. Proves: H1 (both symbols) above v1's H1 on 5Y
+        and 10Y, the pooled 5Y interval above 0; kills: H1 no better than v1's.
+      is: {n: 1754, E: 0.04}
+
+market:
+  symbols: [BTCUSD, XAUUSD]
+  timeframes: [H1, H4]
+
+session:
+  timezone: UTC
+  days: [mon, tue, wed, thu, fri, sat, sun]
+  flatten: {before_weekend: false}
+  max_hold: "60d"
+
+params:
+  st_len: 10
+  st_mult: 3.0
+  sl_atr: 5.0
+
+indicators:
+  atr:   {fn: atr, length: 14}
+  st:    {fn: supertrend, length: $st_len, mult: $st_mult, tfs: [H1, H4]}
+  ema_t: {fn: ema, length: 200}
+
+open:
+  long:  {trigger: "st.dir == 1 and st.dir[1] == -1 and close > ema_t and st.dir@H4 == 1", order: {type: market}}
+  short: {trigger: "st.dir == -1 and st.dir[1] == 1 and close < ema_t and st.dir@H4 == -1", order: {type: market}}
+  max_per_day: 1
+  one_position: true
+
+close:
+  stop_loss: {atr: $sl_atr}
+  exit_when:
+    long:  st.dir == -1
+    short: st.dir == 1
+
+risk:
+  size: default
+
+evolution:
+  tune:
+    st_mult: {choices: [2.0, 3.0, 4.0, 5.0]}
+    st_len:  {choices: [10, 20]}
+  max_changes_per_version: 1
+  objective: expectancy_r

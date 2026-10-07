@@ -501,3 +501,28 @@ def test_a_cell_runs_on_the_cached_bars_when_the_source_is_away(tmp_path):
     assert bf.run_cell(cell, threading.Event(), now=NOW) == "done"
     e = bf.state["cells"][cell.key]
     assert e["state"] == "done" and "ran on the cached bars" in e["cache_only"]
+
+
+def test_cells_wait_while_their_symbols_history_downloads(tmp_path):
+    import json
+    import os
+    import time
+    root = mini_repo(tmp_path)
+    (root / "strategies/alpha/v1.tsf.yaml").write_text(
+        "meta: {id: alpha, version: 1}\nmarket: {symbols: [EURUSD, US500], timeframes: [H1]}\n")
+    (root / "control").mkdir()
+    (root / "control/symbols.yaml").write_text("active: [EURUSD, US500]\n")
+    now = time.time()
+    for sym, ranges in (("EURUSD", [[1451606400, now]]), ("US500", [[now - 200 * 86400, now]])):
+        d = tmp_path / "data/bars/icmarkets" / sym / "M1"
+        d.mkdir(parents=True)
+        (d / "coverage.json").write_text(json.dumps(ranges))
+    bf = Backfill(root, tmp_path / "data", None)
+    cells = discover(root)
+    st = {c.symbol: bf.status(c, NOW) for c in cells if c.period == "1Y"}
+    assert st == {"EURUSD": "empty", "US500": "held"}                         # US500 is still downloading
+    assert {c.symbol for c in bf.queue(NOW, cells)} == {"EURUSD"}
+    old = now - 3 * 86400                                                     # the download stopped days ago
+    os.utime(tmp_path / "data/bars/icmarkets/US500/M1/coverage.json", (old, old))
+    bf._dl = (-1e18, frozenset())
+    assert bf.status(next(c for c in cells if c.symbol == "US500" and c.period == "1Y"), NOW) == "empty"

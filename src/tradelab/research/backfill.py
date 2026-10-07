@@ -2,7 +2,8 @@
 
 A cell = strategy version x symbol x timeframe x period (1Y, 3Y, 5Y, 10Y). Its state is one of
 empty, running, paused, done, failed, blocked, and for the long periods also held (waiting for the 3Y
-result). A done cell measured under an older cost model
+result); any cell is held while its symbol's M1 history is still downloading (a cell would fetch the missing years
+through the Trader, which the broker rate-limits: formations/widen.py `downloading`). A done cell measured under an older cost model
 (`costs_v` below the backtester's COSTS_V) is `stale`: it runs again on fresh dates, its old result file kept
 as `<name>.costs_v<N>.json` for comparison; a stale 3Y cell holds its 5Y/10Y cells until it is redone, and
 their place in the queue is decided again on the new result (`backfill.rerun_old_costs` in control/bot.yaml).
@@ -285,6 +286,7 @@ class Backfill:
         self.batch_cache = None                         # run_batch's bar cache in one process (tests); None = the Lab's
         self.state = self._load()
         self.code = code_commit(self.root)              # a cell that failed twice gets one more try on new code
+        self._dl: tuple[float, frozenset] = (-1e18, frozenset())
         for e in self.state["cells"].values():          # a batch cut off (a restart, new code): queued again
             if e.pop("batch", None) and e.get("state") == "running":
                 e.update(state="empty", period_start=None, period_end=None, checkpoint=0, engine_state=None)
@@ -326,7 +328,24 @@ class Backfill:
             s = "stale"
         if s in ("empty", "stale", "failed") and cell.period in LONG and self.gate(cell) == "held":
             return "held"
+        if s in ("empty", "stale", "failed") and cell.symbol in self.downloading():
+            return "held"
         return s
+
+    def downloading(self) -> frozenset:
+        """The active symbols whose M1 history is still downloading (formations/widen.py), looked up every 5 minutes:
+        their cells wait, so a new symbol's backfill starts on its full history, never through the Trader."""
+        import time
+        t, syms = self._dl
+        if time.monotonic() - t > 300:
+            from ..formations.widen import downloading
+            from ..symbols import active_symbols
+            try:                                        # no symbol policy (a test repo): nothing is downloading
+                syms = frozenset(downloading(self.root, self.data)) if active_symbols(self.root) else frozenset()
+            except OSError:
+                syms = frozenset()
+            self._dl = (time.monotonic(), syms)
+        return syms
 
     def gate(self, cell: Cell) -> str:
         """A 5Y/10Y cell may run once its track's 3Y cell is done under the current cost model ("held" before):
@@ -781,7 +800,7 @@ class Backfill:
                  f"read: `n<{MIN_TRADES}` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge "
                  "shows only when the interval stays above 0; ! = data warning (below); "
                  "5Y/10Y run first where 3Y is promising or 1Y or 3Y is positive, the other tracks last in the Lab's free "
-                 "time (held = waiting for 3Y); "
+                 "time (held = waiting for 3Y, or for its symbol's history to finish downloading); "
                  f"stale = done under an older cost model, running again under costs v{getattr(self.engine, 'costs_v', '?')}",
                  "", "| strategy | " + " | ".join(PERIODS) + " |", "|---|" + "---|" * len(PERIODS)]
         warnings = []
