@@ -244,7 +244,8 @@ def test_the_library_runs_on_synthetic_bars():
     eng = BackfillEngine()
     for p in sorted((ROOT / "strategies").glob("*/v*.tsf.yaml")):
         doc = load(p)
-        sym, tf = next((s, t) for s, t in tracks(doc) if s in ("EURUSD", "XAUUSD", "NAS100", "BTCUSD", "XTIUSD"))
+        trs = tracks(doc)                                    # a familiar symbol first, else its own first track
+        sym, tf = next(((s, t) for s, t in trs if s in ("EURUSD", "XAUUSD", "NAS100", "BTCUSD", "XTIUSD")), trs[0])
         base = synthetic.m1(sym, 45, 11, start=datetime(2026, 1, 5, tzinfo=UTC))
         m1 = [Bar(datetime.fromtimestamp(t, UTC), o, h, lo, c, v)
               for t, o, h, lo, c, v in zip(base.time, base.open, base.high, base.low, base.close, base.volume)]
