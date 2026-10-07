@@ -1,6 +1,6 @@
 # Formations: the Formationer's verdicts
 
-needs_more_data 10
+needs_more_data 11
 
 Excess = the claim's trade in R before costs vs the same trade on random bars at the same hour and volatility (study 3; a value marked ATR is from an older study, waiting for its re-test); q = Benjamini-Hochberg over every test ever run. Backtest = the claim as a trade after costs (a screen unless the excess passed FDR). Rules: src/tradelab/formations/run.py.
 
@@ -14,5 +14,6 @@ Excess = the claim's trade in R before costs vs the same trade on random bars at
 | [pwh_pwl_sweep_reversal_eurusd_wide](pwh_pwl_sweep_reversal_eurusd_wide.md) | needs_more_data | 1003 | +0.068 R | [+0.002, +0.133] | 0.3481 | -0.034R | inconclusive: excess +0.07 R, q 0.348; as a trade -0.03R after costs on 1773 |
 | [nas100_turn_of_month](nas100_turn_of_month.md) | needs_more_data | 108 | +0.062 R | [-0.036, +0.161] | 0.6537 | +0.039R | inconclusive: excess +0.06 R, q 0.654; as a trade +0.04R after costs on 109 |
 | [btc_20d_momentum_wide](btc_20d_momentum_wide.md) | needs_more_data | - | - | - | - | - | TraderError: HTTP 503: BLOCKED_PAYLOAD_TYPE: You are being rate limited |
-| [d1_level_break_h4_wide](d1_level_break_h4_wide.md) | needs_more_data | - | - | - | - | - | TraderError: HTTP 503: DISCONNECTED: broker not connected: BLOCKED_PAYLOAD_TYPE: You are being rate limited |
+| [d1_level_break_h4_wide](d1_level_break_h4_wide.md) | needs_more_data | - | - | - | - | - | TraderUnreachable: http://host.docker.internal:8787: Remote end closed connection without response |
 | [nas100_turn_of_month_wide](nas100_turn_of_month_wide.md) | needs_more_data | - | - | - | - | - | TraderError: HTTP 503: BLOCKED_PAYLOAD_TYPE: You are being rate limited |
+| [xauusd_us_to_asia_continuation](xauusd_us_to_asia_continuation.md) | needs_more_data | - | - | - | - | - | TraderError: HTTP 503: BLOCKED_PAYLOAD_TYPE: You are being rate limited |
