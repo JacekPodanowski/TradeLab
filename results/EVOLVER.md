@@ -54,6 +54,7 @@ R per trade; d = the variant minus its parent on the same trades.
 | supertrend_ema200_trend | supertrend_ema200_trend@v2 · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 | 2026-10-07T12:23 | refused | 0.01 | 20 | 1 | no finding: best st_len 10→20: d +0.05R < 0.10 p=0.0424 (16 tried in the family) |
 | supertrend_ema200_trend>BTCUSD | supertrend_ema200_trend@v2>BTCUSD · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 | 2026-10-07T12:23 | refused | 0.00 | 10 | 0 | no finding: best st_len 10→20: d +0.06R < 0.10 p=0.125 (20 tried in the family) |
 | supertrend_ema200_trend>XAUUSD | supertrend_ema200_trend@v2>XAUUSD · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 | 2026-10-07T12:23 | refused | 0.00 | 10 | 0 | no finding: best st_mult 3.0→5.0: d +0.04R < 0.10 p=0.361 (24 tried in the family) |
+| supertrend_h1_siblings | supertrend_h1_siblings@v1 · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 | 2026-10-07T12:35 | error | 0.01 | 1 | 1 | TraderError: HTTP 503: BLOCKED_PAYLOAD_TYPE: You are being rate limited |
 | tsmom_12m | tsmom_12m@v1 · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 | 2026-10-06T17:25 | refused | 0.00 | 84 | 0 | no finding: best sl_atr 3.0→2.5: d -0.02R < 0.10 p=0.676 (14 tried in the family) |
 | vwap_reversion | vwap_reversion@v1 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T12:42 | refused | 1.96 | 48 | 0 | no finding: best -XAUUSD (symbol): trades 552 of 1625 < 60% (37 tried in the family) |
 | vwap_reversion>NAS100 | vwap_reversion@v1>NAS100 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T20:37 | refused | 0.09 | 24 | 0 | no finding: best time_exit 2h→1h: d +0.01R < 0.10 p=0.268 (51 tried in the family) |
@@ -63,8 +64,6 @@ R per trade; d = the variant minus its parent on the same trades.
 
 ## Last 30 events
 
-- 2026-10-06T17:25 SEARCH nas100_orb30_break variant=nas100_orb30_break@v1 search=S-0105: IS 2021-04-01..2024-09-30, OOS ..2026-04-01, 1 tracks
-- 2026-10-06T17:25 REFUSED nas100_orb30_break variant=nas100_orb30_break@v1 search=S-0105: no finding: best min_range_atr 0.15→0.4: d +0.10R < 0.10 p=0.0804 (26 tried in the family)
 - 2026-10-06T17:25 SEARCH nas100_orb_retrace variant=nas100_orb_retrace@v1 search=S-0106: IS 2021-04-01..2024-09-30, OOS ..2026-04-01, 1 tracks
 - 2026-10-06T17:25 REFUSED nas100_orb_retrace variant=nas100_orb_retrace@v1 search=S-0106: no finding: best break_frac 0.25→0.0: p 0.136 > level 6.92e-05 (LORD++ test 30, 0 earlier discoveries) (30 tried in the family)
 - 2026-10-06T17:25 SEARCH nas100_overnight_drift variant=nas100_overnight_drift@v1 search=S-0107: IS 2021-04-01..2024-09-30, OOS ..2026-04-01, 1 tracks
@@ -93,6 +92,8 @@ R per trade; d = the variant minus its parent on the same trades.
 - 2026-10-07T12:23 REFUSED supertrend_ema200_trend variant=supertrend_ema200_trend@v2 search=S-0118 symbol=XAUUSD: no finding: best st_mult 3.0→5.0: d +0.04R < 0.10 p=0.361 (24 tried in the family)
 - 2026-10-07T12:31 SEARCH d1_breakout_55_h4 variant=d1_breakout_55_h4@v1 search=S-0119: IS 2021-04-01..2024-09-30, OOS ..2026-04-01, 13 tracks
 - 2026-10-07T12:32 REFUSED d1_breakout_55_h4 search=S-0119: TraderError: HTTP 503: BLOCKED_PAYLOAD_TYPE: You are being rate limited
+- 2026-10-07T12:35 SEARCH supertrend_h1_siblings variant=supertrend_h1_siblings@v1 search=S-0120: IS 2021-04-01..2024-09-30, OOS ..2026-04-01, 2 tracks
+- 2026-10-07T12:35 REFUSED supertrend_h1_siblings search=S-0120: TraderError: HTTP 503: BLOCKED_PAYLOAD_TYPE: You are being rate limited
 
 ## Out of sample
 
