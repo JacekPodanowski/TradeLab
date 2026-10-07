@@ -56,7 +56,7 @@ needs_owner:                       # for every agent
 free_research:                     # the WebHarvester: OpenCode's free models, launched by the Lab, not Claude ($0)
   runs_on: lab                     # the harvester service on the PC; nothing runs while the PC is off
   agents_at_once: 1                # one topic at a time, until the topics run out or the free limit
-  cooldown_after_limit_hours: 2    # two topics failing in a row = the free limit
+  cooldown_after_limit_hours: 1    # two failures in a row = the free limit? (owner, 2026-10-07: 1 h, was 2)
   topics: research/topics.yaml     # written by the Manager (the Inventor adds its questions)
   sees: research/brief/            # copied to WebHarvester/brief/ with failed.md, costs, vocabulary: nothing else of TradeLab
   results: research/inbox/free/    # reviewed by the Manager

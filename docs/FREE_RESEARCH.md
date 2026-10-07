@@ -29,7 +29,7 @@ For the Manager and every agent session the WebHarvester is a **black box**: nev
    (owner, 2026-10-07): the runner exits, Docker restarts the container with a fresh OpenCode, and the same topic
    runs again; its second failed hour → `failed/` (the Manager splits it into smaller topics, a new id each).
    **Two failures in a row = the free limit?** It waits
-   2 hours, then goes on. An empty queue: it looks again every minute. **While research is asleep** (the
+   1 hour (owner, 2026-10-07), then goes on. An empty queue: it looks again every minute. **While research is asleep** (the
    panel's Sleep, meditation) the Lab writes `paused` in the WebHarvester folder: no agent starts, a running one is
    stopped and its topic stays first in the queue, nothing counted (owner, 2026-10-06: Sleep stops the heavy work).
 2. **The research worker** (every 30 s, research ON or OFF; `research/harvester.py`): the `paused` flag (set

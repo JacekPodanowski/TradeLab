@@ -80,9 +80,9 @@ def test_two_failing_topics_in_a_row_mean_the_limit(tmp_path, monkeypatch):
     assert hv.step(work, models=["m1"], now=NOW) == "reset"              # the first failed hour: reset, same topic
     assert hv.step(work, models=["m1"], now=NOW) == "failed"             # its second: out to failed/
     assert len(list((work / "failed").glob("*.md"))) == 1
-    assert hv.read_state(work)["limited_until"] == "2026-10-03T14:00:00Z"   # two failures in a row: the free limit?
+    assert hv.read_state(work)["limited_until"] == "2026-10-03T13:00:00Z"   # two failures in a row: the free limit?
     assert hv.step(work, models=["m1"], now=NOW) == "limited"
-    later = datetime(2026, 10, 3, 14, 1, tzinfo=timezone.utc)
+    later = datetime(2026, 10, 3, 13, 1, tzinfo=timezone.utc)
     assert hv.step(work, models=["m1"], now=later) == "reset"            # then the next topic
 
 

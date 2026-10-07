@@ -42,7 +42,7 @@ UTC = timezone.utc
 RUN_TIMEOUT_S = 60 * 60          # one agent run (one model, so one run is the whole attempt)
 TOPIC_LIMIT_S = 60 * 60          # one attempt at a topic (owner, 2026-10-07: a topic stuck for 12 h cycling through the
                                  # free models was a bug); no result -> the container restarts and the topic runs again
-COOLDOWN = timedelta(hours=2)    # after the free limit
+COOLDOWN = timedelta(hours=1)    # after two failures in a row, the free limit? (owner, 2026-10-07: 1 h, was 2)
 MAX_TRIES = 2                    # failed hours before a topic counts as failed (the first resets the container)
 LIMIT_AFTER = 2                  # topics failing in a row = the limit
 IDLE_S = 60                      # an empty queue is looked at again after this
