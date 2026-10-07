@@ -10,6 +10,7 @@ R per trade; d = the variant minus its parent on the same trades.
 
 | family | key | at | outcome | hours | backtests | from cells | why |
 |---|---|---|---|---|---|---|---|
+| d1_breakout_55_h4 | d1_breakout_55_h4@v1 · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 | 2026-10-07T12:32 | error | 0.01 | 9 | 0 | TraderError: HTTP 503: BLOCKED_PAYLOAD_TYPE: You are being rate limited |
 | donchian_trend | donchian_trend@v1 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T13:00 | refused | 0.29 | 98 | 0 | no finding: best -XTIUSD (symbol): d +0.07R < 0.10 p=0.00164 (52 tried in the family) |
 | donchian_trend>BTCUSD | donchian_trend@v1>BTCUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T16:46 | refused | 0.12 | 32 | 0 | no finding: best adx_min 18→16: d +0.02R < 0.10 p=0.0975 (72 tried in the family) |
 | donchian_trend>XAUUSD | donchian_trend@v1>XAUUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T16:54 | refused | 0.12 | 32 | 0 | no finding: best +h4_trend_s: d +0.06R < 0.10 p=0.00262 (82 tried in the family) |
@@ -62,8 +63,6 @@ R per trade; d = the variant minus its parent on the same trades.
 
 ## Last 30 events
 
-- 2026-10-06T17:25 SEARCH index_orb variant=index_orb@v1 search=S-0104: IS 2021-04-01..2024-09-30, OOS ..2026-04-01, 1 tracks
-- 2026-10-06T17:25 REFUSED index_orb variant=index_orb@v1 search=S-0104: no finding: best min_bar_atr 0.05→0.2: d +0.09R < 0.10 p=0.34 (49 tried in the family)
 - 2026-10-06T17:25 SEARCH nas100_orb30_break variant=nas100_orb30_break@v1 search=S-0105: IS 2021-04-01..2024-09-30, OOS ..2026-04-01, 1 tracks
 - 2026-10-06T17:25 REFUSED nas100_orb30_break variant=nas100_orb30_break@v1 search=S-0105: no finding: best min_range_atr 0.15→0.4: d +0.10R < 0.10 p=0.0804 (26 tried in the family)
 - 2026-10-06T17:25 SEARCH nas100_orb_retrace variant=nas100_orb_retrace@v1 search=S-0106: IS 2021-04-01..2024-09-30, OOS ..2026-04-01, 1 tracks
@@ -92,6 +91,8 @@ R per trade; d = the variant minus its parent on the same trades.
 - 2026-10-07T12:23 REFUSED supertrend_ema200_trend variant=supertrend_ema200_trend@v2 search=S-0117 symbol=BTCUSD: no finding: best st_len 10→20: d +0.06R < 0.10 p=0.125 (20 tried in the family)
 - 2026-10-07T12:23 SEARCH supertrend_ema200_trend variant=supertrend_ema200_trend@v2 search=S-0118 symbol=XAUUSD: specialize on XAUUSD (251 parent trades), 2 tracks
 - 2026-10-07T12:23 REFUSED supertrend_ema200_trend variant=supertrend_ema200_trend@v2 search=S-0118 symbol=XAUUSD: no finding: best st_mult 3.0→5.0: d +0.04R < 0.10 p=0.361 (24 tried in the family)
+- 2026-10-07T12:31 SEARCH d1_breakout_55_h4 variant=d1_breakout_55_h4@v1 search=S-0119: IS 2021-04-01..2024-09-30, OOS ..2026-04-01, 13 tracks
+- 2026-10-07T12:32 REFUSED d1_breakout_55_h4 search=S-0119: TraderError: HTTP 503: BLOCKED_PAYLOAD_TYPE: You are being rate limited
 
 ## Out of sample
 

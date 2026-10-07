@@ -6,6 +6,27 @@ still under test wait in [under_test.md](under_test.md) (`tradelab knowledge che
 failed is one line each in [failed.md](failed.md): read it before you try an idea, so nothing is tried twice
 without a new reason.
 
+## Improvements that worked
+
+Every time a better version replaced the older one (CLAUDE.md task F: better on 3Y, 5Y and 10Y, its placebo and
+3× slippage tests passed), one entry: what changed, the numbers before and after (the analyzer's), and **why it
+worked**: the mechanism, so the next improvement builds on it (owner, 2026-10-07). Newest first. The Manager writes
+the entry when it switches versions; the Inventor reads this section before it evolves any strategy.
+
+#### supertrend_ema200_trend v2 over v1 · 2026-10-07
+- **What changed (one change):** an H1 Supertrend flip is taken only when the H4 Supertrend points the same way
+  (`... and st.dir@H4 == 1`, the mirror for shorts); the H4 track unchanged; no symbol or track dropped.
+- **Before → after (R a trade, after costs):** 3Y +0.09 ±0.07 → +0.11 ±0.08; 5Y +0.04 ±0.05 → +0.08 ±0.07; 10Y
+  +0.04 ±0.05 on 1,754 trades → +0.09 ±0.06 on 1,312 (10Y total +69.6R → +114.7R). v2's interval stays above 0
+  from 3Y on; v1's never did. Placebo p 0.011 (5Y) / 0.001 (10Y); at 3× slippage 10Y +0.054R.
+- **Why it worked:** the direction was already real (v1's flipped trades lost −0.13R a trade on 10Y), but on H1
+  most flips against the H4 trend are counter-trend wiggles that flip back within hours, so they pay the round
+  trip for nothing. Requiring the higher timeframe to agree removed ~440 trades that lost on balance (the 10Y
+  totals: −45R between them) and kept the starts of real legs. **Lesson:** a trend signal on a low timeframe gets
+  better when the next timeframe up must agree; fewer, larger trades also make the strategy less cost-sensitive.
+- **Built by:** the Inventor (its hypothesis in the version's `lineage.evidence`); switched by the owner's
+  decision, 2026-10-07.
+
 ## Proven
 
 ### K-trends-003 · The 5-minute opening-range breakout is real on US index ETFs, but thin after costs
