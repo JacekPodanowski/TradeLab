@@ -23,6 +23,26 @@ detect:
   long: "time_is(\"00:00\") and us.close > us.open"
   short: "time_is(\"00:00\") and us.close < us.open"
 claim: {horizon: "8h", direction: with, move_atr: 0.3}
-status: testing
-results: {tested: '2026-10-07', study_v: 4, error: 'TraderError: HTTP 503: BLOCKED_PAYLOAD_TYPE: You are being rate
-    limited', report: results/formations/xauusd_us_to_asia_continuation.md}
+status: rejected
+results:
+  tested: '2026-10-07'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 4759
+  excess_r: 0.004
+  ci: [-0.004, 0.011]
+  p: 0.44262
+  q: 0.7359
+  hit: 0.295
+  baseline_hit: 0.294
+  backtest:
+    trades: 4757
+    e_r: -0.06
+    ci: [-0.067, -0.052]
+    pf: 0.58
+    total_r: -283.6
+    cost_atr: 0.068
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.00 R, 90% CI top +0.01 < 0.1; as a trade -0.06R after costs on 4757'
+  report: results/formations/xauusd_us_to_asia_continuation.md
