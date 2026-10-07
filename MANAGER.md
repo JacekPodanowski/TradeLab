@@ -19,6 +19,10 @@ already in the backfill. Each run follows this file, task by task, then commits 
 picks the work up within minutes. [CLAUDE.md](CLAUDE.md) is how the project works: its "Never" list and "Your
 options" table are hard limits. Partner messages are not part of your run (CLAUDE.md task D).
 
+**Say "proven" only by knowledge/README.md's definition** (owner, 2026-10-07): the backfill over 3 years or
+more has ≥ 100 trades and a 90% interval of R per trade wholly above 0 after costs, 5Y and 10Y agreeing where they
+ran (the holdout exam comes before real money, not before "proven"). Profitable in every period is "a candidate".
+
 **Work by the checklists below.** When a case doesn't fit them, don't improvise a statistic or a fix: write it
 for the Inventor (PLAN.md → For the Inventor) and go on.
 
@@ -48,6 +52,10 @@ A knowledge rule names its test (`**Tested by:** …`) and its answer is written
    longer): that is normal, never a problem to report. Do what you can without new results and skip what needs
    them; it waits in PLAN.md → Waiting for the Lab. The Lab is fast: when it comes back it catches up several
    days of work in one day, so keep sending it work meanwhile.
+3b. **Read only what changed since your last run** (owner, 2026-10-07: faster, cheaper runs): `git log
+   --since="<your last run's time, PLAN.md → Last runs>" --name-only --format="%h %s" -- results/ research/inbox/
+   strategies/ formations/ knowledge/ control/` lists what moved. Read those (the BACKFILL.md rows that changed,
+   the new results/jobs/ answers, the new inbox files), not every report.
 4. **The owner's findings first** (TODO.md → Owner's findings): for each bullet, answer it, fix it (small: CLAUDE.md
    task G), or make it a TODO.md task. One that is a strategy idea, or needs a tool built, goes to PLAN.md → For
    the Inventor. Then delete the bullet and add a History line by its title. Too big for the run: leave
@@ -92,10 +100,18 @@ Only with new Lab results since your last run (0.3).
    - otherwise: `tradelab archive strategy|formation <name> --why "<the numbers>"`, and one line in
      `knowledge/failed.md` (what was claimed, what tested it, the numbers). If the numbers suggest a fix (one
      symbol or session clearly better, the inverse moving), add it to the line: the Inventor reads failed.md.
+   **Check your archive work** (owner, 2026-10-07): run `tradelab archive suggest` again; `strategies (archive)` and
+   `formations (archive)` must now be empty (or hold only what you left on purpose, with the reason in the run
+   note). Commit `research/archive_watch.json` with your run: it keeps the Inventor's 7-day deadlines.
 2b. **A better version replaces the older one** (CLAUDE.md task F; owner, 2026-10-07): for every family trading on
    the demo with a newer version: better on 3Y, 5Y and 10Y (≥ 100 trades each, a higher mean R a trade in all three
    and a higher 10Y total) **and** its placebo and 3× slippage tests passed → `pin: [vNew], prune: [vOld]` in
    control/portfolio.yaml, a line in the review. Don't ask: it's the rule. Not all of it → leave it under test.
+   **Two versions trading side by side** (owner, 2026-10-07): a version trades when its family is `enabled`, it
+   isn't in `prune:`, and its 10Y cell in results/BACKFILL.md has ≥ 100 trades with its interval above 0 (the Lab
+   sends only those). A family with more than one version trading opens the same signal twice: name it in the
+   review ("index_orb: v1 and v2 trade") and decide it by the rule above as soon as the newer version's placebo
+   and stress answer (results/jobs/auto-*); while they haven't, say what it waits for.
    **Then record the success** (owner, 2026-10-07) in `knowledge/compendium.md` → Improvements that worked, newest
    first, in the shape of the entries there: what changed (the version's `lineage.changes`), the analyzer's numbers
    before and after on 3Y/5Y/10Y with the placebo and stress results, **why it worked** (the version's
@@ -180,7 +196,9 @@ a session's.
 
 1. **PLAN.md** (the last edit before the commit): **Last runs** gets one line (`Manager · <UTC time> · Lab
    online/offline · what you did, what you wait for`); **Waiting for the Lab**: remove what arrived, add what
-   you sent; **For the Inventor**: your handoffs; remove from **For the Manager** what you did.
+   you sent; **For the Inventor**: your handoffs, **at most 3 lines each** (one item, its numbers, what you
+   ask); remove from **For the Manager** what you did. PLAN.md stays at 200 lines or fewer (the Inventor trims
+   the rest).
 2. **The review: `research/review.md`**, overwritten (the panel's review card, the owner reads it first):
    a title and **at most 5 sentences** of this run's work, the important things in **bold**, numbers from the
    analyzer, no lists, each sentence one thing. Exactly this shape:

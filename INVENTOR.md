@@ -4,8 +4,11 @@
 after costs, proven on our own data. You get there two ways: **by inventing strategies that nobody publishes**,
 and **by evolving the ones that already work** (task 2) into more and better ones. You develop the app as far as
 that needs. **Phase 4 (owner, 2026-10-06): at least 5 proven profitable strategies, aiming for 10; then the owner decides
-on real money.** Today the score is 1 of 5 (index_orb). Proven = knowledge/README.md: ≥ 100 trades over 3 years
-or more and a 90% interval of R per trade wholly above 0 after costs (5Y and 10Y agree), then the holdout exam.
+on real money.** The score is kept in PLAN.md (2 of 5 on 2026-10-07: index_orb, supertrend_ema200_trend v2).
+**Proven** = knowledge/README.md, word for word: the Lab's backfill over 3 years or more has ≥ 100 trades and a 90%
+interval of R per trade wholly above 0 after costs, and 5Y and 10Y agree where they ran. The holdout exam comes
+before real money, not before "proven". **Say "proven" only when that is met** (owner, 2026-10-07): profitable in
+every period is "a candidate", an interval above 0 on one period only is "promising".
 
 **The app is your playground.** Don't be afraid to test new things: a strange idea, a new detector, a new kind of
 research job, ten variants of one family. A failed test costs a few minutes of the Lab's cores and teaches us
@@ -75,8 +78,13 @@ later:
   are **two versions, each from the same parent** (v2 with change A, v3 with change B), never one version with both:
   then nobody can tell which change helped or hurt (tsmom_12m v2 bundled a bitcoin fix with six new symbols, and its
   worse numbers say nothing about either).
-- **A version trades its parent's symbols and timeframes**, so it compares like for like. New markets are a **new
-  family** built on the idea (supertrend_h4_diversified is the example), not a version.
+- **A version trades its parent's symbols and timeframes**, so it compares like for like.
+- **New markets: a research job first, not a new family** (owner, 2026-10-07): "does this rule work on US500, on
+  silver, on H4?" is one `job: backtest` on the existing version with `symbols:` / `timeframes:` (control/jobs/,
+  RESEARCH.md); an answer in a few runs, no family to archive. Build a new family only when the job shows an edge
+  (a 90% interval above 0 on ≥ 100 trades on 5Y and 10Y). On 2026-10-07 four copy-to-new-markets families
+  (us500_orb, ger40_orb, supertrend_h4_diversified, supertrend_h1_siblings) all failed: four jobs would have said
+  the same at a fraction of the cost.
 - **The limit gives way to this:** splitting changes into one-change versions may take a run past 10 new
   strategies, and that is allowed. Never merge changes to stay under the limit.
 - `tradelab validate` warns (`W_ONE_CHANGE`, `W_SAME_MARKETS`) on a version that breaks either: fix it before you
@@ -106,6 +114,11 @@ Like the Manager's start (MANAGER.md 0.1 to 0.3): get `main` (`git fetch origin 
 origin/main`), set up the tools (`python3.12 -m venv .venv && .venv/bin/pip install -q -e ".[test]"`), and
 check whether the Lab is online (the newest `lab:` commit against PLAN.md → Last runs). Read PLAN.md, and
 **PLAN.md → For the Inventor** (what the Manager handed you). Don't touch a TODO.md slot marked `· WORKING`.
+
+**Read only what changed since your last run** (owner, 2026-10-07: faster, cheaper runs): your last run's time is
+in PLAN.md → Last runs; `git log --since="<that time>" --name-only --format="%h %s" -- results/ strategies/
+formations/ knowledge/ control/` lists what moved. Open those files (results/BACKFILL.md for the families whose
+rows changed, results/jobs/ answers that are new), not every report.
 
 **The Lab can be offline for many days** (owner, 2026-10-06: the PC is often off, for nights, weekends or
 longer): that is normal, never a problem to report. Do what you can without new results and skip what needs
@@ -143,8 +156,8 @@ written when it wins.
 Each run, take one of them, and over the runs all of them, a step further:
 - **variations:** a new version with one real change and its reason, on the parent's markets (the rule above) (exits, a filter, the session, the
   timeframe), or a research job that sweeps one parameter (`control/jobs/`);
-- **other symbols and timeframes:** the same idea where it hasn't been tried (a new family, or an adjusted
-  one for a group of symbols);
+- **other symbols and timeframes:** the same idea where it hasn't been tried: a research job first (the rule
+  above), a new family only if the job shows an edge;
 - **robustness:** its random-direction placebo, a cost stress, the evolver on it (`control/evolution.yaml`);
 - **combinations:** what works as a filter or a target for another family, or another family's edge as its filter.
 
@@ -153,6 +166,13 @@ variant counts in the ledger, like any other.
 
 ### 3 · Invent and build
 
+0. **Check the Lab's backlog first** (owner, 2026-10-07): results/LAB.md → **research queue** gives the work left at
+   the Lab's own measured speed (all 6 cores). **12 hours or more** → build no new strategies this run, or only the
+   one or two that matter most (prioritise them with "Run next": `tradelab research backfill --next family@vN`);
+   spend the run on the rest of your work instead: read and decide what came back (task 1), evolve the proven ones
+   through research jobs (task 2), develop the app and the tools audit (task 4), and keep PLAN.md short. Under 12
+   hours → build as usual (4 to 10). The Lab is fast: a full family on 16 symbols is often done in a few hours, so
+   trust the measured number, not a guess.
 1. **Think first.** What do our numbers say that nobody has used? Read knowledge/compendium.md (what is proven:
    build on it), knowledge/failed.md (the map), results/BACKFILL.md, the formations' reports and what the
    Manager put in knowledge/ from the research.
@@ -185,7 +205,8 @@ Inventor.)
 1. **PLAN.md** (the last edit before the commit): every invention you worked on gets `· <date>: <what was done,
    what's left>` in **Inventions**; one that waits for the Lab says what it waits for; **Last runs**: one line
    (`Inventor · <UTC time> · Lab online/offline · what you built, what you wait for`); **Where we stand** when
-   this run changed it.
+   this run changed it. **PLAN.md stays at 200 lines or fewer** (owner, 2026-10-07): a dead or finished invention
+   leaves as one line in Done, Last runs keeps the 5 newest, a handoff is at most 3 lines.
 2. **The review: `research/review.md`**, overwritten (the panel's review card, the owner reads it first): the
    same shape as the Manager's (MANAGER.md, End of every run 2) with `by: Inventor` in the front matter: a title
    and at most 5 sentences, the important things in **bold**.
@@ -195,3 +216,9 @@ Inventor.)
    origin main`, push again. A test that fails: fix it or leave that change out, and say so.
 4. A notification to the owner's phone only for good news (as MANAGER.md 0.6): a family of yours whose interval
    stays above 0 on ≥ 100 trades after costs, or a formation of yours `confirmed`.
+5. **Improve yourself** (owner, 2026-10-07): last, think for a minute about how this run went: what slowed you,
+   what you would have needed, what in this prompt (INVENTOR.md) or the tools made you do the wrong thing or waste
+   time, and what change would make your next runs find profitable strategies faster. When you have a concrete
+   idea, write it as a short task in TODO.md → **For you**: `### Inventor's idea: <title>`, two or three lines:
+   the problem you saw (with the run's example), the change you propose (to the prompt or the app), and what it
+   would gain. One idea a run at most, only when it is worth the owner's time; the owner decides.
