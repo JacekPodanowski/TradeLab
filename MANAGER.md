@@ -96,6 +96,11 @@ Only with new Lab results since your last run (0.3).
    the demo with a newer version: better on 3Y, 5Y and 10Y (≥ 100 trades each, a higher mean R a trade in all three
    and a higher 10Y total) **and** its placebo and 3× slippage tests passed → `pin: [vNew], prune: [vOld]` in
    control/portfolio.yaml, a line in the review. Don't ask: it's the rule. Not all of it → leave it under test.
+   **Then record the success** (owner, 2026-10-07) in `knowledge/compendium.md` → Improvements that worked, newest
+   first, in the shape of the entries there: what changed (the version's `lineage.changes`), the analyzer's numbers
+   before and after on 3Y/5Y/10Y with the placebo and stress results, **why it worked** (the version's
+   `lineage.evidence.why` and PLAN.md's Inventions line, checked against the numbers: which trades the change
+   removed or added), and the lesson for the next improvement. Never your own arithmetic on raw trades.
 3. **Candidates' tests** (owner, 2026-10-06): a version profitable in every backfill period gets its placebo
    and 3× slippage jobs from the Lab by itself (`results/jobs/auto-placebo-*`, `auto-stress-*`; RESEARCH.md →
    Research jobs). When both answer for a version that doesn't trade yet: the placebo's p ≤ 0.05 on 5Y and 10Y

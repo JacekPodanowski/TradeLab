@@ -123,6 +123,10 @@ A strategy **works** (owner, 2026-10-06) when it is profitable in **every backfi
 are our best material: an edge that has held for ten years is worth more variants than a new idea. On
 2026-10-06 that is index_orb and supertrend_ema200_trend (whose 5Y and 10Y intervals still touch 0). The Lab
 gives every such version its placebo and 3× slippage tests by itself (results/jobs/auto-*): read them first.
+**Read knowledge/compendium.md → Improvements that worked before you change any strategy:** every change that made
+a version better, with why it worked (supertrend v2: the next timeframe up must agree). Try a proven kind of
+change on the other strategies first, and write each new version's `lineage.evidence.why` so its own entry can be
+written when it wins.
 Each run, take one of them, and over the runs all of them, a step further:
 - **variations:** a new version with one real change and its reason (exits, a filter, the session, the
   timeframe), or a research job that sweeps one parameter (`control/jobs/`);
