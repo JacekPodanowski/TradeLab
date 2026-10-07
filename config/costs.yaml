@@ -41,3 +41,11 @@ symbols:
   XAGUSD: {spread: 0.025,   commission: 0.0014,  slippage: 0.015,   swap: {long: -0.008, short: 0.0, triple: wed}}
   AUDUSD: {spread: 0.00002, commission: 0.00007, slippage: 0.00002, swap: {long: -0.00003, short: -0.00002, triple: wed}}
   USDCAD: {spread: 0.00003, commission: 0.0001,  slippage: 0.00003, swap: {long: 0.0, short: -0.00006, triple: wed}}
+  # 2026-10-07, the three less BTC-tied cryptos: rough, wide (alt-coin CFD spreads are ~0.2-0.8% of price), swaps
+  # scaled from BTCUSD's; broker-costs-comparison and the Trader's fills replace them.
+  XRPUSD: {spread: 0.005,   commission: 0.0,     slippage: 0.003,   swap: {long: -0.0013, short: -0.0009, triple: none},
+           spread_by_hour: {}}
+  SOLUSD: {spread: 0.5,     commission: 0.0,     slippage: 0.3,     swap: {long: -0.075, short: -0.05, triple: none},
+           spread_by_hour: {}}
+  XMRUSD: {spread: 2.5,     commission: 0.0,     slippage: 1.5,     swap: {long: -0.15, short: -0.1, triple: none},
+           spread_by_hour: {}}

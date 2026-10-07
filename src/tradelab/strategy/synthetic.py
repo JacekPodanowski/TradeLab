@@ -20,8 +20,9 @@ UTC = timezone.utc
 # rough price level and digits per logical symbol (the broker's SymbolInfo replaces these in real runs)
 LEVEL = {"XAUUSD": (2400.0, 2), "XAGUSD": (30.0, 3), "US30": (40000.0, 1), "NAS100": (19000.0, 1),
          "US500": (5500.0, 1), "GER40": (18500.0, 1), "UK100": (8200.0, 1), "EU50": (4900.0, 1),
-         "BTCUSD": (60000.0, 2), "ETHUSD": (3000.0, 2), "XTIUSD": (75.0, 2)}
-CRYPTO = {"BTCUSD", "ETHUSD"}
+         "BTCUSD": (60000.0, 2), "ETHUSD": (3000.0, 2), "XTIUSD": (75.0, 2),
+         "XRPUSD": (2.5, 4), "SOLUSD": (150.0, 2), "XMRUSD": (300.0, 2)}
+CRYPTO = {"BTCUSD", "ETHUSD", "XRPUSD", "SOLUSD", "XMRUSD"}
 
 
 def units(symbol: str) -> tuple[float, int, float, float]:

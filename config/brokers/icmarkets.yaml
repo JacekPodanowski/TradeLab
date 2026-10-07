@@ -27,4 +27,7 @@ symbols:
   EU50:   STOXX50
   BTCUSD: BTCUSD
   ETHUSD: ETHUSD
+  XRPUSD: XRPUSD         # checked 2026-10-07 through the Trader's GET /symbols
+  SOLUSD: SOLUSD
+  XMRUSD: XMRUSD
   XTIUSD: XTIUSD         # WTI crude oil (spot CFD); verify the cTrader name with `broker symbols --fix`

@@ -25,7 +25,7 @@ def is_active(symbol: str, active: set[str] | None) -> bool:
 # the week opens on Sunday at 17:00 New York; crypto trades around the clock and uses the UTC day.
 DEFAULT_DAY = ("17:00", "America/New_York")
 UTC_DAY = ("00:00", "UTC")
-UTC_DAY_SYMBOLS = {"BTCUSD", "ETHUSD"}
+UTC_DAY_SYMBOLS = {"BTCUSD", "ETHUSD", "XRPUSD", "SOLUSD", "XMRUSD"}
 
 
 _SYMBOLS_DOC: dict[str, tuple[int, dict]] = {}

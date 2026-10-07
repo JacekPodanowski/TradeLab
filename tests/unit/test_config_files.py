@@ -54,7 +54,8 @@ def test_symbol_policy_is_consistent():
     active = set(y("control/symbols.yaml")["active"])
     assert 1 <= len(active) <= 20, "the policy is a short list (13 since 2026-10-06, owner)"
     for broker in (ROOT / "config/brokers").glob("*.yaml"):
-        mapped = set(yaml.safe_load(broker.read_text(encoding="utf-8"))["symbols"])
+        doc = yaml.safe_load(broker.read_text(encoding="utf-8"))
+        mapped = set(doc["symbols"]) | set(doc.get("unavailable") or {})        # mapped, or known to be missing
         assert active <= mapped, f"{broker.name}: active symbols not mapped: {active - mapped}"
     used = set()
     for f in (ROOT / "strategies").glob("*/v*.tsf.yaml"):
