@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** running `slow-fx-carry-trend-gold-swing-rules` since 2026-10-07T11:32:42Z
+**Agent:** running `nasdaq-open-slippage-evidence` since 2026-10-07T11:44:00Z
 
 | topic | state |
 |---|---|
@@ -11,6 +11,6 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `best-broker-for-automated-trading` | result in research/inbox/free/best-broker-for-automated-trading.md (2026-10-07) · 24 searches of about 30 |
 | `trend-detection-market-structure` | result in research/inbox/free/trend-detection-market-structure.md (2026-10-06) · 20 searches of about 25 |
 | `quantconnect-strategy-library-fx-gold-indices` | result in research/inbox/free/quantconnect-strategy-library-fx-gold-indices.md (2026-10-07) · 5 searches of about 15 |
-| `slow-fx-carry-trend-gold-swing-rules` | running |
-| `nasdaq-open-slippage-evidence` | queued |
+| `slow-fx-carry-trend-gold-swing-rules` | result in research/inbox/free/slow-fx-carry-trend-gold-swing-rules.md (2026-10-07) · 9 searches of about 12 |
+| `nasdaq-open-slippage-evidence` | running |
 | `placebo-and-edge-or-luck-tests-in-practice` | queued |
