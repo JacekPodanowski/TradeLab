@@ -77,13 +77,13 @@ def test_two_failing_topics_in_a_row_mean_the_limit(tmp_path, monkeypatch):
     root, work = _setup(tmp_path)
     hv.sync(root, work, root / "data")
     _fake_opencode(monkeypatch, answer_on=())
-    assert hv.step(work, models=["m1"], now=NOW) == "retry"
-    assert hv.step(work, models=["m1"], now=NOW) == "retry"
-    assert hv.read_state(work)["limited_until"] == "2026-10-03T14:00:00Z"
+    assert hv.step(work, models=["m1"], now=NOW) == "reset"              # the first failed hour: reset, same topic
+    assert hv.step(work, models=["m1"], now=NOW) == "failed"             # its second: out to failed/
+    assert len(list((work / "failed").glob("*.md"))) == 1
+    assert hv.read_state(work)["limited_until"] == "2026-10-03T14:00:00Z"   # two failures in a row: the free limit?
     assert hv.step(work, models=["m1"], now=NOW) == "limited"
     later = datetime(2026, 10, 3, 14, 1, tzinfo=timezone.utc)
-    assert hv.step(work, models=["m1"], now=later) == "failed"           # second round: out to failed/
-    assert len(list((work / "failed").glob("*.md"))) == 1
+    assert hv.step(work, models=["m1"], now=later) == "reset"            # then the next topic
 
 
 def test_an_empty_queue_is_idle(tmp_path):
@@ -96,7 +96,7 @@ def test_sync_without_the_repo_does_nothing(tmp_path):
     assert hv.sync(tmp_path, tmp_path / "nope")["ok"] is False
 
 
-def test_the_queue_runs_in_the_managers_order_and_a_retry_goes_last(tmp_path, monkeypatch):
+def test_the_queue_runs_in_the_managers_order_and_a_reset_topic_runs_again_first(tmp_path, monkeypatch):
     root, work = _setup(tmp_path)
     hv.sync(root, work, root / "data")                                  # gold-asia, oil-eia queued
     (root / "research" / "topics.yaml").write_text(
@@ -105,15 +105,23 @@ def test_the_queue_runs_in_the_managers_order_and_a_retry_goes_last(tmp_path, mo
     assert hv.sync(root, work, root / "data")["queued"] == ["urgent"]  # the newest file, but first in the list
     assert (work / "queue" / "oil-eia.md").read_text().startswith("<!-- order: 2 -->")     # moved up
     calls = _fake_opencode(monkeypatch, answer_on=())
-    assert hv.step(work, models=["m1"], now=NOW) == "retry"
-    assert hv.step(work, models=["m1"], now=NOW) == "retry"
-    assert [c[4].split("queue/")[1].split(".md")[0] for c in calls if c[1] == "run"] == ["urgent", "oil-eia"]
+    assert hv.step(work, models=["m1"], now=NOW) == "reset"
+    assert hv.step(work, models=["m1"], now=NOW) == "failed"
+    assert [c[4].split("queue/")[1].split(".md")[0] for c in calls if c[1] == "run"] == ["urgent", "urgent"]
     st = hv.read_state(work)
     st["limited_until"] = None
     hv._write_state(work, st)
     _fake_opencode(monkeypatch)
     hv.step(work, models=["m2"], now=NOW)
-    assert hv.read_state(work)["topics"]["gold-asia"]["status"] == "done"          # untried first, retries after
+    assert hv.read_state(work)["topics"]["oil-eia"]["status"] == "done"            # then the list's next
+
+
+def test_after_a_reset_the_runner_exits_so_docker_restarts_it(tmp_path, monkeypatch):
+    import pytest
+    monkeypatch.setattr(hv, "step", lambda work, opencode="opencode": "reset")
+    with pytest.raises(SystemExit) as e:
+        hv.run_forever(tmp_path / "w")
+    assert e.value.code == 3
 
 
 def test_asleep_no_agent_runs_and_a_running_one_stops_without_counting(tmp_path, monkeypatch):
@@ -225,7 +233,7 @@ def test_a_topic_gets_at_most_an_hour_over_all_the_models(tmp_path, monkeypatch)
         clock[0] += timeout_s
         return ""
     monkeypatch.setattr(hv, "_agent", slow)
-    assert hv.step(work, models=["m1", "m2"], now=NOW) == "retry"
+    assert hv.step(work, models=["m1", "m2"], now=NOW) == "reset"
     assert [t for _, t in asked] == [3600]                # one run is the hour; m2 is never tried
     assert hv.free_models() == ["opencode/big-pickle"]   # Big Pickle only (owner, 2026-10-07)
-    assert hv.read_state(work)["topics"]["gold-asia"]["status"] == "retry"   # to the back of the queue
+    assert hv.read_state(work)["topics"]["gold-asia"]["status"] == "retry"   # it runs again after the reset

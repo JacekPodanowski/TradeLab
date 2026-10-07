@@ -59,7 +59,7 @@ The Inventor's (INVENTOR.md, PLAN.md → Inventions 1), not a session's. Build w
 
 ## History
 
-2026-10-07 · Cap a research topic at an hour; Big Pickle only (owner asked) · SMALL · DONE · the free agent cycled 12 h through the free models on broker-costs-comparison; now one model (opencode/big-pickle), one run of at most an hour per attempt, then the topic goes to the back (failed after two); the harvester was restarted
+2026-10-07 · Cap a research topic at an hour; Big Pickle only (owner asked) · SMALL · DONE · the free agent cycled 12 h through the free models on broker-costs-comparison; now one model (opencode/big-pickle), one run of at most an hour; the first failed hour restarts the container and runs the same topic again, the second marks it failed; the harvester was restarted
 2026-10-07 · Keep the free agents busy; keep the owner's answers · SMALL · DONE · with nothing waiting the Lab queues the idle topic (strategies we haven't tested, a random direction, random sources) at most every 10 minutes; topics marked `for: owner` (the two broker topics) are saved by the Manager as For you tasks and in research/owner/
 2026-10-07 · Widen formations only on fully downloaded symbols · SMALL · DONE · the widened tests had used half-downloaded US500 and fetched the rest through the Trader, which the broker rate-limited; widening now needs one unbroken history 2016 to now and waits while a download runs; the 4 premature copies removed (they come back with all 16 symbols)
 2026-10-07 · Add XRP, Solana and Monero (T-63, owner's choice) · SMALL · DONE · names checked through the Trader's new GET /symbols (XRPUSD, SOLUSD, XMRUSD), UTC day, rough wide costs; Pepperstone marks Monero unavailable

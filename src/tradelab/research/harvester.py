@@ -9,8 +9,8 @@ Two halves:
                         data/. One agent at a time: the first topic in queue/ (the Manager's order in
                         topics.yaml, a retried one behind the rest) -> `opencode run` with a free
                         model (Big Pickle only, owner 2026-10-07), told to read researcher.md and write
-                        results/<id>.md, for at most TOPIC_LIMIT_S (then the topic goes to the back).
-                        A topic no model answers: a failure (MAX_TRIES -> failed). Two
+                        results/<id>.md, for at most TOPIC_LIMIT_S. No result: the runner exits, so Docker
+                        restarts the container fresh, and the same topic runs again; a second failure -> failed. Two
                         topics failing in a row = the free limit: it waits COOLDOWN, then goes on. While the
                         file `paused` exists (research asleep, owner 2026-10-06) it starts no agent and stops a
                         running one; that topic stays first in the queue, nothing counted. Stdlib only.
@@ -40,10 +40,10 @@ from pathlib import Path
 log = logging.getLogger("tradelab.harvester")
 UTC = timezone.utc
 RUN_TIMEOUT_S = 60 * 60          # one agent run (one model, so one run is the whole attempt)
-TOPIC_LIMIT_S = 60 * 60          # one attempt at a topic, every model together (owner, 2026-10-07: a topic stuck for
-                                 # 12 h cycling through the free models is a bug); then it goes to the back of the queue
+TOPIC_LIMIT_S = 60 * 60          # one attempt at a topic (owner, 2026-10-07: a topic stuck for 12 h cycling through the
+                                 # free models was a bug); no result -> the container restarts and the topic runs again
 COOLDOWN = timedelta(hours=2)    # after the free limit
-MAX_TRIES = 2                    # rounds of every model before a topic counts as failed
+MAX_TRIES = 2                    # failed hours before a topic counts as failed (the first resets the container)
 LIMIT_AFTER = 2                  # topics failing in a row = the limit
 IDLE_S = 60                      # an empty queue is looked at again after this
 MIN_RESULT_BYTES = 200
@@ -169,7 +169,7 @@ def _git_commit(work: Path, msg: str) -> None:
 
 
 def step(work: Path, opencode: str = "opencode", models: list[str] | None = None, now: datetime | None = None) -> str:
-    """One topic, or nothing. Returns what happened: idle | paused | limited | done | failed | retry."""
+    """One topic, or nothing. Returns what happened: idle | paused | limited | done | failed | reset."""
     now = now or datetime.now(UTC)
     if paused(work):
         return "paused"
@@ -178,8 +178,8 @@ def step(work: Path, opencode: str = "opencode", models: list[str] | None = None
     until = st.get("limited_until")
     if until and datetime.fromisoformat(until.replace("Z", "+00:00")) > now:
         return "limited"
-    queue = sorted((work / "queue").glob("*.md"), key=lambda p: (topics.get(p.stem, {}).get("tries", 0), _order(p),
-                                                                  p.stat().st_mtime, p.name))
+    queue = sorted((work / "queue").glob("*.md"), key=lambda p: (_order(p), p.stat().st_mtime, p.name))   # the list's
+    #                                                         order; a topic reset after a failed hour runs again first
     if not queue:
         st.update(running=None, limited_until=None)
         _write_state(work, st)
@@ -215,10 +215,9 @@ def step(work: Path, opencode: str = "opencode", models: list[str] | None = None
             (work / "failed").mkdir(exist_ok=True)
             os.replace(q, work / "failed" / q.name)
             what = "failed"
-        else:
-            t["status"] = "retry"
-            os.utime(q)                                  # to the back of the queue
-            what = "retry"
+        else:                                            # the first failed hour: reset (owner, 2026-10-07): the
+            t["status"] = "retry"                        # runner exits, Docker restarts the container with a
+            what = "reset"                               # fresh OpenCode, and the same topic runs again
         if st["fails_in_row"] >= LIMIT_AFTER:
             st["limited_until"] = (now + COOLDOWN).strftime("%Y-%m-%dT%H:%M:%SZ")
             st["fails_in_row"] = 0
@@ -240,6 +239,9 @@ def run_forever(work: Path, opencode: str = "opencode") -> None:
         except Exception as e:                           # noqa: BLE001  keep going; the next step tries again
             log.exception("harvester step: %s", e)
             what = "error"
+        if what == "reset":
+            log.warning("harvester: a topic failed its first hour: the container restarts and tries it again")
+            raise SystemExit(3)                          # restart: unless-stopped brings it back fresh
         if what in ("idle", "paused", "limited", "error"):
             time.sleep(IDLE_S)
 
