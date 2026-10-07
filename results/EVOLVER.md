@@ -1,4 +1,4 @@
-# EVOLVER · 2026-10-06
+# EVOLVER · 2026-10-07
 
 Written by the research worker after each evolver step (T-43), from data/evolver/ (docs/EVOLUTION.md).
 R per trade; d = the variant minus its parent on the same trades.
@@ -21,6 +21,7 @@ R per trade; d = the variant minus its parent on the same trades.
 | ema_pullback>XAUUSD | ema_pullback@v1>XAUUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T17:34 | refused | 0.15 | 51 | 0 | no finding: best swing_bars 5→8: d +0.02R < 0.10 p=0.0789 (159 tried in the family) |
 | ema_pullback>XTIUSD | ema_pullback@v1>XTIUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T17:24 | refused | 0.15 | 51 | 0 | no finding: best +fresh_trend: d +0.04R < 0.10 p=0.0848 (148 tried in the family) |
 | fx_ema_cross_daily_trend | fx_ema_cross_daily_trend@v1 · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 | 2026-10-06T17:25 | refused | 0.00 | 28 | 0 | no finding: best tp_atr 3.0→2.0: d +0.01R < 0.10 p=0.444 (18 tried in the family) |
+| ger40_orb | ger40_orb@v1 · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 | 2026-10-07T11:11 | refused | 0.01 | 21 | 2 | no finding: best min_bar_atr 0.05→0.15: trades 147 of 533 < 60% (14 tried in the family) |
 | index_orb | index_orb@v1 · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 | 2026-10-06T17:25 | refused | 0.00 | 21 | 0 | no finding: best min_bar_atr 0.05→0.2: d +0.09R < 0.10 p=0.34 (49 tried in the family) |
 | intraday_momentum | intraday_momentum@v1 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T14:05 | refused | 0.13 | 40 | 0 | no finding: best entry_time 15:30→15:00: p 0.0231 > level 0.000113 (LORD++ test 18, 0 earlier discoveries) (18 tried in the family) |
 | london_breakout | london_breakout@v1 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T14:21 | refused | 0.25 | 84 | 0 | no finding: best +trend_h1_l: d +0.03R < 0.10 p=0.0758 (36 tried in the family) |
@@ -61,8 +62,6 @@ R per trade; d = the variant minus its parent on the same trades.
 
 ## Last 30 events
 
-- 2026-10-06T14:49 SEARCH tsmom_12m variant=tsmom_12m@v1 search=S-0100: IS 2021-04-01..2024-09-30, OOS ..2026-04-01, 7 tracks
-- 2026-10-06T15:35 REFUSED tsmom_12m variant=tsmom_12m@v1 search=S-0100: no finding: best sl_atr 3.0→2.5: d -0.02R < 0.10 p=0.676 (7 tried in the family)
 - 2026-10-06T15:35 SEARCH xauusd_asia_drift variant=xauusd_asia_drift@v1 search=S-0101: IS 2021-04-01..2024-09-30, OOS ..2026-04-01, 1 tracks
 - 2026-10-06T15:35 REFUSED xauusd_asia_drift variant=xauusd_asia_drift@v1 search=S-0101: no finding: best sl_atr 3.0→4.0: d +0.02R < 0.10 p=0.124 (5 tried in the family)
 - 2026-10-06T15:35 SEARCH london_breakout_au variant=london_breakout_au@v1 search=S-0102: IS 2021-04-01..2024-09-30, OOS ..2026-04-01, 2 tracks
@@ -91,6 +90,8 @@ R per trade; d = the variant minus its parent on the same trades.
 - 2026-10-06T21:23 REFUSED supertrend_ema200_trend variant=supertrend_ema200_trend@v1 search=S-0113 symbol=XAUUSD: no finding: best st_mult 3.0→5.0: d +0.07R < 0.10 p=0.24 (8 tried in the family)
 - 2026-10-06T21:23 SEARCH supertrend_ema200_trend variant=supertrend_ema200_trend@v1 search=S-0114 symbol=BTCUSD: specialize on BTCUSD (327 parent trades), 2 tracks
 - 2026-10-06T21:23 REFUSED supertrend_ema200_trend variant=supertrend_ema200_trend@v1 search=S-0114 symbol=BTCUSD: no finding: best st_mult 3.0→2.0: d +0.09R < 0.10 p=0.0562 (12 tried in the family)
+- 2026-10-07T11:11 SEARCH ger40_orb variant=ger40_orb@v1 search=S-0115: IS 2021-04-01..2024-09-30, OOS ..2026-04-01, 1 tracks
+- 2026-10-07T11:11 REFUSED ger40_orb variant=ger40_orb@v1 search=S-0115: no finding: best min_bar_atr 0.05→0.15: trades 147 of 533 < 60% (14 tried in the family)
 
 ## Out of sample
 
@@ -108,10 +109,14 @@ The search's choice redone on every split of the window into N groups with K tes
 
 no search has reached CPCV yet
 
-## Candidates of the latest search (S-0114)
+## Candidates of the latest search (S-0115)
 
-registry rows: candidate 4; the first in order:
-- X-01076 candidate st_mult 3.0→2.0: n 509, d +0.094, p 0.056
-- X-01077 candidate st_mult 3.0→4.0: n 267, d -0.036, p 0.64
-- X-01078 candidate st_mult 3.0→5.0: n 205, d +0.075, p 0.26
-- X-01079 candidate st_len 10→20: n 323, d +0.048, p 0.22
+registry rows: screened 9, candidate 5; the first in order:
+- X-01080 screened min_bar_atr 0.05→0.075: d +0.091, p 0.094
+- X-01081 screened rr 10→3: d +0.079, p 0.18
+- X-01082 screened min_bar_atr 0.05→0.025: d +0.067, p 0.24
+- X-01083 screened rr 10→2: d +0.040, p 0.34
+- X-01084 screened min_bar_atr 0.05→0.0: d +0.031, p 0.38
+- X-01085 screened +gap_small: d +0.028, p 0.46
+- X-01086 screened range_minutes 5→15: d +0.022, p 0.43
+- X-01087 screened +with_prev_day_l: d +0.007, p 0.45
