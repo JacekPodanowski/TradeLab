@@ -30,3 +30,13 @@ def test_the_fingerprint_covers_the_traders_code_only():
     assert D.CODE_PATHS == ("src", "config", "Dockerfile", "pyproject.toml", "deploy/trader")   # config: in the image
     fp = D.fingerprint("HEAD")
     assert len(fp.split(",")) == 5 and "-" not in fp.split(",")
+
+
+def test_a_build_folder_whose_worktree_record_is_gone_is_not_trusted(tmp_path, monkeypatch):
+    stale = tmp_path / "trader-build"
+    stale.mkdir()
+    (stale / ".git").write_text("gitdir: C:/nowhere/.git/worktrees/trader-build\n")    # pruned elsewhere
+    monkeypatch.setattr(D, "BUILD_DIR", stale)
+    assert D._worktree_ok() is False                     # deploy() then deletes it and adds a fresh worktree
+    monkeypatch.setattr(D, "BUILD_DIR", tmp_path / "missing")
+    assert D._worktree_ok() is False

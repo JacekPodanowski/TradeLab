@@ -22,6 +22,7 @@ data/trader_autodeploy.log. Docker Desktop must be running.
 from __future__ import annotations
 
 import argparse
+import shutil
 import subprocess
 import sys
 from datetime import datetime, timezone
@@ -96,10 +97,24 @@ def decide(new: str, current: str | None, may: bool, why: str) -> tuple[str, str
     return "deploy", f"new code ({current or 'unlabelled image'} -> {new}); {why}"
 
 
+def _worktree_ok() -> bool:
+    """data/trader-build is still a registered worktree (a `git worktree prune` elsewhere can drop its record and
+    leave a .git file pointing at nothing: then every checkout fails, 2026-10-07)."""
+    if not (BUILD_DIR / ".git").exists():
+        return False
+    try:
+        run(["git", "rev-parse", "--git-dir"], cwd=BUILD_DIR)
+        return True
+    except RuntimeError:
+        return False
+
+
 def deploy(fp: str, sha: str) -> None:
-    if (BUILD_DIR / ".git").exists():
+    if _worktree_ok():
         run(["git", "checkout", "--detach", "--force", sha], cwd=BUILD_DIR)
     else:
+        if BUILD_DIR.exists():                                     # a stale copy: only a build folder, rebuilt below
+            shutil.rmtree(BUILD_DIR)
         BUILD_DIR.parent.mkdir(parents=True, exist_ok=True)
         run(["git", "worktree", "prune"])
         run(["git", "worktree", "add", "--detach", "--force", str(BUILD_DIR), sha])
