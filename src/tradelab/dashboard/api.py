@@ -366,9 +366,10 @@ class AnalyzerSource:
             return {}
         return {r["row"]: r["periods"] for r in grid.get("rows", [])}
 
-    def traded_versions(self) -> dict:
-        """{family: {"v1", ...}}: the versions the Trader's bundle carries (an enabled family's files minus `prune`),
-        as node/bundle.py picks them."""
+    def traded_versions(self, backtests: dict | None = None) -> dict:
+        """{family: {"v1", ...}}: the versions the Trader's bundle carries, as sync/lab.py picks them: an enabled
+        family's files minus `prune`, and (given the backfill grid, `backtests`) only versions whose 10Y backtest
+        proves them (research/backfill.py is_proven): an untested new version never trades."""
         try:
             import yaml
             fams = (yaml.safe_load((self.root / "control" / "portfolio.yaml").read_text(encoding="utf-8")) or {}).get("families") or {}
@@ -379,7 +380,11 @@ class AnalyzerSource:
             entry = entry or {}
             if entry.get("enabled", True) is not False:
                 pruned = set(entry.get("prune") or [])
-                out[fam] = {p.name.split(".")[0] for p in self._version_files(fam)} - pruned
+                vs = {p.name.split(".")[0] for p in self._version_files(fam)} - pruned
+                if backtests is not None:
+                    from ..research.backfill import PROOF, is_proven
+                    vs = {v for v in vs if is_proven((backtests.get(f"{fam}@{v}") or {}).get(PROOF))}
+                out[fam] = vs
         return out
 
     def trading(self) -> dict:
