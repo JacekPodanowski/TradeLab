@@ -198,7 +198,8 @@ def test_a_job_pauses_between_runs_and_resumes(tmp_path, m1):
     ({"job": "walkforward", "strategies": ["brk@v1"]}, "not built yet"),
     ({"job": "fly", "strategies": ["brk@v1"]}, "must be one of"),
     ({"job": "backtest", "strategies": ["nope@v1"]}, "no file"),
-    ({"job": "backtest", "strategies": ["brk@v1"], "symbols": ["XAUUSD"]}, "has no symbols XAUUSD"),
+    ({"job": "sweep", "strategies": ["brk@v1"], "params": {"rr": [2.0]}, "symbols": ["XAUUSD"]}, "can't run on symbols XAUUSD"),
+    ({"job": "backtest", "strategies": ["brk@v1"], "timeframes": ["D1"]}, "can't run on timeframes D1"),
     ({"job": "backtest", "strategies": ["brk@v1"], "periods": [{"from": "2025-01-01", "to": "2099-01-01"}]}, "holdout"),
     ({"job": "backtest", "strategies": ["brk@v1"], "periods": ["2Y"]}, "must be one of"),
     ({"job": "backtest", "strategies": ["brk@v1"], "params": {"rr": [2]}}, "only a sweep"),
@@ -268,3 +269,13 @@ def test_the_brief_and_health_show_jobs_and_the_bar_cache(tmp_path, m1):
                                    "symbols": {"EURUSD": {"error": "OSError: x"}}})
     assert "## BAR DATA" in h[1] and "(through the Trader) | failed: EURUSD" in h[2]
     assert h[3] == "EURUSD 3.0h STALE | BTCUSD 2m" and h[4] == "stale: EURUSD"
+
+
+def test_a_backtest_job_tries_a_version_on_new_markets(tmp_path):
+    """INVENTOR.md (owner, 2026-10-07): a rule on new markets is a research job first, not a new family."""
+    root = job_repo(tmp_path, {"job": "backtest", "strategies": ["brk@v1"], "symbols": ["XAUUSD"], "timeframes": ["H1"]})
+    job = J.parse(root, root / "control/jobs/j1.yaml")
+    assert {(r.symbol, r.tf) for r in job.runs} == {("XAUUSD", "H1")}
+    (root / "control" / "symbols.yaml").write_text("active: [EURUSD, GBPUSD]\n")
+    with pytest.raises(J.JobError, match="can't run on symbols XAUUSD"):          # only an active symbol
+        J.parse(root, root / "control/jobs/j1.yaml")

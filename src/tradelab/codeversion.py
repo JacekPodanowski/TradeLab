@@ -132,10 +132,30 @@ def lab_md(root: Path, data: Path, git_cfg: dict, last_error: str = "", now: dat
         f"(every {git_cfg.get('publish_every_min')} min) · reload on new code {onoff('reload_code')}",
         f"- **publishes:** {', '.join(git_cfg.get('publish_paths') or [])}",
         f"- **research CPU:** {cpu_line(root)}",
+        f"- **research queue:** {queue_line(data)}",
         f"- **last git error:** {last_error or 'none'}",
         "",
     ]
     return "\n".join(lines)
+
+
+QUEUE_BANDS = ((0, "under 1 hour"), (3600, "1-3 hours"), (3 * 3600, "3-6 hours"), (6 * 3600, "6-12 hours"),
+               (12 * 3600, "12-24 hours"), (24 * 3600, "more than a day"))         # (from seconds, label)
+
+
+def queue_line(data: Path) -> str:
+    """How much research work waits, from the scheduler's own measured speed (data/research/status.json `left`,
+    docs/CORES.md), in coarse bands so LAB.md doesn't change at every publish. The agents read it before they
+    add work (INVENTOR.md: 12 hours or more = develop instead of building new strategies)."""
+    try:
+        left = json.loads((Path(data) / "research" / "status.json").read_text(encoding="utf-8")).get("left") or {}
+    except (OSError, ValueError):
+        return "unknown (no research status yet)"
+    eta, tasks = float(left.get("eta_s") or 0), int(left.get("tasks") or 0)
+    if not tasks:
+        return "empty: the cores are free"
+    band = [label for limit, label in QUEUE_BANDS if eta >= limit][-1]
+    return f"about {band} of work left at the measured speed (all cores)"
 
 
 def cpu_line(root: Path) -> str:

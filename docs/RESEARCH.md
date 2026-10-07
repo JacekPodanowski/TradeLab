@@ -92,7 +92,9 @@ publishes them with their answers. `tradelab research candidates [--write]` list
 job: sweep                        # backtest | sweep | filter | placebo  (walkforward, compare, replay: later)
 question: "Is 10R still best on NAS100 after costs?"
 strategies: [index_orb@v1]        # a sweep: exactly one (or target: family@vN)
-symbols: [NAS100]                 # optional: the version's active symbols
+symbols: [NAS100]                 # optional: the version's active symbols; a backtest or placebo may name any other
+                                  # active symbol or timeframe M1-H4 (new markets: a job first, not a new family;
+                                  # a run on a symbol still downloading waits for it)
 timeframes: [M5]                  # optional: its timeframes
 periods: [1Y]                     # optional (1Y): 1Y 3Y 5Y 10Y (the backfill's) or {from: YYYY-MM-DD, to: YYYY-MM-DD}
 params: {rr: [2, 3, 5, 10]}       # a sweep only: `evolution.tune` params, values inside their bounds

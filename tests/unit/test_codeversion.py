@@ -102,3 +102,14 @@ def test_the_dashboard_shuts_down_cleanly_when_new_code_lands():
     s2 = Server()
     s2.should_exit = True
     stop_on_new_code(s2, Watch(), poll_s=0)            # a server already stopping: the watcher just ends
+
+
+def test_lab_md_says_how_much_research_work_waits(tmp_path):
+    import json as _json
+    from tradelab.codeversion import queue_line
+    assert queue_line(tmp_path).startswith("unknown")
+    (tmp_path / "research").mkdir()
+    for eta, tasks, want in ((0, 0, "empty"), (1800, 4, "under 1 hour"), (4 * 3600, 35, "3-6 hours"),
+                             (13 * 3600, 210, "12-24 hours"), (30 * 3600, 400, "more than a day")):
+        (tmp_path / "research" / "status.json").write_text(_json.dumps({"left": {"eta_s": eta, "tasks": tasks}}))
+        assert want in queue_line(tmp_path)

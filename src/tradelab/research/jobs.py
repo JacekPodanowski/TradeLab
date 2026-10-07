@@ -5,7 +5,8 @@ A job is a file `control/jobs/<id>.yaml`:
     job: sweep                       # backtest | sweep | filter | placebo
     question: "Is 10R still best on NAS100 after costs?"
     strategies: [index_orb@v1]       # sweep: exactly one; backtest, filter: any number
-    symbols: [NAS100]                # optional: the version's active symbols
+    symbols: [NAS100]                # optional: the version's active symbols (a backtest or placebo: any active one,
+                                     # and timeframes: any of M1-H4: the rule on new markets, owner 2026-10-07)
     timeframes: [M5]                 # optional: the version's timeframes
     periods: [1Y, 3Y]                # optional (1Y); or {from: 2020-01-01, to: 2024-01-01}; never into the holdout
     params: {rr: [2, 3, 5, 10]}      # sweep only: `evolution.tune` params, values inside its bounds
@@ -164,8 +165,13 @@ def parse(root: Path, path: Path, now: datetime | None = None) -> Job:
         market = sdoc.get("market") or {}
         own_syms = [s for s in market.get("symbols") or [] if is_active(s, active)]
         own_tfs = list(market.get("timeframes") or [market.get("timeframe")])
-        syms = _pick(doc.get("symbols"), own_syms, "symbols", name)
-        tfs = _pick(doc.get("timeframes"), own_tfs, "timeframes", name)
+        # a backtest or a placebo may run a version on new markets (owner, 2026-10-07: "does this rule work on
+        # US500, on H4?" is a job, not a new family): any active symbol, any timeframe the engine trades
+        wide = kind in ("backtest", "placebo")
+        others = (sorted(active) if active is not None                       # no symbol policy: every one counts
+                  else [str(x) for x in ([doc["symbols"]] if isinstance(doc.get("symbols"), str) else doc.get("symbols") or [])])
+        syms = _pick(doc.get("symbols"), own_syms, "symbols", name, others if wide else None)
+        tfs = _pick(doc.get("timeframes"), own_tfs, "timeframes", name, list(TRADE_TFS) if wide else None)
         if not syms:
             raise JobError(f"{name}: none of its symbols is active (control/symbols.yaml)")
         job.paths[name] = sp
@@ -221,15 +227,21 @@ def _stress(spec) -> dict[str, dict]:
     return out
 
 
-def _pick(asked, own: list[str], what: str, name: str) -> list[str]:
+TRADE_TFS = ("M1", "M5", "M15", "M30", "H1", "H4")     # the timeframes the engine trades (D1 is context)
+
+
+def _pick(asked, own: list[str], what: str, name: str, wider: list[str] | None = None) -> list[str]:
+    """The job's symbols or timeframes: the version's own, or (`wider`, a backtest or placebo) any of those too."""
     if asked is None:
         return own
     asked = [asked] if isinstance(asked, str) else asked
     if not isinstance(asked, list):
         raise JobError(f"{what}: a list")
-    bad = [str(x) for x in asked if str(x) not in own]
+    allowed = list(own) + [x for x in (wider or []) if x not in own]
+    bad = [str(x) for x in asked if str(x) not in allowed]
     if bad:
-        raise JobError(f"{name} has no {what} {', '.join(bad)} (it has: {', '.join(own) or 'none active'})")
+        where = f"the active ones: {', '.join(allowed)}" if wider else f"it has: {', '.join(own) or 'none active'}"
+        raise JobError(f"{name} can't run on {what} {', '.join(bad)} ({where})")
     return [str(x) for x in asked]
 
 

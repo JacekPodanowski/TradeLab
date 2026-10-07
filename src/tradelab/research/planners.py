@@ -380,6 +380,22 @@ class KnowledgePlanner(Planner):
         self.fn = fn
         self.jobs: dict[str, tuple] = {}                 # stem -> ((hash, month), Job)
         self.waiting_jobs = 0
+        self._dl: tuple[float, frozenset] = (-1e18, frozenset())
+
+    def downloading(self) -> frozenset:
+        """Symbols whose M1 history is still downloading (formations/widen.py), looked up every 5 minutes: a job run
+        on one waits, so it never fetches years of bars through the Trader (which the broker rate-limits)."""
+        import time
+        t, syms = self._dl
+        if time.monotonic() - t > 300:
+            try:
+                from ..formations.widen import downloading
+                from ..symbols import active_symbols
+                syms = frozenset(downloading(self.root, self.data)) if active_symbols(self.root) else frozenset()
+            except OSError:
+                syms = frozenset()
+            self._dl = (time.monotonic(), syms)
+        return syms
 
     def refresh(self, now: datetime) -> None:
         from . import datacheck, jobs
@@ -405,7 +421,7 @@ class KnowledgePlanner(Planner):
                 continue
             for r in left:
                 key = f"{job.id}|{r.key}"
-                if key in self.inflight:
+                if key in self.inflight or r.symbol in self.downloading():     # a downloading symbol's run waits
                     continue
                 weights.append(years(r.start, r.end))
                 if len(tasks) < SHOWN:                   # the rest only counted (the panel's tasks left)
