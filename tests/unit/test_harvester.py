@@ -211,3 +211,20 @@ def test_an_empty_list_queues_the_idle_topic_at_most_every_ten_minutes(tmp_path)
     ledger[tid]["at"] = NOW.strftime("%Y-%m-%dT%H:%M:%SZ")
     assert hv._explore(root, work, st, ledger, NOW + timedelta(minutes=5)) is None
     assert hv._explore(root, work, st, ledger, NOW + timedelta(minutes=11)) == "explore-20261003-1211"
+
+
+def test_a_topic_gets_at_most_an_hour_over_all_the_models(tmp_path, monkeypatch):
+    root, work = _setup(tmp_path)
+    hv.sync(root, work, root / "data")
+    clock = [0.0]
+    monkeypatch.setattr(hv.time, "monotonic", lambda: clock[0])
+    asked = []
+
+    def slow(cmd, work, timeout_s):                       # every model runs its full time and brings nothing
+        asked.append((cmd[3], timeout_s))
+        clock[0] += timeout_s
+        return ""
+    monkeypatch.setattr(hv, "_agent", slow)
+    assert hv.step(work, models=["m1", "m2", "m3", "m4", "m5"], now=NOW) == "retry"
+    assert [t for _, t in asked] == [1200, 1200, 1200]    # 3 x 20 min = the hour; m4 and m5 not tried
+    assert hv.read_state(work)["topics"]["gold-asia"]["status"] == "retry"   # to the back of the queue

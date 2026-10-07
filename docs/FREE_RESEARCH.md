@@ -24,7 +24,7 @@ For the Manager and every agent session the WebHarvester is a **black box**: nev
 1. **The `harvester` service** (docker-compose.yml) runs one agent at a time, all the time: the first topic
    in `queue/` **in the Manager's order** (its place in `research/topics.yaml`, top first; a retried topic goes
    behind the untried ones) → `opencode run -m <free model>`, told to read `researcher.md`, `known.md` and `brief/`
-   and write `results/<id>.md`. A model that brings no file → the next free model (`opencode models`, `-free`).
+   and write `results/<id>.md`. A model that brings no file → the next free model (`opencode models`, `-free`). **At most an hour per attempt** (owner, 2026-10-07: a topic once cycled 12 h through the free models): then the topic goes to the back of the queue, and after a second such hour it is `failed` (the Manager splits it into smaller topics).
    A topic no model answers twice → `failed/`. **Two topics failing in a row = the free limit:** it waits
    2 hours, then goes on. An empty queue: it looks again every minute. **While research is asleep** (the
    panel's Sleep, meditation) the Lab writes `paused` in the WebHarvester folder: no agent starts, a running one is

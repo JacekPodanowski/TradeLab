@@ -9,7 +9,8 @@ Two halves:
                         data/. One agent at a time: the first topic in queue/ (the Manager's order in
                         topics.yaml, a retried one behind the rest) -> `opencode run` with a free
                         model, told to read researcher.md and write results/<id>.md. A model that brings no file:
-                        the next free model. A topic no model answers: a failure (MAX_TRIES -> failed). Two
+                        the next free model, for at most TOPIC_LIMIT_S in all (then the topic goes to the back).
+                        A topic no model answers: a failure (MAX_TRIES -> failed). Two
                         topics failing in a row = the free limit: it waits COOLDOWN, then goes on. While the
                         file `paused` exists (research asleep, owner 2026-10-06) it starts no agent and stops a
                         running one; that topic stays first in the queue, nothing counted. Stdlib only.
@@ -39,6 +40,8 @@ from pathlib import Path
 log = logging.getLogger("tradelab.harvester")
 UTC = timezone.utc
 RUN_TIMEOUT_S = 20 * 60          # one agent run
+TOPIC_LIMIT_S = 60 * 60          # one attempt at a topic, every model together (owner, 2026-10-07: a topic stuck for
+                                 # 12 h cycling through the free models is a bug); then it goes to the back of the queue
 COOLDOWN = timedelta(hours=2)    # after the free limit
 MAX_TRIES = 2                    # rounds of every model before a topic counts as failed
 LIMIT_AFTER = 2                  # topics failing in a row = the limit
@@ -132,16 +135,22 @@ def _agent(cmd: list[str], work: Path, timeout_s: int) -> str:
 
 
 def run_topic(work: Path, tid: str, models: list[str], opencode: str = "opencode",
-              timeout_s: int = RUN_TIMEOUT_S) -> tuple[str | None, int]:
-    """Try each model until results/<tid>.md appears. Returns (the model that answered or None, the searches
-    used over every attempt). Raises Paused when research went to sleep meanwhile."""
+              timeout_s: int = RUN_TIMEOUT_S, limit_s: int = TOPIC_LIMIT_S) -> tuple[str | None, int]:
+    """Try each model until results/<tid>.md appears, for at most limit_s in all. Returns (the model that answered
+    or None, the searches used over every attempt). Raises Paused when research went to sleep meanwhile."""
     out = work / "results" / f"{tid}.md"
     used = 0
+    t0 = time.monotonic()
     for m in models:
         if paused(work):
             raise Paused()
+        left = limit_s - (time.monotonic() - t0)
+        if left <= 0:
+            log.warning("harvester: %s gave no result in %d min over the models: to the back of the queue",
+                        tid, limit_s // 60)
+            break
         try:
-            text = _agent([opencode, "run", "-m", m, PROMPT.format(id=tid)], work, timeout_s)
+            text = _agent([opencode, "run", "-m", m, PROMPT.format(id=tid)], work, min(timeout_s, int(left)))
             used += count_searches(text)
             tail = text[-300:].strip().replace("\n", " ")
         except subprocess.TimeoutExpired:
