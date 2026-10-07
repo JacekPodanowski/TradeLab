@@ -225,6 +225,7 @@ def test_a_topic_gets_at_most_an_hour_over_all_the_models(tmp_path, monkeypatch)
         clock[0] += timeout_s
         return ""
     monkeypatch.setattr(hv, "_agent", slow)
-    assert hv.step(work, models=["m1", "m2", "m3", "m4", "m5"], now=NOW) == "retry"
-    assert [t for _, t in asked] == [1200, 1200, 1200]    # 3 x 20 min = the hour; m4 and m5 not tried
+    assert hv.step(work, models=["m1", "m2"], now=NOW) == "retry"
+    assert [t for _, t in asked] == [3600]                # one run is the hour; m2 is never tried
+    assert hv.free_models() == ["opencode/big-pickle"]   # Big Pickle only (owner, 2026-10-07)
     assert hv.read_state(work)["topics"]["gold-asia"]["status"] == "retry"   # to the back of the queue

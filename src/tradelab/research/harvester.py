@@ -8,8 +8,8 @@ Two halves:
 - run_forever(work)    the `harvester` service. It sees only the WebHarvester repo, never TradeLab, .env or
                         data/. One agent at a time: the first topic in queue/ (the Manager's order in
                         topics.yaml, a retried one behind the rest) -> `opencode run` with a free
-                        model, told to read researcher.md and write results/<id>.md. A model that brings no file:
-                        the next free model, for at most TOPIC_LIMIT_S in all (then the topic goes to the back).
+                        model (Big Pickle only, owner 2026-10-07), told to read researcher.md and write
+                        results/<id>.md, for at most TOPIC_LIMIT_S (then the topic goes to the back).
                         A topic no model answers: a failure (MAX_TRIES -> failed). Two
                         topics failing in a row = the free limit: it waits COOLDOWN, then goes on. While the
                         file `paused` exists (research asleep, owner 2026-10-06) it starts no agent and stops a
@@ -39,7 +39,7 @@ from pathlib import Path
 
 log = logging.getLogger("tradelab.harvester")
 UTC = timezone.utc
-RUN_TIMEOUT_S = 20 * 60          # one agent run
+RUN_TIMEOUT_S = 60 * 60          # one agent run (one model, so one run is the whole attempt)
 TOPIC_LIMIT_S = 60 * 60          # one attempt at a topic, every model together (owner, 2026-10-07: a topic stuck for
                                  # 12 h cycling through the free models is a bug); then it goes to the back of the queue
 COOLDOWN = timedelta(hours=2)    # after the free limit
@@ -49,7 +49,7 @@ IDLE_S = 60                      # an empty queue is looked at again after this
 MIN_RESULT_BYTES = 200
 DEFAULT_SEARCHES = 10            # a topic without `searches:` is a medium one (small 1-3 the Manager does itself)
 MAX_SEARCHES = 50
-PREFERRED = ("opencode/nemotron-3-ultra-free", "opencode/mimo-v2.6-flash-free")
+MODEL = "opencode/big-pickle"    # the one model the agents use (owner, 2026-10-07: "use Big Pickle only")
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{1,79}$")
 PAUSED = "paused"                # the flag file: research is asleep, no agent runs
 POLL_S = 5                       # a running agent looks for the flag this often
@@ -91,12 +91,8 @@ def _write_state(work: Path, st: dict) -> None:
 # ---------------- the agents' half (the harvester service) ----------------
 
 def free_models(opencode: str = "opencode") -> list[str]:
-    try:
-        out = subprocess.run([opencode, "models"], capture_output=True, text=True, timeout=120).stdout
-    except (OSError, subprocess.TimeoutExpired):
-        out = ""
-    found = [m.strip() for m in out.splitlines() if m.strip().startswith("opencode/") and m.strip().endswith("-free")]
-    return [m for m in PREFERRED if m in found] + [m for m in found if m not in PREFERRED] or list(PREFERRED)
+    """The models to try, in order: Big Pickle only (owner, 2026-10-07: no switching between models)."""
+    return [MODEL]
 
 
 SEARCH_LINE = re.compile(r"web ?search|web ?fetch", re.I)      # OpenCode prints one line per search / page read
