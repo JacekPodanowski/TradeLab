@@ -27,39 +27,6 @@ topics:
     focus: "Per broker: which API(s) a program can use without a desktop terminal, and their limits (rate limits, reconnects, server-side stop and take-profit, stop and limit entries, M1 history through the API, a demo account on the same API, hedging); all-in costs for our symbols (link to broker-costs-comparison's numbers where it has them); minimum position size (0.01 lot); rules on automated trading or scalping; whether EU residents are accepted (and under which entity and regulator: ESMA leverage limits, or not), account currency, platform or data fees; execution quality (reported slippage, stop fills); known problems from user reports"
     where: "broker websites (API docs, legal pages), cTrader's broker list (ctrader.com), ForexBrokers.com, BrokerChooser, regulators' registers (FCA, CySEC, KNF warnings), Reddit r/algotrading and r/Forex, Trustpilot / ForexPeaceArmy patterns"
 
-  # Strategy databases first (owner, 2026-10-06): trading platforms' public libraries hold thousands of
-  # strategies with rules and often a backtest; GitHub is for technical tools. Each scan: our symbols only (control/symbols.yaml),
-  # any timeframe from M15 to monthly (slow H1, H4, D1, weekly and monthly strategies are as welcome as intraday ones), rules exact enough to code, any published numbers (period, trades, costs); skip what
-  # knowledge/failed.md lists unless the rule differs.
-  - id: tv-strategy-library-indices-gold
-    topic: "Broad scan of TradingView's public strategy scripts (open source, type strategy) for NAS100/US100/NQ and XAUUSD/gold: the most-used and most-liked of the last 2 years. Per script: the exact entry, exit and stop rules, timeframe, and the Strategy Tester numbers the author shows (period, trades, profit factor, commission and slippage settings)"
-    searches: 25
-    focus: "Rules exact enough to code; scripts with costs set and 100+ trades first; repainting scripts (security() lookahead, pivots confirmed late) flagged"
-    where: "tradingview.com/scripts filtered by strategy and symbol; TradingView ideas linking open strategies; fetch a script page with format=html: the Strategy Tester report (period, trades, PF, commission, slippage, calc_on_every_tick) sits in the raw HTML as reportData, the markdown render drops it"
-
-  - id: tv-slow-timeframe-strategies
-    topic: "TradingView, MQL5 CodeBase and QuantConnect strategies on slow timeframes (H4, daily, weekly, monthly) for our symbols: trend following, momentum, breakout of N-day highs, seasonality and calendar rules, mean reversion on daily closes. Per strategy: exact rules, timeframe, hold time, trades per year, and the published numbers with costs"
-    searches: 25
-    focus: "Few trades a year is fine (owner, 2026-10-06: slow timeframes welcome); rules exact enough to code on our engine (H4 trading with D1 context); a report of 10+ years or 100+ trades with commission and slippage set first"
-    where: "tradingview.com/scripts (strategies, daily/weekly), mql5.com/en/code, quantconnect.com/research and forum"
-
-  - id: broker-platform-strategy-libraries
-    topic: "Scan the strategy libraries of trading platforms other than TradingView: MQL5 CodeBase and Market (free EAs with backtests), cTrader's cBot library (ctrader.com/algos), ProRealCode's library, NinjaTrader ecosystem, QuantConnect's strategy library and Darwinex/Myfxbook public systems. Which strategies on our symbols publish rules and long backtests or live track records?"
-    searches: 30
-    focus: "Per strategy: the platform, link, rules, symbol and timeframe, the published result (period, trades, PF, costs or live record length); free open code first"
-
-  - id: live-track-record-strategies
-    topic: "Strategies with a public live (not backtested) track record of a year or more on gold, Nasdaq, oil, the major FX pairs or bitcoin: Myfxbook and Darwinex verified accounts, MQL5 signals, prop-firm published systems. What style do the survivors trade (session, holding time, stop size, how often)?"
-    searches: 20
-    focus: "Verified records only; the style and rules where disclosed; drawdown and trade count"
-
-  # Economics and market-structure publications (owner, 2026-10-06): reasons an edge exists
-  - id: economics-publications-intraday-edges
-    topic: "Recent (2018-2026) academic and central-bank publications on predictable intraday and multi-day price patterns in equity index futures, FX, gold, oil or bitcoin: order flow at fixings and auctions, dealer hedging, macro announcement drift, overnight vs intraday returns, seasonality, funding and month-end flows. Which effects are documented out of sample with effect sizes large enough to trade after costs?"
-    searches: 30
-    focus: "Per paper: the effect, the market and period, the size per trade or per day, out-of-sample or replication status, and the exact rule to test"
-    where: "SSRN, NBER, BIS, Fed/ECB/BoE working papers, Journal of Finance/JFE/RFS, arXiv q-fin"
-
   # Support and resistance levels, trend detection (owner, 2026-10-06: PLAN direction 1): the detectors
   # sr_levels and structure are built (v1); these topics decide their v2 and the strategies built on them.
   # (detection, hold-break evidence and GitHub S/R backtests came back 2026-10-06: T-56)
@@ -69,8 +36,25 @@ topics:
     focus: "Per method: the exact rule, its parameters, the evidence (instrument, period, trades, with and without the filter), code with licence (e.g. the smart-money-concepts Python library)"
     where: "papers (SSRN, arXiv, Journal of Technical Analysis), GitHub, practitioner backtests with numbers"
 
-  # Pivot levels (free inbox 2026-10-06: formations camarilla_h3_l3_fade and camarilla_h4_l4_breakout are testing)
-  - id: pivot-levels-evidence
-    topic: "Is there published, reproducible evidence that floor-trader pivots, Camarilla levels or the central pivot range (CPR width as a trend-day predictor) work on index futures, gold, FX or bitcoin intraday? Studies or GitHub backtests with trade counts and costs, and any comparison against random levels"
+  # Manager 2026-10-07: gaps from the inbox review and the tools audit (A-25, A-27)
+  - id: quantconnect-strategy-library-fx-gold-indices
+    topic: "QuantConnect's strategy library and community research posts that trade forex, gold, oil or equity-index CFDs/futures on 1-hour to daily bars with exact rules: the entry, exit and stop, the period, the trade count and the result with fees. Skip equity stock selection and ETF rotation"
+    searches: 15
+    focus: "Per strategy: URL, exact rules, symbols, timeframe, trade count, period, costs included, licence"
+    where: "quantconnect.com/research, quantconnect.com/strategies, its GitHub (Lean algorithms)"
+
+  - id: slow-fx-carry-trend-gold-swing-rules
+    topic: "Slow (H4 to weekly) rule sets for EURUSD, GBPUSD, USDJPY, AUDUSD, USDCAD, gold and silver with a published result after costs: carry plus trend, 12-month momentum, volatility-scaled breakouts, weekly range breaks. Exact entry, exit and stop; trade count; the test period"
     searches: 12
-    focus: "Per source: the level rule, the trade (fade or break), the market and period, trades, results with costs, a placebo or random-level control; code with licence"
+    focus: "Per source: the rule, symbols, years, trades, net result, whether swaps were charged"
+    where: "papers (SSRN, central-bank research), Quantpedia summaries, TradingView open scripts with a tester panel"
+
+  - id: nasdaq-open-slippage-evidence
+    topic: "How much do market and stop orders slip at the US cash open on index CFDs and futures (NAS100, NQ, US500): measured slippage in points or ticks at 09:30-09:40 New York, by order type, and whether limit or stop-limit entries cut it. Evidence from broker studies, execution-quality papers, trader reports with numbers"
+    searches: 10
+    focus: "Per source: instrument, time window, order type, measured slippage and spread, sample size"
+
+  - id: placebo-and-edge-or-luck-tests-in-practice
+    topic: "How practitioners test whether a backtest edge is real beyond a bootstrap: random-entry placebos matched on session and symbol, shuffled-path tests of a whole parameter search, Darwinex-style ranking against random strategies, break-even cost in basis points. Exact procedures, thresholds and the failure rates they report"
+    searches: 12
+    focus: "Per method: the procedure, the pass threshold, what it caught, code and licence"

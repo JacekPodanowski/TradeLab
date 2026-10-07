@@ -1,0 +1,26 @@
+formation: "1"
+id: xauusd_us_to_asia_continuation
+name: XAUUSD continues the US session's direction through the Asian session
+kind: timing
+source:
+  type: paper
+  ref: "Wei (2026), cross-session momentum in gold, SSRN 7257240; Blose et al. (2018) as independent support"
+  link: https://papers.ssrn.com/abstract=7257240
+  summary: >
+    Hourly gold 2024-07 to 2026-08: the Asian session (00:00-08:00 UTC) gave 77% of the return; long-only net
+    Sharpe 1.68 (mostly bull beta). The exact sign rule is not confirmed in the abstract. Ours tests the boundary
+    rule only: enter at the 00:00 UTC bar close on the sign of the US session's move, hold 8 hours. Not a copy of
+    xauusd_asia_drift (always long): here the side follows the US session.
+description: >
+  At the 00:00 UTC H1 bar close: the US session (15:00-23:00 UTC) closed above its open (long) or below it
+  (short); the detected side is that direction for the next 8 hours.
+market: {symbols: [XAUUSD, XAGUSD], timeframes: [H1], context_timeframes: [D1]}
+session: {timezone: UTC, windows: [["00:00", "00:00"]]}
+indicators:
+  atr: {fn: atr, length: 14, tf: D1}
+  us: {fn: session_range, start: "15:00", end: "23:00"}
+detect:
+  long: "time_is(\"00:00\") and us.close > us.open"
+  short: "time_is(\"00:00\") and us.close < us.open"
+claim: {horizon: "8h", direction: with, move_atr: 0.3}
+status: untested

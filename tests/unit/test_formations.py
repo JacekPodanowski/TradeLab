@@ -17,7 +17,7 @@ FILES = sorted([*(ROOT / "formations").glob("*.yaml"), *(ROOT / "formations/disc
 ACTIVE = set(yaml.safe_load((ROOT / "control/symbols.yaml").read_text(encoding="utf-8"))["active"])
 
 KINDS = {"reversal", "continuation", "breakout", "timing", "flow"}
-SOURCES = {"paper", "book", "lead", "practitioner", "discovered", "inverted"}   # inverted: written by the Formationer (T-42)
+SOURCES = {"paper", "book", "lead", "practitioner", "discovered", "inverted", "widened"}   # inverted: written by the Formationer (T-42); widened: the more-data retest
 STATUS = {"untested", "testing", "confirmed", "rejected", "needs_more_data"}
 REQUIRED = ("formation", "id", "name", "kind", "source", "description", "market", "detect", "claim", "status")
 

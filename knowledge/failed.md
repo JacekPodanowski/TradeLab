@@ -90,3 +90,5 @@ adds a line whenever a test fails (knowledge/README.md). The full files are in `
 ## Filters
 - **H4 / daily market-structure trend, room to the next H1 level** (levels-trend-filters-orb, -others, 2026-10-06) · no family improved: + and - within each other's intervals (index_orb 10Y +trend_d1 +0.16 vs -trend_d1 +0.14)
 - **Narrow CPR, beyond yesterday's high/low, easier open, daily EMA 50/200, beyond yesterday's first 5-minute bar** (orb-research-filters, 2026-10-06) · none passes for index_orb or nas100_orb30_break; narrow CPR was the worse side (index_orb 10Y +0.06 vs wide +0.22, intervals overlapping)
+- **Market intraday momentum (the first half hour predicts the last) and Noise-Area momentum** · Krüger replication 2015-2026 (NQ, SPX, Dow, DAX, FTSE M1): US slopes about 0, DAX/FTSE vanish once the overnight gap is removed, 1-3 bp/day net loss; Zarattini 2024 Noise-Area Sharpe about 0 on SPY and ES since 2025 (added 2026-10-07)
+- **Grid or martingale with a high win rate** · the TIMETOSHINE live record: 82% wins over 61 days, then −95%; we reject grids by rule (added 2026-10-07)

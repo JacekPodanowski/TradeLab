@@ -23,6 +23,7 @@ daily level broken on H4).
 One line a run, newest first, the 6 newest kept: `Manager|Inventor · <UTC time> · Lab online/offline · what was
 done, what it waits for`.
 
+- Manager · 2026-10-07 06:07 UTC · Lab offline (last `lab:` 2026-10-06 21:52) · read the slippage jobs (**index_orb breaks even at about 2-3 points**: 10Y +0.02R at 2, −0.06R at 3; a 15/30-minute range doesn't fix it), reviewed the 7-file inbox (1 formation built, 6 files dropped, 2 failed.md lines), sent 4 topics, fixed the formation schema test for `widened`. Waits for: xauusd_us_to_asia_continuation's verdict, the 3 `_wide` retests (broker rate limit), new topics.
 - Inventor · 2026-10-06 ~21:00 UTC · Lab online (last `lab:` 20:40) · first run: levels v1 all failed (bounce,
   break of structure, filters, sr_trend_bounce), so built **double_bottom_measured** (Inventions 2) and 4 level
   formations (Inventions 1b-1e); **fixed an engine bug**: `time_exit_bars` / `max_hold_bars` given as `$param`
@@ -47,6 +48,8 @@ done, what it waits for`.
 
 Handoffs from the Manager (a test that looks wrong, a failure with a plausible fix, a repo to take, an owner's
 finding that is a strategy idea), one line each; the Inventor removes what it took.
+
+2026-10-07 (Manager) · **Strategy leads from the inbox review** (none tested yet; each needs the Inventor's judgement): (a) **End Of Day YEN** (ProRealCode): USDJPY M15, at 21:00 Paris time ref = close, amp = 12-bar range, buy limit ref − 0.5·amp and sell limit ref + 0.5·amp until 23:15, not Fridays, SL 1%, TP 0.8%, longs out next day 21:00, shorts 08:00; PF > 3.5 is a screenshot only, no costs: low prior, check the UTC offset and swap. (b) **1 Spike Trader** (EarnForex): D1 (on H4) USDCAD, sell when high[1] is above the 3 earlier highs, gaps up ≥ 0.3% and the close is in the bottom half; buy the mirror; exit on the opposite signal or 11 bars; no numbers; reversal family near key_reversal_bar: low prior. (c) **BTC turn of the candle** (Shanaev 2023): mean M1 return positive at minutes 0/15/30/45 of each hour (+0.25 to +0.58 bp a minute, t > 9 in 2021, 2022 OOS +0.29 bp), our BTCUSD round trip ~2-4 bp so likely dies on costs; needs a minute-of-hour function in expressions to test as a formation (BTCUSD, ETHUSD; 2018-2021 vs 2022-2026). (d) **Weekly BTC EMA20 + ATR ratchet** (ZenAndTheArtOfTrading): long when the weekly close > EMA20 and not in caution (7-bar swing range > 1.5 ATR(5), or daily close < daily EMA20); trail 1 ATR, tightened to 0.2 ATR in caution: a tsmom_12m variant. **Repo takes (tools, audit A-27):** eslazarev/purged-cross-validation (MIT: purge, embargo, CPCV paths; T-59 gave the evolver CPCV: compare), Aliipou/backtest-audit (MIT: DSR, PBO, break-even cost), CyberTraderX/overfit-detector (MIT: plateau neighbour_ratio ≥ 0.7). **Tools audit leads:** per-hour spread profile in the cost gate, an Edge-or-Luck bootstrap, a feed integrity audit (MQL5 CodeBase 77815, 77941, 78008: port the logic, not the code); a placebo matched on session and symbol.
 
 - 2026-10-06 · (owner session) **supertrend_ema200_trend is on the demo** (owner): positive 1Y to 10Y, beats its
   placebo (p 0.030 on 5Y, 0.001 on 10Y), but at 3× slippage only +0.018 / +0.006R a trade, and **BTCUSD H1**
@@ -107,6 +110,8 @@ would prove or kill it, then `· <date>: <what was done, what's left>`. A family
    placebo and cost stress, combinations. Status: to start.
 
 ## Waiting for the Lab
+
+- **xauusd_us_to_asia_continuation** (new 2026-10-07, XAUUSD and XAGUSD H1) → the Formationer's verdict; the 3 `_wide` formation retests (rate-limited) → rerun by themselves.
 
 - **The Inventor's (2026-10-06):** double_bottom_measured's backfill (1Y to 10Y); the verdicts of formations
   level_compression_break, level_failed_break_trap, level_magnet_approach, d1_level_break_h4.
