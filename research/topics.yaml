@@ -13,6 +13,14 @@
 # GitHub repos first (owner, 2026-10-05): repos with code and published results are the top source.
 
 topics:
+  # Owner, 2026-10-07: the broker research picked Pepperstone EU; compare it in detail with the broker we use now.
+  - id: pepperstone-vs-ic-markets
+    for: owner                 # the Manager saves its answer as a For you task in TODO.md
+    topic: "Compare Pepperstone (Pepperstone EU, Razor account, cTrader) with IC Markets (Raw Spread, cTrader: the EU entity IC Markets EU Ltd and the global one, say which differs) for a small automated trading system run from Poland. Describe in detail every benefit and drawback of moving to Pepperstone: costs on each of our symbols (XAUUSD, XAGUSD, NAS100, US500, GER40, EURUSD, GBPUSD, USDJPY, AUDUSD, USDCAD, XTIUSD, BTCUSD, ETHUSD, XRPUSD, SOLUSD, XMRUSD: spread, commission, swap long/short, which symbols each offers), execution quality and slippage, the cTrader Open API at each (limits, history depth, token rules, demo on the same API, stability and outages), regulation and protection of funds (regulator, investor compensation fund, negative-balance protection, leverage for EU clients), deposits and withdrawals (methods, fees, speed, PLN), account currencies, inactivity and other fees, and what users report"
+    searches: 25
+    focus: "A side-by-side table per topic, then a plain verdict: which is better for us and by how much (in cost per trade on our symbols); numbers from the brokers' own pages with their date; say what the switch would change for an app already running on cTrader Open API (new token pair, symbol names, anything else)"
+    where: "pepperstone.com and icmarkets.eu / icmarkets.com (pricing, swaps, legal, API pages), cTrader and Spotware docs, CySEC register, BrokerChooser, ForexBrokers.com, Reddit r/Forex and r/algotrading, Trustpilot and ForexPeaceArmy"
+
   # Costs first (owner, 2026-10-06): our cost model must not be one broker's, since live money may go to another
   # broker with better spreads. The answer sets config/costs.yaml to a conservative figure across good brokers.
   - id: broker-costs-comparison
