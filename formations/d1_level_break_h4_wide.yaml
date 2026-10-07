@@ -1,0 +1,52 @@
+# Written by the Formationer (formations/widen.py): d1_level_break_h4 on more symbols and timeframes,
+# because its own test was inconclusive on the full 10 years. Tested like any formation.
+formation: '1'
+id: d1_level_break_h4_wide
+name: An H4 close beyond a daily level touched three times, in the daily trend, runs (widened)
+kind: breakout
+source: {type: widened, ref: d1_level_break_h4, summary: 'd1_level_break_h4 on more data: + AUDUSD, ETHUSD, GER40,
+    SOLUSD, US500, USDCAD, XAGUSD, XMRUSD, XRPUSD (its own test was inconclusive on the full 10 years: inconclusive:
+    excess +0.08 R, q 0.405; as a trade -0.01R after costs on 1368). Written by the Formationer 2026-10-07, tested
+    like any formation.'}
+description: 'sr_levels on D1 (swing pivots of 3 days each side over 250 days): the H4 close crosses above the daily
+  resistance of the last closed day, touched at least $touches times, while the daily structure trend is up. Mirror
+  for a support in a down trend.
+
+  '
+market:
+  symbols: [XAUUSD, NAS100, EURUSD, GBPUSD, USDJPY, BTCUSD, XTIUSD, AUDUSD, ETHUSD, GER40, SOLUSD, US500, USDCAD,
+    XAGUSD, XMRUSD, XRPUSD]
+  timeframes: [H4]
+  context_timeframes: [D1]
+params: {touches: 3}
+indicators:
+  atr: {fn: atr, length: 14}
+  lvd: {fn: sr_levels, left: 3, right: 3, lookback: 250, tol_atr: 0.25, tf: D1}
+  trend: {fn: structure, swing: 3, tf: D1}
+detect: {long: 'trend.dir == 1 and lvd.resistance_touches >= $touches and close > lvd.resistance and close[1] <=
+    lvd.resistance', short: 'trend.dir == -1 and lvd.support_touches >= $touches and close < lvd.support and close[1]
+    >= lvd.support'}
+claim: {horizon: 5d, direction: with, move_atr: 2.0}
+status: rejected
+results:
+  tested: '2026-10-07'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 1680
+  excess_r: 0.043
+  ci: [-0.018, 0.104]
+  p: 0.24268
+  q: 0.5558
+  hit: 0.334
+  baseline_hit: 0.324
+  backtest:
+    trades: 2997
+    e_r: -0.112
+    ci: [-0.155, -0.068]
+    pf: 0.84
+    total_r: -334.2
+    cost_atr: 0.138
+    bracket: not needed
+    screen: true
+  why: 'doesn''t pay: excess +0.04 R (q 0.556), but as a trade -0.11R after costs, 90% CI top -0.07 < 0 on 2997'
+  report: results/formations/d1_level_break_h4_wide.md

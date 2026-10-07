@@ -1,0 +1,50 @@
+# Written by the Formationer (formations/widen.py): trend_crash_rebound on more symbols and timeframes,
+# because its own test was inconclusive on the full 10 years. Tested like any formation.
+formation: '1'
+id: trend_crash_rebound_wide
+name: A fall with a volatility spike rebounds (trend followers' crash) (widened)
+kind: reversal
+source: {type: widened, ref: trend_crash_rebound, summary: 'trend_crash_rebound on more data: + AUDUSD, BTCUSD,
+    ETHUSD, GER40, SOLUSD, US500, USDCAD, XAGUSD, XMRUSD, XRPUSD (its own test was inconclusive on the full 10 years:
+    71 events < 100). Written by the Formationer 2026-10-07, tested like any formation.'}
+description: 'At the trading day''s close (the H4 bar closing 17:00 New York), price is more than 2 daily ATR below
+  the daily close 20 days earlier and the 5-day ATR is over 1.5 times the 60-day ATR. Claim: a long rebounds by
+  1 daily ATR within 8 days (48 H4 bars). Bitcoin is left out: its trading day ends at UTC midnight.
+
+  '
+market:
+  symbols: [NAS100, XAUUSD, XTIUSD, EURUSD, GBPUSD, USDJPY, AUDUSD, BTCUSD, ETHUSD, GER40, SOLUSD, US500, USDCAD,
+    XAGUSD, XMRUSD, XRPUSD]
+  timeframes: [H4]
+  context_timeframes: [D1]
+session: {timezone: America/New_York}
+indicators:
+  atr: {fn: atr, length: 14, tf: D1}
+  atr_fast: {fn: atr, length: 5, tf: D1}
+  atr_slow: {fn: atr, length: 60, tf: D1}
+  day: {fn: sma, length: 1, tf: D1}
+detect: {long: 'time_is("17:00") and close < day[20] - 2 * atr and atr_fast > 1.5 * atr_slow'}
+claim: {horizon: 8d, direction: with, move_atr: 1.0}
+status: needs_more_data
+results:
+  tested: '2026-10-07'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 144
+  excess_r: -0.002
+  ci: [-0.152, 0.147]
+  p: 0.97892
+  q: 0.9972
+  hit: 0.486
+  baseline_hit: 0.464
+  backtest:
+    trades: 337
+    e_r: 0.054
+    ci: [-0.093, 0.201]
+    pf: 1.12
+    total_r: 18.2
+    cost_atr: 0.02
+    bracket: not needed
+    screen: true
+  why: 'inconclusive: excess -0.00 R, q 0.997; as a trade +0.05R after costs on 337'
+  report: results/formations/trend_crash_rebound_wide.md
