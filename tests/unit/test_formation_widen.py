@@ -62,13 +62,23 @@ def test_widen_all_writes_the_copy_and_archive_suggest_supersedes_the_original(t
     shutil.copytree(ROOT / "config" / "brokers", tmp_path / "config" / "brokers")     # the symbol maps
     for d in ("formations", "control", "data/bars/icmarkets/EURUSD/M1", "data/bars/icmarkets/GBPUSD/M1"):
         (tmp_path / d).mkdir(parents=True, exist_ok=True)
-    for sym in ("EURUSD", "GBPUSD"):
-        (tmp_path / "data" / "bars" / "icmarkets" / sym / "M1" / "2025.parquet").write_text("x")
+    import json
+    import os
+    import time
+    for sym, cov in (("EURUSD", [[1451606400, time.time()]]),                        # 2016 to now: downloaded
+                     ("GBPUSD", [[1451606400, 1600000000], [1600050000, time.time()]])):   # joined across a day
+        (tmp_path / "data" / "bars" / "icmarkets" / sym / "M1" / "coverage.json").write_text(json.dumps(cov))
+    (tmp_path / "data" / "bars" / "icmarkets" / "USDJPY" / "M1").mkdir(parents=True)          # half downloaded
+    (tmp_path / "data" / "bars" / "icmarkets" / "USDJPY" / "M1" / "coverage.json").write_text(
+        json.dumps([[1451606400, 1560000000]]))
     for name in ("symbol_groups.yaml", "costs.yaml"):
         (tmp_path / "config" / name).write_text((ROOT / "config" / name).read_text(encoding="utf-8"), encoding="utf-8")
     (tmp_path / "control" / "symbols.yaml").write_text((ROOT / "control" / "symbols.yaml").read_text(encoding="utf-8"),
                                                        encoding="utf-8")
     (tmp_path / "formations" / "lvl.yaml").write_text(yaml.safe_dump(_f()), encoding="utf-8")
+    assert w.downloading(tmp_path) == ["USDJPY"] and w.widen_all(tmp_path) == []     # waits for the download
+    old = time.time() - 3 * 86400
+    os.utime(tmp_path / "data" / "bars" / "icmarkets" / "USDJPY" / "M1" / "coverage.json", (old, old))   # stalled
     assert w.widen_all(tmp_path) == ["lvl_wide"]
     wide = yaml.safe_load((tmp_path / "formations" / "lvl_wide.yaml").read_text(encoding="utf-8"))
     assert wide["market"]["symbols"] == ["EURUSD", "GBPUSD"]  # only symbols whose history is downloaded

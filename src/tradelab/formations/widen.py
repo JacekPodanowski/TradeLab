@@ -4,7 +4,7 @@ detection and claim on more of our symbols and on the neighbouring timeframes, s
 none: the test already reads every bar before the holdout.
 
 How it widens (each choice keeps the claim the same claim):
-    symbols     every active symbol (control/symbols.yaml) whose M1 history is on the PC (data/bars/), unless an
+    symbols     every active symbol (control/symbols.yaml) whose M1 history is fully downloaded (with_bars), unless an
                 archived formation has the same `detect`: then that wider version was already tested and failed,
                 and the symbols stay
     timeframes  each one's neighbours on M15 / M30 / H1 / H4 where the claim's horizon is 3 to 50 bars; a
@@ -12,7 +12,8 @@ How it widens (each choice keeps the claim the same claim):
     horizon     a horizon in bars on one timeframe becomes the same time (`horizon: "120h"`), so it means the
                 same span on every timeframe
 
-The copy is `untested`, so the Formationer tests it like any formation: a new trial in the FDR total (honest: a
+Widening waits while a symbol's history is still downloading (its coverage changed in the last day), so a copy
+gets every symbol at once. The copy is `untested`, so the Formationer tests it like any formation: a new trial in the FDR total (honest: a
 wider test is a new test). It is never widened again, and an original whose copy has a verdict is listed by
 `tradelab archive suggest` as superseded. widen_all() runs in the research worker every 10 minutes (beside the
 knowledge results and the candidates' jobs); the Lab publishes formations/ with its results.
@@ -105,18 +106,56 @@ def _valid(root: Path, w: dict) -> bool:
     return not errs
 
 
-def with_bars(root: Path, data: Path | None = None) -> list[str]:
-    """Active symbols whose M1 history is downloaded (data/bars/<broker>/<symbol>/M1/): a symbol still being
-    downloaded would test on nothing."""
+def with_bars(root: Path, data: Path | None = None, now: float | None = None) -> list[str]:
+    """Active symbols whose M1 history is fully downloaded: data/bars/<broker>/<symbol>/M1/coverage.json holds one
+    unbroken range from early 2016 to the last two weeks. A download still running (or scattered on-demand fetches)
+    doesn't count: a test on it would fetch the missing years through the Trader, and the broker rate-limits that
+    (2026-10-06: the widened tests and a download together got the Trader disconnected)."""
+    import json
+    import time
     from ..symbols import active_symbols
+    now = now if now is not None else time.time()
+    first, recent, gap = 1454284800.0, now - 14 * 86400, 2 * 86400          # 2016-02-01; ranges closer than 2 days join
     bars = Path(data or Path(root) / "data") / "bars"
-    have = {d.parent.name for d in bars.glob("*/*/M1") if any(d.iterdir())} if bars.is_dir() else set()
-    return sorted(s for s in active_symbols(root) if s in have)
+    full = set()
+    for cov in (bars.glob("*/*/M1/coverage.json") if bars.is_dir() else []):
+        try:
+            ranges = sorted(json.loads(cov.read_text(encoding="utf-8")))
+        except (OSError, ValueError):
+            continue
+        merged: list[list[float]] = []
+        for a, b in ranges:
+            if merged and a <= merged[-1][1] + gap:
+                merged[-1][1] = max(merged[-1][1], b)
+            else:
+                merged.append([a, b])
+        if any(a <= first and b >= recent for a, b in merged):
+            full.add(cov.parent.parent.name)
+    return sorted(s for s in active_symbols(root) if s in full)
+
+
+def downloading(root: Path, data: Path | None = None, now: float | None = None) -> list[str]:
+    """Active symbols whose history is incomplete but whose coverage changed in the last day: a download is running.
+    Widening waits for them, so each formation is widened once, on every symbol."""
+    import time
+    from ..symbols import active_symbols
+    now = now if now is not None else time.time()
+    done = set(with_bars(root, data, now))
+    bars = Path(data or Path(root) / "data") / "bars"
+    out = []
+    for s in sorted(set(active_symbols(root)) - done):
+        covs = list(bars.glob(f"*/{s}/M1/coverage.json")) if bars.is_dir() else []
+        if any(now - c.stat().st_mtime < 86400 for c in covs):
+            out.append(s)
+    return out
 
 
 def widen_all(root: Path, data: Path | None = None) -> list[str]:
-    """Write the widened copy of every formation due one; returns the ids written."""
+    """Write the widened copy of every formation due one (not while a symbol is still downloading); returns the
+    ids written."""
     root = Path(root)
+    if downloading(root, data):
+        return []
     fdir = root / "formations"
     adir = fdir / "archive"
     archived = [load(p).get("detect") for p in sorted(adir.glob("*.yaml"))] if adir.is_dir() else []
