@@ -1,0 +1,28 @@
+# FAMILY fx_ema_cross_daily_trend | GENERAL | versions 1/10
+[GENERAL] Works on: EURUSD, GBPUSD. On H1, go long when EMA 21 crosses above EMA 50 while price is above the daily EMA 200 (short: the mirror); stop 1.5 ATR, target 3 ATR, closed before the weekend. Hypothesis: a short trend turning in the direction of the long one catches the slow, multi-week FX tr
+
+## LINEAGE (live)
+-
+
+## TRACKS (live, by E)
+-
+
+## EXITS (live)
+-
+
+## MANAGEMENT (live; E and SD of the same trades: real, first bracket untouched, no stop/target moves)
+- (no shadow outcomes yet: the Lab's M1 cache must cover the trades)
+
+## FINDINGS (live; kept: >= 15 trades, |effect| >= 0.15R, BH q <= 0.1; MFE/MAE checks)
+- (fewer than 15 trades per segment yet)
+
+## BACKTESTS (backfill, iid CI)
+|variant|track|period|N|E|CI|PF|v|
+|fx_ema_cross_daily_trend@v1|EURUSD@H1|3Y|152|+0.11|-0.09..+0.31|1.2|OPEN|
+|fx_ema_cross_daily_trend@v1|EURUSD@H1|5Y|215|+0.05|-0.11..+0.22|1.1|OPEN|
+|fx_ema_cross_daily_trend@v1|GBPUSD@H1|5Y|231|+0.03|-0.13..+0.19|1.0|OPEN|
+|fx_ema_cross_daily_trend@v1|EURUSD@H1|10Y|478|+0.01|-0.09..+0.12|1.0|OPEN|
+|fx_ema_cross_daily_trend@v1|GBPUSD@H1|1Y|55|0.00|-0.42..+0.42|1.0|n<100|
+|fx_ema_cross_daily_trend@v1|EURUSD@H1|1Y|51|-0.01|-0.32..+0.31|1.0|n<100|
+|fx_ema_cross_daily_trend@v1|GBPUSD@H1|3Y|167|-0.03|-0.22..+0.16|1.0|OPEN|
+|fx_ema_cross_daily_trend@v1|GBPUSD@H1|10Y|503|-0.06|-0.16..+0.05|0.9|OPEN|

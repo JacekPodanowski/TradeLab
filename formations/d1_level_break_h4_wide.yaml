@@ -25,6 +25,6 @@ detect: {long: 'trend.dir == 1 and lvd.resistance_touches >= $touches and close 
     lvd.resistance', short: 'trend.dir == -1 and lvd.support_touches >= $touches and close < lvd.support and close[1]
     >= lvd.support'}
 claim: {horizon: 5d, direction: with, move_atr: 2.0}
-status: needs_more_data
+status: testing
 results: {tested: '2026-10-06', study_v: 4, error: 'TraderError: HTTP 503: DISCONNECTED: broker not connected: BLOCKED_PAYLOAD_TYPE:
     You are being rate limited', report: results/formations/d1_level_break_h4_wide.md}

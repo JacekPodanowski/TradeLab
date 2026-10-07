@@ -23,4 +23,4 @@ detect:
   long: "time_is(\"00:00\") and us.close > us.open"
   short: "time_is(\"00:00\") and us.close < us.open"
 claim: {horizon: "8h", direction: with, move_atr: 0.3}
-status: untested
+status: testing

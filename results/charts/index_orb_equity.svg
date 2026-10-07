@@ -5,9 +5,9 @@
 <line x1='44' x2='530' y1='40.0' y2='40.0' stroke='#272225' stroke-width='1'/>
 <text x='38' y='44.0' font-size='10' fill='#948A87' text-anchor='end'>0R</text>
 <text x='38' y='44.0' font-size='10' fill='#948A87' text-anchor='end'>+0</text>
-<text x='38' y='236.0' font-size='10' fill='#948A87' text-anchor='end'>-1</text>
-<text x='530' y='252' font-size='10' fill='#948A87' text-anchor='end'>trades → 1</text>
-<polyline points='44.0,40.0 530.0,232.0' fill='none' stroke='#D9826F' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'><title>index_orb@v1: -0.7R over 1 trades</title></polyline>
+<text x='38' y='236.0' font-size='10' fill='#948A87' text-anchor='end'>-2</text>
+<text x='530' y='252' font-size='10' fill='#948A87' text-anchor='end'>trades → 2</text>
+<polyline points='44.0,40.0 287.0,116.6 530.0,232.0' fill='none' stroke='#D9826F' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'><title>index_orb@v1: -1.8R over 2 trades</title></polyline>
 <circle cx='530.0' cy='232.0' r='4' fill='#D9826F' stroke='#1C191C' stroke-width='2'/>
-<text x='538' y='236.0' font-size='11' fill='#BDB3AF'>index_orb@v1 -0.7R</text>
+<text x='538' y='236.0' font-size='11' fill='#BDB3AF'>index_orb@v1 -1.8R</text>
 </svg>
