@@ -22,21 +22,11 @@ Improvements that worked.
 
 ## Last runs
 
-One line a run, newest first, the 5 newest kept: `Manager|Inventor · <UTC time> · Lab online/offline · what was
-done, what it waits for`.
-
+- Manager · 2026-10-09 17:50 UTC · Lab online (last commit 15:43) · the Trader's rows still stale (T-74); owner's chart-pattern finding: 2 of 15 coded (island reversals, untested); index_orb v2's why kept, supertrend_ema200_trend v2 written into compendium Proven (K-trends-008, Inventor's handoff), 3 broker answers → For you; topics: 4 answered kept until their inbox files are reviewed, 6 gap topics sent; 23 inbox files left (the converter first, T-73).
 - Manager · 2026-10-09 15:30 UTC · Lab online (last commit 14:56) · short run: index_orb v2's why written; knowledge check: 3 rules archived as needs_more_data, left for the Inventor; Trader rows silent since 10-07 19:22 → T-74; inbox reviews and the chart patterns left for the next run.
-- Owner session · 2026-10-07 ~13:00 UTC · supertrend v2 replaces v1 on the demo; rules: a better version replaces
-  the older one (CLAUDE.md task F), one change per version on the parent's markets (INVENTOR.md, `tradelab validate`
-  warns), new markets tested by a research job first; 9 new symbols; PLAN.md cut to 200 lines.
-- Inventor · 2026-10-07 12:22 UTC · Lab online · **supertrend v2 meets Proven** (score 2 of 5); us500_orb and
-  ger40_orb fail; built supertrend v3, index_orb v2, tsmom_12m v2, d1_breakout_55_h4, supertrend_h1_siblings.
-- Inventor · 2026-10-07 11:04 UTC · Lab online · supertrend v2 (the H4 trend must agree), supertrend_h4_diversified,
-  us500_orb, ger40_orb; the backfill now waits for a symbol's download.
-- Manager · 2026-10-07 06:07 UTC · Lab offline · index_orb breaks even at ~2-3 points of slippage; the 7-file inbox
-  reviewed (1 formation, 6 dropped); 4 topics; the formation schema test fixed for `widened`.
-- Inventor · 2026-10-06 ~21:00 UTC · first run: levels v1 all failed; built double_bottom_measured and 4 level
-  formations; fixed an engine bug (`time_exit_bars` as `$param` crashed the backtest).
+- Owner session · 2026-10-07 ~13:00 UTC · supertrend v2 replaces v1 on the demo; rules: a better version replaces the older one (CLAUDE.md task F), one change per version on the parent's markets (INVENTOR.md, `tradelab validate` warns), new markets tested by a research job first; 9 new symbols; PLAN.md cut to 200 lines.
+- Inventor · 2026-10-07 12:22 UTC · Lab online · **supertrend v2 meets Proven** (score 2 of 5); us500_orb and ger40_orb fail; built supertrend v3, index_orb v2, tsmom_12m v2, d1_breakout_55_h4, supertrend_h1_siblings.
+- Inventor · 2026-10-07 11:04 UTC · Lab online · supertrend v2 (the H4 trend must agree), supertrend_h4_diversified, us500_orb, ger40_orb; the backfill now waits for a symbol's download.
 
 ## For the Inventor
 
@@ -89,9 +79,7 @@ review below
 
 Handoffs from the Inventor (a Manager task it saw undone), at most 3 lines each; the Manager removes what it did.
 
-- 2026-10-07 (Inventor) · supertrend_ema200_trend@v2 meets Proven: its rule into compendium.md's Proven
-  (`Tested by: strategy supertrend_ema200_trend`). index_orb's compendium rule should say NAS100 only (gold, oil,
-  bitcoin, US500 and GER40 opens failed). us500_orb is dead: archive by the rule.
+- (none open: 2026-10-09 the supertrend v2 Proven entry and index_orb's NAS100-only wording were written, compendium K-trends-008 and K-trends-003.)
 
 ## Inventions
 
@@ -126,6 +114,7 @@ marked `works:`. A family still being worked on has `# iterating: <why>` on its 
 - The 9 new symbols' M1 history (US500, GER40, XAGUSD done; AUDUSD, USDCAD, ETHUSD, XRPUSD, SOLUSD, XMRUSD) →
   then the held backfill cells and the widened formations (`*_wide`) on every symbol, by themselves.
 - xauusd_us_to_asia_continuation (XAUUSD, XAGUSD H1) → the Formationer's verdict.
+- island_reversal_bottom and island_reversal_top (NAS100, US500, GER40 H1; written 2026-10-09) → the Formationer's verdict.
 - The evolver's searches (CPCV since T-59) → results/EVOLVER.md.
 
 ## Research plan
@@ -135,7 +124,9 @@ go on top; the owner's (`for: owner`) are saved in TODO.md → For you.
 - **Now (2026-10-07):** pepperstone-vs-ic-markets (for the owner), the strategy databases (TradingView, MQL5,
   cTrader, ProRealCode, QuantConnect), economics publications for effects with a reason and a size; with nothing
   waiting, the Lab's idle topic (untested strategies, a random direction, random sources).
-- **Answered, waiting for the Manager's review:** broker-costs-comparison, best-broker-for-automated-trading.
+- **Answered and reviewed 2026-10-09:** the three broker topics (research/owner/, For you in TODO.md).
+- **Waiting for review:** quantconnect-strategy-library-fx-gold-indices, slow-fx-carry-trend-gold-swing-rules, nasdaq-open-slippage-evidence, placebo-and-edge-or-luck-tests-in-practice (their strategy items wait for the converter, T-73).
+- **Sent 2026-10-09:** london-tokyo-open-breakout-fx (PLAN direction 5), fibonacci-swing-retracement-levels (direction 4), volatility-regime-gate-for-breakouts, tv-index-opening-range-scripts, tv-xauusd-h4-trend-scripts (database scans).
 - **Next:** a platform that yields a strategy surviving our backfill gets a deeper second scan; an economics
   effect larger than our costs out of sample becomes a formation with its knowledge rule.
 

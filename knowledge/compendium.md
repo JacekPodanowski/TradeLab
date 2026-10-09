@@ -40,7 +40,7 @@ the entry when it switches versions; the Inventor reads this section before it e
 **Applies to:** NAS100 at the New York open, M5.
 **Source:** Zarattini, C. & Aziz, A. (2023), Can Day Trading Really Be Profitable?, SSRN 4416622; replication with a cost test: github.com/giovannibrusco/zarattini-2023-orb-qqq (practitioner, not reviewed by us).
 **Evidence:** paper plus practitioner replication; proven by us (below)
-**Use:** index_orb trades it. Distrust any filter whose gain sits in one year.
+**Use:** index_orb trades it. Distrust any filter whose gain sits in one year. NAS100 only: the same rule on gold, oil, bitcoin, US500 and GER40 opens failed (us500_orb and ger40_orb 10Y −0.08R and −0.02R; us_open_orb on XAUUSD/XTIUSD/BTCUSD).
 **Tested by:** strategy index_orb (NAS100 M15 opening-range breakout): 5Y +0.14R a trade ±0.12 on 868 trades, 10Y +0.15R ±0.09 on 1,687, after costs v2 (results/BACKFILL.md, 2026-10-02). The event study of nas100_orb_breakout (1-ATR stop, M5) was rejected: the edge needs index_orb's exits. Holdout exam not run yet. **Cost risk (audit A-25, 2026-10-06):** at 7 points of NAS100 slippage a fill (the model's 0.5) it loses: 5Y −0.13R ±0.105 on 868, 10Y −0.29R ±0.07 on 1,687 (results/jobs/index-orb-slippage-7.md); jobs at 2, 3 and 5 points find its break-even. **Placebo (audit A-26, 2026-10-06):** does its direction beat a random direction at the same moments? control/jobs/placebo-orb.yaml (5Y, 10Y); a gold NY ORB failed exactly this test (K-gold-003). **Passed 2026-10-06:** p 0.018 on 5Y, p 0.001 on 10Y (results/jobs/placebo-orb.md): its direction beats a coin, so the edge is the first bar's direction, not only the open's timing. **Break-even (2026-10-06 06:07):** 10Y +0.02R ±0.085 at 2 points, −0.06R at 3, −0.18R at 5: proven only below ~1-2 points a fill; the Trader's real fills decide (T-53).
 **Result (strategy index_orb, 2026-10-07):** v1 1Y +0.104 ±0.245R/tr, 172 trades; 3Y +0.118 ±0.156R/tr, 514 trades; 5Y +0.144 ±0.122R/tr, 868 trades; 10Y +0.150 ±0.090R/tr, 1687 trades · v2 1Y +0.117 ±0.247R/tr, 170 trades; 3Y +0.130 ±0.157R/tr, 508 trades; 5Y +0.154 ±0.123R/tr, 860 trades; 10Y +0.155 ±0.091R/tr, 1676 trades → results/BACKFILL.md
 **Result (job placebo-orb, 2026-10-06):** index_orb@v1 5Y: beats the placebo (p 0.018, 866 signals); index_orb@v1 10Y: beats the placebo (p 0.001, 1683 signals); nas100_orb_retrace@v1 5Y: no better than a random direction (p 0.203, 308 signals); nas100_orb_retrace@v1 10Y: no better than a random direction (p 0.722, 518 signals) → results/jobs/placebo-orb.md
@@ -56,6 +56,16 @@ the entry when it switches versions; the Inventor reads this section before it e
 **Result (job placebo-others, 2026-10-06):** us_open_orb@v1 5Y: no better than a random direction (p 0.734, 1773 signals); xtiusd_pit_orb@v1 5Y: no better than a random direction (p 0.255, 721 signals); london_breakout_au@v1 5Y: no better than a random direction (p 0.841, 1057 signals); xauusd_asia_drift@v1 5Y: beats the placebo (p 0.006, 1286 signals) → results/jobs/placebo-others.md
 **Use:** what not to trade: no filter or sweep rescues an archetype that fails its placebo (the source's pre-registered rule); index_orb on NAS100 faces the same test (control/jobs/placebo-orb.yaml).
 **Confirmed (2026-10-06):** our us_open_orb (index_orb's rules on XAUUSD, XTIUSD, BTCUSD) lost (5Y -0.14R/tr ±0.08 on 1,773) and was no better than a random direction (placebo p 0.73); archived. Only NAS100's open carries a direction (K-trends-003).
+
+### K-trends-008 · A short-term trend signal gets better when the next timeframe up agrees
+**Rule:** A Supertrend flip on H1 is taken only when the close is on the same side of the EMA 200 and the H4 Supertrend points the same way (the trade is the flip's direction); on BTCUSD and XAUUSD.
+**Applies to:** supertrend_ema200_trend, H1 entries with the H4 context, BTCUSD and XAUUSD.
+**Source:** the Inventor's own hypothesis from our trade data (PLAN.md → Inventions 1, 2026-10-06/07): the v1 flips against the H4 trend were counter-trend wiggles. Not from a published source.
+**Evidence:** our backfill and placebo tests; proven by us (below).
+**Use:** supertrend_ema200_trend trades it on the demo (v2). Two symbols only: its out-of-sample copies on US500, GER40, XAGUSD and ETHUSD failed (supertrend_h4_diversified 10Y −0.03R, supertrend_h1_siblings 10Y −0.07R).
+**Tested by:** strategy supertrend_ema200_trend (v2 over v1, BACKFILL and the auto placebo and stress jobs), results/BACKFILL.md and results/jobs/auto-*.
+**Result (strategy supertrend_ema200_trend v2, 2026-10-07):** 3Y +0.11 ±0.08R/tr on ~500 trades; 5Y +0.08 ±0.07R/tr; 10Y +0.09 ±0.06R/tr on 1,312 trades (v1's 10Y was +0.04 ±0.05 on 1,754) → results/BACKFILL.md. Placebo p 0.011 (5Y) / 0.001 (10Y); at 3× slippage 10Y +0.054R a trade → results/jobs/auto-*.
+**Confirmed (2026-10-09, Manager):** the interval is above 0 on 3Y, 5Y and 10Y after costs on ≥ 100 trades each, and the placebo beats a random direction: proven under knowledge/README.md's definition. Its v3 (the H4 flip back as the exit) is under test beside it.
 
 ## Failed
 
