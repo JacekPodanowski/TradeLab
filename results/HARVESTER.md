@@ -8,14 +8,15 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 
 | topic | state |
 |---|---|
-| `pepperstone-vs-ic-markets` | result in research/inbox/free/pepperstone-vs-ic-markets.md (2026-10-07) |
-| `broker-costs-comparison` | result in research/inbox/free/broker-costs-comparison.md (2026-10-07) |
-| `best-broker-for-automated-trading` | result in research/inbox/free/best-broker-for-automated-trading.md (2026-10-07) |
-| `trend-detection-market-structure` | result in research/inbox/free/trend-detection-market-structure.md (2026-10-06) |
 | `quantconnect-strategy-library-fx-gold-indices` | result in research/inbox/free/quantconnect-strategy-library-fx-gold-indices.md (2026-10-07) |
 | `slow-fx-carry-trend-gold-swing-rules` | result in research/inbox/free/slow-fx-carry-trend-gold-swing-rules.md (2026-10-07) |
 | `nasdaq-open-slippage-evidence` | result in research/inbox/free/nasdaq-open-slippage-evidence.md (2026-10-07) |
 | `placebo-and-edge-or-luck-tests-in-practice` | result in research/inbox/free/placebo-and-edge-or-luck-tests-in-practice.md (2026-10-07) |
+| `london-tokyo-open-breakout-fx` | queued |
+| `fibonacci-swing-retracement-levels` | queued |
+| `volatility-regime-gate-for-breakouts` | queued |
+| `tv-index-opening-range-scripts` | queued |
+| `tv-xauusd-h4-trend-scripts` | queued |
 | `explore-20261007-1813` | result in research/inbox/free/explore-20261007-1813.md (2026-10-07) |
 | `explore-20261007-1826` | result in research/inbox/free/explore-20261007-1826.md (2026-10-07) |
 | `explore-20261007-1857` | result in research/inbox/free/explore-20261007-1857.md (2026-10-07) |

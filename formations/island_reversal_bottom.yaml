@@ -32,4 +32,17 @@ claim:
   horizon_bars: 24                     # one trading day of H1 bars
   direction: with                      # with = up, the direction of the signal
   move_atr: 1.0
-status: untested
+status: needs_more_data
+results:
+  tested: '2026-10-09'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 4
+  excess_r: 0.94
+  ci: [0.905, 0.974]
+  p: 1.0e-05
+  q: null
+  hit: 1.0
+  baseline_hit: 0.53
+  why: 4 events < 100
+  report: results/formations/island_reversal_bottom.md

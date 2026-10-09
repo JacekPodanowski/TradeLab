@@ -32,4 +32,17 @@ claim:
   horizon_bars: 24
   direction: with                      # with = down
   move_atr: 1.0
-status: untested
+status: needs_more_data
+results:
+  tested: '2026-10-09'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 6
+  excess_r: 0.042
+  ci: [-0.836, 0.92]
+  p: 0.92681
+  q: null
+  hit: 0.5
+  baseline_hit: 0.48
+  why: 6 events < 100
+  report: results/formations/island_reversal_top.md

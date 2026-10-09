@@ -4,7 +4,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 R per trade; d = the variant minus its parent on the same trades.
 
 - **waits:** no
-- **searching:** nothing
+- **searching:** S-0137 ema200_adx_gold_cross@v1, stage screen, since 2026-10-09T16:00, 3 backtests (2 from backfill cells), 57 queued
 
 ## Last search per family
 
@@ -70,7 +70,6 @@ R per trade; d = the variant minus its parent on the same trades.
 
 ## Last 30 events
 
-- 2026-10-09T12:56 SEARCH index_orb variant=index_orb@v2 search=S-0122: IS 2021-04-01..2024-09-30, OOS ..2026-04-01, 1 tracks
 - 2026-10-09T12:58 REFUSED index_orb variant=index_orb@v2 search=S-0122: no finding: best min_bar_atr 0.05→0.2: d +0.08R < 0.10 p=0.354 (65 tried in the family)
 - 2026-10-09T12:58 SEARCH pwh_pwl_sweep_reversal_eurusd_wide_f variant=pwh_pwl_sweep_reversal_eurusd_wide_f@v1 search=S-0123: IS 2021-04-01..2024-09-30, OOS ..2026-04-01, 2 tracks
 - 2026-10-09T12:58 REFUSED pwh_pwl_sweep_reversal_eurusd_wide_f variant=pwh_pwl_sweep_reversal_eurusd_wide_f@v1 search=S-0123: no finding: best tp_atr 1.5→1.95: d +0.02R < 0.10 p=0.205 (10 tried in the family)
@@ -100,6 +99,7 @@ R per trade; d = the variant minus its parent on the same trades.
 - 2026-10-09T14:48 REFUSED nas100_midday_long variant=nas100_midday_long@v1 search=S-0135: no finding: best sl_atr 3.0→4.0: d +0.00R < 0.10 p=0.33 (6 tried in the family)
 - 2026-10-09T14:48 SEARCH opening_range_breakout variant=opening_range_breakout@v1 search=S-0136: IS 2021-04-01..2024-09-30, OOS ..2026-04-01, 2 tracks
 - 2026-10-09T14:48 REFUSED opening_range_breakout variant=opening_range_breakout@v1 search=S-0136: no finding: best target_r 0.5→1.5: d +0.00R < 0.10 p=1 (11 tried in the family)
+- 2026-10-09T16:00 SEARCH ema200_adx_gold_cross variant=ema200_adx_gold_cross@v1 search=S-0137: IS 2021-04-01..2024-09-30, OOS ..2026-04-01, 2 tracks
 
 ## Out of sample
 
