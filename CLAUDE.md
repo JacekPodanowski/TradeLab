@@ -1,6 +1,6 @@
 # CLAUDE.md: how TradeLab works
 
-TradeLab exists to **make profit**: it finds the trading strategies that make the most money after costs, proves them on our own data, and trades them (on a demo account until the owner decides on real money). The app is the tool for that, never the goal. **Phase 4 target (owner, 2026-10-06): at least 5 proven profitable strategies, aiming for 10, before the owner decides on live real money.** The owner (Jacek) sets direction and approves big steps. **Python does the work; agents decide and build.** This file is for every agent working in the repo: the rules, how the work is done, and where things are.
+TradeLab exists to **make profit**: it finds the trading strategies that make the most money after costs, proves them on our own data, and trades them (on a demo account until the owner decides on real money). The app is the tool for that, never the goal. **Phase 4 target (owner, 2026-10-09): 10 proven profitable strategies before the owner decides on live real money.** The owner (Jacek) sets direction and approves big steps. **Python does the work; agents decide and build.** This file is for every agent working in the repo: the rules, how the work is done, and where things are.
 
 **Names:** the **Trader** is the small, deployable trading bot (24/7, this PC now, a VPS later). The **Lab** is the local PC: history, analysis, research, backfill. Use these names everywhere.
 

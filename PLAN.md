@@ -7,8 +7,8 @@ items in For the Developer. **At most 200 lines** (owner, 2026-10-07): a dead or
 one line in Done; a handoff is at most 3 lines.
 
 **Goal:** strategies that make the most profit after costs, proven on our data (knowledge/README.md: Proven).
-**Phase 4 target (owner, 2026-10-06): ≥ 5 proven profitable strategies, aiming for 10, then live with real money
-(the owner decides). Score: 2 of 5** (Proven = knowledge/README.md; the holdout exam comes before real money):
+**Phase 4 target (owner, 2026-10-09): 10 proven profitable strategies, then live with real money
+(the owner decides). Score: 2 of 10** (Proven = knowledge/README.md; the holdout exam comes before real money):
 - **index_orb@v1** (NAS100 opening-range breakout): 10Y +0.15R a trade ±0.09 on 1,687; beats a random direction
   (p 0.001); cost-fragile: break-even ~2-3 points of slippage a fill (audit A-25); NAS100 only (6 other opens failed).
 - **supertrend_ema200_trend@v2** (an H1/H4 Supertrend flip with the EMA 200 and the H4 trend; BTCUSD, XAUUSD):
