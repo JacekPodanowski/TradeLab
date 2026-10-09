@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** running `volatility-regime-gate-for-breakouts` since 2026-10-09T16:26:15Z
+**Agent:** running `tv-index-opening-range-scripts` since 2026-10-09T16:50:57Z
 
 | topic | state |
 |---|---|
@@ -12,8 +12,8 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `placebo-and-edge-or-luck-tests-in-practice` | result in research/inbox/free/placebo-and-edge-or-luck-tests-in-practice.md (2026-10-07) |
 | `london-tokyo-open-breakout-fx` | result in research/inbox/free/london-tokyo-open-breakout-fx.md (2026-10-09) · 10 searches of about 10 |
 | `fibonacci-swing-retracement-levels` | result in research/inbox/free/fibonacci-swing-retracement-levels.md (2026-10-09) · 5 searches of about 10 |
-| `volatility-regime-gate-for-breakouts` | running |
-| `tv-index-opening-range-scripts` | queued |
+| `volatility-regime-gate-for-breakouts` | result in research/inbox/free/volatility-regime-gate-for-breakouts.md (2026-10-09) · 10 searches of about 10 |
+| `tv-index-opening-range-scripts` | running |
 | `tv-xauusd-h4-trend-scripts` | queued |
 | `explore-20261007-1813` | result in research/inbox/free/explore-20261007-1813.md (2026-10-07) |
 | `explore-20261007-1826` | result in research/inbox/free/explore-20261007-1826.md (2026-10-07) |
@@ -27,6 +27,7 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-10-09 | `strategies/vol_gated_donchian/v1.tsf.yaml` | volatility-regime-gate-for-breakouts#1 | testing |
 | 2026-10-09 | `fib_deep_retracement_continuation` |  | archived: rejected; 4,353 events; excess +0.00 R; as a trade -0.06R after costs on 6,560 |
 | 2026-10-09 | `tokyo_magic_candle_break_usdjpy` |  | archived: rejected; 3,326 events; excess -0.02 R; as a trade -0.97R after costs on 7,653 |
 | 2026-10-09 | `tokyo_open_range_break_usdjpy` |  | archived: rejected; 170 events; excess -0.20 R; as a trade -0.23R after costs on 244 |
@@ -46,4 +47,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-09 | `td_setup9_exhaustion` | explore-20261007-1744#1 | invalid: dry run: a state, not a one-bar event: 70% of its 260 true XAUUSD H1 bars in the |
 | 2026-10-09 | `h_btc_expiry_reversal` |  | archived: rejected; 2,556 events; excess +0.01 R; as a trade -0.55R after costs on 2,524 |
 | 2026-10-09 | `btc_expiry_reversal` |  | archived: rejected; 1,122 events; excess +0.06 R; as a trade -0.46R after costs on 1,122 |
-| 2026-10-09 | `strategies/ichimoku_kijun_cross/v1.tsf.yaml` | explore-20261007-1707#1 | testing |

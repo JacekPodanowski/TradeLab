@@ -1,0 +1,122 @@
+# Harvested from volatility-regime-gate-for-breakouts#1 by the free research agents (2026-10-09); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: vol_gated_donchian
+  version: 1
+  name: Volatility-Gated Donchian Breakout
+  author: webharvester
+  created: '2026-10-09'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: NAS100, US500 (source: best on equity-index futures at H1). Donchian 20-bar breakout gated
+    by an ATR regime filter: enter long (short) on a close above the prior 20-bar high (below the prior 20-bar low) only while
+    ATR(14) is at least the baseline ATR(50) (expanding-volatility regime); stay flat when ATR has shrunk below baseline.
+    Revisits the failed donchian_trend / donchian20 breakout line with a vol gate as new evidence. Source: Fractiz "Pattern
+    Rotation," https://www.fractiz.com/strategies/pattern-rotation/ ; exit is a fixed 2:1 point bracket in the source (NQ:
+    TP 200 / SL 100), re-based here to ATR units.
+
+    '
+  tags:
+  - trend
+  - breakout
+  - volatility
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: volatility-regime-gate-for-breakouts#1
+market:
+  symbols:
+  - NAS100
+  - US500
+  timeframes:
+  - H1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 96h
+params:
+  channel: 20
+  atr_fast: 14
+  atr_slow: 50
+  regime_min: 1.0
+  sl_atr: 1.0
+  tp_atr: 2.0
+indicators:
+  dc:
+    fn: donchian
+    length: $channel
+  atr:
+    fn: atr
+    length: $atr_fast
+  atr_base:
+    fn: atr
+    length: $atr_slow
+filters:
+- name: vol_expansion
+  when: atr >= atr_base * $regime_min
+open:
+  long:
+    trigger: close > dc.upper[1]
+    order:
+      type: market
+  short:
+    trigger: close < dc.lower[1]
+    order:
+      type: market
+  max_per_day: 2
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    atr: $tp_atr
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+      min: 0.5
+      max: 2.0
+      step: 0.25
+    tp_atr:
+      role: exit
+      min: 1.0
+      max: 4.0
+      step: 0.5
+    channel:
+      role: entry
+      choices:
+      - 10
+      - 20
+      - 40
+    regime_min:
+      role: filter
+      min: 0.8
+      max: 1.5
+      step: 0.1
+    atr_fast:
+      role: filter
+      choices:
+      - 7
+      - 14
+      - 21
+    atr_slow:
+      role: filter
+      choices:
+      - 35
+      - 50
+      - 100
+  constraints:
+  - tp_atr > sl_atr
+risk:
+  size: default

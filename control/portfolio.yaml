@@ -19,6 +19,7 @@ families:
   ichimoku_tk_cloud: {enabled: false}   # harvested explore-20261007-1924#1 2026-10-09
   xauusd_h4_donchian: {enabled: false}   # harvested slow-fx-carry-trend-gold-swing-rules#1 2026-10-09
   xagusd_h1_ema_cross: {enabled: false}   # harvested slow-fx-carry-trend-gold-swing-rules#2 2026-10-09
+  vol_gated_donchian: {enabled: false}   # harvested volatility-regime-gate-for-breakouts#1 2026-10-09
 
 # Example of later entries written by the Manager:
 #  london_breakout: {enabled: true, pin: [v3], prune: [v2, v5], note: "v3 best E after costs"}
