@@ -1,0 +1,87 @@
+# Harvested from explore-20261007-1240#1 by the free research agents (2026-10-09); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: orb_dynamic_range
+  version: 1
+  name: ES 15-min ORB with dynamic SL/TP by range
+  author: webharvester
+  created: '2026-10-09'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: NAS100, US500 (M1, US session). Opening range 09:30-09:44 NY; signal 09:45-10:59 NY on
+    the first close above orb_high (long) or below orb_low (short); 1 trade/day; entry at the open of the next bar (1-minute
+    entry delay); stop = orb_size * orb_ratio, target = risk * rr; same-candle TP/SL counts as SL (conservative); exit at
+    end of day if neither is hit. Source: Wojtek0110/opening_range_breakout_backtest, GitHub.
+
+    '
+  tags:
+  - orb
+  - breakout
+  - intraday
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261007-1240#1
+market:
+  symbols:
+  - NAS100
+  - US500
+  timeframes:
+  - M1
+session:
+  timezone: America/New_York
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 09:45
+    - '10:59'
+  flatten:
+    eod: true
+  max_hold: 7h
+params:
+  orb_ratio: 1.0
+  rr: 2.0
+indicators:
+  orb:
+    fn: session_range
+    start: 09:30
+    end: 09:44
+open:
+  long:
+    trigger: close > orb.high
+    order:
+      type: market
+  short:
+    trigger: close < orb.low
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    price:
+      long: close - orb.size * $orb_ratio
+      short: close + orb.size * $orb_ratio
+  take_profit:
+    price:
+      long: close + orb.size * $orb_ratio * $rr
+      short: close - orb.size * $orb_ratio * $rr
+  same_candle: sl
+evolution:
+  tune:
+    orb_ratio:
+      role: stop
+    rr:
+      role: exit
+      min: 1.0
+      max: 4.0
+      step: 0.5
+  constraints:
+  - rr >= 1.0
+risk:
+  size: default

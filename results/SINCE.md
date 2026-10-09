@@ -13,7 +13,7 @@ What the Lab produced since the Manager's and the Inventor's last run, then the 
   - double_top: needs_more_data (0 events < 100)
 - job answers: 6 new → results/jobs/<name>.md: auto-placebo-index_orb-v2, auto-placebo-supertrend_ema200_trend-v2, auto-placebo-supertrend_ema200_trend-v3 …
 - evolver: 13 search(es) → results/EVOLVER.md: 0 kept, 11 refused, 2 error(s)
-- drafts from the free agents → research/intake.jsonl: 8 archived, 8 imported
+- drafts from the free agents → research/intake.jsonl: 8 archived, 10 imported, 2 invalid
 - archived: 22 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-09 · **d1_breakout_55_h4** · 3Y -0.008R/tr on 211 (not above +0.02: no edge now), 10Y -18.7R (-0.03R/tr) on 625: none ov
   - 2026-10-09 · **supertrend_h1_siblings** · 3Y -0.010R/tr on 339 (not above +0.02: no edge now), 10Y -67.1R (-0.07R/tr) on 953: no
@@ -41,7 +41,7 @@ Decisions left for the Manager:
   - double_top: needs_more_data (0 events < 100)
 - job answers: 4 new → results/jobs/<name>.md: auto-placebo-index_orb-v2, auto-placebo-supertrend_ema200_trend-v3, auto-stress-index_orb-v2 …
 - evolver: 13 search(es) → results/EVOLVER.md: 0 kept, 11 refused, 2 error(s)
-- drafts from the free agents → research/intake.jsonl: 8 archived, 8 imported
+- drafts from the free agents → research/intake.jsonl: 8 archived, 10 imported, 2 invalid
 - archived: 22 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-09 · **d1_breakout_55_h4** · 3Y -0.008R/tr on 211 (not above +0.02: no edge now), 10Y -18.7R (-0.03R/tr) on 625: none ov
   - 2026-10-09 · **supertrend_h1_siblings** · 3Y -0.010R/tr on 339 (not above +0.02: no edge now), 10Y -67.1R (-0.07R/tr) on 953: no
@@ -61,9 +61,9 @@ Decisions left for the Inventor:
 - chart-patterns-part1: nothing testable → read for: leads
 - chart-patterns-part2: nothing testable → read for: leads
 - explore-20261007-1203: testable 2 (1 strategy, 1 rule), files imported 0
-- explore-20261007-1240: testable 2 (2 strategy), files imported 0
+- explore-20261007-1240: testable 2 (2 strategy), files imported 1
 - explore-20261007-1304: testable 2 (2 formation), files imported 0
-- explore-20261007-1331: testable 2 (1 strategy, 1 formation), files imported 0
+- explore-20261007-1331: testable 2 (1 strategy, 1 formation), files imported 1
 - explore-20261007-1413: testable 2 (1 formation, 1 rule), files imported 0
 - explore-20261007-1453: testable 2 (1 strategy, 1 rule), files imported 0
 - explore-20261007-1521: testable 2 (2 strategy), files imported 0

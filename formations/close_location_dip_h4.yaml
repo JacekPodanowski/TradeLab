@@ -1,0 +1,38 @@
+# Harvested from explore-20261007-1331#3 by the free research agents (2026-10-09); imported untested (T-64).
+formation: '1'
+id: close_location_dip_h4
+name: Close-location dip (H4 re-expression of the daily IBS claim)
+kind: reversal
+source:
+  type: practitioner
+  ref: Reddit r/algotrading, u/Russ_CW, Backtest results for a simple Buy the Dip strategy
+  link: https://www.reddit.com/r/algotrading/comments/1f0689m/backtest_results_for_a_simple_buy_the_dip_strategy/
+  summary: 'Daily claim: when the close sits in the bottom 20% of the day''s range on a wide day, buying at the close and
+    exiting the next close beat buy-and-hold over 20y of S&P 500; the symmetric short was poor. Long only. Re-expressed on
+    H4 bars because the engine trades M1 to H4 and D1 is context.
+
+    '
+  harvest: explore-20261007-1331#3
+description: 'An H4 bar whose close is in the bottom 20% of its own range, on a bar wider than 0.25% of price. The source''s
+  profit came largely from the overnight gap, so the next ~24h is the claim.
+
+  '
+market:
+  symbols:
+  - US500
+  - NAS100
+  - GER40
+  timeframes:
+  - H4
+params: {}
+indicators:
+  atr:
+    fn: atr
+    length: 14
+detect:
+  long: high > low and (close - low) / (high - low) < 0.2 and (high - low) / close > 0.0025
+claim:
+  horizon_bars: 6
+  direction: with
+  move_atr: 1.0
+status: testing

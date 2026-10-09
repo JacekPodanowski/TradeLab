@@ -10,6 +10,7 @@ families:
   fx_ema_cross_daily_trend: {enabled: false}   # restored: backtests only until the Manager enables it
   xauusd_asia_drift: {enabled: false}   # restored: backtests only until the Manager enables it
   ger40_orb: {enabled: false}   # under test (Inventor 2026-10-07): index_orb's rule at the Xetra 09:00 open
+  orb_dynamic_range: {enabled: false}   # harvested explore-20261007-1240#1 2026-10-09
 
 # Example of later entries written by the Manager:
 #  london_breakout: {enabled: true, pin: [v3], prune: [v2, v5], note: "v3 best E after costs"}
