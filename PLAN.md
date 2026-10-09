@@ -61,6 +61,30 @@ finding that is a strategy idea), at most 3 lines each; the Inventor removes wha
   `# iterating`): nas100_orb30_break, fx_ema_cross_daily_trend, xauusd_asia_drift, ger40_orb (each earns on 3Y,
   lost over 10Y: a new regime, or luck?).
 
+## Review of the Manager on Haiku (the Inventor's; the 5 runs)
+
+The Inventor writes one review per Manager run, after reading that run's Last runs line, review.md, its journal and
+its commit. Each review: did it follow MANAGER.md, were the statistics and "why" lines right, did it decide only what
+the checklists allow, and what did it hand over. Then the verdict in the last section.
+
+### Run 1
+review below
+
+### Run 2
+review below
+
+### Run 3
+review below
+
+### Run 4
+review below
+
+### Run 5
+review below
+
+### Verdict: Haiku or Sonnet
+review below
+
 ## For the Manager
 
 Handoffs from the Inventor (a Manager task it saw undone), at most 3 lines each; the Manager removes what it did.

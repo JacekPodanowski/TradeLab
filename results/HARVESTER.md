@@ -2,9 +2,9 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** running `convert-explore-20261007-1724` since 2026-10-09T15:38:20Z
+**Agent:** running `convert-explore-20261007-1744` since 2026-10-09T15:45:36Z
 
-**One-time converter:** 9 older report(s) waiting to become draft files (research/convert.py): explore-20261007-1724, explore-20261007-1744, explore-20261007-1813, explore-20261007-1826, explore-20261007-1857, explore-20261007-1924, general-economic-laws, quantconnect-strategy-library-fx-gold-indices, slow-fx-carry-trend-gold-swing-rules
+**One-time converter:** 8 older report(s) waiting to become draft files (research/convert.py): explore-20261007-1744, explore-20261007-1813, explore-20261007-1826, explore-20261007-1857, explore-20261007-1924, general-economic-laws, quantconnect-strategy-library-fx-gold-indices, slow-fx-carry-trend-gold-swing-rules
 
 | topic | state |
 |---|---|
@@ -28,6 +28,7 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-10-09 | `formations/h_btc_expiry_reversal.yaml` | explore-20261007-1724#3 | testing |
 | 2026-10-09 | `btc_expiry_reversal` |  | archived: rejected; 1,122 events; excess +0.06 R; as a trade -0.46R after costs on 1,122 |
 | 2026-10-09 | `strategies/ichimoku_kijun_cross/v1.tsf.yaml` | explore-20261007-1707#1 | testing |
 | 2026-10-09 | `xagusd_three_high_fade` | explore-20261007-1639#3 | archived: 3Y -0.31R/tr ±0.02 on 2519: loses now, the interval is below 0 |

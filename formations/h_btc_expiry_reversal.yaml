@@ -1,0 +1,59 @@
+# Harvested from explore-20261007-1724#3 by the free research agents (2026-10-09); imported untested (T-64).
+formation: '1'
+id: h_btc_expiry_reversal
+name: BTC Deribit expiry-hour reversal
+kind: reversal
+source:
+  type: paper
+  ref: Weiss et al. 2026, Finance Research Letters 107, 110340 (paper blocked; read via summary)
+  link: https://www.securities.io/bitcoin-options-expiration-spot-price-reversals
+  summary: 'Deribit BTC options expire daily at 08:00 UTC; price drifts in the hour before expiry and reverses back toward
+    the 07:00 level within the next 90 minutes (strongest on high ATM-OI days).
+
+    '
+  harvest: explore-20261007-1724#3
+description: 'Fade the pre-expiry drift: the last hour before 08:00 UTC tends to reverse after the expiry print.
+
+  '
+market:
+  symbols:
+  - BTCUSD
+  timeframes:
+  - M5
+session:
+  timezone: UTC
+  windows:
+  - - 07:55
+    - 08:00
+params: {}
+indicators: {}
+detect:
+  long: close < close[12]
+  short: close > close[12]
+claim:
+  horizon_bars: 18
+  direction: with
+  move_atr: 1.0
+status: rejected
+results:
+  tested: '2026-10-09'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 2556
+  excess_r: 0.012
+  ci: [-0.019, 0.043]
+  p: 0.52738
+  q: 0.8229
+  hit: 0.505
+  baseline_hit: 0.498
+  backtest:
+    trades: 2524
+    e_r: -0.554
+    ci: [-0.581, -0.527]
+    pf: 0.24
+    total_r: -1397.9
+    cost_atr: 0.588
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.01 R, 90% CI top +0.04 < 0.1; as a trade -0.55R after costs on 2524'
+  report: results/formations/h_btc_expiry_reversal.md

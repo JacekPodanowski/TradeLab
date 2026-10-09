@@ -26,4 +26,26 @@ indicators:
 detect: {long: 'apex_lo == span_lo and apex_hi < span_hi and span_hi - span_lo >= $min_drop_atr * atr and cross_above(close,
     span_lo + $retrace * (span_hi - span_lo))'}
 claim: {horizon: 5d, direction: with, move_atr: 2.0}
-status: untested
+status: rejected
+results:
+  tested: '2026-10-09'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 1576
+  excess_r: 0.027
+  ci: [-0.039, 0.093]
+  p: 0.5018
+  q: 0.8142
+  hit: 0.335
+  baseline_hit: 0.327
+  backtest:
+    trades: 2417
+    e_r: -0.084
+    ci: [-0.136, -0.032]
+    pf: 0.88
+    total_r: -203.0
+    cost_atr: 0.113
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.03 R, 90% CI top +0.09 < 0.1; as a trade -0.08R after costs on 2417'
+  report: results/formations/v_bottom_h4_wide.md
