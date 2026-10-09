@@ -13,39 +13,6 @@
 # GitHub repos first (owner, 2026-10-05): repos with code and published results are the top source.
 
 topics:
-  # Owner, 2026-10-07: the broker research picked Pepperstone EU; compare it in detail with the broker we use now.
-  - id: pepperstone-vs-ic-markets
-    for: owner                 # the Manager saves its answer as a For you task in TODO.md
-    topic: "Compare Pepperstone (Pepperstone EU, Razor account, cTrader) with IC Markets (Raw Spread, cTrader: the EU entity IC Markets EU Ltd and the global one, say which differs) for a small automated trading system run from Poland. Describe in detail every benefit and drawback of moving to Pepperstone: costs on each of our symbols (XAUUSD, XAGUSD, NAS100, US500, GER40, EURUSD, GBPUSD, USDJPY, AUDUSD, USDCAD, XTIUSD, BTCUSD, ETHUSD, XRPUSD, SOLUSD, XMRUSD: spread, commission, swap long/short, which symbols each offers), execution quality and slippage, the cTrader Open API at each (limits, history depth, token rules, demo on the same API, stability and outages), regulation and protection of funds (regulator, investor compensation fund, negative-balance protection, leverage for EU clients), deposits and withdrawals (methods, fees, speed, PLN), account currencies, inactivity and other fees, and what users report"
-    searches: 25
-    focus: "A side-by-side table per topic, then a plain verdict: which is better for us and by how much (in cost per trade on our symbols); numbers from the brokers' own pages with their date; say what the switch would change for an app already running on cTrader Open API (new token pair, symbol names, anything else)"
-    where: "pepperstone.com and icmarkets.eu / icmarkets.com (pricing, swaps, legal, API pages), cTrader and Spotware docs, CySEC register, BrokerChooser, ForexBrokers.com, Reddit r/Forex and r/algotrading, Trustpilot and ForexPeaceArmy"
-
-  # Costs first (owner, 2026-10-06): our cost model must not be one broker's, since live money may go to another
-  # broker with better spreads. The answer sets config/costs.yaml to a conservative figure across good brokers.
-  - id: broker-costs-comparison
-    for: owner                 # the Manager saves its answer as a For you task in TODO.md (owner, 2026-10-07)
-    topic: "Compare the real trading costs of reputable CFD brokers for our symbols: XAUUSD, XAGUSD, NAS100 (US Tech 100), US500, GER40 (DAX), EURUSD, GBPUSD, USDJPY, AUDUSD, USDCAD, BTCUSD, ETHUSD and WTI oil (XTIUSD). Brokers: IC Markets (Raw/cTrader), Pepperstone (Razor), FP Markets (Raw), Tickmill (Raw), Darwinex, Interactive Brokers, IG, Fusion Markets, Vantage, OANDA, and any other well-regulated ECN broker. Per broker and symbol: the typical and the peak spread (and when it peaks: rollover, the open, news), the commission per round trip, the overnight swap long and short (and its triple day), and any published slippage or execution statistics"
-    searches: 40
-    focus: "Numbers from the brokers' own published pages (spread tables, average-spread statistics, swap tables, execution-quality reports) and independent measurements (e.g. comparison sites that log live spreads), each with its date; say which are typical, average or minimum; the cost in price units per one unit of the symbol, so they compare directly; flag symbols a broker doesn't offer"
-    where: "broker websites (spreads, swaps, execution reports), ForexBrokers.com and similar comparisons, Myfxbook/FXBlue spread logs, cTrader and MT5 symbol specs pages, Reddit r/Forex and r/algotrading broker threads"
-
-  - id: best-broker-for-automated-trading
-    for: owner
-    topic: "Which broker is best for a small automated trading system run by a private trader living in the EU (Poland)? Any broker that accepts EU residents counts, EU-regulated or not, and US brokers too (futures or spot instead of CFDs if that is what they offer)? What we need: an API our own Python trading app can drive unattended, 24/7 (any kind: REST, WebSocket, FIX, cTrader Open API, MT5 through its Python package or a bridge; we adapt our app to it, so the API's type doesn't matter, only that it works well), the lowest all-in costs (spread, commission, swap, slippage) on our symbols (gold, silver, NAS100, US500, DAX, EURUSD, GBPUSD, USDJPY, AUDUSD, USDCAD, BTC, ETH, WTI oil), and safety: tier-1 regulation (FCA, CySEC/EU, ASIC), segregated funds, negative-balance protection, a good record on withdrawals. Make a ranked list of the best 8-10 with each one's pros and cons, and say which one you would pick for us and why"
-    searches: 30
-    focus: "Per broker: which API(s) a program can use without a desktop terminal, and their limits (rate limits, reconnects, server-side stop and take-profit, stop and limit entries, M1 history through the API, a demo account on the same API, hedging); all-in costs for our symbols (link to broker-costs-comparison's numbers where it has them); minimum position size (0.01 lot); rules on automated trading or scalping; whether EU residents are accepted (and under which entity and regulator: ESMA leverage limits, or not), account currency, platform or data fees; execution quality (reported slippage, stop fills); known problems from user reports"
-    where: "broker websites (API docs, legal pages), cTrader's broker list (ctrader.com), ForexBrokers.com, BrokerChooser, regulators' registers (FCA, CySEC, KNF warnings), Reddit r/algotrading and r/Forex, Trustpilot / ForexPeaceArmy patterns"
-
-  # Support and resistance levels, trend detection (owner, 2026-10-06: PLAN direction 1): the detectors
-  # sr_levels and structure are built (v1); these topics decide their v2 and the strategies built on them.
-  # (detection, hold-break evidence and GitHub S/R backtests came back 2026-10-06: T-56)
-  - id: trend-detection-market-structure
-    topic: "How to detect a trend objectively, from M15 up to daily: market structure (higher highs and higher lows, break of structure, change of character), zigzag with an ATR threshold, Kaufman's efficiency ratio, regression slope t-statistic, ADX. Which ones have published out-of-sample evidence as a trend filter, and which swing size fits which timeframe? Our v1: swing pivots of 5 bars, the trend is the direction of the last close beyond a swing point"
-    searches: 25
-    focus: "Per method: the exact rule, its parameters, the evidence (instrument, period, trades, with and without the filter), code with licence (e.g. the smart-money-concepts Python library)"
-    where: "papers (SSRN, arXiv, Journal of Technical Analysis), GitHub, practitioner backtests with numbers"
-
   # Manager 2026-10-07: gaps from the inbox review and the tools audit (A-25, A-27)
   - id: quantconnect-strategy-library-fx-gold-indices
     topic: "QuantConnect's strategy library and community research posts that trade forex, gold, oil or equity-index CFDs/futures on 1-hour to daily bars with exact rules: the entry, exit and stop, the period, the trade count and the result with fees. Skip equity stock selection and ETF rotation"
@@ -68,3 +35,35 @@ topics:
     topic: "How practitioners test whether a backtest edge is real beyond a bootstrap: random-entry placebos matched on session and symbol, shuffled-path tests of a whole parameter search, Darwinex-style ranking against random strategies, break-even cost in basis points. Exact procedures, thresholds and the failure rates they report"
     searches: 12
     focus: "Per method: the procedure, the pass threshold, what it caught, code and licence"
+
+  # Manager 2026-10-09: the gaps this run found (PLAN.md direction 5, direction 4, the regime gate the Quant survivor
+  # named, and strategy-database scans for the index opens and gold trend rules, MANAGER.md task 5).
+  - id: london-tokyo-open-breakout-fx
+    topic: "Published results of opening-range or first-hour breakout rules at the London open (EURUSD, GBPUSD) and the Tokyo open (USDJPY, AUDUSD), with exact rules, trade counts, years and whether costs and swaps were charged."
+    searches: 10
+    focus: "Per source: the rule (range length, entry, stop, target, exit), session times in the source's timezone, net result after costs, sample size. Note any source that also tested a random-direction baseline."
+    where: "TradingView open scripts with a strategy tester panel, MQL5 CodeBase, ProRealCode, QuantConnect forums, Quantpedia"
+
+  - id: fibonacci-swing-retracement-levels
+    topic: "Published tests of Fibonacci retracement levels (38.2%, 50%, 61.8%) of a measured swing as entry levels on FX, gold or index CFDs: the swing definition, the entry rule, sample sizes and results against a random-level baseline."
+    searches: 10
+    focus: "Per source: how the swing is measured (pivot bars, ATR threshold), the level, the entry and exit, the baseline used, the result. A source without a baseline counts as a lead only."
+    where: "papers (SSRN, Journal of Technical Analysis), practitioner backtests with trade counts, GitHub repos with published results"
+
+  - id: volatility-regime-gate-for-breakouts
+    topic: "Published evidence that a volatility-regime gate (ATR percentile, ATR expansion, realised-volatility rank, Bollinger band width) improves breakout strategies on index CFDs, gold or FX after costs: the gate's exact definition and the results with and without it."
+    searches: 10
+    focus: "Per source: the gate, its window and threshold, symbols, years, trades with and without the gate, net result. Prefer a source that reports the gate's effect on the same rule."
+    where: "papers (SSRN, Quantpedia summaries, central-bank research on volatility regimes), practitioner backtests with tester output"
+
+  - id: tv-index-opening-range-scripts
+    topic: "TradingView open-source opening-range breakout scripts for NAS100, US500 and GER40 that show a strategy tester result (net profit, trades, period, commission): exact entry, stop, target and session."
+    searches: 15
+    focus: "Per script: URL, author, symbol, timeframe, session, the rule in plain words, the tester's trades, period and net result, commission and slippage settings. Skip scripts with no tester output."
+    where: "tradingview.com/scripts (strategies, filter 'strategy' and 'opening range'), their source code"
+
+  - id: tv-xauusd-h4-trend-scripts
+    topic: "TradingView open strategy scripts for XAUUSD on H4 or daily with a tester result over 5 or more years: trend or breakout rules with exact entries and exits, trade counts and net results after commission."
+    searches: 15
+    focus: "Per script: URL, the rule, timeframe, period, trades, net result with commission and slippage, whether it was tested out of sample. Slow rules (few trades a year) are welcome."
+    where: "tradingview.com/scripts (strategies, gold, XAUUSD), their source code, MQL5 CodeBase for gold EAs with a published report"

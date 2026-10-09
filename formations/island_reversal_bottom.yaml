@@ -1,0 +1,35 @@
+formation: '1'
+id: island_reversal_bottom
+name: Island reversal bottom (one-bar island after a downtrend)
+kind: reversal
+source:
+  type: book
+  ref: "Bulkowski, ThePatternSite, Island Reversals (bottom)"
+  link: https://thepatternsite.com/islandrev.html
+  summary: >
+    A downtrend that gaps down out of its range, trades one bar (the island) and gaps back up. Bulkowski's
+    stock data: island bottoms failure 31%, average rise 31%, meets target 82%, rank 38/39 up (the worst failure).
+    Our version on index CFDs at H1, where overnight gaps exist; FX and crypto gap almost never.
+  harvest: chart-patterns-part1#19
+description: >
+  A one-bar island: the bar before the completion bar gaps down (its high is below the low two bars back), and
+  the completion bar gaps up (its low is above the island's high). The trend before the island is down: the close
+  two bars back is below the 50-period EMA. The signal is the completion bar's close.
+market:
+  symbols: [NAS100, US500, GER40]
+  timeframes: [H1]
+session:
+  timezone: UTC
+  windows:
+    - ["00:00", "23:59"]
+params: {trend_len: 50}
+indicators:
+  atr:   {fn: atr, length: 14}
+  trend: {fn: ema, source: close, length: $trend_len}
+detect:
+  long: "high[1] < low[2] and low > high[1] and close[2] < trend[2]"
+claim:
+  horizon_bars: 24                     # one trading day of H1 bars
+  direction: with                      # with = up, the direction of the signal
+  move_atr: 1.0
+status: untested
