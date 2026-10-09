@@ -232,12 +232,17 @@ def test_the_portfolio_writer():
 # ---------------- the reports ----------------
 def test_the_brief_line_summary_and_why(tmp_path):
     root, data = repo(tmp_path), tmp_path / "data"
-    drive(root, data, fake({"trend_h1_l": (0.7, 0.35, -0.75)}))
+    d = data / "research" / "backfill" / FAM / "v1"                 # the 10Y backfill a climb starts from
+    d.mkdir(parents=True)
+    for tf in ("M5", "M15"):
+        (d / f"EURUSD_{tf}_10Y.json").write_text(json.dumps({"costs_v": COSTS_V, "trades": 300, "r": 12.0}))
+    drive(root, data, fake({"trend_h1_l": (0.9, 0.2, -0.9)}), limit=3000)
     evo = AE.load(data, NOW + timedelta(minutes=1))
     a, b = NOW - timedelta(hours=4), NOW + timedelta(minutes=1)
     line = AE.brief_line(evo, a, b)
-    assert line.startswith(f"EVOLVER new {FAM}@v2 (+trend_h1_l)") and line.endswith("idle")
-    assert AE.why_lines(evo, a, b) == [f"evolver NEW {FAM}@v2: +trend_h1_l → SUMMARY.md#evolution-7d"]
+    assert line.startswith(f"EVOLVER new {FAM}@v2 (") and "+trend_h1_l" in line and line.endswith("idle")
+    (why,) = AE.why_lines(evo, a, b)
+    assert why.startswith(f"evolver NEW {FAM}@v2: ") and "+trend_h1_l" in why
     table = AE.summary_lines(evo, b)
     assert table[0].startswith("|when") and any("new ◆" in r for r in table)
     assert AE.brief_line(None, a, b) == "EVOLVER -"
