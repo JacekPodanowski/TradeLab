@@ -1,13 +1,11 @@
-# BACKFILL  2026-10-09 16:11 UTC
-cells 264: done 264
+# BACKFILL  2026-10-09 16:36 UTC
+cells 248: done 248
 engine: ready
 read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge shows only when the interval stays above 0; ! = data warning (below); 5Y/10Y run first where 3Y is promising or 1Y or 3Y is positive, the other tracks last in the Lab's free time (held = waiting for 3Y, or for its symbol's history to finish downloading); stale = done under an older cost model, running again under costs v2
 
 | strategy | 1Y | 3Y | 5Y | 10Y |
 |---|---|---|---|---|
-| elder_impulse@v1 | -29.0R 126tr (-0.23R/tr ±0.26) | -35.5R 344tr (-0.10R/tr ±0.15) | -49.6R 546tr (-0.09R/tr ±0.11) | -84.1R 1017tr (-0.08R/tr ±0.08) ! |
 | ema200_adx_gold_cross@v1 | +6.6R 262tr (+0.03R/tr ±0.20) | +108.2R 782tr (+0.14R/tr ±0.12) | +71.7R 1259tr (+0.06R/tr ±0.09) | -124.9R 2515tr (-0.05R/tr ±0.06) |
-| eurusd_stoch_trend@v1 | -5.7R 56tr (-0.10R/tr ±0.15) n<100 | -18.2R 191tr (-0.10R/tr ±0.08) | -31.4R 309tr (-0.10R/tr ±0.06) | -36.1R 547tr (-0.07R/tr ±0.05) |
 | fx_ema_cross_daily_trend@v1 | -0.2R 106tr (-0.00R/tr ±0.26) | +11.7R 319tr (+0.04R/tr ±0.14) | +18.4R 446tr (+0.04R/tr ±0.11) | -22.6R 981tr (-0.02R/tr ±0.07) |
 | ger40_orb@v1 | +30.7R 164tr (+0.19R/tr ±0.32) | +16.7R 472tr (+0.04R/tr ±0.17) | -14.9R 785tr (-0.02R/tr ±0.13) | -30.9R 1522tr (-0.02R/tr ±0.09) |
 | ichimoku_kijun_cross@v1 | -2.5R 134tr (-0.02R/tr ±0.19) | +14.2R 405tr (+0.04R/tr ±0.12) | +34.4R 677tr (+0.05R/tr ±0.09) | -13.9R 1374tr (-0.01R/tr ±0.06) |
@@ -38,7 +36,6 @@ Per period: the cells measured under an older cost model (`costs_v` in brackets)
 5Y/10Y re-gated on the new 3Y result: 0 newly last in the queue (they ran under the old costs), 0 newly promising (they never ran), 0 still held
 
 Data warnings (months without bars or thin ones):
-- elder_impulse@v1|XTIUSD|H4|10Y: 15 of 120 months without bars (2016-04 .. 2017-06); 1 thin months (2017-07)
 - supertrend_ema200_trend@v1|BTCUSD|H1|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
 - supertrend_ema200_trend@v1|BTCUSD|H4|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
 - supertrend_ema200_trend@v2|BTCUSD|H1|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
