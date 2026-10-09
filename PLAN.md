@@ -23,6 +23,7 @@ Improvements that worked.
 
 ## Last runs
 
+- Manager · 2026-10-09 18:15 UTC · Lab online (last commit 17:43) · short run, nothing new from the Lab: handed-back rules K-trends-005 and K-crypto-002 to failed.md, K-indices-003 retest sent (formation nas100_turn_of_month_wide, NAS100 + US500).
 - Manager · 2026-10-09 17:50 UTC · Lab online (last commit 15:43) · the Trader's rows still stale (T-74); owner's chart-pattern finding: 2 of 15 coded (island reversals, untested); index_orb v2's why kept, supertrend_ema200_trend v2 written into compendium Proven (K-trends-008, Inventor's handoff), 3 broker answers → For you; topics: 4 answered kept until their inbox files are reviewed, 6 gap topics sent; 23 inbox files left (the converter first, T-73).
 - Manager · 2026-10-09 15:30 UTC · Lab online (last commit 14:56) · short run: index_orb v2's why written; knowledge check: 3 rules archived as needs_more_data, left for the Inventor; Trader rows silent since 10-07 19:22 → T-74; inbox reviews and the chart patterns left for the next run.
 - Owner session · 2026-10-07 ~13:00 UTC · supertrend v2 replaces v1 on the demo; rules: a better version replaces the older one (CLAUDE.md task F), one change per version on the parent's markets (INVENTOR.md, `tradelab validate` warns), new markets tested by a research job first; 9 new symbols; PLAN.md cut to 200 lines.
@@ -51,10 +52,6 @@ strategy, code to build), at most 3 lines each; the Inventor removes what it too
 ## For the Manager
 
 Handoffs from the Inventor (a Manager task it saw undone), at most 3 lines each; the Manager removes what it did.
-
-- 2026-10-09 (owner session) · Handed back: K-trends-005, K-indices-003, K-crypto-002 (archived as `needs_more_data`:
-  71 events, then 109 and 365 trades, excess +0.06 / +0.08 R) are yours by MANAGER.md task 3: one retest on more
-  symbols or events, or failed.md if already retested.
 
 ## For the Developer
 
@@ -95,6 +92,7 @@ marked `works:`. A family still being worked on has `# iterating: <why>` on its 
 
 ## Waiting for the Lab
 
+- formations/nas100_turn_of_month_wide.yaml (K-indices-003 retest) → results/formations/.
 - The auto placebo and 3x-slippage jobs of index_orb@v2 and supertrend_ema200_trend@v3 → results/jobs/auto-*.
 - The 9 new symbols' M1 history (US500, GER40, XAGUSD done; AUDUSD, USDCAD, ETHUSD, XRPUSD, SOLUSD, XMRUSD) →
   then the held backfill cells and the widened formations (`*_wide`) on every symbol, by themselves.
