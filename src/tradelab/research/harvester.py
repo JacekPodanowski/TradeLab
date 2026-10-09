@@ -577,17 +577,22 @@ def check_drafts(text: str, root: Path) -> str:
 # ---------------- the idle topic (owner, 2026-10-07) ----------------
 # With nothing waiting in the queue and no agent running, the Lab queues the one idle topic as `explore-<time>`,
 # at most every EXPLORE_EVERY, so the agents never idle; the agent chooses the direction and the sources itself.
-# Its result is reviewed like any (research/inbox/free/).
+# Its result is reviewed like any (research/inbox/free/). At most EXPLORE_INBOX_MAX idle reports may wait there
+# (owner, 2026-10-10): then the idle topic stops until the Manager has cleared them.
 EXPLORE_EVERY = timedelta(minutes=10)
 EXPLORE_SEARCHES = 15
+EXPLORE_INBOX_MAX = 10
 IDLE_TOPIC = ("Search for the strategies we haven't tested yet: search in a random direction, search random "
               "sources. Skip everything in brief/known.md.")
 
 
 def _explore(root: Path, work: Path, st: dict, ledger: dict, now: datetime | None = None) -> str | None:
-    """Queue the idle topic when nothing waits and no agent runs (at most every EXPLORE_EVERY); its id or None."""
+    """Queue the idle topic when nothing waits, no agent runs and fewer than EXPLORE_INBOX_MAX idle reports wait in
+    the inbox (at most every EXPLORE_EVERY); its id or None."""
     now = now or datetime.now(UTC)
     if any((work / "queue").glob("*.md")) or st.get("running") or paused(work) or _convert_job(work) is not None:
+        return None
+    if len(list((root / "research" / "inbox" / "free").glob("explore-*.md"))) >= EXPLORE_INBOX_MAX:
         return None
     until = st.get("limited_until")
     if until and datetime.fromisoformat(until.replace("Z", "+00:00")) > now:

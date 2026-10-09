@@ -110,13 +110,18 @@ Right after the owner's findings (0 · Start, step 4) and before Task 1, every r
 1. **List it:** `ls research/inbox/free/`, plus the new cards in results/SINCE.md. Every file is an item to decide, not background reading.
 2. **Review each file in full** with Task 4's table: keep (a formation, a strategy, a rule under test), merge, or drop
    (one line in `research/dropped.jsonl`). A `for: owner` topic goes to TODO.md → For you; an `explore-*` file gets the same review.
-3. **Clean it:** once every item in a file is decided, delete the file and its topic in `research/topics.yaml`. An
-   imported draft (the Lab already wrote it into `strategies/` or `formations/`): copy its **Rules** and its
-   **TradeLab import** line into your run journal first, because Task 4's survivor review needs the Rules, then delete the file.
-4. **Decide it in this run.** A file too big to finish this run: keep the items you can decide, record the rest as a
+3. **Review the strategies and formations that came with it, now.** The report's **TradeLab import** section lists
+   every draft the Lab took into `strategies/` or `formations/`. Check each one against the item's **Rules** (Task 4's
+   checks (1)-(4): the coding, symbols and timeframes, not a failed.md idea under another name, a target above the
+   round trip). Coded wrong → a fixed v2, or archive it with "coded wrong" (not a failed.md line). Whether it
+   **survives its tests** is the Lab's verdict, read in SINCE.md later; that is not a reason to keep the file.
+4. **Clean it:** once every item and every draft in a file is decided, delete the file and its topic in
+   `research/topics.yaml`. A file too big to finish this run: keep the items you can decide, record the rest as a
    topic or a For you line in TODO.md, then delete the file. Nothing is left in the inbox to the next run.
-5. **The run note** (End of every run, 4) says how many files you cleaned and what they became. The inbox holds only
-   what the Lab wrote after your listing.
+5. **The idle reports are capped** (owner, 2026-10-10): at most **10** `explore-*` reports may wait in the inbox. At 10 the
+   Lab stops the idle research until you clear them, so clear them every run; a run that finds 10 says so in its note.
+6. **The run note** (End of every run, 4) says how many files you cleaned, how many drafts you reviewed and what they became.
+   The inbox holds only what the Lab wrote after your listing.
 
 ## Task 1 · Health
 
@@ -202,8 +207,9 @@ The free agents write a STRATEGY or FORMATION item as its own **draft file**, an
 `{enabled: false}  # harvested ...` line) or `formations/`, then backfilled or studied like anything else; what fails
 is archived by the Lab. The **TradeLab import** section at the end of the inbox file says what happened to each draft
 (imported, invalid, duplicate, refused, waiting); research/intake.jsonl and results/HARVESTER.md → Imports keep the
-list. **You don't review an imported draft until it survives** (profitable in every backfill period, so its placebo
-and stress run by themselves; a formation `confirmed` or an edge): then check it codes the item's **Rules** (below).
+list. **Check an imported draft's coding at once** (owner, 2026-10-10: the standing duty, step 3): it codes the item's
+**Rules** (below). Its survival (profitable in every backfill period, so its placebo and stress run by themselves; a
+formation `confirmed` or an edge) is the Lab's test, read in results/SINCE.md.
 An older file with a draft check instead: `tradelab research harvester check <file>`. The agents don't invent data
 (owner, 2026-10-06): judge each item on its rules and evidence, no source checks.
 
@@ -211,7 +217,7 @@ For each `research/inbox/free/<id>.md`, decide every item (CLAUDE.md task B):
 
 | The item | Do |
 |---|---|
-| an **imported** draft | Nothing now: the Lab tests it. **Once it survives** (above; results/SINCE.md lists it), review it before anything goes further: (1)-(4) below; coded wrong → a fixed v2 (or archive it with "coded wrong", not a failed.md line) |
+| an **imported** draft | Review its coding **now** (the standing duty, step 3: (1)-(4) below); coded wrong → a fixed v2 (or archive it with "coded wrong", not a failed.md line). Its tests are the Lab's: the verdict comes in results/SINCE.md |
 | an invalid draft, or one refused | As "no draft" below; a `duplicate` needs nothing |
 | a **valid** draft that wasn't imported (an older file's draft check) | "Valid" only means it compiles. **Review it before it goes in:** (1) does `detect` / the entry code the item's **Rules** as written (the right side, level, session and timeframe, not a looser or different idea)? (2) symbols and timeframes where the source saw it, and a claim (`direction`, `move_atr`, horizon) that matches the source's; (3) not in failed.md under another name; (4) a target well above the round trip (brief costs). Fix what is off, then **keep:** `formations/<id>.yaml` (`status: untested`) or `strategies/<family>/v1.tsf.yaml` (+ portfolio.yaml `{enabled: false}  # under test`), `tradelab validate`. Can't tell whether it matches the source → write it yourself from the Rules, or drop it |
 | no draft, or an invalid one | **Keep** if its rules are exact: write the formation (a claim: "after X, price moves Y within Z") or the strategy yourself, from the closest existing file; validate. A RULE: into `knowledge/under_test.md` with its test. Not exact enough → drop |
@@ -225,8 +231,8 @@ in `research/owner/<id>.md` (the inbox file is deleted after review). A broker-c
 config/costs.yaml toward a conservative figure across the good brokers (never cheaper than the best broker's
 typical cost), each changed value with its source in a comment.
 
-**`explore-*` results** come from the Lab's idle topic (queued when the list is empty): review them
-like any; there is no topic line to remove.
+**`explore-*` results** come from the Lab's idle topic (queued when the list is empty; stopped while 10 idle reports
+wait in the inbox): review them like any; there is no topic line to remove.
 
 **Prefer a formation to a strategy** when the source gives a pattern but no exact exits: it is the cheaper test.
 Then delete the inbox file and remove its topic from `research/topics.yaml`. Ask of every kept item whether it

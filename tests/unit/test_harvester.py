@@ -3,7 +3,7 @@ import json
 import os
 import subprocess
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 from tradelab.research import harvester as hv
 
@@ -240,6 +240,24 @@ def test_an_empty_list_queues_the_idle_topic_at_most_every_ten_minutes(tmp_path)
     ledger[tid]["at"] = NOW.strftime("%Y-%m-%dT%H:%M:%SZ")
     assert hv._explore(root, work, st, ledger, NOW + timedelta(minutes=5)) is None
     assert hv._explore(root, work, st, ledger, NOW + timedelta(minutes=11)) == "explore-20261003-1211"
+
+
+def test_the_idle_topic_stops_while_ten_idle_reports_wait_in_the_inbox(tmp_path):
+    root, work = _setup(tmp_path)
+    (work / "queue").mkdir()
+    inbox = root / "research" / "inbox" / "free"
+    inbox.mkdir(parents=True)
+    for i in range(hv.EXPLORE_INBOX_MAX - 1):
+        (inbox / f"explore-old-{i}.md").write_text("report", encoding="utf-8")
+    (inbox / "gold-asia.md").write_text("a topic report does not count", encoding="utf-8")
+    tid = hv._explore(root, work, {}, {}, NOW)                               # nine idle reports: one more may run
+    assert tid is not None
+    (work / "queue" / f"{tid}.md").unlink()                                  # the agent took it
+    (inbox / "explore-old-9.md").write_text("report", encoding="utf-8")
+    later = NOW + timedelta(hours=1)
+    assert hv._explore(root, work, {}, {}, later) is None                    # ten: the idle topic waits
+    (inbox / "explore-old-9.md").unlink()                                    # the Manager cleared one
+    assert hv._explore(root, work, {}, {}, later) is not None
 
 
 def test_a_topic_gets_at_most_an_hour_over_all_the_models(tmp_path, monkeypatch):

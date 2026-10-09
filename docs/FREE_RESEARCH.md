@@ -56,7 +56,9 @@ For the Manager and every agent session the WebHarvester is a **black box**: nev
 2b. **The idle topic** (owner, 2026-10-07): with nothing waiting in the queue and no agent running, the sync queues
    `explore-<date>-<time>` at most every 10 minutes, always the same topic: "Search for the strategies we haven't
    tested yet: search in a random direction, search random sources" (the agent picks both; it skips what brief/known.md
-   lists). The free agents never idle; HARVESTER.md lists the latest five.
+   lists). The free agents never idle; HARVESTER.md lists the latest five. **At most 10 idle reports** (`explore-*`)
+   may wait in `research/inbox/free/` (owner, 2026-10-10): at 10 the idle topic stops until the Manager clears them
+   (`EXPLORE_INBOX_MAX` in harvester.py).
 3. **The Manager** reviews each result like any inbox file (CLAUDE.md task B, MANAGER.md task 4: keep / merge /
    drop; an imported draft only once it survives its tests: then it checks the file codes the item's rules),
    deletes it, and removes the topic from `research/topics.yaml`. A topic runs once; to run it again, give
