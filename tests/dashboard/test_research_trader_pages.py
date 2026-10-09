@@ -347,7 +347,7 @@ def test_the_working_now_card_refreshes_from_the_runners_own_state(rc_client, re
     (work / "state.json").write_text(json.dumps({"running": "convert-x", "started": iso(now - dt.timedelta(minutes=3))}))
     (work / "live.json").write_text(json.dumps({"line": "2 searches or page reads, 1 file(s) written (a.yaml); latest: Bash x"}))
     html = rc_client.get("/p/harvester/now").text
-    assert 'hx-trigger="every 3s"' in html and "convert-x" in html and "3 min" in html
+    assert 'hx-trigger="every 5s"' in html and "convert-x" in html and "3 min" in html
     assert "2 searches or page reads, 1 file(s) written (a.yaml)" in html
     assert 'id="harvesterNow"' in rc_client.get("/p/harvester").text
 

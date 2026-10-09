@@ -111,7 +111,7 @@ def count_searches(output: str) -> int:
 
 LIVE = "live.json"               # WebHarvester/live.json: how the running agent is doing, one sentence (the panel)
 ANSI = re.compile(r"\x1b\[[0-9;]*[A-Za-z]")
-TOOL_LINE = re.compile(r"^[\s|│✗✓→•*>-]*(websearch|webfetch|read|write|edit|patch|bash|glob|grep|list)\b\s*(.*)$", re.I)
+TOOL_LINE = re.compile(r"^[^A-Za-z0-9]*(websearch|webfetch|read|write|edit|patch|bash|glob|grep|list)\b\s*(.*)$", re.I)
 
 
 def progress_line(output: str) -> str:
@@ -125,12 +125,12 @@ def progress_line(output: str) -> str:
         if not m:
             continue
         last = ln
-        if ln.startswith("✗") or "rejected" in ln or ln.endswith("failed"):
+        if ln.startswith(("✗", "×")) or "rejected" in ln or ln.endswith("failed"):
             refused += 1
         elif m[1].lower() in ("write", "edit", "patch") and m[2]:
             f = m[2].split()[0]
             written += [] if f in written else [f]
-    now = (last or (lines[-1] if lines else "starting up")).lstrip("|│→• ")
+    now = re.sub(r"^[^A-Za-z0-9]+", "", last or (lines[-1] if lines else "starting up")) or "working"
     files = (f"{len(written)} file(s) written ({', '.join(Path(f).name for f in written[-3:])})" if written
              else "no file written yet")
     return (f"{count_searches(output)} searches or page reads, {files}"

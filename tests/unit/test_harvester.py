@@ -269,6 +269,8 @@ def test_progress_line_says_how_the_run_is_going():
     assert line.endswith("latest: Bash     python tools/check_draft.py formations/cup_handle.yaml")
     assert hv.progress_line("") == "0 searches or page reads, no file written yet; latest: starting up"
     assert hv.progress_line("Thinking about the topic\n").endswith("latest: Thinking about the topic")
+    assert hv.progress_line("> build · big-pickle\n← Write formations/a.yaml\n◇ Edit formations/a.yaml\n").startswith(
+        "0 searches or page reads, 1 file(s) written (a.yaml)")                # any marker before the tool
 
 
 def test_a_running_agent_writes_its_live_line(tmp_path):
