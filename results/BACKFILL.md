@@ -1,5 +1,5 @@
-# BACKFILL  2026-10-09 12:58 UTC
-cells 164: done 164
+# BACKFILL  2026-10-09 13:14 UTC
+cells 156: done 156
 engine: ready
 read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge shows only when the interval stays above 0; ! = data warning (below); 5Y/10Y run first where 3Y is promising or 1Y or 3Y is positive, the other tracks last in the Lab's free time (held = waiting for 3Y, or for its symbol's history to finish downloading); stale = done under an older cost model, running again under costs v2
 
@@ -10,7 +10,6 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | index_orb@v1 | +17.8R 172tr (+0.10R/tr ±0.24) | +60.9R 514tr (+0.12R/tr ±0.16) | +125.2R 868tr (+0.14R/tr ±0.12) | +252.5R 1687tr (+0.15R/tr ±0.09) |
 | index_orb@v2 | +19.8R 170tr (+0.12R/tr ±0.25) | +65.9R 508tr (+0.13R/tr ±0.16) | +132.2R 860tr (+0.15R/tr ±0.12) | +260.6R 1676tr (+0.16R/tr ±0.09) |
 | nas100_orb30_break@v1 | +8.9R 228tr (+0.04R/tr ±0.14) | +35.3R 694tr (+0.05R/tr ±0.08) | +71.5R 1155tr (+0.06R/tr ±0.06) | -62.0R 2276tr (-0.03R/tr ±0.04) |
-| pwh_pwl_sweep_reversal_eurusd_wide_f@v1 | -2.3R 133tr (-0.02R/tr ±0.17) | +0.3R 490tr (+0.00R/tr ±0.09) | -18.3R 845tr (-0.02R/tr ±0.07) | -60.0R 1773tr (-0.03R/tr ±0.05) |
 | supertrend_ema200_trend@v1 | +26.3R 223tr (+0.12R/tr ±0.12) | +56.7R 639tr (+0.09R/tr ±0.07) | +36.0R 1004tr (+0.04R/tr ±0.05) | +69.6R 1754tr (+0.04R/tr ±0.05) ! |
 | supertrend_ema200_trend@v2 | +28.7R 169tr (+0.17R/tr ±0.15) | +51.0R 471tr (+0.11R/tr ±0.08) | +57.9R 755tr (+0.08R/tr ±0.07) | +114.7R 1312tr (+0.09R/tr ±0.06) ! |
 | supertrend_ema200_trend@v3 | +23.7R 108tr (+0.22R/tr ±0.26) | +34.1R 313tr (+0.11R/tr ±0.14) | +45.2R 493tr (+0.09R/tr ±0.12) | +59.0R 882tr (+0.07R/tr ±0.09) ! |
