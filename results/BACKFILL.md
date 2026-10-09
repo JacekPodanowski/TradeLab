@@ -1,12 +1,12 @@
-# BACKFILL  2026-10-09 16:01 UTC
-cells 260: done 226, empty 13, held 20, running 1
+# BACKFILL  2026-10-09 16:00 UTC
+cells 260: done 224, empty 11, held 24, running 1
 engine: ready
 read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge shows only when the interval stays above 0; ! = data warning (below); 5Y/10Y run first where 3Y is promising or 1Y or 3Y is positive, the other tracks last in the Lab's free time (held = waiting for 3Y, or for its symbol's history to finish downloading); stale = done under an older cost model, running again under costs v2
 
 | strategy | 1Y | 3Y | 5Y | 10Y |
 |---|---|---|---|---|
 | atcandle_breakout_trail@v1 | -0.6R 359tr (-0.00R/tr ±0.16) | -4.2R 1229tr (-0.00R/tr ±0.09) | +79.8R 2079tr (+0.04R/tr ±0.07) | -88.6R 4047tr (-0.02R/tr ±0.05) |
-| elder_impulse@v1 | -29.0R 126tr (-0.23R/tr ±0.26) | 2/3 running | 0/3 empty | 0/3 empty |
+| elder_impulse@v1 | -29.0R 126tr (-0.23R/tr ±0.26) | 0/3 running | 0/3 held | 0/3 held |
 | ema200_adx_gold_cross@v1 | +6.6R 262tr (+0.03R/tr ±0.20) | +108.2R 782tr (+0.14R/tr ±0.12) | +71.7R 1259tr (+0.06R/tr ±0.09) | -124.9R 2515tr (-0.05R/tr ±0.06) |
 | fx_ema_cross_daily_trend@v1 | -0.2R 106tr (-0.00R/tr ±0.26) | +11.7R 319tr (+0.04R/tr ±0.14) | +18.4R 446tr (+0.04R/tr ±0.11) | -22.6R 981tr (-0.02R/tr ±0.07) |
 | ger40_orb@v1 | +30.7R 164tr (+0.19R/tr ±0.32) | +16.7R 472tr (+0.04R/tr ±0.17) | -14.9R 785tr (-0.02R/tr ±0.13) | -30.9R 1522tr (-0.02R/tr ±0.09) |
