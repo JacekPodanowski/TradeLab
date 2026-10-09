@@ -9,30 +9,23 @@ draft file is imported and tested by the Lab by itself. This converts the backlo
    2026-10-09: "those 2 have around 100 formations") is split into jobs of CHUNK items, `<id>__<k>`, each with the
    report's text before its first item as context. Reports without such items (brokers, costs, tools) get none. A
    job converted before is skipped.
-2. `run(work)` (the agents' side, a one-shot container: `docker compose run --rm harvester python -m
-   tradelab.research.convert /work`): one OpenCode agent per job, one at a time (Big Pickle, at most
-   JOB_LIMIT_S, one retry), told to write each item's draft file, check it with tools/check_draft.py, and list the
-   files in `results/convert-<id>.md`. It exits when no job is left; the `paused` flag stops it like the harvester.
+2. The harvester itself runs them (research/harvester.py `step`; owner, 2026-10-09: "if there are things in the
+   convert queue, the Lab orders a convert task as the most important one, before any real topic"): one job at a
+   time, Big Pickle, at most JOB_LIMIT_S, no web search, the topics' tries / reset / limit rules (a second failure
+   -> convert/failed/); the agent writes each item's draft file, checks it with tools/check_draft.py, and lists the
+   files in `results/convert-<id>.md`. No idle topic is queued while a convert job waits.
 3. The Lab's sync (research/harvester.py) imports `convert-<id>`'s drafts like any (research/intake.py, the source
    `<id>#<item>`) and appends the `## TradeLab import` section to the original inbox file, which is kept whole.
 """
 from __future__ import annotations
 
 import json
-import logging
 import re
-import subprocess
-import sys
-import time
 from pathlib import Path
 
-from . import harvester as hv
-
-log = logging.getLogger("tradelab.convert")
 DIR = "convert"
 PREFIX = "convert-"
 JOB_LIMIT_S = 45 * 60
-MAX_TRIES = 2
 KINDS = re.compile(r"^##\s*\d+\s*·\s*(STRATEGY|FORMATION)\b", re.M)
 CATALOGUE = re.compile(r"^###\s*(\d+)\s*·\s*\S", re.M)       # a catalogue's items: `### 12 · Cup with handle`
 CHUNK = 8                                                    # catalogue items per job (one job < JOB_LIMIT_S)
@@ -130,58 +123,3 @@ def _done(root: Path, data: Path | None) -> set[str]:
     except (OSError, ValueError):
         return set()
     return {k[len(PREFIX):] for k in ledger if k.startswith(PREFIX)}
-
-
-# ---------------- the agent's side (a one-shot container) ----------------
-def _state(work: Path) -> dict:
-    try:
-        return json.loads((work / DIR / "state.json").read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        return {}
-
-
-def run(work: Path, opencode: str = "opencode", limit_s: int = JOB_LIMIT_S) -> dict:
-    """Every job in convert/, one agent at a time; returns {done, failed}. Exits when none is left."""
-    work = Path(work)
-    st = _state(work)
-    out = {"done": [], "failed": []}
-    while True:
-        if hv.paused(work):
-            log.info("convert: research is asleep; stopping (the jobs wait)")
-            break
-        jobs = sorted(p for p in (work / DIR).glob("*.md"))
-        if not jobs:
-            break
-        job = jobs[0]
-        tid = job.stem
-        res = work / "results" / f"{PREFIX}{tid}.md"
-        (work / "results").mkdir(exist_ok=True)
-        try:
-            hv._agent([opencode, "run", "-m", hv.MODEL, PROMPT.format(id=tid)], work, limit_s)
-        except subprocess.TimeoutExpired:
-            log.info("convert: %s took longer than %d min", tid, limit_s // 60)
-        except hv.Paused:
-            break
-        except OSError as e:
-            log.warning("convert: %s: %s", tid, e)
-        t = st.setdefault(tid, {"tries": 0})
-        t["tries"] += 1
-        if res.exists() and res.stat().st_size >= 40:
-            job.unlink()
-            t["status"] = "done"
-            out["done"].append(tid)
-        elif t["tries"] >= MAX_TRIES:
-            (work / DIR / "failed").mkdir(exist_ok=True)
-            job.replace(work / DIR / "failed" / job.name)
-            t["status"] = "failed"
-            out["failed"].append(tid)
-        (work / DIR / "state.json").write_text(json.dumps(st, indent=1), encoding="utf-8")
-        hv._git_commit(work, f"{PREFIX}{tid}: {t.get('status', 'retry')}")
-        log.info("convert: %s %s (%d left)", tid, t.get("status", "retry"), len(list((work / DIR).glob("*.md"))))
-        time.sleep(2)
-    return out
-
-
-if __name__ == "__main__":                              # docker compose run --rm harvester python -m tradelab.research.convert /work
-    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
-    print(json.dumps(run(Path(sys.argv[1] if len(sys.argv) > 1 else "/work")), indent=1))

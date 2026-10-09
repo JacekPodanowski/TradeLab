@@ -64,15 +64,16 @@ For the Manager and every agent session the WebHarvester is a **black box**: nev
 
 ## The one-time converter (owner, 2026-10-09)
 
-The reports that waited in research/inbox/free/ before T-64 carry their STRATEGY and FORMATION items as text. A
-one-time support agent turns them into draft files, so nobody does it by hand (`research/convert.py`):
+The reports that waited in research/inbox/free/ before T-64 carry their STRATEGY and FORMATION items as text. The
+harvester turns them into draft files once, so nobody does it by hand (`research/convert.py`):
 
 1. `tradelab research harvester convert` (on the Lab): one job `WebHarvester/convert/<id>.md` per waiting report
    with a STRATEGY or FORMATION item (the report and the instructions; broker or tool reports get none).
-2. `docker compose run --rm harvester python -m tradelab.research.convert /work`: a second agent in the
-   harvester's image and mounts (as isolated as the harvester), one job at a time, no web search, at most 45
-   minutes a job and one retry; it writes the drafts, checks them with `tools/check_draft.py` and lists them in
-   `results/convert-<id>.md`, then exits when no job is left.
+2. **The harvester runs a convert job first**, before any topic (owner, 2026-10-09), one at a time: no web
+   search, at most 45 minutes, the topics' tries / reset / limit rules (a second failure → `convert/failed/`); the
+   agent writes the drafts, checks them with `tools/check_draft.py` and lists them in `results/convert-<id>.md`.
+   No idle topic is queued while a convert job waits. A catalogue (`### n · title` items, the chart-pattern
+   reports) is split into jobs of 8 items.
 3. The sync imports them like any draft (the source `<id>#<item>`) and appends the `## TradeLab import` section to
    the **original** inbox file, which stays whole. results/HARVESTER.md shows the jobs still waiting.
 

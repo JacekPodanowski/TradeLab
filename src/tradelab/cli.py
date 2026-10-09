@@ -651,8 +651,7 @@ def _research_harvester(args) -> int:
         r = convert.prepare(root, work, data_dir())
         print(f"{len(r['queued'])} report(s) queued for the one-time converter in {work / convert.DIR}: "
               f"{', '.join(r['queued']) or '-'}")
-        print("run it (in the agents' container, never on this PC): "
-              "docker compose run --rm harvester python -m tradelab.research.convert /work")
+        print("the harvester runs them first, before any topic (docker compose up -d harvester)")
         return 0
     if args.what == "check":                         # an inbox file by hand: its draft blocks validated
         if not args.file:

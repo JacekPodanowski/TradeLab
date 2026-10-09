@@ -119,8 +119,9 @@ def paused(work: Path) -> bool:
 def _agent(cmd: list[str], work: Path, timeout_s: int) -> str:
     """One `opencode run`: its output; stopped (Paused) when the `paused` flag appears, TimeoutExpired past
     timeout_s."""
-    p = subprocess.Popen(cmd, cwd=work, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
-                         encoding="utf-8", errors="replace")
+    p = subprocess.Popen(cmd, cwd=work, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                         text=True, encoding="utf-8", errors="replace")   # stdin closed: an open one makes
+    #                                                     `opencode run` wait for it forever (2026-10-09)
     end = time.monotonic() + timeout_s
     while True:
         try:
@@ -136,7 +137,8 @@ def _agent(cmd: list[str], work: Path, timeout_s: int) -> str:
 
 
 def run_topic(work: Path, tid: str, models: list[str], opencode: str = "opencode",
-              timeout_s: int = RUN_TIMEOUT_S, limit_s: int = TOPIC_LIMIT_S) -> tuple[str | None, int]:
+              timeout_s: int = RUN_TIMEOUT_S, limit_s: int = TOPIC_LIMIT_S, prompt: str | None = None,
+              min_bytes: int = MIN_RESULT_BYTES) -> tuple[str | None, int]:
     """Try each model until results/<tid>.md appears, for at most limit_s in all. Returns (the model that answered
     or None, the searches used over every attempt). Raises Paused when research went to sleep meanwhile."""
     out = work / "results" / f"{tid}.md"
@@ -151,14 +153,14 @@ def run_topic(work: Path, tid: str, models: list[str], opencode: str = "opencode
                         tid, limit_s // 60)
             break
         try:
-            text = _agent([opencode, "run", "-m", m, PROMPT.format(id=tid)], work, min(timeout_s, int(left)))
+            text = _agent([opencode, "run", "-m", m, prompt or PROMPT.format(id=tid)], work, min(timeout_s, int(left)))
             used += count_searches(text)
             tail = text[-300:].strip().replace("\n", " ")
         except subprocess.TimeoutExpired:
             tail = "timeout"
         except OSError as e:
             tail = str(e)
-        if out.exists() and out.stat().st_size >= MIN_RESULT_BYTES:
+        if out.exists() and out.stat().st_size >= min_bytes:
             return m, used
         log.info("harvester: %s on %s gave no result (%s)", tid, m, tail[-160:])
     return None, used
@@ -173,8 +175,17 @@ def _git_commit(work: Path, msg: str) -> None:
     subprocess.run(["git", "-C", str(work), "commit", "-q", "-m", msg], capture_output=True, env=env)
 
 
+def _convert_job(work: Path) -> Path | None:
+    """The next one-time convert job (research/convert.py), or None."""
+    d = Path(work) / "convert"
+    jobs = sorted(d.glob("*.md")) if d.is_dir() else []
+    return jobs[0] if jobs else None
+
+
 def step(work: Path, opencode: str = "opencode", models: list[str] | None = None, now: datetime | None = None) -> str:
-    """One topic, or nothing. Returns what happened: idle | paused | limited | done | failed | reset."""
+    """One topic, or nothing. Returns what happened: idle | paused | limited | done | failed | reset. A convert job
+    waiting in convert/ (an older report into draft files, research/convert.py) runs first, before any topic
+    (owner, 2026-10-09), with the same tries, reset and limit rules."""
     now = now or datetime.now(UTC)
     if paused(work):
         return "paused"
@@ -183,25 +194,34 @@ def step(work: Path, opencode: str = "opencode", models: list[str] | None = None
     until = st.get("limited_until")
     if until and datetime.fromisoformat(until.replace("Z", "+00:00")) > now:
         return "limited"
-    queue = sorted((work / "queue").glob("*.md"), key=lambda p: (_order(p), p.stat().st_mtime, p.name))   # the list's
-    #                                                         order; a topic reset after a failed hour runs again first
-    if not queue:
-        st.update(running=None, limited_until=None)
-        _write_state(work, st)
-        return "idle"
-    q = queue[0]
-    tid = q.stem
+    job = _convert_job(work)
+    if job is not None:                                  # a convert job first: no web search, its own prompt
+        from . import convert
+        q, tid, rec, key = job, CONVERT + job.stem, st.setdefault("converts", {}), job.stem
+        prompt, limit, min_bytes, failed_dir = (convert.PROMPT.format(id=job.stem), convert.JOB_LIMIT_S, 40,
+                                                work / "convert" / "failed")
+    else:
+        queue = sorted((work / "queue").glob("*.md"), key=lambda p: (_order(p), p.stat().st_mtime, p.name))   # the
+        #                                                 list's order; a topic reset after a failed hour runs again first
+        if not queue:
+            st.update(running=None, limited_until=None)
+            _write_state(work, st)
+            return "idle"
+        q = queue[0]
+        tid = key = q.stem
+        rec, prompt, limit, min_bytes, failed_dir = topics, None, TOPIC_LIMIT_S, MIN_RESULT_BYTES, work / "failed"
     st.update(running=tid, started=now_iso(), limited_until=None)
     _write_state(work, st)
     budget = re.search(r"about (\d+) web searches", q.read_text(encoding="utf-8"))
     try:
-        model, used = run_topic(work, tid, models or free_models(opencode), opencode)
+        model, used = run_topic(work, tid, models or free_models(opencode), opencode, limit_s=limit, prompt=prompt,
+                                min_bytes=min_bytes)
     except Paused:                                       # research asleep: the topic waits, nothing counted
         st["running"] = None
         _write_state(work, st)
         log.info("harvester: %s stopped, research is asleep", tid)
         return "paused"
-    t = topics.setdefault(tid, {"tries": 0})
+    t = rec.setdefault(key, {"tries": 0})
     t["searches"] = t.get("searches", 0) + used
     if budget:
         t["budget"] = int(budget[1])
@@ -217,8 +237,8 @@ def step(work: Path, opencode: str = "opencode", models: list[str] | None = None
         st["fails_in_row"] = st.get("fails_in_row", 0) + 1
         if t["tries"] >= MAX_TRIES:
             t["status"] = "failed"
-            (work / "failed").mkdir(exist_ok=True)
-            os.replace(q, work / "failed" / q.name)
+            failed_dir.mkdir(exist_ok=True)
+            os.replace(q, failed_dir / q.name)
             what = "failed"
         else:                                            # the first failed hour: reset (owner, 2026-10-07): the
             t["status"] = "retry"                        # runner exits, Docker restarts the container with a
@@ -513,7 +533,7 @@ IDLE_TOPIC = ("Search for the strategies we haven't tested yet: search in a rand
 def _explore(root: Path, work: Path, st: dict, ledger: dict, now: datetime | None = None) -> str | None:
     """Queue the idle topic when nothing waits and no agent runs (at most every EXPLORE_EVERY); its id or None."""
     now = now or datetime.now(UTC)
-    if any((work / "queue").glob("*.md")) or st.get("running") or paused(work):
+    if any((work / "queue").glob("*.md")) or st.get("running") or paused(work) or _convert_job(work) is not None:
         return None
     until = st.get("limited_until")
     if until and datetime.fromisoformat(until.replace("Z", "+00:00")) > now:

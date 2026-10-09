@@ -55,24 +55,32 @@ def test_a_catalogue_is_split_into_jobs_of_eight_with_its_context(tmp_path):
     assert C.original("chart-patterns__2") == "chart-patterns"
 
 
-def test_the_agent_works_through_the_jobs_then_exits(tmp_path, monkeypatch):
+def test_the_harvester_runs_convert_jobs_before_any_topic(tmp_path, monkeypatch):
     _, work = _repo(tmp_path)
     (work / "convert").mkdir()
-    for tid in ("a-topic", "b-topic"):
+    (work / "queue").mkdir()
+    (work / "results").mkdir()
+    (work / "queue" / "a-real-topic.md").write_text("<!-- order: 1 -->\n# a-real-topic\n")
+    for tid in ("a-report", "b-report"):
         (work / "convert" / f"{tid}.md").write_text("job")
     calls = []
 
     def agent(cmd, w, limit):
-        tid = cmd[-1].split("convert/")[1].split(".md")[0]
-        calls.append(tid)
-        if tid == "a-topic":
-            (w / "results" / f"convert-{tid}.md").write_text("# convert-a-topic\n## 1 · STRATEGY · x\nNo file: vague\n")
+        prompt = cmd[-1]
+        calls.append(prompt.split("convert/")[1].split(".md")[0] if "convert/" in prompt else "topic")
+        if "convert/a-report" in prompt:
+            (w / "results" / "convert-a-report.md").write_text("# convert-a-report\n## 1 · STRATEGY · x\nNo file: vague\n")
         return ""
     monkeypatch.setattr(hv, "_agent", agent)
-    monkeypatch.setattr(C.time, "sleep", lambda s: None)
-    out = C.run(work)
-    assert out == {"done": ["a-topic"], "failed": ["b-topic"]} and calls == ["a-topic", "b-topic", "b-topic"]
-    assert not list((work / "convert").glob("*.md")) and (work / "convert" / "failed" / "b-topic.md").exists()
+    assert hv.step(work, models=["m"]) == "done" and calls == ["a-report"]
+    assert not (work / "convert" / "a-report.md").exists()
+    assert hv.step(work, models=["m"]) == "reset"                       # b-report: its first failed try
+    assert hv.step(work, models=["m"]) == "failed" and (work / "convert" / "failed" / "b-report.md").exists()
+    st = hv.read_state(work)
+    assert st["converts"]["a-report"]["status"] == "done" and st["converts"]["b-report"]["tries"] == 2
+    st["limited_until"] = None
+    hv._write_state(work, st)
+    assert hv.step(work, models=["m"]) == "reset" and calls[-1] == "topic"   # only now the real topic
 
 
 def test_the_sync_imports_a_converted_report_under_the_original(tmp_path):
