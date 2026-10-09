@@ -1,5 +1,14 @@
 # TradeLab tests
 
+# Which tests to run (agents: read CLAUDE.md, Rules of work 10)
+
+```
+python scripts/test_changed.py          # only the tests your change reaches, in parallel (the check before a commit)
+python scripts/test_changed.py --list   # what it picked and why
+python scripts/test_changed.py --fast   # also skip the slow tests (tests/slow_tests.txt)
+python scripts/test_changed.py --full   # everything, in parallel (~3.5 min; --full --fast ~70 s)
+```
+
 # Check strategy and config files
 
 ```

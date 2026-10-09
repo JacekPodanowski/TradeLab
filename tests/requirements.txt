@@ -1,5 +1,6 @@
 # Unit tests (strategy/config files) run on any Python 3.12+:
 pytest>=8
+pytest-xdist>=3.5   # parallel runs: pytest -n auto (scripts/test_changed.py)
 pyyaml>=6
 
 # Web panel tests (tests/dashboard). Or install everything with: pip install -e ".[test]"

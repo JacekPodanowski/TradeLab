@@ -27,4 +27,4 @@ jobs:
       - name: Validate the strategy library
         run: tradelab validate
       - name: Tests
-        run: pytest -q
+        run: pytest -q -n auto --dist load

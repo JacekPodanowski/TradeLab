@@ -28,15 +28,32 @@ _load_dotenv(ROOT / ".env")
 
 
 def pytest_addoption(parser):
+    parser.addoption("--fast", action="store_true", help="skip the slow tests (tests/slow_tests.txt); for quick loops only")
     parser.addoption("--broker", default=None, help="live tests: broker profile (default: BROKER from .env)")
 
 
 def pytest_configure(config):
     config.addinivalue_line("markers", "live: talks to the real broker demo account; read-only (no orders)")
+    config.addinivalue_line("markers", "slow: takes 10 s or more (listed in tests/slow_tests.txt)")
     config.addinivalue_line("markers", "live_trading: places and closes minimum-size orders on a DEMO account")
 
 
+def _slow_names() -> set[str]:
+    """tests/slow_tests.txt: one `path::test_name` per line (a parametrized test: its name without the `[...]`)."""
+    f = Path(__file__).with_name("slow_tests.txt")
+    if not f.exists():
+        return set()
+    return {ln.strip() for ln in f.read_text(encoding="utf-8").splitlines() if ln.strip() and not ln.startswith("#")}
+
+
 def pytest_collection_modifyitems(config, items):
+    # Slow tests are marked (--fast drops them). Not started first: they spawn their own processes, and eight of them at once is slower.
+    slow = _slow_names()
+    for it in items:
+        if it.nodeid.split("[")[0] in slow:
+            it.add_marker(pytest.mark.slow)
+    if config.getoption("--fast"):
+        items[:] = [it for it in items if "slow" not in it.keywords]
     if "live" in (config.getoption("-m") or "") or             os.environ.get("TRADELAB_LIVE_TESTS", "").strip().lower() in {"1", "true", "yes", "on"}:
         return
     skip = pytest.mark.skip(reason="live test - run with: pytest -m live, -m live_trading, or TRADELAB_LIVE_TESTS=1")
