@@ -1,0 +1,58 @@
+formation: '1'
+id: cp_breakaway_gap
+name: 'Breakaway gap out of a tight range (chart-pattern catalogue, #63)'
+kind: breakout
+source:
+  type: book
+  ref: 'Gap types: Bulkowski''s ThePatternSite (gaps.html)'
+  link: https://thepatternsite.com/gaps.html
+  summary: 'A gap that leaves a consolidation (the 20-bar range) on its own bar, starting a move; the bar that gaps
+    out of a range narrower than 4 ATR is the signal. Coded by the Manager 2026-10-09 from the chart-pattern catalogue
+    (owner: convert all, skip the near-identical ones); untested until its test runs.'
+description: The first bar that trades entirely beyond the 20-bar range (a quarter ATR clear of it), closing in
+  the direction of the gap; the range was narrower than 4 ATR. Long up, short down.
+market:
+  symbols:
+  - XAUUSD
+  - NAS100
+  - EURUSD
+  - GBPUSD
+  - USDJPY
+  - BTCUSD
+  - XTIUSD
+  - US500
+  - GER40
+  timeframes:
+  - H1
+  - H4
+session:
+  timezone: UTC
+  windows:
+  - - 00:00
+    - '23:59'
+params:
+  tol: 0.25
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  cr:
+    fn: highest
+    source: high
+    length: 20
+  cl:
+    fn: lowest
+    source: low
+    length: 20
+  trend:
+    fn: ema
+    source: close
+    length: 50
+detect:
+  long: low > cr[1] + 0.25 * atr and low[1] <= cr[2] and close > open and cr[1] - cl[1] < 4 * atr[1]
+  short: high < cl[1] - 0.25 * atr and high[1] >= cl[2] and close < open and cr[1] - cl[1] < 4 * atr[1]
+claim:
+  horizon: 1d
+  direction: with
+  move_atr: 1.0
+status: testing

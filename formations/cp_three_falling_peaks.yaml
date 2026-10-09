@@ -1,0 +1,74 @@
+formation: '1'
+id: cp_three_falling_peaks
+name: 'Three falling peaks (chart-pattern catalogue, #22)'
+kind: reversal
+source:
+  type: book
+  ref: 'Three falling peaks: Bulkowski''s ThePatternSite (3fp.html)'
+  link: https://thepatternsite.com/3fp.html
+  summary: 'Three successively lower peaks after an uptrend; the completion is the first close below the lowest
+    valley. Proxy: the vocabulary has no swing list, so the shape is read in three sections of 12 bars (the newest,
+    the middle and the oldest; `hi`/`lo` at lags 0, 12 and 24).  Coded by the Manager 2026-10-09 from the chart-pattern
+    catalogue (owner: convert all, skip the near-identical ones); untested until its test runs.'
+description: Three lower peaks (each a quarter ATR below the one before) after an uptrend, and a short on the first
+  close below the lowest low of the pattern.
+market:
+  symbols:
+  - XAUUSD
+  - NAS100
+  - EURUSD
+  - GBPUSD
+  - USDJPY
+  - BTCUSD
+  - XTIUSD
+  - US500
+  - GER40
+  timeframes:
+  - H1
+  - H4
+session:
+  timezone: UTC
+  windows:
+  - - 00:00
+    - '23:59'
+params:
+  tol: 0.5
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  hi:
+    fn: highest
+    source: high
+    length: 12
+  lo:
+    fn: lowest
+    source: low
+    length: 12
+  hi3:
+    fn: highest
+    source: high
+    length: 36
+  lo3:
+    fn: lowest
+    source: low
+    length: 36
+  trend:
+    fn: ema
+    source: close
+    length: 50
+detect:
+  short: hi[24] > hi[12] + 0.25 * atr and hi[12] > hi[0] + 0.25 * atr and cross_below(close, lo3[1]) and trend >
+    trend[36]
+claim:
+  horizon: 1d
+  direction: with
+  move_atr: 1.0
+status: untested
+evolution:
+  tune:
+    tol:
+      role: entry
+      min: 0.25
+      max: 1.0
+      step: 0.25

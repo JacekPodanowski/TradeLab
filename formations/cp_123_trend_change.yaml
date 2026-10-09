@@ -1,0 +1,46 @@
+formation: '1'
+id: cp_123_trend_change
+name: '1-2-3 trend change (chart-pattern catalogue, #31)'
+kind: reversal
+source:
+  type: book
+  ref: '1-2-3 trend change: Sperandeo, Trader Vic; Bulkowski''s ThePatternSite (123tc.html, Bottom.html)'
+  link: https://thepatternsite.com/123tc.html
+  summary: 'Structure break (1), a retest of the low that holds above the earlier low (2), then a close beyond the
+    intervening high (3). Uses the structure indicator''s swings (5 bars each side). Coded by the Manager 2026-10-09
+    from the chart-pattern catalogue (owner: convert all, skip the near-identical ones); untested until its test
+    runs.'
+description: 'Long: the market-structure break is up (`st.bos == 1`) after a down move, and the lows of the last
+  10 bars stayed above the lows of the 40 bars before (the retest held). Short is the mirror.'
+market:
+  symbols:
+  - XAUUSD
+  - NAS100
+  - EURUSD
+  - GBPUSD
+  - USDJPY
+  - BTCUSD
+  - XTIUSD
+  - US500
+  - GER40
+  timeframes:
+  - H1
+  - H4
+session:
+  timezone: UTC
+  windows:
+  - - 00:00
+    - '23:59'
+params: {}
+indicators:
+  st:
+    fn: structure
+    swing: 5
+detect:
+  long: st.bos == 1 and st.dir[1] == -1 and lowest(low, 10)[1] > lowest(low, 40)[1]
+  short: st.bos == -1 and st.dir[1] == 1 and highest(high, 10)[1] < highest(high, 40)[1]
+claim:
+  horizon: 1d
+  direction: with
+  move_atr: 1.0
+status: testing

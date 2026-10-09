@@ -1,0 +1,45 @@
+formation: '1'
+id: cp_two_tall_bars
+name: 'Two tall up bars in a row (chart-pattern catalogue, #92)'
+kind: continuation
+source:
+  type: book
+  ref: '2-Tall (Tall Dance): Bulkowski''s ThePatternSite (TallDance.html)'
+  link: https://thepatternsite.com/TallDance.html
+  summary: 'Two adjacent up bars, each at least one and a half times the average bar height of the month before.
+    Bulkowski''s best small pattern across stocks, ETFs and crypto (ratio 3.12 on stocks). Coded by the Manager
+    2026-10-09 from the chart-pattern catalogue (owner: convert all, skip the near-identical ones); untested until
+    its test runs.'
+description: 'The last two bars are both up and each at least 1.5 times the 22-bar average range (ATR 22) of the
+  bars before it: long.'
+market:
+  symbols:
+  - XAUUSD
+  - NAS100
+  - EURUSD
+  - GBPUSD
+  - USDJPY
+  - BTCUSD
+  - XTIUSD
+  - US500
+  - GER40
+  timeframes:
+  - H1
+  - H4
+session:
+  timezone: UTC
+  windows:
+  - - 00:00
+    - '23:59'
+params: {}
+indicators:
+  atr22:
+    fn: atr
+    length: 22
+detect:
+  long: high[1] - low[1] > 1.5 * atr22[2] and high - low > 1.5 * atr22[1] and close > open and close[1] > open[1]
+claim:
+  horizon: 1d
+  direction: with
+  move_atr: 1.0
+status: untested

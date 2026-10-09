@@ -1,0 +1,42 @@
+formation: '1'
+id: cp_three_bar_reversal
+name: 'Three-bar reversal up (chart-pattern catalogue, #87)'
+kind: reversal
+source:
+  type: book
+  ref: '3-Bar: Bulkowski''s ThePatternSite (3Bar.html)'
+  link: https://thepatternsite.com/3Bar.html
+  summary: 'A close lower, a middle bar whose low undercuts both neighbours, and a last bar that closes above both
+    neighbours'' highs. Bulkowski: up breakouts 85% of the time, but the performance is weak. Coded by the Manager
+    2026-10-09 from the chart-pattern catalogue (owner: convert all, skip the near-identical ones); untested until
+    its test runs.'
+description: 'Bar t-2 closes below its previous close, bar t-1 has the lowest low of the three, and bar t closes
+  above the highs of both neighbours: long.'
+market:
+  symbols:
+  - XAUUSD
+  - NAS100
+  - EURUSD
+  - GBPUSD
+  - USDJPY
+  - BTCUSD
+  - XTIUSD
+  - US500
+  - GER40
+  timeframes:
+  - H1
+  - H4
+session:
+  timezone: UTC
+  windows:
+  - - 00:00
+    - '23:59'
+params: {}
+indicators: {}
+detect:
+  long: close[2] < close[3] and low[1] < low[2] and low[1] < low[0] and close > high[1] and close > high[2]
+claim:
+  horizon: 1d
+  direction: with
+  move_atr: 1.0
+status: untested

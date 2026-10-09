@@ -1,0 +1,75 @@
+formation: '1'
+id: cp_head_and_shoulders_bottom
+name: 'Head-and-shoulders bottom (chart-pattern catalogue, #2)'
+kind: reversal
+source:
+  type: book
+  ref: 'Inverse head-and-shoulders: Bulkowski''s ThePatternSite (hsb.html)'
+  link: https://thepatternsite.com/hsb.html
+  summary: 'Downtrend, then a lower head between two shoulders at about the same price; the completion is the first
+    close above the neckline (the highest high of the pattern). Proxy: the vocabulary has no swing list, so the
+    shape is read in three sections of 12 bars (the newest, the middle and the oldest; `hi`/`lo` at lags 0, 12 and
+    24).  Coded by the Manager 2026-10-09 from the chart-pattern catalogue (owner: convert all, skip the near-identical
+    ones); untested until its test runs.'
+description: A downtrend (EMA below its value 36 bars back), a head at least half an ATR below both shoulders, the
+  shoulders within `tol` ATR of each other, and the first close above the highest high of the pattern.
+market:
+  symbols:
+  - XAUUSD
+  - NAS100
+  - EURUSD
+  - GBPUSD
+  - USDJPY
+  - BTCUSD
+  - XTIUSD
+  - US500
+  - GER40
+  timeframes:
+  - H1
+  - H4
+session:
+  timezone: UTC
+  windows:
+  - - 00:00
+    - '23:59'
+params:
+  tol: 0.5
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  hi:
+    fn: highest
+    source: high
+    length: 12
+  lo:
+    fn: lowest
+    source: low
+    length: 12
+  hi3:
+    fn: highest
+    source: high
+    length: 36
+  lo3:
+    fn: lowest
+    source: low
+    length: 36
+  trend:
+    fn: ema
+    source: close
+    length: 50
+detect:
+  long: cross_above(close, hi3[1]) and lo[12] < lo[24] - 0.5 * atr and lo[12] < lo[0] - 0.5 * atr and abs(lo[24]
+    - lo[0]) < $tol * atr and trend < trend[36]
+claim:
+  horizon: 2d
+  direction: with
+  move_atr: 1.0
+status: untested
+evolution:
+  tune:
+    tol:
+      role: entry
+      min: 0.25
+      max: 1.0
+      step: 0.25

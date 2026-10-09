@@ -1,0 +1,44 @@
+formation: '1'
+id: cp_vertical_run_up
+name: 'Vertical run up ends (chart-pattern catalogue, #68)'
+kind: reversal
+source:
+  type: book
+  ref: 'Vertical run up: Bulkowski''s ThePatternSite (VerticalRunUp.html; 3,024 runs, 1995-2014)'
+  link: https://thepatternsite.com/VerticalRunUp.html
+  summary: 'Four or more near-vertical up closes; the run ends at the first close below the previous one. Bulkowski:
+    the run keeps going only 21% of the time. Coded by the Manager 2026-10-09 from the chart-pattern catalogue (owner:
+    convert all, skip the near-identical ones); untested until its test runs.'
+description: 'Four rising closes that gained at least two ATR, then the first bar that closes below the previous
+  close: short.'
+market:
+  symbols:
+  - XAUUSD
+  - NAS100
+  - EURUSD
+  - GBPUSD
+  - USDJPY
+  - BTCUSD
+  - XTIUSD
+  - US500
+  - GER40
+  timeframes:
+  - H1
+  - H4
+session:
+  timezone: UTC
+  windows:
+  - - 00:00
+    - '23:59'
+params: {}
+indicators:
+  atr:
+    fn: atr
+    length: 14
+detect:
+  short: rising(close, 4)[1] and close < close[1] and close[1] - close[5] > 2 * atr
+claim:
+  horizon: 1d
+  direction: with
+  move_atr: 1.0
+status: untested
