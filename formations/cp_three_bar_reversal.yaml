@@ -39,4 +39,26 @@ claim:
   horizon: 1d
   direction: with
   move_atr: 1.0
-status: testing
+status: rejected
+results:
+  tested: '2026-10-09'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 13597
+  excess_r: -0.001
+  ci: [-0.016, 0.015]
+  p: 0.94322
+  q: null
+  hit: 0.479
+  baseline_hit: 0.479
+  backtest:
+    trades: 20051
+    e_r: -0.103
+    ci: [-0.116, -0.09]
+    pf: 0.8
+    total_r: -2072.8
+    cost_atr: 0.111
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.00 R, 90% CI top +0.01 < 0.1; as a trade -0.10R after costs on 20051'
+  report: results/formations/cp_three_bar_reversal.md

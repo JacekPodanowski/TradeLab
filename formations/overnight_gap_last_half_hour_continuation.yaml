@@ -1,0 +1,46 @@
+# Harvested from explore-20261009-1819#2 by the free research agents (2026-10-09); imported untested (T-64).
+formation: '1'
+id: overnight_gap_last_half_hour_continuation
+name: Overnight gap continues into the last half hour
+kind: continuation
+source:
+  type: paper
+  ref: 'Liu & Tse, Overnight returns of stock indexes: Evidence from ETFs and futures; and Cendef/University of Amsterdam,
+    Predicting Intraday Return Patterns based on Overnight Returns (2020)'
+  link: https://cendef.uva.nl/binaries/content/assets/subsites/cendef/working-papers-2020/intraday-return-patterns.pdf
+  summary: 'For US index ETFs and futures the overnight return predicts the first half-hour return negatively and the last
+    half-hour return positively, in and out of sample. Trading the last half hour with the sign of the overnight gap on SPY
+    gave about +9.31%/yr and a Sharpe of 1.52 (Cendef).
+
+    '
+  harvest: explore-20261009-1819#2
+description: 'A positive overnight gap at the US cash open is followed by a positive move into the last half hour of the same
+  session (continuation); a negative gap, the opposite.
+
+  '
+market:
+  symbols:
+  - NAS100
+  - US500
+  timeframes:
+  - M30
+session:
+  timezone: America/New_York
+  windows:
+  - - 09:30
+    - '16:00'
+params: {}
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  pd:
+    fn: prev_day
+detect:
+  long: time_is("09:30") and open > pd.close
+  short: time_is("09:30") and open < pd.close
+claim:
+  horizon_bars: 13
+  direction: with
+  move_atr: 1.0
+status: untested

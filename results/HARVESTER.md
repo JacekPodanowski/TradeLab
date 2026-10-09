@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** running `explore-20261009-1819` since 2026-10-09T18:19:58Z
+**Agent:** idle
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -21,7 +21,7 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `explore-20261007-1924` | result in research/inbox/free/explore-20261007-1924.md (2026-10-07) |
 | `explore-20261007-1942` | result in research/inbox/free/explore-20261007-1942.md (2026-10-09) · 2 searches of about 15 |
 | `explore-20261009-1754` | result in research/inbox/free/explore-20261009-1754.md (2026-10-09) · 5 searches of about 15 |
-| `explore-20261009-1819` | running |
+| `explore-20261009-1819` | result in research/inbox/free/explore-20261009-1819.md (2026-10-09) · 19 searches of about 15 |
 
 ## Imports
 
@@ -29,6 +29,8 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-10-09 | `formations/overnight_gap_last_half_hour_continuation.yaml` | explore-20261009-1819#2 | testing |
+| 2026-10-09 | `formations/last_half_hour_overnight_reversal.yaml` | explore-20261009-1819#1 | testing |
 | 2026-10-09 | `formations/intraday_dip_recovery.yaml` | explore-20261009-1754#3 | testing |
 | 2026-10-09 | `strategies/opex_week_long/v1.tsf.yaml` | explore-20261009-1754#2 | testing |
 | 2026-10-09 | `formations/session_open_fade.yaml` | explore-20261009-1754#1 | testing |
@@ -47,5 +49,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-09 | `elder_impulse` | explore-20261007-1924#2 | archived: 3Y -0.103R/tr on 344 (not above +0.02: no edge now), 10Y -84.1R (-0.08R/tr) on 1 |
 | 2026-10-09 | `strategies/ichimoku_tk_cloud/v1.tsf.yaml` | explore-20261007-1924#1 | testing |
 | 2026-10-09 | `strategies/w52wh_long/v1.tsf.yaml` | explore-20261007-1857#5 | testing |
-| 2026-10-09 | `strategies/ema200_adx_gold_cross/v1.tsf.yaml` | explore-20261007-1857#3 | testing |
-| 2026-10-09 | `atcandle_breakout_trail` | explore-20261007-1857#2 | archived: 3Y -0.003R/tr on 1229 (not above +0.02: no edge now), 10Y -88.6R (-0.02R/tr) on  |

@@ -64,7 +64,7 @@ claim:
   horizon: 1d
   direction: with
   move_atr: 1.0
-status: testing
+status: rejected
 evolution:
   tune:
     tol:
@@ -72,3 +72,25 @@ evolution:
       min: 0.25
       max: 1.0
       step: 0.25
+results:
+  tested: '2026-10-09'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 979
+  excess_r: -0.04
+  ci: [-0.094, 0.013]
+  p: 0.21585
+  q: 0.5834
+  hit: 0.462
+  baseline_hit: 0.469
+  backtest:
+    trades: 1240
+    e_r: -0.17
+    ci: [-0.219, -0.121]
+    pf: 0.71
+    total_r: -211.0
+    cost_atr: 0.122
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.04 R, 90% CI top +0.01 < 0.1; as a trade -0.17R after costs on 1240'
+  report: results/formations/cp_three_falling_peaks.md

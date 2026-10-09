@@ -32,4 +32,26 @@ claim: {horizon: 2d, direction: with, move_atr: 1.0}
 evolution:
   tune:
     tol: {role: entry, min: 0.25, max: 1.0, step: 0.25}
-status: testing
+status: rejected
+results:
+  tested: '2026-10-09'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 605
+  excess_r: 0.067
+  ci: [-0.003, 0.137]
+  p: 0.1146
+  q: 0.4514
+  hit: 0.521
+  baseline_hit: 0.482
+  backtest:
+    trades: 665
+    e_r: -0.116
+    ci: [-0.176, -0.055]
+    pf: 0.77
+    total_r: -76.9
+    cost_atr: 0.187
+    bracket: not needed
+    screen: true
+  why: 'doesn''t pay: excess +0.07 R (q 0.451), but as a trade -0.12R after costs, 90% CI top -0.05 < 0 on 665'
+  report: results/formations/cp_head_and_shoulders_bottom_wide.md

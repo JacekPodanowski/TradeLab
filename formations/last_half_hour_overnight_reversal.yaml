@@ -1,0 +1,44 @@
+# Harvested from explore-20261009-1819#1 by the free research agents (2026-10-09); imported untested (T-64).
+formation: '1'
+id: last_half_hour_overnight_reversal
+name: Last half-hour reversal into the overnight
+kind: reversal
+source:
+  type: paper
+  ref: Justus Majorin, Intraday Momentum in Futures Markets, Aalto University thesis
+  link: https://aaltodoc.aalto.fi/items/1011f043-edd1-4cb2-9694-b1216d77561f
+  summary: 'Across 20 equity, bond and currency futures (Jan 2008 - Oct 2024) the last half-hour return is a negative and
+    statistically significant predictor of the subsequent overnight return; most of the last-half-hour predictability sits
+    in its final ten minutes. The author warns the reversal strategies may not survive transaction costs, especially in bond
+    and currency futures.
+
+    '
+  harvest: explore-20261009-1819#1
+description: 'On the last 30-minute bar of the US cash session, a last-half-hour move in one direction is followed by a reversal
+  over the subsequent overnight.
+
+  '
+market:
+  symbols:
+  - NAS100
+  - US500
+  timeframes:
+  - M30
+session:
+  timezone: America/New_York
+  windows:
+  - - 09:30
+    - '16:00'
+params: {}
+indicators:
+  atr:
+    fn: atr
+    length: 14
+detect:
+  long: time_is("15:30") and close > close[1]
+  short: time_is("15:30") and close < close[1]
+claim:
+  horizon_bars: 16
+  direction: against
+  move_atr: 1.0
+status: untested

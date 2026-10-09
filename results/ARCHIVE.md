@@ -3,11 +3,7 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- formation **cp_breakaway_gap**: superseded by cp_breakaway_gap_wide (the same claim on more data: rejected); 54 events; excess +0.14 R
-- formation **cp_breakaway_gap_wide**: rejected; 139 events; excess +0.11 R; as a trade -0.20R after costs on 143
-- formation **cp_broadening_bottom**: superseded by cp_broadening_bottom_wide (the same claim on more data: rejected); 21 events; excess +0.02 R
-- formation **cp_broadening_bottom_wide**: rejected; 215 events; excess -0.11 R; as a trade -0.27R after costs on 228
-- formation **cp_broadening_top**: superseded by cp_broadening_top_wide (the same claim on more data: needs_more_data); 37 events; excess +0.30 R
+- nothing
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-09 · **xagusd_three_high_fade** · 3Y -0.31R/tr ±0.02 on 2519: loses now, the interval is below 0
