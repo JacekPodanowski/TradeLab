@@ -331,3 +331,23 @@ def test_the_webharvester_page_shows_the_agent_the_topics_and_recent_work(rc_cli
                                                          "topics": {}, "waiting": []}))
     html = rc_client.get("/p/harvester").text
     assert "ASLEEP" in html and "Nothing right now" in html
+
+
+def test_the_working_now_card_refreshes_from_the_runners_own_state(rc_client, repo, tmp_path, monkeypatch):
+    import datetime as dt
+    now = dt.datetime.now(dt.timezone.utc)
+    iso = lambda t: t.strftime("%Y-%m-%dT%H:%M:%SZ")                                     # noqa: E731
+    d = repo / "data" / "research"
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "harvester_status.json").write_text(json.dumps({"at": iso(now), "running": None, "topics": {}, "waiting": []}))
+    work = tmp_path / "wh"
+    work.mkdir()
+    monkeypatch.setenv("TRADELAB_HARVESTER", str(work))
+    assert "Nothing right now" in rc_client.get("/p/harvester/now").text
+    (work / "state.json").write_text(json.dumps({"running": "convert-x", "started": iso(now - dt.timedelta(minutes=3))}))
+    (work / "live.json").write_text(json.dumps({"line": "2 searches or page reads, 1 file(s) written (a.yaml); latest: Bash x"}))
+    html = rc_client.get("/p/harvester/now").text
+    assert 'hx-trigger="every 3s"' in html and "convert-x" in html and "3 min" in html
+    assert "2 searches or page reads, 1 file(s) written (a.yaml)" in html
+    assert 'id="harvesterNow"' in rc_client.get("/p/harvester").text
+

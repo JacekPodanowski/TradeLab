@@ -292,7 +292,7 @@ def harvester_ctx(root: Path, data: Path, now: datetime | None = None) -> dict:
     research/inbox/free/, and what the research worker's sync writes, data/research/harvester_status.json (the
     runner's state) and data/research/harvester.json (each result, its items kept after the inbox is reviewed)."""
     import json
-    from ..research.harvester import digest, load_topics, searches
+    from ..research.harvester import digest, harvester_dir, load_topics, read_live, searches
     now = now or _now()
     root, data = Path(root), Path(data)
 
@@ -303,6 +303,11 @@ def harvester_ctx(root: Path, data: Path, now: datetime | None = None) -> dict:
             return {}
     snap = read(data / "research" / "harvester_status.json")
     ledger = read(data / "research" / "harvester.json")
+    work = harvester_dir(root)                           # mounted read-only in the panel: the runner's own state
+    fresh = read(work / "state.json")                    # beats the sync's snapshot (the live card, every 3 s)
+    if snap and fresh:
+        snap = {**snap, **{k: fresh.get(k) for k in ("running", "started", "limited_until")},
+                "live": read_live(work) if fresh.get("running") else None}
     inbox = root / "research" / "inbox" / "free"
     st_topics = snap.get("topics") or {}
     at = _iso(snap.get("at"))
@@ -405,6 +410,11 @@ def register(app: FastAPI, render, root: Path, data: Path) -> None:
     @app.get("/p/research/status", response_class=HTMLResponse)
     def p_research_status(request: Request):
         return render(request, "partials/research_status.html", **research_ctx(root, data))
+
+    @app.get("/p/harvester/now", response_class=HTMLResponse)
+    def p_harvester_now(request: Request):
+        """The WebHarvester page's live "Working on now" card (every 3 s while the page is open)."""
+        return render(request, "partials/harvester_now.html", **harvester_ctx(root, data))
 
     @app.get("/p/research/cores", response_class=HTMLResponse)
     def p_research_cores(request: Request, v: str | None = None):

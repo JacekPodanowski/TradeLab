@@ -19,21 +19,7 @@
     <div class="card tile"><div class="label">Waiting for review</div><div class="value num">{{ h.to_review }}</div><div class="delta">{{ h.failed }} topic{{ 's' if h.failed != 1 }} failed</div></div>
   </div>
 
-  <div class="card">
-    <div class="card-h"><h2>Working on now</h2>{% if h.current and h.current.budget %}<span class="hint">budget about {{ h.current.budget }} searches</span>{% endif %}</div>
-    {% if h.current %}
-    {% set c = h.current %}
-    <div class="hv-now">
-      <b class="num">{{ c.id }}</b>{% if c.minutes is not none %}<span class="chip acc">{{ c.minutes }} min</span>{% endif %}{% if c.tries %}<span class="chip">retry {{ c.tries }}</span>{% endif %}
-      {% if c.topic %}<p>{{ c.topic }}</p>{% endif %}
-      {% if c.focus %}<p class="muted"><span class="k">Focus</span> {{ c.focus }}</p>{% endif %}
-      {% if c.live %}<p><span class="k">How it's going</span> {{ c.live }}</p>{% endif %}
-      <div class="meter hv-run"><i></i></div>
-    </div>
-    {% else %}
-    <div class="empty-state">Nothing right now: {{ h.why }}.</div>
-    {% endif %}
-  </div>
+  {% include "partials/harvester_now.html" %}
 
   <div class="grid g-two">
     <div class="card">
