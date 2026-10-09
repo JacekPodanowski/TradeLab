@@ -3,7 +3,7 @@
 Written by the research worker after each evolver step (T-43), from data/evolver/ (docs/EVOLUTION.md). The chains themselves, round by round: results/EVOLUTIONS.md.
 
 - **waits:** no
-- **climbing:** nothing
+- **climbing:** C-0154 nas100_monday_ny_long@v1, stage variants, e0, round 2, since 2026-10-09T22:41, 8 backtests (2 from backfill cells), 4 queued
 
 ## Last search per family
 
@@ -74,7 +74,6 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 
 ## Last 30 events
 
-- 2026-10-09T17:12 SEARCH xauusd_h4_breakout_ema variant=xauusd_h4_breakout_ema@v1 search=S-0139: IS 2021-04-01..2024-09-30, OOS ..2026-04-01, 1 tracks
 - 2026-10-09T17:12 REFUSED xauusd_h4_breakout_ema variant=xauusd_h4_breakout_ema@v1 search=S-0139: no finding: best sl_atr 2.0→1.75: d +0.01R < 0.10 p=0.457 (15 tried in the family)
 - 2026-10-09T19:48 SEARCH index_orb variant=index_orb@v2 search=C-0140: climb (10Y +259.9R on 1676): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
 - 2026-10-09T19:50 REFUSED index_orb variant=index_orb@v2 search=C-0140: no evolution: no step better on train, at full and half steps
@@ -104,3 +103,4 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 - 2026-10-09T20:11 REFUSED xauusd_asia_drift variant=xauusd_asia_drift@v1 search=C-0152: no evolution: no step better on train, at full and half steps
 - 2026-10-09T20:16 SEARCH rsi_trend_pullback variant=rsi_trend_pullback@v1 search=C-0153: climb (3Y +64.0R on 1517, 5Y +45.5R on 2386): train 2016-04-01..2023-04-01, check ..2026-04-01, 12 tracks
 - 2026-10-09T20:21 REFUSED rsi_trend_pullback variant=rsi_trend_pullback@v1 search=C-0153: no evolution: no step better on train, at full and half steps
+- 2026-10-09T22:41 SEARCH nas100_monday_ny_long variant=nas100_monday_ny_long@v1 search=C-0154: climb (3Y +89.6R on 310, 5Y +134.2R on 514): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks

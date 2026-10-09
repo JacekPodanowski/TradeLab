@@ -41,3 +41,5 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-09 · **eurusd_stoch_trend** · 3Y -0.10R/tr ±0.08 on 191: loses now, the interval is below 0
 - 2026-10-09 · **vol_gated_donchian** · 3Y -0.044R/tr on 1383 (not above +0.02: no edge now), 10Y -433.2R (-0.10R/tr) on 4360: none overall
 - 2026-10-09 · **orb_range_stop** · 3Y -0.027R/tr on 1657 (not above +0.02: no edge now), 10Y -173.0R (-0.03R/tr) on 5305: none overall
+- 2026-10-09 · **eurusd_london_morning_short** · 3Y -0.26R/tr ±0.14 on 1546: loses now, the interval is below 0
+- 2026-10-09 · **gbpusd_friday_london_short** · 3Y -0.278R/tr on 309 (not above +0.02: no edge now), 10Y -203.6R (-0.20R/tr) on 1035: none overall

@@ -1,18 +1,21 @@
-# BACKFILL  2026-10-09 20:14 UTC
-cells 328: done 328
+# BACKFILL  2026-10-09 22:39 UTC
+cells 352: done 352
 engine: ready
 read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge shows only when the interval stays above 0; ! = data warning (below); 5Y/10Y run first where 3Y is promising or 1Y or 3Y is positive, the other tracks last in the Lab's free time (held = waiting for 3Y, or for its symbol's history to finish downloading); stale = done under an older cost model, running again under costs v3
 
 | strategy | 1Y | 3Y | 5Y | 10Y |
 |---|---|---|---|---|
 | ema200_adx_gold_cross@v1 | +5.4R 262tr (+0.02R/tr ±0.20) | +100.5R 782tr (+0.13R/tr ±0.12) | +62.2R 1259tr (+0.05R/tr ±0.09) | -155.8R 2515tr (-0.06R/tr ±0.06) |
+| eurusd_london_morning_short@v1 | -132.7R 518tr (-0.26R/tr ±0.22) | -407.6R 1546tr (-0.26R/tr ±0.14) | -718.9R 2588tr (-0.28R/tr ±0.12) | -1292.0R 5172tr (-0.25R/tr ±0.09) |
 | fx_ema_cross_daily_trend@v1 | +0.6R 106tr (+0.01R/tr ±0.26) | +13.0R 319tr (+0.04R/tr ±0.14) | +20.3R 446tr (+0.05R/tr ±0.11) | -18.6R 981tr (-0.02R/tr ±0.07) |
+| gbpusd_friday_london_short@v1 | +6.0R 104tr (+0.06R/tr ±0.60) | -86.0R 309tr (-0.28R/tr ±0.29) | -66.6R 519tr (-0.13R/tr ±0.25) | -203.6R 1035tr (-0.20R/tr ±0.19) |
 | ger40_orb@v1 | +30.4R 164tr (+0.19R/tr ±0.32) | +15.9R 472tr (+0.03R/tr ±0.17) | -16.4R 785tr (-0.02R/tr ±0.13) | -34.1R 1522tr (-0.02R/tr ±0.09) |
 | ichimoku_kijun_cross@v1 | -2.2R 134tr (-0.02R/tr ±0.19) | +15.4R 405tr (+0.04R/tr ±0.12) | +37.0R 677tr (+0.05R/tr ±0.09) | -8.0R 1374tr (-0.01R/tr ±0.06) |
 | ichimoku_tk_cloud@v1 | +81.9R 473tr (+0.17R/tr ±0.22) | +231.4R 1451tr (+0.16R/tr ±0.13) | +120.0R 2165tr (+0.06R/tr ±0.10) | -97.3R 4506tr (-0.02R/tr ±0.06) |
 | index_orb@v1 | +17.8R 172tr (+0.10R/tr ±0.24) | +60.7R 514tr (+0.12R/tr ±0.16) | +125.0R 868tr (+0.14R/tr ±0.12) | +251.7R 1687tr (+0.15R/tr ±0.09) |
 | index_orb@v2 | +19.8R 170tr (+0.12R/tr ±0.25) | +65.9R 508tr (+0.13R/tr ±0.16) | +132.2R 860tr (+0.15R/tr ±0.12) | +259.9R 1676tr (+0.16R/tr ±0.09) |
 | nas100_midday_long@v1 | +5.0R 514tr (+0.01R/tr ±0.05) | +51.7R 1541tr (+0.03R/tr ±0.03) | +45.8R 2574tr (+0.02R/tr ±0.02) | -18.2R 5144tr (-0.00R/tr ±0.02) |
+| nas100_monday_ny_long@v1 | +76.6R 104tr (+0.74R/tr ±0.79) | +89.6R 310tr (+0.29R/tr ±0.41) | +134.2R 514tr (+0.26R/tr ±0.33) | -78.7R 1022tr (-0.08R/tr ±0.18) |
 | nas100_orb30_break@v1 | +8.9R 228tr (+0.04R/tr ±0.14) | +35.3R 694tr (+0.05R/tr ±0.08) | +71.5R 1155tr (+0.06R/tr ±0.06) | -62.4R 2276tr (-0.03R/tr ±0.04) |
 | opening_range_breakout@v1 | -8.6R 1526tr (-0.01R/tr ±0.07) | +94.2R 4594tr (+0.02R/tr ±0.04) | +530.1R 7651tr (+0.07R/tr ±0.03) | -728.2R 15279tr (-0.05R/tr ±0.02) |
 | opex_week_long@v1 | -2.8R 36tr (-0.08R/tr ±0.32) n<100 | +27.0R 108tr (+0.25R/tr ±0.25) | -6.3R 180tr (-0.03R/tr ±0.17) | -11.8R 359tr (-0.03R/tr ±0.12) |

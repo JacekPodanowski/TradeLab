@@ -1,0 +1,69 @@
+# Harvested from explore-20261009-2120#1 by the free research agents (2026-10-09); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: gbpusd_friday_london_short
+  version: 1
+  name: GBPUSD Friday London-morning short
+  author: webharvester
+  created: '2026-10-09'
+  scope:
+    type: general
+  description: '[GENERAL] GBPUSD: short the London morning (07:00-12:00 UTC) on Fridays and flatten at noon. Source: EV Trading
+    Labs, "GBPUSD seasonality: day, month, session (23 years)", 23y of M1 Dukascopy bars (May 2003 - Jul 2026, 8.7m candles).
+    Friday is the only significant weekday (mean -0.045%, 47.9% win, p=0.008, n=1,210) and all four Friday session cells are
+    negative; the Friday x London cell (-0.029%) is the most negative of any day x session. Duration short, no swap. Note:
+    this revisits our failed FX-session-drift family with new evidence (23y, p<0.01).
+
+    '
+  tags:
+  - session
+  - weekday
+  - reversion
+  - intraday
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261009-2120#1
+market:
+  symbols:
+  - GBPUSD
+  timeframes:
+  - M1
+  - M15
+  context_timeframes: []
+session:
+  timezone: UTC
+  days:
+  - fri
+  entry_windows:
+  - - 07:00
+    - '11:59'
+  flatten:
+    before_weekend: true
+  max_hold: 6h
+params:
+  sl_atr: 1.5
+indicators:
+  atr:
+    fn: atr
+    length: 14
+open:
+  short:
+    trigger: time_is('07:00')
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+      min: 1.0
+      max: 3.0
+      step: 0.5
+risk:
+  size: default
