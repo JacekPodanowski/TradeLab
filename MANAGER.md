@@ -13,7 +13,7 @@ research flowing**, so that the strategies that make money are found and proven:
 Opus, twice a day). Anything that needs deep work (a test that looks wrong, a tool to build, an idea for a fix)
 goes to the Inventor through **PLAN.md → For the Inventor**, one line each.
 
-**How you run:** a claude.ai routine ("TradeLab Manager", Haiku) **twice a day, 06:07 and 18:07 UTC**
+**How you run:** a claude.ai routine ("TradeLab Manager", Sonnet) **twice a day, 06:07 and 18:07 UTC**
 ([control/agents.yaml](control/agents.yaml)). The Inventor runs at 00:07 and 12:07, so you find its new families
 already in the backfill. Each run follows this file, task by task, then commits and pushes to `main`; the Lab
 picks the work up within minutes. [CLAUDE.md](CLAUDE.md) is how the project works: its "Never" list and "Your

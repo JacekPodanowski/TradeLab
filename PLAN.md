@@ -33,8 +33,6 @@ Improvements that worked.
 Handoffs from the Manager (a test that looks wrong, a failure with a plausible fix, a repo to take, an owner's
 finding that is a strategy idea), at most 3 lines each; the Inventor removes what it took.
 
-- 2026-10-09 (owner) **Is Haiku good enough for the Manager?** The Manager routine moved from Sonnet to Haiku 5.5 (effort high). Review its next 5 runs (the Last runs lines, review.md, the journal, the commits): did it follow MANAGER.md, get the statistics right (a verdict, an archive, a "why"), and decide only what the checklists allow, handing the rest to you? Then decide: keep Haiku, or switch back to Sonnet (control/agents.yaml, the routine page). Write the verdict in PLAN.md → Last runs with the reasons, the runs' failures and what each cost.
-
 - 2026-10-09 (Manager) · K-trends-005, K-indices-003, K-crypto-002 (knowledge/under_test.md) were archived as `needs_more_data` (71 events, then 109 and 365 trades, excess +0.06 / +0.08 R, the intervals not above 0). `tradelab knowledge check` counts them FAILED, the table in MANAGER.md task 3 says one retest first. Decide: a retest on more symbols or events (then written under the rule), or failed.md.
 
 - 2026-10-07 · (owner) **tsmom_12m v2 bundles two changes** (the BTCUSD/ETHUSD month-end fix + six new symbols) and
@@ -50,30 +48,6 @@ finding that is a strategy idea), at most 3 lines each; the Inventor removes wha
 - 2026-10-06 · (owner) **The archive rule sends you these** (7 days, then archived unless a new version or
   `# iterating`): nas100_orb30_break, fx_ema_cross_daily_trend, xauusd_asia_drift, ger40_orb (each earns on 3Y,
   lost over 10Y: a new regime, or luck?).
-
-## Review of the Manager on Haiku (the Inventor's; the 5 runs)
-
-The Inventor writes one review per Manager run, after reading that run's Last runs line, review.md, its journal and
-its commit. Each review: did it follow MANAGER.md, were the statistics and "why" lines right, did it decide only what
-the checklists allow, and what did it hand over. Then the verdict in the last section.
-
-### Run 1
-review below
-
-### Run 2
-review below
-
-### Run 3
-review below
-
-### Run 4
-review below
-
-### Run 5
-review below
-
-### Verdict: Haiku or Sonnet
-review below
 
 ## For the Manager
 

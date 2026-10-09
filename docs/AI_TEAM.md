@@ -2,7 +2,7 @@
 
 Who does what on TradeLab's thinking side, and how the AI connects to the Lab. Decided with the owner on 2026-09-29. Limits: [control/agents.yaml](../control/agents.yaml). The Manager's working instructions: [CLAUDE.md](../CLAUDE.md).
 
-**Two Claude agents since 2026-10-06 (owner):** the **Manager** keeps the app healthy and the research flowing (Haiku, 06:07 and 18:07 UTC: [MANAGER.md](../MANAGER.md)), and the **Inventor** invents strategies nobody publishes and develops the app (Opus, 00:07 and 12:07 UTC: [INVENTOR.md](../INVENTOR.md), its plan in [PLAN.md](../PLAN.md)). Web research runs on **free agents** (OpenCode's free models) that the Lab launches by itself in the WebHarvester repo: the Manager sets their topics (the Inventor adds its questions) and reviews their results ([FREE_RESEARCH.md](FREE_RESEARCH.md); since 2026-10-03, the Researcher subagent is retired). The **Formationer is a Python tool**, not an agent.
+**Two Claude agents since 2026-10-06 (owner):** the **Manager** keeps the app healthy and the research flowing (Sonnet, 06:07 and 18:07 UTC: [MANAGER.md](../MANAGER.md)), and the **Inventor** invents strategies nobody publishes and develops the app (Opus, 00:07 and 12:07 UTC: [INVENTOR.md](../INVENTOR.md), its plan in [PLAN.md](../PLAN.md)). Web research runs on **free agents** (OpenCode's free models) that the Lab launches by itself in the WebHarvester repo: the Manager sets their topics (the Inventor adds its questions) and reviews their results ([FREE_RESEARCH.md](FREE_RESEARCH.md); since 2026-10-03, the Researcher subagent is retired). The **Formationer is a Python tool**, not an agent.
 
 **Core rule: Python does the work, AI makes the decisions.** Counting, testing and statistics are Python (0 tokens). The AI reads compact results, then decides, researches and writes.
 
@@ -10,8 +10,8 @@ Who does what on TradeLab's thinking side, and how the AI connects to the Lab. D
 
 | Who | Kind | Job |
 |---|---|---|
-| **Manager** | Claude Haiku 5.5, effort high (medium later), twice a day | Keeps the app healthy: the owner's findings, health, the free agents' results turned into formations and strategies (**strips the rest**), archiving by the rules, the knowledge waiting room, topics, small TODO tasks |
-| **Inventor** | Claude Opus, effort high, twice a day | Invents strategy families from our data and tools (4 to 10 a run, each carefully crafted), reads their results, develops the app as far as they need (detectors, the evolver, the Formationer, the tools audit), keeps PLAN.md |
+| **Manager** | Claude Sonnet 5.5, effort medium (medium later), twice a day | Keeps the app healthy: the owner's findings, health, the free agents' results turned into formations and strategies (**strips the rest**), archiving by the rules, the knowledge waiting room, topics, small TODO tasks |
+| **Inventor** | Claude Opus, effort medium, twice a day | Invents strategy families from our data and tools (4 to 10 a run, each carefully crafted), reads their results, develops the app as far as they need (detectors, the evolver, the Formationer, the tools audit), keeps PLAN.md |
 | **Free research agents** (WebHarvester) | OpenCode free models, launched by the Lab one at a time ($0) | Research the topics (`research/topics.yaml`) on the web and write proposals, often with draft files that Python validates; the Lab brings them to `research/inbox/free/`. See only `brief/`. Never decide |
 | **Formationer** | Python tool in the Lab (not an agent) | Tests formations on 5 years of history and discovers new ones |
 | Analyzer | Python (Lab) | Statistics, reports, and where our own strategies win or lose |
@@ -46,7 +46,7 @@ when the run is quiet; the review and the journal.
 
 **Why Sonnet is enough:** the judgement-heavy parts were moved out of its run. The free agents' drafts are
 compiled by our validator, and the deep questions (is a test wrong, why did it fail, what could fix it, which
-tool to build) are the Inventor's. Effort high for its first runs, then medium (control/agents.yaml).
+tool to build) are the Inventor's. effort medium for its first runs, then medium (control/agents.yaml).
 
 ---
 
@@ -69,7 +69,7 @@ direction: a family on support levels and trend analysis.
 
 Kept for the history of what research is for; the agents' instructions are WebHarvester's `researcher.md`.
 
-**Vision:** bring in real-life market knowledge we can use: **leads in general**, not only strategies. It works in its own context, so long papers never fill the Manager's. It **proposes, never decides**. **Model: Sonnet, effort high.** Reading and summarising papers doesn't need Opus, and Sonnet is lighter on the Pro limits. The Manager (**Opus, effort high**) makes the judgement calls on what the Researcher brings. Definition: `.claude/agents/researcher.md` with `model: sonnet` and `effort: high` in its frontmatter; tools: web search and fetch, reading, `tradelab validate`.
+**Vision:** bring in real-life market knowledge we can use: **leads in general**, not only strategies. It works in its own context, so long papers never fill the Manager's. It **proposes, never decides**. **Model: Sonnet, effort medium.** Reading and summarising papers doesn't need Opus, and Sonnet is lighter on the Pro limits. The Manager (**Opus, effort medium**) makes the judgement calls on what the Researcher brings. Definition: `.claude/agents/researcher.md` with `model: sonnet` and `effort: high` in its frontmatter; tools: web search and fetch, reading, `tradelab validate`.
 
 **Sources: anything useful.**
 - Scientific and economic papers (SSRN, arXiv q-fin, NBER, central banks, BIS), market-structure studies, books.
@@ -140,7 +140,7 @@ The AI never touches the Trader or the Lab's processes; everything goes **throug
   - an empty research queue
 
   Otherwise it stops at zero tokens. **Off since 2026-10-05:** the routines run on their schedules instead (since 2026-10-06: the Inventor at 00:07 and 12:07, the Manager at 06:07 and 18:07 UTC; [GITHUB.md §4](GITHUB.md)); the gate stays built but unused.
-- **Engine:** two Claude Code **routines** on the Pro subscription (cloud session credits first, until 2026-11-05): the Inventor on **Opus, effort high** (00:07, 12:07 UTC) and the Manager on **Haiku 5.5, effort high** (06:07, 18:07 UTC). No API key, **$0** paid usage, 4 runs a day in all.
+- **Engine:** two Claude Code **routines** on the Pro subscription (cloud session credits first, until 2026-11-05): the Inventor on **Opus, effort medium** (00:07, 12:07 UTC) and the Manager on **Sonnet 5.5, effort medium** (06:07, 18:07 UTC). No API key, **$0** paid usage, 4 runs a day in all.
 - **Down:** the Manager commits its work (code included, after its tests pass) and pushes straight to `main` (owner, 2026-10-05). The Trader picks up new code an hour after each run (01:07, 07:07, 13:07, 19:07 UTC) when it is idle ([DOCKER.md](DOCKER.md#the-trader-updates-itself)).
 - **Apply:** the Lab pulls `main` every 5 minutes (its own unpushed commits replayed on top; a conflict changes nothing and is an alert), validates, and sends the settings to the Trader. A bad file is refused and reported. New `src/` restarts the Lab's workers on it ([GITHUB.md §5](GITHUB.md#5-cloud-sessions-and-the-lab)).
 - **Guards:** the AI never sees `.env` and never edits `control/safety.yaml`.

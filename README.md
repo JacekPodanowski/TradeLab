@@ -66,7 +66,7 @@ Status: **Phase 1 built; the Trader trades the strategies on the demo**, live tr
 | whenever research is ON | Lab (evolver, Formationer, jobs) | In the research worker's rotation: new versions within strict limits, formation tests, the Manager's research jobs |
 | 22:45 | Lab (publisher) | Commits and pushes `results/` (plus any new versions) to the repo |
 | 00:07, 12:07 | Inventor | **A routine run** ([INVENTOR.md](INVENTOR.md), Opus): reads what its inventions brought back, invents and builds 4 to 10 new strategies, each carefully crafted, develops the app as far as they need; commits and pushes to `main` |
-| 06:07, 18:07 | Manager | **A routine run** ([MANAGER.md](MANAGER.md), Haiku): your findings first, health, the Lab's results summarised, failures archived, the knowledge tests decided, the free research turned into formations and strategies, topics kept full, small TODO tasks; commits and pushes to `main` |
+| 06:07, 18:07 | Manager | **A routine run** ([MANAGER.md](MANAGER.md), Sonnet): your findings first, health, the Lab's results summarised, failures archived, the knowledge tests decided, the free research turned into formations and strategies, topics kept full, small TODO tasks; commits and pushes to `main` |
 | 01:07, 07:07, 13:07, 19:07 | PC (Task Scheduler) | The Trader updates itself, an hour after each routine run: if `main` changed its code and it holds no position or order, its image is rebuilt from `main` and it restarts ([DOCKER.md](docs/DOCKER.md#the-trader-updates-itself)) |
 | within 5 min | Lab → Trader | The Lab pulls `main`, validates, and sends the new settings to the Trader, which applies them at the next bar close. Research jobs run when research is ON |
 | any time | You | Look at the dashboard, read the Manager's daily note, steer it from the Claude app (Code tab) or the panel, merge PRs |
@@ -123,7 +123,7 @@ docker compose exec lab-sync tradelab validate               # the strategy libr
 | Topic | Decision |
 |---|---|
 | Purpose | Automated **research** platform; the AI Manager is the analyst |
-| AI team | One central AI **Manager** (Opus, effort high) reads and decides. It calls a **research subagent** (Sonnet, effort medium) for reading, so long papers stay out of its context and cost fewer tokens. The **Formationer** is a Python tool, not an agent. ([AI_TEAM.md](docs/AI_TEAM.md)) |
+| AI team | One central AI **Manager** (Opus, effort medium) reads and decides. It calls a **research subagent** (Sonnet, effort medium) for reading, so long papers stay out of its context and cost fewer tokens. The **Formationer** is a Python tool, not an agent. ([AI_TEAM.md](docs/AI_TEAM.md)) |
 | Language / runtime | Python 3.13, Docker Compose |
 | Trader and Lab | Two stacks from one repo. The **Trader** is the deployable trading bot (this PC now, a VPS later) and keeps only uncollected trades; the **Lab** is the powerful local unit with the full history, analysis, research and backfill. The Lab always starts the connection |
 | Research | On by default in the Lab, paused by hand for a set time; backfill of every strategy on 1Y, then 3Y; 5Y and 10Y only for promising ones; cells side by side; a new cost model reruns the grid |

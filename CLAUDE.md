@@ -5,7 +5,7 @@ TradeLab exists to **make profit**: it finds the trading strategies that make th
 **Names:** the **Trader** is the small, deployable trading bot (24/7, this PC now, a VPS later). The **Lab** is the local PC: history, analysis, research, backfill. Use these names everywhere.
 
 **Who works here:**
-- **The Manager** (Haiku, a claude.ai routine at 06:07 and 18:07 UTC): keeps the app healthy and the research flowing: the owner's findings, health, the free agents' research turned into formations and strategies, archiving what failed, the knowledge tests, small TODO tasks. **[MANAGER.md](MANAGER.md)**.
+- **The Manager** (Sonnet, a claude.ai routine at 06:07 and 18:07 UTC): keeps the app healthy and the research flowing: the owner's findings, health, the free agents' research turned into formations and strategies, archiving what failed, the knowledge tests, small TODO tasks. **[MANAGER.md](MANAGER.md)**.
 - **The Inventor** (Opus, a claude.ai routine at 00:07 and 12:07 UTC; owner, 2026-10-06): invents strategies nobody publishes, from our own data and tools, and develops the app as far as its inventions need. **[INVENTOR.md](INVENTOR.md)**; its plan: [PLAN.md](PLAN.md). Neither does the other's work: they hand over through PLAN.md (For the Inventor, For the Manager).
 - **Sessions with the owner:** do the owner's task.
 - **The local agent:** the tasks that need the PC, Docker or the Trader (TODO.md → Local agent).

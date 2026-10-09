@@ -48,7 +48,7 @@ git:
 
 Built 2026-10-01 (cloud session); the switches are yours:
 
-**Since 2026-10-06 (owner):** two routines, the Manager (Haiku, **06:07 and 18:07 UTC**, its prompt `agent/prompts/manager.md`: "follow MANAGER.md") and the Inventor (Opus, **00:07 and 12:07 UTC**, `agent/prompts/inventor.md`: "follow INVENTOR.md"); each **commits and pushes straight to `main`** (no pull request, no label). So step 1 is that schedule instead of the daily one with an API trigger, steps 2 and 4 are only needed if the gate is switched on again, and in step 3 the Claude GitHub App must be on the bypass list. The gate and auto-merge below stay built but unused.
+**Since 2026-10-06 (owner):** two routines, the Manager (Sonnet, **06:07 and 18:07 UTC**, its prompt `agent/prompts/manager.md`: "follow MANAGER.md") and the Inventor (Opus, **00:07 and 12:07 UTC**, `agent/prompts/inventor.md`: "follow INVENTOR.md"); each **commits and pushes straight to `main`** (no pull request, no label). So step 1 is that schedule instead of the daily one with an API trigger, steps 2 and 4 are only needed if the gate is switched on again, and in step 3 the Claude GitHub App must be on the bypass list. The gate and auto-merge below stay built but unused.
 
 
 - **`.github/workflows/brain-gate.yml`** (the gate): on every push of `results/BRIEF.md` or a partner message to `main`, `scripts/brain_gate.py` decides in Python whether to wake the Manager: `NEEDS_ACTION yes` (once per BRIEF), a new `NEW-TB-<n>.md`, an empty research queue (once a day), at most `max_runs_per_day − 1` wakes a UTC day from [control/agents.yaml](../control/agents.yaml) (one run stays for the deep review). Its state lives in the workflow's cache.
@@ -57,7 +57,7 @@ Built 2026-10-01 (cloud session); the switches are yours:
 - **`agent/prompts/manager.md`**: the routine's prompt.
 
 **Your steps, once:**
-1. claude.ai → Code → **Routines** → new routine on this repository: the prompt from `agent/prompts/manager.md`, Opus, effort high, a schedule at **00:07 UTC** daily, and an **API trigger**. Copy the trigger's URL and token.
+1. claude.ai → Code → **Routines** → new routine on this repository: the prompt from `agent/prompts/manager.md`, Opus, effort medium, a schedule at **00:07 UTC** daily, and an **API trigger**. Copy the trigger's URL and token.
 2. GitHub → the repo → **Settings → Secrets and variables → Actions**: `MANAGER_ROUTINE_URL` and `MANAGER_ROUTINE_TOKEN`. Without them the gate only writes what it would have done (a warning in the run).
 3. **Settings → General → Pull Requests:** allow auto-merge. **Settings → Rules → Rulesets** → new branch ruleset on `main`: require the status check `ci / tests` (so no pull request merges red), and add **Repository admin** (your token, which the Lab pushes with) and the **Claude** GitHub App (cloud sessions merge their finished work, CLAUDE.md rule 9) to the **bypass list**, so their direct pushes to `main` aren't refused. Don't turn on "Restrict pushes" without that list.
 4. **Issues → Labels:** create `manager`.
