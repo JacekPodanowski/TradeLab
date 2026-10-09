@@ -109,6 +109,16 @@ def test_a_formation_is_imported_untested_with_its_source(tmp_path):
     assert doc["source"]["ref"].startswith("priceaction.com")
 
 
+def test_a_draft_its_dry_run_refuses_is_not_imported(tmp_path, monkeypatch):
+    root, work = _repo(tmp_path)
+    _file(work, "formations/inside_bar_breakout.yaml", FORMATION)
+    monkeypatch.setattr(I, "_checker", lambda root, data: lambda doc, kind: "never fires: test")
+    (row,) = I.take(root, work, "chart-patterns", "## 7 · FORMATION · Inside bar\n**File:** formations/inside_bar_breakout.yaml\n",
+                    today=TODAY)
+    assert row["state"] == "invalid" and row["why"] == "dry run: never fires: test"
+    assert not (root / "formations" / "inside_bar_breakout.yaml").exists()
+
+
 def test_while_the_lab_is_busy_drafts_wait_and_are_taken_later(tmp_path):
     root, work = _repo(tmp_path)
     data = root / "data"

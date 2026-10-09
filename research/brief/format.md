@@ -27,7 +27,17 @@ something that isn't there, write no file: give the rules in words and say what 
 - No `python:` block: a file with one is never imported.
 - Ids: lowercase letters, digits and `_`; the id equals the folder name (strategy) or the file name (formation).
   A name we already use gets a new one on import; you don't need to check.
-- Code the source's rules **as written** (the side, level, session, timeframe), not a looser idea.
+- Code the source's rules **as written** (the side, level, session, timeframe), not a looser idea. A shape the
+  vocabulary can't express (a head higher than both shoulders, a neckline through two lows) means no file, not
+  a simpler rule under the shape's name.
+- **TradeLab runs every draft on a year of our bars before it imports it**: a draft that never fires, or a
+  formation true on many bars in a row, is refused (the reason is in known.md). Two traps:
+  - `sr_levels`' `support` is always **below** the close and `resistance` always **above** it, so
+    `close < sr.support` is never true. A break is `close < sr.support[1]` (the level of the bar before).
+  - A formation's `detect` must be true on **the one bar** the pattern completes, not every bar after it:
+    `cross_below(close, x)`, or `st.bos == -1` with `st: {fn: structure}`, never just `close < x`.
+- One idea, one file: variants that differ only in a number (2 touches or 3) are one file with that number
+  as a param. An idea known.md lists as failed gets no file.
 
 ## The report: `results/<topic id>.md`, at most 150 lines, at most 5 items
 

@@ -9,7 +9,8 @@ When the Lab collects a report (research/harvester.py `sync`), every draft goes 
   outside [a-z0-9_];
 - duplicate: the same rules as a file we have (or archived) or a draft taken before (a fingerprint of the rules,
   not the name), an item title we dropped before (research/dropped.jsonl), or a name knowledge/failed.md names;
-- invalid: our validator's errors (a formation as the Formationer compiles it);
+- invalid: our validator's errors (a formation as the Formationer compiles it), or its dry run on a year of our
+  bars (research/dryrun.py: it never fires, or a formation is a state, not an event);
 - imported: stamped (`meta.source: <topic>#<item>`, `meta.author: webharvester`, `lineage.origin: harvester`; a
   formation: `source.harvest`), renamed `h_<name>` on a clash with a family or formation we have or archived, and
   written as `strategies/<name>/v1.tsf.yaml` (+ `{enabled: false}  # harvested <topic> <date>` in
@@ -255,7 +256,7 @@ def _stamp(doc: dict, kind: str, name: str, source: str, today: str) -> dict:
 
 
 def take_one(root: Path, d: Draft, tid: str, today: str | None = None, lib: dict | None = None,
-             seen: dict | None = None, taken: set | None = None) -> dict:
+             seen: dict | None = None, taken: set | None = None, check=None) -> dict:
     """Judge one draft and, when it passes, write it into the library. Returns its log line."""
     root = Path(root)
     today = today or date.today().isoformat()
@@ -301,6 +302,9 @@ def take_one(root: Path, d: Draft, tid: str, today: str | None = None, lib: dict
         errs = [f"{type(e).__name__}: {e}"]
     if errs:
         return out("invalid", "; ".join(errs[:3])[:400], fingerprint=fp)
+    why = check(doc, d.kind) if check is not None else None          # its dry run on our bars (research/dryrun.py)
+    if why:
+        return out("invalid", f"dry run: {why}"[:400], fingerprint=fp)
     text = yaml.safe_dump(doc, sort_keys=False, allow_unicode=True, width=120)
     head = f"# Harvested from {source} by the free research agents ({today}); imported untested (T-64).\n"
     if d.kind == "strategy":
@@ -326,6 +330,11 @@ def _hold(data: Path, tid: str, d: Draft) -> None:
     p.write_text(json.dumps({"tid": tid, **asdict(d)}), encoding="utf-8")
 
 
+def _checker(root: Path, data: Path | None):
+    from .dryrun import checker
+    return checker(root, data)
+
+
 def take(root: Path, work: Path, tid: str, text: str, data: Path | None = None, today: str | None = None) -> list[dict]:
     """Every draft of the report `tid`: imported, refused, or held while the Lab is busy. The linked files are
     removed from WebHarvester (its git keeps them). Returns the log lines (appended to research/intake.jsonl)."""
@@ -334,6 +343,7 @@ def take(root: Path, work: Path, tid: str, text: str, data: Path | None = None, 
     busy = lab_busy(data)
     lib, taken = library(root), taken_names(root) | imported_names(root)
     seen = {r.get("fingerprint"): r.get("file") or r.get("name") for r in read_log(root) if r.get("fingerprint")}
+    check = _checker(root, data) if ds and not busy else None
     for d in ds:
         if busy and data is not None:
             _hold(data, tid, d)
@@ -341,7 +351,7 @@ def take(root: Path, work: Path, tid: str, text: str, data: Path | None = None, 
                          "title": d.title[:160], "date": today or date.today().isoformat(), "state": "waiting",
                          "why": "the Lab's research queue holds 12 h or more"})
         else:
-            rows.append(take_one(root, d, tid, today, lib, seen, taken))
+            rows.append(take_one(root, d, tid, today, lib, seen, taken, check))
         if d.rel:
             (Path(work) / d.rel).unlink(missing_ok=True)
             try:
@@ -358,11 +368,13 @@ def take_waiting(root: Path, data: Path | None, today: str | None = None) -> lis
         return []
     d0 = Path(data) / WAITING
     rows = []
-    for p in sorted(d0.glob("*.json")) if d0.is_dir() else []:
+    held = sorted(d0.glob("*.json")) if d0.is_dir() else []
+    check = _checker(root, data) if held else None
+    for p in held:
         try:
             j = json.loads(p.read_text(encoding="utf-8"))
             tid = j.pop("tid")
-            rows.append(take_one(root, Draft(**j), tid, today))
+            rows.append(take_one(root, Draft(**j), tid, today, check=check))
         except (OSError, ValueError, TypeError, KeyError):
             pass
         p.unlink(missing_ok=True)

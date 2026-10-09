@@ -61,4 +61,17 @@ evolution:
       min: 1.0
       max: 5.0
       step: 0.5
-status: untested
+status: needs_more_data
+results:
+  tested: '2026-10-09'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 0
+  excess_r: null
+  ci: [null, null]
+  p: null
+  q: null
+  hit: null
+  baseline_hit: null
+  why: 0 events < 100
+  report: results/formations/double_top.md

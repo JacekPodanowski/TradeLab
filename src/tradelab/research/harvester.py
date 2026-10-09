@@ -425,7 +425,8 @@ def _known_md(root: Path, ledger: dict | None = None) -> str:
             except ValueError:
                 pass
     caps = KNOWN_CAPS
-    drafts = [r for r in intake.latest(root).values() if r.get("state") == "archived"][::-1][:caps["drafts"]]
+    drafts = [r for r in intake.latest(root).values()
+              if r.get("state") == "archived" or str(r.get("why", "")).startswith("dry run:")][::-1][:caps["drafts"]]
     failed_p = root / "knowledge" / "failed.md"
     failed = [ln.strip() for ln in (failed_p.read_text(encoding="utf-8").splitlines() if failed_p.exists() else [])
               if ln.startswith("- ")][::-1][:caps["failed"]]

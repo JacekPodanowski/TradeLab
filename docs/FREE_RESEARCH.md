@@ -42,7 +42,7 @@ For the Manager and every agent session the WebHarvester is a **black box**: nev
    `research/intake.py`): every linked draft file (and every `# formations/<id>.yaml` or
    `# strategies/<family>/vN.tsf.yaml` block) is refused when over 20 KB, not YAML, with a `python:` block or a bad
    name; a duplicate when its rules (a fingerprint, not the name) match a file we have or archived or an earlier
-   draft, its title was dropped (research/dropped.jsonl), or failed.md names it; invalid on our validator's errors;
+   draft, its title was dropped (research/dropped.jsonl), or failed.md names it; invalid on our validator's errors, or on its **dry run** (`research/dryrun.py`: on a year of our bars it never fires, or a formation's true bars mostly follow a true bar, a state, not an event; the reason reaches the agents' known.md);
    otherwise **imported**: stamped (`meta.source: <topic>#<item>`, `author: webharvester`, `lineage.origin:
    harvester`; a formation's `source.harvest`), `h_<name>` on a clash, written to `strategies/<name>/v1.tsf.yaml`
    (+ `{enabled: false}  # harvested <topic> <date>` in control/portfolio.yaml) or `formations/<id>.yaml`
@@ -73,7 +73,8 @@ harvester turns them into draft files once, so nobody does it by hand (`research
    search, at most 45 minutes, the topics' tries / reset / limit rules (a second failure → `convert/failed/`); the
    agent writes the drafts, checks them with `tools/check_draft.py` and lists them in `results/convert-<id>.md`.
    No idle topic is queued while a convert job waits. A catalogue (`### n · title` items, the chart-pattern
-   reports) is split into jobs of 8 items.
+   reports) is split into jobs of 8 items. **The chart-pattern catalogues went to the Manager** (owner,
+   2026-10-09: the agents coded the first 8 wrong): their jobs wait in `convert/manager/` and are never queued again.
 3. The sync imports them like any draft (the source `<id>#<item>`) and appends the `## TradeLab import` section to
    the **original** inbox file, which stays whole. results/HARVESTER.md shows the jobs still waiting.
 

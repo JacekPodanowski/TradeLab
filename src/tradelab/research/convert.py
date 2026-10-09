@@ -52,7 +52,9 @@ def _job(tid: str, report: str, catalogue: bool = False) -> str:
         "brief/how.md, write its draft file: `strategies/<family>/v1.tsf.yaml` or `formations/<id>.yaml`. Code the "
         "Rules **as written** (side, level, session, timeframe, symbols); every number worth testing a param, the stop "
         "and target always, with an `evolution.tune` block. An item that already has a draft block below: write that "
-        "block to its file and fix what its draft check says. An item too vague to code: no file.",
+        "block to its file and fix what its draft check says. An item too vague to code: no file. **No file** for an "
+        "item the report or brief/known.md marks as already failed, nor for a variant of another item that differs "
+        "only in a number (make that number a param). Read brief/how.md's traps first (`sr.support`, one-bar events).",
         "2. Check them: `python tools/check_draft.py <your files>` must print OK for each; fix what it names.",
         f"3. Write `results/{PREFIX}{tid}.md` (that exact name), at least a few lines, in this form:", "",
         "```markdown",
@@ -110,7 +112,7 @@ def prepare(root: Path, work: Path, data: Path | None = None) -> dict:
         parts = chunks(report)
         jobs = [(f"{tid}{SEP}{k}", part, True) for k, part in enumerate(parts, 1)] if parts else [(tid, report, False)]
         for jid, body, cat in jobs:
-            if jid in done or (work / DIR / f"{jid}.md").exists() or (work / DIR / "failed" / f"{jid}.md").exists():
+            if jid in done or any((work / DIR / sub / f"{jid}.md").exists() for sub in ("", "failed", "manager")):
                 skipped.append(jid)
                 continue
             (work / DIR / f"{jid}.md").write_text(_job(jid, body, cat), encoding="utf-8")

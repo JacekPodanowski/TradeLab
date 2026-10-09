@@ -18,12 +18,17 @@ ROW = re.compile(r"^\|\s*([A-Z0-9]{3,12})\s*\|")
 
 
 def symbols(work: Path) -> list[str]:
-    """Our symbols: the first column of brief/costs.md's table."""
+    """Our symbols: the first column of brief/costs.md's table (WebHarvester), or control/symbols.yaml's active
+    list when run in TradeLab itself (the Manager checking a formation it wrote)."""
     p = Path(work) / "brief" / "costs.md"
     try:
         lines = p.read_text(encoding="utf-8").splitlines()
     except OSError:
-        return []
+        try:
+            doc = yaml.safe_load((Path(work) / "control" / "symbols.yaml").read_text(encoding="utf-8")) or {}
+        except (OSError, yaml.YAMLError):
+            return []
+        return [str(x) for x in doc.get("active") or []]
     return [m[1] for ln in lines if (m := ROW.match(ln)) and m[1] != "symbol"]
 
 

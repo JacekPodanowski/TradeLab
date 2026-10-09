@@ -597,3 +597,5 @@ The Lab imported each valid draft by itself (T-64): the backfill or the Formatio
 - item #6 `double_bottom` (formation): Imported: `formations/double_bottom.yaml`, untested; the Lab tests it by itself
 - item #7 `triple_top` (formation): Imported: `formations/triple_top.yaml`, untested; the Lab tests it by itself
 - item #8 `triple_bottom` (formation): Imported: `formations/triple_bottom.yaml`, untested; the Lab tests it by itself
+
+Archived the same day (2026-10-09, the owner's review): all 8 drafts were coded wrong (formations/archive/ARCHIVE.md). The Manager codes the chart patterns itself now (TODO.md → Owner's findings).
