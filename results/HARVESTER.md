@@ -2,9 +2,9 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** running `convert-chart-patterns-part1__2` since 2026-10-09T13:54:23Z
+**Agent:** running `convert-explore-20261007-1203` since 2026-10-09T14:09:01Z
 
-**One-time converter:** 34 older report(s) waiting to become draft files (research/convert.py): chart-patterns-part1__2, chart-patterns-part1__3, chart-patterns-part1__4, chart-patterns-part1__5, chart-patterns-part1__6, chart-patterns-part2__1, chart-patterns-part2__10, chart-patterns-part2__2, chart-patterns-part2__3, chart-patterns-part2__4, chart-patterns-part2__5, chart-patterns-part2__6, chart-patterns-part2__7, chart-patterns-part2__8, chart-patterns-part2__9, explore-20261007-1203, explore-20261007-1240, explore-20261007-1304, explore-20261007-1331, explore-20261007-1413, explore-20261007-1453, explore-20261007-1521, explore-20261007-1544, explore-20261007-1639, explore-20261007-1707, explore-20261007-1724, explore-20261007-1744, explore-20261007-1813, explore-20261007-1826, explore-20261007-1857, explore-20261007-1924, general-economic-laws, quantconnect-strategy-library-fx-gold-indices, slow-fx-carry-trend-gold-swing-rules
+**One-time converter:** 19 older report(s) waiting to become draft files (research/convert.py): explore-20261007-1203, explore-20261007-1240, explore-20261007-1304, explore-20261007-1331, explore-20261007-1413, explore-20261007-1453, explore-20261007-1521, explore-20261007-1544, explore-20261007-1639, explore-20261007-1707, explore-20261007-1724, explore-20261007-1744, explore-20261007-1813, explore-20261007-1826, explore-20261007-1857, explore-20261007-1924, general-economic-laws, quantconnect-strategy-library-fx-gold-indices, slow-fx-carry-trend-gold-swing-rules
 
 | topic | state |
 |---|---|
@@ -28,11 +28,11 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-10-09 | `formations/triple_bottom.yaml` | chart-patterns-part1#8 | testing |
-| 2026-10-09 | `formations/triple_top.yaml` | chart-patterns-part1#7 | testing |
-| 2026-10-09 | `formations/double_bottom.yaml` | chart-patterns-part1#6 | testing |
-| 2026-10-09 | `formations/double_top.yaml` | chart-patterns-part1#5 | testing |
-| 2026-10-09 | `formations/complex_head_and_shoulders_bottom.yaml` | chart-patterns-part1#4 | testing |
-| 2026-10-09 | `formations/complex_head_and_shoulders_top.yaml` | chart-patterns-part1#3 | testing |
-| 2026-10-09 | `formations/head_and_shoulders_bottom.yaml` | chart-patterns-part1#2 | testing |
-| 2026-10-09 | `formations/head_and_shoulders_top.yaml` | chart-patterns-part1#1 | testing |
+| 2026-10-09 | `triple_bottom` | chart-patterns-part1#8 | archived: coded wrong: `close < sr.support` / `close > sr.resistance` is never true (sr_le |
+| 2026-10-09 | `triple_top` | chart-patterns-part1#7 | archived: coded wrong: `close < sr.support` / `close > sr.resistance` is never true (sr_le |
+| 2026-10-09 | `double_bottom` | chart-patterns-part1#6 | archived: coded wrong: `close < sr.support` / `close > sr.resistance` is never true (sr_le |
+| 2026-10-09 | `double_top` | chart-patterns-part1#5 | archived: coded wrong: `close < sr.support` / `close > sr.resistance` is never true (sr_le |
+| 2026-10-09 | `complex_head_and_shoulders_bottom` | chart-patterns-part1#4 | archived: coded wrong: the same rule as the plain head-and-shoulders file with one more to |
+| 2026-10-09 | `complex_head_and_shoulders_top` | chart-patterns-part1#3 | archived: coded wrong: the same rule as the plain head-and-shoulders file with one more to |
+| 2026-10-09 | `head_and_shoulders_bottom` | chart-patterns-part1#2 | archived: coded wrong: only 'close below the last swing low + a level touched N times', no |
+| 2026-10-09 | `head_and_shoulders_top` | chart-patterns-part1#1 | archived: coded wrong: only 'close below the last swing low + a level touched N times', no |

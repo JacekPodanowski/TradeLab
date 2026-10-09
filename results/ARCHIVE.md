@@ -37,12 +37,20 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-10-03 · **ema_pullback** · 3Y -0.10R/tr ±0.02 on 9612 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02)
 - strategy: 2026-10-03 · **donchian_trend** · 3Y -0.05R/tr ±0.04 on 4683 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02)
 - formation: 2026-10-09 · **xauusd_us_to_asia_continuation** · rejected; 4,759 events; excess +0.00 R; as a trade -0.06R after costs on 4,757
+- formation: 2026-10-09 · **triple_top** · harvested draft coded wrong: `close < sr.support` / `close > sr.resistance` is never true (sr_levels' support is always below the close, resistance above), 0 events in 10 years; the Manager codes the chart patterns now
+- formation: 2026-10-09 · **triple_bottom** · harvested draft coded wrong: `close < sr.support` / `close > sr.resistance` is never true (sr_levels' support is always below the close, resistance above), 0 events in 10 years; the Manager codes the chart patterns now
 - formation: 2026-10-09 · **trend_crash_rebound** · superseded by trend_crash_rebound_wide (the same claim on more data: needs_more_data); 71 events; excess +0.09 R
 - formation: 2026-10-09 · **pwh_pwl_sweep_reversal_eurusd** · superseded by pwh_pwl_sweep_reversal_eurusd_wide (the same claim on more data: needs_more_data); 619 events; excess +0.07 R; as a trade -0.04R after costs on 1,201
 - formation: 2026-10-09 · **nas100_turn_of_month_wide** · rejected; 1,541 events; excess +0.05 R; as a trade -0.01R after costs on 1,558
 - formation: 2026-10-09 · **nas100_turn_of_month** · superseded by nas100_turn_of_month_wide (the same claim on more data: rejected); 108 events; excess +0.06 R; as a trade +0.04R after costs on 109
+- formation: 2026-10-09 · **head_and_shoulders_top** · harvested draft coded wrong: only 'close below the last swing low + a level touched N times', no head, shoulders, neckline or prior trend, and a state, not a one-bar event; the Manager codes the chart patterns now
+- formation: 2026-10-09 · **head_and_shoulders_bottom** · harvested draft coded wrong: only 'close below the last swing low + a level touched N times', no head, shoulders, neckline or prior trend, and a state, not a one-bar event; the Manager codes the chart patterns now
+- formation: 2026-10-09 · **double_top** · harvested draft coded wrong: `close < sr.support` / `close > sr.resistance` is never true (sr_levels' support is always below the close, resistance above), 0 events in 10 years; the Manager codes the chart patterns now
+- formation: 2026-10-09 · **double_bottom** · harvested draft coded wrong: `close < sr.support` / `close > sr.resistance` is never true (sr_levels' support is always below the close, resistance above), 0 events in 10 years; the Manager codes the chart patterns now
 - formation: 2026-10-09 · **d1_level_break_h4_wide** · rejected; 1,680 events; excess +0.04 R; as a trade -0.11R after costs on 2,997
 - formation: 2026-10-09 · **d1_level_break_h4** · superseded by d1_level_break_h4_wide (the same claim on more data: rejected); 665 events; excess +0.08 R; as a trade -0.01R after costs on 1,368
+- formation: 2026-10-09 · **complex_head_and_shoulders_top** · harvested draft coded wrong: the same rule as the plain head-and-shoulders file with one more touch (a number to tune, not a second formation); the Manager codes the chart patterns now
+- formation: 2026-10-09 · **complex_head_and_shoulders_bottom** · harvested draft coded wrong: the same rule as the plain head-and-shoulders file with one more touch (a number to tune, not a second formation); the Manager codes the chart patterns now
 - formation: 2026-10-09 · **btc_20d_momentum_wide** · rejected; 855 events; excess +0.01 R; as a trade -0.17R after costs on 1,220
 - formation: 2026-10-09 · **btc_20d_momentum** · superseded by btc_20d_momentum_wide (the same claim on more data: rejected); 260 events; excess +0.08 R; as a trade -0.08R after costs on 365
 - formation: 2026-10-06 · **xtiusd_eia_reaction_continuation** · 372 events, excess -0.01 R [-0.07,+0.05]; as a trade -0.24R [-0.30,-0.18] after costs
