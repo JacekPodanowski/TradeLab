@@ -53,18 +53,6 @@ Each task: on `main` (`git checkout main && git pull`), run what it says, report
 **Suggested model:** Haiku: running, reporting and simple tasks; hand the searches and reads to a Haiku subagent (CLAUDE.md Rules of work 13).
 
 
-#### Watch the Trader's broker timeouts for a day (T-77)
-After T-74 (2026-10-09): the Trader is back and trading, but the broker timed out twice on 10-09 (14:02 and 14:18 UTC, `BROKER_LOST`: no reply to payloadType 2121 within 20 s, results/HEALTH.md). Run `tradelab trader status` and read results/HEALTH.md once a day for 24 h. Passing: no new BROKER_LOST or GAP in the Trader's window. Report the count and the times here; if they recur, open a small task on the Trader's reconnect (not a cost or strategy change). **Files:** none. Small.
-
-### Haiku 2
-
-`You are Haiku 2: do every task assigned to you in TODO.md, following CLAUDE.md.`
-
-**Suggested model:** Haiku: running, reporting and simple tasks; hand the searches and reads to a Haiku subagent (CLAUDE.md Rules of work 13).
-
-#### Watch the research cores while the Lab has work (T-78)
-The rest of T-62 (2026-10-09): the Sleep and Wake check passed (research off 16:35 UTC: the workers stopped, one process left, WebHarvester/paused written within a minute; Wake 16:37 UTC: the flag cleared, 9 processes back). But the Lab had no research queued, so no core ever worked and the Cores card was never seen busy. When research has work (results/LAB.md → research queue, or the Research page's Cores card shows a lane 'now'), watch an hour: a core shows 'helping <lane>' only while its own lane's next list is empty; never more than 6 tasks at once; every lane with work has its own core working; a new task appears within ~2 s; progress moves in 10% steps (85a7504). Report what you saw here; a problem becomes a task. **Files:** none. Small.
-
 ### Sonnet 1
 
 `You are Sonnet 1: do every task assigned to you in TODO.md, following CLAUDE.md.`
@@ -81,7 +69,8 @@ The T-73 check (2026-10-09): the one-time converter ran 20 older reports, and th
 **Files:** src/tradelab/research/convert.py, src/tradelab/cli.py (the `--again` option), tests/unit/ (the convert and harvester tests). **Docs:** docs/FREE_RESEARCH.md (the one-time converter). Small.
 
 
-### Opus 1
+### Opus 1 · WORKING
+Status: started 2026-10-09 17:30 UTC; first the session-edge cost model (T-75), then the step-by-step climb (T-69).
 
 `You are Opus 1: do every task assigned to you in TODO.md, following CLAUDE.md.`
 
@@ -95,13 +84,6 @@ The broker-costs research (research/owner/broker-costs-comparison.md, items 2 an
 - **Passing:** `tradelab validate` clean; the tests of backtest/, strategy/orders, execution/costs and config loading pass; the 1Y/3Y/5Y/10Y backfill re-runs; every change of the cost model is written in `research/TOOLS_AUDIT.md` (A-02, A-24 and the new stop-slippage item, status and numbers).
 - **⚠ Careful:** this re-scores every family, and the Lab's `archive.auto` then acts on the new numbers by itself (pinned, `# iterating` and demo families are skipped). Read how the new numbers fall (results/ARCHIVE.md, the BACKFILL table) before the push to `main`: a family that falls below the bar is archived, not deleted, and it is the owner's call if one trades on the demo. The Trader takes the new cost file on its hourly self-update (docs/DOCKER.md).
 **Files:** config/costs.yaml, src/tradelab/backtest/extra.py, src/tradelab/backtest/fills.py, src/tradelab/strategy/orders.py (the stop and entry fills, if they are read there), src/tradelab/backtest/engine.py (COSTS_V), tests/unit/ (the backtester and the cost model). **Docs:** config/costs.yaml header, research/TOOLS_AUDIT.md (A-02, A-24), docs/RESEARCH.md (the cost model). Medium. Not touched: control/*.yaml (the owner's).
-
-
-### Opus 2
-
-`You are Opus 2: do every task assigned to you in TODO.md, following CLAUDE.md.`
-
-**Suggested model:** Opus: statistics and the evolver's core (T-69 moved here from Later when T-66 landed, 2026-10-09).
 
 #### Evolve strategies step by step from their best version (T-69)
 The owner's design, brainstormed 2026-10-09 (the owner chose: climb on 7 years, check on 3; 10Y positive or 3Y and 5Y positive; the Lab makes the version; replace the old search). Why the old search kept nothing: one change had to add +0.10R a trade (index_orb's whole edge is +0.15R) and pass LORD++ over every variant ever tried (the level falls to ~1e-5 after ~100), changes were combined only after passing alone, and most searches ran on losing families (results/EVOLVER.md).
@@ -118,6 +100,18 @@ The owner's design, brainstormed 2026-10-09 (the owner chose: climb on 7 years, 
 - A local agent task afterwards: watch the first chain on the Lab (index_orb) and check EVOLUTIONS.md reads well.
 **Files:** src/tradelab/backtest/engine.py (mfe_r, mae_r, post_r; tests/unit/ of the backtester), a new src/tradelab/evolver/climb.py (replacing the search in search.py), evolver/variants.py, evolver/deploy.py, evolver/report.py, the research lane that runs it (research/planners.py), control/evolution.yaml, control/evidence.yaml (the climb's gates by name), src/tradelab/strategy/validate.py (W_ONE_CHANGE), tests/unit/ (the evolver's tests, a new test_climb.py). **Docs:** docs/EVOLUTION.md (§3-§4a rewritten), docs/EVIDENCE.md, MANAGER.md and INVENTOR.md (read EVOLUTIONS.md), docs/REPORTS.md. Big. **⚠ Careful:** shared code (evolver, evidence): the full suite before merging; control/portfolio.yaml only through `evolver/portfolio.py`. T-66 (the parameter roles, default ranges and constraints) is on `main` (2026-10-09).
 
+### Opus 2
+
+`You are Opus 2: do every task assigned to you in TODO.md, following CLAUDE.md.`
+
+**Suggested model:** Opus: model design and statistics; one big task per slot.
+
+#### Filter trades with a meta-label model (T-79)
+Approved by the owner, 2026-10-09 (IDEAS.md I-019).
+A second, shallow model learns from a strategy's own past signals (session, volatility, the range's position) which of its trades to skip; a skipped trade saves its whole round trip. Trained only on purged out-of-sample folds (the CPCV of T-59, built), on a family with enough trades (index_orb: 1,687 on 10 years). Tested as a filter job first, through the evidence gates like any filter.
+**Suggested model:** Opus: model design and statistics.
+**Files:** a new src/tradelab/research/metalabel.py, research/jobs.py (the filter job kind), tests/unit/ (a new test_metalabel.py). **Docs:** docs/RESEARCH.md (Research jobs), docs/EVIDENCE.md. Big.
+
 ## Later
 
 ### Levels and trend: read what the Lab brings back (PLAN direction 1)
@@ -129,6 +123,16 @@ The Inventor's (INVENTOR.md, PLAN.md → Inventions 1), not a session's. Build w
 - Freeze L0–L4 (the foundation code), README Plan Phase 1. **Blocked by:** the week on the demo (from 2026-10-06).
 - The VPS: [DOCKER.md → Move the Trader to a VPS](docs/DOCKER.md#move-the-trader-to-a-vps), then the automatic takeover when the VPS is offline for 15 minutes (the manual `tradelab trader takeover` exists). One token pair per app: the VPS and a standby Trader on the PC can't both hold it, so the takeover needs a design that hands the pair over (or a second Open API app). **Blocked by:** the owner's VPS and its token pair.
 - Review the partner's `mtf_pullback_xau` `python:` block, then `tradelab validate --run-python`. **Blocked by:** their `python:` block with `trend_label`, `swing_structure`, `momentum_label` (validated as sent 2026-10-01: no python block; asked in TL-2 #12).
+
+### Approved idea waiting for another task
+
+The owner approved it on 2026-10-09; it moves up to a free slot when T-69 lands and its cost estimate is in.
+
+#### Test the evolver's search on shuffled price paths (T-80)
+Audit item A-27, part 3 (research/TOOLS_AUDIT.md; falsify-quant/falsify, method only): run a whole search on 100 shuffled price paths (block-shuffled to keep the volatility clusters). A kept version must beat the best one found on noise: p = (1 + nulls at least as good) / 101 ≤ 0.02. About 100 searches per family, so the Lab's time cost comes first (an estimate written into the proposal).
+**Blocked by:** T-69 (the climb replaces the search this would run on noise, so the test runs on the climb, not the old search) and the Lab's cost estimate for about 100 searches per family. Approved by the owner, 2026-10-09 (IDEAS.md I-020).
+**Suggested model:** Opus: statistics. The 0.02 threshold is a statistics rule: the owner's call.
+**Files:** a new block shuffle in src/tradelab/evolver/ (noise.py), evolver/climb.py (from T-69), research/planners.py (the lane), control/evidence.yaml (the threshold, the owner's). **Docs:** research/TOOLS_AUDIT.md (A-27), docs/EVOLUTION.md, docs/EVIDENCE.md. Big.
 
 ## History
 
