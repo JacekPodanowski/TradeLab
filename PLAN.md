@@ -127,7 +127,7 @@ go on top; the owner's (`for: owner`) are saved in TODO.md → For you.
    bitcoin, US500 and GER40 opens failed: a research job first.
 6. **Evolve the evolver**: the climb replaced the search (T-69, 2026-10-09); read its first chains in
    results/EVOLUTIONS.md; next: a "jump" variant to the level the MFE hints point to if one-step moves are too slow,
-   and the shuffled-paths test (T-80).
+   and the shuffled-paths test (T-82).
 7. **GitHub repos for the technical side** (owner, 2026-10-05): the 57-repo list in research/REPOS.md, scanned by
    the free agents (`repo-*` topics); open a repo only when its answer says `take`. Done when each is proven or dropped.
 

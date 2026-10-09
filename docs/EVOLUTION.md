@@ -69,7 +69,7 @@ The evolver runs in the research service's **evolver lane** (research/planners.p
   - retire = `prune: [vN]` plus `retired: [vN]`. It stops trading and still counts in the cap. A Review decision (prune, pin or keep) clears `retired`, so a prune from the Manager archives it.
 - **Events.** `data/evolver/events.jsonl` (NEW, PROMOTE, RETIRE, REFUSED with its reason, NEEDS_REVIEW, SEARCH = a chain started, HANDOVER) becomes the BRIEF `EVOLVER` line, SUMMARY's `EVOLUTION 7d` table and the WHY lines.
 
-**Replaced on 2026-10-09 (T-69):** the old search (findings against the parent on 70% in-sample, the successive-halving screen, `decide.evolver_finding` with LORD++, the coarse grid, the walk-forward folds of `decide.evolver_oos`, CPCV, and the per-symbol specialize step). Its gates stay in control/evidence.yaml for the history in the ledger; `evolver/cpcv.py` stays as a tool. The shuffled-paths test of the climb is T-80.
+**Replaced on 2026-10-09 (T-69):** the old search (findings against the parent on 70% in-sample, the successive-halving screen, `decide.evolver_finding` with LORD++, the coarse grid, the walk-forward folds of `decide.evolver_oos`, CPCV, and the per-symbol specialize step). Its gates stay in control/evidence.yaml for the history in the ledger; `evolver/cpcv.py` stays as a tool. The shuffled-paths test of the climb is T-82.
 
 ## 4a. Symbols and adjusted strategies: the handover
 
