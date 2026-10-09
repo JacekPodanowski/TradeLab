@@ -25,7 +25,7 @@ What the Lab produced since the Manager's and the Inventor's last run, then the 
 
 Decisions left for the Manager:
 - survivors to check: index_orb@v1 (tests: none yet); index_orb@v2 (both tests answered); supertrend_ema200_trend@v1 (tests: none yet) … (5 in all) → results/BACKFILL.md, results/jobs/
-- harvested drafts that survived: not built yet (T-64)
+- harvested drafts that survived (review against the item's Rules, MANAGER.md task 4): none
 - 'looks broken' items: none
 - with the Inventor (7 days): fx_ema_cross_daily_trend, ger40_orb, nas100_orb30_break, tsmom_12m, xauusd_asia_drift
 - formations inconclusive on all 10 years: pwh_pwl_sweep_reversal_eurusd_wide, trend_crash_rebound_wide
