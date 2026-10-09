@@ -2,9 +2,9 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** running `convert-explore-20261007-1521` since 2026-10-09T14:39:53Z
+**Agent:** running `convert-explore-20261007-1707` since 2026-10-09T14:48:56Z
 
-**One-time converter:** 13 older report(s) waiting to become draft files (research/convert.py): explore-20261007-1521, explore-20261007-1544, explore-20261007-1639, explore-20261007-1707, explore-20261007-1724, explore-20261007-1744, explore-20261007-1813, explore-20261007-1826, explore-20261007-1857, explore-20261007-1924, general-economic-laws, quantconnect-strategy-library-fx-gold-indices, slow-fx-carry-trend-gold-swing-rules
+**One-time converter:** 10 older report(s) waiting to become draft files (research/convert.py): explore-20261007-1707, explore-20261007-1724, explore-20261007-1744, explore-20261007-1813, explore-20261007-1826, explore-20261007-1857, explore-20261007-1924, general-economic-laws, quantconnect-strategy-library-fx-gold-indices, slow-fx-carry-trend-gold-swing-rules
 
 | topic | state |
 |---|---|
@@ -28,8 +28,13 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-10-09 | `strategies/xagusd_three_high_fade/v1.tsf.yaml` | explore-20261007-1639#3 | testing |
+| 2026-10-09 | `formations/liquidity_sweep_bos.yaml` | explore-20261007-1544#2 | testing |
+| 2026-10-09 | `strategies/opening_range_breakout/v1.tsf.yaml` | explore-20261007-1544#1 | testing |
+| 2026-10-09 | `strategies/nas100_midday_long/v1.tsf.yaml` | explore-20261007-1521#4 | testing |
+| 2026-10-09 | `ichimoku_intraday` | explore-20261007-1521#3 | archived: 3Y +0.001R/tr on 1961 (not above +0.02: no edge now), 10Y -258.9R (-0.04R/tr) on |
 | 2026-10-09 | `td_setup9_perfected` | explore-20261007-1413#1 | invalid: dry run: a state, not a one-bar event: 70% of its 1055 true XAUUSD M15 bars in t |
-| 2026-10-09 | `formations/close_location_dip_h4.yaml` | explore-20261007-1331#3 | testing |
+| 2026-10-09 | `close_location_dip_h4` |  | archived: rejected; 2,857 events; excess -0.01 R; as a trade -0.03R after costs on 5,265 |
 | 2026-10-09 | `td9_perfected_setup` | explore-20261007-1304#1 | invalid: dry run: a state, not a one-bar event: 74% of its 420 true NAS100 H1 bars in the |
 | 2026-10-09 | `strategies/orb_dynamic_range/v1.tsf.yaml` | explore-20261007-1240#1 | testing |
 | 2026-10-09 | `triple_bottom` | chart-patterns-part1#8 | archived: coded wrong: `close < sr.support` / `close > sr.resistance` is never true (sr_le |

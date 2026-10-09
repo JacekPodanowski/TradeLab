@@ -1,0 +1,116 @@
+# Harvested from explore-20261007-1639#3 by the free research agents (2026-10-09); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: xagusd_three_high_fade
+  version: 1
+  name: XAGUSD H1 fade of three consecutive new highs
+  author: webharvester
+  created: '2026-10-09'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAGUSD. Short when a strong up-bar fires: close > open, close > SMA(10), MACD hist > 0
+    and rising, and three consecutive higher highs (high > high[1] > high[2]) with the close above the last three highs. Long
+    on the exact mirror. Trade the fade (reverse of the signal) and exit on the next H1 bar (one-bar hold), no stop and no
+    target. Source: SoftKill21, "Amazing strategy for silver -XAGUSD, XAGEUR etc", TradingView script 42w6YZPi (MPL-2.0).
+
+    '
+  tags:
+  - reversal
+  - mean-reversion
+  - fade
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261007-1639#3
+market:
+  symbols:
+  - XAGUSD
+  timeframes:
+  - H1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 1h
+params:
+  sma_len: 10
+  macd_fast: 12
+  macd_slow: 26
+  macd_signal: 9
+  atr_len: 14
+  sl_atr: 1.0
+  tp_atr: 1.0
+indicators:
+  sma10:
+    fn: sma
+    length: $sma_len
+  macd_ind:
+    fn: macd
+    fast: $macd_fast
+    slow: $macd_slow
+    signal: $macd_signal
+  atr:
+    fn: atr
+    length: $atr_len
+open:
+  long:
+    trigger: close < open and close < sma10 and macd_ind.hist < 0 and macd_ind.hist < macd_ind.hist[1] and low < low[1] and
+      low[1] < low[2] and close < low[1] and close < low[2] and close < low[3]
+    order:
+      type: market
+  short:
+    trigger: close > open and close > sma10 and macd_ind.hist > 0 and macd_ind.hist > macd_ind.hist[1] and high > high[1]
+      and high[1] > high[2] and close > high[1] and close > high[2] and close > high[3]
+    order:
+      type: market
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  target:
+    atr: $tp_atr
+evolution:
+  tune:
+    sma_len:
+      role: entry
+      choices:
+      - 5
+      - 10
+      - 20
+      - 50
+    macd_fast:
+      role: entry
+      min: 8
+      max: 16
+      step: 2
+    macd_slow:
+      role: entry
+      min: 20
+      max: 32
+      step: 2
+    macd_signal:
+      role: exit
+      min: 5
+      max: 12
+      step: 1
+    atr_len:
+      role: exit
+      min: 10
+      max: 20
+      step: 2
+    sl_atr:
+      role: stop
+    tp_atr:
+      role: exit
+risk:
+  size: default

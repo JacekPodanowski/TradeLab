@@ -1,5 +1,5 @@
-# BACKFILL  2026-10-09 14:40 UTC
-cells 164: done 157, held 4, running 3
+# BACKFILL  2026-10-09 14:53 UTC
+cells 184: done 184
 engine: ready
 read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge shows only when the interval stays above 0; ! = data warning (below); 5Y/10Y run first where 3Y is promising or 1Y or 3Y is positive, the other tracks last in the Lab's free time (held = waiting for 3Y, or for its symbol's history to finish downloading); stale = done under an older cost model, running again under costs v2
 
@@ -9,13 +9,16 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | ger40_orb@v1 | +30.7R 164tr (+0.19R/tr ±0.32) | +16.7R 472tr (+0.04R/tr ±0.17) | -14.9R 785tr (-0.02R/tr ±0.13) | -30.9R 1522tr (-0.02R/tr ±0.09) |
 | index_orb@v1 | +17.8R 172tr (+0.10R/tr ±0.24) | +60.9R 514tr (+0.12R/tr ±0.16) | +125.2R 868tr (+0.14R/tr ±0.12) | +252.5R 1687tr (+0.15R/tr ±0.09) |
 | index_orb@v2 | +19.8R 170tr (+0.12R/tr ±0.25) | +65.9R 508tr (+0.13R/tr ±0.16) | +132.2R 860tr (+0.15R/tr ±0.12) | +260.6R 1676tr (+0.16R/tr ±0.09) |
+| nas100_midday_long@v1 | +5.0R 514tr (+0.01R/tr ±0.05) | +51.7R 1541tr (+0.03R/tr ±0.03) | +45.8R 2574tr (+0.02R/tr ±0.02) | -18.2R 5144tr (-0.00R/tr ±0.02) |
 | nas100_orb30_break@v1 | +8.9R 228tr (+0.04R/tr ±0.14) | +35.3R 694tr (+0.05R/tr ±0.08) | +71.5R 1155tr (+0.06R/tr ±0.06) | -62.0R 2276tr (-0.03R/tr ±0.04) |
-| orb_dynamic_range@v1 | 1/2 running | 0/2 running | 0/2 held | 0/2 held |
+| opening_range_breakout@v1 | -8.3R 1526tr (-0.01R/tr ±0.07) | +101.1R 4594tr (+0.02R/tr ±0.04) | +540.5R 7651tr (+0.07R/tr ±0.03) | -699.8R 15279tr (-0.05R/tr ±0.02) |
+| orb_dynamic_range@v1 | +13.2R 510tr (+0.03R/tr ±0.09) | +64.9R 1525tr (+0.04R/tr ±0.05) | +131.1R 2543tr (+0.05R/tr ±0.04) | -201.2R 5047tr (-0.04R/tr ±0.03) |
 | supertrend_ema200_trend@v1 | +26.3R 223tr (+0.12R/tr ±0.12) | +56.7R 639tr (+0.09R/tr ±0.07) | +36.0R 1004tr (+0.04R/tr ±0.05) | +69.6R 1754tr (+0.04R/tr ±0.05) ! |
 | supertrend_ema200_trend@v2 | +28.7R 169tr (+0.17R/tr ±0.15) | +51.0R 471tr (+0.11R/tr ±0.08) | +57.9R 755tr (+0.08R/tr ±0.07) | +114.7R 1312tr (+0.09R/tr ±0.06) ! |
 | supertrend_ema200_trend@v3 | +23.7R 108tr (+0.22R/tr ±0.26) | +34.1R 313tr (+0.11R/tr ±0.14) | +45.2R 493tr (+0.09R/tr ±0.12) | +59.0R 882tr (+0.07R/tr ±0.09) ! |
 | tsmom_12m@v1 | +12.8R 66tr (+0.19R/tr ±0.18) n<100 | +13.5R 207tr (+0.06R/tr ±0.11) | +27.9R 348tr (+0.08R/tr ±0.08) | -3.1R 665tr (-0.00R/tr ±0.06) ! |
 | tsmom_12m@v2 | +25.1R 144tr (+0.17R/tr ±0.13) | +23.7R 447tr (+0.05R/tr ±0.08) | +13.3R 753tr (+0.02R/tr ±0.06) | -40.1R 1274tr (-0.03R/tr ±0.04) ! |
+| xagusd_three_high_fade@v1 | -198.2R 898tr (-0.22R/tr ±0.04) | -790.5R 2519tr (-0.31R/tr ±0.02) | -1504.0R 4265tr (-0.35R/tr ±0.02) | -3831.6R 7946tr (-0.48R/tr ±0.01) |
 | xauusd_asia_drift@v1 | +25.2R 256tr (+0.10R/tr ±0.13) | +25.3R 771tr (+0.03R/tr ±0.07) | -10.1R 1286tr (-0.01R/tr ±0.05) | -148.2R 2576tr (-0.06R/tr ±0.04) |
 
 ## Costs: the old cost model next to v2

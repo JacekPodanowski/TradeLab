@@ -1,0 +1,113 @@
+# Harvested from explore-20261007-1521#3 by the free research agents (2026-10-09); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: ichimoku_intraday
+  version: 1
+  name: Ichimoku Tenkan/Kijun alignment, session-gated
+  author: webharvester
+  created: '2026-10-09'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: NAS100, XAUUSD. Classic Ichimoku alignment (9/26/52) with chikou and cloud confirmation;
+    component windows, session window and cost assumptions from RVJIM/HFT-Quantitative-Trading-Strategies (MIT). Entry conditions
+    as in Rules; exit is the ATR stop or the 4h hold (a close-at-14:45 rule is missing from the schema example).
+
+    '
+  tags:
+  - trend
+  - ichimoku
+  - session
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261007-1521#3
+market:
+  symbols:
+  - NAS100
+  - XAUUSD
+  timeframes:
+  - M15
+  - H1
+  context_timeframes:
+  - H4
+session:
+  timezone: America/New_York
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - '11:00'
+    - '14:45'
+  flatten:
+    before_weekend: false
+  max_hold: 4h
+params:
+  tenkan: 9
+  kijun: 26
+  cloud: 52
+  sl_atr: 2.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  tenkan_high:
+    fn: highest
+    length: $tenkan
+  tenkan_low:
+    fn: lowest
+    length: $tenkan
+  kijun_high:
+    fn: highest
+    length: $kijun
+  kijun_low:
+    fn: lowest
+    length: $kijun
+  cloud_high:
+    fn: highest
+    length: $cloud
+  cloud_low:
+    fn: lowest
+    length: $cloud
+open:
+  long:
+    trigger: close > (kijun_high + kijun_low) / 2 and (tenkan_high + tenkan_low) / 2 > (kijun_high + kijun_low) / 2 and close
+      > close[26] and (tenkan_high[26] + tenkan_low[26] + kijun_high[26] + kijun_low[26]) / 4 > (cloud_high[26] + cloud_low[26])
+      / 2
+    order:
+      type: market
+  short:
+    trigger: close < (kijun_high + kijun_low) / 2 and (tenkan_high + tenkan_low) / 2 < (kijun_high + kijun_low) / 2 and close
+      < close[26] and (tenkan_high[26] + tenkan_low[26] + kijun_high[26] + kijun_low[26]) / 4 < (cloud_high[26] + cloud_low[26])
+      / 2
+    order:
+      type: market
+  max_per_day: 2
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+evolution:
+  tune:
+    tenkan:
+      role: entry
+      choices:
+      - 9
+      - 20
+    kijun:
+      role: entry
+      choices:
+      - 26
+      - 50
+    cloud:
+      role: entry
+      choices:
+      - 52
+      - 100
+    sl_atr:
+      role: stop
+risk:
+  size: default

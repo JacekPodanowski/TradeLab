@@ -35,4 +35,26 @@ claim:
   horizon_bars: 6
   direction: with
   move_atr: 1.0
-status: testing
+status: rejected
+results:
+  tested: '2026-10-09'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 2857
+  excess_r: -0.012
+  ci: [-0.051, 0.027]
+  p: 0.61548
+  q: 0.8408
+  hit: 0.478
+  baseline_hit: 0.474
+  backtest:
+    trades: 5265
+    e_r: -0.031
+    ci: [-0.061, -0.002]
+    pf: 0.94
+    total_r: -163.9
+    cost_atr: 0.045
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.01 R, 90% CI top +0.03 < 0.1; as a trade -0.03R after costs on 5265'
+  report: results/formations/close_location_dip_h4.md

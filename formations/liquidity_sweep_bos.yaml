@@ -1,0 +1,60 @@
+# Harvested from explore-20261007-1544#2 by the free research agents (2026-10-09); imported untested (T-64).
+formation: '1'
+id: liquidity_sweep_bos
+name: Liquidity sweep then break of structure (ICT-style)
+kind: reversal
+source:
+  type: practitioner
+  ref: JamesRPowell/LiquiditySweep (GitHub)
+  link: https://github.com/JamesRPowell/LiquiditySweep
+  summary: 'Session liquidity sweep of the prior range''s low/high, then a break of structure, then a retrace into the equilibrium
+    zone; price is expected to continue in the break-of-structure direction (variant 5a, no 1-min confirmation).
+
+    '
+  harvest: explore-20261007-1544#2
+description: 'Sell-side liquidity is taken when a bar trades below the previous day''s low and closes back above it; structure
+  then breaks upward (st.bos == 1); the completion bar pulls back into the equilibrium (mid) of the last swing.
+
+  '
+market:
+  symbols:
+  - NAS100
+  - XAUUSD
+  - EURUSD
+  timeframes:
+  - M5
+session:
+  timezone: Europe/London
+  windows:
+  - - 08:00
+    - '17:00'
+params: {}
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  pd:
+    fn: prev_day
+  st:
+    fn: structure
+detect:
+  long: st.bos == 1 and cross_above(close, (st.last_high + st.last_low) / 2) and low[1] < pd.low and close[1] > pd.low
+  short: st.bos == -1 and cross_below(close, (st.last_high + st.last_low) / 2) and high[1] > pd.high and close[1] < pd.high
+claim:
+  horizon_bars: 20
+  direction: with
+  move_atr: 1.0
+status: needs_more_data
+results:
+  tested: '2026-10-09'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 93
+  excess_r: -0.095
+  ci: [-0.267, 0.077]
+  p: 0.36114
+  q: null
+  hit: 0.452
+  baseline_hit: 0.499
+  why: 93 events < 100
+  report: results/formations/liquidity_sweep_bos.md

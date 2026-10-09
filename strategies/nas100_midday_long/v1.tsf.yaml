@@ -1,0 +1,67 @@
+# Harvested from explore-20261007-1521#4 by the free research agents (2026-10-09); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: nas100_midday_long
+  version: 1
+  name: NAS100 midday-only long window
+  author: webharvester
+  created: '2026-10-09'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: NAS100. Long only between 11:00 and 14:45 America/New_York, flat before 11:00 and from
+    14:45, one position, no stop, out by window end, nothing held overnight. Source: RVJIM/HFT-Quantitative-Trading-Strategies
+    (MIT), scripts/final/ichimoku_NQ_SP_group1.R: the coded Ichimoku trigger is dead, so the tested position is +1 through
+    the midday window.
+
+    '
+  tags:
+  - session
+  - long-only
+  - index
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261007-1521#4
+market:
+  symbols:
+  - NAS100
+  timeframes:
+  - M15
+  - H1
+session:
+  timezone: America/New_York
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - '11:00'
+    - '14:45'
+  flatten:
+    before_weekend: false
+    at: '14:45'
+params:
+  sl_atr: 3.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+open:
+  long:
+    trigger: time_is("11:00")
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+risk:
+  size: default

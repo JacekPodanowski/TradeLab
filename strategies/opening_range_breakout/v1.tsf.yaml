@@ -1,0 +1,90 @@
+# Harvested from explore-20261007-1544#1 by the free research agents (2026-10-09); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: opening_range_breakout
+  version: 1
+  name: Opening Range Breakout (20-min ORB)
+  author: webharvester
+  created: '2026-10-09'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: NAS100, US500. Break of the first 20-min range (09:30-09:50 America/New_York), long above
+    / short below the range with a stop 2x ATR and a 0.5R target, time exit same session; max 3 positions. Source: sam-bateman/trading-orb
+    (GitHub), logic portable from stocks to index CFDs.
+
+    '
+  tags:
+  - breakout
+  - orb
+  - session
+  - index
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261007-1544#1
+market:
+  symbols:
+  - NAS100
+  - US500
+  timeframes:
+  - M5
+  context_timeframes:
+  - M1
+session:
+  timezone: America/New_York
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 09:50
+    - '15:55'
+  flatten:
+    before_weekend: false
+    at: '15:55'
+  max_hold: 6h
+params:
+  orb_start: 09:30
+  orb_end: 09:50
+  sl_atr: 2.0
+  target_r: 0.5
+  max_positions: 3
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  orb:
+    fn: session_range
+    start: $orb_start
+    end: $orb_end
+    timezone: America/New_York
+open:
+  long:
+    trigger: orb.complete and close > orb.high
+    order:
+      type: market
+  short:
+    trigger: orb.complete and close < orb.low
+    order:
+      type: market
+  max_per_day: 3
+  one_position: false
+close:
+  stop_loss:
+    atr: $sl_atr
+  target:
+    r: $target_r
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+    target_r:
+      role: exit
+      min: 0.5
+      max: 2.0
+      step: 0.25
+risk:
+  size: default

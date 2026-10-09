@@ -3,13 +3,15 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- nothing
+- strategy **ichimoku_intraday**: 3Y +0.001R/tr on 1961 (not above +0.02: no edge now), 10Y -258.9R (-0.04R/tr) on 6565: none overall
+- formation **close_location_dip_h4**: rejected; 2,857 events; excess -0.01 R; as a trade -0.03R after costs on 5,265
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-09 · **us500_orb** · 3Y -0.107R/tr on 469 (not above +0.02: no edge now), 10Y -114.5R (-0.08R/tr) on 1504: none overall
 - strategy: 2026-10-09 · **supertrend_h4_diversified** · 3Y -0.020R/tr on 779 (not above +0.02: no edge now), 10Y -71.7R (-0.03R/tr) on 2378: none overall
 - strategy: 2026-10-09 · **supertrend_h1_siblings** · 3Y -0.010R/tr on 339 (not above +0.02: no edge now), 10Y -67.1R (-0.07R/tr) on 953: none overall
 - strategy: 2026-10-09 · **pwh_pwl_sweep_reversal_eurusd_wide_f** · 3Y +0.001R/tr on 490 (not above +0.02: no edge now), 10Y -60.0R (-0.03R/tr) on 1773: none overall
+- strategy: 2026-10-09 · **ichimoku_intraday** · 3Y +0.001R/tr on 1961 (not above +0.02: no edge now), 10Y -258.9R (-0.04R/tr) on 6565: none overall
 - strategy: 2026-10-09 · **d1_breakout_55_h4** · 3Y -0.008R/tr on 211 (not above +0.02: no edge now), 10Y -18.7R (-0.03R/tr) on 625: none overall
 - strategy: 2026-10-06 · **xtiusd_pit_orb** · 3Y -0.21R/tr ±0.16 (417 tr), 5Y -0.23 ±0.12 (721); placebo p 0.26; no trend or level filter helped (levels-trend-filters-others)
 - strategy: 2026-10-06 · **xauusd_london_continuation** · 5Y -0.04R/tr ±0.03 on 2590, 10Y -0.15R/tr ±0.02 on 4787: both long periods below 0
@@ -51,6 +53,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - formation: 2026-10-09 · **d1_level_break_h4** · superseded by d1_level_break_h4_wide (the same claim on more data: rejected); 665 events; excess +0.08 R; as a trade -0.01R after costs on 1,368
 - formation: 2026-10-09 · **complex_head_and_shoulders_top** · harvested draft coded wrong: the same rule as the plain head-and-shoulders file with one more touch (a number to tune, not a second formation); the Manager codes the chart patterns now
 - formation: 2026-10-09 · **complex_head_and_shoulders_bottom** · harvested draft coded wrong: the same rule as the plain head-and-shoulders file with one more touch (a number to tune, not a second formation); the Manager codes the chart patterns now
+- formation: 2026-10-09 · **close_location_dip_h4** · rejected; 2,857 events; excess -0.01 R; as a trade -0.03R after costs on 5,265
 - formation: 2026-10-09 · **btc_20d_momentum_wide** · rejected; 855 events; excess +0.01 R; as a trade -0.17R after costs on 1,220
 - formation: 2026-10-09 · **btc_20d_momentum** · superseded by btc_20d_momentum_wide (the same claim on more data: rejected); 260 events; excess +0.08 R; as a trade -0.08R after costs on 365
 - formation: 2026-10-06 · **xtiusd_eia_reaction_continuation** · 372 events, excess -0.01 R [-0.07,+0.05]; as a trade -0.24R [-0.30,-0.18] after costs
@@ -113,7 +116,10 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 ## With the Inventor (works now or overall, not both; archived after 7 days without a new version)
 - **fx_ema_cross_daily_trend**: 3Y +0.037R/tr on 319 works now, but 10Y -22.6R (-0.02R/tr) on 981: a new regime, or luck? (with the Inventor since 2026-10-07)
 - **ger40_orb**: 3Y +0.035R/tr on 472 works now, but 10Y -30.9R (-0.02R/tr) on 1522: a new regime, or luck? (with the Inventor since 2026-10-07)
+- **nas100_midday_long**: 3Y +0.034R/tr on 1541 works now, but 10Y -18.2R (-0.00R/tr) on 5144: a new regime, or luck? (with the Inventor since 2026-10-09)
 - **nas100_orb30_break**: 3Y +0.051R/tr on 694 works now, but 10Y -62.0R (-0.03R/tr) on 2276: a new regime, or luck? (with the Inventor since 2026-10-06)
+- **opening_range_breakout**: 3Y +0.022R/tr on 4594 works now, but 10Y -699.8R (-0.05R/tr) on 15279: a new regime, or luck? (with the Inventor since 2026-10-09)
+- **orb_dynamic_range**: 3Y +0.043R/tr on 1525 works now, but 10Y -201.2R (-0.04R/tr) on 5047: a new regime, or luck? (with the Inventor since 2026-10-09)
 - **tsmom_12m**: 3Y +0.065R/tr on 207 works now, but 10Y -3.1R (-0.00R/tr) on 665: a new regime, or luck? (with the Inventor since 2026-10-06)
 - **xauusd_asia_drift**: 3Y +0.033R/tr on 771 works now, but 10Y -148.2R (-0.06R/tr) on 2576: a new regime, or luck? (with the Inventor since 2026-10-07)
 
