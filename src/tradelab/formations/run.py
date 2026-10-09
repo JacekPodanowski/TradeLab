@@ -315,7 +315,19 @@ def apply(root: Path, data: Path, path: Path, out: dict, now: datetime | None = 
     write_inverse(root, f, extra, now)
     write_index(root, data)
     _knowledge(root, f["id"], status, results)
+    _strategy(root, f["id"])
     return f"{f['id']}: {status} ({results['why']})"
+
+
+def _strategy(root: Path, fid: str) -> None:
+    """A verdict that earns a strategy writes it now (formations/to_strategy.py, MANAGER.md task 4's recipe)."""
+    try:
+        from .to_strategy import write_for
+        got = write_for(root, fid)
+        if got:
+            log.info("formation %s: %s", fid, got if got.startswith("not written") else f"strategy {got}")
+    except Exception as e:                                             # noqa: BLE001  the verdict stands without it
+        log.warning("formation %s: strategy: %s", fid, e)
 
 
 def _knowledge(root: Path, fid: str, status: str, results: dict) -> None:

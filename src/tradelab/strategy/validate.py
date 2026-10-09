@@ -32,7 +32,8 @@ from . import synthetic
 ID = re.compile(r"^[a-z0-9_]+$")
 SHADOW = ("static_bracket", "no_manage", "no_be", "no_trailing")
 OBJECTIVES = ("expectancy_r", "profit_factor", "sharpe_r")
-ORIGINS = ("human", "lab", "fork", "specialize", "invert")   # meta.lineage.origin (invert: I-012, T-22)
+ORIGINS = ("human", "lab", "fork", "specialize", "invert", "formation")   # meta.lineage.origin (invert: I-012, T-22)
+# NOTE Agent 4: "formation" = a strategy the Lab wrote from a formation's verdict (formations/to_strategy.py, T-72)
 
 
 @dataclass

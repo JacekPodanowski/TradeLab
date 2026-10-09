@@ -76,6 +76,10 @@ The copy is tested like any formation, a new trial in the FDR total, and is neve
 verdict, `tradelab archive suggest` lists the original as superseded. Nothing to add (every symbol, no timeframe
 the horizon allows) → the Formations page says "no more data": a strategy test or the archive.
 
+## Strategies from formations
+
+A formation with a good verdict becomes a strategy by itself (owner, 2026-10-09; `src/tradelab/formations/to_strategy.py`, run when a verdict is written and every 10 minutes by the research worker; MANAGER.md task 4 has the recipes): `confirmed`, a real edge whose trade fails (wider exits), or `needs_more_data` with the excess interval wholly above 0 and ≥ 100 trades in 3 years. The file is `strategies/<id>_f/v1.tsf.yaml` (`lineage.origin: formation`, `meta.source: formation <id>`, stop and target as tunable params), `{enabled: false}` in control/portfolio.yaml, tested by the backfill like any version; one strategy per formation and recipe. A file the validator refuses is not written: results/formations/STRATEGIES.md lists it for the Manager.
+
 ## Inverses
 
 **The cost-aware stop** (I-015, 2026-10-02): an edge whose claim, traded with a 1-ATR stop, doesn't confirm is traded once more with a stop of 5 × its round-trip costs in ATR (between 1.5 and 4 ATR; fixed in advance, one extra test, the better verdict counts). On M5 a 1-ATR stop is often smaller than the costs, so this tests the claim, not the stop size. The file's `results.backtest` keeps both: `cost_atr` and `bracket` (`not needed` when the costs are small).

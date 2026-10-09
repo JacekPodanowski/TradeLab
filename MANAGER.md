@@ -133,9 +133,9 @@ Only with new Lab results since your last run (0.3).
 
    | Verdict | Do |
    |---|---|
-   | `confirmed` | a strategy in this run: its `detect` as the entry, a stop and target from the claim (stop ≥ the formation's stop, target ≥ `move_atr`), its session and symbols; validated, into the backfill |
-   | an edge whose trade fails (event study passes, the mini-backtest's interval spans 0) | a strategy with wider exits (a 2-3 ATR stop, a 2R target, the claim's horizon as `max_hold`); the backfill decides |
-   | `needs_more_data`, interval wholly above 0 | a strategy only if it would trade ≥ 100 times in 3 years; else wait |
+   | `confirmed` | **the Lab writes it** (owner, 2026-10-09; `formations/to_strategy.py`): a strategy `<id>_f` with its `detect` as the entry, a stop and target from the claim (stop ≥ the formation's stop, target ≥ `move_atr`), its session and symbols; validated, into the backfill. You check results/formations/STRATEGIES.md: a formation listed under "Not written" (the validator refused the file) you fix or write yourself; a written strategy you may fix as a v2 |
+   | an edge whose trade fails (event study passes, the mini-backtest's interval spans 0) | **the Lab writes it**: wider exits (a 2-3 ATR stop, a 2R target, the claim's horizon as `max_hold`); the backfill decides |
+   | `needs_more_data`, interval wholly above 0 | **the Lab writes it** only if it would trade ≥ 100 times in 3 years; else wait |
    | inconclusive on the full 10 years (or too few events) | the Lab writes `<id>_wide.yaml` by itself: the same claim on more symbols and timeframes, tested like any (formations/README.md → More data); the original is listed "superseded" once the wide one answers. Page says "no more data" (nothing to widen) → a strategy test if its interval is above 0, else archive |
    | `rejected` | archive (step 2) |
 

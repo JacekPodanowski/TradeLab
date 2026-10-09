@@ -249,8 +249,11 @@ def from_formations(root: Path, base: Baseline) -> list[str] | str:
     names = [Path(f).parent.name for f, st in base.changed("strategies").items()
              if st == "A" and f.endswith(".tsf.yaml") and "/archive/" not in f
              and re.search(r"origin:\s*formation", _read(root, f))]
-    if names:
-        return [f"- strategies made from formations: {', '.join(sorted(names)[:5])} → strategies/"]
+    refused = [l[2:] for l in _read(root, "results/formations/STRATEGIES.md").splitlines()
+               if l.startswith("- ") and "not written" in l]
+    if names or refused:
+        return [f"- strategies made from formations: {', '.join(sorted(names)[:5]) or 'none new'} → strategies/"
+                + (f"; {len(refused)} refused by the validator → results/formations/STRATEGIES.md" if refused else "")]
     if find_spec("tradelab.formations.to_strategy"):
         return QUIET + "strategies from formations"
     return NB + "strategies from formations (T-72)"

@@ -163,6 +163,13 @@ class ResearchWorker:
             widen_all(self.root, self.data)
         except Exception as e:                           # noqa: BLE001  never stops the research loop
             log.warning("formations widen: %s", e)
+        try:                                             # a formation with a good verdict: its strategy, by the
+            from ..formations.to_strategy import write_all   # Manager's recipe (owner, 2026-10-09)
+            made = write_all(self.root)
+            if made:
+                log.info("strategies from formations: %s", ", ".join(f"{k} -> {v}" for k, v in made.items()))
+        except Exception as e:                           # noqa: BLE001  never stops the research loop
+            log.warning("formations to strategies: %s", e)
 
     def _harvest(self, asleep: bool = False) -> None:
         try:

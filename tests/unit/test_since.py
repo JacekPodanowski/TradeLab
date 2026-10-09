@@ -78,7 +78,8 @@ def test_what_changed_since_the_last_run(tmp_path):
     assert "evolver: 1 search" in man and "1 refused" in man
     assert "old: pin ['v2'], prune ['v1']" in man
     assert "fresh" in man and "gone" not in man
-    assert "not built yet" in man and "T-64" in man and "T-72" in man
+    assert "not built yet" in man and "T-64" in man and "T-72" not in man       # the formation recipe (T-72) exists now
+    assert "strategies from formations" in man.split("nothing new")[1]
 
 
 def test_nothing_new_is_one_line(tmp_path):
