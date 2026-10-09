@@ -41,6 +41,20 @@ def test_prepare_queues_only_reports_with_strategies_or_formations(tmp_path):
     assert C.prepare(root, work, root / "data")["queued"] == []        # once
 
 
+def test_a_catalogue_is_split_into_jobs_of_eight_with_its_context(tmp_path):
+    root, work = _repo(tmp_path)
+    items = "".join(f"### {n} · Pattern {n}\n**Rules:** shape {n}\n\n" for n in range(1, 21))
+    (root / "research" / "inbox" / "free" / "chart-patterns.md").write_text(
+        "# chart-patterns\n## How to read this file\nthe evidence backbone\n\n## A · Reversals (20)\n\n" + items,
+        encoding="utf-8")
+    r = C.prepare(root, work, root / "data")
+    assert [j for j in r["queued"] if j.startswith("chart")] == ["chart-patterns__1", "chart-patterns__2", "chart-patterns__3"]
+    j2 = (work / "convert" / "chart-patterns__2.md").read_text(encoding="utf-8")
+    assert "the evidence backbone" in j2 and "### 9 · Pattern 9" in j2 and "### 16 · Pattern 16" in j2
+    assert "### 8 · Pattern 8" not in j2 and "### 17 ·" not in j2 and "catalogue of formations" in j2
+    assert C.original("chart-patterns__2") == "chart-patterns"
+
+
 def test_the_agent_works_through_the_jobs_then_exits(tmp_path, monkeypatch):
     _, work = _repo(tmp_path)
     (work / "convert").mkdir()
@@ -83,3 +97,16 @@ def test_the_sync_imports_a_converted_report_under_the_original(tmp_path):
     row = json.loads((root / "research" / "intake.jsonl").read_text().splitlines()[-1])
     assert row["source"] == "gold-ideas#1" and row["state"] == "imported"
     assert C.prepare(root, work, root / "data")["queued"] == []        # converted: not queued again
+
+
+def test_a_catalogue_parts_import_lands_under_the_original(tmp_path):
+    root, work = _repo(tmp_path)
+    (work / "results").mkdir()
+    (root / "research" / "inbox" / "free" / "chart-patterns.md").write_text("# chart-patterns\n### 9 · Pattern\n",
+                                                                           encoding="utf-8")
+    res = work / "results" / "convert-chart-patterns__2.md"
+    res.write_text("# convert-chart-patterns__2\n## 9 · FORMATION · Pattern\nNo file: too vague to code\n", encoding="utf-8")
+    os.utime(res, (time.time() - 60, time.time() - 60))
+    assert hv.sync(root, work, root / "data")["collected"] == ["convert-chart-patterns__2"]
+    assert not (root / "research" / "inbox" / "free" / "convert-chart-patterns__2.md").exists()
+    assert (root / "research" / "inbox" / "free" / "chart-patterns.md").read_text(encoding="utf-8").startswith("# chart-patterns")

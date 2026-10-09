@@ -586,7 +586,8 @@ def sync(root: Path, work: Path | None = None, data: Path | None = None, paused:
             continue                                     # still being written, or its agent still runs
         inbox.mkdir(parents=True, exist_ok=True)
         if converted:                                    # its drafts imported; the import lines go under the
-            orig = tid[len(CONVERT):]                    # original report, which stays whole
+            orig = tid[len(CONVERT):].split("__")[0]     # original report, which stays whole (a catalogue's
+            #                                              part <id>__<k> belongs to <id>: research/convert.py)
             text = r.read_text(encoding="utf-8", errors="replace")
             try:
                 sect = intake.section(intake.take(root, work, orig, text, data_dir))

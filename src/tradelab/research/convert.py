@@ -5,8 +5,10 @@ draft file is imported and tested by the Lab by itself. This converts the backlo
 
 1. `prepare(root, work)` (the Lab's side, `tradelab research harvester convert`): every inbox report with a STRATEGY
    or FORMATION item gets a job `WebHarvester/convert/<id>.md`: the instructions and the report (its TradeLab
-   sections cut off). Reports without such items (brokers, costs, tools) get none. A report converted before is
-   skipped.
+   sections cut off). A catalogue (items as `### n · title`, e.g. chart-patterns-part1 with ~45 patterns; owner,
+   2026-10-09: "those 2 have around 100 formations") is split into jobs of CHUNK items, `<id>__<k>`, each with the
+   report's text before its first item as context. Reports without such items (brokers, costs, tools) get none. A
+   job converted before is skipped.
 2. `run(work)` (the agents' side, a one-shot container: `docker compose run --rm harvester python -m
    tradelab.research.convert /work`): one OpenCode agent per job, one at a time (Big Pickle, at most
    JOB_LIMIT_S, one retry), told to write each item's draft file, check it with tools/check_draft.py, and list the
@@ -32,6 +34,9 @@ PREFIX = "convert-"
 JOB_LIMIT_S = 45 * 60
 MAX_TRIES = 2
 KINDS = re.compile(r"^##\s*\d+\s*·\s*(STRATEGY|FORMATION)\b", re.M)
+CATALOGUE = re.compile(r"^###\s*(\d+)\s*·\s*\S", re.M)       # a catalogue's items: `### 12 · Cup with handle`
+CHUNK = 8                                                    # catalogue items per job (one job < JOB_LIMIT_S)
+SEP = "__"                                                   # <report id>__<k>: one job of a split catalogue
 CUT = re.compile(r"^## TradeLab (draft check|import)\s*$", re.M)
 
 PROMPT = ("Read convert/{id}.md in this folder and do exactly what it says: write a draft file for each STRATEGY "
@@ -39,12 +44,15 @@ PROMPT = ("Read convert/{id}.md in this folder and do exactly what it says: writ
           "tools/check_draft.py, then write results/convert-{id}.md listing the files. Do not search the web. Then stop.")
 
 
-def _job(tid: str, report: str) -> str:
+def _job(tid: str, report: str, catalogue: bool = False) -> str:
+    cat = ("This part of the report is a **catalogue of formations**: every `### <n> · <title>` entry is a FORMATION "
+           "item (n is its number). Write a `formations/<id>.yaml` for each one exact enough to code; in your result "
+           "use `## <n> · FORMATION · <title>` with the same n.") if catalogue else ""
     return "\n".join([
         f"# Convert the earlier result `{tid}` into draft files", "",
         "TradeLab now imports and backtests every draft file by itself (brief/how.md). This report was written before "
         "that, so its STRATEGY and FORMATION items have no files yet. **Do not search the web**: work only from the "
-        "report below and brief/how.md.", "",
+        "report below and brief/how.md.", "", *([cat, ""] if cat else []),
         "1. For every STRATEGY and FORMATION item whose **Rules** are exact enough to code with the vocabulary in "
         "brief/how.md, write its draft file: `strategies/<family>/v1.tsf.yaml` or `formations/<id>.yaml`. Code the "
         "Rules **as written** (side, level, session, timeframe, symbols); every number worth testing a param, the stop "
@@ -66,7 +74,24 @@ def _job(tid: str, report: str) -> str:
 
 
 def convertible(text: str) -> bool:
-    return bool(KINDS.search(text))
+    return bool(KINDS.search(text) or CATALOGUE.search(text))
+
+
+def chunks(report: str, size: int = CHUNK) -> list[str]:
+    """A catalogue cut into parts of `size` items, each part the report's text before its first item (the context)
+    plus its items. [] when the report isn't a catalogue."""
+    starts = [m.start() for m in CATALOGUE.finditer(report)]
+    if not starts or KINDS.search(report):
+        return []
+    head = report[:starts[0]]
+    ends = starts[1:] + [len(report)]
+    items = [report[a:b] for a, b in zip(starts, ends)]
+    return [head.rstrip() + "\n\n" + "".join(items[i:i + size]) for i in range(0, len(items), size)]
+
+
+def original(tid: str) -> str:
+    """The inbox report a converted result belongs to (a catalogue's part `<id>__<k>` -> `<id>`)."""
+    return tid.split(SEP)[0]
 
 
 def prepare(root: Path, work: Path, data: Path | None = None) -> dict:
@@ -78,7 +103,7 @@ def prepare(root: Path, work: Path, data: Path | None = None) -> dict:
     queued, skipped = [], []
     for p in sorted(inbox.glob("*.md")) if inbox.is_dir() else []:
         tid = p.stem
-        if tid.startswith(PREFIX) or tid in done or (work / DIR / f"{tid}.md").exists():
+        if tid.startswith(PREFIX):
             skipped.append(tid)
             continue
         text = p.read_text(encoding="utf-8", errors="replace")
@@ -87,8 +112,14 @@ def prepare(root: Path, work: Path, data: Path | None = None) -> dict:
         if not convertible(report):
             skipped.append(tid)
             continue
-        (work / DIR / f"{tid}.md").write_text(_job(tid, report), encoding="utf-8")
-        queued.append(tid)
+        parts = chunks(report)
+        jobs = [(f"{tid}{SEP}{k}", part, True) for k, part in enumerate(parts, 1)] if parts else [(tid, report, False)]
+        for jid, body, cat in jobs:
+            if jid in done or (work / DIR / f"{jid}.md").exists() or (work / DIR / "failed" / f"{jid}.md").exists():
+                skipped.append(jid)
+                continue
+            (work / DIR / f"{jid}.md").write_text(_job(jid, body, cat), encoding="utf-8")
+            queued.append(jid)
     return {"queued": queued, "skipped": skipped}
 
 
