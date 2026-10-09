@@ -83,3 +83,5 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-09 · **xauusd_m1_sweep_reclaim** · rejected; 8,112 events; excess -0.00 R; as a trade -0.34R after costs on 13,909
 - 2026-10-09 · **island_reversal_bottom** · superseded by island_reversal_bottom_wide (the same claim on more data: needs_more_data); 4 events; excess +0.94 R
 - 2026-10-09 · **island_reversal_top** · superseded by island_reversal_top_wide (the same claim on more data: needs_more_data); 6 events; excess +0.04 R
+- 2026-10-09 · **tokyo_magic_candle_break_usdjpy** · rejected; 3,326 events; excess -0.02 R; as a trade -0.97R after costs on 7,653
+- 2026-10-09 · **tokyo_open_range_break_usdjpy** · rejected; 170 events; excess -0.20 R; as a trade -0.23R after costs on 244

@@ -3,10 +3,8 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- strategy **elder_impulse**: 3Y -0.103R/tr on 344 (not above +0.02: no edge now), 10Y -84.1R (-0.08R/tr) on 1017: none overall
-- strategy **eurusd_stoch_trend**: 3Y -0.10R/tr ±0.08 on 191: loses now, the interval is below 0
-- formation **island_reversal_bottom**: superseded by island_reversal_bottom_wide (the same claim on more data: needs_more_data); 4 events; excess +0.94 R
-- formation **island_reversal_top**: superseded by island_reversal_top_wide (the same claim on more data: needs_more_data); 6 events; excess +0.04 R
+- formation **tokyo_magic_candle_break_usdjpy**: rejected; 3,326 events; excess -0.02 R; as a trade -0.97R after costs on 7,653
+- formation **tokyo_open_range_break_usdjpy**: rejected; 170 events; excess -0.20 R; as a trade -0.23R after costs on 244
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-09 · **xagusd_three_high_fade** · 3Y -0.31R/tr ±0.02 on 2519: loses now, the interval is below 0
@@ -53,6 +51,8 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - formation: 2026-10-09 · **triple_top** · harvested draft coded wrong: `close < sr.support` / `close > sr.resistance` is never true (sr_levels' support is always below the close, resistance above), 0 events in 10 years; the Manager codes the chart patterns now
 - formation: 2026-10-09 · **triple_bottom** · harvested draft coded wrong: `close < sr.support` / `close > sr.resistance` is never true (sr_levels' support is always below the close, resistance above), 0 events in 10 years; the Manager codes the chart patterns now
 - formation: 2026-10-09 · **trend_crash_rebound** · superseded by trend_crash_rebound_wide (the same claim on more data: needs_more_data); 71 events; excess +0.09 R
+- formation: 2026-10-09 · **tokyo_open_range_break_usdjpy** · rejected; 170 events; excess -0.20 R; as a trade -0.23R after costs on 244
+- formation: 2026-10-09 · **tokyo_magic_candle_break_usdjpy** · rejected; 3,326 events; excess -0.02 R; as a trade -0.97R after costs on 7,653
 - formation: 2026-10-09 · **td9_setup_reversal** · rejected; 3,725 events; excess +0.00 R; as a trade -0.09R after costs on 3,964
 - formation: 2026-10-09 · **pwh_pwl_sweep_reversal_eurusd** · superseded by pwh_pwl_sweep_reversal_eurusd_wide (the same claim on more data: needs_more_data); 619 events; excess +0.07 R; as a trade -0.04R after costs on 1,201
 - formation: 2026-10-09 · **nas100_turn_of_month_wide** · rejected; 1,541 events; excess +0.05 R; as a trade -0.01R after costs on 1,558

@@ -1,10 +1,10 @@
-# FAMILY index_orb | GENERAL | versions 2/10
+# FAMILY index_orb | GENERAL | versions 1/10
 [GENERAL] Works on: NAS100, US30. After the first 5-minute bar of the New York cash session, enter in the direction of that bar (bullish -> long, bearish -> short). Stop beyond the opposite end of the bar, target 10R, otherwise exit at the close. Based on Zarattini, Barbon & Aziz (2023). v2: no trad
 
 ## LINEAGE (live)
 |variant|st|N|WR|E|CI|PF|DD|E30|v|
-|index_orb@v1|★|3|0|-0.94|-1.27..-0.61|0.0|-2.8|-|n<100|
-|index_orb@v2|◆|1|0|-1.07|-|0.0|-1.1|-|n<100|
+|index_orb@v1|✕|3|0|-0.94|-1.27..-0.61|0.0|-2.8|-|n<100|
+|index_orb@v2|★|1|0|-1.07|-|0.0|-1.1|-|n<100|
 
 ## TRACKS (live, by E)
 |variant|track|N|E|CI|v|

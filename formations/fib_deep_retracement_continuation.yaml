@@ -1,0 +1,76 @@
+# Harvested from fibonacci-swing-retracement-levels#1 by the free research agents (2026-10-09); imported untested (T-64).
+formation: '1'
+id: fib_deep_retracement_continuation
+name: Deep Fibonacci retracement (61.8%-78.6%) continuation
+kind: continuation
+source:
+  type: practitioner
+  ref: 'MikeLuvsCake, Does an OTE retracement entry have an edge? (TradingView OTE indicator ported to Python; 2026) and FXGlory,
+    Fibonacci Trading Strategy Forex: 5 Setups Backtested (2026)'
+  link: https://github.com/MikeLuvsCake/ote-retracement-backtest
+  summary: 'After an impulse leg, price pulls back into the 61.8%-78.6% retracement of that leg; the trade is taken in the
+    direction of the impulse. OTE version: 5y of 4H bars on NQ, S&P 500, gold (XAUUSD), EURUSD, entries at 61.8% or 78.6%
+    (18-bar pivot swing), costs on every trade, stop-first on ambiguous bars, random-timing baseline. Deep-continuation version
+    (FXGlory): 6 FX majors on H1 with 4H swing detection, 61.8%-78.6% zone.
+
+    '
+  harvest: fibonacci-swing-retracement-levels#1
+description: 'An impulse swing (pivot high/low over $pivot bars) followed by a pullback to the $fib retracement of that swing;
+  the formation completes on the bar that dips into the zone and closes back in the impulse''s direction.
+
+  '
+market:
+  symbols:
+  - XAUUSD
+  - EURUSD
+  - GBPUSD
+  - USDJPY
+  - NAS100
+  - US500
+  timeframes:
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+params:
+  fib: 0.618
+  pivot: 18
+indicators:
+  st:
+    fn: structure
+  atr:
+    fn: atr
+    length: 14
+detect:
+  long: st.last_high > st.last_low and low <= st.last_high - $fib * (st.last_high - st.last_low) and cross_above(close, st.last_high
+    - $fib * (st.last_high - st.last_low))
+  short: st.last_high > st.last_low and high >= st.last_low + $fib * (st.last_high - st.last_low) and cross_below(close, st.last_low
+    + $fib * (st.last_high - st.last_low))
+claim:
+  horizon_bars: 12
+  direction: with
+  move_atr: 1.0
+status: rejected
+results:
+  tested: '2026-10-09'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 4353
+  excess_r: 0.001
+  ci: [-0.024, 0.027]
+  p: 0.94297
+  q: 1.0
+  hit: 0.495
+  baseline_hit: 0.494
+  backtest:
+    trades: 6560
+    e_r: -0.06
+    ci: [-0.083, -0.038]
+    pf: 0.88
+    total_r: -396.8
+    cost_atr: 0.059
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.00 R, 90% CI top +0.03 < 0.1; as a trade -0.06R after costs on 6560'
+  report: results/formations/fib_deep_retracement_continuation.md

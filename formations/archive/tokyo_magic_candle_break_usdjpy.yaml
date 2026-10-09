@@ -1,0 +1,67 @@
+# Harvested from london-tokyo-open-breakout-fx#4 by the free research agents (2026-10-09); imported untested (T-64).
+formation: '1'
+id: tokyo_magic_candle_break_usdjpy
+name: Tokyo bank-settlement magic-candle breakout (USDJPY)
+kind: breakout
+source:
+  type: practitioner
+  ref: humayunmha, Liquidity Sweep Breakout - LSB (TradingView, 2025)
+  link: https://www.tradingview.com/script/MN4tJCT5-Liquidity-Sweep-Breakout-LSB/
+  summary: 'Claim: Japanese banks settle daily 09:50-10:10 JST (00:50-01:10 UTC); the 09:54 JST candle sets the day''s tone
+    for USDJPY. A clean break of that candle''s range after the first confirmation at 10:30 JST (01:30 UTC) continues. No
+    performance figures given.
+
+    '
+  harvest: london-tokyo-open-breakout-fx#4
+description: 'The first close outside the 00:54-00:57 UTC (09:54-09:57 JST) reference candle''s range, looked for from 01:30
+  UTC to 03:30 UTC (the strategy''s 10:30-12:30 JST checkpoint window).
+
+  '
+market:
+  symbols:
+  - USDJPY
+  timeframes:
+  - M1
+session:
+  timezone: UTC
+  windows:
+  - - 01:30
+    - 03:30
+params: {}
+indicators:
+  mgc:
+    fn: session_range
+    start: 00:54
+    end: 00:57
+detect:
+  long: cross_above(close, mgc.high)
+  short: cross_below(close, mgc.low)
+claim:
+  horizon_bars: 60
+  direction: with
+  move_atr: 1.5
+status: rejected
+results:
+  tested: '2026-10-09'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 3326
+  excess_r: -0.022
+  ci: [-0.057, 0.014]
+  p: 0.3133
+  q: 0.6817
+  hit: 0.397
+  baseline_hit: 0.406
+  warnings: ['horizon 60 bars is 60 bars of the M1 ATR on M1 (> 50): a higher timeframe, a daily ATR or a shorter
+      horizon']
+  backtest:
+    trades: 7653
+    e_r: -0.966
+    ci: [-0.994, -0.938]
+    pf: 0.16
+    total_r: -7392.3
+    cost_atr: 1.013
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.02 R, 90% CI top +0.01 < 0.1; as a trade -0.97R after costs on 7653'
+  report: results/formations/tokyo_magic_candle_break_usdjpy.md

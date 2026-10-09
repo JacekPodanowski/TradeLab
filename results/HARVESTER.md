@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** running `london-tokyo-open-breakout-fx` since 2026-10-09T16:09:14Z
+**Agent:** running `volatility-regime-gate-for-breakouts` since 2026-10-09T16:26:15Z
 
 | topic | state |
 |---|---|
@@ -10,9 +10,9 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `slow-fx-carry-trend-gold-swing-rules` | result in research/inbox/free/slow-fx-carry-trend-gold-swing-rules.md (2026-10-07) |
 | `nasdaq-open-slippage-evidence` | result in research/inbox/free/nasdaq-open-slippage-evidence.md (2026-10-07) |
 | `placebo-and-edge-or-luck-tests-in-practice` | result in research/inbox/free/placebo-and-edge-or-luck-tests-in-practice.md (2026-10-07) |
-| `london-tokyo-open-breakout-fx` | running |
-| `fibonacci-swing-retracement-levels` | queued |
-| `volatility-regime-gate-for-breakouts` | queued |
+| `london-tokyo-open-breakout-fx` | result in research/inbox/free/london-tokyo-open-breakout-fx.md (2026-10-09) · 10 searches of about 10 |
+| `fibonacci-swing-retracement-levels` | result in research/inbox/free/fibonacci-swing-retracement-levels.md (2026-10-09) · 5 searches of about 10 |
+| `volatility-regime-gate-for-breakouts` | running |
 | `tv-index-opening-range-scripts` | queued |
 | `tv-xauusd-h4-trend-scripts` | queued |
 | `explore-20261007-1813` | result in research/inbox/free/explore-20261007-1813.md (2026-10-07) |
@@ -27,6 +27,9 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-10-09 | `formations/fib_deep_retracement_continuation.yaml` | fibonacci-swing-retracement-levels#1 | testing |
+| 2026-10-09 | `tokyo_magic_candle_break_usdjpy` |  | archived: rejected; 3,326 events; excess -0.02 R; as a trade -0.97R after costs on 7,653 |
+| 2026-10-09 | `tokyo_open_range_break_usdjpy` |  | archived: rejected; 170 events; excess -0.20 R; as a trade -0.23R after costs on 244 |
 | 2026-10-09 | `strategies/xagusd_h1_ema_cross/v1.tsf.yaml` | slow-fx-carry-trend-gold-swing-rules#2 | testing |
 | 2026-10-09 | `strategies/xauusd_h4_donchian/v1.tsf.yaml` | slow-fx-carry-trend-gold-swing-rules#1 | testing |
 | 2026-10-09 | `eurusd_stoch_trend` | quantconnect-strategy-library-fx-gold-indices#1 | archived: 3Y -0.10R/tr ±0.08 on 191: loses now, the interval is below 0 |
@@ -44,6 +47,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-09 | `h_btc_expiry_reversal` |  | archived: rejected; 2,556 events; excess +0.01 R; as a trade -0.55R after costs on 2,524 |
 | 2026-10-09 | `btc_expiry_reversal` |  | archived: rejected; 1,122 events; excess +0.06 R; as a trade -0.46R after costs on 1,122 |
 | 2026-10-09 | `strategies/ichimoku_kijun_cross/v1.tsf.yaml` | explore-20261007-1707#1 | testing |
-| 2026-10-09 | `xagusd_three_high_fade` | explore-20261007-1639#3 | archived: 3Y -0.31R/tr ±0.02 on 2519: loses now, the interval is below 0 |
-| 2026-10-09 | `liquidity_sweep_bos` |  | archived: superseded by liquidity_sweep_bos_wide (the same claim on more data: rejected);  |
-| 2026-10-09 | `strategies/opening_range_breakout/v1.tsf.yaml` | explore-20261007-1544#1 | testing |
