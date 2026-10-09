@@ -52,7 +52,8 @@ developer:                         # the Inventor's helping hand: one marked tas
   model: opus                      # Claude Opus (currently Opus 5.5)
   effort: medium
   routine: "7 3 * * *"             # a claude.ai routine at 03:07 UTC: after the Inventor's 00:07, before the Manager's 06:07
-  routine_name: "TradeLab Developer" # switched on by the owner on the nights the plan's usage is free (off otherwise)
+  routine_name: "TradeLab Developer" # https://claude.ai/code/routines/trig_01U5gjdLJRBJCeJhULK4f1SZ (effort: set on the routine page);
+                                   # switched on by the owner on the nights the plan's usage is free (off otherwise)
   max_runs_per_day: 1
   lands_on: main
   tasks_per_run: 1                 # the top of PLAN.md -> For the Developer (the Inventor ranks it); empty: the first free Opus task in TODO.md
