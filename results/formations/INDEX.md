@@ -1,6 +1,6 @@
 # Formations: the Formationer's verdicts
 
-needs_more_data 9 · testing 5 · rejected 3 · untested 9
+needs_more_data 10 · rejected 3 · untested 15
 
 Excess = the claim's trade in R before costs vs the same trade on random bars at the same hour and volatility (study 3; a value marked ATR is from an older study, waiting for its re-test); q = Benjamini-Hochberg over every test ever run. Backtest = the claim as a trade after costs (a screen unless the excess passed FDR). Rules: src/tradelab/formations/run.py.
 
@@ -14,21 +14,23 @@ Excess = the claim's trade in R before costs vs the same trade on random bars at
 | [cp_symmetrical_triangle](cp_symmetrical_triangle.md) | needs_more_data | 132 | -0.028 R | [-0.177, +0.122] | 1.0000 | -0.109R | inconclusive: excess -0.03 R, q 1.000; as a trade -0.11R after costs on 136 |
 | [cp_falling_wedge](cp_falling_wedge.md) | needs_more_data | 42 | +0.020 R | [-0.245, +0.285] | - | - | 42 events < 100 |
 | [trend_crash_rebound_wide](trend_crash_rebound_wide.md) | needs_more_data | 144 | -0.002 R | [-0.152, +0.147] | 0.9972 | +0.054R | inconclusive: excess -0.00 R, q 0.997; as a trade +0.05R after costs on 337 |
+| [cp_falling_wedge_wide](cp_falling_wedge_wide.md) | needs_more_data | - | - | - | - | - | EvidenceError: decide.climb_better: unknown method 'climb_better' (known: any, bh, bootstrap_better, ci, drawdown, dsr, effect, flip, floor, folds, halving, mean, neighbours, online_fdr, oos, paired, pbo, ratio, sequential) |
 | [island_reversal_bottom_wide](island_reversal_bottom_wide.md) | needs_more_data | - | - | - | - | - | AttributeError: 'NoneType' object has no attribute 'get' |
-| cp_falling_wedge_wide | testing | - | - | - | - | - |  |
-| cp_rising_wedge_wide | testing | - | - | - | - | - |  |
-| cp_symmetrical_triangle_wide | testing | - | - | - | - | - |  |
-| cp_three_rising_valleys | testing | - | - | - | - | - |  |
-| cp_triple_bottom | testing | - | - | - | - | - |  |
 | [cp_head_and_shoulders_bottom_wide](cp_head_and_shoulders_bottom_wide.md) | rejected | 605 | +0.067 R | [-0.003, +0.137] | 0.4514 | -0.116R | doesn't pay: excess +0.07 R (q 0.451), but as a trade -0.12R after costs, 90% CI top -0.05 < 0 on 665 |
 | [cp_three_falling_peaks](cp_three_falling_peaks.md) | rejected | 979 | -0.040 R | [-0.094, +0.013] | 0.5834 | -0.170R | no edge: excess -0.04 R, 90% CI top +0.01 < 0.1; as a trade -0.17R after costs on 1240 |
 | [cp_three_bar_reversal](cp_three_bar_reversal.md) | rejected | 13597 | -0.001 R | [-0.016, +0.015] | - | -0.103R | no edge: excess -0.00 R, 90% CI top +0.01 < 0.1; as a trade -0.10R after costs on 20051 |
+| cp_rising_wedge_wide | untested | - | - | - | - | - |  |
+| cp_symmetrical_triangle_wide | untested | - | - | - | - | - |  |
+| cp_three_rising_valleys | untested | - | - | - | - | - |  |
+| cp_triple_bottom | untested | - | - | - | - | - |  |
 | cp_triple_top | untested | - | - | - | - | - |  |
 | cp_two_tall_bars | untested | - | - | - | - | - |  |
 | cp_vertical_run_down | untested | - | - | - | - | - |  |
 | cp_vertical_run_up | untested | - | - | - | - | - |  |
 | intraday_dip_recovery | untested | - | - | - | - | - |  |
+| last_half_hour_overnight_reversal | untested | - | - | - | - | - |  |
 | nas100_turn_of_month_wide | untested | - | - | - | - | - |  |
+| overnight_gap_last_half_hour_continuation | untested | - | - | - | - | - |  |
 | session_open_fade | untested | - | - | - | - | - |  |
 | xauusd_friday_anomaly | untested | - | - | - | - | - |  |
 | xauusd_fvg_h1_trend | untested | - | - | - | - | - |  |

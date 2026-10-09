@@ -31,4 +31,7 @@ claim: {horizon: 1d, direction: with, move_atr: 1.0}
 evolution:
   tune:
     tol: {role: entry, min: 0.25, max: 1.0, step: 0.25}
-status: testing
+status: needs_more_data
+results: {tested: '2026-10-09', study_v: 4, error: 'EvidenceError: decide.climb_better: unknown method ''climb_better''
+    (known: any, bh, bootstrap_better, ci, drawdown, dsr, effect, flip, floor, folds, halving, mean, neighbours,
+    online_fdr, oos, paired, pbo, ratio, sequential)', report: results/formations/cp_falling_wedge_wide.md}
