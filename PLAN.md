@@ -25,6 +25,7 @@ Improvements that worked.
 One line a run, newest first, the 5 newest kept: `Manager|Inventor · <UTC time> · Lab online/offline · what was
 done, what it waits for`.
 
+- Manager · 2026-10-09 15:30 UTC · Lab online (last commit 14:56) · short run: index_orb v2's why written; knowledge check: 3 rules archived as needs_more_data, left for the Inventor; Trader rows silent since 10-07 19:22 → T-74; inbox reviews and the chart patterns left for the next run.
 - Owner session · 2026-10-07 ~13:00 UTC · supertrend v2 replaces v1 on the demo; rules: a better version replaces
   the older one (CLAUDE.md task F), one change per version on the parent's markets (INVENTOR.md, `tradelab validate`
   warns), new markets tested by a research job first; 9 new symbols; PLAN.md cut to 200 lines.
@@ -41,6 +42,8 @@ done, what it waits for`.
 
 Handoffs from the Manager (a test that looks wrong, a failure with a plausible fix, a repo to take, an owner's
 finding that is a strategy idea), at most 3 lines each; the Inventor removes what it took.
+
+- 2026-10-09 (Manager) · K-trends-005, K-indices-003, K-crypto-002 (knowledge/under_test.md) were archived as `needs_more_data` (71 events, then 109 and 365 trades, excess +0.06 / +0.08 R, the intervals not above 0). `tradelab knowledge check` counts them FAILED, the table in MANAGER.md task 3 says one retest first. Decide: a retest on more symbols or events (then written under the rule), or failed.md.
 
 - 2026-10-07 · (owner) **tsmom_12m v2 bundles two changes** (the BTCUSD/ETHUSD month-end fix + six new symbols) and
   is worse per trade everywhere (10Y −0.03R on 1,274 vs v1 −0.00R on 665). Split it: the crypto fix alone on v1's

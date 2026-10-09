@@ -16,7 +16,7 @@ the entry when it switches versions; the Inventor reads this section before it e
 #### index_orb v2 over v1 · 2026-10-09
 - **What changed:** filters.orb_range: none → orb.size >= $min_range_atr * atr_d (0.08)
 - **Before → after (R a trade, after costs):** 3Y +0.12 ±0.16 → +0.13 ±0.16; 5Y +0.14 ±0.12 → +0.15 ±0.12; 10Y +0.15 ±0.09 on 1,687 trades → +0.16 ±0.09 on 1,676 (10Y total +252.5R → +260.6R). Placebo p 0.012 (5Y) / 0.001 (10Y); at 3× slippage 5Y +89.9R, 10Y +109.3R.
-- **Why it worked:** TODO (Manager)
+- **Why it worked:** the filter removes the narrowest opening ranges (under 0.08 of the day's ATR), where a breakout is most often noise and slippage costs the most (the Inventor's reading, review.md 2026-10-07). The analyzer's totals show what it cut: the 10Y total rose by 8.1R (+252.5R → +260.6R) with 11 trades fewer. **Lesson:** a minimum-size filter on the opening range helps index_orb; the next filter must pass the same placebo and 3× slippage tests.
 - **Built by:** lab; switched by the Lab, by the rule (CLAUDE.md task F), 2026-10-09.
 
 #### supertrend_ema200_trend v2 over v1 · 2026-10-07
