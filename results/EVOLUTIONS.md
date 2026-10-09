@@ -2,7 +2,14 @@
 
 The evolver's climb (T-69, docs/EVOLUTION.md §4): from a family's best version, every round tries each tune param one step down and up and each optional filter on or off on **train**, keeps the steps better than the current best (total and R a trade higher, 80-125% of its trades, the gain >= 1 standard error, >= 60% of the years), combines them, and the round's best is evolution e<k>. **Check** (the last 36 months before the holdout) is read once, after the chain: the pick is the latest evolution at least the base's total and R a trade there, on >= 100 trades. Hints = how far the round's starting trades went (MFE, from the backtest's own record): the why of a change, never its judge.
 
-**Now:** C-0154 nas100_monday_ny_long@v1 (3Y +89.6R on 310, 5Y +134.2R on 514), stage variants, e0 after 2 round(s); each round's numbers below once it ends.
+## nas100_monday_ny_long: C-0154 from nas100_monday_ny_long@v1 · 2026-10-09 · **nothing**
+
+no evolution: no step better on train, at full and half steps. Qualified by 3Y +89.6R on 310, 5Y +134.2R on 514; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 12 backtests (2 from backfill cells), 0.01 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | - | -168.3R (-0.236R/tr, 712) | - | 2 | 0 | losers at +1R first 23%, winners' MFE 4.85R, TP 0%, stops back +1R 36% | no |
+| 2 (½ step) | e1 | - | -168.3R (-0.236R/tr, 712) | - | 2 | 0 | losers at +1R first 23%, winners' MFE 4.85R, TP 0%, stops back +1R 36% | no |
 
 ## rsi_trend_pullback: C-0153 from rsi_trend_pullback@v1 · 2026-10-09 · **nothing**
 
@@ -107,12 +114,3 @@ no evolution: no step better on train, at full and half steps. Qualified by 10Y 
 |---|---|---|---|---|---|---|---|---|
 | 1 | e1 | - | -10.1R (-0.048R/tr, 211) | - | 7 | 0 | losers at +1R first 26%, winners' MFE 1.98R, TP 32%, stops back +1R 28% | no |
 | 2 (½ step) | e1 | - | -10.1R (-0.048R/tr, 211) | - | 4 | 0 | losers at +1R first 26%, winners' MFE 1.98R, TP 32%, stops back +1R 28% | no |
-
-## xauusd_h4_donchian: C-0142 from xauusd_h4_donchian@v1 · 2026-10-09 · **nothing**
-
-no evolution: no step better on train, at full and half steps. Qualified by 10Y +40.7R on 291; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 14 backtests (0 from backfill cells), 0.01 h.
-
-| round | e | change | train before | train after | tried | better | hints (before) | kept |
-|---|---|---|---|---|---|---|---|---|
-| 1 | e1 | - | -10.8R (-0.058R/tr, 188) | - | 9 | 0 | losers at +1R first 29%, winners' MFE 1.98R, TP 35%, stops back +1R 30% | no |
-| 2 (½ step) | e1 | - | -10.8R (-0.058R/tr, 188) | - | 4 | 0 | losers at +1R first 29%, winners' MFE 1.98R, TP 35%, stops back +1R 30% | no |

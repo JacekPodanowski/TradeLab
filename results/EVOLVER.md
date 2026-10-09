@@ -3,7 +3,7 @@
 Written by the research worker after each evolver step (T-43), from data/evolver/ (docs/EVOLUTION.md). The chains themselves, round by round: results/EVOLUTIONS.md.
 
 - **waits:** no
-- **climbing:** C-0154 nas100_monday_ny_long@v1, stage variants, e0, round 2, since 2026-10-09T22:41, 8 backtests (2 from backfill cells), 4 queued
+- **climbing:** nothing
 
 ## Last search per family
 
@@ -31,6 +31,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 | london_breakout>GBPUSD | london_breakout@v1>GBPUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T17:51 | refused | 0.10 | 28 | 0 | no finding: best +trend_h1_l: d +0.07R < 0.10 p=0.0471 (45 tried in the family) |
 | london_breakout_au | london_breakout_au@v1 · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 | 2026-10-06T17:25 | refused | 0.00 | 58 | 0 | no finding: best +adx_min: d +0.05R < 0.10 p=0.0251 (67 tried in the family) |
 | nas100_midday_long | nas100_midday_long@v1 · costs_v3 · climb1 | 2026-10-09T20:06 | nothing | 0.00 | 10 | 2 | no evolution: no step better on train, at full and half steps |
+| nas100_monday_ny_long | nas100_monday_ny_long@v1 · costs_v3 · climb1 | 2026-10-09T22:42 | nothing | 0.01 | 12 | 2 | no evolution: no step better on train, at full and half steps |
 | nas100_orb30_break | nas100_orb30_break@v1 · costs_v3 · climb1 | 2026-10-09T20:04 | nothing | 0.02 | 27 | 1 | no evolution holds on check: at least the base's total and R a trade there |
 | nas100_orb_retrace | nas100_orb_retrace@v1 · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 | 2026-10-06T17:25 | refused | 0.00 | 22 | 0 | no finding: best break_frac 0.25→0.0: p 0.136 > level 6.92e-05 (LORD++ test 30, 0 earlier discoveries) (30 tried in the family) |
 | nas100_overnight_drift | nas100_overnight_drift@v1 · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 | 2026-10-06T17:25 | refused | 0.00 | 10 | 0 | no finding: best sl_atr 1.0→0.5: d +0.00R < 0.10 p=0.395 (12 tried in the family) |
@@ -74,7 +75,6 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 
 ## Last 30 events
 
-- 2026-10-09T17:12 REFUSED xauusd_h4_breakout_ema variant=xauusd_h4_breakout_ema@v1 search=S-0139: no finding: best sl_atr 2.0→1.75: d +0.01R < 0.10 p=0.457 (15 tried in the family)
 - 2026-10-09T19:48 SEARCH index_orb variant=index_orb@v2 search=C-0140: climb (10Y +259.9R on 1676): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
 - 2026-10-09T19:50 REFUSED index_orb variant=index_orb@v2 search=C-0140: no evolution: no step better on train, at full and half steps
 - 2026-10-09T19:50 SEARCH supertrend_ema200_trend variant=supertrend_ema200_trend@v2 search=C-0141: climb (10Y +125.7R on 1312): train 2016-04-01..2023-04-01, check ..2026-04-01, 4 tracks
@@ -104,3 +104,4 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 - 2026-10-09T20:16 SEARCH rsi_trend_pullback variant=rsi_trend_pullback@v1 search=C-0153: climb (3Y +64.0R on 1517, 5Y +45.5R on 2386): train 2016-04-01..2023-04-01, check ..2026-04-01, 12 tracks
 - 2026-10-09T20:21 REFUSED rsi_trend_pullback variant=rsi_trend_pullback@v1 search=C-0153: no evolution: no step better on train, at full and half steps
 - 2026-10-09T22:41 SEARCH nas100_monday_ny_long variant=nas100_monday_ny_long@v1 search=C-0154: climb (3Y +89.6R on 310, 5Y +134.2R on 514): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
+- 2026-10-09T22:42 REFUSED nas100_monday_ny_long variant=nas100_monday_ny_long@v1 search=C-0154: no evolution: no step better on train, at full and half steps
