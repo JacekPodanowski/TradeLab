@@ -171,6 +171,8 @@ def test_expressions_use_known_functions(path):
     for e in exprs:
         assert e.count("(") == e.count(")"), f"unbalanced parentheses: {e!r}"
         for fn in re.findall(r"([a-z_][a-z0-9_.]*)\s*\(", e):
+            if fn in ("and", "or", "not"):                # the boolean operators are not calls
+                continue
             assert fn in FUNCTIONS or fn.startswith("py."), f"E_EXPR: unknown function {fn!r} in {e!r}"
 
 

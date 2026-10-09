@@ -8,7 +8,7 @@ meta:
   created: '2026-10-09'
   scope:
     type: general
-  description: '[GENERAL] Tenkan/Kijun = Donchian(9)/(26) midpoints; cloud = 26-bar-lagged max/min of (tenkan+kijun)/2 and
+  description: '[GENERAL] Works on: XAUUSD, NAS100, US500. Tenkan/Kijun = Donchian(9)/(26) midpoints; cloud = 26-bar-lagged max/min of (tenkan+kijun)/2 and
     Donchian(52); TK cross beyond the cloud with the D1 SMA(200). Sources: Deng et al. 2021 IJFE (OOS fails on FX); Liberated
     Stock Trader 15,024 trades.'
   tags:
