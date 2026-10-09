@@ -37,7 +37,9 @@ results/
 ├── REVIEW.md             only the things that need a decision (agent or you)
 ├── HEALTH.md             uptime, sleep gaps, reconnects, errors grouped
 ├── BACKFILL.md           the research worker: the backfill grid (+ after a cost model change: old costs beside new)
-├── EVOLVER.md            the research worker, after each evolver step: searches, events, OOS folds (T-43)
+├── EVOLVER.md            the research worker, after each evolver step: what it waits for, the chain in progress, each family's last chain, events (T-43)
+├── EVOLUTIONS.md         every finished climb chain: a row per round (change, train before → after, MFE hints, kept), the check, the pick (T-69)
+├── evolutions/           each chain's evolutions as <family>_v<N>_e<k>.tsf.yaml, for reading only (never loaded)
 ├── LAB.md                lab-sync: the code each Lab worker runs, git switches, CPU (GITHUB.md §5)
 ├── SINCE.md              lab-sync, every few minutes (research/since.py): per agent (Manager, Inventor) what changed since its last
 │                         `manager:` / `inventor:` commit (PLAN.md → Last runs as the fallback), the decisions left for it, one card
@@ -206,7 +208,7 @@ Items that need a human only. Each has a recommendation and the one-line reason:
 - **Files.** `BRIEF.md` (the previous one moves to `history/brief/`, kept 30 days); nightly also `SUMMARY.md`, `REVIEW.md` (open items only; decided ones are in `control/portfolio.yaml`), `HEALTH.md`, `families/<family>.md` (families with live trades or backtests), `data/trades.csv`, `data/variants.csv`, `data/backtests.csv`, and the weekly copy `history/<year>-W<nn>/`. The panel's tables go to `data/analyzer/*.json` (docs/API.md).
 - **Schedule.** The `analyzer` service (`tradelab analyze worker`) runs the BRIEF at `schedule.brief_minute` every `brief_every_hours` (03:45 … 23:45) and everything at `schedule.analyze_at` (22:15), from `control/bot.yaml`; a run the PC slept through happens once on wake. By hand: `tradelab analyze [--brief]`.
 
-**Not built yet:** segments by `learn.context` quantiles, optional filters and skip codes (they need the decisions joined to outcomes), the "stopped, then price went the planned way" check (it needs bars after the exit), the shadow outcomes on live trades (waiting for Part 2's `backtest/shadow.py`), `W-SLIP` against a 30-day baseline (today: against `config/costs.yaml`), `PROMOTE?` (needs the evolver's bootstrap), `jobs/`. The EVOLVER line, the EVOLUTION 7d table and their WHY lines come from `analyzer/evolution.py`, which reads the evolver's `data/evolver/events.jsonl`.
+**Not built yet:** segments by `learn.context` quantiles, optional filters and skip codes (they need the decisions joined to outcomes), the "stopped, then price went the planned way" check on live trades (backtest trades carry it as `post_r` since T-69), the shadow outcomes on live trades (waiting for Part 2's `backtest/shadow.py`), `W-SLIP` against a 30-day baseline (today: against `config/costs.yaml`), `PROMOTE?` (needs the evolver's bootstrap), `jobs/`. The EVOLVER line, the EVOLUTION 7d table and their WHY lines come from `analyzer/evolution.py`, which reads the evolver's `data/evolver/events.jsonl`.
 
 ## Dashboard pages
 

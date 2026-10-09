@@ -1,9 +1,12 @@
-"""results/EVOLVER.md (T-43): what the evolver did, for cloud sessions, which have no data/.
+"""results/EVOLVER.md (T-43) and results/EVOLUTIONS.md (T-69): what the evolver did, for cloud sessions and the
+Manager, which have no data/.
 
-The research worker writes it after each evolver step (and when the evolver starts or stops waiting), from
-data/evolver/: per family its last search (state.json `done`), the search in progress, the last events, and the
-out-of-sample folds and first candidates of the latest search in registry.jsonl. Only aggregates and R: no
-trades, no account data. Written only when its content changed, so the hourly publish commits it only then.
+The research worker writes them after each evolver step (and when the evolver starts or stops waiting), from
+data/evolver/: EVOLVER.md = what it waits for, the chain in progress, per family its last chain (state.json `done`)
+and the last events; EVOLUTIONS.md = every finished climb chain (chains.jsonl): a row per round (the change, train
+total and R a trade before → after, trades, the round's MFE hints, kept or not), each evolution's check, the pick
+and why. Only aggregates and R: no trades, no account data. Written only when its content changed, so the hourly
+publish commits it only then.
 """
 from __future__ import annotations
 
@@ -12,27 +15,37 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from .store import Store
-from .variants import label
 
 log = logging.getLogger("tradelab.evolver")
 UTC = timezone.utc
 EVENTS = 30
-CANDIDATES = 8
+CHAINS = 12
 
 
-def _n(x, d: int = 3) -> str:
-    return "?" if x is None else f"{x:+.{d}f}" if isinstance(x, float) else str(x)
+def _q(q: dict | None) -> str:
+    """{n, total, mean} as '+12.3R (+0.045R/tr, 274)'."""
+    if not q or not q.get("n"):
+        return "-"
+    return f"{q['total']:+.1f}R ({q['mean']:+.3f}R/tr, {q['n']})"
 
 
-def _p(x) -> str:
-    return "?" if x is None else f"{x:.2g}"
+def _pct(x) -> str:
+    return "-" if x is None else f"{x:.0%}"
 
 
-def _changes(row: dict) -> str:
-    try:
-        return label(row.get("changes") or []) or "parent"
-    except (KeyError, TypeError, AttributeError):
-        return "?"
+def _hints(h: dict | None) -> str:
+    if not h or not h.get("measured"):
+        return "-"
+    parts = []
+    if "losers_1r" in h:
+        parts.append(f"losers at +1R first {_pct(h['losers_1r'])}")
+    if "winners_mfe" in h:
+        parts.append(f"winners' MFE {h['winners_mfe']:.2f}R")
+    if "tp_share" in h:
+        parts.append(f"TP {_pct(h['tp_share'])}")
+    if "stops_back_1r" in h:
+        parts.append(f"stops back +1R {_pct(h['stops_back_1r'])}")
+    return ", ".join(parts)
 
 
 def evolver_md(data: Path, waiting: str | None = None, now: datetime | None = None) -> str:
@@ -40,19 +53,17 @@ def evolver_md(data: Path, waiting: str | None = None, now: datetime | None = No
     store = Store(data)
     st = store.state()
     events = store.events()
-    reg = store.registry()
     lines = [f"# EVOLVER · {now:%Y-%m-%d}", "",
-             "Written by the research worker after each evolver step (T-43), from data/evolver/ (docs/EVOLUTION.md).",
-             "R per trade; d = the variant minus its parent on the same trades.", ""]
+             "Written by the research worker after each evolver step (T-43), from data/evolver/ (docs/EVOLUTION.md). "
+             "The chains themselves, round by round: results/EVOLUTIONS.md.", ""]
     lines.append(f"- **waits:** {waiting}" if waiting else "- **waits:** no")
     s = st.get("search")
     if s:
-        lines.append(f"- **searching:** {s.get('id')} {s.get('parent')}"
-                     + (f" on {s['specialize']}" if s.get("specialize") else "")
-                     + f", stage {s.get('stage')}, since {str(s.get('started_at'))[:16]}, {s.get('units', 0)} backtests"
+        lines.append(f"- **climbing:** {s.get('id')} {s.get('parent')}, stage {s.get('stage')}, e{s.get('k', 0)}, "
+                     f"round {s.get('round', 0)}, since {str(s.get('started_at'))[:16]}, {s.get('units', 0)} backtests"
                      f" ({s.get('reused', 0)} from backfill cells), {len(s.get('todo') or [])} queued")
     else:
-        lines.append("- **searching:** nothing")
+        lines.append("- **climbing:** nothing")
 
     done = st.get("done") or {}
     lines += ["", "## Last search per family", ""]
@@ -73,77 +84,73 @@ def evolver_md(data: Path, waiting: str | None = None, now: datetime | None = No
                      f"{str(e.get('why') or '')[:300]}")
     if not events:
         lines.append("none yet")
-
-    last = next((r.get("search") for r in reversed(reg) if r.get("search")), None)
-    oos_id = next((r.get("search") for r in reversed(reg) if r.get("role") == "oos_fold"), None)
-    lines += ["", "## Out of sample" + (f" (the last search that got there: {oos_id})" if oos_id else ""), ""]
-    if oos_id:
-        lines += ["| fold | changes | n | E | d | se | p | ok | why |", "|---|---|---|---|---|---|---|---|---|"]
-        for r in reg:
-            if r.get("search") == oos_id and r.get("role") in ("oos_fold", "oos"):
-                fold = r.get("fold") or "pooled"
-                ok = r.get("ok") if r.get("role") == "oos_fold" else "".join("+" if x else "-" for x in r.get("folds") or [])
-                why = str(r.get("why") or "").replace("|", "/")
-                lines.append(f"| {fold} | {_changes(r)} | {r.get('n')} | {_n(r.get('e'))} | {_n(r.get('d'))} | "
-                             f"{_p(r.get('se'))} | {_p(r.get('p'))} | {ok} | {why} |")
-    else:
-        lines.append("no search has reached out of sample yet")
-
-    plats = [r for r in reg if r.get("role") == "plateau"][-CANDIDATES:]
-    lines += ["", "## Finalists: plateau or spike (tools audit A-27)", "",
-              "score = the mean E of the finalist's grid neighbours / its own E (>= 0.7 = a plateau, kept); "
-              "ranks = Spearman of IS vs OOS E over the parent, the finalist and its neighbours (>= 0.5: the ranking holds).", ""]
-    if plats:
-        oos_by = {r.get("search"): r for r in reg if r.get("role") == "oos"}
-        lines += ["| search | changes | E | neighbours E | score | kept | ranks |", "|---|---|---|---|---|---|---|"]
-        for r in plats:
-            sc = r.get("score")
-            nb = ", ".join(_n(e) for e in r.get("neighbours_e") or [])
-            rk = (oos_by.get(r.get("search")) or {}).get("spearman")
-            lines.append(f"| {r.get('search')} | {_changes(r)} | {_n(r.get('e'))} | {nb or '?'} | "
-                         f"{'?' if sc is None else f'{sc:.2f}'} | {'yes' if r.get('ok') else 'no'} | {_n(rk, 2)} |")
-    else:
-        lines.append("no finalist with a tuned value yet")
-
-    cps = [r for r in reg if r.get("role") == "cpcv"][-CANDIDATES:]
-    lines += ["", "## CPCV: does the selection hold on purged paths? (tools audit A-28)", "",
-              "The search's choice redone on every split of the window into N groups with K test groups (purged, "
-              "embargoed); paths = C(N-1, K-1) out-of-sample paths; kept when the pick beats the parent on enough of them.", ""]
-    if cps:
-        lines += ["| search | finalist | paths beating the parent | mean d | picks | kept |", "|---|---|---|---|---|---|"]
-        for r in cps:
-            picks = ", ".join(f"{k} {v}" for k, v in sorted((r.get("picks") or {}).items(), key=lambda kv: -kv[1]))
-            lines.append(f"| {r.get('search')} | {_changes(r)} | {r.get('beat')} of {r.get('paths')} | "
-                         f"{_n(r.get('d'))} | {picks} | {'yes' if r.get('ok') else 'no'} |")
-    else:
-        lines.append("no search has reached CPCV yet")
-
-    lines += ["", f"## Candidates of the latest search{f' ({last})' if last else ''}", ""]
-    rows = [r for r in reg if last and r.get("search") == last]
-    if rows:
-        roles: dict[str, int] = {}
-        for r in rows:
-            roles[r.get("role") or "?"] = roles.get(r.get("role") or "?", 0) + 1
-        lines.append("registry rows: " + ", ".join(f"{k} {v}" for k, v in roles.items()) + "; the first in order:")
-        for r in rows[:CANDIDATES]:
-            n = f"n {r['n']}, " if r.get("n") is not None else ""
-            lines.append(f"- {r.get('id')} {r.get('role')} {_changes(r)}: {n}d {_n(r.get('d'))}, p {_p(r.get('p'))}")
-    else:
-        lines.append("none yet")
     lines.append("")
     return "\n".join(lines)
 
 
-def write(root: Path, data: Path, waiting: str | None = None) -> bool:
-    """Write results/EVOLVER.md when its content changed. Returns True when written."""
-    p = Path(root) / "results" / "EVOLVER.md"
-    try:
-        text = evolver_md(data, waiting)
-        if p.exists() and p.read_text(encoding="utf-8") == text:
-            return False
-        p.parent.mkdir(parents=True, exist_ok=True)
-        p.write_text(text, encoding="utf-8", newline="\n")
-        return True
-    except OSError as e:
-        log.warning("results/EVOLVER.md: %s", e)
+def evolutions_md(data: Path, now: datetime | None = None) -> str:
+    now = now or datetime.now(UTC)
+    store = Store(data)
+    chains = store.chains()
+    cur = store.state().get("search")
+    lines = [f"# EVOLUTIONS · {now:%Y-%m-%d}", "",
+             "The evolver's climb (T-69, docs/EVOLUTION.md §4): from a family's best version, every round tries each "
+             "tune param one step down and up and each optional filter on or off on **train**, keeps the steps better "
+             "than the current best (total and R a trade higher, 80-125% of its trades, the gain >= 1 standard error, "
+             ">= 60% of the years), combines them, and the round's best is evolution e<k>. **Check** (the last 36 "
+             "months before the holdout) is read once, after the chain: the pick is the latest evolution at least the "
+             "base's total and R a trade there, on >= 100 trades. Hints = how far the round's starting trades went "
+             "(MFE, from the backtest's own record): the why of a change, never its judge.", ""]
+    if cur:
+        lines += [f"**Now:** {cur.get('id')} {cur.get('parent')} ({cur.get('qualified', '')}), stage {cur.get('stage')}, "
+                  f"e{cur.get('k', 0)} after {cur.get('round', 0)} round(s); each round's numbers below once it ends.", ""]
+    if not chains:
+        lines += ["No chain has finished yet.", ""]
+        return "\n".join(lines)
+    for c in reversed(chains[-CHAINS:]):
+        w = c.get("window") or {}
+        tr, ck = w.get("train") or ["?", "?"], w.get("check") or ["?", "?"]
+        lines += [f"## {c.get('family')}: {c.get('id')} from {c.get('base')} · {str(c.get('at'))[:10]} · "
+                  f"**{c.get('outcome')}**", "",
+                  f"{c.get('why')}. Qualified by {c.get('qualified') or '?'}; train {tr[0][:10]}..{tr[1][:10]}, "
+                  f"check {ck[0][:10]}..{ck[1][:10]}; ended: {c.get('ended') or '-'}; {c.get('backtests', 0)} "
+                  f"backtests ({c.get('from_cells', 0)} from backfill cells), {c.get('hours', 0)} h.", "",
+                  "| round | e | change | train before | train after | tried | better | hints (before) | kept |",
+                  "|---|---|---|---|---|---|---|---|---|"]
+        for r in c.get("rounds") or []:
+            half = " (½ step)" if r.get("half") else ""
+            lines.append(f"| {r.get('round')}{half} | e{r.get('k')} | {r.get('change') or '-'} | {_q(r.get('before'))} | "
+                         f"{_q(r.get('after'))} | {r.get('tried', 0)} | {r.get('better', 0)} | {_hints(r.get('hints'))} | "
+                         f"{'yes' if r.get('kept') else 'no'} |")
+        evo = c.get("evolutions") or []
+        if evo:
+            lines += ["", f"Check (base: {_q(c.get('base_check'))}):", ""]
+            for e in evo:
+                k = e.get("check") or {}
+                mark = " ← **the pick**" if e.get("variant") == c.get("pick") else ""
+                lines.append(f"- e{e.get('k')} ({e.get('label')}): train {_q(e.get('train'))}, check {_q(k)}: "
+                             f"{k.get('why') or '-'}{mark}")
+        if c.get("version"):
+            lines += ["", f"→ **{c['version']}** (strategies/; the backfill, placebo, stress and the switch rule decide "
+                          "whether it trades)."]
+        lines.append("")
+    return "\n".join(lines)
+
+
+def _write(p: Path, text: str) -> bool:
+    if p.exists() and p.read_text(encoding="utf-8") == text:
         return False
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(text, encoding="utf-8", newline="\n")
+    return True
+
+
+def write(root: Path, data: Path, waiting: str | None = None) -> bool:
+    """Write results/EVOLVER.md and results/EVOLUTIONS.md when their content changed. True when one was written."""
+    out = False
+    for name, fn in (("EVOLVER.md", lambda: evolver_md(data, waiting)), ("EVOLUTIONS.md", lambda: evolutions_md(data))):
+        try:
+            out |= _write(Path(root) / "results" / name, fn())
+        except OSError as e:
+            log.warning("results/%s: %s", name, e)
+    return out

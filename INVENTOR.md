@@ -160,7 +160,8 @@ the next ideas, they queue up for it.
 ### 1 · Read what your inventions brought back
 
 For every item in PLAN.md → **Inventions** that waits for the Lab: its backfill (BACKFILL.md, backtests.csv),
-its formation verdict, its research job's answer, and what the evolver did with it. Then decide:
+its formation verdict, its research job's answer, and what the evolver did with it (results/EVOLUTIONS.md: the
+climb's rounds, the changes that helped on train and whether they held on check; T-69). Then decide:
 - **holds** (an interval above 0, or heading there) → the next step: more symbols or timeframes, the 5Y and
   10Y, its placebo, a variant with one real change, the evolver;
 - **fails** → **why?** The costs, one symbol or session dragging the rest down, the exits, the regime, or no

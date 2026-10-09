@@ -98,6 +98,21 @@ def test_long_costs_in_r(tmp_path):
     assert s["costs"] == {"spread": 0.0002, "commission": 0.0001, "slippage": 0.0001, "market_slip": 0.5}
 
 
+def test_each_trade_says_how_far_it_went_and_how_far_price_went_after_it(tmp_path):
+    # T-69: filled at 1.1000 (risk 0.0010); minute 0 rises to 1.1015 (+1.5R), minute 1 falls through the stop to
+    # 1.0989 (-1.1R: the minutes up to the exit), minute 2 comes back to 1.1004: held one minute, so the minute
+    # after the exit counts: post_r = (1.1004 - 1.0990) / 0.0010 = 1.4
+    s = run(strategy(tmp_path), [(1.1, 1.1, 7, ()), (1.1, 1.1004, 0, (1.1015, 1.0989))] + flat(1.0985, 3))
+    from tradelab.backtest.engine import TRADE_FIELDS
+    assert TRADE_FIELDS[-3:] == ["mfe_r", "mae_r", "post_r"] and s["exits"] == {"SL": 1}
+    row = dict(zip(TRADE_FIELDS, s["trade_log"][0]))
+    assert row["mfe_r"] == pytest.approx(1.5) and row["mae_r"] == pytest.approx(-1.1) and row["post_r"] == pytest.approx(1.4)
+    # a target at 1.1020 in minute 1 (held one minute): the next minute reaches 1.1024, the one after doesn't count
+    s = run(strategy(tmp_path), [(1.1, 1.1, 7, ()), (1.1, 1.1026, 0, (1.1005, 1.1021, 1.1024, 1.1030))] + flat(1.1, 2))
+    row = dict(zip(TRADE_FIELDS, s["trade_log"][0]))
+    assert row["exit_reason"] == "TP" and row["mfe_r"] == pytest.approx(2.1) and row["post_r"] == pytest.approx(0.4)
+
+
 def test_a_gap_through_the_stop_fills_at_the_open(tmp_path):
     # filled at 1.1000 (risk 0.0010); the next bar opens at 1.0980, below the stop: out at 1.0980 = -2R
     s = run(strategy(tmp_path), [(1.1, 1.1, 7, ()), (1.1, 1.1, 0, ()), (1.098, 1.098, 0, ())] + flat(1.098, 1))
@@ -156,18 +171,18 @@ def test_break_even_moves_the_stop_and_the_shadows_show_what_it_cost(tmp_path):
     s = run(p, [(1.1, 1.1, 7, ()), (1.1, 1.1011, 0, (1.1011,)), (1.1011, 1.0989, 0, (1.0989,)),
                 (1.0989, 1.1021, 0, (1.1021,))] + flat(1.1021, 1))
     assert s["exits"] == {"BE": 1} and s["r"] == pytest.approx(0.0, abs=1e-4)
-    assert s["trade_log"][0][5:] == [pytest.approx(-1.0), pytest.approx(-1.0)]
+    assert s["trade_log"][0][5:7] == [pytest.approx(-1.0), pytest.approx(-1.0)]
     # the price comes back up to the target before the first stop: both shadows +2R after the BE exit
     s = run(p, [(1.1, 1.1, 7, ()), (1.1, 1.1011, 0, (1.1011,)), (1.1011, 1.0995, 0, (1.0995,)),
                 (1.0995, 1.1021, 0, (1.1021,))] + flat(1.1021, 1))
-    assert s["r"] == pytest.approx(0.0, abs=1e-4) and s["trade_log"][0][5:] == [pytest.approx(2.0), pytest.approx(2.0)]
+    assert s["r"] == pytest.approx(0.0, abs=1e-4) and s["trade_log"][0][5:7] == [pytest.approx(2.0), pytest.approx(2.0)]
     assert s["shadow"]["static_bracket_r"] == pytest.approx(2.0)
     # with a 45 min time exit: no_manage leaves on it (the 01:00 close -> the next open, 1.0997 = -0.3R), while
     # static_bracket (no exits but its levels) runs on to the target
     p = strategy(tmp_path, break_even={"at_r": 1.0, "lock_r": 0.0}, time_exit="45m")
     s = run(p, [(1.1, 1.1, 7, ()), (1.1, 1.1011, 0, (1.1011,)), (1.1011, 1.0995, 0, (1.0995,)),
                 (1.0995, 1.0995, 0, ()), (1.0997, 1.1021, 0, (1.1021,))] + flat(1.1021, 1))
-    assert s["exits"] == {"BE": 1} and s["trade_log"][0][5:] == [pytest.approx(2.0), pytest.approx(-0.3)]
+    assert s["exits"] == {"BE": 1} and s["trade_log"][0][5:7] == [pytest.approx(2.0), pytest.approx(-0.3)]
 
 
 def test_one_position_and_the_summary(tmp_path):
@@ -346,7 +361,7 @@ def test_without_a_first_target_there_is_no_static_bracket(tmp_path):
     # no take-profit: "held until the stop" would be buy-and-hold, not a measure of management -> None, counted
     p = strategy(tmp_path, take_profit=None, time_exit="30m")
     s = run(p, [(1.1, 1.1, 7, ()), (1.1, 1.1, 0, ()), (1.1, 1.1003, 0, ()), (1.1005, 1.1005, 0, ())] + flat(1.1005, 2))
-    assert s["exits"] == {"TIME": 1} and s["trade_log"][0][5:] == [None, pytest.approx(0.5)]
+    assert s["exits"] == {"TIME": 1} and s["trade_log"][0][5:7] == [None, pytest.approx(0.5)]
     assert s["shadow"]["static_no_tp"] == 1 and s["shadow"]["static_bracket_r"] == 0
     o = outcomes("long", 1.1, 1.099, None, bars([(1.1, 1.1005, 1.0989, 1.0995)]), None)
     assert o["static_bracket_r"] is None and o["static_bracket_exit"] == "NO_TP"

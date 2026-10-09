@@ -56,7 +56,7 @@ v = gate("decide.evolver_finding").test(sample, family="donchian_trend", subject
 
 The gates, by tier:
 - `screen.backfill`, `screen.job`, `screen.evolver`, `screen.invert`, `screen.invert_formation`
-- `decide.evolver_finding`, `decide.evolver_oos`, `decide.formation`, `decide.verdict` (the analyzer's FAV / AVOID)
+- `decide.climb_base`, `decide.climb_better`, `decide.climb_neighbours`, `decide.climb_check` (the evolver's climb, T-69), `decide.formation`, `decide.verdict` (the analyzer's FAV / AVOID); `screen.evolver`, `decide.evolver_finding` and `decide.evolver_oos` belonged to the old search (replaced 2026-10-09) and stay only for the ledger's history
 - `commit.promote`, `commit.retire`, `commit.holdout`, `commit.live`
 
 A gate is an ordered list of **steps**, and every step is a method with its parameters. A gate passes when every step passes. It fails at the first step that fails, and the reason goes to the ledger.
@@ -96,6 +96,8 @@ Each method is a function registered by name (`src/tradelab/evidence/methods/`),
 - `mean`, `effect`, `ratio`, `oos`, `drawdown`, `bootstrap_better`: the plain checks (does it pay at all, a big enough effect, enough of the parent's trades, the out-of-sample thresholds, the drawdown limit, the old bootstrap).
 - `any`: passes when one of its sub-steps passes (retire = E clearly below 0, or the drawdown limit).
 - `folds`: k of n walk-forward folds pass out of sample, with an embargo gap at each fold boundary so an open position can't leak (López de Prado 2018). Used by `decide.evolver_oos` since T-15 (3 folds, a 5-day embargo).
+- `climb_better` (T-69, owner 2026-10-09): a variant is better than the climb's current best on the same train dates: total R and R a trade higher, `min_ratio`–`max_ratio` of its trades (80–125%), the paired gain ≥ `z` (1) day-clustered standard errors, better or equal in ≥ `year_share` (60%) of the years with trades. No FDR step: every step is judged against the one before on the same days, check (three unseen years) picks, and the backfill, placebo, stress and switch rule come after; every variant tried still counts in the ledger.
+- `climb_check`: on the check window, total R and R a trade at least the base's (with `floor` 100 trades).
 - `halving`: successive halving across windows, keeping the best 1/η at each rung (Jamieson & Talwalkar 2016; Hyperband, Li et al. 2018).
 - `online_fdr`: LORD++ or SAFFRON. Each family has an alpha-wealth that every test spends and every discovery earns back, so a productive research line gets more room by itself and a barren one less, with the FDR still controlled over time (Foster & Stine 2008; Javanmard & Montanari 2018; Ramdas et al. 2018). This replaces `bh` in tier 2.
 - `sequential`: an always-valid confidence sequence (the asymptotic one of Waudby-Smith et al. 2021) on E, or on the difference to a base, clustered by day. It holds at every daily look, so it can be checked every day and stops as soon as the answer is clear. A fixed 90% interval checked every day is wrong several times more often than 10% (the test shows it). It replaces the bootstrap for promote and the fixed interval for retire (mSPRT, Johari et al. 2017; confidence sequences, Howard et al. 2021).

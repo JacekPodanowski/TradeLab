@@ -33,7 +33,8 @@ from . import synthetic
 ID = re.compile(r"^[a-z0-9_]+$")
 SHADOW = ("static_bracket", "no_manage", "no_be", "no_trailing")
 OBJECTIVES = ("expectancy_r", "profit_factor", "sharpe_r")
-ORIGINS = ("human", "lab", "fork", "specialize", "invert", "formation", "harvester")   # meta.lineage.origin (invert: I-012, T-22)
+ORIGINS = ("human", "lab", "fork", "specialize", "invert", "formation", "harvester", "evolver")   # meta.lineage.origin
+                                                                      # (invert: I-012, T-22; evolver: the climb, T-69)
 # "formation" = a strategy the Lab wrote from a formation's verdict (formations/to_strategy.py, T-72);
 # "harvester" = a free research agent's draft the Lab imported (research/intake.py, T-64)
 
@@ -222,7 +223,8 @@ def _meta(rep, doc, path: Path, root):
 def _one_change(rep, doc, mid, lin, origin, root) -> None:
     """A hand-made version of a family (origin lab or human; owner, 2026-10-07): one real change, and the parent's
     markets, so it compares like for like with its parent. Two ideas are two versions; new symbols or timeframes
-    are a new family. Warnings, so `tradelab validate` shows them before the file is committed."""
+    are a new family. Warnings, so `tradelab validate` shows them before the file is committed. Not for the
+    evolver's climb (origin evolver, T-69): its version is a chain of steps, each measured on its own (lineage)."""
     if origin not in ("lab", "human") or not isinstance(lin, dict):
         return
     parent = str(lin.get("parent") or "")

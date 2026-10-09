@@ -79,7 +79,8 @@ def test_the_evolver_searches_default_ranges_and_keeps_constraints():
     d = doc(tune={"trail_atr": {"min": 2.0, "max": 4.0, "step": 0.5}}, constraints=["trail_atr >= sl_atr"])
     d["params"]["trail_atr"] = 2.0
     d["params"]["sl_atr"] = 2.0
-    moves = {(c[0]["path"], c[0]["to"]) for c in V.candidates(d)}
+    from tradelab.evolver.climb import moves
+    moves = {(c["path"], c["to"]) for c in moves(d)}
     assert ("params.sl_atr", 1.75) in moves                          # the stop moves without a declared range
     assert ("params.sl_atr", 2.25) not in moves                      # would break trail_atr >= sl_atr
     assert ("params.trail_atr", 2.5) in moves and ("params.trail_atr", 1.5) not in moves

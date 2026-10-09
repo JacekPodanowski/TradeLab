@@ -13,8 +13,8 @@ symbols:                        # general strategies: favourites / drop tracks, 
   drop_track_after_trades: 100  # drop a symbol@timeframe track whose E confidence interval is entirely < 0
   drop_tf_or_symbol_after_trades: 100
 
-specialize:                     # create ADJUSTED strategies <base>_<tag>
-  enabled: true
+specialize:                     # ADJUSTED strategies <base>_<tag>: the handover below still runs daily; the search
+  enabled: false                # that made them was replaced by the climb (T-69, 2026-10-09)
   min_symbol_trades: 100
   max_adjusted_per_general: 5
   max_new_per_week: 1
@@ -23,23 +23,17 @@ specialize:                     # create ADJUSTED strategies <base>_<tag>
 # The statistics (the evidence rule, findings, out of sample, neighbours, promote, retire) live in
 # control/evidence.yaml since 2026-09-30: every decision is a named gate there (docs/EVIDENCE.md).
 
-validation:                     # the walk-forward window (the thresholds are the gate decide.evolver_oos)
-  holdout_months: 6             # the last 6 months: never seen by any evolver step; the final exam before demo
-  history_months: 60            # owner 2026-10-03: 60 = the backfill's 5Y period, whose cells give the parent's
-                                # trades (36 before, 12 before that). The Manager may tune it (12, 36, 60)
-  oos_fraction: 0.30            # in-sample = the first 70%, out of sample = the last 30% ...
-  folds: 3                      # ... in 3 walk-forward folds: a finding must hold in 2 of 3 and pooled
-  embargo_days: 5               # each fold starts this long after its boundary
-  cpcv:                         # T-59 / audit A-28: then the selection redone on purged combinatorial splits
-    groups: 6                   # the whole window in 6 groups (0 = off), 2 test groups a split: 15 splits,
-    test_groups: 2              # 5 out-of-sample paths
-    min_share: 0.6              # the pick must beat the parent on >= 60% of the paths (an extra rule: tighter only)
+climb:                          # T-69 (owner 2026-10-09): evolve a version step by step (docs/EVOLUTION.md §4)
+  history_months: 120           # train starts where the 10Y backfill starts (its cell gives the base's trades) ...
+  check_months: 36              # ... and ends 36 months before the holdout; check = those 36 months, read once a chain
+  max_evolutions: 10            # evolutions per chain; the gates are decide.climb_* in control/evidence.yaml
 
-search:                         # what the candidates are (docs/EVOLUTION.md §4 step 3)
-  grid_points: 5                # each tune param: ±1 step, then up to 5 values over its whole range (0 = ±1 only).
-                                # Manager 2026-10-06: ±1 never left a local hill (36 searches, nothing kept);
-                                # a coarse grid is the first half of PLAN improvement 2 (research: plateau search)
-  plateau_min: 0.7              # a tuned finalist's neighbours must earn >= 70% of its E (A-27; tighter only)
+validation:                     # holdout_months: the climb and the holdout exam; the rest: the exam's PBO window
+  holdout_months: 6             # the last 6 months: never seen by any evolver step; the final exam before demo
+  history_months: 60            # the holdout exam's window before the holdout (owner 2026-10-03; 12, 36, 60)
+
+search:
+  plateau_min: 0.7              # the climb: a tuned step's neighbours must earn >= 70% of its R a trade (A-27)
 
 tune_defaults:                  # TSF 1.2 (T-66): the range of a stop or target param a file's tune leaves out,
   spread: 0.5                   # and of a tune entry written as {role: ...} alone: ±50% of its value ...

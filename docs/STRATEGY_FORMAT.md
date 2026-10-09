@@ -84,7 +84,7 @@ meta:
   tags: [breakout, session, forex, gold]
   lineage:                     # empty for originals; filled in by the evolver for v2+
     parent: null               # e.g. "london_breakout@v1"
-    origin: human              # human | lab | fork | specialize | invert (the validator refuses others)
+    origin: human              # human | lab | fork | specialize | invert | formation | harvester | evolver (the climb, T-69); others refused
     changes: []                # see docs/EVOLUTION.md §5
 ```
 

@@ -1,0 +1,481 @@
+"""The climb (T-69, the owner's design of 2026-10-09; docs/EVOLUTION.md §4): evolve a strategy step by step from its
+best version, on train, and check the steps once on the years it never saw.
+
+    windows  train = the 10Y backfill's start up to `climb.check_months` (36) before the holdout (about 2016-04 to
+             2022-12); check = those last 36 months (about 2023-01 to 2026-04); the 6-month holdout stays sealed.
+             Fixed per chain (its `window`); the base's trades come from its 10Y backfill cell when it splits cleanly.
+    the base each portfolio family's trading version (an enabled family's champion) or, under test, its newest one, when
+             its backfill under the current costs earns it: 10Y total > 0 on >= 100 trades, or 3Y and 5Y totals both
+             > 0 on >= 100 trades each. The 10Y-positive first, by 10Y total, then the others by 5Y total; one chain at
+             a time; decide.climb_base (>= 100 trades on train). A chain runs once per base version and cost model.
+    a round  variants of the current best on train: every tune param one step down and one up (in the role order
+             stop, target, exit, filter, entry, time; a value that breaks a constraint isn't made), every optional
+             filter switched on or off. Better = decide.climb_better against the current best: total R and R a trade
+             higher, 80-125% of its trades, the paired gain >= 1 day-clustered standard error, better or equal in
+             >= 60% of the train years; a tuned value also needs its neighbours (the current value and one step
+             further) positive (decide.climb_neighbours) and on a plateau (search.plateau_min). The better ones combine
+             greedily, largest gain first: an addition stays only if the whole is still better than the round's start
+             and adds to the total. The round's best is evolution e<k>; none better: one retry at half the step; still
+             none, or `climb.max_evolutions` (10) reached: the chain ends.
+    check    the base and every evolution on check, once, after the chain: the pick = the latest evolution that passes
+             decide.climb_check (>= 100 trades, total and R a trade at least the base's). Check never chooses a step.
+    version  the pick as strategies/<family>/v<N+1>.tsf.yaml (lineage.origin: evolver, every change of the chain, the
+             train and check numbers; deploy.write_evolved); the backfill, the placebo and stress jobs and the switch
+             rule take it from there, as for any version. Every evolution is also written, for reading only, as
+             results/evolutions/<family>_v<N>_e<k>.tsf.yaml (never loaded, backfilled or traded: those read strategies/).
+
+Every variant tried is a trial in the evidence ledger (pool evolver:<family>) and a row in the registry; a finished
+chain is a line in data/evolver/chains.jsonl, which report.py turns into results/EVOLUTIONS.md (each round's change,
+the numbers before and after, and the round's MFE hints: the trades' own record of how far they went).
+"""
+from __future__ import annotations
+
+import json
+import statistics
+import time
+
+from ..backtest.engine import COSTS_V
+from ..evidence import Sample
+from ..research.backfill import HOLDOUT_MONTHS, PERIODS, add_months, month_start
+from ..strategy import params as P
+from ..strategy.spec import SpecError
+from . import variants as V
+from .search import Evolver, _yaml
+from .stats import difference, plateau
+
+CLIMB_V = 1                     # the climb's rules: a new value climbs every family again
+ORDER = ("stop", "target", "exit", "filter", "entry", "time")
+HISTORY_MONTHS, CHECK_MONTHS, MAX_EVOLUTIONS, MIN_TRADES = 120, 36, 10, 100
+
+
+def summ(trades: list[tuple[str, float]]) -> dict:
+    n = len(trades)
+    total = sum(r for _, r in trades)
+    return {"n": n, "total": round(total, 4), "mean": round(total / n, 4) if n else None}
+
+
+def merge(changes: list[dict], c: dict) -> list[dict]:
+    """The chain's changes from its base with one more step: a path appears once (from = the base's value)."""
+    out = [dict(x) for x in changes]
+    for x in out:
+        if x["path"] == c["path"]:
+            x["to"] = c["to"]
+            return [y for y in out if y["from"] != y["to"]]
+    return out + [dict(c)]
+
+
+def hints(rows: list[dict]) -> dict:
+    """How far the trades went (the analyzer's MFE checks, on train): the losers that first reached +1R, the
+    winners' median MFE, the share of target exits, and how far price ran on after a stop. The real backtest
+    decides: these only say why a change may help."""
+    losers = [t for t in rows if t["r"] is not None and float(t["r"]) < 0 and t.get("mfe_r") is not None]
+    winners = [t for t in rows if t["r"] is not None and float(t["r"]) > 0 and t.get("mfe_r") is not None]
+    stops = [t for t in rows if t.get("exit_reason") == "SL" and t.get("post_r") is not None]
+    out = {"n": len(rows), "measured": len(losers) + len(winners)}
+    if losers:
+        out["losers_1r"] = round(sum(1 for t in losers if t["mfe_r"] >= 1.0) / len(losers), 3)
+    if winners:
+        out["winners_mfe"] = round(statistics.median(t["mfe_r"] for t in winners), 3)
+    if rows:
+        out["tp_share"] = round(sum(1 for t in rows if t.get("exit_reason") == "TP") / len(rows), 3)
+    if stops:
+        out["stops_back_1r"] = round(sum(1 for t in stops if t["post_r"] >= 1.0) / len(stops), 3)
+    return out
+
+
+def moves(doc: dict, half: bool = False) -> list[dict]:
+    """Every single step from `doc`: each tune param one step down and up (half the step: the retry), each
+    optional filter switched on or off (not in a half-step retry: it would be the same test again)."""
+    params = doc.get("params") or {}
+    roles = P.roles(doc)
+    out = []
+    for name in V.tune(doc):
+        if name not in params:
+            continue
+        cur = params[name]
+        for k in (-1, 1):
+            v = V.neighbour(doc, name, cur, k, half=half)
+            if v is not None and v != cur and P.allowed(doc, {**params, name: v}):
+                out.append((roles.get(name) or "entry", {"path": f"params.{name}", "from": cur, "to": v}))
+    if not half:
+        on = V.filters_on(doc)
+        for f in (doc.get("evolution") or {}).get("optional_filters") or []:
+            if isinstance(f, dict) and f.get("name"):
+                was = "on" if f["name"] in on else "off"
+                out.append(("filter", {"path": V.FILTER + f["name"], "from": was,
+                                       "to": "off" if was == "on" else "on"}))
+    rank = {r: i for i, r in enumerate(ORDER)}
+    return [c for _, c in sorted(out, key=lambda x: rank.get(x[0], len(ORDER)))]
+
+
+class Climber(Evolver):
+    def __init__(self, *a, **kw):
+        super().__init__(*a, **kw)
+        c = self.cfg.get("climb") or {}
+        self.history_months = int(c.get("history_months") or HISTORY_MONTHS)
+        self.check_months = int(c.get("check_months") or CHECK_MONTHS)
+        self.max_evolutions = int(c.get("max_evolutions") or MAX_EVOLUTIONS)
+        self.plateau_min = float((self.cfg.get("search") or {}).get("plateau_min", 0.7))
+
+    # ---------------- what a chain is ----------------
+    def valid(self, s: dict) -> bool:
+        return super().valid(s) and s.get("climb") == CLIMB_V
+
+    def chain_key(self, fam: str, v: int) -> str:
+        return f"{fam}@v{v}|costs_v{COSTS_V}|climb{CLIMB_V}"
+
+    def climb_window(self) -> dict:
+        end = add_months(month_start(self.now), -max(int(self.val.get("holdout_months") or 0), HOLDOUT_MONTHS))
+        check, start = add_months(end, -self.check_months), add_months(end, -self.history_months)
+        return {"train": [start.isoformat(), check.isoformat()], "check": [check.isoformat(), end.isoformat()]}
+
+    def cell_period(self) -> str | None:
+        """The backfill period whose cell starts where train starts (120 months = 10Y): the base's trades."""
+        p = f"{self.history_months // 12}Y"
+        return p if self.history_months % 12 == 0 and p in PERIODS else None
+
+    def backfill(self, fam: str, v: int, period: str, trs) -> tuple[int, float] | None:
+        """(trades, total R) of a version's backfill cells of one period under the current costs, every track
+        pooled; None until every track's cell is there."""
+        n, r = 0, 0.0
+        for sym, tf in trs:
+            try:
+                doc = json.loads((self.data / "research" / "backfill" / fam / f"v{v}" / f"{sym}_{tf}_{period}.json")
+                                 .read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                return None
+            if doc.get("costs_v", 1) != COSTS_V:
+                return None
+            n += int(doc.get("trades") or 0)
+            r += float(doc.get("r") or 0.0)
+        return n, r
+
+    def base_version(self, entry: dict, vs) -> int | None:
+        """An enabled family's champion (what trades); under test, the newest version not pruned."""
+        if entry.get("enabled", True) is not False:
+            return self.champion(entry, self.active(entry, vs))
+        act = self.active({**entry, "enabled": True}, vs)
+        return max(act) if act else None
+
+    def queue(self, st: dict) -> list[dict]:
+        """The families a chain may start from now, in order: 10Y-positive by 10Y total, then 3Y and 5Y-positive by
+        5Y total."""
+        out = []
+        for fam, entry in self.portfolio().items():
+            entry = entry or {}
+            vs = self.versions(fam)
+            v = self.base_version(entry, vs)
+            if v is None:
+                continue
+            doc = _yaml(vs[v])
+            key = self.chain_key(fam, v)
+            if ((st.get("done") or {}).get(fam) or {}).get("key") == key or not self.moves(doc):
+                continue                                            # done for this version, or frozen
+            trs = self.tracks(doc)
+            if not trs:
+                continue
+            ten, three, five = (self.backfill(fam, v, p, trs) for p in ("10Y", "3Y", "5Y"))
+            if ten and ten[0] >= MIN_TRADES and ten[1] > 0:
+                rank, why = (0, -ten[1]), f"10Y {ten[1]:+.1f}R on {ten[0]}"
+            elif three and five and min(three[0], five[0]) >= MIN_TRADES and three[1] > 0 and five[1] > 0:
+                rank, why = (1, -five[1]), f"3Y {three[1]:+.1f}R on {three[0]}, 5Y {five[1]:+.1f}R on {five[0]}"
+            else:
+                continue
+            out.append({"rank": rank, "family": fam, "version": v, "entry": entry, "versions": vs, "doc": doc,
+                        "tracks": trs, "key": key, "why": why})
+        return sorted(out, key=lambda x: (x["rank"], x["family"]))
+
+    def upcoming(self, n: int = 4) -> list[str]:
+        """What the evolver does next, read only (the panel's core columns)."""
+        st = self.store.state()
+        out = []
+        cur = st.get("search")
+        if cur:
+            out.append(f"climb {cur.get('parent')}: {cur.get('stage')} (e{cur.get('k', 0)}), "
+                       f"{len(cur.get('todo') or [])} backtests left")
+        out += [f"climb {q['family']}@v{q['version']}" for q in self.queue(st)
+                if not cur or q["family"] != cur.get("family")]
+        return out[:n]
+
+    def moves(self, doc: dict, half: bool = False) -> list[dict]:
+        return moves(doc, half)
+
+    def doc_of(self, s: dict, vid: str) -> dict:
+        return V.apply(self.parent_doc(s), s["variants"][vid]["changes"])
+
+    def _queue(self, s: dict, vid: str, period: str) -> None:
+        s["todo"] += [[vid, sym, tf, period] for sym, tf in self.vtracks(s, vid)]
+
+    # ---------------- the stages ----------------
+    def start(self, st: dict) -> str | None:
+        win = self.climb_window()
+        for q in self.queue(st):
+            fam, v = q["family"], q["version"]
+            lim = self.limit(fam, q["entry"], q["versions"])
+            if lim and lim[0] == "wait":
+                continue
+            if lim:
+                self.store.event("NEEDS_REVIEW", fam, self.now, variant=f"{fam}@v{v}", why=lim[1])
+                return self._done(st, fam, q["key"], "needs_review", lim[1])
+            st["seq"] = int(st.get("seq") or 0) + 1
+            st["search"] = {"id": f"C-{st['seq']:04d}", "family": fam, "parent": f"{fam}@v{v}",
+                            "path": q["versions"][v].relative_to(self.root).as_posix(), "key": q["key"], "window": win,
+                            "tracks": q["tracks"], "started_at": self.now.isoformat(timespec="seconds"), "t0": time.time(),
+                            "cpu_s": 0.0, "costs_v": COSTS_V, "climb": CLIMB_V, "qualified": q["why"], "stage": "base",
+                            "variants": {"P": {"changes": [], "role": "base"}}, "todo": [], "results": {}, "units": 0,
+                            "best": "P", "k": 0, "round": 0, "half": False, "rounds": [], "evolutions": []}
+            self._queue(st["search"], "P", "train")
+            self.store.event("SEARCH", fam, self.now, variant=f"{fam}@v{v}", search=st["search"]["id"],
+                             why=f"climb ({q['why']}): train {win['train'][0][:10]}..{win['train'][1][:10]}, "
+                                 f"check ..{win['check'][1][:10]}, {len(q['tracks'])} tracks")
+            return f"evolver: climb {st['search']['id']} {fam}@v{v} started ({q['why']})"
+        return None
+
+    def _after_base(self, st: dict, s: dict) -> str:
+        par = self.trades(s, "P", "train")
+        s["base_train"] = summ(par)
+        ver = self.g("decide.climb_base").test(Sample.trades(par), family=s["family"], subject=s["parent"], record=False)
+        if not ver:
+            return self._finish(st, s, "refused", f"the base on train: {ver.why}")
+        return self._round(st, s)
+
+    def _round(self, st: dict, s: dict) -> str:
+        best = s["variants"][s["best"]]
+        doc = self.doc_of(s, s["best"])
+        s["round"] += 1
+        r = s["round"]
+        made = []
+        for i, c in enumerate(self.moves(doc, s["half"]), 1):
+            vid = f"R{r}V{i}"
+            s["variants"][vid] = {"changes": merge(best["changes"], c), "role": "variant", "step": c, "round": r}
+            self._queue(s, vid, "train")
+            made.append(vid)
+        s["rounds"].append({"round": r, "k": s["k"] + 1, "half": s["half"], "from": s["best"], "tried": len(made),
+                            "before": summ(self.trades(s, s["best"], "train")),
+                            "hints": hints(self.rows(s, s["best"], "train"))})
+        if not made:
+            return self._to_check(st, s, "nothing left to change")
+        s["stage"] = "variants"
+        return (f"evolver: {s['id']} {s['parent']} round {r}{' (half steps)' if s['half'] else ''}: "
+                f"{len(made)} variants of e{s['k']}")
+
+    def _measure(self, s: dict, vid: str, base: str, role: str, gate_name: str = "decide.climb_better",
+                 period: str = "train") -> bool:
+        """One variant against `base` on a period: the gate, a registry row and (train) a trial in the ledger; the
+        numbers go on the variant (train) or under its `check`."""
+        v = s["variants"][vid]
+        if v.get("invalid"):
+            v.update(ok=False, why=f"doesn't run: {v['invalid']}"[:200])
+            return False
+        mine, old = self.trades(s, vid, period), self.trades(s, base, period)
+        ver = self.g(gate_name).test(Sample.trades(mine, base=Sample.trades(old)), family=s["family"],
+                                     subject=f"{s['id']}:{vid}", record=False)
+        q, d = summ(mine), difference(mine, old)
+        row = self.store.record({"at": self.now.isoformat(timespec="seconds"), "family": s["family"], "search": s["id"],
+                                 "parent": s["parent"], "role": role, "round": v.get("round"), "period": period,
+                                 "changes": v["changes"], "step": v.get("step"), "against": base, **q,
+                                 "d": d["d"], "se": d["se"], "p": d["p"], "ok": bool(ver), "why": ver.why,
+                                 "ledger": period == "train"})
+        if period == "train":                                   # every variant tried counts (check picks, not tries)
+            self.ledger.trial(f"evolver:{s['family']}", f"{s['id']}:{vid}", d["p"], discovery=False, n=q["n"],
+                              effect_r=d["d"], role=role, registry=row["id"])
+        if period == "train":
+            v.update(n=q["n"], total=q["total"], mean=q["mean"], d=d["d"], se=d["se"], p=d["p"], ok=bool(ver), why=ver.why)
+        else:
+            v[period] = {**q, "ok": bool(ver), "why": ver.why}
+        return bool(ver)
+
+    def _after_variants(self, st: dict, s: dict) -> str:
+        r = s["round"]
+        doc = self.doc_of(s, s["best"])
+        better = [vid for vid, v in s["variants"].items() if v.get("round") == r and v["role"] == "variant"
+                  and self._measure(s, vid, s["best"], "climb")]
+        s["better"] = better
+        for vid in better:                                      # a tuned value: its far neighbour too
+            c = s["variants"][vid]["step"]
+            if not c["path"].startswith("params."):
+                continue
+            name = c["path"].split(".", 1)[1]
+            spec = V.tune(doc).get(name) or {}
+            pos = (lambda x: list(spec["choices"]).index(x)) if "choices" in spec else (lambda x: x)
+            k = 1 if pos(c["to"]) > pos(c["from"]) else -1
+            far = V.neighbour(doc, name, c["to"], k, half=s["half"])
+            params = {**(doc.get("params") or {}), name: far}
+            if far is None or not P.allowed(doc, params):
+                continue
+            nid = f"R{r}N{vid.split('V')[-1]}"
+            s["variants"][nid] = {"changes": merge(s["variants"][vid]["changes"], {**c, "from": c["to"], "to": far}),
+                                  "role": "neighbour", "of": vid, "round": r}
+            s["variants"][vid]["neighbour"] = nid
+            self._queue(s, nid, "train")
+        s["stage"] = "neighbours"
+        if s["todo"]:
+            return f"evolver: {s['id']} round {r}: {len(better)} better; their neighbours queued"
+        return self._after_neighbours(st, s)
+
+    def _after_neighbours(self, st: dict, s: dict) -> str:
+        r = s["round"]
+        cur = summ(self.trades(s, s["best"], "train"))["mean"]
+        ok = []
+        for vid in s.pop("better", []):
+            v = s["variants"][vid]
+            if v["step"]["path"].startswith("params."):
+                nid = v.get("neighbour")
+                far = None
+                if nid:
+                    nv = s["variants"][nid]
+                    far = None if nv.get("invalid") else summ(self.trades(s, nid, "train"))["mean"]
+                ns = [(V.label([v["step"]]) + " further", far)] if nid else []
+                ver = self.g("decide.climb_neighbours").test(family=s["family"], subject=f"{s['id']}:{vid}",
+                                                            tuned=True, neighbours=ns, parent_e=cur, record=False)
+                score = plateau(v.get("mean"), [cur] + ([far] if nid else []))
+                flat = score is not None and score >= self.plateau_min
+                self.store.record({"at": self.now.isoformat(timespec="seconds"), "family": s["family"],
+                                   "search": s["id"], "parent": s["parent"], "role": "plateau", "round": r,
+                                   "changes": v["changes"], "e": v.get("mean"), "neighbours_e": [cur, far],
+                                   "score": score, "min": self.plateau_min, "ok": bool(ver) and flat})
+                if not ver or not flat:
+                    v.update(ok=False, why=(ver.why if not ver else "a spike, not a plateau: neighbours earn "
+                                            + ("?" if score is None else f"{score:.0%}") + " of its R a trade"))
+                    continue
+            ok.append(vid)
+        ok.sort(key=lambda x: -(s["variants"][x].get("d") or 0.0))
+        rd = s["rounds"][-1]
+        rd["better"] = len(ok)
+        if not ok:
+            if not s["half"]:
+                s["half"] = True
+                rd["kept"] = False
+                return self._round(st, s)
+            rd["kept"] = False
+            return self._to_check(st, s, "no step better on train, at full and half steps")
+        s["combo"] = {"kept": [ok[0]], "queue": ok[1:], "cur": ok[0], "n": 0}
+        return self._next_combo(st, s)
+
+    def _next_combo(self, st: dict, s: dict) -> str:
+        cb = s["combo"]
+        while cb["queue"]:
+            vid = cb["queue"].pop(0)
+            step = s["variants"][vid]["step"]
+            if any(s["variants"][k]["step"]["path"] == step["path"] for k in cb["kept"]):
+                continue                                         # the same param the other way: never both
+            cb["n"] += 1
+            cid = f"R{s['round']}K{cb['n']}"
+            s["variants"][cid] = {"changes": merge(s["variants"][cb["cur"]]["changes"], step), "role": "combo",
+                                  "round": s["round"], "adds": vid}
+            cb["trying"] = cid
+            self._queue(s, cid, "train")
+            s["stage"] = "combo"
+            return f"evolver: {s['id']} round {s['round']}: combining {V.label([step])} with the best so far"
+        return self._evolve(st, s)
+
+    def _after_combo(self, st: dict, s: dict) -> str:
+        cb = s["combo"]
+        cid = cb.pop("trying")
+        ok = self._measure(s, cid, s["best"], "combo")
+        adds = ok and s["variants"][cid]["total"] > summ(self.trades(s, cb["cur"], "train"))["total"]
+        if adds:
+            cb["kept"].append(s["variants"][cid]["adds"])
+            cb["cur"] = cid
+        else:
+            s["variants"][cid]["ok"] = False
+        return self._next_combo(st, s)
+
+    def _evolve(self, st: dict, s: dict) -> str:
+        cb = s.pop("combo")
+        vid = cb["cur"]
+        s["k"] += 1
+        k = s["k"]
+        v = s["variants"][vid]
+        v["evolution"] = k
+        s["evolutions"].append(vid)
+        rd = s["rounds"][-1]
+        rd.update(kept=True, vid=vid, steps=[s["variants"][x]["step"] for x in cb["kept"]],
+                  change=V.label([s["variants"][x]["step"] for x in cb["kept"]]),
+                  after=summ(self.trades(s, vid, "train")))
+        try:
+            from .deploy import write_evolution
+            rd["file"] = write_evolution(self.root, s, vid, k, self.now)
+        except (OSError, ValueError, SpecError) as e:              # a report file: never stops the chain
+            rd["file"] = None
+            rd["file_error"] = str(e)[:200]
+        s["best"], s["half"] = vid, False
+        if k >= self.max_evolutions:
+            return self._to_check(st, s, f"{k} evolutions (climb.max_evolutions)")
+        return self._round(st, s)
+
+    def _to_check(self, st: dict, s: dict, why: str) -> str:
+        s["ended"] = why
+        if not s["evolutions"]:
+            return self._finish(st, s, "nothing", f"no evolution: {why}")
+        for vid in ["P"] + s["evolutions"]:
+            self._queue(s, vid, "check")
+        s["stage"] = "check"
+        return f"evolver: {s['id']} {s['parent']}: {len(s['evolutions'])} evolutions ({why}); check queued"
+
+    def _after_check(self, st: dict, s: dict) -> str:
+        base = self.trades(s, "P", "check")
+        s["checks"] = {"P": summ(base)}
+        need = int(self.g("decide.climb_check").param("floor", "n", MIN_TRADES))
+        pick, few = None, 0
+        for vid in s["evolutions"]:
+            ok = self._measure(s, vid, "P", "check", "decide.climb_check", period="check")
+            s["checks"][vid] = s["variants"][vid]["check"]
+            few += s["checks"][vid]["n"] < need
+            if ok:
+                pick = vid                                      # the latest one that holds
+        if pick is None:
+            if few == len(s["evolutions"]):
+                return self._finish(st, s, "too_few", f"too few trades to check (each evolution under {need} on check)")
+            return self._finish(st, s, "nothing", "no evolution holds on check: at least the base's total and "
+                                                  "R a trade there")
+        s["pick"] = pick
+        return self._deploy(st, s, pick)
+
+    def _deploy(self, st: dict, s: dict, pick: str) -> str:
+        fam = s["family"]
+        vs = self.versions(fam)
+        lim = self.limit(fam, self.portfolio().get(fam) or {}, vs)
+        if lim:
+            return self._finish(st, s, "refused", f"e{s['variants'][pick]['evolution']} holds, but {lim[1]}")
+        from .deploy import write_evolved
+        n = max(vs) + 1
+        try:
+            path = write_evolved(self.root, s, pick, n, self.now)
+        except ValueError as e:
+            return self._finish(st, s, "refused", f"the new file isn't valid: {e}"[:300])
+        v = s["variants"][pick]
+        name = f"{fam}@v{n}"
+        self.store.event("NEW", fam, self.now, variant=name, parent=s["parent"], search=s["id"], origin="evolver",
+                         change=V.label(v["changes"]), path=path,
+                         why=f"e{v['evolution']}: train {s['base_train']['total']:+.1f}→{summ(self.trades(s, pick, 'train'))['total']:+.1f}R; "
+                             f"check {s['checks']['P']['total']:+.1f}→{s['checks'][pick]['total']:+.1f}R "
+                             f"on {s['checks'][pick]['n']}")
+        return self._finish(st, s, "new", f"{name}: {V.label(v['changes'])}", version=name)
+
+    def _finish(self, st: dict, s: dict, outcome: str, why: str, version: str | None = None) -> str:
+        """The chain's line in data/evolver/chains.jsonl (results/EVOLUTIONS.md), then done for this base."""
+        evo = []
+        for vid in s.get("evolutions") or []:
+            v = s["variants"][vid]
+            rd = next((x for x in s["rounds"] if x.get("vid") == vid), {})
+            evo.append({"k": v["evolution"], "variant": vid, "changes": v["changes"], "label": V.label(v["changes"]),
+                        "train": summ(self.trades(s, vid, "train")), "check": (s.get("checks") or {}).get(vid),
+                        "file": rd.get("file")})
+        self.store.chain({"id": s["id"], "at": self.now.isoformat(timespec="seconds"), "family": s["family"],
+                          "base": s["parent"], "qualified": s.get("qualified"), "window": s["window"],
+                          "outcome": outcome, "why": why, "version": version, "ended": s.get("ended"),
+                          "base_train": s.get("base_train"), "base_check": (s.get("checks") or {}).get("P"),
+                          "rounds": s["rounds"], "evolutions": evo, "pick": s.get("pick"),
+                          "backtests": s.get("units", 0), "from_cells": s.get("reused", 0),
+                          "hours": round((time.time() - s.get("t0", time.time())) / 3600, 2)})
+        return self._done(st, s["family"], s["key"], outcome, why, refuse=outcome not in ("new",),
+                          variant=s["parent"])
+
+
+def evolution_name(family: str, version: str, k: int) -> str:
+    """results/evolutions/<family>_v<N>_e<k>.tsf.yaml"""
+    return f"{family}_v{version}_e{k}.tsf.yaml"
+
+
+__all__ = ["Climber", "CLIMB_V", "merge", "hints", "summ", "evolution_name"]

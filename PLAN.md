@@ -98,7 +98,7 @@ marked `works:`. A family still being worked on has `# iterating: <why>` on its 
   then the held backfill cells and the widened formations (`*_wide`) on every symbol, by themselves.
 - xauusd_us_to_asia_continuation (XAUUSD, XAGUSD H1) → the Formationer's verdict.
 - island_reversal_bottom and island_reversal_top (NAS100, US500, GER40 H1; written 2026-10-09) → the Formationer's verdict.
-- The evolver's searches (CPCV since T-59) → results/EVOLVER.md.
+- The evolver's climb (T-69, replaced the search 2026-10-09) → results/EVOLUTIONS.md, results/EVOLVER.md.
 
 ## Research plan
 
@@ -125,8 +125,9 @@ go on top; the owner's (`for: owner`) are saved in TODO.md → For you.
    levels first.
 5. **Other session opens for index_orb's idea**: London (EURUSD, GBPUSD) and Tokyo (USDJPY) are untried; gold, oil,
    bitcoin, US500 and GER40 opens failed: a research job first.
-6. **Evolve the evolver** (it found little so far): the smoothed-surface optimum, the stitched out-of-sample
-   t-statistic (check it doesn't loosen decide.evolver_oos), at most 1 free parameter per 200 OOS trades.
+6. **Evolve the evolver**: the climb replaced the search (T-69, 2026-10-09); read its first chains in
+   results/EVOLUTIONS.md; next: a "jump" variant to the level the MFE hints point to if one-step moves are too slow,
+   and the shuffled-paths test (T-80).
 7. **GitHub repos for the technical side** (owner, 2026-10-05): the 57-repo list in research/REPOS.md, scanned by
    the free agents (`repo-*` topics); open a repo only when its answer says `take`. Done when each is proven or dropped.
 
@@ -153,7 +154,7 @@ go on top; the owner's (`for: owner`) are saved in TODO.md → For you.
 
 1. **A plain-MA control** beside every family's backfill: a strategy that doesn't beat an untuned moving-average
    rule on the same track has no edge of its own (an audit item when built).
-2. **The evolver's search wider** (direction 6): the left half of improvement 2 of 2026-10-05.
+2. **The climb's first chains** (direction 6): do the MFE hints point where the steps went? (results/EVOLUTIONS.md)
 3. **A minute-of-hour expression function** if lead (c) above is worth a formation.
 
 ## Knowledge rules and their tests

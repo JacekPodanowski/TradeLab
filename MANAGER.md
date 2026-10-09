@@ -113,7 +113,9 @@ Only with new Lab results since your last run (0.3).
 
 1. **The summary** (start from the SINCE.md lines for your section) in `research/journal/<UTC date>.md` (≤ 30 lines a run): what the Lab tested since your last
    run (BACKFILL.md, EVOLVER.md, formations/INDEX.md, jobs/), numbers from the analyzer only, ≥ 100 trades to
-   conclude.
+   conclude. A new evolver version (origin `evolver`, T-69): read its chain in **results/EVOLUTIONS.md** (each
+   round's change, train before → after, the MFE hints, the check) and write the compendium entry's why from it
+   once the switch rule applies it.
 2. **Read the Lab's archive work** (CLAUDE.md task F; owner, 2026-10-09: the Lab archives by itself, you no longer run
    `tradelab archive`): `results/ARCHIVE.md` lists what the Lab moved (the numbers are on its ARCHIVE.md line and in
    knowledge/failed.md; a harvested draft's are in research/intake.jsonl) and what it left for you:

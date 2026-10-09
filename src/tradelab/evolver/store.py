@@ -3,6 +3,8 @@
     state.json       the search in progress (a step does one backtest, so a search spans many steps) and the
                      searches already done (family, parent, window)
     registry.jsonl   every variant ever tried, one line each, with its p-value: the FDR correction counts them all
+    chains.jsonl     every finished climb chain (climb.py, T-69): its rounds, evolutions, check and outcome;
+                     report.py turns it into results/EVOLUTIONS.md
     events.jsonl     every event (NEW, PROMOTE, RETIRE, REFUSED, NEEDS_REVIEW, SEARCH): analyzer/evolution.py
                      turns it into the BRIEF's EVOLVER line and SUMMARY's EVOLUTION table
     runs/<id>.json   one backtest result per (variant document, track, period): [[exit time, R], ...], so a
@@ -96,6 +98,13 @@ class Store:
     def event(self, kind: str, family: str, now: datetime, **kw) -> dict:
         row = {"at": now.astimezone(UTC).isoformat(timespec="seconds"), "event": kind, "family": family, **kw}
         self._append("events.jsonl", row)
+        return row
+
+    def chains(self, family: str | None = None) -> list[dict]:
+        return [r for r in self._lines("chains.jsonl") if family is None or r.get("family") == family]
+
+    def chain(self, row: dict) -> dict:
+        self._append("chains.jsonl", row)
         return row
 
     # ---------------- backtest results ----------------
