@@ -76,7 +76,10 @@ harvester turns them into draft files once, so nobody does it by hand (`research
    reports) is split into jobs of 8 items. **The chart-pattern catalogues went to the Manager** (owner,
    2026-10-09: the agents coded the first 8 wrong): their jobs wait in `convert/manager/` and are never queued again.
 3. The sync imports them like any draft (the source `<id>#<item>`) and appends the `## TradeLab import` section to
-   the **original** inbox file, which stays whole. results/HARVESTER.md shows the jobs still waiting.
+   the **original** inbox file, which stays whole. results/HARVESTER.md shows the jobs still waiting. An answer with
+   no draft (and no `No file:` reason per item) is queued **once more**; a second one, or an explained one, adds
+   `No draft: <why>` under `## TradeLab import` and is listed in HARVESTER.md ("Converter, no draft"). One job again
+   by hand: `tradelab research harvester convert --again <id>` (clears its ledger entry, queues it; T-76).
 
 ## Safety
 

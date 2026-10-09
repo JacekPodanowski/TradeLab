@@ -120,6 +120,52 @@ def prepare(root: Path, work: Path, data: Path | None = None) -> dict:
     return {"queued": queued, "skipped": skipped}
 
 
+def _report(root: Path, jid: str) -> str:
+    p = Path(root) / "research" / "inbox" / "free" / f"{original(jid)}.md"
+    text = p.read_text(encoding="utf-8", errors="replace")
+    m = CUT.search(text)
+    return text[:m.start()] if m else text
+
+
+def rebuild(root: Path, work: Path, jid: str) -> bool:
+    """Write the job `jid` again (a catalogue part `<id>__<k>` as its k-th chunk). False when the report or the part
+    is gone."""
+    try:
+        report = _report(root, jid)
+        if SEP in jid:
+            body, cat = chunks(report)[int(jid.split(SEP)[1]) - 1], True
+        else:
+            body, cat = report, False
+    except (OSError, ValueError, IndexError):
+        return False
+    d = Path(work) / DIR
+    d.mkdir(exist_ok=True)
+    for sub in ("failed", "manager"):                     # an old failed copy would shadow the new job
+        (d / sub / f"{jid}.md").unlink(missing_ok=True)
+    (d / f"{jid}.md").write_text(_job(jid, body, cat), encoding="utf-8")
+    return True
+
+
+def again(root: Path, work: Path, data: Path | None, jid: str) -> bool:
+    """Run one convert again (`tradelab research harvester convert --again <id>`): its ledger entry cleared, the job
+    queued. False when the job can't be rebuilt (the ledger is then left alone)."""
+    if not rebuild(root, work, jid):
+        return False
+    p = Path(data or Path(root) / "data") / "research" / "harvester.json"
+    try:
+        ledger = json.loads(p.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return True
+    if ledger.pop(PREFIX + jid, None) is not None:
+        p.write_text(json.dumps(ledger, indent=1), encoding="utf-8")
+    return True
+
+
+def explained(text: str) -> bool:
+    """The agent's answer says, item by item, why nothing was coded: `No file:` lines and no `**File:**` line."""
+    return bool(re.search(r"^No file:", text, re.M)) and not re.search(r"^\*\*File:\*\*", text, re.M)
+
+
 def _done(root: Path, data: Path | None) -> set[str]:
     p = Path(data or Path(root) / "data") / "research" / "harvester.json"
     try:

@@ -648,6 +648,10 @@ def _research_harvester(args) -> int:
         return 0
     if args.what == "convert":                       # once (owner, 2026-10-09): the waiting reports -> draft files
         from .research import convert
+        if args.again:                               # one job again: its ledger entry cleared, then queued
+            ok = convert.again(root, work, data_dir(), args.again)
+            print(f"convert {args.again}: " + ("queued again" if ok else "no such report or part in research/inbox/free/"))
+            return 0 if ok else 2
         r = convert.prepare(root, work, data_dir())
         print(f"{len(r['queued'])} report(s) queued for the one-time converter in {work / convert.DIR}: "
               f"{', '.join(r['queued']) or '-'}")
@@ -1108,6 +1112,7 @@ def build_parser() -> argparse.ArgumentParser:
                                         "| convert (once: the waiting reports into draft files)")
     p.add_argument("what", choices=("status", "sync", "run", "check", "convert"), nargs="?", default="status")
     p.add_argument("file", nargs="?", help="check: an inbox file (research/inbox/free/<id>.md)")
+    p.add_argument("--again", metavar="ID", help="convert: run one job again (a report id, or <id>__<k> for a catalogue part)")
     p.add_argument("--on-host", action="store_true", help="run: allow it outside the harvester container")
     p.add_argument("--dir", help="the WebHarvester repo (default: next to this repo, /harvester in a container)")
     p.add_argument("--once", action="store_true", help="run: one topic, then stop")

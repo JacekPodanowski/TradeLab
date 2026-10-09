@@ -118,3 +118,46 @@ def test_a_catalogue_parts_import_lands_under_the_original(tmp_path):
     assert hv.sync(root, work, root / "data")["collected"] == ["convert-chart-patterns__2"]
     assert not (root / "research" / "inbox" / "free" / "convert-chart-patterns__2.md").exists()
     assert (root / "research" / "inbox" / "free" / "chart-patterns.md").read_text(encoding="utf-8").startswith("# chart-patterns")
+
+
+def _result(root, work, name, body):
+    res = work / "results" / f"convert-{name}.md"
+    res.write_text(body, encoding="utf-8")
+    os.utime(res, (time.time() - 60, time.time() - 60))
+    return res
+
+
+def test_a_convert_with_no_draft_is_queued_once_then_reported(tmp_path):
+    root, work = _repo(tmp_path)
+    (work / "results").mkdir()
+    ledger = root / "data" / "research" / "harvester.json"
+    body = "# convert-gold-ideas\n## 1 · STRATEGY · Gold channel break\n**File:** strategies/nothere/v1.tsf.yaml\n"
+    _result(root, work, "gold-ideas", body)
+    hv.sync(root, work, root / "data")
+    assert (work / "convert" / "gold-ideas.md").exists()                      # once more
+    assert json.loads(ledger.read_text())["convert-gold-ideas"]["status"] == "requeued"
+    assert "No draft" not in (root / "research" / "inbox" / "free" / "gold-ideas.md").read_text(encoding="utf-8")
+    _result(root, work, "gold-ideas", body)
+    hv.sync(root, work, root / "data")                                        # the second answer: reported
+    assert "No draft: the converter made no valid draft" in (root / "research" / "inbox" / "free" / "gold-ideas.md").read_text(encoding="utf-8")
+    assert json.loads(ledger.read_text())["convert-gold-ideas"]["no_draft"] is True
+    assert "gold-ideas" in (root / "results" / "HARVESTER.md").read_text(encoding="utf-8").split("Converter, no draft")[1]
+
+
+def test_an_explained_no_file_answer_is_not_retried(tmp_path):
+    root, work = _repo(tmp_path)
+    (work / "results").mkdir()
+    _result(root, work, "gold-ideas", "# convert-gold-ideas\n## 1 · STRATEGY · X\nNo file: needs a month-of-year condition\n")
+    hv.sync(root, work, root / "data")
+    assert not (work / "convert" / "gold-ideas.md").exists()
+    assert "nothing codable" in (root / "research" / "inbox" / "free" / "gold-ideas.md").read_text(encoding="utf-8")
+
+
+def test_again_clears_the_ledger_and_queues_the_job(tmp_path):
+    root, work = _repo(tmp_path)
+    ledger = root / "data" / "research" / "harvester.json"
+    ledger.parent.mkdir(parents=True)
+    ledger.write_text(json.dumps({"convert-gold-ideas": {"status": "collected"}, "other": {}}), encoding="utf-8")
+    assert C.again(root, work, root / "data", "gold-ideas")
+    assert (work / "convert" / "gold-ideas.md").exists() and json.loads(ledger.read_text()) == {"other": {}}
+    assert not C.again(root, work, root / "data", "no-such-report")

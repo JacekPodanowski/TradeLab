@@ -668,6 +668,18 @@ def sync(root: Path, work: Path | None = None, data: Path | None = None, paused:
             except Exception as e:                       # noqa: BLE001  the sync goes on
                 sect = ""
                 log.warning("harvester: importing the converted drafts of %s failed: %s", orig, e)
+            if not sect:                                 # no draft came out: once more, then say so (T-76)
+                from . import convert
+                if not convert.explained(text) and not ledger.get(tid, {}).get("retried") \
+                        and convert.rebuild(root, work, tid[len(CONVERT):]):
+                    ledger[tid] = {"status": "requeued", "at": now_iso(), "retried": 1, "converted": orig}
+                    r.unlink()
+                    collected.append(tid)
+                    log.warning("harvester: %s made no draft: queued once more", tid)
+                    continue
+                why = ("the converter found nothing codable in it" if convert.explained(text)
+                       else "the converter made no valid draft, also on its second try")
+                sect = f"## TradeLab import\n\nNo draft: {why}. Review its items as usual.\n"
             target = inbox / f"{orig}.md"
             if target.exists():
                 if sect:
@@ -675,7 +687,9 @@ def sync(root: Path, work: Path | None = None, data: Path | None = None, paused:
                                       encoding="utf-8")
             else:
                 (inbox / f"{tid}.md").write_text(text.rstrip() + ("\n\n" + sect if sect else "\n"), encoding="utf-8")
-            ledger[tid] = {"status": "collected", "at": now_iso(), "converted": orig}
+            ledger[tid] = {"status": "collected", "at": now_iso(), "converted": orig,
+                           **({"no_draft": True} if "No draft:" in sect else {}),
+                           **({"retried": 1} if ledger.get(tid, {}).get("retried") else {})}
             r.unlink()
             collected.append(tid)
             continue
@@ -732,6 +746,7 @@ def sync(root: Path, work: Path | None = None, data: Path | None = None, paused:
 
 def report(topics: list[dict], ledger: dict, st: dict, imports: list[str] | None = None,
            converting: list[str] | None = None) -> str:
+    nodraft = sorted(k[len(CONVERT):] for k, v in ledger.items() if k.startswith(CONVERT) and v.get("no_draft"))
     agent = "idle"
     if st.get("running"):
         agent = f"running `{st['running']}` since {st.get('started', '?')}"
@@ -761,6 +776,7 @@ def report(topics: list[dict], ledger: dict, st: dict, imports: list[str] | None
         f"**Agent:** {agent}", "",
         *([f"**One-time converter:** {len(converting)} older report(s) waiting to become draft files "
            f"(research/convert.py): {', '.join(converting)}", ""] if converting else []),
+        *([f"**Converter, no draft** (tried twice or nothing codable): {', '.join(nodraft)}", ""] if nodraft else []),
         "| topic | state |", "|---|---|", *(rows or ["| - | no topics in research/topics.yaml |"]), "",
         *(["## Imports", "",
            "The agents' drafts the Lab took into the library (research/intake.py, research/intake.jsonl): testing = in "
