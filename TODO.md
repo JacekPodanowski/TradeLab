@@ -46,16 +46,24 @@ The research tools of Phase 3 are built and ran their first full passes on the L
 
 Each task: on `main` (`git checkout main && git pull`), run what it says, report the numbers in its own line under it, and add its History line (by its title). The Lab pulls `main` and restarts its workers on new code by itself, and the Trader rebuilds itself an hour after each Manager run when idle (docs/DOCKER.md, The Trader updates itself); the dashboard restarts on new code too.
 
-#### Watch the new research scheduler on the Lab for an hour (T-62)
-The research service now runs one scheduler over 6 worker processes (T-61, docs/CORES.md; the 6th core added the same day). On `main`: check `results/LAB.md` shows research and the dashboard on the newest commit (both restart by themselves on new code), then watch the Research page's Cores card for an hour of normal research. Passing: a core shows "helping <lane>" only while its own lane's next list is empty; never more than 6 tasks at once; every lane with work has its own core working; a new task appears within ~2 s without reloading; the bars move in 20% steps. Then Sleep 1 h on the panel: within ~10 min every core shows its stopped task grey with a zzz, `docker top tradelab-research` shows one python process (the workers ended), `WebHarvester/paused` exists; Wake now: the stopped tasks resume (a backfill cell `paused` → done with the same numbers as before). Report what you saw here; problems become a task. **Files:** none. Small.
-→ Local agent 2026-10-06 17:25 UTC: all workers on the newest commit (b106e7a); the Lab was idle (every cell, formation and job done), so nothing to watch. The CPCV search key (T-59) makes the evolver search every family again: watch then. Note: progress now moves in 10% steps (85a7504) and formation tests run side by side (b106e7a), so check those instead of 20% steps and one-at-a-time.
-
 ### Haiku 1
 
 `You are Haiku 1: do every task assigned to you in TODO.md, following CLAUDE.md.`
 
 **Suggested model:** Haiku: running, reporting and simple tasks; hand the searches and reads to a Haiku subagent (CLAUDE.md Rules of work 13).
 
+
+#### Watch the Trader's broker timeouts for a day (T-77)
+After T-74 (2026-10-09): the Trader is back and trading, but the broker timed out twice on 10-09 (14:02 and 14:18 UTC, `BROKER_LOST`: no reply to payloadType 2121 within 20 s, results/HEALTH.md). Run `tradelab trader status` and read results/HEALTH.md once a day for 24 h. Passing: no new BROKER_LOST or GAP in the Trader's window. Report the count and the times here; if they recur, open a small task on the Trader's reconnect (not a cost or strategy change). **Files:** none. Small.
+
+### Haiku 2
+
+`You are Haiku 2: do every task assigned to you in TODO.md, following CLAUDE.md.`
+
+**Suggested model:** Haiku: running, reporting and simple tasks; hand the searches and reads to a Haiku subagent (CLAUDE.md Rules of work 13).
+
+#### Watch the research cores while the Lab has work (T-78)
+The rest of T-62 (2026-10-09): the Sleep and Wake check passed (research off 16:35 UTC: the workers stopped, one process left, WebHarvester/paused written within a minute; Wake 16:37 UTC: the flag cleared, 9 processes back). But the Lab had no research queued, so no core ever worked and the Cores card was never seen busy. When research has work (results/LAB.md → research queue, or the Research page's Cores card shows a lane 'now'), watch an hour: a core shows 'helping <lane>' only while its own lane's next list is empty; never more than 6 tasks at once; every lane with work has its own core working; a new task appears within ~2 s; progress moves in 10% steps (85a7504). Report what you saw here; a problem becomes a task. **Files:** none. Small.
 
 ### Sonnet 1
 
@@ -124,6 +132,8 @@ The Inventor's (INVENTOR.md, PLAN.md → Inventions 1), not a session's. Build w
 
 ## History
 
+2026-10-09 · Find why the Trader stopped sending rows (T-74) · SMALL · DONE · the PC rebooted without a clean shutdown on 10-07 19:48 UTC and then slept: the Trader was down ~40 h (no positions open); the host CLI timed out on host.docker.internal, now 127.0.0.1 outside containers (sync/lab.py); HEALTH.md reads to 10-09 15:24
+2026-10-09 · Sleep and wake the research scheduler on the Lab (T-62) · SMALL · DONE (the active watch is T-78) · Sleep stopped the workers and wrote WebHarvester/paused within a minute; Wake cleared it; the Lab had no research queued, so no core ever worked to watch
 2026-10-09 · Check the free agents' first draft files were imported (T-73) · SMALL · DONE · the convert queue is empty (20 reports converted; the chart-pattern catalogues wait for the Manager); the first free result's drafts, the strategies' portfolio lines and backfill cells are in; 3 converted reports produced no draft: opened as T-76
 2026-10-09 · Stop badly coded drafts; chart patterns to the Manager (owner asked) · SMALL · DONE · the 8 converted chart patterns were coded wrong (4 never fire, H&S without a head, 2 duplicates): archived as coded wrong; the import now dry-runs every draft on a year of our bars (research/dryrun.py) and refuses one that never fires or is a state; the brief names the traps; the 15 catalogue jobs wait for the Manager (Owner's findings)
 2026-10-09 · Keep the free agents running and show how they're doing (owner asked) · SMALL · DONE · opencode.json denies (not asks) reads outside the agents' folder, which ended the first convert job twice with nothing saved; the convert prompt, how.md and check_draft.py say so; the panel's WebHarvester page shows one live line (searches, files written, refused actions, latest step: WebHarvester/live.json); SINCE.md lists harvested drafts that survived (backfill or verdict)
@@ -132,5 +142,3 @@ The Inventor's (INVENTOR.md, PLAN.md → Inventions 1), not a session's. Build w
 2026-10-09 · One clear brief for the free agents, with their drafts' results (T-67) · MEDIUM · DONE · brief/ is 3 files instead of 8: how.md (format, vocabulary, examples), known.md (their failed drafts with numbers, failed.md, our names, leads, the sources and blocked sites already used), costs.md; the root known.md is gone
 2026-10-09 · Import the free agents' draft files and test them (T-64) · BIG · DONE · research/intake.py: every linked draft file (or block) is refused, a duplicate (rules fingerprint, dropped, failed.md), invalid, or imported (stamped, h_ on a clash, {enabled: false} line) and backfilled behind the others; waits while the queue is 12 h+; research/intake.jsonl, the inbox's TradeLab import section, HARVESTER.md → Imports
 2026-10-09 · Strategy format 1.2: what each parameter is and its range (T-66) · MEDIUM · DONE · every param has a role (stop, target, entry, filter, exit, time), declared or inferred from where it is used; stop and target params get a default range (±50% in 4 round steps; `{role: stop}` alone too); `fixed`, `constraints`; `tradelab strategy params`; W_STOP_NOT_TUNABLE; the evolver searches the new ranges (search key |tune2), supertrend v2's stop 5.0 is now tunable 3.0-7.0
-2026-10-09 · The Lab switches to a better version by itself (T-71) · MEDIUM · DONE · research/candidates.py `switch_better` (every 10 min in the research worker; `tradelab research candidates --switch`): a newer version better than an older one on 3Y/5Y/10Y (>= 100 trades, higher mean R a trade in all three, higher 10Y total) with its auto placebo (p <= 0.05) and 3x-stress totals above 0 → `pin`/`prune` through `evolver/portfolio.py` `write_switch`, and a draft entry in the compendium (`Why it worked: TODO (Manager)`, listed by `tradelab knowledge check`); a pin chosen by hand is never switched away from; first live switch: index_orb v2 over v1 (10Y +0.16R/tr vs +0.15, placebo p 0.012/0.001)
-2026-10-09 · The Lab archives failed strategies and formations by itself (T-68) · MEDIUM · DONE · `archive.auto` (every 10 min in the research worker; `tradelab archive auto`) archives what `suggest` lists except pinned, `# iterating` and demo-trading families; "looks broken" (0 trades, under 100 trades over 10Y, no events, study and backtest far apart) is never archived but listed in results/ARCHIVE.md for the Manager; the record is the ARCHIVE.md line plus a knowledge/failed.md line (a harvested draft: an `archived` line in research/intake.jsonl instead); gitsync publishes research/archive_watch.json and intake.jsonl; first pass archived 4 strategies and 9 formations
