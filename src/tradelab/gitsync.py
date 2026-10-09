@@ -18,6 +18,9 @@ credentials are used (they exist on the PC; the Lab's container has none).
   Lab's own commits (only files under its paths) are replayed onto main in a temporary worktree inside .git and
   pushed from there; nobody's working files are touched. The local branch catches up once the edits are
   committed: its rebase drops the commits main already has.
+- stale lock: a crashed or killed git command leaves `.git/index.lock` behind and every later git command (the
+  Lab's, every session's) fails (2026-10-09: the Lab could not commit for 3 hours). `clear_stale_lock` removes a
+  lock older than LOCK_STALE_S (no git command of ours runs that long) before each git call, and logs it.
 """
 from __future__ import annotations
 
@@ -36,6 +39,8 @@ UTC = timezone.utc
 DEFAULTS = {"publish": False, "pull": False, "reload_code": True, "publish_every_min": 60, "pull_every_min": 5,
             "publish_paths": ["results", "Z_Communication", "formations", "strategies", "control/portfolio.yaml",
                               "knowledge", "control/jobs", "research/archive_watch.json", "research/intake.jsonl"]}
+LOCK_STALE_S = 300                      # a git lock file older than this belongs to a git command that died
+LOCKS = ("index.lock", "HEAD.lock", "shallow.lock")
 NEVER = ("strategies/_inbox",)          # received strategy files wait for the owner's review: never published by the Lab
 
 
@@ -81,7 +86,27 @@ def _env(s: GitSettings) -> dict:
     return env
 
 
+def clear_stale_lock(root: Path, max_age_s: float = LOCK_STALE_S) -> list[str]:
+    """Remove git's lock files in `root`'s .git when they are older than `max_age_s`; returns the names removed."""
+    gitdir = Path(root) / ".git"
+    if not gitdir.is_dir():                                           # a worktree / submodule: .git is a file
+        return []
+    now, removed = datetime.now(UTC).timestamp(), []
+    for name in LOCKS:
+        f = gitdir / name
+        try:
+            age = now - f.stat().st_mtime
+            if age > max_age_s:
+                f.unlink()
+                removed.append(name)
+                log.warning("removed a stale %s (%d min old; no git command runs that long)", name, age // 60)
+        except OSError:                                               # none there, or git just released it
+            continue
+    return removed
+
+
 def git(root: Path, s: GitSettings, *args: str, timeout: int = 60) -> subprocess.CompletedProcess:
+    clear_stale_lock(root)
     return subprocess.run(["git", "-C", str(root), *args], capture_output=True, text=True, timeout=timeout, env=_env(s))
 
 

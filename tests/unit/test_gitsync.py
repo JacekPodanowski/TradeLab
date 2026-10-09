@@ -234,3 +234,22 @@ def test_the_worker_publishes_even_when_its_pull_is_blocked(repos):
     done = GitLink(lab, {}).tick()
     assert "git:error" in done and "README.md" in done["git:error"]
     assert done["git:publish"]["aside"] == 1 and "results/BRIEF.md" in sh(bare, "ls-tree", "-r", "--name-only", "main")
+
+
+def test_a_stale_git_lock_is_removed_and_a_fresh_one_is_left(repos):
+    import os
+    import time
+
+    from tradelab.gitsync import clear_stale_lock
+
+    lab, _, _ = repos
+    lock = lab / ".git" / "index.lock"
+    lock.write_text("")
+    assert clear_stale_lock(lab) == [] and lock.exists()              # just made: a git command may be running
+    old = time.time() - 3600
+    os.utime(lock, (old, old))
+    assert clear_stale_lock(lab) == ["index.lock"] and not lock.exists()
+    lock.write_text("")
+    os.utime(lock, (old, old))
+    s = GitSettings("origin", "main", "")
+    assert status(lab, s)["repo"] and not lock.exists()               # every git call of the Lab clears it first
