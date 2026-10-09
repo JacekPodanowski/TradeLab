@@ -3,17 +3,17 @@
 What the Lab produced since the Manager's and the Inventor's last run, then the decisions left for each. Read this first, open a report only for a line that needs it (MANAGER.md 0, INVENTOR.md 0). Written by lab-sync; numbers are the analyzer's.
 
 ## Manager: since its last run (2026-10-07 06:14, bdd9203)
-- backfill: 6 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
+- backfill: 5 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
   - index_orb@v2 (new): 3Y +0.13R/tr ±0.16 on 508 · 5Y +0.15R/tr ±0.12 on 860 · 10Y +0.16R/tr ±0.09 on 1676
   - supertrend_ema200_trend@v2 (new): 3Y +0.11R/tr ±0.08 on 471 · 5Y +0.08R/tr ±0.07 on 755 · 10Y +0.09R/tr ±0.06 on 1312
   - supertrend_ema200_trend@v3 (new): 3Y +0.11R/tr ±0.14 on 313 · 5Y +0.09R/tr ±0.12 on 493 · 10Y +0.07R/tr ±0.09 on 882
-  - … 3 more
+  - … 2 more
 - formation verdicts: 4 new or moved → results/formations/INDEX.md:
   - nas100_turn_of_month_wide: needs_more_data → rejected (no edge: excess +0.05 R, 90% CI top +0.09 < 0.1; as a trade -0.01R after costs on 1558)
   - d1_level_break_h4_wide: needs_more_data → rejected (doesn't pay: excess +0.04 R (q 0.556), but as a trade -0.11R after costs, 90% CI top -0.07)
   - … 2 more
 - job answers: 6 new → results/jobs/<name>.md: auto-placebo-index_orb-v2, auto-placebo-supertrend_ema200_trend-v2, auto-placebo-supertrend_ema200_trend-v3 …
-- evolver: 9 search(es) → results/EVOLVER.md: 0 kept, 7 refused, 2 error(s)
+- evolver: 13 search(es) → results/EVOLVER.md: 0 kept, 11 refused, 2 error(s)
 - archived: 14 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-09 · **d1_breakout_55_h4** · 3Y -0.008R/tr on 211 (not above +0.02: no edge now), 10Y -18.7R (-0.03R/tr) on 625: none ov
   - 2026-10-09 · **supertrend_h1_siblings** · 3Y -0.010R/tr on 339 (not above +0.02: no edge now), 10Y -67.1R (-0.07R/tr) on 953: no
@@ -33,17 +33,16 @@ Decisions left for the Manager:
 - compendium entries marked why TODO: 1 (index_orb v2 over v1 · 2026-10-09) → knowledge/compendium.md
 
 ## Inventor: since its last run (2026-10-07 12:30, c1c7d3e)
-- backfill: 4 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
+- backfill: 3 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
   - index_orb@v2 (new): 3Y +0.13R/tr ±0.16 on 508 · 5Y +0.15R/tr ±0.12 on 860 · 10Y +0.16R/tr ±0.09 on 1676
   - supertrend_ema200_trend@v3 (new): 3Y +0.11R/tr ±0.14 on 313 · 5Y +0.09R/tr ±0.12 on 493 · 10Y +0.07R/tr ±0.09 on 882
   - tsmom_12m@v2 (new): 3Y +0.05R/tr ±0.08 on 447 · 5Y +0.02R/tr ±0.06 on 753 · 10Y -0.03R/tr ±0.04 on 1274
-  - … 1 more
 - formation verdicts: 4 new or moved → results/formations/INDEX.md:
   - nas100_turn_of_month_wide: needs_more_data → rejected (no edge: excess +0.05 R, 90% CI top +0.09 < 0.1; as a trade -0.01R after costs on 1558)
   - d1_level_break_h4_wide: needs_more_data → rejected (doesn't pay: excess +0.04 R (q 0.556), but as a trade -0.11R after costs, 90% CI top -0.07)
   - … 2 more
 - job answers: 4 new → results/jobs/<name>.md: auto-placebo-index_orb-v2, auto-placebo-supertrend_ema200_trend-v3, auto-stress-index_orb-v2 …
-- evolver: 6 search(es) → results/EVOLVER.md: 0 kept, 4 refused, 2 error(s)
+- evolver: 11 search(es) → results/EVOLVER.md: 0 kept, 9 refused, 2 error(s)
 - archived: 14 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-09 · **d1_breakout_55_h4** · 3Y -0.008R/tr on 211 (not above +0.02: no edge now), 10Y -18.7R (-0.03R/tr) on 625: none ov
   - 2026-10-09 · **supertrend_h1_siblings** · 3Y -0.010R/tr on 339 (not above +0.02: no edge now), 10Y -67.1R (-0.07R/tr) on 953: no
@@ -76,4 +75,5 @@ Decisions left for the Inventor:
 - explore-20261007-1724: testable 4 (3 strategy, 1 formation)
 - explore-20261007-1744: testable 1 (1 formation)
 - explore-20261007-1813: testable 3 (1 strategy, 2 formation)
-- … 9 more files: the Manager's task 4 lists them
+- explore-20261007-1826: testable 2 (2 strategy)
+- … 8 more files: the Manager's task 4 lists them

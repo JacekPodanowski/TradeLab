@@ -4,7 +4,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 R per trade; d = the variant minus its parent on the same trades.
 
 - **waits:** no
-- **searching:** S-0129 supertrend_ema200_trend@v2, stage screen, since 2026-10-09T13:14, 5 backtests (1 from backfill cells), 43 queued
+- **searching:** S-0129 supertrend_ema200_trend@v2, stage candidates, since 2026-10-09T13:14, 52 backtests (1 from backfill cells), 8 queued
 
 ## Last search per family
 
@@ -113,14 +113,13 @@ The search's choice redone on every split of the window into N groups with K tes
 
 no search has reached CPCV yet
 
-## Candidates of the latest search (S-0128)
+## Candidates of the latest search (S-0129)
 
-registry rows: screened 10, candidate 4; the first in order:
-- X-01170 screened rr 10→5: d +0.100, p 0.064
-- X-01171 screened min_bar_atr 0.05→0.075: d +0.091, p 0.094
-- X-01172 screened rr 10→3: d +0.079, p 0.18
-- X-01173 screened min_bar_atr 0.05→0.025: d +0.067, p 0.24
-- X-01174 screened rr 10→2: d +0.040, p 0.34
-- X-01175 screened min_bar_atr 0.05→0.0: d +0.031, p 0.38
-- X-01176 screened +gap_small: d +0.028, p 0.46
-- X-01177 screened range_minutes 5→15: d +0.022, p 0.43
+registry rows: screened 7; the first in order:
+- X-01184 screened sl_atr 5.0→5.5: d -0.001, p 0.53
+- X-01185 screened sl_atr 5.0→6.0: d -0.002, p 0.55
+- X-01186 screened sl_atr 5.0→7.0: d -0.004, p 0.58
+- X-01187 screened st_mult 3.0→5.0: d -0.007, p 0.52
+- X-01188 screened sl_atr 5.0→3.0: d -0.009, p 0.58
+- X-01189 screened st_mult 3.0→2.0: d -0.021, p 0.62
+- X-01190 screened st_mult 3.0→4.0: d -0.109, p 0.89
