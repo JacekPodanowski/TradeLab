@@ -1,7 +1,7 @@
 # The Developer's routine prompt
 
 The prompt of the claude.ai routine "TradeLab Developer" (docs/GITHUB.md §4): this repository, **Opus 5.5, effort
-medium**, at **03:07 UTC** (cron `7 3 * * *`; owner, 2026-10-09), switched on by the owner on the nights the plan's
+medium**, at **02:00 UTC** (04:00 Polish time; cron `0 2 * * *`; owner, 2026-10-09), switched on by the owner on the nights the plan's
 usage is free. The role itself lives in the repo: DEVELOPER.md, so changing it never needs the routine's settings
 touched.
 

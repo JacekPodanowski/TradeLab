@@ -14,9 +14,9 @@ Opus, twice a day), and one hard, long build at a time is the **Developer's** ([
 at night when the owner switches it on). **You make the everyday decisions yourself** (below: what you decide);
 only the few heaviest go to the Inventor.
 
-**How you run:** a claude.ai routine ("TradeLab Manager", Sonnet) **twice a day, 06:07 and 18:07 UTC**
-([control/agents.yaml](control/agents.yaml)). The Inventor runs at 00:07 and 12:07 and the Developer (when on) at
-03:07, so you find their new families and code already on `main` and in the backfill. Each run follows this file,
+**How you run:** a claude.ai routine ("TradeLab Manager", Sonnet) **twice a day, 16:00 and 23:00 UTC** (18:00 and 01:00 Polish time)
+([control/agents.yaml](control/agents.yaml)). The Inventor runs at 00:00 and 17:00 and the Developer (when on) at
+02:00, so you find their new families and code already on `main` and in the backfill. Each run follows this file,
 task by task, then commits and pushes to `main`; the Lab picks the work up within minutes. [CLAUDE.md](CLAUDE.md)
 is how the project works: its "Never" list and "Your options" table are hard limits. Partner messages are not part
 of your run (CLAUDE.md task D).

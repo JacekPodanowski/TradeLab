@@ -14,9 +14,9 @@ results or do the Manager's work. **One task, done well, is the whole run.**
 **The goal behind every task is profit** (CLAUDE.md): what you build helps find, prove or trade profitable
 strategies, and it must never make our results look better than they are.
 
-**How you run:** a claude.ai routine ("TradeLab Developer", Opus, effort medium) **at 03:07 UTC**, on the nights the
-owner switches it on ([control/agents.yaml](control/agents.yaml)). The Inventor ([INVENTOR.md](INVENTOR.md), 00:07
-and 12:07) marks and ranks the tasks; the Manager ([MANAGER.md](MANAGER.md), 06:07 and 18:07) finds your work on
+**How you run:** a claude.ai routine ("TradeLab Developer", Opus, effort medium) **at 02:00 UTC** (04:00 Polish time), on the nights the
+owner switches it on ([control/agents.yaml](control/agents.yaml)). The Inventor ([INVENTOR.md](INVENTOR.md), 00:00
+and 17:00) marks and ranks the tasks; the Manager ([MANAGER.md](MANAGER.md), 16:00 and 23:00) finds your work on
 `main`. [CLAUDE.md](CLAUDE.md) is your manual: its "Never" list and "Your options" table are hard limits.
 
 ## 1 · Start and take the task
@@ -89,7 +89,7 @@ and 12:07) marks and ranks the tasks; the Manager ([MANAGER.md](MANAGER.md), 06:
    tested · what's left, the Local agent task`.
 3. **The review: `research/review.md`**, overwritten, the shape of MANAGER.md (End of every run 2) with
    `by: Developer`: a title and at most 5 sentences, what now works that didn't, in **bold**.
-4. **Commit and push to `main`**: one commit, `developer: <task title> (<UTC date> 03:07)`; a rejected push →
+4. **Commit and push to `main`**: one commit, `developer: <task title> (<UTC date> 02:00)`; a rejected push →
    `git pull --rebase origin main`, test again, push. Code the Trader runs reaches it by itself at 07:07 UTC when it
    is idle (docs/DOCKER.md); the Lab's workers restart on new code within minutes.
 5. **Leave the next one ready:** a tough task you met on the way and couldn't take (a bug beside yours, a missing

@@ -1,8 +1,8 @@
 # The Manager's routine prompt
 
 The prompt of the claude.ai routine "TradeLab Manager" (docs/GITHUB.md §4): this repository, **Sonnet 5.5, effort
-medium** (owner, 2026-10-09), at **06:07 and 18:07 UTC**
-(cron `7 6,18 * * *`). The role itself lives in the repo: MANAGER.md, so changing it never needs the routine's
+medium** (owner, 2026-10-09), at **16:00 and 23:00 UTC** (18:00 and 01:00 Polish time)
+(cron `0 16,23 * * *`). The role itself lives in the repo: MANAGER.md, so changing it never needs the routine's
 settings touched.
 
 ---

@@ -10,12 +10,12 @@ spec.loader.exec_module(D)
 UTC = timezone.utc
 
 
-def test_it_acts_only_an_hour_after_the_managers_runs():
+def test_it_acts_only_an_hour_after_the_routine_runs():
     days = [datetime(2026, 10, 6, h, 7, tzinfo=UTC) for h in range(24)]
-    assert [d.hour for d in days if D.due(d)] == [1, 7, 13, 19]
+    assert [d.hour for d in days if D.due(d)] == [0, 1, 3, 17, 18]
     warsaw = timezone(timedelta(hours=2))                            # the PC's local time, summer
-    assert D.due(datetime(2026, 10, 6, 15, 7, tzinfo=warsaw))        # 13:07 UTC
-    assert not D.due(datetime(2026, 10, 6, 13, 7, tzinfo=warsaw))    # 11:07 UTC
+    assert D.due(datetime(2026, 10, 6, 20, 7, tzinfo=warsaw))        # 18:07 UTC
+    assert not D.due(datetime(2026, 10, 6, 15, 7, tzinfo=warsaw))    # 13:07 UTC
 
 
 def test_it_restarts_only_on_new_code_and_an_idle_trader():

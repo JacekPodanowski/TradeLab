@@ -1,6 +1,8 @@
 # The AI side: limits and permissions (docs/AI_TEAM.md). Owner's answers of 2026-09-29, updated 2026-10-05 and 2026-10-06
 # for the Manager (MANAGER.md), the Inventor (INVENTOR.md, 2026-10-06), the Developer (DEVELOPER.md, 2026-10-09) and the
 # free research agents (docs/FREE_RESEARCH.md).
+# Routine crons are UTC. The owner sets them in Polish time: UTC+2 until 2026-10-25, UTC+1 after. From 2026-10-25
+# shift each routine's hour by -1 (e.g. Inventor 00:00 stays, but its Polish time becomes 01:00) unless the owner says otherwise.
 # Editable by you. The agent may read it, never loosen it.
 
 plan: pro                          # Claude Pro: cloud sessions and routines share its limits
@@ -12,7 +14,7 @@ paid_usd_per_month: 0              # no API key, no purchased credits: stay insi
 manager:                           # keeps the app healthy and the research flowing (MANAGER.md; owner, 2026-10-06)
   model: sonnet                    # Claude Sonnet (currently Sonnet 5.5)
   effort: medium                   # medium (owner, 2026-10-09; was high for its first runs)
-  routine: "7 6,18 * * *"          # a claude.ai routine at 06:07 and 18:07 UTC, between the Inventor's runs
+  routine: "0 16,23 * * *"         # a claude.ai routine at 16:00 and 23:00 UTC (18:00 and 01:00 Polish time), between the Inventor's runs
   routine_name: "TradeLab Manager" # https://claude.ai/code/routines/trig_01KPfqSEA7LeR4iY9ygXKjsy (effort: set on the routine page)
   max_runs_per_day: 2              # = the schedule; no extra wakes
   wake_if: []                      # the gate (.github/workflows/brain-gate.yml) wakes nobody: the schedule runs it
@@ -31,7 +33,7 @@ manager:                           # keeps the app healthy and the research flow
 inventor:                          # invents strategies nobody publishes, develops the app (INVENTOR.md; owner, 2026-10-06)
   model: opus                      # Claude Opus (currently Opus 5.5)
   effort: medium                   # owner, 2026-10-09 (was high)
-  routine: "7 0,12 * * *"          # a claude.ai routine at 00:07 and 12:07 UTC
+  routine: "0 0,17 * * *"          # a claude.ai routine at 00:00 and 17:00 UTC (02:00 and 19:00 Polish time)
   routine_name: "TradeLab Inventor" # https://claude.ai/code/routines/trig_014AoyCrVnZvSipuDWx4E4wq (effort: set on the routine page)
   max_runs_per_day: 2
   lands_on: main
@@ -51,7 +53,7 @@ inventor:                          # invents strategies nobody publishes, develo
 developer:                         # the Inventor's helping hand: one marked task a run, finished and tested (DEVELOPER.md; owner, 2026-10-09)
   model: opus                      # Claude Opus (currently Opus 5.5)
   effort: medium
-  routine: "7 3 * * *"             # a claude.ai routine at 03:07 UTC: after the Inventor's 00:07, before the Manager's 06:07
+  routine: "0 2 * * *"              # a claude.ai routine at 02:00 UTC (04:00 Polish time): after the Inventor's 00:00, before the Manager's 16:00
   routine_name: "TradeLab Developer" # https://claude.ai/code/routines/trig_01U5gjdLJRBJCeJhULK4f1SZ (effort: set on the routine page);
                                    # switched on by the owner on the nights the plan's usage is free (off otherwise)
   max_runs_per_day: 1
