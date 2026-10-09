@@ -1,0 +1,33 @@
+formation: '1'
+id: v_top_h4
+name: V top on H4 (straight rally, apex, right side retraces 38.2%)
+kind: reversal
+source:
+  type: practitioner
+  ref: "Bulkowski, Encyclopedia of Chart Patterns, V top (thepatternsite.com)"
+  link: https://thepatternsite.com/VTop.html
+  summary: >
+    A straight-line rally ends on an apex; the right side retraces at least 38.2% of the left side, and the 38.2%
+    level is the entry. Bulkowski's stock data (daily and weekly): failure 29%, average decline 15%, meets target
+    37%; the extended V top is better (failure 3%). Our version: H4, FX, gold, indices and crypto.
+description: >
+  A rally of at least $min_drop_atr ATR over the last $span H4 bars, whose high was made in the last $apex bars,
+  with the low of the rally before those bars. The bar on which the close first falls back below the $retrace
+  level of the rally is the signal.
+market:
+  symbols: [XAUUSD, NAS100, EURUSD, GBPUSD, USDJPY, BTCUSD, XTIUSD]
+  timeframes: [H4]
+params: {span: 60, apex: 20, retrace: 0.382, min_drop_atr: 3.0}
+indicators:
+  atr:     {fn: atr, length: 14}
+  span_hi: {fn: highest, source: high, length: $span}
+  span_lo: {fn: lowest, source: low, length: $span}
+  apex_hi: {fn: highest, source: high, length: $apex}
+  apex_lo: {fn: lowest, source: low, length: $apex}
+detect:
+  short: "apex_hi == span_hi and apex_lo > span_lo and span_hi - span_lo >= $min_drop_atr * atr and cross_below(close, span_hi - $retrace * (span_hi - span_lo))"
+claim:
+  horizon_bars: 30                     # 30 H4 bars = 5 days
+  direction: with                      # with = down, the direction of the signal
+  move_atr: 2.0                        # Bulkowski's target is where the pattern started: a fixed 2-ATR stand-in here
+status: untested

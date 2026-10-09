@@ -1,0 +1,33 @@
+formation: '1'
+id: v_bottom_h4
+name: V bottom on H4 (straight decline, apex, right side retraces 38.2%)
+kind: reversal
+source:
+  type: practitioner
+  ref: "Bulkowski, Encyclopedia of Chart Patterns, V bottom (thepatternsite.com)"
+  link: https://thepatternsite.com/vBottoms.html
+  summary: >
+    A straight-line decline ends on an apex; the right side retraces at least 38.2% of the left side, and the
+    38.2% level is the entry. Bulkowski's stock data (daily and weekly): failure 19%, average rise 40%, meets
+    target 52%; the extended V bottom is better (failure 9%). Our version: H4, FX, gold, indices and crypto.
+description: >
+  A decline of at least $min_drop_atr ATR over the last $span H4 bars, whose low was made in the last $apex bars,
+  with the high of the decline before those bars. The bar on which the close first climbs back above the
+  $retrace level of the decline is the signal.
+market:
+  symbols: [XAUUSD, NAS100, EURUSD, GBPUSD, USDJPY, BTCUSD, XTIUSD]
+  timeframes: [H4]
+params: {span: 60, apex: 20, retrace: 0.382, min_drop_atr: 3.0}
+indicators:
+  atr:     {fn: atr, length: 14}
+  span_hi: {fn: highest, source: high, length: $span}
+  span_lo: {fn: lowest, source: low, length: $span}
+  apex_hi: {fn: highest, source: high, length: $apex}
+  apex_lo: {fn: lowest, source: low, length: $apex}
+detect:
+  long: "apex_lo == span_lo and apex_hi < span_hi and span_hi - span_lo >= $min_drop_atr * atr and cross_above(close, span_lo + $retrace * (span_hi - span_lo))"
+claim:
+  horizon_bars: 30                     # 30 H4 bars = 5 days
+  direction: with                      # with = up, the direction of the signal
+  move_atr: 2.0                        # Bulkowski's target is the left-side high: a fixed 2-ATR stand-in here
+status: untested
