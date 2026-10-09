@@ -115,6 +115,10 @@ origin/main`), set up the tools (`python3.12 -m venv .venv && .venv/bin/pip inst
 check whether the Lab is online (the newest `lab:` commit against PLAN.md → Last runs). Read PLAN.md, and
 **PLAN.md → For the Inventor** (what the Manager handed you). Don't touch a TODO.md slot marked `· WORKING`.
 
+**Read `results/SINCE.md` first** (owner, 2026-10-09): the Inventor's section lists what the Lab produced since your
+last commit (verdicts, job answers, evolver outcomes, archives, version switches) and the decisions left for you
+(families with you for 7 days, formations inconclusive on all 10 years); open a report only for a line that needs it.
+
 **Read only what changed since your last run** (owner, 2026-10-07: faster, cheaper runs): your last run's time is
 in PLAN.md → Last runs; `git log --since="<that time>" --name-only --format="%h %s" -- results/ strategies/
 formations/ knowledge/ control/` lists what moved. Open those files (results/BACKFILL.md for the families whose

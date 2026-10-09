@@ -39,6 +39,9 @@ results/
 ├── BACKFILL.md           the research worker: the backfill grid (+ after a cost model change: old costs beside new)
 ├── EVOLVER.md            the research worker, after each evolver step: searches, events, OOS folds (T-43)
 ├── LAB.md                lab-sync: the code each Lab worker runs, git switches, CPU (GITHUB.md §5)
+├── SINCE.md              lab-sync, every few minutes (research/since.py): per agent (Manager, Inventor) what changed since its last
+│                         `manager:` / `inventor:` commit (PLAN.md → Last runs as the fallback), the decisions left for it, one card
+│                         per inbox file; ≤ 80 lines, each names the report to open; a source not built yet says so (T-70)
 ├── DATA.md               the research worker, weekly: suspect M1 bars per symbol (broken, wick spikes, jumps)
 ├── families/
 │   └── london_breakout.md   lineage, variant comparison, best/worst segments, MFE/MAE, skips

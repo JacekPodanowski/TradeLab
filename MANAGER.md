@@ -52,6 +52,12 @@ A knowledge rule names its test (`**Tested by:** …`) and its answer is written
    longer): that is normal, never a problem to report. Do what you can without new results and skip what needs
    them; it waits in PLAN.md → Waiting for the Lab. The Lab is fast: when it comes back it catches up several
    days of work in one day, so keep sending it work meanwhile.
+3a. **Read `results/SINCE.md` first** (owner, 2026-10-09): the Lab writes it every few minutes, at most ~80 lines: your
+   section holds what changed since your last commit (new backfill verdicts, formation verdicts, job answers,
+   evolver outcomes, imports and refusals, archives, version switches, strategies made from formations) and **the
+   decisions left for you** (survivors to check, "looks broken" items, owner and watch families, compendium entries
+   marked why TODO), then one card per inbox file (testable items, files imported, or what a file is worth reading
+   for). Open a report only for a line that needs it; a line "not built yet" fills in when its task lands.
 3b. **Read only what changed since your last run** (owner, 2026-10-07: faster, cheaper runs): `git log
    --since="<your last run's time, PLAN.md → Last runs>" --name-only --format="%h %s" -- results/ research/inbox/
    strategies/ formations/ knowledge/ control/` lists what moved. Read those (the BACKFILL.md rows that changed,
@@ -82,7 +88,7 @@ task in TODO.md's Local agent slot (the PC's work), and the run note.
 
 Only with new Lab results since your last run (0.3).
 
-1. **The summary** in `research/journal/<UTC date>.md` (≤ 30 lines a run): what the Lab tested since your last
+1. **The summary** (start from the SINCE.md lines for your section) in `research/journal/<UTC date>.md` (≤ 30 lines a run): what the Lab tested since your last
    run (BACKFILL.md, EVOLVER.md, formations/INDEX.md, jobs/), numbers from the analyzer only, ≥ 100 trades to
    conclude.
 2. **Archive by the rules** (CLAUDE.md task F): `tradelab archive suggest` lists the candidates under

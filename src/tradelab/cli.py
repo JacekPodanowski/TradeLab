@@ -333,6 +333,7 @@ def _sync_worker(args) -> int:
     gitlink = GitLink(root)
     watch = CodeWatch(root, data_dir(), "lab-sync")
     lab.state["next_pull"] = {}                  # collect once as soon as the Lab starts, then every 4 h
+    since_at = 0.0
     stop = threading.Event()
     for sig in (signal.SIGTERM, signal.SIGINT):
         signal.signal(sig, lambda *_: stop.set())
@@ -344,6 +345,10 @@ def _sync_worker(args) -> int:
                 for k, v in lab.tick().items():
                     logging.getLogger("tradelab.lab").info("%s: %s", k, v)
             write_lab_md(root, data_dir(), git_config(root), gitlink.last_error)   # results/LAB.md, published with results/
+            if time.monotonic() - since_at > 300:        # results/SINCE.md: what changed since the Manager's / Inventor's last run
+                since_at = time.monotonic()
+                from .research.since import write_since_md
+                write_since_md(root)
             for k, v in gitlink.tick().items():
                 if k == "git:error":
                     lab.alert("GIT_FAILED", v)
@@ -599,6 +604,18 @@ def _research_candidates(args) -> int:
     print("candidates (profitable in 1Y, 3Y, 5Y and 10Y): " + (", ".join(names) or "none"))
     if args.write:
         print("jobs written: " + (", ".join(cd.write_jobs(root)) or "none (each is covered already)"))
+    return 0
+
+
+def _research_since(args) -> int:
+    from .paths import repo_root
+    from .research import since
+    root = repo_root()
+    if args.write:
+        print("results/SINCE.md " + ("written" if since.write_since_md(root) else "unchanged"))
+    else:
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")      # the page holds arrows; a Windows console is cp1252
+        print(since.since_md(root), end="")
     return 0
 
 
@@ -1044,6 +1061,9 @@ def build_parser() -> argparse.ArgumentParser:
     p.set_defaults(fn=_research_harvester)
     kn = sub.add_parser("knowledge", help="the compendium's rules and their tests").add_subparsers(dest="action", required=True)
     kn.add_parser("check", help="every rule names its test; what to move to Proven or failed.md").set_defaults(fn=_knowledge_check)
+    p = rs.add_parser("since", help="results/SINCE.md: what changed since the Manager's and the Inventor's last run")
+    p.add_argument("--write", action="store_true", help="write results/SINCE.md (the Lab does it every few minutes)")
+    p.set_defaults(fn=_research_since)
     kn.add_parser("results", help="write every named test's current answer into its rules").set_defaults(fn=_knowledge_results)
     ar = sub.add_parser("archive", help="move a failed strategy / formation and its reports to archive/")
     a = ar.add_subparsers(dest="what", required=True)
