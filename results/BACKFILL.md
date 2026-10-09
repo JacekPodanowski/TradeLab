@@ -1,5 +1,5 @@
-# BACKFILL  2026-10-09 16:36 UTC
-cells 248: done 248
+# BACKFILL  2026-10-09 17:09 UTC
+cells 252: done 252
 engine: ready
 read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge shows only when the interval stays above 0; ! = data warning (below); 5Y/10Y run first where 3Y is promising or 1Y or 3Y is positive, the other tracks last in the Lab's free time (held = waiting for 3Y, or for its symbol's history to finish downloading); stale = done under an older cost model, running again under costs v2
 
@@ -24,6 +24,7 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | w52wh_long@v1 | +3.9R 45tr (+0.09R/tr ±0.23) n<100 | +8.7R 85tr (+0.10R/tr ±0.16) n<100 | +13.8R 105tr (+0.13R/tr ±0.14) | +19.3R 227tr (+0.09R/tr ±0.09) |
 | xagusd_h1_ema_cross@v1 | +3.3R 14tr (+0.24R/tr ±0.61) n<100 | +3.3R 14tr (+0.24R/tr ±0.61) n<100 | +3.3R 14tr (+0.24R/tr ±0.61) n<100 | +3.3R 16tr (+0.21R/tr ±0.55) n<100 |
 | xauusd_asia_drift@v1 | +25.2R 256tr (+0.10R/tr ±0.13) | +25.3R 771tr (+0.03R/tr ±0.07) | -10.1R 1286tr (-0.01R/tr ±0.05) | -148.2R 2576tr (-0.06R/tr ±0.04) |
+| xauusd_h4_breakout_ema@v1 | +23.8R 43tr (+0.55R/tr ±0.36) n<100 | +43.4R 114tr (+0.38R/tr ±0.22) | +45.6R 168tr (+0.27R/tr ±0.18) | +32.4R 325tr (+0.10R/tr ±0.13) |
 | xauusd_h4_donchian@v1 | +27.1R 39tr (+0.69R/tr ±0.38) n<100 | +52.2R 103tr (+0.51R/tr ±0.24) | +49.5R 156tr (+0.32R/tr ±0.19) | +40.4R 291tr (+0.14R/tr ±0.14) |
 
 ## Costs: the old cost model next to v2

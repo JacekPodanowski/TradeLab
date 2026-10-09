@@ -1,0 +1,97 @@
+# Harvested from tv-xauusd-h4-trend-scripts#1 by the free research agents (2026-10-09); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: xauusd_h4_breakout_ema
+  version: 1
+  name: XAUUSD H4 Donchian break above EMA200 (2 ATR stop, 2R target)
+  author: webharvester
+  created: '2026-10-09'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD. Long only. Trend filter: H4 close above the 200-period EMA. Entry: an H4 bar closes
+    above the previous 20-bar high (a Donchian break). Initial stop: 2 x ATR(14) below entry. Target: 2R (twice the stop distance).
+    Risk 1% of equity per trade. Source: MQL5 CodeBase 77691, https://www.mql5.com/en/code/77691 (RanaAli878). Author reports
+    Jan 2020-Sep 2026 on XAUUSD H4.
+
+    '
+  tags:
+  - trend
+  - breakout
+  - gold
+  - h4
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: tv-xauusd-h4-trend-scripts#1
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - H4
+  context_timeframes: []
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 240h
+params:
+  channel: 20
+  ema_len: 200
+  sl_atr: 2.0
+  tp_r: 2.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  dc:
+    fn: donchian
+    length: $channel
+  ema200:
+    fn: ema
+    length: $ema_len
+    tf: H4
+filters:
+- name: uptrend
+  when: close > ema200
+open:
+  long:
+    trigger: close > dc.upper[1]
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    r: $tp_r
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+    tp_r:
+      role: exit
+    channel:
+      role: entry
+      choices:
+      - 10
+      - 20
+      - 55
+    ema_len:
+      role: filter
+      choices:
+      - 100
+      - 200
+  constraints: []
+risk:
+  size: default

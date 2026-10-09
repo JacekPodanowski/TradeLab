@@ -7,10 +7,12 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-09 · **xagusd_three_high_fade** · 3Y -0.31R/tr ±0.02 on 2519: loses now, the interval is below 0
+- strategy: 2026-10-09 · **vol_gated_donchian** · 3Y -0.044R/tr on 1383 (not above +0.02: no edge now), 10Y -433.2R (-0.10R/tr) on 4360: none overall
 - strategy: 2026-10-09 · **us500_orb** · 3Y -0.107R/tr on 469 (not above +0.02: no edge now), 10Y -114.5R (-0.08R/tr) on 1504: none overall
 - strategy: 2026-10-09 · **supertrend_h4_diversified** · 3Y -0.020R/tr on 779 (not above +0.02: no edge now), 10Y -71.7R (-0.03R/tr) on 2378: none overall
 - strategy: 2026-10-09 · **supertrend_h1_siblings** · 3Y -0.010R/tr on 339 (not above +0.02: no edge now), 10Y -67.1R (-0.07R/tr) on 953: none overall
 - strategy: 2026-10-09 · **pwh_pwl_sweep_reversal_eurusd_wide_f** · 3Y +0.001R/tr on 490 (not above +0.02: no edge now), 10Y -60.0R (-0.03R/tr) on 1773: none overall
+- strategy: 2026-10-09 · **orb_range_stop** · 3Y -0.027R/tr on 1657 (not above +0.02: no edge now), 10Y -173.0R (-0.03R/tr) on 5305: none overall
 - strategy: 2026-10-09 · **ichimoku_intraday** · 3Y +0.001R/tr on 1961 (not above +0.02: no edge now), 10Y -258.9R (-0.04R/tr) on 6565: none overall
 - strategy: 2026-10-09 · **eurusd_stoch_trend** · 3Y -0.10R/tr ±0.08 on 191: loses now, the interval is below 0
 - strategy: 2026-10-09 · **elder_impulse** · 3Y -0.103R/tr on 344 (not above +0.02: no edge now), 10Y -84.1R (-0.08R/tr) on 1017: none overall

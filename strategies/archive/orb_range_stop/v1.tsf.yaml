@@ -1,0 +1,101 @@
+# Harvested from tv-index-opening-range-scripts#1 by the free research agents (2026-10-09); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: orb_range_stop
+  version: 1
+  name: 45-Minute Opening-Range Breakout with a Range-Midpoint Stop
+  author: webharvester
+  created: '2026-10-09'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: NAS100, US500 (source: index futures, 5-min chart). New York opening-range breakout: build
+    the range over 09:30-10:15 ET; buy a bar close above the range high, sell a bar close below the range low; stop at the
+    range midpoint (the source''s "50% of the range" stop, which is exactly the midpoint); take profit at 1.1 x risk; flat
+    before the cash close; skip ranges narrower than 0.35% of price. Revisits the failed NAS100 opening-range lines (formation
+    nas100_orb_breakout, strategy us500_orb) with new evidence: a range-scaled structural stop, a 1.1R target and a minimum-range
+    filter. Source: fabledforman, "Opening-Range Breakout," TradingView (Jul 2025), https://www.tradingview.com/script/8vjWAdLN-Opening-Range-Breakout/
+    . The source enters with resting stop orders at the range levels (touch); coded here on a bar close beyond the level because
+    the engine has no resting-stop entry. The source''s reverse-on-stop is not coded.
+
+    '
+  tags:
+  - breakout
+  - intraday
+  - opening_range
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: tv-index-opening-range-scripts#1
+market:
+  symbols:
+  - NAS100
+  - US500
+  timeframes:
+  - M5
+session:
+  timezone: America/New_York
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 09:30
+    - '15:45'
+  flatten:
+    before_weekend: false
+  max_hold: 6h
+params:
+  or_min_pct: 0.35
+  tp_r: 1.1
+  atr_len: 14
+indicators:
+  orb:
+    fn: session_range
+    start: 09:30
+    end: '10:15'
+  atr:
+    fn: atr
+    length: $atr_len
+filters:
+- name: range_wide_enough
+  when: orb.size >= close * $or_min_pct / 100
+open:
+  long:
+    trigger: orb.complete and cross_above(close, orb.high)
+    order:
+      type: market
+  short:
+    trigger: orb.complete and cross_below(close, orb.low)
+    order:
+      type: market
+  max_per_day: 4
+  one_position: true
+close:
+  stop_loss:
+    price: orb.mid
+  take_profit:
+    r: $tp_r
+evolution:
+  tune:
+    tp_r:
+      role: exit
+      min: 0.8
+      max: 2.0
+      step: 0.1
+    or_min_pct:
+      role: filter
+      min: 0.0
+      max: 0.8
+      step: 0.05
+    atr_len:
+      role: filter
+      choices:
+      - 7
+      - 14
+      - 21
+  constraints: []
+risk:
+  size: default

@@ -39,3 +39,5 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-09 · **atcandle_breakout_trail** · 3Y -0.003R/tr on 1229 (not above +0.02: no edge now), 10Y -88.6R (-0.02R/tr) on 4047: none overall
 - 2026-10-09 · **elder_impulse** · 3Y -0.103R/tr on 344 (not above +0.02: no edge now), 10Y -84.1R (-0.08R/tr) on 1017: none overall
 - 2026-10-09 · **eurusd_stoch_trend** · 3Y -0.10R/tr ±0.08 on 191: loses now, the interval is below 0
+- 2026-10-09 · **vol_gated_donchian** · 3Y -0.044R/tr on 1383 (not above +0.02: no edge now), 10Y -433.2R (-0.10R/tr) on 4360: none overall
+- 2026-10-09 · **orb_range_stop** · 3Y -0.027R/tr on 1657 (not above +0.02: no edge now), 10Y -173.0R (-0.03R/tr) on 5305: none overall
