@@ -135,7 +135,10 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - nothing
 
 ## With the Inventor (works now or overall, not both; archived after 7 days without a new version)
-- nothing
+- **fx_ema_cross_daily_trend**: 3Y +0.041R/tr on 319 works now, but 10Y -18.6R (-0.02R/tr) on 981: a new regime, or luck? (with the Inventor since 2026-10-09)
+- **ger40_orb**: 3Y +0.034R/tr on 472 works now, but 10Y -34.1R (-0.02R/tr) on 1522: a new regime, or luck? (with the Inventor since 2026-10-09)
+- **nas100_orb30_break**: 3Y +0.051R/tr on 694 works now, but 10Y -62.4R (-0.03R/tr) on 2276: a new regime, or luck? (with the Inventor since 2026-10-09)
+- **xauusd_asia_drift**: 3Y +0.044R/tr on 771 works now, but 10Y -105.8R (-0.04R/tr) on 2576: a new regime, or luck? (with the Inventor since 2026-10-09)
 
 ## Formations inconclusive on the full period (a strategy test, or archive)
 - **pwh_pwl_sweep_reversal_eurusd_wide**: inconclusive: excess +0.07 R, q 0.348; as a trade -0.03R after costs on 1773

@@ -1,0 +1,45 @@
+# Harvested from explore-20261007-1942#1 by the free research agents (2026-10-09); imported untested (T-64).
+formation: '1'
+id: xauusd_friday_anomaly
+name: Gold Friday-session positive drift
+kind: timing
+source:
+  type: paper
+  ref: Kohli (2012), Day-of-the-week effect and January effect examined in gold and silver metals, Insurance Markets and Companies
+    3(2); TradingView script gogCotwE (piirsalu, Gold Friday Anomaly Strategy)
+  link: https://businessperspectives.org/images/pdf/applications/publishing/templates/article/assets/4996/IMC_2012_02_Kohli.pdf
+  summary: 'Gold daily mean returns are positive and significant on Wednesday (+0.055%/day, p=0.063) and Friday (+0.105%/day,
+    p=0.0004) over 8,553 days (1980-2012); Monday/Tuesday/Thursday close to zero. A TradingView script claims the same ''gold
+    rises Thursday evening to Friday close'' anomaly persists and backtests it with a long from the Friday session open to
+    the Friday close.
+
+    '
+  harvest: explore-20261007-1942#1
+description: 'The trading day that contains the Friday session (from the Thursday-evening London close to the Friday close)
+  is detected at its start; gold is claimed to drift upward through that day. Detection fires on the bar that opens the Friday
+  session in UTC (Thursday 21:00-23:59 calendar = start of the 24/5 Friday session; adjust to the feed''s weekday mapping
+  if the engine counts by trading day instead).
+
+  '
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - H4
+session:
+  timezone: UTC
+  windows:
+  - - '21:00'
+    - '23:59'
+params: {}
+indicators:
+  atr:
+    fn: atr
+    length: 14
+detect:
+  long: weekday_in(thu) and time_in("21:00", "23:59")
+claim:
+  horizon_bars: 6
+  direction: with
+  move_atr: 1.0
+status: untested

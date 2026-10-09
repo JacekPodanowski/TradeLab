@@ -55,4 +55,4 @@ claim:
   horizon: 1d
   direction: with
   move_atr: 1.0
-status: untested
+status: testing

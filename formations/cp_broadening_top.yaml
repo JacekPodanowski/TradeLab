@@ -65,7 +65,7 @@ claim:
   horizon: 1d
   direction: with
   move_atr: 1.0
-status: testing
+status: needs_more_data
 evolution:
   tune:
     tol:
@@ -73,3 +73,16 @@ evolution:
       min: 0.25
       max: 1.0
       step: 0.25
+results:
+  tested: '2026-10-09'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 37
+  excess_r: 0.303
+  ci: [0.026, 0.58]
+  p: 0.07308
+  q: null
+  hit: 0.649
+  baseline_hit: 0.479
+  why: 37 events < 100
+  report: results/formations/cp_broadening_top.md

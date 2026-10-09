@@ -3,7 +3,7 @@
 Written by the research worker after each evolver step (T-43), from data/evolver/ (docs/EVOLUTION.md).
 R per trade; d = the variant minus its parent on the same trades.
 
-- **waits:** waits for 126 1Y/3Y backfill cells to run under the current cost model
+- **waits:** waits for 86 1Y/3Y backfill cells to run under the current cost model
 - **searching:** nothing
 
 ## Last search per family

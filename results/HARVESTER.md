@@ -2,9 +2,11 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** running `explore-20261007-1942` since 2026-10-09T17:06:21Z
+**Agent:** running `convert-explore-20261007-1453` since 2026-10-09T17:42:34Z
 
-**One-time converter:** 3 older report(s) waiting to become draft files (research/convert.py): explore-20261007-1203, explore-20261007-1453, general-economic-laws
+**One-time converter:** 2 older report(s) waiting to become draft files (research/convert.py): explore-20261007-1453, general-economic-laws
+
+**Converter, no draft** (tried twice or nothing codable): explore-20261007-1203
 
 | topic | state |
 |---|---|
@@ -21,7 +23,7 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `explore-20261007-1826` | result in research/inbox/free/explore-20261007-1826.md (2026-10-07) |
 | `explore-20261007-1857` | result in research/inbox/free/explore-20261007-1857.md (2026-10-07) |
 | `explore-20261007-1924` | result in research/inbox/free/explore-20261007-1924.md (2026-10-07) |
-| `explore-20261007-1942` | running |
+| `explore-20261007-1942` | result in research/inbox/free/explore-20261007-1942.md (2026-10-09) · 2 searches of about 15 |
 
 ## Imports
 
@@ -29,6 +31,8 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-10-09 | `formations/xauusd_fvg_h1_trend.yaml` | explore-20261007-1942#2 | testing |
+| 2026-10-09 | `formations/xauusd_friday_anomaly.yaml` | explore-20261007-1942#1 | testing |
 | 2026-10-09 | `strategies/xauusd_h4_breakout_ema/v1.tsf.yaml` | tv-xauusd-h4-trend-scripts#1 | testing |
 | 2026-10-09 | `orb_range_stop` | tv-index-opening-range-scripts#1 | archived: 3Y -0.027R/tr on 1657 (not above +0.02: no edge now), 10Y -173.0R (-0.03R/tr) on |
 | 2026-10-09 | `vol_gated_donchian` | volatility-regime-gate-for-breakouts#1 | archived: 3Y -0.044R/tr on 1383 (not above +0.02: no edge now), 10Y -433.2R (-0.10R/tr) on |
@@ -47,5 +51,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-09 | `td_sequential_perfect_setup` | explore-20261007-1857#1 | invalid: dry run: a state, not a one-bar event: 68% of its 1209 true NAS100 M15 bars in t |
 | 2026-10-09 | `xauusd_ema_pullback_scalp` | explore-20261007-1826#2 | invalid: dry run: never fires: true on 0 of 19079 XAUUSD M5 bars in the last year (a cond |
 | 2026-10-09 | `xauusd_m1_sweep_reclaim` |  | archived: rejected; 8,112 events; excess -0.00 R; as a trade -0.34R after costs on 13,909 |
-| 2026-10-09 | `td9_setup_reversal` |  | archived: rejected; 3,725 events; excess +0.00 R; as a trade -0.09R after costs on 3,964 |
-| 2026-10-09 | `td_setup9_exhaustion` | explore-20261007-1744#1 | invalid: dry run: a state, not a one-bar event: 70% of its 260 true XAUUSD H1 bars in the |
