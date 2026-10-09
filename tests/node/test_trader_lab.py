@@ -271,3 +271,13 @@ def test_disk_high_is_flagged_only_with_uncollected_rows_on_a_full_disk(tmp_path
     monkeypatch.setattr(R.shutil, "disk_usage", lambda p: usage(100, 50, 50))
     assert "DISK_HIGH" not in rt.status()["flags"]
     store.close()
+
+
+def test_the_trader_url_is_reached_from_the_host_and_from_a_container(monkeypatch):
+    from tradelab.sync.lab import _host_url
+    url = "http://host.docker.internal:8787"
+    monkeypatch.setattr(os.path, "exists", lambda p: False)               # the Windows host: the published 127.0.0.1 port
+    assert _host_url(url) == "http://127.0.0.1:8787"
+    assert _host_url("https://trader.example:8787") == "https://trader.example:8787"
+    monkeypatch.setattr(os.path, "exists", lambda p: p == "/.dockerenv")  # inside a Lab container: the name works
+    assert _host_url(url) == url

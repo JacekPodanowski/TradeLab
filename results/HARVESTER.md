@@ -27,7 +27,7 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-10-09 | `formations/fib_deep_retracement_continuation.yaml` | fibonacci-swing-retracement-levels#1 | testing |
+| 2026-10-09 | `fib_deep_retracement_continuation` |  | archived: rejected; 4,353 events; excess +0.00 R; as a trade -0.06R after costs on 6,560 |
 | 2026-10-09 | `tokyo_magic_candle_break_usdjpy` |  | archived: rejected; 3,326 events; excess -0.02 R; as a trade -0.97R after costs on 7,653 |
 | 2026-10-09 | `tokyo_open_range_break_usdjpy` |  | archived: rejected; 170 events; excess -0.20 R; as a trade -0.23R after costs on 244 |
 | 2026-10-09 | `strategies/xagusd_h1_ema_cross/v1.tsf.yaml` | slow-fx-carry-trend-gold-swing-rules#2 | testing |

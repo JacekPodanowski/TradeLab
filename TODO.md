@@ -6,16 +6,16 @@
 - Order: Rules · Owner's findings · For you · Current · Later · History.
 - **Owner's findings**: what the owner noticed (a bug, an odd result, an idea, a question), one bullet each, in any words. **Top priority:** the Manager handles every one first, before anything else in its run, then deletes the bullet and adds a History line saying what was done.
 - **For you**: the owner's tasks, each `### Title` and a short description, no numbers.
-- **Current**: every task that can be done now. Slots `### Agent 1`, `### Agent 2`, `### Agent 3`, one per session, so the owner can run them at once; each slot starts with the same prompt to paste, only the number changes (`You are Agent N: do every task assigned to you in TODO.md, following CLAUDE.md.`). The slot is only a grouping: under it are the real tasks (`#### Title (T-nn)`: what to do, **Files** it writes, **Docs**, and **⚠ Careful** when it touches files or contracts another task uses).
-- **Share the work equally.** Every slot holds about the same amount of work, in a package one session can finish: at most 3 tasks and never two big ones (for example one big, one big and one medium, one medium and two small, three small; small ≈ 1 h, medium ≈ a few hours, big ≈ a whole session). A new task goes to the free slot (not `WORKING`) with the least work. When the slots are full and there is still work that can be done now, open `### Agent 4` rather than overfill a slot or postpone the task; but aim for three.
+- **Current**: every task that can be done now. Slots are named by the model they run on (owner, 2026-10-09): `### Haiku 1`, `### Haiku 2`, `### Sonnet 1`, `### Opus 1`, `### Opus 2` and so on, one per session, so the owner can run them at once; each slot starts with the same prompt to paste, only the name changes (`You are Opus 1: do every task assigned to you in TODO.md, following CLAUDE.md.`). The name is the model: put simple, well-specified work in a Haiku slot, well-specified work on existing code in Sonnet, design and statistics in Opus. The slot is only a grouping: under it are the real tasks (`#### Title (T-nn)`: what to do, **Files** it writes, **Docs**, and **⚠ Careful** when it touches files or contracts another task uses).
+- **Share the work equally.** Every slot holds about the same amount of work, in a package one session can finish: at most 3 tasks and never two big ones (for example one big, one big and one medium, one medium and two small, three small; small ≈ 1 h, medium ≈ a few hours, big ≈ a whole session). A new task goes to the free slot (not `WORKING`) with the least work. When the slots are full and there is still work that can be done now, open another slot of the right model (`### Opus 2`, `### Sonnet 2` …) rather than overfill a slot or postpone the task; but aim for three.
 - **Later**: only blocked tasks. Each says what blocks it (**Blocked by:** an owner's step, another task's result, a date). A task that can be done now never waits here. When its blocker goes away, it moves up to the free slot with the least work. Ids are never reused: a new task gets the highest id + 1.
 - **Every task is named by what it does** (owner, 2026-10-02): the title says in plain words what the task does or checks ("Rebuild the Trader for the reconnect fix", not "T-45"), at most about 8 words, and comes first everywhere: headings `#### Title (T-nn)`, History lines, the For you list, status lines and every report to the owner. The id is only a short tag in brackets after the title, for cross-references; never write an id alone.
-- **Status lives here, under each slot.** A session takes its slot, renames the heading to `### Agent N · WORKING` and writes one line right under it: `Status: <what it does now, how it's going>`, kept current. It edits only its own slot.
+- **Status lives here, under each slot.** A session takes its slot, renames the heading to `### <Model> N · WORKING` and writes one line right under it: `Status: <what it does now, how it's going>`, kept current. It edits only its own slot.
 - **A working slot is locked.** Nobody else adds, moves or changes the tasks in a `WORKING` slot, so its package isn't changed mid-way; new or unblocked tasks go to a free slot.
-- **Editing another agent's file.** Fast work comes first: you may edit a file another agent is working on rather than wait, but leave a comment at the change (`# NOTE Agent N: changed X for Y`) and add a line `Touched <file>: <what>` under your own Status line.
+- **Editing another agent's file.** Fast work comes first: you may edit a file another agent is working on rather than wait, but leave a comment at the change (`# NOTE <slot>: changed X for Y`) and add a line `Touched <file>: <what>` under your own Status line.
 - **Finish completely; don't hang.** A session doesn't leave its slot waiting for one more check, a long run or numbers to arrive. It finishes what it can now, and anything that can only be checked later (a real run's results, a check after a day on the demo) becomes a new small task: in a free slot if it can be done now, in Later with **Blocked by:** if not. Then the session finishes.
 - **Cloud sessions leave the Lab's runs to a local agent.** A cloud session (claude.ai/code) has no `.env`, no `data/` and no running containers. It writes the code and runs the tests of what it changed in a plain venv (CLAUDE.md, Rules of work 10), nothing more. Every step that needs the real data, Docker or the Trader (a real run, `docker compose exec … pytest -q`, a worker pass) becomes a new small task for a local agent: what to run, what counts as passing, and which task it closes. The cloud task finishes, the session merges its branch into `main` and pushes it (CLAUDE.md, Rules of work 9), and the local task, on `main`, closes it.
-- **Every slot names its suggested model** (owner, 2026-10-09) on a `**Suggested model:**` line under its prompt: Opus for design, statistics and foundation code, Sonnet for well-specified work on existing code, Haiku for running and reporting; a task in Later names its own.
+- **Every slot is named by its model** (owner, 2026-10-09; the slot name is the suggested model): Opus for design, statistics and foundation code, Sonnet for well-specified work on existing code, Haiku for running, reporting and simple tasks (a Haiku session may hand its searches and reads to a Haiku subagent, CLAUDE.md Rules of work 13). A task in Later names its own model.
 - **When you finish,** remove `· WORKING`, your Status line and your Touched lines. If you stop unfinished, change it to `· STOPPED` and say in the Status line what's left.
 - Done: delete the task and add one line at the top of History: `date · Title (T-nn) · SMALL|BIG · DONE · what came out, in a few words`. Keep the 10 newest lines.
 
@@ -46,31 +46,20 @@ The research tools of Phase 3 are built and ran their first full passes on the L
 
 Each task: on `main` (`git checkout main && git pull`), run what it says, report the numbers in its own line under it, and add its History line (by its title). The Lab pulls `main` and restarts its workers on new code by itself, and the Trader rebuilds itself an hour after each Manager run when idle (docs/DOCKER.md, The Trader updates itself); the dashboard restarts on new code too.
 
-#### Find why the Trader stopped sending rows (T-74)
-results/HEALTH.md: the Trader's rows end 2026-10-07 19:22 UTC while the Lab keeps publishing (a stale Trader across trading hours, MANAGER.md step 5); the last broker "rate limited" error is 2026-10-07 12:13 UTC. On 2026-10-09 at 15:27 UTC `tradelab trader status` reports the Trader timed out at http://host.docker.internal:8787. Run `tradelab trader status` and read the Trader's container logs (docs/DOCKER.md). Passing: the Trader answers and results/HEALTH.md shows rows after 2026-10-09. Report the cause here (the broker's limit, a crash, the PC asleep); a small fix is made in the same run. **Files:** none unless a fix is needed. Small.
-
 #### Watch the new research scheduler on the Lab for an hour (T-62)
 The research service now runs one scheduler over 6 worker processes (T-61, docs/CORES.md; the 6th core added the same day). On `main`: check `results/LAB.md` shows research and the dashboard on the newest commit (both restart by themselves on new code), then watch the Research page's Cores card for an hour of normal research. Passing: a core shows "helping <lane>" only while its own lane's next list is empty; never more than 6 tasks at once; every lane with work has its own core working; a new task appears within ~2 s without reloading; the bars move in 20% steps. Then Sleep 1 h on the panel: within ~10 min every core shows its stopped task grey with a zzz, `docker top tradelab-research` shows one python process (the workers ended), `WebHarvester/paused` exists; Wake now: the stopped tasks resume (a backfill cell `paused` → done with the same numbers as before). Report what you saw here; problems become a task. **Files:** none. Small.
 → Local agent 2026-10-06 17:25 UTC: all workers on the newest commit (b106e7a); the Lab was idle (every cell, formation and job done), so nothing to watch. The CPCV search key (T-59) makes the evolver search every family again: watch then. Note: progress now moves in 10% steps (85a7504) and formation tests run side by side (b106e7a), so check those instead of 20% steps and one-at-a-time.
 
-### Agent 1
+### Haiku 1
 
-`You are Agent 1: do every task assigned to you in TODO.md, following CLAUDE.md.`
+`You are Haiku 1: do every task assigned to you in TODO.md, following CLAUDE.md.`
 
-**Suggested model:** Opus: the cost model is shared engine code, and its numbers decide what survives.
+**Suggested model:** Haiku: running, reporting and simple tasks; hand the searches and reads to a Haiku subagent (CLAUDE.md Rules of work 13).
 
-#### Make the cost model honest at the session edges (T-75)
-The broker-costs research (research/owner/broker-costs-comparison.md, items 2 and 4) finds `config/costs.yaml` a good-hours spread: the index and gold spreads at the edges (17:00 NY rollover, the Asian session, GER40's 22:00–01:15 CET, news) are **3 to 7 times** the model's, and stop fills slip against us while limit fills don't. Today the model has only a rollover factor (`spread_by_hour`: 17:00 NY ×4, 18:00 ×1.5, every symbol; BTCUSD and ETHUSD empty), and every market and stop fill pays the same slippage. The owner decided on 2026-10-09: build the honest profile, and expect results to fall on the strategies that trade the edges.
-- **Spread by session:** give each symbol its own `spread_by_hour` in `config/costs.yaml` from the research table and the IG schedule (NAS100 and US500 at the Asian hours and the 21:00–22:00 UTC rollover, GER40 by the CET windows, gold and FX at the rollover), each factor a conservative figure with its source in the file's header. `backtest/extra.py` already reads a symbol's own line; the cost gate needs no new code for that. Keep the values as estimates to replace with the Trader's recorded spreads once there are enough fills (analyzer W-SLIP).
-- **Stop slippage:** in `backtest/fills.py` (one reading for the backtester and the Trader's `strategy/orders.py`), a stop or stop-entry fill pays the full slippage, a market order half, a limit entry or take-profit none (research item 4). The model is the same for both engines.
-- **Re-run:** bump `COSTS_V` in `backtest/engine.py` (3) so the backfill re-scores every cell; `results/BACKFILL.md` then shows each family's before and after. Write the before/after table into `results/data/` (the Lab's summary) and the honest numbers in the task's History line.
-- **Passing:** `tradelab validate` clean; the tests of backtest/, strategy/orders, execution/costs and config loading pass; the 1Y/3Y/5Y/10Y backfill re-runs; every change of the cost model is written in `research/TOOLS_AUDIT.md` (A-02, A-24 and the new stop-slippage item, status and numbers).
-- **⚠ Careful:** this re-scores every family, and the Lab's `archive.auto` then acts on the new numbers by itself (pinned, `# iterating` and demo families are skipped). Read how the new numbers fall (results/ARCHIVE.md, the BACKFILL table) before the push to `main`: a family that falls below the bar is archived, not deleted, and it is the owner's call if one trades on the demo. The Trader takes the new cost file on its hourly self-update (docs/DOCKER.md).
-**Files:** config/costs.yaml, src/tradelab/backtest/extra.py, src/tradelab/backtest/fills.py, src/tradelab/strategy/orders.py (the stop and entry fills, if they are read there), src/tradelab/backtest/engine.py (COSTS_V), tests/unit/ (the backtester and the cost model). **Docs:** config/costs.yaml header, research/TOOLS_AUDIT.md (A-02, A-24), docs/RESEARCH.md (the cost model). Medium. Not touched: control/*.yaml (the owner's).
 
-### Agent 3
+### Sonnet 1
 
-`You are Agent 3: do every task assigned to you in TODO.md, following CLAUDE.md.`
+`You are Sonnet 1: do every task assigned to you in TODO.md, following CLAUDE.md.`
 
 **Suggested model:** whatever its next tasks need (the slot is free).
 
@@ -83,9 +72,26 @@ The T-73 check (2026-10-09): the one-time converter ran 20 older reports, and th
 **Suggested model:** Sonnet: a well-specified fix on existing code; the PC run is Haiku's.
 **Files:** src/tradelab/research/convert.py, src/tradelab/cli.py (the `--again` option), tests/unit/ (the convert and harvester tests). **Docs:** docs/FREE_RESEARCH.md (the one-time converter). Small.
 
-### Agent 4
 
-`You are Agent 4: do every task assigned to you in TODO.md, following CLAUDE.md.`
+### Opus 1
+
+`You are Opus 1: do every task assigned to you in TODO.md, following CLAUDE.md.`
+
+**Suggested model:** Opus: the cost model is shared engine code, and its numbers decide what survives.
+
+#### Make the cost model honest at the session edges (T-75)
+The broker-costs research (research/owner/broker-costs-comparison.md, items 2 and 4) finds `config/costs.yaml` a good-hours spread: the index and gold spreads at the edges (17:00 NY rollover, the Asian session, GER40's 22:00–01:15 CET, news) are **3 to 7 times** the model's, and stop fills slip against us while limit fills don't. Today the model has only a rollover factor (`spread_by_hour`: 17:00 NY ×4, 18:00 ×1.5, every symbol; BTCUSD and ETHUSD empty), and every market and stop fill pays the same slippage. The owner decided on 2026-10-09: build the honest profile, and expect results to fall on the strategies that trade the edges.
+- **Spread by session:** give each symbol its own `spread_by_hour` in `config/costs.yaml` from the research table and the IG schedule (NAS100 and US500 at the Asian hours and the 21:00–22:00 UTC rollover, GER40 by the CET windows, gold and FX at the rollover), each factor a conservative figure with its source in the file's header. `backtest/extra.py` already reads a symbol's own line; the cost gate needs no new code for that. Keep the values as estimates to replace with the Trader's recorded spreads once there are enough fills (analyzer W-SLIP).
+- **Stop slippage:** in `backtest/fills.py` (one reading for the backtester and the Trader's `strategy/orders.py`), a stop or stop-entry fill pays the full slippage, a market order half, a limit entry or take-profit none (research item 4). The model is the same for both engines.
+- **Re-run:** bump `COSTS_V` in `backtest/engine.py` (3) so the backfill re-scores every cell; `results/BACKFILL.md` then shows each family's before and after. Write the before/after table into `results/data/` (the Lab's summary) and the honest numbers in the task's History line.
+- **Passing:** `tradelab validate` clean; the tests of backtest/, strategy/orders, execution/costs and config loading pass; the 1Y/3Y/5Y/10Y backfill re-runs; every change of the cost model is written in `research/TOOLS_AUDIT.md` (A-02, A-24 and the new stop-slippage item, status and numbers).
+- **⚠ Careful:** this re-scores every family, and the Lab's `archive.auto` then acts on the new numbers by itself (pinned, `# iterating` and demo families are skipped). Read how the new numbers fall (results/ARCHIVE.md, the BACKFILL table) before the push to `main`: a family that falls below the bar is archived, not deleted, and it is the owner's call if one trades on the demo. The Trader takes the new cost file on its hourly self-update (docs/DOCKER.md).
+**Files:** config/costs.yaml, src/tradelab/backtest/extra.py, src/tradelab/backtest/fills.py, src/tradelab/strategy/orders.py (the stop and entry fills, if they are read there), src/tradelab/backtest/engine.py (COSTS_V), tests/unit/ (the backtester and the cost model). **Docs:** config/costs.yaml header, research/TOOLS_AUDIT.md (A-02, A-24), docs/RESEARCH.md (the cost model). Medium. Not touched: control/*.yaml (the owner's).
+
+
+### Opus 2
+
+`You are Opus 2: do every task assigned to you in TODO.md, following CLAUDE.md.`
 
 **Suggested model:** Opus: statistics and the evolver's core (T-69 moved here from Later when T-66 landed, 2026-10-09).
 

@@ -58,3 +58,4 @@
 {"name": "tokyo_magic_candle_break_usdjpy", "kind": "formation", "source": "", "date": "2026-10-09", "state": "archived", "why": "rejected; 3,326 events; excess -0.02 R; as a trade -0.97R after costs on 7,653"}
 {"name": "tokyo_open_range_break_usdjpy", "kind": "formation", "source": "", "date": "2026-10-09", "state": "archived", "why": "rejected; 170 events; excess -0.20 R; as a trade -0.23R after costs on 244"}
 {"name": "fib_deep_retracement_continuation", "kind": "formation", "source": "fibonacci-swing-retracement-levels#1", "title": "Deep Fibonacci retracement (61.8%-78.6%) continuation", "date": "2026-10-09", "state": "imported", "why": "", "file": "formations/fib_deep_retracement_continuation.yaml", "fingerprint": "0420209f5549547f"}
+{"name": "fib_deep_retracement_continuation", "kind": "formation", "source": "", "date": "2026-10-09", "state": "archived", "why": "rejected; 4,353 events; excess +0.00 R; as a trade -0.06R after costs on 6,560"}

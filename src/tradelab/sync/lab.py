@@ -18,6 +18,15 @@ from pathlib import Path
 from typing import Mapping
 
 
+def _host_url(url: str) -> str:
+    """`host.docker.internal` (the Lab's containers reach the Trader through it) is not reachable from the Windows
+    host itself, where the CLI runs: the Trader's port is published on 127.0.0.1 there. Outside a container the
+    name becomes 127.0.0.1; inside one the URL is used as it is."""
+    if os.path.exists("/.dockerenv"):
+        return url
+    return url.replace("://host.docker.internal:", "://127.0.0.1:", 1)
+
+
 from ..node.bundle import build as build_bundle
 from ..paths import data_dir, repo_root
 from .client import TraderClient, TraderError, TraderUnreachable
@@ -79,7 +88,7 @@ class Lab:
         out = {}
         for role, key in (("primary", "TRADER_URL"), ("backup", "TRADER_BACKUP_URL")):
             if self.env.get(key, "").strip():
-                out[role] = TraderClient(self.env[key].strip(), token)
+                out[role] = TraderClient(_host_url(self.env[key].strip()), token)
         return out
 
     def client(self, role: str) -> TraderClient:
