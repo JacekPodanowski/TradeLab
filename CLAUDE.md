@@ -233,8 +233,7 @@ git log --since="<time>" --name-only --format="%h %s" -- results/ strategies/ fo
 - **The shared checkout** (the local PC): the Lab commits its own paths in this checkout every few minutes, and other
   sessions may leave uncommitted edits. Stage and commit **only your own files by name** (`git add <files>`,
   `git commit -m … -- <files>`), never `git add -A` or `git commit -a`. A file you edited that also holds another
-  agent's uncommitted lines: commit only your lines, or leave the file out and say so. A `.git/index.lock` is the Lab
-  at work: wait, never delete it.
+  agent's uncommitted lines: commit only your lines, or leave the file out and say so. A `.git/index.lock` that is under 5 minutes old is a git command at work (the Lab, VS Code, another session): wait a minute and retry. **A stale one blocks everything** (owner, 2026-10-10: it stopped the Lab's commits for 3.5 hours): if the lock is older than 5 minutes (`ls -l --time-style=full-iso .git/index.lock`, compare with `date`) and no git command is running, **delete it and go on with your commit** instead of waiting (`rm .git/index.lock`; same for `HEAD.lock`). Say in your report that you removed a stale lock. The Lab removes stale locks itself before each of its git calls (`gitsync.clear_stale_lock`), but that only helps while the Lab runs git. Locks come from several git users at once (the Lab in Docker, VS Code's constant `git status`, sessions) and from killed git commands.
 - **Line endings:** the working copy is CRLF on Windows; a script that rewrites a file keeps them
   (`open(p, newline='')`), or the whole file shows as changed.
 - **Leave it findable:** a new module goes into the Code map, a new doc into the table above, a new results file into
