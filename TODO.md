@@ -34,10 +34,6 @@
 ### Keep IC Markets, or move to Pepperstone EU? (broker research)
 The broker research (research/owner/) finds a near-tie on published costs: **do not switch for cost alone.** FX: Pepperstone EU and IC Markets EU are within about $4 a lot of each other; **IC is about $11 a lot cheaper on gold and about $9 a lot cheaper on Bitcoin** (both our rules' symbols); indices are within 0.1 points where comparable. **Pepperstone EU is the only one of the good brokers with an official Python SDK and a headless order API with stops and limits** (cTrader Open API, both use it). The unknowns (crude oil, ETH, XRP, SOL spreads at Pepperstone EU) are measurable only on a demo. Recommendation (Manager): stay on IC Markets; if you want Pepperstone, run a 2-week parallel demo on the same 16 symbols and log the real spread and swap at both first. Costs unchanged: `config/costs.yaml` already sits at the $7 level both brokers charge.
 
-### Make the cost model honest at the session edges? (costs research)
-The broker-costs research (research/owner/broker-costs-comparison.md, item 2) finds that `config/costs.yaml` is a good-hours spread, **3 to 7 times too low at the edges** (rollover, Asian index hours, news), and that our stops slip more than market orders. Fixing it means a spread per hour (a profile in the cost gate, audit lead) and would change every backtest's numbers, so it is a decision, not a value edit. Recommendation (Manager): yes, build the per-hour profile (IDEAS.md), and expect results to fall on the strategies that trade the edges. Not changed yet.
-
-
 ## Current
 
 The research tools of Phase 3 are built and ran their first full passes on the Lab (2026-10-01/02): no tuned version, no confirmed formation. On 2026-10-02 the owner lowered the evolver's bar to +0.10R a trade and approved better formation testing and safe research improvements; the cloud session built them (History) and merged them into `main`, and the Lab runs them by itself: the evolver searches every family again, the Formationer re-tests its edges with the cost-aware stop, the bar check writes results/DATA.md. Their results are read (History, 2026-10-05): nothing passed; the Manager's routine now reads the Lab's results every run (MANAGER.md). Tasks that need the PC go under Local agent. `data/` stays on the PC; what a cloud task needs comes as a summary in `results/` (GITHUB.md §5).
@@ -64,7 +60,16 @@ The research service now runs one scheduler over 6 worker processes (T-61, docs/
 
 `You are Agent 1: do every task assigned to you in TODO.md, following CLAUDE.md.`
 
-**Suggested model:** whatever its next tasks need (the slot is free).
+**Suggested model:** Opus: the cost model is shared engine code, and its numbers decide what survives.
+
+#### Make the cost model honest at the session edges (T-75)
+The broker-costs research (research/owner/broker-costs-comparison.md, items 2 and 4) finds `config/costs.yaml` a good-hours spread: the index and gold spreads at the edges (17:00 NY rollover, the Asian session, GER40's 22:00–01:15 CET, news) are **3 to 7 times** the model's, and stop fills slip against us while limit fills don't. Today the model has only a rollover factor (`spread_by_hour`: 17:00 NY ×4, 18:00 ×1.5, every symbol; BTCUSD and ETHUSD empty), and every market and stop fill pays the same slippage. The owner decided on 2026-10-09: build the honest profile, and expect results to fall on the strategies that trade the edges.
+- **Spread by session:** give each symbol its own `spread_by_hour` in `config/costs.yaml` from the research table and the IG schedule (NAS100 and US500 at the Asian hours and the 21:00–22:00 UTC rollover, GER40 by the CET windows, gold and FX at the rollover), each factor a conservative figure with its source in the file's header. `backtest/extra.py` already reads a symbol's own line; the cost gate needs no new code for that. Keep the values as estimates to replace with the Trader's recorded spreads once there are enough fills (analyzer W-SLIP).
+- **Stop slippage:** in `backtest/fills.py` (one reading for the backtester and the Trader's `strategy/orders.py`), a stop or stop-entry fill pays the full slippage, a market order half, a limit entry or take-profit none (research item 4). The model is the same for both engines.
+- **Re-run:** bump `COSTS_V` in `backtest/engine.py` (3) so the backfill re-scores every cell; `results/BACKFILL.md` then shows each family's before and after. Write the before/after table into `results/data/` (the Lab's summary) and the honest numbers in the task's History line.
+- **Passing:** `tradelab validate` clean; the tests of backtest/, strategy/orders, execution/costs and config loading pass; the 1Y/3Y/5Y/10Y backfill re-runs; every change of the cost model is written in `research/TOOLS_AUDIT.md` (A-02, A-24 and the new stop-slippage item, status and numbers).
+- **⚠ Careful:** this re-scores every family, and the Lab's `archive.auto` then acts on the new numbers by itself (pinned, `# iterating` and demo families are skipped). Read how the new numbers fall (results/ARCHIVE.md, the BACKFILL table) before the push to `main`: a family that falls below the bar is archived, not deleted, and it is the owner's call if one trades on the demo. The Trader takes the new cost file on its hourly self-update (docs/DOCKER.md).
+**Files:** config/costs.yaml, src/tradelab/backtest/extra.py, src/tradelab/backtest/fills.py, src/tradelab/strategy/orders.py (the stop and entry fills, if they are read there), src/tradelab/backtest/engine.py (COSTS_V), tests/unit/ (the backtester and the cost model). **Docs:** config/costs.yaml header, research/TOOLS_AUDIT.md (A-02, A-24), docs/RESEARCH.md (the cost model). Medium. Not touched: control/*.yaml (the owner's).
 
 ### Agent 3
 
