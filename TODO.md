@@ -14,6 +14,7 @@
 - **A working slot is locked.** Nobody else adds, moves or changes the tasks in a `WORKING` slot, so its package isn't changed mid-way; new or unblocked tasks go to a free slot.
 - **Editing another agent's file.** Fast work comes first: you may edit a file another agent is working on rather than wait, but leave a comment at the change (`# NOTE <slot>: changed X for Y`) and add a line `Touched <file>: <what>` under your own Status line.
 - **Finish completely; don't hang.** A session doesn't leave its slot waiting for one more check, a long run or numbers to arrive. It finishes what it can now, and anything that can only be checked later (a real run's results, a check after a day on the demo) becomes a new small task: in a free slot if it can be done now, in Later with **Blocked by:** if not. Then the session finishes.
+- **The full test suite runs once, by the last slot still working** (owner, 2026-10-09; the full suite takes minutes of CPU, and several sessions at once make it crawl). If another slot is `WORKING`, a session doesn't run `pytest -q` even where CLAUDE.md (Rules of work 10) asks for it: it runs the test groups of what it changed (those stay mandatory before its commit) and says in its report that the full suite was skipped. It puts `Full suite owed: <its files>, skipped by <slot>` under the Status line of a still-working slot, and writes `full suite skipped, <slot> still working` in its History line. The still-working slot runs the owed suite once for all the owed changes before it finishes. If another slot is still `WORKING` when it finishes, it hands the owed line to that slot instead, so the chain goes on until the last one, which runs the suite and removes the line. If no other slot is `WORKING`, a session runs the full suite as before. Only small errors are expected from a skipped run: a failure is fixed in the run that finds it, and reported in its Status and History lines.
 - **Cloud sessions leave the Lab's runs to a local agent.** A cloud session (claude.ai/code) has no `.env`, no `data/` and no running containers. It writes the code and runs the tests of what it changed in a plain venv (CLAUDE.md, Rules of work 10), nothing more. Every step that needs the real data, Docker or the Trader (a real run, `docker compose exec … pytest -q`, a worker pass) becomes a new small task for a local agent: what to run, what counts as passing, and which task it closes. The cloud task finishes, the session merges its branch into `main` and pushes it (CLAUDE.md, Rules of work 9), and the local task, on `main`, closes it.
 - **Every slot is named by its model** (owner, 2026-10-09; the slot name is the suggested model): Opus for design, statistics and foundation code, Sonnet for well-specified work on existing code, Haiku for running, reporting and simple tasks (a Haiku session may hand its searches and reads to a Haiku subagent, CLAUDE.md Rules of work 13). A task in Later names its own model.
 - **When you finish,** remove `· WORKING`, your Status line and your Touched lines. If you stop unfinished, change it to `· STOPPED` and say in the Status line what's left.
@@ -25,8 +26,6 @@
 
 <!-- Jacek: write anything you noticed here, one bullet each, e.g. "- the Strategies page shows no 10Y for index_orb". The Manager takes these first. -->
 
-- **Manager: code the best chart patterns yourself** (owner, 2026-10-09; your own work in task 4, not a session's task; keep this bullet, with how far you got, until it is done). The free agents coded them wrong (`formations/archive/ARCHIVE.md`, 2026-10-09: 4 could never fire, the head-and-shoulders ones had no head or shoulders, two were duplicates), so the Lab no longer converts the two catalogues. In `research/inbox/free/chart-patterns-part1.md` (46 patterns) and `chart-patterns-part2.md` (76): (1) pick **at most 15** worth a test: marked untested, strong evidence (low failure rate, large sample, not decayed by decade), a shape our vocabulary can express (`structure` swings, `sr_levels`, `highest`/`lowest`), not a cousin of a failed.md line (double top/bottom already failed); every extra test weakens the others (FDR). (2) Code each as `formations/<id>.yaml` (`status: untested`) **as written**: the shape (a head higher than both shoulders, shoulders at about the same price), the trend before it, and `detect` true on **the one bar** it completes (`cross_below(close, …)`, `st.bos == -1`; `sr.support` is always below the close, so `close < sr.support` is never true); numbers as params with `evolution.tune`; the source's timeframe where we have it, else H4 with D1 context. `python -m tradelab.research.draftcheck formations/<id>.yaml` must print OK. A few a run. (3) When done: one `research/dropped.jsonl` line per catalogue for the rest ("not picked: …"), delete the two inbox files, delete this bullet, one History line.
-  → Manager 2026-10-09: 2 of 15 coded so far (`formations/island_reversal_bottom.yaml`, `island_reversal_top.yaml`, both `untested`, draftcheck OK; NAS100/US500/GER40 H1, the only symbols where a one-bar island can exist). Next run: pick the rest of the 15 (1-2-3 trend change bottom, BARR top, cup with handle, the rounding bottom …), code them, then the drop line and the chart-pattern inbox files.
 
 
 ## For you
@@ -52,22 +51,16 @@ Each task: on `main` (`git checkout main && git pull`), run what it says, report
 
 **Suggested model:** Haiku: running, reporting and simple tasks; hand the searches and reads to a Haiku subagent (CLAUDE.md Rules of work 13).
 
+#### Check the three re-queued converts produced a result (T-84)
+The three converted reports without a draft (explore-20261007-1203, explore-20261007-1453, general-economic-laws) were queued again on 2026-10-09 (T-76). When `convert/` is empty: each inbox file must end with `## TradeLab import` (a draft imported, or `No draft: why`). Report the three outcomes in its History line.
+**Files:** none. Small.
+
 
 ### Sonnet 1
 
 `You are Sonnet 1: do every task assigned to you in TODO.md, following CLAUDE.md.`
 
 **Suggested model:** whatever its next tasks need (the slot is free).
-
-#### Find and fix the three converted reports that made no draft (T-76)
-The T-73 check (2026-10-09): the one-time converter ran 20 older reports, and the Lab collected each result. Three collected with **no draft imported** and no `## TradeLab import` section: explore-20261007-1203 (STRATEGY 1, long silver in January), explore-20261007-1453 (STRATEGY 1, Ichimoku Kumo daily/H4) and general-economic-laws (STRATEGY 8 and FORMATION 12). The Lab's log has no warning for them, so the converter's answer had no valid draft file (perhaps only blocks, or `tools/check_draft.py` refused it). Their result files were unlinked on collection; WebHarvester's git history keeps them (`results/convert-<id>.md`), read only those three (the owner's T-73 check).
-- Say the cause here (a prompt gap, a failing check, a missing file).
-- Fix it in the converter (`src/tradelab/research/convert.py`): a convert job that yields no draft is re-queued once, then reported in results/HARVESTER.md, not left as done.
-- Add a supported way to run one convert again: `tradelab research harvester convert --again <id>` clears its `convert-<id>` entry in the Lab's ledger (never edit data/research/ by hand), then queues it.
-- Passing: `pytest -q tests/unit/` for research/convert and the harvester's convert path pass; then the three are re-queued on the PC and each one's inbox file ends with `## TradeLab import` (or says why nothing is importable).
-**Suggested model:** Sonnet: a well-specified fix on existing code; the PC run is Haiku's.
-**Files:** src/tradelab/research/convert.py, src/tradelab/cli.py (the `--again` option), tests/unit/ (the convert and harvester tests). **Docs:** docs/FREE_RESEARCH.md (the one-time converter). Small.
-
 
 ### Opus 1 · WORKING
 Status: started 2026-10-09 17:30 UTC; first the session-edge cost model (T-75), then the step-by-step climb (T-69).
@@ -128,7 +121,7 @@ The Inventor's (INVENTOR.md, PLAN.md → Inventions 1), not a session's. Build w
 
 The owner approved it on 2026-10-09; it moves up to a free slot when T-69 lands and its cost estimate is in.
 
-#### Test the evolver's search on shuffled price paths (T-80)
+#### Test the evolver's search on shuffled price paths (T-82)
 Audit item A-27, part 3 (research/TOOLS_AUDIT.md; falsify-quant/falsify, method only): run a whole search on 100 shuffled price paths (block-shuffled to keep the volatility clusters). A kept version must beat the best one found on noise: p = (1 + nulls at least as good) / 101 ≤ 0.02. About 100 searches per family, so the Lab's time cost comes first (an estimate written into the proposal).
 **Blocked by:** T-69 (the climb replaces the search this would run on noise, so the test runs on the climb, not the old search) and the Lab's cost estimate for about 100 searches per family. Approved by the owner, 2026-10-09 (IDEAS.md I-020).
 **Suggested model:** Opus: statistics. The 0.02 threshold is a statistics rule: the owner's call.
@@ -136,6 +129,8 @@ Audit item A-27, part 3 (research/TOOLS_AUDIT.md; falsify-quant/falsify, method 
 
 ## History
 
+2026-10-09 · Convert the chart-pattern catalogues into formations (owner: all, skip duplicates) · MEDIUM · DONE · 19 formations `formations/cp_*.yaml` (untested; draftcheck OK; each fires on our bars, one-bar events); 47 near-identical to a formation already tested or kept, and 56 not codable with our vocabulary, dropped in research/dropped.jsonl; the two inbox files deleted
+2026-10-09 · Find and fix the three converted reports that made no draft (T-76) · SMALL · DONE · a convert answer with no draft is queued once more, then reported ("No draft: why" in the inbox file, HARVESTER.md); `tradelab research harvester convert --again <id>`; the three re-queued; the old answers are gone, so the exact cause is not recoverable (1203's only strategy needed a missing month-of-year condition)
 2026-10-09 · Fix the four failing tests on main (T-74 follow-up) · SMALL · DONE · the full suite (914 passed) had four: a harvested draft's description lacked its '[GENERAL] Works on:' line (fixed in the file), the expression test read `or (` as a call (keywords skipped), and the archived formation's test was a race with its move
 2026-10-09 · Find why the Trader stopped sending rows (T-74) · SMALL · DONE · the PC rebooted without a clean shutdown on 10-07 19:48 UTC and then slept: the Trader was down ~40 h (no positions open); the host CLI timed out on host.docker.internal, now 127.0.0.1 outside containers (sync/lab.py); HEALTH.md reads to 10-09 15:24
 2026-10-09 · Sleep and wake the research scheduler on the Lab (T-62) · SMALL · DONE (the active watch is T-78) · Sleep stopped the workers and wrote WebHarvester/paused within a minute; Wake cleared it; the Lab had no research queued, so no core ever worked to watch
@@ -145,4 +140,3 @@ Audit item A-27, part 3 (research/TOOLS_AUDIT.md; falsify-quant/falsify, method 
 2026-10-09 · Convert the waiting reports into draft files, once (owner asked) · SMALL · DONE · research/convert.py: `tradelab research harvester convert` queues one job per inbox report with a STRATEGY or FORMATION item; the harvester runs them before any topic (no web search; the chart-pattern catalogues in parts of 8) and the agent writes and checks the drafts; the Lab imports them and appends the import lines to the original report
 2026-10-09 · Give the free agents a draft validator and the new layout (T-65) · SMALL · DONE · `python tools/check_draft.py <files>` in WebHarvester runs our validator (tradelab.research.draftcheck, read-only source, symbols from brief/costs.md); researcher.md: one draft file per STRATEGY/FORMATION, linked and checked
 2026-10-09 · One clear brief for the free agents, with their drafts' results (T-67) · MEDIUM · DONE · brief/ is 3 files instead of 8: how.md (format, vocabulary, examples), known.md (their failed drafts with numbers, failed.md, our names, leads, the sources and blocked sites already used), costs.md; the root known.md is gone
-2026-10-09 · Import the free agents' draft files and test them (T-64) · BIG · DONE · research/intake.py: every linked draft file (or block) is refused, a duplicate (rules fingerprint, dropped, failed.md), invalid, or imported (stamped, h_ on a clash, {enabled: false} line) and backfilled behind the others; waits while the queue is 12 h+; research/intake.jsonl, the inbox's TradeLab import section, HARVESTER.md → Imports
