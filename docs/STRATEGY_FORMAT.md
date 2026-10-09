@@ -1,6 +1,6 @@
-# TSF: Trading Strategy Format, v1.1
+# TSF: Trading Strategy Format, v1.2
 
-**TSF 1.1** (2026-09-29) adds optional blocks for staged entries, scores, higher-timeframe states, managed exits with enforced limits, rounding, golden tests and mirror symmetry. It came out of the exchange with the partner project ([docs/PARTNER.md](PARTNER.md)). A `tsf: "1.0"` file stays valid as it is; set `tsf: "1.1"` to use the new blocks (§3.15). The engine that runs these files is `src/tradelab/strategy/`, and `tradelab validate` checks them.
+**TSF 1.1** (2026-09-29) adds optional blocks for staged entries, scores, higher-timeframe states, managed exits with enforced limits, rounding, golden tests and mirror symmetry. It came out of the exchange with the partner project ([docs/PARTNER.md](PARTNER.md)). A `tsf: "1.0"` file stays valid as it is; set `tsf: "1.1"` to use the new blocks (§3.15). **TSF 1.2** (2026-10-09, T-66) says what each parameter is and how far the evolver may move it: a `role:` per tune entry, default stop and target ranges, `fixed:` and `constraints:` (§3.11); 1.0 and 1.1 files load unchanged. The engine that runs these files is `src/tradelab/strategy/`, and `tradelab validate` checks them.
 
 TSF is a single YAML file (`*.tsf.yaml`) that fully describes one version of an intraday strategy.
 It is designed to be:
@@ -443,6 +443,24 @@ evolution:
 
 Optional filters are evaluated even while they are off, and the result is recorded in the trade `context`. That way the lab knows *exactly* how the filter would have changed past results before switching it on.
 
+**What each parameter is and how far it may move (TSF 1.2, `strategy/params.py`).** Set `tsf: "1.2"` to use these:
+
+```yaml
+evolution:
+  tune:
+    sl_atr:    {role: stop}                                # a role alone: the default range around its value
+    tp_atr:    {role: target, min: 1.0, max: 4.0, step: 0.5}
+    channel:   {role: entry, choices: [10, 20, 55]}
+  fixed: [ema_len]                                         # never tuned
+  constraints: ["tp_atr > sl_atr", "ema_fast < ema_slow"]  # params, numbers, + - * /, comparisons
+```
+
+- **Roles:** `stop | target | entry | filter | exit | time`. Without `role:` the role is inferred from where `$name` is used: `close.stop_loss` → stop, `close.take_profit` → target, the rest of `close` → exit, `session` → time, `filters` and optional filters → filter, `open`, `indicators`, `states` → entry (a param used in several places: the first of stop, target, exit, time, filter, entry). `overrides` count as the section they override. So every file has roles, the hash-locked ones too.
+- **Default ranges:** a stop or target param the `tune` block leaves out (and `fixed` doesn't name), and any entry written as a role alone, gets a range around its value: ±50% in 4 round steps each way (1, 2, 2.5 or 5 × 10ⁿ; a whole number keeps whole steps; never ≤ 0): `sl_atr: 2.0` → 1.0 .. 3.0 step 0.25. The numbers are `tune_defaults` in control/evolution.yaml. Only files with an `evolution:` block; without one the strategy stays frozen.
+- **Constraints** must hold for the file's own values (`E_CONSTRAINT`); the evolver never makes a variant that breaks one.
+- `tradelab strategy params family@vN` prints every param with its value, role, range (declared or default) and the constraints.
+- A stop or target distance written as a bare number (`stop_loss: {atr: 2.0}`) can't be evolved: `W_STOP_NOT_TUNABLE`. Write it as a param.
+
 ### 3.12 `learn` (optional)
 
 ```yaml
@@ -566,7 +584,8 @@ examples:                                 # golden tests: run by `tradelab valid
 | `E_SCHEMA` | Missing or unknown key, or a wrong type |
 | `E_EXPR` | Expression doesn't compile, or uses an unknown name or function |
 | `E_NO_SL` | `close.stop_loss` is missing |
-| `E_TUNE_NOT_PARAM` | `evolution.tune` names something that isn't in `params` |
+| `E_TUNE_NOT_PARAM` | `evolution.tune` or `evolution.fixed` names something that isn't in `params` |
+| `E_CONSTRAINT` | An `evolution.constraints` entry can't be read, names an unknown param, or doesn't hold for the file's values |
 | `E_HOLD_FOREVER` | No `flatten`, no `max_hold` and no `before_weekend` |
 | `E_TF_TIME` | A time used by `time_is()`, `price_at` or `session_range` never falls on a bar close of one of the `timeframes` (e.g. `time_is("15:30")` on H1) |
 | `E_TF_ORDER` | A timeframe in `context_timeframes` used with `tf:` is smaller than a trading timeframe |
@@ -581,6 +600,7 @@ examples:                                 # golden tests: run by `tradelab valid
 | `E_RUNTIME` | The synthetic run crashed |
 | `W_ASYMMETRIC` | Warning: long and short decide differently on mirrored prices |
 | `W_TUNE_DEFAULT` | Warning: a param's current value is outside its `tune` range |
+| `W_STOP_NOT_TUNABLE` | Warning: a stop or target distance is a bare number, not a param, so the evolver can't move it |
 | `W_FLATTEN_EARLY` | Warning: `flatten.at` isn't a bar close on a timeframe, so positions close at the bar close before it |
 | `N_PYTHON` | Note: the `python:` block wasn't run (use `--run-python` after reviewing it) |
 

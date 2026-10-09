@@ -1,6 +1,6 @@
 # strategies/donchian_trend/v1.tsf.yaml
 # A generic example of a strategy draft (a textbook idea; TradeLab already tested and rejected this one).
-tsf: "1.0"
+tsf: "1.2"
 
 meta:
   id: donchian_trend                   # equals the folder name
@@ -52,6 +52,14 @@ open:
 close:
   stop_loss: {atr: $sl_atr}
   trailing:  {type: atr, mult: $trail_atr, activate_r: 0}
+
+evolution:                             # what TradeLab may tweak: every number worth testing is a param
+  tune:
+    sl_atr:    {role: stop}            # a role alone: TradeLab picks the range (±50% of the value)
+    trail_atr: {role: exit, min: 2.0, max: 4.0, step: 0.5}
+    channel:   {role: entry, choices: [10, 20, 55]}
+    adx_min:   {role: filter, min: 14, max: 26, step: 2}
+  constraints: ["trail_atr >= sl_atr"]  # optional: rules between params a tweak must keep
 
 risk:
   size: default

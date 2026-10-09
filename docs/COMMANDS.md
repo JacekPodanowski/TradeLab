@@ -12,6 +12,7 @@ The `tradelab` CLI. In the Lab's containers prefix `docker compose exec lab-sync
 | `… --broker icmarkets` / `--broker-check` | Symbols must be mapped at that broker / at the main broker |
 | `… --json` | Machine-readable |
 | `tradelab strategy invert family@vN` | Write `strategies/<family>_inv/v1.tsf.yaml`: the opposite trade on the same signals, the stop at the original's target and the target at its stop; validated, and counted in the ledger as a variant tried of the family (I-012). Refuses, naming the rule, what has no clean mirror |
+| `tradelab strategy params family@vN` | Every param of a version: its value, role (stop, target, entry, filter, exit, time), the range the evolver may search (declared, or the default for a stop or target) and the constraints (TSF 1.2, T-66) |
 | `… --drop-management` | Invert the version without its break-even / trailing / manage rules (`lineage.changes` names them); judge it against the parent's `no_manage` shadow |
 
 ## Broker

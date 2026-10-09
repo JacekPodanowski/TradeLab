@@ -41,5 +41,9 @@ search:                         # what the candidates are (docs/EVOLUTION.md §4
                                 # a coarse grid is the first half of PLAN improvement 2 (research: plateau search)
   plateau_min: 0.7              # a tuned finalist's neighbours must earn >= 70% of its E (A-27; tighter only)
 
+tune_defaults:                  # TSF 1.2 (T-66): the range of a stop or target param a file's tune leaves out,
+  spread: 0.5                   # and of a tune entry written as {role: ...} alone: ±50% of its value ...
+  steps: 4                      # ... in 4 round steps each way (sl_atr 2.0 -> 1.0 .. 3.0 step 0.25); never <= 0
+
 parallel:                       # backtests side by side in one evolver step (the Lab has 8 cores)
   workers: 4                    # owner 2026-10-01: 4 of 8 cores, the PC stays usable

@@ -7,7 +7,7 @@ from pathlib import Path
 
 import yaml
 
-VERSIONS = ("1.0", "1.1")
+VERSIONS = ("1.0", "1.1", "1.2")      # 1.2 (T-66): evolution role / fixed / constraints
 TOP_10 = ("tsf", "meta", "market", "session", "params", "indicators", "filters", "open", "close", "risk",
           "evolution", "learn", "overrides", "python")
 TOP_11 = ("evaluation", "rounding", "states", "shadow", "examples", "requirements")      # added by TSF 1.1

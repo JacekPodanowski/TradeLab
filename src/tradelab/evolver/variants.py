@@ -5,6 +5,9 @@ A change is {"path": "params.rr", "from": 1.5, "to": 1.75} (a `tune` param, one 
 drop (docs/EVOLUTION.md §4a, T-14): {"path": "market.avoid", "from": [...], "to": [..., "EURUSD@M5"]} (a track),
 {"path": "market.timeframes" | "market.symbols", "from": [...], "to": [... without one]}. Drops only narrow what a
 strategy trades. The evolver can't invent rules, touch `python:`, or change anything else.
+
+The `tune` it searches is the file's plus a default range for each stop or target param the file leaves out
+(TSF 1.2, `strategy/params.py`, T-66); a variant that breaks one of the file's `evolution.constraints` isn't made.
 """
 from __future__ import annotations
 
@@ -13,8 +16,21 @@ import hashlib
 import json
 from decimal import Decimal
 
+from ..strategy import params as P
+
 FILTER = "evolution.optional_filters."
 MARKET = ("market.avoid", "market.timeframes", "market.symbols")
+TUNE_DEFAULTS: dict = dict(P.DEFAULTS)     # control/evolution.yaml → tune_defaults (set by the search)
+
+
+def set_tune_defaults(d: dict) -> None:
+    TUNE_DEFAULTS.clear()
+    TUNE_DEFAULTS.update(d)
+
+
+def tune(doc: dict) -> dict:
+    """The ranges the evolver may search: the file's `tune` plus the default stop and target ranges."""
+    return P.effective_tune(doc, TUNE_DEFAULTS)
 
 
 def _step(v, step, k: int):
@@ -25,7 +41,7 @@ def _step(v, step, k: int):
 
 def neighbour(doc: dict, name: str, value, k: int):
     """The `tune` value k steps from `value` (k = ±1, ±2), or None outside the bounds / choices."""
-    spec = ((doc.get("evolution") or {}).get("tune") or {}).get(name) or {}
+    spec = tune(doc).get(name) or {}
     if "choices" in spec:
         ch = list(spec["choices"])
         if value not in ch:
@@ -49,7 +65,7 @@ def filters_on(doc: dict) -> set[str]:
 def grid(doc: dict, name: str, points: int) -> list:
     """Up to `points` values of a `tune` param spread over its whole range, on its step lattice and both ends
     included (a choices list: every choice). [] when the param has no usable range."""
-    spec = ((doc.get("evolution") or {}).get("tune") or {}).get(name) or {}
+    spec = tune(doc).get(name) or {}
     if "choices" in spec:
         return list(spec["choices"])
     try:
@@ -68,7 +84,7 @@ def candidates(doc: dict, grid_points: int = 0) -> list[list[dict]]:
     param one step down and one step up, then (grid_points ≥ 2, control/evolution.yaml search.grid_points) the
     param's coarse grid over its whole range, nearest first: a ±1 step never leaves a local hill, the grid
     looks across the range (the neighbours gate still checks a grid value's plateau). Frozen files (no
-    `evolution:`) have none."""
+    `evolution:`) have none. A value that breaks one of the file's constraints is left out."""
     ev = doc.get("evolution") or {}
     params = doc.get("params") or {}
     out = []
@@ -76,17 +92,19 @@ def candidates(doc: dict, grid_points: int = 0) -> list[list[dict]]:
     for f in ev.get("optional_filters") or []:
         if isinstance(f, dict) and f.get("name") and f["name"] not in on:
             out.append([{"path": FILTER + f["name"], "from": "off", "to": "on"}])
-    for name in ev.get("tune") or {}:
+    tn = tune(doc)
+    for name in tn:
         if name not in params:
             continue
         cur, seen = params[name], {params[name]}
+        ok = lambda v: P.allowed(doc, {**params, name: v})      # noqa: E731
         for k in (-1, 1):
             v = neighbour(doc, name, cur, k)
-            if v is not None and v not in seen:
+            if v is not None and v not in seen and ok(v):
                 seen.add(v)
                 out.append([{"path": f"params.{name}", "from": cur, "to": v}])
-        far = [v for v in grid(doc, name, grid_points) if v not in seen] if grid_points >= 2 else []
-        spec = ev["tune"][name] or {}
+        far = [v for v in grid(doc, name, grid_points) if v not in seen and ok(v)] if grid_points >= 2 else []
+        spec = tn[name] or {}
         pos = (lambda v: list(spec["choices"]).index(v)) if "choices" in spec else (lambda v: v)
         try:
             far.sort(key=lambda v: abs(pos(v) - pos(cur)))
@@ -111,7 +129,7 @@ def apply(doc: dict, changes: list[dict]) -> dict:
         path = c["path"]
         if path.startswith("params."):
             name = path[len("params."):]
-            if name not in ((out.get("evolution") or {}).get("tune") or {}):
+            if name not in tune(out):
                 raise ValueError(f"{path} isn't a tune param")
             out.setdefault("params", {})[name] = c["to"]
         elif path.startswith(FILTER) and c["to"] == "on":

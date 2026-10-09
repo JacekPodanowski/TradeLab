@@ -50,6 +50,7 @@ from ..evidence.methods.basic import keep_count
 from . import pool
 from . import portfolio as pf
 from . import variants as V
+from ..strategy import params as P
 from .cpcv import cpcv
 from .stats import difference, plateau, pooled, spearman
 from .store import Store
@@ -97,6 +98,7 @@ class Evolver:
         self.grid_points = int((self.cfg.get("search") or {}).get("grid_points") or 0)
         self.plateau_min = float((self.cfg.get("search") or {}).get("plateau_min", PLATEAU_MIN))
         self.cpcv_cfg = dict(self.val.get("cpcv") or {})
+        V.set_tune_defaults(P.load_defaults(self.root))   # TSF 1.2: the default stop and target ranges (T-66)
 
     def search_key(self, fam: str, parent: int, win: dict, symbol: str | None = None) -> str:
         """A family (or its specialization on `symbol`) is searched once per key: new costs, evidence rules, grid or
@@ -106,7 +108,7 @@ class Evolver:
             key += f"|g{self.grid_points}"
         if int(self.cpcv_cfg.get("groups") or 0) >= 3:
             key += f"|cpcv{int(self.cpcv_cfg['groups'])}"
-        return key
+        return key + "|tune2"           # T-66: default stop/target ranges and constraints: a new candidate set
 
     def g(self, name: str):
         """A gate of control/evidence.yaml (docs/EVIDENCE.md), recording to this data's ledger."""

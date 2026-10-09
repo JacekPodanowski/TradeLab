@@ -114,6 +114,8 @@ def test_params_and_tuning(path):
         v = params[name]
         if "choices" in space:
             assert v in space["choices"], f"{name}={v} not in its choices"
+        elif set(space) <= {"role"}:
+            assert isinstance(v, (int, float)) and v > 0, f"{name}: {{role}} alone needs a positive number"
         else:
             assert space["min"] <= v <= space["max"], f"{name}={v} outside [{space['min']}, {space['max']}]"
 

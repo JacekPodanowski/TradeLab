@@ -27,6 +27,7 @@ from .mirror import mirror_test
 from .pyblock import PyBlock, PyError
 from .series import DAYS, parse_duration, parse_hm
 from .spec import ALL_TFS, OVERRIDABLE, OVERRIDE_KEY, RESERVED_TOP, TOP_10, TOP_11, TRADING_TFS, VERSIONS, SpecError, load, tracks
+from . import params as P
 from . import synthetic
 
 ID = re.compile(r"^[a-z0-9_]+$")
@@ -126,7 +127,8 @@ def validate_file(path, broker: str | None = None, run_python: bool = False, day
     _meta(rep, doc, path, root)
     _market(rep, doc, root, broker)
     _session(rep, doc)
-    _evolution(rep, doc)
+    _evolution(rep, doc, ver)
+    _tunable_exits(rep, doc)
     _overrides(rep, doc)
     _v11(rep, doc)
     code = doc.get("python")
@@ -319,11 +321,16 @@ def _param(doc, v):
     return v
 
 
-def _evolution(rep, doc):
+def _evolution(rep, doc, ver: str = "1.2"):
     ev = doc.get("evolution")
     if not ev:
         return
     params = doc.get("params") or {}
+    if ver in ("1.0", "1.1"):
+        new = [k for k in ("fixed", "constraints") if k in ev]
+        new += [f"tune.{n}.role" for n, r in (ev.get("tune") or {}).items() if isinstance(r, dict) and "role" in r]
+        if new:
+            rep.add("E_SCHEMA", f'{", ".join(new)}: TSF 1.2; set tsf: "1.2"', "evolution")
     for name, rng in (ev.get("tune") or {}).items():
         where = f"evolution.tune.{name}"
         if name not in params:
@@ -331,6 +338,15 @@ def _evolution(rep, doc):
             continue
         if not isinstance(rng, dict):
             rep.add("E_SCHEMA", "a tune range is {min, max, step} or {choices: [...]}", where)
+            continue
+        if "role" in rng and rng["role"] not in P.ROLES:
+            rep.add("E_SCHEMA", f"role must be one of {', '.join(P.ROLES)}", where)
+        if not P.has_range(rng):
+            if "role" not in rng:
+                rep.add("E_SCHEMA", "a tune range is {min, max, step}, {choices: [...]} or {role: ...} alone", where)
+            elif P.default_range(params[name]) is None:
+                rep.add("E_SCHEMA", f"{{role: ...}} alone needs a positive number to put a default range around, "
+                        f"not {params[name]!r}: give min, max and step", where)
             continue
         if "choices" in rng:
             if not isinstance(rng["choices"], list) or len(rng["choices"]) < 2:
@@ -346,6 +362,28 @@ def _evolution(rep, doc):
                     rep.add("W_TUNE_DEFAULT", f"the current value {params[name]} is outside [{lo}, {hi}]", where, "warning")
             except (KeyError, TypeError, ValueError):
                 rep.add("E_SCHEMA", "needs min < max and step > 0", where)
+    fx = ev.get("fixed")
+    if fx is not None:
+        if not isinstance(fx, list):
+            rep.add("E_SCHEMA", "fixed: a list of param names", "evolution.fixed")
+        else:
+            for name in fx:
+                if name not in params:
+                    rep.add("E_TUNE_NOT_PARAM", f"fixed: {name} isn't in params", "evolution.fixed")
+                elif name in (ev.get("tune") or {}):
+                    rep.add("E_SCHEMA", f"{name} is both fixed and in tune", "evolution.fixed")
+    cons = ev.get("constraints")
+    if cons is not None and not isinstance(cons, list):
+        rep.add("E_SCHEMA", 'constraints: a list like ["tp_atr > sl_atr"]', "evolution.constraints")
+    for c in cons if isinstance(cons, list) else []:
+        try:
+            unknown = sorted(P.names(c) - set(params))
+            if unknown:
+                rep.add("E_CONSTRAINT", f"{c!r}: {', '.join(unknown)} isn't in params", "evolution.constraints")
+            elif not P.holds(c, params):
+                rep.add("E_CONSTRAINT", f"{c!r} doesn't hold for the file's own values", "evolution.constraints")
+        except (P.ConstraintError, ZeroDivisionError) as e:
+            rep.add("E_CONSTRAINT", str(e), "evolution.constraints")
     if ev.get("objective") and ev["objective"] not in OBJECTIVES:
         rep.add("E_SCHEMA", f"objective must be one of {', '.join(OBJECTIVES)}", "evolution.objective")
     for f in ev.get("optional_filters") or []:
@@ -353,6 +391,20 @@ def _evolution(rep, doc):
             rep.add("E_SCHEMA", "an optional filter is {name, when, side?}", "evolution.optional_filters")
         elif f.get("side") not in (None, "long", "short"):
             rep.add("E_SCHEMA", "side must be long or short", f"evolution.optional_filters.{f['name']}")
+
+
+def _tunable_exits(rep, doc):
+    """W_STOP_NOT_TUNABLE: a stop or target distance written as a bare number can't be evolved (make it a param)."""
+    close = doc.get("close") or {}
+    for key, kinds in (("stop_loss", ("atr", "pips", "pct")), ("take_profit", ("r", "atr", "pips", "pct"))):
+        sec = close.get(key)
+        if not isinstance(sec, dict):
+            continue
+        for k in kinds:
+            v = sec.get(k)
+            if isinstance(v, (int, float)) and not isinstance(v, bool):
+                rep.add("W_STOP_NOT_TUNABLE", f"{key}.{k} is the number {v}: write it as a param ($name) so the "
+                        "evolver can move it", f"close.{key}.{k}", "warning")
 
 
 def _overrides(rep, doc):

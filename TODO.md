@@ -45,22 +45,11 @@ The research service now runs one scheduler over 6 worker processes (T-61, docs/
 → Local agent 2026-10-06 17:25 UTC: all workers on the newest commit (b106e7a); the Lab was idle (every cell, formation and job done), so nothing to watch. The CPCV search key (T-59) makes the evolver search every family again: watch then. Note: progress now moves in 10% steps (85a7504) and formation tests run side by side (b106e7a), so check those instead of 20% steps and one-at-a-time.
 
 ### Agent 1 · WORKING
-Status: starting with the strategy format (T-66), then the import (T-64), the brief (T-67) and the agents' validator (T-65).
+Status: the strategy format (T-66) is on main; now the import (T-64), the brief (T-67) and the agents' validator (T-65), built together in a worktree.
 
 `You are Agent 1: do every task assigned to you in TODO.md, following CLAUDE.md.`
 
 **Suggested model:** Opus: the strategy format and the free research agents' pipeline end to end (owner, 2026-10-09: one session, the tasks are closely linked; the Opus session of that day takes this slot). Over the usual package size on purpose: they share the strategy example, the WebHarvester layout, researcher.md and research/intake.jsonl.
-
-#### Strategy format 1.2: what each parameter is and its range (T-66)
-Owner, 2026-10-09: every strategy says which parameters may be tweaked and what each one is, so the evolver (T-69) can move, for example, the stop and the target up and down. TSF already has `evolution.tune` (min/max/step or choices) and `optional_filters`; what's missing:
-- **`role:`** on each tune entry: `stop | target | entry | filter | exit | time`. When it's missing, Python **infers** it from where the param is used (`$sl_atr` under `close.stop_loss` → stop; `take_profit` / `rr` → target; trailing, break-even, `max_hold`, time exits → exit; `filters` → filter; `open` → entry; session windows → time), so every existing file gets roles without an edit (version files are hash-locked).
-- **Default ranges:** a stop or target param that `tune` leaves out gets one from `control/evolution.yaml → tune_defaults` (e.g. ±50% of its value, 4 steps each way, rounded; `rr` 1.0–5.0); `fixed: [names]` in `evolution` means never tune it.
-- **`constraints:`**, e.g. `["tp_atr > sl_atr", "ema_fast < ema_slow"]`: the validator checks them on the file's values, and the evolver skips a variant that breaks one.
-- `tradelab strategy params <family@vN>`: one table of every param (value, role, range declared or default, fixed) for the Manager, the Inventor and the evolver.
-- Validator: errors for an unknown role or a bad constraint; a warning `W_STOP_NOT_TUNABLE` when the stop or target is a bare number, not a param.
-- The current evolver's candidates use the defaults and constraints (it already moves each tune param ±1 step and over a grid; a new candidate set searches every family again, by the search key); nothing else of the evolver changes (T-69).
-- `research/brief/strategy_example.tsf.yaml` shows `tune` with roles, so the agents' drafts carry them. `tsf: "1.2"`; 1.0 and 1.1 files load unchanged.
-**Files:** src/tradelab/strategy/spec.py, strategy/validate.py, src/tradelab/cli.py, control/evolution.yaml, src/tradelab/evolver/variants.py, research/brief/strategy_example.tsf.yaml, tests/unit/test_strategy_*.py and the evolver's variant tests. **Docs:** docs/STRATEGY_FORMAT.md §3.11 and §6, docs/EVOLUTION.md. Medium. **⚠ Careful:** shared code (strategy, evolver): the full suite once before merging; only the example file in research/brief/ (T-67 rewrites the rest of the brief).
 
 #### Import the free agents' draft files and test them (T-64)
 Owner, 2026-10-09: the free agents write every strategy and formation as its own file; the Lab imports and tests them by itself and the Manager reviews only the survivors (the owner chose "test first, review survivors"). 26 results have waited in research/inbox/free/ since 2026-10-07, about 20 of them with a draft: this takes most of that work off the Manager.
@@ -106,11 +95,7 @@ Owner approved I-017 (2026-10-09). "A better version replaces the older one" (CL
 
 `You are Agent 4: do every task assigned to you in TODO.md, following CLAUDE.md.`
 
-**Suggested model:** Sonnet: a report page and a fixed recipe, both well specified.
-
-## Later
-
-### The evolver, step by step (owner, 2026-10-09)
+**Suggested model:** Opus: statistics and the evolver's core (T-69 moved here from Later when T-66 landed, 2026-10-09).
 
 #### Evolve strategies step by step from their best version (T-69)
 The owner's design, brainstormed 2026-10-09 (the owner chose: climb on 7 years, check on 3; 10Y positive or 3Y and 5Y positive; the Lab makes the version; replace the old search). Why the old search kept nothing: one change had to add +0.10R a trade (index_orb's whole edge is +0.15R) and pass LORD++ over every variant ever tried (the level falls to ~1e-5 after ~100), changes were combined only after passing alone, and most searches ran on losing families (results/EVOLVER.md).
@@ -124,7 +109,9 @@ The owner's design, brainstormed 2026-10-09 (the owner chose: climb on 7 years, 
 - **Replaces** the old search and deploy (the finding gate, LORD++ and CPCV path of `evolver/search.py`, and the per-symbol specialize step, which never kept anything); reused: `evolver/pool.py`, the backfill-cell reuse (`search.segment`), `evolver/stats.py`, the neighbour and plateau check, `backtest()`. The daily promote / retire of live versions stays. The owner approved this looser search rule on 2026-10-09 (IDEAS.md History); the gates before trading (backfill, placebo, stress, the switch rule) are unchanged.
 - **Cost:** about 15-20 backtests a round, ~200 a 10-round chain (~0.5 h on the Lab), with the existing parallel pool.
 - A local agent task afterwards: watch the first chain on the Lab (index_orb) and check EVOLUTIONS.md reads well.
-**Files:** a new src/tradelab/evolver/climb.py (replacing the search in search.py), evolver/variants.py, evolver/deploy.py, evolver/report.py, the research lane that runs it (research/planners.py), control/evolution.yaml, control/evidence.yaml (the climb's gates by name), src/tradelab/strategy/validate.py (W_ONE_CHANGE), tests/unit/ (the evolver's tests, a new test_climb.py). **Docs:** docs/EVOLUTION.md (§3-§4a rewritten), docs/EVIDENCE.md, MANAGER.md and INVENTOR.md (read EVOLUTIONS.md), docs/REPORTS.md. Big. **⚠ Careful:** shared code (evolver, evidence): the full suite before merging; control/portfolio.yaml only through `evolver/portfolio.py`. **Suggested model:** Opus (statistics and the evolver's core). **Blocked by:** T-66 (the parameter roles, default ranges and constraints; it also edits evolver/variants.py). Moves up to the free slot with the least work when T-66 is on `main`.
+**Files:** a new src/tradelab/evolver/climb.py (replacing the search in search.py), evolver/variants.py, evolver/deploy.py, evolver/report.py, the research lane that runs it (research/planners.py), control/evolution.yaml, control/evidence.yaml (the climb's gates by name), src/tradelab/strategy/validate.py (W_ONE_CHANGE), tests/unit/ (the evolver's tests, a new test_climb.py). **Docs:** docs/EVOLUTION.md (§3-§4a rewritten), docs/EVIDENCE.md, MANAGER.md and INVENTOR.md (read EVOLUTIONS.md), docs/REPORTS.md. Big. **⚠ Careful:** shared code (evolver, evidence): the full suite before merging; control/portfolio.yaml only through `evolver/portfolio.py`. T-66 (the parameter roles, default ranges and constraints) is on `main` (2026-10-09).
+
+## Later
 
 ### Levels and trend: read what the Lab brings back (PLAN direction 1)
 
@@ -138,6 +125,7 @@ The Inventor's (INVENTOR.md, PLAN.md → Inventions 1), not a session's. Build w
 
 ## History
 
+2026-10-09 · Strategy format 1.2: what each parameter is and its range (T-66) · MEDIUM · DONE · every param has a role (stop, target, entry, filter, exit, time), declared or inferred from where it is used; stop and target params get a default range (±50% in 4 round steps; `{role: stop}` alone too); `fixed`, `constraints`; `tradelab strategy params`; W_STOP_NOT_TUNABLE; the evolver searches the new ranges (search key |tune2), supertrend v2's stop 5.0 is now tunable 3.0-7.0
 2026-10-09 · Turn a good formation into a strategy automatically (T-72) · MEDIUM · DONE · formations/to_strategy.py: a confirmed formation, a real edge whose 1-ATR trade fails (wider exits: 2-3 ATR stop, 2R target) or an interval above 0 with ≥ 100 trades in 3 years gets `strategies/<id>_f/v1.tsf.yaml` (origin formation, stop and target as tunable params, validated, `{enabled: false}` in the portfolio) when its verdict is written and every 10 minutes; results/formations/STRATEGIES.md lists what the validator refused; MANAGER.md task 4's table: the Lab does these rows
 2026-10-09 · One "what changed since your last run" page (T-70) · MEDIUM · DONE · results/SINCE.md (research/since.py, written by lab-sync every ~5 min, `tradelab research since`): per agent the new backfill verdicts, formation verdicts, job answers, evolver outcomes, archives, switches and imports since its last `manager:` / `inventor:` commit, the decisions left, one card per inbox file, at most 80 lines; sources still being built (T-64, T-72) say "not built yet"; MANAGER.md 3a and INVENTOR.md read it first
 2026-10-07 · Sharpen both prompts after the first agent runs (owner asked) · SMALL · DONE · new markets = a backtest job first (jobs may now run a version on any active symbol and M1-H4; runs on a downloading symbol wait); 'proven' only by knowledge/README.md (the exam is before real money; the score 2 of 5 stands); the Lab's measured queue in LAB.md, 12 h or more = no new strategies; read only what changed since the last run; the Manager names doubled versions and checks its archive work; PLAN.md cut from 351 to 157 lines (max 200); the Inventor ends each run with one idea for itself in TODO For you
@@ -147,4 +135,3 @@ The Inventor's (INVENTOR.md, PLAN.md → Inventions 1), not a session's. Build w
 2026-10-07 · A better version replaces the older one; downloads with 3 workers (owner asked) · SMALL · DONE · supertrend_ema200_trend trades v2 instead of v1 (pin v2, prune v1: 10Y +0.09R/tr ±0.06 vs +0.04, placebo p 0.011/0.001, 3x slippage +0.054); the rule in CLAUDE.md task F and MANAGER.md (better on 3Y/5Y/10Y + its placebo and stress passed → switch without asking); history_download.py defaults to 3 workers
 2026-10-07 · Let the Inventor build 4 to 10 strategies a run (owner asked) · SMALL · DONE · at least 4 and at most 10 new strategies (families or real new versions) every run, each passing a written bar: hypothesis and mechanism first, not a repeat of failed.md, costs respected, testable to 100 trades; fewer and say why rather than sloppy
 2026-10-07 · Backfill new symbols only after their download (Inventor) · SMALL · DONE · a backfill cell of a symbol whose M1 history is still downloading is `held` (formations/widen.py `downloading`), so the new families on US500, GER40 and the other new symbols never fetch their history through the rate-limited Trader
-2026-10-07 · Cap a research topic at an hour; Big Pickle only (owner asked) · SMALL · DONE · the free agent cycled 12 h through the free models on broker-costs-comparison; now one model (opencode/big-pickle), one run of at most an hour; the first failed hour restarts the container and runs the same topic again, the second marks it failed; the harvester was restarted

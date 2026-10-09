@@ -910,6 +910,26 @@ def _strategy_invert(args) -> int:
     return 0
 
 
+def _strategy_params(args) -> int:
+    """T-66: every param of a version: its value, role, range (declared or default) and whether it is tuned."""
+    import re
+    from .paths import repo_root
+    from .strategy import params as P
+    from .strategy.spec import SpecError, load
+    root = repo_root()
+    ref = args.strategy
+    m = re.match(r"^([a-z0-9_]+)@v(\d+)$", ref)
+    path = root / "strategies" / m[1] / f"v{m[2]}.tsf.yaml" if m else Path(ref)
+    try:
+        doc = load(path)
+    except (OSError, SpecError) as e:
+        print(f"can't read {path}: {e}")
+        return 1
+    print(f"{(doc.get('meta') or {}).get('id')}@v{(doc.get('meta') or {}).get('version')}  ({path})")
+    print(P.format_table(doc, P.load_defaults(root)))
+    return 0
+
+
 # ======================================================================
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="tradelab")
@@ -951,7 +971,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--json", action="store_true")
     p.set_defaults(fn=_validate)
 
-    sg = sub.add_parser("strategy", help="strategy files: invert a clear loser (I-012)").add_subparsers(
+    sg = sub.add_parser("strategy", help="strategy files: invert a clear loser (I-012), list the params (T-66)").add_subparsers(
         dest="action", required=True)
     p = sg.add_parser("invert", help="write <family>_inv/v1: the opposite trade on the same signals (stop and target "
                                       "swapped), validated, counted in the ledger")
@@ -959,6 +979,10 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--drop-management", action="store_true",
                    help="drop break-even / trailing / manage rules (no clean mirror); judged on the no_manage shadow")
     p.set_defaults(fn=_strategy_invert)
+    p = sg.add_parser("params", help="every param: value, role (stop, target, entry, filter, exit, time), the range "
+                                      "the evolver may search (declared or default) and the constraints")
+    p.add_argument("strategy", help="family@vN or a .tsf.yaml path")
+    p.set_defaults(fn=_strategy_params)
 
     br = sub.add_parser("broker", help="broker connection: accounts, login, checks").add_subparsers(dest="action", required=True)
     br.add_parser("list", help="profiles, which are configured, main / backup").set_defaults(fn=_broker_list)

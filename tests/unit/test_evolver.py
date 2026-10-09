@@ -320,7 +320,7 @@ def test_active_cooldown_and_daily_limits(tmp_path):
 
 def test_candidates_stay_inside_the_evolution_block():
     doc = yaml.safe_load((ROOT / "strategies" / "archive" / FAM / "v1.tsf.yaml").read_text(encoding="utf-8"))
-    tune = doc["evolution"]["tune"]
+    tune = V.tune(doc)                       # the file's ranges plus the default stop/target ranges (T-66)
     for ch in V.candidates(doc):
         (c,) = ch
         if c["path"].startswith("params."):
@@ -779,7 +779,7 @@ def test_a_specialization_starts_with_the_coarse_grid_on(tmp_path):
     set_evolution(root, search={"grid_points": 5})
     ev = Evolver(root, data, now=NOW)
     win = ev.window()
-    assert ev.search_key(FAM, 1, win).endswith("|g5|cpcv6")
+    assert ev.search_key(FAM, 1, win).endswith("|g5|cpcv6|tune2")
     assert ev.search_key(FAM, 1, win, "EURUSD") == ev.search_key(FAM, 1, win).replace(f"{FAM}@v1", f"{FAM}@v1>EURUSD")
     drive(root, data, fake(sym_tune=rr_by_symbol))
     assert [e["symbol"] for e in events(data, "SEARCH") if e.get("symbol")] == ["EURUSD"]
