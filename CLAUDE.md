@@ -5,9 +5,9 @@ TradeLab exists to **make profit**: it finds the trading strategies that make th
 **Names:** the **Trader** is the small, deployable trading bot (24/7, this PC now, a VPS later). The **Lab** is the local PC: history, analysis, research, backfill. Use these names everywhere.
 
 **Who works here:**
-- **The Manager** (Sonnet, a claude.ai routine at 06:07 and 18:07 UTC): keeps the app healthy and the research flowing: the owner's findings, health, the free agents' research turned into formations and strategies, archiving what failed, the knowledge tests, small TODO tasks. **[MANAGER.md](MANAGER.md)**.
+- **The Manager** (Sonnet, a claude.ai routine at 06:07 and 18:07 UTC): keeps the app healthy and the research flowing: the owner's findings, health, the free agents' research turned into formations and strategies, what the Lab archived and switched, the knowledge tests, up to 3 Haiku / Sonnet tasks of TODO.md. It decides the everyday cases itself. **[MANAGER.md](MANAGER.md)**.
 - **The Inventor** (Opus, a claude.ai routine at 00:07 and 12:07 UTC; owner, 2026-10-06): invents strategies nobody publishes, from our own data and tools, and develops the app as far as its inventions need. **[INVENTOR.md](INVENTOR.md)**; its plan: [PLAN.md](PLAN.md). Neither does the other's work: they hand over through PLAN.md (For the Inventor, For the Manager). The Manager decides the everyday cases itself and hands the Inventor only three kinds (MANAGER.md).
-- **The Developer** (Opus, a claude.ai routine at 03:07 UTC on the nights the owner switches it on; owner, 2026-10-09): the Inventor's helping hand: takes the top task the Inventor marked in PLAN.md → For the Developer, finishes it and tests that it works. **[DEVELOPER.md](DEVELOPER.md)**.
+- **The Developer** (Opus, a claude.ai routine at 03:07 UTC on the nights the owner switches it on; owner, 2026-10-09): the Inventor's dedicated builder: takes the top task the Inventor marked in PLAN.md → For the Developer (none: a sensible Opus build from TODO.md or PLAN.md; nothing fits: skips the run), finishes it and tests that it works. **[DEVELOPER.md](DEVELOPER.md)**. How the three fit together: [docs/AI_TEAM.md](docs/AI_TEAM.md).
 - **Sessions with the owner:** do the owner's task.
 - **The local agent:** the tasks that need the PC, Docker or the Trader (TODO.md → Local agent).
 - **Cloud sessions** (claude.ai/code): code on a branch, merged into `main` when done (Rules of work 9).
@@ -115,27 +115,33 @@ Every change: tests with the code (Rules of work 10), the one doc it belongs to,
 ## Project map
 
 ```
-MANAGER.md  INVENTOR.md  DEVELOPER.md      the Manager's run · the Inventor's run · the Developer's run
-PLAN.md                                     the Inventor's plan (inventions, directions, For the Developer)
-TODO.md  IDEAS.md  README.md                what's open · ideas for the owner · overview
-control/   bot.yaml portfolio.yaml evolution.yaml research.yaml · owner: symbols.yaml agents.yaml safety.yaml
-           symbols.yaml = we trade and research only XAUUSD NAS100 EURUSD GBPUSD USDJPY BTCUSD XTIUSD, and since
-           2026-10-06 US500 GER40 XAGUSD AUDUSD USDCAD ETHUSD (their M1 history downloading that night)
+MANAGER.md  INVENTOR.md  DEVELOPER.md      the three routines' runs (agent/prompts/ = their one-paragraph routine prompts)
+PLAN.md                                     the Inventor's plan: Last runs, For the Inventor / Manager / Developer, Inventions, Directions
+TODO.md  IDEAS.md  README.md                what's open (slots by model) · proposals for the owner · overview
+control/   bot.yaml portfolio.yaml (what trades: enabled, pin, prune, archived) evolution.yaml research.yaml evidence.yaml
+           jobs/<id>.yaml (research jobs; auto-* = the Lab's own) · owner only: symbols.yaml agents.yaml safety.yaml
+           symbols.yaml = 16 symbols: XAUUSD NAS100 EURUSD GBPUSD USDJPY BTCUSD XTIUSD (2016 →), US500 GER40 XAGUSD AUDUSD
+           USDCAD ETHUSD XRPUSD SOLUSD XMRUSD (added 2026-10-06/07; their download state: results/DATA.md)
 strategies/<family>/vN.tsf.yaml             the library (strategies/README.md); _inbox/ = never loaded; archive/ = failed
 knowledge/  compendium.md (only what is proven: read it first for strategy work)  under_test.md (rules waiting for their tests)  failed.md
-formations/<id>.yaml  formations/discovered/   formations under test; archive/ = failed
-data/bars/icmarkets/<symbol>/M1/            REAL M1 history, ready: the first 7 symbols, 2016 → today (BTC 2017-06, XTI 2017-07),
-                                            26.3 M bars from our broker. Use it; new days: scripts/history_download.py
+formations/<id>.yaml  <id>_wide.yaml        formations under test (_wide = the Lab's widened copy); archive/ = failed;
+                                            discovered/ = found by the scan (PLAN.md direction 8, not built yet)
+data/bars/icmarkets/<symbol>/M1/            REAL M1 history from our broker (PC only). New days: scripts/history_download.py
                                             (--status); never add a second source (research/DATA_SOURCES.md)
-research/  topics.yaml (the free agents' topics)  REPOS.md (GitHub repos: state, proven sources)  TOOLS_AUDIT.md  journal/<date>.md  leads.jsonl  dropped.jsonl  inbox/ (free/ = the agents' results)
-results/   BRIEF SUMMARY REVIEW HEALTH  LAB (what the Lab runs)  HARVESTER  EVOLVER  BACKFILL  DATA  formations/   (written by the Lab;
-           data/ stays on the PC: what a cloud task needs from it comes as a summary here, GITHUB.md §5)
-Z_Communication/   every partner message: tradelab/ ours · trading_bot/ theirs (the mailbox's git data: data/partner/; docs/COMMUNICATION.md §7)
-docs/PARTNER.md    our notes on the partner project; the open threads
+research/  topics.yaml (the free agents' topics)  inbox/free/ (their results)  brief/ (what they see)  owner/ (answers for the owner)
+           intake.jsonl (every harvested draft: imported, refused, archived)  dropped.jsonl  leads.jsonl  REPOS.md  TOOLS_AUDIT.md
+           journal/<date>.md (run notes)  review.md (the last run's review: the panel's card)  archive_watch.json (the 7-day watch)
+results/   SINCE.md (read first: what changed since your last run, the decisions left for you)  BACKFILL  EVOLVER  ARCHIVE
+           HARVESTER  LAB (workers, research queue)  HEALTH  DATA  BRIEF  SUMMARY  REVIEW · jobs/<id>.md · formations/
+           (INDEX, STRATEGIES) · families/<family>.md · charts/ · data/*.csv (the numbers: backtests trades variants findings)
+           All written by the Lab; data/ stays on the PC, what a cloud task needs comes as a summary here (GITHUB.md §5)
+Z_Communication/   every partner message: tradelab/ ours · trading_bot/ theirs (docs/COMMUNICATION.md §7; docs/PARTNER.md the threads)
 src/tradelab/  the code: see the Code map below
-tests/     unit/ node/ dashboard/ live/     (a module's tests: grep -rl <module> tests)
-config/    costs.yaml (spread, commission, slippage, swaps per symbol)  brokers/<name>.yaml  symbol_groups.yaml
-scripts/   history_download.py (M1 history)  trader_autodeploy.py (the Trader updates itself)  brain_gate.py  automerge_check.py  build_panel_fixtures.py
+tests/     unit/ node/ dashboard/ live/     (a module's tests: grep -rl <module> tests; live/ = real broker, opt-in)
+config/    costs.yaml (spread by hour, commission, slippage, swaps per symbol)  brokers/<name>.yaml  symbol_groups.yaml
+scripts/   history_download.py  trader_autodeploy.py (the Trader updates itself)  lab_watchdog.py (restarts a crashed Lab
+           service)  brain_gate.py automerge_check.py (unused since 2026-10-05)  build_panel_fixtures.py
+deploy/trader/  the Trader's deployment files (DOCKER.md)     docs/design/  the panel's reference design
 ```
 
 ### Code map: where things are and how they flow
@@ -146,10 +152,11 @@ Signposts, so you open the right file first. Each module's docstring says the re
 - **Trading (the Trader, live):** `market/feed.py` (closed bars) → `strategy/engine.py` (a `Track` per symbol × timeframe runs the TSF file: `spec.py` reads it, `expr.py` compiles conditions, `indicators.py` computes) → Signals → `execution/trading.py` (sizing and safety: `risk.py`, costs: `costs.py`, stop and limit entries: `strategy/orders.py`) → `broker/registry.py` `open_broker()` → `broker/ctrader/` (Open API) · the loop, heartbeat and bundle: `node/runtime.py`, `node/bundle.py` · its journal: `node/store.py` (SQLite) · its HTTP API: `node/api.py`.
 - **Trader → Lab:** `sync/lab.py` (the `lab-sync` service pulls status and rows, pushes the bundle) → `sync/labdb.py` (every Trader row, Postgres) → `journal/store.py` (typed tables, `schema.py`) → `journal/read.py` → the analyzer.
 - **Reports:** `analyzer/run.py` (the `analyzer` service; schedule in `service.py`): `load.py` → `clean.py` (one record per real trade) → `metrics.py` + `stats.py` → `flags.py`, `evidence.py`, `jobs.py`, `invert.py`, `evolution.py` (report lines) → `reports.py` (results/*.md, results/data/*.csv) and `panel.py` (data/analyzer/*.json for the panel).
-- **Research (the Lab, the `research` service):** one scheduler over 6 worker processes, one per core ([CORES.md](docs/CORES.md): `research/scheduler.py` the rule, `planners.py` each lane's queue and the one writer of its results, `progress.py` 20% steps and save-and-stop, `worker.py` the coordinator; asleep when `schedule.py` says OFF); four lanes, each core serving its own first: `backfill.py` (every version × symbol × timeframe × 1Y/3Y/5Y/10Y → results/BACKFILL.md), `jobs.py` (control/jobs/*.yaml → results/jobs/), `formations/run.py` (the Formationer: `study.py` event study, then a mini-backtest → results/formations/), `evolver/search.py` (new versions → results/EVOLVER.md), `topup.py` (new bars), `datacheck.py` (results/DATA.md), `evidence/calibrate.py`. Everything that backtests calls **`backtest/run.py` `backtest()`** → `backtest/engine.py` (`BackfillEngine`, month by month on M1; fills and exits in `fills.py`, swaps in `extra.py`, shadows in `shadow.py`); parallel runs in `evolver/pool.py`; bars from `market/bar_cache.py` (data/bars/, M1 → every timeframe).
+- **Research (the Lab, the `research` service):** one scheduler over 6 worker processes, one per core ([CORES.md](docs/CORES.md): `research/scheduler.py` the rule, `planners.py` each lane's queue and the one writer of its results, `progress.py` 20% steps and save-and-stop, `worker.py` the coordinator; asleep when `schedule.py` says OFF); four lanes, each core serving its own first: `backfill.py` (every version × symbol × timeframe × 1Y/3Y/5Y/10Y → results/BACKFILL.md), `jobs.py` (control/jobs/*.yaml → results/jobs/), `formations/run.py` (the Formationer: `study.py` event study, then a mini-backtest → results/formations/), `evolver/search.py` (new versions → results/EVOLVER.md), `topup.py` (new bars), `datacheck.py` (results/DATA.md), `evidence/calibrate.py`. Beside the lanes, every 10 minutes: `candidates.py` (placebo and 3× slippage jobs for a version profitable in every period; the better-version switch through `evolver/portfolio.py`), `archive.py` (`archive.auto`), `formations/to_strategy.py` (a good verdict → a strategy) and `widen.py` (an inconclusive one → `_wide`), `since.py` (results/SINCE.md). Everything that backtests calls **`backtest/run.py` `backtest()`** → `backtest/engine.py` (`BackfillEngine`, month by month on M1; fills and exits in `fills.py`, swaps in `extra.py`, shadows in `shadow.py`); parallel runs in `evolver/pool.py`; bars from `market/bar_cache.py` (data/bars/, M1 → every timeframe).
 - **Deciding what's real:** `evidence/` (gates by name: `gate("screen.job")`; numbers in control/evidence.yaml via `config.py`; methods in `methods/`; every test ever run in `ledger.py`; the holdout exam `exam.py`; pure statistics in `stats.py`) · the evolver's own in `evolver/stats.py`.
 - **The panel:** `dashboard/app.py` (FastAPI pages, `/api`) reads `dashboard/api.py` (the analyzer's tables) and `lab_pages.py` (live Lab state: Research, Formations, Trader); the owner's Review buttons write control/portfolio.yaml through `dashboard/portfolio.py`.
-- **Git and the outside:** `gitsync.py` (the Lab pushes results/, pulls `main`), `codeversion.py` (workers restart on new code), `research/harvester.py` (the free agents: topics in, inbox out), `partner.py` (Z_Communication/).
+- **The free agents' drafts:** `research/harvester.py` (topics in, inbox out) → `intake.py` (each draft validated, dry-run by `dryrun.py` on real bars, imported into strategies/ or formations/, logged in research/intake.jsonl); `draftcheck.py` is the agents' own check in their container; `convert.py` the one-time backlog converter.
+- **Git and the outside:** `gitsync.py` (the Lab commits its own paths, pushes results/, pulls `main`), `codeversion.py` (workers restart on new code), `partner.py` (Z_Communication/).
 
 **To change … go to:**
 
@@ -163,13 +170,18 @@ Signposts, so you open the right file first. Each module's docstring says the re
 | A research job kind (backtest, sweep, filter, placebo) | `research/jobs.py`; the flip / inverse of a strategy: `strategy/invert.py` | RESEARCH.md → Research jobs |
 | The backfill grid, its periods, the holdout seal | `research/backfill.py`, `backtest/run.py` | RESEARCH.md, EVIDENCE.md §2 |
 | A formation, the event study, a verdict | `formations/<id>.yaml`; `formations/spec.py`, `study.py`, `run.py`, `report.py` | formations/README.md, AI_TEAM.md |
-| The evolver (search, variants, deploy, promote/retire) | `evolver/search.py`, `variants.py`, `deploy.py`, `lifecycle.py`, `portfolio.py`; limits in `control/evolution.yaml` | EVOLUTION.md |
+| The evolver (search, variants, deploy, promote/retire) | `evolver/search.py`, `variants.py`, `deploy.py`, `lifecycle.py`, `portfolio.py`, `cpcv.py`, `store.py` (data/evolver/); limits in `control/evolution.yaml` | EVOLUTION.md |
 | A statistics gate or its numbers | `evidence/gates.py`, `evidence/methods/`, `control/evidence.yaml` (min/max bounds: the owner's) | EVIDENCE.md |
 | A report line or table | `analyzer/reports.py` (+ the module that computes it, above) | REPORTS.md |
 | A panel page | `dashboard/app.py`, `dashboard/templates/`, `lab_pages.py` | FRONTEND.md, API.md |
 | The Trader's loop, its API, the bundle | `node/runtime.py`, `node/api.py`, `node/bundle.py` (a change reaches the Trader by itself an hour after each routine run: `scripts/trader_autodeploy.py`) | ARCHITECTURE.md, API.md |
 | Broker connection, tokens, symbols | `broker/ctrader/` (`adapter.py`, `client.py`, `auth.py`; tests use `fake_server.py`), `config/brokers/` | BROKER.md |
-| Archiving, the knowledge check | `archive.py` (`tradelab archive …`), `knowledge.py` (`tradelab knowledge check`) | knowledge/README.md |
+| Archiving, the knowledge check | `archive.py` (`tradelab archive …`, `archive.auto`), `knowledge.py` (`tradelab knowledge check`) | knowledge/README.md |
+| Candidates' placebo and stress, the better-version switch | `research/candidates.py`, `evolver/portfolio.py` | RESEARCH.md → Research jobs, task F above |
+| A formation becoming a strategy, its widened copy | `formations/to_strategy.py`, `formations/widen.py` | formations/README.md |
+| Harvested drafts: import, dry run, the agents' draft check | `research/intake.py`, `dryrun.py`, `draftcheck.py`, `harvester.py` | FREE_RESEARCH.md |
+| What the agents read first (results/SINCE.md) | `research/since.py` | AI_TEAM.md |
+| A strategy's parameters: roles, ranges, constraints | `strategy/params.py` | STRATEGY_FORMAT.md §3.11 |
 | A CLI command | `cli.py` (every `tradelab …` command starts here) | COMMANDS.md |
 
 **Where the state lives:** the repo holds what the owner and the agents steer (`control/`, `strategies/`, `formations/`, `knowledge/`, `research/`) and what the Lab publishes (`results/`). `data/` (on the PC only) holds the bar cache, the backfill cells, `data/research/jobs/state.json`, `data/evolver/`, `data/evidence/ledger.jsonl` and the Lab's database; a cloud session reads its summaries in `results/` (`results/data/*.csv` for numbers).
@@ -182,7 +194,7 @@ Signposts, so you open the right file first. Each module's docstring says the re
 | Statistics: the three tiers, gates, methods, self-tuning | [docs/EVIDENCE.md](docs/EVIDENCE.md) |
 | Research mode, backfill, bar data, jobs | [docs/RESEARCH.md](docs/RESEARCH.md) |
 | How research runs on the cores: the scheduler's rule, each lane's queue, Sleep (save and stop), the panel's Cores card | [docs/CORES.md](docs/CORES.md) |
-| The AI team, the routine | [docs/AI_TEAM.md](docs/AI_TEAM.md) |
+| The AI team: the Manager, the Inventor, the Developer, how they hand over | [docs/AI_TEAM.md](docs/AI_TEAM.md) |
 | Research: the WebHarvester's free agents, research/topics.yaml | [docs/FREE_RESEARCH.md](docs/FREE_RESEARCH.md) |
 | Formations / the compendium format | [formations/README.md](formations/README.md) / [knowledge/README.md](knowledge/README.md) |
 | Reports | [docs/REPORTS.md](docs/REPORTS.md) |
@@ -194,12 +206,36 @@ Signposts, so you open the right file first. Each module's docstring says the re
 
 ## Commands you use most
 
+The Lab's PC is Windows: `.venv\Scripts\python`, `.venv\Scripts\tradelab`. A cloud session or routine: `.venv/bin/…`
+after `python3.12 -m venv .venv && .venv/bin/pip install -q -e ".[test]"`.
+
 ```
-.venv\Scripts\python -m pytest -q tests/unit/test_<area>.py   the tests of what you changed (Rules of work 10)
-.venv\Scripts\python -m pytest -q          all tests, only when needed (or: docker compose exec lab-sync pytest -q)
-tradelab validate [file]                   strategy files; must be clean
-tradelab trader status · research status · research backfill · git status
+python -m pytest -q tests/unit/test_<area>.py   the tests of what you changed (Rules of work 10)
+python -m pytest -q                             all tests, only when needed (or: docker compose exec lab-sync pytest -q)
+tradelab validate [file]                        strategy files; must be clean
+tradelab knowledge check · archive suggest       the knowledge rules to move · what the archive rule would take
+python -m tradelab.research.draftcheck <file>   a draft strategy or formation, as the Lab will import it
+tradelab trader status · research status · research backfill --next family@vN
+git log --since="<time>" --name-only --format="%h %s" -- results/ strategies/ formations/ knowledge/ control/
 ```
+
+## Work fast and precisely
+
+- **Start where your role starts, read nothing else first:** the Manager MANAGER.md → results/SINCE.md; the Inventor
+  INVENTOR.md → results/SINCE.md → PLAN.md; the Developer DEVELOPER.md → its one task; a session TODO.md → its slot.
+- **Numbers come from `results/data/*.csv`** (backtests.csv per version × symbol × period), not the markdown tables,
+  never your own arithmetic on raw trades (Never).
+- **Code:** the Code map above → the module's docstring → the topic doc for the contract; its tests with
+  `grep -rl <module> tests`; every command in `cli.py` / COMMANDS.md. Find before you write: most helpers exist.
+- **The shared checkout** (the local PC): the Lab commits its own paths in this checkout every few minutes, and other
+  sessions may leave uncommitted edits. Stage and commit **only your own files by name** (`git add <files>`,
+  `git commit -m … -- <files>`), never `git add -A` or `git commit -a`. A file you edited that also holds another
+  agent's uncommitted lines: commit only your lines, or leave the file out and say so. A `.git/index.lock` is the Lab
+  at work: wait, never delete it.
+- **Line endings:** the working copy is CRLF on Windows; a script that rewrites a file keeps them
+  (`open(p, newline='')`), or the whole file shows as changed.
+- **Leave it findable:** a new module goes into the Code map, a new doc into the table above, a new results file into
+  the Project map, in the same commit.
 
 ## Rules of work
 
