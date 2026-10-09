@@ -78,3 +78,8 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-09 · **v_bottom_h4_wide** · rejected; 1,576 events; excess +0.03 R; as a trade -0.08R after costs on 2,417
 - 2026-10-09 · **v_top_h4** · superseded by v_top_h4_wide (the same claim on more data: rejected); 789 events; excess +0.08 R; as a trade -0.05R after costs on 1,260
 - 2026-10-09 · **v_top_h4_wide** · rejected; 1,697 events; excess +0.07 R; as a trade -0.15R after costs on 2,636
+- 2026-10-09 · **bb_stretch_fade** · rejected; 1,007 events; excess -0.03 R; as a trade -0.16R after costs on 1,043
+- 2026-10-09 · **td9_setup_reversal** · rejected; 3,725 events; excess +0.00 R; as a trade -0.09R after costs on 3,964
+- 2026-10-09 · **xauusd_m1_sweep_reclaim** · rejected; 8,112 events; excess -0.00 R; as a trade -0.34R after costs on 13,909
+- 2026-10-09 · **island_reversal_bottom** · superseded by island_reversal_bottom_wide (the same claim on more data: needs_more_data); 4 events; excess +0.94 R
+- 2026-10-09 · **island_reversal_top** · superseded by island_reversal_top_wide (the same claim on more data: needs_more_data); 6 events; excess +0.04 R

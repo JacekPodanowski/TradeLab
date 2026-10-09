@@ -1,0 +1,43 @@
+# Written by the Formationer (formations/widen.py): island_reversal_top on more symbols and timeframes,
+# because its own test was inconclusive on the full 10 years. Tested like any formation.
+formation: '1'
+id: island_reversal_top_wide
+name: Island reversal top (one-bar island after an uptrend) (widened)
+kind: reversal
+source: {type: widened, ref: island_reversal_top, summary: 'island_reversal_top on more data: + AUDUSD, BTCUSD,
+    ETHUSD, EURUSD, GBPUSD, SOLUSD, USDCAD, USDJPY, XAGUSD, XAUUSD, XMRUSD, XRPUSD, XTIUSD, M30, H4 (its own test
+    was inconclusive on the full 10 years: 6 events < 100). Written by the Formationer 2026-10-09, tested like any
+    formation.'}
+description: 'The mirror of the island bottom: the bar before the completion bar gaps up (its low is above the high
+  two bars back), and the completion bar gaps down (its high is below the island''s low). The trend before the island
+  is up: the close two bars back is above the 50-period EMA. The signal is the completion bar''s close.
+
+  '
+market:
+  symbols: [NAS100, US500, GER40, AUDUSD, BTCUSD, ETHUSD, EURUSD, GBPUSD, SOLUSD, USDCAD, USDJPY, XAGUSD, XAUUSD,
+    XMRUSD, XRPUSD, XTIUSD]
+  timeframes: [M30, H1, H4]
+session:
+  timezone: UTC
+  windows:
+  - ['00:00', '23:59']
+params: {trend_len: 50}
+indicators:
+  atr: {fn: atr, length: 14}
+  trend: {fn: ema, source: close, length: $trend_len}
+detect: {short: 'low[1] > high[2] and high < low[1] and close[2] > trend[2]'}
+claim: {horizon: 1d, direction: with, move_atr: 1.0}
+status: needs_more_data
+results:
+  tested: '2026-10-09'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 21
+  excess_r: 0.085
+  ci: [-0.297, 0.467]
+  p: 0.70533
+  q: null
+  hit: 0.524
+  baseline_hit: 0.482
+  why: 21 events < 100
+  report: results/formations/island_reversal_top_wide.md

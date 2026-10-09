@@ -1,0 +1,91 @@
+# Harvested from quantconnect-strategy-library-fx-gold-indices#1 by the free research agents (2026-10-09); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: eurusd_stoch_trend
+  version: 1
+  name: EURUSD H1 Dual-Trend Stochastic Pullback (Eurodollars)
+  author: webharvester
+  created: '2026-10-09'
+  scope:
+    type: general
+  description: '[GENERAL] EURUSD H1, rules copied from github.com/jgardezi/Eurodollars src/algorithm.py (MIT): H1 SMA50/200
+    + D1 SMA7/21 trend, stochastic leaves oversold/overbought, 7-pip TP, 17-pip SL. Missing vs source: >=17-bar / >=4-day
+    consecutive-trend counters (approximated by the value N bars back) and the 3-entries-per-trend cap.
+
+    '
+  tags:
+  - trend
+  - pullback
+  - fx
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: quantconnect-strategy-library-fx-gold-indices#1
+market:
+  symbols:
+  - EURUSD
+  timeframes:
+  - H1
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  max_hold: 5d
+params:
+  tp_pips: 7
+  sl_pips: 17
+indicators:
+  f_h1:
+    fn: sma
+    length: 50
+  s_h1:
+    fn: sma
+    length: 200
+  f_d1:
+    fn: sma
+    length: 7
+    tf: D1
+  s_d1:
+    fn: sma
+    length: 21
+    tf: D1
+  stoch:
+    fn: stoch
+    k: 9
+    d: 5
+open:
+  long:
+    trigger: f_h1 > s_h1 and f_h1[17] > s_h1[17] and f_d1 > s_d1 and f_d1[4] > s_d1[4] and stoch.d > 20 and stoch.d[1] <=
+      20
+    order:
+      type: market
+  short:
+    trigger: f_h1 < s_h1 and f_h1[17] < s_h1[17] and f_d1 < s_d1 and f_d1[4] < s_d1[4] and stoch.d < 80 and stoch.d[1] >=
+      80
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    pips: $sl_pips
+  take_profit:
+    pips: $tp_pips
+evolution:
+  tune:
+    tp_pips:
+      role: target
+    sl_pips:
+      role: stop
+risk:
+  size: default

@@ -104,3 +104,9 @@ risk:
 Python ran `tradelab validate` on each draft block (a formation as the Formationer compiles it). Valid = it compiles, not that it codes the item's claim: the Manager checks that (MANAGER.md task 4).
 
 - `strategies/eurusd_stoch_trend/v1.tsf.yaml`: valid (compiles): review it against the item's Rules
+
+## TradeLab import
+
+The Lab imported each valid draft by itself (T-64): the backfill or the Formationer tests it, the auto-archive removes what fails. Review an imported draft against the item's Rules only once it survives (MANAGER.md task 4). Items without a draft: review as usual.
+
+- item #1 `eurusd_stoch_trend` (strategy): Imported: `strategies/eurusd_stoch_trend/v1.tsf.yaml`, untested; the Lab tests it by itself

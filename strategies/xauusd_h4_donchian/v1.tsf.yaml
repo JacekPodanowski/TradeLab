@@ -1,0 +1,107 @@
+# Harvested from slow-fx-carry-trend-gold-swing-rules#1 by the free research agents (2026-10-09); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: xauusd_h4_donchian
+  version: 1
+  name: Gold H4 Donchian-20 breakout, 200-EMA filter, 2R target
+  author: webharvester
+  created: '2026-10-09'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD H4. Long only. Buy when an H4 bar closes above the highest high of the previous
+    20 H4 bars and close > 200 EMA. Stop 2 x ATR(20) from fill, target 2R, one position. Source: https://www.mql5.com/en/code/77691
+
+    '
+  tags:
+  - trend
+  - breakout
+  - gold
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: slow-fx-carry-trend-gold-swing-rules#1
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 336h
+params:
+  channel: 20
+  atr_len: 20
+  ema_len: 200
+  sl_atr: 2.0
+  target_r: 2.0
+indicators:
+  atr:
+    fn: atr
+    length: $atr_len
+  dc:
+    fn: donchian
+    length: $channel
+  ema:
+    fn: ema
+    length: $ema_len
+filters:
+- name: above_trend_ema
+  when: close > ema[1]
+open:
+  long:
+    trigger: cross_above(close, dc.upper[1])
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    r: $target_r
+evolution:
+  tune:
+    channel:
+      role: entry
+      choices:
+      - 10
+      - 20
+      - 55
+    atr_len:
+      role: filter
+      choices:
+      - 14
+      - 20
+      - 28
+    ema_len:
+      role: filter
+      choices:
+      - 100
+      - 150
+      - 200
+    sl_atr:
+      role: stop
+      min: 1.5
+      max: 3.0
+      step: 0.5
+    target_r:
+      role: exit
+      min: 1.0
+      max: 3.0
+      step: 0.5
+risk:
+  size: default

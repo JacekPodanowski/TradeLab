@@ -162,3 +162,10 @@ expected ',' or '}', but got '['
      ... ove_trend_ema, when: close > ema[1]}
                                          ^
 - `strategies/xagusd_h1_ema_cross/v1.tsf.yaml`: 4 error(s): ERROR   E_SCHEMA [meta.lineage.origin]: meta.lineage.origin must be one of human, lab, fork, specialize, invert; ERROR   E_SCOPE [meta.description]: the description must start with [GENERAL] Works on: ...; ERROR   E_HOLD_FOREVER [session]: set flatten.at, max_hold or flatten.before_weekend so nothing is held forever
+
+## TradeLab import
+
+The Lab imported each valid draft by itself (T-64): the backfill or the Formationer tests it, the auto-archive removes what fails. Review an imported draft against the item's Rules only once it survives (MANAGER.md task 4). Items without a draft: review as usual.
+
+- item #1 `xauusd_h4_donchian` (strategy): Imported: `strategies/xauusd_h4_donchian/v1.tsf.yaml`, untested; the Lab tests it by itself
+- item #2 `xagusd_h1_ema_cross` (strategy): Imported: `strategies/xagusd_h1_ema_cross/v1.tsf.yaml`, untested; the Lab tests it by itself

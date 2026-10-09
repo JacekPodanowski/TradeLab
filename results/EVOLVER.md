@@ -4,7 +4,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 R per trade; d = the variant minus its parent on the same trades.
 
 - **waits:** no
-- **searching:** S-0137 ema200_adx_gold_cross@v1, stage screen, since 2026-10-09T16:00, 3 backtests (2 from backfill cells), 57 queued
+- **searching:** nothing
 
 ## Last search per family
 
@@ -15,6 +15,7 @@ R per trade; d = the variant minus its parent on the same trades.
 | donchian_trend>BTCUSD | donchian_trend@v1>BTCUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T16:46 | refused | 0.12 | 32 | 0 | no finding: best adx_min 18→16: d +0.02R < 0.10 p=0.0975 (72 tried in the family) |
 | donchian_trend>XAUUSD | donchian_trend@v1>XAUUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T16:54 | refused | 0.12 | 32 | 0 | no finding: best +h4_trend_s: d +0.06R < 0.10 p=0.00262 (82 tried in the family) |
 | donchian_trend>XTIUSD | donchian_trend@v1>XTIUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T16:39 | refused | 0.11 | 32 | 0 | no finding: best channel 20→10: d +0.06R < 0.10 p=0.00418 (62 tried in the family) |
+| ema200_adx_gold_cross | ema200_adx_gold_cross@v1 · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 · tune2 | 2026-10-09T16:04 | refused | 0.07 | 74 | 2 | no finding: best sl_atr 1.25→1.05: d +0.05R < 0.10 p=0.0228 (28 tried in the family) |
 | ema_pullback | ema_pullback@v1 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T13:52 | refused | 0.85 | 348 | 0 | no finding: best -XTIUSD (symbol): d +0.02R < 0.10 p=0.0011 (113 tried in the family) |
 | ema_pullback>BTCUSD | ema_pullback@v1>BTCUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T17:05 | refused | 0.17 | 57 | 0 | no finding: best swing_bars 5→8: d +0.03R < 0.10 p=0.00361 (126 tried in the family) |
 | ema_pullback>EURUSD | ema_pullback@v1>EURUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T17:44 | refused | 0.17 | 57 | 0 | no finding: best +fresh_trend: d +0.07R < 0.10 p=0.00776 (172 tried in the family) |
@@ -66,13 +67,11 @@ R per trade; d = the variant minus its parent on the same trades.
 | vwap_reversion>NAS100 | vwap_reversion@v1>NAS100 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T20:37 | refused | 0.09 | 24 | 0 | no finding: best time_exit 2h→1h: d +0.01R < 0.10 p=0.268 (51 tried in the family) |
 | vwap_reversion>XAUUSD | vwap_reversion@v1>XAUUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T20:31 | refused | 0.10 | 24 | 0 | no finding: best +h1_flat: d +0.03R < 0.10 p=0.0619 (44 tried in the family) |
 | xauusd_asia_drift | xauusd_asia_drift@v1 · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 · tune2 | 2026-10-09T13:14 | refused | 0.00 | 9 | 0 | no finding: best sl_atr 3.0→4.0: d +0.02R < 0.10 p=0.124 (15 tried in the family) |
+| xauusd_h4_donchian | xauusd_h4_donchian@v1 · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 · tune2 | 2026-10-09T16:14 | refused | 0.00 | 19 | 2 | no finding: best sl_atr 2.0→2.5: d +0.08R < 0.10 p=0.28 (13 tried in the family) |
 | zz_pending_check | zz_pending_check@v1 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T13:01 | refused | 0.00 | 0 | 0 | evidence (backfill IS): parent n=1, E +0.08 ±-R; needs ≥100 trades |
 
 ## Last 30 events
 
-- 2026-10-09T12:58 REFUSED index_orb variant=index_orb@v2 search=S-0122: no finding: best min_bar_atr 0.05→0.2: d +0.08R < 0.10 p=0.354 (65 tried in the family)
-- 2026-10-09T12:58 SEARCH pwh_pwl_sweep_reversal_eurusd_wide_f variant=pwh_pwl_sweep_reversal_eurusd_wide_f@v1 search=S-0123: IS 2021-04-01..2024-09-30, OOS ..2026-04-01, 2 tracks
-- 2026-10-09T12:58 REFUSED pwh_pwl_sweep_reversal_eurusd_wide_f variant=pwh_pwl_sweep_reversal_eurusd_wide_f@v1 search=S-0123: no finding: best tp_atr 1.5→1.95: d +0.02R < 0.10 p=0.205 (10 tried in the family)
 - 2026-10-09T13:14 SEARCH fx_ema_cross_daily_trend variant=fx_ema_cross_daily_trend@v1 search=S-0124: IS 2021-04-01..2024-09-30, OOS ..2026-04-01, 2 tracks
 - 2026-10-09T13:14 REFUSED fx_ema_cross_daily_trend variant=fx_ema_cross_daily_trend@v1 search=S-0124: no finding: best tp_atr 3.0→2.0: d +0.01R < 0.10 p=0.444 (27 tried in the family)
 - 2026-10-09T13:14 SEARCH nas100_orb30_break variant=nas100_orb30_break@v1 search=S-0125: IS 2021-04-01..2024-09-30, OOS ..2026-04-01, 1 tracks
@@ -100,6 +99,9 @@ R per trade; d = the variant minus its parent on the same trades.
 - 2026-10-09T14:48 SEARCH opening_range_breakout variant=opening_range_breakout@v1 search=S-0136: IS 2021-04-01..2024-09-30, OOS ..2026-04-01, 2 tracks
 - 2026-10-09T14:48 REFUSED opening_range_breakout variant=opening_range_breakout@v1 search=S-0136: no finding: best target_r 0.5→1.5: d +0.00R < 0.10 p=1 (11 tried in the family)
 - 2026-10-09T16:00 SEARCH ema200_adx_gold_cross variant=ema200_adx_gold_cross@v1 search=S-0137: IS 2021-04-01..2024-09-30, OOS ..2026-04-01, 2 tracks
+- 2026-10-09T16:04 REFUSED ema200_adx_gold_cross variant=ema200_adx_gold_cross@v1 search=S-0137: no finding: best sl_atr 1.25→1.05: d +0.05R < 0.10 p=0.0228 (28 tried in the family)
+- 2026-10-09T16:14 SEARCH xauusd_h4_donchian variant=xauusd_h4_donchian@v1 search=S-0138: IS 2021-04-01..2024-09-30, OOS ..2026-04-01, 1 tracks
+- 2026-10-09T16:14 REFUSED xauusd_h4_donchian variant=xauusd_h4_donchian@v1 search=S-0138: no finding: best sl_atr 2.0→2.5: d +0.08R < 0.10 p=0.28 (13 tried in the family)
 
 ## Out of sample
 
@@ -117,14 +119,14 @@ The search's choice redone on every split of the window into N groups with K tes
 
 no search has reached CPCV yet
 
-## Candidates of the latest search (S-0136)
+## Candidates of the latest search (S-0138)
 
-registry rows: screened 8, candidate 3; the first in order:
-- X-01257 screened target_r 0.5→0.75: d +0.000, p 1
-- X-01258 screened target_r 0.5→1.0: d +0.000, p 1
-- X-01259 screened target_r 0.5→1.25: d +0.000, p 1
-- X-01260 screened sl_atr 2.0→1.5: d -0.002, p 0.52
-- X-01261 screened sl_atr 2.0→2.25: d -0.023, p 0.95
-- X-01262 screened sl_atr 2.0→2.5: d -0.027, p 0.89
-- X-01263 screened sl_atr 2.0→1.0: d -0.029, p 0.66
-- X-01264 screened sl_atr 2.0→3.0: d -0.061, p 0.96
+registry rows: screened 9, candidate 4; the first in order:
+- X-01296 screened ema_len 200→150: d +0.059, p 0.21
+- X-01297 screened target_r 2.0→3.0: d +0.039, p 0.43
+- X-01298 screened atr_len 20→14: d +0.007, p 0.47
+- X-01299 screened atr_len 20→28: d -0.030, p 0.84
+- X-01300 screened target_r 2.0→2.5: d -0.046, p 0.6
+- X-01301 screened target_r 2.0→1.0: d -0.049, p 0.59
+- X-01302 screened sl_atr 2.0→1.5: d -0.050, p 0.58
+- X-01303 screened channel 20→10: d -0.093, p 0.67
