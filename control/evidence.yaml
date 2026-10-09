@@ -71,6 +71,25 @@ gates:
     steps:
       - {method: oos, min_e_improvement_r: {value: 0.05, min: 0.0, max: 0.20}, min_trade_ratio: {value: 0.60, min: 0.50, max: 0.90}, max_dd_worsening: {value: 0.20, min: 0.0, max: 0.50}}
       - {method: folds, k: {value: 2, min: 2, max: 3}}          # T-15: the same oos rule in at least k of the 3 folds
+  # the climb (T-69, owner 2026-10-09: the old search's gates above stay only for its history in the ledger; the
+  # climb evolves a version step by step on train, checks the evolutions once on check; docs/EVOLUTION.md §4)
+  decide.climb_base:                    # a chain starts from a version with enough trades on train
+    tier: decide
+    steps:
+      - {method: floor, n: {value: 100, min: 100, max: 1000}}
+  decide.climb_better:                  # a variant better than the current best on train (the owner's 90% research bar)
+    tier: decide
+    steps:
+      - {method: climb_better, z: {value: 1.0, min: 1.0, max: 2.0}, min_ratio: {value: 0.80, min: 0.80, max: 0.95}, max_ratio: {value: 1.25, min: 1.05, max: 1.25}, year_share: {value: 0.60, min: 0.60, max: 0.80}}
+  decide.climb_neighbours:              # a tuned value's neighbours (the current value and one step further) positive too
+    tier: decide
+    steps:
+      - {method: neighbours}
+  decide.climb_check:                   # the pick: on check, at least the base's total and R a trade, on enough trades
+    tier: decide
+    steps:
+      - {method: floor, n: {value: 100, min: 100, max: 1000}}
+      - {method: climb_check}
   decide.formation:                     # the event study shows an edge (BH: the formations are one batch, and the
     tier: decide                        # ones never tested count as p = 1)
     steps:

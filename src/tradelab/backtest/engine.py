@@ -20,6 +20,11 @@ safety; a backtest takes every trade the strategy would take, so it measures the
 Every trade also carries its shadow outcomes, what management added or cost: static_bracket = the first SL
 and TP untouched, held until one fills (none without a first TP: that would be buy-and-hold); no_manage = the same bracket with the strategy's own exits (time
 exit, flatten, exit signal) but no stop or target moves. Both keep running after the real trade closes.
+Every trade also says how far it went (T-69, the climb's hints; analyzer/segments.py measures live trades the same
+way, on bid bars from the fill): `mfe_r` / `mae_r` = the best and the worst move from the fill to the exit, in R (on
+the exit bar only the minutes up to the exit); `post_r` = the best move in the trade's direction after the exit,
+from the exit price, for as long again as the trade was held (at least a minute): after a stop, did price come
+back; after a target, how much further it ran. A cell measured before them has none (its rows are shorter).
 
 The state keeps only the last N bars per timeframe (N from the warm-up plan) plus the bars not processed
 yet: a main bar is processed once the month's M1 covers it, so a D1 bar opening on a month's last evening
@@ -57,8 +62,9 @@ UTC = timezone.utc
 STATE_VERSION = 1
 COSTS_V = 3                                     # 3 (T-75): spread by session per symbol, slippage by order type;
                                                 # 2 (T-10): swaps, spread by hour, stop/limit entries; 1 before
-TRADE_FIELDS = ["open", "exit", "side", "r", "exit_reason", "static_bracket_r", "no_manage_r"]
+TRADE_FIELDS = ["open", "exit", "side", "r", "exit_reason", "static_bracket_r", "no_manage_r", "mfe_r", "mae_r", "post_r"]
 SB, NM = 5, 6                                   # the shadow columns of a trade row
+MFE, MAE, POST = 7, 8, 9                        # T-69: how far the trade went, and how far price went after it
 STRATEGY_EXITS = {"FLATTEN", "TIME", "SIGNAL", "REVERSE", "END"}     # closes at market, not a stop or a target
 
 
@@ -111,7 +117,7 @@ class BackfillEngine:
                           "market_slip": c.market_slip},
                 "extra": self._extra(symbol).as_state(), "day": list(trading_day(symbol, self.root)), "orders": orders,
                 "keep": keep, "bars": bars, "seen": len(bars[tf]), "m1": [], "done": start.timestamp(), "last": None,
-                "positions": [], "pending": [], "shadows": [], "today": [None, 0], "trades": [],
+                "positions": [], "pending": [], "shadows": [], "post": [], "today": [None, 0], "trades": [],
                 "counts": {"skipped": {}, "exits": {}, "both_in_bar": 0, "stop_first": 0, "not_evaluated_bars": 0,
                            "signals": 0, "swap_r": 0.0}}
 
@@ -166,7 +172,7 @@ class BackfillEngine:
             t1 = t1s[j]
             if t1 <= s["done"] or t1 > limit:
                 continue
-            if s["positions"] or s["pending"] or s["shadows"]:    # something can fill or exit in this bar
+            if s["positions"] or s["pending"] or s["shadows"] or s.get("post"):    # something can fill or exit
                 t0 = t0s[j]
                 a, b = lo_i[j], hi_i[j]
                 minutes = (m1[a:b, 0], m1[a:b, 1], m1[a:b, 2], m1[a:b, 3]) if b > a else None
@@ -197,6 +203,9 @@ class BackfillEngine:
                 self._close(s, p, t, market_exit(p["side"], px, c), "END", c)
             for sh in s["shadows"]:
                 self._resolve(s, sh, market_exit(sh["side"], px, c), c, t)
+        for q in s.get("post") or []:                              # the period ended before their time was up
+            _settle(s, q)
+        s["post"] = []
         open_static = sum(1 for sh in s["shadows"] if sh["col"] == SB)
         rs = [t[3] for t in s["trades"]]
         n = len(rs)
@@ -234,7 +243,8 @@ class BackfillEngine:
     def _at_open(self, s: dict, bar, c: Costs) -> None:
         t0, o = bar[0], bar[1]
         for p in [p for p in s["positions"] if p["closing"]]:       # closes decided at the last close
-            self._close(s, p, t0, market_exit(p["side"], o, c), p["closing"], c)
+            _reach(p, o, o)
+            self._close(s, p, t0, market_exit(p["side"], o, c), p["closing"], c, after=t0 - 1)
         for sh in [sh for sh in s["shadows"] if sh.get("closing")]:
             self._resolve(s, sh, market_exit(sh["side"], o, c), c, t0)
             s["shadows"].remove(sh)
@@ -294,6 +304,8 @@ class BackfillEngine:
         s["pending"] = keep
 
     def _inside(self, s: dict, bar, minutes, c: Costs) -> None:
+        if s.get("post"):
+            _after(s, bar, minutes)
         for p in list(s["positions"]):
             self._bracket(s, p, bar, minutes, c)
         for sh in list(s["shadows"]):                               # first brackets still running after their trade
@@ -312,14 +324,23 @@ class BackfillEngine:
                 p["sb"] = r if p["sb"] is None and p["initial_tp"] is not None else p["sb"]
                 p["nm"] = r if p["nm"] is None else p["nm"]
         if e is None:
+            _reach(p, bar[2], bar[3])
             return
+        if minutes is not None and len(minutes[0]):              # the minutes up to the exit, the exit's included
+            k = int(np.searchsorted(minutes[0], e.time, "right"))
+            if k:
+                _reach(p, float(minutes[2][:k].max()), float(minutes[3][:k].min()))
+        else:
+            _reach(p, bar[2], bar[3])
         if e.settled == "m1":
             s["counts"]["both_in_bar"] += 1
         elif e.settled == "stop_first":
             s["counts"]["both_in_bar"] += 1
             s["counts"]["stop_first"] += 1
         why = "TP" if e.kind == "tp" else (p["sl_reason"] if p["sl_reason"] in ("BE", "TRAIL") else "SL")
-        self._close(s, p, e.time, e.price, why, c)
+        self._close(s, p, e.time, e.price, why, c, after=e.time)
+        if s["post"] and minutes is not None and len(minutes[0]):    # the rest of this bar, after the exit
+            _after(s, bar, minutes, only=s["post"][-1])
 
     def _at_close(self, s: dict, track: Track, j: int, g: int, day: int | None = None, may: bool = True) -> None:
         base = g - j
@@ -375,12 +396,21 @@ class BackfillEngine:
             s["counts"]["swap_r"] = s["counts"].get("swap_r", 0.0) + sw / p["risk"]
         return r_multiple(p["side"], p["fill"], price, p["risk"], c, sw)
 
-    def _close(self, s: dict, p: dict, t: float, price: float, reason: str, c: Costs) -> None:
+    def _close(self, s: dict, p: dict, t: float, price: float, reason: str, c: Costs, after: float | None = None) -> None:
         r = round(self._r(s, p, price, t, c, count=True), 4)
+        sg, risk = SIGN[p["side"]], p["risk"]
+        hi, lo = p.get("hi"), p.get("lo")
+        mfe = mae = None
+        if hi is not None and risk > 0:
+            best, worst = (hi, lo) if sg > 0 else (lo, hi)
+            mfe, mae = round(sg * (best - p["fill"]) / risk, 4), round(sg * (worst - p["fill"]) / risk, 4)
         s["counts"]["cost_r"] = s["counts"].get("cost_r", 0.0) + c.round_trip() / p["risk"]   # T-22: the flip gate
         if p["nm"] is None and reason in STRATEGY_EXITS:
             p["nm"] = r                                             # the strategy's own exit: no_manage leaves too
-        s["trades"].append([_iso(p["open_t"]), _iso(t), p["side"], r, reason, p["sb"], p["nm"]])
+        s["trades"].append([_iso(p["open_t"]), _iso(t), p["side"], r, reason, p["sb"], p["nm"], mfe, mae, None])
+        if after is not None and risk > 0:                          # how far price goes after the exit (post_r)
+            s.setdefault("post", []).append({"k": len(s["trades"]) - 1, "sign": sg, "ref": price, "risk": risk,
+                                             "from": after, "until": t + max(t - p["open_t"], 60.0), "best": None})
         s["counts"]["exits"][reason] = s["counts"]["exits"].get(reason, 0) + 1
         for col, key in ((SB, "sb"), (NM, "nm")):                   # a moved stop or target closed it: they run on
             if p[key] is None and not (col == SB and p["initial_tp"] is None):     # no first target: no bracket
@@ -423,6 +453,44 @@ class BackfillEngine:
             _, digits, point, pip = synthetic.units(symbol)
             self._tracks[key] = Track(doc if doc is not None else load(path), symbol, tf, point=point, pip=pip, digits=digits)
         return self._tracks[key]
+
+
+def _reach(p: dict, hi: float, lo: float) -> None:
+    """The highest and lowest bid a position has seen since its fill."""
+    p["hi"] = hi if p.get("hi") is None else max(p["hi"], hi)
+    p["lo"] = lo if p.get("lo") is None else min(p["lo"], lo)
+
+
+def _after(s: dict, bar, minutes, only: dict | None = None) -> None:
+    """The bar's minutes after each closed trade's exit and before its time is up: the best move in its direction."""
+    keep = []
+    for q in [only] if only is not None else list(s["post"]):
+        if bar[0] > q["until"]:
+            _settle(s, q)
+            continue
+        if minutes is not None and len(minutes[0]):
+            t = minutes[0]
+            m = (t > q["from"]) & (t <= q["until"])
+            if m.any():
+                hi, lo = float(minutes[2][m].max()), float(minutes[3][m].min())
+            else:
+                hi = lo = None
+        else:
+            hi, lo = bar[2], bar[3]
+        if hi is not None:
+            x = q["sign"] * ((hi if q["sign"] > 0 else lo) - q["ref"]) / q["risk"]
+            q["best"] = x if q["best"] is None else max(q["best"], x)
+        keep.append(q)
+    if only is None:
+        s["post"] = keep
+    elif not keep:
+        s["post"].remove(only)
+
+
+def _settle(s: dict, q: dict) -> None:
+    row = s["trades"][q["k"]]
+    if q["best"] is not None and len(row) > POST:
+        row[POST] = round(max(q["best"], 0.0), 4)
 
 
 def _spreads(rows: list[list[float]], spread: float, e: Extra):

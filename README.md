@@ -32,7 +32,7 @@ Status: **Phase 1 built; the Trader trades the strategies on the demo**, live tr
           ┌──────────────┴──────────────────────────────▼────────────────────┐
           │  LAB (this PC)            JOURNAL (PostgreSQL: full history)      │
           │   ANALYZER (clean → metrics → findings → reports/charts)          │
-          │   EVOLVER (bounded auto-tuning, promote / retire)                 │
+          │   EVOLVER (the climb: step-by-step versions, promote / retire)    │
           │   RESEARCH (on by default): backfill 1Y/3Y/5Y/10Y, research jobs  │
           │   web panel :7777                                                 │
           └──────────────────────────────┬────────────────────────────────────┘

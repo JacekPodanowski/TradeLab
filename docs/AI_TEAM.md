@@ -21,7 +21,7 @@ Web research runs on **free agents** (OpenCode's free models) that the Lab launc
 | **Free research agents** (WebHarvester) | OpenCode free models, launched by the Lab one at a time ($0) | Research the topics (`research/topics.yaml`) and write proposals with draft files; the Lab imports and tests the drafts. See only `brief/`. Never decide |
 | **Formationer** | Python (Lab) | Tests formations against random bars, then a mini-backtest |
 | Analyzer | Python (Lab) | Statistics, reports, and where our own strategies win or lose |
-| Evolver | Python (Lab) | Bounded new versions under the statistics rules ([EVOLUTION.md](EVOLUTION.md)) |
+| Evolver | Python (Lab) | The climb: a family's best version evolved step by step on train, checked once on the last 3 years, a pick becomes a new version ([EVOLUTION.md](EVOLUTION.md) §4, results/EVOLUTIONS.md) |
 
 ## How they work together
 

@@ -1,0 +1,315 @@
+"""T-69: the climb (evolver/climb.py, docs/EVOLUTION.md §4). The fake backtest of test_evolver.py plants edges in
+known places, so a whole chain runs in seconds: a planted filter and a planted tuned value are climbed to, noise
+makes nothing, the check window picks, the holdout is never read, and the version, the evolution files and
+results/EVOLUTIONS.md are written."""
+import json
+from datetime import datetime, timezone
+
+import pytest
+import yaml
+
+from tradelab import evolver
+from tradelab.backtest.engine import COSTS_V
+from tradelab.evidence import Ledger, Sample, gate
+from tradelab.evolver import variants as V
+from tradelab.evolver.climb import Climber, hints, merge
+from tradelab.evolver.report import evolutions_md
+from tradelab.evolver.store import Store
+from tradelab.research.backfill import holdout_start
+from tradelab.strategy.validate import validate_file
+
+from .test_evolver import FAM, NOW, events, fake, repo
+
+UTC = timezone.utc
+
+
+def cells(root, data, fam=FAM, v=1, tracks=(("EURUSD", "M5"), ("EURUSD", "M15")), **periods):
+    """The backfill cells a chain qualifies on: {period: (trades, total R)} per track."""
+    d = data / "research" / "backfill" / fam / f"v{v}"
+    d.mkdir(parents=True, exist_ok=True)
+    for per, (n, r) in (periods or {"10Y": (300, 12.0)}).items():
+        for sym, tf in tracks:
+            (d / f"{sym}_{tf}_{per}.json").write_text(json.dumps({"costs_v": COSTS_V, "trades": n, "r": r}))
+
+
+def drive(root, data, bt, now=NOW, limit=3000) -> list[str]:
+    out = []
+    for _ in range(limit):
+        msg = evolver.step(root, data, now=now, backtest_fn=bt, cache=object())
+        if msg is None:
+            return out
+        out.append(msg)
+    raise AssertionError("the climb never finished")
+
+
+def rr_peak(params, rng):
+    """R a trade peaks at rr 2.0 (the file has 1.5): +0.30 there, falling 0.4 per unit of rr away from it."""
+    return 0.3 - 0.4 * abs(float(params["rr"]) - 2.0)
+
+
+def test_the_windows_train_on_seven_years_and_check_the_last_three(tmp_path):
+    ev = Climber(repo(tmp_path), tmp_path / "data", now=NOW)
+    w = ev.climb_window()
+    end = holdout_start(NOW)
+    assert w["check"][1] == end.isoformat() and w["train"][1] == w["check"][0]
+    assert w["train"][0][:7] == f"{end.year - 10}-{end.month:02d}" and w["check"][0][:7] == f"{end.year - 3}-{end.month:02d}"
+    assert ev.cell_period() == "10Y"
+
+
+def test_a_planted_filter_is_climbed_to_and_becomes_a_valid_version(tmp_path):
+    root, data = repo(tmp_path), tmp_path / "data"
+    cells(root, data)
+    calls = []
+    drive(root, data, fake({"trend_h1_l": (0.9, 0.2, -0.9)}, calls=calls))
+    assert all(b <= holdout_start(NOW) for _, b in calls)              # the holdout is never read
+    new = events(data, "NEW")
+    assert [e["variant"] for e in new] == [f"{FAM}@v2"] and new[0]["origin"] == "evolver"
+    path = root / "strategies" / FAM / "v2.tsf.yaml"
+    doc = yaml.safe_load(path.read_text(encoding="utf-8"))
+    lin = doc["meta"]["lineage"]
+    assert lin["origin"] == "evolver" and lin["parent"] == f"{FAM}@v1"
+    assert {"path": "evolution.optional_filters.trend_h1_l", "from": "off", "to": "on"} in lin["changes"]
+    ev = lin["evidence"]
+    assert ev["train"]["new"]["total_r"] > ev["train"]["base"]["total_r"]
+    assert ev["check"]["new"]["n"] >= 100 and ev["check"]["new"]["total_r"] >= ev["check"]["base"]["total_r"]
+    rep = validate_file(path, root=root)
+    assert rep.ok and not [i for i in rep.issues if i.code == "W_ONE_CHANGE"]   # a chain: not one change
+    assert "v2 (evolver, from london_breakout@v1, e" in (root / "strategies" / FAM / "CHANGELOG.md").read_text(encoding="utf-8")
+    evo = sorted((root / "results" / "evolutions").glob(f"{FAM}_v1_e*.tsf.yaml"))
+    assert evo and "for reading only" in evo[0].read_text(encoding="utf-8")
+    chain = Store(data).chains(FAM)[-1]
+    assert chain["outcome"] == "new" and chain["version"] == f"{FAM}@v2" and chain["rounds"][0]["kept"]
+    assert chain["rounds"][0]["change"] == "+trend_h1_l"
+    tried = [r for r in Store(data).registry(FAM) if r["role"] in ("climb", "combo") and r.get("ledger")]
+    assert len(Ledger(data).pool(f"evolver:{FAM}")) == len(tried) > 5               # every variant tried counts
+    md = evolutions_md(data, now=NOW)
+    assert f"## {FAM}: C-0001 from {FAM}@v1" in md and "**new**" in md and "+trend_h1_l" in md
+    assert "← **the pick**" in md and f"→ **{FAM}@v2**" in md
+    # the chain is done for this base: the next one waits for a new base version
+    assert drive(root, data, fake({"trend_h1_l": (0.9, 0.2, -0.9)})) == []
+
+
+def test_a_tuned_value_climbs_step_by_step_toward_its_peak(tmp_path):
+    root, data = repo(tmp_path), tmp_path / "data"
+    cells(root, data)
+    drive(root, data, fake(tune=rr_peak))
+    chain = Store(data).chains(FAM)[-1]
+    kept = [r for r in chain["rounds"] if r.get("kept")]
+    assert len(kept) >= 2                                              # more than one step: a climb, not a jump
+    assert all("rr" in r["change"] for r in kept)
+    doc = yaml.safe_load((root / "strategies" / FAM / "v2.tsf.yaml").read_text(encoding="utf-8"))
+    assert 1.75 <= doc["params"]["rr"] <= 2.0
+    assert any(r.get("half") for r in chain["rounds"])                 # it ended on a half-step retry
+    ok = [r for r in chain["rounds"] if r.get("kept")]
+    assert all(r["after"]["total"] > r["before"]["total"] for r in ok)
+
+
+def test_noise_makes_no_version(tmp_path):
+    root, data = repo(tmp_path), tmp_path / "data"
+    cells(root, data)
+    drive(root, data, fake())
+    assert not events(data, "NEW") and not (root / "strategies" / FAM / "v2.tsf.yaml").exists()
+    chain = Store(data).chains(FAM)[-1]
+    assert chain["outcome"] == "nothing" and [r["half"] for r in chain["rounds"]] == [False, True]
+    assert "no evolution" in chain["why"]
+
+
+def test_a_filter_that_drops_too_many_trades_is_not_better(tmp_path):
+    # keeps 70% of the trades (the rule: 80-125% of the current best's): never a step, however good
+    root, data = repo(tmp_path), tmp_path / "data"
+    cells(root, data)
+    drive(root, data, fake({"trend_h1_l": (0.7, 0.35, -0.75)}))
+    assert not events(data, "NEW")
+    reg = [r for r in Store(data).registry(FAM) if r["role"] == "climb" and "trend_h1_l" in json.dumps(r["changes"])]
+    assert reg and all(not r["ok"] and "trades" in r["why"] for r in reg)
+
+
+def test_an_edge_that_dies_on_check_makes_no_version(tmp_path):
+    root, data = repo(tmp_path), tmp_path / "data"
+    cells(root, data)
+    w = Climber(root, data, now=NOW).climb_window()
+    until = datetime.fromisoformat(w["check"][0])
+    drive(root, data, fake({"trend_h1_l": (0.9, 0.2, -0.9)}, edge_until=until, shift={"EURUSD@M5": 0.0}))
+    chain = Store(data).chains(FAM)[-1]
+    assert chain["evolutions"] and chain["outcome"] in ("nothing", "new")
+    # on check the filter only drops trades (no edge there): fewer trades of the same mean = a lower total
+    assert chain["outcome"] == "nothing" and not events(data, "NEW")
+
+
+def test_which_families_climb_and_in_what_order(tmp_path):
+    root, data = repo(tmp_path), tmp_path / "data"
+    ev = Climber(root, data, now=NOW)
+    assert ev.queue({}) == []                                           # no backfill numbers yet
+    cells(root, data, **{"10Y": (300, -5.0), "3Y": (150, 2.0), "5Y": (200, 3.0)})
+    q = ev.queue({})
+    assert [(x["family"], x["rank"][0]) for x in q] == [(FAM, 1)] and "3Y" in q[0]["why"]
+    cells(root, data, **{"10Y": (300, -5.0), "3Y": (150, 2.0), "5Y": (200, -1.0)})
+    assert ev.queue({}) == []                                           # 10Y and 5Y below 0: not a base
+    cells(root, data, **{"10Y": (40, 5.0)})                            # 2 tracks: 80 trades
+    assert ev.queue({}) == []                                           # 10Y positive on too few trades
+
+
+def test_the_base_needs_100_trades_on_train(tmp_path):
+    root, data = repo(tmp_path), tmp_path / "data"
+    cells(root, data)
+    drive(root, data, fake(per_day=0))
+    chain = Store(data).chains(FAM)[-1]
+    assert chain["outcome"] == "refused" and "base on train" in chain["why"]
+
+
+def test_the_climb_gates():
+    days = [f"20{y:02d}-0{m}-1{d}" for y in range(16, 23) for m in range(1, 10) for d in range(0, 5)]
+    base = [(t, (-1.0) ** i * 1.0) for i, t in enumerate(days)]
+    up = [(t, r + 0.2) for t, r in base]
+    g = gate("decide.climb_better")
+    assert g.test(Sample.trades(up, base=Sample.trades(base)), record=False)
+    assert not g.test(Sample.trades(base, base=Sample.trades(base)), record=False)          # not higher
+    assert not g.test(Sample.trades(up[: len(up) // 2], base=Sample.trades(base)), record=False)   # half the trades
+    late = [(t, r + (0.6 if t >= "2021" else -0.05)) for t, r in base]                          # better in 2 of 7 years
+    assert not g.test(Sample.trades(late, base=Sample.trades(base)), record=False)
+    c = gate("decide.climb_check")
+    assert c.test(Sample.trades(up, base=Sample.trades(base)), record=False)
+    assert not c.test(Sample.trades(up[:50], base=Sample.trades(base)), record=False)          # < 100 trades
+
+
+def test_merge_keeps_one_change_per_path_from_the_base():
+    a = merge([], {"path": "params.rr", "from": 1.5, "to": 1.75})
+    a = merge(a, {"path": "params.rr", "from": 1.75, "to": 2.0})
+    assert a == [{"path": "params.rr", "from": 1.5, "to": 2.0}]
+    b = merge(a, {"path": "evolution.optional_filters.x", "from": "off", "to": "on"})
+    assert merge(b, {"path": "evolution.optional_filters.x", "from": "on", "to": "off"}) == a   # back off: gone
+
+
+def test_a_filter_switches_off_again_and_half_steps():
+    import pathlib
+    doc = yaml.safe_load((pathlib.Path(__file__).resolve().parents[2] / "strategies" / "archive" / FAM / "v1.tsf.yaml")
+                         .read_text(encoding="utf-8"))
+    on = V.apply(doc, [{"path": "evolution.optional_filters.adx_min", "from": "off", "to": "on"}])
+    assert "adx_min" in V.filters_on(on)
+    off = V.apply(on, [{"path": "evolution.optional_filters.adx_min", "from": "on", "to": "off"}])
+    assert "adx_min" not in V.filters_on(off) and off["filters"] == doc["filters"]
+    assert V.neighbour(doc, "rr", 1.5, 1, half=True) == pytest.approx(1.625)
+    assert V.label([{"path": "evolution.optional_filters.adx_min", "from": "on", "to": "off"}]) == "-adx_min"
+
+
+def test_hints_say_how_far_the_trades_went():
+    rows = [{"r": -1.0, "mfe_r": 1.2, "exit_reason": "SL", "post_r": 1.5},
+            {"r": -1.0, "mfe_r": 0.3, "exit_reason": "SL", "post_r": 0.2},
+            {"r": 2.0, "mfe_r": 2.4, "exit_reason": "TP", "post_r": 0.5},
+            {"r": 0.5, "mfe_r": None, "exit_reason": "TIME", "post_r": None}]
+    h = hints(rows)
+    assert h == {"n": 4, "measured": 3, "losers_1r": 0.5, "winners_mfe": 2.4, "tp_share": 0.25, "stops_back_1r": 0.5}
+    assert hints([{"r": 1.0, "exit_reason": "TP"}])["measured"] == 0           # a cell from before T-69: no MFE
+
+
+def test_evolution_files_are_never_loaded_backfilled_or_traded(tmp_path):
+    from tradelab.node.bundle import strategy_files
+    from tradelab.research.backfill import discover
+    root, data = repo(tmp_path), tmp_path / "data"
+    cells(root, data)
+    drive(root, data, fake({"trend_h1_l": (0.9, 0.2, -0.9)}))
+    assert list((root / "results" / "evolutions").glob("*.tsf.yaml"))
+    assert all("results" not in str(c.path) for c in discover(root))
+    assert all("evolutions" not in str(p) for p in strategy_files(root, None))
+
+
+# ---------------- the machinery under the climb (moved from test_evolver.py) ----------------
+def test_moves_stay_inside_the_evolution_block():
+    import pathlib
+    from tradelab.evolver.climb import moves
+    doc = yaml.safe_load((pathlib.Path(__file__).resolve().parents[2] / "strategies" / "archive" / FAM / "v1.tsf.yaml")
+                         .read_text(encoding="utf-8"))
+    tune = V.tune(doc)                       # the file's ranges plus the default stop/target ranges (T-66)
+    ms = moves(doc)
+    for c in ms:
+        if c["path"].startswith("params."):
+            spec = tune[c["path"].split(".")[1]]
+            assert spec["min"] <= c["to"] <= spec["max"] and abs(abs(c["to"] - c["from"]) - spec["step"]) < 1e-9
+    assert {c["path"] for c in ms if c["path"].startswith(V.FILTER)} == {
+        V.FILTER + n for n in ("trend_h1_l", "trend_h1_s", "adx_min")}
+    assert not [c for c in moves(doc, half=True) if c["path"].startswith(V.FILTER)]   # a retry: params only
+    with pytest.raises(ValueError):
+        V.apply(doc, [{"path": "close.take_profit.r", "from": 1.5, "to": 2}])
+    frozen = {k: v for k, v in doc.items() if k != "evolution"}
+    assert moves(frozen) == []
+
+
+def test_the_cap_makes_the_family_need_review(tmp_path):
+    from tradelab.evolver import portfolio as PF
+    old = "[v2, v3, v4, v5, v6, v7, v8, v9]"                       # retired by the evolver: still in the cap
+    root, data = repo(tmp_path, versions=10, portfolio=f"families:\n  london_breakout: {{enabled: true, prune: {old}, "
+                                                        f"retired: {old}}}\n"), tmp_path / "data"
+    cells(root, data, v=1)
+    calls = []
+    drive(root, data, fake(calls=calls))
+    assert calls == [] and events(data, "NEEDS_REVIEW")
+    PF.write(root, FAM, "prune", 2)                                # the Manager archives one: a slot frees
+    ev = Climber(root, data, now=NOW)
+    assert ev.limit(FAM, ev.portfolio()[FAM], ev.versions(FAM)) is None
+
+
+def test_one_process_steps_at_a_time(tmp_path):
+    root, data = repo(tmp_path), tmp_path / "data"
+    cells(root, data)
+    other = Store(data)
+    assert other.lock()
+    assert evolver.step(root, data, now=NOW, backtest_fn=fake(), cache=object()) is None     # held elsewhere
+    other.unlock()
+    assert evolver.step(root, data, now=NOW, backtest_fn=fake(), cache=object()).startswith("evolver: climb")
+    assert other.lock()                                            # released after the step
+
+
+def test_a_chain_never_mixes_cost_models(tmp_path):
+    root, data = repo(tmp_path), tmp_path / "data"
+    cells(root, data)
+    bt = fake({"trend_h1_l": (0.9, 0.2, -0.9)})
+    evolver.step(root, data, now=NOW, backtest_fn=bt, cache=object())      # the chain starts
+    st = Store(data).state()
+    st["search"]["costs_v"] = COSTS_V - 1                                  # as if begun under the old model
+    Store(data).save(st)
+    assert "dropped (measured under older rules or costs)" in evolver.step(root, data, now=NOW, backtest_fn=bt,
+                                                                           cache=object())
+    drive(root, data, bt)
+    assert [e["variant"] for e in events(data, "NEW")] == [f"{FAM}@v2"]
+
+
+def _outcome(data):
+    rows = [(r["role"], r.get("n"), r.get("d"), r.get("ok")) for r in Store(data).registry()]
+    return rows, [(e["event"], e.get("variant"), e.get("why")) for e in events(data) if e["event"] in ("NEW", "REFUSED")]
+
+
+def test_the_pool_gives_the_same_results_as_one_process(tmp_path):
+    from .test_evolver import set_workers
+    one, many = tmp_path / "one", tmp_path / "many"
+    r1 = repo(one)
+    cells(r1, one / "data")
+    drive(r1, one / "data", fake({"trend_h1_l": (0.9, 0.2, -0.9)}))
+    r2 = repo(many)
+    set_workers(r2, 3)
+    cells(r2, many / "data")
+    msgs = drive(r2, many / "data", fake({"trend_h1_l": (0.9, 0.2, -0.9)}))
+    assert any("3 backtest(s)" in m for m in msgs)                   # three side by side in one step
+    assert _outcome(one / "data") == _outcome(many / "data")
+    assert [e[0] for e in _outcome(many / "data")[1]] == ["NEW"]
+
+
+def test_the_bases_trades_come_from_its_10y_cell(tmp_path):
+    plain, withcells = tmp_path / "plain", tmp_path / "cells"
+    edge = {"trend_h1_l": (0.9, 0.2, -0.9)}
+    r1 = repo(plain)
+    cells(r1, plain / "data")
+    drive(r1, plain / "data", fake(edge))
+    root, data = repo(withcells), withcells / "data"
+    w = Climber(root, data, now=NOW).climb_window()
+    a, b = datetime.fromisoformat(w["train"][0]), datetime.fromisoformat(w["check"][1])
+    for tf in ("M5", "M15"):                                          # the backfill's continuous 10Y run
+        out = fake(edge)(yaml.safe_load((root / "strategies" / FAM / "v1.tsf.yaml").read_text(encoding="utf-8")),
+                         "EURUSD", tf, a, b)
+        p = data / "research" / "backfill" / FAM / "v1" / f"EURUSD_{tf}_10Y.json"
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(json.dumps({**out, "r": 10.0, "start": w["train"][0], "end": w["check"][1], "costs_v": COSTS_V}))
+    calls = []
+    drive(root, data, fake(edge, calls=calls))
+    assert _outcome(plain / "data") == _outcome(data)                 # the same chain, the same result
+    assert Store(data).state()["done"][FAM]["from_cells"] >= 2        # the base's train came from the cells
+    assert (a, datetime.fromisoformat(w["train"][1])) in calls        # (the variants' train ran)

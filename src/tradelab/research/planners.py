@@ -281,8 +281,8 @@ class EvolverPlanner(Planner):
         self.waiting: str | None = None    # why the evolver waits (the backfill reruns), for the status and EVOLVER.md
 
     def _evolver(self, now: datetime | None = None):
-        from ..evolver.search import Evolver
-        return Evolver(self.root, self.data, now=now)
+        from ..evolver.climb import Climber
+        return Climber(self.root, self.data, now=now)
 
     def _waits(self, now: datetime) -> str | None:
         from .backfill import settings
