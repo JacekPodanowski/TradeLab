@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import os
 import tempfile
+from dataclasses import replace
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -33,7 +34,7 @@ from ..research import progress
 from ..research.backfill import data_warning, holdout_start, months, warmup_days, warmup_plan
 from ..sync.client import TraderError, TraderUnreachable
 from ..strategy.spec import load
-from ..execution.costs import Costs, costs_for
+from ..execution.costs import costs_for
 from .engine import COSTS_V, BackfillEngine
 from .extra import extra_for
 
@@ -113,7 +114,7 @@ def _run(path: Path, doc: dict, symbol: str, tf: str, start: datetime, end: date
     engine = BackfillEngine()
     if stress:                                  # the engine drops a symbol's extra when its costs are overridden
         c = costs_for(symbol)
-        c = Costs(symbol, **{k: float(stress.get(k, getattr(c, k))) for k in ("spread", "commission", "slippage")})
+        c = replace(c, **{k: float(stress.get(k, getattr(c, k))) for k in ("spread", "commission", "slippage")})
         engine = BackfillEngine(costs={symbol: c}, extra={symbol: extra_for(symbol)})
     plan = warmup_plan(doc, symbol, tf)
     tfs = sorted(set(plan) | {"M1"})

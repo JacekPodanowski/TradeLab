@@ -2,10 +2,11 @@
 a stop and a target.
 
 The bars are BID bars. A long buys at the ask (bid + spread) and sells at the bid; a short sells at the bid
-and buys back at the ask, so its stop and target trigger on the ask (bid + spread). A market order and a
-stop fill `slippage` worse than their price (a stop gapped through fills at the first price beyond it); a
-take-profit is a limit and fills at its price. The spread is a constant from config/costs.yaml: the bars
-carry none.
+and buys back at the ask, so its stop and target trigger on the ask (bid + spread). A stop (and a stop entry)
+fills `slippage` worse than its price (a stop gapped through fills at the first price beyond it), a market
+order `market_slip` x `slippage` worse (half by default), a limit (a take-profit, a limit entry) at its price
+(T-75; broker execution statistics: stops slip against us far more often than market orders, limits don't).
+The spread comes from config/costs.yaml (the bar's hour's factor applied by the engine): the bars carry none.
 
 Inside a bar the order of events is unknown. `first_exit` settles it on the bar's M1 minutes; when one
 minute touches both the stop and the target, the stop comes first (decided 2026-09-29) and the exit says
@@ -33,11 +34,18 @@ class Exit:
 
 def entry_fill(side: str, bid: float, c: Costs) -> float:
     """A market order at this bid price."""
-    return bid + c.spread + c.slippage if side == "long" else bid - c.slippage
+    slip = c.slippage * c.market_slip
+    return bid + c.spread + slip if side == "long" else bid - slip
 
 
 def market_exit(side: str, bid: float, c: Costs) -> float:
     """Closing at market at this bid price."""
+    slip = c.slippage * c.market_slip
+    return bid - slip if side == "long" else bid + c.spread + slip
+
+
+def stop_exit(side: str, bid: float, c: Costs) -> float:
+    """A stop that the price opened beyond fills at this bid price, the full slippage worse."""
     return bid - c.slippage if side == "long" else bid + c.spread + c.slippage
 
 
@@ -126,7 +134,7 @@ def _walk(side: str, sl: float, tp: float | None, m: tuple[np.ndarray, ...], c: 
     s = SIGN[side]
     trig = float(o[k]) + (0.0 if side == "long" else c.spread)
     if not s * (trig - sl) > 0:                                   # opened through the stop: the first price beyond it
-        return Exit(float(t[k]), market_exit(side, float(o[k]), c), "sl")
+        return Exit(float(t[k]), stop_exit(side, float(o[k]), c), "sl")
     if tp is not None and not s * (tp - trig) > 0:                # opened through the target: a limit fills at its price
         return Exit(float(t[k]), float(tp), "tp")
     stop = sl - s * c.slippage

@@ -86,3 +86,7 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-09 · **tokyo_magic_candle_break_usdjpy** · rejected; 3,326 events; excess -0.02 R; as a trade -0.97R after costs on 7,653
 - 2026-10-09 · **tokyo_open_range_break_usdjpy** · rejected; 170 events; excess -0.20 R; as a trade -0.23R after costs on 244
 - 2026-10-09 · **fib_deep_retracement_continuation** · rejected; 4,353 events; excess +0.00 R; as a trade -0.06R after costs on 6,560
+- 2026-10-09 · **cp_123_trend_change** · rejected; 10,201 events; excess +0.02 R; as a trade -0.10R after costs on 10,787
+- 2026-10-09 · **cp_continuation_gap** · rejected; 583 events; excess +0.01 R; as a trade -0.13R after costs on 634
+- 2026-10-09 · **cp_exhaustion_gap** · rejected; 347 events; excess -0.03 R; as a trade -0.13R after costs on 374
+- 2026-10-09 · **cp_head_and_shoulders_top** · rejected; 408 events; excess -0.04 R; as a trade -0.20R after costs on 435

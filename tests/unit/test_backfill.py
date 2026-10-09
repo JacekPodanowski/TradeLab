@@ -460,6 +460,8 @@ def test_backfill_md_shows_the_old_costs_beside_the_new_and_the_tracks_re_gated(
     assert "| alpha@v1 | v1 +0.060R/tr n=100 → -0.020R/tr n=100 1/1 | v1 +0.030R/tr n=300 → -0.010R/tr n=300 1/1 |" in text
     assert "1 newly last in the queue (they ran under the old costs), 1 newly promising (they never ran), 0 still held" in text
     assert "- alpha@v1|EURUSD|H1: 3Y +0.030R/tr n=300 → -0.010R/tr n=300" in text
+    csv_rows = (tmp_path / "results" / "data" / "costs_change.csv").read_text(encoding="utf-8").splitlines()
+    assert "alpha@v1,3Y,1,300,0.03,2,300,-0.01,1,1" in csv_rows                      # the same numbers for the Manager
     assert bf.state["cells"][cells[("alpha", "3Y")].key]["previous"]["sd_r"] is None   # kept from now on
 
     bf.entry(cells[("alpha", "10Y")]).update(state="failed", attempts=1)     # a failed spare cell retries last

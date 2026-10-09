@@ -1,0 +1,29 @@
+# Written by the Formationer (formations/widen.py): cp_breakaway_gap on more symbols and timeframes,
+# because its own test was inconclusive on the full 10 years. Tested like any formation.
+formation: '1'
+id: cp_breakaway_gap_wide
+name: 'Breakaway gap out of a tight range (chart-pattern catalogue, #63) (widened)'
+kind: breakout
+source: {type: widened, ref: cp_breakaway_gap, summary: 'cp_breakaway_gap on more data: + AUDUSD, ETHUSD, SOLUSD,
+    USDCAD, XAGUSD, XMRUSD, XRPUSD, M30 (its own test was inconclusive on the full 10 years: 54 events < 100). Written
+    by the Formationer 2026-10-09, tested like any formation.'}
+description: The first bar that trades entirely beyond the 20-bar range (a quarter ATR clear of it), closing in
+  the direction of the gap; the range was narrower than 4 ATR. Long up, short down.
+market:
+  symbols: [XAUUSD, NAS100, EURUSD, GBPUSD, USDJPY, BTCUSD, XTIUSD, US500, GER40, AUDUSD, ETHUSD, SOLUSD, USDCAD,
+    XAGUSD, XMRUSD, XRPUSD]
+  timeframes: [M30, H1, H4]
+session:
+  timezone: UTC
+  windows:
+  - ['00:00', '23:59']
+params: {tol: 0.25}
+indicators:
+  atr: {fn: atr, length: 14}
+  cr: {fn: highest, source: high, length: 20}
+  cl: {fn: lowest, source: low, length: 20}
+  trend: {fn: ema, source: close, length: 50}
+detect: {long: 'low > cr[1] + 0.25 * atr and low[1] <= cr[2] and close > open and cr[1] - cl[1] < 4 * atr[1]', short: 'high
+    < cl[1] - 0.25 * atr and high[1] >= cl[2] and close < open and cr[1] - cl[1] < 4 * atr[1]'}
+claim: {horizon: 1d, direction: with, move_atr: 1.0}
+status: testing

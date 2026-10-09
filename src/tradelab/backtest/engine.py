@@ -55,7 +55,8 @@ from .fills import SIGN, entry_fill, first_exit, market_exit, passed, pending_fi
 
 UTC = timezone.utc
 STATE_VERSION = 1
-COSTS_V = 2                                     # 2 (T-10): swaps, spread by hour, stop/limit entries; 1 before
+COSTS_V = 3                                     # 3 (T-75): spread by session per symbol, slippage by order type;
+                                                # 2 (T-10): swaps, spread by hour, stop/limit entries; 1 before
 TRADE_FIELDS = ["open", "exit", "side", "r", "exit_reason", "static_bracket_r", "no_manage_r"]
 SB, NM = 5, 6                                   # the shadow columns of a trade row
 STRATEGY_EXITS = {"FLATTEN", "TIME", "SIGNAL", "REVERSE", "END"}     # closes at market, not a stop or a target
@@ -106,7 +107,8 @@ class BackfillEngine:
         bars = {x: _rows(warmup.get(x)) for x in keep}
         return {"v": STATE_VERSION, "path": str(strategy_path), "symbol": symbol, "tf": tf,
                 "start": start.timestamp(), "end": end.timestamp(),
-                "costs": {"spread": c.spread, "commission": c.commission, "slippage": c.slippage},
+                "costs": {"spread": c.spread, "commission": c.commission, "slippage": c.slippage,
+                          "market_slip": c.market_slip},
                 "extra": self._extra(symbol).as_state(), "day": list(trading_day(symbol, self.root)), "orders": orders,
                 "keep": keep, "bars": bars, "seen": len(bars[tf]), "m1": [], "done": start.timestamp(), "last": None,
                 "positions": [], "pending": [], "shadows": [], "today": [None, 0], "trades": [],
@@ -169,7 +171,7 @@ class BackfillEngine:
                 a, b = lo_i[j], hi_i[j]
                 minutes = (m1[a:b, 0], m1[a:b, 1], m1[a:b, 2], m1[a:b, 3]) if b > a else None
                 bar = (t0, opens[j], highs[j], lows[j])
-                cb = Costs(c.symbol, spreads[j], c.commission, c.slippage) if spreads is not None else c
+                cb = Costs(c.symbol, spreads[j], c.commission, c.slippage, c.market_slip) if spreads is not None else c
                 self._at_open(s, bar, cb)
                 self._inside(s, bar, minutes, cb)
             if ready:

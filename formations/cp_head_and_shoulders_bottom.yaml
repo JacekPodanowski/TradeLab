@@ -65,7 +65,7 @@ claim:
   horizon: 2d
   direction: with
   move_atr: 1.0
-status: testing
+status: needs_more_data
 evolution:
   tune:
     tol:
@@ -73,3 +73,25 @@ evolution:
       min: 0.25
       max: 1.0
       step: 0.25
+results:
+  tested: '2026-10-09'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 374
+  excess_r: 0.084
+  ci: [-0.002, 0.17]
+  p: 0.10812
+  q: 0.444
+  hit: 0.535
+  baseline_hit: 0.489
+  backtest:
+    trades: 413
+    e_r: -0.04
+    ci: [-0.117, 0.036]
+    pf: 0.92
+    total_r: -16.6
+    cost_atr: 0.1
+    bracket: not needed
+    screen: true
+  why: 'inconclusive: excess +0.08 R, q 0.444; as a trade -0.04R after costs on 413'
+  report: results/formations/cp_head_and_shoulders_bottom.md

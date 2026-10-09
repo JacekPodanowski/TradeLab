@@ -81,20 +81,21 @@ def test_the_signal_bar_close_never_fills(tmp_path):
 
 def test_short_pays_the_spread_and_its_stop_triggers_on_the_ask(tmp_path):
     c = {"EURUSD": Costs("EURUSD", spread=0.0002, commission=0.0001, slippage=0.0001)}
-    # short at the bid 1.1000 - slippage = 1.0999; stop 1.1010 (ask); the bid high 1.1008 + spread touches it;
-    # exit 1.1010 + slippage = 1.1011: R = (1.0999 - 1.1011 - 0.0001) / (1.1010 - 1.0999) = -13/11
+    # short at market: the bid 1.1000 - half the slippage = 1.09995; stop 1.1010 (ask); the bid high 1.1008 + spread
+    # touches it; a stop pays the full slippage: exit 1.1011: R = (1.09995 - 1.1011 - 0.0001) / (1.1010 - 1.09995) = -25/21
     s = run(strategy(tmp_path), [(1.1, 1.1, 8, ()), (1.1, 1.1, 0, (1.1008,))] + flat(1.1, 2), costs=c)
-    assert s["exits"] == {"SL": 1} and s["r"] == pytest.approx(-13 / 11, abs=1e-4)
+    assert s["exits"] == {"SL": 1} and s["r"] == pytest.approx(-25 / 21, abs=1e-4)
     # without costs the same bar doesn't reach the stop (bid 1.1008 < 1.1010)
     assert run(strategy(tmp_path), [(1.1, 1.1, 8, ()), (1.1, 1.1, 0, (1.1008,))] + flat(1.1, 2))["exits"] == {"END": 1}
 
 
 def test_long_costs_in_r(tmp_path):
     c = {"EURUSD": Costs("EURUSD", spread=0.0002, commission=0.0001, slippage=0.0001)}
-    # fill 1.1000 + 0.0002 + 0.0001 = 1.1003, risk 0.0013; the target 1.1020 is a limit on the bid (no slippage)
+    # a market fill: 1.1000 + 0.0002 + half the slippage 0.00005 = 1.10025, risk 0.00125; the target 1.1020 is a
+    # limit on the bid (no slippage)
     s = run(strategy(tmp_path), [(1.1, 1.1, 7, ()), (1.1, 1.1021, 0, (1.1021,))] + flat(1.1021, 2), costs=c)
-    assert s["r"] == pytest.approx((1.1020 - 1.1003 - 0.0001) / 0.0013, abs=1e-4)
-    assert s["costs"] == {"spread": 0.0002, "commission": 0.0001, "slippage": 0.0001}
+    assert s["r"] == pytest.approx((1.1020 - 1.10025 - 0.0001) / 0.00125, abs=1e-4)
+    assert s["costs"] == {"spread": 0.0002, "commission": 0.0001, "slippage": 0.0001, "market_slip": 0.5}
 
 
 def test_a_gap_through_the_stop_fills_at_the_open(tmp_path):

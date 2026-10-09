@@ -3,7 +3,7 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- nothing
+- formation **cp_head_and_shoulders_top**: rejected; 408 events; excess -0.04 R; as a trade -0.20R after costs on 435
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-09 · **xagusd_three_high_fade** · 3Y -0.31R/tr ±0.02 on 2519: loses now, the interval is below 0
@@ -70,6 +70,10 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - formation: 2026-10-09 · **double_bottom** · harvested draft coded wrong: `close < sr.support` / `close > sr.resistance` is never true (sr_levels' support is always below the close, resistance above), 0 events in 10 years; the Manager codes the chart patterns now
 - formation: 2026-10-09 · **d1_level_break_h4_wide** · rejected; 1,680 events; excess +0.04 R; as a trade -0.11R after costs on 2,997
 - formation: 2026-10-09 · **d1_level_break_h4** · superseded by d1_level_break_h4_wide (the same claim on more data: rejected); 665 events; excess +0.08 R; as a trade -0.01R after costs on 1,368
+- formation: 2026-10-09 · **cp_head_and_shoulders_top** · rejected; 408 events; excess -0.04 R; as a trade -0.20R after costs on 435
+- formation: 2026-10-09 · **cp_exhaustion_gap** · rejected; 347 events; excess -0.03 R; as a trade -0.13R after costs on 374
+- formation: 2026-10-09 · **cp_continuation_gap** · rejected; 583 events; excess +0.01 R; as a trade -0.13R after costs on 634
+- formation: 2026-10-09 · **cp_123_trend_change** · rejected; 10,201 events; excess +0.02 R; as a trade -0.10R after costs on 10,787
 - formation: 2026-10-09 · **complex_head_and_shoulders_top** · harvested draft coded wrong: the same rule as the plain head-and-shoulders file with one more touch (a number to tune, not a second formation); the Manager codes the chart patterns now
 - formation: 2026-10-09 · **complex_head_and_shoulders_bottom** · harvested draft coded wrong: the same rule as the plain head-and-shoulders file with one more touch (a number to tune, not a second formation); the Manager codes the chart patterns now
 - formation: 2026-10-09 · **close_location_dip_h4** · rejected; 2,857 events; excess -0.01 R; as a trade -0.03R after costs on 5,265

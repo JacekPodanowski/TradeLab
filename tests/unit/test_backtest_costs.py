@@ -41,6 +41,32 @@ def test_the_costs_file_carries_swaps_and_the_rollover_spread():
                                                                                  extra_for(s, ROOT).swap_short))
 
 
+
+def test_the_costs_file_widens_each_symbols_session_edges_and_slips_by_order_type():
+    # T-75: the index spread outside the cash hours, GER40 on Berlin time, FX and gold at the rollover
+    nas, ger, fx = extra_for("NAS100", ROOT), extra_for("GER40", ROOT), extra_for("EURUSD", ROOT)
+    assert nas.hour_tz == "America/New_York" and nas.hour_factors.get(12, 1.0) == 1.0
+    assert nas.hour_factors[17] > nas.hour_factors[20] > nas.hour_factors[5] > 1.0      # rollover > Asia > Europe
+    assert ger.hour_tz == "Europe/Berlin" and ger.hour_factors.get(10, 1.0) == 1.0 and ger.hour_factors[23] >= 4
+    assert fx.hour_factors[17] >= 7 and set(fx.hour_factors) == {17, 18}
+    from tradelab.execution.costs import load_costs
+    c = load_costs(ROOT)
+    assert c["EURUSD"].market_slip == 0.5 and c["NAS100"].market_slip == c["GER40"].market_slip == 1.0
+    assert c["EURUSD"].round_trip() == pytest.approx(c["EURUSD"].spread + c["EURUSD"].commission + 1.5 * c["EURUSD"].slippage)
+
+
+def test_a_stop_pays_the_full_slippage_and_a_market_order_half():
+    from tradelab.backtest.fills import entry_fill, first_exit, market_exit
+    c = Costs("EURUSD", spread=0.0, commission=0.0, slippage=0.0002)
+    assert entry_fill("long", 1.1, c) == pytest.approx(1.1001) and market_exit("long", 1.1, c) == pytest.approx(1.0999)
+    assert entry_fill("long", 1.1, Costs("NAS100", 0.0, 0.0, 0.0002, 1.0)) == pytest.approx(1.1002)
+    x = first_exit("long", 1.099, 1.102, (0.0, 1.1, 1.1, 1.0985), None, c)              # touched inside the bar
+    assert x.kind == "sl" and x.price == pytest.approx(1.0988)
+    x = first_exit("long", 1.099, 1.102, (0.0, 1.098, 1.098, 1.098), None, c)           # opened through it
+    assert x.kind == "sl" and x.price == pytest.approx(1.0978)
+    x = first_exit("long", 1.099, 1.102, (0.0, 1.1, 1.1025, 1.1), None, c)              # a take-profit: a limit
+    assert x.kind == "tp" and x.price == pytest.approx(1.102)
+
 # ---------------- swaps and the spread by hour in R ----------------
 def run_x(path, bars15, extra, costs=FREE):
     m1 = []
@@ -58,7 +84,7 @@ def test_a_position_held_over_the_rollover_pays_its_swap(tmp_path):
     bars = [(1.1, 1.1, 7, ())] + flat(1.1, 100)
     s = run_x(strategy(tmp_path), bars, Extra(swap_long=-0.0001, triple="wed"))
     assert s["exits"] == {"END": 1} and s["r"] == pytest.approx(-0.1, abs=1e-6) and s["swap_r"] == pytest.approx(-0.1)
-    assert s["costs_v"] == COSTS_V == 2
+    assert s["costs_v"] == COSTS_V == 3
     assert run_x(strategy(tmp_path), [(1.1, 1.1, 7, ())] + flat(1.1, 40), Extra(swap_long=-0.0001))["r"] == 0.0
 
 
@@ -98,8 +124,8 @@ def test_a_stop_entry_the_bar_opens_beyond_fills_at_the_open_with_slippage(tmp_p
     c = {"EURUSD": Costs("EURUSD", spread=0.0, commission=0.0, slippage=0.0001)}
     p = ordered(tmp_path, {"type": "stop", "price": "close + 0.0005"})
     s = run(p, [(1.1, 1.1, 7, ()), (1.1009, 1.1009, 0, ())] + flat(1.1009, 2), costs=c)
-    # fill 1.1009 + 0.0001; the period ends at 1.1009 - 0.0001 (slippage): R = -0.0002 / 0.0020
-    assert s["trades"] == 1 and s["r"] == pytest.approx(-0.0002 / 0.002, abs=1e-4)
+    # a stop fill: 1.1009 + the full 0.0001; the period ends at market, 1.1009 - half of it: R = -0.00015 / 0.0020
+    assert s["trades"] == 1 and s["r"] == pytest.approx(-0.00015 / 0.002, abs=1e-4)
 
 
 def test_an_unreached_stop_entry_expires(tmp_path):

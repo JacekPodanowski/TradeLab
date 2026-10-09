@@ -132,6 +132,25 @@ go on top; the owner's (`for: owner`) are saved in TODO.md → For you.
 7. **GitHub repos for the technical side** (owner, 2026-10-05): the 57-repo list in research/REPOS.md, scanned by
    the free agents (`repo-*` topics); open a repo only when its answer says `take`. Done when each is proven or dropped.
 
+8. **Formation discovery** (owner-approved 2026-10-09, IDEAS I-021, T-81). Scan the history for recurring shapes
+   nobody described, one part per run; each part's result is written under it here. The Formationer's rules apply
+   to every part.
+   - **Part 1, the scan:** a new `src/tradelab/formations/discover.py`: on one symbol and timeframe (NAS100 H1 first),
+     take the normalised N-bar price paths that come before a large move, cluster them with a fixed seed and a
+     written rule, count each candidate. **Every candidate scanned goes into `data/formations/tests.jsonl` before
+     any test** (the multiple-testing total). Done: the scan runs on one symbol and its count is in the ledger.
+   - **Part 2, the candidates:** each cluster worth a look (enough events, a shape we can describe) gets a
+     `formations/discovered/<id>.yaml` (`status: untested`, named and described) and an example chart in
+     `results/charts/`. Done: `python -m tradelab.research.draftcheck` prints OK for each.
+   - **Part 3, the test:** each candidate goes through the Formationer like any formation (the event study against
+     random bars, then the mini-backtest). A failed one is archived with one line in `knowledge/failed.md`; the
+     Manager keeps a passing one (AI_TEAM.md). Done: every candidate has a verdict.
+   - **Part 4, the rest:** the other symbols and timeframes, each scan counted; tests in
+     `tests/unit/test_formation_discover.py`; docs in docs/AI_TEAM.md (the Formationer's part 2) and
+     formations/README.md. Done: the scan covers every symbol the Formationer uses.
+   **Files:** src/tradelab/formations/discover.py, formations/discovered/, results/charts/, tests/unit/test_formation_discover.py.
+   **Docs:** docs/AI_TEAM.md, formations/README.md. Big: one part per run.
+
 ## Next improvements (task G, the Inventor's)
 
 1. **A plain-MA control** beside every family's backfill: a strategy that doesn't beat an untuned moving-average

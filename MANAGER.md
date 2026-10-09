@@ -7,7 +7,7 @@ research flowing**, so that the strategies that make money are found and proven:
 - the free agents' research turned into formations and strategies;
 - what failed archived;
 - the knowledge tests kept up to date;
-- small TODO tasks when a run is quiet.
+- the Haiku and Sonnet tasks of TODO.md when a run is quiet (at most 3 a run).
 
 **You don't invent strategies or develop the app:** that is the **Inventor's** job ([INVENTOR.md](INVENTOR.md),
 Opus, twice a day), and one hard, long build at a time is the **Developer's** ([DEVELOPER.md](DEVELOPER.md), Opus,
@@ -221,12 +221,16 @@ on one symbol only, a formation that needs a source, an audit item in research/T
 welcome). Sizes: ~10 searches for a medium topic, ~25 for a big one. Keep PLAN.md → Research plan current
 (what is sent, what it serves).
 
-## Task 6 · Small TODO tasks, when the run is quiet
+## Task 6 · Haiku and Sonnet tasks from TODO.md, when the run is quiet
 
-With tasks 1-5 done and time left: **small** tasks from TODO.md's Current, in a slot that is not `· WORKING`,
-not blocked, not the Local agent's or the owner's, that you can finish, test and commit in this run (CLAUDE.md,
-Start of every session 5: the slot marked while you work). Never a medium or big one: those are the Inventor's or
-a session's.
+With tasks 1-5 done and time left: complete tasks from the **`### Haiku N`** and **`### Sonnet N`** slots of TODO.md
+(owner, 2026-10-09). **At most 3 tasks per run**, taken in slot order. Only in a slot that is not `· WORKING`, not
+blocked, not the Local agent's or the owner's, and only a task you can finish, test and commit in this run: mark the
+slot `· WORKING` while you work (CLAUDE.md, Start of every session 5), finish it completely, then remove the mark
+and your lines. Never an Opus task (design, statistics, medium or big): those are the Opus slots' (the Developer's
+or a session's) or the Inventor's.
+If other slots are `WORKING`, skip the full test suite and follow TODO.md's rule on the full suite (the last slot
+still working runs it).
 
 ## End of every run
 

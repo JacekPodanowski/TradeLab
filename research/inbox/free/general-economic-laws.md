@@ -110,3 +110,7 @@ Result: 12 items (1–4 pre-existing, 5–12 new). Blocked: SSRN, ScienceDirect 
 - Crypto calendar seasonality: NOT robust — Caporale & Plastun Monday effect (Brunel full text
   `https://bura.brunel.ac.uk/bitstream/2438/17208/3/FullText.pdf`) dies after 2015 per "Revisiting
   seasonality in cryptocurrencies" (2024, abstract read) — skip without new evidence
+
+## TradeLab import
+
+No draft: the converter found nothing codable in it. Review its items as usual.

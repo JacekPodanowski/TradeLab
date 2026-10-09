@@ -6,29 +6,61 @@
 #               numbers replace these estimates once there are enough of them (the analyzer reports both).
 #   commission  round trip, per unit traded, in price units (IC Markets Raw: $7 per lot of 100,000 = 0.00007;
 #               gold $7 per 100 oz = 0.07; JPY pairs 7 USD per 100,000 USD in yen at ~150 = 0.0105)
-#   slippage    how much worse a market order or a stop fills than its price (a take-profit is a limit: none)
+#   slippage    how much worse a stop or a stop entry fills than its price (T-75: by order type, research
+#               item 4 of research/owner/broker-costs-comparison.md, FXCM 2025 execution statistics: 57% of
+#               stop fills slip against the client, 75% of limit fills slip in its favour)
+#   market_slippage  the share of `slippage` a market order pays (top level: 0.5; a limit, a take-profit or a
+#               limit entry pays none). The indices keep 1.0: the Trader recorded NAS100 market fills at the
+#               cash open far above the model (tools audit A-25), so halving them would flatter index_orb.
 #
 # The backtester only (src/tradelab/backtest/extra.py, T-10, tools audit A-24; the Trader pays what the broker charges):
 #   swap        per unit held over one rollover (the trading-day close), in price units; negative = paid.
 #               `triple`: the rollover charged three times (wed: FX and metals, fri: indices and oil; none:
 #               crypto, charged every day). ROUGH ESTIMATES, 2026-09-30, conservative: a swap the broker would
 #               pay us counts as 0, never as income. Replace them with the swaps the Trader records on its deals.
-#   spread_by_hour  the spread x factor for bars that open in that local hour; the 17:00 New York rollover
-#               (and the hour after) is the widest. Top level = every symbol; a symbol's own line overrides it.
+#   spread_by_hour  the spread x factor for bars that open in that local hour (`timezone`); `spread` above is
+#               the good-hours figure. Top level = a symbol without its own line; a symbol's own line overrides
+#               it. T-75 (2026-10-09), from research/owner/broker-costs-comparison.md item 2, conservative
+#               (rounded up), to replace with the Trader's recorded spreads once there are enough (W-SLIP):
+#               - NAS100, US500 (New York time): IG's published schedule (US Tech 100: 1 pt 09:30-16:00, 5 at
+#                 17:00-18:00, 2 otherwise; US 500 0.4 / 1.5 / 0.6) and measured Asian-session spreads 3-6x the
+#                 cash hours (NAS100 4.2-7.2 pts, US500 2.0-3.2, lowspreadbroker 2026-03), rollover spikes 10-20
+#                 pts: x6 at 17:00, x4 from 18:00 to 02:59 (Asia), x2 from 03:00 to 08:59 and at 16:00, x1 in the
+#                 cash hours (09:00-15:59; the hour's 09:00-09:29 pre-open minutes are left at x1: one factor an hour)
+#               - GER40 (Berlin time): IG's schedule 1.4 pts 09:00-17:30, 2 to 22:00, 5 from 22:00 to 01:15, 4 to
+#                 08:00: x1.5 from 17:00 to 21:59, x4 from 22:00 to 00:59, x3 from 01:00 to 07:59, x2 at 08:00
+#               - FX, gold, silver (New York time): the 17:00 rollover, FX measured 0.8 -> 5.36 pips (x7, Exness feed
+#                 2026-09-10), gold 15 -> 111 (x7, FxPro 2026-09-12): x7 at 17:00, x2 at 18:00
+#               - oil and the rest: the top-level x4 at 17:00, x1.5 at 18:00 (no published schedule); crypto: none
 #
 # Estimates for IC Markets Raw Spread (cTrader), 2026-09. Update them from the Trader's data (analyzer: W-SLIP).
 # Not one broker's for good (owner, 2026-10-06: live money may go to a broker with better spreads): research topic
 # broker-costs-comparison compares the good brokers; then each value becomes a conservative cross-broker figure.
-source: estimate 2026-09-29 (IC Markets Raw, published typical spreads + commission schedule); swaps and hours 2026-09-30
+source: estimate 2026-09-29 (IC Markets Raw, published typical spreads + commission schedule); swaps 2026-09-30; session spreads and slippage by order type 2026-10-09 (T-75)
 
 spread_by_hour: {timezone: America/New_York, factors: {17: 4.0, 18: 1.5}}
+market_slippage: 0.5
+
+# the session profiles (T-75; the header says where each factor comes from)
+profiles:
+  fx_roll: &fx_roll {timezone: America/New_York, factors: {17: 7.0, 18: 2.0}}
+  us_index: &us_index {timezone: America/New_York, factors: {0: 4.0, 1: 4.0, 2: 4.0, 3: 2.0, 4: 2.0, 5: 2.0, 6: 2.0, 7: 2.0,
+                                                             8: 2.0, 16: 2.0, 17: 6.0, 18: 4.0, 19: 4.0, 20: 4.0, 21: 4.0,
+                                                             22: 4.0, 23: 4.0}}
+  ger_index: &ger_index {timezone: Europe/Berlin, factors: {0: 4.0, 1: 3.0, 2: 3.0, 3: 3.0, 4: 3.0, 5: 3.0, 6: 3.0, 7: 3.0,
+                                                           8: 2.0, 17: 1.5, 18: 1.5, 19: 1.5, 20: 1.5, 21: 1.5, 22: 4.0, 23: 4.0}}
 
 symbols:
-  EURUSD: {spread: 0.00002, commission: 0.00007, slippage: 0.00002, swap: {long: -0.00007, short: 0.0, triple: wed}}
-  GBPUSD: {spread: 0.00004, commission: 0.00007, slippage: 0.00003, swap: {long: -0.00004, short: -0.00003, triple: wed}}
-  USDJPY: {spread: 0.003,   commission: 0.0105,  slippage: 0.003,   swap: {long: 0.0, short: -0.012, triple: wed}}
-  XAUUSD: {spread: 0.15,    commission: 0.07,    slippage: 0.10,    swap: {long: -0.45, short: 0.0, triple: wed}}
-  NAS100: {spread: 1.0,     commission: 0.0,     slippage: 0.5,     swap: {long: -3.5, short: -0.5, triple: fri}}
+  EURUSD: {spread: 0.00002, commission: 0.00007, slippage: 0.00002, swap: {long: -0.00007, short: 0.0, triple: wed},
+           spread_by_hour: *fx_roll}
+  GBPUSD: {spread: 0.00004, commission: 0.00007, slippage: 0.00003, swap: {long: -0.00004, short: -0.00003, triple: wed},
+           spread_by_hour: *fx_roll}
+  USDJPY: {spread: 0.003,   commission: 0.0105,  slippage: 0.003,   swap: {long: 0.0, short: -0.012, triple: wed},
+           spread_by_hour: *fx_roll}
+  XAUUSD: {spread: 0.15,    commission: 0.07,    slippage: 0.10,    swap: {long: -0.45, short: 0.0, triple: wed},
+           spread_by_hour: *fx_roll}
+  NAS100: {spread: 1.0,     commission: 0.0,     slippage: 0.5,     swap: {long: -3.5, short: -0.5, triple: fri},
+           spread_by_hour: *us_index, market_slippage: 1.0}
   BTCUSD: {spread: 20.0,    commission: 0.0,     slippage: 10.0,    swap: {long: -30.0, short: -20.0, triple: none},
            spread_by_hour: {}}
   XTIUSD: {spread: 0.03,    commission: 0.0,     slippage: 0.02,    swap: {long: -0.01, short: -0.005, triple: fri}}
@@ -36,11 +68,16 @@ symbols:
            spread_by_hour: {}}
   # Added 2026-10-06 with the new symbols: rough IC Markets Raw estimates, conservative (a swap paid to us = 0),
   # scaled from the nearest symbol we measure; broker-costs-comparison and the Trader's own fills replace them.
-  US500:  {spread: 0.5,     commission: 0.0,     slippage: 0.3,     swap: {long: -1.0, short: -0.2, triple: fri}}
-  GER40:  {spread: 1.2,     commission: 0.0,     slippage: 0.6,     swap: {long: -3.0, short: -0.5, triple: fri}}
-  XAGUSD: {spread: 0.025,   commission: 0.0014,  slippage: 0.015,   swap: {long: -0.008, short: 0.0, triple: wed}}
-  AUDUSD: {spread: 0.00002, commission: 0.00007, slippage: 0.00002, swap: {long: -0.00003, short: -0.00002, triple: wed}}
-  USDCAD: {spread: 0.00003, commission: 0.0001,  slippage: 0.00003, swap: {long: 0.0, short: -0.00006, triple: wed}}
+  US500:  {spread: 0.5,     commission: 0.0,     slippage: 0.3,     swap: {long: -1.0, short: -0.2, triple: fri},
+           spread_by_hour: *us_index, market_slippage: 1.0}
+  GER40:  {spread: 1.2,     commission: 0.0,     slippage: 0.6,     swap: {long: -3.0, short: -0.5, triple: fri},
+           spread_by_hour: *ger_index, market_slippage: 1.0}
+  XAGUSD: {spread: 0.025,   commission: 0.0014,  slippage: 0.015,   swap: {long: -0.008, short: 0.0, triple: wed},
+           spread_by_hour: *fx_roll}
+  AUDUSD: {spread: 0.00002, commission: 0.00007, slippage: 0.00002, swap: {long: -0.00003, short: -0.00002, triple: wed},
+           spread_by_hour: *fx_roll}
+  USDCAD: {spread: 0.00003, commission: 0.0001,  slippage: 0.00003, swap: {long: 0.0, short: -0.00006, triple: wed},
+           spread_by_hour: *fx_roll}
   # 2026-10-07, the three less BTC-tied cryptos: rough, wide (alt-coin CFD spreads are ~0.2-0.8% of price), swaps
   # scaled from BTCUSD's; broker-costs-comparison and the Trader's fills replace them.
   XRPUSD: {spread: 0.005,   commission: 0.0,     slippage: 0.003,   swap: {long: -0.0013, short: -0.0009, triple: none},

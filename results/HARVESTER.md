@@ -2,11 +2,9 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** running `convert-explore-20261007-1453` since 2026-10-09T17:42:34Z
+**Agent:** running `explore-20261009-1754` since 2026-10-09T17:54:35Z
 
-**One-time converter:** 2 older report(s) waiting to become draft files (research/convert.py): explore-20261007-1453, general-economic-laws
-
-**Converter, no draft** (tried twice or nothing codable): explore-20261007-1203
+**Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
 | topic | state |
 |---|---|
@@ -19,11 +17,11 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `volatility-regime-gate-for-breakouts` | result in research/inbox/free/volatility-regime-gate-for-breakouts.md (2026-10-09) · 10 searches of about 10 |
 | `tv-index-opening-range-scripts` | result in research/inbox/free/tv-index-opening-range-scripts.md (2026-10-09) · 25 searches of about 15 |
 | `tv-xauusd-h4-trend-scripts` | result in research/inbox/free/tv-xauusd-h4-trend-scripts.md (2026-10-09) · 16 searches of about 15 |
-| `explore-20261007-1813` | result in research/inbox/free/explore-20261007-1813.md (2026-10-07) |
 | `explore-20261007-1826` | result in research/inbox/free/explore-20261007-1826.md (2026-10-07) |
 | `explore-20261007-1857` | result in research/inbox/free/explore-20261007-1857.md (2026-10-07) |
 | `explore-20261007-1924` | result in research/inbox/free/explore-20261007-1924.md (2026-10-07) |
 | `explore-20261007-1942` | result in research/inbox/free/explore-20261007-1942.md (2026-10-09) · 2 searches of about 15 |
+| `explore-20261009-1754` | running |
 
 ## Imports
 

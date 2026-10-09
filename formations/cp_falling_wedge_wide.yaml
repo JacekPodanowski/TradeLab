@@ -1,0 +1,34 @@
+# Written by the Formationer (formations/widen.py): cp_falling_wedge on more symbols and timeframes,
+# because its own test was inconclusive on the full 10 years. Tested like any formation.
+formation: '1'
+id: cp_falling_wedge_wide
+name: 'Falling wedge breakout (chart-pattern catalogue, #57) (widened)'
+kind: reversal
+source: {type: widened, ref: cp_falling_wedge, summary: 'cp_falling_wedge on more data: + AUDUSD, ETHUSD, SOLUSD,
+    USDCAD, XAGUSD, XMRUSD, XRPUSD, M30 (its own test was inconclusive on the full 10 years: 42 events < 100). Written
+    by the Formationer 2026-10-09, tested like any formation.'}
+description: Falling sections whose ranges narrow by at least a fifth each step, and a long on the first close above
+  the highest high of the last 12 bars.
+market:
+  symbols: [XAUUSD, NAS100, EURUSD, GBPUSD, USDJPY, BTCUSD, XTIUSD, US500, GER40, AUDUSD, ETHUSD, SOLUSD, USDCAD,
+    XAGUSD, XMRUSD, XRPUSD]
+  timeframes: [M30, H1, H4]
+session:
+  timezone: UTC
+  windows:
+  - ['00:00', '23:59']
+params: {tol: 0.5}
+indicators:
+  atr: {fn: atr, length: 14}
+  hi: {fn: highest, source: high, length: 12}
+  lo: {fn: lowest, source: low, length: 12}
+  hi3: {fn: highest, source: high, length: 36}
+  lo3: {fn: lowest, source: low, length: 36}
+  trend: {fn: ema, source: close, length: 50}
+detect: {long: 'hi[0] < hi[12] and hi[12] < hi[24] and lo[0] < lo[12] and lo[12] < lo[24] and hi[0] - lo[0] < 0.8
+    * (hi[12] - lo[12]) and hi[12] - lo[12] < 0.8 * (hi[24] - lo[24]) and cross_above(close, hi[1])'}
+claim: {horizon: 1d, direction: with, move_atr: 1.0}
+evolution:
+  tune:
+    tol: {role: entry, min: 0.25, max: 1.0, step: 0.25}
+status: testing

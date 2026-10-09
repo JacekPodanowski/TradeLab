@@ -119,6 +119,22 @@ What you build is free; **how we judge it is not.** These make a find real, so t
 
 ## Your run
 
+### The rule of every run: a significant step (owner, 2026-10-09)
+
+Every session must bring **visible progress to the app**, not only strategies made or improved: a tool, a check, a
+report or a research capability counts just as much. Each run takes **at least one significant step** in a direction
+set by PLAN.md (its Directions, numbered 1 to 8, or the next part of a direction already under way):
+- a step is **significant** when something new can be seen or used after it: a strategy or version built and sent to
+  the backfill; a formation or research job written and answered; a tool, check or report that a result or a direction
+  needs, built and tested; one part of a numbered direction finished (PLAN.md names its parts);
+- it is **not** significant when it is only a note, a re-read, a status line or a plan with nothing built. A plan
+  counts only when its first build lands in the same run;
+- an offline Lab doesn't excuse a run: queued jobs and built code count;
+- a run that seems blocked is a run for the tool that unblocks it (a check, a fix, a missing piece of the app,
+  INVENTOR.md task 4): build that, it is the step;
+- name the step in PLAN.md → Last runs with its direction number, e.g. `direction 8 part 1: scan written, count in the
+  ledger`. Before the commit (End of every run, 3) check that the run has one; if not, take one now.
+
 ### 0 · Start
 
 Like the Manager's start (MANAGER.md 0.1 to 0.3): get `main` (`git fetch origin main && git checkout -B main
@@ -227,7 +243,7 @@ For the Manager with one line.
 
 1. **PLAN.md** (the last edit before the commit): every invention you worked on gets `· <date>: <what was done,
    what's left>` in **Inventions**; one that waits for the Lab says what it waits for; **Last runs**: one line
-   (`Inventor · <UTC time> · Lab online/offline · what you built, what you wait for`); **Where we stand** when
+   (`Inventor · <UTC time> · Lab online/offline · the significant step (its PLAN direction) · what you built, what you wait for`); **Where we stand** when
    this run changed it. **PLAN.md stays at 200 lines or fewer** (owner, 2026-10-07): a dead or finished invention
    leaves as one line in Done, Last runs keeps the 5 newest, a handoff is at most 3 lines.
 2. **The review: `research/review.md`**, overwritten (the panel's review card, the owner reads it first): the

@@ -21,19 +21,22 @@ class Costs:
     symbol: str
     spread: float          # ask - bid
     commission: float      # round trip, per unit traded
-    slippage: float        # a market order or a stop fills this much worse
+    slippage: float        # a stop or stop entry fills this much worse
+    market_slip: float = 0.5   # the share of `slippage` a market order pays (T-75: stops slip, markets half, limits none)
 
     def round_trip(self) -> float:
         """Everything a trade that enters at market and leaves on its stop pays, in price units."""
-        return self.spread + self.commission + 2 * self.slippage
+        return self.spread + self.commission + (self.market_slip + 1.0) * self.slippage
 
 
 @lru_cache(maxsize=8)
 def _load(path: str, mtime: float) -> dict[str, Costs]:
     doc = yaml.safe_load(Path(path).read_text(encoding="utf-8")) or {}
     out = {}
+    share = float(doc.get("market_slippage", 0.5))
     for sym, v in (doc.get("symbols") or {}).items():
-        out[str(sym)] = Costs(str(sym), float(v.get("spread", 0)), float(v.get("commission", 0)), float(v.get("slippage", 0)))
+        out[str(sym)] = Costs(str(sym), float(v.get("spread", 0)), float(v.get("commission", 0)), float(v.get("slippage", 0)),
+                              float(v.get("market_slippage", share)))
     return out
 
 

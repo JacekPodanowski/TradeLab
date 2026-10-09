@@ -65,7 +65,7 @@ claim:
   horizon: 2d
   direction: with
   move_atr: 1.0
-status: untested
+status: rejected
 evolution:
   tune:
     tol:
@@ -73,3 +73,25 @@ evolution:
       min: 0.25
       max: 1.0
       step: 0.25
+results:
+  tested: '2026-10-09'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 408
+  excess_r: -0.035
+  ci: [-0.118, 0.049]
+  p: 0.49396
+  q: 0.8936
+  hit: 0.466
+  baseline_hit: 0.475
+  backtest:
+    trades: 435
+    e_r: -0.197
+    ci: [-0.277, -0.116]
+    pf: 0.67
+    total_r: -85.5
+    cost_atr: 0.115
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.03 R, 90% CI top +0.05 < 0.1; as a trade -0.20R after costs on 435'
+  report: results/formations/cp_head_and_shoulders_top.md

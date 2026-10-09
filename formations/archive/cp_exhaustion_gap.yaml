@@ -55,4 +55,26 @@ claim:
   horizon: 1d
   direction: with
   move_atr: 1.0
-status: testing
+status: rejected
+results:
+  tested: '2026-10-09'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 347
+  excess_r: -0.033
+  ci: [-0.143, 0.078]
+  p: 0.62824
+  q: 0.9267
+  hit: 0.467
+  baseline_hit: 0.47
+  backtest:
+    trades: 374
+    e_r: -0.131
+    ci: [-0.251, -0.012]
+    pf: 0.76
+    total_r: -49.1
+    cost_atr: 0.117
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.03 R, 90% CI top +0.08 < 0.1; as a trade -0.13R after costs on 374'
+  report: results/formations/cp_exhaustion_gap.md

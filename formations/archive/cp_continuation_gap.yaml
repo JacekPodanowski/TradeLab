@@ -55,4 +55,26 @@ claim:
   horizon: 1d
   direction: with
   move_atr: 1.0
-status: testing
+status: rejected
+results:
+  tested: '2026-10-09'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 583
+  excess_r: 0.01
+  ci: [-0.077, 0.097]
+  p: 0.85224
+  q: 1.0
+  hit: 0.485
+  baseline_hit: 0.471
+  backtest:
+    trades: 634
+    e_r: -0.131
+    ci: [-0.214, -0.048]
+    pf: 0.75
+    total_r: -83.0
+    cost_atr: 0.115
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.01 R, 90% CI top +0.10 < 0.1; as a trade -0.13R after costs on 634'
+  report: results/formations/cp_continuation_gap.md

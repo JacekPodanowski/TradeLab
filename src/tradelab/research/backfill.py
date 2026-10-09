@@ -763,8 +763,31 @@ class Backfill:
                 regated["promising"].append((k, t))
         return {"rows": rows, "regated": regated} if rows else {}
 
+    def _cost_csv(self, ch: dict) -> None:
+        """results/data/costs_change.csv: the same before / after numbers per version and period, for the Manager
+        and a cloud session (T-75); removed once no cell is left from an older cost model."""
+        import csv
+        path = self.results_dir / "data" / "costs_change.csv"
+        if not ch:
+            path.unlink(missing_ok=True)
+            return
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("w", newline="", encoding="utf-8") as f:
+            w = csv.writer(f)
+            w.writerow(["strategy", "period", "old_costs_v", "old_trades", "old_mean_r", "new_costs_v", "new_trades",
+                        "new_mean_r", "redone", "cells"])
+            cur = getattr(self.engine, "costs_v", "")
+            for row, per in sorted(ch["rows"].items()):
+                for p in PERIODS:
+                    x = per.get(p)
+                    if x:
+                        w.writerow([row, p, ",".join(str(v) for v in sorted(x["costs_v"])), x["old_n"],
+                                    round(x["old_r"] / x["old_n"], 4) if x["old_n"] else "", cur, x["new_n"],
+                                    round(x["new_r"] / x["new_n"], 4) if x["new_n"] else "", x["redone"], x["cells"]])
+
     def _cost_lines(self, now: datetime | None) -> list[str]:
         ch = self.cost_change(now)
+        self._cost_csv(ch)
         if not ch:
             return []
         cur = getattr(self.engine, "costs_v", "?")

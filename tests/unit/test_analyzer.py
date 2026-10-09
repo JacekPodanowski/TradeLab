@@ -13,6 +13,7 @@ from pathlib import Path
 import pytest
 
 from tradelab.analyzer import run
+from tradelab.backtest.engine import COSTS_V
 from tradelab.analyzer.clean import clean_trades
 from tradelab.analyzer.health import down_spans, errors, health
 from tradelab.analyzer.reports import BUDGET
@@ -323,7 +324,7 @@ def test_backtest_cells_are_read_and_the_holdout_never(lab):
     (d / "EURUSD_M15_1Y.json").write_text(json.dumps({"cell": "alpha@v1|EURUSD|M15|1Y", "start": "2025-01-01T00:00:00+00:00",
                                                       "end": "2026-01-01T00:00:00+00:00", "r": sum(rs), "trades": len(rs),
                                                       "pf": 1.2, "max_dd_r": -8.0, "sd_r": 1.4, "trades_r": rs,
-                                                      "exits": {"SL": 60, "TP": 60}, "skipped": 0, "costs_v": 2}))
+                                                      "exits": {"SL": 60, "TP": 60}, "skipped": 0, "costs_v": COSTS_V}))
     (d / "GBPUSD_M15_1Y.json").write_text(json.dumps({"r": 50.0, "trades": 150, "sd_r": 1.0, "trades_r": [1 / 3] * 150}))
     (d / "EURUSD_M15_1Y.costs_v1.json").write_text(json.dumps({"r": 77.0, "trades": 300}))   # kept old result
     (d / "EURUSD_M15_HO.json").write_text(json.dumps({"r": 99.0, "trades": 200, "sd_r": 1.0, "trades_r": [0.5] * 200}))

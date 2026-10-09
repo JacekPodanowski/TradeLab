@@ -73,6 +73,10 @@ adds a line whenever a test fails (knowledge/README.md). The full files are in `
 - **Liquidity sweep then break of structure (ICT-style) (widened)** · formation liquidity_sweep_bos_wide → archived: rejected; 324 events; excess -0.01 R; as a trade -0.27R after costs on 317 (2026-10-09)
 - **V bottom on H4 (straight decline, apex, right side retraces 38.2%) (widened)** · formation v_bottom_h4_wide → archived: rejected; 1,576 events; excess +0.03 R; as a trade -0.08R after costs on 2,417 (2026-10-09)
 - **V top on H4 (straight rally, apex, right side retraces 38.2%) (widened)** · formation v_top_h4_wide → archived: rejected; 1,697 events; excess +0.07 R; as a trade -0.15R after costs on 2,636 (2026-10-09)
+- **1-2-3 trend change (chart-pattern catalogue, #31)** · formation cp_123_trend_change → archived: rejected; 10,201 events; excess +0.02 R; as a trade -0.10R after costs on 10,787 (2026-10-09)
+- **Continuation gap in a trend (chart-pattern catalogue, #65)** · formation cp_continuation_gap → archived: rejected; 583 events; excess +0.01 R; as a trade -0.13R after costs on 634 (2026-10-09)
+- **Exhaustion gap far from the trend (chart-pattern catalogue, #66)** · formation cp_exhaustion_gap → archived: rejected; 347 events; excess -0.03 R; as a trade -0.13R after costs on 374 (2026-10-09)
+- **Head-and-shoulders top (chart-pattern catalogue, #1)** · formation cp_head_and_shoulders_top → archived: rejected; 408 events; excess -0.04 R; as a trade -0.20R after costs on 435 (2026-10-09)
 ## Strategies
 - **donchian_trend** · strategy → 3Y -0.05R/tr ±0.04 on 4683 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02) (archived 2026-10-03)
 - **ema_pullback** · strategy → 3Y -0.10R/tr ±0.02 on 9612 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02) (archived 2026-10-03)
