@@ -646,6 +646,14 @@ def _research_harvester(args) -> int:
     if args.what == "sync":
         print(json.dumps(hv.sync(root, work, data_dir()), indent=1))
         return 0
+    if args.what == "convert":                       # once (owner, 2026-10-09): the waiting reports -> draft files
+        from .research import convert
+        r = convert.prepare(root, work, data_dir())
+        print(f"{len(r['queued'])} report(s) queued for the one-time converter in {work / convert.DIR}: "
+              f"{', '.join(r['queued']) or '-'}")
+        print("run it (in the agents' container, never on this PC): "
+              "docker compose run --rm harvester python -m tradelab.research.convert /work")
+        return 0
     if args.what == "check":                         # an inbox file by hand: its draft blocks validated
         if not args.file:
             print("usage: tradelab research harvester check research/inbox/free/<id>.md")
@@ -1097,8 +1105,9 @@ def build_parser() -> argparse.ArgumentParser:
     p = rs.add_parser("since", help="results/SINCE.md: what changed since the Manager's and the Inventor's last run")
     p.add_argument("--write", action="store_true", help="write results/SINCE.md (the Lab does it every few minutes)")
     p.set_defaults(fn=_research_since)
-    p = rs.add_parser("harvester", help="the free research agents (WebHarvester): status | sync | run | check <inbox file>")
-    p.add_argument("what", choices=("status", "sync", "run", "check"), nargs="?", default="status")
+    p = rs.add_parser("harvester", help="the free research agents (WebHarvester): status | sync | run | check <inbox file> "
+                                        "| convert (once: the waiting reports into draft files)")
+    p.add_argument("what", choices=("status", "sync", "run", "check", "convert"), nargs="?", default="status")
     p.add_argument("file", nargs="?", help="check: an inbox file (research/inbox/free/<id>.md)")
     p.add_argument("--on-host", action="store_true", help="run: allow it outside the harvester container")
     p.add_argument("--dir", help="the WebHarvester repo (default: next to this repo, /harvester in a container)")

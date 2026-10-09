@@ -1,25 +1,34 @@
-# What TradeLab expects from you: the result file
+# How to work for TradeLab: the result file and the draft files
 
 TradeLab tests every idea on 10 years of its own M1 prices, after costs. Your job is to bring **many ideas,
 broadly**, each **exact enough to code**, with its source. Any source is welcome: Reddit, forums, blogs, papers,
 repos, strategy libraries.
 
-**The draft check.** A FORMATION or STRATEGY item may carry a draft file in a fenced `yaml` block whose
-first line names the target file (`# formations/<id>.yaml` or `# strategies/<family>/v1.tsf.yaml`).
-Python runs TradeLab's validator on it, and TradeLab's Manager reviews it against your Rules before it is
-tested: a valid draft that matches the Rules saves it the most work. Use only what
-`vocabulary.md` lists. If the idea needs something that isn't there, give the rules in words and say what is
-missing; that is fine.
+**Read before you search:** `brief/known.md` (what we have, what failed, how your earlier drafts did, the sources
+already used: skip them unless you bring new evidence) and `brief/costs.md` (what a trade costs us; an edge
+smaller than about 4 × the round trip rarely survives).
 
-## Before you search
+## Draft files: TradeLab tests them by itself
 
-- `failed.md`: every idea we already tested and rejected, with its numbers. Don't bring them back unless
-  you have new evidence, and then name the failed line you revisit.
-- `known.md`: what we test now and what we have seen.
-- `costs.md`: what a trade costs us per symbol. An edge smaller than about 4 × the round trip rarely
-  survives.
+Every STRATEGY or FORMATION item gets **its own draft file**, which TradeLab imports and backtests on its own
+history automatically (no person reads it first):
 
-## The file: `results/<topic id>.md`, at most 150 lines, at most 5 items
+- a strategy: `strategies/<family>/v1.tsf.yaml`, in the shape of the strategy example below;
+- a formation: `formations/<id>.yaml`, in the shape of the formation example below.
+
+Link it from its item in the report: `**File:** strategies/<family>/v1.tsf.yaml`. **Check every file before you
+finish:** `python tools/check_draft.py strategies/<family>/v1.tsf.yaml formations/<id>.yaml` prints `OK` or
+the errors to fix; a file with errors isn't tested. Use only what the vocabulary below lists. If the idea needs
+something that isn't there, write no file: give the rules in words and say what is missing; that is fine.
+
+- Make every number worth testing a **param** (`$sl_atr`), the stop and the target always, and list the params
+  TradeLab may move under `evolution.tune` with a role (`sl_atr: {role: stop}` lets TradeLab pick the range).
+- No `python:` block: a file with one is never imported.
+- Ids: lowercase letters, digits and `_`; the id equals the folder name (strategy) or the file name (formation).
+  A name we already use gets a new one on import; you don't need to check.
+- Code the source's rules **as written** (the side, level, session, timeframe), not a looser idea.
+
+## The report: `results/<topic id>.md`, at most 150 lines, at most 5 items
 
 ````markdown
 # <topic id>
@@ -32,11 +41,7 @@ Searched: <where, in a few words>. Result: <n> items. Blocked or empty sites: <l
 **Critique:** what could make it look better than it is
 **Survives costs?** your honest read against costs.md, and why
 **Next step:** what TradeLab should test
-
-```yaml
-# formations/<id>.yaml
-(a draft in the shape of formation_example.yaml, only for a FORMATION)
-```
+**File:** strategies/<family>/v1.tsf.yaml   (a STRATEGY or FORMATION with a draft file)
 
 ## Good places for future searches
 - URL: one line why (say if it was blocked)
@@ -48,7 +53,6 @@ Searched: <where, in a few words>. Result: <n> items. Blocked or empty sites: <l
 - **FORMATION or STRATEGY?** If it has entry, stop and exit, it's a STRATEGY. If it says "after X, price
   tends to move Y within Z", it's a FORMATION. The claim is traded with a 1-ATR stop and a `move_atr` target,
   over a horizon of at most ~50 bars.
-- **Our markets:** the symbols in `known.md` (and `costs.md`). Bars from M1 to H4 trade; D1 is context. Slow strategies (H1 to weekly) are as welcome as intraday ones.
-- **Draft ids:** lowercase letters, digits and `_`. The id equals the file name (formation) or the folder
-  name (strategy).
+- **Our markets:** the symbols in `costs.md`. Bars from M1 to H4 trade; D1 is context. Slow strategies (H1 to
+  weekly, written on H4 with D1 context) are as welcome as intraday ones.
 - Never invent a URL or a number. Write "unknown" where you don't know.

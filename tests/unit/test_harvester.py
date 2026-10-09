@@ -47,8 +47,9 @@ def test_sync_queues_valid_topics_and_writes_known(tmp_path):
     assert "**Focus:** EIA" in (work / "queue" / "oil-eia.md").read_text()
     assert "about 10 web searches" in (work / "queue" / "oil-eia.md").read_text()          # no estimate: medium
     assert [hv.searches({"searches": x}) for x in (25, "3", 500, "x")] == [25, 3, 50, 10]
-    known = (work / "known.md").read_text()
+    known = (work / "brief" / "known.md").read_text()
     assert "index_orb" in known and "rsi2_reversion" in known and "Old dropped idea" in known
+    assert not (work / "known.md").exists()                              # moved into brief/ (T-67)
     assert hv.sync(root, work, root / "data")["queued"] == []           # once only
     assert "`gold-asia` | queued" in (root / "results" / "HARVESTER.md").read_text()
 
@@ -160,20 +161,21 @@ def test_sync_keeps_each_results_items_and_writes_the_state_for_the_panel(tmp_pa
     assert snap["topics"]["gold-asia"]["status"] == "done"
 
 
-def test_sync_writes_only_the_brief_copies_and_checks_draft_blocks(tmp_path, monkeypatch):
+def test_sync_writes_three_brief_files_and_nothing_private(tmp_path, monkeypatch):
     root, work = _setup(tmp_path)
     (root / "research" / "brief").mkdir()
     (root / "research" / "brief" / "format.md").write_text("the format")
     (root / "research" / "brief" / "README.md").write_text("for us, not them")
     (root / "knowledge").mkdir()
-    (root / "knowledge" / "failed.md").write_text("- rsi2 failed")
+    (root / "knowledge" / "failed.md").write_text("# Failed\n\n- rsi2 failed\n")
     (root / "knowledge" / "compendium.md").write_text("our proven edge")
     (work / "brief").mkdir()
     (work / "brief" / "old.md").write_text("stale")
-    monkeypatch.setattr(hv, "check_drafts", lambda text, root: "## TradeLab draft check\n- `formations/x.yaml`: valid\n")
     hv.sync(root, work, root / "data")
-    assert sorted(p.name for p in (work / "brief").iterdir()) == ["failed.md", "format.md", "vocabulary.md"]   # no costs.yaml here
-    assert "our proven edge" not in "".join(p.read_text() for p in (work / "brief").iterdir())
+    assert sorted(p.name for p in (work / "brief").iterdir()) == ["how.md", "known.md"]   # no costs.yaml here
+    brief = "".join(p.read_text(encoding="utf-8") for p in (work / "brief").iterdir())
+    assert "our proven edge" not in brief and "for us, not them" not in brief
+    assert "the format" in (work / "brief" / "how.md").read_text() and "- rsi2 failed" in brief
     _fake_opencode(monkeypatch)
     hv.step(work, models=["m2"], now=NOW)
     res = work / "results" / "gold-asia.md"
@@ -185,7 +187,26 @@ def test_sync_writes_only_the_brief_copies_and_checks_draft_blocks(tmp_path, mon
     st["running"] = None
     hv._write_state(work, st)
     assert hv.sync(root, work, root / "data")["collected"] == ["gold-asia"]
-    assert "draft check" in (root / "research" / "inbox" / "free" / "gold-asia.md").read_text()
+    assert (root / "research" / "inbox" / "free" / "gold-asia.md").exists()
+
+
+def test_known_lists_failed_drafts_and_the_sources_already_used(tmp_path):
+    from tradelab.research import intake
+    root, work = _setup(tmp_path)
+    intake.append_log(root, [{"name": "h_gap_fade", "kind": "strategy", "source": "explore-1#2", "state": "imported"},
+                             {"name": "h_gap_fade", "kind": "strategy", "source": "explore-1#2", "state": "archived",
+                              "why": "3Y -0.05R/trade on 412 trades"},
+                             {"name": "good_one", "kind": "strategy", "source": "explore-1#3", "state": "imported"}])
+    text = ("Searched: x. Result: 2 items. Blocked or empty sites: medium.com; ssrn.com\n"
+            "## 1 · STRATEGY · a\n**Source:** someone, https://www.reddit.com/r/algotrading/abc, "
+            "https://github.com/x/y.\n")
+    src = hv.sources_of(text)
+    assert src == {"sources": ["https://www.reddit.com/r/algotrading/abc", "https://github.com/x/y"],
+                   "blocked": ["medium.com", "ssrn.com"]}
+    known = hv._known_md(root, {"t1": {"at": "2026-10-09T10:00:00Z", **src}})
+    assert "`h_gap_fade` (from explore-1#2): 3Y -0.05R/trade on 412 trades" in known
+    assert "good_one" not in known                                     # what works stays private
+    assert "- reddit.com: https://www.reddit.com/r/algotrading/abc" in known and "- ssrn.com" in known
 
 
 def test_the_draft_check_validates_formation_and_strategy_blocks():

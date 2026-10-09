@@ -43,7 +43,7 @@ Agents **never launch research agents themselves**. The Lab runs free research a
 - **Slow strategies are welcome** (owner, 2026-10-06): H1, H4, D1, weekly and monthly strategies count as much as intraday ones and may bring new insights (few trades a year, costs matter little, swaps are charged and in the backtest). Scan and test every timeframe: the engine trades M1 to H4 and reads D1 as context; a daily, weekly or monthly rule is written on H4 with D1 context (`strategies/tsmom_12m` is the example). A slow strategy still needs ≥ 100 trades to conclude, so it gets all 7 symbols and the 10Y backfill.
 - Any lead is welcome (a paper, a forum post, a blog): if it's testable on our prices, test it.
 
-**Reviewing a result** (`research/inbox/free/<id>.md`): judge each item on its rules and evidence (owner, 2026-10-06: the agents don't invent data; no source checks). Each result arrives with a **draft check** (every draft formation or strategy block run through our validator); an older file: `tradelab research harvester check <file>` (MANAGER.md task 4). Then decide every item:
+**Reviewing a result** (`research/inbox/free/<id>.md`): judge each item on its rules and evidence (owner, 2026-10-06: the agents don't invent data; no source checks). The agents write each strategy or formation as a draft file and **the Lab imports every valid one by itself** (owner, 2026-10-09; T-64): tested like anything, archived by the Lab when it fails; the result's **TradeLab import** section says what happened to each, and an imported draft is reviewed only once it survives (MANAGER.md task 4). An older file has a draft check instead (`tradelab research harvester check <file>`). Then decide every other item:
 
 | Decision | When | Do |
 |---|---|---|

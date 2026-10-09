@@ -15,16 +15,19 @@ For the Manager and every agent session the WebHarvester is a **black box**: nev
 | The agents' repo | `WebHarvester/` next to TradeLab on the PC (its own git repo) | the owner: `researcher.md` (the agents' instructions), `tools/` (tools for them, empty for now) |
 | A topic waiting | `WebHarvester/queue/<id>.md` | the Lab, from the topic list |
 | An agent's answer | `WebHarvester/results/<id>.md` | the agent |
+| An agent's drafts | `WebHarvester/strategies/<family>/v1.tsf.yaml`, `WebHarvester/formations/<id>.yaml`, each linked from its answer (`**File:** ...`) | the agent |
+| The drafts' log | `research/intake.jsonl`: one line per draft (imported, invalid, duplicate, refused, waiting; `archived` from the auto-archive) | the Lab (`research/intake.py`) |
 | The answer for review | `research/inbox/free/<id>.md`, with Python's **draft check** at its end | the Lab copies it here and deletes it from WebHarvester (its git history keeps it) |
-| What the agents see of TradeLab | `WebHarvester/brief/`: copies of `research/brief/*` (the result format, generic examples), `knowledge/failed.md`, our cost table and the engine's vocabulary | the Lab (`write_brief`), every sync |
+| What the agents see of TradeLab | `WebHarvester/brief/`, three files (owner, 2026-10-09: fewer to read; T-67): `how.md` (research/brief/format.md, the engine's vocabulary, the two generic examples), `known.md` (their failed drafts with the numbers, failed.md's lines, our names, leads seen or dropped, the sources and blocked sites earlier results used), `costs.md` | the Lab (`write_brief`), every sync |
+| The agents' draft check | `WebHarvester/tools/check_draft.py` → `python -m tradelab.research.draftcheck` (our validator, from the read-only source in their container; the symbols from brief/costs.md) | TradeLab (T-65) |
 | The state | `results/HARVESTER.md` (and `tradelab research harvester status`); the panel's WebHarvester page | the Lab |
 
 ## How it runs
 
 1. **The `harvester` service** (docker-compose.yml) runs one agent at a time, all the time: the first topic
    in `queue/` **in the Manager's order** (its place in `research/topics.yaml`, top first; the idle topic last)
-   → `opencode run -m opencode/big-pickle`, told to read `researcher.md`, `known.md` and `brief/` and write
-   `results/<id>.md`. **One model: Big Pickle** (owner, 2026-10-07: no switching between models). **At most an
+   → `opencode run -m opencode/big-pickle`, told to read `researcher.md` and `brief/`, write
+   `results/<id>.md` and each draft file, and check the drafts with `tools/check_draft.py`. **One model: Big Pickle** (owner, 2026-10-07: no switching between models). **At most an
    hour per attempt** (a topic once cycled 12 h through the free models). **The first failed hour resets it**
    (owner, 2026-10-07): the runner exits, Docker restarts the container with a fresh OpenCode, and the same topic
    runs again; its second failed hour → `failed/` (the Manager splits it into smaller topics, a new id each).
@@ -35,20 +38,43 @@ For the Manager and every agent session the WebHarvester is a **black box**: nev
 2. **The research worker** (every 30 s, research ON or OFF; `research/harvester.py`): the `paused` flag (set
    while research is asleep, removed on waking), new topics → `queue/`
    (each file carries its place in the list; a waiting topic's place is updated when the list is reordered),
-   finished results → `research/inbox/free/` (with the **draft check**: every `# formations/<id>.yaml` or
-   `# strategies/<family>/vN.tsf.yaml` block run through our validator, appended as `## TradeLab draft check`),
-   `brief/` (refreshed), `known.md` (our strategies, formations, archived ones, leads
-   and drops: what the agents skip), `results/HARVESTER.md`. The Lab publishes `research/inbox/` with its
+   finished results → `research/inbox/free/`, and **their drafts into the library** (owner, 2026-10-09; T-64,
+   `research/intake.py`): every linked draft file (and every `# formations/<id>.yaml` or
+   `# strategies/<family>/vN.tsf.yaml` block) is refused when over 20 KB, not YAML, with a `python:` block or a bad
+   name; a duplicate when its rules (a fingerprint, not the name) match a file we have or archived or an earlier
+   draft, its title was dropped (research/dropped.jsonl), or failed.md names it; invalid on our validator's errors;
+   otherwise **imported**: stamped (`meta.source: <topic>#<item>`, `author: webharvester`, `lineage.origin:
+   harvester`; a formation's `source.harvest`), `h_<name>` on a clash, written to `strategies/<name>/v1.tsf.yaml`
+   (+ `{enabled: false}  # harvested <topic> <date>` in control/portfolio.yaml) or `formations/<id>.yaml`
+   (`status: untested`). The backfill runs them behind the Inventor's and the Manager's new versions; while the
+   research queue holds 12 h or more (data/research/status.json) drafts wait in data/research/intake/ and are
+   taken later. The inbox file gets a `## TradeLab import` section; the draft files leave WebHarvester (its git
+   keeps them); results/HARVESTER.md lists the latest under **Imports**,
+   `brief/` (refreshed: how.md, known.md, costs.md; the sources each result named and the sites it found
+   blocked are kept in data/research/harvester.json for known.md), `results/HARVESTER.md`. The Lab publishes `research/inbox/` with its
    reports, so a cloud Manager sees the results too.
 2b. **The idle topic** (owner, 2026-10-07): with nothing waiting in the queue and no agent running, the sync queues
    `explore-<date>-<time>` at most every 10 minutes, always the same topic: "Search for the strategies we haven't
-   tested yet: search in a random direction, search random sources" (the agent picks both; it skips known.md and
-   failed.md). The free agents never idle; HARVESTER.md lists the latest five.
+   tested yet: search in a random direction, search random sources" (the agent picks both; it skips what brief/known.md
+   lists). The free agents never idle; HARVESTER.md lists the latest five.
 3. **The Manager** reviews each result like any inbox file (CLAUDE.md task B, MANAGER.md task 4: keep / merge /
-   drop; a valid draft is reviewed against the item's rules, then kept: nothing enters testing without the
-   Manager),
+   drop; an imported draft only once it survives its tests: then it checks the file codes the item's rules),
    deletes it, and removes the topic from `research/topics.yaml`. A topic runs once; to run it again, give
    it a new id.
+
+## The one-time converter (owner, 2026-10-09)
+
+The reports that waited in research/inbox/free/ before T-64 carry their STRATEGY and FORMATION items as text. A
+one-time support agent turns them into draft files, so nobody does it by hand (`research/convert.py`):
+
+1. `tradelab research harvester convert` (on the Lab): one job `WebHarvester/convert/<id>.md` per waiting report
+   with a STRATEGY or FORMATION item (the report and the instructions; broker or tool reports get none).
+2. `docker compose run --rm harvester python -m tradelab.research.convert /work`: a second agent in the
+   harvester's image and mounts (as isolated as the harvester), one job at a time, no web search, at most 45
+   minutes a job and one retry; it writes the drafts, checks them with `tools/check_draft.py` and lists them in
+   `results/convert-<id>.md`, then exits when no job is left.
+3. The sync imports them like any draft (the source `<id>#<item>`) and appends the `## TradeLab import` section to
+   the **original** inbox file, which stays whole. results/HARVESTER.md shows the jobs still waiting.
 
 ## Safety
 
@@ -74,6 +100,7 @@ see **only what we copy for them**, never a path into TradeLab:
 tradelab research harvester status        the agent, the queue, each topic's state
 tradelab research harvester sync          the Lab's half once (the worker does it every 30 s)
 tradelab research harvester check <file> an inbox file's draft blocks validated by hand
+python -m tradelab.research.draftcheck <files>   the agents' own check (run from WebHarvester/: tools/check_draft.py)
 docker compose restart harvester          the agents' runner picks up new code (it doesn't restart by itself)
 docker compose up -d harvester            start the agents (docker compose logs -f harvester)
 ```

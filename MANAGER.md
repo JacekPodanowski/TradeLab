@@ -153,16 +153,23 @@ The check ends the run showing nothing to move.
 
 ## Task 4 · The free agents' research → formations and strategies
 
-The free agents often attach a **draft formation or strategy block** to an item. Python runs each through our
-validator before you read the file: the **TradeLab draft check** section at its end. An older file without it:
-`tradelab research harvester check <file>`. The agents don't invent data (owner, 2026-10-06): judge each item on
-its rules and evidence, no source checks.
+The free agents write a STRATEGY or FORMATION item as its own **draft file**, and **the Lab imports it by itself**
+(owner, 2026-10-09; T-64, docs/FREE_RESEARCH.md): validated, renamed `h_<name>` on a clash, into `strategies/` (+ a
+`{enabled: false}  # harvested ...` line) or `formations/`, then backfilled or studied like anything else; what fails
+is archived by the Lab. The **TradeLab import** section at the end of the inbox file says what happened to each draft
+(imported, invalid, duplicate, refused, waiting); research/intake.jsonl and results/HARVESTER.md → Imports keep the
+list. **You don't review an imported draft until it survives** (profitable in every backfill period, so its placebo
+and stress run by themselves; a formation `confirmed` or an edge): then check it codes the item's **Rules** (below).
+An older file with a draft check instead: `tradelab research harvester check <file>`. The agents don't invent data
+(owner, 2026-10-06): judge each item on its rules and evidence, no source checks.
 
 For each `research/inbox/free/<id>.md`, decide every item (CLAUDE.md task B):
 
 | The item | Do |
 |---|---|
-| a **valid** draft | "Valid" only means it compiles. **Review it before it goes in:** (1) does `detect` / the entry code the item's **Rules** as written (the right side, level, session and timeframe, not a looser or different idea)? (2) symbols and timeframes where the source saw it, and a claim (`direction`, `move_atr`, horizon) that matches the source's; (3) not in failed.md under another name; (4) a target well above the round trip (brief costs). Fix what is off, then **keep:** `formations/<id>.yaml` (`status: untested`) or `strategies/<family>/v1.tsf.yaml` (+ portfolio.yaml `{enabled: false}  # under test`), `tradelab validate`. Can't tell whether it matches the source → write it yourself from the Rules, or drop it |
+| an **imported** draft | Nothing now: the Lab tests it. **Once it survives** (above; results/SINCE.md lists it), review it before anything goes further: (1)-(4) below; coded wrong → a fixed v2 (or archive it with "coded wrong", not a failed.md line) |
+| an invalid draft, or one refused | As "no draft" below; a `duplicate` needs nothing |
+| a **valid** draft that wasn't imported (an older file's draft check) | "Valid" only means it compiles. **Review it before it goes in:** (1) does `detect` / the entry code the item's **Rules** as written (the right side, level, session and timeframe, not a looser or different idea)? (2) symbols and timeframes where the source saw it, and a claim (`direction`, `move_atr`, horizon) that matches the source's; (3) not in failed.md under another name; (4) a target well above the round trip (brief costs). Fix what is off, then **keep:** `formations/<id>.yaml` (`status: untested`) or `strategies/<family>/v1.tsf.yaml` (+ portfolio.yaml `{enabled: false}  # under test`), `tradelab validate`. Can't tell whether it matches the source → write it yourself from the Rules, or drop it |
 | no draft, or an invalid one | **Keep** if its rules are exact: write the formation (a claim: "after X, price moves Y within Z") or the strategy yourself, from the closest existing file; validate. A RULE: into `knowledge/under_test.md` with its test. Not exact enough → drop |
 | a NOT-TO-TRADE item | one line in knowledge/failed.md (a claim the web already disproved), or drop it if we hold it already |
 | a repo answer (`repo-*`) | research/REPOS.md: its state; a `take` → PLAN.md → For the Inventor (it builds tools) |

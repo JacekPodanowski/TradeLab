@@ -381,13 +381,24 @@ class Backfill:
         return out
 
     def note_new_versions(self, cells: list[Cell]) -> None:
+        """A new version jumps the queue (every waiting cell of it first), except a free agent's imported draft
+        (`lineage.origin: harvester`, T-64): it waits behind the Inventor's and the Manager's work."""
         rows = list(dict.fromkeys(c.row for c in cells))
+        paths = {c.row: c.path for c in cells}
         known = self.state.get("known") or []
         if known:
             for r in rows:
-                if r not in known and r not in self.state["priority"]:
+                if r not in known and r not in self.state["priority"] and not self._harvested(paths[r]):
                     self.state["priority"].append(r)
         self.state["known"] = rows
+
+    def _harvested(self, path: str) -> bool:
+        try:
+            doc = yaml.safe_load((self.root / path).read_text(encoding="utf-8")) or {}
+        except (OSError, yaml.YAMLError):
+            return False
+        lin = ((doc.get("meta") or {}).get("lineage") or {}) if isinstance(doc, dict) else {}
+        return isinstance(lin, dict) and lin.get("origin") == "harvester"
 
     def prioritize(self, row: str) -> None:
         pr = [r for r in self.state["priority"] if r != row]

@@ -16,14 +16,16 @@ Two halves:
                         running one; that topic stays first in the queue, nothing counted. Stdlib only.
 - sync(root, work)     the Lab's half (the research worker, every tick): the Manager's research/topics.yaml ->
                         queue/<id>.md for each topic not yet run; results/<id>.md -> research/inbox/free/<id>.md,
-                        then deleted from WebHarvester; known.md (what we have, so the agents skip it);
-                        brief/ (the only TradeLab files the agents see, as copies: the result format, failed.md,
-                        our costs, the engine's vocabulary; never the compendium, strategies or results); a draft check under
-                        each collected result (its formation/strategy blocks validated); results/HARVESTER.md
-                        (the state); the `paused` flag while research is asleep. The
-                        Manager reviews the inbox as before. For the panel's WebHarvester page it also writes
-                        data/research/harvester_status.json (the runner's state, TradeLab's side) and keeps each
-                        result's items in data/research/harvester.json, so they stay after the inbox is reviewed.
+                        then deleted from WebHarvester; brief/ (the only TradeLab files the agents see, three of
+                        them since T-67: how.md the format, vocabulary and examples; known.md what to skip, with
+                        their failed drafts and the sources already used; costs.md; never the compendium, strategies
+                        that work or results); the result's draft files and blocks imported into the library
+                        (research/intake.py, T-64: the Lab tests them itself; a `## TradeLab import` section under
+                        the result); results/HARVESTER.md (the state, the latest imports); the `paused` flag while
+                        research is asleep. The Manager reviews the inbox as before, an imported draft once it
+                        survives. For the panel's WebHarvester page it also writes data/research/harvester_status.json
+                        (the runner's state, TradeLab's side) and keeps each result's items and sources in
+                        data/research/harvester.json, so they stay after the inbox is reviewed.
 """
 from __future__ import annotations
 
@@ -54,11 +56,14 @@ ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{1,79}$")
 PAUSED = "paused"                # the flag file: research is asleep, no agent runs
 POLL_S = 5                       # a running agent looks for the flag this often
 
-PROMPT = ("Read researcher.md in this folder and follow it exactly. Also read known.md (what we already have) and "
-          "brief/ (what TradeLab expects: the result format, the failed list, our costs and our engine's vocabulary). "
-          "Your topic is in queue/{id}.md. Write your result to results/{id}.md (that exact name), then stop.")
+PROMPT = ("Read researcher.md in this folder and follow it exactly. Before searching read brief/known.md (what TradeLab "
+          "has, what failed, how your earlier drafts did, the sources already used) and brief/how.md (the result "
+          "format, the draft files, our engine's vocabulary); brief/costs.md has our costs. Your topic is in "
+          "queue/{id}.md. Write your result to results/{id}.md (that exact name) and each draft file as brief/how.md "
+          "says, check them with tools/check_draft.py, then stop.")
 BRIEF = "brief"                  # WebHarvester/brief/: copies the Lab writes, the only TradeLab files the agents see
 DRAFT_HEAD = "## TradeLab draft check"
+CONVERT = "convert-"             # research/convert.py's results: an older report's items as draft files
 
 
 def now_iso() -> str:
@@ -302,9 +307,36 @@ def _symbols(root: Path) -> list[str]:
         return ["XAUUSD", "NAS100", "EURUSD", "GBPUSD", "USDJPY", "BTCUSD", "XTIUSD"]
 
 
-def _known_md(root: Path) -> str:
-    """What we already have or dropped: the agents skip it (names only, nothing private)."""
+KNOWN_CAPS = {"drafts": 40, "failed": 120, "leads": 60, "sources": 60, "blocked": 30}   # ~300 lines at most
+URL = re.compile(r"https?://[^\s)>\]|`'\"]+")
+
+
+def sources_of(text: str) -> dict:
+    """The URLs a result's **Source:** lines name and the sites its Searched line says were blocked or empty."""
+    urls = []
+    for ln in text.splitlines():
+        if ln.lstrip().startswith("**Source:**"):
+            urls += [u.rstrip(".,;:") for u in URL.findall(ln)]
+    blocked = []
+    for ln in text.splitlines():
+        m = re.search(r"Blocked or empty sites:\s*(.+)$", ln)
+        if m and m[1].strip().lower().strip(".") not in ("none", "-", "n/a", "<list>"):
+            blocked += [b.strip(" .") for b in re.split(r"[;,]", m[1]) if b.strip(" .")]
+    return {"sources": list(dict.fromkeys(urls)), "blocked": list(dict.fromkeys(blocked))}
+
+
+def _site(url: str) -> str:
+    m = re.match(r"https?://(?:www\.)?([^/]+)", url)
+    return m[1] if m else url
+
+
+def _known_md(root: Path, ledger: dict | None = None) -> str:
+    """brief/known.md, the one file of what to skip (owner, 2026-10-09: "clean it up so they don't have to read so
+    many files"): the agents' own failed drafts, failed.md's lines, our names, leads seen or dropped, and the
+    sources and blocked sites earlier results used. Names and failed numbers only, nothing that works for us."""
+    from . import intake
     root = Path(root)
+    ledger = ledger or {}
     fam = sorted(d.name for d in (root / "strategies").iterdir() if d.is_dir() and not d.name.startswith("_")
                  and d.name != "archive") if (root / "strategies").is_dir() else []
     arch = sorted(d.name for d in (root / "strategies" / "archive").iterdir() if d.is_dir()) \
@@ -319,24 +351,43 @@ def _known_md(root: Path) -> str:
                 titles.append(json.loads(line).get("title", ""))
             except ValueError:
                 pass
-    out = ["# What TradeLab already has (skip these unless you bring new evidence)", "",
+    caps = KNOWN_CAPS
+    drafts = [r for r in intake.latest(root).values() if r.get("state") == "archived"][::-1][:caps["drafts"]]
+    failed_p = root / "knowledge" / "failed.md"
+    failed = [ln.strip() for ln in (failed_p.read_text(encoding="utf-8").splitlines() if failed_p.exists() else [])
+              if ln.startswith("- ")][::-1][:caps["failed"]]
+    titles = [t for t in titles if t][::-1][:caps["leads"]]
+    by_site: dict[str, list[str]] = {}
+    blocked: list[str] = []
+    for tid in sorted(ledger, key=lambda k: ledger[k].get("at", ""), reverse=True):
+        for u in ledger[tid].get("sources") or []:
+            by_site.setdefault(_site(u), []).append(u)
+        blocked += ledger[tid].get("blocked") or []
+    sites = list(by_site.items())[:caps["sources"]]
+    blocked = list(dict.fromkeys(blocked))[:caps["blocked"]]
+    out = ["# What TradeLab already knows: skip it unless you bring new evidence", "",
            f"Our symbols: {' '.join(_symbols(root))} (CFDs: spread, commission, slippage, swaps).", "",
-           "## Strategies we test now", ", ".join(fam), "", "## Strategies that failed (archived)", ", ".join(arch), "",
-           "## Formations we test now", ", ".join(forms), "", "## Formations that failed (archived)", ", ".join(farch), "",
-           "## Leads already seen or dropped"] + [f"- {t}" for t in titles if t]
+           "## Your drafts that failed our tests (newest first)", "",
+           *([f"- `{r['name']}` (from {r.get('source', '?')}): {r.get('why') or 'archived'}" for r in drafts]
+             or ["- none yet"]), "",
+           "## Ideas that failed (newest first)", "", *(failed or ["- none yet"]), "",
+           "## Names we use (a draft with one of them is renamed)", "",
+           f"- strategies: {', '.join(fam + arch) or '-'}", f"- formations: {', '.join(forms + farch) or '-'}", "",
+           "## Leads already seen or dropped (newest first)", "", *([f"- {t}" for t in titles] or ["- none yet"]), "",
+           "## Sources already used (newest first, by site): find new ones", "",
+           *([f"- {site}: {', '.join(dict.fromkeys(urls))[:400]}" for site, urls in sites] or ["- none yet"]), "",
+           "## Sites that were blocked or empty", "", *([f"- {b}" for b in blocked] or ["- none yet"])]
     return "\n".join(out) + "\n"
 
 
-def _brief_files(root: Path) -> dict[str, str]:
+def _brief_files(root: Path, ledger: dict | None = None) -> dict[str, str]:
     """WebHarvester/brief/: what the agents may see of TradeLab, as copies (the free models' providers may train
-    on what they read, owner 2026-10-06). Exactly: research/brief/* (the format and generic examples), the failed
-    list, our cost table and the engine's vocabulary. Never the compendium, under_test, strategies or results."""
+    on what they read, owner 2026-10-06), in three files (owner, 2026-10-09: fewer files to read): how.md (the
+    format from research/brief/, the engine's vocabulary, the generic examples), known.md (what to skip, _known_md)
+    and costs.md. Never the compendium, under_test, strategies that work or results."""
     root = Path(root)
-    out = {p.name: p.read_text(encoding="utf-8") for p in sorted((root / "research" / "brief").glob("*"))
-           if p.is_file() and p.name != "README.md"}
-    failed = root / "knowledge" / "failed.md"
-    if failed.exists():
-        out["failed.md"] = failed.read_text(encoding="utf-8")
+    src = root / "research" / "brief"
+    out = {"known.md": _known_md(root, ledger)}
     try:
         import yaml
         costs = (yaml.safe_load((root / "config" / "costs.yaml").read_text(encoding="utf-8")) or {}).get("symbols") or {}
@@ -357,9 +408,9 @@ def _brief_files(root: Path) -> dict[str, str]:
     try:
         from ..strategy.expr import FUNCS
         from ..strategy.indicators import LIBRARY
-        out["vocabulary.md"] = "\n".join([
-            "# What TradeLab's strategy engine can express", "",
-            "A draft strategy or formation (format.md) may use only these. Anything else needs new code: write it "
+        vocab = "\n".join([
+            "## The vocabulary: what TradeLab's strategy engine can express", "",
+            "A draft strategy or formation may use only these. Anything else needs new code: write it "
             "as rules in words instead, and say what is missing.", "",
             "**Indicators** (`name: {fn: <fn>, <args>}`, outputs as `name.<output>`; `tf: H4` reads a higher timeframe):", "",
             *[f"- `{k}` → {', '.join(v[1])}" for k, v in LIBRARY.items()], "",
@@ -367,15 +418,22 @@ def _brief_files(root: Path) -> dict[str, str]:
             "**Bars:** `open high low close` (bid), `x[1]` = one bar back, `x@H4` = the H4 value. Timeframes M1 to H4 trade; "
             "D1 is context. Sessions in any timezone (`session.timezone`)."]) + "\n"
     except ImportError:
-        pass
+        vocab = ""
+    parts = [(src / "format.md").read_text(encoding="utf-8") if (src / "format.md").exists() else "", vocab]
+    for name, title in (("strategy_example.tsf.yaml", "A strategy draft (the shape to copy)"),
+                        ("formation_example.yaml", "A formation draft (the shape to copy)")):
+        if (src / name).exists():
+            parts.append(f"## {title}\n\n```yaml\n{(src / name).read_text(encoding='utf-8').rstrip()}\n```\n")
+    out["how.md"] = "\n".join(p.rstrip() + "\n" for p in parts if p)
     return out
 
 
-def write_brief(root: Path, work: Path) -> None:
+def write_brief(root: Path, work: Path, ledger: dict | None = None) -> None:
     """Refresh WebHarvester/brief/ (only changed files are written; files no longer listed are removed)."""
     d = Path(work) / BRIEF
     d.mkdir(exist_ok=True)
-    files = _brief_files(root)
+    (Path(work) / "known.md").unlink(missing_ok=True)   # moved into brief/ (T-67)
+    files = _brief_files(root, ledger)
     for name, text in files.items():
         _write_if_changed(d / name, text)
     for p in d.iterdir():
@@ -449,7 +507,7 @@ def check_drafts(text: str, root: Path) -> str:
 EXPLORE_EVERY = timedelta(minutes=10)
 EXPLORE_SEARCHES = 15
 IDLE_TOPIC = ("Search for the strategies we haven't tested yet: search in a random direction, search random "
-              "sources. Skip everything in known.md and brief/failed.md.")
+              "sources. Skip everything in brief/known.md.")
 
 
 def _explore(root: Path, work: Path, st: dict, ledger: dict, now: datetime | None = None) -> str | None:
@@ -491,7 +549,7 @@ def _write_if_changed(p: Path, text: str) -> None:
 
 
 def sync(root: Path, work: Path | None = None, data: Path | None = None, paused: str | None = None) -> dict:
-    """Topics -> queue, results -> research/inbox/free/, known.md, results/HARVESTER.md, and the `paused` flag
+    """Topics -> queue, results -> research/inbox/free/ (their drafts imported), brief/, results/HARVESTER.md, and the `paused` flag
     (`paused` = why research is asleep; None removes it). Returns a summary."""
     root = Path(root)
     work = Path(work) if work else harvester_dir(root)
@@ -514,22 +572,51 @@ def sync(root: Path, work: Path | None = None, data: Path | None = None, paused:
     inbox = root / "research" / "inbox" / "free"
     collected = []
     st = read_state(work)
+    from . import intake
+    data_dir = Path(data or root / "data")
+    try:
+        intake.take_waiting(root, data_dir)              # drafts held while the Lab was busy
+    except Exception as e:                               # noqa: BLE001  the sync goes on
+        log.warning("harvester: waiting drafts: %s", e)
     for r in sorted((work / "results").glob("*.md")):
         tid = r.stem
-        if r.stat().st_size < MIN_RESULT_BYTES or time.time() - r.stat().st_mtime < 30 or st.get("running") == tid:
+        converted = tid.startswith(CONVERT)             # the one-time converter's answer (research/convert.py)
+        if r.stat().st_size < (40 if converted else MIN_RESULT_BYTES) or time.time() - r.stat().st_mtime < 30 \
+                or st.get("running") == tid:
             continue                                     # still being written, or its agent still runs
         inbox.mkdir(parents=True, exist_ok=True)
+        if converted:                                    # its drafts imported; the import lines go under the
+            orig = tid[len(CONVERT):]                    # original report, which stays whole
+            text = r.read_text(encoding="utf-8", errors="replace")
+            try:
+                sect = intake.section(intake.take(root, work, orig, text, data_dir))
+            except Exception as e:                       # noqa: BLE001  the sync goes on
+                sect = ""
+                log.warning("harvester: importing the converted drafts of %s failed: %s", orig, e)
+            target = inbox / f"{orig}.md"
+            if target.exists():
+                if sect:
+                    target.write_text(target.read_text(encoding="utf-8", errors="replace").rstrip() + "\n\n" + sect,
+                                      encoding="utf-8")
+            else:
+                (inbox / f"{tid}.md").write_text(text.rstrip() + ("\n\n" + sect if sect else "\n"), encoding="utf-8")
+            ledger[tid] = {"status": "collected", "at": now_iso(), "converted": orig}
+            r.unlink()
+            collected.append(tid)
+            continue
         shutil.copyfile(r, inbox / f"{tid}.md")
         try:
-            drafts = check_drafts(r.read_text(encoding="utf-8", errors="replace"), root)
+            drafts = intake.section(intake.take(root, work, tid, r.read_text(encoding="utf-8", errors="replace"),
+                                                data_dir))
         except Exception as e:                           # noqa: BLE001  the result arrives anyway
             drafts = ""
-            log.warning("harvester: draft check of %s failed: %s", tid, e)
+            log.warning("harvester: importing the drafts of %s failed: %s", tid, e)
         if drafts:
             p = inbox / f"{tid}.md"
             p.write_text(p.read_text(encoding="utf-8", errors="replace").rstrip() + "\n\n" + drafts, encoding="utf-8")
         s = (st.get("topics") or {}).get(tid, {})
-        ledger[tid] = {"status": "collected", "at": now_iso(), **digest(r.read_text(encoding="utf-8", errors="replace")),
+        text = r.read_text(encoding="utf-8", errors="replace")
+        ledger[tid] = {"status": "collected", "at": now_iso(), **digest(text), **sources_of(text),
                        **{k: s[k] for k in ("searches", "budget", "model") if s.get(k) is not None}}
         r.unlink()
         collected.append(tid)
@@ -553,11 +640,11 @@ def sync(root: Path, work: Path | None = None, data: Path | None = None, paused:
     explored = _explore(root, work, st, ledger)
     if explored:
         queued.append(explored)
-    _write_if_changed(work / "known.md", _known_md(root))
-    write_brief(root, work)
+    write_brief(root, work, ledger)
     ledger_p.parent.mkdir(parents=True, exist_ok=True)
     ledger_p.write_text(json.dumps(ledger, indent=1), encoding="utf-8")
-    _write_if_changed(root / "results" / "HARVESTER.md", report(topics, ledger, st))
+    converting = sorted(p.stem for p in (work / "convert").glob("*.md")) if (work / "convert").is_dir() else []
+    _write_if_changed(root / "results" / "HARVESTER.md", report(topics, ledger, st, intake.report_rows(root), converting))
     snap = {"at": now_iso(), "running": st.get("running"), "started": st.get("started"),
             "limited_until": st.get("limited_until"), "paused": paused or None,
             "waiting": sorted(p.stem for p in (work / "queue").glob("*.md")),
@@ -567,7 +654,8 @@ def sync(root: Path, work: Path | None = None, data: Path | None = None, paused:
     return {"ok": True, "collected": collected, "queued": queued}
 
 
-def report(topics: list[dict], ledger: dict, st: dict) -> str:
+def report(topics: list[dict], ledger: dict, st: dict, imports: list[str] | None = None,
+           converting: list[str] | None = None) -> str:
     agent = "idle"
     if st.get("running"):
         agent = f"running `{st['running']}` since {st.get('started', '?')}"
@@ -595,7 +683,13 @@ def report(topics: list[dict], ledger: dict, st: dict) -> str:
         "The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). "
         "Results land in research/inbox/free/ for the Manager to review.", "",
         f"**Agent:** {agent}", "",
-        "| topic | state |", "|---|---|", *(rows or ["| - | no topics in research/topics.yaml |"]), ""])
+        *([f"**One-time converter:** {len(converting)} older report(s) waiting to become draft files "
+           f"(research/convert.py): {', '.join(converting)}", ""] if converting else []),
+        "| topic | state |", "|---|---|", *(rows or ["| - | no topics in research/topics.yaml |"]), "",
+        *(["## Imports", "",
+           "The agents' drafts the Lab took into the library (research/intake.py, research/intake.jsonl): testing = in "
+           "the backfill or the Formationer; the Manager reviews one only once it survives.", "",
+           "| date | file | from | state |", "|---|---|---|---|", *imports, ""] if imports else [])])
 
 
 if __name__ == "__main__":                              # the harvester service: python -m tradelab.research.harvester /work

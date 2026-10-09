@@ -1,0 +1,85 @@
+"""The one-time converter (research/convert.py): waiting reports -> jobs -> draft files -> imported under the original."""
+import json
+import os
+import shutil
+import time
+from pathlib import Path
+
+import yaml
+
+from tradelab.research import convert as C
+from tradelab.research import harvester as hv
+
+ROOT = Path(__file__).resolve().parents[2]
+STRATEGY = (ROOT / "research" / "brief" / "strategy_example.tsf.yaml").read_text(encoding="utf-8")
+
+
+def _repo(tmp_path):
+    root, work = tmp_path / "TradeLab", tmp_path / "WebHarvester"
+    shutil.copytree(ROOT / "config", root / "config")
+    shutil.copytree(ROOT / "control", root / "control")
+    for d in ("research/inbox/free", "results", "formations", "strategies", "knowledge"):
+        (root / d).mkdir(parents=True, exist_ok=True)
+    (root / "research" / "topics.yaml").write_text("topics: []\n")
+    inbox = root / "research" / "inbox" / "free"
+    (inbox / "gold-ideas.md").write_text(
+        "# gold-ideas\nSearched: x.\n\n## 1 · STRATEGY · Gold channel break\n**Rules:** 30-bar channel\n"
+        "## 2 · LEAD · Something\n\n## TradeLab draft check\n\n- old lines\n", encoding="utf-8")
+    (inbox / "broker-costs.md").write_text("# broker-costs\n## 1 · RULE · IC is cheap\n", encoding="utf-8")
+    work.mkdir()
+    (work / "researcher.md").write_text("instructions")
+    return root, work
+
+
+def test_prepare_queues_only_reports_with_strategies_or_formations(tmp_path):
+    root, work = _repo(tmp_path)
+    r = C.prepare(root, work, root / "data")
+    assert r["queued"] == ["gold-ideas"] and "broker-costs" in r["skipped"]
+    job = (work / "convert" / "gold-ideas.md").read_text(encoding="utf-8")
+    assert "Gold channel break" in job and "results/convert-gold-ideas.md" in job and "Do not search the web" in job
+    assert "old lines" not in job                                     # TradeLab's own sections cut off
+    assert C.prepare(root, work, root / "data")["queued"] == []        # once
+
+
+def test_the_agent_works_through_the_jobs_then_exits(tmp_path, monkeypatch):
+    _, work = _repo(tmp_path)
+    (work / "convert").mkdir()
+    for tid in ("a-topic", "b-topic"):
+        (work / "convert" / f"{tid}.md").write_text("job")
+    calls = []
+
+    def agent(cmd, w, limit):
+        tid = cmd[-1].split("convert/")[1].split(".md")[0]
+        calls.append(tid)
+        if tid == "a-topic":
+            (w / "results" / f"convert-{tid}.md").write_text("# convert-a-topic\n## 1 · STRATEGY · x\nNo file: vague\n")
+        return ""
+    monkeypatch.setattr(hv, "_agent", agent)
+    monkeypatch.setattr(C.time, "sleep", lambda s: None)
+    out = C.run(work)
+    assert out == {"done": ["a-topic"], "failed": ["b-topic"]} and calls == ["a-topic", "b-topic", "b-topic"]
+    assert not list((work / "convert").glob("*.md")) and (work / "convert" / "failed" / "b-topic.md").exists()
+
+
+def test_the_sync_imports_a_converted_report_under_the_original(tmp_path):
+    root, work = _repo(tmp_path)
+    (work / "results").mkdir()
+    d = yaml.safe_load(STRATEGY)
+    d["meta"]["id"] = "gold_channel_break"
+    d["params"]["channel"] = 30
+    p = work / "strategies" / "gold_channel_break" / "v1.tsf.yaml"
+    p.parent.mkdir(parents=True)
+    p.write_text(yaml.safe_dump(d), encoding="utf-8")
+    res = work / "results" / "convert-gold-ideas.md"
+    res.write_text("# convert-gold-ideas\n## 1 · STRATEGY · Gold channel break\n**File:** strategies/gold_channel_break/v1.tsf.yaml\n",
+                   encoding="utf-8")
+    os.utime(res, (time.time() - 60, time.time() - 60))
+    assert hv.sync(root, work, root / "data")["collected"] == ["convert-gold-ideas"]
+    inbox = root / "research" / "inbox" / "free"
+    orig = (inbox / "gold-ideas.md").read_text(encoding="utf-8")
+    assert orig.startswith("# gold-ideas") and "## TradeLab import" in orig and "gold_channel_break" in orig
+    assert not (inbox / "convert-gold-ideas.md").exists() and not res.exists()
+    assert (root / "strategies" / "gold_channel_break" / "v1.tsf.yaml").exists()
+    row = json.loads((root / "research" / "intake.jsonl").read_text().splitlines()[-1])
+    assert row["source"] == "gold-ideas#1" and row["state"] == "imported"
+    assert C.prepare(root, work, root / "data")["queued"] == []        # converted: not queued again
