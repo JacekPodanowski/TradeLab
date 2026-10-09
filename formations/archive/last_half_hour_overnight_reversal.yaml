@@ -41,4 +41,26 @@ claim:
   horizon_bars: 16
   direction: against
   move_atr: 1.0
-status: untested
+status: rejected
+results:
+  tested: '2026-10-09'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 4876
+  excess_r: -0.011
+  ci: [-0.041, 0.019]
+  p: 0.53168
+  q: 0.8732
+  hit: 0.451
+  baseline_hit: 0.463
+  backtest:
+    trades: 4878
+    e_r: -0.214
+    ci: [-0.243, -0.186]
+    pf: 0.63
+    total_r: -1045.6
+    cost_atr: 0.2
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.01 R, 90% CI top +0.02 < 0.1; as a trade -0.21R after costs on 4878'
+  report: results/formations/last_half_hour_overnight_reversal.md

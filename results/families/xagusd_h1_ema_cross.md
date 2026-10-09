@@ -18,7 +18,7 @@
 
 ## BACKTESTS (backfill, iid CI)
 |variant|track|period|N|E|CI|PF|v|
-|xagusd_h1_ema_cross@v1|XAGUSD@H1|1Y|14|+0.24|-0.42..+0.89|1.5|n<100|
-|xagusd_h1_ema_cross@v1|XAGUSD@H1|3Y|14|+0.24|-0.42..+0.89|1.5|n<100|
-|xagusd_h1_ema_cross@v1|XAGUSD@H1|5Y|14|+0.24|-0.42..+0.89|1.5|n<100|
-|xagusd_h1_ema_cross@v1|XAGUSD@H1|10Y|16|+0.21|-0.38..+0.80|1.5|n<100|
+|xagusd_h1_ema_cross@v1|XAGUSD@H1|1Y|14|+0.24|-0.41..+0.90|1.5|n<100|
+|xagusd_h1_ema_cross@v1|XAGUSD@H1|3Y|14|+0.24|-0.41..+0.90|1.5|n<100|
+|xagusd_h1_ema_cross@v1|XAGUSD@H1|5Y|14|+0.24|-0.41..+0.90|1.5|n<100|
+|xagusd_h1_ema_cross@v1|XAGUSD@H1|10Y|16|+0.22|-0.38..+0.81|1.5|n<100|

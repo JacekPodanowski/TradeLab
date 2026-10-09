@@ -34,4 +34,26 @@ claim: {horizon: 1d, direction: with, move_atr: 1.0}
 evolution:
   tune:
     tol: {role: entry, min: 0.25, max: 1.0, step: 0.25}
-status: untested
+status: rejected
+results:
+  tested: '2026-10-09'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 1298
+  excess_r: 0.015
+  ci: [-0.033, 0.064]
+  p: 0.60538
+  q: 0.9098
+  hit: 0.505
+  baseline_hit: 0.496
+  backtest:
+    trades: 1303
+    e_r: -0.236
+    ci: [-0.283, -0.19]
+    pf: 0.6
+    total_r: -307.9
+    cost_atr: 0.276
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.02 R, 90% CI top +0.06 < 0.1; as a trade -0.24R after costs on 1303'
+  report: results/formations/cp_symmetrical_triangle_wide.md

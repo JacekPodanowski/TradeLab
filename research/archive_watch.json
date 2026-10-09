@@ -1,6 +1,16 @@
 {
+ "ema200_adx_gold_cross": "2026-10-09",
  "fx_ema_cross_daily_trend": "2026-10-09",
  "ger40_orb": "2026-10-09",
+ "ichimoku_kijun_cross": "2026-10-09",
+ "ichimoku_tk_cloud": "2026-10-09",
+ "nas100_midday_long": "2026-10-09",
  "nas100_orb30_break": "2026-10-09",
+ "opening_range_breakout": "2026-10-09",
+ "opex_week_long": "2026-10-09",
+ "orb_dynamic_range": "2026-10-09",
+ "rsi_trend_pullback": "2026-10-09",
+ "tsmom_12m": "2026-10-09",
+ "xagusd_h1_ema_cross": "2026-10-09",
  "xauusd_asia_drift": "2026-10-09"
 }

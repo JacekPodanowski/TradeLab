@@ -1,0 +1,73 @@
+# Harvested from explore-20261009-1928#2 by the free research agents (2026-10-09); imported untested (T-64).
+formation: '1'
+id: keltner_channel_breakout
+name: Close beyond the Keltner channel continues
+kind: breakout
+source:
+  type: practitioner
+  ref: Backtesting Arena, Keltner Channel Breakout; and Pineify, Keltner Channel MQL5 Indicator
+  link: https://tradingstrategies.work/strategies/keltner-breakout
+  summary: 'A close beyond the Keltner channel (EMA mid +/- an ATR multiple) starts a move in that direction. Pineify reports
+    EURUSD/GBPUSD/USDJPY H1 2021-2025 at 57.8% wins and a 1.33 Sharpe.
+
+    '
+  harvest: explore-20261009-1928#2
+description: 'Price closes beyond the upper Keltner band (EMA + multiplier x ATR) for a long, or below the lower band for
+  a short. The bands use ATR rather than standard deviation, so they widen with real volatility.
+
+  '
+market:
+  symbols:
+  - EURUSD
+  - GBPUSD
+  - USDJPY
+  - XAUUSD
+  - NAS100
+  timeframes:
+  - H1
+  - H4
+session:
+  timezone: UTC
+  windows:
+  - - 00:00
+    - '23:59'
+params:
+  kc_ema: 20
+  kc_mult: 2.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  kc:
+    fn: keltner
+    length: $kc_ema
+    mult: $kc_mult
+detect:
+  long: cross_above(close, kc.upper)
+  short: cross_below(close, kc.lower)
+claim:
+  horizon_bars: 20
+  direction: with
+  move_atr: 1.0
+status: rejected
+results:
+  tested: '2026-10-09'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 9700
+  excess_r: 0.038
+  ci: [0.02, 0.056]
+  p: 0.00058
+  q: 0.0085
+  hit: 0.517
+  baseline_hit: 0.498
+  backtest:
+    trades: 15991
+    e_r: -0.061
+    ci: [-0.076, -0.045]
+    pf: 0.88
+    total_r: -969.7
+    cost_atr: 0.087
+    bracket: not needed
+  why: 'edge +0.04 R (q 0.009) doesn''t pay: -0.06R after costs'
+  report: results/formations/keltner_channel_breakout.md

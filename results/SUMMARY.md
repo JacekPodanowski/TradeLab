@@ -1,4 +1,4 @@
-# SUMMARY 2026-10-09 W41 | DEMO | eq 998,361 (-0.05% 7d, -1,639 since start; base 1,000,000 demo) | open risk 0.00% | up 34.2%
+# SUMMARY 2026-10-09 W41 | DEMO | eq 998,361 (-0.08% 7d, -1,639 since start; base 1,000,000 demo) | open risk 0.00% | up 33.6%
 LEGEND N=trades WR=win% E=avg R/trade CI=90% CI of E, clustered by exit day PF=profit factor DD=max DD in R
        E30=last 30 trades cost=spread+slippage+commission in R ★=champion ◆=challenger ✕=retired v=verdict (FAV/AVOID/OPEN; n<100: none yet)
 
@@ -13,6 +13,13 @@ LEGEND N=trades WR=win% E=avg R/trade CI=90% CI of E, clustered by exit day PF=p
 ## FLAGS
 |code|item|detail|
 |W-SLIP|NAS100|slippage 5.3625 avg (10.7x the cost model)|
+|W-LOWN|index_orb@v1|3 trades in 10 days|
+|W-LOWN|intraday_momentum@v1|4 trades in 10 days|
+|W-LOWN|london_breakout@v1|0 trades in 10 days|
+|W-LOWN|london_breakout_au@v1|0 trades in 10 days|
+|W-LOWN|pdh_pdl_sweep@v1|5 trades in 10 days|
+|W-LOWN|squeeze_breakout@v1|6 trades in 10 days|
+|W-LOWN|vwap_reversion@v1|1 trades in 10 days|
 
 ## COSTS (recorded vs config/costs.yaml, price units; slippage last 30 days)
 |symbol|N|spread|model|x|slip|model|cost R|
@@ -24,39 +31,39 @@ LEGEND N=trades WR=win% E=avg R/trade CI=90% CI of E, clustered by exit day PF=p
 |XAUUSD|10|0.06|0.15|0.4x|-0.288|0.1|0.01|
 |XTIUSD|13|0.02|0.03|0.7x|0.0038462|0.02|0.02|
 
-## BACKTESTS (backfill before the holdout; 756 cells; best 8 / worst 4 by E, N≥30; iid CI)
+## BACKTESTS (backfill before the holdout; 324 cells; best 8 / worst 4 by E, N≥30; iid CI)
 |variant|track|period|N|E|CI|PF|DD|v|
-|d1_breakout_55_h4@v1|BTCUSD@H4|10Y|44|+1.35|-0.64..+3.33|2.7|-11.0|n<100|
-|ichimoku_tk_cloud@v1|XAUUSD@M30|1Y|85|+1.07|+0.19..+1.96|2.3|-18.4|n<100|
-|ichimoku_tk_cloud@v1|XAUUSD@H1|1Y|46|+0.74|-0.05..+1.54|2.0|-7.8|n<100|
-|xauusd_h4_donchian@v1|XAUUSD@H4|1Y|39|+0.69|+0.31..+1.08|2.7|-5.4|n<100|
-|ichimoku_tk_cloud@v1|XAUUSD@M30|3Y|249|+0.64|+0.17..+1.11|1.7|-41.0|FAV|
+|ichimoku_tk_cloud@v1|XAUUSD@M30|1Y|85|+1.08|+0.20..+1.97|2.3|-18.4|n<100|
+|ichimoku_tk_cloud@v1|XAUUSD@H1|1Y|46|+0.75|-0.05..+1.55|2.1|-7.8|n<100|
+|xauusd_h4_donchian@v1|XAUUSD@H4|1Y|39|+0.70|+0.31..+1.08|2.7|-5.4|n<100|
+|ichimoku_tk_cloud@v1|XAUUSD@M30|3Y|249|+0.66|+0.18..+1.13|1.8|-40.8|FAV|
+|xauusd_h4_breakout_ema@v1|XAUUSD@H4|1Y|43|+0.55|+0.18..+0.92|2.3|-6.3|n<100|
 |xauusd_h4_donchian@v1|XAUUSD@H4|3Y|103|+0.51|+0.27..+0.75|2.0|-5.4|FAV|
-|d1_breakout_55_h4@v1|XTIUSD@H4|10Y|36|+0.51|-0.27..+1.28|2.0|-7.3|n<100|
-|d1_breakout_55_h4@v1|ETHUSD@H4|10Y|39|+0.48|-0.83..+1.78|1.6|-18.2|n<100|
-|sr_trend_bounce@v1|BTCUSD@M15|10Y|3465|-0.47|-0.50..-0.44|0.4|-1656.2|AVOID|
-|xagusd_three_high_fade@v1|XAGUSD@H1|10Y|7946|-0.48|-0.49..-0.47|0.1|-3833.1|AVOID|
-|elder_impulse@v1|NAS100@H4|1Y|38|-0.55|-0.82..-0.28|0.3|-22.2|n<100|
-|d1_breakout_55_h4@v1|AUDUSD@H4|5Y|31|-0.58|-0.85..-0.31|0.2|-20.7|n<100|
+|supertrend_ema200_trend@v3|XAUUSD@H1|3Y|75|+0.46|+0.04..+0.87|1.9|-9.5|n<100|
+|supertrend_ema200_trend@v4|XAUUSD@H4|3Y|57|+0.42|+0.02..+0.83|2.1|-6.1|n<100|
+|tsmom_12m@v1|EURUSD@H4|3Y|35|-0.23|-0.46..+0.01|0.5|-8.9|n<100|
+|tsmom_12m@v2|EURUSD@H4|3Y|35|-0.23|-0.46..+0.01|0.5|-8.9|n<100|
+|rsi_trend_pullback@v1|GBPUSD@H1|1Y|57|-0.24|-0.63..+0.16|0.7|-19.1|n<100|
+|ichimoku_tk_cloud@v1|US500@H1|1Y|62|-0.32|-0.72..+0.08|0.6|-28.3|n<100|
 
 ## EVOLUTION 7d
 |when |event    |variant|change|why|
-|10-09|refused|fx_ema_cross_daily_trend@v1|-|no finding: best tp_atr 3.0→2.0: d +0.01R < 0.10 p=0.444 (27 tried in the family)|
-|10-09|refused|nas100_orb30_break@v1|-|no finding: best min_range_atr 0.15→0.4: d +0.10R < 0.10 p=0.0804 (39 tried in the family)|
-|10-09|refused|tsmom_12m@v1|-|no finding: best sl_atr 3.0→2.0: d -0.02R < 0.10 p=0.62 (21 tried in the family)|
-|10-09|refused|xauusd_asia_drift@v1|-|no finding: best sl_atr 3.0→4.0: d +0.02R < 0.10 p=0.124 (15 tried in the family)|
-|10-09|refused|ger40_orb@v1|-|no finding: best min_bar_atr 0.05→0.15: trades 147 of 533 < 60% (28 tried in the family)|
-|10-09|refused|supertrend_ema200_trend@v2|-|no finding: best st_len 10→20: d +0.05R < 0.10 p=0.0424 (38 tried in the family)|
-|10-09|refused|index_orb@v2|-|no finding: best min_bar_atr 0.05→0.2: d +0.08R < 0.10 p=0.354 (81 tried in the family)|
-|10-09|refused|supertrend_ema200_trend@v2|-|no finding: best st_len 10→20: d +0.06R < 0.10 p=0.125 (48 tried in the family)|
-|10-09|refused|supertrend_ema200_trend@v2|-|no finding: best st_mult 3.0→5.0: d +0.04R < 0.10 p=0.361 (58 tried in the family)|
-|10-09|refused|orb_dynamic_range@v1|-|no finding: best rr 2.0→4.0: d +0.04R < 0.10 p=0.0507 (11 tried in the family)|
-|10-09|refused|ichimoku_intraday@v1|-|no finding: best -XAUUSD@M15: d +0.03R < 0.10 p=0.00568 (10 tried in the family)|
-|10-09|refused|nas100_midday_long@v1|-|no finding: best sl_atr 3.0→4.0: d +0.00R < 0.10 p=0.33 (6 tried in the family)|
-|10-09|refused|opening_range_breakout@v1|-|no finding: best target_r 0.5→1.5: d +0.00R < 0.10 p=1 (11 tried in the family)|
-|10-09|refused|ema200_adx_gold_cross@v1|-|no finding: best sl_atr 1.25→1.05: d +0.05R < 0.10 p=0.0228 (28 tried in the family)|
-|10-09|refused|xauusd_h4_donchian@v1|-|no finding: best sl_atr 2.0→2.5: d +0.08R < 0.10 p=0.28 (13 tried in the family)|
-(+58 more → data/evolver/events.jsonl)
+|10-09|refused|xauusd_h4_breakout_ema@v1|-|no finding: best sl_atr 2.0→1.75: d +0.01R < 0.10 p=0.457 (15 tried in the family)|
+|10-09|refused|index_orb@v2|-|no evolution: no step better on train, at full and half steps|
+|10-09|new ◆|supertrend_ema200_trend@v4|sl_atr 5.0→3.0|e4: train +72.8→+124.1R; check +52.7→+98.9R on 471|
+|10-09|refused|xauusd_h4_donchian@v1|-|no evolution: no step better on train, at full and half steps|
+|10-09|refused|xauusd_h4_breakout_ema@v1|-|no evolution: no step better on train, at full and half steps|
+|10-09|refused|w52wh_long@v1|-|no evolution: no step better on train, at full and half steps|
+|10-09|refused|opening_range_breakout@v1|-|no evolution: no step better on train, at full and half steps|
+|10-09|refused|orb_dynamic_range@v1|-|no evolution: no step better on train, at full and half steps|
+|10-09|refused|nas100_orb30_break@v1|-|no evolution holds on check: at least the base's total and R a trade there|
+|10-09|refused|ema200_adx_gold_cross@v1|-|no evolution: no step better on train, at full and half steps|
+|10-09|refused|nas100_midday_long@v1|-|no evolution: no step better on train, at full and half steps|
+|10-09|refused|fx_ema_cross_daily_trend@v1|-|no evolution: no step better on train, at full and half steps|
+|10-09|refused|tsmom_12m@v2|-|no evolution: no step better on train, at full and half steps|
+|10-09|refused|xauusd_asia_drift@v1|-|no evolution: no step better on train, at full and half steps|
+|10-09|refused|rsi_trend_pullback@v1|-|no evolution: no step better on train, at full and half steps|
+(+45 more → data/evolver/events.jsonl)
 
 ## EVIDENCE
 forward outcomes (tier-2 winners on the demo): good 0, bad 0; calibrator last run 2026-10-09T12:22
@@ -73,6 +80,12 @@ forward outcomes (tier-2 winners on the demo): good 0, bad 0; calibrator last ru
 | decide.evolver_oos.oos.min_trade_ratio | 0.6 | - | 0.5 .. 0.9 |
 | decide.evolver_oos.oos.max_dd_worsening | 0.2 | - | 0 .. 0.5 |
 | decide.evolver_oos.folds.k | 2 | - | 2 .. 3 |
+| decide.climb_base.floor.n | 100 | - | 100 .. 1000 |
+| decide.climb_better.climb_better.z | 1 | - | 1 .. 2 |
+| decide.climb_better.climb_better.min_ratio | 0.8 | - | 0.8 .. 0.95 |
+| decide.climb_better.climb_better.max_ratio | 1.25 | - | 1.05 .. 1.25 |
+| decide.climb_better.climb_better.year_share | 0.6 | - | 0.6 .. 0.8 |
+| decide.climb_check.floor.n | 100 | - | 100 .. 1000 |
 | decide.formation.floor.n | 100 | - | 100 .. 1000 |
 | decide.formation.bh.q | 0.1 | - | 0.05 .. 0.2 |
 | commit.promote.floor.n | 100 | - | 100 .. 1000 |
@@ -87,4 +100,4 @@ Held last run:
 - decide.evolver_finding.online_fdr.alpha: 0 forward outcomes since the last move (needs 10)
 
 ## ACCOUNT 7d
-trades 19 | E -0.19 | P/L -321 | best day +0.7R | worst -2.1R | gaps 76 (total 109h47m) | errors 28 (see HEALTH)
+trades 10 | E -0.42 | P/L -411 | best day +0.1R | worst -2.1R | gaps 75 (total 109h46m) | errors 44 (see HEALTH)

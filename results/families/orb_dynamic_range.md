@@ -18,11 +18,11 @@
 
 ## BACKTESTS (backfill, iid CI)
 |variant|track|period|N|E|CI|PF|v|
-|orb_dynamic_range@v1|NAS100@M1|1Y|253|+0.12|-0.01..+0.24|1.2|OPEN|
-|orb_dynamic_range@v1|NAS100@M1|5Y|1272|+0.10|+0.05..+0.16|1.2|FAV|
-|orb_dynamic_range@v1|NAS100@M1|3Y|762|+0.09|+0.01..+0.17|1.2|FAV|
-|orb_dynamic_range@v1|NAS100@M1|10Y|2517|+0.02|-0.02..+0.06|1.0|OPEN|
+|orb_dynamic_range@v1|NAS100@M1|1Y|253|+0.11|-0.02..+0.24|1.2|OPEN|
+|orb_dynamic_range@v1|NAS100@M1|5Y|1272|+0.10|+0.04..+0.16|1.2|FAV|
+|orb_dynamic_range@v1|NAS100@M1|3Y|762|+0.09|+0.01..+0.16|1.2|FAV|
+|orb_dynamic_range@v1|NAS100@M1|10Y|2517|+0.01|-0.03..+0.05|1.0|OPEN|
 |orb_dynamic_range@v1|US500@M1|5Y|1271|0.00|-0.06..+0.06|1.0|OPEN|
-|orb_dynamic_range@v1|US500@M1|3Y|763|-0.01|-0.08..+0.07|1.0|OPEN|
-|orb_dynamic_range@v1|US500@M1|1Y|257|-0.06|-0.20..+0.07|0.9|OPEN|
+|orb_dynamic_range@v1|US500@M1|3Y|763|-0.01|-0.09..+0.07|1.0|OPEN|
+|orb_dynamic_range@v1|US500@M1|1Y|257|-0.07|-0.20..+0.07|0.9|OPEN|
 |orb_dynamic_range@v1|US500@M1|10Y|2530|-0.10|-0.14..-0.06|0.8|AVOID|

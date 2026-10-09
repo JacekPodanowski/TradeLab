@@ -19,10 +19,10 @@
 ## BACKTESTS (backfill, iid CI)
 |variant|track|period|N|E|CI|PF|v|
 |fx_ema_cross_daily_trend@v1|EURUSD@H1|3Y|152|+0.11|-0.09..+0.31|1.2|OPEN|
-|fx_ema_cross_daily_trend@v1|EURUSD@H1|5Y|215|+0.05|-0.11..+0.22|1.1|OPEN|
-|fx_ema_cross_daily_trend@v1|GBPUSD@H1|5Y|231|+0.03|-0.13..+0.19|1.0|OPEN|
-|fx_ema_cross_daily_trend@v1|EURUSD@H1|10Y|478|+0.01|-0.09..+0.12|1.0|OPEN|
-|fx_ema_cross_daily_trend@v1|GBPUSD@H1|1Y|55|0.00|-0.42..+0.42|1.0|n<100|
-|fx_ema_cross_daily_trend@v1|EURUSD@H1|1Y|51|-0.01|-0.32..+0.31|1.0|n<100|
-|fx_ema_cross_daily_trend@v1|GBPUSD@H1|3Y|167|-0.03|-0.22..+0.16|1.0|OPEN|
-|fx_ema_cross_daily_trend@v1|GBPUSD@H1|10Y|503|-0.06|-0.16..+0.05|0.9|OPEN|
+|fx_ema_cross_daily_trend@v1|EURUSD@H1|5Y|215|+0.06|-0.11..+0.22|1.1|OPEN|
+|fx_ema_cross_daily_trend@v1|GBPUSD@H1|5Y|231|+0.04|-0.13..+0.20|1.1|OPEN|
+|fx_ema_cross_daily_trend@v1|EURUSD@H1|10Y|478|+0.02|-0.09..+0.12|1.0|OPEN|
+|fx_ema_cross_daily_trend@v1|GBPUSD@H1|1Y|55|+0.01|-0.41..+0.44|1.0|n<100|
+|fx_ema_cross_daily_trend@v1|EURUSD@H1|1Y|51|0.00|-0.32..+0.32|1.0|n<100|
+|fx_ema_cross_daily_trend@v1|GBPUSD@H1|3Y|167|-0.02|-0.22..+0.17|1.0|OPEN|
+|fx_ema_cross_daily_trend@v1|GBPUSD@H1|10Y|503|-0.05|-0.15..+0.05|0.9|OPEN|

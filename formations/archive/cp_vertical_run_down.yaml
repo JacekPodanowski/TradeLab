@@ -41,4 +41,26 @@ claim:
   horizon: 1d
   direction: with
   move_atr: 1.0
-status: untested
+status: rejected
+results:
+  tested: '2026-10-09'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 6038
+  excess_r: -0.034
+  ci: [-0.057, -0.01]
+  p: 0.01725
+  q: 0.1452
+  hit: 0.462
+  baseline_hit: 0.476
+  backtest:
+    trades: 7281
+    e_r: -0.12
+    ci: [-0.141, -0.099]
+    pf: 0.77
+    total_r: -875.1
+    cost_atr: 0.098
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.03 R, 90% CI top -0.01 < 0.1; as a trade -0.12R after costs on 7281'
+  report: results/formations/cp_vertical_run_down.md

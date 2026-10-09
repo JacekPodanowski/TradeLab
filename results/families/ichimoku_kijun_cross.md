@@ -18,7 +18,7 @@
 
 ## BACKTESTS (backfill, iid CI)
 |variant|track|period|N|E|CI|PF|v|
-|ichimoku_kijun_cross@v1|USDJPY@H1|5Y|677|+0.05|-0.04..+0.14|1.1|OPEN|
-|ichimoku_kijun_cross@v1|USDJPY@H1|3Y|405|+0.04|-0.08..+0.15|1.1|OPEN|
-|ichimoku_kijun_cross@v1|USDJPY@H1|10Y|1374|-0.01|-0.07..+0.05|1.0|OPEN|
-|ichimoku_kijun_cross@v1|USDJPY@H1|1Y|134|-0.02|-0.21..+0.17|1.0|OPEN|
+|ichimoku_kijun_cross@v1|USDJPY@H1|5Y|677|+0.05|-0.03..+0.14|1.1|OPEN|
+|ichimoku_kijun_cross@v1|USDJPY@H1|3Y|405|+0.04|-0.08..+0.16|1.1|OPEN|
+|ichimoku_kijun_cross@v1|USDJPY@H1|10Y|1374|-0.01|-0.06..+0.05|1.0|OPEN|
+|ichimoku_kijun_cross@v1|USDJPY@H1|1Y|134|-0.02|-0.20..+0.17|1.0|OPEN|

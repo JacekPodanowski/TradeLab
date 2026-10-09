@@ -65,7 +65,7 @@ claim:
   horizon: 2d
   direction: with
   move_atr: 1.0
-status: untested
+status: rejected
 evolution:
   tune:
     tol:
@@ -73,3 +73,25 @@ evolution:
       min: 0.25
       max: 1.0
       step: 0.25
+results:
+  tested: '2026-10-09'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 302
+  excess_r: -0.021
+  ci: [-0.122, 0.08]
+  p: 0.73281
+  q: 0.971
+  hit: 0.467
+  baseline_hit: 0.467
+  backtest:
+    trades: 348
+    e_r: -0.147
+    ci: [-0.24, -0.054]
+    pf: 0.74
+    total_r: -51.0
+    cost_atr: 0.123
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.02 R, 90% CI top +0.08 < 0.1; as a trade -0.15R after costs on 348'
+  report: results/formations/cp_triple_top.md

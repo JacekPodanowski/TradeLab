@@ -31,4 +31,26 @@ claim: {horizon: 1d, direction: with, move_atr: 1.0}
 evolution:
   tune:
     tol: {role: entry, min: 0.25, max: 1.0, step: 0.25}
-status: untested
+status: rejected
+results:
+  tested: '2026-10-09'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 652
+  excess_r: -0.093
+  ci: [-0.161, -0.025]
+  p: 0.02385
+  q: 0.1653
+  hit: 0.446
+  baseline_hit: 0.491
+  backtest:
+    trades: 659
+    e_r: -0.372
+    ci: [-0.438, -0.306]
+    pf: 0.47
+    total_r: -245.0
+    cost_atr: 0.273
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.09 R, 90% CI top -0.03 < 0.1; as a trade -0.37R after costs on 659'
+  report: results/formations/cp_rising_wedge_wide.md

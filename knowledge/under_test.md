@@ -15,7 +15,7 @@ comes in only with its test (knowledge/README.md).
 **Source:** Moskowitz, T.J., Ooi, Y.H. & Pedersen, L.H. (2012), Time Series Momentum, Journal of Financial Economics 104(2). For BTC: K-crypto-002.
 **Evidence:** paper (widely replicated; the basis of CTA returns, K-algo-006).
 **Tested by:** strategy tsmom_12m (built 2026-10-06; backfill pending)
-**Result (strategy tsmom_12m, 2026-10-09):** v1 1Y +0.192 ±0.184R/tr, 66 trades n<100; 3Y +0.063 ±0.109R/tr, 207 trades; 5Y +0.078 ±0.084R/tr, 348 trades; 10Y -0.012 ±0.058R/tr, 677 trades → results/BACKFILL.md
+**Result (strategy tsmom_12m, 2026-10-09):** v1 1Y +0.192 ±0.184R/tr, 66 trades n<100; 3Y +0.063 ±0.109R/tr, 207 trades; 5Y +0.078 ±0.084R/tr, 348 trades; 10Y -0.012 ±0.058R/tr, 677 trades · v2 1Y +0.170 ±0.132R/tr, 144 trades; 3Y +0.050 ±0.079R/tr, 447 trades; 5Y +0.013 ±0.058R/tr, 753 trades; 10Y -0.045 ±0.043R/tr, 1342 trades → results/BACKFILL.md
 **Use:** optional filter for donchian_trend, supertrend_adx and ema_pullback: trade only in the direction of the sign of the last ~3-month return.
 
 ### K-trends-004 · Short horizons reverse, medium horizons continue
@@ -24,7 +24,7 @@ comes in only with its test (knowledge/README.md).
 **Source:** Jegadeesh, N. (1990), Journal of Finance 45(3); Lehmann, B. (1990), Quarterly Journal of Economics 105(1); Jegadeesh, Luo, Subrahmanyam & Titman, Short-Term Reversals and Longer-Term Momentum Around the World, SSRN 4069575.
 **Evidence:** paper.
 **Tested by:** formation nas100_down_week_long (the short-horizon reversal) and strategy tsmom_12m (the medium-horizon continuation)
-**Result (strategy tsmom_12m, 2026-10-09):** v1 1Y +0.192 ±0.184R/tr, 66 trades n<100; 3Y +0.063 ±0.109R/tr, 207 trades; 5Y +0.078 ±0.084R/tr, 348 trades; 10Y -0.012 ±0.058R/tr, 677 trades → results/BACKFILL.md
+**Result (strategy tsmom_12m, 2026-10-09):** v1 1Y +0.192 ±0.184R/tr, 66 trades n<100; 3Y +0.063 ±0.109R/tr, 207 trades; 5Y +0.078 ±0.084R/tr, 348 trades; 10Y -0.012 ±0.058R/tr, 677 trades · v2 1Y +0.170 ±0.132R/tr, 144 trades; 3Y +0.050 ±0.079R/tr, 447 trades; 5Y +0.013 ±0.058R/tr, 753 trades; 10Y -0.045 ±0.043R/tr, 1342 trades → results/BACKFILL.md
 **Result (formation nas100_down_week_long, 2026-10-06):** rejected (archived): no edge: excess -0.07 R, 90% CI top +0.02 < 0.1; as a trade -0.09R after costs on 183 → results/formations/nas100_down_week_long.md
 **Use:** why our reversal family (rsi2_reversion, vwap_reversion, pdh_pdl_sweep) and trend family (donchian_trend, supertrend_adx, ema_pullback) must be judged on their own horizons. No change to any file.
 
@@ -36,6 +36,7 @@ comes in only with its test (knowledge/README.md).
 **Source:** Lakonishok, J. & Smidt, S. (1988), Are Seasonal Anomalies Real? A Ninety-Year Perspective, Review of Financial Studies 1(4); McConnell, J.J. & Xu, W. (2008), Equity Returns at the Turn of the Month, Financial Analysts Journal 64(2).
 **Evidence:** paper (replicated over decades and markets).
 **Tested by:** formation nas100_turn_of_month (needs_more_data); retest: formation nas100_turn_of_month_wide (NAS100 + US500, written 2026-10-09)
+**Result (formation nas100_turn_of_month_wide, 2026-10-09):** needs_more_data: inconclusive: excess +0.07 R, q 0.556; as a trade +0.03R after costs on 218 → results/formations/nas100_turn_of_month_wide.md
 **Result (formation nas100_turn_of_month, 2026-10-06):** needs_more_data (archived): inconclusive: excess +0.06 R, q 0.654; as a trade +0.04R after costs on 109 → results/formations/nas100_turn_of_month.md
 **Use:** a long-bias filter to test on NAS100 strategies; `trading_days_to_month_end() == 0` selects the last day; first test: formations/nas100_turn_of_month.yaml.
 
@@ -73,7 +74,7 @@ comes in only with its test (knowledge/README.md).
 **Source:** Hurst, B., Ooi, Y.H. & Pedersen, L.H. (2013), Demystifying Managed Futures, Journal of Investment Management 11(3); the momentum itself: K-trends-001.
 **Evidence:** paper.
 **Tested by:** strategy tsmom_12m (built 2026-10-06: 12-month momentum on all 7 symbols, the CTA core signal; backfill pending)
-**Result (strategy tsmom_12m, 2026-10-09):** v1 1Y +0.192 ±0.184R/tr, 66 trades n<100; 3Y +0.063 ±0.109R/tr, 207 trades; 5Y +0.078 ±0.084R/tr, 348 trades; 10Y -0.012 ±0.058R/tr, 677 trades → results/BACKFILL.md
+**Result (strategy tsmom_12m, 2026-10-09):** v1 1Y +0.192 ±0.184R/tr, 66 trades n<100; 3Y +0.063 ±0.109R/tr, 207 trades; 5Y +0.078 ±0.084R/tr, 348 trades; 10Y -0.012 ±0.058R/tr, 677 trades · v2 1Y +0.170 ±0.132R/tr, 144 trades; 3Y +0.050 ±0.079R/tr, 447 trades; 5Y +0.013 ±0.058R/tr, 753 trades; 10Y -0.045 ±0.043R/tr, 1342 trades → results/BACKFILL.md
 **Use:** CTA flow is a slow tailwind for H1-H4 trend trades in the direction of the multi-month trend (optional filter for donchian_trend, supertrend_adx, ema_pullback), not an intraday signal.
 
 ## Costs and execution (facts our tools are built on)

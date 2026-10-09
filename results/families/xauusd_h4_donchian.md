@@ -18,7 +18,7 @@
 
 ## BACKTESTS (backfill, iid CI)
 |variant|track|period|N|E|CI|PF|v|
-|xauusd_h4_donchian@v1|XAUUSD@H4|1Y|39|+0.69|+0.31..+1.08|2.7|n<100|
+|xauusd_h4_donchian@v1|XAUUSD@H4|1Y|39|+0.70|+0.31..+1.08|2.7|n<100|
 |xauusd_h4_donchian@v1|XAUUSD@H4|3Y|103|+0.51|+0.27..+0.75|2.0|FAV|
 |xauusd_h4_donchian@v1|XAUUSD@H4|5Y|156|+0.32|+0.12..+0.51|1.6|FAV|
 |xauusd_h4_donchian@v1|XAUUSD@H4|10Y|291|+0.14|0.00..+0.28|1.2|FAV|

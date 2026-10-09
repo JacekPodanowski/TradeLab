@@ -42,4 +42,26 @@ claim:
   horizon_bars: 6
   direction: with
   move_atr: 1.0
-status: untested
+status: rejected
+results:
+  tested: '2026-10-09'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 438
+  excess_r: 0.016
+  ci: [-0.06, 0.092]
+  p: 0.73587
+  q: 0.9395
+  hit: 0.511
+  baseline_hit: 0.484
+  backtest:
+    trades: 511
+    e_r: -0.015
+    ci: [-0.077, 0.047]
+    pf: 0.96
+    total_r: -7.6
+    cost_atr: 0.055
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.02 R, 90% CI top +0.09 < 0.1; as a trade -0.01R after costs on 511'
+  report: results/formations/xauusd_friday_anomaly.md

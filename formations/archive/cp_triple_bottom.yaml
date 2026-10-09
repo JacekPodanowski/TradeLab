@@ -64,7 +64,7 @@ claim:
   horizon: 2d
   direction: with
   move_atr: 1.0
-status: untested
+status: needs_more_data
 evolution:
   tune:
     tol:
@@ -72,3 +72,25 @@ evolution:
       min: 0.25
       max: 1.0
       step: 0.25
+results:
+  tested: '2026-10-09'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 166
+  excess_r: 0.015
+  ci: [-0.116, 0.145]
+  p: 0.85348
+  q: 1.0
+  hit: 0.488
+  baseline_hit: 0.48
+  backtest:
+    trades: 181
+    e_r: -0.122
+    ci: [-0.246, 0.001]
+    pf: 0.77
+    total_r: -22.2
+    cost_atr: 0.092
+    bracket: not needed
+    screen: true
+  why: 'inconclusive: excess +0.01 R, q 1.000; as a trade -0.12R after costs on 181'
+  report: results/formations/cp_triple_bottom.md

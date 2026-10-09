@@ -53,4 +53,26 @@ claim:
   horizon_bars: 30
   direction: with
   move_atr: 1.0
-status: untested
+status: rejected
+results:
+  tested: '2026-10-09'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 2788
+  excess_r: 0.013
+  ci: [-0.018, 0.044]
+  p: 0.49098
+  q: 0.8381
+  hit: 0.504
+  baseline_hit: 0.498
+  backtest:
+    trades: 7040
+    e_r: -0.165
+    ci: [-0.184, -0.146]
+    pf: 0.71
+    total_r: -1159.2
+    cost_atr: 0.189
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.01 R, 90% CI top +0.04 < 0.1; as a trade -0.16R after costs on 7040'
+  report: results/formations/xauusd_fvg_h1_trend.md

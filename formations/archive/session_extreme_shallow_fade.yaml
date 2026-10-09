@@ -1,0 +1,84 @@
+# Harvested from explore-20261009-2103#1 by the free research agents (2026-10-09); imported untested (T-64).
+formation: '1'
+id: session_extreme_shallow_fade
+name: Shallow session-extreme fade
+kind: reversal
+source:
+  type: practitioner
+  ref: TradingStats, How Often Does the High of the Day Hold? Shallow extremes fade. Deep ones don't. (2026-07-12)
+  link: https://tradingstats.net/high-of-the-day-hold/
+  summary: 'On NQ/ES/YM/RTY, 1-minute bars, 2019-2026 (~1,890 sessions, ~14,300 extremes per market): a new running session
+    high or low that is only a shallow poke beyond the session open reverts (retraces at least half its excursion back toward
+    the open) about 85% of the time, while one that has run more than a full day''s ATR reverts near 20%. Reversion is a shallow-water
+    phenomenon.
+
+    '
+  harvest: explore-20261009-2103#1
+description: 'Within the cash session, whenever price prints a new running session high or low that is a shallow excursion
+  from the session open (between a small minimum and shallow_atr times the daily ATR), the extreme tends to fade: price retraces
+  at least half of that excursion before the session ends. The detection fires on the bar of the new session extreme; the
+  claim is the fade (against the extreme).
+
+  '
+market:
+  symbols:
+  - NAS100
+  - US500
+  timeframes:
+  - M5
+  - M15
+  context_timeframes:
+  - D1
+session:
+  timezone: America/New_York
+  windows:
+  - - 09:30
+    - '16:00'
+params:
+  shallow_atr: 0.3
+  min_atr: 0.15
+indicators:
+  sr:
+    fn: session_range
+    start: 09:30
+    end: '16:00'
+  atr:
+    fn: atr
+    length: 14
+  atr_d:
+    fn: atr
+    length: 14
+    tf: D1
+detect:
+  short: cross_above(close, sr.high[1]) and (sr.high - sr.open) > $min_atr * atr_d and (sr.high - sr.open) < $shallow_atr
+    * atr_d
+  long: cross_below(close, sr.low[1]) and (sr.open - sr.low) > $min_atr * atr_d and (sr.open - sr.low) < $shallow_atr * atr_d
+claim:
+  horizon_bars: 20
+  direction: with
+  move_atr: 0.5
+status: rejected
+results:
+  tested: '2026-10-09'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 7097
+  excess_r: 0.023
+  ci: [0.007, 0.04]
+  p: 0.01792
+  q: 0.1325
+  hit: 0.678
+  baseline_hit: 0.662
+  warnings: ['random bars reach the 0.5-ATR target first 66% of the time (> 60%): a wider target makes it a real
+      claim']
+  backtest:
+    trades: 8852
+    e_r: -0.202
+    ci: [-0.218, -0.186]
+    pf: 0.52
+    total_r: -1785.7
+    cost_atr: 0.248
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.02 R, 90% CI top +0.04 < 0.1; as a trade -0.20R after costs on 8852'
+  report: results/formations/session_extreme_shallow_fade.md

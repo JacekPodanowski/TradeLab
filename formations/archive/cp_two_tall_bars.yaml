@@ -42,4 +42,26 @@ claim:
   horizon: 1d
   direction: with
   move_atr: 1.0
-status: untested
+status: rejected
+results:
+  tested: '2026-10-09'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 5849
+  excess_r: 0.03
+  ci: [0.006, 0.054]
+  p: 0.03763
+  q: 0.2161
+  hit: 0.495
+  baseline_hit: 0.477
+  backtest:
+    trades: 8461
+    e_r: -0.071
+    ci: [-0.092, -0.051]
+    pf: 0.86
+    total_r: -604.6
+    cost_atr: 0.105
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.03 R, 90% CI top +0.05 < 0.1; as a trade -0.07R after costs on 8461'
+  report: results/formations/cp_two_tall_bars.md

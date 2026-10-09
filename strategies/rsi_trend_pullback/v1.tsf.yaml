@@ -1,0 +1,100 @@
+# Harvested from explore-20261009-1928#1 by the free research agents (2026-10-09); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: rsi_trend_pullback
+  version: 1
+  name: RSI momentum-resumption pullback in an uptrend
+  author: webharvester
+  created: '2026-10-09'
+  scope:
+    type: general
+  description: '[GENERAL] Long-only trend-pullback. Price above its 200-period EMA; RSI(14) dips below 45 and then crosses
+    back above 45, enter at the close; exit when RSI(14) falls back below 40. Source: arxum.com, "RSI Divergence Strategy:
+    The High Win Rate Trap" (2026).
+
+    '
+  tags:
+  - trend
+  - pullback
+  - momentum
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261009-1928#1
+market:
+  symbols:
+  - EURUSD
+  - GBPUSD
+  - USDJPY
+  - XAUUSD
+  - NAS100
+  - GER40
+  timeframes:
+  - H1
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 120h
+params:
+  trend_ema: 200
+  rsi_len: 14
+  rsi_mid: 45
+  rsi_exit: 40
+  sl_atr: 2.0
+indicators:
+  ema_trend:
+    fn: ema
+    length: $trend_ema
+  rsi:
+    fn: rsi
+    length: $rsi_len
+  atr:
+    fn: atr
+    length: 14
+open:
+  long:
+    trigger: close > ema_trend and cross_above(rsi, $rsi_mid)
+    order:
+      type: market
+  max_per_day: 2
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit: rsi < $rsi_exit
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+    rsi_mid:
+      role: entry
+      min: 40
+      max: 50
+      step: 5
+    rsi_exit:
+      role: exit
+      min: 35
+      max: 45
+      step: 5
+    trend_ema:
+      role: filter
+      choices:
+      - 100
+      - 150
+      - 200
+risk:
+  size: default

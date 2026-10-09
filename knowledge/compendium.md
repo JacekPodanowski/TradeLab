@@ -13,6 +13,12 @@ Every time a better version replaced the older one (CLAUDE.md task F: better on 
 worked**: the mechanism, so the next improvement builds on it (owner, 2026-10-07). Newest first. The Manager writes
 the entry when it switches versions; the Inventor reads this section before it evolves any strategy.
 
+#### supertrend_ema200_trend v4 over v3 · 2026-10-09
+- **What changed:** params.sl_atr: 5.0 → 3.0
+- **Before → after (R a trade, after costs):** 3Y +0.11 ±0.14 → +0.21 ±0.14; 5Y +0.10 ±0.12 → +0.14 ±0.11; 10Y +0.07 ±0.09 on 882 trades → +0.17 ±0.09 on 1,312 (10Y total +65.0R → +223.3R). Placebo p 0.015 (5Y) / 0.001 (10Y); at 3× slippage 5Y +91.1R, 10Y +177.1R.
+- **Why it worked:** TODO (Manager)
+- **Built by:** evolver; switched by the Lab, by the rule (CLAUDE.md task F), 2026-10-09.
+
 #### index_orb v2 over v1 · 2026-10-09
 - **What changed:** filters.orb_range: none → orb.size >= $min_range_atr * atr_d (0.08)
 - **Before → after (R a trade, after costs):** 3Y +0.12 ±0.16 → +0.13 ±0.16; 5Y +0.14 ±0.12 → +0.15 ±0.12; 10Y +0.15 ±0.09 on 1,687 trades → +0.16 ±0.09 on 1,676 (10Y total +252.5R → +260.6R). Placebo p 0.012 (5Y) / 0.001 (10Y); at 3× slippage 5Y +89.9R, 10Y +109.3R.
@@ -42,7 +48,7 @@ the entry when it switches versions; the Inventor reads this section before it e
 **Evidence:** paper plus practitioner replication; proven by us (below)
 **Use:** index_orb trades it. Distrust any filter whose gain sits in one year. NAS100 only: the same rule on gold, oil, bitcoin, US500 and GER40 opens failed (us500_orb and ger40_orb 10Y −0.08R and −0.02R; us_open_orb on XAUUSD/XTIUSD/BTCUSD).
 **Tested by:** strategy index_orb (NAS100 M15 opening-range breakout): 5Y +0.14R a trade ±0.12 on 868 trades, 10Y +0.15R ±0.09 on 1,687, after costs v2 (results/BACKFILL.md, 2026-10-02). The event study of nas100_orb_breakout (1-ATR stop, M5) was rejected: the edge needs index_orb's exits. Holdout exam not run yet. **Cost risk (audit A-25, 2026-10-06):** at 7 points of NAS100 slippage a fill (the model's 0.5) it loses: 5Y −0.13R ±0.105 on 868, 10Y −0.29R ±0.07 on 1,687 (results/jobs/index-orb-slippage-7.md); jobs at 2, 3 and 5 points find its break-even. **Placebo (audit A-26, 2026-10-06):** does its direction beat a random direction at the same moments? control/jobs/placebo-orb.yaml (5Y, 10Y); a gold NY ORB failed exactly this test (K-gold-003). **Passed 2026-10-06:** p 0.018 on 5Y, p 0.001 on 10Y (results/jobs/placebo-orb.md): its direction beats a coin, so the edge is the first bar's direction, not only the open's timing. **Break-even (2026-10-06 06:07):** 10Y +0.02R ±0.085 at 2 points, −0.06R at 3, −0.18R at 5: proven only below ~1-2 points a fill; the Trader's real fills decide (T-53).
-**Result (strategy index_orb, 2026-10-09):** v2 1Y +0.117 ±0.247R/tr, 170 trades; 3Y +0.130 ±0.157R/tr, 508 trades; 5Y +0.154 ±0.123R/tr, 860 trades; 10Y +0.155 ±0.091R/tr, 1676 trades → results/BACKFILL.md
+**Result (strategy index_orb, 2026-10-09):** v1 1Y +0.104 ±0.245R/tr, 172 trades; 3Y +0.118 ±0.156R/tr, 514 trades; 5Y +0.144 ±0.122R/tr, 868 trades; 10Y +0.149 ±0.090R/tr, 1687 trades · v2 1Y +0.117 ±0.247R/tr, 170 trades; 3Y +0.130 ±0.157R/tr, 508 trades; 5Y +0.154 ±0.123R/tr, 860 trades; 10Y +0.155 ±0.091R/tr, 1676 trades → results/BACKFILL.md
 **Result (job placebo-orb, 2026-10-06):** index_orb@v1 5Y: beats the placebo (p 0.018, 866 signals); index_orb@v1 10Y: beats the placebo (p 0.001, 1683 signals); nas100_orb_retrace@v1 5Y: no better than a random direction (p 0.203, 308 signals); nas100_orb_retrace@v1 10Y: no better than a random direction (p 0.722, 518 signals) → results/jobs/placebo-orb.md
 
 ### K-gold-003 · Gold's New York opening-range breakout has no direction edge
@@ -64,7 +70,7 @@ the entry when it switches versions; the Inventor reads this section before it e
 **Evidence:** our backfill and placebo tests; proven by us (below).
 **Use:** supertrend_ema200_trend trades it on the demo (v2). Two symbols only: its out-of-sample copies on US500, GER40, XAGUSD and ETHUSD failed (supertrend_h4_diversified 10Y −0.03R, supertrend_h1_siblings 10Y −0.07R).
 **Tested by:** strategy supertrend_ema200_trend (v2 over v1, BACKFILL and the auto placebo and stress jobs), results/BACKFILL.md and results/jobs/auto-*.
-**Result (strategy supertrend_ema200_trend, 2026-10-09):** v1 1Y +0.120 ±0.123R/tr, 223 trades; 3Y +0.093 ±0.074R/tr, 639 trades; 5Y +0.040 ±0.055R/tr, 1004 trades; 10Y +0.048 ±0.046R/tr, 1754 trades · v2 1Y +0.172 ±0.146R/tr, 169 trades; 3Y +0.112 ±0.085R/tr, 471 trades; 5Y +0.081 ±0.069R/tr, 755 trades; 10Y +0.096 ±0.058R/tr, 1312 trades · v3 1Y +0.222 ±0.263R/tr, 108 trades; 3Y +0.112 ±0.144R/tr, 313 trades → results/BACKFILL.md
+**Result (strategy supertrend_ema200_trend, 2026-10-09):** v1 1Y +0.120 ±0.123R/tr, 223 trades; 3Y +0.093 ±0.074R/tr, 639 trades; 5Y +0.040 ±0.055R/tr, 1004 trades; 10Y +0.048 ±0.046R/tr, 1754 trades · v2 1Y +0.172 ±0.146R/tr, 169 trades; 3Y +0.112 ±0.085R/tr, 471 trades; 5Y +0.081 ±0.069R/tr, 755 trades; 10Y +0.096 ±0.058R/tr, 1312 trades · v3 1Y +0.222 ±0.263R/tr, 108 trades; 3Y +0.112 ±0.144R/tr, 313 trades; 5Y +0.095 ±0.120R/tr, 493 trades; 10Y +0.074 ±0.092R/tr, 882 trades · v4 1Y +0.334 ±0.238R/tr, 169 trades; 3Y +0.210 ±0.137R/tr, 471 trades; 5Y +0.139 ±0.110R/tr, 755 trades; 10Y +0.170 ±0.093R/tr, 1312 trades → results/BACKFILL.md
 **Result (strategy supertrend_ema200_trend v2, 2026-10-07):** 3Y +0.11 ±0.08R/tr on ~500 trades; 5Y +0.08 ±0.07R/tr; 10Y +0.09 ±0.06R/tr on 1,312 trades (v1's 10Y was +0.04 ±0.05 on 1,754) → results/BACKFILL.md. Placebo p 0.011 (5Y) / 0.001 (10Y); at 3× slippage 10Y +0.054R a trade → results/jobs/auto-*.
 **Confirmed (2026-10-09, Manager):** the interval is above 0 on 3Y, 5Y and 10Y after costs on ≥ 100 trades each, and the placebo beats a random direction: proven under knowledge/README.md's definition. Its v3 (the H4 flip back as the exit) is under test beside it.
 

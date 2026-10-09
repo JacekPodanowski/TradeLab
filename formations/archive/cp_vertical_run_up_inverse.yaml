@@ -1,0 +1,43 @@
+# Written by the Formationer: the inverse of cp_vertical_run_up (its event study moved against its claim).
+# Rewritten whenever cp_vertical_run_up is tested; change cp_vertical_run_up, not this file.
+formation: '1'
+id: cp_vertical_run_up_inverse
+name: 'Vertical run up ends (chart-pattern catalogue, #68) (inverse)'
+kind: reversal
+source: {type: inverted, ref: cp_vertical_run_up, summary: 'The opposite of cp_vertical_run_up: its event study
+    moved against its claim (2026-10-09). Written and tested by the Formationer together with it, never on its own.'}
+description: 'Four rising closes that gained at least two ATR, then the first bar that closes below the previous
+  close: short.'
+market:
+  symbols: [XAUUSD, NAS100, EURUSD, GBPUSD, USDJPY, BTCUSD, XTIUSD, US500, GER40]
+  timeframes: [H1, H4]
+session:
+  timezone: UTC
+  windows:
+  - ['00:00', '23:59']
+params: {}
+indicators:
+  atr: {fn: atr, length: 14}
+detect: {short: 'rising(close, 4)[1] and close < close[1] and close[1] - close[5] > 2 * atr'}
+claim: {horizon: 1d, direction: against, move_atr: 1.0}
+status: rejected
+results:
+  tested: '2026-10-09'
+  study_v: 4
+  inverted_from: cp_vertical_run_up
+  period: 2016-04 .. 2026-04
+  events: 6664
+  excess_r: 0.051
+  ci: [0.029, 0.072]
+  p: 9.0e-05
+  q: 0.0032
+  backtest:
+    trades: 8089
+    e_r: -0.056
+    ci: [-0.075, -0.037]
+    pf: 0.88
+    total_r: -452.8
+    cost_atr: 0.108
+    bracket: not needed
+  why: 'edge +0.05 R (q 0.003) doesn''t pay: -0.06R after costs'
+  report: results/formations/cp_vertical_run_up_inverse.md

@@ -1,0 +1,85 @@
+# Harvested from explore-20261009-2035#1 by the free research agents (2026-10-09); imported untested (T-64).
+formation: '1'
+id: turn_of_candle
+name: Turn-of-the-candle drift
+kind: timing
+source:
+  type: paper
+  ref: Shanaev et al. (2023), Turn-of-the-candle effect in bitcoin returns, Finance Research Letters 59, 104821
+  link: https://pmc.ncbi.nlm.nih.gov/articles/PMC10015199/
+  summary: 'Minute returns in bitcoin are positive (about +0.58 bps per minute on average, full sample; +0.82 to +0.97 bps
+    in 2021) only in the first minute of each quarter-hour (minutes 0, 15, 30, 45 of the hour); the other minutes average
+    negative. The pattern emerges in mid-to-late 2020 and is out-of-sample consistent (Bitfinex, Jan-Aug 2022: +0.29 bps/min,
+    still significant).
+
+    '
+  harvest: explore-20261009-2035#1
+description: 'On M1 bars, the bar that opens exactly at minute 0, 15, 30 or 45 of the hour has a positive expected return
+  in BTC (and similar digital assets); all other minutes average negative. The claim is entered at the start of that minute
+  and held one minute.
+
+  '
+market:
+  symbols:
+  - BTCUSD
+  - ETHUSD
+  timeframes:
+  - M1
+session:
+  timezone: UTC
+  windows:
+  - - 00:00
+    - '23:59'
+params: {}
+indicators:
+  atr:
+    fn: atr
+    length: 14
+detect:
+  long: time_is('00:00') or time_is('00:15') or time_is('00:30') or time_is('00:45') or time_is('01:00') or time_is('01:15')
+    or time_is('01:30') or time_is('01:45') or time_is('02:00') or time_is('02:15') or time_is('02:30') or time_is('02:45')
+    or time_is('03:00') or time_is('03:15') or time_is('03:30') or time_is('03:45') or time_is('04:00') or time_is('04:15')
+    or time_is('04:30') or time_is('04:45') or time_is('05:00') or time_is('05:15') or time_is('05:30') or time_is('05:45')
+    or time_is('06:00') or time_is('06:15') or time_is('06:30') or time_is('06:45') or time_is('07:00') or time_is('07:15')
+    or time_is('07:30') or time_is('07:45') or time_is('08:00') or time_is('08:15') or time_is('08:30') or time_is('08:45')
+    or time_is('09:00') or time_is('09:15') or time_is('09:30') or time_is('09:45') or time_is('10:00') or time_is('10:15')
+    or time_is('10:30') or time_is('10:45') or time_is('11:00') or time_is('11:15') or time_is('11:30') or time_is('11:45')
+    or time_is('12:00') or time_is('12:15') or time_is('12:30') or time_is('12:45') or time_is('13:00') or time_is('13:15')
+    or time_is('13:30') or time_is('13:45') or time_is('14:00') or time_is('14:15') or time_is('14:30') or time_is('14:45')
+    or time_is('15:00') or time_is('15:15') or time_is('15:30') or time_is('15:45') or time_is('16:00') or time_is('16:15')
+    or time_is('16:30') or time_is('16:45') or time_is('17:00') or time_is('17:15') or time_is('17:30') or time_is('17:45')
+    or time_is('18:00') or time_is('18:15') or time_is('18:30') or time_is('18:45') or time_is('19:00') or time_is('19:15')
+    or time_is('19:30') or time_is('19:45') or time_is('20:00') or time_is('20:15') or time_is('20:30') or time_is('20:45')
+    or time_is('21:00') or time_is('21:15') or time_is('21:30') or time_is('21:45') or time_is('22:00') or time_is('22:15')
+    or time_is('22:30') or time_is('22:45') or time_is('23:00') or time_is('23:15') or time_is('23:30') or time_is('23:45')
+    or false
+  short: 'false'
+claim:
+  horizon_bars: 1
+  direction: with
+  move_atr: 0.1
+status: rejected
+results:
+  tested: '2026-10-09'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 407933
+  excess_r: -0.035
+  ci: [-0.037, -0.033]
+  p: 0.0
+  q: null
+  hit: 0.689
+  baseline_hit: 0.705
+  warnings: ['random bars reach the 0.1-ATR target first 70% of the time (> 60%): a wider target makes it a real
+      claim']
+  backtest:
+    trades: 355071
+    e_r: -0.669
+    ci: [-0.677, -0.661]
+    pf: 0.0
+    total_r: -237479.3
+    cost_atr: 0.776
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.04 R, 90% CI top -0.03 < 0.1; as a trade -0.67R after costs on 355071'
+  report: results/formations/turn_of_candle.md

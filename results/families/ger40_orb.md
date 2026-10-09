@@ -18,7 +18,7 @@
 
 ## BACKTESTS (backfill, iid CI)
 |variant|track|period|N|E|CI|PF|v|
-|ger40_orb@v1|GER40@M5|1Y|164|+0.19|-0.14..+0.51|1.3|OPEN|
-|ger40_orb@v1|GER40@M5|3Y|472|+0.04|-0.14..+0.21|1.0|OPEN|
+|ger40_orb@v1|GER40@M5|1Y|164|+0.19|-0.14..+0.51|1.2|OPEN|
+|ger40_orb@v1|GER40@M5|3Y|472|+0.03|-0.14..+0.21|1.0|OPEN|
 |ger40_orb@v1|GER40@M5|5Y|785|-0.02|-0.15..+0.11|1.0|OPEN|
 |ger40_orb@v1|GER40@M5|10Y|1522|-0.02|-0.11..+0.07|1.0|OPEN|

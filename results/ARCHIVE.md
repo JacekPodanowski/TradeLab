@@ -45,23 +45,32 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-10-03 · **donchian_trend** · 3Y -0.05R/tr ±0.04 on 4683 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02)
 - formation: 2026-10-09 · **xauusd_us_to_asia_continuation** · rejected; 4,759 events; excess +0.00 R; as a trade -0.06R after costs on 4,757
 - formation: 2026-10-09 · **xauusd_m1_sweep_reclaim** · rejected; 8,112 events; excess -0.00 R; as a trade -0.34R after costs on 13,909
+- formation: 2026-10-09 · **xauusd_fvg_h1_trend** · rejected; 2,788 events; excess +0.01 R; as a trade -0.17R after costs on 7,040
+- formation: 2026-10-09 · **xauusd_friday_anomaly** · rejected; 438 events; excess +0.02 R; as a trade -0.01R after costs on 511
 - formation: 2026-10-09 · **v_top_h4_wide** · rejected; 1,697 events; excess +0.07 R; as a trade -0.15R after costs on 2,636
 - formation: 2026-10-09 · **v_top_h4** · superseded by v_top_h4_wide (the same claim on more data: rejected); 789 events; excess +0.08 R; as a trade -0.05R after costs on 1,260
 - formation: 2026-10-09 · **v_bottom_h4_wide** · rejected; 1,576 events; excess +0.03 R; as a trade -0.08R after costs on 2,417
 - formation: 2026-10-09 · **v_bottom_h4** · superseded by v_bottom_h4_wide (the same claim on more data: rejected); 717 events; excess +0.03 R; as a trade -0.03R after costs on 1,158
+- formation: 2026-10-09 · **turn_of_candle** · rejected; 407,933 events; excess -0.04 R; as a trade -0.67R after costs on 355,071
 - formation: 2026-10-09 · **triple_top** · harvested draft coded wrong: `close < sr.support` / `close > sr.resistance` is never true (sr_levels' support is always below the close, resistance above), 0 events in 10 years; the Manager codes the chart patterns now
 - formation: 2026-10-09 · **triple_bottom** · harvested draft coded wrong: `close < sr.support` / `close > sr.resistance` is never true (sr_levels' support is always below the close, resistance above), 0 events in 10 years; the Manager codes the chart patterns now
 - formation: 2026-10-09 · **trend_crash_rebound** · superseded by trend_crash_rebound_wide (the same claim on more data: needs_more_data); 71 events; excess +0.09 R
 - formation: 2026-10-09 · **tokyo_open_range_break_usdjpy** · rejected; 170 events; excess -0.20 R; as a trade -0.23R after costs on 244
 - formation: 2026-10-09 · **tokyo_magic_candle_break_usdjpy** · rejected; 3,326 events; excess -0.02 R; as a trade -0.97R after costs on 7,653
 - formation: 2026-10-09 · **td9_setup_reversal** · rejected; 3,725 events; excess +0.00 R; as a trade -0.09R after costs on 3,964
+- formation: 2026-10-09 · **session_open_fade** · rejected; 7,271 events; excess -0.01 R; as a trade -0.13R after costs on 12,616
+- formation: 2026-10-09 · **session_extreme_shallow_fade** · rejected; 7,097 events; excess +0.02 R; as a trade -0.20R after costs on 8,852
 - formation: 2026-10-09 · **pwh_pwl_sweep_reversal_eurusd** · superseded by pwh_pwl_sweep_reversal_eurusd_wide (the same claim on more data: needs_more_data); 619 events; excess +0.07 R; as a trade -0.04R after costs on 1,201
+- formation: 2026-10-09 · **overnight_gap_last_half_hour_continuation** · rejected; 5,140 events; excess -0.04 R; as a trade -0.20R after costs on 5,136
 - formation: 2026-10-09 · **nas100_turn_of_month_wide** · rejected; 1,541 events; excess +0.05 R; as a trade -0.01R after costs on 1,558
 - formation: 2026-10-09 · **nas100_turn_of_month** · superseded by nas100_turn_of_month_wide (the same claim on more data: rejected); 108 events; excess +0.06 R; as a trade +0.04R after costs on 109
 - formation: 2026-10-09 · **liquidity_sweep_bos_wide** · rejected; 324 events; excess -0.01 R; as a trade -0.27R after costs on 317
 - formation: 2026-10-09 · **liquidity_sweep_bos** · superseded by liquidity_sweep_bos_wide (the same claim on more data: rejected); 93 events; excess -0.10 R
+- formation: 2026-10-09 · **last_half_hour_overnight_reversal** · rejected; 4,876 events; excess -0.01 R; as a trade -0.21R after costs on 4,878
+- formation: 2026-10-09 · **keltner_channel_breakout** · rejected; 9,700 events; excess +0.04 R; as a trade -0.06R after costs on 15,991
 - formation: 2026-10-09 · **island_reversal_top** · superseded by island_reversal_top_wide (the same claim on more data: needs_more_data); 6 events; excess +0.04 R
 - formation: 2026-10-09 · **island_reversal_bottom** · superseded by island_reversal_bottom_wide (the same claim on more data: needs_more_data); 4 events; excess +0.94 R
+- formation: 2026-10-09 · **intraday_dip_recovery** · rejected; 3,609 events; excess -0.00 R; as a trade -0.14R after costs on 6,243
 - formation: 2026-10-09 · **head_and_shoulders_top** · harvested draft coded wrong: only 'close below the last swing low + a level touched N times', no head, shoulders, neckline or prior trend, and a state, not a one-bar event; the Manager codes the chart patterns now
 - formation: 2026-10-09 · **head_and_shoulders_bottom** · harvested draft coded wrong: only 'close below the last swing low + a level touched N times', no head, shoulders, neckline or prior trend, and a state, not a one-bar event; the Manager codes the chart patterns now
 - formation: 2026-10-09 · **h_btc_expiry_reversal** · rejected; 2,556 events; excess +0.01 R; as a trade -0.55R after costs on 2,524
@@ -70,8 +79,19 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - formation: 2026-10-09 · **double_bottom** · harvested draft coded wrong: `close < sr.support` / `close > sr.resistance` is never true (sr_levels' support is always below the close, resistance above), 0 events in 10 years; the Manager codes the chart patterns now
 - formation: 2026-10-09 · **d1_level_break_h4_wide** · rejected; 1,680 events; excess +0.04 R; as a trade -0.11R after costs on 2,997
 - formation: 2026-10-09 · **d1_level_break_h4** · superseded by d1_level_break_h4_wide (the same claim on more data: rejected); 665 events; excess +0.08 R; as a trade -0.01R after costs on 1,368
+- formation: 2026-10-09 · **cp_vertical_run_up** (+ its inverse) · rejected (its inverse too); 6,664 events; excess -0.05 R
+- formation: 2026-10-09 · **cp_vertical_run_down** · rejected; 6,038 events; excess -0.03 R; as a trade -0.12R after costs on 7,281
+- formation: 2026-10-09 · **cp_two_tall_bars** · rejected; 5,849 events; excess +0.03 R; as a trade -0.07R after costs on 8,461
+- formation: 2026-10-09 · **cp_triple_top** · rejected; 302 events; excess -0.02 R; as a trade -0.15R after costs on 348
+- formation: 2026-10-09 · **cp_triple_bottom_wide** · rejected; 305 events; excess +0.02 R; as a trade -0.17R after costs on 334
+- formation: 2026-10-09 · **cp_triple_bottom** · superseded by cp_triple_bottom_wide (the same claim on more data: rejected); 166 events; excess +0.01 R; as a trade -0.12R after costs on 181
+- formation: 2026-10-09 · **cp_three_rising_valleys** · rejected; 1,191 events; excess +0.04 R; as a trade -0.09R after costs on 1,484
 - formation: 2026-10-09 · **cp_three_falling_peaks** · rejected; 979 events; excess -0.04 R; as a trade -0.17R after costs on 1,240
 - formation: 2026-10-09 · **cp_three_bar_reversal** · rejected; 13,597 events; excess -0.00 R; as a trade -0.10R after costs on 20,051
+- formation: 2026-10-09 · **cp_symmetrical_triangle_wide** · rejected; 1,298 events; excess +0.01 R; as a trade -0.24R after costs on 1,303
+- formation: 2026-10-09 · **cp_symmetrical_triangle** · superseded by cp_symmetrical_triangle_wide (the same claim on more data: rejected); 132 events; excess -0.03 R; as a trade -0.11R after costs on 136
+- formation: 2026-10-09 · **cp_rising_wedge_wide** · rejected; 652 events; excess -0.09 R; as a trade -0.37R after costs on 659
+- formation: 2026-10-09 · **cp_rising_wedge** · superseded by cp_rising_wedge_wide (the same claim on more data: rejected); 91 events; excess -0.05 R
 - formation: 2026-10-09 · **cp_head_and_shoulders_top** · rejected; 408 events; excess -0.04 R; as a trade -0.20R after costs on 435
 - formation: 2026-10-09 · **cp_head_and_shoulders_bottom_wide** · rejected; 605 events; excess +0.07 R; as a trade -0.12R after costs on 665
 - formation: 2026-10-09 · **cp_head_and_shoulders_bottom** · superseded by cp_head_and_shoulders_bottom_wide (the same claim on more data: rejected); 374 events; excess +0.08 R; as a trade -0.04R after costs on 413
@@ -143,18 +163,29 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - formation: 2026-10-03 · **asian_range_london_breakout** · rejected: no edge: excess -0.12 ATR, 90% CI top -0.02 < 0.1
 
 ## Looks broken, not failed (never archived: a fix, or the Inventor)
-- nothing
+- strategy **xagusd_h1_ema_cross**: v1: 16 trades over 10Y (under 100): untestable, the rules are too narrow
 
 ## The rule says archive, but left (pinned, `# iterating`, or trading on the demo: the owner decides)
 - nothing
 
 ## With the Inventor (works now or overall, not both; archived after 7 days without a new version)
+- **ema200_adx_gold_cross**: 3Y +0.129R/tr on 782 works now, but 10Y -155.8R (-0.06R/tr) on 2515: a new regime, or luck? (with the Inventor since 2026-10-09)
 - **fx_ema_cross_daily_trend**: 3Y +0.041R/tr on 319 works now, but 10Y -18.6R (-0.02R/tr) on 981: a new regime, or luck? (with the Inventor since 2026-10-09)
 - **ger40_orb**: 3Y +0.034R/tr on 472 works now, but 10Y -34.1R (-0.02R/tr) on 1522: a new regime, or luck? (with the Inventor since 2026-10-09)
+- **ichimoku_kijun_cross**: 3Y +0.038R/tr on 405 works now, but 10Y -8.0R (-0.01R/tr) on 1374: a new regime, or luck? (with the Inventor since 2026-10-09)
+- **ichimoku_tk_cloud**: 3Y +0.159R/tr on 1451 works now, but 10Y -97.3R (-0.02R/tr) on 4506: a new regime, or luck? (with the Inventor since 2026-10-09)
+- **nas100_midday_long**: 3Y +0.034R/tr on 1541 works now, but 10Y -18.2R (-0.00R/tr) on 5144: a new regime, or luck? (with the Inventor since 2026-10-09)
 - **nas100_orb30_break**: 3Y +0.051R/tr on 694 works now, but 10Y -62.4R (-0.03R/tr) on 2276: a new regime, or luck? (with the Inventor since 2026-10-09)
+- **opening_range_breakout**: 3Y +0.021R/tr on 4594 works now, but 10Y -728.2R (-0.05R/tr) on 15279: a new regime, or luck? (with the Inventor since 2026-10-09)
+- **opex_week_long**: 3Y +0.250R/tr on 108 works now, but 10Y -11.8R (-0.03R/tr) on 359: a new regime, or luck? (with the Inventor since 2026-10-09)
+- **orb_dynamic_range**: 3Y +0.039R/tr on 1525 works now, but 10Y -227.2R (-0.05R/tr) on 5047: a new regime, or luck? (with the Inventor since 2026-10-09)
+- **rsi_trend_pullback**: 3Y +0.042R/tr on 1517 works now, but 10Y -159.2R (-0.03R/tr) on 4713: a new regime, or luck? (with the Inventor since 2026-10-09)
+- **tsmom_12m**: 3Y +0.063R/tr on 207 works now, but 10Y -7.9R (-0.01R/tr) on 677: a new regime, or luck? (with the Inventor since 2026-10-09)
+- **xagusd_h1_ema_cross**: 10Y done with 16 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-09)
 - **xauusd_asia_drift**: 3Y +0.044R/tr on 771 works now, but 10Y -105.8R (-0.04R/tr) on 2576: a new regime, or luck? (with the Inventor since 2026-10-09)
 
 ## Formations inconclusive on the full period (a strategy test, or archive)
 - **cp_broadening_top_wide**: inconclusive: excess +0.07 R, q 0.719; as a trade -0.10R after costs on 229
+- **nas100_turn_of_month_wide**: inconclusive: excess +0.07 R, q 0.556; as a trade +0.03R after costs on 218
 - **pwh_pwl_sweep_reversal_eurusd_wide**: inconclusive: excess +0.07 R, q 0.348; as a trade -0.03R after costs on 1773
 - **trend_crash_rebound_wide**: inconclusive: excess -0.00 R, q 0.997; as a trade +0.05R after costs on 337

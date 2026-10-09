@@ -1,5 +1,5 @@
-# FAMILY supertrend_ema200_trend | GENERAL | versions 2/10
-[GENERAL] Works on: BTCUSD, XAUUSD. On H1 and H4, go long when the Supertrend (10, 3) flips up while the close is above the EMA 200 and the H4 Supertrend points up (short: the mirror); no target, the trade is held until the H4 Supertrend flips back, with a wide 5-ATR safety stop. Source: "Bitcoin Su
+# FAMILY supertrend_ema200_trend | GENERAL | versions 1/10
+[GENERAL] Works on: BTCUSD, XAUUSD. On H1 and H4, go long when the Supertrend (10, 3) flips up while the close is above the EMA 200 (short: the mirror); no target, the trade is held until the Supertrend flips back, with a wide 5-ATR safety stop. Source: "Bitcoin SuperFlip" (TradingView, open source,
 
 ## LINEAGE (live)
 -
@@ -18,24 +18,24 @@
 
 ## BACKTESTS (backfill, iid CI)
 |variant|track|period|N|E|CI|PF|v|
+|supertrend_ema200_trend@v4|XAUUSD@H4|1Y|20|+0.93|+0.04..+1.83|4.2|n<100|
 |supertrend_ema200_trend@v1|XAUUSD@H4|1Y|20|+0.55|+0.01..+1.10|4.0|n<100|
 |supertrend_ema200_trend@v2|XAUUSD@H4|1Y|20|+0.55|+0.01..+1.10|4.0|n<100|
 |supertrend_ema200_trend@v3|XAUUSD@H4|1Y|20|+0.55|+0.01..+1.10|4.0|n<100|
-|supertrend_ema200_trend@v3|XAUUSD@H1|3Y|75|+0.45|+0.03..+0.87|1.9|n<100|
+|supertrend_ema200_trend@v3|XAUUSD@H1|3Y|75|+0.46|+0.04..+0.87|1.9|n<100|
+|supertrend_ema200_trend@v4|XAUUSD@H4|3Y|57|+0.42|+0.02..+0.83|2.1|n<100|
 |supertrend_ema200_trend@v3|XAUUSD@H1|1Y|27|+0.38|-0.48..+1.25|1.7|n<100|
-|supertrend_ema200_trend@v3|XAUUSD@H1|5Y|118|+0.32|+0.03..+0.62|1.6|FAV|
+|supertrend_ema200_trend@v3|XAUUSD@H1|5Y|118|+0.33|+0.03..+0.62|1.7|FAV|
 |supertrend_ema200_trend@v1|XAUUSD@H4|3Y|57|+0.32|+0.07..+0.56|2.4|n<100|
 |supertrend_ema200_trend@v2|XAUUSD@H4|3Y|57|+0.32|+0.07..+0.56|2.4|n<100|
 |supertrend_ema200_trend@v3|XAUUSD@H4|3Y|57|+0.32|+0.07..+0.56|2.4|n<100|
-|supertrend_ema200_trend@v2|XAUUSD@H1|3Y|154|+0.16|+0.02..+0.30|1.5|FAV|
-|supertrend_ema200_trend@v3|XAUUSD@H1|10Y|244|+0.14|-0.04..+0.33|1.3|OPEN|
-|supertrend_ema200_trend@v2|XAUUSD@H1|1Y|52|+0.12|-0.11..+0.36|1.4|n<100|
-|supertrend_ema200_trend@v1|XAUUSD@H4|5Y|104|+0.12|-0.04..+0.29|1.4|OPEN|
-|supertrend_ema200_trend@v2|XAUUSD@H4|5Y|104|+0.12|-0.04..+0.29|1.4|OPEN|
-|supertrend_ema200_trend@v3|XAUUSD@H4|5Y|104|+0.12|-0.04..+0.29|1.4|OPEN|
-|supertrend_ema200_trend@v1|BTCUSD@H4|1Y|25|+0.12|-0.17..+0.40|1.5|n<100|
-|supertrend_ema200_trend@v2|BTCUSD@H4|1Y|25|+0.12|-0.17..+0.40|1.5|n<100|
-|supertrend_ema200_trend@v3|BTCUSD@H4|1Y|25|+0.12|-0.17..+0.40|1.5|n<100|
-|supertrend_ema200_trend@v1|BTCUSD@H4|10Y|182|+0.12|-0.05..+0.28|1.3|OPEN|
-|supertrend_ema200_trend@v2|BTCUSD@H4|10Y|182|+0.12|-0.05..+0.28|1.3|OPEN|
-(+28 more → data/backtests.csv)
+|supertrend_ema200_trend@v4|XAUUSD@H1|3Y|154|+0.30|+0.08..+0.53|1.7|FAV|
+|supertrend_ema200_trend@v4|BTCUSD@H1|1Y|72|+0.26|-0.15..+0.67|1.5|n<100|
+|supertrend_ema200_trend@v4|XAUUSD@H1|1Y|52|+0.26|-0.12..+0.63|1.6|n<100|
+|supertrend_ema200_trend@v4|BTCUSD@H1|10Y|429|+0.22|+0.03..+0.42|1.4|FAV|
+|supertrend_ema200_trend@v4|BTCUSD@H4|1Y|25|+0.22|-0.24..+0.69|1.6|n<100|
+|supertrend_ema200_trend@v4|BTCUSD@H4|10Y|182|+0.19|-0.07..+0.45|1.3|OPEN|
+|supertrend_ema200_trend@v4|XAUUSD@H4|5Y|104|+0.18|-0.08..+0.44|1.4|OPEN|
+|supertrend_ema200_trend@v4|BTCUSD@H1|3Y|181|+0.17|-0.08..+0.41|1.3|OPEN|
+|supertrend_ema200_trend@v4|XAUUSD@H1|5Y|251|+0.17|0.00..+0.33|1.3|FAV|
+(+44 more → data/backtests.csv)

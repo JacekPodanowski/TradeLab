@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** idle
+**Agent:** running `explore-20261009-2120` since 2026-10-09T22:20:33Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -17,11 +17,11 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `volatility-regime-gate-for-breakouts` | result in research/inbox/free/volatility-regime-gate-for-breakouts.md (2026-10-09) · 10 searches of about 10 |
 | `tv-index-opening-range-scripts` | result in research/inbox/free/tv-index-opening-range-scripts.md (2026-10-09) · 25 searches of about 15 |
 | `tv-xauusd-h4-trend-scripts` | result in research/inbox/free/tv-xauusd-h4-trend-scripts.md (2026-10-09) · 16 searches of about 15 |
-| `explore-20261007-1857` | result in research/inbox/free/explore-20261007-1857.md (2026-10-07) |
-| `explore-20261007-1924` | result in research/inbox/free/explore-20261007-1924.md (2026-10-07) |
-| `explore-20261007-1942` | result in research/inbox/free/explore-20261007-1942.md (2026-10-09) · 2 searches of about 15 |
-| `explore-20261009-1754` | result in research/inbox/free/explore-20261009-1754.md (2026-10-09) · 5 searches of about 15 |
-| `explore-20261009-1819` | result in research/inbox/free/explore-20261009-1819.md (2026-10-09) · 19 searches of about 15 |
+| `explore-20261009-1928` | result in research/inbox/free/explore-20261009-1928.md (2026-10-09) · 25 searches of about 15 |
+| `explore-20261009-2020` | result in research/inbox/free/explore-20261009-2020.md (2026-10-09) · 24 searches of about 15 |
+| `explore-20261009-2035` | result in research/inbox/free/explore-20261009-2035.md (2026-10-09) · 10 searches of about 15 |
+| `explore-20261009-2103` | result in research/inbox/free/explore-20261009-2103.md (2026-10-09) · 13 searches of about 15 |
+| `explore-20261009-2120` | running |
 
 ## Imports
 
@@ -29,13 +29,18 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-10-09 | `formations/overnight_gap_last_half_hour_continuation.yaml` | explore-20261009-1819#2 | testing |
-| 2026-10-09 | `formations/last_half_hour_overnight_reversal.yaml` | explore-20261009-1819#1 | testing |
-| 2026-10-09 | `formations/intraday_dip_recovery.yaml` | explore-20261009-1754#3 | testing |
+| 2026-10-09 | `session_extreme_shallow_fade` |  | archived: rejected; 7,097 events; excess +0.02 R; as a trade -0.20R after costs on 8,852 |
+| 2026-10-09 | `formations/quarter_hour_boundary_reversal.yaml` | explore-20261009-2035#2 | testing |
+| 2026-10-09 | `turn_of_candle` |  | archived: rejected; 407,933 events; excess -0.04 R; as a trade -0.67R after costs on 355,0 |
+| 2026-10-09 | `keltner_channel_breakout` |  | archived: rejected; 9,700 events; excess +0.04 R; as a trade -0.06R after costs on 15,991 |
+| 2026-10-09 | `strategies/rsi_trend_pullback/v1.tsf.yaml` | explore-20261009-1928#1 | testing |
+| 2026-10-09 | `overnight_gap_last_half_hour_continuation` |  | archived: rejected; 5,140 events; excess -0.04 R; as a trade -0.20R after costs on 5,136 |
+| 2026-10-09 | `last_half_hour_overnight_reversal` |  | archived: rejected; 4,876 events; excess -0.01 R; as a trade -0.21R after costs on 4,878 |
+| 2026-10-09 | `intraday_dip_recovery` |  | archived: rejected; 3,609 events; excess -0.00 R; as a trade -0.14R after costs on 6,243 |
 | 2026-10-09 | `strategies/opex_week_long/v1.tsf.yaml` | explore-20261009-1754#2 | testing |
-| 2026-10-09 | `formations/session_open_fade.yaml` | explore-20261009-1754#1 | testing |
-| 2026-10-09 | `formations/xauusd_fvg_h1_trend.yaml` | explore-20261007-1942#2 | testing |
-| 2026-10-09 | `formations/xauusd_friday_anomaly.yaml` | explore-20261007-1942#1 | testing |
+| 2026-10-09 | `session_open_fade` |  | archived: rejected; 7,271 events; excess -0.01 R; as a trade -0.13R after costs on 12,616 |
+| 2026-10-09 | `xauusd_fvg_h1_trend` |  | archived: rejected; 2,788 events; excess +0.01 R; as a trade -0.17R after costs on 7,040 |
+| 2026-10-09 | `xauusd_friday_anomaly` |  | archived: rejected; 438 events; excess +0.02 R; as a trade -0.01R after costs on 511 |
 | 2026-10-09 | `strategies/xauusd_h4_breakout_ema/v1.tsf.yaml` | tv-xauusd-h4-trend-scripts#1 | testing |
 | 2026-10-09 | `orb_range_stop` | tv-index-opening-range-scripts#1 | archived: 3Y -0.027R/tr on 1657 (not above +0.02: no edge now), 10Y -173.0R (-0.03R/tr) on |
 | 2026-10-09 | `vol_gated_donchian` | volatility-regime-gate-for-breakouts#1 | archived: 3Y -0.044R/tr on 1383 (not above +0.02: no edge now), 10Y -433.2R (-0.10R/tr) on |
@@ -44,8 +49,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-09 | `tokyo_open_range_break_usdjpy` |  | archived: rejected; 170 events; excess -0.20 R; as a trade -0.23R after costs on 244 |
 | 2026-10-09 | `strategies/xagusd_h1_ema_cross/v1.tsf.yaml` | slow-fx-carry-trend-gold-swing-rules#2 | testing |
 | 2026-10-09 | `strategies/xauusd_h4_donchian/v1.tsf.yaml` | slow-fx-carry-trend-gold-swing-rules#1 | testing |
-| 2026-10-09 | `eurusd_stoch_trend` | quantconnect-strategy-library-fx-gold-indices#1 | archived: 3Y -0.10R/tr ±0.08 on 191: loses now, the interval is below 0 |
-| 2026-10-09 | `bb_stretch_fade` |  | archived: rejected; 1,007 events; excess -0.03 R; as a trade -0.16R after costs on 1,043 |
-| 2026-10-09 | `elder_impulse` | explore-20261007-1924#2 | archived: 3Y -0.103R/tr on 344 (not above +0.02: no edge now), 10Y -84.1R (-0.08R/tr) on 1 |
-| 2026-10-09 | `strategies/ichimoku_tk_cloud/v1.tsf.yaml` | explore-20261007-1924#1 | testing |
-| 2026-10-09 | `strategies/w52wh_long/v1.tsf.yaml` | explore-20261007-1857#5 | testing |

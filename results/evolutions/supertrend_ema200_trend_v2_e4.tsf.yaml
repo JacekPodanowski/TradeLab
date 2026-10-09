@@ -1,0 +1,78 @@
+# Evolution e4 of supertrend_ema200_trend@v2 (C-0141): for reading only, never loaded, backfilled or traded.
+# The chain's version, if any, is in strategies/supertrend_ema200_trend/; results/EVOLUTIONS.md.
+tsf: '1.1'
+meta:
+  id: supertrend_ema200_trend
+  version: 2e4
+  name: Supertrend flip in the EMA-200 trend, held until the flip back (H1 and H4)
+  author: inventor
+  created: 2026-10-09
+  scope: {type: general}
+  description: '[GENERAL] Works on: BTCUSD, XAUUSD. On H1 and H4, go long when the Supertrend (10, 3) flips up while
+    the close is above the EMA 200 (short: the mirror); no target, the trade is held until the Supertrend flips
+    back, with a wide 5-ATR safety stop. Source: "Bitcoin SuperFlip" (TradingView, open source, BTCUSD 1H): its
+    report ran 2011-2026 with 107 trades, PF 2.45 and, unlike almost every other script on the site, a commission
+    of 0.075% and one tick of slippage; the Supertrend length and factor are not stated on the page, so the usual
+    10 and 3 are used and tuned. Hypothesis: our supertrend_adx failed on short timeframes (-0.06R over 5,185 trades);
+    a slow trend-follower on H1 and H4 trades ~10 times a year, so costs matter little and the few big winners of
+    a trending market (bitcoin, gold) can pay for many small losses. Tested by the backfill.
+
+    '
+  tags: [trend, supertrend, ema, btc, gold, h1, h4, tradingview, invented]
+  lineage:
+    parent: supertrend_ema200_trend@v2
+    origin: evolver
+    created: 2026-10-09T19:54Z
+    changes:
+    - {path: params.sl_atr, from: 5.0, to: 3.0}
+    evidence:
+      chain: C-0141
+      evolution: 4
+      why: 'the climb (T-69): each step better than the one before on train (decide.climb_better), the pick at least
+        the base''s total and R a trade on check (decide.climb_check)'
+      steps: [sl_atr 5.0→4.5, sl_atr 4.5→4.0, sl_atr 4.0→3.5, sl_atr 3.5→3.0]
+      window:
+        train: ['2016-04-01', '2023-04-01']
+        check: ['2023-04-01', '2026-04-01']
+      train:
+        base: {n: 841, total_r: 72.75, r_per_trade: 0.086}
+        new: {n: 841, total_r: 124.05, r_per_trade: 0.147}
+      check: {base: null, new: null}
+market:
+  symbols: [BTCUSD, XAUUSD]
+  timeframes: [H1, H4]
+session:
+  timezone: UTC
+  days: [mon, tue, wed, thu, fri, sat, sun]
+  flatten: {before_weekend: false}
+  max_hold: 60d
+params: {st_len: 10, st_mult: 3.0, sl_atr: 3.0}
+indicators:
+  atr: {fn: atr, length: 14}
+  st:
+    fn: supertrend
+    length: $st_len
+    mult: $st_mult
+    tfs: [H1, H4]
+  ema_t: {fn: ema, length: 200}
+open:
+  long:
+    trigger: st.dir == 1 and st.dir[1] == -1 and close > ema_t and st.dir@H4 == 1
+    order: {type: market}
+  short:
+    trigger: st.dir == -1 and st.dir[1] == 1 and close < ema_t and st.dir@H4 == -1
+    order: {type: market}
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss: {atr: $sl_atr}
+  exit_when: {long: st.dir == -1, short: st.dir == 1}
+risk: {size: default}
+evolution:
+  tune:
+    st_mult:
+      choices: [2.0, 3.0, 4.0, 5.0]
+    st_len:
+      choices: [10, 20]
+  max_changes_per_version: 1
+  objective: expectancy_r

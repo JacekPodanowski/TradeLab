@@ -100,3 +100,23 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-09 · **cp_head_and_shoulders_bottom_wide** · rejected; 605 events; excess +0.07 R; as a trade -0.12R after costs on 665
 - 2026-10-09 · **cp_three_bar_reversal** · rejected; 13,597 events; excess -0.00 R; as a trade -0.10R after costs on 20,051
 - 2026-10-09 · **cp_three_falling_peaks** · rejected; 979 events; excess -0.04 R; as a trade -0.17R after costs on 1,240
+- 2026-10-09 · **cp_three_rising_valleys** · rejected; 1,191 events; excess +0.04 R; as a trade -0.09R after costs on 1,484
+- 2026-10-09 · **cp_triple_top** · rejected; 302 events; excess -0.02 R; as a trade -0.15R after costs on 348
+- 2026-10-09 · **cp_rising_wedge** · superseded by cp_rising_wedge_wide (the same claim on more data: rejected); 91 events; excess -0.05 R
+- 2026-10-09 · **cp_rising_wedge_wide** · rejected; 652 events; excess -0.09 R; as a trade -0.37R after costs on 659
+- 2026-10-09 · **cp_symmetrical_triangle** · superseded by cp_symmetrical_triangle_wide (the same claim on more data: rejected); 132 events; excess -0.03 R; as a trade -0.11R after costs on 136
+- 2026-10-09 · **cp_symmetrical_triangle_wide** · rejected; 1,298 events; excess +0.01 R; as a trade -0.24R after costs on 1,303
+- 2026-10-09 · **cp_triple_bottom** · superseded by cp_triple_bottom_wide (the same claim on more data: rejected); 166 events; excess +0.01 R; as a trade -0.12R after costs on 181
+- 2026-10-09 · **cp_triple_bottom_wide** · rejected; 305 events; excess +0.02 R; as a trade -0.17R after costs on 334
+- 2026-10-09 · **cp_two_tall_bars** · rejected; 5,849 events; excess +0.03 R; as a trade -0.07R after costs on 8,461
+- 2026-10-09 · **cp_vertical_run_down** · rejected; 6,038 events; excess -0.03 R; as a trade -0.12R after costs on 7,281
+- 2026-10-09 · **cp_vertical_run_up** (+ its inverse) · rejected (its inverse too); 6,664 events; excess -0.05 R
+- 2026-10-09 · **intraday_dip_recovery** · rejected; 3,609 events; excess -0.00 R; as a trade -0.14R after costs on 6,243
+- 2026-10-09 · **last_half_hour_overnight_reversal** · rejected; 4,876 events; excess -0.01 R; as a trade -0.21R after costs on 4,878
+- 2026-10-09 · **overnight_gap_last_half_hour_continuation** · rejected; 5,140 events; excess -0.04 R; as a trade -0.20R after costs on 5,136
+- 2026-10-09 · **session_open_fade** · rejected; 7,271 events; excess -0.01 R; as a trade -0.13R after costs on 12,616
+- 2026-10-09 · **xauusd_friday_anomaly** · rejected; 438 events; excess +0.02 R; as a trade -0.01R after costs on 511
+- 2026-10-09 · **xauusd_fvg_h1_trend** · rejected; 2,788 events; excess +0.01 R; as a trade -0.17R after costs on 7,040
+- 2026-10-09 · **keltner_channel_breakout** · rejected; 9,700 events; excess +0.04 R; as a trade -0.06R after costs on 15,991
+- 2026-10-09 · **turn_of_candle** · rejected; 407,933 events; excess -0.04 R; as a trade -0.67R after costs on 355,071
+- 2026-10-09 · **session_extreme_shallow_fade** · rejected; 7,097 events; excess +0.02 R; as a trade -0.20R after costs on 8,852

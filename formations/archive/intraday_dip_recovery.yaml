@@ -51,4 +51,26 @@ claim:
   horizon_bars: 30
   direction: with
   move_atr: 1.0
-status: untested
+status: rejected
+results:
+  tested: '2026-10-09'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 3609
+  excess_r: -0.003
+  ci: [-0.038, 0.031]
+  p: 0.88291
+  q: 1.0
+  hit: 0.507
+  baseline_hit: 0.508
+  backtest:
+    trades: 6243
+    e_r: -0.143
+    ci: [-0.169, -0.117]
+    pf: 0.73
+    total_r: -893.8
+    cost_atr: 0.161
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.00 R, 90% CI top +0.03 < 0.1; as a trade -0.14R after costs on 6243'
+  report: results/formations/intraday_dip_recovery.md

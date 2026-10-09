@@ -1,0 +1,77 @@
+# Harvested from explore-20261009-2035#2 by the free research agents (2026-10-09); imported untested (T-64).
+formation: '1'
+id: quarter_hour_boundary_reversal
+name: Quarter-hour boundary-minute reversal
+kind: reversal
+source:
+  type: paper
+  ref: 'Kim & Hansen (2026), The Quarter-Hour Effect: Periodic Algorithmic Trading and Return Predictability in Cryptocurrency
+    Futures, arXiv 2607.09426'
+  link: https://arxiv.org/abs/2607.09426v1
+  summary: 'In cryptocurrency futures minute returns there is a significantly negative autocorrelation at lag 1 between the
+    last minute of each 15-minute block (m=14) and the first minute of the next block (m=15, the quarter-hour boundary), plus
+    a lattice of positive autocorrelation at lag 15 at the boundary minutes 0/15/30/45. The paper does not do a net-of-cost
+    trading assessment.
+
+    '
+  harvest: explore-20261009-2035#2
+description: 'On M1 bars: when the last minute of a 15-minute block (bar at :14, :29, :44 or :59) is down, the boundary-minute
+  bar that follows tends to close up, and vice versa (negative first-order autocorrelation across the quarter-hour boundary).
+
+  '
+market:
+  symbols:
+  - BTCUSD
+  - ETHUSD
+  timeframes:
+  - M1
+session:
+  timezone: UTC
+  windows:
+  - - 00:00
+    - '23:59'
+params: {}
+indicators:
+  atr:
+    fn: atr
+    length: 14
+detect:
+  long: (time_is('00:14') or time_is('00:29') or time_is('00:44') or time_is('00:59') or time_is('01:14') or time_is('01:29')
+    or time_is('01:44') or time_is('01:59') or time_is('02:14') or time_is('02:29') or time_is('02:44') or time_is('02:59')
+    or time_is('03:14') or time_is('03:29') or time_is('03:44') or time_is('03:59') or time_is('04:14') or time_is('04:29')
+    or time_is('04:44') or time_is('04:59') or time_is('05:14') or time_is('05:29') or time_is('05:44') or time_is('05:59')
+    or time_is('06:14') or time_is('06:29') or time_is('06:44') or time_is('06:59') or time_is('07:14') or time_is('07:29')
+    or time_is('07:44') or time_is('07:59') or time_is('08:14') or time_is('08:29') or time_is('08:44') or time_is('08:59')
+    or time_is('09:14') or time_is('09:29') or time_is('09:44') or time_is('09:59') or time_is('10:14') or time_is('10:29')
+    or time_is('10:44') or time_is('10:59') or time_is('11:14') or time_is('11:29') or time_is('11:44') or time_is('11:59')
+    or time_is('12:14') or time_is('12:29') or time_is('12:44') or time_is('12:59') or time_is('13:14') or time_is('13:29')
+    or time_is('13:44') or time_is('13:59') or time_is('14:14') or time_is('14:29') or time_is('14:44') or time_is('14:59')
+    or time_is('15:14') or time_is('15:29') or time_is('15:44') or time_is('15:59') or time_is('16:14') or time_is('16:29')
+    or time_is('16:44') or time_is('16:59') or time_is('17:14') or time_is('17:29') or time_is('17:44') or time_is('17:59')
+    or time_is('18:14') or time_is('18:29') or time_is('18:44') or time_is('18:59') or time_is('19:14') or time_is('19:29')
+    or time_is('19:44') or time_is('19:59') or time_is('20:14') or time_is('20:29') or time_is('20:44') or time_is('20:59')
+    or time_is('21:14') or time_is('21:29') or time_is('21:44') or time_is('21:59') or time_is('22:14') or time_is('22:29')
+    or time_is('22:44') or time_is('22:59') or time_is('23:14') or time_is('23:29') or time_is('23:44') or time_is('23:59'))
+    and close < open
+  short: (time_is('00:14') or time_is('00:29') or time_is('00:44') or time_is('00:59') or time_is('01:14') or time_is('01:29')
+    or time_is('01:44') or time_is('01:59') or time_is('02:14') or time_is('02:29') or time_is('02:44') or time_is('02:59')
+    or time_is('03:14') or time_is('03:29') or time_is('03:44') or time_is('03:59') or time_is('04:14') or time_is('04:29')
+    or time_is('04:44') or time_is('04:59') or time_is('05:14') or time_is('05:29') or time_is('05:44') or time_is('05:59')
+    or time_is('06:14') or time_is('06:29') or time_is('06:44') or time_is('06:59') or time_is('07:14') or time_is('07:29')
+    or time_is('07:44') or time_is('07:59') or time_is('08:14') or time_is('08:29') or time_is('08:44') or time_is('08:59')
+    or time_is('09:14') or time_is('09:29') or time_is('09:44') or time_is('09:59') or time_is('10:14') or time_is('10:29')
+    or time_is('10:44') or time_is('10:59') or time_is('11:14') or time_is('11:29') or time_is('11:44') or time_is('11:59')
+    or time_is('12:14') or time_is('12:29') or time_is('12:44') or time_is('12:59') or time_is('13:14') or time_is('13:29')
+    or time_is('13:44') or time_is('13:59') or time_is('14:14') or time_is('14:29') or time_is('14:44') or time_is('14:59')
+    or time_is('15:14') or time_is('15:29') or time_is('15:44') or time_is('15:59') or time_is('16:14') or time_is('16:29')
+    or time_is('16:44') or time_is('16:59') or time_is('17:14') or time_is('17:29') or time_is('17:44') or time_is('17:59')
+    or time_is('18:14') or time_is('18:29') or time_is('18:44') or time_is('18:59') or time_is('19:14') or time_is('19:29')
+    or time_is('19:44') or time_is('19:59') or time_is('20:14') or time_is('20:29') or time_is('20:44') or time_is('20:59')
+    or time_is('21:14') or time_is('21:29') or time_is('21:44') or time_is('21:59') or time_is('22:14') or time_is('22:29')
+    or time_is('22:44') or time_is('22:59') or time_is('23:14') or time_is('23:29') or time_is('23:44') or time_is('23:59'))
+    and close > open
+claim:
+  horizon_bars: 1
+  direction: with
+  move_atr: 0.1
+status: testing

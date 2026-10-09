@@ -43,4 +43,26 @@ claim:
   horizon_bars: 13
   direction: with
   move_atr: 1.0
-status: untested
+status: rejected
+results:
+  tested: '2026-10-09'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 5140
+  excess_r: -0.04
+  ci: [-0.067, -0.013]
+  p: 0.0144
+  q: 0.1271
+  hit: 0.482
+  baseline_hit: 0.502
+  backtest:
+    trades: 5136
+    e_r: -0.201
+    ci: [-0.227, -0.175]
+    pf: 0.65
+    total_r: -1032.6
+    cost_atr: 0.194
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.04 R, 90% CI top -0.01 < 0.1; as a trade -0.20R after costs on 5136'
+  report: results/formations/overnight_gap_last_half_hour_continuation.md

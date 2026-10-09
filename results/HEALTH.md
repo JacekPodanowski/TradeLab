@@ -1,5 +1,5 @@
-# HEALTH 7d | uptime 34.2% | gaps 76 | reconnects 32 | orders 12 ok / 0 rejected
-window 10-02 16:30 → 10-09 15:24 UTC (ends at the Trader's last collected row)
+# HEALTH 7d | uptime 33.6% | gaps 75 | reconnects 35 | orders 5 ok / 0 rejected
+window 10-02 22:15 → 10-09 19:27 UTC (ends at the Trader's last collected row)
 
 ## GAPS (asleep, offline or stopped: bars not evaluated)
 |start UTC|dur|why|positions affected|handled|
@@ -28,17 +28,18 @@ window 10-02 16:30 → 10-09 15:24 UTC (ends at the Trader's last collected row)
 |10-03 12:30|0h01m|GAP|4|4 resumed|
 |10-03 12:15|0h01m|GAP|5|5 resumed|
 |10-03 12:00|0h01m|GAP|5|5 resumed|
-(+51 more → the panel's Health page)
+(+50 more → the panel's Health page)
 
 ## ERRORS (grouped)
 |code|count|first|last|example|
-|BROKER_LOST|23|10-02 22:18|10-09 14:19|TIMEOUT: no reply to payloadType 2121 within 20.0s|
+|BROKER_LOST|26|10-02 22:18|10-09 18:14|BLOCKED_PAYLOAD_TYPE: You are being rate limited|
+|BUNDLE_REFUSED|13|10-09 17:26|10-09 17:42||
 |BROKER_ERROR|5|10-03 05:30|10-03 17:30|CANT_ROUTE_REQUEST: Cannot route request|
 
 ## JOURNAL
 trades 80 | open 0 | dropped 0 | hash changes 0 | versions loaded 14
 
 ## BAR DATA (the Lab's M1 cache; topped up hourly; stale = over 2 h behind on a trading day)
-last top-up 2026-10-09 16:22 UTC (through the Trader)
-AUDUSD 10m | BTCUSD 10m | ETHUSD 10m | EURUSD 10m | GBPUSD 10m | GER40 10m | NAS100 10m | SOLUSD 10m | US500 10m | USDCAD 10m | USDJPY 10m | XAGUSD 10m | XAUUSD 10m | XMRUSD 10m | XRPUSD 10m | XTIUSD 10m
+last top-up 2026-10-09 21:28 UTC (through the Trader)
+AUDUSD 49m | BTCUSD 49m | ETHUSD 49m | EURUSD 49m | GBPUSD 49m | GER40 49m | NAS100 49m | SOLUSD 49m | US500 49m | USDCAD 49m | USDJPY 49m | XAGUSD 49m | XAUUSD 49m | XMRUSD 49m | XRPUSD 49m | XTIUSD 49m
 stale: none

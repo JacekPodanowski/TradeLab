@@ -18,11 +18,11 @@
 
 ## BACKTESTS (backfill, iid CI)
 |variant|track|period|N|E|CI|PF|v|
-|ema200_adx_gold_cross@v1|XAUUSD@H1|3Y|355|+0.27|+0.08..+0.46|1.4|FAV|
-|ema200_adx_gold_cross@v1|XAUUSD@H1|5Y|583|+0.17|+0.03..+0.31|1.2|FAV|
+|ema200_adx_gold_cross@v1|XAUUSD@H1|3Y|355|+0.28|+0.09..+0.46|1.4|FAV|
+|ema200_adx_gold_cross@v1|XAUUSD@H1|5Y|583|+0.18|+0.04..+0.32|1.2|FAV|
 |ema200_adx_gold_cross@v1|XAUUSD@H1|1Y|125|+0.14|-0.17..+0.45|1.2|OPEN|
-|ema200_adx_gold_cross@v1|NAS100@H1|3Y|427|+0.03|-0.14..+0.20|1.0|OPEN|
-|ema200_adx_gold_cross@v1|XAUUSD@H1|10Y|1147|+0.02|-0.07..+0.12|1.0|OPEN|
-|ema200_adx_gold_cross@v1|NAS100@H1|5Y|676|-0.04|-0.17..+0.09|0.9|OPEN|
-|ema200_adx_gold_cross@v1|NAS100@H1|1Y|137|-0.08|-0.34..+0.18|0.9|OPEN|
-|ema200_adx_gold_cross@v1|NAS100@H1|10Y|1368|-0.11|-0.20..-0.03|0.9|AVOID|
+|ema200_adx_gold_cross@v1|XAUUSD@H1|10Y|1147|+0.03|-0.06..+0.13|1.0|OPEN|
+|ema200_adx_gold_cross@v1|NAS100@H1|3Y|427|+0.01|-0.15..+0.17|1.0|OPEN|
+|ema200_adx_gold_cross@v1|NAS100@H1|5Y|676|-0.06|-0.18..+0.06|0.9|OPEN|
+|ema200_adx_gold_cross@v1|NAS100@H1|1Y|137|-0.09|-0.35..+0.16|0.9|OPEN|
+|ema200_adx_gold_cross@v1|NAS100@H1|10Y|1368|-0.14|-0.22..-0.06|0.8|AVOID|
