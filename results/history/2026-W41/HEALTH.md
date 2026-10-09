@@ -1,8 +1,10 @@
-# HEALTH 7d | uptime 56.9% | gaps 75 | reconnects 29 | orders 80 ok / 0 rejected
-window 09-30 10:09 → 10-06 21:47 UTC (ends at the Trader's last collected row)
+# HEALTH 7d | uptime 45.7% | gaps 73 | reconnects 30 | orders 37 ok / 0 rejected
+window 10-02 12:21 → 10-07 19:22 UTC (ends at the Trader's last collected row)
 
 ## GAPS (asleep, offline or stopped: bars not evaluated)
 |start UTC|dur|why|positions affected|handled|
+|10-07 10:09|0h04m|RESTART|0|none|
+|10-06 22:00|12h09m|GAP+NOT_EVALUATED|0|none|
 |10-06 18:12|0h49m|GAP+NOT_EVALUATED|0|none|
 |10-06 07:50|2h38m|GAP+NOT_EVALUATED|0|none|
 |10-05 18:18|9h59m|GAP+NOT_EVALUATED|0|none|
@@ -26,22 +28,17 @@ window 09-30 10:09 → 10-06 21:47 UTC (ends at the Trader's last collected row)
 |10-03 11:45|0h01m|GAP|5|5 resumed|
 |10-03 11:30|0h01m|GAP|5|5 resumed|
 |10-03 11:15|0h01m|GAP|5|5 resumed|
-|10-03 11:00|0h01m|GAP|5|5 resumed|
-|10-03 10:45|0h01m|GAP|5|5 resumed|
-(+50 more → the panel's Health page)
+(+48 more → the panel's Health page)
 
 ## ERRORS (grouped)
 |code|count|first|last|example|
-|BROKER_LOST|22|09-30 12:52|10-06 21:17|BLOCKED_PAYLOAD_TYPE: You are being rate limited|
-|LOOP_ERROR|11|09-30 10:10|10-02 11:24|No module named 'sqlalchemy'|
-|BROKER_ERROR|7|09-30 12:52|10-03 17:30|CANT_ROUTE_REQUEST: Cannot route request|
-|TRACK_ERROR|7|09-30 10:25|09-30 10:25|BLOCKED_PAYLOAD_TYPE: You are being rate limited|
-|RECONCILE_ERROR|1|09-30 10:15|09-30 10:15|INCORRECT_BOUNDARIES: Incorrect period boundaries|
+|BROKER_LOST|21|10-02 22:18|10-07 12:13|BLOCKED_PAYLOAD_TYPE: You are being rate limited|
+|BROKER_ERROR|5|10-03 05:30|10-03 17:30|CANT_ROUTE_REQUEST: Cannot route request|
 
 ## JOURNAL
-trades 78 | open 0 | dropped 0 | hash changes 0 | versions loaded 12
+trades 80 | open 0 | dropped 0 | hash changes 0 | versions loaded 14
 
 ## BAR DATA (the Lab's M1 cache; topped up hourly; stale = over 2 h behind on a trading day)
-last top-up 2026-10-06 21:06 UTC (through the Trader)
-AUDUSD - | BTCUSD 13.1h STALE | ETHUSD - | EURUSD 13.1h STALE | GBPUSD 13.1h STALE | GER40 - | NAS100 13.1h STALE | US500 63706.2h STALE | USDCAD - | USDJPY 13.1h STALE | XAGUSD - | XAUUSD 13.1h STALE | XTIUSD 13.1h STALE
-stale: BTCUSD, EURUSD, GBPUSD, NAS100, US500, USDJPY, XAUUSD, XTIUSD
+last top-up 2026-10-09 12:21 UTC (through the Trader)
+AUDUSD 2m | BTCUSD 2m | ETHUSD 2m | EURUSD 2m | GBPUSD 2m | GER40 2m | NAS100 2m | SOLUSD 2m | US500 2m | USDCAD 2m | USDJPY 2m | XAGUSD 2m | XAUUSD 2m | XMRUSD 2m | XRPUSD 2m | XTIUSD 2m
+stale: none
