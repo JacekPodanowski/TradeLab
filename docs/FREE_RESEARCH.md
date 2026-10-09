@@ -20,7 +20,7 @@ For the Manager and every agent session the WebHarvester is a **black box**: nev
 | The answer for review | `research/inbox/free/<id>.md`, with Python's **draft check** at its end | the Lab copies it here and deletes it from WebHarvester (its git history keeps it) |
 | What the agents see of TradeLab | `WebHarvester/brief/`, three files (owner, 2026-10-09: fewer to read; T-67): `how.md` (research/brief/format.md, the engine's vocabulary, the two generic examples), `known.md` (their failed drafts with the numbers, failed.md's lines, our names, leads seen or dropped, the sources and blocked sites earlier results used), `costs.md` | the Lab (`write_brief`), every sync |
 | The agents' draft check | `WebHarvester/tools/check_draft.py` → `python -m tradelab.research.draftcheck` (our validator, from the read-only source in their container; the symbols from brief/costs.md) | TradeLab (T-65) |
-| The state | `results/HARVESTER.md` (and `tradelab research harvester status`); the panel's WebHarvester page | the Lab |
+| The state | `results/HARVESTER.md` (and `tradelab research harvester status`); the panel's WebHarvester page, with one live line on how the running agent is doing (its searches, the files it wrote, refused actions, its latest step: `WebHarvester/live.json`, every 5 s) | the Lab |
 
 ## How it runs
 
@@ -87,7 +87,8 @@ see **only what we copy for them**, never a path into TradeLab:
   vocabulary. **Never** the compendium, under_test.md, our strategies or formations, results or numbers of ours
   beyond failed.md. `research/brief/README.md` says what may go in.
 - WebHarvester's `opencode.json` allows the shell (the agents use `curl` for the GitHub API and Reddit's RSS),
-  `ask`s for any folder outside theirs (a headless run refuses it) and denies the TradeLab folder. The shell is
+  denies any folder outside theirs and the TradeLab folder (since 2026-10-09: `ask` made a headless run refuse the
+  read and end with nothing saved; a denial is only an error the agent reads, and it goes on). The shell is
   why **the agents never run on the PC itself**: there it could read TradeLab and `.env`. `tradelab research
   harvester run` refuses outside the container unless `--on-host` is given. (Residual: in the container the
   shell can read the mounted source code and the OpenCode login; no secrets of ours.)

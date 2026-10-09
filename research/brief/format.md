@@ -18,7 +18,8 @@ history automatically (no person reads it first):
 
 Link it from its item in the report: `**File:** strategies/<family>/v1.tsf.yaml`. **Check every file before you
 finish:** `python tools/check_draft.py strategies/<family>/v1.tsf.yaml formations/<id>.yaml` prints `OK` or
-the errors to fix; a file with errors isn't tested. Use only what the vocabulary below lists. If the idea needs
+the errors to fix; a file with errors isn't tested. Don't open the checker's code: it is outside your folder,
+and reading there ends your run. Use only what the vocabulary below lists. If the idea needs
 something that isn't there, write no file: give the rules in words and say what is missing; that is fine.
 
 - Make every number worth testing a **param** (`$sl_atr`), the stop and the target always, and list the params

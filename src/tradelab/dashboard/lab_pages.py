@@ -346,7 +346,7 @@ def harvester_ctx(root: Path, data: Path, now: datetime | None = None) -> dict:
         cur = {"id": snap["running"], "topic": str(t.get("topic") or "").strip(), "budget": searches(t) if t else None,
                "focus": str(t.get("focus") or "").strip(), "started": started,
                "minutes": int((now - started).total_seconds() // 60) if started else None,
-               "tries": st_topics.get(snap["running"], {}).get("tries", 0)}
+               "tries": st_topics.get(snap["running"], {}).get("tries", 0), "live": snap.get("live")}
 
     recent = []
     for tid, l in ledger.items():

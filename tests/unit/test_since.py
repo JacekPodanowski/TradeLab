@@ -78,7 +78,7 @@ def test_what_changed_since_the_last_run(tmp_path):
     assert "evolver: 1 search" in man and "1 refused" in man
     assert "old: pin ['v2'], prune ['v1']" in man
     assert "fresh" in man and "gone" not in man
-    assert "not built yet" in man and "T-64" in man and "T-72" not in man       # the formation recipe (T-72) exists now
+    assert "not built yet" in man and "T-64" not in man and "T-72" not in man       # the formation recipe (T-72) exists now
     assert "strategies from formations" in man.split("nothing new")[1]
 
 
@@ -113,6 +113,19 @@ def test_cards_count_imported_files_once_the_intake_log_exists(tmp_path):
     man = since.since_md(root).split("## Manager")[1].split("## Inventor")[0]
     assert "b: refused (python block)" in man
     assert "imports" not in man.split("nothing new")[-1] or "T-64" not in man
+
+
+def test_harvested_drafts_survive_by_their_backfill_or_verdict(tmp_path):
+    root = _repo(tmp_path)
+    _w(root, "results/BACKFILL.md", _table({"h_win@v1": (0.1, 30.0), "h_lose@v1": (-0.1, -30.0)}))
+    for fam in ("h_win", "h_lose"):
+        _w(root, f"strategies/{fam}/v1.tsf.yaml", "tsf: '1.2'\n")
+    _w(root, "formations/h_form.yaml", "id: h_form\nstatus: confirmed\n")
+    _w(root, "research/intake.jsonl", "".join(
+        f'{{"name": "{n}", "kind": "{k}", "state": "imported", "source": "x#1"}}\n'
+        for n, k in (("h_win", "strategy"), ("h_lose", "strategy"), ("h_form", "formation"))))
+    assert since.harvested_survivors(root) == ["h_win", "formation h_form"]
+    assert "harvested drafts that survived (review" in since.since_md(root)
 
 
 def test_write_only_when_changed(tmp_path):

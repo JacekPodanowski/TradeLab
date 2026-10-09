@@ -35,6 +35,7 @@ import os
 import re
 import shutil
 import subprocess
+import tempfile
 import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -108,6 +109,51 @@ def count_searches(output: str) -> int:
     return sum(1 for ln in output.splitlines() if SEARCH_LINE.search(ln) and not ln.lstrip().startswith("Error"))
 
 
+LIVE = "live.json"               # WebHarvester/live.json: how the running agent is doing, one sentence (the panel)
+ANSI = re.compile(r"\x1b\[[0-9;]*[A-Za-z]")
+TOOL_LINE = re.compile(r"^[\s|│✗✓→•*>-]*(websearch|webfetch|read|write|edit|patch|bash|glob|grep|list)\b\s*(.*)$", re.I)
+
+
+def progress_line(output: str) -> str:
+    """One sentence on how an agent's run is going, read from its output so far (owner, 2026-10-09: "how it is
+    going, not that it is going"): its searches and page reads, the files it wrote, refused actions, its latest
+    step. Tolerant of OpenCode's format: an unknown line shows as the latest step."""
+    lines = [x for x in (ANSI.sub("", ln).strip() for ln in output.splitlines()) if x]
+    written, refused, last = [], 0, None
+    for ln in lines:
+        m = TOOL_LINE.match(ln)
+        if not m:
+            continue
+        last = ln
+        if ln.startswith("✗") or "rejected" in ln or ln.endswith("failed"):
+            refused += 1
+        elif m[1].lower() in ("write", "edit", "patch") and m[2]:
+            f = m[2].split()[0]
+            written += [] if f in written else [f]
+    now = (last or (lines[-1] if lines else "starting up")).lstrip("|│→• ")
+    files = (f"{len(written)} file(s) written ({', '.join(Path(f).name for f in written[-3:])})" if written
+             else "no file written yet")
+    return (f"{count_searches(output)} searches or page reads, {files}"
+            + (f", {refused} refused action(s)" if refused else "") + f"; latest: {now[:140]}")
+
+
+def _write_live(work: Path, line: str | None) -> None:
+    p = Path(work) / LIVE
+    if line is None:
+        p.unlink(missing_ok=True)
+        return
+    tmp = p.with_suffix(".tmp")
+    tmp.write_text(json.dumps({"at": now_iso(), "line": line}), encoding="utf-8")
+    os.replace(tmp, p)
+
+
+def read_live(work: Path) -> str | None:
+    try:
+        return json.loads((Path(work) / LIVE).read_text(encoding="utf-8")).get("line")
+    except (OSError, ValueError, AttributeError):
+        return None
+
+
 class Paused(Exception):
     """Research went to sleep while an agent ran: it was stopped, the topic waits."""
 
@@ -118,22 +164,29 @@ def paused(work: Path) -> bool:
 
 def _agent(cmd: list[str], work: Path, timeout_s: int) -> str:
     """One `opencode run`: its output; stopped (Paused) when the `paused` flag appears, TimeoutExpired past
-    timeout_s."""
-    p = subprocess.Popen(cmd, cwd=work, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                         text=True, encoding="utf-8", errors="replace")   # stdin closed: an open one makes
-    #                                                     `opencode run` wait for it forever (2026-10-09)
-    end = time.monotonic() + timeout_s
-    while True:
-        try:
-            out, _ = p.communicate(timeout=POLL_S)
-            return out or ""
-        except subprocess.TimeoutExpired:
-            if paused(work) or time.monotonic() > end:
-                p.kill()
-                p.communicate()
-                if paused(work):
-                    raise Paused() from None
-                raise
+    timeout_s. Meanwhile live.json says how it is going (progress_line), for the panel."""
+    _write_live(work, "starting up")
+    with tempfile.TemporaryFile("w+", encoding="utf-8", errors="replace") as out:
+        p = subprocess.Popen(cmd, cwd=work, stdin=subprocess.DEVNULL, stdout=out, stderr=subprocess.STDOUT)
+        #                     stdin closed: an open one makes `opencode run` wait for it forever (2026-10-09)
+        end, seen = time.monotonic() + timeout_s, None
+        while True:
+            try:
+                p.wait(timeout=POLL_S)
+                out.seek(0)
+                return out.read()
+            except subprocess.TimeoutExpired:
+                out.seek(0)
+                line = progress_line(out.read())
+                if line != seen:
+                    _write_live(work, line)
+                    seen = line
+                if paused(work) or time.monotonic() > end:
+                    p.kill()
+                    p.wait()
+                    if paused(work):
+                        raise Paused() from None
+                    raise
 
 
 def run_topic(work: Path, tid: str, models: list[str], opencode: str = "opencode",
@@ -667,6 +720,7 @@ def sync(root: Path, work: Path | None = None, data: Path | None = None, paused:
     converting = sorted(p.stem for p in (work / "convert").glob("*.md")) if (work / "convert").is_dir() else []
     _write_if_changed(root / "results" / "HARVESTER.md", report(topics, ledger, st, intake.report_rows(root), converting))
     snap = {"at": now_iso(), "running": st.get("running"), "started": st.get("started"),
+            "live": read_live(work) if st.get("running") else None,
             "limited_until": st.get("limited_until"), "paused": paused or None,
             "waiting": sorted(p.stem for p in (work / "queue").glob("*.md")),
             "topics": {k: {x: v[x] for x in ("status", "tries", "searches", "budget", "last", "model") if x in v}

@@ -258,3 +258,28 @@ def test_a_topic_gets_at_most_an_hour_over_all_the_models(tmp_path, monkeypatch)
     assert [t for _, t in asked] == [3600]                # one run is the hour; m2 is never tried
     assert hv.free_models() == ["opencode/big-pickle"]   # Big Pickle only (owner, 2026-10-07)
     assert hv.read_state(work)["topics"]["gold-asia"]["status"] == "retry"   # it runs again after the reset
+
+
+def test_progress_line_says_how_the_run_is_going():
+    out = ("\x1b[0m|  Websearch  gold breakout\n|  Webfetch  https://example.org/a\n"
+           "\x1b[0m|  Write    formations/cup_handle.yaml\n\x1b[0m✗ \x1b[0mRead /app/src/x.py failed\n"
+           "|  Bash     python tools/check_draft.py formations/cup_handle.yaml\n")
+    line = hv.progress_line(out)
+    assert line.startswith("2 searches or page reads, 1 file(s) written (cup_handle.yaml), 1 refused action(s)")
+    assert line.endswith("latest: Bash     python tools/check_draft.py formations/cup_handle.yaml")
+    assert hv.progress_line("") == "0 searches or page reads, no file written yet; latest: starting up"
+    assert hv.progress_line("Thinking about the topic\n").endswith("latest: Thinking about the topic")
+
+
+def test_a_running_agent_writes_its_live_line(tmp_path):
+    import sys
+    script = "import time; print('|  Websearch  x', flush=True); time.sleep(0.6); print('done')"
+    old = hv.POLL_S
+    hv.POLL_S = 0.2
+    try:
+        out = hv._agent([sys.executable, "-c", script], tmp_path, 30)
+    finally:
+        hv.POLL_S = old
+    assert "Websearch" in out and "done" in out
+    assert hv.read_live(tmp_path).startswith("1 searches or page reads")
+

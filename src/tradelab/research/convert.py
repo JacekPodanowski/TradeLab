@@ -34,7 +34,9 @@ CUT = re.compile(r"^## TradeLab (draft check|import)\s*$", re.M)
 
 PROMPT = ("Read convert/{id}.md in this folder and do exactly what it says: write a draft file for each STRATEGY "
           "or FORMATION item of the old report in it (brief/how.md shows the shape), check them with "
-          "tools/check_draft.py, then write results/convert-{id}.md listing the files. Do not search the web. Then stop.")
+          "tools/check_draft.py, then write results/convert-{id}.md listing the files. Do not search the web. Open only "
+          "files in this folder: brief/how.md has the whole vocabulary, and reading anything outside it (the "
+          "checker's code included) ends your run with nothing saved. Then stop.")
 
 
 def _job(tid: str, report: str, catalogue: bool = False) -> str:

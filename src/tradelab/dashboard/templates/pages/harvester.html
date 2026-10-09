@@ -27,6 +27,7 @@
       <b class="num">{{ c.id }}</b>{% if c.minutes is not none %}<span class="chip acc">{{ c.minutes }} min</span>{% endif %}{% if c.tries %}<span class="chip">retry {{ c.tries }}</span>{% endif %}
       {% if c.topic %}<p>{{ c.topic }}</p>{% endif %}
       {% if c.focus %}<p class="muted"><span class="k">Focus</span> {{ c.focus }}</p>{% endif %}
+      {% if c.live %}<p><span class="k">How it's going</span> {{ c.live }}</p>{% endif %}
       <div class="meter hv-run"><i></i></div>
     </div>
     {% else %}

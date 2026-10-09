@@ -314,6 +314,7 @@ def test_the_webharvester_page_shows_the_agent_the_topics_and_recent_work(rc_cli
     d.mkdir(parents=True)
     (d / "harvester_status.json").write_text(json.dumps({
         "at": iso(now), "running": "gold-asia", "started": iso(now - dt.timedelta(minutes=7)), "limited_until": None,
+        "live": "3 searches or page reads, no file written yet; latest: Webfetch https://example.org",
         "paused": None, "waiting": ["gold-asia", "oil-eia"], "topics": {"pivots": {"status": "done", "searches": 14, "budget": 12}}}))
     (d / "harvester.json").write_text(json.dumps({
         "pivots": {"status": "collected", "at": iso(now - dt.timedelta(hours=2)), "searches": 14, "budget": 12,
@@ -322,7 +323,8 @@ def test_the_webharvester_page_shows_the_agent_the_topics_and_recent_work(rc_cli
     html = rc_client.get("/p/harvester").text
     for needle in ("WebHarvester", "WORKING", "Working on now", "gold-asia", "Gold in the Asian session", "7 min",
                    "budget about 25 searches", "oil-eia", "queued", "to review", "Standard pivots hold",
-                   "14 searches of about 12", "Recent work", "reviewed"):
+                   "14 searches of about 12", "Recent work", "reviewed", "How it's going",
+                   "3 searches or page reads, no file written yet"):
         assert needle in html, needle
     assert 'href="#harvester"' in rc_client.get("/").text
     (d / "harvester_status.json").write_text(json.dumps({"at": iso(now), "running": None, "paused": "research is asleep",

@@ -273,6 +273,23 @@ def candidates(root: Path) -> str:
         else "- survivors to check: none profitable in every period"
 
 
+def harvested_survivors(root: Path) -> list[str]:
+    """The free agents' imported drafts that survived (MANAGER.md task 4): a strategy profitable in every backfill
+    period (research/candidates.py), a formation `confirmed`. The intake log says which files were harvested."""
+    from .candidates import candidates as cands
+    from .intake import latest
+    fams = {v.partition("@")[0] for v in cands(root)}
+    out = []
+    for name, r in latest(root).items():
+        if r.get("state") != "imported":
+            continue
+        if r.get("kind") == "strategy" and name in fams:
+            out.append(name)
+        elif r.get("kind") == "formation" and re.search(r"^status:\s*confirmed(?![a-z_])", _read(root, f"formations/{name}.yaml"), re.M):
+            out.append(f"formation {name}")
+    return out
+
+
 def compendium_todo(root: Path) -> str | None:
     """Improvements-that-worked entries whose why the Lab left for the Manager (T-71 writes `**Why it worked:** TODO`)."""
     todo = [b.splitlines()[0].strip() for b in _read(root, "knowledge/compendium.md").split("\n#### ")[1:]
@@ -314,9 +331,9 @@ def decisions(root: Path, agent: str) -> list[str]:
     lines = []
     if agent == "Manager":
         lines.append(candidates(root))
-        lines.append(f"- harvested drafts that survived: {NOT_BUILT} (T-64)" if not (Path(root) / "research" / "intake.jsonl").exists()
-                     else "- harvested drafts that survived: " + (", ".join(
-                         r["name"] for r in _jsonl(Path(root) / "research" / "intake.jsonl") if r.get("state") == "survived") or "none"))
+        alive = harvested_survivors(root)
+        lines.append("- harvested drafts that survived (review against the item's Rules, MANAGER.md task 4): "
+                     + (", ".join(alive[:5]) + (" …" if len(alive) > 5 else "") if alive else "none"))
         lines.append(looks_broken(root))
         lines += archive_waiting(root)
         todo = compendium_todo(root)
