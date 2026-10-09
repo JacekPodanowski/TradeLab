@@ -56,7 +56,7 @@ developer:                         # the Inventor's helping hand: one marked tas
                                    # switched on by the owner on the nights the plan's usage is free (off otherwise)
   max_runs_per_day: 1
   lands_on: main
-  tasks_per_run: 1                 # the top of PLAN.md -> For the Developer (the Inventor ranks it); empty: the first free Opus task in TODO.md
+  tasks_per_run: 1                 # the top of PLAN.md -> For the Developer (the Inventor ranks it); empty: a sensible build from TODO.md (Opus, Later) or PLAN.md; none fits: the run is skipped
   own_web_research: small
   may_do_without_asking:           # demo account only
     - small_and_medium_improvements  # any code, foundation included, with tests (CLAUDE.md task G)

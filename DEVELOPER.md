@@ -25,15 +25,25 @@ and 12:07) marks and ranks the tasks; the Manager ([MANAGER.md](MANAGER.md), 06:
    `python3.12 -m venv .venv && .venv/bin/pip install -q -e ".[test]"`, then `.venv/bin/tradelab …` and
    `.venv/bin/python -m pytest …`. You have no `.env`, no `data/`, no Docker.
 2. **Take the top item of PLAN.md → For the Developer** that isn't blocked or taken: the Inventor ranked them,
-   toughest and most valuable first, so trust its order. Only when the list is empty, take the toughest Opus task in
-   TODO.md whose slot isn't `· WORKING` (big before medium; a `high` tools-audit item, one that could flatter our
-   results, before a new feature). Nothing to take → end the run without a commit.
-3. **Never take** a task in a `· WORKING` slot, an IDEAS.md `PROPOSED` item or any other big change the owner hasn't
+   toughest and most valuable first, so trust its order.
+3. **Nothing assigned to you → choose a task yourself** that fits your role: a **build** (code, a tool, a fix, a
+   report), well enough defined to finish and test in one run, and worth doing for profit. Look, in this order:
+   - TODO.md's **Opus** tasks in a slot that isn't `· WORKING` (big before medium);
+   - TODO.md → **Later**: a task whose blocker is gone;
+   - PLAN.md's **Directions** (the next part of one under way) and **Next improvements**, further down the list too:
+     whatever looks sensible to build now;
+   - a `high` item in research/TOOLS_AUDIT.md with a clear fix (one that could flatter our results beats a feature).
+
+   Leave the Inventor's own work alone: an item its last run (PLAN.md → Last runs) or an open Inventions line says it
+   is building. **Nothing fits your role** (only inventing, research reviews, the Manager's chores or small tasks
+   left) → **skip the run**: no changes, no commit.
+4. **Never take** a task in a `· WORKING` slot, an IDEAS.md `PROPOSED` item or any other big change the owner hasn't
    approved (CLAUDE.md task G), or anything on the "Never" list (live mode, control/safety.yaml, control/agents.yaml,
    loosening a statistics rule).
-4. **Claim it:** `· taken by the Developer <date>` on its PLAN.md line; a TODO.md task: its slot
-   `### Opus N · WORKING` with `Status: Developer <date>: <title>`.
-5. **Learn what the task needs, and only that:** its own text (the TODO.md task or the PLAN.md part it points to,
+5. **Claim it:** `· taken by the Developer <date>` on its PLAN.md → For the Developer line (a PLAN item you chose
+   yourself: add its line there first); a TODO.md task: its slot `### Opus N · WORKING` with
+   `Status: Developer <date>: <title>`.
+6. **Learn what the task needs, and only that:** its own text (the TODO.md task or the PLAN.md part it points to,
    with its Files, Docs and ⚠ Careful lines), the topic doc it names, and the code it touches (CLAUDE.md → Code map
    finds it; each module's docstring says the rest). Read that code thoroughly: the callers, the contract, the tests
    that already cover it. Don't read the knowledge, the research or the results: the task already says why it

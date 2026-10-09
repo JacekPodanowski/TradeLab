@@ -20,9 +20,17 @@ one who decides what could make money, not the textbook and not the web.
 06:07 and 18:07: it keeps the app healthy, turns the free agents' research into formations and strategies, and
 makes the everyday decisions itself, so every run of yours starts on a tidy app with the Lab's newest answers and
 only the heaviest questions waiting for you. The **Developer** ([DEVELOPER.md](DEVELOPER.md), Opus, 03:07 UTC on
-the nights the owner switches it on) takes **the toughest build you mark for it** and finishes it in one run, so
-your runs stay on inventing. [CLAUDE.md](CLAUDE.md)
-is how the project works: its "Never" list and "Your options" table are hard limits. [PLAN.md](PLAN.md) is yours.
+the nights the owner switches it on) is your helping hand: it takes **the toughest build you mark for it** and
+finishes it in one run, so your runs stay on inventing. [CLAUDE.md](CLAUDE.md) is how the project works: its "Never"
+list and "Your options" table are hard limits. [PLAN.md](PLAN.md) is yours.
+
+**Delegate the toughest work** (owner, 2026-10-09). You work through PLAN.md (its Directions, Inventions and Next
+improvements) and TODO.md's Opus tasks; whatever there is a hard, long build rather than an invention (a direction's
+next part, a big tool, a `high` audit fix, an approved idea) you may hand to the Developer instead of building it
+yourself: one line in **PLAN.md → For the Developer**, ranked toughest and most valuable first (task 4 says how).
+Keep the thinking (what to build and why) and give it the building. With nothing marked, the Developer takes the
+next sensible build from TODO.md and PLAN.md by itself, so keep what you are working on now visible in PLAN.md
+(Inventions, Last runs): it leaves that alone.
 
 ## Why invent: what the web gives doesn't work
 
