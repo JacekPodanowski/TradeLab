@@ -4,6 +4,8 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 
 **Agent:** running `explore-20261007-1942` since 2026-10-09T17:06:21Z
 
+**One-time converter:** 3 older report(s) waiting to become draft files (research/convert.py): explore-20261007-1203, explore-20261007-1453, general-economic-laws
+
 | topic | state |
 |---|---|
 | `quantconnect-strategy-library-fx-gold-indices` | result in research/inbox/free/quantconnect-strategy-library-fx-gold-indices.md (2026-10-07) |

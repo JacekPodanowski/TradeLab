@@ -129,24 +129,13 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - formation: 2026-10-03 · **asian_range_london_breakout** · rejected: no edge: excess -0.12 ATR, 90% CI top -0.02 < 0.1
 
 ## Looks broken, not failed (never archived: a fix, or the Inventor)
-- strategy **xagusd_h1_ema_cross**: v1: 16 trades over 10Y (under 100): untestable, the rules are too narrow
+- nothing
 
 ## The rule says archive, but left (pinned, `# iterating`, or trading on the demo: the owner decides)
 - nothing
 
 ## With the Inventor (works now or overall, not both; archived after 7 days without a new version)
-- **ema200_adx_gold_cross**: 3Y +0.138R/tr on 782 works now, but 10Y -124.9R (-0.05R/tr) on 2515: a new regime, or luck? (with the Inventor since 2026-10-09)
-- **fx_ema_cross_daily_trend**: 3Y +0.037R/tr on 319 works now, but 10Y -22.6R (-0.02R/tr) on 981: a new regime, or luck? (with the Inventor since 2026-10-07)
-- **ger40_orb**: 3Y +0.035R/tr on 472 works now, but 10Y -30.9R (-0.02R/tr) on 1522: a new regime, or luck? (with the Inventor since 2026-10-07)
-- **ichimoku_kijun_cross**: 3Y +0.035R/tr on 405 works now, but 10Y -13.9R (-0.01R/tr) on 1374: a new regime, or luck? (with the Inventor since 2026-10-09)
-- **ichimoku_tk_cloud**: 3Y +0.178R/tr on 1451 works now, but 10Y -8.9R (-0.00R/tr) on 4503: a new regime, or luck? (with the Inventor since 2026-10-09)
-- **nas100_midday_long**: 3Y +0.034R/tr on 1541 works now, but 10Y -18.2R (-0.00R/tr) on 5144: a new regime, or luck? (with the Inventor since 2026-10-09)
-- **nas100_orb30_break**: 3Y +0.051R/tr on 694 works now, but 10Y -62.0R (-0.03R/tr) on 2276: a new regime, or luck? (with the Inventor since 2026-10-06)
-- **opening_range_breakout**: 3Y +0.022R/tr on 4594 works now, but 10Y -699.8R (-0.05R/tr) on 15279: a new regime, or luck? (with the Inventor since 2026-10-09)
-- **orb_dynamic_range**: 3Y +0.043R/tr on 1525 works now, but 10Y -201.2R (-0.04R/tr) on 5047: a new regime, or luck? (with the Inventor since 2026-10-09)
-- **tsmom_12m**: 3Y +0.065R/tr on 207 works now, but 10Y -3.1R (-0.00R/tr) on 665: a new regime, or luck? (with the Inventor since 2026-10-06)
-- **xagusd_h1_ema_cross**: 10Y done with 16 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-09)
-- **xauusd_asia_drift**: 3Y +0.033R/tr on 771 works now, but 10Y -148.2R (-0.06R/tr) on 2576: a new regime, or luck? (with the Inventor since 2026-10-07)
+- nothing
 
 ## Formations inconclusive on the full period (a strategy test, or archive)
 - **pwh_pwl_sweep_reversal_eurusd_wide**: inconclusive: excess +0.07 R, q 0.348; as a trade -0.03R after costs on 1773
