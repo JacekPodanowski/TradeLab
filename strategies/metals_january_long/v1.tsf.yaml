@@ -1,0 +1,68 @@
+# Written by the Manager (2026-10-10) from explore-20261007-1203#1, explore-20261007-1707#5, explore-20261007-1724#2: XAGUSD January +5.7% mean (n=23, p 0.001), gold January +3.4% (p 0.005): calendar-month claims, no stop in the source (a wide ATR stop is the risk cap)
+tsf: '1.2'
+meta:
+  id: metals_january_long
+  version: 1
+  name: Gold and silver long in January
+  author: manager
+  created: '2026-10-10'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD, XAGUSD. Long XAUUSD and XAGUSD from the first January bar to the last. Source: EV Trade Labs and preciousmetalprices.com monthly seasonality. 23 Januaries, 12 months x 4 pairs screened (borderline after correction); wide ATR(H4) stop is ours, the source has none.'
+  tags:
+  - seasonality
+  - calendar
+  - long-only
+  lineage:
+    parent: null
+    origin: human
+    changes: []
+  source: explore-20261007-1203#1, explore-20261007-1707#5, explore-20261007-1724#2
+market:
+  symbols:
+  - XAUUSD
+  - XAGUSD
+  timeframes:
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 32d
+params:
+  sl_atr: 8.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+open:
+  long:
+    trigger: month_of_year() == 1
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit: month_of_year() != 1
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+      min: 5.0
+      max: 12.0
+      step: 1.0
+risk:
+  size: default

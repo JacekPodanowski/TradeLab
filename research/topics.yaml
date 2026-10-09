@@ -14,56 +14,34 @@
 
 topics:
   # Manager 2026-10-07: gaps from the inbox review and the tools audit (A-25, A-27)
-  - id: quantconnect-strategy-library-fx-gold-indices
-    topic: "QuantConnect's strategy library and community research posts that trade forex, gold, oil or equity-index CFDs/futures on 1-hour to daily bars with exact rules: the entry, exit and stop, the period, the trade count and the result with fees. Skip equity stock selection and ETF rotation"
-    searches: 15
-    focus: "Per strategy: URL, exact rules, symbols, timeframe, trade count, period, costs included, licence"
-    where: "quantconnect.com/research, quantconnect.com/strategies, its GitHub (Lean algorithms)"
+  # Manager 2026-10-10: gaps from this run (TD Sequential invalid x7, gold/silver ratio needs a cross-symbol series, long-hold calendar rules)
+  - id: tv-xagusd-xauusd-h1-strategy-scripts
+    topic: "TradingView and MQL5 strategies for XAGUSD and XAUUSD on M30 to H4 with a tester result after commission and exact rules: entry, stop, target, session, trade count, years. Skip anything without trade counts"
+    searches: 10
+    focus: "Per script: URL, exact rules, timeframe, trades, period, net result, costs charged"
+    where: "TradingView open scripts, MQL5 CodeBase, ProRealCode"
 
-  - id: slow-fx-carry-trend-gold-swing-rules
-    topic: "Slow (H4 to weekly) rule sets for EURUSD, GBPUSD, USDJPY, AUDUSD, USDCAD, gold and silver with a published result after costs: carry plus trend, 12-month momentum, volatility-scaled breakouts, weekly range breaks. Exact entry, exit and stop; trade count; the test period"
+  - id: tv-us500-ger40-daily-swing-scripts
+    topic: "Daily and H4 swing strategies on US500, GER40 and NAS100 (trend, pullback, breakout, mean reversion) with a strategy-tester result, trade count over 100 and costs. Exact entry, exit and stop"
+    searches: 10
+    focus: "Per script: rules, symbol, timeframe, trades, years, net result, commission and swap"
+    where: "TradingView open scripts, QuantConnect forum, Quantpedia"
+
+  - id: fx-majors-h4-d1-published-rules
+    topic: "Published H4 and D1 rule sets on EURUSD, GBPUSD, USDJPY, AUDUSD, USDCAD with at least 100 trades and results after spread: trend, breakout, pullback, volatility-contraction. Exact rules and test years"
     searches: 12
-    focus: "Per source: the rule, symbols, years, trades, net result, whether swaps were charged"
-    where: "papers (SSRN, central-bank research), Quantpedia summaries, TradingView open scripts with a tester panel"
+    focus: "Per source: rule, symbols, years, trades, net result, spread assumed"
+    where: "papers, MQL5 CodeBase, TradingView tester panels, GitHub repos with published results"
 
-  - id: nasdaq-open-slippage-evidence
-    topic: "How much do market and stop orders slip at the US cash open on index CFDs and futures (NAS100, NQ, US500): measured slippage in points or ticks at 09:30-09:40 New York, by order type, and whether limit or stop-limit entries cut it. Evidence from broker studies, execution-quality papers, trader reports with numbers"
+  - id: bitcoin-ethereum-h1-h4-published-rules
+    topic: "BTCUSD and ETHUSD strategies on H1 to D1 with published trade counts and results after fees: trend, breakout, funding or weekend effects, volatility regimes. Exact rules, years, fees"
     searches: 10
-    focus: "Per source: instrument, time window, order type, measured slippage and spread, sample size"
+    focus: "Per source: rule, symbol, years, trades, net result, fees, whether out-of-sample"
+    where: "papers (SSRN, arXiv), GitHub repos with results, TradingView tester panels"
 
-  - id: placebo-and-edge-or-luck-tests-in-practice
-    topic: "How practitioners test whether a backtest edge is real beyond a bootstrap: random-entry placebos matched on session and symbol, shuffled-path tests of a whole parameter search, Darwinex-style ranking against random strategies, break-even cost in basis points. Exact procedures, thresholds and the failure rates they report"
-    searches: 12
-    focus: "Per method: the procedure, the pass threshold, what it caught, code and licence"
-
-  # Manager 2026-10-09: the gaps this run found (PLAN.md direction 5, direction 4, the regime gate the Quant survivor
-  # named, and strategy-database scans for the index opens and gold trend rules, MANAGER.md task 5).
-  - id: london-tokyo-open-breakout-fx
-    topic: "Published results of opening-range or first-hour breakout rules at the London open (EURUSD, GBPUSD) and the Tokyo open (USDJPY, AUDUSD), with exact rules, trade counts, years and whether costs and swaps were charged."
+  - id: oil-xtiusd-published-rules
+    topic: "Rules for crude oil (XTIUSD/WTI/Brent) on H1 to D1 with published results after costs: trend, inventory-day (Wednesday EIA) behaviour, roll and seasonal effects, breakout. Exact entry/exit, trade counts, years"
     searches: 10
-    focus: "Per source: the rule (range length, entry, stop, target, exit), session times in the source's timezone, net result after costs, sample size. Note any source that also tested a random-direction baseline."
-    where: "TradingView open scripts with a strategy tester panel, MQL5 CodeBase, ProRealCode, QuantConnect forums, Quantpedia"
+    focus: "Per source: rule, years, trades, net result, costs, swap/roll treatment"
+    where: "papers, Quantpedia, TradingView tester panels, GitHub"
 
-  - id: fibonacci-swing-retracement-levels
-    topic: "Published tests of Fibonacci retracement levels (38.2%, 50%, 61.8%) of a measured swing as entry levels on FX, gold or index CFDs: the swing definition, the entry rule, sample sizes and results against a random-level baseline."
-    searches: 10
-    focus: "Per source: how the swing is measured (pivot bars, ATR threshold), the level, the entry and exit, the baseline used, the result. A source without a baseline counts as a lead only."
-    where: "papers (SSRN, Journal of Technical Analysis), practitioner backtests with trade counts, GitHub repos with published results"
-
-  - id: volatility-regime-gate-for-breakouts
-    topic: "Published evidence that a volatility-regime gate (ATR percentile, ATR expansion, realised-volatility rank, Bollinger band width) improves breakout strategies on index CFDs, gold or FX after costs: the gate's exact definition and the results with and without it."
-    searches: 10
-    focus: "Per source: the gate, its window and threshold, symbols, years, trades with and without the gate, net result. Prefer a source that reports the gate's effect on the same rule."
-    where: "papers (SSRN, Quantpedia summaries, central-bank research on volatility regimes), practitioner backtests with tester output"
-
-  - id: tv-index-opening-range-scripts
-    topic: "TradingView open-source opening-range breakout scripts for NAS100, US500 and GER40 that show a strategy tester result (net profit, trades, period, commission): exact entry, stop, target and session."
-    searches: 15
-    focus: "Per script: URL, author, symbol, timeframe, session, the rule in plain words, the tester's trades, period and net result, commission and slippage settings. Skip scripts with no tester output."
-    where: "tradingview.com/scripts (strategies, filter 'strategy' and 'opening range'), their source code"
-
-  - id: tv-xauusd-h4-trend-scripts
-    topic: "TradingView open strategy scripts for XAUUSD on H4 or daily with a tester result over 5 or more years: trend or breakout rules with exact entries and exits, trade counts and net results after commission."
-    searches: 15
-    focus: "Per script: URL, the rule, timeframe, period, trades, net result with commission and slippage, whether it was tested out of sample. Slow rules (few trades a year) are welcome."
-    where: "tradingview.com/scripts (strategies, gold, XAUUSD), their source code, MQL5 CodeBase for gold EAs with a published report"

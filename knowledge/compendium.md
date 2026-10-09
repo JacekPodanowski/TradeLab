@@ -16,7 +16,7 @@ the entry when it switches versions; the Inventor reads this section before it e
 #### supertrend_ema200_trend v4 over v3 · 2026-10-09
 - **What changed:** params.sl_atr: 5.0 → 3.0
 - **Before → after (R a trade, after costs):** 3Y +0.11 ±0.14 → +0.21 ±0.14; 5Y +0.10 ±0.12 → +0.14 ±0.11; 10Y +0.07 ±0.09 on 882 trades → +0.17 ±0.09 on 1,312 (10Y total +65.0R → +223.3R). Placebo p 0.015 (5Y) / 0.001 (10Y); at 3× slippage 5Y +91.1R, 10Y +177.1R.
-- **Why it worked:** TODO (Manager)
+- **Why it worked:** a 3 ATR stop instead of 5 cuts the loss on every failed flip by 40% while the winners (trend rides, exited by the Supertrend flip) are unchanged, so the same signals pay more per trade; the analyzer shows trades rising 882 → 1,312 on 10Y (a closer stop frees the track to re-enter sooner) and the 10Y total +65R → +223R, with the interval still above 0 at 3× slippage (+0.135 ±0.090). **Lesson:** on a trend-flip strategy the stop is the first parameter to tighten, and a tighter stop is paid for only where the trend exit does the profit-taking; test it with the placebo and 3× slippage as here.
 - **Built by:** evolver; switched by the Lab, by the rule (CLAUDE.md task F), 2026-10-09.
 
 #### index_orb v2 over v1 · 2026-10-09

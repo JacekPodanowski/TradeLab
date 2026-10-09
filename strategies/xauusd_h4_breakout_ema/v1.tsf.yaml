@@ -59,7 +59,6 @@ indicators:
   ema200:
     fn: ema
     length: $ema_len
-    tf: H4
 filters:
 - name: uptrend
   when: close > ema200

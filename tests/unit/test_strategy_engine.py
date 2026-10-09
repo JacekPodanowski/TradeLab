@@ -585,6 +585,13 @@ def test_calendar_functions_across_month_and_year_ends():
     assert all(math.isnan(x) for x in _cal("day_of_month()", env_of(close=[1.0, 2.0])))   # no date known -> unknown
 
 
+def test_month_of_year_is_the_local_calendar_month():
+    env = _cal_env(["2026-01-29", "2026-02-02", "2025-12-31", "2024-02-29", "2026-10-09"])
+    assert _cal("month_of_year()", env) == [1, 2, 12, 2, 10]
+    assert _cal("month_of_year() == 1", env) == [1, 0, 0, 0, 0]
+    assert all(math.isnan(x) for x in _cal("month_of_year()", env_of(close=[1.0, 2.0])))
+
+
 def test_calendar_functions_use_the_local_date_of_the_bar_close():
     """23:30 New York on Jan 30 is already Jan 31 in UTC: the strategy's own time zone decides the day."""
     doc = mini(**{"session.timezone": "America/New_York"})

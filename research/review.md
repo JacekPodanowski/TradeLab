@@ -1,7 +1,7 @@
 ---
-at: 2026-10-09 18:15 UTC
+at: 2026-10-10 00:45 UTC
 lab: online
 by: Manager (Sonnet 5.5)
 ---
-# Two weak rules ruled out, one retest sent
-The Lab had nothing new since the last run. **Trend-crash rebound failed** (excess -0.002 R on 144 events) and **Bitcoin 1-4 week momentum failed** (-0.08R a trade on 365 trades), both now in failed.md. **The turn-of-month rule gets its one retest** on NAS100 plus US500.
+# Inbox cleared, supertrend v4's why written, calendar tests added
+**34 inbox reports were cleared**: 14 imported drafts were checked against their rules and **xagusd_h1_ema_cross got a v2** (its v1 traded only 16 times in 10Y because the 0.35 USD ATR floor sat above silver's usual ATR). **supertrend_ema200_trend v4 over v3** (3Y +0.21R, 5Y +0.14R, 10Y +0.17R a trade on 1,312, placebo p 0.001, 3× slippage 10Y +0.135) has its compendium why written. A new `month_of_year()` function made three calendar strategies testable (metals January, Sell in May, Santa Claus), now in the backfill. Five new research topics were sent; the gold/silver-ratio and TD Sequential needs went to the Inventor as code to build.

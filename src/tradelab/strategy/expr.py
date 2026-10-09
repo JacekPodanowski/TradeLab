@@ -36,7 +36,7 @@ STATE_CLOSE = ("entry_price", "bars_in_trade", "open_r")
 CONSTS = {"true": 1.0, "false": 0.0, "True": 1.0, "False": 0.0, "long": 1.0, "short": -1.0, "none": 0.0}
 FUNCS = ("cross_above", "cross_below", "highest", "lowest", "rising", "falling", "bars_since", "between",
          "abs", "min", "max", "round", "time_in", "time_is", "weekday_in", "pips", "points", "pct",
-         "day_of_month", "trading_days_to_month_end", "nth_weekday")
+         "day_of_month", "month_of_year", "trading_days_to_month_end", "nth_weekday")
 
 
 class ExprError(ValueError):
@@ -296,6 +296,14 @@ def f_day_of_month(env):
     if d is None:
         return np.full(env.n, NAN)
     return ((d - d.astype("datetime64[M]")).astype(np.int64) + 1).astype(np.float64)
+
+
+def f_month_of_year(env):
+    """1..12 of the bar close's local date (unknown without a date)."""
+    d = _dates(env)
+    if d is None:
+        return np.full(env.n, NAN)
+    return ((d.astype("datetime64[M]").astype(np.int64) % 12) + 1).astype(np.float64)
 
 
 def f_trading_days_to_month_end(env):
@@ -564,9 +572,10 @@ class Compiler:
             if not days:
                 raise ExprError("weekday_in() needs at least one day")
             return SeriesFn(lambda env: f_weekday_in(env, *days))
-        if name in ("day_of_month", "trading_days_to_month_end"):
+        if name in ("day_of_month", "month_of_year", "trading_days_to_month_end"):
             need(0)
-            fn = f_day_of_month if name == "day_of_month" else f_trading_days_to_month_end
+            fn = {"day_of_month": f_day_of_month, "month_of_year": f_month_of_year,
+                  "trading_days_to_month_end": f_trading_days_to_month_end}[name]
             return SeriesFn(lambda env: fn(env))
         if name == "nth_weekday":
             need(2)

@@ -290,6 +290,7 @@ trigger:
 | `time_is("HH:MM")` | Bar close time equals this (e.g. the 15:30 bar) |
 | `weekday_in(mon, fri)` | Day filter |
 | `day_of_month()` | 1–31: the local date of the bar close (in `session.timezone`), e.g. `day_of_month() == 5` |
+| `month_of_year()` | 1–12: the local month of the bar close, e.g. `month_of_year() == 1` (January), `between(month_of_year(), 11, 12)` |
 | `trading_days_to_month_end()` | Weekdays left in the month after today: `0` on the month's last weekday (holidays aren't known) |
 | `nth_weekday(n, day)` | True on the n-th such weekday of the month (n = 1…5, or −1 for the last), e.g. `nth_weekday(3, fri)` = monthly option expiry |
 | `pips(n)`, `points(n)`, `pct(n)` | Symbol-aware price distances (`pct(0.5)` = 0.5% of price) |

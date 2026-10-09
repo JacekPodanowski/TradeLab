@@ -8,7 +8,7 @@ meta:
   created: '2026-10-09'
   scope:
     type: general
-  description: '[GENERAL] NAS100: long the New York session (12:00-17:00 UTC) on Mondays, flatten at 17:00. Source: EV Trading
+  description: '[GENERAL] Works on: NAS100. NAS100: long the New York session (12:00-17:00 UTC) on Mondays, flatten at 17:00. Source: EV Trading
     Labs, "NASDAQ-100 seasonality: day, month, session (14y)", 14.5y of M1 Dukascopy bars (Feb 2012 - Jul 2026, 4.2m candles).
     Monday is the strongest weekday (close-to-close +0.169%, 59.4% win, p=0.0001); Monday x NY is the strongest day x session
     cell (+0.080% drift); all four Monday sessions positive. Caveats from the source: the Monday rally is mostly post-2020
@@ -51,7 +51,7 @@ indicators:
     length: 14
 open:
   long:
-    trigger: time_is('12:00')
+    trigger: time_is("12:00")
     order:
       type: market
   max_per_day: 1

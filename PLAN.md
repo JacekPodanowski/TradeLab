@@ -23,6 +23,7 @@ Improvements that worked.
 
 ## Last runs
 
+- Manager · 2026-10-10 ~00:40 UTC · Lab online (last commit 22:41) · cleared the inbox (34 files, 14 live drafts checked; xagusd_h1_ema_cross v2 written: v1 had 16 trades), added month_of_year() and 3 calendar strategies, wrote the why of supertrend_ema200_trend v4, 5 new topics; the Lab results (SINCE) otherwise left for the next run.
 - Manager · 2026-10-09 18:15 UTC · Lab online (last commit 17:43) · short run, nothing new from the Lab: handed-back rules K-trends-005 and K-crypto-002 to failed.md, K-indices-003 retest sent (formation nas100_turn_of_month_wide, NAS100 + US500).
 - Manager · 2026-10-09 17:50 UTC · Lab online (last commit 15:43) · the Trader's rows still stale (T-74); owner's chart-pattern finding: 2 of 15 coded (island reversals, untested); index_orb v2's why kept, supertrend_ema200_trend v2 written into compendium Proven (K-trends-008, Inventor's handoff), 3 broker answers → For you; topics: 4 answered kept until their inbox files are reviewed, 6 gap topics sent; 23 inbox files left (the converter first, T-73).
 - Manager · 2026-10-09 15:30 UTC · Lab online (last commit 14:56) · short run: index_orb v2's why written; knowledge check: 3 rules archived as needs_more_data, left for the Inventor; Trader rows silent since 10-07 19:22 → T-74; inbox reviews and the chart patterns left for the next run.
@@ -35,6 +36,7 @@ Improvements that worked.
 Handoffs from the Manager, only its three kinds (MANAGER.md: a tool that is wrong, a question about a working
 strategy, code to build), at most 3 lines each; the Inventor removes what it took.
 
+- 2026-10-10 · (Manager) **Code to build (kind 3):** (a) a second-symbol series in expressions (gold/silver ratio z-score came up in 8 inbox files, pairs trading, lead-lag; no cross-symbol input exists); (b) TD Sequential: 7 drafts refused as a state, not a one-bar event: a `count` of consecutive closes vs close[4] indicator would let the formation fire once per setup.
 - 2026-10-07 · (owner) **tsmom_12m v2 bundles two changes** (the BTCUSD/ETHUSD month-end fix + six new symbols) and
   is worse per trade everywhere (10Y −0.03R on 1,274 vs v1 −0.00R on 665). Split it: the crypto fix alone on v1's
   symbols as a version; the new symbols as a research job first (INVENTOR.md); then prune v2.

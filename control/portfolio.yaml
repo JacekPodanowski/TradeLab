@@ -18,11 +18,14 @@ families:
   w52wh_long: {enabled: false}   # harvested explore-20261007-1857#5 2026-10-09
   ichimoku_tk_cloud: {enabled: false}   # harvested explore-20261007-1924#1 2026-10-09
   xauusd_h4_donchian: {enabled: false}   # harvested slow-fx-carry-trend-gold-swing-rules#1 2026-10-09
-  xagusd_h1_ema_cross: {enabled: false}   # harvested slow-fx-carry-trend-gold-swing-rules#2 2026-10-09
+  xagusd_h1_ema_cross: {enabled: false}   # harvested slow-fx-carry-trend-gold-swing-rules#2 2026-10-09; v2 = relative ATR floor + expansion gate (v1 had 16 trades)
   xauusd_h4_breakout_ema: {enabled: false}   # harvested tv-xauusd-h4-trend-scripts#1 2026-10-09
   opex_week_long: {enabled: false}   # harvested explore-20261009-1754#2 2026-10-09
   rsi_trend_pullback: {enabled: false}   # harvested explore-20261009-1928#1 2026-10-09
   nas100_monday_ny_long: {enabled: false}   # harvested explore-20261009-2120#3 2026-10-09
+  metals_january_long: {enabled: false}   # under test, written by the Manager 2026-10-10 from the inbox seasonality items
+  halloween_index_long: {enabled: false}   # under test, written by the Manager 2026-10-10 from the inbox seasonality items
+  santa_claus_index_long: {enabled: false}   # under test, written by the Manager 2026-10-10 from the inbox seasonality items
 
 # Example of later entries written by the Manager:
 #  london_breakout: {enabled: true, pin: [v3], prune: [v2, v5], note: "v3 best E after costs"}
