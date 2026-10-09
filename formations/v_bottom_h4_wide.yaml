@@ -1,0 +1,29 @@
+# Written by the Formationer (formations/widen.py): v_bottom_h4 on more symbols and timeframes,
+# because its own test was inconclusive on the full 10 years. Tested like any formation.
+formation: '1'
+id: v_bottom_h4_wide
+name: V bottom on H4 (straight decline, apex, right side retraces 38.2%) (widened)
+kind: reversal
+source: {type: widened, ref: v_bottom_h4, summary: 'v_bottom_h4 on more data: + AUDUSD, ETHUSD, GER40, SOLUSD, US500,
+    USDCAD, XAGUSD, XMRUSD, XRPUSD (its own test was inconclusive on the full 10 years: inconclusive: excess +0.03
+    R, q 0.846; as a trade -0.03R after costs on 1158). Written by the Formationer 2026-10-09, tested like any formation.'}
+description: 'A decline of at least $min_drop_atr ATR over the last $span H4 bars, whose low was made in the last
+  $apex bars, with the high of the decline before those bars. The bar on which the close first climbs back above
+  the $retrace level of the decline is the signal.
+
+  '
+market:
+  symbols: [XAUUSD, NAS100, EURUSD, GBPUSD, USDJPY, BTCUSD, XTIUSD, AUDUSD, ETHUSD, GER40, SOLUSD, US500, USDCAD,
+    XAGUSD, XMRUSD, XRPUSD]
+  timeframes: [H4]
+params: {span: 60, apex: 20, retrace: 0.382, min_drop_atr: 3.0}
+indicators:
+  atr: {fn: atr, length: 14}
+  span_hi: {fn: highest, source: high, length: $span}
+  span_lo: {fn: lowest, source: low, length: $span}
+  apex_hi: {fn: highest, source: high, length: $apex}
+  apex_lo: {fn: lowest, source: low, length: $apex}
+detect: {long: 'apex_lo == span_lo and apex_hi < span_hi and span_hi - span_lo >= $min_drop_atr * atr and cross_above(close,
+    span_lo + $retrace * (span_hi - span_lo))'}
+claim: {horizon: 5d, direction: with, move_atr: 2.0}
+status: untested

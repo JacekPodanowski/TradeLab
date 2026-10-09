@@ -1,0 +1,67 @@
+# Harvested from explore-20261007-1707#1 by the free research agents (2026-10-09); imported untested (T-64).
+tsf: '1.0'
+meta:
+  id: ichimoku_kijun_cross
+  version: 1
+  name: Ichimoku Kijun Cross
+  author: webharvester
+  created: '2026-10-09'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: USDJPY. Long on close crossing above the 26-bar midpoint (Kijun-sen), short on the cross
+    below, exit on the opposite cross; ATR stop is a risk wrapper. Source: formiq.jp Ichimoku settings study.
+
+    '
+  tags:
+  - ichimoku
+  - fx
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261007-1707#1
+market:
+  symbols:
+  - USDJPY
+  timeframes:
+  - H1
+  context_timeframes: []
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 48h
+params:
+  kijun_len: 26
+  sl_atr: 3.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  kijun:
+    fn: donchian
+    length: $kijun_len
+open:
+  long:
+    trigger: cross_above(close, kijun.mid)
+    order:
+      type: market
+  short:
+    trigger: cross_below(close, kijun.mid)
+    order:
+      type: market
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+risk:
+  size: default

@@ -30,4 +30,26 @@ claim:
   horizon_bars: 30                     # 30 H4 bars = 5 days
   direction: with                      # with = up, the direction of the signal
   move_atr: 2.0                        # Bulkowski's target is the left-side high: a fixed 2-ATR stand-in here
-status: untested
+status: needs_more_data
+results:
+  tested: '2026-10-09'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 717
+  excess_r: 0.034
+  ci: [-0.059, 0.127]
+  p: 0.54558
+  q: 0.8456
+  hit: 0.353
+  baseline_hit: 0.344
+  backtest:
+    trades: 1158
+    e_r: -0.03
+    ci: [-0.102, 0.042]
+    pf: 0.96
+    total_r: -34.7
+    cost_atr: 0.059
+    bracket: not needed
+    screen: true
+  why: 'inconclusive: excess +0.03 R, q 0.846; as a trade -0.03R after costs on 1158'
+  report: results/formations/v_bottom_h4.md

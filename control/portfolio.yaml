@@ -13,6 +13,7 @@ families:
   orb_dynamic_range: {enabled: false}   # harvested explore-20261007-1240#1 2026-10-09
   nas100_midday_long: {enabled: false}   # harvested explore-20261007-1521#4 2026-10-09
   opening_range_breakout: {enabled: false}   # harvested explore-20261007-1544#1 2026-10-09
+  ichimoku_kijun_cross: {enabled: false}   # harvested explore-20261007-1707#1 2026-10-09
 
 # Example of later entries written by the Manager:
 #  london_breakout: {enabled: true, pin: [v3], prune: [v2, v5], note: "v3 best E after costs"}

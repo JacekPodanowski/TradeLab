@@ -2,58 +2,49 @@
 
 What the Lab produced since the Manager's and the Inventor's last run, then the decisions left for each. Read this first, open a report only for a line that needs it (MANAGER.md 0, INVENTOR.md 0). Written by lab-sync; numbers are the analyzer's.
 
-## Manager: since its last run (2026-10-07 06:14, bdd9203)
-- backfill: 9 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
-  - index_orb@v2 (new): 3Y +0.13R/tr ±0.16 on 508 · 5Y +0.15R/tr ±0.12 on 860 · 10Y +0.16R/tr ±0.09 on 1676
-  - supertrend_ema200_trend@v2 (new): 3Y +0.11R/tr ±0.08 on 471 · 5Y +0.08R/tr ±0.07 on 755 · 10Y +0.09R/tr ±0.06 on 1312
-  - supertrend_ema200_trend@v3 (new): 3Y +0.11R/tr ±0.14 on 313 · 5Y +0.09R/tr ±0.12 on 493 · 10Y +0.07R/tr ±0.09 on 882
-  - … 6 more
-- formation verdicts: 2 new or moved → results/formations/INDEX.md:
-  - liquidity_sweep_bos: needs_more_data (93 events < 100)
-  - liquidity_sweep_bos_wide: rejected (no edge: excess -0.01 R, 90% CI top +0.09 < 0.1; as a trade -0.27R after costs on 317)
-- job answers: 6 new → results/jobs/<name>.md: auto-placebo-index_orb-v2, auto-placebo-supertrend_ema200_trend-v2, auto-placebo-supertrend_ema200_trend-v3 …
-- evolver: 17 search(es) → results/EVOLVER.md: 0 kept, 15 refused, 2 error(s)
-- drafts from the free agents → research/intake.jsonl: 12 archived, 15 imported, 2 invalid
-- archived: 27 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
-  - 2026-10-09 · **d1_breakout_55_h4** · 3Y -0.008R/tr on 211 (not above +0.02: no edge now), 10Y -18.7R (-0.03R/tr) on 625: none ov
-  - 2026-10-09 · **supertrend_h1_siblings** · 3Y -0.010R/tr on 339 (not above +0.02: no edge now), 10Y -67.1R (-0.07R/tr) on 953: no
-  - … 25 more
-- version switches and improvements → control/portfolio.yaml, knowledge/compendium.md: 4
-  - index_orb: pin ['v2'], prune ['v1'] (was -, -)
-  - supertrend_ema200_trend: pin ['v2'], prune ['v1'] (was -, -)
-- nothing new: strategies from formations
+## Manager: since its last run (2026-10-09 17:28, 4952826)
+- backfill: 1 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
+  - ichimoku_kijun_cross@v1 (new): 3Y +0.04R/tr ±0.12 on 405 · 5Y +0.05R/tr ±0.09 on 677 · 10Y -0.01R/tr ±0.06 on 1374
+- formation verdicts: 3 new or moved → results/formations/INDEX.md:
+  - v_top_h4: needs_more_data (inconclusive: excess +0.08 R, q 0.425; as a trade -0.05R after costs on 1260)
+  - v_bottom_h4: needs_more_data (inconclusive: excess +0.03 R, q 0.846; as a trade -0.03R after costs on 1158)
+  - … 1 more
+- drafts from the free agents → research/intake.jsonl: 1 archived, 2 imported
+- archived: 1 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+  - 2026-10-09 · **btc_expiry_reversal** · rejected; 1,122 events; excess +0.06 R; as a trade -0.46R after costs on 1,122
+- nothing new: job answers, evolver searches, version switches, strategies from formations
 
 Decisions left for the Manager:
 - survivors to check: index_orb@v1 (tests: none yet); index_orb@v2 (both tests answered); supertrend_ema200_trend@v1 (tests: none yet) … (5 in all) → results/BACKFILL.md, results/jobs/
 - harvested drafts that survived (review against the item's Rules, MANAGER.md task 4): none
 - 'looks broken' items: none
-- with the Inventor (7 days): fx_ema_cross_daily_trend, ger40_orb, nas100_midday_long, nas100_orb30_break, opening_range_breakout …
+- with the Inventor (7 days): fx_ema_cross_daily_trend, ger40_orb, ichimoku_kijun_cross, nas100_midday_long, nas100_orb30_break …
 - formations inconclusive on all 10 years: pwh_pwl_sweep_reversal_eurusd_wide, trend_crash_rebound_wide
-- compendium entries marked why TODO: 1 (index_orb v2 over v1 · 2026-10-09) → knowledge/compendium.md
 
 ## Inventor: since its last run (2026-10-07 12:30, c1c7d3e)
 - backfill: 7 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
   - index_orb@v2 (new): 3Y +0.13R/tr ±0.16 on 508 · 5Y +0.15R/tr ±0.12 on 860 · 10Y +0.16R/tr ±0.09 on 1676
   - supertrend_ema200_trend@v3 (new): 3Y +0.11R/tr ±0.14 on 313 · 5Y +0.09R/tr ±0.12 on 493 · 10Y +0.07R/tr ±0.09 on 882
-  - nas100_midday_long@v1 (new): 3Y +0.03R/tr ±0.03 on 1541 · 5Y +0.02R/tr ±0.02 on 2574 · 10Y -0.00R/tr ±0.02 on 5144
+  - ichimoku_kijun_cross@v1 (new): 3Y +0.04R/tr ±0.12 on 405 · 5Y +0.05R/tr ±0.09 on 677 · 10Y -0.01R/tr ±0.06 on 1374
   - … 4 more
-- formation verdicts: 2 new or moved → results/formations/INDEX.md:
-  - liquidity_sweep_bos: needs_more_data (93 events < 100)
-  - liquidity_sweep_bos_wide: rejected (no edge: excess -0.01 R, 90% CI top +0.09 < 0.1; as a trade -0.27R after costs on 317)
+- formation verdicts: 3 new or moved → results/formations/INDEX.md:
+  - v_top_h4: needs_more_data (inconclusive: excess +0.08 R, q 0.425; as a trade -0.05R after costs on 1260)
+  - v_bottom_h4: needs_more_data (inconclusive: excess +0.03 R, q 0.846; as a trade -0.03R after costs on 1158)
+  - … 1 more
 - job answers: 4 new → results/jobs/<name>.md: auto-placebo-index_orb-v2, auto-placebo-supertrend_ema200_trend-v3, auto-stress-index_orb-v2 …
 - evolver: 17 search(es) → results/EVOLVER.md: 0 kept, 15 refused, 2 error(s)
-- drafts from the free agents → research/intake.jsonl: 12 archived, 15 imported, 2 invalid
-- archived: 27 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- drafts from the free agents → research/intake.jsonl: 13 archived, 17 imported, 2 invalid
+- archived: 28 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-09 · **d1_breakout_55_h4** · 3Y -0.008R/tr on 211 (not above +0.02: no edge now), 10Y -18.7R (-0.03R/tr) on 625: none ov
   - 2026-10-09 · **supertrend_h1_siblings** · 3Y -0.010R/tr on 339 (not above +0.02: no edge now), 10Y -67.1R (-0.07R/tr) on 953: no
-  - … 25 more
+  - … 26 more
 - version switches and improvements → control/portfolio.yaml, knowledge/compendium.md: 3
   - index_orb: pin ['v2'], prune ['v1'] (was -, -)
   - compendium entry index_orb v2 over v1 · 2026-10-09
 - nothing new: strategies from formations
 
 Decisions left for the Inventor:
-- with the Inventor (7 days): fx_ema_cross_daily_trend, ger40_orb, nas100_midday_long, nas100_orb30_break, opening_range_breakout …
+- with the Inventor (7 days): fx_ema_cross_daily_trend, ger40_orb, ichimoku_kijun_cross, nas100_midday_long, nas100_orb30_break …
 - formations inconclusive on all 10 years: pwh_pwl_sweep_reversal_eurusd_wide, trend_crash_rebound_wide
 
 ## Inbox: 26 file(s) waiting → research/inbox/free/<name>.md
@@ -70,10 +61,16 @@ Decisions left for the Inventor:
 - explore-20261007-1521: testable 2 (2 strategy), files imported 2
 - explore-20261007-1544: testable 3 (2 strategy, 1 formation, 1 rule), files imported 2
 - explore-20261007-1639: testable 1 (1 strategy), files imported 1
-- explore-20261007-1707: testable 4 (2 strategy, 2 formation), files imported 0
+- explore-20261007-1707: testable 4 (2 strategy, 2 formation), files imported 2
 - explore-20261007-1724: testable 4 (3 strategy, 1 formation), files imported 0
 - explore-20261007-1744: testable 1 (1 formation), files imported 0
 - explore-20261007-1813: testable 3 (1 strategy, 2 formation), files imported 0
 - explore-20261007-1826: testable 2 (2 strategy), files imported 0
 - explore-20261007-1857: testable 5 (3 strategy, 1 formation, 1 rule), files imported 0
-- … 7 more files: the Manager's task 4 lists them
+- explore-20261007-1924: testable 5 (2 strategy, 2 formation, 1 rule), files imported 0
+- general-economic-laws: testable 10 (1 strategy, 1 formation, 8 rule), files imported 0
+- nasdaq-open-slippage-evidence: testable 3 (3 rule), files imported 0
+- pepperstone-vs-ic-markets: testable 3 (3 rule), files imported 0
+- placebo-and-edge-or-luck-tests-in-practice: testable 5 (5 rule), files imported 0
+- quantconnect-strategy-library-fx-gold-indices: testable 3 (2 strategy, 1 rule), files imported 0
+- slow-fx-carry-trend-gold-swing-rules: testable 4 (2 strategy, 2 rule), files imported 0
