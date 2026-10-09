@@ -5,6 +5,9 @@
              bundle skips pruned versions), and it still counts in the 10-variant cap
     prune    archived (the Manager or the owner)   `prune: [vN]` without `retired`: frees a slot in the cap
 
+    switch   a better version replaces older ones  `pin: [vNew], prune: [vOld…]` (CLAUDE.md task F; the Lab applies it
+             itself: research/candidates.py switch_better)
+
 A pinned version is never retired or replaced. Only the family's one-line entry changes; comments and layout
 stay (the same format the panel's Review buttons write, dashboard/portfolio.py). Nothing is committed here.
 """
@@ -72,8 +75,30 @@ def change(entry: dict, action: str, version: int) -> dict:
     return entry
 
 
-def write(root: Path, family: str, action: str, version: int) -> dict:
-    """Apply `action` to family@v`version` in control/portfolio.yaml. Returns the family's new entry."""
+def switch(entry: dict, new: int, olds: list[int]) -> dict:
+    """The family's entry after version `new` replaces `olds`: they are pruned (not retired: they free their slot in
+    the cap), `new` is pinned in their place, a champion among them goes. Another version pinned by hand stays."""
+    entry = dict(entry or {})
+    entry.setdefault("enabled", True)
+    gone = {f"v{o}" for o in olds}
+    prune = set(_tags(entry, "prune")) | gone
+    if f"v{new}" in prune:
+        raise PortfolioError(f"v{new} is pruned or retired: it can't replace anything")
+    pin = (set(_tags(entry, "pin")) - gone) | {f"v{new}"}
+    retired = [t for t in _tags(entry, "retired") if t not in gone]
+    if entry.get("champion") in gone:
+        entry.pop("champion")
+    entry["pin"], entry["prune"] = _sorted(pin), _sorted(prune)
+    if retired:
+        entry["retired"] = _sorted(retired)
+    else:
+        entry.pop("retired", None)
+    return entry
+
+
+def _rewrite(root: Path, family: str, edit, note: str = "") -> dict:
+    """Apply `edit(entry) -> new entry` to the family's one-line entry in control/portfolio.yaml; `note` is added
+    to the line's comment."""
     path = Path(root) / PORTFOLIO
     text = path.read_text(encoding="utf-8")
     lines = text.splitlines(keepends=True)
@@ -88,11 +113,23 @@ def write(root: Path, family: str, action: str, version: int) -> dict:
         m = line_re.match(line) if in_families else None
         if m:
             indent, gap, flow, comment, eol = m.groups()
-            new = change(yaml.safe_load(flow) or {}, action, version)
+            new = edit(yaml.safe_load(flow) or {})
+            if note:
+                comment = f"{comment.rstrip()}; {note}" if comment else f"   # {note}"
             lines[i] = f"{indent}{family}:{gap}{_dump_flow(new)}{comment or ''}{eol or ''}"
             path.write_text("".join(lines), encoding="utf-8", newline="")
             return new
     raise PortfolioError(f"{family} has no one-line entry under families: in {PORTFOLIO}")
+
+
+def write(root: Path, family: str, action: str, version: int) -> dict:
+    """Apply `action` to family@v`version` in control/portfolio.yaml. Returns the family's new entry."""
+    return _rewrite(root, family, lambda entry: change(entry, action, version))
+
+
+def write_switch(root: Path, family: str, new: int, olds: list[int], note: str = "") -> dict:
+    """`new` replaces `olds` in control/portfolio.yaml (`switch`); `note` is added to the line's comment."""
+    return _rewrite(root, family, lambda entry: switch(entry, new, olds), note)
 
 
 def add_family(root: Path, family: str, note: str = "") -> None:

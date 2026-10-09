@@ -158,6 +158,12 @@ class ResearchWorker:
             write_jobs(self.root)
         except Exception as e:                           # noqa: BLE001  never stops the research loop
             log.warning("candidates: %s", e)
+        try:                                             # a better version replaces the older one (CLAUDE.md task F)
+            from .candidates import switch_better
+            for fam, new, olds in switch_better(self.root)["switched"]:
+                log.info("switch: %s v%d replaces %s", fam, new, olds)
+        except Exception as e:                           # noqa: BLE001  never stops the research loop
+            log.warning("switch: %s", e)
         try:                                             # an inconclusive formation: one copy on more symbols and
             from ..formations.widen import widen_all     # timeframes, tested like any (owner, 2026-10-06)
             widen_all(self.root, self.data)
@@ -170,6 +176,13 @@ class ResearchWorker:
                 log.info("strategies from formations: %s", ", ".join(f"{k} -> {v}" for k, v in made.items()))
         except Exception as e:                           # noqa: BLE001  never stops the research loop
             log.warning("formations to strategies: %s", e)
+        try:                                             # what failed leaves the live folders by itself
+            from ..archive import auto                   # (owner, 2026-10-09; CLAUDE.md task F)
+            done = auto(self.root)["archived"]
+            if done:
+                log.info("archive: %s", ", ".join(f"{k} {n}" for k, n, _ in done))
+        except Exception as e:                           # noqa: BLE001  never stops the research loop
+            log.warning("archive: %s", e)
 
     def _harvest(self, asleep: bool = False) -> None:
         try:

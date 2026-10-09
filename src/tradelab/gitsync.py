@@ -7,7 +7,8 @@ credentials are used (they exist on the PC; the Lab's container has none).
 
 - publish: commit only the `publish_paths` (what the Lab writes: results/, Z_Communication/, formations/,
   strategies/ without _inbox/, control/portfolio.yaml, knowledge/: the tests' result lines, control/jobs/: the
-  candidates' auto jobs) when they changed,
+  candidates' auto jobs, research/archive_watch.json and intake.jsonl: the
+  auto-archive's records) when they changed,
   bring main in, then push
 - pull:    fetch main; fast-forward, or replay the Lab's unpushed commits on top of it (a rebase). Local
   changes to files the incoming commits touch are committed first when they are the Lab's own, else refused.
@@ -34,7 +35,7 @@ log = logging.getLogger("tradelab.git")
 UTC = timezone.utc
 DEFAULTS = {"publish": False, "pull": False, "reload_code": True, "publish_every_min": 60, "pull_every_min": 5,
             "publish_paths": ["results", "Z_Communication", "formations", "strategies", "control/portfolio.yaml",
-                              "knowledge", "control/jobs"]}
+                              "knowledge", "control/jobs", "research/archive_watch.json", "research/intake.jsonl"]}
 NEVER = ("strategies/_inbox",)          # received strategy files wait for the owner's review: never published by the Lab
 
 

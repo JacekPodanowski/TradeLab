@@ -131,7 +131,7 @@ def _rules(text: str) -> list[tuple[str, str]]:
 
 def check(root: Path) -> dict[str, list[str]]:
     root = Path(root)
-    out: dict[str, list[str]] = {"missing": [], "prove": [], "fail": [], "stale": [], "build": [], "test": []}
+    out: dict[str, list[str]] = {"missing": [], "prove": [], "fail": [], "stale": [], "build": [], "test": [], "why": []}
 
     def states(title: str, block: str) -> list[str] | None:
         m = TESTED.search(block)
@@ -178,6 +178,9 @@ def check(root: Path) -> dict[str, list[str]]:
             st = states(title, block)
             if st and NEGATIVE not in block and any(s in ("rejected", "archived") for s in st):
                 out["stale"].append(title)
+        # a version switch the Lab drafted (research/candidates.py): the Manager still owes the why and the lesson
+        out["why"] = [b.splitlines()[0].strip() for b in text.split("\n#### ")[1:]
+                      if "**Why it worked:** TODO" in b.split("\n## ")[0]]
     return out
 
 

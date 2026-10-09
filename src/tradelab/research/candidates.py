@@ -11,15 +11,21 @@ control/jobs/ (every 10 minutes, beside the knowledge results); the jobs lane ru
 the Lab publishes the files with their answers (results/jobs/). A version already covered is skipped: an auto file
 of that name, or any job of the same kind naming it (placebo; a backtest with `costs:`), so an agent's own job
 counts. Nothing is ever rewritten: a job file stays as the record of what was asked.
+
+switch_better (owner, 2026-10-09; CLAUDE.md task F): once a newer version's two jobs have answered, the Lab applies
+"a better version replaces the older one" itself: pin the newer, prune the older, and a draft entry in
+knowledge/compendium.md -> Improvements that worked (the Manager adds only the why).
 """
 from __future__ import annotations
 
 import logging
+import re
+from datetime import date
 from pathlib import Path
 
 import yaml
 
-from ..archive import CELL, PERIODS, ROW, rule
+from ..archive import CELL, PERIODS, ROW, _cell, rule
 
 log = logging.getLogger("tradelab.candidates")
 STRESS_X = 3                     # the stress multiplies the model's slippage (index_orb's break-even was ~3-4x)
@@ -110,3 +116,166 @@ def write_jobs(root: Path) -> list[str]:
     if written:
         log.info("candidates: jobs written %s", written)
     return written
+
+
+# ---------------- the Lab switches to a better version by itself (owner, 2026-10-09) ----------------
+P_MAX = 0.05                     # the placebo's p on 5Y and 10Y (CLAUDE.md task F)
+JUDGED = ("3Y", "5Y", "10Y")
+
+
+def backfill_cells(root: Path) -> dict[tuple[str, int], dict]:
+    """{(family, version): {period: {t, n, m, h}}} from results/BACKFILL.md's first table (finished cells only)."""
+    bf = Path(root) / "results" / "BACKFILL.md"
+    out, seen = {}, False
+    for line in (bf.read_text(encoding="utf-8").splitlines() if bf.exists() else []):
+        m = ROW.match(line)
+        if not m:
+            if line.startswith("## ") and seen:
+                break
+            continue
+        seen = True
+        out[(m["fam"], int(m["v"]))] = {p: _cell(c.strip()) for p, c in zip(PERIODS, m["cells"].split("|"))}
+    return out
+
+
+def better(new: dict, old: dict, min_trades: int) -> tuple[bool, str]:
+    """CLAUDE.md task F: on >= min_trades in each of 3Y, 5Y and 10Y (both versions) the newer version's mean R a trade
+    is higher in all three and its 10Y total is higher. The exact mean (total / trades), not the rounded one."""
+    for p in JUDGED:
+        a, b = new.get(p), old.get(p)
+        if not a or not b:
+            return False, f"{p} is not finished"
+        if a["n"] < min_trades or b["n"] < min_trades:
+            return False, f"{p} has under {min_trades} trades"
+        if not a["t"] / a["n"] > b["t"] / b["n"]:
+            return False, f"{p} mean R a trade is not higher ({a['t'] / a['n']:+.3f} vs {b['t'] / b['n']:+.3f})"
+    if not new["10Y"]["t"] > old["10Y"]["t"]:
+        return False, f"its 10Y total is not higher ({new['10Y']['t']:+.1f}R vs {old['10Y']['t']:+.1f}R)"
+    return True, "higher mean R a trade in 3Y, 5Y and 10Y, higher 10Y total"
+
+
+def gates(root: Path, fam: str, ver: int) -> tuple[str, dict]:
+    """The newer version's placebo and stress answers (results/jobs/auto-*): ("ok" | "waiting" | "failed", numbers)."""
+    jobs = Path(root) / "results" / "jobs"
+    name = f"{fam}@v{ver}"
+    num: dict = {"p": {}, "stress": {}}
+    pl, st = jobs / f"auto-placebo-{fam}-v{ver}.md", jobs / f"auto-stress-{fam}-v{ver}.md"
+    if not pl.exists() or not st.exists():
+        return "waiting", num
+    for ln in pl.read_text(encoding="utf-8").splitlines():
+        m = re.match(rf"^\| {re.escape(name)} \| (5Y|10Y) \|.*\| (\d\.\d+) \| [^|]+\|\s*$", ln)
+        if m:
+            num["p"][m[1]] = float(m[2])
+    section = st.read_text(encoding="utf-8").split("## By strategy and period", 1)[-1].split("\n## ", 1)[0]
+    for ln in section.splitlines():
+        m = re.match(rf"^\| {re.escape(name)} \| base \| (5Y|10Y) \| (\d+) \| ([+-]\d+\.\d+) \|", ln)
+        if m:
+            num["stress"][m[1]] = float(m[3])
+    if set(num["p"]) != {"5Y", "10Y"} or set(num["stress"]) != {"5Y", "10Y"}:
+        return "waiting", num
+    ok = all(v <= P_MAX for v in num["p"].values()) and all(v > 0 for v in num["stress"].values())
+    return ("ok" if ok else "failed"), num
+
+
+def _rule_pins(root: Path) -> set[tuple[str, int]]:
+    """(family, version) pairs the rule already pinned: the compendium's `#### <family> vN over vM` entries. Any
+    other pin was chosen by hand (the owner) and is never switched away from."""
+    p = Path(root) / "knowledge" / "compendium.md"
+    text = p.read_text(encoding="utf-8") if p.exists() else ""
+    return {(m[1], int(m[2])) for m in re.finditer(r"(?m)^#### ([a-z0-9_]+) v(\d+) over v\d+", text)}
+
+
+def _fmt(c: dict) -> str:
+    return f"{c['m']:+.2f} ±{c['h']:.2f}"
+
+
+def _change(c) -> str:
+    """One `lineage.changes` item: {path, from, to} as `path: from -> to`, anything else as it is."""
+    if isinstance(c, dict) and "path" in c:
+        return f"{c['path']}: {c.get('from')} → {c.get('to')}"
+    return str(c)
+
+
+def _entry(root: Path, fam: str, new: int, olds: list[int], cells, num, today) -> str:
+    """The draft Improvements-that-worked entry (the Manager writes only the why and the lesson)."""
+    old = max(olds)
+    doc = yaml.safe_load((Path(root) / "strategies" / fam / f"v{new}.tsf.yaml").read_text(encoding="utf-8")) or {}
+    meta = doc.get("meta") if isinstance(doc.get("meta"), dict) else {}
+    lin = meta.get("lineage") or doc.get("lineage") or {}
+    lin = lin if isinstance(lin, dict) else {}
+    changes = lin.get("changes")
+    what = "; ".join(_change(c) for c in changes) if isinstance(changes, list) and changes else "(the version records no changes)"
+    a, b = cells[(fam, new)], cells[(fam, old)]
+    before_after = "; ".join(f"{p} {_fmt(b[p])} → {_fmt(a[p])}" for p in ("3Y", "5Y"))
+    return (f"#### {fam} v{new} over v{old} · {today.isoformat()}\n"
+            f"- **What changed:** {what}\n"
+            f"- **Before → after (R a trade, after costs):** {before_after}; 10Y {_fmt(b['10Y'])} on {b['10Y']['n']:,} trades → "
+            f"{_fmt(a['10Y'])} on {a['10Y']['n']:,} (10Y total {b['10Y']['t']:+.1f}R → {a['10Y']['t']:+.1f}R). Placebo p "
+            f"{num['p']['5Y']:.3f} (5Y) / {num['p']['10Y']:.3f} (10Y); at {STRESS_X}× slippage 5Y {num['stress']['5Y']:+.1f}R, "
+            f"10Y {num['stress']['10Y']:+.1f}R.\n"
+            f"- **Why it worked:** TODO (Manager)\n"
+            f"- **Built by:** {lin.get('origin', 'unknown')}; switched by the Lab, by the rule (CLAUDE.md task F), "
+            f"{today.isoformat()}.\n")
+
+
+def _compendium_add(root: Path, entry: str) -> bool:
+    """The entry at the top of Improvements that worked (newest first); False when the file has no such section."""
+    p = Path(root) / "knowledge" / "compendium.md"
+    text = p.read_text(encoding="utf-8")
+    head = text.find("## Improvements that worked")
+    if head < 0:
+        return False
+    end = text.find("\n## ", head + 1)
+    end = len(text) if end < 0 else end
+    first = text.find("\n#### ", head, end)
+    at = first + 1 if first >= 0 else end + 1
+    p.write_text(text[:at] + entry + ("\n" if at < len(text) else "") + text[at:], encoding="utf-8")
+    return True
+
+
+def switch_better(root: Path, today: date | None = None) -> dict:
+    """Apply the rule (CLAUDE.md task F): a newer version that is `better` than an older one in the portfolio, whose
+    placebo and stress jobs passed, replaces it (`pin: [vNew], prune: [vOld]`, evolver/portfolio.py), with a draft
+    entry in knowledge/compendium.md. Returns {"switched": [(family, new, [olds])], "waiting": [(family, new, why)]}:
+    "waiting" = better on the numbers but not switched (jobs not answered, a job failed, an older version pinned by hand)."""
+    from ..evolver import portfolio as pf
+    root, today = Path(root), today or date.today()
+    mt = rule(root)["min_trades"]
+    cells = backfill_cells(root)
+    out: dict = {"switched": [], "waiting": []}
+    try:
+        fams = (yaml.safe_load((root / "control" / "portfolio.yaml").read_text(encoding="utf-8")) or {}).get("families") or {}
+    except (OSError, yaml.YAMLError):
+        return out
+    rule_pins = _rule_pins(root)
+    for fam, entry in fams.items():
+        if not isinstance(entry, dict) or not (root / "strategies" / fam).is_dir():
+            continue
+        prune = {str(x) for x in entry.get("prune") or []}
+        pinned = {str(x) for x in entry.get("pin") or []}
+        live = sorted((v for (f, v) in cells if f == fam and f"v{v}" not in prune
+                       and (root / "strategies" / fam / f"v{v}.tsf.yaml").exists()), reverse=True)
+        for new in list(live):
+            if new not in live:
+                continue                                                 # replaced by a newer one just now
+            beaten = [o for o in live if o < new and better(cells[(fam, new)], cells[(fam, o)], mt)[0]]
+            if not beaten:
+                continue
+            state, num = gates(root, fam, new)
+            if state != "ok":
+                out["waiting"].append((fam, new, "its placebo and stress jobs have not answered yet" if state == "waiting"
+                                       else "its placebo or stress test failed: it stays under test"))
+                continue
+            hand = [o for o in beaten if f"v{o}" in pinned and (fam, o) not in rule_pins]
+            for o in hand:
+                out["waiting"].append((fam, new, f"better than v{o}, but v{o} is pinned by the owner: not switched"))
+            beaten = [o for o in beaten if o not in hand]
+            if not beaten:
+                continue
+            pf.write_switch(root, fam, new, beaten, f"v{new} replaces {', '.join(f'v{o}' for o in beaten)} "
+                                                    f"(the Lab, by the rule, {today.isoformat()})")
+            _compendium_add(root, _entry(root, fam, new, beaten, cells, num, today))
+            out["switched"].append((fam, new, beaten))
+            live = [v for v in live if v not in beaten]
+            log.info("switch: %s v%d replaces %s", fam, new, beaten)
+    return out

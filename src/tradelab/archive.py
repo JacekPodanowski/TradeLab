@@ -15,7 +15,15 @@ archive/ is never loaded, backfilled, evolved or traded. Tests already run stay 
 the multiple-testing count never shrinks.
 
 suggest(root): what the rules say should go: formations `rejected` (with their inverse rejected or absent), and
-families by the archive rule below. The Manager archives them (MANAGER.md task 2).
+families by the archive rule below.
+
+auto(root): the Lab applies it by itself (owner, 2026-10-09; the research worker, every 10 minutes): what suggest()
+lists is archived, except a family trading on the demo (`owner`: still the owner's), a pinned one, one marked
+`# iterating`, and whatever **looks broken, not failed** (a cell with 0 trades, under 100 trades over 10Y, a
+formation with no events or no trades, the event study and the backtest further apart than the costs explain):
+those are listed in results/ARCHIVE.md for the Manager. The record: the ARCHIVE.md line with the numbers, plus one
+line in knowledge/failed.md (the claim, what tested it, the numbers), or, for a harvested draft (it can be coded
+wrong), an `archived` line in research/intake.jsonl instead. The Lab commits the moves with its results.
 
 The archive rule for families (owner, 2026-10-06; numbers in control/evidence.yaml → archive). Each version is
 judged on two questions, never counting the same years twice: does it work **now** (the recent period: 3Y, or 5Y
@@ -39,7 +47,7 @@ from __future__ import annotations
 import json
 import re
 import shutil
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 import yaml
@@ -342,3 +350,261 @@ def suggest(root: Path, today: date | None = None) -> dict[str, list[tuple[str, 
                 out["watch"].append((fam, f"{why} (with the Inventor since {since}"
                                           + (", iterating)" if fam in iterating else ")")))
     return out
+
+
+# ---------------- the Lab archives by itself (owner, 2026-10-09) ----------------
+INTAKE_FILE = "research/intake.jsonl"          # the harvested drafts' log (research/intake.py appends too)
+FAILED_FILE = "knowledge/failed.md"
+REPORT_FILE = "results/ARCHIVE.md"
+FAR_APART = 0.30        # the event study's excess and the backtest's R a trade differ by more than the costs + this
+
+
+def _doc(path: Path) -> dict:
+    try:
+        d = yaml.safe_load(path.read_text(encoding="utf-8"))
+    except (OSError, yaml.YAMLError):
+        return {}
+    return d if isinstance(d, dict) else {}
+
+
+def _meta(d: dict) -> dict:
+    return d.get("meta") if isinstance(d.get("meta"), dict) else {}
+
+
+def _intake_names(root: Path) -> set[str]:
+    """Names the intake log shows as imported (a harvested draft, whatever its file says)."""
+    out = set()
+    try:
+        for ln in (Path(root) / INTAKE_FILE).read_text(encoding="utf-8").splitlines():
+            try:
+                d = json.loads(ln)
+            except ValueError:
+                continue
+            if isinstance(d, dict) and d.get("state") == "imported" and d.get("name"):
+                out.add(str(d["name"]))
+    except OSError:
+        pass
+    return out
+
+
+def _harvested(root: Path, name: str, docs: list[dict]) -> bool:
+    """A file the free agents drafted: lineage.origin / meta.author / origin say so, or the intake log imported it."""
+    for d in docs:
+        meta = _meta(d)
+        lin = meta.get("lineage") or d.get("lineage") or {}
+        src = d.get("source") if isinstance(d.get("source"), dict) else {}
+        if (str(lin.get("origin") if isinstance(lin, dict) else "") == "harvester"
+                or meta.get("author") == "webharvester" or d.get("origin") == "harvester"
+                or src.get("origin") == "harvester"):
+            return True
+    return name in _intake_names(root)
+
+
+def _title(docs: list[dict], fallback: str) -> str:
+    for d in docs:
+        t = d.get("name") or _meta(d).get("name")
+        if t:
+            return " ".join(str(t).split())[:140]
+        desc = _meta(d).get("description") or d.get("description")
+        if desc:
+            return " ".join(str(desc).split())[:100]
+    return fallback
+
+
+def _source(docs: list[dict]) -> str:
+    for d in docs:
+        if _meta(d).get("source"):
+            return str(_meta(d)["source"])
+        if isinstance(d.get("source"), str):
+            return d["source"]
+    return ""
+
+
+def _failed_line(root: Path, kind: str, name: str, line: str) -> bool:
+    """One line at the end of failed.md's Formations / Strategies section; none when the name is on a line already."""
+    p = Path(root) / FAILED_FILE
+    try:
+        text = p.read_text(encoding="utf-8")
+    except OSError:
+        return False
+    if any(ln.startswith("- ") and re.search(rf"\b{re.escape(name)}\b", ln) for ln in text.splitlines()):
+        return False
+    lines = text.splitlines(keepends=True)
+    head = "## Formations" if kind == "formation" else "## Strategies"
+    i = next((k for k, x in enumerate(lines) if x.strip() == head), None)
+    if i is None:
+        if lines and not lines[-1].endswith("\n"):
+            lines[-1] += "\n"
+        lines += ["\n", head + "\n", line + "\n"]
+    else:
+        j = i + 1
+        while j < len(lines) and not lines[j].startswith("## "):
+            j += 1
+        while j > i + 1 and not lines[j - 1].strip():
+            j -= 1
+        if not lines[j - 1].endswith("\n"):
+            lines[j - 1] += "\n"
+        lines.insert(j, line + "\n")
+    p.write_text("".join(lines), encoding="utf-8")
+    return True
+
+
+def _intake_line(root: Path, name: str, kind: str, source: str, why: str, today: date) -> None:
+    p = Path(root) / INTAKE_FILE
+    p.parent.mkdir(parents=True, exist_ok=True)
+    row = {"name": name, "kind": kind, "source": source, "date": today.isoformat(), "state": "archived", "why": why}
+    with p.open("a", encoding="utf-8") as f:
+        f.write(json.dumps(row, ensure_ascii=False) + "\n")
+
+
+def _pinned(root: Path) -> set[str]:
+    try:
+        fams = (yaml.safe_load((Path(root) / "control" / "portfolio.yaml").read_text(encoding="utf-8")) or {}).get("families") or {}
+    except (OSError, yaml.YAMLError):
+        return set()
+    return {f for f, v in fams.items() if isinstance(v, dict) and v.get("pin")}
+
+
+def broken(root: Path) -> dict[str, list[tuple[str, str]]]:
+    """{"strategies": [(family, why)], "formations": [(id, why)]}: results that look broken, not failed (MANAGER.md
+    task 2's list): a version with a finished cell of 0 trades, or under min_trades over 10Y ("untestable": the
+    rules are too narrow); a formation with no events, events but no trades, or whose event study and backtest are
+    further apart than the costs explain (FAR_APART). Never archived: the Manager decides (a fix, or the Inventor)."""
+    root = Path(root)
+    out: dict[str, list[tuple[str, str]]] = {"strategies": [], "formations": []}
+    mt = rule(root)["min_trades"]
+    bf = root / "results" / "BACKFILL.md"
+    found: dict[str, str] = {}
+    seen_table = False
+    for line in (bf.read_text(encoding="utf-8").splitlines() if bf.exists() else []):
+        m = ROW.match(line)
+        if not m:
+            if line.startswith("## ") and seen_table:
+                break                                                 # only the first table
+            continue
+        seen_table = True
+        if not (root / "strategies" / m["fam"]).is_dir() or m["fam"] in found:
+            continue
+        cells = {p: _cell(c.strip()) for p, c in zip(PERIODS, m["cells"].split("|"))}
+        zero = [p for p in PERIODS[1:] if cells[p] and cells[p]["n"] == 0]
+        ten = cells.get("10Y")
+        if zero:
+            found[m["fam"]] = f"v{m['v']}: 0 trades in {', '.join(zero)}: do the rules ever fire?"
+        elif ten and ten["n"] < mt:
+            found[m["fam"]] = f"v{m['v']}: {ten['n']} trades over 10Y (under {mt}): untestable, the rules are too narrow"
+    out["strategies"] = sorted(found.items())
+    for p in sorted((root / "formations").glob("*.yaml")):
+        d = _doc(p)
+        res = d.get("results") or {}
+        if not res or d.get("status") in ("untested", "testing", None):
+            continue
+        ev, bt = res.get("events"), res.get("backtest") or {}
+        if ev is not None and int(ev) == 0:
+            out["formations"].append((p.stem, "zero events: the detection or the session can't fire"))
+        elif ev and bt.get("trades") is not None and int(bt["trades"]) == 0:
+            out["formations"].append((p.stem, f"{ev} events but 0 trades in the mini-backtest"))
+        elif res.get("excess_r") is not None and bt.get("e_r") is not None:
+            gap, cost = float(res["excess_r"]) - float(bt["e_r"]), float(bt.get("cost_atr") or 0)
+            if gap > cost + FAR_APART:
+                out["formations"].append((p.stem, f"the event study (excess {float(res['excess_r']):+.2f}) and the backtest "
+                                                  f"({float(bt['e_r']):+.2f}R a trade) are {gap:.2f} apart, more than the "
+                                                  f"costs ({cost:.2f}) explain"))
+    return out
+
+
+def _formation_numbers(root: Path, fid: str, why: str) -> str:
+    res = _doc(Path(root) / "formations" / f"{fid}.yaml").get("results") or {}
+    bt = res.get("backtest") or {}
+    bits = [why]
+    if res.get("events"):
+        bits.append(f"{int(res['events']):,} events")
+    if res.get("excess_r") is not None:
+        bits.append(f"excess {float(res['excess_r']):+.2f} R")
+    if bt.get("e_r") is not None and bt.get("trades"):
+        bits.append(f"as a trade {float(bt['e_r']):+.2f}R after costs on {int(bt['trades']):,}")
+    return "; ".join(bits)
+
+
+def _recent(root: Path, days: int, today: date) -> list[str]:
+    out = []
+    for folder in ("strategies", "formations"):
+        p = Path(root) / folder / "archive" / "ARCHIVE.md"
+        for ln in (p.read_text(encoding="utf-8").splitlines() if p.exists() else []):
+            m = re.match(r"^- (\d{4}-\d{2}-\d{2}) ·", ln)
+            if m and timedelta(0) <= today - date.fromisoformat(m[1]) <= timedelta(days=days) and "· restored" not in ln:
+                out.append(f"- {'strategy' if folder == 'strategies' else 'formation'}: {ln[2:]}")
+    return sorted(out, reverse=True)
+
+
+def auto(root: Path, today: date | None = None) -> dict:
+    """Apply suggest() (the module's docstring). Returns {"archived": [(kind, name, why)], "left": [(kind, name, why)],
+    "broken": broken(), "s": suggest()}; results/ARCHIVE.md is rewritten when it changed."""
+    root, today = Path(root), today or date.today()
+    s = suggest(root, today)
+    record_watch(root, s, today)
+    bad = broken(root)
+    bad_s, bad_f = dict(bad["strategies"]), dict(bad["formations"])
+    pinned, iterating = _pinned(root), _iterating(root)
+    archived, left = [], []
+    for fam, why in s["strategies"]:
+        if fam in bad_s:
+            continue                                                  # listed as broken, not archived
+        if fam in pinned or fam in iterating:
+            left.append(("strategy", fam, f"{why} (but {'pinned' if fam in pinned else '# iterating'}: left)"))
+            continue
+        docs = [_doc(p) for p in sorted((root / "strategies" / fam).glob("v*.tsf.yaml"))]
+        harvested, title, src = _harvested(root, fam, docs), _title(docs, fam), _source(docs)
+        try:
+            strategy(root, fam, why, today)
+        except ArchiveError as e:
+            left.append(("strategy", fam, f"could not archive: {e}"))
+            continue
+        if harvested:
+            _intake_line(root, fam, "strategy", src, why, today)
+        else:
+            _failed_line(root, "strategy", fam, f"- **{title}** · strategy {fam} → archived: {why} ({today.isoformat()})")
+        archived.append(("strategy", fam, why))
+    for fid, why in s["formations"]:
+        if fid in bad_f or fid.removesuffix("_wide") in bad_f:
+            continue
+        docs = [_doc(root / "formations" / f"{fid}.yaml")]
+        harvested, title, src = _harvested(root, fid, docs), _title(docs, fid), _source(docs)
+        numbers = _formation_numbers(root, fid, why)
+        try:
+            formation(root, fid, numbers, today)
+        except ArchiveError as e:
+            left.append(("formation", fid, f"could not archive: {e}"))
+            continue
+        if harvested:
+            _intake_line(root, fid, "formation", src, numbers, today)
+        elif not why.startswith("superseded"):                       # the wider copy's own line says how it ended
+            _failed_line(root, "formation", fid, f"- **{title}** · formation {fid} → archived: {numbers} ({today.isoformat()})")
+        archived.append(("formation", fid, numbers))
+    after = suggest(root, today) if archived else s
+    _write_report(root, today, archived, left, bad, after)
+    return {"archived": archived, "left": left, "broken": bad, "s": after}
+
+
+def _write_report(root: Path, today: date, archived, left, bad, s) -> None:
+    """results/ARCHIVE.md: what the Lab moved, and what is left for the Manager to read."""
+    lst = lambda rows: rows or ["- nothing"]                          # noqa: E731
+    L = ["# Archive: what the Lab moved, what it left for the Manager", "",
+         "Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; "
+         "this page is what is left to read.", "",
+         "## Archived in the last pass", *lst([f"- {k} **{n}**: {w}" for k, n, w in archived]), "",
+         "## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)",
+         *lst(_recent(root, 14, today)), "",
+         "## Looks broken, not failed (never archived: a fix, or the Inventor)",
+         *lst([f"- strategy **{n}**: {w}" for n, w in bad["strategies"]]
+              + [f"- formation **{n}**: {w}" for n, w in bad["formations"]]), "",
+         "## The rule says archive, but left (pinned, `# iterating`, or trading on the demo: the owner decides)",
+         *lst([f"- {k} **{n}**: {w}" for k, n, w in left] + [f"- strategy **{n}**: {w}" for n, w in s["owner"]]), "",
+         "## With the Inventor (works now or overall, not both; archived after 7 days without a new version)",
+         *lst([f"- **{n}**: {w}" for n, w in s["watch"]]), "",
+         "## Formations inconclusive on the full period (a strategy test, or archive)",
+         *lst([f"- **{n}**: {w}" for n, w in s["watch_formations"]]), ""]
+    text = "\n".join(L)
+    p = Path(root) / REPORT_FILE
+    if not p.exists() or p.read_text(encoding="utf-8") != text:
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(text, encoding="utf-8")

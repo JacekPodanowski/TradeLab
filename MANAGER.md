@@ -91,38 +91,37 @@ Only with new Lab results since your last run (0.3).
 1. **The summary** (start from the SINCE.md lines for your section) in `research/journal/<UTC date>.md` (≤ 30 lines a run): what the Lab tested since your last
    run (BACKFILL.md, EVOLVER.md, formations/INDEX.md, jobs/), numbers from the analyzer only, ≥ 100 trades to
    conclude.
-2. **Archive by the rules** (CLAUDE.md task F): `tradelab archive suggest` lists the candidates under
-   `strategies (archive)` and `formations (archive)`. **The rule for families** (owner, 2026-10-06; the code
-   applies it, you don't recompute it): does it work **now** (3Y, or 5Y when 3Y has under 100 trades: above
-   +0.02R a trade) and did it work **overall** (10Y total above 0)? Not now and not overall, or a recent 90%
-   interval wholly below 0 → archive. Works now but lost overall, or earned overall but not now → `watch (the
-   Inventor's)`: one line in PLAN.md → For the Inventor; after 7 days without a new version or `# iterating` on
-   its portfolio line, the rule lists it for archive. Both kept → nothing. `owner`: a family trading on the demo
-   the rule would archive → TODO.md's For you, never archived by you. A formation goes when it is `rejected` (and
-   its inverse too, if it has one).
-   `watch_formations:` (inconclusive on the full 10 years): the table in step 4. For each candidate:
-   - a formation whose verdict **looks wrong** (zero events; the event study and the backtest far apart, more
-     than the costs explain; a session or detection that can't fire) → don't archive: PLAN.md → For the Inventor;
-   - otherwise: `tradelab archive strategy|formation <name> --why "<the numbers>"`, and one line in
-     `knowledge/failed.md` (what was claimed, what tested it, the numbers). If the numbers suggest a fix (one
-     symbol or session clearly better, the inverse moving), add it to the line: the Inventor reads failed.md.
-   **Check your archive work** (owner, 2026-10-07): run `tradelab archive suggest` again; `strategies (archive)` and
-   `formations (archive)` must now be empty (or hold only what you left on purpose, with the reason in the run
-   note). Commit `research/archive_watch.json` with your run: it keeps the Inventor's 7-day deadlines.
-2b. **A better version replaces the older one** (CLAUDE.md task F; owner, 2026-10-07): for every family trading on
-   the demo with a newer version: better on 3Y, 5Y and 10Y (≥ 100 trades each, a higher mean R a trade in all three
-   and a higher 10Y total) **and** its placebo and 3× slippage tests passed → `pin: [vNew], prune: [vOld]` in
-   control/portfolio.yaml, a line in the review. Don't ask: it's the rule. Not all of it → leave it under test.
+2. **Read the Lab's archive work** (CLAUDE.md task F; owner, 2026-10-09: the Lab archives by itself, you no longer run
+   `tradelab archive`): `results/ARCHIVE.md` lists what the Lab moved (the numbers are on its ARCHIVE.md line and in
+   knowledge/failed.md; a harvested draft's are in research/intake.jsonl) and what it left for you:
+   - **Looks broken, not failed** (a version with 0 trades or under 100 trades over 10Y, a formation with zero events or
+     no trades, the event study and the backtest further apart than the costs explain; also check a family whose
+     trades sit mostly in one month, in its page results/families/<family>.md): find why. A fix you can make (the
+     detection, the session, a symbol) → a new version or formation, or a note in PLAN.md → For the Inventor. Only when
+     it is truly dead: `tradelab archive strategy|formation <name> --why "<the numbers>"` and one line in failed.md.
+   - **Owner** (a family trading on the demo that the rule would archive) → TODO.md's For you, never archived by you.
+   - **With the Inventor** (works now but lost overall, or earned overall but not now): one line in PLAN.md → For the
+     Inventor; the Lab archives it after 7 days without a new version or `# iterating` on its portfolio line.
+   - **Pinned or `# iterating`** families the rule would archive: say in the run note why they stay.
+   - `watch_formations` (inconclusive on the full 10 years): the table in step 4.
+   Look at what the Lab archived: a name that surprises you (a formation coded wrong rather than failed) →
+   `tradelab archive restore strategy|formation <name>` and PLAN.md. Commit `research/archive_watch.json` with your run
+   if the Lab hasn't (it keeps the Inventor's 7-day deadlines).
+2b. **A better version replaces the older one** (CLAUDE.md task F; owner, 2026-10-07; since 2026-10-09 the Lab
+   switches by itself: better on 3Y, 5Y and 10Y (≥ 100 trades each, a higher mean R a trade in all three and a
+   higher 10Y total) **and** its placebo and 3× slippage tests passed → `pin: [vNew], prune: [vOld]` in
+   control/portfolio.yaml and a draft entry in the compendium). You no longer switch: read the switches in
+   SINCE.md (portfolio lines and new `#### ... over ...` entries), mention them in the review, and **write the
+   why and the lesson** of every compendium entry marked `**Why it worked:** TODO (Manager)` (`tradelab knowledge
+   check` lists them): which trades the change removed or added, from the analyzer's numbers. A version the owner
+   pinned by hand is never switched: if the numbers say it should be, a For you task for the owner.
    **Two versions trading side by side** (owner, 2026-10-07): a version trades when its family is `enabled`, it
    isn't in `prune:`, and its 10Y cell in results/BACKFILL.md has ≥ 100 trades with its interval above 0 (the Lab
    sends only those). A family with more than one version trading opens the same signal twice: name it in the
    review ("index_orb: v1 and v2 trade") and decide it by the rule above as soon as the newer version's placebo
    and stress answer (results/jobs/auto-*); while they haven't, say what it waits for.
-   **Then record the success** (owner, 2026-10-07) in `knowledge/compendium.md` → Improvements that worked, newest
-   first, in the shape of the entries there: what changed (the version's `lineage.changes`), the analyzer's numbers
-   before and after on 3Y/5Y/10Y with the placebo and stress results, **why it worked** (the version's
-   `lineage.evidence.why` and PLAN.md's Inventions line, checked against the numbers: which trades the change
-   removed or added), and the lesson for the next improvement. Never your own arithmetic on raw trades.
+   The entry's **why it worked** (the version's `lineage.evidence.why` and PLAN.md's Inventions line, checked against
+   the numbers) and the lesson for the next improvement: never your own arithmetic on raw trades.
 3. **Candidates' tests** (owner, 2026-10-06): a version profitable in every backfill period gets its placebo
    and 3× slippage jobs from the Lab by itself (`results/jobs/auto-placebo-*`, `auto-stress-*`; RESEARCH.md →
    Research jobs). When both answer for a version that doesn't trade yet: the placebo's p ≤ 0.05 on 5Y and 10Y
@@ -137,7 +136,7 @@ Only with new Lab results since your last run (0.3).
    | an edge whose trade fails (event study passes, the mini-backtest's interval spans 0) | **the Lab writes it**: wider exits (a 2-3 ATR stop, a 2R target, the claim's horizon as `max_hold`); the backfill decides |
    | `needs_more_data`, interval wholly above 0 | **the Lab writes it** only if it would trade ≥ 100 times in 3 years; else wait |
    | inconclusive on the full 10 years (or too few events) | the Lab writes `<id>_wide.yaml` by itself: the same claim on more symbols and timeframes, tested like any (formations/README.md → More data); the original is listed "superseded" once the wide one answers. Page says "no more data" (nothing to widen) → a strategy test if its interval is above 0, else archive |
-   | `rejected` | archive (step 2) |
+   | `rejected` | the Lab archives it (step 2) |
 
 ## Task 3 · Knowledge: empty the waiting room, every run
 

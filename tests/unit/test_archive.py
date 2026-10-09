@@ -1,4 +1,5 @@
 """The archive (src/tradelab/archive.py): failed strategies / formations and their reports leave the live folders."""
+import json
 from datetime import date
 from pathlib import Path
 
@@ -142,3 +143,75 @@ def test_the_loaders_never_see_the_archive(tmp_path):
     ar.strategy(root, "bad", "x")
     assert all("archive" not in p.parts for p in files(root))
     assert [p.parent.name for p in sorted((root / "strategies").glob("*/v*.tsf.yaml"))] == ["good"]
+
+
+# ---------------- the Lab archives by itself (archive.auto) ----------------
+def _auto_repo(tmp_path):
+    root = _repo(tmp_path)
+    pf = root / "control" / "portfolio.yaml"
+    pf.write_text("families:\n  bad: {enabled: false}\n  good: {enabled: false}\n\narchived: []\n")
+    (root / "knowledge").mkdir()
+    (root / "knowledge" / "failed.md").write_text("# Failed\n\n## Formations\n- **old** · formation x → rejected\n\n"
+                                                  "## Strategies\n- **older** · strategy y → archived\n\n## Filters\n- **f**\n", encoding="utf-8")
+    return root
+
+
+def test_auto_archives_what_the_rule_lists_and_records_it(tmp_path):
+    root = _auto_repo(tmp_path)
+    (root / "strategies" / "bad" / "v1.tsf.yaml").write_text("meta:\n  name: Bad idea\n  lineage: {origin: lab}\n")
+    (root / "formations" / "f1.yaml").write_text("id: f1\nname: First claim\nstatus: rejected\nresults: {events: 900, excess_r: -0.02}\n")
+    r = ar.auto(root, today=date(2026, 10, 9))
+    assert [n for _, n, _ in r["archived"]] == ["bad", "f1"]
+    assert not (root / "strategies" / "bad").exists() and (root / "strategies" / "archive" / "bad").is_dir()
+    assert not (root / "formations" / "f1.yaml").exists() and not (root / "formations" / "f1_inverse.yaml").exists()
+    assert "archived: [bad]" in (root / "control" / "portfolio.yaml").read_text()
+    failed = (root / "knowledge" / "failed.md").read_text(encoding="utf-8").split("## Strategies")
+    assert "formation f1 → archived: rejected (its inverse too); 900 events; excess -0.02 R (2026-10-09)" in failed[0]
+    assert "strategy bad → archived" in failed[1].split("## Filters")[0] and "Bad idea" in failed[1]
+    assert "2026-10-09" in (root / "strategies" / "archive" / "ARCHIVE.md").read_text(encoding="utf-8")
+    report = (root / "results" / "ARCHIVE.md").read_text(encoding="utf-8")
+    assert "strategy **bad**" in report and "good" in report                    # good: with the Inventor
+    assert ar.auto(root, today=date(2026, 10, 9))["archived"] == []              # a second pass changes nothing
+
+
+def test_auto_logs_a_harvested_draft_in_intake_not_in_failed(tmp_path):
+    root = _auto_repo(tmp_path)
+    (root / "strategies" / "bad" / "v1.tsf.yaml").write_text(
+        "meta:\n  source: topic-a#2\n  author: webharvester\n  lineage: {origin: harvester}\n")
+    ar.auto(root, today=date(2026, 10, 9))
+    rows = [json.loads(x) for x in (root / "research" / "intake.jsonl").read_text().splitlines()]
+    assert rows == [{"name": "bad", "kind": "strategy", "source": "topic-a#2", "date": "2026-10-09", "state": "archived",
+                     "why": rows[0]["why"]}] and "none overall" in rows[0]["why"]
+    assert "strategy bad" not in (root / "knowledge" / "failed.md").read_text(encoding="utf-8")      # a draft can be coded wrong
+
+
+def test_auto_leaves_pinned_iterating_and_demo_families(tmp_path):
+    root = _auto_repo(tmp_path)
+    pf = root / "control" / "portfolio.yaml"
+    pf.write_text(pf.read_text().replace("bad: {enabled: false}", "bad: {enabled: false, pin: [v1]}"))
+    r = ar.auto(root, today=date(2026, 10, 9))
+    assert [k for k, _, _ in r["archived"]] == ["formation"] and (root / "strategies" / "bad").is_dir() and "pinned" in r["left"][0][2]
+    pf.write_text(pf.read_text().replace("pin: [v1]}", "}  # iterating: exits").replace("{enabled: false, }", "{enabled: false}"))
+    assert [k for k, _, _ in ar.auto(root, today=date(2026, 10, 9))["archived"]] == []
+    pf.write_text(pf.read_text().replace("bad: {enabled: false}", "bad: {enabled: true}"))
+    r = ar.auto(root, today=date(2026, 10, 9))
+    assert (root / "strategies" / "bad").is_dir() and [n for n, _ in r["s"]["owner"]] == ["bad"]
+    assert "trading on the demo" in (root / "results" / "ARCHIVE.md").read_text(encoding="utf-8")
+
+
+def test_auto_lists_what_looks_broken_instead_of_archiving_it(tmp_path):
+    root = _auto_repo(tmp_path)
+    (root / "strategies" / "narrow").mkdir()
+    bf = root / "results" / "BACKFILL.md"
+    bf.write_text(bf.read_text(encoding="utf-8").replace("| gone@v1", "| narrow@v1 | +0.0R 0tr (+0.00R/tr ±0.00) | -1.0R 40tr (-0.02R/tr ±0.20) "
+                                          "| -2.0R 60tr (-0.03R/tr ±0.2) | -9.0R 80tr (-0.11R/tr ±0.2) |\n| gone@v1"), encoding="utf-8")
+    (root / "formations" / "f1.yaml").write_text("id: f1\nstatus: rejected\nresults: {events: 0}\n")
+    (root / "formations" / "f2.yaml").write_text(
+        "id: f2\nstatus: rejected\nresults: {events: 500, excess_r: 0.30, backtest: {trades: 400, e_r: -0.30, cost_atr: 0.1}}\n")
+    (root / "formations" / "f2_inverse.yaml").write_text("id: f2_inverse\nstatus: rejected\n")
+    r = ar.auto(root, today=date(2026, 10, 9))
+    assert [n for _, n, _ in r["archived"]] == ["bad"]                          # narrow: 80 trades, never judged a loser
+    assert dict(r["broken"]["strategies"])["narrow"].endswith("untestable, the rules are too narrow")
+    assert {n for n, _ in r["broken"]["formations"]} == {"f1", "f2"}
+    assert (root / "formations" / "f1.yaml").exists() and (root / "formations" / "f2.yaml").exists()
+    assert "zero events" in (root / "results" / "ARCHIVE.md").read_text(encoding="utf-8")

@@ -604,6 +604,13 @@ def _research_candidates(args) -> int:
     print("candidates (profitable in 1Y, 3Y, 5Y and 10Y): " + (", ".join(names) or "none"))
     if args.write:
         print("jobs written: " + (", ".join(cd.write_jobs(root)) or "none (each is covered already)"))
+    if args.switch:
+        r = cd.switch_better(root)
+        for fam, new, olds in r["switched"]:
+            print(f"switched: {fam} v{new} replaces {', '.join(f'v{o}' for o in olds)}")
+        for fam, new, why in r["waiting"]:
+            print(f"not switched: {fam} v{new}: {why}")
+        print("" if r["switched"] or r["waiting"] else "no newer version is better than an older one yet")
     return 0
 
 
@@ -662,13 +669,14 @@ def _knowledge_check(args) -> int:
     r = check(repo_root())
     labels = {"missing": "MISSING (fix now)", "prove": "PROVEN: move to compendium.md's Proven",
               "fail": "FAILED: one line in failed.md, out of under_test.md", "stale": "PROVEN BUT ITS TEST FAILED",
-              "build": "waiting for a test (PLAN.md)", "test": "under test (their tests' state)"}
+              "build": "waiting for a test (PLAN.md)", "test": "under test (their tests' state)",
+              "why": "IMPROVEMENT WITHOUT ITS WHY (the Lab drafted it: write the why and the lesson)"}
     for k, lab in labels.items():
         if r[k]:
             print(f"{lab}: {len(r[k])}")
             for x in r[k]:
                 print(f"  {x}")
-    if not any(r[k] for k in ("missing", "prove", "fail", "stale")):
+    if not any(r[k] for k in ("missing", "prove", "fail", "stale", "why")):
         print("knowledge: every rule is where its test says")
     return 1 if r["missing"] or r["stale"] else 0
 
@@ -698,6 +706,15 @@ def _archive(args) -> int:
                 print(f"{head}:")
                 for name, why in s[kind]:
                     print(f"  {name}: {why}")
+            return 0
+        if args.what == "auto":                      # what the Lab does by itself every 10 minutes
+            r = ar.auto(root)
+            for kind, name, why in r["archived"]:
+                print(f"archived {kind} {name}: {why}")
+            for kind, name, why in r["left"]:
+                print(f"left {kind} {name}: {why}")
+            print(f"{len(r['archived'])} archived; looks broken: "
+                  f"{len(r['broken']['strategies']) + len(r['broken']['formations'])} (results/ARCHIVE.md)")
             return 0
         if args.what == "restore":
             moved = ar.restore(root, args.kind, args.name)
@@ -1075,7 +1092,11 @@ def build_parser() -> argparse.ArgumentParser:
     rs.add_parser("worker", help="the research loop (docker compose runs it)").set_defaults(fn=_research_worker)
     p = rs.add_parser("candidates", help="versions profitable in every backfill period (the Lab tests them itself)")
     p.add_argument("--write", action="store_true", help="write their missing placebo and cost-stress jobs now")
+    p.add_argument("--switch", action="store_true", help="apply 'a better version replaces the older one' now (the Lab does it by itself)")
     p.set_defaults(fn=_research_candidates)
+    p = rs.add_parser("since", help="results/SINCE.md: what changed since the Manager's and the Inventor's last run")
+    p.add_argument("--write", action="store_true", help="write results/SINCE.md (the Lab does it every few minutes)")
+    p.set_defaults(fn=_research_since)
     p = rs.add_parser("harvester", help="the free research agents (WebHarvester): status | sync | run | check <inbox file>")
     p.add_argument("what", choices=("status", "sync", "run", "check"), nargs="?", default="status")
     p.add_argument("file", nargs="?", help="check: an inbox file (research/inbox/free/<id>.md)")
@@ -1085,9 +1106,6 @@ def build_parser() -> argparse.ArgumentParser:
     p.set_defaults(fn=_research_harvester)
     kn = sub.add_parser("knowledge", help="the compendium's rules and their tests").add_subparsers(dest="action", required=True)
     kn.add_parser("check", help="every rule names its test; what to move to Proven or failed.md").set_defaults(fn=_knowledge_check)
-    p = rs.add_parser("since", help="results/SINCE.md: what changed since the Manager's and the Inventor's last run")
-    p.add_argument("--write", action="store_true", help="write results/SINCE.md (the Lab does it every few minutes)")
-    p.set_defaults(fn=_research_since)
     kn.add_parser("results", help="write every named test's current answer into its rules").set_defaults(fn=_knowledge_results)
     ar = sub.add_parser("archive", help="move a failed strategy / formation and its reports to archive/")
     a = ar.add_subparsers(dest="what", required=True)
@@ -1101,6 +1119,7 @@ def build_parser() -> argparse.ArgumentParser:
     q.add_argument("name")
     q.set_defaults(fn=_archive)
     a.add_parser("suggest", help="what the rules say should go").set_defaults(fn=_archive)
+    a.add_parser("auto", help="archive what the rules list (the Lab does this by itself)").set_defaults(fn=_archive)
     # T-07
     p = rs.add_parser("backtest", help="backtest one track over a period (never the holdout)")
     p.add_argument("file")

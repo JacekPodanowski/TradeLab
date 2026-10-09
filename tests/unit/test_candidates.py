@@ -1,5 +1,6 @@
 """Candidates (src/tradelab/research/candidates.py): a version profitable in every backfill period gets its placebo
 and cost-stress jobs at once."""
+from datetime import date
 from pathlib import Path
 
 import pytest
@@ -63,3 +64,86 @@ def test_a_version_an_agent_already_tests_gets_no_second_job(tmp_path):
     (root / "control" / "jobs" / "plain-good.yaml").write_text(                    # no costs: not a stress test
         "job: backtest\nstrategies: [good@v1]\n", encoding="utf-8")
     assert cd.write_jobs(root) == ["auto-stress-good-v1"]
+
+
+# ---------------- the Lab switches to a better version by itself (switch_better) ----------------
+def _cellp(t, n, m, h=0.05):
+    return f"{t:+.1f}R {n}tr ({m:+.2f}R/tr ±{h})"
+
+
+def _switch_repo(tmp_path, v2_means=(0.12, 0.10, 0.09), v2_10y_total=130.0, placebo=(0.01, 0.002), stress=(40.0, 30.0),
+                 jobs=True, portfolio="  fam: {enabled: true, pin: [v1]}\n", compendium_pin=False):
+    root = tmp_path
+    for d in ("results/jobs", "control", "knowledge"):
+        (root / d).mkdir(parents=True)
+    for v, changes in ((1, "[]"), (2, "[{path: filters.h4, from: none, to: st.dir@H4 == 1}]")):
+        (root / "strategies" / "fam").mkdir(parents=True, exist_ok=True)
+        (root / "strategies" / "fam" / f"v{v}.tsf.yaml").write_text(
+            f"meta:\n  lineage: {{parent: null, origin: inventor, changes: {changes}}}\n", encoding="utf-8")
+    m1, m2 = (0.08, 0.07, 0.06), v2_means
+    row = lambda v, ms, t10: (f"| fam@v{v} | {_cellp(2, 120, 0.02)} | {_cellp(ms[0] * 300, 300, ms[0])} | "      # noqa: E731
+                              f"{_cellp(ms[1] * 500, 500, ms[1])} | {_cellp(t10, 1000, t10 / 1000)} |")
+    (root / "results" / "BACKFILL.md").write_text(
+        "| strategy | 1Y | 3Y | 5Y | 10Y |\n|---|---|---|---|---|\n" + row(1, m1, 60.0) + "\n" + row(2, m2, v2_10y_total) + "\n",
+        encoding="utf-8")
+    (root / "control" / "portfolio.yaml").write_text("families:\n" + portfolio + "\narchived: []\n", encoding="utf-8")
+    (root / "knowledge" / "compendium.md").write_text(
+        "# The compendium\n\n## Improvements that worked\n\nIntro.\n\n"
+        + ("#### fam v1 over v0 · 2026-09-01\n- **Why it worked:** a reason\n\n" if compendium_pin else "")
+        + "## Proven\n\n### K-x-001 · a rule\n", encoding="utf-8")
+    if jobs:
+        (root / "results" / "jobs" / "auto-placebo-fam-v2.md").write_text(
+            "## Placebo\n| strategy | period | signals paired | real | flipped | median | 95% | p | verdict |\n|---|---|---|---|---|---|---|---|---|\n"
+            f"| fam@v2 | 5Y | 858 (2 + 0 unpaired) | +0.157 | -0.099 | +0.025 | +0.123 | {placebo[0]:.3f} | beats the placebo |\n"
+            f"| fam@v2 | 10Y | 1672 (4 + 1 unpaired) | +0.157 | -0.175 | -0.008 | +0.058 | {placebo[1]:.3f} | beats the placebo |\n",
+            encoding="utf-8")
+        (root / "results" / "jobs" / "auto-stress-fam-v2.md").write_text(
+            "## By strategy and period (tracks pooled)\n| strategy | variant | period | N | R | mean R/tr ±90% | note |\n|---|---|---|---|---|---|---|\n"
+            f"| fam@v2 | base | 5Y | 860 | {stress[0]:+.1f} | +0.105 ±0.120 | screen ✓ |\n"
+            f"| fam@v2 | base | 10Y | 1676 | {stress[1]:+.1f} | +0.065 ±0.087 | screen ✓ |\n\n## Runs\n", encoding="utf-8")
+    return root
+
+
+def _portfolio_entry(root):
+    return yaml.safe_load((root / "control" / "portfolio.yaml").read_text(encoding="utf-8"))["families"]["fam"]
+
+
+def test_a_better_version_replaces_the_older_one_with_a_draft_compendium_entry(tmp_path):
+    root = _switch_repo(tmp_path, compendium_pin=True)                    # v1 was pinned by the rule earlier
+    r = cd.switch_better(root, today=date(2026, 10, 9))
+    assert r["switched"] == [("fam", 2, [1])]
+    assert _portfolio_entry(root) == {"enabled": True, "pin": ["v2"], "prune": ["v1"]}
+    assert "v2 replaces v1 (the Lab, by the rule, 2026-10-09)" in (root / "control" / "portfolio.yaml").read_text(encoding="utf-8")
+    comp = (root / "knowledge" / "compendium.md").read_text(encoding="utf-8")
+    assert comp.index("#### fam v2 over v1 · 2026-10-09") < comp.index("#### fam v1 over v0") < comp.index("## Proven")
+    assert "filters.h4: none → st.dir@H4 == 1" in comp and "3Y +0.08 ±0.05 → +0.12 ±0.05" in comp and "Placebo p 0.010 (5Y) / 0.002 (10Y)" in comp
+    assert "**Why it worked:** TODO (Manager)" in comp
+    assert cd.switch_better(root)["switched"] == []                       # v1 is pruned: nothing left to switch
+    from tradelab.knowledge import check
+    assert check(root)["why"] == ["fam v2 over v1 · 2026-10-09"]
+
+
+def test_a_pin_chosen_by_the_owner_is_not_switched_away_from(tmp_path):
+    root = _switch_repo(tmp_path)                                         # v1 pinned, and no rule entry: by hand
+    r = cd.switch_better(root, today=date(2026, 10, 9))
+    assert r["switched"] == [] and "pinned by the owner" in r["waiting"][0][2]
+    assert _portfolio_entry(root) == {"enabled": True, "pin": ["v1"]}
+
+
+def test_nothing_switches_unless_every_part_of_the_rule_is_met(tmp_path):
+    free = "  fam: {enabled: true}\n"
+    for i, (kw, why) in enumerate([({"jobs": False}, "have not answered"), ({"placebo": (0.20, 0.002)}, "failed"),
+                    ({"stress": (40.0, -3.0)}, "failed")]):
+        r = cd.switch_better(_switch_repo(tmp_path / f"c{i}", portfolio=free, **kw))
+        assert r["switched"] == [] and why in r["waiting"][0][2]
+    base = _switch_repo(tmp_path / "a", portfolio=free, v2_means=(0.12, 0.05, 0.09))        # 5Y mean lower
+    assert cd.switch_better(base) == {"switched": [], "waiting": []}
+    base = _switch_repo(tmp_path / "b", portfolio=free, v2_10y_total=50.0)                 # 10Y total lower
+    assert cd.switch_better(base) == {"switched": [], "waiting": []}
+    assert _portfolio_entry(base) == {"enabled": True}
+
+
+def test_the_portfolio_switch_keeps_other_pins_and_clears_a_retired_mark():
+    from tradelab.evolver.portfolio import switch
+    e = switch({"enabled": True, "pin": ["v1", "v3"], "prune": ["v4"], "retired": ["v2", "v4"], "champion": "v2"}, 5, [1, 2])
+    assert e == {"enabled": True, "pin": ["v3", "v5"], "prune": ["v1", "v2", "v4"], "retired": ["v4"]}
