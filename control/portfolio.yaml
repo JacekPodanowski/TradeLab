@@ -20,6 +20,7 @@ families:
   xauusd_h4_donchian: {enabled: false}   # harvested slow-fx-carry-trend-gold-swing-rules#1 2026-10-09
   xagusd_h1_ema_cross: {enabled: false}   # harvested slow-fx-carry-trend-gold-swing-rules#2 2026-10-09
   xauusd_h4_breakout_ema: {enabled: false}   # harvested tv-xauusd-h4-trend-scripts#1 2026-10-09
+  opex_week_long: {enabled: false}   # harvested explore-20261009-1754#2 2026-10-09
 
 # Example of later entries written by the Manager:
 #  london_breakout: {enabled: true, pin: [v3], prune: [v2, v5], note: "v3 best E after costs"}

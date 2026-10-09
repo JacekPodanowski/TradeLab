@@ -1,0 +1,54 @@
+# Harvested from explore-20261009-1754#3 by the free research agents (2026-10-09); imported untested (T-64).
+formation: '1'
+id: intraday_dip_recovery
+name: Dip below the open by the average red-day drop recovers into the close
+kind: reversal
+source:
+  type: practitioner
+  ref: daniel100peer/stocks_master, dip_buying_clean README (SPY 2009-2024)
+  link: https://github.com/daniel100peer/stocks_master
+  summary: 'Intraday dip-buy: compute the 21-day average red-day drop (Open-Close on days Close<Open); place a limit buy at
+    Open - AvgDrop each morning; if filled, hold to the close. SPY 2009-2024: 2,830 trades, 56.0% win, Sharpe 1.11; the 2+
+    consecutive red days variant 559 trades, 58.1% win, Sharpe 2.39.
+
+    '
+  harvest: explore-20261009-1754#3
+description: 'When price dips at least the average red-day drop below the session open, expect a recovery into the close.
+  Here the 21-day average red-day drop is approximated by a multiple of the daily ATR.
+
+  '
+market:
+  symbols:
+  - US500
+  - NAS100
+  timeframes:
+  - M15
+  - H1
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  windows:
+  - - 00:00
+    - '23:00'
+params:
+  drop_atr: 0.5
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  atr_d1:
+    fn: atr
+    length: 14
+    tf: D1
+  sess:
+    fn: session_range
+    start: 00:00
+    end: '23:00'
+detect:
+  long: cross_below(low, sess.open - $drop_atr * atr_d1)
+claim:
+  horizon_bars: 30
+  direction: with
+  move_atr: 1.0
+status: untested

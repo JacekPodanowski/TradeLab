@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** running `explore-20261009-1754` since 2026-10-09T17:54:35Z
+**Agent:** idle
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -21,7 +21,7 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `explore-20261007-1857` | result in research/inbox/free/explore-20261007-1857.md (2026-10-07) |
 | `explore-20261007-1924` | result in research/inbox/free/explore-20261007-1924.md (2026-10-07) |
 | `explore-20261007-1942` | result in research/inbox/free/explore-20261007-1942.md (2026-10-09) · 2 searches of about 15 |
-| `explore-20261009-1754` | running |
+| `explore-20261009-1754` | result in research/inbox/free/explore-20261009-1754.md (2026-10-09) · 5 searches of about 15 |
 
 ## Imports
 
@@ -29,6 +29,9 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-10-09 | `formations/intraday_dip_recovery.yaml` | explore-20261009-1754#3 | testing |
+| 2026-10-09 | `strategies/opex_week_long/v1.tsf.yaml` | explore-20261009-1754#2 | testing |
+| 2026-10-09 | `formations/session_open_fade.yaml` | explore-20261009-1754#1 | testing |
 | 2026-10-09 | `formations/xauusd_fvg_h1_trend.yaml` | explore-20261007-1942#2 | testing |
 | 2026-10-09 | `formations/xauusd_friday_anomaly.yaml` | explore-20261007-1942#1 | testing |
 | 2026-10-09 | `strategies/xauusd_h4_breakout_ema/v1.tsf.yaml` | tv-xauusd-h4-trend-scripts#1 | testing |
@@ -46,6 +49,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-09 | `strategies/w52wh_long/v1.tsf.yaml` | explore-20261007-1857#5 | testing |
 | 2026-10-09 | `strategies/ema200_adx_gold_cross/v1.tsf.yaml` | explore-20261007-1857#3 | testing |
 | 2026-10-09 | `atcandle_breakout_trail` | explore-20261007-1857#2 | archived: 3Y -0.003R/tr on 1229 (not above +0.02: no edge now), 10Y -88.6R (-0.02R/tr) on  |
-| 2026-10-09 | `td_sequential_perfect_setup` | explore-20261007-1857#1 | invalid: dry run: a state, not a one-bar event: 68% of its 1209 true NAS100 M15 bars in t |
-| 2026-10-09 | `xauusd_ema_pullback_scalp` | explore-20261007-1826#2 | invalid: dry run: never fires: true on 0 of 19079 XAUUSD M5 bars in the last year (a cond |
-| 2026-10-09 | `xauusd_m1_sweep_reclaim` |  | archived: rejected; 8,112 events; excess -0.00 R; as a trade -0.34R after costs on 13,909 |

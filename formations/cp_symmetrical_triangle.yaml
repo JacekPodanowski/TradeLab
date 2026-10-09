@@ -67,7 +67,7 @@ claim:
   horizon: 1d
   direction: with
   move_atr: 1.0
-status: testing
+status: needs_more_data
 evolution:
   tune:
     tol:
@@ -75,3 +75,25 @@ evolution:
       min: 0.25
       max: 1.0
       step: 0.25
+results:
+  tested: '2026-10-09'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 132
+  excess_r: -0.028
+  ci: [-0.177, 0.122]
+  p: 0.75899
+  q: 1.0
+  hit: 0.47
+  baseline_hit: 0.483
+  backtest:
+    trades: 136
+    e_r: -0.109
+    ci: [-0.254, 0.037]
+    pf: 0.8
+    total_r: -14.8
+    cost_atr: 0.134
+    bracket: not needed
+    screen: true
+  why: 'inconclusive: excess -0.03 R, q 1.000; as a trade -0.11R after costs on 136'
+  report: results/formations/cp_symmetrical_triangle.md

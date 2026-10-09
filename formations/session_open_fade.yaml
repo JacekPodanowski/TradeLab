@@ -1,0 +1,50 @@
+# Harvested from explore-20261009-1754#1 by the free research agents (2026-10-09); imported untested (T-64).
+formation: '1'
+id: session_open_fade
+name: Session-open extension fades back to the session open
+kind: reversal
+source:
+  type: practitioner
+  ref: Profectus AI, Fade The Open - Mean Reversion (2026-09-07)
+  link: https://www.profectus.ai/post/fade-the-open---mean-reversion
+  summary: 'Fade a session where price closes more than 0.5% beyond the 06:00 session open; the take profit is the session
+    open itself. Small number of trades, "pretty good" strike rate, price-action only.
+
+    '
+  harvest: explore-20261009-1754#1
+description: 'Record the session open (first bar of the trading session). If a candle later closes more than 0.5% below that
+  open, expect a bounce back toward the open; if it closes more than 0.5% above, expect a pullback toward the open. The source
+  uses 15-minute candles, a 06:00 session start and 22:45 flat.
+
+  '
+market:
+  symbols:
+  - XAUUSD
+  - NAS100
+  - GBPUSD
+  - USDJPY
+  timeframes:
+  - M15
+session:
+  timezone: Europe/London
+  windows:
+  - - 06:00
+    - '22:00'
+params:
+  band: 0.005
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  sess:
+    fn: session_range
+    start: 06:00
+    end: '22:00'
+detect:
+  long: cross_below(close, sess.open - $band * sess.open)
+  short: cross_above(close, sess.open + $band * sess.open)
+claim:
+  horizon_bars: 32
+  direction: with
+  move_atr: 1.0
+status: untested

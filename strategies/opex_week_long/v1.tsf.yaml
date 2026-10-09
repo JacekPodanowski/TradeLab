@@ -1,0 +1,73 @@
+# Harvested from explore-20261009-1754#2 by the free research agents (2026-10-09); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: opex_week_long
+  version: 1
+  name: Long the index over the monthly option-expiration week
+  author: webharvester
+  created: '2026-10-09'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: NAS100, US500, GER40. Stocks with active options earn abnormally high weekly returns during
+    the monthly option-expiration week (the week of the 3rd Friday). Buy at the start of the OPEX week (Monday) and exit at
+    the close of the week (Friday). Approximates the OPEX week as the Monday whose day-of-month is 11-17. Source: Quantpedia
+    / Stivers & Sun 2013 / therobusttrader (see report).
+
+    '
+  tags:
+  - seasonality
+  - calendar
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261009-1754#2
+market:
+  symbols:
+  - NAS100
+  - US500
+  - GER40
+  timeframes:
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: true
+  max_hold: 5d
+params:
+  sl_atr: 2.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+filters: []
+open:
+  long:
+    trigger: weekday_in(mon) and between(day_of_month(), 11, 17)
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+      min: 1.5
+      max: 3.5
+      step: 0.5
+risk:
+  size: default
