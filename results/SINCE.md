@@ -21,8 +21,7 @@ What the Lab produced since the Manager's and the Inventor's last run, then the 
 - version switches and improvements → control/portfolio.yaml, knowledge/compendium.md: 4
   - index_orb: pin ['v2'], prune ['v1'] (was -, -)
   - supertrend_ema200_trend: pin ['v2'], prune ['v1'] (was -, -)
-- nothing new: strategies from formations
-- not built yet (fills in when it lands): imports (T-64)
+- nothing new: imports, strategies from formations
 
 Decisions left for the Manager:
 - survivors to check: index_orb@v1 (tests: none yet); index_orb@v2 (both tests answered); supertrend_ema200_trend@v1 (tests: none yet) … (5 in all) → results/BACKFILL.md, results/jobs/
@@ -42,7 +41,7 @@ Decisions left for the Manager:
   - d1_level_break_h4_wide: needs_more_data → rejected (doesn't pay: excess +0.04 R (q 0.556), but as a trade -0.11R after costs, 90% CI top -0.07)
   - … 2 more
 - job answers: 4 new → results/jobs/<name>.md: auto-placebo-index_orb-v2, auto-placebo-supertrend_ema200_trend-v3, auto-stress-index_orb-v2 …
-- evolver: 11 search(es) → results/EVOLVER.md: 0 kept, 9 refused, 2 error(s)
+- evolver: 13 search(es) → results/EVOLVER.md: 0 kept, 11 refused, 2 error(s)
 - archived: 14 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-09 · **d1_breakout_55_h4** · 3Y -0.008R/tr on 211 (not above +0.02: no edge now), 10Y -18.7R (-0.03R/tr) on 625: none ov
   - 2026-10-09 · **supertrend_h1_siblings** · 3Y -0.010R/tr on 339 (not above +0.02: no edge now), 10Y -67.1R (-0.07R/tr) on 953: no
@@ -50,8 +49,7 @@ Decisions left for the Manager:
 - version switches and improvements → control/portfolio.yaml, knowledge/compendium.md: 3
   - index_orb: pin ['v2'], prune ['v1'] (was -, -)
   - compendium entry index_orb v2 over v1 · 2026-10-09
-- nothing new: strategies from formations
-- not built yet (fills in when it lands): imports (T-64)
+- nothing new: imports, strategies from formations
 
 Decisions left for the Inventor:
 - with the Inventor (7 days): fx_ema_cross_daily_trend, ger40_orb, nas100_orb30_break, tsmom_12m, xauusd_asia_drift
@@ -76,4 +74,6 @@ Decisions left for the Inventor:
 - explore-20261007-1744: testable 1 (1 formation)
 - explore-20261007-1813: testable 3 (1 strategy, 2 formation)
 - explore-20261007-1826: testable 2 (2 strategy)
-- … 8 more files: the Manager's task 4 lists them
+- explore-20261007-1857: testable 5 (3 strategy, 1 formation, 1 rule)
+- explore-20261007-1924: testable 5 (2 strategy, 2 formation, 1 rule)
+- … 6 more files: the Manager's task 4 lists them

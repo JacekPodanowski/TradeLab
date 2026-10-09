@@ -4,6 +4,8 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 
 **Agent:** running `explore-20261007-1942` since 2026-10-09T12:21:32Z
 
+**One-time converter:** 19 older report(s) waiting to become draft files (research/convert.py): explore-20261007-1203, explore-20261007-1240, explore-20261007-1304, explore-20261007-1331, explore-20261007-1413, explore-20261007-1453, explore-20261007-1521, explore-20261007-1544, explore-20261007-1639, explore-20261007-1707, explore-20261007-1724, explore-20261007-1744, explore-20261007-1813, explore-20261007-1826, explore-20261007-1857, explore-20261007-1924, general-economic-laws, quantconnect-strategy-library-fx-gold-indices, slow-fx-carry-trend-gold-swing-rules
+
 | topic | state |
 |---|---|
 | `pepperstone-vs-ic-markets` | result in research/inbox/free/pepperstone-vs-ic-markets.md (2026-10-07) · 51 searches of about 25 |
