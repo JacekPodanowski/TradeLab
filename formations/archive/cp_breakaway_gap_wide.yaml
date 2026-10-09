@@ -26,4 +26,26 @@ indicators:
 detect: {long: 'low > cr[1] + 0.25 * atr and low[1] <= cr[2] and close > open and cr[1] - cl[1] < 4 * atr[1]', short: 'high
     < cl[1] - 0.25 * atr and high[1] >= cl[2] and close < open and cr[1] - cl[1] < 4 * atr[1]'}
 claim: {horizon: 1d, direction: with, move_atr: 1.0}
-status: testing
+status: rejected
+results:
+  tested: '2026-10-09'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 139
+  excess_r: 0.11
+  ci: [-0.05, 0.269]
+  p: 0.25709
+  q: 0.6775
+  hit: 0.54
+  baseline_hit: 0.472
+  backtest:
+    trades: 143
+    e_r: -0.203
+    ci: [-0.354, -0.052]
+    pf: 0.64
+    total_r: -29.1
+    cost_atr: 0.21
+    bracket: not needed
+    screen: true
+  why: 'doesn''t pay: excess +0.11 R (q 0.677), but as a trade -0.20R after costs, 90% CI top -0.05 < 0 on 143'
+  report: results/formations/cp_breakaway_gap_wide.md

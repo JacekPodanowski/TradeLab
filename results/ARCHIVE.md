@@ -3,7 +3,11 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- formation **cp_head_and_shoulders_top**: rejected; 408 events; excess -0.04 R; as a trade -0.20R after costs on 435
+- formation **cp_breakaway_gap**: superseded by cp_breakaway_gap_wide (the same claim on more data: rejected); 54 events; excess +0.14 R
+- formation **cp_breakaway_gap_wide**: rejected; 139 events; excess +0.11 R; as a trade -0.20R after costs on 143
+- formation **cp_broadening_bottom**: superseded by cp_broadening_bottom_wide (the same claim on more data: rejected); 21 events; excess +0.02 R
+- formation **cp_broadening_bottom_wide**: rejected; 215 events; excess -0.11 R; as a trade -0.27R after costs on 228
+- formation **cp_broadening_top**: superseded by cp_broadening_top_wide (the same claim on more data: needs_more_data); 37 events; excess +0.30 R
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-09 · **xagusd_three_high_fade** · 3Y -0.31R/tr ±0.02 on 2519: loses now, the interval is below 0
@@ -73,6 +77,11 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - formation: 2026-10-09 · **cp_head_and_shoulders_top** · rejected; 408 events; excess -0.04 R; as a trade -0.20R after costs on 435
 - formation: 2026-10-09 · **cp_exhaustion_gap** · rejected; 347 events; excess -0.03 R; as a trade -0.13R after costs on 374
 - formation: 2026-10-09 · **cp_continuation_gap** · rejected; 583 events; excess +0.01 R; as a trade -0.13R after costs on 634
+- formation: 2026-10-09 · **cp_broadening_top** · superseded by cp_broadening_top_wide (the same claim on more data: needs_more_data); 37 events; excess +0.30 R
+- formation: 2026-10-09 · **cp_broadening_bottom_wide** · rejected; 215 events; excess -0.11 R; as a trade -0.27R after costs on 228
+- formation: 2026-10-09 · **cp_broadening_bottom** · superseded by cp_broadening_bottom_wide (the same claim on more data: rejected); 21 events; excess +0.02 R
+- formation: 2026-10-09 · **cp_breakaway_gap_wide** · rejected; 139 events; excess +0.11 R; as a trade -0.20R after costs on 143
+- formation: 2026-10-09 · **cp_breakaway_gap** · superseded by cp_breakaway_gap_wide (the same claim on more data: rejected); 54 events; excess +0.14 R
 - formation: 2026-10-09 · **cp_123_trend_change** · rejected; 10,201 events; excess +0.02 R; as a trade -0.10R after costs on 10,787
 - formation: 2026-10-09 · **complex_head_and_shoulders_top** · harvested draft coded wrong: the same rule as the plain head-and-shoulders file with one more touch (a number to tune, not a second formation); the Manager codes the chart patterns now
 - formation: 2026-10-09 · **complex_head_and_shoulders_bottom** · harvested draft coded wrong: the same rule as the plain head-and-shoulders file with one more touch (a number to tune, not a second formation); the Manager codes the chart patterns now
@@ -145,5 +154,6 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - **xauusd_asia_drift**: 3Y +0.044R/tr on 771 works now, but 10Y -105.8R (-0.04R/tr) on 2576: a new regime, or luck? (with the Inventor since 2026-10-09)
 
 ## Formations inconclusive on the full period (a strategy test, or archive)
+- **cp_broadening_top_wide**: inconclusive: excess +0.07 R, q 0.719; as a trade -0.10R after costs on 229
 - **pwh_pwl_sweep_reversal_eurusd_wide**: inconclusive: excess +0.07 R, q 0.348; as a trade -0.03R after costs on 1773
 - **trend_crash_rebound_wide**: inconclusive: excess -0.00 R, q 0.997; as a trade +0.05R after costs on 337

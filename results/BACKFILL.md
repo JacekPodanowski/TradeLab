@@ -1,5 +1,5 @@
-# BACKFILL  2026-10-09 17:52 UTC
-cells 252: done 92, held 76, stale 84
+# BACKFILL  2026-10-09 18:16 UTC
+cells 264: done 92, empty 6, held 82, stale 84
 engine: ready
 read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge shows only when the interval stays above 0; ! = data warning (below); 5Y/10Y run first where 3Y is promising or 1Y or 3Y is positive, the other tracks last in the Lab's free time (held = waiting for 3Y, or for its symbol's history to finish downloading); stale = done under an older cost model, running again under costs v3
 
@@ -15,6 +15,7 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | nas100_midday_long@v1 | 0/2 stale | 0/2 stale | 0/2 held | 0/2 held |
 | nas100_orb30_break@v1 | +8.9R 228tr (+0.04R/tr ±0.14) | +35.3R 694tr (+0.05R/tr ±0.08) | +71.5R 1155tr (+0.06R/tr ±0.06) | -62.4R 2276tr (-0.03R/tr ±0.04) |
 | opening_range_breakout@v1 | 0/2 stale | 0/2 stale | 0/2 held | 0/2 held |
+| opex_week_long@v1 | 0/3 empty | 0/3 empty | 0/3 held | 0/3 held |
 | orb_dynamic_range@v1 | 0/2 stale | 0/2 stale | 0/2 held | 0/2 held |
 | supertrend_ema200_trend@v1 | +26.8R 223tr (+0.12R/tr ±0.12) | +59.2R 639tr (+0.09R/tr ±0.07) | +40.2R 1004tr (+0.04R/tr ±0.05) | +84.3R 1754tr (+0.05R/tr ±0.05) ! |
 | supertrend_ema200_trend@v2 | +29.1R 169tr (+0.17R/tr ±0.15) | +52.7R 471tr (+0.11R/tr ±0.08) | +61.2R 755tr (+0.08R/tr ±0.07) | +125.7R 1312tr (+0.10R/tr ±0.06) ! |

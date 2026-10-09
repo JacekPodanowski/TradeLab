@@ -31,4 +31,26 @@ claim: {horizon: 1d, direction: with, move_atr: 1.0}
 evolution:
   tune:
     tol: {role: entry, min: 0.25, max: 1.0, step: 0.25}
-status: testing
+status: rejected
+results:
+  tested: '2026-10-09'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 215
+  excess_r: -0.109
+  ci: [-0.223, 0.004]
+  p: 0.11338
+  q: 0.451
+  hit: 0.423
+  baseline_hit: 0.48
+  backtest:
+    trades: 228
+    e_r: -0.266
+    ci: [-0.368, -0.165]
+    pf: 0.55
+    total_r: -60.8
+    cost_atr: 0.187
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.11 R, 90% CI top +0.00 < 0.1; as a trade -0.27R after costs on 228'
+  report: results/formations/cp_broadening_bottom_wide.md

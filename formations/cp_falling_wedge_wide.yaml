@@ -31,4 +31,4 @@ claim: {horizon: 1d, direction: with, move_atr: 1.0}
 evolution:
   tune:
     tol: {role: entry, min: 0.25, max: 1.0, step: 0.25}
-status: untested
+status: testing

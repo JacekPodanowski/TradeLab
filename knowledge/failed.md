@@ -77,6 +77,8 @@ adds a line whenever a test fails (knowledge/README.md). The full files are in `
 - **Continuation gap in a trend (chart-pattern catalogue, #65)** · formation cp_continuation_gap → archived: rejected; 583 events; excess +0.01 R; as a trade -0.13R after costs on 634 (2026-10-09)
 - **Exhaustion gap far from the trend (chart-pattern catalogue, #66)** · formation cp_exhaustion_gap → archived: rejected; 347 events; excess -0.03 R; as a trade -0.13R after costs on 374 (2026-10-09)
 - **Head-and-shoulders top (chart-pattern catalogue, #1)** · formation cp_head_and_shoulders_top → archived: rejected; 408 events; excess -0.04 R; as a trade -0.20R after costs on 435 (2026-10-09)
+- **Breakaway gap out of a tight range (chart-pattern catalogue, #63) (widened)** · formation cp_breakaway_gap_wide → archived: rejected; 139 events; excess +0.11 R; as a trade -0.20R after costs on 143 (2026-10-09)
+- **Broadening bottom (megaphone) after a downtrend (chart-pattern catalogue, #14) (widened)** · formation cp_broadening_bottom_wide → archived: rejected; 215 events; excess -0.11 R; as a trade -0.27R after costs on 228 (2026-10-09)
 ## Strategies
 - **donchian_trend** · strategy → 3Y -0.05R/tr ±0.04 on 4683 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02) (archived 2026-10-03)
 - **ema_pullback** · strategy → 3Y -0.10R/tr ±0.02 on 9612 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02) (archived 2026-10-03)

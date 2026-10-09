@@ -90,3 +90,8 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-09 · **cp_continuation_gap** · rejected; 583 events; excess +0.01 R; as a trade -0.13R after costs on 634
 - 2026-10-09 · **cp_exhaustion_gap** · rejected; 347 events; excess -0.03 R; as a trade -0.13R after costs on 374
 - 2026-10-09 · **cp_head_and_shoulders_top** · rejected; 408 events; excess -0.04 R; as a trade -0.20R after costs on 435
+- 2026-10-09 · **cp_breakaway_gap** · superseded by cp_breakaway_gap_wide (the same claim on more data: rejected); 54 events; excess +0.14 R
+- 2026-10-09 · **cp_breakaway_gap_wide** · rejected; 139 events; excess +0.11 R; as a trade -0.20R after costs on 143
+- 2026-10-09 · **cp_broadening_bottom** · superseded by cp_broadening_bottom_wide (the same claim on more data: rejected); 21 events; excess +0.02 R
+- 2026-10-09 · **cp_broadening_bottom_wide** · rejected; 215 events; excess -0.11 R; as a trade -0.27R after costs on 228
+- 2026-10-09 · **cp_broadening_top** · superseded by cp_broadening_top_wide (the same claim on more data: needs_more_data); 37 events; excess +0.30 R

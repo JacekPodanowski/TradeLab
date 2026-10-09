@@ -1,0 +1,37 @@
+# Written by the Formationer (formations/widen.py): cp_symmetrical_triangle on more symbols and timeframes,
+# because its own test was inconclusive on the full 10 years. Tested like any formation.
+formation: '1'
+id: cp_symmetrical_triangle_wide
+name: 'Symmetrical triangle breakout (chart-pattern catalogue, #49) (widened)'
+kind: continuation
+source: {type: widened, ref: cp_symmetrical_triangle, summary: 'cp_symmetrical_triangle on more data: + AUDUSD,
+    ETHUSD, SOLUSD, USDCAD, XAGUSD, XMRUSD, XRPUSD, M30 (its own test was inconclusive on the full 10 years: inconclusive:
+    excess -0.03 R, q 1.000; as a trade -0.11R after costs on 136). Written by the Formationer 2026-10-09, tested
+    like any formation.'}
+description: Converging sections (highs falling and lows rising, each by a quarter ATR), then a close beyond the
+  newest section's high (long) or low (short).
+market:
+  symbols: [XAUUSD, NAS100, EURUSD, GBPUSD, USDJPY, BTCUSD, XTIUSD, US500, GER40, AUDUSD, ETHUSD, SOLUSD, USDCAD,
+    XAGUSD, XMRUSD, XRPUSD]
+  timeframes: [M30, H1, H4]
+session:
+  timezone: UTC
+  windows:
+  - ['00:00', '23:59']
+params: {tol: 0.5}
+indicators:
+  atr: {fn: atr, length: 14}
+  hi: {fn: highest, source: high, length: 12}
+  lo: {fn: lowest, source: low, length: 12}
+  hi3: {fn: highest, source: high, length: 36}
+  lo3: {fn: lowest, source: low, length: 36}
+  trend: {fn: ema, source: close, length: 50}
+detect: {long: 'hi[24] > hi[12] + 0.25 * atr and hi[12] > hi[0] + 0.25 * atr and lo[24] < lo[12] - 0.25 * atr and
+    lo[12] < lo[0] - 0.25 * atr and cross_above(close, hi[1])', short: 'hi[24] > hi[12] + 0.25 * atr and hi[12]
+    > hi[0] + 0.25 * atr and lo[24] < lo[12] - 0.25 * atr and lo[12] < lo[0] - 0.25 * atr and cross_below(close,
+    lo[1])'}
+claim: {horizon: 1d, direction: with, move_atr: 1.0}
+evolution:
+  tune:
+    tol: {role: entry, min: 0.25, max: 1.0, step: 0.25}
+status: testing
