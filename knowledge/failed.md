@@ -66,6 +66,8 @@ adds a line whenever a test fails (knowledge/README.md). The full files are in `
 
 - **A double bottom / top with a neckline break moves on** · formation double_bottom_top → archived: the move is real (+0.07 R over random bars, q 0.003, 4,273 events) but it doesn't pay: -0.06R a trade after costs, and strategy double_bottom_measured (a measured target, a stop beyond the pattern) lost too: 5Y -0.04R/tr ±0.03 on 2,033, 10Y -0.05R/tr ±0.02 on 3,737 (2026-10-06)
 - **Level lifecycle formations (Inventor, 2026-10-06)** · level_compression_break, level_failed_break_trap, level_magnet_approach → archived: no edge (excess -0.01 / +0.01 / +0.00 R on 6,771 / 6,187 / 14,428 events, CI tops ≤ +0.04); as trades -0.12 / -0.11 / -0.10R after costs (2026-10-06)
+- **Bitcoin's 4-week trend continues for two more weeks (widened)** · formation btc_20d_momentum_wide → archived: rejected; 855 events; excess +0.01 R; as a trade -0.17R after costs on 1,220 (2026-10-09)
+- **An H4 close beyond a daily level touched three times, in the daily trend, runs (widened)** · formation d1_level_break_h4_wide → archived: rejected; 1,680 events; excess +0.04 R; as a trade -0.11R after costs on 2,997 (2026-10-09)
 ## Strategies
 - **donchian_trend** · strategy → 3Y -0.05R/tr ±0.04 on 4683 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02) (archived 2026-10-03)
 - **ema_pullback** · strategy → 3Y -0.10R/tr ±0.02 on 9612 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02) (archived 2026-10-03)
@@ -87,6 +89,10 @@ adds a line whenever a test fails (knowledge/README.md). The full files are in `
 - **utbot_stc_h1** (TradingView UT Bot + STC, H1) · strategy → 3Y -0.06R/tr ±0.05 on 2,042; 10Y -0.06 ±0.03 on 6,715: below 0 in every period (archived 2026-10-06)
 - **macd_rsi_stoch_daily_breakout** (TradingView scan, slow) · strategy → lost money in 3 periods: 3Y -0.06R/tr ±0.13, 5Y -0.04 ±0.09, 10Y -0.01 ±0.07 on 481 (archived 2026-10-06)
 - **nas100_orb_retrace** (15-min ORB break, limit at the range middle) · strategy → 3Y +0.003R/tr on 228, 10Y -0.11R/tr ±0.12 on 701; no better than its random-direction placebo (archived 2026-10-06)
+- **Break of the 55-day high or low, held until the 20-day opposite extreme (H4, 13 symbols)** · strategy d1_breakout_55_h4 → archived: 3Y -0.008R/tr on 211 (not above +0.02: no edge now), 10Y -18.7R (-0.03R/tr) on 625: none overall (2026-10-09)
+- **Supertrend flip with the H4 trend on H1, on silver and ether (gold's and bitcoin's siblings)** · strategy supertrend_h1_siblings → archived: 3Y -0.010R/tr on 339 (not above +0.02: no edge now), 10Y -67.1R (-0.07R/tr) on 953: none overall (2026-10-09)
+- **Supertrend flip in the EMA-200 trend on H4, across indices, oil, silver, ether and FX** · strategy supertrend_h4_diversified → archived: 3Y -0.020R/tr on 779 (not above +0.02: no edge now), 10Y -71.7R (-0.03R/tr) on 2378: none overall (2026-10-09)
+- **NY 5-Minute Opening Range Breakout on the S&P 500 (index_orb out of sample)** · strategy us500_orb → archived: 3Y -0.107R/tr on 469 (not above +0.02: no edge now), 10Y -114.5R (-0.08R/tr) on 1504: none overall (2026-10-09)
 ## Filters
 - **H4 / daily market-structure trend, room to the next H1 level** (levels-trend-filters-orb, -others, 2026-10-06) · no family improved: + and - within each other's intervals (index_orb 10Y +trend_d1 +0.16 vs -trend_d1 +0.14)
 - **Narrow CPR, beyond yesterday's high/low, easier open, daily EMA 50/200, beyond yesterday's first 5-minute bar** (orb-research-filters, 2026-10-06) · none passes for index_orb or nas100_orb30_break; narrow CPR was the worse side (index_orb 10Y +0.06 vs wide +0.22, intervals overlapping)

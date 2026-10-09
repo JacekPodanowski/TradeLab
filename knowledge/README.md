@@ -6,7 +6,7 @@ How markets really behave, as **short rules we can test on our data**. Three fil
 |---|---|
 | [compendium.md](compendium.md) | **Only what is proven**: the rules our own tests proved after costs, in full. Every agent reads it first when working on strategies (CLAUDE.md) |
 | [under_test.md](under_test.md) | The loose rules **waiting for their tests**, in full, grouped by topic. Nothing here is proven |
-| [failed.md](failed.md) | One short line per thing we tested that doesn't work, so nobody adds it again |
+| [failed.md](failed.md) | One short line per thing we tested that doesn't work, so nobody adds it again; the Lab adds the line itself when it archives (a harvested draft goes to research/intake.jsonl instead: it can be coded wrong) |
 
 ## The rule: everything is testable
 

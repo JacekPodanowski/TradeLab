@@ -29,3 +29,7 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-06 · **xauusd_asia_drift** · restored
 - 2026-10-06 · **nas100_orb_retrace** · no edge now: 3Y +0.003R/tr on 228; none overall: 10Y -74.7R (-0.11R/tr ±0.12) on 701; no better than its random-direction placebo
 - 2026-10-06 · **nas100_overnight_drift** · no edge now: 3Y +0.017R/tr on 743 (under +0.02); none overall: 10Y -49.7R (-0.02R/tr ±0.01) on 2468
+- 2026-10-09 · **d1_breakout_55_h4** · 3Y -0.008R/tr on 211 (not above +0.02: no edge now), 10Y -18.7R (-0.03R/tr) on 625: none overall
+- 2026-10-09 · **supertrend_h1_siblings** · 3Y -0.010R/tr on 339 (not above +0.02: no edge now), 10Y -67.1R (-0.07R/tr) on 953: none overall
+- 2026-10-09 · **supertrend_h4_diversified** · 3Y -0.020R/tr on 779 (not above +0.02: no edge now), 10Y -71.7R (-0.03R/tr) on 2378: none overall
+- 2026-10-09 · **us500_orb** · 3Y -0.107R/tr on 469 (not above +0.02: no edge now), 10Y -114.5R (-0.08R/tr) on 1504: none overall

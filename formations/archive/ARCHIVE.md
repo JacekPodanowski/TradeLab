@@ -52,3 +52,6 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-06 · **level_failed_break_trap** · no edge: excess +0.01R, CI top +0.04 (6187 events); -0.11R a trade after costs
 - 2026-10-06 · **level_magnet_approach** · no edge: excess +0.00R, CI top +0.02 (14428 events); -0.10R a trade after costs
 - 2026-10-06 · **xtiusd_eia_day_last_half_hour** (+ its inverse) · no edge: excess -0.06R (299 events), -0.33R a trade; its inverse retired (-0.23R a trade after costs)
+- 2026-10-09 · **btc_20d_momentum** · superseded by btc_20d_momentum_wide (the same claim on more data: rejected); 260 events; excess +0.08 R; as a trade -0.08R after costs on 365
+- 2026-10-09 · **btc_20d_momentum_wide** · rejected; 855 events; excess +0.01 R; as a trade -0.17R after costs on 1,220
+- 2026-10-09 · **d1_level_break_h4** · superseded by d1_level_break_h4_wide (the same claim on more data: rejected); 665 events; excess +0.08 R; as a trade -0.01R after costs on 1,368
