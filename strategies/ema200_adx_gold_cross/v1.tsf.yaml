@@ -1,0 +1,142 @@
+# Harvested from explore-20261007-1857#3 by the free research agents (2026-10-09); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: ema200_adx_gold_cross
+  version: 1
+  name: Gold Long-Only EMA200/ADX Trend Follow
+  author: webharvester
+  created: '2026-10-09'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD, NAS100. Long only on H1 with bar-close execution and one position at a time. A
+    trade is blocked unless close[1] > EMA200[1] and ADX(14) >= adx_min. The first true trigger wins: MACD line crosses above
+    its signal; or Stochastic %K crosses above %D while %K[1] < k_max; or EMA9 crosses above EMA21. Exit at stop sl_atr x
+    ATR(14) below entry, at target tp_atr x ATR above (about 4.8:1), or after max_hold. Source: Kraiwit Keyen, maker-tung/xauusd-trend-follow
+    (https://github.com/maker-tung/xauusd-trend-follow), a described-rules port, not copied code.
+
+    '
+  tags:
+  - trend
+  - momentum
+  - gold
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261007-1857#3
+market:
+  symbols:
+  - XAUUSD
+  - NAS100
+  timeframes:
+  - H1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 60h
+params:
+  ema_long: 200
+  adx_len: 14
+  adx_min: 20
+  k_max: 60
+  ema_fast: 9
+  ema_slow: 21
+  sl_atr: 1.25
+  tp_atr: 6.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  ema200:
+    fn: ema
+    length: $ema_long
+  adx:
+    fn: adx
+    length: $adx_len
+  macd:
+    fn: macd
+    fast: 12
+    slow: 26
+    signal: 9
+  stoch:
+    fn: stoch
+    k: 14
+    d: 3
+  ema9:
+    fn: ema
+    length: $ema_fast
+  ema21:
+    fn: ema
+    length: $ema_slow
+filters:
+- name: uptrend_gate
+  when: close[1] > ema200[1] and adx.adx >= $adx_min
+open:
+  long:
+    trigger: cross_above(macd.line, macd.signal) or (cross_above(stoch.k, stoch.d) and stoch.k[1] < $k_max) or cross_above(ema9,
+      ema21)
+    order:
+      type: market
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    atr: $tp_atr
+evolution:
+  tune:
+    ema_long:
+      role: filter
+      choices:
+      - 100
+      - 150
+      - 200
+    adx_len:
+      role: filter
+      choices:
+      - 10
+      - 14
+      - 20
+    adx_min:
+      role: filter
+      min: 14
+      max: 26
+      step: 2
+    k_max:
+      role: entry
+      min: 40
+      max: 80
+      step: 5
+    ema_fast:
+      role: entry
+      choices:
+      - 5
+      - 9
+      - 13
+    ema_slow:
+      role: entry
+      choices:
+      - 14
+      - 21
+      - 34
+    sl_atr:
+      role: stop
+    tp_atr:
+      role: exit
+      min: 3.0
+      max: 9.0
+      step: 1.0
+  constraints:
+  - tp_atr >= sl_atr
+risk:
+  size: default

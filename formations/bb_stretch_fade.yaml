@@ -1,0 +1,44 @@
+# Harvested from explore-20261007-1924#3 by the free research agents (2026-10-09); imported untested (T-64).
+formation: '1'
+id: bb_stretch_fade
+name: Bollinger band-stretch fade
+kind: reversal
+source:
+  type: practitioner
+  ref: Option Samurai, Bollinger Bands Break Backtested Strategy Part 1 (2010-2025 event study)
+  link: https://optionsamurai.com/blog/bollinger-bands-break-backtested-strategy-part-1/
+  summary: 2-3 daily closes outside a band revert toward the mid band (75% CI, benchmarked); PineScriptForge's 5+ close counter-trend
+    fade shows PF 2.55 on gold (unverified).
+  harvest: explore-20261007-1924#3
+description: 'Five consecutive closes at or beyond one Bollinger band stretch the move too far from the 20-SMA; price pulls
+  back to the mid band within ~12 bars. Revisits failed vwap_reversion: multi-bar 2-sigma stretch instead of a one-bar deviation,
+  plus new external evidence.'
+market:
+  symbols:
+  - XAUUSD
+  - NAS100
+  - XTIUSD
+  timeframes:
+  - H1
+  - H4
+session:
+  timezone: UTC
+  windows:
+  - - 00:00
+    - '23:00'
+params: {}
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  bbands:
+    fn: bbands
+    length: 20
+detect:
+  long: bars_since(close < bbands.upper) == 5
+  short: bars_since(close > bbands.lower) == 5
+claim:
+  horizon_bars: 12
+  direction: against
+  move_atr: 1.0
+status: testing

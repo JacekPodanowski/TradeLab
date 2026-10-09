@@ -3,7 +3,11 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- formation **btc_expiry_reversal**: rejected; 1,122 events; excess +0.06 R; as a trade -0.46R after costs on 1,122
+- formation **h_btc_expiry_reversal**: rejected; 2,556 events; excess +0.01 R; as a trade -0.55R after costs on 2,524
+- formation **v_bottom_h4**: superseded by v_bottom_h4_wide (the same claim on more data: rejected); 717 events; excess +0.03 R; as a trade -0.03R after costs on 1,158
+- formation **v_bottom_h4_wide**: rejected; 1,576 events; excess +0.03 R; as a trade -0.08R after costs on 2,417
+- formation **v_top_h4**: superseded by v_top_h4_wide (the same claim on more data: rejected); 789 events; excess +0.08 R; as a trade -0.05R after costs on 1,260
+- formation **v_top_h4_wide**: rejected; 1,697 events; excess +0.07 R; as a trade -0.15R after costs on 2,636
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-09 · **xagusd_three_high_fade** · 3Y -0.31R/tr ±0.02 on 2519: loses now, the interval is below 0
@@ -39,6 +43,10 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-10-03 · **ema_pullback** · 3Y -0.10R/tr ±0.02 on 9612 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02)
 - strategy: 2026-10-03 · **donchian_trend** · 3Y -0.05R/tr ±0.04 on 4683 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02)
 - formation: 2026-10-09 · **xauusd_us_to_asia_continuation** · rejected; 4,759 events; excess +0.00 R; as a trade -0.06R after costs on 4,757
+- formation: 2026-10-09 · **v_top_h4_wide** · rejected; 1,697 events; excess +0.07 R; as a trade -0.15R after costs on 2,636
+- formation: 2026-10-09 · **v_top_h4** · superseded by v_top_h4_wide (the same claim on more data: rejected); 789 events; excess +0.08 R; as a trade -0.05R after costs on 1,260
+- formation: 2026-10-09 · **v_bottom_h4_wide** · rejected; 1,576 events; excess +0.03 R; as a trade -0.08R after costs on 2,417
+- formation: 2026-10-09 · **v_bottom_h4** · superseded by v_bottom_h4_wide (the same claim on more data: rejected); 717 events; excess +0.03 R; as a trade -0.03R after costs on 1,158
 - formation: 2026-10-09 · **triple_top** · harvested draft coded wrong: `close < sr.support` / `close > sr.resistance` is never true (sr_levels' support is always below the close, resistance above), 0 events in 10 years; the Manager codes the chart patterns now
 - formation: 2026-10-09 · **triple_bottom** · harvested draft coded wrong: `close < sr.support` / `close > sr.resistance` is never true (sr_levels' support is always below the close, resistance above), 0 events in 10 years; the Manager codes the chart patterns now
 - formation: 2026-10-09 · **trend_crash_rebound** · superseded by trend_crash_rebound_wide (the same claim on more data: needs_more_data); 71 events; excess +0.09 R
@@ -49,6 +57,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - formation: 2026-10-09 · **liquidity_sweep_bos** · superseded by liquidity_sweep_bos_wide (the same claim on more data: rejected); 93 events; excess -0.10 R
 - formation: 2026-10-09 · **head_and_shoulders_top** · harvested draft coded wrong: only 'close below the last swing low + a level touched N times', no head, shoulders, neckline or prior trend, and a state, not a one-bar event; the Manager codes the chart patterns now
 - formation: 2026-10-09 · **head_and_shoulders_bottom** · harvested draft coded wrong: only 'close below the last swing low + a level touched N times', no head, shoulders, neckline or prior trend, and a state, not a one-bar event; the Manager codes the chart patterns now
+- formation: 2026-10-09 · **h_btc_expiry_reversal** · rejected; 2,556 events; excess +0.01 R; as a trade -0.55R after costs on 2,524
 - formation: 2026-10-09 · **double_top** · harvested draft coded wrong: `close < sr.support` / `close > sr.resistance` is never true (sr_levels' support is always below the close, resistance above), 0 events in 10 years; the Manager codes the chart patterns now
 - formation: 2026-10-09 · **double_bottom** · harvested draft coded wrong: `close < sr.support` / `close > sr.resistance` is never true (sr_levels' support is always below the close, resistance above), 0 events in 10 years; the Manager codes the chart patterns now
 - formation: 2026-10-09 · **d1_level_break_h4_wide** · rejected; 1,680 events; excess +0.04 R; as a trade -0.11R after costs on 2,997
@@ -119,6 +128,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 ## With the Inventor (works now or overall, not both; archived after 7 days without a new version)
 - **fx_ema_cross_daily_trend**: 3Y +0.037R/tr on 319 works now, but 10Y -22.6R (-0.02R/tr) on 981: a new regime, or luck? (with the Inventor since 2026-10-07)
 - **ger40_orb**: 3Y +0.035R/tr on 472 works now, but 10Y -30.9R (-0.02R/tr) on 1522: a new regime, or luck? (with the Inventor since 2026-10-07)
+- **ichimoku_kijun_cross**: 3Y +0.035R/tr on 405 works now, but 10Y -13.9R (-0.01R/tr) on 1374: a new regime, or luck? (with the Inventor since 2026-10-09)
 - **nas100_midday_long**: 3Y +0.034R/tr on 1541 works now, but 10Y -18.2R (-0.00R/tr) on 5144: a new regime, or luck? (with the Inventor since 2026-10-09)
 - **nas100_orb30_break**: 3Y +0.051R/tr on 694 works now, but 10Y -62.0R (-0.03R/tr) on 2276: a new regime, or luck? (with the Inventor since 2026-10-06)
 - **opening_range_breakout**: 3Y +0.022R/tr on 4594 works now, but 10Y -699.8R (-0.05R/tr) on 15279: a new regime, or luck? (with the Inventor since 2026-10-09)

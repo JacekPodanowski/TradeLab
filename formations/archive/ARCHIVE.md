@@ -73,3 +73,8 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-09 · **liquidity_sweep_bos** · superseded by liquidity_sweep_bos_wide (the same claim on more data: rejected); 93 events; excess -0.10 R
 - 2026-10-09 · **liquidity_sweep_bos_wide** · rejected; 324 events; excess -0.01 R; as a trade -0.27R after costs on 317
 - 2026-10-09 · **btc_expiry_reversal** · rejected; 1,122 events; excess +0.06 R; as a trade -0.46R after costs on 1,122
+- 2026-10-09 · **h_btc_expiry_reversal** · rejected; 2,556 events; excess +0.01 R; as a trade -0.55R after costs on 2,524
+- 2026-10-09 · **v_bottom_h4** · superseded by v_bottom_h4_wide (the same claim on more data: rejected); 717 events; excess +0.03 R; as a trade -0.03R after costs on 1,158
+- 2026-10-09 · **v_bottom_h4_wide** · rejected; 1,576 events; excess +0.03 R; as a trade -0.08R after costs on 2,417
+- 2026-10-09 · **v_top_h4** · superseded by v_top_h4_wide (the same claim on more data: rejected); 789 events; excess +0.08 R; as a trade -0.05R after costs on 1,260
+- 2026-10-09 · **v_top_h4_wide** · rejected; 1,697 events; excess +0.07 R; as a trade -0.15R after costs on 2,636

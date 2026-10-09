@@ -1,0 +1,79 @@
+# Harvested from explore-20261007-1924#1 by the free research agents (2026-10-09); imported untested (T-64).
+tsf: '1.0'
+meta:
+  id: ichimoku_tk_cloud
+  version: 1
+  name: Ichimoku TK-cross with cloud and D1 trend filter
+  author: webharvester
+  created: '2026-10-09'
+  scope:
+    type: general
+  description: '[GENERAL] Tenkan/Kijun = Donchian(9)/(26) midpoints; cloud = 26-bar-lagged max/min of (tenkan+kijun)/2 and
+    Donchian(52); TK cross beyond the cloud with the D1 SMA(200). Sources: Deng et al. 2021 IJFE (OOS fails on FX); Liberated
+    Stock Trader 15,024 trades.'
+  tags:
+  - ichimoku
+  - trend
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261007-1924#1
+market:
+  symbols:
+  - XAUUSD
+  - NAS100
+  - US500
+  timeframes:
+  - M30
+  - H1
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  max_hold: 5d
+params:
+  sl_atr: 1.5
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  dc9:
+    fn: donchian
+    length: 9
+  dc26:
+    fn: donchian
+    length: 26
+  dc52:
+    fn: donchian
+    length: 52
+  sma_d1:
+    fn: sma
+    length: 200
+    tf: D1
+open:
+  long:
+    trigger: cross_above(dc9.mid, dc26.mid) and close > max((dc9.mid[26] + dc26.mid[26]) / 2, dc52.mid[26]) and close > sma_d1
+    order:
+      type: market
+  short:
+    trigger: cross_below(dc9.mid, dc26.mid) and close < min((dc9.mid[26] + dc26.mid[26]) / 2, dc52.mid[26]) and close < sma_d1
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+risk:
+  size: default

@@ -71,6 +71,8 @@ adds a line whenever a test fails (knowledge/README.md). The full files are in `
 - **NAS100 turn of the month (last trading day to the third of the next month) (widened)** · formation nas100_turn_of_month_wide → archived: rejected; 1,541 events; excess +0.05 R; as a trade -0.01R after costs on 1,558 (2026-10-09)
 - **XAUUSD continues the US session's direction through the Asian session** · formation xauusd_us_to_asia_continuation → archived: rejected; 4,759 events; excess +0.00 R; as a trade -0.06R after costs on 4,757 (2026-10-09)
 - **Liquidity sweep then break of structure (ICT-style) (widened)** · formation liquidity_sweep_bos_wide → archived: rejected; 324 events; excess -0.01 R; as a trade -0.27R after costs on 317 (2026-10-09)
+- **V bottom on H4 (straight decline, apex, right side retraces 38.2%) (widened)** · formation v_bottom_h4_wide → archived: rejected; 1,576 events; excess +0.03 R; as a trade -0.08R after costs on 2,417 (2026-10-09)
+- **V top on H4 (straight rally, apex, right side retraces 38.2%) (widened)** · formation v_top_h4_wide → archived: rejected; 1,697 events; excess +0.07 R; as a trade -0.15R after costs on 2,636 (2026-10-09)
 ## Strategies
 - **donchian_trend** · strategy → 3Y -0.05R/tr ±0.04 on 4683 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02) (archived 2026-10-03)
 - **ema_pullback** · strategy → 3Y -0.10R/tr ±0.02 on 9612 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02) (archived 2026-10-03)

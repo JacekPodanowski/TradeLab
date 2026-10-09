@@ -1,0 +1,78 @@
+# Harvested from explore-20261007-1924#2 by the free research agents (2026-10-09); imported untested (T-64).
+tsf: '1.0'
+meta:
+  id: elder_impulse
+  version: 1
+  name: Elder Impulse multi-timeframe permission
+  author: webharvester
+  created: '2026-10-09'
+  scope:
+    type: general
+  description: '[GENERAL] Green = EMA13 rising and MACD(12,26,9) hist rising; red = both falling; blue = mixed. Enter when
+    the D1 impulse is green and the H4 impulse turns green from blue (mirror for shorts). Source: PineScriptForge (MGC PF
+    2.84, CL PF 1.85, YM PF 0.79; unverified AI site).'
+  tags:
+  - elder
+  - momentum
+  - mtf
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261007-1924#2
+market:
+  symbols:
+  - XAUUSD
+  - XTIUSD
+  - NAS100
+  timeframes:
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  max_hold: 10d
+params:
+  sl_atr: 2.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  e4:
+    fn: ema
+    length: 13
+  m4:
+    fn: macd
+  e_d1:
+    fn: ema
+    length: 13
+    tf: D1
+  m_d1:
+    fn: macd
+    tf: D1
+open:
+  long:
+    trigger: e_d1 > e_d1[1] and m_d1.hist > m_d1.hist[1] and e4 > e4[1] and m4.hist > m4.hist[1] and not (e4[1] > e4[2] and
+      m4.hist[1] > m4.hist[2])
+    order:
+      type: market
+  short:
+    trigger: e_d1 < e_d1[1] and m_d1.hist < m_d1.hist[1] and e4 < e4[1] and m4.hist < m4.hist[1] and not (e4[1] < e4[2] and
+      m4.hist[1] < m4.hist[2])
+    order:
+      type: market
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+risk:
+  size: default

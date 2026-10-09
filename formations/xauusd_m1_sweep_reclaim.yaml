@@ -1,0 +1,76 @@
+# Harvested from explore-20261007-1826#1 by the free research agents (2026-10-09); imported untested (T-64).
+formation: '1'
+id: xauusd_m1_sweep_reclaim
+name: XAUUSD M1 sweep-and-reclaim scalp
+kind: reversal
+source:
+  type: practitioner
+  ref: XAUUSDLiveChart sweep-and-reclaim scalp; Pro-Scalper; TheGoldScalper
+  link: https://xauusdlivechart.com/blog/gold-scalping-strategy
+  summary: 'Price sweeps a marked level/session extreme (takes liquidity), closes back inside; reclaim trade in the opposite
+    direction of the sweep impulse.
+
+    '
+  harvest: explore-20261007-1826#1
+description: 'Detect sweep: M1 wick extends beyond a reference level (prev day high/low, Asian range extreme, or intraday
+  S/R) by some threshold; close of that/succeeding bar returns inside the level. Enter on M1 structure shift confirming reclaim.
+  Hold short (2–15 min). Only in active sessions.
+
+  '
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - M1
+  - M5
+  - M15
+session:
+  timezone: UTC
+  windows:
+  - - 07:00
+    - '10:00'
+  - - '13:00'
+    - '16:00'
+params:
+  sweep_buffer_pips: 1.0
+  min_reclaim_inside: true
+  time_stop_min: 15
+  breakeven_at_r: 1.0
+  partial_at_r: 0.5
+  min_rr_to_target: 1.5
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  prev_day:
+    fn: prev_day
+detect:
+  long: low < prev_day.low - pips($sweep_buffer_pips) and close > prev_day.low
+  short: high > prev_day.high + pips($sweep_buffer_pips) and close < prev_day.high
+claim:
+  horizon_bars: 15
+  direction: with
+  move_atr: 0.8
+status: rejected
+results:
+  tested: '2026-10-09'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 8112
+  excess_r: -0.004
+  ci: [-0.023, 0.015]
+  p: 0.71216
+  q: null
+  hit: 0.548
+  baseline_hit: 0.549
+  backtest:
+    trades: 13909
+    e_r: -0.34
+    ci: [-0.356, -0.323]
+    pf: 0.42
+    total_r: -4723.7
+    cost_atr: 0.372
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.00 R, 90% CI top +0.01 < 0.1; as a trade -0.34R after costs on 13909'
+  report: results/formations/xauusd_m1_sweep_reclaim.md

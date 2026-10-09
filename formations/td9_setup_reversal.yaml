@@ -1,0 +1,39 @@
+# Harvested from explore-20261007-1924#4 by the free research agents (2026-10-09); imported untested (T-64).
+formation: '1'
+id: td9_setup_reversal
+name: TD Sequential 9-setup reversal
+kind: reversal
+source:
+  type: book
+  ref: DeMark, The New Science of Technical Analysis (1994); demark.com/sequential-indicator
+  link: https://demark.com/sequential-indicator/
+  summary: Nine consecutive closes vs the close 4 bars back mark exhaustion; price should turn within 12 bars. PineScriptForge's
+    counter-trend fade is mixed and negative on gold (PF 0.77).
+  harvest: explore-20261007-1924#4
+description: Nine consecutive closes below the close four bars ago (buy setup) or above it (sell setup); the count says the
+  move is exhausted and price reverses within about 12 bars.
+market:
+  symbols:
+  - XAUUSD
+  - NAS100
+  timeframes:
+  - H1
+  - H4
+session:
+  timezone: UTC
+  windows:
+  - - 00:00
+    - '23:00'
+params: {}
+indicators:
+  atr:
+    fn: atr
+    length: 14
+detect:
+  long: bars_since(close >= close[4]) == 9
+  short: bars_since(close <= close[4]) == 9
+claim:
+  horizon_bars: 12
+  direction: with
+  move_atr: 1.0
+status: testing

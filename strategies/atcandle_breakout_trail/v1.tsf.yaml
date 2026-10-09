@@ -1,0 +1,94 @@
+# Harvested from explore-20261007-1857#2 by the free research agents (2026-10-09); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: atcandle_breakout_trail
+  version: 1
+  name: ATR Expansion Candle Breakout with Trail
+  author: webharvester
+  created: '2026-10-09'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD, NAS100. Scan every closed H1 candle; when its range is at least range_atr x ATR(14)
+    and it closes in the top quarter (buy) or bottom quarter (sell) of its own range, enter at the next bar open in the candle''s
+    direction. Stop 1xATR, trail 2xATR. Reconstruction of Rene Balke''s "ATR Candle Breakout EA" (https://bmtrading.de/en/blog/atr-candle-breakout-ea/);
+    the vendor''s thresholds, entry and trail are unpublished, so these are our reconstruction values.
+
+    '
+  tags:
+  - breakout
+  - volatility
+  - trend
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261007-1857#2
+market:
+  symbols:
+  - XAUUSD
+  - NAS100
+  timeframes:
+  - H1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 48h
+params:
+  range_atr: 2.0
+  extreme_frac: 0.75
+  sl_atr: 1.0
+  trail_atr: 2.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+open:
+  long:
+    trigger: (high - low) >= $range_atr * atr and (close - low) >= $extreme_frac * (high - low)
+    order:
+      type: market
+  short:
+    trigger: (high - low) >= $range_atr * atr and (high - close) >= $extreme_frac * (high - low)
+    order:
+      type: market
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  trailing:
+    type: atr
+    mult: $trail_atr
+    activate_r: 0
+evolution:
+  tune:
+    range_atr:
+      role: entry
+      min: 1.5
+      max: 3.0
+      step: 0.5
+    extreme_frac:
+      role: entry
+      min: 0.6
+      max: 0.9
+      step: 0.05
+    sl_atr:
+      role: stop
+    trail_atr:
+      role: exit
+      min: 1.0
+      max: 3.0
+      step: 0.5
+  constraints:
+  - trail_atr >= sl_atr
+risk:
+  size: default

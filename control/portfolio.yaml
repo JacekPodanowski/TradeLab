@@ -14,6 +14,11 @@ families:
   nas100_midday_long: {enabled: false}   # harvested explore-20261007-1521#4 2026-10-09
   opening_range_breakout: {enabled: false}   # harvested explore-20261007-1544#1 2026-10-09
   ichimoku_kijun_cross: {enabled: false}   # harvested explore-20261007-1707#1 2026-10-09
+  atcandle_breakout_trail: {enabled: false}   # harvested explore-20261007-1857#2 2026-10-09
+  ema200_adx_gold_cross: {enabled: false}   # harvested explore-20261007-1857#3 2026-10-09
+  w52wh_long: {enabled: false}   # harvested explore-20261007-1857#5 2026-10-09
+  ichimoku_tk_cloud: {enabled: false}   # harvested explore-20261007-1924#1 2026-10-09
+  elder_impulse: {enabled: false}   # harvested explore-20261007-1924#2 2026-10-09
 
 # Example of later entries written by the Manager:
 #  london_breakout: {enabled: true, pin: [v3], prune: [v2, v5], note: "v3 best E after costs"}
