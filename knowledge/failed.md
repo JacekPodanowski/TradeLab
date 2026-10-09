@@ -79,6 +79,9 @@ adds a line whenever a test fails (knowledge/README.md). The full files are in `
 - **Head-and-shoulders top (chart-pattern catalogue, #1)** · formation cp_head_and_shoulders_top → archived: rejected; 408 events; excess -0.04 R; as a trade -0.20R after costs on 435 (2026-10-09)
 - **Breakaway gap out of a tight range (chart-pattern catalogue, #63) (widened)** · formation cp_breakaway_gap_wide → archived: rejected; 139 events; excess +0.11 R; as a trade -0.20R after costs on 143 (2026-10-09)
 - **Broadening bottom (megaphone) after a downtrend (chart-pattern catalogue, #14) (widened)** · formation cp_broadening_bottom_wide → archived: rejected; 215 events; excess -0.11 R; as a trade -0.27R after costs on 228 (2026-10-09)
+- **Head-and-shoulders bottom (chart-pattern catalogue, #2) (widened)** · formation cp_head_and_shoulders_bottom_wide → archived: rejected; 605 events; excess +0.07 R; as a trade -0.12R after costs on 665 (2026-10-09)
+- **Three-bar reversal up (chart-pattern catalogue, #87)** · formation cp_three_bar_reversal → archived: rejected; 13,597 events; excess -0.00 R; as a trade -0.10R after costs on 20,051 (2026-10-09)
+- **Three falling peaks (chart-pattern catalogue, #22)** · formation cp_three_falling_peaks → archived: rejected; 979 events; excess -0.04 R; as a trade -0.17R after costs on 1,240 (2026-10-09)
 ## Strategies
 - **donchian_trend** · strategy → 3Y -0.05R/tr ±0.04 on 4683 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02) (archived 2026-10-03)
 - **ema_pullback** · strategy → 3Y -0.10R/tr ±0.02 on 9612 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02) (archived 2026-10-03)

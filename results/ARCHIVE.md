@@ -70,7 +70,12 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - formation: 2026-10-09 · **double_bottom** · harvested draft coded wrong: `close < sr.support` / `close > sr.resistance` is never true (sr_levels' support is always below the close, resistance above), 0 events in 10 years; the Manager codes the chart patterns now
 - formation: 2026-10-09 · **d1_level_break_h4_wide** · rejected; 1,680 events; excess +0.04 R; as a trade -0.11R after costs on 2,997
 - formation: 2026-10-09 · **d1_level_break_h4** · superseded by d1_level_break_h4_wide (the same claim on more data: rejected); 665 events; excess +0.08 R; as a trade -0.01R after costs on 1,368
+- formation: 2026-10-09 · **cp_three_falling_peaks** · rejected; 979 events; excess -0.04 R; as a trade -0.17R after costs on 1,240
+- formation: 2026-10-09 · **cp_three_bar_reversal** · rejected; 13,597 events; excess -0.00 R; as a trade -0.10R after costs on 20,051
 - formation: 2026-10-09 · **cp_head_and_shoulders_top** · rejected; 408 events; excess -0.04 R; as a trade -0.20R after costs on 435
+- formation: 2026-10-09 · **cp_head_and_shoulders_bottom_wide** · rejected; 605 events; excess +0.07 R; as a trade -0.12R after costs on 665
+- formation: 2026-10-09 · **cp_head_and_shoulders_bottom** · superseded by cp_head_and_shoulders_bottom_wide (the same claim on more data: rejected); 374 events; excess +0.08 R; as a trade -0.04R after costs on 413
+- formation: 2026-10-09 · **cp_falling_wedge** · superseded by cp_falling_wedge_wide (the same claim on more data: needs_more_data); 42 events; excess +0.02 R
 - formation: 2026-10-09 · **cp_exhaustion_gap** · rejected; 347 events; excess -0.03 R; as a trade -0.13R after costs on 374
 - formation: 2026-10-09 · **cp_continuation_gap** · rejected; 583 events; excess +0.01 R; as a trade -0.13R after costs on 634
 - formation: 2026-10-09 · **cp_broadening_top** · superseded by cp_broadening_top_wide (the same claim on more data: needs_more_data); 37 events; excess +0.30 R

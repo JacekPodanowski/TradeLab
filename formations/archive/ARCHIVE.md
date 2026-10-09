@@ -95,3 +95,8 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-09 · **cp_broadening_bottom** · superseded by cp_broadening_bottom_wide (the same claim on more data: rejected); 21 events; excess +0.02 R
 - 2026-10-09 · **cp_broadening_bottom_wide** · rejected; 215 events; excess -0.11 R; as a trade -0.27R after costs on 228
 - 2026-10-09 · **cp_broadening_top** · superseded by cp_broadening_top_wide (the same claim on more data: needs_more_data); 37 events; excess +0.30 R
+- 2026-10-09 · **cp_falling_wedge** · superseded by cp_falling_wedge_wide (the same claim on more data: needs_more_data); 42 events; excess +0.02 R
+- 2026-10-09 · **cp_head_and_shoulders_bottom** · superseded by cp_head_and_shoulders_bottom_wide (the same claim on more data: rejected); 374 events; excess +0.08 R; as a trade -0.04R after costs on 413
+- 2026-10-09 · **cp_head_and_shoulders_bottom_wide** · rejected; 605 events; excess +0.07 R; as a trade -0.12R after costs on 665
+- 2026-10-09 · **cp_three_bar_reversal** · rejected; 13,597 events; excess -0.00 R; as a trade -0.10R after costs on 20,051
+- 2026-10-09 · **cp_three_falling_peaks** · rejected; 979 events; excess -0.04 R; as a trade -0.17R after costs on 1,240

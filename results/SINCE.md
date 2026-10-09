@@ -13,17 +13,16 @@ What the Lab produced since the Manager's and the Inventor's last run, then the 
   - cp_broadening_top_wide: needs_more_data (inconclusive: excess +0.07 R, q 0.719; as a trade -0.10R after costs on 229)
   - … 7 more
 - drafts from the free agents → research/intake.jsonl: 5 imported
-- archived: 9 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- archived: 14 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-09 · **cp_123_trend_change** · rejected; 10,201 events; excess +0.02 R; as a trade -0.10R after costs on 10,787
   - 2026-10-09 · **cp_continuation_gap** · rejected; 583 events; excess +0.01 R; as a trade -0.13R after costs on 634
-  - … 7 more
+  - … 12 more
 - nothing new: job answers, evolver searches, version switches, strategies from formations
 
 Decisions left for the Manager:
 - survivors to check: index_orb@v2 (both tests answered); supertrend_ema200_trend@v1 (tests: none yet); supertrend_ema200_trend@v2 (both tests answered) → results/BACKFILL.md, results/jobs/
 - harvested drafts that survived (review against the item's Rules, MANAGER.md task 4): none
 - 'looks broken' items: none
-- archive rule lists 0 strategy family(ies), 5 formation(s) → `tradelab archive suggest`
 - with the Inventor (7 days): fx_ema_cross_daily_trend, ger40_orb, nas100_orb30_break, xauusd_asia_drift
 - formations inconclusive on all 10 years: cp_broadening_top_wide, pwh_pwl_sweep_reversal_eurusd_wide, trend_crash_rebound_wide
 
@@ -40,10 +39,10 @@ Decisions left for the Manager:
 - job answers: 8 new → results/jobs/<name>.md: auto-placebo-index_orb-v2, auto-placebo-supertrend_ema200_trend-v3, auto-placebo-xauusd_h4_breakout_ema-v1 …
 - evolver: 20 search(es) → results/EVOLVER.md: 0 kept, 18 refused, 2 error(s)
 - drafts from the free agents → research/intake.jsonl: 25 archived, 42 imported, 6 invalid
-- archived: 55 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- archived: 60 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-09 · **d1_breakout_55_h4** · 3Y -0.008R/tr on 211 (not above +0.02: no edge now), 10Y -18.7R (-0.03R/tr) on 625: none ov
   - 2026-10-09 · **supertrend_h1_siblings** · 3Y -0.010R/tr on 339 (not above +0.02: no edge now), 10Y -67.1R (-0.07R/tr) on 953: no
-  - … 53 more
+  - … 58 more
 - version switches and improvements → control/portfolio.yaml, knowledge/compendium.md: 3
   - index_orb: pin ['v2'], prune ['v1'] (was -, -)
   - compendium entry index_orb v2 over v1 · 2026-10-09
@@ -76,4 +75,5 @@ Decisions left for the Inventor:
 - fibonacci-swing-retracement-levels: testable 2 (1 formation, 1 rule), files imported 1
 - general-economic-laws: testable 10 (1 strategy, 1 formation, 8 rule), files imported 0
 - london-tokyo-open-breakout-fx: testable 2 (2 formation), files imported 2
-- … 7 more files: the Manager's task 4 lists them
+- nasdaq-open-slippage-evidence: testable 3 (3 rule), files imported 0
+- … 6 more files: the Manager's task 4 lists them
