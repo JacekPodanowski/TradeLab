@@ -35,3 +35,4 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-09 · **us500_orb** · 3Y -0.107R/tr on 469 (not above +0.02: no edge now), 10Y -114.5R (-0.08R/tr) on 1504: none overall
 - 2026-10-09 · **pwh_pwl_sweep_reversal_eurusd_wide_f** · 3Y +0.001R/tr on 490 (not above +0.02: no edge now), 10Y -60.0R (-0.03R/tr) on 1773: none overall
 - 2026-10-09 · **ichimoku_intraday** · 3Y +0.001R/tr on 1961 (not above +0.02: no edge now), 10Y -258.9R (-0.04R/tr) on 6565: none overall
+- 2026-10-09 · **xagusd_three_high_fade** · 3Y -0.31R/tr ±0.02 on 2519: loses now, the interval is below 0

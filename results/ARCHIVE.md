@@ -3,10 +3,10 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- strategy **ichimoku_intraday**: 3Y +0.001R/tr on 1961 (not above +0.02: no edge now), 10Y -258.9R (-0.04R/tr) on 6565: none overall
-- formation **close_location_dip_h4**: rejected; 2,857 events; excess -0.01 R; as a trade -0.03R after costs on 5,265
+- nothing
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
+- strategy: 2026-10-09 · **xagusd_three_high_fade** · 3Y -0.31R/tr ±0.02 on 2519: loses now, the interval is below 0
 - strategy: 2026-10-09 · **us500_orb** · 3Y -0.107R/tr on 469 (not above +0.02: no edge now), 10Y -114.5R (-0.08R/tr) on 1504: none overall
 - strategy: 2026-10-09 · **supertrend_h4_diversified** · 3Y -0.020R/tr on 779 (not above +0.02: no edge now), 10Y -71.7R (-0.03R/tr) on 2378: none overall
 - strategy: 2026-10-09 · **supertrend_h1_siblings** · 3Y -0.010R/tr on 339 (not above +0.02: no edge now), 10Y -67.1R (-0.07R/tr) on 953: none overall
@@ -45,6 +45,8 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - formation: 2026-10-09 · **pwh_pwl_sweep_reversal_eurusd** · superseded by pwh_pwl_sweep_reversal_eurusd_wide (the same claim on more data: needs_more_data); 619 events; excess +0.07 R; as a trade -0.04R after costs on 1,201
 - formation: 2026-10-09 · **nas100_turn_of_month_wide** · rejected; 1,541 events; excess +0.05 R; as a trade -0.01R after costs on 1,558
 - formation: 2026-10-09 · **nas100_turn_of_month** · superseded by nas100_turn_of_month_wide (the same claim on more data: rejected); 108 events; excess +0.06 R; as a trade +0.04R after costs on 109
+- formation: 2026-10-09 · **liquidity_sweep_bos_wide** · rejected; 324 events; excess -0.01 R; as a trade -0.27R after costs on 317
+- formation: 2026-10-09 · **liquidity_sweep_bos** · superseded by liquidity_sweep_bos_wide (the same claim on more data: rejected); 93 events; excess -0.10 R
 - formation: 2026-10-09 · **head_and_shoulders_top** · harvested draft coded wrong: only 'close below the last swing low + a level touched N times', no head, shoulders, neckline or prior trend, and a state, not a one-bar event; the Manager codes the chart patterns now
 - formation: 2026-10-09 · **head_and_shoulders_bottom** · harvested draft coded wrong: only 'close below the last swing low + a level touched N times', no head, shoulders, neckline or prior trend, and a state, not a one-bar event; the Manager codes the chart patterns now
 - formation: 2026-10-09 · **double_top** · harvested draft coded wrong: `close < sr.support` / `close > sr.resistance` is never true (sr_levels' support is always below the close, resistance above), 0 events in 10 years; the Manager codes the chart patterns now

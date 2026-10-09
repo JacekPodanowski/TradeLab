@@ -28,8 +28,8 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-10-09 | `strategies/xagusd_three_high_fade/v1.tsf.yaml` | explore-20261007-1639#3 | testing |
-| 2026-10-09 | `formations/liquidity_sweep_bos.yaml` | explore-20261007-1544#2 | testing |
+| 2026-10-09 | `xagusd_three_high_fade` | explore-20261007-1639#3 | archived: 3Y -0.31R/tr ±0.02 on 2519: loses now, the interval is below 0 |
+| 2026-10-09 | `liquidity_sweep_bos` |  | archived: superseded by liquidity_sweep_bos_wide (the same claim on more data: rejected);  |
 | 2026-10-09 | `strategies/opening_range_breakout/v1.tsf.yaml` | explore-20261007-1544#1 | testing |
 | 2026-10-09 | `strategies/nas100_midday_long/v1.tsf.yaml` | explore-20261007-1521#4 | testing |
 | 2026-10-09 | `ichimoku_intraday` | explore-20261007-1521#3 | archived: 3Y +0.001R/tr on 1961 (not above +0.02: no edge now), 10Y -258.9R (-0.04R/tr) on |

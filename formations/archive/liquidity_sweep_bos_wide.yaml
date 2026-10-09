@@ -1,0 +1,54 @@
+# Written by the Formationer (formations/widen.py): liquidity_sweep_bos on more symbols and timeframes,
+# because its own test was inconclusive on the full 10 years. Tested like any formation.
+formation: '1'
+id: liquidity_sweep_bos_wide
+name: Liquidity sweep then break of structure (ICT-style) (widened)
+kind: reversal
+source: {type: widened, ref: liquidity_sweep_bos, summary: 'liquidity_sweep_bos on more data: + AUDUSD, BTCUSD,
+    ETHUSD, GBPUSD, GER40, SOLUSD, US500, USDCAD, USDJPY, XAGUSD, XMRUSD, XRPUSD, XTIUSD (its own test was inconclusive
+    on the full 10 years: 93 events < 100). Written by the Formationer 2026-10-09, tested like any formation.'}
+description: 'Sell-side liquidity is taken when a bar trades below the previous day''s low and closes back above
+  it; structure then breaks upward (st.bos == 1); the completion bar pulls back into the equilibrium (mid) of the
+  last swing.
+
+  '
+market:
+  symbols: [NAS100, XAUUSD, EURUSD, AUDUSD, BTCUSD, ETHUSD, GBPUSD, GER40, SOLUSD, US500, USDCAD, USDJPY, XAGUSD,
+    XMRUSD, XRPUSD, XTIUSD]
+  timeframes: [M5]
+session:
+  timezone: Europe/London
+  windows:
+  - ['08:00', '17:00']
+params: {}
+indicators:
+  atr: {fn: atr, length: 14}
+  pd: {fn: prev_day}
+  st: {fn: structure}
+detect: {long: 'st.bos == 1 and cross_above(close, (st.last_high + st.last_low) / 2) and low[1] < pd.low and close[1]
+    > pd.low', short: 'st.bos == -1 and cross_below(close, (st.last_high + st.last_low) / 2) and high[1] > pd.high
+    and close[1] < pd.high'}
+claim: {horizon: 100m, direction: with, move_atr: 1.0}
+status: rejected
+results:
+  tested: '2026-10-09'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 324
+  excess_r: -0.005
+  ci: [-0.1, 0.089]
+  p: 0.92439
+  q: null
+  hit: 0.497
+  baseline_hit: 0.499
+  backtest:
+    trades: 317
+    e_r: -0.268
+    ci: [-0.358, -0.178]
+    pf: 0.56
+    total_r: -84.9
+    cost_atr: 0.353
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.01 R, 90% CI top +0.09 < 0.1; as a trade -0.27R after costs on 317'
+  report: results/formations/liquidity_sweep_bos_wide.md
