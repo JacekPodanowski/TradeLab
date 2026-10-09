@@ -6,7 +6,8 @@ TradeLab exists to **make profit**: it finds the trading strategies that make th
 
 **Who works here:**
 - **The Manager** (Sonnet, a claude.ai routine at 06:07 and 18:07 UTC): keeps the app healthy and the research flowing: the owner's findings, health, the free agents' research turned into formations and strategies, archiving what failed, the knowledge tests, small TODO tasks. **[MANAGER.md](MANAGER.md)**.
-- **The Inventor** (Opus, a claude.ai routine at 00:07 and 12:07 UTC; owner, 2026-10-06): invents strategies nobody publishes, from our own data and tools, and develops the app as far as its inventions need. **[INVENTOR.md](INVENTOR.md)**; its plan: [PLAN.md](PLAN.md). Neither does the other's work: they hand over through PLAN.md (For the Inventor, For the Manager).
+- **The Inventor** (Opus, a claude.ai routine at 00:07 and 12:07 UTC; owner, 2026-10-06): invents strategies nobody publishes, from our own data and tools, and develops the app as far as its inventions need. **[INVENTOR.md](INVENTOR.md)**; its plan: [PLAN.md](PLAN.md). Neither does the other's work: they hand over through PLAN.md (For the Inventor, For the Manager). The Manager decides the everyday cases itself and hands the Inventor only three kinds (MANAGER.md).
+- **The Developer** (Opus, a claude.ai routine at 03:07 UTC on the nights the owner switches it on; owner, 2026-10-09): the Inventor's helping hand: takes the top task the Inventor marked in PLAN.md → For the Developer, finishes it and tests that it works. **[DEVELOPER.md](DEVELOPER.md)**.
 - **Sessions with the owner:** do the owner's task.
 - **The local agent:** the tasks that need the PC, Docker or the Trader (TODO.md → Local agent).
 - **Cloud sessions** (claude.ai/code): code on a branch, merged into `main` when done (Rules of work 9).
@@ -114,7 +115,8 @@ Every change: tests with the code (Rules of work 10), the one doc it belongs to,
 ## Project map
 
 ```
-MANAGER.md  INVENTOR.md  PLAN.md           the Manager's run · the Inventor's run · the Inventor's plan (inventions, directions)
+MANAGER.md  INVENTOR.md  DEVELOPER.md      the Manager's run · the Inventor's run · the Developer's run
+PLAN.md                                     the Inventor's plan (inventions, directions, For the Developer)
 TODO.md  IDEAS.md  README.md                what's open · ideas for the owner · overview
 control/   bot.yaml portfolio.yaml evolution.yaml research.yaml · owner: symbols.yaml agents.yaml safety.yaml
            symbols.yaml = we trade and research only XAUUSD NAS100 EURUSD GBPUSD USDJPY BTCUSD XTIUSD, and since

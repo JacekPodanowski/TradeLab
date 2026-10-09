@@ -1,5 +1,6 @@
 # The AI side: limits and permissions (docs/AI_TEAM.md). Owner's answers of 2026-09-29, updated 2026-10-05 and 2026-10-06
-# for the Manager (MANAGER.md), the Inventor (INVENTOR.md, 2026-10-06) and the free research agents (docs/FREE_RESEARCH.md).
+# for the Manager (MANAGER.md), the Inventor (INVENTOR.md, 2026-10-06), the Developer (DEVELOPER.md, 2026-10-09) and the
+# free research agents (docs/FREE_RESEARCH.md).
 # Editable by you. The agent may read it, never loosen it.
 
 plan: pro                          # Claude Pro: cloud sessions and routines share its limits
@@ -16,7 +17,8 @@ manager:                           # keeps the app healthy and the research flow
   max_runs_per_day: 2              # = the schedule; no extra wakes
   wake_if: []                      # the gate (.github/workflows/brain-gate.yml) wakes nobody: the schedule runs it
   lands_on: main                   # commits and pushes straight to main after its tests pass (owner, 2026-10-05)
-  todo_tasks_when_idle: small      # only small TODO tasks; medium and big are the Inventor's or a session's
+  todo_tasks_when_idle: haiku_and_sonnet_slots   # at most 3 a run (owner, 2026-10-09); Opus tasks: the Developer or a session
+  hands_to_inventor: [wrong_tool, working_strategy_question, code_to_build]   # all else it decides (owner, 2026-10-09)
   own_web_research: small          # one fetch to verify a source; anything bigger is a topic for the free agents
   may_do_without_asking:           # demo account only
     - start_pause_prune_strategies   # control/portfolio.yaml
@@ -44,6 +46,21 @@ inventor:                          # invents strategies nobody publishes, develo
     - knowledge                      # a rule with its test
     - small_and_medium_improvements  # any code, foundation included, done right away with tests (CLAUDE.md task G)
     - fix_or_rebuild_what_doesnt_work # any size, e.g. the evolver: nothing to lose; broken things fixed fast
+  marks_for_developer: true        # the toughest builds, ranked in PLAN.md -> For the Developer (owner, 2026-10-09)
+
+developer:                         # the Inventor's helping hand: one marked task a run, finished and tested (DEVELOPER.md; owner, 2026-10-09)
+  model: opus                      # Claude Opus (currently Opus 5.5)
+  effort: medium
+  routine: "7 3 * * *"             # a claude.ai routine at 03:07 UTC: after the Inventor's 00:07, before the Manager's 06:07
+  routine_name: "TradeLab Developer" # switched on by the owner on the nights the plan's usage is free (off otherwise)
+  max_runs_per_day: 1
+  lands_on: main
+  tasks_per_run: 1                 # the top of PLAN.md -> For the Developer (the Inventor ranks it); empty: the first free Opus task in TODO.md
+  own_web_research: small
+  may_do_without_asking:           # demo account only
+    - small_and_medium_improvements  # any code, foundation included, with tests (CLAUDE.md task G)
+    - approved_big_changes           # only items the owner approved (IDEAS.md APPROVED, TODO.md tasks)
+    - fix_or_rebuild_what_doesnt_work
 
 needs_owner:                       # for every agent
   - control/safety.yaml

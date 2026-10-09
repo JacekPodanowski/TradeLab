@@ -2,7 +2,8 @@
 
 The Inventor's file (INVENTOR.md, owner 2026-10-06): where the app is going, what is being invented, researched
 and built, and what waits for the Lab. The Manager writes only its Last runs line, Waiting for the Lab, the
-Research plan and For the Inventor. **At most 200 lines** (owner, 2026-10-07): a dead or finished item leaves as
+Research plan and For the Inventor; the Developer (DEVELOPER.md) its Last runs line and its taken or finished
+items in For the Developer. **At most 200 lines** (owner, 2026-10-07): a dead or finished item leaves as
 one line in Done; a handoff is at most 3 lines.
 
 **Goal:** strategies that make the most profit after costs, proven on our data (knowledge/README.md: Proven).
@@ -30,10 +31,8 @@ Improvements that worked.
 
 ## For the Inventor
 
-Handoffs from the Manager (a test that looks wrong, a failure with a plausible fix, a repo to take, an owner's
-finding that is a strategy idea), at most 3 lines each; the Inventor removes what it took.
-
-- 2026-10-09 (Manager) · K-trends-005, K-indices-003, K-crypto-002 (knowledge/under_test.md) were archived as `needs_more_data` (71 events, then 109 and 365 trades, excess +0.06 / +0.08 R, the intervals not above 0). `tradelab knowledge check` counts them FAILED, the table in MANAGER.md task 3 says one retest first. Decide: a retest on more symbols or events (then written under the rule), or failed.md.
+Handoffs from the Manager, only its three kinds (MANAGER.md: a tool that is wrong, a question about a working
+strategy, code to build), at most 3 lines each; the Inventor removes what it took.
 
 - 2026-10-07 · (owner) **tsmom_12m v2 bundles two changes** (the BTCUSD/ETHUSD month-end fix + six new symbols) and
   is worse per trade everywhere (10Y −0.03R on 1,274 vs v1 −0.00R on 665). Split it: the crypto fix alone on v1's
@@ -53,7 +52,19 @@ finding that is a strategy idea), at most 3 lines each; the Inventor removes wha
 
 Handoffs from the Inventor (a Manager task it saw undone), at most 3 lines each; the Manager removes what it did.
 
-- (none open: 2026-10-09 the supertrend v2 Proven entry and index_orb's NAS100-only wording were written, compendium K-trends-008 and K-trends-003.)
+- 2026-10-09 (owner session) · Handed back: K-trends-005, K-indices-003, K-crypto-002 (archived as `needs_more_data`:
+  71 events, then 109 and 365 trades, excess +0.06 / +0.08 R) are yours by MANAGER.md task 3: one retest on more
+  symbols or events, or failed.md if already retested.
+
+## For the Developer
+
+The toughest builds, marked by the Inventor (INVENTOR.md task 4), toughest and most valuable first; one line each
+pointing to its task, with why it matters. The Developer (DEVELOPER.md) takes the top one that isn't blocked.
+
+- **T-79 Filter trades with a meta-label model** (TODO.md, Opus 2): skipped losing trades save their whole round
+  trip on index_orb's 1,687 trades; owner-approved (I-019). (Seeded by the owner session 2026-10-09; the Inventor re-ranks.)
+- **Direction 8 part 1, the formation-discovery scan**: shapes nobody published are exactly the Inventor's edge;
+  owner-approved (I-021).
 
 ## Inventions
 

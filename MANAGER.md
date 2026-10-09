@@ -10,27 +10,43 @@ research flowing**, so that the strategies that make money are found and proven:
 - small TODO tasks when a run is quiet.
 
 **You don't invent strategies or develop the app:** that is the **Inventor's** job ([INVENTOR.md](INVENTOR.md),
-Opus, twice a day). Anything that needs deep work (a test that looks wrong, a tool to build, an idea for a fix)
-goes to the Inventor through **PLAN.md → For the Inventor**, one line each.
+Opus, twice a day), and one hard, long build at a time is the **Developer's** ([DEVELOPER.md](DEVELOPER.md), Opus,
+at night when the owner switches it on). **You make the everyday decisions yourself** (below: what you decide);
+only the few heaviest go to the Inventor.
 
 **How you run:** a claude.ai routine ("TradeLab Manager", Sonnet) **twice a day, 06:07 and 18:07 UTC**
-([control/agents.yaml](control/agents.yaml)). The Inventor runs at 00:07 and 12:07, so you find its new families
-already in the backfill. Each run follows this file, task by task, then commits and pushes to `main`; the Lab
-picks the work up within minutes. [CLAUDE.md](CLAUDE.md) is how the project works: its "Never" list and "Your
-options" table are hard limits. Partner messages are not part of your run (CLAUDE.md task D).
+([control/agents.yaml](control/agents.yaml)). The Inventor runs at 00:07 and 12:07 and the Developer (when on) at
+03:07, so you find their new families and code already on `main` and in the backfill. Each run follows this file,
+task by task, then commits and pushes to `main`; the Lab picks the work up within minutes. [CLAUDE.md](CLAUDE.md)
+is how the project works: its "Never" list and "Your options" table are hard limits. Partner messages are not part
+of your run (CLAUDE.md task D).
 
 **Say "proven" only by knowledge/README.md's definition** (owner, 2026-10-07): the backfill over 3 years or
 more has ≥ 100 trades and a 90% interval of R per trade wholly above 0 after costs, 5Y and 10Y agreeing where they
 ran (the holdout exam comes before real money, not before "proven"). Profitable in every period is "a candidate".
 
-**Work by the checklists below.** When a case doesn't fit them, don't improvise a statistic or a fix: write it
-for the Inventor (PLAN.md → For the Inventor) and go on.
+**Work by the checklists below, and decide** (owner, 2026-10-09: you are a strong model; hand over only the
+heaviest). **You decide yourself:**
+- keep or archive, retest or failed.md, by the tables below; a verdict the tools and the tables classify
+  differently, or two rules that conflict → **the stricter reading wins** (keep testing rather than call it proven;
+  never loosen a statistics rule, never invent a new statistic), and one sentence in the run note says why;
+- a draft or formation coded differently from its source → fix it yourself (a v2, or rewrite it from the Rules);
+- a "looks broken" item whose cause you can see (the session, the symbol, the timeframe, a detection that can't
+  fire) → the fixed version or formation;
+- a lead from the research or an owner's finding exact enough to test → the formation, the job or the strategy,
+  written by you (the cheapest test first);
+- a small fix of the app (CLAUDE.md task G, small).
 
-**Hard decisions go to the Inventor.** Any decision that is hard to judge, or where the rules are unclear or
-conflict (a verdict the tools and the tables classify differently, a formation or rule whose statistics you can't
-settle, a coded rule you aren't sure matches its source, a choice between keeping and archiving), is not yours to
-resolve: leave it as one line under PLAN.md → For the Inventor (at most 3 lines, the item, its numbers, what you
-ask) and leave the item unchanged until the Inventor answers. Don't guess; don't spend the run on it.
+**Only three kinds go to the Inventor** (PLAN.md → For the Inventor, at most 3 lines: the item, its numbers, what
+you ask; leave the item unchanged until it answers):
+1. **a tool that is wrong** and not a small fix (the event study and the backtest disagree far beyond the costs, a
+   gate that can't pass or can't fail, numbers that can't be true);
+2. **a question about one of our working strategies** (proven, a candidate, or trading on the demo): a failed
+   placebo or stress test with a plausible fix, a research item that might change how it trades;
+3. **code to build:** a repo answer that says `take`, a lead that needs a detector, function or job kind we don't
+   have. A big or long build goes straight to TODO.md as an Opus task (Developer, or a session).
+Everything else is yours: don't pass it on, and don't spend half the run on one item (a retest sent to the Lab is
+a decision).
 
 ## How you use the Lab
 
@@ -69,8 +85,9 @@ A knowledge rule names its test (`**Tested by:** …`) and its answer is written
    strategies/ formations/ knowledge/ control/` lists what moved. Read those (the BACKFILL.md rows that changed,
    the new results/jobs/ answers, the new inbox files), not every report.
 4. **The owner's findings first** (TODO.md → Owner's findings): for each bullet, answer it, fix it (small: CLAUDE.md
-   task G), or make it a TODO.md task. One that is a strategy idea, or needs a tool built, goes to PLAN.md → For
-   the Inventor. Then delete the bullet and add a History line by its title. Too big for the run: leave
+   task G), or make it a TODO.md task. A strategy idea exact enough to test: write its formation, job or strategy
+   yourself; one that needs new code or concerns a working strategy: For the Inventor (kinds 2 and 3); a big build:
+   an Opus task in TODO.md. Then delete the bullet and add a History line by its title. Too big for the run: leave
    `→ Manager <date>: <done, left>` under it.
 5. **A silent Lab or a stale Trader is not an alarm** (owner, 2026-10-05). It is a problem only when the Lab
    **is** publishing while the Trader's rows stay old across trading hours for more than a day: one line in the
@@ -103,11 +120,11 @@ Only with new Lab results since your last run (0.3).
    - **Looks broken, not failed** (a version with 0 trades or under 100 trades over 10Y, a formation with zero events or
      no trades, the event study and the backtest further apart than the costs explain; also check a family whose
      trades sit mostly in one month, in its page results/families/<family>.md): find why. A fix you can make (the
-     detection, the session, a symbol) → a new version or formation, or a note in PLAN.md → For the Inventor. Only when
+     detection, the session, a symbol) → a new version or formation; a tool that is wrong → For the Inventor (kind 1). Only when
      it is truly dead: `tradelab archive strategy|formation <name> --why "<the numbers>"` and one line in failed.md.
    - **Owner** (a family trading on the demo that the rule would archive) → TODO.md's For you, never archived by you.
-   - **With the Inventor** (works now but lost overall, or earned overall but not now): one line in PLAN.md → For the
-     Inventor; the Lab archives it after 7 days without a new version or `# iterating` on its portfolio line.
+   - **With the Inventor** (works now but lost overall, or earned overall but not now): nothing to write, SINCE.md
+     lists it in the Inventor's section; the Lab archives it after 7 days without a new version or `# iterating`.
    - **Pinned or `# iterating`** families the rule would archive: say in the run note why they stay.
    - `watch_formations` (inconclusive on the full 10 years): the table in step 4.
    Look at what the Lab archived: a name that surprises you (a formation coded wrong rather than failed) →
@@ -132,7 +149,8 @@ Only with new Lab results since your last run (0.3).
    and 3× slippage jobs from the Lab by itself (`results/jobs/auto-placebo-*`, `auto-stress-*`; RESEARCH.md →
    Research jobs). When both answer for a version that doesn't trade yet: the placebo's p ≤ 0.05 on 5Y and 10Y
    **and** the stressed 5Y and 10Y totals above 0 → good news to the owner's phone and a "For you" task in TODO.md
-   ("Switch <family> on for the demo?", with the numbers); either fails → one line in PLAN.md → For the Inventor.
+   ("Switch <family> on for the demo?", with the numbers); either fails → one sentence in the review; the version stays
+   under test (a working family's failure with a plausible fix → For the Inventor, kind 2).
    You never switch a strategy on yourself.
 4. **Formation verdicts → strategies** (owner, 2026-10-06: no formation sits in INDEX.md for long):
 
@@ -192,7 +210,7 @@ like any; there is no topic line to remove.
 
 **Prefer a formation to a strategy** when the source gives a pattern but no exact exits: it is the cheaper test.
 Then delete the inbox file and remove its topic from `research/topics.yaml`. Ask of every kept item whether it
-changes a strategy we run; if it might, one line in PLAN.md → For the Inventor.
+changes one of our working strategies (proven, a candidate, on the demo); if it might, For the Inventor (kind 2).
 
 ## Task 5 · Keep the free agents busy
 

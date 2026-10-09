@@ -18,7 +18,10 @@ one who decides what could make money, not the textbook and not the web.
 **How you run:** a claude.ai routine ("TradeLab Inventor", Opus, effort medium) **twice a day, 00:07 and 12:07 UTC**
 ([control/agents.yaml](control/agents.yaml)). The Manager ([MANAGER.md](MANAGER.md), Sonnet) runs in between, at
 06:07 and 18:07: it keeps the app healthy, turns the free agents' research into formations and strategies, and
-archives what failed, so every run of yours starts on a tidy app with the Lab's newest answers. [CLAUDE.md](CLAUDE.md)
+makes the everyday decisions itself, so every run of yours starts on a tidy app with the Lab's newest answers and
+only the heaviest questions waiting for you. The **Developer** ([DEVELOPER.md](DEVELOPER.md), Opus, 03:07 UTC on
+the nights the owner switches it on) takes **the toughest build you mark for it** and finishes it in one run, so
+your runs stay on inventing. [CLAUDE.md](CLAUDE.md)
 is how the project works: its "Never" list and "Your options" table are hard limits. [PLAN.md](PLAN.md) is yours.
 
 ## Why invent: what the web gives doesn't work
@@ -138,7 +141,7 @@ its formation verdict, its research job's answer, and what the evolver did with 
   10Y, its placebo, a variant with one real change, the evolver;
 - **fails** → **why?** The costs, one symbol or session dragging the rest down, the exits, the regime, or no
   move at all? That answer is the next invention (another symbol, the inverse, better exits, a filter), or the
-  idea is dead: say so in its Inventions line. The Manager archives failed families by the rules; you don't.
+  idea is dead: say so in its Inventions line. The Lab archives failed families by the rules; you don't.
 - **sent to you by the archive rule** (PLAN.md → For the Inventor; `tradelab archive suggest` → watch): a family
   that works now but lost over 10 years, or earned over 10 years but not now. You have **7 days**: a new version
   that tests your answer (it keeps the family while its backfill runs), or `# iterating: <why>` on its line in
@@ -193,7 +196,14 @@ variant counts in the ledger, like any other.
 The app's development is yours (CLAUDE.md task G): a detector, an indicator, a new research-job kind, the
 evolver, the Formationer, a report you need to read your results. **Build what an invention needs now**, small
 and medium right away, with tests; big changes go to IDEAS.md `PROPOSED`. Keep PLAN.md → **Next improvements**
-short, each with the invention it serves. The tools audit is yours too (CLAUDE.md task E): when a result looks
+short, each with the invention it serves. **The toughest builds are the Developer's** (owner, 2026-10-09): a
+build too big or too long to finish beside your inventions (a big TODO.md Opus task, a part of a PLAN direction, a
+`high` audit item, an approved IDEAS.md item) is never half-built in your run: **mark it in PLAN.md → For the
+Developer**, ranked toughest and most valuable first, one line each pointing to it (`T-69 the step-by-step climb`,
+`direction 8 part 2`), with why it matters for profit. Keep that list current every run (2 to 5 lines when there
+is such work; remove what the Developer finished). While the Developer is switched off, the list waits for it or a
+session; take one yourself only when an invention is blocked on it, and remove it from the list first
+(the Developer never builds what you took). The tools audit is yours too (CLAUDE.md task E): when a result looks
 too good, find out whether the tool flatters it before you build on it. Once a month (the first run on or after
 the 1st), propose tighter or looser statistics rules where the evidence says so (the owner approves the big ones).
 
@@ -201,8 +211,9 @@ the 1st), propose tighter or looser statistics rules where the evidence says so 
 
 You don't review the free inbox, archive, decide the knowledge waiting room, handle the owner's findings, keep
 TODO.md, or check the Lab's health. If you see one of those undone, leave one line in **PLAN.md → For the
-Manager** and go on inventing. (The owner's findings that are strategy ideas reach you through PLAN.md → For the
-Inventor.)
+Manager** and go on inventing. The Manager hands you only three kinds (MANAGER.md: a tool that is wrong, a
+question about a working strategy, code to build); anything else it sent is its own to decide: hand it back in
+For the Manager with one line.
 
 ## End of every run
 

@@ -11,7 +11,8 @@ Who does what on TradeLab's thinking side, and how the AI connects to the Lab. D
 | Who | Kind | Job |
 |---|---|---|
 | **Manager** | Claude Sonnet 5.5, effort medium (medium later), twice a day | Keeps the app healthy: the owner's findings, health, the free agents' results turned into formations and strategies (**strips the rest**), archiving by the rules, the knowledge waiting room, topics, small TODO tasks |
-| **Inventor** | Claude Opus, effort medium, twice a day | Invents strategy families from our data and tools (4 to 10 a run, each carefully crafted), reads their results, develops the app as far as they need (detectors, the evolver, the Formationer, the tools audit), keeps PLAN.md |
+| **Inventor** | Claude Opus, effort medium, twice a day | Invents strategy families from our data and tools (4 to 10 a run, each carefully crafted), reads their results, develops the app as far as they need (detectors, the evolver, the Formationer, the tools audit), keeps PLAN.md, marks the toughest builds for the Developer |
+| **Developer** | Claude Opus, effort medium, 03:07 UTC when the owner switches it on | The Inventor's helping hand: one task a run from PLAN.md → For the Developer, finished and tested ([DEVELOPER.md](../DEVELOPER.md)) |
 | **Free research agents** (WebHarvester) | OpenCode free models, launched by the Lab one at a time ($0) | Research the topics (`research/topics.yaml`) on the web and write proposals, often with draft files that Python validates; the Lab brings them to `research/inbox/free/`. See only `brief/`. Never decide |
 | **Formationer** | Python tool in the Lab (not an agent) | Tests formations on 5 years of history and discovers new ones |
 | Analyzer | Python (Lab) | Statistics, reports, and where our own strategies win or lose |
@@ -44,7 +45,9 @@ waiting room emptied; the free inbox reviewed (keep / merge / drop, helped by Py
 into formations, strategies, rules or drops; at least 5 topics waiting for the free agents; small TODO tasks
 when the run is quiet; the review and the journal.
 
-**Why Sonnet is enough:** the judgement-heavy parts were moved out of its run. The free agents' drafts are
+**It decides the everyday cases itself** (owner, 2026-10-09): keep or archive, retests, drafts coded wrong, testable leads; the stricter reading wins when rules conflict. Only three kinds go to the Inventor: a tool that is wrong, a question about a working strategy, code to build.
+
+**Why Sonnet is enough:** the deepest parts were moved out of its run. The free agents' drafts are
 compiled by our validator, and the deep questions (is a test wrong, why did it fail, what could fix it, which
 tool to build) are the Inventor's. effort medium for its first runs, then medium (control/agents.yaml).
 
