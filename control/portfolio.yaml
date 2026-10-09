@@ -10,11 +10,10 @@ families:
   fx_ema_cross_daily_trend: {enabled: false}   # restored: backtests only until the Manager enables it
   xauusd_asia_drift: {enabled: false}   # restored: backtests only until the Manager enables it
   ger40_orb: {enabled: false}   # under test (Inventor 2026-10-07): index_orb's rule at the Xetra 09:00 open
-  pwh_pwl_sweep_reversal_eurusd_wide_f: {enabled: false}   # from formation pwh_pwl_sweep_reversal_eurusd_wide 2026-10-09
 
 # Example of later entries written by the Manager:
 #  london_breakout: {enabled: true, pin: [v3], prune: [v2, v5], note: "v3 best E after costs"}
 #  rsi2_reversion:  {enabled: false, note: "E CI < 0 in all 4 variants"}
 
 # Archived families (tradelab archive): never traded; the Trader closes their open positions.
-archived: [btc_night_drift, d1_breakout_55_h4, donchian_trend, double_bottom_measured, ema_pullback, fx_post_fix_drift, intraday_momentum, london_breakout, london_breakout_au, macd_rsi_stoch_daily_breakout, nas100_close_momentum, nas100_orb_retrace, nas100_overnight_drift, nas100_quiet_drift, pdh_pdl_sweep, rsi2_reversion, squeeze_breakout, sr_trend_bounce, supertrend_adx, supertrend_h1_siblings, supertrend_h4_diversified, us500_orb, us_open_orb, utbot_stc_h1, vwap_reversion, xauusd_london_continuation, xtiusd_pit_orb]
+archived: [btc_night_drift, d1_breakout_55_h4, donchian_trend, double_bottom_measured, ema_pullback, fx_post_fix_drift, intraday_momentum, london_breakout, london_breakout_au, macd_rsi_stoch_daily_breakout, nas100_close_momentum, nas100_orb_retrace, nas100_overnight_drift, nas100_quiet_drift, pdh_pdl_sweep, pwh_pwl_sweep_reversal_eurusd_wide_f, rsi2_reversion, squeeze_breakout, sr_trend_bounce, supertrend_adx, supertrend_h1_siblings, supertrend_h4_diversified, us500_orb, us_open_orb, utbot_stc_h1, vwap_reversion, xauusd_london_continuation, xtiusd_pit_orb]

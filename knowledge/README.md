@@ -4,7 +4,7 @@ How markets really behave, as **short rules we can test on our data**. Three fil
 
 | File | Holds |
 |---|---|
-| [compendium.md](compendium.md) | **Only what is proven**: the rules our own tests proved after costs, in full. Every agent reads it first when working on strategies (CLAUDE.md) |
+| [compendium.md](compendium.md) | **Only what is proven**: the rules our own tests proved after costs, in full. Every agent reads it first when working on strategies (CLAUDE.md). Its Improvements-that-worked section: the Lab drafts an entry at every version switch (`**Why it worked:** TODO (Manager)`), the Manager writes the why; `tradelab knowledge check` lists the unfinished ones |
 | [under_test.md](under_test.md) | The loose rules **waiting for their tests**, in full, grouped by topic. Nothing here is proven |
 | [failed.md](failed.md) | One short line per thing we tested that doesn't work, so nobody adds it again; the Lab adds the line itself when it archives (a harvested draft goes to research/intake.jsonl instead: it can be coded wrong) |
 

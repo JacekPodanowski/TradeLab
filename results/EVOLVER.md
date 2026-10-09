@@ -4,7 +4,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 R per trade; d = the variant minus its parent on the same trades.
 
 - **waits:** no
-- **searching:** S-0122 index_orb@v2, stage screen, since 2026-10-09T12:56, 2 backtests (2 from backfill cells), 16 queued
+- **searching:** nothing
 
 ## Last search per family
 
@@ -23,7 +23,7 @@ R per trade; d = the variant minus its parent on the same trades.
 | ema_pullback>XTIUSD | ema_pullback@v1>XTIUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T17:24 | refused | 0.15 | 51 | 0 | no finding: best +fresh_trend: d +0.04R < 0.10 p=0.0848 (148 tried in the family) |
 | fx_ema_cross_daily_trend | fx_ema_cross_daily_trend@v1 · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 | 2026-10-06T17:25 | refused | 0.00 | 28 | 0 | no finding: best tp_atr 3.0→2.0: d +0.01R < 0.10 p=0.444 (18 tried in the family) |
 | ger40_orb | ger40_orb@v1 · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 | 2026-10-07T11:11 | refused | 0.01 | 21 | 2 | no finding: best min_bar_atr 0.05→0.15: trades 147 of 533 < 60% (14 tried in the family) |
-| index_orb | index_orb@v1 · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 | 2026-10-06T17:25 | refused | 0.00 | 21 | 0 | no finding: best min_bar_atr 0.05→0.2: d +0.09R < 0.10 p=0.34 (49 tried in the family) |
+| index_orb | index_orb@v2 · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 | 2026-10-09T12:58 | refused | 0.02 | 22 | 2 | no finding: best min_bar_atr 0.05→0.2: d +0.08R < 0.10 p=0.354 (65 tried in the family) |
 | intraday_momentum | intraday_momentum@v1 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T14:05 | refused | 0.13 | 40 | 0 | no finding: best entry_time 15:30→15:00: p 0.0231 > level 0.000113 (LORD++ test 18, 0 earlier discoveries) (18 tried in the family) |
 | london_breakout | london_breakout@v1 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T14:21 | refused | 0.25 | 84 | 0 | no finding: best +trend_h1_l: d +0.03R < 0.10 p=0.0758 (36 tried in the family) |
 | london_breakout>EURUSD | london_breakout@v1>EURUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T17:58 | refused | 0.11 | 28 | 0 | no finding: best +trend_h1_l: d +0.04R < 0.10 p=0.17 (54 tried in the family) |
@@ -36,6 +36,7 @@ R per trade; d = the variant minus its parent on the same trades.
 | pdh_pdl_sweep>EURUSD | pdh_pdl_sweep@v1>EURUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T18:14 | refused | 0.12 | 34 | 0 | no finding: best -M5 (timeframe): d +0.10R < 0.10 p=0.00933 (85 tried in the family) |
 | pdh_pdl_sweep>GBPUSD | pdh_pdl_sweep@v1>GBPUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T18:06 | refused | 0.12 | 34 | 0 | no finding: best -M5 (timeframe): d +0.10R < 0.10 p=0.00451 (73 tried in the family) |
 | pdh_pdl_sweep>XAUUSD | pdh_pdl_sweep@v1>XAUUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T18:21 | refused | 0.11 | 34 | 0 | no finding: best +rsi_div_l: d +0.00R < 0.10 p=0.16 (96 tried in the family) |
+| pwh_pwl_sweep_reversal_eurusd_wide_f | pwh_pwl_sweep_reversal_eurusd_wide_f@v1 · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 | 2026-10-09T12:58 | refused | 0.01 | 30 | 4 | no finding: best tp_atr 1.5→1.95: d +0.02R < 0.10 p=0.205 (10 tried in the family) |
 | rsi2_reversion | rsi2_reversion@v1 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T15:16 | refused | 0.45 | 172 | 0 | no finding: best -M15 (timeframe): d +0.02R < 0.10 p=0.0329 (81 tried in the family) |
 | rsi2_reversion>EURUSD | rsi2_reversion@v1>EURUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T18:34 | refused | 0.22 | 52 | 0 | no finding: best +not_strong_trend: d +0.02R < 0.10 p=0.0292 (93 tried in the family) |
 | rsi2_reversion>GBPUSD | rsi2_reversion@v1>GBPUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T18:45 | refused | 0.17 | 51 | 0 | no finding: best -M15 (timeframe): d +0.02R < 0.10 p=0.0533 (105 tried in the family) |
@@ -65,9 +66,6 @@ R per trade; d = the variant minus its parent on the same trades.
 
 ## Last 30 events
 
-- 2026-10-06T17:25 REFUSED nas100_overnight_drift variant=nas100_overnight_drift@v1 search=S-0107: no finding: best sl_atr 1.0→0.5: d +0.00R < 0.10 p=0.395 (12 tried in the family)
-- 2026-10-06T17:25 SEARCH tsmom_12m variant=tsmom_12m@v1 search=S-0108: IS 2021-04-01..2024-09-30, OOS ..2026-04-01, 7 tracks
-- 2026-10-06T17:25 REFUSED tsmom_12m variant=tsmom_12m@v1 search=S-0108: no finding: best sl_atr 3.0→2.5: d -0.02R < 0.10 p=0.676 (14 tried in the family)
 - 2026-10-06T17:25 SEARCH xauusd_asia_drift variant=xauusd_asia_drift@v1 search=S-0109: IS 2021-04-01..2024-09-30, OOS ..2026-04-01, 1 tracks
 - 2026-10-06T17:25 REFUSED xauusd_asia_drift variant=xauusd_asia_drift@v1 search=S-0109: no finding: best sl_atr 3.0→4.0: d +0.02R < 0.10 p=0.124 (10 tried in the family)
 - 2026-10-06T17:25 SEARCH london_breakout_au variant=london_breakout_au@v1 search=S-0110: IS 2021-04-01..2024-09-30, OOS ..2026-04-01, 2 tracks
@@ -95,6 +93,9 @@ R per trade; d = the variant minus its parent on the same trades.
 - 2026-10-09T12:54 SEARCH supertrend_ema200_trend variant=supertrend_ema200_trend@v2 search=S-0121: IS 2021-04-01..2024-09-30, OOS ..2026-04-01, 4 tracks
 - 2026-10-09T12:54 REFUSED supertrend_ema200_trend variant=supertrend_ema200_trend@v2 search=S-0121: no finding: best st_len 10→20: d +0.05R < 0.10 p=0.0424 (28 tried in the family)
 - 2026-10-09T12:56 SEARCH index_orb variant=index_orb@v2 search=S-0122: IS 2021-04-01..2024-09-30, OOS ..2026-04-01, 1 tracks
+- 2026-10-09T12:58 REFUSED index_orb variant=index_orb@v2 search=S-0122: no finding: best min_bar_atr 0.05→0.2: d +0.08R < 0.10 p=0.354 (65 tried in the family)
+- 2026-10-09T12:58 SEARCH pwh_pwl_sweep_reversal_eurusd_wide_f variant=pwh_pwl_sweep_reversal_eurusd_wide_f@v1 search=S-0123: IS 2021-04-01..2024-09-30, OOS ..2026-04-01, 2 tracks
+- 2026-10-09T12:58 REFUSED pwh_pwl_sweep_reversal_eurusd_wide_f variant=pwh_pwl_sweep_reversal_eurusd_wide_f@v1 search=S-0123: no finding: best tp_atr 1.5→1.95: d +0.02R < 0.10 p=0.205 (10 tried in the family)
 
 ## Out of sample
 
@@ -112,10 +113,14 @@ The search's choice redone on every split of the window into N groups with K tes
 
 no search has reached CPCV yet
 
-## Candidates of the latest search (S-0121)
+## Candidates of the latest search (S-0123)
 
-registry rows: candidate 4; the first in order:
-- X-01106 candidate st_mult 3.0→2.0: n 795, d -0.011, p 0.59
-- X-01107 candidate st_mult 3.0→4.0: n 389, d -0.106, p 0.94
-- X-01108 candidate st_mult 3.0→5.0: n 273, d +0.045, p 0.32
-- X-01109 candidate st_len 10→20: n 495, d +0.050, p 0.042
+registry rows: screened 7, candidate 3; the first in order:
+- X-01126 screened sl_atr 1.0→1.25: d -0.007, p 0.59
+- X-01127 screened sl_atr 1.0→1.5: d -0.029, p 0.75
+- X-01128 screened tp_atr 1.5→1.1: d -0.036, p 0.82
+- X-01129 screened tp_atr 1.5→0.75: d -0.049, p 0.8
+- X-01130 screened tp_atr 1.5→1.15: d -0.055, p 0.95
+- X-01131 screened sl_atr 1.0→0.75: d -0.137, p 1
+- X-01132 screened sl_atr 1.0→0.5: d -0.239, p 1
+- X-01133 candidate tp_atr 1.5→1.9: n 608, d +0.015, p 0.27

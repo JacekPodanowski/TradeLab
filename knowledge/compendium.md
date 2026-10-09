@@ -14,7 +14,7 @@ worked**: the mechanism, so the next improvement builds on it (owner, 2026-10-07
 the entry when it switches versions; the Inventor reads this section before it evolves any strategy.
 
 #### index_orb v2 over v1 · 2026-10-09
-- **What changed:** {'path': 'filters.orb_range', 'from': 'none', 'to': 'orb.size >= $min_range_atr * atr_d (0.08)'}
+- **What changed:** filters.orb_range: none → orb.size >= $min_range_atr * atr_d (0.08)
 - **Before → after (R a trade, after costs):** 3Y +0.12 ±0.16 → +0.13 ±0.16; 5Y +0.14 ±0.12 → +0.15 ±0.12; 10Y +0.15 ±0.09 on 1,687 trades → +0.16 ±0.09 on 1,676 (10Y total +252.5R → +260.6R). Placebo p 0.012 (5Y) / 0.001 (10Y); at 3× slippage 5Y +89.9R, 10Y +109.3R.
 - **Why it worked:** TODO (Manager)
 - **Built by:** lab; switched by the Lab, by the rule (CLAUDE.md task F), 2026-10-09.
