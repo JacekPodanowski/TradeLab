@@ -55,3 +55,9 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-09 · **btc_20d_momentum** · superseded by btc_20d_momentum_wide (the same claim on more data: rejected); 260 events; excess +0.08 R; as a trade -0.08R after costs on 365
 - 2026-10-09 · **btc_20d_momentum_wide** · rejected; 855 events; excess +0.01 R; as a trade -0.17R after costs on 1,220
 - 2026-10-09 · **d1_level_break_h4** · superseded by d1_level_break_h4_wide (the same claim on more data: rejected); 665 events; excess +0.08 R; as a trade -0.01R after costs on 1,368
+- 2026-10-09 · **d1_level_break_h4_wide** · rejected; 1,680 events; excess +0.04 R; as a trade -0.11R after costs on 2,997
+- 2026-10-09 · **nas100_turn_of_month** · superseded by nas100_turn_of_month_wide (the same claim on more data: rejected); 108 events; excess +0.06 R; as a trade +0.04R after costs on 109
+- 2026-10-09 · **nas100_turn_of_month_wide** · rejected; 1,541 events; excess +0.05 R; as a trade -0.01R after costs on 1,558
+- 2026-10-09 · **pwh_pwl_sweep_reversal_eurusd** · superseded by pwh_pwl_sweep_reversal_eurusd_wide (the same claim on more data: needs_more_data); 619 events; excess +0.07 R; as a trade -0.04R after costs on 1,201
+- 2026-10-09 · **trend_crash_rebound** · superseded by trend_crash_rebound_wide (the same claim on more data: needs_more_data); 71 events; excess +0.09 R
+- 2026-10-09 · **xauusd_us_to_asia_continuation** · rejected; 4,759 events; excess +0.00 R; as a trade -0.06R after costs on 4,757

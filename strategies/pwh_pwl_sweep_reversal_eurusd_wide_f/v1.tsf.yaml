@@ -1,0 +1,66 @@
+# Written by the Lab from formation pwh_pwl_sweep_reversal_eurusd_wide (more_data, 2026-10-09); it is not edited: a change is a v2.
+# The formation's report: results/formations/pwh_pwl_sweep_reversal_eurusd_wide.md
+tsf: '1.1'
+meta:
+  id: pwh_pwl_sweep_reversal_eurusd_wide_f
+  version: 1
+  name: Previous-week high/low sweep and reversal, EURUSD only (widened) (as a strategy)
+  author: lab
+  created: '2026-10-09'
+  scope: {type: general}
+  description: '[GENERAL] Works on: EURUSD.
+
+    From formation pwh_pwl_sweep_reversal_eurusd_wide, the Lab''s recipe for a formation whose interval is above
+    0 but not yet confirmed (formations/to_strategy.py).'
+  tags: [formation, reversal]
+  lineage:
+    parent: null
+    origin: formation
+    changes: []
+    evidence:
+      formation: pwh_pwl_sweep_reversal_eurusd_wide
+      verdict: more_data
+      why: 'inconclusive: excess +0.07 R, q 0.348; as a trade -0.03R after costs on 1773'
+      event_study:
+        events: 1003
+        excess_r: 0.068
+        ci: [0.002, 0.133]
+        q: 0.3481
+      mini_backtest:
+        trades: 1773
+        e_r: -0.034
+        ci: [-0.086, 0.018]
+      report: results/formations/pwh_pwl_sweep_reversal_eurusd_wide.md
+  source: formation pwh_pwl_sweep_reversal_eurusd_wide
+market:
+  symbols: [EURUSD]
+  timeframes: [H1, H4]
+  context_timeframes: [D1]
+session:
+  timezone: UTC
+  entry_windows:
+  - ['00:00', '23:59']
+  max_hold: 2d
+params: {lookback_days: 5, min_body_atr: 0.15, sl_atr: 1.0, tp_atr: 1.5}
+indicators:
+  atr: {fn: atr, length: 14}
+  pwh: {fn: highest, source: high, length: $lookback_days, tf: D1}
+  pwl: {fn: lowest, source: low, length: $lookback_days, tf: D1}
+open:
+  long:
+    trigger: low < pwl and close > pwl and close - open > $min_body_atr * atr
+    order: {type: market}
+  short:
+    trigger: high > pwh and close < pwh and open - close > $min_body_atr * atr
+    order: {type: market}
+  one_position: true
+close:
+  stop_loss: {atr: $sl_atr}
+  take_profit: {atr: $tp_atr}
+  time_exit: 2d
+risk: {size: default}
+evolution:
+  tune:
+    sl_atr: {min: 0.5, max: 1.5, step: 0.25}
+    tp_atr: {min: 0.75, max: 2.25, step: 0.4}
+  objective: expectancy_r

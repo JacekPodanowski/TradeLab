@@ -1,0 +1,45 @@
+formation: "1"
+id: nas100_turn_of_month
+name: NAS100 turn of the month (last trading day to the third of the next month)
+kind: timing
+source:
+  type: paper
+  ref: "Lakonishok, J. & Smidt, S. (1988), Are seasonal anomalies real? A ninety-year perspective, Review of Financial Studies 1(4); McConnell, J.J. & Xu, W. (2008), Equity returns at the turn of the month, Financial Analysts Journal 64(2)"
+  link: https://doi.org/10.2469/faj.v64.n2.11
+  summary: >
+    US stocks 1926-2005: the positive return of the month comes almost entirely from the last trading
+    day and the first three trading days of the next month (McConnell & Xu), found in most of 35
+    countries as well. Compendium K-indices-003. Entry at the last day's cash close; horizon ours.
+description: >
+  At the 16:00 New York H1 close on the month's last weekday; the detected side is long into the first
+  three trading days of the next month.
+market: {symbols: [NAS100], timeframes: [H1], context_timeframes: [D1]}
+session: {timezone: America/New_York, windows: [["16:00", "16:00"]]}
+indicators:
+  atr: {fn: atr, length: 14, tf: D1}                          # the daily ATR: the claim is about days, not hours
+detect:
+  long: "trading_days_to_month_end() == 0 and time_is(\"16:00\")"
+claim: {horizon: "4d", direction: with, move_atr: 0.5}
+status: needs_more_data
+results:
+  tested: '2026-10-06'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 108
+  excess_r: 0.062
+  ci: [-0.036, 0.161]
+  p: 0.29697
+  q: 0.6537
+  hit: 0.648
+  baseline_hit: 0.588
+  backtest:
+    trades: 109
+    e_r: 0.039
+    ci: [-0.058, 0.136]
+    pf: 1.16
+    total_r: 4.3
+    cost_atr: 0.015
+    bracket: not needed
+    screen: true
+  why: 'inconclusive: excess +0.06 R, q 0.654; as a trade +0.04R after costs on 109'
+  report: results/formations/nas100_turn_of_month.md

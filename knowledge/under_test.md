@@ -34,7 +34,7 @@ comes in only with its test (knowledge/README.md).
 **Source:** Daniel, K. & Moskowitz, T.J. (2016), Momentum Crashes, Journal of Financial Economics 122(2).
 **Evidence:** paper.
 **Tested by:** formation trend_crash_rebound (built 2026-10-06; untested)
-**Result (formation trend_crash_rebound, 2026-10-06):** needs_more_data: 71 events < 100 → results/formations/trend_crash_rebound.md
+**Result (formation trend_crash_rebound, 2026-10-06):** needs_more_data (archived): 71 events < 100 → results/formations/trend_crash_rebound.md
 **Use:** optional veto for donchian_trend, supertrend_adx and ema_pullback: no new trend entries after a large drawdown combined with a high ATR percentile.
 
 ## Indices (NAS100)
@@ -45,7 +45,7 @@ comes in only with its test (knowledge/README.md).
 **Source:** Lakonishok, J. & Smidt, S. (1988), Are Seasonal Anomalies Real? A Ninety-Year Perspective, Review of Financial Studies 1(4); McConnell, J.J. & Xu, W. (2008), Equity Returns at the Turn of the Month, Financial Analysts Journal 64(2).
 **Evidence:** paper (replicated over decades and markets).
 **Tested by:** formation nas100_turn_of_month (needs_more_data)
-**Result (formation nas100_turn_of_month, 2026-10-06):** needs_more_data: inconclusive: excess +0.06 R, q 0.654; as a trade +0.04R after costs on 109 → results/formations/nas100_turn_of_month.md
+**Result (formation nas100_turn_of_month, 2026-10-06):** needs_more_data (archived): inconclusive: excess +0.06 R, q 0.654; as a trade +0.04R after costs on 109 → results/formations/nas100_turn_of_month.md
 **Use:** a long-bias filter to test on NAS100 strategies; `trading_days_to_month_end() == 0` selects the last day; first test: formations/nas100_turn_of_month.yaml.
 
 ## Gold (XAUUSD)
@@ -60,7 +60,7 @@ comes in only with its test (knowledge/README.md).
 **Source:** Liu, Y. & Tsyvinski, A. (2021), Risks and Returns of Cryptocurrency, Review of Financial Studies 34(6) (NBER WP 24877).
 **Evidence:** paper.
 **Tested by:** formation btc_20d_momentum (built 2026-10-06; untested)
-**Result (formation btc_20d_momentum, 2026-10-06):** needs_more_data: inconclusive: excess +0.08 R, q 0.450; as a trade -0.08R after costs on 365 → results/formations/btc_20d_momentum.md
+**Result (formation btc_20d_momentum, 2026-10-06):** needs_more_data (archived): inconclusive: excess +0.08 R, q 0.450; as a trade -0.08R after costs on 365 → results/formations/btc_20d_momentum.md
 **Use:** supports trend following on BTC (donchian_trend, supertrend_adx): let winners run with a wide trail rather than taking profit early. No change proposed.
 
 ## Sessions and time

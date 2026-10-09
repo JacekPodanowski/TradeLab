@@ -1,10 +1,10 @@
-# EVOLVER · 2026-10-07
+# EVOLVER · 2026-10-09
 
 Written by the research worker after each evolver step (T-43), from data/evolver/ (docs/EVOLUTION.md).
 R per trade; d = the variant minus its parent on the same trades.
 
 - **waits:** no
-- **searching:** nothing
+- **searching:** S-0122 index_orb@v2, stage screen, since 2026-10-09T12:56, 2 backtests (2 from backfill cells), 16 queued
 
 ## Last search per family
 
@@ -40,6 +40,7 @@ R per trade; d = the variant minus its parent on the same trades.
 | rsi2_reversion>EURUSD | rsi2_reversion@v1>EURUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T18:34 | refused | 0.22 | 52 | 0 | no finding: best +not_strong_trend: d +0.02R < 0.10 p=0.0292 (93 tried in the family) |
 | rsi2_reversion>GBPUSD | rsi2_reversion@v1>GBPUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T18:45 | refused | 0.17 | 51 | 0 | no finding: best -M15 (timeframe): d +0.02R < 0.10 p=0.0533 (105 tried in the family) |
 | rsi2_reversion>USDJPY | rsi2_reversion@v1>USDJPY · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T18:56 | refused | 0.15 | 49 | 0 | no finding: best -M15 (timeframe): d +0.01R < 0.10 p=0.137 (116 tried in the family) |
+| sqpertrend_ema200_trend | supertrend_ema200_trend@v2 · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 | 2026-10-07T12:23 | refused | 0.01 | 20 | 1 | no finding: best st_len 10→20: d +0.05R < 0.10 p=0.0424 (16 tried in the family) |
 | squeeze_breakout | squeeze_breakout@v1 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T15:56 | refused | 0.67 | 266 | 0 | no finding: best min_squeeze_bars 6→3: d +0.02R < 0.10 p=0.0479 (76 tried in the family) |
 | squeeze_breakout>BTCUSD | squeeze_breakout@v1>BTCUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T19:06 | refused | 0.14 | 49 | 0 | no finding: best kc_mult 1.5→2.0: d +0.07R < 0.10 p=0.0505 (87 tried in the family) |
 | squeeze_breakout>GBPUSD | squeeze_breakout@v1>GBPUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T19:26 | refused | 0.14 | 48 | 0 | no finding: best min_squeeze_bars 6→3: d +0.06R < 0.10 p=0.0564 (107 tried in the family) |
@@ -51,7 +52,7 @@ R per trade; d = the variant minus its parent on the same trades.
 | supertrend_adx>NAS100 | supertrend_adx@v1>NAS100 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T20:25 | refused | 0.14 | 42 | 0 | no finding: best +h4_trend_l: d +0.03R < 0.10 p=0.0134 (124 tried in the family) |
 | supertrend_adx>XAUUSD | supertrend_adx@v1>XAUUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T20:15 | refused | 0.14 | 47 | 0 | no finding: best +adx_rising: trades 74 of 901 < 60% (115 tried in the family) |
 | supertrend_adx>XTIUSD | supertrend_adx@v1>XTIUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T19:57 | refused | 0.14 | 48 | 0 | no finding: best +adx_rising: trades 52 of 1095 < 60% (95 tried in the family) |
-| supertrend_ema200_trend | supertrend_ema200_trend@v2 · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 | 2026-10-07T12:23 | refused | 0.01 | 20 | 1 | no finding: best st_len 10→20: d +0.05R < 0.10 p=0.0424 (16 tried in the family) |
+| supertrend_ema200_trend | supertrend_ema200_trend@v2 · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 | 2026-10-09T12:54 | refused | 0.00 | 20 | 0 | no finding: best st_len 10→20: d +0.05R < 0.10 p=0.0424 (28 tried in the family) |
 | supertrend_ema200_trend>BTCUSD | supertrend_ema200_trend@v2>BTCUSD · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 | 2026-10-07T12:23 | refused | 0.00 | 10 | 0 | no finding: best st_len 10→20: d +0.06R < 0.10 p=0.125 (20 tried in the family) |
 | supertrend_ema200_trend>XAUUSD | supertrend_ema200_trend@v2>XAUUSD · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 | 2026-10-07T12:23 | refused | 0.00 | 10 | 0 | no finding: best st_mult 3.0→5.0: d +0.04R < 0.10 p=0.361 (24 tried in the family) |
 | supertrend_h1_siblings | supertrend_h1_siblings@v1 · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 | 2026-10-07T12:35 | error | 0.01 | 1 | 1 | TraderError: HTTP 503: BLOCKED_PAYLOAD_TYPE: You are being rate limited |
@@ -64,9 +65,6 @@ R per trade; d = the variant minus its parent on the same trades.
 
 ## Last 30 events
 
-- 2026-10-06T17:25 SEARCH nas100_orb_retrace variant=nas100_orb_retrace@v1 search=S-0106: IS 2021-04-01..2024-09-30, OOS ..2026-04-01, 1 tracks
-- 2026-10-06T17:25 REFUSED nas100_orb_retrace variant=nas100_orb_retrace@v1 search=S-0106: no finding: best break_frac 0.25→0.0: p 0.136 > level 6.92e-05 (LORD++ test 30, 0 earlier discoveries) (30 tried in the family)
-- 2026-10-06T17:25 SEARCH nas100_overnight_drift variant=nas100_overnight_drift@v1 search=S-0107: IS 2021-04-01..2024-09-30, OOS ..2026-04-01, 1 tracks
 - 2026-10-06T17:25 REFUSED nas100_overnight_drift variant=nas100_overnight_drift@v1 search=S-0107: no finding: best sl_atr 1.0→0.5: d +0.00R < 0.10 p=0.395 (12 tried in the family)
 - 2026-10-06T17:25 SEARCH tsmom_12m variant=tsmom_12m@v1 search=S-0108: IS 2021-04-01..2024-09-30, OOS ..2026-04-01, 7 tracks
 - 2026-10-06T17:25 REFUSED tsmom_12m variant=tsmom_12m@v1 search=S-0108: no finding: best sl_atr 3.0→2.5: d -0.02R < 0.10 p=0.676 (14 tried in the family)
@@ -94,6 +92,9 @@ R per trade; d = the variant minus its parent on the same trades.
 - 2026-10-07T12:32 REFUSED d1_breakout_55_h4 search=S-0119: TraderError: HTTP 503: BLOCKED_PAYLOAD_TYPE: You are being rate limited
 - 2026-10-07T12:35 SEARCH supertrend_h1_siblings variant=supertrend_h1_siblings@v1 search=S-0120: IS 2021-04-01..2024-09-30, OOS ..2026-04-01, 2 tracks
 - 2026-10-07T12:35 REFUSED supertrend_h1_siblings search=S-0120: TraderError: HTTP 503: BLOCKED_PAYLOAD_TYPE: You are being rate limited
+- 2026-10-09T12:54 SEARCH supertrend_ema200_trend variant=supertrend_ema200_trend@v2 search=S-0121: IS 2021-04-01..2024-09-30, OOS ..2026-04-01, 4 tracks
+- 2026-10-09T12:54 REFUSED supertrend_ema200_trend variant=supertrend_ema200_trend@v2 search=S-0121: no finding: best st_len 10→20: d +0.05R < 0.10 p=0.0424 (28 tried in the family)
+- 2026-10-09T12:56 SEARCH index_orb variant=index_orb@v2 search=S-0122: IS 2021-04-01..2024-09-30, OOS ..2026-04-01, 1 tracks
 
 ## Out of sample
 
@@ -111,10 +112,10 @@ The search's choice redone on every split of the window into N groups with K tes
 
 no search has reached CPCV yet
 
-## Candidates of the latest search (S-0118)
+## Candidates of the latest search (S-0121)
 
 registry rows: candidate 4; the first in order:
-- X-01102 candidate st_mult 3.0→2.0: n 421, d -0.054, p 0.84
-- X-01103 candidate st_mult 3.0→4.0: n 191, d -0.085, p 0.88
-- X-01104 candidate st_mult 3.0→5.0: n 139, d +0.045, p 0.36
-- X-01105 candidate st_len 10→20: n 255, d +0.044, p 0.072
+- X-01106 candidate st_mult 3.0→2.0: n 795, d -0.011, p 0.59
+- X-01107 candidate st_mult 3.0→4.0: n 389, d -0.106, p 0.94
+- X-01108 candidate st_mult 3.0→5.0: n 273, d +0.045, p 0.32
+- X-01109 candidate st_len 10→20: n 495, d +0.050, p 0.042

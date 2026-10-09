@@ -68,6 +68,8 @@ adds a line whenever a test fails (knowledge/README.md). The full files are in `
 - **Level lifecycle formations (Inventor, 2026-10-06)** · level_compression_break, level_failed_break_trap, level_magnet_approach → archived: no edge (excess -0.01 / +0.01 / +0.00 R on 6,771 / 6,187 / 14,428 events, CI tops ≤ +0.04); as trades -0.12 / -0.11 / -0.10R after costs (2026-10-06)
 - **Bitcoin's 4-week trend continues for two more weeks (widened)** · formation btc_20d_momentum_wide → archived: rejected; 855 events; excess +0.01 R; as a trade -0.17R after costs on 1,220 (2026-10-09)
 - **An H4 close beyond a daily level touched three times, in the daily trend, runs (widened)** · formation d1_level_break_h4_wide → archived: rejected; 1,680 events; excess +0.04 R; as a trade -0.11R after costs on 2,997 (2026-10-09)
+- **NAS100 turn of the month (last trading day to the third of the next month) (widened)** · formation nas100_turn_of_month_wide → archived: rejected; 1,541 events; excess +0.05 R; as a trade -0.01R after costs on 1,558 (2026-10-09)
+- **XAUUSD continues the US session's direction through the Asian session** · formation xauusd_us_to_asia_continuation → archived: rejected; 4,759 events; excess +0.00 R; as a trade -0.06R after costs on 4,757 (2026-10-09)
 ## Strategies
 - **donchian_trend** · strategy → 3Y -0.05R/tr ±0.04 on 4683 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02) (archived 2026-10-03)
 - **ema_pullback** · strategy → 3Y -0.10R/tr ±0.02 on 9612 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02) (archived 2026-10-03)
