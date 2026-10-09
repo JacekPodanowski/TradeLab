@@ -1,0 +1,64 @@
+# Harvested from chart-patterns-part1#8 by the free research agents (2026-10-09); imported untested (T-64).
+formation: '1'
+id: triple_bottom
+name: Triple bottom
+kind: reversal
+source:
+  type: book
+  ref: Bulkowski, ThePatternSite, Triple Bottoms
+  link: https://thepatternsite.com/tb.html
+  summary: 'Downtrend in (preferably <= 6 months); three similar valleys near the same price, price must not close below the
+    first bottom before completion; complete on the first close above the highest intervening peak. Target = (highest peak
+    - lowest valley) x 0.74.
+
+    '
+  harvest: chart-patterns-part1#8
+description: 'Three valleys near the same price separated by two peaks; complete on a close above the highest intervening
+  peak. We require three touches of the support level and a close above the resistance.
+
+  '
+market:
+  symbols:
+  - EURUSD
+  - GBPUSD
+  - USDJPY
+  - XAUUSD
+  - NAS100
+  - US500
+  - BTCUSD
+  - XTIUSD
+  timeframes:
+  - H1
+  - H4
+session:
+  timezone: UTC
+  windows:
+  - - 00:00
+    - '23:59'
+params:
+  touches: 3
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  sr:
+    fn: sr_levels
+detect:
+  long: sr.support_touches >= $touches and close > sr.resistance
+claim:
+  horizon_bars: 40
+  direction: with
+  move_atr: 2.5
+evolution:
+  tune:
+    touches:
+      role: entry
+      min: 3
+      max: 5
+      step: 1
+    move_atr:
+      role: target
+      min: 1.0
+      max: 6.0
+      step: 0.5
+status: untested

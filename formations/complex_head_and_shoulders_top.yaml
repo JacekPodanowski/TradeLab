@@ -1,0 +1,66 @@
+# Harvested from chart-patterns-part1#3 by the free research agents (2026-10-09); imported untested (T-64).
+formation: '1'
+id: complex_head_and_shoulders_top
+name: Complex head-and-shoulders top
+kind: reversal
+source:
+  type: book
+  ref: Bulkowski, ThePatternSite, Complex Head-and-Shoulders Tops
+  link: https://thepatternsite.com/chst.html
+  summary: 'Same skeleton as the head-and-shoulders top but with two or more heads or two or more shoulders; the neckline
+    joins the lowest armpits, usually nearly horizontal. Completion is the first close below the neckline or right armpit.
+    Target = head-to-neckline x 0.47.
+
+    '
+  harvest: chart-patterns-part1#3
+description: 'An irregular topping structure with extra heads or shoulders (two or more). More shoulders means more touches
+  of the shoulder resistance than the plain pattern; completion is a close below the neckline, proxied by structure.last_low.
+
+  '
+market:
+  symbols:
+  - EURUSD
+  - GBPUSD
+  - USDJPY
+  - XAUUSD
+  - NAS100
+  - US500
+  - BTCUSD
+  - XTIUSD
+  timeframes:
+  - H1
+  - H4
+session:
+  timezone: UTC
+  windows:
+  - - 00:00
+    - '23:59'
+params:
+  touches: 3
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  sr:
+    fn: sr_levels
+  st:
+    fn: structure
+detect:
+  short: close < st.last_low and sr.resistance_touches >= $touches
+claim:
+  horizon_bars: 40
+  direction: with
+  move_atr: 2.0
+evolution:
+  tune:
+    touches:
+      role: entry
+      min: 2
+      max: 5
+      step: 1
+    move_atr:
+      role: target
+      min: 1.0
+      max: 5.0
+      step: 0.5
+status: untested

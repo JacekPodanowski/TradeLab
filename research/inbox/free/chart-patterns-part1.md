@@ -584,3 +584,16 @@ flags, rectangles, wedges, measured moves, channels, flat bases, all gap types â
 index (scallops, horns, V pivots, dead-cat, small patterns, multi-touch shapes, event flags, Carl V, busted
 patterns) so Parts 1+2 catalogue the whole chart-pattern index. The full **candlestick catalogue** (~103
 patterns) is Part 3; its aggregate stats are seeded at the end of Part 2.
+
+## TradeLab import
+
+The Lab imported each valid draft by itself (T-64): the backfill or the Formationer tests it, the auto-archive removes what fails. Review an imported draft against the item's Rules only once it survives (MANAGER.md task 4). Items without a draft: review as usual.
+
+- item #1 `head_and_shoulders_top` (formation): Imported: `formations/head_and_shoulders_top.yaml`, untested; the Lab tests it by itself
+- item #2 `head_and_shoulders_bottom` (formation): Imported: `formations/head_and_shoulders_bottom.yaml`, untested; the Lab tests it by itself
+- item #3 `complex_head_and_shoulders_top` (formation): Imported: `formations/complex_head_and_shoulders_top.yaml`, untested; the Lab tests it by itself
+- item #4 `complex_head_and_shoulders_bottom` (formation): Imported: `formations/complex_head_and_shoulders_bottom.yaml`, untested; the Lab tests it by itself
+- item #5 `double_top` (formation): Imported: `formations/double_top.yaml`, untested; the Lab tests it by itself
+- item #6 `double_bottom` (formation): Imported: `formations/double_bottom.yaml`, untested; the Lab tests it by itself
+- item #7 `triple_top` (formation): Imported: `formations/triple_top.yaml`, untested; the Lab tests it by itself
+- item #8 `triple_bottom` (formation): Imported: `formations/triple_bottom.yaml`, untested; the Lab tests it by itself

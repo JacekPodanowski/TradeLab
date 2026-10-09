@@ -1,0 +1,67 @@
+# Harvested from chart-patterns-part1#2 by the free research agents (2026-10-09); imported untested (T-64).
+formation: '1'
+id: head_and_shoulders_bottom
+name: Head-and-shoulders bottom (inverse H&S)
+kind: reversal
+source:
+  type: book
+  ref: Bulkowski, ThePatternSite, Head-and-Shoulders Bottoms
+  link: https://thepatternsite.com/hsb.html
+  summary: 'Downtrend in; three valleys with the middle lowest, shoulders at about the same price. Completion is the first
+    close above the neckline through the two armpit highs. Down-sloping necklines work slightly better; target = (neckline
+    - head) x 0.71.
+
+    '
+  harvest: chart-patterns-part1#2
+description: 'Downtrend in (best 0-3 months); two shoulders touch about the same support level and a lower head stands between
+  them; complete on the first close above the neckline. We proxy the neckline break with the most recent swing high (structure.last_high)
+  and require at least $touches touches of the shoulder support.
+
+  '
+market:
+  symbols:
+  - EURUSD
+  - GBPUSD
+  - USDJPY
+  - XAUUSD
+  - NAS100
+  - US500
+  - BTCUSD
+  - XTIUSD
+  timeframes:
+  - H1
+  - H4
+session:
+  timezone: UTC
+  windows:
+  - - 00:00
+    - '23:59'
+params:
+  touches: 2
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  sr:
+    fn: sr_levels
+  st:
+    fn: structure
+detect:
+  long: close > st.last_high and sr.support_touches >= $touches
+claim:
+  horizon_bars: 40
+  direction: with
+  move_atr: 2.5
+evolution:
+  tune:
+    touches:
+      role: entry
+      min: 2
+      max: 4
+      step: 1
+    move_atr:
+      role: target
+      min: 1.0
+      max: 6.0
+      step: 0.5
+status: untested

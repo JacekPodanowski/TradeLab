@@ -1,0 +1,64 @@
+# Harvested from chart-patterns-part1#7 by the free research agents (2026-10-09); imported untested (T-64).
+formation: '1'
+id: triple_top
+name: Triple top
+kind: reversal
+source:
+  type: book
+  ref: Bulkowski, ThePatternSite, Triple Tops
+  link: https://thepatternsite.com/tt.html
+  summary: 'Uptrend in; three peaks at about the same price (if the middle is highest it is an head-and-shoulders top instead),
+    with valleys between them; complete on the first close below the lowest valley. Target = (highest peak - lowest valley)
+    x 0.49.
+
+    '
+  harvest: chart-patterns-part1#7
+description: 'Three peaks at about the same price separated by two valleys; complete on a close below the lowest valley. We
+  require three touches of the resistance level and a close below the support.
+
+  '
+market:
+  symbols:
+  - EURUSD
+  - GBPUSD
+  - USDJPY
+  - XAUUSD
+  - NAS100
+  - US500
+  - BTCUSD
+  - XTIUSD
+  timeframes:
+  - H1
+  - H4
+session:
+  timezone: UTC
+  windows:
+  - - 00:00
+    - '23:59'
+params:
+  touches: 3
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  sr:
+    fn: sr_levels
+detect:
+  short: sr.resistance_touches >= $touches and close < sr.support
+claim:
+  horizon_bars: 40
+  direction: with
+  move_atr: 2.0
+evolution:
+  tune:
+    touches:
+      role: entry
+      min: 3
+      max: 5
+      step: 1
+    move_atr:
+      role: target
+      min: 1.0
+      max: 5.0
+      step: 0.5
+status: untested
