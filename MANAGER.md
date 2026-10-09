@@ -13,7 +13,7 @@ research flowing**, so that the strategies that make money are found and proven:
 Opus, twice a day). Anything that needs deep work (a test that looks wrong, a tool to build, an idea for a fix)
 goes to the Inventor through **PLAN.md → For the Inventor**, one line each.
 
-**How you run:** a claude.ai routine ("TradeLab Manager", Sonnet) **twice a day, 06:07 and 18:07 UTC**
+**How you run:** a claude.ai routine ("TradeLab Manager", Haiku) **twice a day, 06:07 and 18:07 UTC**
 ([control/agents.yaml](control/agents.yaml)). The Inventor runs at 00:07 and 12:07, so you find its new families
 already in the backfill. Each run follows this file, task by task, then commits and pushes to `main`; the Lab
 picks the work up within minutes. [CLAUDE.md](CLAUDE.md) is how the project works: its "Never" list and "Your
@@ -25,6 +25,12 @@ ran (the holdout exam comes before real money, not before "proven"). Profitable 
 
 **Work by the checklists below.** When a case doesn't fit them, don't improvise a statistic or a fix: write it
 for the Inventor (PLAN.md → For the Inventor) and go on.
+
+**Hard decisions go to the Inventor.** Any decision that is hard to judge, or where the rules are unclear or
+conflict (a verdict the tools and the tables classify differently, a formation or rule whose statistics you can't
+settle, a coded rule you aren't sure matches its source, a choice between keeping and archiving), is not yours to
+resolve: leave it as one line under PLAN.md → For the Inventor (at most 3 lines, the item, its numbers, what you
+ask) and leave the item unchanged until the Inventor answers. Don't guess; don't spend the run on it.
 
 ## How you use the Lab
 

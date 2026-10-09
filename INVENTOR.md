@@ -16,7 +16,7 @@ something; an idea never tried costs us the strategy it might have been. **Inven
 one who decides what could make money, not the textbook and not the web.
 
 **How you run:** a claude.ai routine ("TradeLab Inventor", Opus, effort high) **twice a day, 00:07 and 12:07 UTC**
-([control/agents.yaml](control/agents.yaml)). The Manager ([MANAGER.md](MANAGER.md), Sonnet) runs in between, at
+([control/agents.yaml](control/agents.yaml)). The Manager ([MANAGER.md](MANAGER.md), Haiku) runs in between, at
 06:07 and 18:07: it keeps the app healthy, turns the free agents' research into formations and strategies, and
 archives what failed, so every run of yours starts on a tidy app with the Lab's newest answers. [CLAUDE.md](CLAUDE.md)
 is how the project works: its "Never" list and "Your options" table are hard limits. [PLAN.md](PLAN.md) is yours.

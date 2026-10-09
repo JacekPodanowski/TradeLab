@@ -5,7 +5,7 @@ TradeLab exists to **make profit**: it finds the trading strategies that make th
 **Names:** the **Trader** is the small, deployable trading bot (24/7, this PC now, a VPS later). The **Lab** is the local PC: history, analysis, research, backfill. Use these names everywhere.
 
 **Who works here:**
-- **The Manager** (Sonnet, a claude.ai routine at 06:07 and 18:07 UTC): keeps the app healthy and the research flowing: the owner's findings, health, the free agents' research turned into formations and strategies, archiving what failed, the knowledge tests, small TODO tasks. **[MANAGER.md](MANAGER.md)**.
+- **The Manager** (Haiku, a claude.ai routine at 06:07 and 18:07 UTC): keeps the app healthy and the research flowing: the owner's findings, health, the free agents' research turned into formations and strategies, archiving what failed, the knowledge tests, small TODO tasks. **[MANAGER.md](MANAGER.md)**.
 - **The Inventor** (Opus, a claude.ai routine at 00:07 and 12:07 UTC; owner, 2026-10-06): invents strategies nobody publishes, from our own data and tools, and develops the app as far as its inventions need. **[INVENTOR.md](INVENTOR.md)**; its plan: [PLAN.md](PLAN.md). Neither does the other's work: they hand over through PLAN.md (For the Inventor, For the Manager).
 - **Sessions with the owner:** do the owner's task.
 - **The local agent:** the tasks that need the PC, Docker or the Trader (TODO.md → Local agent).
@@ -20,7 +20,6 @@ TradeLab exists to **make profit**: it finds the trading strategies that make th
 - Conclude anything from fewer than 100 trades, from the 6-month holdout, or from your own arithmetic on raw trades. Read the analyzer's numbers.
 - Commit anything before the tests of what you changed pass (plus `tradelab validate` for strategy changes; the full suite only when needed: Rules of work 10).
 - Report a task to the owner by its id alone: always its title first (Start of every session, 4).
-- Commit or push in a session with the owner unless asked. (The Manager's and the Inventor's routines commit and push to `main` themselves.)
 - Draft, read, file or send partner messages unless the owner asks (task D).
 
 ## Start of every session
@@ -216,5 +215,7 @@ tradelab trader status · research status · research backfill · git status
 7. **Report honestly:** what you verified, what you couldn't, and what's still open.
 8. **TODO.md is the map of the app's current state** (with IDEAS.md and README's Plan). Whenever you spot a line that is already done or different from what it says (a finished task still open, a "next" that happened, a step, branch or file that changed), correct it right away, in the same commit as your work. Never leave a stale line for later.
 9. **A cloud session merges its work into `main` when it's done.** A cloud session (claude.ai/code) works on its own branch; when the work is finished and its tests pass (rule 10), it merges the branch into `main` and pushes `main`, so the local agent and the Lab run it from there: the Lab pulls `main` within minutes and its workers restart on new code by themselves; `results/LAB.md` shows which commit each Lab worker runs ([GITHUB.md §5](docs/GITHUB.md#5-cloud-sessions-and-the-lab): how a cloud session and the Lab talk). Local tasks say "on `main`", never a cloud branch.
+
+**Any agent may push to `main` itself** (owner, 2026-10-09; the Manager's and the Inventor's routines always do): a session with the owner, a local agent or a cloud session pushes its own finished work once it works: its tests pass (rule 10; `tradelab validate` for strategy files; the draft check for a new draft), the push is a fast-forward of the newest `main` (Start of every session, 0). Never push untested code, never force-push, and never commit the Lab's or another agent's uncommitted files. Partner messages stay under task D.
 10. **Tests: targeted first, the full suite only when it's really needed.** The full suite takes minutes and a lot of CPU. While you work and before each commit, run the test groups of what you changed (`pytest -q tests/unit/test_<area>.py …`; find them with `grep -rl <module> tests`), plus `tradelab validate` for strategy changes. Run the full suite (`pytest -q`) only when it's needed: once before merging into `main` when you changed shared or foundation code (engine, backtest, execution, broker, evidence, sync, cli), when a targeted run fails in a way that may reach other parts, or when a task asks for it. Docs, TODO.md and IDEAS.md changes need no tests. CI runs the full suite on every push of code to `main` anyway.
 11. **Knowledge is testable** ([knowledge/README.md](knowledge/README.md)): every rule in `knowledge/` names the formation or strategy that tests it (or "test being built", with a PLAN.md item). `knowledge/compendium.md`'s Proven holds only what our own tests proved after costs; what failed is one line in `knowledge/failed.md`. `tradelab knowledge check` shows what must move.

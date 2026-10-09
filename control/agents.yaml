@@ -9,7 +9,7 @@ credits:
 paid_usd_per_month: 0              # no API key, no purchased credits: stay inside the subscription
 
 manager:                           # keeps the app healthy and the research flowing (MANAGER.md; owner, 2026-10-06)
-  model: sonnet                    # Claude Sonnet (currently Sonnet 5.5)
+  model: haiku                     # Claude Haiku (currently Haiku 5.5)
   effort: high                     # high for its first runs, then medium once it handles the research well (owner, 2026-10-06)
   routine: "7 6,18 * * *"          # a claude.ai routine at 06:07 and 18:07 UTC, between the Inventor's runs
   routine_name: "TradeLab Manager" # https://claude.ai/code/routines/trig_01KPfqSEA7LeR4iY9ygXKjsy (effort: set on the routine page)
