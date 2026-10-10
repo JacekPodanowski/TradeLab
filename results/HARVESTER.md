@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** running `explore-20261010-2121` since 2026-10-10T21:22:24Z
+**Agent:** idle
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -13,11 +13,11 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `fx-majors-h4-d1-published-rules` | result in research/inbox/free/fx-majors-h4-d1-published-rules.md (2026-10-10) · 23 searches of about 12 |
 | `bitcoin-ethereum-h1-h4-published-rules` | result in research/inbox/free/bitcoin-ethereum-h1-h4-published-rules.md (2026-10-10) · 5 searches of about 10 |
 | `oil-xtiusd-published-rules` | result in research/inbox/free/oil-xtiusd-published-rules.md (2026-10-10) · 3 searches of about 10 |
-| `explore-20261009-2234` | result in research/inbox/free/explore-20261009-2234.md (2026-10-10) · 15 searches of about 15 |
 | `explore-20261010-2029` | result in research/inbox/free/explore-20261010-2029.md (2026-10-10) · 9 searches of about 15 |
 | `explore-20261010-2050` | result in research/inbox/free/explore-20261010-2050.md (2026-10-10) · 16 searches of about 15 |
 | `explore-20261010-2109` | result in research/inbox/free/explore-20261010-2109.md (2026-10-10) · 23 searches of about 15 |
-| `explore-20261010-2121` | running |
+| `explore-20261010-2121` | result in research/inbox/free/explore-20261010-2121.md (2026-10-10) · 15 searches of about 15 |
+| `explore-20261010-2132` | result in research/inbox/free/explore-20261010-2132.md (2026-10-10) · 16 searches of about 15 |
 
 ## Imports
 
@@ -25,7 +25,9 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-10-10 | `formations/gold_ema_vwap_pullback.yaml` | explore-20261010-2109#2 | testing |
+| 2026-10-10 | `formations/opening_gap_continuation.yaml` | explore-20261010-2132#2 | testing |
+| 2026-10-10 | `strategies/btc_asian_sweep_reclaim/v1.tsf.yaml` | explore-20261010-2121#1 | testing |
+| 2026-10-10 | `gold_ema_vwap_pullback` |  | archived: rejected; 5,367 events; excess +0.01 R; as a trade -0.17R after costs on 6,348 |
 | 2026-10-10 | `williams_vix_fix_capitulation` | explore-20261010-2109#1 | duplicate: dropped before: the same claim as atr_spike_mean_reversion (fear spike then boun |
 | 2026-10-10 | `xauusd_stoch_extreme_reversion` |  | archived: superseded by xauusd_stoch_extreme_reversion_wide (the same claim on more data:  |
 | 2026-10-10 | `xagusd_london_momentum_atr` | explore-20261010-2050#1 | archived: 3Y -0.46R/tr ±0.07 on 739: loses now, the interval is below 0 |
@@ -43,5 +45,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-10 | `xagusd_three_low_macd_reversal` |  | archived: rejected; 4,170 events; excess +0.01 R; as a trade -0.40R after costs on 5,463 |
 | 2026-10-10 | `xauusd_xagusd_ema_rsi` | tv-xagusd-xauusd-h1-strategy-scripts#3 | archived: 3Y +0.013R/tr on 360 (not above +0.02: no edge now), 10Y -160.8R (-0.14R/tr) on  |
 | 2026-10-10 | `xauusd_propfirm_mr` | tv-xagusd-xauusd-h1-strategy-scripts#2 | archived: 10Y -0.130R/tr on 114 (not above +0.02: no edge now), 10Y -14.8R (-0.13R/tr) on  |
-| 2026-10-10 | `strategies/golden_master/v1.tsf.yaml` | tv-xagusd-xauusd-h1-strategy-scripts#1 | testing |
-| 2026-10-09 | `strategies/nas100_monday_ny_long/v1.tsf.yaml` | explore-20261009-2120#3 | testing |

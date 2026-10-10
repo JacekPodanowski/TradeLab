@@ -30,6 +30,7 @@ families:
   crypto_donchian_trend: {enabled: false}   # harvested bitcoin-ethereum-h1-h4-published-rules#2 2026-10-10
   xtiusd_seasonal_driving_long: {enabled: false}   # harvested oil-xtiusd-published-rules#1 2026-10-10
   xtiusd_ma_cross_long: {enabled: false}   # harvested oil-xtiusd-published-rules#3 2026-10-10
+  btc_asian_sweep_reclaim: {enabled: false}   # harvested explore-20261010-2121#1 2026-10-10
 
 # Example of later entries written by the Manager:
 #  london_breakout: {enabled: true, pin: [v3], prune: [v2, v5], note: "v3 best E after costs"}

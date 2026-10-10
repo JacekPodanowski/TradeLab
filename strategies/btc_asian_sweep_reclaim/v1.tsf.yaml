@@ -1,0 +1,102 @@
+# Harvested from explore-20261010-2121#1 by the free research agents (2026-10-10); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: btc_asian_sweep_reclaim
+  version: 1
+  name: BTC Asian-sweep reclaim (colindayer BTC Sweep)
+  author: webharvester
+  created: '2026-10-10'
+  scope:
+    type: general
+  description: '[GENERAL] BTCUSD only. Take the Asian-session range 00:00-08:00 UTC (high/low). Between 08:00 and 16:00 UTC,
+    when price wicks below the range low and closes back above it while EMA50 > EMA200, go long (a stop-run reversal). Stop
+    -2.5%, target 3:1 R, one trade a day. Source: colindayer/nas100-trader, vault/03-Validated-Strategies/BTC Sweep.md (stop_pct:
+    0.025, rr: 3.0, sharpe: 0.67, status: PARTIAL).
+
+    '
+  tags:
+  - reversal
+  - sweep
+  - session
+  - btc
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261010-2121#1
+market:
+  symbols:
+  - BTCUSD
+  timeframes:
+  - M15
+  - H1
+  context_timeframes:
+  - H4
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  - sat
+  - sun
+  entry_windows:
+  - - 08:00
+    - '16:00'
+  flatten:
+    before_weekend: false
+  max_hold: 24h
+params:
+  ema_fast: 50
+  ema_slow: 200
+  sl_pct: 2.5
+  tp_r: 3.0
+indicators:
+  ema_fast:
+    fn: ema
+    length: $ema_fast
+  ema_slow:
+    fn: ema
+    length: $ema_slow
+  atr:
+    fn: atr
+    length: 14
+  asia:
+    fn: session_range
+    start: 00:00
+    end: 08:00
+filters:
+- name: uptrend
+  when: ema_fast > ema_slow
+open:
+  long:
+    trigger: low < asia.low and close > asia.low
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    pct: $sl_pct
+  take_profit:
+    r: $tp_r
+evolution:
+  tune:
+    sl_pct:
+      role: stop
+    tp_r:
+      role: target
+    ema_fast:
+      role: filter
+      choices:
+      - 20
+      - 50
+    ema_slow:
+      role: filter
+      choices:
+      - 100
+      - 200
+risk:
+  size: default

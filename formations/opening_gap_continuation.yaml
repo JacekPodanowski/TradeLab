@@ -1,0 +1,49 @@
+# Harvested from explore-20261010-2132#2 by the free research agents (2026-10-10); imported untested (T-64).
+formation: '1'
+id: opening_gap_continuation
+name: Large opening gap continues (gap-and-go)
+kind: continuation
+source:
+  type: practitioner
+  ref: 'NexusFi Academy, Gap Trading in Futures: Reading the Opening Print and Trading What Happens Next'
+  link: https://nexusfi.com/a/strategies/gap-trading-futures
+  summary: 'Futures traders: over the opening range, small ES gaps (<2 pt) fill >90% of the time, but gaps 20-30 pt fill only
+    ~31% and >30 pt under 20%. Gaps larger than one 14-day ATR "almost never fill same-session". So a gap that is large relative
+    to ATR should continue, not fade.
+
+    '
+  harvest: explore-20261010-2132#2
+description: 'The first bar of the cash session opens beyond the prior session''s close by more than gap_pct of price and
+  closes further in the gap direction. The claim tested here is the continuation side only: a large opening gap keeps going
+  in the gap direction over the following bars.
+
+  '
+market:
+  symbols:
+  - NAS100
+  - US500
+  - GER40
+  timeframes:
+  - M5
+  - M15
+session:
+  timezone: America/New_York
+  windows:
+  - - 09:30
+    - 09:35
+params:
+  gap_pct: 0.006
+indicators:
+  pd:
+    fn: prev_day
+  atr:
+    fn: atr
+    length: 14
+detect:
+  long: open > pd.close * (1 + $gap_pct) and close > open
+  short: open < pd.close * (1 - $gap_pct) and close < open
+claim:
+  horizon_bars: 24
+  direction: with
+  move_atr: 1.5
+status: testing
