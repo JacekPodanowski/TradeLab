@@ -1,10 +1,11 @@
-# BACKFILL  2026-10-10 19:32 UTC
-cells 444: done 444
+# BACKFILL  2026-10-10 20:08 UTC
+cells 448: done 448
 engine: ready
 read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge shows only when the interval stays above 0; ! = data warning (below); 5Y/10Y run first where 3Y is promising or 1Y or 3Y is positive, the other tracks last in the Lab's free time (held = waiting for 3Y, or for its symbol's history to finish downloading); stale = done under an older cost model, running again under costs v3
 
 | strategy | 1Y | 3Y | 5Y | 10Y |
 |---|---|---|---|---|
+| crypto_donchian_trend@v1 | +7.7R 16tr (+0.48R/tr ±1.18) n<100 | +33.4R 45tr (+0.74R/tr ±0.79) n<100 | +51.1R 69tr (+0.74R/tr ±0.59) n<100 | +73.7R 119tr (+0.62R/tr ±0.46) ! |
 | ema200_adx_gold_cross@v1 | +5.4R 262tr (+0.02R/tr ±0.20) | +100.5R 782tr (+0.13R/tr ±0.12) | +62.2R 1259tr (+0.05R/tr ±0.09) | -155.8R 2515tr (-0.06R/tr ±0.06) |
 | fx_ema_cross_daily_trend@v1 | +0.6R 106tr (+0.01R/tr ±0.26) | +13.0R 319tr (+0.04R/tr ±0.14) | +20.3R 446tr (+0.05R/tr ±0.11) | -18.6R 981tr (-0.02R/tr ±0.07) |
 | ger40_orb@v1 | +30.4R 164tr (+0.19R/tr ±0.32) | +15.9R 472tr (+0.03R/tr ±0.17) | -16.4R 785tr (-0.02R/tr ±0.13) | -34.1R 1522tr (-0.02R/tr ±0.09) |
@@ -39,8 +40,9 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | xauusd_h4_donchian@v1 | +27.1R 39tr (+0.70R/tr ±0.38) n<100 | +52.3R 103tr (+0.51R/tr ±0.24) | +49.5R 156tr (+0.32R/tr ±0.19) | +40.7R 291tr (+0.14R/tr ±0.14) |
 | xauusd_h4_donchian@v2 | +16.2R 25tr (+0.65R/tr ±0.50) n<100 | +31.3R 77tr (+0.41R/tr ±0.28) n<100 | +29.7R 116tr (+0.26R/tr ±0.22) | +26.7R 218tr (+0.12R/tr ±0.16) |
 | xauusd_h4_donchian@v3 | +21.5R 24tr (+0.89R/tr ±0.73) n<100 | +36.6R 72tr (+0.51R/tr ±0.42) n<100 | +23.7R 118tr (+0.20R/tr ±0.29) | +33.6R 224tr (+0.15R/tr ±0.22) |
-| xauusd_propfirm_mr@v1 | +0.5R 10tr (+0.05R/tr ±0.53) n<100 | +7.1R 37tr (+0.19R/tr ±0.33) n<100 | -0.5R 51tr (-0.01R/tr ±0.27) n<100 | -14.8R 114tr (-0.13R/tr ±0.15) |
-| xauusd_xagusd_ema_rsi@v1 | +21.6R 121tr (+0.18R/tr ±0.21) | +4.7R 360tr (+0.01R/tr ±0.12) | -26.3R 605tr (-0.04R/tr ±0.09) | -160.8R 1169tr (-0.14R/tr ±0.06) |
+| xtiusd_ma_cross_long@v1 | +6.3R 2tr (+3.17R/tr ±7.28) n<100 | +1.5R 6tr (+0.25R/tr ±2.42) n<100 | +5.0R 10tr (+0.50R/tr ±1.81) n<100 | -0.4R 12tr (-0.03R/tr ±1.31) n<100 ! |
+| xtiusd_seasonal_driving_long@v1 | +1.5R 3tr (+0.49R/tr ±2.47) n<100 | -0.1R 6tr (-0.02R/tr ±1.31) n<100 | +3.9R 8tr (+0.48R/tr ±1.47) n<100 | +6.7R 17tr (+0.40R/tr ±1.12) n<100 ! |
+| xtiusd_session_open_momentum@v1 | -176.3R 764tr (-0.23R/tr ±0.06) | -412.4R 2305tr (-0.18R/tr ±0.03) | -538.0R 3847tr (-0.14R/tr ±0.03) | -1101.1R 6614tr (-0.17R/tr ±0.02) ! |
 
 ## Costs: the old cost model next to v3
 Per period: the cells measured under an older cost model (`costs_v` in brackets): their pooled mean R per trade and trades then, and the same cells under costs v3 (`k/m` = redone of them; 5Y/10Y cells the new 3Y result finds not promising run again last, in the Lab's free time).
@@ -83,6 +85,8 @@ Newly last in the queue:
 - w52wh_long@v1|NAS100|H4: 3Y -0.104R/tr n=29 → -0.106R/tr n=29
 
 Data warnings (months without bars or thin ones):
+- crypto_donchian_trend@v1|BTCUSD|H4|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
+- crypto_donchian_trend@v1|ETHUSD|H4|10Y: 17 of 120 months without bars (2016-04 .. 2017-08); 2 thin months (2017-09, 2018-10)
 - supertrend_ema200_trend@v1|BTCUSD|H1|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
 - supertrend_ema200_trend@v1|BTCUSD|H4|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
 - supertrend_ema200_trend@v2|BTCUSD|H1|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
@@ -100,3 +104,6 @@ Data warnings (months without bars or thin ones):
 - tsmom_12m@v2|ETHUSD|H4|10Y: 17 of 120 months without bars (2016-04 .. 2017-08); 2 thin months (2017-09, 2018-10)
 - tsmom_12m@v3|BTCUSD|H4|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
 - tsmom_12m@v3|XTIUSD|H4|10Y: 15 of 120 months without bars (2016-04 .. 2017-06); 1 thin months (2017-07)
+- xtiusd_ma_cross_long@v1|XTIUSD|H4|10Y: 15 of 120 months without bars (2016-04 .. 2017-06); 1 thin months (2017-07)
+- xtiusd_seasonal_driving_long@v1|XTIUSD|H4|10Y: 15 of 120 months without bars (2016-04 .. 2017-06); 1 thin months (2017-07)
+- xtiusd_session_open_momentum@v1|XTIUSD|H1|10Y: 15 of 120 months without bars (2016-04 .. 2017-06); 1 thin months (2017-07)

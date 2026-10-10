@@ -1,0 +1,87 @@
+# Harvested from oil-xtiusd-published-rules#2 by the free research agents (2026-10-10); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: xtiusd_session_open_momentum
+  version: 1
+  name: WTI session-open momentum versus the prior session close
+  author: webharvester
+  created: '2026-10-10'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XTIUSD. At the open of each trading session (Asian 00:00, London 08:00, US 13:00 UTC)
+    trade in the direction of the move since the same session''s close the day before (a fixed 16-hour lookback; here close[16]
+    on H1). Long if the open is above that reference, short if below. Stop 0.5% from entry, take profit 0.5%. Source: JuliusScheuerer,
+    "tsmom-backtest" (ASIM, Univ. Cologne), session-aware Time-Series Momentum backtested on WTI minute data 2020-01-02..2024-11-01.
+    The source also re-enters the same direction up to 3 times after a stop with targets 0.5%/1.0%/1.5% and exits at session
+    end; this file codes only the first, because the engine has no same-direction scaling re-entry. It reports a 0.5%/1.0%
+    fee charged on risk; our engine charges the real XTIUSD round trip instead.
+
+    '
+  tags:
+  - momentum
+  - session
+  - intraday
+  - energy
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: oil-xtiusd-published-rules#2
+market:
+  symbols:
+  - XTIUSD
+  timeframes:
+  - H1
+  context_timeframes: []
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - 00:15
+  - - 08:00
+    - 08:15
+  - - '13:00'
+    - '13:15'
+  flatten:
+    before_weekend: false
+  max_hold: 8h
+params:
+  sl_pct: 0.5
+  tp_pct: 0.5
+  ref_bars: 16
+open:
+  long:
+    trigger: close > close[$ref_bars]
+    order:
+      type: market
+  short:
+    trigger: close < close[$ref_bars]
+    order:
+      type: market
+  max_per_day: 3
+  one_position: false
+close:
+  stop_loss:
+    pct: $sl_pct
+  take_profit:
+    pct: $tp_pct
+evolution:
+  tune:
+    sl_pct:
+      role: stop
+    tp_pct:
+      role: exit
+    ref_bars:
+      role: entry
+      choices:
+      - 8
+      - 16
+      - 24
+risk:
+  size: default

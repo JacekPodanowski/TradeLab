@@ -9,6 +9,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 
 | family | key | at | outcome | hours | backtests | from cells | why |
 |---|---|---|---|---|---|---|---|
+| crypto_donchian_trend | crypto_donchian_trend@v1 · costs_v3 · climb1 | 2026-10-10T20:06 | refused | 0.00 | 2 | 0 | the base on train: 75 trades < 100 |
 | d1_breakout_55_h4 | d1_breakout_55_h4@v1 · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 | 2026-10-07T12:32 | error | 0.01 | 9 | 0 | TraderError: HTTP 503: BLOCKED_PAYLOAD_TYPE: You are being rate limited |
 | donchian_trend | donchian_trend@v1 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T13:00 | refused | 0.29 | 98 | 0 | no finding: best -XTIUSD (symbol): d +0.07R < 0.10 p=0.00164 (52 tried in the family) |
 | donchian_trend>BTCUSD | donchian_trend@v1>BTCUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T16:46 | refused | 0.12 | 32 | 0 | no finding: best adx_min 18→16: d +0.02R < 0.10 p=0.0975 (72 tried in the family) |
@@ -76,8 +77,6 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 
 ## Last 30 events
 
-- 2026-10-09T19:56 SEARCH xauusd_h4_breakout_ema variant=xauusd_h4_breakout_ema@v1 search=C-0143: climb (10Y +32.6R on 325): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
-- 2026-10-09T19:56 REFUSED xauusd_h4_breakout_ema variant=xauusd_h4_breakout_ema@v1 search=C-0143: no evolution: no step better on train, at full and half steps
 - 2026-10-09T19:56 SEARCH w52wh_long variant=w52wh_long@v1 search=C-0144: climb (10Y +18.9R on 227): train 2016-04-01..2023-04-01, check ..2026-04-01, 3 tracks
 - 2026-10-09T19:58 REFUSED w52wh_long variant=w52wh_long@v1 search=C-0144: no evolution: no step better on train, at full and half steps
 - 2026-10-09T19:58 SEARCH opening_range_breakout variant=opening_range_breakout@v1 search=C-0145: climb (3Y +94.2R on 4594, 5Y +530.1R on 7651): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
@@ -106,3 +105,5 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 - 2026-10-10T11:14 REFUSED xauusd_h4_donchian variant=xauusd_h4_donchian@v3 search=C-0156: no evolution: no step better on train, at full and half steps
 - 2026-10-10T19:36 SEARCH golden_master variant=golden_master@v1 search=C-0157: climb (10Y +26.3R on 429): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
 - 2026-10-10T19:37 REFUSED golden_master variant=golden_master@v1 search=C-0157: no evolution: no step better on train, at full and half steps
+- 2026-10-10T20:06 SEARCH crypto_donchian_trend variant=crypto_donchian_trend@v1 search=C-0158: climb (10Y +73.7R on 119): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
+- 2026-10-10T20:06 REFUSED crypto_donchian_trend variant=crypto_donchian_trend@v1 search=C-0158: the base on train: 75 trades < 100

@@ -1,0 +1,98 @@
+# Harvested from oil-xtiusd-published-rules#3 by the free research agents (2026-10-10); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: xtiusd_ma_cross_long
+  version: 1
+  name: WTI moving-average crossover trend, long only
+  author: webharvester
+  created: '2026-10-10'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XTIUSD. Daily simple-moving-average trend. Enter long when the fast SMA crosses above
+    the slow SMA; go flat when it crosses back below. Source: ryan-deeny, "momentum-backtest" (WTI CL=F, MA(20/50) long-only,
+    5 years 2021-2026): +12.3% total vs buy&hold +37.8%, Sharpe 0.24, max drawdown -51.7%, 13 trades, and two of three walk-forward
+    periods negative (Sharpe -0.46, -0.22, +0.84). Corroborating net-of-cost result: sakshamar20 "systematic-crude-oil-walkforward"
+    finds a fixed moving-average family (5,20 / 10,50 / 20,100 / 50,200 crossovers) net of 1.5 bps at Sharpe about 0.6, while
+    picking the recent winner walk-forward does not help (Sharpe -0.07). Daily signals are read as D1 context and executed
+    on H4. A catastrophe ATR stop is added (the source has none).
+
+    '
+  tags:
+  - trend
+  - ma-crossover
+  - long-only
+  - energy
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: oil-xtiusd-published-rules#3
+market:
+  symbols:
+  - XTIUSD
+  timeframes:
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 8760h
+params:
+  fast: 20
+  slow: 50
+  sl_atr: 8.0
+indicators:
+  fast:
+    fn: sma
+    length: $fast
+    tf: D1
+  slow:
+    fn: sma
+    length: $slow
+    tf: D1
+  atr:
+    fn: atr
+    length: 14
+open:
+  long:
+    trigger: cross_above(fast, slow)
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit:
+    trigger: cross_below(fast, slow)
+evolution:
+  tune:
+    fast:
+      role: entry
+      choices:
+      - 10
+      - 20
+      - 50
+    slow:
+      role: entry
+      choices:
+      - 50
+      - 100
+      - 200
+    sl_atr:
+      role: stop
+  constraints:
+  - slow > fast
+risk:
+  size: default

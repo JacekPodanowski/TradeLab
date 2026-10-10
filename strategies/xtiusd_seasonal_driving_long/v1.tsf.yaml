@@ -1,0 +1,74 @@
+# Harvested from oil-xtiusd-published-rules#1 by the free research agents (2026-10-10); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: xtiusd_seasonal_driving_long
+  version: 1
+  name: Crude oil driving-season seasonal long
+  author: webharvester
+  created: '2026-10-10'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XTIUSD. Long-only calendar hold. Enter long on the first trading day of February and exit
+    at the start of October, so the position is in the market February-September and flat October-January. Source: Arendas,
+    Tkacova & Bukoven (2018), "Seasonal patterns in oil prices and their implications for investors", Journal of International
+    Studies 11(2), 180-192; the paper''s Strategy A (oil February-September, T-bills October-January). WTI monthly futures
+    Mar-1983..Dec-2017: mean monthly return +3.22% March, +3.58% April, +2.77% August, -2.06% October, -2.70% November; Strategy
+    A compounded +4,334.8% vs buy&hold +106.3%. The paper models no costs and no roll. Our file adds an ATR catastrophe stop
+    (the paper has none) and holds on H4 bars with the exit forced by month.
+
+    '
+  tags:
+  - seasonal
+  - calendar
+  - long-only
+  - energy
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: oil-xtiusd-published-rules#1
+market:
+  symbols:
+  - XTIUSD
+  timeframes:
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 8760h
+params:
+  sl_atr: 8.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+open:
+  long:
+    trigger: month_of_year() >= 2 and month_of_year() <= 9
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit:
+    trigger: month_of_year() >= 10
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+risk:
+  size: default

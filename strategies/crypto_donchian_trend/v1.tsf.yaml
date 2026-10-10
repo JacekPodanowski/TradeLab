@@ -1,0 +1,89 @@
+# Harvested from bitcoin-ethereum-h1-h4-published-rules#2 by the free research agents (2026-10-10); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: crypto_donchian_trend
+  version: 1
+  name: Crypto long-only Donchian breakout with Donchian-mid trailing exit
+  author: webharvester
+  created: '2026-10-10'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: BTCUSD, ETHUSD. Long-only. Buy when the close crosses above the n-day Donchian upper band;
+    hold until the close falls below the Donchian mid line (the paper''s ratcheting trailing stop). Zarattini, Pagani & Barbon
+    (2025) "Catching Crypto Trends", SSRN 5209907: a 10bp-cost backtest over Jan 2015-Mar 2025 on a survivorship-free daily
+    panel gives BTC Sharpe 1.56 / MDD 19% and ETH Sharpe 1.51 / MDD 15%. The paper''s master model is an ensemble of 9 horizons
+    (5-30d best on BTC) plus 25% vol-target sizing; this draft is a single-horizon, fixed-size, H4-executed version, so it
+    is a weaker cousin.
+
+    '
+  tags:
+  - trend
+  - breakout
+  - donchian
+  - long-only
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: bitcoin-ethereum-h1-h4-published-rules#2
+market:
+  symbols:
+  - BTCUSD
+  - ETHUSD
+  timeframes:
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  - sat
+  - sun
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 720h
+params:
+  channel: 20
+  sl_atr: 4.0
+indicators:
+  dc:
+    fn: donchian
+    length: $channel
+    tf: D1
+  atr:
+    fn: atr
+    length: 14
+open:
+  long:
+    trigger: cross_above(close, dc.upper[1])
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit:
+    trigger: cross_below(close, dc.mid[1])
+evolution:
+  tune:
+    channel:
+      role: entry
+      choices:
+      - 5
+      - 10
+      - 20
+      - 30
+      - 60
+    sl_atr:
+      role: stop
+risk:
+  size: default
