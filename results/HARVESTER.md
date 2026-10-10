@@ -8,15 +8,11 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 
 | topic | state |
 |---|---|
-| `quantconnect-strategy-library-fx-gold-indices` | result in research/inbox/free/quantconnect-strategy-library-fx-gold-indices.md (2026-10-07) |
-| `slow-fx-carry-trend-gold-swing-rules` | result in research/inbox/free/slow-fx-carry-trend-gold-swing-rules.md (2026-10-07) |
-| `nasdaq-open-slippage-evidence` | result in research/inbox/free/nasdaq-open-slippage-evidence.md (2026-10-07) |
-| `placebo-and-edge-or-luck-tests-in-practice` | result in research/inbox/free/placebo-and-edge-or-luck-tests-in-practice.md (2026-10-07) |
-| `london-tokyo-open-breakout-fx` | result in research/inbox/free/london-tokyo-open-breakout-fx.md (2026-10-09) · 10 searches of about 10 |
-| `fibonacci-swing-retracement-levels` | result in research/inbox/free/fibonacci-swing-retracement-levels.md (2026-10-09) · 5 searches of about 10 |
-| `volatility-regime-gate-for-breakouts` | result in research/inbox/free/volatility-regime-gate-for-breakouts.md (2026-10-09) · 10 searches of about 10 |
-| `tv-index-opening-range-scripts` | result in research/inbox/free/tv-index-opening-range-scripts.md (2026-10-09) · 25 searches of about 15 |
-| `tv-xauusd-h4-trend-scripts` | result in research/inbox/free/tv-xauusd-h4-trend-scripts.md (2026-10-09) · 16 searches of about 15 |
+| `tv-xagusd-xauusd-h1-strategy-scripts` | queued |
+| `tv-us500-ger40-daily-swing-scripts` | queued |
+| `fx-majors-h4-d1-published-rules` | queued |
+| `bitcoin-ethereum-h1-h4-published-rules` | queued |
+| `oil-xtiusd-published-rules` | queued |
 | `explore-20261009-2020` | result in research/inbox/free/explore-20261009-2020.md (2026-10-09) · 24 searches of about 15 |
 | `explore-20261009-2035` | result in research/inbox/free/explore-20261009-2035.md (2026-10-09) · 10 searches of about 15 |
 | `explore-20261009-2103` | result in research/inbox/free/explore-20261009-2103.md (2026-10-09) · 13 searches of about 15 |

@@ -31,7 +31,26 @@ claim: {horizon: 1d, direction: with, move_atr: 1.0}
 evolution:
   tune:
     tol: {role: entry, min: 0.25, max: 1.0, step: 0.25}
-status: testing
-results: {tested: '2026-10-09', study_v: 4, error: 'EvidenceError: decide.climb_better: unknown method ''climb_better''
-    (known: any, bh, bootstrap_better, ci, drawdown, dsr, effect, flip, floor, folds, halving, mean, neighbours,
-    online_fdr, oos, paired, pbo, ratio, sequential)', report: results/formations/cp_falling_wedge_wide.md}
+status: rejected
+results:
+  tested: '2026-10-10'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 425
+  excess_r: -0.024
+  ci: [-0.105, 0.057]
+  p: 0.62496
+  q: 0.8595
+  hit: 0.487
+  baseline_hit: 0.497
+  backtest:
+    trades: 431
+    e_r: -0.211
+    ci: [-0.286, -0.137]
+    pf: 0.62
+    total_r: -91.1
+    cost_atr: 0.215
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.02 R, 90% CI top +0.06 < 0.1; as a trade -0.21R after costs on 431'
+  report: results/formations/cp_falling_wedge_wide.md

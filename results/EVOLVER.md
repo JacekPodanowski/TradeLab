@@ -1,9 +1,9 @@
-# EVOLVER · 2026-10-09
+# EVOLVER · 2026-10-10
 
 Written by the research worker after each evolver step (T-43), from data/evolver/ (docs/EVOLUTION.md). The chains themselves, round by round: results/EVOLUTIONS.md.
 
 - **waits:** no
-- **climbing:** nothing
+- **climbing:** C-0155 tsmom_12m@v3, stage variants, e0, round 1, since 2026-10-10T11:07, 7 backtests (3 from backfill cells), 21 queued
 
 ## Last search per family
 
@@ -75,7 +75,6 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 
 ## Last 30 events
 
-- 2026-10-09T19:48 SEARCH index_orb variant=index_orb@v2 search=C-0140: climb (10Y +259.9R on 1676): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
 - 2026-10-09T19:50 REFUSED index_orb variant=index_orb@v2 search=C-0140: no evolution: no step better on train, at full and half steps
 - 2026-10-09T19:50 SEARCH supertrend_ema200_trend variant=supertrend_ema200_trend@v2 search=C-0141: climb (10Y +125.7R on 1312): train 2016-04-01..2023-04-01, check ..2026-04-01, 4 tracks
 - 2026-10-09T19:55 NEW supertrend_ema200_trend variant=supertrend_ema200_trend@v4 search=C-0141 change=sl_atr 5.0→3.0 origin=evolver: e4: train +72.8→+124.1R; check +52.7→+98.9R on 471
@@ -105,3 +104,4 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 - 2026-10-09T20:21 REFUSED rsi_trend_pullback variant=rsi_trend_pullback@v1 search=C-0153: no evolution: no step better on train, at full and half steps
 - 2026-10-09T22:41 SEARCH nas100_monday_ny_long variant=nas100_monday_ny_long@v1 search=C-0154: climb (3Y +89.6R on 310, 5Y +134.2R on 514): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
 - 2026-10-09T22:42 REFUSED nas100_monday_ny_long variant=nas100_monday_ny_long@v1 search=C-0154: no evolution: no step better on train, at full and half steps
+- 2026-10-10T11:07 SEARCH tsmom_12m variant=tsmom_12m@v3 search=C-0155: climb (3Y +22.1R on 242, 5Y +34.5R on 407): train 2016-04-01..2023-04-01, check ..2026-04-01, 7 tracks
