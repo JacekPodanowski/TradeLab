@@ -3,7 +3,8 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- strategy **xagusd_london_momentum_atr**: 3Y -0.46R/tr ±0.07 on 739: loses now, the interval is below 0
+- formation **xauusd_stoch_extreme_reversion**: superseded by xauusd_stoch_extreme_reversion_wide (the same claim on more data: rejected); 255 events; excess +0.03 R; as a trade -0.05R after costs on 389
+- formation **xauusd_stoch_extreme_reversion_wide**: rejected; 15,854 events; excess -0.00 R; as a trade -0.18R after costs on 25,864
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-10 · **xtiusd_session_open_momentum** · 3Y -0.18R/tr ±0.03 on 2305: loses now, the interval is below 0
@@ -52,6 +53,8 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-10-03 · **intraday_momentum** · 3Y -0.08R/tr ±0.04 on 1599 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02)
 - strategy: 2026-10-03 · **ema_pullback** · 3Y -0.10R/tr ±0.02 on 9612 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02)
 - strategy: 2026-10-03 · **donchian_trend** · 3Y -0.05R/tr ±0.04 on 4683 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02)
+- formation: 2026-10-10 · **xauusd_stoch_extreme_reversion_wide** · rejected; 15,854 events; excess -0.00 R; as a trade -0.18R after costs on 25,864
+- formation: 2026-10-10 · **xauusd_stoch_extreme_reversion** · superseded by xauusd_stoch_extreme_reversion_wide (the same claim on more data: rejected); 255 events; excess +0.03 R; as a trade -0.05R after costs on 389
 - formation: 2026-10-10 · **xauusd_hour_0500_drift** · rejected; 2,580 events; excess +0.00 R; as a trade -0.07R after costs on 2,580
 - formation: 2026-10-10 · **xagusd_three_low_macd_reversal** · rejected; 4,170 events; excess +0.01 R; as a trade -0.40R after costs on 5,463
 - formation: 2026-10-10 · **ibs_daily_oversold_uptrend** · rejected; 475 events; excess -0.06 R; as a trade -0.08R after costs on 616

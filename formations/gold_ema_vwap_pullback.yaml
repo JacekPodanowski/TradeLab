@@ -1,0 +1,76 @@
+# Harvested from explore-20261010-2109#2 by the free research agents (2026-10-10); imported untested (T-64).
+formation: '1'
+id: gold_ema_vwap_pullback
+name: Gold pullback to the 50-EMA on the right side of VWAP
+kind: continuation
+source:
+  type: paper
+  ref: Amaanullah Bhatti, A Regime-Filtered Intraday Trading Framework for Gold (SSRN 6650958)
+  link: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6650958
+  summary: 'In an EMA-200 regime, a pullback to the 50-EMA that rejects and closes back beyond it, while price sits on the
+    correct side of session VWAP, is said to continue in the regime''s direction. 247 XAUUSD M15 trades in 2024: 45.3% WR,
+    +0.414R mean, PF 1.76 (in-sample).
+
+    '
+  harvest: explore-20261010-2109#2
+description: 'Long: close above the 200-EMA (bull regime), price pulls back so the bar''s low touches the 50-EMA, closes back
+  above the 50-EMA, and close is above session VWAP. Short: mirror under the 200-EMA, rejection off the 50-EMA from below,
+  close below VWAP. Claims a continuation toward the regime. Note: revisits the failed vwap_reversion / ema_pullback family;
+  the difference is that VWAP here is only a side filter and the entry is a fresh regime pullback, not a move back to a mean.
+
+  '
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - M15
+session:
+  timezone: UTC
+  windows:
+  - - 00:00
+    - '23:59'
+params:
+  ema_fast: 50
+  ema_slow: 200
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  ema50:
+    fn: ema
+    length: $ema_fast
+  ema200:
+    fn: ema
+    length: $ema_slow
+  vwap:
+    fn: vwap
+detect:
+  long: close > ema200 and low <= ema50 and close[1] > ema50[1] and close > ema50 and close > vwap.value
+  short: close < ema200 and high >= ema50 and close[1] < ema50[1] and close < ema50 and close < vwap.value
+claim:
+  horizon_bars: 5
+  direction: with
+  move_atr: 1.0
+status: rejected
+results:
+  tested: '2026-10-10'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 5367
+  excess_r: 0.008
+  ci: [-0.013, 0.028]
+  p: 0.53985
+  q: 0.8583
+  hit: 0.413
+  baseline_hit: 0.403
+  backtest:
+    trades: 6348
+    e_r: -0.169
+    ci: [-0.188, -0.15]
+    pf: 0.67
+    total_r: -1071.6
+    cost_atr: 0.201
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.01 R, 90% CI top +0.03 < 0.1; as a trade -0.17R after costs on 6348'
+  report: results/formations/gold_ema_vwap_pullback.md

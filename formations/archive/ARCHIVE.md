@@ -125,3 +125,5 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-10 · **ibs_daily_oversold_uptrend** · rejected; 475 events; excess -0.06 R; as a trade -0.08R after costs on 616
 - 2026-10-10 · **eurusd_hour_0200_drift** · rejected; 2,591 events; excess +0.00 R; as a trade -0.06R after costs on 2,591
 - 2026-10-10 · **xauusd_hour_0500_drift** · rejected; 2,580 events; excess +0.00 R; as a trade -0.07R after costs on 2,580
+- 2026-10-10 · **xauusd_stoch_extreme_reversion** · superseded by xauusd_stoch_extreme_reversion_wide (the same claim on more data: rejected); 255 events; excess +0.03 R; as a trade -0.05R after costs on 389
+- 2026-10-10 · **xauusd_stoch_extreme_reversion_wide** · rejected; 15,854 events; excess -0.00 R; as a trade -0.18R after costs on 25,864
