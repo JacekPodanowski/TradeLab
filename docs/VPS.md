@@ -11,7 +11,7 @@ settings and the step-by-step move.
 |---|---|---|
 | 1 | **VPS mode**: one compose file, `LAB_MODE=local\|vps` in `.env`; cores, RAM and disk limits from `.env`; the Trader in the Lab's compose file on the VPS; autodeploy and watchdog by cron; the move (bars, database, state, token) | **done** (T-87) |
 | 2 | **The PC helps**: the VPS coordinator leases tasks to the PC helper over a private link; automatic back-off while the owner uses the PC; a **Full power** button (all cores for 1-12 h, the opposite of Sleep); a separate time estimate per machine ("PC + VPS" and "VPS only") | TODO T-88 |
-| 3 | **One panel, on the PC only**: the panel reads the VPS through a small token-protected `lab-api`; a **VPS page** (CPU, RAM, disk of the whole VPS and of each TradeLab container, 7 days of history, start/stop) | TODO T-89 |
+| 3 | **One panel, on the PC only**: the panel reads the VPS through a small token-protected `lab-api`; the VPS's resources and limits are in the separate VPS Manager app (Sprzety/VPS), linked from the panel | TODO T-89 |
 | 4 | **Cloud-only management**: `control/ops/<id>.yaml` runs allowlisted checks on the VPS (tests in the container, status, log tails) with the answer in `results/ops/<id>.md`; HEALTH carries disk, RAM and restarts; no more Local agent tasks | TODO T-90 |
 
 **Why the PC helps instead of taking over.** The research service already has one coordinator (the planners, the
