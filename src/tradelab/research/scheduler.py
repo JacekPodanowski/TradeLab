@@ -22,7 +22,7 @@
   (data/research/checkpoints/) and the task resumes there when research wakes. A task that doesn't stop within
   CANCEL_GRACE_S is killed. Then the worker processes end: a sleeping Lab holds no research memory and no CPU.
   Each core keeps showing the task it stopped (`stopped`: the panel greys it with a zzz). A worker that dies (out
-  of memory) is started again and its task goes back to its queue.
+  of memory) is started again and its task goes back to its queue; after MAX_DEATHS it is recorded as an error.
 - **Tasks left** (`status()["left"]`): every planner counts its whole queue (`left`, `left_work` in years of data,
   Task.weight); the scheduler learns each lane's seconds per year of data from the tasks that end (`rates`, carried
   over a restart by research/worker.py) and estimates when everything queued now is done on all the cores. The
@@ -47,6 +47,8 @@ log = logging.getLogger("tradelab.research")
 UTC = timezone.utc
 CANCEL_GRACE_S = 600           # a stopped task that hasn't saved its place by then is killed with its worker (a
                                # formation test whose FDR trial is recorded finishes its mini-backtests first)
+MAX_DEATHS = 3                 # a task whose worker died this often (out of memory) is recorded as an error, not queued
+                               # again: a task too big for LAB_RAM_MB would otherwise loop forever (VPS, 2026-10-10)
 RATE_KEEP = 0.8                # a lane's seconds per weight: this much of the old value, the rest from the new task
 ACTIVE_REFRESH_S = 60          # a planner with work looks at its queue again at least this often
 IDLE_REFRESH_S = 300           # a planner with nothing to do looks again after this (owner, 2026-10-06: 5 minutes)
@@ -244,6 +246,7 @@ class Scheduler:
         self.last_result: dict | None = None
         self.lane_result: dict[str, dict] = {}
         self.rates: dict[str, float] = {}                    # lane -> seconds per weight (Task.weight), learned
+        self.deaths: dict[tuple[str, str], int] = {}          # (lane, key) -> its workers that died, since the start
 
     # ---------------- what is running ----------------
     def running(self) -> list[Slot]:
@@ -377,6 +380,22 @@ class Scheduler:
             slot.stopped = {"title": task.title, "lane": task.lane, "kind": task.kind, "progress": None,
                             "saved": False, "at": now_iso()}
 
+    def _give_up(self, slot: Slot, why: str) -> None:
+        """The task is recorded as an error with why, so its lane moves on instead of trying it again."""
+        task = slot.task
+        log.warning("research core %d: %s %s gives up (%s)", slot.n, task.lane, task.title, why)
+        self._free(slot)
+        self.deaths.pop((task.lane, task.key), None)
+        try:
+            said = self.planners[task.lane].done(task, "error", why, 0.0)
+        except Exception as e:                                 # noqa: BLE001  a broken record never stops the cores
+            log.exception("research %s: recording %s failed", task.lane, task.key)
+            said = f"failed to record: {type(e).__name__}: {e}"[:300]
+        self.last_result = self.lane_result[task.lane] = {
+            "kind": task.kind, "lane": task.lane, "id": task.key, "title": task.title, "result": said or why,
+            "at": now_iso(), "seconds": 0.0}
+        self.dirty.add(task.lane)
+
     def _free(self, slot: Slot) -> None:
         slot.last_progress = slot.progress
         slot.task, slot.progress, slot.helping, slot.started_at = None, None, False, ""
@@ -387,7 +406,13 @@ class Scheduler:
             if self.ex.alive(s.n):
                 continue
             if s.task is not None:
-                self._requeue(s, "its worker died (out of memory?)")
+                k = (s.task.lane, s.task.key)
+                self.deaths[k] = self.deaths.get(k, 0) + 1
+                if self.deaths[k] >= MAX_DEATHS:
+                    self._give_up(s, f"its worker died {self.deaths[k]} times (out of memory?): too big for this "
+                                     "machine's research memory (LAB_RAM_MB)")
+                else:
+                    self._requeue(s, "its worker died (out of memory?)")
                 changed = True
             self.ex.restart(s.n)
         return changed

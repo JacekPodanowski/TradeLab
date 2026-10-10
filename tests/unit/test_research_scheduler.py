@@ -230,6 +230,25 @@ def test_a_dead_workers_task_goes_back_to_its_queue():
     assert on_cores(s) == [("backtests", "b1")]                                      # taken again at once
 
 
+def test_a_task_whose_worker_keeps_dying_is_recorded_as_an_error():
+    bt = Fake("backtests", ["big", "b2"])
+    s = sched([bt, Fake("formations"), Fake("evolver"), Fake("knowledge")], cores=1, ex=Manual)
+    s.step(NOW)
+    ex = Manual.made[-1]
+    for _ in range(2):                                                               # dies twice: back to its queue
+        assert on_cores(s) == [("backtests", "big")]
+        ex.dead.add(1)
+        s.step(NOW)
+        ex.dead.discard(1)
+    assert bt.back == [("big", None), ("big", None)] and bt.got == []
+    ex.dead.add(1)                                                                   # the third time: an error
+    s.step(NOW)
+    ex.dead.discard(1)
+    assert len(bt.got) == 1 and "died 3 times" in bt.got[0] and "big" not in bt.keys
+    s.step(NOW)
+    assert on_cores(s) == [("backtests", "b2")]                                      # the lane moves on
+
+
 def test_a_planner_that_breaks_never_stops_the_other_lanes():
     class Broken(Fake):
         def refresh(self, now):

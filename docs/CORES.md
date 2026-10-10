@@ -174,7 +174,8 @@ backfill:
   only as many as fit: (RAM - 400 MB) / a worker's size, its highest measured memory of the last 7 days +20%. A
   heavier peak restarts the service with fewer workers, like a change of `research.cores`. `LAB_DISK_GB` stops
   the bar top-up while data/ is over it. The status's `resources` shows the numbers and why.
-- **A worker that dies** (out of memory): its task goes back to its queue, the worker starts again, logged.
+- **A worker that dies** (out of memory): its task goes back to its queue, the worker starts again, logged. After
+  3 deaths (`MAX_DEATHS`) the task is recorded as an error ("too big for LAB_RAM_MB") and its lane moves on.
 - **New code on `main`**: every task saves its place, the service exits, Docker starts it on the new code.
 - **A crashed service** (any of the Lab's containers): `scripts/lab_watchdog.py` starts it again within 5 minutes
   (Windows task "TradeLab Lab watchdog", [DOCKER.md](DOCKER.md)).
