@@ -86,15 +86,22 @@ is the owner's (it needs the PC, the VPS and `.env`); nothing here reads or prin
    docker compose exec db sh -c 'pg_dump -U "$POSTGRES_USER" -Fc -f /tmp/lab.dump "$POSTGRES_DB"'
    docker compose cp db:/tmp/lab.dump lab.dump
    docker compose stop db
-   scp lab-data.tar lab.dump .env root@<vps>:/opt/tradelab/TradeLab/
+   scp lab-data.tar lab.dump root@<vps>:/opt/tradelab/TradeLab/
+   scp -r ..\WebHarvester root@<vps>:/opt/tradelab/
    ```
 
    `data/` holds the bars, the backfill cells, the research and evolver state and the evidence ledger (the
-   multiple-testing count: it must come along). Copy the WebHarvester folder next to it too
-   (`scp -r ..\WebHarvester root@<vps>:/opt/tradelab/`), and its login:
-   `%USERPROFILE%\.local\share\opencode\auth.json` to `/root/.local/share/opencode/auth.json` on the VPS.
-4. **On the VPS**, unpack and set the VPS values in `.env` (the table above; `TRADER_NODE_NAME=vps1`), then paste
-   a fresh cTrader token pair ([BROKER.md → Get a new token pair](BROKER.md#get-a-new-token-pair-5-minutes)):
+   multiple-testing count: it must come along). The WebHarvester folder (the free agents' repo and state; it has no
+   GitHub copy) goes next to it.
+4. **`.env` goes through the VPS Manager** (Sprzety/VPS), never by hand: put the OpenCode login in it first
+   (`python scripts/opencode_auth_to_env.py`: `OPENCODE_AUTH`, the harvester's only secret). The VPS Manager's tray
+   then pushes `.env` by itself whenever it changes on the PC (or by hand: tray → Push env: tradelab, the panel's
+   ⋯ → Push env, `vpsc push tradelab`). The push writes the VPS values of the table above over the PC's (`vps_env` in
+   the VPS's `/etc/vpsd/projects.yaml`: `LAB_MODE=vps`, `TRADER_URL`, `TRADER_NODE_NAME=vps1`, the limits) and keeps
+   the limits set in the panel, so one `.env` serves both machines. A fresh cTrader token pair
+   ([BROKER.md → Get a new token pair](BROKER.md#get-a-new-token-pair-5-minutes)) is pasted into the PC's `.env`
+   and reaches the VPS the same way.
+5. **On the VPS**, unpack and start:
 
    ```
    cd /opt/tradelab/TradeLab && tar -xf lab-data.tar && rm lab-data.tar
@@ -106,7 +113,7 @@ is the owner's (it needs the PC, the VPS and `.env`); nothing here reads or prin
 
    This starts the Trader too (it is the Lab's `trader` service). `docker compose ps` should show every container
    healthy; `docker compose exec lab-sync tradelab trader status` should show the Trader online.
-5. **Cron** (`crontab -e` as root) replaces the PC's Windows tasks:
+6. **Cron** (`crontab -e` as root) replaces the PC's Windows tasks:
 
    ```
    7 * * * *   cd /opt/tradelab/TradeLab && python3 scripts/trader_autodeploy.py >/dev/null 2>&1
@@ -114,7 +121,7 @@ is the owner's (it needs the PC, the VPS and `.env`); nothing here reads or prin
    ```
 
    The Lab itself pulls `main` and restarts on new code by itself (`git.pull` in control/bot.yaml), as on the PC.
-6. **The panel** until phase 3: from the PC, `ssh -L 7777:127.0.0.1:7777 root@<vps>`, then open
+7. **The panel** until phase 3: from the PC, `ssh -L 7777:127.0.0.1:7777 root@<vps>`, then open
    http://localhost:7777. Nothing is published to the internet.
 
 ## The emergency Trader on the PC (manual only)

@@ -36,7 +36,9 @@ FROM base AS harvester
 RUN apt-get update  && apt-get install -y --no-install-recommends git nodejs npm ca-certificates  && rm -rf /var/lib/apt/lists/*  && npm install -g opencode-ai@1.18.33 && npm cache clean --force  && git config --system --add safe.directory /work
 ENV PYTHONPATH=/app/src
 WORKDIR /work
-CMD ["python", "-m", "tradelab.research.harvester", "/work"]
+# the OpenCode login comes from .env (OPENCODE_AUTH = auth.json in base64, scripts/opencode_auth_to_env.py): written
+# back to auth.json, then dropped from the environment before the free agents run
+CMD ["sh", "-c", "if [ -n \"$OPENCODE_AUTH\" ]; then mkdir -p /root/.local/share/opencode && printf %s \"$OPENCODE_AUTH\" | base64 -d > /root/.local/share/opencode/auth.json && chmod 600 /root/.local/share/opencode/auth.json; fi; unset OPENCODE_AUTH; exec python -m tradelab.research.harvester /work"]
 
 # ---------------- the Lab ----------------
 FROM base AS lab

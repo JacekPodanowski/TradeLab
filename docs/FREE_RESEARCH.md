@@ -113,5 +113,7 @@ docker compose restart harvester          the agents' runner picks up new code (
 docker compose up -d harvester            start the agents (docker compose logs -f harvester)
 ```
 
-The OpenCode login (`~/.local/share/opencode/auth.json` on the PC) is mounted read-only; log in once with
-`opencode auth login` on the PC if it is missing.
+The OpenCode login comes from `.env`: `OPENCODE_AUTH` holds `~/.local/share/opencode/auth.json` in base64
+(`python scripts/opencode_auth_to_env.py` puts it there; run it again after `opencode auth login`). The container
+writes it back to its own auth.json at start and drops the variable before the agents run; it never gets the rest
+of `.env`.

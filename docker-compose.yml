@@ -80,7 +80,8 @@ services:
     volumes:                      # only these: never the TradeLab repo or .env (docs/FREE_RESEARCH.md)
       - ../WebHarvester:/work
       - ./src:/app/src:ro
-      - ${USERPROFILE:-${HOME}}/.local/share/opencode/auth.json:/root/.local/share/opencode/auth.json:ro
+    environment:                  # .env's one line it needs: the OpenCode login (scripts/opencode_auth_to_env.py)
+      OPENCODE_AUTH: ${OPENCODE_AUTH:-}
 
   analyzer:                       # results/ + the panel's tables: BRIEF every 4 h, everything at 22:15 UTC (control/bot.yaml)
     <<: *app                      # (Part 3; the evolver joins it later)
