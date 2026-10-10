@@ -1,0 +1,106 @@
+# Harvested from explore-20261010-2236#2 by the free research agents (2026-10-10); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: eighty_twenty_bar
+  version: 1
+  name: 80-20 bar reversal (Street Smarts)
+  author: webharvester
+  created: '2026-10-10'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD, EURUSD, USDJPY. Yesterday opened in the top 20% of its range and closed in the
+    bottom 20% (a "down" 80-20 bar): today, once price trades a few ticks below yesterday''s low, buy on a stop back at yesterday''s
+    low; exit at today''s close. The sell side mirrors it on an "up" 80-20 bar, entering on a stop back at yesterday''s high.
+    Source: Raschke & Connors, Street Smarts; tested by OHLCV (2026).
+
+    '
+  tags:
+  - reversal
+  - intraday
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261010-2236#2
+market:
+  symbols:
+  - XAUUSD
+  - EURUSD
+  - USDJPY
+  timeframes:
+  - M15
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: true
+  max_hold: 24h
+params:
+  top: 0.2
+  bottom: 0.2
+  breach: 5
+  sl_atr: 3.0
+  tp_atr: 2.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  pd:
+    fn: prev_day
+open:
+  long:
+    trigger: pd.open >= pd.high - $top * pd.range and pd.close <= pd.low + $bottom * pd.range and low < pd.low - pips($breach)
+    order:
+      type: stop
+      level: pd.low
+  short:
+    trigger: pd.open <= pd.low + $bottom * pd.range and pd.close >= pd.high - $top * pd.range and high > pd.high + pips($breach)
+    order:
+      type: stop
+      level: pd.high
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    atr: $tp_atr
+evolution:
+  tune:
+    top:
+      role: filter
+      min: 0.15
+      max: 0.3
+      step: 0.05
+    bottom:
+      role: filter
+      min: 0.15
+      max: 0.3
+      step: 0.05
+    breach:
+      role: entry
+      min: 2
+      max: 10
+      step: 1
+    sl_atr:
+      role: stop
+    tp_atr:
+      role: exit
+      min: 1.0
+      max: 4.0
+      step: 0.5
+  constraints:
+  - top >= 0.15
+  - bottom >= 0.15
+risk:
+  size: default

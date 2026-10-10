@@ -10,17 +10,17 @@ What the Lab produced since the Manager's and the Inventor's last run, then the 
   - … 11 more
 - formation verdicts: 2 new or moved → results/formations/INDEX.md:
   - quarter_hour_boundary_reversal: needs_more_data (its worker died 3 times (out of memory?): too big for this machine's research memory (LAB_)
-  - midday_mean_reversion: rejected (no edge: excess +0.00 R, 90% CI top +0.02 < 0.1; as a trade -0.17R after costs on 25685)
+  - magic_hour_reversion: rejected (no edge: excess +0.01 R, 90% CI top +0.02 < 0.1; as a trade -0.31R after costs on 45349)
 - job answers: 17 new → results/jobs/<name>.md: auto-placebo-golden_master-v1, auto-placebo-index_orb-v2, auto-placebo-supertrend_ema200_trend-v3 …
 - evolver: 4 search(es) → results/EVOLVER.md: 3 kept, 1 refused, 0 error(s)
   - golden_master: nothing (no evolution: no step better on train, at full and half steps)
   - tsmom_12m: nothing (no evolution: no step better on train, at full and half steps)
-- drafts from the free agents → research/intake.jsonl: 19 archived, 1 duplicate, 25 imported, 2 invalid
+- drafts from the free agents → research/intake.jsonl: 20 archived, 1 duplicate, 27 imported, 2 invalid
   - williams_vix_fix_capitulation: duplicate (dropped before: the same claim as atr_spike_mean_reversion (fear spike then boun)
-- archived: 21 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- archived: 22 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-10 · **xauusd_propfirm_mr** · 10Y -0.130R/tr on 114 (not above +0.02: no edge now), 10Y -14.8R (-0.13R/tr) on 114: none 
   - 2026-10-10 · **xauusd_xagusd_ema_rsi** · 3Y +0.013R/tr on 360 (not above +0.02: no edge now), 10Y -160.8R (-0.14R/tr) on 1169: n
-  - … 19 more
+  - … 20 more
 - version switches and improvements → control/portfolio.yaml, knowledge/compendium.md: 1
   - tsmom_12m: pin -, prune ['v2'] (was -, -)
 - nothing new: strategies from formations
@@ -40,24 +40,24 @@ Decisions left for the Manager:
   - … 11 more
 - formation verdicts: 2 new or moved → results/formations/INDEX.md:
   - quarter_hour_boundary_reversal: needs_more_data (its worker died 3 times (out of memory?): too big for this machine's research memory (LAB_)
-  - midday_mean_reversion: rejected (no edge: excess +0.00 R, 90% CI top +0.02 < 0.1; as a trade -0.17R after costs on 25685)
+  - magic_hour_reversion: rejected (no edge: excess +0.01 R, 90% CI top +0.02 < 0.1; as a trade -0.31R after costs on 45349)
 - job answers: 17 new → results/jobs/<name>.md: auto-placebo-golden_master-v1, auto-placebo-index_orb-v2, auto-placebo-supertrend_ema200_trend-v3 …
 - evolver: 4 search(es) → results/EVOLVER.md: 3 kept, 1 refused, 0 error(s)
   - golden_master: nothing (no evolution: no step better on train, at full and half steps)
   - tsmom_12m: nothing (no evolution: no step better on train, at full and half steps)
-- drafts from the free agents → research/intake.jsonl: 19 archived, 1 duplicate, 25 imported, 2 invalid
+- drafts from the free agents → research/intake.jsonl: 20 archived, 1 duplicate, 27 imported, 2 invalid
   - williams_vix_fix_capitulation: duplicate (dropped before: the same claim as atr_spike_mean_reversion (fear spike then boun)
-- archived: 21 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- archived: 22 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-10 · **xauusd_propfirm_mr** · 10Y -0.130R/tr on 114 (not above +0.02: no edge now), 10Y -14.8R (-0.13R/tr) on 114: none 
   - 2026-10-10 · **xauusd_xagusd_ema_rsi** · 3Y +0.013R/tr on 360 (not above +0.02: no edge now), 10Y -160.8R (-0.14R/tr) on 1169: n
-  - … 19 more
+  - … 20 more
 - nothing new: version switches, strategies from formations
 
 Decisions left for the Inventor:
 - with the Inventor (7 days): btc_asian_sweep_reclaim, ema200_adx_gold_cross, fx_ema_cross_daily_trend, ger40_orb, halloween_index_long …
 - formations inconclusive on all 10 years: cp_broadening_top_wide, nas100_turn_of_month_wide, pwh_pwl_sweep_reversal_eurusd_wide, trend_crash_rebound_wide
 
-## Inbox: 14 file(s) waiting → research/inbox/free/<name>.md
+## Inbox: 15 file(s) waiting → research/inbox/free/<name>.md
 - bitcoin-ethereum-h1-h4-published-rules: testable 3 (2 strategy, 1 rule), files imported 2
 - explore-20261009-2234: testable 3 (1 strategy, 2 rule), files imported 1
 - explore-20261010-2029: testable 3 (1 strategy, 2 formation), files imported 3
@@ -68,6 +68,7 @@ Decisions left for the Inventor:
 - explore-20261010-2149: testable 4 (3 strategy, 1 rule), files imported 3
 - explore-20261010-2159: testable 3 (2 formation, 1 rule), files imported 2
 - explore-20261010-2215: testable 4 (2 formation, 2 rule), files imported 1
+- explore-20261010-2236: testable 3 (1 strategy, 1 formation, 1 rule), files imported 2
 - fx-majors-h4-d1-published-rules: testable 1 (1 strategy), files imported 0
 - oil-xtiusd-published-rules: testable 4 (3 strategy, 1 rule), files imported 3
 - tv-us500-ger40-daily-swing-scripts: testable 4 (2 strategy, 2 formation), files imported 1

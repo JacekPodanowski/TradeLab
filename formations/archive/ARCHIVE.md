@@ -131,3 +131,4 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-10 · **opening_gap_continuation** · rejected; 2,709 events; excess -0.03 R; as a trade -0.17R after costs on 3,024
 - 2026-10-10 · **hour_range_break_fade** · rejected; 20,761 events; excess -0.01 R; as a trade -0.13R after costs on 22,973
 - 2026-10-10 · **midday_mean_reversion** · rejected; 25,714 events; excess +0.01 R; as a trade -0.17R after costs on 25,685
+- 2026-10-10 · **magic_hour_reversion** · rejected; 27,457 events; excess +0.01 R; as a trade -0.31R after costs on 45,349

@@ -13,11 +13,11 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `fx-majors-h4-d1-published-rules` | result in research/inbox/free/fx-majors-h4-d1-published-rules.md (2026-10-10) · 23 searches of about 12 |
 | `bitcoin-ethereum-h1-h4-published-rules` | result in research/inbox/free/bitcoin-ethereum-h1-h4-published-rules.md (2026-10-10) · 5 searches of about 10 |
 | `oil-xtiusd-published-rules` | result in research/inbox/free/oil-xtiusd-published-rules.md (2026-10-10) · 3 searches of about 10 |
-| `explore-20261010-2121` | result in research/inbox/free/explore-20261010-2121.md (2026-10-10) · 15 searches of about 15 |
 | `explore-20261010-2132` | result in research/inbox/free/explore-20261010-2132.md (2026-10-10) · 16 searches of about 15 |
 | `explore-20261010-2149` | result in research/inbox/free/explore-20261010-2149.md (2026-10-10) · 20 searches of about 15 |
 | `explore-20261010-2159` | result in research/inbox/free/explore-20261010-2159.md (2026-10-10) · 13 searches of about 15 |
 | `explore-20261010-2215` | result in research/inbox/free/explore-20261010-2215.md (2026-10-10) · 12 searches of about 15 |
+| `explore-20261010-2236` | result in research/inbox/free/explore-20261010-2236.md (2026-10-10) · 8 searches of about 15 |
 
 ## Imports
 
@@ -25,8 +25,10 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-10-10 | `strategies/eighty_twenty_bar/v1.tsf.yaml` | explore-20261010-2236#2 | testing |
+| 2026-10-10 | `formations/one_way_open.yaml` | explore-20261010-2236#1 | testing |
 | 2026-10-10 | `gold_midday_vwap_fade` | explore-20261010-2215#2 | invalid: dry run: a state, not a one-bar event: 90% of its 2419 true XAUUSD M5 bars in th |
-| 2026-10-10 | `formations/magic_hour_reversion.yaml` | explore-20261010-2215#1 | testing |
+| 2026-10-10 | `magic_hour_reversion` |  | archived: rejected; 27,457 events; excess +0.01 R; as a trade -0.31R after costs on 45,349 |
 | 2026-10-10 | `hour_range_break_fade` |  | archived: rejected; 20,761 events; excess -0.01 R; as a trade -0.13R after costs on 22,973 |
 | 2026-10-10 | `midday_mean_reversion` |  | archived: rejected; 25,714 events; excess +0.01 R; as a trade -0.17R after costs on 25,685 |
 | 2026-10-10 | `macd_sma200_cross` | explore-20261010-2149#3 | archived: 3Y +0.001R/tr on 463 (not above +0.02: no edge now), 10Y -28.4R (-0.02R/tr) on 1 |
@@ -43,5 +45,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-10 | `xauusd_hour_0500_drift` |  | archived: rejected; 2,580 events; excess +0.00 R; as a trade -0.07R after costs on 2,580 |
 | 2026-10-10 | `turnaround_tuesday` | explore-20261009-2234#1 | archived: 10Y -0.043R/tr on 174 (not above +0.02: no edge now), 10Y -7.4R (-0.04R/tr) on 1 |
 | 2026-10-10 | `strategies/xtiusd_ma_cross_long/v1.tsf.yaml` | oil-xtiusd-published-rules#3 | testing |
-| 2026-10-10 | `xtiusd_session_open_momentum` | oil-xtiusd-published-rules#2 | archived: 3Y -0.18R/tr ±0.03 on 2305: loses now, the interval is below 0 |
-| 2026-10-10 | `strategies/xtiusd_seasonal_driving_long/v1.tsf.yaml` | oil-xtiusd-published-rules#1 | testing |

@@ -47,4 +47,26 @@ claim:
   horizon: 3h
   direction: against
   move_atr: 1.0
-status: untested
+status: rejected
+results:
+  tested: '2026-10-10'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 27457
+  excess_r: 0.01
+  ci: [-0.003, 0.022]
+  p: 0.21033
+  q: 0.538
+  hit: 0.503
+  baseline_hit: 0.498
+  backtest:
+    trades: 45349
+    e_r: -0.311
+    ci: [-0.322, -0.301]
+    pf: 0.5
+    total_r: -14126.2
+    cost_atr: 0.353
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.01 R, 90% CI top +0.02 < 0.1; as a trade -0.31R after costs on 45349'
+  report: results/formations/magic_hour_reversion.md

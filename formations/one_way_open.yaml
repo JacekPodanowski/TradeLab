@@ -1,0 +1,51 @@
+# Harvested from explore-20261010-2236#1 by the free research agents (2026-10-10); imported untested (T-64).
+formation: '1'
+id: one_way_open
+name: One-way open
+kind: continuation
+source:
+  type: book
+  ref: Jim Dalton, Mind Over Markets (1990); tested by OHLCV, 'Peering into daily bars' (2026)
+  link: https://ohlcv.io/posts/peering-into-daily-bars/
+  summary: 'A day session that opens and moves away from the open without trading back through it tends to close in the direction
+    of that opening move (Dalton; 67-80% vs 61-71% for any day).
+
+    '
+  harvest: explore-20261010-2236#1
+description: 'The first 30 minutes of the day session move away from the session open, and the session''s running extreme
+  does not come back through the open by more than a small tolerance (2% of the 20-day average day range). Continuation is
+  claimed from the close of that 30-minute bar to the session close.
+
+  '
+market:
+  symbols:
+  - XAUUSD
+  - NAS100
+  - EURUSD
+  - GBPUSD
+  - USDJPY
+  - BTCUSD
+  - XTIUSD
+  timeframes:
+  - M30
+session:
+  timezone: UTC
+  windows:
+  - - 08:30
+    - 09:00
+params:
+  tol: 0.02
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  pd:
+    fn: prev_day
+detect:
+  long: close > open and low >= open - $tol * pd.range
+  short: close < open and high <= open + $tol * pd.range
+claim:
+  horizon_bars: 10
+  direction: with
+  move_atr: 1.0
+status: untested
