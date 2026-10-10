@@ -3,7 +3,7 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- formation **one_way_open**: rejected; 11,863 events; excess +0.01 R; as a trade -0.17R after costs on 11,662
+- nothing
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-10 · **xtiusd_session_open_momentum** · 3Y -0.18R/tr ±0.03 on 2305: loses now, the interval is below 0
