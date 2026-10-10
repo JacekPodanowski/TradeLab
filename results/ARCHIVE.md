@@ -45,6 +45,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-10-03 · **intraday_momentum** · 3Y -0.08R/tr ±0.04 on 1599 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02)
 - strategy: 2026-10-03 · **ema_pullback** · 3Y -0.10R/tr ±0.02 on 9612 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02)
 - strategy: 2026-10-03 · **donchian_trend** · 3Y -0.05R/tr ±0.04 on 4683 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02)
+- formation: 2026-10-10 · **cp_falling_wedge_wide** · rejected; 425 events; excess -0.02 R; as a trade -0.21R after costs on 431
 - formation: 2026-10-09 · **xauusd_us_to_asia_continuation** · rejected; 4,759 events; excess +0.00 R; as a trade -0.06R after costs on 4,757
 - formation: 2026-10-09 · **xauusd_m1_sweep_reclaim** · rejected; 8,112 events; excess -0.00 R; as a trade -0.34R after costs on 13,909
 - formation: 2026-10-09 · **xauusd_fvg_h1_trend** · rejected; 2,788 events; excess +0.01 R; as a trade -0.17R after costs on 7,040
@@ -183,6 +184,8 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - **opex_week_long**: 3Y +0.250R/tr on 108 works now, but 10Y -11.8R (-0.03R/tr) on 359: a new regime, or luck? (with the Inventor since 2026-10-09)
 - **orb_dynamic_range**: 3Y +0.039R/tr on 1525 works now, but 10Y -227.2R (-0.05R/tr) on 5047: a new regime, or luck? (with the Inventor since 2026-10-09)
 - **rsi_trend_pullback**: 3Y +0.042R/tr on 1517 works now, but 10Y -159.2R (-0.03R/tr) on 4713: a new regime, or luck? (with the Inventor since 2026-10-09)
+- **tsmom_12m**: 3Y +0.063R/tr on 207 works now, but 10Y -7.9R (-0.01R/tr) on 677: a new regime, or luck? (with the Inventor since 2026-10-10, iterating)
+- **xagusd_h1_ema_cross**: 10Y done with 16 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-10)
 - **xauusd_asia_drift**: 3Y +0.044R/tr on 771 works now, but 10Y -105.8R (-0.04R/tr) on 2576: a new regime, or luck? (with the Inventor since 2026-10-09)
 
 ## Formations inconclusive on the full period (a strategy test, or archive)

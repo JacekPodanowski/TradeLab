@@ -74,4 +74,4 @@ claim:
   horizon_bars: 1
   direction: with
   move_atr: 0.1
-status: untested
+status: testing

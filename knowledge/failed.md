@@ -90,6 +90,7 @@ adds a line whenever a test fails (knowledge/README.md). The full files are in `
 - **Two tall up bars in a row (chart-pattern catalogue, #92)** · formation cp_two_tall_bars → archived: rejected; 5,849 events; excess +0.03 R; as a trade -0.07R after costs on 8,461 (2026-10-09)
 - **Vertical run down ends (chart-pattern catalogue, #69)** · formation cp_vertical_run_down → archived: rejected; 6,038 events; excess -0.03 R; as a trade -0.12R after costs on 7,281 (2026-10-09)
 - **Vertical run up ends (chart-pattern catalogue, #68)** · formation cp_vertical_run_up → archived: rejected (its inverse too); 6,664 events; excess -0.05 R (2026-10-09)
+- **Falling wedge breakout (chart-pattern catalogue, #57) (widened)** · formation cp_falling_wedge_wide → archived: rejected; 425 events; excess -0.02 R; as a trade -0.21R after costs on 431 (2026-10-10)
 ## Strategies
 - **donchian_trend** · strategy → 3Y -0.05R/tr ±0.04 on 4683 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02) (archived 2026-10-03)
 - **ema_pullback** · strategy → 3Y -0.10R/tr ±0.02 on 9612 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02) (archived 2026-10-03)

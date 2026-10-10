@@ -3,7 +3,7 @@
 Written by the research worker after each evolver step (T-43), from data/evolver/ (docs/EVOLUTION.md). The chains themselves, round by round: results/EVOLUTIONS.md.
 
 - **waits:** no
-- **climbing:** C-0155 tsmom_12m@v3, stage variants, e0, round 1, since 2026-10-10T11:07, 7 backtests (3 from backfill cells), 21 queued
+- **climbing:** nothing
 
 ## Last search per family
 
@@ -63,21 +63,18 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 | supertrend_ema200_trend>BTCUSD | supertrend_ema200_trend@v2>BTCUSD · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 · tune2 | 2026-10-09T13:16 | refused | 0.00 | 30 | 0 | no finding: best st_len 10→20: d +0.06R < 0.10 p=0.125 (48 tried in the family) |
 | supertrend_ema200_trend>XAUUSD | supertrend_ema200_trend@v2>XAUUSD · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 · tune2 | 2026-10-09T13:16 | refused | 0.00 | 30 | 0 | no finding: best st_mult 3.0→5.0: d +0.04R < 0.10 p=0.361 (58 tried in the family) |
 | supertrend_h1_siblings | supertrend_h1_siblings@v1 · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 | 2026-10-07T12:35 | error | 0.01 | 1 | 1 | TraderError: HTTP 503: BLOCKED_PAYLOAD_TYPE: You are being rate limited |
-| tsmom_12m | tsmom_12m@v2 · costs_v3 · climb1 | 2026-10-09T20:10 | nothing | 0.06 | 91 | 11 | no evolution: no step better on train, at full and half steps |
+| tsmom_12m | tsmom_12m@v3 · costs_v3 · climb1 | 2026-10-10T11:14 | nothing | 0.11 | 49 | 3 | no evolution: no step better on train, at full and half steps |
 | vwap_reversion | vwap_reversion@v1 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T12:42 | refused | 1.96 | 48 | 0 | no finding: best -XAUUSD (symbol): trades 552 of 1625 < 60% (37 tried in the family) |
 | vwap_reversion>NAS100 | vwap_reversion@v1>NAS100 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T20:37 | refused | 0.09 | 24 | 0 | no finding: best time_exit 2h→1h: d +0.01R < 0.10 p=0.268 (51 tried in the family) |
 | vwap_reversion>XAUUSD | vwap_reversion@v1>XAUUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T20:31 | refused | 0.10 | 24 | 0 | no finding: best +h1_flat: d +0.03R < 0.10 p=0.0619 (44 tried in the family) |
 | w52wh_long | w52wh_long@v1 · costs_v3 · climb1 | 2026-10-09T19:58 | nothing | 0.03 | 39 | 1 | no evolution: no step better on train, at full and half steps |
 | xauusd_asia_drift | xauusd_asia_drift@v1 · costs_v3 · climb1 | 2026-10-09T20:11 | nothing | 0.02 | 7 | 1 | no evolution: no step better on train, at full and half steps |
 | xauusd_h4_breakout_ema | xauusd_h4_breakout_ema@v1 · costs_v3 · climb1 | 2026-10-09T19:56 | nothing | 0.01 | 12 | 0 | no evolution: no step better on train, at full and half steps |
-| xauusd_h4_donchian | xauusd_h4_donchian@v1 · costs_v3 · climb1 | 2026-10-09T19:56 | nothing | 0.01 | 14 | 0 | no evolution: no step better on train, at full and half steps |
+| xauusd_h4_donchian | xauusd_h4_donchian@v3 · costs_v3 · climb1 | 2026-10-10T11:14 | nothing | 0.01 | 12 | 0 | no evolution: no step better on train, at full and half steps |
 | zz_pending_check | zz_pending_check@v1 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T13:01 | refused | 0.00 | 0 | 0 | evidence (backfill IS): parent n=1, E +0.08 ±-R; needs ≥100 trades |
 
 ## Last 30 events
 
-- 2026-10-09T19:50 REFUSED index_orb variant=index_orb@v2 search=C-0140: no evolution: no step better on train, at full and half steps
-- 2026-10-09T19:50 SEARCH supertrend_ema200_trend variant=supertrend_ema200_trend@v2 search=C-0141: climb (10Y +125.7R on 1312): train 2016-04-01..2023-04-01, check ..2026-04-01, 4 tracks
-- 2026-10-09T19:55 NEW supertrend_ema200_trend variant=supertrend_ema200_trend@v4 search=C-0141 change=sl_atr 5.0→3.0 origin=evolver: e4: train +72.8→+124.1R; check +52.7→+98.9R on 471
 - 2026-10-09T19:55 SEARCH xauusd_h4_donchian variant=xauusd_h4_donchian@v1 search=C-0142: climb (10Y +40.7R on 291): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
 - 2026-10-09T19:56 REFUSED xauusd_h4_donchian variant=xauusd_h4_donchian@v1 search=C-0142: no evolution: no step better on train, at full and half steps
 - 2026-10-09T19:56 SEARCH xauusd_h4_breakout_ema variant=xauusd_h4_breakout_ema@v1 search=C-0143: climb (10Y +32.6R on 325): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
@@ -105,3 +102,6 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 - 2026-10-09T22:41 SEARCH nas100_monday_ny_long variant=nas100_monday_ny_long@v1 search=C-0154: climb (3Y +89.6R on 310, 5Y +134.2R on 514): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
 - 2026-10-09T22:42 REFUSED nas100_monday_ny_long variant=nas100_monday_ny_long@v1 search=C-0154: no evolution: no step better on train, at full and half steps
 - 2026-10-10T11:07 SEARCH tsmom_12m variant=tsmom_12m@v3 search=C-0155: climb (3Y +22.1R on 242, 5Y +34.5R on 407): train 2016-04-01..2023-04-01, check ..2026-04-01, 7 tracks
+- 2026-10-10T11:14 REFUSED tsmom_12m variant=tsmom_12m@v3 search=C-0155: no evolution: no step better on train, at full and half steps
+- 2026-10-10T11:14 SEARCH xauusd_h4_donchian variant=xauusd_h4_donchian@v3 search=C-0156: climb (10Y +33.6R on 224): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
+- 2026-10-10T11:14 REFUSED xauusd_h4_donchian variant=xauusd_h4_donchian@v3 search=C-0156: no evolution: no step better on train, at full and half steps
