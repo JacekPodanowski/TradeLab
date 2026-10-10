@@ -1,0 +1,79 @@
+# Harvested from tv-us500-ger40-daily-swing-scripts#2 by the free research agents (2026-10-10); imported untested (T-64).
+formation: '1'
+id: ibs_daily_oversold_uptrend
+name: Daily IBS oversold long in the EMA252 uptrend
+kind: reversal
+source:
+  type: practitioner
+  ref: AlgoTradeKit, IBS (Internal Bar Strength) Trading Strategy for SPY and NDQ, TradingView
+  link: https://www.tradingview.com/script/C6uAEwxB-IBS-Internal-Bar-Strength-Trading-Strategy-for-SPY-and-NDQ/
+  summary: 'Long-only daily system. Internal Bar Strength IBS = (close-low)/(high-low). Enter long when a day closes with
+    IBS below 0.2 while price sits above the 252-day EMA; exit when IBS crosses back above 0.9. The claim being tested here:
+    a day that closes in the bottom fifth of its range inside an uptrend bounces over the following sessions.
+
+    '
+  harvest: tv-us500-ger40-daily-swing-scripts#2
+description: 'On US500 and NAS100 a daily bar closes in the bottom 20% of its own high-low range while the close is still
+  above the 252-day EMA (a January-2010 addition: "price above an N-period EMA, here 252"). Starting on the next bar, price
+  is expected to rise.
+
+  '
+market:
+  symbols:
+  - US500
+  - NAS100
+  timeframes:
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: America/New_York
+  windows:
+  - - 00:00
+    - '23:59'
+params:
+  ibs_entry: 0.2
+  ema_len: 252
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  sr:
+    fn: session_range
+    start: 00:00
+    end: '23:59'
+  ema:
+    fn: ema
+    length: $ema_len
+    tf: D1
+detect:
+  long: sr.just_completed and (sr.close - sr.low) < $ibs_entry * (sr.high - sr.low) and sr.close > ema
+claim:
+  horizon_bars: 20
+  direction: with
+  move_atr: 0.5
+status: rejected
+results:
+  tested: '2026-10-10'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 475
+  excess_r: -0.055
+  ci: [-0.121, 0.011]
+  p: 0.16915
+  q: null
+  hit: 0.642
+  baseline_hit: 0.679
+  warnings: ['random bars reach the 0.5-ATR target first 68% of the time (> 60%): a wider target makes it a real
+      claim']
+  backtest:
+    trades: 616
+    e_r: -0.082
+    ci: [-0.135, -0.03]
+    pf: 0.74
+    total_r: -50.7
+    cost_atr: 0.089
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.06 R, 90% CI top +0.01 < 0.1; as a trade -0.08R after costs on 616'
+  report: results/formations/ibs_daily_oversold_uptrend.md

@@ -10,12 +10,12 @@ What the Lab produced since the Manager's and the Inventor's last run, then the 
   - … 8 more
 - formation verdicts: 2 new or moved → results/formations/INDEX.md:
   - quarter_hour_boundary_reversal: needs_more_data (its worker died 3 times (out of memory?): too big for this machine's research memory (LAB_)
-  - xagusd_three_low_macd_reversal: rejected (no edge: excess +0.01 R, 90% CI top +0.03 < 0.1; as a trade -0.40R after costs on 5463)
-- job answers: 15 new → results/jobs/<name>.md: auto-placebo-index_orb-v2, auto-placebo-supertrend_ema200_trend-v3, auto-placebo-supertrend_ema200_trend-v5 …
+  - ibs_daily_oversold_uptrend: rejected (no edge: excess -0.06 R, 90% CI top +0.01 < 0.1; as a trade -0.08R after costs on 616)
+- job answers: 17 new → results/jobs/<name>.md: auto-placebo-golden_master-v1, auto-placebo-index_orb-v2, auto-placebo-supertrend_ema200_trend-v3 …
 - evolver: 3 search(es) → results/EVOLVER.md: 3 kept, 0 refused, 0 error(s)
   - golden_master: nothing (no evolution: no step better on train, at full and half steps)
   - tsmom_12m: nothing (no evolution: no step better on train, at full and half steps)
-- drafts from the free agents → research/intake.jsonl: 3 archived, 4 imported
+- drafts from the free agents → research/intake.jsonl: 3 archived, 5 imported, 1 invalid
 - archived: 4 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-10 · **xauusd_propfirm_mr** · 10Y -0.130R/tr on 114 (not above +0.02: no edge now), 10Y -14.8R (-0.13R/tr) on 114: none 
   - 2026-10-10 · **xauusd_xagusd_ema_rsi** · 3Y +0.013R/tr on 360 (not above +0.02: no edge now), 10Y -160.8R (-0.14R/tr) on 1169: n
@@ -25,9 +25,10 @@ What the Lab produced since the Manager's and the Inventor's last run, then the 
 - nothing new: strategies from formations
 
 Decisions left for the Manager:
-- survivors to check: golden_master@v1 (tests: none yet); index_orb@v1 (tests: none yet); index_orb@v2 (both tests answered) … (10 in all) → results/BACKFILL.md, results/jobs/
+- survivors to check: golden_master@v1 (both tests answered); index_orb@v1 (tests: none yet); index_orb@v2 (both tests answered) … (10 in all) → results/BACKFILL.md, results/jobs/
 - harvested drafts that survived (review against the item's Rules, MANAGER.md task 4): xauusd_h4_donchian, xauusd_h4_breakout_ema, golden_master
 - 'looks broken' items: 4 → results/ARCHIVE.md: strategy halloween_index_long: v1: 54 trades over 10Y (under 100): unt; strategy metals_january_long: v1: 23 trades over 10Y (under 100): unte; strategy santa_claus_index_long: v1: 30 trades over 10Y (under 100): u …
+- archive rule lists 0 strategy family(ies), 1 formation(s) → `tradelab archive suggest`
 - with the Inventor (7 days): ema200_adx_gold_cross, fx_ema_cross_daily_trend, ger40_orb, halloween_index_long, ichimoku_kijun_cross …
 - formations inconclusive on all 10 years: cp_broadening_top_wide, nas100_turn_of_month_wide, pwh_pwl_sweep_reversal_eurusd_wide, trend_crash_rebound_wide
 
@@ -39,12 +40,12 @@ Decisions left for the Manager:
   - … 8 more
 - formation verdicts: 2 new or moved → results/formations/INDEX.md:
   - quarter_hour_boundary_reversal: needs_more_data (its worker died 3 times (out of memory?): too big for this machine's research memory (LAB_)
-  - xagusd_three_low_macd_reversal: rejected (no edge: excess +0.01 R, 90% CI top +0.03 < 0.1; as a trade -0.40R after costs on 5463)
-- job answers: 15 new → results/jobs/<name>.md: auto-placebo-index_orb-v2, auto-placebo-supertrend_ema200_trend-v3, auto-placebo-supertrend_ema200_trend-v5 …
+  - ibs_daily_oversold_uptrend: rejected (no edge: excess -0.06 R, 90% CI top +0.01 < 0.1; as a trade -0.08R after costs on 616)
+- job answers: 17 new → results/jobs/<name>.md: auto-placebo-golden_master-v1, auto-placebo-index_orb-v2, auto-placebo-supertrend_ema200_trend-v3 …
 - evolver: 3 search(es) → results/EVOLVER.md: 3 kept, 0 refused, 0 error(s)
   - golden_master: nothing (no evolution: no step better on train, at full and half steps)
   - tsmom_12m: nothing (no evolution: no step better on train, at full and half steps)
-- drafts from the free agents → research/intake.jsonl: 3 archived, 4 imported
+- drafts from the free agents → research/intake.jsonl: 3 archived, 5 imported, 1 invalid
 - archived: 4 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-10 · **xauusd_propfirm_mr** · 10Y -0.130R/tr on 114 (not above +0.02: no edge now), 10Y -14.8R (-0.13R/tr) on 114: none 
   - 2026-10-10 · **xauusd_xagusd_ema_rsi** · 3Y +0.013R/tr on 360 (not above +0.02: no edge now), 10Y -160.8R (-0.14R/tr) on 1169: n
@@ -55,5 +56,7 @@ Decisions left for the Inventor:
 - with the Inventor (7 days): ema200_adx_gold_cross, fx_ema_cross_daily_trend, ger40_orb, halloween_index_long, ichimoku_kijun_cross …
 - formations inconclusive on all 10 years: cp_broadening_top_wide, nas100_turn_of_month_wide, pwh_pwl_sweep_reversal_eurusd_wide, trend_crash_rebound_wide
 
-## Inbox: 1 file(s) waiting → research/inbox/free/<name>.md
+## Inbox: 3 file(s) waiting → research/inbox/free/<name>.md
+- fx-majors-h4-d1-published-rules: testable 1 (1 strategy), files imported 0
+- tv-us500-ger40-daily-swing-scripts: testable 4 (2 strategy, 2 formation), files imported 1
 - tv-xagusd-xauusd-h1-strategy-scripts: testable 5 (4 strategy, 1 formation), files imported 4
