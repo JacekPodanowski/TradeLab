@@ -46,4 +46,26 @@ claim:
   horizon_bars: 24
   direction: with
   move_atr: 1.5
-status: testing
+status: rejected
+results:
+  tested: '2026-10-10'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 2709
+  excess_r: -0.025
+  ci: [-0.079, 0.029]
+  p: 0.44558
+  q: 0.8125
+  hit: 0.391
+  baseline_hit: 0.401
+  backtest:
+    trades: 3024
+    e_r: -0.167
+    ci: [-0.215, -0.118]
+    pf: 0.74
+    total_r: -504.6
+    cost_atr: 0.17
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.03 R, 90% CI top +0.03 < 0.1; as a trade -0.17R after costs on 3024'
+  report: results/formations/opening_gap_continuation.md
