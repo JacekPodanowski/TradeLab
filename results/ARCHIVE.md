@@ -166,6 +166,9 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - formation: 2026-10-03 · **asian_range_london_breakout** · rejected: no edge: excess -0.12 ATR, 90% CI top -0.02 < 0.1
 
 ## Looks broken, not failed (never archived: a fix, or the Inventor)
+- strategy **halloween_index_long**: v1: 54 trades over 10Y (under 100): untestable, the rules are too narrow
+- strategy **metals_january_long**: v1: 23 trades over 10Y (under 100): untestable, the rules are too narrow
+- strategy **santa_claus_index_long**: v1: 30 trades over 10Y (under 100): untestable, the rules are too narrow
 - strategy **xagusd_h1_ema_cross**: v1: 16 trades over 10Y (under 100): untestable, the rules are too narrow
 
 ## The rule says archive, but left (pinned, `# iterating`, or trading on the demo: the owner decides)
@@ -175,8 +178,10 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - **ema200_adx_gold_cross**: 3Y +0.129R/tr on 782 works now, but 10Y -155.8R (-0.06R/tr) on 2515: a new regime, or luck? (with the Inventor since 2026-10-09)
 - **fx_ema_cross_daily_trend**: 3Y +0.041R/tr on 319 works now, but 10Y -18.6R (-0.02R/tr) on 981: a new regime, or luck? (with the Inventor since 2026-10-09)
 - **ger40_orb**: 3Y +0.034R/tr on 472 works now, but 10Y -34.1R (-0.02R/tr) on 1522: a new regime, or luck? (with the Inventor since 2026-10-09)
+- **halloween_index_long**: 10Y done with 54 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-10)
 - **ichimoku_kijun_cross**: 3Y +0.038R/tr on 405 works now, but 10Y -8.0R (-0.01R/tr) on 1374: a new regime, or luck? (with the Inventor since 2026-10-09)
 - **ichimoku_tk_cloud**: 3Y +0.159R/tr on 1451 works now, but 10Y -97.3R (-0.02R/tr) on 4506: a new regime, or luck? (with the Inventor since 2026-10-09)
+- **metals_january_long**: 10Y done with 23 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-10)
 - **nas100_midday_long**: 3Y +0.034R/tr on 1541 works now, but 10Y -18.2R (-0.00R/tr) on 5144: a new regime, or luck? (with the Inventor since 2026-10-09)
 - **nas100_monday_ny_long**: 3Y +0.289R/tr on 310 works now, but 10Y -78.7R (-0.08R/tr) on 1022: a new regime, or luck? (with the Inventor since 2026-10-09)
 - **nas100_orb30_break**: 3Y +0.051R/tr on 694 works now, but 10Y -62.4R (-0.03R/tr) on 2276: a new regime, or luck? (with the Inventor since 2026-10-09)
@@ -184,6 +189,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - **opex_week_long**: 3Y +0.250R/tr on 108 works now, but 10Y -11.8R (-0.03R/tr) on 359: a new regime, or luck? (with the Inventor since 2026-10-09)
 - **orb_dynamic_range**: 3Y +0.039R/tr on 1525 works now, but 10Y -227.2R (-0.05R/tr) on 5047: a new regime, or luck? (with the Inventor since 2026-10-09)
 - **rsi_trend_pullback**: 3Y +0.042R/tr on 1517 works now, but 10Y -159.2R (-0.03R/tr) on 4713: a new regime, or luck? (with the Inventor since 2026-10-09)
+- **santa_claus_index_long**: 10Y done with 30 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-10)
 - **tsmom_12m**: 3Y +0.063R/tr on 207 works now, but 10Y -7.9R (-0.01R/tr) on 677: a new regime, or luck? (with the Inventor since 2026-10-10, iterating)
 - **xagusd_h1_ema_cross**: 10Y done with 16 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-10)
 - **xauusd_asia_drift**: 3Y +0.044R/tr on 771 works now, but 10Y -105.8R (-0.04R/tr) on 2576: a new regime, or luck? (with the Inventor since 2026-10-09)

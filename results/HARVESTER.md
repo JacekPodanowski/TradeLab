@@ -2,13 +2,13 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** running `explore-20261009-2234` since 2026-10-09T22:34:47Z
+**Agent:** running `tv-xagusd-xauusd-h1-strategy-scripts` since 2026-10-10T19:17:52Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
 | topic | state |
 |---|---|
-| `tv-xagusd-xauusd-h1-strategy-scripts` | queued |
+| `tv-xagusd-xauusd-h1-strategy-scripts` | running |
 | `tv-us500-ger40-daily-swing-scripts` | queued |
 | `fx-majors-h4-d1-published-rules` | queued |
 | `bitcoin-ethereum-h1-h4-published-rules` | queued |
@@ -17,7 +17,7 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `explore-20261009-2035` | result in research/inbox/free/explore-20261009-2035.md (2026-10-09) · 10 searches of about 15 |
 | `explore-20261009-2103` | result in research/inbox/free/explore-20261009-2103.md (2026-10-09) · 13 searches of about 15 |
 | `explore-20261009-2120` | result in research/inbox/free/explore-20261009-2120.md (2026-10-09) · 9 searches of about 15 |
-| `explore-20261009-2234` | running |
+| `explore-20261009-2234` | queued |
 
 ## Imports
 

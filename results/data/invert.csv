@@ -8,3 +8,4 @@ nas100_orb30_break@v1,10Y,as_is,2276,-0.0274,0.0153,0.0692,-0.1537,0,"E -0.03, 9
 orb_dynamic_range@v1,10Y,as_is,5047,-0.0450,-0.0092,0.1184,-0.2275,0,"flip ≥ -0.23R after costs (+0.12R a trade, twice) < 0.05"
 xauusd_h4_breakout_ema@v1,10Y,as_is,325,0.1002,0.2248,0.0272,-0.2792,0,"E +0.10, 90% high +0.22 ≥ 0"
 xauusd_h4_donchian@v1,10Y,as_is,291,0.1398,0.2756,0.0261,-0.3278,0,"E +0.14, 90% high +0.28 ≥ 0"
+xauusd_h4_donchian@v2,10Y,as_is,218,0.1223,0.2804,0.0273,-0.3350,0,"E +0.12, 90% high +0.28 ≥ 0"
