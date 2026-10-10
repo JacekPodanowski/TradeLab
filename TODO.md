@@ -49,6 +49,10 @@ Each task: on `main` (`git checkout main && git pull`), run what it says, report
 The climb (T-69) is on `main`. Once the backfill's costs-v3 rerun is done (results/EVOLVER.md stops saying "waits"), the evolver lane starts the first chain by itself (expected first: index_orb@v2, the highest 10Y total). Check: results/EVOLVER.md shows `climbing: C-0001 …` and moves through stages; after it ends, results/EVOLUTIONS.md has its section (rounds with train before → after, hints filled in, the check, the outcome), and results/evolutions/ holds its e<k> files. Passing: one chain finished without an error event, EVOLUTIONS.md readable; report the chain's outcome, rounds, hours and backtests here. A new `strategies/index_orb/v3.tsf.yaml` (origin evolver), if any, must pass `tradelab validate`.
 **Suggested model:** Haiku. Small.
 
+#### Check the first meta-label job answers on real trades (T-86)
+The meta-label job kind (T-79) is on `main`; job `control/jobs/metalabel-winners.yaml` (index_orb@v2, supertrend_ema200_trend@v4, 10Y) runs by itself in the jobs lane. Check: `results/jobs/metalabel-winners.md` has the table "Meta-label model: out of sample" with a row per strategy, no failed runs, and "without history" under 2% of the trades (more = the feature bars weren't read: report it). Passing: answered without an error; report each row's verdict, kept / skipped N and R added in its History line. Reading what it means is the Inventor's.
+**Suggested model:** Haiku. Small.
+
 ### Haiku 1
 
 `You are Haiku 1: do every task assigned to you in TODO.md, following CLAUDE.md.`
@@ -80,13 +84,7 @@ Moved up from Later (2026-10-09): the climb (T-69) is on `main`. Audit item A-27
 
 `You are Opus 2: do every task assigned to you in TODO.md, following CLAUDE.md.`
 
-**Suggested model:** Opus: model design and statistics; one big task per slot.
-
-#### Filter trades with a meta-label model (T-79)
-Approved by the owner, 2026-10-09 (IDEAS.md I-019).
-A second, shallow model learns from a strategy's own past signals (session, volatility, the range's position) which of its trades to skip; a skipped trade saves its whole round trip. Trained only on purged out-of-sample folds (the CPCV of T-59, built), on a family with enough trades (index_orb: 1,687 on 10 years). Tested as a filter job first, through the evidence gates like any filter.
-**Suggested model:** Opus: model design and statistics.
-**Files:** a new src/tradelab/research/metalabel.py, research/jobs.py (the filter job kind), tests/unit/ (a new test_metalabel.py). **Docs:** docs/RESEARCH.md (Research jobs), docs/EVIDENCE.md. Big.
+**Suggested model:** Opus: model design and statistics; one big task per slot (the slot is free).
 
 ## Later
 
@@ -102,6 +100,7 @@ The Inventor's (INVENTOR.md, PLAN.md → Inventions 1), not a session's. Build w
 
 ## History
 
+2026-10-10 · Filter trades with a meta-label model (T-79) · BIG · DONE · `job: metalabel` (research/metalabel.py): per-trade features known at the entry (`backtest(features=True)`), bagged depth-2 trees on R, judged on 6 purged, embargoed time groups (every trade once) and 5 CPCV paths; helps only when the skipped trades clear decide.verdict_avoid on most paths and the kept ones pass screen.job; `+meta` counted for the FDR; job metalabel-winners sent (index_orb v2, supertrend v4, 10Y); the check is T-86; also fixed test_topup's weekend failure (the real clock)
 2026-10-10 · Test whether a long-only winner beats any moment, not only a coin (Inventor) · MEDIUM · DONE · `timing: true` in a placebo job adds the `anytime` twin and evidence.stats.timing_placebo (audit A-32); auto placebo jobs carry it; job timing-placebo-winners sent
 2026-10-10 · Keep the idle research to 10 unread reports, review the drafts that came with them (owner asked) · SMALL · DONE · the idle topic stops while 10 explore-* reports wait in research/inbox/free/ (harvester.py EXPLORE_INBOX_MAX); MANAGER.md's standing duty reviews each report's strategies and formations at once
 

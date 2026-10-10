@@ -90,7 +90,7 @@ Once both jobs have answered, `switch_better` applies "a better version replaces
 `control/jobs/<id>.yaml` let the Manager use the Lab as an instrument (`src/tradelab/research/jobs.py`):
 
 ```yaml
-job: sweep                        # backtest | sweep | filter | placebo  (walkforward, compare, replay: later)
+job: sweep                        # backtest | sweep | filter | placebo | metalabel  (walkforward, compare, replay: later)
 question: "Is 10R still best on NAS100 after costs?"
 strategies: [index_orb@v1]        # a sweep: exactly one (or target: family@vN)
 symbols: [NAS100]                 # optional: the version's active symbols; a backtest or placebo may name any other
@@ -113,6 +113,15 @@ filters: {trend_h4: {long: "st_h4.dir == 1", short: "st_h4.dir == -1"}}
 ```
 
 - **Placebo jobs** (`job: placebo`, tools audit A-26, 2026-10-06): does a version's direction carry an edge, or only *when* it trades? Each listed version runs beside its flip (`strategy.invert.flip`: the same signals traded the other way, the stop and target at the same distances from the entry, so R is in the same unit; price levels are mirrored around the signal bar's close, distance levels, break-even and trailing carry over; `manage` rules and `update: each_bar` are refused). The trades are paired by entry time over the version's tracks, and the direction is drawn at random per signal `draws` times (default 2,000; `evidence.stats.direction_placebo`, a paired sign-flip test). The answer adds a table: signals paired (and unpaired: a position that blocked a later signal), the real and flipped mean R, the random median and 95th percentile, p, and a verdict: `beats the placebo` (p ≤ 0.05), `no better than a random direction`, or `too few to conclude` (under 100 pairs); over 20% unpaired is flagged as a weak pairing. A version that can't beat its placebo gets no rescue by filters or sweeps (its result is timing). Nothing is counted for the FDR. Example: `control/jobs/placebo-orb.yaml`. **Timing** (`timing: true`, audit A-32, 2026-10-10): the job also runs an `anytime` twin (the version entering at market whenever it is flat and its filters pass, the same filters, stop, target and exits; a two-sided version one twin per side) and ranks the version's mean R among random sets of as many `anytime` trades per track and side (`evidence.stats.timing_placebo`): `beats any moment` (p ≤ 0.05) or `no better than any moment its filters allow` (the result is the filters' drift, not the trigger's). The Lab's `auto-placebo-*` jobs carry it. Example: `control/jobs/timing-placebo-winners.yaml`.
+
+- **Meta-label jobs** (`job: metalabel`, T-79, I-019, 2026-10-10; `src/tradelab/research/metalabel.py`): can a second, shallow model tell which of a version's trades to skip before they open? Each run is the version itself with every trade's features, known when it opened: side, hour, weekday, volatility (ATR 14 / ATR 100), where the last close stands in the last 20 and 100 bars (turned to the trade's side), the trend (close − SMA 50 in ATRs), the last bar's body, the mean R of the track's last 5 closed trades (`backtest(features=True)`; only bars closed by the entry). At the end the tracks' trades are pooled and cut into 6 groups of equal time; each group is judged by bagged depth-2 regression trees on R (30 trees, fixed seed, nothing tuned) trained on the other groups' trades, purged and embargoed 5 days (`evolver/cpcv.py` `purged`); a trade the model expects to lose is skipped. The same on every 2 of 6 groups gives 5 CPCV paths. The answer's table: all, kept and skipped trades (mean R ±90%), the R the filter adds, the paths on which the kept trades' total beats all trades', what the model reads, and a verdict: `helps` only when the skipped trades lose beyond the noise (the gate `decide.verdict_avoid`), on most paths, and the kept trades earn (`screen.job`); a model with under 100 training trades judges nothing. `+meta` (the kept trades) is counted for the FDR. Give it 10Y. Using a model that helps in a strategy (the Trader computing the same features and the trained trees) is the next part, built only once a job says `helps`. Example:
+
+```yaml
+job: metalabel
+question: "Can a model skip index_orb's losing trades?"
+strategies: [index_orb@v2]
+periods: [10Y]
+```
 
 - **Cost stress** (`costs:`, tools audit A-25): the job's runs use these values for the named symbols instead of `config/costs.yaml`'s (swaps and the hourly spread factors stay the symbol's own). A stress test only adds costs: a value below the model's, an unknown field or a symbol the job doesn't run is refused. The answer names the stressed costs under its question.
 

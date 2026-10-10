@@ -139,7 +139,7 @@ def test_the_worker_tops_up_while_awake_and_not_while_asleep(tmp_path):
     (root / "control/research.yaml").write_text('timezone: UTC\ndefault: "off"\n')
     src = Minutes()
     cache = BarCache(data / "bars", src)
-    now = datetime.now(UTC).replace(second=0, microsecond=0)
+    now = WED                                    # a weekday: EURUSD trades (the real clock failed on weekends)
     cache.ensure("EURUSD", "M1", now - timedelta(hours=5), now - timedelta(hours=4))
     w = ResearchWorker(root, data, NoWork(root, data, lambda: cache, None), commit=False)
     st = w.tick(now)

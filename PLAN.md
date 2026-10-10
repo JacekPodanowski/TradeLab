@@ -27,6 +27,8 @@ Every improvement that worked is in knowledge/compendium.md → Improvements tha
 
 ## Last runs
 
+- Developer (Opus 5.5) · 2026-10-10 02:20 UTC · Filter trades with a meta-label model (T-79): part 1 of 2 done (the job) · 9 new
+  tests, full suite 1,040 passed · job metalabel-winners sent, check T-86; part 2 (the model in a strategy) waits for `helps`.
 - Inventor · 2026-10-10 00:15 UTC · Lab online (last commit 22:41, queue under 1 h) · **the significant step: the
   random-moment placebo (direction 1 robustness, audit A-32)**, built and tested, job timing-placebo-winners sent; 4
   versions (xauusd_h4_donchian v2 D1 trend, v3 trend exit; supertrend v5 D1 trend; tsmom_12m v3 = v2's crypto fix
@@ -34,7 +36,6 @@ Every improvement that worked is in knowledge/compendium.md → Improvements tha
 - Manager · 2026-10-10 ~00:40 UTC · Lab online (last commit 22:41) · cleared the inbox (34 files, 14 live drafts checked; xagusd_h1_ema_cross v2 written: v1 had 16 trades), added month_of_year() and 3 calendar strategies, wrote the why of supertrend_ema200_trend v4, 5 new topics; the Lab results (SINCE) otherwise left for the next run.
 - Manager · 2026-10-09 18:15 UTC · Lab online (last commit 17:43) · short run, nothing new from the Lab: handed-back rules K-trends-005 and K-crypto-002 to failed.md, K-indices-003 retest sent (formation nas100_turn_of_month_wide, NAS100 + US500).
 - Manager · 2026-10-09 17:50 UTC · Lab online (last commit 15:43) · the Trader's rows still stale (T-74); owner's chart-pattern finding: 2 of 15 coded (island reversals, untested); index_orb v2's why kept, supertrend_ema200_trend v2 written into compendium Proven (K-trends-008, Inventor's handoff), 3 broker answers → For you; topics: 4 answered kept until their inbox files are reviewed, 6 gap topics sent; 23 inbox files left (the converter first, T-73).
-- Manager · 2026-10-09 15:30 UTC · Lab online (last commit 14:56) · short run: index_orb v2's why written; knowledge check: 3 rules archived as needs_more_data, left for the Inventor; Trader rows silent since 10-07 19:22 → T-74; inbox reviews and the chart patterns left for the next run.
 
 ## For the Inventor
 
@@ -62,10 +63,10 @@ Handoffs from the Inventor (a Manager task it saw undone), at most 3 lines each;
 The toughest builds, marked by the Inventor (INVENTOR.md task 4), toughest and most valuable first; one line each
 pointing to its task, with why it matters. The Developer (DEVELOPER.md) takes the top one that isn't blocked.
 
-- **T-79 Filter trades with a meta-label model** (TODO.md, Opus 2): skipped losing trades save their whole round
-  trip on index_orb's 1,687 trades; owner-approved (I-019). (Seeded by the owner session 2026-10-09; the Inventor re-ranks.)
 - **Direction 8 part 1, the formation-discovery scan**: shapes nobody published are exactly the Inventor's edge;
   owner-approved (I-021).
+- (Developer) **The meta-label model in a strategy** (T-79 part 2): once job metalabel-winners says `helps`, the
+  Trader and the backtester need the same features and the frozen trained trees as a filter: build it only then.
 
 ## Inventions
 
@@ -181,6 +182,7 @@ rule gets its test in the same run (CLAUDE.md, Rules of work 11).
 
 ## Done
 
+- 2026-10-10 · The meta-label filter test (T-79): `job: metalabel` judges a shallow skip-model out of sample.
 - 2026-10-10 · The random-moment placebo (audit A-32): `timing: true` in a placebo job; the auto placebo jobs carry it.
 - 2026-10-07 · supertrend_ema200_trend v2 replaces v1 on the demo (owner): the first entry of compendium.md →
   Improvements that worked.

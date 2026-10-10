@@ -78,12 +78,13 @@ def default_cache(root: Path | None = None, data: Path | None = None):
 
 
 def backtest(strategy_path_or_doc, symbol: str, tf: str, start: datetime, end: datetime, cache=None,
-             costs: dict[str, dict] | None = None, resume: dict | None = None) -> dict:
+             costs: dict[str, dict] | None = None, resume: dict | None = None, features: bool = False) -> dict:
     """Backtest one track (symbol x timeframe) of a strategy over [start, end). `strategy_path_or_doc` is a TSF
     file or an already loaded document (e.g. an evolver variant). Returns the engine's summary
     ({r, trades, pf, max_dd_r, sd_r, trades_r, exits, skipped, ...}) plus start, end, data_warning, m1_bars.
     Stopped by a scheduler worker (research/progress.py) it raises Cancelled with its checkpoint (the engine state
-    after the last whole month); `resume` = that checkpoint goes on from there, with the same numbers."""
+    after the last whole month); `resume` = that checkpoint goes on from there, with the same numbers. `features`
+    adds `trade_features`: per trade the meta-label features known when it opened (research/metalabel.py)."""
     start, end = _utc(start), _utc(end)
     if end <= start:
         raise ValueError(f"empty period: {start:%Y-%m-%d} .. {end:%Y-%m-%d}")
@@ -102,7 +103,11 @@ def backtest(strategy_path_or_doc, symbol: str, tf: str, start: datetime, end: d
         path, temp = Path(strategy_path_or_doc), False
         doc = load(path)
     try:
-        return _run(path, doc, symbol, tf, start, end, cache, (costs or {}).get(symbol), resume)
+        out = _run(path, doc, symbol, tf, start, end, cache, (costs or {}).get(symbol), resume)
+        if features:
+            from ..research.metalabel import trade_features
+            out["trade_features"] = trade_features(cache, symbol, tf, start, end, out["trade_log"])
+        return out
     finally:
         if temp:
             path.unlink(missing_ok=True)

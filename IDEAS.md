@@ -44,7 +44,7 @@ Not proposals yet: moved from TODO.md on 2026-09-30. When one becomes worth buil
 2026-10-04 · I-001 · BIG · REJECTED · separate news-calendar service (you: "later, after Phase 3")
 -->
 
-2026-10-09 · I-019 · BIG · APPROVED → TODO T-79 · a second, shallow model learns which of a strategy's trades to skip (meta-labelling; purged CPCV folds; a filter job first)
+2026-10-09 · I-019 · BIG · APPROVED → DONE (T-79, 2026-10-10: `job: metalabel`) · a second, shallow model learns which of a strategy's trades to skip (meta-labelling; purged CPCV folds; a filter job first)
 2026-10-09 · I-020 · BIG · APPROVED → TODO T-80 · the search run on 100 shuffled price paths (A-27 part 3), after the climb (T-69) and a cost estimate; the 0.02 threshold stays the owner's
 2026-10-09 · I-021 · BIG · APPROVED → PLAN.md direction 8 (T-81) · formation discovery: unnamed recurring shapes as candidates in formations/discovered/, every candidate counted in the multiple-testing total
 2026-10-09 · the evolver's search rule · DECIDED (owner, brainstorm: "replace its search") · the step-by-step climb (TODO T-69) replaces the +0.10R finding bar, LORD++ and CPCV search: a step counts when it beats the current best on the 7 training years (total and R a trade higher, ≥ 1 standard error, most years) and an evolution is kept only if it also holds on the last 3 years before the holdout; the gates before trading are unchanged

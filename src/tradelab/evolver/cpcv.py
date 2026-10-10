@@ -40,12 +40,11 @@ def _group_of(t: datetime, gs: list[tuple[datetime, datetime]]) -> int | None:
     return None
 
 
-def _train(trades: list[Trade], gs, test: set[int], embargo: timedelta) -> list[float]:
-    """The R of the trades a split may train on: outside every test group, not touching one, not opened in the
-    embargo after one."""
+def purged(spans: list[tuple[datetime, datetime]], gs, test: set[int], embargo: timedelta) -> list[int]:
+    """The indexes of the (open, exit) spans a split may train on: outside every test group, not touching one,
+    not opened in the embargo after one (research/metalabel.py trains its model on these)."""
     out = []
-    for o, x, r in trades:
-        ot, xt = datetime.fromisoformat(o), datetime.fromisoformat(x)
+    for i, (ot, xt) in enumerate(spans):
         bad = False
         for g in test:
             a, b = gs[g]
@@ -56,8 +55,14 @@ def _train(trades: list[Trade], gs, test: set[int], embargo: timedelta) -> list[
                 bad = True
                 break
         if not bad and _group_of(ot, gs) is not None:
-            out.append(r)
+            out.append(i)
     return out
+
+
+def _train(trades: list[Trade], gs, test: set[int], embargo: timedelta) -> list[float]:
+    """The R of the trades a split may train on (purged())."""
+    spans = [(datetime.fromisoformat(o), datetime.fromisoformat(x)) for o, x, _ in trades]
+    return [trades[i][2] for i in purged(spans, gs, test, embargo)]
 
 
 def _mean(xs: list[float]) -> float | None:

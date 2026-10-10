@@ -2,7 +2,7 @@
 
 A job is a file `control/jobs/<id>.yaml`:
 
-    job: sweep                       # backtest | sweep | filter | placebo
+    job: sweep                       # backtest | sweep | filter | placebo | metalabel
     question: "Is 10R still best on NAS100 after costs?"
     strategies: [index_orb@v1]       # sweep: exactly one; backtest, filter: any number
     symbols: [NAS100]                # optional: the version's active symbols (a backtest or placebo: any active one,
@@ -30,6 +30,15 @@ otherwise the result comes from when it trades (volatility, a session), and a ve
 has no edge of its own (validatedstrategies.com retires an archetype at this gate). Nothing is counted for the FDR:
 it tests a version, it tries no new one.
 
+A metalabel job (T-79, I-019) asks whether a second, shallow model can tell a version's losing trades from its
+winners before they open (research/metalabel.py): each run is the version itself with every trade's features (the
+session, the volatility, where price stands in its range, the trend, the last trades' results), and at the end the
+model is trained and judged on purged out-of-sample folds of the pooled trades (the CPCV of T-59). It helps when the
+trades it would skip lose beyond the noise (the gate decide.verdict_avoid) on most CPCV paths, and the trades it
+keeps earn (screen.job): skipping them adds their R to a version that earns. Its `+meta` variant (the kept
+trades) is counted for the evolver's FDR like a filter's `+`. Give it a long period (10Y): a model needs 100
+training trades a fold.
+
 `timing: true` adds the random-moment placebo (tools audit A-32, 2026-10-10): a twin, `anytime`, enters at market
 whenever it is flat and the version's filters pass (every entry trigger set to true, the same filters, stop, target
 and exits; a two-sided version gets one twin per side, `anytime_long` and `anytime_short`), and the version's mean R
@@ -54,6 +63,7 @@ import logging
 import math
 import os
 import re
+import statistics
 import threading
 import time
 from dataclasses import dataclass, field
@@ -68,7 +78,7 @@ from .backfill import PERIODS, holdout_start, period_range
 
 log = logging.getLogger("tradelab.jobs")
 UTC = timezone.utc
-KINDS = ("backtest", "sweep", "filter", "placebo")
+KINDS = ("backtest", "sweep", "filter", "placebo", "metalabel")
 LATER = ("walkforward", "compare", "replay")
 KEYS = {"job", "question", "strategies", "target", "symbols", "timeframes", "periods", "params", "costs",
         "indicators", "filters", "draws", "timing"}
@@ -573,7 +583,7 @@ def open_job(root: Path, data: Path, path: Path, now: datetime | None = None) ->
 
 def unit(job: Job, r: Run) -> tuple:
     """One run as a backtest unit (evolver/pool._one's job tuple), the cost stress included."""
-    kw = {"costs": job.costs} if job.costs else {}
+    kw = ({"costs": job.costs} if job.costs else {}) | ({"features": True} if job.kind == "metalabel" else {})
     return (job.docs[(r.strategy, r.variant)] if r.variant != "base" else str(job.paths[r.strategy]),
             r.symbol, r.tf, r.start.isoformat(), r.end.isoformat(), kw)
 
@@ -585,6 +595,10 @@ def store_run(job: Job, rec: dict, r: Run, got: tuple) -> None:
         rec["runs"][r.key] = {k: v for k, v in s.items() if not isinstance(v, list) and k != "m1_bars"}
         if job.kind == "placebo":                                # the trades' entry times and R, to pair them
             rec["runs"][r.key]["log"] = [[t[0], t[3], t[2]] for t in s.get("trade_log") or []]   # time, R, side
+        if job.kind == "metalabel":                              # open, exit, R, features (None: too little history)
+            fs = s.get("trade_features") or []
+            rec["runs"][r.key]["log"] = [[t[0], t[1], t[3], fs[i] if i < len(fs) else None]
+                                         for i, t in enumerate(s.get("trade_log") or [])]
     else:                                                        # one bad run is reported, the job goes on
         log.warning("job %s run %s: %s", job.id, r.key, s)
         rec["runs"][r.key] = {"error": str(s)[:300]}
@@ -613,6 +627,10 @@ def close_job(root: Path, data: Path, job: Job) -> str:
     rec = st[job.id]
     rec.update(state="done", finished_at=datetime.now(UTC).isoformat(timespec="seconds"))
     _save(data, st)
+    if job.kind == "metalabel":
+        rec["metalabel"] = metalabel_results(root, job, rec)
+        _save(data, st)
+        _count_meta(data, job, rec)
     if job.kind in ("sweep", "filter"):
         _count_variants(data, job, rec)
     write_answer(root, job, rec)
@@ -703,6 +721,67 @@ def _count_variants(data: Path, job: Job, rec: dict) -> None:
                                 "trades": n, "r": round(pool["r"], 4), "p": None if p is None else round(p, 6)}) + "\n")
 
 
+def _count_meta(data: Path, job: Job, rec: dict) -> None:
+    """A metalabel job's `+meta` variant (the trades its model keeps, out of sample) into variants.jsonl, one line
+    per strategy, the first period only (as _count_variants)."""
+    at = datetime.now(UTC).isoformat(timespec="seconds")
+    first = job.runs[0].period if job.runs else None
+    with (_dir(data) / "variants.jsonl").open("a", encoding="utf-8") as f:
+        for strategy in job.paths:
+            m = (rec.get("metalabel") or {}).get(f"{strategy}|{first}") or {}
+            k = m.get("kept") or {}
+            f.write(json.dumps({"at": at, "job": job.id, "hash": job.hash, "family": strategy.split("@")[0],
+                                "strategy": strategy, "variant": "+meta", "period": first, "runs": None,
+                                "trades": k.get("n", 0), "r": k.get("r", 0.0), "p": k.get("p")}) + "\n")
+
+
+# ---------------- a metalabel job's model ----------------
+def metalabel_trades(job: Job, runs: dict, strategy: str, period: str) -> list[dict]:
+    """Every trade of `strategy` in `period`, its tracks pooled: [{open, exit, r, x (features or None)}]."""
+    out = []
+    for r in job.runs:
+        if r.strategy == strategy and r.period == period:
+            out += [{"open": x[0], "exit": x[1], "r": float(x[2]), "x": x[3]}
+                    for x in (runs.get(r.key) or {}).get("log") or []]
+    return out
+
+
+def metalabel_results(root: Path, job: Job, rec: dict) -> dict[str, dict]:
+    """{"strategy|period": the model judged out of sample (metalabel.evaluate), its numbers and verdict}."""
+    from ..analyzer.stats import p_two_sided
+    from ..evidence import Sample, gate
+    from . import metalabel as ML
+    out = {}
+    for strat, per in dict.fromkeys((r.strategy, r.period) for r in job.runs):
+        runs_ = [r for r in job.runs if r.strategy == strat and r.period == per]
+        e = ML.evaluate(metalabel_trades(job, rec["runs"], strat, per), runs_[0].start.isoformat(),
+                        runs_[0].end.isoformat())
+
+        def part(ts: list[dict]) -> dict:
+            rs = [t["r"] for t in ts]
+            m, half = ML.mean_ci(rs, Z)
+            sd = statistics.stdev(rs) if len(rs) >= 2 else None
+            p = p_two_sided(m / (sd / math.sqrt(len(rs))), len(rs) - 1) if sd else None
+            return {"n": len(rs), "r": round(sum(rs), 4), "mean": None if m is None else round(m, 4),
+                    "half": None if half is None else round(half, 4), "sd_r": None if sd is None else round(sd, 4),
+                    "p": None if p is None else round(p, 6)}
+        res = {"n": e["n"], "no_features": e["no_features"], "unjudged": e["unjudged"],
+               "all": part(e["kept"] + e["skipped"]), "kept": part(e["kept"]), "skipped": part(e["skipped"]),
+               "paths": e["paths"], "beat": e["beat"], "share": e["share"],
+               "mean_d": None if e["mean_d"] is None else round(e["mean_d"], 4), "splits": e["splits"]}
+        avoid = gate("decide.verdict_avoid", root).test(
+            Sample.trades([(t["exit"], t["r"]) for t in e["skipped"]]), record=False) if e["skipped"] else None
+        res["screen"] = screened(root, {"trades": res["kept"]["n"], "r": res["kept"]["r"], "sd_r": res["kept"]["sd_r"]})
+        res["verdict"] = ("too few to conclude" if e["n"] < MIN_TRADES else
+                          "skips nothing: the model expects every trade to earn" if not e["skipped"] else
+                          "no help: the skipped trades don't clearly lose" if not avoid else
+                          "no help: the skipped trades lose on too few paths" if (e["share"] or 0) <= 0.5 else
+                          "no help: the kept trades don't earn either (skipping a loser's trades)" if not res["screen"] else
+                          "helps: the skipped trades lose, on most paths")
+        out[f"{strat}|{per}"] = res
+    return out
+
+
 def variants_tried(data: Path, family: str | None = None) -> int:
     """Sweep variants tried so far (all, or one family's): the evolver adds them to its FDR total."""
     try:
@@ -780,6 +859,14 @@ def write_answer(root: Path, job: Job, rec: dict) -> Path:
                      "table below draws the direction at random per signal. p = the share of random directions doing at "
                      f"least as well as the real one: p <= {PLACEBO_P} = the direction beats a coin; above it the result "
                      "comes from when the version trades, not which way.")
+    if job.kind == "metalabel":
+        lines.append("metalabel: a shallow model (bagged depth-2 trees on R) learns from each trade's features when it "
+                     "opened which trades to skip (research/metalabel.py); every trade is judged once by a model "
+                     "trained on the other 5 of 6 time groups, purged and embargoed. `kept` = the trades it takes, "
+                     "`skipped` = the ones it would skip; `paths` = the CPCV paths (every 2 of 6 groups) on which the "
+                     "kept trades' total R beats all the trades'. It helps when the skipped trades lose beyond the "
+                     "noise (decide.verdict_avoid) on most paths and the kept trades earn (screen ✓); `+meta` is "
+                     "counted for the evolver's FDR.")
     if job.kind == "sweep":
         lines.append(f"tried {tried} variants besides the version itself: the best of {tried + 1} flatters itself "
                      "(counted for the evolver's FDR in data/research/jobs/variants.jsonl); a difference inside "
@@ -827,6 +914,21 @@ def write_answer(root: Path, job: Job, rec: dict) -> Path:
                 lines.append(f"| {strat} (timing) | {per} | {t['n']} | {t['pool']} | {t['real']:+.3f} | "
                              f"{t['anytime']:+.3f} | {t['median']:+.3f} | {t['p95']:+.3f} | {t['p']:.3f} | "
                              f"{_timing_verdict(t)} |")
+    if job.kind == "metalabel":
+        lines += ["", "## Meta-label model: out of sample (tracks pooled)",
+                  "| strategy | period | trades | all mean R ±90% | kept N | kept mean R ±90% | skipped N | "
+                  "skipped mean R ±90% | R added | paths better | verdict |", "|---|---|---|---|---|---|---|---|---|---|---|"]
+        for key, m in (rec.get("metalabel") or {}).items():
+            strat, per = key.split("|", 1)
+            f = lambda p: "-" if p["mean"] is None else f"{p['mean']:+.3f}" + (f" ±{p['half']:.3f}" if p["half"] is not None else "")  # noqa: E731
+            extra = "".join([f" ({m['unjudged']} unjudged)" if m["unjudged"] else "",
+                             f" ({m['no_features']} without history)" if m["no_features"] else ""])
+            lines.append(f"| {strat} | {per} | {m['n']}{extra} | {f(m['all'])} | {m['kept']['n']} | {f(m['kept'])}"
+                         f"{' screen ✓' if m['screen'] else ''} | {m['skipped']['n']} | {f(m['skipped'])} | "
+                         f"{-m['skipped']['r']:+.1f} | {m['beat']}/{m['paths']} | {m['verdict']} |")
+            if m["splits"]:
+                lines.append("| | | reads: " + ", ".join(f"{k} {v}" for k, v in list(m["splits"].items())[:5])
+                             + " | | | | | | | | |")
     lines += ["", "## Runs", "| strategy | variant | symbol | tf | period | N | R | mean R/tr ±90% | PF | max DD R | note |",
               "|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in job.runs:
@@ -865,6 +967,11 @@ def summary(root: Path, job: Job, rec: dict, most: int = 6) -> str:
                 tt = timing_placebo(*timing_samples(job, runs, strat, per), draws=job.draws)
                 if tt["n"]:
                     parts[-1] += f", timing: {_timing_verdict(tt)} (p {tt['p']:.3f})"
+    elif job.kind == "metalabel":
+        for key, m in (rec.get("metalabel") or {}).items():
+            strat, per = key.split("|", 1)
+            parts.append(f"{strat} {per}: meta-label {m['verdict']} (skips {m['skipped']['n']} of {m['n']}, "
+                         f"R added {-m['skipped']['r']:+.1f}, {m['beat']}/{m['paths']} paths)")
     else:
         groups: dict[tuple[str, str, str], list[dict]] = {}
         for r in job.runs:

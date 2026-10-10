@@ -169,7 +169,7 @@ Signposts, so you open the right file first. Each module's docstring says the re
 | A condition or function in expressions | `strategy/expr.py` | STRATEGY_FORMAT.md §3.6 |
 | Stop / target / break-even / trailing behaviour | `strategy/manage.py`, `strategy/orders.py`, `backtest/fills.py` (one reading for the backtester and the Trader) | STRATEGY_FORMAT.md, ARCHITECTURE.md |
 | Costs, swaps, slippage | `config/costs.yaml`, `execution/costs.py`, `backtest/extra.py` | RESEARCH.md, research/TOOLS_AUDIT.md (A-02, A-24, A-25) |
-| A research job kind (backtest, sweep, filter, placebo) | `research/jobs.py`; the flip / inverse of a strategy: `strategy/invert.py` | RESEARCH.md → Research jobs |
+| A research job kind (backtest, sweep, filter, placebo, metalabel) | `research/jobs.py`; the flip / inverse of a strategy: `strategy/invert.py`; the meta-label model (features, trees, purged folds): `research/metalabel.py` | RESEARCH.md → Research jobs |
 | The backfill grid, its periods, the holdout seal | `research/backfill.py`, `backtest/run.py` | RESEARCH.md, EVIDENCE.md §2 |
 | A formation, the event study, a verdict | `formations/<id>.yaml`; `formations/spec.py`, `study.py`, `run.py`, `report.py` | formations/README.md, AI_TEAM.md |
 | The evolver (the climb, variants, deploy, promote/retire) | `evolver/climb.py`, `search.py`, `variants.py`, `deploy.py`, `lifecycle.py`, `portfolio.py`, `cpcv.py` (a tool), `store.py` (data/evolver/); limits in `control/evolution.yaml` (`climb:`), gates `decide.climb_*` | EVOLUTION.md |

@@ -1,7 +1,7 @@
 ---
-at: 2026-10-10 00:15 UTC
+at: 2026-10-10 02:20 UTC
 lab: online
-by: Inventor (Opus 5.5)
+by: Developer (Opus 5.5)
 ---
-# A timing test for long-only winners, four new versions
-**Four strategies now meet Proven by the letter, three distinct edges**: index_orb v2, supertrend_ema200_trend v4 and the gold H4 Donchian breakout (xauusd_h4_donchian and xauusd_h4_breakout_ema are one MQL5 rule twice). The gold breakout is long only, and gold rose for a decade, so it would beat the direction placebo even with no edge. **I built a new test, the random-moment placebo** (`timing: true` in a placebo job, audit A-32). It checks whether a version's entries beat entering at any moment its filters allow, and every winner is in its first job (timing-placebo-winners). Four new versions with one change each: **xauusd_h4_donchian v2** (the D1 trend must agree), **v3** (no 2R cap: out at the 10-bar low), **supertrend v5** (the D1 Supertrend must agree) and **tsmom_12m v3** (v2's bitcoin fix alone, as you asked; v2 pruned). Two new-market jobs: the gold breakout on six markets, and tsmom on five.
+# A model that learns which trades to skip, tested out of sample
+**A research job can now ask whether a second, shallow model can pick out a strategy's losing trades before they open** (`job: metalabel`, T-79, the meta-labelling you approved as I-019). It reads what was known at each entry (session, volatility, where price stands in its range, the trend, the last trades' results) and is judged only on trades it never trained on (6 purged time groups and 5 CPCV paths). **It says "helps" only when the trades it would skip clearly lose, on most paths, and the trades it keeps still earn**, so skipping a loser's trades never counts as help. **The first job is sent: index_orb v2 and supertrend v4 on 10 years** (results/jobs/metalabel-winners.md when the Lab answers). Using a model that helps in live trading is the next part, built only after a job says it helps.

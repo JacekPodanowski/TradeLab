@@ -318,3 +318,40 @@ def test_a_backtest_job_tries_a_version_on_new_markets(tmp_path):
     (root / "control" / "symbols.yaml").write_text("active: [EURUSD, GBPUSD]\n")
     with pytest.raises(J.JobError, match="can't run on symbols XAUUSD"):          # only an active symbol
         J.parse(root, root / "control/jobs/j1.yaml")
+
+
+def test_a_metalabel_job_keeps_each_trades_features_and_judges_the_model(tmp_path, m1):
+    # T-79: a second, shallow model learns which of the version's trades to skip, judged out of sample
+    root = job_repo(tmp_path, {"job": "metalabel", "question": "can a model skip the losers?", "strategies": ["brk@v1"],
+                               "periods": [PERIOD]})
+    job = J.parse(root, root / "control/jobs/j1.yaml")
+    assert set(v for (_, v) in job.docs) == {"base"} and J.unit(job, job.runs[0])[5] == {"features": True}
+    data, cache = tmp_path / "data", BarCache(tmp_path / "bars", Source(m1))
+    assert J.step(root, data, cache) == "job j1 done: 1 runs"
+    rec = J.load_state(data)["j1"]
+    log_ = rec["runs"]["brk@v1|base|EURUSD|M15|2026-01-12..2026-02-28"]["log"]
+    assert log_ and all(len(x) == 4 and (x[3] is None or len(x[3]) == 9) for x in log_)
+    assert any(x[3] is not None for x in log_)
+    m = rec["metalabel"]["brk@v1|2026-01-12..2026-02-28"]
+    assert m["n"] + m["no_features"] == len(log_) and m["kept"]["n"] + m["skipped"]["n"] == m["n"]
+    if m["kept"]["n"] and m["kept"]["mean"] <= 0:                          # the synthetic breakout loses: whatever
+        assert not m["verdict"].startswith("helps")                         # it skips, a loser isn't helped
+    md = (root / "results/jobs/j1.md").read_text(encoding="utf-8")
+    assert "# JOB j1 | metalabel" in md and "## Meta-label model: out of sample" in md
+    row = json.loads((data / "research/jobs/variants.jsonl").read_text())
+    assert row["variant"] == "+meta" and row["trades"] == m["kept"]["n"]
+
+
+def test_a_metalabel_verdict_needs_the_skipped_trades_to_lose_beyond_the_noise():
+    from .test_metalabel import synthetic
+    a, b = datetime(2018, 1, 1, tzinfo=UTC), datetime(2024, 1, 1, tzinfo=UTC)
+    for edge, verdict in ((True, "helps: the skipped trades lose, on most paths"), (False, "no help")):
+        job = J.Job("m", "metalabel", "", "h", [J.Run("x@v1", "base", "XAUUSD", "H1", "6Y", a, b)])
+        log_ = [[t["open"], t["exit"], t["r"], t["x"]] for t in synthetic(edge=edge)]
+        res = J.metalabel_results(ROOT, job, {"runs": {job.runs[0].key: {"log": log_}}})["x@v1|6Y"]
+        assert res["verdict"].startswith(verdict) and res["n"] == 900
+        assert res["kept"]["n"] + res["skipped"]["n"] == 900
+    # a losing version: the model skips most of its trades and they lose, but what it keeps doesn't earn
+    log_ = [[t["open"], t["exit"], t["r"] - 0.8, t["x"]] for t in synthetic()]
+    res = J.metalabel_results(ROOT, job, {"runs": {job.runs[0].key: {"log": log_}}})["x@v1|6Y"]
+    assert res["verdict"].startswith("no help") and res["skipped"]["mean"] < 0
