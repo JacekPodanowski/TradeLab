@@ -3,7 +3,7 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- formation **magic_hour_reversion**: rejected; 27,457 events; excess +0.01 R; as a trade -0.31R after costs on 45,349
+- formation **one_way_open**: rejected; 11,863 events; excess +0.01 R; as a trade -0.17R after costs on 11,662
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-10 · **xtiusd_session_open_momentum** · 3Y -0.18R/tr ±0.03 on 2305: loses now, the interval is below 0
@@ -60,6 +60,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - formation: 2026-10-10 · **xauusd_hour_0500_drift** · rejected; 2,580 events; excess +0.00 R; as a trade -0.07R after costs on 2,580
 - formation: 2026-10-10 · **xagusd_three_low_macd_reversal** · rejected; 4,170 events; excess +0.01 R; as a trade -0.40R after costs on 5,463
 - formation: 2026-10-10 · **opening_gap_continuation** · rejected; 2,709 events; excess -0.03 R; as a trade -0.17R after costs on 3,024
+- formation: 2026-10-10 · **one_way_open** · rejected; 11,863 events; excess +0.01 R; as a trade -0.17R after costs on 11,662
 - formation: 2026-10-10 · **midday_mean_reversion** · rejected; 25,714 events; excess +0.01 R; as a trade -0.17R after costs on 25,685
 - formation: 2026-10-10 · **magic_hour_reversion** · rejected; 27,457 events; excess +0.01 R; as a trade -0.31R after costs on 45,349
 - formation: 2026-10-10 · **ibs_daily_oversold_uptrend** · rejected; 475 events; excess -0.06 R; as a trade -0.08R after costs on 616

@@ -26,7 +26,7 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | date | file | from | state |
 |---|---|---|---|
 | 2026-10-10 | `strategies/eighty_twenty_bar/v1.tsf.yaml` | explore-20261010-2236#2 | testing |
-| 2026-10-10 | `formations/one_way_open.yaml` | explore-20261010-2236#1 | testing |
+| 2026-10-10 | `one_way_open` |  | archived: rejected; 11,863 events; excess +0.01 R; as a trade -0.17R after costs on 11,662 |
 | 2026-10-10 | `gold_midday_vwap_fade` | explore-20261010-2215#2 | invalid: dry run: a state, not a one-bar event: 90% of its 2419 true XAUUSD M5 bars in th |
 | 2026-10-10 | `magic_hour_reversion` |  | archived: rejected; 27,457 events; excess +0.01 R; as a trade -0.31R after costs on 45,349 |
 | 2026-10-10 | `hour_range_break_fade` |  | archived: rejected; 20,761 events; excess -0.01 R; as a trade -0.13R after costs on 22,973 |

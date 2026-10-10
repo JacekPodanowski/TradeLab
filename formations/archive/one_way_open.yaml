@@ -48,4 +48,26 @@ claim:
   horizon_bars: 10
   direction: with
   move_atr: 1.0
-status: untested
+status: rejected
+results:
+  tested: '2026-10-10'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 11863
+  excess_r: 0.009
+  ci: [-0.006, 0.024]
+  p: 0.31236
+  q: 0.6898
+  hit: 0.498
+  baseline_hit: 0.494
+  backtest:
+    trades: 11662
+    e_r: -0.172
+    ci: [-0.188, -0.156]
+    pf: 0.7
+    total_r: -2007.7
+    cost_atr: 0.202
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.01 R, 90% CI top +0.02 < 0.1; as a trade -0.17R after costs on 11662'
+  report: results/formations/one_way_open.md

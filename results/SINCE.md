@@ -10,17 +10,17 @@ What the Lab produced since the Manager's and the Inventor's last run, then the 
   - … 11 more
 - formation verdicts: 2 new or moved → results/formations/INDEX.md:
   - quarter_hour_boundary_reversal: needs_more_data (its worker died 3 times (out of memory?): too big for this machine's research memory (LAB_)
-  - magic_hour_reversion: rejected (no edge: excess +0.01 R, 90% CI top +0.02 < 0.1; as a trade -0.31R after costs on 45349)
+  - one_way_open: rejected (no edge: excess +0.01 R, 90% CI top +0.02 < 0.1; as a trade -0.17R after costs on 11662)
 - job answers: 17 new → results/jobs/<name>.md: auto-placebo-golden_master-v1, auto-placebo-index_orb-v2, auto-placebo-supertrend_ema200_trend-v3 …
 - evolver: 4 search(es) → results/EVOLVER.md: 3 kept, 1 refused, 0 error(s)
   - golden_master: nothing (no evolution: no step better on train, at full and half steps)
   - tsmom_12m: nothing (no evolution: no step better on train, at full and half steps)
-- drafts from the free agents → research/intake.jsonl: 20 archived, 1 duplicate, 27 imported, 2 invalid
+- drafts from the free agents → research/intake.jsonl: 21 archived, 1 duplicate, 27 imported, 2 invalid
   - williams_vix_fix_capitulation: duplicate (dropped before: the same claim as atr_spike_mean_reversion (fear spike then boun)
-- archived: 22 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- archived: 23 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-10 · **xauusd_propfirm_mr** · 10Y -0.130R/tr on 114 (not above +0.02: no edge now), 10Y -14.8R (-0.13R/tr) on 114: none 
   - 2026-10-10 · **xauusd_xagusd_ema_rsi** · 3Y +0.013R/tr on 360 (not above +0.02: no edge now), 10Y -160.8R (-0.14R/tr) on 1169: n
-  - … 20 more
+  - … 21 more
 - version switches and improvements → control/portfolio.yaml, knowledge/compendium.md: 1
   - tsmom_12m: pin -, prune ['v2'] (was -, -)
 - nothing new: strategies from formations
@@ -40,17 +40,17 @@ Decisions left for the Manager:
   - … 11 more
 - formation verdicts: 2 new or moved → results/formations/INDEX.md:
   - quarter_hour_boundary_reversal: needs_more_data (its worker died 3 times (out of memory?): too big for this machine's research memory (LAB_)
-  - magic_hour_reversion: rejected (no edge: excess +0.01 R, 90% CI top +0.02 < 0.1; as a trade -0.31R after costs on 45349)
+  - one_way_open: rejected (no edge: excess +0.01 R, 90% CI top +0.02 < 0.1; as a trade -0.17R after costs on 11662)
 - job answers: 17 new → results/jobs/<name>.md: auto-placebo-golden_master-v1, auto-placebo-index_orb-v2, auto-placebo-supertrend_ema200_trend-v3 …
 - evolver: 4 search(es) → results/EVOLVER.md: 3 kept, 1 refused, 0 error(s)
   - golden_master: nothing (no evolution: no step better on train, at full and half steps)
   - tsmom_12m: nothing (no evolution: no step better on train, at full and half steps)
-- drafts from the free agents → research/intake.jsonl: 20 archived, 1 duplicate, 27 imported, 2 invalid
+- drafts from the free agents → research/intake.jsonl: 21 archived, 1 duplicate, 27 imported, 2 invalid
   - williams_vix_fix_capitulation: duplicate (dropped before: the same claim as atr_spike_mean_reversion (fear spike then boun)
-- archived: 22 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- archived: 23 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-10 · **xauusd_propfirm_mr** · 10Y -0.130R/tr on 114 (not above +0.02: no edge now), 10Y -14.8R (-0.13R/tr) on 114: none 
   - 2026-10-10 · **xauusd_xagusd_ema_rsi** · 3Y +0.013R/tr on 360 (not above +0.02: no edge now), 10Y -160.8R (-0.14R/tr) on 1169: n
-  - … 20 more
+  - … 21 more
 - nothing new: version switches, strategies from formations
 
 Decisions left for the Inventor:
