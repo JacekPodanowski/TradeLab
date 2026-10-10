@@ -27,6 +27,6 @@ indicators:
   trend: {fn: ema, source: close, length: $trend_len}
 detect: {long: 'high[1] < low[2] and low > high[1] and close[2] < trend[2]'}
 claim: {horizon: 1d, direction: with, move_atr: 1.0}
-status: needs_more_data
+status: testing
 results: {tested: '2026-10-09', study_v: 4, error: 'AttributeError: ''NoneType'' object has no attribute ''get''',
   report: results/formations/island_reversal_bottom_wide.md}

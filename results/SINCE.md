@@ -1,4 +1,4 @@
-# SINCE · 2026-10-09
+# SINCE · 2026-10-10
 
 What the Lab produced since the Manager's and the Inventor's last run, then the decisions left for each. Read this first, open a report only for a line that needs it (MANAGER.md 0, INVENTOR.md 0). Written by lab-sync; numbers are the analyzer's.
 
@@ -12,7 +12,7 @@ What the Lab produced since the Manager's and the Inventor's last run, then the 
   - nas100_turn_of_month_wide: needs_more_data (inconclusive: excess +0.07 R, q 0.556; as a trade +0.03R after costs on 218)
   - session_extreme_shallow_fade: rejected (no edge: excess +0.02 R, 90% CI top +0.04 < 0.1; as a trade -0.20R after costs on 8852)
 - job answers: 2 new → results/jobs/<name>.md: auto-placebo-supertrend_ema200_trend-v4, auto-stress-supertrend_ema200_trend-v4
-- evolver: 14 search(es) → results/EVOLVER.md: 14 kept, 0 refused, 0 error(s)
+- evolver: 15 search(es) → results/EVOLVER.md: 15 kept, 0 refused, 0 error(s)
   - ema200_adx_gold_cross: nothing (no evolution: no step better on train, at full and half steps)
   - fx_ema_cross_daily_trend: nothing (no evolution: no step better on train, at full and half steps)
 - drafts from the free agents → research/intake.jsonl: 11 archived, 8 imported
@@ -44,7 +44,7 @@ Decisions left for the Manager:
   - cp_broadening_top_wide: needs_more_data (inconclusive: excess +0.07 R, q 0.719; as a trade -0.10R after costs on 229)
   - … 3 more
 - job answers: 10 new → results/jobs/<name>.md: auto-placebo-index_orb-v2, auto-placebo-supertrend_ema200_trend-v3, auto-placebo-supertrend_ema200_trend-v4 …
-- evolver: 22 search(es) → results/EVOLVER.md: 14 kept, 6 refused, 2 error(s)
+- evolver: 23 search(es) → results/EVOLVER.md: 15 kept, 6 refused, 2 error(s)
   - ema200_adx_gold_cross: nothing (no evolution: no step better on train, at full and half steps)
   - fx_ema_cross_daily_trend: nothing (no evolution: no step better on train, at full and half steps)
 - drafts from the free agents → research/intake.jsonl: 36 archived, 50 imported, 6 invalid
