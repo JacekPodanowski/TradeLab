@@ -1,0 +1,38 @@
+# Harvested from explore-20261010-2029#2 by the free research agents (2026-10-10); imported untested (T-64).
+formation: '1'
+id: eurusd_hour_0200_drift
+name: EURUSD 02:00 UTC hour closes up
+kind: timing
+source:
+  type: practitioner
+  ref: Ultimate FX Tools, Best Hours to Trade Forex - 23 Years of Data
+  link: https://ultimatefxtools.com/best-hours-to-trade-forex-seasonality/
+  summary: '23 years of hourly candles (2003-2026), 19 markets. EURUSD''s 02:00 UTC hour closed above its open 54.7% of 5,902
+    hours, z +7.26 - the strongest clean hour in the study. The mirror hour, 20:00 UTC, closed down 45.5% (z -6.88).
+
+    '
+  harvest: explore-20261010-2029#2
+description: 'The hourly candle that opens at 02:00 UTC (Asian session) tends to close above its open on EURUSD. The claim
+  is measured over that single hour.
+
+  '
+market:
+  symbols:
+  - EURUSD
+  timeframes:
+  - H1
+session:
+  timezone: UTC
+  windows:
+  - - 02:00
+    - 02:59
+params: {}
+indicators: {}
+detect:
+  long: time_is("02:00")
+  short: 'false'
+claim:
+  horizon_bars: 1
+  direction: with
+  move_atr: 0.5
+status: untested

@@ -13,11 +13,11 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `fx-majors-h4-d1-published-rules` | result in research/inbox/free/fx-majors-h4-d1-published-rules.md (2026-10-10) · 23 searches of about 12 |
 | `bitcoin-ethereum-h1-h4-published-rules` | result in research/inbox/free/bitcoin-ethereum-h1-h4-published-rules.md (2026-10-10) · 5 searches of about 10 |
 | `oil-xtiusd-published-rules` | result in research/inbox/free/oil-xtiusd-published-rules.md (2026-10-10) · 3 searches of about 10 |
-| `explore-20261009-2020` | result in research/inbox/free/explore-20261009-2020.md (2026-10-09) · 24 searches of about 15 |
 | `explore-20261009-2035` | result in research/inbox/free/explore-20261009-2035.md (2026-10-09) · 10 searches of about 15 |
 | `explore-20261009-2103` | result in research/inbox/free/explore-20261009-2103.md (2026-10-09) · 13 searches of about 15 |
 | `explore-20261009-2120` | result in research/inbox/free/explore-20261009-2120.md (2026-10-09) · 9 searches of about 15 |
 | `explore-20261009-2234` | result in research/inbox/free/explore-20261009-2234.md (2026-10-10) · 15 searches of about 15 |
+| `explore-20261010-2029` | result in research/inbox/free/explore-20261010-2029.md (2026-10-10) · 9 searches of about 15 |
 
 ## Imports
 
@@ -25,7 +25,10 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-10-10 | `strategies/turnaround_tuesday/v1.tsf.yaml` | explore-20261009-2234#1 | testing |
+| 2026-10-10 | `strategies/ger40_eurex_expiry_short/v1.tsf.yaml` | explore-20261010-2029#3 | testing |
+| 2026-10-10 | `formations/eurusd_hour_0200_drift.yaml` | explore-20261010-2029#2 | testing |
+| 2026-10-10 | `formations/xauusd_hour_0500_drift.yaml` | explore-20261010-2029#1 | testing |
+| 2026-10-10 | `turnaround_tuesday` | explore-20261009-2234#1 | archived: 10Y -0.043R/tr on 174 (not above +0.02: no edge now), 10Y -7.4R (-0.04R/tr) on 1 |
 | 2026-10-10 | `strategies/xtiusd_ma_cross_long/v1.tsf.yaml` | oil-xtiusd-published-rules#3 | testing |
 | 2026-10-10 | `xtiusd_session_open_momentum` | oil-xtiusd-published-rules#2 | archived: 3Y -0.18R/tr ±0.03 on 2305: loses now, the interval is below 0 |
 | 2026-10-10 | `strategies/xtiusd_seasonal_driving_long/v1.tsf.yaml` | oil-xtiusd-published-rules#1 | testing |
@@ -42,6 +45,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-09 | `gbpusd_friday_london_short` | explore-20261009-2120#1 | archived: 3Y -0.278R/tr on 309 (not above +0.02: no edge now), 10Y -203.6R (-0.20R/tr) on  |
 | 2026-10-09 | `session_extreme_shallow_fade` |  | archived: rejected; 7,097 events; excess +0.02 R; as a trade -0.20R after costs on 8,852 |
 | 2026-10-09 | `formations/quarter_hour_boundary_reversal.yaml` | explore-20261009-2035#2 | testing |
-| 2026-10-09 | `turn_of_candle` |  | archived: rejected; 407,933 events; excess -0.04 R; as a trade -0.67R after costs on 355,0 |
-| 2026-10-09 | `keltner_channel_breakout` |  | archived: rejected; 9,700 events; excess +0.04 R; as a trade -0.06R after costs on 15,991 |
-| 2026-10-09 | `strategies/rsi_trend_pullback/v1.tsf.yaml` | explore-20261009-1928#1 | testing |

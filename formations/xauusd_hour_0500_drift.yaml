@@ -1,0 +1,38 @@
+# Harvested from explore-20261010-2029#1 by the free research agents (2026-10-10); imported untested (T-64).
+formation: '1'
+id: xauusd_hour_0500_drift
+name: XAUUSD 05:00 UTC hour closes up
+kind: timing
+source:
+  type: practitioner
+  ref: Ultimate FX Tools, Best Hours to Trade Forex - 23 Years of Data
+  link: https://ultimatefxtools.com/best-hours-to-trade-forex-seasonality/
+  summary: '23 years of hourly candles (2003-2026), 19 markets. Gold''s 05:00 UTC hour closed above its open 55.6% of 6,022
+    hours, z +8.76 - the strongest liquid hour in the whole study. Fridays only: 57.9% of 1,194 hours, z +5.44.
+
+    '
+  harvest: explore-20261010-2029#1
+description: 'The hourly candle that opens at 05:00 UTC (pre-London) tends to close above its open on XAUUSD. The claim is
+  measured over that single hour; the weekday split is a variant.
+
+  '
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - H1
+session:
+  timezone: UTC
+  windows:
+  - - 05:00
+    - 05:59
+params: {}
+indicators: {}
+detect:
+  long: time_is("05:00")
+  short: 'false'
+claim:
+  horizon_bars: 1
+  direction: with
+  move_atr: 0.5
+status: untested

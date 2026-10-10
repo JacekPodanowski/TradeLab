@@ -1,0 +1,69 @@
+# Harvested from explore-20261010-2029#3 by the free research agents (2026-10-10); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: ger40_eurex_expiry_short
+  version: 1
+  name: GER40 short into the Eurex expiry settlement
+  author: webharvester
+  created: '2026-10-10'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: GER40. On the monthly Eurex expiry Friday (third Friday) short GER40 in the last hour
+    of the cash session and cover at the settlement close. Source: KruegerAlgorithms, "Time of Day and Calendar" (2026-09-29):
+    DAX short in the hour before the Eurex settlement, net +8.7 points (t 2.5, n 96), no reversal in the hour after. The confirmed
+    cousin (FTSE 100) falls into the closing auction on quarterly index-review days (+11.5 bps in holdout, t 3.9; real ticks
+    +11.9 bps, t 4.2).
+
+    '
+  tags:
+  - calendar
+  - index
+  - event
+  - expiry
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261010-2029#3
+market:
+  symbols:
+  - GER40
+  timeframes:
+  - M5
+  - M15
+session:
+  timezone: Europe/Berlin
+  days:
+  - fri
+  entry_windows:
+  - - '16:30'
+    - '16:35'
+  flatten:
+    before_weekend: true
+  max_hold: 65m
+params:
+  sl_atr: 3.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+filters:
+- name: expiry_friday
+  when: nth_weekday(3, fri)
+open:
+  short:
+    trigger: time_is("16:30")
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+  constraints: []
+risk:
+  size: default
