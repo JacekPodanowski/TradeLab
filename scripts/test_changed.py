@@ -40,7 +40,6 @@ AREAS = [
     ("src/tradelab/dashboard/templates/", ["dashboard"]),
     ("src/tradelab/dashboard/static/", ["dashboard"]),
     ("src/tradelab/dashboard/fixtures/", ["dashboard"]),
-    ("deploy/", ["unit/test_trader_autodeploy.py"]),
     ("scripts/trader_autodeploy.py", ["unit/test_trader_autodeploy.py"]),
     ("scripts/lab_watchdog.py", ["unit/test_lab_watchdog.py"]),
     ("scripts/brain_gate.py", ["unit/test_brain_gate.py"]),

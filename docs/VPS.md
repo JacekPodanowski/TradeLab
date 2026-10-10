@@ -29,7 +29,6 @@ network. Nothing new is exposed to the internet. Until then the panel is reached
 | Key | PC (`local`) | VPS (`vps`) | What it does |
 |---|---|---|---|
 | `LAB_MODE` | `local` | `vps` | the Trader's autodeploy picks its compose file by it; later phases switch containers by it |
-| `COMPOSE_PROFILES` | empty | `trader` | the Trader runs as the Lab's `trader` service |
 | `TRADER_URL` | `http://host.docker.internal:8787` | `http://trader:8787` | where the Lab finds the Trader |
 | `LAB_CORES` | empty (= `research.cores`, 6) | `3` | research workers at most, and the research container's CPU cap (`cpus:`) |
 | `LAB_RAM_MB` | empty (no cap) | `2304` | the research container's memory, no swap on top; the workers are sized to fit it |
@@ -72,7 +71,7 @@ is the owner's (it needs the PC, the VPS and `.env`); nothing here reads or prin
 2. **Stop everything on the PC** (close any demo positions in cTrader first if you want a clean start):
 
    ```
-   docker compose -f deploy/trader/compose.yml down
+   docker compose -p tradelab-trader down
    docker compose stop
    ```
 
@@ -105,7 +104,7 @@ is the owner's (it needs the PC, the VPS and `.env`); nothing here reads or prin
    docker compose up -d --build
    ```
 
-   With `COMPOSE_PROFILES=trader` this starts the Trader too. `docker compose ps` should show every container
+   This starts the Trader too (it is the Lab's `trader` service). `docker compose ps` should show every container
    healthy; `docker compose exec lab-sync tradelab trader status` should show the Trader online.
 5. **Cron** (`crontab -e` as root) replaces the PC's Windows tasks:
 
@@ -124,7 +123,6 @@ There is no automatic failover: Docker restarts a crashed Trader on the VPS by i
 unhealthy one. If the VPS is down for long and a Trader must run, do it by hand:
 1. Make sure the VPS Trader is stopped (`docker compose stop trader` on the VPS, if it is reachable). One token pair
    can't be held by two Traders.
-2. On the PC: paste a fresh token pair into `.env`, set `TRADER_URL=http://host.docker.internal:8787`, start the
-   Trader (`docker compose -f deploy/trader/compose.yml up -d`) and the Lab's link to it, which sends it the
-   strategies (`docker compose up -d db lab-sync`).
+2. On the PC: paste a fresh token pair into `.env`, set `TRADER_URL=http://trader:8787`, and start the Trader with
+   the Lab's link to it, which sends it the strategies (`docker compose up -d db lab-sync trader`).
 3. Going back: stop the PC Trader and lab-sync, paste a fresh pair into the VPS `.env` and start its Trader again.

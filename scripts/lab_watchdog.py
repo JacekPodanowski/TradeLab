@@ -3,7 +3,7 @@
 Docker's `restart: unless-stopped` restarts a crashing container, but it gives up after a crash loop and doesn't
 pick up again after Docker Desktop was paused: on 2026-10-06 lab-sync crashed 33 times on a broken
 control/bot.yaml, then stayed down for 3 hours. Windows Task Scheduler runs this every 5 minutes (task "TradeLab
-Lab watchdog"): every TradeLab container (the Lab's compose project and the Trader's) that has exited **with an
+Lab watchdog"): every TradeLab container (the Lab's compose project, the Trader included) that has exited **with an
 error** is started again with `docker compose up -d <service>`. A container you stopped yourself (`docker stop`,
 `docker compose stop`: exit code 0, 137 or 143) is left alone, and nothing happens while Docker Desktop is paused or
 stopped. Each restart is a line in data/lab_watchdog.log.
@@ -24,8 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 LOG = ROOT / "data" / "lab_watchdog.log"
 NO_WINDOW = 0x08000000 if sys.platform == "win32" else 0          # no console flashing from the scheduled task
 STOPPED_BY_HAND = (0, 137, 143)                                  # a clean exit, SIGKILL or SIGTERM from `docker stop`
-PROJECTS = {"tradelab": ["docker", "compose", "-f", str(ROOT / "docker-compose.yml")],
-            "trader": ["docker", "compose", "-f", str(ROOT / "deploy" / "trader" / "compose.yml")]}
+PROJECTS = {"tradelab": ["docker", "compose", "-f", str(ROOT / "docker-compose.yml")]}   # the Trader is its `trader` service
 
 
 def run(cmd: list[str], timeout: int = 120) -> subprocess.CompletedProcess:

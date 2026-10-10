@@ -72,11 +72,13 @@ def test_env_example_has_every_compose_variable():
     assert used <= env_keys, f"missing in .env.example: {used - env_keys}"
 
 
-def test_env_example_has_every_trader_compose_variable():
-    compose = (ROOT / "deploy/trader/compose.yml").read_text(encoding="utf-8")
+def test_the_trader_is_a_service_of_the_lab():
+    """One compose project (owner, 2026-10-10): the VPS Manager shows TradeLab as one app, the Trader inside it."""
+    import yaml as _yaml
+    services = _yaml.safe_load((ROOT / "docker-compose.yml").read_text(encoding="utf-8"))["services"]
+    assert "trader" in services and "profiles" not in services["trader"]
+    assert not (ROOT / "deploy" / "trader" / "compose.yml").exists()
     env_keys = set(re.findall(r"^([A-Z0-9_]+)=", (ROOT / ".env.example").read_text(encoding="utf-8"), re.M))
-    used = set(re.findall(r"\$\{([A-Z0-9_]+)", compose))
-    assert used <= env_keys, f"missing in .env.example: {used - env_keys}"
     assert {"TRADER_TOKEN", "TRADER_NODE_NAME", "BROKER", "CTRADER_ACCESS_TOKEN"} <= env_keys
 
 

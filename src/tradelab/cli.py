@@ -199,7 +199,7 @@ def _broker_use(args) -> int:
     if not args.yes and input(f"Set BROKER={args.name} in .env (the main broker)? [y/N] ").strip().lower() != "y":
         return 1
     set_value(repo_root() / ".env", "BROKER", args.name)
-    print(f"BROKER={args.name}. Restart the Trader to switch: docker compose -f deploy/trader/compose.yml -p tradelab-trader restart")
+    print(f"BROKER={args.name}. Restart the Trader to switch: docker compose restart trader")
     return 0
 
 

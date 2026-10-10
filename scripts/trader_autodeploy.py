@@ -11,12 +11,12 @@ the Developer 02:00, the Manager 16:00 and 23:00 UTC), so the Trader restarts at
     .venv\\Scripts\\python scripts/trader_autodeploy.py --dry-run  say what it would do
 
 Each run: `git fetch origin main`; the Trader's code fingerprint on origin/main (the git trees of src/, Dockerfile,
-pyproject.toml, deploy/trader/) against the `tradelab.code` label of the image the Trader runs. The same → nothing.
+pyproject.toml) against the `tradelab.code` label of the image the Trader runs. The same → nothing.
 Different → only when the Trader is idle (online, no open position, no pending order; asked through the Lab's
 `lab-sync` container, which holds the token): build the image from a clean checkout of origin/main
 (data/trader-build, a git worktree: never the working copy, which may hold someone's unfinished work), label it, and
-recreate the container (`docker compose -f deploy/trader/compose.yml up -d --no-build`; on the VPS, `LAB_MODE=vps` in
-.env, the Trader is the `trader` service of the Lab's docker-compose.yml: `docker compose up -d --no-build trader`).
+recreate the container: the Trader is the `trader` service of the Lab's docker-compose.yml on the VPS and the PC alike
+(`docker compose up -d --no-build trader`; the separate deploy/trader stack is gone since 2026-10-10).
 Busy → it waits for the next slot. Strategies and control/ never need this: the Lab sends them as the bundle. Every
 run is one line in data/trader_autodeploy.log. Docker must be running. On the VPS cron runs it hourly at :07
 (docs/VPS.md).
@@ -33,12 +33,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 HOURS_UTC = (0, 1, 3, 17, 18)                   # an hour after each routine run (the Inventor 00:00, 17:00; the Developer 02:00; the Manager 16:00, 23:00)
-CODE_PATHS = ("src", "config", "Dockerfile", "pyproject.toml", "deploy/trader")   # config/: the image copies it
+CODE_PATHS = ("src", "config", "Dockerfile", "pyproject.toml")   # config/: the image copies it
                                                                                   # (broker symbol maps, costs)
 IMAGE = "tradelab-trader:latest"
 LABEL = "tradelab.code"
-COMPOSE = ["docker", "compose", "-f", str(ROOT / "deploy" / "trader" / "compose.yml")]
-VPS_COMPOSE = ["docker", "compose", "-f", str(ROOT / "docker-compose.yml")]     # LAB_MODE=vps: the `trader` service
+COMPOSE = ["docker", "compose", "-f", str(ROOT / "docker-compose.yml")]     # the Trader is its `trader` service
 BUILD_DIR = ROOT / "data" / "trader-build"
 LOG = ROOT / "data" / "trader_autodeploy.log"
 NO_WINDOW = 0x08000000 if sys.platform == "win32" else 0          # no console flashing from the scheduled task
@@ -66,11 +65,9 @@ def lab_mode(env_file: Path = ROOT / ".env", environ=os.environ) -> str:
     return "vps" if (v or "").strip().strip('"').lower() == "vps" else "local"
 
 
-def up_command(mode: str) -> list[str]:
-    """How the Trader's container is recreated on the new image."""
-    if mode == "vps":
-        return VPS_COMPOSE + ["up", "-d", "--no-build", "trader"]
-    return COMPOSE + ["up", "-d", "--no-build"]
+def up_command(mode: str = "") -> list[str]:
+    """How the Trader's container is recreated on the new image (the same on the VPS and the PC)."""
+    return COMPOSE + ["up", "-d", "--no-build", "trader"]
 
 
 def due(now: datetime, hours=HOURS_UTC) -> bool:

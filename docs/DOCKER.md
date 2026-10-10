@@ -4,30 +4,34 @@ Run every command from the project folder. Never run `docker compose down -v`: i
 
 ## The Trader and the Lab
 
-TradeLab runs as two Docker stacks from this one repo:
+TradeLab runs as one Docker compose project, `tradelab` (`docker-compose.yml`), on the VPS and on the PC (owner,
+2026-10-10: the VPS Manager shows it as one app, the Trader inside it):
 
-- **The Trader** is the deployable trading bot: `deploy/trader/compose.yml` (project `tradelab-trader`, one container) on this PC; on the VPS it is the Lab's `trader` service (`COMPOSE_PROFILES=trader`, [VPS.md](VPS.md)), and the PC's stack stays only for an emergency.
-- **The Lab** is the powerful local unit: `docker-compose.yml` (project `tradelab`). It holds `db`, `lab-sync`, `research`, `harvester` (the free research agents: it mounts only `../WebHarvester`, [FREE_RESEARCH.md](FREE_RESEARCH.md)), `analyzer`, `dashboard` and `autoheal`.
+- **The Trader** is the deployable trading bot: the `trader` service (one container, code baked into its image).
+- **The Lab** is everything else: `db`, `lab-sync`, `research`, `harvester` (the free research agents: it mounts only `../WebHarvester`, [FREE_RESEARCH.md](FREE_RESEARCH.md)), `analyzer`, `dashboard` and `autoheal`.
+
+**One token pair serves one Trader.** The VPS runs the Trader 24/7; on the PC start only the services you need
+(`docker compose up -d db lab-sync research ...`), because a plain `docker compose up -d` starts a second Trader. The
+PC's Trader is for emergencies only ([VPS.md](VPS.md#the-emergency-trader-on-the-pc-manual-only)).
 
 The Lab always starts the connection. Every minute it checks the Trader's status (`TRADER_URL` in `.env`). Every 4 hours it collects the Trader's new trades and acknowledges them, so the Trader can delete them. It also sends the trading settings whenever `control/` or the strategies change. The Trader never calls the Lab; it only answers, with `TRADER_TOKEN`.
 
-# Start the Trader
-
-```
-docker compose -f deploy/trader/compose.yml up -d --build
-```
-
-# Start the Lab
+# Start everything (the VPS)
 
 ```
 docker compose up -d --build
+```
+
+# Start the Lab without the Trader (the PC)
+
+```
+docker compose up -d --build db lab-sync research harvester analyzer dashboard autoheal
 ```
 
 # Status
 
 ```
 docker compose ps
-docker compose -f deploy/trader/compose.yml ps
 ```
 
 # The Trader as the Lab sees it
@@ -39,7 +43,7 @@ docker compose exec lab-sync tradelab trader status
 # Trader logs (live)
 
 ```
-docker compose -f deploy/trader/compose.yml logs -f trader
+docker compose logs -f trader
 ```
 
 # Lab logs (last 200 lines)
@@ -124,7 +128,7 @@ docker compose exec research tradelab research backfill
 
 An hour after each routine run (00:07, 01:07, 03:07, 17:07, 18:07 UTC; the Inventor runs at 00:00 and 17:00, the Developer at 02:00, the Manager at 16:00 and 23:00),
 `scripts/trader_autodeploy.py` checks whether `main` changed the Trader's code (`src/`, `config/`, `Dockerfile`,
-`pyproject.toml`, `deploy/trader/`; `config/` since 2026-10-06: the image copies the broker symbol maps and the costs)
+`pyproject.toml`; `config/` since 2026-10-06: the image copies the broker symbol maps and the costs)
 since its image was built (the image's `tradelab.code` label). If so, and the Trader holds no
 position and no pending order, it builds the image from a clean checkout of `main` (`data/trader-build`, never the
 working copy) and recreates the container; busy = it waits for the next slot. Strategies and `control/` don't need
@@ -153,21 +157,20 @@ crashes the workers: they keep its last good settings (`tradelab/botcfg.py`).
 # Restart the Trader
 
 ```
-docker compose -f deploy/trader/compose.yml restart trader
+docker compose restart trader
 ```
 
 # Stop
 
 ```
-docker compose stop
-docker compose -f deploy/trader/compose.yml stop
+docker compose stop              # everything, the Trader included
+docker compose stop trader       # only the Trader
 ```
 
 # Update after git pull
 
 ```
-docker compose up -d --build
-docker compose -f deploy/trader/compose.yml up -d --build
+docker compose up -d --build     # the VPS (the Trader also updates itself: above)
 ```
 
 # Run the tests
@@ -186,6 +189,6 @@ Keys it accepts and its two accounts are listed at the top of `src/tradelab/brok
 
 # The VPS (24/7: the Lab, the Trader, the WebHarvester)
 
-One compose file serves the PC and the VPS: `LAB_MODE`, `COMPOSE_PROFILES=trader` and the limits `LAB_CORES`,
+One compose file serves the PC and the VPS: `LAB_MODE` and the limits `LAB_CORES`,
 `LAB_RAM_MB`, `LAB_DISK_GB` in `.env`. The move, the settings, cron and the manual emergency Trader on the PC:
 [VPS.md](VPS.md).

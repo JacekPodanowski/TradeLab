@@ -27,9 +27,9 @@ def test_it_restarts_only_on_new_code_and_an_idle_trader():
 
 
 def test_the_fingerprint_covers_the_traders_code_only():
-    assert D.CODE_PATHS == ("src", "config", "Dockerfile", "pyproject.toml", "deploy/trader")   # config: in the image
+    assert D.CODE_PATHS == ("src", "config", "Dockerfile", "pyproject.toml")   # config: in the image
     fp = D.fingerprint("HEAD")
-    assert len(fp.split(",")) == 5 and "-" not in fp.split(",")
+    assert len(fp.split(",")) == 4 and "-" not in fp.split(",")
 
 
 def test_a_build_folder_whose_worktree_record_is_gone_is_not_trusted(tmp_path, monkeypatch):
@@ -50,4 +50,4 @@ def test_the_vps_recreates_the_trader_service_of_the_labs_compose_file(tmp_path)
     assert D.lab_mode(tmp_path / "missing", environ={}) == "local"
     assert D.up_command("vps")[-4:] == ["up", "-d", "--no-build", "trader"]
     assert str(ROOT / "docker-compose.yml") in D.up_command("vps")
-    assert str(ROOT / "deploy" / "trader" / "compose.yml") in D.up_command("local")
+    assert D.up_command("local") == D.up_command("vps")         # one compose project everywhere (2026-10-10)

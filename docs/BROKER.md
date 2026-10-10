@@ -17,7 +17,7 @@ When the broker says the token is invalid, or the Trader moves to a new home:
 1. [openapi.ctrader.com](https://openapi.ctrader.com) → **Applications** → the TradeLab app → **Playground**.
 2. Scope **trading** → **Get token** → log in → tick **both demo accounts** → choose **"Access your accounts and trade"**.
 3. Copy the access token and the refresh token into the Trader's `.env` (`CTRADER_ACCESS_TOKEN`, `CTRADER_REFRESH_TOKEN`).
-4. Restart the Trader: `docker compose -f deploy/trader/compose.yml up -d`.
+4. Restart the Trader: `docker compose up -d trader`.
 
 Never let two programs log in with the pair at the same time (for example the PC's Trader and a VPS Trader).
 

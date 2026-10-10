@@ -18,7 +18,7 @@ Status: **Phase 1 built; the Trader trades the strategies on the demo**, live tr
 | What it keeps | Only the trades the Lab hasn't collected yet (SQLite) | The **full history** of every Trader (PostgreSQL), price history, results |
 | What it does | Connects to the broker, trades, records every decision, order and deal, obeys the settings the Lab sends | Collects the Trader's trades every 4 h, analyses, evolves, **backfills** every strategy on the past 1 / 3 / 5 / 10 years, runs the web panel, talks to the AI through git |
 | Talks to the other | Never starts a connection; it only answers ([API.md](docs/API.md)) | Checks the Trader every minute, pulls its trades, pushes its settings, and **takes over trading** when the VPS is down |
-| Docker | `deploy/trader/compose.yml` (one container, ~210 MB, no repo needed) | `docker-compose.yml` (`db`, `lab-sync`, `research`, `dashboard`, `autoheal`) |
+| Docker | the `trader` service of `docker-compose.yml` (one container, ~210 MB, code baked in) | the other services of `docker-compose.yml` (`db`, `lab-sync`, `research`, `dashboard`, `autoheal`) |
 
 ## The research loop
 
@@ -101,7 +101,7 @@ Status: **Phase 1 built; the Trader trades the strategies on the demo**, live tr
 ```powershell
 # 1. Docker Desktop (WSL2), "Start Docker Desktop when you sign in"
 # 2. Fill in .env (every PASTE line; broker keys: docs/BROKER.md)
-docker compose -f deploy/trader/compose.yml up -d --build    # the Trader
+docker compose up -d --build trader                          # the Trader (the VPS runs it; on the PC only in an emergency)
 docker compose up -d --build                                 # the Lab
 docker compose exec lab-sync tradelab broker check           # broker login, account, a quote
 docker compose exec lab-sync tradelab trader status          # the Trader as the Lab sees it

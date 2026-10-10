@@ -2,7 +2,7 @@
 #
 #   trader  The Trader: the small, deployable trading bot. Code and broker profiles are baked in, no git,
 #           no repo; its journal lives in the /data volume. Its settings arrive from the Lab (PUT /bundle).
-#           docker build --target trader -t tradelab-trader .          (deploy/trader/compose.yml)
+#           docker build --target trader -t tradelab-trader .          (the `trader` service of docker-compose.yml)
 #
 #   harvester  The WebHarvester's free research agents (OpenCode + its free models), one at a time. It mounts
 #           only the WebHarvester repo (/work), the source (read-only) and OpenCode's login: no TradeLab repo,

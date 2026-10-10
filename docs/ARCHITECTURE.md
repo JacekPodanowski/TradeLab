@@ -65,7 +65,7 @@ control/            bot.yaml · evolution.yaml · portfolio.yaml · research.yam
 strategies/         <family>/v<N>.tsf.yaml · _inbox/ (never loaded) · README.md (the catalog)
 results/            published by the Lab (REPORTS.md)       research/  the Manager's notebook
 Z_Communication/   the shared partner mailbox, its own git repo, gitignored (COMMUNICATION.md)
-                                                                 deploy/trader/  the Trader's compose file
+                                                                 docker-compose.yml  the Lab + the Trader (one project)
 formations/         formations under test (AI_TEAM.md)      knowledge/      the market-knowledge compendium
 tests/              unit/ · node/ · dashboard/ · live/ (tests/README.md)
 ```
@@ -109,7 +109,7 @@ Uptime counts: a bar the Trader never evaluated (offline, no data) is a `NOT_EVA
 
 | Stack | Service | Job |
 |---|---|---|
-| Trader (`deploy/trader/compose.yml`) | `trader` (~210 MB, code baked in) | Broker connection, trading (L1–L4), journal in the `trader_data` volume, the API ([API.md](API.md)) |
+| Trader (the `trader` service of `docker-compose.yml`) | `trader` (~210 MB, code baked in) | Broker connection, trading (L1–L4), journal in the `trader_data` volume, the API ([API.md](API.md)) |
 | Lab (`docker-compose.yml`) | `db` | PostgreSQL 16: every Trader's full history |
 | | `lab-sync` | Trader status every minute, collect every 4 h, settings push, the GitHub link |
 | | `research` | Research mode and backfill (low CPU priority, [RESEARCH.md](RESEARCH.md)) |

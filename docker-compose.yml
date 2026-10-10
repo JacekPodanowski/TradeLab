@@ -1,7 +1,10 @@
-# The Lab: analysis, research, backfill, full history, web panel. One file for the PC and the VPS (docs/VPS.md):
-#   LAB_MODE=local   the PC; the Trader is its own stack (deploy/trader/compose.yml, now only the emergency Trader)
-#   LAB_MODE=vps     the VPS, 24/7, beside a web-hosting project: COMPOSE_PROFILES=trader adds the Trader here,
-#                    and LAB_CORES / LAB_RAM_MB / LAB_DISK_GB keep the Lab inside its share (research/resources.py)
+# The Lab and the Trader: analysis, research, backfill, full history, web panel, trading. One file and one compose
+# project (`tradelab`) for the PC and the VPS (docs/VPS.md); the Trader is its `trader` service everywhere:
+#   LAB_MODE=vps     the VPS, 24/7, beside a web-hosting project: LAB_CORES / LAB_RAM_MB / LAB_DISK_GB keep the Lab
+#                    inside its share (research/resources.py); the VPS Manager shows and tunes it as one app
+#   LAB_MODE=local   the PC (development, the helper). Start only the services you need there
+#                    (`docker compose up -d db lab-sync research ...`): a plain `docker compose up -d` starts a Trader
+#                    too, and one token pair can't serve two Traders (the PC's Trader is for emergencies only)
 # Commands: docs/DOCKER.md. Secrets/ports come from .env; behaviour from control/*.yaml.
 # Web ports are bound to 127.0.0.1 only (not reachable from your network).
 # Memory: every container has a cap (RAM_*_MB in .env, defaults below); research's is LAB_RAM_MB (0 = none).
@@ -118,9 +121,8 @@ services:
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
 
-  trader:                         # the Trader on the VPS (COMPOSE_PROFILES=trader); the Lab reaches it at http://trader:8787
-    profiles: [trader]            # (TRADER_URL). Same as deploy/trader/compose.yml, which stays for the PC's emergency
-    image: ${TRADER_IMAGE:-tradelab-trader:latest}   # Trader. Rebuilt on new code by scripts/trader_autodeploy.py (cron)
+  trader:                         # the Trader: the Lab reaches it at http://trader:8787 (TRADER_URL on the VPS)
+    image: ${TRADER_IMAGE:-tradelab-trader:latest}   # rebuilt on new code by scripts/trader_autodeploy.py (cron)
     build: {context: ., target: trader}
     container_name: tradelab-trader
     restart: unless-stopped
@@ -148,4 +150,4 @@ services:
 
 volumes:
   pg_data:                        # the Lab's database (every Trader's full history)
-  trader_data:                    # the VPS Trader's journal and token pair (profile trader)
+  trader_data:                    # the Trader's journal and token pair

@@ -143,7 +143,7 @@ tests/     unit/ node/ dashboard/ live/     (a module's tests: grep -rl <module>
 config/    costs.yaml (spread by hour, commission, slippage, swaps per symbol)  brokers/<name>.yaml  symbol_groups.yaml
 scripts/   test_changed.py (the tests your change reaches, in parallel)  history_download.py  trader_autodeploy.py (the Trader updates itself)  lab_watchdog.py (restarts a crashed Lab
            service)  brain_gate.py automerge_check.py (unused since 2026-10-05)  build_panel_fixtures.py
-deploy/trader/  the Trader's deployment files (DOCKER.md)     docs/design/  the panel's reference design
+docker-compose.yml  the Lab + the Trader, one project (DOCKER.md)   docs/design/  the panel's reference design
 ```
 
 ### Code map: where things are and how they flow
