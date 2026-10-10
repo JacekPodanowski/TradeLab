@@ -1,0 +1,72 @@
+# Harvested from explore-20261010-2159#1 by the free research agents (2026-10-10); imported untested (T-64).
+formation: '1'
+id: midday_mean_reversion
+name: Midday (lunch-break) mean reversion
+kind: reversal
+source:
+  type: practitioner
+  ref: QuantConnect LEAN, MeanReversionLunchBreakAlpha (citing Lunina, V. 2011, The Intraday Dynamics of Stock Returns and
+    Trading Activity, Lund University)
+  link: https://github.com/QuantConnect/Lean/blob/master/Algorithm.CSharp/Alphas/MeanReversionLunchBreakAlpha.cs
+  summary: 'At the midday hour, the move from the previous session''s close tends to reverse over the lunch break: securities
+    that rose into noon sag, those that fell bounce.
+
+    '
+  harvest: explore-20261010-2159#1
+description: 'At 12:00 market time, measure the return from yesterday''s close to the current close. A negative move (price
+  below yesterday''s close) is expected to reverse up over the next couple of hours; a positive move reverses down. Tested
+  with a 1-ATR stop and a 1-ATR target.
+
+  '
+market:
+  symbols:
+  - NAS100
+  - US500
+  - GER40
+  - EURUSD
+  - XAUUSD
+  timeframes:
+  - M5
+  - M15
+session:
+  timezone: America/New_York
+  windows:
+  - - '12:00'
+    - '14:00'
+params: {}
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  prev:
+    fn: prev_day
+detect:
+  long: time_is("12:00") and close < prev.close
+  short: time_is("12:00") and close > prev.close
+claim:
+  horizon: 2h
+  direction: with
+  move_atr: 1.0
+status: rejected
+results:
+  tested: '2026-10-10'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 25714
+  excess_r: 0.005
+  ci: [-0.011, 0.02]
+  p: 0.63425
+  q: 0.8736
+  hit: 0.449
+  baseline_hit: 0.445
+  backtest:
+    trades: 25685
+    e_r: -0.171
+    ci: [-0.186, -0.155]
+    pf: 0.68
+    total_r: -4387.7
+    cost_atr: 0.197
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.00 R, 90% CI top +0.02 < 0.1; as a trade -0.17R after costs on 25685'
+  report: results/formations/midday_mean_reversion.md

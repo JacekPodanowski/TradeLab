@@ -1,0 +1,68 @@
+# Harvested from explore-20261010-2159#2 by the free research agents (2026-10-10); imported untested (T-64).
+formation: '1'
+id: hour_range_break_fade
+name: Hourly-range breakout fade to midpoint
+kind: reversal
+source:
+  type: practitioner
+  ref: TradingStats, Magic Hours trading strategy (NQ, Feb 2021-Feb 2026, 1,287 days)
+  link: https://tradingstats.net/magic-hours-trading-strategy-nq/
+  summary: 'A breakout of a completed hourly range reverts to the 50% midpoint of that range within about three hours; 83.5%
+    at the 07:00 ET hour, falling to ~5% at 15:00 ET.
+
+    '
+  harvest: explore-20261010-2159#2
+description: 'After an H1 bar completes, a close beyond that bar''s high or low is expected to reverse back toward the bar''s
+  midpoint over the next few hours. The effect is concentrated in the premarket/morning hours (06:00-11:00 ET) and is claimed
+  not to work in the closing hour. Traded here with a 1-ATR stop and a 1-ATR target as an approximation of the midpoint.
+
+  '
+market:
+  symbols:
+  - NAS100
+  - US500
+  - GER40
+  - XAUUSD
+  - XTIUSD
+  timeframes:
+  - H1
+session:
+  timezone: America/New_York
+  windows:
+  - - 06:00
+    - '11:00'
+params: {}
+indicators:
+  atr:
+    fn: atr
+    length: 14
+detect:
+  long: cross_above(close, high[1])
+  short: cross_below(close, low[1])
+claim:
+  horizon_bars: 3
+  direction: against
+  move_atr: 1.0
+status: rejected
+results:
+  tested: '2026-10-10'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 20761
+  excess_r: -0.008
+  ci: [-0.021, 0.004]
+  p: 0.25638
+  q: 0.6187
+  hit: 0.433
+  baseline_hit: 0.436
+  backtest:
+    trades: 22973
+    e_r: -0.127
+    ci: [-0.139, -0.115]
+    pf: 0.75
+    total_r: -2917.6
+    cost_atr: 0.126
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.01 R, 90% CI top +0.00 < 0.1; as a trade -0.13R after costs on 22973'
+  report: results/formations/hour_range_break_fade.md

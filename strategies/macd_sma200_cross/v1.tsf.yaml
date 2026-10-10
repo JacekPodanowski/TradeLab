@@ -1,0 +1,90 @@
+# Harvested from explore-20261010-2149#3 by the free research agents (2026-10-10); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: macd_sma200_cross
+  version: 1
+  name: MACD cross with a 200-day SMA trend filter
+  author: webharvester
+  created: '2026-10-10'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: US500, NAS100, GER40. Long when the MACD line crosses above its signal while price is
+    above the 200-day SMA; short when it crosses below while price is below. Stop 2 ATR, target 3 ATR, five-day time stop.
+    Source: Gerald Appel, "Technical Analysis: Power Tools for Active Investors" (MACD), as catalogued by strategies-backtest
+    (entry N13).
+
+    '
+  tags:
+  - trend
+  - momentum
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261010-2149#3
+market:
+  symbols:
+  - US500
+  - NAS100
+  - GER40
+  timeframes:
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 120h
+params:
+  sl_atr: 2.0
+  tp_atr: 3.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  macd:
+    fn: macd
+    fast: 12
+    slow: 26
+    signal: 9
+  sma200:
+    fn: sma
+    length: 200
+    tf: D1
+open:
+  long:
+    trigger: cross_above(macd.line, macd.signal) and close > sma200
+    order:
+      type: market
+  short:
+    trigger: cross_below(macd.line, macd.signal) and close < sma200
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    atr: $tp_atr
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+    tp_atr:
+      role: exit
+      min: 1.5
+      max: 4.0
+      step: 0.5
+risk:
+  size: default

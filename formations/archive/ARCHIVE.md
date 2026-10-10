@@ -129,3 +129,4 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-10 · **xauusd_stoch_extreme_reversion_wide** · rejected; 15,854 events; excess -0.00 R; as a trade -0.18R after costs on 25,864
 - 2026-10-10 · **gold_ema_vwap_pullback** · rejected; 5,367 events; excess +0.01 R; as a trade -0.17R after costs on 6,348
 - 2026-10-10 · **opening_gap_continuation** · rejected; 2,709 events; excess -0.03 R; as a trade -0.17R after costs on 3,024
+- 2026-10-10 · **hour_range_break_fade** · rejected; 20,761 events; excess -0.01 R; as a trade -0.13R after costs on 22,973

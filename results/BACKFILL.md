@@ -1,5 +1,5 @@
-# BACKFILL  2026-10-10 21:33 UTC
-cells 452: done 452
+# BACKFILL  2026-10-10 22:11 UTC
+cells 464: done 464
 engine: ready
 read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge shows only when the interval stays above 0; ! = data warning (below); 5Y/10Y run first where 3Y is promising or 1Y or 3Y is positive, the other tracks last in the Lab's free time (held = waiting for 3Y, or for its symbol's history to finish downloading); stale = done under an older cost model, running again under costs v3
 
@@ -16,6 +16,7 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | ichimoku_tk_cloud@v1 | +81.9R 473tr (+0.17R/tr ±0.22) | +231.4R 1451tr (+0.16R/tr ±0.13) | +120.0R 2165tr (+0.06R/tr ±0.10) | -97.3R 4506tr (-0.02R/tr ±0.06) |
 | index_orb@v1 | +17.8R 172tr (+0.10R/tr ±0.24) | +60.7R 514tr (+0.12R/tr ±0.16) | +125.0R 868tr (+0.14R/tr ±0.12) | +251.7R 1687tr (+0.15R/tr ±0.09) |
 | index_orb@v2 | +19.8R 170tr (+0.12R/tr ±0.25) | +65.9R 508tr (+0.13R/tr ±0.16) | +132.2R 860tr (+0.15R/tr ±0.12) | +259.9R 1676tr (+0.16R/tr ±0.09) |
+| macd_sma200_cross@v1 | -12.9R 153tr (-0.08R/tr ±0.14) | +0.4R 463tr (+0.00R/tr ±0.08) | -9.3R 779tr (-0.01R/tr ±0.07) | -28.4R 1426tr (-0.02R/tr ±0.05) |
 | metals_january_long@v1 | +2.0R 2tr n<100 | +2.7R 7tr (+0.39R/tr ±0.63) n<100 | +0.8R 11tr (+0.07R/tr ±0.48) n<100 | +2.9R 23tr (+0.13R/tr ±0.30) n<100 |
 | nas100_midday_long@v1 | +5.0R 514tr (+0.01R/tr ±0.05) | +51.7R 1541tr (+0.03R/tr ±0.03) | +45.8R 2574tr (+0.02R/tr ±0.02) | -18.2R 5144tr (-0.00R/tr ±0.02) |
 | nas100_monday_ny_long@v1 | +76.6R 104tr (+0.74R/tr ±0.79) | +89.6R 310tr (+0.29R/tr ±0.41) | +134.2R 514tr (+0.26R/tr ±0.33) | -78.7R 1022tr (-0.08R/tr ±0.18) |

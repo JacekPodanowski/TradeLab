@@ -1,0 +1,106 @@
+# Harvested from explore-20261010-2149#1 by the free research agents (2026-10-10); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: three_amigos
+  version: 1
+  name: Three Amigos (ADX + RSI + 10/20-bar close structure)
+  author: webharvester
+  created: '2026-10-10'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: EURUSD, GBPUSD, USDJPY, XAUUSD, NAS100, US500. Long when ADX(14) > 25, RSI(14) < 50, and
+    the close sits below the close 20 bars ago but above the close 10 bars ago (a pullback inside a still-trending market);
+    short is the mirror image. Source: Kevin Davey, "Entry and Exit Confessions of a Champion Trader" entry #27, as coded
+    by zeta-zetra.
+
+    '
+  tags:
+  - mean-reversion
+  - momentum
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261010-2149#1
+market:
+  symbols:
+  - EURUSD
+  - GBPUSD
+  - USDJPY
+  - XAUUSD
+  - NAS100
+  - US500
+  timeframes:
+  - H1
+  - H4
+  context_timeframes: []
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: true
+  max_hold: 120h
+params:
+  adx_min: 25
+  rsi_mid: 50
+  sl_atr: 2.0
+  tp_atr: 2.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  adx:
+    fn: adx
+    length: 14
+  rsi:
+    fn: rsi
+    length: 14
+filters:
+- name: trending
+  when: adx.adx > $adx_min
+open:
+  long:
+    trigger: rsi < $rsi_mid and close < close[20] and close > close[10]
+    order:
+      type: market
+  short:
+    trigger: rsi > $rsi_mid and close > close[20] and close < close[10]
+    order:
+      type: market
+  max_per_day: 2
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    atr: $tp_atr
+evolution:
+  tune:
+    adx_min:
+      role: filter
+      min: 18
+      max: 32
+      step: 2
+    rsi_mid:
+      role: entry
+      choices:
+      - 45
+      - 50
+      - 55
+    sl_atr:
+      role: stop
+    tp_atr:
+      role: exit
+      min: 1.0
+      max: 4.0
+      step: 0.5
+risk:
+  size: default

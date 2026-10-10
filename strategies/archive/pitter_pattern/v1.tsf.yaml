@@ -1,0 +1,84 @@
+# Harvested from explore-20261010-2149#2 by the free research agents (2026-10-10); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: pitter_pattern
+  version: 1
+  name: Pitter Pattern (previous/current open-high-low cross)
+  author: webharvester
+  created: '2026-10-10'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: EURUSD, GBPUSD, USDJPY, XAUUSD, NAS100, US500. Long when the previous bar''s open is above
+    the current bar''s high, the current open is above the previous close, and the previous low is above the current close;
+    short is the mirror image (an outside/inside bar-relationship where the new bar jumps through the prior open but cannot
+    reclaim it). Source: Kevin Davey, "Entry and Exit Confessions of a Champion Trader" entry #29, as coded by zeta-zetra.
+
+    '
+  tags:
+  - reversal
+  - pattern
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261010-2149#2
+market:
+  symbols:
+  - EURUSD
+  - GBPUSD
+  - USDJPY
+  - XAUUSD
+  - NAS100
+  - US500
+  timeframes:
+  - M15
+  - H1
+  context_timeframes: []
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: true
+  max_hold: 48h
+params:
+  sl_atr: 2.0
+  tp_atr: 2.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+open:
+  long:
+    trigger: open[1] > high and open > close[1] and low[1] > close
+    order:
+      type: market
+  short:
+    trigger: open[1] < low and open < close[1] and high[1] < close
+    order:
+      type: market
+  max_per_day: 3
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    atr: $tp_atr
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+    tp_atr:
+      role: exit
+      min: 1.0
+      max: 4.0
+      step: 0.5
+risk:
+  size: default

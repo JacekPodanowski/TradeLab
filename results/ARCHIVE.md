@@ -3,7 +3,9 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- formation **opening_gap_continuation**: rejected; 2,709 events; excess -0.03 R; as a trade -0.17R after costs on 3,024
+- strategy **pitter_pattern**: 3Y -0.10R/tr ±0.01 on 19736: loses now, the interval is below 0
+- strategy **three_amigos**: 3Y -0.06R/tr ±0.03 on 3181: loses now, the interval is below 0
+- formation **hour_range_break_fade**: rejected; 20,761 events; excess -0.01 R; as a trade -0.13R after costs on 22,973
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-10 · **xtiusd_session_open_momentum** · 3Y -0.18R/tr ±0.03 on 2305: loses now, the interval is below 0
@@ -11,6 +13,8 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-10-10 · **xauusd_propfirm_mr** · 10Y -0.130R/tr on 114 (not above +0.02: no edge now), 10Y -14.8R (-0.13R/tr) on 114: none overall
 - strategy: 2026-10-10 · **xagusd_london_momentum_atr** · 3Y -0.46R/tr ±0.07 on 739: loses now, the interval is below 0
 - strategy: 2026-10-10 · **turnaround_tuesday** · 10Y -0.043R/tr on 174 (not above +0.02: no edge now), 10Y -7.4R (-0.04R/tr) on 174: none overall
+- strategy: 2026-10-10 · **three_amigos** · 3Y -0.06R/tr ±0.03 on 3181: loses now, the interval is below 0
+- strategy: 2026-10-10 · **pitter_pattern** · 3Y -0.10R/tr ±0.01 on 19736: loses now, the interval is below 0
 - strategy: 2026-10-10 · **ger40_eurex_expiry_short** · 5Y -0.14R/tr ±0.09 on 116: loses now, the interval is below 0
 - strategy: 2026-10-10 · **btc_ema_regime_long** · 10Y -0.073R/tr on 134 (not above +0.02: no edge now), 10Y -9.8R (-0.07R/tr) on 134: none overall
 - strategy: 2026-10-09 · **xagusd_three_high_fade** · 3Y -0.31R/tr ±0.02 on 2519: loses now, the interval is below 0
@@ -58,6 +62,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - formation: 2026-10-10 · **xagusd_three_low_macd_reversal** · rejected; 4,170 events; excess +0.01 R; as a trade -0.40R after costs on 5,463
 - formation: 2026-10-10 · **opening_gap_continuation** · rejected; 2,709 events; excess -0.03 R; as a trade -0.17R after costs on 3,024
 - formation: 2026-10-10 · **ibs_daily_oversold_uptrend** · rejected; 475 events; excess -0.06 R; as a trade -0.08R after costs on 616
+- formation: 2026-10-10 · **hour_range_break_fade** · rejected; 20,761 events; excess -0.01 R; as a trade -0.13R after costs on 22,973
 - formation: 2026-10-10 · **gold_ema_vwap_pullback** · rejected; 5,367 events; excess +0.01 R; as a trade -0.17R after costs on 6,348
 - formation: 2026-10-10 · **eurusd_hour_0200_drift** · rejected; 2,591 events; excess +0.00 R; as a trade -0.06R after costs on 2,591
 - formation: 2026-10-10 · **cp_falling_wedge_wide** · rejected; 425 events; excess -0.02 R; as a trade -0.21R after costs on 431
