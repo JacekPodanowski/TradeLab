@@ -1,0 +1,9 @@
+# Inventor, 2026-10-10: does the gold H4 Donchian-20 breakout above the EMA 200 (proven by the letter on XAUUSD)
+# carry to the other markets that trend for months? A job first, a new family only if one shows an edge
+# (INVENTOR.md: new markets). Silver and the indices share gold's long-run drift; USDJPY trended for years; BTCUSD.
+job: backtest
+question: "Does xauusd_h4_donchian@v1's rule earn on XAGUSD, NAS100, US500, GER40, BTCUSD, USDJPY H4?"
+strategies: [xauusd_h4_donchian@v1]
+symbols: [XAGUSD, NAS100, US500, GER40, BTCUSD, USDJPY]
+timeframes: [H4]
+periods: [3Y, 5Y, 10Y]

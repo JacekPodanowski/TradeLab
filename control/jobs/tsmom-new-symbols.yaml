@@ -1,0 +1,8 @@
+# Inventor, 2026-10-10: the second half of tsmom_12m v2 split in two (owner, 2026-10-07): v1's rule on the new
+# symbols, as a job (the crypto fix alone is tsmom_12m v3). ETHUSD is left out: on v1's 17:00 New York month-end
+# bar a UTC-day crypto symbol never trades (the fix v3 tests on BTCUSD).
+job: backtest
+question: "Does tsmom_12m@v1's 12-month momentum earn on US500, GER40, XAGUSD, AUDUSD, USDCAD?"
+strategies: [tsmom_12m@v1]
+symbols: [US500, GER40, XAGUSD, AUDUSD, USDCAD]
+periods: [3Y, 5Y, 10Y]

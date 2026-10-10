@@ -247,3 +247,39 @@ def direction_placebo(pairs: list[tuple[float, float]], draws: int = 2000, seed:
     return {"n": n, "real": round(real, 4), "flipped": round(float(b.mean()), 4),
             "median": round(float(np.median(means)), 4), "p95": round(float(np.quantile(means, 0.95)), 4),
             "p": round((1 + beaten) / (draws + 1), 4), "draws": draws}
+
+
+def timing_placebo(real: dict[str, list[float]], pool: dict[str, list[float]], draws: int = 2000,
+                   seed: int = 0) -> dict:
+    """The random-moment placebo: does a version's entry moment beat entering at any moment its filters allow?
+    `real` = its trades' R per track, `pool` = the R of the same version entering whenever it is flat and its
+    filters pass (the `anytime` twin: the same filters, stop, target and exits), per track. Each draw takes, on
+    every track, as many trades from the pool as the version took there (without replacement; with it when the
+    pool is smaller), so the symbol and timeframe mix is kept; p = (1 + draws whose mean R is at least the real
+    one) / (draws + 1), one-sided. A long-only version in a market that rose beats the direction placebo by the
+    drift alone; this one asks whether its trigger adds anything to that drift."""
+    import numpy as np
+    tracks = [k for k, v in real.items() if v and pool.get(k)]
+    n = sum(len(real[k]) for k in tracks)
+    m = sum(len(pool[k]) for k in tracks)
+    if n == 0:
+        return {"n": 0, "pool": m, "real": None, "anytime": None, "median": None, "p95": None, "p": None,
+                "draws": draws}
+    rng = np.random.default_rng(seed)
+    sums = np.zeros(draws)
+    for k in tracks:
+        a, size = np.asarray(pool[k], dtype=float), len(real[k])
+        for i in range(0, draws, 200):                          # in blocks: a 10-year pool has thousands of trades
+            k_ = min(200, draws - i)
+            if len(a) >= size:
+                idx = np.argsort(rng.random((k_, len(a))), axis=1)[:, :size]
+            else:
+                idx = rng.integers(0, len(a), (k_, size))
+            sums[i:i + k_] += a[idx].sum(axis=1)
+    means = sums / n
+    rmean = float(sum(sum(real[k]) for k in tracks) / n)
+    beaten = int(np.sum(means >= rmean - 1e-12))
+    return {"n": n, "pool": m, "real": round(rmean, 4),
+            "anytime": round(float(sum(sum(pool[k]) for k in tracks) / m), 4),
+            "median": round(float(np.median(means)), 4), "p95": round(float(np.quantile(means, 0.95)), 4),
+            "p": round((1 + beaten) / (draws + 1), 4), "draws": draws}

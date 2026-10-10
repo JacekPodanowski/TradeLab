@@ -1,0 +1,74 @@
+tsf: '1.1'
+meta:
+  id: supertrend_ema200_trend
+  version: 5
+  name: Supertrend flip in the EMA-200 trend, held until the flip back (H1 and H4), the D1 Supertrend agreeing
+  author: inventor
+  created: 2026-10-10
+  scope: {type: general}
+  description: '[GENERAL] Works on: BTCUSD, XAUUSD. On H1 and H4, go long when the Supertrend (10, 3) flips up while
+    the close is above the EMA 200 (short: the mirror); no target, the trade is held until the Supertrend flips
+    back, with a wide 5-ATR safety stop. Source: "Bitcoin SuperFlip" (TradingView, open source, BTCUSD 1H): its
+    report ran 2011-2026 with 107 trades, PF 2.45 and, unlike almost every other script on the site, a commission
+    of 0.075% and one tick of slippage; the Supertrend length and factor are not stated on the page, so the usual
+    10 and 3 are used and tuned. Hypothesis: our supertrend_adx failed on short timeframes (-0.06R over 5,185 trades);
+    a slow trend-follower on H1 and H4 trades ~10 times a year, so costs matter little and the few big winners of
+    a trending market (bitcoin, gold) can pay for many small losses. Tested by the backfill.
+
+    '
+  tags: [trend, supertrend, ema, btc, gold, h1, h4, tradingview, invented]
+  lineage:
+    parent: supertrend_ema200_trend@v4
+    origin: lab
+    changes:
+    - {path: open.long.trigger / open.short.trigger, from: "... and st.dir@H4 == 1", to: "... and the D1 Supertrend the same way (the mirror for shorts)"}
+    evidence:
+      why: >
+        The proven kind of change, one level up (Inventor, 2026-10-10; compendium.md, Improvements that worked: v2's
+        H4 agreement made the H1 flips pay, K-trends-008). v4's H4 track has no higher timeframe of its own (st.dir@H4
+        on H4 is the flip itself), and it is the weak one: BTCUSD H4 5Y -0.01R on 118, XAUUSD H4 10Y +0.08 ±0.17 on 216
+        (results/jobs/auto-stress-supertrend_ema200_trend-v4.md), while the H1 flips that the H4 trend confirms earn
+        +0.15 to +0.22. An H4 flip against the daily Supertrend is a counter-trend swing that the daily trend
+        followers fade, the same wiggle v2 removed on H1. v5 asks the D1 Supertrend to agree on every track (on H1 a
+        third agreement). Proves: higher mean R a trade than v4 on 3Y, 5Y and 10Y and a higher 10Y total; kills:
+        lower or the 10Y total falling (the H1 trades it removes were paying).
+      is: {n: 1312, E: 0.17}
+market:
+  symbols: [BTCUSD, XAUUSD]
+  timeframes: [H1, H4]
+  context_timeframes: [D1]
+session:
+  timezone: UTC
+  days: [mon, tue, wed, thu, fri, sat, sun]
+  flatten: {before_weekend: false}
+  max_hold: 60d
+params: {st_len: 10, st_mult: 3.0, sl_atr: 3.0}
+indicators:
+  atr: {fn: atr, length: 14}
+  st:
+    fn: supertrend
+    length: $st_len
+    mult: $st_mult
+    tfs: [H1, H4, D1]
+  ema_t: {fn: ema, length: 200}
+open:
+  long:
+    trigger: st.dir == 1 and st.dir[1] == -1 and close > ema_t and st.dir@H4 == 1 and st.dir@D1 == 1
+    order: {type: market}
+  short:
+    trigger: st.dir == -1 and st.dir[1] == 1 and close < ema_t and st.dir@H4 == -1 and st.dir@D1 == -1
+    order: {type: market}
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss: {atr: $sl_atr}
+  exit_when: {long: st.dir == -1, short: st.dir == 1}
+risk: {size: default}
+evolution:
+  tune:
+    st_mult:
+      choices: [2.0, 3.0, 4.0, 5.0]
+    st_len:
+      choices: [10, 20]
+  max_changes_per_version: 1
+  objective: expectancy_r

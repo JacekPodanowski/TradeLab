@@ -100,7 +100,8 @@ def write_jobs(root: Path) -> list[str]:
             jobs.append((f"auto-placebo-{fam}-v{ver}", {
                 "job": "placebo", "question": f"Does {name}'s direction beat a random direction at the same moments "
                                               f"and distances?",
-                "strategies": [name], "periods": JOB_PERIODS, "draws": 2000}))
+                "strategies": [name], "periods": JOB_PERIODS, "draws": 2000,
+                "timing": True}))                                 # the random-moment placebo too (audit A-32)
         stress = _stressed(root, syms)
         if name not in covered["stress"] and stress:
             jobs.append((f"auto-stress-{fam}-v{ver}", {

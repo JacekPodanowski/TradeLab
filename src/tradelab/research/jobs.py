@@ -15,6 +15,7 @@ A job is a file `control/jobs/<id>.yaml`:
     indicators: {big: {fn: structure, swing: 3, tf: H4}}            # filter only: added to every strategy
     filters: {trend_h4: {long: "big.dir == 1", short: "big.dir == -1"}, room: "lv.count > 2"}   # filter only
     draws: 2000                      # placebo only: random direction draws (200-20000)
+    timing: true                     # placebo only: also the random-moment placebo (the `anytime` twin)
 
 A filter job asks whether a condition (a detector: levels, the trend) makes existing strategies better: each
 filter runs as two variants beside the version itself, `+name` (the version with the filter added: the trades
@@ -28,6 +29,12 @@ distances), pairs their trades by entry time, and draws the direction at random 
 otherwise the result comes from when it trades (volatility, a session), and a version that can't beat its placebo
 has no edge of its own (validatedstrategies.com retires an archetype at this gate). Nothing is counted for the FDR:
 it tests a version, it tries no new one.
+
+`timing: true` adds the random-moment placebo (tools audit A-32, 2026-10-10): a twin, `anytime`, enters at market
+whenever it is flat and the version's filters pass (every entry trigger set to true, the same filters, stop, target
+and exits; a two-sided version gets one twin per side, `anytime_long` and `anytime_short`), and the version's mean R
+ranks among random sets of as many `anytime` trades per track and side (evidence.stats.timing_placebo). A long-only version in a market that rose beats the direction placebo by the drift
+alone (xauusd_h4_donchian, gold 2016-2026); this asks whether its trigger picks better moments than any moment.
 
 Every run (strategy or variant x symbol x timeframe x period) goes through backtest.run.backtest; the answer is
 `results/jobs/<id>.md`, and one line of it goes into every knowledge rule whose `Tested by` names the job
@@ -64,7 +71,7 @@ UTC = timezone.utc
 KINDS = ("backtest", "sweep", "filter", "placebo")
 LATER = ("walkforward", "compare", "replay")
 KEYS = {"job", "question", "strategies", "target", "symbols", "timeframes", "periods", "params", "costs",
-        "indicators", "filters", "draws"}
+        "indicators", "filters", "draws", "timing"}
 COST_KEYS = ("spread", "commission", "slippage")
 MAX_RUNS = 200                         # one job; more is several jobs
 MIN_TRADES = 100                       # below this nothing is concluded (docs/EVOLUTION.md)
@@ -102,6 +109,7 @@ class Job:
     paths: dict[str, Path] = field(default_factory=dict)                  # strategy -> file
     costs: dict[str, dict] = field(default_factory=dict)                  # symbol -> stressed cost values
     draws: int = 2000                                                     # placebo: random direction draws
+    timing: bool = False                                                  # placebo: the `anytime` twin too
 
 
 # ---------------- reading a job ----------------
@@ -153,6 +161,12 @@ def parse(root: Path, path: Path, now: datetime | None = None) -> Job:
         if isinstance(d, bool) or not isinstance(d, int) or not 200 <= d <= 20000:
             raise JobError("draws: a whole number from 200 to 20000")
         job.draws = d
+    if doc.get("timing") is not None:
+        if kind != "placebo":
+            raise JobError("timing: belongs to a placebo job (job: placebo)")
+        if not isinstance(doc["timing"], bool):
+            raise JobError("timing: true or false")
+        job.timing = doc["timing"]
 
     for name in dict.fromkeys(names):
         m = re.fullmatch(r"([a-z0-9_]+)@v(\d+)", name.strip())
@@ -184,7 +198,7 @@ def parse(root: Path, path: Path, now: datetime | None = None) -> Job:
         elif kind == "filter":
             variants = _filter_variants(name, sdoc, doc.get("indicators"), doc.get("filters"), syms[0], tfs[0])
         elif kind == "placebo":
-            variants = _placebo_variants(name, sdoc, syms[0], tfs[0])
+            variants = _placebo_variants(name, sdoc, syms[0], tfs[0], job.timing)
         else:
             variants = {"base": sdoc}
         for v, vdoc in variants.items():
@@ -403,8 +417,9 @@ def _add_filter(d: dict, side: str, f: dict) -> None:
 
 
 # ---------------- a placebo job's twin ----------------
-def _placebo_variants(name: str, sdoc: dict, symbol: str, tf: str) -> dict[str, dict]:
-    """base and `flip` (the same signals the other way, the same distances: strategy.invert.flip)."""
+def _placebo_variants(name: str, sdoc: dict, symbol: str, tf: str, timing: bool = False) -> dict[str, dict]:
+    """base and `flip` (the same signals the other way, the same distances: strategy.invert.flip), and with
+    `timing` the `anytime` twin (anytime())."""
     from ..strategy.engine import Track
     from ..strategy.invert import InvertError, flip
     from ..strategy.spec import SpecError
@@ -417,7 +432,71 @@ def _placebo_variants(name: str, sdoc: dict, symbol: str, tf: str) -> dict[str, 
             Track(d, symbol, tf)
         except (SpecError, ValueError, KeyError, TypeError) as e:
             raise JobError(f"{name}'s flip doesn't compile: {e}") from None
-    return {"base": sdoc, "flip": d}
+    out = {"base": sdoc, "flip": d}
+    if timing:
+        if "def on_bar" in str(sdoc.get("python") or ""):
+            raise JobError(f"{name}: python on_bar emits its own entries; a timing placebo can't replace them")
+        op = sdoc.get("open") or {}
+        if any(isinstance(op.get(x), dict) and op[x].get("mirror_of") for x in ("long", "short")):
+            raise JobError(f"{name}: a mirror_of side has no anytime twin of its own; write both sides out first")
+        sides = [x for x in ("long", "short") if isinstance(op.get(x), dict)]
+        for side in sides:                                      # two sides: one twin each (any moment, that side)
+            t = anytime(sdoc, side if len(sides) > 1 else None)
+            if not t.get("python"):
+                try:
+                    Track(t, symbol, tf)
+                except (SpecError, ValueError, KeyError, TypeError) as e:
+                    raise JobError(f"{name}'s anytime twin doesn't compile: {e}") from None
+            out["anytime" if len(sides) == 1 else f"anytime_{side}"] = t
+    return out
+
+
+def anytime(sdoc: dict, only: str | None = None) -> dict:
+    """The version entering whenever it is flat and its filters pass: every side's trigger (or stages) set to
+    `true` and its order to market, in the base and in every override that sets `open`; filters, stop, target,
+    exits, session and limits (max_per_day, one_position) kept. `only` = "long" or "short": the other side never
+    enters (a two-sided version gets one twin per side, or the side the engine tries first would take every bar)."""
+    d = copy.deepcopy(sdoc)
+
+    def free(op) -> None:
+        if not isinstance(op, dict):
+            return
+        for side in ("long", "short"):
+            x = op.get(side)
+            if not isinstance(x, dict) or x.get("mirror_of"):
+                continue
+            x.pop("stages", None)
+            x["trigger"] = "true" if only in (None, side) else "false"
+            x["order"] = {"type": "market"}
+    free(d.get("open"))
+    for over in (d.get("overrides") or {}).values():
+        if isinstance(over, dict):
+            free(over.get("open"))
+    return d
+
+
+def _side(x) -> str:
+    return "short" if str(x).lower() in ("short", "-1", "-1.0", "sell") else "long"
+
+
+def timing_samples(job: Job, runs: dict, strategy: str, period: str) -> tuple[dict, dict]:
+    """({track: R of the version's trades}, {track: R of its `anytime` twin's}) in `period`; a two-sided version's
+    track is split by side, each side against its own twin (`anytime_long`, `anytime_short`)."""
+    real, pool = {}, {}
+    two = any(v.startswith("anytime_") for (s_, v) in job.docs if s_ == strategy)
+    for sym, tf in dict.fromkeys((r.symbol, r.tf) for r in job.runs if r.strategy == strategy and r.period == period):
+        log_ = (runs.get(f"{strategy}|base|{sym}|{tf}|{period}") or {}).get("log") or []
+        for side in (("long", "short") if two else (None,)):
+            k = f"{sym} {tf}" + (f" {side}" if side else "")
+            real[k] = [x[1] for x in log_ if side is None or (len(x) > 2 and _side(x[2]) == side)]
+            twin = f"anytime_{side}" if side else "anytime"
+            pool[k] = [x[1] for x in (runs.get(f"{strategy}|{twin}|{sym}|{tf}|{period}") or {}).get("log") or []]
+    return real, pool
+
+
+def _timing_verdict(t: dict) -> str:
+    return ("too few to conclude" if t["n"] < MIN_TRADES else
+            "beats any moment" if t["p"] <= PLACEBO_P else "no better than any moment its filters allow")
 
 
 def placebo_pairs(job: Job, runs: dict, strategy: str, period: str) -> tuple[list[tuple[float, float]], int, int]:
@@ -426,8 +505,8 @@ def placebo_pairs(job: Job, runs: dict, strategy: str, period: str) -> tuple[lis
     pairs, only_a, only_b = [], 0, 0
     tracks = dict.fromkeys((r.symbol, r.tf) for r in job.runs if r.strategy == strategy and r.period == period)
     for sym, tf in tracks:
-        a = (runs.get(f"{strategy}|base|{sym}|{tf}|{period}") or {}).get("log") or []
-        b = {t: r for t, r in (runs.get(f"{strategy}|flip|{sym}|{tf}|{period}") or {}).get("log") or []}
+        a = [(x[0], x[1]) for x in (runs.get(f"{strategy}|base|{sym}|{tf}|{period}") or {}).get("log") or []]
+        b = {x[0]: x[1] for x in (runs.get(f"{strategy}|flip|{sym}|{tf}|{period}") or {}).get("log") or []}
         seen = set()
         for t, r in a:
             if t in b:
@@ -505,7 +584,7 @@ def store_run(job: Job, rec: dict, r: Run, got: tuple) -> None:
     if kind == "ok":
         rec["runs"][r.key] = {k: v for k, v in s.items() if not isinstance(v, list) and k != "m1_bars"}
         if job.kind == "placebo":                                # the trades' entry times and R, to pair them
-            rec["runs"][r.key]["log"] = [[t[0], t[3]] for t in s.get("trade_log") or []]
+            rec["runs"][r.key]["log"] = [[t[0], t[3], t[2]] for t in s.get("trade_log") or []]   # time, R, side
     else:                                                        # one bad run is reported, the job goes on
         log.warning("job %s run %s: %s", job.id, r.key, s)
         rec["runs"][r.key] = {"error": str(s)[:300]}
@@ -731,6 +810,23 @@ def write_answer(root: Path, job: Job, rec: dict) -> Path:
             extra = f" ({only_a} + {only_b} unpaired)" if only_a or only_b else ""
             lines.append(f"| {strat} | {per} | {t['n']}{extra} | {t['real']:+.3f} | {t['flipped']:+.3f} | "
                          f"{t['median']:+.3f} | {t['p95']:+.3f} | {t['p']:.3f} | {verdict} |")
+        if job.timing:                                          # rows named `<strategy> (timing)`: candidates.gates
+            from ..evidence.stats import timing_placebo         # reads only the direction table's rows
+            lines += ["", f"## Timing: the version against entries at any moment its filters allow ({job.draws} draws a row)",
+                      "`anytime` = the version entering at market whenever it is flat and its filters pass (the same "
+                      "filters, stop, target and exits); each draw takes as many `anytime` trades per track as the "
+                      f"version took. p <= {PLACEBO_P} = its trigger picks better moments than any moment; above it the "
+                      "result is the filters' (a trend, a drift), not the trigger's.",
+                      "| strategy | period | trades | anytime pool | real mean R | anytime mean R | random median | random 95% | p | verdict |",
+                      "|---|---|---|---|---|---|---|---|---|---|"]
+            for strat, per in dict.fromkeys((r.strategy, r.period) for r in job.runs):
+                t = timing_placebo(*timing_samples(job, runs, strat, per), draws=job.draws)
+                if not t["n"]:
+                    lines.append(f"| {strat} (timing) | {per} | 0 | {t['pool']} | - | - | - | - | - | no trades to compare |")
+                    continue
+                lines.append(f"| {strat} (timing) | {per} | {t['n']} | {t['pool']} | {t['real']:+.3f} | "
+                             f"{t['anytime']:+.3f} | {t['median']:+.3f} | {t['p95']:+.3f} | {t['p']:.3f} | "
+                             f"{_timing_verdict(t)} |")
     lines += ["", "## Runs", "| strategy | variant | symbol | tf | period | N | R | mean R/tr ±90% | PF | max DD R | note |",
               "|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in job.runs:
@@ -764,6 +860,11 @@ def summary(root: Path, job: Job, rec: dict, most: int = 6) -> str:
             verdict = ("too few to conclude" if t["n"] < MIN_TRADES else
                        "beats the placebo" if t["p"] <= PLACEBO_P else "no better than a random direction")
             parts.append(f"{strat} {per}: {verdict} (p {t['p']:.3f}, {t['n']} signals)")
+            if job.timing:
+                from ..evidence.stats import timing_placebo
+                tt = timing_placebo(*timing_samples(job, runs, strat, per), draws=job.draws)
+                if tt["n"]:
+                    parts[-1] += f", timing: {_timing_verdict(tt)} (p {tt['p']:.3f})"
     else:
         groups: dict[tuple[str, str, str], list[dict]] = {}
         for r in job.runs:

@@ -102,6 +102,7 @@ The Inventor's (INVENTOR.md, PLAN.md → Inventions 1), not a session's. Build w
 
 ## History
 
+2026-10-10 · Test whether a long-only winner beats any moment, not only a coin (Inventor) · MEDIUM · DONE · `timing: true` in a placebo job adds the `anytime` twin and evidence.stats.timing_placebo (audit A-32); auto placebo jobs carry it; job timing-placebo-winners sent
 2026-10-10 · Keep the idle research to 10 unread reports, review the drafts that came with them (owner asked) · SMALL · DONE · the idle topic stops while 10 explore-* reports wait in research/inbox/free/ (harvester.py EXPLORE_INBOX_MAX); MANAGER.md's standing duty reviews each report's strategies and formations at once
 
 2026-10-09 � Make the tests run faster without losing coverage (owner session) � MEDIUM � DONE � scripts/test_changed.py runs only the tests a change reaches (real imports, parallel with xdist, --fast skips tests/slow_tests.txt); full suite 4 min in parallel, --fast 70 s; CLAUDE.md Rules of work 10 rewritten; CI parallel

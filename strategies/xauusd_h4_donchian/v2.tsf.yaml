@@ -1,0 +1,125 @@
+tsf: '1.2'
+meta:
+  id: xauusd_h4_donchian
+  version: 2
+  name: Gold H4 Donchian-20 breakout, 200-EMA filter, 2R target, the D1 Supertrend must agree
+  author: inventor
+  created: '2026-10-10'
+  scope:
+    type: general
+  description: >
+    [GENERAL] Works on: XAUUSD H4. v1's rule (long on an H4 close above the 20-bar high, close above the EMA 200, 2 ATR stop, 2R target), taken only when the daily Supertrend (10, 3) points up.
+  tags:
+  - trend
+  - breakout
+  - gold
+  - invented
+  lineage:
+    parent: xauusd_h4_donchian@v1
+    origin: lab
+    changes:
+      - {path: filters.d1_trend, from: "none", to: "st_d.dir == 1 (the D1 Supertrend 10, 3)"}
+    evidence:
+      why: >
+        The proven kind of change (compendium.md, Improvements that worked: supertrend_ema200_trend v2, the next
+        timeframe up must agree; Inventor, 2026-10-10). v1 is proven by the letter (3Y +0.51R ±0.24 on 103, 5Y +0.32
+        ±0.19 on 156, 10Y +0.14 ±0.14 on 291; placebo p 0.005/0.002; 3x slippage holds) but its 10Y interval touches
+        0: its 2016-2019 trades, when gold ranged under an H4 EMA 200 that flipped often, earned little. An H4 break
+        of the 20-bar high while the daily Supertrend still points down is a rally inside a falling daily market:
+        the shorts' stops above the H4 high are hit, but the daily trend followers are still selling, so the move
+        stalls before 2R. Requiring the D1 Supertrend up keeps the breaks where the daily trend followers buy too.
+        Proves: higher mean R a trade than v1 on 3Y, 5Y and 10Y with the 10Y interval above 0; kills: no better,
+        or under 100 trades on 5Y (the filter too strict).
+      is: {n: 291, E: 0.14}
+  source: slow-fx-carry-trend-gold-swing-rules#1
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 336h
+params:
+  channel: 20
+  atr_len: 20
+  ema_len: 200
+  sl_atr: 2.0
+  target_r: 2.0
+indicators:
+  atr:
+    fn: atr
+    length: $atr_len
+  dc:
+    fn: donchian
+    length: $channel
+  ema:
+    fn: ema
+    length: $ema_len
+  st_d:
+    fn: supertrend
+    length: 10
+    mult: 3.0
+    tf: D1
+filters:
+- name: above_trend_ema
+  when: close > ema[1]
+- name: d1_trend
+  when: st_d.dir == 1
+open:
+  long:
+    trigger: cross_above(close, dc.upper[1])
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    r: $target_r
+evolution:
+  tune:
+    channel:
+      role: entry
+      choices:
+      - 10
+      - 20
+      - 55
+    atr_len:
+      role: filter
+      choices:
+      - 14
+      - 20
+      - 28
+    ema_len:
+      role: filter
+      choices:
+      - 100
+      - 150
+      - 200
+    sl_atr:
+      role: stop
+      min: 1.5
+      max: 3.0
+      step: 0.5
+    target_r:
+      role: exit
+      min: 1.0
+      max: 3.0
+      step: 0.5
+risk:
+  size: default

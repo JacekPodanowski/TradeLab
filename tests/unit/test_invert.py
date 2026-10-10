@@ -14,7 +14,7 @@ from tradelab.broker.base import Bar
 from tradelab.evidence import Ledger, Sample, gate
 from tradelab.execution.costs import Costs
 from tradelab.market.bar_cache import resample
-from tradelab.evidence.stats import direction_placebo
+from tradelab.evidence.stats import direction_placebo, timing_placebo
 from tradelab.strategy.invert import InvertError, flip, invert, invertible, write
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -258,3 +258,18 @@ def test_formations_pointing_the_other_way_are_listed_until_their_inverse_is_tes
     line = A.brief_line([], got)
     assert "formation opex (excess -0.99 ATR)" in line and "the Formationer judges them (and any inverse)" in line
     assert "strategy invert" not in line
+
+
+def test_the_timing_placebo_tells_a_good_trigger_from_any_moment():
+    # tools audit A-32: the version's trades against as many trades per track from its `anytime` twin
+    import random
+    rnd = random.Random(1)
+    pool = {"X H4": [rnd.choice([-1.0, 2.0]) * 1.0 for _ in range(2000)]}         # any moment: ~+0.5R
+    good = {"X H4": [2.0] * 80 + [-1.0] * 40}                                       # +1.0R: picks better moments
+    same = {"X H4": pool["X H4"][:120]}                                             # moments like any other
+    a, b = timing_placebo(good, pool, 500), timing_placebo(same, pool, 500)
+    assert a["n"] == 120 and a["pool"] == 2000 and a["p"] < 0.01 and b["p"] > 0.05
+    assert timing_placebo(good, pool, 500) == a                                     # seeded
+    assert timing_placebo({"X H4": []}, pool, 300)["p"] is None
+    small = timing_placebo({"X H4": [1.0] * 5}, {"X H4": [0.0, 2.0]}, 300)        # a pool smaller than the sample
+    assert small["n"] == 5 and small["p"] is not None

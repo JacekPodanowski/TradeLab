@@ -8,28 +8,33 @@ one line in Done; a handoff is at most 3 lines.
 
 **Goal:** strategies that make the most profit after costs, proven on our data (knowledge/README.md: Proven).
 **Phase 4 target (owner, 2026-10-09): 10 proven profitable strategies, then live with real money
-(the owner decides). Score: 2 of 10** (Proven = knowledge/README.md; the holdout exam comes before real money):
-- **index_orb@v1** (NAS100 opening-range breakout): 10Y +0.15R a trade ±0.09 on 1,687; beats a random direction
-  (p 0.001); cost-fragile: break-even ~2-3 points of slippage a fill (audit A-25); NAS100 only (6 other opens failed).
-- **supertrend_ema200_trend@v2** (an H1/H4 Supertrend flip with the EMA 200 and the H4 trend; BTCUSD, XAUUSD):
-  3Y +0.11 ±0.08, 5Y +0.08 ±0.07, 10Y +0.09 ±0.06 on 1,312; placebo p 0.011 / 0.001; 3x slippage 10Y +0.05.
-  **Trades on the demo instead of v1** (owner, 2026-10-07: pin v2, prune v1). Two symbols only: out-of-sample
-  copies on other markets all failed (see Inventions 3).
+(the owner decides). Score: 4 of 10 by the letter, 3 distinct edges** (Proven = knowledge/README.md; the holdout
+exam comes before real money):
+- **index_orb@v2** (NAS100 opening-range breakout; replaced v1 2026-10-09): 10Y +0.16R ±0.09 on 1,676; placebo p
+  0.001; cost-fragile: break-even ~2-3 points of slippage a fill (audit A-25); NAS100 only (6 other opens failed).
+- **supertrend_ema200_trend@v4** (H1/H4 Supertrend flip, EMA 200, the H4 trend; BTCUSD, XAUUSD; a 3-ATR stop, replaced
+  v2 2026-10-09): 3Y +0.21 ±0.14 on 471, 5Y +0.14 ±0.11, 10Y +0.17 ±0.09 on 1,312; placebo p 0.015/0.001; 3x slippage
+  10Y +0.135. Trades on the demo.
+- **xauusd_h4_donchian@v1** and **xauusd_h4_breakout_ema@v1** (harvested 2026-10-09; one MQL5 rule twice: long gold on
+  an H4 close above the 20-bar high, above the EMA 200, 2R): 3Y +0.51 ±0.24 on 103 / +0.38 ±0.22 on 114, 5Y above 0,
+  10Y +0.14 ±0.14 / +0.10 ±0.13 (touching 0); direction placebo p 0.002. **Long only in a decade of rising gold:**
+  the timing placebo (A-32, job timing-placebo-winners) says whether the breakout or the drift earns. Count as one edge.
 
-**Where we stand (2026-10-07):** two proven, both on the demo (index_orb v1 and v2 both trade until v2's own
-tests answer). ~25 families and ~55 formations failed and are archived (knowledge/failed.md). 16 symbols since
-2026-10-07 (the 9 new ones' M1 history downloading). Every improvement that worked is in knowledge/compendium.md →
-Improvements that worked.
+**Where we stand (2026-10-10):** four proven by the letter (three edges), two on the demo (index_orb v2, supertrend
+v4). The Lab imports the free agents' drafts by itself: two of ~60 survived (the gold H4 breakouts), the rest are
+archived or with the Inventor. Gold and NAS100 trends carry nearly every result of 2023-26; the 10Y decides.
+Every improvement that worked is in knowledge/compendium.md → Improvements that worked.
 
 ## Last runs
 
+- Inventor · 2026-10-10 00:15 UTC · Lab online (last commit 22:41, queue under 1 h) · **the significant step: the
+  random-moment placebo (direction 1 robustness, audit A-32)**, built and tested, job timing-placebo-winners sent; 4
+  versions (xauusd_h4_donchian v2 D1 trend, v3 trend exit; supertrend v5 D1 trend; tsmom_12m v3 = v2's crypto fix
+  alone, v2 pruned), 2 jobs (donchian-new-markets, tsmom-new-symbols).
 - Manager · 2026-10-10 ~00:40 UTC · Lab online (last commit 22:41) · cleared the inbox (34 files, 14 live drafts checked; xagusd_h1_ema_cross v2 written: v1 had 16 trades), added month_of_year() and 3 calendar strategies, wrote the why of supertrend_ema200_trend v4, 5 new topics; the Lab results (SINCE) otherwise left for the next run.
 - Manager · 2026-10-09 18:15 UTC · Lab online (last commit 17:43) · short run, nothing new from the Lab: handed-back rules K-trends-005 and K-crypto-002 to failed.md, K-indices-003 retest sent (formation nas100_turn_of_month_wide, NAS100 + US500).
 - Manager · 2026-10-09 17:50 UTC · Lab online (last commit 15:43) · the Trader's rows still stale (T-74); owner's chart-pattern finding: 2 of 15 coded (island reversals, untested); index_orb v2's why kept, supertrend_ema200_trend v2 written into compendium Proven (K-trends-008, Inventor's handoff), 3 broker answers → For you; topics: 4 answered kept until their inbox files are reviewed, 6 gap topics sent; 23 inbox files left (the converter first, T-73).
 - Manager · 2026-10-09 15:30 UTC · Lab online (last commit 14:56) · short run: index_orb v2's why written; knowledge check: 3 rules archived as needs_more_data, left for the Inventor; Trader rows silent since 10-07 19:22 → T-74; inbox reviews and the chart patterns left for the next run.
-- Owner session · 2026-10-07 ~13:00 UTC · supertrend v2 replaces v1 on the demo; rules: a better version replaces the older one (CLAUDE.md task F), one change per version on the parent's markets (INVENTOR.md, `tradelab validate` warns), new markets tested by a research job first; 9 new symbols; PLAN.md cut to 200 lines.
-- Inventor · 2026-10-07 12:22 UTC · Lab online · **supertrend v2 meets Proven** (score 2 of 5); us500_orb and ger40_orb fail; built supertrend v3, index_orb v2, tsmom_12m v2, d1_breakout_55_h4, supertrend_h1_siblings.
-- Inventor · 2026-10-07 11:04 UTC · Lab online · supertrend v2 (the H4 trend must agree), supertrend_h4_diversified, us500_orb, ger40_orb; the backfill now waits for a symbol's download.
 
 ## For the Inventor
 
@@ -37,9 +42,6 @@ Handoffs from the Manager, only its three kinds (MANAGER.md: a tool that is wron
 strategy, code to build), at most 3 lines each; the Inventor removes what it took.
 
 - 2026-10-10 · (Manager) **Code to build (kind 3):** (a) a second-symbol series in expressions (gold/silver ratio z-score came up in 8 inbox files, pairs trading, lead-lag; no cross-symbol input exists); (b) TD Sequential: 7 drafts refused as a state, not a one-bar event: a `count` of consecutive closes vs close[4] indicator would let the formation fire once per setup.
-- 2026-10-07 · (owner) **tsmom_12m v2 bundles two changes** (the BTCUSD/ETHUSD month-end fix + six new symbols) and
-  is worse per trade everywhere (10Y −0.03R on 1,274 vs v1 −0.00R on 665). Split it: the crypto fix alone on v1's
-  symbols as a version; the new symbols as a research job first (INVENTOR.md); then prune v2.
 - 2026-10-07 · (Manager) **Leads from the inbox, untested:** (a) End Of Day YEN (ProRealCode, USDJPY M15, limit
   orders ±0.5 × the 12-bar range at 21:00 Paris; screenshot only, no costs: low prior); (b) 1 Spike Trader (USDCAD D1
   reversal, no numbers: low prior, near key_reversal_bar); (c) BTC turn of the candle (Shanaev 2023: +0.3 bp a
@@ -71,10 +73,9 @@ The Inventor's current work (INVENTOR.md, tasks 2 and 3): each idea with its hyp
 what would prove or kill it, then `· <date>: <what was done, what's left>`; a strategy that works in every period is
 marked `works:`. A family still being worked on has `# iterating: <why>` on its control/portfolio.yaml line.
 
-1. **works: supertrend_ema200_trend.** v2 (an H1 flip only with the H4 Supertrend) is proven and trades (the entry
-   in compendium.md → Improvements that worked). · 2026-10-07: **v3** built: every trade held to the H4 flip back
-   (one change: the exit; an H1 flip back inside an intact H4 trend is a pullback). Proves: H1 above v2's on 5Y and
-   10Y; kills: no better. Waits for: its auto placebo and stress (written 2026-10-07).
+1. **works: supertrend_ema200_trend.** v4 (the evolver's 3-ATR stop on v2) trades since 2026-10-09; v3 (held to the H4
+   flip) lost to it. · 2026-10-10: **v5** = v4 + the D1 Supertrend must agree on every track (v4's H4 track is the weak
+   one: BTCUSD H4 5Y -0.01 on 118). Proves: above v4 on 3Y, 5Y, 10Y; kills: lower.
 2. **works: index_orb.** Cost-fragile (break-even ~2-3 points of slippage). · 2026-10-07: **v2** skips an opening
    bar narrower than 0.08 of the daily ATR (one change: the narrowest bars carry the cost fragility); 10Y +0.16R
    ±0.09 on 1,676 vs v1 +0.15; both trade until v2's placebo and stress answer, then the better one stays (rule).
@@ -87,15 +88,29 @@ marked `works:`. A family still being worked on has `# iterating: <why>` on its 
 4. **d1_breakout_55_h4: the multi-month extreme as the level that matters** (2026-10-07; 13 symbols, a 2× daily-ATR
    stop, out at the 20-day opposite extreme). · 2026-10-07: 3Y −0.01R on 211, 10Y −18.7R on 625: dead, archive list.
 5. **tsmom_12m** (sent by the archive rule 2026-10-06). v1 never traded BTCUSD (a 17:00 New York month-end filter
-   on a UTC-day symbol). v2 bundled the fix with 6 new symbols and is worse: split it (For the Inventor).
+   on a UTC-day symbol). v2 bundled the fix with 6 new symbols and is worse. · 2026-10-10: split: **v3** = the BTCUSD
+   fix alone on v1's symbols; job tsmom-new-symbols = v1 on US500, GER40, XAGUSD, AUDUSD, USDCAD; v2 pruned;
+   `# iterating` keeps the family. Proves: v3's 10Y total above v1's; kills: BTCUSD losing and no new symbol earning.
+7. **works (by the letter): xauusd_h4_donchian** (harvested; long gold above the EMA 200 on an H4 break of the
+   20-bar high, 2 ATR stop, 2R). Gold H4 trend following earns across independent rules (ichimoku_tk_cloud XAUUSD H4
+   10Y +0.25 on 160, w52wh_long XAUUSD +0.25, supertrend's gold tracks): gold is a trend market. · 2026-10-10: **v2**
+   the D1 Supertrend must agree (the proven kind of change); **v3** the exit: no 2R target, out at a close below the
+   10-bar low (supertrend v4's lesson: the trend exit takes the profit). Jobs: timing-placebo-winners (breakout or
+   drift?), donchian-new-markets (XAGUSD, NAS100, US500, GER40, BTCUSD, USDJPY H4). A new family only where a market
+   shows an interval above 0 on 5Y and 10Y.
 6. **Levels** (owner's direction, 2026-10-06). v1 levels and breaks of structure beat random bars nowhere; the
    three level formations were rejected; d1_level_break_h4 inconclusive (its edge sits in 2016-21 only); its `_wide`
    copy waits for the downloads. Left: the level lifecycle (a close-confirmed break, flip, expiry) as a formation.
+8. **The archive watch (15 families with the Inventor until 2026-10-16):** all but tsmom_12m earn on 3Y and lost over
+   10Y; their winning 3Y tracks are gold and NAS100 trends (2023-26), already covered by inventions 1 and 7. Left to the
+   archive rule (no version), except tsmom_12m (iterating).
 
 ## Waiting for the Lab
 
 - formations/nas100_turn_of_month_wide.yaml (K-indices-003 retest) → results/formations/.
-- The auto placebo and 3x-slippage jobs of index_orb@v2 and supertrend_ema200_trend@v3 → results/jobs/auto-*.
+- Jobs timing-placebo-winners, donchian-new-markets, tsmom-new-symbols (Inventor 2026-10-10) → results/jobs/
+  (a `timing` refusal as an unknown key = the Lab ran the job on old code: edit the file once to rerun it).
+- xauusd_h4_donchian v2/v3, supertrend_ema200_trend v5, tsmom_12m v3 → their backfill.
 - The 9 new symbols' M1 history (US500, GER40, XAGUSD done; AUDUSD, USDCAD, ETHUSD, XRPUSD, SOLUSD, XMRUSD) →
   then the held backfill cells and the widened formations (`*_wide`) on every symbol, by themselves.
 - xauusd_us_to_asia_continuation (XAUUSD, XAGUSD H1) → the Formationer's verdict.
@@ -154,8 +169,8 @@ go on top; the owner's (`for: owner`) are saved in TODO.md → For you.
 
 ## Next improvements (task G, the Inventor's)
 
-1. **A plain-MA control** beside every family's backfill: a strategy that doesn't beat an untuned moving-average
-   rule on the same track has no edge of its own (an audit item when built).
+1. **Read the timing placebo's first answers** (A-32, built 2026-10-10): if xauusd_h4_donchian fails it, propose
+   to the owner that "proven" needs the timing placebo too for a one-sided version (a statistics rule).
 2. **The climb's first chains** (direction 6): do the MFE hints point where the steps went? (results/EVOLUTIONS.md)
 3. **A minute-of-hour expression function** if lead (c) above is worth a formation.
 
@@ -166,6 +181,7 @@ rule gets its test in the same run (CLAUDE.md, Rules of work 11).
 
 ## Done
 
+- 2026-10-10 · The random-moment placebo (audit A-32): `timing: true` in a placebo job; the auto placebo jobs carry it.
 - 2026-10-07 · supertrend_ema200_trend v2 replaces v1 on the demo (owner): the first entry of compendium.md →
   Improvements that worked.
 - 2026-10-07 · us500_orb, ger40_orb, supertrend_h4_diversified, supertrend_h1_siblings: the proven rules don't

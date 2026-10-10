@@ -1,0 +1,122 @@
+tsf: '1.2'
+meta:
+  id: xauusd_h4_donchian
+  version: 3
+  name: Gold H4 Donchian-20 breakout, 200-EMA filter, out at the 10-bar low (no fixed target)
+  author: inventor
+  created: '2026-10-10'
+  scope:
+    type: general
+  description: >
+    [GENERAL] Works on: XAUUSD H4. v1's entry (long on an H4 close above the 20-bar high, close above the EMA 200) and 2 ATR stop; no 2R target: out at an H4 close below the lowest low of the previous 10 bars.
+  tags:
+  - trend
+  - breakout
+  - gold
+  - invented
+  lineage:
+    parent: xauusd_h4_donchian@v1
+    origin: lab
+    changes:
+      - {path: close.take_profit / close.exit_when, from: "2R target", to: "out at an H4 close below the 10-bar low (dx.lower[1])"}
+    evidence:
+      why: >
+        One change, the exit (Inventor, 2026-10-10). Gold's H4 breakouts are trend legs (v1's flip loses -0.25R a trade
+        on 10Y, so the direction is real), but v1 takes every winner off at 2R. The proven lesson of
+        supertrend_ema200_trend v4 (compendium.md): on a trend strategy the trend exit does the profit-taking, and the
+        stop only cuts the failures. v3 keeps v1's entry and 2 ATR stop and drops the 2R target: a trade runs until an
+        H4 close below the 10-bar low (the turtles' exit, half the entry channel) or the 14-day max hold. Who pays:
+        late trend followers and the shorts' stops keep buying a gold leg for weeks; a 2R cap leaves that to them.
+        Costs: fewer, longer trades; gold's swap on the longer holds is charged in the backtest. Proves: mean R a
+        trade above v1's on 3Y, 5Y and 10Y and a higher 10Y total; kills: lower (gold's legs end within 2R and
+        give back the rest before a 10-bar low).
+      is: {n: 291, E: 0.14}
+  source: slow-fx-carry-trend-gold-swing-rules#1
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 336h
+params:
+  channel: 20
+  atr_len: 20
+  ema_len: 200
+  sl_atr: 2.0
+  exit_channel: 10
+indicators:
+  atr:
+    fn: atr
+    length: $atr_len
+  dc:
+    fn: donchian
+    length: $channel
+  dx:
+    fn: donchian
+    length: $exit_channel
+  ema:
+    fn: ema
+    length: $ema_len
+filters:
+- name: above_trend_ema
+  when: close > ema[1]
+open:
+  long:
+    trigger: cross_above(close, dc.upper[1])
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit_when:
+    long: close < dx.lower[1]
+evolution:
+  tune:
+    channel:
+      role: entry
+      choices:
+      - 10
+      - 20
+      - 55
+    atr_len:
+      role: filter
+      choices:
+      - 14
+      - 20
+      - 28
+    ema_len:
+      role: filter
+      choices:
+      - 100
+      - 150
+      - 200
+    sl_atr:
+      role: stop
+      min: 1.5
+      max: 3.0
+      step: 0.5
+    exit_channel:
+      role: exit
+      choices:
+      - 5
+      - 10
+      - 20
+risk:
+  size: default

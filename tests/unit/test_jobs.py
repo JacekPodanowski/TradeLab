@@ -154,6 +154,45 @@ def test_a_placebo_job_pairs_each_trade_with_its_flip_and_draws_the_direction(tm
         J.parse(root, root / "control/jobs/j1.yaml")
 
 
+def test_a_timing_placebo_job_runs_an_anytime_twin_and_ranks_the_version_among_any_moments(tmp_path, m1):
+    # tools audit A-32: a long-only version in a rising market beats the direction placebo by the drift alone
+    root = job_repo(tmp_path, {"job": "placebo", "strategies": ["brk@v1"], "periods": [PERIOD], "draws": 300,
+                               "timing": True})
+    job = J.parse(root, root / "control/jobs/j1.yaml")
+    sides = [x for x in ("long", "short") if isinstance(yaml.safe_load(
+        (root / "strategies/brk/v1.tsf.yaml").read_text())["open"].get(x), dict)]
+    twins = {"anytime"} if len(sides) == 1 else {f"anytime_{x}" for x in sides}
+    assert job.timing and set(v for (_, v) in job.docs) == {"base", "flip"} | twins
+    data, cache = tmp_path / "data", BarCache(tmp_path / "bars", Source(m1))
+    assert J.step(root, data, cache) == f"job j1 done: {2 + len(twins)} runs"
+    runs = J.load_state(data)["j1"]["runs"]
+    base = runs["brk@v1|base|EURUSD|M15|2026-01-12..2026-02-28"]
+    pooled = sum(runs[f"brk@v1|{v}|EURUSD|M15|2026-01-12..2026-02-28"]["trades"] for v in twins)
+    assert pooled > base["trades"] > 0                                    # any moment trades more often
+    real, pool = J.timing_samples(job, runs, "brk@v1", "2026-01-12..2026-02-28")
+    assert sum(map(len, real.values())) == base["trades"] and sum(map(len, pool.values())) == pooled
+    md = (root / "results/jobs/j1.md").read_text(encoding="utf-8")
+    assert "## Timing: the version against entries at any moment" in md and "| brk@v1 (timing) |" in md
+    (root / "control/jobs/j1.yaml").write_text(yaml.safe_dump({"job": "backtest", "strategies": ["brk@v1"], "timing": True}))
+    with pytest.raises(J.JobError, match="timing: belongs to a placebo job"):
+        J.parse(root, root / "control/jobs/j1.yaml")
+
+
+def test_the_anytime_twin_frees_every_trigger_and_keeps_the_rest():
+    doc = {"filters": [{"name": "up", "when": "close > ema"}], "close": {"stop_loss": {"atr": 2}},
+           "open": {"long": {"stages": [{"name": "a", "when": "x"}], "order": {"type": "stop", "price": "high"}},
+                    "short": {"mirror_of": "long"}, "max_per_day": 1},
+           "overrides": {"XAUUSD": {"open": {"long": {"trigger": "y"}}}, "@H1": {"params": {"a": 1}}}}
+    t = J.anytime(doc)
+    assert t["open"]["long"] == {"trigger": "true", "order": {"type": "market"}}
+    assert t["open"]["short"] == {"mirror_of": "long"} and t["open"]["max_per_day"] == 1
+    two = J.anytime({"open": {"long": {"trigger": "a"}, "short": {"trigger": "b"}}}, "short")["open"]
+    assert two["long"]["trigger"] == "false" and two["short"]["trigger"] == "true"
+    assert t["overrides"]["XAUUSD"]["open"]["long"]["trigger"] == "true"
+    assert t["filters"] == doc["filters"] and t["close"] == doc["close"]
+    assert doc["open"]["long"]["stages"]                                   # the version itself, untouched
+
+
 def test_a_filter_with_an_override_list_holds_on_its_tracks_too():
     d = {"filters": [{"name": "a", "when": "x"}], "overrides": {"XAUUSD": {"filters": ["y"]}, "@H1": {"params": {}}}}
     J._add_filter(d, "long", {"name": "job_f", "when": "z"})
