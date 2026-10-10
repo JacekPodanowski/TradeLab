@@ -1,5 +1,5 @@
-# BACKFILL  2026-10-10 19:26 UTC
-cells 424: done 424
+# BACKFILL  2026-10-10 19:32 UTC
+cells 444: done 444
 engine: ready
 read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge shows only when the interval stays above 0; ! = data warning (below); 5Y/10Y run first where 3Y is promising or 1Y or 3Y is positive, the other tracks last in the Lab's free time (held = waiting for 3Y, or for its symbol's history to finish downloading); stale = done under an older cost model, running again under costs v3
 
@@ -8,6 +8,7 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | ema200_adx_gold_cross@v1 | +5.4R 262tr (+0.02R/tr ±0.20) | +100.5R 782tr (+0.13R/tr ±0.12) | +62.2R 1259tr (+0.05R/tr ±0.09) | -155.8R 2515tr (-0.06R/tr ±0.06) |
 | fx_ema_cross_daily_trend@v1 | +0.6R 106tr (+0.01R/tr ±0.26) | +13.0R 319tr (+0.04R/tr ±0.14) | +20.3R 446tr (+0.05R/tr ±0.11) | -18.6R 981tr (-0.02R/tr ±0.07) |
 | ger40_orb@v1 | +30.4R 164tr (+0.19R/tr ±0.32) | +15.9R 472tr (+0.03R/tr ±0.17) | -16.4R 785tr (-0.02R/tr ±0.13) | -34.1R 1522tr (-0.02R/tr ±0.09) |
+| golden_master@v1 | +1.0R 44tr (+0.02R/tr ±0.39) n<100 | +43.0R 141tr (+0.31R/tr ±0.24) | +47.4R 228tr (+0.21R/tr ±0.18) | +26.3R 429tr (+0.06R/tr ±0.13) |
 | halloween_index_long@v1 | -2.5R 12tr (-0.21R/tr ±0.54) n<100 | +8.1R 17tr (+0.48R/tr ±0.70) n<100 | +4.3R 27tr (+0.16R/tr ±0.50) n<100 | -6.3R 54tr (-0.12R/tr ±0.32) n<100 |
 | ichimoku_kijun_cross@v1 | -2.2R 134tr (-0.02R/tr ±0.19) | +15.4R 405tr (+0.04R/tr ±0.12) | +37.0R 677tr (+0.05R/tr ±0.09) | -8.0R 1374tr (-0.01R/tr ±0.06) |
 | ichimoku_tk_cloud@v1 | +81.9R 473tr (+0.17R/tr ±0.22) | +231.4R 1451tr (+0.16R/tr ±0.13) | +120.0R 2165tr (+0.06R/tr ±0.10) | -97.3R 4506tr (-0.02R/tr ±0.06) |
@@ -38,6 +39,8 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | xauusd_h4_donchian@v1 | +27.1R 39tr (+0.70R/tr ±0.38) n<100 | +52.3R 103tr (+0.51R/tr ±0.24) | +49.5R 156tr (+0.32R/tr ±0.19) | +40.7R 291tr (+0.14R/tr ±0.14) |
 | xauusd_h4_donchian@v2 | +16.2R 25tr (+0.65R/tr ±0.50) n<100 | +31.3R 77tr (+0.41R/tr ±0.28) n<100 | +29.7R 116tr (+0.26R/tr ±0.22) | +26.7R 218tr (+0.12R/tr ±0.16) |
 | xauusd_h4_donchian@v3 | +21.5R 24tr (+0.89R/tr ±0.73) n<100 | +36.6R 72tr (+0.51R/tr ±0.42) n<100 | +23.7R 118tr (+0.20R/tr ±0.29) | +33.6R 224tr (+0.15R/tr ±0.22) |
+| xauusd_propfirm_mr@v1 | +0.5R 10tr (+0.05R/tr ±0.53) n<100 | +7.1R 37tr (+0.19R/tr ±0.33) n<100 | -0.5R 51tr (-0.01R/tr ±0.27) n<100 | -14.8R 114tr (-0.13R/tr ±0.15) |
+| xauusd_xagusd_ema_rsi@v1 | +21.6R 121tr (+0.18R/tr ±0.21) | +4.7R 360tr (+0.01R/tr ±0.12) | -26.3R 605tr (-0.04R/tr ±0.09) | -160.8R 1169tr (-0.14R/tr ±0.06) |
 
 ## Costs: the old cost model next to v3
 Per period: the cells measured under an older cost model (`costs_v` in brackets): their pooled mean R per trade and trades then, and the same cells under costs v3 (`k/m` = redone of them; 5Y/10Y cells the new 3Y result finds not promising run again last, in the Lab's free time).

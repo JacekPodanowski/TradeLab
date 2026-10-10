@@ -121,3 +121,4 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-09 · **turn_of_candle** · rejected; 407,933 events; excess -0.04 R; as a trade -0.67R after costs on 355,071
 - 2026-10-09 · **session_extreme_shallow_fade** · rejected; 7,097 events; excess +0.02 R; as a trade -0.20R after costs on 8,852
 - 2026-10-10 · **cp_falling_wedge_wide** · rejected; 425 events; excess -0.02 R; as a trade -0.21R after costs on 431
+- 2026-10-10 · **xagusd_three_low_macd_reversal** · rejected; 4,170 events; excess +0.01 R; as a trade -0.40R after costs on 5,463

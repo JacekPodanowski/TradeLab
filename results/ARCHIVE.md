@@ -3,9 +3,13 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- nothing
+- strategy **xauusd_propfirm_mr**: 10Y -0.130R/tr on 114 (not above +0.02: no edge now), 10Y -14.8R (-0.13R/tr) on 114: none overall
+- strategy **xauusd_xagusd_ema_rsi**: 3Y +0.013R/tr on 360 (not above +0.02: no edge now), 10Y -160.8R (-0.14R/tr) on 1169: none overall
+- formation **xagusd_three_low_macd_reversal**: rejected; 4,170 events; excess +0.01 R; as a trade -0.40R after costs on 5,463
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
+- strategy: 2026-10-10 · **xauusd_xagusd_ema_rsi** · 3Y +0.013R/tr on 360 (not above +0.02: no edge now), 10Y -160.8R (-0.14R/tr) on 1169: none overall
+- strategy: 2026-10-10 · **xauusd_propfirm_mr** · 10Y -0.130R/tr on 114 (not above +0.02: no edge now), 10Y -14.8R (-0.13R/tr) on 114: none overall
 - strategy: 2026-10-09 · **xagusd_three_high_fade** · 3Y -0.31R/tr ±0.02 on 2519: loses now, the interval is below 0
 - strategy: 2026-10-09 · **vol_gated_donchian** · 3Y -0.044R/tr on 1383 (not above +0.02: no edge now), 10Y -433.2R (-0.10R/tr) on 4360: none overall
 - strategy: 2026-10-09 · **us500_orb** · 3Y -0.107R/tr on 469 (not above +0.02: no edge now), 10Y -114.5R (-0.08R/tr) on 1504: none overall
@@ -45,6 +49,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-10-03 · **intraday_momentum** · 3Y -0.08R/tr ±0.04 on 1599 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02)
 - strategy: 2026-10-03 · **ema_pullback** · 3Y -0.10R/tr ±0.02 on 9612 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02)
 - strategy: 2026-10-03 · **donchian_trend** · 3Y -0.05R/tr ±0.04 on 4683 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02)
+- formation: 2026-10-10 · **xagusd_three_low_macd_reversal** · rejected; 4,170 events; excess +0.01 R; as a trade -0.40R after costs on 5,463
 - formation: 2026-10-10 · **cp_falling_wedge_wide** · rejected; 425 events; excess -0.02 R; as a trade -0.21R after costs on 431
 - formation: 2026-10-09 · **xauusd_us_to_asia_continuation** · rejected; 4,759 events; excess +0.00 R; as a trade -0.06R after costs on 4,757
 - formation: 2026-10-09 · **xauusd_m1_sweep_reclaim** · rejected; 8,112 events; excess -0.00 R; as a trade -0.34R after costs on 13,909

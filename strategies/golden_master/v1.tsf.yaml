@@ -1,0 +1,103 @@
+# Harvested from tv-xagusd-xauusd-h1-strategy-scripts#1 by the free research agents (2026-10-10); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: golden_master
+  version: 1
+  name: Golden Master MACD-below-zero pullback (EMA200)
+  author: webharvester
+  created: '2026-10-10'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD. Long only. In an EMA200 uptrend, buy when the MACD line crosses above its signal
+    strictly below the zero line with the histogram expanding up. Stop at the lowest low of the last 4 bars, target 3R, move
+    stop to break-even at 1.5R (50% of the target). Source: vidinozyer, "Golden Master Strategy v1", TradingView (kVP3PQ5F).
+
+    '
+  tags:
+  - trend
+  - pullback
+  - momentum
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: tv-xagusd-xauusd-h1-strategy-scripts#1
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - H1
+  context_timeframes:
+  - H4
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 72h
+params:
+  ema_len: 200
+  stop_bars: 4
+  rr: 3.0
+  be_at_r: 1.5
+indicators:
+  ema200:
+    fn: ema
+    length: $ema_len
+  macd:
+    fn: macd
+    fast: 12
+    slow: 26
+    signal: 9
+  sllow:
+    fn: lowest
+    length: $stop_bars
+filters: []
+open:
+  long:
+    trigger: close > ema200 and cross_above(macd.line, macd.signal) and macd.line < 0 and macd.hist > macd.hist[1]
+    order:
+      type: market
+  max_per_day: 5
+  one_position: true
+close:
+  stop_loss:
+    price: sllow
+  take_profit:
+    r: $rr
+  breakeven:
+    at_r: $be_at_r
+evolution:
+  tune:
+    ema_len:
+      role: filter
+      min: 150
+      max: 250
+      step: 25
+    stop_bars:
+      role: stop
+      choices:
+      - 3
+      - 4
+      - 5
+      - 6
+    rr:
+      role: target
+      min: 2.0
+      max: 4.0
+      step: 0.5
+    be_at_r:
+      role: exit
+      min: 0.5
+      max: 2.0
+      step: 0.5
+risk:
+  size: default

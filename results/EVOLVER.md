@@ -23,6 +23,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 | ema_pullback>XTIUSD | ema_pullback@v1>XTIUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T17:24 | refused | 0.15 | 51 | 0 | no finding: best +fresh_trend: d +0.04R < 0.10 p=0.0848 (148 tried in the family) |
 | fx_ema_cross_daily_trend | fx_ema_cross_daily_trend@v1 · costs_v3 · climb1 | 2026-10-09T20:07 | nothing | 0.01 | 20 | 2 | no evolution: no step better on train, at full and half steps |
 | ger40_orb | ger40_orb@v1 · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 · tune2 | 2026-10-09T13:14 | refused | 0.00 | 20 | 0 | no finding: best min_bar_atr 0.05→0.15: trades 147 of 533 < 60% (28 tried in the family) |
+| golden_master | golden_master@v1 · costs_v3 · climb1 | 2026-10-10T19:37 | nothing | 0.02 | 18 | 0 | no evolution: no step better on train, at full and half steps |
 | ichimoku_intraday | ichimoku_intraday@v1 · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 · tune2 | 2026-10-09T14:48 | refused | 0.02 | 58 | 7 | no finding: best -XAUUSD@M15: d +0.03R < 0.10 p=0.00568 (10 tried in the family) |
 | index_orb | index_orb@v2 · costs_v3 · climb1 | 2026-10-09T19:50 | nothing | 0.04 | 12 | 1 | no evolution: no step better on train, at full and half steps |
 | intraday_momentum | intraday_momentum@v1 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T14:05 | refused | 0.13 | 40 | 0 | no finding: best entry_time 15:30→15:00: p 0.0231 > level 0.000113 (LORD++ test 18, 0 earlier discoveries) (18 tried in the family) |
@@ -75,8 +76,6 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 
 ## Last 30 events
 
-- 2026-10-09T19:55 SEARCH xauusd_h4_donchian variant=xauusd_h4_donchian@v1 search=C-0142: climb (10Y +40.7R on 291): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
-- 2026-10-09T19:56 REFUSED xauusd_h4_donchian variant=xauusd_h4_donchian@v1 search=C-0142: no evolution: no step better on train, at full and half steps
 - 2026-10-09T19:56 SEARCH xauusd_h4_breakout_ema variant=xauusd_h4_breakout_ema@v1 search=C-0143: climb (10Y +32.6R on 325): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
 - 2026-10-09T19:56 REFUSED xauusd_h4_breakout_ema variant=xauusd_h4_breakout_ema@v1 search=C-0143: no evolution: no step better on train, at full and half steps
 - 2026-10-09T19:56 SEARCH w52wh_long variant=w52wh_long@v1 search=C-0144: climb (10Y +18.9R on 227): train 2016-04-01..2023-04-01, check ..2026-04-01, 3 tracks
@@ -105,3 +104,5 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 - 2026-10-10T11:14 REFUSED tsmom_12m variant=tsmom_12m@v3 search=C-0155: no evolution: no step better on train, at full and half steps
 - 2026-10-10T11:14 SEARCH xauusd_h4_donchian variant=xauusd_h4_donchian@v3 search=C-0156: climb (10Y +33.6R on 224): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
 - 2026-10-10T11:14 REFUSED xauusd_h4_donchian variant=xauusd_h4_donchian@v3 search=C-0156: no evolution: no step better on train, at full and half steps
+- 2026-10-10T19:36 SEARCH golden_master variant=golden_master@v1 search=C-0157: climb (10Y +26.3R on 429): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
+- 2026-10-10T19:37 REFUSED golden_master variant=golden_master@v1 search=C-0157: no evolution: no step better on train, at full and half steps

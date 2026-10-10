@@ -1,0 +1,76 @@
+# Harvested from tv-xagusd-xauusd-h1-strategy-scripts#4 by the free research agents (2026-10-10); imported untested (T-64).
+formation: '1'
+id: xagusd_three_low_macd_reversal
+name: XAGUSD 1H three-lower-low MACD exhaustion reversal
+kind: reversal
+source:
+  type: practitioner
+  ref: SoftKill21, "Amazing strategy for silver - XAGUSD, XAGEUR etc", TradingView
+  link: https://www.tradingview.com/script/42w6YZPi-Amazing-strategy-for-silver-XAGUSD-XAGEUR-etc/
+  summary: 'Counter-trend reversal on silver 1H. When three consecutive lower lows, a close below the prior three lows, a
+    close below the moving average and a falling negative MACD histogram all appear, the author buys (and mirrors it for shorts),
+    exiting on the next candle''s open.
+
+    '
+  harvest: tv-xagusd-xauusd-h1-strategy-scripts#4
+description: 'Bearish exhaustion bar: a down candle that prints the third lower low, closes below the previous three lows
+  and below the moving average, while the MACD histogram is negative and still falling. The claim is a bounce. The bullish
+  mirror is the short side.
+
+  '
+market:
+  symbols:
+  - XAGUSD
+  timeframes:
+  - H1
+session:
+  timezone: UTC
+  windows:
+  - - 00:00
+    - '23:59'
+params:
+  ma_len: 50
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  ma:
+    fn: sma
+    length: $ma_len
+  macd:
+    fn: macd
+    fast: 12
+    slow: 26
+    signal: 9
+detect:
+  long: close < open and close < ma and macd.hist < 0 and macd.hist < macd.hist[1] and low < low[1] and low[1] < low[2] and
+    close < low[1] and close < low[2] and close < low[3]
+  short: close > open and close > ma and macd.hist > 0 and macd.hist > macd.hist[1] and high > high[1] and high[1] > high[2]
+    and close > high[1] and close > high[2] and close > high[3]
+claim:
+  horizon_bars: 2
+  direction: with
+  move_atr: 0.5
+status: rejected
+results:
+  tested: '2026-10-10'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 4170
+  excess_r: 0.013
+  ci: [-0.003, 0.029]
+  p: 0.19077
+  q: 0.4827
+  hit: 0.552
+  baseline_hit: 0.515
+  backtest:
+    trades: 5463
+    e_r: -0.401
+    ci: [-0.417, -0.384]
+    pf: 0.21
+    total_r: -2189.8
+    cost_atr: 0.478
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.01 R, 90% CI top +0.03 < 0.1; as a trade -0.40R after costs on 5463'
+  report: results/formations/xagusd_three_low_macd_reversal.md

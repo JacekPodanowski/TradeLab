@@ -1,0 +1,110 @@
+# Harvested from tv-xagusd-xauusd-h1-strategy-scripts#3 by the free research agents (2026-10-10); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: xauusd_xagusd_ema_rsi
+  version: 1
+  name: Gold/Silver 30m 162-EMA with RSI extremes
+  author: webharvester
+  created: '2026-10-10'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD, XAGUSD. Buy when price is above the 162-period EMA and RSI(14) < 35; sell when
+    price is below the 162-period EMA and RSI(14) > 65. The source defines no stop or target (the entry is the whole rule),
+    so an ATR stop and an R-multiple target are added as framework params to be tuned. Source: MtxTrader, "Gold/Silver 30m
+    Only Strategy Buy/Sell Signals", TradingView (lx4O1PPu), 2017. Author used 30m on gold; says silver should behave similarly.
+
+    '
+  tags:
+  - mean-reversion
+  - ema
+  - rsi
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: tv-xagusd-xauusd-h1-strategy-scripts#3
+market:
+  symbols:
+  - XAUUSD
+  - XAGUSD
+  timeframes:
+  - M30
+  context_timeframes:
+  - H4
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 48h
+params:
+  ema_len: 162
+  rsi_len: 14
+  rsi_buy: 35
+  rsi_sell: 65
+  sl_atr: 2.0
+  rr: 2.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  ema162:
+    fn: ema
+    length: $ema_len
+  rsi:
+    fn: rsi
+    length: $rsi_len
+filters: []
+open:
+  long:
+    trigger: close > ema162 and rsi < $rsi_buy
+    order:
+      type: market
+  short:
+    trigger: close < ema162 and rsi > $rsi_sell
+    order:
+      type: market
+  max_per_day: 4
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    r: $rr
+evolution:
+  tune:
+    ema_len:
+      role: filter
+      min: 100
+      max: 250
+      step: 50
+    rsi_buy:
+      role: entry
+      min: 25
+      max: 40
+      step: 5
+    rsi_sell:
+      role: entry
+      min: 60
+      max: 75
+      step: 5
+    sl_atr:
+      role: stop
+      min: 1.0
+      max: 3.0
+      step: 0.5
+    rr:
+      role: target
+      min: 1.0
+      max: 3.0
+      step: 0.5
+risk:
+  size: default

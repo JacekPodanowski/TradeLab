@@ -2,14 +2,14 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** running `tv-xagusd-xauusd-h1-strategy-scripts` since 2026-10-10T19:17:52Z
+**Agent:** running `tv-us500-ger40-daily-swing-scripts` since 2026-10-10T19:27:26Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
 | topic | state |
 |---|---|
-| `tv-xagusd-xauusd-h1-strategy-scripts` | running |
-| `tv-us500-ger40-daily-swing-scripts` | queued |
+| `tv-xagusd-xauusd-h1-strategy-scripts` | result in research/inbox/free/tv-xagusd-xauusd-h1-strategy-scripts.md (2026-10-10) · 27 searches of about 10 |
+| `tv-us500-ger40-daily-swing-scripts` | running |
 | `fx-majors-h4-d1-published-rules` | queued |
 | `bitcoin-ethereum-h1-h4-published-rules` | queued |
 | `oil-xtiusd-published-rules` | queued |
@@ -25,6 +25,10 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-10-10 | `xagusd_three_low_macd_reversal` |  | archived: rejected; 4,170 events; excess +0.01 R; as a trade -0.40R after costs on 5,463 |
+| 2026-10-10 | `xauusd_xagusd_ema_rsi` | tv-xagusd-xauusd-h1-strategy-scripts#3 | archived: 3Y +0.013R/tr on 360 (not above +0.02: no edge now), 10Y -160.8R (-0.14R/tr) on  |
+| 2026-10-10 | `xauusd_propfirm_mr` | tv-xagusd-xauusd-h1-strategy-scripts#2 | archived: 10Y -0.130R/tr on 114 (not above +0.02: no edge now), 10Y -14.8R (-0.13R/tr) on  |
+| 2026-10-10 | `strategies/golden_master/v1.tsf.yaml` | tv-xagusd-xauusd-h1-strategy-scripts#1 | testing |
 | 2026-10-09 | `strategies/nas100_monday_ny_long/v1.tsf.yaml` | explore-20261009-2120#3 | testing |
 | 2026-10-09 | `eurusd_london_morning_short` | explore-20261009-2120#2 | archived: 3Y -0.26R/tr ±0.14 on 1546: loses now, the interval is below 0 |
 | 2026-10-09 | `gbpusd_friday_london_short` | explore-20261009-2120#1 | archived: 3Y -0.278R/tr on 309 (not above +0.02: no edge now), 10Y -203.6R (-0.20R/tr) on  |
@@ -41,7 +45,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-09 | `xauusd_fvg_h1_trend` |  | archived: rejected; 2,788 events; excess +0.01 R; as a trade -0.17R after costs on 7,040 |
 | 2026-10-09 | `xauusd_friday_anomaly` |  | archived: rejected; 438 events; excess +0.02 R; as a trade -0.01R after costs on 511 |
 | 2026-10-09 | `strategies/xauusd_h4_breakout_ema/v1.tsf.yaml` | tv-xauusd-h4-trend-scripts#1 | testing |
-| 2026-10-09 | `orb_range_stop` | tv-index-opening-range-scripts#1 | archived: 3Y -0.027R/tr on 1657 (not above +0.02: no edge now), 10Y -173.0R (-0.03R/tr) on |
-| 2026-10-09 | `vol_gated_donchian` | volatility-regime-gate-for-breakouts#1 | archived: 3Y -0.044R/tr on 1383 (not above +0.02: no edge now), 10Y -433.2R (-0.10R/tr) on |
-| 2026-10-09 | `fib_deep_retracement_continuation` |  | archived: rejected; 4,353 events; excess +0.00 R; as a trade -0.06R after costs on 6,560 |
-| 2026-10-09 | `tokyo_magic_candle_break_usdjpy` |  | archived: rejected; 3,326 events; excess -0.02 R; as a trade -0.97R after costs on 7,653 |
