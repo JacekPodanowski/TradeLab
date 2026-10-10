@@ -127,6 +127,10 @@ class Processes:
     def alive(self, i: int) -> bool:
         return i in self.procs and self.procs[i][0].is_alive()
 
+    def pids(self) -> list[int]:
+        """The live workers' process ids (research/resources.py measures their memory)."""
+        return [p.pid for p, _ in self.procs.values() if p.is_alive() and p.pid]
+
     def restart(self, i: int) -> None:
         """A worker that died, or one killed for a task that didn't stop: a fresh process on that core."""
         p = self.procs.get(i, (None,))[0]
@@ -175,6 +179,9 @@ class Inline:
 
     def alive(self, i: int) -> bool:
         return True
+
+    def pids(self) -> list[int]:
+        return []
 
     def restart(self, i: int) -> None:
         pass

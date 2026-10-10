@@ -32,13 +32,14 @@ from typing import Mapping
 from ..market.bar_cache import BarCache, TraderBarSource
 from ..paths import data_dir, repo_root
 from . import config as rc
-from . import topup
+from . import resources, topup
 from .backfill import Backfill, load_engine
 from .schedule import prune, state
 
 log = logging.getLogger("tradelab.research")
 UTC = timezone.utc
 CHECK_EVERY = timedelta(minutes=5)        # the stale-data check
+DISK_EVERY = timedelta(hours=1)           # data/'s size against LAB_DISK_GB (research/resources.py)
 KNOWLEDGE_EVERY = timedelta(minutes=10)   # every named test's answer into knowledge/ (knowledge.sync_results)
 
 
@@ -96,6 +97,9 @@ class ResearchWorker:
         self.topup_thread: threading.Thread | None = None
         self.checked_at: datetime | None = None
         self.knowledge_at: datetime | None = None
+        self.disk_at: datetime | None = None
+        self.disk: dict = {}
+        self.res: dict = {}
         self.cfg: dict | None = None
         self.st = None
         self.head = ""
@@ -104,10 +108,10 @@ class ResearchWorker:
 
     def scheduler(self):
         if self.sched is None:
-            from .lanes import settings
             from .planners import make
             from .scheduler import Scheduler
-            n = self.cores or settings(self.root)["cores"]
+            self.res = resources.workers(self.root, self.data)
+            n = self.cores or self.res["workers"]
             self.sched = Scheduler(make(self.root, self.data, self.backfill, self.fn), n, self.executor)
             self.sched.rates = {k: float(v) for k, v in ((read_status(self.data) or {}).get("rates") or {}).items()}
         return self.sched
@@ -121,8 +125,9 @@ class ResearchWorker:
             rc.save(self.root, cfg, "remove expired one-off windows / override", commit=self.commit)
         st = state(cfg, now)
         self.cfg, self.st = cfg, st
+        self._resources(now)
         if self.topup_on:
-            if st.on:
+            if st.on and not self.disk.get("over"):
                 self._topup(now)                         # asleep: the cache waits too (a few requests an hour)
             self._harvest(asleep=not st.on)
             self._knowledge(now)
@@ -130,6 +135,24 @@ class ResearchWorker:
         sch.set_on(st.on)
         sch.step(now)
         return self._write_status(now)
+
+    def _resources(self, now: datetime) -> None:
+        """The workers' memory peaks (they size the workers: research/resources.py) and, hourly, data/'s size."""
+        ex = self.sched.ex if self.sched is not None else None
+        if ex is not None and hasattr(ex, "pids"):
+            try:
+                resources.record_peaks(self.data, ex.pids(), now)
+            except Exception as e:                       # noqa: BLE001  never stops the research loop
+                log.warning("worker memory: %s", e)
+        if self.disk_at is None or now - self.disk_at >= DISK_EVERY:
+            self.disk_at = now
+            try:
+                self.disk = resources.disk(self.data)
+            except Exception as e:                       # noqa: BLE001
+                log.warning("disk: %s", e)
+            if self.disk.get("over"):
+                log.warning("data/ holds %.1f GB, over LAB_DISK_GB=%s: no new bars are downloaded",
+                            self.disk["used_gb"], self.disk["limit_gb"])
 
     def pump(self, wait: float = 0.0) -> bool:
         """The scheduler between two checks: results in, free cores filled; the status when anything changed."""
@@ -251,6 +274,7 @@ class ResearchWorker:
                "jobs_waiting": getattr(k, "waiting_jobs", 0), "jobs_note": None,
                "waiting": {"evolver": e.waiting} if e is not None and e.waiting else {},
                "topup": {"last_run": tu.get("last_run"), "stale": sorted(tu.get("stale") or {})},
+               "resources": {**self.res, "disk": self.disk},
                "updated_at": now.isoformat(timespec="seconds")}
         p = status_path(self.data)
         p.parent.mkdir(parents=True, exist_ok=True)
@@ -302,11 +326,12 @@ class ResearchWorker:
                 next_check = time.monotonic() + self.check_s
                 if watch.check() == "code":              # main brought new src/: tasks save, Docker restarts us
                     break
-                from .lanes import settings
-                if self.cores is None and settings(self.root)["cores"] != len(sch.slots):
-                    log.info("research.cores changed to %d: every task saves its place, the service restarts on it",
-                             settings(self.root)["cores"])
-                    break                                # Docker starts it again with the new number of workers
+                if self.cores is None:                   # LAB_CORES / research.cores, or the RAM, changed the count
+                    res = resources.workers(self.root, self.data)
+                    if res["workers"] != len(sch.slots):
+                        log.info("research workers %d -> %d (%s): every task saves its place, the service restarts",
+                                 len(sch.slots), res["workers"], res["why"])
+                        break                            # Docker starts it again with the new number of workers
                 if self._new_commits():
                     sch.kick()
             if sch.ex is not None or sch.running():      # awake (or going to sleep): the cores every second

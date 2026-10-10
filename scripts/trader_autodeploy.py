@@ -15,13 +15,16 @@ pyproject.toml, deploy/trader/) against the `tradelab.code` label of the image t
 Different → only when the Trader is idle (online, no open position, no pending order; asked through the Lab's
 `lab-sync` container, which holds the token): build the image from a clean checkout of origin/main
 (data/trader-build, a git worktree: never the working copy, which may hold someone's unfinished work), label it, and
-recreate the container (`docker compose -f deploy/trader/compose.yml up -d --no-build`). Busy → it waits for the next
-slot. Strategies and control/ never need this: the Lab sends them as the bundle. Every run is one line in
-data/trader_autodeploy.log. Docker Desktop must be running.
+recreate the container (`docker compose -f deploy/trader/compose.yml up -d --no-build`; on the VPS, `LAB_MODE=vps` in
+.env, the Trader is the `trader` service of the Lab's docker-compose.yml: `docker compose up -d --no-build trader`).
+Busy → it waits for the next slot. Strategies and control/ never need this: the Lab sends them as the bundle. Every
+run is one line in data/trader_autodeploy.log. Docker must be running. On the VPS cron runs it hourly at :07
+(docs/VPS.md).
 """
 from __future__ import annotations
 
 import argparse
+import os
 import shutil
 import subprocess
 import sys
@@ -35,6 +38,7 @@ CODE_PATHS = ("src", "config", "Dockerfile", "pyproject.toml", "deploy/trader") 
 IMAGE = "tradelab-trader:latest"
 LABEL = "tradelab.code"
 COMPOSE = ["docker", "compose", "-f", str(ROOT / "deploy" / "trader" / "compose.yml")]
+VPS_COMPOSE = ["docker", "compose", "-f", str(ROOT / "docker-compose.yml")]     # LAB_MODE=vps: the `trader` service
 BUILD_DIR = ROOT / "data" / "trader-build"
 LOG = ROOT / "data" / "trader_autodeploy.log"
 NO_WINDOW = 0x08000000 if sys.platform == "win32" else 0          # no console flashing from the scheduled task
@@ -47,6 +51,26 @@ def run(cmd: list[str], cwd: Path = ROOT, timeout: int = 900) -> str:
     if out.returncode:
         raise RuntimeError(f"{' '.join(cmd[:4])}…: {(out.stderr or out.stdout).strip()[-300:]}")
     return out.stdout.strip()
+
+
+def lab_mode(env_file: Path = ROOT / ".env", environ=os.environ) -> str:
+    """LAB_MODE (local | vps): the environment's, else the .env line (only that key is read)."""
+    v = environ.get("LAB_MODE")
+    if v is None:
+        try:
+            for line in env_file.read_text(encoding="utf-8").splitlines():
+                if line.strip().startswith("LAB_MODE="):
+                    v = line.split("=", 1)[1]
+        except OSError:
+            v = None
+    return "vps" if (v or "").strip().strip('"').lower() == "vps" else "local"
+
+
+def up_command(mode: str) -> list[str]:
+    """How the Trader's container is recreated on the new image."""
+    if mode == "vps":
+        return VPS_COMPOSE + ["up", "-d", "--no-build", "trader"]
+    return COMPOSE + ["up", "-d", "--no-build"]
 
 
 def due(now: datetime, hours=HOURS_UTC) -> bool:
@@ -120,7 +144,7 @@ def deploy(fp: str, sha: str) -> None:
         run(["git", "worktree", "add", "--detach", "--force", str(BUILD_DIR), sha])
     run(["docker", "build", "-q", "--target", "trader", "--label", f"{LABEL}={fp}", "--label", f"tradelab.commit={sha}",
          "-t", IMAGE, str(BUILD_DIR)], timeout=1800)
-    run(COMPOSE + ["up", "-d", "--no-build"], timeout=300)
+    run(up_command(lab_mode()), timeout=300)
 
 
 def log(line: str) -> None:

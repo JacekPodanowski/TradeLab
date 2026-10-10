@@ -122,7 +122,7 @@ Uptime counts: a bar the Trader never evaluated (offline, no data) is a `NOT_EVA
 2. `restart: unless-stopped` + autoheal + Docker Desktop autostart.
 3. **Wake detection** (built): a wall-clock jump over `system.gap_detect_s`, a lost broker connection, or the time the Trader was down (since its last heartbeat) is a `GAP` event, kept in the Trader's store. Entries then wait (`GAP_RECOVERY`) until a poll has reconciled positions and deals **per position** (trades closed during a gap become `OFFLINE_SL/TP`). The position manager runs `manage()` on every bar since the last one it managed, so an overdue flatten, time exit or trailing stop happens on the first bar after waking. A signal older than `system.stale_signal_bars` is recorded as `STALE`, **never executed**; minutes the loop missed are a `NOT_EVALUATED` event.
 
-**Server later:** only the Trader moves to a VPS ([DOCKER.md](DOCKER.md#move-the-trader-to-a-vps)); the PC keeps a standby Trader for takeover.
+**The VPS** (owner, 2026-10-10): the Lab, the Trader and the WebHarvester run 24/7 on a VPS shared with another project, inside the cores, RAM and disk `.env` gives them; the PC becomes a research helper and keeps only a manual emergency Trader ([VPS.md](VPS.md)).
 
 ## 6. Risk in research mode
 

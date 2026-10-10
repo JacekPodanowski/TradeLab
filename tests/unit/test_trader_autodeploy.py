@@ -40,3 +40,14 @@ def test_a_build_folder_whose_worktree_record_is_gone_is_not_trusted(tmp_path, m
     assert D._worktree_ok() is False                     # deploy() then deletes it and adds a fresh worktree
     monkeypatch.setattr(D, "BUILD_DIR", tmp_path / "missing")
     assert D._worktree_ok() is False
+
+
+def test_the_vps_recreates_the_trader_service_of_the_labs_compose_file(tmp_path):
+    env = tmp_path / ".env"
+    env.write_text("BROKER=icmarkets\nLAB_MODE=vps\n", encoding="utf-8")
+    assert D.lab_mode(env, environ={}) == "vps"
+    assert D.lab_mode(env, environ={"LAB_MODE": "local"}) == "local"        # the environment wins
+    assert D.lab_mode(tmp_path / "missing", environ={}) == "local"
+    assert D.up_command("vps")[-4:] == ["up", "-d", "--no-build", "trader"]
+    assert str(ROOT / "docker-compose.yml") in D.up_command("vps")
+    assert str(ROOT / "deploy" / "trader" / "compose.yml") in D.up_command("local")

@@ -1,0 +1,130 @@
+# The VPS Lab: TradeLab 24/7 on a shared VPS
+
+The owner's plan (2026-10-10, IDEAS.md I-022): the Lab, the Trader and the WebHarvester run **24/7 on a VPS**. The
+PC Lab becomes a **helper** that lends its cores when it is on, and it is used for development and testing. The
+project is managed **fully from the cloud**: there is no local agent any more. This doc holds the design, the
+settings and the step-by-step move.
+
+## The design (all phases)
+
+| Phase | What | State |
+|---|---|---|
+| 1 | **VPS mode**: one compose file, `LAB_MODE=local\|vps` in `.env`; cores, RAM and disk limits from `.env`; the Trader in the Lab's compose file on the VPS; autodeploy and watchdog by cron; the move (bars, database, state, token) | **done** (T-87) |
+| 2 | **The PC helps**: the VPS coordinator leases tasks to the PC helper over a private link; automatic back-off while the owner uses the PC; a **Full power** button (all cores for 1-12 h, the opposite of Sleep); a separate time estimate per machine ("PC + VPS" and "VPS only") | TODO T-88 |
+| 3 | **One panel, on the PC only**: the panel reads the VPS through a small token-protected `lab-api`; a **VPS page** (CPU, RAM, disk of the whole VPS and of each TradeLab container, 7 days of history, start/stop) | TODO T-89 |
+| 4 | **Cloud-only management**: `control/ops/<id>.yaml` runs allowlisted checks on the VPS (tests in the container, status, log tails) with the answer in `results/ops/<id>.md`; HEALTH carries disk, RAM and restarts; no more Local agent tasks | TODO T-90 |
+
+**Why the PC helps instead of taking over.** The research service already has one coordinator (the planners, the
+only writer of every state file and of git) and stateless workers (`research/scheduler.py`). The PC simply adds
+more workers to the VPS coordinator. There is one writer, no handover and no merge conflicts, and the VPS cores keep
+working while the PC is on. If the PC disappears, the tasks it held go back to the queue when its lease runs out
+(a few minutes of work lost at most). The helper runs a clean checkout of `main`, never the development folder.
+It gets its bars from the VPS, never from the broker: only the Trader logs in.
+
+**The private link** (phase 2/3) is Tailscale: a free app on the PC and the VPS that puts them on one private
+network. Nothing new is exposed to the internet. Until then the panel is reached through an SSH tunnel (below).
+
+## The settings (.env)
+
+| Key | PC (`local`) | VPS (`vps`) | What it does |
+|---|---|---|---|
+| `LAB_MODE` | `local` | `vps` | the Trader's autodeploy picks its compose file by it; later phases switch containers by it |
+| `COMPOSE_PROFILES` | empty | `trader` | the Trader runs as the Lab's `trader` service |
+| `TRADER_URL` | `http://host.docker.internal:8787` | `http://trader:8787` | where the Lab finds the Trader |
+| `LAB_CORES` | empty (= `research.cores`, 6) | `3` | research workers at most, and the research container's CPU cap (`cpus:`) |
+| `LAB_RAM_MB` | empty (no cap) | `2304` | the research container's memory, no swap on top; the workers are sized to fit it |
+| `LAB_DISK_GB` | empty | `40` | data/ at most: over it no new bars are downloaded and the research status says so |
+| `RAM_DB_MB`, `RAM_SYNC_MB`, `RAM_ANALYZER_MB`, `RAM_PANEL_MB`, `RAM_HARVESTER_MB` | empty (512, 512, 1536, 512, 1024) | `320`, `256`, `640`, `256`, `640` | the other containers' caps (the Trader 256 and autoheal 64 are fixed) |
+
+**How the limits behave** (`src/tradelab/research/resources.py`):
+- **CPU:** the research container gets at most `LAB_CORES` cores. Every Lab container has a low CPU weight
+  (`cpu_shares` 128-256 against Docker's default 1024), so the web-hosting project takes the cores whenever it needs
+  them and the Lab gets them back when it is idle.
+- **RAM:** memory can't be taken back from a running process, so the Lab decides before it starts the workers:
+  `workers = min(LAB_CORES, (LAB_RAM_MB - 400) // a worker's size)`. A worker's size is the highest memory a
+  worker reached on any of the last 7 days, +20% (at least 600 MB until it is measured). When a heavier task
+  raises the peak, every task saves its place and the service restarts with fewer workers; the status's
+  `resources` says how many and why. A worker that is killed for memory anyway is restarted and its task queued
+  again, as before.
+- **The VPS start values** (all caps together about 4.7 GB at worst, less in normal use) are a first guess: the VPS
+  page (phase 3) shows the real use to tune them. If the web-hosting project needs more RAM at its peak, lower
+  `LAB_RAM_MB` first.
+- **Disk:** the estimate from results/DATA.md is 1,931 months and 58.4M M1 bars: about 0.7-1 GB of `.csv.gz` plus
+  2.7 GB of `.npy` speed copies (rebuilt by themselves; never copied). With the Docker images (2-3 GB), the
+  database and the research state, the whole project should need about 8-12 GB. Docker's logs are capped at 30 MB
+  per container. Measure it on the PC with `du -sh data/* data/bars/icmarkets/*` and `docker system df`.
+
+## Move the Lab to the VPS (phase 1)
+
+The Trader trades a demo account, so it is simply stopped on the PC and started fresh on the VPS. Everything below
+is the owner's (it needs the PC, the VPS and `.env`); nothing here reads or prints `.env`.
+
+1. **The VPS:** a Linux VPS with Docker (`curl -fsSL https://get.docker.com | sh`), git and python3. Work as root
+   in `/opt/tradelab`:
+
+   ```
+   mkdir -p /opt/tradelab && cd /opt/tradelab
+   git clone https://github.com/JacekPodanowski/TradeLab.git
+   cd TradeLab && git config credential.helper store && git fetch origin main   # user name + the GIT_TOKEN, once
+   ```
+
+   The host's git needs the token for the Trader's autodeploy (cron); the Lab's container uses `GIT_TOKEN` itself.
+2. **Stop everything on the PC** (close any demo positions in cTrader first if you want a clean start):
+
+   ```
+   docker compose -f deploy/trader/compose.yml down
+   docker compose stop
+   ```
+
+   The PC's Lab must stay stopped once the VPS Lab runs: two Labs would both publish results to git. Phase 2 turns
+   the PC into the helper. Also disable the two Windows tasks ("TradeLab Lab watchdog" and the Trader autodeploy),
+   or they restart the PC's containers.
+3. **Copy the state** from the PC (PowerShell in the repo; `tar` and `scp` come with Windows):
+
+   ```
+   tar -cf lab-data.tar --exclude=*.npy --exclude=data/trader-build --exclude=*.log data
+   docker compose start db
+   docker compose exec db sh -c 'pg_dump -U "$POSTGRES_USER" -Fc -f /tmp/lab.dump "$POSTGRES_DB"'
+   docker compose cp db:/tmp/lab.dump lab.dump
+   docker compose stop db
+   scp lab-data.tar lab.dump .env root@<vps>:/opt/tradelab/TradeLab/
+   ```
+
+   `data/` holds the bars, the backfill cells, the research and evolver state and the evidence ledger (the
+   multiple-testing count: it must come along). Copy the WebHarvester folder next to it too
+   (`scp -r ..\WebHarvester root@<vps>:/opt/tradelab/`), and its login:
+   `%USERPROFILE%\.local\share\opencode\auth.json` to `/root/.local/share/opencode/auth.json` on the VPS.
+4. **On the VPS**, unpack and set the VPS values in `.env` (the table above; `TRADER_NODE_NAME=vps1`), then paste
+   a fresh cTrader token pair ([BROKER.md → Get a new token pair](BROKER.md#get-a-new-token-pair-5-minutes)):
+
+   ```
+   cd /opt/tradelab/TradeLab && tar -xf lab-data.tar && rm lab-data.tar
+   docker compose up -d db
+   docker compose cp lab.dump db:/tmp/lab.dump
+   docker compose exec db sh -c 'pg_restore -U "$POSTGRES_USER" -d "$POSTGRES_DB" --clean --if-exists /tmp/lab.dump'
+   docker compose up -d --build
+   ```
+
+   With `COMPOSE_PROFILES=trader` this starts the Trader too. `docker compose ps` should show every container
+   healthy; `docker compose exec lab-sync tradelab trader status` should show the Trader online.
+5. **Cron** (`crontab -e` as root) replaces the PC's Windows tasks:
+
+   ```
+   7 * * * *   cd /opt/tradelab/TradeLab && python3 scripts/trader_autodeploy.py >/dev/null 2>&1
+   */5 * * * * cd /opt/tradelab/TradeLab && python3 scripts/lab_watchdog.py >/dev/null 2>&1
+   ```
+
+   The Lab itself pulls `main` and restarts on new code by itself (`git.pull` in control/bot.yaml), as on the PC.
+6. **The panel** until phase 3: from the PC, `ssh -L 7777:127.0.0.1:7777 root@<vps>`, then open
+   http://localhost:7777. Nothing is published to the internet.
+
+## The emergency Trader on the PC (manual only)
+
+There is no automatic failover: Docker restarts a crashed Trader on the VPS by itself, and autoheal restarts an
+unhealthy one. If the VPS is down for long and a Trader must run, do it by hand:
+1. Make sure the VPS Trader is stopped (`docker compose stop trader` on the VPS, if it is reachable). One token pair
+   can't be held by two Traders.
+2. On the PC: paste a fresh token pair into `.env`, set `TRADER_URL=http://host.docker.internal:8787`, start the
+   Trader (`docker compose -f deploy/trader/compose.yml up -d`) and the Lab's link to it, which sends it the
+   strategies (`docker compose up -d db lab-sync`).
+3. Going back: stop the PC Trader and lab-sync, paste a fresh pair into the VPS `.env` and start its Trader again.

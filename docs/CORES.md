@@ -169,6 +169,11 @@ backfill:
 
 - **A change of `research.cores`**: the service notices it within 30 s, every task saves its place, and it
   starts again with that many workers.
+- **The machine's limits** (`.env`, [VPS.md](VPS.md); `research/resources.py`): `LAB_CORES` overrides
+  `research.cores` (and caps the container's CPUs); with `LAB_RAM_MB` (or a container memory limit) the workers are
+  only as many as fit: (RAM - 400 MB) / a worker's size, its highest measured memory of the last 7 days +20%. A
+  heavier peak restarts the service with fewer workers, like a change of `research.cores`. `LAB_DISK_GB` stops
+  the bar top-up while data/ is over it. The status's `resources` shows the numbers and why.
 - **A worker that dies** (out of memory): its task goes back to its queue, the worker starts again, logged.
 - **New code on `main`**: every task saves its place, the service exits, Docker starts it on the new code.
 - **A crashed service** (any of the Lab's containers): `scripts/lab_watchdog.py` starts it again within 5 minutes

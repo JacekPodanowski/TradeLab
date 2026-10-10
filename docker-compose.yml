@@ -1,8 +1,15 @@
-# The Lab: TradeLab's powerful local unit (analysis, research, backfill, full history, web panel).
-# The Trader (the deployable trading bot) is a separate stack: deploy/trader/compose.yml.
+# The Lab: analysis, research, backfill, full history, web panel. One file for the PC and the VPS (docs/VPS.md):
+#   LAB_MODE=local   the PC; the Trader is its own stack (deploy/trader/compose.yml, now only the emergency Trader)
+#   LAB_MODE=vps     the VPS, 24/7, beside a web-hosting project: COMPOSE_PROFILES=trader adds the Trader here,
+#                    and LAB_CORES / LAB_RAM_MB / LAB_DISK_GB keep the Lab inside its share (research/resources.py)
 # Commands: docs/DOCKER.md. Secrets/ports come from .env; behaviour from control/*.yaml.
 # Web ports are bound to 127.0.0.1 only (not reachable from your network).
+# Memory: every container has a cap (RAM_*_MB in .env, defaults below); research's is LAB_RAM_MB (0 = none).
 name: tradelab
+
+x-logging: &logging              # Docker's own logs stay small (a VPS disk is shared)
+  driver: json-file
+  options: {max-size: "10m", max-file: "3"}
 
 x-app: &app
   build: {context: ., target: lab}
@@ -17,12 +24,17 @@ x-app: &app
   depends_on:
     db: {condition: service_healthy}
   labels: ["autoheal=true"]
+  logging: *logging
+  cpu_shares: 256                 # the other project on a VPS (default 1024) wins the CPU when it needs it
 
 services:
   db:                             # the Lab's database: the full history of every Trader
     image: postgres:16-alpine
     container_name: tradelab-db
     restart: unless-stopped
+    logging: *logging
+    mem_limit: ${RAM_DB_MB:-512}m
+    cpu_shares: 256
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
@@ -39,6 +51,7 @@ services:
     <<: *app
     container_name: tradelab-lab-sync
     command: ["tradelab", "sync", "worker"]
+    mem_limit: ${RAM_SYNC_MB:-512}m
 
   research:                       # research mode + backfill, on by default; pause it in the panel or CLI
     <<: *app
@@ -47,7 +60,10 @@ services:
       - .:/repo
       - ../WebHarvester:/harvester  # the free research agents' repo: topics in, results out (research/harvester.py)
     command: ["nice", "-n", "19", "tradelab", "research", "worker"]
-    cpu_shares: 128               # everything else on the PC wins
+    cpu_shares: 128               # everything else on the PC (or the VPS's other project) wins
+    cpus: ${LAB_CORES:-0}         # a hard cap on the cores (0 = none); the workers: research/resources.py
+    mem_limit: ${LAB_RAM_MB:-0}m  # the workers are sized to fit it (0 = none)
+    memswap_limit: ${LAB_RAM_MB:-0}m   # no swap on top: a full Lab slows nothing else down
     stop_grace_period: 60s        # a stop lets every running task save its place first (docs/CORES.md)
 
   harvester:                      # the free research agents: one OpenCode agent at a time over research/topics.yaml
@@ -56,6 +72,8 @@ services:
     container_name: tradelab-harvester
     restart: unless-stopped
     cpu_shares: 128
+    mem_limit: ${RAM_HARVESTER_MB:-1024}m
+    logging: *logging
     volumes:                      # only these: never the TradeLab repo or .env (docs/FREE_RESEARCH.md)
       - ../WebHarvester:/work
       - ./src:/app/src:ro
@@ -65,11 +83,13 @@ services:
     <<: *app                      # (Part 3; the evolver joins it later)
     container_name: tradelab-analyzer
     command: ["nice", "-n", "10", "tradelab", "analyze", "worker"]
+    mem_limit: ${RAM_ANALYZER_MB:-1536}m
 
   dashboard:                      # web panel -> http://localhost:7777 (docs/FRONTEND.md)
     <<: *app
     container_name: tradelab-dashboard
     command: ["tradelab", "dashboard", "--host", "0.0.0.0", "--port", "7777"]
+    mem_limit: ${RAM_PANEL_MB:-512}m
     volumes:
       - .:/repo
       - ../WebHarvester:/harvester:ro   # read only: the running agent's state and live line (WebHarvester page)
@@ -90,11 +110,42 @@ services:
     image: willfarrell/autoheal:latest
     container_name: tradelab-autoheal
     restart: unless-stopped
+    mem_limit: 64m
+    logging: *logging
     environment:
       AUTOHEAL_CONTAINER_LABEL: autoheal
       AUTOHEAL_INTERVAL: 30
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
 
+  trader:                         # the Trader on the VPS (COMPOSE_PROFILES=trader); the Lab reaches it at http://trader:8787
+    profiles: [trader]            # (TRADER_URL). Same as deploy/trader/compose.yml, which stays for the PC's emergency
+    image: ${TRADER_IMAGE:-tradelab-trader:latest}   # Trader. Rebuilt on new code by scripts/trader_autodeploy.py (cron)
+    build: {context: ., target: trader}
+    container_name: tradelab-trader
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      TRADELAB_DATA: /data
+      TRADER_HOST: 0.0.0.0
+      TRADER_PORT: "8787"
+      TRADER_START_MODE: trading
+      TZ: UTC
+    ports:
+      - "127.0.0.1:${TRADER_PORT:-8787}:8787"     # the host's CLI only; never public
+    volumes:
+      - trader_data:/data
+    mem_limit: 256m
+    cpu_shares: 512
+    logging: *logging
+    labels: ["autoheal=true"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8787/healthz', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+
 volumes:
   pg_data:                        # the Lab's database (every Trader's full history)
+  trader_data:                    # the VPS Trader's journal and token pair (profile trader)

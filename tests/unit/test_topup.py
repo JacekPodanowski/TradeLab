@@ -152,6 +152,20 @@ def test_the_worker_tops_up_while_awake_and_not_while_asleep(tmp_path):
     assert w.topup_thread.is_alive() is False and len(src.calls) == 2         # not again within the hour
 
 
+def test_a_full_disk_stops_the_top_up_and_the_status_says_so(tmp_path, monkeypatch):
+    """LAB_DISK_GB (docs/VPS.md): over it, no new bars are downloaded; research goes on."""
+    root, data = mini_root(tmp_path, ("EURUSD",)), tmp_path / "data"
+    (root / "control/research.yaml").write_text('timezone: UTC\ndefault: "on"\n')
+    monkeypatch.setenv("LAB_DISK_GB", "1")
+    monkeypatch.setattr("tradelab.research.resources.dir_size_gb", lambda p: 2.5)
+    src = Minutes()
+    w = ResearchWorker(root, data, NoWork(root, data, lambda: BarCache(data / "bars", src), None), commit=False)
+    st = w.tick(WED)
+    assert st["state"] == "on" and w.topup_thread is None and src.calls == []
+    assert st["resources"]["disk"] == {"used_gb": 2.5, "limit_gb": 1, "over": True}
+    assert st["resources"]["workers"] >= 1
+
+
 def test_with_nothing_to_do_the_status_says_why_for_each_lane(tmp_path):
     root, data = mini_root(tmp_path), tmp_path / "data"
     (data / "evidence").mkdir(parents=True, exist_ok=True)                  # the calibrator ran today: not due
