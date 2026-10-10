@@ -123,3 +123,5 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-10 · **cp_falling_wedge_wide** · rejected; 425 events; excess -0.02 R; as a trade -0.21R after costs on 431
 - 2026-10-10 · **xagusd_three_low_macd_reversal** · rejected; 4,170 events; excess +0.01 R; as a trade -0.40R after costs on 5,463
 - 2026-10-10 · **ibs_daily_oversold_uptrend** · rejected; 475 events; excess -0.06 R; as a trade -0.08R after costs on 616
+- 2026-10-10 · **eurusd_hour_0200_drift** · rejected; 2,591 events; excess +0.00 R; as a trade -0.06R after costs on 2,591
+- 2026-10-10 · **xauusd_hour_0500_drift** · rejected; 2,580 events; excess +0.00 R; as a trade -0.07R after costs on 2,580

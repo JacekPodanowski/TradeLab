@@ -48,3 +48,4 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-10 · **btc_ema_regime_long** · 10Y -0.073R/tr on 134 (not above +0.02: no edge now), 10Y -9.8R (-0.07R/tr) on 134: none overall
 - 2026-10-10 · **xtiusd_session_open_momentum** · 3Y -0.18R/tr ±0.03 on 2305: loses now, the interval is below 0
 - 2026-10-10 · **turnaround_tuesday** · 10Y -0.043R/tr on 174 (not above +0.02: no edge now), 10Y -7.4R (-0.04R/tr) on 174: none overall
+- 2026-10-10 · **ger40_eurex_expiry_short** · 5Y -0.14R/tr ±0.09 on 116: loses now, the interval is below 0

@@ -30,11 +30,10 @@ families:
   crypto_donchian_trend: {enabled: false}   # harvested bitcoin-ethereum-h1-h4-published-rules#2 2026-10-10
   xtiusd_seasonal_driving_long: {enabled: false}   # harvested oil-xtiusd-published-rules#1 2026-10-10
   xtiusd_ma_cross_long: {enabled: false}   # harvested oil-xtiusd-published-rules#3 2026-10-10
-  ger40_eurex_expiry_short: {enabled: false}   # harvested explore-20261010-2029#3 2026-10-10
 
 # Example of later entries written by the Manager:
 #  london_breakout: {enabled: true, pin: [v3], prune: [v2, v5], note: "v3 best E after costs"}
 #  rsi2_reversion:  {enabled: false, note: "E CI < 0 in all 4 variants"}
 
 # Archived families (tradelab archive): never traded; the Trader closes their open positions.
-archived: [atcandle_breakout_trail, btc_ema_regime_long, btc_night_drift, d1_breakout_55_h4, donchian_trend, double_bottom_measured, elder_impulse, ema_pullback, eurusd_london_morning_short, eurusd_stoch_trend, fx_post_fix_drift, gbpusd_friday_london_short, ichimoku_intraday, intraday_momentum, london_breakout, london_breakout_au, macd_rsi_stoch_daily_breakout, nas100_close_momentum, nas100_orb_retrace, nas100_overnight_drift, nas100_quiet_drift, orb_range_stop, pdh_pdl_sweep, pwh_pwl_sweep_reversal_eurusd_wide_f, rsi2_reversion, squeeze_breakout, sr_trend_bounce, supertrend_adx, supertrend_h1_siblings, supertrend_h4_diversified, turnaround_tuesday, us500_orb, us_open_orb, utbot_stc_h1, vol_gated_donchian, vwap_reversion, xagusd_three_high_fade, xauusd_london_continuation, xauusd_propfirm_mr, xauusd_xagusd_ema_rsi, xtiusd_pit_orb, xtiusd_session_open_momentum]
+archived: [atcandle_breakout_trail, btc_ema_regime_long, btc_night_drift, d1_breakout_55_h4, donchian_trend, double_bottom_measured, elder_impulse, ema_pullback, eurusd_london_morning_short, eurusd_stoch_trend, fx_post_fix_drift, gbpusd_friday_london_short, ger40_eurex_expiry_short, ichimoku_intraday, intraday_momentum, london_breakout, london_breakout_au, macd_rsi_stoch_daily_breakout, nas100_close_momentum, nas100_orb_retrace, nas100_overnight_drift, nas100_quiet_drift, orb_range_stop, pdh_pdl_sweep, pwh_pwl_sweep_reversal_eurusd_wide_f, rsi2_reversion, squeeze_breakout, sr_trend_bounce, supertrend_adx, supertrend_h1_siblings, supertrend_h4_diversified, turnaround_tuesday, us500_orb, us_open_orb, utbot_stc_h1, vol_gated_donchian, vwap_reversion, xagusd_three_high_fade, xauusd_london_continuation, xauusd_propfirm_mr, xauusd_xagusd_ema_rsi, xtiusd_pit_orb, xtiusd_session_open_momentum]

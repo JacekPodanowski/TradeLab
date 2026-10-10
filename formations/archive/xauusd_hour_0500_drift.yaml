@@ -35,4 +35,26 @@ claim:
   horizon_bars: 1
   direction: with
   move_atr: 0.5
-status: untested
+status: rejected
+results:
+  tested: '2026-10-10'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 2580
+  excess_r: 0.0
+  ci: [-0.016, 0.016]
+  p: 1.0
+  q: 1.0
+  hit: 0.344
+  baseline_hit: 0.344
+  backtest:
+    trades: 2580
+    e_r: -0.073
+    ci: [-0.088, -0.058]
+    pf: 0.68
+    total_r: -188.9
+    cost_atr: 0.103
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.00 R, 90% CI top +0.02 < 0.1; as a trade -0.07R after costs on 2580'
+  report: results/formations/xauusd_hour_0500_drift.md
