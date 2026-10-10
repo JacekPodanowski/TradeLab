@@ -1,5 +1,5 @@
 # FAMILY rsi_trend_pullback | GENERAL | versions 1/10
-[GENERAL] Long-only trend-pullback. Price above its 200-period EMA; RSI(14) dips below 45 and then crosses back above 45, enter at the close; exit when RSI(14) falls back below 40. Source: arxum.com, "RSI Divergence Strategy: The High Win Rate Trap" (2026).
+[GENERAL] Works on: EURUSD, GBPUSD, USDJPY, XAUUSD, NAS100, GER40. Long-only trend-pullback. Price above its 200-period EMA; RSI(14) dips below 45 and then crosses back above 45, enter at the close; exit when RSI(14) falls back below 40. Source: arxum.com, "RSI Divergence Strategy: The High Win Rate
 
 ## LINEAGE (live)
 -

@@ -1,0 +1,50 @@
+# Harvested from explore-20261010-2215#1 by the free research agents (2026-10-10); imported untested (T-64).
+formation: '1'
+id: magic_hour_reversion
+name: Magic-hour breakout reversion (Dokakuri)
+kind: reversal
+source:
+  type: practitioner
+  ref: '@Dokakuri, Unified Magichours Report for NQ ES GC CL, via DhansAL gist'
+  link: https://gist.github.com/DhansAL/42e7dd06b90faf0d2de3523d02bc008a
+  summary: 'A 60-minute "magic hour" range is marked. Price that breaks that range during the next three hours reverts to
+    the range''s 50% midpoint with a win rate of 78-83% when the reference hour is 06:00-07:00 ET, but only ~20-50% when the
+    reference hour is 14:00-16:00 ET. The edge is time-of-day conditional, not a uniform mean-reversion rule.
+
+    '
+  harvest: explore-20261010-2215#1
+description: 'On each weekday, the magic hour is 06:00-07:00 (America/New_York). Within 07:00-10:00 ET the first bar whose
+  close exceeds the hour''s high (or closes below the hour''s low) is the detection bar; the claim is that price reverts at
+  least halfway back into that hour''s range. The range''s midpoint is the 50% target; a stop lives at the far side of the
+  range. Per the source the top reference hour is 06:00-07:00 ET for GC and 07:00-08:00 ET for NQ/ES; this file uses the shared
+  06:00-07:00 ET reference that still reads 78.2% (GC) to 80.3% (avg).
+
+  '
+market:
+  symbols:
+  - XAUUSD
+  - NAS100
+  - US500
+  - XTIUSD
+  timeframes:
+  - M5
+  - M15
+session:
+  timezone: America/New_York
+  windows:
+  - - 07:00
+    - '10:00'
+params: {}
+indicators:
+  mh:
+    fn: session_range
+    start: 06:00
+    end: 07:00
+detect:
+  long: cross_above(close, mh.high)
+  short: cross_below(close, mh.low)
+claim:
+  horizon: 3h
+  direction: against
+  move_atr: 1.0
+status: untested

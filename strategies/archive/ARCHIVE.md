@@ -52,3 +52,4 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-10 · **xagusd_london_momentum_atr** · 3Y -0.46R/tr ±0.07 on 739: loses now, the interval is below 0
 - 2026-10-10 · **pitter_pattern** · 3Y -0.10R/tr ±0.01 on 19736: loses now, the interval is below 0
 - 2026-10-10 · **three_amigos** · 3Y -0.06R/tr ±0.03 on 3181: loses now, the interval is below 0
+- 2026-10-10 · **macd_sma200_cross** · 3Y +0.001R/tr on 463 (not above +0.02: no edge now), 10Y -28.4R (-0.02R/tr) on 1426: none overall
