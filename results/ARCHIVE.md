@@ -3,14 +3,13 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- strategy **ger40_eurex_expiry_short**: 5Y -0.14R/tr ±0.09 on 116: loses now, the interval is below 0
-- formation **eurusd_hour_0200_drift**: rejected; 2,591 events; excess +0.00 R; as a trade -0.06R after costs on 2,591
-- formation **xauusd_hour_0500_drift**: rejected; 2,580 events; excess +0.00 R; as a trade -0.07R after costs on 2,580
+- strategy **xagusd_london_momentum_atr**: 3Y -0.46R/tr ±0.07 on 739: loses now, the interval is below 0
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-10 · **xtiusd_session_open_momentum** · 3Y -0.18R/tr ±0.03 on 2305: loses now, the interval is below 0
 - strategy: 2026-10-10 · **xauusd_xagusd_ema_rsi** · 3Y +0.013R/tr on 360 (not above +0.02: no edge now), 10Y -160.8R (-0.14R/tr) on 1169: none overall
 - strategy: 2026-10-10 · **xauusd_propfirm_mr** · 10Y -0.130R/tr on 114 (not above +0.02: no edge now), 10Y -14.8R (-0.13R/tr) on 114: none overall
+- strategy: 2026-10-10 · **xagusd_london_momentum_atr** · 3Y -0.46R/tr ±0.07 on 739: loses now, the interval is below 0
 - strategy: 2026-10-10 · **turnaround_tuesday** · 10Y -0.043R/tr on 174 (not above +0.02: no edge now), 10Y -7.4R (-0.04R/tr) on 174: none overall
 - strategy: 2026-10-10 · **ger40_eurex_expiry_short** · 5Y -0.14R/tr ±0.09 on 116: loses now, the interval is below 0
 - strategy: 2026-10-10 · **btc_ema_regime_long** · 10Y -0.073R/tr on 134 (not above +0.02: no edge now), 10Y -9.8R (-0.07R/tr) on 134: none overall

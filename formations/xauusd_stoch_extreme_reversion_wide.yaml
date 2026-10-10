@@ -1,0 +1,32 @@
+# Written by the Formationer (formations/widen.py): xauusd_stoch_extreme_reversion on more symbols and timeframes,
+# because its own test was inconclusive on the full 10 years. Tested like any formation.
+formation: '1'
+id: xauusd_stoch_extreme_reversion_wide
+name: Gold stochastic-extreme reversal (widened)
+kind: reversal
+source: {type: widened, ref: xauusd_stoch_extreme_reversion, summary: 'xauusd_stoch_extreme_reversion on more data:
+    + AUDUSD, BTCUSD, ETHUSD, EURUSD, GBPUSD, GER40, NAS100, SOLUSD, US500, USDCAD, USDJPY, XAGUSD, XMRUSD, XRPUSD,
+    XTIUSD, H1 (its own test was inconclusive on the full 10 years: inconclusive: excess +0.03 R, q 0.890; as a
+    trade -0.05R after costs on 389). Written by the Formationer 2026-10-10, tested like any formation.'}
+description: 'On H4 (the source''s 2-hour bar is not a bar size our engine trades), %K crosses back up through %D
+  from below the oversold line while price sits above a long EMA (short mirror: %K crosses down through %D from
+  above the overbought line while price is below the EMA).
+
+  '
+market:
+  symbols: [XAUUSD, AUDUSD, BTCUSD, ETHUSD, EURUSD, GBPUSD, GER40, NAS100, SOLUSD, US500, USDCAD, USDJPY, XAGUSD,
+    XMRUSD, XRPUSD, XTIUSD]
+  timeframes: [H1, H4]
+session:
+  timezone: UTC
+  windows:
+  - ['00:00', '23:59']
+params: {}
+indicators:
+  stoch: {fn: stoch, k: 14, d: 3}
+  ema: {fn: ema, length: 200}
+  atr: {fn: atr, length: 14}
+detect: {long: 'cross_above(stoch.k, stoch.d) and stoch.k[1] < 20 and close > ema', short: 'cross_below(stoch.k,
+    stoch.d) and stoch.k[1] > 80 and close < ema'}
+claim: {horizon: 40h, direction: with, move_atr: 1.0}
+status: testing

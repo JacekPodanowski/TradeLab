@@ -1,5 +1,5 @@
-# BACKFILL  2026-10-10 20:43 UTC
-cells 452: done 452
+# BACKFILL  2026-10-10 21:03 UTC
+cells 448: done 448
 engine: ready
 read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge shows only when the interval stays above 0; ! = data warning (below); 5Y/10Y run first where 3Y is promising or 1Y or 3Y is positive, the other tracks last in the Lab's free time (held = waiting for 3Y, or for its symbol's history to finish downloading); stale = done under an older cost model, running again under costs v3
 
@@ -8,7 +8,6 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | crypto_donchian_trend@v1 | +7.7R 16tr (+0.48R/tr ±1.18) n<100 | +33.4R 45tr (+0.74R/tr ±0.79) n<100 | +51.1R 69tr (+0.74R/tr ±0.59) n<100 | +73.7R 119tr (+0.62R/tr ±0.46) ! |
 | ema200_adx_gold_cross@v1 | +5.4R 262tr (+0.02R/tr ±0.20) | +100.5R 782tr (+0.13R/tr ±0.12) | +62.2R 1259tr (+0.05R/tr ±0.09) | -155.8R 2515tr (-0.06R/tr ±0.06) |
 | fx_ema_cross_daily_trend@v1 | +0.6R 106tr (+0.01R/tr ±0.26) | +13.0R 319tr (+0.04R/tr ±0.14) | +20.3R 446tr (+0.05R/tr ±0.11) | -18.6R 981tr (-0.02R/tr ±0.07) |
-| ger40_eurex_expiry_short@v1 | -2.8R 22tr (-0.13R/tr ±0.20) n<100 | -4.0R 70tr (-0.06R/tr ±0.11) n<100 | -15.8R 116tr (-0.14R/tr ±0.09) | -42.7R 234tr (-0.18R/tr ±0.06) |
 | ger40_orb@v1 | +30.4R 164tr (+0.19R/tr ±0.32) | +15.9R 472tr (+0.03R/tr ±0.17) | -16.4R 785tr (-0.02R/tr ±0.13) | -34.1R 1522tr (-0.02R/tr ±0.09) |
 | golden_master@v1 | +1.0R 44tr (+0.02R/tr ±0.39) n<100 | +43.0R 141tr (+0.31R/tr ±0.24) | +47.4R 228tr (+0.21R/tr ±0.18) | +26.3R 429tr (+0.06R/tr ±0.13) |
 | halloween_index_long@v1 | -2.5R 12tr (-0.21R/tr ±0.54) n<100 | +8.1R 17tr (+0.48R/tr ±0.70) n<100 | +4.3R 27tr (+0.16R/tr ±0.50) n<100 | -6.3R 54tr (-0.12R/tr ±0.32) n<100 |
@@ -36,6 +35,7 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | w52wh_long@v1 | +3.9R 45tr (+0.09R/tr ±0.23) n<100 | +8.7R 85tr (+0.10R/tr ±0.16) n<100 | +13.7R 105tr (+0.13R/tr ±0.14) | +18.9R 227tr (+0.08R/tr ±0.09) |
 | xagusd_h1_ema_cross@v1 | +3.4R 14tr (+0.24R/tr ±0.61) n<100 | +3.4R 14tr (+0.24R/tr ±0.61) n<100 | +3.4R 14tr (+0.24R/tr ±0.61) n<100 | +3.4R 16tr (+0.22R/tr ±0.56) n<100 |
 | xagusd_h1_ema_cross@v2 | +3.2R 6tr (+0.54R/tr ±0.77) n<100 | +3.7R 8tr (+0.47R/tr ±0.58) n<100 | +2.1R 15tr (+0.14R/tr ±0.41) n<100 | +5.1R 28tr (+0.18R/tr ±0.38) n<100 |
+| xagusd_london_momentum_atr@v1 | -36.9R 252tr (-0.15R/tr ±0.15) | -338.7R 739tr (-0.46R/tr ±0.07) | -677.0R 1231tr (-0.55R/tr ±0.05) | -1523.6R 2246tr (-0.68R/tr ±0.03) |
 | xauusd_asia_drift@v1 | +26.5R 256tr (+0.10R/tr ±0.13) | +34.1R 771tr (+0.04R/tr ±0.07) | +6.6R 1286tr (+0.01R/tr ±0.05) | -105.8R 2576tr (-0.04R/tr ±0.04) |
 | xauusd_h4_breakout_ema@v1 | +23.8R 43tr (+0.55R/tr ±0.36) n<100 | +43.4R 114tr (+0.38R/tr ±0.22) | +45.7R 168tr (+0.27R/tr ±0.18) | +32.6R 325tr (+0.10R/tr ±0.13) |
 | xauusd_h4_donchian@v1 | +27.1R 39tr (+0.70R/tr ±0.38) n<100 | +52.3R 103tr (+0.51R/tr ±0.24) | +49.5R 156tr (+0.32R/tr ±0.19) | +40.7R 291tr (+0.14R/tr ±0.14) |

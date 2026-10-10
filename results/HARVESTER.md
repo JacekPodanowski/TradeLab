@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** running `explore-20261010-2050` since 2026-10-10T20:50:11Z
+**Agent:** running `explore-20261010-2109` since 2026-10-10T21:10:19Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -13,11 +13,11 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `fx-majors-h4-d1-published-rules` | result in research/inbox/free/fx-majors-h4-d1-published-rules.md (2026-10-10) · 23 searches of about 12 |
 | `bitcoin-ethereum-h1-h4-published-rules` | result in research/inbox/free/bitcoin-ethereum-h1-h4-published-rules.md (2026-10-10) · 5 searches of about 10 |
 | `oil-xtiusd-published-rules` | result in research/inbox/free/oil-xtiusd-published-rules.md (2026-10-10) · 3 searches of about 10 |
-| `explore-20261009-2103` | result in research/inbox/free/explore-20261009-2103.md (2026-10-09) · 13 searches of about 15 |
 | `explore-20261009-2120` | result in research/inbox/free/explore-20261009-2120.md (2026-10-09) · 9 searches of about 15 |
 | `explore-20261009-2234` | result in research/inbox/free/explore-20261009-2234.md (2026-10-10) · 15 searches of about 15 |
 | `explore-20261010-2029` | result in research/inbox/free/explore-20261010-2029.md (2026-10-10) · 9 searches of about 15 |
-| `explore-20261010-2050` | running |
+| `explore-20261010-2050` | result in research/inbox/free/explore-20261010-2050.md (2026-10-10) · 16 searches of about 15 |
+| `explore-20261010-2109` | running |
 
 ## Imports
 
@@ -25,6 +25,8 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-10-10 | `formations/xauusd_stoch_extreme_reversion.yaml` | explore-20261010-2050#2 | testing |
+| 2026-10-10 | `xagusd_london_momentum_atr` | explore-20261010-2050#1 | archived: 3Y -0.46R/tr ±0.07 on 739: loses now, the interval is below 0 |
 | 2026-10-10 | `ger40_eurex_expiry_short` | explore-20261010-2029#3 | archived: 5Y -0.14R/tr ±0.09 on 116: loses now, the interval is below 0 |
 | 2026-10-10 | `eurusd_hour_0200_drift` |  | archived: rejected; 2,591 events; excess +0.00 R; as a trade -0.06R after costs on 2,591 |
 | 2026-10-10 | `xauusd_hour_0500_drift` |  | archived: rejected; 2,580 events; excess +0.00 R; as a trade -0.07R after costs on 2,580 |
@@ -43,5 +45,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-09 | `strategies/nas100_monday_ny_long/v1.tsf.yaml` | explore-20261009-2120#3 | testing |
 | 2026-10-09 | `eurusd_london_morning_short` | explore-20261009-2120#2 | archived: 3Y -0.26R/tr ±0.14 on 1546: loses now, the interval is below 0 |
 | 2026-10-09 | `gbpusd_friday_london_short` | explore-20261009-2120#1 | archived: 3Y -0.278R/tr on 309 (not above +0.02: no edge now), 10Y -203.6R (-0.20R/tr) on  |
-| 2026-10-09 | `session_extreme_shallow_fade` |  | archived: rejected; 7,097 events; excess +0.02 R; as a trade -0.20R after costs on 8,852 |
-| 2026-10-09 | `formations/quarter_hour_boundary_reversal.yaml` | explore-20261009-2035#2 | testing |

@@ -1,0 +1,72 @@
+# Harvested from explore-20261010-2050#2 by the free research agents (2026-10-10); imported untested (T-64).
+formation: '1'
+id: xauusd_stoch_extreme_reversion
+name: Gold stochastic-extreme reversal
+kind: reversal
+source:
+  type: practitioner
+  ref: Algomatic Trading, A Mean-Reversion Gold System Using Stochastic Extremes
+  link: https://www.algomatictrading.com/post/a-mean-reversion-gold-system-using-stochastic-extremes
+  summary: 'Practitioner claim: on gold 2-hour bars, a stochastic crossover out of an extreme that agrees with the broader
+    trend marks exhaustion and price reverts. The exact stochastic thresholds, the trend filter and the stop values are behind
+    a paywall and are NOT in this draft; 20/80 and a 200-EMA are our stand-ins.
+
+    '
+  harvest: explore-20261010-2050#2
+description: 'On H4 (the source''s 2-hour bar is not a bar size our engine trades), %K crosses back up through %D from below
+  the oversold line while price sits above a long EMA (short mirror: %K crosses down through %D from above the overbought
+  line while price is below the EMA).
+
+  '
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - H4
+session:
+  timezone: UTC
+  windows:
+  - - 00:00
+    - '23:59'
+params: {}
+indicators:
+  stoch:
+    fn: stoch
+    k: 14
+    d: 3
+  ema:
+    fn: ema
+    length: 200
+  atr:
+    fn: atr
+    length: 14
+detect:
+  long: cross_above(stoch.k, stoch.d) and stoch.k[1] < 20 and close > ema
+  short: cross_below(stoch.k, stoch.d) and stoch.k[1] > 80 and close < ema
+claim:
+  horizon_bars: 10
+  direction: with
+  move_atr: 1.0
+status: needs_more_data
+results:
+  tested: '2026-10-10'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 255
+  excess_r: 0.028
+  ci: [-0.075, 0.132]
+  p: 0.64908
+  q: 0.8904
+  hit: 0.506
+  baseline_hit: 0.491
+  backtest:
+    trades: 389
+    e_r: -0.049
+    ci: [-0.13, 0.033]
+    pf: 0.91
+    total_r: -18.9
+    cost_atr: 0.056
+    bracket: not needed
+    screen: true
+  why: 'inconclusive: excess +0.03 R, q 0.890; as a trade -0.05R after costs on 389'
+  report: results/formations/xauusd_stoch_extreme_reversion.md

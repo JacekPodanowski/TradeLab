@@ -1,0 +1,91 @@
+# Harvested from explore-20261010-2050#1 by the free research agents (2026-10-10); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: xagusd_london_momentum_atr
+  version: 1
+  name: Silver London Momentum with ATR Trail
+  author: webharvester
+  created: '2026-10-10'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAGUSD. At 08:00 Europe/London on M5, go with the last 100 minutes of momentum (close
+    - close[20]) when it exceeds 0.5 ATR(14) in that direction; initial stop 2 ATR, move toward breakeven once +1 ATR is reached,
+    trail 1.5 ATR, force flat by 16:00 London. Source: github rolzie-7/xau-xag-strategy-monitor, backtest/strategy_v2.py.
+
+    '
+  tags:
+  - momentum
+  - intraday
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261010-2050#1
+market:
+  symbols:
+  - XAGUSD
+  timeframes:
+  - M5
+  context_timeframes: []
+session:
+  timezone: Europe/London
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 08:00
+    - 08:05
+  flatten:
+    before_weekend: false
+  max_hold: 8h
+params:
+  mom_atr: 0.5
+  sl_atr: 2.0
+  trail_atr: 1.5
+indicators:
+  atr:
+    fn: atr
+    length: 14
+filters: []
+open:
+  long:
+    trigger: (close - close[20]) >= $mom_atr * atr
+    order:
+      type: market
+  short:
+    trigger: (close - close[20]) <= -$mom_atr * atr
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  trailing:
+    type: atr
+    mult: $trail_atr
+    activate_r: 0.5
+evolution:
+  tune:
+    mom_atr:
+      role: entry
+      min: 0.25
+      max: 1.0
+      step: 0.25
+    sl_atr:
+      role: stop
+      min: 1.0
+      max: 3.0
+      step: 0.5
+    trail_atr:
+      role: exit
+      min: 1.0
+      max: 2.5
+      step: 0.5
+  constraints:
+  - trail_atr <= sl_atr
+risk:
+  size: default
