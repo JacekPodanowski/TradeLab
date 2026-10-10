@@ -3,9 +3,10 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- strategy **btc_ema_regime_long**: 10Y -0.073R/tr on 134 (not above +0.02: no edge now), 10Y -9.8R (-0.07R/tr) on 134: none overall
+- strategy **xtiusd_session_open_momentum**: 3Y -0.18R/tr ±0.03 on 2305: loses now, the interval is below 0
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
+- strategy: 2026-10-10 · **xtiusd_session_open_momentum** · 3Y -0.18R/tr ±0.03 on 2305: loses now, the interval is below 0
 - strategy: 2026-10-10 · **xauusd_xagusd_ema_rsi** · 3Y +0.013R/tr on 360 (not above +0.02: no edge now), 10Y -160.8R (-0.14R/tr) on 1169: none overall
 - strategy: 2026-10-10 · **xauusd_propfirm_mr** · 10Y -0.130R/tr on 114 (not above +0.02: no edge now), 10Y -14.8R (-0.13R/tr) on 114: none overall
 - strategy: 2026-10-10 · **btc_ema_regime_long** · 10Y -0.073R/tr on 134 (not above +0.02: no edge now), 10Y -9.8R (-0.07R/tr) on 134: none overall
@@ -175,6 +176,8 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy **metals_january_long**: v1: 23 trades over 10Y (under 100): untestable, the rules are too narrow
 - strategy **santa_claus_index_long**: v1: 30 trades over 10Y (under 100): untestable, the rules are too narrow
 - strategy **xagusd_h1_ema_cross**: v1: 16 trades over 10Y (under 100): untestable, the rules are too narrow
+- strategy **xtiusd_ma_cross_long**: v1: 12 trades over 10Y (under 100): untestable, the rules are too narrow
+- strategy **xtiusd_seasonal_driving_long**: v1: 17 trades over 10Y (under 100): untestable, the rules are too narrow
 
 ## The rule says archive, but left (pinned, `# iterating`, or trading on the demo: the owner decides)
 - nothing
@@ -198,6 +201,8 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - **tsmom_12m**: 3Y +0.063R/tr on 207 works now, but 10Y -7.9R (-0.01R/tr) on 677: a new regime, or luck? (with the Inventor since 2026-10-10, iterating)
 - **xagusd_h1_ema_cross**: 10Y done with 16 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-10)
 - **xauusd_asia_drift**: 3Y +0.044R/tr on 771 works now, but 10Y -105.8R (-0.04R/tr) on 2576: a new regime, or luck? (with the Inventor since 2026-10-09)
+- **xtiusd_ma_cross_long**: 10Y done with 12 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-10)
+- **xtiusd_seasonal_driving_long**: 10Y done with 17 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-10)
 
 ## Formations inconclusive on the full period (a strategy test, or archive)
 - **cp_broadening_top_wide**: inconclusive: excess +0.07 R, q 0.719; as a trade -0.10R after costs on 229

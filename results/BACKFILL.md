@@ -1,4 +1,4 @@
-# BACKFILL  2026-10-10 20:08 UTC
+# BACKFILL  2026-10-10 20:22 UTC
 cells 448: done 448
 engine: ready
 read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge shows only when the interval stays above 0; ! = data warning (below); 5Y/10Y run first where 3Y is promising or 1Y or 3Y is positive, the other tracks last in the Lab's free time (held = waiting for 3Y, or for its symbol's history to finish downloading); stale = done under an older cost model, running again under costs v3
@@ -32,6 +32,7 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | tsmom_12m@v1 | +12.7R 66tr (+0.19R/tr ±0.18) n<100 | +13.1R 207tr (+0.06R/tr ±0.11) | +27.2R 348tr (+0.08R/tr ±0.08) | -7.9R 677tr (-0.01R/tr ±0.06) ! |
 | tsmom_12m@v2 | +24.5R 144tr (+0.17R/tr ±0.13) | +22.2R 447tr (+0.05R/tr ±0.08) | +9.8R 753tr (+0.01R/tr ±0.06) | -60.3R 1342tr (-0.04R/tr ±0.04) ! |
 | tsmom_12m@v3 | +13.2R 78tr (+0.17R/tr ±0.17) n<100 | +22.1R 242tr (+0.09R/tr ±0.11) | +34.5R 407tr (+0.08R/tr ±0.08) | -10.9R 760tr (-0.01R/tr ±0.06) ! |
+| turnaround_tuesday@v1 | +1.7R 14tr (+0.12R/tr ±0.39) n<100 | -1.3R 42tr (-0.03R/tr ±0.21) n<100 | -3.9R 83tr (-0.05R/tr ±0.14) n<100 | -7.4R 174tr (-0.04R/tr ±0.09) |
 | w52wh_long@v1 | +3.9R 45tr (+0.09R/tr ±0.23) n<100 | +8.7R 85tr (+0.10R/tr ±0.16) n<100 | +13.7R 105tr (+0.13R/tr ±0.14) | +18.9R 227tr (+0.08R/tr ±0.09) |
 | xagusd_h1_ema_cross@v1 | +3.4R 14tr (+0.24R/tr ±0.61) n<100 | +3.4R 14tr (+0.24R/tr ±0.61) n<100 | +3.4R 14tr (+0.24R/tr ±0.61) n<100 | +3.4R 16tr (+0.22R/tr ±0.56) n<100 |
 | xagusd_h1_ema_cross@v2 | +3.2R 6tr (+0.54R/tr ±0.77) n<100 | +3.7R 8tr (+0.47R/tr ±0.58) n<100 | +2.1R 15tr (+0.14R/tr ±0.41) n<100 | +5.1R 28tr (+0.18R/tr ±0.38) n<100 |
@@ -42,7 +43,6 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | xauusd_h4_donchian@v3 | +21.5R 24tr (+0.89R/tr ±0.73) n<100 | +36.6R 72tr (+0.51R/tr ±0.42) n<100 | +23.7R 118tr (+0.20R/tr ±0.29) | +33.6R 224tr (+0.15R/tr ±0.22) |
 | xtiusd_ma_cross_long@v1 | +6.3R 2tr (+3.17R/tr ±7.28) n<100 | +1.5R 6tr (+0.25R/tr ±2.42) n<100 | +5.0R 10tr (+0.50R/tr ±1.81) n<100 | -0.4R 12tr (-0.03R/tr ±1.31) n<100 ! |
 | xtiusd_seasonal_driving_long@v1 | +1.5R 3tr (+0.49R/tr ±2.47) n<100 | -0.1R 6tr (-0.02R/tr ±1.31) n<100 | +3.9R 8tr (+0.48R/tr ±1.47) n<100 | +6.7R 17tr (+0.40R/tr ±1.12) n<100 ! |
-| xtiusd_session_open_momentum@v1 | -176.3R 764tr (-0.23R/tr ±0.06) | -412.4R 2305tr (-0.18R/tr ±0.03) | -538.0R 3847tr (-0.14R/tr ±0.03) | -1101.1R 6614tr (-0.17R/tr ±0.02) ! |
 
 ## Costs: the old cost model next to v3
 Per period: the cells measured under an older cost model (`costs_v` in brackets): their pooled mean R per trade and trades then, and the same cells under costs v3 (`k/m` = redone of them; 5Y/10Y cells the new 3Y result finds not promising run again last, in the Lab's free time).
@@ -106,4 +106,3 @@ Data warnings (months without bars or thin ones):
 - tsmom_12m@v3|XTIUSD|H4|10Y: 15 of 120 months without bars (2016-04 .. 2017-06); 1 thin months (2017-07)
 - xtiusd_ma_cross_long@v1|XTIUSD|H4|10Y: 15 of 120 months without bars (2016-04 .. 2017-06); 1 thin months (2017-07)
 - xtiusd_seasonal_driving_long@v1|XTIUSD|H4|10Y: 15 of 120 months without bars (2016-04 .. 2017-06); 1 thin months (2017-07)
-- xtiusd_session_open_momentum@v1|XTIUSD|H1|10Y: 15 of 120 months without bars (2016-04 .. 2017-06); 1 thin months (2017-07)

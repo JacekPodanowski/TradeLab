@@ -1,0 +1,86 @@
+# Harvested from explore-20261009-2234#1 by the free research agents (2026-10-10); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: turnaround_tuesday
+  version: 1
+  name: Turnaround Tuesday (US500)
+  author: webharvester
+  created: '2026-10-10'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: US500. US weekday reversal: if a Monday closes more than $pct_dn below the previous session''s
+    close (Friday), buy near that close (last H4 bars of the US day) and exit at the end of the next session (~24h). A 2-ATR
+    stop, no fixed target. The 1-day reversal effect on equity indices after a down Monday (Turnaround Tuesday). Revisits
+    the failed NAS100 dip lines nas100_three_down_days / nas100_down_week_long but with a Monday-specific, magnitude-gated
+    trigger and a one-day hold, on US500. Sources: Stocksoft Research (SPY 2000-2020, +0.60%/trade, 60.95% WR); QuantifiedStrategies
+    (2024/2026).
+
+    '
+  tags:
+  - calendar
+  - reversal
+  - weekday
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261009-2234#1
+market:
+  symbols:
+  - US500
+  timeframes:
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - '20:00'
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 24h
+params:
+  pct_dn: 0.01
+  sl_atr: 2.0
+  tp_atr: 20.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  pd:
+    fn: prev_day
+open:
+  long:
+    trigger: weekday_in(mon) and close < pd.close - pct($pct_dn)
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    atr: $tp_atr
+evolution:
+  tune:
+    pct_dn:
+      role: entry
+      min: 0.005
+      max: 0.02
+      step: 0.0025
+    sl_atr:
+      role: stop
+      min: 1.0
+      max: 3.0
+      step: 0.5
+    tp_atr:
+      role: target
+risk:
+  size: default

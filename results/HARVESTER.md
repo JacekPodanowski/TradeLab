@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** running `explore-20261009-2234` since 2026-10-10T20:06:35Z
+**Agent:** idle
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -17,7 +17,7 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `explore-20261009-2035` | result in research/inbox/free/explore-20261009-2035.md (2026-10-09) · 10 searches of about 15 |
 | `explore-20261009-2103` | result in research/inbox/free/explore-20261009-2103.md (2026-10-09) · 13 searches of about 15 |
 | `explore-20261009-2120` | result in research/inbox/free/explore-20261009-2120.md (2026-10-09) · 9 searches of about 15 |
-| `explore-20261009-2234` | running |
+| `explore-20261009-2234` | result in research/inbox/free/explore-20261009-2234.md (2026-10-10) · 15 searches of about 15 |
 
 ## Imports
 
@@ -25,8 +25,9 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-10-10 | `strategies/turnaround_tuesday/v1.tsf.yaml` | explore-20261009-2234#1 | testing |
 | 2026-10-10 | `strategies/xtiusd_ma_cross_long/v1.tsf.yaml` | oil-xtiusd-published-rules#3 | testing |
-| 2026-10-10 | `strategies/xtiusd_session_open_momentum/v1.tsf.yaml` | oil-xtiusd-published-rules#2 | testing |
+| 2026-10-10 | `xtiusd_session_open_momentum` | oil-xtiusd-published-rules#2 | archived: 3Y -0.18R/tr ±0.03 on 2305: loses now, the interval is below 0 |
 | 2026-10-10 | `strategies/xtiusd_seasonal_driving_long/v1.tsf.yaml` | oil-xtiusd-published-rules#1 | testing |
 | 2026-10-10 | `strategies/crypto_donchian_trend/v1.tsf.yaml` | bitcoin-ethereum-h1-h4-published-rules#2 | testing |
 | 2026-10-10 | `btc_ema_regime_long` | bitcoin-ethereum-h1-h4-published-rules#1 | archived: 10Y -0.073R/tr on 134 (not above +0.02: no edge now), 10Y -9.8R (-0.07R/tr) on 1 |
@@ -44,4 +45,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-09 | `turn_of_candle` |  | archived: rejected; 407,933 events; excess -0.04 R; as a trade -0.67R after costs on 355,0 |
 | 2026-10-09 | `keltner_channel_breakout` |  | archived: rejected; 9,700 events; excess +0.04 R; as a trade -0.06R after costs on 15,991 |
 | 2026-10-09 | `strategies/rsi_trend_pullback/v1.tsf.yaml` | explore-20261009-1928#1 | testing |
-| 2026-10-09 | `overnight_gap_last_half_hour_continuation` |  | archived: rejected; 5,140 events; excess -0.04 R; as a trade -0.20R after costs on 5,136 |

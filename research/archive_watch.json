@@ -16,5 +16,7 @@
  "santa_claus_index_long": "2026-10-10",
  "tsmom_12m": "2026-10-10",
  "xagusd_h1_ema_cross": "2026-10-10",
- "xauusd_asia_drift": "2026-10-09"
+ "xauusd_asia_drift": "2026-10-09",
+ "xtiusd_ma_cross_long": "2026-10-10",
+ "xtiusd_seasonal_driving_long": "2026-10-10"
 }
