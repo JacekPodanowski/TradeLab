@@ -33,7 +33,7 @@ manager:                           # keeps the app healthy and the research flow
 keeper:                            # keeps the VPS Lab healthy between the Manager's runs, does the Haiku slots (KEEPER.md; owner, 2026-10-11)
   model: haiku                     # Claude Haiku (currently Haiku 5.5)
   routine: "0 8,16 * * *"          # a claude.ai routine at 08:00 and 16:00 UTC (10:00 and 18:00 Polish time)
-  routine_name: "TradeLab Keeper"
+  routine_name: "TradeLab Keeper"  # https://claude.ai/code/routines/trig_012tefiXMJ2vA3KPw9iXMR5f (created 2026-10-11)
   max_runs_per_day: 2
   lands_on: main
   todo_tasks: haiku_slots          # at most 3 a run; never a task marked "PC only." (needs ssh vps1 or the PC)
