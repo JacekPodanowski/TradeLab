@@ -29,6 +29,12 @@
   evolver counts only its current search stage: it searches on by itself after that.
 - **Progress**: a worker reports a task's 10% steps (research/progress.py) over the result queue; `status()` holds
   them with a sequence number `seq` that goes up on every change (the panel's live card asks for it every 2 s).
+- **The PC helper** (`remote`: research/remote.Hub, LAB_MODE=vps; docs/CORES.md -> The PC helper): its workers are
+  extra cores after the VPS's own (`Slot.remote`, as many as the helper offers now). A remote core belongs to no lane
+  and takes the heaviest task it can run alone (`remote.leasable`: a 10Y cell, an evolver unit) once the VPS's own
+  cores have taken theirs. A lease the helper stops renewing puts its task back in the queue (not a worker death); a
+  task the helper refuses (its files differ) runs on the VPS. Each lane learns its seconds per year of data on each
+  machine (`rates`, `rates_pc`), and `left()` estimates the finish both ways: with the PC and on the VPS alone.
 """
 from __future__ import annotations
 
@@ -42,12 +48,14 @@ from datetime import datetime, timezone
 from typing import Callable
 
 from . import lanes, progress
+from . import remote as remote_mod
 
 log = logging.getLogger("tradelab.research")
 UTC = timezone.utc
 CANCEL_GRACE_S = 600           # a stopped task that hasn't saved its place by then is killed with its worker (a
                                # formation test whose FDR trial is recorded finishes its mini-backtests first)
-MAX_DEATHS = 3                 # a task whose worker died this often (out of memory) is recorded as an error, not queued
+REMOTE_PICK = 12               # a remote core picks the heaviest of each lane's next this many tasks
+MAX_DEATHS = 3                # a task whose worker died this often (out of memory) is recorded as an error, not queued
                                # again: a task too big for LAB_RAM_MB would otherwise loop forever (VPS, 2026-10-10)
 RATE_KEEP = 0.8                # a lane's seconds per weight: this much of the old value, the rest from the new task
 ACTIVE_REFRESH_S = 60          # a planner with work looks at its queue again at least this often
@@ -133,6 +141,12 @@ class Processes:
         """The live workers' process ids (research/resources.py measures their memory)."""
         return [p.pid for p, _ in self.procs.values() if p.is_alive() and p.pid]
 
+    def end(self, i: int) -> None:
+        """Core i's worker ends and is forgotten (the PC helper gives a core back); a dead one is only forgotten."""
+        p, inbox = self.procs.pop(i, (None, None))
+        if p is not None and p.is_alive():
+            inbox.put(None)
+
     def restart(self, i: int) -> None:
         """A worker that died, or one killed for a task that didn't stop: a fresh process on that core."""
         p = self.procs.get(i, (None,))[0]
@@ -188,6 +202,9 @@ class Inline:
     def restart(self, i: int) -> None:
         pass
 
+    def end(self, i: int) -> None:
+        pass
+
     def poll(self, wait: float = 0.0) -> list:
         out, self.msgs = self.msgs, []
         return out
@@ -215,6 +232,7 @@ class Slot:
     helping: bool = False
     stopped: dict | None = None   # the task research stopped on this core (shown grey until research wakes)
     last_progress: float | None = None
+    remote: bool = False          # one of the PC helper's cores (research/remote.py)
 
 
 def msg_progress(slot: Slot, task: Task) -> float | None:
@@ -227,11 +245,14 @@ def now_iso(t: float | None = None) -> str:
 
 
 class Scheduler:
-    def __init__(self, planners: dict, cores: int, executor, clock=time.time):
+    def __init__(self, planners: dict, cores: int, executor, clock=time.time, remote=None):
         """`executor`: a factory, executor(cores) -> Processes or Inline, called when research wakes; the workers
-        end while it sleeps."""
+        end while it sleeps. `remote`: the PC helper's hub (research/remote.Hub), or None."""
         self.planners = dict(planners)                       # lane -> planner, in lanes.LANES order
-        self.slots = [Slot(i, lanes.home(i)) for i in range(1, max(1, int(cores)) + 1)]
+        self.local_n = max(1, int(cores))
+        self.slots = [Slot(i, lanes.home(i)) for i in range(1, self.local_n + 1)]
+        self.remote = remote
+        self.local_only: set[tuple[str, str]] = set()        # (lane, key) the helper refused: they run here
         self.make = executor
         self.ex = None
         self.clock = clock
@@ -246,6 +267,7 @@ class Scheduler:
         self.last_result: dict | None = None
         self.lane_result: dict[str, dict] = {}
         self.rates: dict[str, float] = {}                    # lane -> seconds per weight (Task.weight), learned
+        self.rates_pc: dict[str, float] = {}                 # the same on the PC helper's cores
         self.deaths: dict[tuple[str, str], int] = {}          # (lane, key) -> its workers that died, since the start
 
     # ---------------- what is running ----------------
@@ -263,8 +285,11 @@ class Scheduler:
         self.on = on
         if not on and not self.paused:
             self.paused = True
-            if self.running() and self.ex is not None:
-                self.ex.cancel()                               # each task saves its place, then stops
+            if self.running() and (self.ex is not None or self.remote is not None):
+                if self.ex is not None:
+                    self.ex.cancel()                           # each task saves its place, then stops
+                if self.remote is not None:
+                    self.remote.cancel()                       # the helper's too: their places come back here
                 self.cancelled_at = self.clock()
         self.seq += 1
         return True
@@ -281,6 +306,8 @@ class Scheduler:
             self.step(wait=0.5)
         for s in self.running():
             self._requeue(s, "the service is stopping")
+            if s.remote:
+                self.remote.drop(s.n)
         self._rest()
 
     # ---------------- one step ----------------
@@ -293,11 +320,17 @@ class Scheduler:
             changed |= self._check_dead()
         elif wait > 0:
             time.sleep(min(wait, 1.0))
+        if self.remote is not None:
+            for msg in self.remote.poll():
+                changed |= self._handle(msg)
+            changed |= self._check_remote()
         if self.paused:
+            changed |= self._sync_remote()                    # asleep: the helper's free cores go
             changed |= self._while_paused()
             if self.paused:
                 return self._bump(changed)
         self._refresh(now or datetime.now(UTC))
+        changed |= self._sync_remote()
         changed |= self._fill()
         return self._bump(changed)
 
@@ -311,7 +344,10 @@ class Scheduler:
             if self.cancelled_at is not None and self.clock() - self.cancelled_at > CANCEL_GRACE_S:
                 for s in self.running():                       # didn't stop at a progress step: killed, requeued
                     self._requeue(s, "didn't stop when research paused")
-                    self.ex.restart(s.n)
+                    if s.remote:
+                        self.remote.drop(s.n)
+                    elif self.ex is not None:
+                        self.ex.restart(s.n)
                 return True
             return False
         if not self.on:
@@ -320,7 +356,9 @@ class Scheduler:
                 return True
             return False
         self.paused, self.cancelled_at = False, None           # awake: fresh workers, the stopped tasks resume
-        self.ex = self.make(len(self.slots))
+        self.ex = self.make(self.local_n)
+        if self.remote is not None:
+            self.remote.resume()
         for s in self.slots:
             s.stopped = None
         self.dirty |= set(self.planners)
@@ -339,6 +377,13 @@ class Scheduler:
         if kind == "progress":
             slot.progress = float(msg[3])
             return True
+        if kind == "refused":                                  # the helper's files differ: it runs here instead
+            self.local_only.add((slot.task.lane, slot.task.key))
+            self._requeue(slot, f"the PC helper refused it: {msg[3]}")
+            return True
+        if kind == "died":                                     # the helper's worker died, or the helper restarted
+            self._died(slot, msg[3])
+            return True
         task, secs = slot.task, float(msg[4])
         status, value = pickle.loads(msg[3])
         self._free(slot)
@@ -354,12 +399,15 @@ class Scheduler:
             log.exception("research %s: recording %s failed", task.lane, task.key)
             said = f"failed to record: {type(e).__name__}: {e}"[:300]
         if status == "ok" and secs > 0 and not task.meta.get("resumed"):
-            r, old = secs / max(task.weight, 1e-6), self.rates.get(task.lane)
-            self.rates[task.lane] = r if old is None else RATE_KEEP * old + (1 - RATE_KEEP) * r
+            rates = self.rates_pc if slot.remote else self.rates
+            r, old = secs / max(task.weight, 1e-6), rates.get(task.lane)
+            rates[task.lane] = r if old is None else RATE_KEEP * old + (1 - RATE_KEEP) * r
         res = {"kind": task.kind, "lane": task.lane, "id": task.key, "title": task.title,
                "result": said or status, "at": now_iso(), "seconds": round(secs, 1)}
         if task.kind == "backfill":
             res["cell"] = task.key
+        if slot.remote:
+            res["pc"] = True
         self.last_result = self.lane_result[task.lane] = res
         self.dirty.add(task.lane)
         return True
@@ -403,18 +451,46 @@ class Scheduler:
     def _check_dead(self) -> bool:
         changed = False
         for s in self.slots:
-            if self.ex.alive(s.n):
+            if s.remote or self.ex.alive(s.n):
                 continue
             if s.task is not None:
-                k = (s.task.lane, s.task.key)
-                self.deaths[k] = self.deaths.get(k, 0) + 1
-                if self.deaths[k] >= MAX_DEATHS:
-                    self._give_up(s, f"its worker died {self.deaths[k]} times (out of memory?): too big for this "
-                                     "machine's research memory (LAB_RAM_MB)")
-                else:
-                    self._requeue(s, "its worker died (out of memory?)")
+                self._died(s, "its worker died (out of memory?)")
                 changed = True
             self.ex.restart(s.n)
+        return changed
+
+    def _died(self, s: Slot, why: str) -> None:
+        k = (s.task.lane, s.task.key)
+        self.deaths[k] = self.deaths.get(k, 0) + 1
+        if self.deaths[k] >= MAX_DEATHS:
+            self._give_up(s, f"its worker died {self.deaths[k]} times (out of memory?): too big for this "
+                             "machine's research memory (LAB_RAM_MB)")
+        else:
+            self._requeue(s, why)
+
+    def _check_remote(self) -> bool:
+        """A remote core whose lease ran out (the PC slept, the link fell): its task goes back to its queue."""
+        changed = False
+        for s in self.slots:
+            if s.remote and s.task is not None and not self.remote.alive(s.n):
+                self._requeue(s, "the PC helper stopped renewing its lease")
+                self.remote.drop(s.n)
+                changed = True
+        return changed
+
+    def _sync_remote(self) -> bool:
+        """As many remote cores as the helper offers now (none while asleep): new ones at the end, free ones taken
+        from the end (a busy one stays until its task ends or its lease runs out)."""
+        if self.remote is None:
+            return False
+        want = 0 if self.paused else self.remote.capacity()
+        changed = False
+        while sum(s.remote for s in self.slots) < want:
+            self.slots.append(Slot(len(self.slots) + 1, None, remote=True))
+            changed = True
+        while sum(s.remote for s in self.slots) > want and self.slots[-1].remote and self.slots[-1].task is None:
+            self.slots.pop()
+            changed = True
         return changed
 
     def _refresh(self, now: datetime) -> None:
@@ -469,7 +545,9 @@ class Scheduler:
     def pick(self, slot: Slot, helping: bool = True) -> tuple[Task | None, bool]:
         """(the task core `slot` takes now, whether it helps another lane); helping=False: only its own lane's. A
         spare task is taken only when no lane has another task waiting (a planner lists its spare tasks last)."""
-        own = self.available(slot.home) if slot.home is not None else []
+        if slot.remote:
+            return (self._pick_remote(), False) if helping else (None, False)
+        own =self.available(slot.home) if slot.home is not None else []
         if own and not own[0].spare:
             return own[0], False
         if not helping:
@@ -486,6 +564,18 @@ class Scheduler:
             if got:
                 return got[0], True
         return None, False
+
+    def _pick_remote(self) -> Task | None:
+        """A helper's core: the heaviest task it can run alone (a 10Y cell, an evolver unit) among each lane's next
+        ones; a spare task only when no lane has another."""
+        best = None
+        for lane in self.planners:
+            for t in self.available(lane, REMOTE_PICK):
+                if not remote_mod.leasable(t) or (t.lane, t.key) in self.local_only:
+                    continue
+                if best is None or (t.spare, -t.weight) < (best.spare, -best.weight):
+                    best = t
+        return best
 
     def _fill(self) -> bool:
         """Every free core takes its own lane's task first; only then do the free cores left help the others (so a
@@ -518,22 +608,47 @@ class Scheduler:
             slot.progress, slot.helping = (0.0 if task.measured else None), helping_now
             self.waiting_since[task.lane] = t                  # the lane goes to the back of the line
             changed = True
-            self.ex.submit(slot.n, slot.tid, task.fn, task.args)
+            if slot.remote:
+                self.remote.submit(slot.n, slot.tid, task.fn, task.args, task.title)
+            else:
+                self.ex.submit(slot.n, slot.tid, task.fn, task.args)
         return changed
 
     # ---------------- what the panel shows ----------------
+    def _rate(self, lane: str, pc: bool) -> float | None:
+        """A lane's seconds per weight on one core of that machine; the PC's from the VPS's at the lanes' mean ratio
+        while the PC has no rate of its own for the lane (None while nothing is known)."""
+        if not pc:
+            return self.rates.get(lane)
+        if lane in self.rates_pc:
+            return self.rates_pc[lane]
+        v = self.rates.get(lane)
+        both = [self.rates_pc[k] / self.rates[k] for k in self.rates_pc if self.rates.get(k)]
+        return v * (sum(both) / len(both)) if v is not None and both else v
+
+    def _times(self, task: Task) -> dict:
+        """The task's expected seconds on a VPS core and on a PC core (each only once known)."""
+        v, p = self._rate(task.lane, False), self._rate(task.lane, True)
+        out = {"vps_s": round(task.weight * v)} if v else {}
+        if p and self.remote is not None:
+            out["pc_s"] = round(task.weight * p)
+        return out
+
     def next_for(self, slot: Slot, k: int = 3) -> list[dict]:
         """What core `slot` takes next, in order: its lane's queue, or when that is empty the longest-waiting
-        lanes' tasks (each with its lane)."""
+        lanes' tasks (each with its lane); a helper's core: the heaviest it can run."""
         if self.paused:
             return []
+        if slot.remote:
+            t = self._pick_remote()
+            return [{"title": t.title, "lane": t.lane, **self._times(t)}] if t is not None else []
         if slot.home is not None:
             own = self.available(slot.home, k)
             if own:
-                return [{"title": t.title, "lane": t.lane} for t in own]
+                return [{"title": t.title, "lane": t.lane, **self._times(t)} for t in own]
         out = []
         for lane in self._by_wait(exclude=slot.home):
-            out += [{"title": t.title, "lane": t.lane} for t in self.available(lane, k - len(out))]
+            out += [{"title": t.title, "lane": t.lane, **self._times(t)} for t in self.available(lane, k - len(out))]
             if len(out) >= k:
                 break
         return out[:k]
@@ -543,11 +658,12 @@ class Scheduler:
         for s in self.slots:
             now = None
             if s.task is not None:
-                rate = self.rates.get(s.task.lane)
+                rate = self._rate(s.task.lane, s.remote)
                 now = {"title": s.task.title, "lane": s.task.lane, "kind": s.task.kind, "id": s.task.key,
-                       "helping": s.helping, "progress": s.progress, "started_at": s.started_at,
-                       "expect_s": round(s.task.weight * rate) if rate else None}   # the panel's smooth progress bar
-            cores.append({"n": s.n, "lane": s.home, "now": now, "next": self.next_for(s),
+                       "helping": s.helping, "progress": s.progress, "started_at": s.started_at, "pc": s.remote,
+                       "expect_s": round(s.task.weight * rate) if rate else None,   # the panel's smooth progress bar
+                       **self._times(s.task)}
+            cores.append({"n": s.n, "lane": s.home, "pc": s.remote, "now": now, "next": self.next_for(s),
                           "stopped": dict(s.stopped) if s.stopped and now is None else None})
         running = [dict(c["now"]) for c in cores if c["now"]]
         by_lane = {}
@@ -559,34 +675,47 @@ class Scheduler:
                              "idle_reason": None if mine or p.tasks else p.why_idle,
                              "last_result": self.lane_result.get(lane)}
         return {"seq": self.seq, "cores": cores, "cores_limit": len(self.slots), "cores_in_use": len(running),
+                "cores_local": self.local_n, "cores_pc": len(self.slots) - self.local_n,
                 "asleep": self.paused, "workers": self.ex is not None, "left": self.left(),
                 "rates": {k: round(v, 2) for k, v in self.rates.items()},
+                "rates_pc": {k: round(v, 2) for k, v in self.rates_pc.items()},
                 "jobs_running": running, "lanes": by_lane, "last_result": self.last_result}
 
     def left(self) -> dict:
-        """{tasks, by_lane, eta_s, unknown}: every task still to do (queued and running), and the seconds until all
-        are done on all the cores at the learned rates; `unknown` = lanes with work but no rate of their own yet,
-        estimated at the other lanes' mean rate (eta_s None while no lane has a rate)."""
-        by_lane, work, unknown = {}, 0.0, []
+        """{tasks, by_lane, eta_s, eta_vps_s, eta_pc_s, pc_cores, unknown}: every task still to do (queued and
+        running), and the seconds until all are done at the learned rates: `eta_vps_s` on the VPS's cores alone,
+        `eta_pc_s` with the PC helper's usual cores too (None while it was never seen), `eta_s` on the cores there
+        are now. `unknown` = lanes with work but no rate of their own yet, estimated at the other lanes' mean rate
+        (the times None while no lane has a rate)."""
+        by_lane, unknown = {}, []
+        vps_work, with_pc, now_s = 0.0, 0.0, 0.0
         now = self.clock()
         mean = sum(self.rates.values()) / len(self.rates) if self.rates else None
+        pc_now = sum(s.remote for s in self.slots)
+        pc = max(pc_now, int(getattr(self.remote, "known_cores", 0) or 0)) if self.remote is not None else 0
         for lane, p in self.planners.items():
             run = [s for s in self.slots if s.task is not None and s.task.lane == lane]
             n = int(getattr(p, "left", 0)) + len(run)
             if not n:
                 continue
             by_lane[lane] = n
-            rate = self.rates.get(lane)
-            if rate is None:
+            rv = self.rates.get(lane)
+            if rv is None:
                 unknown.append(lane)
                 if mean is None:
                     continue
-                rate = mean
-            mine = float(getattr(p, "left_work", 0.0)) * rate
+                rv = mean
+            rp = self._rate(lane, True) or rv
+            w = float(getattr(p, "left_work", 0.0))          # in weight (years of data)
             for s in run:                                    # what a running task still needs
-                need = s.task.weight * rate
-                done = need * s.progress if s.progress is not None else now - s.started
-                mine += max(need - done, 0.0)
-            work += mine
-        return {"tasks": sum(by_lane.values()), "by_lane": by_lane, "unknown": unknown,
-                "eta_s": round(work / max(len(self.slots), 1)) if mean is not None else None}
+                r = rp if s.remote else rv
+                done = s.task.weight * s.progress if s.progress is not None else (now - s.started) / r
+                w += max(s.task.weight - done, 0.0)
+            vps_work += w * rv
+            with_pc += w / (self.local_n / rv + pc / rp)
+            now_s += w / (self.local_n / rv + pc_now / rp)
+        known = mean is not None
+        return {"tasks": sum(by_lane.values()), "by_lane": by_lane, "unknown": unknown, "pc_cores": pc,
+                "eta_s": round(now_s) if known else None,
+                "eta_vps_s": round(vps_work / self.local_n) if known else None,
+                "eta_pc_s": round(with_pc) if known and pc else None}

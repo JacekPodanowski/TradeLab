@@ -107,14 +107,23 @@ def core_columns(worker: dict | None, on: bool = True) -> list[dict]:
     research scheduler writes them, one column per core: the task on it now (its own lane's, or "helping <lane>"),
     or while research is asleep the task it stopped there (grey, with a zzz), then the next 3 it will take. Only
     shown, never guessed."""
-    out = []
+    out, local = [], int((worker or {}).get("cores_local") or 0)
     for c in (worker or {}).get("cores") or []:
         if not isinstance(c, dict):
             return []                                   # a status from before the scheduler
         now = c.get("now")
-        out.append({"n": c.get("n"), "lane": c.get("lane"), "now": now,
-                    "stopped": None if now or on else c.get("stopped"), "next": (c.get("next") or [])[:3] if on else []})
+        pc = bool(c.get("pc"))                          # one of the PC helper's cores (research/remote.py)
+        out.append({"n": c.get("n"), "lane": c.get("lane"), "now": now, "pc": pc,
+                    "name": f"PC {c.get('n') - local}" if pc and local else f"Core {c.get('n')}",
+                    "now_times": task_times(now), "stopped": None if now or on else c.get("stopped"),
+                    "next": [{**t, "times": task_times(t)} for t in (c.get("next") or [])[:3]] if on else []})
     return out
+
+
+def task_times(t: dict | None) -> str:
+    """A task's expected time on each machine, for its tooltip: " · VPS ~12 min · PC ~5 min" (only what is known)."""
+    t = t or {}
+    return "".join(f" · {name} ~{_span(t[k])}" for name, k in (("VPS", "vps_s"), ("PC", "pc_s")) if t.get(k))
 
 
 def _span(s: float) -> str:
@@ -143,6 +152,8 @@ def tasks_left(worker: dict | None, tz: str, on: bool = True) -> dict | None:
         local = end.astimezone(ZoneInfo(tz))
         when = f"{local:%H:%M}" if left["eta_s"] < 20 * 3600 else f"{local:%a %d %b %H:%M}"
         text += f" · done in ~{_span(left['eta_s'])} ({when})"
+        if left.get("eta_pc_s") is not None and left.get("eta_vps_s") is not None:   # the PC helper (owner, 2026-10-10)
+            text += f" · all done: ~{_span(left['eta_pc_s'])} with the PC, ~{_span(left['eta_vps_s'])} VPS only"
     else:
         text += " · time estimate after the first tasks end"
     by = ", ".join(f"{lane} {k:,}" for lane, k in (left.get("by_lane") or {}).items())

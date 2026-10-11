@@ -157,6 +157,29 @@ dated by the test itself. A job or a verdict writes its line the moment it ends;
 test every 10 minutes (`knowledge.sync_results`; by hand: `tradelab knowledge results`). Moving a rule to the compendium or failed.md stays a decision. The
 Lab publishes `knowledge/` with its results (`git.publish_paths`).
 
+## The PC helper
+
+On the VPS (`LAB_MODE=vps` with a `LAB_TOKEN`), the PC's `helper` service adds cores to this scheduler while the PC
+is on (owner, 2026-10-10; the link, the back-off, Full power and the owner's setup: [VPS.md → The PC
+helps](VPS.md#the-pc-helps-phase-2)). Code: `research/remote.py` (the VPS side: the `Hub` of leases and its HTTP
+door), `research/helper.py` (the PC side), `Scheduler(remote=hub)`.
+
+- **The PC's cores are extra cores** after the VPS's own (`Slot.remote`; "PC 1", "PC 2" … on the card), as many as
+  the helper offers now; none while it is away, on other code, or research sleeps. They belong to no lane.
+- **They take the heaviest task they may run**: among each lane's next 12 tasks, the backtest unit with the most
+  years of data (a 10Y cell, an evolver unit, a job run), once the VPS's own cores have taken theirs; a spare task
+  only when nothing else waits. Formation tests (their worker records the FDR trial in the VPS's ledger) and
+  exclusive tasks never leave the VPS.
+- **A lost lease is not a death**: a PC core whose lease isn't renewed for 2 minutes gives its task back to the queue
+  (no `MAX_DEATHS` count); a worker that died on the PC or a helper restart counts as a death, like here. A task
+  the helper refuses (a file differs) runs on the VPS's cores from then on.
+- **Sleep** stops the PC's tasks the same way: each saves its place, which travels back with its result; the
+  planner keeps it as for any core.
+- **Time**: each lane learns its seconds per year of data on each machine (`rates`; `rates_pc` from the PC's tasks;
+  a lane the PC hasn't run yet uses the VPS's rate times the other lanes' PC/VPS ratio). `left()` gives `eta_vps_s`
+  (the VPS's cores alone), `eta_pc_s` (with the helper's usual cores, also while it is away) and `eta_s` (the cores
+  there are now); each task in the status carries `vps_s` / `pc_s`.
+
 ## Settings and keeping it running
 
 ```yaml

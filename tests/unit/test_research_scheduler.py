@@ -158,7 +158,7 @@ def test_the_tasks_left_and_the_finish_estimate_from_the_learned_rates():
     s.step(NOW)
     left = s.status()["left"]
     assert left == {"tasks": 5, "by_lane": {"backtests": 4, "formations": 1}, "unknown": ["backtests", "formations"],
-                    "eta_s": None}                                                   # no task has ended yet
+                    "eta_s": None, "eta_vps_s": None, "eta_pc_s": None, "pc_cores": 0}   # no task has ended yet
     ex = Manual.made[-1]
     ex.msgs.append(("done", 1, s.slots[0].tid, pickle.dumps(("ok", "b1")), 60.0))    # 60 s for one year of data
     s.step(NOW)

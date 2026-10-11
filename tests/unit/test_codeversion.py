@@ -113,3 +113,6 @@ def test_lab_md_says_how_much_research_work_waits(tmp_path):
                              (13 * 3600, 210, "12-24 hours"), (30 * 3600, 400, "more than a day")):
         (tmp_path / "research" / "status.json").write_text(_json.dumps({"left": {"eta_s": eta, "tasks": tasks}}))
         assert want in queue_line(tmp_path)
+    (tmp_path / "research" / "status.json").write_text(_json.dumps(                # the PC helper (T-88)
+        {"left": {"eta_s": 7200, "tasks": 9, "eta_vps_s": 4 * 3600, "eta_pc_s": 1800}}))
+    assert queue_line(tmp_path) == "all done: about under 1 hour with the PC, 3-6 hours VPS only (at the measured speed)"

@@ -1,0 +1,161 @@
+"""The PC helper (research/helper.py; docs/CORES.md -> The PC helper): the load from other programs, the back-off,
+Full power, and a task leased by the VPS's scheduler, run on the PC and recorded on the VPS."""
+import pickle
+from datetime import datetime, timedelta, timezone
+
+from tradelab.research import helper as H
+from tradelab.research import remote
+from tradelab.research.scheduler import Inline, Scheduler, Task
+
+from .test_research_remote import CODE, Clock, Held, Lane
+
+UTC = timezone.utc
+NOW = datetime(2026, 10, 11, 12, tzinfo=UTC)
+
+
+def add(a, b):
+    return a + b
+
+
+def s(t, own_us=0, own_mb=0, host=None, proc=None, avail_mb=None, cores=8):
+    return {"t": t, "own_us": own_us, "own_mb": own_mb, "host": host, "proc": proc, "avail_mb": avail_mb, "cores": cores}
+
+
+def test_the_load_of_other_programs_is_the_pc_minus_the_helper():
+    ld = H.Load()
+    ld.measure(s(0, own_us=0, host={"cpu": 50, "free_mb": 8000, "cores": 8}))
+    m = ld.measure(s(30, own_us=30 * 2 * 1_000_000, own_mb=2000, host={"cpu": 50, "free_mb": 3000, "cores": 8}))
+    assert m["own_cpu"] == 25.0 and m["others_cpu"] == 25.0      # 2 of 8 cores are ours: others 25%
+    assert m["free_mb"] == 5000 and not m["over"]                # 3 GB free + our 2 GB: 5 GB without us
+    m = ld.measure(s(60, own_us=60 * 2 * 1_000_000, host={"cpu": 70, "free_mb": 3000, "cores": 8}))
+    assert m["over"] and "45% of the CPU" in m["why"] and "2.9 GB RAM" in m["why"]
+    ld = H.Load()                                                # no pc_load.py: /proc's numbers
+    ld.measure(s(0, proc=(100, 1000), avail_mb=9000))
+    m = ld.measure(s(30, proc=(500, 2000), avail_mb=9000))
+    assert m["source"] == "proc" and m["others_cpu"] == 40.0 and m["over"]
+
+
+def test_the_back_off_holds_for_five_quiet_minutes_and_full_power_ignores_it():
+    g = H.Governor(usual=6, most=8)
+    assert g.want(0, False) == (6, True, "normal")
+    g.update(10, True)
+    assert g.want(20, False) == (2, False, "backoff")            # no new task, 2 workers kept
+    g.update(40, False)
+    assert g.want(10 + H.QUIET_S - 1, False)[2] == "backoff"
+    assert g.want(10 + H.QUIET_S, False) == (6, True, "normal")
+    g.update(400, True)
+    assert g.want(410, True) == (8, True, "full")                 # Full power: all cores, the back-off ignored
+
+
+def test_full_power_lasts_1_to_12_hours_and_ends_by_itself(tmp_path):
+    assert H.full_until(tmp_path, NOW) is None
+    assert H.set_full(tmp_path, 3, NOW)["until"] == (NOW + timedelta(hours=3)).isoformat(timespec="seconds")
+    assert H.full_until(tmp_path, NOW + timedelta(hours=2)) is not None
+    assert H.full_until(tmp_path, NOW + timedelta(hours=3, minutes=1)) is None
+    H.set_full(tmp_path, 30, NOW)
+    assert H.full_until(tmp_path, NOW + timedelta(hours=12, minutes=1)) is None   # clamped to 12 h
+    H.set_full(tmp_path, None, NOW)
+    assert H.full_until(tmp_path, NOW) is None
+
+
+class HubLink:
+    """The helper's link straight into a hub, through pickle both ways (what travels must pickle)."""
+
+    def __init__(self, hub):
+        self.hub, self.url, self.calls = hub, "test", []
+
+    def call(self, path, req):
+        self.calls.append(req)
+        return pickle.loads(pickle.dumps(self.hub.sync(pickle.loads(pickle.dumps(req)))))
+
+
+class Down:
+    url = "down"
+
+    def call(self, path, req):
+        raise remote.LinkError("the VPS can't be reached")
+
+
+def vps(tmp_path, items, local=1):
+    clock = Clock()
+    hub = remote.Hub(tmp_path, tmp_path / "data", "tok", code=dict(CODE), clock=clock)
+    busy = Lane("backtests", [("b1", "local", 1.0)])               # the VPS's own core stays busy
+    ev = Lane("evolver", items)
+    s_ = Scheduler({p.lane: p for p in (busy, Lane("formations"), ev, Lane("knowledge"))}, local, lambda n: Held(),
+                   clock=clock, remote=hub)
+    s_.set_on(True)
+    return s_, hub, ev
+
+
+def pc(tmp_path, hub, **kw):
+    return H.Helper(tmp_path, tmp_path / "data", HubLink(hub), executor=Inline(), usual=2, most=4, code=dict(CODE),
+                    sampler=lambda: s(0), name="pc", **kw)
+
+
+def test_a_task_leased_by_the_vps_runs_on_the_pc_and_its_result_is_recorded_there(tmp_path):
+    s_, hub, ev = vps(tmp_path, [("u1", "evolver", 2.0)])
+    ev.refresh = lambda now, ev=ev: setattr(ev, "tasks", [Task("evolver", "u1", "evolver u1", add, (40, 2), kind="evolver",
+                                                              weight=2.0)] if "u1" not in ev.inflight and ev.items else [])
+    h = pc(tmp_path, hub)
+    assert h.step()                                              # hello: 2 cores offered
+    s_.step(NOW)                                                 # the VPS gives one to u1
+    assert [sl.task.key for sl in s_.slots if sl.remote and sl.task] == ["u1"]
+    h.step()                                                     # takes it and runs it (inline)
+    h.step()                                                     # sends the result
+    s_.step(NOW)
+    assert ev.got == [("u1", "ok", 42)]
+    st = H.read_state(tmp_path / "data")
+    assert st["mode"] == "normal" and st["cores"] == 2 and st["link"]["ok"]
+
+
+def test_the_pc_refuses_a_task_whose_file_differs_and_takes_nothing_while_backing_off(tmp_path):
+    (tmp_path / "strategies").mkdir()
+    f = tmp_path / "strategies" / "a.yaml"
+    f.write_text("x: 1\n")
+    s_, hub, ev = vps(tmp_path, [("u1", "evolver", 2.0)])
+    ev.refresh = lambda now, ev=ev: setattr(ev, "tasks", [Task("evolver", "u1", "evolver u1", add, (str(f), ""),
+                                                              kind="evolver")] if "u1" not in ev.inflight and ev.items else [])
+    h = pc(tmp_path, hub)
+    h.step()
+    s_.step(NOW)                                                 # leased with the VPS's hash of a.yaml
+    f.write_text("x: 2\n")                                       # the PC's copy differs
+    h.step()
+    h.step()
+    s_.step(NOW)
+    assert ("evolver", "u1") in s_.local_only and not ev.got     # back to the VPS, never run on the other copy
+    h.gov.update(h.clock(), True)                                # other programs need the PC
+    h.step()
+    assert h.mode == "backoff" and h.link.calls[-1]["free"] == 0
+
+
+def test_the_pc_keeps_its_results_while_the_link_is_down(tmp_path):
+    h = H.Helper(tmp_path, tmp_path / "data", Down(), executor=Inline(), usual=2, most=4, code=dict(CODE),
+                 sampler=lambda: s(0))
+    h.done.append(("1-1", b"x", 1.0))
+    assert h.step()
+    assert h.done == [("1-1", b"x", 1.0)]                        # sent at the next sync that works
+    assert "can't be reached" in H.read_state(tmp_path / "data")["link"]["error"]
+
+
+class FakeTree:
+    def __init__(self, root, src):
+        self.root, self.src, self.asked = root, src, []
+
+    def checkout(self, commit):
+        self.asked.append(commit)
+        return True
+
+
+def test_new_code_on_the_vps_the_pc_takes_nothing_then_checks_it_out_and_restarts(tmp_path, monkeypatch):
+    hub = remote.Hub(tmp_path, tmp_path / "data", "tok", code={"commit": "new1", "src": "tree2"}, clock=Clock())
+    tree = FakeTree(tmp_path, "tree2")
+    monkeypatch.setattr("tradelab.codeversion.fingerprint", lambda root: {"commit": "new1", "src": "tree2"})
+    h = H.Helper(tmp_path, tmp_path / "data", HubLink(hub), executor=Inline(), usual=2, most=4, code=dict(CODE),
+                 sampler=lambda: s(0), tree=tree)
+    hub.submit(5, 1, add, (1, 2))
+    hub.leases["5-1"]["sent"] = True
+    h.slots[1] = {"lease": "5-1", "tid": 9, "progress": None, "title": "t", "since": ""}   # still running a task
+    assert h.step() and h.updating and not tree.asked             # finishes its tasks first
+    assert hub.capacity() == 0                                    # the VPS offers it nothing meanwhile
+    h.slots.clear()
+    assert h.step() is False and tree.asked == ["new1"] and h.exit_code == H.EXIT_NEW_CODE

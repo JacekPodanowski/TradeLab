@@ -6,6 +6,9 @@
 # The Trader and the harvester run on the VPS only: they are in the `vps` profile, which .env.vps switches on
 # (COMPOSE_PROFILES=vps). On the PC a plain `docker compose up -d` starts neither: one token pair can't serve two
 # Traders and one OpenCode login can't serve two harvesters. An emergency Trader on the PC: `docker compose up -d trader`.
+# The Lab's own services (db, lab-sync, research, analyzer) are in the `lab` and `vps` profiles: the VPS runs them, the
+# PC doesn't (one Lab publishes; a PC Lab for development: COMPOSE_PROFILES=lab). The PC runs the panel (`panel`) and
+# the helper (`helper`), which lends its cores to the VPS Lab: COMPOSE_PROFILES=panel,helper (docs/VPS.md phase 2).
 # Commands: docs/DOCKER.md. Secrets/ports come from .env; behaviour from control/*.yaml.
 # Web ports are bound to 127.0.0.1 only (not reachable from your network).
 # Memory: every container has a cap (RAM_*_MB in .env, defaults below); research's is LAB_RAM_MB (0 = none).
@@ -33,6 +36,7 @@ x-app: &app
 
 services:
   db:                             # the Lab's database: the full history of every Trader
+    profiles: [lab, vps]          # the Lab's services: the VPS (vps), or a PC Lab for development (lab)
     image: postgres:16-alpine
     container_name: tradelab-db
     restart: unless-stopped
@@ -53,16 +57,20 @@ services:
 
   lab-sync:                       # the link to the Trader: status every minute, trades every 4 h, settings push
     <<: *app
+    profiles: [lab, vps]
     container_name: tradelab-lab-sync
     command: ["tradelab", "sync", "worker"]
     mem_limit: ${RAM_SYNC_MB:-512}m
 
   research:                       # research mode + backfill, on by default; pause it in the panel or CLI
     <<: *app
+    profiles: [lab, vps]
     container_name: tradelab-research
     volumes:
       - .:/repo
       - ../WebHarvester:/harvester  # the free research agents' repo: topics in, results out (research/harvester.py)
+    ports:                        # the PC helper's link (research/remote.py): LAB_LINK_HOST = the VPS's Tailscale address
+      - "${LAB_LINK_HOST:-127.0.0.1}:${LAB_HELPER_PORT:-7779}:7779"
     command: ["nice", "-n", "19", "tradelab", "research", "worker"]
     cpu_shares: 128               # everything else on the PC (or the VPS's other project) wins
     cpus: ${LAB_CORES:-0}         # a hard cap on the cores (0 = none); the workers: research/resources.py
@@ -87,9 +95,27 @@ services:
 
   analyzer:                       # results/ + the panel's tables: BRIEF every 4 h, everything at 22:15 UTC (control/bot.yaml)
     <<: *app                      # (Part 3; the evolver joins it later)
+    profiles: [lab, vps]
     container_name: tradelab-analyzer
     command: ["nice", "-n", "10", "tradelab", "analyze", "worker"]
     mem_limit: ${RAM_ANALYZER_MB:-1536}m
+
+  helper:                         # the PC lends its cores to the VPS Lab (research/helper.py; docs/VPS.md phase 2)
+    <<: *app
+    profiles: [helper]            # the PC only: COMPOSE_PROFILES=panel,helper; needs LAB_TOKEN and LAB_VPS_HOST in .env
+    container_name: tradelab-helper
+    command: ["nice", "-n", "19", "tradelab", "research", "helper"]
+    volumes:
+      - helper_tree:/repo         # its own clean checkout of main (never the development folder): the VPS's commit
+      - ./data:/repo/data         # the PC's bars; its state in data/helper/ (the panel and `research full` read it)
+    depends_on: {}                # no database, no Trader: it only computes
+    environment:
+      TRADELAB_HELPER: "1"        # a missing bar month comes from the VPS, never the broker
+      HELPER_NAME: pc
+      HELPER_GIT_URL: ${HELPER_GIT_URL:-https://github.com/JacekPodanowski/TradeLab.git}
+    cpu_shares: 128               # everything the owner runs wins; the back-off gives the cores back (helper.py)
+    mem_limit: ${HELPER_RAM_MB:-0}m   # 0 = none: the back-off keeps 4 GB free for the owner's programs
+    stop_grace_period: 60s        # a stop sends every task's saved place back to the VPS first
 
   lab-api:                        # what the PC's panel reads and writes on this Lab (labapi.py): Tailscale only, never public
     <<: *app
@@ -174,4 +200,5 @@ services:
 
 volumes:
   pg_data:                        # the Lab's database (every Trader's full history)
+  helper_tree:                    # the PC helper's checkout of main (research/helper.py Tree)
   trader_data:                    # the Trader's journal and token pair

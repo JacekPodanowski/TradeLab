@@ -1,0 +1,14 @@
+{# the PC helper (research/helper.py): its state and Full power, from this PC's data/helper/ (dashboard/helper_panel.py) #}
+<div class="rs-line">
+  <span class="rs-lbl">Full power</span>
+  <div class="btns">
+    {% for h in hp_hours %}
+    <button class="btn" hx-post="/p/helper/full" hx-vals='{"hours": "{{ h }}"}' hx-target="#helperCard" hx-swap="innerHTML" title="all the PC helper's cores for {{ h }} h, ignoring the back-off">{{ h }} h</button>
+    {% endfor %}
+    <button class="btn rec" hx-post="/p/helper/full" hx-vals='{"hours": "0"}' hx-target="#helperCard" hx-swap="innerHTML"{% if not hp_full %} disabled{% endif %}>Stop</button>
+  </div>
+</div>
+<div class="rs-line">
+  <span class="rs-lbl">PC helper</span>
+  <span class="hint">{% if hp_full %}full power until {{ hp_full[11:16] }} UTC · {% endif %}{% if not hp %}not running on this PC (COMPOSE_PROFILES=panel,helper){% elif not hp_on %}not running (last seen {{ hp.at[11:16] }} UTC){% else %}{{ hp.mode }} · {{ hp.cores }} of {{ hp.most }} cores · {{ hp.running | length }} running{% if hp.load and hp.load.others_cpu is not none %} · others {{ hp.load.others_cpu | round | int }}% CPU{% endif %}{% if hp.load and hp.load.free_mb %} · {{ (hp.load.free_mb / 1024) | round(1) }} GB free{% endif %}{% if not hp.link.ok %} · VPS unreachable{% endif %}{% if hp.updating %} · {{ hp.updating }}{% elif hp.mode == 'backoff' and hp.load and hp.load.why %} · backing off: {{ hp.load.why }}{% endif %}{% endif %}</span>
+</div>

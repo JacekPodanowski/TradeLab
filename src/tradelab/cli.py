@@ -531,6 +531,36 @@ def _research_worker(args) -> int:
     return 0
 
 
+def _research_helper(args) -> int:
+    from .research import helper
+    _logging()
+    return helper.main()
+
+
+def _research_full(args) -> int:
+    """Full power on the PC helper (docs/CORES.md -> The PC helper): all its cores, no back-off, for 1-12 h."""
+    from .paths import data_dir
+    from .research import config as rc
+    from .research import helper
+    data = data_dir()
+    if args.off:
+        helper.set_full(data, None)
+    elif args.for_:
+        helper.set_full(data, rc.parse_duration(args.for_).total_seconds() / 3600)
+    until = helper.full_until(data)
+    st = helper.read_state(data) or {}
+    print(f"Full power: {'on until ' + until.isoformat(timespec='minutes') if until else 'off'}")
+    if st:
+        load = st.get("load") or {}
+        print(f"PC helper {st.get('name')}: {st.get('mode')}, {st.get('cores')} cores (usual {st.get('usual')}, "
+              f"at most {st.get('most')}), running {len(st.get('running') or [])}; link "
+              f"{'ok' if (st.get('link') or {}).get('ok') else (st.get('link') or {}).get('error')}; "
+              f"others' CPU {load.get('others_cpu')}%, RAM free {load.get('free_mb')} MB ({st.get('at')})")
+    else:
+        print("PC helper: not running here (data/helper/state.json missing)")
+    return 0
+
+
 # T-07: one backtest, research jobs, the hourly top-up
 def _research_backtest(args) -> int:
     from .analyzer.stats import Z
@@ -1104,6 +1134,13 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--yes", action="store_true", help="really open it")
     p.set_defaults(fn=_research_holdout)
     rs.add_parser("worker", help="the research loop (docker compose runs it)").set_defaults(fn=_research_worker)
+    rs.add_parser("helper", help="the PC helper: lend this PC's cores to the VPS Lab (the helper service)").set_defaults(
+        fn=_research_helper)
+    p = rs.add_parser("full", help="Full power on the PC helper: all its cores, no back-off (1-12 h)")
+    g = p.add_mutually_exclusive_group()
+    g.add_argument("--for", dest="for_", metavar="DURATION", help="e.g. 3h (1-12 h)")
+    g.add_argument("--off", action="store_true", help="end it now")
+    p.set_defaults(fn=_research_full)
     p = rs.add_parser("candidates", help="versions profitable in every backfill period (the Lab tests them itself)")
     p.add_argument("--write", action="store_true", help="write their missing placebo and cost-stress jobs now")
     p.add_argument("--switch", action="store_true", help="apply 'a better version replaces the older one' now (the Lab does it by itself)")

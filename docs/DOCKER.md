@@ -8,11 +8,11 @@ TradeLab runs as one Docker compose project, `tradelab` (`docker-compose.yml`), 
 2026-10-10: the VPS Manager shows it as one app, the Trader inside it):
 
 - **The Trader** is the deployable trading bot: the `trader` service (one container, code baked into its image).
-- **The Lab** is everything else: `db`, `lab-sync`, `research`, `harvester` (the free research agents: it mounts only `../WebHarvester`, [FREE_RESEARCH.md](FREE_RESEARCH.md)), `analyzer`, `dashboard` (the PC's panel: profile `panel`, `COMPOSE_PROFILES=panel`; it reads the VPS Lab through `lab-api`, a `vps`-profile service, [VPS.md](VPS.md#the-pcs-panel-reads-the-vps-phase-3)) and `autoheal`.
+- **The Lab** is everything else: `db`, `lab-sync`, `research`, `harvester` (the free research agents: it mounts only `../WebHarvester`, [FREE_RESEARCH.md](FREE_RESEARCH.md)), `analyzer`, `dashboard` (the PC's panel: profile `panel`, `COMPOSE_PROFILES=panel`; it reads the VPS Lab through `lab-api`, a `vps`-profile service, [VPS.md](VPS.md#the-pcs-panel-reads-the-vps-phase-3)) and `autoheal`. The Lab's own services (`db`, `lab-sync`, `research`, `analyzer`) are in the `lab` and `vps` profiles: the VPS runs them, the PC doesn't (`lab` alone = a PC Lab for development). The PC runs `dashboard` and `helper` (profile `helper`: the PC lends its cores to the VPS Lab, [VPS.md](VPS.md#the-pc-helps-phase-2)): `COMPOSE_PROFILES=panel,helper`.
 
 **One token pair serves one Trader.** The VPS runs the Trader and the harvester 24/7: both are in the `vps` compose
 profile, which only the VPS switches on (`COMPOSE_PROFILES=vps` in `.env.vps`). On the PC a plain
-`docker compose up -d` starts the rest of the Lab without them. The PC's Lab never commits or pushes; it only fetches
+`docker compose up -d` starts only what `COMPOSE_PROFILES` names (the panel and the helper). The PC's Lab never commits or pushes; it only fetches
 `main` and fast-forwards when nothing local is in the way (`LAB_MODE=local`, `gitsync.follow`). The PC's Trader is for
 emergencies only ([VPS.md](VPS.md#the-emergency-trader-on-the-pc-manual-only)).
 

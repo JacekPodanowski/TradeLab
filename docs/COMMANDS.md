@@ -51,6 +51,8 @@ The `tradelab` CLI. In the Lab's containers prefix `docker compose exec lab-sync
 | `tradelab research backfill [--next family@vN]` | The backfill grid and queue; move a version to the front |
 | `tradelab research holdout family@vN --yes` | The final check on the sealed last 6 months, then the exam `commit.holdout` (E > 0 there, Deflated Sharpe, PBO; [EVIDENCE.md](EVIDENCE.md)); exit 2 when it fails. Every opening is recorded (without `--yes` it only explains) |
 | `tradelab research worker` | The research loop (the container's command) |
+| `tradelab research helper` | The PC helper: lend this PC's cores to the VPS Lab (the `helper` service's command; [VPS.md → The PC helps](VPS.md#the-pc-helps-phase-2)) |
+| `tradelab research full [--for 3h \| --off]` | Full power on the PC helper: all its cores, no back-off, 1-12 h; without options the helper's mode, cores, load and link |
 | `tradelab research backtest <file> --symbol --tf --from --to [--json]` | One backtest, the numbers of a backfill cell (never into the holdout) |
 | `tradelab research jobs` / `job <id>` | The research jobs in `control/jobs/` / run one now (answer: `results/jobs/<id>.md`) |
 | `tradelab research topup [--check]` | Fetch the missing M1 minutes up to now, then how current the cache is (`--check`: only that) |

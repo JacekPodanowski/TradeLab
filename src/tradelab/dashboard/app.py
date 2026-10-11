@@ -16,7 +16,7 @@ from fastapi.responses import HTMLResponse, JSONResponse, PlainTextResponse, Red
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from . import lab_pages
+from . import helper_panel, lab_pages
 from .api import AnalyzerSource, DataUnavailable, FixtureSource, NotFound
 from .auth import COOKIE, Auth
 from .remote import LabClient, RemoteSource
@@ -87,6 +87,7 @@ def create_app(settings: Settings | None = None, source=None, lab_client: LabCli
     data = settings.repo_root / "data"
     call = client.call if client else lab_pages.local_call(settings.repo_root, data)    # on the VPS, or here
     lab_pages.register(app, render, settings.repo_root, data, call)
+    helper_panel.register(app, render, data)                   # the PC helper: this machine's own (data/helper/)
 
     def safe(fn, *a, **k):
         try:

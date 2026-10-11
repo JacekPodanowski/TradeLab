@@ -414,6 +414,9 @@ def since_md(root: Path, now: datetime | None = None) -> str:
              "What the Lab produced since the Manager's and the Inventor's last run, then the decisions left for each. "
              "Read this first, open a report only for a line that needs it (MANAGER.md 0, INVENTOR.md 0). "
              "Written by lab-sync; numbers are the analyzer's.", ""]
+    if (Path(root) / "data" / "research" / "status.json").exists():   # how much research waits (with the PC, VPS only)
+        from ..codeversion import queue_line
+        lines += [f"Research queue: {queue_line(Path(root) / 'data')}.", ""]
     for agent, prefix in AGENTS:
         lines += section(root, agent, prefix) + [""]
     lines += inbox(root, MAX_LINES - len(lines) - 3)      # its header, the "more" line and one spare

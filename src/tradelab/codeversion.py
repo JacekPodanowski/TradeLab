@@ -154,8 +154,14 @@ def queue_line(data: Path) -> str:
     eta, tasks = float(left.get("eta_s") or 0), int(left.get("tasks") or 0)
     if not tasks:
         return "empty: the cores are free"
-    band = [label for limit, label in QUEUE_BANDS if eta >= limit][-1]
-    return f"about {band} of work left at the measured speed (all cores)"
+    if left.get("eta_vps_s") is not None and left.get("eta_pc_s") is not None:   # the PC helper (research/remote.py)
+        return (f"all done: about {band_of(left['eta_pc_s'])} with the PC, {band_of(left['eta_vps_s'])} VPS only "
+                "(at the measured speed)")
+    return f"about {band_of(eta)} of work left at the measured speed (all cores)"
+
+
+def band_of(seconds: float) -> str:
+    return [label for limit, label in QUEUE_BANDS if float(seconds or 0) >= limit][-1]
 
 
 def cpu_line(root: Path) -> str:

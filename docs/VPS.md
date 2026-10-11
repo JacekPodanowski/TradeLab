@@ -10,7 +10,7 @@ settings and the step-by-step move.
 | Phase | What | State |
 |---|---|---|
 | 1 | **VPS mode**: one compose file, `LAB_MODE=local\|vps` in `.env`; cores, RAM and disk limits from `.env`; the Trader in the Lab's compose file on the VPS; autodeploy and watchdog by cron; the move (bars, database, state, token) | **done** (T-87) |
-| 2 | **The PC helps**: the VPS coordinator leases tasks to the PC helper over a private link; automatic back-off while the owner uses the PC; a **Full power** button (all cores for 1-12 h, the opposite of Sleep); a separate time estimate per machine ("PC + VPS" and "VPS only") | TODO T-88 |
+| 2 | **The PC helps**: the VPS coordinator leases tasks to the PC helper over a private link; automatic back-off while the owner uses the PC; a **Full power** button (all cores for 1-12 h, the opposite of Sleep); a separate time estimate per machine ("PC + VPS" and "VPS only") | **done** (T-88), [below](#the-pc-helps-phase-2) |
 | 3 | **One panel, on the PC only**: the panel reads the VPS through a small token-protected `lab-api`; the VPS's resources and limits are in the separate VPS Manager app (Sprzety/VPS), linked from the panel | **done** (T-89), [below](#the-pcs-panel-reads-the-vps-phase-3) |
 | 4 | **Cloud-only management**: `control/ops/<id>.yaml` runs allowlisted checks on the VPS (tests in the container, status, log tails) with the answer in `results/ops/<id>.md`; HEALTH carries disk, RAM and restarts; no more Local agent tasks | **done** (T-90), [below](#checks-from-the-cloud-phase-4) |
 
@@ -41,7 +41,9 @@ VPS Manager's push gives the VPS the same one), and binds only to the VPS's Tail
 | Key | PC (`local`) | VPS (`vps`) | What it does |
 |---|---|---|---|
 | `LAB_MODE` | `local` | `vps` | `local`: the Lab never commits or pushes, it only fetches `main` and fast-forwards when nothing local is in the way (agent sessions work in that checkout) and leaves `results/LAB.md` and `SINCE.md` to the VPS |
-| `COMPOSE_PROFILES` | empty | `vps` | the `vps` profile adds the Trader and the harvester: a plain `docker compose up -d` on the PC starts neither |
+| `COMPOSE_PROFILES` | `panel,helper` | `vps` | `vps`: the Lab (db, lab-sync, research, analyzer; also in the `lab` profile), the Trader, the harvester and the lab-api; `panel`: the panel; `helper`: the PC helper. The PC runs no Lab of its own (`lab` adds one, for development only) |
+| `HELPER_CORES` | empty (= `research.cores`, 6) | - | the PC helper's usual workers; Full power uses all the PC's cores |
+| `HELPER_RAM_MB` | empty (no cap) | - | the helper container's memory cap |
 | `TRADER_URL` | `http://host.docker.internal:8787` | `http://trader:8787` | where the Lab finds the Trader |
 | `LAB_CORES` | empty (= `research.cores`, 6) | `4` until YES joins (~2026-11-10), then `3` | research workers at most, and the research container's CPU cap (`cpus:`) |
 | `LAB_RAM_MB` | empty (no cap) | `5632` until YES joins, then 2304-3072 (2304 alone ran out of memory) | the research container's memory, no swap on top; the workers are sized to fit it |
@@ -155,7 +157,7 @@ and sends every button there, so the Lab's files and git stay in one place:
 - **The panel** (`dashboard/remote.py`): `LabClient` and `RemoteSource` stand in for the local source, so the pages
   and the JSON `/api` are unchanged. A VPS that does not answer shows "not reachable" on the pages (the shell and the
   top bar still load); a wrong token says so. Fixture mode (`DASHBOARD_FIXTURES=1`) never calls the VPS.
-- **Full power / the PC helper** is T-88's, on port `LAB_HELPER_PORT` with the same token.
+- **Full power / the PC helper** is [phase 2](#the-pc-helps-phase-2), on port `LAB_HELPER_PORT` with the same token.
 - **The VPS page** is not in this panel: the top bar's **VPS** link (`VPS_PANEL_URL` in `.env`) opens the VPS Manager app
   (Sprzety/VPS), which shows every container's CPU, RAM and disk with history and changes the limits.
 
@@ -165,6 +167,51 @@ name or address) and `VPS_PANEL_URL`; in `.env.vps` set `LAB_LINK_HOST` to the V
 push `.env`, `docker compose up -d --build lab-api` on the VPS and `docker compose up -d dashboard` on the PC. Check:
 `curl http://<LAB_VPS_HOST>:7778/healthz` prints `ok`, and the panel's pages show the VPS's data. Until the link is
 there, leave `LAB_VPS_HOST` empty: the PC's panel reads its own (stale) files as before.
+
+## The PC helps (phase 2)
+
+The PC lends its cores to the VPS Lab while it is on (owner, 2026-10-10). The VPS's research coordinator stays the
+one planner and the one writer; the PC's `helper` service only computes ([CORES.md → The PC
+helper](CORES.md#the-pc-helper) for the scheduling):
+
+- **The link**: the coordinator (`research` service, `LAB_MODE=vps` with a `LAB_TOKEN`) listens on port 7779 in its
+  container, published on `LAB_LINK_HOST:LAB_HELPER_PORT` (`src/tradelab/research/remote.py`). The helper
+  (`src/tradelab/research/helper.py`) calls it every 2 s: what it runs (renewing those leases), what ended, how many
+  cores it has free; it gets new tasks back. The token is checked first, then the body is read (pickles: the private
+  link only).
+- **Leases**: a lease the helper stops renewing for 2 minutes (the PC slept, the link fell) puts its task back in the
+  VPS's queue, and a late result is dropped. A helper restart loses its leases at once. Sleep on the VPS reaches the
+  helper: its tasks save their places, which go back to the VPS and resume there.
+- **What leaves the VPS**: only backtest units (backfill cells, evolver units, research job runs), the heaviest
+  first (10Y cells); formation tests, the calibrator and the bar check stay on the VPS.
+- **The same code and files**: the helper runs its own clean checkout of `main` (the `helper_tree` volume, never the
+  development folder). While its `src/` differs from the VPS's it takes nothing; once its tasks end it checks out the
+  VPS's commit and restarts on it. Every task carries the hash of each repo file it names; a file the VPS changed
+  after its last commit makes the helper refuse the task, which then runs on the VPS.
+- **Bars**: from the PC's `data/bars`; a missing month comes from the VPS's cache, never from the broker.
+- **Back-off**: every 30 s the helper measures the other programs' load on the PC. Over 30% CPU, or under 4 GB RAM
+  free (not counting the helper's own), it takes no new task and keeps at most 2 worker processes; it is back to its
+  usual cores (`HELPER_CORES`, default 6) after 5 quiet minutes. A container on Docker Desktop can't see Windows'
+  programs, so **`scripts/pc_load.py`** (a Windows task at logon) writes the PC's CPU and free RAM to
+  `data/helper/load.json`; without it the helper measures Docker's VM.
+- **Full power**: the Research page's Full power buttons (1, 3, 6, 12 h) or `tradelab research full --for 3h`
+  (`--off` ends it): all the PC's cores, the back-off ignored. It is the PC's own setting (`data/helper/full.json`),
+  never sent through the lab-api.
+- **Time estimates**: each lane learns its seconds per year of data on each machine (`rates`, `rates_pc` in the
+  research status). The Cores card's headline, `results/LAB.md` (research queue) and `results/SINCE.md` say
+  "all done: X with the PC, Y VPS only"; each task's tooltip shows its VPS and PC time; the PC's cores show as
+  "PC 1", "PC 2" … on the Cores card. Shown only: nothing caps the queue.
+
+**The owner's steps** (once, after phase 3's link works):
+1. In the PC's `.env` set `COMPOSE_PROFILES=panel,helper` (`LAB_TOKEN` and `LAB_VPS_HOST` are there already; use the
+   VPS's Tailscale address 100.x.y.z if the container can't resolve the name). Push `.env`; the VPS needs nothing new.
+2. On the VPS: `docker compose up -d research` (it publishes the helper port on `LAB_LINK_HOST`).
+3. On the PC: `docker compose up -d --build helper`, and the load task (PowerShell, once):
+   `schtasks /Create /TN "TradeLab PC load" /SC ONLOGON /RL LIMITED /F /TR "pythonw C:\Users\Jacek\Stuff\Sprzety\TradeLab\scripts\pc_load.py"`,
+   then `schtasks /Run /TN "TradeLab PC load"`.
+4. Check: `docker compose logs --tail 20 helper` names the VPS and shows no link error;
+   `docker compose exec helper tradelab research full` prints the helper's mode and "link ok"; the panel's Cores card
+   shows PC cores while research runs.
 
 ## Checks from the cloud (phase 4)
 

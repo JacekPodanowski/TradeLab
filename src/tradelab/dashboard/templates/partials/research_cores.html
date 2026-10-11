@@ -8,9 +8,9 @@
   <div class="rc-scroll"><div class="rc-grid" style="--cores: {{ cores | length }}">
     {% for c in cores %}
     <div class="rc-col">
-      <div class="rc-h"><b>Core {{ c.n }}</b><span>{{ c.lane or "any lane" }}</span></div>
+      <div class="rc-h"><b>{{ c.name or ("Core " ~ c.n) }}</b><span>{{ "the PC helper" if c.pc else (c.lane or "any lane") }}</span></div>
       {% if c.now %}
-      <div class="rc-b now{{ ' help' if c.now.helping }}" title="{{ c.now.title }}">
+      <div class="rc-b now{{ ' help' if c.now.helping }}" title="{{ c.now.title }}{{ c.now_times }}">
         <span class="rc-tag">{{ ("helping " ~ c.now.lane) if c.now.helping else c.now.lane }}{% if not st.on %} · saving its place{% endif %}</span>
         <span class="rc-t">{{ c.now.title }}</span>
         {% if c.now.progress is not none %}<div class="meter"><i style="--p:{{ c.now.progress }}" data-glide data-key="{{ c.now.id }}" data-p="{{ c.now.progress }}" data-since="{{ c.now.started_at }}"{% if c.now.expect_s %} data-expect="{{ c.now.expect_s }}"{% endif %}{% if not st.on %} data-hold{% endif %}></i></div>
@@ -25,7 +25,7 @@
       {% else %}
       <div class="rc-b idle"><span class="rc-t">{{ "asleep" if not st.on else "free" }}</span></div>
       {% endif %}
-      {% for t in c.next %}<div class="rc-b next" title="{{ t.title }}"><span class="rc-t">{% if t.lane != c.lane %}<em class="rc-lane">{{ t.lane }}</em> {% endif %}{{ t.title }}</span></div>{% endfor %}
+      {% for t in c.next %}<div class="rc-b next" title="{{ t.title }}{{ t.times }}"><span class="rc-t">{% if t.lane != c.lane %}<em class="rc-lane">{{ t.lane }}</em> {% endif %}{{ t.title }}</span></div>{% endfor %}
     </div>
     {% endfor %}
   </div></div>

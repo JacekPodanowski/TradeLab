@@ -62,6 +62,11 @@ def make_cache_factory(root: Path, data: Path, env: Mapping[str, str] | None = N
     """Bars through the active Trader (GET /bars): the Trader holds the one broker token pair, the Lab never
     logs in to the broker itself (docs/BROKER.md -> Who logs in). None while no Trader is configured."""
     env = os.environ if env is None else env
+    if (env.get("TRADELAB_HELPER") or "").strip() == "1":    # the PC helper: a missing month comes from the VPS
+        def helper_factory():
+            from .remote import Link, RemoteBarSource
+            return BarCache(data / "bars", RemoteBarSource(Link.from_env(env), env.get("BROKER", "").strip() or "broker"))
+        return helper_factory
 
     def factory():
         from ..sync.lab import Lab
@@ -81,9 +86,10 @@ def _inline(n: int):
 class ResearchWorker:
     def __init__(self, root: Path | None = None, data: Path | None = None, backfill: Backfill | None = None,
                  check_s: float = 30.0, commit: bool = True, topup_on: bool = True, executor=None,
-                 cores: int | None = None, fn=None):
+                 cores: int | None = None, fn=None, remote=None):
         """`executor`: the workers' factory (scheduler.Processes in the service; tasks inline by default, as in the
-        tests); `fn`: the backtest the units run (None = the real one in each worker)."""
+        tests); `fn`: the backtest the units run (None = the real one in each worker); `remote`: the PC helper's hub
+        (None = one when remote.enabled(): LAB_MODE=vps with a LAB_TOKEN; False = none; or a Hub)."""
         self.root = root or repo_root()
         self.data = data or data_dir()
         self.backfill = backfill or Backfill(self.root, self.data, make_cache_factory(self.root, self.data), load_engine())
@@ -93,6 +99,8 @@ class ResearchWorker:
         self.executor = executor or _inline
         self.cores = cores
         self.fn = fn
+        self.remote = remote
+        self.hub = None
         self.sched = None
         self.topup_thread: threading.Thread | None = None
         self.ops_thread: threading.Thread | None = None
@@ -113,9 +121,21 @@ class ResearchWorker:
             from .scheduler import Scheduler
             self.res = resources.workers(self.root, self.data)
             n = self.cores or self.res["workers"]
-            self.sched = Scheduler(make(self.root, self.data, self.backfill, self.fn), n, self.executor)
-            self.sched.rates = {k: float(v) for k, v in ((read_status(self.data) or {}).get("rates") or {}).items()}
+            prev = read_status(self.data) or {}
+            hub = self.hub = self._hub(prev)
+            self.sched = Scheduler(make(self.root, self.data, self.backfill, self.fn), n, self.executor, remote=hub)
+            self.sched.rates = {k: float(v) for k, v in (prev.get("rates") or {}).items()}
+            self.sched.rates_pc = {k: float(v) for k, v in (prev.get("rates_pc") or {}).items()}
         return self.sched
+
+    def _hub(self, prev: dict):
+        """The PC helper's hub (research/remote.py) on the VPS with a LAB_TOKEN; its server starts in run_forever."""
+        from . import remote
+        if self.remote is False or (self.remote is None and not remote.enabled()):
+            return None
+        hub = self.remote if self.remote not in (None, True) else remote.Hub(self.root, self.data, remote.env_token())
+        hub.known_cores = int((prev.get("helper") or {}).get("known_cores") or 0)
+        return hub
 
     # ---------------- one check (every check_s) ----------------
     def tick(self, now: datetime | None = None) -> dict:
@@ -134,6 +154,8 @@ class ResearchWorker:
             self._knowledge(now)
             self._ops(st.on)
         sch = self.scheduler()
+        if self.hub is not None:                         # the commit the helper must check out follows HEAD
+            self.hub.refresh_code()
         sch.set_on(st.on)
         sch.step(now)
         return self._write_status(now)
@@ -302,6 +324,7 @@ class ResearchWorker:
                "waiting": {"evolver": e.waiting} if e is not None and e.waiting else {},
                "topup": {"last_run": tu.get("last_run"), "stale": sorted(tu.get("stale") or {})},
                "resources": {**self.res, "disk": self.disk},
+               "helper": self.hub.status() if self.hub is not None else None,   # the PC helper (research/remote.py)
                "updated_at": now.isoformat(timespec="seconds")}
         p = status_path(self.data)
         p.parent.mkdir(parents=True, exist_ok=True)
@@ -343,6 +366,12 @@ class ResearchWorker:
         sch = self.scheduler()
         log.info("research started: %d cores, lanes %s (checks every %ss)", len(sch.slots), ", ".join(sch.planners),
                  self.check_s)
+        if self.hub is not None:                         # the PC helper's door (docs/VPS.md -> One token)
+            from . import remote
+            try:
+                remote.serve(self.hub, "0.0.0.0", remote.PORT)   # published on LAB_LINK_HOST:LAB_HELPER_PORT
+            except Exception as e:                       # noqa: BLE001  the VPS's own cores go on without it
+                log.warning("helper link: not started: %s", e)
         next_check = 0.0
         while not self._exit.is_set():
             if time.monotonic() >= next_check:
@@ -355,9 +384,9 @@ class ResearchWorker:
                     break
                 if self.cores is None:                   # LAB_CORES / research.cores, or the RAM, changed the count
                     res = resources.workers(self.root, self.data)
-                    if res["workers"] != len(sch.slots):
+                    if res["workers"] != sch.local_n:   # the VPS's own workers (the helper's cores come and go)
                         log.info("research workers %d -> %d (%s): every task saves its place, the service restarts",
-                                 len(sch.slots), res["workers"], res["why"])
+                                 sch.local_n, res["workers"], res["why"])
                         break                            # Docker starts it again with the new number of workers
                 if self._new_commits():
                     sch.kick()
