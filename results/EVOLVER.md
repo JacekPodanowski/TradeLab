@@ -4,7 +4,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 
 - **waits:** no
 - **noise test:** C-0141 supertrend_ema200_trend@v2: path 97 of 100, 0 of 96 at least as good as its gain +0.061R a trade
-- **climbing:** C-0141/noise/N097 supertrend_ema200_trend@v2, stage base, e0, round 0, since 2026-10-11T14:25, 0 backtests (0 from backfill cells), 4 queued
+- **climbing:** C-0141/noise/N097 supertrend_ema200_trend@v2, stage variants, e0, round 1, since 2026-10-11T14:25, 4 backtests (0 from backfill cells), 20 queued
 
 ## Last search per family
 
