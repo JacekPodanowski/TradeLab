@@ -7,6 +7,7 @@
  "ichimoku_kijun_cross": "2026-10-09",
  "ichimoku_tk_cloud": "2026-10-09",
  "metals_january_long": "2026-10-10",
+ "nas100_macd_session": "2026-10-11",
  "nas100_midday_long": "2026-10-09",
  "nas100_monday_ny_long": "2026-10-09",
  "nas100_orb30_break": "2026-10-09",
@@ -17,7 +18,5 @@
  "santa_claus_index_long": "2026-10-10",
  "tsmom_12m": "2026-10-10",
  "xagusd_h1_ema_cross": "2026-10-10",
- "xauusd_asia_drift": "2026-10-09",
- "xtiusd_ma_cross_long": "2026-10-10",
- "xtiusd_seasonal_driving_long": "2026-10-10"
+ "xauusd_asia_drift": "2026-10-09"
 }

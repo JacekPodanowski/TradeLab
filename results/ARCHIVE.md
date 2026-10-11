@@ -3,9 +3,12 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- nothing
+- strategy **us500_ema_adx_trend**: 3Y -0.078R/tr on 184 (not above +0.02: no edge now), 10Y -118.6R (-0.19R/tr) on 633: none overall
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
+- strategy: 2026-10-11 · **xtiusd_seasonal_driving_long** · 10Y +0.40R/tr ±1.12 on 17 trades: about 2 trades a year, can never reach 100, interval spans 0 (untestable)
+- strategy: 2026-10-11 · **xtiusd_ma_cross_long** · 10Y -0.03R/tr on 12 trades: about 1 trade a year, can never reach 100; the source itself shows no edge vs buy and hold
+- strategy: 2026-10-11 · **us500_ema_adx_trend** · 3Y -0.078R/tr on 184 (not above +0.02: no edge now), 10Y -118.6R (-0.19R/tr) on 633: none overall
 - strategy: 2026-10-11 · **eighty_twenty_bar** · 3Y -0.13R/tr ±0.06 on 352: loses now, the interval is below 0
 - strategy: 2026-10-10 · **xtiusd_session_open_momentum** · 3Y -0.18R/tr ±0.03 on 2305: loses now, the interval is below 0
 - strategy: 2026-10-10 · **xauusd_xagusd_ema_rsi** · 3Y +0.013R/tr on 360 (not above +0.02: no edge now), 10Y -160.8R (-0.14R/tr) on 1169: none overall
@@ -56,6 +59,10 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-10-03 · **intraday_momentum** · 3Y -0.08R/tr ±0.04 on 1599 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02)
 - strategy: 2026-10-03 · **ema_pullback** · 3Y -0.10R/tr ±0.02 on 9612 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02)
 - strategy: 2026-10-03 · **donchian_trend** · 3Y -0.05R/tr ±0.04 on 4683 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02)
+- formation: 2026-10-11 · **pwh_pwl_sweep_reversal_eurusd_wide** · wide copy: excess +0.07R, q 0.35 on 1003 events; -0.03R as a trade after costs on 1773
+- formation: 2026-10-11 · **nas100_turn_of_month_wide** · retest of K-indices-003: excess +0.07R, q 0.556 on 216 events; +0.03R as a trade on 218, interval spans 0
+- formation: 2026-10-11 · **island_reversal_top_wide** · 21 events (wide copy, nothing left to widen), interval spans 0: cannot reach 100
+- formation: 2026-10-11 · **cp_broadening_top_wide** · wide copy: excess +0.07R, q 0.72 on 222 events; -0.10R as a trade after costs on 229
 - formation: 2026-10-10 · **xauusd_stoch_extreme_reversion_wide** · rejected; 15,854 events; excess -0.00 R; as a trade -0.18R after costs on 25,864
 - formation: 2026-10-10 · **xauusd_stoch_extreme_reversion** · superseded by xauusd_stoch_extreme_reversion_wide (the same claim on more data: rejected); 255 events; excess +0.03 R; as a trade -0.05R after costs on 389
 - formation: 2026-10-10 · **xauusd_hour_0500_drift** · rejected; 2,580 events; excess +0.00 R; as a trade -0.07R after costs on 2,580
@@ -193,8 +200,6 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy **metals_january_long**: v1: 23 trades over 10Y (under 100): untestable, the rules are too narrow
 - strategy **santa_claus_index_long**: v1: 30 trades over 10Y (under 100): untestable, the rules are too narrow
 - strategy **xagusd_h1_ema_cross**: v1: 16 trades over 10Y (under 100): untestable, the rules are too narrow
-- strategy **xtiusd_ma_cross_long**: v1: 12 trades over 10Y (under 100): untestable, the rules are too narrow
-- strategy **xtiusd_seasonal_driving_long**: v1: 17 trades over 10Y (under 100): untestable, the rules are too narrow
 
 ## The rule says archive, but left (pinned, `# iterating`, or trading on the demo: the owner decides)
 - nothing
@@ -208,6 +213,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - **ichimoku_kijun_cross**: 3Y +0.038R/tr on 405 works now, but 10Y -8.0R (-0.01R/tr) on 1374: a new regime, or luck? (with the Inventor since 2026-10-09)
 - **ichimoku_tk_cloud**: 3Y +0.159R/tr on 1451 works now, but 10Y -97.3R (-0.02R/tr) on 4506: a new regime, or luck? (with the Inventor since 2026-10-09)
 - **metals_january_long**: 10Y done with 23 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-10)
+- **nas100_macd_session**: 3Y +0.050R/tr on 361 works now, but 10Y -34.5R (-0.03R/tr) on 1180: a new regime, or luck? (with the Inventor since 2026-10-11)
 - **nas100_midday_long**: 3Y +0.034R/tr on 1541 works now, but 10Y -18.2R (-0.00R/tr) on 5144: a new regime, or luck? (with the Inventor since 2026-10-09)
 - **nas100_monday_ny_long**: 3Y +0.289R/tr on 310 works now, but 10Y -78.7R (-0.08R/tr) on 1022: a new regime, or luck? (with the Inventor since 2026-10-09)
 - **nas100_orb30_break**: 3Y +0.051R/tr on 694 works now, but 10Y -62.4R (-0.03R/tr) on 2276: a new regime, or luck? (with the Inventor since 2026-10-09)
@@ -219,11 +225,6 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - **tsmom_12m**: 3Y +0.063R/tr on 207 works now, but 10Y -7.9R (-0.01R/tr) on 677: a new regime, or luck? (with the Inventor since 2026-10-10)
 - **xagusd_h1_ema_cross**: 10Y done with 16 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-10)
 - **xauusd_asia_drift**: 3Y +0.044R/tr on 771 works now, but 10Y -105.8R (-0.04R/tr) on 2576: a new regime, or luck? (with the Inventor since 2026-10-09)
-- **xtiusd_ma_cross_long**: 10Y done with 12 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-10)
-- **xtiusd_seasonal_driving_long**: 10Y done with 17 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-10)
 
 ## Formations inconclusive on the full period (a strategy test, or archive)
-- **cp_broadening_top_wide**: inconclusive: excess +0.07 R, q 0.719; as a trade -0.10R after costs on 229
-- **nas100_turn_of_month_wide**: inconclusive: excess +0.07 R, q 0.556; as a trade +0.03R after costs on 218
-- **pwh_pwl_sweep_reversal_eurusd_wide**: inconclusive: excess +0.07 R, q 0.348; as a trade -0.03R after costs on 1773
 - **trend_crash_rebound_wide**: inconclusive: excess -0.00 R, q 0.997; as a trade +0.05R after costs on 337

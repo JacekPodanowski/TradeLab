@@ -1,0 +1,120 @@
+# Harvested from tv-eurusd-gbpusd-h4-d1-strategy-scripts#1 by the free research agents (2026-10-11); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: bb_rsi_mean_reversion_h4
+  version: 1
+  name: Bollinger + RSI Mean Reversion on H4
+  author: webharvester
+  created: '2026-10-11'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: EURUSD, GBPUSD. H4 mean reversion. Sell when the previous bar closed above the upper Bollinger
+    Band (20, 2.0) and the current bar closes back inside while RSI(8) was at or above 70 on the overextension bar; buy the
+    mirror below the lower band with RSI at or below 30. Stop 75 pips, target 150 pips. Source: MQL5 Market product 172957,
+    BB RSI Mean Reversion Pro.
+
+    '
+  tags:
+  - mean-reversion
+  - bands
+  - h4
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: tv-eurusd-gbpusd-h4-d1-strategy-scripts#1
+market:
+  symbols:
+  - EURUSD
+  - GBPUSD
+  timeframes:
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: true
+  max_hold: 48h
+params:
+  bb_period: 20
+  bb_dev: 2.0
+  rsi_period: 8
+  rsi_high: 70
+  rsi_low: 30
+  sl_pips: 75
+  tp_pips: 150
+indicators:
+  bb:
+    fn: bbands
+    length: $bb_period
+    mult: $bb_dev
+  rsi:
+    fn: rsi
+    length: $rsi_period
+open:
+  long:
+    trigger: close[1] < bb.lower[1] and close > bb.lower and rsi[1] < $rsi_low
+    order:
+      type: market
+  short:
+    trigger: close[1] > bb.upper[1] and close < bb.upper and rsi[1] > $rsi_high
+    order:
+      type: market
+  max_per_day: 2
+  one_position: true
+close:
+  stop_loss:
+    pips: $sl_pips
+  target:
+    pips: $tp_pips
+evolution:
+  tune:
+    bb_period:
+      role: entry
+      min: 14
+      max: 30
+      step: 2
+    bb_dev:
+      role: entry
+      min: 1.5
+      max: 2.5
+      step: 0.25
+    rsi_period:
+      role: entry
+      min: 5
+      max: 14
+      step: 1
+    rsi_high:
+      role: filter
+      min: 65
+      max: 75
+      step: 5
+    rsi_low:
+      role: filter
+      min: 25
+      max: 35
+      step: 5
+    sl_pips:
+      role: stop
+      min: 50
+      max: 100
+      step: 10
+    tp_pips:
+      role: target
+      min: 100
+      max: 200
+      step: 25
+  constraints:
+  - tp_pips >= sl_pips
+risk:
+  size: default

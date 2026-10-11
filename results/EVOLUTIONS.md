@@ -2,6 +2,24 @@
 
 The evolver's climb (T-69, docs/EVOLUTION.md §4): from a family's best version, every round tries each tune param one step down and up and each optional filter on or off on **train**, keeps the steps better than the current best (total and R a trade higher, 80-125% of its trades, the gain >= 1 standard error, >= 60% of the years), combines them, and the round's best is evolution e<k>. **Check** (the last 36 months before the holdout) is read once, after the chain: the pick is the latest evolution at least the base's total and R a trade there, on >= 100 trades. Hints = how far the round's starting trades went (MFE, from the backtest's own record): the why of a change, never its judge.
 
+## bb_rsi_mean_reversion_h4: C-0177 from bb_rsi_mean_reversion_h4@v1 · 2026-10-11 · **nothing**
+
+no evolution: no step better on train, at full and half steps. Qualified by 10Y +3.2R on 1302; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 54 backtests (2 from backfill cells), 0.01 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | - | -15.2R (-0.016R/tr, 931) | - | 14 | 0 | losers at +1R first 8%, winners' MFE 0.97R, TP 0%, stops back +1R 22% | no |
+| 2 (½ step) | e1 | - | -15.2R (-0.016R/tr, 931) | - | 12 | 0 | losers at +1R first 8%, winners' MFE 0.97R, TP 0%, stops back +1R 22% | no |
+
+## nas100_macd_session: C-0176 from nas100_macd_session@v1 · 2026-10-11 · **nothing**
+
+no evolution: no step better on train, at full and half steps. Qualified by 3Y +17.9R on 361, 5Y +46.3R on 599; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 18 backtests (0 from backfill cells), 0.01 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | - | -51.7R (-0.063R/tr, 819) | - | 10 | 0 | losers at +1R first 4%, winners' MFE 1.19R, TP 37%, stops back +1R 25% | no |
+| 2 (½ step) | e1 | - | -51.7R (-0.063R/tr, 819) | - | 6 | 0 | losers at +1R first 4%, winners' MFE 1.19R, TP 37%, stops back +1R 25% | no |
+
 ## xauusd_asia_drift: C-0175 from xauusd_asia_drift@v1 · 2026-10-11 · **nothing**
 
 no evolution: no step better on train, at full and half steps. Qualified by 3Y +34.1R on 771, 5Y +6.6R on 1286; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 7 backtests (0 from backfill cells), 0.0 h.

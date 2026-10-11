@@ -1,0 +1,127 @@
+# Harvested from tv-nas100-us500-h1-h4-strategy-scripts#2 by the free research agents (2026-10-11); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: us500_ema_adx_trend
+  version: 1
+  name: US500 H1 EMA(20/50) Crossover with ADX Gate and ATR Exits
+  author: webharvester
+  created: '2026-10-11'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: US500. Long when EMA(20) crosses above EMA(50) and the bar closes above both; short on
+    the mirror. ADX(14) must be >= 20 to filter sideways chop. Stop is 1.5 x ATR(14) from the fill, target 2.5 x ATR, and
+    a 1 x ATR trailing stop activates once the trade is 1 x ATR in profit. One position at a time. Source is a published MQL5
+    EA (pineify.app); it reports 2020-2025 win rate 54.1%, max drawdown 20.3%, Sharpe 1.17, but gives no trade count and no
+    commission setting, so its headline is unverified.
+
+    '
+  tags:
+  - trend
+  - ema
+  - adx
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: tv-nas100-us500-h1-h4-strategy-scripts#2
+market:
+  symbols:
+  - US500
+  timeframes:
+  - H1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 72h
+params:
+  ema_fast: 20
+  ema_slow: 50
+  adx_len: 14
+  adx_min: 20
+  atr_len: 14
+  sl_atr: 1.5
+  tp_atr: 2.5
+  trail_atr: 1.0
+  trail_activate_r: 0.667
+indicators:
+  ema_f:
+    fn: ema
+    length: $ema_fast
+  ema_s:
+    fn: ema
+    length: $ema_slow
+  adx:
+    fn: adx
+    length: $adx_len
+  atr:
+    fn: atr
+    length: $atr_len
+filters:
+- name: trending
+  when: adx.adx > $adx_min
+open:
+  long:
+    trigger: cross_above(ema_f, ema_s) and close > ema_f and close > ema_s
+    order:
+      type: market
+  short:
+    trigger: cross_below(ema_f, ema_s) and close < ema_f and close < ema_s
+    order:
+      type: market
+  max_per_day: 4
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    atr: $tp_atr
+  trailing:
+    type: atr
+    mult: $trail_atr
+    activate_r: $trail_activate_r
+evolution:
+  tune:
+    ema_fast:
+      role: entry
+      choices:
+      - 10
+      - 20
+      - 30
+    ema_slow:
+      role: entry
+      choices:
+      - 40
+      - 50
+      - 100
+    adx_min:
+      role: filter
+      min: 14
+      max: 26
+      step: 3
+    sl_atr:
+      role: stop
+      min: 1.0
+      max: 2.5
+      step: 0.25
+    tp_atr:
+      role: target
+      min: 1.5
+      max: 3.5
+      step: 0.5
+    trail_atr:
+      role: exit
+      min: 0.5
+      max: 2.0
+      step: 0.5
+risk:
+  size: default
