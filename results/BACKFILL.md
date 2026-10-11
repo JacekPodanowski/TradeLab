@@ -1,5 +1,5 @@
-# BACKFILL  2026-10-11 22:40 UTC
-cells 584: done 584
+# BACKFILL  2026-10-11 22:55 UTC
+cells 572: done 572
 engine: ready
 read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge shows only when the interval stays above 0; ! = data warning (below); 5Y/10Y run first where 3Y is promising or 1Y or 3Y is positive, the other tracks last in the Lab's free time (held = waiting for 3Y, or for its symbol's history to finish downloading); stale = done under an older cost model, running again under costs v3
 
@@ -12,9 +12,9 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | crypto_donchian_trend@v2 | +5.8R 19tr (+0.30R/tr ±0.81) n<100 | +26.7R 50tr (+0.53R/tr ±0.62) n<100 | +40.4R 75tr (+0.54R/tr ±0.48) n<100 | +67.8R 126tr (+0.54R/tr ±0.39) ! |
 | crypto_donchian_trend@v3 | -1.5R 24tr (-0.06R/tr ±0.76) n<100 | +15.1R 67tr (+0.22R/tr ±0.53) n<100 | +25.9R 106tr (+0.24R/tr ±0.42) | +31.1R 174tr (+0.18R/tr ±0.34) ! |
 | ema200_adx_gold_cross@v1 | +5.4R 262tr (+0.02R/tr ±0.20) | +100.5R 782tr (+0.13R/tr ±0.12) | +62.2R 1259tr (+0.05R/tr ±0.09) | -155.8R 2515tr (-0.06R/tr ±0.06) |
-| eu_open_index_long@v1 | -48.5R 1030tr (-0.05R/tr ±0.02) | -215.8R 3090tr (-0.07R/tr ±0.01) | -347.3R 5162tr (-0.07R/tr ±0.01) | -1100.1R 10294tr (-0.11R/tr ±0.01) |
 | fx_ema_cross_daily_trend@v1 | +0.6R 106tr (+0.01R/tr ±0.26) | +13.0R 319tr (+0.04R/tr ±0.14) | +20.3R 446tr (+0.05R/tr ±0.11) | -18.6R 981tr (-0.02R/tr ±0.07) |
 | ger40_orb@v1 | +30.4R 164tr (+0.19R/tr ±0.32) | +15.9R 472tr (+0.03R/tr ±0.17) | -16.4R 785tr (-0.02R/tr ±0.13) | -34.1R 1522tr (-0.02R/tr ±0.09) |
+| gold_pullback_window@v1 | +52.2R 440tr (+0.12R/tr ±0.17) | +96.8R 1379tr (+0.07R/tr ±0.10) | -87.7R 2335tr (-0.04R/tr ±0.07) | -596.4R 4725tr (-0.13R/tr ±0.05) |
 | golden_master@v1 | +1.0R 44tr (+0.02R/tr ±0.39) n<100 | +43.0R 141tr (+0.31R/tr ±0.24) | +47.4R 228tr (+0.21R/tr ±0.18) | +26.3R 429tr (+0.06R/tr ±0.13) |
 | golden_master@v2 | +1.0R 44tr (+0.02R/tr ±0.39) n<100 | +36.4R 133tr (+0.27R/tr ±0.24) | +49.4R 195tr (+0.25R/tr ±0.20) | +38.1R 369tr (+0.10R/tr ±0.14) |
 | golden_master@v3 | +4.3R 33tr (+0.13R/tr ±0.45) n<100 | +20.3R 85tr (+0.24R/tr ±0.29) n<100 | +21.0R 144tr (+0.15R/tr ±0.22) | -1.8R 286tr (-0.01R/tr ±0.15) |
