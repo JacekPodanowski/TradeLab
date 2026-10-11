@@ -1,8 +1,8 @@
 # Research: the WebHarvester's free agents
 
 Web research runs on **OpenCode's free models**, not on our Claude quota (owner, 2026-10-02/03). The Lab
-runs the agents by itself; the Manager sets the topics (the Inventor adds its questions, `for: inventor`) and
-reviews the results. Nobody launches a
+runs the agents by itself; the Manager and the Keeper (KEEPER.md, twice a day: topics chosen from PLAN.md) set the
+topics (the Inventor adds its questions, `for: inventor`) and the Manager reviews the results. Nobody launches a
 research agent by hand any more (the Researcher subagent is retired).
 
 ## The pieces

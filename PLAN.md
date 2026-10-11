@@ -2,8 +2,9 @@
 
 The Inventor's file (INVENTOR.md, owner 2026-10-06): where the app is going, what is being invented, researched
 and built, and what waits for the Lab. The Manager writes only its Last runs line, Waiting for the Lab, the
-Research plan and For the Inventor; the Developer (DEVELOPER.md) its Last runs line and its taken or finished
-items in For the Developer. **At most 200 lines** (owner, 2026-10-07): a dead or finished item leaves as
+Research plan and For the Inventor; the Keeper (KEEPER.md) its Last runs line, Research plan → Sent, the arrived
+lines of Waiting for the Lab and For the Manager; the Developer (DEVELOPER.md) its Last runs line and its taken or
+finished items in For the Developer. **At most 200 lines** (owner, 2026-10-07): a dead or finished item leaves as
 one line in Done; a handoff is at most 3 lines.
 
 **Goal:** strategies that make the most profit after costs, proven on our data (knowledge/README.md: Proven).
@@ -120,7 +121,7 @@ marked `works:`. A family still being worked on has `# iterating: <why>` on its 
 
 ## Research plan
 
-The Manager keeps the free agents' topics full (MANAGER.md task 5); the Inventor's own questions (`for: inventor`)
+The Manager and the Keeper keep the free agents' topics full (MANAGER.md task 5, KEEPER.md task 3: topics chosen from this plan's directions and builds); the Inventor's own questions (`for: inventor`)
 go on top; the owner's (`for: owner`) are saved in TODO.md → For you.
 - **Now (2026-10-07):** pepperstone-vs-ic-markets (for the owner), the strategy databases (TradingView, MQL5,
   cTrader, ProRealCode, QuantConnect), economics publications for effects with a reason and a size; with nothing
