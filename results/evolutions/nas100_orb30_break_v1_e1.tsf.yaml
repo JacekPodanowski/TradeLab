@@ -1,4 +1,4 @@
-# Evolution e1 of nas100_orb30_break@v1 (C-0147): for reading only, never loaded, backfilled or traded.
+# Evolution e1 of nas100_orb30_break@v1 (C-0169): for reading only, never loaded, backfilled or traded.
 # The chain's version, if any, is in strategies/nas100_orb30_break/; results/EVOLUTIONS.md.
 tsf: '1.0'
 meta:
@@ -6,7 +6,7 @@ meta:
   version: 1e1
   name: NAS100 30-minute opening range break, stop at the range middle
   author: manager
-  created: 2026-10-09
+  created: 2026-10-11
   scope: {type: general}
   description: '[GENERAL] Works on: NAS100. index_orb''s opening-order-imbalance edge (+0.15R a trade, 1,687 trades
     on 10 years after costs, results/BACKFILL.md), rebuilt to survive real fills. The cost stress jobs show index_orb
@@ -24,11 +24,11 @@ meta:
   lineage:
     parent: nas100_orb30_break@v1
     origin: evolver
-    created: 2026-10-09T20:03Z
+    created: 2026-10-11T19:25Z
     changes:
     - {path: evolution.optional_filters.with_prev_day_l, from: 'off', to: 'on'}
     evidence:
-      chain: C-0147
+      chain: C-0169
       evolution: 1
       why: 'the climb (T-69): each step better than the one before on train (decide.climb_better), the pick at least
         the base''s total and R a trade on check (decide.climb_check)'

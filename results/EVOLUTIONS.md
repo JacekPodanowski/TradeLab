@@ -2,6 +2,153 @@
 
 The evolver's climb (T-69, docs/EVOLUTION.md §4): from a family's best version, every round tries each tune param one step down and up and each optional filter on or off on **train**, keeps the steps better than the current best (total and R a trade higher, 80-125% of its trades, the gain >= 1 standard error, >= 60% of the years), combines them, and the round's best is evolution e<k>. **Check** (the last 36 months before the holdout) is read once, after the chain: the pick is the latest evolution at least the base's total and R a trade there, on >= 100 trades. Hints = how far the round's starting trades went (MFE, from the backtest's own record): the why of a change, never its judge.
 
+## xauusd_asia_drift: C-0175 from xauusd_asia_drift@v1 · 2026-10-11 · **nothing**
+
+no evolution: no step better on train, at full and half steps. Qualified by 3Y +34.1R on 771, 5Y +6.6R on 1286; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 7 backtests (0 from backfill cells), 0.0 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | - | -139.9R (-0.077R/tr, 1805) | - | 3 | 0 | - | no |
+| 2 (½ step) | e1 | - | -139.9R (-0.077R/tr, 1805) | - | 2 | 0 | - | no |
+
+## fx_ema_cross_daily_trend: C-0174 from fx_ema_cross_daily_trend@v1 · 2026-10-11 · **nothing**
+
+no evolution: no step better on train, at full and half steps. Qualified by 3Y +13.0R on 319, 5Y +20.3R on 446; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 20 backtests (0 from backfill cells), 0.0 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | - | -31.5R (-0.048R/tr, 662) | - | 5 | 0 | - | no |
+| 2 (½ step) | e1 | - | -31.5R (-0.048R/tr, 662) | - | 4 | 0 | - | no |
+
+## tsmom_12m: C-0173 from tsmom_12m@v1 · 2026-10-11 · **nothing**
+
+no evolution: no step better on train, at full and half steps. Qualified by 3Y +13.1R on 207, 5Y +27.2R on 348; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 49 backtests (7 from backfill cells), 0.02 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | - | -22.8R (-0.049R/tr, 464) | - | 3 | 0 | - | no |
+| 2 (½ step) | e1 | - | -22.8R (-0.049R/tr, 464) | - | 2 | 0 | - | no |
+
+## rsi_trend_pullback: C-0172 from rsi_trend_pullback@v1 · 2026-10-11 · **nothing**
+
+no evolution: no step better on train, at full and half steps. Qualified by 3Y +64.0R on 1517, 5Y +45.5R on 2386; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 168 backtests (4 from backfill cells), 0.09 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | - | -221.7R (-0.069R/tr, 3198) | - | 7 | 0 | losers at +1R first 26%, winners' MFE 2.94R, TP 0%, stops back +1R 36% | no |
+| 2 (½ step) | e1 | - | -221.7R (-0.069R/tr, 3198) | - | 6 | 0 | losers at +1R first 26%, winners' MFE 2.94R, TP 0%, stops back +1R 36% | no |
+
+## nas100_midday_long: C-0171 from nas100_midday_long@v1 · 2026-10-11 · **nothing**
+
+no evolution: no step better on train, at full and half steps. Qualified by 3Y +51.7R on 1541, 5Y +45.8R on 2574; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 10 backtests (0 from backfill cells), 0.0 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | - | -70.0R (-0.019R/tr, 3603) | - | 2 | 0 | losers at +1R first 1%, winners' MFE 0.62R, TP 0%, stops back +1R 10% | no |
+| 2 (½ step) | e1 | - | -70.0R (-0.019R/tr, 3603) | - | 2 | 0 | losers at +1R first 1%, winners' MFE 0.62R, TP 0%, stops back +1R 10% | no |
+
+## ema200_adx_gold_cross: C-0170 from ema200_adx_gold_cross@v1 · 2026-10-11 · **nothing**
+
+no evolution: no step better on train, at full and half steps. Qualified by 3Y +100.5R on 782, 5Y +62.2R on 1259; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 50 backtests (0 from backfill cells), 0.0 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | - | -252.8R (-0.146R/tr, 1732) | - | 15 | 0 | losers at +1R first 32%, winners' MFE 3.84R, TP 12%, stops back +1R 43% | no |
+| 2 (½ step) | e1 | - | -252.8R (-0.146R/tr, 1732) | - | 8 | 0 | losers at +1R first 32%, winners' MFE 3.84R, TP 12%, stops back +1R 43% | no |
+
+## nas100_orb30_break: C-0169 from nas100_orb30_break@v1 · 2026-10-11 · **nothing**
+
+no evolution holds on check: at least the base's total and R a trade there. Qualified by 3Y +35.3R on 694, 5Y +71.5R on 1155; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 27 backtests (0 from backfill cells), 0.0 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | +with_prev_day_l | -97.6R (-0.062R/tr, 1582) | -63.8R (-0.045R/tr, 1428) | 9 | 1 | - | yes |
+| 2 | e2 | - | -63.8R (-0.045R/tr, 1428) | - | 9 | 0 | losers at +1R first 14%, winners' MFE 1.84R, TP 23%, stops back +1R 21% | no |
+| 3 (½ step) | e2 | - | -63.8R (-0.045R/tr, 1428) | - | 2 | 0 | losers at +1R first 14%, winners' MFE 1.84R, TP 23%, stops back +1R 21% | no |
+
+Check (base: +35.3R (+0.051R/tr, 694)):
+
+- e1 (+with_prev_day_l): train -63.8R (-0.045R/tr, 1428), check +9.2R (+0.015R/tr, 617): check total +35.3→+9.2R, R/trade +0.051→+0.015: below the base
+
+## orb_dynamic_range: C-0168 from orb_dynamic_range@v1 · 2026-10-11 · **nothing**
+
+no evolution: no step better on train, at full and half steps. Qualified by 3Y +60.0R on 1525, 5Y +122.8R on 2543; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 22 backtests (0 from backfill cells), 0.0 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | - | -287.2R (-0.082R/tr, 3522) | - | 4 | 0 | losers at +1R first 14%, winners' MFE 1.84R, TP 25%, stops back +1R 19% | no |
+| 2 (½ step) | e1 | - | -287.2R (-0.082R/tr, 3522) | - | 4 | 0 | losers at +1R first 14%, winners' MFE 1.84R, TP 25%, stops back +1R 19% | no |
+
+## nas100_monday_ny_long: C-0167 from nas100_monday_ny_long@v1 · 2026-10-11 · **nothing**
+
+no evolution: no step better on train, at full and half steps. Qualified by 3Y +89.6R on 310, 5Y +134.2R on 514; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 12 backtests (2 from backfill cells), 0.01 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | - | -168.3R (-0.236R/tr, 712) | - | 2 | 0 | losers at +1R first 23%, winners' MFE 4.85R, TP 0%, stops back +1R 36% | no |
+| 2 (½ step) | e1 | - | -168.3R (-0.236R/tr, 712) | - | 2 | 0 | losers at +1R first 23%, winners' MFE 4.85R, TP 0%, stops back +1R 36% | no |
+
+## opening_range_breakout: C-0166 from opening_range_breakout@v1 · 2026-10-11 · **nothing**
+
+no evolution: no step better on train, at full and half steps. Qualified by 3Y +94.2R on 4594, 5Y +530.1R on 7651; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 14 backtests (0 from backfill cells), 0.0 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | - | -822.4R (-0.077R/tr, 10685) | - | 3 | 0 | losers at +1R first 22%, winners' MFE 2.85R, TP 0%, stops back +1R 27% | no |
+| 2 (½ step) | e1 | - | -822.4R (-0.077R/tr, 10685) | - | 3 | 0 | losers at +1R first 22%, winners' MFE 2.85R, TP 0%, stops back +1R 27% | no |
+
+## w52wh_long: C-0165 from w52wh_long@v1 · 2026-10-11 · **nothing**
+
+no evolution: no step better on train, at full and half steps. Qualified by 10Y +18.9R on 227; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 39 backtests (0 from backfill cells), 0.0 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | - | +5.8R (+0.047R/tr, 124) | - | 6 | 0 | losers at +1R first 7%, winners' MFE 0.81R, TP 0%, stops back +1R 18% | no |
+| 2 (½ step) | e1 | - | +5.8R (+0.047R/tr, 124) | - | 6 | 0 | losers at +1R first 7%, winners' MFE 0.81R, TP 0%, stops back +1R 18% | no |
+
+## golden_master: C-0164 from golden_master@v1 · 2026-10-11 · **nothing**
+
+no evolution: no step better on train, at full and half steps. Qualified by 10Y +26.3R on 429; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 18 backtests (0 from backfill cells), 0.0 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | - | -15.9R (-0.055R/tr, 288) | - | 8 | 0 | losers at +1R first 24%, winners' MFE 2.85R, TP 22%, stops back +1R 38% | no |
+| 2 (½ step) | e1 | - | -15.9R (-0.055R/tr, 288) | - | 6 | 0 | losers at +1R first 24%, winners' MFE 2.85R, TP 22%, stops back +1R 38% | no |
+
+## xauusd_h4_breakout_ema: C-0163 from xauusd_h4_breakout_ema@v1 · 2026-10-11 · **nothing**
+
+no evolution: no step better on train, at full and half steps. Qualified by 10Y +32.6R on 325; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 12 backtests (0 from backfill cells), 0.01 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | - | -10.1R (-0.048R/tr, 211) | - | 7 | 0 | losers at +1R first 26%, winners' MFE 1.98R, TP 32%, stops back +1R 28% | no |
+| 2 (½ step) | e1 | - | -10.1R (-0.048R/tr, 211) | - | 4 | 0 | losers at +1R first 26%, winners' MFE 1.98R, TP 32%, stops back +1R 28% | no |
+
+## xauusd_h4_donchian: C-0162 from xauusd_h4_donchian@v1 · 2026-10-11 · **nothing**
+
+no evolution: no step better on train, at full and half steps. Qualified by 10Y +40.7R on 291; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 14 backtests (0 from backfill cells), 0.0 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | - | -10.8R (-0.058R/tr, 188) | - | 9 | 0 | losers at +1R first 29%, winners' MFE 1.98R, TP 35%, stops back +1R 30% | no |
+| 2 (½ step) | e1 | - | -10.8R (-0.058R/tr, 188) | - | 4 | 0 | losers at +1R first 29%, winners' MFE 1.98R, TP 35%, stops back +1R 30% | no |
+
+## crypto_donchian_trend: C-0161 from crypto_donchian_trend@v1 · 2026-10-11 · **refused**
+
+the base on train: 75 trades < 100. Qualified by 10Y +73.7R on 119; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: -; 2 backtests (0 from backfill cells), 0.0 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+
+## index_orb: C-0160 from index_orb@v2 · 2026-10-11 · **nothing**
+
+no evolution: no step better on train, at full and half steps. Qualified by 10Y +259.9R on 1676; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 12 backtests (0 from backfill cells), 0.0 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | - | +194.0R (+0.166R/tr, 1168) | - | 9 | 0 | - | no |
+| 2 (½ step) | e1 | - | +194.0R (+0.166R/tr, 1168) | - | 2 | 0 | - | no |
+
 ## xauusd_h4_donchian: C-0159 from xauusd_h4_donchian@v4 · 2026-10-11 · **nothing**
 
 no evolution: no step better on train, at full and half steps. Qualified by 10Y +40.7R on 291; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 18 backtests (0 from backfill cells), 0.04 h.

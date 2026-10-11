@@ -13,9 +13,9 @@ Research queue: empty: the cores are free.
 - formation verdicts: 1 new or moved → results/formations/INDEX.md:
   - quarter_hour_boundary_reversal: needs_more_data (its worker died 3 times (out of memory?): too big for this machine's research memory (LAB_)
 - job answers: 26 new → results/jobs/<name>.md: auto-placebo-golden_master-v1, auto-placebo-golden_master-v2, auto-placebo-index_orb-v2 …
-- evolver: 4 search(es) → results/EVOLVER.md: 3 kept, 1 refused, 0 error(s)
-  - golden_master: nothing (no evolution: no step better on train, at full and half steps)
-  - tsmom_12m: nothing (no evolution: no step better on train, at full and half steps)
+- evolver: 16 search(es) → results/EVOLVER.md: 15 kept, 1 refused, 0 error(s)
+  - ema200_adx_gold_cross: nothing (no evolution: no step better on train, at full and half steps)
+  - fx_ema_cross_daily_trend: nothing (no evolution: no step better on train, at full and half steps)
 - drafts from the free agents → research/intake.jsonl: 22 archived, 1 duplicate, 27 imported, 2 invalid
   - williams_vix_fix_capitulation: duplicate (dropped before: the same claim as atr_spike_mean_reversion (fear spike then boun)
 - archived: 24 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
@@ -41,8 +41,9 @@ Decisions left for the Manager:
   - xauusd_h4_donchian@v4 (new): 3Y +0.51R/tr ±0.24 on 103 · 5Y +0.32R/tr ±0.19 on 156 · 10Y +0.14R/tr ±0.14 on 291
   - … 2 more
 - job answers: 10 new → results/jobs/<name>.md: auto-placebo-golden_master-v2, auto-placebo-index_orb-v3, auto-placebo-supertrend_ema200_trend-v6 …
-- evolver: 1 search(es) → results/EVOLVER.md: 1 kept, 0 refused, 0 error(s)
-  - xauusd_h4_donchian: nothing (no evolution: no step better on train, at full and half steps)
+- evolver: 16 search(es) → results/EVOLVER.md: 15 kept, 1 refused, 0 error(s)
+  - ema200_adx_gold_cross: nothing (no evolution: no step better on train, at full and half steps)
+  - fx_ema_cross_daily_trend: nothing (no evolution: no step better on train, at full and half steps)
 - version switches and improvements → control/portfolio.yaml, knowledge/compendium.md: 5
   - index_orb: pin ['v2'], prune ['v1', 'v3'] (was ['v2'], ['v1'])
   - tsmom_12m: pin -, prune ['v2', 'v3'] (was -, ['v2'])
