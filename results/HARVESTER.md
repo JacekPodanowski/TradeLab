@@ -13,11 +13,11 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `mql5-usdjpy-audusd-usdcad-h1-h4-rules` | result in research/inbox/free/mql5-usdjpy-audusd-usdcad-h1-h4-rules.md (2026-10-11) · 21 searches of about 10 |
 | `weekly-monthly-trend-rotation-indices-gold` | result in research/inbox/free/weekly-monthly-trend-rotation-indices-gold.md (2026-10-11) · 10 searches of about 10 |
 | `repo-breakout-fill-and-slippage-models` | result in research/inbox/free/repo-breakout-fill-and-slippage-models.md (2026-10-11) · 1 searches of about 10 |
-| `explore-20261010-2149` | result in research/inbox/free/explore-20261010-2149.md (2026-10-10) · 20 searches of about 15 |
 | `explore-20261010-2159` | result in research/inbox/free/explore-20261010-2159.md (2026-10-10) · 13 searches of about 15 |
 | `explore-20261010-2215` | result in research/inbox/free/explore-20261010-2215.md (2026-10-10) · 12 searches of about 15 |
 | `explore-20261010-2236` | result in research/inbox/free/explore-20261010-2236.md (2026-10-10) · 8 searches of about 15 |
 | `explore-20261011-2025` | result in research/inbox/free/explore-20261011-2025.md (2026-10-11) · 22 searches of about 15 |
+| `explore-20261011-2045` | result in research/inbox/free/explore-20261011-2045.md (2026-10-11) · 22 searches of about 15 |
 
 ## Imports
 
@@ -25,8 +25,10 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-10-11 | `formations/three_line_strike.yaml` | explore-20261011-2025#2 | testing |
-| 2026-10-11 | `formations/td_sequential_setup.yaml` | explore-20261011-2025#1 | testing |
+| 2026-10-11 | `formations/overnight_first_halfhour_reversal.yaml` | explore-20261011-2045#2 | testing |
+| 2026-10-11 | `strategies/intraday_zscore_reversion/v1.tsf.yaml` | explore-20261011-2045#1 | testing |
+| 2026-10-11 | `three_line_strike` |  | archived: rejected; 1,488 events; excess +0.09 R; as a trade -0.03R after costs on 1,555 |
+| 2026-10-11 | `td_sequential_setup` |  | archived: rejected; 7,276 events; excess -0.01 R; as a trade -0.13R after costs on 7,541 |
 | 2026-10-11 | `orb_audit_gapthrough` | repo-breakout-fill-and-slippage-models#2 | archived: 3Y -0.24R/tr ±0.02 on 8581: loses now, the interval is below 0 |
 | 2026-10-11 | `nq_intraday_breakout_fill_audit` | repo-breakout-fill-and-slippage-models#1 | archived: 3Y -0.05R/tr ±0.04 on 3039: loses now, the interval is below 0 |
 | 2026-10-11 | `strategies/bb_rsi_mean_reversion_h4/v1.tsf.yaml` | tv-eurusd-gbpusd-h4-d1-strategy-scripts#1 | testing |
@@ -43,5 +45,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-10 | `three_amigos` | explore-20261010-2149#1 | archived: 3Y -0.06R/tr ±0.03 on 3181: loses now, the interval is below 0 |
 | 2026-10-10 | `opening_gap_continuation` |  | archived: rejected; 2,709 events; excess -0.03 R; as a trade -0.17R after costs on 3,024 |
 | 2026-10-10 | `strategies/btc_asian_sweep_reclaim/v1.tsf.yaml` | explore-20261010-2121#1 | testing |
-| 2026-10-10 | `gold_ema_vwap_pullback` |  | archived: rejected; 5,367 events; excess +0.01 R; as a trade -0.17R after costs on 6,348 |
-| 2026-10-10 | `williams_vix_fix_capitulation` | explore-20261010-2109#1 | duplicate: dropped before: the same claim as atr_spike_mean_reversion (fear spike then boun |

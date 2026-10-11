@@ -3,8 +3,8 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- strategy **nq_intraday_breakout_fill_audit**: 3Y -0.05R/tr ±0.04 on 3039: loses now, the interval is below 0
-- strategy **orb_audit_gapthrough**: 3Y -0.24R/tr ±0.02 on 8581: loses now, the interval is below 0
+- formation **td_sequential_setup**: rejected; 7,276 events; excess -0.01 R; as a trade -0.13R after costs on 7,541
+- formation **three_line_strike**: rejected; 1,488 events; excess +0.09 R; as a trade -0.03R after costs on 1,555
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-11 · **xtiusd_seasonal_driving_long** · 10Y +0.40R/tr ±1.12 on 17 trades: about 2 trades a year, can never reach 100, interval spans 0 (untestable)
@@ -62,6 +62,8 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-10-03 · **intraday_momentum** · 3Y -0.08R/tr ±0.04 on 1599 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02)
 - strategy: 2026-10-03 · **ema_pullback** · 3Y -0.10R/tr ±0.02 on 9612 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02)
 - strategy: 2026-10-03 · **donchian_trend** · 3Y -0.05R/tr ±0.04 on 4683 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02)
+- formation: 2026-10-11 · **three_line_strike** · rejected; 1,488 events; excess +0.09 R; as a trade -0.03R after costs on 1,555
+- formation: 2026-10-11 · **td_sequential_setup** · rejected; 7,276 events; excess -0.01 R; as a trade -0.13R after costs on 7,541
 - formation: 2026-10-11 · **pwh_pwl_sweep_reversal_eurusd_wide** · wide copy: excess +0.07R, q 0.35 on 1003 events; -0.03R as a trade after costs on 1773
 - formation: 2026-10-11 · **nas100_turn_of_month_wide** · retest of K-indices-003: excess +0.07R, q 0.556 on 216 events; +0.03R as a trade on 218, interval spans 0
 - formation: 2026-10-11 · **island_reversal_top_wide** · 21 events (wide copy, nothing left to widen), interval spans 0: cannot reach 100

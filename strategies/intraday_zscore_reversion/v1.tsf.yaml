@@ -1,0 +1,106 @@
+# Harvested from explore-20261011-2045#1 by the free research agents (2026-10-11); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: intraday_zscore_reversion
+  version: 1
+  name: Intraday N-bar Z-score Mean Reversion on 30-minute bars
+  author: webharvester
+  created: '2026-10-11'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: EURUSD, GBPUSD, USDJPY, AUDUSD, USDCAD, XAUUSD, XAGUSD, XTIUSD. Short-horizon mean reversion:
+    on 30-minute bars, buy when price is stretched below its rolling mean (z < -z_entry) and sell when stretched above (z
+    > z_entry); flat by the next bar close. Source: Delphi Alpha, "The Intraday Alpha Atlas: What Works on 30-Minute Bars"
+    (2026). Reported theme: 5-bar mean reversion dominates FX, commodities and bonds on 30M; equity index futures are the
+    exception.
+
+    '
+  tags:
+  - mean_reversion
+  - intraday
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261011-2045#1
+market:
+  symbols:
+  - EURUSD
+  - GBPUSD
+  - USDJPY
+  - AUDUSD
+  - USDCAD
+  - XAUUSD
+  - XAGUSD
+  - XTIUSD
+  timeframes:
+  - M30
+  context_timeframes:
+  - H4
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: true
+  max_hold: 30m
+params:
+  lookback: 5
+  z_entry: 1.5
+  sl_atr: 2.0
+  tp_atr: 1.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  z:
+    fn: zscore
+    length: $lookback
+open:
+  long:
+    trigger: z < -$z_entry
+    order:
+      type: market
+  short:
+    trigger: z > $z_entry
+    order:
+      type: market
+  max_per_day: 8
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  target:
+    atr: $tp_atr
+evolution:
+  tune:
+    lookback:
+      role: entry
+      choices:
+      - 3
+      - 5
+      - 10
+      - 20
+    z_entry:
+      role: entry
+      min: 1.0
+      max: 2.5
+      step: 0.25
+    sl_atr:
+      role: stop
+    tp_atr:
+      role: exit
+      min: 0.5
+      max: 2.0
+      step: 0.25
+  constraints:
+  - tp_atr <= sl_atr
+risk:
+  size: default

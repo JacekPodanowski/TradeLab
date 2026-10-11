@@ -31,6 +31,7 @@ families:
   btc_asian_sweep_reclaim: {enabled: false}   # harvested explore-20261010-2121#1 2026-10-10
   nas100_macd_session: {enabled: false}   # harvested tv-nas100-us500-h1-h4-strategy-scripts#1 2026-10-11
   bb_rsi_mean_reversion_h4: {enabled: false}   # harvested tv-eurusd-gbpusd-h4-d1-strategy-scripts#1 2026-10-11
+  intraday_zscore_reversion: {enabled: false}   # harvested explore-20261011-2045#1 2026-10-11
 
 # Example of later entries written by the Manager:
 #  london_breakout: {enabled: true, pin: [v3], prune: [v2, v5], note: "v3 best E after costs"}

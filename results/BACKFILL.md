@@ -1,5 +1,5 @@
-# BACKFILL  2026-10-11 20:29 UTC
-cells 516: done 516
+# BACKFILL  2026-10-11 20:52 UTC
+cells 520: done 520
 engine: ready
 read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge shows only when the interval stays above 0; ! = data warning (below); 5Y/10Y run first where 3Y is promising or 1Y or 3Y is positive, the other tracks last in the Lab's free time (held = waiting for 3Y, or for its symbol's history to finish downloading); stale = done under an older cost model, running again under costs v3
 
@@ -20,15 +20,14 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | index_orb@v1 | +17.8R 172tr (+0.10R/tr ±0.24) | +60.7R 514tr (+0.12R/tr ±0.16) | +125.0R 868tr (+0.14R/tr ±0.12) | +251.7R 1687tr (+0.15R/tr ±0.09) |
 | index_orb@v2 | +19.8R 170tr (+0.12R/tr ±0.25) | +65.9R 508tr (+0.13R/tr ±0.16) | +132.2R 860tr (+0.15R/tr ±0.12) | +259.9R 1676tr (+0.16R/tr ±0.09) |
 | index_orb@v3 | +24.9R 170tr (+0.15R/tr ±0.25) | +66.7R 508tr (+0.13R/tr ±0.15) | +123.0R 860tr (+0.14R/tr ±0.12) | +238.1R 1675tr (+0.14R/tr ±0.09) |
+| intraday_zscore_reversion@v1 | -1179.7R 16363tr (-0.07R/tr ±0.00) | -4232.0R 49042tr (-0.09R/tr ±0.00) | -7010.0R 81921tr (-0.09R/tr ±0.00) | -16470.7R 160990tr (-0.10R/tr ±0.00) ! |
 | metals_january_long@v1 | +2.0R 2tr n<100 | +2.7R 7tr (+0.39R/tr ±0.63) n<100 | +0.8R 11tr (+0.07R/tr ±0.48) n<100 | +2.9R 23tr (+0.13R/tr ±0.30) n<100 |
 | nas100_macd_session@v1 | -5.8R 119tr (-0.05R/tr ±0.16) | +17.9R 361tr (+0.05R/tr ±0.09) | +46.3R 599tr (+0.08R/tr ±0.07) | -34.5R 1180tr (-0.03R/tr ±0.05) |
 | nas100_midday_long@v1 | +5.0R 514tr (+0.01R/tr ±0.05) | +51.7R 1541tr (+0.03R/tr ±0.03) | +45.8R 2574tr (+0.02R/tr ±0.02) | -18.2R 5144tr (-0.00R/tr ±0.02) |
 | nas100_monday_ny_long@v1 | +76.6R 104tr (+0.74R/tr ±0.79) | +89.6R 310tr (+0.29R/tr ±0.41) | +134.2R 514tr (+0.26R/tr ±0.33) | -78.7R 1022tr (-0.08R/tr ±0.18) |
 | nas100_orb30_break@v1 | +8.9R 228tr (+0.04R/tr ±0.14) | +35.3R 694tr (+0.05R/tr ±0.08) | +71.5R 1155tr (+0.06R/tr ±0.06) | -62.4R 2276tr (-0.03R/tr ±0.04) |
-| nq_intraday_breakout_fill_audit@v1 | -44.0R 1013tr (-0.04R/tr ±0.07) | -138.0R 3039tr (-0.05R/tr ±0.04) | -301.5R 5082tr (-0.06R/tr ±0.03) | -1427.7R 10161tr (-0.14R/tr ±0.02) |
 | opening_range_breakout@v1 | -8.6R 1526tr (-0.01R/tr ±0.07) | +94.2R 4594tr (+0.02R/tr ±0.04) | +530.1R 7651tr (+0.07R/tr ±0.03) | -728.2R 15279tr (-0.05R/tr ±0.02) |
 | opex_week_long@v1 | -2.8R 36tr (-0.08R/tr ±0.32) n<100 | +27.0R 108tr (+0.25R/tr ±0.25) | -6.3R 180tr (-0.03R/tr ±0.17) | -11.8R 359tr (-0.03R/tr ±0.12) |
-| orb_audit_gapthrough@v1 | -578.8R 2862tr (-0.20R/tr ±0.04) | -2056.9R 8581tr (-0.24R/tr ±0.02) | -3439.2R 14250tr (-0.24R/tr ±0.02) | -9196.9R 28448tr (-0.32R/tr ±0.01) |
 | orb_dynamic_range@v1 | +11.7R 510tr (+0.02R/tr ±0.09) | +60.0R 1525tr (+0.04R/tr ±0.05) | +122.8R 2543tr (+0.05R/tr ±0.04) | -227.2R 5047tr (-0.05R/tr ±0.03) |
 | rsi_trend_pullback@v1 | -20.6R 549tr (-0.04R/tr ±0.13) | +64.0R 1517tr (+0.04R/tr ±0.08) | +45.5R 2386tr (+0.02R/tr ±0.06) | -159.2R 4713tr (-0.03R/tr ±0.04) |
 | santa_claus_index_long@v1 | +1.1R 3tr n<100 | -1.0R 9tr (-0.12R/tr ±0.35) n<100 | -1.3R 15tr (-0.08R/tr ±0.26) n<100 | +5.2R 30tr (+0.17R/tr ±0.18) n<100 |
@@ -96,6 +95,7 @@ Data warnings (months without bars or thin ones):
 - btc_asian_sweep_reclaim@v1|BTCUSD|H1|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
 - crypto_donchian_trend@v1|BTCUSD|H4|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
 - crypto_donchian_trend@v1|ETHUSD|H4|10Y: 17 of 120 months without bars (2016-04 .. 2017-08); 2 thin months (2017-09, 2018-10)
+- intraday_zscore_reversion@v1|XTIUSD|M30|10Y: 15 of 120 months without bars (2016-04 .. 2017-06); 1 thin months (2017-07)
 - supertrend_ema200_trend@v1|BTCUSD|H1|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
 - supertrend_ema200_trend@v1|BTCUSD|H4|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
 - supertrend_ema200_trend@v2|BTCUSD|H1|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)

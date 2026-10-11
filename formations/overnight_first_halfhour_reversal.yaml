@@ -1,0 +1,67 @@
+# Harvested from explore-20261011-2045#2 by the free research agents (2026-10-11); imported untested (T-64).
+formation: '1'
+id: overnight_first_halfhour_reversal
+name: Overnight-to-first-half-hour reversal
+kind: reversal
+source:
+  type: paper
+  ref: Iwanaga, Y. and Sakemoto, R. (2026), North American Journal of Economics and Finance 86, 102707
+  link: https://www.sciencedirect.com/science/article/pii/S1062940826001294
+  summary: 'A high overnight return negatively predicts the first half-hour return for U.S. market indices (intraday time-series
+    reversal). The effect strengthens in high volatility.
+
+    '
+  harvest: explore-20261011-2045#2
+description: 'At the U.S. cash open, measure the overnight return (session open minus the previous day''s close), scaled by
+  ATR. When it is large in one direction, price is expected to reverse over the first half hour.
+
+  '
+market:
+  symbols:
+  - NAS100
+  - US500
+  timeframes:
+  - M30
+session:
+  timezone: America/New_York
+  windows:
+  - - 09:30
+    - 09:31
+params:
+  gap_atr: 0.25
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  pd:
+    fn: prev_day
+detect:
+  long: (open - pd.close) < -$gap_atr * atr
+  short: (open - pd.close) > $gap_atr * atr
+claim:
+  horizon_bars: 1
+  direction: with
+  move_atr: 0.5
+status: rejected
+results:
+  tested: '2026-10-11'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 4820
+  excess_r: 0.01
+  ci: [-0.01, 0.03]
+  p: 0.40017
+  q: 0.7705
+  hit: 0.668
+  baseline_hit: 0.568
+  backtest:
+    trades: 4811
+    e_r: -0.159
+    ci: [-0.178, -0.139]
+    pf: 0.6
+    total_r: -763.4
+    cost_atr: 0.2
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.01 R, 90% CI top +0.03 < 0.1; as a trade -0.16R after costs on 4811'
+  report: results/formations/overnight_first_halfhour_reversal.md
