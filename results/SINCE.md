@@ -2,6 +2,8 @@
 
 What the Lab produced since the Manager's and the Inventor's last run, then the decisions left for each. Read this first, open a report only for a line that needs it (MANAGER.md 0, INVENTOR.md 0). Written by lab-sync; numbers are the analyzer's.
 
+Research queue: empty: the cores are free.
+
 ## Manager: since its last run (2026-10-09 23:10, 2dbb099)
 - backfill: 14 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
   - supertrend_ema200_trend@v5 (new): 3Y +0.20R/tr ±0.18 on 274 · 5Y +0.09R/tr ±0.12 on 479 · 10Y +0.18R/tr ±0.12 on 845
