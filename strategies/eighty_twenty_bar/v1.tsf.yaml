@@ -62,12 +62,12 @@ open:
     trigger: pd.open >= pd.high - $top * pd.range and pd.close <= pd.low + $bottom * pd.range and low < pd.low - pips($breach)
     order:
       type: stop
-      level: pd.low
+      price: pd.low
   short:
     trigger: pd.open <= pd.low + $bottom * pd.range and pd.close >= pd.high - $top * pd.range and high > pd.high + pips($breach)
     order:
       type: stop
-      level: pd.high
+      price: pd.high
   max_per_day: 1
   one_position: true
 close:

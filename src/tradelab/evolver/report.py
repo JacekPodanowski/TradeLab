@@ -57,6 +57,8 @@ def evolver_md(data: Path, waiting: str | None = None, now: datetime | None = No
              "The chains themselves, round by round: results/EVOLUTIONS.md.", ""]
     lines.append(f"- **waits:** {waiting}" if waiting else "- **waits:** no")
     s = st.get("search")
+    if s and st.get("parked"):
+        lines.append(f"- **noise test:** {_noise_now(st)}")
     if s:
         lines.append(f"- **climbing:** {s.get('id')} {s.get('parent')}, stage {s.get('stage')}, e{s.get('k', 0)}, "
                      f"round {s.get('round', 0)}, since {str(s.get('started_at'))[:16]}, {s.get('units', 0)} backtests"
@@ -87,11 +89,36 @@ def evolver_md(data: Path, waiting: str | None = None, now: datetime | None = No
     return "\n".join(lines)
 
 
+def _noise_now(st: dict) -> str:
+    """The running noise test, one line: whose, which path, how many nulls at least as good so far."""
+    p, s = st.get("parked") or {}, st.get("search") or {}
+    nt = p.get("noise_test") or {}
+    return (f"{p.get('retest') or p.get('id')} {p.get('parent')}: path {(s.get('noise') or {}).get('seed')} of "
+            f"{nt.get('paths')}, {nt.get('k', 0)} of {len(nt.get('nulls') or [])} at least as good as its gain "
+            f"{_g(nt.get('gain'))}R a trade")
+
+
+def _g(x) -> str:
+    return "?" if x is None else f"{x:+.3f}"
+
+
+def _noise_line(nt: dict) -> str:
+    """A chain's noise test (T-82): the verdict, the gain against the nulls, the cost."""
+    nulls = nt.get("nulls") or []
+    best = max((x["gain"] for x in nulls), default=None)
+    ran = sum(int(x.get("backtests") or 0) for x in nulls)
+    return (f"Noise test (the same climb on shuffled prices): **{'passed' if nt.get('ok') else 'failed'}**: gain "
+            f"{_g(nt.get('gain'))}R a base trade; {nt.get('k', 0)} of {len(nulls)} paths at least as good (their best "
+            f"{_g(best)}), p {nt.get('p')}, needs ≤ {nt.get('alpha')} on {nt.get('paths')}; {ran} backtests on noise.")
+
+
 def evolutions_md(data: Path, now: datetime | None = None) -> str:
     now = now or datetime.now(UTC)
     store = Store(data)
     chains = store.chains()
-    cur = store.state().get("search")
+    st = store.state()
+    cur = st.get("search")
+    retests = {e.get("search"): e for e in store.events() if e.get("event") == "NOISE"}
     lines = [f"# EVOLUTIONS · {now:%Y-%m-%d}", "",
              "The evolver's climb (T-69, docs/EVOLUTION.md §4): from a family's best version, every round tries each "
              "tune param one step down and up and each optional filter on or off on **train**, keeps the steps better "
@@ -100,7 +127,11 @@ def evolutions_md(data: Path, now: datetime | None = None) -> str:
              "months before the holdout) is read once, after the chain: the pick is the latest evolution at least the "
              "base's total and R a trade there, on >= 100 trades. Hints = how far the round's starting trades went "
              "(MFE, from the backtest's own record): the why of a change, never its judge.", ""]
-    if cur:
+    if cur and st.get("parked"):
+        lines += [f"**Now:** noise test of {_noise_now(st)}.", ""]
+    elif cur and cur.get("retest"):
+        lines += [f"**Now:** noise retest of {cur['retest']}.", ""]
+    elif cur:
         lines += [f"**Now:** {cur.get('id')} {cur.get('parent')} ({cur.get('qualified', '')}), stage {cur.get('stage')}, "
                   f"e{cur.get('k', 0)} after {cur.get('round', 0)} round(s); each round's numbers below once it ends.", ""]
     if not chains:
@@ -129,6 +160,12 @@ def evolutions_md(data: Path, now: datetime | None = None) -> str:
                 mark = " ← **the pick**" if e.get("variant") == c.get("pick") else ""
                 lines.append(f"- e{e.get('k')} ({e.get('label')}): train {_q(e.get('train'))}, check {_q(k)}: "
                              f"{k.get('why') or '-'}{mark}")
+        if c.get("noise"):
+            lines += ["", _noise_line(c["noise"])]
+        if c.get("id") in retests:
+            e = retests[c["id"]]
+            lines += ["", f"Noise retest {str(e.get('at'))[:10]} ({e.get('variant') or '-'}): {e.get('why')}"
+                          + (f"; {e.get('backtests')} backtests, {e.get('hours')} h." if e.get("backtests") else ".")]
         if c.get("version"):
             lines += ["", f"→ **{c['version']}** (strategies/; the backfill, placebo, stress and the switch rule decide "
                           "whether it trades)."]

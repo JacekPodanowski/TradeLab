@@ -176,7 +176,7 @@ Signposts, so you open the right file first. Each module's docstring says the re
 | A research job kind (backtest, sweep, filter, placebo, metalabel) | `research/jobs.py`; the flip / inverse of a strategy: `strategy/invert.py`; the meta-label model (features, trees, purged folds): `research/metalabel.py` | RESEARCH.md → Research jobs |
 | The backfill grid, its periods, the holdout seal | `research/backfill.py`, `backtest/run.py` | RESEARCH.md, EVIDENCE.md §2 |
 | A formation, the event study, a verdict | `formations/<id>.yaml`; `formations/spec.py`, `study.py`, `run.py`, `report.py` | formations/README.md, AI_TEAM.md |
-| The evolver (the climb, variants, deploy, promote/retire) | `evolver/climb.py`, `search.py`, `variants.py`, `deploy.py`, `lifecycle.py`, `portfolio.py`, `cpcv.py` (a tool), `store.py` (data/evolver/); limits in `control/evolution.yaml` (`climb:`), gates `decide.climb_*` | EVOLUTION.md |
+| The evolver (the climb, its noise test, variants, deploy, promote/retire) | `evolver/climb.py`, `noise.py` (the shuffled price paths of the noise test, T-82), `search.py`, `variants.py`, `deploy.py`, `lifecycle.py`, `portfolio.py`, `cpcv.py` (a tool), `store.py` (data/evolver/); limits in `control/evolution.yaml` (`climb:`), gates `decide.climb_*` | EVOLUTION.md |
 | A statistics gate or its numbers | `evidence/gates.py`, `evidence/methods/`, `control/evidence.yaml` (min/max bounds: the owner's) | EVIDENCE.md |
 | A report line or table | `analyzer/reports.py` (+ the module that computes it, above) | REPORTS.md |
 | A panel page | `dashboard/app.py`, `dashboard/templates/`, `lab_pages.py` | FRONTEND.md, API.md |

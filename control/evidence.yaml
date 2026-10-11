@@ -90,6 +90,10 @@ gates:
     steps:
       - {method: floor, n: {value: 100, min: 100, max: 1000}}
       - {method: climb_check}
+  decide.climb_noise:                   # the pick's train gain beats the climb on shuffled prices (T-82, A-27 part 3):
+    tier: decide                        # p = (1 + nulls at least as good) / (paths + 1); 0.02 is the owner's (I-020)
+    steps:
+      - {method: climb_noise, paths: {value: 100, min: 100, max: 1000}, alpha: {value: 0.02, min: 0.01, max: 0.02}}
   decide.formation:                     # the event study shows an edge (BH: the formations are one batch, and the
     tier: decide                        # ones never tested count as p = 1)
     steps:

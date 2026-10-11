@@ -19,6 +19,16 @@ best version, on train, and check the steps once on the years it never saw.
              none, or `climb.max_evolutions` (10) reached: the chain ends.
     check    the base and every evolution on check, once, after the chain: the pick = the latest evolution that passes
              decide.climb_check (>= 100 trades, total and R a trade at least the base's). Check never chooses a step.
+    noise    the pick against the climb on shuffled prices (T-82, tools audit A-27 part 3; `climb.noise_test`): null
+             chains, the same climb from the same base on train, each on its own shuffled price path of the tracks'
+             symbols (evolver/noise.py: month blocks permuted, each hour from another day of its block, no
+             time-of-day drift), one path after another. The gain = (the evolution's train total - the base's) / the
+             base's train trades: the pick's for the real chain, the last evolution's (0 if none) for a null. p =
+             (1 + nulls at least as good) / (paths + 1) <= alpha (decide.climb_noise: 100 paths, 0.02, the owner's);
+             it stops at the first null that makes the bar unreachable. Fails: no version, outcome `noise`. A null
+             chain records nothing (no ledger trial, registry row, event or file) and its runs are deleted after it.
+             `climb.noise_retest: [C-nnnn]` runs the test once for a chain that already made its version (its
+             answer is a NOISE event, shown under the chain in results/EVOLUTIONS.md; nothing is changed).
     version  the pick as strategies/<family>/v<N+1>.tsf.yaml (lineage.origin: evolver, every change of the chain, the
              train and check numbers; deploy.write_evolved); the backfill, the placebo and stress jobs and the switch
              rule take it from there, as for any version. Every evolution is also written, for reading only, as
@@ -40,6 +50,7 @@ from ..research.backfill import HOLDOUT_MONTHS, PERIODS, add_months, month_start
 from ..strategy import params as P
 from ..strategy.spec import SpecError
 from . import variants as V
+from .noise import BLOCK_DAYS
 from .search import Evolver, _yaml
 from .stats import difference, plateau
 
@@ -116,6 +127,9 @@ class Climber(Evolver):
         self.check_months = int(c.get("check_months") or CHECK_MONTHS)
         self.max_evolutions = int(c.get("max_evolutions") or MAX_EVOLUTIONS)
         self.plateau_min = float((self.cfg.get("search") or {}).get("plateau_min", 0.7))
+        self.noise_on = bool(c.get("noise_test", True))
+        self.noise_block = int(c.get("noise_block_days") or BLOCK_DAYS)
+        self.noise_retest = [str(x) for x in c.get("noise_retest") or []]
 
     # ---------------- what a chain is ----------------
     def valid(self, s: dict) -> bool:
@@ -190,7 +204,11 @@ class Climber(Evolver):
         st = self.store.state()
         out = []
         cur = st.get("search")
-        if cur:
+        if cur and cur.get("noise"):
+            nt = (st.get("parked") or {}).get("noise_test") or {}
+            out.append(f"noise test {cur.get('parent')}: path {cur['noise']['seed']} of {nt.get('paths', '?')}, "
+                       f"{cur.get('stage')}, {len(cur.get('todo') or [])} backtests left")
+        elif cur:
             out.append(f"climb {cur.get('parent')}: {cur.get('stage')} (e{cur.get('k', 0)}), "
                        f"{len(cur.get('todo') or [])} backtests left")
         out += [f"climb {q['family']}@v{q['version']}" for q in self.queue(st)
@@ -208,6 +226,9 @@ class Climber(Evolver):
 
     # ---------------- the stages ----------------
     def start(self, st: dict) -> str | None:
+        msg = self._retest(st)
+        if msg:
+            return msg
         win = self.climb_window()
         for q in self.queue(st):
             fam, v = q["family"], q["version"]
@@ -271,6 +292,9 @@ class Climber(Evolver):
         ver = self.g(gate_name).test(Sample.trades(mine, base=Sample.trades(old)), family=s["family"],
                                      subject=f"{s['id']}:{vid}", record=False)
         q, d = summ(mine), difference(mine, old)
+        if s.get("noise"):                                      # a null chain: measured, never recorded
+            v.update(n=q["n"], total=q["total"], mean=q["mean"], d=d["d"], se=d["se"], p=d["p"], ok=bool(ver), why=ver.why)
+            return bool(ver)
         row = self.store.record({"at": self.now.isoformat(timespec="seconds"), "family": s["family"], "search": s["id"],
                                  "parent": s["parent"], "role": role, "round": v.get("round"), "period": period,
                                  "changes": v["changes"], "step": v.get("step"), "against": base, **q,
@@ -330,10 +354,11 @@ class Climber(Evolver):
                                                             tuned=True, neighbours=ns, parent_e=cur, record=False)
                 score = plateau(v.get("mean"), [cur] + ([far] if nid else []))
                 flat = score is not None and score >= self.plateau_min
-                self.store.record({"at": self.now.isoformat(timespec="seconds"), "family": s["family"],
-                                   "search": s["id"], "parent": s["parent"], "role": "plateau", "round": r,
-                                   "changes": v["changes"], "e": v.get("mean"), "neighbours_e": [cur, far],
-                                   "score": score, "min": self.plateau_min, "ok": bool(ver) and flat})
+                if not s.get("noise"):
+                    self.store.record({"at": self.now.isoformat(timespec="seconds"), "family": s["family"],
+                                       "search": s["id"], "parent": s["parent"], "role": "plateau", "round": r,
+                                       "changes": v["changes"], "e": v.get("mean"), "neighbours_e": [cur, far],
+                                       "score": score, "min": self.plateau_min, "ok": bool(ver) and flat})
                 if not ver or not flat:
                     v.update(ok=False, why=(ver.why if not ver else "a spike, not a plateau: neighbours earn "
                                             + ("?" if score is None else f"{score:.0%}") + " of its R a trade"))
@@ -393,12 +418,13 @@ class Climber(Evolver):
         rd.update(kept=True, vid=vid, steps=[s["variants"][x]["step"] for x in cb["kept"]],
                   change=V.label([s["variants"][x]["step"] for x in cb["kept"]]),
                   after=summ(self.trades(s, vid, "train")))
-        try:
-            from .deploy import write_evolution
-            rd["file"] = write_evolution(self.root, s, vid, k, self.now)
-        except (OSError, ValueError, SpecError) as e:              # a report file: never stops the chain
-            rd["file"] = None
-            rd["file_error"] = str(e)[:200]
+        rd["file"] = None
+        if not s.get("noise"):
+            try:
+                from .deploy import write_evolution
+                rd["file"] = write_evolution(self.root, s, vid, k, self.now)
+            except (OSError, ValueError, SpecError) as e:          # a report file: never stops the chain
+                rd["file_error"] = str(e)[:200]
         s["best"], s["half"] = vid, False
         if k >= self.max_evolutions:
             return self._to_check(st, s, f"{k} evolutions (climb.max_evolutions)")
@@ -406,6 +432,8 @@ class Climber(Evolver):
 
     def _to_check(self, st: dict, s: dict, why: str) -> str:
         s["ended"] = why
+        if s.get("noise"):                                      # a null chain: train only, its gain is all it gives
+            return self._null_done(st, s, why)
         if not s["evolutions"]:
             return self._finish(st, s, "nothing", f"no evolution: {why}")
         for vid in ["P"] + s["evolutions"]:
@@ -430,7 +458,7 @@ class Climber(Evolver):
             return self._finish(st, s, "nothing", "no evolution holds on check: at least the base's total and "
                                                   "R a trade there")
         s["pick"] = pick
-        return self._deploy(st, s, pick)
+        return self._noise(st, s, pick) if self.noise_on else self._deploy(st, s, pick)
 
     def _deploy(self, st: dict, s: dict, pick: str) -> str:
         fam = s["family"]
@@ -455,6 +483,10 @@ class Climber(Evolver):
 
     def _finish(self, st: dict, s: dict, outcome: str, why: str, version: str | None = None) -> str:
         """The chain's line in data/evolver/chains.jsonl (results/EVOLUTIONS.md), then done for this base."""
+        if s.get("noise"):                                      # a null chain's base refused: it found nothing
+            return self._null_done(st, s, why)
+        if s.get("retest"):
+            return self._retest_done(st, s, False, why)
         evo = []
         for vid in s.get("evolutions") or []:
             v = s["variants"][vid]
@@ -466,11 +498,134 @@ class Climber(Evolver):
                           "base": s["parent"], "qualified": s.get("qualified"), "window": s["window"],
                           "outcome": outcome, "why": why, "version": version, "ended": s.get("ended"),
                           "base_train": s.get("base_train"), "base_check": (s.get("checks") or {}).get("P"),
-                          "rounds": s["rounds"], "evolutions": evo, "pick": s.get("pick"),
+                          "rounds": s["rounds"], "evolutions": evo, "pick": s.get("pick"), "noise": s.get("noise_test"),
                           "backtests": s.get("units", 0), "from_cells": s.get("reused", 0),
                           "hours": round((time.time() - s.get("t0", time.time())) / 3600, 2)})
         return self._done(st, s["family"], s["key"], outcome, why, refuse=outcome not in ("new",),
                           variant=s["parent"])
+
+    # ---------------- the noise test (T-82) ----------------
+    def gain(self, s: dict, vid: str | None) -> float:
+        """(vid's train total - the base's) / the base's train trades; 0 without an evolution or base trades."""
+        base = s.get("base_train") or {}
+        if vid is None or not base.get("n"):
+            return 0.0
+        return (summ(self.trades(s, vid, "train"))["total"] - float(base["total"])) / int(base["n"])
+
+    def _noise_spec(self) -> dict:
+        g = self.g("decide.climb_noise")
+        return {"paths": int(g.param("climb_noise", "paths", 100)), "alpha": float(g.param("climb_noise", "alpha", 0.02)),
+                "block_days": self.noise_block, "nulls": []}
+
+    def _noise(self, st: dict, s: dict, pick: str) -> str:
+        s["stage"] = "noise"
+        s["noise_test"] = {"gain": round(self.gain(s, pick), 5), **self._noise_spec()}
+        return self._next_null(st, s)
+
+    def _next_null(self, st: dict, s: dict) -> str:
+        """The next null chain, or the verdict once every path ran or the bar can no longer be met."""
+        nt = s["noise_test"]
+        nulls = [x["gain"] for x in nt["nulls"]]
+        k = sum(1 for x in nulls if x >= nt["gain"] - 1e-9)
+        nt.update(k=k, p=round((1 + k) / (nt["paths"] + 1), 4))
+        if len(nulls) >= nt["paths"] or (1 + k) / (nt["paths"] + 1) > nt["alpha"]:
+            ver = self.g("decide.climb_noise").test(family=s["family"], subject=s["id"], gain=nt["gain"], nulls=nulls,
+                                                    record=False)
+            nt.update(ok=bool(ver), why=ver.why)
+            if s.get("retest"):
+                return self._retest_done(st, s, bool(ver), ver.why)
+            if ver:
+                return self._deploy(st, s, s["pick"])
+            return self._finish(st, s, "noise", f"the climb finds as much on shuffled prices: {ver.why}")
+        seed = len(nulls) + 1
+        ns = {"id": f"{s['id']}/N{seed:03d}", "family": s["family"], "parent": s["parent"], "path": s["path"],
+              "key": s["key"], "window": s["window"], "tracks": s["tracks"],
+              "started_at": self.now.isoformat(timespec="seconds"), "t0": time.time(), "cpu_s": 0.0, "costs_v": COSTS_V,
+              "climb": CLIMB_V, "stage": "base", "variants": {"P": {"changes": [], "role": "base"}}, "todo": [],
+              "results": {}, "units": 0, "best": "P", "k": 0, "round": 0, "half": False, "rounds": [],
+              "evolutions": [], "noise": {"seed": seed, "block_days": nt["block_days"],
+                                          "until": s["window"]["train"][1]}}
+        self._queue(ns, "P", "train")
+        st["parked"], st["search"] = s, ns
+        return (f"evolver: {s['id']} {s['parent']} noise test: path {seed} of {nt['paths']} "
+                f"({k} of {len(nulls)} at least as good so far)")
+
+    def _null_done(self, st: dict, ns: dict, why: str) -> str:
+        """A null chain ended: its gain goes to the parked chain, its runs are deleted, the next path starts."""
+        s = st.pop("parked")
+        last = ns["evolutions"][-1] if ns.get("evolutions") else None
+        s["noise_test"]["nulls"].append({"seed": ns["noise"]["seed"], "gain": round(self.gain(ns, last), 5),
+                                         "evolutions": len(ns.get("evolutions") or []), "base": ns.get("base_train"),
+                                         "backtests": ns.get("units", 0), "why": str(why)[:160]})
+        s["units"] = int(s.get("units") or 0) + int(ns.get("units") or 0)
+        s["cpu_s"] = float(s.get("cpu_s") or 0.0) + float(ns.get("cpu_s") or 0.0)
+        for key in set((ns.get("results") or {}).values()):
+            self.store.drop_run(key)
+        st["search"] = s
+        return self._next_null(st, s)
+
+    def _retest(self, st: dict) -> str | None:
+        """`climb.noise_retest`: the noise test once for a finished chain that made its version (nothing else)."""
+        done = st.setdefault("noise_done", [])
+        for cid in self.noise_retest:
+            if cid in done:
+                continue
+            done.append(cid)
+            c = next((x for x in self.store.chains() if x.get("id") == cid), None) or {}
+            evo = next((e for e in c.get("evolutions") or [] if e.get("variant") == c.get("pick")), None)
+            base = c.get("base_train") or {}
+            path = None
+            if evo and base.get("n"):
+                fam, v = c["base"].split("@v")
+                path = self.versions(fam).get(int(v))
+            if path is None:
+                self.store.event("NOISE", c.get("family") or "?", self.now, search=cid,
+                                 why="not retested: no such chain with a pick and its base file")
+                return f"evolver: noise retest {cid}: no such chain with a pick and its base file"
+            gain = (float(evo["train"]["total"]) - float(base["total"])) / int(base["n"])
+            s = {"id": f"{cid}/noise", "family": fam, "parent": c["base"], "path": path.relative_to(self.root).as_posix(),
+                 "key": f"noise:{cid}", "window": c["window"], "tracks": self.tracks(_yaml(path)),
+                 "started_at": self.now.isoformat(timespec="seconds"), "t0": time.time(), "cpu_s": 0.0, "costs_v": COSTS_V,
+                 "climb": CLIMB_V, "stage": "noise", "variants": {"P": {"changes": [], "role": "base"}}, "todo": [],
+                 "results": {}, "units": 0, "best": "P", "k": 0, "round": 0, "half": False, "rounds": [],
+                 "evolutions": [], "retest": cid, "version": c.get("version"), "pick": c["pick"], "base_train": base,
+                 "noise_test": {"gain": round(gain, 5), **self._noise_spec()}}
+            st["search"] = s
+            return self._next_null(st, s)
+        return None
+
+    def _retest_done(self, st: dict, s: dict, ok: bool, why: str) -> str:
+        nt = s.get("noise_test") or {}
+        self.store.event("NOISE", s["family"], self.now, search=s["retest"], variant=s.get("version"), ok=ok,
+                         gain=nt.get("gain"), k=nt.get("k"), paths=len(nt.get("nulls") or []), p=nt.get("p"),
+                         backtests=s.get("units", 0), hours=round((time.time() - s.get("t0", time.time())) / 3600, 2),
+                         why=("passes: " if ok else "fails: ") + str(why))
+        st["search"] = None
+        return f"evolver: noise retest {s['retest']} ({s.get('version')}): {'passes' if ok else 'fails'}: {why}"
+
+    def _done(self, st: dict, fam: str, key: str, outcome: str, why: str, refuse: bool = False, **kw) -> str:
+        s = st.get("search") or {}
+        if s.get("noise") and st.get("parked"):                 # a null chain broke (no bars): the test stops
+            parent = st.pop("parked")
+            for k in set((s.get("results") or {}).values()):
+                self.store.drop_run(k)
+            st["search"] = parent
+            why = f"the noise test stopped on path {s['noise']['seed']}: {why}"
+            if parent.get("retest"):
+                return self._retest_done(st, parent, False, why)
+            return self._finish(st, parent, outcome, why)
+        return super()._done(st, fam, key, outcome, why, refuse, **kw)
+
+    def _after_noise(self, st: dict, s: dict) -> str:
+        return self._next_null(st, s)
+
+    def advance(self, st: dict) -> str:
+        s = st.get("search") or {}
+        if (s.get("noise") or s.get("retest")) and not self.valid(s):
+            p = st.pop("parked", None) or s                    # measured under older rules: the test starts again
+            if p.get("retest"):
+                st["noise_done"] = [x for x in st.get("noise_done") or [] if x != p["retest"]]
+        return super().advance(st)
 
 
 def evolution_name(family: str, version: str, k: int) -> str:

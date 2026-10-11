@@ -26,7 +26,9 @@ from .manage import Rounding
 from .mirror import mirror_test
 from .pyblock import PyBlock, PyError
 from .series import DAYS, parse_duration, parse_hm
-from .spec import ALL_TFS, OVERRIDABLE, OVERRIDE_KEY, RESERVED_TOP, TOP_10, TOP_11, TRADING_TFS, VERSIONS, SpecError, load, tracks
+from .orders import entry_orders
+from .spec import (ALL_TFS, OVERRIDABLE, OVERRIDE_KEY, RESERVED_TOP, TOP_10, TOP_11, TRADING_TFS, VERSIONS, SpecError, load,
+                   track_doc, tracks)
 from . import params as P
 from . import synthetic
 
@@ -146,7 +148,9 @@ def validate_file(path, broker: str | None = None, run_python: bool = False, day
     for sym, tf in trs:
         try:
             _, digits, point, pip = synthetic.units(sym)
-            compiled.append(Track(doc, sym, tf, point=point, pip=pip, digits=digits))
+            t = Track(doc, sym, tf, point=point, pip=pip, digits=digits)
+            entry_orders(track_doc(doc, sym, tf), t)            # stop / limit entries as the backtester reads them
+            compiled.append(t)
         except SpecError as e:
             rep.add(e.code, e.message, e.path)
         except (ValueError, TypeError, KeyError) as e:

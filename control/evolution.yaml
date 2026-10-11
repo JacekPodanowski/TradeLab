@@ -27,6 +27,9 @@ climb:                          # T-69 (owner 2026-10-09): evolve a version step
   history_months: 120           # train starts where the 10Y backfill starts (its cell gives the base's trades) ...
   check_months: 36              # ... and ends 36 months before the holdout; check = those 36 months, read once a chain
   max_evolutions: 10            # evolutions per chain; the gates are decide.climb_* in control/evidence.yaml
+  noise_test: true              # T-82: a pick must beat the same climb on 100 shuffled price paths before its version
+  noise_block_days: 20          # is written (decide.climb_noise); a path permutes blocks of 20 trading days
+  noise_retest: [C-0141]        # finished chains to test once (C-0141 made supertrend_ema200_trend@v4, on the demo)
 
 validation:                     # holdout_months: the climb and the holdout exam; the rest: the exam's PBO window
   holdout_months: 6             # the last 6 months: never seen by any evolver step; the final exam before demo

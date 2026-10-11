@@ -8,7 +8,7 @@ meta:
   created: '2026-10-10'
   scope:
     type: general
-  description: '[GENERAL] BTCUSD only. Take the Asian-session range 00:00-08:00 UTC (high/low). Between 08:00 and 16:00 UTC,
+  description: '[GENERAL] Works on: BTCUSD. Take the Asian-session range 00:00-08:00 UTC (high/low). Between 08:00 and 16:00 UTC,
     when price wicks below the range low and closes back above it while EMA50 > EMA200, go long (a stop-run reversal). Stop
     -2.5%, target 3:1 R, one trade a day. Source: colindayer/nas100-trader, vault/03-Validated-Strategies/BTC Sweep.md (stop_pct:
     0.025, rr: 3.0, sharpe: 0.67, status: PARTIAL).

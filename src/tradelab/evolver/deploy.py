@@ -48,6 +48,8 @@ def evolved(root: Path, s: dict, vid: str, version, now: datetime, origin: str =
             "window": {"train": [w["train"][0][:10], w["train"][1][:10]], "check": [w["check"][0][:10], w["check"][1][:10]]},
             "train": {"base": _nums(s.get("base_train")), "new": _nums(train)},
             "check": {"base": _nums((s.get("checks") or {}).get("P")), "new": _nums((s.get("checks") or {}).get(vid))},
+            **({"noise": {k: s["noise_test"].get(k) for k in ("gain", "k", "paths", "p", "alpha")}}
+               if s.get("noise_test") else {}),                  # T-82: the noise test it passed
         },
     }
     return doc

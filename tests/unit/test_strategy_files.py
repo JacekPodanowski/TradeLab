@@ -220,3 +220,14 @@ def test_a_hand_made_version_has_one_change_on_its_parents_markets(tmp_path):
     two = [{"path": "filters.x", "from": "none", "to": "y"}, {"path": "close.stop_loss", "from": 1, "to": 2}]
     assert "W_ONE_CHANGE" in version(two)
     assert "W_SAME_MARKETS" in version(mirror[:1], symbols=["NAS100", "US500"])
+
+def test_a_stop_entry_without_its_price_is_refused(tmp_path):
+    # 2026-10-11: a harvested draft wrote `level:` for a stop entry's price; it validated, then broke every backtest
+    from tradelab.strategy.validate import validate_file
+    doc = load(ROOT / "strategies" / "eighty_twenty_bar" / "v1.tsf.yaml")
+    doc["open"]["long"]["order"] = {"type": "stop", "level": "pd.low"}
+    d = tmp_path / "eighty_twenty_bar"
+    d.mkdir()
+    (d / "v1.tsf.yaml").write_text(yaml.safe_dump(doc, sort_keys=False), encoding="utf-8")
+    rep = validate_file(d / "v1.tsf.yaml", root=ROOT)
+    assert not rep.ok and any("a stop order needs price:" in i.message for i in rep.errors)

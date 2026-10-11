@@ -12,7 +12,8 @@ The 6-month holdout is sealed: a period ending after it begins is refused (Holdo
 recorded `tradelab research holdout` opens it. The evolver (T-06), the Formationer (T-08) and research jobs
 all call this function; its signature stays as it is. `costs` (research jobs' cost stress, tools audit A-25) sets
 some of a symbol's cost values ({"NAS100": {"slippage": 7}}) over config/costs.yaml for this backtest only; the
-swaps and the hourly spread factors stay the symbol's own.
+swaps and the hourly spread factors stay the symbol's own. `noise` ({seed, block_days, until}: the climb's noise
+test, T-82) runs it on a shuffled price path of the symbol instead of its real bars (evolver/noise.py).
 
 The cached-bars rule (owner, 2026-10-06): when the bar source is away (the Trader offline, the broker disconnected
 or rate limiting: 502-504) or the cache may not download (CacheOnly: a scheduler worker without a source), a gap is
@@ -78,7 +79,8 @@ def default_cache(root: Path | None = None, data: Path | None = None):
 
 
 def backtest(strategy_path_or_doc, symbol: str, tf: str, start: datetime, end: datetime, cache=None,
-             costs: dict[str, dict] | None = None, resume: dict | None = None, features: bool = False) -> dict:
+             costs: dict[str, dict] | None = None, resume: dict | None = None, features: bool = False,
+             noise: dict | None = None) -> dict:
     """Backtest one track (symbol x timeframe) of a strategy over [start, end). `strategy_path_or_doc` is a TSF
     file or an already loaded document (e.g. an evolver variant). Returns the engine's summary
     ({r, trades, pf, max_dd_r, sd_r, trades_r, exits, skipped, ...}) plus start, end, data_warning, m1_bars.
@@ -93,6 +95,9 @@ def backtest(strategy_path_or_doc, symbol: str, tf: str, start: datetime, end: d
         raise HoldoutError(f"the period ends {end:%Y-%m-%d}, after the holdout begins ({sealed:%Y-%m-%d}): "
                            "the last 6 full months are sealed (docs/EVOLUTION.md)")
     cache = cache if cache is not None else default_cache()
+    if noise:
+        from ..evolver.noise import noise_cache
+        cache = noise_cache(cache, symbol, noise)
     if isinstance(strategy_path_or_doc, dict):
         doc = strategy_path_or_doc
         fd, name = tempfile.mkstemp(prefix="tl-bt-", suffix=".tsf.yaml")

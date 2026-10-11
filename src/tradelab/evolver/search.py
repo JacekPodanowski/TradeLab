@@ -6,7 +6,8 @@ A search (a chain, in the climb) lives in data/evolver/state.json `search`: its 
 from its base version), the backtest units of its current stage (`todo`: [variant, symbol, timeframe, period]) and
 their results (data/evolver/runs/, by the variant's document, track, dates and cost model, so a restarted search
 never runs a backtest twice). The base version's trades come from its backfill cell when that cell's continuous run
-splits exactly like a separate run (`segment`).
+splits exactly like a separate run (`segment`). A search with `noise` (a null chain of the climb's noise test, T-82)
+runs every backtest on that shuffled price path: its results are keyed by the path too and never come from a cell.
 
 Two ways to run it: in the Lab, the research scheduler's evolver lane (research/planners.py) hands each backtest
 unit of the current stage to a core as its own task (`units`, then `unit_done` with its result) and takes the
@@ -206,9 +207,14 @@ class Evolver:
         """`parallel.workers` in control/evolution.yaml: backtests side by side in one step (1 = one at a time)."""
         return max(1, int((self.cfg.get("parallel") or {}).get("workers") or 1))
 
-    def run_backtest(self, doc, symbol, tf, start, end):
+    def run_backtest(self, doc, symbol, tf, start, end, **kw):
         fn, cache = self._runner(1)
-        return fn(doc, symbol, tf, start, end, cache=cache)
+        return fn(doc, symbol, tf, start, end, cache=cache, **kw)
+
+    @staticmethod
+    def backtest_kw(s: dict) -> dict:
+        """The backtest's extra arguments for this search: a null chain's shuffled price path (climb.py, T-82)."""
+        return {"noise": s["noise"]} if s.get("noise") else {}
 
     def _runner(self, n_jobs: int):
         """(fn, cache) for pool.run: in a pool the children open their own cache (fn None = the real backtest)."""
@@ -232,9 +238,10 @@ class Evolver:
         backfill's cell when it splits exactly (`segment`)."""
         a, b = self.period(s, period)
         doc = V.apply(self.parent_doc(s), V.run_changes(s["variants"][vid]["changes"]))   # a drop: kept tracks as before
-        key = V.fingerprint([doc, sym, tf, a, b, COSTS_V])           # a new cost model never reuses old results
+        kw = self.backtest_kw(s)
+        key = V.fingerprint([doc, sym, tf, a, b, COSTS_V] + ([kw] if kw else []))   # a new cost model never reuses old results
         res = self.store.run(key)
-        if res is None and vid == "P":
+        if res is None and vid == "P" and not kw:
             res = self.from_cell(s, sym, tf, a, b)
             if res is not None:
                 self.store.keep_run(key, res)
@@ -251,7 +258,8 @@ class Evolver:
         doc, a, b, key, res = self._prepare(s, vid, sym, tf, period)
         if res is None:
             t = time.time()
-            out = self.run_backtest(doc, sym, tf, datetime.fromisoformat(a), datetime.fromisoformat(b))
+            out = self.run_backtest(doc, sym, tf, datetime.fromisoformat(a), datetime.fromisoformat(b),
+                                    **self.backtest_kw(s))
             s["cpu_s"] = s.get("cpu_s", 0.0) + time.time() - t
             self._keep(key, out)
         s["results"][f"{vid}|{sym}|{tf}|{period}"] = key
@@ -316,7 +324,7 @@ class Evolver:
                 continue
             if res is None:
                 prepared.append((item, key, len(jobs), None))
-                jobs.append((doc, sym, tf, a, b))
+                jobs.append((doc, sym, tf, a, b) + ((self.backtest_kw(s),) if s.get("noise") else ()))
             else:
                 prepared.append((item, key, None, ("known", res, 0.0)))
         fn, cache = self._runner(len(jobs))
@@ -344,7 +352,7 @@ class Evolver:
 
     def units(self, st: dict, busy: set[str] | frozenset = frozenset()) -> tuple[list[dict], str | None]:
         """The current stage's units that need a backtest, in todo order (not those in `busy`): [{"item", "key",
-        "unit": (doc, symbol, tf, start, end)}]. A unit whose result is already known (an earlier run, the parent's
+        "unit": (doc, symbol, tf, start, end[, backtest kw])}]. A unit whose result is already known (an earlier run, the parent's
         backfill cell) or whose variant doesn't compile is recorded here at once. Returns (units, a message when
         the search ended on one of them)."""
         s = st.get("search")
@@ -366,7 +374,8 @@ class Evolver:
                 if ended:
                     return [], ended
                 continue
-            out.append({"item": item, "key": key, "unit": (doc, sym, tf, a, b)})
+            out.append({"item": item, "key": key,
+                        "unit": (doc, sym, tf, a, b) + ((self.backtest_kw(s),) if s.get("noise") else ())})
         return out, None
 
     def unit_done(self, st: dict, item: list, key: str | None, got: tuple) -> str | None:

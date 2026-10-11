@@ -116,3 +116,7 @@ class Store:
 
     def keep_run(self, key: str, result: dict) -> None:
         self._write(f"runs/{key}.json", json.dumps(result, separators=(",", ":")))
+
+    def drop_run(self, key: str) -> None:
+        """A result nobody reads again (a finished null chain's: climb.py, T-82)."""
+        (self.dir / "runs" / f"{key}.json").unlink(missing_ok=True)
