@@ -1,3 +1,4 @@
+# T-93 (Haiku 1, 2026-10-11): run again on the code that has the metalabel kind
 job: metalabel
 question: "Can a shallow model skip the trading winners' losing trades before they open (T-79)? Each skipped trade saves its whole round trip."
 strategies: [index_orb@v2, supertrend_ema200_trend@v4]
