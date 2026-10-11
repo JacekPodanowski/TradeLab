@@ -2,7 +2,7 @@
 
 What the Lab produced since the Manager's and the Inventor's last run, then the decisions left for each. Read this first, open a report only for a line that needs it (MANAGER.md 0, INVENTOR.md 0). Written by lab-sync; numbers are the analyzer's.
 
-Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only (at the measured speed).
+Research queue: empty: the cores are free.
 
 ## Manager: since its last run (2026-10-09 23:10, 2dbb099)
 - backfill: 18 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
@@ -12,7 +12,7 @@ Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only 
   - … 15 more
 - formation verdicts: 1 new or moved → results/formations/INDEX.md:
   - quarter_hour_boundary_reversal: needs_more_data (its worker died 3 times (out of memory?): too big for this machine's research memory (LAB_)
-- job answers: 17 new → results/jobs/<name>.md: auto-placebo-golden_master-v1, auto-placebo-index_orb-v2, auto-placebo-supertrend_ema200_trend-v3 …
+- job answers: 26 new → results/jobs/<name>.md: auto-placebo-golden_master-v1, auto-placebo-golden_master-v2, auto-placebo-index_orb-v2 …
 - evolver: 4 search(es) → results/EVOLVER.md: 3 kept, 1 refused, 0 error(s)
   - golden_master: nothing (no evolution: no step better on train, at full and half steps)
   - tsmom_12m: nothing (no evolution: no step better on train, at full and half steps)
@@ -27,7 +27,7 @@ Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only 
 - nothing new: strategies from formations
 
 Decisions left for the Manager:
-- survivors to check: golden_master@v1 (both tests answered); golden_master@v2 (tests: none yet); index_orb@v1 (tests: none yet) … (14 in all) → results/BACKFILL.md, results/jobs/
+- survivors to check: golden_master@v1 (both tests answered); golden_master@v2 (both tests answered); index_orb@v1 (tests: none yet) … (14 in all) → results/BACKFILL.md, results/jobs/
 - harvested drafts that survived (review against the item's Rules, MANAGER.md task 4): xauusd_h4_donchian, xauusd_h4_breakout_ema, golden_master
 - 'looks broken' items: 6 → results/ARCHIVE.md: strategy halloween_index_long: v1: 54 trades over 10Y (under 100): unt; strategy metals_january_long: v1: 23 trades over 10Y (under 100): unte; strategy santa_claus_index_long: v1: 30 trades over 10Y (under 100): u …
 - with the Inventor (7 days): btc_asian_sweep_reclaim, ema200_adx_gold_cross, fx_ema_cross_daily_trend, ger40_orb, halloween_index_long …
@@ -39,7 +39,10 @@ Decisions left for the Manager:
   - supertrend_ema200_trend@v6 (new): 3Y +0.26R/tr ±0.16 on 368 · 5Y +0.16R/tr ±0.13 on 596 · 10Y +0.18R/tr ±0.11 on 1033
   - xauusd_h4_donchian@v4 (new): 3Y +0.51R/tr ±0.24 on 103 · 5Y +0.32R/tr ±0.19 on 156 · 10Y +0.14R/tr ±0.14 on 291
   - … 2 more
-- nothing new: formation verdicts, job answers, evolver searches, imports, archived, version switches, strategies from formations
+- job answers: 10 new → results/jobs/<name>.md: auto-placebo-golden_master-v2, auto-placebo-index_orb-v3, auto-placebo-supertrend_ema200_trend-v6 …
+- evolver: 1 search(es) → results/EVOLVER.md: 1 kept, 0 refused, 0 error(s)
+  - xauusd_h4_donchian: nothing (no evolution: no step better on train, at full and half steps)
+- nothing new: formation verdicts, imports, archived, version switches, strategies from formations
 
 Decisions left for the Inventor:
 - with the Inventor (7 days): btc_asian_sweep_reclaim, ema200_adx_gold_cross, fx_ema_cross_daily_trend, ger40_orb, halloween_index_long …

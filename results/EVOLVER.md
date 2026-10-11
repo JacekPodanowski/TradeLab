@@ -72,13 +72,11 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 | w52wh_long | w52wh_long@v1 · costs_v3 · climb1 | 2026-10-09T19:58 | nothing | 0.03 | 39 | 1 | no evolution: no step better on train, at full and half steps |
 | xauusd_asia_drift | xauusd_asia_drift@v1 · costs_v3 · climb1 | 2026-10-09T20:11 | nothing | 0.02 | 7 | 1 | no evolution: no step better on train, at full and half steps |
 | xauusd_h4_breakout_ema | xauusd_h4_breakout_ema@v1 · costs_v3 · climb1 | 2026-10-09T19:56 | nothing | 0.01 | 12 | 0 | no evolution: no step better on train, at full and half steps |
-| xauusd_h4_donchian | xauusd_h4_donchian@v3 · costs_v3 · climb1 | 2026-10-10T11:14 | nothing | 0.01 | 12 | 0 | no evolution: no step better on train, at full and half steps |
+| xauusd_h4_donchian | xauusd_h4_donchian@v4 · costs_v3 · climb1 | 2026-10-11T17:17 | nothing | 0.04 | 18 | 0 | no evolution: no step better on train, at full and half steps |
 | zz_pending_check | zz_pending_check@v1 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T13:01 | refused | 0.00 | 0 | 0 | evidence (backfill IS): parent n=1, E +0.08 ±-R; needs ≥100 trades |
 
 ## Last 30 events
 
-- 2026-10-09T19:58 REFUSED w52wh_long variant=w52wh_long@v1 search=C-0144: no evolution: no step better on train, at full and half steps
-- 2026-10-09T19:58 SEARCH opening_range_breakout variant=opening_range_breakout@v1 search=C-0145: climb (3Y +94.2R on 4594, 5Y +530.1R on 7651): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
 - 2026-10-09T19:59 REFUSED opening_range_breakout variant=opening_range_breakout@v1 search=C-0145: no evolution: no step better on train, at full and half steps
 - 2026-10-09T19:59 SEARCH orb_dynamic_range variant=orb_dynamic_range@v1 search=C-0146: climb (3Y +60.0R on 1525, 5Y +122.8R on 2543): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
 - 2026-10-09T20:02 REFUSED orb_dynamic_range variant=orb_dynamic_range@v1 search=C-0146: no evolution: no step better on train, at full and half steps
@@ -107,3 +105,5 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 - 2026-10-10T20:06 SEARCH crypto_donchian_trend variant=crypto_donchian_trend@v1 search=C-0158: climb (10Y +73.7R on 119): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
 - 2026-10-10T20:06 REFUSED crypto_donchian_trend variant=crypto_donchian_trend@v1 search=C-0158: the base on train: 75 trades < 100
 - 2026-10-11T14:36 NOISE supertrend_ema200_trend variant=supertrend_ema200_trend@v4 search=C-0141: passes: gain +0.061R a trade; 0 of 100 shuffled paths at least as good (best +0.000), p 0.010 ≤ 0.02
+- 2026-10-11T17:14 SEARCH xauusd_h4_donchian variant=xauusd_h4_donchian@v4 search=C-0159: climb (10Y +40.7R on 291): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
+- 2026-10-11T17:17 REFUSED xauusd_h4_donchian variant=xauusd_h4_donchian@v4 search=C-0159: no evolution: no step better on train, at full and half steps

@@ -2,6 +2,15 @@
 
 The evolver's climb (T-69, docs/EVOLUTION.md §4): from a family's best version, every round tries each tune param one step down and up and each optional filter on or off on **train**, keeps the steps better than the current best (total and R a trade higher, 80-125% of its trades, the gain >= 1 standard error, >= 60% of the years), combines them, and the round's best is evolution e<k>. **Check** (the last 36 months before the holdout) is read once, after the chain: the pick is the latest evolution at least the base's total and R a trade there, on >= 100 trades. Hints = how far the round's starting trades went (MFE, from the backtest's own record): the why of a change, never its judge.
 
+## xauusd_h4_donchian: C-0159 from xauusd_h4_donchian@v4 · 2026-10-11 · **nothing**
+
+no evolution: no step better on train, at full and half steps. Qualified by 10Y +40.7R on 291; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 18 backtests (0 from backfill cells), 0.04 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | - | -10.8R (-0.058R/tr, 188) | - | 11 | 0 | losers at +1R first 29%, winners' MFE 1.98R, TP 35%, stops back +1R 30% | no |
+| 2 (½ step) | e1 | - | -10.8R (-0.058R/tr, 188) | - | 6 | 0 | losers at +1R first 29%, winners' MFE 1.98R, TP 35%, stops back +1R 30% | no |
+
 ## crypto_donchian_trend: C-0158 from crypto_donchian_trend@v1 · 2026-10-10 · **refused**
 
 the base on train: 75 trades < 100. Qualified by 10Y +73.7R on 119; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: -; 2 backtests (0 from backfill cells), 0.0 h.
