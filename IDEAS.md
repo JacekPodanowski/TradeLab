@@ -27,6 +27,20 @@ The Manager (TradeLab's AI) writes ideas here for making TradeLab better: automa
 **Your decision:** PROPOSED
 -->
 
+### I-023 · 2026-10-11 · BIG · PROPOSED
+
+**Problem:** "Proven" (knowledge/README.md) asks only for an interval above 0. A long-only version in a decade of rising prices passes that by riding the drift: the timing placebo (job timing-placebo-winners, 2026-10-11) shows xauusd_h4_donchian@v1 and xauusd_h4_breakout_ema@v1 earn no more over 10Y than entering long at **any** moment their EMA 200 filter allows (p 0.14 and 0.29), yet they count as 2 of the 4 proven.
+
+**Proposal:** a one-sided version (long only or short only) counts as proven only when it also beats the timing placebo (p ≤ 0.05) on 5Y and 10Y; two-sided versions keep today's rule. The score in PLAN.md would drop from 4 to 2 by the letter (index_orb and supertrend pass every placebo); the gold breakouts become "candidates: the drift". A statistics rule, so yours to decide.
+
+**Benefit:** the 10 proven strategies before real money are 10 edges, not 10 bets on gold or bitcoin going up; a drift strategy is still allowed, sized and judged as one.
+
+**Effort:** S (one line in knowledge/README.md and INVENTOR.md; the placebo job exists) · **Risk:** low · **Touches:** knowledge/README.md, the Proven count
+
+**Po ludzku (PL):** **Co jest nie tak:** dwie z czterech "udowodnionych" strategii na złocie zarabiają głównie dlatego, że złoto przez 10 lat rosło; test pokazał, że kupowanie w dowolnym momencie (z tym samym filtrem trendu) daje prawie to samo. **Co proponuję:** strategia grająca tylko w jedną stronę liczy się jako udowodniona dopiero, gdy wybiera momenty lepiej niż losowe wejścia. **Co grozi, jeśli nic nie zrobimy:** licznik 10 strategii będzie zawyżony, a przy odwróceniu trendu złota obie stracą naraz. **Co może pójść źle przy zmianie:** licznik spadnie z 4 do 2, cel odsunie się w czasie. **Co zyskujemy:** prawdziwe przewagi zamiast jednego zakładu na wzrost złota.
+
+**Your decision:** PROPOSED
+
 ## Ideas for later
 
 Not proposals yet: moved from TODO.md on 2026-09-30. When one becomes worth building, write it up under **Open** as `PROPOSED`.

@@ -77,6 +77,19 @@ def test_a_new_draft_is_imported_stamped_and_renamed_on_a_clash(tmp_path):
     assert again["state"] == "duplicate" and "h_donchian_trend" in again["why"]     # the same rules, another name
 
 
+def test_a_drafts_close_aliases_are_renamed_so_they_run(tmp_path):
+    root, _ = _repo(tmp_path)
+    d = yaml.safe_load(_variant(25, "gold_exit"))
+    d["close"].pop("take_profit", None)
+    d["close"].update(exit={"trigger": "close < dc.mid[1]"},
+                      breakeven={"at_r": 1.0})
+    row = I.take_one(root, I.Draft("strategy", "gold_exit", yaml.safe_dump(d), 1, "x", "block"), "t", TODAY)
+    assert row["state"] == "imported", row["why"]
+    close = yaml.safe_load((root / row["file"]).read_text(encoding="utf-8"))["close"]
+    assert "exit" not in close and "breakeven" not in close
+    assert isinstance(close["exit_when"], str) and close["break_even"] == {"at_r": 1.0}
+
+
 def test_duplicates_refusals_and_invalid_drafts_are_logged_not_imported(tmp_path):
     root, work = _repo(tmp_path)
 

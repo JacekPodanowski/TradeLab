@@ -1,0 +1,111 @@
+tsf: '1.2'
+meta:
+  id: golden_master
+  version: 4
+  name: Golden Master v1 with its source break-even at 1.5R
+  author: inventor
+  created: '2026-10-11'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD H1. Long only. v1 (MACD crossing up below zero in an EMA 200 uptrend, stop the
+    4-bar low, 3R) and one change: the source''s break-even at 1.5R, which v1 wrote as breakeven: and so never ran.
+
+    '
+  tags:
+  - trend
+  - pullback
+  - momentum
+  - invented
+  lineage:
+    parent: golden_master@v1
+    origin: lab
+    changes:
+    - path: close.break_even
+      from: none
+      to: 'at_r: $be_at_r (1.5)'
+    evidence:
+      why: 'The source''s own rule, never tested (Inventor, 2026-10-11): golden_master v1 wrote `breakeven:` (a key the engine
+        ignores), so every backfill of v1-v3 ran without the source''s break-even. A 3R target on an H1 pullback gives back
+        much of the move on the trades that reach 1.5R and reverse; the source moves the stop to the entry there. Its direction
+        placebo is weak (p 0.06 / 0.09) while its timing placebo is strong (p 0.002 / 0.001): the entries pick good moments,
+        the exits waste them, so the exit is the lever. Proves: total R above v1 on 3Y, 5Y and 10Y; kills: a lower total (winners
+        retest the entry before 3R).'
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - H1
+  context_timeframes:
+  - H4
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 72h
+params:
+  ema_len: 200
+  stop_bars: 4
+  rr: 3.0
+  be_at_r: 1.5
+indicators:
+  ema200:
+    fn: ema
+    length: $ema_len
+  macd:
+    fn: macd
+    fast: 12
+    slow: 26
+    signal: 9
+  sllow:
+    fn: lowest
+    length: $stop_bars
+filters: []
+open:
+  long:
+    trigger: close > ema200 and cross_above(macd.line, macd.signal) and macd.line < 0 and macd.hist > macd.hist[1]
+    order:
+      type: market
+  max_per_day: 5
+  one_position: true
+close:
+  stop_loss:
+    price: sllow
+  take_profit:
+    r: $rr
+  break_even:
+    at_r: $be_at_r
+evolution:
+  tune:
+    ema_len:
+      role: filter
+      min: 150
+      max: 250
+      step: 25
+    stop_bars:
+      role: stop
+      choices:
+      - 3
+      - 4
+      - 5
+      - 6
+    rr:
+      role: target
+      min: 2.0
+      max: 4.0
+      step: 0.5
+    be_at_r:
+      role: exit
+      min: 1.0
+      max: 2.0
+      step: 0.25
+risk:
+  size: default

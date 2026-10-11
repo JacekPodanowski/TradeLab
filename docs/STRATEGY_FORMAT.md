@@ -404,6 +404,7 @@ close:
 - a target stays ahead of the price and on the **profit** side of the entry (a rule may opt out with `allow_loss_side: true`);
 - `only: tighten` / `only: extend` restrict which way a target may move;
 - several stop candidates on one bar (break-even, trailing, rules): the most protective valid one wins.
+- `close:` takes only the keys above (and `time_exit`, `time_exit_bars`, `manage`); `tradelab validate` refuses any other (`E_SCHEMA`: a `breakeven:` or `exit:` the engine never reads would make the backtest run another strategy; the intake renames those two and `target:` on import).
 
 Rules:
 

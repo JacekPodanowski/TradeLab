@@ -71,7 +71,7 @@ close:
     price:
       long: close + orb.size * $orb_ratio * $rr
       short: close - orb.size * $orb_ratio * $rr
-  same_candle: sl
+  # `same_candle:` removed 2026-10-11 (Inventor): the engine never read it, so every backtest of this version ran without it
 evolution:
   tune:
     orb_ratio:

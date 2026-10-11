@@ -88,8 +88,7 @@ close:
     price: sllow
   take_profit:
     r: $rr
-  breakeven:
-    at_r: $be_at_r
+  # `breakeven:` removed 2026-10-11 (Inventor): the engine never read it, so every backtest of this version ran without it
 evolution:
   tune:
     ema_len:

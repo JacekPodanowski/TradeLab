@@ -75,8 +75,7 @@ open:
 close:
   stop_loss:
     pips: $sl_pips
-  target:
-    pips: $tp_pips
+  # `target:` removed 2026-10-11 (Inventor): the engine never read it, so every backtest of this version ran without it
 evolution:
   tune:
     bb_period:

@@ -1,0 +1,92 @@
+tsf: '1.2'
+meta:
+  id: crypto_donchian_trend
+  version: 3
+  name: Crypto long-only D1 Donchian breakout, 10-day channel
+  author: inventor
+  created: '2026-10-11'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: BTCUSD, ETHUSD H4. v1 (long on a close above the 20-day Donchian high, a 4 ATR stop, 30
+    days at most) and one change: a 10-day channel instead of 20.
+
+    '
+  tags:
+  - trend
+  - breakout
+  - donchian
+  - long-only
+  - invented
+  lineage:
+    parent: crypto_donchian_trend@v1
+    origin: lab
+    changes:
+    - path: params.channel
+      from: 20
+      to: 10
+    evidence:
+      why: 'A faster horizon for the trades v1 lacks (Inventor, 2026-10-11): v1 has 119 trades over 10Y and fewer than 100
+        on 3Y and 5Y, so it can never be proven. The paper finds 5-30 day horizons best on BTC; a 10-day breakout fires about
+        twice as often and still catches every multi-week run (each starts with a 10-day high). Its timing placebo (anytime
+        entries lose -0.16R over 10Y) says the breakout itself picks the moments, so a shorter breakout should keep the edge
+        if it is real. Proves: ≥ 100 trades on 3Y and 5Y with the 90% interval above 0 and the 10Y total above v1; kills:
+        R a trade near 0 (the shorter breaks are noise).'
+market:
+  symbols:
+  - BTCUSD
+  - ETHUSD
+  timeframes:
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  - sat
+  - sun
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 720h
+params:
+  channel: 10
+  sl_atr: 4.0
+indicators:
+  dc:
+    fn: donchian
+    length: $channel
+    tf: D1
+  atr:
+    fn: atr
+    length: 14
+open:
+  long:
+    trigger: cross_above(close, dc.upper[1])
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+evolution:
+  tune:
+    channel:
+      role: entry
+      choices:
+      - 5
+      - 10
+      - 20
+      - 30
+      - 60
+    sl_atr:
+      role: stop
+risk:
+  size: default

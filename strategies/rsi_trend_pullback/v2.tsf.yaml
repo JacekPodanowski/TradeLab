@@ -1,0 +1,109 @@
+tsf: '1.2'
+meta:
+  id: rsi_trend_pullback
+  version: 2
+  name: RSI trend pullback with its source RSI exit
+  author: inventor
+  created: '2026-10-11'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: EURUSD, GBPUSD, USDJPY, XAUUSD, NAS100, GER40. Long only. v1 (above the EMA 200, RSI(14)
+    back above 45 after a dip, a 2 ATR stop) and one change: the source''s exit when RSI(14) falls below 40, which v1 wrote
+    as exit: and so never ran.
+
+    '
+  tags:
+  - trend
+  - pullback
+  - momentum
+  - invented
+  lineage:
+    parent: rsi_trend_pullback@v1
+    origin: lab
+    changes:
+    - path: close.exit_when.long
+      from: none (v1 held to the stop or the session limits)
+      to: rsi < $rsi_exit (40)
+    evidence:
+      why: 'The source''s own exit, never tested (Inventor, 2026-10-11): v1 wrote `exit:` (ignored by the engine), so its
+        10Y -0.03R on 4,713 trades held every pullback to the stop or the hold limit. The source''s point is that a pullback
+        that fails (RSI back under 40) should be closed before the stop: the dip buyers who entered are wrong and leave together.
+        Proves: total R above v1 on 3Y, 5Y and 10Y with R a trade above 0 on 10Y; kills: still negative over 10Y (the source''s
+        own warning, ''the high win rate trap'').'
+market:
+  symbols:
+  - EURUSD
+  - GBPUSD
+  - USDJPY
+  - XAUUSD
+  - NAS100
+  - GER40
+  timeframes:
+  - H1
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 120h
+params:
+  trend_ema: 200
+  rsi_len: 14
+  rsi_mid: 45
+  rsi_exit: 40
+  sl_atr: 2.0
+indicators:
+  ema_trend:
+    fn: ema
+    length: $trend_ema
+  rsi:
+    fn: rsi
+    length: $rsi_len
+  atr:
+    fn: atr
+    length: 14
+open:
+  long:
+    trigger: close > ema_trend and cross_above(rsi, $rsi_mid)
+    order:
+      type: market
+  max_per_day: 2
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit_when:
+    long: rsi < $rsi_exit
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+    rsi_mid:
+      role: entry
+      min: 40
+      max: 50
+      step: 5
+    rsi_exit:
+      role: exit
+      min: 35
+      max: 45
+      step: 5
+    trend_ema:
+      role: filter
+      choices:
+      - 100
+      - 150
+      - 200
+risk:
+  size: default

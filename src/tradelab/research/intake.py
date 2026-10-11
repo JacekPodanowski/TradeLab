@@ -240,9 +240,25 @@ def _validate(doc: dict, kind: str, name: str, root: Path) -> list[str]:
         return [str(i).strip() for i in validate_file(p, root=root).errors]
 
 
+def _close_aliases(doc: dict) -> None:
+    """The close: names drafts write instead of the engine's (breakeven, exit, target): renamed to what the draft
+    meant, so it runs as written (until 2026-10-11 they were ignored without a word; validate.CLOSE_ALIAS)."""
+    close = doc.get("close")
+    if not isinstance(close, dict):
+        return
+    for old, new in (("breakeven", "break_even"), ("target", "take_profit"), ("exit", "exit_when")):
+        if old in close and new not in close:
+            v = close.pop(old)
+            if new == "exit_when" and isinstance(v, dict) and set(v) == {"trigger"}:
+                v = v["trigger"]
+            close[new] = v
+    doc["close"] = close
+
+
 def _stamp(doc: dict, kind: str, name: str, source: str, today: str) -> dict:
     doc = dict(doc)
     if kind == "strategy":
+        _close_aliases(doc)
         meta = dict(doc.get("meta") or {})
         meta.update(id=name, version=1, author="webharvester", source=source, created=today,
                     lineage={"parent": None, "origin": "harvester", "changes": []})

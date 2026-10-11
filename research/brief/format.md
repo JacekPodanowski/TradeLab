@@ -36,6 +36,8 @@ something that isn't there, write no file: give the rules in words and say what 
     `close < sr.support` is never true. A break is `close < sr.support[1]` (the level of the bar before).
   - A formation's `detect` must be true on **the one bar** the pattern completes, not every bar after it:
     `cross_below(close, x)`, or `st.bos == -1` with `st: {fn: structure}`, never just `close < x`.
+- `close:` takes only `stop_loss`, `take_profit`, `break_even`, `trailing`, `exit_when`, `time_exit`,
+  `time_exit_bars`, `manage`; any other key is refused (a signal exit is `exit_when: <condition>`).
 - One idea, one file: variants that differ only in a number (2 touches or 3) are one file with that number
   as a param. An idea known.md lists as failed gets no file.
 

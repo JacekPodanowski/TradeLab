@@ -258,6 +258,19 @@ def test_validation_codes(tmp_path, change, code):
     assert code in codes(tmp_path, mini(**change))
 
 
+@pytest.mark.parametrize("key", ["breakeven", "exit", "target", "same_candle"])
+def test_unknown_close_key_is_refused(tmp_path, key):
+    """A close: key the engine never reads would be ignored and the backtest would run another strategy."""
+    rep = validate_file(write(tmp_path, mini(**{f"close.{key}": {"at_r": 1.0}})), root=ROOT)
+    bad = [i for i in rep.errors if i.path == f"close.{key}"]
+    assert bad and bad[0].code == "E_SCHEMA"
+    assert ("did you mean" in bad[0].message) == (key != "same_candle")
+
+
+def test_known_close_keys_pass(tmp_path):
+    assert "E_SCHEMA" not in codes(tmp_path, mini(**{"close.break_even": {"at_r": 1.0}}))
+
+
 def test_python_block_is_never_run_without_permission(tmp_path):
     code = "import pathlib\npathlib.Path(r'%s').write_text('ran')\n\n@condition\ndef calm(ctx):\n    return True\n" % (tmp_path / "ran.txt")
     doc = mini(python=code, filters=["py.calm()"])

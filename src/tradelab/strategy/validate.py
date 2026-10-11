@@ -39,6 +39,10 @@ ORIGINS = ("human", "lab", "fork", "specialize", "invert", "formation", "harvest
                                                                       # (invert: I-012, T-22; evolver: the climb, T-69)
 # "formation" = a strategy the Lab wrote from a formation's verdict (formations/to_strategy.py, T-72);
 # "harvester" = a free research agent's draft the Lab imported (research/intake.py, T-64)
+CLOSE_KEYS = ("stop_loss", "take_profit", "break_even", "trailing", "exit_when", "time_exit", "time_exit_bars",
+              "manage")                                               # what engine.Track reads from close:
+CLOSE_ALIAS = {"breakeven": "break_even", "exit": "exit_when", "target": "take_profit", "trail": "trailing",
+               "tp": "take_profit", "sl": "stop_loss"}               # the names drafts write instead
 
 
 @dataclass
@@ -133,6 +137,7 @@ def validate_file(path, broker: str | None = None, run_python: bool = False, day
     _session(rep, doc)
     _evolution(rep, doc, ver)
     _tunable_exits(rep, doc)
+    _close_keys(rep, doc)
     _overrides(rep, doc)
     _v11(rep, doc)
     code = doc.get("python")
@@ -412,6 +417,19 @@ def _tunable_exits(rep, doc):
             if isinstance(v, (int, float)) and not isinstance(v, bool):
                 rep.add("W_STOP_NOT_TUNABLE", f"{key}.{k} is the number {v}: write it as a param ($name) so the "
                         "evolver can move it", f"close.{key}.{k}", "warning")
+
+
+def _close_keys(rep, doc):
+    """E_SCHEMA for a close: key the engine never reads: it would be ignored without a word, and the strategy
+    backtested is not the one written (xauusd_h4_donchian v4's `breakeven`, crypto_donchian_trend's `exit`)."""
+    blocks = [("close", doc.get("close"))] + [(f"overrides.{k}.close", (v or {}).get("close"))
+                                               for k, v in (doc.get("overrides") or {}).items() if isinstance(v, dict)]
+    for where, close in blocks:
+        for k in (close or {}) if isinstance(close, dict) else ():
+            if k not in CLOSE_KEYS:
+                hint = f" (did you mean {CLOSE_ALIAS[k]}:?)" if k in CLOSE_ALIAS else ""
+                rep.add("E_SCHEMA", f"{where}.{k}: unknown, the engine would ignore it{hint}; known: "
+                        f"{', '.join(CLOSE_KEYS)}", f"{where}.{k}")
 
 
 def _overrides(rep, doc):

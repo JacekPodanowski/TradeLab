@@ -1,0 +1,95 @@
+tsf: '1.2'
+meta:
+  id: crypto_donchian_trend
+  version: 2
+  name: Crypto long-only D1 Donchian breakout, out below the channel middle
+  author: inventor
+  created: '2026-10-11'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: BTCUSD, ETHUSD H4. v1 (long on a close above the 20-day Donchian high, a 4 ATR stop, 30
+    days at most) and one change: the paper''s exit, a close below the channel''s middle line, which v1 wrote as exit: and
+    so never ran.
+
+    '
+  tags:
+  - trend
+  - breakout
+  - donchian
+  - long-only
+  - invented
+  lineage:
+    parent: crypto_donchian_trend@v1
+    origin: lab
+    changes:
+    - path: close.exit_when.long
+      from: none (v1 held to the 4 ATR stop or 30 days)
+      to: cross_below(close, dc.mid[1])
+    evidence:
+      why: 'The paper''s exit, never tested (Inventor, 2026-10-11): v1 wrote `exit:` (ignored by the engine), so its +0.62R
+        a trade over 10Y came from holding to a 4 ATR stop or 30 days. Zarattini, Pagani & Barbon (2025) ride crypto trends
+        with a ratcheting stop at the channel middle: the trend followers who bought the breakout leave together when the
+        middle breaks. A ratchet keeps more of a long run than a fixed 30 days and cuts a stalled one sooner, so the trade
+        count rises (v1 is under 100 on 3Y and 5Y). Proves: total R above v1 on 5Y and 10Y with ≥ 100 trades on 10Y; kills:
+        a lower total (the mid exit cuts the long runs that made v1).'
+market:
+  symbols:
+  - BTCUSD
+  - ETHUSD
+  timeframes:
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  - sat
+  - sun
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 720h
+params:
+  channel: 20
+  sl_atr: 4.0
+indicators:
+  dc:
+    fn: donchian
+    length: $channel
+    tf: D1
+  atr:
+    fn: atr
+    length: 14
+open:
+  long:
+    trigger: cross_above(close, dc.upper[1])
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit_when:
+    long: cross_below(close, dc.mid[1])
+evolution:
+  tune:
+    channel:
+      role: entry
+      choices:
+      - 5
+      - 10
+      - 20
+      - 30
+      - 60
+    sl_atr:
+      role: stop
+risk:
+  size: default
