@@ -141,3 +141,4 @@
 {"name": "one_way_open", "kind": "formation", "source": "explore-20261010-2236#1", "title": "One-way open (day-session continuation)", "date": "2026-10-10", "state": "imported", "why": "", "file": "formations/one_way_open.yaml", "fingerprint": "2341c8f92ac809db"}
 {"name": "eighty_twenty_bar", "kind": "strategy", "source": "explore-20261010-2236#2", "title": "80-20 bar reversal (Street Smarts)", "date": "2026-10-10", "state": "imported", "why": "", "file": "strategies/eighty_twenty_bar/v1.tsf.yaml", "fingerprint": "a9c8e74e20f74479"}
 {"name": "one_way_open", "kind": "formation", "source": "", "date": "2026-10-10", "state": "archived", "why": "rejected; 11,863 events; excess +0.01 R; as a trade -0.17R after costs on 11,662"}
+{"name": "eighty_twenty_bar", "kind": "strategy", "source": "explore-20261010-2236#2", "date": "2026-10-11", "state": "archived", "why": "3Y -0.13R/tr ±0.06 on 352: loses now, the interval is below 0"}

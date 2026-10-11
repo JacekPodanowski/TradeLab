@@ -1,9 +1,10 @@
-# EVOLVER · 2026-10-10
+# EVOLVER · 2026-10-11
 
 Written by the research worker after each evolver step (T-43), from data/evolver/ (docs/EVOLUTION.md). The chains themselves, round by round: results/EVOLUTIONS.md.
 
 - **waits:** no
-- **climbing:** nothing
+- **noise test:** C-0141 supertrend_ema200_trend@v2: path 5 of 100, 0 of 4 at least as good as its gain +0.061R a trade
+- **climbing:** C-0141/noise/N005 supertrend_ema200_trend@v2, stage variants, e0, round 1, since 2026-10-11T10:36, 4 backtests (0 from backfill cells), 20 queued
 
 ## Last search per family
 

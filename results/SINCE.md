@@ -2,7 +2,7 @@
 
 What the Lab produced since the Manager's and the Inventor's last run, then the decisions left for each. Read this first, open a report only for a line that needs it (MANAGER.md 0, INVENTOR.md 0). Written by lab-sync; numbers are the analyzer's.
 
-Research queue: empty: the cores are free.
+Research queue: about under 1 hour of work left at the measured speed (all cores).
 
 ## Manager: since its last run (2026-10-09 23:10, 2dbb099)
 - backfill: 14 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
@@ -16,12 +16,12 @@ Research queue: empty: the cores are free.
 - evolver: 4 search(es) → results/EVOLVER.md: 3 kept, 1 refused, 0 error(s)
   - golden_master: nothing (no evolution: no step better on train, at full and half steps)
   - tsmom_12m: nothing (no evolution: no step better on train, at full and half steps)
-- drafts from the free agents → research/intake.jsonl: 21 archived, 1 duplicate, 27 imported, 2 invalid
+- drafts from the free agents → research/intake.jsonl: 22 archived, 1 duplicate, 27 imported, 2 invalid
   - williams_vix_fix_capitulation: duplicate (dropped before: the same claim as atr_spike_mean_reversion (fear spike then boun)
-- archived: 23 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- archived: 24 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-10 · **xauusd_propfirm_mr** · 10Y -0.130R/tr on 114 (not above +0.02: no edge now), 10Y -14.8R (-0.13R/tr) on 114: none 
   - 2026-10-10 · **xauusd_xagusd_ema_rsi** · 3Y +0.013R/tr on 360 (not above +0.02: no edge now), 10Y -160.8R (-0.14R/tr) on 1169: n
-  - … 21 more
+  - … 22 more
 - version switches and improvements → control/portfolio.yaml, knowledge/compendium.md: 1
   - tsmom_12m: pin -, prune ['v2'] (was -, -)
 - nothing new: strategies from formations
@@ -45,12 +45,12 @@ Decisions left for the Manager:
 - evolver: 4 search(es) → results/EVOLVER.md: 3 kept, 1 refused, 0 error(s)
   - golden_master: nothing (no evolution: no step better on train, at full and half steps)
   - tsmom_12m: nothing (no evolution: no step better on train, at full and half steps)
-- drafts from the free agents → research/intake.jsonl: 21 archived, 1 duplicate, 27 imported, 2 invalid
+- drafts from the free agents → research/intake.jsonl: 22 archived, 1 duplicate, 27 imported, 2 invalid
   - williams_vix_fix_capitulation: duplicate (dropped before: the same claim as atr_spike_mean_reversion (fear spike then boun)
-- archived: 23 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- archived: 24 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-10 · **xauusd_propfirm_mr** · 10Y -0.130R/tr on 114 (not above +0.02: no edge now), 10Y -14.8R (-0.13R/tr) on 114: none 
   - 2026-10-10 · **xauusd_xagusd_ema_rsi** · 3Y +0.013R/tr on 360 (not above +0.02: no edge now), 10Y -160.8R (-0.14R/tr) on 1169: n
-  - … 21 more
+  - … 22 more
 - nothing new: version switches, strategies from formations
 
 Decisions left for the Inventor:
