@@ -114,14 +114,14 @@ def test_noise_makes_no_version(tmp_path):
     assert "no evolution" in chain["why"]
 
 
-def test_a_filter_that_drops_too_many_trades_is_not_better(tmp_path):
-    # keeps 70% of the trades (the rule: 80-125% of the current best's): never a step, however good
+def test_a_filter_that_drops_trades_counts_when_the_total_is_higher(tmp_path):
+    # keeps 70% of the trades at a higher total: the trade count is free, the biggest total is the goal (owner, 2026-10-11)
     root, data = repo(tmp_path), tmp_path / "data"
     cells(root, data)
     drive(root, data, fake({"trend_h1_l": (0.7, 0.35, -0.75)}))
-    assert not events(data, "NEW")
+    assert events(data, "NEW")
     reg = [r for r in Store(data).registry(FAM) if r["role"] == "climb" and "trend_h1_l" in json.dumps(r["changes"])]
-    assert reg and all(not r["ok"] and "trades" in r["why"] for r in reg)
+    assert any(r["ok"] for r in reg) and not any("trades" in r["why"] and "% of" in r["why"] for r in reg)
 
 
 def test_an_edge_that_dies_on_check_makes_no_version(tmp_path):
@@ -164,7 +164,10 @@ def test_the_climb_gates():
     g = gate("decide.climb_better")
     assert g.test(Sample.trades(up, base=Sample.trades(base)), record=False)
     assert not g.test(Sample.trades(base, base=Sample.trades(base)), record=False)          # not higher
-    assert not g.test(Sample.trades(up[: len(up) // 2], base=Sample.trades(base)), record=False)   # half the trades
+    worse = [(t, r - 0.05) for t, r in up]                                                       # lower R a trade
+    assert not g.test(Sample.trades(worse + [(t, 0.15) for t in days[:40]], base=Sample.trades(up)), record=False)
+    more = up + [(t, 0.25) for t in days]                                                         # twice the trades, same
+    assert g.test(Sample.trades(more, base=Sample.trades(up)), record=False)                     # R a trade: a bigger total
     late = [(t, r + (0.6 if t >= "2021" else -0.05)) for t, r in base]                          # better in 2 of 7 years
     assert not g.test(Sample.trades(late, base=Sample.trades(base)), record=False)
     c = gate("decide.climb_check")

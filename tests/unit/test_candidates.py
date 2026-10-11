@@ -130,6 +130,21 @@ def test_a_pin_chosen_by_the_owner_is_not_switched_away_from(tmp_path):
     assert _portfolio_entry(root) == {"enabled": True, "pin": ["v1"]}
 
 
+def test_a_version_must_beat_every_older_one_not_only_the_weakest(tmp_path):
+    """The biggest total trades (owner, 2026-10-11): v3 beats v2 but not v1, the champion, so nothing switches."""
+    for d, v3, switched in (("lose", (0.07, 0.06, 50.0), []), ("win", (0.10, 0.09, 90.0), [("fam", 3, [2, 1])])):
+        root = _switch_repo(tmp_path / d, v2_means=(0.05, 0.04, 0.03), v2_10y_total=30.0, compendium_pin=True)
+        (root / "strategies" / "fam" / "v3.tsf.yaml").write_text(
+            (root / "strategies" / "fam" / "v2.tsf.yaml").read_text(encoding="utf-8"), encoding="utf-8")
+        for kind in ("placebo", "stress"):
+            src = (root / "results" / "jobs" / f"auto-{kind}-fam-v2.md").read_text(encoding="utf-8")
+            (root / "results" / "jobs" / f"auto-{kind}-fam-v3.md").write_text(src.replace("fam@v2", "fam@v3"), encoding="utf-8")
+        bf = root / "results" / "BACKFILL.md"
+        bf.write_text(bf.read_text(encoding="utf-8") + f"| fam@v3 | {_cellp(2, 120, 0.02)} | {_cellp(v3[0] * 300, 300, v3[0])} | "
+                      f"{_cellp(v3[1] * 500, 500, v3[1])} | {_cellp(v3[2], 1000, v3[2] / 1000)} |\n", encoding="utf-8")
+        assert cd.switch_better(root, today=date(2026, 10, 11))["switched"] == switched
+
+
 def test_nothing_switches_unless_every_part_of_the_rule_is_met(tmp_path):
     free = "  fam: {enabled: true}\n"
     for i, (kw, why) in enumerate([({"jobs": False}, "have not answered"), ({"placebo": (0.20, 0.002)}, "failed"),

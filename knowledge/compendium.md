@@ -13,12 +13,6 @@ Every time a better version replaced the older one (CLAUDE.md task F: better on 
 worked**: the mechanism, so the next improvement builds on it (owner, 2026-10-07). Newest first. The Manager writes
 the entry when it switches versions; the Inventor reads this section before it evolves any strategy.
 
-#### supertrend_ema200_trend v6 over v5 · 2026-10-11
-- **What changed:** open.long.trigger / open.short.trigger: close > ema_t and ... → close > ema_t and ema_t > ema_t[$slope_bars] and ... (the mirror for shorts)
-- **Before → after (R a trade, after costs):** 3Y +0.20 ±0.18 → +0.26 ±0.16; 5Y +0.09 ±0.12 → +0.16 ±0.13; 10Y +0.18 ±0.12 on 845 trades → +0.18 ±0.11 on 1,033 (10Y total +148.9R → +187.0R). Placebo p 0.013 (5Y) / 0.001 (10Y); at 3× slippage 5Y +83.6R, 10Y +149.6R.
-- **Why it worked:** TODO (Manager)
-- **Built by:** lab; switched by the Lab, by the rule (CLAUDE.md task F), 2026-10-11.
-
 #### supertrend_ema200_trend v4 over v3 · 2026-10-09
 - **What changed:** params.sl_atr: 5.0 → 3.0
 - **Before → after (R a trade, after costs):** 3Y +0.11 ±0.14 → +0.21 ±0.14; 5Y +0.10 ±0.12 → +0.14 ±0.11; 10Y +0.07 ±0.09 on 882 trades → +0.17 ±0.09 on 1,312 (10Y total +65.0R → +223.3R). Placebo p 0.015 (5Y) / 0.001 (10Y); at 3× slippage 5Y +91.1R, 10Y +177.1R.

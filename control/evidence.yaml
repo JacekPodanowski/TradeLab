@@ -77,10 +77,10 @@ gates:
     tier: decide
     steps:
       - {method: floor, n: {value: 100, min: 100, max: 1000}}
-  decide.climb_better:                  # a variant better than the current best on train (the owner's 90% research bar)
+  decide.climb_better:                  # a variant better than the current best on train: the biggest total R (owner, 2026-10-11)
     tier: decide
     steps:
-      - {method: climb_better, z: {value: 1.0, min: 1.0, max: 2.0}, min_ratio: {value: 0.80, min: 0.80, max: 0.95}, max_ratio: {value: 1.25, min: 1.05, max: 1.25}, year_share: {value: 0.60, min: 0.60, max: 0.80}}
+      - {method: climb_better, z: {value: 1.0, min: 1.0, max: 2.0}, year_share: {value: 0.60, min: 0.60, max: 0.80}}
   decide.climb_neighbours:              # a tuned value's neighbours (the current value and one step further) positive too
     tier: decide
     steps:

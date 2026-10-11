@@ -100,7 +100,7 @@ def test_update_unknown_family_fails():
 def test_update_real_portfolio_file_parses():
     text = (ROOT / "control/portfolio.yaml").read_text(encoding="utf-8")
     out = update_portfolio_text(text, Target("index_orb", 1), "prune")
-    assert yaml.safe_load(out)["families"]["index_orb"]["prune"] == ["v1"]
+    assert "v1" in yaml.safe_load(out)["families"]["index_orb"]["prune"]
 
 
 @pytest.mark.skipif(not shutil.which("git"), reason="git not installed")

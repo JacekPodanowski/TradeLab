@@ -157,6 +157,11 @@ def better(new: dict, old: dict, min_trades: int) -> tuple[bool, str]:
     return True, "higher total R in 3Y, 5Y and 10Y, R a trade not lower on 10Y"
 
 
+def _judged(c: dict, min_trades: int) -> bool:
+    """A version the rule can judge: 3Y, 5Y and 10Y finished, each on >= min_trades."""
+    return all(c.get(p) and c[p]["n"] >= min_trades for p in JUDGED)
+
+
 def gates(root: Path, fam: str, ver: int) -> tuple[str, dict]:
     """The newer version's placebo and stress answers (results/jobs/auto-*): ("ok" | "waiting" | "failed", numbers)."""
     jobs = Path(root) / "results" / "jobs"
@@ -261,9 +266,10 @@ def switch_better(root: Path, today: date | None = None) -> dict:
         for new in list(live):
             if new not in live:
                 continue                                                 # replaced by a newer one just now
-            beaten = [o for o in live if o < new and better(cells[(fam, new)], cells[(fam, o)], mt)[0]]
-            if not beaten:
-                continue
+            older = [o for o in live if o < new]
+            beaten = [o for o in older if better(cells[(fam, new)], cells[(fam, o)], mt)[0]]
+            if not beaten or any(o not in beaten and _judged(cells[(fam, o)], mt) for o in older):
+                continue                       # the biggest total trades (owner, 2026-10-11): beat them all, or none
             state, num = gates(root, fam, new)
             if state != "ok":
                 out["waiting"].append((fam, new, "its placebo and stress jobs have not answered yet" if state == "waiting"

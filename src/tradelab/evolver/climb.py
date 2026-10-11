@@ -10,11 +10,12 @@ best version, on train, and check the steps once on the years it never saw.
              a time; decide.climb_base (>= 100 trades on train). A chain runs once per base version and cost model.
     a round  variants of the current best on train: every tune param one step down and one up (in the role order
              stop, target, exit, filter, entry, time; a value that breaks a constraint isn't made), every optional
-             filter switched on or off. Better = decide.climb_better against the current best: total R and R a trade
-             higher, 80-125% of its trades, the paired gain >= 1 day-clustered standard error, better or equal in
+             filter switched on or off. Better = decide.climb_better against the current best (the biggest total R the goal):
+             total R higher, R a trade not lower, the paired gain of total R >= 1 day-clustered standard error
+             (any trade count), better or equal in
              >= 60% of the train years; a tuned value also needs its neighbours (the current value and one step
              further) positive (decide.climb_neighbours) and on a plateau (search.plateau_min). The better ones combine
-             greedily, largest gain first: an addition stays only if the whole is still better than the round's start
+             greedily, biggest total first: an addition stays only if the whole is still better than the round's start
              and adds to the total. The round's best is evolution e<k>; none better: one retry at half the step; still
              none, or `climb.max_evolutions` (10) reached: the chain ends.
     check    the base and every evolution on check, once, after the chain: the pick = the latest evolution that passes
@@ -54,7 +55,7 @@ from .noise import BLOCK_DAYS
 from .search import Evolver, _yaml
 from .stats import difference, plateau
 
-CLIMB_V = 1                     # the climb's rules: a new value climbs every family again
+CLIMB_V = 2                     # the climb's rules: a new value climbs every family again
 ORDER = ("stop", "target", "exit", "filter", "entry", "time")
 HISTORY_MONTHS, CHECK_MONTHS, MAX_EVOLUTIONS, MIN_TRADES = 120, 36, 10, 100
 
@@ -364,7 +365,7 @@ class Climber(Evolver):
                                             + ("?" if score is None else f"{score:.0%}") + " of its R a trade"))
                     continue
             ok.append(vid)
-        ok.sort(key=lambda x: -(s["variants"][x].get("d") or 0.0))
+        ok.sort(key=lambda x: -(s["variants"][x].get("total") or 0.0))   # the biggest total first
         rd = s["rounds"][-1]
         rd["better"] = len(ok)
         if not ok:

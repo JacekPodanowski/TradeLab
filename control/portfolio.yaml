@@ -3,10 +3,10 @@
 # prune: archived (stops trading, frees a slot in the 10-variant cap; file is kept)
 
 families:
-  index_orb:         {enabled: true, pin: [v2], prune: [v1]}   # v2 replaces v1 (the Lab, by the rule, 2026-10-09)
-  tsmom_12m:         {enabled: false, prune: [v2]}    # no longer iterating (Inventor 2026-10-11): v3 (the BTCUSD fix) 10Y -10.9R vs v1 -7.9R, the 5 new symbols lose (job tsmom-new-symbols, 10Y -0.07R on 580): dead, left to the archive rule; under test (owner session 2026-10-06): 12-month momentum, monthly; tests K-trends-001, K-algo-006
+  index_orb:         {enabled: true, pin: [v2], prune: [v1, v3]}   # v2 replaces v1 (the Lab, by the rule, 2026-10-09); v3 (stop buffer) pruned: 5Y +123.0R vs +132.2R, 10Y +238.1R vs +259.9R (owner, 2026-10-11: the biggest total R trades)
+  tsmom_12m:         {enabled: false, prune: [v2, v3]}    # no longer iterating (Inventor 2026-10-11): v3 (the BTCUSD fix) 10Y -10.9R vs v1 -7.9R, the 5 new symbols lose (job tsmom-new-symbols, 10Y -0.07R on 580): dead, left to the archive rule; under test (owner session 2026-10-06): 12-month momentum, monthly; tests K-trends-001, K-algo-006
   nas100_orb30_break: {enabled: false}   # under test (Manager 2026-10-06): 30-min ORB break, stop at the middle: index_orb made cost-robust
-  supertrend_ema200_trend: {enabled: true, pin: [v4, v6], prune: [v1, v2, v3, v5]}    # on the demo (owner, 2026-10-06); v2 replaces v1 (owner, 2026-10-07: a better version is used instead): the H4 trend must agree, 10Y +0.09R/tr ±0.06 on 1,312 (v1 +0.04 ±0.05), above 0 from 3Y on, beats its placebo (p 0.011/0.001), 3x slippage 10Y +0.054; v4 replaces v3, v2 (the Lab, by the rule, 2026-10-09); v6 replaces v5 (the Lab, by the rule, 2026-10-11)
+  supertrend_ema200_trend: {enabled: true, pin: [v4], prune: [v1, v2, v3, v5, v6]}    # on the demo (owner, 2026-10-06); v2 replaces v1 (owner, 2026-10-07: a better version is used instead): the H4 trend must agree, 10Y +0.09R/tr ±0.06 on 1,312 (v1 +0.04 ±0.05), above 0 from 3Y on, beats its placebo (p 0.011/0.001), 3x slippage 10Y +0.054; v4 replaces v3, v2 (the Lab, by the rule, 2026-10-09); v5, v6 pruned: below v4 (10Y +148.9R, +187.0R vs +223.3R; v6 5Y +95.3R vs +105.2R), the switch of v6 over v5 undone: it never beat v4 (owner, 2026-10-11: the biggest total R trades)
   fx_ema_cross_daily_trend: {enabled: false}   # restored: backtests only until the Manager enables it
   xauusd_asia_drift: {enabled: false}   # restored: backtests only until the Manager enables it
   ger40_orb: {enabled: false}   # under test (Inventor 2026-10-07): index_orb's rule at the Xetra 09:00 open
@@ -17,7 +17,7 @@ families:
   ema200_adx_gold_cross: {enabled: false}   # harvested explore-20261007-1857#3 2026-10-09
   w52wh_long: {enabled: false}   # harvested explore-20261007-1857#5 2026-10-09
   ichimoku_tk_cloud: {enabled: false}   # harvested explore-20261007-1924#1 2026-10-09
-  xauusd_h4_donchian: {enabled: false}   # harvested slow-fx-carry-trend-gold-swing-rules#1 2026-10-09
+  xauusd_h4_donchian: {enabled: false, prune: [v2, v3, v4]}   # v2 (D1 trend), v3 (trend exit) below v1 on 3Y, 5Y, 10Y; v4 (break-even at 1R) the same trades as v1 to the cent (owner, 2026-10-11); harvested slow-fx-carry-trend-gold-swing-rules#1 2026-10-09
   xagusd_h1_ema_cross: {enabled: false}   # harvested slow-fx-carry-trend-gold-swing-rules#2 2026-10-09; v2 = relative ATR floor + expansion gate (v1 had 16 trades)
   xauusd_h4_breakout_ema: {enabled: false}   # harvested tv-xauusd-h4-trend-scripts#1 2026-10-09
   opex_week_long: {enabled: false}   # harvested explore-20261009-1754#2 2026-10-09
@@ -26,7 +26,7 @@ families:
   metals_january_long: {enabled: false}   # under test, written by the Manager 2026-10-10 from the inbox seasonality items
   halloween_index_long: {enabled: false}   # under test, written by the Manager 2026-10-10 from the inbox seasonality items
   santa_claus_index_long: {enabled: false}   # under test, written by the Manager 2026-10-10 from the inbox seasonality items
-  golden_master: {enabled: false}   # harvested tv-xagusd-xauusd-h1-strategy-scripts#1 2026-10-10
+  golden_master: {enabled: false, prune: [v2, v3]}   # v2 (H4 EMA 200) 3Y +36.4R vs v1 +43.0R (5Y, 10Y higher: not better by the rule), v3 (07-20 UTC) below on all (owner, 2026-10-11); harvested tv-xagusd-xauusd-h1-strategy-scripts#1 2026-10-10
   crypto_donchian_trend: {enabled: false}   # harvested bitcoin-ethereum-h1-h4-published-rules#2 2026-10-10
   xtiusd_seasonal_driving_long: {enabled: false}   # harvested oil-xtiusd-published-rules#1 2026-10-10
   xtiusd_ma_cross_long: {enabled: false}   # harvested oil-xtiusd-published-rules#3 2026-10-10
