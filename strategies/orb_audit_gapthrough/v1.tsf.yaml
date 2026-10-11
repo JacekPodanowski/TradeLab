@@ -1,0 +1,107 @@
+# Harvested from repo-breakout-fill-and-slippage-models#2 by the free research agents (2026-10-11); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: orb_audit_gapthrough
+  version: 1
+  name: ORB Audit (Gap-Through, Post-Fill Management)
+  author: webharvester
+  created: '2026-10-11'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: NAS100, XAUUSD, EURUSD. Opening Range Breakout with gap-aware stops (gapped stop fills
+    at next bar''s open) and trade management starting on the bar after fill (no look-ahead), per DanielSaarva/orb-backtest-audit.
+    Pessimistic same-bar SL+TP.
+
+    '
+  tags:
+  - orb
+  - breakout
+  - intraday
+  - gap-aware
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: repo-breakout-fill-and-slippage-models#2
+market:
+  symbols:
+  - NAS100
+  - XAUUSD
+  - EURUSD
+  timeframes:
+  - M5
+  - M15
+  context_timeframes:
+  - D1
+session:
+  timezone: America/New_York
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 09:30
+    - '12:00'
+  flatten:
+    at_session_end: true
+    before_weekend: true
+  max_hold: 2h
+params:
+  or_bars: 5
+  stop_at_or: true
+  tp_rr: 2.0
+  stop_atr_mult: 0.5
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  or_high:
+    fn: highest
+    length: $or_bars
+  or_low:
+    fn: lowest
+    length: $or_bars
+open:
+  long:
+    trigger: close > or_high[1]
+    order:
+      type: market
+  short:
+    trigger: close < or_low[1]
+    order:
+      type: market
+  max_per_day: 2
+  one_position: true
+close:
+  stop_loss:
+    atr: $stop_atr_mult
+  take_profit:
+    r: $tp_rr
+  same_bar:
+    stop_wins: true
+evolution:
+  tune:
+    tp_rr:
+      role: exit
+      min: 1.5
+      max: 2.5
+      step: 0.25
+    stop_atr_mult:
+      role: stop
+      min: 0.3
+      max: 0.8
+      step: 0.1
+    or_bars:
+      role: entry
+      choices:
+      - 3
+      - 5
+      - 8
+  constraints:
+  - tp_rr >= stop_atr_mult
+risk:
+  size: atr
+  risk_per_trade: 0.01
+  max_daily_risk: 0.02
