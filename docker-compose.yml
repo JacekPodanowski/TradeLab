@@ -2,9 +2,10 @@
 # project (`tradelab`) for the PC and the VPS (docs/VPS.md); the Trader is its `trader` service everywhere:
 #   LAB_MODE=vps     the VPS, 24/7, beside a web-hosting project: LAB_CORES / LAB_RAM_MB / LAB_DISK_GB keep the Lab
 #                    inside its share (research/resources.py); the VPS Manager shows and tunes it as one app
-#   LAB_MODE=local   the PC (development, the helper). Start only the services you need there
-#                    (`docker compose up -d db lab-sync research ...`): a plain `docker compose up -d` starts a Trader
-#                    too, and one token pair can't serve two Traders (the PC's Trader is for emergencies only)
+#   LAB_MODE=local   the PC (development, the helper): never commits, only follows main (gitsync.py)
+# The Trader and the harvester run on the VPS only: they are in the `vps` profile, which .env.vps switches on
+# (COMPOSE_PROFILES=vps). On the PC a plain `docker compose up -d` starts neither: one token pair can't serve two
+# Traders and one OpenCode login can't serve two harvesters. An emergency Trader on the PC: `docker compose up -d trader`.
 # Commands: docs/DOCKER.md. Secrets/ports come from .env; behaviour from control/*.yaml.
 # Web ports are bound to 127.0.0.1 only (not reachable from your network).
 # Memory: every container has a cap (RAM_*_MB in .env, defaults below); research's is LAB_RAM_MB (0 = none).
@@ -70,6 +71,7 @@ services:
     stop_grace_period: 60s        # a stop lets every running task save its place first (docs/CORES.md)
 
   harvester:                      # the free research agents: one OpenCode agent at a time over research/topics.yaml
+    profiles: [vps]               # the VPS only (COMPOSE_PROFILES=vps in .env.vps)
     build: {context: ., target: harvester}
     image: tradelab-harvester:latest
     container_name: tradelab-harvester
@@ -123,6 +125,7 @@ services:
       - /var/run/docker.sock:/var/run/docker.sock
 
   trader:                         # the Trader: the Lab reaches it at http://trader:8787 (TRADER_URL on the VPS)
+    profiles: [vps]               # the VPS only (COMPOSE_PROFILES=vps in .env.vps); naming it starts it anywhere
     image: ${TRADER_IMAGE:-tradelab-trader:latest}   # rebuilt on new code by scripts/trader_autodeploy.py (cron)
     build: {context: ., target: trader}
     container_name: tradelab-trader

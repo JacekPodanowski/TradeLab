@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from tradelab.gitsync import GitError, GitLink, GitSettings, _env, _mask_url, publish, pull, status
+from tradelab.gitsync import GitError, GitLink, GitSettings, _env, _mask_url, follow, publish, pull, status
 
 UTC = timezone.utc
 
@@ -170,7 +170,7 @@ def test_status_and_the_worker_clock(repos, monkeypatch):
     assert st["repo"] and st["branch"] == "main" and st["ahead"] == 0 and st["token"] is False
     (lab / "results").mkdir()
     (lab / "results" / "x.md").write_text("1")
-    link = GitLink(lab, env={})
+    link = GitLink(lab, env={"LAB_MODE": "vps"})
     t0 = datetime(2026, 9, 29, 12, tzinfo=UTC)
     done = link.tick(t0)
     assert "git:publish" in done
@@ -231,9 +231,41 @@ def test_the_worker_publishes_even_when_its_pull_is_blocked(repos):
     (lab / "README.md").write_text("in progress")                                # uncommitted: blocks the pull
     (lab / "results").mkdir()
     (lab / "results" / "BRIEF.md").write_text("brief")
-    done = GitLink(lab, {}).tick()
+    done = GitLink(lab, {"LAB_MODE": "vps"}).tick()
     assert "git:error" in done and "README.md" in done["git:error"]
     assert done["git:publish"]["aside"] == 1 and "results/BRIEF.md" in sh(bare, "ls-tree", "-r", "--name-only", "main")
+
+
+def test_the_pcs_lab_never_commits_and_only_fast_forwards(repos):
+    """LAB_MODE=local (the PC since 2026-10-10): the VPS's Lab publishes; the PC's follows main and never commits,
+    even with publish: true in the shared control/bot.yaml."""
+    lab, other, bare = repos
+    (lab / "results").mkdir()
+    (lab / "results" / "x.md").write_text("the PC's own result")
+    link = GitLink(lab, env={})                                                      # no LAB_MODE: local
+    t0 = datetime(2026, 10, 11, 12, tzinfo=UTC)
+    assert link.tick(t0) == {} and sh(bare, "rev-list", "--count", "main") == "1"   # nothing committed or pushed
+    (other / "README.md").write_text("from the VPS")
+    sh(other, "commit", "-qam", "vps: results")
+    sh(other, "push", "-q", "origin", "main")
+    done = link.tick(t0 + timedelta(minutes=10))
+    assert done["git:pull"]["changed"] and (lab / "README.md").read_text() == "from the VPS"
+    assert (lab / "results" / "x.md").exists() and sh(lab, "rev-list", "--count", "HEAD") == "2"
+    # an edit main also changed, or a local commit: only fetched, nothing of anyone's moved
+    (other / "README.md").write_text("again")
+    sh(other, "commit", "-qam", "vps: again")
+    sh(other, "push", "-q", "origin", "main")
+    (lab / "README.md").write_text("a session's work")
+    r = follow(lab, GitSettings())
+    assert not r["changed"] and "README.md" in r["held"] and r["behind"] == 1
+    assert (lab / "README.md").read_text() == "a session's work"
+    sh(lab, "checkout", "-q", "README.md")
+    (lab / "notes.txt").write_text("n")
+    sh(lab, "add", "notes.txt")
+    sh(lab, "commit", "-qm", "owner: local")
+    r = follow(lab, GitSettings())
+    assert not r["changed"] and "local commit" in r["held"]
+    assert sh(lab, "log", "-1", "--format=%s") == "owner: local"
 
 
 def test_a_stale_git_lock_is_removed_and_a_fresh_one_is_left(repos):

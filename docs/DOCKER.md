@@ -10,9 +10,11 @@ TradeLab runs as one Docker compose project, `tradelab` (`docker-compose.yml`), 
 - **The Trader** is the deployable trading bot: the `trader` service (one container, code baked into its image).
 - **The Lab** is everything else: `db`, `lab-sync`, `research`, `harvester` (the free research agents: it mounts only `../WebHarvester`, [FREE_RESEARCH.md](FREE_RESEARCH.md)), `analyzer`, `dashboard` and `autoheal`.
 
-**One token pair serves one Trader.** The VPS runs the Trader 24/7; on the PC start only the services you need
-(`docker compose up -d db lab-sync research ...`), because a plain `docker compose up -d` starts a second Trader. The
-PC's Trader is for emergencies only ([VPS.md](VPS.md#the-emergency-trader-on-the-pc-manual-only)).
+**One token pair serves one Trader.** The VPS runs the Trader and the harvester 24/7: both are in the `vps` compose
+profile, which only the VPS switches on (`COMPOSE_PROFILES=vps` in `.env.vps`). On the PC a plain
+`docker compose up -d` starts the rest of the Lab without them. The PC's Lab never commits or pushes; it only fetches
+`main` and fast-forwards when nothing local is in the way (`LAB_MODE=local`, `gitsync.follow`). The PC's Trader is for
+emergencies only ([VPS.md](VPS.md#the-emergency-trader-on-the-pc-manual-only)).
 
 The Lab always starts the connection. Every minute it checks the Trader's status (`TRADER_URL` in `.env`). Every 4 hours it collects the Trader's new trades and acknowledges them, so the Trader can delete them. It also sends the trading settings whenever `control/` or the strategies change. The Trader never calls the Lab; it only answers, with `TRADER_TOKEN`.
 

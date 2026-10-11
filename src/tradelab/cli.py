@@ -344,8 +344,10 @@ def _sync_worker(args) -> int:
             if lab.clients():
                 for k, v in lab.tick().items():
                     logging.getLogger("tradelab.lab").info("%s: %s", k, v)
-            write_lab_md(root, data_dir(), git_config(root), gitlink.last_error)   # results/LAB.md, published with results/
-            if time.monotonic() - since_at > 300:        # results/SINCE.md: what changed since the Manager's / Inventor's last run
+            vps = gitlink.mode != "local"                # the PC leaves LAB.md / SINCE.md to the VPS (they'd block its fast-forwards)
+            if vps:
+                write_lab_md(root, data_dir(), git_config(root), gitlink.last_error)   # results/LAB.md, published with results/
+            if vps and time.monotonic() - since_at > 300:   # results/SINCE.md: what changed since the Manager's / Inventor's last run
                 since_at = time.monotonic()
                 from .research.since import write_since_md
                 write_since_md(root)

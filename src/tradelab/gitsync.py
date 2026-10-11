@@ -21,6 +21,10 @@ credentials are used (they exist on the PC; the Lab's container has none).
 - stale lock: a crashed or killed git command leaves `.git/index.lock` behind and every later git command (the
   Lab's, every session's) fails (2026-10-09: the Lab could not commit for 3 hours). `clear_stale_lock` removes a
   lock older than LOCK_STALE_S (no git command of ours runs that long) before each git call, and logs it.
+- LAB_MODE=local (the PC, since the Lab moved to the VPS on 2026-10-10): the VPS's Lab is the one that publishes,
+  so the PC's never commits or pushes, whatever control/bot.yaml says (the file is shared through git). Its pull
+  becomes `follow`: fetch main, and fast-forward only when nothing local is in the way (no local commits, no
+  uncommitted edits to the files main changed); otherwise it has only fetched and tries again next time.
 """
 from __future__ import annotations
 
@@ -321,11 +325,35 @@ def pull(root: Path, s: GitSettings | None = None, paths: list[str] | None = Non
     return {"from": before, "to": after, "changed": before != after, "code": code}
 
 
+def follow(root: Path, s: GitSettings | None = None) -> dict:
+    """The PC's pull (LAB_MODE=local): fetch main, then fast-forward only when no local commit and no uncommitted
+    edit to a file main changed is in the way. Never commits, never rebases anyone's work; `held` says why not."""
+    s = s or GitSettings.from_env()
+    _on_branch(root, s, "fetch")
+    _ok(git(root, s, "fetch", "--quiet", s.remote, s.branch, timeout=120), s, "fetch")
+    up = _upstream(s)
+    ahead, behind = _counts(root, s)
+    if not behind:
+        return {"ahead": ahead, "behind": 0, "changed": False}
+    if ahead:
+        return {"ahead": ahead, "behind": behind, "changed": False, "held": f"{ahead} local commit(s) not on main"}
+    incoming = {f for f in git(root, s, "diff", "--name-only", "-z", f"HEAD...{up}").stdout.split("\0") if f}
+    clash = sorted(incoming & _dirty(root, s))
+    if clash:
+        return {"ahead": 0, "behind": behind, "changed": False, "held": f"local edits to {', '.join(clash[:5])}"}
+    before = git(root, s, "rev-parse", "--short", "HEAD").stdout.strip()
+    _ok(git(root, s, "merge", "--ff-only", "--autostash", "--quiet", up, timeout=180), s, "fast-forward")
+    after = git(root, s, "rev-parse", "--short", "HEAD").stdout.strip()
+    code = bool(git(root, s, "diff", "--name-only", before, after, "--", "src", "pyproject.toml").stdout.strip())
+    return {"from": before, "to": after, "behind": behind, "changed": True, "code": code}
+
+
 class GitLink:
-    """The lab-sync worker's clock for publish and pull."""
+    """The lab-sync worker's clock for publish and pull. LAB_MODE=local: never publishes, follows main instead."""
 
     def __init__(self, root: Path, env: Mapping[str, str] | None = None):
-        self.root, self.s = root, GitSettings.from_env(env)
+        from .research.resources import mode
+        self.root, self.s, self.mode = root, GitSettings.from_env(env), mode(env)
         self.last_pull: datetime | None = None
         self.last_publish: datetime | None = None
         self.last_error: str = ""
@@ -339,12 +367,13 @@ class GitLink:
             if cfg["pull"] and (self.last_pull is None or now - self.last_pull >= timedelta(minutes=cfg["pull_every_min"])):
                 self.last_pull = now
                 try:
-                    r = pull(self.root, self.s, list(cfg["publish_paths"]))
+                    r = (follow(self.root, self.s) if self.mode == "local"
+                         else pull(self.root, self.s, list(cfg["publish_paths"])))
                     if r["changed"]:
                         done["git:pull"] = r
                 except Blocked as e:                                 # publishing still goes on (aside)
                     blocked = str(e)
-            if cfg["publish"] and (self.last_publish is None or now - self.last_publish >= timedelta(minutes=cfg["publish_every_min"])):
+            if cfg["publish"] and self.mode != "local" and (self.last_publish is None or now - self.last_publish >= timedelta(minutes=cfg["publish_every_min"])):
                 self.last_publish = now
                 r = publish(self.root, paths=list(cfg["publish_paths"]), s=self.s)
                 if r.get("committed") or r.get("aside"):

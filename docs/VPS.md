@@ -28,7 +28,8 @@ network. Nothing new is exposed to the internet. Until then the panel is reached
 
 | Key | PC (`local`) | VPS (`vps`) | What it does |
 |---|---|---|---|
-| `LAB_MODE` | `local` | `vps` | the Trader's autodeploy picks its compose file by it; later phases switch containers by it |
+| `LAB_MODE` | `local` | `vps` | `local`: the Lab never commits or pushes, it only fetches `main` and fast-forwards when nothing local is in the way (agent sessions work in that checkout) and leaves `results/LAB.md` and `SINCE.md` to the VPS |
+| `COMPOSE_PROFILES` | empty | `vps` | the `vps` profile adds the Trader and the harvester: a plain `docker compose up -d` on the PC starts neither |
 | `TRADER_URL` | `http://host.docker.internal:8787` | `http://trader:8787` | where the Lab finds the Trader |
 | `LAB_CORES` | empty (= `research.cores`, 6) | `4` until YES joins (~2026-11-10), then `3` | research workers at most, and the research container's CPU cap (`cpus:`) |
 | `LAB_RAM_MB` | empty (no cap) | `5632` until YES joins, then 2304-3072 (2304 alone ran out of memory) | the research container's memory, no swap on top; the workers are sized to fit it |
