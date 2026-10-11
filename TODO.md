@@ -36,6 +36,9 @@
 Everything runs (2026-10-11): the VPS runs the Lab, the Trader, the harvester and the lab-api (no panel); the PC runs the panel (reading the VPS through the lab-api) and the helper (lending its cores); the ops cron is on; `.env` carries `LAB_TOKEN` and the link settings, `.env.vps` the VPS's `LAB_LINK_HOST`. Left for you:
 - When YES joins (~2026-11-10): set `.env.vps` back to `LAB_CORES=3` and `LAB_RAM_MB` 2304-3072 (the tray pushes it on save).
 
+### Switch xauusd_h4_donchian@v5 on for the demo?
+Manager, 2026-10-12. Long gold on an H4 break of the 20-bar high above the EMA 200, break-even at 1R. 3Y +0.50R/tr ±0.21 on 105, 5Y +0.27 ±0.17 on 160, 10Y +0.15 ±0.12 on 301 (every 90% interval above 0). Direction placebo p 0.003 (5Y) / 0.002 (10Y); 3x slippage 5Y +0.27, 10Y +0.14. **Caveat:** the timing placebo (10Y p 0.056) says much of the edge is gold's drift above the EMA 200, not the breakout; gold is long-only here. Recommend yes on the demo, small. Switch on = `enabled: true` for the family in control/portfolio.yaml (v1 would trade beside v5; `prune: [v1]` if you want v5 alone).
+
 ### Switch the routines back on
 The Manager, the Inventor and the Developer routines are **off** (paused on 2026-10-10; claude.ai → Code → Routines).
 Only the new **Keeper** (Haiku, 08:00 and 16:00 UTC) runs, from 2026-10-12. When you want the whole team: switch on

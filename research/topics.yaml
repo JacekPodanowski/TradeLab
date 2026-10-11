@@ -13,19 +13,19 @@
 # GitHub repos first (owner, 2026-10-05): repos with code and published results are the top source.
 
 topics:
-  # Manager 2026-10-11: the five reviewed topics removed; new gaps: NAS100/US500 intraday, EUR/GBP crosses, USDJPY/AUD/CAD, slow weekly/monthly, cost-modelling repos
-  - id: tv-nas100-us500-h1-h4-strategy-scripts
-    topic: "TradingView and MQL5 strategies for NAS100 and US500 on H1 to H4 (not opening-range breakouts, which we hold) with a tester result after commission and exact rules: entry, stop, target, session, trade count, years. Skip anything without trade counts"
+  # Manager 2026-10-12: the five reviewed topics removed; new gaps: crypto H4 trend beyond BTC, GER40 and silver, DAX/FX session rules, slow gold filters, exits for trend families
+  - id: crypto-eth-sol-xrp-h4-d1-published-rules
+    topic: "Published rules for ETHUSD, SOLUSD, XRPUSD on H4 and D1 (trend, breakout, volatility regime) with a backtest after fees: entry, stop, target, trade count, years (2018+). Prefer GitHub repos and TradingView scripts with a results table. Skip anything on BTC only and anything needing funding rates or order-book data."
     searches: 10
-  - id: tv-eurusd-gbpusd-h4-d1-strategy-scripts
-    topic: "TradingView and MQL5 CodeBase strategies for EURUSD and GBPUSD on H4 and D1 with exact rules and a tester result after costs: entry, stop, target, trade count, years. Skip anything without trade counts"
+  - id: ger40-xagusd-h1-h4-published-rules
+    topic: "TradingView, MQL5 and ProRealCode strategies for GER40 (DAX) and XAGUSD on H1 to H4 (not opening-range breakouts, not London breakouts) with exact rules and a tester result after costs: entry, stop, target, trade count, years."
     searches: 10
-  - id: mql5-usdjpy-audusd-usdcad-h1-h4-rules
-    topic: "MQL5 CodeBase, cTrader cBots and ProRealCode strategies for USDJPY, AUDUSD and USDCAD on H1 to H4 with exact rules and a published backtest including trade count and years; skip carry and news trading"
+  - id: trend-exit-and-stop-research-for-breakouts
+    topic: "Research on exits for Donchian and EMA trend-breakout systems on gold and crypto: ATR trailing versus channel exit versus time stop versus break-even, with out-of-sample numbers (R per trade, profit factor, trade count). Which exit raised total R over 10 years and why. Papers, repos and published backtests with exact parameters."
     searches: 10
-  - id: weekly-monthly-trend-rotation-indices-gold
-    topic: "Slow weekly and monthly rules on indices, gold and crypto (trend, rotation, 10-month moving average, dual momentum) with published results over 10+ years, trade counts and costs; rules exact enough to write on H4 with D1 context"
+  - id: gold-regime-filters-d1-published
+    topic: "Regime filters that raised the total profit of long-gold trend systems (D1 EMA/SMA slope, ADX, volatility percentile, real-yield or dollar proxies computable from prices) with published out-of-sample numbers and the number of trades kept. Exact rules only; no filter that needs data other than OHLC of our 16 symbols."
     searches: 10
-  - id: repo-breakout-fill-and-slippage-models
-    topic: "GitHub repos with code and results on realistic fill, spread and slippage modelling for breakout strategies in backtests (stop-order slippage, spread widening at breakouts, break-even cost); licence, method, what we could adopt for audit A-25"
+  - id: fx-majors-h4-d1-trend-and-reversal-rules
+    topic: "EURUSD, GBPUSD, USDJPY, AUDUSD, USDCAD H4 and D1 strategies (trend following, breakout, pullback in trend, session-time rules) with a 10-year backtest after spread and commission: entry, stop, target, trade count. Skip carry, news trading and anything already in failed lines such as London breakout and Supertrend crossovers."
     searches: 10

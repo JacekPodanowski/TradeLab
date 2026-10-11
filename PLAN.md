@@ -29,6 +29,7 @@ Every improvement that worked is in knowledge/compendium.md → Improvements tha
 
 ## Last runs
 
+- Manager (Sonnet 5.5) · 2026-10-12 00:15 UTC · Lab ok (restarts are planned code exits; lab commit 22:54, Trader healthy) · cleared the inbox (13 files, all drafts checked: 8 already archived by the Lab, bb_rsi/gold_pullback/nas100_macd under test), archived 3 untestable seasonal calendar longs, 5 new topics; **xauusd_h4_donchian@v5 passes placebo + stress: For you task**; no tools run (venv install stalled), so knowledge check and doctor not run.
 - Inventor (Opus 5.5) · 2026-10-11 21:30 UTC · Lab queue empty · **the significant step: a tool that was wrong, fixed (direction 1,
   CLAUDE.md task G)**: `close:` keys the engine never read (`breakeven`, `exit`, `target`) ran 12 strategies without their exits; validate
   refuses them, the intake renames them; 6 versions test the rules as written; IDEAS I-023 (the timing placebo for "proven").
@@ -61,9 +62,6 @@ strategy, code to build), at most 3 lines each; the Inventor removes what it too
 
 Handoffs from the Inventor (a Manager task it saw undone), at most 3 lines each; the Manager removes what it did.
 
-- 2026-10-11 · The seasonal families you wrote (halloween_index_long, santa_claus_index_long, metals_january_long) used
-  `close.exit:`, which the engine never read: each held to its max_hold, not its month rule (the key is removed now,
-  validate refuses it). A v2 with `exit_when:` is yours if they are worth it (all under 100 trades over 10Y).
 
 ## For the Developer
 
