@@ -42,9 +42,9 @@ The broker research (research/owner/) finds a near-tie on published costs: **do 
 
 The research tools of Phase 3 are built and ran their first full passes on the Lab (2026-10-01/02): no tuned version, no confirmed formation. On 2026-10-02 the owner lowered the evolver's bar to +0.10R a trade and approved better formation testing and safe research improvements; the cloud session built them (History) and merged them into `main`, and the Lab runs them by itself: the evolver searches every family again, the Formationer re-tests its edges with the cost-aware stop, the bar check writes results/DATA.md. Their results are read (History, 2026-10-05): nothing passed; the Manager's routine now reads the Lab's results every run (MANAGER.md). Checks on the running Lab are small Haiku tasks (`ssh vps1`). `data/` stays on the VPS; what a cloud task needs comes as a summary in `results/` (GITHUB.md §5).
 
-### Haiku 1 · WORKING
+### Haiku 1 · STOPPED
 
-Status: T-93 comment pushed to main (2026-10-11 12:45 UTC); waiting for the jobs lane's answer before checking the meta-label table; then T-94 and T-96.
+Status: stopped 2026-10-11 ~12:53 UTC, the shell's ssh and panel calls were refused by the sandbox. Done: T-93 comment pushed (588dab7); T-94 ops files pushed (088342d) and lab-api healthz ok with 401 without a token; T-96 on the PC: helper log clean, state.json link ok with 3 running, VPS status.json helper online, cores_pc 6, panel Cores card shows PC 1 … cores; back-off not checked (needs the PC load task). Left: T-93's answer on the VPS (results/jobs/metalabel-winners.md still REFUSED at 12:50; the VPS checkout was at d76381b, before 588dab7); T-94's Sleep test on the VPS, Trader and Review pages, and the answers results/ops/first-check.md and first-logs.md (then delete both ops files); T-96's back-off.
 
 `You are Haiku 1: do every task assigned to you in TODO.md, following CLAUDE.md.`
 
