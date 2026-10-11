@@ -54,3 +54,5 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-10 · **three_amigos** · 3Y -0.06R/tr ±0.03 on 3181: loses now, the interval is below 0
 - 2026-10-10 · **macd_sma200_cross** · 3Y +0.001R/tr on 463 (not above +0.02: no edge now), 10Y -28.4R (-0.02R/tr) on 1426: none overall
 - 2026-10-11 · **eighty_twenty_bar** · 3Y -0.13R/tr ±0.06 on 352: loses now, the interval is below 0
+- 2026-10-11 · **xtiusd_ma_cross_long** · 10Y -0.03R/tr on 12 trades: about 1 trade a year, can never reach 100; the source itself shows no edge vs buy and hold
+- 2026-10-11 · **xtiusd_seasonal_driving_long** · 10Y +0.40R/tr ±1.12 on 17 trades: about 2 trades a year, can never reach 100, interval spans 0 (untestable)

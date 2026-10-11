@@ -189,7 +189,7 @@ def test_missing_or_old_snapshot_fails():
 def test_container_down_unhealthy_or_crash_looping_fails():
     f = facts()
     f["containers"][0].update(state="exited", exit_code=1)
-    f["containers"][2].update(restarts=4, uptime_s=300)
+    f["containers"][2].update(restarts=4, uptime_s=120)
     f["containers"][3].update(health="unhealthy")
     c = checks(good_files(f))["Containers running"]
     assert not c.ok and "analyzer exited (exit 1)" in c.evidence and "lab-sync 4 restarts" in c.evidence

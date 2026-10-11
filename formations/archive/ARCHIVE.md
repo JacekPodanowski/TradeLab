@@ -133,3 +133,7 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-10 · **midday_mean_reversion** · rejected; 25,714 events; excess +0.01 R; as a trade -0.17R after costs on 25,685
 - 2026-10-10 · **magic_hour_reversion** · rejected; 27,457 events; excess +0.01 R; as a trade -0.31R after costs on 45,349
 - 2026-10-10 · **one_way_open** · rejected; 11,863 events; excess +0.01 R; as a trade -0.17R after costs on 11,662
+- 2026-10-11 · **cp_broadening_top_wide** · wide copy: excess +0.07R, q 0.72 on 222 events; -0.10R as a trade after costs on 229
+- 2026-10-11 · **pwh_pwl_sweep_reversal_eurusd_wide** · wide copy: excess +0.07R, q 0.35 on 1003 events; -0.03R as a trade after costs on 1773
+- 2026-10-11 · **island_reversal_top_wide** · 21 events (wide copy, nothing left to widen), interval spans 0: cannot reach 100
+- 2026-10-11 · **nas100_turn_of_month_wide** · retest of K-indices-003: excess +0.07R, q 0.556 on 216 events; +0.03R as a trade on 218, interval spans 0

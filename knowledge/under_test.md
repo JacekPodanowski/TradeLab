@@ -30,16 +30,6 @@ comes in only with its test (knowledge/README.md).
 
 ## Indices (NAS100)
 
-### K-indices-003 · The turn of the month is when stocks rise
-**Rule:** Index returns concentrate in the window from the last trading day of a month to the first three trading days of the next (pension and payroll inflows, rebalancing).
-**Applies to:** NAS100, daily bias.
-**Source:** Lakonishok, J. & Smidt, S. (1988), Are Seasonal Anomalies Real? A Ninety-Year Perspective, Review of Financial Studies 1(4); McConnell, J.J. & Xu, W. (2008), Equity Returns at the Turn of the Month, Financial Analysts Journal 64(2).
-**Evidence:** paper (replicated over decades and markets).
-**Tested by:** formation nas100_turn_of_month (needs_more_data); retest: formation nas100_turn_of_month_wide (NAS100 + US500, written 2026-10-09)
-**Result (formation nas100_turn_of_month_wide, 2026-10-09):** needs_more_data: inconclusive: excess +0.07 R, q 0.556; as a trade +0.03R after costs on 218 → results/formations/nas100_turn_of_month_wide.md
-**Result (formation nas100_turn_of_month, 2026-10-06):** needs_more_data (archived): inconclusive: excess +0.06 R, q 0.654; as a trade +0.04R after costs on 109 → results/formations/nas100_turn_of_month.md
-**Use:** a long-bias filter to test on NAS100 strategies; `trading_days_to_month_end() == 0` selects the last day; first test: formations/nas100_turn_of_month.yaml.
-
 ## Gold (XAUUSD)
 
 ## Energy (XTIUSD)

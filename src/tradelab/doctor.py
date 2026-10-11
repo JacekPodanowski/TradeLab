@@ -34,7 +34,7 @@ GAP_MAX = timedelta(minutes=30)                    # a Trader GAP or RESTART lon
 MEM_FULL = 0.95                                    # a container at 95% of its memory limit
 DATA_FULL = 0.80                                   # data/ against LAB_DISK_GB
 DISK_FULL = 0.90
-CRASH_LOOP = (3, timedelta(hours=1))               # restarts and an uptime shorter than this
+CRASH_LOOP = (3, timedelta(minutes=5))              # restarts and an uptime shorter than this (a planned exit for new code restarts once and then runs for minutes)
 ERROR_BURST = (10, timedelta(hours=1))             # an error group this often, last seen this recently
 HARVESTER_STUCK = timedelta(hours=2)               # one topic is cut at 1 h (research/harvester.py TOPIC_LIMIT_S)
 HARVESTER_FAILED = 2                               # topics marked failed

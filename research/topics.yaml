@@ -13,35 +13,19 @@
 # GitHub repos first (owner, 2026-10-05): repos with code and published results are the top source.
 
 topics:
-  # Manager 2026-10-07: gaps from the inbox review and the tools audit (A-25, A-27)
-  # Manager 2026-10-10: gaps from this run (TD Sequential invalid x7, gold/silver ratio needs a cross-symbol series, long-hold calendar rules)
-  - id: tv-xagusd-xauusd-h1-strategy-scripts
-    topic: "TradingView and MQL5 strategies for XAGUSD and XAUUSD on M30 to H4 with a tester result after commission and exact rules: entry, stop, target, session, trade count, years. Skip anything without trade counts"
+  # Manager 2026-10-11: the five reviewed topics removed; new gaps: NAS100/US500 intraday, EUR/GBP crosses, USDJPY/AUD/CAD, slow weekly/monthly, cost-modelling repos
+  - id: tv-nas100-us500-h1-h4-strategy-scripts
+    topic: "TradingView and MQL5 strategies for NAS100 and US500 on H1 to H4 (not opening-range breakouts, which we hold) with a tester result after commission and exact rules: entry, stop, target, session, trade count, years. Skip anything without trade counts"
     searches: 10
-    focus: "Per script: URL, exact rules, timeframe, trades, period, net result, costs charged"
-    where: "TradingView open scripts, MQL5 CodeBase, ProRealCode"
-
-  - id: tv-us500-ger40-daily-swing-scripts
-    topic: "Daily and H4 swing strategies on US500, GER40 and NAS100 (trend, pullback, breakout, mean reversion) with a strategy-tester result, trade count over 100 and costs. Exact entry, exit and stop"
+  - id: tv-eurusd-gbpusd-h4-d1-strategy-scripts
+    topic: "TradingView and MQL5 CodeBase strategies for EURUSD and GBPUSD on H4 and D1 with exact rules and a tester result after costs: entry, stop, target, trade count, years. Skip anything without trade counts"
     searches: 10
-    focus: "Per script: rules, symbol, timeframe, trades, years, net result, commission and swap"
-    where: "TradingView open scripts, QuantConnect forum, Quantpedia"
-
-  - id: fx-majors-h4-d1-published-rules
-    topic: "Published H4 and D1 rule sets on EURUSD, GBPUSD, USDJPY, AUDUSD, USDCAD with at least 100 trades and results after spread: trend, breakout, pullback, volatility-contraction. Exact rules and test years"
-    searches: 12
-    focus: "Per source: rule, symbols, years, trades, net result, spread assumed"
-    where: "papers, MQL5 CodeBase, TradingView tester panels, GitHub repos with published results"
-
-  - id: bitcoin-ethereum-h1-h4-published-rules
-    topic: "BTCUSD and ETHUSD strategies on H1 to D1 with published trade counts and results after fees: trend, breakout, funding or weekend effects, volatility regimes. Exact rules, years, fees"
+  - id: mql5-usdjpy-audusd-usdcad-h1-h4-rules
+    topic: "MQL5 CodeBase, cTrader cBots and ProRealCode strategies for USDJPY, AUDUSD and USDCAD on H1 to H4 with exact rules and a published backtest including trade count and years; skip carry and news trading"
     searches: 10
-    focus: "Per source: rule, symbol, years, trades, net result, fees, whether out-of-sample"
-    where: "papers (SSRN, arXiv), GitHub repos with results, TradingView tester panels"
-
-  - id: oil-xtiusd-published-rules
-    topic: "Rules for crude oil (XTIUSD/WTI/Brent) on H1 to D1 with published results after costs: trend, inventory-day (Wednesday EIA) behaviour, roll and seasonal effects, breakout. Exact entry/exit, trade counts, years"
+  - id: weekly-monthly-trend-rotation-indices-gold
+    topic: "Slow weekly and monthly rules on indices, gold and crypto (trend, rotation, 10-month moving average, dual momentum) with published results over 10+ years, trade counts and costs; rules exact enough to write on H4 with D1 context"
     searches: 10
-    focus: "Per source: rule, years, trades, net result, costs, swap/roll treatment"
-    where: "papers, Quantpedia, TradingView tester panels, GitHub"
-
+  - id: repo-breakout-fill-and-slippage-models
+    topic: "GitHub repos with code and results on realistic fill, spread and slippage modelling for breakout strategies in backtests (stop-order slippage, spread widening at breakouts, break-even cost); licence, method, what we could adopt for audit A-25"
+    searches: 10
