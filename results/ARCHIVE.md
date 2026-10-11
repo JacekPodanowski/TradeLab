@@ -3,7 +3,8 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- nothing
+- formation **adr_exhaustion_reversal**: rejected; 7,954 events; excess +0.03 R; as a trade -0.13R after costs on 10,303
+- formation **gold_london_open_0815**: rejected; 2,574 events; excess -0.02 R; as a trade -0.20R after costs on 2,574
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-11 · **xtiusd_seasonal_driving_long** · 10Y +0.40R/tr ±1.12 on 17 trades: about 2 trades a year, can never reach 100, interval spans 0 (untestable)
@@ -68,7 +69,9 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - formation: 2026-10-11 · **overnight_first_halfhour_reversal** · rejected; 4,820 events; excess +0.01 R; as a trade -0.16R after costs on 4,811
 - formation: 2026-10-11 · **nas100_turn_of_month_wide** · retest of K-indices-003: excess +0.07R, q 0.556 on 216 events; +0.03R as a trade on 218, interval spans 0
 - formation: 2026-10-11 · **island_reversal_top_wide** · 21 events (wide copy, nothing left to widen), interval spans 0: cannot reach 100
+- formation: 2026-10-11 · **gold_london_open_0815** · rejected; 2,574 events; excess -0.02 R; as a trade -0.20R after costs on 2,574
 - formation: 2026-10-11 · **cp_broadening_top_wide** · wide copy: excess +0.07R, q 0.72 on 222 events; -0.10R as a trade after costs on 229
+- formation: 2026-10-11 · **adr_exhaustion_reversal** · rejected; 7,954 events; excess +0.03 R; as a trade -0.13R after costs on 10,303
 - formation: 2026-10-10 · **xauusd_stoch_extreme_reversion_wide** · rejected; 15,854 events; excess -0.00 R; as a trade -0.18R after costs on 25,864
 - formation: 2026-10-10 · **xauusd_stoch_extreme_reversion** · superseded by xauusd_stoch_extreme_reversion_wide (the same claim on more data: rejected); 255 events; excess +0.03 R; as a trade -0.05R after costs on 389
 - formation: 2026-10-10 · **xauusd_hour_0500_drift** · rejected; 2,580 events; excess +0.00 R; as a trade -0.07R after costs on 2,580

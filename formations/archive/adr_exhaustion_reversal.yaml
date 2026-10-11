@@ -65,4 +65,26 @@ evolution:
     role: threshold
   - name: channel
     role: lookback
-status: untested
+status: rejected
+results:
+  tested: '2026-10-11'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 7954
+  excess_r: 0.029
+  ci: [0.007, 0.051]
+  p: 0.02769
+  q: 0.1604
+  hit: 0.465
+  baseline_hit: 0.437
+  backtest:
+    trades: 10303
+    e_r: -0.129
+    ci: [-0.149, -0.108]
+    pf: 0.76
+    total_r: -1325.3
+    cost_atr: 0.148
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.03 R, 90% CI top +0.05 < 0.1; as a trade -0.13R after costs on 10303'
+  report: results/formations/adr_exhaustion_reversal.md

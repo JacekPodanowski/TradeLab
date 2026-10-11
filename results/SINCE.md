@@ -9,17 +9,18 @@ Research queue: empty: the cores are free.
   - bb_rsi_mean_reversion_h4@v1 (new): 3Y +0.05R/tr ±0.07 on 371 · 5Y +0.03R/tr ±0.06 on 630 · 10Y +0.00R/tr ±0.04 on 1302
   - nas100_macd_session@v1 (new): 3Y +0.05R/tr ±0.09 on 361 · 5Y +0.08R/tr ±0.07 on 599 · 10Y -0.03R/tr ±0.05 on 1180
   - intraday_zscore_reversion@v1 (new): 3Y -0.09R/tr ±0.00 on 49042 · 5Y -0.09R/tr ±0.00 on 81921 · 10Y -0.10R/tr ±0.00 on 160990
-- formation verdicts: 1 new or moved → results/formations/INDEX.md:
-  - overnight_first_halfhour_reversal: rejected (no edge: excess +0.01 R, 90% CI top +0.03 < 0.1; as a trade -0.16R after costs on 4811)
+- formation verdicts: 2 new or moved → results/formations/INDEX.md:
+  - adr_exhaustion_reversal: rejected (no edge: excess +0.03 R, 90% CI top +0.05 < 0.1; as a trade -0.13R after costs on 10303)
+  - gold_london_open_0815: rejected (no edge: excess -0.02 R, 90% CI top +0.02 < 0.1; as a trade -0.20R after costs on 2574)
 - job answers: 2 new → results/jobs/<name>.md: auto-placebo-bb_rsi_mean_reversion_h4-v1, auto-stress-bb_rsi_mean_reversion_h4-v1
 - evolver: 2 search(es) → results/EVOLVER.md: 2 kept, 0 refused, 0 error(s)
   - bb_rsi_mean_reversion_h4: nothing (no evolution: no step better on train, at full and half steps)
   - nas100_macd_session: nothing (no evolution: no step better on train, at full and half steps)
-- drafts from the free agents → research/intake.jsonl: 7 archived, 11 imported
-- archived: 7 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- drafts from the free agents → research/intake.jsonl: 9 archived, 11 imported
+- archived: 9 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-11 · **us500_ema_adx_trend** · 3Y -0.078R/tr on 184 (not above +0.02: no edge now), 10Y -118.6R (-0.19R/tr) on 633: none
   - 2026-10-11 · **nq_intraday_breakout_fill_audit** · 3Y -0.05R/tr ±0.04 on 3039: loses now, the interval is below 0
-  - … 5 more
+  - … 7 more
 - nothing new: version switches, strategies from formations
 
 Decisions left for the Manager:
@@ -35,17 +36,18 @@ Decisions left for the Manager:
   - supertrend_ema200_trend@v6 (new): 3Y +0.26R/tr ±0.16 on 368 · 5Y +0.16R/tr ±0.13 on 596 · 10Y +0.18R/tr ±0.11 on 1033
   - xauusd_h4_donchian@v4 (new): 3Y +0.51R/tr ±0.24 on 103 · 5Y +0.32R/tr ±0.19 on 156 · 10Y +0.14R/tr ±0.14 on 291
   - … 5 more
-- formation verdicts: 1 new or moved → results/formations/INDEX.md:
-  - overnight_first_halfhour_reversal: rejected (no edge: excess +0.01 R, 90% CI top +0.03 < 0.1; as a trade -0.16R after costs on 4811)
+- formation verdicts: 2 new or moved → results/formations/INDEX.md:
+  - adr_exhaustion_reversal: rejected (no edge: excess +0.03 R, 90% CI top +0.05 < 0.1; as a trade -0.13R after costs on 10303)
+  - gold_london_open_0815: rejected (no edge: excess -0.02 R, 90% CI top +0.02 < 0.1; as a trade -0.20R after costs on 2574)
 - job answers: 12 new → results/jobs/<name>.md: auto-placebo-bb_rsi_mean_reversion_h4-v1, auto-placebo-golden_master-v2, auto-placebo-index_orb-v3 …
 - evolver: 18 search(es) → results/EVOLVER.md: 17 kept, 1 refused, 0 error(s)
   - bb_rsi_mean_reversion_h4: nothing (no evolution: no step better on train, at full and half steps)
   - ema200_adx_gold_cross: nothing (no evolution: no step better on train, at full and half steps)
-- drafts from the free agents → research/intake.jsonl: 7 archived, 11 imported
-- archived: 13 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- drafts from the free agents → research/intake.jsonl: 9 archived, 11 imported
+- archived: 15 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-11 · **xtiusd_ma_cross_long** · 10Y -0.03R/tr on 12 trades: about 1 trade a year, can never reach 100; the source itself
   - 2026-10-11 · **xtiusd_seasonal_driving_long** · 10Y +0.40R/tr ±1.12 on 17 trades: about 2 trades a year, can never reach 100, in
-  - … 11 more
+  - … 13 more
 - version switches and improvements → control/portfolio.yaml, knowledge/compendium.md: 5
   - index_orb: pin ['v2'], prune ['v1', 'v3'] (was ['v2'], ['v1'])
   - tsmom_12m: pin -, prune ['v2', 'v3'] (was -, ['v2'])

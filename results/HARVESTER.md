@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** idle
+**Agent:** running `explore-20261011-2120` since 2026-10-11T21:21:04Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -13,11 +13,11 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `mql5-usdjpy-audusd-usdcad-h1-h4-rules` | result in research/inbox/free/mql5-usdjpy-audusd-usdcad-h1-h4-rules.md (2026-10-11) · 21 searches of about 10 |
 | `weekly-monthly-trend-rotation-indices-gold` | result in research/inbox/free/weekly-monthly-trend-rotation-indices-gold.md (2026-10-11) · 10 searches of about 10 |
 | `repo-breakout-fill-and-slippage-models` | result in research/inbox/free/repo-breakout-fill-and-slippage-models.md (2026-10-11) · 1 searches of about 10 |
-| `explore-20261010-2215` | result in research/inbox/free/explore-20261010-2215.md (2026-10-10) · 12 searches of about 15 |
 | `explore-20261010-2236` | result in research/inbox/free/explore-20261010-2236.md (2026-10-10) · 8 searches of about 15 |
 | `explore-20261011-2025` | result in research/inbox/free/explore-20261011-2025.md (2026-10-11) · 22 searches of about 15 |
 | `explore-20261011-2045` | result in research/inbox/free/explore-20261011-2045.md (2026-10-11) · 22 searches of about 15 |
 | `explore-20261011-2101` | result in research/inbox/free/explore-20261011-2101.md (2026-10-11) · 12 searches of about 15 |
+| `explore-20261011-2120` | running |
 
 ## Imports
 
@@ -25,8 +25,8 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-10-11 | `formations/gold_london_open_0815.yaml` | explore-20261011-2101#2 | testing |
-| 2026-10-11 | `formations/adr_exhaustion_reversal.yaml` | explore-20261011-2101#1 | testing |
+| 2026-10-11 | `gold_london_open_0815` |  | archived: rejected; 2,574 events; excess -0.02 R; as a trade -0.20R after costs on 2,574 |
+| 2026-10-11 | `adr_exhaustion_reversal` |  | archived: rejected; 7,954 events; excess +0.03 R; as a trade -0.13R after costs on 10,303 |
 | 2026-10-11 | `overnight_first_halfhour_reversal` |  | archived: rejected; 4,820 events; excess +0.01 R; as a trade -0.16R after costs on 4,811 |
 | 2026-10-11 | `intraday_zscore_reversion` | explore-20261011-2045#1 | archived: 3Y -0.09R/tr ±0.00 on 49042: loses now, the interval is below 0 |
 | 2026-10-11 | `three_line_strike` |  | archived: rejected; 1,488 events; excess +0.09 R; as a trade -0.03R after costs on 1,555 |
