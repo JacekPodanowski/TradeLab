@@ -86,3 +86,19 @@ symbols:
            spread_by_hour: {}}
   XMRUSD: {spread: 2.5,     commission: 0.0,     slippage: 1.5,     swap: {long: -0.15, short: -0.1, triple: none},
            spread_by_hour: {}}
+  # 2026-10-12, the owner's seven new symbols: IC Markets Raw typical spreads and swaps from memory, no web check
+  # (conservative: a swap paid to us = 0); the Trader's fills replace them.
+  USDCHF: {spread: 0.00003, commission: 0.00008, slippage: 0.00003, swap: {long: 0.0, short: -0.00008, triple: wed},
+           spread_by_hour: *fx_roll}      # estimate 2026-10-12
+  NZDUSD: {spread: 0.00003, commission: 0.00007, slippage: 0.00003, swap: {long: -0.00003, short: -0.00002, triple: wed},
+           spread_by_hour: *fx_roll}      # estimate 2026-10-12
+  EURJPY: {spread: 0.006,   commission: 0.0105,  slippage: 0.004,   swap: {long: -0.005, short: -0.012, triple: wed},
+           spread_by_hour: *fx_roll}      # estimate 2026-10-12
+  GBPJPY: {spread: 0.012,   commission: 0.0105,  slippage: 0.008,   swap: {long: 0.0, short: -0.02, triple: wed},
+           spread_by_hour: *fx_roll}      # estimate 2026-10-12
+  UK100:  {spread: 1.0,     commission: 0.0,     slippage: 0.5,     swap: {long: -1.5, short: -0.5, triple: fri},
+           spread_by_hour: *ger_index, market_slippage: 1.0}   # estimate 2026-10-12; Berlin hours stand in for London
+  JP225:  {spread: 8.0,     commission: 0.0,     slippage: 4.0,     swap: {long: -10.0, short: -3.0, triple: fri},
+           market_slippage: 1.0}          # estimate 2026-10-12; top-level hour factors
+  XNGUSD: {spread: 0.015,   commission: 0.0,     slippage: 0.01,    swap: {long: -0.003, short: -0.002, triple: fri}}
+           # estimate 2026-10-12; CFD history has contract-roll gaps

@@ -52,7 +52,7 @@ def test_symbol_groups_are_mapped_by_every_broker():
 
 def test_symbol_policy_is_consistent():
     active = set(y("control/symbols.yaml")["active"])
-    assert 1 <= len(active) <= 20, "the policy is a short list (13 since 2026-10-06, owner)"
+    assert 1 <= len(active) <= 30, "the policy is a short list (23 since 2026-10-12, owner)"
     for broker in (ROOT / "config/brokers").glob("*.yaml"):
         doc = yaml.safe_load(broker.read_text(encoding="utf-8"))
         mapped = set(doc["symbols"]) | set(doc.get("unavailable") or {})        # mapped, or known to be missing

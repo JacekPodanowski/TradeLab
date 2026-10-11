@@ -24,6 +24,7 @@ symbols:
   US500:  US500
   GER40:  DE40
   UK100:  UK100
+  JP225:  JP225         # added 2026-10-12, name unchecked until T-124's download
   EU50:   STOXX50
   BTCUSD: BTCUSD
   ETHUSD: ETHUSD
@@ -31,3 +32,4 @@ symbols:
   SOLUSD: SOLUSD
   XMRUSD: XMRUSD
   XTIUSD: XTIUSD         # WTI crude oil (spot CFD); verify the cTrader name with `broker symbols --fix`
+  XNGUSD: XNGUSD         # added 2026-10-12, name unchecked until T-124's download

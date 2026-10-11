@@ -24,11 +24,13 @@ symbols:
   US500:  US500
   GER40:  GER40
   UK100:  UK100
+  JP225:  JP225         # added 2026-10-12, name unchecked until T-124's download
   EU50:   EUSTX50
   BTCUSD: BTCUSD
   ETHUSD: ETHUSD
   XRPUSD: XRPUSD         # unchecked, like the rest of this file
   SOLUSD: SOLUSD
   XTIUSD: SpotCrude      # WTI crude oil (spot CFD); verify the cTrader name with `broker symbols --fix`
+  XNGUSD: XNGUSD         # added 2026-10-12, name unchecked until T-124's download
 unavailable:
   XMRUSD: "Monero: most brokers delisted privacy coins; check before using this profile"

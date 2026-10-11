@@ -23,6 +23,14 @@ active:
   - XRPUSD      # XRP: its own news (payments, the SEC case), one of the lowest BTC correlations among large coins
   - SOLUSD      # Solana: a high-volatility smart-contract coin with its own cycles (history from 2020)
   - XMRUSD      # Monero: privacy demand, not bitcoin's flows (EU-regulated brokers may drop it from 2027)
+  # Added 2026-10-12 (owner's choice: complete the FX, euro, yen and European-index groups for the climb's add-a-group move):
+  - USDCHF      # the safe-haven franc: completes the FX majors
+  - NZDUSD      # the kiwi: the last FX major, an Asia-Pacific commodity currency
+  - EURJPY      # euro and yen groups: a cross with its own risk-on / risk-off driver
+  - GBPJPY      # the volatile yen cross: trends hard, completes the yen group
+  - UK100       # FTSE 100: the European index group beyond the DAX, London open
+  - JP225       # Nikkei 225: the Asian session, a new index driver
+  - XNGUSD      # natural gas: a new commodity driver, very volatile; CFD history has contract-roll gaps
 
 # The trading day (I-003, approved 2026-09-29): when a symbol's day ends. D1 and H4 bars, prev_day and
 # "yesterday" follow it, in the Lab and in the Trader. FX, metals, index and energy CFDs close at 17:00
@@ -39,8 +47,6 @@ trading_day:
 # Planned:
 #   VIX          - as a SIGNAL, not traded (risk-off days change NAS100 and gold); needs cross-symbol
 #                  data in strategies (TODO.md). VIX CFDs follow futures and decay (contango): not traded.
-#   XNGUSD       - natural gas: very volatile, but monthly rolls, wide spreads and gaps; add once the
-#                  cost model can price it
 # Considered and left out for now:
 #   US30         - moves with NAS100 and US500; and index_orb lists it, so activating it would trade it untested
-#   UK100, EU50, other FX crosses (GBPJPY, EURJPY) - later, if the research asks for them
+#   EU50, other FX crosses - later, if the research asks for them

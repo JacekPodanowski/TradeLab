@@ -8,5 +8,6 @@ groups:
   jpy:    {name: yen pairs,         symbols: [USDJPY, EURJPY, GBPJPY]}
   usidx:  {name: US indices,        symbols: [US30, NAS100, US500]}
   euidx:  {name: European indices,  symbols: [GER40, UK100, EU50]}
-  crypto: {name: crypto,            symbols: [BTCUSD, ETHUSD]}
-  energy: {name: energy,            symbols: [XTIUSD]}
+  crypto: {name: crypto,            symbols: [BTCUSD, ETHUSD, XRPUSD, SOLUSD, XMRUSD]}
+  apidx:  {name: Asia-Pacific indices, symbols: [JP225]}
+  energy: {name: energy,            symbols: [XTIUSD, XNGUSD]}
