@@ -1,5 +1,5 @@
-# BACKFILL  2026-10-11 16:54 UTC
-cells 452: done 452
+# BACKFILL  2026-10-11 17:12 UTC
+cells 484: done 484
 engine: ready
 read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge shows only when the interval stays above 0; ! = data warning (below); 5Y/10Y run first where 3Y is promising or 1Y or 3Y is positive, the other tracks last in the Lab's free time (held = waiting for 3Y, or for its symbol's history to finish downloading); stale = done under an older cost model, running again under costs v3
 
@@ -11,11 +11,14 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | fx_ema_cross_daily_trend@v1 | +0.6R 106tr (+0.01R/tr ±0.26) | +13.0R 319tr (+0.04R/tr ±0.14) | +20.3R 446tr (+0.05R/tr ±0.11) | -18.6R 981tr (-0.02R/tr ±0.07) |
 | ger40_orb@v1 | +30.4R 164tr (+0.19R/tr ±0.32) | +15.9R 472tr (+0.03R/tr ±0.17) | -16.4R 785tr (-0.02R/tr ±0.13) | -34.1R 1522tr (-0.02R/tr ±0.09) |
 | golden_master@v1 | +1.0R 44tr (+0.02R/tr ±0.39) n<100 | +43.0R 141tr (+0.31R/tr ±0.24) | +47.4R 228tr (+0.21R/tr ±0.18) | +26.3R 429tr (+0.06R/tr ±0.13) |
+| golden_master@v2 | +1.0R 44tr (+0.02R/tr ±0.39) n<100 | +36.4R 133tr (+0.27R/tr ±0.24) | +49.4R 195tr (+0.25R/tr ±0.20) | +38.1R 369tr (+0.10R/tr ±0.14) |
+| golden_master@v3 | +4.3R 33tr (+0.13R/tr ±0.45) n<100 | +20.3R 85tr (+0.24R/tr ±0.29) n<100 | +21.0R 144tr (+0.15R/tr ±0.22) | -1.8R 286tr (-0.01R/tr ±0.15) |
 | halloween_index_long@v1 | -2.5R 12tr (-0.21R/tr ±0.54) n<100 | +8.1R 17tr (+0.48R/tr ±0.70) n<100 | +4.3R 27tr (+0.16R/tr ±0.50) n<100 | -6.3R 54tr (-0.12R/tr ±0.32) n<100 |
 | ichimoku_kijun_cross@v1 | -2.2R 134tr (-0.02R/tr ±0.19) | +15.4R 405tr (+0.04R/tr ±0.12) | +37.0R 677tr (+0.05R/tr ±0.09) | -8.0R 1374tr (-0.01R/tr ±0.06) |
 | ichimoku_tk_cloud@v1 | +81.9R 473tr (+0.17R/tr ±0.22) | +231.4R 1451tr (+0.16R/tr ±0.13) | +120.0R 2165tr (+0.06R/tr ±0.10) | -97.3R 4506tr (-0.02R/tr ±0.06) |
 | index_orb@v1 | +17.8R 172tr (+0.10R/tr ±0.24) | +60.7R 514tr (+0.12R/tr ±0.16) | +125.0R 868tr (+0.14R/tr ±0.12) | +251.7R 1687tr (+0.15R/tr ±0.09) |
 | index_orb@v2 | +19.8R 170tr (+0.12R/tr ±0.25) | +65.9R 508tr (+0.13R/tr ±0.16) | +132.2R 860tr (+0.15R/tr ±0.12) | +259.9R 1676tr (+0.16R/tr ±0.09) |
+| index_orb@v3 | +24.9R 170tr (+0.15R/tr ±0.25) | +66.7R 508tr (+0.13R/tr ±0.15) | +123.0R 860tr (+0.14R/tr ±0.12) | +238.1R 1675tr (+0.14R/tr ±0.09) |
 | metals_january_long@v1 | +2.0R 2tr n<100 | +2.7R 7tr (+0.39R/tr ±0.63) n<100 | +0.8R 11tr (+0.07R/tr ±0.48) n<100 | +2.9R 23tr (+0.13R/tr ±0.30) n<100 |
 | nas100_midday_long@v1 | +5.0R 514tr (+0.01R/tr ±0.05) | +51.7R 1541tr (+0.03R/tr ±0.03) | +45.8R 2574tr (+0.02R/tr ±0.02) | -18.2R 5144tr (-0.00R/tr ±0.02) |
 | nas100_monday_ny_long@v1 | +76.6R 104tr (+0.74R/tr ±0.79) | +89.6R 310tr (+0.29R/tr ±0.41) | +134.2R 514tr (+0.26R/tr ±0.33) | -78.7R 1022tr (-0.08R/tr ±0.18) |
@@ -30,6 +33,7 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | supertrend_ema200_trend@v3 | +23.9R 108tr (+0.22R/tr ±0.26) | +35.0R 313tr (+0.11R/tr ±0.14) | +47.0R 493tr (+0.10R/tr ±0.12) | +65.0R 882tr (+0.07R/tr ±0.09) ! |
 | supertrend_ema200_trend@v4 | +56.4R 169tr (+0.33R/tr ±0.24) | +98.9R 471tr (+0.21R/tr ±0.14) | +105.2R 755tr (+0.14R/tr ±0.11) | +223.3R 1312tr (+0.17R/tr ±0.09) ! |
 | supertrend_ema200_trend@v5 | +32.6R 94tr (+0.35R/tr ±0.27) n<100 | +54.1R 274tr (+0.20R/tr ±0.18) | +44.6R 479tr (+0.09R/tr ±0.12) | +148.9R 845tr (+0.18R/tr ±0.12) ! |
+| supertrend_ema200_trend@v6 | +56.0R 129tr (+0.43R/tr ±0.28) | +97.0R 368tr (+0.26R/tr ±0.16) | +95.3R 596tr (+0.16R/tr ±0.13) | +187.0R 1033tr (+0.18R/tr ±0.11) ! |
 | tsmom_12m@v1 | +12.7R 66tr (+0.19R/tr ±0.18) n<100 | +13.1R 207tr (+0.06R/tr ±0.11) | +27.2R 348tr (+0.08R/tr ±0.08) | -7.9R 677tr (-0.01R/tr ±0.06) ! |
 | tsmom_12m@v2 | +24.5R 144tr (+0.17R/tr ±0.13) | +22.2R 447tr (+0.05R/tr ±0.08) | +9.8R 753tr (+0.01R/tr ±0.06) | -60.3R 1342tr (-0.04R/tr ±0.04) ! |
 | tsmom_12m@v3 | +13.2R 78tr (+0.17R/tr ±0.17) n<100 | +22.1R 242tr (+0.09R/tr ±0.11) | +34.5R 407tr (+0.08R/tr ±0.08) | -10.9R 760tr (-0.01R/tr ±0.06) ! |
@@ -41,6 +45,7 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | xauusd_h4_donchian@v1 | +27.1R 39tr (+0.70R/tr ±0.38) n<100 | +52.3R 103tr (+0.51R/tr ±0.24) | +49.5R 156tr (+0.32R/tr ±0.19) | +40.7R 291tr (+0.14R/tr ±0.14) |
 | xauusd_h4_donchian@v2 | +16.2R 25tr (+0.65R/tr ±0.50) n<100 | +31.3R 77tr (+0.41R/tr ±0.28) n<100 | +29.7R 116tr (+0.26R/tr ±0.22) | +26.7R 218tr (+0.12R/tr ±0.16) |
 | xauusd_h4_donchian@v3 | +21.5R 24tr (+0.89R/tr ±0.73) n<100 | +36.6R 72tr (+0.51R/tr ±0.42) n<100 | +23.7R 118tr (+0.20R/tr ±0.29) | +33.6R 224tr (+0.15R/tr ±0.22) |
+| xauusd_h4_donchian@v4 | +27.1R 39tr (+0.70R/tr ±0.38) n<100 | +52.3R 103tr (+0.51R/tr ±0.24) | +49.5R 156tr (+0.32R/tr ±0.19) | +40.7R 291tr (+0.14R/tr ±0.14) |
 | xtiusd_ma_cross_long@v1 | +6.3R 2tr (+3.17R/tr ±7.28) n<100 | +1.5R 6tr (+0.25R/tr ±2.42) n<100 | +5.0R 10tr (+0.50R/tr ±1.81) n<100 | -0.4R 12tr (-0.03R/tr ±1.31) n<100 ! |
 | xtiusd_seasonal_driving_long@v1 | +1.5R 3tr (+0.49R/tr ±2.47) n<100 | -0.1R 6tr (-0.02R/tr ±1.31) n<100 | +3.9R 8tr (+0.48R/tr ±1.47) n<100 | +6.7R 17tr (+0.40R/tr ±1.12) n<100 ! |
 
@@ -99,6 +104,8 @@ Data warnings (months without bars or thin ones):
 - supertrend_ema200_trend@v4|BTCUSD|H4|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
 - supertrend_ema200_trend@v5|BTCUSD|H1|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
 - supertrend_ema200_trend@v5|BTCUSD|H4|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
+- supertrend_ema200_trend@v6|BTCUSD|H1|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
+- supertrend_ema200_trend@v6|BTCUSD|H4|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
 - tsmom_12m@v1|BTCUSD|H4|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
 - tsmom_12m@v1|XTIUSD|H4|10Y: 15 of 120 months without bars (2016-04 .. 2017-06); 1 thin months (2017-07)
 - tsmom_12m@v2|BTCUSD|H4|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
