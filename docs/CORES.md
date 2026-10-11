@@ -145,8 +145,9 @@ appears within ~2 s of its start without reloading the page. The version is the 
 every event (a task started, ended, stopped, a 10% step), its run, and ON/OFF.
 
 The coordinator writes `data/research/status.json` on every event: `cores: [{n, lane, now: {title, lane, kind,
-helping, progress, started_at}, stopped, next: [{title, lane}]}]`, `cores_limit`, `cores_in_use`, `asleep`, `workers`,
-`seq`, `run`, `lanes` (each lane's running count, its next 3, why it's idle, its last result), and the fields the
+helping, progress, started_at, need_mb}, stopped, held, next: [{title, lane}]}]`, `cores_limit`, `cores_in_use`,
+`cores_local`, `cores_pc`, `asleep`, `workers`, `seq`, `run`, `lanes` (each lane's running count, its next 3, why it's
+idle, its last result), `memory` and `occupancy` ([Memory](#memory-the-tasks-share-the-ram)), and the fields the
 CLI, the BRIEF and the status bar read (`current_job`, `jobs_running`, `last_result`, `idle_reason`,
 `jobs_waiting`, `waiting`, `topup`).
 
@@ -155,6 +156,49 @@ CLI, the BRIEF and the status bar read (`current_job`, `jobs_running`, `last_res
 Awake with no task running and none waiting for 2 minutes (`IDLE_EXIT_S`), the scheduler ends its worker processes
 (their memory is free) and starts them again at the next step that has a task (a planner looks again every 5 minutes
 at most, or at once after a pull). Sleep does the same at once.
+
+## Memory: the tasks share the RAM
+
+Owner, 2026-10-11 (T-116): the VPS keeps **all its cores** (`LAB_CORES`, 4 now, 3 once YES joins; any number works)
+and never cuts them to save RAM. Until then one heavy task (2.3 GB on 2026-10-10) sized every worker, and the VPS ran
+1 worker for a week. Now the tasks share `LAB_RAM_MB` the way the cores share the lanes. Code:
+`research/memory.py` (the model and the budget), `Scheduler(budget=...)` (the admission).
+
+- **Each task's memory is measured**: its worker resets its high-water mark before the task and sends the task's
+  own peak with its result (`run_task`; the PC helper ignores the extra field, its tasks teach nothing here).
+- **What a task needs is learned** from the peaks of earlier tasks like it, the most alike first: kind + family +
+  timeframe + period (`Task.size`, set by the planners), then kind + timeframe + period, kind + timeframe, kind. The
+  estimate is the highest of the last 20 peaks at that level, +15%; nothing measured yet: 600 MB.
+  `data/research/memory.json` keeps them.
+- **A task starts only when it fits**: room = `LAB_RAM_MB` - 400 MB (the coordinator) - what each running task
+  holds (its estimate, or what its worker uses now when that is more) - each idle worker (~200 MB). A core looks
+  up to 12 tasks deep into the lanes, in the usual order, for one that fits.
+- **A heavy task takes several slots**: the first task that doesn't fit is **reserved** ("held" on the card,
+  `memory.reserved` in the status): the memory is kept for it, up to all of it. While it waits, a free core takes
+  only a task that **doesn't delay it** (EASY backfilling): one that will still fit beside the heavy task once its
+  room is free, or one expected to end before then (from the lanes' learned seconds per year of data). When nothing
+  else runs, a task starts even if its estimate is over the room: alone is the most room there is.
+- **The PC helper** takes the task that needs the most memory first (then the most years), so with the PC on the
+  heavy tasks go there; with the PC off for days the VPS runs them itself, as above.
+- **A worker still holding over 600 MB after its task** (Python keeps its heap) is started fresh.
+- **Without a memory limit** (the PC's own Lab) there is no budget: every free core takes a task, as before.
+
+**How full the cores are** (`Scheduler.occupancy()`, the status's `occupancy`, and every hour a line in
+`data/research/occupancy.jsonl`): `avg_busy` (the VPS's cores running a task, on average, while there was work),
+`idle_while_waiting` (cores idle while a task waited), `held_share` (the share of that time a heavy task waited for
+memory), `wait_mean_s` / `wait_p90_s` (from a task entering its lane's next tasks to its start, on any core).
+
+Before and after, simulated on the scheduler itself (`tests/unit/test_research_memory.py` `simulate`: 60 tasks of 10
+minutes, one every 30 s, small 450 MB, heavy 2300 MB). The old rule gave 1 worker in every case:
+
+| Mix | Cores, RAM | Busy cores before → after | Mean wait before → after |
+|---|---|---|---|
+| 1 in 10 heavy | 4, 5632 MB | 1.0 → 3.96 | 4.8 h → 57 min |
+| 1 in 3 heavy | 4, 5632 MB | 1.0 → 3.49 | 4.8 h → 66 min |
+| all heavy | 4, 5632 MB | 1.0 → 2.0 | 4.8 h → 2.2 h |
+| 1 in 10 heavy | 3, 3072 MB | 1.0 → 2.5 | 4.8 h → 1.8 h |
+
+The live numbers: `occupancy` in the status and `data/research/occupancy.jsonl`.
 
 ## Results into knowledge
 
@@ -175,8 +219,9 @@ door), `research/helper.py` (the PC side), `Scheduler(remote=hub)`.
 
 - **The PC's cores are extra cores** after the VPS's own (`Slot.remote`; "PC 1", "PC 2" … on the card), as many as
   the helper offers now; none while it is away, on other code, or research sleeps. They belong to no lane.
-- **They take the heaviest task they may run**: among each lane's next 12 tasks, the backtest unit with the most
-  years of data (a 10Y cell, an evolver unit, a job run), once the VPS's own cores have taken theirs; a spare task
+- **They take the heaviest task they may run**: among each lane's next 12 tasks, the backtest unit that needs the
+  most memory ([Memory](#memory-the-tasks-share-the-ram)), then the most years of data (a 10Y cell, an evolver unit,
+  a job run), once the VPS's own cores have taken theirs; a spare task
   only when nothing else waits. Formation tests (their worker records the FDR trial in the VPS's ledger) and
   exclusive tasks never leave the VPS.
 - **A lost lease is not a death**: a PC core whose lease isn't renewed for 2 minutes gives its task back to the queue
@@ -203,12 +248,12 @@ backfill:
 - **A change of `research.cores`**: the service notices it within 30 s, every task saves its place, and it
   starts again with that many workers.
 - **The machine's limits** (`.env`, [VPS.md](VPS.md); `research/resources.py`): `LAB_CORES` overrides
-  `research.cores` (and caps the container's CPUs); with `LAB_RAM_MB` (or a container memory limit) the workers are
-  only as many as fit: (RAM - 400 MB) / a worker's size, its highest measured memory of the last 7 days +20%. A
-  heavier peak restarts the service with fewer workers, like a change of `research.cores`. `LAB_DISK_GB` stops
-  the bar top-up while data/ is over it. The status's `resources` shows the numbers and why.
-- **A worker that dies** (out of memory): its task goes back to its queue, the worker starts again, logged. After
-  3 deaths (`MAX_DEATHS`) the task is recorded as an error ("too big for LAB_RAM_MB") and its lane moves on.
+  `research.cores` (and caps the container's CPUs) and is always the number of workers; with `LAB_RAM_MB` (or a
+  container memory limit) the tasks share the memory ([Memory](#memory-the-tasks-share-the-ram), below).
+  `LAB_DISK_GB` stops the bar top-up while data/ is over it. The status's `resources` shows the numbers and why.
+- **A worker that dies** (out of memory): its task goes back to its queue, the worker starts again, logged; with a
+  memory budget the task needs 1.5× its estimate from then on (at most all the room). After 3 deaths
+  (`MAX_DEATHS`) the task is recorded as an error ("too big for LAB_RAM_MB") and its lane moves on.
 - **New code on `main`**: every task saves its place, the service exits, Docker starts it on the new code.
 - **A crashed service** (any of the Lab's containers): `scripts/lab_watchdog.py` starts it again within 5 minutes
   (cron on the VPS, [DOCKER.md](DOCKER.md)).

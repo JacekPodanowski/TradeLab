@@ -83,7 +83,7 @@ services:
     command: ["nice", "-n", "19", "tradelab", "research", "worker"]
     cpu_shares: 128               # everything else on the PC (or the VPS's other project) wins
     cpus: ${LAB_CORES:-0}         # a hard cap on the cores (0 = none); the workers: research/resources.py
-    mem_limit: ${LAB_RAM_MB:-0}m  # the workers are sized to fit it (0 = none)
+    mem_limit: ${LAB_RAM_MB:-0}m  # the tasks share it by their learned need: research/memory.py (0 = none)
     memswap_limit: ${LAB_RAM_MB:-0}m   # no swap on top: a full Lab slows nothing else down
     stop_grace_period: 60s        # a stop lets every running task save its place first (docs/CORES.md)
 

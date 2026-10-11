@@ -50,6 +50,7 @@ from typing import Callable
 
 from ..idle import release_memory
 from . import lanes, progress
+from . import memory as memory_mod
 from . import remote as remote_mod
 
 log = logging.getLogger("tradelab.research")
@@ -57,6 +58,7 @@ UTC = timezone.utc
 CANCEL_GRACE_S = 600           # a stopped task that hasn't saved its place by then is killed with its worker (a
                                # formation test whose FDR trial is recorded finishes its mini-backtests first)
 REMOTE_PICK = 12               # a remote core picks the heaviest of each lane's next this many tasks
+PICK_DEPTH = 12                # with a memory budget, a core looks this deep into each lane for a task that fits
 MAX_DEATHS = 3                # a task whose worker died this often (out of memory) is recorded as an error, not queued
                                # again: a task too big for LAB_RAM_MB would otherwise loop forever (VPS, 2026-10-10)
 RATE_KEEP = 0.8                # a lane's seconds per weight: this much of the old value, the rest from the new task
@@ -77,14 +79,18 @@ class Task:
     spare: bool = False        # free-time work: taken only when no lane has a task that isn't spare
     weight: float = 1.0        # its work, in years of data for a backtest (the finish estimate)
     measured: bool = True      # reports its progress (False: only its elapsed time is shown)
+    size: tuple = ()           # (family, timeframe, period): what the memory model learns it by (research/memory.py)
     meta: dict = field(default_factory=dict)   # the planner's own notes, never sent to a worker
 
 
 # ---------------- running one task (in a worker, or inline) ----------------
 def run_task(n: int, tid: int, fn, args, stop, emit) -> None:
     """Run fn(*args) with progress reported through emit(("progress", n, tid, share)); then emit(("done", n, tid,
-    pickled (status, value), seconds)). status: ok | error | cancelled. The result is pickled here, so a result that
-    can't travel is an error of this task, never a lost message."""
+    pickled (status, value), seconds, peak MB)). status: ok | error | cancelled. The result is pickled here, so a result
+    that can't travel is an error of this task, never a lost message. The peak is the task's own highest memory (its
+    worker's high-water mark reset before it; None where it can't be read): the memory model learns from it. The PC
+    helper reads only the first five fields."""
+    reset = memory_mod.reset_peak()
     progress.begin(lambda x: emit(("progress", n, tid, x)), stop)
     t = time.time()
     try:
@@ -100,7 +106,7 @@ def run_task(n: int, tid: int, fn, args, stop, emit) -> None:
         blob = pickle.dumps(out)
     except Exception as e:                                   # noqa: BLE001
         blob = pickle.dumps(("error", f"the result can't be sent: {type(e).__name__}: {e}"[:300]))
-    emit(("done", n, tid, blob, time.time() - t))
+    emit(("done", n, tid, blob, time.time() - t, memory_mod.own_peak_mb() if reset else None))
 
 
 def worker_main(n: int, inbox, outbox, stop) -> None:
@@ -151,8 +157,13 @@ class Processes:
         return i in self.procs and self.procs[i][0].is_alive()
 
     def pids(self) -> list[int]:
-        """The live workers' process ids (research/resources.py measures their memory)."""
+        """The live workers' process ids."""
         return [p.pid for p, _ in self.procs.values() if p.is_alive() and p.pid]
+
+    def pid(self, i: int) -> int | None:
+        """Core i's worker's process id (the memory budget reads its memory), None when it has none."""
+        p = self.procs.get(i, (None,))[0]
+        return p.pid if p is not None and p.is_alive() else None
 
     def end(self, i: int) -> None:
         """Core i's worker ends and is forgotten (the PC helper gives a core back); a dead one is only forgotten."""
@@ -277,6 +288,7 @@ class Slot:
     stopped: dict | None = None   # the task research stopped on this core (shown grey until research wakes)
     last_progress: float | None = None
     remote: bool = False          # one of the PC helper's cores (research/remote.py)
+    need: int = 0                 # the memory its task was started with (MB, the budget's estimate; 0: no budget)
 
 
 def msg_progress(slot: Slot, task: Task) -> float | None:
@@ -289,9 +301,10 @@ def now_iso(t: float | None = None) -> str:
 
 
 class Scheduler:
-    def __init__(self, planners: dict, cores: int, executor, clock=time.time, remote=None):
+    def __init__(self, planners: dict, cores: int, executor, clock=time.time, remote=None, budget=None):
         """`executor`: a factory, executor(cores) -> Processes or Inline, called when research wakes; the workers
-        end while it sleeps. `remote`: the PC helper's hub (research/remote.Hub), or None."""
+        end while it sleeps. `remote`: the PC helper's hub (research/remote.Hub), or None. `budget`: the memory the
+        VPS's tasks share (research/memory.Budget; None: no limit, every free core takes a task)."""
         self.planners = dict(planners)                       # lane -> planner, in lanes.LANES order
         self.local_n = max(1, int(cores))
         self.slots = [Slot(i, lanes.home(i)) for i in range(1, self.local_n + 1)]
@@ -314,6 +327,11 @@ class Scheduler:
         self.rates_pc: dict[str, float] = {}                 # the same on the PC helper's cores
         self.idle_since: float | None = None                 # since when nothing runs and nothing waits
         self.deaths: dict[tuple[str, str], int] = {}          # (lane, key) -> its workers that died, since the start
+        self.budget = budget
+        self.reserved: dict | None = None                    # the heavy task the memory is kept for: {task, need, since}
+        self.first_seen: dict[tuple[str, str], float] = {}   # (lane, key) -> when it entered its lane's next tasks
+        self._occ_at: float | None = None
+        self.occ = self._occ_new()
 
     # ---------------- what is running ----------------
     def running(self) -> list[Slot]:
@@ -436,6 +454,11 @@ class Scheduler:
         task, secs = slot.task, float(msg[4])
         status, value = pickle.loads(msg[3])
         self._free(slot)
+        if not slot.remote and self.budget is not None:
+            peak = msg[5] if len(msg) > 5 else None
+            if peak and status == "ok":
+                self.budget.model.observe(task, int(peak))
+            self._recycle(slot)
         planner = self.planners[task.lane]
         if status == "cancelled":
             self._cancelled(planner, task, value)
@@ -497,7 +520,21 @@ class Scheduler:
 
     def _free(self, slot: Slot) -> None:
         slot.last_progress = slot.progress
-        slot.task, slot.progress, slot.helping, slot.started_at = None, None, False, ""
+        slot.task, slot.progress, slot.helping, slot.started_at, slot.need = None, None, False, "", 0
+
+    def _pid(self, n: int) -> int | None:
+        pid = getattr(self.ex, "pid", None) if self.ex is not None else None
+        return pid(n) if pid is not None else None
+
+    def _recycle(self, slot: Slot) -> None:
+        """A worker that still holds over RECYCLE_MB after its task (Python keeps its heap) starts fresh, so the
+        memory goes back before the next task is sized against it."""
+        if self.ex is None:
+            return
+        held = self.budget.rss(self._pid(slot.n))
+        if held and held > memory_mod.RECYCLE_MB:
+            log.info("research core %d: its worker holds %d MB after its task: started fresh", slot.n, held)
+            self.ex.restart(slot.n)
 
     def _check_dead(self) -> bool:
         changed = False
@@ -512,6 +549,9 @@ class Scheduler:
 
     def _died(self, s: Slot, why: str) -> None:
         k = (s.task.lane, s.task.key)
+        if self.budget is not None and not s.remote:           # out of memory, likely: it needs more room next time
+            need = self.budget.model.died(s.task, self.budget.total)
+            log.warning("research core %d: %s %s now needs ~%d MB", s.n, s.task.lane, s.task.title, need)
         self.deaths[k] = self.deaths.get(k, 0) + 1
         if self.deaths[k] >= MAX_DEATHS:
             self._give_up(s, f"its worker died {self.deaths[k]} times (out of memory?): too big for this "
@@ -557,6 +597,11 @@ class Scheduler:
             except Exception as e:                             # noqa: BLE001  one broken lane never stops the others
                 log.exception("research %s: planning failed: %s", lane, e)
                 p.tasks, p.why_idle = [], f"planning failed: {type(e).__name__}: {e}"[:300]
+            seen = {(lane, tk.key) for tk in p.tasks}          # a task's wait starts when it enters the next tasks
+            for k in [k for k in self.first_seen if k[0] == lane and k not in seen]:
+                del self.first_seen[k]
+            for k in seen:
+                self.first_seen.setdefault(k, t)
 
     # ---------------- the rule ----------------
     def available(self, lane: str, n: int = 1) -> list[Task]:
@@ -595,26 +640,110 @@ class Scheduler:
 
     def pick(self, slot: Slot, helping: bool = True) -> tuple[Task | None, bool]:
         """(the task core `slot` takes now, whether it helps another lane); helping=False: only its own lane's. A
-        spare task is taken only when no lane has another task waiting (a planner lists its spare tasks last)."""
+        spare task is taken only when no lane has another task waiting (a planner lists its spare tasks last). With a
+        memory budget: the first task in that order that may start now (`_admit`)."""
+        for task, helps in self._candidates(slot, helping):
+            if self._admit(slot, task):
+                return task, helps
+        return None, False
+
+    def _candidates(self, slot: Slot, helping: bool):
+        """The tasks core `slot` may take, in the rule's order: its own lane's, then (helping) the longest-waiting
+        lanes', then the spare ones. Without a memory budget only each lane's first counts (the first is taken)."""
         if slot.remote:
-            return (self._pick_remote(), False) if helping else (None, False)
-        own =self.available(slot.home) if slot.home is not None else []
-        if own and not own[0].spare:
-            return own[0], False
+            if helping:
+                t = self._pick_remote()
+                if t is not None:
+                    yield t, False
+            return
+        depth = PICK_DEPTH if self.budget is not None else 1
+        own = self.available(slot.home, depth) if slot.home is not None else []
+        yield from ((t, False) for t in own if not t.spare)
         if not helping:
-            return None, False
+            return
         lanes_ = self._by_wait(exclude=slot.home)
         for lane in lanes_:
-            got = self.available(lane)
-            if got and not got[0].spare:
-                return got[0], True
-        if own:
-            return own[0], False
+            yield from ((t, True) for t in self.available(lane, depth) if not t.spare)
+        yield from ((t, False) for t in own if t.spare)
         for lane in lanes_:
-            got = self.available(lane)
-            if got:
-                return got[0], True
-        return None, False
+            yield from ((t, True) for t in self.available(lane, depth) if t.spare)
+
+    # ---------------- memory: the tasks share LAB_RAM_MB (research/memory.py) ----------------
+    def _local(self) -> list[Slot]:
+        return [s for s in self.slots if not s.remote]
+
+    def _free_mb(self, slot: Slot | None = None) -> int:
+        """Memory left for a new task on core `slot` (its own idle worker's memory counts as its)."""
+        local = self._local()
+        running = [(s.need, self._pid(s.n)) for s in local if s.task is not None]
+        idle = [self._pid(s.n) for s in local if s.task is None and s is not slot] if self.ex is not None else []
+        return self.budget.free(running, idle)
+
+    def _admit(self, slot: Slot, task: Task) -> bool:
+        """May `task` start on `slot` now? Always without a budget and on the PC's cores. Otherwise only when its
+        memory fits. The first heavy task that doesn't fit is `reserved`: the room is kept for it (it takes several
+        slots' memory, up to all of them), and other tasks start only when they don't delay it (`_backfill_ok`)."""
+        if self.budget is None or slot.remote:
+            return True
+        need, free = self.budget.need(task), self._free_mb(slot)
+        if need > free and not any(s.task is not None for s in self._local()):
+            return True                                        # nothing else runs: it starts alone, the most room there is
+        r = self.reserved
+        if r is not None and (r["task"].lane, r["task"].key) == (task.lane, task.key):
+            return need <= free
+        if need > free:
+            if r is None or (r["task"].spare and not task.spare):
+                self.reserved = {"task": task, "need": need, "since": self.clock()}
+                log.info("research: %s needs ~%d MB, %d MB free: the memory is kept for it", task.title, need, free)
+            return False
+        return r is None or self._backfill_ok(task, need, free)
+
+    def _expect_s(self, task: Task) -> float | None:
+        r = self._rate(task.lane, False)
+        if r is None and self.rates:
+            r = sum(self.rates.values()) / len(self.rates)
+        return task.weight * r if r else None
+
+    def _ends_at(self, s: Slot, now: float) -> float:
+        """When a running task is expected to end (inf: unknown)."""
+        elapsed = now - s.started
+        if s.progress and s.progress >= 0.1:
+            total = elapsed / s.progress
+        else:
+            total = self._expect_s(s.task)
+            if total is None:
+                return float("inf")
+        return max(s.started + total, now + 30)
+
+    def _backfill_ok(self, task: Task, need: int, free: int) -> bool:
+        """A task that fits now while a heavy one waits starts only if it doesn't delay the heavy one: it fits beside
+        the heavy one once the room for that is free, or it ends before then (EASY backfilling)."""
+        r, now = self.reserved, self.clock()
+        if r["need"] <= free:
+            return False                                       # the heavy task fits now: it goes first
+        room, shadow = free, float("inf")
+        ends = sorted((self._ends_at(s, now), self.budget.held(s.need, self._pid(s.n)) - memory_mod.IDLE_MB)
+                      for s in self._local() if s.task is not None)
+        for end, back in ends:                                 # the running tasks end one by one, their room comes back
+            room += back
+            if room >= r["need"]:
+                shadow = end
+                break
+        if room - r["need"] >= need:                           # it fits beside the heavy one even then
+            return True
+        dur = self._expect_s(task)
+        return shadow != float("inf") and dur is not None and now + dur <= shadow
+
+    def _check_reserved(self) -> None:
+        """The heavy task kept for is gone (taken by the PC, planned away): the memory is free for anything again."""
+        r = self.reserved
+        if r is None:
+            return
+        t = r["task"]
+        if not any(x.key == t.key for x in self.available(t.lane, PICK_DEPTH)):
+            self.reserved = None
+        else:
+            r["need"] = self.budget.need(t)                    # a worker that died raised it
 
     def _pick_remote(self) -> Task | None:
         """A helper's core: the heaviest task it can run alone (a 10Y cell, an evolver unit) among each lane's next
@@ -624,16 +753,23 @@ class Scheduler:
             for t in self.available(lane, REMOTE_PICK):
                 if not remote_mod.leasable(t) or (t.lane, t.key) in self.local_only:
                     continue
-                if best is None or (t.spare, -t.weight) < (best.spare, -best.weight):
+                if best is None or self._heavy(t) < self._heavy(best):
                     best = t
         return best
+
+    def _heavy(self, t: Task) -> tuple:
+        """The PC's order: not spare first, then the most memory (the VPS's heavy tasks go to the PC), the most years."""
+        return (t.spare, -(self.budget.need(t) if self.budget is not None else 0), -t.weight)
 
     def _fill(self) -> bool:
         """Every free core takes its own lane's task first; only then do the free cores left help the others (so a
         core with an empty lane never takes a task its own lane's core is free to take)."""
         changed = False
+        if self.budget is not None:
+            self._check_reserved()
         for helping in (False, True):
             changed |= self._fill_pass(helping)
+        self._tick_occ()
         return changed
 
     def _idle_rest(self) -> bool:
@@ -672,6 +808,12 @@ class Scheduler:
             self._tid += 1
             t = self.clock()
             slot.task, slot.tid, slot.started, slot.started_at = task, self._tid, t, now_iso(t)
+            if self.budget is not None and not slot.remote:
+                slot.need = self.budget.need(task)
+            r = self.reserved
+            if r is not None and (r["task"].lane, r["task"].key) == (task.lane, task.key):
+                self.reserved = None
+            self._occ_started(task, t)
             slot.progress, slot.helping = (0.0 if task.measured else None), helping_now
             self.waiting_since[task.lane] = t                  # the lane goes to the back of the line
             changed = True
@@ -682,6 +824,66 @@ class Scheduler:
                     self.ex = self.make(self.local_n)
                 self.ex.submit(slot.n, slot.tid, task.fn, task.args)
         return changed
+
+    # ---------------- how full the cores are (T-116: slots busy, queue wait) ----------------
+    @staticmethod
+    def _occ_new(since: float | None = None) -> dict:
+        return {"since": since, "demand_s": 0.0, "busy_s": 0.0, "idle_waiting_s": 0.0, "held_s": 0.0, "waits": []}
+
+    def _tick_occ(self) -> None:
+        """While work runs or waits (awake), add up this machine's busy cores, its idle cores while a task waited,
+        and the time a heavy task waited for memory."""
+        t = self.clock()
+        dt, self._occ_at = (t - self._occ_at if self._occ_at is not None else 0.0), t
+        if self.occ["since"] is None:
+            self.occ["since"] = t
+        if dt <= 0 or dt > 60 or self.paused:
+            return
+        busy = sum(1 for s in self._local() if s.task is not None)
+        waiting = any(self.available(ln) for ln in self.planners)
+        if not (busy or waiting):
+            return
+        self.occ["demand_s"] += dt
+        self.occ["busy_s"] += busy * dt
+        if waiting:
+            self.occ["idle_waiting_s"] += (self.local_n - busy) * dt
+        if self.reserved is not None:
+            self.occ["held_s"] += dt
+
+    def _occ_started(self, task: Task, t: float) -> None:
+        since = self.first_seen.pop((task.lane, task.key), None)
+        if since is not None:
+            self.occ["waits"].append(max(t - since, 0.0))
+
+    def occupancy(self, reset: bool = False) -> dict:
+        """{since, hours, slots, avg_busy, idle_while_waiting, held_share, started, wait_mean_s, wait_p90_s}: on
+        average how many of this machine's cores ran a task while there was work, how many stood idle while a task
+        waited, the share of that time a heavy task waited for memory, and how long a task waited from entering its
+        lane's next tasks to its start (on any core). reset=True starts a new window (research/worker.py: hourly)."""
+        o, d = self.occ, self.occ["demand_s"]
+        w = sorted(o["waits"])
+        out = {"since": now_iso(o["since"]) if o["since"] is not None else None,
+               "hours": round(d / 3600, 2), "slots": self.local_n,
+               "avg_busy": round(o["busy_s"] / d, 2) if d else None,
+               "idle_while_waiting": round(o["idle_waiting_s"] / d, 2) if d else None,
+               "held_share": round(o["held_s"] / d, 2) if d else None,
+               "started": len(w), "wait_mean_s": round(sum(w) / len(w)) if w else None,
+               "wait_p90_s": round(w[min(len(w) - 1, int(0.9 * len(w)))]) if w else None}
+        if reset:
+            self.occ = self._occ_new(self.clock())
+        return out
+
+    def memory(self) -> dict | None:
+        """The memory the VPS's tasks share (None without a budget): the limit, what's free now, each running task's
+        estimate, and the heavy task the memory is kept for."""
+        if self.budget is None:
+            return None
+        r = self.reserved
+        return {"ram_mb": self.budget.ram_mb, "budget_mb": self.budget.total, "free_mb": self._free_mb(),
+                "running": [{"n": s.n, "title": s.task.title, "need_mb": s.need, "rss_mb": self.budget.rss(self._pid(s.n))}
+                            for s in self._local() if s.task is not None],
+                "reserved": {"title": r["task"].title, "lane": r["task"].lane, "need_mb": r["need"],
+                             "since": now_iso(r["since"])} if r is not None else None}
 
     # ---------------- what the panel shows ----------------
     def _rate(self, lane: str, pc: bool) -> float | None:
@@ -724,6 +926,7 @@ class Scheduler:
 
     def status(self) -> dict:
         cores = []
+        r = self.reserved
         for s in self.slots:
             now = None
             if s.task is not None:
@@ -732,8 +935,13 @@ class Scheduler:
                        "helping": s.helping, "progress": s.progress, "started_at": s.started_at, "pc": s.remote,
                        "expect_s": round(s.task.weight * rate) if rate else None,   # the panel's smooth progress bar
                        **self._times(s.task)}
+                if s.need:
+                    now["need_mb"] = s.need
+            held = {"title": r["task"].title, "need_mb": r["need"]} \
+                if r is not None and now is None and not s.remote and not self.paused else None
             cores.append({"n": s.n, "lane": s.home, "pc": s.remote, "now": now, "next": self.next_for(s),
-                          "stopped": dict(s.stopped) if s.stopped and now is None else None})
+                          "stopped": dict(s.stopped) if s.stopped and now is None else None,
+                          "held": held})                     # idle: its memory is kept for a heavy task
         running = [dict(c["now"]) for c in cores if c["now"]]
         by_lane = {}
         for lane, p in self.planners.items():
@@ -748,7 +956,8 @@ class Scheduler:
                 "asleep": self.paused, "workers": self.ex is not None, "left": self.left(),
                 "rates": {k: round(v, 2) for k, v in self.rates.items()},
                 "rates_pc": {k: round(v, 2) for k, v in self.rates_pc.items()},
-                "jobs_running": running, "lanes": by_lane, "last_result": self.last_result}
+                "jobs_running": running, "lanes": by_lane, "last_result": self.last_result,
+                "memory": self.memory(), "occupancy": self.occupancy()}
 
     def left(self) -> dict:
         """{tasks, by_lane, eta_s, eta_vps_s, eta_pc_s, pc_cores, unknown}: every task still to do (queued and

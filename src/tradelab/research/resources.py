@@ -6,28 +6,20 @@ The same Lab runs on the owner's PC (`LAB_MODE=local`) and on a VPS shared with 
     LAB_MODE      local | vps (default local)
     LAB_CORES     research workers at most (unset: control/bot.yaml research.cores); docker-compose.yml also caps
                   the research container's CPUs at it (`cpus:`), and its low cpu_shares let the other project win
-    LAB_RAM_MB    the research container's memory (docker-compose.yml `mem_limit`); the workers are sized to fit
+    LAB_RAM_MB    the research container's memory (docker-compose.yml `mem_limit`); the tasks share it (research/memory.py)
     LAB_DISK_GB   data/ at most: over it, new bars stop being downloaded and the status says so
 
-RAM can't be taken back from a running process, so the number of workers is decided before they start:
-    workers = min(cores, (RAM - COORDINATOR_MB) // a worker's size)
-where a worker's size is the highest a worker process reached on any of the last PEAK_DAYS days (its VmHWM), +20%,
-never under WORKER_MB_MIN. The peaks live in data/research/resources.json. Without LAB_RAM_MB and without a cgroup
-memory limit (the PC as it was), the RAM doesn't limit the workers.
+The workers are always LAB_CORES (owner, 2026-10-11, T-116: the cores are never cut to save RAM). The RAM is
+shared per task instead: a task starts only when its learned memory need fits next to what the running tasks hold,
+and a heavy one takes the room of several slots (research/memory.py, the scheduler's budget; docs/CORES.md -> Memory).
+Without LAB_RAM_MB and without a cgroup memory limit (the PC), there is no budget.
 """
 from __future__ import annotations
 
-import json
 import os
-from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Iterable, Mapping
 
-UTC = timezone.utc
-COORDINATOR_MB = 400          # the research service's own process (planners, scheduler, git, the harvester sync)
-WORKER_MB_MIN = 600           # a worker's size until its peaks are measured (a backtest's months, numpy, the engine)
-PEAK_MARGIN = 1.2             # room above the highest measured peak
-PEAK_DAYS = 7                 # a peak counts this long: one heavy task doesn't shrink the Lab forever
 CGROUP_FILES = ("/sys/fs/cgroup/memory.max", "/sys/fs/cgroup/memory/memory.limit_in_bytes")
 
 
@@ -63,71 +55,14 @@ def ram_mb(env: Mapping[str, str] | None = None, cgroup=cgroup_ram_mb) -> int | 
     return env_int(env, "LAB_RAM_MB") or cgroup()
 
 
-# ---------------- a worker's size: its measured peaks ----------------
-def peaks_path(data: Path) -> Path:
-    return data / "research" / "resources.json"
-
-
-def read_peaks(data: Path) -> dict[str, int]:
-    try:
-        return {k: int(v) for k, v in (json.loads(peaks_path(data).read_text(encoding="utf-8")).get("peaks") or {}).items()}
-    except (OSError, ValueError, AttributeError):
-        return {}
-
-
-def process_peak_mb(pid: int) -> int | None:
-    """A process's highest resident memory so far (VmHWM, Linux), in MB."""
-    try:
-        for line in Path(f"/proc/{pid}/status").read_text().splitlines():
-            if line.startswith("VmHWM:"):
-                return int(line.split()[1]) // 1024
-    except (OSError, ValueError, IndexError):
-        return None
-    return None
-
-
-def record_peaks(data: Path, pids: Iterable[int], now: datetime | None = None, peak=process_peak_mb) -> int | None:
-    """Today's highest worker peak, kept with the last PEAK_DAYS days'. Returns the new peak (None: nothing read)."""
-    now = now or datetime.now(UTC)
-    vals = [v for v in (peak(p) for p in pids) if v]
-    if not vals:
-        return None
-    day = now.strftime("%Y-%m-%d")
-    peaks = read_peaks(data)
-    if max(vals) <= peaks.get(day, 0):
-        return peaks[day]
-    peaks[day] = max(vals)
-    oldest = (now - timedelta(days=PEAK_DAYS - 1)).strftime("%Y-%m-%d")
-    peaks = {k: v for k, v in sorted(peaks.items()) if k >= oldest}
-    p = peaks_path(data)
-    p.parent.mkdir(parents=True, exist_ok=True)
-    tmp = p.with_suffix(f".{os.getpid()}.tmp")
-    tmp.write_text(json.dumps({"peaks": peaks}, indent=1), encoding="utf-8")
-    os.replace(tmp, p)
-    return peaks[day]
-
-
-def worker_mb(data: Path, now: datetime | None = None) -> int:
-    now = now or datetime.now(UTC)
-    oldest = (now - timedelta(days=PEAK_DAYS - 1)).strftime("%Y-%m-%d")
-    recent = [v for k, v in read_peaks(data).items() if k >= oldest]
-    return max(WORKER_MB_MIN, int(max(recent, default=0) * PEAK_MARGIN))
-
-
-def workers(root: Path, data: Path, env: Mapping[str, str] | None = None, now: datetime | None = None,
-            cgroup=cgroup_ram_mb) -> dict:
-    """How many research workers to run: {workers, cores, ram_mb, worker_mb, why}."""
+def workers(root: Path, data: Path, env: Mapping[str, str] | None = None, cgroup=cgroup_ram_mb) -> dict:
+    """How many research workers to run and the memory they share: {workers, cores, ram_mb, mode, why}."""
     env = os.environ if env is None else env
     from .lanes import settings
     cores = env_int(env, "LAB_CORES") or settings(root)["cores"]
     ram = ram_mb(env, cgroup)
-    size = worker_mb(data, now)
-    n, why = cores, f"{cores} cores"
-    if ram is not None:
-        fit = max(1, (ram - COORDINATOR_MB) // size)
-        if fit < cores:
-            n, why = fit, f"{ram} MB fits {fit} workers of ~{size} MB (cores: {cores})"
-    return {"workers": n, "cores": cores, "ram_mb": ram, "worker_mb": size, "mode": mode(env), "why": why}
+    why = f"{cores} cores" + (f"; the tasks share {ram} MB, a heavy one takes several slots' room" if ram else "")
+    return {"workers": cores, "cores": cores, "ram_mb": ram, "mode": mode(env), "why": why}
 
 
 # ---------------- disk ----------------

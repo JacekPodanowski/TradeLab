@@ -32,7 +32,7 @@ from typing import Mapping
 from ..market.bar_cache import BarCache, TraderBarSource
 from ..paths import data_dir, repo_root
 from . import config as rc
-from . import resources, topup
+from . import memory, resources, topup
 from .backfill import Backfill, load_engine
 from .schedule import prune, state
 
@@ -40,6 +40,7 @@ log = logging.getLogger("tradelab.research")
 UTC = timezone.utc
 CHECK_EVERY = timedelta(minutes=5)        # the stale-data check
 DISK_EVERY = timedelta(hours=1)           # data/'s size against LAB_DISK_GB (research/resources.py)
+OCCUPANCY_EVERY = timedelta(hours=1)      # how full the cores were, a line in data/research/occupancy.jsonl (T-116)
 KNOWLEDGE_EVERY = timedelta(minutes=10)   # every named test's answer into knowledge/ (knowledge.sync_results)
 
 
@@ -107,6 +108,7 @@ class ResearchWorker:
         self.checked_at: datetime | None = None
         self.knowledge_at: datetime | None = None
         self.disk_at: datetime | None = None
+        self.occupancy_at: datetime | None = None
         self.disk: dict = {}
         self.res: dict = {}
         self.cfg: dict | None = None
@@ -123,7 +125,10 @@ class ResearchWorker:
             n = self.cores or self.res["workers"]
             prev = read_status(self.data) or {}
             hub = self.hub = self._hub(prev)
-            self.sched = Scheduler(make(self.root, self.data, self.backfill, self.fn), n, self.executor, remote=hub)
+            ram = self.res.get("ram_mb")                 # the tasks share it (research/memory.py); None: no limit
+            budget = memory.Budget(ram, memory.Model(self.data)) if ram else None
+            self.sched = Scheduler(make(self.root, self.data, self.backfill, self.fn), n, self.executor, remote=hub,
+                                   budget=budget)
             self.sched.rates = {k: float(v) for k, v in (prev.get("rates") or {}).items()}
             self.sched.rates_pc = {k: float(v) for k, v in (prev.get("rates_pc") or {}).items()}
         return self.sched
@@ -161,13 +166,21 @@ class ResearchWorker:
         return self._write_status(now)
 
     def _resources(self, now: datetime) -> None:
-        """The workers' memory peaks (they size the workers: research/resources.py) and, hourly, data/'s size."""
-        ex = self.sched.ex if self.sched is not None else None
-        if ex is not None and hasattr(ex, "pids"):
-            try:
-                resources.record_peaks(self.data, ex.pids(), now)
-            except Exception as e:                       # noqa: BLE001  never stops the research loop
-                log.warning("worker memory: %s", e)
+        """Hourly: how full the cores were (data/research/occupancy.jsonl) and data/'s size."""
+        if self.sched is not None:
+            if self.occupancy_at is None:
+                self.occupancy_at = now
+            elif now - self.occupancy_at >= OCCUPANCY_EVERY:
+                self.occupancy_at = now
+                occ = self.sched.occupancy(reset=True)
+                if occ.get("hours"):
+                    try:
+                        p = self.data / "research" / "occupancy.jsonl"
+                        p.parent.mkdir(parents=True, exist_ok=True)
+                        with p.open("a", encoding="utf-8") as f:
+                            f.write(json.dumps({"at": now.isoformat(timespec="seconds"), **occ}) + "\n")
+                    except OSError as e:
+                        log.warning("occupancy: %s", e)
         if self.disk_at is None or now - self.disk_at >= DISK_EVERY:
             self.disk_at = now
             try:

@@ -45,6 +45,11 @@ def years(start, end) -> float:
     return max((b - a).days / 365.25, 1 / 12)
 
 
+def size(strategy: str, tf: str, weight: float) -> tuple:
+    """(family, timeframe, period) of a backtest task: what the memory model learns its need by (research/memory.py)."""
+    return (str(strategy).split("@")[0], str(tf), f"{max(1, round(weight))}Y")
+
+
 def _unit_fn():
     from ..evolver.pool import _child
     return _child
@@ -164,7 +169,8 @@ class BackfillPlanner(Planner):
     def _task(self, c) -> Task:
         spare = self.bf.spare(c)
         return Task(self.lane, c.key, f"backfill {c.row} {c.symbol} {c.tf} {c.period}" + (" (free time)" if spare else ""),
-                    _unit_fn(), (), kind="backfill", spare=spare, weight=MONTHS[c.period] / 12, meta={"cell": c})
+                    _unit_fn(), (), kind="backfill", spare=spare, weight=MONTHS[c.period] / 12,
+                    size=size(c.family, c.tf, MONTHS[c.period] / 12), meta={"cell": c})
 
     def started(self, task: Task) -> None:
         c = task.meta["cell"]
@@ -338,6 +344,7 @@ class EvolverPlanner(Planner):
                            f"evolver {s['parent']} {s['stage']}: {u['item'][0]} {u['item'][1]} {u['item'][2]} {u['item'][3]}",
                            _unit_fn(), (self.fn, str(self.root), str(self.data), u["unit"]), kind="evolver",
                            weight=years(u["unit"][3], u["unit"][4]),
+                           size=size(s["parent"], u["unit"][2], years(u["unit"][3], u["unit"][4])),
                            meta={"item": u["item"], "key": u["key"], "search": s["id"], "ckey": u["key"]})
                       for u in units][:SHOWN] if s else []
         self.count([years(u["unit"][3], u["unit"][4]) for u in units] if s else [])   # the current stage only
@@ -427,7 +434,7 @@ class KnowledgePlanner(Planner):
                 if len(tasks) < SHOWN:                   # the rest only counted (the panel's tasks left)
                     tasks.append(Task(self.lane, key, f"job {job.id}: {r.strategy} {r.variant} {r.symbol} {r.tf} {r.period}",
                                       _unit_fn(), (self.fn, str(self.root), str(self.data), jobs.unit(job, r)),
-                                      kind="jobs", weight=weights[-1],
+                                      kind="jobs", weight=weights[-1], size=size(r.strategy, r.tf, weights[-1]),
                                       meta={"job": job.id, "run": r, "ckey": f"{job.hash}|{r.key}"}))
         self.tasks = [t for t in tasks if t.key not in self.inflight][:SHOWN]
         self.count([1.0] * sum(t.kind != "jobs" and t.key not in self.inflight for t in tasks) + weights)

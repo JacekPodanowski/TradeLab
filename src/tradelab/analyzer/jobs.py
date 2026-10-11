@@ -89,7 +89,7 @@ def lab_lines(lab: dict | None) -> list[str]:
         lines.append("disk: not measured yet (the research worker does it hourly)")
     if res.get("workers") is not None:
         lines.append(f"workers: {res['workers']} of {res.get('cores')} cores | RAM cap {res.get('ram_mb') or 'none'} MB, "
-                     f"~{res.get('worker_mb')} MB a worker | mode {res.get('mode')} | {res.get('why')}")
+                     f"shared per task | mode {res.get('mode')} | {res.get('why')}")
         if lab.get("in_use") is not None:
             lines[-1] += f" | in use now {lab['in_use']}"
     c = (lab.get("containers") or {}).get("services") or {}

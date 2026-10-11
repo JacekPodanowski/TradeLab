@@ -142,7 +142,7 @@ def test_only_the_vps_runs_ops():
 def test_health_lab_lines_show_disk_workers_and_restarts():
     from tradelab.analyzer.jobs import lab_lines
     lab = {"resources": {"disk": {"used_gb": 12.5, "limit_gb": 70, "over": False}, "workers": 3, "cores": 4,
-                         "ram_mb": 5632, "worker_mb": 1500, "mode": "vps", "why": "5632 MB fits 3 workers"},
+                         "ram_mb": 5632, "mode": "vps", "why": "4 cores; the tasks share 5632 MB"},
            "in_use": 2,
            "containers": {"at": "2026-10-11T10:00:00+00:00",
                           "services": {"research": {"state": "running", "restarts": 2}, "harvester": {"state": "exited", "restarts": 0}}}}

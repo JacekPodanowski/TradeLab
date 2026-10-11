@@ -408,10 +408,41 @@ def _research_status(args) -> int:
             print(f"  last: {last.get('kind')} {last.get('cell') or ''} -> {last.get('result')} ({last.get('at')})")
         for kind, why in (w.get("waiting") or {}).items():
             print(f"  waiting.{kind}: {why}")
+        mem = w.get("memory")                            # the tasks share LAB_RAM_MB (research/memory.py, T-116)
+        if mem:
+            r = mem.get("reserved")
+            print(f"  memory: {mem['free_mb']} of {mem['budget_mb']} MB free"
+                  + (f"; kept for {r['title']} (~{r['need_mb']} MB, since {r['since']})" if r else ""))
+        for label, occ in (("this hour", w.get("occupancy")), ("last 24 h", _occupancy_day(data_dir()))):
+            if occ and occ.get("hours"):
+                print(f"  cores {label}: {occ['avg_busy']} of {occ['slots']} busy on average, "
+                      f"{occ['idle_while_waiting']} idle while work waited, {occ['started']} tasks started, "
+                      f"wait {occ['wait_mean_s']} s mean")
         print(f"  worker updated {w['updated_at']}")
     else:
         print("  the research worker hasn't written a status yet (is the `research` service running?)")
     return 0
+
+
+def _occupancy_day(data, hours: int = 24) -> dict | None:
+    """The last hours' lines of data/research/occupancy.jsonl (research/worker.py) as one, weighted by their hours."""
+    try:
+        lines = (data / "research" / "occupancy.jsonl").read_text(encoding="utf-8").splitlines()[-hours:]
+        rows = [r for r in (json.loads(x) for x in lines if x.strip()) if r.get("hours")]
+    except (OSError, ValueError):
+        return None
+    if not rows:
+        return None
+    h = sum(r["hours"] for r in rows)
+    n = sum(r.get("started") or 0 for r in rows)
+
+    def avg(k, by="hours"):
+        vals = [(r[k], r.get(by) or 0) for r in rows if r.get(k) is not None]
+        w = sum(x for _, x in vals)
+        return round(sum(v * x for v, x in vals) / w, 2) if w else None
+    return {"hours": round(h, 2), "slots": rows[-1].get("slots"), "avg_busy": avg("avg_busy"),
+            "idle_while_waiting": avg("idle_while_waiting"), "started": n,
+            "wait_mean_s": round(avg("wait_mean_s", "started")) if avg("wait_mean_s", "started") is not None else None}
 
 
 def _until(args, cfg, rc):
