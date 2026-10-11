@@ -3,7 +3,7 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- formation **hidden_bull_div_xau_m1**: rejected; 125,794 events; excess +0.01 R; as a trade -0.54R after costs on 225,562
+- nothing
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-11 · **xtiusd_seasonal_driving_long** · 10Y +0.40R/tr ±1.12 on 17 trades: about 2 trades a year, can never reach 100, interval spans 0 (untestable)

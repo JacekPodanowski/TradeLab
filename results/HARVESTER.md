@@ -17,7 +17,7 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `explore-20261011-2120` | result in research/inbox/free/explore-20261011-2120.md (2026-10-11) · 27 searches of about 15 |
 | `explore-20261011-2140` | result in research/inbox/free/explore-20261011-2140.md (2026-10-11) · 15 searches of about 15 |
 | `explore-20261011-2202` | result in research/inbox/free/explore-20261011-2202.md (2026-10-11) · 2 searches of about 15 |
-| `explore-20261011-2223` | queued |
+| `explore-20261011-2223` | result in research/inbox/free/explore-20261011-2223.md (2026-10-11) · 20 searches of about 15 |
 
 ## Imports
 
@@ -25,6 +25,7 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-10-11 | `strategies/eu_open_index_long/v1.tsf.yaml` | explore-20261011-2223#1 | testing |
 | 2026-10-11 | `hidden_bull_div_xau_m1` |  | archived: rejected; 125,794 events; excess +0.01 R; as a trade -0.54R after costs on 225,5 |
 | 2026-10-11 | `xauusd_power_of_3` | explore-20261011-2140#2 | archived: 3Y -0.007R/tr on 362 (not above +0.02: no edge now), 10Y -53.8R (-0.05R/tr) on 1 |
 | 2026-10-11 | `midnight_open_retrace` |  | archived: rejected; 842 events; excess -0.01 R; as a trade -0.24R after costs on 838 |
@@ -44,4 +45,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-11 | `eighty_twenty_bar` | explore-20261010-2236#2 | archived: 3Y -0.13R/tr ±0.06 on 352: loses now, the interval is below 0 |
 | 2026-10-10 | `one_way_open` |  | archived: rejected; 11,863 events; excess +0.01 R; as a trade -0.17R after costs on 11,662 |
 | 2026-10-10 | `gold_midday_vwap_fade` | explore-20261010-2215#2 | invalid: dry run: a state, not a one-bar event: 90% of its 2419 true XAUUSD M5 bars in th |
-| 2026-10-10 | `magic_hour_reversion` |  | archived: rejected; 27,457 events; excess +0.01 R; as a trade -0.31R after costs on 45,349 |
