@@ -128,10 +128,14 @@ show <id>`); `tradelab ops clean` removes the answered files. Every kind is allo
 | `logs service=<s> lines=<n>` | a service's last lines (≤ 500): the first look at an error |
 | `git_status` | the VPS checkout: branch, ahead / behind, last pull, changed files, **stale lock files** (the cause when results stop publishing) |
 | `bundle` | the Trader's loaded settings hash against the Lab's (different: lab-sync pushes within minutes) |
+| `auth_status` | does each outside login work (the Trader's broker, OpenCode, the git push key, Tailscale): works / NOT working / unknown, when it runs out; **never a value** |
+| `rebuild service=<s>` | `docker compose up -d --build` of research, analyzer, lab-sync, lab-api or harvester, only when its image is older than a change to the Dockerfile / pyproject (else "nothing to rebuild"); once an hour each; **never `trader` or `db`** (refused, "ask the owner") |
 | `env_keys` | the names in the VPS's `.env` / `.env.vps`, set or empty, **never a value** (is a setting missing?) |
 | `pytest path=tests/...` | a test in the Lab's container |
 | `restart service=<s>` | a stuck or crash-looping Lab service; once an hour each; **never `trader` while it holds positions** or its status is stale (refused) |
 | `research_sleep for=2h reason="..."` · `research_wake` | the VPS's own research pause (disk full, a bad run looping); always with a reason and an end |
+
+**Every error in one place:** `results/ERRORS.md` (written by the VPS from the last 24 h of every service's log, grouped, newest first, secrets masked; `src/tradelab/errorlog.py`): read it before asking `logs` service by service.
 
 **From the owner's PC** (a session there): `tradelab vps pull` asks the VPS to pull `main` now through the lab-api
 (seconds instead of up to 5 min; it prints the commit it moved from → to and whether new code restarts services):
@@ -203,7 +207,7 @@ Signposts, so you open the right file first. Each module's docstring says the re
 - **Deciding what's real:** `evidence/` (gates by name: `gate("screen.job")`; numbers in control/evidence.yaml via `config.py`; methods in `methods/`; every test ever run in `ledger.py`; the holdout exam `exam.py`; pure statistics in `stats.py`) · the evolver's own in `evolver/stats.py`.
 - **The panel:** `dashboard/app.py` (FastAPI pages, `/api`) reads `dashboard/api.py` (the analyzer's tables) and `lab_pages.py` (live Lab state: Research, Formations, Trader; its `CALLS` are the functions the pages use); the owner's Review buttons write control/portfolio.yaml through `dashboard/portfolio.py`. **The PC's panel is the only one and reads the VPS Lab** (`LAB_VPS_HOST`): `dashboard/remote.py` calls the VPS's `labapi.py` (token-protected `lab-api` service, wire format `labrpc.py`), which runs the same source methods and `CALLS` on the Lab's files (docs/VPS.md).
 - **The free agents' drafts:** `research/harvester.py` (topics in, inbox out) → `intake.py` (each draft validated, dry-run by `dryrun.py` on real bars, imported into strategies/ or formations/, logged in research/intake.jsonl); `draftcheck.py` is the agents' own check in their container; `convert.py` the one-time backlog converter.
-- **Checks from the cloud:** `ops.py` (`control/ops/<id>.yaml` → `results/ops/<id>.md`; the `research` worker runs the container kinds, cron's `scripts/lab_ops.py` the Docker / git / .env kinds, docs/VPS.md), `opsask.py` (`tradelab ops ask | show | clean`: the asking side, [Managing the VPS](#managing-the-vps)); `scripts/lab_watchdog.py` also writes data/lab/containers.json for HEALTH.md's LAB block.
+- **Checks from the cloud:** `errorlog.py` (results/ERRORS.md, written by `scripts/lab_ops.py`), `ops.py` (`control/ops/<id>.yaml` → `results/ops/<id>.md`; the `research` worker runs the container kinds, cron's `scripts/lab_ops.py` the Docker / git / .env kinds, docs/VPS.md), `opsask.py` (`tradelab ops ask | show | clean`: the asking side, [Managing the VPS](#managing-the-vps)); `scripts/lab_watchdog.py` also writes data/lab/containers.json for HEALTH.md's LAB block.
 - **Git and the outside:** `gitsync.py` (the Lab commits its own paths, pushes results/, pulls `main`), `codeversion.py` (workers restart on new code), `partner.py` (Z_Communication/).
 
 **To change … go to:**

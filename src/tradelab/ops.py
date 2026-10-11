@@ -19,12 +19,15 @@ list built from validated values, run without a shell.
     kind: git_status                                          the VPS checkout: branch, ahead / behind, last pull, locks
     kind: env_keys                                            the names in the VPS's .env (never a value)
     kind: bundle                                              the Trader's loaded settings hash vs the Lab's
+    kind: auth_status                                         does each outside login of the VPS work (never a value)
+    kind: rebuild         service: research                  `docker compose up -d --build` of a Lab service whose image
+                                                              is out of date; once an hour each; never the Trader or db
     note: free text for whoever reads the answer (optional)
 
 Two runners share this module, each with its own state file so they never write the same one:
 - `container` kinds (pytest, research_status, trader_status, du, research_sleep, research_wake, bundle) run in the
   research service (research/worker.py), in a thread; `pytest` waits while research is asleep.
-- `host` kinds (logs, compose_ps, stats, restart, git_status, env_keys) need Docker, git or the host's .env, so
+- `host` kinds (logs, compose_ps, stats, restart, git_status, env_keys, auth_status, rebuild) need Docker, git or the host's .env, so
   `scripts/lab_ops.py` runs them from the VPS's cron.
 Only the VPS (LAB_MODE=vps) runs ops files: the PC's Lab never writes results. `tradelab ops ask <kind> --wait`
 (opsask.py) writes one, pushes it and prints its answer: the cloud routines' way to look after the VPS (CLAUDE.md →
@@ -41,6 +44,8 @@ import re
 import subprocess
 import sys
 import time
+import urllib.error
+import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -52,17 +57,22 @@ MAX_BYTES = 40_000
 MAX_LOG_LINES = 500
 TIMEOUT_S = {"pytest": 1800, "research_status": 120, "trader_status": 120, "logs": 120, "du": 600, "compose_ps": 120,
              "stats": 120, "restart": 300, "research_sleep": 120, "research_wake": 120, "git_status": 120,
-             "env_keys": 30, "bundle": 300}
+             "env_keys": 30, "bundle": 300, "auth_status": 180, "rebuild": 1800}
 WHERE = {"pytest": "container", "research_status": "container", "trader_status": "container", "du": "container",
          "research_sleep": "container", "research_wake": "container", "bundle": "container",
          "logs": "host", "compose_ps": "host", "stats": "host", "restart": "host", "git_status": "host",
-         "env_keys": "host"}
+         "env_keys": "host", "auth_status": "host", "rebuild": "host"}
 # the keys each kind takes: required, optional (`note` is always optional)
 KEYS = {"pytest": ({"path"}, set()), "logs": ({"service", "lines"}, set()), "restart": ({"service"}, set()),
-        "research_sleep": ({"for", "reason"}, set()), "research_wake": (set(), {"reason"})}
+        "research_sleep": ({"for", "reason"}, set()), "research_wake": (set(), {"reason"}),
+        "rebuild": ({"service"}, set())}
 HEAVY = {"pytest"}               # wait while research is asleep (Sleep / meditation stop the heavy work)
 RESTARTABLE = ("analyzer", "autoheal", "db", "harvester", "lab-api", "lab-sync", "research", "trader")
 RESTART_EVERY_S = 3600           # one restart of a service an hour at most
+REBUILDABLE = ("research", "analyzer", "lab-sync", "lab-api", "harvester")   # never the trader, never db
+REBUILD_EVERY_S = 3600
+BUILD_INPUTS = ("Dockerfile", "pyproject.toml", "requirements.txt")           # an image is out of date when one changed after it was built
+BUILD_TAIL = 30
 TRADER_FRESH_S = 300             # the Trader's status (data/lab/traders.json) older than this: can't see its positions
 SLEEP_MAX_H = 24                 # research_sleep: 1 minute to 24 h
 DURATION_RE = re.compile(r"^(\d{1,4})\s*(m|min|h)$")
@@ -158,7 +168,18 @@ def validate(spec: dict[str, str], root: Path) -> tuple[str, list[str]]:
         if not spec["reason"].strip():
             raise OpsError("reason: say why the VPS's research sleeps")
         return kind, []
-    if kind in ("research_wake", "git_status", "env_keys", "bundle"):
+    if kind == "rebuild":
+        service = spec["service"]
+        if service == "trader":
+            raise OpsError("the Trader is never rebuilt from an ops file: ask the owner (scripts/trader_autodeploy.py rebuilds it "
+                           "when it is idle)")
+        if service == "db":
+            raise OpsError("db is never rebuilt from an ops file: ask the owner")
+        ok = [x for x in REBUILDABLE if x in compose_services(root)]
+        if service not in ok:
+            raise OpsError(f"service must be one of {', '.join(ok)}")
+        return kind, ["docker", "compose", "up", "-d", "--build", service]
+    if kind in ("research_wake", "git_status", "env_keys", "bundle", "auth_status"):
         return kind, []
     return kind, ["docker", "compose", "ps", "-a"]
 
@@ -309,6 +330,203 @@ def bundle_check(root: Path, data: Path) -> tuple[bool, str]:
     return ok, "\n".join(lines)
 
 
+def _dt(text) -> datetime | None:
+    """An ISO / RFC 3339 time (a Z, nanoseconds) as an aware datetime, or None; the host's python may be old."""
+    t = re.sub(r"(\.\d{6})\d+", r"\1", str(text or "").strip().replace(" UTC", "+00:00").replace("Z", "+00:00"))
+    if re.match(r"\d{4}-\d\d-\d\d \d", t):
+        t = t.replace(" ", "T", 1)
+    try:
+        d = datetime.fromisoformat(t)
+    except ValueError:
+        return None
+    return d if d.tzinfo else d.replace(tzinfo=UTC)
+
+
+def _ago(d: datetime | None, now: datetime) -> str:
+    if d is None:
+        return "at an unknown time"
+    s = (now - d).total_seconds()
+    when = f"{round(s / 60)} min ago" if s < 7200 else f"{s / 3600:.0f} h ago" if s < 172800 else f"{s / 86400:.1f} days ago"
+    return f"{d:%Y-%m-%d %H:%M} UTC ({when})"
+
+
+def _until(d: datetime | None, now: datetime) -> str:
+    return "on an unknown date" if d is None else f"{d:%Y-%m-%d} ({round((d - now).total_seconds() / 86400)} days from now)"
+
+
+def _env_value(root: Path, key: str) -> str:
+    """One key of .env / .env.vps (.env.vps wins), held in memory for the call: auth_status never prints it."""
+    value = ""
+    for name in (".env", ".env.vps"):
+        try:
+            for line in (Path(root) / name).read_text(encoding="utf-8", errors="replace").splitlines():
+                k, sep, v = line.strip().removeprefix("export ").partition("=")
+                if sep and k.strip() == key:
+                    value = v.strip().strip("\"'")
+        except OSError:
+            continue
+    return value
+
+
+def _github_get(url: str, token: str, timeout: int = 20) -> tuple[int, dict, str]:
+    req = urllib.request.Request(url, headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json",
+                                               "User-Agent": "tradelab-ops"})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return r.status, {k.lower(): v for k, v in r.headers.items()}, r.read().decode("utf-8", "replace")
+    except urllib.error.HTTPError as e:
+        return e.code, {k.lower(): v for k, v in e.headers.items()}, ""
+
+
+LOGIN_FAIL_RE = re.compile(r"(?i)\b(401|403)\b|unauthori[sz]ed|not logged in|invalid (api key|credentials?|token)|login required|"
+                           r"auth(entication|orization)? (failed|error)")
+
+
+def _login_broker(data: Path, now: datetime) -> tuple[str, str]:
+    try:
+        st = json.loads((Path(data) / "lab" / "traders.json").read_text(encoding="utf-8"))
+        tr = st["traders"][st.get("active") or "primary"]
+    except (OSError, ValueError, KeyError, TypeError):
+        return "unknown", "the Trader's status (data/lab/traders.json) can't be read"
+    seen = _dt(tr.get("last_ok"))
+    conn = ((tr.get("status") or {}).get("broker") or {}).get("connected")
+    expiry = ""
+    for f in sorted((Path(data) / "brokers" / "ctrader").glob("tokens*.json")):
+        try:
+            at = json.loads(f.read_text(encoding="utf-8")).get("expires_at")
+            if at:
+                expiry = f"; it renews its access key itself, the current one runs out {_until(datetime.fromtimestamp(float(at), UTC), now)}"
+        except (OSError, ValueError, TypeError):
+            pass
+    if not tr.get("online") or seen is None or (now - seen).total_seconds() > TRADER_FRESH_S:
+        return "NOT working", f"the Trader is not reporting (last contact {_ago(seen, now)})"
+    if conn is not True:
+        return "NOT working", f"the Trader is up but its broker connection is down{expiry}"
+    return "works", f"the Trader's broker connection is up (checked {_ago(seen, now)}){expiry}"
+
+
+def _login_opencode(root: Path, data: Path, run, now: datetime) -> tuple[str, str]:
+    if not _env_value(root, "OPENCODE_AUTH"):
+        return "NOT working", "OPENCODE_AUTH is empty or missing in .env (the harvester has no login)"
+    try:
+        code, out = run(["docker", "compose", "logs", "--no-color", "--timestamps", "--tail", "300", "harvester"])
+    except (OSError, subprocess.TimeoutExpired):
+        code, out = 1, ""
+    bad = [ln for ln in out.splitlines() if LOGIN_FAIL_RE.search(ln)] if code == 0 else []
+    if bad:
+        m = re.search(r"\d{4}-\d\d-\d\dT[\d:.]+Z", bad[-1])
+        return "NOT working", f"{len(bad)} line(s) in the harvester's last 300 say the login failed (latest {_ago(_dt(m.group(0)) if m else None, now)})"
+    try:
+        hs = json.loads((Path(data) / "research" / "harvester_status.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        hs = {}
+    if code != 0:
+        return "unknown", "the harvester's log can't be read"
+    done = sorted(d for d in (_dt(t.get("last")) for t in (hs.get("topics") or {}).values()
+                              if isinstance(t, dict) and t.get("status") == "done") if d)
+    limit = f"; the free limit is reached until {hs['limited_until']} (not a login problem)" if hs.get("limited_until") else ""
+    if done:
+        return "works", f"no login failure in the harvester's log; its last topic finished {_ago(done[-1], now)}{limit}"
+    return "unknown", f"no login failure in the log, but no finished topic to show it works{limit}"
+
+
+def _login_git(root: Path, now: datetime, fetch) -> tuple[str, str]:
+    token = _env_value(root, "GIT_TOKEN")
+    if not token:
+        return "unknown", "no GIT_TOKEN in .env (pushes use the checkout's own credentials)"
+    m = re.search(r"github\.com[:/]+([\w.-]+)/([\w.-]+?)(?:\.git)?/?$", _git(root, "remote", "get-url", "origin"))
+    if not m:
+        return "unknown", "origin is not a github.com address"
+    try:
+        status, headers, body = fetch(f"https://api.github.com/repos/{m.group(1)}/{m.group(2)}", token)
+    except (OSError, urllib.error.URLError, subprocess.TimeoutExpired) as e:
+        return "unknown", f"GitHub could not be reached ({type(e).__name__})"
+    if status in (401, 403):
+        return "NOT working", f"GitHub refuses the push key (HTTP {status}): it expired or lost its access"
+    if status != 200:
+        return "unknown", f"GitHub answered HTTP {status}"
+    try:
+        push = bool((json.loads(body).get("permissions") or {}).get("push"))
+    except ValueError:
+        push = False
+    exp = _dt(headers.get("github-authentication-token-expiration"))
+    last = _dt(_git(root, "log", "-1", "--format=%cI", "--author=tradelab-lab", "origin/main"))
+    text = f"GitHub accepts it, push access {'yes' if push else 'NO'}, it runs out {_until(exp, now)}"
+    return ("works" if push else "NOT working"), f"{text}; the Lab's last commit on main {_ago(last, now)}"
+
+
+def _login_tailscale(run, now: datetime) -> tuple[str, str]:
+    try:
+        code, out = run(["tailscale", "status", "--json"])
+        info = json.loads(out)
+    except (OSError, ValueError, subprocess.TimeoutExpired):
+        return "unknown", "tailscale can't be asked from here (not installed on this host, or no answer)"
+    me = info.get("Self") or {}
+    key = str(me.get("KeyExpiry") or "")
+    exp = None if not key or key.startswith("0001") else _dt(key)
+    text = f"state {info.get('BackendState')}, this machine {'online' if me.get('Online') else 'offline'}, its node key " + \
+           (f"expires {_until(exp, now)}" if exp else "does not expire")
+    return ("works" if info.get("BackendState") == "Running" and me.get("Online") is not False else "NOT working"), text
+
+
+def auth_status(root: Path, data: Path, run, fetch=None, now: datetime | None = None) -> tuple[bool, str]:
+    """Does each outside login of the VPS work: the result of using it, never a value, a length or a first character."""
+    now = now or datetime.now(UTC)
+    rows = [("the Trader's broker login (cTrader)", _login_broker(data, now)),
+            ("OpenCode, for the harvester", _login_opencode(root, data, run, now)),
+            ("the git push key (GIT_TOKEN)", _login_git(root, now, fetch or _github_get)),
+            ("Tailscale", _login_tailscale(run, now))]
+    return (all(state != "NOT working" for _, (state, _) in rows),
+            "\n".join(f"- {name}: {state} - {detail}" for name, (state, detail) in rows))
+
+
+def image_stale(root: Path, run, service: str) -> tuple[bool | None, str]:
+    """(is the service's image older than the last change to its build inputs, why). None: can't tell."""
+    code, out = run(["docker", "compose", "config", "--format", "json"])
+    try:
+        image = json.loads(out)["services"][service]["image"] if code == 0 else ""
+    except (ValueError, KeyError, TypeError):
+        image = ""
+    if not image:
+        return None, f"the image name of {service} can't be read from docker compose config"
+    code, created = run(["docker", "image", "inspect", "-f", "{{.Created}}", image])
+    built = _dt(created.strip()) if code == 0 else None
+    if built is None:
+        return True, f"image {image} does not exist here yet"
+    inputs = ", ".join(BUILD_INPUTS)
+    changed = _dt(_git(root, "log", "-1", "--format=%cI", "--", *BUILD_INPUTS))
+    if changed is None:
+        return False, f"image {image} was built {built:%Y-%m-%d %H:%M} UTC and {inputs} have no commit after it"
+    if changed > built:
+        return True, f"{inputs} changed {changed:%Y-%m-%d %H:%M} UTC, after image {image} was built {built:%Y-%m-%d %H:%M} UTC"
+    return False, f"image {image} was built {built:%Y-%m-%d %H:%M} UTC, after the last change to {inputs} ({changed:%Y-%m-%d %H:%M} UTC)"
+
+
+def rebuild(root: Path, data: Path, spec: dict, run, now: float | None = None) -> tuple[bool, str, str]:
+    """(ok, status, output) of `rebuild`: the hourly limit, then only an out-of-date image, then the build."""
+    now = now or time.time()
+    service = spec["service"]
+    p = Path(data) / "ops" / "rebuilds.json"
+    try:
+        last = json.loads(p.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        last = {}
+    if now - float(last.get(service) or 0) < REBUILD_EVERY_S:
+        return False, "refused", f"{service} was rebuilt {round((now - float(last[service])) / 60)} min ago: at most once an hour"
+    stale, why = image_stale(root, run, service)
+    if stale is None:
+        return False, "refused", f"can't tell whether {service} needs a rebuild: {why}"
+    if not stale:
+        return False, "refused", f"nothing to rebuild: {why}"
+    last[service] = now                                      # written before the build: an overlapping cron run can't start another
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(last), encoding="utf-8")
+    code, out = run(["docker", "compose", "up", "-d", "--build", service])
+    _, state = run(["docker", "compose", "ps", "-a", service])
+    built = "\n".join(out.splitlines()[-BUILD_TAIL:])
+    return code == 0, f"exit {code}", f"{why}\n\nthe build's last {BUILD_TAIL} lines:\n{built}\n\nthe service now:\n{state.strip()}"
+
+
 # ---------------- state: one file per runner ----------------
 def state_path(data: Path, where: str) -> Path:
     return Path(data) / "ops" / f"state-{where}.json"
@@ -407,6 +625,11 @@ def execute(root: Path, oid: str, text: str) -> dict:
         if kind == "restart":
             ok, status, out = restart(root, data, spec, run)
             return done(ok, out, status)
+        if kind == "rebuild":
+            ok, status, out = rebuild(root, data, spec, run)
+            return done(ok, out, status)
+        if kind == "auth_status":
+            return done(*auth_status(root, data, run))
         if kind == "git_status":
             return done(*git_status(root))
         if kind == "env_keys":

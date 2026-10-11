@@ -1,4 +1,5 @@
-"""Runs the ops files that need Docker on the VPS (docs/VPS.md, phase 4; src/tradelab/ops.py).
+"""Runs the ops files that need Docker on the VPS (docs/VPS.md, phase 4; src/tradelab/ops.py) and keeps
+results/ERRORS.md (src/tradelab/errorlog.py).
 
 A cloud agent writes `control/ops/<id>.yaml` (`tradelab ops ask`; the host kinds run here: logs, compose_ps, stats, restart,
 git_status, env_keys; the other kinds run inside the research service). Cron runs this every 2 minutes on the VPS, as root, in the repo:
@@ -11,18 +12,24 @@ results. Only when .env says LAB_MODE=vps. Standard library only (ops.py is load
 from __future__ import annotations
 
 import importlib.util
+import os
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def load_ops():
-    spec = importlib.util.spec_from_file_location("tradelab_ops", ROOT / "src" / "tradelab" / "ops.py")
+def load(name: str, file: str):
+    """A standard-library-only module of the package, loaded by its path (the host has no package installed)."""
+    spec = importlib.util.spec_from_file_location(name, ROOT / "src" / "tradelab" / file)
     mod = importlib.util.module_from_spec(spec)
-    sys.modules["tradelab_ops"] = mod                  # dataclass-free, but a module in sys.modules is what importers expect
+    sys.modules[name] = mod                            # a module in sys.modules is what importers expect
     spec.loader.exec_module(mod)
     return mod
+
+
+def load_ops():
+    return load("tradelab_ops", "ops.py")
 
 
 def env_mode() -> dict:
@@ -36,7 +43,29 @@ def env_mode() -> dict:
     return {}
 
 
+def lock():
+    """An exclusive lock on data/ops/lab_ops.lock, so a long `rebuild` is not started twice by the next cron run (the
+    file object is returned and kept open for the run). None: another run holds it. No fcntl (Windows): no lock."""
+    try:
+        import fcntl
+    except ImportError:
+        return open(os.devnull)
+    path = ROOT / "data" / "ops" / "lab_ops.lock"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    f = open(path, "w")
+    try:
+        fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        f.close()
+        return None
+    return f
+
+
 def main() -> int:
+    held = lock()
+    if held is None:
+        print("another lab_ops run is still working")
+        return 0
     ops = load_ops()
     if not ops.enabled(env_mode()):
         print("LAB_MODE is not vps: nothing to do")
@@ -44,6 +73,11 @@ def main() -> int:
     done = ops.run_pending(ROOT, ROOT / "data", "host", limit=10)
     if done:
         print("answered " + ", ".join(done))
+    try:                                               # results/ERRORS.md: rewritten when older than 10 minutes (T-110)
+        if load("tradelab_errorlog", "errorlog.py").write(ROOT):
+            print("wrote results/ERRORS.md")
+    except Exception as e:                             # never lets the error list stop the ops files
+        print(f"ERRORS.md not written: {type(e).__name__}: {e}")
     return 0
 
 

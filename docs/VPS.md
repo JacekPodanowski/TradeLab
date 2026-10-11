@@ -317,13 +317,23 @@ breaks a rule gets a `refused` answer saying why.
 | `git_status` | none | the VPS checkout: branch, ahead / behind `origin/main` (as of the last fetch), the last fetch, the newest commits, changed tracked files, lock files and their age (a lock over 5 min = problem) |
 | `env_keys` | none | the key names in `.env` and `.env.vps`, each `set` or `empty`: never a value |
 | `bundle` | none | the Lab's settings bundle hash against the one the Trader applied (and any pending) |
+| `auth_status` | none | one line per outside login, `works` / `NOT working` / `unknown` and when it runs out, never a value, a length or a first character: the Trader's broker connection (lab-sync's status and the cTrader key's expiry), OpenCode for the harvester (`OPENCODE_AUTH` set, no login failure in its last 300 log lines, its last finished topic), the git push key (one read-only GitHub call: accepted, push access, the expiry GitHub reports), Tailscale (`tailscale status`: running, node-key expiry) |
+| `rebuild` | `service: research` (research, analyzer, lab-sync, lab-api, harvester) | `docker compose up -d --build <service>` when the service's image was built before the last commit to `Dockerfile`, `pyproject.toml` or `requirements.txt`; otherwise refused with "nothing to rebuild" and the two times. At most once an hour per service (`data/ops/rebuilds.json`); `trader` and `db` are refused ("ask the owner"). The answer has the build's last 30 lines and the service's state after |
 
 The container kinds (pytest, research_status, trader_status, du, research_sleep, research_wake, bundle) run in the
-`research` service (a thread of its own); the host kinds (logs, compose_ps, stats, restart, git_status, env_keys)
+`research` service (a thread of its own); the host kinds (logs, compose_ps, stats, restart, git_status, env_keys, auth_status, rebuild)
 need Docker, git or the host's `.env`, so cron runs them: add `*/2 * * * * cd /opt/tradelab/TradeLab && python3
 scripts/lab_ops.py >/dev/null 2>&1` to the VPS crontab (move, step 6). Only `LAB_MODE=vps` runs ops files. An answer
 keeps the last 300 lines, hides values after words like token, secret, password, and hides the account number and
 money amounts (account, login, equity, balance, margin, profit: CLAUDE.md → Never).
+
+**`results/ERRORS.md`** (T-110): every error and traceback of every service over the last 24 h from `docker compose logs`,
+grouped by their text with times, numbers, ids and paths stripped (service, count, first and last seen, one example: a
+traceback's last 15 lines), newest last seen first, at most 30 groups, "none in 24h" when clean. `scripts/lab_ops.py`
+(cron, every 2 minutes, with a lock so a long `rebuild` is not started twice) rewrites it when older than 10 minutes and
+the Lab publishes it with `results/`. Masked before grouping: the values of the keys in `.env` / `.env.vps` (compared in
+memory, never written), `token=` / `password:` style values, bearer strings and token-looking strings
+(`src/tradelab/errorlog.py`).
 
 **Asking from anywhere:** `tradelab ops ask <kind> [key=value ...] [--note "…"] --wait` validates the request with
 these same rules, writes `control/ops/<kind>-<time>.yaml`, commits only that file, pushes it to `main` and, with
