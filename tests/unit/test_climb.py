@@ -316,3 +316,83 @@ def test_the_bases_trades_come_from_its_10y_cell(tmp_path):
     assert _outcome(plain / "data") == _outcome(data)                 # the same chain, the same result
     assert Store(data).state()["done"][FAM]["from_cells"] >= 2        # the base's train came from the cells
     assert (a, datetime.fromisoformat(w["train"][1])) in calls        # (the variants' train ran)
+
+
+# ---------------- widening: add a symbol group, add a timeframe (T-121) ----------------
+def bars(data, *symbols, start="2010-01-01", end="2027-01-01"):
+    """A coverage.json for each symbol (the bar cache's record of what it holds): bars over the whole window."""
+    a, b = (datetime.fromisoformat(x).replace(tzinfo=UTC).timestamp() for x in (start, end))
+    for sym in symbols:
+        d = data / "bars" / "icmarkets" / sym / "M1"
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "coverage.json").write_text(json.dumps([[a, b]]))
+
+
+def test_a_planted_group_is_climbed_to_and_a_losing_timeframe_is_not(tmp_path):
+    root, data = repo(tmp_path), tmp_path / "data"
+    cells(root, data)
+    bars(data, "EURUSD", "GBPUSD", "USDJPY", "AUDUSD")                # the rest of fx has no bars: left out
+    shift = {f"{s}@{tf}": 0.3 for s in ("GBPUSD", "USDJPY", "AUDUSD") for tf in ("M5", "M15")}
+    shift.update({f"{s}@{tf}": -0.5 for s in ("EURUSD", "GBPUSD", "USDJPY", "AUDUSD") for tf in ("M1", "M30")})
+    shift.update({"EURUSD@M5": 0.05, "EURUSD@M15": 0.05})
+    drive(root, data, fake(shift=shift, per_day=1))
+    doc = yaml.safe_load((root / "strategies" / FAM / "v2.tsf.yaml").read_text(encoding="utf-8"))
+    assert doc["market"]["symbols"] == ["EURUSD", "GBPUSD", "USDJPY", "AUDUSD"]      # the whole usable fx group
+    assert doc["market"]["timeframes"] == ["M5", "M15"]                               # M1 and M30 lose: not added
+    assert validate_file(root / "strategies" / FAM / "v2.tsf.yaml", root=root).ok
+    chain = Store(data).chains(FAM)[-1]
+    assert chain["rounds"][0]["change"] == "+group fx: GBPUSD,USDJPY,AUDUSD (symbol)"
+    reg = Store(data).registry(FAM)
+    tried = {V.label([r["step"]]) for r in reg if r["role"] == "climb" and r.get("step")}
+    assert {"+M1 (timeframe)", "+M30 (timeframe)", "+group jpy: USDJPY (symbol)"} <= tried   # each a ledger trial
+    assert len(Ledger(data).pool(f"evolver:{FAM}")) == len([r for r in reg if r.get("ledger")])
+
+
+class Better:
+    """A gate verdict that passes (the whole is better): only the added tracks' own guard can refuse."""
+    why = "better"
+
+    def __bool__(self):
+        return True
+
+
+class Pass:
+    def test(self, *a, **kw):
+        return Better()
+
+
+def test_a_widening_whose_added_tracks_lose_on_their_own_is_refused(tmp_path):
+    root, data = repo(tmp_path), tmp_path / "data"
+    ev = Climber(root, data, now=NOW)
+    ev.g = lambda name: Pass()
+    add = {"path": "market.symbols", "from": ["EURUSD"], "to": ["EURUSD", "GBPUSD"], "group": "fx"}
+    s = {"id": "C-0001/N001", "family": FAM, "parent": f"{FAM}@v1", "path": f"strategies/{FAM}/v1.tsf.yaml",
+         "tracks": [["EURUSD", "M15"]], "noise": {"seed": 1},
+         "variants": {"P": {"changes": []}, "W": {"changes": [add], "role": "variant"}}}
+    own = {"EURUSD": 0.4}
+
+    def trades(s, vid, period, tracks=None):
+        return sorted((f"2020-01-{d:02d}T10:00:00", own[sym]) for sym, _ in (tracks or ev.vtracks(s, vid))
+                      for d in range(1, 29))
+    ev.trades = trades
+    own["GBPUSD"] = -0.1                                              # the whole still earns: EURUSD carries it
+    assert not ev._measure(s, "W", "P", "climb")
+    assert "the added tracks lose on their own" in s["variants"]["W"]["why"]
+    own["GBPUSD"] = 0.1
+    assert ev._measure(s, "W", "P", "climb")
+    assert ev.added(s, "W", "P") == [["GBPUSD", "M15"]]
+
+
+def test_the_null_climb_widens_like_the_real_one(tmp_path):
+    root, data = repo(tmp_path), tmp_path / "data"
+    bars(data, "EURUSD", "GBPUSD", "USDJPY")
+    ev = Climber(root, data, now=NOW)
+    doc = yaml.safe_load((root / "strategies" / FAM / "v1.tsf.yaml").read_text(encoding="utf-8"))
+    real = {"window": ev.climb_window()}
+    null = {**real, "noise": {"seed": 4, "block_days": 20, "until": real["window"]["train"][1]}}
+    wide = [c for c in ev.moves(doc, False, real) if c["path"] in V.MARKET]
+    assert wide and ev.moves(doc, False, null) == ev.moves(doc, False, real)
+    assert {c.get("group") for c in wide} >= {"fx", "jpy"} and ev.moves(doc, True, real) == ev.moves(doc, True)
+    late = Climber(root, data, now=NOW)
+    late.widen_on = False                                             # climb.widen: false, the way back
+    assert not [c for c in late.moves(doc, False, real) if c["path"] in V.MARKET]

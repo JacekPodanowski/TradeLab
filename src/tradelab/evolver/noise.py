@@ -22,7 +22,8 @@ gate decide.climb_noise). A path is built like this, over the history from the f
 Prices are the path's own (the real level at the start, then the shuffled moves). The bar times are the target
 hour's with the source bars' minutes, so coverage, weekends and every timeframe (built from M1 by the bar cache)
 behave as on the real bars. A path is fixed by (symbol, seed, block_days, until) and the bars on disk: every
-worker process builds the same one.
+worker process builds the same one. It is built for whichever symbol a backtest asks for, so a null chain that
+widens (a symbol group added, T-121) runs its added symbols on their own shuffled paths too.
 
     noise_cache(cache, symbol, {"seed": 7, "block_days": 20, "until": "2023-04-01T00:00:00+00:00"}) -> a BarCache
     that serves the path (backtest.run.backtest(..., noise=...) uses it)

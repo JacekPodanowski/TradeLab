@@ -279,12 +279,18 @@ class Evolver:
         return segment(cell, a, b)
 
     def vtracks(self, s: dict, vid: str) -> list[list[str]]:
-        """The tracks a variant trades (a drop removes some of the search's tracks)."""
-        return V.tracks_after(s["tracks"], s["variants"][vid]["changes"])
+        """The tracks a variant trades (a drop removes some of the search's tracks, a widening adds some: never
+        one the base's market.avoid names)."""
+        ch = s["variants"][vid]["changes"]
+        avoid = ()
+        if any(c["path"] in V.MARKET and set(c["to"]) > set(c["from"]) for c in ch):
+            avoid = (self.parent_doc(s).get("market") or {}).get("avoid") or ()
+        return V.tracks_after(s["tracks"], ch, avoid)
 
-    def trades(self, s: dict, vid: str, period: str) -> list[tuple[str, float]]:
+    def trades(self, s: dict, vid: str, period: str, tracks=None) -> list[tuple[str, float]]:
+        """A variant's trades over a period as (exit, R), sorted; `tracks`: only those of its tracks."""
         out = []
-        for sym, tf in self.vtracks(s, vid):
+        for sym, tf in self.vtracks(s, vid) if tracks is None else tracks:
             key = s["results"].get(f"{vid}|{sym}|{tf}|{period}")
             res = self.store.run(key) if key else None
             out += [(t[0], float(t[1])) for t in (res or {}).get("trades") or []]

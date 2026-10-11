@@ -9,8 +9,11 @@ best version, on train, and check the steps once on the years it never saw.
              > 0 on >= 100 trades each. The 10Y-positive first, by 10Y total, then the others by 5Y total; one chain at
              a time; decide.climb_base (>= 100 trades on train). A chain runs once per base version and cost model.
     a round  variants of the current best on train: every tune param one step down and one up (in the role order
-             stop, target, exit, filter, entry, time; a value that breaks a constraint isn't made), every optional
-             filter switched on or off. Better = decide.climb_better against the current best (the biggest total R the goal):
+             stop, target, exit, filter, market, entry, time; a value that breaks a constraint isn't made), every
+             optional filter switched on or off, and the widenings (`market`, T-121, `climb.widen`): each symbol
+             group of config/symbol_groups.yaml not yet traded added whole (its symbols active, with bars over the
+             whole train window), each neighbour timeframe added (variants.py); a widening also needs its added
+             tracks' own train total > 0, so a group can't ride on the old symbols. Better = decide.climb_better against the current best (the biggest total R the goal):
              total R higher, R a trade not lower, the paired gain of total R >= 1 day-clustered standard error
              (any trade count), better or equal in
              >= 60% of the train years; a tuned value also needs its neighbours (the current value and one step
@@ -42,21 +45,24 @@ the numbers before and after, and the round's MFE hints: the trades' own record 
 from __future__ import annotations
 
 import json
+import os
 import statistics
 import time
+from datetime import datetime
 
 from ..backtest.engine import COSTS_V
 from ..evidence import Sample
 from ..research.backfill import HOLDOUT_MONTHS, PERIODS, add_months, month_start
 from ..strategy import params as P
 from ..strategy.spec import SpecError
+from ..symbols import active_symbols, is_active
 from . import variants as V
 from .noise import BLOCK_DAYS
 from .search import Evolver, _yaml
 from .stats import difference, plateau
 
 CLIMB_V = 2                     # the climb's rules: a new value climbs every family again
-ORDER = ("stop", "target", "exit", "filter", "entry", "time")
+ORDER = ("stop", "target", "exit", "filter", "market", "entry", "time")
 HISTORY_MONTHS, CHECK_MONTHS, MAX_EVOLUTIONS, MIN_TRADES = 120, 36, 10, 100
 
 
@@ -72,6 +78,8 @@ def merge(changes: list[dict], c: dict) -> list[dict]:
     for x in out:
         if x["path"] == c["path"]:
             x["to"] = c["to"]
+            if c.get("group"):                                  # a second group added: both named
+                x["group"] = "+".join(dict.fromkeys(filter(None, [x.get("group"), c["group"]])))
             return [y for y in out if y["from"] != y["to"]]
     return out + [dict(c)]
 
@@ -95,9 +103,10 @@ def hints(rows: list[dict]) -> dict:
     return out
 
 
-def moves(doc: dict, half: bool = False) -> list[dict]:
+def moves(doc: dict, half: bool = False, widen: list[dict] = ()) -> list[dict]:
     """Every single step from `doc`: each tune param one step down and up (half the step: the retry), each
-    optional filter switched on or off (not in a half-step retry: it would be the same test again)."""
+    optional filter switched on or off and each widening in `widen` (variants.widenings; neither in a half-step
+    retry: it would be the same test again)."""
     params = doc.get("params") or {}
     roles = P.roles(doc)
     out = []
@@ -116,6 +125,7 @@ def moves(doc: dict, half: bool = False) -> list[dict]:
                 was = "on" if f["name"] in on else "off"
                 out.append(("filter", {"path": V.FILTER + f["name"], "from": was,
                                        "to": "off" if was == "on" else "on"}))
+        out += [("market", c) for c in widen]
     rank = {r: i for i, r in enumerate(ORDER)}
     return [c for _, c in sorted(out, key=lambda x: rank.get(x[0], len(ORDER)))]
 
@@ -131,6 +141,7 @@ class Climber(Evolver):
         self.noise_on = bool(c.get("noise_test", True))
         self.noise_block = int(c.get("noise_block_days") or BLOCK_DAYS)
         self.noise_retest = [str(x) for x in c.get("noise_retest") or []]
+        self.widen_on = bool(c.get("widen", True))
 
     # ---------------- what a chain is ----------------
     def valid(self, s: dict) -> bool:
@@ -216,8 +227,33 @@ class Climber(Evolver):
                 if not cur or q["family"] != cur.get("family")]
         return out[:n]
 
-    def moves(self, doc: dict, half: bool = False) -> list[dict]:
-        return moves(doc, half)
+    def moves(self, doc: dict, half: bool = False, s: dict | None = None) -> list[dict]:
+        """climb.moves, with the widenings when a chain's train window is known (`s`)."""
+        widen = []
+        if s is not None and not half and self.widen_on:
+            a, b = (datetime.fromisoformat(x).timestamp() for x in s["window"]["train"])
+            act = active_symbols(self.root)
+            widen = V.widenings(doc, V.symbol_groups(self.root),
+                                lambda sym: is_active(sym, act) and V.covers(self.coverage(sym), a, b))
+        return moves(doc, half, widen)
+
+    def coverage(self, symbol: str) -> list[list[float]]:
+        """The symbol's M1 bar coverage (coverage.json of the bar cache: the backtest's own cache, else the one
+        folder under data/bars, or $BROKER's); [] without bars."""
+        if hasattr(self.cache, "coverage"):
+            return self.cache.coverage(symbol)
+        name = os.environ.get("BROKER", "").strip()
+        for p in ([self.data / "bars" / name] if name else sorted((self.data / "bars").glob("*"))):
+            try:
+                return json.loads((p / symbol / "M1" / "coverage.json").read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                continue
+        return []
+
+    def added(self, s: dict, vid: str, base: str) -> list[list[str]]:
+        """The tracks `vid` trades that `base` doesn't (a widening's)."""
+        old = {tuple(t) for t in self.vtracks(s, base)}
+        return [t for t in self.vtracks(s, vid) if tuple(t) not in old]
 
     def doc_of(self, s: dict, vid: str) -> dict:
         return V.apply(self.parent_doc(s), s["variants"][vid]["changes"])
@@ -267,7 +303,7 @@ class Climber(Evolver):
         s["round"] += 1
         r = s["round"]
         made = []
-        for i, c in enumerate(self.moves(doc, s["half"]), 1):
+        for i, c in enumerate(self.moves(doc, s["half"], s), 1):
             vid = f"R{r}V{i}"
             s["variants"][vid] = {"changes": merge(best["changes"], c), "role": "variant", "step": c, "round": r}
             self._queue(s, vid, "train")
@@ -293,22 +329,29 @@ class Climber(Evolver):
         ver = self.g(gate_name).test(Sample.trades(mine, base=Sample.trades(old)), family=s["family"],
                                      subject=f"{s['id']}:{vid}", record=False)
         q, d = summ(mine), difference(mine, old)
+        ok, why = bool(ver), ver.why
+        new = self.added(s, vid, base) if period == "train" else []
+        if new:                                                 # a widening: the added tracks must earn on their own
+            own = summ(self.trades(s, vid, period, new))
+            if ok and own["total"] <= 0:
+                ok, why = False, (f"the added tracks lose on their own: {own['total']:+.2f}R on {own['n']} trades "
+                                  f"({len(new)} tracks)")
         if s.get("noise"):                                      # a null chain: measured, never recorded
-            v.update(n=q["n"], total=q["total"], mean=q["mean"], d=d["d"], se=d["se"], p=d["p"], ok=bool(ver), why=ver.why)
-            return bool(ver)
+            v.update(n=q["n"], total=q["total"], mean=q["mean"], d=d["d"], se=d["se"], p=d["p"], ok=ok, why=why)
+            return ok
         row = self.store.record({"at": self.now.isoformat(timespec="seconds"), "family": s["family"], "search": s["id"],
                                  "parent": s["parent"], "role": role, "round": v.get("round"), "period": period,
                                  "changes": v["changes"], "step": v.get("step"), "against": base, **q,
-                                 "d": d["d"], "se": d["se"], "p": d["p"], "ok": bool(ver), "why": ver.why,
-                                 "ledger": period == "train"})
+                                 "d": d["d"], "se": d["se"], "p": d["p"], "ok": ok, "why": why,
+                                 "ledger": period == "train", **({"added": len(new)} if new else {})})
         if period == "train":                                   # every variant tried counts (check picks, not tries)
             self.ledger.trial(f"evolver:{s['family']}", f"{s['id']}:{vid}", d["p"], discovery=False, n=q["n"],
                               effect_r=d["d"], role=role, registry=row["id"])
         if period == "train":
-            v.update(n=q["n"], total=q["total"], mean=q["mean"], d=d["d"], se=d["se"], p=d["p"], ok=bool(ver), why=ver.why)
+            v.update(n=q["n"], total=q["total"], mean=q["mean"], d=d["d"], se=d["se"], p=d["p"], ok=ok, why=why)
         else:
-            v[period] = {**q, "ok": bool(ver), "why": ver.why}
-        return bool(ver)
+            v[period] = {**q, "ok": ok, "why": why}
+        return ok
 
     def _after_variants(self, st: dict, s: dict) -> str:
         r = s["round"]

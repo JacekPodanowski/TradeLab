@@ -15,6 +15,7 @@ tests/unit/test_backtest.py::test_the_backfill_runs_a_cell_and_writes_the_result
 tests/unit/test_backtest.py::test_the_library_runs_on_synthetic_bars
 tests/unit/test_climb.py::test_a_chain_never_mixes_cost_models
 tests/unit/test_climb.py::test_a_filter_that_drops_too_many_trades_is_not_better
+tests/unit/test_climb.py::test_a_planted_group_is_climbed_to_and_a_losing_timeframe_is_not
 tests/unit/test_climb.py::test_a_planted_filter_is_climbed_to_and_becomes_a_valid_version
 tests/unit/test_climb.py::test_a_tuned_value_climbs_step_by_step_toward_its_peak
 tests/unit/test_climb.py::test_an_edge_that_dies_on_check_makes_no_version

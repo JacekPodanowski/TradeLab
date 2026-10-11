@@ -2,10 +2,21 @@
 
 A change is {"path": "params.rr", "from": 1.5, "to": 1.75} (a `tune` param, one step),
 {"path": "evolution.optional_filters.adx_min", "from": "off", "to": "on"} (an optional filter switched on, or off
-again: "from": "on", "to": "off", the climb, T-69), or a
+again: "from": "on", "to": "off", the climb, T-69), a
 narrowing of what a strategy trades (market.avoid, market.timeframes, market.symbols: the lifecycle's handover,
-docs/EVOLUTION.md §4a). The evolver can't invent rules, touch `python:`, or change anything else. The climb's
-moves (one step of each tune param, each optional filter on or off) are climb.moves.
+docs/EVOLUTION.md §4a) or a widening of it (the climb's two widening moves, T-121, the swing score design §4):
+
+    add a group      {"path": "market.symbols", "from": [...], "to": [... + the group's], "group": "fx"}: a group of
+                     config/symbol_groups.yaml not yet traded (at least half of its usable symbols are new), all its
+                     usable symbols at once (active in control/symbols.yaml, bars over the whole train window), so
+                     the climb can't pick the one lucky symbol
+    add a timeframe  {"path": "market.timeframes", "from": [...], "to": [... + one]}: the neighbour of a timeframe
+                     it trades on the engine's ladder M1, M5, M15, M30, H1, H4, on every symbol it trades (each with bars
+                     over the whole train window)
+
+A widening adds tracks (`tracks_after`); a kept track runs as before, and an added one runs the same document. The
+evolver can't invent rules, touch `python:`, or change anything else. The climb's moves (one step of each tune
+param, each optional filter on or off, the widenings) are climb.moves.
 
 The `tune` it searches is the file's plus a default range for each stop or target param the file leaves out
 (TSF 1.2, `strategy/params.py`, T-66); a variant that breaks one of the file's `evolution.constraints` isn't made.
@@ -16,8 +27,12 @@ import copy
 import hashlib
 import json
 from decimal import Decimal
+from pathlib import Path
+
+import yaml
 
 from ..strategy import params as P
+from ..strategy.spec import TRADING_TFS
 
 FILTER = "evolution.optional_filters."
 MARKET = ("market.avoid", "market.timeframes", "market.symbols")
@@ -99,32 +114,100 @@ def apply(doc: dict, changes: list[dict]) -> dict:
                 _switch_off(out, name)
         elif path in MARKET:
             key = path.split(".", 1)[1]
-            old, new = list((out.get("market") or {}).get(key) or []), list(c["to"])
-            if key == "avoid" and not set(old) <= set(new) or key != "avoid" and not (set(new) < set(old) and new):
-                raise ValueError(f"{path}: the evolver only narrows what a strategy trades")
-            out.setdefault("market", {})[key] = new
+            m = out.setdefault("market", {})
+            old, new = market_list(m, key), list(c["to"])
+            if key == "avoid" and not set(old) <= set(new) or key != "avoid" and not (
+                    set(new) < set(old) and new or set(new) > set(old)):
+                raise ValueError(f"{path}: the evolver only narrows or widens what a strategy trades")
+            if key == "timeframes":
+                m.pop("timeframe", None)
+            m[key] = new
         else:
             raise ValueError(f"the evolver can't change {path}")
     return out
 
 
+def market_list(market: dict, key: str) -> list[str]:
+    """market.<key> as a list (`timeframes` falls back to the single `timeframe`)."""
+    if key == "timeframes" and not market.get("timeframes") and market.get("timeframe"):
+        return [market["timeframe"]]
+    return list(market.get(key) or [])
+
+
 def run_changes(changes: list[dict]) -> list[dict]:
-    """The changes a backtest of one track sees: a drop only removes tracks, so a kept track runs as before."""
+    """The changes a backtest of one track sees: a drop only removes tracks and a widening only adds them, so every
+    track runs the same document as before."""
     return [c for c in changes if c["path"] not in MARKET]
 
 
-def tracks_after(tracks: list[list[str]], changes: list[dict]) -> list[list[str]]:
-    """The search's tracks a variant still trades."""
+def tracks_after(tracks: list[list[str]], changes: list[dict], avoid=()) -> list[list[str]]:
+    """The search's tracks a variant trades: a narrowing drops some; a widening adds the new symbols on every
+    timeframe traded, or the new timeframe on every symbol traded (never a track in `avoid`: the base's
+    market.avoid, as "SYMBOL@TF")."""
     out = [list(t) for t in tracks]
+    skip = set(avoid)
     for c in changes:
         key = c["path"].split(".", 1)[1] if c["path"] in MARKET else None
+        syms = list(dict.fromkeys(t[0] for t in out))
+        tfs = list(dict.fromkeys(t[1] for t in out))
         if key == "avoid":
             out = [t for t in out if f"{t[0]}@{t[1]}" not in set(c["to"])]
+        elif key == "timeframes" and set(c["to"]) > set(c["from"]):
+            out += [[s, tf] for tf in c["to"] if tf not in tfs for s in syms if f"{s}@{tf}" not in skip]
         elif key == "timeframes":
             out = [t for t in out if t[1] in set(c["to"])]
+        elif key == "symbols" and set(c["to"]) > set(c["from"]):
+            out += [[s, tf] for s in c["to"] if s not in syms for tf in tfs if f"{s}@{tf}" not in skip]
         elif key == "symbols":
             out = [t for t in out if t[0] in set(c["to"])]
     return out
+
+
+def widenings(doc: dict, groups: dict[str, list[str]], usable) -> list[dict]:
+    """The climb's widening moves from `doc` (see the top): each group not yet traded with its usable symbols
+    added, each neighbour timeframe added. `groups` = {tag: [symbols]} (config/symbol_groups.yaml), `usable(symbol)`
+    = active, with bars over the whole train window."""
+    m = doc.get("market") or {}
+    syms, tfs = market_list(m, "symbols"), market_list(m, "timeframes")
+    out, seen = [], set()
+    for tag, members in groups.items():
+        ok = [x for x in dict.fromkeys(members) if x in syms or usable(x)]
+        new = [x for x in ok if x not in syms]
+        if not new or 2 * len(new) < len(ok) or frozenset(new) in seen:
+            continue                                    # traded, mostly traded, or the same symbols as a group before
+        seen.add(frozenset(new))
+        out.append({"path": "market.symbols", "from": syms, "to": syms + new, "group": tag})
+    near = {TRADING_TFS[i + k] for i, x in enumerate(TRADING_TFS) if x in tfs for k in (-1, 1)
+            if 0 <= i + k < len(TRADING_TFS)}
+    rank = (lambda x: TRADING_TFS.index(x) if x in TRADING_TFS else len(TRADING_TFS))
+    for tf in sorted(near - set(tfs), key=rank) if all(usable(x) for x in syms) else ():
+        out.append({"path": "market.timeframes", "from": tfs, "to": sorted(tfs + [tf], key=rank)})
+    return out
+
+
+def symbol_groups(root) -> dict[str, list[str]]:
+    """config/symbol_groups.yaml as {tag: [symbols]} ({} without the file)."""
+    try:
+        doc = yaml.safe_load((Path(root) / "config" / "symbol_groups.yaml").read_text(encoding="utf-8")) or {}
+    except (OSError, yaml.YAMLError):
+        return {}
+    return {str(k): [str(x) for x in v.get("symbols") or []] for k, v in (doc.get("groups") or {}).items()
+            if isinstance(v, dict)}
+
+
+def covers(ranges: list[list[float]], a: float, b: float, slack_s: float = 7 * 86400) -> bool:
+    """Bars over the whole window [a, b) (epoch seconds): the coverage ranges leave no gap longer than `slack_s`
+    (a holiday, a quiet week of the download) inside it, nor at either end."""
+    cur = a
+    for s, e in sorted(ranges):
+        if e <= cur:
+            continue
+        if s - cur > slack_s:
+            return False
+        cur = max(cur, e)
+        if cur >= b:
+            return True
+    return b - cur <= slack_s
 
 
 def _switch_on(doc: dict, spec: dict) -> None:
@@ -165,6 +248,9 @@ def label(changes: list[dict]) -> str:
             parts.append(("-" if c["to"] == "off" else "+") + c["path"][len(FILTER):])
         elif c["path"] == "market.avoid":
             parts.append("-" + ",".join(sorted(set(c["to"]) - set(c["from"]))))
+        elif c["path"] in MARKET and set(c["to"]) > set(c["from"]):
+            what = f"group {c['group']}: " if c.get("group") else ""
+            parts.append(f"+{what}{','.join(x for x in c['to'] if x not in c['from'])} ({c['path'].split('.')[1][:-1]})")
         elif c["path"] in MARKET:
             parts.append(f"-{','.join(x for x in c['from'] if x not in c['to'])} ({c['path'].split('.')[1][:-1]})")
         else:

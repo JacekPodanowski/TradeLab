@@ -30,6 +30,7 @@ climb:                          # T-69 (owner 2026-10-09): evolve a version step
   noise_test: true              # T-82: a pick must beat the same climb on 100 shuffled price paths before its version
   noise_block_days: 20          # is written (decide.climb_noise); a path permutes blocks of 20 trading days
   noise_retest: [C-0141]        # finished chains to test once (C-0141 made supertrend_ema200_trend@v4, on the demo)
+  widen: true                   # T-121: the climb may add a symbol group or a neighbour timeframe (false: only narrows)
 
 validation:                     # holdout_months: the climb and the holdout exam; the rest: the exam's PBO window
   holdout_months: 6             # the last 6 months: never seen by any evolver step; the final exam before demo
