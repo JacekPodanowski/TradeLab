@@ -77,7 +77,8 @@ and the Manager ([MANAGER.md](MANAGER.md), 23:00) finds your work on `main`. [CL
   to use it.
 - **What only the Lab or the Trader can check** (a real run on the data, a first evolver chain, a day on the demo)
   → one small task in a TODO.md Haiku slot for the Keeper: what to run and what counts as passing (**PC only.**
-  when it needs `ssh vps1`). That doesn't leave your task
+  when it needs `ssh vps1`).
+- **Leave it for the Keeper** (CLAUDE.md → Who works here): a check after time, or a simple task that blocks nothing and can wait, goes in a TODO.md Haiku slot (what to do, what counts as passing; Later with **Blocked by:** when it can't start yet; **PC only.** when it needs `ssh vps1` or the PC), not into your run. That doesn't leave your task
   unfinished: the code, its tests and its docs are the task.
 - **Can't finish** (a blocker you couldn't see, a design question only the owner can answer): commit only what works
   and is tested, write what's left as the task's next part on its line, set the slot `· STOPPED` with that, and put

@@ -245,9 +245,7 @@ the 1st), propose tighter or looser statistics rules where the evidence says so 
 
 You don't review the free inbox, archive, decide the knowledge waiting room, handle the owner's findings, keep
 TODO.md, or check the Lab's health (the Keeper's and the Manager's). If you see one of those undone, leave one
-line in **PLAN.md → For the Manager** and go on inventing. A small, well-specified task you need done but shouldn't
-spend your run on (a check once a result lands, a re-run, a small fix) → a task in a TODO.md **Haiku slot** for the
-Keeper (KEEPER.md): what to do and what counts as passing. The Manager hands you only three kinds (MANAGER.md: a tool that is wrong, a
+line in **PLAN.md → For the Manager** and go on inventing. **Leave it for the Keeper** (KEEPER.md; CLAUDE.md → Who works here): a check after time, or a simple task that blocks nothing and can wait, goes in a TODO.md Haiku slot (what to do, what counts as passing; Later with **Blocked by:** when it can't start yet; **PC only.** when it needs `ssh vps1` or the PC), not into your run. Your inventions' later reads stay yours (PLAN.md → Inventions). The Manager hands you only three kinds (MANAGER.md: a tool that is wrong, a
 question about a working strategy, code to build); anything else it sent is its own to decide: hand it back in
 For the Manager with one line.
 

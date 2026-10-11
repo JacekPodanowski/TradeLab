@@ -72,7 +72,7 @@ the Trader: takes new code at 01:07, 07:07, 13:07, 19:07 when idle
 
 **Vision** (owner, 2026-10-11): two cheap Haiku runs a day and one Sonnet Manager run beat two Sonnet runs: health is checked three times a day (08:00 catches a bad deploy after the Developer's push and the Trader's morning update), the Haiku slots get done without the owner starting sessions, and the decisions lose little by being made once a day on a full day of results. The Keeper works by checklist and never decides research.
 
-**Tasks, each run:** the owner's findings that are health; the Lab's health (MANAGER.md Task 1's list, `tradelab doctor` once built), fixed in the run by CLAUDE.md → Managing the VPS; up to 3 Haiku tasks (not PC only); at least 5 topics waiting; a Last runs line and a short run note.
+**Tasks, each run:** the owner's findings that are health; the Lab's health (MANAGER.md Task 1's list, `tradelab doctor` once built), fixed in the run by CLAUDE.md → Managing the VPS; up to 3 Haiku tasks (not PC only); at least 5 topics waiting, chosen from PLAN.md; the bookkeeping by rule (blocked tasks moved up, the knowledge waiting room's clear cases, the Lab digest the Manager starts from, candidates' tests, Waiting for the Lab, TODO.md tidy); the docs, CLAUDE.md and the prompts kept true after every change on `main` (facts only; a rule's meaning stays the owner's); a Last runs line and a short run note. Every agent leaves it the checks after time and the simple tasks that can wait (CLAUDE.md → Who works here).
 
 ---
 

@@ -152,7 +152,7 @@ run note and in review.md's `lab:` line (End of every run, 2). Whether the PC's 
 
 Only with new Lab results since your last run (0.3).
 
-1. **The summary** (start from the SINCE.md lines for your section) in `research/journal/<UTC date>.md` (≤ 30 lines a run): what the Lab tested since your last
+1. **The summary** (start from the **Keeper's Lab digests** of today's journal and the SINCE.md lines for your section) in `research/journal/<UTC date>.md` (≤ 30 lines a run): what the Lab tested since your last
    run (BACKFILL.md, EVOLVER.md, formations/INDEX.md, jobs/), numbers from the analyzer only, ≥ 100 trades to
    conclude. A new evolver version (origin `evolver`, T-69): read its chain in **results/EVOLUTIONS.md** (each
    round's change, train before → after, the MFE hints, the check) and write the compendium entry's why from it
@@ -210,7 +210,7 @@ Only with new Lab results since your last run (0.3).
      in knowledge/failed.md: the version, the parent it lost to, the numbers, and **why it failed** (which change did
      it, what its trades show, what not to repeat). `tradelab archive` moves whole families only, so a version is
      archived this way by hand. Its record is kept like a family's: the failed.md line, never a deletion.
-3. **Candidates' tests** (owner, 2026-10-06): a version profitable in every backfill period gets its placebo
+3. **Candidates' tests** (owner, 2026-10-06; the Keeper applies this rule at 08:00 and 16:00, KEEPER.md Task 4: check only one it left you or missed): a version profitable in every backfill period gets its placebo
    and 3× slippage jobs from the Lab by itself (`results/jobs/auto-placebo-*`, `auto-stress-*`; RESEARCH.md →
    Research jobs). When both answer for a version that doesn't trade yet: the placebo's p ≤ 0.05 on 5Y and 10Y
    **and** the stressed 5Y and 10Y totals above 0 → good news to the owner's phone and a "For you" task in TODO.md
@@ -229,7 +229,8 @@ Only with new Lab results since your last run (0.3).
 
 ## Task 3 · Knowledge: empty the waiting room, every run
 
-`tradelab knowledge check`, then decide **each rule in knowledge/under_test.md whose test has answered**:
+`tradelab knowledge check`, then decide **each rule in knowledge/under_test.md whose test has answered** (the
+Keeper moves the clear cases, the table's first three rows, at 08:00 and 16:00: you decide what is left):
 
 | Its tests' answer | Do |
 |---|---|
@@ -294,9 +295,7 @@ the Haiku slots are the Keeper's since 2026-10-11). **At most 3 tasks per run**,
 blocked, not the owner's, and only a task you can finish, test and commit in this run: mark the
 slot `· WORKING` while you work (CLAUDE.md, Start of every session 5), finish it completely, then remove the mark
 and your lines. Never an Opus task (design, statistics, medium or big): those are the Opus slots' (the Developer's
-or a session's) or the Inventor's. **Leave the small ones for the Keeper:** a check, a re-run or a small
-well-specified task you find goes in a Haiku slot (what to do, what counts as passing; **PC only.** when it needs
-`ssh vps1` or the PC) rather than taking your run.
+or a session's) or the Inventor's. **Leave it for the Keeper** (CLAUDE.md → Who works here): a check after time, or a simple task that blocks nothing and can wait, goes in a TODO.md Haiku slot (what to do, what counts as passing; Later with **Blocked by:** when it can't start yet; **PC only.** when it needs `ssh vps1` or the PC), not into your run.
 If other slots are `WORKING`, skip the full test suite and follow TODO.md's rule on the full suite (the last slot
 still working runs it).
 
