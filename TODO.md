@@ -62,11 +62,27 @@ Switched on 2026-10-11 by the owner's session, which already saw: healthz ok, 40
 Switched on 2026-10-11 (state.json showed link ok and 6 running tasks at 12:27 UTC). Check on the PC: `docker compose logs --tail 30 helper` shows no link error; `docker compose exec helper tradelab research full` prints a mode, its cores and "link ok"; while VPS research is ON, `data/helper/state.json` lists running tasks within ~5 minutes and the panel's Cores card shows "PC 1" … cores; on the VPS (`ssh vps1`, read only) `data/research/status.json` has `helper.online: true`, `cores_pc` > 0 and, after a few tasks ended, `rates_pc`; `results/LAB.md`'s research queue says "with the PC, … VPS only". Back-off (only once the PC load task exists, For you → Finish the VPS; until then report it as not checked): while the owner works on the PC (or a minute of something heavy), `state.json` shows mode `backoff`. Passing: all of these; report what failed. **Files:** none. Small.
 
 
+### Haiku 2
+
+`You are Haiku 2: do every task assigned to you in TODO.md, following CLAUDE.md.`
+
+**Suggested model:** Haiku: running, reporting and simple tasks; hand the searches and reads to a Haiku subagent (CLAUDE.md Rules of work 13).
+
+#### Check the WebHarvester works on the VPS (T-98)
+Owner, 2026-10-11. The harvester (the free research agents, docs/FREE_RESEARCH.md) moved to the VPS on 2026-10-10 with its OpenCode login from `.env` (`OPENCODE_AUTH`). Check on `main` and the VPS (`ssh vps1`, repo /opt/tradelab/TradeLab, read only; or ops files `kind: logs`, `service: harvester` and `kind: compose_ps`): the `harvester` container is running and not restarting; its log (last 50 lines) shows an agent starting a topic and finishing it with no auth or OpenCode error; `results/HARVESTER.md` was updated in the last hours and lists topics done since 2026-10-10 (not all failing); new reports reach `research/inbox/free/` on `main`; `research/topics.yaml` has open topics (if empty, the harvester idles by design: say so). Don't open the WebHarvester folder's files beyond its status and logs. Passing: an agent finished a topic on the VPS since the move; report the topics done, failed and waiting, and any error with its log line. **Files:** none. Small.
+
+
 ### Sonnet 1
 
 `You are Sonnet 1: do every task assigned to you in TODO.md, following CLAUDE.md.`
 
 **Suggested model:** Sonnet: well-specified work on existing code.
+
+#### Make every container cheap when idle (T-99)
+Owner, 2026-10-11: when a container has nothing to do it should use as little CPU and memory as it can, without making its real work noticeably slower. On the VPS (shared with YES from ~2026-11-10) and the PC. Do: measure first, then fix. `docker stats --no-stream` every minute for an hour on each machine (`ssh vps1`; an ops file `kind: compose_ps` for the list) at an idle moment (research Sleep / an empty queue) and note each service's idle CPU % and memory. Then, per service: loops that poll faster than they need to (lab-sync's `status_every_s`, the analyzer's and the research worker's sleep while idle, the harvester's wait between topics, lab-api's and the dashboard's own timers) back off while idle (e.g. 10 s → 60 s after 5 idle minutes, back at once on new work or a request); research workers exit when the queue is empty and start again on new tasks (no idle process pool holding memory); Python processes release big caches when idle (`gc.collect()`, `malloc_trim` on Linux); postgres gets small `shared_buffers` / `work_mem` fitting `RAM_DB_MB`. Keep: the Trader's own timing (it trades: never slower), the research speed when busy (compare one backfill cell's time before and after). Passing: the table of idle CPU / memory before and after per service in docs/VPS.md (a section "At rest"), and no busy-work slowdown over 5%. **Files:** src/tradelab/sync/, analyzer/worker, research/worker.py and scheduler.py (idle exit), lab-api, docker-compose.yml (db settings), tests of each change. **Docs:** docs/VPS.md, docs/CORES.md. **⚠ Careful:** the panel at rest (T-101) and the helper's manners (T-100) touch the dashboard and the helper: leave those two services to them. Medium.
+
+#### Let the panel rest when no page is open (T-101)
+Owner, 2026-10-11: the `dashboard` container on the PC should use almost nothing while no browser has it open. Do: find what it does without a request (background threads, timers, the remote source's polling of the VPS lab-api, file watchers, caches that grow) with `docker stats` and its logs over 30 idle minutes; make every refresh happen only on a request (or while a page's live polling calls in), with short caches that expire and free their memory; no lab-api call while nobody looks; one uvicorn worker. Check: idle CPU about 0% and memory not growing over an hour with no page open; pages still load as fast (time `/`, `/p/research`, `/p/strategies` before and after) and live parts still update while a page is open. **Files:** src/tradelab/dashboard/ (app.py, remote.py, lab_pages.py), tests/dashboard/. **Docs:** docs/FRONTEND.md. Small.
 
 
 ### Opus 1
@@ -74,6 +90,9 @@ Switched on 2026-10-11 (state.json showed link ok and 6 running tasks at 12:27 U
 `You are Opus 1: do every task assigned to you in TODO.md, following CLAUDE.md.`
 
 **Suggested model:** Opus: design, statistics and foundation code.
+
+#### Make the PC helper gentle while the owner works, full while the PC is idle (T-100)
+Owner, 2026-10-11: the PC's research helper (T-88, `research/helper.py`, the back-off and Full power) must not slow the owner's work, and should use most of the PC when it is idle. Today it backs off only on others > 30% CPU or < 4 GB free, measured every 30 s, and drops to 1-2 workers. Do: (1) **idle = the owner is away**, not only low load: use the Windows idle time (no keyboard / mouse for N minutes, from `scripts/pc_load.py`, the PC load task, For you) and a running full-screen program (a game, a video call) as "in use" at once; (2) three levels: in use → 0-1 worker at the lowest priority, light use → a few workers, away for 10 minutes → all cores but one (or Full power's all); back off within seconds when the owner returns (kill or pause the workers instead of waiting for their tasks to finish: a leased task goes back to the VPS); (3) **memory:** Docker Desktop's WSL VM keeps memory it once used (`vmmem` grows and stays), so set `.wslconfig` advice in docs (`memory=`, `autoMemoryReclaim=gradual`) and make the helper free its workers' memory when it backs off; (4) the helper's process priority (`nice`, `cpu_shares` low) so a busy owner program wins even before the back-off reacts. Check: with the owner using the PC (a heavy app for a minute) the helper is at its lowest level within 30 s and the PC stays responsive; idle 10 min → all cores but one; numbers in the History line. **Files:** src/tradelab/research/helper.py, scripts/pc_load.py, docker-compose.yml (helper), tests. **Docs:** docs/VPS.md → The PC helps. **⚠ Careful:** T-99 (Sonnet 1) changes the research worker's idle behaviour: pull before you touch research/worker.py or scheduler.py. Medium.
 
 
 ### Opus 2
