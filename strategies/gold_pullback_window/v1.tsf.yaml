@@ -1,0 +1,128 @@
+# Harvested from explore-20261011-2245#1 by the free research agents (2026-10-11); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: gold_pullback_window
+  version: 1
+  name: Gold Pullback-Window Breakout (Sunrise Ogle)
+  author: webharvester
+  created: '2026-10-11'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD (source runs 5-minute gold, long-only path). Four-state entry: after an up close
+    over an EMA basket (14/18/24), wait for a 1-3 candle pullback, then buy a close back above the high of the last $window
+    bars. Stop 2.5 ATR, target 12 ATR, one position, at most 2 trades a day. Source: https://github.com/ilahuerta-IA/backtrader-pullback-window-xauusd
+    (src/strategy/sunrise_ogle_xauusd.py). The source''s EMA-angle (degrees) momentum filter is not expressible with the vocabulary
+    and is omitted; the 1-3 pullback depth is encoded as "the last closed bar fell".
+
+    '
+  tags:
+  - trend
+  - pullback
+  - breakout
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261011-2245#1
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - M5
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 48h
+params:
+  ema_fast: 14
+  ema_med: 18
+  ema_slow: 24
+  window: 2
+  sl_atr: 2.5
+  tp_atr: 12.0
+  atr_len: 14
+indicators:
+  ema_f:
+    fn: ema
+    length: $ema_fast
+  ema_m:
+    fn: ema
+    length: $ema_med
+  ema_s:
+    fn: ema
+    length: $ema_slow
+  dc:
+    fn: donchian
+    length: $window
+  atr:
+    fn: atr
+    length: $atr_len
+filters:
+- name: uptrend
+  when: close > ema_f and close > ema_m and close > ema_s
+open:
+  long:
+    trigger: close > dc.upper[1] and close[1] < close[2]
+    order:
+      type: market
+  max_per_day: 2
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    atr: $tp_atr
+evolution:
+  tune:
+    ema_fast:
+      role: entry
+      choices:
+      - 8
+      - 14
+      - 21
+    ema_med:
+      role: entry
+      choices:
+      - 18
+      - 21
+      - 30
+    ema_slow:
+      role: entry
+      choices:
+      - 24
+      - 34
+      - 50
+    window:
+      role: entry
+      min: 2
+      max: 4
+      step: 1
+    sl_atr:
+      role: stop
+    tp_atr:
+      role: exit
+      min: 6.0
+      max: 16.0
+      step: 2.0
+    atr_len:
+      role: filter
+      choices:
+      - 10
+      - 14
+      - 20
+  constraints:
+  - ema_fast < ema_med
+  - ema_med < ema_slow
+  - tp_atr > sl_atr
+risk:
+  size: default

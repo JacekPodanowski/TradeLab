@@ -13,11 +13,11 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `mql5-usdjpy-audusd-usdcad-h1-h4-rules` | result in research/inbox/free/mql5-usdjpy-audusd-usdcad-h1-h4-rules.md (2026-10-11) · 21 searches of about 10 |
 | `weekly-monthly-trend-rotation-indices-gold` | result in research/inbox/free/weekly-monthly-trend-rotation-indices-gold.md (2026-10-11) · 10 searches of about 10 |
 | `repo-breakout-fill-and-slippage-models` | result in research/inbox/free/repo-breakout-fill-and-slippage-models.md (2026-10-11) · 1 searches of about 10 |
-| `explore-20261011-2101` | result in research/inbox/free/explore-20261011-2101.md (2026-10-11) · 12 searches of about 15 |
 | `explore-20261011-2120` | result in research/inbox/free/explore-20261011-2120.md (2026-10-11) · 27 searches of about 15 |
 | `explore-20261011-2140` | result in research/inbox/free/explore-20261011-2140.md (2026-10-11) · 15 searches of about 15 |
 | `explore-20261011-2202` | result in research/inbox/free/explore-20261011-2202.md (2026-10-11) · 2 searches of about 15 |
 | `explore-20261011-2223` | result in research/inbox/free/explore-20261011-2223.md (2026-10-11) · 20 searches of about 15 |
+| `explore-20261011-2245` | result in research/inbox/free/explore-20261011-2245.md (2026-10-11) · 28 searches of about 15 |
 
 ## Imports
 
@@ -25,7 +25,8 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-10-11 | `strategies/eu_open_index_long/v1.tsf.yaml` | explore-20261011-2223#1 | testing |
+| 2026-10-11 | `strategies/gold_pullback_window/v1.tsf.yaml` | explore-20261011-2245#1 | testing |
+| 2026-10-11 | `eu_open_index_long` | explore-20261011-2223#1 | archived: 3Y -0.07R/tr ±0.01 on 3090: loses now, the interval is below 0 |
 | 2026-10-11 | `hidden_bull_div_xau_m1` |  | archived: rejected; 125,794 events; excess +0.01 R; as a trade -0.54R after costs on 225,5 |
 | 2026-10-11 | `xauusd_power_of_3` | explore-20261011-2140#2 | archived: 3Y -0.007R/tr on 362 (not above +0.02: no edge now), 10Y -53.8R (-0.05R/tr) on 1 |
 | 2026-10-11 | `midnight_open_retrace` |  | archived: rejected; 842 events; excess -0.01 R; as a trade -0.24R after costs on 838 |
@@ -44,4 +45,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-11 | `strategies/nas100_macd_session/v1.tsf.yaml` | tv-nas100-us500-h1-h4-strategy-scripts#1 | testing |
 | 2026-10-11 | `eighty_twenty_bar` | explore-20261010-2236#2 | archived: 3Y -0.13R/tr ±0.06 on 352: loses now, the interval is below 0 |
 | 2026-10-10 | `one_way_open` |  | archived: rejected; 11,863 events; excess +0.01 R; as a trade -0.17R after costs on 11,662 |
-| 2026-10-10 | `gold_midday_vwap_fade` | explore-20261010-2215#2 | invalid: dry run: a state, not a one-bar event: 90% of its 2419 true XAUUSD M5 bars in th |

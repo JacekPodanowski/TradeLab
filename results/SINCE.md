@@ -16,11 +16,11 @@ Research queue: empty: the cores are free.
 - evolver: 6 search(es) → results/EVOLVER.md: 6 kept, 0 refused, 0 error(s)
   - bb_rsi_mean_reversion_h4: nothing (no evolution: no step better on train, at full and half steps)
   - crypto_donchian_trend: nothing (no evolution: no step better on train, at full and half steps)
-- drafts from the free agents → research/intake.jsonl: 13 archived, 16 imported, 1 invalid
-- archived: 13 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- drafts from the free agents → research/intake.jsonl: 14 archived, 17 imported, 1 invalid
+- archived: 14 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-11 · **us500_ema_adx_trend** · 3Y -0.078R/tr on 184 (not above +0.02: no edge now), 10Y -118.6R (-0.19R/tr) on 633: none
   - 2026-10-11 · **nq_intraday_breakout_fill_audit** · 3Y -0.05R/tr ±0.04 on 3039: loses now, the interval is below 0
-  - … 11 more
+  - … 12 more
 - nothing new: version switches, strategies from formations
 
 Decisions left for the Manager:
@@ -42,18 +42,18 @@ Decisions left for the Manager:
 - evolver: 5 search(es) → results/EVOLVER.md: 5 kept, 0 refused, 0 error(s)
   - bb_rsi_mean_reversion_h4: nothing (no evolution: no step better on train, at full and half steps)
   - crypto_donchian_trend: nothing (no evolution: no step better on train, at full and half steps)
-- drafts from the free agents → research/intake.jsonl: 4 archived, 5 imported, 1 invalid
-- archived: 4 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- drafts from the free agents → research/intake.jsonl: 5 archived, 6 imported, 1 invalid
+- archived: 5 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-11 · **smash_day_reversal** · 3Y -0.21R/tr ±0.05 on 3045: loses now, the interval is below 0
   - 2026-10-11 · **xauusd_power_of_3** · 3Y -0.007R/tr on 362 (not above +0.02: no edge now), 10Y -53.8R (-0.05R/tr) on 1136: none o
-  - … 2 more
+  - … 3 more
 - nothing new: version switches, strategies from formations
 
 Decisions left for the Inventor:
 - with the Inventor (7 days): btc_asian_sweep_reclaim, ema200_adx_gold_cross, fx_ema_cross_daily_trend, ger40_orb, halloween_index_long …
 - formations inconclusive on all 10 years: trend_crash_rebound_wide
 
-## Inbox: 12 file(s) waiting → research/inbox/free/<name>.md
+## Inbox: 13 file(s) waiting → research/inbox/free/<name>.md
 - explore-20261011-2025: testable 3 (2 formation, 1 rule), files imported 2
 - explore-20261011-2045: testable 2 (1 strategy, 1 formation), files imported 2
 - explore-20261011-2101: testable 3 (2 formation, 1 rule), files imported 2
@@ -61,6 +61,7 @@ Decisions left for the Inventor:
 - explore-20261011-2140: testable 3 (1 strategy, 1 formation, 1 rule), files imported 2
 - explore-20261011-2202: testable 1 (1 formation), files imported 1
 - explore-20261011-2223: testable 3 (1 strategy, 2 rule), files imported 1
+- explore-20261011-2245: testable 2 (1 strategy, 1 rule), files imported 1
 - mql5-usdjpy-audusd-usdcad-h1-h4-rules: testable 1 (1 strategy), files imported 0
 - repo-breakout-fill-and-slippage-models: testable 4 (2 strategy, 2 rule), files imported 2
 - tv-eurusd-gbpusd-h4-d1-strategy-scripts: testable 1 (1 strategy), files imported 1
