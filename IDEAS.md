@@ -27,6 +27,20 @@ The Manager (TradeLab's AI) writes ideas here for making TradeLab better: automa
 **Your decision:** PROPOSED
 -->
 
+### I-024 · 2026-10-12 · BIG · APPROVED (parts 1–4) · PROPOSED (part 5)
+
+**Problem:** the climb and the switch accept a change only when it wins on both total R and R a trade, so a quality filter (fewer, better trades) and a widening (more trades, slightly thinner) are both blocked, and the switch has no margin for luck (supertrend v5/v6, gold Donchian v2: 2026-10-11).
+
+**Proposal:** the design [docs/superpowers/specs/2026-10-12-swing-score-design.md](docs/superpowers/specs/2026-10-12-swing-score-design.md): (1) a swing score (total R ÷ the swing of daily R: profit at equal swing); (2) the climb and the switch judged by it, with a luck margin and a cost guard; (3) each family sized to an equal swing on the demo (0.25–3× the $100, monthly, `control/sizing.yaml`); (4) the climb may add symbol groups and timeframes, not only drop them; (5) later: the evolver invents filters, exits and entries from the engine's vocabulary, the noise test inventing too.
+
+**Benefit:** the Lab looks for the cleanest version on the most markets, and the sizing turns cleanliness into money; switches stop happening on noise.
+
+**Effort:** L (parts 1–4), part 5 M then L · **Risk:** medium (sizing touches the Trader; shadow mode first) · **Touches:** evolver/, research/candidates.py, execution/risk.py, node/bundle.py, control/evidence.yaml
+
+**Po ludzku (PL):** **Co jest nie tak:** dziś nowa wersja strategii wygrywa tylko, gdy ma i większy zysk łączny, i większy zysk na transakcję, więc dobre filtry (mniej, ale lepszych transakcji) i rozszerzenia na nowe rynki przepadają, a zamiana wersji może nastąpić przez czysty przypadek. **Co proponuję:** jedna miara „zysk przy równym ryzyku wahań”, do niej dopasowana wielkość pozycji każdej strategii (czystsza strategia dostaje więcej, maks. 3×), ewolucja może dodawać rynki, a później sama wymyślać filtry i wyjścia. **Co grozi, jeśli nic nie zrobimy:** ewolucja dalej odrzuca dobre zmiany, a strategie handlują na zbyt małej liczbie rynków. **Co może pójść źle przy zmianie:** większa swoboda wyszukiwania to większe ryzyko dopasowania do szumu; chroni test na losowych cenach i tryb „cień” przez kilka dni. **Co zyskujemy:** więcej zysku z tego samego ryzyka i więcej transakcji z tych samych pomysłów.
+
+**Your decision:** parts 1–4 APPROVED (owner, 2026-10-12: option B, "choose the best for research and the best for results"); part 5 PROPOSED
+
 ### I-023 · 2026-10-11 · BIG · PROPOSED
 
 **Problem:** "Proven" (knowledge/README.md) asks only for an interval above 0. A long-only version in a decade of rising prices passes that by riding the drift: the timing placebo (job timing-placebo-winners, 2026-10-11) shows xauusd_h4_donchian@v1 and xauusd_h4_breakout_ema@v1 earn no more over 10Y than entering long at **any** moment their EMA 200 filter allows (p 0.14 and 0.29), yet they count as 2 of the 4 proven.
