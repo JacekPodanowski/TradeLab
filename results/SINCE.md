@@ -1,4 +1,4 @@
-# SINCE · 2026-10-10
+# SINCE · 2026-10-11
 
 What the Lab produced since the Manager's and the Inventor's last run, then the decisions left for each. Read this first, open a report only for a line that needs it (MANAGER.md 0, INVENTOR.md 0). Written by lab-sync; numbers are the analyzer's.
 
