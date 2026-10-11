@@ -3,8 +3,8 @@
 Written by the research worker after each evolver step (T-43), from data/evolver/ (docs/EVOLUTION.md). The chains themselves, round by round: results/EVOLUTIONS.md.
 
 - **waits:** no
-- **noise test:** C-0141 supertrend_ema200_trend@v2: path 74 of 100, 0 of 73 at least as good as its gain +0.061R a trade
-- **climbing:** C-0141/noise/N074 supertrend_ema200_trend@v2, stage base, e0, round 0, since 2026-10-11T13:24, 0 backtests (0 from backfill cells), 4 queued
+- **noise test:** C-0141 supertrend_ema200_trend@v2: path 82 of 100, 0 of 81 at least as good as its gain +0.061R a trade
+- **climbing:** C-0141/noise/N082 supertrend_ema200_trend@v2, stage variants, e0, round 1, since 2026-10-11T13:37, 4 backtests (0 from backfill cells), 20 queued
 
 ## Last search per family
 
