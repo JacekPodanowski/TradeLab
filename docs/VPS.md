@@ -159,12 +159,12 @@ and sends every button there, so the Lab's files and git stay in one place:
   and the JSON `/api` are unchanged. A VPS that does not answer shows "not reachable" on the pages (the shell and the
   top bar still load); a wrong token says so. Fixture mode (`DASHBOARD_FIXTURES=1`) never calls the VPS.
 - **Full power / the PC helper** is [phase 2](#the-pc-helps-phase-2), on port `LAB_HELPER_PORT` with the same token.
-- **The VPS page** is not in this panel: the top bar's **VPS** link (`VPS_PANEL_URL` in `.env`) opens the VPS Manager app
-  (Sprzety/VPS), which shows every container's CPU, RAM and disk with history and changes the limits.
+- **The VPS page** is not in this panel: the VPS Manager app (Sprzety/VPS) shows every container's CPU, RAM and disk
+  with history and changes the limits (the top bar's link to it was removed on 2026-10-11).
 
 The owner's steps (once): in the PC's `.env` set `COMPOSE_PROFILES=panel` (the panel is now opt-in so the VPS runs none),
 `LAB_TOKEN` (one long random string; the VPS Manager's push carries it to the VPS), `LAB_VPS_HOST` (the VPS's Tailscale
-name or address) and `VPS_PANEL_URL`; in `.env.vps` set `LAB_LINK_HOST` to the VPS's Tailscale address (100.x.y.z). Then
+name or address); in `.env.vps` set `LAB_LINK_HOST` to the VPS's Tailscale address (100.x.y.z). Then
 push `.env`, `docker compose up -d --build lab-api` on the VPS and `docker compose up -d dashboard` on the PC. Check:
 `curl http://<LAB_VPS_HOST>:7778/healthz` prints `ok`, and the panel's pages show the VPS's data. Until the link is
 there, leave `LAB_VPS_HOST` empty: the PC's panel reads its own (stale) files as before.
@@ -240,10 +240,13 @@ helper](CORES.md#the-pc-helper) for the scheduling):
 - **Full power**: the Research page's Full power buttons (1, 3, 6, 12 h) or `tradelab research full --for 3h`
   (`--off` ends it): all the PC's cores, the back-off ignored. It is the PC's own setting (`data/helper/full.json`),
   never sent through the lab-api.
-- **One work line for both machines**: the top bar and the Cores card show e.g. "VPS 4/4 · PC 6/8 (back-off: …)":
-  the VPS's own cores in use, then the helper's running tasks of its cores and its state (working, backed off, full
-  power, asleep, off: the container isn't running), from `data/helper/state.json` (`dashboard/helper_panel.py`
-  `work_line`; the modes are `research/helper.py` `MODES`).
+- **One work line for both machines**: the top bar and the Cores card show e.g. "VPS 4/4 · PC 6/8": the VPS's own
+  cores in use, then the helper's running tasks of its cores; its state (working, backed off, full power, asleep)
+  is the tooltip, and "PC (off: …)" shows only when it has no cores. From `data/helper/state.json`
+  (`dashboard/helper_panel.py` `work_line`; the modes are `research/helper.py` `MODES`). The Cores card's PC columns
+  follow the same count: the VPS keeps a PC task on its core until its lease ends, so a PC column shows a task only
+  while the helper here runs it (`dashboard/lab_pages.py` `pc_columns`). The Research page's PC helper line shows the
+  level, cores, running tasks, the others' CPU and free RAM, without the back-off reason and without the live glow.
 - **Time estimates**: each lane learns its seconds per year of data on each machine (`rates`, `rates_pc` in the
   research status). The Cores card's headline, `results/LAB.md` (research queue) and `results/SINCE.md` say
   "all done: X with the PC, Y VPS only"; each task's tooltip shows its VPS and PC time; the PC's cores show as
