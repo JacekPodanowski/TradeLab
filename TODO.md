@@ -39,12 +39,6 @@ Everything runs (2026-10-11): the VPS runs the Lab, the Trader, the harvester an
 ### Switch xauusd_h4_donchian@v5 on for the demo?
 Manager, 2026-10-12. Long gold on an H4 break of the 20-bar high above the EMA 200, break-even at 1R. 3Y +0.50R/tr ±0.21 on 105, 5Y +0.27 ±0.17 on 160, 10Y +0.15 ±0.12 on 301 (every 90% interval above 0). Direction placebo p 0.003 (5Y) / 0.002 (10Y); 3x slippage 5Y +0.27, 10Y +0.14. **Caveat:** the timing placebo (10Y p 0.056) says much of the edge is gold's drift above the EMA 200, not the breakout; gold is long-only here. Recommend yes on the demo, small. Switch on = `enabled: true` for the family in control/portfolio.yaml (v1 would trade beside v5; `prune: [v1]` if you want v5 alone).
 
-### Switch the routines back on
-The Manager, the Inventor and the Developer routines are **off** (paused on 2026-10-10; claude.ai → Code → Routines).
-Only the new **Keeper** (Haiku, 08:00 and 16:00 UTC) runs, from 2026-10-12. When you want the whole team: switch on
-the **Manager** (now 23:00 UTC only) and the **Inventor** (00:00, 17:00); the **Developer** (02:00) on the nights
-your plan's usage is free. Until the Manager runs, research decisions (archives, formations, the inbox) wait; the
-Keeper writes them in PLAN.md → For the Manager.
 
 ### Keep IC Markets, or move to Pepperstone EU? (broker research)
 The broker research (research/owner/) finds a near-tie on published costs: **do not switch for cost alone.** FX: Pepperstone EU and IC Markets EU are within about $4 a lot of each other; **IC is about $11 a lot cheaper on gold and about $9 a lot cheaper on Bitcoin** (both our rules' symbols); indices are within 0.1 points where comparable. **Pepperstone EU is the only one of the good brokers with an official Python SDK and a headless order API with stops and limits** (cTrader Open API, both use it). The unknowns (crude oil, ETH, XRP, SOL spreads at Pepperstone EU) are measurable only on a demo. Recommendation (Manager): stay on IC Markets; if you want Pepperstone, run a 2-week parallel demo on the same 16 symbols and log the real spread and swap at both first. Costs unchanged: `config/costs.yaml` already sits at the $7 level both brokers charge.
