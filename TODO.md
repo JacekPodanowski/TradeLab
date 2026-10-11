@@ -40,30 +40,24 @@ The broker research (research/owner/) finds a near-tie on published costs: **do 
 
 The research tools of Phase 3 are built and ran their first full passes on the Lab (2026-10-01/02): no tuned version, no confirmed formation. On 2026-10-02 the owner lowered the evolver's bar to +0.10R a trade and approved better formation testing and safe research improvements; the cloud session built them (History) and merged them into `main`, and the Lab runs them by itself: the evolver searches every family again, the Formationer re-tests its edges with the cost-aware stop, the bar check writes results/DATA.md. Their results are read (History, 2026-10-05): nothing passed; the Manager's routine now reads the Lab's results every run (MANAGER.md). Tasks that need the PC go under Local agent. `data/` stays on the PC; what a cloud task needs comes as a summary in `results/` (GITHUB.md §5).
 
-### Local agent
-
-`You are the local agent: do every task under "Local agent" in TODO.md, following CLAUDE.md. You have the Lab's data, Docker and the Trader; the cloud session wrote the code.`
-
-**Suggested model:** Haiku: run, watch and report numbers; no design work.
-
-Each task: on `main` (`git checkout main && git pull`), run what it says, report the numbers in its own line under it, and add its History line (by its title). The Lab pulls `main` and restarts its workers on new code by itself, and the Trader rebuilds itself an hour after each Manager run when idle (docs/DOCKER.md, The Trader updates itself); the dashboard restarts on new code too.
-
-#### Watch the first climb chain and check EVOLUTIONS.md (T-85)
-The climb (T-69) is on `main`. Once the backfill's costs-v3 rerun is done (results/EVOLVER.md stops saying "waits"), the evolver lane starts the first chain by itself (expected first: index_orb@v2, the highest 10Y total). Check: results/EVOLVER.md shows `climbing: C-0001 …` and moves through stages; after it ends, results/EVOLUTIONS.md has its section (rounds with train before → after, hints filled in, the check, the outcome), and results/evolutions/ holds its e<k> files. Passing: one chain finished without an error event, EVOLUTIONS.md readable; report the chain's outcome, rounds, hours and backtests here. A new `strategies/index_orb/v3.tsf.yaml` (origin evolver), if any, must pass `tradelab validate`.
-**Suggested model:** Haiku. Small.
-
-#### Check the first meta-label job answers on real trades (T-86)
-The meta-label job kind (T-79) is on `main`; job `control/jobs/metalabel-winners.yaml` (index_orb@v2, supertrend_ema200_trend@v4, 10Y) runs by itself in the jobs lane. Check: `results/jobs/metalabel-winners.md` has the table "Meta-label model: out of sample" with a row per strategy, no failed runs, and "without history" under 2% of the trades (more = the feature bars weren't read: report it). Passing: answered without an error; report each row's verdict, kept / skipped N and R added in its History line. Reading what it means is the Inventor's.
-**Suggested model:** Haiku. Small.
-
 ### Haiku 1
 
 `You are Haiku 1: do every task assigned to you in TODO.md, following CLAUDE.md.`
 
 **Suggested model:** Haiku: running, reporting and simple tasks; hand the searches and reads to a Haiku subagent (CLAUDE.md Rules of work 13).
 
+Read the results on `main` (`git pull`): the VPS Lab publishes them every 15 minutes. What you can't see there, check on the VPS (`ssh vps1`, repo in /opt/tradelab/TradeLab, read only: `docker compose ps`, `docker compose logs --tail 50 <service>`).
+
 #### Check the three re-queued converts produced a result (T-84)
 The three converted reports without a draft (explore-20261007-1203, explore-20261007-1453, general-economic-laws) were queued again on 2026-10-09 (T-76). When `convert/` is empty: each inbox file must end with `## TradeLab import` (a draft imported, or `No draft: why`). Report the three outcomes in its History line.
+**Files:** none. Small.
+
+#### Watch the first climb chain and check EVOLUTIONS.md (T-85)
+The climb (T-69) is on `main`. Once the backfill's costs-v3 rerun is done (results/EVOLVER.md stops saying "waits"), the evolver lane starts the first chain by itself (expected first: index_orb@v2, the highest 10Y total). Check: results/EVOLVER.md shows `climbing: C-0001 …` and moves through stages; after it ends, results/EVOLUTIONS.md has its section (rounds with train before → after, hints filled in, the check, the outcome), and results/evolutions/ holds its e<k> files. Passing: one chain finished without an error event, EVOLUTIONS.md readable; report the chain's outcome, rounds, hours and backtests here. A new `strategies/index_orb/v3.tsf.yaml` (origin evolver), if any, must pass `tradelab validate`.
+**Files:** none. Small.
+
+#### Check the first meta-label job answers on real trades (T-86)
+The meta-label job kind (T-79) is on `main`; job `control/jobs/metalabel-winners.yaml` (index_orb@v2, supertrend_ema200_trend@v4, 10Y) runs by itself in the jobs lane. Check: `results/jobs/metalabel-winners.md` has the table "Meta-label model: out of sample" with a row per strategy, no failed runs, and "without history" under 2% of the trades (more = the feature bars weren't read: report it). Passing: answered without an error; report each row's verdict, kept / skipped N and R added in its History line. Reading what it means is the Inventor's.
 **Files:** none. Small.
 
 
@@ -73,8 +67,12 @@ The three converted reports without a draft (explore-20261007-1203, explore-2026
 
 **Suggested model:** Sonnet: well-specified work on existing code.
 
+#### One panel on the PC, reading the VPS Lab (T-89)
+VPS plan phase 3 (IDEAS.md I-022). A small token-protected `lab-api` service on the VPS (Tailscale only, never public) serves what the panel reads from the Lab's files (data/research/status.json, data/analyzer/*.json, the harvester status, results/) and its few writes (Review buttons → control/portfolio.yaml, Sleep / meditation / Full power); the dashboard gets `LAB_URL` and reads through it, so the PC's panel is the only one (the VPS runs none: `panel` profile). **No VPS page here** (owner, 2026-10-10): the separate VPS Manager app (Sprzety/VPS) shows the VPS's and every container's CPU, RAM and disk with history, changes the limits and starts / stops containers, for all projects on the VPS; the panel only links to it (`VPS_PANEL_URL` in .env). **Files:** src/tradelab/dashboard/ (app.py, lab_pages.py, a data-source layer), a new lab-api module, docker-compose.yml, tests/dashboard/. **Docs:** docs/VPS.md, docs/FRONTEND.md, docs/API.md. Big (approved: I-022).
+**⚠ Careful:** Opus 2 (T-88) also adds a token-protected service on the Tailscale link, a compose profile and .env keys: agree on one token name and port scheme in docs/VPS.md, commit compose and .env.example changes small and pull before each.
+
 #### Run checks on the VPS from the cloud, retire the local agent (T-90)
-VPS plan phase 4 (IDEAS.md I-022): there will be no local agent. A cloud agent writes `control/ops/<id>.yaml` (one allowlisted kind: `pytest` in the research container with a path, `research status`, `trader status`, a container's last N log lines, `du` of data/, `docker compose ps`) and the VPS Lab runs it once per file content and publishes `results/ops/<id>.md`, like research jobs; never arbitrary shell. results/HEALTH.md gains the disk (status.json `resources.disk`), the workers and their limits, and container restarts. Then rewrite the "Local agent" section of TODO.md, CLAUDE.md (Who works here, Start of every session, Rules of work 9) and GITHUB.md §5 for a project managed only from the cloud. **Files:** a new src/tradelab/ops.py, research/worker.py (the check), analyzer HEALTH, tests. **Docs:** docs/VPS.md, docs/GITHUB.md, CLAUDE.md. Medium. Its live check waits for the move (For you).
+VPS plan phase 4 (IDEAS.md I-022): there will be no local agent. A cloud agent writes `control/ops/<id>.yaml` (one allowlisted kind: `pytest` in the research container with a path, `research status`, `trader status`, a container's last N log lines, `du` of data/, `docker compose ps`) and the VPS Lab runs it once per file content and publishes `results/ops/<id>.md`, like research jobs; never arbitrary shell. results/HEALTH.md gains the disk (status.json `resources.disk`), the workers and their limits, and container restarts. Then rewrite TODO.md's rule "Cloud sessions leave the Lab's runs to a local agent" (the Local agent slot is gone since 2026-10-11), CLAUDE.md (Who works here, Start of every session, Rules of work 9) and GITHUB.md §5 for a project managed only from the cloud. **Files:** a new src/tradelab/ops.py, research/worker.py (the check), analyzer HEALTH, tests. **Docs:** docs/VPS.md, docs/GITHUB.md, CLAUDE.md. Medium. Its live check waits for the move (For you).
 
 ### Opus 1
 
@@ -94,9 +92,7 @@ Moved up from Later (2026-10-09): the climb (T-69) is on `main`. Audit item A-27
 
 #### Let the PC helper take research tasks from the VPS (T-88)
 VPS plan phase 2 (IDEAS.md I-022, docs/VPS.md → The design). The VPS coordinator leases tasks to remote cores: a `helper` container on the PC (`LAB_MODE=local`, its own compose profile; the PC's Lab services get a `lab` profile the VPS turns on) connects out to the VPS over Tailscale with `LAB_TOKEN`, says how many cores it has free, leases tasks (fn + args; pickle only over the private link, token-checked), reports progress and results; a lease that stops being renewed (~2 min) puts the task back in its queue, a late result for a re-leased task is dropped. The helper runs a clean worktree of `main` and refuses a task planned on another commit; it takes the heavy tasks first (10Y cells, evolver units), exclusive tasks stay on the VPS; its missing bar months come from the VPS, never the broker. **Back-off** (owner, 2026-10-10): every 30 s the helper measures the PC's load from other programs; over the limit (others > 30% CPU or < 4 GB free RAM) it takes no new task and drops to 1-2 workers, back to full after 5 quiet minutes. **Full power** (owner, 2026-10-10): a panel button and `tradelab research full --for 3h` (1-12 h) that ignores the back-off and uses all the helper's cores, the opposite of Sleep. **Time estimates** (owner, 2026-10-10): `rates` per machine and lane; each task and the headline show the PC and VPS times; `results/LAB.md` and `results/SINCE.md` show "all done: X h with the PC, Y h VPS only" for the agents (shown only, no cap on the queue). **Files:** src/tradelab/research/scheduler.py (a `Remote` executor beside Processes), worker.py, a new research/helper.py and its API, docker-compose.yml, .env.example, tests. **Docs:** docs/VPS.md, docs/CORES.md. Big (approved: I-022).
-
-#### One panel on the PC, reading the VPS Lab (T-89)
-VPS plan phase 3 (IDEAS.md I-022). A small token-protected `lab-api` service on the VPS (Tailscale only, never public) serves what the panel reads from the Lab's files (data/research/status.json, data/analyzer/*.json, the harvester status, results/) and its few writes (Review buttons → control/portfolio.yaml, Sleep / meditation / Full power); the dashboard gets `LAB_URL` and reads through it, so the PC's panel is the only one (the VPS runs none: `panel` profile). **No VPS page here** (owner, 2026-10-10): the separate VPS Manager app (Sprzety/VPS) shows the VPS's and every container's CPU, RAM and disk with history, changes the limits and starts / stops containers, for all projects on the VPS; the panel only links to it (`VPS_PANEL_URL` in .env). **Files:** src/tradelab/dashboard/ (app.py, lab_pages.py, a data-source layer), a new lab-api module, docker-compose.yml, tests/dashboard/. **Docs:** docs/VPS.md, docs/FRONTEND.md, docs/API.md. Big (approved: I-022).
+**⚠ Careful:** Sonnet 1 (T-89) adds the `lab-api` on the same Tailscale link with its own token; share the token and port scheme (docs/VPS.md). The Trader and the harvester are already in the `vps` compose profile and LAB_MODE=local never commits (gitsync.follow, 2026-10-11): build the helper on that.
 
 ## Later
 
