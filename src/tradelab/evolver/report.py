@@ -19,7 +19,6 @@ from .store import Store
 log = logging.getLogger("tradelab.evolver")
 UTC = timezone.utc
 EVENTS = 30
-CHAINS = 12
 
 
 def _q(q: dict | None) -> str:
@@ -107,7 +106,7 @@ def evolutions_md(data: Path, now: datetime | None = None) -> str:
     if not chains:
         lines += ["No chain has finished yet.", ""]
         return "\n".join(lines)
-    for c in reversed(chains[-CHAINS:]):
+    for c in reversed(chains):
         w = c.get("window") or {}
         tr, ck = w.get("train") or ["?", "?"], w.get("check") or ["?", "?"]
         lines += [f"## {c.get('family')}: {c.get('id')} from {c.get('base')} · {str(c.get('at'))[:10]} · "
