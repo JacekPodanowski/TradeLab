@@ -2,14 +2,14 @@
 
 What the Lab produced since the Manager's and the Inventor's last run, then the decisions left for each. Read this first, open a report only for a line that needs it (MANAGER.md 0, INVENTOR.md 0). Written by lab-sync; numbers are the analyzer's.
 
-Research queue: about under 1 hour of work left at the measured speed (all cores).
+Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only (at the measured speed).
 
 ## Manager: since its last run (2026-10-09 23:10, 2dbb099)
-- backfill: 14 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
+- backfill: 13 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
   - supertrend_ema200_trend@v5 (new): 3Y +0.20R/tr ±0.18 on 274 · 5Y +0.09R/tr ±0.12 on 479 · 10Y +0.18R/tr ±0.12 on 845
   - crypto_donchian_trend@v1 (new): 3Y +0.74R/tr ±0.79 on 45 · 5Y +0.74R/tr ±0.59 on 69 · 10Y +0.62R/tr ±0.46 on 119
   - xauusd_h4_donchian@v3 (new): 3Y +0.51R/tr ±0.42 on 72 · 5Y +0.20R/tr ±0.29 on 118 · 10Y +0.15R/tr ±0.22 on 224
-  - … 11 more
+  - … 10 more
 - formation verdicts: 1 new or moved → results/formations/INDEX.md:
   - quarter_hour_boundary_reversal: needs_more_data (its worker died 3 times (out of memory?): too big for this machine's research memory (LAB_)
 - job answers: 17 new → results/jobs/<name>.md: auto-placebo-golden_master-v1, auto-placebo-index_orb-v2, auto-placebo-supertrend_ema200_trend-v3 …
@@ -34,11 +34,11 @@ Decisions left for the Manager:
 - formations inconclusive on all 10 years: cp_broadening_top_wide, nas100_turn_of_month_wide, pwh_pwl_sweep_reversal_eurusd_wide, trend_crash_rebound_wide
 
 ## Inventor: since its last run (2026-10-10 00:11, add576a)
-- backfill: 14 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
+- backfill: 13 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
   - supertrend_ema200_trend@v5 (new): 3Y +0.20R/tr ±0.18 on 274 · 5Y +0.09R/tr ±0.12 on 479 · 10Y +0.18R/tr ±0.12 on 845
   - crypto_donchian_trend@v1 (new): 3Y +0.74R/tr ±0.79 on 45 · 5Y +0.74R/tr ±0.59 on 69 · 10Y +0.62R/tr ±0.46 on 119
   - xauusd_h4_donchian@v3 (new): 3Y +0.51R/tr ±0.42 on 72 · 5Y +0.20R/tr ±0.29 on 118 · 10Y +0.15R/tr ±0.22 on 224
-  - … 11 more
+  - … 10 more
 - formation verdicts: 1 new or moved → results/formations/INDEX.md:
   - quarter_hour_boundary_reversal: needs_more_data (its worker died 3 times (out of memory?): too big for this machine's research memory (LAB_)
 - job answers: 17 new → results/jobs/<name>.md: auto-placebo-golden_master-v1, auto-placebo-index_orb-v2, auto-placebo-supertrend_ema200_trend-v3 …
