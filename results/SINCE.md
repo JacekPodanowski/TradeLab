@@ -2,7 +2,7 @@
 
 What the Lab produced since the Manager's and the Inventor's last run, then the decisions left for each. Read this first, open a report only for a line that needs it (MANAGER.md 0, INVENTOR.md 0). Written by lab-sync; numbers are the analyzer's.
 
-Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only (at the measured speed).
+Research queue: empty: the cores are free.
 
 ## Manager: since its last run (2026-10-09 23:10, 2dbb099)
 - backfill: 13 version(s) new or moved → results/BACKFILL.md, the 10Y total first:

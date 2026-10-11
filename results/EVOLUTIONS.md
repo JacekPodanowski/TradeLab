@@ -2,8 +2,6 @@
 
 The evolver's climb (T-69, docs/EVOLUTION.md §4): from a family's best version, every round tries each tune param one step down and up and each optional filter on or off on **train**, keeps the steps better than the current best (total and R a trade higher, 80-125% of its trades, the gain >= 1 standard error, >= 60% of the years), combines them, and the round's best is evolution e<k>. **Check** (the last 36 months before the holdout) is read once, after the chain: the pick is the latest evolution at least the base's total and R a trade there, on >= 100 trades. Hints = how far the round's starting trades went (MFE, from the backtest's own record): the why of a change, never its judge.
 
-**Now:** noise test of C-0141 supertrend_ema200_trend@v2: path 97 of 100, 0 of 96 at least as good as its gain +0.061R a trade.
-
 ## crypto_donchian_trend: C-0158 from crypto_donchian_trend@v1 · 2026-10-10 · **refused**
 
 the base on train: 75 trades < 100. Qualified by 10Y +73.7R on 119; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: -; 2 backtests (0 from backfill cells), 0.0 h.
@@ -179,6 +177,8 @@ Check (base: +52.7R (+0.112R/tr, 471)):
 - e2 (sl_atr 5.0→4.0): train +89.4R (+0.106R/tr, 841), check +69.0R (+0.146R/tr, 471): 471 trades; check total +52.7→+69.0R, R/trade +0.112→+0.146
 - e3 (sl_atr 5.0→3.5): train +99.9R (+0.119R/tr, 841), check +82.9R (+0.176R/tr, 471): 471 trades; check total +52.7→+82.9R, R/trade +0.112→+0.176
 - e4 (sl_atr 5.0→3.0): train +124.1R (+0.147R/tr, 841), check +98.9R (+0.210R/tr, 471): 471 trades; check total +52.7→+98.9R, R/trade +0.112→+0.210 ← **the pick**
+
+Noise retest 2026-10-11 (supertrend_ema200_trend@v4): passes: gain +0.061R a trade; 0 of 100 shuffled paths at least as good (best +0.000), p 0.010 ≤ 0.02; 3868 backtests, 4.21 h.
 
 → **supertrend_ema200_trend@v4** (strategies/; the backfill, placebo, stress and the switch rule decide whether it trades).
 
