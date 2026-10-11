@@ -239,6 +239,10 @@ class Hub:
                 v = self.leases.pop(lid, None)
                 if v is not None:
                     self.msgs.append(("died", v["n"], v["tid"], str(why)[:300]))
+            for lid, why in req.get("returned") or []:                 # given back unfinished (the PC's Sleep)
+                v = self.leases.pop(lid, None)
+                if v is not None:
+                    self.msgs.append(("returned", v["n"], v["tid"], str(why)[:300]))
             tasks = []
             if code_ok:
                 for lid, v in self.leases.items():

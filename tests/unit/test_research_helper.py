@@ -159,3 +159,48 @@ def test_new_code_on_the_vps_the_pc_takes_nothing_then_checks_it_out_and_restart
     assert hub.capacity() == 0                                    # the VPS offers it nothing meanwhile
     h.slots.clear()
     assert h.step() is False and tree.asked == ["new1"] and h.exit_code == H.EXIT_NEW_CODE
+
+
+def test_sleep_runs_until_its_time_or_until_ended_and_excludes_full_power(tmp_path):
+    assert H.sleep_state(tmp_path, NOW) is None
+    rec = H.set_sleep(tmp_path, 2, now=NOW)
+    assert rec["until"] == (NOW + timedelta(hours=2)).isoformat(timespec="seconds") and rec["why"] == "sleep"
+    assert H.sleep_state(tmp_path, NOW + timedelta(hours=1)) and not H.sleep_state(tmp_path, NOW + timedelta(hours=2))
+    H.set_sleep(tmp_path, None, why="meditate", now=NOW)                    # no end: until it is ended
+    assert H.sleep_state(tmp_path, NOW + timedelta(days=30))["why"] == "meditate"
+    H.set_full(tmp_path, 3, NOW)                                             # the newer wins
+    assert H.sleep_state(tmp_path, NOW) is None and H.full_until(tmp_path, NOW)
+    H.set_sleep(tmp_path, 1, now=NOW)
+    assert H.full_until(tmp_path, NOW) is None and H.sleep_state(tmp_path, NOW)
+    H.set_sleep(tmp_path, on=False)
+    assert H.sleep_state(tmp_path, NOW) is None
+    assert H.Governor(4, 8).want(0, True, asleep=True) == (0, False, "sleep")
+    assert set(H.MODE_TEXT) == set(H.MODES)
+
+
+def test_the_pc_sleeps_alone_its_task_goes_back_to_the_vps_without_a_death(tmp_path):
+    s_, hub, ev = vps(tmp_path, [("u1", "evolver", 2.0)])
+    clock = Clock()
+    h = H.Helper(tmp_path, tmp_path / "data", HubLink(hub), executor=Held(), usual=2, most=4, code=dict(CODE),
+                 sampler=lambda: s(0), name="pc", clock=clock)
+    h.step()
+    s_.step(NOW)
+    h.step()                                                                 # takes u1; it keeps running (Held)
+    assert len(h.slots) == 1
+    H.set_sleep(tmp_path / "data", 1)
+    h.step()
+    assert h.mode == "sleep" and h.ex.stop.is_set()                          # the task is asked to save its place
+    assert h.link.calls[-1]["cores"] == 0 and h.link.calls[-1]["free"] == 0
+    assert hub.capacity() == 0
+    clock.t += H.SLEEP_GRACE_S
+    h.step()                                                                 # it didn't stop: given back unfinished
+    assert not h.slots and h.link.calls[-1]["returned"] and not h.returned
+    s_.step(NOW)
+    assert ev.back and ev.back[0][0] == "u1" and not s_.deaths              # requeued on the VPS, not a death
+    assert not any(sl.task for sl in s_.slots if sl.remote)
+    assert [sl.task.key for sl in s_.slots if not sl.remote and sl.task] == ["b1"]   # the VPS's core keeps working
+    st = H.read_state(tmp_path / "data")
+    assert st["mode"] == "sleep" and st["running"] == [] and st["sleep"]
+    H.set_sleep(tmp_path / "data", on=False)
+    h.step()
+    assert h.mode == "normal" and not h.ex.stop.is_set() and h.link.calls[-1]["free"] == 2

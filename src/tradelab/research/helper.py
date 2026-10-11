@@ -20,6 +20,12 @@ new tasks back (a backtest unit: function and arguments) and runs each in one of
   scripts/pc_load.py (data/helper/load.json; a container sees only Docker's VM), elsewhere from /proc.
 - **Full power** (owner, 2026-10-10): `tradelab research full --for 3h` (1-12 h) or the panel's button writes
   data/helper/full.json: until then the helper ignores the back-off and uses all its cores; the opposite of Sleep.
+- **Sleep** (owner, 2026-10-11; T-102): the PC panel's Sleep and meditation (zzz), or `tradelab research sleep`,
+  write data/helper/sleep.json (until a time, or until ended): the helper takes no new task, its running tasks save
+  their places and go back to the VPS (a task that doesn't stop within SLEEP_GRACE_S is given back unfinished:
+  `returned`, requeued there without counting a death), and its workers exit so the PC is free. Only the PC sleeps:
+  the VPS's research keeps its cores (its own pause is control/research.yaml). Sleep and Full power exclude each
+  other: setting one ends the other.
 - **What it shows**: data/helper/state.json (mode, cores, load, the link, the tasks it runs), read by the panel and
   `tradelab research full`; the VPS shows the helper in its status (`helper`) and its tasks as PC cores.
 """
@@ -52,6 +58,12 @@ HOST_LOAD_FRESH_S = 90         # data/helper/load.json older than this: measured
 FULL_HOURS = (1, 12)           # Full power lasts 1-12 h
 TREE_EVERY_S = 60              # a commit the helper can't fetch yet is tried again this often
 EXIT_NEW_CODE = 3              # the exit code for "new code checked out: start me again"
+SLEEP_GRACE_S = 40             # Sleep: a task that hasn't saved its place by then is given back unfinished
+SLEEP_MAX_H = 7 * 24           # a timed Sleep lasts at most a week (no end: until it is ended)
+# The helper's modes, the one list the panel, the VPS's status and the CLI share (data/helper/state.json `mode`):
+MODES = ("normal", "backoff", "full", "sleep", "stopping")
+MODE_TEXT = {"normal": "working", "backoff": "backed off", "full": "full power", "sleep": "asleep",
+             "stopping": "stopping"}
 
 
 def helper_dir(data: Path) -> Path:
@@ -74,12 +86,13 @@ def _write_json(p: Path, obj: dict) -> None:
 
 # ---------------- Full power ----------------
 def set_full(data: Path, hours: float | None, now: datetime | None = None) -> dict:
-    """Full power for `hours` (clamped to 1-12), or off (None / 0). Returns {until} (None = off)."""
+    """Full power for `hours` (clamped to 1-12), or off (None / 0). Returns {until} (None = off). Ends a Sleep."""
     now = now or datetime.now(UTC)
     p = helper_dir(data) / "full.json"
     if not hours:
         p.unlink(missing_ok=True)
         return {"until": None}
+    (helper_dir(data) / "sleep.json").unlink(missing_ok=True)          # the newer wins
     h = min(max(float(hours), FULL_HOURS[0]), FULL_HOURS[1])
     out = {"until": (now + timedelta(hours=h)).isoformat(timespec="seconds"), "set_at": now.isoformat(timespec="seconds")}
     _write_json(p, out)
@@ -94,6 +107,41 @@ def full_until(data: Path, now: datetime | None = None) -> datetime | None:
     except (KeyError, TypeError, ValueError):
         return None
     return until if until > (now or datetime.now(UTC)) else None
+
+
+# ---------------- Sleep (this PC only) ----------------
+def set_sleep(data: Path, hours: float | None = None, *, on: bool = True, why: str = "sleep",
+              now: datetime | None = None) -> dict | None:
+    """Put the helper to sleep for `hours` (None: until ended), or wake it (on=False). `why`: sleep | meditate.
+    Ends Full power. Returns the sleep record ({until, why, set_at}; None once awake)."""
+    now = now or datetime.now(UTC)
+    p = helper_dir(data) / "sleep.json"
+    if not on:
+        p.unlink(missing_ok=True)
+        return None
+    until = None
+    if hours:
+        h = min(max(float(hours), 1 / 60), SLEEP_MAX_H)
+        until = (now + timedelta(hours=h)).isoformat(timespec="seconds")
+    (helper_dir(data) / "full.json").unlink(missing_ok=True)           # the newer wins
+    out = {"until": until, "why": why if why in ("sleep", "meditate") else "sleep",
+           "set_at": now.isoformat(timespec="seconds")}
+    _write_json(p, out)
+    return out
+
+
+def sleep_state(data: Path, now: datetime | None = None) -> dict | None:
+    """The running Sleep ({until (None: until ended), why, set_at}), None while awake (or once its time is over)."""
+    rec = _read_json(helper_dir(data) / "sleep.json")
+    if not isinstance(rec, dict):
+        return None
+    if rec.get("until"):
+        try:
+            if datetime.fromisoformat(rec["until"]) <= (now or datetime.now(UTC)):
+                return None
+        except (TypeError, ValueError):
+            return None
+    return rec
 
 
 def read_state(data: Path) -> dict | None:
@@ -189,8 +237,10 @@ class Governor:
         if over:
             self.busy_at = t
 
-    def want(self, t: float, full: bool) -> tuple[int, bool, str]:
-        """(cores, new tasks allowed, mode: full | backoff | normal)."""
+    def want(self, t: float, full: bool, asleep: bool = False) -> tuple[int, bool, str]:
+        """(cores, new tasks allowed, mode: one of MODES)."""
+        if asleep:
+            return 0, False, "sleep"
         if full:
             return self.most, True, "full"
         if self.busy_at is not None and t - self.busy_at < QUIET_S:
@@ -263,6 +313,8 @@ class Helper:
         self.done: list = []
         self.refused: list = []
         self.died: list = []
+        self.returned: list = []                       # (lease, why): given back unfinished, requeued on the VPS
+        self.asleep_at: float | None = None            # when this Sleep began (SLEEP_GRACE_S counts from it)
         self.tid = 0
         self.vps: dict = {}                            # the VPS's last answer: code, root, data
         self.link_error: str | None = None
@@ -285,14 +337,18 @@ class Helper:
             except Exception as e:                                     # noqa: BLE001  a missing file never stops it
                 log.warning("helper load: %s", e)
         self._collect()
-        full = full_until(self.data, datetime.fromtimestamp(t, UTC)) is not None
-        self.cores, new_ok, self.mode = self.gov.want(t, full)
+        now = datetime.fromtimestamp(t, UTC)
+        full = full_until(self.data, now) is not None
+        asleep = sleep_state(self.data, now) is not None
+        self.cores, new_ok, self.mode = self.gov.want(t, full, asleep)
+        self._sleep(t, asleep)
         free = max(0, self.cores - len(self.slots)) if new_ok and not self.updating else 0
         req = {"name": self.name, "boot": self.boot, "code": self.code, "cores": self.cores, "free": free,
                "usual": self.gov.usual, "mode": self.mode, "load": self.last_load,
                "why": self.updating or ((self.last_load or {}).get("why") if self.mode == "backoff" else None),
                "running": {s["lease"]: s["progress"] for s in self.slots.values()},
-               "done": list(self.done), "refused": list(self.refused), "died": list(self.died)}
+               "done": list(self.done), "refused": list(self.refused), "died": list(self.died),
+               "returned": list(self.returned)}
         try:
             out = self.link.call("/helper/sync", req)
         except remote.LinkError as e:
@@ -305,14 +361,15 @@ class Helper:
         self.link_error, self.synced_at = None, datetime.fromtimestamp(t, UTC).isoformat(timespec="seconds")
         self.done, self.refused, self.died = self.done[len(req["done"]):], self.refused[len(req["refused"]):], \
             self.died[len(req["died"]):]
+        self.returned = self.returned[len(req["returned"]):]
         self.vps = {k: out.get(k) for k in ("code", "root", "data")}
         for lid in out.get("stop") or []:                              # requeued on the VPS meanwhile: dropped here
             for n, s in list(self.slots.items()):
                 if s["lease"] == lid:
                     self.ex.restart(n)
                     del self.slots[n]
-        if out.get("cancel"):
-            self.ex.cancel()                                           # the VPS sleeps: each task saves its place
+        if out.get("cancel") or self.asleep_at is not None:
+            self.ex.cancel()                                           # the VPS or this PC sleeps: places saved
         else:
             self.ex.resume()
         for task in out.get("tasks") or []:
@@ -322,6 +379,36 @@ class Helper:
         self._end_idle()
         self._write_state()
         return True
+
+    def _sleep(self, t: float, asleep: bool) -> None:
+        """This PC's Sleep: every task saves its place (ex.cancel; its result goes back as `done`, cancelled); one
+        still running after SLEEP_GRACE_S is given back unfinished. Awake again: the workers may resume."""
+        if not asleep:
+            if self.asleep_at is not None:
+                self.asleep_at = None
+                self.ex.resume()
+            return
+        if self.asleep_at is None:
+            self.asleep_at = t
+            self.ex.cancel()
+            log.info("helper: asleep (this PC's Sleep): %d task(s) save their places and go back", len(self.slots))
+        elif t - self.asleep_at >= SLEEP_GRACE_S:
+            for n in list(self.slots):
+                self.give_back(n, "the PC helper went to sleep before the task saved its place")
+
+    def give_back(self, n: int, why: str) -> None:
+        """Worker n's task goes back to the VPS unfinished (`returned`: requeued there, not a death) and the worker
+        process is killed at once, its memory freed."""
+        s = self.slots.pop(n, None)
+        if s is None:
+            return
+        self.returned.append((s["lease"], why))
+        kill = getattr(self.ex, "kill", None)
+        if kill is not None:
+            kill(n)
+        else:
+            self.ex.end(n)
+        self.started.discard(n)
 
     def _code(self, vps: dict, t: float) -> bool:
         """Follow the VPS's commit: src/ differs -> take nothing, check it out once idle and exit (new code); only
@@ -409,6 +496,7 @@ class Helper:
                 "at": datetime.now(UTC).isoformat(timespec="seconds"), "name": self.name, "mode": self.mode,
                 "cores": self.cores, "usual": self.gov.usual, "most": self.gov.most,
                 "full_until": full.isoformat(timespec="seconds") if full else None, "load": self.last_load,
+                "sleep": sleep_state(self.data),
                 "link": {"ok": self.link_error is None, "error": self.link_error, "synced_at": self.synced_at,
                          "vps_commit": (self.vps.get("code") or {}).get("commit")},
                 "code": self.code.get("commit"), "updating": self.updating,
@@ -428,7 +516,8 @@ class Helper:
         try:                                                           # the results and saved places travel now
             self.link.call("/helper/sync", {"name": self.name, "boot": self.boot, "code": self.code, "cores": 0,
                                              "free": 0, "usual": self.gov.usual, "mode": "stopping", "running": {},
-                                             "done": self.done, "refused": self.refused, "died": self.died})
+                                             "done": self.done, "refused": self.refused, "died": self.died,
+                                             "returned": self.returned})
         except remote.LinkError as e:
             log.warning("helper: the last results didn't reach the VPS (their leases run out there): %s", e)
         self.ex.close()

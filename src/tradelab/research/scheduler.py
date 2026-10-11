@@ -149,6 +149,13 @@ class Processes:
         if p is not None and p.is_alive():
             inbox.put(None)
 
+    def kill(self, i: int) -> None:
+        """Core i's worker is killed now, mid-task, and forgotten (the PC helper gives its task back)."""
+        p, _ = self.procs.pop(i, (None, None))
+        if p is not None and p.is_alive():
+            p.terminate()
+            p.join(5)
+
     def restart(self, i: int) -> None:
         """A worker that died, or one killed for a task that didn't stop: a fresh process on that core."""
         p = self.procs.get(i, (None,))[0]
@@ -205,6 +212,9 @@ class Inline:
         pass
 
     def end(self, i: int) -> None:
+        pass
+
+    def kill(self, i: int) -> None:
         pass
 
     def poll(self, wait: float = 0.0) -> list:
@@ -387,6 +397,9 @@ class Scheduler:
             return True
         if kind == "died":                                     # the helper's worker died, or the helper restarted
             self._died(slot, msg[3])
+            return True
+        if kind == "returned":                                 # the helper gave it back unfinished (its Sleep)
+            self._requeue(slot, f"the PC helper gave it back: {msg[3]}")
             return True
         task, secs = slot.task, float(msg[4])
         status, value = pickle.loads(msg[3])
