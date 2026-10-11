@@ -99,6 +99,16 @@ def create_app(root: Path | None = None, data: Path | None = None, token: str | 
 
 
 def serve(host: str, port: int) -> int:
+    """The service: like the panel, it exits on new src/ from main and Docker starts it on the new code (else a new
+    call, e.g. `pull_now`, stays unknown here until someone restarts it)."""
+    import threading
+
     import uvicorn
-    uvicorn.run(create_app(), host=host, port=port, proxy_headers=False, log_level="info")
+
+    from .codeversion import CodeWatch, stop_on_new_code
+    from .paths import data_dir, repo_root
+    server = uvicorn.Server(uvicorn.Config(create_app(), host=host, port=port, proxy_headers=False, log_level="info"))
+    watch = CodeWatch(repo_root(), data_dir(), "lab-api")
+    threading.Thread(target=stop_on_new_code, args=(server, watch), name="code-watch", daemon=True).start()
+    server.run()
     return 0

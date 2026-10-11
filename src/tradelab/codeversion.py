@@ -21,7 +21,7 @@ from pathlib import Path
 
 log = logging.getLogger("tradelab.code")
 UTC = timezone.utc
-WORKERS = ("lab-sync", "research", "analyzer", "dashboard")
+WORKERS = ("lab-sync", "research", "analyzer", "dashboard", "lab-api")
 
 
 def _rev(root: Path, spec: str) -> str:
