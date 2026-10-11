@@ -110,14 +110,17 @@ Uptime counts: a bar the Trader never evaluated (offline, no data) is a `NOT_EVA
 | Stack | Service | Job |
 |---|---|---|
 | Trader (the `trader` service of `docker-compose.yml`) | `trader` (~210 MB, code baked in) | Broker connection, trading (L1–L4), journal in the `trader_data` volume, the API ([API.md](API.md)) |
-| Lab (`docker-compose.yml`) | `db` | PostgreSQL 16: every Trader's full history |
+| Lab (`docker-compose.yml`, on the VPS) | `db` | PostgreSQL 16: every Trader's full history |
 | | `lab-sync` | Trader status every minute, collect every 4 h, settings push, the GitHub link |
 | | `research` | Research mode and backfill (low CPU priority, [RESEARCH.md](RESEARCH.md)) |
-| | `dashboard` | The web panel on `localhost:7777` |
+| | `lab-api` | The panel's door to the Lab (Tailscale only, `LAB_TOKEN`; [VPS.md](VPS.md)) |
+| | `harvester` | The free research agents (WebHarvester, [FREE_RESEARCH.md](FREE_RESEARCH.md)) |
+| PC (`COMPOSE_PROFILES=panel,helper`) | `dashboard` | The web panel on `localhost:7777`, reading the VPS through the `lab-api` |
+| | `helper` | The PC helper: lends the PC's cores to the VPS's research ([VPS.md → The PC helps](VPS.md#the-pc-helps-phase-2)) |
 | | `analyzer` | `tradelab analyze worker`: BRIEF every 4 h, all of `results/` at 22:15 UTC; the evolver joins later <!-- NOTE Part 3: the service runs now --> |
 | | `autoheal` | Restarts unhealthy containers |
 
-**Sleep and hibernation** (the PC *will* sleep mid-trade):
+**Sleep and hibernation** (a machine running the Trader can stop mid-trade: the VPS restarting, or the PC's emergency Trader asleep):
 1. Every position carries a **server-side stop-loss**.
 2. `restart: unless-stopped` + autoheal + Docker Desktop autostart.
 3. **Wake detection** (built): a wall-clock jump over `system.gap_detect_s`, a lost broker connection, or the time the Trader was down (since its last heartbeat) is a `GAP` event, kept in the Trader's store. Entries then wait (`GAP_RECOVERY`) until a poll has reconciled positions and deals **per position** (trades closed during a gap become `OFFLINE_SL/TP`). The position manager runs `manage()` on every bar since the last one it managed, so an overdue flatten, time exit or trailing stop happens on the first bar after waking. A signal older than `system.stale_signal_bars` is recorded as `STALE`, **never executed**; minutes the loop missed are a `NOT_EVALUATED` event.

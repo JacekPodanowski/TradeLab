@@ -1,9 +1,8 @@
 """The Trader updates itself (owner, 2026-10-06): an hour after each Manager run, new code on `main` reaches it.
 
 The Lab pulls `main` within minutes and its workers restart on new code by themselves, but the Trader runs from a
-built image: before this, a Trader fix waited for someone to rebuild it by hand (T-53 waited a day). Windows Task
-Scheduler runs this script every hour at :07 (local time shifts with daylight saving, so the script itself picks the
-hours): it acts only at 00:07, 01:07, 03:07, 17:07 and 18:07 UTC, an hour after the routine runs (the Inventor 00:00 and 17:00,
+built image: before this, a Trader fix waited for someone to rebuild it by hand (T-53 waited a day). **It runs on the
+VPS** (owner, 2026-10-11: the Trader lives there), from cron every hour at :07 (the script itself picks the hours): it acts only at 00:07, 01:07, 03:07, 17:07 and 18:07 UTC, an hour after the routine runs (the Inventor 00:00 and 17:00,
 the Developer 02:00, the Manager 16:00 and 23:00 UTC), so the Trader restarts at most 5 times a day and only after a routine pushed.
 
     .venv\\Scripts\\python scripts/trader_autodeploy.py            the scheduled run (does nothing outside its hours)
@@ -18,8 +17,9 @@ Different → only when the Trader is idle (online, no open position, no pending
 recreate the container: the Trader is the `trader` service of the Lab's docker-compose.yml on the VPS and the PC alike
 (`docker compose up -d --no-build trader`; the separate deploy/trader stack is gone since 2026-10-10).
 Busy → it waits for the next slot. Strategies and control/ never need this: the Lab sends them as the bundle. Every
-run is one line in data/trader_autodeploy.log. Docker must be running. On the VPS cron runs it hourly at :07
-(docs/VPS.md).
+run is one line in data/trader_autodeploy.log. Docker must be running. Anywhere but the VPS (LAB_MODE=vps) it
+refuses: on the PC it would start a second Trader on the same broker login; `--pc` overrides it for the PC's
+emergency Trader only (docs/DOCKER.md). The PC's old Windows task "TradeLab Trader autodeploy" stays disabled.
 """
 from __future__ import annotations
 
@@ -155,7 +155,12 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="Rebuild and restart the Trader when main changed its code.")
     ap.add_argument("--now", action="store_true", help="check now, whatever the hour")
     ap.add_argument("--dry-run", action="store_true", help="say what it would do, change nothing")
+    ap.add_argument("--pc", action="store_true", help="run on a machine that isn't the VPS (the PC's emergency Trader)")
     a = ap.parse_args(argv)
+    if lab_mode() != "vps" and not a.pc:
+        print("trader_autodeploy runs on the VPS (LAB_MODE=vps), where the Trader lives; here it would start a second "
+              "Trader. --pc only for the PC's emergency Trader (docs/DOCKER.md).")
+        return 2
     if not (a.now or a.dry_run or due(datetime.now(timezone.utc))):
         return 0
     try:

@@ -211,7 +211,7 @@ backfill:
   3 deaths (`MAX_DEATHS`) the task is recorded as an error ("too big for LAB_RAM_MB") and its lane moves on.
 - **New code on `main`**: every task saves its place, the service exits, Docker starts it on the new code.
 - **A crashed service** (any of the Lab's containers): `scripts/lab_watchdog.py` starts it again within 5 minutes
-  (Windows task "TradeLab Lab watchdog", [DOCKER.md](DOCKER.md)).
+  (cron on the VPS, [DOCKER.md](DOCKER.md)).
 - **A broken `control/bot.yaml`** (a merge in progress): the workers keep its last good settings (`tradelab/botcfg.py`).
 - **A shell** (`tradelab research job`, `tradelab research backfill`, the evolver and Formationer commands) runs the
   same code in one process (`jobs.step`, `Backfill.run_batch`, `Evolver.step`, `formations.step`), side by side

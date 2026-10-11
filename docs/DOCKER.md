@@ -134,26 +134,26 @@ An hour after each routine run (00:07, 01:07, 03:07, 17:07, 18:07 UTC; the Inven
 since its image was built (the image's `tradelab.code` label). If so, and the Trader holds no
 position and no pending order, it builds the image from a clean checkout of `main` (`data/trader-build`, never the
 working copy) and recreates the container; busy = it waits for the next slot. Strategies and `control/` don't need
-it: the Lab sends them as the bundle. Windows Task Scheduler runs it every hour at :07 (task "TradeLab Trader
-autodeploy"); the script itself picks the UTC hours, so daylight saving and a late start after sleep do no harm.
+it: the Lab sends them as the bundle. **On the VPS** cron runs it every hour at :07 (docs/VPS.md); the script itself
+picks the UTC hours. Anywhere else it refuses (it would start a second Trader); the PC's old Windows task "TradeLab
+Trader autodeploy" is disabled.
 Each run is a line in `data/trader_autodeploy.log`.
 
 ```
-.venv\Scripts\python scripts/trader_autodeploy.py --dry-run     what it would do now
-.venv\Scripts\python scripts/trader_autodeploy.py --now         check and deploy now (still only when idle)
-Get-ScheduledTask -TaskName "TradeLab Trader autodeploy" | Get-ScheduledTaskInfo      (PowerShell) its next run
+python3 scripts/trader_autodeploy.py --dry-run     (on the VPS) what it would do now
+python3 scripts/trader_autodeploy.py --now         (on the VPS) check and deploy now (still only when idle)
 ```
 
 # A crashed Lab service starts again
 
 `restart: unless-stopped` gives up after a crash loop, and stops retrying while Docker Desktop is paused (2026-10-06:
-lab-sync was down 3 hours). Windows Task Scheduler runs `scripts/lab_watchdog.py` every 5 minutes (task "TradeLab Lab
-watchdog"; on the VPS, cron: [VPS.md](VPS.md)): a TradeLab container that exited **with an error** is started again; one you stopped yourself (exit 0,
+lab-sync was down 3 hours). On the VPS cron runs `scripts/lab_watchdog.py` every 5 minutes ([VPS.md](VPS.md); the PC's
+old Windows task is disabled): a TradeLab container that exited **with an error** is started again; one you stopped yourself (exit 0,
 137, 143) is left alone. Each restart is a line in `data/lab_watchdog.log`. A broken `control/bot.yaml` no longer
 crashes the workers: they keep its last good settings (`tradelab/botcfg.py`).
 
 ```
-.venv\Scripts\python scripts/lab_watchdog.py --dry-run     what it would start now
+python3 scripts/lab_watchdog.py --dry-run     (on the VPS) what it would start now
 ```
 
 # Restart the Trader

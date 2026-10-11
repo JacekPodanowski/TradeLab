@@ -2,8 +2,8 @@
 
 Docker's `restart: unless-stopped` restarts a crashing container, but it gives up after a crash loop and doesn't
 pick up again after Docker Desktop was paused: on 2026-10-06 lab-sync crashed 33 times on a broken
-control/bot.yaml, then stayed down for 3 hours. Windows Task Scheduler runs this every 5 minutes (task "TradeLab
-Lab watchdog"): every TradeLab container (the Lab's compose project, the Trader included) that has exited **with an
+control/bot.yaml, then stayed down for 3 hours. **On the VPS** cron runs this every 5 minutes (docs/VPS.md; the PC's
+old Windows task "TradeLab Lab watchdog" is disabled: the PC runs only the panel and the helper): every TradeLab container (the Lab's compose project, the Trader included) that has exited **with an
 error** is started again with `docker compose up -d <service>`. A container you stopped yourself (`docker stop`,
 `docker compose stop`: exit code 0, 137 or 143) is left alone, and nothing happens while Docker Desktop is paused or
 stopped. Each restart is a line in data/lab_watchdog.log.

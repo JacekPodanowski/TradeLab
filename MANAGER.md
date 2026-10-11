@@ -135,9 +135,12 @@ being off. Check, in this order:
 - **The harvester** (`results/HARVESTER.md`): an agent running or idle by design, no topic failing again and again.
 - **Checks you asked for** (`results/ops/<id>.md`): read the answers.
 
-**Broken** → a small fix you can make now, or a small task in a TODO.md Haiku slot: what to look at and what
-counts as fixed. A Haiku session can ask the VPS with an ops file (`control/ops/<id>.yaml`: tests, status, a
-container's log, disk, `docker compose ps`; docs/VPS.md → Checks from the cloud) or with `ssh vps1`. Write it in the
+**Broken** → look and fix it in this run: **CLAUDE.md → Managing the VPS** is the toolbox. `tradelab ops ask
+<kind> --wait` from here: `logs service=<s>`, `stats`, `git_status` (a stale lock stops publishing), `bundle`,
+`compose_ps`; then the fix: the cause in code (pushed to `main`, the VPS runs it within 5 minutes), `restart
+service=<s>` for a stuck service (once an hour; never the Trader with positions), `research_sleep for=… reason=…`
+when research itself does harm (disk filling). Only what no ops kind does becomes a small task in a TODO.md Haiku
+slot (a session on the PC with `ssh vps1`): what to look at and what counts as fixed. Write it in the
 run note and in review.md's `lab:` line (End of every run, 2). Whether the PC's helper is on is never an item.
 
 ## Task 2 · Read the results, archive what failed

@@ -146,6 +146,8 @@ set by PLAN.md (its Directions, numbered 1 to 8, or the next part of a direction
 Like the Manager's start (MANAGER.md 0.1 to 0.3): get `main` (`git fetch origin main && git checkout -B main
 origin/main`), and set up the tools (`python3.12 -m venv .venv && .venv/bin/pip install -q -e ".[test]"`). The Lab runs 24/7
 on the VPS (docs/VPS.md): there is no "online / offline" to check; its health is the Manager's (MANAGER.md Task 1).
+When your work needs a look at the running Lab (a job's log, its memory, whether it pulled your commit): `tradelab ops
+ask logs service=research lines=80 --wait`, `stats`, `git_status` (CLAUDE.md → Managing the VPS).
 Read PLAN.md, and
 **PLAN.md → For the Inventor** (what the Manager handed you). Don't touch a TODO.md slot marked `· WORKING`.
 

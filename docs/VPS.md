@@ -310,11 +310,27 @@ breaks a rule gets a `refused` answer saying why.
 | `du` | none | `du -sh data/*` |
 | `logs` | `service: research`, `lines: 50` (1-500; the services of docker-compose.yml) | `docker compose logs --tail <lines> <service>` |
 | `compose_ps` | none | `docker compose ps -a` |
+| `stats` | none | `docker stats --no-stream`: CPU, memory, PIDs per container |
+| `restart` | `service: analyzer` (analyzer, autoheal, db, harvester, lab-api, lab-sync, research, trader) | `docker compose restart <service>`, at most once an hour per service (`data/ops/restarts.json`); `trader` only while lab-sync's fresh status shows it flat (no position, no order), else refused |
+| `research_sleep` | `for: 2h` (1 min to 24 h), `reason: …` | the VPS's own research pause in `control/research.yaml`, committed with the reason and the ops id |
+| `research_wake` | `reason: …` (optional) | ends it: research follows its schedule again |
+| `git_status` | none | the VPS checkout: branch, ahead / behind `origin/main` (as of the last fetch), the last fetch, the newest commits, changed tracked files, lock files and their age (a lock over 5 min = problem) |
+| `env_keys` | none | the key names in `.env` and `.env.vps`, each `set` or `empty`: never a value |
+| `bundle` | none | the Lab's settings bundle hash against the one the Trader applied (and any pending) |
 
-The first four run in the `research` service (a thread of its own); `logs` and `compose_ps` need Docker, so cron runs
-them: add `*/2 * * * * cd /opt/tradelab/TradeLab && python3 scripts/lab_ops.py >/dev/null 2>&1` to the VPS crontab
-(move, step 6). Only `LAB_MODE=vps` runs ops files. An answer keeps the last 300 lines and hides values after words
-like token, secret, password. **`results/HEALTH.md`** gains a `## LAB` block: the disk (data/ against `LAB_DISK_GB`),
+The container kinds (pytest, research_status, trader_status, du, research_sleep, research_wake, bundle) run in the
+`research` service (a thread of its own); the host kinds (logs, compose_ps, stats, restart, git_status, env_keys)
+need Docker, git or the host's `.env`, so cron runs them: add `*/2 * * * * cd /opt/tradelab/TradeLab && python3
+scripts/lab_ops.py >/dev/null 2>&1` to the VPS crontab (move, step 6). Only `LAB_MODE=vps` runs ops files. An answer
+keeps the last 300 lines, hides values after words like token, secret, password, and hides the account number and
+money amounts (account, login, equity, balance, margin, profit: CLAUDE.md → Never).
+
+**Asking from anywhere:** `tradelab ops ask <kind> [key=value ...] [--note "…"] --wait` validates the request with
+these same rules, writes `control/ops/<kind>-<time>.yaml`, commits only that file, pushes it to `main` and, with
+`--wait`, fetches `main` every minute until `results/ops/<id>.md` answers this content (25 minutes at most), then
+prints it (exit 0 OK, 2 a problem or refused, 3 no answer yet: `tradelab ops show <id>` later). `tradelab ops clean`
+deletes the answered requests and their answers in one commit (`src/tradelab/opsask.py`; how the routines use it:
+CLAUDE.md → Managing the VPS). **`results/HEALTH.md`** gains a `## LAB` block: the disk (data/ against `LAB_DISK_GB`),
 the workers and their limits, and each container's state and restart count (`scripts/lab_watchdog.py` writes
 `data/lab/containers.json` every 5 minutes). Example: `control/ops/gitsync-tests.yaml` with `kind: pytest` and
 `path: tests/unit/test_gitsync.py`.

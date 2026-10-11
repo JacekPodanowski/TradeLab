@@ -13,28 +13,28 @@ Status: **Phase 1 built; the Trader trades the strategies on the demo**, live tr
 
 | | **Trader** | **Lab** |
 |---|---|---|
-| What it is | **The deployable trading bot.** Small and fast; it trades 24/7 | **The powerful local unit** (this PC). Analysis, research, backfill, new strategies |
-| Where it runs | This PC during development; **any VPS** later | This PC |
+| What it is | **The deployable trading bot.** Small and fast; it trades 24/7 | **The research unit** (the VPS, 24/7). Analysis, research, backfill, new strategies; the owner's PC lends its cores (the PC helper) |
+| Where it runs | **The VPS** (`vps1`); the PC only as a manual emergency Trader | **The VPS**; the PC runs the web panel (reading the VPS through the `lab-api`) and the helper ([VPS.md](docs/VPS.md)) |
 | What it keeps | Only the trades the Lab hasn't collected yet (SQLite) | The **full history** of every Trader (PostgreSQL), price history, results |
-| What it does | Connects to the broker, trades, records every decision, order and deal, obeys the settings the Lab sends | Collects the Trader's trades every 4 h, analyses, evolves, **backfills** every strategy on the past 1 / 3 / 5 / 10 years, runs the web panel, talks to the AI through git |
+| What it does | Connects to the broker, trades, records every decision, order and deal, obeys the settings the Lab sends | Collects the Trader's trades every 4 h, analyses, evolves, **backfills** every strategy on the past 1 / 3 / 5 / 10 years, serves the panel's `lab-api`, talks to the AI through git (and answers their ops files: CLAUDE.md → Managing the VPS) |
 | Talks to the other | Never starts a connection; it only answers ([API.md](docs/API.md)) | Checks the Trader every minute, pulls its trades, pushes its settings, and **takes over trading** when the VPS is down |
-| Docker | the `trader` service of `docker-compose.yml` (one container, ~210 MB, code baked in) | the other services of `docker-compose.yml` (`db`, `lab-sync`, `research`, `dashboard`, `autoheal`) |
+| Docker | the `trader` service of `docker-compose.yml` (one container, ~210 MB, code baked in) | on the VPS `db`, `lab-sync`, `research`, `analyzer`, `lab-api`, `harvester`, `autoheal`; on the PC `dashboard` and `helper` |
 
 ## The research loop
 
 ```
-          ┌──────────── TRADER (24/7: this PC now, a VPS later) ────────────┐
+          ┌──────────── TRADER (24/7 on the VPS) ───────────────────────────┐
  BROKER ◄─┤  strategies ─► signals ─► orders   (settings from the Lab)       │
   demo    │  records every decision, order, deal ─► small journal (SQLite)   │
           └──────────────▲──────────────────────────────┬────────────────────┘
        settings bundle   │ PUT /bundle     GET /export  │ every 4 h, then ACK → the Trader deletes it
                          │ (on change)     GET /status  │ every minute (offline → alert, takeover)
           ┌──────────────┴──────────────────────────────▼────────────────────┐
-          │  LAB (this PC)            JOURNAL (PostgreSQL: full history)      │
+          │  LAB (the VPS, 24/7)      JOURNAL (PostgreSQL: full history)      │
           │   ANALYZER (clean → metrics → findings → reports/charts)          │
           │   EVOLVER (the climb: step-by-step versions, promote / retire)    │
           │   RESEARCH (on by default): backfill 1Y/3Y/5Y/10Y, research jobs  │
-          │   web panel :7777                                                 │
+          │   lab-api ─► the web panel on the owner's PC; + the PC's cores    │
           └──────────────────────────────┬────────────────────────────────────┘
                    git push results/  ▲  │  pull decisions (control/, strategies/)
                                       │  ▼
@@ -125,7 +125,7 @@ docker compose exec lab-sync tradelab validate               # the strategy libr
 | Purpose | Automated **research** platform; the AI Manager is the analyst |
 | AI team | One central AI **Manager** (Opus, effort medium) reads and decides. It calls a **research subagent** (Sonnet, effort medium) for reading, so long papers stay out of its context and cost fewer tokens. The **Formationer** is a Python tool, not an agent. ([AI_TEAM.md](docs/AI_TEAM.md)) |
 | Language / runtime | Python 3.13, Docker Compose |
-| Trader and Lab | Two stacks from one repo. The **Trader** is the deployable trading bot (this PC now, a VPS later) and keeps only uncollected trades; the **Lab** is the powerful local unit with the full history, analysis, research and backfill. The Lab always starts the connection |
+| Trader and Lab | Two stacks from one repo. The **Trader** is the deployable trading bot (24/7 on the VPS) and keeps only uncollected trades; the **Lab** (the VPS too, since 2026-10-11) holds the full history, analysis, research and backfill; the owner's PC runs the panel and lends its cores (the PC helper). The Lab always starts the connection |
 | Research | On by default in the Lab, paused by hand for a set time; backfill of every strategy on 1Y, then 3Y; 5Y and 10Y only for promising ones; cells side by side; a new cost model reruns the grid |
 | Brokers | One adapter per broker. Main IC Markets, backup Pepperstone, both through the cTrader Open API (JSON over WebSocket). MT5 was dropped: its Docker image needed Windows emulation (Wine) and was about 2 GB |
 | Repo | Private GitHub repo = the shared workspace for the Lab, the Manager and you (the Trader needs no repo) |

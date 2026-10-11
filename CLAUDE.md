@@ -2,14 +2,14 @@
 
 TradeLab exists to **make profit**: it finds the trading strategies that make the most money after costs, proves them on our own data, and trades them (on a demo account until the owner decides on real money). The app is the tool for that, never the goal. **Phase 4 target (owner, 2026-10-09): 10 proven profitable strategies before the owner decides on live real money.** The owner (Jacek) sets direction and approves big steps. **Python does the work; agents decide and build.** This file is for every agent working in the repo: the rules, how the work is done, and where things are.
 
-**Names:** the **Trader** is the small, deployable trading bot (24/7, this PC now, a VPS later). The **Lab** is the local PC: history, analysis, research, backfill. Use these names everywhere.
+**Names:** the **Trader** is the small, deployable trading bot (24/7 on the VPS). The **Lab** is the VPS too (since 2026-10-11): history, analysis, research, backfill, 24/7. The owner's **PC** only helps: its panel (reading the VPS through the lab-api) and the **PC helper** lending its cores. Use these names everywhere; how to look after the VPS: [Managing the VPS](#managing-the-vps).
 
 **Who works here:**
 - **The Manager** (Sonnet, a claude.ai routine at 16:00 and 23:00 UTC, 18:00 and 01:00 Polish time): keeps the app healthy and the research flowing: the owner's findings, health, the free agents' research turned into formations and strategies, what the Lab archived and switched, the knowledge tests, up to 3 Haiku / Sonnet tasks of TODO.md. It decides the everyday cases itself. **[MANAGER.md](MANAGER.md)**.
 - **The Inventor** (Opus, a claude.ai routine at 00:00 and 17:00 UTC, 02:00 and 19:00 Polish time; owner, 2026-10-06): invents strategies nobody publishes, from our own data and tools, and develops the app as far as its inventions need. **[INVENTOR.md](INVENTOR.md)**; its plan: [PLAN.md](PLAN.md). Neither does the other's work: they hand over through PLAN.md (For the Inventor, For the Manager). The Manager decides the everyday cases itself and hands the Inventor only three kinds (MANAGER.md).
 - **The Developer** (Opus, a claude.ai routine at 02:00 UTC, 04:00 Polish time, on the nights the owner switches it on; owner, 2026-10-09): the Inventor's dedicated builder: takes the top task the Inventor marked in PLAN.md → For the Developer (none: a sensible Opus build from TODO.md or PLAN.md; nothing fits: skips the run), finishes it and tests that it works. **[DEVELOPER.md](DEVELOPER.md)**. How the three fit together: [docs/AI_TEAM.md](docs/AI_TEAM.md).
 - **Sessions with the owner:** do the owner's task.
-- **Checks on the running Lab** (a test in its container, `research status`, `trader status`, a container's logs, the size of `data/`, `docker compose ps`): an **ops file**, `control/ops/<id>.yaml` pushed to `main`; the VPS Lab runs it and answers in `results/ops/<id>.md` (docs/VPS.md → Checks from the cloud; no PC needed, never arbitrary shell). What an ops file cannot do (a real run of a new tool, a restart): a small task in a TODO.md Haiku slot, run by a session on the owner's PC, which reaches the VPS Lab with `ssh vps1` (the Local agent slot is gone since 2026-10-11: the Lab runs on the VPS).
+- **Checks on the running Lab** (a test in its container, `research status`, `trader status`, a container's logs, CPU / memory, the size of `data/`, `docker compose ps`, the VPS checkout) and the routine fixes (a restart, the VPS's research pause): an **ops file**, `tradelab ops ask <kind> --wait` ([Managing the VPS](#managing-the-vps); docs/VPS.md → Checks from the cloud; no PC needed, never arbitrary shell). What an ops file cannot do (a real run of a new tool, a restart): a small task in a TODO.md Haiku slot, run by a session on the owner's PC, which reaches the VPS Lab with `ssh vps1` (the Local agent slot is gone since 2026-10-11: the Lab runs on the VPS).
 - **Cloud sessions** (claude.ai/code): code on a branch, merged into `main` when done (Rules of work 9).
 - **The free research agents** (the WebHarvester) run on the Lab by themselves; agents only give them topics (task B). They see only `WebHarvester/brief/`, copies the Lab writes from `research/brief/` (the format, generic examples) plus failed.md, our costs and the engine's vocabulary: never our results or strategies.
 
@@ -32,7 +32,7 @@ TradeLab exists to **make profit**: it finds the trading strategies that make th
 4. **Name every task by what it does** (owner, 2026-10-02): a plain title of at most about 8 words ("Rebuild the Trader for the reconnect fix"), used first everywhere: TODO.md headings `#### Title (T-nn)`, History lines, status lines and **every report to the owner**. The id is only a tag in brackets after the title; never report a task by its id alone ("T-45 done" tells the owner nothing).
 5. **Status lives in TODO.md**, under each slot: mark your slot `### <Model> N · WORKING` with one `Status:` line under it and keep it current; read the other slots' Status lines to see who does what. You may edit a file another agent is working on rather than wait: leave `# NOTE <slot>: changed X for Y` at the change and a `Touched <file>: <what>` line under your Status. When you finish, remove the mark and those lines (`· STOPPED` with what's left if you stop unfinished).
 
-6. **Want to see the running VPS Lab?** Read `results/HEALTH.md` (disk, workers, container restarts) and `results/LAB.md` first; for more write an ops file (Who works here, Checks): `kind: pytest | research_status | trader_status | logs | du | compose_ps`, one answer per file content, in about 15 minutes.
+6. **Want to see the running VPS Lab?** Read `results/HEALTH.md` (disk, workers, container restarts) and `results/LAB.md` first; for more, `tradelab ops ask <kind> --wait` ([Managing the VPS](#managing-the-vps)), one answer per file content, in about 15 minutes.
 
 ## How the work is done
 
@@ -105,6 +105,46 @@ Our Python tools (bar cache, strategy engine, indicators, validator, backfill, r
 
 Every change: tests with the code (Rules of work 10), the one doc it belongs to, the task to TODO.md's History (one line), then commit (and push to `main` where you may). A change the Trader runs (`broker/ execution/ node/ market/ strategy/`) reaches it by itself an hour after it lands on `main` (01:07, 07:07, 13:07, 19:07 UTC, when the Trader is idle: [DOCKER.md](docs/DOCKER.md#the-trader-updates-itself)); add a small Haiku check task only for what must be checked live afterwards.
 
+## Managing the VPS
+
+**What runs where** (owner, 2026-10-11): the **VPS** (`vps1`, repo `/opt/tradelab/TradeLab`, `LAB_MODE=vps`) runs the
+Lab and the Trader 24/7: `research`, `analyzer`, `lab-sync` (pulls `main` every 5 min, publishes `results/`),
+`lab-api` (the panel's door, Tailscale only), `trader`, `harvester`, `db`, `autoheal`; cron runs `scripts/lab_ops.py`
+(ops files) and `scripts/lab_watchdog.py`. The **PC** runs only `dashboard` (the panel, reading the VPS) and `helper`
+(its cores, research/helper.py); its `data/` is not the Lab's. Code reaches the VPS by `main` alone.
+
+**The tools, from anywhere** (a routine in the cloud has no ssh and no Docker; everything goes through `main`):
+`tradelab ops ask <kind> [key=value ...] [--note "..."] --wait` writes `control/ops/<id>.yaml`, pushes it, and prints
+`results/ops/<id>.md` once the VPS answers (about 15 min; exit 0 OK, 2 problem or refused, 3 not yet: `tradelab ops
+show <id>`); `tradelab ops clean` removes the answered files. Every kind is allowlisted and flat-validated, never shell
+(docs/VPS.md → Checks from the cloud):
+
+| Kind | For |
+|---|---|
+| `research_status`, `trader_status` | what the research cores run; the Trader's mode, positions, journal (account and money hidden) |
+| `stats` · `compose_ps` · `du` | CPU / memory per container · which containers run, restarts · the size of `data/` |
+| `logs service=<s> lines=<n>` | a service's last lines (≤ 500): the first look at an error |
+| `git_status` | the VPS checkout: branch, ahead / behind, last pull, changed files, **stale lock files** (the cause when results stop publishing) |
+| `bundle` | the Trader's loaded settings hash against the Lab's (different: lab-sync pushes within minutes) |
+| `env_keys` | the names in the VPS's `.env` / `.env.vps`, set or empty, **never a value** (is a setting missing?) |
+| `pytest path=tests/...` | a test in the Lab's container |
+| `restart service=<s>` | a stuck or crash-looping Lab service; once an hour each; **never `trader` while it holds positions** or its status is stale (refused) |
+| `research_sleep for=2h reason="..."` · `research_wake` | the VPS's own research pause (disk full, a bad run looping); always with a reason and an end |
+
+**From the owner's PC** (a session there): `tradelab vps pull` asks the VPS to pull `main` now through the lab-api
+(seconds instead of up to 5 min; it prints the commit it moved from → to and whether new code restarts services):
+use it after pushing a fix the VPS should run at once (PC only: it needs the link, `LAB_VPS_HOST` and `LAB_TOKEN`;
+a routine in the cloud waits for the 5-minute pull). On the PC `tradelab research status | on | off | auto |
+backfill --next` and `trader status` answer from the VPS through the lab-api; the commands that need the Lab's files
+say so and print the `ssh vps1` line. `ssh vps1` (read only by default) is for a Haiku session on the PC: a step no
+ops kind does (a rebuild `docker compose up -d --build`, the db's settings, a first run of a new tool).
+
+**A routine that finds a problem** sees it (`logs`, `stats`, `git_status`), fixes the cause in code when it is code
+(pushed to `main`: the VPS runs it within 5 minutes), and restarts or pauses only what is stuck, in the same run;
+anything else becomes a Haiku task in TODO.md. **Never:** read or print `.env` values or the Trader's tokens, `docker
+compose down`, restart the Trader with positions, `research_sleep` without a reason and an end, force-push, or
+delete `data/` on the VPS.
+
 ## Your options
 
 | May be done alone (demo) | Needs the owner |
@@ -130,8 +170,8 @@ strategies/<family>/vN.tsf.yaml             the library (strategies/README.md); 
 knowledge/  compendium.md (only what is proven: read it first for strategy work)  under_test.md (rules waiting for their tests)  failed.md
 formations/<id>.yaml  <id>_wide.yaml        formations under test (_wide = the Lab's widened copy); archive/ = failed;
                                             discovered/ = found by the scan (PLAN.md direction 8, not built yet)
-data/bars/icmarkets/<symbol>/M1/            REAL M1 history from our broker (PC only). New days: scripts/history_download.py
-                                            (--status); never add a second source (research/DATA_SOURCES.md)
+data/bars/icmarkets/<symbol>/M1/            REAL M1 history from our broker (on the VPS; the PC helper keeps its own copy). New
+                                            days: the Lab's topup; never add a second source (research/DATA_SOURCES.md)
 research/  topics.yaml (the free agents' topics)  inbox/free/ (their results)  brief/ (what they see)  owner/ (answers for the owner)
            intake.jsonl (every harvested draft: imported, refused, archived)  dropped.jsonl  leads.jsonl  REPOS.md  TOOLS_AUDIT.md
            journal/<date>.md (run notes)  review.md (the last run's review: the panel's card)  archive_watch.json (the 7-day watch)
@@ -161,7 +201,7 @@ Signposts, so you open the right file first. Each module's docstring says the re
 - **Deciding what's real:** `evidence/` (gates by name: `gate("screen.job")`; numbers in control/evidence.yaml via `config.py`; methods in `methods/`; every test ever run in `ledger.py`; the holdout exam `exam.py`; pure statistics in `stats.py`) · the evolver's own in `evolver/stats.py`.
 - **The panel:** `dashboard/app.py` (FastAPI pages, `/api`) reads `dashboard/api.py` (the analyzer's tables) and `lab_pages.py` (live Lab state: Research, Formations, Trader; its `CALLS` are the functions the pages use); the owner's Review buttons write control/portfolio.yaml through `dashboard/portfolio.py`. **The PC's panel is the only one and reads the VPS Lab** (`LAB_VPS_HOST`): `dashboard/remote.py` calls the VPS's `labapi.py` (token-protected `lab-api` service, wire format `labrpc.py`), which runs the same source methods and `CALLS` on the Lab's files (docs/VPS.md).
 - **The free agents' drafts:** `research/harvester.py` (topics in, inbox out) → `intake.py` (each draft validated, dry-run by `dryrun.py` on real bars, imported into strategies/ or formations/, logged in research/intake.jsonl); `draftcheck.py` is the agents' own check in their container; `convert.py` the one-time backlog converter.
-- **Checks from the cloud:** `ops.py` (`control/ops/<id>.yaml` → `results/ops/<id>.md`; the `research` worker runs pytest / status / du kinds, cron's `scripts/lab_ops.py` the Docker kinds, docs/VPS.md); `scripts/lab_watchdog.py` also writes data/lab/containers.json for HEALTH.md's LAB block.
+- **Checks from the cloud:** `ops.py` (`control/ops/<id>.yaml` → `results/ops/<id>.md`; the `research` worker runs the container kinds, cron's `scripts/lab_ops.py` the Docker / git / .env kinds, docs/VPS.md), `opsask.py` (`tradelab ops ask | show | clean`: the asking side, [Managing the VPS](#managing-the-vps)); `scripts/lab_watchdog.py` also writes data/lab/containers.json for HEALTH.md's LAB block.
 - **Git and the outside:** `gitsync.py` (the Lab commits its own paths, pushes results/, pulls `main`), `codeversion.py` (workers restart on new code), `partner.py` (Z_Communication/).
 
 **To change … go to:**
@@ -213,8 +253,8 @@ Signposts, so you open the right file first. Each module's docstring says the re
 
 ## Commands you use most
 
-The Lab's PC is Windows: `.venv\Scripts\python`, `.venv\Scripts\tradelab`. A cloud session or routine: `.venv/bin/…`
-after `python3.12 -m venv .venv && .venv/bin/pip install -q -e ".[test]"`.
+The owner's PC is Windows: `.venv\Scripts\python`, `.venv\Scripts\tradelab`. A cloud session or routine: `.venv/bin/…`
+after `python3.12 -m venv .venv && .venv/bin/pip install -q -e ".[test]"`. The Lab (the VPS) runs in Docker.
 
 ```
 python scripts/test_changed.py                  only the tests your change reaches, in parallel (Rules of work 10; --list, --fast, --full)
@@ -223,7 +263,8 @@ python scripts/test_changed.py --full           all tests in parallel, only when
 tradelab validate [file]                        strategy files; must be clean
 tradelab knowledge check · archive suggest       the knowledge rules to move · what the archive rule would take
 python -m tradelab.research.draftcheck <file>   a draft strategy or formation, as the Lab will import it
-tradelab trader status · research status · research backfill --next family@vN
+tradelab trader status · research status · research backfill --next family@vN   (on the PC: the VPS's, via the lab-api)
+tradelab ops ask <kind> [key=value] --wait      the VPS Lab from anywhere: stats, logs, git_status, restart … (Managing the VPS)
 tradelab vps pull                               on the PC, after a push: the VPS pulls main now (not within 5 min)
 git log --since="<time>" --name-only --format="%h %s" -- results/ strategies/ formations/ knowledge/ control/
 ```
@@ -236,8 +277,8 @@ git log --since="<time>" --name-only --format="%h %s" -- results/ strategies/ fo
   never your own arithmetic on raw trades (Never).
 - **Code:** the Code map above → the module's docstring → the topic doc for the contract; its tests with
   `grep -rl <module> tests`; every command in `cli.py` / COMMANDS.md. Find before you write: most helpers exist.
-- **The shared checkout** (the local PC): the Lab commits its own paths in this checkout every few minutes, and other
-  sessions may leave uncommitted edits. Stage and commit **only your own files by name** (`git add <files>`,
+- **The shared checkout** (the owner's PC): several sessions work in it at once and may leave uncommitted edits (the
+  Lab commits its own paths in the VPS's checkout and pushes them; pull before you commit). Stage and commit **only your own files by name** (`git add <files>`,
   `git commit -m … -- <files>`), never `git add -A` or `git commit -a`. A file you edited that also holds another
   agent's uncommitted lines: commit only your lines, or leave the file out and say so. A `.git/index.lock` that is under 5 minutes old is a git command at work (the Lab, VS Code, another session): wait a minute and retry. **A stale one blocks everything** (owner, 2026-10-10: it stopped the Lab's commits for 3.5 hours): if the lock is older than 5 minutes (`ls -l --time-style=full-iso .git/index.lock`, compare with `date`) and no git command is running, **delete it and go on with your commit** instead of waiting (`rm .git/index.lock`; same for `HEAD.lock`). Say in your report that you removed a stale lock. The Lab removes stale locks itself before each of its git calls (`gitsync.clear_stale_lock`), but that only helps while the Lab runs git. Locks come from several git users at once (the Lab in Docker, VS Code's constant `git status`, sessions) and from killed git commands.
 - **Line endings:** the working copy is CRLF on Windows; a script that rewrites a file keeps them

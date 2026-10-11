@@ -130,3 +130,8 @@ def test_a_restart_file_runs_on_the_host_runner_once(repo, monkeypatch):
     assert ops.run_pending(repo, repo / "data", "host") == ["r1"]
     assert f.calls == [["docker", "compose", "restart", "lab-api"]]
     assert "OK" in (repo / "results" / "ops" / "r1.md").read_text()
+
+
+def test_answers_never_carry_the_account_number_or_money():
+    out = ops.redact("broker icmarkets: connected · account 10119668 equity 998361.43\nbalance: 1,000,000.00 · positions 0")
+    assert "10119668" not in out and "998361" not in out and "1,000,000" not in out and "positions 0" in out

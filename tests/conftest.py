@@ -65,3 +65,10 @@ def pytest_collection_modifyitems(config, items):
 @pytest.fixture(scope="session")
 def root() -> Path:
     return ROOT
+
+
+@pytest.fixture(autouse=True)
+def _cli_answers_here(monkeypatch):
+    """The CLI answers from this machine's files in tests, even on a PC whose .env points at the VPS (cli._on_vps;
+    tests/unit/test_cli_vps.py unsets it to test that routing)."""
+    monkeypatch.setenv("TRADELAB_LOCAL", "1")

@@ -224,7 +224,9 @@ def test_a_hand_made_version_has_one_change_on_its_parents_markets(tmp_path):
 def test_a_stop_entry_without_its_price_is_refused(tmp_path):
     # 2026-10-11: a harvested draft wrote `level:` for a stop entry's price; it validated, then broke every backtest
     from tradelab.strategy.validate import validate_file
-    doc = load(ROOT / "strategies" / "eighty_twenty_bar" / "v1.tsf.yaml")
+    src = next(p for p in (ROOT / "strategies" / "eighty_twenty_bar" / "v1.tsf.yaml",     # archived by the Lab
+                         ROOT / "strategies" / "archive" / "eighty_twenty_bar" / "v1.tsf.yaml") if p.exists())
+    doc = load(src)
     doc["open"]["long"]["order"] = {"type": "stop", "level": "pd.low"}
     d = tmp_path / "eighty_twenty_bar"
     d.mkdir()

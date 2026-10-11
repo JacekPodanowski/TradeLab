@@ -66,7 +66,10 @@ and 17:00) marks and ranks the tasks; the Manager ([MANAGER.md](MANAGER.md), 16:
   - the full suite (`pytest -q`) before the push when you changed shared or foundation code (engine, backtest,
     execution, broker, evidence, sync, cli, evolver, research), unless another TODO.md slot is `· WORKING` (then
     TODO.md's rule on the full suite);
-  - a failing test is fixed in this run, never skipped or loosened to pass.
+  - a failing test is fixed in this run, never skipped or loosened to pass;
+  - when the build runs on the Lab (a new research tool, a service change): after the push, see it there with
+    `tradelab ops ask git_status --wait` (the VPS pulled it) and `logs service=<s> --wait` (no error), or
+    `pytest path=tests/... --wait` in the Lab's container (CLAUDE.md → Managing the VPS).
 - **The statistics rules never bend:** every variant counted in the evidence ledger, the 6-month holdout sealed,
   ≥ 100 trades to conclude, no gate loosened. A new gate value goes in `control/evidence.yaml` inside its bounds
   (the bounds are the owner's).

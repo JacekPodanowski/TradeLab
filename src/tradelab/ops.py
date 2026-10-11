@@ -366,8 +366,12 @@ def pending(root: Path, data: Path, where: str) -> list[tuple[str, str, str]]:
 
 
 # ---------------- running one ----------------
+# CLAUDE.md, Never: no account numbers or money amounts in anything that leaves the repo (the answers are published)
+MONEY_RE = re.compile(r"(?i)\b(account|login|equity|balance|free margin|margin|profit|pnl)(\s*[=:]?\s*)-?\d[\d,.]*")
+
+
 def redact(text: str) -> str:
-    return SECRET_RE.sub(r"\1<hidden>", text)
+    return MONEY_RE.sub(r"\1\2<hidden>", SECRET_RE.sub(r"\1<hidden>", text))
 
 
 def tail(text: str) -> tuple[str, bool]:

@@ -53,6 +53,8 @@ The `tradelab` CLI. In the Lab's containers prefix `docker compose exec lab-sync
 | `tradelab research worker` | The research loop (the container's command) |
 | `tradelab research helper` | The PC helper: lend this PC's cores to the VPS Lab (the `helper` service's command; [VPS.md → The PC helps](VPS.md#the-pc-helps-phase-2)) |
 | `tradelab vps pull [--wait 90]` | on the PC: the VPS Lab pulls `main` now through the lab-api (lab-sync answers within seconds), instead of within 5 minutes; prints from → to and whether new code restarts its services |
+| `tradelab ops ask <kind> [key=value ...] [--note] [--wait]` · `ops show <id>` · `ops clean` | The VPS Lab from anywhere through git: write and push `control/ops/<id>.yaml`, wait for `results/ops/<id>.md` (25 min at most); kinds and rules in [VPS.md → Checks from the cloud](VPS.md#checks-from-the-cloud-phase-4) |
+| On a PC pointing at the VPS (`LAB_VPS_HOST`) | `research status \| on \| off \| auto \| backfill` and `trader status` answer from the VPS through the lab-api; the commands that need the Lab's files print where they run (`TRADELAB_LOCAL=1` runs them here anyway) |
 | `tradelab research full [--for 3h \| --off]` | Full power on the PC helper: all its cores, no back-off, 1-12 h; without options the helper's mode, cores, load and link |
 | `tradelab research sleep [--for 3h \| --on \| --wake]` | This PC's helper sleeps (until a time, or until woken): its tasks go back to the VPS, its workers exit; the VPS keeps researching (its own pause: `tradelab research off` on the VPS). Ends Full power |
 | `tradelab research backtest <file> --symbol --tf --from --to [--json]` | One backtest, the numbers of a backfill cell (never into the holdout) |

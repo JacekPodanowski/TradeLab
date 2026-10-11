@@ -238,11 +238,16 @@ def _trader_status(args) -> int:
         print("No TRADER_URL in .env.")
         return 1
     for role in lab.clients():
-        t = lab.check(role)
-        print(f"{role} Trader  {t.get('url')}  active={'yes' if lab.state.get('active', 'primary') == role else 'no'}")
-        if not t.get("online"):
-            print(f"  OFFLINE since {t.get('offline_since')}: {t.get('last_error')}")
-            continue
+        _print_trader(role, lab.check(role), lab.state.get("active", "primary"))
+    return 0
+
+
+def _print_trader(role: str, t: dict, active: str) -> None:
+    print(f"{role} Trader  {t.get('url')}  active={'yes' if active == role else 'no'}")
+    if not t.get("online"):
+        print(f"  OFFLINE since {t.get('offline_since')}: {t.get('last_error')}")
+        return
+    if True:
         st = t["status"]
         b, j, acc = st["broker"], st["journal"], st.get("account") or {}
         print(f"  node {st['node']} · {st['mode'].upper()} ({st.get('mode_reason')}) · heartbeat {st['heartbeat_age_s']}s ago")
@@ -253,7 +258,6 @@ def _trader_status(args) -> int:
         print(f"  bundle applied {applied[:12] if applied else 'none'}" + (f" · pending {st['bundle']['pending'][:12]}" if st["bundle"]["pending"] else ""))
         print(f"  journal: {j['uncollected']} rows not collected (oldest {j['oldest_uncollected']}) · disk {st['disk']['used_pct']}%"
               + (f" · FLAGS {', '.join(st['flags'])}" if st["flags"] else ""))
-    return 0
 
 
 def _trader_pull(args) -> int:
@@ -1323,6 +1327,88 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+# ---------------- the Lab is the VPS (owner, 2026-10-11; T-103) ----------------
+# On a PC that points at the VPS (LAB_MODE is not vps, LAB_VPS_HOST / LAB_URL set), the Lab's state lives on the VPS:
+# these commands read and write it through the lab-api (the panel's own path), and the ones that must run beside the
+# Lab's files say so instead of answering from the PC's empty data/.
+VPS_REMOTE = {("research", "status"), ("research", "on"), ("research", "off"), ("research", "auto"),
+              ("research", "backfill"), ("trader", "status")}
+VPS_ONLY = {("research", a): f"tradelab research {a}" for a in (
+    "jobs", "job", "holdout", "topup", "worker", "list", "add", "remove", "default", "candidates", "since")}
+VPS_ONLY.update({("trader", a): f"tradelab trader {a}" for a in ("pull", "push-config", "standby", "resume")})
+OPS_HINT = {"research jobs": "research_status", "research since": "research_status", "trader pull": "trader_status",
+            "trader push-config": "bundle"}
+
+
+def _lab_elsewhere() -> str | None:
+    """The lab-api's URL when the Lab is another machine (the VPS), None when this machine is the Lab."""
+    from .dashboard.settings import lab_url_from_env
+    from .research.resources import mode as lab_mode
+    if lab_mode(os.environ) == "vps":
+        return None
+    return lab_url_from_env()
+
+
+def _on_vps(args, url: str) -> int | None:
+    """Run a Lab-state command against the VPS, or say where it runs. None: not one of those commands."""
+    key = (args.command, getattr(args, "action", None))
+    if key in VPS_ONLY:
+        cmd = VPS_ONLY[key]
+        hint = OPS_HINT.get(cmd.removeprefix("tradelab "))
+        print(f"This runs on the VPS, where the Lab and its data are (this PC's data/ is not the Lab's):\n"
+              f"  ssh vps1 'cd /opt/tradelab/TradeLab && docker compose exec research {cmd} ...'"
+              + (f"\n  or from anywhere: tradelab ops ask {hint} --wait" if hint else "")
+              + "\n  (TRADELAB_LOCAL=1 runs it here anyway, on this PC's files.)")
+        return 2
+    if key not in VPS_REMOTE:
+        return None
+    from .dashboard.remote import LabClient, LabUnreachable
+    client = LabClient(url, os.environ.get("LAB_TOKEN", ""))
+    try:
+        if key == ("trader", "status"):
+            s = client.call("trader_summary")
+            print(f"(the VPS's view, through the lab-api at {url})")
+            for role, t in (s.get("traders") or {}).items():
+                _print_trader(role, t, s.get("active", "primary"))
+            return 0
+        if key == ("research", "backfill"):
+            if args.next:
+                client.call("prioritize", args.next)
+                print(f"{args.next} moved to the front of the VPS's backfill queue.")
+            g = client.call("backfill_grid")
+            print(f"VPS backfill: {g['cells']} cells: " + ", ".join(f"{k} {v}" for k, v in sorted(g["totals"].items())))
+            return 0
+        if key[1] in ("on", "off", "auto"):
+            if key[1] == "auto":
+                client.call("research_op", "override_clear")
+            else:
+                until = getattr(args, "for_", None) and f"{args.for_}"
+                client.call("research_op", "override", state=key[1], duration=until or "",
+                            until=getattr(args, "until", None) or "")
+        d = client.call("research_data")
+        st, w = d["state"], d.get("worker") or {}
+        print(f"VPS research {'ON' if st.get('on') else 'OFF'}: {st.get('reason')}  (through the lab-api at {url})")
+        if st.get("next_change_local"):
+            print(f"  next change: {st['next_change_local']}")
+        for c in w.get("cores") or []:
+            if isinstance(c, dict) and c.get("now"):
+                job = c["now"]
+                p = "" if job.get("progress") is None else f" ({job['progress'] * 100:.0f}%)"
+                who = "PC" if c.get("pc") else "core"
+                print(f"  {who} {c['n']}: {job['title']}{p}")
+        h = w.get("helper") or {}
+        if h:
+            print(f"  PC helper: {'online' if h.get('online') else 'offline'}, mode {h.get('mode')}, "
+                  f"{h.get('cores')} cores, {h.get('running')} running")
+        if w.get("updated_at"):
+            print(f"  worker updated {w['updated_at']}")
+        return 0
+    except LabUnreachable as e:
+        print(f"The Lab is the VPS and its lab-api didn't answer: {e}\n  from anywhere: tradelab ops ask "
+              f"{'trader_status' if key[0] == 'trader' else 'research_status'} --wait")
+        return 1
+
+
 def main(argv: list[str] | None = None) -> int:
     for stream in (sys.stdout, sys.stderr):
         try:
@@ -1333,6 +1419,10 @@ def main(argv: list[str] | None = None) -> int:
     if args.command != "dashboard":              # the panel reads only its own switches from the environment
         _load_dotenv()
     try:
+        if not os.environ.get("TRADELAB_LOCAL") and (url := _lab_elsewhere()):
+            out = _on_vps(args, url)
+            if out is not None:
+                return out
         return args.fn(args)
     except KeyboardInterrupt:
         return 130
