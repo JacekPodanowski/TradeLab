@@ -3,12 +3,15 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- nothing
+- strategy **nq_intraday_breakout_fill_audit**: 3Y -0.05R/tr ±0.04 on 3039: loses now, the interval is below 0
+- strategy **orb_audit_gapthrough**: 3Y -0.24R/tr ±0.02 on 8581: loses now, the interval is below 0
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-11 · **xtiusd_seasonal_driving_long** · 10Y +0.40R/tr ±1.12 on 17 trades: about 2 trades a year, can never reach 100, interval spans 0 (untestable)
 - strategy: 2026-10-11 · **xtiusd_ma_cross_long** · 10Y -0.03R/tr on 12 trades: about 1 trade a year, can never reach 100; the source itself shows no edge vs buy and hold
 - strategy: 2026-10-11 · **us500_ema_adx_trend** · 3Y -0.078R/tr on 184 (not above +0.02: no edge now), 10Y -118.6R (-0.19R/tr) on 633: none overall
+- strategy: 2026-10-11 · **orb_audit_gapthrough** · 3Y -0.24R/tr ±0.02 on 8581: loses now, the interval is below 0
+- strategy: 2026-10-11 · **nq_intraday_breakout_fill_audit** · 3Y -0.05R/tr ±0.04 on 3039: loses now, the interval is below 0
 - strategy: 2026-10-11 · **eighty_twenty_bar** · 3Y -0.13R/tr ±0.06 on 352: loses now, the interval is below 0
 - strategy: 2026-10-10 · **xtiusd_session_open_momentum** · 3Y -0.18R/tr ±0.03 on 2305: loses now, the interval is below 0
 - strategy: 2026-10-10 · **xauusd_xagusd_ema_rsi** · 3Y +0.013R/tr on 360 (not above +0.02: no edge now), 10Y -160.8R (-0.14R/tr) on 1169: none overall

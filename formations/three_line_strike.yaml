@@ -1,0 +1,72 @@
+# Harvested from explore-20261011-2025#2 by the free research agents (2026-10-11); imported untested (T-64).
+formation: '1'
+id: three_line_strike
+name: Three-Line Strike reversal
+kind: reversal
+source:
+  type: practitioner
+  ref: Thomas Bulkowski, thepatternsite.com, Bearish Three-Line Strike (Encyclopedia of Candlestick Charts); rules restated
+    in TA-Lib CDL3LINESTRIKE
+  link: https://thepatternsite.com/ThreeLineStrikeBear.html
+  summary: 'Three same-colour candles with consecutively lower (or higher) closes, each opening within/near the prior body,
+    then a fourth opposite-colour candle that opens beyond the third close and closes past the first candle''s open. Candle
+    theory calls it a continuation; Bulkowski''s testing found it acts as a reversal far more often (bearish 3LS: bullish
+    reversal 84% of the time).
+
+    '
+  harvest: explore-20261011-2025#2
+description: 'Bearish three-line strike (long side here): three down bars with falling closes, then one bull bar that opens
+  below the third close and closes above the first bar''s open (engulfing the three). Bullish three-line strike (short side):
+  the mirror, three up bars then one bear bar opening above the third close and closing below the first bar''s open.
+
+  '
+market:
+  symbols:
+  - XAUUSD
+  - NAS100
+  - EURUSD
+  - BTCUSD
+  timeframes:
+  - H1
+  - H4
+session:
+  timezone: UTC
+  windows:
+  - - 00:00
+    - '23:59'
+params: {}
+indicators:
+  atr:
+    fn: atr
+    length: 14
+detect:
+  long: close[1] < open[1] and close[2] < open[2] and close[3] < open[3] and close[1] < close[2] and close[2] < close[3] and
+    open < close[1] and close > open and close > open[3]
+  short: close[1] > open[1] and close[2] > open[2] and close[3] > open[3] and close[1] > close[2] and close[2] > close[3]
+    and open > close[1] and close < open and close < open[3]
+claim:
+  horizon_bars: 10
+  direction: with
+  move_atr: 1.0
+status: rejected
+results:
+  tested: '2026-10-11'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 1488
+  excess_r: 0.091
+  ci: [0.049, 0.134]
+  p: 0.00044
+  q: 0.0076
+  hit: 0.526
+  baseline_hit: 0.476
+  backtest:
+    trades: 1555
+    e_r: -0.029
+    ci: [-0.07, 0.012]
+    pf: 0.94
+    total_r: -45.1
+    cost_atr: 0.116
+    bracket: not needed
+  why: 'edge +0.09 R (q 0.008) doesn''t pay: -0.03R after costs'
+  report: results/formations/three_line_strike.md

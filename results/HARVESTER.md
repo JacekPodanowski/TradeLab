@@ -17,7 +17,7 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `explore-20261010-2159` | result in research/inbox/free/explore-20261010-2159.md (2026-10-10) · 13 searches of about 15 |
 | `explore-20261010-2215` | result in research/inbox/free/explore-20261010-2215.md (2026-10-10) · 12 searches of about 15 |
 | `explore-20261010-2236` | result in research/inbox/free/explore-20261010-2236.md (2026-10-10) · 8 searches of about 15 |
-| `explore-20261011-2025` | queued |
+| `explore-20261011-2025` | result in research/inbox/free/explore-20261011-2025.md (2026-10-11) · 22 searches of about 15 |
 
 ## Imports
 
@@ -25,8 +25,10 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-10-11 | `strategies/orb_audit_gapthrough/v1.tsf.yaml` | repo-breakout-fill-and-slippage-models#2 | testing |
-| 2026-10-11 | `strategies/nq_intraday_breakout_fill_audit/v1.tsf.yaml` | repo-breakout-fill-and-slippage-models#1 | testing |
+| 2026-10-11 | `formations/three_line_strike.yaml` | explore-20261011-2025#2 | testing |
+| 2026-10-11 | `formations/td_sequential_setup.yaml` | explore-20261011-2025#1 | testing |
+| 2026-10-11 | `orb_audit_gapthrough` | repo-breakout-fill-and-slippage-models#2 | archived: 3Y -0.24R/tr ±0.02 on 8581: loses now, the interval is below 0 |
+| 2026-10-11 | `nq_intraday_breakout_fill_audit` | repo-breakout-fill-and-slippage-models#1 | archived: 3Y -0.05R/tr ±0.04 on 3039: loses now, the interval is below 0 |
 | 2026-10-11 | `strategies/bb_rsi_mean_reversion_h4/v1.tsf.yaml` | tv-eurusd-gbpusd-h4-d1-strategy-scripts#1 | testing |
 | 2026-10-11 | `us500_ema_adx_trend` | tv-nas100-us500-h1-h4-strategy-scripts#2 | archived: 3Y -0.078R/tr on 184 (not above +0.02: no edge now), 10Y -118.6R (-0.19R/tr) on  |
 | 2026-10-11 | `strategies/nas100_macd_session/v1.tsf.yaml` | tv-nas100-us500-h1-h4-strategy-scripts#1 | testing |
@@ -43,5 +45,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-10 | `strategies/btc_asian_sweep_reclaim/v1.tsf.yaml` | explore-20261010-2121#1 | testing |
 | 2026-10-10 | `gold_ema_vwap_pullback` |  | archived: rejected; 5,367 events; excess +0.01 R; as a trade -0.17R after costs on 6,348 |
 | 2026-10-10 | `williams_vix_fix_capitulation` | explore-20261010-2109#1 | duplicate: dropped before: the same claim as atr_spike_mean_reversion (fear spike then boun |
-| 2026-10-10 | `xauusd_stoch_extreme_reversion` |  | archived: superseded by xauusd_stoch_extreme_reversion_wide (the same claim on more data:  |
-| 2026-10-10 | `xagusd_london_momentum_atr` | explore-20261010-2050#1 | archived: 3Y -0.46R/tr ±0.07 on 739: loses now, the interval is below 0 |

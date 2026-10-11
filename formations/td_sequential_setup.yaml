@@ -1,0 +1,72 @@
+# Harvested from explore-20261011-2025#1 by the free research agents (2026-10-11); imported untested (T-64).
+formation: '1'
+id: td_sequential_setup
+name: TD Sequential Setup 9-count exhaustion
+kind: reversal
+source:
+  type: practitioner
+  ref: Tom DeMark, TD Sequential (Setup phase); Jason Perl, DeMark Indicators; Lissandrin, Daly & Sornette (ETH Zurich, 2015),
+    Statistical Testing of DeMark Technical Indicators on Commodity Futures
+  link: https://www.demark.com/sequential-indicator/
+  summary: 'Nine consecutive closes below (buy setup) or above (sell setup) the close four bars earlier mark an exhausted
+    move; DeMark''s claim is that price reverses from the completed 9-count. The 2015 ETH study of 21 commodity futures over
+    Jan 2004 to Jan 2014 finds statistically significant predictive power from conditional-return and permutation tests.
+
+    '
+  harvest: explore-20261011-2025#1
+description: 'Buy setup: nine consecutive bars each closing below the close 4 bars earlier. Sell setup: nine consecutive bars
+  each closing above the close 4 bars earlier. The formation is complete on the bar where the run reaches exactly nine (the
+  prior bar must not satisfy the condition), i.e. the 9-count.
+
+  '
+market:
+  symbols:
+  - XAUUSD
+  - NAS100
+  - EURUSD
+  - BTCUSD
+  timeframes:
+  - H1
+  - H4
+session:
+  timezone: UTC
+  windows:
+  - - 00:00
+    - '23:59'
+params: {}
+indicators:
+  atr:
+    fn: atr
+    length: 14
+detect:
+  long: close < close[4] and close[1] < close[5] and close[2] < close[6] and close[3] < close[7] and close[4] < close[8] and
+    close[5] < close[9] and close[6] < close[10] and close[7] < close[11] and close[8] < close[12] and close[9] >= close[13]
+  short: close > close[4] and close[1] > close[5] and close[2] > close[6] and close[3] > close[7] and close[4] > close[8]
+    and close[5] > close[9] and close[6] > close[10] and close[7] > close[11] and close[8] > close[12] and close[9] <= close[13]
+claim:
+  horizon_bars: 10
+  direction: with
+  move_atr: 1.0
+status: rejected
+results:
+  tested: '2026-10-11'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 7276
+  excess_r: -0.005
+  ci: [-0.025, 0.015]
+  p: 0.68451
+  q: 0.9127
+  hit: 0.464
+  baseline_hit: 0.465
+  backtest:
+    trades: 7541
+    e_r: -0.128
+    ci: [-0.147, -0.109]
+    pf: 0.76
+    total_r: -964.6
+    cost_atr: 0.117
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.00 R, 90% CI top +0.01 < 0.1; as a trade -0.13R after costs on 7541'
+  report: results/formations/td_sequential_setup.md
