@@ -1,4 +1,5 @@
 .env
+.env.vps
 data/
 # the analyzer's CSVs are part of results/ (docs/REPORTS.md)
 !results/data/

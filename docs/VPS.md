@@ -24,16 +24,16 @@ It gets its bars from the VPS, never from the broker: only the Trader logs in.
 **The private link** (phase 2/3) is Tailscale: a free app on the PC and the VPS that puts them on one private
 network. Nothing new is exposed to the internet. Until then the panel is reached through an SSH tunnel (below).
 
-## The settings (.env)
+## The settings (.env on the PC, .env.vps for the VPS)
 
 | Key | PC (`local`) | VPS (`vps`) | What it does |
 |---|---|---|---|
 | `LAB_MODE` | `local` | `vps` | the Trader's autodeploy picks its compose file by it; later phases switch containers by it |
 | `TRADER_URL` | `http://host.docker.internal:8787` | `http://trader:8787` | where the Lab finds the Trader |
 | `LAB_CORES` | empty (= `research.cores`, 6) | `3` | research workers at most, and the research container's CPU cap (`cpus:`) |
-| `LAB_RAM_MB` | empty (no cap) | `2304` | the research container's memory, no swap on top; the workers are sized to fit it |
-| `LAB_DISK_GB` | empty | `40` | data/ at most: over it no new bars are downloaded and the research status says so |
-| `RAM_DB_MB`, `RAM_SYNC_MB`, `RAM_ANALYZER_MB`, `RAM_PANEL_MB`, `RAM_HARVESTER_MB` | empty (512, 512, 1536, 512, 1024) | `320`, `256`, `640`, `256`, `640` | the other containers' caps (the Trader 256 and autoheal 64 are fixed) |
+| `LAB_RAM_MB` | empty (no cap) | `4096` (2304 ran out of memory; lower it when YES joins) | the research container's memory, no swap on top; the workers are sized to fit it |
+| `LAB_DISK_GB` | empty | `60` | data/ at most: over it no new bars are downloaded and the research status says so |
+| `RAM_DB_MB`, `RAM_SYNC_MB`, `RAM_ANALYZER_MB`, `RAM_PANEL_MB`, `RAM_HARVESTER_MB` | empty (512, 512, 1536, 512, 1024) | `320`, `256`, `768`, `256`, `1024` | the other containers' caps (the Trader 256 and autoheal 64 are fixed) |
 
 **How the limits behave** (`src/tradelab/research/resources.py`):
 - **CPU:** the research container gets at most `LAB_CORES` cores. Every Lab container has a low CPU weight
@@ -95,10 +95,11 @@ is the owner's (it needs the PC, the VPS and `.env`); nothing here reads or prin
    GitHub copy) goes next to it.
 4. **`.env` goes through the VPS Manager** (Sprzety/VPS), never by hand: put the OpenCode login in it first
    (`python scripts/opencode_auth_to_env.py`: `OPENCODE_AUTH`, the harvester's only secret). The VPS Manager's tray
-   then pushes `.env` by itself whenever it changes on the PC (or by hand: tray → Push env: tradelab, the panel's
-   ⋯ → Push env, `vpsc push tradelab`). The push writes the VPS values of the table above over the PC's (`vps_env` in
-   the VPS's `/etc/vpsd/projects.yaml`: `LAB_MODE=vps`, `TRADER_URL`, `TRADER_NODE_NAME=vps1`, the limits) and keeps
-   the limits set in the panel, so one `.env` serves both machines. A fresh cTrader token pair
+   then pushes `.env` by itself whenever `.env` or `.env.vps` is saved on the PC (or by hand: tray → Push env:
+   tradelab, the panel's ⋯ → Push env, `vpsc push tradelab`). `.env` holds the PC's values; **`.env.vps`** (next to
+   it, not in git) holds only the lines that differ on the VPS (`LAB_MODE=vps`, `TRADER_URL`, `TRADER_NODE_NAME=vps1`,
+   the limits) and is laid over `.env` on every push. A limit in `.env.vps` is only the first value: once the VPS
+   Manager's panel changes it, the panel's value stays (change it there). A fresh cTrader token pair
    ([BROKER.md → Get a new token pair](BROKER.md#get-a-new-token-pair-5-minutes)) is pasted into the PC's `.env`
    and reaches the VPS the same way.
 5. **On the VPS**, unpack and start:
