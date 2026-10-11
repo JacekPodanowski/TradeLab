@@ -1,0 +1,122 @@
+tsf: '1.2'
+meta:
+  id: xauusd_h4_donchian
+  version: 4
+  name: Gold H4 Donchian-20 breakout, 200-EMA filter, 2R, the stop to break-even at 1R
+  author: inventor
+  created: '2026-10-11'
+  scope:
+    type: general
+  description: >
+    [GENERAL] Works on: XAUUSD H4. v1 (long on an H4 close above the 20-bar high with the close above the EMA 200, a 2 ATR stop, 2R) and one change: once the trade is 1R in profit, its stop moves to the entry.
+  tags:
+  - trend
+  - breakout
+  - gold
+  - invented
+  lineage:
+    parent: xauusd_h4_donchian@v1
+    origin: lab
+    changes:
+      - {path: close.breakeven, from: "none", to: "at_r: $be_at_r (1.0)"}
+    evidence:
+      why: >
+        One change, the management of a trade that worked at first (Inventor, 2026-10-11). v2 (a D1 filter) and v3
+        (a trend exit with no target) both lowered v1's total: v1's entry and its 2R target are right, and what is
+        left is the trade that reaches 1R and then falls back the whole way to the stop. On gold's H4 a breakout that
+        stalls after a 2-ATR run is a failed break: the late buyers at the high are trapped and their exits take it
+        back through the entry. Moving the stop to the entry at 1R turns those full losses into scratches. Proves:
+        the total R above v1's on 3Y, 5Y and 10Y with R a trade on 10Y not lower; kills: a lower total (the
+        winners dip to the entry before 2R more often than the losers turn there).
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 336h
+params:
+  channel: 20
+  atr_len: 20
+  ema_len: 200
+  sl_atr: 2.0
+  target_r: 2.0
+  be_at_r: 1.0
+indicators:
+  atr:
+    fn: atr
+    length: $atr_len
+  dc:
+    fn: donchian
+    length: $channel
+  ema:
+    fn: ema
+    length: $ema_len
+filters:
+- name: above_trend_ema
+  when: close > ema[1]
+open:
+  long:
+    trigger: cross_above(close, dc.upper[1])
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    r: $target_r
+  breakeven:
+    at_r: $be_at_r
+evolution:
+  tune:
+    channel:
+      role: entry
+      choices:
+      - 10
+      - 20
+      - 55
+    atr_len:
+      role: filter
+      choices:
+      - 14
+      - 20
+      - 28
+    ema_len:
+      role: filter
+      choices:
+      - 100
+      - 150
+      - 200
+    sl_atr:
+      role: stop
+      min: 1.5
+      max: 3.0
+      step: 0.5
+    target_r:
+      role: exit
+      min: 1.0
+      max: 3.0
+      step: 0.5
+    be_at_r:
+      role: exit
+      min: 0.5
+      max: 1.5
+      step: 0.25
+risk:
+  size: default

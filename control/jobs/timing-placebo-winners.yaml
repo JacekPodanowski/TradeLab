@@ -2,9 +2,12 @@
 # that is proven or a candidate. Long-only xauusd_h4_donchian and xauusd_h4_breakout_ema beat the direction placebo
 # (p 0.002) in a decade when gold rose: is that the breakout's timing, or the drift any long trade above the EMA 200
 # would have caught? The two-sided versions get one `anytime` twin per side.
+# 2026-10-11: refused on the Lab's old code (`timing` unknown); edited to rerun, with the two long-only candidates
+# harvested since (golden_master, crypto_donchian_trend: both long only in rising markets).
 job: placebo
 question: "Do our proven and candidate versions pick better moments than entering at any moment their filters allow?"
-strategies: [xauusd_h4_donchian@v1, xauusd_h4_breakout_ema@v1, w52wh_long@v1, supertrend_ema200_trend@v4, index_orb@v2]
+strategies: [xauusd_h4_donchian@v1, xauusd_h4_breakout_ema@v1, w52wh_long@v1, supertrend_ema200_trend@v4, index_orb@v2,
+  golden_master@v1, crypto_donchian_trend@v1]
 periods: [5Y, 10Y]
 draws: 2000
 timing: true

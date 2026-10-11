@@ -1,0 +1,11 @@
+# Inventor, 2026-10-11: crypto_donchian_trend@v1 (harvested; long on an H4 close above the D1 20-day high, out at an
+# H4 close below the channel's middle) earns 10Y +0.62R a trade ±0.46 on 119 trades on BTCUSD and ETHUSD, an interval
+# above 0, but two symbols can never reach 100 trades in 3 years. Does the 20-day breakout carry to the other coins
+# (the same retail trend-chasing flow) and to the markets that trend for months (gold, silver, NAS100)? A job first,
+# a new family or version only where a market shows an interval above 0 on 5Y and 10Y (INVENTOR.md: new markets).
+job: backtest
+question: "Does crypto_donchian_trend@v1's 20-day breakout earn on XRPUSD, SOLUSD, XMRUSD, XAUUSD, XAGUSD, NAS100 H4?"
+strategies: [crypto_donchian_trend@v1]
+symbols: [XRPUSD, SOLUSD, XMRUSD, XAUUSD, XAGUSD, NAS100]
+timeframes: [H4]
+periods: [3Y, 5Y, 10Y]

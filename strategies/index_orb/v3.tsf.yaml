@@ -1,0 +1,92 @@
+tsf: "1.0"
+
+meta:
+  id: index_orb
+  version: 3
+  name: NY 5-Minute Opening Range Breakout, the stop a little beyond the opening bar (indices)
+  author: inventor
+  created: 2026-10-11
+  scope: {type: general}
+  description: >
+    [GENERAL] Works on: NAS100, US30.
+    v2 (after the first 5-minute bar of the New York cash session, enter in its direction; target 10R, otherwise
+    out at the close; no trade on an opening bar under 0.08 of the daily ATR), and one change: the stop sits 0.1 of
+    the M5 ATR beyond the opposite end of the opening bar instead of exactly on it.
+  tags: [breakout, orb, momentum, indices, invented]
+  lineage:
+    parent: index_orb@v2
+    origin: lab
+    changes:
+      - {path: close.stop_loss.price, from: "orb.low / orb.high", to: "orb.low - $stop_buffer_atr * atr / orb.high + $stop_buffer_atr * atr (0.1)"}
+    evidence:
+      why: >
+        One change, the stop (Inventor, 2026-10-11; PLAN.md Inventions 2, the first of its next candidates). No
+        filter can raise index_orb's total: every filter tested (orb-research-filters, levels-trend-filters-orb)
+        removed trades that earned. The stop can: the opening bar's high and low are the most visible levels of the
+        morning, so the stops of every opening-range trader sit exactly there, and the first pullback sweeps them
+        by a tick or two before the day's move goes on. A buffer of 0.1 ATR keeps a trade alive through that sweep;
+        the R is measured on the wider stop, so a trade that would have been stopped by the sweep and then won
+        becomes a winner. Costs: the same round trip on a stop 10-30% wider is a smaller share of the R, so the
+        cost fragility (audit A-25) falls too. Proves: the total R above v2's on 3Y, 5Y and 10Y, R a trade on 10Y not
+        lower; kills: a lower total (the sweeps are not where the losers die).
+market:
+  symbols: [NAS100, US30]
+  timeframes: [M5]          # each one runs as its own track
+  context_timeframes: [D1]
+
+session:
+  timezone: America/New_York
+  entry_windows: [["09:35", "10:05"]]     # covers range_minutes 5/15/30; filter orb_now picks the bar
+  flatten: {at: "15:55", before_weekend: true}
+
+params:
+  rr: 10
+  range_minutes: 5
+  min_bar_atr: 0.05
+  gap_max_atr: 1.5
+  min_range_atr: 0.08
+  stop_buffer_atr: 0.1
+
+indicators:
+  atr:   {fn: atr, length: 14}
+  atr_d: {fn: atr, length: 14, tf: D1}
+  orb:   {fn: session_range, start: "09:30", minutes: $range_minutes}
+  pd:    {fn: prev_day, rollover: "16:00"}
+
+filters:
+  - {name: orb_now,   when: orb.just_completed}
+  - {name: bar_body,  when: abs(orb.close - orb.open) > $min_bar_atr * atr_d}
+  - {name: orb_range, when: orb.size >= $min_range_atr * atr_d}
+
+open:
+  long:  {trigger: "orb.close > orb.open", order: {type: market}}
+  short: {trigger: "orb.close < orb.open", order: {type: market}}
+  max_per_day: 1
+  one_position: true
+
+close:
+  stop_loss:   {price: {long: orb.low - $stop_buffer_atr * atr, short: orb.high + $stop_buffer_atr * atr}, min_atr: 0.2, max_atr: 6.0}
+  take_profit: {r: $rr}
+
+risk:
+  size: default
+
+evolution:
+  tune:
+    rr:            {choices: [2, 3, 5, 10]}
+    range_minutes: {choices: [5, 15, 30]}
+    min_bar_atr:   {min: 0.0, max: 0.2, step: 0.025}
+    min_range_atr: {choices: [0.05, 0.08, 0.12]}
+    stop_buffer_atr: {choices: [0.0, 0.05, 0.1, 0.2]}
+  optional_filters:
+    - {name: gap_small, when: "abs(orb.open - pd.close) < $gap_max_atr * atr"}
+    - {name: with_prev_day_l, when: "orb.close > pd.close", side: long}
+    - {name: with_prev_day_s, when: "orb.close < pd.close", side: short}
+  max_changes_per_version: 2
+  objective: expectancy_r
+
+learn:
+  context:
+    orb_body_atr_d: abs(orb.close - orb.open) / atr_d
+    gap_atr: (orb.open - pd.close) / atr
+    orb_range_atr_d: orb.size / atr_d

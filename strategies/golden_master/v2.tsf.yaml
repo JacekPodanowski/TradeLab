@@ -1,0 +1,118 @@
+# Inventor, 2026-10-11: a version of the harvested golden_master@v1 (the free agents' draft, imported 2026-10-10).
+tsf: '1.2'
+meta:
+  id: golden_master
+  version: 2
+  name: Golden Master MACD-below-zero pullback (EMA200), the H4 EMA 200 agreeing
+  author: inventor
+  created: '2026-10-11'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD H1. Long only. v1 (in an EMA200 uptrend, buy when the MACD line crosses
+    above its signal below the zero line with the histogram rising; stop at the 4-bar low, 3R, break-even at 1.5R;
+    vidinozyer, "Golden Master Strategy v1", TradingView) and one change: the close must also be above the H4 EMA 200.
+
+    '
+  tags:
+  - trend
+  - pullback
+  - momentum
+  - gold
+  - invented
+  lineage:
+    parent: golden_master@v1
+    origin: lab
+    changes:
+    - {path: open.long.trigger, from: "close > ema200 and ...", to: "close > ema200 and close > ema200_h4 and ..."}
+    evidence:
+      why: >
+        The proven kind of change (Inventor, 2026-10-11; compendium.md, Improvements that worked: supertrend v2, the
+        next timeframe up must agree, K-trends-008). v1 is profitable in all four periods (10Y +26.3R on 429, 3Y
+        +0.31 ±0.24, 5Y +0.21 ±0.18) but its 10Y R a trade (+0.06) is thin: H1 pullback buys above the H1 EMA 200 also
+        fire inside an H4 decline (the H1 EMA 200 is only about 8 days). A pullback is bought by the trend followers
+        of the bigger trend; with the H4 EMA 200 (about 5 weeks) under the price, they are there. Proves: the total R
+        above v1's on 3Y, 5Y and 10Y with R a trade on 10Y not lower; kills: a lower total (the H4 trend only cuts
+        trades).
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - H1
+  context_timeframes:
+  - H4
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 72h
+params:
+  ema_len: 200
+  stop_bars: 4
+  rr: 3.0
+  be_at_r: 1.5
+indicators:
+  ema200:
+    fn: ema
+    length: $ema_len
+  macd:
+    fn: macd
+    fast: 12
+    slow: 26
+    signal: 9
+  ema200_h4:
+    fn: ema
+    length: $ema_len
+    tf: H4
+  sllow:
+    fn: lowest
+    length: $stop_bars
+filters: []
+open:
+  long:
+    trigger: close > ema200 and close > ema200_h4 and cross_above(macd.line, macd.signal) and macd.line < 0 and macd.hist > macd.hist[1]
+    order:
+      type: market
+  max_per_day: 5
+  one_position: true
+close:
+  stop_loss:
+    price: sllow
+  take_profit:
+    r: $rr
+  breakeven:
+    at_r: $be_at_r
+evolution:
+  tune:
+    ema_len:
+      role: filter
+      min: 150
+      max: 250
+      step: 25
+    stop_bars:
+      role: stop
+      choices:
+      - 3
+      - 4
+      - 5
+      - 6
+    rr:
+      role: target
+      min: 2.0
+      max: 4.0
+      step: 0.5
+    be_at_r:
+      role: exit
+      min: 0.5
+      max: 2.0
+      step: 0.5
+risk:
+  size: default

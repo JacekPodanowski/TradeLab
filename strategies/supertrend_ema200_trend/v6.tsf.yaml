@@ -1,0 +1,69 @@
+tsf: '1.1'
+meta:
+  id: supertrend_ema200_trend
+  version: 6
+  name: Supertrend flip in the EMA-200 trend, the EMA 200 sloping the same way (H1 and H4)
+  author: inventor
+  created: 2026-10-11
+  scope: {type: general}
+  description: '[GENERAL] Works on: BTCUSD, XAUUSD. v4 (a Supertrend (10, 3) flip on H1 and H4 with the close beyond
+    the EMA 200 and the H4 Supertrend agreeing, held until the flip back, a 3-ATR stop), and one change: the EMA 200
+    must also slope the trade''s way over the last 24 bars (long: above its value 24 bars ago; short: the mirror).
+
+    '
+  tags: [trend, supertrend, ema, btc, gold, h1, h4, invented]
+  lineage:
+    parent: supertrend_ema200_trend@v4
+    origin: lab
+    changes:
+    - {path: open.long.trigger / open.short.trigger, from: "close > ema_t and ...", to: "close > ema_t and ema_t > ema_t[$slope_bars] and ... (the mirror for shorts)"}
+    evidence:
+      why: >
+        One change, the trend filter's own trend (Inventor, 2026-10-11). v5 (the D1 Supertrend agreeing) cut v4's
+        trades by a third with the same R a trade (10Y +0.18 on 845 vs +0.17 on 1,312): a filter on a still higher
+        timeframe removes good and bad flips alike. The failed flips v4 still pays for sit where the EMA 200 is flat:
+        price crosses a flat EMA back and forth, so a close beyond it says nothing about the trend, and the Supertrend
+        flips there are a range's wiggles that flip back within the 3-ATR stop. A sloping EMA 200 means a market that
+        has trended for weeks: there trend followers add at every flip and the leg pays. Proves: v6's total R above
+        v4's on 3Y, 5Y and 10Y with R a trade on 10Y not lower; kills: a lower total on 5Y or 10Y (the slope only
+        cuts trades, as v5's D1 Supertrend did).
+market:
+  symbols: [BTCUSD, XAUUSD]
+  timeframes: [H1, H4]
+session:
+  timezone: UTC
+  days: [mon, tue, wed, thu, fri, sat, sun]
+  flatten: {before_weekend: false}
+  max_hold: 60d
+params: {st_len: 10, st_mult: 3.0, sl_atr: 3.0, slope_bars: 24}
+indicators:
+  atr: {fn: atr, length: 14}
+  st:
+    fn: supertrend
+    length: $st_len
+    mult: $st_mult
+    tfs: [H1, H4]
+  ema_t: {fn: ema, length: 200}
+open:
+  long:
+    trigger: st.dir == 1 and st.dir[1] == -1 and close > ema_t and ema_t > ema_t[$slope_bars] and st.dir@H4 == 1
+    order: {type: market}
+  short:
+    trigger: st.dir == -1 and st.dir[1] == 1 and close < ema_t and ema_t < ema_t[$slope_bars] and st.dir@H4 == -1
+    order: {type: market}
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss: {atr: $sl_atr}
+  exit_when: {long: st.dir == -1, short: st.dir == 1}
+risk: {size: default}
+evolution:
+  tune:
+    st_mult:
+      choices: [2.0, 3.0, 4.0, 5.0]
+    st_len:
+      choices: [10, 20]
+    slope_bars:
+      choices: [12, 24, 48]
+  max_changes_per_version: 1
+  objective: expectancy_r

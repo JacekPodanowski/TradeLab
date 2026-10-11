@@ -1,0 +1,113 @@
+# Inventor, 2026-10-11: a version of the harvested golden_master@v1 (the free agents' draft, imported 2026-10-10).
+tsf: '1.2'
+meta:
+  id: golden_master
+  version: 3
+  name: Golden Master MACD-below-zero pullback (EMA200), London and New York hours only
+  author: inventor
+  created: '2026-10-11'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD H1. Long only. v1 (in an EMA200 uptrend, buy when the MACD line crosses
+    above its signal below the zero line with the histogram rising; stop at the 4-bar low, 3R, break-even at 1.5R;
+    vidinozyer, "Golden Master Strategy v1", TradingView) and one change: entries only from 07:00 to 20:00 UTC.
+
+    '
+  tags:
+  - trend
+  - pullback
+  - momentum
+  - gold
+  - invented
+  lineage:
+    parent: golden_master@v1
+    origin: lab
+    changes:
+    - {path: session.entry_windows, from: "00:00-23:59", to: "07:00-20:00"}
+    evidence:
+      why: >
+        One change, the hours (Inventor, 2026-10-11). v1 trades around the clock; a MACD cross on gold's H1 during the
+        Asian night and the 21:00-23:00 rollover is made on thin volume and the widest spreads of the day
+        (config/costs.yaml), so its pullback "end" is noise and the round trip costs the most then. From 07:00 to
+        20:00 UTC London and New York trade gold: a pullback that turns there is bought by real flow. Proves: the
+        total R above v1's on 3Y, 5Y and 10Y with R a trade on 10Y not lower; kills: a lower total (the night
+        crosses earned as much as the day's).
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - H1
+  context_timeframes:
+  - H4
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - '07:00'
+    - '20:00'
+  flatten:
+    before_weekend: false
+  max_hold: 72h
+params:
+  ema_len: 200
+  stop_bars: 4
+  rr: 3.0
+  be_at_r: 1.5
+indicators:
+  ema200:
+    fn: ema
+    length: $ema_len
+  macd:
+    fn: macd
+    fast: 12
+    slow: 26
+    signal: 9
+  sllow:
+    fn: lowest
+    length: $stop_bars
+filters: []
+open:
+  long:
+    trigger: close > ema200 and cross_above(macd.line, macd.signal) and macd.line < 0 and macd.hist > macd.hist[1]
+    order:
+      type: market
+  max_per_day: 5
+  one_position: true
+close:
+  stop_loss:
+    price: sllow
+  take_profit:
+    r: $rr
+  breakeven:
+    at_r: $be_at_r
+evolution:
+  tune:
+    ema_len:
+      role: filter
+      min: 150
+      max: 250
+      step: 25
+    stop_bars:
+      role: stop
+      choices:
+      - 3
+      - 4
+      - 5
+      - 6
+    rr:
+      role: target
+      min: 2.0
+      max: 4.0
+      step: 0.5
+    be_at_r:
+      role: exit
+      min: 0.5
+      max: 2.0
+      step: 0.5
+risk:
+  size: default
