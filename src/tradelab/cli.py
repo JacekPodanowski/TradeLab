@@ -326,12 +326,12 @@ def _sync_worker(args) -> int:
     import threading
 
     from .codeversion import CodeWatch, write_lab_md
-    from .gitsync import GitLink, config as git_config
+    from .gitsync import GitLink, config as git_config, lab_sync_wait
     from .paths import data_dir, repo_root
     _logging()
     lab = _lab()
     root = repo_root()
-    gitlink = GitLink(root)
+    gitlink = GitLink(root, data=data_dir())     # data/: `tradelab vps pull` asks for a pull now
     watch = CodeWatch(root, data_dir(), "lab-sync")
     lab.state["next_pull"] = {}                  # collect once as soon as the Lab starts, then every 4 h
     since_at = 0.0
@@ -365,7 +365,7 @@ def _sync_worker(args) -> int:
                 lab.alert("LAB_REBUILD", "pyproject.toml changed on main: docker compose up -d --build")
         except Exception as e:
             logging.getLogger("tradelab.lab").exception("lab-sync tick: %s", e)
-        stop.wait(lab.cfg()["status_every_s"])
+        lab_sync_wait(stop, lab.cfg()["status_every_s"], data_dir())   # a pull ask cuts the wait short
     return 0
 
 
@@ -535,6 +535,45 @@ def _research_helper(args) -> int:
     from .research import helper
     _logging()
     return helper.main()
+
+
+def _vps_pull(args) -> int:
+    """`tradelab vps pull`: the VPS Lab pulls main now (through the lab-api), instead of within pull_every_min."""
+    from .dashboard.remote import LabClient, LabUnreachable
+    from .dashboard.settings import lab_url_from_env
+    url, token = lab_url_from_env(), (os.environ.get("LAB_TOKEN") or "").strip()
+    if not url or not token:
+        print("no link to the VPS here (LAB_VPS_HOST and LAB_TOKEN in .env, docs/VPS.md): the VPS pulls main by "
+              "itself every 5 minutes, or on the VPS: `docker compose exec lab-sync git pull`")
+        return 2
+    client = LabClient(url, token, timeout=30)
+    try:
+        a = client.call("pull_now")
+        end = time.monotonic() + args.wait
+        while a.get("pending") and time.monotonic() < end:
+            time.sleep(3)
+            b = client.call("pull_state") or {}
+            if b.get("id") == a["id"]:
+                a = b
+    except LabUnreachable as e:
+        print(e)
+        return 1
+    if a.get("pending"):
+        print(f"asked at {a['asked_at']}, no answer in {args.wait:.0f} s: lab-sync may be down (`docker compose ps` on the VPS)")
+        return 1
+    if a.get("error"):
+        print(f"the VPS could not pull: {a['error']}")
+        return 1
+    r = a.get("result") or {}
+    if r.get("held"):
+        print(f"the VPS did not pull: {r['held']}")
+        return 1
+    if not r.get("changed"):
+        print(f"the VPS is already on main ({r.get('to') or r.get('from') or 'up to date'})")
+        return 0
+    print(f"the VPS pulled main: {r.get('from')} -> {r.get('to')}"
+          + (" (new code: its services and the PC helper restart on it within about a minute)" if r.get("code") else ""))
+    return 0
 
 
 def _research_full(args) -> int:
@@ -1268,6 +1307,12 @@ def build_parser() -> argparse.ArgumentParser:
     la.add_argument("--host", default="127.0.0.1", help="bind address (Docker uses 0.0.0.0; the compose file publishes it on LAB_API_BIND)")
     la.add_argument("--port", type=int, default=7778)
     la.set_defaults(fn=lambda a: __import__("tradelab.labapi", fromlist=["serve"]).serve(a.host, a.port))
+
+    vp = sub.add_parser("vps", help="the VPS Lab from the PC, through the lab-api (docs/VPS.md)")
+    vps_sub = vp.add_subparsers(dest="vps_cmd", required=True)
+    vpl = vps_sub.add_parser("pull", help="the VPS pulls main now (after a push), instead of within 5 minutes")
+    vpl.add_argument("--wait", type=float, default=90, help="seconds to wait for its answer (default 90)")
+    vpl.set_defaults(fn=_vps_pull)
 
     # Part 3: the analyzer
     an = sub.add_parser("analyze", help="the analyzer: journal -> results/ reports and the panel's tables")

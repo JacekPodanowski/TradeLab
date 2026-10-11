@@ -348,12 +348,86 @@ def follow(root: Path, s: GitSettings | None = None) -> dict:
     return {"from": before, "to": after, "behind": behind, "changed": True, "code": code}
 
 
+# ---------------- pull now (`tradelab vps pull`; the lab-api's `pull_now`) ----------------
+# An agent that pushed to main needn't wait for the next pull (pull_every_min): the lab-api writes the ask, lab-sync's
+# loop sees it within seconds (lab_sync_wait), pulls at once and writes the answer.
+PULL_ASK, PULL_ANSWER = "lab/pull_ask.json", "lab/pull_answer.json"
+
+
+def _now_iso(now: datetime | None = None) -> str:
+    return (now or datetime.now(UTC)).isoformat(timespec="seconds")
+
+
+def ask_pull(data: Path, now: datetime | None = None) -> dict:
+    """Ask lab-sync to pull main now. Returns the ask ({at, id})."""
+    import json
+    import uuid
+    rec = {"at": _now_iso(now), "id": uuid.uuid4().hex[:8]}
+    p = Path(data) / PULL_ASK
+    p.parent.mkdir(parents=True, exist_ok=True)
+    tmp = p.with_suffix(f".{os.getpid()}.tmp")
+    tmp.write_text(json.dumps(rec), encoding="utf-8")
+    os.replace(tmp, p)
+    return rec
+
+
+def _read(p: Path) -> dict | None:
+    import json
+    try:
+        rec = json.loads(p.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    return rec if isinstance(rec, dict) else None
+
+
+def pull_asked(data: Path) -> dict | None:
+    return _read(Path(data) / PULL_ASK)
+
+
+def pull_answer(data: Path) -> dict | None:
+    """The last answer: {id, at, result: {changed, from, to, code, behind, held} | error}."""
+    return _read(Path(data) / PULL_ANSWER)
+
+
+def _answer(data: Path, ask: dict, out: dict) -> None:
+    import json
+    p = Path(data) / PULL_ANSWER
+    p.parent.mkdir(parents=True, exist_ok=True)
+    tmp = p.with_suffix(f".{os.getpid()}.tmp")
+    tmp.write_text(json.dumps({"id": ask.get("id"), "asked_at": ask.get("at"), "at": _now_iso(), **out}, default=str),
+                   encoding="utf-8")
+    os.replace(tmp, p)
+    (Path(data) / PULL_ASK).unlink(missing_ok=True)
+
+
+def pull_now(data: Path, wait_s: float = 15.0, poll_s: float = 1.0, sleep=None) -> dict:
+    """The lab-api's `pull_now`: ask, then wait up to wait_s for lab-sync's answer (else {id, asked_at, pending})."""
+    import time
+    sleep = sleep or time.sleep
+    ask = ask_pull(data)
+    for _ in range(max(1, int(wait_s / poll_s))):
+        a = pull_answer(data)
+        if a and a.get("id") == ask["id"]:
+            return a
+        sleep(poll_s)
+    return {"id": ask["id"], "asked_at": ask["at"], "pending": True}
+
+
+def lab_sync_wait(stop, seconds: float, data: Path | None, step_s: float = 2.0) -> None:
+    """lab-sync's pause between ticks, cut short by a pull ask (or a stop)."""
+    end = datetime.now(UTC) + timedelta(seconds=seconds)
+    while not stop.is_set() and datetime.now(UTC) < end:
+        if data is not None and pull_asked(data):
+            return
+        stop.wait(min(step_s, seconds))
+
+
 class GitLink:
     """The lab-sync worker's clock for publish and pull. LAB_MODE=local: never publishes, follows main instead."""
 
-    def __init__(self, root: Path, env: Mapping[str, str] | None = None):
+    def __init__(self, root: Path, env: Mapping[str, str] | None = None, data: Path | None = None):
         from .research.resources import mode
-        self.root, self.s, self.mode = root, GitSettings.from_env(env), mode(env)
+        self.root, self.s, self.mode, self.data = root, GitSettings.from_env(env), mode(env), data
         self.last_pull: datetime | None = None
         self.last_publish: datetime | None = None
         self.last_error: str = ""
@@ -362,17 +436,29 @@ class GitLink:
         now = now or datetime.now(UTC)
         cfg = config(self.root)
         done = {}
+        ask = pull_asked(self.data) if self.data is not None else None
         try:
             blocked = ""
-            if cfg["pull"] and (self.last_pull is None or now - self.last_pull >= timedelta(minutes=cfg["pull_every_min"])):
+            if ask and not cfg["pull"]:
+                _answer(self.data, ask, {"error": "pulling is off on this Lab (control/bot.yaml git.pull)"})
+            if cfg["pull"] and (ask or self.last_pull is None
+                                or now - self.last_pull >= timedelta(minutes=cfg["pull_every_min"])):
                 self.last_pull = now
                 try:
                     r = (follow(self.root, self.s) if self.mode == "local"
                          else pull(self.root, self.s, list(cfg["publish_paths"])))
                     if r["changed"]:
                         done["git:pull"] = r
+                    if ask:
+                        _answer(self.data, ask, {"result": r})
                 except Blocked as e:                                 # publishing still goes on (aside)
                     blocked = str(e)
+                    if ask:
+                        _answer(self.data, ask, {"error": f"blocked: {e}"})
+                except (GitError, subprocess.TimeoutExpired) as e:
+                    if ask:
+                        _answer(self.data, ask, {"error": _clean(str(e), self.s)})
+                    raise
             if cfg["publish"] and self.mode != "local" and (self.last_publish is None or now - self.last_publish >= timedelta(minutes=cfg["publish_every_min"])):
                 self.last_publish = now
                 r = publish(self.root, paths=list(cfg["publish_paths"]), s=self.s)

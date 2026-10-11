@@ -224,6 +224,7 @@ tradelab validate [file]                        strategy files; must be clean
 tradelab knowledge check · archive suggest       the knowledge rules to move · what the archive rule would take
 python -m tradelab.research.draftcheck <file>   a draft strategy or formation, as the Lab will import it
 tradelab trader status · research status · research backfill --next family@vN
+tradelab vps pull                               on the PC, after a push: the VPS pulls main now (not within 5 min)
 git log --since="<time>" --name-only --format="%h %s" -- results/ strategies/ formations/ knowledge/ control/
 ```
 

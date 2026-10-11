@@ -470,6 +470,11 @@ def trader_action(root: Path, data: Path, action: str) -> str:
     raise ValueError(action)
 
 
+def _gitsync():
+    from .. import gitsync
+    return gitsync
+
+
 def trader_summary(root: Path, data: Path) -> dict:
     return Lab(root, data, os.environ).summary()
 
@@ -488,6 +493,8 @@ CALLS = {
     "research_op": research_op,
     "prioritize": prioritize,
     "backfill_grid": backfill_grid,
+    "pull_now": lambda root, data, wait_s=15.0: _gitsync().pull_now(data, min(float(wait_s), 15.0)),   # `tradelab vps pull`
+    "pull_state": lambda root, data: _gitsync().pull_answer(data),
 }
 
 
