@@ -45,7 +45,7 @@ the Trader: takes new code at 01:07, 07:07, 13:07, 19:07 when idle
 | Inventor → Manager | PLAN.md → For the Manager | a Manager task it saw undone, or a handoff that was the Manager's to decide |
 | Inventor → Developer | PLAN.md → For the Developer | the toughest builds, ranked; the Inventor keeps the thinking (what and why), the Developer does the building |
 | Developer → Inventor | PLAN.md → For the Developer (end of list), Last runs | a tough task it met on the way; what it finished and how it was tested |
-| Manager, Developer → Local agent | TODO.md → Local agent | what needs the PC, Docker or the Trader to check |
+| Manager, Developer → Haiku slot | TODO.md → a Haiku slot | what needs the running Lab, Docker or the Trader to check (on the VPS, `ssh vps1`) |
 | Any agent → owner | TODO.md → For you, research/review.md, the phone (good news only) | decisions only the owner can make; each run's short review |
 | Inventor, Manager → free agents | research/topics.yaml | the Inventor's questions (`for: inventor`) on top; the Manager keeps ≥ 5 waiting |
 | Lab → everyone | results/SINCE.md | what changed since each agent's last commit, and the decisions left for it |

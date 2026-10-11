@@ -92,7 +92,7 @@ A knowledge rule names its test (`**Tested by:** …`) and its answer is written
    `→ Manager <date>: <done, left>` under it.
 5. **A silent Lab or a stale Trader is not an alarm** (owner, 2026-10-05). It is a problem only when the Lab
    **is** publishing while the Trader's rows stay old across trading hours for more than a day: one line in the
-   run note and a Local agent task.
+   run note and a small Haiku task (a check on the VPS Lab).
 6. **Notifications to the owner's phone: only good news** (the PushNotification tool): a strategy whose interval
    stays above 0 on ≥ 100 trades after costs, a formation `confirmed`, the evolver keeping a version. Problems go
    to the run note and TODO.md, never to the phone.
@@ -128,7 +128,7 @@ Right after the owner's findings (0 · Start, step 4) and before Task 1, every r
 Read `results/HEALTH.md`, `results/LAB.md` (every worker on the newest commit?), `results/HARVESTER.md` (an
 agent stuck, topics failing) and `results/BRIEF.md`. **Broken** (a worker on old code for hours, a service
 down, an error repeating, a report not updated while the Lab is online) → a small fix you can make now, or a
-task in TODO.md's Local agent slot (the PC's work), and the run note.
+small task in a TODO.md Haiku slot (a check on the VPS Lab, `ssh vps1`), and the run note.
 
 ## Task 2 · Read the results, archive what failed
 
@@ -251,7 +251,7 @@ welcome). Sizes: ~10 searches for a medium topic, ~25 for a big one. Keep PLAN.m
 
 With tasks 1-5 done and time left: complete tasks from the **`### Haiku N`** and **`### Sonnet N`** slots of TODO.md
 (owner, 2026-10-09). **At most 3 tasks per run**, taken in slot order. Only in a slot that is not `· WORKING`, not
-blocked, not the Local agent's or the owner's, and only a task you can finish, test and commit in this run: mark the
+blocked, not the owner's, and only a task you can finish, test and commit in this run: mark the
 slot `· WORKING` while you work (CLAUDE.md, Start of every session 5), finish it completely, then remove the mark
 and your lines. Never an Opus task (design, statistics, medium or big): those are the Opus slots' (the Developer's
 or a session's) or the Inventor's.

@@ -4,7 +4,7 @@ The Lab publishes what it writes (reports, formation verdicts, evolver versions,
 
 The repo is `JacekPodanowski/TradeLab` (**private**), and the Lab uses it as `origin`. Git on the PC already has your credentials, so `git push` works for you. The Lab's **container** has none, so it needs a token.
 
-**Status (2026-10-01):** the token is in `.env` and works (fetch and a dry-run push from `lab-sync`); `publish` / `pull` are still off until the local agent switches them on (TODO.md, T-36). It expires after 90 days: renew it with step 1.
+**Status (2026-10-01):** the token is in `.env` and works (fetch and a dry-run push from `lab-sync`); `publish` / `pull` are on, on the VPS Lab only (the PC's Lab, `LAB_MODE=local`, never commits). It expires after 90 days: renew it with step 1.
 
 ## 1. Make a token (5 minutes)
 
@@ -61,7 +61,7 @@ Built 2026-10-01 (cloud session); the switches are yours:
 2. GitHub → the repo → **Settings → Secrets and variables → Actions**: `MANAGER_ROUTINE_URL` and `MANAGER_ROUTINE_TOKEN`. Without them the gate only writes what it would have done (a warning in the run).
 3. **Settings → General → Pull Requests:** allow auto-merge. **Settings → Rules → Rulesets** → new branch ruleset on `main`: require the status check `ci / tests` (so no pull request merges red), and add **Repository admin** (your token, which the Lab pushes with) and the **Claude** GitHub App (cloud sessions merge their finished work, CLAUDE.md rule 9) to the **bypass list**, so their direct pushes to `main` aren't refused. Don't turn on "Restrict pushes" without that list.
 4. **Issues → Labels:** create `manager`.
-5. Then the local agent switches publishing on (§2; TODO.md → Local agent).
+5. Then switch publishing on (§2): on the VPS Lab only.
 
 ## 5. Cloud sessions and the Lab
 
@@ -69,7 +69,7 @@ A cloud session (claude.ai/code) has no `.env`, no `data/` and no Docker; the La
 
 - **Cloud → Lab:** the cloud session pushes its finished work straight to `main`, a fast-forward (CLAUDE.md, rule 9). Within `pull_every_min` the Lab pulls it. **New code runs by itself:** lab-sync, research, analyzer and the dashboard each notice a new `src/` (the dashboard within a minute) and exit; Docker (`restart: unless-stopped`) starts them again on the new code (the Lab's image installs the mounted repo in editable mode; every research task saves its place first, docs/CORES.md). A changed `pyproject.toml` needs `docker compose up -d --build`: the workers keep their code and lab-sync raises `LAB_REBUILD` once. The **Trader** doesn't reload: it rebuilds itself after the Manager's runs (docs/DOCKER.md). Off with `git.reload_code: false` in `control/bot.yaml`.
 - **Research questions** go as a job file, `control/jobs/<id>.yaml` ([RESEARCH.md](RESEARCH.md)): the research worker runs it, and its answer comes back in `results/jobs/<id>.md`.
-- **Steps that need a person or the PC** (a real run, a Docker check, a restart) are tasks under TODO.md's **Local agent** slot.
+- **Steps that need a person or the PC** (a real run, a Docker check, a restart) are small tasks in a TODO.md **Haiku** slot, run by a session on the owner's PC (`ssh vps1`).
 - **Lab → cloud:** everything the Lab writes reaches `main` within `publish_every_min`: the brief and reports, formation verdicts, evolver versions, partner messages, and **`results/LAB.md`**: the commit of main's last `src/` change, the code commit each worker runs (older = it restarts soon; a Lab publish or a config change moves neither, so LAB.md changes only with new code, a setting or an error), the git switches, the research worker's backtests side by side, and the last git error. A cloud session reads it to know whether its merge has arrived and runs.
 - **What the Lab's data says, without `data/`** (T-43): `data/` never leaves the PC (it holds the account login), so the Lab writes the aggregates a cloud task needs into `results/`: **`BACKFILL.md`** (the grid, and after a cost model change the old mean R per trade and N beside the current ones, and the 5Y/10Y tracks the new 3Y result re-gated) , **`EVOLVER.md`** (the research worker, after each evolver step: per family the last search with its hours, backtests, `from_cells`, outcome and why; the search in progress; the last 30 events; the out-of-sample folds and the first candidates of the latest search; whether the evolver waits) and **`data/invert.csv`** (every version the invert screen judged, with its numbers), and **`DATA.md`** (weekly: suspect bars in the M1 cache). Only R, counts and verdicts: no trades, no account data. A cloud task that needs more asks for a new summary here rather than for `data/`.
 

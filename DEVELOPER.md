@@ -73,7 +73,7 @@ and 17:00) marks and ranks the tasks; the Manager ([MANAGER.md](MANAGER.md), 16:
 - **Docs:** the topic doc the task names, and CLAUDE.md's code map if you added a module. Lean: what changed and how
   to use it.
 - **What only the Lab or the Trader can check** (a real run on the data, a first evolver chain, a day on the demo)
-  → one small Local agent task in TODO.md: what to run and what counts as passing. That doesn't leave your task
+  → one small task in a TODO.md Haiku slot: what to run and what counts as passing. That doesn't leave your task
   unfinished: the code, its tests and its docs are the task.
 - **Can't finish** (a blocker you couldn't see, a design question only the owner can answer): commit only what works
   and is tested, write what's left as the task's next part on its line, set the slot `· STOPPED` with that, and put
@@ -86,7 +86,7 @@ and 17:00) marks and ranks the tasks; the Manager ([MANAGER.md](MANAGER.md), 16:
    (`date · Title (T-nn) · BIG · DONE · what came out`), the slot's mark and Status removed. Correct any line your
    work made stale (CLAUDE.md, Rules of work 8).
 2. **PLAN.md → Last runs:** `Developer (<model>) · <UTC time> · <task title>: done (or part k of n) · how it was
-   tested · what's left, the Local agent task`.
+   tested · what's left, the Haiku check task`.
 3. **The review: `research/review.md`**, overwritten, the shape of MANAGER.md (End of every run 2) with
    `by: Developer`: a title and at most 5 sentences, what now works that didn't, in **bold**.
 4. **Commit and push to `main`**: one commit, `developer: <task title> (<UTC date> 02:00)`; a rejected push →
