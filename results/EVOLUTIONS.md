@@ -2,7 +2,7 @@
 
 The evolver's climb (T-69, docs/EVOLUTION.md §4): from a family's best version, every round tries each tune param one step down and up and each optional filter on or off on **train**, keeps the steps better than the current best (total and R a trade higher, 80-125% of its trades, the gain >= 1 standard error, >= 60% of the years), combines them, and the round's best is evolution e<k>. **Check** (the last 36 months before the holdout) is read once, after the chain: the pick is the latest evolution at least the base's total and R a trade there, on >= 100 trades. Hints = how far the round's starting trades went (MFE, from the backtest's own record): the why of a change, never its judge.
 
-**Now:** noise test of C-0141 supertrend_ema200_trend@v2: path 43 of 100, 0 of 42 at least as good as its gain +0.061R a trade.
+**Now:** noise test of C-0141 supertrend_ema200_trend@v2: path 52 of 100, 0 of 51 at least as good as its gain +0.061R a trade.
 
 ## crypto_donchian_trend: C-0158 from crypto_donchian_trend@v1 · 2026-10-10 · **refused**
 
