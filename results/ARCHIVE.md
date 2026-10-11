@@ -3,8 +3,7 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- formation **adr_exhaustion_reversal**: rejected; 7,954 events; excess +0.03 R; as a trade -0.13R after costs on 10,303
-- formation **gold_london_open_0815**: rejected; 2,574 events; excess -0.02 R; as a trade -0.20R after costs on 2,574
+- nothing
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-11 · **xtiusd_seasonal_driving_long** · 10Y +0.40R/tr ±1.12 on 17 trades: about 2 trades a year, can never reach 100, interval spans 0 (untestable)

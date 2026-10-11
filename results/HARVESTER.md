@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** running `explore-20261011-2120` since 2026-10-11T21:21:04Z
+**Agent:** idle
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -17,7 +17,7 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `explore-20261011-2025` | result in research/inbox/free/explore-20261011-2025.md (2026-10-11) · 22 searches of about 15 |
 | `explore-20261011-2045` | result in research/inbox/free/explore-20261011-2045.md (2026-10-11) · 22 searches of about 15 |
 | `explore-20261011-2101` | result in research/inbox/free/explore-20261011-2101.md (2026-10-11) · 12 searches of about 15 |
-| `explore-20261011-2120` | running |
+| `explore-20261011-2120` | result in research/inbox/free/explore-20261011-2120.md (2026-10-11) · 27 searches of about 15 |
 
 ## Imports
 
@@ -25,6 +25,8 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-10-11 | `wvf_panic_spike` | explore-20261011-2120#2 | invalid: dry run: never fires: true on 0 of 5852 XAUUSD H1 bars in the last year (a condi |
+| 2026-10-11 | `strategies/smash_day_reversal/v1.tsf.yaml` | explore-20261011-2120#1 | testing |
 | 2026-10-11 | `gold_london_open_0815` |  | archived: rejected; 2,574 events; excess -0.02 R; as a trade -0.20R after costs on 2,574 |
 | 2026-10-11 | `adr_exhaustion_reversal` |  | archived: rejected; 7,954 events; excess +0.03 R; as a trade -0.13R after costs on 10,303 |
 | 2026-10-11 | `overnight_first_halfhour_reversal` |  | archived: rejected; 4,820 events; excess +0.01 R; as a trade -0.16R after costs on 4,811 |
@@ -43,5 +45,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-10 | `hour_range_break_fade` |  | archived: rejected; 20,761 events; excess -0.01 R; as a trade -0.13R after costs on 22,973 |
 | 2026-10-10 | `midday_mean_reversion` |  | archived: rejected; 25,714 events; excess +0.01 R; as a trade -0.17R after costs on 25,685 |
 | 2026-10-10 | `macd_sma200_cross` | explore-20261010-2149#3 | archived: 3Y +0.001R/tr on 463 (not above +0.02: no edge now), 10Y -28.4R (-0.02R/tr) on 1 |
-| 2026-10-10 | `pitter_pattern` | explore-20261010-2149#2 | archived: 3Y -0.10R/tr ±0.01 on 19736: loses now, the interval is below 0 |
-| 2026-10-10 | `three_amigos` | explore-20261010-2149#1 | archived: 3Y -0.06R/tr ±0.03 on 3181: loses now, the interval is below 0 |

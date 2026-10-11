@@ -1,0 +1,90 @@
+# Harvested from explore-20261011-2120#1 by the free research agents (2026-10-11); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: smash_day_reversal
+  version: 1
+  name: Larry Williams Smash Day Reversal
+  author: webharvester
+  created: '2026-10-11'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD, NAS100, EURUSD, GBPUSD, BTCUSD, XTIUSD. Larry Williams Smash Day reversal. Long:
+    the previous bar closes below the low of the bar before it and below the lowest low of the prior $lookback bars (a fresh
+    multi-bar low), and the smash bar is not an outside bar; enter long when price breaks the smash bar''s high. Short mirrors.
+    Stop at the smash bar''s opposite extreme, target a fixed R multiple. Source: Larry Williams, "Long-Term Secrets to Short-Term
+    Trading" (Smash Day); MQL5 Part 12 (model); RogueQuant backtest (rules + evidence), April 2025.
+
+    '
+  tags:
+  - reversal
+  - breakout
+  - price-action
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261011-2120#1
+market:
+  symbols:
+  - XAUUSD
+  - NAS100
+  - EURUSD
+  - GBPUSD
+  - BTCUSD
+  - XTIUSD
+  timeframes:
+  - H4
+  - H1
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: true
+  max_hold: 48h
+params:
+  lookback: 3
+  rr: 3.0
+indicators: {}
+open:
+  long:
+    trigger: close > high[1] and close[1] < low[2] and close[1] < lowest(low, $lookback)[2] and not (high[1] > high[2] and
+      low[1] < low[2])
+    order:
+      type: market
+  short:
+    trigger: close < low[1] and close[1] > high[2] and close[1] > highest(high, $lookback)[2] and not (high[1] > high[2] and
+      low[1] < low[2])
+    order:
+      type: market
+  max_per_day: 2
+  one_position: true
+close:
+  stop_loss:
+    price: low[1]
+  take_profit:
+    r: $rr
+evolution:
+  tune:
+    lookback:
+      role: entry
+      choices:
+      - 3
+      - 5
+      - 8
+    rr:
+      role: target
+      min: 1.0
+      max: 4.0
+      step: 0.5
+risk:
+  size: default
