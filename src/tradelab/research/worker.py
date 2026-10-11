@@ -244,6 +244,13 @@ class ResearchWorker:
         except Exception as e:                           # noqa: BLE001  never stops the research loop
             log.warning("archive: %s", e)
 
+        try:                                             # equal-swing sizing: control/sizing.yaml, once a month
+            from .sizing import update                   # (owner, 2026-10-12; I-024)
+            if update(self.root):
+                log.info("sizing: control/sizing.yaml updated")
+        except Exception as e:                           # noqa: BLE001  never stops the research loop
+            log.warning("sizing: %s", e)
+
     def _ops(self, on: bool) -> None:
         """The checks a cloud agent asked for (control/ops/*.yaml, ops.py): the ones that run in this container, in a
         thread of their own (a pytest run takes minutes). Only the VPS runs them."""

@@ -38,7 +38,7 @@ from ..strategy.series import BarSeries
 from ..strategy.orders import entry_orders, order_price, reached
 from ..strategy.spec import SpecError, load as load_doc, track_doc, tracks as doc_tracks
 from ..symbols import active_symbols, trading_day
-from .risk import Book, Safety, check, conversion_pair, quote_currency, size
+from .risk import Book, Safety, Sizing, check, conversion_pair, quote_currency, size
 
 log = logging.getLogger("tradelab.trading")
 UTC = timezone.utc
@@ -79,6 +79,7 @@ class Trading:
         self.skipped: list[str] = []
         self.bot: dict = {}
         self.safety = Safety()
+        self.sizing = Sizing()
         self.feed: LiveBars | None = None
         self._feed_broker = None
         self.last_minute: int | None = None
@@ -104,6 +105,7 @@ class Trading:
         self.bot = _yaml(root / "control" / "bot.yaml")
         self.archived = set(_yaml(root / "control" / "portfolio.yaml").get("archived") or [])
         self.safety = Safety.load(root / "control" / "safety.yaml")
+        self.sizing = Sizing.load(root / "control" / "sizing.yaml")
         active = active_symbols(root)
         versions = {}
         for p in sorted((root / "strategies").glob("*/v*.tsf.yaml")):
@@ -300,6 +302,7 @@ class Trading:
         equity = acc.equity if acc.equity is not None else acc.balance
         per = float(risk_cfg.get("per_trade", 100))
         risk_money = equity * per / 100 if risk_cfg.get("mode") == "percent" else per
+        risk_money *= self.sizing.weight(x.strategy.split("@")[0])   # equal-swing sizing (control/sizing.yaml), 1.0 while off
         sl, tp = info.round_price(s.sl), (info.round_price(s.tp) if s.tp is not None else None)
         sz = size(risk_money, entry, sl, info, to_acc, max_risk=risk_money * 1.5)
         if sz.code:

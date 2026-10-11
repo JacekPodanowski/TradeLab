@@ -838,6 +838,20 @@ def _knowledge_results(args) -> int:
     return 0
 
 
+def _sizing(args) -> int:
+    """tradelab sizing show | update: control/sizing.yaml (research/sizing.py)."""
+    import yaml
+    from .paths import repo_root
+    from .research import sizing
+    root = repo_root()
+    if args.action == "update":
+        doc = sizing.update(root, force=args.force)
+        print("control/sizing.yaml written" if doc else "nothing to update (this month's is done, or no 10Y figures yet)")
+    doc = sizing.load(root)
+    print(yaml.safe_dump(doc, sort_keys=False) if doc else "no control/sizing.yaml yet")
+    return 0
+
+
 def _archive(args) -> int:
     """Move what doesn't work to archive/ (src/tradelab/archive.py), bring it back, or list what the rules suggest."""
     from . import archive as ar
@@ -1316,6 +1330,10 @@ def build_parser() -> argparse.ArgumentParser:
     kn = sub.add_parser("knowledge", help="the compendium's rules and their tests").add_subparsers(dest="action", required=True)
     kn.add_parser("check", help="every rule names its test; what to move to Proven or failed.md").set_defaults(fn=_knowledge_check)
     kn.add_parser("results", help="write every named test's current answer into its rules").set_defaults(fn=_knowledge_results)
+    sz = sub.add_parser("sizing", help="equal-swing sizing: each family's risk multiplier (control/sizing.yaml)")
+    sz.add_argument("action", choices=("show", "update"), nargs="?", default="show")
+    sz.add_argument("--force", action="store_true", help="update: recompute even if this month's is done")
+    sz.set_defaults(fn=_sizing)
     ar = sub.add_parser("archive", help="move a failed strategy / formation and its reports to archive/")
     a = ar.add_subparsers(dest="what", required=True)
     for kind in ("strategy", "formation"):

@@ -129,6 +129,7 @@ Uptime counts: a bar the Trader never evaluated (offline, no data) is a `NOT_EVA
 
 ## 6. Risk in research mode
 
+- **Equal-swing sizing** (owner, 2026-10-12; `control/sizing.yaml`, written monthly by `research/sizing.py`, carried in the bundle): while `enabled: true`, a family risks `risk.per_trade × w(family)` (w = target daily swing ÷ the family's 10Y `sd_day`, 0.25–3.0, at most ×1.5 a month, 1 without a 10Y figure), rounded down to the lot step; every safety check, `max_risk_per_trade_pct` included, is unchanged and refuses what is too large. Off (the default) nothing changes.
 - **The same fixed money risk on every trade** (`control/bot.yaml` → `risk.per_trade: 100`). Every result is in **R**, computed from the actual risk after lot rounding.
 - No compounding, no cross-strategy stop-outs. Owner-only `control/safety.yaml` holds only **bug catchers**, set so normal research losses never trip them:
   - 10% total open risk

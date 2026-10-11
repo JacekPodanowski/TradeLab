@@ -65,6 +65,7 @@ The `tradelab` CLI. In the Lab's containers prefix `docker compose exec lab-sync
 | `tradelab research since [--write]` | `results/SINCE.md`: what changed since the Manager's and the Inventor's last run (the Lab writes it by itself; without `--write` it prints it) |
 | `tradelab research harvester [status\|sync\|check <file>]` | The free research agents: state / the Lab's half once / an inbox file's draft blocks validated ([FREE_RESEARCH.md](FREE_RESEARCH.md)); `run` is the container's (refused on the PC without `--on-host`) |
 | `tradelab archive suggest` | What the rules say should go to the archive (rejected formations; families by the archive rule: no edge now and none over 10Y, or losing now); `watch`: families with the Inventor (since when; archived after 7 days without a new version or `# iterating`); `owner`: a demo-trading family the rule would archive. Updates research/archive_watch.json |
+| `tradelab sizing show` / `update [--force]` | The equal-swing risk multipliers (`control/sizing.yaml`: `enabled`, `target_sd_day`, per-family `weights`); `update` recomputes now (the Lab does it once a month) |
 | `tradelab archive strategy\|formation <name> --why "…"` / `restore strategy\|formation <name>` | Move one (and its reports; a family also leaves the portfolio) to `archive/`, or bring it back (CLAUDE.md task F) |
 
 ## Git (the Lab ↔ GitHub)

@@ -1,0 +1,4 @@
+# Equal-swing sizing (research/sizing.py fills it once a month). enabled: false = no effect; the owner switches it on (T-126).
+enabled: false
+target_sd_day:
+weights: {}

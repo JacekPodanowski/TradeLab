@@ -68,9 +68,6 @@ Haiku (the Keeper, KEEPER.md Task 5). Small. The Keeper's first pass (2026-10-11
 
 **Suggested model:** Sonnet: well-specified work on existing code.
 
-#### Size each family to an equal swing, switched off (T-122)
-Sonnet. Medium. The design [docs/superpowers/specs/2026-10-12-swing-score-design.md](docs/superpowers/specs/2026-10-12-swing-score-design.md) §3 (IDEAS.md I-024, approved). Needs `evolver/score.py` (T-119, Opus 1's first task): pull `main`; until it lands, build the Trader side first. **The Lab:** `src/tradelab/research/sizing.py`, run once a month (the first day, beside candidates.py's 10-minute block): per family w = `target_sd_day` ÷ the family's 10Y `sd_day` (its trading version, all its tracks together), within 0.25–3.0, at most ×1.5 or ÷1.5 against last month, w = 1 without a 10Y cell or under 100 trades on it; `target_sd_day` set once (the median `sd_day` of the enabled families on the first run) and then frozen. It writes `control/sizing.yaml` (`enabled: false`, `target_sd_day`, `weights: {family: w}`, `updated`, `from: {family: {version, sd_day}}`); `tradelab sizing show` prints it. **The Trader:** node/bundle.py carries sizing.yaml; execution/risk.py risks `risk.per_trade × w(family)` only when `enabled: true`, rounded down to the lot step, every safety check unchanged (3× stays under `max_risk_per_trade_pct`, never change control/safety.yaml). T-126 switches it on. **Files:** src/tradelab/research/sizing.py, the research service's 10-minute block, node/bundle.py, execution/risk.py, cli.py, control/sizing.yaml, tests/unit/test_sizing.py (frozen target, the limits, the monthly step, the no-10Y default) and the risk and bundle tests (the multiplier, rounding down, the safety cap still refuses). **Docs:** docs/ARCHITECTURE.md §6, docs/COMMANDS.md, CLAUDE.md (Code map; control/ in the Project map). ⚠ **Careful:** risk.py and bundle.py run in the Trader, which redeploys itself an hour after `main` moves: with `enabled: false` its trading must not change (a test says so). The full suite before merging (execution is shared code).
-
 ### Sonnet 2
 
 `You are Sonnet 2: do every task assigned to you in TODO.md, following CLAUDE.md.`
@@ -137,6 +134,7 @@ The Inventor's (INVENTOR.md, PLAN.md → Inventions 1), not a session's. Build w
 - Review the partner's `mtf_pullback_xau` `python:` block, then `tradelab validate --run-python`. **Blocked by:** their `python:` block with `trend_label`, `swing_structure`, `momentum_label` (validated as sent 2026-10-01: no python block; asked in TL-2 #12).
 
 ## History
+- 2026-10-12 · Size each family to an equal swing, switched off (T-122) · MEDIUM · DONE · research/sizing.py (monthly, frozen target, 0.25–3.0, ×1.5 step) writes control/sizing.yaml; the Trader risks per_trade × w only when enabled (off: unchanged); needs T-119 to write the 10Y whole-version row (symbol ALL, columns sd_day, n) in backtests.csv
 
 2026-10-12 · Add the seven new symbols the owner chose (T-123) · SMALL · DONE · USDCHF NZDUSD EURJPY GBPJPY UK100 JP225 XNGUSD in symbols, costs (estimates, no web check), groups (apidx, crypto, energy) and both broker maps; symbol cap test 20 to 30; T-124 can download
 

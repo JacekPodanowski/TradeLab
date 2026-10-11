@@ -5,13 +5,16 @@ the broker's lot step, so a trade never risks more than planned. The actual risk
 R is measured against. A stop so wide that even the minimum lot risks more than the per-trade cap is
 refused (MIN_LOT_TOO_RISKY), never sized up.
 
+Equal-swing sizing (control/sizing.yaml, docs/ARCHITECTURE.md §6): only when `enabled: true`, a family's risk is
+`per_trade × w(family)`; off (the default) the sizing is exactly the above. Every safety check stays as it is.
+
 Safety (control/safety.yaml, owner only): bug catchers, set so normal research losses never trip them.
 `check()` returns the first limit a new order would break, or None.
 """
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 import yaml
@@ -63,6 +66,26 @@ def size(risk_money: float, entry: float, sl: float, info: SymbolInfo, to_accoun
         if lots * per_lot > cap:
             return Size(0.0, lots * per_lot, "MIN_LOT_TOO_RISKY")
     return Size(lots, lots * per_lot)
+
+
+@dataclass(frozen=True)
+class Sizing:
+    """control/sizing.yaml: a risk multiplier per family (research/sizing.py writes it, monthly)."""
+    enabled: bool = False
+    weights: dict = field(default_factory=dict)
+
+    @classmethod
+    def load(cls, path: Path) -> "Sizing":
+        try:
+            doc = yaml.safe_load(Path(path).read_text(encoding="utf-8")) or {}
+        except (OSError, yaml.YAMLError):
+            return cls()
+        w = doc.get("weights") if isinstance(doc, dict) else None
+        weights = {str(k): float(v) for k, v in (w or {}).items() if isinstance(v, (int, float)) and v > 0}
+        return cls(doc.get("enabled") is True, weights)
+
+    def weight(self, family: str) -> float:
+        return self.weights.get(family, 1.0) if self.enabled else 1.0
 
 
 @dataclass(frozen=True)

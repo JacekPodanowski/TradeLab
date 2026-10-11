@@ -47,7 +47,7 @@ def strategy_files(root: Path, proven: set[str] | None = None) -> list[str]:
 
 
 def build(root: Path, proven: set[str] | None = None) -> dict:
-    rels = list(REQUIRED) + strategy_files(root, proven) + ["config/symbol_groups.yaml", "control/symbols.yaml"]
+    rels = list(REQUIRED) + strategy_files(root, proven) + ["config/symbol_groups.yaml", "control/symbols.yaml", "control/sizing.yaml"]
     rels += sorted(p.relative_to(root).as_posix() for p in (root / "config" / "brokers").glob("*.yaml"))
     files = {rel: _read(root, rel) for rel in rels if (root / rel).exists()}
     return {"version": 1, "created_at": datetime.now(UTC).isoformat(timespec="seconds"), "files": files,

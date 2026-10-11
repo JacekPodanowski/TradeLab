@@ -12,7 +12,7 @@ import yaml
 from tradelab.broker.base import SymbolInfo
 from tradelab.execution import trading as T
 from tradelab.execution.costs import NoCosts, costs_for
-from tradelab.execution.risk import Book, Safety, check, conversion_pair, quote_currency, size
+from tradelab.execution.risk import Book, Safety, Sizing, check, conversion_pair, quote_currency, size
 from tradelab.market.feed import LiveBars
 from tradelab.node.bundle import BundleStore, build
 from tradelab.node.runtime import TraderRuntime
@@ -100,7 +100,7 @@ def test_feed_builds_d1_from_h1_on_the_trading_day_and_only_closed_bars():
 
 
 # ---------------- the trading loop ----------------
-def make_trader(tmp_path, sim, bot=None, strategy=None):
+def make_trader(tmp_path, sim, bot=None, strategy=None, sizing=None):
     root = tmp_path / "repo"
     for rel in ("control/safety.yaml", "control/symbols.yaml", "config/symbol_groups.yaml"):
         (root / rel).parent.mkdir(parents=True, exist_ok=True)
@@ -110,6 +110,8 @@ def make_trader(tmp_path, sim, bot=None, strategy=None):
         b[k] = {**b.get(k, {}), **v} if isinstance(v, dict) else v
     (root / "control" / "bot.yaml").write_text(yaml.safe_dump(b), encoding="utf-8")
     (root / "control" / "portfolio.yaml").write_text("families:\n  test_always: {enabled: true}\n", encoding="utf-8")
+    if sizing is not None:
+        (root / "control" / "sizing.yaml").write_text(yaml.safe_dump(sizing), encoding="utf-8")
     (root / "strategies" / "test_always").mkdir(parents=True)
     (root / "strategies" / "test_always" / "v1.tsf.yaml").write_text(yaml.safe_dump(strategy or STRATEGY), encoding="utf-8")
     (root / "config" / "brokers").mkdir(parents=True, exist_ok=True)
@@ -259,6 +261,38 @@ def test_the_safety_file_refuses_an_oversized_risk(tmp_path):
     rt = make_trader(tmp_path, sim, bot={"risk": {"per_trade": 1000}})     # 0.1% > 0.05% per trade
     tick(rt, sim, next_minute())
     assert rows(rt, "decision")[0]["outcome"] == "MAX_RISK_PER_TRADE" and not sim.placed
+
+
+def _opened_risk(tmp_path, sizing, bot=None):
+    sim = SimBroker()
+    rt = make_trader(tmp_path, sim, bot=bot, sizing=sizing)
+    tick(rt, sim, next_minute())
+    return rows(rt, "decision")[0]["outcome"], rows(rt, "open")
+
+
+def test_sizing_off_changes_nothing(tmp_path):
+    _, base = _opened_risk(tmp_path / "a", None)
+    _, off = _opened_risk(tmp_path / "b", {"enabled": False, "weights": {"test_always": 0.5}})
+    assert base[0]["risk_money"] == off[0]["risk_money"]
+
+
+def test_sizing_on_scales_the_family_risk_and_rounds_down(tmp_path):
+    _, base = _opened_risk(tmp_path / "a", None)
+    _, half = _opened_risk(tmp_path / "b", {"enabled": True, "weights": {"test_always": 0.5}})
+    assert half[0]["risk_money"] <= 50 + 1e-6 and half[0]["risk_money"] == pytest.approx(base[0]["risk_money"] / 2, rel=0.1)
+
+
+def test_sizing_never_passes_the_safety_cap(tmp_path):
+    out, _ = _opened_risk(tmp_path, {"enabled": True, "weights": {"test_always": 3.0}}, bot={"risk": {"per_trade": 400}})
+    assert out == "MAX_RISK_PER_TRADE"                  # 3 x 400 = 1200 > 0.05% of the account
+
+
+def test_sizing_file_loads_defensively(tmp_path):
+    assert Sizing.load(tmp_path / "none.yaml").weight("x") == 1.0
+    p = tmp_path / "s.yaml"
+    p.write_text("enabled: true\nweights: {a: 2, b: -1, c: x}\n", encoding="utf-8")
+    s = Sizing.load(p)
+    assert s.weight("a") == 2 and s.weight("b") == 1 and s.weight("zz") == 1
 
 
 def test_paper_mode_records_without_orders(tmp_path):
