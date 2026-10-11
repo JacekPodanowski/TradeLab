@@ -49,7 +49,7 @@ def med_state(data: Path, now: datetime | None = None) -> dict | None:
 
 
 def pc_part(data: Path, worker: dict | None = None, now: datetime | None = None) -> dict:
-    """This PC's share of the work: {state, busy, cores, text}. state: off | sleep | backoff | full | normal |
+    """This PC's share of the work: {state, busy, cores, text}. state: off | one of helper.MODES |
     updating | unreachable. From data/helper/state.json while the helper runs here, else the VPS's view of it."""
     now = now or datetime.now(UTC)
     st = helper.read_state(data)
@@ -65,11 +65,12 @@ def pc_part(data: Path, worker: dict | None = None, now: datetime | None = None)
         elif mode == "backoff":
             state, why = "backoff", "back-off: " + (((st.get("load") or {}).get("why")) or "the PC is in use")
         else:
-            state, why = (mode or "normal"), helper.MODE_TEXT.get(mode or "normal", mode or "")
+            state = mode or helper.MODES[0]
+            why = helper.MODE_TEXT.get(state, state)
     else:
         h = (worker or {}).get("helper") or {}
         if h.get("online"):                                # the helper runs on another machine than this panel
-            busy, cores, state = int(h.get("running") or 0), int(h.get("cores") or 0), h.get("mode") or "normal"
+            busy, cores, state = int(h.get("running") or 0), int(h.get("cores") or 0), h.get("mode") or helper.MODES[0]
             why = helper.MODE_TEXT.get(state, state)
         else:
             busy, cores, state = 0, int(h.get("known_cores") or 0), "off"

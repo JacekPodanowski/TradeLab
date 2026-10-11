@@ -1,7 +1,7 @@
 """Runs the ops files that need Docker on the VPS (docs/VPS.md, phase 4; src/tradelab/ops.py).
 
-A cloud agent writes `control/ops/<id>.yaml` (kind `logs` or `compose_ps` here; the other kinds run inside the research
-service). Cron runs this every 2 minutes on the VPS, as root, in the repo:
+A cloud agent writes `control/ops/<id>.yaml` (`tradelab ops ask`; the host kinds run here: logs, compose_ps, stats, restart,
+git_status, env_keys; the other kinds run inside the research service). Cron runs this every 2 minutes on the VPS, as root, in the repo:
 
     */2 * * * * cd /opt/tradelab/TradeLab && python3 scripts/lab_ops.py >/dev/null 2>&1
 

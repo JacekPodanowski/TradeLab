@@ -1020,6 +1020,22 @@ def _strategy_params(args) -> int:
     return 0
 
 
+def _ops(args) -> int:
+    """`tradelab ops ask | show | clean` (opsask.py): the VPS Lab looked after through git, no ssh."""
+    from . import opsask
+    from .paths import repo_root
+    root = repo_root()
+    try:
+        if args.action == "ask":
+            return opsask.ask(root, args.kind, args.args, note=args.note, wait=args.wait)
+        if args.action == "show":
+            return opsask.show(root, args.id)
+        return opsask.clean(root)
+    except opsask.AskError as e:
+        print(f"ops {args.action}: {e}")
+        return 1
+
+
 # ======================================================================
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="tradelab")
@@ -1035,6 +1051,20 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--no-push", action="store_true", help="commit only")
     p.set_defaults(fn=_git)
     gi.add_parser("pull", help="git pull --ff-only").set_defaults(fn=_git)
+
+    op = sub.add_parser("ops", help="look after the VPS Lab from anywhere through git: ops files (docs/VPS.md)"
+                        ).add_subparsers(dest="action", required=True)
+    p = op.add_parser("ask", help="write control/ops/<id>.yaml, push it, (--wait) print the VPS's answer")
+    p.add_argument("kind", help="pytest research_status trader_status logs du compose_ps stats restart "
+                                "research_sleep research_wake git_status env_keys bundle")
+    p.add_argument("args", nargs="*", metavar="KEY=VALUE", help="e.g. service=research lines=80")
+    p.add_argument("--note", help="a line for whoever reads the answer")
+    p.add_argument("--wait", action="store_true", help="wait for the answer (25 min at most)")
+    p.set_defaults(fn=_ops)
+    p = op.add_parser("show", help="the answer to one ops file")
+    p.add_argument("id")
+    p.set_defaults(fn=_ops)
+    op.add_parser("clean", help="delete the answered ops files and their answers (one commit)").set_defaults(fn=_ops)
 
     pa = sub.add_parser("partner", help="partner messages: a simple inbox (docs/COMMUNICATION.md)").add_subparsers(
         dest="action", required=True)
