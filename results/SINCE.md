@@ -22,8 +22,9 @@ Research queue: empty: the cores are free.
   - 2026-10-10 · **xauusd_propfirm_mr** · 10Y -0.130R/tr on 114 (not above +0.02: no edge now), 10Y -14.8R (-0.13R/tr) on 114: none 
   - 2026-10-10 · **xauusd_xagusd_ema_rsi** · 3Y +0.013R/tr on 360 (not above +0.02: no edge now), 10Y -160.8R (-0.14R/tr) on 1169: n
   - … 22 more
-- version switches and improvements → control/portfolio.yaml, knowledge/compendium.md: 1
+- version switches and improvements → control/portfolio.yaml, knowledge/compendium.md: 3
   - tsmom_12m: pin -, prune ['v2'] (was -, -)
+  - supertrend_ema200_trend: pin ['v4', 'v6'], prune ['v1', 'v2', 'v3', 'v5'] (was ['v4'], ['v1', 'v2', 'v3'])
 - nothing new: strategies from formations
 
 Decisions left for the Manager:
@@ -32,6 +33,7 @@ Decisions left for the Manager:
 - 'looks broken' items: 6 → results/ARCHIVE.md: strategy halloween_index_long: v1: 54 trades over 10Y (under 100): unt; strategy metals_january_long: v1: 23 trades over 10Y (under 100): unte; strategy santa_claus_index_long: v1: 30 trades over 10Y (under 100): u …
 - with the Inventor (7 days): btc_asian_sweep_reclaim, ema200_adx_gold_cross, fx_ema_cross_daily_trend, ger40_orb, halloween_index_long …
 - formations inconclusive on all 10 years: cp_broadening_top_wide, nas100_turn_of_month_wide, pwh_pwl_sweep_reversal_eurusd_wide, trend_crash_rebound_wide
+- compendium entries marked why TODO: 1 (supertrend_ema200_trend v6 over v5 · 2026-10-11) → knowledge/compendium.md
 
 ## Inventor: since its last run (2026-10-11 17:05, d7b5888)
 - backfill: 5 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
@@ -42,7 +44,10 @@ Decisions left for the Manager:
 - job answers: 10 new → results/jobs/<name>.md: auto-placebo-golden_master-v2, auto-placebo-index_orb-v3, auto-placebo-supertrend_ema200_trend-v6 …
 - evolver: 1 search(es) → results/EVOLVER.md: 1 kept, 0 refused, 0 error(s)
   - xauusd_h4_donchian: nothing (no evolution: no step better on train, at full and half steps)
-- nothing new: formation verdicts, imports, archived, version switches, strategies from formations
+- version switches and improvements → control/portfolio.yaml, knowledge/compendium.md: 2
+  - supertrend_ema200_trend: pin ['v4', 'v6'], prune ['v1', 'v2', 'v3', 'v5'] (was ['v4'], ['v1', 'v2', 'v3'])
+  - compendium entry supertrend_ema200_trend v6 over v5 · 2026-10-11
+- nothing new: formation verdicts, imports, archived, strategies from formations
 
 Decisions left for the Inventor:
 - with the Inventor (7 days): btc_asian_sweep_reclaim, ema200_adx_gold_cross, fx_ema_cross_daily_trend, ger40_orb, halloween_index_long …

@@ -6,7 +6,7 @@ families:
   index_orb:         {enabled: true, pin: [v2], prune: [v1]}   # v2 replaces v1 (the Lab, by the rule, 2026-10-09)
   tsmom_12m:         {enabled: false, prune: [v2]}    # no longer iterating (Inventor 2026-10-11): v3 (the BTCUSD fix) 10Y -10.9R vs v1 -7.9R, the 5 new symbols lose (job tsmom-new-symbols, 10Y -0.07R on 580): dead, left to the archive rule; under test (owner session 2026-10-06): 12-month momentum, monthly; tests K-trends-001, K-algo-006
   nas100_orb30_break: {enabled: false}   # under test (Manager 2026-10-06): 30-min ORB break, stop at the middle: index_orb made cost-robust
-  supertrend_ema200_trend: {enabled: true, pin: [v4], prune: [v1, v2, v3]}    # on the demo (owner, 2026-10-06); v2 replaces v1 (owner, 2026-10-07: a better version is used instead): the H4 trend must agree, 10Y +0.09R/tr ±0.06 on 1,312 (v1 +0.04 ±0.05), above 0 from 3Y on, beats its placebo (p 0.011/0.001), 3x slippage 10Y +0.054; v4 replaces v3, v2 (the Lab, by the rule, 2026-10-09)
+  supertrend_ema200_trend: {enabled: true, pin: [v4, v6], prune: [v1, v2, v3, v5]}    # on the demo (owner, 2026-10-06); v2 replaces v1 (owner, 2026-10-07: a better version is used instead): the H4 trend must agree, 10Y +0.09R/tr ±0.06 on 1,312 (v1 +0.04 ±0.05), above 0 from 3Y on, beats its placebo (p 0.011/0.001), 3x slippage 10Y +0.054; v4 replaces v3, v2 (the Lab, by the rule, 2026-10-09); v6 replaces v5 (the Lab, by the rule, 2026-10-11)
   fx_ema_cross_daily_trend: {enabled: false}   # restored: backtests only until the Manager enables it
   xauusd_asia_drift: {enabled: false}   # restored: backtests only until the Manager enables it
   ger40_orb: {enabled: false}   # under test (Inventor 2026-10-07): index_orb's rule at the Xetra 09:00 open
