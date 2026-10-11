@@ -69,6 +69,7 @@ def due(root: Path, data: Path, now: datetime) -> str | None:
 def worker(root: Path, data: Path, env=None, stop: threading.Event | None = None, poll_s: float = 30.0,
            watch=None) -> None:
     """`watch` (codeversion.CodeWatch): between two runs, exit when main brought new src/ (Docker restarts it)."""
+    from ..idle import idle_wait, release_memory
     from ..sync.labdb import LabDB, db_url
     from .run import run
     env = os.environ if env is None else env
@@ -85,6 +86,7 @@ def worker(root: Path, data: Path, env=None, stop: threading.Event | None = None
             waiting, kind = True, None
         else:
             waiting = False
+        ran = bool(kind)
         if kind:
             try:
                 run(root, db.engine, kind=kind, data=data)
@@ -92,10 +94,14 @@ def worker(root: Path, data: Path, env=None, stop: threading.Event | None = None
                 log.exception("analyzer run (%s)", kind)
                 _mark_failed(data, now, kind)
         briefs, nightly = slots(load.schedule(root))
-        _heartbeat(data, now, min(next_due(briefs, now), next_due([nightly], now)))
+        nxt = min(next_due(briefs, now), next_due([nightly], now))
+        _heartbeat(data, now, nxt)
         if watch is not None and watch.check() == "code":
             return
-        stop.wait(poll_s)
+        if ran:
+            release_memory()                                   # a run's frames and caches go back to the OS
+        idle = not ran and not waiting                         # nothing due: sleep until the next slot (T-99)
+        stop.wait(idle_wait(poll_s, (nxt - now).total_seconds()) if idle else poll_s)
 
 
 def _heartbeat(data: Path, now: datetime, nxt: datetime) -> None:

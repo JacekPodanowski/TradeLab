@@ -1,6 +1,6 @@
 {# the live Cores card (docs/CORES.md): asks every 2 s with the version it shows; the server answers 204 until it changed;
    the answer is merged in place (data-morph, static/app.js), so changed values animate and progress bars glide #}
-<div class="card rc-card" id="researchCores" data-morph hx-get="/p/research/cores?v={{ cores_v | urlencode }}" hx-trigger="every 2s" hx-swap="outerHTML">
+<div class="card rc-card" id="researchCores" data-morph hx-get="/p/research/cores?v={{ cores_v | urlencode }}" hx-trigger="every 2s [!document.hidden]" hx-swap="outerHTML">
   <div class="card-h"><h2>Cores</h2><span class="hint">{% if left %}<span title="{{ left.title }}">{{ left.text }}</span>{% elif worker and worker.cores_limit %}{% if st.on %}{{ worker.cores_in_use }} of {{ worker.cores_limit }} in use{% else %}asleep{% endif %}{% endif %}</span></div>
   {% if worker_stale or not cores %}
   <div class="empty-state">{% if worker_stale %}The research worker isn't reporting.{% else %}No cores to show yet: the research service hasn't written its status.{% endif %}</div>

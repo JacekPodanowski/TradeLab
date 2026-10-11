@@ -398,3 +398,25 @@ def test_a_job_through_the_scheduler_gives_the_answer_of_one_at_a_time_and_write
         (one / "results" / "jobs" / "j1.md").read_text().split("\n", 1)[1]
     text = (two / "knowledge" / "under_test.md").read_text(encoding="utf-8")
     assert "**Tested by:** job j1\n**Result (job j1, " in text and "→ results/jobs/j1.md" in text
+
+
+def test_an_empty_queue_ends_the_workers_after_a_while_and_new_work_starts_them_again():
+    bt = Fake("backtests", ["b1"])
+    t = [1000.0]
+    s = Scheduler({p.lane: p for p in (bt, Fake("formations"), Fake("evolver"), Fake("knowledge"))}, 2, Manual, clock=lambda: t[0])
+    s.set_on(True)
+    s.step(NOW)
+    ex = Manual.made[-1]
+    ex.end(1, value="b1")
+    s.step(NOW)
+    assert not s.running() and s.ex is ex                                            # idle, but not for long yet
+    t[0] += 60
+    s.step(NOW)
+    assert s.ex is ex
+    t[0] += 61
+    s.step(NOW)
+    assert s.ex is None and ex.closed                                                # idle 2 minutes: no workers held
+    bt.keys += ["b2"]
+    s.dirty.add("backtests")
+    s.step(NOW)
+    assert s.ex is not None and s.ex is not ex and len(s.running()) == 1             # new work: workers again

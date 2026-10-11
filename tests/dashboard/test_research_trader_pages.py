@@ -274,7 +274,7 @@ def test_the_research_page_shows_the_cores_live(rc_client, repo):
     _write(repo, _core_status(seq=7))
     for html in (rc_client.get("/p/research").text, rc_client.get("/p/research/cores").text):
         for needle in ("Core 1", "Core 5", "any lane", "helping backtests", "backfill a 1Y", "test double_bottom_top",
-                       "job placebo-orb", "3 of 5 in use", 'hx-trigger="every 2s"', "since 10:00"):
+                       "job placebo-orb", "3 of 5 in use", 'hx-trigger="every 2s [!document.hidden]"', "since 10:00"):
             assert needle in html, needle
     v = "20261006100000.7.1"
     assert f'/p/research/cores?v={v}' in rc_client.get("/p/research/cores").text
@@ -347,7 +347,7 @@ def test_the_working_now_card_refreshes_from_the_runners_own_state(rc_client, re
     (work / "state.json").write_text(json.dumps({"running": "convert-x", "started": iso(now - dt.timedelta(minutes=3))}))
     (work / "live.json").write_text(json.dumps({"line": "2 searches or page reads, 1 file(s) written (a.yaml); latest: Bash x"}))
     html = rc_client.get("/p/harvester/now").text
-    assert 'hx-trigger="every 5s"' in html and "convert-x" in html and "3 min" in html
+    assert 'hx-trigger="every 5s [!document.hidden]"' in html and "convert-x" in html and "3 min" in html
     assert "2 searches or page reads, 1 file(s) written (a.yaml)" in html
     assert 'id="harvesterNow"' in rc_client.get("/p/harvester").text
 

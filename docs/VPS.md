@@ -213,6 +213,37 @@ helper](CORES.md#the-pc-helper) for the scheduling):
    `docker compose exec helper tradelab research full` prints the helper's mode and "link ok"; the panel's Cores card
    shows PC cores while research runs.
 
+## At rest (T-99, T-101)
+
+Owner, 2026-10-11: a container with nothing to do uses as little as it can, without slowing its real work. What was
+done: the research coordinator **ends its worker processes after 2 minutes with an empty queue** (`IDLE_EXIT_S` in
+`research/scheduler.py`) and starts them again with the next task (up to one 30 s check later), then returns freed
+heap pages to the OS (`idle.release_memory`); the analyzer **sleeps until its next scheduled slot** (30 s to 5 min,
+`idle.idle_wait`) and trims memory after each run; the code-watch of every service reads its config only when its
+60 s check is due (it read a file every 5 s); the panel's polling cards (top bar, Cores, harvester, helper) **pause in
+a hidden browser tab** (`[!document.hidden]`); postgres starts with `shared_buffers=64MB` (`PG_SHARED_MB`),
+`work_mem=8MB`, `max_connections=30` (apply with `docker compose up -d db`). Kept as they were: the Trader (never
+slower), lab-sync's one status call a minute (the Trader's gap detection), the research speed when busy.
+
+Measured on 2026-10-11 (12 samples of `docker stats --no-stream`, 30 s apart, before the changes; the VPS researching,
+the PC helper busy):
+
+| Service | VPS CPU % | VPS memory MiB | PC CPU % | PC memory MiB |
+|---|---|---|---|---|
+| research | 28 (busy) | 125-533 | | |
+| trader | 0.5 | 62 | | |
+| lab-api | 0.35 | 79 | | |
+| db | 0.01 | 34 | | |
+| lab-sync | 0.00 | 79 | | |
+| analyzer | 0.00 | 47 | | |
+| harvester | 0.01 | 11 | | |
+| autoheal | 0.6 | 6 | 9 (Windows' stats call adds to it) | 6 |
+| dashboard | | | 4 (a page open: polling) | 71-81 |
+| helper | | | 160 (busy) | 3,750 |
+
+Every VPS service except research was already under 1% CPU at rest; the saving is research's idle pool and the
+polling that stops with a hidden tab. The "after" numbers: T-104.
+
 ## Checks from the cloud (phase 4)
 
 A cloud agent needs no PC to look at the VPS. It writes **`control/ops/<id>.yaml`** to `main` (flat `key: value` lines,

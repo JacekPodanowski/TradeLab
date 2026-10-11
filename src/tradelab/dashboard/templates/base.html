@@ -55,7 +55,7 @@
 </header>
 
 {# status poll: the response is only out-of-band swaps, so the button keeps focus and the popover stays open #}
-<div id="statusPoll" hx-get="/p/status" hx-trigger="every 10s" hx-swap="none" hidden></div>
+<div id="statusPoll" hx-get="/p/status" hx-trigger="every 10s [!document.hidden]" hx-swap="none" hidden></div>
 
 <main id="main" aria-live="polite"></main>
 <footer id="foot">{% if sample %}Sample data (DASHBOARD_FIXTURES=1). Set DASHBOARD_FIXTURES=0 for the real panel.{% endif %}</footer>

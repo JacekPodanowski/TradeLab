@@ -25,7 +25,7 @@ def test_shell_has_topbar_status_and_nav(client):
     assert "Running" in html and '<span id="modeChip" class="mode demo">demo</span>' in html
     assert 'id="hbState" class="hb-state" title="Trader heartbeat">OK</span>' in html and "s ago" not in html
     assert 'id="medBtn"' in html and 'id="medData" hidden>' in html
-    assert 'hx-trigger="every 10s"' in html
+    assert 'hx-trigger="every 10s [!document.hidden]"' in html
     assert "sample data" in html
     assert "integrity=" in html and "htmx/2.0.4" in html and "idiomorph@0.7.3" in html
 

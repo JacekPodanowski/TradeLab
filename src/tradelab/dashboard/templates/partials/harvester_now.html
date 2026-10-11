@@ -1,7 +1,7 @@
   {# the live "Working on now" card: asks again every 5 s (as often as the agent's live line
      changes, research/harvester.py POLL_S) while the page is open and merges the answer in place
      (data-morph, static/app.js); owner, 2026-10-09 #}
-  <div class="card" id="harvesterNow" data-morph hx-get="/p/harvester/now" hx-trigger="every 5s" hx-swap="outerHTML">
+  <div class="card" id="harvesterNow" data-morph hx-get="/p/harvester/now" hx-trigger="every 5s [!document.hidden]" hx-swap="outerHTML">
     <div class="card-h"><h2>Working on now</h2>{% if h.current and h.current.budget %}<span class="hint">budget about {{ h.current.budget }} searches</span>{% endif %}</div>
     {% if h.current %}
     {% set c = h.current %}

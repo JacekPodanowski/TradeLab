@@ -73,10 +73,10 @@ class CodeWatch:
                 log.warning("code version of %s not recorded: %s", name, e)
 
     def check(self, force: bool = False) -> str | None:
+        if not force and time.monotonic() - self.checked < self.every_s:
+            return None                       # rate limit first: the config read below is a file read (T-99, T-101)
         from .gitsync import config
         if not self.start["src"] or not config(self.root)["reload_code"]:
-            return None
-        if not force and time.monotonic() - self.checked < self.every_s:
             return None
         self.checked = time.monotonic()
         now = fingerprint(self.root)
@@ -95,7 +95,7 @@ class CodeWatch:
         return None
 
 
-def stop_on_new_code(server, watch: "CodeWatch", poll_s: float = 5.0) -> None:
+def stop_on_new_code(server, watch: "CodeWatch", poll_s: float = 30.0) -> None:
     """The dashboard's watcher thread (2026-10-06: the research service restarted on new code and wrote a status
     the old dashboard couldn't read, a 500 until someone restarted it): when `watch` says "code", the uvicorn
     `server` shuts down cleanly and Docker starts the dashboard again on the new code, like the workers."""

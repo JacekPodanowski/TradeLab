@@ -47,6 +47,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Callable
 
+from ..idle import release_memory
 from . import lanes, progress
 from . import remote as remote_mod
 
@@ -59,6 +60,7 @@ MAX_DEATHS = 3                # a task whose worker died this often (out of memo
                                # again: a task too big for LAB_RAM_MB would otherwise loop forever (VPS, 2026-10-10)
 RATE_KEEP = 0.8                # a lane's seconds per weight: this much of the old value, the rest from the new task
 ACTIVE_REFRESH_S = 60          # a planner with work looks at its queue again at least this often
+IDLE_EXIT_S = 120              # nothing running and nothing to take for this long: the workers end, their memory is free (T-99)
 IDLE_REFRESH_S = 300           # a planner with nothing to do looks again after this (owner, 2026-10-06: 5 minutes)
 
 
@@ -268,6 +270,7 @@ class Scheduler:
         self.lane_result: dict[str, dict] = {}
         self.rates: dict[str, float] = {}                    # lane -> seconds per weight (Task.weight), learned
         self.rates_pc: dict[str, float] = {}                 # the same on the PC helper's cores
+        self.idle_since: float | None = None                 # since when nothing runs and nothing waits
         self.deaths: dict[tuple[str, str], int] = {}          # (lane, key) -> its workers that died, since the start
 
     # ---------------- what is running ----------------
@@ -332,6 +335,7 @@ class Scheduler:
         self._refresh(now or datetime.now(UTC))
         changed |= self._sync_remote()
         changed |= self._fill()
+        changed |= self._idle_rest()
         return self._bump(changed)
 
     def _bump(self, changed: bool) -> bool:
@@ -585,6 +589,22 @@ class Scheduler:
             changed |= self._fill_pass(helping)
         return changed
 
+    def _idle_rest(self) -> bool:
+        """Awake with an empty queue for IDLE_EXIT_S: the worker processes end (no idle pool holding memory); the
+        next step that has a task starts them again (`_fill_pass`). True when they ended."""
+        if self.ex is None or self.paused or self.running() or any(self.available(ln) for ln in self.planners):
+            self.idle_since = None
+            return False
+        if self.idle_since is None:
+            self.idle_since = self.clock()
+            return False
+        if self.clock() - self.idle_since < IDLE_EXIT_S:
+            return False
+        self.idle_since = None
+        self._rest()
+        release_memory()
+        return True
+
     def _fill_pass(self, helping: bool) -> bool:
         changed = False
         for slot in self.slots:
@@ -611,6 +631,8 @@ class Scheduler:
             if slot.remote:
                 self.remote.submit(slot.n, slot.tid, task.fn, task.args, task.title)
             else:
+                if self.ex is None:                            # ended while idle: start the workers again
+                    self.ex = self.make(self.local_n)
                 self.ex.submit(slot.n, slot.tid, task.fn, task.args)
         return changed
 

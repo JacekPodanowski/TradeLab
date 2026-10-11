@@ -43,6 +43,8 @@ services:
     logging: *logging
     mem_limit: ${RAM_DB_MB:-512}m
     cpu_shares: 256
+    command: ["postgres", "-c", "shared_buffers=${PG_SHARED_MB:-64}MB", "-c", "work_mem=8MB", "-c", "maintenance_work_mem=32MB",
+              "-c", "max_connections=30"]      # small at rest (T-99): the stock 128 MB buffers + 100 connections are for a bigger box
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}

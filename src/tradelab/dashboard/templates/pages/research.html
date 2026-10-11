@@ -26,7 +26,7 @@
             <button class="btn rec" hx-post="/p/research/override/clear" hx-target="#research" hx-swap="outerHTML"{% if not cfg.override %} disabled{% endif %}>Wake now</button>
           </div>
         </div>
-        <div class="rs-actions" id="helperCard" hx-get="/p/helper" hx-trigger="load, every 30s" hx-swap="innerHTML"></div>
+        <div class="rs-actions" id="helperCard" hx-get="/p/helper" hx-trigger="load, every 30s [!document.hidden]" hx-swap="innerHTML"></div>
       </div>
     </div>
   </div>

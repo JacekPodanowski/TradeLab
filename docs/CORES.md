@@ -147,6 +147,12 @@ helping, progress, started_at}, stopped, next: [{title, lane}]}]`, `cores_limit`
 CLI, the BRIEF and the status bar read (`current_job`, `jobs_running`, `last_result`, `idle_reason`,
 `jobs_waiting`, `waiting`, `topup`).
 
+## Idle: the workers end
+
+Awake with no task running and none waiting for 2 minutes (`IDLE_EXIT_S`), the scheduler ends its worker processes
+(their memory is free) and starts them again at the next step that has a task (a planner looks again every 5 minutes
+at most, or at once after a pull). Sleep does the same at once.
+
 ## Results into knowledge
 
 Every test a knowledge rule's `**Tested by:**` names (`job <id>`, a `control/jobs/<id>.yaml` path, `*` allowed,
