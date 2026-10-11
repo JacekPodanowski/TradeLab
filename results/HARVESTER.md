@@ -2,17 +2,17 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** idle
+**Agent:** running `crypto-eth-sol-xrp-h4-d1-published-rules` since 2026-10-11T23:16:16Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
 | topic | state |
 |---|---|
-| `tv-nas100-us500-h1-h4-strategy-scripts` | result in research/inbox/free/tv-nas100-us500-h1-h4-strategy-scripts.md (2026-10-11) · 14 searches of about 10 |
-| `tv-eurusd-gbpusd-h4-d1-strategy-scripts` | result in research/inbox/free/tv-eurusd-gbpusd-h4-d1-strategy-scripts.md (2026-10-11) · 23 searches of about 10 |
-| `mql5-usdjpy-audusd-usdcad-h1-h4-rules` | result in research/inbox/free/mql5-usdjpy-audusd-usdcad-h1-h4-rules.md (2026-10-11) · 21 searches of about 10 |
-| `weekly-monthly-trend-rotation-indices-gold` | result in research/inbox/free/weekly-monthly-trend-rotation-indices-gold.md (2026-10-11) · 10 searches of about 10 |
-| `repo-breakout-fill-and-slippage-models` | result in research/inbox/free/repo-breakout-fill-and-slippage-models.md (2026-10-11) · 1 searches of about 10 |
+| `crypto-eth-sol-xrp-h4-d1-published-rules` | running |
+| `ger40-xagusd-h1-h4-published-rules` | queued |
+| `trend-exit-and-stop-research-for-breakouts` | queued |
+| `gold-regime-filters-d1-published` | queued |
+| `fx-majors-h4-d1-trend-and-reversal-rules` | queued |
 | `explore-20261011-2140` | result in research/inbox/free/explore-20261011-2140.md (2026-10-11) · 15 searches of about 15 |
 | `explore-20261011-2202` | result in research/inbox/free/explore-20261011-2202.md (2026-10-11) · 2 searches of about 15 |
 | `explore-20261011-2223` | result in research/inbox/free/explore-20261011-2223.md (2026-10-11) · 20 searches of about 15 |
