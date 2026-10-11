@@ -1,0 +1,93 @@
+# Harvested from ger40-xagusd-h1-h4-published-rules#2 by the free research agents (2026-10-11); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: ger40_h1_dual_ma_long_trend
+  version: 1
+  name: GER40 H1 Long-only Trend Above SMA185 and SMA16
+  author: webharvester
+  created: '2026-10-11'
+  scope:
+    type: general
+  description: '[GENERAL] GER40 only, H1. Long only: while close > SMA(185) and close > SMA(16) and close > 1000 and no long
+    is open, buy at market; one position, weekdays only, no entry after 17:30. Fixed stop 67 points, fixed target 185 points
+    (risk/reward about 1:2.76). Source: ProRealCode, "DAX40 H1 Long Trend System" (robertrader1973, 2026-03-30). Same rule
+    was re-tested by ProRealAlgos.
+
+    '
+  tags:
+  - trend
+  - indices
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: ger40-xagusd-h1-h4-published-rules#2
+market:
+  symbols:
+  - GER40
+  timeframes:
+  - H1
+session:
+  timezone: Europe/Berlin
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - '16:59'
+    - '17:30'
+  flatten:
+    before_weekend: false
+  max_hold: 1d
+params:
+  slow: 185
+  fast: 16
+  min_price: 1000
+  sl_points: 67
+  tp_points: 185
+indicators:
+  sma_slow:
+    fn: sma
+    length: $slow
+  sma_fast:
+    fn: sma
+    length: $fast
+filters:
+- name: above_floor
+  when: close > $min_price
+open:
+  long:
+    trigger: close > sma_slow and close > sma_fast
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    pips: $sl_points
+  take_profit:
+    pips: $tp_points
+evolution:
+  tune:
+    slow:
+      role: entry
+      choices:
+      - 100
+      - 150
+      - 185
+      - 200
+    fast:
+      role: entry
+      choices:
+      - 10
+      - 16
+      - 20
+      - 30
+    sl_points:
+      role: stop
+    tp_points:
+      role: target
+risk:
+  size: default

@@ -16,5 +16,7 @@
  "rsi_trend_pullback": "2026-10-11",
  "tsmom_12m": "2026-10-10",
  "xagusd_h1_ema_cross": "2026-10-10",
- "xauusd_asia_drift": "2026-10-09"
+ "xauusd_asia_drift": "2026-10-09",
+ "xrp_d1_adx_directional": "2026-10-11",
+ "xrp_d1_bb_breakout": "2026-10-11"
 }

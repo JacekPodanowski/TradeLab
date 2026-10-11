@@ -210,6 +210,8 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 
 ## Looks broken, not failed (never archived: a fix, or the Inventor)
 - strategy **xagusd_h1_ema_cross**: v1: 16 trades over 10Y (under 100): untestable, the rules are too narrow
+- strategy **xrp_d1_adx_directional**: v1: 59 trades over 10Y (under 100): untestable, the rules are too narrow
+- strategy **xrp_d1_bb_breakout**: v1: 60 trades over 10Y (under 100): untestable, the rules are too narrow
 
 ## The rule says archive, but left (pinned, `# iterating`, or trading on the demo: the owner decides)
 - nothing
@@ -233,6 +235,8 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - **tsmom_12m**: 3Y +0.063R/tr on 207 works now, but 10Y -7.9R (-0.01R/tr) on 677: a new regime, or luck? (with the Inventor since 2026-10-10)
 - **xagusd_h1_ema_cross**: 10Y done with 16 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-10)
 - **xauusd_asia_drift**: 3Y +0.044R/tr on 771 works now, but 10Y -105.8R (-0.04R/tr) on 2576: a new regime, or luck? (with the Inventor since 2026-10-09)
+- **xrp_d1_adx_directional**: 10Y done with 59 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-11)
+- **xrp_d1_bb_breakout**: 10Y done with 60 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-11)
 
 ## Formations inconclusive on the full period (a strategy test, or archive)
 - **trend_crash_rebound_wide**: inconclusive: excess -0.00 R, q 0.997; as a trade +0.05R after costs on 337

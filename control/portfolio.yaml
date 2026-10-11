@@ -31,6 +31,7 @@ families:
   gold_pullback_window: {enabled: false}   # harvested explore-20261011-2245#1 2026-10-11
   xrp_d1_bb_breakout: {enabled: false}   # harvested crypto-eth-sol-xrp-h4-d1-published-rules#1 2026-10-11
   xrp_d1_adx_directional: {enabled: false}   # harvested crypto-eth-sol-xrp-h4-d1-published-rules#2 2026-10-11
+  ger40_h1_dual_ma_long_trend: {enabled: false}   # harvested ger40-xagusd-h1-h4-published-rules#2 2026-10-11
 
 # Example of later entries written by the Manager:
 #  london_breakout: {enabled: true, pin: [v3], prune: [v2, v5], note: "v3 best E after costs"}
