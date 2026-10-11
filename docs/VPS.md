@@ -277,14 +277,14 @@ the PC helper busy):
 
 | Service | VPS CPU % | VPS memory MiB | PC CPU % | PC memory MiB | VPS CPU % after | VPS memory MiB after | PC CPU % after | PC memory MiB after |
 |---|---|---|---|---|---|---|---|---|
-| research | 28 (busy) | 125-533 | | | not measured | not measured | | |
-| trader | 0.5 | 62 | | | not measured | not measured | | |
-| lab-api | 0.35 | 79 | | | not measured | not measured | | |
-| db | 0.01 | 34 | | | not measured | not measured | | |
-| lab-sync | 0.00 | 79 | | | not measured | not measured | | |
-| analyzer | 0.00 | 47 | | | not measured | not measured | | |
-| harvester | 0.01 | 11 | | | not measured | not measured | | |
-| autoheal | 0.6 | 6 | 9 (Windows' stats call adds to it) | 6 | not measured | not measured | 0-11 (median 0) | 6 |
+| research | 28 (busy) | 125-533 | | | 0.02 (median; one sample 16.9) | 126 (126-132) | | |
+| trader | 0.5 | 62 | | | 0.35 (0.27-2.0) | 60 (59-61) | | |
+| lab-api | 0.35 | 79 | | | 0.29 (0.24-2.4) | 80 (79-84) | | |
+| db | 0.01 | 34 | | | 0.00 (one sample 7.0) | 17 (17-17.4) | | |
+| lab-sync | 0.00 | 79 | | | 0.00 (one sample 26.9) | 86 (64-86) | | |
+| analyzer | 0.00 | 47 | | | 0.00 | 47 | | |
+| harvester | 0.01 | 11 | | | 0.00 | 11 | | |
+| autoheal | 0.6 | 6 | 9 (Windows' stats call adds to it) | 6 | 0.00 (one sample 12.6) | 6.5 | 0-11 (median 0) | 6 |
 | dashboard | | | 4 (a page open: polling) | 71-81 | | | 0.18 (median; 11 of 12 samples 0.15-0.25, one 60.85) | 67-69 |
 | helper | | | 160 (busy) | 3,750 | | | busy: leases VPS tasks (0-277) | 541-2,017 |
 
@@ -292,8 +292,11 @@ Every VPS service except research was already under 1% CPU at rest; the saving i
 polling that stops with a hidden tab. The PC "after" column: 12 samples 30 s apart, 2026-10-11 14:16-14:27 UTC, taken
 5 min after the start (the panel's state in the browser was not checked, so the dashboard's one 60.85% sample may be
 a page poll). The PC helper was busy throughout (it takes VPS leases), so its numbers say nothing about rest. The
-VPS "after" column is still open (T-104): `docker compose up -d db` on the VPS (the db still runs the config from
-before the change, started 2026-10-10 19:17), then 12 samples with research asleep for 5 minutes.
+VPS "after" columns were measured on 2026-10-11, 19:11-19:18 UTC (T-105): `docker compose up -d db` on the VPS (the db
+was recreated at 19:11 UTC with the new settings: healthy, no restart, no connection error in the analyzer's or lab-sync's
+logs), then research paused by hand with `tradelab research off --for 7m` (the 12 samples, 30 s apart, 19:11:53-19:17:49
+UTC, all inside the pause). The db's memory is 17 MiB (34 before); research's idle pool ends, so it sits at 126 MiB
+(busy: 125-533). Backfill cell time: not measurable, the published results carry no cell times.
 
 ## Checks from the cloud (phase 4)
 
@@ -346,7 +349,7 @@ publish: 2-3 minutes. `git.fast_every_s` in control/bot.yaml (0 = off).
 
 ### One look at the VPS: results/VPS.md and `tradelab doctor`
 
-**`results/VPS.md`** (T-108): `scripts/lab_ops.py` (cron, every 2 minutes) rewrites it when older than 10 minutes, right
+**`results/VPS.md`** (T-108): `scripts/lab_ops.py` (cron, every minute) rewrites it when older than 10 minutes, right
 after ERRORS.md, and lab-sync publishes it with `results/`, so a routine sees the VPS without an ops file
 (`src/tradelab/vpsinfo.py`). It holds every container of the compose project (state, health, uptime, restarts, CPU %,
 memory against its `mem_limit`: `docker compose ps`, `docker inspect`, `docker stats`), data/ against `LAB_DISK_GB` (the
