@@ -28,6 +28,7 @@ Every improvement that worked is in knowledge/compendium.md → Improvements tha
 
 ## Last runs
 
+- Keeper (Haiku 5.5) · 2026-10-11 19:45 UTC · Lab ok (no crash, no error in 24 h, checkout = main, no stale lock; the doctor's 3 fails are explained in For the Manager) · health, the Lab's answers read (the arrived Waiting lines removed), no Haiku task open, topics 5 waiting (no top-up), 1 line to the Manager.
 - Inventor · 2026-10-11 17:10 UTC · Lab queue empty · **the significant step: 5 versions to the backfill and 2 jobs (direction 1,
   evolving what works)**: supertrend v6 (EMA 200 slope), index_orb v3 (stop buffer), xauusd_h4_donchian v4 (break-even
   at 1R), golden_master v2 (H4 EMA 200) and v3 (07-20 UTC); jobs crypto-donchian-new-markets, timing-placebo-winners rerun.
@@ -60,6 +61,9 @@ strategy, code to build), at most 3 lines each; the Inventor removes what it too
 ## For the Manager
 
 Handoffs from the Inventor (a Manager task it saw undone), at most 3 lines each; the Manager removes what it did.
+- Keeper 2026-10-11: the free agents' inbox has 10 `explore-*` files (threshold 8; the Lab stops its idle research at 10): clear them (Task 5).
+- Keeper 2026-10-11: answered and to read: formation nas100_turn_of_month_wide (K-indices-003 retest) needs_more_data, 216 events, excess +0.07R, q 0.556 (inconclusive); island_reversal_bottom_wide 38 events (+0.390R) and _top_wide 21 events: both under 100; jobs timing-placebo-winners and crypto-donchian-new-markets answered. Decide keep, archive or retest.
+- Keeper 2026-10-11: `tradelab doctor` fails "Containers running" on restarts: analyzer 11, research 11, lab-sync 11, lab-api 5 today, all planned exits ("new code on main ... exiting so Docker restarts it"; ERRORS.md: none in 24 h). The check should count crashes, not code exits (doctor.py + test: a small fix, or the Manager's call).
 
 ## For the Developer
 
@@ -104,13 +108,9 @@ marked `works:`. A family still being worked on has `# iterating: <why>` on its 
 
 ## Waiting for the Lab
 
-- formations/nas100_turn_of_month_wide.yaml (K-indices-003 retest) → results/formations/.
-- Jobs timing-placebo-winners (rerun 2026-10-11, + golden_master, crypto_donchian_trend), crypto-donchian-new-markets → results/jobs/.
-- supertrend_ema200_trend v6, index_orb v3, xauusd_h4_donchian v4, golden_master v2/v3 (Inventor 2026-10-11) → their backfill.
 - The 9 new symbols' M1 history (US500, GER40, XAGUSD done; AUDUSD, USDCAD, ETHUSD, XRPUSD, SOLUSD, XMRUSD) →
   then the held backfill cells and the widened formations (`*_wide`) on every symbol, by themselves.
 - xauusd_us_to_asia_continuation (XAUUSD, XAGUSD H1) → the Formationer's verdict.
-- island_reversal_bottom and island_reversal_top (NAS100, US500, GER40 H1; written 2026-10-09) → the Formationer's verdict.
 - The evolver's climb (T-69, replaced the search 2026-10-09) → results/EVOLUTIONS.md, results/EVOLVER.md.
 
 ## Research plan

@@ -61,7 +61,8 @@ The research tools of Phase 3 are built and ran their first full passes on the L
 
 Read the results on `main` (`git pull`): the VPS Lab publishes them every 15 minutes. What you can't see there, ask for an ops file (`control/ops/<id>.yaml`, docs/VPS.md → Checks from the cloud) or check on the VPS (`ssh vps1`, repo in /opt/tradelab/TradeLab, read only: `docker compose ps`, `docker compose logs --tail 50 <service>`).
 
-No open tasks.
+#### Check the docs against today's code and cron changes (T-118)
+Haiku (the Keeper, KEEPER.md Task 5). Small. The Keeper's first pass (2026-10-11) found the cron lines right (T-115: `lab_ops` every minute) and no stale line in the grep for "every 2 minutes" or "*/2", but did not sweep every change of the day. List the changes since 2026-10-11 08:00 (`git log --since="2026-10-11 08:00" --name-only -- src/ scripts/ docker-compose.yml control/ config/ *.md docs/ agent/`), and for each name the places that describe it (`grep -rn`). Fix a fact that is now false (at most about 10 small edits in the docs' own style: the newest fact replaces the old); a rule or a limit is the owner's and goes to PLAN.md → For the Manager. Passing: each changed feature has its doc line or a note of why none is needed, in the run note. **Files:** the docs the grep names (docs/*.md, CLAUDE.md, README.md) only. **Docs:** none more. No tests (docs only).
 
 ### Sonnet 1
 
