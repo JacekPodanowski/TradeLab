@@ -116,6 +116,12 @@ What you build is free; **how we judge it is not.** These make a find real, so t
   tag `invented`, is validated (`tradelab validate`) and goes into `control/portfolio.yaml` as
   `{enabled: false}  # under test`. The Lab backfills it by itself.
 - Every rule you put in `knowledge/` names its test (CLAUDE.md, Rules of work 11).
+- **The total R decides; R a trade is the check** (owner, 2026-10-10, refined 2026-10-11). A new version is compared
+  with its parent over the periods both ran (MANAGER.md 2b): it is better when its total R is higher on 3Y, 5Y and
+  10Y (each ≥ 100 trades), and its R a trade is not lower on 10Y. A higher R a trade alone does not make it better, and a
+  version with a better R a trade but **much fewer trades** is not a switch: its total is lower. It is still a win to
+  learn from: write what its change removed and what it kept into its Inventions line, and build the next version on
+  that lesson.
 
 ## Your run
 
@@ -173,6 +179,8 @@ climb's rounds, the changes that helped on train and whether they held on check;
   control/portfolio.yaml while you work on it; otherwise the rule archives it. Remove the mark when you're done.
 - **a test that looks wrong** (zero events, the event study and the backtest disagreeing by far more than the
   costs, a session or detection that can't fire) → fix the tool and run the test again (CLAUDE.md task G).
+- **a version the Manager archived** for being worse than its parent in every aspect (MANAGER.md 2c): its why is its
+  line in knowledge/failed.md. Read it before your next version of that family, and don't repeat what failed.
 
 ### 2 · Evolve what already works (a small task, every run)
 

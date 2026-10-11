@@ -143,6 +143,40 @@ def test_nothing_switches_unless_every_part_of_the_rule_is_met(tmp_path):
     assert _portfolio_entry(base) == {"enabled": True}
 
 
+def _cell_dict(t, n):
+    return {"t": float(t), "n": n, "m": t / n, "h": 0.05}
+
+
+def _judge(new, old):
+    """better() on {period: (total R, trades)} for the newer and the older version (3Y, 5Y, 10Y)."""
+    to = lambda d: {p: _cell_dict(*d[p]) for p in ("3Y", "5Y", "10Y")}  # noqa: E731
+    return cd.better(to(new), to(old), 100)[0]
+
+
+OLD = {"3Y": (24.0, 300), "5Y": (35.0, 500), "10Y": (60.0, 1000)}
+
+
+def test_a_higher_total_in_every_period_switches_even_with_a_lower_r_a_trade_in_3y():
+    assert _judge({"3Y": (36.0, 600), "5Y": (50.0, 500), "10Y": (130.0, 1000)}, OLD)   # 3Y R a trade 0.06 < 0.08
+
+
+def test_a_lower_total_in_any_one_period_blocks_the_switch():
+    assert not _judge({"3Y": (20.0, 300), "5Y": (50.0, 500), "10Y": (130.0, 1000)}, OLD)
+    assert not _judge({"3Y": (36.0, 300), "5Y": (30.0, 500), "10Y": (130.0, 1000)}, OLD)
+
+
+def test_a_higher_r_a_trade_alone_is_not_enough():
+    assert not _judge({"3Y": (36.0, 300), "5Y": (34.0, 400), "10Y": (130.0, 1000)}, OLD)   # 5Y total lower
+
+
+def test_a_lower_r_a_trade_on_10y_blocks_the_switch():
+    assert not _judge({"3Y": (36.0, 300), "5Y": (50.0, 500), "10Y": (130.0, 2600)}, OLD)   # 10Y R a trade 0.05 < 0.06
+
+
+def test_much_fewer_trades_with_a_better_r_a_trade_is_not_a_switch():
+    assert not _judge({"3Y": (30.0, 120), "5Y": (40.0, 150), "10Y": (50.0, 300)}, OLD)     # R a trade higher, total lower
+
+
 def test_the_portfolio_switch_keeps_other_pins_and_clears_a_retired_mark():
     from tradelab.evolver.portfolio import switch
     e = switch({"enabled": True, "pin": ["v1", "v3"], "prune": ["v4"], "retired": ["v2", "v4"], "champion": "v2"}, 5, [1, 2])

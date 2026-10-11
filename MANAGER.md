@@ -36,7 +36,8 @@ heaviest). **You decide yourself:**
   fire) → the fixed version or formation;
 - a lead from the research or an owner's finding exact enough to test → the formation, the job or the strategy,
   written by you (the cheapest test first);
-- a small fix of the app (CLAUDE.md task G, small).
+- a small fix of the app (CLAUDE.md task G, small);
+- a version worse than its parent in every aspect → archived with its why (task 2c).
 
 **Only three kinds go to the Inventor** (PLAN.md → For the Inventor, at most 3 lines: the item, its numbers, what
 you ask; leave the item unchanged until it answers):
@@ -156,8 +157,8 @@ Only with new Lab results since your last run (0.3).
    `tradelab archive restore strategy|formation <name>` and PLAN.md. Commit `research/archive_watch.json` with your run
    if the Lab hasn't (it keeps the Inventor's 7-day deadlines).
 2b. **A better version replaces the older one** (CLAUDE.md task F; owner, 2026-10-07; since 2026-10-09 the Lab
-   switches by itself: better on 3Y, 5Y and 10Y (≥ 100 trades each, a higher mean R a trade in all three and a
-   higher 10Y total) **and** its placebo and 3× slippage tests passed → `pin: [vNew], prune: [vOld]` in
+   switches by itself: better on 3Y, 5Y and 10Y (≥ 100 trades each, a higher total R in all three, and its R a trade
+   not lower on 10Y; 2b below) **and** its placebo and 3× slippage tests passed → `pin: [vNew], prune: [vOld]` in
    control/portfolio.yaml and a draft entry in the compendium). You no longer switch: read the switches in
    SINCE.md (portfolio lines and new `#### ... over ...` entries), mention them in the review, and **write the
    why and the lesson** of every compendium entry marked `**Why it worked:** TODO (Manager)` (`tradelab knowledge
@@ -170,6 +171,28 @@ Only with new Lab results since your last run (0.3).
    and stress answer (results/jobs/auto-*); while they haven't, say what it waits for.
    The entry's **why it worked** (the version's `lineage.evidence.why` and PLAN.md's Inventions line, checked against
    the numbers) and the lesson for the next improvement: never your own arithmetic on raw trades.
+   **The total R decides; R a trade is the check** (owner, 2026-10-10, refined 2026-10-11: total R counts more than R a
+   trade). A better version has a higher total R (the BACKFILL.md cell's first figure, `+x.xxR n tr`) on 3Y, 5Y and
+   10Y, each on ≥ 100 trades, and its R a trade is not lower on 10Y (the longest sample). A higher R a trade alone
+   never makes a version better, and a version with a better R a trade but **much fewer trades** is not a switch: its
+   total is lower. It is still a win to learn from: its compendium entry says what the change removed and what it
+   kept, and the lesson goes to the Inventor's next version. Where the rule and the numbers disagree, the parent stays
+   and the version stays under test.
+2c. **A version worse than its parent in every aspect is archived** (owner, 2026-10-10; the Manager only). When a
+   newer version (v2, v3 …) is worse than the version it replaces (its parent) in **every aspect**, it is archived
+   and its why is written down:
+   - **the aspects:** total R, R a trade, the 90% interval's low and high ends, the profit factor and the drawdown
+     (a bigger drawdown is worse), on every period both ran (3Y, 5Y, 10Y), from the analyzer's cells
+     (results/BACKFILL.md, results/data/backtests.csv). The trade count is not an aspect: fewer trades alone never
+     archives a version (see 2b);
+   - **every aspect must be worse in every period**. One aspect or period that is not worse → it is not archived: it
+     stays under test, and the run note says which aspect kept it (the stricter reading);
+   - **not** a version the owner pinned by hand, and not one marked `# iterating`: those stay, with the reason in the run note;
+   - **how:** add it to `prune:` on its family line in control/portfolio.yaml (it stops trading, its file stays), move
+     its file to `strategies/archive/<family>/` (the family's other versions stay where they are), and write one line
+     in knowledge/failed.md: the version, the parent it lost to, the numbers, and **why it failed** (which change did
+     it, what its trades show, what not to repeat). `tradelab archive` moves whole families only, so a version is
+     archived this way by hand. Its record is kept like a family's: the failed.md line, never a deletion.
 3. **Candidates' tests** (owner, 2026-10-06): a version profitable in every backfill period gets its placebo
    and 3× slippage jobs from the Lab by itself (`results/jobs/auto-placebo-*`, `auto-stress-*`; RESEARCH.md →
    Research jobs). When both answer for a version that doesn't trade yet: the placebo's p ≤ 0.05 on 5Y and 10Y

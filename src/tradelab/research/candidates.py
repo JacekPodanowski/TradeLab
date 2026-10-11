@@ -140,19 +140,21 @@ def backfill_cells(root: Path) -> dict[tuple[str, int], dict]:
 
 
 def better(new: dict, old: dict, min_trades: int) -> tuple[bool, str]:
-    """CLAUDE.md task F: on >= min_trades in each of 3Y, 5Y and 10Y (both versions) the newer version's mean R a trade
-    is higher in all three and its 10Y total is higher. The exact mean (total / trades), not the rounded one."""
+    """CLAUDE.md task F (owner, 2026-10-10 and 2026-10-11: the total R counts more than R a trade): on >= min_trades in
+    each of 3Y, 5Y and 10Y (both versions) the newer version's total R is higher in all three, and its R a trade is not
+    lower on 10Y (the longest sample). The exact mean (total / trades), not the rounded one."""
     for p in JUDGED:
         a, b = new.get(p), old.get(p)
         if not a or not b:
             return False, f"{p} is not finished"
         if a["n"] < min_trades or b["n"] < min_trades:
             return False, f"{p} has under {min_trades} trades"
-        if not a["t"] / a["n"] > b["t"] / b["n"]:
-            return False, f"{p} mean R a trade is not higher ({a['t'] / a['n']:+.3f} vs {b['t'] / b['n']:+.3f})"
-    if not new["10Y"]["t"] > old["10Y"]["t"]:
-        return False, f"its 10Y total is not higher ({new['10Y']['t']:+.1f}R vs {old['10Y']['t']:+.1f}R)"
-    return True, "higher mean R a trade in 3Y, 5Y and 10Y, higher 10Y total"
+        if not a["t"] > b["t"]:
+            return False, f"{p} total R is not higher ({a['t']:+.1f}R vs {b['t']:+.1f}R)"
+    a10, b10 = new["10Y"]["t"] / new["10Y"]["n"], old["10Y"]["t"] / old["10Y"]["n"]
+    if not a10 >= b10:
+        return False, f"10Y R a trade is lower ({a10:+.3f} vs {b10:+.3f})"
+    return True, "higher total R in 3Y, 5Y and 10Y, R a trade not lower on 10Y"
 
 
 def gates(root: Path, fam: str, ver: int) -> tuple[str, dict]:

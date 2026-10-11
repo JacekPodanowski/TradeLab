@@ -85,7 +85,7 @@ on) is a candidate for a good strategy. Within 10 minutes the research worker wr
 `auto-placebo-<family>-v<N>.yaml` (its direction against a coin, 5Y and 10Y) and `auto-stress-<family>-v<N>.yaml`
 (5Y and 10Y at 3 times the model's slippage on its symbols), unless a job of that kind already names it; the Lab
 publishes them with their answers. `tradelab research candidates [--write]` lists them (and writes what's missing).
-Once both jobs have answered, `switch_better` applies "a better version replaces the older one" (CLAUDE.md task F) and drafts the compendium entry; `--switch` runs it by hand. The Lab also archives what the rule lists (`tradelab archive auto`, results/ARCHIVE.md).
+Once both jobs have answered, `switch_better` applies "a better version replaces the older one" (CLAUDE.md task F) and drafts the compendium entry. The rule (`candidates.better`): on ≥ 100 trades in 3Y, 5Y and 10Y, the newer version's total R is higher in all three, and its R a trade is not lower on 10Y (the total counts more than R a trade: a higher R a trade with much fewer trades is not a switch); `--switch` runs it by hand. The Lab also archives what the rule lists (`tradelab archive auto`, results/ARCHIVE.md).
 
 `control/jobs/<id>.yaml` let the Manager use the Lab as an instrument (`src/tradelab/research/jobs.py`):
 

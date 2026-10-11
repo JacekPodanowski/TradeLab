@@ -1,10 +1,10 @@
 {% macro per_trade(m, ci=none, tri=false) %}<span class="num rpt {{ 'gain' if m > 0 else 'loss' if m < 0 else '' }}"{% if ci is not none %} title="{{ m | r }} a trade ±{{ '%.2f' | format(ci) }} (90%): an edge shows only when the interval stays above 0"{% endif %}>{% if tri %}{{ m | tri }} {% endif %}{{ m | r }}/tr</span>{% endmacro %}
 {% macro total(x) %}<span class="{{ 'gain' if x > 0 else 'loss' if x < 0 else '' }}">{{ x | r(1) }}</span>{% endmacro %}
 {% macro status_chip(state) %}{% if state == 'trading' %}<span class="chip acc">trading</span>{% elif state == 'not traded' %}<span class="chip off" title="the family trades, this version doesn't (replaced or pruned)">not traded</span>{% elif state == 'backtest only' %}<span class="chip">backtest only</span>{% else %}<span class="muted">—</span>{% endif %}{% endmacro %}
-{% macro live_cell(n, e) %}{% if n and e is not none %}{% set lr = e * n %}{{ per_trade(e, tri=true) }}<small class="num">{{ total(lr) }} · {{ n }} tr</small>{% else %}<span class="muted">no trades</span>{% endif %}{% endmacro %}
-{% macro bt_cell(p) %}{% if p and p.trades %}{{ per_trade(p.mean_r if p.mean_r is not none else p.r / p.trades, p.ci_r) }}<small class="num">{{ total(p.r) }} · {{ p.trades }} tr</small>{% elif p and p.state %}<span class="muted">{{ p.state }}</span>{% else %}<span class="muted">—</span>{% endif %}{% endmacro %}
+{% macro live_cell(n, e) %}{% if n and e is not none %}{% set lr = e * n %}{{ total(lr) }}<small class="num">{{ per_trade(e, tri=true) }} · {{ n }} tr</small>{% else %}<span class="muted">no trades</span>{% endif %}{% endmacro %}
+{% macro bt_cell(p) %}{% if p and p.trades %}{{ total(p.r) }}<small class="num">{{ per_trade(p.mean_r if p.mean_r is not none else p.r / p.trades, p.ci_r) }} · {{ p.trades }} tr</small>{% elif p and p.state %}<span class="muted">{{ p.state }}</span>{% else %}<span class="muted">—</span>{% endif %}{% endmacro %}
 <section data-view="strategies">
-  <div class="page-h"><div><h1>Strategies</h1><p>One row each: live results on the Trader, backtests after costs (R a trade; under it the total R and the trades; the newest version), versions. A filled version trades; the one with the thick border is shown (at first the one that trades); click another version to show its status and results. Hover R a trade for its 90% interval. Click a row for its description.</p></div></div>
+  <div class="page-h"><div><h1>Strategies</h1><p>One row each: live results on the Trader, backtests after costs (total R; under it the R a trade and the trades; the newest version), versions. A filled version trades; the one with the thick border is shown (at first the one that trades); click another version to show its status and results. Hover R a trade for its 90% interval. Click a row for its description.</p></div></div>
   <div class="card srows">
     <div class="srow-grid srow-head">
       <span>Strategy</span><span>Status</span><span>Versions</span><span class="r">Live</span>
@@ -29,11 +29,11 @@
           <div><span class="k">Versions</span><span>{{ f.cap_used }}/{{ f.cap_max }} used</span></div>
         </div>
         <div class="tbl-wrap"><table class="vtable">
-          <thead><tr><th>Version</th><th>Status</th><th class="r">Live trades</th><th class="r">Live R</th>{% for p in periods %}<th class="r">{{ p }} (R/tr · R · trades)</th>{% endfor %}</tr></thead>
+          <thead><tr><th>Version</th><th>Status</th><th class="r">Live trades</th><th class="r">Live R</th>{% for p in periods %}<th class="r">{{ p }} (R · R/tr · trades)</th>{% endfor %}</tr></thead>
           <tbody>
           {% for v in f.version_rows %}
             <tr><td class="num">{{ v.v }}</td><td>{{ 'replaced' if v.replaced else v.state }}</td>
-              <td class="r num">{{ v.live.n if v.live else 0 }}</td><td class="r num">{% if v.live and v.live.n and v.live.e is not none %}{% set lr = v.live.e * v.live.n %}{{ per_trade(v.live.e, tri=true) }}<small class="num">{{ total(lr) }}</small>{% else %}—{% endif %}</td>
+              <td class="r num">{{ v.live.n if v.live else 0 }}</td><td class="r num">{% if v.live and v.live.n and v.live.e is not none %}{% set lr = v.live.e * v.live.n %}{{ total(lr) }}<small class="num">{{ per_trade(v.live.e, tri=true) }}</small>{% else %}—{% endif %}</td>
               {% for p in periods %}<td class="r">{{ bt_cell(v.bt.get(p)) }}</td>{% endfor %}</tr>
           {% endfor %}
           </tbody>
