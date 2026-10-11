@@ -505,12 +505,29 @@ def local_call(root: Path, data: Path):
     return call
 
 
+def pc_columns(cores: list[dict], pc: dict) -> list[dict]:
+    """The PC helper's columns as the work line counts them (owner, 2026-10-11: "same real data"). The VPS's status
+    keeps a PC task on its core until its lease ends, after the helper here has slept or given it back; the work
+    line reads this PC's own state, so only its `busy` PC columns keep a task, the rest show free."""
+    left, out = int(pc.get("busy") or 0), []
+    for c in cores:
+        if c.get("pc") and c.get("now"):
+            if left > 0:
+                left -= 1
+            else:
+                c = {**c, "now": None, "now_times": ""}
+        out.append(c)
+    return out
+
+
 def merge_local(ctx: dict, local=None) -> dict:
     """ctx plus what this machine adds (`local(ctx)`); its work line becomes part of the Cores card's version."""
     if local is None:
         return ctx
     extra = local(ctx)
     ctx = {**ctx, **extra}
+    if ctx.get("cores") and extra.get("work"):
+        ctx["cores"] = pc_columns(ctx["cores"], extra["work"]["pc"])
     if "cores_v" in ctx and extra.get("work"):
         ctx["cores_v"] = f"{ctx['cores_v']}|{extra['work']['text']}"
     return ctx
