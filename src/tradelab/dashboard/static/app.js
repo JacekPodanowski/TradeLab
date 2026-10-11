@@ -211,9 +211,9 @@ function medTick() {
   const on = medUntil !== null, left = on ? Math.max(0, medLeft0 - Math.floor((Date.now() - medT0) / 1000)) : 0;
   if (medBtn.classList.contains("on") !== on) {
     medBtn.classList.toggle("on", on); medBtn.setAttribute("aria-pressed", on);
-    medBtn.setAttribute("aria-label", on ? "Wake up now: resume research" : "Meditate 2 hours: pause research and heavy Lab work");
-    medBtn.title = on ? "Meditating: research and heavy Lab work are paused. Click to wake up now."
-                      : "Meditate 2 h: pause research and heavy Lab work (the Trader keeps trading)";
+    medBtn.setAttribute("aria-label", on ? "Wake this PC now: the helper takes tasks again" : "Sleep this PC 2 hours: the helper stops, the VPS keeps researching");
+    medBtn.title = on ? "This PC sleeps: the helper takes no tasks. Click to wake it now."
+                      : "Sleep this PC 2 h: the helper hands its tasks back to the VPS and frees the PC (the VPS keeps researching)";
   }
   if (on) odo(medOdo, hms(left));
   if (on && left === 0 && !medAsked) { medAsked = true; htmx.ajax("GET", "/p/status", { target: "#statusPoll", swap: "none" }); }

@@ -1,4 +1,4 @@
-{% from "_macros.html" import logo, status_parts, mode_chip, status_kv, review_badge, med_data, med_icons, hb_state %}
+{% from "_macros.html" import logo, status_parts, mode_chip, status_kv, review_badge, med_data, med_icons, hb_state, work_chip %}
 <!doctype html>
 <html lang="en">
 <head>
@@ -30,10 +30,11 @@
     <div class="status-wrap">
       <span class="stale-note" id="staleNote" hidden></span>
       {% if sample %}<span class="sample">sample data</span>{% endif %}
+      {{ work_chip(work) }}
       {% if vps_panel_url %}<a class="sample" href="{{ vps_panel_url }}" target="_blank" rel="noopener" title="The VPS and its containers: CPU, RAM, disk, limits (VPS Manager)">VPS</a>{% endif %}
       <button class="med{{ ' on' if med }}" id="medBtn" type="button" aria-pressed="{{ 'true' if med else 'false' }}"
-              aria-label="{{ 'Wake up now: resume research' if med else 'Meditate 2 hours: pause research and heavy Lab work' }}"
-              title="{{ 'Meditating: research and heavy Lab work are paused. Click to wake up now.' if med else 'Meditate 2 h: pause research and heavy Lab work (the Trader keeps trading)' }}">
+              aria-label="{{ 'Wake this PC now: the helper takes tasks again' if med else 'Sleep this PC 2 hours: the helper stops, the VPS keeps researching' }}"
+              title="{{ 'This PC sleeps: the helper takes no tasks. Click to wake it now.' if med else 'Sleep this PC 2 h: the helper hands its tasks back to the VPS and frees the PC (the VPS keeps researching)' }}">
         {{ med_icons() }}<span class="odo num" id="medOdo" aria-hidden="true"></span>
       </button>
       {{ med_data(med) }}

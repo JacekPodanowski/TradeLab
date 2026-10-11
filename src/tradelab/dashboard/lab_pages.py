@@ -498,12 +498,29 @@ def local_call(root: Path, data: Path):
     return call
 
 
-def register(app: FastAPI, render, root: Path, data: Path, call=None) -> None:
-    """The Research, Trader and Formations routes. `call` runs a CALLS function: here (default) or on the VPS."""
+def merge_local(ctx: dict, local=None) -> dict:
+    """ctx plus what this machine adds (`local(ctx)`); its work line becomes part of the Cores card's version."""
+    if local is None:
+        return ctx
+    extra = local(ctx)
+    ctx = {**ctx, **extra}
+    if "cores_v" in ctx and extra.get("work"):
+        ctx["cores_v"] = f"{ctx['cores_v']}|{extra['work']['text']}"
+    return ctx
+
+
+def register(app: FastAPI, render, root: Path, data: Path, call=None, local=None) -> None:
+    """The Research, Trader and Formations routes. `call` runs a CALLS function: here (default) or on the VPS.
+    `local(ctx) -> dict` adds what this machine knows (the PC helper's part of the work line, T-102): merged into the
+    Research page and the Cores card, its `work.text` part of the card's version."""
     call = call or local_call(root, data)
 
+    def with_local(ctx: dict) -> dict:
+        return merge_local(ctx, local)
+
     def research_page(request: Request, message=None, error=False, status_code=200):
-        return render(request, "pages/research.html", status_code=status_code, **call("research_ctx", message, error))
+        return render(request, "pages/research.html", status_code=status_code,
+                      **with_local(call("research_ctx", message, error)))
 
     def trader_page(request: Request, message=None, error=False):
         return render(request, "pages/trader.html", **call("trader_ctx", message, error))
@@ -534,7 +551,7 @@ def register(app: FastAPI, render, root: Path, data: Path, call=None) -> None:
     @app.get("/p/research/cores", response_class=HTMLResponse)
     def p_research_cores(request: Request, v: str | None = None):
         """The live Cores card: 204 (htmx keeps what it shows) while nothing changed, the new card when it did."""
-        ctx = call("cores_ctx")
+        ctx = with_local(call("cores_ctx"))
         if v is not None and v == ctx["cores_v"]:
             return Response(status_code=204)
         return render(request, "partials/research_cores.html", **ctx)

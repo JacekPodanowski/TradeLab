@@ -16,6 +16,7 @@ from fastapi.responses import HTMLResponse, JSONResponse, PlainTextResponse, Red
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
+from ..research import helper
 from . import helper_panel, lab_pages
 from .api import AnalyzerSource, DataUnavailable, FixtureSource, NotFound
 from .auth import COOKIE, Auth
@@ -86,7 +87,11 @@ def create_app(settings: Settings | None = None, source=None, lab_client: LabCli
 
     data = settings.repo_root / "data"
     call = client.call if client else lab_pages.local_call(settings.repo_root, data)    # on the VPS, or here
-    lab_pages.register(app, render, settings.repo_root, data, call)
+    def work(ctx: dict) -> dict:
+        """Both machines' work (T-102): the VPS's cores from its status, this PC's from data/helper/."""
+        return {"work": helper_panel.work_line(data, ctx.get("worker"), (ctx.get("st") or {}).get("on"))}
+
+    lab_pages.register(app, render, settings.repo_root, data, call, local=work)
     helper_panel.register(app, render, data)                   # the PC helper: this machine's own (data/helper/)
 
     def safe(fn, *a, **k):
@@ -98,7 +103,10 @@ def create_app(settings: Settings | None = None, source=None, lab_client: LabCli
     def status_ctx() -> dict:
         st = safe(source.status) or {"state": "stopped", "mode": None, "heartbeat_age_s": None, "components": [], "review_open": None}
         age = st.get("heartbeat_age_s")
-        return {"st": st, "hb_ok": age is not None and age <= HEARTBEAT_OK_S, "med": safe(call, "meditation_state")}
+        cores = safe(call, "cores_ctx") or {}
+        return {"st": st, "hb_ok": age is not None and age <= HEARTBEAT_OK_S, "med": helper_panel.med_state(data),
+                "work": helper_panel.work_line(data, cores.get("worker"), (cores.get("st") or {}).get("on"))
+                if cores else None}
 
     # ---------------- shell + pages ----------------
     @app.get("/", response_class=HTMLResponse)
@@ -129,7 +137,7 @@ def create_app(settings: Settings | None = None, source=None, lab_client: LabCli
         if page == "health":
             return {"h": source.health()}
         if page == "research":
-            return call("research_ctx")
+            return lab_pages.merge_local(call("research_ctx"), work)
         if page == "formations":
             return call("formations_ctx")
         if page == "trader":
@@ -144,10 +152,11 @@ def create_app(settings: Settings | None = None, source=None, lab_client: LabCli
 
     @app.post("/p/meditate", response_class=HTMLResponse)
     def p_meditate(request: Request, on: bool = Form(...)):
-        """The top bar's meditation button: pause research and heavy work for 2 h, or end it early."""
+        """The top bar's zzz (owner, 2026-10-11; T-102): this PC's helper sleeps 2 h (its tasks go back to the VPS,
+        its workers exit), or wakes; the VPS keeps researching (its own pause: the Research page)."""
         if request.headers.get("hx-request") != "true":
-            return PlainTextResponse("Use the panel's button or POST/DELETE /api/research/meditate.", status_code=403)
-        call("set_meditation", on)
+            return PlainTextResponse("Use the panel's button or POST/DELETE /api/helper/sleep.", status_code=403)
+        helper.set_sleep(data, helper_panel.MEDITATE_H, on=on, why="meditate")
         return render(request, "partials/status.html", **status_ctx())
 
     @app.get("/p/overview/{part}", response_class=HTMLResponse)

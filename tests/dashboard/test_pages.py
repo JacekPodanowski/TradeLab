@@ -51,7 +51,7 @@ def test_overview_numbers_always_carry_a_sign(client):
 def test_status_fragment_is_out_of_band_only(client):
     html = client.get("/p/status").text
     ids = re.findall(r'id="(\w+)"[^>]*hx-swap-oob="true"', html)
-    assert set(ids) == {"statusDot", "statusLbl", "modeChip", "hbState", "statusKv", "reviewCount", "medData"}
+    assert set(ids) == {"statusDot", "statusLbl", "modeChip", "hbState", "statusKv", "reviewCount", "medData", "workChip"}
 
 
 @pytest.mark.parametrize("part", ["tiles", "flags", "positions"])

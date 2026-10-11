@@ -38,7 +38,8 @@ def test_nav_has_trader_and_research(client):
 
 def test_research_page_renders(rc_client):
     html = rc_client.get("/p/research").text
-    for needle in ("Research mode", "ON", "default on", "Quick actions", "Sleep", "12 h", "Wake now",
+    for needle in ("Research mode", "ON", "default on", "Quick actions", "This PC", "Pause VPS research", "12 h",
+                   "Resume VPS research", "hx-confirm=",
                    "Backfill", "alpha", "Run next", 'id="researchCores" data-morph', "isn't reporting"):
         assert needle in html, needle
     for gone in ("This week", "Recurring windows", "One-off windows", "Follow schedule", 'name="until"'):
@@ -54,21 +55,20 @@ def test_pause_writes_the_file_and_commits_only_it(rc_client, repo):
     assert "PAUSED" not in rc_client.post("/p/research/override/clear", headers=HX).text.split("rs-big")[1][:80]
 
 
-def test_meditate_pauses_research_for_two_hours_and_ends_early(rc_client, repo):
+def test_the_top_bars_zzz_sleeps_this_pcs_helper_for_two_hours_not_the_vps(rc_client, repo):
+    from tradelab.research import helper
     res = rc_client.post("/p/meditate", data={"on": "true"}, headers=HX)
     assert res.status_code == 200
     med = re.search(r'id="medData" hidden data-left="(\d+)" data-until="[^"]+" hx-swap-oob="true"', res.text)
     assert med and 7190 <= int(med.group(1)) <= 7200
-    o = research_yaml(repo)["override"]
-    assert o["state"] == "off" and o["why"] == "meditate" and "until" in o
-    assert "meditating until" in rc_client.get("/p/research").text
-    log = subprocess.run(["git", "-C", str(repo), "log", "--name-only", "--format=%s"], capture_output=True, text=True).stdout
-    assert "research: meditate 2 h (owner, web panel)" in log
+    assert helper.sleep_state(repo / "data")["why"] == "meditate"
+    assert not (repo / "control" / "research.yaml").exists()       # the VPS's research isn't touched
+    assert "asleep until" in rc_client.get("/p/helper").text
     res = rc_client.post("/p/meditate", data={"on": "false"}, headers=HX)
-    assert 'id="medData" hidden hx-swap-oob="true"' in res.text and research_yaml(repo)["override"] is None
+    assert 'id="medData" hidden hx-swap-oob="true"' in res.text and helper.sleep_state(repo / "data") is None
 
 
-def test_ending_meditation_leaves_an_ordinary_pause_alone(rc_client, repo):
+def test_waking_this_pc_leaves_the_vps_pause_alone(rc_client, repo):
     rc_client.post("/p/research/override", data={"state": "off", "duration": "3h"}, headers=HX)
     rc_client.post("/p/meditate", data={"on": "false"}, headers=HX)
     assert research_yaml(repo)["override"]["state"] == "off"
@@ -276,12 +276,12 @@ def test_the_research_page_shows_the_cores_live(rc_client, repo):
         for needle in ("Core 1", "Core 5", "any lane", "helping backtests", "backfill a 1Y", "test double_bottom_top",
                        "job placebo-orb", "3 of 5 in use", 'hx-trigger="every 2s [!document.hidden]"', "since 10:00"):
             assert needle in html, needle
-    v = "20261006100000.7.1"
-    assert f'/p/research/cores?v={v}' in rc_client.get("/p/research/cores").text
+    v = re.search(r'/p/research/cores\?v=([^"]+)"', rc_client.get("/p/research/cores").text).group(1)
+    assert v.startswith("20261006100000.7.1%7C")                                    # + this PC's work line
     assert rc_client.get(f"/p/research/cores?v={v}").status_code == 204          # nothing changed: htmx keeps it
     _write(repo, _core_status(seq=8))
     r = rc_client.get(f"/p/research/cores?v={v}")
-    assert r.status_code == 200 and "?v=20261006100000.8.1" in r.text            # a change: the new card
+    assert r.status_code == 200 and "?v=20261006100000.8.1%7C" in r.text            # a change: the new card
 
 
 def test_asleep_the_cores_show_the_stopped_tasks_grey_with_a_zzz(rc_client, repo):

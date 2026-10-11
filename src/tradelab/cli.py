@@ -548,8 +548,38 @@ def _research_full(args) -> int:
     elif args.for_:
         helper.set_full(data, rc.parse_duration(args.for_).total_seconds() / 3600)
     until = helper.full_until(data)
-    st = helper.read_state(data) or {}
     print(f"Full power: {'on until ' + until.isoformat(timespec='minutes') if until else 'off'}")
+    _helper_line(data)
+    return 0
+
+
+def _research_sleep(args) -> int:
+    """This PC's helper sleeps (docs/VPS.md -> The PC helps; T-102): its tasks go back to the VPS, its workers exit.
+    Only the PC: the VPS's own pause is `tradelab research off --for 3h` on the VPS (or the panel's "Pause VPS
+    research")."""
+    from .paths import data_dir
+    from .research import config as rc
+    from .research import helper
+    data = data_dir()
+    if args.wake:
+        helper.set_sleep(data, on=False)
+    elif args.for_:
+        helper.set_sleep(data, rc.parse_duration(args.for_).total_seconds() / 3600)
+    elif args.on:
+        helper.set_sleep(data, None)
+    sl = helper.sleep_state(data)
+    print("PC helper sleep: " + ("off (awake)" if sl is None else f"on until {sl['until']}" if sl.get("until")
+                                 else "on until woken (`tradelab research sleep --wake`)"))
+    _helper_line(data)
+    if helper.read_state(data) is None:
+        print("This runs where the PC helper runs (the owner's PC). To pause the VPS's research: "
+              "`tradelab research off --for 3h` on the VPS, or the panel's \"Pause VPS research\".")
+    return 0
+
+
+def _helper_line(data) -> None:
+    from .research import helper
+    st = helper.read_state(data) or {}
     if st:
         load = st.get("load") or {}
         print(f"PC helper {st.get('name')}: {st.get('mode')}, {st.get('cores')} cores (usual {st.get('usual')}, "
@@ -558,7 +588,6 @@ def _research_full(args) -> int:
               f"others' CPU {load.get('others_cpu')}%, RAM free {load.get('free_mb')} MB ({st.get('at')})")
     else:
         print("PC helper: not running here (data/helper/state.json missing)")
-    return 0
 
 
 # T-07: one backtest, research jobs, the hourly top-up
@@ -1141,6 +1170,12 @@ def build_parser() -> argparse.ArgumentParser:
     g.add_argument("--for", dest="for_", metavar="DURATION", help="e.g. 3h (1-12 h)")
     g.add_argument("--off", action="store_true", help="end it now")
     p.set_defaults(fn=_research_full)
+    p = rs.add_parser("sleep", help="this PC's helper sleeps: its tasks go back to the VPS, which keeps researching")
+    g = p.add_mutually_exclusive_group()
+    g.add_argument("--for", dest="for_", metavar="DURATION", help="e.g. 3h")
+    g.add_argument("--on", action="store_true", help="until woken")
+    g.add_argument("--wake", action="store_true", help="end it now")
+    p.set_defaults(fn=_research_sleep)
     p = rs.add_parser("candidates", help="versions profitable in every backfill period (the Lab tests them itself)")
     p.add_argument("--write", action="store_true", help="write their missing placebo and cost-stress jobs now")
     p.add_argument("--switch", action="store_true", help="apply 'a better version replaces the older one' now (the Lab does it by itself)")

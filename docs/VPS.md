@@ -151,8 +151,8 @@ and sends every button there, so the Lab's files and git stay in one place:
   panel's own functions on the Lab's files and returns the answer as JSON (`labrpc.py` keeps datetimes and sets):
   `POST /v1/source/<method>` = a method of the panel's data source (status, overview, review, **decide** = the Review
   buttons, which write `control/portfolio.yaml` on the VPS ...), `POST /v1/call/<name>` = one of `dashboard/lab_pages.py`
-  `CALLS` (the Research, Formations, Trader and WebHarvester pages, **Sleep / meditation, windows, Run next**, the
-  Trader buttons). Only those names are served; `/healthz` needs no token, everything else `Authorization: Bearer
+  `CALLS` (the Research, Formations, Trader and WebHarvester pages, **Pause VPS research, windows, Run next**, the
+  Trader buttons; the panel's Sleep and zzz act on the PC helper only, below). Only those names are served; `/healthz` needs no token, everything else `Authorization: Bearer
   $LAB_TOKEN`. With no `LAB_TOKEN` the service does not start. It publishes its port on `LAB_LINK_HOST` only.
 - **The panel** (`dashboard/remote.py`): `LabClient` and `RemoteSource` stand in for the local source, so the pages
   and the JSON `/api` are unchanged. A VPS that does not answer shows "not reachable" on the pages (the shell and the
@@ -180,8 +180,16 @@ helper](CORES.md#the-pc-helper) for the scheduling):
   cores it has free; it gets new tasks back. The token is checked first, then the body is read (pickles: the private
   link only).
 - **Leases**: a lease the helper stops renewing for 2 minutes (the PC slept, the link fell) puts its task back in the
-  VPS's queue, and a late result is dropped. A helper restart loses its leases at once. Sleep on the VPS reaches the
-  helper: its tasks save their places, which go back to the VPS and resume there.
+  VPS's queue, and a late result is dropped. A helper restart loses its leases at once. A pause of the VPS's research
+  reaches the helper: its tasks save their places, which go back to the VPS and resume there.
+- **Sleep acts on the PC only** (owner, 2026-10-11): the Research page's **Sleep this PC** (1-12 h), the top bar's
+  zzz (2 h) and `tradelab research sleep [--for 3h | --on | --wake]` write `data/helper/sleep.json` (until a time, or
+  until woken). The helper then offers no cores and takes no task; its running tasks save their places and go back to
+  the VPS (one that hasn't stopped after 40 s is given back unfinished, `returned`: requeued on the VPS, not counted
+  as a death); its workers exit, so the PC is free within about a minute. The VPS keeps all its own cores busy. Sleep
+  and Full power exclude each other (the newer wins). The VPS's research is paused only by the plainly labelled
+  **Pause VPS research** on the Research page (with a confirm; `control/research.yaml` through the lab-api), by
+  `tradelab research off --for 3h` on the VPS, or from the VPS Manager.
 - **What leaves the VPS**: only backtest units (backfill cells, evolver units, research job runs), the heaviest
   first (10Y cells); formation tests, the calibrator and the bar check stay on the VPS.
 - **The same code and files**: the helper runs its own clean checkout of `main` (the `helper_tree` volume, never the
@@ -197,6 +205,10 @@ helper](CORES.md#the-pc-helper) for the scheduling):
 - **Full power**: the Research page's Full power buttons (1, 3, 6, 12 h) or `tradelab research full --for 3h`
   (`--off` ends it): all the PC's cores, the back-off ignored. It is the PC's own setting (`data/helper/full.json`),
   never sent through the lab-api.
+- **One work line for both machines**: the top bar and the Cores card show e.g. "VPS 4/4 · PC 6/8 (back-off: …)":
+  the VPS's own cores in use, then the helper's running tasks of its cores and its state (working, backed off, full
+  power, asleep, off: the container isn't running), from `data/helper/state.json` (`dashboard/helper_panel.py`
+  `work_line`; the modes are `research/helper.py` `MODES`).
 - **Time estimates**: each lane learns its seconds per year of data on each machine (`rates`, `rates_pc` in the
   research status). The Cores card's headline, `results/LAB.md` (research queue) and `results/SINCE.md` say
   "all done: X with the PC, Y VPS only"; each task's tooltip shows its VPS and PC time; the PC's cores show as

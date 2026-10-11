@@ -1,32 +1,30 @@
 <section data-view="research" id="research">
   <div class="page-h">
-    <div><h1>Research</h1><p>The Lab's background work: backfill, research jobs and evolution. Changes are written to <span class="num">control/research.yaml</span> and committed.</p></div>
+    <div><h1>Research</h1><p>The Lab's background work on the VPS (backfill, research jobs, evolution), with this PC's helper lending its cores. Sleep acts on this PC only; the VPS's own pause is below, written to <span class="num">control/research.yaml</span> on the VPS.</p></div>
     {% if message %}<div class="toast rs-msg{% if error %} err{% endif %}" role="status">{{ message }}</div>{% endif %}
   </div>
 
   <div class="grid g-two">
     {% include "partials/research_status.html" %}
 
-    {# the Lab always works (owner, 2026-10-05): only a sleep mode here; the schedule (windows, pause until, the
-       default) stays in control/research.yaml, the CLI and the API, off the page #}
+    {# owner, 2026-10-11 (T-102): Sleep and the top bar's zzz act on this PC's helper only (data/helper/sleep.json);
+       the VPS's research is paused only by the plainly labelled control below (control/research.yaml on the VPS,
+       through the lab-api) or the VPS Manager; the schedule stays in control/research.yaml, the CLI and the API #}
     <div class="card">
-      <div class="card-h"><h2>Quick actions</h2><span class="hint">the Lab always works; sleep stops research and the heavy work, their places saved</span></div>
+      <div class="card-h"><h2>Quick actions</h2><span class="hint">{% if work %}{{ work.text }}{% else %}the VPS always works; this PC helps{% endif %}</span></div>
       <div class="rs-actions">
+        <h3 class="rs-sub">This PC</h3>
+        <div class="rs-actions" id="helperCard" hx-get="/p/helper" hx-trigger="load, every 30s [!document.hidden]" hx-swap="innerHTML"></div>
+        <h3 class="rs-sub">VPS</h3>
         <div class="rs-line">
-          <span class="rs-lbl">Sleep</span>
+          <span class="rs-lbl">Pause VPS research</span>
           <div class="btns">
             {% for h in (1, 2, 4, 6, 12) %}
-            <button class="btn" hx-post="/p/research/override" hx-vals='{"state": "off", "duration": "{{ h }}h"}' hx-target="#research" hx-swap="outerHTML">{{ h }} h</button>
+            <button class="btn" hx-post="/p/research/override" hx-vals='{"state": "off", "duration": "{{ h }}h"}' hx-target="#research" hx-swap="outerHTML" hx-confirm="Pause the VPS's research for {{ h }} h? Every VPS core stops (places saved); the Trader keeps trading." title="pauses the VPS Lab's research, not this PC">{{ h }} h</button>
             {% endfor %}
+            <button class="btn rec" hx-post="/p/research/override/clear" hx-target="#research" hx-swap="outerHTML"{% if not cfg.override %} disabled{% endif %}>Resume VPS research</button>
           </div>
         </div>
-        <div class="rs-line">
-          <span class="rs-lbl">Wake</span>
-          <div class="btns">
-            <button class="btn rec" hx-post="/p/research/override/clear" hx-target="#research" hx-swap="outerHTML"{% if not cfg.override %} disabled{% endif %}>Wake now</button>
-          </div>
-        </div>
-        <div class="rs-actions" id="helperCard" hx-get="/p/helper" hx-trigger="load, every 30s [!document.hidden]" hx-swap="innerHTML"></div>
       </div>
     </div>
   </div>

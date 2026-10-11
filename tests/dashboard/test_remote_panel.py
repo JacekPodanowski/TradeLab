@@ -92,14 +92,22 @@ def test_research_page_renders_from_the_vps(panel):
     assert "<h1>Research</h1>" in html and "isn't reporting" in html
 
 
-def test_meditation_writes_the_vps_config_not_the_pcs(panel, vps, tmp_path):
+def test_the_zzz_sleeps_the_pc_helper_and_the_vps_keeps_researching(panel, vps, tmp_path):
+    from tradelab.research import helper
     c = panel()
     assert c.post("/p/meditate", data={"on": "true"}, headers=HX).status_code == 200
-    assert yaml.safe_load((vps / "control" / "research.yaml").read_text())["override"]["why"] == "meditate"
-    assert not (tmp_path / "pc" / "control").exists()
-    assert c.get("/api/research").json()["meditation"] is not None
+    assert helper.sleep_state(tmp_path / "pc" / "data")["why"] == "meditate"          # this PC's helper only
+    cfg = vps / "control" / "research.yaml"
+    assert not cfg.exists() or yaml.safe_load(cfg.read_text()).get("override") is None
+    assert c.get("/api/research").json()["meditation"] is None
     c.post("/p/meditate", data={"on": "false"}, headers=HX)
-    assert yaml.safe_load((vps / "control" / "research.yaml").read_text())["override"] is None
+    assert helper.sleep_state(tmp_path / "pc" / "data") is None
+
+
+def test_pause_vps_research_lands_on_the_vps(panel, vps):
+    c = panel()
+    c.post("/p/research/override", data={"state": "off", "duration": "2h"}, headers=HX)
+    assert yaml.safe_load((vps / "control" / "research.yaml").read_text())["override"]["state"] == "off"
 
 
 def test_research_write_errors_come_back_as_422(panel):

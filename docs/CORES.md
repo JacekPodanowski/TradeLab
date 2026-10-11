@@ -27,8 +27,11 @@ it picks it up within minutes (at once after a pull, at most 5 minutes later).
   from each lane's learned seconds per year of data: `Scheduler.left()`; the evolver counts only its current
   stage); `tradelab research status` (each core's task); a cloud
   session reads `results/LAB.md` (which commit the Lab runs) and the answers above.
-- **Give the PC back:** Sleep (1-12 h) or the meditation button on the panel, or `tradelab research off --for 3h`:
-  every task saves its place and the heavy work stops; Wake (or the time running out) resumes it.
+- **Give the PC back:** the panel's **Sleep this PC** (1-12 h) or zzz (2 h), or `tradelab research sleep --for 3h`:
+  the PC helper's tasks save their places and go back to the VPS, which keeps researching ([VPS.md → The PC
+  helps](VPS.md#the-pc-helps-phase-2)). **Pause the VPS's research:** the Research page's **Pause VPS research** or
+  `tradelab research off --for 3h` on the VPS: every task saves its place and the heavy work stops; **Resume VPS
+  research** (or the time running out) resumes it.
 - **Don't:** run long research by hand in a shell while the service runs (the shell commands are for one-off
   checks), edit `data/research/` or `data/evolver/` state files, or change `research.cores` above 5 without the owner.
 
@@ -100,8 +103,8 @@ A planner builds its queue the same way every time, so what the card shows is th
 
 ## Sleep: the research stops, its place saved, the Lab goes light
 
-Research is **asleep** when it is OFF: the panel's **Sleep** (1-12 h), the **meditation** button (zzz, 2 h), or the
-schedule in `control/research.yaml`. Then (owner, 2026-10-06) research and all heavy work stop and the Lab uses as
+Research is **asleep** when it is OFF: the panel's **Pause VPS research** (1-12 h), `tradelab research off`, or the
+schedule in `control/research.yaml` (the panel's Sleep and zzz put only the PC helper to sleep since 2026-10-11). Then (owner, 2026-10-06) research and all heavy work stop and the Lab uses as
 little of the PC as it can:
 
 1. **Each running task saves its place, then stops** (`research/progress.py`, at its next progress step):
@@ -180,7 +183,8 @@ door), `research/helper.py` (the PC side), `Scheduler(remote=hub)`.
   (no `MAX_DEATHS` count); a worker that died on the PC or a helper restart counts as a death, like here. A task
   the helper refuses (a file differs) runs on the VPS's cores from then on.
 - **Sleep** stops the PC's tasks the same way: each saves its place, which travels back with its result; the
-  planner keeps it as for any core.
+  planner keeps it as for any core. The PC's own Sleep (`data/helper/sleep.json`) does the same for the PC alone;
+  a task that hasn't stopped after 40 s comes back as `returned` (requeued, no death).
 - **Time**: each lane learns its seconds per year of data on each machine (`rates`; `rates_pc` from the PC's tasks;
   a lane the PC hasn't run yet uses the VPS's rate times the other lanes' PC/VPS ratio). `left()` gives `eta_vps_s`
   (the VPS's cores alone), `eta_pc_s` (with the helper's usual cores, also while it is away) and `eta_s` (the cores

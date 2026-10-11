@@ -51,3 +51,43 @@ def test_the_pcs_cores_and_the_finish_time_with_and_without_the_pc():
     assert [c["name"] for c in cols] == ["Core 1", "Core 2", "PC 1"] and cols[2]["pc"]
     assert cols[2]["now_times"] == " · VPS ~20 min · PC ~10 min" and cols[0]["next"][0]["times"] == " · VPS ~10 min"
     assert tasks_left(st, "UTC")["text"].endswith("all done: ~1 h 00 min with the PC, ~2 h 00 min VPS only")
+
+
+def _state(tmp_path, **kw):
+    p = tmp_path / "data" / "helper" / "state.json"
+    p.parent.mkdir(parents=True, exist_ok=True)
+    st = {"at": datetime.now(timezone.utc).isoformat(), "mode": "full", "cores": 6, "most": 8, "usual": 6,
+          "running": [{"title": f"t{i}"} for i in range(6)], "link": {"ok": True}, "updating": None, "load": None}
+    p.write_text(json.dumps({**st, **kw}))
+
+
+VPS = {"cores_local": 4, "cores": [{"n": i, "now": {"title": "x"} if i <= 4 else None, "pc": i > 4} for i in range(1, 9)]}
+
+
+def test_the_work_line_shows_both_machines_and_why_the_pc_does_less(tmp_path):
+    from tradelab.dashboard.helper_panel import work_line
+    data = tmp_path / "data"
+    assert work_line(data, VPS, True)["text"] == "VPS 4/4 · PC (off: the helper container isn't running)"
+    _state(tmp_path)
+    assert work_line(data, VPS, True)["text"] == "VPS 4/4 · PC 6/8 (full power)"
+    _state(tmp_path, mode="backoff", running=[], load={"why": "other programs use 55% of the CPU"})
+    assert work_line(data, VPS, True)["text"] == "VPS 4/4 · PC 0/8 (back-off: other programs use 55% of the CPU)"
+    helper.set_sleep(data, 2)
+    w = work_line(data, VPS, False)
+    assert w["pc"]["state"] == "sleep" and w["text"].startswith("VPS 4/4 (asleep) · PC 0/8 (asleep until ")
+
+
+def test_sleep_and_wake_this_pc_from_the_panel_and_the_cores_card_shows_both(hp_client, tmp_path):
+    data = tmp_path / "data"
+    assert hp_client.post("/p/helper/sleep", data={"hours": "2"}).status_code == 403
+    html = hp_client.post("/p/helper/sleep", data={"hours": "2"}, headers=HX).text
+    assert helper.sleep_state(data) and "asleep until" in html and "Wake this PC" in html
+    helper.set_full(data, 3)                                            # the newer wins
+    assert helper.sleep_state(data) is None
+    hp_client.post("/p/helper/sleep", data={"hours": "0"}, headers=HX)  # until woken
+    assert helper.sleep_state(data)["until"] is None and helper.full_until(data) is None
+    hp_client.post("/p/helper/sleep", data={"on": "false"}, headers=HX)
+    assert helper.sleep_state(data) is None
+    assert hp_client.post("/api/helper/sleep?hours=1").json()["sleep"]["why"] == "sleep"
+    assert hp_client.delete("/api/helper/sleep").json()["sleep"] is None
+    assert "PC (off: the helper container" in hp_client.get("/p/research/cores").text
