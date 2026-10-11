@@ -39,6 +39,7 @@
 from __future__ import annotations
 
 import logging
+import os
 import pickle
 import queue as queue_mod
 import threading
@@ -105,6 +106,11 @@ def run_task(n: int, tid: int, fn, args, stop, emit) -> None:
 def worker_main(n: int, inbox, outbox, stop) -> None:
     """One core's worker process: the tasks it is handed, one after another, until it gets None."""
     logging.basicConfig(level=logging.INFO, format=f"%(asctime)s %(levelname)s [core {n}] %(name)s: %(message)s")
+    if os.environ.get("TRADELAB_HELPER") == "1":            # the PC helper's workers: the lowest priority Linux has,
+        try:                                                 # so the owner's programs win at once (T-100)
+            os.sched_setscheduler(0, os.SCHED_IDLE, os.sched_param(0))
+        except (AttributeError, OSError):
+            pass
     while True:
         msg = inbox.get()
         if msg is None:
@@ -114,22 +120,27 @@ def worker_main(n: int, inbox, outbox, stop) -> None:
 
 
 class Processes:
-    """The workers: one process per core, each with its own inbox; one shared outbox for progress and results."""
+    """The workers: one process per core, each with its own inbox and its own stop event (cancel() sets them all,
+    cancel_one(i) one: the PC helper sheds single tasks, T-100); one shared outbox for progress and results."""
 
     def __init__(self, n: int, ctx=None):
         self.ctx = ctx or lanes.context()
         self.outbox = self.ctx.Queue()
-        self.stop = self.ctx.Event()
+        self.cancelled = False
+        self.held: set[int] = set()                          # cores stopped one by one (cancel_one)
+        self.stops: dict[int, object] = {}
         self.procs: dict[int, tuple] = {}
         for i in range(1, n + 1):
             self._start(i)
 
     def _start(self, i: int) -> None:
-        inbox = self.ctx.Queue()
-        p = self.ctx.Process(target=worker_main, args=(i, inbox, self.outbox, self.stop), name=f"research-core{i}",
+        inbox, stop = self.ctx.Queue(), self.ctx.Event()
+        if self.cancelled or i in self.held:
+            stop.set()
+        p = self.ctx.Process(target=worker_main, args=(i, inbox, self.outbox, stop), name=f"research-core{i}",
                              daemon=True)
         p.start()
-        self.procs[i] = (p, inbox)
+        self.procs[i], self.stops[i] = (p, inbox), stop
 
     def submit(self, i: int, tid: int, fn, args) -> None:
         if i not in self.procs:
@@ -146,12 +157,16 @@ class Processes:
     def end(self, i: int) -> None:
         """Core i's worker ends and is forgotten (the PC helper gives a core back); a dead one is only forgotten."""
         p, inbox = self.procs.pop(i, (None, None))
+        self.stops.pop(i, None)
+        self.held.discard(i)
         if p is not None and p.is_alive():
             inbox.put(None)
 
     def kill(self, i: int) -> None:
         """Core i's worker is killed now, mid-task, and forgotten (the PC helper gives its task back)."""
         p, _ = self.procs.pop(i, (None, None))
+        self.stops.pop(i, None)
+        self.held.discard(i)
         if p is not None and p.is_alive():
             p.terminate()
             p.join(5)
@@ -162,6 +177,7 @@ class Processes:
         if p is not None and p.is_alive():
             p.terminate()
             p.join(5)
+        self.held.discard(i)
         self._start(i)
 
     def poll(self, wait: float = 0.0) -> list:
@@ -175,10 +191,26 @@ class Processes:
         return out
 
     def cancel(self) -> None:
-        self.stop.set()
+        self.cancelled = True
+        for ev in self.stops.values():
+            ev.set()
 
     def resume(self) -> None:
-        self.stop.clear()
+        self.cancelled = False
+        for i, ev in self.stops.items():
+            if i not in self.held:
+                ev.clear()
+
+    def cancel_one(self, i: int) -> None:
+        """Core i's task saves its place and stops (the others go on); its next task starts after resume_one(i)."""
+        self.held.add(i)
+        if i in self.stops:
+            self.stops[i].set()
+
+    def resume_one(self, i: int) -> None:
+        self.held.discard(i)
+        if i in self.stops and not self.cancelled:
+            self.stops[i].clear()
 
     def close(self, grace_s: float = 10) -> None:
         for p, inbox in self.procs.values():
@@ -407,6 +439,8 @@ class Scheduler:
         planner = self.planners[task.lane]
         if status == "cancelled":
             self._cancelled(planner, task, value)
+            if slot.remote and not self.paused:                # the PC helper shed it (T-100): it resumes at once
+                return True
             slot.stopped = {"title": task.title, "lane": task.lane, "kind": task.kind, "progress": msg_progress(slot, task),
                             "saved": value is not None, "at": now_iso()}
             return True

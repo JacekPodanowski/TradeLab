@@ -42,7 +42,7 @@ VPS Manager's push gives the VPS the same one), and binds only to the VPS's Tail
 |---|---|---|---|
 | `LAB_MODE` | `local` | `vps` | `local`: the Lab never commits or pushes, it only fetches `main` and fast-forwards when nothing local is in the way (agent sessions work in that checkout) and leaves `results/LAB.md` and `SINCE.md` to the VPS |
 | `COMPOSE_PROFILES` | `panel,helper` | `vps` | `vps`: the Lab (db, lab-sync, research, analyzer; also in the `lab` profile), the Trader, the harvester and the lab-api; `panel`: the panel; `helper`: the PC helper. The PC runs no Lab of its own (`lab` adds one, for development only) |
-| `HELPER_CORES` | empty (= `research.cores`, 6) | - | the PC helper's usual workers; Full power uses all the PC's cores |
+| `HELPER_CORES` | empty (= a quarter of the PC's cores, 2 of 8) | - | the PC helper's workers while the owner is at the PC (`light`); away: all but one; Full power: all |
 | `HELPER_RAM_MB` | empty (no cap) | - | the helper container's memory cap |
 | `TRADER_URL` | `http://host.docker.internal:8787` | `http://trader:8787` | where the Lab finds the Trader |
 | `LAB_CORES` | empty (= `research.cores`, 6) | `4` until YES joins (~2026-11-10), then `3` | research workers at most, and the research container's CPU cap (`cpus:`) |
@@ -197,11 +197,45 @@ helper](CORES.md#the-pc-helper) for the scheduling):
   VPS's commit and restarts on it. Every task carries the hash of each repo file it names; a file the VPS changed
   after its last commit makes the helper refuse the task, which then runs on the VPS.
 - **Bars**: from the PC's `data/bars`; a missing month comes from the VPS's cache, never from the broker.
-- **Back-off**: every 30 s the helper measures the other programs' load on the PC. Over 30% CPU, or under 4 GB RAM
-  free (not counting the helper's own), it takes no new task and keeps at most 2 worker processes; it is back to its
-  usual cores (`HELPER_CORES`, default 6) after 5 quiet minutes. A container on Docker Desktop can't see Windows'
-  programs, so **`scripts/pc_load.py`** (a Windows task at logon) writes the PC's CPU and free RAM to
-  `data/helper/load.json`; without it the helper measures Docker's VM.
+- **Levels: gentle while the owner works, nearly all of the PC while away** (owner, 2026-10-11; T-100). A container
+  on Docker Desktop can't see Windows, so **`scripts/pc_load.py`** (a Windows task at logon, in the owner's session)
+  writes every 2 s to `data/helper/load.json`: the PC's CPU (over ~10 s) and free RAM, the seconds since the last key
+  or mouse input, whether a full-screen program is in front (a game, a full-screen video) and whether the camera or
+  microphone is in use (a video call; Windows' privacy records). No program is named. The helper reads it every
+  sync (2 s) and picks a level (`research/helper.py` `Governor`, the names in `MODES`):
+
+  | Level | When | Workers |
+  |---|---|---|
+  | `backoff` | a full-screen program, a call, or under 4 GB RAM free (not counting the helper's own) | 0 |
+  | `backoff` | other programs over 30% of the CPU (the helper's own share taken out) | 1, no new task |
+  | `light` | the owner at the PC (input in the last 10 minutes) | `HELPER_CORES` (default 2 of 8) |
+  | `away` | no key or mouse input for 10 minutes | all cores but one (7 of 8) |
+  | `full` | Full power | all |
+
+  A back-off lasts until 2 minutes after the last busy sample. **Coming down it doesn't wait for tasks to end:** the
+  least advanced extra tasks save their places at once (a backtest stops at its next month, about a second) and go
+  back to the VPS, which resumes them there; one that hasn't stopped within 20 s is killed and its lease given back
+  (requeued, not a death). The idle workers then exit, so their memory is freed. A key pressed after 10 minutes away
+  drops `away` to `light` within about 4 s (pc_load's 2 s + the helper's 2 s). Without a fresh load.json (the task
+  not running) the helper measures Docker's VM and can't see the owner: never `away`.
+- **Priority**: the helper's workers run at Linux's lowest priority (`SCHED_IDLE`) under `nice 19`, the container
+  has the lowest CPU weight (`cpu_shares: 2`) and is the first the VM's kernel kills when memory runs out
+  (`oom_score_adj: 800`; a killed worker's task goes back to the VPS). That ranks it only inside Docker's VM; against
+  Windows programs the levels above do the work.
+- **Docker's memory on Windows** (`vmmem` / `VmmemWSL` in Task Manager): the WSL 2 VM keeps memory its programs
+  once used, so after a night `away` it can hold gigabytes the helper already freed, and the back-off then sees too
+  little free RAM. Cap it and let the VM give memory back, in `C:\Users\<you>\.wslconfig`:
+
+  ```
+  [wsl2]
+  memory=6GB
+
+  [experimental]
+  autoMemoryReclaim=gradual
+  ```
+
+  then `wsl --shutdown` (Docker Desktop restarts its VM). With no `.wslconfig` the VM may take half the RAM (8 of
+  16 GB). 6 GB fits the panel and about 6 helper workers; the owner's programs keep the other 10 GB.
 - **Full power**: the Research page's Full power buttons (1, 3, 6, 12 h) or `tradelab research full --for 3h`
   (`--off` ends it): all the PC's cores, the back-off ignored. It is the PC's own setting (`data/helper/full.json`),
   never sent through the lab-api.

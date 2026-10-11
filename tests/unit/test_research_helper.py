@@ -35,16 +35,46 @@ def test_the_load_of_other_programs_is_the_pc_minus_the_helper():
     assert m["source"] == "proc" and m["others_cpu"] == 40.0 and m["over"]
 
 
-def test_the_back_off_holds_for_five_quiet_minutes_and_full_power_ignores_it():
-    g = H.Governor(usual=6, most=8)
-    assert g.want(0, False) == (6, True, "normal")
-    g.update(10, True)
-    assert g.want(20, False) == (2, False, "backoff")            # no new task, 2 workers kept
-    g.update(40, False)
-    assert g.want(10 + H.QUIET_S - 1, False)[2] == "backoff"
-    assert g.want(10 + H.QUIET_S, False) == (6, True, "normal")
-    g.update(400, True)
-    assert g.want(410, True) == (8, True, "full")                 # Full power: all cores, the back-off ignored
+def test_the_levels_light_away_and_back_at_once_when_the_owner_returns():
+    g = H.Governor(usual=2, most=8)
+    g.update(0, {"idle_s": 5.0})
+    assert g.want(0, False) == (2, True, "light")                 # the owner at the PC: a few cores
+    g.update(2, {"idle_s": H.AWAY_S})
+    assert g.want(2, False) == (7, True, "away")                  # away 10 min: all cores but one
+    g.update(4, {"idle_s": 0.5})
+    assert g.want(4, False) == (2, True, "light")                 # a key pressed: light on the next read
+    g = H.Governor(usual=2, most=8)
+    g.update(0, {"idle_s": None})                                 # no pc_load.py: the owner can't be seen
+    assert g.want(0, False)[2] == "light"
+
+
+def test_the_back_off_holds_after_the_last_busy_sample_and_full_power_ignores_it():
+    g = H.Governor(usual=2, most=8)
+    g.update(10, {"over": True, "hard": False, "idle_s": 1.0})
+    assert g.want(12, False) == (1, False, "backoff")             # other programs busy: one worker, no new task
+    g.update(14, {"over": True, "hard": True, "idle_s": 1.0})
+    assert g.want(16, False) == (0, False, "backoff")             # full screen, a call or low RAM: none
+    g.update(20, {"over": False, "idle_s": 900.0})
+    assert g.want(14 + H.QUIET_S - 1, False) == (0, False, "backoff")
+    assert g.want(14 + H.QUIET_S, False) == (7, True, "away")
+    assert g.want(16, True) == (8, True, "full")                  # Full power: all cores, the back-off ignored
+
+
+def test_the_owner_s_presence_from_pc_load_and_hard_reasons():
+    host = {"cpu": 5, "free_mb": 9000, "cores": 8, "idle_s": 700, "fullscreen": True, "media": False}
+    m = H.Load().measure(s(0, host=host))
+    assert m["over"] and m["hard"] and "full-screen" in m["why"] and m["idle_s"] == 700.0
+    m = H.Load().measure(s(0, host={**host, "fullscreen": False, "media": True}))
+    assert m["hard"] and "camera or microphone" in m["why"]
+    m = H.Load().measure(s(0, host={**host, "fullscreen": None, "media": None}))   # unreadable: not in use
+    assert not m["over"] and not m["hard"]
+
+
+def test_the_helper_s_own_cpu_is_taken_over_the_same_10_s_window_as_pc_load_s():
+    ld = H.Load()
+    for t in range(0, 22, 2):                                     # a sync every 2 s, 2 of 8 cores ours
+        m = ld.measure(s(t, own_us=t * 2 * 1_000_000, host={"cpu": 40, "free_mb": 9000, "cores": 8}))
+    assert ld.hist[0]["t"] == 10 and m["own_cpu"] == 25.0 and m["others_cpu"] == 15.0
 
 
 def test_full_power_lasts_1_to_12_hours_and_ends_by_itself(tmp_path):
@@ -105,7 +135,7 @@ def test_a_task_leased_by_the_vps_runs_on_the_pc_and_its_result_is_recorded_ther
     s_.step(NOW)
     assert ev.got == [("u1", "ok", 42)]
     st = H.read_state(tmp_path / "data")
-    assert st["mode"] == "normal" and st["cores"] == 2 and st["link"]["ok"]
+    assert st["mode"] == "light" and st["cores"] == 2 and st["link"]["ok"]
 
 
 def test_the_pc_refuses_a_task_whose_file_differs_and_takes_nothing_while_backing_off(tmp_path):
@@ -123,7 +153,7 @@ def test_the_pc_refuses_a_task_whose_file_differs_and_takes_nothing_while_backin
     h.step()
     s_.step(NOW)
     assert ("evolver", "u1") in s_.local_only and not ev.got     # back to the VPS, never run on the other copy
-    h.gov.update(h.clock(), True)                                # other programs need the PC
+    h.gov.update(h.clock(), {"over": True})                      # other programs need the PC
     h.step()
     assert h.mode == "backoff" and h.link.calls[-1]["free"] == 0
 
@@ -203,4 +233,75 @@ def test_the_pc_sleeps_alone_its_task_goes_back_to_the_vps_without_a_death(tmp_p
     assert st["mode"] == "sleep" and st["running"] == [] and st["sleep"]
     H.set_sleep(tmp_path / "data", on=False)
     h.step()
-    assert h.mode == "normal" and not h.ex.stop.is_set() and h.link.calls[-1]["free"] == 2
+    assert h.mode == "light" and not h.ex.stop.is_set() and h.link.calls[-1]["free"] == 2
+
+
+class Shedding(Held):
+    """Workers that run until stopped one by one; a stopped task saves its place (`cancelled`, a checkpoint) unless
+    `stuck`."""
+
+    def __init__(self, stuck=False):
+        super().__init__()
+        self.tids, self.held, self.stuck, self.killed = {}, set(), stuck, []
+
+    def submit(self, i, tid, fn, args):
+        self.tids[i] = tid
+
+    def cancel_one(self, i):
+        self.held.add(i)
+        if not self.stuck:
+            self.msgs.append(("done", i, self.tids[i], pickle.dumps(("cancelled", {"month": 3})), 1.0))
+
+    def resume_one(self, i):
+        self.held.discard(i)
+
+    def kill(self, i):
+        self.killed.append(i)
+
+
+def two_on_the_pc(tmp_path, ex):
+    s_, hub, ev = vps(tmp_path, [("u1", "evolver", 2.0), ("u2", "evolver", 2.0)])
+    clock = Clock()
+    host = {"cpu": 0, "free_mb": 9000, "cores": 4, "idle_s": 900.0}
+    h = H.Helper(tmp_path, tmp_path / "data", HubLink(hub), executor=ex, usual=1, most=4, code=dict(CODE),
+                 sampler=lambda: s(clock.t, host=host), name="pc", clock=clock)
+    h.step()                                                      # away: 3 cores offered
+    s_.step(NOW)
+    h.step()                                                      # takes u1 and u2
+    assert h.mode == "away" and len(h.slots) == 2
+    return s_, ev, h, host, clock
+
+
+def test_the_owner_returns_the_extra_task_saves_its_place_and_resumes_on_the_vps(tmp_path):
+    s_, ev, h, host, clock = two_on_the_pc(tmp_path, Shedding())
+    host["idle_s"] = 1.0
+    clock.t += H.LOAD_EVERY_S
+    h.step()                                                      # light: 1 core; one task is stopped at once
+    assert h.mode == "light" and len(h.ex.held) == 1
+    clock.t += H.LOAD_EVERY_S
+    h.step()                                                      # its saved place goes back
+    assert len(h.slots) == 1 and h.link.calls[-1]["done"]
+    s_.step(NOW)
+    assert [b[1] for b in ev.back] == [{"month": 3}] and not s_.deaths     # resumes from its place, not a death
+    assert not any(sl.stopped for sl in s_.slots)                 # not shown as stopped: research runs on
+
+
+def test_a_task_that_doesn_t_stop_is_given_back_and_one_cores_up_again_carries_on(tmp_path):
+    s_, ev, h, host, clock = two_on_the_pc(tmp_path, Shedding(stuck=True))
+    host["idle_s"] = 1.0
+    clock.t += H.LOAD_EVERY_S
+    h.step()
+    (n,) = h.ex.held
+    host["idle_s"] = 900.0                                        # away again before it stopped
+    clock.t += H.LOAD_EVERY_S
+    h.step()
+    assert not h.ex.held and len(h.slots) == 2
+    host.update(idle_s=1.0, fullscreen=True)                      # a game: no worker at all
+    clock.t += H.LOAD_EVERY_S
+    h.step()
+    assert h.mode == "backoff" and h.cores == 0 and len(h.ex.held) == 2
+    clock.t += H.SAVE_GRACE_S
+    h.step()
+    assert not h.slots and sorted(h.ex.killed) == [1, 2] and len(h.link.calls[-1]["returned"]) == 2
+    s_.step(NOW)
+    assert sorted(b[0] for b in ev.back) == ["u1", "u2"] and not s_.deaths

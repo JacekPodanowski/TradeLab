@@ -13,11 +13,19 @@ new tasks back (a backtest unit: function and arguments) and runs each in one of
   from the VPS's copy is refused and runs on the VPS (remote.files_of).
 - **Bars**: the worker's cache reads data/bars on the PC; a missing month comes from the VPS (remote.RemoteBarSource,
   TRADELAB_HELPER=1 in research/worker.make_cache_factory), never from the broker.
-- **Back-off** (owner, 2026-10-10): every LOAD_EVERY_S it measures the PC's load from other programs (`Load`: the
-  CPU the PC uses minus the helper's own, and the RAM that would be free without the helper). Over the limit (others
-  above OTHERS_CPU_MAX % or under FREE_RAM_MIN_MB) it takes no new task and keeps at most BACKOFF_WORKERS worker
-  processes; it is back to its usual cores after QUIET_S quiet seconds. On Windows the PC's load comes from
-  scripts/pc_load.py (data/helper/load.json; a container sees only Docker's VM), elsewhere from /proc.
+- **Levels** (owner, 2026-10-10/11; T-100): gentle while the owner works, nearly all of the PC while they are away.
+  Every sync (LOAD_EVERY_S) it reads the PC (`Load`: the CPU the PC uses minus the helper's own over the last
+  CPU_WINDOW_S, the RAM that would be free without the helper, and from scripts/pc_load.py the seconds since the
+  owner's last key or mouse input, a full-screen program, the camera or microphone in use). `Governor` picks:
+  `backoff` (in use: a full-screen program, a video call or RAM under FREE_RAM_MIN_MB -> 0 workers; other programs
+  over OTHERS_CPU_MAX % -> BUSY_CORES; no new task; for QUIET_S after the last such sample), `away` (no input for
+  AWAY_S -> all cores but one), else `light` (the owner at the PC: HELPER_CORES, default a quarter of the cores).
+  Coming down, the helper doesn't wait for tasks to end: the extra ones save their places at once (Processes.
+  cancel_one; their results go back as `done`, cancelled, and resume on the VPS) and one that hasn't within
+  SAVE_GRACE_S is given back unfinished; the idle workers then exit, so their memory is freed. Without
+  scripts/pc_load.py (a container sees only Docker's VM) it measures /proc and can't see the owner: never `away`.
+  The workers run at the lowest priority Linux has (SCHED_IDLE, scheduler.worker_main) under `nice 19` and
+  `cpu_shares: 2` (docker-compose.yml), so the owner's programs win even before a level changes.
 - **Full power** (owner, 2026-10-10): `tradelab research full --for 3h` (1-12 h) or the panel's button writes
   data/helper/full.json: until then the helper ignores the back-off and uses all its cores; the opposite of Sleep.
 - **Sleep** (owner, 2026-10-11; T-102): the PC panel's Sleep and meditation (zzz), or `tradelab research sleep`,
@@ -40,6 +48,7 @@ import subprocess
 import threading
 import time
 import uuid
+from collections import deque
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Mapping
@@ -49,11 +58,14 @@ from . import remote
 log = logging.getLogger("tradelab.research")
 UTC = timezone.utc
 SYNC_S = 2.0                   # a sync with the VPS this often (renews the leases; LEASE_S is far longer)
-LOAD_EVERY_S = 30.0            # the PC's load measured this often
+LOAD_EVERY_S = 2.0             # the PC's load and the owner read this often (scripts/pc_load.py writes every 2 s)
+CPU_WINDOW_S = 10.0            # CPU shares over this long (pc_load's `cpu` too): one spike doesn't back off
 OTHERS_CPU_MAX = 30.0          # other programs above this % of the PC's CPU: back off
-FREE_RAM_MIN_MB = 4096         # under this much RAM free (without the helper's own): back off
-QUIET_S = 300                  # back to the usual cores after this long under the limits
-BACKOFF_WORKERS = 2            # worker processes kept while backing off (no new task meanwhile)
+FREE_RAM_MIN_MB = 4096         # under this much RAM free (without the helper's own): back off to 0 workers
+QUIET_S = 120                  # back off until this long after the last sample in use
+BUSY_CORES = 1                 # workers kept while other programs are busy (0 for full screen, a call, low RAM)
+AWAY_S = 600                   # no key or mouse input this long: the owner is away (all cores but one)
+SAVE_GRACE_S = 20              # coming down: a task that hasn't saved its place by then is given back unfinished
 HOST_LOAD_FRESH_S = 90         # data/helper/load.json older than this: measured from /proc instead
 FULL_HOURS = (1, 12)           # Full power lasts 1-12 h
 TREE_EVERY_S = 60              # a commit the helper can't fetch yet is tried again this often
@@ -61,9 +73,10 @@ EXIT_NEW_CODE = 3              # the exit code for "new code checked out: start 
 SLEEP_GRACE_S = 40             # Sleep: a task that hasn't saved its place by then is given back unfinished
 SLEEP_MAX_H = 7 * 24           # a timed Sleep lasts at most a week (no end: until it is ended)
 # The helper's modes, the one list the panel, the VPS's status and the CLI share (data/helper/state.json `mode`):
-MODES = ("normal", "backoff", "full", "sleep", "stopping")
-MODE_TEXT = {"normal": "working", "backoff": "backed off", "full": "full power", "sleep": "asleep",
-             "stopping": "stopping"}
+# NOTE Opus 1: "normal" became "light" and "away" (T-100's levels; agreed with Opus 2)
+MODES = ("light", "away", "backoff", "full", "sleep", "stopping")
+MODE_TEXT = {"light": "working lightly (owner at the PC)", "away": "working (owner away)", "backoff": "backed off",
+             "full": "full power", "sleep": "asleep", "stopping": "stopping"}
 
 
 def helper_dir(data: Path) -> Path:
@@ -193,14 +206,19 @@ def sample(data: Path, clock=time.time) -> dict:
 
 
 class Load:
-    """The PC's load from other programs, from two samples in a row: {others_cpu, free_mb, own_cpu, own_mb, over,
-    why, source}."""
+    """The PC's load from other programs and the owner's presence: {others_cpu, free_mb, own_cpu, own_mb, idle_s,
+    fullscreen, media, over, hard, why, source}. The CPU shares are over the last CPU_WINDOW_S (the same window as
+    pc_load's `cpu`, so the helper's own share is subtracted from the time it was used in). `over`: in use now;
+    `hard`: in a way that wants every worker gone (full screen, a call, low RAM)."""
 
     def __init__(self):
-        self.prev: dict | None = None
+        self.hist: deque = deque()
 
     def measure(self, s: dict) -> dict:
-        prev, self.prev = self.prev, s
+        self.hist.append(s)
+        while len(self.hist) > 2 and s["t"] - self.hist[1]["t"] >= CPU_WINDOW_S:
+            self.hist.popleft()
+        prev = self.hist[0] if len(self.hist) > 1 else None
         host = s.get("host")
         cores = int((host or {}).get("cores") or s.get("cores") or 1)
         dt = s["t"] - prev["t"] if prev else 0
@@ -216,26 +234,44 @@ class Load:
             free = float(s.get("avail_mb") or 0) if s.get("avail_mb") is not None else None
         others = None if total is None else round(max(0.0, total - own), 1)
         free_wo = None if free is None else round(free + (s.get("own_mb") or 0))
-        why = []
-        if others is not None and others > OTHERS_CPU_MAX:
-            why.append(f"other programs use {others:.0f}% of the CPU (over {OTHERS_CPU_MAX:.0f}%)")
+        idle = (host or {}).get("idle_s")
+        full_screen, media = bool((host or {}).get("fullscreen")), bool((host or {}).get("media"))
+        why, hard = [], False
+        if full_screen:
+            why.append("a full-screen program is running")
+            hard = True
+        if media:
+            why.append("the camera or microphone is in use")
+            hard = True
         if free_wo is not None and free_wo < FREE_RAM_MIN_MB:
             why.append(f"{free_wo / 1024:.1f} GB RAM free (under {FREE_RAM_MIN_MB / 1024:.0f} GB)")
+            hard = True
+        if others is not None and others > OTHERS_CPU_MAX:
+            why.append(f"other programs use {others:.0f}% of the CPU (over {OTHERS_CPU_MAX:.0f}%)")
         return {"others_cpu": others, "free_mb": free_wo, "own_cpu": round(own, 1), "own_mb": s.get("own_mb") or 0,
-                "over": bool(why), "why": "; ".join(why) or None, "source": source}
+                "idle_s": None if idle is None else float(idle), "fullscreen": full_screen, "media": media,
+                "over": bool(why), "hard": hard, "why": "; ".join(why) or None, "source": source}
 
 
 class Governor:
-    """How many cores the helper offers: all of them on Full power, BACKOFF_WORKERS (and no new task) for QUIET_S
-    after the last sample over the limits, else its usual number."""
+    """How many cores the helper offers, by level (MODES): asleep 0; Full power all; `backoff` for QUIET_S after the
+    last sample in use (0 workers after a hard one, else BUSY_CORES; no new task); `away` (no input for AWAY_S) all
+    but one; else `light` (the owner at the PC)."""
 
     def __init__(self, usual: int, most: int):
-        self.usual, self.most = max(1, usual), max(1, most, usual)
+        self.most = max(1, most)
+        self.usual = max(1, min(usual, self.most))    # the `light` level (HELPER_CORES); the VPS's time estimate
         self.busy_at: float | None = None
+        self.hard_at: float | None = None
+        self.away = False
 
-    def update(self, t: float, over: bool) -> None:
-        if over:
+    def update(self, t: float, load: dict) -> None:
+        if load.get("over"):
             self.busy_at = t
+            if load.get("hard"):
+                self.hard_at = t
+        idle = load.get("idle_s")
+        self.away = idle is not None and idle >= AWAY_S
 
     def want(self, t: float, full: bool, asleep: bool = False) -> tuple[int, bool, str]:
         """(cores, new tasks allowed, mode: one of MODES)."""
@@ -243,9 +279,13 @@ class Governor:
             return 0, False, "sleep"
         if full:
             return self.most, True, "full"
+        if self.hard_at is not None and t - self.hard_at < QUIET_S:
+            return 0, False, "backoff"
         if self.busy_at is not None and t - self.busy_at < QUIET_S:
-            return min(BACKOFF_WORKERS, self.usual), False, "backoff"
-        return self.usual, True, "normal"
+            return min(BUSY_CORES, self.usual), False, "backoff"
+        if self.away:
+            return max(1, self.most - 1, self.usual), True, "away"
+        return self.usual, True, "light"
 
 
 # ---------------- the clean checkout of main ----------------
@@ -299,7 +339,7 @@ class Helper:
         self.ex = executor if executor is not None else Processes(0)       # workers start when a core is used
         self.tree = tree
         most = most or os.cpu_count() or 1
-        usual = usual or remote_int("HELPER_CORES") or settings(self.root)["cores"]
+        usual = usual or remote_int("HELPER_CORES") or max(1, most // 4)     # the `light` level
         self.gov = Governor(min(usual, most), most)
         self.load = Load()
         self.sampler = sampler or (lambda: sample(self.data, self.clock))
@@ -322,7 +362,7 @@ class Helper:
         self.updating: str | None = None               # the VPS plans on other code: why we take nothing
         self.tree_at = -1e18
         self.exit_code: int | None = None
-        self.mode = "normal"
+        self.mode = "light"
         self.cores = self.gov.usual
 
     # ---------- one cycle ----------
@@ -333,7 +373,7 @@ class Helper:
             self.load_at = t
             try:
                 self.last_load = self.load.measure(self.sampler())
-                self.gov.update(t, self.last_load["over"])
+                self.gov.update(t, self.last_load)
             except Exception as e:                                     # noqa: BLE001  a missing file never stops it
                 log.warning("helper load: %s", e)
         self._collect()
@@ -342,6 +382,8 @@ class Helper:
         asleep = sleep_state(self.data, now) is not None
         self.cores, new_ok, self.mode = self.gov.want(t, full, asleep)
         self._sleep(t, asleep)
+        if not asleep:
+            self._shed(t)
         free = max(0, self.cores - len(self.slots)) if new_ok and not self.updating else 0
         req = {"name": self.name, "boot": self.boot, "code": self.code, "cores": self.cores, "free": free,
                "usual": self.gov.usual, "mode": self.mode, "load": self.last_load,
@@ -395,6 +437,30 @@ class Helper:
         elif t - self.asleep_at >= SLEEP_GRACE_S:
             for n in list(self.slots):
                 self.give_back(n, "the PC helper went to sleep before the task saved its place")
+
+    def _shed(self, t: float) -> None:
+        """More tasks than the cores offered now (the owner is back): the least advanced extra ones save their places
+        at once (cancel_one: each goes back to the VPS as `done`, cancelled, and resumes there); one that hasn't
+        within SAVE_GRACE_S is given back unfinished. Cores up again before it stopped: it carries on."""
+        cancel_one, resume_one = getattr(self.ex, "cancel_one", None), getattr(self.ex, "resume_one", None)
+        shed = [n for n, s in self.slots.items() if s.get("shed_at") is not None]
+        extra = len(self.slots) - self.cores
+        if extra > len(shed):
+            keep = sorted((n for n in self.slots if n not in shed), key=lambda n: self.slots[n]["since"], reverse=True)
+            keep.sort(key=lambda n: self.slots[n]["progress"] or 0.0)        # the least done first, then the newest
+            for n in keep[:extra - len(shed)]:
+                self.slots[n]["shed_at"] = t
+                if cancel_one is not None:
+                    cancel_one(n)
+            log.info("helper: %s: %d task(s) save their places and go back to the VPS", self.mode, extra - len(shed))
+        elif extra < len(shed):
+            for n in shed[:len(shed) - max(extra, 0)]:
+                self.slots[n]["shed_at"] = None
+                if resume_one is not None:
+                    resume_one(n)
+        for n, s in list(self.slots.items()):
+            if s.get("shed_at") is not None and t - s["shed_at"] >= SAVE_GRACE_S:
+                self.give_back(n, f"the PC needed its cores ({self.mode}) before the task saved its place")
 
     def give_back(self, n: int, why: str) -> None:
         """Worker n's task goes back to the VPS unfinished (`returned`: requeued there, not a death) and the worker
@@ -459,6 +525,9 @@ class Helper:
         self.slots[n] = {"lease": lid, "tid": self.tid, "progress": None, "title": task.get("title") or lid,
                          "since": datetime.fromtimestamp(self.clock(), UTC).isoformat(timespec="seconds")}
         self.started.add(n)
+        resume_one = getattr(self.ex, "resume_one", None)
+        if resume_one is not None:
+            resume_one(n)                                              # a core shed before starts clean
         self.ex.submit(n, self.tid, task["fn"], args)
 
     def _collect(self) -> None:
