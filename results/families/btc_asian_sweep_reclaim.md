@@ -1,5 +1,5 @@
 # FAMILY btc_asian_sweep_reclaim | GENERAL | versions 1/10
-[GENERAL] BTCUSD only. Take the Asian-session range 00:00-08:00 UTC (high/low). Between 08:00 and 16:00 UTC, when price wicks below the range low and closes back above it while EMA50 > EMA200, go long (a stop-run reversal). Stop -2.5%, target 3:1 R, one trade a day. Source: colindayer/nas100-trader,
+[GENERAL] Works on: BTCUSD. Take the Asian-session range 00:00-08:00 UTC (high/low). Between 08:00 and 16:00 UTC, when price wicks below the range low and closes back above it while EMA50 > EMA200, go long (a stop-run reversal). Stop -2.5%, target 3:1 R, one trade a day. Source: colindayer/nas100-tr
 
 ## LINEAGE (live)
 -

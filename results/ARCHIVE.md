@@ -3,8 +3,7 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- strategy **xauusd_power_of_3**: 3Y -0.007R/tr on 362 (not above +0.02: no edge now), 10Y -53.8R (-0.05R/tr) on 1136: none overall
-- formation **midnight_open_retrace**: rejected; 842 events; excess -0.01 R; as a trade -0.24R after costs on 838
+- formation **hidden_bull_div_xau_m1**: rejected; 125,794 events; excess +0.01 R; as a trade -0.54R after costs on 225,562
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-11 · **xtiusd_seasonal_driving_long** · 10Y +0.40R/tr ±1.12 on 17 trades: about 2 trades a year, can never reach 100, interval spans 0 (untestable)
@@ -72,6 +71,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - formation: 2026-10-11 · **nas100_turn_of_month_wide** · retest of K-indices-003: excess +0.07R, q 0.556 on 216 events; +0.03R as a trade on 218, interval spans 0
 - formation: 2026-10-11 · **midnight_open_retrace** · rejected; 842 events; excess -0.01 R; as a trade -0.24R after costs on 838
 - formation: 2026-10-11 · **island_reversal_top_wide** · 21 events (wide copy, nothing left to widen), interval spans 0: cannot reach 100
+- formation: 2026-10-11 · **hidden_bull_div_xau_m1** · rejected; 125,794 events; excess +0.01 R; as a trade -0.54R after costs on 225,562
 - formation: 2026-10-11 · **gold_london_open_0815** · rejected; 2,574 events; excess -0.02 R; as a trade -0.20R after costs on 2,574
 - formation: 2026-10-11 · **cp_broadening_top_wide** · wide copy: excess +0.07R, q 0.72 on 222 events; -0.10R as a trade after costs on 229
 - formation: 2026-10-11 · **adr_exhaustion_reversal** · rejected; 7,954 events; excess +0.03 R; as a trade -0.13R after costs on 10,303

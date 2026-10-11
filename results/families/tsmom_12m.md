@@ -1,4 +1,4 @@
-# FAMILY tsmom_12m | GENERAL | versions 2/10
+# FAMILY tsmom_12m | GENERAL | versions 1/10
 [GENERAL] Works on: XAUUSD, NAS100, EURUSD, GBPUSD, USDJPY, BTCUSD, XTIUSD. On the last trading day of each month, go long when the close is above the close 12 months (252 trading days) earlier, short when below; hold about four weeks, a 3-ATR daily stop. Hypothesis: 1-12-month trends continue (time
 
 ## LINEAGE (live)

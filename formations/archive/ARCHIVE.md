@@ -143,3 +143,4 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-11 · **adr_exhaustion_reversal** · rejected; 7,954 events; excess +0.03 R; as a trade -0.13R after costs on 10,303
 - 2026-10-11 · **gold_london_open_0815** · rejected; 2,574 events; excess -0.02 R; as a trade -0.20R after costs on 2,574
 - 2026-10-11 · **midnight_open_retrace** · rejected; 842 events; excess -0.01 R; as a trade -0.24R after costs on 838
+- 2026-10-11 · **hidden_bull_div_xau_m1** · rejected; 125,794 events; excess +0.01 R; as a trade -0.54R after costs on 225,562

@@ -1,5 +1,5 @@
-# FAMILY golden_master | GENERAL | versions 1/10
-[GENERAL] Works on: XAUUSD. Long only. In an EMA200 uptrend, buy when the MACD line crosses above its signal strictly below the zero line with the histogram expanding up. Stop at the lowest low of the last 4 bars, target 3R, move stop to break-even at 1.5R (50% of the target). Source: vidinozyer, "G
+# FAMILY golden_master | GENERAL | versions 2/10
+[GENERAL] Works on: XAUUSD H1. Long only. v1 (MACD crossing up below zero in an EMA 200 uptrend, stop the 4-bar low, 3R) and one change: the source's break-even at 1.5R, which v1 wrote as breakeven: and so never ran.
 
 ## LINEAGE (live)
 -
@@ -18,7 +18,19 @@
 
 ## BACKTESTS (backfill, iid CI)
 |variant|track|period|N|E|CI|PF|v|
+|golden_master@v4|XAUUSD@H1|3Y|142|+0.35|+0.11..+0.58|1.6|FAV|
 |golden_master@v1|XAUUSD@H1|3Y|141|+0.31|+0.07..+0.54|1.5|FAV|
+|golden_master@v2|XAUUSD@H1|3Y|133|+0.27|+0.03..+0.52|1.4|FAV|
+|golden_master@v2|XAUUSD@H1|5Y|195|+0.25|+0.05..+0.46|1.4|FAV|
+|golden_master@v3|XAUUSD@H1|3Y|85|+0.24|-0.06..+0.53|1.4|n<100|
+|golden_master@v4|XAUUSD@H1|5Y|231|+0.22|+0.04..+0.40|1.4|FAV|
 |golden_master@v1|XAUUSD@H1|5Y|228|+0.21|+0.03..+0.39|1.3|FAV|
+|golden_master@v3|XAUUSD@H1|5Y|144|+0.15|-0.08..+0.37|1.2|OPEN|
+|golden_master@v3|XAUUSD@H1|1Y|33|+0.13|-0.33..+0.59|1.2|n<100|
+|golden_master@v2|XAUUSD@H1|10Y|369|+0.10|-0.04..+0.25|1.2|OPEN|
+|golden_master@v4|XAUUSD@H1|1Y|44|+0.07|-0.32..+0.46|1.1|n<100|
 |golden_master@v1|XAUUSD@H1|10Y|429|+0.06|-0.07..+0.19|1.1|OPEN|
+|golden_master@v4|XAUUSD@H1|10Y|436|+0.06|-0.06..+0.19|1.1|OPEN|
 |golden_master@v1|XAUUSD@H1|1Y|44|+0.02|-0.37..+0.42|1.0|n<100|
+|golden_master@v2|XAUUSD@H1|1Y|44|+0.02|-0.37..+0.42|1.0|n<100|
+|golden_master@v3|XAUUSD@H1|10Y|286|-0.01|-0.16..+0.15|1.0|OPEN|

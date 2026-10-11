@@ -1,5 +1,5 @@
 # FAMILY index_orb | GENERAL | versions 1/10
-[GENERAL] Works on: NAS100, US30. After the first 5-minute bar of the New York cash session, enter in the direction of that bar (bullish -> long, bearish -> short). Stop beyond the opposite end of the bar, target 10R, otherwise exit at the close. Based on Zarattini, Barbon & Aziz (2023). v2: no trad
+[GENERAL] Works on: NAS100, US30. v2 (after the first 5-minute bar of the New York cash session, enter in its direction; target 10R, otherwise out at the close; no trade on an opening bar under 0.08 of the daily ATR), and one change: the stop sits 0.1 of the M5 ATR beyond the opposite end of the ope
 
 ## LINEAGE (live)
 |variant|st|N|WR|E|CI|PF|DD|E30|v|
@@ -32,7 +32,11 @@
 |index_orb@v2|NAS100@M5|10Y|1676|+0.16|+0.06..+0.25|1.2|FAV|
 |index_orb@v2|NAS100@M5|5Y|860|+0.15|+0.03..+0.28|1.2|FAV|
 |index_orb@v1|NAS100@M5|10Y|1687|+0.15|+0.06..+0.24|1.2|FAV|
+|index_orb@v3|NAS100@M5|1Y|170|+0.15|-0.10..+0.40|1.2|OPEN|
 |index_orb@v1|NAS100@M5|5Y|868|+0.14|+0.02..+0.27|1.2|FAV|
+|index_orb@v3|NAS100@M5|5Y|860|+0.14|+0.02..+0.26|1.2|FAV|
+|index_orb@v3|NAS100@M5|10Y|1675|+0.14|+0.05..+0.23|1.2|FAV|
+|index_orb@v3|NAS100@M5|3Y|508|+0.13|-0.02..+0.28|1.2|OPEN|
 |index_orb@v2|NAS100@M5|3Y|508|+0.13|-0.03..+0.29|1.2|OPEN|
 |index_orb@v1|NAS100@M5|3Y|514|+0.12|-0.04..+0.27|1.2|OPEN|
 |index_orb@v2|NAS100@M5|1Y|170|+0.12|-0.13..+0.37|1.2|OPEN|

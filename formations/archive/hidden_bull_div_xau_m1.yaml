@@ -1,0 +1,83 @@
+# Harvested from explore-20261011-2202#1 by the free research agents (2026-10-11); imported untested (T-64).
+formation: '1'
+id: hidden_bull_div_xau_m1
+name: Hidden bullish divergence (XAUUSD M1, continuation)
+kind: continuation
+source:
+  type: practitioner
+  ref: TradingView hidden divergence (practitioner descriptions)
+  link: https://in.tradingview.com/scripts/hidden-divergence/
+  summary: 'Hidden bullish divergence: price forms higher low (HL) while oscillator (RSI) forms lower low (LL) during uptrend;
+    continuation signal.
+
+    '
+  harvest: explore-20261011-2202#1
+description: 'XAUUSD M1 continuation setup: detect hidden bullish divergence (higher low in price, lower low in RSI14) on
+  confirmed swings; enter long at close of completion bar; stop 1.0 ATR14 below recent swing low; exit at +1.0 ATR from entry
+  or 15 bars, whichever first.
+
+  '
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - M1
+session:
+  timezone: UTC
+  windows:
+  - - 00:00
+    - '23:59'
+params:
+  rsi_len: 14
+  atr_len: 14
+  sl_atr: 1.0
+  tp_atr: 1.0
+  max_horizon_bars: 15
+  min_adx: 0
+indicators:
+  rsi:
+    fn: rsi
+    length: 14
+  atr:
+    fn: atr
+    length: 14
+  adx:
+    fn: adx
+    length: 14
+detect:
+  long: low > low[1] and low[1] < low[2] and rsi < rsi[2]
+  short: 'false'
+claim:
+  horizon_bars: 15
+  direction: with
+  move_atr: 1.0
+status: rejected
+results:
+  tested: '2026-10-11'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 125794
+  excess_r: 0.009
+  ci: [0.004, 0.013]
+  p: 0.00238
+  q: 0.032
+  hit: 0.496
+  baseline_hit: 0.491
+  backtest:
+    trades: 225562
+    e_r: -0.538
+    ci: [-0.545, -0.531]
+    pf: 0.21
+    total_r: -121368.5
+    cost_atr: 0.619
+    bracket:
+      stop_atr: 3.1
+      cost_atr: 0.619
+      trades: 181609
+      e_r: -0.233
+      ci: [-0.236, -0.229]
+      pf: 0.24
+      total_r: -42272.9
+      status: rejected
+  why: 'edge +0.01 R (q 0.032) doesn''t pay: -0.54R after costs; with a 3.1-ATR stop -0.23R'
+  report: results/formations/hidden_bull_div_xau_m1.md
