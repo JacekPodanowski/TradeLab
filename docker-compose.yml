@@ -115,7 +115,8 @@ services:
       TRADELAB_HELPER: "1"        # a missing bar month comes from the VPS, never the broker
       HELPER_NAME: pc
       HELPER_GIT_URL: ${HELPER_GIT_URL:-https://github.com/JacekPodanowski/TradeLab.git}
-    cpu_shares: 128               # everything the owner runs wins; the back-off gives the cores back (helper.py)
+    cpu_shares: 2                 # the lowest weight: everything else in Docker's VM wins (its workers also run SCHED_IDLE)
+    oom_score_adj: 800            # short of memory, the VM's kernel kills a helper worker first (the task goes back)
     mem_limit: ${HELPER_RAM_MB:-0}m   # 0 = none: the back-off keeps 4 GB free for the owner's programs
     stop_grace_period: 60s        # a stop sends every task's saved place back to the VPS first
 
