@@ -30,9 +30,9 @@ network. Nothing new is exposed to the internet. Until then the panel is reached
 |---|---|---|---|
 | `LAB_MODE` | `local` | `vps` | the Trader's autodeploy picks its compose file by it; later phases switch containers by it |
 | `TRADER_URL` | `http://host.docker.internal:8787` | `http://trader:8787` | where the Lab finds the Trader |
-| `LAB_CORES` | empty (= `research.cores`, 6) | `3` | research workers at most, and the research container's CPU cap (`cpus:`) |
-| `LAB_RAM_MB` | empty (no cap) | `4096` (2304 ran out of memory; lower it when YES joins) | the research container's memory, no swap on top; the workers are sized to fit it |
-| `LAB_DISK_GB` | empty | `60` | data/ at most: over it no new bars are downloaded and the research status says so |
+| `LAB_CORES` | empty (= `research.cores`, 6) | `4` until YES joins (~2026-11-10), then `3` | research workers at most, and the research container's CPU cap (`cpus:`) |
+| `LAB_RAM_MB` | empty (no cap) | `5632` until YES joins, then 2304-3072 (2304 alone ran out of memory) | the research container's memory, no swap on top; the workers are sized to fit it |
+| `LAB_DISK_GB` | empty | `70` | data/ at most: over it no new bars are downloaded and the research status says so |
 | `RAM_DB_MB`, `RAM_SYNC_MB`, `RAM_ANALYZER_MB`, `RAM_PANEL_MB`, `RAM_HARVESTER_MB` | empty (512, 512, 1536, 512, 1024) | `320`, `256`, `768`, `256`, `1024` | the other containers' caps (the Trader 256 and autoheal 64 are fixed) |
 
 **How the limits behave** (`src/tradelab/research/resources.py`):
@@ -98,8 +98,8 @@ is the owner's (it needs the PC, the VPS and `.env`); nothing here reads or prin
    then pushes `.env` by itself whenever `.env` or `.env.vps` is saved on the PC (or by hand: tray → Push env:
    tradelab, the panel's ⋯ → Push env, `vpsc push tradelab`). `.env` holds the PC's values; **`.env.vps`** (next to
    it, not in git) holds only the lines that differ on the VPS (`LAB_MODE=vps`, `TRADER_URL`, `TRADER_NODE_NAME=vps1`,
-   the limits) and is laid over `.env` on every push. A limit in `.env.vps` is only the first value: once the VPS
-   Manager's panel changes it, the panel's value stays (change it there). A fresh cTrader token pair
+   the limits) and is laid over `.env` on every push. A line in `.env.vps` wins over the VPS Manager panel's value; to
+   set a limit in the panel instead, remove its line. A fresh cTrader token pair
    ([BROKER.md → Get a new token pair](BROKER.md#get-a-new-token-pair-5-minutes)) is pasted into the PC's `.env`
    and reaches the VPS the same way.
 5. **On the VPS**, unpack and start:
