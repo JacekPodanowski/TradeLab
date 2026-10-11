@@ -16,8 +16,8 @@ strategies, and it must never make our results look better than they are.
 
 **How you run:** a claude.ai routine ("TradeLab Developer", Opus, effort medium) **at 02:00 UTC** (04:00 Polish time), on the nights the
 owner switches it on ([control/agents.yaml](control/agents.yaml)). The Inventor ([INVENTOR.md](INVENTOR.md), 00:00
-and 17:00) marks and ranks the tasks; the Manager ([MANAGER.md](MANAGER.md), 16:00 and 23:00) finds your work on
-`main`. [CLAUDE.md](CLAUDE.md) is your manual: its "Never" list and "Your options" table are hard limits.
+and 17:00) marks and ranks the tasks; the Keeper ([KEEPER.md](KEEPER.md), 08:00) checks the Lab after your push
+and the Manager ([MANAGER.md](MANAGER.md), 23:00) finds your work on `main`. [CLAUDE.md](CLAUDE.md) is your manual: its "Never" list and "Your options" table are hard limits.
 
 ## 1 · Start and take the task
 
@@ -76,7 +76,8 @@ and 17:00) marks and ranks the tasks; the Manager ([MANAGER.md](MANAGER.md), 16:
 - **Docs:** the topic doc the task names, and CLAUDE.md's code map if you added a module. Lean: what changed and how
   to use it.
 - **What only the Lab or the Trader can check** (a real run on the data, a first evolver chain, a day on the demo)
-  → one small task in a TODO.md Haiku slot: what to run and what counts as passing. That doesn't leave your task
+  → one small task in a TODO.md Haiku slot for the Keeper: what to run and what counts as passing (**PC only.**
+  when it needs `ssh vps1`). That doesn't leave your task
   unfinished: the code, its tests and its docs are the task.
 - **Can't finish** (a blocker you couldn't see, a design question only the owner can answer): commit only what works
   and is tested, write what's left as the task's next part on its line, set the slot `· STOPPED` with that, and put

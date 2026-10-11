@@ -244,8 +244,10 @@ the 1st), propose tighter or looser statistics rules where the evidence says so 
 ### What you don't do: the Manager's work
 
 You don't review the free inbox, archive, decide the knowledge waiting room, handle the owner's findings, keep
-TODO.md, or check the Lab's health. If you see one of those undone, leave one line in **PLAN.md → For the
-Manager** and go on inventing. The Manager hands you only three kinds (MANAGER.md: a tool that is wrong, a
+TODO.md, or check the Lab's health (the Keeper's and the Manager's). If you see one of those undone, leave one
+line in **PLAN.md → For the Manager** and go on inventing. A small, well-specified task you need done but shouldn't
+spend your run on (a check once a result lands, a re-run, a small fix) → a task in a TODO.md **Haiku slot** for the
+Keeper (KEEPER.md): what to do and what counts as passing. The Manager hands you only three kinds (MANAGER.md: a tool that is wrong, a
 question about a working strategy, code to build); anything else it sent is its own to decide: hand it back in
 For the Manager with one line.
 

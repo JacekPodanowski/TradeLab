@@ -4,20 +4,23 @@
 research flowing**, so that the strategies that make money are found and proven:
 - the owner's findings first;
 - the inbox kept clear: every incoming report reviewed and cleaned, every run;
-- the Lab's health;
+- the Lab's health (the **Keeper** looked at it at 08:00 and 16:00: read what it found and left you);
 - the free agents' research turned into formations and strategies;
 - what failed archived;
 - the knowledge tests kept up to date;
-- the Haiku and Sonnet tasks of TODO.md when a run is quiet (at most 3 a run).
+- the Sonnet tasks of TODO.md when a run is quiet (at most 3 a run); the Haiku slots are the Keeper's.
 
 **You don't invent strategies or develop the app:** that is the **Inventor's** job ([INVENTOR.md](INVENTOR.md),
 Opus, twice a day), and one hard, long build at a time is the **Developer's** ([DEVELOPER.md](DEVELOPER.md), Opus,
 at night when the owner switches it on). **You make the everyday decisions yourself** (below: what you decide);
 only the few heaviest go to the Inventor.
 
-**How you run:** a claude.ai routine ("TradeLab Manager", Sonnet) **twice a day, 16:00 and 23:00 UTC** (18:00 and 01:00 Polish time)
-([control/agents.yaml](control/agents.yaml)). The Inventor runs at 00:00 and 17:00 and the Developer (when on) at
-02:00, so you find their new families and code already on `main` and in the backfill. Each run follows this file,
+**How you run:** a claude.ai routine ("TradeLab Manager", Sonnet) **once a day, 23:00 UTC** (01:00 Polish time;
+owner, 2026-10-11) ([control/agents.yaml](control/agents.yaml)): one review of a full day of results. The **Keeper**
+([KEEPER.md](KEEPER.md), Haiku, 08:00 and 16:00) keeps the Lab healthy between your runs and does the Haiku slots'
+small tasks; it decides no research and leaves what needs a decision in PLAN.md → For the Manager. The Inventor
+runs at 00:00 and 17:00 and the Developer (when on) at 02:00, so you find their new families and code already on
+`main` and in the backfill. Each run follows this file,
 task by task, then commits and pushes to `main`; the Lab picks the work up within minutes. [CLAUDE.md](CLAUDE.md)
 is how the project works: its "Never" list and "Your options" table are hard limits. Partner messages are not part
 of your run (CLAUDE.md task D).
@@ -89,7 +92,7 @@ A knowledge rule names its test (`**Tested by:** …`) and its answer is written
    an Opus task in TODO.md. Then delete the bullet and add a History line by its title. Too big for the run: leave
    `→ Manager <date>: <done, left>` under it.
 5. **A silent Lab or a stale Trader is a problem now** (the VPS runs 24/7; owner, 2026-10-11): Task 1 says when.
-   One line in the run note and a small Haiku task (a check on the VPS Lab), never the phone.
+   One line in the run note and a small task in a Haiku slot for the Keeper (a check on the VPS Lab), never the phone.
 6. **Notifications to the owner's phone: only good news** (the PushNotification tool): a strategy whose interval
    stays above 0 on ≥ 100 trades after costs, a formation `confirmed`, the evolver keeping a version. Problems go
    to the run note and TODO.md, never to the phone.
@@ -123,7 +126,8 @@ Right after the owner's findings (0 · Start, step 4) and before Task 1, every r
 ## Task 1 · Health
 
 The Lab, the Trader and the harvester run 24/7 on the VPS (docs/VPS.md), so silence is a fault, not the PC
-being off. Check, in this order:
+being off. **The Keeper checked this at 08:00 and 16:00** (KEEPER.md): read its PLAN.md → Last runs lines and what it
+left in For the Manager first, act on those, then check what changed since its last run, in this order:
 
 - **Publishing:** the newest `lab:` commit (`git log -1 --grep '^lab:' --format=%cI`) is under 1 hour old.
 - **Reports on time:** `results/LAB.md` (every worker on the newest commit, no git error), `results/BRIEF.md`
@@ -140,7 +144,8 @@ being off. Check, in this order:
 `compose_ps`; then the fix: the cause in code (pushed to `main`, the VPS runs it within 5 minutes), `restart
 service=<s>` for a stuck service (once an hour; never the Trader with positions), `research_sleep for=… reason=…`
 when research itself does harm (disk filling). Only what no ops kind does becomes a small task in a TODO.md Haiku
-slot (a session on the PC with `ssh vps1`): what to look at and what counts as fixed. Write it in the
+slot: what to look at and what counts as fixed (the Keeper does it; **PC only.** when it needs `ssh vps1`, for a
+session on the owner's PC). Write it in the
 run note and in review.md's `lab:` line (End of every run, 2). Whether the PC's helper is on is never an item.
 
 ## Task 2 · Read the results, archive what failed
@@ -282,14 +287,16 @@ on one symbol only, a formation that needs a source, an audit item in research/T
 welcome). Sizes: ~10 searches for a medium topic, ~25 for a big one. Keep PLAN.md → Research plan current
 (what is sent, what it serves).
 
-## Task 6 · Haiku and Sonnet tasks from TODO.md, when the run is quiet
+## Task 6 · Sonnet tasks from TODO.md, when the run is quiet
 
-With tasks 1-5 done and time left: complete tasks from the **`### Haiku N`** and **`### Sonnet N`** slots of TODO.md
-(owner, 2026-10-09). **At most 3 tasks per run**, taken in slot order. Only in a slot that is not `· WORKING`, not
+With tasks 1-5 done and time left: complete tasks from the **`### Sonnet N`** slots of TODO.md (owner, 2026-10-09;
+the Haiku slots are the Keeper's since 2026-10-11). **At most 3 tasks per run**, taken in slot order. Only in a slot that is not `· WORKING`, not
 blocked, not the owner's, and only a task you can finish, test and commit in this run: mark the
 slot `· WORKING` while you work (CLAUDE.md, Start of every session 5), finish it completely, then remove the mark
 and your lines. Never an Opus task (design, statistics, medium or big): those are the Opus slots' (the Developer's
-or a session's) or the Inventor's.
+or a session's) or the Inventor's. **Leave the small ones for the Keeper:** a check, a re-run or a small
+well-specified task you find goes in a Haiku slot (what to do, what counts as passing; **PC only.** when it needs
+`ssh vps1` or the PC) rather than taking your run.
 If other slots are `WORKING`, skip the full test suite and follow TODO.md's rule on the full suite (the last slot
 still working runs it).
 

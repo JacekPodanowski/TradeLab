@@ -4,8 +4,9 @@ Who does what on TradeLab's thinking side, and how the AI connects to the Lab. D
 
 **Core rule: Python does the work, AI makes the decisions.** Counting, testing and statistics are Python (0 tokens): the Lab backfills, studies formations, runs jobs, evolves, archives and switches versions by itself. The AI reads compact results (results/SINCE.md first), then decides, invents and builds.
 
-**Three Claude agents, each with one job** (owner, 2026-10-09):
-- the **Manager** keeps the app healthy and the research flowing, and makes the everyday decisions ([MANAGER.md](../MANAGER.md));
+**Four Claude agents, each with one job** (owner, 2026-10-09; the Keeper since 2026-10-11):
+- the **Manager** keeps the research flowing and makes the everyday decisions, once a day ([MANAGER.md](../MANAGER.md));
+- the **Keeper** keeps the VPS Lab healthy between the Manager's runs and does the small tasks every agent leaves in TODO.md's Haiku slots ([KEEPER.md](../KEEPER.md));
 - the **Inventor** invents strategies nobody publishes and develops the app ([INVENTOR.md](../INVENTOR.md), its plan in [PLAN.md](../PLAN.md));
 - the **Developer** is the Inventor's dedicated builder: one tough build a run, finished and tested ([DEVELOPER.md](../DEVELOPER.md)).
 
@@ -15,7 +16,8 @@ Web research runs on **free agents** (OpenCode's free models) that the Lab launc
 
 | Who | Kind | Job |
 |---|---|---|
-| **Manager** | Claude Sonnet 5.5, effort medium, 16:00 and 23:00 UTC | The owner's findings, the Lab's health, the free agents' results turned into formations and strategies, what the Lab archived and switched, the knowledge waiting room, topics for the free agents, up to 3 Haiku / Sonnet tasks of TODO.md. **Decides the everyday cases itself**; hands the Inventor only three kinds |
+| **Keeper** | Claude Haiku 5.5, 08:00 and 16:00 UTC | The Lab's health, looked at and fixed (ops files, a restart, a small code fix); up to 3 tasks of TODO.md's Haiku slots; topics kept full; the owner's findings that are health. **Decides no research**: leaves it in PLAN.md → For the Manager |
+| **Manager** | Claude Sonnet 5.5, effort medium, 23:00 UTC | The owner's findings, the Lab's health (after the Keeper's), the free agents' results turned into formations and strategies, what the Lab archived and switched, the knowledge waiting room, topics for the free agents, up to 3 Sonnet tasks of TODO.md. **Decides the everyday cases itself**; hands the Inventor only three kinds |
 | **Inventor** | Claude Opus 5.5, effort medium, 00:00 and 17:00 UTC | Invents strategy families from our data and tools (4 to 10 a run), reads what they brought back, evolves the ones that work, develops what its inventions need, keeps PLAN.md, **ranks the toughest builds for the Developer** |
 | **Developer** | Claude Opus 5.5, effort medium, 02:00 UTC, on the nights the owner switches it on | Takes the top build the Inventor marked (or, with none, a sensible one from TODO.md's Opus tasks and PLAN.md), finishes it and tests that it works; nothing fits → skips the run |
 | **Free research agents** (WebHarvester) | OpenCode free models, launched by the Lab one at a time ($0) | Research the topics (`research/topics.yaml`) and write proposals with draft files; the Lab imports and tests the drafts. See only `brief/`. Never decide |
@@ -30,9 +32,10 @@ Web research runs on **free agents** (OpenCode's free models) that the Lab launc
 ```
 00:00 Inventor   reads its inventions' results, invents and builds 4-10 strategies, marks tough builds ─┐
 02:00 Developer  (when on) takes the top marked build, finishes and tests it                            │ PLAN.md
-16:00 Manager    health, the Lab's verdicts, the inbox, knowledge, topics, small tasks                   │ TODO.md
-17:00 Inventor   …                                                                                       │ main
-23:00 Manager    …                                                                                      ─┘
+08:00 Keeper     health (fix, restart), up to 3 Haiku tasks, topics; decisions → For the Manager         │ TODO.md
+16:00 Keeper     …                                                                                       │ main
+17:00 Inventor   …                                                                                       │
+23:00 Manager    the day's verdicts, the inbox, knowledge, formations → strategies, Sonnet tasks        ─┘
 the Lab, all day: backfill, formations, jobs, evolver, imports, archive, version switches → results/ (SINCE.md)
 the Trader: takes new code at 01:07, 07:07, 13:07, 19:07 when idle
 ```
@@ -45,12 +48,13 @@ the Trader: takes new code at 01:07, 07:07, 13:07, 19:07 when idle
 | Inventor → Manager | PLAN.md → For the Manager | a Manager task it saw undone, or a handoff that was the Manager's to decide |
 | Inventor → Developer | PLAN.md → For the Developer | the toughest builds, ranked; the Inventor keeps the thinking (what and why), the Developer does the building |
 | Developer → Inventor | PLAN.md → For the Developer (end of list), Last runs | a tough task it met on the way; what it finished and how it was tested |
-| Manager, Developer → Haiku slot | TODO.md → a Haiku slot | what needs the running Lab, Docker or the Trader to check (on the VPS, `ssh vps1`) |
+| Any agent → Keeper | TODO.md → a Haiku slot | small, well-specified tasks: a check once a result lands, a re-run, a small fix (what to do, what counts as passing); **PC only.** when it needs `ssh vps1`, for a Haiku session on the owner's PC |
+| Keeper → Manager | PLAN.md → For the Manager | what it saw that needs a decision (a result, an inbox near its cap, a fault it couldn't fix) |
 | Any agent → owner | TODO.md → For you, research/review.md, the phone (good news only) | decisions only the owner can make; each run's short review |
 | Inventor, Manager → free agents | research/topics.yaml | the Inventor's questions (`for: inventor`) on top; the Manager keeps ≥ 5 waiting |
 | Lab → everyone | results/SINCE.md | what changed since each agent's last commit, and the decisions left for it |
 
-**TODO.md's slots by model:** Haiku and Sonnet tasks are the Manager's when its run is quiet (or a session's); Opus tasks are the Developer's (or a session's); the Inventor's own work lives in PLAN.md. A slot marked `· WORKING` is never touched by anyone else.
+**TODO.md's slots by model:** Haiku tasks are the Keeper's (PC only ones a session's on the owner's PC); Sonnet tasks are the Manager's when its run is quiet (or a session's); Opus tasks are the Developer's (or a session's); the Inventor's own work lives in PLAN.md. A slot marked `· WORKING` is never touched by anyone else.
 
 **What none of them does:** read `.env`, change control/safety.yaml, control/agents.yaml or live mode, loosen a statistics rule, touch partner messages unless the owner asks (CLAUDE.md, Never).
 
@@ -60,7 +64,15 @@ the Trader: takes new code at 01:07, 07:07, 13:07, 19:07 when idle
 
 **Vision** (owner, 2026-10-06, 2026-10-09): a dependable caretaker on Sonnet, a strong model. It works by checklists and decision tables and **decides the everyday cases itself**: keep or archive, retests, drafts coded wrong (it fixes them), testable leads (it writes the formation or job), "looks broken" items whose cause it can see. When rules conflict, the stricter reading wins and the run note says why; it never invents a statistic. Only three kinds go to the Inventor (the table above).
 
-**Tasks, each run:** the owner's findings; the Lab's health; the summary of what the Lab tested; the Lab's archive and version switches read, the why of each compendium entry written; formation verdicts into strategies; the knowledge waiting room emptied; the free inbox reviewed; at least 5 topics waiting; up to 3 Haiku / Sonnet tasks when the run is quiet; the review and the journal.
+**Tasks, each run:** the owner's findings; the Lab's health; the summary of what the Lab tested; the Lab's archive and version switches read, the why of each compendium entry written; formation verdicts into strategies; the knowledge waiting room emptied; the free inbox reviewed; at least 5 topics waiting; up to 3 Sonnet tasks when the run is quiet; the review and the journal.
+
+---
+
+## Keeper: keeps the Lab healthy between the Manager's runs (KEEPER.md)
+
+**Vision** (owner, 2026-10-11): two cheap Haiku runs a day and one Sonnet Manager run beat two Sonnet runs: health is checked three times a day (08:00 catches a bad deploy after the Developer's push and the Trader's morning update), the Haiku slots get done without the owner starting sessions, and the decisions lose little by being made once a day on a full day of results. The Keeper works by checklist and never decides research.
+
+**Tasks, each run:** the owner's findings that are health; the Lab's health (MANAGER.md Task 1's list, `tradelab doctor` once built), fixed in the run by CLAUDE.md → Managing the VPS; up to 3 Haiku tasks (not PC only); at least 5 topics waiting; a Last runs line and a short run note.
 
 ---
 
@@ -154,8 +166,8 @@ The AI never touches the Trader or the Lab's processes; everything goes **throug
   - a drawdown alert
   - an empty research queue
 
-  Otherwise it stops at zero tokens. **Off since 2026-10-05:** the routines run on their schedules instead (the Inventor at 00:00 and 17:00, the Developer at 02:00 when on, the Manager at 16:00 and 23:00 UTC; [GITHUB.md §4](GITHUB.md)); the gate stays built but unused.
-- **Engine:** three Claude Code **routines** on the Pro subscription (cloud session credits first, until 2026-11-05): the Inventor on **Opus, effort medium** (00:00, 17:00 UTC), the Developer on **Opus, effort medium** (02:00 UTC, switched on by the owner when the plan's usage is free) and the Manager on **Sonnet 5.5, effort medium** (16:00, 23:00 UTC). No API key, **$0** paid usage, 4 or 5 runs a day.
+  Otherwise it stops at zero tokens. **Off since 2026-10-05:** the routines run on their schedules instead (the Inventor at 00:00 and 17:00, the Developer at 02:00 when on, the Keeper at 08:00 and 16:00, the Manager at 23:00 UTC; [GITHUB.md §4](GITHUB.md)); the gate stays built but unused.
+- **Engine:** four Claude Code **routines** on the Pro subscription (cloud session credits first, until 2026-11-05): the Inventor on **Opus, effort medium** (00:00, 17:00 UTC), the Developer on **Opus, effort medium** (02:00 UTC, switched on by the owner when the plan's usage is free) the Keeper on **Haiku 5.5** (08:00, 16:00 UTC) and the Manager on **Sonnet 5.5, effort medium** (23:00 UTC). No API key, **$0** paid usage, 5 or 6 runs a day.
 - **Down:** each agent commits its work (code included, after its tests pass) and pushes straight to `main` (owner, 2026-10-05, 2026-10-09). The Trader picks up new code an hour after each run (01:07, 07:07, 13:07, 19:07 UTC) when it is idle ([DOCKER.md](DOCKER.md#the-trader-updates-itself)).
 - **Apply:** the Lab pulls `main` every 5 minutes (its own unpushed commits replayed on top; a conflict changes nothing and is an alert), validates, and sends the settings to the Trader. A bad file is refused and reported. New `src/` restarts the Lab's workers on it ([GITHUB.md §5](GITHUB.md#5-cloud-sessions-and-the-lab)).
 - **Guards:** the AI never sees `.env` and never edits `control/safety.yaml`.
