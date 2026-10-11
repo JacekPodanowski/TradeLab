@@ -1,5 +1,5 @@
-# BACKFILL  2026-10-11 21:40 UTC
-cells 568: done 568
+# BACKFILL  2026-10-11 21:53 UTC
+cells 572: done 572
 engine: ready
 read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge shows only when the interval stays above 0; ! = data warning (below); 5Y/10Y run first where 3Y is promising or 1Y or 3Y is positive, the other tracks last in the Lab's free time (held = waiting for 3Y, or for its symbol's history to finish downloading); stale = done under an older cost model, running again under costs v3
 
@@ -54,6 +54,7 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | xauusd_h4_donchian@v3 | +21.5R 24tr (+0.89R/tr ±0.73) n<100 | +36.6R 72tr (+0.51R/tr ±0.42) n<100 | +23.7R 118tr (+0.20R/tr ±0.29) | +33.6R 224tr (+0.15R/tr ±0.22) |
 | xauusd_h4_donchian@v4 | +27.1R 39tr (+0.70R/tr ±0.38) n<100 | +52.3R 103tr (+0.51R/tr ±0.24) | +49.5R 156tr (+0.32R/tr ±0.19) | +40.7R 291tr (+0.14R/tr ±0.14) |
 | xauusd_h4_donchian@v5 | +23.3R 40tr (+0.58R/tr ±0.35) n<100 | +52.8R 105tr (+0.50R/tr ±0.21) | +43.3R 160tr (+0.27R/tr ±0.17) | +45.4R 301tr (+0.15R/tr ±0.12) |
+| xauusd_power_of_3@v1 | +7.6R 120tr (+0.06R/tr ±0.26) | -2.6R 362tr (-0.01R/tr ±0.14) | -33.5R 596tr (-0.06R/tr ±0.11) | -53.8R 1136tr (-0.05R/tr ±0.08) |
 
 ## Costs: the old cost model next to v3
 Per period: the cells measured under an older cost model (`costs_v` in brackets): their pooled mean R per trade and trades then, and the same cells under costs v3 (`k/m` = redone of them; 5Y/10Y cells the new 3Y result finds not promising run again last, in the Lab's free time).

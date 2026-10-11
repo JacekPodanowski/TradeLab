@@ -5,23 +5,22 @@ What the Lab produced since the Manager's and the Inventor's last run, then the 
 Research queue: empty: the cores are free.
 
 ## Manager: since its last run (2026-10-11 19:52, 7367f5f)
-- backfill: 8 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
+- backfill: 9 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
   - crypto_donchian_trend@v2 (new): 3Y +0.53R/tr ±0.62 on 50 · 5Y +0.54R/tr ±0.48 on 75 · 10Y +0.54R/tr ±0.39 on 126
   - xauusd_h4_donchian@v5 (new): 3Y +0.50R/tr ±0.21 on 105 · 5Y +0.27R/tr ±0.17 on 160 · 10Y +0.15R/tr ±0.12 on 301
   - crypto_donchian_trend@v3 (new): 3Y +0.22R/tr ±0.53 on 67 · 5Y +0.24R/tr ±0.42 on 106 · 10Y +0.18R/tr ±0.34 on 174
-  - … 5 more
-- formation verdicts: 2 new or moved → results/formations/INDEX.md:
-  - adr_exhaustion_reversal: rejected (no edge: excess +0.03 R, 90% CI top +0.05 < 0.1; as a trade -0.13R after costs on 10303)
-  - gold_london_open_0815: rejected (no edge: excess -0.02 R, 90% CI top +0.02 < 0.1; as a trade -0.20R after costs on 2574)
+  - … 6 more
+- formation verdicts: 1 new or moved → results/formations/INDEX.md:
+  - midnight_open_retrace: rejected (no edge: excess -0.01 R, 90% CI top +0.06 < 0.1; as a trade -0.24R after costs on 838)
 - job answers: 8 new → results/jobs/<name>.md: auto-placebo-bb_rsi_mean_reversion_h4-v1, auto-placebo-bb_rsi_mean_reversion_h4-v2, auto-placebo-golden_master-v4 …
 - evolver: 6 search(es) → results/EVOLVER.md: 6 kept, 0 refused, 0 error(s)
   - bb_rsi_mean_reversion_h4: nothing (no evolution: no step better on train, at full and half steps)
   - crypto_donchian_trend: nothing (no evolution: no step better on train, at full and half steps)
-- drafts from the free agents → research/intake.jsonl: 10 archived, 12 imported, 1 invalid
-- archived: 10 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- drafts from the free agents → research/intake.jsonl: 12 archived, 14 imported, 1 invalid
+- archived: 12 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-11 · **us500_ema_adx_trend** · 3Y -0.078R/tr on 184 (not above +0.02: no edge now), 10Y -118.6R (-0.19R/tr) on 633: none
   - 2026-10-11 · **nq_intraday_breakout_fill_audit** · 3Y -0.05R/tr ±0.04 on 3039: loses now, the interval is below 0
-  - … 8 more
+  - … 10 more
 - nothing new: version switches, strategies from formations
 
 Decisions left for the Manager:
@@ -32,19 +31,23 @@ Decisions left for the Manager:
 - formations inconclusive on all 10 years: trend_crash_rebound_wide
 
 ## Inventor: since its last run (2026-10-11 21:31, bd73c67)
-- backfill: 6 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
+- backfill: 7 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
   - crypto_donchian_trend@v2 (new): 3Y +0.53R/tr ±0.62 on 50 · 5Y +0.54R/tr ±0.48 on 75 · 10Y +0.54R/tr ±0.39 on 126
   - xauusd_h4_donchian@v5 (new): 3Y +0.50R/tr ±0.21 on 105 · 5Y +0.27R/tr ±0.17 on 160 · 10Y +0.15R/tr ±0.12 on 301
   - crypto_donchian_trend@v3 (new): 3Y +0.22R/tr ±0.53 on 67 · 5Y +0.24R/tr ±0.42 on 106 · 10Y +0.18R/tr ±0.34 on 174
-  - … 3 more
+  - … 4 more
+- formation verdicts: 1 new or moved → results/formations/INDEX.md:
+  - midnight_open_retrace: rejected (no edge: excess -0.01 R, 90% CI top +0.06 < 0.1; as a trade -0.24R after costs on 838)
 - job answers: 6 new → results/jobs/<name>.md: auto-placebo-bb_rsi_mean_reversion_h4-v2, auto-placebo-golden_master-v4, auto-placebo-xauusd_h4_donchian-v5 …
 - evolver: 5 search(es) → results/EVOLVER.md: 5 kept, 0 refused, 0 error(s)
   - bb_rsi_mean_reversion_h4: nothing (no evolution: no step better on train, at full and half steps)
   - crypto_donchian_trend: nothing (no evolution: no step better on train, at full and half steps)
-- drafts from the free agents → research/intake.jsonl: 1 archived, 1 imported, 1 invalid
-- archived: 1 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- drafts from the free agents → research/intake.jsonl: 3 archived, 3 imported, 1 invalid
+- archived: 3 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-11 · **smash_day_reversal** · 3Y -0.21R/tr ±0.05 on 3045: loses now, the interval is below 0
-- nothing new: formation verdicts, version switches, strategies from formations
+  - 2026-10-11 · **xauusd_power_of_3** · 3Y -0.007R/tr on 362 (not above +0.02: no edge now), 10Y -53.8R (-0.05R/tr) on 1136: none o
+  - … 1 more
+- nothing new: version switches, strategies from formations
 
 Decisions left for the Inventor:
 - with the Inventor (7 days): btc_asian_sweep_reclaim, ema200_adx_gold_cross, fx_ema_cross_daily_trend, ger40_orb, halloween_index_long …
@@ -55,7 +58,7 @@ Decisions left for the Inventor:
 - explore-20261011-2045: testable 2 (1 strategy, 1 formation), files imported 2
 - explore-20261011-2101: testable 3 (2 formation, 1 rule), files imported 2
 - explore-20261011-2120: testable 3 (1 strategy, 1 formation, 1 rule), files imported 1
-- explore-20261011-2140: testable 3 (1 strategy, 1 formation, 1 rule), files imported 0
+- explore-20261011-2140: testable 3 (1 strategy, 1 formation, 1 rule), files imported 2
 - mql5-usdjpy-audusd-usdcad-h1-h4-rules: testable 1 (1 strategy), files imported 0
 - repo-breakout-fill-and-slippage-models: testable 4 (2 strategy, 2 rule), files imported 2
 - tv-eurusd-gbpusd-h4-d1-strategy-scripts: testable 1 (1 strategy), files imported 1
