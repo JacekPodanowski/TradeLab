@@ -149,14 +149,14 @@ stages 2–3 big. The owner decides when (IDEAS.md I-024, part 5).
 
 ## Order of switching on
 
-1. **Score and shadow:** the score function, the `score` column, and the new climb and switch rules running in
-   **shadow** (`control/evolution.yaml` → `objective: total | score | shadow`, first `shadow`): every decision the
-   new rule would make differently is written beside the current one (results/EVOLVER.md, results/SINCE.md:
-   "would switch / would pick"). A few days of shadow.
-2. **Widening moves** (section 4), under the current objective's shadow too.
-3. **Sizing and the rule together:** `control/sizing.yaml` written, the Trader sizing from it, and `objective:
-   score` on the same day (the score rule without the sizing would lose demo money). `CLIMB_V` goes up, so every
-   family climbs again under the score.
+1. **Score, at once** (owner, 2026-10-12: no shadow step): the score function, the `score` column, and the new
+   climb and switch rules deciding from the day they land (`control/evolution.yaml` → `objective: total | score`,
+   set to `score`; `total` only as the way back). Each switch and pick names both rules' numbers (results/EVOLVER.md,
+   results/SINCE.md).
+2. **Widening moves** (section 4), judged by the score.
+3. **Sizing:** `control/sizing.yaml` written and the Trader sizing from it, as soon as it is built (until then the
+   score rule picks versions at the flat $100 risk). `CLIMB_V` goes up, so every family climbs again under the score
+   with the widening moves.
 4. **Section 5**, stage by stage, after the owner's decision.
 
 ## Tests
