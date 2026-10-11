@@ -127,15 +127,22 @@ Right after the owner's findings (0 · Start, step 4) and before Task 1, every r
 
 The Lab, the Trader and the harvester run 24/7 on the VPS (docs/VPS.md), so silence is a fault, not the PC
 being off. **The Keeper checked this at 08:00 and 16:00** (KEEPER.md): read its PLAN.md → Last runs lines and what it
-left in For the Manager first, act on those, then check what changed since its last run, in this order:
+left in For the Manager first, act on those, then check what changed since its last run. **Run `tradelab doctor
+--since <the Keeper's last run>` first** (T-108): it prints this list as pass / fail lines from `results/` on `main`
+(results/VPS.md: containers, disk, checkout, cron, the Trader, research; LAB, BRIEF, HEALTH, HARVESTER, ERRORS, the
+newest ops answers), each fail with its evidence and the ops kind to look closer with; exit 0 all pass, 2 a fail.
+Open a file yourself only for a fail. The list, in its order:
 
 - **Publishing:** the newest `lab:` commit (`git log -1 --grep '^lab:' --format=%cI`) is under 1 hour old.
 - **Reports on time:** `results/LAB.md` (every worker on the newest commit, no git error), `results/BRIEF.md`
   (every 4 h) and `results/HEALTH.md` (nightly, 22:15 UTC) are not older than their schedule plus an hour.
 - **The Trader** (`results/HEALTH.md`): no new GAP or RESTART longer than 30 minutes in trading hours since your
   last run; ERRORS not growing (BROKER_LOST, BUNDLE_REFUSED); BAR DATA `stale: none`.
-- **The VPS** (`results/HEALTH.md` → LAB): data/ under 80% of its disk limit, no worker at its memory limit, no
-  container restarting again and again.
+- **The VPS** (`results/VPS.md`, ~10 min old at most: every container's state, restarts, memory against its limit):
+  data/ under 80% of its disk limit and the disk under 90%, no container at its memory limit, none down, unhealthy or
+  restarting again and again; the checkout on main with no stale lock; the cron jobs (lab_ops, lab_watchdog,
+  trader_autodeploy) on time with exit 0; the Trader reporting with the Lab's bundle; `results/ERRORS.md` fresh, no
+  error group repeating now.
 - **The harvester** (`results/HARVESTER.md`): an agent running or idle by design, no topic failing again and again.
 - **Checks you asked for** (`results/ops/<id>.md`): read the answers.
 

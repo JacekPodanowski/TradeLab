@@ -20,6 +20,7 @@ import argparse
 import json
 import subprocess
 import sys
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -115,5 +116,20 @@ def main(argv: list[str] | None = None) -> int:
     return 0
 
 
+def record_run(code: int, started: float) -> None:
+    """This run's end and exit code in data/lab/cron/lab_watchdog.json, for results/VPS.md (src/tradelab/vpsinfo.py)."""
+    try:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("tradelab_vpsinfo", ROOT / "src" / "tradelab" / "vpsinfo.py")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        mod.record_run(ROOT / "data", "lab_watchdog", code, started)
+    except Exception:                                            # noqa: BLE001  the record never fails the job
+        pass
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    t0 = time.time()
+    rc = main()
+    record_run(rc, t0)
+    sys.exit(rc)

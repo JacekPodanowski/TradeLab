@@ -224,6 +224,7 @@ class Lab:
         role = role or self.state.get("active", "primary")
         c = self.client(role)
         b = self.bundle()
+        self.state["lab_bundle"] = {"sha256": b["sha256"], "at": _iso(now_utc())}   # results/VPS.md compares it (vpsinfo.py)
         if not force:
             st = c.status()
             have = {(st.get("bundle", {}).get("applied") or {}).get("sha256"), st.get("bundle", {}).get("pending")}

@@ -1079,6 +1079,17 @@ def _ops(args) -> int:
         return 1
 
 
+def _doctor(args) -> int:
+    """`tradelab doctor` (doctor.py): MANAGER.md Task 1's health list from results/ on main, pass / fail."""
+    from . import doctor
+    from .paths import repo_root
+    try:
+        return doctor.main(repo_root(), fetch=not args.no_fetch, local=args.local, since=args.since)
+    except ValueError as e:
+        print(f"doctor: {e}")
+        return 1
+
+
 # ======================================================================
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="tradelab")
@@ -1108,6 +1119,12 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("id")
     p.set_defaults(fn=_ops)
     op.add_parser("clean", help="delete the answered ops files and their answers (one commit)").set_defaults(fn=_ops)
+    p = sub.add_parser("doctor", help="the VPS's health from results/ on main: MANAGER.md Task 1's list, pass / fail "
+                                      "(exit 0 all pass, 2 a fail)")
+    p.add_argument("--since", help="look for Trader gaps, errors and ops answers since: 8h, 2d or an ISO time (default 24h)")
+    p.add_argument("--no-fetch", action="store_true", help="don't fetch main first")
+    p.add_argument("--local", action="store_true", help="read the working tree, not origin/main")
+    p.set_defaults(fn=_doctor)
 
     pa = sub.add_parser("partner", help="partner messages: a simple inbox (docs/COMMUNICATION.md)").add_subparsers(
         dest="action", required=True)

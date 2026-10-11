@@ -34,7 +34,7 @@ TradeLab exists to **make profit**: it finds the trading strategies that make th
 4. **Name every task by what it does** (owner, 2026-10-02): a plain title of at most about 8 words ("Rebuild the Trader for the reconnect fix"), used first everywhere: TODO.md headings `#### Title (T-nn)`, History lines, status lines and **every report to the owner**. The id is only a tag in brackets after the title; never report a task by its id alone ("T-45 done" tells the owner nothing).
 5. **Status lives in TODO.md**, under each slot: mark your slot `### <Model> N · WORKING` with one `Status:` line under it and keep it current; read the other slots' Status lines to see who does what. You may edit a file another agent is working on rather than wait: leave `# NOTE <slot>: changed X for Y` at the change and a `Touched <file>: <what>` line under your Status. When you finish, remove the mark and those lines (`· STOPPED` with what's left if you stop unfinished).
 
-6. **Want to see the running VPS Lab?** Read `results/HEALTH.md` (disk, workers, container restarts) and `results/LAB.md` first; for more, `tradelab ops ask <kind> --wait` ([Managing the VPS](#managing-the-vps)), one answer per file content, in about 15 minutes.
+6. **Want to see the running VPS Lab?** Run `tradelab doctor` first (the health list, pass / fail, from `results/` on `main`) and read `results/VPS.md` (every container, the disk, the checkout, cron, the Trader, research: one look, every 15 minutes); for more, `tradelab ops ask <kind> --wait` ([Managing the VPS](#managing-the-vps)), one answer per file content, in about 15 minutes.
 
 ## How the work is done
 
@@ -135,6 +135,14 @@ show <id>`); `tradelab ops clean` removes the answered files. Every kind is allo
 | `restart service=<s>` | a stuck or crash-looping Lab service; once an hour each; **never `trader` while it holds positions** or its status is stale (refused) |
 | `research_sleep for=2h reason="..."` · `research_wake` | the VPS's own research pause (disk full, a bad run looping); always with a reason and an end |
 
+**One look first:** `tradelab doctor` prints MANAGER.md Task 1's health list as pass / fail lines from `results/` on
+`main` (no ssh, no Docker, no `.env`; exit 0 all pass, 2 a fail), each fail with its evidence and the ops kind to look
+closer with. It reads **`results/VPS.md`**, which the VPS writes every ~10 minutes (`scripts/lab_ops.py`,
+`src/tradelab/vpsinfo.py`) and publishes with `results/`: every container (state, uptime, restarts, CPU, memory against
+its limit), data/ and the disk, the checkout (behind main, last fetch, stale locks), the code each service runs, the
+cron jobs' last run and exit, the Trader (mode, positions counted, its bundle against the Lab's), research ON / asleep
+and its queue, each service's newest error. No secret, account number or money.
+
 **Every error in one place:** `results/ERRORS.md` (written by the VPS from the last 24 h of every service's log, grouped, newest first, secrets masked; `src/tradelab/errorlog.py`): read it before asking `logs` service by service.
 
 **From the owner's PC** (a session there): `tradelab vps pull` asks the VPS to pull `main` now through the lab-api
@@ -181,7 +189,7 @@ data/bars/icmarkets/<symbol>/M1/            REAL M1 history from our broker (on 
 research/  topics.yaml (the free agents' topics)  inbox/free/ (their results)  brief/ (what they see)  owner/ (answers for the owner)
            intake.jsonl (every harvested draft: imported, refused, archived)  dropped.jsonl  leads.jsonl  REPOS.md  TOOLS_AUDIT.md
            journal/<date>.md (run notes)  review.md (the last run's review: the panel's card)  archive_watch.json (the 7-day watch)
-results/   SINCE.md (read first: what changed since your last run, the decisions left for you)  ops/<id>.md (answers to control/ops/<id>.yaml)  BACKFILL  EVOLVER  ARCHIVE
+results/   SINCE.md (read first: what changed since your last run, the decisions left for you)  ops/<id>.md (answers to control/ops/<id>.yaml)  VPS (one look at the VPS)  ERRORS  BACKFILL  EVOLVER  ARCHIVE
            HARVESTER  LAB (workers, research queue)  HEALTH  DATA  BRIEF  SUMMARY  REVIEW · jobs/<id>.md · formations/
            (INDEX, STRATEGIES) · families/<family>.md · charts/ · data/*.csv (the numbers: backtests trades variants findings)
            All written by the Lab; data/ stays on the VPS, what a cloud task needs comes as a summary here (GITHUB.md §5)
@@ -207,7 +215,7 @@ Signposts, so you open the right file first. Each module's docstring says the re
 - **Deciding what's real:** `evidence/` (gates by name: `gate("screen.job")`; numbers in control/evidence.yaml via `config.py`; methods in `methods/`; every test ever run in `ledger.py`; the holdout exam `exam.py`; pure statistics in `stats.py`) · the evolver's own in `evolver/stats.py`.
 - **The panel:** `dashboard/app.py` (FastAPI pages, `/api`) reads `dashboard/api.py` (the analyzer's tables) and `lab_pages.py` (live Lab state: Research, Formations, Trader; its `CALLS` are the functions the pages use); the owner's Review buttons write control/portfolio.yaml through `dashboard/portfolio.py`. **The PC's panel is the only one and reads the VPS Lab** (`LAB_VPS_HOST`): `dashboard/remote.py` calls the VPS's `labapi.py` (token-protected `lab-api` service, wire format `labrpc.py`), which runs the same source methods and `CALLS` on the Lab's files (docs/VPS.md).
 - **The free agents' drafts:** `research/harvester.py` (topics in, inbox out) → `intake.py` (each draft validated, dry-run by `dryrun.py` on real bars, imported into strategies/ or formations/, logged in research/intake.jsonl); `draftcheck.py` is the agents' own check in their container; `convert.py` the one-time backlog converter.
-- **Checks from the cloud:** `errorlog.py` (results/ERRORS.md, written by `scripts/lab_ops.py`), `ops.py` (`control/ops/<id>.yaml` → `results/ops/<id>.md`; the `research` worker runs the container kinds, cron's `scripts/lab_ops.py` the Docker / git / .env kinds, docs/VPS.md), `opsask.py` (`tradelab ops ask | show | clean`: the asking side, [Managing the VPS](#managing-the-vps)); `scripts/lab_watchdog.py` also writes data/lab/containers.json for HEALTH.md's LAB block.
+- **Checks from the cloud:** `doctor.py` (`tradelab doctor`: Task 1's list from results/ on main), `vpsinfo.py` (results/VPS.md, written by `scripts/lab_ops.py`; the cron scripts' run records in data/lab/cron/), `errorlog.py` (results/ERRORS.md, written by `scripts/lab_ops.py`), `ops.py` (`control/ops/<id>.yaml` → `results/ops/<id>.md`; the `research` worker runs the container kinds, cron's `scripts/lab_ops.py` the Docker / git / .env kinds, docs/VPS.md), `opsask.py` (`tradelab ops ask | show | clean`: the asking side, [Managing the VPS](#managing-the-vps)); `scripts/lab_watchdog.py` also writes data/lab/containers.json for HEALTH.md's LAB block.
 - **Git and the outside:** `gitsync.py` (the Lab commits its own paths, pushes results/, pulls `main`), `codeversion.py` (workers restart on new code), `partner.py` (Z_Communication/).
 
 **To change … go to:**
@@ -270,6 +278,7 @@ tradelab validate [file]                        strategy files; must be clean
 tradelab knowledge check · archive suggest       the knowledge rules to move · what the archive rule would take
 python -m tradelab.research.draftcheck <file>   a draft strategy or formation, as the Lab will import it
 tradelab trader status · research status · research backfill --next family@vN   (on the PC: the VPS's, via the lab-api)
+tradelab doctor                                 the VPS's health from results/ on main, pass / fail (run it first)
 tradelab ops ask <kind> [key=value] --wait      the VPS Lab from anywhere: stats, logs, git_status, restart … (Managing the VPS)
 tradelab vps pull                               on the PC, after a push: the VPS pulls main now (not within 5 min)
 git log --since="<time>" --name-only --format="%h %s" -- results/ strategies/ formations/ knowledge/ control/

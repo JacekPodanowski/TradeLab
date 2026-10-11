@@ -335,6 +335,34 @@ the Lab publishes it with `results/`. Masked before grouping: the values of the 
 memory, never written), `token=` / `password:` style values, bearer strings and token-looking strings
 (`src/tradelab/errorlog.py`).
 
+### One look at the VPS: results/VPS.md and `tradelab doctor`
+
+**`results/VPS.md`** (T-108): `scripts/lab_ops.py` (cron, every 2 minutes) rewrites it when older than 10 minutes, right
+after ERRORS.md, and lab-sync publishes it with `results/`, so a routine sees the VPS without an ops file
+(`src/tradelab/vpsinfo.py`). It holds every container of the compose project (state, health, uptime, restarts, CPU %,
+memory against its `mem_limit`: `docker compose ps`, `docker inspect`, `docker stats`), data/ against `LAB_DISK_GB` (the
+research worker's hourly measure) and the disk, the checkout (branch, commit, behind `origin/main` as of the last fetch,
+the last fetch, when HEAD last moved, lock files and the stale ones), the code each service runs (the workers' own
+records in data/lab/code/, as LAB.md, and the Trader image's `tradelab.commit` label), the cron jobs' last run, exit
+code and duration (each of lab_ops, lab_watchdog and trader_autodeploy writes `data/lab/cron/<name>.json` at its end),
+the active Trader (mode, online, positions and orders counted, broker connected, its bundle against the Lab's: lab-sync
+records `lab_bundle` in data/lab/traders.json at every push), research ON / asleep with its queue, and each service's
+newest error group from results/ERRORS.md (read, never collected twice). Every value is masked like ERRORS.md before it
+is written; no account number or money. The same facts close the file as one JSON block for the doctor.
+
+**`tradelab doctor [--since 8h]`** fetches `main` and reads `results/` on `origin/main` (`git show`: a branch or an old
+checkout still sees the newest files; `--no-fetch`, or `--local` for the working tree) and prints MANAGER.md Task 1's
+list as PASS / FAIL lines: the newest `lab:` commit under 1 h; LAB.md, BRIEF.md (5 h) and HEALTH.md (25 h) on time and
+every Lab worker on main's code with no git error (the PC's dashboard doesn't count); no Trader GAP or RESTART over 30
+min in trading hours, no new Trader error and `stale: none` (HEALTH.md, since `--since`, default 24 h); VPS.md under 40
+min old, every container running and none unhealthy or crash-looping (3+ restarts, up under an hour), none at 95% of
+its memory, data/ under 80% of `LAB_DISK_GB` and the disk under 90%, the checkout on main without stale locks or an old
+fetch, the cron jobs on time (lab_ops 10 min, lab_watchdog 15 min, trader_autodeploy 2 h) with exit 0, the Trader
+reporting within 10 min with the Lab's bundle; ERRORS.md under 40 min old with no group seen 10+ times and once in
+the last hour; the harvester not stuck over 2 h and fewer than 2 failed topics; no ops answer since `--since` that
+failed (refused is an answer). Each fail names the `ops ask` kind to look closer with. Exit 0 all pass, 2 a fail
+(`src/tradelab/doctor.py`).
+
 **Asking from anywhere:** `tradelab ops ask <kind> [key=value ...] [--note "…"] --wait` validates the request with
 these same rules, writes `control/ops/<kind>-<time>.yaml`, commits only that file, pushes it to `main` and, with
 `--wait`, fetches `main` every minute until `results/ops/<id>.md` answers this content (25 minutes at most), then

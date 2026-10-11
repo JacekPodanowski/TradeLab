@@ -1,5 +1,5 @@
 """Runs the ops files that need Docker on the VPS (docs/VPS.md, phase 4; src/tradelab/ops.py) and keeps
-results/ERRORS.md (src/tradelab/errorlog.py).
+results/ERRORS.md (src/tradelab/errorlog.py) and results/VPS.md (src/tradelab/vpsinfo.py: one look at the VPS).
 
 A cloud agent writes `control/ops/<id>.yaml` (`tradelab ops ask`; the host kinds run here: logs, compose_ps, stats, restart,
 git_status, env_keys; the other kinds run inside the research service). Cron runs this every 2 minutes on the VPS, as root, in the repo:
@@ -14,6 +14,7 @@ from __future__ import annotations
 import importlib.util
 import os
 import sys
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -62,6 +63,16 @@ def lock():
 
 
 def main() -> int:
+    started = time.time()
+    code = run()
+    try:                                               # the cron job's last run, for results/VPS.md (T-108)
+        load("tradelab_vpsinfo", "vpsinfo.py").record_run(ROOT / "data", "lab_ops", code, started)
+    except Exception:
+        pass
+    return code
+
+
+def run() -> int:
     held = lock()
     if held is None:
         print("another lab_ops run is still working")
@@ -74,11 +85,21 @@ def main() -> int:
     if done:
         print("answered " + ", ".join(done))
     try:                                               # results/ERRORS.md: rewritten when older than 10 minutes (T-110)
-        if load("tradelab_errorlog", "errorlog.py").write(ROOT):
+        errorlog = load("tradelab_errorlog", "errorlog.py")
+        if errorlog.write(ROOT):
             print("wrote results/ERRORS.md")
     except Exception as e:                             # never lets the error list stop the ops files
+        errorlog = None
         print(f"ERRORS.md not written: {type(e).__name__}: {e}")
+    try:                                               # results/VPS.md, after ERRORS.md (it reads its newest lines; T-108)
+        secrets = errorlog.env_values(ROOT) if errorlog else []
+        mask = (lambda t: errorlog.mask(t, secrets)) if errorlog else None
+        if load("tradelab_vpsinfo", "vpsinfo.py").write(ROOT, mask=mask):
+            print("wrote results/VPS.md")
+    except Exception as e:                             # never lets the snapshot stop the ops files
+        print(f"VPS.md not written: {type(e).__name__}: {e}")
     return 0
+
 
 
 if __name__ == "__main__":
