@@ -11,4 +11,4 @@ timezone: Europe/Warsaw
 default: "on"
 windows: []
 once: []
-override: null
+override: {state: "off", until: "2026-10-11T21:18"}
