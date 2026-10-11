@@ -70,12 +70,9 @@ A knowledge rule names its test (`**Tested by:** …`) and its answer is written
 2. **Set up the tools** (~1 min): `python3.12 -m venv .venv && .venv/bin/pip install -q -e ".[test]"`, then
    `.venv/bin/tradelab …` and `.venv/bin/python -m pytest …`. You have no `.env`, no `data/`, no Docker: you
    read what the Lab publishes.
-3. **Is the Lab online?** The newest `lab:` commit (`git log -1 --grep '^lab:' --format=%cI`) against your last
-   run (PLAN.md → Last runs). **None since = the PC is off.** Note "Lab offline since <time>" in your Last runs
-   line. **The Lab can be offline for many days** (owner, 2026-10-06: the PC is often off, for nights, weekends or
-   longer): that is normal, never a problem to report. Do what you can without new results and skip what needs
-   them; it waits in PLAN.md → Waiting for the Lab. The Lab is fast: when it comes back it catches up several
-   days of work in one day, so keep sending it work meanwhile.
+3. **The Lab runs 24/7 on the VPS** (since 2026-10-10, docs/VPS.md): it is always on and publishes every 15
+   minutes, so there is no "online / offline" to check or write. Whether it is **healthy** is Task 1. The PC (its
+   panel and the helper that lends its cores) is often off: that is normal, never a problem to report.
 3a. **Read `results/SINCE.md` first** (owner, 2026-10-09): the Lab writes it every few minutes, at most ~80 lines: your
    section holds what changed since your last commit (new backfill verdicts, formation verdicts, job answers,
    evolver outcomes, imports and refusals, archives, version switches, strategies made from formations) and **the
@@ -91,9 +88,8 @@ A knowledge rule names its test (`**Tested by:** …`) and its answer is written
    yourself; one that needs new code or concerns a working strategy: For the Inventor (kinds 2 and 3); a big build:
    an Opus task in TODO.md. Then delete the bullet and add a History line by its title. Too big for the run: leave
    `→ Manager <date>: <done, left>` under it.
-5. **A silent Lab or a stale Trader is not an alarm** (owner, 2026-10-05). It is a problem only when the Lab
-   **is** publishing while the Trader's rows stay old across trading hours for more than a day: one line in the
-   run note and a small Haiku task (a check on the VPS Lab).
+5. **A silent Lab or a stale Trader is a problem now** (the VPS runs 24/7; owner, 2026-10-11): Task 1 says when.
+   One line in the run note and a small Haiku task (a check on the VPS Lab), never the phone.
 6. **Notifications to the owner's phone: only good news** (the PushNotification tool): a strategy whose interval
    stays above 0 on ≥ 100 trades after costs, a formation `confirmed`, the evolver keeping a version. Problems go
    to the run note and TODO.md, never to the phone.
@@ -126,10 +122,23 @@ Right after the owner's findings (0 · Start, step 4) and before Task 1, every r
 
 ## Task 1 · Health
 
-Read `results/HEALTH.md`, `results/LAB.md` (every worker on the newest commit?), `results/HARVESTER.md` (an
-agent stuck, topics failing) and `results/BRIEF.md`. **Broken** (a worker on old code for hours, a service
-down, an error repeating, a report not updated while the Lab is online) → a small fix you can make now, or a
-small task in a TODO.md Haiku slot (a check on the VPS Lab, `ssh vps1`), and the run note.
+The Lab, the Trader and the harvester run 24/7 on the VPS (docs/VPS.md), so silence is a fault, not the PC
+being off. Check, in this order:
+
+- **Publishing:** the newest `lab:` commit (`git log -1 --grep '^lab:' --format=%cI`) is under 1 hour old.
+- **Reports on time:** `results/LAB.md` (every worker on the newest commit, no git error), `results/BRIEF.md`
+  (every 4 h) and `results/HEALTH.md` (nightly, 22:15 UTC) are not older than their schedule plus an hour.
+- **The Trader** (`results/HEALTH.md`): no new GAP or RESTART longer than 30 minutes in trading hours since your
+  last run; ERRORS not growing (BROKER_LOST, BUNDLE_REFUSED); BAR DATA `stale: none`.
+- **The VPS** (`results/HEALTH.md` → LAB): data/ under 80% of its disk limit, no worker at its memory limit, no
+  container restarting again and again.
+- **The harvester** (`results/HARVESTER.md`): an agent running or idle by design, no topic failing again and again.
+- **Checks you asked for** (`results/ops/<id>.md`): read the answers.
+
+**Broken** → a small fix you can make now, or a small task in a TODO.md Haiku slot: what to look at and what
+counts as fixed. A Haiku session can ask the VPS with an ops file (`control/ops/<id>.yaml`: tests, status, a
+container's log, disk, `docker compose ps`; docs/VPS.md → Checks from the cloud) or with `ssh vps1`. Write it in the
+run note and in review.md's `lab:` line (End of every run, 2). Whether the PC's helper is on is never an item.
 
 ## Task 2 · Read the results, archive what failed
 
@@ -284,7 +293,7 @@ still working runs it).
 ## End of every run
 
 1. **PLAN.md** (the last edit before the commit): **Last runs** gets one line (`Manager · <UTC time> · Lab
-   online/offline · what you did, what you wait for`); **Waiting for the Lab**: remove what arrived, add what
+   ok (or: broken, what) · what you did, what you wait for`); **Waiting for the Lab**: remove what arrived, add what
    you sent; **For the Inventor**: your handoffs, **at most 3 lines each** (one item, its numbers, what you
    ask); remove from **For the Manager** what you did. PLAN.md stays at 200 lines or fewer (the Inventor trims
    the rest).
@@ -295,7 +304,7 @@ still working runs it).
    ```markdown
    ---
    at: 2026-10-07 06:07 UTC
-   lab: online
+   lab: ok
    by: Manager
    ---
    # The most important thing this run, in one line
@@ -309,4 +318,5 @@ still working runs it).
 4. The run note in `research/journal/<date>.md`: what you verified, what you couldn't, what's still open.
    Anything only the owner can do → TODO.md's "For you".
 
-A run with the Lab offline and an empty inbox is short: the owner's findings, health, topics, a small TODO task.
+A run with nothing new from the Lab and an empty inbox is short: the owner's findings, health, topics, a small
+TODO task. `lab:` in review.md is `ok`, or `broken: <what>` (Task 1).

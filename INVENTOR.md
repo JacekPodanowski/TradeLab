@@ -135,7 +135,7 @@ set by PLAN.md (its Directions, numbered 1 to 8, or the next part of a direction
   needs, built and tested; one part of a numbered direction finished (PLAN.md names its parts);
 - it is **not** significant when it is only a note, a re-read, a status line or a plan with nothing built. A plan
   counts only when its first build lands in the same run;
-- an offline Lab doesn't excuse a run: queued jobs and built code count;
+- a Lab busy with other work doesn't excuse a run: queued jobs and built code count;
 - a run that seems blocked is a run for the tool that unblocks it (a check, a fix, a missing piece of the app,
   INVENTOR.md task 4): build that, it is the step;
 - name the step in PLAN.md → Last runs with its direction number, e.g. `direction 8 part 1: scan written, count in the
@@ -144,8 +144,9 @@ set by PLAN.md (its Directions, numbered 1 to 8, or the next part of a direction
 ### 0 · Start
 
 Like the Manager's start (MANAGER.md 0.1 to 0.3): get `main` (`git fetch origin main && git checkout -B main
-origin/main`), set up the tools (`python3.12 -m venv .venv && .venv/bin/pip install -q -e ".[test]"`), and
-check whether the Lab is online (the newest `lab:` commit against PLAN.md → Last runs). Read PLAN.md, and
+origin/main`), and set up the tools (`python3.12 -m venv .venv && .venv/bin/pip install -q -e ".[test]"`). The Lab runs 24/7
+on the VPS (docs/VPS.md): there is no "online / offline" to check; its health is the Manager's (MANAGER.md Task 1).
+Read PLAN.md, and
 **PLAN.md → For the Inventor** (what the Manager handed you). Don't touch a TODO.md slot marked `· WORKING`.
 
 **Read `results/SINCE.md` first** (owner, 2026-10-09): the Inventor's section lists what the Lab produced since your
@@ -157,11 +158,9 @@ in PLAN.md → Last runs; `git log --since="<that time>" --name-only --format="%
 formations/ knowledge/ control/` lists what moved. Open those files (results/BACKFILL.md for the families whose
 rows changed, results/jobs/ answers that are new), not every report.
 
-**The Lab can be offline for many days** (owner, 2026-10-06: the PC is often off, for nights, weekends or
-longer): that is normal, never a problem to report. Do what you can without new results and skip what needs
-them; it waits in PLAN.md → Waiting for the Lab. The Lab is fast: when it comes back it catches up several
-days of work in one day, so keep sending it work meanwhile. An offline Lab is a good run for inventing: build
-the next ideas, they queue up for it.
+**The Lab works around the clock** on the VPS (and faster when the PC's helper lends its cores): what you send now
+has answers by your next run or the one after. Keep its queue full: a run with few new results is a good run for
+inventing; build the next ideas, they queue up for it. What waits for a result goes in PLAN.md → Waiting for the Lab.
 
 ### 1 · Read what your inventions brought back
 
@@ -252,7 +251,7 @@ For the Manager with one line.
 
 1. **PLAN.md** (the last edit before the commit): every invention you worked on gets `· <date>: <what was done,
    what's left>` in **Inventions**; one that waits for the Lab says what it waits for; **Last runs**: one line
-   (`Inventor · <UTC time> · Lab online/offline · the significant step (its PLAN direction) · what you built, what you wait for`); **Where we stand** when
+   (`Inventor · <UTC time> · the significant step (its PLAN direction) · what you built, what you wait for`); **Where we stand** when
    this run changed it. **PLAN.md stays at 200 lines or fewer** (owner, 2026-10-07): a dead or finished invention
    leaves as one line in Done, Last runs keeps the 5 newest, a handoff is at most 3 lines.
 2. **The review: `research/review.md`**, overwritten (the panel's review card, the owner reads it first): the

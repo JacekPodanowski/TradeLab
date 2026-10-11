@@ -159,7 +159,7 @@ The AI never touches the Trader or the Lab's processes; everything goes **throug
 - **Down:** each agent commits its work (code included, after its tests pass) and pushes straight to `main` (owner, 2026-10-05, 2026-10-09). The Trader picks up new code an hour after each run (01:07, 07:07, 13:07, 19:07 UTC) when it is idle ([DOCKER.md](DOCKER.md#the-trader-updates-itself)).
 - **Apply:** the Lab pulls `main` every 5 minutes (its own unpushed commits replayed on top; a conflict changes nothing and is an alert), validates, and sends the settings to the Trader. A bad file is refused and reported. New `src/` restarts the Lab's workers on it ([GITHUB.md §5](GITHUB.md#5-cloud-sessions-and-the-lab)).
 - **Guards:** the AI never sees `.env` and never edits `control/safety.yaml`.
-- **When the PC is off,** nothing is published and nothing fires. The Trader keeps trading on its last settings.
+- **The Lab runs 24/7 on the VPS** ([VPS.md](VPS.md)), so results arrive whether the PC is on or not. If the VPS Lab stops, the Trader keeps trading on its last settings and the Manager's health check (MANAGER.md Task 1) reports it.
 
 **From the phone:**
 - the web panel through Tailscale

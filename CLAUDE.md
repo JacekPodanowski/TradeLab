@@ -138,7 +138,7 @@ research/  topics.yaml (the free agents' topics)  inbox/free/ (their results)  b
 results/   SINCE.md (read first: what changed since your last run, the decisions left for you)  ops/<id>.md (answers to control/ops/<id>.yaml)  BACKFILL  EVOLVER  ARCHIVE
            HARVESTER  LAB (workers, research queue)  HEALTH  DATA  BRIEF  SUMMARY  REVIEW · jobs/<id>.md · formations/
            (INDEX, STRATEGIES) · families/<family>.md · charts/ · data/*.csv (the numbers: backtests trades variants findings)
-           All written by the Lab; data/ stays on the PC, what a cloud task needs comes as a summary here (GITHUB.md §5)
+           All written by the Lab; data/ stays on the VPS, what a cloud task needs comes as a summary here (GITHUB.md §5)
 Z_Communication/   every partner message: tradelab/ ours · trading_bot/ theirs (docs/COMMUNICATION.md §7; docs/PARTNER.md the threads)
 src/tradelab/  the code: see the Code map below
 tests/     unit/ node/ dashboard/ live/     (a module's tests: grep -rl <module> tests; live/ = real broker, opt-in)
@@ -190,7 +190,7 @@ Signposts, so you open the right file first. Each module's docstring says the re
 | A strategy's parameters: roles, ranges, constraints | `strategy/params.py` | STRATEGY_FORMAT.md §3.11 |
 | A CLI command | `cli.py` (every `tradelab …` command starts here) | COMMANDS.md |
 
-**Where the state lives:** the repo holds what the owner and the agents steer (`control/`, `strategies/`, `formations/`, `knowledge/`, `research/`) and what the Lab publishes (`results/`). `data/` (on the PC only) holds the bar cache, the backfill cells, `data/research/jobs/state.json`, `data/evolver/`, `data/evidence/ledger.jsonl` and the Lab's database; a cloud session reads its summaries in `results/` (`results/data/*.csv` for numbers).
+**Where the state lives:** the repo holds what the owner and the agents steer (`control/`, `strategies/`, `formations/`, `knowledge/`, `research/`) and what the Lab publishes (`results/`). `data/` (on the VPS only) holds the bar cache, the backfill cells, `data/research/jobs/state.json`, `data/evolver/`, `data/evidence/ledger.jsonl` and the Lab's database; a cloud session reads its summaries in `results/` (`results/data/*.csv` for numbers).
 
 | For … | Read |
 |---|---|
