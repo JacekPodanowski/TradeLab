@@ -1,0 +1,98 @@
+# Harvested from crypto-eth-sol-xrp-h4-d1-published-rules#1 by the free research agents (2026-10-11); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: xrp_d1_bb_breakout
+  version: 1
+  name: XRP Daily Bollinger-Band Breakout (11, 2.2)
+  author: webharvester
+  created: '2026-10-11'
+  scope:
+    type: general
+  description: '[GENERAL] XRPUSD only. Daily rule, executed here on H4 bars with the D1 bar as context (a slow strategy written
+    on H4 with D1 context, as brief/how.md allows). Long when the daily close breaks above the upper Bollinger band of the
+    11-day mean with a 2.2 standard-deviation width; exit when the daily close falls back to the 11-day middle band. The source
+    has no stop loss; the ATR stop below is TradeLab''s safety addition (strategies must carry one). Source-reported result
+    (Upbit, KRW, 0.5% costs, 2017-09-25 to 2026-09-19, 136 trades): CAGR 115.8%, maxDD -42.2%, Sharpe 1.40, total return ~1000.7x.
+    Site''s own caveat: parameters were optimized over the full history, so read it as a relative ranking, not a return target.
+
+    '
+  tags:
+  - breakout
+  - volatility
+  - crypto
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: crypto-eth-sol-xrp-h4-d1-published-rules#1
+market:
+  symbols:
+  - XRPUSD
+  timeframes:
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  - sat
+  - sun
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 30d
+params:
+  bb_len: 11
+  bb_mult: 2.2
+  sl_atr: 4.0
+indicators:
+  bb:
+    fn: bbands
+    length: $bb_len
+    mult: $bb_mult
+    tf: D1
+  dclose:
+    fn: sma
+    length: 1
+    tf: D1
+  atr:
+    fn: atr
+    length: 14
+    tf: D1
+open:
+  long:
+    trigger: cross_above(dclose, bb.upper)
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit_when: dclose < bb.mid
+evolution:
+  tune:
+    bb_len:
+      role: entry
+      min: 8
+      max: 20
+      step: 1
+    bb_mult:
+      role: entry
+      choices:
+      - 1.8
+      - 2.0
+      - 2.2
+      - 2.5
+      - 3.0
+    sl_atr:
+      role: stop
+risk:
+  size: default
