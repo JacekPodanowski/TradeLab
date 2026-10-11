@@ -1,4 +1,4 @@
-# BACKFILL  2026-10-11 17:12 UTC
+# BACKFILL  2026-10-11 17:35 UTC
 cells 484: done 484
 engine: ready
 read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge shows only when the interval stays above 0; ! = data warning (below); 5Y/10Y run first where 3Y is promising or 1Y or 3Y is positive, the other tracks last in the Lab's free time (held = waiting for 3Y, or for its symbol's history to finish downloading); stale = done under an older cost model, running again under costs v3
