@@ -82,7 +82,7 @@ and the Manager ([MANAGER.md](MANAGER.md), 23:00) finds your work on `main`. [CL
 - **Leave it for the Keeper** (CLAUDE.md → Who works here): a check after time, or a simple task that blocks nothing and can wait, goes in a TODO.md Haiku slot (what to do, what counts as passing; Later with **Blocked by:** when it can't start yet; **PC only.** when it needs `ssh vps1` or the PC), not into your run. That doesn't leave your task
   unfinished: the code, its tests and its docs are the task.
 - **Can't finish** (a blocker you couldn't see, a design question only the owner can answer): commit only what works
-  and is tested, write what's left as the task's next part on its line, set the slot `· STOPPED` with that, and put
+  and is tested, write what's left as the task's next part on its line, mark that task `· STOPPED` with a `Stopped:` line (TODO.md's rules: the slot's other tasks go on), and put
   the question in TODO.md → For you. Never push untested or half-wired code.
 
 ## End of every run
