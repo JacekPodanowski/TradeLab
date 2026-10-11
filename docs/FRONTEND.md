@@ -192,7 +192,8 @@ tests/dashboard/      API shape tests against the fixtures and against a real an
 - Charts: one y-axis only, labels never overlap, tooltips on every mark, text in text colours (never series colours), and `prefers-reduced-motion` respected.
 - Keyboard: visible focus ring (2 px accent), and all actions reachable with the keyboard.
 - Every API endpoint has a test that checks the fixture shape, so the analyzer can later fill the same shape.
-- Runs with `uvicorn tradelab.dashboard.app:app --port 7777` (fixtures on) **and** as the `dashboard` service in Docker.
+- Runs with `uvicorn tradelab.dashboard.app:app --port 7777` (fixtures on) **and** as the `dashboard` service in Docker (compose profile `panel`: the PC's, the only panel; the VPS runs none).
+- **The PC's panel reads the VPS Lab** when `LAB_VPS_HOST` (or `LAB_URL`) and `LAB_TOKEN` are set: `dashboard/remote.py` replaces the local data source and `lab_pages.CALLS` with calls to the VPS's `lab-api` ([VPS.md](VPS.md#the-pcs-panel-reads-the-vps-phase-3)); the pages are unchanged, a VPS that does not answer shows "not reachable". The top bar's **VPS** link (`VPS_PANEL_URL`) opens the VPS Manager app, which shows the VPS and every container's CPU, RAM and disk; there is no VPS page in this panel.
 - No login on localhost. Login page mode is tested.
 
 ## 10. How to start (for whoever builds it)

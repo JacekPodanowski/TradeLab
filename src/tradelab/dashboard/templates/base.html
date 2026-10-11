@@ -30,6 +30,7 @@
     <div class="status-wrap">
       <span class="stale-note" id="staleNote" hidden></span>
       {% if sample %}<span class="sample">sample data</span>{% endif %}
+      {% if vps_panel_url %}<a class="sample" href="{{ vps_panel_url }}" target="_blank" rel="noopener" title="The VPS and its containers: CPU, RAM, disk, limits (VPS Manager)">VPS</a>{% endif %}
       <button class="med{{ ' on' if med }}" id="medBtn" type="button" aria-pressed="{{ 'true' if med else 'false' }}"
               aria-label="{{ 'Wake up now: resume research' if med else 'Meditate 2 hours: pause research and heavy Lab work' }}"
               title="{{ 'Meditating: research and heavy Lab work are paused. Click to wake up now.' if med else 'Meditate 2 h: pause research and heavy Lab work (the Trader keeps trading)' }}">

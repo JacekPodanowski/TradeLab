@@ -95,6 +95,7 @@ class ResearchWorker:
         self.fn = fn
         self.sched = None
         self.topup_thread: threading.Thread | None = None
+        self.ops_thread: threading.Thread | None = None
         self.checked_at: datetime | None = None
         self.knowledge_at: datetime | None = None
         self.disk_at: datetime | None = None
@@ -131,6 +132,7 @@ class ResearchWorker:
                 self._topup(now)                         # asleep: the cache waits too (a few requests an hour)
             self._harvest(asleep=not st.on)
             self._knowledge(now)
+            self._ops(st.on)
         sch = self.scheduler()
         sch.set_on(st.on)
         sch.step(now)
@@ -206,6 +208,31 @@ class ResearchWorker:
                 log.info("archive: %s", ", ".join(f"{k} {n}" for k, n, _ in done))
         except Exception as e:                           # noqa: BLE001  never stops the research loop
             log.warning("archive: %s", e)
+
+    def _ops(self, on: bool) -> None:
+        """The checks a cloud agent asked for (control/ops/*.yaml, ops.py): the ones that run in this container, in a
+        thread of their own (a pytest run takes minutes). Only the VPS runs them."""
+        from .. import ops
+        if not ops.enabled() or (self.ops_thread is not None and self.ops_thread.is_alive()):
+            return
+        try:
+            waiting = [o for o in ops.pending(self.root, self.data, "container")
+                       if on or ops.kind_of(o[1]) not in ops.HEAVY]
+        except Exception as e:                           # noqa: BLE001  never stops the research loop
+            log.warning("ops: %s", e)
+            return
+        if waiting:
+            self.ops_thread = threading.Thread(target=self._run_ops, args=(not on,), name="ops", daemon=True)
+            self.ops_thread.start()
+
+    def _run_ops(self, asleep: bool) -> None:
+        from .. import ops
+        try:
+            done = ops.run_pending(self.root, self.data, "container", asleep=asleep, limit=5)
+            if done:
+                log.info("ops: answered %s", ", ".join(done))
+        except Exception as e:                           # noqa: BLE001
+            log.warning("ops: %s", e)
 
     def _harvest(self, asleep: bool = False) -> None:
         try:

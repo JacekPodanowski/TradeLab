@@ -11,8 +11,8 @@ settings and the step-by-step move.
 |---|---|---|
 | 1 | **VPS mode**: one compose file, `LAB_MODE=local\|vps` in `.env`; cores, RAM and disk limits from `.env`; the Trader in the Lab's compose file on the VPS; autodeploy and watchdog by cron; the move (bars, database, state, token) | **done** (T-87) |
 | 2 | **The PC helps**: the VPS coordinator leases tasks to the PC helper over a private link; automatic back-off while the owner uses the PC; a **Full power** button (all cores for 1-12 h, the opposite of Sleep); a separate time estimate per machine ("PC + VPS" and "VPS only") | TODO T-88 |
-| 3 | **One panel, on the PC only**: the panel reads the VPS through a small token-protected `lab-api`; the VPS's resources and limits are in the separate VPS Manager app (Sprzety/VPS), linked from the panel | TODO T-89 |
-| 4 | **Cloud-only management**: `control/ops/<id>.yaml` runs allowlisted checks on the VPS (tests in the container, status, log tails) with the answer in `results/ops/<id>.md`; HEALTH carries disk, RAM and restarts; no more Local agent tasks | TODO T-90 |
+| 3 | **One panel, on the PC only**: the panel reads the VPS through a small token-protected `lab-api`; the VPS's resources and limits are in the separate VPS Manager app (Sprzety/VPS), linked from the panel | **done** (T-89), [below](#the-pcs-panel-reads-the-vps-phase-3) |
+| 4 | **Cloud-only management**: `control/ops/<id>.yaml` runs allowlisted checks on the VPS (tests in the container, status, log tails) with the answer in `results/ops/<id>.md`; HEALTH carries disk, RAM and restarts; no more Local agent tasks | **done** (T-90), [below](#checks-from-the-cloud-phase-4) |
 
 **Why the PC helps instead of taking over.** The research service already has one coordinator (the planners, the
 only writer of every state file and of git) and stateless workers (`research/scheduler.py`). The PC simply adds
@@ -22,7 +22,7 @@ working while the PC is on. If the PC disappears, the tasks it held go back to t
 It gets its bars from the VPS, never from the broker: only the Trader logs in.
 
 **The private link** (phase 2/3) is Tailscale: a free app on the PC and the VPS that puts them on one private
-network. Nothing new is exposed to the internet. Until then the panel is reached through an SSH tunnel (below).
+network. Nothing new is exposed to the internet. Before it is set up, the panel is reached through an SSH tunnel (the move, step 7).
 
 **One token, one address, one port per service** (agreed by T-88 and T-89, 2026-10-11). Every service on the link
 checks the same secret, `LAB_TOKEN` (`Authorization: Bearer <LAB_TOKEN>`; a long random string in `.env`, so the
@@ -33,7 +33,7 @@ VPS Manager's push gives the VPS the same one), and binds only to the VPS's Tail
 | `LAB_TOKEN` | `.env` (both) | the one secret of the link; empty = every service on the link stays off |
 | `LAB_LINK_HOST` | `.env.vps` | the VPS's Tailscale address (100.x.y.z) the services publish their ports on; empty = 127.0.0.1 (nothing reachable) |
 | `LAB_VPS_HOST` | `.env` (PC) | the VPS's Tailscale name or address, as the PC reaches it (e.g. `vps1`) |
-| `LAB_API_PORT` | both | `7778`: the read-only `lab-api` the PC's panel reads (phase 3, T-89) |
+| `LAB_API_PORT` | both | `7778`: the `lab-api` the PC's panel reads and writes through (phase 3, T-89) |
 | `LAB_HELPER_PORT` | both | `7779`: the research coordinator's helper link, which leases tasks to the PC helper (phase 2, T-88) |
 
 ## The settings (.env on the PC, .env.vps for the VPS)
@@ -132,11 +132,64 @@ is the owner's (it needs the PC, the VPS and `.env`); nothing here reads or prin
    ```
    7 * * * *   cd /opt/tradelab/TradeLab && python3 scripts/trader_autodeploy.py >/dev/null 2>&1
    */5 * * * * cd /opt/tradelab/TradeLab && python3 scripts/lab_watchdog.py >/dev/null 2>&1
+   */2 * * * * cd /opt/tradelab/TradeLab && python3 scripts/lab_ops.py >/dev/null 2>&1
    ```
 
    The Lab itself pulls `main` and restarts on new code by itself (`git.pull` in control/bot.yaml), as on the PC.
-7. **The panel** until phase 3: from the PC, `ssh -L 7777:127.0.0.1:7777 root@<vps>`, then open
-   http://localhost:7777. Nothing is published to the internet.
+7. **The panel** is the PC's (the VPS runs none: the `dashboard` service is in the `panel` profile); it reads the VPS
+   through the `lab-api` ([phase 3](#the-pcs-panel-reads-the-vps-phase-3)). Nothing is published to the internet.
+
+## The PC's panel reads the VPS (phase 3)
+
+The panel is **one**, on the PC (`dashboard` service, compose profile `panel`; the VPS runs none). With `LAB_VPS_HOST`
+(or `LAB_URL=http://<address>:7778`) and `LAB_TOKEN` in the PC's `.env`, it takes every page's data from the VPS Lab
+and sends every button there, so the Lab's files and git stay in one place:
+
+- **The `lab-api`** (`src/tradelab/labapi.py`, the `lab-api` service in the `vps` profile, port `LAB_API_PORT`) runs the
+  panel's own functions on the Lab's files and returns the answer as JSON (`labrpc.py` keeps datetimes and sets):
+  `POST /v1/source/<method>` = a method of the panel's data source (status, overview, review, **decide** = the Review
+  buttons, which write `control/portfolio.yaml` on the VPS ...), `POST /v1/call/<name>` = one of `dashboard/lab_pages.py`
+  `CALLS` (the Research, Formations, Trader and WebHarvester pages, **Sleep / meditation, windows, Run next**, the
+  Trader buttons). Only those names are served; `/healthz` needs no token, everything else `Authorization: Bearer
+  $LAB_TOKEN`. With no `LAB_TOKEN` the service does not start. It publishes its port on `LAB_LINK_HOST` only.
+- **The panel** (`dashboard/remote.py`): `LabClient` and `RemoteSource` stand in for the local source, so the pages
+  and the JSON `/api` are unchanged. A VPS that does not answer shows "not reachable" on the pages (the shell and the
+  top bar still load); a wrong token says so. Fixture mode (`DASHBOARD_FIXTURES=1`) never calls the VPS.
+- **Full power / the PC helper** is T-88's, on port `LAB_HELPER_PORT` with the same token.
+- **The VPS page** is not in this panel: the top bar's **VPS** link (`VPS_PANEL_URL` in `.env`) opens the VPS Manager app
+  (Sprzety/VPS), which shows every container's CPU, RAM and disk with history and changes the limits.
+
+The owner's steps (once): in the PC's `.env` set `COMPOSE_PROFILES=panel` (the panel is now opt-in so the VPS runs none),
+`LAB_TOKEN` (one long random string; the VPS Manager's push carries it to the VPS), `LAB_VPS_HOST` (the VPS's Tailscale
+name or address) and `VPS_PANEL_URL`; in `.env.vps` set `LAB_LINK_HOST` to the VPS's Tailscale address (100.x.y.z). Then
+push `.env`, `docker compose up -d --build lab-api` on the VPS and `docker compose up -d dashboard` on the PC. Check:
+`curl http://<LAB_VPS_HOST>:7778/healthz` prints `ok`, and the panel's pages show the VPS's data. Until the link is
+there, leave `LAB_VPS_HOST` empty: the PC's panel reads its own (stale) files as before.
+
+## Checks from the cloud (phase 4)
+
+A cloud agent needs no PC to look at the VPS. It writes **`control/ops/<id>.yaml`** to `main` (flat `key: value` lines,
+`src/tradelab/ops.py`), the VPS Lab runs it **once per file content** (edit the file to run it again), and the answer
+is in **`results/ops/<id>.md`** within about 15 minutes (the Lab publishes results every `publish_every_min`). Never
+arbitrary shell: the kinds are fixed, every argument is validated, no command goes through a shell, and a file that
+breaks a rule gets a `refused` answer saying why.
+
+| `kind` | Arguments | Runs |
+|---|---|---|
+| `pytest` | `path: tests/unit/test_x.py` (a file, folder or `file::test` under `tests/`) | `pytest -q <path>` in the research container (waits while research is asleep; 30 min at most) |
+| `research_status` | none | `tradelab research status` |
+| `trader_status` | none | `tradelab trader status` |
+| `du` | none | `du -sh data/*` |
+| `logs` | `service: research`, `lines: 50` (1-500; the services of docker-compose.yml) | `docker compose logs --tail <lines> <service>` |
+| `compose_ps` | none | `docker compose ps -a` |
+
+The first four run in the `research` service (a thread of its own); `logs` and `compose_ps` need Docker, so cron runs
+them: add `*/2 * * * * cd /opt/tradelab/TradeLab && python3 scripts/lab_ops.py >/dev/null 2>&1` to the VPS crontab
+(move, step 6). Only `LAB_MODE=vps` runs ops files. An answer keeps the last 300 lines and hides values after words
+like token, secret, password. **`results/HEALTH.md`** gains a `## LAB` block: the disk (data/ against `LAB_DISK_GB`),
+the workers and their limits, and each container's state and restart count (`scripts/lab_watchdog.py` writes
+`data/lab/containers.json` every 5 minutes). Example: `control/ops/gitsync-tests.yaml` with `kind: pytest` and
+`path: tests/unit/test_gitsync.py`.
 
 ## The emergency Trader on the PC (manual only)
 

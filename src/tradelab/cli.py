@@ -6,6 +6,7 @@
   tradelab research status | on | off | auto | add | list | remove | default | backfill | holdout | worker
                     backtest | job | jobs | topup
   tradelab dashboard [serve | set-password]
+  tradelab lab-api  [--host H --port P] (the VPS Lab's token-protected API for the PC's panel)
   tradelab analyze  [--brief] | worker (the Lab's analyzer service)
 
 Inside Docker the environment comes from .env (env_file). Run from a local Python, the repo's .env is
@@ -1160,6 +1161,11 @@ def build_parser() -> argparse.ArgumentParser:
     dash.add_argument("--username", help="set-password: login name (default: ask, 'admin')")
     dash.add_argument("--password-stdin", action="store_true", help="set-password: read the password from stdin")
     dash.set_defaults(fn=lambda a: _dashboard_set_password(a) if a.action == "set-password" else _dashboard_serve(a))
+
+    la = sub.add_parser("lab-api", help="the VPS Lab's token-protected API for the PC's panel (LAB_TOKEN; docs/VPS.md)")
+    la.add_argument("--host", default="127.0.0.1", help="bind address (Docker uses 0.0.0.0; the compose file publishes it on LAB_API_BIND)")
+    la.add_argument("--port", type=int, default=7778)
+    la.set_defaults(fn=lambda a: __import__("tradelab.labapi", fromlist=["serve"]).serve(a.host, a.port))
 
     # Part 3: the analyzer
     an = sub.add_parser("analyze", help="the analyzer: journal -> results/ reports and the panel's tables")

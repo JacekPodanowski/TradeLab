@@ -32,6 +32,8 @@ Served by `tradelab trader serve` (`src/tradelab/node/api.py`) on port `TRADER_P
 
 ## The web panel's API
 
+**On the PC the panel reads the VPS** (`LAB_VPS_HOST` set, [VPS.md](VPS.md#the-pcs-panel-reads-the-vps-phase-3)): every endpoint below is answered by the VPS Lab through its token-protected `lab-api` (`POST /v1/source/<method>` and `POST /v1/call/<name>`, `Authorization: Bearer $LAB_TOKEN`, port `LAB_API_PORT`, Tailscale only), and the shapes stay the same. The `lab-api` is the panel's backend, not a public API: it serves only the listed names (`labapi.py` `SOURCE_METHODS`, `dashboard/lab_pages.py` `CALLS`).
+
 All endpoints are served by the dashboard app under `/api`, are read-only unless marked, and return UTC ISO timestamps and R values rounded to 2 decimals. With real data (`DASHBOARD_FIXTURES=0`, the default) they serve the analyzer's tables `data/analyzer/<name>.json` (written by `tradelab analyze`; [REPORTS.md](REPORTS.md#as-built-2026-09-30)) plus the live Lab state; with `DASHBOARD_FIXTURES=1` the design's sample data from `src/tradelab/dashboard/fixtures/<name>.json`.
 
 | Endpoint | Returns (shape) |

@@ -10,6 +10,9 @@ stopped. Each restart is a line in data/lab_watchdog.log.
 
     .venv\\Scripts\\python scripts/lab_watchdog.py              the scheduled run
     .venv\\Scripts\\python scripts/lab_watchdog.py --dry-run    say what it would restart
+
+Every run also writes data/lab/containers.json (each service's state and restart count): results/HEALTH.md shows it
+(docs/VPS.md, phase 4: the cloud sees the VPS's containers without a Local agent).
 """
 from __future__ import annotations
 
@@ -58,6 +61,38 @@ def rows(compose: list[str]) -> list[dict] | None:
     return [json.loads(ln) for ln in text.splitlines() if ln.strip()]   # newer compose: one object a line
 
 
+def restart_counts(ids: list[str]) -> dict[str, int]:
+    """{container id (12 chars): RestartCount} from `docker inspect`; {} when it fails."""
+    if not ids:
+        return {}
+    p = run(["docker", "inspect", "--format", "{{.Id}} {{.RestartCount}}", *ids])
+    out = {}
+    for ln in p.stdout.splitlines() if p.returncode == 0 else []:
+        cid, _, n = ln.partition(" ")
+        if n.strip().isdigit():
+            out[cid[:12]] = int(n)
+    return out
+
+
+def snapshot(rs: list[dict], counts: dict[str, int]) -> dict:
+    """{service: {state, status, exit_code, restarts}}: the containers as the cloud sees them in HEALTH.md."""
+    return {r["Service"]: {"state": r.get("State"), "status": r.get("Status"), "exit_code": int(r.get("ExitCode") or 0),
+                           "restarts": counts.get(str(r.get("ID") or "")[:12])} for r in rs if r.get("Service")}
+
+
+def write_snapshot(rs: list[dict]) -> None:
+    out = ROOT / "data" / "lab" / "containers.json"
+    try:
+        out.parent.mkdir(parents=True, exist_ok=True)
+        doc = {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+               "services": snapshot(rs, restart_counts([str(r.get("ID")) for r in rs if r.get("ID")]))}
+        tmp = out.with_suffix(".tmp")
+        tmp.write_text(json.dumps(doc, indent=1), encoding="utf-8")
+        tmp.replace(out)
+    except Exception as e:                                       # noqa: BLE001  the snapshot never stops the restart job
+        log(f"snapshot failed: {e}")
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--dry-run", action="store_true")
@@ -67,6 +102,7 @@ def main(argv: list[str] | None = None) -> int:
         if rs is None:
             print(f"{name}: docker unavailable (paused or stopped): nothing to do")
             continue
+        write_snapshot(rs)
         for svc in crashed(rs):
             if a.dry_run:
                 print(f"{name}: would start {svc}")

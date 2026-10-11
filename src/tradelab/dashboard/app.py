@@ -19,6 +19,7 @@ from pydantic import BaseModel
 from . import lab_pages
 from .api import AnalyzerSource, DataUnavailable, FixtureSource, NotFound
 from .auth import COOKIE, Auth
+from .remote import LabClient, RemoteSource
 from .render import make_templates
 from .settings import Settings
 
@@ -38,9 +39,10 @@ def _safe_next(url: str | None) -> str:
     return url if url and url.startswith("/") and not url.startswith("//") else "/"
 
 
-def create_app(settings: Settings | None = None, source=None) -> FastAPI:
+def create_app(settings: Settings | None = None, source=None, lab_client: LabClient | None = None) -> FastAPI:
     settings = settings or Settings.from_env()
-    source = source or (FixtureSource() if settings.fixtures else AnalyzerSource(settings.repo_root))
+    client = lab_client or (LabClient(settings.lab_url, settings.lab_token) if settings.lab_url and not settings.fixtures else None)
+    source = source or (FixtureSource() if settings.fixtures else RemoteSource(client) if client else AnalyzerSource(settings.repo_root))
     auth = Auth(settings.auth_file) if settings.auth == "login" else None
     templates = make_templates()
 
@@ -78,11 +80,13 @@ def create_app(settings: Settings | None = None, source=None) -> FastAPI:
 
     def render(request: Request, name: str, status_code: int = 200, **ctx) -> HTMLResponse:
         ctx.update(sample=source.sample, auth_on=auth is not None, user=getattr(request.state, "user", None),
-                   now=source.now(), pages=PAGES, broker=os.environ.get("BROKER", "").upper())
+                   now=source.now(), pages=PAGES, broker=os.environ.get("BROKER", "").upper(),
+                   remote=client is not None, vps_panel_url=settings.vps_panel_url)
         return templates.TemplateResponse(request, name, ctx, status_code=status_code)
 
     data = settings.repo_root / "data"
-    lab_pages.register(app, render, settings.repo_root, data)
+    call = client.call if client else lab_pages.local_call(settings.repo_root, data)    # on the VPS, or here
+    lab_pages.register(app, render, settings.repo_root, data, call)
 
     def safe(fn, *a, **k):
         try:
@@ -93,7 +97,7 @@ def create_app(settings: Settings | None = None, source=None) -> FastAPI:
     def status_ctx() -> dict:
         st = safe(source.status) or {"state": "stopped", "mode": None, "heartbeat_age_s": None, "components": [], "review_open": None}
         age = st.get("heartbeat_age_s")
-        return {"st": st, "hb_ok": age is not None and age <= HEARTBEAT_OK_S, "med": lab_pages.meditation_state(settings.repo_root)}
+        return {"st": st, "hb_ok": age is not None and age <= HEARTBEAT_OK_S, "med": safe(call, "meditation_state")}
 
     # ---------------- shell + pages ----------------
     @app.get("/", response_class=HTMLResponse)
@@ -124,13 +128,13 @@ def create_app(settings: Settings | None = None, source=None) -> FastAPI:
         if page == "health":
             return {"h": source.health()}
         if page == "research":
-            return lab_pages.research_ctx(settings.repo_root, data)
+            return call("research_ctx")
         if page == "formations":
-            return lab_pages.formations_ctx(settings.repo_root)
+            return call("formations_ctx")
         if page == "trader":
-            return lab_pages.trader_ctx(settings.repo_root, data)
+            return call("trader_ctx")
         if page == "harvester":
-            return lab_pages.harvester_ctx(settings.repo_root, data)
+            return call("harvester_ctx")
         return {"items": source.review()}
 
     @app.get("/p/status", response_class=HTMLResponse)
@@ -142,7 +146,7 @@ def create_app(settings: Settings | None = None, source=None) -> FastAPI:
         """The top bar's meditation button: pause research and heavy work for 2 h, or end it early."""
         if request.headers.get("hx-request") != "true":
             return PlainTextResponse("Use the panel's button or POST/DELETE /api/research/meditate.", status_code=403)
-        lab_pages.set_meditation(settings.repo_root, on)
+        call("set_meditation", on)
         return render(request, "partials/status.html", **status_ctx())
 
     @app.get("/p/overview/{part}", response_class=HTMLResponse)

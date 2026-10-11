@@ -24,6 +24,13 @@ def _flag(name: str, default: str = "0") -> bool:
     return os.environ.get(name, default).strip().lower() in {"1", "true", "yes", "on"}
 
 
+def lab_url_from_env() -> str | None:
+    """LAB_URL, or built from the PC's LAB_VPS_HOST and LAB_API_PORT (docs/VPS.md: One token, one address ...)."""
+    url = (os.environ.get("LAB_URL") or "").strip()
+    host = (os.environ.get("LAB_VPS_HOST") or "").strip()
+    return url or (f"http://{host}:{(os.environ.get('LAB_API_PORT') or '7778').strip()}" if host else None)
+
+
 @dataclass
 class Settings:
     auth: str = "none"                       # none | login
@@ -32,6 +39,9 @@ class Settings:
     repo_root: Path = field(default_factory=Path.cwd)
     auth_file: Path | None = None
     cookie_secure: bool | None = None        # None = Secure only over https
+    lab_url: str | None = None               # read the VPS Lab through its lab-api (docs/VPS.md); None = this machine
+    lab_token: str = ""                       # LAB_TOKEN for that lab-api
+    vps_panel_url: str | None = None         # VPS_PANEL_URL: the VPS Manager app, linked from the top bar
 
     def __post_init__(self):
         if self.auth not in {"none", "login"}:
@@ -50,6 +60,9 @@ class Settings:
             repo_root=root,
             auth_file=Path(os.environ["DASHBOARD_AUTH_FILE"]) if os.environ.get("DASHBOARD_AUTH_FILE") else None,
             cookie_secure=None if secure is None else secure.strip().lower() in {"1", "true", "yes", "on"},
+            lab_url=lab_url_from_env(),
+            lab_token=(os.environ.get("LAB_TOKEN") or "").strip(),
+            vps_panel_url=(os.environ.get("VPS_PANEL_URL") or "").strip() or None,
         )
 
     def unsafe_reason(self, bind_host: str | None = None) -> str | None:

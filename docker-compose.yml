@@ -91,8 +91,28 @@ services:
     command: ["nice", "-n", "10", "tradelab", "analyze", "worker"]
     mem_limit: ${RAM_ANALYZER_MB:-1536}m
 
-  dashboard:                      # web panel -> http://localhost:7777 (docs/FRONTEND.md)
+  lab-api:                        # what the PC's panel reads and writes on this Lab (labapi.py): Tailscale only, never public
     <<: *app
+    profiles: [vps]               # the VPS only; refuses to start without LAB_TOKEN (docs/VPS.md, phase 3)
+    container_name: tradelab-lab-api
+    command: ["tradelab", "lab-api", "--host", "0.0.0.0", "--port", "7778"]
+    mem_limit: ${RAM_LABAPI_MB:-256}m
+    volumes:
+      - .:/repo
+      - ../WebHarvester:/harvester:ro   # read only: the running agent's state (the WebHarvester page)
+    depends_on: {}                # reads files: starts without the database or the Trader
+    ports:
+      - "${LAB_LINK_HOST:-127.0.0.1}:${LAB_API_PORT:-7778}:7778"   # LAB_LINK_HOST = the VPS's Tailscale address (docs/VPS.md)
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:7778/healthz', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+
+  dashboard:                      # web panel -> http://localhost:7777 (docs/FRONTEND.md); the PC's only panel
+    <<: *app
+    profiles: [panel]             # COMPOSE_PROFILES=panel on the PC; the VPS runs none. LAB_URL in .env = read the VPS Lab
     container_name: tradelab-dashboard
     command: ["tradelab", "dashboard", "--host", "0.0.0.0", "--port", "7777"]
     mem_limit: ${RAM_PANEL_MB:-512}m

@@ -142,6 +142,7 @@ def run(root: Path, engine, kind: str = "nightly", now: datetime | None = None, 
     a = now - WINDOW
     job = jobs(root, data, a, now)
     m.health["bars"], m.health["topup"] = job.get("bars"), job.get("topup")        # NOTE T-07: HEALTH ## BAR DATA
+    m.health["lab"] = job.get("lab")                                              # HEALTH ## LAB (VPS plan phase 4)
     dd = reports.drawdown_pct(j.equity)
     why = needs_action(m, new_flags, open_items, state, [t for t in trades if a < t["t_out"] <= now], kill_dd, dd, job)
     why += evolution.why_lines(m.evolution, a, now)          # NOTE T-06: new / promote / retire / cap

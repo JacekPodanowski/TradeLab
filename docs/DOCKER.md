@@ -8,7 +8,7 @@ TradeLab runs as one Docker compose project, `tradelab` (`docker-compose.yml`), 
 2026-10-10: the VPS Manager shows it as one app, the Trader inside it):
 
 - **The Trader** is the deployable trading bot: the `trader` service (one container, code baked into its image).
-- **The Lab** is everything else: `db`, `lab-sync`, `research`, `harvester` (the free research agents: it mounts only `../WebHarvester`, [FREE_RESEARCH.md](FREE_RESEARCH.md)), `analyzer`, `dashboard` and `autoheal`.
+- **The Lab** is everything else: `db`, `lab-sync`, `research`, `harvester` (the free research agents: it mounts only `../WebHarvester`, [FREE_RESEARCH.md](FREE_RESEARCH.md)), `analyzer`, `dashboard` (the PC's panel: profile `panel`, `COMPOSE_PROFILES=panel`; it reads the VPS Lab through `lab-api`, a `vps`-profile service, [VPS.md](VPS.md#the-pcs-panel-reads-the-vps-phase-3)) and `autoheal`.
 
 **One token pair serves one Trader.** The VPS runs the Trader and the harvester 24/7: both are in the `vps` compose
 profile, which only the VPS switches on (`COMPOSE_PROFILES=vps` in `.env.vps`). On the PC a plain

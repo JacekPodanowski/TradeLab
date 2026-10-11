@@ -76,7 +76,8 @@ def test_the_trader_is_a_service_of_the_lab():
     """One compose project (owner, 2026-10-10): the VPS Manager shows TradeLab as one app, the Trader inside it."""
     import yaml as _yaml
     services = _yaml.safe_load((ROOT / "docker-compose.yml").read_text(encoding="utf-8"))["services"]
-    assert "trader" in services and "profiles" not in services["trader"]
+    assert "trader" in services and services["trader"]["profiles"] == ["vps"]      # the VPS only (2026-10-11), same project
+    assert services["lab-api"]["profiles"] == ["vps"] and services["dashboard"]["profiles"] == ["panel"]     # T-89: one panel, on the PC
     assert not (ROOT / "deploy" / "trader" / "compose.yml").exists()
     env_keys = set(re.findall(r"^([A-Z0-9_]+)=", (ROOT / ".env.example").read_text(encoding="utf-8"), re.M))
     assert {"TRADER_TOKEN", "TRADER_NODE_NAME", "BROKER", "CTRADER_ACCESS_TOKEN"} <= env_keys

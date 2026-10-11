@@ -56,7 +56,9 @@ def status(root: Path, data: Path, a: datetime, b: datetime) -> dict:
     if stale:
         why.append(f"bar cache stale: {', '.join(stale)} (over 2 h behind on a trading day) → HEALTH.md#bar-data")
     return {"done": done, "refused": refused, "waiting": waiting, "running": running, "cells_done": n,
-            "variants": research_jobs.variants_tried(data), "bars": bars, "topup": tu, "why": why}
+            "variants": research_jobs.variants_tried(data), "bars": bars, "topup": tu, "why": why,
+            "lab": {"resources": ws.get("resources"), "cores": ws.get("cores_limit"), "in_use": ws.get("cores_in_use"),
+                    "containers": _json(data / "lab" / "containers.json")}}
 
 
 def brief_line(j: dict) -> str:
@@ -71,6 +73,33 @@ def _lag(s: float | None) -> str:
     if s is None:
         return "-"
     return f"{s / 3600:.1f}h" if s >= 5400 else f"{s / 60:.0f}m"
+
+
+def lab_lines(lab: dict | None) -> list[str]:
+    """## LAB: the disk, the workers and their limits, and the containers' restarts (the VPS, seen from the cloud)."""
+    lines = ["", "## LAB (disk, workers, containers)"]
+    lab = lab or {}
+    res = lab.get("resources") or {}
+    disk = res.get("disk") or {}
+    if disk.get("used_gb") is not None:
+        lim = disk.get("limit_gb")
+        lines.append(f"disk: data/ {disk['used_gb']} GB" + (f" of {lim} GB" if lim else " (no limit)")
+                     + (" | OVER: no new bars" if disk.get("over") else ""))
+    else:
+        lines.append("disk: not measured yet (the research worker does it hourly)")
+    if res.get("workers") is not None:
+        lines.append(f"workers: {res['workers']} of {res.get('cores')} cores | RAM cap {res.get('ram_mb') or 'none'} MB, "
+                     f"~{res.get('worker_mb')} MB a worker | mode {res.get('mode')} | {res.get('why')}")
+        if lab.get("in_use") is not None:
+            lines[-1] += f" | in use now {lab['in_use']}"
+    c = (lab.get("containers") or {}).get("services") or {}
+    if not c:
+        return lines + ["containers: no snapshot (scripts/lab_watchdog.py writes data/lab/containers.json every 5 min)"]
+    bad = [f"{s} {v.get('state')}" for s, v in sorted(c.items()) if v.get("state") not in ("running", None)]
+    restarts = [f"{s} {v['restarts']}" for s, v in sorted(c.items()) if v.get("restarts")]
+    lines.append(f"containers: {len(c)} | not running: {', '.join(bad) or 'none'} | restarts since created: "
+                 f"{', '.join(restarts) or 'none'} | as of {str(lab['containers'].get('at', ''))[:16].replace('T', ' ')} UTC")
+    return lines
 
 
 def health_lines(bars: dict | None, tu: dict | None = None) -> list[str]:

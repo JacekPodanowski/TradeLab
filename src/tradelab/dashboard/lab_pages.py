@@ -5,6 +5,9 @@ Research: control/research.yaml (every write commits only that file), data/resea
 research worker, and the backfill grid. Meditation (the top bar's button) is a 2-hour research pause in that file.
 Formations: formations/*.yaml (the Formationer writes each verdict into its file); archived ones are not shown.
 Trader: data/lab/traders.json written by lab-sync, plus buttons that call the Trader through the Lab.
+
+Every function the pages need is in CALLS, by name, as `fn(root, data, *args, **kwargs)`: the panel runs them here,
+or (the PC's panel, LAB_URL set) on the VPS through the `lab-api`, which runs the same functions on the Lab's files.
 """
 from __future__ import annotations
 
@@ -386,60 +389,22 @@ def trader_ctx(root: Path, data: Path, message: str | None = None, error: bool =
     return {"t": lab.summary(), "message": message, "error": error, "has_backup": "backup" in lab.clients()}
 
 
-def register(app: FastAPI, render, root: Path, data: Path) -> None:
-    def research_page(request: Request, message=None, error=False, status_code=200):
-        return render(request, "pages/research.html", status_code=status_code, **research_ctx(root, data, message, error))
-
-    def trader_page(request: Request, message=None, error=False):
-        return render(request, "pages/trader.html", **trader_ctx(root, data, message, error))
-
-    def htmx_only(request: Request):
-        if request.headers.get("hx-request") != "true":
-            return PlainTextResponse("Use the panel's buttons or the JSON API.", status_code=403)
-        return None
-
-    def research_change(request: Request, change, message: str):
-        if denied := htmx_only(request):
-            return denied
-        try:
-            return research_page(request, _apply(root, change, message))
-        except (rc.ConfigError, ValueError) as e:
-            return research_page(request, str(e), error=True)
-
-    # ---- research: HTMX ----
-    @app.get("/p/research/status", response_class=HTMLResponse)
-    def p_research_status(request: Request):
-        return render(request, "partials/research_status.html", **research_ctx(root, data))
-
-    @app.get("/p/harvester/now", response_class=HTMLResponse)
-    def p_harvester_now(request: Request):
-        """The WebHarvester page's live "Working on now" card (every 5 s while the page is open)."""
-        return render(request, "partials/harvester_now.html", **harvester_ctx(root, data))
-
-    @app.get("/p/research/cores", response_class=HTMLResponse)
-    def p_research_cores(request: Request, v: str | None = None):
-        """The live Cores card: 204 (htmx keeps what it shows) while nothing changed, the new card when it did."""
-        ctx = cores_ctx(root, data)
-        if v is not None and v == ctx["cores_v"]:
-            return Response(status_code=204)
-        return render(request, "partials/research_cores.html", **ctx)
-
-    @app.post("/p/research/override", response_class=HTMLResponse)
-    def p_override(request: Request, state: str = Form(...), duration: str = Form(""), until: str = Form("")):
+# ---------------- the calls the pages make (by name: the lab-api serves the same list) ----------------
+def _research_change(op: str, p: dict, api: bool = False):
+    """(change(cfg) -> cfg, commit message) for one of the Research page's writes."""
+    sfx = " (API)" if api else ""
+    if op == "override":
         def change(cfg):
-            end = _now() + rc.parse_duration(duration) if duration else (rc.until_local(until, cfg["timezone"]) if until else None)
-            return rc.set_override(cfg, state, end)
-        return research_change(request, change, "pause by hand" if state == "off" else "start by hand")
-
-    @app.post("/p/research/override/clear", response_class=HTMLResponse)
-    def p_override_clear(request: Request):
-        return research_change(request, rc.clear_override, "follow the schedule again")
-
-    @app.post("/p/research/windows", response_class=HTMLResponse)
-    async def p_add_window(request: Request):
-        form = await request.form()
-        days, date = form.getlist("days"), form.get("date", "")
-        start, end, st = form.get("start", ""), form.get("end", ""), form.get("state") or None
+            if p.get("duration"):
+                end = _now() + rc.parse_duration(p["duration"])
+            else:
+                end = rc.until_local(p["until"], cfg["timezone"]) if p.get("until") else None
+            return rc.set_override(cfg, p.get("state", ""), end)
+        return change, ("override (API)" if api else "pause by hand" if p.get("state") == "off" else "start by hand")
+    if op == "override_clear":
+        return rc.clear_override, "follow the schedule again" + sfx
+    if op == "add_window":
+        days, date, start, end, st = p.get("days") or [], p.get("date") or "", p.get("start", ""), p.get("end", ""), p.get("state") or None
 
         def change(cfg):
             if date:
@@ -447,123 +412,225 @@ def register(app: FastAPI, render, root: Path, data: Path) -> None:
             if not days:
                 raise rc.ConfigError("pick at least one day")
             return rc.add_window(cfg, days, start, end, st)[0]
-        return research_change(request, change, f"add window {'on ' + date if date else ','.join(days)} {start}-{end}")
+        return change, ("add window (API)" if api else f"add window {'on ' + date if date else ','.join(days)} {start}-{end}")
+    if op == "delete_window":
+        return (lambda cfg: rc.remove_window(cfg, p["wid"])), f"remove window {p['wid']}" + sfx
+    if op == "default":
+        return (lambda cfg: rc.set_default(cfg, p.get("value", ""))), ("default (API)" if api else f"default {p.get('value')}")
+    if op == "meditate":
+        return rc.meditate, "meditate 2 h" + sfx
+    if op == "meditate_end":
+        return rc.clear_override, "end meditation" + sfx
+    raise ValueError(f"unknown research change {op!r}")
+
+
+def research_op(root: Path, data: Path, op: str, api: bool = False, **p) -> str:
+    change, message = _research_change(op, p, api)
+    return _apply(root, change, message)
+
+
+def prioritize(root: Path, data: Path, row: str) -> None:
+    Backfill(root, data, None).prioritize(row)
+
+
+def backfill_grid(root: Path, data: Path) -> dict:
+    return Backfill(root, data, None, load_engine()).grid()
+
+
+TRADER_ACTIONS = ("check", "pull", "push", "takeover", "handback")
+
+
+def trader_action(root: Path, data: Path, action: str) -> str:
+    lab = Lab(root, data, os.environ)
+    if action == "check":
+        for role in lab.clients():
+            lab.check(role)
+        return "Checked."
+    if action == "pull":
+        r = lab.pull("primary")
+        return f"Collected {r['new_rows']} new rows; the Trader deleted {r.get('deleted_on_trader') or 0}."
+    if action == "push":
+        r = lab.push(force=False)
+        return "Settings sent." if r["sent"] else "The Trader already has these settings."
+    if action == "takeover":
+        return " · ".join(lab.takeover())
+    if action == "handback":
+        return " · ".join(lab.handback())
+    raise ValueError(action)
+
+
+def trader_summary(root: Path, data: Path) -> dict:
+    return Lab(root, data, os.environ).summary()
+
+
+CALLS = {
+    "research_ctx": research_ctx,
+    "cores_ctx": lambda root, data: cores_ctx(root, data),
+    "research_data": lambda root, data: research_data(root, data),
+    "harvester_ctx": lambda root, data: harvester_ctx(root, data),
+    "formations_ctx": lambda root, data: formations_ctx(root),
+    "trader_ctx": trader_ctx,
+    "trader_summary": trader_summary,
+    "trader_action": trader_action,
+    "meditation_state": lambda root, data: meditation_state(root),
+    "set_meditation": lambda root, data, on: set_meditation(root, on),
+    "research_op": research_op,
+    "prioritize": prioritize,
+    "backfill_grid": backfill_grid,
+}
+
+
+def local_call(root: Path, data: Path):
+    """call(name, *args, **kwargs) that runs the function here."""
+    def call(name: str, *args, **kwargs):
+        return CALLS[name](root, data, *args, **kwargs)
+    return call
+
+
+def register(app: FastAPI, render, root: Path, data: Path, call=None) -> None:
+    """The Research, Trader and Formations routes. `call` runs a CALLS function: here (default) or on the VPS."""
+    call = call or local_call(root, data)
+
+    def research_page(request: Request, message=None, error=False, status_code=200):
+        return render(request, "pages/research.html", status_code=status_code, **call("research_ctx", message, error))
+
+    def trader_page(request: Request, message=None, error=False):
+        return render(request, "pages/trader.html", **call("trader_ctx", message, error))
+
+    def htmx_only(request: Request):
+        if request.headers.get("hx-request") != "true":
+            return PlainTextResponse("Use the panel's buttons or the JSON API.", status_code=403)
+        return None
+
+    def research_change(request: Request, op: str, **p):
+        if denied := htmx_only(request):
+            return denied
+        try:
+            return research_page(request, call("research_op", op, **p))
+        except (rc.ConfigError, ValueError) as e:
+            return research_page(request, str(e), error=True)
+
+    # ---- research: HTMX ----
+    @app.get("/p/research/status", response_class=HTMLResponse)
+    def p_research_status(request: Request):
+        return render(request, "partials/research_status.html", **call("research_ctx"))
+
+    @app.get("/p/harvester/now", response_class=HTMLResponse)
+    def p_harvester_now(request: Request):
+        """The WebHarvester page's live "Working on now" card (every 5 s while the page is open)."""
+        return render(request, "partials/harvester_now.html", **call("harvester_ctx"))
+
+    @app.get("/p/research/cores", response_class=HTMLResponse)
+    def p_research_cores(request: Request, v: str | None = None):
+        """The live Cores card: 204 (htmx keeps what it shows) while nothing changed, the new card when it did."""
+        ctx = call("cores_ctx")
+        if v is not None and v == ctx["cores_v"]:
+            return Response(status_code=204)
+        return render(request, "partials/research_cores.html", **ctx)
+
+    @app.post("/p/research/override", response_class=HTMLResponse)
+    def p_override(request: Request, state: str = Form(...), duration: str = Form(""), until: str = Form("")):
+        return research_change(request, "override", state=state, duration=duration, until=until)
+
+    @app.post("/p/research/override/clear", response_class=HTMLResponse)
+    def p_override_clear(request: Request):
+        return research_change(request, "override_clear")
+
+    @app.post("/p/research/windows", response_class=HTMLResponse)
+    async def p_add_window(request: Request):
+        form = await request.form()
+        return research_change(request, "add_window", days=form.getlist("days"), date=form.get("date", ""),
+                               start=form.get("start", ""), end=form.get("end", ""), state=form.get("state") or None)
 
     @app.post("/p/research/windows/{wid}/delete", response_class=HTMLResponse)
     def p_delete_window(request: Request, wid: str):
-        return research_change(request, lambda cfg: rc.remove_window(cfg, wid), f"remove window {wid}")
+        return research_change(request, "delete_window", wid=wid)
 
     @app.post("/p/research/default", response_class=HTMLResponse)
     def p_default(request: Request, value: str = Form(...)):
-        return research_change(request, lambda cfg: rc.set_default(cfg, value), f"default {value}")
+        return research_change(request, "default", value=value)
 
     @app.post("/p/research/backfill/priority", response_class=HTMLResponse)
     def p_priority(request: Request, row: str = Form(...)):
         if denied := htmx_only(request):
             return denied
-        Backfill(root, data, None).prioritize(row)
+        call("prioritize", row)
         return research_page(request, f"{row} goes next.")
 
     # ---- research: JSON ----
-    def api_change(change, message: str):
+    def api_change(op: str, **p):
         try:
-            _apply(root, change, message)
+            call("research_op", op, api=True, **p)
         except (rc.ConfigError, ValueError) as e:
             return JSONResponse({"detail": str(e)}, status_code=422)
-        return research_data(root, data)
+        return call("research_data")
 
     @app.get("/api/research")
     def api_research():
-        return research_data(root, data)
+        return call("research_data")
 
     @app.post("/api/research/override")
     def api_override(body: dict = Body(...)):
-        def change(cfg):
-            until = body.get("until")
-            end = rc.until_local(until, cfg["timezone"]) if until else None
-            return rc.set_override(cfg, body.get("state", ""), end)
-        return api_change(change, "override (API)")
+        return api_change("override", state=body.get("state", ""), until=body.get("until"))
 
     @app.delete("/api/research/override")
     def api_override_clear():
-        return api_change(rc.clear_override, "follow the schedule again (API)")
+        return api_change("override_clear")
 
     @app.post("/api/research/windows")
     def api_add_window(body: dict = Body(...)):
-        def change(cfg):
-            if body.get("date"):
-                return rc.add_once(cfg, body["date"], body.get("start", ""), body.get("end", ""), body.get("state"))[0]
-            return rc.add_window(cfg, body.get("days") or [], body.get("start", ""), body.get("end", ""), body.get("state"))[0]
-        return api_change(change, "add window (API)")
+        return api_change("add_window", date=body.get("date"), days=body.get("days") or [], start=body.get("start", ""),
+                          end=body.get("end", ""), state=body.get("state"))
 
     @app.delete("/api/research/windows/{wid}")
     def api_delete_window(wid: str):
-        return api_change(lambda cfg: rc.remove_window(cfg, wid), f"remove window {wid} (API)")
+        return api_change("delete_window", wid=wid)
 
     @app.put("/api/research/default")
     def api_default(body: dict = Body(...)):
-        return api_change(lambda cfg: rc.set_default(cfg, body.get("default", "")), "default (API)")
+        return api_change("default", value=body.get("default", ""))
 
     @app.post("/api/research/meditate")
     def api_meditate():
-        return api_change(rc.meditate, "meditate 2 h (API)")
+        return api_change("meditate")
 
     @app.delete("/api/research/meditate")
     def api_meditate_end():
-        if meditation_state(root) is None:
-            return research_data(root, data)
-        return api_change(rc.clear_override, "end meditation (API)")
+        if call("meditation_state") is None:
+            return call("research_data")
+        return api_change("meditate_end")
 
     @app.get("/api/research/backfill")
     def api_backfill():
-        return Backfill(root, data, None, load_engine()).grid()
+        return call("backfill_grid")
 
     @app.post("/api/research/backfill/priority")
     def api_priority(body: dict = Body(...)):
-        row = body.get("row") or f"{body.get('strategy')}@v{body.get('version')}"
-        Backfill(root, data, None).prioritize(row)
-        return Backfill(root, data, None, load_engine()).grid()
+        call("prioritize", body.get("row") or f"{body.get('strategy')}@v{body.get('version')}")
+        return call("backfill_grid")
 
     # ---- trader ----
-    def trader_action(action: str) -> str:
-        lab = Lab(root, data, os.environ)
-        if action == "check":
-            for role in lab.clients():
-                lab.check(role)
-            return "Checked."
-        if action == "pull":
-            r = lab.pull("primary")
-            return f"Collected {r['new_rows']} new rows; the Trader deleted {r.get('deleted_on_trader') or 0}."
-        if action == "push":
-            r = lab.push(force=False)
-            return "Settings sent." if r["sent"] else "The Trader already has these settings."
-        if action == "takeover":
-            return " · ".join(lab.takeover())
-        if action == "handback":
-            return " · ".join(lab.handback())
-        raise ValueError(action)
-
     @app.get("/api/trader")
     def api_trader():
-        return Lab(root, data, os.environ).summary()
+        return call("trader_summary")
 
     @app.post("/api/trader/{action}")
     def api_trader_action(action: str):
-        if action not in ("check", "pull", "push", "takeover", "handback"):
+        if action not in TRADER_ACTIONS:
             return Response(status_code=404)
         try:
-            msg = trader_action(action)
+            msg = call("trader_action", action)
         except (TraderUnreachable, TraderError, SyncError) as e:
             return JSONResponse({"detail": str(e)}, status_code=502)
-        return {"message": msg, **Lab(root, data, os.environ).summary()}
+        return {"message": msg, **call("trader_summary")}
 
     @app.post("/p/trader/{action}", response_class=HTMLResponse)
     def p_trader_action(request: Request, action: str):
         if denied := htmx_only(request):
             return denied
-        if action not in ("check", "pull", "push", "takeover", "handback"):
+        if action not in TRADER_ACTIONS:
             return Response(status_code=404)
         try:
-            return trader_page(request, trader_action(action))
+            return trader_page(request, call("trader_action", action))
         except (TraderUnreachable, TraderError, SyncError) as e:
             return trader_page(request, str(e), error=True)

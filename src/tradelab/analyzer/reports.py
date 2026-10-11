@@ -247,6 +247,7 @@ def health(m: Model) -> str:
     lines += ["", "## JOURNAL",
               f"trades {len(m.trades)} | open {len(m.open)} | dropped " + (", ".join(f"{k} {v}" for k, v in m.dropped.items() if v) or "0")
               + f" | hash changes {len(m.hash_changed)} | versions loaded {j.get('versions', 0)}"]
+    lines += jobs_report.lab_lines(h.get("lab"))                                  # the VPS: disk, workers, containers
     lines += jobs_report.health_lines(h.get("bars"), h.get("topup"))            # NOTE T-07: the Lab's bar cache
     return fit(lines, BUDGET["HEALTH.md"], "HEALTH.md")
 
