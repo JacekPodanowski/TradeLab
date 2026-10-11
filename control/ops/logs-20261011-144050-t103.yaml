@@ -1,0 +1,4 @@
+kind: logs
+service: research
+lines: 40
+note: T-103 live check (Opus 2)
