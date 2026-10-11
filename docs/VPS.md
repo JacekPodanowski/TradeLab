@@ -228,21 +228,25 @@ slower), lab-sync's one status call a minute (the Trader's gap detection), the r
 Measured on 2026-10-11 (12 samples of `docker stats --no-stream`, 30 s apart, before the changes; the VPS researching,
 the PC helper busy):
 
-| Service | VPS CPU % | VPS memory MiB | PC CPU % | PC memory MiB |
-|---|---|---|---|---|
-| research | 28 (busy) | 125-533 | | |
-| trader | 0.5 | 62 | | |
-| lab-api | 0.35 | 79 | | |
-| db | 0.01 | 34 | | |
-| lab-sync | 0.00 | 79 | | |
-| analyzer | 0.00 | 47 | | |
-| harvester | 0.01 | 11 | | |
-| autoheal | 0.6 | 6 | 9 (Windows' stats call adds to it) | 6 |
-| dashboard | | | 4 (a page open: polling) | 71-81 |
-| helper | | | 160 (busy) | 3,750 |
+| Service | VPS CPU % | VPS memory MiB | PC CPU % | PC memory MiB | VPS CPU % after | VPS memory MiB after | PC CPU % after | PC memory MiB after |
+|---|---|---|---|---|---|---|---|---|
+| research | 28 (busy) | 125-533 | | | not measured | not measured | | |
+| trader | 0.5 | 62 | | | not measured | not measured | | |
+| lab-api | 0.35 | 79 | | | not measured | not measured | | |
+| db | 0.01 | 34 | | | not measured | not measured | | |
+| lab-sync | 0.00 | 79 | | | not measured | not measured | | |
+| analyzer | 0.00 | 47 | | | not measured | not measured | | |
+| harvester | 0.01 | 11 | | | not measured | not measured | | |
+| autoheal | 0.6 | 6 | 9 (Windows' stats call adds to it) | 6 | not measured | not measured | 0-11 (median 0) | 6 |
+| dashboard | | | 4 (a page open: polling) | 71-81 | | | 0.18 (median; 11 of 12 samples 0.15-0.25, one 60.85) | 67-69 |
+| helper | | | 160 (busy) | 3,750 | | | busy: leases VPS tasks (0-277) | 541-2,017 |
 
 Every VPS service except research was already under 1% CPU at rest; the saving is research's idle pool and the
-polling that stops with a hidden tab. The "after" numbers: T-104.
+polling that stops with a hidden tab. The PC "after" column: 12 samples 30 s apart, 2026-10-11 14:16-14:27 UTC, taken
+5 min after the start (the panel's state in the browser was not checked, so the dashboard's one 60.85% sample may be
+a page poll). The PC helper was busy throughout (it takes VPS leases), so its numbers say nothing about rest. The
+VPS "after" column is still open (T-104): `docker compose up -d db` on the VPS (the db still runs the config from
+before the change, started 2026-10-10 19:17), then 12 samples with research asleep for 5 minutes.
 
 ## Checks from the cloud (phase 4)
 

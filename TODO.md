@@ -56,7 +56,9 @@ Read the results on `main` (`git pull`): the VPS Lab publishes them every 15 min
 Switched on 2026-10-11 (state.json showed link ok and 6 running tasks at 12:27 UTC). Check on the PC: `docker compose logs --tail 30 helper` shows no link error; `docker compose exec helper tradelab research full` prints a mode, its cores and "link ok"; while VPS research is ON, `data/helper/state.json` lists running tasks within ~5 minutes and the panel's Cores card shows "PC 1" … cores; on the VPS (`ssh vps1`, read only) `data/research/status.json` has `helper.online: true`, `cores_pc` > 0 and, after a few tasks ended, `rates_pc`; `results/LAB.md`'s research queue says "with the PC, … VPS only". Back-off (only once the PC load task exists, For you → Finish the VPS; until then report it as not checked): while the owner works on the PC (or a minute of something heavy), `state.json` shows mode `backoff`. Passing: all of these; report what failed. **Files:** none. Small.
 
 
-### Haiku 2
+### Haiku 2 · STOPPED
+
+Status: T-104 stopped 14:28 UTC. Done: Trader checked (ops answer: TRADING, 0 positions, bundle applied); PC "after" samples taken (docs/VPS.md). Left: `docker compose up -d db` on the VPS (the auto-mode classifier denied the ssh action), then the VPS samples with research asleep 5 min. The backfill cell's time isn't in the published results (BACKFILL.md and the CSVs have none): needs the Lab's own run times.
 
 `You are Haiku 2: do every task assigned to you in TODO.md, following CLAUDE.md.`
 
