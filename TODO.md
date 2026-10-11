@@ -42,9 +42,7 @@ The broker research (research/owner/) finds a near-tie on published costs: **do 
 
 The research tools of Phase 3 are built and ran their first full passes on the Lab (2026-10-01/02): no tuned version, no confirmed formation. On 2026-10-02 the owner lowered the evolver's bar to +0.10R a trade and approved better formation testing and safe research improvements; the cloud session built them (History) and merged them into `main`, and the Lab runs them by itself: the evolver searches every family again, the Formationer re-tests its edges with the cost-aware stop, the bar check writes results/DATA.md. Their results are read (History, 2026-10-05): nothing passed; the Manager's routine now reads the Lab's results every run (MANAGER.md). Checks on the running Lab are small Haiku tasks (`ssh vps1`). `data/` stays on the VPS; what a cloud task needs comes as a summary in `results/` (GITHUB.md §5).
 
-### Haiku 1 · STOPPED
-
-Status: T-96 checked on the PC and the VPS except the back-off, which needs the PC load task (For you → Finish the VPS). T-93 and T-94 are done (History). Stopped 2026-10-11 13:42 UTC.
+### Haiku 1
 
 `You are Haiku 1: do every task assigned to you in TODO.md, following CLAUDE.md.`
 
@@ -52,20 +50,22 @@ Status: T-96 checked on the PC and the VPS except the back-off, which needs the 
 
 Read the results on `main` (`git pull`): the VPS Lab publishes them every 15 minutes. What you can't see there, ask for an ops file (`control/ops/<id>.yaml`, docs/VPS.md → Checks from the cloud) or check on the VPS (`ssh vps1`, repo in /opt/tradelab/TradeLab, read only: `docker compose ps`, `docker compose logs --tail 50 <service>`).
 
-#### Check the PC helper takes and returns tasks (T-96)
-Switched on 2026-10-11 (state.json showed link ok and 6 running tasks at 12:27 UTC). Check on the PC: `docker compose logs --tail 30 helper` shows no link error; `docker compose exec helper tradelab research full` prints a mode, its cores and "link ok"; while VPS research is ON, `data/helper/state.json` lists running tasks within ~5 minutes and the panel's Cores card shows "PC 1" … cores; on the VPS (`ssh vps1`, read only) `data/research/status.json` has `helper.online: true`, `cores_pc` > 0 and, after a few tasks ended, `rates_pc`; `results/LAB.md`'s research queue says "with the PC, … VPS only". Back-off (only once the PC load task exists, For you → Finish the VPS; until then report it as not checked): while the owner works on the PC (or a minute of something heavy), `state.json` shows mode `backoff`. Passing: all of these; report what failed. **Files:** none. Small.
+#### Check the PC helper and the VPS rest numbers (T-105)
+Owner, 2026-10-11: one task from the two stopped ones, T-96 and T-104. The PC "after" samples of T-104 are done (docs/VPS.md → At rest, 14:16–14:27 UTC; the panel's browser state was not checked).
 
+- **PC helper:** on the PC, `docker compose logs --tail 30 helper` shows no link error; `docker compose exec helper tradelab research full` prints a mode, its cores and "link ok"; while VPS research is ON, `data/helper/state.json` lists running tasks within ~5 minutes and the panel's Cores card shows "PC 1" … cores; on the VPS (`ssh vps1`, read only) `data/research/status.json` has `helper.online: true`, `cores_pc` > 0 and, after a few tasks ended, `rates_pc`; `results/LAB.md`'s research queue says "with the PC, … VPS only". Back-off (only once the PC load task exists, For you → Finish the VPS; until then report it as not checked): while the owner works on the PC, `state.json` shows mode `backoff`.
+- **VPS rest settings:** check `trader status` first (if ssh is denied, an ops file `kind: trader_status`; the last answer, 14:21 UTC on 2026-10-11, said TRADING with 0 positions, but check again). Then `docker compose up -d db` on the VPS (`ssh vps1`, repo /opt/tradelab/TradeLab; the db restarts for a few seconds), then `docker compose ps` and the analyzer and lab-sync logs for a connection error. Then, with research asleep for 5 minutes (the panel's "Pause VPS research", or `tradelab research off --for 5m` on the VPS), take 12 `docker stats --no-stream` samples 30 s apart on the VPS and fill the VPS "after" columns of the table in docs/VPS.md → At rest.
+- **Backfill cell time:** the same cell before and after the idle exit, within 5%. The published results don't carry cell times: take them from the Lab's own run times, or say it can't be measured.
 
-### Haiku 2 · STOPPED
+Passing: the PC checks and the back-off (or "not checked"); the db up with no restart loop and no connection error; the VPS "after" columns filled, db memory no higher than its 34 MiB before; the backfill number, or "not measurable". Report the before / after in the History line. If a VPS action is denied again, say so and stop there; don't route around it. **Files:** docs/VPS.md. Small.
 
-Status: T-104 stopped 14:28 UTC. Done: Trader checked (ops answer: TRADING, 0 positions, bundle applied); PC "after" samples taken (docs/VPS.md). Left: `docker compose up -d db` on the VPS (the auto-mode classifier denied the ssh action), then the VPS samples with research asleep 5 min. The backfill cell's time isn't in the published results (BACKFILL.md and the CSVs have none): needs the Lab's own run times.
+### Haiku 2
 
 `You are Haiku 2: do every task assigned to you in TODO.md, following CLAUDE.md.`
 
 **Suggested model:** Haiku: running, reporting and simple tasks; hand the searches and reads to a Haiku subagent (CLAUDE.md Rules of work 13).
 
-#### Apply the rest settings on the VPS and take the "after" numbers (T-104)
-T-99 and T-101 reached `main` (2026-10-11): the research workers end after 2 idle minutes, the analyzer sleeps to its next slot, hidden panel tabs stop polling, postgres gets smaller buffers (docker-compose.yml `db: command`). The code reaches the Lab by itself; the db setting needs `docker compose up -d db` on the VPS (`ssh vps1`, repo in /opt/tradelab/TradeLab; the db restarts for a few seconds: do it when `trader status` shows no problem, then check `docker compose ps` and the analyzer / lab-sync logs for a connection error). Then, with research asleep for 5 minutes (or its queue empty), take 12 `docker stats --no-stream` samples 30 s apart on the VPS and fill the "after" columns of the table in docs/VPS.md → At rest (research's memory should fall to the coordinator's alone). On the PC: the same with the panel closed in the browser for 5 minutes (dashboard CPU about 0%). Passing: the table filled, db memory no higher than before, no restart loop; report the before / after in the History line. One more number: a backfill cell's time (results/BACKFILL.md, same cell before and after the idle exit) is within 5%. **Files:** docs/VPS.md. Small.
+No task now: the two stopped tasks were combined into T-105, in Haiku 1.
 
 ### Opus 1
 
