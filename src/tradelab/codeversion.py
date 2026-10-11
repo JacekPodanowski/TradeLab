@@ -6,7 +6,9 @@ the mounted repo in editable mode. A changed `pyproject.toml` needs a new image 
 code it has and lab-sync raises `LAB_REBUILD` once. Off with `git.reload_code: false` in control/bot.yaml.
 
 Each worker records the commit it started on in data/lab/code/<name>.json; lab-sync writes them to
-results/LAB.md, so a cloud session sees which commit every Lab worker runs.
+results/LAB.md, so a cloud session sees which commit every Lab worker runs. A worker started on the known-good code
+(TRADELAB_CODE_PIN, set by its entrypoint while main's code crash-loops: rollback.py) records that commit, marked
+pinned, and never exits for new code: the VPS's watchdog restarts it on main once main's code changes.
 """
 from __future__ import annotations
 
@@ -62,13 +64,13 @@ class CodeWatch:
         self.start = fingerprint(self.root)
         self.checked = time.monotonic()
         self.told_deps = False
+        self.pin = os.environ.get("TRADELAB_CODE_PIN", "").strip()[:7]
         if data is not None and self.start["commit"]:
             d = _dir(data)
+            rec = {"commit": self.pin or code_commit(self.root), "since": datetime.now(UTC).isoformat(timespec="seconds")}
             try:
                 d.mkdir(parents=True, exist_ok=True)
-                (d / f"{name}.json").write_text(json.dumps({"commit": code_commit(self.root),
-                                                            "since": datetime.now(UTC).isoformat(timespec="seconds")}),
-                                                encoding="utf-8")
+                (d / f"{name}.json").write_text(json.dumps({**rec, "pinned": True} if self.pin else rec), encoding="utf-8")
             except OSError as e:
                 log.warning("code version of %s not recorded: %s", name, e)
 
@@ -76,7 +78,7 @@ class CodeWatch:
         if not force and time.monotonic() - self.checked < self.every_s:
             return None                       # rate limit first: the config read below is a file read (T-99, T-101)
         from .gitsync import config
-        if not self.start["src"] or not config(self.root)["reload_code"]:
+        if self.pin or not self.start["src"] or not config(self.root)["reload_code"]:
             return None
         self.checked = time.monotonic()
         now = fingerprint(self.root)
@@ -115,7 +117,8 @@ def lab_md(root: Path, data: Path, git_cfg: dict, last_error: str = "", now: dat
     for name in WORKERS:
         try:
             r = json.loads((_dir(data) / f"{name}.json").read_text(encoding="utf-8"))
-            mark = "" if r.get("commit") == head else " (older: restarts by itself)" if git_cfg.get("reload_code") else " (older: restart it)"
+            mark = (" (pinned: main's code crash-looped, results/ROLLBACK.md)" if r.get("pinned") else
+                    "" if r.get("commit") == head else " (older: restarts by itself)" if git_cfg.get("reload_code") else " (older: restart it)")
             running.append(f"{name} {r.get('commit')}{mark}")
         except (OSError, ValueError):
             running.append(f"{name} not started yet")

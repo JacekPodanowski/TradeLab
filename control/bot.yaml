@@ -48,6 +48,7 @@ git:                            # the Lab <-> GitHub link (docs/GITHUB.md). Off 
   publish_paths: [results, Z_Communication, formations, strategies, control/portfolio.yaml, research/inbox, knowledge, control/jobs, research/archive_watch.json, research/intake.jsonl]   # control/jobs: the candidates' auto jobs; the two research files: the auto-archive's and the import's records
   publish_every_min: 15
   pull_every_min: 5
+  fast_every_s: 60              # the minute loop: main's control/ and results/ changes in, ops answers out (gitsync.fast; 0 = off)
 
 
 # The Manager's cadence, model and limits: control/agents.yaml (docs/AI_TEAM.md)

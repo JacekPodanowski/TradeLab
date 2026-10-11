@@ -2,12 +2,12 @@
 results/ERRORS.md (src/tradelab/errorlog.py) and results/VPS.md (src/tradelab/vpsinfo.py: one look at the VPS).
 
 A cloud agent writes `control/ops/<id>.yaml` (`tradelab ops ask`; the host kinds run here: logs, compose_ps, stats, restart,
-git_status, env_keys; the other kinds run inside the research service). Cron runs this every 2 minutes on the VPS, as root, in the repo:
+git_status, env_keys, auth_status, rebuild, deployed; the other kinds run inside the research service). Cron runs this every minute on the VPS, as root, in the repo:
 
-    */2 * * * * cd /opt/tradelab/TradeLab && python3 scripts/lab_ops.py >/dev/null 2>&1
+    * * * * * cd /opt/tradelab/TradeLab && python3 scripts/lab_ops.py >/dev/null 2>&1
 
-It runs a waiting file once per content and writes results/ops/<id>.md, which the Lab publishes with the other
-results. Only when .env says LAB_MODE=vps. Standard library only (ops.py is loaded by its path).
+It runs a waiting file once per content and writes results/ops/<id>.md, which lab-sync publishes within a
+minute (gitsync.fast). Only when .env says LAB_MODE=vps. Standard library only (ops.py is loaded by its path).
 """
 from __future__ import annotations
 
@@ -99,7 +99,6 @@ def run() -> int:
     except Exception as e:                             # never lets the snapshot stop the ops files
         print(f"VPS.md not written: {type(e).__name__}: {e}")
     return 0
-
 
 
 if __name__ == "__main__":

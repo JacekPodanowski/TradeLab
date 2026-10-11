@@ -11,12 +11,15 @@ stopped. Each restart is a line in data/lab_watchdog.log.
     .venv\\Scripts\\python scripts/lab_watchdog.py              the scheduled run
     .venv\\Scripts\\python scripts/lab_watchdog.py --dry-run    say what it would restart
 
-Every run also writes data/lab/containers.json (each service's state and restart count): results/HEALTH.md shows it
-(docs/VPS.md, phase 4: the cloud sees the VPS's containers without a Local agent).
+Every run also writes data/lab/containers.json (each service's state, restart count and health): results/HEALTH.md
+shows it (docs/VPS.md, phase 4: the cloud sees the VPS's containers without a Local agent). Then it looks for bad
+code (T-109, src/tradelab/rollback.py): a Lab service crash-looping on new code puts the Lab on the known-good
+commit until main is fixed (results/ROLLBACK.md); only on the VPS (LAB_MODE=vps).
 """
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import json
 import subprocess
 import sys
@@ -64,34 +67,87 @@ def rows(compose: list[str]) -> list[dict] | None:
 
 def restart_counts(ids: list[str]) -> dict[str, int]:
     """{container id (12 chars): RestartCount} from `docker inspect`; {} when it fails."""
+    return {cid: n for cid, (n, _) in inspect(ids).items()}
+
+
+def inspect(ids: list[str]) -> dict[str, tuple[int, str]]:
+    """{container id (12 chars): (RestartCount, health: healthy | unhealthy | starting | '')}; {} when it fails."""
     if not ids:
         return {}
-    p = run(["docker", "inspect", "--format", "{{.Id}} {{.RestartCount}}", *ids])
+    p = run(["docker", "inspect", "--format", "{{.Id}} {{.RestartCount}} {{if .State.Health}}{{.State.Health.Status}}{{end}}", *ids])
     out = {}
     for ln in p.stdout.splitlines() if p.returncode == 0 else []:
-        cid, _, n = ln.partition(" ")
+        cid, n, health = (ln.split(" ", 2) + ["", ""])[:3]
         if n.strip().isdigit():
-            out[cid[:12]] = int(n)
+            out[cid[:12]] = (int(n), health.strip())
     return out
 
 
-def snapshot(rs: list[dict], counts: dict[str, int]) -> dict:
-    """{service: {state, status, exit_code, restarts}}: the containers as the cloud sees them in HEALTH.md."""
-    return {r["Service"]: {"state": r.get("State"), "status": r.get("Status"), "exit_code": int(r.get("ExitCode") or 0),
-                           "restarts": counts.get(str(r.get("ID") or "")[:12])} for r in rs if r.get("Service")}
+def snapshot(rs: list[dict], counts: dict) -> dict:
+    """{service: {state, status, exit_code, restarts, health}}: the containers as the cloud sees them in HEALTH.md.
+    `counts`: {id: RestartCount} or {id: (RestartCount, health)}."""
+    out = {}
+    for r in rs:
+        if r.get("Service"):
+            c = counts.get(str(r.get("ID") or "")[:12])
+            n, health = c if isinstance(c, tuple) else (c, "")
+            out[r["Service"]] = {"state": r.get("State"), "status": r.get("Status"), "exit_code": int(r.get("ExitCode") or 0),
+                                 "restarts": n, "health": health}
+    return out
 
 
-def write_snapshot(rs: list[dict]) -> None:
+def write_snapshot(rs: list[dict]) -> dict:
+    """Write data/lab/containers.json; returns its services ({} when it failed)."""
     out = ROOT / "data" / "lab" / "containers.json"
     try:
         out.parent.mkdir(parents=True, exist_ok=True)
         doc = {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-               "services": snapshot(rs, restart_counts([str(r.get("ID")) for r in rs if r.get("ID")]))}
+               "services": snapshot(rs, inspect([str(r.get("ID")) for r in rs if r.get("ID")]))}
         tmp = out.with_suffix(".tmp")
         tmp.write_text(json.dumps(doc, indent=1), encoding="utf-8")
         tmp.replace(out)
+        return doc["services"]
     except Exception as e:                                       # noqa: BLE001  the snapshot never stops the restart job
         log(f"snapshot failed: {e}")
+        return {}
+
+
+def load(name: str, file: str):
+    """A standard-library-only module of the package, by its path (the host has no package installed)."""
+    spec = importlib.util.spec_from_file_location(name, ROOT / "src" / "tradelab" / file)
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[name] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def lab_mode() -> str:
+    try:
+        for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+            if line.startswith("LAB_MODE="):
+                return line.split("=", 1)[1].strip().strip("'\"").lower()
+    except OSError:
+        pass
+    return ""
+
+
+def rollback(services: dict, compose: list[str]) -> None:
+    """The way back from bad code (src/tradelab/rollback.py): one sample, one decision, a line when it acts."""
+    if lab_mode() != "vps" or not services:
+        return
+    try:
+        rb = load("tradelab_rollback", "rollback.py")
+        redact = load("tradelab_ops", "ops.py").redact
+
+        def docker(cmd: list[str]) -> tuple[int, str]:
+            p = run([*compose, *cmd[2:]] if cmd[:2] == ["docker", "compose"] else cmd, timeout=600)
+            return p.returncode, (p.stdout or "") + (p.stderr or "")
+        action, why = rb.Rollback(ROOT, docker, redact).tick(services)
+        if action != "none":
+            print(f"rollback: {action}: {why}")
+            log(f"rollback: {action}: {why}")
+    except Exception as e:                                       # noqa: BLE001  never stops the restart job
+        log(f"rollback check failed: {type(e).__name__}: {e}")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -103,7 +159,9 @@ def main(argv: list[str] | None = None) -> int:
         if rs is None:
             print(f"{name}: docker unavailable (paused or stopped): nothing to do")
             continue
-        write_snapshot(rs)
+        services = write_snapshot(rs)
+        if not a.dry_run:
+            rollback(services, compose)
         for svc in crashed(rs):
             if a.dry_run:
                 print(f"{name}: would start {svc}")

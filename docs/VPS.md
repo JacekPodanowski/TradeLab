@@ -134,7 +134,7 @@ is the owner's (it needs the PC, the VPS and `.env`); nothing here reads or prin
    ```
    7 * * * *   cd /opt/tradelab/TradeLab && python3 scripts/trader_autodeploy.py >/dev/null 2>&1
    */5 * * * * cd /opt/tradelab/TradeLab && python3 scripts/lab_watchdog.py >/dev/null 2>&1
-   */2 * * * * cd /opt/tradelab/TradeLab && python3 scripts/lab_ops.py >/dev/null 2>&1
+   * * * * *   cd /opt/tradelab/TradeLab && python3 scripts/lab_ops.py >/dev/null 2>&1
    ```
 
    The Lab itself pulls `main` and restarts on new code by itself (`git.pull` in control/bot.yaml), as on the PC.
@@ -298,7 +298,7 @@ before the change, started 2026-10-10 19:17), then 12 samples with research asle
 
 A cloud agent needs no PC to look at the VPS. It writes **`control/ops/<id>.yaml`** to `main` (flat `key: value` lines,
 `src/tradelab/ops.py`), the VPS Lab runs it **once per file content** (edit the file to run it again), and the answer
-is in **`results/ops/<id>.md`** within about 15 minutes (the Lab publishes results every `publish_every_min`). Never
+is in **`results/ops/<id>.md`** within about 2-3 minutes (the fast loop below). Never
 arbitrary shell: the kinds are fixed, every argument is validated, no command goes through a shell, and a file that
 breaks a rule gets a `refused` answer saying why.
 
@@ -318,22 +318,30 @@ breaks a rule gets a `refused` answer saying why.
 | `env_keys` | none | the key names in `.env` and `.env.vps`, each `set` or `empty`: never a value |
 | `bundle` | none | the Lab's settings bundle hash against the one the Trader applied (and any pending) |
 | `auth_status` | none | one line per outside login, `works` / `NOT working` / `unknown` and when it runs out, never a value, a length or a first character: the Trader's broker connection (lab-sync's status and the cTrader key's expiry), OpenCode for the harvester (`OPENCODE_AUTH` set, no login failure in its last 300 log lines, its last finished topic), the git push key (one read-only GitHub call: accepted, push access, the expiry GitHub reports), Tailscale (`tailscale status`: running, node-key expiry) |
+| `deployed` | `commit: 1a2b3c4` (a commit hash on `main`) | does every Lab service (lab-sync, research, analyzer, lab-api) and the Trader run that commit or newer: a service counts when the last change to its code at that commit (src/, pyproject.toml; the Trader's: also config/, Dockerfile) is in the commit it runs (`data/lab/code/<service>.json`; the Trader's image label), so a docs-only commit is deployed at once. The answer waits up to 15 minutes for a Lab service still pulling or restarting; then OK, or `behind` with each late service and why: the checkout hasn't pulled it, it is restarting, it needs a `rebuild` (pyproject.toml changed), it runs the known-good code (a rollback), the Trader waits for its next autodeploy slot (and the autodeploy's last log line). The Trader never holds the answer |
 | `rebuild` | `service: research` (research, analyzer, lab-sync, lab-api, harvester) | `docker compose up -d --build <service>` when the service's image was built before the last commit to `Dockerfile`, `pyproject.toml` or `requirements.txt`; otherwise refused with "nothing to rebuild" and the two times. At most once an hour per service (`data/ops/rebuilds.json`); `trader` and `db` are refused ("ask the owner"). The answer has the build's last 30 lines and the service's state after |
 
 The container kinds (pytest, research_status, trader_status, du, research_sleep, research_wake, bundle) run in the
-`research` service (a thread of its own); the host kinds (logs, compose_ps, stats, restart, git_status, env_keys, auth_status, rebuild)
-need Docker, git or the host's `.env`, so cron runs them: add `*/2 * * * * cd /opt/tradelab/TradeLab && python3
-scripts/lab_ops.py >/dev/null 2>&1` to the VPS crontab (move, step 6). Only `LAB_MODE=vps` runs ops files. An answer
+`research` service (a thread of its own); the host kinds (logs, compose_ps, stats, restart, git_status, env_keys, auth_status, rebuild, deployed)
+need Docker, git or the host's `.env`, so cron runs them: add `* * * * * cd /opt/tradelab/TradeLab && python3
+scripts/lab_ops.py >/dev/null 2>&1` to the VPS crontab (move, step 6; every minute since T-109, a lock keeps runs from overlapping). Only `LAB_MODE=vps` runs ops files. An answer
 keeps the last 300 lines, hides values after words like token, secret, password, and hides the account number and
 money amounts (account, login, equity, balance, margin, profit: CLAUDE.md → Never).
 
 **`results/ERRORS.md`** (T-110): every error and traceback of every service over the last 24 h from `docker compose logs`,
 grouped by their text with times, numbers, ids and paths stripped (service, count, first and last seen, one example: a
 traceback's last 15 lines), newest last seen first, at most 30 groups, "none in 24h" when clean. `scripts/lab_ops.py`
-(cron, every 2 minutes, with a lock so a long `rebuild` is not started twice) rewrites it when older than 10 minutes and
+(cron, every minute, with a lock so a long `rebuild` is not started twice) rewrites it when older than 10 minutes and
 the Lab publishes it with `results/`. Masked before grouping: the values of the keys in `.env` / `.env.vps` (compared in
 memory, never written), `token=` / `password:` style values, bearer strings and token-looking strings
 (`src/tradelab/errorlog.py`).
+
+**The fast loop** (T-109, `gitsync.fast`): every minute lab-sync fetches `main`; when everything new there is under
+`control/` or `results/` (an ops file, a job, a setting, `ops clean`) it brings it in at once, and a new answer in
+`results/ops/` (or `results/ROLLBACK.md`) is committed as `lab: ops <ids>` and pushed at once. New code still waits for
+the normal 5-minute pull; meanwhile an answer goes up aside (a temporary worktree, the checkout untouched). So an
+answer takes: up to a minute to arrive, up to a minute for cron (or the research service) to run it, up to a minute to
+publish: 2-3 minutes. `git.fast_every_s` in control/bot.yaml (0 = off).
 
 ### One look at the VPS: results/VPS.md and `tradelab doctor`
 
@@ -365,13 +373,33 @@ failed (refused is an answer). Each fail names the `ops ask` kind to look closer
 
 **Asking from anywhere:** `tradelab ops ask <kind> [key=value ...] [--note "…"] --wait` validates the request with
 these same rules, writes `control/ops/<kind>-<time>.yaml`, commits only that file, pushes it to `main` and, with
-`--wait`, fetches `main` every minute until `results/ops/<id>.md` answers this content (25 minutes at most), then
+`--wait`, fetches `main` every 20 seconds until `results/ops/<id>.md` answers this content (25 minutes at most), then
 prints it (exit 0 OK, 2 a problem or refused, 3 no answer yet: `tradelab ops show <id>` later). `tradelab ops clean`
 deletes the answered requests and their answers in one commit (`src/tradelab/opsask.py`; how the routines use it:
 CLAUDE.md → Managing the VPS). **`results/HEALTH.md`** gains a `## LAB` block: the disk (data/ against `LAB_DISK_GB`),
 the workers and their limits, and each container's state and restart count (`scripts/lab_watchdog.py` writes
 `data/lab/containers.json` every 5 minutes). Example: `control/ops/gitsync-tests.yaml` with `kind: pytest` and
 `path: tests/unit/test_gitsync.py`.
+
+## A way back from bad code (T-109)
+
+New code reaches the Lab by `main` alone, so a bad push could stop it until someone fixes main. The VPS's watchdog
+(`scripts/lab_watchdog.py`, cron every 5 minutes, outside the containers: a broken lab-sync can't stop it;
+`src/tradelab/rollback.py`) takes a sample of the Lab services each run (state, restart count, health) and:
+- **remembers the known good:** the code commit (the last change to src/ or pyproject.toml) every Lab service ran for
+  15 minutes without a crash (`data/lab/rollback.json`);
+- **rolls back** when, on new code, a Lab service (lab-sync, research, analyzer, lab-api) restarts or exits with an
+  error 3 times within 10 minutes, or fails its healthcheck twice in a row: that commit's `src/` is unpacked into
+  `data/lab/pin/<sha>/src` (`git archive`; git history and the checkout are never touched), `data/lab/pin/active`
+  names it, and the Lab services are recreated. Their entrypoint (`x-lab-entry` in docker-compose.yml, inline so bad
+  code can't break it) puts the pinned `src/` first on `PYTHONPATH` and sets `TRADELAB_CODE_PIN`; they record it
+  (`data/lab/code/`, results/LAB.md: "pinned") and don't restart for new code. **`results/ROLLBACK.md`** (published
+  within a minute) says the bad commit, the service, why and its last 30 log lines (secrets masked);
+- **tries again** once main's code moves past the bad commit: the pin is removed and the services restart on main (a
+  new crash loop rolls back again). Crashing on the known-good code too means it isn't the code: the pin is removed
+  and that commit is not rolled back again.
+Never the Trader (its image and bundle have their own checks), never db or the harvester; no known-good commit yet
+means nothing to go back to. `ops ask deployed` names a pinned service as behind, with the reason.
 
 ## The emergency Trader on the PC (manual only)
 

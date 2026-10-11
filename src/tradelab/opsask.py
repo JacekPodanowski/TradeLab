@@ -7,6 +7,7 @@ after the VPS Lab through git alone:
     tradelab ops ask logs service=research lines=80 --wait
     tradelab ops ask restart service=analyzer --wait    # at most once an hour; never the Trader with positions
     tradelab ops ask research_sleep for=2h reason="disk almost full" --wait
+    tradelab ops ask deployed commit=1a2b3c4 --wait    # does every Lab service (and the Trader) run my push yet?
 
 `ask` validates the request here (the same rules the VPS applies), writes `control/ops/<id>.yaml`, commits only
 that file and pushes it to `main` (rebasing on a moved `main`, a few tries); with `--wait` it fetches `main` every
@@ -25,7 +26,7 @@ from pathlib import Path
 from . import ops
 
 UTC = timezone.utc
-POLL_S = 60
+POLL_S = 20                      # the VPS answers within 2-3 minutes (gitsync.fast, T-109)
 WAIT_MAX_S = 25 * 60
 PUSH_TRIES = 4
 
@@ -118,7 +119,7 @@ def ask(root: Path, kind: str, pairs: list[str], note: str | None = None, wait: 
     digest = ops.sha(text)
     commit = push(root, [rel], f"ops: ask {kind} {' '.join(pairs)}".strip())
     out(f"asked {rel} @ {digest} (commit {commit}); the VPS answers in {ops.RESULTS_DIR}/{oid}.md "
-        f"({'the research service' if ops.WHERE[kind] == 'container' else 'cron, every 2 min'}, published within ~15 min)")
+        f"({'the research service' if ops.WHERE[kind] == 'container' else 'cron, every minute'}, published within ~3 min)")
     if not wait:
         out(f"later: tradelab ops show {oid}")
         return 0

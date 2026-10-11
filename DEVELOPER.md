@@ -68,7 +68,8 @@ and the Manager ([MANAGER.md](MANAGER.md), 23:00) finds your work on `main`. [CL
     TODO.md's rule on the full suite);
   - a failing test is fixed in this run, never skipped or loosened to pass;
   - when the build runs on the Lab (a new research tool, a service change): after the push, see it there with
-    `tradelab ops ask git_status --wait` (the VPS pulled it) and `logs service=<s> --wait` (no error), or
+    `tradelab ops ask deployed commit=<your sha> --wait` (every Lab service runs it, or who is behind and why) and
+    `logs service=<s> --wait` (no error), or
     `pytest path=tests/... --wait` in the Lab's container (CLAUDE.md → Managing the VPS).
 - **The statistics rules never bend:** every variant counted in the evidence ledger, the 6-month holdout sealed,
   ≥ 100 trades to conclude, no gate loosened. A new gate value goes in `control/evidence.yaml` inside its bounds

@@ -22,13 +22,18 @@ list built from validated values, run without a shell.
     kind: auth_status                                         does each outside login of the VPS work (never a value)
     kind: rebuild         service: research                  `docker compose up -d --build` of a Lab service whose image
                                                               is out of date; once an hour each; never the Trader or db
+    kind: deployed        commit: 1a2b3c4                    does every Lab service (and the Trader) run that commit or
+                                                              newer; waits up to DEPLOY_WAIT_S for the Lab, else says
+                                                              which service is behind and why
     note: free text for whoever reads the answer (optional)
 
 Two runners share this module, each with its own state file so they never write the same one:
 - `container` kinds (pytest, research_status, trader_status, du, research_sleep, research_wake, bundle) run in the
   research service (research/worker.py), in a thread; `pytest` waits while research is asleep.
-- `host` kinds (logs, compose_ps, stats, restart, git_status, env_keys, auth_status, rebuild) need Docker, git or the host's .env, so
-  `scripts/lab_ops.py` runs them from the VPS's cron.
+- `host` kinds (logs, compose_ps, stats, restart, git_status, env_keys, auth_status, rebuild, deployed) need Docker, git or
+  the host's .env, so `scripts/lab_ops.py` runs them from the VPS's cron (every minute).
+A kind may hold its answer (`deployed` while a Lab service is still restarting on the new code): the file stays
+pending and is looked at again by the next run, at most DEPLOY_WAIT_S from the first look.
 Only the VPS (LAB_MODE=vps) runs ops files: the PC's Lab never writes results. `tradelab ops ask <kind> --wait`
 (opsask.py) writes one, pushes it and prints its answer: the cloud routines' way to look after the VPS (CLAUDE.md →
 Managing the VPS).
@@ -57,15 +62,15 @@ MAX_BYTES = 40_000
 MAX_LOG_LINES = 500
 TIMEOUT_S = {"pytest": 1800, "research_status": 120, "trader_status": 120, "logs": 120, "du": 600, "compose_ps": 120,
              "stats": 120, "restart": 300, "research_sleep": 120, "research_wake": 120, "git_status": 120,
-             "env_keys": 30, "bundle": 300, "auth_status": 180, "rebuild": 1800}
+             "env_keys": 30, "bundle": 300, "auth_status": 180, "rebuild": 1800, "deployed": 120}
 WHERE = {"pytest": "container", "research_status": "container", "trader_status": "container", "du": "container",
          "research_sleep": "container", "research_wake": "container", "bundle": "container",
          "logs": "host", "compose_ps": "host", "stats": "host", "restart": "host", "git_status": "host",
-         "env_keys": "host", "auth_status": "host", "rebuild": "host"}
+         "env_keys": "host", "auth_status": "host", "rebuild": "host", "deployed": "host"}
 # the keys each kind takes: required, optional (`note` is always optional)
 KEYS = {"pytest": ({"path"}, set()), "logs": ({"service", "lines"}, set()), "restart": ({"service"}, set()),
         "research_sleep": ({"for", "reason"}, set()), "research_wake": (set(), {"reason"}),
-        "rebuild": ({"service"}, set())}
+        "rebuild": ({"service"}, set()), "deployed": ({"commit"}, set())}
 HEAVY = {"pytest"}               # wait while research is asleep (Sleep / meditation stop the heavy work)
 RESTARTABLE = ("analyzer", "autoheal", "db", "harvester", "lab-api", "lab-sync", "research", "trader")
 RESTART_EVERY_S = 3600           # one restart of a service an hour at most
@@ -73,7 +78,10 @@ REBUILDABLE = ("research", "analyzer", "lab-sync", "lab-api", "harvester")   # n
 REBUILD_EVERY_S = 3600
 BUILD_INPUTS = ("Dockerfile", "pyproject.toml", "requirements.txt")           # an image is out of date when one changed after it was built
 BUILD_TAIL = 30
-TRADER_FRESH_S = 300             # the Trader's status (data/lab/traders.json) older than this: can't see its positions
+LAB_SERVICES = ("lab-sync", "research", "analyzer", "lab-api")   # the services that run main's src/ (codeversion.py)
+DEPLOY_WAIT_S = 900              # `deployed` holds its answer this long for a Lab service still restarting
+COMMIT_RE = re.compile(r"^[0-9a-f]{4,40}$")
+TRADER_FRESH_S = 300            # the Trader's status (data/lab/traders.json) older than this: can't see its positions
 SLEEP_MAX_H = 24                 # research_sleep: 1 minute to 24 h
 DURATION_RE = re.compile(r"^(\d{1,4})\s*(m|min|h)$")
 ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,80}$")
@@ -179,6 +187,10 @@ def validate(spec: dict[str, str], root: Path) -> tuple[str, list[str]]:
         if service not in ok:
             raise OpsError(f"service must be one of {', '.join(ok)}")
         return kind, ["docker", "compose", "up", "-d", "--build", service]
+    if kind == "deployed":
+        if not COMMIT_RE.match(spec["commit"].lower()):
+            raise OpsError("commit must be a commit hash (4-40 hex characters)")
+        return kind, []
     if kind in ("research_wake", "git_status", "env_keys", "bundle", "auth_status"):
         return kind, []
     return kind, ["docker", "compose", "ps", "-a"]
@@ -527,6 +539,120 @@ def rebuild(root: Path, data: Path, spec: dict, run, now: float | None = None) -
     return code == 0, f"exit {code}", f"{why}\n\nthe build's last {BUILD_TAIL} lines:\n{built}\n\nthe service now:\n{state.strip()}"
 
 
+def _is_ancestor(root: Path, older: str, newer: str) -> bool:
+    """`older` is `newer` or one of its ancestors (both known to the checkout)."""
+    if not older or not newer:
+        return False
+    p = subprocess.run(["git", "-c", "safe.directory=*", "-C", str(root), "merge-base", "--is-ancestor", older, newer],
+                       capture_output=True, text=True, timeout=60)
+    return p.returncode == 0
+
+
+def _compose_rows(run) -> dict[str, str]:
+    """{service: state} of `docker compose ps -a` (both of compose's JSON forms)."""
+    code, out = run(["docker", "compose", "ps", "-a", "--format", "json"])
+    text = out.strip() if code == 0 else ""
+    try:
+        rows = json.loads(text) if text.startswith("[") else [json.loads(ln) for ln in text.splitlines() if ln.strip().startswith("{")]
+    except ValueError:
+        rows = []
+    return {r.get("Service"): r.get("State") for r in rows if isinstance(r, dict) and r.get("Service")}
+
+
+def _autodeploy_hours(root: Path) -> tuple[int, ...]:
+    """scripts/trader_autodeploy.py's HOURS_UTC, read from the file (one list, no copy here)."""
+    try:
+        m = re.search(r"^HOURS_UTC\s*=\s*\(([\d,\s]+)\)", (Path(root) / "scripts" / "trader_autodeploy.py").read_text(encoding="utf-8"), re.M)
+        return tuple(int(h) for h in m.group(1).replace(" ", "").split(",") if h) if m else ()
+    except OSError:
+        return ()
+
+
+def _next_slot(hours: tuple[int, ...], now: datetime) -> str:
+    from datetime import timedelta
+    for d in range(2):
+        for h in sorted(hours):
+            t = (now + timedelta(days=d)).replace(hour=h, minute=7, second=0, microsecond=0)
+            if t > now:
+                return f"{t:%H:%M} UTC"
+    return "its next hourly slot"
+
+
+def deployed(root: Path, data: Path, spec: dict, run, waited_s: float = 0, now: datetime | None = None) -> tuple[bool | None, str]:
+    """(ok, text) of `deployed commit=<sha>`; ok None = hold the answer (a Lab service is still behind and less than
+    DEPLOY_WAIT_S passed since the first look). A service runs the commit "or newer" when the last change to its code
+    at that commit (src/ and pyproject.toml for the Lab; src/, config/, Dockerfile, pyproject.toml for the Trader)
+    is in the commit it runs, so a docs-only commit counts as deployed everywhere."""
+    now = now or datetime.now(UTC)
+    root, data = Path(root), Path(data)
+    _git(root, "fetch", "-q", "origin", "main")
+    want = spec["commit"].lower()
+    target = _git(root, "rev-parse", "--verify", "--quiet", f"{want}^{{commit}}")
+    if not COMMIT_RE.match(target):
+        if waited_s < DEPLOY_WAIT_S:
+            return None, ""
+        return False, f"commit {want} is unknown on the VPS (not pushed to main?)"
+    if not _is_ancestor(root, target, "origin/main"):
+        return False, f"commit {want} is not on main"
+    lab_code = _git(root, "log", "-1", "--format=%H", target, "--", "src", "pyproject.toml")
+    trader_code = _git(root, "log", "-1", "--format=%H", target, "--", "src", "config", "Dockerfile", "pyproject.toml")
+    pulled = _is_ancestor(root, target, "HEAD")
+    states = _compose_rows(run)
+    try:
+        pin = json.loads((data / "lab" / "rollback.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        pin = {}
+    lines, behind, ok = [f"commit {target[:12]}: the Lab's code at it {lab_code[:7] or '-'}, the Trader's {trader_code[:7] or '-'}",
+                         f"VPS checkout: {'has it' if pulled else 'has NOT pulled it yet (lab-sync pulls main every 5 min; `ops ask git_status` if it stays)'}"], [], True
+    for svc in LAB_SERVICES:
+        if svc not in states:
+            continue
+        try:
+            rec = json.loads((data / "lab" / "code" / f"{svc}.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            rec = {}
+        runs = str(rec.get("commit") or "")
+        if states[svc] != "running":
+            why = f"not running ({states[svc]})"
+            if states[svc] == "restarting":
+                behind.append(svc)
+        elif _is_ancestor(root, lab_code, runs):
+            lines.append(f"- {svc}: runs {runs} since {rec.get('since')}: deployed")
+            continue
+        elif rec.get("pinned") or (pin.get("active") and pin.get("known_good", "")[:7] == runs[:7]):
+            why = (f"runs the known-good code {runs} since main's {str(pin.get('bad') or '?')[:7]} crash-looped "
+                   "(results/ROLLBACK.md); main's next code change is tried again")
+        elif not runs:
+            why = "has not recorded its code yet (data/lab/code/)"
+            behind.append(svc)
+        elif not pulled:
+            why = f"runs {runs}; waits for the checkout's pull"
+            behind.append(svc)
+        elif _git(root, "diff", "--name-only", runs, lab_code, "--", "pyproject.toml"):
+            why = f"runs {runs}; pyproject.toml changed since: it needs `ops ask rebuild service={svc}`"
+        else:
+            why = f"runs {runs} since {rec.get('since')}; it restarts on new code within a minute or two (after its current step)"
+            behind.append(svc)
+        ok = False
+        lines.append(f"- {svc}: BEHIND: {why}")
+    if "trader" in states:
+        code, label = run(["docker", "inspect", "-f", '{{index .Config.Labels "tradelab.commit"}}', "tradelab-trader"])
+        label = label.strip() if code == 0 and re.fullmatch(r"[0-9a-f]{7,40}", label.strip()) else ""
+        if _is_ancestor(root, trader_code, label):
+            lines.append(f"- trader: image of main {label[:7]}: deployed")
+        else:
+            try:
+                last = (data / "trader_autodeploy.log").read_text(encoding="utf-8").strip().splitlines()[-1]
+            except (OSError, IndexError):
+                last = "no autodeploy log yet"
+            ok = False
+            lines.append(f"- trader: BEHIND: its image is of {label[:7] or 'an unlabelled build'}; scripts/trader_autodeploy.py "
+                         f"rebuilds it when idle, next at {_next_slot(_autodeploy_hours(root), now)} (last: {last})")
+    if behind and waited_s < DEPLOY_WAIT_S:
+        return None, ""
+    return ok, "\n".join(lines)
+
+
 # ---------------- state: one file per runner ----------------
 def state_path(data: Path, where: str) -> Path:
     return Path(data) / "ops" / f"state-{where}.json"
@@ -601,8 +727,9 @@ def tail(text: str) -> tuple[str, bool]:
     return text, cut
 
 
-def execute(root: Path, oid: str, text: str) -> dict:
-    """Run one ops file: {ok, status, seconds, output, kind, spec}. Never raises."""
+def execute(root: Path, oid: str, text: str, waited_s: float = 0) -> dict:
+    """Run one ops file: {ok, status, seconds, output, kind, spec}, or {hold: True} when the kind holds its answer
+    (`waited_s`: since the first look at this content). Never raises."""
     t0 = time.time()
     spec: dict = {}
     try:
@@ -630,6 +757,9 @@ def execute(root: Path, oid: str, text: str) -> dict:
             return done(ok, out, status)
         if kind == "auth_status":
             return done(*auth_status(root, data, run))
+        if kind == "deployed":
+            ok, out = deployed(root, data, spec, run, waited_s)
+            return {"hold": True, "kind": kind, "spec": spec} if ok is None else done(ok, out, "ok" if ok else "behind")
         if kind == "git_status":
             return done(*git_status(root))
         if kind == "env_keys":
@@ -675,7 +805,14 @@ def run_pending(root: Path, data: Path, where: str, asleep: bool = False, limit:
             break
         if asleep and kind_of(text) in HEAVY:
             continue
-        res = execute(root, oid, text)
+        state = read_state(data, where)
+        seen = state.get(oid, {}) if state.get(oid, {}).get("held_sha") == digest else {}
+        first = seen.get("held_since") or datetime.now(UTC).isoformat(timespec="seconds")
+        res = execute(root, oid, text, (datetime.now(UTC) - datetime.fromisoformat(first)).total_seconds())
+        if res.get("hold"):                              # looked at again by the next run (the sha stays unanswered)
+            state[oid] = {**state.get(oid, {}), "held_sha": digest, "held_since": first}
+            write_state(data, where, state)
+            continue
         write_result(root, oid, digest, res)
         state = read_state(data, where)
         state[oid] = {"sha": digest, "ok": res["ok"], "finished_at": datetime.now(UTC).isoformat(timespec="seconds")}

@@ -164,7 +164,7 @@ def test_watchdog_snapshot_has_state_and_restarts():
     w = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(w)
     rows = [{"Service": "research", "ID": "abcdef0123456789", "State": "running", "Status": "Up 2 hours", "ExitCode": 0}]
-    assert w.snapshot(rows, {"abcdef012345": 3}) == {"research": {"state": "running", "status": "Up 2 hours", "exit_code": 0, "restarts": 3}}
+    assert w.snapshot(rows, {"abcdef012345": 3}) == {"research": {"state": "running", "status": "Up 2 hours", "exit_code": 0, "restarts": 3, "health": ""}}
 
 
 def test_the_research_worker_answers_container_ops_on_the_vps(repo, fake, monkeypatch):

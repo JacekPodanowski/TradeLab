@@ -21,6 +21,10 @@ credentials are used (they exist on the PC; the Lab's container has none).
 - stale lock: a crashed or killed git command leaves `.git/index.lock` behind and every later git command (the
   Lab's, every session's) fails (2026-10-09: the Lab could not commit for 3 hours). `clear_stale_lock` removes a
   lock older than LOCK_STALE_S (no git command of ours runs that long) before each git call, and logs it.
+- fast (T-109): every `fast_every_s` (a minute) the VPS fetches main; when everything new there is under FAST_PULL
+  (control/: an ops file, a job, a setting; results/: `ops clean`) it brings it in at once, and an answer in FAST_PUBLISH (results/ops/,
+  results/ROLLBACK.md) is committed (`lab: ops <ids>`) and pushed at once, so `tradelab ops ask --wait` answers in
+  2-3 minutes. New code still waits for the normal pull (pull_every_min); while it waits, the answer goes up aside.
 - LAB_MODE=local (the PC, since the Lab moved to the VPS on 2026-10-10): the VPS's Lab is the one that publishes,
   so the PC's never commits or pushes, whatever control/bot.yaml says (the file is shared through git). Its pull
   becomes `follow`: fetch main, and fast-forward only when nothing local is in the way (no local commits, no
@@ -41,11 +45,14 @@ from typing import Mapping
 log = logging.getLogger("tradelab.git")
 UTC = timezone.utc
 DEFAULTS = {"publish": False, "pull": False, "reload_code": True, "publish_every_min": 60, "pull_every_min": 5,
+            "fast_every_s": 60,
             "publish_paths": ["results", "Z_Communication", "formations", "strategies", "control/portfolio.yaml",
                               "knowledge", "control/jobs", "research/archive_watch.json", "research/intake.jsonl"]}
 LOCK_STALE_S = 300                      # a git lock file older than this belongs to a git command that died
 LOCKS = ("index.lock", "HEAD.lock", "shallow.lock")
 NEVER = ("strategies/_inbox",)          # received strategy files wait for the owner's review: never published by the Lab
+FAST_PULL = ("control", "results")     # main's new commits touching only these come in within a minute (never code)
+FAST_PUBLISH = ("results/ops", "results/ROLLBACK.md")   # answers that go up within a minute
 
 
 class GitError(RuntimeError):
@@ -325,6 +332,46 @@ def pull(root: Path, s: GitSettings | None = None, paths: list[str] | None = Non
     return {"from": before, "to": after, "changed": before != after, "code": code}
 
 
+def fast(root: Path, s: GitSettings | None = None, paths: list[str] | None = None) -> dict:
+    """The minute loop (T-109): bring main in when it only changed FAST_PULL paths, then commit and push any new
+    answer under FAST_PUBLISH. Never brings code in (the normal pull does), never force-pushes. Returns
+    {pulled: bool, held: why main's new commits wait, published: [ids], aside: n}."""
+    s = s or GitSettings.from_env()
+    _on_branch(root, s, "fast")
+    _ok(git(root, s, "fetch", "--quiet", s.remote, s.branch, timeout=120), s, "fetch")
+    up = _upstream(s)
+    out: dict = {"pulled": False, "published": []}
+    if _counts(root, s)[1]:
+        incoming = sorted(f for f in git(root, s, "diff", "--name-only", "-z", f"HEAD...{up}").stdout.split("\0") if f)
+        other = [f for f in incoming if not _under(f, list(FAST_PULL))]
+        if other:
+            out["held"] = f"main changed {', '.join(other[:3])}{' …' if len(other) > 3 else ''}: waits for the normal pull"
+        else:
+            try:
+                sync(root, s, paths)                     # the fetch above is repeated: cheap, and sync stays one rule
+                out["pulled"] = True
+            except Blocked as e:
+                out["held"] = str(e)
+    answers = [p for p in FAST_PUBLISH if (root / p).exists()]
+    commit, staged = (None, [])
+    if answers:
+        dirty = [f for f in _dirty(root, s) if _under(f, answers)]
+        if dirty:
+            ids = sorted({Path(f).stem for f in dirty})
+            commit, staged = commit_local(root, answers, s, f"lab: ops {' '.join(ids[:8])}{' …' if len(ids) > 8 else ''}")
+            out["published"] = ids if commit else []
+    ahead, behind = _counts(root, s)
+    if not ahead:
+        return out
+    if behind:                                           # code waits on main: our answers go up without touching it
+        out["aside"] = push_aside(root, s, answers)
+        return out
+    p = git(root, s, "push", s.remote, f"HEAD:{s.branch}", timeout=180)
+    if p.returncode != 0:                                # main moved meanwhile: the next minute (or publish) retries
+        out["push"] = _clean((p.stderr or p.stdout).strip().splitlines()[-1:][0] if (p.stderr or p.stdout).strip() else "failed", s)
+    return out
+
+
 def follow(root: Path, s: GitSettings | None = None) -> dict:
     """The PC's pull (LAB_MODE=local): fetch main, then fast-forward only when no local commit and no uncommitted
     edit to a file main changed is in the way. Never commits, never rebases anyone's work; `held` says why not."""
@@ -423,13 +470,15 @@ def lab_sync_wait(stop, seconds: float, data: Path | None, step_s: float = 2.0) 
 
 
 class GitLink:
-    """The lab-sync worker's clock for publish and pull. LAB_MODE=local: never publishes, follows main instead."""
+    """The lab-sync worker's clock for publish, pull and the minute loop (`fast`). LAB_MODE=local: never publishes,
+    follows main instead."""
 
     def __init__(self, root: Path, env: Mapping[str, str] | None = None, data: Path | None = None):
         from .research.resources import mode
         self.root, self.s, self.mode, self.data = root, GitSettings.from_env(env), mode(env), data
         self.last_pull: datetime | None = None
         self.last_publish: datetime | None = None
+        self.last_fast: datetime | None = None
         self.last_error: str = ""
 
     def tick(self, now: datetime | None = None) -> dict:
@@ -459,6 +508,13 @@ class GitLink:
                     if ask:
                         _answer(self.data, ask, {"error": _clean(str(e), self.s)})
                     raise
+            if (cfg["pull"] and cfg["publish"] and self.mode != "local"
+                    and float(cfg.get("fast_every_s") or 0) > 0
+                    and (self.last_fast is None or now - self.last_fast >= timedelta(seconds=float(cfg["fast_every_s"]) - 5))):
+                self.last_fast = now
+                r = fast(self.root, self.s, list(cfg["publish_paths"]))
+                if r["pulled"] or r["published"] or r.get("aside"):
+                    done["git:fast"] = r
             if cfg["publish"] and self.mode != "local" and (self.last_publish is None or now - self.last_publish >= timedelta(minutes=cfg["publish_every_min"])):
                 self.last_publish = now
                 r = publish(self.root, paths=list(cfg["publish_paths"]), s=self.s)

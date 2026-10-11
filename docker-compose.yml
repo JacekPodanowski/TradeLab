@@ -34,6 +34,11 @@ x-app: &app
   logging: *logging
   cpu_shares: 256                 # the other project on a VPS (default 1024) wins the CPU when it needs it
 
+# The Lab services that run main's src/ start through this (T-109, src/tradelab/rollback.py): while the VPS's watchdog
+# has pinned the known-good code (data/lab/pin/active, after main's code crash-looped), the pinned src/ comes first on
+# PYTHONPATH; otherwise the command runs as it is. Inline, not a script in the repo, so bad code can't break it.
+x-lab-entry: &lab_entry ["sh", "-c", "p=/repo/data/lab/pin; c=$$(cat $$p/active 2>/dev/null); if [ \"$$LAB_MODE\" = vps ] && [ -n \"$$c\" ] && [ -d $$p/$$c/src ]; then export PYTHONPATH=$$p/$$c/src TRADELAB_CODE_PIN=$$c; echo \"lab-entry: the known-good code $$c (results/ROLLBACK.md)\"; fi; exec \"$$@\"", "lab-entry"]
+
 services:
   db:                             # the Lab's database: the full history of every Trader
     profiles: [lab, vps]          # the Lab's services: the VPS (vps), or a PC Lab for development (lab)
@@ -61,6 +66,7 @@ services:
     <<: *app
     profiles: [lab, vps]
     container_name: tradelab-lab-sync
+    entrypoint: *lab_entry          # the known-good code while main's crash-loops (x-lab-entry)
     command: ["tradelab", "sync", "worker"]
     mem_limit: ${RAM_SYNC_MB:-512}m
 
@@ -73,6 +79,7 @@ services:
       - ../WebHarvester:/harvester  # the free research agents' repo: topics in, results out (research/harvester.py)
     ports:                        # the PC helper's link (research/remote.py): LAB_LINK_HOST = the VPS's Tailscale address
       - "${LAB_LINK_HOST:-127.0.0.1}:${LAB_HELPER_PORT:-7779}:7779"
+    entrypoint: *lab_entry          # the known-good code while main's crash-loops (x-lab-entry)
     command: ["nice", "-n", "19", "tradelab", "research", "worker"]
     cpu_shares: 128               # everything else on the PC (or the VPS's other project) wins
     cpus: ${LAB_CORES:-0}         # a hard cap on the cores (0 = none); the workers: research/resources.py
@@ -99,6 +106,7 @@ services:
     <<: *app                      # (Part 3; the evolver joins it later)
     profiles: [lab, vps]
     container_name: tradelab-analyzer
+    entrypoint: *lab_entry          # the known-good code while main's crash-loops (x-lab-entry)
     command: ["nice", "-n", "10", "tradelab", "analyze", "worker"]
     mem_limit: ${RAM_ANALYZER_MB:-1536}m
 
@@ -124,6 +132,7 @@ services:
     <<: *app
     profiles: [vps]               # the VPS only; refuses to start without LAB_TOKEN (docs/VPS.md, phase 3)
     container_name: tradelab-lab-api
+    entrypoint: *lab_entry          # the known-good code while main's crash-loops (x-lab-entry)
     command: ["tradelab", "lab-api", "--host", "0.0.0.0", "--port", "7778"]
     mem_limit: ${RAM_LABAPI_MB:-256}m
     volumes:

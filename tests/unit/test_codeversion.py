@@ -116,3 +116,14 @@ def test_lab_md_says_how_much_research_work_waits(tmp_path):
     (tmp_path / "research" / "status.json").write_text(_json.dumps(                # the PC helper (T-88)
         {"left": {"eta_s": 7200, "tasks": 9, "eta_vps_s": 4 * 3600, "eta_pc_s": 1800}}))
     assert queue_line(tmp_path) == "all done: about under 1 hour with the PC, 3-6 hours VPS only (at the measured speed)"
+
+
+def test_a_worker_on_the_pinned_known_good_code_records_it_and_never_exits_for_new_code(repo, tmp_path, monkeypatch):
+    data = tmp_path / "data"
+    monkeypatch.setenv("TRADELAB_CODE_PIN", "abcdef0123456789")                # the entrypoint's, while main crash-loops
+    w = CodeWatch(repo, data, "research")
+    assert json.loads((data / "lab" / "code" / "research.json").read_text())["commit"] == "abcdef0"
+    assert json.loads((data / "lab" / "code" / "research.json").read_text())["pinned"] is True
+    commit(repo, "src/a.py", "x = 2\n")
+    assert w.check(force=True) is None                                         # the watchdog restarts it on main
+    assert "pinned" in lab_md(repo, data, config(repo))

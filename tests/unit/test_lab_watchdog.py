@@ -41,3 +41,14 @@ def test_a_broken_bot_yaml_keeps_the_last_good_settings(tmp_path):
     assert bot(tmp_path)["lab"]["status_every_s"] == 60
     p.unlink()
     assert bot(tmp_path) == {}
+
+
+def test_the_snapshot_carries_health_and_the_rollback_runs_only_on_the_vps(monkeypatch):
+    rows = [{"Service": "lab-api", "ID": "abcdef0123456789", "State": "running", "ExitCode": 0}]
+    assert W.snapshot(rows, {"abcdef012345": (2, "unhealthy")})["lab-api"] == {
+        "state": "running", "status": None, "exit_code": 0, "restarts": 2, "health": "unhealthy"}
+    loaded = []
+    monkeypatch.setattr(W, "load", lambda *a: loaded.append(a))
+    monkeypatch.setattr(W, "lab_mode", lambda: "local")
+    W.rollback({"lab-api": {}}, ["docker", "compose"])
+    assert loaded == []                                                          # the PC never rolls back
