@@ -8,9 +8,8 @@ What the Lab produced since the Manager's and the Inventor's last run, then the 
   - crypto_donchian_trend@v1 (new): 3Y +0.74R/tr ±0.79 on 45 · 5Y +0.74R/tr ±0.59 on 69 · 10Y +0.62R/tr ±0.46 on 119
   - xauusd_h4_donchian@v3 (new): 3Y +0.51R/tr ±0.42 on 72 · 5Y +0.20R/tr ±0.29 on 118 · 10Y +0.15R/tr ±0.22 on 224
   - … 11 more
-- formation verdicts: 2 new or moved → results/formations/INDEX.md:
+- formation verdicts: 1 new or moved → results/formations/INDEX.md:
   - quarter_hour_boundary_reversal: needs_more_data (its worker died 3 times (out of memory?): too big for this machine's research memory (LAB_)
-  - one_way_open: rejected (no edge: excess +0.01 R, 90% CI top +0.02 < 0.1; as a trade -0.17R after costs on 11662)
 - job answers: 17 new → results/jobs/<name>.md: auto-placebo-golden_master-v1, auto-placebo-index_orb-v2, auto-placebo-supertrend_ema200_trend-v3 …
 - evolver: 4 search(es) → results/EVOLVER.md: 3 kept, 1 refused, 0 error(s)
   - golden_master: nothing (no evolution: no step better on train, at full and half steps)
@@ -38,9 +37,8 @@ Decisions left for the Manager:
   - crypto_donchian_trend@v1 (new): 3Y +0.74R/tr ±0.79 on 45 · 5Y +0.74R/tr ±0.59 on 69 · 10Y +0.62R/tr ±0.46 on 119
   - xauusd_h4_donchian@v3 (new): 3Y +0.51R/tr ±0.42 on 72 · 5Y +0.20R/tr ±0.29 on 118 · 10Y +0.15R/tr ±0.22 on 224
   - … 11 more
-- formation verdicts: 2 new or moved → results/formations/INDEX.md:
+- formation verdicts: 1 new or moved → results/formations/INDEX.md:
   - quarter_hour_boundary_reversal: needs_more_data (its worker died 3 times (out of memory?): too big for this machine's research memory (LAB_)
-  - one_way_open: rejected (no edge: excess +0.01 R, 90% CI top +0.02 < 0.1; as a trade -0.17R after costs on 11662)
 - job answers: 17 new → results/jobs/<name>.md: auto-placebo-golden_master-v1, auto-placebo-index_orb-v2, auto-placebo-supertrend_ema200_trend-v3 …
 - evolver: 4 search(es) → results/EVOLVER.md: 3 kept, 1 refused, 0 error(s)
   - golden_master: nothing (no evolution: no step better on train, at full and half steps)
