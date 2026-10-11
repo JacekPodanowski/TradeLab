@@ -1,0 +1,94 @@
+# Harvested from explore-20261011-2140#2 by the free research agents (2026-10-11); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: xauusd_power_of_3
+  version: 1
+  name: XAUUSD Power of 3 - midnight manipulation reclaim
+  author: webharvester
+  created: '2026-10-11'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD. ICT Power of 3 (accumulation, manipulation, distribution) exactly as mechanically
+    defined in FXAbsolute''s cost-aware backtest (Phase 6): take the New York midnight open (00:00 ET, session_range.open);
+    if price is manipulated at least 0.5 ATR below it at some point before 06:00 (the session''s running low has traded below
+    the level), go long on the first reclaim of the open between 06:00 and 12:00 (a close crossing back above it); mirrored
+    for shorts. FXAbsolute''s result: 394 trades, 35.5% wins, +0.0027R in-sample, holdout +0.036R, best exit grid 1.5 ATR
+    stop at 3R +0.0738R on 367 trades, Benjamini-Hochberg adjusted p = 1.000 - expect no edge after costs. Source: FXAbsolute,
+    https://fxabsolute.com/research/xauusd-strategy-backtest.
+
+    '
+  tags:
+  - ict
+  - smc
+  - reclaim
+  - gold
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261011-2140#2
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - H1
+  context_timeframes:
+  - H4
+session:
+  timezone: America/New_York
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 72h
+params:
+  manip_atr: 0.5
+  sl_atr: 1.5
+  tp_r: 3.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  sr:
+    fn: session_range
+    start: 00:00
+    end: '16:00'
+open:
+  long:
+    trigger: time_in("06:00","12:00") and cross_above(close, sr.open) and sr.low < sr.open - $manip_atr * atr
+    order:
+      type: market
+  short:
+    trigger: time_in("06:00","12:00") and cross_below(close, sr.open) and sr.high > sr.open + $manip_atr * atr
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    r: $tp_r
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+    tp_r:
+      role: exit
+      min: 1.5
+      max: 4.0
+      step: 0.5
+    manip_atr:
+      role: filter
+      min: 0.3
+      max: 1.0
+      step: 0.1
+risk:
+  size: default

@@ -9,8 +9,8 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 
 | family | key | at | outcome | hours | backtests | from cells | why |
 |---|---|---|---|---|---|---|---|
-| bb_rsi_mean_reversion_h4 | bb_rsi_mean_reversion_h4@v1 · costs_v3 · climb2 | 2026-10-11T20:06 | nothing | 0.01 | 54 | 2 | no evolution: no step better on train, at full and half steps |
-| crypto_donchian_trend | crypto_donchian_trend@v1 · costs_v3 · climb2 | 2026-10-11T19:23 | refused | 0.00 | 2 | 0 | the base on train: 75 trades < 100 |
+| bb_rsi_mean_reversion_h4 | bb_rsi_mean_reversion_h4@v2 · costs_v3 · climb2 | 2026-10-11T21:45 | nothing | 0.01 | 54 | 2 | no evolution: no step better on train, at full and half steps |
+| crypto_donchian_trend | crypto_donchian_trend@v3 · costs_v3 · climb2 | 2026-10-11T21:44 | nothing | 0.00 | 14 | 0 | no evolution: no step better on train, at full and half steps |
 | d1_breakout_55_h4 | d1_breakout_55_h4@v1 · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 | 2026-10-07T12:32 | error | 0.01 | 9 | 0 | TraderError: HTTP 503: BLOCKED_PAYLOAD_TYPE: You are being rate limited |
 | donchian_trend | donchian_trend@v1 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T13:00 | refused | 0.29 | 98 | 0 | no finding: best -XTIUSD (symbol): d +0.07R < 0.10 p=0.00164 (52 tried in the family) |
 | donchian_trend>BTCUSD | donchian_trend@v1>BTCUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T16:46 | refused | 0.12 | 32 | 0 | no finding: best adx_min 18→16: d +0.02R < 0.10 p=0.0975 (72 tried in the family) |
@@ -25,7 +25,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 | ema_pullback>XTIUSD | ema_pullback@v1>XTIUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T17:24 | refused | 0.15 | 51 | 0 | no finding: best +fresh_trend: d +0.04R < 0.10 p=0.0848 (148 tried in the family) |
 | fx_ema_cross_daily_trend | fx_ema_cross_daily_trend@v1 · costs_v3 · climb2 | 2026-10-11T19:31 | nothing | 0.00 | 20 | 0 | no evolution: no step better on train, at full and half steps |
 | ger40_orb | ger40_orb@v1 · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 · tune2 | 2026-10-09T13:14 | refused | 0.00 | 20 | 0 | no finding: best min_bar_atr 0.05→0.15: trades 147 of 533 < 60% (28 tried in the family) |
-| golden_master | golden_master@v1 · costs_v3 · climb2 | 2026-10-11T19:24 | nothing | 0.00 | 18 | 0 | no evolution: no step better on train, at full and half steps |
+| golden_master | golden_master@v4 · costs_v3 · climb2 | 2026-10-11T21:44 | nothing | 0.01 | 17 | 0 | no evolution: no step better on train, at full and half steps |
 | ichimoku_intraday | ichimoku_intraday@v1 · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 · tune2 | 2026-10-09T14:48 | refused | 0.02 | 58 | 7 | no finding: best -XAUUSD@M15: d +0.03R < 0.10 p=0.00568 (10 tried in the family) |
 | index_orb | index_orb@v2 · costs_v3 · climb2 | 2026-10-11T19:23 | nothing | 0.00 | 12 | 0 | no evolution: no step better on train, at full and half steps |
 | intraday_momentum | intraday_momentum@v1 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T14:05 | refused | 0.13 | 40 | 0 | no finding: best entry_time 15:30→15:00: p 0.0231 > level 0.000113 (LORD++ test 18, 0 earlier discoveries) (18 tried in the family) |
@@ -50,7 +50,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 | rsi2_reversion>EURUSD | rsi2_reversion@v1>EURUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T18:34 | refused | 0.22 | 52 | 0 | no finding: best +not_strong_trend: d +0.02R < 0.10 p=0.0292 (93 tried in the family) |
 | rsi2_reversion>GBPUSD | rsi2_reversion@v1>GBPUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T18:45 | refused | 0.17 | 51 | 0 | no finding: best -M15 (timeframe): d +0.02R < 0.10 p=0.0533 (105 tried in the family) |
 | rsi2_reversion>USDJPY | rsi2_reversion@v1>USDJPY · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T18:56 | refused | 0.15 | 49 | 0 | no finding: best -M15 (timeframe): d +0.01R < 0.10 p=0.137 (116 tried in the family) |
-| rsi_trend_pullback | rsi_trend_pullback@v1 · costs_v3 · climb2 | 2026-10-11T19:30 | nothing | 0.09 | 168 | 4 | no evolution: no step better on train, at full and half steps |
+| rsi_trend_pullback | rsi_trend_pullback@v2 · costs_v3 · climb2 | 2026-10-11T21:47 | nothing | 0.04 | 168 | 8 | no evolution: no step better on train, at full and half steps |
 | sqpertrend_ema200_trend | supertrend_ema200_trend@v2 · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 | 2026-10-07T12:23 | refused | 0.01 | 20 | 1 | no finding: best st_len 10→20: d +0.05R < 0.10 p=0.0424 (16 tried in the family) |
 | squeeze_breakout | squeeze_breakout@v1 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T15:56 | refused | 0.67 | 266 | 0 | no finding: best min_squeeze_bars 6→3: d +0.02R < 0.10 p=0.0479 (76 tried in the family) |
 | squeeze_breakout>BTCUSD | squeeze_breakout@v1>BTCUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T19:06 | refused | 0.14 | 49 | 0 | no finding: best kc_mult 1.5→2.0: d +0.07R < 0.10 p=0.0505 (87 tried in the family) |
@@ -74,21 +74,11 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 | w52wh_long | w52wh_long@v1 · costs_v3 · climb2 | 2026-10-11T19:24 | nothing | 0.00 | 39 | 0 | no evolution: no step better on train, at full and half steps |
 | xauusd_asia_drift | xauusd_asia_drift@v1 · costs_v3 · climb2 | 2026-10-11T19:31 | nothing | 0.00 | 7 | 0 | no evolution: no step better on train, at full and half steps |
 | xauusd_h4_breakout_ema | xauusd_h4_breakout_ema@v1 · costs_v3 · climb2 | 2026-10-11T19:24 | nothing | 0.01 | 12 | 0 | no evolution: no step better on train, at full and half steps |
-| xauusd_h4_donchian | xauusd_h4_donchian@v1 · costs_v3 · climb2 | 2026-10-11T19:23 | nothing | 0.00 | 14 | 0 | no evolution: no step better on train, at full and half steps |
+| xauusd_h4_donchian | xauusd_h4_donchian@v5 · costs_v3 · climb2 | 2026-10-11T21:44 | nothing | 0.01 | 18 | 0 | no evolution: no step better on train, at full and half steps |
 | zz_pending_check | zz_pending_check@v1 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T13:01 | refused | 0.00 | 0 | 0 | evidence (backfill IS): parent n=1, E +0.08 ±-R; needs ≥100 trades |
 
 ## Last 30 events
 
-- 2026-10-11T19:23 SEARCH xauusd_h4_breakout_ema variant=xauusd_h4_breakout_ema@v1 search=C-0163: climb (10Y +32.6R on 325): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
-- 2026-10-11T19:24 REFUSED xauusd_h4_breakout_ema variant=xauusd_h4_breakout_ema@v1 search=C-0163: no evolution: no step better on train, at full and half steps
-- 2026-10-11T19:24 SEARCH golden_master variant=golden_master@v1 search=C-0164: climb (10Y +26.3R on 429): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
-- 2026-10-11T19:24 REFUSED golden_master variant=golden_master@v1 search=C-0164: no evolution: no step better on train, at full and half steps
-- 2026-10-11T19:24 SEARCH w52wh_long variant=w52wh_long@v1 search=C-0165: climb (10Y +18.9R on 227): train 2016-04-01..2023-04-01, check ..2026-04-01, 3 tracks
-- 2026-10-11T19:24 REFUSED w52wh_long variant=w52wh_long@v1 search=C-0165: no evolution: no step better on train, at full and half steps
-- 2026-10-11T19:24 SEARCH opening_range_breakout variant=opening_range_breakout@v1 search=C-0166: climb (3Y +94.2R on 4594, 5Y +530.1R on 7651): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
-- 2026-10-11T19:24 REFUSED opening_range_breakout variant=opening_range_breakout@v1 search=C-0166: no evolution: no step better on train, at full and half steps
-- 2026-10-11T19:24 SEARCH nas100_monday_ny_long variant=nas100_monday_ny_long@v1 search=C-0167: climb (3Y +89.6R on 310, 5Y +134.2R on 514): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
-- 2026-10-11T19:25 REFUSED nas100_monday_ny_long variant=nas100_monday_ny_long@v1 search=C-0167: no evolution: no step better on train, at full and half steps
 - 2026-10-11T19:25 SEARCH orb_dynamic_range variant=orb_dynamic_range@v1 search=C-0168: climb (3Y +60.0R on 1525, 5Y +122.8R on 2543): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
 - 2026-10-11T19:25 REFUSED orb_dynamic_range variant=orb_dynamic_range@v1 search=C-0168: no evolution: no step better on train, at full and half steps
 - 2026-10-11T19:25 SEARCH nas100_orb30_break variant=nas100_orb30_break@v1 search=C-0169: climb (3Y +35.3R on 694, 5Y +71.5R on 1155): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
@@ -109,3 +99,13 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 - 2026-10-11T20:06 REFUSED nas100_macd_session variant=nas100_macd_session@v1 search=C-0176: no evolution: no step better on train, at full and half steps
 - 2026-10-11T20:06 SEARCH bb_rsi_mean_reversion_h4 variant=bb_rsi_mean_reversion_h4@v1 search=C-0177: climb (10Y +3.2R on 1302): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
 - 2026-10-11T20:06 REFUSED bb_rsi_mean_reversion_h4 variant=bb_rsi_mean_reversion_h4@v1 search=C-0177: no evolution: no step better on train, at full and half steps
+- 2026-10-11T21:43 SEARCH xauusd_h4_donchian variant=xauusd_h4_donchian@v5 search=C-0178: climb (10Y +45.4R on 301): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
+- 2026-10-11T21:44 REFUSED xauusd_h4_donchian variant=xauusd_h4_donchian@v5 search=C-0178: no evolution: no step better on train, at full and half steps
+- 2026-10-11T21:44 SEARCH crypto_donchian_trend variant=crypto_donchian_trend@v3 search=C-0179: climb (10Y +31.1R on 174): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
+- 2026-10-11T21:44 REFUSED crypto_donchian_trend variant=crypto_donchian_trend@v3 search=C-0179: no evolution: no step better on train, at full and half steps
+- 2026-10-11T21:44 SEARCH golden_master variant=golden_master@v4 search=C-0180: climb (10Y +26.7R on 436): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
+- 2026-10-11T21:44 REFUSED golden_master variant=golden_master@v4 search=C-0180: no evolution: no step better on train, at full and half steps
+- 2026-10-11T21:44 SEARCH bb_rsi_mean_reversion_h4 variant=bb_rsi_mean_reversion_h4@v2 search=C-0181: climb (10Y +16.6R on 1319): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
+- 2026-10-11T21:45 REFUSED bb_rsi_mean_reversion_h4 variant=bb_rsi_mean_reversion_h4@v2 search=C-0181: no evolution: no step better on train, at full and half steps
+- 2026-10-11T21:45 SEARCH rsi_trend_pullback variant=rsi_trend_pullback@v2 search=C-0182: climb (3Y +72.9R on 1921, 5Y +18.5R on 3057): train 2016-04-01..2023-04-01, check ..2026-04-01, 12 tracks
+- 2026-10-11T21:47 REFUSED rsi_trend_pullback variant=rsi_trend_pullback@v2 search=C-0182: no evolution: no step better on train, at full and half steps

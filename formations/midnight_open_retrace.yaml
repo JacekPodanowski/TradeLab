@@ -1,0 +1,59 @@
+# Harvested from explore-20261011-2140#1 by the free research agents (2026-10-11); imported untested (T-64).
+formation: '1'
+id: midnight_open_retrace
+name: Midnight-open retracement during the NY session
+kind: flow
+source:
+  type: practitioner
+  ref: 'tradingstats.net, Midnight Open in Futures: 68% Retrace Rate (9,226 days)'
+  link: https://tradingstats.net/midnight-open-futures-analysis
+  summary: 'On NQ, ES and YM futures (9,226 days, Feb 2014 - Mar 2026, 1-minute continuous front-month contracts) price touches
+    the 00:00 ET midnight open during RTH (09:30-16:00 ET) on ~68% of days (NQ 68.0%, ES 65.7%, YM 65.6%). Distance of the
+    RTH open from the midnight level is the key filter: bottom third (close) 85-87%, middle ~65%, top third (far) 42-46%.
+    58-66% of retraces occur in the first 30 minutes of RTH, ~80% by 11:00 ET (median 09:41-09:48). Wednesday is strongest
+    (+3-6pp over base), Monday weakest. Agrees with edgeful.com''s independent 6-month study (ES 58/69, NQ 57/63, Tuesday
+    67/73; gold GC 47/50 = no edge).
+
+    '
+  harvest: explore-20261011-2140#1
+description: 'The current NY day starts at the 00:00 ET open (session_range.open = the "midnight open"). When the 09:30 ET
+  cash-session bar closes below that midnight level and within distance_atr of it, price tends to trade back up through the
+  level during the RTH session (touch rate ~68% base, 85-87% when the open is in the bottom third of the rolling distance
+  distribution). Mirrored when the open is above and close to the level. Detects only on the single 09:30 ET bar. The direction
+  x gap enhancement (open vs the previous day''s close disagreeing: below MO + gap up 82.5%, above MO + flat 80.3%, below
+  MO + flat 79.2%, above MO + gap down 77.2%; aligned low 60s) is left as rules in words: it needs the previous-day close
+  and a flat-gap threshold that the engine expresses awkwardly. Gold has no edge (GC 47/50) - do not apply to XAUUSD. Revisits
+  the failed nas100_opening_gap_fill / vwap_reversion / one_way_open lines, but with a different anchor (00:00 ET, not the
+  previous close or session open) and a new distance filter that flips the naive fade (near opens retrace, far opens don''t).
+
+  '
+market:
+  symbols:
+  - NAS100
+  - US500
+  timeframes:
+  - M15
+  - M5
+session:
+  timezone: America/New_York
+  windows:
+  - - 00:00
+    - '16:00'
+params:
+  distance_atr: 0.5
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  mo:
+    fn: session_range
+    start: 00:00
+    end: '16:00'
+detect:
+  long: time_is("09:30") and close < mo.open and abs(mo.open - close) < $distance_atr * atr
+  short: time_is("09:30") and close > mo.open and abs(mo.open - close) < $distance_atr * atr
+claim:
+  horizon: 4h
+  direction: with
+  move_atr: 1.0
+status: untested

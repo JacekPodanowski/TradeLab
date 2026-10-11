@@ -1,0 +1,15 @@
+# Written by the Lab (research/candidates.py; owner, 2026-10-06): bb_rsi_mean_reversion_h4@v2 is profitable in every
+# backfill period (results/BACKFILL.md), a candidate for a good strategy, so it is tested at once.
+job: backtest
+question: Does bb_rsi_mean_reversion_h4@v2 keep its result at 3 times the model's
+  slippage?
+strategies:
+- bb_rsi_mean_reversion_h4@v2
+periods:
+- 5Y
+- 10Y
+costs:
+  EURUSD:
+    slippage: 6.0e-05
+  GBPUSD:
+    slippage: 9.0e-05

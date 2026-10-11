@@ -60,3 +60,4 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-11 · **nq_intraday_breakout_fill_audit** · 3Y -0.05R/tr ±0.04 on 3039: loses now, the interval is below 0
 - 2026-10-11 · **orb_audit_gapthrough** · 3Y -0.24R/tr ±0.02 on 8581: loses now, the interval is below 0
 - 2026-10-11 · **intraday_zscore_reversion** · 3Y -0.09R/tr ±0.00 on 49042: loses now, the interval is below 0
+- 2026-10-11 · **smash_day_reversal** · 3Y -0.21R/tr ±0.05 on 3045: loses now, the interval is below 0

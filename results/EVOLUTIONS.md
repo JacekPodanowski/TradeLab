@@ -2,6 +2,51 @@
 
 The evolver's climb (T-69, docs/EVOLUTION.md §4): from a family's best version, every round tries each tune param one step down and up and each optional filter on or off on **train**, keeps the steps better than the current best (total and R a trade higher, 80-125% of its trades, the gain >= 1 standard error, >= 60% of the years), combines them, and the round's best is evolution e<k>. **Check** (the last 36 months before the holdout) is read once, after the chain: the pick is the latest evolution at least the base's total and R a trade there, on >= 100 trades. Hints = how far the round's starting trades went (MFE, from the backtest's own record): the why of a change, never its judge.
 
+## rsi_trend_pullback: C-0182 from rsi_trend_pullback@v2 · 2026-10-11 · **nothing**
+
+no evolution: no step better on train, at full and half steps. Qualified by 3Y +72.9R on 1921, 5Y +18.5R on 3057; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 168 backtests (8 from backfill cells), 0.04 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | - | -238.8R (-0.059R/tr, 4051) | - | 7 | 0 | losers at +1R first 22%, winners' MFE 2.95R, TP 0%, stops back +1R 30% | no |
+| 2 (½ step) | e1 | - | -238.8R (-0.059R/tr, 4051) | - | 6 | 0 | losers at +1R first 22%, winners' MFE 2.95R, TP 0%, stops back +1R 30% | no |
+
+## bb_rsi_mean_reversion_h4: C-0181 from bb_rsi_mean_reversion_h4@v2 · 2026-10-11 · **nothing**
+
+no evolution: no step better on train, at full and half steps. Qualified by 10Y +16.6R on 1319; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 54 backtests (2 from backfill cells), 0.01 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | - | -3.8R (-0.004R/tr, 946) | - | 14 | 0 | losers at +1R first 7%, winners' MFE 0.98R, TP 7%, stops back +1R 21% | no |
+| 2 (½ step) | e1 | - | -3.8R (-0.004R/tr, 946) | - | 12 | 0 | losers at +1R first 7%, winners' MFE 0.98R, TP 7%, stops back +1R 21% | no |
+
+## golden_master: C-0180 from golden_master@v4 · 2026-10-11 · **nothing**
+
+no evolution: no step better on train, at full and half steps. Qualified by 10Y +26.7R on 436; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 17 backtests (0 from backfill cells), 0.01 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | - | -21.8R (-0.074R/tr, 294) | - | 8 | 0 | losers at +1R first 27%, winners' MFE 2.85R, TP 20%, stops back +1R 35% | no |
+| 2 (½ step) | e1 | - | -21.8R (-0.074R/tr, 294) | - | 6 | 0 | losers at +1R first 27%, winners' MFE 2.85R, TP 20%, stops back +1R 35% | no |
+
+## crypto_donchian_trend: C-0179 from crypto_donchian_trend@v3 · 2026-10-11 · **nothing**
+
+no evolution: no step better on train, at full and half steps. Qualified by 10Y +31.1R on 174; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 14 backtests (0 from backfill cells), 0.0 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | - | +16.1R (+0.150R/tr, 107) | - | 4 | 0 | losers at +1R first 40%, winners' MFE 4.84R, TP 0%, stops back +1R 28% | no |
+| 2 (½ step) | e1 | - | +16.1R (+0.150R/tr, 107) | - | 2 | 0 | losers at +1R first 40%, winners' MFE 4.84R, TP 0%, stops back +1R 28% | no |
+
+## xauusd_h4_donchian: C-0178 from xauusd_h4_donchian@v5 · 2026-10-11 · **nothing**
+
+no evolution: no step better on train, at full and half steps. Qualified by 10Y +45.4R on 301; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 18 backtests (0 from backfill cells), 0.01 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | - | -6.7R (-0.034R/tr, 196) | - | 11 | 0 | losers at +1R first 34%, winners' MFE 1.97R, TP 30%, stops back +1R 22% | no |
+| 2 (½ step) | e1 | - | -6.7R (-0.034R/tr, 196) | - | 6 | 0 | losers at +1R first 34%, winners' MFE 1.97R, TP 30%, stops back +1R 22% | no |
+
 ## bb_rsi_mean_reversion_h4: C-0177 from bb_rsi_mean_reversion_h4@v1 · 2026-10-11 · **nothing**
 
 no evolution: no step better on train, at full and half steps. Qualified by 10Y +3.2R on 1302; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 54 backtests (2 from backfill cells), 0.01 h.

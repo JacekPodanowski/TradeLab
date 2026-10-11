@@ -1,19 +1,23 @@
-# BACKFILL  2026-10-11 21:33 UTC
-cells 536: done 536
+# BACKFILL  2026-10-11 21:40 UTC
+cells 568: done 568
 engine: ready
 read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge shows only when the interval stays above 0; ! = data warning (below); 5Y/10Y run first where 3Y is promising or 1Y or 3Y is positive, the other tracks last in the Lab's free time (held = waiting for 3Y, or for its symbol's history to finish downloading); stale = done under an older cost model, running again under costs v3
 
 | strategy | 1Y | 3Y | 5Y | 10Y |
 |---|---|---|---|---|
 | bb_rsi_mean_reversion_h4@v1 | +4.6R 128tr (+0.04R/tr ±0.12) | +18.5R 371tr (+0.05R/tr ±0.07) | +20.3R 630tr (+0.03R/tr ±0.06) | +3.2R 1302tr (+0.00R/tr ±0.04) |
+| bb_rsi_mean_reversion_h4@v2 | +5.1R 128tr (+0.04R/tr ±0.12) | +20.4R 373tr (+0.05R/tr ±0.07) | +24.2R 633tr (+0.04R/tr ±0.06) | +16.6R 1319tr (+0.01R/tr ±0.04) |
 | btc_asian_sweep_reclaim@v1 | +11.6R 134tr (+0.09R/tr ±0.10) | +20.0R 422tr (+0.05R/tr ±0.07) | -13.9R 608tr (-0.02R/tr ±0.06) | -107.6R 997tr (-0.11R/tr ±0.05) ! |
 | crypto_donchian_trend@v1 | +7.7R 16tr (+0.48R/tr ±1.18) n<100 | +33.4R 45tr (+0.74R/tr ±0.79) n<100 | +51.1R 69tr (+0.74R/tr ±0.59) n<100 | +73.7R 119tr (+0.62R/tr ±0.46) ! |
+| crypto_donchian_trend@v2 | +5.8R 19tr (+0.30R/tr ±0.81) n<100 | +26.7R 50tr (+0.53R/tr ±0.62) n<100 | +40.4R 75tr (+0.54R/tr ±0.48) n<100 | +67.8R 126tr (+0.54R/tr ±0.39) ! |
+| crypto_donchian_trend@v3 | -1.5R 24tr (-0.06R/tr ±0.76) n<100 | +15.1R 67tr (+0.22R/tr ±0.53) n<100 | +25.9R 106tr (+0.24R/tr ±0.42) | +31.1R 174tr (+0.18R/tr ±0.34) ! |
 | ema200_adx_gold_cross@v1 | +5.4R 262tr (+0.02R/tr ±0.20) | +100.5R 782tr (+0.13R/tr ±0.12) | +62.2R 1259tr (+0.05R/tr ±0.09) | -155.8R 2515tr (-0.06R/tr ±0.06) |
 | fx_ema_cross_daily_trend@v1 | +0.6R 106tr (+0.01R/tr ±0.26) | +13.0R 319tr (+0.04R/tr ±0.14) | +20.3R 446tr (+0.05R/tr ±0.11) | -18.6R 981tr (-0.02R/tr ±0.07) |
 | ger40_orb@v1 | +30.4R 164tr (+0.19R/tr ±0.32) | +15.9R 472tr (+0.03R/tr ±0.17) | -16.4R 785tr (-0.02R/tr ±0.13) | -34.1R 1522tr (-0.02R/tr ±0.09) |
 | golden_master@v1 | +1.0R 44tr (+0.02R/tr ±0.39) n<100 | +43.0R 141tr (+0.31R/tr ±0.24) | +47.4R 228tr (+0.21R/tr ±0.18) | +26.3R 429tr (+0.06R/tr ±0.13) |
 | golden_master@v2 | +1.0R 44tr (+0.02R/tr ±0.39) n<100 | +36.4R 133tr (+0.27R/tr ±0.24) | +49.4R 195tr (+0.25R/tr ±0.20) | +38.1R 369tr (+0.10R/tr ±0.14) |
 | golden_master@v3 | +4.3R 33tr (+0.13R/tr ±0.45) n<100 | +20.3R 85tr (+0.24R/tr ±0.29) n<100 | +21.0R 144tr (+0.15R/tr ±0.22) | -1.8R 286tr (-0.01R/tr ±0.15) |
+| golden_master@v4 | +3.0R 44tr (+0.07R/tr ±0.38) n<100 | +49.3R 142tr (+0.35R/tr ±0.23) | +50.8R 231tr (+0.22R/tr ±0.18) | +26.7R 436tr (+0.06R/tr ±0.12) |
 | halloween_index_long@v1 | -2.5R 12tr (-0.21R/tr ±0.54) n<100 | +8.1R 17tr (+0.48R/tr ±0.70) n<100 | +4.3R 27tr (+0.16R/tr ±0.50) n<100 | -6.3R 54tr (-0.12R/tr ±0.32) n<100 |
 | ichimoku_kijun_cross@v1 | -2.2R 134tr (-0.02R/tr ±0.19) | +15.4R 405tr (+0.04R/tr ±0.12) | +37.0R 677tr (+0.05R/tr ±0.09) | -8.0R 1374tr (-0.01R/tr ±0.06) |
 | ichimoku_tk_cloud@v1 | +81.9R 473tr (+0.17R/tr ±0.22) | +231.4R 1451tr (+0.16R/tr ±0.13) | +120.0R 2165tr (+0.06R/tr ±0.10) | -97.3R 4506tr (-0.02R/tr ±0.06) |
@@ -29,8 +33,8 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | opex_week_long@v1 | -2.8R 36tr (-0.08R/tr ±0.32) n<100 | +27.0R 108tr (+0.25R/tr ±0.25) | -6.3R 180tr (-0.03R/tr ±0.17) | -11.8R 359tr (-0.03R/tr ±0.12) |
 | orb_dynamic_range@v1 | +11.7R 510tr (+0.02R/tr ±0.09) | +60.0R 1525tr (+0.04R/tr ±0.05) | +122.8R 2543tr (+0.05R/tr ±0.04) | -227.2R 5047tr (-0.05R/tr ±0.03) |
 | rsi_trend_pullback@v1 | -20.6R 549tr (-0.04R/tr ±0.13) | +64.0R 1517tr (+0.04R/tr ±0.08) | +45.5R 2386tr (+0.02R/tr ±0.06) | -159.2R 4713tr (-0.03R/tr ±0.04) |
+| rsi_trend_pullback@v2 | -5.9R 680tr (-0.01R/tr ±0.10) | +72.9R 1921tr (+0.04R/tr ±0.07) | +18.5R 3057tr (+0.01R/tr ±0.05) | -166.8R 5971tr (-0.03R/tr ±0.03) |
 | santa_claus_index_long@v1 | +1.1R 3tr n<100 | -1.0R 9tr (-0.12R/tr ±0.35) n<100 | -1.3R 15tr (-0.08R/tr ±0.26) n<100 | +5.2R 30tr (+0.17R/tr ±0.18) n<100 |
-| smash_day_reversal@v1 | -144.9R 1014tr (-0.14R/tr ±0.08) | -635.8R 3045tr (-0.21R/tr ±0.05) | -1169.0R 5058tr (-0.23R/tr ±0.04) | -2029.1R 9102tr (-0.22R/tr ±0.03) ! |
 | supertrend_ema200_trend@v1 | +26.8R 223tr (+0.12R/tr ±0.12) | +59.2R 639tr (+0.09R/tr ±0.07) | +40.2R 1004tr (+0.04R/tr ±0.05) | +84.3R 1754tr (+0.05R/tr ±0.05) ! |
 | supertrend_ema200_trend@v2 | +29.1R 169tr (+0.17R/tr ±0.15) | +52.7R 471tr (+0.11R/tr ±0.08) | +61.2R 755tr (+0.08R/tr ±0.07) | +125.7R 1312tr (+0.10R/tr ±0.06) ! |
 | supertrend_ema200_trend@v3 | +23.9R 108tr (+0.22R/tr ±0.26) | +35.0R 313tr (+0.11R/tr ±0.14) | +47.0R 493tr (+0.10R/tr ±0.12) | +65.0R 882tr (+0.07R/tr ±0.09) ! |
@@ -49,6 +53,7 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | xauusd_h4_donchian@v2 | +16.2R 25tr (+0.65R/tr ±0.50) n<100 | +31.3R 77tr (+0.41R/tr ±0.28) n<100 | +29.7R 116tr (+0.26R/tr ±0.22) | +26.7R 218tr (+0.12R/tr ±0.16) |
 | xauusd_h4_donchian@v3 | +21.5R 24tr (+0.89R/tr ±0.73) n<100 | +36.6R 72tr (+0.51R/tr ±0.42) n<100 | +23.7R 118tr (+0.20R/tr ±0.29) | +33.6R 224tr (+0.15R/tr ±0.22) |
 | xauusd_h4_donchian@v4 | +27.1R 39tr (+0.70R/tr ±0.38) n<100 | +52.3R 103tr (+0.51R/tr ±0.24) | +49.5R 156tr (+0.32R/tr ±0.19) | +40.7R 291tr (+0.14R/tr ±0.14) |
+| xauusd_h4_donchian@v5 | +23.3R 40tr (+0.58R/tr ±0.35) n<100 | +52.8R 105tr (+0.50R/tr ±0.21) | +43.3R 160tr (+0.27R/tr ±0.17) | +45.4R 301tr (+0.15R/tr ±0.12) |
 
 ## Costs: the old cost model next to v3
 Per period: the cells measured under an older cost model (`costs_v` in brackets): their pooled mean R per trade and trades then, and the same cells under costs v3 (`k/m` = redone of them; 5Y/10Y cells the new 3Y result finds not promising run again last, in the Lab's free time).
@@ -95,10 +100,10 @@ Data warnings (months without bars or thin ones):
 - btc_asian_sweep_reclaim@v1|BTCUSD|H1|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
 - crypto_donchian_trend@v1|BTCUSD|H4|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
 - crypto_donchian_trend@v1|ETHUSD|H4|10Y: 17 of 120 months without bars (2016-04 .. 2017-08); 2 thin months (2017-09, 2018-10)
-- smash_day_reversal@v1|BTCUSD|H4|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
-- smash_day_reversal@v1|BTCUSD|H1|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
-- smash_day_reversal@v1|XTIUSD|H4|10Y: 15 of 120 months without bars (2016-04 .. 2017-06); 1 thin months (2017-07)
-- smash_day_reversal@v1|XTIUSD|H1|10Y: 15 of 120 months without bars (2016-04 .. 2017-06); 1 thin months (2017-07)
+- crypto_donchian_trend@v2|BTCUSD|H4|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
+- crypto_donchian_trend@v2|ETHUSD|H4|10Y: 17 of 120 months without bars (2016-04 .. 2017-08); 2 thin months (2017-09, 2018-10)
+- crypto_donchian_trend@v3|BTCUSD|H4|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
+- crypto_donchian_trend@v3|ETHUSD|H4|10Y: 17 of 120 months without bars (2016-04 .. 2017-08); 2 thin months (2017-09, 2018-10)
 - supertrend_ema200_trend@v1|BTCUSD|H1|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
 - supertrend_ema200_trend@v1|BTCUSD|H4|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
 - supertrend_ema200_trend@v2|BTCUSD|H1|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
