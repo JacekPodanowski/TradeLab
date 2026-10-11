@@ -74,14 +74,12 @@ Haiku (the Keeper, KEEPER.md Task 5). Small. The Keeper's first pass (2026-10-11
 
 **Suggested model:** Sonnet: well-specified work on existing code.
 
-### Opus 1
+### Opus 1 · WORKING
+Status: building the climb and switch judged by the swing score (T-120): reading climb.py and candidates.py.
 
 `You are Opus 1: do every task assigned to you in TODO.md, following CLAUDE.md.`
 
 **Suggested model:** Opus: design, statistics and foundation code.
-
-#### Swing score function and the backfill's score column (T-119)
-Opus. Medium. **Do this one first: T-120, T-121 and T-122 import it.** The design: [docs/superpowers/specs/2026-10-12-swing-score-design.md](docs/superpowers/specs/2026-10-12-swing-score-design.md) §1 (owner-approved, IDEAS.md I-024). Build `src/tradelab/evolver/score.py`: `daily_series(trades, days)` (R summed by the UTC day a trade exits, over every day on which any of the version's tracks has bars, zero days included), `score(series)` (total ÷ (sd × √days)), `sd_day(series)`, `paired(a, b)` (both series scaled to equal sd, the day-by-day difference: mean, se, z; also per year) and `cost_ok(r_a_trade, cost_r, multiple)`. Every backfill cell summary gains `score` and `sd_day` (research/backfill.py), `results/data/backtests.csv` a `score` column per row and one row per family × period (find its writer with grep). Commit and push as soon as its tests pass, so the other slots can import it. **Files:** src/tradelab/evolver/score.py, src/tradelab/research/backfill.py, the backtests.csv writer, tests/unit/test_score.py (a quality filter that wins on score and loses on total; a thin edge stopped by the cost guard; zero days counted). **Docs:** docs/EVOLUTION.md (the score), docs/REPORTS.md (the column), CLAUDE.md Code map. ⚠ **Careful:** the cell format is read by research/candidates.py, the analyzer and the panel: add fields only, rename nothing.
 
 #### Climb and switch judged by the swing score, at once (T-120)
 Opus. Big. After T-119. The design §2. **No shadow step: the owner ordered on 2026-10-12 to skip it, the score rule decides from the day it lands.** A new evidence method `climb_score` behind `decide.climb_better` (the paired, swing-scaled daily gain ≥ 1.0 se, better or equal in ≥ 60% of the train years; floors: ≥ 100 trades, total > 0, R a trade after costs ≥ 1.0 × the cell's `cost_r`) and a new gate `decide.switch_better` used by `better()` in research/candidates.py (a higher score in 3Y and 5Y, a 10Y paired gain ≥ 1.3 se, the floors in each period; placebo, stress and the owner's hand pins unchanged). Bounds as the design proposes (z 1.0–2.0, year_share 0.60–0.80, switch z 1.0–2.0, cost_multiple 1.0–3.0). Both run under a new key `control/evolution.yaml` → `objective: total | score` (no `shadow` mode), set to `score` in the same commit; `total` stays only as the way back. Each switch and pick the score rule makes names both rules' numbers in results/EVOLVER.md and results/SINCE.md, so the Manager can read why. Don't raise `CLIMB_V` (T-126 does, once T-121's moves are in too). **Files:** src/tradelab/evolver/climb.py (the step rule), evidence/methods/, evidence/gates.py, control/evidence.yaml, control/evolution.yaml, research/candidates.py, research/since.py, evolver/report.py, their tests. **Docs:** docs/EVOLUTION.md §4, docs/EVIDENCE.md (the two gates), CLAUDE.md task F's better-version rule rewritten to the score rule. ⚠ **Careful:** Opus 2 (T-121) works in climb.py and variants.py at the same time: the step rule is yours, the moves are theirs; pull often.
@@ -134,6 +132,7 @@ The Inventor's (INVENTOR.md, PLAN.md → Inventions 1), not a session's. Build w
 - Review the partner's `mtf_pullback_xau` `python:` block, then `tradelab validate --run-python`. **Blocked by:** their `python:` block with `trend_label`, `swing_structure`, `momentum_label` (validated as sent 2026-10-01: no python block; asked in TL-2 #12).
 
 ## History
+2026-10-12 · Swing score function and the backfill's score column (T-119) · MEDIUM · DONE · evolver/score.py (daily R by exit day over the days with bars, score = total ÷ (sd × √days), the paired equal-swing gain per year, the cost guard); every backtest records its `days`, every backfill cell its `score`/`sd_day`; backtests.csv gains `score`, `sd_day`, `tracks` and one `ALL` row per version × period (sizing reads it)
 - 2026-10-12 · Size each family to an equal swing, switched off (T-122) · MEDIUM · DONE · research/sizing.py (monthly, frozen target, 0.25–3.0, ×1.5 step) writes control/sizing.yaml; the Trader risks per_trade × w only when enabled (off: unchanged); needs T-119 to write the 10Y whole-version row (symbol ALL, columns sd_day, n) in backtests.csv
 
 2026-10-12 · Add the seven new symbols the owner chose (T-123) · SMALL · DONE · USDCHF NZDUSD EURJPY GBPJPY UK100 JP225 XNGUSD in symbols, costs (estimates, no web check), groups (apidx, crypto, energy) and both broker maps; symbol cap test 20 to 30; T-124 can download

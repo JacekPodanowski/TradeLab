@@ -317,6 +317,11 @@ def test_the_backfill_runs_a_cell_and_writes_the_result(tmp_path):
     assert out["trades"] == len(out["trades_r"]) > 0
     summary = bf.state["cells"][cell.key]["summary"]
     assert "trades_r" not in summary and summary["trades"] == out["trades"]          # the state stays small
+    assert summary["score"] is not None and summary["sd_day"] > 0 and summary["score_days"] > 20   # T-119
+    from tradelab.backtest.run import backtest
+    one = backtest(root / "strategies/brk/v1.tsf.yaml", "EURUSD", "M15", datetime(2026, 1, 5, tzinfo=UTC),
+                   datetime(2026, 2, 1, tzinfo=UTC), cache=BarCache(tmp_path / "bars", Source(m1)))
+    assert len(one["days"]) >= 19 and all(isinstance(d, int) for d in one["days"])      # the days with bars
     assert f"{out['trades']}tr" in bf.write_summary(now).read_text()
     # a cell that only cached its bars while the engine didn't exist (blocked) runs every month once it does
     bf0 = Backfill(root, tmp_path / "data0", lambda: BarCache(tmp_path / "bars", Source(m1)), None,

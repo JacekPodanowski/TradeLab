@@ -6,7 +6,8 @@
 
 It does what `Backfill.run_cell` does, in one go: the warm-up bars before `start` (research.backfill.warmup_plan),
 then BackfillEngine month by month with every timeframe the track reads plus M1, then `finish()`. The result
-is the engine's summary plus `start`, `end`, `data_warning` and `m1_bars` (bars per month).
+is the engine's summary plus `start`, `end`, `data_warning`, `m1_bars` (bars per month) and `days` (the UTC days
+with M1 bars, as days since 1970: the swing score's zero days, evolver/score.py).
 
 The 6-month holdout is sealed: a period ending after it begins is refused (HoldoutError). Only the backfill's
 recorded `tradelab research holdout` opens it. The evolver (T-06), the Formationer (T-08) and research jobs
@@ -36,6 +37,7 @@ from ..research.backfill import data_warning, holdout_start, months, warmup_days
 from ..sync.client import TraderError, TraderUnreachable
 from ..strategy.spec import load
 from ..execution.costs import costs_for
+from ..evolver.score import bar_days
 from .engine import COSTS_V, BackfillEngine
 from .extra import extra_for
 
@@ -83,7 +85,7 @@ def backtest(strategy_path_or_doc, symbol: str, tf: str, start: datetime, end: d
              noise: dict | None = None) -> dict:
     """Backtest one track (symbol x timeframe) of a strategy over [start, end). `strategy_path_or_doc` is a TSF
     file or an already loaded document (e.g. an evolver variant). Returns the engine's summary
-    ({r, trades, pf, max_dd_r, sd_r, trades_r, exits, skipped, ...}) plus start, end, data_warning, m1_bars.
+    ({r, trades, pf, max_dd_r, sd_r, trades_r, exits, skipped, ...}) plus start, end, data_warning, m1_bars, days.
     Stopped by a scheduler worker (research/progress.py) it raises Cancelled with its checkpoint (the engine state
     after the last whole month); `resume` = that checkpoint goes on from there, with the same numbers. `features`
     adds `trade_features`: per trade the meta-label features known when it opened (research/metalabel.py)."""
@@ -131,6 +133,7 @@ def _run(path: Path, doc: dict, symbol: str, tf: str, start: datetime, end: date
     chunks = months(start, end)
     if resume and resume.get("costs_v") == COSTS_V and resume.get("months") == len(chunks):
         state, m1_bars, first = resume["state"], dict(resume["m1_bars"]), int(resume["month"])
+        days = set(resume.get("days") or [])
         state["path"] = str(path)                          # a variant's document is written to a new temp file
         engine._track(str(path), symbol, tf, doc)
     else:
@@ -141,24 +144,26 @@ def _run(path: Path, doc: dict, symbol: str, tf: str, start: datetime, end: date
             {x: _load(cache, symbol, x, w0, start, until=end) for x in plan}
         warm = {x: got[x][-n:] for x, n in plan.items()}
         state, m1_bars, first = engine.start(path, symbol, tf, start, end, warm), {}, 0
+        days = set()
     for i in range(first, len(chunks)):
         m0, m1 = chunks[i]
         ensure(cache, symbol, tf, m0, min(m1 + timedelta(days=1), end))     # a D1 bar opening on the last evening
         multi = getattr(cache, "load_rows_multi", None)
         month = multi(symbol, tfs, m0, m1, until=end) if multi else {x: _load(cache, symbol, x, m0, m1, until=end) for x in tfs}
         m1_bars[f"{m0:%Y-%m}"] = len(month["M1"])                          # the same minutes as before
+        days |= bar_days(month["M1"])                                      # the swing score's days (T-119)
         state = engine.run_month(state, month)
         if i + 1 < len(chunks):
             try:
                 progress.part(i + 1, len(chunks))
             except progress.Cancelled:                    # stopped: save the place, the next run goes on from it
                 raise progress.Cancelled({"month": i + 1, "months": len(chunks), "state": state, "m1_bars": m1_bars,
-                                          "costs_v": COSTS_V}) from None
+                                          "days": sorted(days), "costs_v": COSTS_V}) from None
         else:
             with progress.shielded():
                 progress.part(i + 1, len(chunks))
     return {**engine.finish(state), "start": start.isoformat(), "end": end.isoformat(), **({"stress": stress} if stress else {}),
-            "data_warning": data_warning(m1_bars), "m1_bars": m1_bars}
+            "data_warning": data_warning(m1_bars), "m1_bars": m1_bars, "days": sorted(days)}
 
 
 def _load(cache, symbol: str, tf: str, a: datetime, b: datetime, until: datetime | None = None):

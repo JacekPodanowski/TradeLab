@@ -10,6 +10,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 
 from .clean import iso, ts
+from ..evolver.score import cell_series, combine, day_of, stats as score_stats
 from .stats import MIN_TRADES, Z, summarize, verdict
 
 
@@ -72,6 +73,7 @@ class Model:
     overview: dict = field(default_factory=dict)
     costs: list[dict] = field(default_factory=list)
     backtests: list[dict] = field(default_factory=list)
+    backtest_versions: list[dict] = field(default_factory=list)   # one row per version x period, all tracks (T-119)
     health: dict = field(default_factory=dict)
     flags: list[dict] = field(default_factory=list)
     review: list[dict] = field(default_factory=list)
@@ -157,8 +159,43 @@ def backtest_rows(cells: list[dict]) -> list[dict]:
                 s.update(n=n, e=e, se=se, ci_lo=None if h is None else e - h, ci_hi=None if h is None else e + h,
                          pf=c.get("pf"), max_dd_r=c.get("max_dd_r") or 0.0, total_r=float(c.get("r") or 0),
                          conclusive=n >= MIN_TRADES)
+        sw = {k: c[k] for k in ("score", "sd_day") if c.get(k) is not None} or score_stats(cell_series(c))
         out.append({**{k: c.get(k) for k in ("variant", "family", "version", "symbol", "tf", "period", "start", "end",
-                                             "exits", "skipped", "data_warning")}, **s})
+                                             "exits", "skipped", "data_warning")}, **s,
+                    "score": sw.get("score"), "sd_day": sw.get("sd_day"), "tracks": 1})
+    return out
+
+
+def backtest_versions(cells: list[dict]) -> list[dict]:
+    """One row per version x period over all its done tracks (symbol and tf `ALL`, T-119): the trades of every
+    track in exit order, clustered by exit day, and the swing score of their summed daily R (evolver/score.py).
+    `tracks` = how many tracks it holds; the score is left empty when a track has no trade log."""
+    groups: dict[tuple, list[dict]] = defaultdict(list)
+    for c in cells:
+        groups[(c["variant"], c["period"])].append(c)
+    out = []
+    for (variant, period), cs in sorted(groups.items()):
+        trades, series = [], []
+        for c in cs:
+            f = c.get("trade_fields") or ["open", "exit", "side", "r"]
+            ie, ir = f.index("exit"), f.index("r")
+            trades += [(t[ie], float(t[ir])) for t in c.get("trade_log") or []]
+            series.append(cell_series(c))
+        trades.sort()
+        n = sum(int(c.get("trades") or 0) for c in cs)
+        if len(trades) == n:
+            s = summarize([r for _, r in trades], [day_of(x) for x, _ in trades])
+        else:                                           # an old cell without its trade log
+            s = summarize([float(x) for c in cs for x in c.get("trades_r") or []])
+        sw = score_stats(combine(series)) if all(x is not None for x in series) else {}
+        c0 = cs[0]
+        warn = sorted({c["data_warning"] for c in cs if c.get("data_warning")})
+        out.append({"variant": variant, "family": c0.get("family"), "version": c0.get("version"), "symbol": "ALL",
+                    "tf": "ALL", "period": period, "start": min(c.get("start") or "" for c in cs) or None,
+                    "end": max(c.get("end") or "" for c in cs) or None, "exits": None,
+                    "skipped": sum(int(c["skipped"]) for c in cs if isinstance(c.get("skipped"), (int, float))),
+                    "data_warning": "; ".join(warn) or None, **s,
+                    "score": sw.get("score"), "sd_day": sw.get("sd_day"), "tracks": len(cs)})
     return out
 
 
@@ -185,6 +222,7 @@ def build(trades: list[dict], dropped: dict, open_: list[dict], equity_rows: lis
     m.daily, m.equity_curve = daily_rows(trades, equity_rows)
     m.costs = costs_table(trades, model_costs, now - timedelta(days=30))
     m.backtests = backtest_rows(cells)
+    m.backtest_versions = backtest_versions(cells)
 
     eq = [r for r in equity_rows if (r.get("equity") if r.get("equity") is not None else r.get("balance")) is not None]
     equity = start = None

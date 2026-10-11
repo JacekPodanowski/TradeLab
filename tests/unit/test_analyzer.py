@@ -330,8 +330,9 @@ def test_backtest_cells_are_read_and_the_holdout_never(lab):
     (d / "EURUSD_M15_HO.json").write_text(json.dumps({"r": 99.0, "trades": 200, "sd_r": 1.0, "trades_r": [0.5] * 200}))
     lab.run()
     rows = list(csv.DictReader(io.StringIO(lab.read("data/backtests.csv"))))
-    assert [(r["variant"], r["period"], r["n"]) for r in rows] == [("alpha@v1", "1Y", "120")]   # GBPUSD: cost model 1
+    assert [(r["variant"], r["symbol"], r["period"], r["n"]) for r in rows] ==         [("alpha@v1", "EURUSD", "1Y", "120"), ("alpha@v1", "ALL", "1Y", "120")]   # GBPUSD: cost model 1; ALL: T-119
     assert float(rows[0]["e"]) == pytest.approx(sum(rs) / 120, abs=1e-4) and rows[0]["verdict"] in ("OPEN", "FAV")
+    assert rows[0]["score"] == "" and rows[1]["tracks"] == "1"          # no trade log: no score
     assert "alpha@v1|EURUSD@M15|1Y|120|" in lab.read("SUMMARY.md") and "HO" not in lab.read("families/alpha.md")
 
 

@@ -50,6 +50,7 @@ from typing import Callable, Protocol
 import yaml
 
 from ..codeversion import code_commit
+from ..evolver.score import bar_days, cell_series, stats as score_stats
 from ..sync.client import TraderError, TraderUnreachable
 
 log = logging.getLogger("tradelab.backfill")
@@ -129,6 +130,8 @@ class Engine(Protocol):
       stop and target trigger on the ask) and measures R from that fill, never from the signal bar's close;
     - `finish` returns {"r", "trades", "pf", "max_dd_r", "sd_r"} (sd_r = the SD of R per trade), so the
       grid can show an interval next to every result.
+    A done cell's summary also carries the swing score of its own daily R (`score`, `sd_day`, `score_days`:
+    evolver/score.py, T-119), from its trade log and the days with bars (`days`, kept in the result file only).
     The state must be JSON (it is checkpointed after every month)."""
     def start(self, strategy_path: Path, symbol: str, tf: str, start: datetime, end: datetime,
               warmup: dict[str, list]) -> dict: ...
@@ -434,12 +437,12 @@ class Backfill:
             self._retire(cell, e)
         if (cell.period != HOLDOUT and e.get("period_end") and e.get("state") != "done"
                 and datetime.fromisoformat(e["period_end"]) > holdout_start(now)):   # dated before the holdout rule
-            e.update(period_start=None, period_end=None, m1_bars={}, data_warning=None)
+            e.update(period_start=None, period_end=None, m1_bars={}, days=[], data_warning=None)
         if e.get("period_start") and e.get("period_end"):             # fixed when the cell first started
             start, end = datetime.fromisoformat(e["period_start"]), datetime.fromisoformat(e["period_end"])
         else:
             start, end = period_range(cell.period, now)
-            e.update(checkpoint=0, engine_state=None)
+            e.update(checkpoint=0, engine_state=None, days=[])
         e.update(state="running", period_start=start.isoformat(), period_end=end.isoformat(),
                  started_at=e.get("started_at") or now.isoformat(timespec="seconds"), error=None)
         self.save()
@@ -467,7 +470,9 @@ class Backfill:
                     return "paused"
                 m0, m1 = chunks[i]
                 self._ensure(cache, cell, m0, min(m1 + timedelta(days=1), end), e)   # a D1 bar opening on the last evening
-                e.setdefault("m1_bars", {})[f"{m0:%Y-%m}"] = len(cache.load(cell.symbol, "M1", m0, m1))
+                got_m1 = cache.load(cell.symbol, "M1", m0, m1)
+                e.setdefault("m1_bars", {})[f"{m0:%Y-%m}"] = len(got_m1)
+                e["days"] = sorted(set(e.get("days") or []) | bar_days(got_m1))      # the swing score's days (T-119)
                 if self.engine is not None:
                     engine_state = self.engine.run_month(engine_state, {x: cache.load(cell.symbol, x, m0, m1, until=end)
                                                                         for x in tfs})
@@ -480,7 +485,7 @@ class Backfill:
                 e.update(state="blocked", reason=NO_ENGINE, finished_at=datetime.now(UTC).isoformat(timespec="seconds"))
                 self.save()
                 return "blocked"
-            self._finish(cell, e, start, end, self.engine.finish(engine_state))
+            self._finish(cell, e, start, end, {**self.engine.finish(engine_state), "days": e.pop("days", [])})
             return "done"
         except NoBarSource as err:
             e.update(state="empty", reason=str(err))
@@ -520,6 +525,7 @@ class Backfill:
         return self.dir / cell.family / f"v{cell.version}" / f"{cell.symbol}_{cell.tf}_{cell.period}.json"
 
     def _finish(self, cell: Cell, e: dict, start: datetime, end: datetime, summary: dict, save: bool = True) -> None:
+        summary = {**summary, **score_stats(cell_series({"start": start.isoformat(), "end": end.isoformat(), **summary}))}
         out = self._path(cell)
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(json.dumps({"cell": cell.key, "start": start.isoformat(), "end": end.isoformat(),
