@@ -36,7 +36,7 @@ def test_the_helper_state_shows_its_mode_cores_and_why_it_backs_off(hp_client, t
                              "load": {"others_cpu": 55.0, "free_mb": 6144, "why": "other programs use 55% of the CPU"}}))
     html = hp_client.get("/p/helper").text
     assert "backoff · 2 of 8 cores · 1 running · others 55% CPU · 6.0 GB free" in html
-    assert "backing off: other programs use 55% of the CPU" in html
+    assert "backing off" not in html            # owner, 2026-10-11: the mode and "others 55% CPU" say enough
 
 
 def test_the_pcs_cores_and_the_finish_time_with_and_without_the_pc():
@@ -69,12 +69,12 @@ def test_the_work_line_shows_both_machines_and_why_the_pc_does_less(tmp_path):
     data = tmp_path / "data"
     assert work_line(data, VPS, True)["text"] == "VPS 4/4 · PC (off: the helper container isn't running)"
     _state(tmp_path)
-    assert work_line(data, VPS, True)["text"] == "VPS 4/4 · PC 6/8 (full power)"
+    assert work_line(data, VPS, True)["text"] == "VPS 4/4 · PC 6/8"
     _state(tmp_path, mode="backoff", running=[], load={"why": "other programs use 55% of the CPU"})
-    assert work_line(data, VPS, True)["text"] == "VPS 4/4 · PC 0/8 (back-off: other programs use 55% of the CPU)"
+    assert work_line(data, VPS, True)["text"] == "VPS 4/4 · PC 0/8"
     helper.set_sleep(data, 2)
     w = work_line(data, VPS, False)
-    assert w["pc"]["state"] == "sleep" and w["text"].startswith("VPS 4/4 (asleep) · PC 0/8 (asleep until ")
+    assert w["pc"]["state"] == "sleep" and w["text"] == "VPS 4/4 (asleep) · PC 0/8" and w["pc"]["why"].startswith("asleep until ")
 
 
 def test_sleep_and_wake_this_pc_from_the_panel_and_the_cores_card_shows_both(hp_client, tmp_path):
@@ -91,3 +91,10 @@ def test_sleep_and_wake_this_pc_from_the_panel_and_the_cores_card_shows_both(hp_
     assert hp_client.post("/api/helper/sleep?hours=1").json()["sleep"]["why"] == "sleep"
     assert hp_client.delete("/api/helper/sleep").json()["sleep"] is None
     assert "PC (off: the helper container" in hp_client.get("/p/research/cores").text
+
+
+def test_research_page_renders_the_helper_card_in_place(client):
+    """The live refresh morphs the page with the server's HTML: an empty #helperCard there wiped the card's buttons."""
+    html = client.get("/p/research").text
+    card = html.split('id="helperCard"', 1)[1].split('<h3 class="rs-sub">VPS</h3>', 1)[0]
+    assert "Full power" in card and "Sleep this PC" in card and 'hx-post="/p/helper/full"' in card

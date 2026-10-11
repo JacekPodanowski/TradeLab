@@ -76,7 +76,7 @@ def pc_part(data: Path, worker: dict | None = None, now: datetime | None = None)
             busy, cores, state = 0, int(h.get("known_cores") or 0), "off"
             why = "asleep, helper stopped" if sl else "off: the helper container isn't running"
     return {"state": state, "busy": busy, "cores": cores, "why": why,
-            "text": f"PC {busy}/{cores} ({why})" if cores else f"PC ({why})"}
+            "text": f"PC {busy}/{cores}" if cores else f"PC ({why})"}       # owner, 2026-10-11: no reason; `why` is the tooltip
 
 
 def vps_part(worker: dict | None, on: bool | None = None) -> dict:

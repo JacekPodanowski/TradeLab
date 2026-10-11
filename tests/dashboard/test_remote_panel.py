@@ -143,13 +143,6 @@ def test_wrong_token_is_reported(panel, server):
     assert "refused the token" in c.get("/p/research").text
 
 
-def test_vps_link_in_the_top_bar(tmp_path, server):
-    s = Settings(auth="none", published_host="127.0.0.1", repo_root=tmp_path, lab_url="http://vps:7778", lab_token=TOKEN,
-                 vps_panel_url="http://vps1:8800")
-    html = TestClient(create_app(s, lab_client=wire(server))).get("/").text
-    assert 'href="http://vps1:8800"' in html
-
-
 def test_every_listed_call_survives_the_wire_on_an_empty_lab(vps):
     """The real AnalyzerSource and every lab_pages call answer in JSON the codec can carry (no data yet = empty shapes)."""
     from tradelab.dashboard import lab_pages

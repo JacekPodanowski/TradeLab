@@ -13,6 +13,7 @@ The record: {at, cpu (% over the last ~10 s), cpu_now (the last 2 s), cores, fre
 a value it can't read is null (the helper then decides without it). Nothing names a program: only yes / no.
 The helper subtracts its own CPU and RAM (its cgroup) to get the other programs' load. Without a fresh file (over
 90 s old) the helper measures Docker's VM from /proc and can't see the owner at all.
+
 """
 from __future__ import annotations
 

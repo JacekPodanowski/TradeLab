@@ -18,8 +18,8 @@ new tasks back (a backtest unit: function and arguments) and runs each in one of
   CPU_WINDOW_S, the RAM that would be free without the helper, and from scripts/pc_load.py the seconds since the
   owner's last key or mouse input, a full-screen program, the camera or microphone in use). `Governor` picks:
   `backoff` (in use: a full-screen program, a video call or RAM under FREE_RAM_MIN_MB -> 0 workers; other programs
-  over OTHERS_CPU_MAX % -> BUSY_CORES; no new task; for QUIET_S after the last such sample), `away` (no input for
-  AWAY_S -> all cores but one), else `light` (the owner at the PC: HELPER_CORES, default a quarter of the cores).
+  over OTHERS_CPU_MAX % -> BUSY_CORES, 0 too; no new task; for QUIET_S after the last such sample), `away` (no input
+  for AWAY_S -> all cores), else `light` (the owner at the PC: HELPER_CORES, default LIGHT_CORES).
   Coming down, the helper doesn't wait for tasks to end: the extra ones save their places at once (Processes.
   cancel_one; their results go back as `done`, cancelled, and resume on the VPS) and one that hasn't within
   SAVE_GRACE_S is given back unfinished; the idle workers then exit, so their memory is freed. Without
@@ -63,8 +63,9 @@ CPU_WINDOW_S = 10.0            # CPU shares over this long (pc_load's `cpu` too)
 OTHERS_CPU_MAX = 30.0          # other programs above this % of the PC's CPU: back off
 FREE_RAM_MIN_MB = 4096         # under this much RAM free (without the helper's own): back off to 0 workers
 QUIET_S = 120                  # back off until this long after the last sample in use
-BUSY_CORES = 1                 # workers kept while other programs are busy (0 for full screen, a call, low RAM)
-AWAY_S = 600                   # no key or mouse input this long: the owner is away (all cores but one)
+BUSY_CORES = 0                 # workers kept while other programs are busy (owner, 2026-10-11: none, as for a call)
+LIGHT_CORES = 2                # the `light` level when HELPER_CORES is empty (owner, 2026-10-11)
+AWAY_S = 600                   # no key or mouse input this long: the owner is away (all cores; owner, 2026-10-11)
 SAVE_GRACE_S = 20              # coming down: a task that hasn't saved its place by then is given back unfinished
 HOST_LOAD_FRESH_S = 90         # data/helper/load.json older than this: measured from /proc instead
 FULL_HOURS = (1, 12)           # Full power lasts 1-12 h
@@ -255,8 +256,8 @@ class Load:
 
 class Governor:
     """How many cores the helper offers, by level (MODES): asleep 0; Full power all; `backoff` for QUIET_S after the
-    last sample in use (0 workers after a hard one, else BUSY_CORES; no new task); `away` (no input for AWAY_S) all
-    but one; else `light` (the owner at the PC)."""
+    last sample in use (0 workers after a hard one, else BUSY_CORES; no new task); `away` (no input for AWAY_S)
+    all; else `light` (the owner at the PC)."""
 
     def __init__(self, usual: int, most: int):
         self.most = max(1, most)
@@ -284,7 +285,7 @@ class Governor:
         if self.busy_at is not None and t - self.busy_at < QUIET_S:
             return min(BUSY_CORES, self.usual), False, "backoff"
         if self.away:
-            return max(1, self.most - 1, self.usual), True, "away"
+            return self.most, True, "away"
         return self.usual, True, "light"
 
 
@@ -339,7 +340,7 @@ class Helper:
         self.ex = executor if executor is not None else Processes(0)       # workers start when a core is used
         self.tree = tree
         most = most or os.cpu_count() or 1
-        usual = usual or remote_int("HELPER_CORES") or max(1, most // 4)     # the `light` level
+        usual = usual or remote_int("HELPER_CORES") or LIGHT_CORES     # the `light` level
         self.gov = Governor(min(usual, most), most)
         self.load = Load()
         self.sampler = sampler or (lambda: sample(self.data, self.clock))

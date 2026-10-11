@@ -19,13 +19,13 @@ PAGES = {
 
 def test_shell_has_topbar_status_and_nav(client):
     html = client.get("/").text
-    for id_, _ in [("overview", 0), ("strategies", 0), ("trades", 0), ("agent", 0), ("health", 0), ("review", 0)]:
+    for id_, _ in [("overview", 0), ("strategies", 0), ("trades", 0), ("agent", 0), ("health", 0)]:
         assert f'href="#{id_}"' in html
-    assert 'id="reviewCount"' in html and ">3</span>" in html
+    assert 'href="#review"' not in html and 'id="reviewCount"' not in html   # off the nav; #review still opens
     assert "Running" in html and '<span id="modeChip" class="mode demo">demo</span>' in html
     assert 'id="hbState" class="hb-state" title="Trader heartbeat">OK</span>' in html and "s ago" not in html
     assert 'id="medBtn"' in html and 'id="medData" hidden>' in html
-    assert 'hx-trigger="every 10s [!document.hidden]"' in html
+    assert 'hx-trigger="every 10s [!document.hidden], refresh"' in html
     assert "sample data" in html
     assert "integrity=" in html and "htmx/2.0.4" in html and "idiomorph@0.7.3" in html
 
@@ -51,7 +51,7 @@ def test_overview_numbers_always_carry_a_sign(client):
 def test_status_fragment_is_out_of_band_only(client):
     html = client.get("/p/status").text
     ids = re.findall(r'id="(\w+)"[^>]*hx-swap-oob="true"', html)
-    assert set(ids) == {"statusDot", "statusLbl", "modeChip", "hbState", "statusKv", "reviewCount", "medData", "workChip"}
+    assert set(ids) == {"statusDot", "statusLbl", "modeChip", "hbState", "statusKv", "medData", "workChip"}
 
 
 @pytest.mark.parametrize("part", ["tiles", "flags", "positions"])

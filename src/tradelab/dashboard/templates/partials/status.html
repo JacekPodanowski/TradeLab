@@ -1,8 +1,7 @@
-{% from "_macros.html" import status_parts, mode_chip, status_kv, review_badge, med_data, hb_state, work_chip %}
+{% from "_macros.html" import status_parts, mode_chip, status_kv, med_data, hb_state, work_chip %}
 {{ status_parts(st, oob=True) }}
 {{ mode_chip(st, oob=True) }}
 {{ hb_state(hb_ok, oob=True) }}
 {{ status_kv(st, oob=True) }}
-{{ review_badge(st.review_open, oob=True) }}
 {{ med_data(med, oob=True) }}
 {{ work_chip(work, oob=True) }}

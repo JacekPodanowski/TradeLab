@@ -40,7 +40,7 @@ def test_the_levels_light_away_and_back_at_once_when_the_owner_returns():
     g.update(0, {"idle_s": 5.0})
     assert g.want(0, False) == (2, True, "light")                 # the owner at the PC: a few cores
     g.update(2, {"idle_s": H.AWAY_S})
-    assert g.want(2, False) == (7, True, "away")                  # away 10 min: all cores but one
+    assert g.want(2, False) == (8, True, "away")                  # away 10 min: all cores
     g.update(4, {"idle_s": 0.5})
     assert g.want(4, False) == (2, True, "light")                 # a key pressed: light on the next read
     g = H.Governor(usual=2, most=8)
@@ -51,12 +51,12 @@ def test_the_levels_light_away_and_back_at_once_when_the_owner_returns():
 def test_the_back_off_holds_after_the_last_busy_sample_and_full_power_ignores_it():
     g = H.Governor(usual=2, most=8)
     g.update(10, {"over": True, "hard": False, "idle_s": 1.0})
-    assert g.want(12, False) == (1, False, "backoff")             # other programs busy: one worker, no new task
+    assert g.want(12, False) == (0, False, "backoff")             # other programs busy: no worker, no new task
     g.update(14, {"over": True, "hard": True, "idle_s": 1.0})
     assert g.want(16, False) == (0, False, "backoff")             # full screen, a call or low RAM: none
     g.update(20, {"over": False, "idle_s": 900.0})
     assert g.want(14 + H.QUIET_S - 1, False) == (0, False, "backoff")
-    assert g.want(14 + H.QUIET_S, False) == (7, True, "away")
+    assert g.want(14 + H.QUIET_S, False) == (8, True, "away")
     assert g.want(16, True) == (8, True, "full")                  # Full power: all cores, the back-off ignored
 
 

@@ -125,7 +125,10 @@ function morph(target, html, style) {
   charts.forEach(c => TLCharts.hydrate(one(c)));
   added.forEach(n => TLCharts.hydrate(n));
   if (texts.length + added.length <= MAX_ANIM) {                // a whole new page just appears: no confetti
-    for (const [node, from, to] of texts) { if (!node.isConnected) continue; countTo(node, from, to); flash(node.parentElement); }
+    for (const [node, from, to] of texts) {
+      if (!node.isConnected || node.parentElement.closest("[data-quiet]")) continue;   // data-quiet: values that change too often to glow (owner, 2026-10-11)
+      countTo(node, from, to); flash(node.parentElement);
+    }
     if (!calm()) added.forEach(n => { if (n.isConnected) n.classList.add("live-in"); });
   }
   glideAll(style === "outerHTML" ? document.getElementById(target.id) || main : target);
@@ -158,6 +161,22 @@ async function liveTick() {
 }
 setInterval(liveTick, LIVE_MS);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) liveTick(); });
+/* Sleep, Wake, Full power or zzz clicked (owner, 2026-10-11: "more responsive"): the helper applies it at its next
+   2 s sync and the VPS fills the new cores on the ones after, so the top bar, the page and the helper card look again
+   a few times over the next ~10 s instead of waiting for their 10-30 s polls. */
+const FOLLOW_MS = [1500, 3500, 6000, 10000];
+function followHelper() {
+  FOLLOW_MS.forEach(ms => setTimeout(() => {
+    htmx.trigger("#statusPoll", "refresh");
+    const card = document.getElementById("helperCard");
+    if (card) htmx.trigger(card, "refresh");
+    liveTick();
+  }, ms));
+}
+document.body.addEventListener("htmx:afterRequest", e => {
+  const path = (e.detail.requestConfig && e.detail.requestConfig.path) || "";
+  if (e.detail.successful && /^\/p\/(helper\/(full|sleep)|meditate)/.test(path)) followHelper();
+});
 
 /* progress bars glide between the 10% steps a task reports (research/progress.py STEPS), at the task's expected pace (data-expect: the
    scheduler's learned seconds) or its pace so far, never past its next step: one transform animation per bar,

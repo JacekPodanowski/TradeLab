@@ -41,7 +41,7 @@
 
 {# both machines' work in the top bar (T-102): "VPS 4/4 · PC 6/8 (backed off)" #}
 {% macro work_chip(work, oob=False) %}
-<span class="sample work-chip" id="workChip"{% if work and work.vps.cores %} title="research cores in use: the VPS's own, then this PC's helper ({{ work.pc.why }})"{% else %} hidden{% endif %}{{ oob_attr(oob) }}>{% if work and work.vps.cores %}VPS {{ work.vps.busy }}/{{ work.vps.cores }}{% if work.vps.asleep %} zzz{% endif %} · PC {% if work.pc.cores %}{{ work.pc.busy }}/{{ work.pc.cores }}{% endif %}{% if work.pc.state not in ('normal', 'light', 'away', 'full') %} ({{ work.pc.state }}){% elif work.pc.state == 'full' %} (full){% endif %}{% endif %}</span>
+<span class="sample work-chip" id="workChip"{% if work and work.vps.cores %} title="research cores in use: the VPS's own, then this PC's helper ({{ work.pc.why }})"{% else %} hidden{% endif %}{{ oob_attr(oob) }}>{% if work and work.vps.cores %}VPS {{ work.vps.busy }}/{{ work.vps.cores }}{% if work.vps.asleep %} zzz{% endif %} · PC {% if work.pc.cores %}{{ work.pc.busy }}/{{ work.pc.cores }}{% endif %}{% endif %}</span>
 {% endmacro %}
 
 {# meditation: the data the button's countdown runs from (the button itself stays, so the digits roll smoothly) #}

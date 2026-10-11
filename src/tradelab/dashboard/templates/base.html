@@ -1,4 +1,4 @@
-{% from "_macros.html" import logo, status_parts, mode_chip, status_kv, review_badge, med_data, med_icons, hb_state, work_chip %}
+{% from "_macros.html" import logo, status_parts, mode_chip, status_kv, med_data, med_icons, hb_state, work_chip %}
 <!doctype html>
 <html lang="en">
 <head>
@@ -23,7 +23,7 @@
 
     <nav class="main" aria-label="Main">
       {% for id, name in pages %}
-      <a href="#{{ id }}" data-page="{{ id }}">{{ name }}{% if id == "review" %} {{ review_badge(st.review_open) }}{% endif %}</a>
+      <a href="#{{ id }}" data-page="{{ id }}">{{ name }}</a>
       {% endfor %}
     </nav>
 
@@ -31,7 +31,6 @@
       <span class="stale-note" id="staleNote" hidden></span>
       {% if sample %}<span class="sample">sample data</span>{% endif %}
       {{ work_chip(work) }}
-      {% if vps_panel_url %}<a class="sample" href="{{ vps_panel_url }}" target="_blank" rel="noopener" title="The VPS and its containers: CPU, RAM, disk, limits (VPS Manager)">VPS</a>{% endif %}
       <button class="med{{ ' on' if med }}" id="medBtn" type="button" aria-pressed="{{ 'true' if med else 'false' }}"
               aria-label="{{ 'Wake this PC now: the helper takes tasks again' if med else 'Sleep this PC 2 hours: the helper stops, the VPS keeps researching' }}"
               title="{{ 'This PC sleeps: the helper takes no tasks. Click to wake it now.' if med else 'Sleep this PC 2 h: the helper hands its tasks back to the VPS and frees the PC (the VPS keeps researching)' }}">
@@ -56,7 +55,7 @@
 </header>
 
 {# status poll: the response is only out-of-band swaps, so the button keeps focus and the popover stays open #}
-<div id="statusPoll" hx-get="/p/status" hx-trigger="every 10s [!document.hidden]" hx-swap="none" hidden></div>
+<div id="statusPoll" hx-get="/p/status" hx-trigger="every 10s [!document.hidden], refresh" hx-swap="none" hidden></div>
 
 <main id="main" aria-live="polite"></main>
 <footer id="foot">{% if sample %}Sample data (DASHBOARD_FIXTURES=1). Set DASHBOARD_FIXTURES=0 for the real panel.{% endif %}</footer>

@@ -34,12 +34,11 @@ def test_api_post_validation(client):
     assert client.post("/api/review/nope", json={"decision": "keep"}).status_code == 404
 
 
-def test_htmx_post_returns_item_and_new_badge(client):
+def test_htmx_post_returns_item(client):
     res = client.post("/p/review/orb-v2-pin", data={"decision": "pin"}, headers={"HX-Request": "true"})
     assert res.status_code == 200
     assert 'id="rv-orb-v2-pin"' in res.text and "Pin recorded" in res.text
     assert 'class="btn rec done" id="rv-orb-v2-pin-pin"' in res.text
-    assert 'id="reviewCount"' in res.text and 'hx-swap-oob="true">2</span>' in res.text
 
 
 def test_fixture_mode_never_touches_the_repo(client, tmp_path):

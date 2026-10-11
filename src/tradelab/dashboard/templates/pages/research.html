@@ -11,10 +11,10 @@
        the VPS's research is paused only by the plainly labelled control below (control/research.yaml on the VPS,
        through the lab-api) or the VPS Manager; the schedule stays in control/research.yaml, the CLI and the API #}
     <div class="card">
-      <div class="card-h"><h2>Quick actions</h2><span class="hint">{% if work %}{{ work.text }}{% else %}the VPS always works; this PC helps{% endif %}</span></div>
+      <div class="card-h"><h2>Quick actions</h2><span class="hint"{% if work %} title="this PC: {{ work.pc.why }}"{% endif %}>{% if work %}{{ work.text }}{% else %}the VPS always works; this PC helps{% endif %}</span></div>
       <div class="rs-actions">
         <h3 class="rs-sub">This PC</h3>
-        <div class="rs-actions" id="helperCard" hx-get="/p/helper" hx-trigger="load, every 30s [!document.hidden]" hx-swap="innerHTML"></div>
+        <div class="rs-actions" id="helperCard" hx-get="/p/helper" hx-trigger="every 30s [!document.hidden], refresh" hx-swap="innerHTML">{% include "partials/helper_card.html" %}</div>
         <h3 class="rs-sub">VPS</h3>
         <div class="rs-line">
           <span class="rs-lbl">Pause VPS research</span>

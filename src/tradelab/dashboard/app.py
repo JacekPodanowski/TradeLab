@@ -27,6 +27,7 @@ from .settings import Settings
 PAGES = [("overview", "Overview"), ("strategies", "Strategies"), ("formations", "Formations"), ("trades", "Trades"), ("trader", "Trader"),
          ("research", "Research"), ("harvester", "WebHarvester"), ("agent", "Agent"), ("health", "Health"), ("review", "Review")]
 PAGE_IDS = {p for p, _ in PAGES}
+NAV = [p for p in PAGES if p[0] != "review"]   # owner, 2026-10-11: Review left the nav for room; #review still opens
 PUBLIC = ("/login", "/static/", "/healthz")
 TRADES_PAGE_LIMIT = 50
 HEARTBEAT_OK_S = 180          # the Trader's heartbeat as lab-sync (every minute) last saw it; older = ERROR
@@ -81,15 +82,16 @@ def create_app(settings: Settings | None = None, source=None, lab_client: LabCli
 
     def render(request: Request, name: str, status_code: int = 200, **ctx) -> HTMLResponse:
         ctx.update(sample=source.sample, auth_on=auth is not None, user=getattr(request.state, "user", None),
-                   now=source.now(), pages=PAGES, broker=os.environ.get("BROKER", "").upper(),
-                   remote=client is not None, vps_panel_url=settings.vps_panel_url)
+                   now=source.now(), pages=NAV, broker=os.environ.get("BROKER", "").upper(),
+                   remote=client is not None)
         return templates.TemplateResponse(request, name, ctx, status_code=status_code)
 
     data = settings.repo_root / "data"
     call = client.call if client else lab_pages.local_call(settings.repo_root, data)    # on the VPS, or here
     def work(ctx: dict) -> dict:
         """Both machines' work (T-102): the VPS's cores from its status, this PC's from data/helper/."""
-        return {"work": helper_panel.work_line(data, ctx.get("worker"), (ctx.get("st") or {}).get("on"))}
+        return {"work": helper_panel.work_line(data, ctx.get("worker"), (ctx.get("st") or {}).get("on")),
+                **helper_panel.ctx(data)}                      # the helper card rendered in place: a live morph keeps it
 
     lab_pages.register(app, render, settings.repo_root, data, call, local=work)
     helper_panel.register(app, render, data)                   # the PC helper: this machine's own (data/helper/)
