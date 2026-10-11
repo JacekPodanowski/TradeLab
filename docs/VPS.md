@@ -24,6 +24,18 @@ It gets its bars from the VPS, never from the broker: only the Trader logs in.
 **The private link** (phase 2/3) is Tailscale: a free app on the PC and the VPS that puts them on one private
 network. Nothing new is exposed to the internet. Until then the panel is reached through an SSH tunnel (below).
 
+**One token, one address, one port per service** (agreed by T-88 and T-89, 2026-10-11). Every service on the link
+checks the same secret, `LAB_TOKEN` (`Authorization: Bearer <LAB_TOKEN>`; a long random string in `.env`, so the
+VPS Manager's push gives the VPS the same one), and binds only to the VPS's Tailscale address:
+
+| Key | Where | What |
+|---|---|---|
+| `LAB_TOKEN` | `.env` (both) | the one secret of the link; empty = every service on the link stays off |
+| `LAB_LINK_HOST` | `.env.vps` | the VPS's Tailscale address (100.x.y.z) the services publish their ports on; empty = 127.0.0.1 (nothing reachable) |
+| `LAB_VPS_HOST` | `.env` (PC) | the VPS's Tailscale name or address, as the PC reaches it (e.g. `vps1`) |
+| `LAB_API_PORT` | both | `7778`: the read-only `lab-api` the PC's panel reads (phase 3, T-89) |
+| `LAB_HELPER_PORT` | both | `7779`: the research coordinator's helper link, which leases tasks to the PC helper (phase 2, T-88) |
+
 ## The settings (.env on the PC, .env.vps for the VPS)
 
 | Key | PC (`local`) | VPS (`vps`) | What it does |
