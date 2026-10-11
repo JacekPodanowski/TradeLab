@@ -139,3 +139,4 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-11 · **nas100_turn_of_month_wide** · retest of K-indices-003: excess +0.07R, q 0.556 on 216 events; +0.03R as a trade on 218, interval spans 0
 - 2026-10-11 · **td_sequential_setup** · rejected; 7,276 events; excess -0.01 R; as a trade -0.13R after costs on 7,541
 - 2026-10-11 · **three_line_strike** · rejected; 1,488 events; excess +0.09 R; as a trade -0.03R after costs on 1,555
+- 2026-10-11 · **overnight_first_halfhour_reversal** · rejected; 4,820 events; excess +0.01 R; as a trade -0.16R after costs on 4,811

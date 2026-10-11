@@ -1,0 +1,40 @@
+# Harvested from explore-20261011-2101#2 by the free research agents (2026-10-11); imported untested (T-64).
+formation: '1'
+id: gold_london_open_0815
+name: Gold London-open 08:00-08:15 GMT candle continuation
+kind: timing
+source:
+  type: practitioner
+  ref: Mauricio Vellasquez, MQL5 blog 770149, five XAUUSD time zones
+  link: https://www.mql5.com/en/blogs/post/770149
+  summary: 'On gold the 08:00-08:15 GMT candle''s direction tends to match the following three hours.
+
+    '
+  harvest: explore-20261011-2101#2
+description: 'The first 15-minute candle of the London session sets the European-morning bias: its close above/below its open
+  is claimed to persist for the next three hours of gold trading.
+
+  '
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - M15
+session:
+  timezone: UTC
+  windows:
+  - - 08:00
+    - '11:30'
+params: {}
+indicators:
+  atr:
+    fn: atr
+    length: 14
+detect:
+  long: time_is("08:15") and close > open
+  short: time_is("08:15") and close < open
+claim:
+  horizon_bars: 12
+  direction: with
+  move_atr: 1.0
+status: untested
