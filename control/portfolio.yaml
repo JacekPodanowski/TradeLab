@@ -46,6 +46,7 @@ families:
   ger40_ma_stack_rsi_engulf_long: {enabled: false}   # harvested ger40-dax-intraday-long-trend-variants#4 2026-10-12
   ichimoku_silver_h1: {enabled: false}   # harvested xagusd-silver-h4-d1-trend-rules#1 2026-10-12
   xauusd_quiet_donchian: {enabled: false}   # harvested gold-d1-turtle-and-channel-exits-numbers#1 2026-10-12
+  apex_180d_breakout: {enabled: false}   # harvested sol-eth-h4-d1-rules-with-fees#1 2026-10-12
 
 # Example of later entries written by the Manager:
 #  london_breakout: {enabled: true, pin: [v3], prune: [v2, v5], note: "v3 best E after costs"}

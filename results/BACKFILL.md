@@ -1,10 +1,11 @@
-# BACKFILL  2026-10-12 12:02 UTC
-cells 656: done 656
+# BACKFILL  2026-10-12 12:12 UTC
+cells 664: done 664
 engine: ready
 read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge shows only when the interval stays above 0; ! = data warning (below); 5Y/10Y run first where 3Y is promising or 1Y or 3Y is positive, the other tracks last in the Lab's free time (held = waiting for 3Y, or for its symbol's history to finish downloading); stale = done under an older cost model, running again under costs v3; score = the version's swing score, its total R ÷ (sd of its daily R × √days) over all its tracks: the climb and the switch compare versions by it (CLAUDE.md task F, docs/EVOLUTION.md §4.2)
 
 | strategy | 1Y | 3Y | 5Y | 10Y |
 |---|---|---|---|---|
+| apex_180d_breakout@v1 | -4.8R 6tr (-0.81R/tr ±0.27) score -2.25 n<100 | +8.1R 20tr (+0.41R/tr ±1.83) score +0.37 n<100 | +8.1R 20tr (+0.41R/tr ±1.83) score +0.37 n<100 ! | +7.9R 31tr (+0.25R/tr ±1.41) score +0.30 n<100 ! |
 | bb_rsi_mean_reversion_h4@v1 | +4.6R 128tr (+0.04R/tr ±0.12) score +0.43 | +18.5R 371tr (+0.05R/tr ±0.07) score +0.97 | +20.3R 630tr (+0.03R/tr ±0.06) score +0.81 | +3.2R 1302tr (+0.00R/tr ±0.04) score +0.09 |
 | bb_rsi_mean_reversion_h4@v2 | +5.1R 128tr (+0.04R/tr ±0.12) score +0.47 | +20.4R 373tr (+0.05R/tr ±0.07) score +1.07 | +24.2R 633tr (+0.04R/tr ±0.06) score +0.97 | +16.6R 1319tr (+0.01R/tr ±0.04) score +0.48 |
 | btc_asian_sweep_reclaim@v1 | +11.6R 134tr (+0.09R/tr ±0.10) score +1.10 | +20.0R 422tr (+0.05R/tr ±0.07) score +0.89 | -13.9R 608tr (-0.02R/tr ±0.06) score -0.49 | -107.6R 997tr (-0.11R/tr ±0.05) score -2.65 ! |
@@ -111,6 +112,9 @@ Newly last in the queue:
 - w52wh_long@v1|NAS100|H4: 3Y -0.104R/tr n=29 → -0.106R/tr n=29
 
 Data warnings (months without bars or thin ones):
+- apex_180d_breakout@v1|SOLUSD|H4|5Y: 11 of 60 months without bars (2021-04 .. 2022-02); 1 thin months (2022-03)
+- apex_180d_breakout@v1|ETHUSD|H4|10Y: 17 of 120 months without bars (2016-04 .. 2017-08); 2 thin months (2017-09, 2018-10)
+- apex_180d_breakout@v1|SOLUSD|H4|10Y: 71 of 120 months without bars (2016-04 .. 2022-02); 1 thin months (2022-03)
 - btc_asian_sweep_reclaim@v1|BTCUSD|M15|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
 - btc_asian_sweep_reclaim@v1|BTCUSD|H1|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
 - chandelier_exit_trend@v1|BTCUSD|H4|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)

@@ -1,0 +1,106 @@
+# Harvested from sol-eth-h4-d1-rules-with-fees#1 by the free research agents (2026-10-12); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: apex_180d_breakout
+  version: 1
+  name: Apex 180-day-high breakout
+  author: webharvester
+  created: '2026-10-12'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: ETHUSD, SOLUSD. Enter the next H4 open when the close is above the previous 180-day (1080-bar)
+    high, with the 50-SMA above the 200-SMA; stop 2 ATR; move to break-even at 2R; trail the rest with the 20-bar low. Source:
+    EstebanSP23, crypto_systematic_research (2_strategies/02_apex_no_pyramid). NOT CODED: the source''s volume > 1.5x 20-bar-average
+    filter, and its 50%-off-at-2R partial exit (replaced here by break-even-at-2R plus the 20-bar-low trail), because the
+    vocabulary has no volume input and no partial scale-out.
+
+    '
+  tags:
+  - breakout
+  - trend
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: sol-eth-h4-d1-rules-with-fees#1
+market:
+  symbols:
+  - ETHUSD
+  - SOLUSD
+  timeframes:
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  - sat
+  - sun
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 1440h
+params:
+  lookback: 1080
+  sl_atr: 2.0
+  be_at_r: 2.0
+  trail_len: 20
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  dc:
+    fn: donchian
+    length: $lookback
+  sma50:
+    fn: sma
+    length: 50
+  sma200:
+    fn: sma
+    length: 200
+filters:
+- name: up_trend
+  when: close > sma50 and sma50 > sma200
+open:
+  long:
+    trigger: close > dc.upper[1]
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  break_even:
+    at_r: $be_at_r
+  trailing:
+    type: lowest
+    length: $trail_len
+    activate_r: $be_at_r
+evolution:
+  tune:
+    lookback:
+      role: entry
+      choices:
+      - 540
+      - 1080
+      - 2160
+    sl_atr:
+      role: stop
+    be_at_r:
+      role: exit
+    trail_len:
+      role: exit
+      choices:
+      - 10
+      - 20
+      - 40
+risk:
+  size: default
