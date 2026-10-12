@@ -12,17 +12,17 @@ Research queue: empty: the cores are free.
   - … 8 more
 - formation verdicts: 4 new or moved → results/formations/INDEX.md:
   - disc_nas100_h1_252699_up06: needs_more_data (edge +0.15 R (q 0.008), +0.05R/trade, CI spans 0)
-  - xauusd_rsi_momentum: needs_more_data (inconclusive: excess +0.08 R, q 0.303; as a trade -0.03R after costs on 1009)
+  - outside_day_reversal: needs_more_data (EvidenceError: decide.climb_better: unknown method 'climb_score' (known: any, bh, bootstra)
   - … 2 more
 - job answers: 6 new → results/jobs/<name>.md: auto-placebo-ger40_h1_dual_ma_long_trend-v1, auto-placebo-volatility_regime_momentum-v1, auto-placebo-xauusd_d1_regime_pullback-v1 …
 - evolver: 6 search(es) → results/EVOLVER.md: 6 kept, 0 refused, 0 error(s)
   - chandelier_exit_trend: nothing (no evolution: no step better on train, at full and half steps)
   - disc_nas100_h1_252699_up06_f: nothing (no evolution: no step better on train, at full and half steps)
-- drafts from the free agents → research/intake.jsonl: 16 archived, 28 imported, 2 invalid
-- archived: 29 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- drafts from the free agents → research/intake.jsonl: 18 archived, 28 imported, 2 invalid
+- archived: 31 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-12 · **spike_fade** · 3Y -0.032R/tr on 224 (not above +0.02: no edge now), 10Y -8.8R (-0.01R/tr) on 914: none overall
   - 2026-10-12 · **xauusd_london_open_break** · 3Y -0.094R/tr on 485 (not above +0.02: no edge now), 10Y -106.2R (-0.09R/tr) on 1129
-  - … 27 more
+  - … 29 more
 - strategies made from formations: disc_nas100_h1_252699_up06_f → strategies/
 - nothing new: version switches
 
@@ -41,17 +41,17 @@ Decisions left for the Manager:
   - … 15 more
 - formation verdicts: 4 new or moved → results/formations/INDEX.md:
   - disc_nas100_h1_252699_up06: needs_more_data (edge +0.15 R (q 0.008), +0.05R/trade, CI spans 0)
-  - xauusd_rsi_momentum: needs_more_data (inconclusive: excess +0.08 R, q 0.303; as a trade -0.03R after costs on 1009)
+  - outside_day_reversal: needs_more_data (EvidenceError: decide.climb_better: unknown method 'climb_score' (known: any, bh, bootstra)
   - … 2 more
 - job answers: 12 new → results/jobs/<name>.md: auto-placebo-bb_rsi_mean_reversion_h4-v2, auto-placebo-ger40_h1_dual_ma_long_trend-v1, auto-placebo-golden_master-v4 …
 - evolver: 11 search(es) → results/EVOLVER.md: 11 kept, 0 refused, 0 error(s)
   - bb_rsi_mean_reversion_h4: nothing (no evolution: no step better on train, at full and half steps)
   - chandelier_exit_trend: nothing (no evolution: no step better on train, at full and half steps)
-- drafts from the free agents → research/intake.jsonl: 21 archived, 34 imported, 4 invalid
-- archived: 35 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- drafts from the free agents → research/intake.jsonl: 23 archived, 34 imported, 4 invalid
+- archived: 37 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-11 · **smash_day_reversal** · 3Y -0.21R/tr ±0.05 on 3045: loses now, the interval is below 0
   - 2026-10-11 · **xauusd_power_of_3** · 3Y -0.007R/tr on 362 (not above +0.02: no edge now), 10Y -53.8R (-0.05R/tr) on 1136: none o
-  - … 33 more
+  - … 35 more
 - strategies made from formations: disc_nas100_h1_252699_up06_f → strategies/
 - nothing new: version switches
 

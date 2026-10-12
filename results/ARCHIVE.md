@@ -3,9 +3,8 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- strategy **btc_cme_close_reversal**: 3Y -0.28R/tr ±0.06 on 777: loses now, the interval is below 0
-- formation **xauusd_rsi_momentum**: superseded by xauusd_rsi_momentum_wide (the same claim on more data: rejected); 583 events; excess +0.07 R; as a trade -0.03R after costs on 1,009
-- formation **xauusd_rsi_momentum_wide**: rejected; 33,157 events; excess +0.03 R; as a trade -0.19R after costs on 57,840
+- formation **morning_evening_star**: rejected; 5,431 events; excess +0.00 R; as a trade -0.12R after costs on 5,672
+- formation **three_soldiers_crows**: rejected; 1,538 events; excess +0.03 R; as a trade -0.07R after costs on 1,583
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-12 · **xngusd_eia_pre_range_break** · 3Y -0.61R/tr ±0.09 on 262: loses now, the interval is below 0
@@ -82,8 +81,10 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - formation: 2026-10-12 · **xauusd_overlap_range_break_filtered** · rejected; 1,354 events; excess -0.06 R; as a trade -0.23R after costs on 1,731
 - formation: 2026-10-12 · **xauusd_midday_half_hour_momentum** · rejected; 2,574 events; excess -0.00 R; as a trade -0.11R after costs on 2,574
 - formation: 2026-10-12 · **xagusd_late_half_hour_momentum** · rejected; 2,445 events; excess -0.00 R; as a trade -0.78R after costs on 1,689
+- formation: 2026-10-12 · **three_soldiers_crows** · rejected; 1,538 events; excess +0.03 R; as a trade -0.07R after costs on 1,583
 - formation: 2026-10-12 · **round_number_breakout** · rejected; 3,512 events; excess +0.00 R; as a trade -0.12R after costs on 8,714
 - formation: 2026-10-12 · **mp_ib_extreme_order** · rejected; 5,028 events; excess +0.03 R; as a trade -0.16R after costs on 5,021
+- formation: 2026-10-12 · **morning_evening_star** · rejected; 5,431 events; excess +0.00 R; as a trade -0.12R after costs on 5,672
 - formation: 2026-10-12 · **low_vol_prior_day_break_wide** · rejected; 6,577 events; excess +0.15 R; as a trade -0.13R after costs on 8,602
 - formation: 2026-10-12 · **low_vol_prior_day_break** · superseded by low_vol_prior_day_break_wide (the same claim on more data: rejected); 423 events; excess +0.10 R; as a trade +0.06R after costs on 548
 - formation: 2026-10-12 · **disc_nas100_h1_252699_up05** · rejected; 1,151 events; excess -0.02 R; as a trade -0.10R after costs on 1,776

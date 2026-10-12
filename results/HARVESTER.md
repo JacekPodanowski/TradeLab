@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** idle
+**Agent:** running `explore-20261012-0242` since 2026-10-12T02:42:23Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -13,11 +13,11 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `trend-exit-and-stop-research-for-breakouts` | result in research/inbox/free/trend-exit-and-stop-research-for-breakouts.md (2026-10-11) · 31 searches of about 10 |
 | `gold-regime-filters-d1-published` | result in research/inbox/free/gold-regime-filters-d1-published.md (2026-10-11) · 27 searches of about 10 |
 | `fx-majors-h4-d1-trend-and-reversal-rules` | result in research/inbox/free/fx-majors-h4-d1-trend-and-reversal-rules.md (2026-10-12) · 25 searches of about 10 |
-| `explore-20261012-0121` | result in research/inbox/free/explore-20261012-0121.md (2026-10-12) · 19 searches of about 15 |
 | `explore-20261012-0133` | result in research/inbox/free/explore-20261012-0133.md (2026-10-12) · 14 searches of about 15 |
 | `explore-20261012-0153` | result in research/inbox/free/explore-20261012-0153.md (2026-10-12) · 10 searches of about 15 |
 | `explore-20261012-0204` | result in research/inbox/free/explore-20261012-0204.md (2026-10-12) · 16 searches of about 15 |
 | `explore-20261012-0224` | result in research/inbox/free/explore-20261012-0224.md (2026-10-12) · 18 searches of about 15 |
+| `explore-20261012-0242` | running |
 
 ## Imports
 
@@ -25,8 +25,8 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-10-12 | `formations/morning_evening_star.yaml` | explore-20261012-0224#2 | testing |
-| 2026-10-12 | `formations/three_soldiers_crows.yaml` | explore-20261012-0224#1 | testing |
+| 2026-10-12 | `morning_evening_star` |  | archived: rejected; 5,431 events; excess +0.00 R; as a trade -0.12R after costs on 5,672 |
+| 2026-10-12 | `three_soldiers_crows` |  | archived: rejected; 1,538 events; excess +0.03 R; as a trade -0.07R after costs on 1,583 |
 | 2026-10-12 | `strategies/xtiusd_monday_short/v1.tsf.yaml` | explore-20261012-0204#3 | testing |
 | 2026-10-12 | `strategies/xauusd_friday_long/v1.tsf.yaml` | explore-20261012-0204#2 | testing |
 | 2026-10-12 | `btc_cme_close_reversal` | explore-20261012-0204#1 | archived: 3Y -0.28R/tr ±0.06 on 777: loses now, the interval is below 0 |

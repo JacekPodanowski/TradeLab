@@ -55,4 +55,26 @@ claim:
   horizon_bars: 8
   direction: with
   move_atr: 1.0
-status: untested
+status: rejected
+results:
+  tested: '2026-10-12'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 5431
+  excess_r: 0.001
+  ci: [-0.021, 0.023]
+  p: 0.9511
+  q: 1.0
+  hit: 0.455
+  baseline_hit: 0.45
+  backtest:
+    trades: 5672
+    e_r: -0.121
+    ci: [-0.143, -0.099]
+    pf: 0.77
+    total_r: -686.3
+    cost_atr: 0.12
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.00 R, 90% CI top +0.02 < 0.1; as a trade -0.12R after costs on 5672'
+  report: results/formations/morning_evening_star.md
