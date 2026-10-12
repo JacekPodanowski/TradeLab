@@ -127,6 +127,8 @@ No other code changes.
 
 It is the trial count for `bh`, `online_fdr` and `dsr`, and the calibrator's input. T-16 imports the evolver's `registry.jsonl` and the Formationer's `tests.jsonl` into it once; afterwards they write through the ledger.
 
+**Counted ahead:** the discovery scan counts each candidate before any test (p = 1, `ahead: true`). When the Formationer tests that candidate's file, the test is the same hypothesis: the trial counted ahead gives way to it (`Ledger.pool`), so the candidate counts once; `Ledger.pool_all` still shows both.
+
 **Forward outcomes:** when a version that passed tier 2 has been judged on the demo by `commit.promote` or `commit.retire`, its tier-2 entry gets `forward: good | bad`. That is the truth the calibrator learns from.
 
 ## 6. Self-tuning: the calibrator

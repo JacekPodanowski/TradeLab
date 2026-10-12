@@ -28,7 +28,7 @@ from pathlib import Path
 
 import yaml
 
-from .spec import _base, horizon, load, trade_sides
+from .spec import _base, files, horizon, load, path_of, trade_sides
 
 log = logging.getLogger("tradelab.to_strategy")
 MIN_TRADES_3Y = 100                # the third case: it must trade this often in 3 years
@@ -195,7 +195,7 @@ def write_for(root: Path, fid: str, today: date | None = None, have: dict | None
     """The strategy of one formation (by its file), or None: no recipe applies, or it has one. A string starting
     `not written` is the reason the validator refused it (listed in results/formations/STRATEGIES.md)."""
     root, today = Path(root), today or date.today()
-    path = root / "formations" / f"{fid}.yaml"
+    path = path_of(root, fid)                                   # formations/discovered/ too
     if not path.exists():
         return None
     f = load(path)
@@ -227,7 +227,7 @@ def write_all(root: Path, today: date | None = None) -> dict[str, str]:
     page results/formations/STRATEGIES.md is rewritten when it changed."""
     root, out = Path(root), {}
     have = written(root)
-    for p in sorted((root / "formations").glob("*.yaml")):
+    for p in files(root):
         try:
             got = write_for(root, p.stem, today, have)
             if got and not got.startswith("not written"):
@@ -244,7 +244,7 @@ def _failures(root: Path) -> dict[str, str]:
     """The formations that earn a strategy but whose file the validator refused, recomputed (cheap: a few)."""
     out = {}
     have = written(root)
-    for p in sorted((Path(root) / "formations").glob("*.yaml")):
+    for p in files(Path(root)):
         try:
             got = classify(load(p))
         except Exception:                                          # noqa: BLE001

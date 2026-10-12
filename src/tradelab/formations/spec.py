@@ -32,6 +32,13 @@ def files(root: Path) -> list[Path]:
     return sorted((root / "formations").glob("*.yaml")) + sorted((root / "formations" / "discovered").glob("*.yaml"))
 
 
+def path_of(root: Path, fid: str) -> Path:
+    """A formation's file: formations/<fid>.yaml, or formations/discovered/<fid>.yaml when only that exists."""
+    p = Path(root) / "formations" / f"{fid}.yaml"
+    d = Path(root) / "formations" / "discovered" / f"{fid}.yaml"
+    return d if not p.exists() and d.exists() else p
+
+
 def horizon(f: dict) -> tuple[str | None, int | None]:
     """(duration, bars) of the claim: one of them is set."""
     c = f["claim"]

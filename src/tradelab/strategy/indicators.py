@@ -587,6 +587,35 @@ def structure(s, swing=5):
     return {o: np.array(v, dtype=np.float64) for o, v in out.items()}
 
 
+# ---------------- shapes found by the discovery scan (PLAN direction 8) ----------------
+def shape_paths_(close: np.ndarray, a: np.ndarray, n: int, clip: float) -> np.ndarray:
+    """Row t = (close[t-n+1 .. t-1] - close[t]) / a[t], clipped to +-clip; NaN where the path or the ATR isn't
+    there yet. The one definition of a path: formations/discover.py clusters these rows, `shape` measures them."""
+    close, a = np.asarray(close, dtype=np.float64), np.asarray(a, dtype=np.float64)
+    out = np.full((len(close), n - 1), NAN)
+    if len(close) < n:
+        return out
+    win = sliding_window_view(close, n)                          # row j = close[j .. j+n-1], ending at j+n-1
+    end = np.arange(n - 1, len(close))
+    with np.errstate(divide="ignore", invalid="ignore"):
+        x = (win[:, :-1] - close[end, None]) / a[end, None]
+    x[~(a[end] > 0)] = NAN
+    out[end] = np.clip(x, -clip, clip)
+    return out
+
+
+def shape(s, centroid, atr_length=14, clip=8.0):
+    """How far the last len(centroid) closes are from a shape: each close as (close - the current close) / ATR,
+    clipped to +-clip, oldest first, against `centroid` (the same points; its last one, the current close, is 0).
+    The value is the Euclidean distance over the points before the current close, the scan's own distance, so
+    `shape <= radius` is a discovered candidate's detection. Known when the bar closes."""
+    c = [float(v) for v in centroid]
+    if len(c) < 3:
+        raise ValueError("shape: centroid needs at least 3 points (oldest first, the last one 0)")
+    x = shape_paths_(s.close, rma_(true_range(s), _int(atr_length, "atr_length")), len(c), float(clip))
+    return {"value": np.sqrt(((x - np.array(c[:-1])) ** 2).sum(axis=1))}
+
+
 # name -> (function, outputs, time-based: reads `timezone`)
 LIBRARY = {
     "sma": (sma, ["value"], False), "ema": (ema, ["value"], False), "wma": (wma, ["value"], False),
@@ -606,6 +635,7 @@ LIBRARY = {
     "sr_levels": (sr_levels, ["support", "resistance", "support_touches", "resistance_touches", "support_age",
                               "resistance_age", "count"], False),
     "structure": (structure, ["dir", "bos", "bars", "swing", "last_high", "last_low"], False),
+    "shape": (shape, ["value"], False),
 }
 RESERVED = {"model": "ML model indicators (fn: model) are reserved for a later version"}
 # the longest look-back each indicator needs, in bars, for `requirements` and warm-up
@@ -614,4 +644,5 @@ WARMUP_KEYS = ("length", "slow", "k", "bb_length", "kc_length")
 WARMUP_BARS = {
     "sr_levels": lambda a: sum(int(float(a.get(k, d))) for k, d in (("lookback", 300), ("left", 5), ("atr_length", 14))),
     "structure": lambda a: 40 * int(float(a.get("swing", 5))),          # a few swings and a break on each side
+    "shape": lambda a: 10 * int(float(a.get("atr_length", 14))) + len(a.get("centroid") or []),   # the ATR settled
 }

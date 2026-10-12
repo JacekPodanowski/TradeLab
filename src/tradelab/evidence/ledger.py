@@ -10,6 +10,10 @@ Three kinds of rows:
 The evolver's registry.jsonl and the Formationer's tests.jsonl, written before the ledger existed (or by a process
 still running older code), are imported on every read (`sync`): each of their rows once, by its source key.
 Rows the evolver writes now carry `"ledger": true` and are skipped: their trial is already here.
+
+A trial counted ahead (`ahead: true`, or the discovery scan's `origin: discover` without a p-value: a candidate
+counted before any test, formations/discover.py) gives way to its subject's first later trial in the same pool,
+which is that test: `pool` leaves it out from then on, so one hypothesis counts once, never twice.
 """
 from __future__ import annotations
 
@@ -22,6 +26,11 @@ from pathlib import Path
 UTC = timezone.utc
 EVOLVER_DISCOVERY = ("candidate", "combo")           # can be findings
 EVOLVER_COUNTED = ("candidate", "combo", "neighbour")  # count in the evolver family's FDR (as before the ledger)
+
+
+def _ahead(r: dict) -> bool:
+    """A trial counted before its test (no p-value yet): the discovery scan's candidates."""
+    return r.get("p") is None and (bool(r.get("ahead")) or r.get("origin") == "discover")
 
 
 def _now() -> str:
@@ -78,7 +87,18 @@ class Ledger:
         return [r for r in rs if kind is None or r.get("kind") == kind]
 
     def pool(self, pool: str) -> list[dict]:
-        """The trials of one pool, in the order they were run."""
+        """The trials of one pool, in the order they were run; a trial counted ahead leaves once its test is here."""
+        rows = [r for r in self.rows("trial") if r.get("pool") == pool]
+        tested, out = set(), []
+        for r in reversed(rows):
+            if not (_ahead(r) and r.get("subject") in tested):
+                out.append(r)
+            if not _ahead(r):
+                tested.add(r.get("subject"))
+        return out[::-1]
+
+    def pool_all(self, pool: str) -> list[dict]:
+        """Every trial of one pool, those counted ahead and since tested too (what was ever counted)."""
         return [r for r in self.rows("trial") if r.get("pool") == pool]
 
     def forwards(self) -> list[dict]:

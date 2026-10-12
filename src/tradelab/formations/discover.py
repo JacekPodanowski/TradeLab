@@ -23,11 +23,19 @@ any number below is a new scan, its candidates counted again):
    they fall in, how often its shape occurs among all bars (nearest centroid and within the radius = the 75th
    percentile of the members' distances; episodes), how often the move follows, against the base rate.
 
+7. Filing (part 2, not part of the rule: no new count): each candidate with >= FILE_MIN members and a shape that
+   `words` can say (a tight range, a steady rise or fall, a rise then a drop, a fall then a rebound) becomes
+   formations/discovered/<candidate id>.yaml (`status: untested`, source type `discovered`): detected by the
+   `shape` indicator (strategy/indicators.py, the same paths) within the candidate's radius, its claim the scan's
+   move in its direction over its horizon, with a chart in results/charts/<id>_shape.svg. The file's name is the
+   candidate id, so the Formationer's test is that subject's trial: the ledger lets the count-ahead trial give way
+   to it (evidence/ledger.py `pool`), one hypothesis, one count. A file already there (tested, or edited) is never
+   rewritten; an archived one is never filed again.
+
 The scans to run are listed in control/discover.yaml; the Lab's knowledge lane runs each due one as one task on a
-core (research/planners.py). Output: data/formations/discover/<scan id>.json (every number) and
-results/formations/discover/<scan id>.md. Parts 2-4 (candidates as formations/discovered/<id>.yaml, the
-Formationer's test, the other symbols) come next; a candidate's file takes its id here as its name, so its later
-test joins the trial already counted under that subject.
+core (research/planners.py). Output: data/formations/discover/<scan id>.json (every number),
+results/formations/discover/<scan id>.md and the filed candidates. Parts 3-4 (the Formationer's verdicts read
+back, the other symbols) come next.
 
     tradelab research discover [--run] [--symbol NAS100 --tf H1]
 """
@@ -60,6 +68,10 @@ K_MIN, K_MAX = 2, 12
 N_INIT, ITERS = 8, 100
 RADIUS_Q = 0.75                  # a bar's path is "this shape" within this quantile of the members' distances
 MIN_EVENTS = 2 * K_MIN           # fewer events in a direction: no clusters for it
+FILE_MIN = 100                   # members a candidate needs to be filed as a formation (the 100-event floor)
+RANGE_ATR = 1.5                  # a path within this high-low span is a tight range
+STEADY = 0.25                    # a path that strays at most this share of its span beyond its start and end is steady
+TURN_ATR = 0.5                   # a turn smaller than this (in ATR) is no turn
 PARAMS = ("path", "horizon", "move_atr")
 
 
@@ -111,18 +123,10 @@ def atr(high, low, close, n: int = ATR_LEN) -> np.ndarray:
 
 
 def paths(close: np.ndarray, a: np.ndarray, n: int = PATH) -> np.ndarray:
-    """Row t = (close[t-n+1 .. t-1] - close[t]) / a[t], clipped; NaN where the path or the ATR isn't there yet."""
-    close, a = np.asarray(close, dtype=np.float64), np.asarray(a, dtype=np.float64)
-    out = np.full((len(close), n - 1), np.nan)
-    if len(close) < n:
-        return out
-    win = np.lib.stride_tricks.sliding_window_view(close, n)            # row j = close[j .. j+n-1], ending at j+n-1
-    end = np.arange(n - 1, len(close))
-    with np.errstate(divide="ignore", invalid="ignore"):
-        x = (win[:, :-1] - close[end, None]) / a[end, None]
-    x[~(a[end] > 0)] = np.nan
-    out[end] = np.clip(x, -CLIP, CLIP)
-    return out
+    """Row t = (close[t-n+1 .. t-1] - close[t]) / a[t], clipped; NaN where the path or the ATR isn't there yet. The
+    engine's own (strategy.indicators.shape_paths_), so a filed candidate's `shape` detector reads the same numbers."""
+    from ..strategy.indicators import shape_paths_
+    return shape_paths_(close, a, n, CLIP)
 
 
 def moves(close: np.ndarray, a: np.ndarray, horizon: int = HORIZON) -> np.ndarray:
@@ -281,7 +285,8 @@ def state(data: Path, scan: Scan) -> dict | None:
 
 
 def due(root: Path, data: Path, today: date | None = None, have=None) -> list[Scan]:
-    """The scans not run yet, and one that failed on an earlier day (tried again once a day); `have(symbol)` says
+    """The scans not run yet, one that failed on an earlier day (tried again once a day) and one run before its
+    candidates were filed (step 7; the same clusters, nothing counted again); `have(symbol)` says
     whether the symbol's M1 history is on disk (default: data/bars/<broker>/<symbol>/M1 holds a month)."""
     today = today or date.today()
     if have is None:
@@ -291,7 +296,9 @@ def due(root: Path, data: Path, today: date | None = None, have=None) -> list[Sc
     out = []
     for s in scans(root):
         st = state(data, s)
-        if (st is None or (st.get("error") and str(st.get("at", ""))[:10] < f"{today}")) and have(s.symbol):
+        failed = st is not None and st.get("error")
+        if (st is None or (failed and str(st.get("at", ""))[:10] < f"{today}") or (not failed and "filed" not in st)) \
+                and have(s.symbol):                              # a scan from before filing: once more (adds no count)
             out.append(s)
     return out
 
@@ -300,12 +307,12 @@ def due(root: Path, data: Path, today: date | None = None, have=None) -> list[Sc
 def count(data: Path, scan: Scan, cands: list[Candidate], now: datetime) -> int:
     """Each candidate not yet counted becomes one trial in the ledger's pool "formations"; returns how many."""
     led = Ledger(data)
-    have = {r.get("fingerprint") for r in led.pool(POOL) if r.get("scan")}
+    have = {r.get("fingerprint") for r in led.pool_all(POOL) if r.get("scan")}     # tested since: still counted
     n = 0
     for c in cands:
         if c.fingerprint in have:
             continue
-        led.trial(POOL, c.id, None, discovery=False, at=now.isoformat(timespec="seconds"), scan=scan.id,
+        led.trial(POOL, c.id, None, discovery=False, at=now.isoformat(timespec="seconds"), ahead=True, scan=scan.id,
                   fingerprint=c.fingerprint, n=c.members, date=f"{now:%Y-%m-%d}", origin="discover")
         n += 1
     return n
@@ -335,6 +342,7 @@ def run(root: Path, data: Path, scan: Scan, now: datetime | None = None, cache=N
                "period": [f"{start:%Y-%m-%d}", f"{end:%Y-%m-%d}"], **{k: v for k, v in got.items() if k != "candidates"},
                "candidates": [_cand_dict(c) for c in got["candidates"]], "counted_now": new,
                "pool_trials": len(Ledger(data).pool(POOL))}
+        rec["filed"] = file_candidates(root, rec)
         _write_json(out_json(data, scan), rec)
         p = out_md(root, scan)
         p.parent.mkdir(parents=True, exist_ok=True)
@@ -372,7 +380,8 @@ def task(root: str, data: str, symbol: str, tf: str, params: dict, now: str) -> 
 
 def summary(rec: dict) -> str:
     return (f"discovery scan {rec['scan']}: {rec['events']} events, {len(rec['candidates'])} candidates "
-            f"({rec['counted_now']} newly counted in the ledger) → results/formations/discover/{rec['scan']}.md")
+            f"({rec['counted_now']} newly counted in the ledger, {len(rec.get('filed') or [])} filed as formations) "
+            f"→ results/formations/discover/{rec['scan']}.md")
 
 
 def report(rec: dict) -> str:
@@ -399,7 +408,132 @@ def report(rec: dict) -> str:
                      f"{_pct(c['hit_rate'])} | {lift} | {mm} | {shape} |")
     if not rec["candidates"]:
         lines.append("| – | | | | | | | | too few events for a cluster |")
+    filed = rec.get("filed") or []
+    lines += ["", f"**Filed as formations** (≥ {FILE_MIN} members and a shape said in words; the Formationer tests "
+              f"each, the inverse too): " + (", ".join(f"[{i}](../../../formations/discovered/{i}.yaml)" for i in filed)
+                                             if filed else "none.")]
     return "\n".join(lines) + "\n"
+
+
+# ---------------- filing the candidates as formations (step 7) ----------------
+def words(centroid) -> tuple[str, str] | None:
+    """(the shape in plain words, its last leg: up | down | flat), or None when it has no plain shape (a zigzag)."""
+    c = [float(v) for v in centroid]
+    n, first = len(c), c[0]
+    hi, lo = max(c), min(c)
+    span = hi - lo
+    if span < RANGE_ATR:
+        return f"a tight range ({span:.1f} ATR high to low) over {n} bars", "flat"
+    over, under = hi - max(first, 0.0), min(first, 0.0) - lo         # how far it strays beyond its start and end
+    if max(over, under) <= STEADY * span:
+        return (f"a steady {'rise' if first < 0 else 'fall'} of {abs(first):.1f} ATR over {n} bars",
+                "up" if first < 0 else "down")
+    if min(over, under) > STEADY * span:
+        return None
+    if over >= TURN_ATR and over > under:
+        k = n - 1 - c.index(hi)
+        return f"a rise of {hi - first:.1f} ATR, then a drop of {hi:.1f} ATR over the last {k} bars", "down"
+    if under >= TURN_ATR:
+        k = n - 1 - c.index(lo)
+        return f"a fall of {first - lo:.1f} ATR, then a rebound of {-lo:.1f} ATR over the last {k} bars", "up"
+    return None
+
+
+def formation_dir(root: Path) -> Path:
+    return Path(root) / "formations" / "discovered"
+
+
+def chart_path(root: Path, cid: str) -> Path:
+    return Path(root) / "results" / "charts" / f"{cid}_shape.svg"
+
+
+def formation_doc(rec: dict, c: dict) -> dict | None:
+    """A candidate (a record's `candidates` entry) as a formation file's content; None when it isn't filed."""
+    said = words(c["centroid"])
+    if c["members"] < FILE_MIN or said is None:
+        return None
+    text, leg = said
+    up = c["direction"] == "up"
+    kind = "breakout" if leg == "flat" else "continuation" if (leg == "up") == up else "reversal"
+    p = rec["params"]
+    move = f"a {p['move_atr']:g}-ATR move {c['direction']} within {p['horizon']} bars"
+    lift = ""
+    base = (rec.get("base_rate") or {}).get(c["direction"])
+    if c.get("hit_rate") is not None and base:
+        lift = f", {c['hit_rate']:.1%} of its {c['occurrences']} occurrences against {base:.1%} of all bars"
+    return {
+        "formation": "1", "id": c["id"],
+        "name": f"{text[0].upper()}{text[1:]}, before {move} ({rec['symbol']} {rec['tf']})",
+        "kind": kind,
+        "source": {"type": "discovered", "ref": f"discovery scan {rec['scan']} (rule v{rec['v']}, seed {rec['seed']})",
+                   "link": f"results/formations/discover/{rec['scan']}.md",
+                   "chart": f"results/charts/{c['id']}_shape.svg",
+                   "summary": (f"One of the k-means clusters of the {p['path']}-close paths (in ATR(14) against the last "
+                               f"close) that came before {move}, {rec['period'][0]} to {rec['period'][1]}: "
+                               f"{c['members']} members over {c['years']} years{lift} (in-sample counts, not a test). "
+                               f"Counted in the ledger's pool formations when the scan found it.")},
+        "description": (f"On {rec['tf']} bars: the last {p['path']} closes make {text} (within {c['radius']:g} ATR of "
+                        f"the cluster's centre, the scan's own distance), and {move} is claimed to follow."),
+        "market": {"symbols": [rec["symbol"]], "timeframes": [rec["tf"]]},
+        "params": {"radius": c["radius"]},
+        "indicators": {"atr": {"fn": "atr", "length": ATR_LEN},
+                       "shape": {"fn": "shape", "centroid": [float(v) for v in c["centroid"]], "atr_length": ATR_LEN,
+                                 "clip": CLIP}},
+        "detect": {"long" if up else "short": "shape <= $radius"},
+        "claim": {"horizon_bars": int(p["horizon"]), "direction": "with", "move_atr": float(p["move_atr"])},
+        "status": "untested",
+    }
+
+
+def file_candidates(root: Path, rec: dict) -> list[str]:
+    """Step 7: every candidate worth a look written as formations/discovered/<id>.yaml with its chart; the ids
+    filed. A file already there is kept as it is (tested, or being tested); an archived one isn't filed again."""
+    root = Path(root)
+    out = []
+    for c in rec["candidates"]:
+        doc = formation_doc(rec, c)
+        if doc is None:
+            continue
+        p = formation_dir(root) / f"{c['id']}.yaml"
+        if (root / "formations" / "archive" / p.name).exists():
+            continue
+        if not p.exists():
+            p.parent.mkdir(parents=True, exist_ok=True)
+            head = (f"# Filed by the discovery scan {rec['scan']} (src/tradelab/formations/discover.py, "
+                    f"{rec['at'][:10]}); already counted in the ledger. The Formationer writes status and results.\n")
+            p.write_text(head + yaml.safe_dump(doc, sort_keys=False, allow_unicode=True, width=110),
+                         encoding="utf-8", newline="\n")
+        cp = chart_path(root, c["id"])
+        cp.parent.mkdir(parents=True, exist_ok=True)
+        cp.write_text(chart(rec, c), encoding="utf-8", newline="\n")
+        out.append(c["id"])
+    return out
+
+
+def chart(rec: dict, c: dict) -> str:
+    """The candidate's shape (its centre, in ATR against the last close) and the claimed move after it, as SVG in
+    the panel's style (analyzer/charts.py)."""
+    from html import escape
+    from ..analyzer.charts import ACCENT, GRID, MUTED, _svg
+    pts, hz, mv = [float(v) for v in c["centroid"]], int(rec["params"]["horizon"]), float(rec["params"]["move_atr"])
+    end = mv if c["direction"] == "up" else -mv
+    w, h, l, r, t, b = 640, 260, 44, 24, 40, 28
+    now, n = len(pts) - 1, len(pts) - 1 + hz
+    hi, lo = max(max(pts), end, 0.0) + 0.3, min(min(pts), end, 0.0) - 0.3
+    x = lambda i: l + (w - l - r) * i / n                               # noqa: E731
+    y = lambda v: t + (h - t - b) * (hi - v) / (hi - lo)                # noqa: E731
+    line = " ".join(f"{x(i):.1f},{y(v):.1f}" for i, v in enumerate(pts))
+    body = [f"<line x1='{l}' x2='{w - r}' y1='{y(0):.1f}' y2='{y(0):.1f}' stroke='{GRID}' stroke-width='1'/>",
+            f"<line x1='{x(now):.1f}' x2='{x(now):.1f}' y1='{t}' y2='{h - b}' stroke='{GRID}' stroke-width='1'/>",
+            f"<text x='{l - 6}' y='{y(0) + 4:.1f}' font-size='10' fill='{MUTED}' text-anchor='end'>0</text>",
+            f"<text x='{l - 6}' y='{y(hi) + 10:.1f}' font-size='10' fill='{MUTED}' text-anchor='end'>{hi:+.1f}</text>",
+            f"<text x='{l - 6}' y='{y(lo):.1f}' font-size='10' fill='{MUTED}' text-anchor='end'>{lo:+.1f}</text>",
+            f"<text x='{x(now) + 4:.1f}' y='{h - 8}' font-size='10' fill='{MUTED}'>now · ATR units</text>",
+            f"<polyline points='{line}' fill='none' stroke='{ACCENT}' stroke-width='2' stroke-linejoin='round'>"
+            f"<title>{escape(c['id'])}: {c['members']} members, radius {c['radius']:g} ATR</title></polyline>",
+            f"<line x1='{x(now):.1f}' y1='{y(0):.1f}' x2='{x(n):.1f}' y2='{y(end):.1f}' stroke='{MUTED}' "
+            f"stroke-width='2' stroke-dasharray='5 4'><title>the claim: {end:+g} ATR within {hz} bars</title></line>"]
+    return _svg(w, h, f"{c['id']}: the shape and the claimed move", body)
 
 
 def _pct(x) -> str:

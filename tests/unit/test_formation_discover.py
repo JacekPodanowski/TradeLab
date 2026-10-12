@@ -123,3 +123,90 @@ def test_knowledge_lane_takes_a_due_scan(tmp_path: Path, monkeypatch):
     assert [t.kind for t in tasks] == ["discover"] and tasks[0].exclusive and tasks[0].fn is dc.task
     monkeypatch.setattr(pl, "downloading", lambda: frozenset({"NAS100"}))
     assert pl._discover(NOW) == []
+
+
+# ---------------- part 2: the shape detector and the filed formations ----------------
+def test_shape_indicator_gives_the_scans_numbers(bars):
+    from tradelab.strategy import indicators as I
+    c = [1.5, 1.2, 1.0, 0.8, 0.9, 0.7, 0.5, 0.4, 0.2, 0.1, 0.05, 0.0]
+    x = dc.paths(bars.close, dc.atr(bars.high, bars.low, bars.close), len(c))
+    want = np.sqrt(((x - np.array(c[:-1])) ** 2).sum(axis=1))
+    np.testing.assert_array_equal(I.shape(bars, c)["value"], want)
+    late = I.shape(bars.slice(2000), c)["value"]                       # no bar after t goes into t's value
+    np.testing.assert_array_equal(late, want[:2000])
+
+
+def test_words_say_the_shape_or_nothing():
+    assert dc.words([0.3, 0.1, -0.2, 0.2, 0.0])[1] == "flat"
+    assert dc.words([-3.0, -2.2, -1.5, -0.7, 0.0]) == ("a steady rise of 3.0 ATR over 5 bars", "up")
+    assert dc.words([0.0, 2.0, 3.0, 1.5, 0.0])[1] == "down"           # a rise, then a drop
+    assert dc.words([3.0, 0.0, -2.0, -1.0, 0.0])[1] == "up"           # a fall, then a rebound
+    assert dc.words([0.0, 3.0, -3.0, 3.0, 0.0]) is None                # a zigzag: no plain shape
+
+
+@pytest.fixture
+def filed(tmp_path: Path, bars, monkeypatch):
+    monkeypatch.setattr(dc, "FILE_MIN", 5)                             # the walk's clusters are small
+    (tmp_path / "control").mkdir()
+    (tmp_path / "control" / "symbols.yaml").write_text("active: [NAS100]\n")
+    rec = dc.run(tmp_path, tmp_path / "data", dc.Scan("NAS100", "H1"), NOW, bars=bars)
+    return tmp_path, rec
+
+
+def test_candidates_filed_as_formations_the_draft_check_passes(filed):
+    from tradelab.research.draftcheck import check
+    from tradelab.formations.spec import files, load
+    root, rec = filed
+    assert rec["filed"] and set(rec["filed"]) <= {c["id"] for c in rec["candidates"]}
+    got = [p for p in files(root) if p.parent.name == "discovered"]
+    assert sorted(p.stem for p in got) == sorted(rec["filed"])
+    for p in got:
+        f = load(p)
+        assert f["status"] == "untested" and f["source"]["type"] == "discovered" and f["id"] == p.stem
+        assert check(p, root) == ([], [])
+        assert (root / "results" / "charts" / f"{p.stem}_shape.svg").exists()
+    assert len(Ledger(root / "data").pool("formations")) == len(rec["candidates"])   # filing counts nothing
+
+
+def test_a_filed_formation_is_never_rewritten_or_refiled(filed):
+    root, rec = filed
+    p = root / "formations" / "discovered" / f"{rec['filed'][0]}.yaml"
+    p.write_text(p.read_text().replace("status: untested", "status: rejected"))
+    arch = root / "formations" / "archive" / f"{rec['filed'][1]}.yaml"
+    arch.parent.mkdir(parents=True)
+    (root / "formations" / "discovered" / arch.name).replace(arch)
+    again = dc.file_candidates(root, rec)
+    assert "status: rejected" in p.read_text() and rec["filed"][1] not in again
+    assert not (root / "formations" / "discovered" / arch.name).exists()
+
+
+def test_a_tested_candidate_counts_once(tmp_path: Path, bars):
+    s = dc.Scan("NAS100", "H1")
+    rec = dc.run(tmp_path, tmp_path / "data", s, NOW, bars=bars)
+    led = Ledger(tmp_path / "data")
+    cid = rec["candidates"][0]["id"]
+    led.trial("formations", cid, 0.01, n=120)                          # the Formationer's test of its file
+    rows = led.pool("formations")
+    assert len(rows) == len(rec["candidates"]) and [r["p"] for r in rows if r["subject"] == cid] == [0.01]
+    assert len(led.pool_all("formations")) == len(rec["candidates"]) + 1
+    assert dc.run(tmp_path, tmp_path / "data", s, NOW, bars=bars)["counted_now"] == 0   # never counted again
+
+
+def test_a_scan_from_before_filing_runs_once_more(tmp_path: Path):
+    (tmp_path / "control").mkdir()
+    (tmp_path / "control" / "discover.yaml").write_text("scans:\n  - {symbol: NAS100, tf: H1}\n")
+    s = dc.Scan("NAS100", "H1")
+    dc._write_json(dc.out_json(tmp_path / "data", s), {"scan": s.id, "at": NOW.isoformat(), "candidates": []})
+    assert [x.id for x in dc.due(tmp_path, tmp_path / "data", NOW.date(), lambda sym: True)] == [s.id]
+
+
+def test_archive_and_restore_a_discovered_formation(filed):
+    from tradelab import archive
+    root, rec = filed
+    fid = rec["filed"][0]
+    moved = archive.formation(root, fid, "rejected", NOW.date())
+    assert f"formations/discovered/{fid}.yaml" in moved and f"results/charts/{fid}_shape.svg" in moved
+    assert (root / "formations" / "archive" / f"{fid}.yaml").exists()
+    archive.restore(root, "formation", fid)
+    assert (root / "formations" / "discovered" / f"{fid}.yaml").exists()
+    assert (root / "results" / "charts" / f"{fid}_shape.svg").exists()

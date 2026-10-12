@@ -111,7 +111,7 @@ def test_indicator_reference_values():
 def test_no_indicator_looks_ahead(fn):
     s = bars(900)
     args = {"session_range": {"start": "08:00", "end": "10:00"}, "price_at": {"time": "10:00", "day_offset": -1},
-            "vwap": {"anchor": "00:00"}, "tod_mean": {"days": 2}}.get(fn, {})
+            "vwap": {"anchor": "00:00"}, "tod_mean": {"days": 2}, "shape": {"centroid": [1.0, 0.5, 0.2, 0.0]}}.get(fn, {})
     full = I.LIBRARY[fn][0](s, **args)
     cut = 500
     part = I.LIBRARY[fn][0](s.slice(cut), **args)

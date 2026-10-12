@@ -52,7 +52,7 @@ from ..research import progress
 from ..research.backfill import period_range, warmup_days, warmup_plan
 from . import data as bars
 from .report import write_index, write_report
-from .spec import claim_warnings, detect_doc, excess, files, load, trade_doc, write_verdict
+from .spec import claim_warnings, detect_doc, excess, files, load, path_of, trade_doc, write_verdict
 from .study import STUDY_V, Events, bh_qvalues, pooled, study_track
 
 log = logging.getLogger("tradelab.formations")
@@ -383,8 +383,8 @@ def _bracket_apply(root: Path, data: Path, path: Path, f: dict, out: dict) -> st
     res["why"] = why
     write_verdict(path, status, res)
     orig = res.get("inverted_from")
-    if inverted(f) and orig and (root / "formations" / f"{orig}.yaml").exists():
-        op = root / "formations" / f"{orig}.yaml"
+    if inverted(f) and orig and path_of(root, orig).exists():
+        op = path_of(root, orig)
         o = load(op)
         ores = dict(o.get("results") or {})
         if isinstance(ores.get("inverse"), dict) and ores["inverse"].get("status") != status:

@@ -241,17 +241,26 @@ def strategy(root: Path, fam: str, why: str, today: date | None = None) -> list[
     return moved
 
 
+def _fpath(root: Path, fid: str) -> Path:
+    from .formations.spec import path_of
+    return path_of(root, fid)
+
+
 def formation(root: Path, fid: str, why: str, today: date | None = None) -> list[str]:
     root = Path(root)
     ids = [fid] + ([f"{fid}_inverse"] if (root / "formations" / f"{fid}_inverse.yaml").exists() else [])
-    if not (root / "formations" / f"{fid}.yaml").exists():
+    if not _fpath(root, fid).exists():
         raise ArchiveError(f"no formation formations/{fid}.yaml")
     moved = []
     for i in ids:
-        if _move(root / "formations" / f"{i}.yaml", root / "formations" / "archive" / f"{i}.yaml"):
-            moved.append(f"formations/{i}.yaml")
+        src = _fpath(root, i)
+        if _move(src, root / "formations" / "archive" / f"{i}.yaml"):
+            moved.append(src.relative_to(root).as_posix())
         if _move(root / "results" / "formations" / f"{i}.md", root / "results" / "formations" / "archive" / f"{i}.md"):
             moved.append(f"results/formations/{i}.md")
+        for c in sorted((root / "results" / "charts").glob(f"{i}_*.svg")):     # a discovered shape's chart
+            if _move(c, root / "results" / "charts" / "archive" / c.name):
+                moved.append(f"results/charts/{c.name}")
     _log(root / "formations", f"- {(today or date.today()).isoformat()} · **{fid}**"
                               f"{' (+ its inverse)' if len(ids) > 1 else ''} · {why}")
     return moved
@@ -272,9 +281,12 @@ def restore(root: Path, kind: str, name: str) -> list[str]:
         _log(root / "strategies", f"- {date.today().isoformat()} · **{name}** · restored")
     elif kind == "formation":
         for i in (name, f"{name}_inverse"):
-            if _move(root / "formations" / "archive" / f"{i}.yaml", root / "formations" / f"{i}.yaml"):
-                moved.append(f"formations/{i}.yaml")
+            home = root / "formations" / ("discovered" if i.startswith("disc_") and i == name else "") / f"{i}.yaml"
+            if _move(root / "formations" / "archive" / f"{i}.yaml", home):
+                moved.append(home.relative_to(root).as_posix())
                 _move(root / "results" / "formations" / "archive" / f"{i}.md", root / "results" / "formations" / f"{i}.md")
+                for c in sorted((root / "results" / "charts" / "archive").glob(f"{i}_*.svg")):
+                    _move(c, root / "results" / "charts" / c.name)
         if not moved:
             raise ArchiveError(f"no formations/archive/{name}.yaml")
         _log(root / "formations", f"- {date.today().isoformat()} · **{name}** · restored")
@@ -301,8 +313,9 @@ def suggest(root: Path, today: date | None = None) -> dict[str, list[tuple[str, 
     root = Path(root)
     out: dict[str, list[tuple[str, str]]] = {"strategies": [], "formations": [], "watch": [], "watch_formations": [],
                                              "owner": []}
+    from .formations.spec import files
     fdir = root / "formations"
-    for p in sorted(fdir.glob("*.yaml")):
+    for p in files(root):                                          # discovered/ too
         if p.stem.endswith("_inverse"):
             continue
         inv = fdir / f"{p.stem}_inverse.yaml"
@@ -493,7 +506,8 @@ def broken(root: Path) -> dict[str, list[tuple[str, str]]]:
         elif ten and ten["n"] < mt:
             found[m["fam"]] = f"v{m['v']}: {ten['n']} trades over 10Y (under {mt}): untestable, the rules are too narrow"
     out["strategies"] = sorted(found.items())
-    for p in sorted((root / "formations").glob("*.yaml")):
+    from .formations.spec import files
+    for p in files(root):
         d = _doc(p)
         res = d.get("results") or {}
         if not res or d.get("status") in ("untested", "testing", None):
@@ -513,7 +527,7 @@ def broken(root: Path) -> dict[str, list[tuple[str, str]]]:
 
 
 def _formation_numbers(root: Path, fid: str, why: str) -> str:
-    res = _doc(Path(root) / "formations" / f"{fid}.yaml").get("results") or {}
+    res = _doc(_fpath(root, fid)).get("results") or {}
     bt = res.get("backtest") or {}
     bits = [why]
     if res.get("events"):
@@ -567,7 +581,7 @@ def auto(root: Path, today: date | None = None) -> dict:
     for fid, why in s["formations"]:
         if fid in bad_f or fid.removesuffix("_wide") in bad_f:
             continue
-        docs = [_doc(root / "formations" / f"{fid}.yaml")]
+        docs = [_doc(_fpath(root, fid))]
         harvested, title, src = _harvested(root, fid, docs), _title(docs, fid), _source(docs)
         numbers = _formation_numbers(root, fid, why)
         try:

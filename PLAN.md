@@ -68,8 +68,6 @@ Handoffs from the Inventor (a Manager task it saw undone), at most 3 lines each;
 The toughest builds, marked by the Inventor (INVENTOR.md task 4), toughest and most valuable first; one line each
 pointing to its task, with why it matters. The Developer (DEVELOPER.md) takes the top one that isn't blocked.
 
-- **Direction 8 part 2, the discovered candidates as formations** (T-130): part 1's scan is built; its candidates
-  need a shape detector and their files before the Formationer can test them (I-021).
 - (Developer) **The meta-label model in a strategy** (T-79 part 2): once job metalabel-winners says `helps`, the
   Trader and the backtester need the same features and the frozen trained trees as a filter: build it only then.
 
@@ -165,6 +163,17 @@ go on top; the owner's (`for: owner`) are saved in TODO.md → For you.
    - **Part 2, the candidates:** each cluster worth a look (enough events, a shape we can describe) gets a
      `formations/discovered/<id>.yaml` (`status: untested`, named and described) and an example chart in
      `results/charts/`. Done: `python -m tradelab.research.draftcheck` prints OK for each.
+     · 2026-10-12: **built** (T-130, Opus 3 session (Opus 5.5)): the `shape` indicator (strategy/indicators.py: the
+     last N closes in ATR against the current one, clipped, its distance to a centroid; the very function the scan
+     clusters with) and the filer in discover.py: after each scan, a candidate with ≥ 100 members and a shape said in
+     words becomes `formations/discovered/<id>.yaml` (detect `shape <= $radius`, the claim the scan's move, `with`)
+     and `results/charts/<id>_shape.svg`. The ledger now lets a trial counted ahead give way to its test (one
+     hypothesis, one count), and archive and the formation-to-strategy step read discovered/ too. On the PC's NAS100
+     H1 copy: 11 of 14 filed (3 under 100 members), all 11 OK in the draft check; the detector gives the scan's
+     distances exactly and fires on 2,152–3,211 episodes per candidate (a bit more than the scan's occurrences: no
+     "nearest centre" rule). The Lab files them itself (a scan from before filing runs once more, adding no count).
+     Part 3 needs no build: the Formationer tests them like any formation, its inverse rule judges the other side
+     (T-133 checks the verdicts). Part 4 waits for them (T-134).
    - **Part 3, the test:** each candidate goes through the Formationer like any formation (the event study against
      random bars, then the mini-backtest). A failed one is archived with one line in `knowledge/failed.md`; the
      Manager keeps a passing one (AI_TEAM.md). Done: every candidate has a verdict.
