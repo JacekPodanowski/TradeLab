@@ -3,8 +3,7 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- formation **pre_holiday_friday_up**: superseded by pre_holiday_friday_up_wide (the same claim on more data: rejected); 160 events; excess +0.14 R; as a trade -0.06R after costs on 160
-- formation **pre_holiday_friday_up_wide**: rejected; 1,646 events; excess +0.01 R; as a trade -0.24R after costs on 1,646
+- nothing
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-12 · **xngusd_eia_pre_range_break** · 3Y -0.61R/tr ±0.09 on 262: loses now, the interval is below 0

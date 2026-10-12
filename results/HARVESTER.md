@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** running `explore-20261012-1305` since 2026-10-12T13:06:45Z
+**Agent:** idle
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -17,7 +17,7 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `explore-20261012-1215` | result in research/inbox/free/explore-20261012-1215.md (2026-10-12) · 19 searches of about 15 |
 | `explore-20261012-1233` | result in research/inbox/free/explore-20261012-1233.md (2026-10-12) · 16 searches of about 15 |
 | `explore-20261012-1253` | result in research/inbox/free/explore-20261012-1253.md (2026-10-12) · 17 searches of about 15 |
-| `explore-20261012-1305` | running |
+| `explore-20261012-1305` | result in research/inbox/free/explore-20261012-1305.md (2026-10-12) · 17 searches of about 15 |
 
 ## Imports
 
@@ -25,6 +25,7 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-10-12 | `formations/lw_vol_breakout.yaml` | explore-20261012-1305#1 | testing |
 | 2026-10-12 | `pre_holiday_friday_up` |  | archived: superseded by pre_holiday_friday_up_wide (the same claim on more data: rejected) |
 | 2026-10-12 | `payday_midmonth_up` |  | archived: rejected; 336 events; excess -0.05 R; as a trade -0.22R after costs on 336 |
 | 2026-10-12 | `stc_cycle_reversal` | explore-20261012-1233#3 | archived: 3Y -0.007R/tr on 2643 (not above +0.02: no edge now), 10Y -470.0R (-0.06R/tr) on |
@@ -44,4 +45,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-12 | `asian_session_fakeout` | explore-20261012-0304 | archived: 3Y -0.14R/tr ±0.03 on 3158: loses now, the interval is below 0 |
 | 2026-10-12 | `opening_gap_size_reversion` |  | archived: rejected; 3,221 events; excess +0.01 R; as a trade -0.02R after costs on 3,221 |
 | 2026-10-12 | `strategies/gold_day_session_trend/v1.tsf.yaml` | explore-20261012-0242#2 | testing |
-| 2026-10-12 | `strategies/index_trend_hold/v1.tsf.yaml` | explore-20261012-0242#1 | testing |

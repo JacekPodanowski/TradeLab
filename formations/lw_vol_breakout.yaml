@@ -1,0 +1,79 @@
+# Harvested from explore-20261012-1305#1 by the free research agents (2026-10-12); imported untested (T-64).
+formation: '1'
+id: lw_vol_breakout
+name: Larry Williams volatility breakout - day open plus a fraction of yesterday's range
+kind: breakout
+source:
+  type: practitioner
+  ref: 'Larry Williams, Market Secrets Part 5: Automating the Volatility Breakout Strategy in MQL5 + its replication with
+    costs in YuRa Trading, The Backtest Files, CASE 001'
+  link: https://www.mql5.com/en/articles/20745
+  summary: 'Larry Williams'' volatility breakout: levels for the day are fixed at todayOpen +/- (mult * yesterday''s full
+    high-low range). A logical close crossing the buy/sell level is the entry; stops and targets are scaled to the same range
+    (stop = entry -+ stop_mult * range; target = entry +- reward * stop distance). One position per day; a setup not triggered
+    during the day is discarded. YuRa''s tick-data replication WITH commission/slippage kept 73-86% of the in-sample profit
+    factor out of sample; all frozen in-sample settings stayed profitable OOS (2022-2026), best OOS config +$3,502, PF 1.20,
+    502 trades, 23.5% DD, but they rejected it (return retention 13-43%, MAR worse than buy & hold gold).
+
+    '
+  harvest: explore-20261012-1305#1
+description: 'On the trading day''s bars, the claim starts when price crosses a level placed at the day''s open plus (long)
+  or minus (short) buy_mult/sell_mult times the previous full trading day''s high-low range (prev_day.range); the claim then
+  expects a move of move_atr ATR within the day''s remainder (default reward is ~3-4 x the stop distance). Signals expire
+  at the day''s end; one claim per day. Revisits a failed family in brief/known.md - prior-day-range breakouts (breakout_retest_pd_level,
+  low_vol_prior_day_break) - but differs: no retest, a half-range mid level instead of the high/low, stop/target scaled by
+  the range, and NEW published out-of-sample evidence WITH costs (tick data, 2019-2026). Note that on UTC broker bars Monday''s
+  "previous day" bar holds only ~2h of trading (the Sunday proto-session); Monday levels should be built from Friday''s range
+  (see the Sunday-bar handling note in the source).
+
+  '
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - H1
+session:
+  timezone: UTC
+  windows:
+  - - 00:00
+    - '23:59'
+params:
+  buy_mult: 0.5
+  sell_mult: 0.5
+indicators:
+  pd:
+    fn: prev_day
+  sr:
+    fn: session_range
+    start: 00:00
+    end: '24:00'
+detect:
+  long: cross_above(close, sr.open + $buy_mult * pd.range)
+  short: cross_below(close, sr.open - $sell_mult * pd.range)
+claim:
+  horizon: 24h
+  direction: with
+  move_atr: 3.0
+status: needs_more_data
+results:
+  tested: '2026-10-12'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 1670
+  excess_r: 0.088
+  ci: [0.019, 0.156]
+  p: 0.03521
+  q: 0.189
+  hit: 0.237
+  baseline_hit: 0.207
+  backtest:
+    trades: 2350
+    e_r: -0.002
+    ci: [-0.059, 0.054]
+    pf: 1.0
+    total_r: -5.2
+    cost_atr: 0.096
+    bracket: not needed
+    screen: true
+  why: 'inconclusive: excess +0.09 R, q 0.189; as a trade -0.00R after costs on 2350'
+  report: results/formations/lw_vol_breakout.md

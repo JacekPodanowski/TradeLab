@@ -1,0 +1,65 @@
+# Written by the Lab from formation lw_vol_breakout (more_data, 2026-10-12); it is not edited: a change is a v2.
+# The formation's report: results/formations/lw_vol_breakout.md
+tsf: '1.1'
+meta:
+  id: lw_vol_breakout_f
+  version: 1
+  name: Larry Williams volatility breakout - day open plus a fraction of yesterday's range (as a strategy)
+  author: lab
+  created: '2026-10-12'
+  scope: {type: general}
+  description: '[GENERAL] Works on: XAUUSD.
+
+    From formation lw_vol_breakout, the Lab''s recipe for a formation whose interval is above 0 but not yet confirmed
+    (formations/to_strategy.py).'
+  tags: [formation, breakout]
+  lineage:
+    parent: null
+    origin: formation
+    changes: []
+    evidence:
+      formation: lw_vol_breakout
+      verdict: more_data
+      why: 'inconclusive: excess +0.09 R, q 0.189; as a trade -0.00R after costs on 2350'
+      event_study:
+        events: 1670
+        excess_r: 0.088
+        ci: [0.019, 0.156]
+        q: 0.189
+      mini_backtest:
+        trades: 2350
+        e_r: -0.002
+        ci: [-0.059, 0.054]
+      report: results/formations/lw_vol_breakout.md
+  source: formation lw_vol_breakout
+market:
+  symbols: [XAUUSD]
+  timeframes: [H1]
+session:
+  timezone: UTC
+  entry_windows:
+  - ['00:00', '23:59']
+  max_hold: 24h
+params: {buy_mult: 0.5, sell_mult: 0.5, sl_atr: 1.0, tp_atr: 3.0}
+indicators:
+  pd: {fn: prev_day}
+  sr: {fn: session_range, start: '00:00', end: '24:00'}
+  atr: {fn: atr, length: 14}
+open:
+  long:
+    trigger: cross_above(close, sr.open + $buy_mult * pd.range)
+    order: {type: market}
+  short:
+    trigger: cross_below(close, sr.open - $sell_mult * pd.range)
+    order: {type: market}
+  one_position: true
+close:
+  stop_loss: {atr: $sl_atr}
+  take_profit: {atr: $tp_atr}
+  time_exit: 24h
+risk: {size: default}
+evolution:
+  tune:
+    sl_atr: {min: 0.5, max: 1.5, step: 0.25}
+    tp_atr: {min: 1.5, max: 4.5, step: 0.75}
+  objective: expectancy_r
