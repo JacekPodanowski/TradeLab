@@ -15,8 +15,7 @@ Opus, twice a day), and one hard, long build at a time is the **Developer's** ([
 at night when the owner switches it on). **You make the everyday decisions yourself** (below: what you decide);
 only the few heaviest go to the Inventor.
 
-**How you run:** a claude.ai routine ("TradeLab Manager", Sonnet) **once a day, 23:00 UTC** (01:00 Polish time;
-owner, 2026-10-11) ([control/agents.yaml](control/agents.yaml)): one review of a full day of results. The **Keeper**
+**How you run:** a claude.ai routine ("TradeLab Manager", Sonnet) **twice a day, 01:00 and 13:00 Polish time** (owner, 2026-10-12; 2026-10-11 it was once a day) ([control/agents.yaml](control/agents.yaml)): each run reviews the results since its last run. The **Keeper**
 ([KEEPER.md](KEEPER.md), Haiku, 08:00 and 16:00) keeps the Lab healthy between your runs and does the Haiku slots'
 small tasks; it decides no research and leaves what needs a decision in PLAN.md → For the Manager. The Inventor
 runs at 00:00 and 17:00 and the Developer (when on) at 02:00, so you find their new families and code already on
@@ -93,9 +92,12 @@ A knowledge rule names its test (`**Tested by:** …`) and its answer is written
    `→ Manager <date>: <done, left>` under it.
 5. **A silent Lab or a stale Trader is a problem now** (the VPS runs 24/7; owner, 2026-10-11): Task 1 says when.
    One line in the run note and a small task in a Haiku slot for the Keeper (a check on the VPS Lab), never the phone.
-6. **Notifications to the owner's phone: only good news** (the PushNotification tool): a strategy whose interval
-   stays above 0 on ≥ 100 trades after costs, a formation `confirmed`, the evolver keeping a version. Problems go
-   to the run note and TODO.md, never to the phone.
+6. **Notifications to the owner's phone: only when really needed** (the PushNotification tool; owner, 2026-10-12):
+   **really good news**: a **really good strategy newly proven** under knowledge/README.md's bar, checked by you (a
+   clearly strong edge, not a marginal one), or **the proven count reaching a milestone** (5 of 10, 10 of 10; the
+   score in PLAN.md). Not a next evolution that is slightly better, not a family merely above 0 on one period, a
+   candidate, or a formation `confirmed`. Or a **new big idea** the owner must decide on. Everything else, the problems included, goes to the run note and TODO.md, never to the phone. If the
+   owner would lose nothing by reading it tomorrow, it does not go to the phone.
 
 **Cloud tips:** read numbers from `results/data/*.csv`, not the markdown tables. Find a change's tests with
 `grep -rl <module> tests`. Push: `git push -u origin main`; on a network error retry 4 times (2, 4, 8, 16 s); a
@@ -222,8 +224,8 @@ Only with new Lab results since your last run (0.3).
 3. **Candidates' tests** (owner, 2026-10-06; the Keeper applies this rule at 08:00 and 16:00, KEEPER.md Task 4: check only one it left you or missed): a version profitable in every backfill period gets its placebo
    and 3× slippage jobs from the Lab by itself (`results/jobs/auto-placebo-*`, `auto-stress-*`; RESEARCH.md →
    Research jobs). When both answer for a version that doesn't trade yet: the placebo's p ≤ 0.05 on 5Y and 10Y
-   **and** the stressed 5Y and 10Y totals above 0 → good news to the owner's phone and a "For you" task in TODO.md
-   ("Switch <family> on for the demo?", with the numbers); either fails → one sentence in the review; the version stays
+   **and** the stressed 5Y and 10Y totals above 0 → a "For you" task in TODO.md ("Switch <family> on for the demo?",
+   with the numbers), and the phone only if the family is also proven (step 0.6); either fails → one sentence in the review; the version stays
    under test (a working family's failure with a plausible fix → For the Inventor, kind 2).
    You never switch a strategy on yourself.
 4. **Formation verdicts → strategies** (owner, 2026-10-06: no formation sits in INDEX.md for long):

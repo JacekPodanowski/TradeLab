@@ -47,7 +47,14 @@ For the Manager (at 12 the Lab stops its idle research). You never review or del
 crash with an obvious fix: CLAUDE.md task G, small, with its test), `restart service=<s>` for a stuck service (once
 an hour; never the Trader with positions), `research_sleep for=… reason=…` only when research itself does harm
 (disk filling). A cause you can't see, or a fix bigger than small → PLAN.md → For the Manager (one line) and, when
-it needs the owner's PC (`ssh vps1`, a rebuild), a **PC only** task in a Haiku slot. Never the phone.
+it needs the owner's PC (`ssh vps1`, a rebuild), a **PC only** task in a Haiku slot.
+
+**The phone (owner, 2026-10-12): the Keeper sends no notification at all, except when the VPS is down or other
+urgent VPS action is needed**: the Lab or the Trader unreachable (no `results/VPS.md` update for over an hour, or
+`doctor` failing on the Lab's services) and this run's fix did not bring it back; or a VPS problem that needs the
+owner's hand now (a `PC only` task you can't do yourself, a disk or login failure the owner must fix). Then one
+short PushNotification: what is wrong, what was tried, what the owner must do. Every other finding, good news
+included, goes to TODO.md, the digest or the run note, never the phone.
 
 ## Task 2 · Haiku tasks from TODO.md
 
@@ -92,8 +99,11 @@ team: give them the questions the Inventor and the Developer would otherwise hav
 Each step applies a written rule; anything the rule doesn't settle is left for the Manager (one line in PLAN.md →
 For the Manager).
 
-1. **Later → Current:** a Haiku task in TODO.md → Later whose **Blocked by** is gone (the date passed, the result is
-   on `main`) moves to the free Haiku slot with the least work (TODO.md's rules). Other models' tasks: one line in
+1. **Later → Current:** check **every** task in TODO.md → Later (any model), not only the dated ones: if it can be
+   done now (its **Blocked by** is gone: the date passed, the result is on `main`, the tool or file exists, the
+   task it waited on is in History; or the wait no longer applies), move it to Current, to the slot of its model with
+   the least work (TODO.md's rules), and drop the `Blocked by:` line. A Haiku task goes to a Haiku slot; another
+   model's task goes to that model's slot. Unsure whether the blocker is gone: leave it and say why in one line in
    For the Manager.
 2. **The knowledge waiting room's clear cases** (MANAGER.md → Task 3's table, its first three rows only): `tradelab
    knowledge check`; a rule whose tests all confirmed, or a negative rule whose test failed → its full text to
@@ -105,8 +115,8 @@ For the Manager).
    numbers (copied, never your own arithmetic) and **no conclusion**. The Manager starts its summary from it.
 4. **Candidates' tests** (MANAGER.md → Task 2, step 3): for a version that doesn't trade yet whose placebo and 3×
    slippage jobs both answered: the placebo's p ≤ 0.05 on 5Y and 10Y **and** the stressed 5Y and 10Y totals above
-   0 → a For you task in TODO.md ("Switch <family> on for the demo?", with the numbers) and the good news to the
-   owner's phone (the PushNotification tool); either fails → one line in the Lab digest. Never switch it on.
+   0 → a For you task in TODO.md ("Switch <family> on for the demo?", with the numbers), no phone (the Keeper sends
+   none, see Task 1); either fails → one line in the Lab digest. Never switch it on.
 5. **PLAN.md → Waiting for the Lab:** remove each line whose answer arrived (named in the digest).
 6. **TODO.md tidy:** History keeps the 10 newest lines; a task or For you line that is plainly done or no longer
    true is corrected (CLAUDE.md, Rules of work 8), never a `· WORKING` slot.

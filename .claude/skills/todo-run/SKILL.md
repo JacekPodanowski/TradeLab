@@ -18,6 +18,8 @@ Then go through every `· STOPPED` task. Running this skill is the owner asking 
 - **Needs the owner otherwise**: a design decision or a step only a person can do. Leave it STOPPED and put it in the overview as one line saying what the owner must decide or do.
 - **Can't be fixed**: leave it as it is and say why in one line.
 
+**Also check `## Later`** (owner, 2026-10-12): go through every Later task and ask whether it can be done now (its **Blocked by:** is gone: the date passed, the result is on `main` or in History, the tool or file exists, or the wait no longer applies). If it can, move it to `## Current` into the slot of its model with the least work (TODO.md's rules), drop its `Blocked by:` line, and treat it like any open task in step 1. Unsure whether the blocker is gone: leave it in Later and say why in the overview. Do this before picking what to run, so a task just freed gets launched in this run.
+
 Don't route around a denied permission in another form: that stays the owner's call. If a granted action is still denied when the agent runs it (the owner's answer here doesn't change the permission rules), the agent stops that task and reports the exact command, so the owner can run it or add a permission rule. Apart from the permission question, don't ask: show the overview and launch.
 
 ## 1. Pick what to run
@@ -94,5 +96,6 @@ Keep it short: the owner reads titles and outcomes, not process.
 - Skipping step 0: STOPPED tasks get their look before the launch, not after.
 - A slot whose tasks are all still STOPPED after step 0: don't launch it.
 - Un-stopping a task whose blocker is a denied permission the owner hasn't granted.
+- Leaving a Later task there that can already be done: check them all in step 0 and move the ones that can run now.
 - Running a slot already `WORKING` (another session holds it).
 - Doing a slot's work yourself while waiting.

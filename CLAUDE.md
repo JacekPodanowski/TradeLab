@@ -6,16 +6,16 @@ TradeLab exists to **make profit**: it finds the trading strategies that make th
 
 ## Who works here
 
-**Four Claude routines** (claude.ai, cloud: no ssh, no Docker, no PC; times in UTC, set in `control/agents.yaml`; how they fit together: [docs/AI_TEAM.md](docs/AI_TEAM.md)):
+**Four Claude routines** (claude.ai, cloud: no ssh, no Docker, no PC; times are Central European time (CEST, then CET), set in `control/agents.yaml`; how they fit together: [docs/AI_TEAM.md](docs/AI_TEAM.md)):
 
-| UTC (Polish) | Routine | Model | Its job | Its file |
+| Polish time (CEST / CET) | Routine | Model | Its job | Its file |
 |---|---|---|---|---|
-| 00:00, 17:00 (02:00, 19:00) | **Inventor** (owner, 2026-10-06) | Opus | Invents strategies nobody publishes, from our own data and tools; develops the app as far as its inventions need; owns [PLAN.md](PLAN.md) | [INVENTOR.md](INVENTOR.md) |
-| 02:00 (04:00), on the nights the owner switches it on | **Developer** (owner, 2026-10-09) | Opus | The Inventor's builder: the top task in PLAN.md → For the Developer (none: a sensible Opus build from TODO.md or PLAN.md; nothing fits: skips the run), finished and tested | [DEVELOPER.md](DEVELOPER.md) |
-| 08:00, 16:00 (10:00, 18:00) | **Keeper** (owner, 2026-10-11) | Haiku | Keeps the VPS Lab healthy between the Manager's runs (looks, then fixes or restarts in the same run); up to 3 tasks of TODO.md's **Haiku slots**; keeps the free agents' topics full. **Decides no research**: that goes to PLAN.md → For the Manager | [KEEPER.md](KEEPER.md) |
-| 23:00 (01:00), once a day | **Manager** | Sonnet | The owner's findings, health, the free agents' research turned into formations and strategies, what the Lab archived and switched, the knowledge tests, up to 3 Sonnet tasks of TODO.md. **Decides the everyday cases itself**; hands the Inventor only three kinds (MANAGER.md) | [MANAGER.md](MANAGER.md) |
+| 02:00, 14:00 | **Inventor** (owner, 2026-10-06) | Opus | Invents strategies nobody publishes, from our own data and tools; develops the app as far as its inventions need; owns [PLAN.md](PLAN.md) | [INVENTOR.md](INVENTOR.md) |
+| 04:00, on the nights the owner switches it on | **Developer** (owner, 2026-10-09) | Opus | The Inventor's builder: the top task in PLAN.md → For the Developer (none: a sensible Opus build from TODO.md or PLAN.md; nothing fits: skips the run), finished and tested | [DEVELOPER.md](DEVELOPER.md) |
+| 00:00, 12:00 | **Keeper** (owner, 2026-10-11) | Haiku | Keeps the VPS Lab healthy between the Manager's runs (looks, then fixes or restarts in the same run); up to 3 tasks of TODO.md's **Haiku slots**; keeps the free agents' topics full. **Decides no research**: that goes to PLAN.md → For the Manager | [KEEPER.md](KEEPER.md) |
+| 01:00, 13:00 | **Manager** | Sonnet | The owner's findings, health, the free agents' research turned into formations and strategies, what the Lab archived and switched, the knowledge tests, up to 3 Sonnet tasks of TODO.md. **Decides the everyday cases itself**; hands the Inventor only three kinds (MANAGER.md) | [MANAGER.md](MANAGER.md) |
 
-Polish time is UTC+2 until 2026-10-25, UTC+1 after (the UTC hours stay unless the owner says otherwise). No routine does another's work: they hand over through PLAN.md (For the Inventor / Manager / Developer) and TODO.md's slots.
+Polish time is CEST (UTC+2) until 2026-10-25, CET (UTC+1) after; the routines keep these clock times, so their UTC crons shift by -1 on 2026-10-25 (control/agents.yaml). No routine does another's work: they hand over through PLAN.md (For the Inventor / Manager / Developer) and TODO.md's slots.
 
 - **Sessions with the owner:** do the owner's task. **Cloud sessions** (claude.ai/code): code on a branch, merged into `main` when done (Rules of work 9).
 - **Checks on the running Lab** (a test in its container, `research status`, `trader status`, logs, CPU / memory, the size of `data/`, `docker compose ps`, the VPS checkout) and the routine fixes (a restart, the research pause): an **ops file**, `tradelab ops ask <kind> --wait` ([Managing the VPS](#managing-the-vps)). What an ops file cannot do (a real run of a new tool, a rebuild): a TODO.md Haiku slot task marked **PC only.**, run by a Haiku session on the owner's PC with `ssh vps1`.

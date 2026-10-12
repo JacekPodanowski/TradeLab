@@ -572,6 +572,14 @@ def _research_helper(args) -> int:
     return helper.main()
 
 
+def _bars_pull(args) -> int:
+    """`tradelab bars pull`: the PC fills its data/bars with every month the VPS's cache holds and the PC lacks."""
+    from .paths import data_dir, repo_root
+    from .research import pcbars
+    _load_dotenv()
+    return pcbars.main(args.symbols, args.since, repo_root(), data_dir())
+
+
 def _vps_pull(args) -> int:
     """`tradelab vps pull`: the VPS Lab pulls main now (through the lab-api), instead of within pull_every_min."""
     from .dashboard.remote import LabClient, LabUnreachable
@@ -1414,6 +1422,13 @@ def build_parser() -> argparse.ArgumentParser:
     vpl = vps_sub.add_parser("pull", help="the VPS pulls main now (after a push), instead of within 5 minutes")
     vpl.add_argument("--wait", type=float, default=90, help="seconds to wait for its answer (default 90)")
     vpl.set_defaults(fn=_vps_pull)
+
+    bp = sub.add_parser("bars", help="the PC's bar copy from the VPS's cache (docs/VPS.md)")
+    bars_sub = bp.add_subparsers(dest="bars_cmd", required=True)
+    bpl = bars_sub.add_parser("pull", help="download every missing bar month from the VPS (never the broker)")
+    bpl.add_argument("--symbols", nargs="*", help="default: every symbol in control/symbols.yaml")
+    bpl.add_argument("--since", default="2016-01-01", help="first day to fill (default 2016-01-01)")
+    bpl.set_defaults(fn=_bars_pull)
 
     # Part 3: the analyzer
     an = sub.add_parser("analyze", help="the analyzer: journal -> results/ reports and the panel's tables")

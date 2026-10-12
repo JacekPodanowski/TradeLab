@@ -41,7 +41,7 @@ The Manager (TradeLab's AI) writes ideas here for making TradeLab better: automa
 
 **Your decision:** parts 1–4 APPROVED (owner, 2026-10-12: option B, "choose the best for research and the best for results"); part 5 PROPOSED
 
-### I-023 · 2026-10-11 · BIG · PROPOSED
+### I-023 · 2026-10-11 · BIG · DONE (APPROVED 2026-10-12, built as T-128)
 
 **Problem:** "Proven" (knowledge/README.md) asks only for an interval above 0. A long-only version in a decade of rising prices passes that by riding the drift: the timing placebo (job timing-placebo-winners, 2026-10-11) shows xauusd_h4_donchian@v1 and xauusd_h4_breakout_ema@v1 earn no more over 10Y than entering long at **any** moment their EMA 200 filter allows (p 0.14 and 0.29), yet they count as 2 of the 4 proven.
 
@@ -53,7 +53,7 @@ The Manager (TradeLab's AI) writes ideas here for making TradeLab better: automa
 
 **Po ludzku (PL):** **Co jest nie tak:** dwie z czterech "udowodnionych" strategii na złocie zarabiają głównie dlatego, że złoto przez 10 lat rosło; test pokazał, że kupowanie w dowolnym momencie (z tym samym filtrem trendu) daje prawie to samo. **Co proponuję:** strategia grająca tylko w jedną stronę liczy się jako udowodniona dopiero, gdy wybiera momenty lepiej niż losowe wejścia. **Co grozi, jeśli nic nie zrobimy:** licznik 10 strategii będzie zawyżony, a przy odwróceniu trendu złota obie stracą naraz. **Co może pójść źle przy zmianie:** licznik spadnie z 4 do 2, cel odsunie się w czasie. **Co zyskujemy:** prawdziwe przewagi zamiast jednego zakładu na wzrost złota.
 
-**Your decision:** PROPOSED
+**Your decision:** APPROVED (owner, 2026-10-12). Built by T-128 (TODO.md). The owner also asked for a separate long-term research section (PLAN.md direction 9), so a drift strategy is judged on its own terms there, not dropped.
 
 ## Ideas for later
 

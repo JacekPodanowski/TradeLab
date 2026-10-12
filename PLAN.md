@@ -9,7 +9,7 @@ one line in Done; a handoff is at most 3 lines.
 
 **Goal:** strategies that make the most profit after costs, proven on our data (knowledge/README.md: Proven).
 **Phase 4 target (owner, 2026-10-09): 10 proven profitable strategies, then live with real money
-(the owner decides). Score: 4 of 10 by the letter, 3 distinct edges** (Proven = knowledge/README.md; the holdout
+(the owner decides). Score: 2 of 10 (I-023, 2026-10-12: the two gold breakouts are drift candidates)** (Proven = knowledge/README.md; the holdout
 exam comes before real money):
 - **index_orb@v2** (NAS100 opening-range breakout; replaced v1 2026-10-09): 10Y +0.16R ±0.09 on 1,676; placebo p
   0.001; cost-fragile: break-even ~2-3 points of slippage a fill (audit A-25); NAS100 only (6 other opens failed).
@@ -20,9 +20,10 @@ exam comes before real money):
   an H4 close above the 20-bar high, above the EMA 200, 2R): 3Y +0.51 ±0.24 on 103 / +0.38 ±0.22 on 114, 5Y above 0,
   10Y +0.14 ±0.14 / +0.10 ±0.13 (touching 0); direction placebo p 0.002. **Long only in a decade of rising gold:**
   the timing placebo (2026-10-11) says **the drift earns, not the breakout** (10Y p 0.14 / 0.29 against any moment above
-  the EMA 200): IDEAS I-023 asks the owner whether a one-sided version must beat it to count. Count as one edge.
+  the EMA 200): the owner approved IDEAS I-023 (2026-10-12): a one-sided version counts as proven only if it beats
+  the timing placebo; these two become "candidates: the drift" (T-128 recounts the score; direction 9 is their home).
 
-**Where we stand (2026-10-10):** four proven by the letter (three edges), two on the demo (index_orb v2, supertrend
+**Where we stand (2026-10-10):** two proven (index_orb, supertrend) plus two gold drift candidates, two on the demo (index_orb v2, supertrend
 v4). The Lab imports the free agents' drafts by itself: two of ~60 survived (the gold H4 breakouts), the rest are
 archived or with the Inventor. Gold and NAS100 trends carry nearly every result of 2023-26; the 10Y decides.
 Every improvement that worked is in knowledge/compendium.md → Improvements that worked.
@@ -182,6 +183,16 @@ go on top; the owner's (`for: owner`) are saved in TODO.md → For you.
      formations/README.md. Done: the scan covers every symbol the Formationer uses.
    **Files:** src/tradelab/formations/discover.py, formations/discovered/, results/charts/, tests/unit/test_formation_discover.py.
    **Docs:** docs/AI_TEAM.md, formations/README.md. Big: one part per run.
+
+9. **Long-term investing: its own research section** (owner, 2026-10-12): if holding gold long is among the best
+   investments of the decade, do it, don't discard it as "drift". Drift strategies (gold breakouts, buy-and-hold,
+   slow long-only trend rules) get their own track, compared with the day-trading ones on one yardstick (swing score
+   + worst drawdown, I-024). Parts: (1) baselines: buy-and-hold and simple long-only trend rules per symbol, 3Y/5Y/10Y
+   after swaps and costs, a table in results/; (2) one comparison page: a drift strategy against holding its symbol,
+   a day-trading one against random entries; (3) risks: drift bets fail together when the trend turns, so size
+   them as one bet and test the years the trend fell; (4) the verdict for the owner: does a long-term book beat the
+   day-trading book per unit of swing, in what share to hold both. Not counted in the 10 proven (I-023) until
+   the owner says how the two books are scored.
 
 ## Next improvements (task G, the Inventor's)
 

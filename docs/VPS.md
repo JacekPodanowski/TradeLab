@@ -198,6 +198,7 @@ helper](CORES.md#the-pc-helper) for the scheduling):
   VPS's commit and restarts on it. Every task carries the hash of each repo file it names; a file the VPS changed
   after its last commit makes the helper refuse the task, which then runs on the VPS.
 - **Bars**: from the PC's `data/bars`; a missing month comes from the VPS's cache, never from the broker.
+  `tradelab bars pull` fetches every missing month of every symbol at once (optional; the helper needs no more than it asks for).
 - **Levels: gentle while the owner works, nearly all of the PC while away** (owner, 2026-10-11; T-100). A container
   on Docker Desktop can't see Windows, so **`scripts/pc_load.py`** (a Windows task at logon, in the owner's session)
   writes every 2 s to `data/helper/load.json`: the PC's CPU (over ~10 s) and free RAM, the seconds since the last key
