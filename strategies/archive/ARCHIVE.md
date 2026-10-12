@@ -72,3 +72,4 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-12 · **round_level_rejection** · 3Y -0.29R/tr ±0.02 on 9560: loses now, the interval is below 0
 - 2026-10-12 · **xauusd_rsi_momentum_f** · 3Y +0.012R/tr on 340 (not above +0.02: no edge now), 10Y -33.4R (-0.03R/tr) on 1009: none overall
 - 2026-10-12 · **btc_cme_close_reversal** · 3Y -0.28R/tr ±0.06 on 777: loses now, the interval is below 0
+- 2026-10-12 · **asian_session_fakeout** · 3Y -0.14R/tr ±0.03 on 3158: loses now, the interval is below 0

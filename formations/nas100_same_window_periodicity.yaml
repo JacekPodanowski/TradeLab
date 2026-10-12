@@ -1,0 +1,65 @@
+# Harvested from explore-20261012-0326#1 by the free research agents (2026-10-12); imported untested (T-64).
+formation: '1'
+id: nas100_same_window_periodicity
+name: Same intraday window continues next day (intraday periodicity)
+kind: continuation
+source:
+  type: paper
+  ref: Heston, Korajczyk & Sadka 2010, Intraday Patterns in the Cross-section of Stock Returns, Journal of Finance 65(4) 1369-1407
+  link: https://ar5iv.labs.arxiv.org/html/1005.3535
+  summary: 'Half-hour NYSE returns show significant return continuation at lags that are exact multiples of a trading day
+    (13, 26, 39 half-hour intervals): a return in a given half-hour window predicts the return in the SAME window one or more
+    days later, persisting over 40+ trading days and strongest in the first and last half-hours. Cross-sectional in the paper;
+    this formation applies the same same-window continuation to a single market. The paper itself reports the round-trip version
+    does not survive bid-ask costs (4-7 bp one-way).
+
+    '
+  harvest: explore-20261012-0326#1
+description: 'NAS100 M30: the direction of the last half-hour of the US RTH session (19:30-20:00 UTC) continues in the same
+  19:30-20:00 window the next trading day. Detection completes on the 19:30-20:00 M30 bar; the claim is that the next day''s
+  19:30-20:00 bar moves the same way (same-day-period continuation, not the failed first-half-hour->last-half-hour Krueger
+  effect).
+
+  '
+market:
+  symbols:
+  - NAS100
+  timeframes:
+  - M30
+session:
+  timezone: UTC
+  windows:
+  - - '19:30'
+    - '20:00'
+params: {}
+indicators: {}
+detect:
+  long: time_in("19:30", "20:00") and close > open
+  short: time_in("19:30", "20:00") and close < open
+claim:
+  horizon_bars: 48
+  direction: with
+  move_atr: 1.0
+status: rejected
+results:
+  tested: '2026-10-12'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 2168
+  excess_r: 0.014
+  ci: [-0.02, 0.048]
+  p: 0.50229
+  q: 0.8559
+  hit: 0.508
+  baseline_hit: 0.5
+  backtest:
+    trades: 3423
+    e_r: -0.202
+    ci: [-0.231, -0.174]
+    pf: 0.66
+    total_r: -692.6
+    cost_atr: 0.146
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.01 R, 90% CI top +0.05 < 0.1; as a trade -0.20R after costs on 3423'
+  report: results/formations/nas100_same_window_periodicity.md

@@ -1,0 +1,69 @@
+# Harvested from explore-20261012-0326#2 by the free research agents (2026-10-12); imported untested (T-64).
+formation: '1'
+id: gold_cross_session_momentum
+name: Gold session momentum continues (long-only)
+kind: continuation
+source:
+  type: paper
+  ref: Wei 2026, Who Moves the Price? Trading-Session Return Decomposition and Cross-Session Momentum in Gold and Silver,
+    SSRN 7257240 (abstract via search; SSRN page itself blocked)
+  link: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7257240
+  summary: 'Decomposes gold returns into trading sessions (Asia 00:00-08:00, Europe 08:00-14:30, US 14:30-24:00 UTC). Session
+    returns show short-horizon momentum concentrated in continuation into the Asian session (lag-1 autocorrelation +0.13 for
+    gold). Only the LONG-ONLY version survives a 0.02% per-trade cost: net Sharpe 1.68 (gold), 0.84 (silver); the US-session
+    momentum loses net of costs. Asia generated 77.2% of gold''s cumulative average return.
+
+    '
+  harvest: explore-20261012-0326#2
+description: 'XAUUSD H1: when the Asian session (00:00-08:00 UTC) closes up, gold continues up over the following hours. Long-only,
+  matching the paper''s finding that only the long-side continuation into/through the Asian session survives costs; the short
+  side and the US-session lead are what lose net. Revisits the rejected xauusd_us_to_asia_continuation formation with the
+  paper''s new evidence and its long-only restriction.
+
+  '
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - H1
+session:
+  timezone: UTC
+  windows:
+  - - 00:00
+    - 08:00
+params: {}
+indicators:
+  session_range:
+    fn: session_range
+    start: 00:00
+    end: 08:00
+detect:
+  long: session_range.just_completed and session_range.close > session_range.open
+  short: 'false'
+claim:
+  horizon_bars: 8
+  direction: with
+  move_atr: 1.0
+status: rejected
+results:
+  tested: '2026-10-12'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 1332
+  excess_r: 0.047
+  ci: [0.002, 0.092]
+  p: 0.08456
+  q: 0.3548
+  hit: 0.528
+  baseline_hit: 0.506
+  backtest:
+    trades: 1332
+    e_r: -0.014
+    ci: [-0.057, 0.029]
+    pf: 0.97
+    total_r: -19.0
+    cost_atr: 0.102
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.05 R, 90% CI top +0.09 < 0.1; as a trade -0.01R after costs on 1332'
+  report: results/formations/gold_cross_session_momentum.md

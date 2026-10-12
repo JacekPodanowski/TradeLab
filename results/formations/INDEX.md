@@ -1,6 +1,6 @@
 # Formations: the Formationer's verdicts
 
-needs_more_data 5 · rejected 1
+needs_more_data 5 · rejected 2
 
 Excess = the claim's trade in R before costs vs the same trade on random bars at the same hour and volatility (study 3; a value marked ATR is from an older study, waiting for its re-test); q = Benjamini-Hochberg over every test ever run. Backtest = the claim as a trade after costs (a screen unless the excess passed FDR). Rules: src/tradelab/formations/run.py.
 
@@ -11,4 +11,5 @@ Excess = the claim's trade in R before costs vs the same trade on random bars at
 | [trend_crash_rebound_wide](trend_crash_rebound_wide.md) | needs_more_data | 144 | -0.002 R | [-0.152, +0.147] | 0.9972 | +0.054R | inconclusive: excess -0.00 R, q 0.997; as a trade +0.05R after costs on 337 |
 | [outside_day_reversal](outside_day_reversal.md) | needs_more_data | - | - | - | - | - | EvidenceError: decide.climb_better: unknown method 'climb_score' (known: any, bh, bootstrap_better, ci, climb_better, climb_check, climb_noise, drawdown, dsr, effect, flip, floor, folds, halving, mean, neighbours, online_fdr, oos, paired, pbo, ratio, sequential) |
 | [quarter_hour_boundary_reversal](quarter_hour_boundary_reversal.md) | needs_more_data | - | - | - | - | - | its worker died 3 times (out of memory?): too big for this machine's research memory (LAB_RAM_MB) |
-| [opening_gap_size_reversion](opening_gap_size_reversion.md) | rejected | 3221 | +0.007 R | [-0.006, +0.021] | 0.7690 | -0.021R | no edge: excess +0.01 R, 90% CI top +0.02 < 0.1; as a trade -0.02R after costs on 3221 |
+| [gold_cross_session_momentum](gold_cross_session_momentum.md) | rejected | 1332 | +0.047 R | [+0.002, +0.092] | 0.3548 | -0.014R | no edge: excess +0.05 R, 90% CI top +0.09 < 0.1; as a trade -0.01R after costs on 1332 |
+| [nas100_same_window_periodicity](nas100_same_window_periodicity.md) | rejected | 2168 | +0.014 R | [-0.020, +0.048] | 0.8559 | -0.202R | no edge: excess +0.01 R, 90% CI top +0.05 < 0.1; as a trade -0.20R after costs on 3423 |

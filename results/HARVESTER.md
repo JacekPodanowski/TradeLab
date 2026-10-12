@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** running `explore-20261012-0326` since 2026-10-12T03:27:11Z
+**Agent:** idle
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -17,7 +17,7 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `explore-20261012-0224` | result in research/inbox/free/explore-20261012-0224.md (2026-10-12) · 18 searches of about 15 |
 | `explore-20261012-0242` | result in research/inbox/free/explore-20261012-0242.md (2026-10-12) · 13 searches of about 15 |
 | `explore-20261012-0304` | result in research/inbox/free/explore-20261012-0304.md (2026-10-12) · 6 searches of about 15 |
-| `explore-20261012-0326` | running |
+| `explore-20261012-0326` | result in research/inbox/free/explore-20261012-0326.md (2026-10-12) · 14 searches of about 15 |
 
 ## Imports
 
@@ -25,7 +25,9 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-10-12 | `strategies/asian_session_fakeout/v1.tsf.yaml` | explore-20261012-0304 | testing |
+| 2026-10-12 | `formations/gold_cross_session_momentum.yaml` | explore-20261012-0326#2 | testing |
+| 2026-10-12 | `formations/nas100_same_window_periodicity.yaml` | explore-20261012-0326#1 | testing |
+| 2026-10-12 | `asian_session_fakeout` | explore-20261012-0304 | archived: 3Y -0.14R/tr ±0.03 on 3158: loses now, the interval is below 0 |
 | 2026-10-12 | `opening_gap_size_reversion` |  | archived: rejected; 3,221 events; excess +0.01 R; as a trade -0.02R after costs on 3,221 |
 | 2026-10-12 | `strategies/gold_day_session_trend/v1.tsf.yaml` | explore-20261012-0242#2 | testing |
 | 2026-10-12 | `strategies/index_trend_hold/v1.tsf.yaml` | explore-20261012-0242#1 | testing |
@@ -43,5 +45,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-12 | `crypto_asian_range_break_continuation` |  | archived: rejected; 5,599 events; excess +0.06 R; as a trade -0.33R after costs on 10,275 |
 | 2026-10-12 | `xagusd_late_half_hour_momentum` |  | archived: rejected; 2,445 events; excess -0.00 R; as a trade -0.78R after costs on 1,689 |
 | 2026-10-12 | `xauusd_midday_half_hour_momentum` |  | archived: rejected; 2,574 events; excess -0.00 R; as a trade -0.11R after costs on 2,574 |
-| 2026-10-12 | `h_eu_open_index_long` | explore-20261012-0104#1 | archived: 3Y -0.11R/tr ±0.02 on 1235: loses now, the interval is below 0 |
-| 2026-10-12 | `xauusd_overlap_range_break_filtered` |  | archived: rejected; 1,354 events; excess -0.06 R; as a trade -0.23R after costs on 1,731 |
