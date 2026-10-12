@@ -39,8 +39,8 @@ MANAGER.md → Task 1 is the list (publishing, reports on time, the Trader, the 
 answers): **run `tradelab doctor --since 8h` first**; it prints the list as pass / fail lines from `results/` on
 `main`, each fail with its evidence and the ops kind to look closer with (exit 0 all pass, 2 a fail). Open a file
 yourself only for a fail; `results/VPS.md` is the one look at the VPS.
-Also: **the inbox** (`ls research/inbox/free/`): count the `explore-*` files; at 8 or more write it in PLAN.md →
-For the Manager (at 10 the Lab stops its idle research). You never review or delete them.
+Also: **the inbox** (`ls research/inbox/free/`): count the `explore-*` files; at 10 or more write it in PLAN.md →
+For the Manager (at 12 the Lab stops its idle research). You never review or delete them.
 
 **Broken** → look and fix in this run, by CLAUDE.md → Managing the VPS: `ops ask logs service=<s>`, `stats`,
 `git_status`, `bundle`, `compose_ps`; then the cause in code when it is small and clear (a wrong path, a typo, a

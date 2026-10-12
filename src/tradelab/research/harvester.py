@@ -578,10 +578,10 @@ def check_drafts(text: str, root: Path) -> str:
 # With nothing waiting in the queue and no agent running, the Lab queues the one idle topic as `explore-<time>`,
 # at most every EXPLORE_EVERY, so the agents never idle; the agent chooses the direction and the sources itself.
 # Its result is reviewed like any (research/inbox/free/). At most EXPLORE_INBOX_MAX idle reports may wait there
-# (owner, 2026-10-10): then the idle topic stops until the Manager has cleared them.
+# (owner, 2026-10-10; 12 since 2026-10-12): then the idle topic stops until the Manager has cleared them.
 EXPLORE_EVERY = timedelta(minutes=10)
 EXPLORE_SEARCHES = 15
-EXPLORE_INBOX_MAX = 10
+EXPLORE_INBOX_MAX = 12
 IDLE_TOPIC = ("Search for the strategies we haven't tested yet: search in a random direction, search random "
               "sources. Skip everything in brief/known.md.")
 

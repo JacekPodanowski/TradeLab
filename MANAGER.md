@@ -118,8 +118,8 @@ Right after the owner's findings (0 · Start, step 4) and before Task 1, every r
 4. **Clean it:** once every item and every draft in a file is decided, delete the file and its topic in
    `research/topics.yaml`. A file too big to finish this run: keep the items you can decide, record the rest as a
    topic or a For you line in TODO.md, then delete the file. Nothing is left in the inbox to the next run.
-5. **The idle reports are capped** (owner, 2026-10-10): at most **10** `explore-*` reports may wait in the inbox. At 10 the
-   Lab stops the idle research until you clear them, so clear them every run; a run that finds 10 says so in its note.
+5. **The idle reports are capped** (owner, 2026-10-10): at most **12** `explore-*` reports may wait in the inbox. At 12 the
+   Lab stops the idle research until you clear them, so clear them every run; a run that finds 12 says so in its note.
 6. **The run note** (End of every run, 4) says how many files you cleaned, how many drafts you reviewed and what they became.
    The inbox holds only what the Lab wrote after your listing.
 
@@ -281,7 +281,7 @@ in `research/owner/<id>.md` (the inbox file is deleted after review). A broker-c
 config/costs.yaml toward a conservative figure across the good brokers (never cheaper than the best broker's
 typical cost), each changed value with its source in a comment.
 
-**`explore-*` results** come from the Lab's idle topic (queued when the list is empty; stopped while 10 idle reports
+**`explore-*` results** come from the Lab's idle topic (queued when the list is empty; stopped while 12 idle reports
 wait in the inbox): review them like any; there is no topic line to remove.
 
 **Prefer a formation to a strategy** when the source gives a pattern but no exact exits: it is the cheaper test.

@@ -242,21 +242,23 @@ def test_an_empty_list_queues_the_idle_topic_at_most_every_ten_minutes(tmp_path)
     assert hv._explore(root, work, st, ledger, NOW + timedelta(minutes=11)) == "explore-20261003-1211"
 
 
-def test_the_idle_topic_stops_while_ten_idle_reports_wait_in_the_inbox(tmp_path):
+def test_the_idle_topic_stops_while_twelve_idle_reports_wait_in_the_inbox(tmp_path):
     root, work = _setup(tmp_path)
     (work / "queue").mkdir()
     inbox = root / "research" / "inbox" / "free"
     inbox.mkdir(parents=True)
+    assert hv.EXPLORE_INBOX_MAX == 12
     for i in range(hv.EXPLORE_INBOX_MAX - 1):
         (inbox / f"explore-old-{i}.md").write_text("report", encoding="utf-8")
     (inbox / "gold-asia.md").write_text("a topic report does not count", encoding="utf-8")
-    tid = hv._explore(root, work, {}, {}, NOW)                               # nine idle reports: one more may run
+    tid = hv._explore(root, work, {}, {}, NOW)                               # eleven idle reports: one more may run
     assert tid is not None
     (work / "queue" / f"{tid}.md").unlink()                                  # the agent took it
-    (inbox / "explore-old-9.md").write_text("report", encoding="utf-8")
+    last = f"explore-old-{hv.EXPLORE_INBOX_MAX - 1}.md"
+    (inbox / last).write_text("report", encoding="utf-8")
     later = NOW + timedelta(hours=1)
-    assert hv._explore(root, work, {}, {}, later) is None                    # ten: the idle topic waits
-    (inbox / "explore-old-9.md").unlink()                                    # the Manager cleared one
+    assert hv._explore(root, work, {}, {}, later) is None                    # twelve: the idle topic waits
+    (inbox / last).unlink()                                                  # the Manager cleared one
     assert hv._explore(root, work, {}, {}, later) is not None
 
 
