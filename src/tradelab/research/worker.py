@@ -220,7 +220,7 @@ class ResearchWorker:
             log.warning("candidates: %s", e)
         try:                                             # a better version replaces the older one (CLAUDE.md task F)
             from .candidates import switch_better
-            for fam, new, olds in switch_better(self.root)["switched"]:
+            for fam, new, olds in switch_better(self.root, data=self.data)["switched"]:
                 log.info("switch: %s v%d replaces %s", fam, new, olds)
         except Exception as e:                           # noqa: BLE001  never stops the research loop
             log.warning("switch: %s", e)

@@ -249,7 +249,8 @@ class Evolver:
         return doc, a, b, key, res
 
     def _keep(self, key: str, out: dict) -> dict:
-        res = {"trades": rows(out), "n": out.get("trades"), "data_warning": out.get("data_warning")}
+        res = {"trades": rows(out), "n": out.get("trades"), "data_warning": out.get("data_warning"),
+               "cost_r": out.get("cost_r")}                     # the score rule's cost guard (T-120)
         self.store.keep_run(key, res)
         return res
 
@@ -468,4 +469,5 @@ def segment(cell: dict, a: str, b: str) -> dict | None:
         if B < ce and o < B < x:
             return None
     trades = rows({**cell, "trade_log": [t for t in log_ if A <= datetime.fromisoformat(t[io]) < B]})
-    return {"trades": trades, "n": len(trades), "data_warning": cell.get("data_warning"), "from_cell": True}
+    return {"trades": trades, "n": len(trades), "data_warning": cell.get("data_warning"), "from_cell": True,
+            "cost_r": cell.get("cost_r")}                       # the cell's round trip a trade (T-22): the cost guard

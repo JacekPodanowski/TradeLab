@@ -14,7 +14,11 @@ counts. Nothing is ever rewritten: a job file stays as the record of what was as
 
 switch_better (owner, 2026-10-09; CLAUDE.md task F): once a newer version's two jobs have answered, the Lab applies
 "a better version replaces the older one" itself: pin the newer, prune the older, and a draft entry in
-knowledge/compendium.md -> Improvements that worked (the Manager adds only the why).
+knowledge/compendium.md -> Improvements that worked (the Manager adds only the why). "Better" is the swing score
+(T-120, owner 2026-10-12: on at once, no shadow step; the gate decide.switch_better): a higher score in 3Y and 5Y,
+a 10Y paired gain at equal swing >= 1.3 se, >= 100 trades, total > 0 and the cost guard in each, from the versions'
+daily R (the backfill cells' trade logs in data/research/backfill/); `objective: total` in control/evolution.yaml
+= the old rule (`better`: a higher total in 3Y, 5Y and 10Y, R a trade not lower on 10Y).
 """
 from __future__ import annotations
 
@@ -157,6 +161,51 @@ def better(new: dict, old: dict, min_trades: int) -> tuple[bool, str]:
     return True, "higher total R in 3Y, 5Y and 10Y, R a trade not lower on 10Y"
 
 
+def objective(root: Path) -> str:
+    """control/evolution.yaml `objective`: "score" (T-120, the default) or "total" (the way back)."""
+    try:
+        doc = yaml.safe_load((Path(root) / "control" / "evolution.yaml").read_text(encoding="utf-8")) or {}
+    except (OSError, yaml.YAMLError):
+        doc = {}
+    return "total" if str(doc.get("objective") or "score") == "total" else "score"
+
+
+def version_period(data: Path, fam: str, ver: int, period: str) -> dict | None:
+    """One version's period over all its done tracks under the current cost model: {n, total, cost_r, series, tracks}
+    (series = the daily R, evolver/score.py); None without a cell or when a cell has no trade log."""
+    from ..backtest.engine import COSTS_V
+    from ..evolver.score import cell_series, combine
+    import json
+    d = Path(data) / "research" / "backfill" / fam / f"v{ver}"
+    n, total, cost, series, k = 0, 0.0, 0.0, [], 0
+    for p in sorted(d.glob(f"*_{period}.json")) if d.is_dir() else []:
+        if p.stem.count("_") != 2:                                # a kept old result: <name>.costs_vN.json
+            continue
+        try:
+            c = json.loads(p.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if int(c.get("costs_v") or 1) < COSTS_V:
+            continue
+        sr = cell_series(c)
+        if sr is None:
+            return None
+        k, n, total = k + 1, n + int(c.get("trades") or 0), total + float(c.get("r") or 0.0)
+        cost += float(c.get("cost_r") or 0.0) * int(c.get("trades") or 0)
+        series.append(sr)
+    if not k:
+        return None
+    return {"n": n, "total": total, "cost_r": cost / n if n else None, "series": combine(series), "tracks": k}
+
+
+def better_score(data: Path, fam: str, new: int, old: int) -> tuple[bool, str, dict]:
+    """The score rule (decide.switch_better) for two versions of a family: (ok, why, numbers)."""
+    from ..evidence import gate
+    per = {p: {"new": version_period(data, fam, new, p), "old": version_period(data, fam, old, p)} for p in JUDGED}
+    ver = gate("decide.switch_better").test(family=fam, subject=f"{fam}@v{new} over v{old}", record=False, periods=per)
+    return bool(ver), ver.why, dict(ver.num)
+
+
 def _judged(c: dict, min_trades: int) -> bool:
     """A version the rule can judge: 3Y, 5Y and 10Y finished, each on >= min_trades."""
     return all(c.get(p) and c[p]["n"] >= min_trades for p in JUDGED)
@@ -204,7 +253,7 @@ def _change(c) -> str:
     return str(c)
 
 
-def _entry(root: Path, fam: str, new: int, olds: list[int], cells, num, today) -> str:
+def _entry(root: Path, fam: str, new: int, olds: list[int], cells, num, today, why: str | None = None) -> str:
     """The draft Improvements-that-worked entry (the Manager writes only the why and the lesson)."""
     old = max(olds)
     doc = yaml.safe_load((Path(root) / "strategies" / fam / f"v{new}.tsf.yaml").read_text(encoding="utf-8")) or {}
@@ -221,6 +270,7 @@ def _entry(root: Path, fam: str, new: int, olds: list[int], cells, num, today) -
             f"{_fmt(a['10Y'])} on {a['10Y']['n']:,} (10Y total {b['10Y']['t']:+.1f}R → {a['10Y']['t']:+.1f}R). Placebo p "
             f"{num['p']['5Y']:.3f} (5Y) / {num['p']['10Y']:.3f} (10Y); at {STRESS_X}× slippage 5Y {num['stress']['5Y']:+.1f}R, "
             f"10Y {num['stress']['10Y']:+.1f}R.\n"
+            + (f"- **The rule's numbers (swing score, T-120):** {why}\n" if why else "") +
             f"- **Why it worked:** TODO (Manager)\n"
             f"- **Built by:** {lin.get('origin', 'unknown')}; switched by the Lab, by the rule (CLAUDE.md task F), "
             f"{today.isoformat()}.\n")
@@ -241,15 +291,29 @@ def _compendium_add(root: Path, entry: str) -> bool:
     return True
 
 
-def switch_better(root: Path, today: date | None = None) -> dict:
+def switch_better(root: Path, today: date | None = None, data: Path | None = None) -> dict:
     """Apply the rule (CLAUDE.md task F): a newer version that is `better` than an older one in the portfolio, whose
     placebo and stress jobs passed, replaces it (`pin: [vNew], prune: [vOld]`, evolver/portfolio.py), with a draft
     entry in knowledge/compendium.md. Returns {"switched": [(family, new, [olds])], "waiting": [(family, new, why)]}:
     "waiting" = better on the numbers but not switched (jobs not answered, a job failed, an older version pinned by hand)."""
     from ..evolver import portfolio as pf
     root, today = Path(root), today or date.today()
+    if data is None:
+        from ..paths import data_dir
+        data = data_dir()
     mt = rule(root)["min_trades"]
     cells = backfill_cells(root)
+    by_score = objective(root) == "score"
+    whys: dict = {}
+
+    def beats(fam: str, new: int, o: int) -> bool:
+        if not by_score:
+            return better(cells[(fam, new)], cells[(fam, o)], mt)[0]
+        if not (_judged(cells[(fam, new)], mt) and _judged(cells[(fam, o)], mt)):
+            return False                                # the cheap check first: no cell is read for these
+        ok, why, _ = better_score(data, fam, new, o)
+        whys[(fam, new, o)] = why
+        return ok
     out: dict = {"switched": [], "waiting": []}
     try:
         fams = (yaml.safe_load((root / "control" / "portfolio.yaml").read_text(encoding="utf-8")) or {}).get("families") or {}
@@ -267,7 +331,7 @@ def switch_better(root: Path, today: date | None = None) -> dict:
             if new not in live:
                 continue                                                 # replaced by a newer one just now
             older = [o for o in live if o < new]
-            beaten = [o for o in older if better(cells[(fam, new)], cells[(fam, o)], mt)[0]]
+            beaten = [o for o in older if beats(fam, new, o)]
             if not beaten or any(o not in beaten and _judged(cells[(fam, o)], mt) for o in older):
                 continue                       # the biggest total trades (owner, 2026-10-11): beat them all, or none
             state, num = gates(root, fam, new)
@@ -281,9 +345,11 @@ def switch_better(root: Path, today: date | None = None) -> dict:
             beaten = [o for o in beaten if o not in hand]
             if not beaten:
                 continue
+            why = whys.get((fam, new, max(beaten)))
             pf.write_switch(root, fam, new, beaten, f"v{new} replaces {', '.join(f'v{o}' for o in beaten)} "
-                                                    f"(the Lab, by the rule, {today.isoformat()})")
-            _compendium_add(root, _entry(root, fam, new, beaten, cells, num, today))
+                                                    f"(the Lab, by the {'score' if by_score else 'total'} rule, "
+                                                    f"{today.isoformat()})")
+            _compendium_add(root, _entry(root, fam, new, beaten, cells, num, today, why))
             out["switched"].append((fam, new, beaten))
             live = [v for v in live if v not in beaten]
             log.info("switch: %s v%d replaces %s", fam, new, beaten)

@@ -1,6 +1,8 @@
 # Evolution limits (docs/EVOLUTION.md). Editable by you and the Manager.
 
 enabled: true
+objective: score                # T-120 (owner 2026-10-12, I-024): the climb and the switch judge by the swing score (profit
+                                # at equal swing: decide.climb_better, decide.switch_better); `total` = the old rule, the way back
 
 limits:
   max_variants_per_family: 10   # then the family needs review (prune) before new variants

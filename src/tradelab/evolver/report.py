@@ -22,10 +22,11 @@ EVENTS = 30
 
 
 def _q(q: dict | None) -> str:
-    """{n, total, mean} as '+12.3R (+0.045R/tr, 274)'."""
+    """{n, total, mean[, score]} as '+12.3R (+0.045R/tr, 274, score 1.85)' (the swing score, T-120)."""
     if not q or not q.get("n"):
         return "-"
-    return f"{q['total']:+.1f}R ({q['mean']:+.3f}R/tr, {q['n']})"
+    sc = f", score {q['score']:.2f}" if q.get("score") is not None else ""
+    return f"{q['total']:+.1f}R ({q['mean']:+.3f}R/tr, {q['n']}{sc})"
 
 
 def _pct(x) -> str:
@@ -108,7 +109,7 @@ def _noise_line(nt: dict) -> str:
     best = max((x["gain"] for x in nulls), default=None)
     ran = sum(int(x.get("backtests") or 0) for x in nulls)
     return (f"Noise test (the same climb on shuffled prices): **{'passed' if nt.get('ok') else 'failed'}**: gain "
-            f"{_g(nt.get('gain'))}R a base trade; {nt.get('k', 0)} of {len(nulls)} paths at least as good (their best "
+            f"{_g(nt.get('gain'))}{' in score' if nt.get('measure') == 'score' else 'R a base trade'}; {nt.get('k', 0)} of {len(nulls)} paths at least as good (their best "
             f"{_g(best)}), p {nt.get('p')}, needs ≤ {nt.get('alpha')} on {nt.get('paths')}; {ran} backtests on noise.")
 
 

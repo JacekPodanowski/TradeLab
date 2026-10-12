@@ -157,11 +157,29 @@ def test_the_base_needs_100_trades_on_train(tmp_path):
     assert chain["outcome"] == "refused" and "base on train" in chain["why"]
 
 
+def test_the_score_gates_take_a_cleaner_step_with_a_lower_total():
+    """T-120 (owner 2026-10-12): decide.climb_better judges by profit at equal swing; the total rule would refuse."""
+    days = [f"20{y:02d}-0{m}-1{d}" for y in range(16, 23) for m in range(1, 10) for d in range(0, 5)]
+    base = [(t, 1.0 if i % 2 == 0 else -0.8) for i, t in enumerate(days)]                   # +0.1R a day, a big swing
+    clean = [(t, 0.2 if i % 2 == 0 else -0.2) for i, t in enumerate(days) if i % 2 == 0 or i % 10 == 1]
+    win = ("2016-01-01T00:00:00+00:00", "2023-01-01T00:00:00+00:00")
+    g, s = gate("decide.climb_better"), Sample.trades(clean, base=Sample.trades(base))
+    assert sum(r for _, r in clean) < sum(r for _, r in base)
+    v = g.test(s, record=False, window=win, cost_r=0.02)
+    assert v and v.num["score"] > v.num["score_base"], v.why
+    assert not gate("decide.climb_better_total").test(s, record=False)                       # the way back: no
+    assert "under 1× its costs" in g.test(s, record=False, window=win, cost_r=0.5).why      # the cost guard
+    assert not g.test(Sample.trades(clean[:60], base=Sample.trades(base)), record=False, window=win)   # < 100 trades
+    c = gate("decide.climb_check")
+    assert c.test(s, record=False, objective="score", window=win)                           # check: the score holds
+    assert not c.test(s, record=False)                                                       # the total rule's check: no
+
+
 def test_the_climb_gates():
     days = [f"20{y:02d}-0{m}-1{d}" for y in range(16, 23) for m in range(1, 10) for d in range(0, 5)]
     base = [(t, (-1.0) ** i * 1.0) for i, t in enumerate(days)]
     up = [(t, r + 0.2) for t, r in base]
-    g = gate("decide.climb_better")
+    g = gate("decide.climb_better_total")                                                      # objective: total
     assert g.test(Sample.trades(up, base=Sample.trades(base)), record=False)
     assert not g.test(Sample.trades(base, base=Sample.trades(base)), record=False)          # not higher
     worse = [(t, r - 0.05) for t, r in up]                                                       # lower R a trade

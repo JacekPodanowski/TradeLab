@@ -77,10 +77,20 @@ gates:
     tier: decide
     steps:
       - {method: floor, n: {value: 100, min: 100, max: 1000}}
-  decide.climb_better:                  # a variant better than the current best on train: the biggest total R (owner, 2026-10-11)
+  decide.climb_better:                  # a variant better than the current best on train, by the swing score (T-120, owner
+    tier: decide                        # 2026-10-12, I-024: profit at equal swing; on at once, no shadow step): the paired
+    steps:                              # sd-scaled daily gain >= z se, >= year_share of the years, the floors and cost guard
+      - {method: climb_score, z: {value: 1.0, min: 1.0, max: 2.0}, year_share: {value: 0.60, min: 0.60, max: 0.80},
+         cost_multiple: {value: 1.0, min: 1.0, max: 3.0}, n: {value: 100, min: 100, max: 1000}}
+  decide.climb_better_total:            # the way back (control/evolution.yaml objective: total): the biggest total R (owner, 2026-10-11)
     tier: decide
     steps:
       - {method: climb_better, z: {value: 1.0, min: 1.0, max: 2.0}, year_share: {value: 0.60, min: 0.60, max: 0.80}}
+  decide.switch_better:                 # a newer version replaces an older one (CLAUDE.md task F; research/candidates.py,
+    tier: decide                        # T-120): a higher score in 3Y and 5Y, a 10Y paired gain >= z se (~90% one-sided),
+    steps:                              # the floors and cost guard in each; placebo, stress and hand pins as before
+      - {method: switch_score, z: {value: 1.3, min: 1.0, max: 2.0}, cost_multiple: {value: 1.0, min: 1.0, max: 3.0},
+         n: {value: 100, min: 100, max: 1000}}
   decide.climb_neighbours:              # a tuned value's neighbours (the current value and one step further) positive too
     tier: decide
     steps:

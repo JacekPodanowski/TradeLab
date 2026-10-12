@@ -72,10 +72,11 @@ def _cellp(t, n, m, h=0.05):
 
 
 def _switch_repo(tmp_path, v2_means=(0.12, 0.10, 0.09), v2_10y_total=130.0, placebo=(0.01, 0.002), stress=(40.0, 30.0),
-                 jobs=True, portfolio="  fam: {enabled: true, pin: [v1]}\n", compendium_pin=False):
+                 jobs=True, portfolio="  fam: {enabled: true, pin: [v1]}\n", compendium_pin=False, objective="total"):
     root = tmp_path
     for d in ("results/jobs", "control", "knowledge"):
         (root / d).mkdir(parents=True)
+    (root / "control" / "evolution.yaml").write_text(f"objective: {objective}\n", encoding="utf-8")
     for v, changes in ((1, "[]"), (2, "[{path: filters.h4, from: none, to: st.dir@H4 == 1}]")):
         (root / "strategies" / "fam").mkdir(parents=True, exist_ok=True)
         (root / "strategies" / "fam" / f"v{v}.tsf.yaml").write_text(
@@ -113,7 +114,7 @@ def test_a_better_version_replaces_the_older_one_with_a_draft_compendium_entry(t
     r = cd.switch_better(root, today=date(2026, 10, 9))
     assert r["switched"] == [("fam", 2, [1])]
     assert _portfolio_entry(root) == {"enabled": True, "pin": ["v2"], "prune": ["v1"]}
-    assert "v2 replaces v1 (the Lab, by the rule, 2026-10-09)" in (root / "control" / "portfolio.yaml").read_text(encoding="utf-8")
+    assert "v2 replaces v1 (the Lab, by the total rule, 2026-10-09)" in (root / "control" / "portfolio.yaml").read_text(encoding="utf-8")
     comp = (root / "knowledge" / "compendium.md").read_text(encoding="utf-8")
     assert comp.index("#### fam v2 over v1 · 2026-10-09") < comp.index("#### fam v1 over v0") < comp.index("## Proven")
     assert "filters.h4: none → st.dir@H4 == 1" in comp and "3Y +0.08 ±0.05 → +0.12 ±0.05" in comp and "Placebo p 0.010 (5Y) / 0.002 (10Y)" in comp
@@ -156,6 +157,53 @@ def test_nothing_switches_unless_every_part_of_the_rule_is_met(tmp_path):
     base = _switch_repo(tmp_path / "b", portfolio=free, v2_10y_total=50.0)                 # 10Y total lower
     assert cd.switch_better(base) == {"switched": [], "waiting": []}
     assert _portfolio_entry(base) == {"enabled": True}
+
+
+def _score_cells(data, ver, daily):
+    """Backfill cells of fam@v<ver> on one track for 3Y / 5Y / 10Y: one trade a weekday, R = daily(i)."""
+    import json
+    from tradelab.backtest.engine import COSTS_V
+    from tradelab.evolver import score as S
+    d = data / "research" / "backfill" / "fam" / f"v{ver}"
+    d.mkdir(parents=True, exist_ok=True)
+    for period, days in (("3Y", 300), ("5Y", 500), ("10Y", 1000)):
+        ds = [x for x in range(S.day_of("2016-01-04"), S.day_of("2016-01-04") + 2 * days) if S.to_date(x).weekday() < 5][:days]
+        log = [[f"{S.to_date(x)}T10:00:00+00:00", f"{S.to_date(x)}T12:00:00+00:00", "long", daily(i), "TP"]
+               for i, x in enumerate(ds)]
+        (d / f"XAUUSD_H1_{period}.json").write_text(json.dumps({
+            "r": sum(t[3] for t in log), "trades": len(log), "cost_r": 0.02, "costs_v": COSTS_V, "days": ds,
+            "trade_fields": ["open", "exit", "side", "r", "exit_reason"], "trade_log": log}), encoding="utf-8")
+
+
+def test_the_score_rule_switches_to_a_cleaner_version_with_a_lower_total(tmp_path):
+    """T-120 (owner 2026-10-12): a quality filter (fewer losing days, a lower total) wins on profit at equal swing."""
+    root = _switch_repo(tmp_path / "repo", portfolio="  fam: {enabled: true}\n", objective="score", v2_10y_total=40.0,
+                        v2_means=(0.05, 0.05, 0.04))                        # lower totals than v1 in BACKFILL.md too
+    data = tmp_path / "data"
+    _score_cells(data, 1, lambda i: 1.0 if i % 2 == 0 else -0.8)          # +0.1R a day, a big swing
+    _score_cells(data, 2, lambda i: 0.2 if i % 2 == 0 else (-0.2 if i % 10 == 1 else 0.0))   # +0.08R a day, calm
+    ok, why, num = cd.better_score(data, "fam", 2, 1)
+    assert ok and num["total_10Y"] < num["total_old_10Y"] and num["score_10Y"] > num["score_old_10Y"], why
+    r = cd.switch_better(root, today=date(2026, 10, 12), data=data)
+    assert r["switched"] == [("fam", 2, [1])]
+    assert "by the score rule" in (root / "control" / "portfolio.yaml").read_text(encoding="utf-8")
+    assert "**The rule's numbers (swing score, T-120):** 3Y score" in (root / "knowledge" / "compendium.md").read_text(encoding="utf-8")
+    assert cd.better(cd.backfill_cells(root)[("fam", 2)], cd.backfill_cells(root)[("fam", 1)], 100)[0] is False   # the old rule: no
+
+
+def test_the_score_rule_stops_a_thin_edge_and_a_lucky_gain(tmp_path):
+    import random
+    data, rng = tmp_path / "data", random.Random(5)
+    base = [rng.gauss(0.1, 1.0) for _ in range(1000)]
+    _score_cells(data, 1, lambda i: base[i])
+    _score_cells(data, 2, lambda i: 0.015 if i % 3 else 0.0)                 # 0.01R a trade, under its 0.02R of costs
+    ok, why, _ = cd.better_score(data, "fam", 2, 1)
+    assert not ok and "under 1× its costs" in why
+    noise = [rng.gauss(0.0, 0.3) for _ in range(1000)]
+    _score_cells(data, 3, lambda i: base[i] + 0.005 + noise[i])             # the same edge, a hair more: luck
+    ok, why, _ = cd.better_score(data, "fam", 3, 1)
+    assert not ok and "10Y gain" in why
+    assert not cd.better_score(tmp_path / "none", "fam", 2, 1)[0]           # no cells: not finished
 
 
 def _cell_dict(t, n):

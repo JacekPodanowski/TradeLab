@@ -13,23 +13,27 @@ best version, on train, and check the steps once on the years it never saw.
              optional filter switched on or off, and the widenings (`market`, T-121, `climb.widen`): each symbol
              group of config/symbol_groups.yaml not yet traded added whole (its symbols active, with bars over the
              whole train window), each neighbour timeframe added (variants.py); a widening also needs its added
-             tracks' own train total > 0, so a group can't ride on the old symbols. Better = decide.climb_better against the current best (the biggest total R the goal):
-             total R higher, R a trade not lower, the paired gain of total R >= 1 day-clustered standard error
-             (any trade count), better or equal in
-             >= 60% of the train years; a tuned value also needs its neighbours (the current value and one step
+             tracks' own train total > 0, so a group can't ride on the old symbols. Better = decide.climb_better against the current best,
+             by the swing score (T-120, `objective: score` in control/evolution.yaml; evolver/score.py): the paired
+             gain at equal swing (both daily series scaled to a daily sd of 1) >= 1 standard error, better or equal in
+             >= 60% of the train years, >= 100 trades, total > 0, R a trade after costs >= its round trip (`cost_r`);
+             `objective: total` = the old rule (decide.climb_better_total: total R higher, R a trade not lower, the
+             paired gain of total R >= 1 se, 60% of the years); a tuned value also needs its neighbours (the current value and one step
              further) positive (decide.climb_neighbours) and on a plateau (search.plateau_min). The better ones combine
-             greedily, biggest total first: an addition stays only if the whole is still better than the round's start
-             and adds to the total. The round's best is evolution e<k>; none better: one retry at half the step; still
+             greedily, the biggest gain first (score: its z; total: its total): an addition stays only if the whole is
+             still better than the round's start and raises its score (total: its total). The round's best is evolution e<k>; none better: one retry at half the step; still
              none, or `climb.max_evolutions` (10) reached: the chain ends.
     check    the base and every evolution on check, once, after the chain: the pick = the latest evolution that passes
-             decide.climb_check (>= 100 trades, total and R a trade at least the base's). Check never chooses a step.
+             decide.climb_check (>= 100 trades; score: the score at least the base's and a total > 0; total: total and
+             R a trade at least the base's). Check never chooses a step.
     noise    the pick against the climb on shuffled prices (T-82, tools audit A-27 part 3; `climb.noise_test`): null
              chains, the same climb from the same base on train, each on its own shuffled price path of the tracks'
              symbols (evolver/noise.py: month blocks permuted, each hour from another day of its block, no
              time-of-day drift), one path after another. The gain = (the evolution's train total - the base's) / the
              base's train trades: the pick's for the real chain, the last evolution's (0 if none) for a null. p =
              (1 + nulls at least as good) / (paths + 1) <= alpha (decide.climb_noise: 100 paths, 0.02, the owner's);
-             it stops at the first null that makes the bar unreachable. Fails: no version, outcome `noise`. A null
+             it stops at the first null that makes the bar unreachable. Under `objective: score` the gain is the
+             score's (the evolution's train score - the base's), for the chain and its nulls alike. Fails: no version, outcome `noise`. A null
              chain records nothing (no ledger trial, registry row, event or file) and its runs are deleted after it.
              `climb.noise_retest: [C-nnnn]` runs the test once for a chain that already made its version (its
              answer is a NOISE event, shown under the chain in results/EVOLUTIONS.md; nothing is changed).
@@ -56,6 +60,7 @@ from ..research.backfill import HOLDOUT_MONTHS, PERIODS, add_months, month_start
 from ..strategy import params as P
 from ..strategy.spec import SpecError
 from ..symbols import active_symbols, is_active
+from . import score as SC
 from . import variants as V
 from .noise import BLOCK_DAYS
 from .search import Evolver, _yaml
@@ -70,6 +75,12 @@ def summ(trades: list[tuple[str, float]]) -> dict:
     n = len(trades)
     total = sum(r for _, r in trades)
     return {"n": n, "total": round(total, 4), "mean": round(total / n, 4) if n else None}
+
+
+def _sc(a: dict, b: dict) -> str:
+    """", score 1.23→1.56" from two summaries with scores (the NEW event names both rules' numbers, T-120)."""
+    x, y = (a or {}).get("score"), (b or {}).get("score")
+    return "" if x is None or y is None else f", score {x:.2f}→{y:.2f}"
 
 
 def merge(changes: list[dict], c: dict) -> list[dict]:
@@ -142,6 +153,35 @@ class Climber(Evolver):
         self.noise_block = int(c.get("noise_block_days") or BLOCK_DAYS)
         self.noise_retest = [str(x) for x in c.get("noise_retest") or []]
         self.widen_on = bool(c.get("widen", True))
+        self.objective = "total" if str(self.cfg.get("objective") or "score") == "total" else "score"   # T-120
+
+    # ---------------- the swing score (T-120) ----------------
+    def score(self, s: dict, vid: str, period: str) -> float | None:
+        """A variant's swing score on a period: its tracks' daily R over the window's weekdays (evolver/score.py)."""
+        win = self.window_of(s, period)
+        return SC.score(SC.daily_series(self.trades(s, vid, period), SC.weekdays(*win) if win else ()))
+
+    @staticmethod
+    def window_of(s: dict, period: str):
+        """(start, end) of a chain's period, or None (then only the days with trades count)."""
+        w = (s.get("window") or {}).get(period)
+        return tuple(w) if w else None
+
+    def summ(self, s: dict, vid: str, period: str) -> dict:
+        """summ() of a variant's trades on a period, with its swing score."""
+        sc = self.score(s, vid, period)
+        return {**summ(self.trades(s, vid, period)), "score": None if sc is None else round(sc, 4)}
+
+    def cost_r(self, s: dict, vid: str, period: str) -> float | None:
+        """The round trip a trade in R over the variant's tracks (weighted by trades); None when no unit knows it."""
+        n = c = 0.0
+        for sym, tf in self.vtracks(s, vid):
+            key = (s.get("results") or {}).get(f"{vid}|{sym}|{tf}|{period}")
+            res = self.store.run(key) if key else None
+            k = len((res or {}).get("trades") or [])
+            if res and res.get("cost_r") is not None and k:
+                n, c = n + k, c + k * float(res["cost_r"])
+        return c / n if n else None
 
     # ---------------- what a chain is ----------------
     def valid(self, s: dict) -> bool:
@@ -291,7 +331,7 @@ class Climber(Evolver):
 
     def _after_base(self, st: dict, s: dict) -> str:
         par = self.trades(s, "P", "train")
-        s["base_train"] = summ(par)
+        s["base_train"] = self.summ(s, "P", "train")
         ver = self.g("decide.climb_base").test(Sample.trades(par), family=s["family"], subject=s["parent"], record=False)
         if not ver:
             return self._finish(st, s, "refused", f"the base on train: {ver.why}")
@@ -309,7 +349,7 @@ class Climber(Evolver):
             self._queue(s, vid, "train")
             made.append(vid)
         s["rounds"].append({"round": r, "k": s["k"] + 1, "half": s["half"], "from": s["best"], "tried": len(made),
-                            "before": summ(self.trades(s, s["best"], "train")),
+                            "before": self.summ(s, s["best"], "train"),
                             "hints": hints(self.rows(s, s["best"], "train"))})
         if not made:
             return self._to_check(st, s, "nothing left to change")
@@ -326,8 +366,13 @@ class Climber(Evolver):
             v.update(ok=False, why=f"doesn't run: {v['invalid']}"[:200])
             return False
         mine, old = self.trades(s, vid, period), self.trades(s, base, period)
+        if gate_name == "decide.climb_better" and self.objective == "total":
+            gate_name = "decide.climb_better_total"             # the way back (control/evolution.yaml objective)
         ver = self.g(gate_name).test(Sample.trades(mine, base=Sample.trades(old)), family=s["family"],
-                                     subject=f"{s['id']}:{vid}", record=False)
+                                     subject=f"{s['id']}:{vid}", record=False, objective=self.objective,
+                                     window=self.window_of(s, period), cost_r=self.cost_r(s, vid, period))
+        num = getattr(ver, "num", None) or {}
+        sc = {k: round(num[k], 4) for k in ("score", "score_base", "z") if isinstance(num.get(k), (int, float))}
         q, d = summ(mine), difference(mine, old)
         ok, why = bool(ver), ver.why
         new = self.added(s, vid, base) if period == "train" else []
@@ -337,20 +382,20 @@ class Climber(Evolver):
                 ok, why = False, (f"the added tracks lose on their own: {own['total']:+.2f}R on {own['n']} trades "
                                   f"({len(new)} tracks)")
         if s.get("noise"):                                      # a null chain: measured, never recorded
-            v.update(n=q["n"], total=q["total"], mean=q["mean"], d=d["d"], se=d["se"], p=d["p"], ok=ok, why=why)
+            v.update(n=q["n"], total=q["total"], mean=q["mean"], d=d["d"], se=d["se"], p=d["p"], ok=ok, why=why, **sc)
             return ok
         row = self.store.record({"at": self.now.isoformat(timespec="seconds"), "family": s["family"], "search": s["id"],
                                  "parent": s["parent"], "role": role, "round": v.get("round"), "period": period,
                                  "changes": v["changes"], "step": v.get("step"), "against": base, **q,
-                                 "d": d["d"], "se": d["se"], "p": d["p"], "ok": ok, "why": why,
+                                 "d": d["d"], "se": d["se"], "p": d["p"], "ok": ok, "why": why, **sc,
                                  "ledger": period == "train", **({"added": len(new)} if new else {})})
         if period == "train":                                   # every variant tried counts (check picks, not tries)
             self.ledger.trial(f"evolver:{s['family']}", f"{s['id']}:{vid}", d["p"], discovery=False, n=q["n"],
                               effect_r=d["d"], role=role, registry=row["id"])
         if period == "train":
-            v.update(n=q["n"], total=q["total"], mean=q["mean"], d=d["d"], se=d["se"], p=d["p"], ok=ok, why=why)
+            v.update(n=q["n"], total=q["total"], mean=q["mean"], d=d["d"], se=d["se"], p=d["p"], ok=ok, why=why, **sc)
         else:
-            v[period] = {**q, "ok": ok, "why": why}
+            v[period] = {**q, "ok": ok, "why": why, **sc}
         return ok
 
     def _after_variants(self, st: dict, s: dict) -> str:
@@ -408,7 +453,8 @@ class Climber(Evolver):
                                             + ("?" if score is None else f"{score:.0%}") + " of its R a trade"))
                     continue
             ok.append(vid)
-        ok.sort(key=lambda x: -(s["variants"][x].get("total") or 0.0))   # the biggest total first
+        key = "z" if self.objective == "score" else "total"      # the biggest gain first (T-120: the score's z)
+        ok.sort(key=lambda x: -(s["variants"][x].get(key) or 0.0))
         rd = s["rounds"][-1]
         rd["better"] = len(ok)
         if not ok:
@@ -442,7 +488,11 @@ class Climber(Evolver):
         cb = s["combo"]
         cid = cb.pop("trying")
         ok = self._measure(s, cid, s["best"], "combo")
-        adds = ok and s["variants"][cid]["total"] > summ(self.trades(s, cb["cur"], "train"))["total"]
+        if self.objective == "score":                           # the whole must raise the score (T-120)
+            now_, cur = self.score(s, cid, "train"), self.score(s, cb["cur"], "train")
+            adds = ok and now_ is not None and (cur is None or now_ > cur)
+        else:
+            adds = ok and s["variants"][cid]["total"] > summ(self.trades(s, cb["cur"], "train"))["total"]
         if adds:
             cb["kept"].append(s["variants"][cid]["adds"])
             cb["cur"] = cid
@@ -461,7 +511,7 @@ class Climber(Evolver):
         rd = s["rounds"][-1]
         rd.update(kept=True, vid=vid, steps=[s["variants"][x]["step"] for x in cb["kept"]],
                   change=V.label([s["variants"][x]["step"] for x in cb["kept"]]),
-                  after=summ(self.trades(s, vid, "train")))
+                  after=self.summ(s, vid, "train"))
         rd["file"] = None
         if not s.get("noise"):
             try:
@@ -486,8 +536,7 @@ class Climber(Evolver):
         return f"evolver: {s['id']} {s['parent']}: {len(s['evolutions'])} evolutions ({why}); check queued"
 
     def _after_check(self, st: dict, s: dict) -> str:
-        base = self.trades(s, "P", "check")
-        s["checks"] = {"P": summ(base)}
+        s["checks"] = {"P": self.summ(s, "P", "check")}
         need = int(self.g("decide.climb_check").param("floor", "n", MIN_TRADES))
         pick, few = None, 0
         for vid in s["evolutions"]:
@@ -499,8 +548,9 @@ class Climber(Evolver):
         if pick is None:
             if few == len(s["evolutions"]):
                 return self._finish(st, s, "too_few", f"too few trades to check (each evolution under {need} on check)")
-            return self._finish(st, s, "nothing", "no evolution holds on check: at least the base's total and "
-                                                  "R a trade there")
+            return self._finish(st, s, "nothing", "no evolution holds on check: " + (
+                "at least the base's score there, on a total above 0" if self.objective == "score"
+                else "at least the base's total and R a trade there"))
         s["pick"] = pick
         return self._noise(st, s, pick) if self.noise_on else self._deploy(st, s, pick)
 
@@ -520,9 +570,10 @@ class Climber(Evolver):
         name = f"{fam}@v{n}"
         self.store.event("NEW", fam, self.now, variant=name, parent=s["parent"], search=s["id"], origin="evolver",
                          change=V.label(v["changes"]), path=path,
-                         why=f"e{v['evolution']}: train {s['base_train']['total']:+.1f}→{summ(self.trades(s, pick, 'train'))['total']:+.1f}R; "
-                             f"check {s['checks']['P']['total']:+.1f}→{s['checks'][pick]['total']:+.1f}R "
-                             f"on {s['checks'][pick]['n']}")
+                         why=f"e{v['evolution']} ({self.objective} rule): train {s['base_train']['total']:+.1f}→{summ(self.trades(s, pick, 'train'))['total']:+.1f}R"
+                             f"{_sc(s['base_train'], self.summ(s, pick, 'train'))}; "
+                             f"check {s['checks']['P']['total']:+.1f}→{s['checks'][pick]['total']:+.1f}R"
+                             f"{_sc(s['checks']['P'], s['checks'][pick])} on {s['checks'][pick]['n']}")
         return self._finish(st, s, "new", f"{name}: {V.label(v['changes'])}", version=name)
 
     def _finish(self, st: dict, s: dict, outcome: str, why: str, version: str | None = None) -> str:
@@ -536,7 +587,7 @@ class Climber(Evolver):
             v = s["variants"][vid]
             rd = next((x for x in s["rounds"] if x.get("vid") == vid), {})
             evo.append({"k": v["evolution"], "variant": vid, "changes": v["changes"], "label": V.label(v["changes"]),
-                        "train": summ(self.trades(s, vid, "train")), "check": (s.get("checks") or {}).get(vid),
+                        "train": self.summ(s, vid, "train"), "check": (s.get("checks") or {}).get(vid),
                         "file": rd.get("file")})
         self.store.chain({"id": s["id"], "at": self.now.isoformat(timespec="seconds"), "family": s["family"],
                           "base": s["parent"], "qualified": s.get("qualified"), "window": s["window"],
@@ -549,11 +600,16 @@ class Climber(Evolver):
                           variant=s["parent"])
 
     # ---------------- the noise test (T-82) ----------------
-    def gain(self, s: dict, vid: str | None) -> float:
-        """(vid's train total - the base's) / the base's train trades; 0 without an evolution or base trades."""
+    def gain(self, s: dict, vid: str | None, measure: str | None = None) -> float:
+        """(vid's train total - the base's) / the base's train trades; under the score (T-120) vid's train score -
+        the base's. 0 without an evolution or base trades."""
         base = s.get("base_train") or {}
         if vid is None or not base.get("n"):
             return 0.0
+        if (measure or self.objective) == "score":
+            a = self.score(s, vid, "train")
+            b = base.get("score") if base.get("score") is not None else self.score(s, "P", "train")  # a chain begun before T-120
+            return 0.0 if a is None or b is None else a - float(b)
         return (summ(self.trades(s, vid, "train"))["total"] - float(base["total"])) / int(base["n"])
 
     def _noise_spec(self) -> dict:
@@ -563,7 +619,7 @@ class Climber(Evolver):
 
     def _noise(self, st: dict, s: dict, pick: str) -> str:
         s["stage"] = "noise"
-        s["noise_test"] = {"gain": round(self.gain(s, pick), 5), **self._noise_spec()}
+        s["noise_test"] = {"gain": round(self.gain(s, pick), 5), "measure": self.objective, **self._noise_spec()}
         return self._next_null(st, s)
 
     def _next_null(self, st: dict, s: dict) -> str:
@@ -598,7 +654,8 @@ class Climber(Evolver):
         """A null chain ended: its gain goes to the parked chain, its runs are deleted, the next path starts."""
         s = st.pop("parked")
         last = ns["evolutions"][-1] if ns.get("evolutions") else None
-        s["noise_test"]["nulls"].append({"seed": ns["noise"]["seed"], "gain": round(self.gain(ns, last), 5),
+        s["noise_test"]["nulls"].append({"seed": ns["noise"]["seed"],
+                                         "gain": round(self.gain(ns, last, s["noise_test"].get("measure", "total")), 5),
                                          "evolutions": len(ns.get("evolutions") or []), "base": ns.get("base_train"),
                                          "backtests": ns.get("units", 0), "why": str(why)[:160]})
         s["units"] = int(s.get("units") or 0) + int(ns.get("units") or 0)
@@ -626,14 +683,17 @@ class Climber(Evolver):
                 self.store.event("NOISE", c.get("family") or "?", self.now, search=cid,
                                  why="not retested: no such chain with a pick and its base file")
                 return f"evolver: noise retest {cid}: no such chain with a pick and its base file"
-            gain = (float(evo["train"]["total"]) - float(base["total"])) / int(base["n"])
+            measure = ("score" if self.objective == "score" and evo["train"].get("score") is not None
+                       and base.get("score") is not None else "total")     # an older chain: its total's gain
+            gain = (float(evo["train"]["score"]) - float(base["score"]) if measure == "score"
+                    else (float(evo["train"]["total"]) - float(base["total"])) / int(base["n"]))
             s = {"id": f"{cid}/noise", "family": fam, "parent": c["base"], "path": path.relative_to(self.root).as_posix(),
                  "key": f"noise:{cid}", "window": c["window"], "tracks": self.tracks(_yaml(path)),
                  "started_at": self.now.isoformat(timespec="seconds"), "t0": time.time(), "cpu_s": 0.0, "costs_v": COSTS_V,
                  "climb": CLIMB_V, "stage": "noise", "variants": {"P": {"changes": [], "role": "base"}}, "todo": [],
                  "results": {}, "units": 0, "best": "P", "k": 0, "round": 0, "half": False, "rounds": [],
                  "evolutions": [], "retest": cid, "version": c.get("version"), "pick": c["pick"], "base_train": base,
-                 "noise_test": {"gain": round(gain, 5), **self._noise_spec()}}
+                 "noise_test": {"gain": round(gain, 5), "measure": measure, **self._noise_spec()}}
             st["search"] = s
             return self._next_null(st, s)
         return None
