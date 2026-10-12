@@ -3,9 +3,11 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- nothing
+- strategy **spike_fade**: 3Y -0.032R/tr on 224 (not above +0.02: no edge now), 10Y -8.8R (-0.01R/tr) on 914: none overall
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
+- strategy: 2026-10-12 · **spike_fade** · 3Y -0.032R/tr on 224 (not above +0.02: no edge now), 10Y -8.8R (-0.01R/tr) on 914: none overall
+- strategy: 2026-10-12 · **halloween_index_long** · 10Y 54 trades; **santa_claus_index_long** 30; **metals_january_long** 23: a calendar rule gives about 2-5 trades a year over the symbols, can never reach 100 (untestable); the exit key was dead too, now refused (Manager)
 - strategy: 2026-10-11 · **xtiusd_seasonal_driving_long** · 10Y +0.40R/tr ±1.12 on 17 trades: about 2 trades a year, can never reach 100, interval spans 0 (untestable)
 - strategy: 2026-10-11 · **xtiusd_ma_cross_long** · 10Y -0.03R/tr on 12 trades: about 1 trade a year, can never reach 100; the source itself shows no edge vs buy and hold
 - strategy: 2026-10-11 · **xauusd_power_of_3** · 3Y -0.007R/tr on 362 (not above +0.02: no edge now), 10Y -53.8R (-0.05R/tr) on 1136: none overall
@@ -240,4 +242,5 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - **xrp_d1_bb_breakout**: 10Y done with 60 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-11)
 
 ## Formations inconclusive on the full period (a strategy test, or archive)
+- **low_vol_prior_day_break**: inconclusive: excess +0.11 R, q 0.441; as a trade +0.06R after costs on 548
 - **trend_crash_rebound_wide**: inconclusive: excess -0.00 R, q 0.997; as a trade +0.05R after costs on 337

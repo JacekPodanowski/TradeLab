@@ -1,0 +1,110 @@
+# Harvested from fx-majors-h4-d1-trend-and-reversal-rules#1 by the free research agents (2026-10-12); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: spike_fade
+  version: 1
+  name: Spike Trader spike fade
+  author: webharvester
+  created: '2026-10-12'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: EURUSD, GBPUSD, USDJPY, AUDUSD, USDCAD. A bar whose high spikes above the three preceding
+    highs by at least 0.3% and closes in the lower half of its range is sold; the mirror (low spikes below the three preceding
+    lows by at least 0.3% and the close is in the upper half) is bought. No stop and no target: hold a fixed number of bars
+    and reverse on the opposite signal. Source: EarnForex Spike-Trader (SpikeTrader.mq5), original Currency Trader magazine
+    idea, USDCAD daily.
+
+    '
+  tags:
+  - reversal
+  - mean_reversion
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: fx-majors-h4-d1-trend-and-reversal-rules#1
+market:
+  symbols:
+  - EURUSD
+  - GBPUSD
+  - USDJPY
+  - AUDUSD
+  - USDCAD
+  timeframes:
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 48h
+params:
+  bars_number: 3
+  pct: 0.003
+  location: 0.5
+  hold_bars: 11
+  sl_atr: 5.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  dc:
+    fn: donchian
+    length: $bars_number
+open:
+  long:
+    trigger: low < dc.lower[1] and (low[1] - low) / low[1] >= $pct and (high - close) / (high - low) <= $location and high
+      > low
+    order:
+      type: market
+  short:
+    trigger: high > dc.upper[1] and (high - high[1]) / high[1] >= $pct and (close - low) / (high - low) <= $location and high
+      > low
+    order:
+      type: market
+  max_per_day: 4
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  time_exit_bars: $hold_bars
+evolution:
+  tune:
+    bars_number:
+      role: entry
+      choices:
+      - 2
+      - 3
+      - 4
+    pct:
+      role: entry
+      min: 0.001
+      max: 0.006
+      step: 0.001
+    location:
+      role: filter
+      min: 0.3
+      max: 0.7
+      step: 0.1
+    hold_bars:
+      role: exit
+      min: 5
+      max: 20
+      step: 1
+    sl_atr:
+      role: stop
+      min: 3.0
+      max: 8.0
+      step: 1.0
+risk:
+  size: default

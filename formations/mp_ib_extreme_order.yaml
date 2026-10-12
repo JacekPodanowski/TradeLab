@@ -1,0 +1,68 @@
+# Harvested from explore-20261012-0009#2 by the free research agents (2026-10-12); imported untested (T-64).
+formation: '1'
+id: mp_ib_extreme_order
+name: Initial Balance extreme order
+kind: breakout
+source:
+  type: practitioner
+  ref: AMT (Analytical Market Theory), AMT IB Extreme Order
+  link: https://amtbalance.com/studies/ib-extreme-order
+  summary: 'The Initial Balance (IB) is the first 60 minutes of RTH. 18 years of ES data: when the IB LOW forms before the
+    IB HIGH, the first post-IB breakout is UP through the IB high 74% of the time; when the HIGH forms first, the first breakout
+    is DOWN through the IB low 67%. Larger IB ranges strengthen it (77% vs 64%). Stable across 18 years. Uses 1-15 min charts,
+    IB default 60 min (range 15-120).
+
+    '
+  harvest: explore-20261012-0009#2
+description: 'During the first 60 minutes of the RTH session (the Initial Balance) one extreme is set before the other. If
+  the LOW is set first, the first break of the IB tends upward through the IB high; if the HIGH is set first, the first break
+  tends downward through the IB low.
+
+  '
+market:
+  symbols:
+  - NAS100
+  - US500
+  timeframes:
+  - M15
+session:
+  timezone: UTC
+  windows:
+  - - '13:30'
+    - '20:00'
+params:
+  ib_bars: 4
+indicators:
+  atr:
+    fn: atr
+    length: 14
+detect:
+  long: time_is("14:30") and bars_since(low == lowest(low, $ib_bars)) > bars_since(high == highest(high, $ib_bars))
+  short: time_is("14:30") and bars_since(high == highest(high, $ib_bars)) > bars_since(low == lowest(low, $ib_bars))
+claim:
+  horizon_bars: 8
+  direction: with
+  move_atr: 1.0
+status: rejected
+results:
+  tested: '2026-10-12'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 5028
+  excess_r: 0.033
+  ci: [0.006, 0.061]
+  p: 0.04848
+  q: 0.2566
+  hit: 0.512
+  baseline_hit: 0.497
+  backtest:
+    trades: 5021
+    e_r: -0.161
+    ci: [-0.187, -0.134]
+    pf: 0.7
+    total_r: -806.0
+    cost_atr: 0.215
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.03 R, 90% CI top +0.06 < 0.1; as a trade -0.16R after costs on 5021'
+  report: results/formations/mp_ib_extreme_order.md

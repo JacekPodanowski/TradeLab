@@ -1,4 +1,4 @@
-# EVOLVER · 2026-10-11
+# EVOLVER · 2026-10-12
 
 Written by the research worker after each evolver step (T-43), from data/evolver/ (docs/EVOLUTION.md). The chains themselves, round by round: results/EVOLUTIONS.md.
 
@@ -71,21 +71,19 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 | supertrend_h1_siblings | supertrend_h1_siblings@v1 · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 | 2026-10-07T12:35 | error | 0.01 | 1 | 1 | TraderError: HTTP 503: BLOCKED_PAYLOAD_TYPE: You are being rate limited |
 | tsmom_12m | tsmom_12m@v1 · costs_v3 · climb2 | 2026-10-11T19:31 | nothing | 0.02 | 49 | 7 | no evolution: no step better on train, at full and half steps |
 | turtle_fixed_bracket | turtle_fixed_bracket@v1 · costs_v3 · climb2 | 2026-10-11T23:54 | nothing | 0.01 | 52 | 0 | no evolution: no step better on train, at full and half steps |
+| volatility_regime_momentum | volatility_regime_momentum@v1 · costs_v3 · climb2 | 2026-10-12T00:15 | nothing | 0.12 | 178 | 4 | no evolution: no step better on train, at full and half steps |
 | vwap_reversion | vwap_reversion@v1 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T12:42 | refused | 1.96 | 48 | 0 | no finding: best -XAUUSD (symbol): trades 552 of 1625 < 60% (37 tried in the family) |
 | vwap_reversion>NAS100 | vwap_reversion@v1>NAS100 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T20:37 | refused | 0.09 | 24 | 0 | no finding: best time_exit 2h→1h: d +0.01R < 0.10 p=0.268 (51 tried in the family) |
 | vwap_reversion>XAUUSD | vwap_reversion@v1>XAUUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T20:31 | refused | 0.10 | 24 | 0 | no finding: best +h1_flat: d +0.03R < 0.10 p=0.0619 (44 tried in the family) |
 | w52wh_long | w52wh_long@v1 · costs_v3 · climb2 | 2026-10-11T19:24 | nothing | 0.00 | 39 | 0 | no evolution: no step better on train, at full and half steps |
 | xauusd_asia_drift | xauusd_asia_drift@v1 · costs_v3 · climb2 | 2026-10-11T19:31 | nothing | 0.00 | 7 | 0 | no evolution: no step better on train, at full and half steps |
+| xauusd_d1_regime_pullback | xauusd_d1_regime_pullback@v1 · costs_v3 · climb2 | 2026-10-12T00:18 | nothing | 0.05 | 49 | 1 | no evolution: no step better on train, at full and half steps |
 | xauusd_h4_breakout_ema | xauusd_h4_breakout_ema@v1 · costs_v3 · climb2 | 2026-10-11T19:24 | nothing | 0.01 | 12 | 0 | no evolution: no step better on train, at full and half steps |
 | xauusd_h4_donchian | xauusd_h4_donchian@v5 · costs_v3 · climb2 | 2026-10-11T21:44 | nothing | 0.01 | 18 | 0 | no evolution: no step better on train, at full and half steps |
 | zz_pending_check | zz_pending_check@v1 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T13:01 | refused | 0.00 | 0 | 0 | evidence (backfill IS): parent n=1, E +0.08 ±-R; needs ≥100 trades |
 
 ## Last 30 events
 
-- 2026-10-11T19:25 SEARCH nas100_midday_long variant=nas100_midday_long@v1 search=C-0171: climb (3Y +51.7R on 1541, 5Y +45.8R on 2574): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
-- 2026-10-11T19:25 REFUSED nas100_midday_long variant=nas100_midday_long@v1 search=C-0171: no evolution: no step better on train, at full and half steps
-- 2026-10-11T19:25 SEARCH rsi_trend_pullback variant=rsi_trend_pullback@v1 search=C-0172: climb (3Y +64.0R on 1517, 5Y +45.5R on 2386): train 2016-04-01..2023-04-01, check ..2026-04-01, 12 tracks
-- 2026-10-11T19:30 REFUSED rsi_trend_pullback variant=rsi_trend_pullback@v1 search=C-0172: no evolution: no step better on train, at full and half steps
 - 2026-10-11T19:30 SEARCH tsmom_12m variant=tsmom_12m@v1 search=C-0173: climb (3Y +13.1R on 207, 5Y +27.2R on 348): train 2016-04-01..2023-04-01, check ..2026-04-01, 7 tracks
 - 2026-10-11T19:31 REFUSED tsmom_12m variant=tsmom_12m@v1 search=C-0173: no evolution: no step better on train, at full and half steps
 - 2026-10-11T19:31 SEARCH fx_ema_cross_daily_trend variant=fx_ema_cross_daily_trend@v1 search=C-0174: climb (3Y +13.0R on 319, 5Y +20.3R on 446): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
@@ -112,3 +110,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 - 2026-10-11T23:54 REFUSED chandelier_exit_trend variant=chandelier_exit_trend@v1 search=C-0184: no evolution: no step better on train, at full and half steps
 - 2026-10-11T23:54 SEARCH turtle_fixed_bracket variant=turtle_fixed_bracket@v1 search=C-0185: climb (3Y +12.0R on 280, 5Y +12.4R on 433): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
 - 2026-10-11T23:54 REFUSED turtle_fixed_bracket variant=turtle_fixed_bracket@v1 search=C-0185: no evolution: no step better on train, at full and half steps
+- 2026-10-12T00:08 SEARCH volatility_regime_momentum variant=volatility_regime_momentum@v1 search=C-0186: climb (10Y +3.9R on 689): train 2016-04-01..2023-04-01, check ..2026-04-01, 6 tracks
+- 2026-10-12T00:15 REFUSED volatility_regime_momentum variant=volatility_regime_momentum@v1 search=C-0186: no evolution: no step better on train, at full and half steps
+- 2026-10-12T00:15 SEARCH xauusd_d1_regime_pullback variant=xauusd_d1_regime_pullback@v1 search=C-0187: climb (10Y +3.7R on 526): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
+- 2026-10-12T00:18 REFUSED xauusd_d1_regime_pullback variant=xauusd_d1_regime_pullback@v1 search=C-0187: no evolution: no step better on train, at full and half steps

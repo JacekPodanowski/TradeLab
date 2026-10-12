@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** running `fx-majors-h4-d1-trend-and-reversal-rules` since 2026-10-11T23:57:41Z
+**Agent:** idle
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -12,12 +12,12 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `ger40-xagusd-h1-h4-published-rules` | result in research/inbox/free/ger40-xagusd-h1-h4-published-rules.md (2026-10-11) · 44 searches of about 10 |
 | `trend-exit-and-stop-research-for-breakouts` | result in research/inbox/free/trend-exit-and-stop-research-for-breakouts.md (2026-10-11) · 31 searches of about 10 |
 | `gold-regime-filters-d1-published` | result in research/inbox/free/gold-regime-filters-d1-published.md (2026-10-11) · 27 searches of about 10 |
-| `fx-majors-h4-d1-trend-and-reversal-rules` | running |
-| `explore-20261011-2140` | result in research/inbox/free/explore-20261011-2140.md (2026-10-11) · 15 searches of about 15 |
+| `fx-majors-h4-d1-trend-and-reversal-rules` | result in research/inbox/free/fx-majors-h4-d1-trend-and-reversal-rules.md (2026-10-12) · 25 searches of about 10 |
 | `explore-20261011-2202` | result in research/inbox/free/explore-20261011-2202.md (2026-10-11) · 2 searches of about 15 |
 | `explore-20261011-2223` | result in research/inbox/free/explore-20261011-2223.md (2026-10-11) · 20 searches of about 15 |
 | `explore-20261011-2245` | result in research/inbox/free/explore-20261011-2245.md (2026-10-11) · 28 searches of about 15 |
 | `explore-20261011-2303` | result in research/inbox/free/explore-20261011-2303.md (2026-10-11) · 9 searches of about 15 |
+| `explore-20261012-0009` | result in research/inbox/free/explore-20261012-0009.md (2026-10-12) · 12 searches of about 15 |
 
 ## Imports
 
@@ -25,6 +25,11 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-10-12 | `formations/outside_day_reversal.yaml` | explore-20261012-0009#3 | testing |
+| 2026-10-12 | `formations/mp_ib_extreme_order.yaml` | explore-20261012-0009#2 | testing |
+| 2026-10-12 | `mp_open_drive` | explore-20261012-0009#1 | invalid: dry run: never fires: true on 0 of 6851 NAS100 M15 bars in the last year (a cond |
+| 2026-10-12 | `formations/low_vol_prior_day_break.yaml` | fx-majors-h4-d1-trend-and-reversal-rules#2 | testing |
+| 2026-10-12 | `spike_fade` | fx-majors-h4-d1-trend-and-reversal-rules#1 | archived: 3Y -0.032R/tr on 224 (not above +0.02: no edge now), 10Y -8.8R (-0.01R/tr) on 91 |
 | 2026-10-11 | `strategies/xauusd_d1_regime_pullback/v1.tsf.yaml` | gold-regime-filters-d1-published#2 | testing |
 | 2026-10-11 | `strategies/volatility_regime_momentum/v1.tsf.yaml` | gold-regime-filters-d1-published#1 | testing |
 | 2026-10-11 | `strategies/turtle_fixed_bracket/v1.tsf.yaml` | trend-exit-and-stop-research-for-breakouts#2 | testing |
@@ -40,8 +45,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-11 | `midnight_open_retrace` |  | archived: rejected; 842 events; excess -0.01 R; as a trade -0.24R after costs on 838 |
 | 2026-10-11 | `wvf_panic_spike` | explore-20261011-2120#2 | invalid: dry run: never fires: true on 0 of 5852 XAUUSD H1 bars in the last year (a condi |
 | 2026-10-11 | `smash_day_reversal` | explore-20261011-2120#1 | archived: 3Y -0.21R/tr ±0.05 on 3045: loses now, the interval is below 0 |
-| 2026-10-11 | `gold_london_open_0815` |  | archived: rejected; 2,574 events; excess -0.02 R; as a trade -0.20R after costs on 2,574 |
-| 2026-10-11 | `adr_exhaustion_reversal` |  | archived: rejected; 7,954 events; excess +0.03 R; as a trade -0.13R after costs on 10,303 |
-| 2026-10-11 | `overnight_first_halfhour_reversal` |  | archived: rejected; 4,820 events; excess +0.01 R; as a trade -0.16R after costs on 4,811 |
-| 2026-10-11 | `intraday_zscore_reversion` | explore-20261011-2045#1 | archived: 3Y -0.09R/tr ±0.00 on 49042: loses now, the interval is below 0 |
-| 2026-10-11 | `three_line_strike` |  | archived: rejected; 1,488 events; excess +0.09 R; as a trade -0.03R after costs on 1,555 |

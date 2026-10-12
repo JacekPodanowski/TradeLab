@@ -1,6 +1,24 @@
-# EVOLUTIONS · 2026-10-11
+# EVOLUTIONS · 2026-10-12
 
 The evolver's climb (T-69, docs/EVOLUTION.md §4): from a family's best version, every round tries each tune param one step down and up and each optional filter on or off on **train**, keeps the steps better than the current best (total and R a trade higher, 80-125% of its trades, the gain >= 1 standard error, >= 60% of the years), combines them, and the round's best is evolution e<k>. **Check** (the last 36 months before the holdout) is read once, after the chain: the pick is the latest evolution at least the base's total and R a trade there, on >= 100 trades. Hints = how far the round's starting trades went (MFE, from the backtest's own record): the why of a change, never its judge.
+
+## xauusd_d1_regime_pullback: C-0187 from xauusd_d1_regime_pullback@v1 · 2026-10-12 · **nothing**
+
+no evolution: no step better on train, at full and half steps. Qualified by 10Y +3.7R on 526; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 49 backtests (1 from backfill cells), 0.05 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | - | -4.8R (-0.014R/tr, 341) | - | 19 | 0 | losers at +1R first 0%, winners' MFE 0.05R, TP 0% | no |
+| 2 (½ step) | e1 | - | -4.8R (-0.014R/tr, 341) | - | 8 | 0 | losers at +1R first 0%, winners' MFE 0.05R, TP 0% | no |
+
+## volatility_regime_momentum: C-0186 from volatility_regime_momentum@v1 · 2026-10-12 · **nothing**
+
+no evolution: no step better on train, at full and half steps. Qualified by 10Y +3.9R on 689; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 178 backtests (4 from backfill cells), 0.12 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | - | -10.6R (-0.025R/tr, 422) | - | 17 | 0 | losers at +1R first 0%, winners' MFE 0.44R, TP 10%, stops back +1R 8% | no |
+| 2 (½ step) | e1 | - | -10.6R (-0.025R/tr, 422) | - | 8 | 0 | losers at +1R first 0%, winners' MFE 0.44R, TP 10%, stops back +1R 8% | no |
 
 ## turtle_fixed_bracket: C-0185 from turtle_fixed_bracket@v1 · 2026-10-11 · **nothing**
 

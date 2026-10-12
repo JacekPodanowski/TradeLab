@@ -1,0 +1,74 @@
+# Harvested from fx-majors-h4-d1-trend-and-reversal-rules#2 by the free research agents (2026-10-12); imported untested (T-64).
+formation: '1'
+id: low_vol_prior_day_break
+name: Low-volatility prior-day high/low breakout
+kind: breakout
+source:
+  type: practitioner
+  ref: Forexiation blog, Hermes low-volatility daily breakout (2012)
+  link: http://forexiation.blogspot.com/2012/09/hermes-low-volatility-daily-breakout.html
+  summary: 'Practitioner claim: after a low-volatility day, a break of the previous day''s high or low starts a directional
+    move of about twice the stop distance.
+
+    '
+  harvest: fx-majors-h4-d1-trend-and-reversal-rules#2
+description: 'The previous day''s range is at most half of the daily ATR(14); the current bar closes beyond the previous day''s
+  high (long) or low (short).
+
+  '
+market:
+  symbols:
+  - EURUSD
+  - GBPUSD
+  - AUDUSD
+  - USDCAD
+  - USDJPY
+  timeframes:
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  windows:
+  - - 00:00
+    - '23:59'
+params:
+  range_frac: 0.5
+  atr_len: 14
+indicators:
+  atr_d1:
+    fn: atr
+    length: $atr_len
+    tf: D1
+  pd:
+    fn: prev_day
+detect:
+  long: pd.range <= $range_frac * atr_d1 and cross_above(close, pd.high)
+  short: pd.range <= $range_frac * atr_d1 and cross_below(close, pd.low)
+claim:
+  horizon_bars: 10
+  direction: with
+  move_atr: 2.0
+status: needs_more_data
+results:
+  tested: '2026-10-12'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 423
+  excess_r: 0.105
+  ci: [-0.003, 0.214]
+  p: 0.11076
+  q: 0.441
+  hit: 0.312
+  baseline_hit: 0.277
+  backtest:
+    trades: 548
+    e_r: 0.064
+    ci: [-0.037, 0.164]
+    pf: 1.11
+    total_r: 34.8
+    cost_atr: 0.064
+    bracket: not needed
+    screen: true
+  why: 'inconclusive: excess +0.11 R, q 0.441; as a trade +0.06R after costs on 548'
+  report: results/formations/low_vol_prior_day_break.md

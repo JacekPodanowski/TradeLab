@@ -1,0 +1,49 @@
+# Harvested from explore-20261012-0009#3 by the free research agents (2026-10-12); imported untested (T-64).
+formation: '1'
+id: outside_day_reversal
+name: Outside-day open reversal
+kind: reversal
+source:
+  type: practitioner
+  ref: 'edgeful, edgeful''s outside day gap fill strategy: a data-driven approach to trading reversals'
+  link: https://www.edgeful.com/blog/posts/outside-day-gap-fill-reversal-strategy
+  summary: 'An outside day opens beyond the previous day''s range. On YM (Dow futures), last 3 months: when price opens above
+    yesterday''s high it reverses back down to touch yesterday''s high 67% of the time; when it opens below yesterday''s low
+    it reverses back up to touch yesterday''s low 78% of the time. Targets: prior day''s extreme, prior day''s close, ICT
+    midnight open; stop beyond the initial spike. No costs modelled.
+
+    '
+  harvest: explore-20261012-0009#3
+description: 'The session opens outside the previous day''s range (above its high or below its low). The claim is a reversal
+  back to touch the previous day''s high (after an up-open) or low (after a down-open).
+
+  '
+market:
+  symbols:
+  - NAS100
+  - US500
+  - GER40
+  - BTCUSD
+  timeframes:
+  - M15
+  - H1
+session:
+  timezone: UTC
+  windows:
+  - - 00:00
+    - '23:59'
+params: {}
+indicators:
+  pd:
+    fn: prev_day
+  atr:
+    fn: atr
+    length: 14
+detect:
+  long: time_is("00:00") and open < pd.low
+  short: time_is("00:00") and open > pd.high
+claim:
+  horizon_bars: 20
+  direction: against
+  move_atr: 1.0
+status: testing
