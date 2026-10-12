@@ -176,3 +176,4 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-12 · **gold_ny_open_drift** · rejected; 2,580 events; excess +0.02 R; as a trade -0.27R after costs on 2,579
 - 2026-10-12 · **lw_vol_breakout** · superseded by lw_vol_breakout_wide (the same claim on more data: rejected); 1,670 events; excess +0.09 R; as a trade -0.00R after costs on 2,350
 - 2026-10-12 · **lw_vol_breakout_wide** · rejected; 97,149 events; excess +0.05 R; as a trade -0.18R after costs on 145,637
+- 2026-10-12 · **ib_midpoint_reversal** · rejected; 1,016 events; excess -0.03 R; as a trade -0.12R after costs on 1,241

@@ -257,3 +257,4 @@
 {"name": "gold_ny_open_drift", "kind": "formation", "source": "", "date": "2026-10-12", "state": "archived", "why": "rejected; 2,580 events; excess +0.02 R; as a trade -0.27R after costs on 2,579"}
 {"name": "lw_vol_breakout", "kind": "formation", "source": "", "date": "2026-10-12", "state": "archived", "why": "superseded by lw_vol_breakout_wide (the same claim on more data: rejected); 1,670 events; excess +0.09 R; as a trade -0.00R after costs on 2,350"}
 {"name": "ib_midpoint_reversal", "kind": "formation", "source": "explore-20261012-1403#1", "title": "Initial-Balance Midpoint Reversal (NY open)", "date": "2026-10-12", "state": "imported", "why": "", "file": "formations/ib_midpoint_reversal.yaml", "fingerprint": "b6b9178e077eca43"}
+{"name": "ib_midpoint_reversal", "kind": "formation", "source": "", "date": "2026-10-12", "state": "archived", "why": "rejected; 1,016 events; excess -0.03 R; as a trade -0.12R after costs on 1,241"}

@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** idle
+**Agent:** running `explore-20261012-1423` since 2026-10-12T14:23:37Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -13,11 +13,11 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `gold-d1-turtle-and-channel-exits-numbers` | result in research/inbox/free/gold-d1-turtle-and-channel-exits-numbers.md (2026-10-12) · 9 searches of about 10 |
 | `sol-eth-h4-d1-rules-with-fees` | result in research/inbox/free/sol-eth-h4-d1-rules-with-fees.md (2026-10-12) · 0 searches of about 10 |
 | `index-overnight-and-trend-hold-rules` | result in research/inbox/free/index-overnight-and-trend-hold-rules.md (2026-10-12) · 21 searches of about 10 |
-| `explore-20261012-1233` | result in research/inbox/free/explore-20261012-1233.md (2026-10-12) · 16 searches of about 15 |
 | `explore-20261012-1253` | result in research/inbox/free/explore-20261012-1253.md (2026-10-12) · 17 searches of about 15 |
 | `explore-20261012-1305` | result in research/inbox/free/explore-20261012-1305.md (2026-10-12) · 17 searches of about 15 |
 | `explore-20261012-1345` | result in research/inbox/free/explore-20261012-1345.md (2026-10-12) · 10 searches of about 15 |
 | `explore-20261012-1403` | result in research/inbox/free/explore-20261012-1403.md (2026-10-12) · 13 searches of about 15 |
+| `explore-20261012-1423` | running |
 
 ## Imports
 
@@ -25,7 +25,7 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-10-12 | `formations/ib_midpoint_reversal.yaml` | explore-20261012-1403#1 | testing |
+| 2026-10-12 | `ib_midpoint_reversal` |  | archived: rejected; 1,016 events; excess -0.03 R; as a trade -0.12R after costs on 1,241 |
 | 2026-10-12 | `gold_ny_open_drift` |  | archived: rejected; 2,580 events; excess +0.02 R; as a trade -0.27R after costs on 2,579 |
 | 2026-10-12 | `lw_vol_breakout` |  | archived: superseded by lw_vol_breakout_wide (the same claim on more data: rejected); 1,67 |
 | 2026-10-12 | `pre_holiday_friday_up` |  | archived: superseded by pre_holiday_friday_up_wide (the same claim on more data: rejected) |

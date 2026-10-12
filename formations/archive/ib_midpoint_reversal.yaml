@@ -43,4 +43,26 @@ claim:
   horizon_bars: 12
   direction: with
   move_atr: 1.0
-status: untested
+status: rejected
+results:
+  tested: '2026-10-12'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 1016
+  excess_r: -0.027
+  ci: [-0.08, 0.025]
+  p: 0.39368
+  q: 0.7757
+  hit: 0.475
+  baseline_hit: 0.48
+  backtest:
+    trades: 1241
+    e_r: -0.122
+    ci: [-0.168, -0.077]
+    pf: 0.77
+    total_r: -151.5
+    cost_atr: 0.126
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.03 R, 90% CI top +0.03 < 0.1; as a trade -0.12R after costs on 1241'
+  report: results/formations/ib_midpoint_reversal.md

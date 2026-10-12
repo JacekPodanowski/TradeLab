@@ -10,19 +10,17 @@ Research queue: empty: the cores are free.
   - keltner_breakout@v1 (new): 3Y +0.07R/tr ±0.05 on 1641 · 5Y +0.04R/tr ±0.04 on 2660 · 10Y +0.03R/tr ±0.03 on 4926
   - ger40_h1_dual_ma_long_trend@v3 (new): 3Y +0.17R/tr ±0.11 on 283 · 5Y +0.10R/tr ±0.08 on 477 · 10Y +0.08R/tr ±0.05 on 950
   - … 12 more
-- formation verdicts: 3 new or moved → results/formations/INDEX.md:
-  - lw_vol_breakout: needs_more_data (inconclusive: excess +0.09 R, q 0.189; as a trade -0.00R after costs on 2350)
-  - lw_vol_breakout_wide: rejected (edge +0.05 R (q 0.000) doesn't pay: -0.18R after costs)
-  - … 1 more
+- formation verdicts: 1 new or moved → results/formations/INDEX.md:
+  - ib_midpoint_reversal: rejected (no edge: excess -0.03 R, 90% CI top +0.03 < 0.1; as a trade -0.12R after costs on 1241)
 - job answers: 16 new → results/jobs/<name>.md: auto-placebo-ger40_four_ema_long-v1, auto-placebo-ger40_four_ema_long-v2, auto-placebo-ger40_h1_dual_ma_long_trend-v2 …
 - evolver: 8 search(es) → results/EVOLVER.md: 7 kept, 1 refused, 0 error(s)
   - ger40_four_ema_long: nothing (no evolution: no step better on train, at full and half steps)
   - ger40_h1_dual_ma_long_trend: nothing (no evolution: no step better on train, at full and half steps)
-- drafts from the free agents → research/intake.jsonl: 7 archived, 17 imported
-- archived: 10 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- drafts from the free agents → research/intake.jsonl: 8 archived, 17 imported
+- archived: 11 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-12 · **ger40_daily_sma_adx_long** · 5Y -0.082R/tr on 145 (not above +0.02: no edge now), 10Y -45.6R (-0.15R/tr) on 311: 
   - 2026-10-12 · **dual_thrust** · 3Y -0.05R/tr ±0.03 on 6618: loses now, the interval is below 0
-  - … 8 more
+  - … 9 more
 - version switches and improvements → control/portfolio.yaml, knowledge/worked.md: 5
   - supertrend_ema200_trend: pin ['v7'], prune ['v1', 'v2', 'v3', 'v4', 'v5', 'v6'] (was ['v4'], ['v1', 'v2', 'v3', 'v5', 'v6'])
   - worked.md entry index_orb v2 over v1 · 2026-10-09
@@ -42,19 +40,17 @@ Decisions left for the Manager:
   - keltner_breakout@v1 (new): 3Y +0.07R/tr ±0.05 on 1641 · 5Y +0.04R/tr ±0.04 on 2660 · 10Y +0.03R/tr ±0.03 on 4926
   - ger40_h1_dual_ma_long_trend@v3 (new): 3Y +0.17R/tr ±0.11 on 283 · 5Y +0.10R/tr ±0.08 on 477 · 10Y +0.08R/tr ±0.05 on 950
   - … 4 more
-- formation verdicts: 3 new or moved → results/formations/INDEX.md:
-  - lw_vol_breakout: needs_more_data (inconclusive: excess +0.09 R, q 0.189; as a trade -0.00R after costs on 2350)
-  - lw_vol_breakout_wide: rejected (edge +0.05 R (q 0.000) doesn't pay: -0.18R after costs)
-  - … 1 more
+- formation verdicts: 1 new or moved → results/formations/INDEX.md:
+  - ib_midpoint_reversal: rejected (no edge: excess -0.03 R, 90% CI top +0.03 < 0.1; as a trade -0.12R after costs on 1241)
 - job answers: 12 new → results/jobs/<name>.md: auto-placebo-ger40_four_ema_long-v2, auto-placebo-ger40_h1_dual_ma_long_trend-v2, auto-placebo-ger40_h1_dual_ma_long_trend-v3 …
 - evolver: 4 search(es) → results/EVOLVER.md: 4 kept, 0 refused, 0 error(s)
   - ger40_four_ema_long: nothing (no evolution: no step better on train, at full and half steps)
   - ger40_h1_dual_ma_long_trend: nothing (no evolution: no step better on train, at full and half steps)
-- drafts from the free agents → research/intake.jsonl: 6 archived, 8 imported
-- archived: 9 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- drafts from the free agents → research/intake.jsonl: 7 archived, 8 imported
+- archived: 10 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-12 · **dual_thrust** · 3Y -0.05R/tr ±0.03 on 6618: loses now, the interval is below 0
   - 2026-10-12 · **stc_cycle_reversal** · 3Y -0.007R/tr on 2643 (not above +0.02: no edge now), 10Y -470.0R (-0.06R/tr) on 8348: non
-  - … 7 more
+  - … 8 more
 - version switches and improvements → control/portfolio.yaml, knowledge/worked.md: 2
   - supertrend_ema200_trend: pin ['v7'], prune ['v1', 'v2', 'v3', 'v4', 'v5', 'v6'] (was ['v4'], ['v1', 'v2', 'v3', 'v5', 'v6'])
   - worked.md entry supertrend_ema200_trend v7 over v4 · 2026-10-12
