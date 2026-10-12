@@ -238,14 +238,18 @@ def test_the_engine_gets_warm_up_every_timeframe_and_m1_and_the_grid_an_interval
     class Spy(Engine):
         def finish(self, state):
             seen.update(state)
-            return super().finish(state)
+            log = [["2025-06-02T10:00Z", "2025-06-02T12:00Z", 1, 1.0], ["2025-06-03T10:00Z", "2025-06-03T12:00Z", 1, 0.5]]
+            return {**super().finish(state), "trade_log": log}
     bf = Backfill(root, tmp_path / "data", lambda: BarCache(tmp_path / "bars", Source()), Spy(), results_dir=tmp_path / "results")
     cell = next(c for c in discover(root) if c.period == "1Y")
     assert bf.run_cell(cell, threading.Event(), now=NOW) == "done"
     assert seen["warmup"] == {"H1": 300, "D1": 50} and seen["tfs"] == ["D1", "H1", "M1"]
     n, mean, sd = pooled([{"r": 10.0, "trades": 100, "sd_r": 1.0}, {"r": -5.0, "trades": 50, "sd_r": 2.0}])
     assert n == 150 and abs(mean - 0.0333) < 1e-3 and 1.3 < sd < 1.5
-    assert "+0.12R/tr ±0.47" in bf.write_summary(NOW).read_text(encoding="utf-8")   # 1.5R / 12 trades: ±1.645 x 1/√12
+    md = bf.write_summary(NOW).read_text(encoding="utf-8")
+    assert "+0.12R/tr ±0.47" in md                                    # 1.5R / 12 trades: ±1.645 x 1/√12
+    sc = bf.version_scores(NOW)[("alpha@v1", "1Y")]                   # the swing score the switch judges by (T-120)
+    assert sc is not None and f"score {sc:+.2f}" in md
 
 
 def test_the_holdout_is_never_backfilled_and_every_opening_is_recorded(tmp_path):

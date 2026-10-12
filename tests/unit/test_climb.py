@@ -72,6 +72,7 @@ def test_a_planted_filter_is_climbed_to_and_becomes_a_valid_version(tmp_path):
     ev = lin["evidence"]
     assert ev["train"]["new"]["total_r"] > ev["train"]["base"]["total_r"]
     assert ev["check"]["new"]["n"] >= 100 and ev["check"]["new"]["total_r"] >= ev["check"]["base"]["total_r"]
+    assert "swing score" in ev["why"] and ev["check"]["new"]["score"] >= ev["check"]["base"]["score"]   # T-120's rule
     rep = validate_file(path, root=root)
     assert rep.ok and not [i for i in rep.issues if i.code == "W_ONE_CHANGE"]   # a chain: not one change
     assert "v2 (evolver, from london_breakout@v1, e" in (root / "strategies" / FAM / "CHANGELOG.md").read_text(encoding="utf-8")

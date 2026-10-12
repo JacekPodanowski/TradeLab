@@ -144,7 +144,7 @@ def backfill_cells(root: Path) -> dict[tuple[str, int], dict]:
 
 
 def better(new: dict, old: dict, min_trades: int) -> tuple[bool, str]:
-    """CLAUDE.md task F (owner, 2026-10-10 and 2026-10-11: the total R counts more than R a trade): on >= min_trades in
+    """The old rule, under `objective: total` only (the score rule is better_score, T-120; owner 2026-10-10 and 2026-10-11): on >= min_trades in
     each of 3Y, 5Y and 10Y (both versions) the newer version's total R is higher in all three, and its R a trade is not
     lower on 10Y (the longest sample). The exact mean (total / trades), not the rounded one."""
     for p in JUDGED:

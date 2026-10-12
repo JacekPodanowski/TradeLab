@@ -562,6 +562,7 @@ class Climber(Evolver):
             return self._finish(st, s, "refused", f"e{s['variants'][pick]['evolution']} holds, but {lim[1]}")
         from .deploy import write_evolved
         n = max(vs) + 1
+        s["objective"] = self.objective                          # the rule the version's lineage names (T-120)
         try:
             path = write_evolved(self.root, s, pick, n, self.now)
         except ValueError as e:

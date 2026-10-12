@@ -26,7 +26,8 @@ def _n(x, d: int = 3):
 
 
 def _nums(q: dict | None) -> dict | None:
-    return None if not q else {"n": q.get("n"), "total_r": _n(q.get("total"), 2), "r_per_trade": _n(q.get("mean"))}
+    return None if not q else {"n": q.get("n"), "total_r": _n(q.get("total"), 2), "r_per_trade": _n(q.get("mean")),
+                               **({"score": _n(q["score"])} if q.get("score") is not None else {})}
 
 
 def evolved(root: Path, s: dict, vid: str, version, now: datetime, origin: str = "evolver") -> dict:
@@ -42,7 +43,10 @@ def evolved(root: Path, s: dict, vid: str, version, now: datetime, origin: str =
         "parent": s["parent"], "origin": origin, "created": now.strftime("%Y-%m-%dT%H:%MZ"), "changes": v["changes"],
         "evidence": {
             "chain": s["id"], "evolution": v.get("evolution"),
-            "why": "the climb (T-69): each step better than the one before on train (decide.climb_better), the "
+            "why": "the climb (T-69): each step better than the one before on train (decide.climb_better: by the "
+                   "swing score since T-120), the pick at least the base's score with a total above 0 on check "
+                   "(decide.climb_check)" if s.get("objective", "score") == "score" else
+                   "the climb (T-69): each step better than the one before on train (decide.climb_better_total), the "
                    "pick at least the base's total and R a trade on check (decide.climb_check)",
             "steps": [r["change"] for r in s["rounds"] if r.get("kept") and r.get("change")][:v.get("evolution") or 0],
             "window": {"train": [w["train"][0][:10], w["train"][1][:10]], "check": [w["check"][0][:10], w["check"][1][:10]]},

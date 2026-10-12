@@ -116,12 +116,13 @@ What you build is free; **how we judge it is not.** These make a find real, so t
   tag `invented`, is validated (`tradelab validate`) and goes into `control/portfolio.yaml` as
   `{enabled: false}  # under test`. The Lab backfills it by itself.
 - Every rule you put in `knowledge/` names its test (CLAUDE.md, Rules of work 11).
-- **The total R decides; R a trade is the check** (owner, 2026-10-10, refined 2026-10-11). A new version is compared
-  with its parent over the periods both ran (MANAGER.md 2b): it is better when its total R is higher on 3Y, 5Y and
-  10Y (each ≥ 100 trades), and its R a trade is not lower on 10Y. A higher R a trade alone does not make it better, and a
-  version with a better R a trade but **much fewer trades** is not a switch: its total is lower. It is still a win to
-  learn from: write what its change removed and what it kept into its Inventions line, and build the next version on
-  that lesson.
+- **The swing score decides** (owner, 2026-10-12, I-024; T-120). A new version is compared with its parent over the
+  periods both ran (MANAGER.md 2b): its score (total R ÷ (sd of daily R × √days), all tracks together: `score` in each
+  BACKFILL.md cell, backtests.csv's `ALL` rows) is higher on 3Y and 5Y, on 10Y its paired gain at equal swing is ≥ 1.3
+  standard errors, and each period has ≥ 100 trades, a total above 0 and R a trade after costs at least its cost. A
+  filter wins when the trades it removes are **worse than average** (the total may fall if the swing falls more); a
+  widening wins when the added trades are cleaner than noise. A version that does not win is still a lesson: write
+  what its change removed and what it kept into its Inventions line, and build the next version on that lesson.
 
 ## Your run
 

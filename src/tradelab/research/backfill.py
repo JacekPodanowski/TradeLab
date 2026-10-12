@@ -50,7 +50,7 @@ from typing import Callable, Protocol
 import yaml
 
 from ..codeversion import code_commit
-from ..evolver.score import bar_days, cell_series, stats as score_stats
+from ..evolver.score import bar_days, cell_series, combine, stats as score_stats
 from ..sync.client import TraderError, TraderUnreachable
 
 log = logging.getLogger("tradelab.backfill")
@@ -290,6 +290,7 @@ class Backfill:
         self.state = self._load()
         self.code = code_commit(self.root)              # a cell that failed twice gets one more try on new code
         self._dl: tuple[float, frozenset] = (-1e18, frozenset())
+        self._scores: dict[tuple[str, str], tuple[tuple, float | None]] = {}   # BACKFILL.md's version scores
         for e in self.state["cells"].values():          # a batch cut off (a restart, new code): queued again
             if e.pop("batch", None) and e.get("state") == "running":
                 e.update(state="empty", period_start=None, period_end=None, checkpoint=0, engine_state=None)
@@ -830,10 +831,44 @@ class Backfill:
                 out += [f"{title}:", *(track(k, t) for k, t in rg[name])]
         return out
 
+    def version_scores(self, now: datetime | None = None) -> dict[tuple[str, str], float | None]:
+        """{(row, period): the version's swing score} over all its tracks' daily R summed day by day (evolver/score.py,
+        T-120: the rule the climb and the switch judge by), for each period whose cells are all done; None when a cell
+        has no trade log. Read from the result files, each period worked out again only when one of its files changed."""
+        now = now or datetime.now(UTC)
+        groups: dict[tuple[str, str], list[Path] | None] = {}
+        for c in discover(self.root):
+            k = (c.row, c.period)
+            if self.status(c, now) != "done":
+                groups[k] = None
+            elif k not in groups or groups[k] is not None:
+                groups.setdefault(k, []).append(self._path(c))
+        out = {}
+        for k, paths in groups.items():
+            if not paths:
+                continue
+            try:
+                stamp = tuple(p.stat().st_mtime_ns for p in paths)
+            except OSError:
+                continue
+            hit = self._scores.get(k)
+            if not hit or hit[0] != stamp:
+                series = []
+                for p in paths:
+                    try:
+                        series.append(cell_series(json.loads(p.read_text(encoding="utf-8"))))
+                    except (OSError, ValueError):
+                        series.append(None)
+                sc = None if any(s is None for s in series) else score_stats(combine(series)).get("score")
+                hit = self._scores[k] = (stamp, sc)
+            out[k] = hit[1]
+        return out
+
     def write_summary(self, now: datetime | None = None) -> Path:
         """results/BACKFILL.md: one line per strategy version, compact for the BRIEF and the AI."""
         g = self.grid(now)
         t = g["totals"]
+        scores = self.version_scores(now)
         lines = [f"# BACKFILL  {(now or datetime.now(UTC)):%Y-%m-%d %H:%M} UTC",
                  f"cells {g['cells']}: " + ", ".join(f"{k} {v}" for k, v in sorted(t.items())),
                  "engine: " + ("ready" if g["engine"] else "not built yet (README Phase 3) - bars are cached meanwhile"),
@@ -841,7 +876,9 @@ class Backfill:
                  "shows only when the interval stays above 0; ! = data warning (below); "
                  "5Y/10Y run first where 3Y is promising or 1Y or 3Y is positive, the other tracks last in the Lab's free "
                  "time (held = waiting for 3Y, or for its symbol's history to finish downloading); "
-                 f"stale = done under an older cost model, running again under costs v{getattr(self.engine, 'costs_v', '?')}",
+                 f"stale = done under an older cost model, running again under costs v{getattr(self.engine, 'costs_v', '?')}; "
+                 "score = the version's swing score, its total R ÷ (sd of its daily R × √days) over all its tracks: the "
+                 "climb and the switch compare versions by it (CLAUDE.md task F, docs/EVOLUTION.md §4.2)",
                  "", "| strategy | " + " | ".join(PERIODS) + " |", "|---|" + "---|" * len(PERIODS)]
         warnings = []
         for r in g["rows"]:
@@ -850,7 +887,9 @@ class Backfill:
                 x = r["periods"][p]
                 if x["done"] and x["done"] == x["cells"]:
                     ci = f" ({x['mean_r']:+.2f}R/tr ±{x['ci_r']:.2f})" if x["mean_r"] is not None else ""
-                    cols.append(f"{x['r']:+.1f}R {x['trades']}tr{ci}" + (f" n<{MIN_TRADES}" if x["trades"] < MIN_TRADES else ""))
+                    sc = scores.get((r["row"], p))
+                    cols.append(f"{x['r']:+.1f}R {x['trades']}tr{ci}" + ("" if sc is None else f" score {sc:+.2f}")
+                                + (f" n<{MIN_TRADES}" if x["trades"] < MIN_TRADES else ""))
                 else:
                     cols.append(f"{x['done']}/{x['cells']} {x['state']}")
                 if x["warnings"]:
