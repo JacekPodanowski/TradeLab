@@ -72,7 +72,7 @@ researcher:                        # writes the compendium, "The Nature of Money
   effort: medium
   routine: "0 4 * * *"             # a claude.ai routine at 04:00 UTC (06:00 Polish time; "0 5 * * *" from 2026-10-25),
                                    # an hour after the Lab reads the Fear & Greed indexes and queues the day's news (05:00)
-  routine_name: "TradeLab Researcher"
+  routine_name: "TradeLab Researcher" # https://claude.ai/code/routines/trig_01WUhVojwpGnygrWyNw7HoaC (created 2026-10-12; effort: set on the routine page)
   max_runs_per_day: 1
   lands_on: main
   decides_research: false          # no keep / archive, strategies, portfolio, rule moves: the Manager's
