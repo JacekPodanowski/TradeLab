@@ -27,6 +27,20 @@ The Manager (TradeLab's AI) writes ideas here for making TradeLab better: automa
 **Your decision:** PROPOSED
 -->
 
+### I-025 · 2026-10-12 · BIG · PROPOSED
+
+**Problem:** the For you question "keep IC Markets, or move to Pepperstone EU?" rests on published spreads (research/owner/pepperstone-vs-ic-markets.md: averages against minimums, undated pages). The spread logger is built (T-136, `tradelab spreads log`) but has no place to run 24/7: a new Lab service is a change to how the system runs.
+
+**Proposal:** one service in docker-compose.yml, profile `vps`: `spreads: {<<: *app, profiles: [vps], container_name: tradelab-spreads, volumes: [.:/repo], command: ["tradelab", "spreads", "log"], cpu_shares: 128, mem_limit: 256m}` (one asyncio process, two WebSockets, ~3 MB of samples a day in data/brokers/spreads/); lab-sync publishes its hourly results/brokers/ like every result. It needs a second Open API app (approval up to 3 business days) authorised for both demo accounts, its pair as `SPREADS_CTRADER_*` in `.env.vps`. Stopped after the 14 days.
+
+**Benefit:** the broker choice for real money made on measured spreads by New York hour and live swaps, and config/costs.yaml's spread and rollover factors checked against two brokers.
+
+**Effort:** S · **Risk:** low (read only: the code sends no order request; its own token pair, the Trader's is refused) · **Touches:** docker-compose.yml, `.env.vps`
+
+**Po ludzku (PL):** **Co jest nie tak:** wybór brokera opiera się na cenach z ich stron, które bywają nieaktualne i nieporównywalne. **Co proponuję:** mały program na VPS przez 14 dni co minutę zapisuje rzeczywiste spready obu brokerów (nic nie kupuje ani nie sprzedaje); potrzebuje osobnej aplikacji Open API i jej kluczy. **Co grozi, jeśli nic nie zrobimy:** decyzja o prawdziwych pieniądzach na niepewnych liczbach. **Co może pójść źle przy zmianie:** nic dla Tradera: ma własne klucze, a te same klucze program odrzuca. **Co zyskujemy:** zmierzony koszt każdego symbolu o każdej godzinie u obu brokerów.
+
+**Your decision:** PROPOSED
+
 ### I-024 · 2026-10-12 · BIG · APPROVED (parts 1–4) · PROPOSED (part 5)
 
 **Problem:** the climb and the switch accept a change only when it wins on both total R and R a trade, so a quality filter (fewer, better trades) and a widening (more trades, slightly thinner) are both blocked, and the switch has no margin for luck (supertrend v5/v6, gold Donchian v2: 2026-10-11).

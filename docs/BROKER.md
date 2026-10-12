@@ -41,6 +41,10 @@ Never let two programs log in with the pair at the same time (for example the PC
 | `INCORRECT_BOUNDARIES` on deals | a deal window over a week, or ending at the server's clock (~1 s behind ours) | handled in the adapter (2026-09-30) |
 | A demo account is gone (≈ 90 days without activity) | expired | open a new demo, `tradelab broker accounts`, new ID in `.env`; the history continues (a new account epoch) |
 
+## The spread logger (T-136)
+
+`tradelab spreads log` measures both brokers side by side (read only, never an order): every minute the bid and ask of every symbol both profiles map (control/symbols.yaml's active list), once a day the swaps; every hour `results/brokers/spreads.csv` (broker, symbol, New York hour: median and p90 spread, swaps) and `results/brokers/SPREADS.md` (both against config/costs.yaml). It needs **its own token pair** (a second Open API app, authorised for both accounts): `SPREADS_CTRADER_CLIENT_ID`, `_CLIENT_SECRET`, `_ACCESS_TOKEN`, `_REFRESH_TOKEN` (or `SPREADS_<PREFIX>_CTRADER_*` per broker); the Trader's `CTRADER_*` pair is refused, since a refresh by one program logs the other out. `tradelab spreads summary` rewrites the summary now. On the VPS it waits for its compose service (IDEAS.md I-025).
+
 ## Keep in mind
 
 - **Hedging accounts only**: many variants hold positions on one symbol; a netting account would merge them.

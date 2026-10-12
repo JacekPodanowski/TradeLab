@@ -1,6 +1,7 @@
 """tradelab command line.
 
   tradelab broker   list | accounts | login | check | symbols | use | fake-server
+  tradelab spreads  log | summary (IC Markets against Pepperstone EU, measured: T-136)
   tradelab trader   serve (the Trader's own command) | status | pull | push-config | takeover | handback
   tradelab sync     worker (the Lab's lab-sync service)
   tradelab research status | on | off | auto | add | list | remove | default | backfill | holdout | worker
@@ -207,6 +208,20 @@ def _broker_use(args) -> int:
 def _broker_fake(args) -> int:
     from .broker.ctrader.fake_server import serve
     asyncio.run(serve(args.host, args.port))
+    return 0
+
+
+def _spreads_log(args) -> int:
+    from .broker.spreads import run_logger
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+    n = run_logger(args.minutes)
+    print(f"{n} samples; results/brokers/SPREADS.md")
+    return 0
+
+
+def _spreads_summary(args) -> int:
+    from .broker.spreads import store_dir, write_summary
+    print(write_summary(store_dir(), days=args.days).with_name("SPREADS.md").read_text(encoding="utf-8"))
     return 0
 
 
@@ -1268,6 +1283,15 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--host", default="127.0.0.1")
     p.add_argument("--port", type=int, default=5036)
     p.set_defaults(fn=_broker_fake)
+
+    sp = sub.add_parser("spreads", help="the spread logger: IC Markets and Pepperstone EU measured (read only)"
+                        ).add_subparsers(dest="action", required=True)
+    p = sp.add_parser("log", help="sample both brokers' prices every minute (its own token pair: SPREADS_CTRADER_*)")
+    p.add_argument("--minutes", type=int, help="stop after this many samples (default: run until stopped)")
+    p.set_defaults(fn=_spreads_log)
+    p = sp.add_parser("summary", help="rewrite results/brokers/spreads.csv and SPREADS.md from the samples now")
+    p.add_argument("--days", type=int, default=14)
+    p.set_defaults(fn=_spreads_summary)
 
     tr = sub.add_parser("trader", help="the Trader: serve it, or control it from the Lab").add_subparsers(dest="action", required=True)
     p = tr.add_parser("serve", help="run the Trader (its container's command)")

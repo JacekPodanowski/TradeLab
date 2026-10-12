@@ -171,7 +171,7 @@ research/  topics.yaml (the free agents' topics)  inbox/free/ (their results)  b
 results/   SINCE.md (read first: what changed since your last run, the decisions left for you)  ops/<id>.md (ops answers)  VPS (one look
            at the VPS)  SENTIMENT (the Fear & Greed indexes today)  ERRORS  ROLLBACK (only after a rollback)  BACKFILL  EVOLVER  EVOLUTIONS  ARCHIVE  HARVESTER  LAB (workers, research
            queue)  HEALTH  DATA  BRIEF  SUMMARY  REVIEW · jobs/<id>.md · formations/ (INDEX, STRATEGIES, discover/) · families/<family>.md · charts/
-           · data/*.csv (the numbers: backtests trades variants findings sentiment). All written by the Lab; data/ stays on the VPS (GITHUB.md §5)
+           · brokers/ (the spread logger: spreads.csv, SPREADS.md) · data/*.csv (the numbers: backtests trades variants findings sentiment). All written by the Lab; data/ stays on the VPS (GITHUB.md §5)
 Z_Communication/   every partner message: tradelab/ ours · trading_bot/ theirs (docs/COMMUNICATION.md §7; docs/PARTNER.md the threads)
 src/tradelab/  the code: see the Code map below
 tests/     unit/ node/ dashboard/ live/     (a module's tests: grep -rl <module> tests; live/ = real broker, opt-in)
@@ -216,6 +216,7 @@ Signposts, so you open the right file first. Each module's docstring says the re
 | A panel page | `dashboard/app.py`, `dashboard/templates/`, `lab_pages.py` | FRONTEND.md, API.md |
 | The Trader's loop, its API, the bundle | `node/runtime.py`, `node/api.py`, `node/bundle.py` (deployed by `scripts/trader_autodeploy.py`) | ARCHITECTURE.md, API.md |
 | Broker connection, tokens, symbols | `broker/ctrader/` (`adapter.py`, `client.py`, `auth.py`; tests use `fake_server.py`), `config/brokers/` | BROKER.md |
+| The spread logger (IC Markets against Pepperstone EU, measured) | `broker/spreads.py` (`tradelab spreads log`, results/brokers/) | BROKER.md → The spread logger |
 | Archiving, the knowledge check | `archive.py` (`tradelab archive …`, `archive.auto`), `knowledge.py` (`tradelab knowledge check`) | knowledge/README.md |
 | Candidates' placebo and stress, the better-version switch | `research/candidates.py`, `evolver/portfolio.py` | RESEARCH.md → Research jobs, task F above |
 | A formation becoming a strategy, its widened copy | `formations/to_strategy.py`, `formations/widen.py` | formations/README.md |

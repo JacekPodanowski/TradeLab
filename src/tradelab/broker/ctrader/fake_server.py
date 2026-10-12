@@ -179,7 +179,8 @@ class FakeCTraderServer:
                 _, digits, _, lot, _ = SYMBOLS[name]
                 out.append({"symbolId": sid, "digits": digits, "pipPosition": digits - 1, "lotSize": lot,
                             "minVolume": lot // 100, "stepVolume": lot // 100, "maxVolume": lot * 100,
-                            "slDistance": 10, "distanceSetIn": 1, "tradingMode": 0})
+                            "slDistance": 10, "distanceSetIn": 1, "tradingMode": 0,
+                            "swapLong": -0.5 * sid, "swapShort": 0.1 * sid, "swapCalculationType": 0, "swapRollover3Days": 3})
             return await send(M.SYMBOL_BY_ID_RES, {**base, "symbol": out})
         if pt == M.GET_TRENDBARS_REQ:
             return await send(M.GET_TRENDBARS_RES, {**base, **self._trendbars(p)})

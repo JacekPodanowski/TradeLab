@@ -47,6 +47,9 @@ Manager, 2026-10-12. Long GER40 on H1 when the close is above SMA 185 and SMA 16
 **What I saw (2026-10-11):** under the rule "the total R decides", every filter version I built lost: supertrend v5 (the D1 trend) kept the same R a trade on a third fewer trades, so its 10Y total fell from +223R to +149R; gold Donchian v2 the same. A filter can only raise a total when the trades it removes lose on balance, and the filter job already measures exactly that (its `-name` rows: the trades a filter removes). **Proposal (INVENTOR.md, task 2):** a version that adds a filter is built only after a `job: filter` shows the removed trades' total below 0 on 5Y and 10Y; versions that change stops, exits or entries go straight to the backfill as now. **Gain:** fewer dead versions in the ledger (each counts against the multiple-testing total) and the Lab's cores on changes that can win.
 **Owner session, 2026-10-12:** the swing score (IDEAS.md I-024, tasks T-119 to T-126) replaces "the total R decides" with profit at equal swing, sized to it; a filter then wins when the trades it removes are **worse than average**, not only when they lose. The pre-check stays useful in that form.
 
+### Approve the spread logger's service and give it its own keys?
+Developer, 2026-10-12. The spread logger (measured spreads of both brokers, every minute for 14 days, never an order) is built and tested; to run it on the VPS it needs your `APPROVED` on IDEAS.md I-025 (one small service) and its own Open API app (a second one on openapi.ctrader.com, authorised for both demo accounts; its four keys as `SPREADS_CTRADER_*` in `.env.vps`). It refuses the Trader's keys, because a token refresh by one program logs the other out. Then the Keeper starts it (T-137) and answers the broker question after 14 days (T-138).
+
 ## Current
 
 The research tools of Phase 3 are built and ran their first full passes on the Lab (2026-10-01/02): no tuned version, no confirmed formation. On 2026-10-02 the owner lowered the evolver's bar to +0.10R a trade and approved better formation testing and safe research improvements; the cloud session built them (History) and merged them into `main`, and the Lab runs them by itself: the evolver searches every family again, the Formationer re-tests its edges with the cost-aware stop, the bar check writes results/DATA.md. Their results are read (History, 2026-10-05): nothing passed; the Manager's routine now reads the Lab's results every run (MANAGER.md). Checks on the running Lab are small Haiku tasks (`ssh vps1`). `data/` stays on the VPS; what a cloud task needs comes as a summary in `results/` (GITHUB.md §5).
@@ -68,12 +71,16 @@ Sonnet. Medium. **Blocked by:** nothing. Cells finished before T-119 (`a629805`,
 
 **Suggested model:** Opus: design, statistics and foundation code.
 
-#### Log Pepperstone EU and IC Markets spreads for two weeks (T-136)
-Opus (the owner approved the logger 2026-10-12; a new data source, so its design gets Opus's review), Haiku for the check after 14 days. Medium. **Blocked by:** nothing for the code; the live run needs the Pepperstone keys in the VPS's `.env.vps` (the owner sets them; never print a value). Goal: the For you question "Keep IC Markets, or move to Pepperstone EU?" answered by measured spreads and swaps, not published ones. Runs on the VPS, 24/7. Do: a read-only logger (no orders at either broker) that every minute reads bid and ask (the adapter's `quote()`) for the 16 symbols both brokers trade (control/symbols.yaml, config/brokers/icmarkets.yaml and pepperstone.yaml) and the swap long and short, and appends to results/brokers/spreads.csv (broker, symbol, hour: median and 90th-percentile spread, swap). Then, after 14 days, a Haiku check: compare each symbol's median against config/costs.yaml and write the answer in TODO.md → For you. Passing: both brokers logged on all 16 symbols for at least 13 days, the csv on `main`, the answer written. **Files:** a new module (into the Code map), results/brokers/, config/costs.yaml only if the owner says so. **Docs:** docs/BROKER.md (one line). ⚠ **Careful:** one token pair per Open API app (the Trader's pair stays as it is); the logger never places an order; a new Lab service in docker-compose.yml is a Lab change: IDEAS.md `PROPOSED` first.
-
-
 
 ## Later
+
+### Measured spreads: IC Markets against Pepperstone EU
+
+#### Run the spread logger on the VPS for 14 days (T-137)
+Haiku (the Keeper), then **PC only.** for the compose step. Small. **Blocked by:** the owner: IDEAS.md I-025 `APPROVED`, and the logger's own Open API app with its pair as `SPREADS_CTRADER_*` in `.env.vps` (For you). Then add I-025's `spreads` service to docker-compose.yml (profile `vps`), `docker compose up -d spreads` on the VPS, and after an hour `tradelab ops ask logs service=spreads lines=100 --wait`. Passing: results/brokers/SPREADS.md on `main` shows both brokers `connected` and a `days` of 1 on every symbol; a symbol "not watched" → fix its name in config/brokers/<broker>.yaml (`tradelab broker symbols <broker> --fix`). Then T-138 starts its 14 days. **Files:** docker-compose.yml. **Docs:** docs/DOCKER.md (one line).
+
+#### Answer IC Markets or Pepperstone EU from 14 days of spreads (T-138)
+Haiku (the Keeper). Small. **Blocked by:** T-137 plus 14 days (`days` ≥ 13 for both brokers on every symbol in results/brokers/SPREADS.md). Read SPREADS.md (never your own arithmetic on the samples): per symbol which broker's `good` median is lower, the rollover (`all` against `good`, the 17 and 18 rows of results/brokers/spreads.csv) and the swaps; the symbols our strategies trade (control/portfolio.yaml's enabled families) first. Write the answer in TODO.md → For you ("Keep IC Markets, or move to Pepperstone EU?"): a table-free list, and every `×costs` above 1.2 named (config/costs.yaml changes only if the owner says so). Then ask the owner to stop the `spreads` service. Passing: the answer written. **Files:** TODO.md.
 
 ### The swing score and the new symbols (IDEAS.md I-024)
 
@@ -120,6 +127,8 @@ The Inventor's (PLAN.md direction 8 part 4), or an Opus session. Small. **Blocke
 - Review the partner's `mtf_pullback_xau` `python:` block, then `tradelab validate --run-python`. **Blocked by:** their `python:` block with `trend_label`, `swing_structure`, `momentum_label` (validated as sent 2026-10-01: no python block; asked in TL-2 #12).
 
 ## History
+
+2026-10-12 · Log Pepperstone EU and IC Markets spreads for two weeks (T-136) · MEDIUM · DONE (the code; the run waits for the owner) · `tradelab spreads log`: both brokers' spot streams sampled every minute, swaps daily, read only, its own token pair (the Trader's refused); hourly results/brokers/spreads.csv by New York hour and SPREADS.md against config/costs.yaml; 10 tests on the fake server; the VPS service is IDEAS I-025 PROPOSED; next T-137, T-138
 
 2026-10-12 · Add the Researcher and "The Nature of Money" compendium · MEDIUM · DONE · owner's order: knowledge/compendium.md → knowledge/worked.md (code, tests, docs follow); the compendium is now the Researcher's daily scientific report (RESEARCHER.md, agent/prompts/researcher.md, control/agents.yaml: Opus medium, 06:00 Polish time), past market states in knowledge/history/; the Lab reads CNN's and the crypto Fear & Greed daily at 05:00 (research/sentiment.py → results/SENTIMENT.md, results/data/sentiment.csv, history since 2021 / 2018) and queues a daily `news-<day>` topic for the free agents (→ research/news/)
 2026-10-12 · Sync the PC's bars for the seven new symbols and speed up `bars pull` · SMALL · DONE · the PC holds all seven from the VPS (20.7M bars, 3 min 43 s, no month missing on the VPS); `bars pull` now fetches 12 months at once (pcbars.py), BarCache.ensure writes under a lock, a test for it

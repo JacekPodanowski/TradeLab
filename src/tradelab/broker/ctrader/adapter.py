@@ -287,6 +287,37 @@ class CTraderBroker(Broker):
             except BrokerError:
                 pass
 
+    async def watch_spots(self, logicals) -> dict[str, str]:
+        """Stay subscribed to these symbols' prices (last_quote reads them; the spread logger, T-136).
+        Returns {logical: why} for the ones it can't watch. A reconnect drops the subscriptions: call it again."""
+        bad, sids = {}, []
+        for logical in logicals:
+            try:
+                sids.append(int((await self.symbol(logical)).symbol_id))
+            except SymbolUnavailable as e:
+                bad[logical] = str(e)
+        for sid in sids:                    # one a request: one already subscribed must not refuse the rest
+            try:
+                await self._req(M.SUBSCRIBE_SPOTS_REQ, {"symbolId": [sid]})
+            except BrokerError as e:
+                if e.code != "ALREADY_SUBSCRIBED":
+                    raise
+        return bad
+
+    def last_quote(self, logical: str) -> Quote | None:
+        """The last price a watched symbol's spot events gave (its `time`: when it last changed), None before one."""
+        sid = self._names.get(self.profile.symbols.get(logical, ""))
+        s = self._spots.get(sid, {}) if sid is not None else {}
+        return Quote(logical, s["bid"], s["ask"], s["time"]) if s.get("bid") and s.get("ask") else None
+
+    async def symbol_detail(self, logical: str, fresh: bool = False) -> dict:
+        """The broker's raw symbol record (ProtoOASymbol: swaps, digits, pipPosition ...); fresh=True asks again."""
+        sid = int((await self.symbol(logical)).symbol_id)
+        if fresh:
+            self._details.pop(sid, None)
+            await self._detail([sid])
+        return dict(self._details[sid])
+
     # ---------------- positions, orders, deals ----------------
     async def _reconcile(self) -> dict:
         await self._load_names()
