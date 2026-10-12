@@ -33,4 +33,3 @@ xauusd_h4_donchian@v1,10Y,as_is,291,0.1398,0.2756,0.0261,-0.3278,0,"E +0.14, 90%
 xauusd_h4_donchian@v2,10Y,as_is,218,0.1223,0.2804,0.0273,-0.3350,0,"E +0.12, 90% high +0.28 ≥ 0"
 xauusd_h4_donchian@v4,10Y,as_is,291,0.1398,0.2756,0.0261,-0.3278,0,"E +0.14, 90% high +0.28 ≥ 0"
 xauusd_h4_donchian@v5,10Y,drop_management,301,0.1548,0.2887,0.0264,-0.3415,0,"E +0.15, 90% high +0.29 ≥ 0"
-xauusd_liquidity_sweep@v1,5Y,as_is,2593,-0.5275,-0.4874,0.5442,-0.6010,0,"flip ≥ -0.60R after costs (+0.54R a trade, twice) < 0.05"
