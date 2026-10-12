@@ -1,0 +1,95 @@
+# Harvested from explore-20261012-1423#2 by the free research agents (2026-10-12); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: atr_daily_range_reversion
+  version: 1
+  name: ATR Daily Range Mean Reversion
+  author: webharvester
+  created: '2026-10-12'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: USDJPY, USDCAD. Intraday mean reversion around the daily open. Today''s daily open plus/minus
+    a fraction of the prior day''s ATR(14) forms an upper and a lower band; go long when price reaches the lower band and
+    short when it reaches the upper band, with a fixed pip stop and target and a flat-at-day-end fallback. Source: gist "Daily
+    ATR range mean reversion" (adamooo777), which charged spread + slippage both ways; USDJPY bound_frac 0.3 (sl/tp 20 pips),
+    USDCAD bound_frac 0.5 (sl/tp 10 pips). Source data was Yahoo 1h, so treat the numbers as weak evidence.
+
+    '
+  tags:
+  - mean-reversion
+  - atr
+  - intraday
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261012-1423#2
+market:
+  symbols:
+  - USDJPY
+  - USDCAD
+  timeframes:
+  - H1
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: true
+  max_hold: 1d
+params:
+  bound_frac: 0.3
+  sl_pips: 20
+  tp_pips: 20
+indicators:
+  atr_d:
+    fn: atr
+    length: 14
+    tf: D1
+  sess:
+    fn: session_range
+    start: 00:00
+    end: '23:00'
+open:
+  long:
+    trigger: low <= sess.open - $bound_frac * atr_d
+    order:
+      type: market
+  short:
+    trigger: high >= sess.open + $bound_frac * atr_d
+    order:
+      type: market
+  one_position: false
+  max_per_day: 2
+close:
+  stop_loss:
+    pips: $sl_pips
+  take_profit:
+    pips: $tp_pips
+evolution:
+  tune:
+    bound_frac:
+      role: entry
+      min: 0.2
+      max: 0.6
+      step: 0.1
+    sl_pips:
+      role: stop
+      min: 10
+      max: 30
+      step: 5
+    tp_pips:
+      role: target
+      min: 10
+      max: 30
+      step: 5

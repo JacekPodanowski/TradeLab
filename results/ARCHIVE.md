@@ -3,7 +3,8 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- formation **ib_midpoint_reversal**: rejected; 1,016 events; excess -0.03 R; as a trade -0.12R after costs on 1,241
+- strategy **atr_daily_range_reversion**: 3Y -0.09R/tr ±0.02 on 5952: loses now, the interval is below 0
+- strategy **ibs_reversion**: 3Y -0.04R/tr ±0.00 on 5897: loses now, the interval is below 0
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-12 · **xngusd_eia_pre_range_break** · 3Y -0.61R/tr ±0.09 on 262: loses now, the interval is below 0
@@ -14,11 +15,13 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-10-12 · **square_it_off** · 3Y -0.08R/tr ±0.05 on 1517: loses now, the interval is below 0
 - strategy: 2026-10-12 · **spike_fade** · 3Y -0.032R/tr on 224 (not above +0.02: no edge now), 10Y -8.8R (-0.01R/tr) on 914: none overall
 - strategy: 2026-10-12 · **round_level_rejection** · 3Y -0.29R/tr ±0.02 on 9560: loses now, the interval is below 0
+- strategy: 2026-10-12 · **ibs_reversion** · 3Y -0.04R/tr ±0.00 on 5897: loses now, the interval is below 0
 - strategy: 2026-10-12 · **halloween_index_long** · 10Y 54 trades; **santa_claus_index_long** 30; **metals_january_long** 23: a calendar rule gives about 2-5 trades a year over the symbols, can never reach 100 (untestable); the exit key was dead too, now refused (Manager)
 - strategy: 2026-10-12 · **h_eu_open_index_long** · 3Y -0.11R/tr ±0.02 on 1235: loses now, the interval is below 0
 - strategy: 2026-10-12 · **ger40_daily_sma_adx_long** · 5Y -0.082R/tr on 145 (not above +0.02: no edge now), 10Y -45.6R (-0.15R/tr) on 311: none overall
 - strategy: 2026-10-12 · **dual_thrust** · 3Y -0.05R/tr ±0.03 on 6618: loses now, the interval is below 0
 - strategy: 2026-10-12 · **btc_cme_close_reversal** · 3Y -0.28R/tr ±0.06 on 777: loses now, the interval is below 0
+- strategy: 2026-10-12 · **atr_daily_range_reversion** · 3Y -0.09R/tr ±0.02 on 5952: loses now, the interval is below 0
 - strategy: 2026-10-12 · **asian_session_fakeout** · 3Y -0.14R/tr ±0.03 on 3158: loses now, the interval is below 0
 - strategy: 2026-10-11 · **xtiusd_seasonal_driving_long** · 10Y +0.40R/tr ±1.12 on 17 trades: about 2 trades a year, can never reach 100, interval spans 0 (untestable)
 - strategy: 2026-10-11 · **xtiusd_ma_cross_long** · 10Y -0.03R/tr on 12 trades: about 1 trade a year, can never reach 100; the source itself shows no edge vs buy and hold

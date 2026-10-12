@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** running `explore-20261012-1423` since 2026-10-12T14:23:37Z
+**Agent:** running `explore-20261012-1441` since 2026-10-12T14:41:58Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -13,11 +13,11 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `gold-d1-turtle-and-channel-exits-numbers` | result in research/inbox/free/gold-d1-turtle-and-channel-exits-numbers.md (2026-10-12) · 9 searches of about 10 |
 | `sol-eth-h4-d1-rules-with-fees` | result in research/inbox/free/sol-eth-h4-d1-rules-with-fees.md (2026-10-12) · 0 searches of about 10 |
 | `index-overnight-and-trend-hold-rules` | result in research/inbox/free/index-overnight-and-trend-hold-rules.md (2026-10-12) · 21 searches of about 10 |
-| `explore-20261012-1253` | result in research/inbox/free/explore-20261012-1253.md (2026-10-12) · 17 searches of about 15 |
 | `explore-20261012-1305` | result in research/inbox/free/explore-20261012-1305.md (2026-10-12) · 17 searches of about 15 |
 | `explore-20261012-1345` | result in research/inbox/free/explore-20261012-1345.md (2026-10-12) · 10 searches of about 15 |
 | `explore-20261012-1403` | result in research/inbox/free/explore-20261012-1403.md (2026-10-12) · 13 searches of about 15 |
-| `explore-20261012-1423` | running |
+| `explore-20261012-1423` | result in research/inbox/free/explore-20261012-1423.md (2026-10-12) · 17 searches of about 15 |
+| `explore-20261012-1441` | running |
 
 ## Imports
 
@@ -25,6 +25,8 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-10-12 | `atr_daily_range_reversion` | explore-20261012-1423#2 | archived: 3Y -0.09R/tr ±0.02 on 5952: loses now, the interval is below 0 |
+| 2026-10-12 | `ibs_reversion` | explore-20261012-1423#1 | archived: 3Y -0.04R/tr ±0.00 on 5897: loses now, the interval is below 0 |
 | 2026-10-12 | `ib_midpoint_reversal` |  | archived: rejected; 1,016 events; excess -0.03 R; as a trade -0.12R after costs on 1,241 |
 | 2026-10-12 | `gold_ny_open_drift` |  | archived: rejected; 2,580 events; excess +0.02 R; as a trade -0.27R after costs on 2,579 |
 | 2026-10-12 | `lw_vol_breakout` |  | archived: superseded by lw_vol_breakout_wide (the same claim on more data: rejected); 1,67 |
@@ -43,5 +45,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-12 | `strategies/ger40_late_lunch_long/v1.tsf.yaml` | ger40-dax-intraday-long-trend-variants#2 | testing |
 | 2026-10-12 | `strategies/ger40_four_ema_long/v1.tsf.yaml` | ger40-dax-intraday-long-trend-variants#1 | testing |
 | 2026-10-12 | `gold_cross_session_momentum` |  | archived: rejected; 1,332 events; excess +0.05 R; as a trade -0.01R after costs on 1,332 |
-| 2026-10-12 | `nas100_same_window_periodicity` |  | archived: rejected; 2,168 events; excess +0.01 R; as a trade -0.20R after costs on 3,423 |
-| 2026-10-12 | `asian_session_fakeout` | explore-20261012-0304 | archived: 3Y -0.14R/tr ±0.03 on 3158: loses now, the interval is below 0 |

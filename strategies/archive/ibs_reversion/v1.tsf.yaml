@@ -1,0 +1,89 @@
+# Harvested from explore-20261012-1423#1 by the free research agents (2026-10-12); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: ibs_reversion
+  version: 1
+  name: Internal Bar Strength Reversion
+  author: webharvester
+  created: '2026-10-12'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: US500, NAS100. Daily close-to-close mean reversion via Internal Bar Strength, IBS = (close
+    - low) / (high - low), the position of the close in the bar''s range (a 1-period stochastic). Long when a bar closes in
+    its bottom fifth (IBS < 0.2), short when it closes in its top fifth (IBS > 0.8); exit at the next bar''s close. Source:
+    Pagonidis (2013) "The IBS Effect: Mean Reversion in Equity ETFs" (NAAIM). Low-IBS days were followed by +0.35% average
+    close-to-close returns, high-IBS days by -0.13%; effect survives commissions, is U.S.-only, stronger in high volatility
+    and after high-range bars, and has no short edge in low volatility.
+
+    '
+  tags:
+  - mean-reversion
+  - ibs
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261012-1423#1
+market:
+  symbols:
+  - US500
+  - NAS100
+  timeframes:
+  - H4
+  - H1
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: true
+  max_hold: 2d
+params:
+  ibs_low: 0.2
+  ibs_high: 0.8
+  sl_atr: 3.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+open:
+  long:
+    trigger: (close - low) / (high - low) < $ibs_low
+    order:
+      type: market
+  short:
+    trigger: (close - low) / (high - low) > $ibs_high
+    order:
+      type: market
+  max_per_day: 2
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  time_exit_bars: 1
+evolution:
+  tune:
+    ibs_low:
+      role: entry
+      min: 0.1
+      max: 0.4
+      step: 0.05
+    ibs_high:
+      role: entry
+      min: 0.6
+      max: 0.9
+      step: 0.05
+    sl_atr:
+      role: stop
+      min: 2.0
+      max: 4.0
+      step: 0.5

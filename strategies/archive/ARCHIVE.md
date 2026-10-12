@@ -77,3 +77,5 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-12 · **dual_thrust** · 3Y -0.05R/tr ±0.03 on 6618: loses now, the interval is below 0
 - 2026-10-12 · **stc_cycle_reversal** · 3Y -0.007R/tr on 2643 (not above +0.02: no edge now), 10Y -470.0R (-0.06R/tr) on 8348: none overall
 - 2026-10-12 · **us_close_trend_long** · 3Y -0.064R/tr on 618 (not above +0.02: no edge now), 10Y -268.0R (-0.13R/tr) on 2102: none overall
+- 2026-10-12 · **atr_daily_range_reversion** · 3Y -0.09R/tr ±0.02 on 5952: loses now, the interval is below 0
+- 2026-10-12 · **ibs_reversion** · 3Y -0.04R/tr ±0.00 on 5897: loses now, the interval is below 0
