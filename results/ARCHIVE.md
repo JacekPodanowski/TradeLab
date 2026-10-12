@@ -3,7 +3,7 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- strategy **ger40_daily_sma_adx_long**: 5Y -0.082R/tr on 145 (not above +0.02: no edge now), 10Y -45.6R (-0.15R/tr) on 311: none overall
+- nothing
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-12 · **xngusd_eia_pre_range_break** · 3Y -0.61R/tr ±0.09 on 262: loses now, the interval is below 0

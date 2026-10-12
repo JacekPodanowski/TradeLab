@@ -2,15 +2,15 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** running `xagusd-silver-h4-d1-trend-rules` since 2026-10-12T11:22:12Z
+**Agent:** running `gold-d1-turtle-and-channel-exits-numbers` since 2026-10-12T11:49:54Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
 | topic | state |
 |---|---|
 | `ger40-dax-intraday-long-trend-variants` | result in research/inbox/free/ger40-dax-intraday-long-trend-variants.md (2026-10-12) · 11 searches of about 10 |
-| `xagusd-silver-h4-d1-trend-rules` | running |
-| `gold-d1-turtle-and-channel-exits-numbers` | queued |
+| `xagusd-silver-h4-d1-trend-rules` | queued (retry 1) |
+| `gold-d1-turtle-and-channel-exits-numbers` | running |
 | `sol-eth-h4-d1-rules-with-fees` | queued |
 | `index-overnight-and-trend-hold-rules` | queued |
 | `explore-20261012-0204` | result in research/inbox/free/explore-20261012-0204.md (2026-10-12) · 16 searches of about 15 |

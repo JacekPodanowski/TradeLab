@@ -2,7 +2,23 @@
 
 The evolver's climb (T-69, docs/EVOLUTION.md §4): from a family's best version, every round tries each tune param one step down and up and each optional filter on or off on **train**, keeps the steps better than the current best (total and R a trade higher, 80-125% of its trades, the gain >= 1 standard error, >= 60% of the years), combines them, and the round's best is evolution e<k>. **Check** (the last 36 months before the holdout) is read once, after the chain: the pick is the latest evolution at least the base's total and R a trade there, on >= 100 trades. Hints = how far the round's starting trades went (MFE, from the backtest's own record): the why of a change, never its judge.
 
-**Now:** C-0192 ger40_four_ema_long@v1 (10Y +0.4R on 2910), stage variants, e0 after 1 round(s); each round's numbers below once it ends.
+## ger40_ma_stack_rsi_engulf_long: C-0193 from ger40_ma_stack_rsi_engulf_long@v1 · 2026-10-12 · **nothing**
+
+no evolution: no step better on train, at full and half steps. Qualified by 3Y +18.0R on 182, 5Y +25.0R on 285; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 55 backtests (0 from backfill cells), 0.04 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | - | -19.7R (-0.056R/tr, 355, score -1.12) | - | 21 | 0 | losers at +1R first 4%, winners' MFE 1.12R, TP 33%, stops back +1R 21% | no |
+| 2 (½ step) | e1 | - | -19.7R (-0.056R/tr, 355, score -1.12) | - | 6 | 0 | losers at +1R first 4%, winners' MFE 1.12R, TP 33%, stops back +1R 21% | no |
+
+## ger40_four_ema_long: C-0192 from ger40_four_ema_long@v1 · 2026-10-12 · **nothing**
+
+no evolution: no step better on train, at full and half steps. Qualified by 10Y +0.4R on 2910; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 107 backtests (2 from backfill cells), 0.09 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | - | -0.1R (-0.000R/tr, 1868, score -0.32) | - | 21 | 0 | losers at +1R first 0%, winners' MFE 0.01R, TP 35% | no |
+| 2 (½ step) | e1 | - | -0.1R (-0.000R/tr, 1868, score -0.32) | - | 6 | 0 | losers at +1R first 0%, winners' MFE 0.01R, TP 35% | no |
 
 ## ger40_late_lunch_long: C-0191 from ger40_late_lunch_long@v1 · 2026-10-12 · **nothing**
 

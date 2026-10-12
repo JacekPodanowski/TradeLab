@@ -2,7 +2,7 @@
 
 What the Lab produced since the Manager's and the Inventor's last run, then the decisions left for each. Read this first, open a report only for a line that needs it (MANAGER.md 0, INVENTOR.md 0). Written by lab-sync; numbers are the analyzer's.
 
-Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only (at the measured speed).
+Research queue: empty: the cores are free.
 
 ## Manager: since its last run (2026-10-12 11:09, f706a9d)
 - backfill: 4 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
@@ -10,15 +10,17 @@ Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only 
   - ger40_four_ema_long@v1 (new): 3Y +0.00R/tr ±0.00 on 1042 · 5Y +0.00R/tr ±0.00 on 1734 · 10Y +0.00R/tr ±0.00 on 2910
   - ger40_ma_stack_rsi_engulf_long@v1 (new): 3Y +0.10R/tr ±0.12 on 182 · 5Y +0.09R/tr ±0.09 on 285 · 10Y -0.00R/tr ±0.07 on 537
   - … 1 more
-- evolver: 1 search(es) → results/EVOLVER.md: 1 kept, 0 refused, 0 error(s)
+- job answers: 4 new → results/jobs/<name>.md: auto-placebo-ger40_four_ema_long-v1, auto-placebo-ger40_late_lunch_long-v1, auto-stress-ger40_four_ema_long-v1 …
+- evolver: 3 search(es) → results/EVOLVER.md: 3 kept, 0 refused, 0 error(s)
+  - ger40_four_ema_long: nothing (no evolution: no step better on train, at full and half steps)
   - ger40_late_lunch_long: nothing (no evolution: no step better on train, at full and half steps)
 - drafts from the free agents → research/intake.jsonl: 1 archived, 4 imported
 - archived: 1 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-12 · **ger40_daily_sma_adx_long** · 5Y -0.082R/tr on 145 (not above +0.02: no edge now), 10Y -45.6R (-0.15R/tr) on 311: 
-- nothing new: formation verdicts, job answers, version switches, strategies from formations
+- nothing new: formation verdicts, version switches, strategies from formations
 
 Decisions left for the Manager:
-- survivors to check: bb_rsi_mean_reversion_h4@v1 (both tests answered); bb_rsi_mean_reversion_h4@v2 (both tests answered); ger40_four_ema_long@v1 (tests: none yet) … (23 in all) → results/BACKFILL.md, results/jobs/
+- survivors to check: bb_rsi_mean_reversion_h4@v1 (both tests answered); bb_rsi_mean_reversion_h4@v2 (both tests answered); ger40_four_ema_long@v1 (both tests answered) … (23 in all) → results/BACKFILL.md, results/jobs/
 - harvested drafts that survived (review against the item's Rules, MANAGER.md task 4): xauusd_h4_donchian, xauusd_h4_breakout_ema, golden_master, bb_rsi_mean_reversion_h4, ger40_h1_dual_ma_long_trend …
 - 'looks broken' items: 3 → results/ARCHIVE.md: strategy xagusd_h1_ema_cross: v1: 16 trades over 10Y (under 100): unte; strategy xrp_d1_adx_directional: v1: 59 trades over 10Y (under 100): u; strategy xrp_d1_bb_breakout: v1: 60 trades over 10Y (under 100): untes
 - with the Inventor (7 days): btc_asian_sweep_reclaim, ema200_adx_gold_cross, fx_ema_cross_daily_trend, ger40_four_ema_long, ger40_ma_stack_rsi_engulf_long …
@@ -34,8 +36,8 @@ Decisions left for the Manager:
   - disc_nas100_h1_252699_up06: needs_more_data (edge +0.15 R (q 0.008), +0.05R/trade, CI spans 0)
   - outside_day_reversal: needs_more_data (EvidenceError: decide.climb_better: unknown method 'climb_score' (known: any, bh, bootstra)
   - … 2 more
-- job answers: 12 new → results/jobs/<name>.md: auto-placebo-bb_rsi_mean_reversion_h4-v2, auto-placebo-ger40_h1_dual_ma_long_trend-v1, auto-placebo-golden_master-v4 …
-- evolver: 14 search(es) → results/EVOLVER.md: 14 kept, 0 refused, 0 error(s)
+- job answers: 16 new → results/jobs/<name>.md: auto-placebo-bb_rsi_mean_reversion_h4-v2, auto-placebo-ger40_four_ema_long-v1, auto-placebo-ger40_h1_dual_ma_long_trend-v1 …
+- evolver: 16 search(es) → results/EVOLVER.md: 16 kept, 0 refused, 0 error(s)
   - bb_rsi_mean_reversion_h4: nothing (no evolution: no step better on train, at full and half steps)
   - chandelier_exit_trend: nothing (no evolution: no step better on train, at full and half steps)
 - drafts from the free agents → research/intake.jsonl: 28 archived, 44 imported, 4 invalid
