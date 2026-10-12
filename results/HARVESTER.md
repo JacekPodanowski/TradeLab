@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** running `explore-20261012-1511` since 2026-10-12T15:11:57Z
+**Agent:** idle
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -17,7 +17,7 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `explore-20261012-1423` | result in research/inbox/free/explore-20261012-1423.md (2026-10-12) · 17 searches of about 15 |
 | `explore-20261012-1441` | result in research/inbox/free/explore-20261012-1441.md (2026-10-12) · 24 searches of about 15 |
 | `explore-20261012-1458` | result in research/inbox/free/explore-20261012-1458.md (2026-10-12) · 26 searches of about 15 |
-| `explore-20261012-1511` | running |
+| `explore-20261012-1511` | result in research/inbox/free/explore-20261012-1511.md (2026-10-12) · 0 searches of about 15 |
 
 ## Imports
 
@@ -25,6 +25,8 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-10-12 | `strategies/xauusd_liquidity_sweep/v1.tsf.yaml` | explore-20261012-1511#2 | testing |
+| 2026-10-12 | `strategies/xauusd_ema_scalping/v1.tsf.yaml` | explore-20261012-1511#1 | testing |
 | 2026-10-12 | `overnight_extreme_fade` | explore-20261012-1458#1 | archived: 3Y -0.09R/tr ±0.06 on 1129: loses now, the interval is below 0 |
 | 2026-10-12 | `dax_oversold_intraday` | explore-20261012-1441#1 | invalid: dry run: never fires: true on 0 of 5736 GER40 H1 bars in the last year (a condit |
 | 2026-10-12 | `atr_daily_range_reversion` | explore-20261012-1423#2 | archived: 3Y -0.09R/tr ±0.02 on 5952: loses now, the interval is below 0 |
@@ -43,5 +45,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-12 | `strategies/xauusd_quiet_donchian/v1.tsf.yaml` | gold-d1-turtle-and-channel-exits-numbers#1 | testing |
 | 2026-10-12 | `strategies/ichimoku_silver_h1/v1.tsf.yaml` | xagusd-silver-h4-d1-trend-rules#1 | testing |
 | 2026-10-12 | `strategies/ger40_ma_stack_rsi_engulf_long/v1.tsf.yaml` | ger40-dax-intraday-long-trend-variants#4 | testing |
-| 2026-10-12 | `ger40_daily_sma_adx_long` | ger40-dax-intraday-long-trend-variants#3 | archived: 5Y -0.082R/tr on 145 (not above +0.02: no edge now), 10Y -45.6R (-0.15R/tr) on 3 |
-| 2026-10-12 | `strategies/ger40_late_lunch_long/v1.tsf.yaml` | ger40-dax-intraday-long-trend-variants#2 | testing |

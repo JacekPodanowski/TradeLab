@@ -51,6 +51,8 @@ families:
   xtiusd_below_ma20_reversion: {enabled: false}   # harvested explore-20261012-1215#3 2026-10-12
   keltner_breakout: {enabled: false}   # harvested explore-20261012-1233#1 2026-10-12
   lw_vol_breakout_f: {enabled: false}   # from formation lw_vol_breakout 2026-10-12
+  xauusd_ema_scalping: {enabled: false}   # harvested explore-20261012-1511#1 2026-10-12
+  xauusd_liquidity_sweep: {enabled: false}   # harvested explore-20261012-1511#2 2026-10-12
 
 # Example of later entries written by the Manager:
 #  london_breakout: {enabled: true, pin: [v3], prune: [v2, v5], note: "v3 best E after costs"}

@@ -1,0 +1,83 @@
+# Harvested from explore-20261012-1511#1 by the free research agents (2026-10-12); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: xauusd_ema_scalping
+  version: 1
+  name: XAUUSD EMA Scalping
+  author: webharvester
+  created: '2026-10-12'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD. EMA alignment on M1. Source: guzzuga/xauusd-scalper (public repo), https://github.com/guzzuga/xauusd-scalper
+
+    '
+  tags:
+  - scalping
+  - ema
+  - xauusd
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261012-1511#1
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - M1
+  context_timeframes: []
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 4h
+params:
+  atr_mult_sl: 1.5
+indicators:
+  ema25:
+    fn: ema
+    length: 25
+  ema50:
+    fn: ema
+    length: 50
+  ema100:
+    fn: ema
+    length: 100
+  ema200:
+    fn: ema
+    length: 200
+  atr:
+    fn: atr
+    length: 14
+open:
+  long:
+    trigger: ema25 > ema50 and ema50 > ema100 and ema100 > ema200
+    order:
+      type: market
+  short:
+    trigger: ema25 < ema50 and ema50 < ema100 and ema100 < ema200
+    order:
+      type: market
+  max_per_day: 2
+  one_position: true
+close:
+  stop_loss:
+    atr: $atr_mult_sl
+evolution:
+  tune:
+    atr_mult_sl:
+      role: stop
+      min: 1.2
+      max: 1.8
+      step: 0.1
+risk:
+  size: default
