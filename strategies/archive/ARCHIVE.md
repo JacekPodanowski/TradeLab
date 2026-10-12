@@ -80,3 +80,5 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-12 · **atr_daily_range_reversion** · 3Y -0.09R/tr ±0.02 on 5952: loses now, the interval is below 0
 - 2026-10-12 · **ibs_reversion** · 3Y -0.04R/tr ±0.00 on 5897: loses now, the interval is below 0
 - 2026-10-12 · **overnight_extreme_fade** · 3Y -0.09R/tr ±0.06 on 1129: loses now, the interval is below 0
+- 2026-10-12 · **xauusd_ema_scalping** · 3Y -0.29R/tr ±0.14 on 1552: loses now, the interval is below 0
+- 2026-10-12 · **xauusd_liquidity_sweep** · 3Y -0.51R/tr ±0.05 on 1555: loses now, the interval is below 0

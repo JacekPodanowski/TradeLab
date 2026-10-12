@@ -3,12 +3,15 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- nothing
+- strategy **xauusd_ema_scalping**: 3Y -0.29R/tr ±0.14 on 1552: loses now, the interval is below 0
+- strategy **xauusd_liquidity_sweep**: 3Y -0.51R/tr ±0.05 on 1555: loses now, the interval is below 0
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-12 · **xngusd_eia_pre_range_break** · 3Y -0.61R/tr ±0.09 on 262: loses now, the interval is below 0
 - strategy: 2026-10-12 · **xauusd_rsi_momentum_f** · 3Y +0.012R/tr on 340 (not above +0.02: no edge now), 10Y -33.4R (-0.03R/tr) on 1009: none overall
 - strategy: 2026-10-12 · **xauusd_london_open_break** · 3Y -0.094R/tr on 485 (not above +0.02: no edge now), 10Y -106.2R (-0.09R/tr) on 1129: none overall
+- strategy: 2026-10-12 · **xauusd_liquidity_sweep** · 3Y -0.51R/tr ±0.05 on 1555: loses now, the interval is below 0
+- strategy: 2026-10-12 · **xauusd_ema_scalping** · 3Y -0.29R/tr ±0.14 on 1552: loses now, the interval is below 0
 - strategy: 2026-10-12 · **us_close_trend_long** · 3Y -0.064R/tr on 618 (not above +0.02: no edge now), 10Y -268.0R (-0.13R/tr) on 2102: none overall
 - strategy: 2026-10-12 · **stc_cycle_reversal** · 3Y -0.007R/tr on 2643 (not above +0.02: no edge now), 10Y -470.0R (-0.06R/tr) on 8348: none overall
 - strategy: 2026-10-12 · **square_it_off** · 3Y -0.08R/tr ±0.05 on 1517: loses now, the interval is below 0
