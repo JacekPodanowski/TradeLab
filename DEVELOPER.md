@@ -16,8 +16,8 @@ strategies, and it must never make our results look better than they are.
 
 **How you run:** a claude.ai routine ("TradeLab Developer", Opus, effort medium) **at 02:00 UTC** (04:00 Polish time), on the nights the
 owner switches it on ([control/agents.yaml](control/agents.yaml)). The Inventor ([INVENTOR.md](INVENTOR.md), 00:00
-and 17:00) marks and ranks the tasks; the Keeper ([KEEPER.md](KEEPER.md), 08:00) checks the Lab after your push
-and the Manager ([MANAGER.md](MANAGER.md), 23:00) finds your work on `main`. [CLAUDE.md](CLAUDE.md) is your manual: its "Never" list and "Your options" table are hard limits.
+and 12:00 UTC) marks and ranks the tasks; the Keeper ([KEEPER.md](KEEPER.md), 10:00 UTC) checks the Lab after your push
+and the Manager ([MANAGER.md](MANAGER.md), 11:00 and 23:00 UTC) finds your work on `main`. [CLAUDE.md](CLAUDE.md) is your manual: its "Never" list and "Your options" table are hard limits.
 
 ## 1 · Start and take the task
 

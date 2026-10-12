@@ -30,6 +30,7 @@ Every improvement that worked is in knowledge/compendium.md → Improvements tha
 
 ## Last runs
 
+- Keeper (Haiku 5.5) · 2026-10-12 10:16 UTC · Lab ok (doctor's 2 fails at 10:09 = the snapshot's publish lag; trader_status and git_status answers clean: Trader TRADING, checkout = main, no lock) · no Haiku task run (Haiku 1 holds only a Sonnet task, T-135), topics 5 waiting (no top-up), the candidates' test passed by 3 (For you), the routine hours fixed in KEEPER, the four prompts, INVENTOR, DEVELOPER, GITHUB, DOCKER; AI_TEAM left as T-137 (Haiku 1).
 - Manager (Sonnet 5.5) · 2026-10-12 00:15 UTC · Lab ok (restarts are planned code exits; lab commit 22:54, Trader healthy) · cleared the inbox (13 files, all drafts checked: 8 already archived by the Lab, bb_rsi/gold_pullback/nas100_macd under test), archived 3 untestable seasonal calendar longs, 5 new topics; **xauusd_h4_donchian@v5 passes placebo + stress: For you task**; no tools run (venv install stalled), so knowledge check and doctor not run.
 - Inventor (Opus 5.5) · 2026-10-11 21:30 UTC · Lab queue empty · **the significant step: a tool that was wrong, fixed (direction 1,
   CLAUDE.md task G)**: `close:` keys the engine never read (`breakeven`, `exit`, `target`) ran 12 strategies without their exits; validate
@@ -62,6 +63,9 @@ strategy, code to build), at most 3 lines each; the Inventor removes what it too
 ## For the Manager
 
 Handoffs from the Inventor (a Manager task it saw undone), at most 3 lines each; the Manager removes what it did.
+- 2026-10-12 · (Keeper) **Inbox at 13 `explore-*` files** (the Lab stops idle research at 12): clear them. Three versions pass the candidate rule (For you: "Switch three untraded versions on for the demo?"); xauusd_d1_regime_pullback fails at 10Y (placebo p 0.084).
+- 2026-10-12 · (Keeper) **outside_day_reversal's verdict is stale**: `EvidenceError: unknown method 'climb_score'` came from a worker on older code (`climb_score` is registered on main, checked 10:16 UTC): re-test it on the current code (the Manager, through `status: untested`).
+- 2026-10-12 · (Keeper) **Haiku 1 holds T-135, a Sonnet task**: the Keeper runs no Haiku task from it; a Sonnet session takes it. PLAN.md is 226 lines (limit 200): a dead item to Done.
 
 
 ## For the Developer
@@ -110,8 +114,8 @@ marked `works:`. A family still being worked on has `# iterating: <why>` on its 
 
 ## Waiting for the Lab
 
-- The 9 new symbols' M1 history (US500, GER40, XAGUSD done; AUDUSD, USDCAD, ETHUSD, XRPUSD, SOLUSD, XMRUSD) →
-  then the held backfill cells and the widened formations (`*_wide`) on every symbol, by themselves.
+- The held backfill cells and the widened formations (`*_wide`) on the new symbols, by themselves (the seven new symbols'
+  M1 history arrived 2026-10-12: T-124).
 - xauusd_us_to_asia_continuation (XAUUSD, XAGUSD H1) → the Formationer's verdict.
 - The evolver's climb (T-69, replaced the search 2026-10-09) → results/EVOLUTIONS.md, results/EVOLVER.md.
 

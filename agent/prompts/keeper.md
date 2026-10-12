@@ -1,7 +1,7 @@
 # The Keeper's routine prompt
 
 The prompt of the claude.ai routine "TradeLab Keeper" (docs/GITHUB.md §4): this repository, **Haiku 5.5** (owner,
-2026-10-11), at **08:00 and 16:00 UTC** (10:00 and 18:00 Polish time) (cron `0 8,16 * * *`). The role itself lives in
+2026-10-11), at **10:00 and 22:00 UTC** (12:00 and 00:00 Polish time) (cron `0 10,22 * * *`; owner, 2026-10-12). The role itself lives in
 the repo: KEEPER.md, so changing it never needs the routine's settings touched.
 
 ---
