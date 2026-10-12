@@ -17,7 +17,10 @@ Research queue: empty: the cores are free.
 - drafts from the free agents → research/intake.jsonl: 1 archived, 4 imported
 - archived: 1 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-12 · **ger40_daily_sma_adx_long** · 5Y -0.082R/tr on 145 (not above +0.02: no edge now), 10Y -45.6R (-0.15R/tr) on 311: 
-- nothing new: formation verdicts, version switches, strategies from formations
+- version switches and improvements → control/portfolio.yaml, knowledge/worked.md: 3
+  - worked.md entry index_orb v2 over v1 · 2026-10-09
+  - worked.md entry supertrend_ema200_trend v2 over v1 · 2026-10-07
+- nothing new: formation verdicts, strategies from formations
 
 Decisions left for the Manager:
 - survivors to check: bb_rsi_mean_reversion_h4@v1 (both tests answered); bb_rsi_mean_reversion_h4@v2 (both tests answered); ger40_four_ema_long@v1 (both tests answered) … (23 in all) → results/BACKFILL.md, results/jobs/
@@ -45,8 +48,10 @@ Decisions left for the Manager:
   - 2026-10-11 · **smash_day_reversal** · 3Y -0.21R/tr ±0.05 on 3045: loses now, the interval is below 0
   - 2026-10-11 · **xauusd_power_of_3** · 3Y -0.007R/tr on 362 (not above +0.02: no edge now), 10Y -53.8R (-0.05R/tr) on 1136: none o
   - … 40 more
+- version switches and improvements → control/portfolio.yaml, knowledge/worked.md: 3
+  - worked.md entry index_orb v2 over v1 · 2026-10-09
+  - worked.md entry supertrend_ema200_trend v2 over v1 · 2026-10-07
 - strategies made from formations: disc_nas100_h1_252699_up06_f → strategies/
-- nothing new: version switches
 
 Decisions left for the Inventor:
 - with the Inventor (7 days): btc_asian_sweep_reclaim, ema200_adx_gold_cross, fx_ema_cross_daily_trend, ger40_four_ema_long, ger40_ma_stack_rsi_engulf_long …
