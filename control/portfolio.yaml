@@ -41,6 +41,7 @@ families:
   xtiusd_monday_short: {enabled: false}   # harvested explore-20261012-0204#3 2026-10-12
   index_trend_hold: {enabled: false}   # harvested explore-20261012-0242#1 2026-10-12
   gold_day_session_trend: {enabled: false}   # harvested explore-20261012-0242#2 2026-10-12
+  asian_session_fakeout: {enabled: false}   # harvested explore-20261012-0304 2026-10-12
 
 # Example of later entries written by the Manager:
 #  london_breakout: {enabled: true, pin: [v3], prune: [v2, v5], note: "v3 best E after costs"}

@@ -1,0 +1,121 @@
+# Harvested from explore-20261012-0304 by the free research agents (2026-10-12); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: asian_session_fakeout
+  version: 1
+  name: Asian Session Range Fakeout Reversion
+  author: webharvester
+  created: '2026-10-12'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: EURUSD, GBPUSD, USDJPY, AUDUSD, USDCAD, NZDUSD. On M5, trade re-entry into a prior range
+    after false breakout. Uses session_range conceptually. After London open (>=07:00), if previous close broke above range
+    high and current close inside, go short; if broke below range low and current close inside, go long. Stop beyond extreme,
+    TP 1.5x risk.
+
+    '
+  tags:
+  - range
+  - breakout
+  - fakeout
+  - reversal
+  - asian
+  - london
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261012-0304
+market:
+  symbols:
+  - EURUSD
+  - GBPUSD
+  - USDJPY
+  - AUDUSD
+  - USDCAD
+  - NZDUSD
+  timeframes:
+  - M5
+  - H1
+  context_timeframes:
+  - H4
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 07:00
+    - '12:00'
+  flatten:
+    before_weekend: false
+  max_hold: 6h
+params:
+  min_range_pips: 10
+  max_range_pips: 60
+  sl_pips: 10
+  tp_mult: 1.5
+  tp_pips: 15
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  srange:
+    fn: session_range
+    start: 00:00
+    end: 08:00
+filters:
+- name: london_window
+  when: time_in("07:00", "12:00")
+- name: range_ok
+  when: between(srange.size, pips($min_range_pips), pips($max_range_pips))
+open:
+  long:
+    trigger: close[1] < srange.low and close > srange.low and close < srange.high and time_in("07:00","12:00")
+    order:
+      type: market
+  short:
+    trigger: close[1] > srange.high and close < srange.high and close > srange.low and time_in("07:00","12:00")
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    pips: $sl_pips
+  take_profit:
+    pips: $tp_pips
+  time_exit_bars: 72
+evolution:
+  tune:
+    sl_pips:
+      role: stop
+      min: 6
+      max: 12
+      step: 1
+    tp_pips:
+      role: exit
+      min: 9
+      max: 18
+      step: 1
+    tp_mult:
+      role: exit
+      min: 1.0
+      max: 2.0
+      step: 0.1
+    min_range_pips:
+      role: filter
+      min: 5
+      max: 15
+      step: 1
+    max_range_pips:
+      role: filter
+      min: 40
+      max: 80
+      step: 5
+risk:
+  size: default
