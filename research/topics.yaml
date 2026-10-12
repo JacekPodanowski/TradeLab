@@ -13,19 +13,19 @@
 # GitHub repos first (owner, 2026-10-05): repos with code and published results are the top source.
 
 topics:
-  # Manager 2026-10-12: the five reviewed topics removed; new gaps: crypto H4 trend beyond BTC, GER40 and silver, DAX/FX session rules, slow gold filters, exits for trend families
-  - id: crypto-eth-sol-xrp-h4-d1-published-rules
-    topic: "Published rules for ETHUSD, SOLUSD, XRPUSD on H4 and D1 (trend, breakout, volatility regime) with a backtest after fees: entry, stop, target, trade count, years (2018+). Prefer GitHub repos and TradingView scripts with a results table. Skip anything on BTC only and anything needing funding rates or order-book data."
+  # Manager 2026-10-12 13:00: the five reviewed topics removed; new gaps: GER40 variants of the proven dual-MA long trend, silver trend, D1 gold exits, crypto H4 on SOL/ETH with real fees, index overnight/trend-hold rules
+  - id: ger40-dax-intraday-long-trend-variants
+    topic: "Published variants of the DAX/GER40 long-only trend rule (close above a long SMA and a short SMA, fixed point stop and target, one trade a day near the cash close): other MA lengths, stop/target ratios, session windows, with a backtest including commission. Exact rules and trade counts. Skip opening-range and London breakouts."
     searches: 10
-  - id: ger40-xagusd-h1-h4-published-rules
-    topic: "TradingView, MQL5 and ProRealCode strategies for GER40 (DAX) and XAGUSD on H1 to H4 (not opening-range breakouts, not London breakouts) with exact rules and a tester result after costs: entry, stop, target, trade count, years."
+  - id: xagusd-silver-h4-d1-trend-rules
+    topic: "Silver (XAGUSD) trend and breakout rules on H4 and D1 with exact entry, stop, target and a tester result after costs (trade count, years 2016+). Prefer GitHub repos and ProRealCode, MQL5 or TradingView scripts. Skip the Asian-session and London momentum rules that already failed."
     searches: 10
-  - id: trend-exit-and-stop-research-for-breakouts
-    topic: "Research on exits for Donchian and EMA trend-breakout systems on gold and crypto: ATR trailing versus channel exit versus time stop versus break-even, with out-of-sample numbers (R per trade, profit factor, trade count). Which exit raised total R over 10 years and why. Papers, repos and published backtests with exact parameters."
+  - id: gold-d1-turtle-and-channel-exits-numbers
+    topic: "Daily gold Donchian/Turtle systems: published out-of-sample numbers for 20/55-day channel entries with 10/20-day channel exits versus ATR stops and fixed targets; R per trade, profit factor, trade count and years. Exact parameters only."
     searches: 10
-  - id: gold-regime-filters-d1-published
-    topic: "Regime filters that raised the total profit of long-gold trend systems (D1 EMA/SMA slope, ADX, volatility percentile, real-yield or dollar proxies computable from prices) with published out-of-sample numbers and the number of trades kept. Exact rules only; no filter that needs data other than OHLC of our 16 symbols."
+  - id: sol-eth-h4-d1-rules-with-fees
+    topic: "SOLUSD and ETHUSD H4 and D1 long/short rules with published results after fees and slippage (not funding): trade count over 3+ years, exact entry and exit. Prefer repos with a results table. Skip plain Donchian and MACD+ADX longs (already rejected)."
     searches: 10
-  - id: fx-majors-h4-d1-trend-and-reversal-rules
-    topic: "EURUSD, GBPUSD, USDJPY, AUDUSD, USDCAD H4 and D1 strategies (trend following, breakout, pullback in trend, session-time rules) with a 10-year backtest after spread and commission: entry, stop, target, trade count. Skip carry, news trading and anything already in failed lines such as London breakout and Supertrend crossovers."
+  - id: index-overnight-and-trend-hold-rules
+    topic: "NAS100, US500, GER40 rules that hold overnight or for several days (trend-hold above a daily EMA, weekday effects, volatility-regime gating) with published results after financing and costs; exact rules and trade counts over 5+ years."
     searches: 10

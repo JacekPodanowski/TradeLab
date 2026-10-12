@@ -1,7 +1,7 @@
 ---
-at: 2026-10-12 00:15 UTC
+at: 2026-10-12 11:30 UTC
 lab: ok
-by: Manager (Sonnet 5.5)
+by: Manager
 ---
-# xauusd_h4_donchian v5 passed its placebo and stress tests
-**v5 earns +0.15R a trade on 301 trades over 10Y (+0.27R on 160 over 5Y, +0.50R on 105 over 3Y)**, every interval above 0, direction placebo p 0.002 and the 3x slippage 10Y still +0.14R, so it waits for your demo decision; the timing placebo (p 0.056) says part of it is gold's drift above the EMA 200. **13 inbox files were cleaned**: the Lab had already archived 8 of their drafts as losing after costs, 3 stay under test. **3 calendar longs (Halloween, Santa Claus, January metals) were archived**: about one trade a year each, they can never reach 100 trades. 5 new research topics wait.
+# ger40_h1_dual_ma_long_trend survived every test and waits for the owner
+**ger40_h1_dual_ma_long_trend@v1** (long GER40 above SMA 185 and 16) earns **+0.11R a trade on 950 trades over 10Y** (3Y +0.26 on 283), beats its direction and timing placebos (p 0.001 / 0.002) and stays positive at 3x slippage, so it is a **demo candidate** in For you. **18 inbox files were cleaned**; most imported drafts were already archived by the Lab for losing, the rest stay under test. Three drafts never fired (sr_levels misuse) and were dropped, and 5 new topics were queued. The Lab and the Trader are healthy (the doctor's four fails are publishing lag).

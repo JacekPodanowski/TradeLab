@@ -30,6 +30,7 @@ Every improvement that worked is in knowledge/compendium.md → Improvements tha
 
 ## Last runs
 
+- Manager (Sonnet 5.5) · 2026-10-12 11:30 UTC · Lab ok (doctor's 4 fails are lag: Trader TRADING, heartbeat 7 s, positions 0; BROKER_LOST last 10-11 19:31) · cleared the inbox (18 files, drafts checked, most already archived by the Lab), ger40_h1_dual_ma_long_trend@v1 survived all tests -> For you, 5 new topics; 3 invalid drafts (never fire: sr_levels misuse) dropped, not rewritten.
 - Manager (Sonnet 5.5) · 2026-10-12 00:15 UTC · Lab ok (restarts are planned code exits; lab commit 22:54, Trader healthy) · cleared the inbox (13 files, all drafts checked: 8 already archived by the Lab, bb_rsi/gold_pullback/nas100_macd under test), archived 3 untestable seasonal calendar longs, 5 new topics; **xauusd_h4_donchian@v5 passes placebo + stress: For you task**; no tools run (venv install stalled), so knowledge check and doctor not run.
 - Inventor (Opus 5.5) · 2026-10-11 21:30 UTC · Lab queue empty · **the significant step: a tool that was wrong, fixed (direction 1,
   CLAUDE.md task G)**: `close:` keys the engine never read (`breakeven`, `exit`, `target`) ran 12 strategies without their exits; validate
