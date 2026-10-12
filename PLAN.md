@@ -68,8 +68,8 @@ Handoffs from the Inventor (a Manager task it saw undone), at most 3 lines each;
 The toughest builds, marked by the Inventor (INVENTOR.md task 4), toughest and most valuable first; one line each
 pointing to its task, with why it matters. The Developer (DEVELOPER.md) takes the top one that isn't blocked.
 
-- **Direction 8 part 1, the formation-discovery scan**: shapes nobody published are exactly the Inventor's edge;
-  owner-approved (I-021).
+- **Direction 8 part 2, the discovered candidates as formations** (T-130): part 1's scan is built; its candidates
+  need a shape detector and their files before the Formationer can test them (I-021).
 - (Developer) **The meta-label model in a strategy** (T-79 part 2): once job metalabel-winners says `helps`, the
   Trader and the backtester need the same features and the frozen trained trees as a filter: build it only then.
 
@@ -153,6 +153,15 @@ go on top; the owner's (`for: owner`) are saved in TODO.md → For you.
      take the normalised N-bar price paths that come before a large move, cluster them with a fixed seed and a
      written rule, count each candidate. **Every candidate scanned goes into `data/formations/tests.jsonl` before
      any test** (the multiple-testing total). Done: the scan runs on one symbol and its count is in the ledger.
+     · 2026-10-12: **built** (T-129, Opus 3 session (Opus 5.5)): `formations/discover.py`, run by the knowledge lane
+     for each scan in `control/discover.yaml` (NAS100 H1); each candidate is a trial in the ledger's pool
+     `formations` (p = 1 until tested; the old tests.jsonl rows are in that pool too). A trial run on the PC's copy of
+     the bars (2016-04 → 2026-04): 3,669 events, 14 candidates (7 up, 7 down), the same clusters and no new trial on
+     a second run. First look (in-sample, not a test): the shapes are trend and range shapes (flat, a drift of 1–5 ATR
+     up or down), much the same before up and down moves; the move after them averages about 0 ATR (−0.05 to +0.18),
+     while a large move follows 1.0–1.6× as often as on any bar. They tell **that** a big move may come more than
+     **which way**: part 2 should judge each shape by both sides (a bracket or the inverse) before it files one. The
+     Lab's own run: results/formations/discover/nas100_h1_252699.md.
    - **Part 2, the candidates:** each cluster worth a look (enough events, a shape we can describe) gets a
      `formations/discovered/<id>.yaml` (`status: untested`, named and described) and an example chart in
      `results/charts/`. Done: `python -m tradelab.research.draftcheck` prints OK for each.

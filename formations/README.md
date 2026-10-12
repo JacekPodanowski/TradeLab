@@ -1,6 +1,6 @@
 # Formations
 
-Market formations we are researching: one file per formation, `formations/<id>.yaml`. The Researcher subagent proposes them, and the Manager decides which enter. The Formationer (a Python tool) tests them on the 10 years of history before the holdout, and the Researcher reviews its results ([docs/AI_TEAM.md](../docs/AI_TEAM.md#formationer-python-tool-formerly-the-patterner)). Candidates found by discovery go to `formations/discovered/`. Results: `results/formations/<id>.md`.
+Market formations we are researching: one file per formation, `formations/<id>.yaml`. The Researcher subagent proposes them, and the Manager decides which enter. The Formationer (a Python tool) tests them on the 10 years of history before the holdout, and the Researcher reviews its results ([docs/AI_TEAM.md](../docs/AI_TEAM.md#formationer-python-tool-formerly-the-patterner)). Candidates found by discovery go to `formations/discovered/`: the scan (`src/tradelab/formations/discover.py`, the scans listed in `control/discover.yaml`) clusters the price paths before large moves and counts every cluster in the multiple-testing total before any test (its table: `results/formations/discover/<scan>.md`); a candidate's file takes the candidate's id as its name. Results: `results/formations/<id>.md`.
 
 A formation is **detectable** (the same TSF expressions and indicators as strategies, [docs/STRATEGY_FORMAT.md](../docs/STRATEGY_FORMAT.md)) and makes a **claim** we can check.
 

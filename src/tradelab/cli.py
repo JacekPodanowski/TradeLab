@@ -750,6 +750,32 @@ def _research_candidates(args) -> int:
     return 0
 
 
+def _research_discover(args) -> int:
+    """The formation-discovery scans (formations/discover.py): each one's state; --run runs them in this process."""
+    from .formations import discover as dc
+    from .paths import data_dir, repo_root
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")      # the summary holds an arrow
+    root, data = repo_root(), data_dir()
+    scans = dc.scans(root)
+    if args.symbol or args.tf:
+        scans = [s for s in scans if (not args.symbol or s.symbol == args.symbol) and (not args.tf or s.tf == args.tf)]
+        if not scans and args.symbol and args.tf:
+            scans = [dc.Scan(args.symbol, args.tf)]
+    if not args.run:
+        for s in scans:
+            st = dc.state(data, s)
+            said = ("due" if st is None else f"error: {st['error']}" if st.get("error") else
+                    f"{st['at'][:10]}: {st['events']} events, {len(st['candidates'])} candidates")
+            print(f"{s.id}  {s.symbol} {s.tf}  {said}")
+        print("" if scans else "no scan in control/discover.yaml")
+        return 0
+    todo = scans if (args.symbol or args.tf) else dc.due(root, data)
+    for s in todo:
+        print(dc.summary(dc.run(root, data, s)))
+    print("" if todo else "no scan is due")
+    return 0
+
+
 def _research_since(args) -> int:
     from .paths import repo_root
     from .research import since
@@ -1315,6 +1341,11 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--write", action="store_true", help="write their missing placebo and cost-stress jobs now")
     p.add_argument("--switch", action="store_true", help="apply 'a better version replaces the older one' now (the Lab does it by itself)")
     p.set_defaults(fn=_research_candidates)
+    p = rs.add_parser("discover", help="the formation-discovery scans (control/discover.yaml): their state, or --run one now")
+    p.add_argument("--run", action="store_true", help="run the due scans (or --symbol/--tf) in this shell; the Lab runs them by itself")
+    p.add_argument("--symbol")
+    p.add_argument("--tf")
+    p.set_defaults(fn=_research_discover)
     p = rs.add_parser("since", help="results/SINCE.md: what changed since the Manager's and the Inventor's last run")
     p.add_argument("--write", action="store_true", help="write results/SINCE.md (the Lab does it every few minutes)")
     p.set_defaults(fn=_research_since)

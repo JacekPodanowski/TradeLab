@@ -414,6 +414,7 @@ class KnowledgePlanner(Planner):
         if datacheck.ready(self.data, now):
             tasks.append(Task(self.lane, "datacheck", "bar data check (weekly)", datacheck.step, (self.root, self.data),
                               kind="datacheck", exclusive=True))
+        tasks += self._discover(now)
         pending = jobs.pending(self.root, self.data)
         self.waiting_jobs = len(pending)
         st = jobs.load_state(self.data)
@@ -439,6 +440,19 @@ class KnowledgePlanner(Planner):
         self.tasks = [t for t in tasks if t.key not in self.inflight][:SHOWN]
         self.count([1.0] * sum(t.kind != "jobs" and t.key not in self.inflight for t in tasks) + weights)
         self.why_idle = None if self.tasks else "every research job is answered; the calibrator and the bar check aren't due"
+
+    def _discover(self, now: datetime) -> list[Task]:
+        """The formation-discovery scans due (control/discover.yaml; formations/discover.py): one task each, alone in
+        the lane (a scan reads ten years of M1 bars); a downloading symbol's scan waits."""
+        from ..formations import discover
+        try:
+            due = discover.due(self.root, self.data, now.date())
+        except OSError:
+            return []
+        return [Task(self.lane, f"discover|{s.id}", f"formation discovery scan {s.symbol} {s.tf}", discover.task,
+                     (str(self.root), str(self.data), s.symbol, s.tf, {k: getattr(s, k) for k in discover.PARAMS},
+                      now.isoformat()), kind="discover", exclusive=True, weight=10.0)
+                for s in due if f"discover|{s.id}" not in self.inflight and s.symbol not in self.downloading()]
 
     def _job(self, path: Path, now: datetime):
         from . import jobs

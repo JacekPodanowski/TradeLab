@@ -17,6 +17,7 @@ it picks it up within minutes (at once after a pull, at most 5 minutes later).
 | a strategy backtested on 1Y/3Y/5Y/10Y | `strategies/<family>/vN.tsf.yaml` (validated) + `control/portfolio.yaml` `{enabled: false}  # under test` | backtests | results/BACKFILL.md, results/data/backtests.csv |
 | a claim tested (an edge vs random bars, after costs) | `formations/<id>.yaml` with `status: untested` | formations | the file's `status`/`results`, results/formations/<id>.md |
 | a question answered (a filter, a sweep, a cost stress, a placebo) | `control/jobs/<id>.yaml` (RESEARCH.md → Research jobs) | knowledge | results/jobs/<id>.md |
+| unnamed shapes before large moves found (formation discovery) | a scan line in `control/discover.yaml` (AI_TEAM.md → Formationer) | knowledge | results/formations/discover/<scan>.md, each candidate counted in the ledger |
 | a better version of a family | nothing: the evolver's climb takes every family whose backfill earns it by itself | evolver | results/EVOLUTIONS.md, EVOLVER.md, a new `vN` file |
 
 - **Link the test to its knowledge rule**: `**Tested by:** job <id>` (or `formation <id>`, `strategy <family>`) in
@@ -56,7 +57,7 @@ stays usable:
 | 1 | **backtests** | the backfill grid: every strategy version × symbol × timeframe on 1Y / 3Y / 5Y / 10Y (results/BACKFILL.md) |
 | 2 | **formations** | the Formationer: formation tests, several side by side on free cores (results/formations/) |
 | 3 | **evolver** | the evolver's climb (better versions step by step), one backtest unit per task (results/EVOLUTIONS.md) |
-| 4 | **knowledge** | research jobs in `control/jobs/` (filters, placebos, cost stress, sweeps: tests of what we know), one run per task; the weekly evidence calibrator and bar data check |
+| 4 | **knowledge** | research jobs in `control/jobs/` (filters, placebos, cost stress, sweeps: tests of what we know), one run per task; the weekly evidence calibrator and bar data check; the formation-discovery scans (`control/discover.yaml`, one task each) |
 | 5, 6 | any lane | the task that has waited longest |
 
 - A free core takes **its own lane's next task**. Only when its lane has none does it help: it takes the task of
@@ -82,7 +83,7 @@ A planner builds its queue the same way every time, so what the card shows is th
 | backtests | `Backfill.queue`: a stopped cell first (it resumes), then priority rows ("Run next" on the Research page), then the shortest period first (1Y, 3Y, then 5Y/10Y once 3Y earns them), in the library's order; then the 5Y/10Y of the tracks 3Y didn't earn them, as `spare` tasks (free time: a core takes one only when no lane has other work) |
 | formations | `formations.run.queue` (several taken at once): a test interrupted mid-way, then the untested, then the ones whose verdict came from an older study (re-tests), then the wider-stop tests, last a test that errored on an earlier day |
 | evolver | the running chain's units of the current stage (a variant × track on train or check); between stages (and between chains) the planner decides itself: the daily lifecycle, the next stage once every unit is in, the next family to climb (10Y-positive first by 10Y total, then 3Y and 5Y-positive by 5Y total; docs/EVOLUTION.md §4). A family climbs once per base version and cost model. While 1Y/3Y backfill cells from an older cost model are left, it waits (`backfill.evolver_waits`) |
-| knowledge | the calibrator and the bar check when their week is due (short, first, so job runs never starve them), then every unanswered research job's runs (`control/jobs/*.yaml`, file order) |
+| knowledge | the calibrator and the bar check when their week is due (short, first, so job runs never starve them), then each formation-discovery scan not run yet (alone in the lane; a failed one again the next day), then every unanswered research job's runs (`control/jobs/*.yaml`, file order) |
 
 ### When a task can't run, fails or has nothing to do
 
