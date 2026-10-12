@@ -1,0 +1,125 @@
+# Harvested from gold-regime-filters-d1-published#1 by the free research agents (2026-10-11); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: volatility_regime_momentum
+  version: 1
+  name: Volatility-Regime Momentum (long-only, daily regime filter)
+  author: webharvester
+  created: '2026-10-11'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD, EURUSD, USDJPY, NAS100, US500, XTIUSD. Long-only momentum on the daily regime:
+    enter when the D1 20-bar price change divided by D1 ATR(14) exceeds 0.5, price is above the D1 SMA(200), and D1 ATR(14)
+    is at least 95% of its value 5 bars earlier (soft volatility expansion). Exit on a 10-day time stop, a +4 ATR target or
+    a -5 ATR catastrophic stop. Source: erhungn/volatility-regime-momentum (V7 Variant B; 378 trades 2020-2026, Sharpe 1.34,
+    PF 1.74; walk-forward OOS 2023+ Sharpe 1.63 vs train 0.91).
+
+    '
+  tags:
+  - trend
+  - momentum
+  - volatility
+  - regime
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: gold-regime-filters-d1-published#1
+market:
+  symbols:
+  - XAUUSD
+  - EURUSD
+  - USDJPY
+  - NAS100
+  - US500
+  - XTIUSD
+  timeframes:
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 14d
+params:
+  mom_period: 20
+  atr_len: 14
+  ma_len: 200
+  mom_threshold: 0.5
+  vol_mult: 0.95
+  vol_lag: 5
+  sl_atr: 5.0
+  tp_atr: 4.0
+  hold_bars: 60
+indicators:
+  cl_d1:
+    fn: sma
+    length: 1
+    tf: D1
+  atr:
+    fn: atr
+    length: $atr_len
+    tf: D1
+  ma:
+    fn: sma
+    length: $ma_len
+    tf: D1
+open:
+  long:
+    trigger: cl_d1 > ma and (cl_d1 - cl_d1[$mom_period]) / atr > $mom_threshold and atr > atr[$vol_lag] * $vol_mult
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    atr: $tp_atr
+  time_exit_bars: $hold_bars
+evolution:
+  tune:
+    mom_period:
+      role: entry
+      min: 10
+      max: 40
+      step: 5
+    mom_threshold:
+      role: entry
+      min: 0.3
+      max: 0.8
+      step: 0.1
+    vol_mult:
+      role: filter
+      min: 0.9
+      max: 1.0
+      step: 0.05
+    sl_atr:
+      role: stop
+      min: 3.0
+      max: 6.0
+      step: 1.0
+    tp_atr:
+      role: exit
+      choices:
+      - 3.0
+      - 4.0
+      - 6.0
+    hold_bars:
+      role: exit
+      choices:
+      - 30
+      - 60
+      - 90
+risk:
+  size: default

@@ -1,0 +1,111 @@
+# Harvested from trend-exit-and-stop-research-for-breakouts#1 by the free research agents (2026-10-11); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: chandelier_exit_trend
+  version: 1
+  name: EMA trend with Chandelier (highest-high ATR) exit
+  author: webharvester
+  created: '2026-10-11'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: BTCUSD, XAUUSD. Trend-following: enter on an EMA(fast) cross of EMA(slow); exit when the
+    close falls below the Chandelier line (highest high of the lookback minus mult x ATR), i.e. the high-anchored ATR trailing
+    exit, plus a wide ATR disaster stop. Source: stratbase.ai (BTC/USDT daily, 50/200 EMA cross, Chandelier exit 22/3.0 ->
+    PF 1.61 vs fixed 10% trail 1.28, fixed 5% trail 1.09, 2020-2024).
+
+    '
+  tags:
+  - trend
+  - exit
+  - chandelier
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: trend-exit-and-stop-research-for-breakouts#1
+market:
+  symbols:
+  - BTCUSD
+  - XAUUSD
+  timeframes:
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  - sat
+  - sun
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 90d
+params:
+  ema_fast: 50
+  ema_slow: 200
+  len: 22
+  mult: 3.0
+  sl_atr: 4.0
+indicators:
+  atr:
+    fn: atr
+    length: $len
+  ema_fast:
+    fn: ema
+    length: $ema_fast
+  ema_slow:
+    fn: ema
+    length: $ema_slow
+  dcce:
+    fn: donchian
+    length: $len
+open:
+  long:
+    trigger: cross_above(ema_fast, ema_slow)
+    order:
+      type: market
+  short:
+    trigger: cross_below(ema_fast, ema_slow)
+    order:
+      type: market
+  max_per_day: 2
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit_when:
+    long: close < dcce.upper[1] - $mult * atr
+    short: close > dcce.lower[1] + $mult * atr
+evolution:
+  tune:
+    ema_fast:
+      role: entry
+      choices:
+      - 20
+      - 50
+    ema_slow:
+      role: entry
+      choices:
+      - 100
+      - 200
+    len:
+      role: exit
+      min: 14
+      max: 30
+      step: 2
+    mult:
+      role: exit
+      min: 2.0
+      max: 4.0
+      step: 0.5
+    sl_atr:
+      role: stop
+risk:
+  size: default

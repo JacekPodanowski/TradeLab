@@ -1,0 +1,92 @@
+# Harvested from trend-exit-and-stop-research-for-breakouts#2 by the free research agents (2026-10-11); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: turtle_fixed_bracket
+  version: 1
+  name: Donchian breakout with fixed 2-ATR / 6-ATR bracket
+  author: webharvester
+  created: '2026-10-11'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD, XAGUSD. Donchian breakout: enter on a close beyond the previous 20-bar channel,
+    place a fixed bracket at the fill - stop 2 x ATR, target 6 x ATR - and leave it alone (no trailing, no break-even). Source:
+    PrimeFold Press (''The Exit Rule That Survived'' / ''The Turtle System Is Famous for the Wrong Reason''): on 12 validated
+    cells a fixed 2-ATR/6-ATR bracket beat a trailing+breakeven exit 12/12; on a silver 4-hour turtle breakout the trailing
+    stop cut PF 2.07 -> 0.88 while a wide target gave 2.52.
+
+    '
+  tags:
+  - trend
+  - breakout
+  - exit
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: trend-exit-and-stop-research-for-breakouts#2
+market:
+  symbols:
+  - XAUUSD
+  - XAGUSD
+  timeframes:
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 30d
+params:
+  channel: 20
+  sl_atr: 2.0
+  tp_atr: 6.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  dc:
+    fn: donchian
+    length: $channel
+open:
+  long:
+    trigger: close > dc.upper[1]
+    order:
+      type: market
+  short:
+    trigger: close < dc.lower[1]
+    order:
+      type: market
+  max_per_day: 2
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    atr: $tp_atr
+evolution:
+  tune:
+    channel:
+      role: entry
+      choices:
+      - 20
+      - 55
+    sl_atr:
+      role: stop
+    tp_atr:
+      role: exit
+      choices:
+      - 4.0
+      - 6.0
+      - 8.0
+risk:
+  size: default

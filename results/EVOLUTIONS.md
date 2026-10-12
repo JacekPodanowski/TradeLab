@@ -2,6 +2,33 @@
 
 The evolver's climb (T-69, docs/EVOLUTION.md §4): from a family's best version, every round tries each tune param one step down and up and each optional filter on or off on **train**, keeps the steps better than the current best (total and R a trade higher, 80-125% of its trades, the gain >= 1 standard error, >= 60% of the years), combines them, and the round's best is evolution e<k>. **Check** (the last 36 months before the holdout) is read once, after the chain: the pick is the latest evolution at least the base's total and R a trade there, on >= 100 trades. Hints = how far the round's starting trades went (MFE, from the backtest's own record): the why of a change, never its judge.
 
+## turtle_fixed_bracket: C-0185 from turtle_fixed_bracket@v1 · 2026-10-11 · **nothing**
+
+no evolution: no step better on train, at full and half steps. Qualified by 3Y +12.0R on 280, 5Y +12.4R on 433; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 52 backtests (0 from backfill cells), 0.01 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | - | -79.0R (-0.129R/tr, 611) | - | 13 | 0 | losers at +1R first 33%, winners' MFE 2.96R, TP 25%, stops back +1R 42% | no |
+| 2 (½ step) | e1 | - | -79.0R (-0.129R/tr, 611) | - | 2 | 0 | losers at +1R first 33%, winners' MFE 2.96R, TP 25%, stops back +1R 42% | no |
+
+## chandelier_exit_trend: C-0184 from chandelier_exit_trend@v1 · 2026-10-11 · **nothing**
+
+no evolution: no step better on train, at full and half steps. Qualified by 10Y +17.5R on 170; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 66 backtests (2 from backfill cells), 0.01 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | - | +3.7R (+0.033R/tr, 110) | - | 17 | 0 | losers at +1R first 3%, winners' MFE 1.82R, TP 0%, stops back +1R 17% | no |
+| 2 (½ step) | e1 | - | +3.7R (+0.033R/tr, 110) | - | 6 | 0 | losers at +1R first 3%, winners' MFE 1.82R, TP 0%, stops back +1R 17% | no |
+
+## ger40_h1_dual_ma_long_trend: C-0183 from ger40_h1_dual_ma_long_trend@v1 · 2026-10-11 · **nothing**
+
+no evolution: no step better on train, at full and half steps. Qualified by 10Y +102.2R on 950; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 42 backtests (0 from backfill cells), 0.02 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | - | +30.0R (+0.045R/tr, 667) | - | 18 | 0 | losers at +1R first 11%, winners' MFE 1.47R, TP 8%, stops back +1R 31% | no |
+| 2 (½ step) | e1 | - | +30.0R (+0.045R/tr, 667) | - | 4 | 0 | losers at +1R first 11%, winners' MFE 1.47R, TP 8%, stops back +1R 31% | no |
+
 ## rsi_trend_pullback: C-0182 from rsi_trend_pullback@v2 · 2026-10-11 · **nothing**
 
 no evolution: no step better on train, at full and half steps. Qualified by 3Y +72.9R on 1921, 5Y +18.5R on 3057; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 168 backtests (8 from backfill cells), 0.04 h.

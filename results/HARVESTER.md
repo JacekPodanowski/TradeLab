@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** running `trend-exit-and-stop-research-for-breakouts` since 2026-10-11T23:41:51Z
+**Agent:** running `fx-majors-h4-d1-trend-and-reversal-rules` since 2026-10-11T23:57:41Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -10,9 +10,9 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 |---|---|
 | `crypto-eth-sol-xrp-h4-d1-published-rules` | result in research/inbox/free/crypto-eth-sol-xrp-h4-d1-published-rules.md (2026-10-11) · 3 searches of about 10 |
 | `ger40-xagusd-h1-h4-published-rules` | result in research/inbox/free/ger40-xagusd-h1-h4-published-rules.md (2026-10-11) · 44 searches of about 10 |
-| `trend-exit-and-stop-research-for-breakouts` | running |
-| `gold-regime-filters-d1-published` | queued |
-| `fx-majors-h4-d1-trend-and-reversal-rules` | queued |
+| `trend-exit-and-stop-research-for-breakouts` | result in research/inbox/free/trend-exit-and-stop-research-for-breakouts.md (2026-10-11) · 31 searches of about 10 |
+| `gold-regime-filters-d1-published` | result in research/inbox/free/gold-regime-filters-d1-published.md (2026-10-11) · 27 searches of about 10 |
+| `fx-majors-h4-d1-trend-and-reversal-rules` | running |
 | `explore-20261011-2140` | result in research/inbox/free/explore-20261011-2140.md (2026-10-11) · 15 searches of about 15 |
 | `explore-20261011-2202` | result in research/inbox/free/explore-20261011-2202.md (2026-10-11) · 2 searches of about 15 |
 | `explore-20261011-2223` | result in research/inbox/free/explore-20261011-2223.md (2026-10-11) · 20 searches of about 15 |
@@ -25,6 +25,10 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-10-11 | `strategies/xauusd_d1_regime_pullback/v1.tsf.yaml` | gold-regime-filters-d1-published#2 | testing |
+| 2026-10-11 | `strategies/volatility_regime_momentum/v1.tsf.yaml` | gold-regime-filters-d1-published#1 | testing |
+| 2026-10-11 | `strategies/turtle_fixed_bracket/v1.tsf.yaml` | trend-exit-and-stop-research-for-breakouts#2 | testing |
+| 2026-10-11 | `strategies/chandelier_exit_trend/v1.tsf.yaml` | trend-exit-and-stop-research-for-breakouts#1 | testing |
 | 2026-10-11 | `strategies/ger40_h1_dual_ma_long_trend/v1.tsf.yaml` | ger40-xagusd-h1-h4-published-rules#2 | testing |
 | 2026-10-11 | `strategies/xrp_d1_adx_directional/v1.tsf.yaml` | crypto-eth-sol-xrp-h4-d1-published-rules#2 | testing |
 | 2026-10-11 | `strategies/xrp_d1_bb_breakout/v1.tsf.yaml` | crypto-eth-sol-xrp-h4-d1-published-rules#1 | testing |
@@ -41,7 +45,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-11 | `overnight_first_halfhour_reversal` |  | archived: rejected; 4,820 events; excess +0.01 R; as a trade -0.16R after costs on 4,811 |
 | 2026-10-11 | `intraday_zscore_reversion` | explore-20261011-2045#1 | archived: 3Y -0.09R/tr ±0.00 on 49042: loses now, the interval is below 0 |
 | 2026-10-11 | `three_line_strike` |  | archived: rejected; 1,488 events; excess +0.09 R; as a trade -0.03R after costs on 1,555 |
-| 2026-10-11 | `td_sequential_setup` |  | archived: rejected; 7,276 events; excess -0.01 R; as a trade -0.13R after costs on 7,541 |
-| 2026-10-11 | `orb_audit_gapthrough` | repo-breakout-fill-and-slippage-models#2 | archived: 3Y -0.24R/tr ±0.02 on 8581: loses now, the interval is below 0 |
-| 2026-10-11 | `nq_intraday_breakout_fill_audit` | repo-breakout-fill-and-slippage-models#1 | archived: 3Y -0.05R/tr ±0.04 on 3039: loses now, the interval is below 0 |
-| 2026-10-11 | `strategies/bb_rsi_mean_reversion_h4/v1.tsf.yaml` | tv-eurusd-gbpusd-h4-d1-strategy-scripts#1 | testing |

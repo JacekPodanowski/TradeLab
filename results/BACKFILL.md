@@ -1,5 +1,5 @@
-# BACKFILL  2026-10-11 23:41 UTC
-cells 548: done 548
+# BACKFILL  2026-10-11 23:52 UTC
+cells 568: done 568
 engine: ready
 read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge shows only when the interval stays above 0; ! = data warning (below); 5Y/10Y run first where 3Y is promising or 1Y or 3Y is positive, the other tracks last in the Lab's free time (held = waiting for 3Y, or for its symbol's history to finish downloading); stale = done under an older cost model, running again under costs v3
 
@@ -8,11 +8,13 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | bb_rsi_mean_reversion_h4@v1 | +4.6R 128tr (+0.04R/tr ±0.12) | +18.5R 371tr (+0.05R/tr ±0.07) | +20.3R 630tr (+0.03R/tr ±0.06) | +3.2R 1302tr (+0.00R/tr ±0.04) |
 | bb_rsi_mean_reversion_h4@v2 | +5.1R 128tr (+0.04R/tr ±0.12) | +20.4R 373tr (+0.05R/tr ±0.07) | +24.2R 633tr (+0.04R/tr ±0.06) | +16.6R 1319tr (+0.01R/tr ±0.04) |
 | btc_asian_sweep_reclaim@v1 | +11.6R 134tr (+0.09R/tr ±0.10) | +20.0R 422tr (+0.05R/tr ±0.07) | -13.9R 608tr (-0.02R/tr ±0.06) | -107.6R 997tr (-0.11R/tr ±0.05) ! |
+| chandelier_exit_trend@v1 | +2.1R 19tr (+0.11R/tr ±0.56) n<100 | +13.8R 60tr (+0.23R/tr ±0.26) n<100 | +23.2R 97tr (+0.24R/tr ±0.21) n<100 | +17.5R 170tr (+0.10R/tr ±0.15) ! |
 | crypto_donchian_trend@v1 | +7.7R 16tr (+0.48R/tr ±1.18) n<100 | +33.4R 45tr (+0.74R/tr ±0.79) n<100 | +51.1R 69tr (+0.74R/tr ±0.59) n<100 | +73.7R 119tr (+0.62R/tr ±0.46) ! |
 | crypto_donchian_trend@v2 | +5.8R 19tr (+0.30R/tr ±0.81) n<100 | +26.7R 50tr (+0.53R/tr ±0.62) n<100 | +40.4R 75tr (+0.54R/tr ±0.48) n<100 | +67.8R 126tr (+0.54R/tr ±0.39) ! |
 | crypto_donchian_trend@v3 | -1.5R 24tr (-0.06R/tr ±0.76) n<100 | +15.1R 67tr (+0.22R/tr ±0.53) n<100 | +25.9R 106tr (+0.24R/tr ±0.42) | +31.1R 174tr (+0.18R/tr ±0.34) ! |
 | ema200_adx_gold_cross@v1 | +5.4R 262tr (+0.02R/tr ±0.20) | +100.5R 782tr (+0.13R/tr ±0.12) | +62.2R 1259tr (+0.05R/tr ±0.09) | -155.8R 2515tr (-0.06R/tr ±0.06) |
 | fx_ema_cross_daily_trend@v1 | +0.6R 106tr (+0.01R/tr ±0.26) | +13.0R 319tr (+0.04R/tr ±0.14) | +20.3R 446tr (+0.05R/tr ±0.11) | -18.6R 981tr (-0.02R/tr ±0.07) |
+| ger40_h1_dual_ma_long_trend@v1 | +13.7R 89tr (+0.15R/tr ±0.26) n<100 | +72.4R 283tr (+0.26R/tr ±0.13) | +71.7R 477tr (+0.15R/tr ±0.10) | +102.2R 950tr (+0.11R/tr ±0.07) |
 | ger40_orb@v1 | +30.4R 164tr (+0.19R/tr ±0.32) | +15.9R 472tr (+0.03R/tr ±0.17) | -16.4R 785tr (-0.02R/tr ±0.13) | -34.1R 1522tr (-0.02R/tr ±0.09) |
 | gold_pullback_window@v1 | +52.2R 440tr (+0.12R/tr ±0.17) | +96.8R 1379tr (+0.07R/tr ±0.10) | -87.7R 2335tr (-0.04R/tr ±0.07) | -596.4R 4725tr (-0.13R/tr ±0.05) |
 | golden_master@v1 | +1.0R 44tr (+0.02R/tr ±0.39) n<100 | +43.0R 141tr (+0.31R/tr ±0.24) | +47.4R 228tr (+0.21R/tr ±0.18) | +26.3R 429tr (+0.06R/tr ±0.13) |
@@ -42,6 +44,7 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | tsmom_12m@v1 | +12.7R 66tr (+0.19R/tr ±0.18) n<100 | +13.1R 207tr (+0.06R/tr ±0.11) | +27.2R 348tr (+0.08R/tr ±0.08) | -7.9R 677tr (-0.01R/tr ±0.06) ! |
 | tsmom_12m@v2 | +24.5R 144tr (+0.17R/tr ±0.13) | +22.2R 447tr (+0.05R/tr ±0.08) | +9.8R 753tr (+0.01R/tr ±0.06) | -60.3R 1342tr (-0.04R/tr ±0.04) ! |
 | tsmom_12m@v3 | +13.2R 78tr (+0.17R/tr ±0.17) n<100 | +22.1R 242tr (+0.09R/tr ±0.11) | +34.5R 407tr (+0.08R/tr ±0.08) | -10.9R 760tr (-0.01R/tr ±0.06) ! |
+| turtle_fixed_bracket@v1 | +28.1R 96tr (+0.29R/tr ±0.30) n<100 | +12.0R 280tr (+0.04R/tr ±0.17) | +12.4R 433tr (+0.03R/tr ±0.14) | -66.0R 891tr (-0.07R/tr ±0.09) |
 | w52wh_long@v1 | +3.9R 45tr (+0.09R/tr ±0.23) n<100 | +8.7R 85tr (+0.10R/tr ±0.16) n<100 | +13.7R 105tr (+0.13R/tr ±0.14) | +18.9R 227tr (+0.08R/tr ±0.09) |
 | xagusd_h1_ema_cross@v1 | +3.4R 14tr (+0.24R/tr ±0.61) n<100 | +3.4R 14tr (+0.24R/tr ±0.61) n<100 | +3.4R 14tr (+0.24R/tr ±0.61) n<100 | +3.4R 16tr (+0.22R/tr ±0.56) n<100 |
 | xagusd_h1_ema_cross@v2 | +3.2R 6tr (+0.54R/tr ±0.77) n<100 | +3.7R 8tr (+0.47R/tr ±0.58) n<100 | +2.1R 15tr (+0.14R/tr ±0.41) n<100 | +5.1R 28tr (+0.18R/tr ±0.38) n<100 |
@@ -98,6 +101,7 @@ Newly last in the queue:
 Data warnings (months without bars or thin ones):
 - btc_asian_sweep_reclaim@v1|BTCUSD|M15|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
 - btc_asian_sweep_reclaim@v1|BTCUSD|H1|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
+- chandelier_exit_trend@v1|BTCUSD|H4|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
 - crypto_donchian_trend@v1|BTCUSD|H4|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
 - crypto_donchian_trend@v1|ETHUSD|H4|10Y: 17 of 120 months without bars (2016-04 .. 2017-08); 2 thin months (2017-09, 2018-10)
 - crypto_donchian_trend@v2|BTCUSD|H4|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
