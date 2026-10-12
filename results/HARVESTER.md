@@ -25,7 +25,7 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-10-12 | `strategies/overnight_extreme_fade/v1.tsf.yaml` | explore-20261012-1458#1 | testing |
+| 2026-10-12 | `overnight_extreme_fade` | explore-20261012-1458#1 | archived: 3Y -0.09R/tr ±0.06 on 1129: loses now, the interval is below 0 |
 | 2026-10-12 | `dax_oversold_intraday` | explore-20261012-1441#1 | invalid: dry run: never fires: true on 0 of 5736 GER40 H1 bars in the last year (a condit |
 | 2026-10-12 | `atr_daily_range_reversion` | explore-20261012-1423#2 | archived: 3Y -0.09R/tr ±0.02 on 5952: loses now, the interval is below 0 |
 | 2026-10-12 | `ibs_reversion` | explore-20261012-1423#1 | archived: 3Y -0.04R/tr ±0.00 on 5897: loses now, the interval is below 0 |
