@@ -1,0 +1,10 @@
+# Inventor, 2026-10-12: is ger40_h1_dual_ma_long_trend@v1's edge the trend at the 17:00 Berlin close, or an artefact of
+# the H1 bars? The same file on M30 and M15 enters on the bar closing at 17:00 too (the window 16:59-17:30 holds one
+# decision a day either way) with the SMAs over a shorter span; an edge that holds there belongs to the moment, one that
+# vanishes belongs to the H1 trend span (then the slow SMA's length is the next question, for the evolver).
+job: backtest
+question: "Does ger40_h1_dual_ma_long_trend@v1 keep its edge on GER40 M30 and M15?"
+strategies: [ger40_h1_dual_ma_long_trend@v1]
+symbols: [GER40]
+timeframes: [M30, M15]
+periods: [3Y, 5Y, 10Y]

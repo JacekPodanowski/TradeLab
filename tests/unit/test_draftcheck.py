@@ -44,6 +44,15 @@ def test_valid_drafts_pass_and_errors_are_named(tmp_path):
     assert D.check(_file(work, "formations/f.yaml", yaml.safe_dump(f)), work)[0] == ["claim.move_atr must be a number"]
 
 
+def test_a_stop_at_a_constant_price_is_an_error(tmp_path):
+    """`stop_loss: {price: 350}` is a fixed price level, not a distance: refused, not a warning (W_PRICE_CONSTANT)."""
+    work = _work(tmp_path)
+    d = yaml.safe_load(STRATEGY)
+    d["close"]["stop_loss"] = {"price": 350}
+    errs, warns = D.check(_file(work, "strategies/lvl/v1.tsf.yaml", yaml.safe_dump(d)), work)
+    assert any("W_PRICE_CONSTANT" in e for e in errs) and not any("W_PRICE_CONSTANT" in w for w in warns)
+
+
 def test_main_prints_ok_or_fix_and_sets_the_exit_code(tmp_path, monkeypatch, capsys):
     work = _work(tmp_path)
     good = _file(work, "strategies/donchian_trend/v1.tsf.yaml", STRATEGY)

@@ -43,6 +43,7 @@ families:
   gold_day_session_trend: {enabled: false}   # harvested explore-20261012-0242#2 2026-10-12
   ger40_four_ema_long: {enabled: false}   # harvested ger40-dax-intraday-long-trend-variants#1 2026-10-12
   ger40_late_lunch_long: {enabled: false}   # harvested ger40-dax-intraday-long-trend-variants#2 2026-10-12
+  us_close_trend_long: {enabled: false}   # under test (Inventor 2026-10-12): the proven GER40 close-trend rule at the US cash close
   ger40_ma_stack_rsi_engulf_long: {enabled: false}   # harvested ger40-dax-intraday-long-trend-variants#4 2026-10-12
   ichimoku_silver_h1: {enabled: false}   # harvested xagusd-silver-h4-d1-trend-rules#1 2026-10-12
   xauusd_quiet_donchian: {enabled: false}   # harvested gold-d1-turtle-and-channel-exits-numbers#1 2026-10-12

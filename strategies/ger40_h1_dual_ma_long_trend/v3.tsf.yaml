@@ -1,0 +1,102 @@
+tsf: '1.2'
+meta:
+  id: ger40_h1_dual_ma_long_trend
+  version: 3
+  name: GER40 H1 dual-MA long, out at 10:00 the next morning
+  author: inventor
+  created: '2026-10-12'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: GER40 H1. Long only. v1 (above SMA 185 and SMA 16 at the 17:00 Berlin close, 67-point
+    stop, 185-point target) and one change: a trade still open 17 hours after entry (10:00 Berlin the next day, an hour after
+    the Xetra open) closes at market, instead of being held up to a day.
+
+    '
+  tags:
+  - trend
+  - indices
+  - invented
+  lineage:
+    parent: ger40_h1_dual_ma_long_trend@v1
+    origin: lab
+    changes:
+    - path: close.time_exit
+      from: none (max_hold 1d)
+      to: 17h
+    evidence:
+      why: 'Where does v1 earn: overnight or the next day? Index trend profits come overnight (Lou, Polk & Skouras 2019; K-indices-001:
+        the plain overnight hold failed on NAS100 after costs, and v1''s own timing placebo says buying at 17:00 on any day
+        earns +0.01R: the trend filter is the edge). If v1''s trades earn in the gap and the first hour (the European open''s
+        buyers following the US afternoon), out at 10:00 keeps the profit and cuts the day''s noise: a higher swing score.
+        Proves: swing score above v1 on 3Y, 5Y and 10Y; kills: well below v1 (the edge needs the next day''s session: the
+        185-point target is reached late).'
+market:
+  symbols:
+  - GER40
+  timeframes:
+  - H1
+session:
+  timezone: Europe/Berlin
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - '16:59'
+    - '17:30'
+  flatten:
+    before_weekend: false
+  max_hold: 1d
+params:
+  slow: 185
+  fast: 16
+  min_price: 1000
+  sl_points: 67
+  tp_points: 185
+indicators:
+  sma_slow:
+    fn: sma
+    length: $slow
+  sma_fast:
+    fn: sma
+    length: $fast
+filters:
+- name: above_floor
+  when: close > $min_price
+open:
+  long:
+    trigger: close > sma_slow and close > sma_fast
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    pips: $sl_points
+  take_profit:
+    pips: $tp_points
+  time_exit: 17h
+evolution:
+  tune:
+    slow:
+      role: entry
+      choices:
+      - 100
+      - 150
+      - 185
+      - 200
+    fast:
+      role: entry
+      choices:
+      - 10
+      - 16
+      - 20
+      - 30
+    sl_points:
+      role: stop
+    tp_points:
+      role: target
+risk:
+  size: default

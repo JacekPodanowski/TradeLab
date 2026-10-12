@@ -605,6 +605,7 @@ examples:                                 # golden tests: run by `tradelab valid
 | `W_TUNE_DEFAULT` | Warning: a param's current value is outside its `tune` range |
 | `W_STOP_NOT_TUNABLE` | Warning: a stop or target distance is a bare number, not a param, so the evolver can't move it |
 | `W_FLATTEN_EARLY` | Warning: `flatten.at` isn't a bar close on a timeframe, so positions close at the bar close before it |
+| `W_PRICE_CONSTANT` | Warning: a `stop_loss` or `take_profit` `price:` is a plain number (or a param holding one): the engine reads it as a fixed price level, not a distance; write `pips:`, `atr:` or `pct:`. The intake and the draft check refuse it |
 | `N_PYTHON` | Note: the `python:` block wasn't run (use `--run-python` after reviewing it) |
 
 `tradelab validate` (no arguments = the whole `strategies/` library; `strategies/_inbox/` only when named) prints every issue with its path; `--json` for tools, `--broker icmarkets` to require the symbols to be mapped at that broker. `E_HASH_CHANGED` needs the traded-versions registry, which comes with the journal (README Phase 1 step 5).

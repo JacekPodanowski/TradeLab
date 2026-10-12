@@ -138,6 +138,7 @@ def validate_file(path, broker: str | None = None, run_python: bool = False, day
     _evolution(rep, doc, ver)
     _tunable_exits(rep, doc)
     _close_keys(rep, doc)
+    _constant_price(rep, doc)
     _overrides(rep, doc)
     _v11(rep, doc)
     code = doc.get("python")
@@ -430,6 +431,28 @@ def _close_keys(rep, doc):
                 hint = f" (did you mean {CLOSE_ALIAS[k]}:?)" if k in CLOSE_ALIAS else ""
                 rep.add("E_SCHEMA", f"{where}.{k}: unknown, the engine would ignore it{hint}; known: "
                         f"{', '.join(CLOSE_KEYS)}", f"{where}.{k}")
+
+
+def _constant_price(rep, doc):
+    """W_PRICE_CONSTANT for a stop or target `price:` that is a plain number (or a param holding one): the engine reads it as
+    a fixed price level, not a distance, so every trade gets one far-off stop and R is meaningless (ger40_four_ema_long
+    v1's `price: $sl_points` = a stop at the price 350 on a 20,000 index: 2,910 trades of +0.00R). A distance is `pips:`,
+    `atr:` or `pct:`. A warning, so the version that ran so stays readable; the intake refuses a draft with it.
+    """
+    params = doc.get("params") or {}
+
+    def number(v):
+        if isinstance(v, str) and v.strip().startswith("$"):
+            v = params.get(v.strip()[1:])
+        return isinstance(v, (int, float)) and not isinstance(v, bool)
+
+    for key in ("stop_loss", "take_profit"):
+        sec = (doc.get("close") or {}).get(key)
+        price = sec.get("price") if isinstance(sec, dict) else None
+        sides = price.values() if isinstance(price, dict) else [price]
+        if price is not None and any(number(v) for v in sides):
+            rep.add("W_PRICE_CONSTANT", f"close.{key}.price is a constant ({price!r}): the engine reads it as a fixed "
+                    "price level, not a distance; write pips:, atr: or pct:", f"close.{key}.price", "warning")
 
 
 def _overrides(rep, doc):

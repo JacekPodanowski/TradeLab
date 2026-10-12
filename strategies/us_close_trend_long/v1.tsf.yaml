@@ -1,0 +1,102 @@
+tsf: '1.2'
+meta:
+  id: us_close_trend_long
+  version: 1
+  name: US index long at the cash close in an H1 uptrend
+  author: inventor
+  created: '2026-10-12'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: US500, NAS100 H1. Long only. At the 16:00 New York cash close, when the H1 close is
+    above SMA 185 and SMA 16, buy at market; stop 0.3 daily ATR, target 0.85 daily ATR, held up to a day; one a day.
+    The GER40 dual-MA rule (ger40_h1_dual_ma_long_trend, proven 2026-10-12) moved to its own market''s close.
+
+    '
+  tags:
+  - trend
+  - indices
+  - overnight
+  - invented
+  lineage:
+    parent: null
+    origin: lab
+    changes: []
+    evidence:
+      why: 'Mechanism: index trend profits come overnight (Lou, Polk & Skouras 2019): at the cash close the day''s
+        institutional flows are done, market-on-close imbalances and the next morning''s retail and futures buying lift
+        a market that is already rising; in a downtrend the same hours carry the selling. Evidence: ger40_h1_dual_ma_long_trend@v1
+        enters at the German cash close in an H1 uptrend and passes every bar of Proven; its timing placebo (buying at
+        17:00 on any day: +0.01R) shows the trend condition is the edge, and the archived nas100_overnight_drift (any day,
+        no trend filter, a 1-ATR stop, out at 09:00: 10Y -0.02R on 2,468) failed for the same reason. Different from it:
+        the H1 uptrend filter and the 0.3 / 0.85 daily-ATR bracket. Costs: the US500 and NAS100 round trip is under 5% of
+        a 0.3 daily ATR stop; the 17:00 rollover''s swap is charged on the holds. Testable: ~one signal a day on two
+        symbols, > 300 trades in 3Y. Proves: an interval above 0 on 3Y, 5Y and 10Y and the timing placebo passed; kills:
+        10Y at or below 0.'
+market:
+  symbols:
+  - US500
+  - NAS100
+  timeframes:
+  - H1
+  context_timeframes:
+  - D1
+session:
+  timezone: America/New_York
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - '15:59'
+    - '16:30'
+  flatten:
+    before_weekend: false
+  max_hold: 1d
+params:
+  slow: 185
+  fast: 16
+  sl_datr: 0.3
+  tp_datr: 0.85
+indicators:
+  sma_slow:
+    fn: sma
+    length: $slow
+  sma_fast:
+    fn: sma
+    length: $fast
+  atr_d:
+    fn: atr
+    length: 14
+    tf: D1
+open:
+  long:
+    trigger: close > sma_slow and close > sma_fast
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    price:
+      long: close - $sl_datr * atr_d
+  take_profit:
+    price:
+      long: close + $tp_datr * atr_d
+evolution:
+  tune:
+    slow:
+      role: entry
+      choices: [100, 150, 185, 200]
+    fast:
+      role: entry
+      choices: [10, 16, 20, 30]
+    sl_datr:
+      role: stop
+      choices: [0.2, 0.3, 0.4, 0.5]
+    tp_datr:
+      role: target
+      choices: [0.6, 0.85, 1.1, 1.4]
+risk:
+  size: default

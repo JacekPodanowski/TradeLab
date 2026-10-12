@@ -1,0 +1,12 @@
+# Inventor, 2026-10-12: ger40_h1_dual_ma_long_trend@v1 passes the Proven bar (3Y +0.26 ±0.13 on 283, 10Y +0.11 ±0.07
+# on 950, direction and timing placebo, 3x slippage): long the index at the 17:00 Berlin close when the H1 close is above
+# SMA 185 and SMA 16, a bracket of ~0.3 / 0.85 daily ATR. Does it carry to the other indices? v2 (the bracket in daily
+# ATR, so the rule means the same on every index) as written: for UK100 17:00 Berlin is half an hour before the London
+# close (the same mechanism), for the US and Japan indices it is mid-session or overnight (the rule, not the mechanism:
+# us_close_trend_long is the mechanism at the US close). A new family only where 5Y and 10Y show an interval above 0.
+job: backtest
+question: "Does ger40_h1_dual_ma_long_trend@v2 (daily-ATR bracket) earn on UK100, US500, NAS100, JP225 H1?"
+strategies: [ger40_h1_dual_ma_long_trend@v2]
+symbols: [UK100, US500, NAS100, JP225]
+timeframes: [H1]
+periods: [3Y, 5Y, 10Y]

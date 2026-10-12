@@ -52,6 +52,15 @@ the entry when it switches versions; the Inventor reads this section before it e
 **Result (strategy index_orb, 2026-10-11):** v1 1Y +0.104 ±0.245R/tr, 172 trades; 3Y +0.118 ±0.156R/tr, 514 trades; 5Y +0.144 ±0.122R/tr, 868 trades; 10Y +0.149 ±0.090R/tr, 1687 trades · v2 1Y +0.117 ±0.247R/tr, 170 trades; 3Y +0.130 ±0.157R/tr, 508 trades; 5Y +0.154 ±0.123R/tr, 860 trades; 10Y +0.155 ±0.091R/tr, 1676 trades · v3 1Y +0.146 ±0.249R/tr, 170 trades; 3Y +0.131 ±0.153R/tr, 508 trades; 5Y +0.143 ±0.119R/tr, 860 trades; 10Y +0.142 ±0.088R/tr, 1675 trades → results/BACKFILL.md
 **Result (job placebo-orb, 2026-10-06):** index_orb@v1 5Y: beats the placebo (p 0.018, 866 signals); index_orb@v1 10Y: beats the placebo (p 0.001, 1683 signals); nas100_orb_retrace@v1 5Y: no better than a random direction (p 0.203, 308 signals); nas100_orb_retrace@v1 10Y: no better than a random direction (p 0.722, 518 signals) → results/jobs/placebo-orb.md
 
+### K-indices-005 · The DAX in an H1 uptrend rises from its cash close
+**Rule:** Long GER40 at the H1 close of 17:00 Berlin (the Xetra close auction) when the close is above SMA 185 and SMA 16 on H1, a 67-point stop and 185-point target, held up to a day; one trade a day.
+**Applies to:** ger40_h1_dual_ma_long_trend (GER40 H1); other indices and the US close under test (control/jobs/ger40-dual-ma-other-indices.yaml, us_close_trend_long).
+**Source:** ProRealCode, "DAX40 H1 Long Trend System" (harvested 2026-10-11); the mechanism (trend profits come overnight) Lou, Polk & Skouras 2019.
+**Evidence:** our backfill, placebo and stress tests; proven by us (below). The overnight hold alone is no edge (K-indices-001: nas100_overnight_drift; this rule's own timing placebo: any day at 17:00 earns +0.01R): the uptrend condition is.
+**Use:** the third proven strategy (2026-10-12); the owner decides the demo (TODO.md → For you). Its fixed-point bracket was ~0.45 daily ATR in 2016 and ~0.25 in 2025: v2 (in daily ATR) tests whether the edge needs that size.
+**Tested by:** strategy ger40_h1_dual_ma_long_trend (results/BACKFILL.md; results/jobs/auto-placebo-ger40_h1_dual_ma_long_trend-v1.md, auto-stress-…).
+**Result (strategy ger40_h1_dual_ma_long_trend v1, 2026-10-12, Inventor):** 3Y +0.26 ±0.13R/tr on 283 trades; 5Y +0.15 ±0.10 on 477; 10Y +0.11 ±0.07 on 950 (every 90% interval above 0, after costs). Direction placebo p 0.001 (5Y, 10Y); timing placebo p 0.012 (5Y) / 0.002 (10Y); 3× slippage 5Y +0.116, 10Y +0.074: proven under knowledge/README.md (one-sided, so the timing placebo is required: passed).
+
 ### K-gold-003 · Gold's New York opening-range breakout has no direction edge
 **Kind:** negative (what not to trade: the test failing proves it)
 **Rule:** Trading XAUUSD in the direction of a break of its first New York half hour (13:30-14:00 UTC, stop at the range's other side, 2R) does no better than the same trades in a random direction: the breakout's timing catches volatility, its direction carries nothing.

@@ -66,8 +66,9 @@ def check(path: Path, work: Path) -> tuple[list[str], list[str]]:
         p.parent.mkdir(parents=True)
         p.write_text(path.read_text(encoding="utf-8"), encoding="utf-8")
         rep = validate_file(p, root=root)
-        errs += [str(i).strip() for i in rep.errors]
-        warns = [str(i).strip() for i in rep.issues if i.level == "warning" and i.code != "W_DATA"]
+        errs += [str(i).strip() for i in rep.errors] + [str(i).strip() for i in rep.issues if i.code == "W_PRICE_CONSTANT"]
+        warns = [str(i).strip() for i in rep.issues
+                 if i.level == "warning" and i.code not in ("W_DATA", "W_PRICE_CONSTANT")]
         return errs, warns
 
 

@@ -237,7 +237,9 @@ def _validate(doc: dict, kind: str, name: str, root: Path) -> list[str]:
         p = Path(tmp) / "strategies" / name / "v1.tsf.yaml"
         p.parent.mkdir(parents=True)
         p.write_text(yaml.safe_dump(doc, sort_keys=False, allow_unicode=True), encoding="utf-8")
-        return [str(i).strip() for i in validate_file(p, root=root).errors]
+        rep = validate_file(p, root=root)
+        refused = ("W_PRICE_CONSTANT",)              # a stop or target at a fixed price level: a coding slip, never a rule
+        return [str(i).strip() for i in rep.errors] + [str(i).strip() for i in rep.issues if i.code in refused]
 
 
 def _close_aliases(doc: dict) -> None:

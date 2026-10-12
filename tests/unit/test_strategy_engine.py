@@ -633,3 +633,14 @@ def test_stc_stays_in_0_100_and_swings_with_the_trend():
     ok = v[~np.isnan(v)]
     assert len(ok) > 500 and ok.min() >= -1e-9 and ok.max() <= 100 + 1e-9
     assert ok.max() > 75 and ok.min() < 25
+
+
+@pytest.mark.parametrize("stop", [{"price": 350}, {"price": "$lvl"}, {"price": {"long": 350}}])
+def test_constant_price_stop_is_flagged(tmp_path, stop):
+    """A stop `price:` that is a number is a fixed level, not a distance (ger40_four_ema_long v1: R meaningless)."""
+    doc = mini(**{"close.stop_loss": stop, "params.lvl": 350})
+    assert "W_PRICE_CONSTANT" in codes(tmp_path, doc)
+
+
+def test_expression_price_stop_passes(tmp_path):
+    assert "W_PRICE_CONSTANT" not in codes(tmp_path, mini(**{"close.stop_loss": {"price": {"long": "close - atr"}}}))

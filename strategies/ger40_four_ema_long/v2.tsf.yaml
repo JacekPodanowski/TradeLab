@@ -1,0 +1,139 @@
+tsf: '1.2'
+meta:
+  id: ger40_four_ema_long
+  version: 2
+  name: GER40 Four-EMA Pullback Long, its 350-point stop as written
+  author: inventor
+  created: '2026-10-12'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: GER40. Long-only DAX variant of the "DAX 40 long trend" family. On 3-minute bars a fast
+    EMA(2) crossing up through EMA(4) is bought only while the slower stack is bullish (EMA20 above EMA75 and close above
+    EMA75) and ATR(14) is above a floor. Fixed point stop and percentage take-profit, entries 13:00-22:00 Europe/Berlin, flat
+    before the cash close. Source: prorealcode.com, DiBuOL, "Four EMA trading strategy for DAX (LONG ONLY)". v2: v1 with the
+    source''s 350-point stop (v1 ran it as a price level of 350).
+
+    '
+  tags:
+  - trend
+  - intraday
+  - dax
+  - long-only
+  lineage:
+    parent: ger40_four_ema_long@v1
+    origin: lab
+    changes:
+    - path: close.stop_loss
+      from: 'price: $sl_points (a fixed price level)'
+      to: 'pips: $sl_points (350 points)'
+    evidence:
+      why: 'The source''s rule, never tested (Inventor, 2026-10-12): v1''s import wrote the stop as `price: $sl_points`, which
+        the engine reads as a stop at the price 350 on a 10,000-24,000 index, so its R was ~600 times the move and its 2,910
+        trades show +0.00R (looks broken, not failed). A 350-point stop with a 0.5% target is what the ProRealCode script
+        trades. Proves: an interval above 0 on 3Y, 5Y and 10Y; kills: 10Y at or below 0 (the sister rule ger40_h1_dual_ma_long_trend
+        is proven, so a DAX long-trend edge is plausible; costs ~3 points on a 350-point stop).'
+market:
+  symbols:
+  - GER40
+  timeframes:
+  - M1
+  - M5
+  context_timeframes: []
+session:
+  timezone: Europe/Berlin
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - '13:00'
+    - '22:00'
+  flatten:
+    before_weekend: true
+  max_hold: 12h
+params:
+  fast: 2
+  slow: 4
+  mid: 20
+  long: 75
+  atr_len: 14
+  atr_min: 8.0
+  sl_points: 350
+  tp_pct: 0.5
+indicators:
+  ema_f:
+    fn: ema
+    length: $fast
+  ema_s:
+    fn: ema
+    length: $slow
+  ema_m:
+    fn: ema
+    length: $mid
+  ema_l:
+    fn: ema
+    length: $long
+  atr:
+    fn: atr
+    length: $atr_len
+filters:
+- name: vol
+  when: atr > $atr_min
+open:
+  long:
+    trigger: cross_above(ema_f, ema_s) and ema_m > ema_l and close > ema_l
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    pips: $sl_points
+  take_profit:
+    pct: $tp_pct
+  exit_when: time_is("21:55")
+evolution:
+  tune:
+    fast:
+      role: entry
+      choices:
+      - 2
+      - 3
+      - 5
+    slow:
+      role: entry
+      choices:
+      - 4
+      - 7
+      - 10
+    mid:
+      role: filter
+      choices:
+      - 20
+      - 22
+      - 50
+    long:
+      role: filter
+      choices:
+      - 75
+      - 77
+      - 100
+    atr_min:
+      role: filter
+      min: 4
+      max: 12
+      step: 2
+    sl_points:
+      role: stop
+      min: 150
+      max: 400
+      step: 50
+    tp_pct:
+      role: exit
+      min: 0.3
+      max: 1.0
+      step: 0.1
+risk:
+  size: default

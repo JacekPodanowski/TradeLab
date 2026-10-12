@@ -1,4 +1,6 @@
 # Harvested from ger40-dax-intraday-long-trend-variants#1 by the free research agents (2026-10-12); imported untested (T-64).
+# Inventor, 2026-10-12: the import wrote the stop as `price: $sl_points`, which the engine reads as a fixed price level
+# (350 on a 20,000 index: a stop never hit, 2,910 trades of +0.00R; W_PRICE_CONSTANT). Kept as it ran; v2 = the 350-point stop.
 tsf: '1.2'
 meta:
   id: ger40_four_ema_long

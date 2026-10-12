@@ -1,0 +1,118 @@
+tsf: '1.2'
+meta:
+  id: ger40_h1_dual_ma_long_trend
+  version: 2
+  name: GER40 H1 dual-MA long, stop and target in daily ATR
+  author: inventor
+  created: '2026-10-12'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: GER40 H1. Long only. v1 (above SMA 185 and SMA 16 at the 17:00 Berlin close, one a
+    day, held up to a day) and one change: the fixed 67-point stop and 185-point target become 0.3 and 0.85 daily ATR,
+    about their 2016-2026 average size, so the bracket keeps its size against the market as the index triples.
+
+    '
+  tags:
+  - trend
+  - indices
+  - invented
+  lineage:
+    parent: ger40_h1_dual_ma_long_trend@v1
+    origin: lab
+    changes:
+    - path: close
+      from: 'stop 67 points, target 185 points'
+      to: 'stop 0.3 x atr_d, target 0.85 x atr_d (D1 ATR 14)'
+    evidence:
+      why: 'v1 passes every bar of Proven (3Y +0.26 ±0.13 on 283, 10Y +0.11 ±0.07 on 950, direction and timing placebo
+        p <= 0.012, 3x slippage above 0), but its bracket is in fixed points: 67 points was ~0.45 daily ATR in 2016 and
+        ~0.25 in 2025, so v1 trades a different strategy each year (Manager, 2026-10-12: check the fragility). Scaling
+        to the daily ATR asks whether the edge is the trend-at-the-close entry or one bracket size. Proves: a swing score
+        at least v1''s on 3Y, 5Y and 10Y; kills: well below v1 (the edge was one lucky fixed size).'
+market:
+  symbols:
+  - GER40
+  timeframes:
+  - H1
+  context_timeframes:
+  - D1
+session:
+  timezone: Europe/Berlin
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - '16:59'
+    - '17:30'
+  flatten:
+    before_weekend: false
+  max_hold: 1d
+params:
+  slow: 185
+  fast: 16
+  min_price: 1000
+  sl_datr: 0.3
+  tp_datr: 0.85
+indicators:
+  sma_slow:
+    fn: sma
+    length: $slow
+  sma_fast:
+    fn: sma
+    length: $fast
+  atr_d:
+    fn: atr
+    length: 14
+    tf: D1
+filters:
+- name: above_floor
+  when: close > $min_price
+open:
+  long:
+    trigger: close > sma_slow and close > sma_fast
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    price:
+      long: close - $sl_datr * atr_d
+  take_profit:
+    price:
+      long: close + $tp_datr * atr_d
+evolution:
+  tune:
+    slow:
+      role: entry
+      choices:
+      - 100
+      - 150
+      - 185
+      - 200
+    fast:
+      role: entry
+      choices:
+      - 10
+      - 16
+      - 20
+      - 30
+    sl_datr:
+      role: stop
+      choices:
+      - 0.2
+      - 0.3
+      - 0.4
+      - 0.5
+    tp_datr:
+      role: target
+      choices:
+      - 0.6
+      - 0.85
+      - 1.1
+      - 1.4
+risk:
+  size: default

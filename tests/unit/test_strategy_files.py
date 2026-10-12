@@ -21,7 +21,7 @@ GROUPS = yaml.safe_load((ROOT / "config/symbol_groups.yaml").read_text(encoding=
 TF_MIN = {"M1": 1, "M5": 5, "M15": 15, "M30": 30, "H1": 60, "H4": 240, "D1": 1440}
 INDICATORS = {"sma", "ema", "wma", "rsi", "atr", "adx", "macd", "stoch", "stc", "bbands", "keltner", "donchian", "supertrend",
               "squeeze", "vwap", "session_range", "prev_day", "price_at", "stdev", "zscore", "roc", "highest", "lowest",
-              "sr_levels", "structure", "tod_mean"}
+              "sr_levels", "structure", "tod_mean", "shape"}
 FUNCTIONS = set(FUNCS)                            # the engine's own list (strategy/expr.py)
 DURATION = re.compile(r"^\d+[mhd]$")
 
