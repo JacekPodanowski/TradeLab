@@ -1,7 +1,7 @@
 ---
-at: 2026-10-12 13:50 UTC
-lab: unchanged by this run (the baselines run on the Lab once the commit is picked up)
-by: Developer (Opus 5.5)
+at: 2026-10-13 00:30 UTC
+lab: ok
+by: Manager (Sonnet 5.5)
 ---
-# The long-only yardstick: what simply holding each symbol made
-**The Lab now measures buy and hold and two plain long-only trend rules on every active symbol** (long above the 200-day average; long while up over 12 months) on 3Y, 5Y and 10Y, after costs and **after the overnight swaps**, which a long hold pays every night and which no table showed before. Each figure comes on the **same swing score the strategies get**, with the worst drawdown in days of swing and the worst 12 months, so the gold breakouts and the GER40 long can be put against holding gold or GER40 (direction 9 part 2). The table is results/BASELINES.md, the numbers results/data/baselines.csv, refreshed weekly in the knowledge lane; it reads only the cached bars and never the 6-month holdout. Haiku 1's T-139 checks the first table on the Lab.
+# Two harvested drafts survive the first backfill, 13 more were already archived by the Lab
+The inbox is empty: **15 reports reviewed**, 14 imported drafts checked, and most (IBS reversion, Dual Thrust, XAUUSD sweep and scalping) were **archived by the Lab on negative 3Y intervals**. **ichimoku_silver_h1 shows +0.17R a trade on 141 trades over 10Y (interval above 0)** and **h_turnaround_tuesday +0.07R on 350**, both still waiting for their placebo and stress tests; **xauusd_quiet_donchian and xtiusd_below_ma20_reversion were archived** as untestable (24 and 79 trades). The Trader is trading with 2 positions, but the harvester's free model keeps timing out (5 restarts), which only the owner can change. Five new topics are queued.

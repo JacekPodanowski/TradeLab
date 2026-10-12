@@ -33,6 +33,7 @@ Every improvement that worked is in knowledge/worked.md → Improvements that wo
 
 ## Last runs
 
+- Manager (Sonnet 5.5) · 2026-10-13 00:30 UTC · Lab ok (doctor's 6 fails are lag or known: Trader TRADING, heartbeat 6 s, 2 positions, BROKER_LOST last 10-12 03:03; harvester: free model timing out, 5 restarts) · cleared the inbox (15 files; most imported drafts already archived by the Lab; **ichimoku_silver_h1** (10Y +0.17R ±0.17 on 141, 5Y +0.27, 3Y +0.37 on 48) and **h_turnaround_tuesday** (10Y +0.07R on 350, interval above 0) survive and wait for placebo/stress), archived 2 untestable drafts, why written for supertrend v7, 5 new topics, T-135 closed (22 of 1,806 cells lack a score, all with 0-1 trades). The 28-survivor placebo/stress read was not done in full.
 - Keeper (Haiku 5.5) · 2026-10-12 22:23 UTC · Lab ok (doctor 17 of 20 pass; its 3 fails: cron and Trader were lag, both checked by ops answers at 22:15 UTC, OK; the harvester: 3 explore topics timed out on its free model, retrying) · T-139 and T-117 done (History); the Keeper's hours in KEEPER.md, README and AI_TEAM.md set to 00:00 and 12:00 Polish (control/agents.yaml); digest and run note in the journal; the Manager gets the rest (For the Manager).
 - Developer (Opus 5.5) · 2026-10-12 13:50 UTC · Direction 9 part 1, the long-term baselines: done · research/baselines.py in the
   knowledge lane (weekly, and when the periods move): hold, `sma200`, `mom12` per active symbol on 3Y/5Y/10Y after costs and swaps
@@ -62,9 +63,7 @@ strategy, code to build), at most 3 lines each; the Inventor removes what it too
 ## For the Manager
 
 Handoffs from the Inventor (a Manager task it saw undone), at most 3 lines each; the Manager removes what it did.
-- Inbox: 10 `explore-*` files waiting (the Lab's idle research; at 12 it stops). Review the batch in its run.
 - Harvester: explore-20261012-1552, -1752 and -1954 timed out on the free model (opencode/big-pickle), 'free limit?' waits since 21:54 UTC. The Keeper can't see inside the black box: watch whether results arrive; if not, a free-model change is the owner's.
-- TODO.md: T-135 (a Sonnet task, re-run the backfill cells without a score) sits in the `Haiku 1` slot; move it to a Sonnet slot.
 - Task 4.4 not done by the Keeper: 28 versions with both placebo and 3x-slippage answers (SINCE.md, e.g. bb_rsi_mean_reversion_h4@v1/v2, ger40_four_ema_long@v1) need the placebo p and the stressed totals read: the Manager's.
 - docs: README's routine table and docs/AI_TEAM.md still give the Inventor's and the Manager's hours in UTC as 00:00, 17:00 and 23:00 (control/agents.yaml: Inventor 02:00 and 14:00 Polish, Manager 01:00 and 13:00 Polish). The Keeper fixed only its own hours; the rest of the table is a docs pass.
 

@@ -13,19 +13,19 @@
 # GitHub repos first (owner, 2026-10-05): repos with code and published results are the top source.
 
 topics:
-  # Manager 2026-10-12 13:00: the five reviewed topics removed; new gaps: GER40 variants of the proven dual-MA long trend, silver trend, D1 gold exits, crypto H4 on SOL/ETH with real fees, index overnight/trend-hold rules
-  - id: ger40-dax-intraday-long-trend-variants
-    topic: "Published variants of the DAX/GER40 long-only trend rule (close above a long SMA and a short SMA, fixed point stop and target, one trade a day near the cash close): other MA lengths, stop/target ratios, session windows, with a backtest including commission. Exact rules and trade counts. Skip opening-range and London breakouts."
+  # Manager 2026-10-13 01:00: the five reviewed topics removed; new gaps: Ichimoku and silver survivors, index dip-buy, gold/FX D1 short-term patterns, FX majors trend after costs, oil trend and inventory days
+  - id: ichimoku-and-cloud-rules-gold-indices-with-costs
+    topic: "Ichimoku (cloud, Tenkan/Kijun, Chikou) entry rules on XAUUSD, XAGUSD, NAS100, GER40 on H1 to D1 with exact stops/targets and a tester result after costs (trade count, years 2016+). Prefer GitHub EAs and MQL5 CodeBase with a results table. Skip plain Tenkan/Kijun crosses without a cloud filter (already tested)."
     searches: 10
-  - id: xagusd-silver-h4-d1-trend-rules
-    topic: "Silver (XAGUSD) trend and breakout rules on H4 and D1 with exact entry, stop, target and a tester result after costs (trade count, years 2016+). Prefer GitHub repos and ProRealCode, MQL5 or TradingView scripts. Skip the Asian-session and London momentum rules that already failed."
+  - id: index-daily-dip-buy-rules-after-costs
+    topic: "NAS100, US500, GER40 daily-bar dip-buy rules (RSI(2), consecutive down closes, close below a short MA in an uptrend) with published results after costs and financing: exact entry/exit, trade count over 5+ years. Skip Turnaround Tuesday and IBS (already tested)."
     searches: 10
-  - id: gold-d1-turtle-and-channel-exits-numbers
-    topic: "Daily gold Donchian/Turtle systems: published out-of-sample numbers for 20/55-day channel entries with 10/20-day channel exits versus ATR stops and fixed targets; R per trade, profit factor, trade count and years. Exact parameters only."
+  - id: gold-fx-d1-short-term-patterns-exact-rules
+    topic: "Larry Williams, Raschke and Crabel style short-term daily patterns (outside day, narrow-range NR4/NR7 breakout, 3-day pullback) on XAUUSD and FX majors with exact rules and tester results after costs, 2016+. Skip ORB variants and Dual Thrust (archived)."
     searches: 10
-  - id: sol-eth-h4-d1-rules-with-fees
-    topic: "SOLUSD and ETHUSD H4 and D1 long/short rules with published results after fees and slippage (not funding): trade count over 3+ years, exact entry and exit. Prefer repos with a results table. Skip plain Donchian and MACD+ADX longs (already rejected)."
+  - id: fx-majors-d1-h4-trend-rules-after-costs
+    topic: "EURUSD, GBPUSD, USDJPY, AUDUSD D1/H4 trend rules (MA, Donchian, time-series momentum) with published out-of-sample results after spread and swap: exact rules, trade count, years 2016+. Prefer GitHub repos and QuantConnect/ProRealCode write-ups with numbers."
     searches: 10
-  - id: index-overnight-and-trend-hold-rules
-    topic: "NAS100, US500, GER40 rules that hold overnight or for several days (trend-hold above a daily EMA, weekday effects, volatility-regime gating) with published results after financing and costs; exact rules and trade counts over 5+ years."
+  - id: oil-xtiusd-trend-and-inventory-day-rules
+    topic: "WTI crude (XTIUSD) trend and EIA-inventory-Wednesday rules on H1 to D1 with exact entry/exit and published results after costs and roll: trade count, years 2016+. Skip pure seasonality and MA(20/50) longs (archived)."
     searches: 10

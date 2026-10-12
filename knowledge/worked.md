@@ -18,7 +18,7 @@ the entry when it switches versions; the Inventor reads this section before it e
 - **What changed:** close.break_even: none → at_r: $be_at_r (2.0), lock 0.05R
 - **Before → after (R a trade, after costs):** 3Y +0.21 ±0.14 → +0.21 ±0.14; 5Y +0.14 ±0.11 → +0.14 ±0.11; 10Y +0.17 ±0.09 on 1,312 trades → +0.17 ±0.09 on 1,312 (10Y total +223.3R → +224.7R). Placebo p 0.015 (5Y) / 0.001 (10Y); at 3× slippage 5Y +91.8R, 10Y +178.6R.
 - **The rule's numbers (swing score, T-120):** 3Y score 2.55→2.57, 5Y score 2.12→2.13, 10Y score 2.86→2.87, 10Y gain +3.01 se
-- **Why it worked:** TODO (Manager)
+- **Why it worked:** a break-even at 2R (locking 0.05R) touches only the rare trades that run 2R and then fall back to entry: the trade count stays 1,312 and the 10Y total moves +223.3R → +224.7R (+1.4R), so it removed a few full-stop losses after a big open profit and changed nothing else. It wins the swing score by a small margin (+3.01 se on 10Y), not by new edge. **Lesson:** v4's 3-ATR stop already did the work; further exit tweaks on this family are near noise, the next gain must come from the entry or a filter (which trades are taken), not from the exit.
 - **Built by:** lab; switched by the Lab, by the rule (CLAUDE.md task F), 2026-10-12.
 
 #### supertrend_ema200_trend v4 over v3 · 2026-10-09

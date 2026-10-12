@@ -82,3 +82,5 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-12 · **overnight_extreme_fade** · 3Y -0.09R/tr ±0.06 on 1129: loses now, the interval is below 0
 - 2026-10-12 · **xauusd_ema_scalping** · 3Y -0.29R/tr ±0.14 on 1552: loses now, the interval is below 0
 - 2026-10-12 · **xauusd_liquidity_sweep** · 3Y -0.51R/tr ±0.05 on 1555: loses now, the interval is below 0
+- 2026-10-12 · **xauusd_quiet_donchian** · 10Y 24 trades (+0.05R/tr, interval spans 0): the ADX<22 quiet filter on a 55/20 daily gold breakout fires about 2 times a year, can never reach 100 trades (untestable)
+- 2026-10-12 · **xtiusd_below_ma20_reversion** · 10Y -0.04R/tr on 79 trades, interval spans 0; no stop, about 8 trades a year, never reaches 100 (untestable)
