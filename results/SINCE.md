@@ -2,7 +2,7 @@
 
 What the Lab produced since the Manager's and the Inventor's last run, then the decisions left for each. Read this first, open a report only for a line that needs it (MANAGER.md 0, INVENTOR.md 0). Written by lab-sync; numbers are the analyzer's.
 
-Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only (at the measured speed).
+Research queue: empty: the cores are free.
 
 ## Manager: since its last run (2026-10-11 23:10, 160716e)
 - backfill: 12 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
@@ -15,7 +15,7 @@ Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only 
   - outside_day_reversal: needs_more_data (EvidenceError: decide.climb_better: unknown method 'climb_score' (known: any, bh, bootstra)
   - … 1 more
 - job answers: 6 new → results/jobs/<name>.md: auto-placebo-ger40_h1_dual_ma_long_trend-v1, auto-placebo-volatility_regime_momentum-v1, auto-placebo-xauusd_d1_regime_pullback-v1 …
-- evolver: 7 search(es) → results/EVOLVER.md: 7 kept, 0 refused, 0 error(s)
+- evolver: 8 search(es) → results/EVOLVER.md: 8 kept, 0 refused, 0 error(s)
   - chandelier_exit_trend: nothing (no evolution: no step better on train, at full and half steps)
   - disc_nas100_h1_252699_up06_f: nothing (no evolution: no step better on train, at full and half steps)
 - drafts from the free agents → research/intake.jsonl: 19 archived, 31 imported, 2 invalid
@@ -44,7 +44,7 @@ Decisions left for the Manager:
   - outside_day_reversal: needs_more_data (EvidenceError: decide.climb_better: unknown method 'climb_score' (known: any, bh, bootstra)
   - … 1 more
 - job answers: 12 new → results/jobs/<name>.md: auto-placebo-bb_rsi_mean_reversion_h4-v2, auto-placebo-ger40_h1_dual_ma_long_trend-v1, auto-placebo-golden_master-v4 …
-- evolver: 12 search(es) → results/EVOLVER.md: 12 kept, 0 refused, 0 error(s)
+- evolver: 13 search(es) → results/EVOLVER.md: 13 kept, 0 refused, 0 error(s)
   - bb_rsi_mean_reversion_h4: nothing (no evolution: no step better on train, at full and half steps)
   - chandelier_exit_trend: nothing (no evolution: no step better on train, at full and half steps)
 - drafts from the free agents → research/intake.jsonl: 24 archived, 37 imported, 4 invalid
