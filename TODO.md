@@ -121,6 +121,7 @@ The Inventor's (PLAN.md direction 8 part 4), or an Opus session. Small. **Blocke
 
 ## History
 
+2026-10-12 · Add the Researcher and "The Nature of Money" compendium · MEDIUM · DONE · owner's order: knowledge/compendium.md → knowledge/worked.md (code, tests, docs follow); the compendium is now the Researcher's daily scientific report (RESEARCHER.md, agent/prompts/researcher.md, control/agents.yaml: Opus medium, 06:00 Polish time), past market states in knowledge/history/; the Lab reads CNN's and the crypto Fear & Greed daily at 05:00 (research/sentiment.py → results/SENTIMENT.md, results/data/sentiment.csv, history since 2021 / 2018) and queues a daily `news-<day>` topic for the free agents (→ research/news/)
 2026-10-12 · Sync the PC's bars for the seven new symbols and speed up `bars pull` · SMALL · DONE · the PC holds all seven from the VPS (20.7M bars, 3 min 43 s, no month missing on the VPS); `bars pull` now fetches 12 months at once (pcbars.py), BarCache.ensure writes under a lock, a test for it
 
 2026-10-12 · Download the seven new symbols' history on the VPS (T-124) · SMALL · DONE · all seven 100% in 1 h 40 min with 7 workers (no throttling; the loop relaunches after a container restart), data/ 4.0 GB; XNGUSD from 2017-07

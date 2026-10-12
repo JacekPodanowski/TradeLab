@@ -7,7 +7,7 @@ RULE = "### {id} · {title}\n**Rule:** x\n{tested}\n**Use:** y\n\n"
 def _repo(tmp_path, topic: str, proven: str = ""):
     (tmp_path / "knowledge").mkdir()
     (tmp_path / "knowledge" / "gold.md").write_text("# Gold\n\n" + topic, encoding="utf-8")
-    (tmp_path / "knowledge" / "compendium.md").write_text(f"# C\n\n## Proven\n\n{proven}\n## Under test\n", encoding="utf-8")
+    (tmp_path / "knowledge" / "worked.md").write_text(f"# C\n\n## Proven\n\n{proven}\n## Under test\n", encoding="utf-8")
     (tmp_path / "formations" / "archive").mkdir(parents=True)
     (tmp_path / "formations" / "conf.yaml").write_text("status: confirmed\n")
     (tmp_path / "formations" / "open.yaml").write_text("status: needs_more_data\n")

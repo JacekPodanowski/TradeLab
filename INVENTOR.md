@@ -192,7 +192,7 @@ A strategy **works** (owner, 2026-10-06) when it is profitable in **every backfi
 are our best material: an edge that has held for ten years is worth more variants than a new idea. On
 2026-10-06 that is index_orb and supertrend_ema200_trend (whose 5Y and 10Y intervals still touch 0). The Lab
 gives every such version its placebo and 3× slippage tests by itself (results/jobs/auto-*): read them first.
-**Read knowledge/compendium.md → Improvements that worked before you change any strategy:** every change that made
+**Read knowledge/worked.md → Improvements that worked before you change any strategy:** every change that made
 a version better, with why it worked (supertrend v2: the next timeframe up must agree). Try a proven kind of
 change on the other strategies first, and write each new version's `lineage.evidence.why` so its own entry can be
 written when it wins.
@@ -219,9 +219,10 @@ variant counts in the ledger, like any other.
    an empty queue until your next run (7 to 17 hours) is wasted time. With a queue under 12 hours, send **10 to 20
    tests a run** (versions, research jobs, formations; more when the queue is empty), each a different idea or one
    change on a working family, never padding. Every test is a ledger trial, so each still needs its hypothesis.
-1. **Think first.** What do our numbers say that nobody has used? Read knowledge/compendium.md (what is proven:
+1. **Think first.** What do our numbers say that nobody has used? Read knowledge/worked.md (what is proven:
    build on it), knowledge/failed.md (the map), results/BACKFILL.md, the formations' reports and what the
-   Manager put in knowledge/ from the research.
+   Manager put in knowledge/ from the research. knowledge/compendium.md ("The Nature of Money", the Researcher's)
+   says what the market is doing now and which laws are untested: an invention can be the trade on such a law.
 2. **Write the idea in PLAN.md → Inventions** before you build it: the hypothesis, the mechanism (who is
    forced to trade, why it isn't arbitraged away), the test, what would prove or kill it.
 3. **Build it:** a formation, a research job, or a strategy (10 to 20 tests a run: new strategies, versions, jobs and
@@ -252,7 +253,7 @@ count as proven or to be switched on** (knowledge/README.md: Proven; the placebo
 (the first run on or after the 1st; sooner when a result shows a rule is wrong), judge them **with the Lab's own
 history, not with opinion**: what the archive rule took and what a later version or a longer period showed it should
 have kept (results/ARCHIVE.md, knowledge/failed.md, research/archive_watch.json); which switches the better-version
-rule made and how the new version did afterwards (results/EVOLVER.md, the compendium's Improvements that worked);
+rule made and how the new version did afterwards (results/EVOLVER.md, worked.md's Improvements that worked);
 which "proven" strategies later lost on newer data. Count both kinds of mistake, a good strategy lost and a bad one
 kept, and ask what a better rule would have done on that history (replay it in a research job, never by hand-picked
 examples). Then act by size: a **number inside its bounds** in control/evidence.yaml you set yourself with the

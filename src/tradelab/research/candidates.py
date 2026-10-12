@@ -14,7 +14,7 @@ counts. Nothing is ever rewritten: a job file stays as the record of what was as
 
 switch_better (owner, 2026-10-09; CLAUDE.md task F): once a newer version's two jobs have answered, the Lab applies
 "a better version replaces the older one" itself: pin the newer, prune the older, and a draft entry in
-knowledge/compendium.md -> Improvements that worked (the Manager adds only the why). "Better" is the swing score
+knowledge/worked.md -> Improvements that worked (the Manager adds only the why). "Better" is the swing score
 (T-120, owner 2026-10-12: on at once, no shadow step; the gate decide.switch_better): a higher score in 3Y and 5Y,
 a 10Y paired gain at equal swing >= 1.3 se, >= 100 trades, total > 0 and the cost guard in each, from the versions'
 daily R (the backfill cells' trade logs in data/research/backfill/); `objective: total` in control/evolution.yaml
@@ -235,9 +235,9 @@ def gates(root: Path, fam: str, ver: int) -> tuple[str, dict]:
 
 
 def _rule_pins(root: Path) -> set[tuple[str, int]]:
-    """(family, version) pairs the rule already pinned: the compendium's `#### <family> vN over vM` entries. Any
+    """(family, version) pairs the rule already pinned: worked.md's `#### <family> vN over vM` entries. Any
     other pin was chosen by hand (the owner) and is never switched away from."""
-    p = Path(root) / "knowledge" / "compendium.md"
+    p = Path(root) / "knowledge" / "worked.md"
     text = p.read_text(encoding="utf-8") if p.exists() else ""
     return {(m[1], int(m[2])) for m in re.finditer(r"(?m)^#### ([a-z0-9_]+) v(\d+) over v\d+", text)}
 
@@ -276,9 +276,9 @@ def _entry(root: Path, fam: str, new: int, olds: list[int], cells, num, today, w
             f"{today.isoformat()}.\n")
 
 
-def _compendium_add(root: Path, entry: str) -> bool:
+def _worked_add(root: Path, entry: str) -> bool:
     """The entry at the top of Improvements that worked (newest first); False when the file has no such section."""
-    p = Path(root) / "knowledge" / "compendium.md"
+    p = Path(root) / "knowledge" / "worked.md"
     text = p.read_text(encoding="utf-8")
     head = text.find("## Improvements that worked")
     if head < 0:
@@ -294,7 +294,7 @@ def _compendium_add(root: Path, entry: str) -> bool:
 def switch_better(root: Path, today: date | None = None, data: Path | None = None) -> dict:
     """Apply the rule (CLAUDE.md task F): a newer version that is `better` than an older one in the portfolio, whose
     placebo and stress jobs passed, replaces it (`pin: [vNew], prune: [vOld]`, evolver/portfolio.py), with a draft
-    entry in knowledge/compendium.md. Returns {"switched": [(family, new, [olds])], "waiting": [(family, new, why)]}:
+    entry in knowledge/worked.md. Returns {"switched": [(family, new, [olds])], "waiting": [(family, new, why)]}:
     "waiting" = better on the numbers but not switched (jobs not answered, a job failed, an older version pinned by hand)."""
     from ..evolver import portfolio as pf
     root, today = Path(root), today or date.today()
@@ -349,7 +349,7 @@ def switch_better(root: Path, today: date | None = None, data: Path | None = Non
             pf.write_switch(root, fam, new, beaten, f"v{new} replaces {', '.join(f'v{o}' for o in beaten)} "
                                                     f"(the Lab, by the {'score' if by_score else 'total'} rule, "
                                                     f"{today.isoformat()})")
-            _compendium_add(root, _entry(root, fam, new, beaten, cells, num, today, why))
+            _worked_add(root, _entry(root, fam, new, beaten, cells, num, today, why))
             out["switched"].append((fam, new, beaten))
             live = [v for v in live if v not in beaten]
             log.info("switch: %s v%d replaces %s", fam, new, beaten)

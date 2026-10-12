@@ -59,6 +59,12 @@ For the Manager and every agent session the WebHarvester is a **black box**: nev
    lists). The free agents never idle; HARVESTER.md lists the latest five. **At most 12 idle reports** (`explore-*`)
    may wait in `research/inbox/free/` (owner, 2026-10-10; 12 since 2026-10-12): at 12 the idle topic stops until the Manager clears them
    (`EXPLORE_INBOX_MAX` in harvester.py).
+2c. **The daily news** (owner, 2026-10-12): every day from 05:00 Polish time the sync queues `news-<yyyymmdd>` first
+   in the queue (after the one running): the last 24 hours' market news for our symbols, the calendar ahead, the
+   whole picture (risk-on or off, the dollar, rates, volatility), dated sources only, no drafts. Its result goes to
+   `research/news/<yyyymmdd>.md` (the last 14 days), not the inbox: nobody reviews it; the Researcher reads it
+   (RESEARCHER.md). The crowd's mood (the Fear & Greed indexes) is not the agents' job: the Lab reads it itself
+   (`research/sentiment.py`, results/SENTIMENT.md).
 3. **The Manager** reviews each result like any inbox file (CLAUDE.md task B, MANAGER.md task 4: keep / merge /
    drop; an imported draft only once it survives its tests: then it checks the file codes the item's rules),
    deletes it, and removes the topic from `research/topics.yaml`. A topic runs once; to run it again, give
@@ -90,7 +96,7 @@ see **only what we copy for them**, never a path into TradeLab:
 - The `harvester` container mounts **only** the WebHarvester repo, the source code (read-only, for the runner)
   and OpenCode's login file: never the TradeLab repo, `.env` or `data/`. What they need from TradeLab is in
   `brief/`, as copies: the format, generic examples (archived textbook ideas), failed.md, our costs, the engine's
-  vocabulary. **Never** the compendium, under_test.md, our strategies or formations, results or numbers of ours
+  vocabulary. **Never** the compendium, worked.md, under_test.md, our strategies or formations, results or numbers of ours
   beyond failed.md. `research/brief/README.md` says what may go in.
 - WebHarvester's `opencode.json` allows the shell (the agents use `curl` for the GitHub API and Reddit's RSS),
   denies any folder outside theirs and the TradeLab folder (since 2026-10-09: `ask` made a headless run refuse the

@@ -107,7 +107,7 @@ For the Manager).
    For the Manager.
 2. **The knowledge waiting room's clear cases** (MANAGER.md → Task 3's table, its first three rows only): `tradelab
    knowledge check`; a rule whose tests all confirmed, or a negative rule whose test failed → its full text to
-   `knowledge/compendium.md`; all its tests failed → one line in `knowledge/failed.md`; out of under_test.md.
+   `knowledge/worked.md`; all its tests failed → one line in `knowledge/failed.md`; out of under_test.md.
    Undecided, a retest, or a test that looks broken → the Manager's.
 3. **The Lab digest:** in today's `research/journal/<UTC date>.md`, under `Keeper (Haiku 5.5) · Lab digest <hh>:00`,
    at most 15 lines from results/SINCE.md and the results that changed since your last run: backfill verdicts,

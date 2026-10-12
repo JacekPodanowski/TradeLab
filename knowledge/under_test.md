@@ -2,8 +2,8 @@
 
 Every rule here waits for its test (its `**Tested by:**` line: a formation, a strategy, or, for a fact our tools
 are built on, the unit test or tools-audit item that applies it). **Nothing here is proven: don't build on it as
-if it were** (that is [compendium.md](compendium.md)). When the test answers, the rule leaves this file:
-**confirmed → its full text moves to compendium.md's Proven; failed → one line in [failed.md](failed.md)**.
+if it were** (that is [worked.md](worked.md)). When the test answers, the rule leaves this file:
+**confirmed → its full text moves to worked.md's Proven; failed → one line in [failed.md](failed.md)**.
 `tradelab knowledge check` lists every rule here with its tests' state and says which one must move. A new rule
 comes in only with its test (knowledge/README.md).
 

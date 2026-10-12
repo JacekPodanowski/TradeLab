@@ -26,7 +26,7 @@ exam comes before real money):
 **Where we stand (2026-10-10):** two proven (index_orb, supertrend) plus two gold drift candidates, two on the demo (index_orb v2, supertrend
 v4). The Lab imports the free agents' drafts by itself: two of ~60 survived (the gold H4 breakouts), the rest are
 archived or with the Inventor. Gold and NAS100 trends carry nearly every result of 2023-26; the 10Y decides.
-Every improvement that worked is in knowledge/compendium.md → Improvements that worked.
+Every improvement that worked is in knowledge/worked.md → Improvements that worked.
 
 ## Last runs
 

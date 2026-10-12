@@ -226,7 +226,7 @@ def _families(text: str) -> dict:
 
 
 def switches(root: Path, base: Baseline) -> list[str] | str:
-    """Version switches (pin / prune moved in control/portfolio.yaml), families switched on or off, new compendium entries."""
+    """Version switches (pin / prune moved in control/portfolio.yaml), families switched on or off, new worked.md entries."""
     new, old = _families(_read(root, "control/portfolio.yaml")), _families(base.text("control/portfolio.yaml") or "")
     out = []
     for fam, cfg in new.items():
@@ -236,11 +236,11 @@ def switches(root: Path, base: Baseline) -> list[str] | str:
         if fam in old and bool(cfg.get("enabled")) != bool(was.get("enabled")):
             out.append(f"{fam}: {'now trades' if cfg.get('enabled') else 'stopped trading'}")
     heads = lambda t: {l for l in t.splitlines() if l.startswith("#### ")}      # noqa: E731
-    entries = sorted(heads(_read(root, "knowledge/compendium.md")) - heads(base.text("knowledge/compendium.md") or ""))
-    out += [f"compendium entry {e[5:]}" for e in entries]
+    entries = sorted(heads(_read(root, "knowledge/worked.md")) - heads(base.text("knowledge/worked.md") or ""))
+    out += [f"worked.md entry {e[5:]}" for e in entries]
     if not out:
         return QUIET + "version switches"
-    return [f"- version switches and improvements → control/portfolio.yaml, knowledge/compendium.md: {len(out)}"] + \
+    return [f"- version switches and improvements → control/portfolio.yaml, knowledge/worked.md: {len(out)}"] + \
            [f"  - {o[:130]}" for o in out[:CAP["switch"]]]
 
 
@@ -290,11 +290,11 @@ def harvested_survivors(root: Path) -> list[str]:
     return out
 
 
-def compendium_todo(root: Path) -> str | None:
+def worked_todo(root: Path) -> str | None:
     """Improvements-that-worked entries whose why the Lab left for the Manager (T-71 writes `**Why it worked:** TODO`)."""
-    todo = [b.splitlines()[0].strip() for b in _read(root, "knowledge/compendium.md").split("\n#### ")[1:]
+    todo = [b.splitlines()[0].strip() for b in _read(root, "knowledge/worked.md").split("\n#### ")[1:]
             if "**Why it worked:** TODO" in b.split("\n## ")[0]]
-    return f"- compendium entries marked why TODO: {len(todo)} ({'; '.join(todo[:3])}) → knowledge/compendium.md" if todo else None
+    return f"- worked.md entries marked why TODO: {len(todo)} ({'; '.join(todo[:3])}) → knowledge/worked.md" if todo else None
 
 
 def looks_broken(root: Path) -> str:
@@ -336,7 +336,7 @@ def decisions(root: Path, agent: str) -> list[str]:
                      + (", ".join(alive[:5]) + (" …" if len(alive) > 5 else "") if alive else "none"))
         lines.append(looks_broken(root))
         lines += archive_waiting(root)
-        todo = compendium_todo(root)
+        todo = worked_todo(root)
         lines += [todo] if todo else []
     else:
         lines += [l for l in archive_waiting(root) if "Inventor" in l or "formations inconclusive" in l] or \

@@ -45,6 +45,8 @@ results/
 │                         `manager:` / `inventor:` commit (PLAN.md → Last runs as the fallback), the decisions left for it, one card
 │                         per inbox file; ≤ 80 lines, each names the report to open; a source not built yet says so (T-70)
 ├── DATA.md               the research worker, weekly: suspect M1 bars per symbol (broken, wick spikes, jumps)
+├── SENTIMENT.md          the research worker, daily from 05:00 Polish time (research/sentiment.py): CNN's Fear & Greed today,
+│                         its seven indicators' scores, the crypto Fear & Greed; for the Researcher (RESEARCHER.md)
 ├── families/
 │   └── london_breakout.md   lineage, variant comparison, best/worst segments, MFE/MAE, skips
 ├── charts/               <family>_equity.svg (cumulative R per variant), <family>_hours.svg (E by hour × weekday); SVG, dark theme
@@ -54,6 +56,7 @@ results/
 │   ├── variants.csv
 │   ├── backtests.csv
 │   ├── findings.csv
+│   ├── sentiment.csv     one row a day: CNN's Fear & Greed (since 2021) and its indicators' raw values, the crypto index (since 2018)
 │   └── invert.csv        every version the invert screen judged (written every run)
 └── history/
     └── 2026-W40/         weekly frozen copy

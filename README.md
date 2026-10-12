@@ -92,7 +92,7 @@ Status: **Phase 1 built; the Trader trades the strategies on the demo**, live tr
 | Broker accounts and cTrader keys | [docs/BROKER.md](docs/BROKER.md) |
 | GitHub link and token | [docs/GITHUB.md](docs/GITHUB.md) |
 | The AI team (the Manager, the Inventor, the WebHarvester's free research agents, the Formationer tool) and how the AI connects | [docs/AI_TEAM.md](docs/AI_TEAM.md) |
-| Formations under test / market knowledge (the compendium) | [formations/](formations/README.md) / [knowledge/](knowledge/README.md) |
+| Formations under test / market knowledge (worked, under test, failed; the compendium: the Researcher's report) | [formations/](formations/README.md) / [knowledge/](knowledge/README.md) |
 | Messages with the partner project | [docs/COMMUNICATION.md](docs/COMMUNICATION.md), [docs/PARTNER.md](docs/PARTNER.md) |
 | Tests | [tests/README.md](tests/README.md) |
 | Improvement ideas (agent → you) | [IDEAS.md](IDEAS.md) |

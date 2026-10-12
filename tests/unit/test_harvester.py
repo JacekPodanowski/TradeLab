@@ -5,9 +5,19 @@ import subprocess
 import time
 from datetime import datetime, timedelta, timezone
 
+import pytest
+
 from tradelab.research import harvester as hv
 
 NOW = datetime(2026, 10, 3, 12, 0, tzinfo=timezone.utc)
+
+_NEWS = hv._news
+
+
+@pytest.fixture(autouse=True)
+def _no_daily_news(monkeypatch):
+    """The daily news topic follows the real clock: off here, except in its own test (which calls _NEWS)."""
+    monkeypatch.setattr(hv, "_news", lambda *a, **k: None)
 
 
 def _setup(tmp_path):
@@ -169,11 +179,13 @@ def test_sync_writes_three_brief_files_and_nothing_private(tmp_path, monkeypatch
     (root / "knowledge").mkdir()
     (root / "knowledge" / "failed.md").write_text("# Failed\n\n- rsi2 failed\n")
     (root / "knowledge" / "compendium.md").write_text("our proven edge")
+    (root / "knowledge" / "worked.md").write_text("what worked for us")
     (work / "brief").mkdir()
     (work / "brief" / "old.md").write_text("stale")
     hv.sync(root, work, root / "data")
     assert sorted(p.name for p in (work / "brief").iterdir()) == ["how.md", "known.md"]   # no costs.yaml here
     brief = "".join(p.read_text(encoding="utf-8") for p in (work / "brief").iterdir())
+    assert "what worked for us" not in brief
     assert "our proven edge" not in brief and "for us, not them" not in brief
     assert "the format" in (work / "brief" / "how.md").read_text() and "- rsi2 failed" in brief
     _fake_opencode(monkeypatch)
@@ -305,3 +317,33 @@ def test_a_running_agent_writes_its_live_line(tmp_path):
     assert "Websearch" in out and "done" in out
     assert hv.read_live(tmp_path).startswith("1 searches or page reads")
 
+
+def test_the_daily_news_topic_is_queued_first_once_a_day_from_five_polish_time(tmp_path):
+    root, work = _setup(tmp_path)
+    (work / "queue").mkdir()
+    ledger = {}
+    early = datetime(2026, 10, 12, 2, 59, tzinfo=timezone.utc)              # 04:59 in Poland (CEST)
+    assert _NEWS(root, work, ledger, early) is None
+    tid = _NEWS(root, work, ledger, early + timedelta(minutes=1))
+    assert tid == "news-20261012" and ledger[tid]["status"] == "queued"
+    text = (work / "queue" / f"{tid}.md").read_text(encoding="utf-8")
+    assert text.startswith("<!-- order: 0 -->") and "NEWS, not a strategy search" in text and "XAUUSD" in text
+    assert _NEWS(root, work, ledger, early + timedelta(hours=10)) is None  # once a day
+    assert _NEWS(root, work, ledger, early + timedelta(days=1, minutes=1)) == "news-20261013"
+
+
+def test_a_news_result_goes_to_research_news_not_the_inbox(tmp_path):
+    root, work = _setup(tmp_path)
+    (work / "results").mkdir()
+    news = root / "research" / "news"
+    news.mkdir(parents=True)
+    for d in range(1, 15):
+        (news / f"202609{d:02d}.md").write_text("old")
+    r = work / "results" / "news-20261012.md"
+    r.write_text("# news\n" + "x" * 300)
+    os.utime(r, (time.time() - 60, time.time() - 60))
+    out = hv.sync(root, work, root / "data")
+    assert "news-20261012" in out["collected"] and not r.exists()
+    assert (news / "20261012.md").read_text().startswith("# news")
+    assert not (root / "research" / "inbox" / "free" / "news-20261012.md").exists()
+    assert len(list(news.glob("*.md"))) == hv.NEWS_KEEP and not (news / "20260901.md").exists()

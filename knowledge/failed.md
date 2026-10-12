@@ -4,7 +4,7 @@ One short line each: what was claimed, what tested it, what came out. Kept so no
 adds a line whenever a test fails (knowledge/README.md). The full files are in `formations/archive/` and
 `strategies/archive/` (`tradelab archive restore` brings one back if new evidence appears).
 
-## Rules from the compendium
+## Rules from the knowledge files
 - **K-algo-007 · Volatility-targeting funds cut equity exposure after volatility spikes** · tested by formation atr_spike_mean_reversion → rejected · atr_spike_mean_reversion: no edge: excess -0.29 ATR, 90% CI top +0.03 < 0.1
 - **K-crypto-001 · Bitcoin is thinnest and quietest at weekends** · tested by formation btc_weekend_monday_fade → rejected · btc_weekend_monday_fade: no edge: excess -0.26 ATR, 90% CI top -0.06 < 0.1
 - **K-gold-002 · Round $100 levels slow gold down** · tested by formation round_number_reaction_gold → rejected · round_number_reaction_gold: no edge: excess +0.01 ATR, 90% CI top +0.06 < 0.1 · outside studies agree (2026-10-06): Tech Kick (2026, XAUUSD M5, 35,002 approaches) round $10-$100 levels reject 56.6% vs 56.1% at control levels

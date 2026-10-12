@@ -1,0 +1,80 @@
+# Worked: what our tests proved
+
+**Read this first whenever you work on strategies** (CLAUDE.md). It holds **only what our own tests proved after
+costs** (the rule: knowledge/README.md), so everything here can be built on: the improvements that worked, then the
+proven rules. Nothing else belongs here: the rules still under test wait in [under_test.md](under_test.md)
+(`tradelab knowledge check` lists their tests' state), and what failed is one line each in [failed.md](failed.md):
+read it before you try an idea, so nothing is tried twice without a new reason. (Until 2026-10-12 this file was
+compendium.md; the compendium is now the Researcher's report, "The Nature of Money", built on this file.)
+
+## Improvements that worked
+
+Every time a better version replaced the older one (CLAUDE.md task F: better on 3Y, 5Y and 10Y, its placebo and
+3× slippage tests passed), one entry: what changed, the numbers before and after (the analyzer's), and **why it
+worked**: the mechanism, so the next improvement builds on it (owner, 2026-10-07). Newest first. The Manager writes
+the entry when it switches versions; the Inventor reads this section before it evolves any strategy.
+
+#### supertrend_ema200_trend v4 over v3 · 2026-10-09
+- **What changed:** params.sl_atr: 5.0 → 3.0
+- **Before → after (R a trade, after costs):** 3Y +0.11 ±0.14 → +0.21 ±0.14; 5Y +0.10 ±0.12 → +0.14 ±0.11; 10Y +0.07 ±0.09 on 882 trades → +0.17 ±0.09 on 1,312 (10Y total +65.0R → +223.3R). Placebo p 0.015 (5Y) / 0.001 (10Y); at 3× slippage 5Y +91.1R, 10Y +177.1R.
+- **Why it worked:** a 3 ATR stop instead of 5 cuts the loss on every failed flip by 40% while the winners (trend rides, exited by the Supertrend flip) are unchanged, so the same signals pay more per trade; the analyzer shows trades rising 882 → 1,312 on 10Y (a closer stop frees the track to re-enter sooner) and the 10Y total +65R → +223R, with the interval still above 0 at 3× slippage (+0.135 ±0.090). **Lesson:** on a trend-flip strategy the stop is the first parameter to tighten, and a tighter stop is paid for only where the trend exit does the profit-taking; test it with the placebo and 3× slippage as here.
+- **Built by:** evolver; switched by the Lab, by the rule (CLAUDE.md task F), 2026-10-09.
+
+#### index_orb v2 over v1 · 2026-10-09
+- **What changed:** filters.orb_range: none → orb.size >= $min_range_atr * atr_d (0.08)
+- **Before → after (R a trade, after costs):** 3Y +0.12 ±0.16 → +0.13 ±0.16; 5Y +0.14 ±0.12 → +0.15 ±0.12; 10Y +0.15 ±0.09 on 1,687 trades → +0.16 ±0.09 on 1,676 (10Y total +252.5R → +260.6R). Placebo p 0.012 (5Y) / 0.001 (10Y); at 3× slippage 5Y +89.9R, 10Y +109.3R.
+- **Why it worked:** the filter removes the narrowest opening ranges (under 0.08 of the day's ATR), where a breakout is most often noise and slippage costs the most (the Inventor's reading, review.md 2026-10-07). The analyzer's totals show what it cut: the 10Y total rose by 8.1R (+252.5R → +260.6R) with 11 trades fewer. **Lesson:** a minimum-size filter on the opening range helps index_orb; the next filter must pass the same placebo and 3× slippage tests.
+- **Built by:** lab; switched by the Lab, by the rule (CLAUDE.md task F), 2026-10-09.
+
+#### supertrend_ema200_trend v2 over v1 · 2026-10-07
+- **What changed (one change):** an H1 Supertrend flip is taken only when the H4 Supertrend points the same way
+  (`... and st.dir@H4 == 1`, the mirror for shorts); the H4 track unchanged; no symbol or track dropped.
+- **Before → after (R a trade, after costs):** 3Y +0.09 ±0.07 → +0.11 ±0.08; 5Y +0.04 ±0.05 → +0.08 ±0.07; 10Y
+  +0.04 ±0.05 on 1,754 trades → +0.09 ±0.06 on 1,312 (10Y total +69.6R → +114.7R). v2's interval stays above 0
+  from 3Y on; v1's never did. Placebo p 0.011 (5Y) / 0.001 (10Y); at 3× slippage 10Y +0.054R.
+- **Why it worked:** the direction was already real (v1's flipped trades lost −0.13R a trade on 10Y), but on H1
+  most flips against the H4 trend are counter-trend wiggles that flip back within hours, so they pay the round
+  trip for nothing. Requiring the higher timeframe to agree removed ~440 trades that lost on balance (the 10Y
+  totals: −45R between them) and kept the starts of real legs. **Lesson:** a trend signal on a low timeframe gets
+  better when the next timeframe up must agree; fewer, larger trades also make the strategy less cost-sensitive.
+- **Built by:** the Inventor (its hypothesis in the version's `lineage.evidence`); switched by the owner's
+  decision, 2026-10-07.
+
+## Proven
+
+### K-trends-003 · The 5-minute opening-range breakout is real on US index ETFs, but thin after costs
+**Rule:** Trading in the direction of the first 5-minute bar at the New York open, stop at its other end, target 10R, earned large returns on QQQ; an independent replication found it falls to about break-even at 2 cents per share of slippage, and one filter's gain came mostly from a single year (2022).
+**Applies to:** NAS100 at the New York open, M5.
+**Source:** Zarattini, C. & Aziz, A. (2023), Can Day Trading Really Be Profitable?, SSRN 4416622; replication with a cost test: github.com/giovannibrusco/zarattini-2023-orb-qqq (practitioner, not reviewed by us).
+**Evidence:** paper plus practitioner replication; proven by us (below)
+**Use:** index_orb trades it. Distrust any filter whose gain sits in one year. NAS100 only: the same rule on gold, oil, bitcoin, US500 and GER40 opens failed (us500_orb and ger40_orb 10Y −0.08R and −0.02R; us_open_orb on XAUUSD/XTIUSD/BTCUSD).
+**Tested by:** strategy index_orb (NAS100 M15 opening-range breakout): 5Y +0.14R a trade ±0.12 on 868 trades, 10Y +0.15R ±0.09 on 1,687, after costs v2 (results/BACKFILL.md, 2026-10-02). The event study of nas100_orb_breakout (1-ATR stop, M5) was rejected: the edge needs index_orb's exits. Holdout exam not run yet. **Cost risk (audit A-25, 2026-10-06):** at 7 points of NAS100 slippage a fill (the model's 0.5) it loses: 5Y −0.13R ±0.105 on 868, 10Y −0.29R ±0.07 on 1,687 (results/jobs/index-orb-slippage-7.md); jobs at 2, 3 and 5 points find its break-even. **Placebo (audit A-26, 2026-10-06):** does its direction beat a random direction at the same moments? control/jobs/placebo-orb.yaml (5Y, 10Y); a gold NY ORB failed exactly this test (K-gold-003). **Passed 2026-10-06:** p 0.018 on 5Y, p 0.001 on 10Y (results/jobs/placebo-orb.md): its direction beats a coin, so the edge is the first bar's direction, not only the open's timing. **Break-even (2026-10-06 06:07):** 10Y +0.02R ±0.085 at 2 points, −0.06R at 3, −0.18R at 5: proven only below ~1-2 points a fill; the Trader's real fills decide (T-53).
+**Result (strategy index_orb, 2026-10-11):** v1 1Y +0.104 ±0.245R/tr, 172 trades; 3Y +0.118 ±0.156R/tr, 514 trades; 5Y +0.144 ±0.122R/tr, 868 trades; 10Y +0.149 ±0.090R/tr, 1687 trades · v2 1Y +0.117 ±0.247R/tr, 170 trades; 3Y +0.130 ±0.157R/tr, 508 trades; 5Y +0.154 ±0.123R/tr, 860 trades; 10Y +0.155 ±0.091R/tr, 1676 trades · v3 1Y +0.146 ±0.249R/tr, 170 trades; 3Y +0.131 ±0.153R/tr, 508 trades; 5Y +0.143 ±0.119R/tr, 860 trades; 10Y +0.142 ±0.088R/tr, 1675 trades → results/BACKFILL.md
+**Result (job placebo-orb, 2026-10-06):** index_orb@v1 5Y: beats the placebo (p 0.018, 866 signals); index_orb@v1 10Y: beats the placebo (p 0.001, 1683 signals); nas100_orb_retrace@v1 5Y: no better than a random direction (p 0.203, 308 signals); nas100_orb_retrace@v1 10Y: no better than a random direction (p 0.722, 518 signals) → results/jobs/placebo-orb.md
+
+### K-gold-003 · Gold's New York opening-range breakout has no direction edge
+**Kind:** negative (what not to trade: the test failing proves it)
+**Rule:** Trading XAUUSD in the direction of a break of its first New York half hour (13:30-14:00 UTC, stop at the range's other side, 2R) does no better than the same trades in a random direction: the breakout's timing catches volatility, its direction carries nothing.
+**Applies to:** XAUUSD, M5, the New York cash open.
+**Source:** Validated Research Team (2026-06-19), Opening Range Breakout (XAUUSD) Backtest: 2/11 Gates, validatedstrategies.com/strategy/ORB (Dukascopy M5 2017-2026, 2,390 trades, PF 0.934 at $0.40 round trip; real PF below the 95th percentile of 200 random-direction runs: 11.5% of them beat it; retired); walkforwardhq.com/orb (47.5M ORB variants, 7 markets incl. gold: none beats a coin-flip placebo after multiple-testing correction; not read by us). Free inbox 2026-10-06, the first source checked.
+**Evidence:** practitioner
+**Tested by:** strategy us_open_orb (its XAUUSD track, backfill) and its random-direction placebo, control/jobs/placebo-others.yaml
+**Result (strategy us_open_orb, 2026-10-06):** v1 1Y -0.109 ±0.201R/tr, 365 trades; 3Y -0.134 ±0.111R/tr, 1103 trades; 5Y -0.141 ±0.084R/tr, 1773 trades; 10Y -0.196 ±0.064R/tr, 2883 trades → results/BACKFILL.md
+**Result (job placebo-others, 2026-10-06):** us_open_orb@v1 5Y: no better than a random direction (p 0.734, 1773 signals); xtiusd_pit_orb@v1 5Y: no better than a random direction (p 0.255, 721 signals); london_breakout_au@v1 5Y: no better than a random direction (p 0.841, 1057 signals); xauusd_asia_drift@v1 5Y: beats the placebo (p 0.006, 1286 signals) → results/jobs/placebo-others.md
+**Use:** what not to trade: no filter or sweep rescues an archetype that fails its placebo (the source's pre-registered rule); index_orb on NAS100 faces the same test (control/jobs/placebo-orb.yaml).
+**Confirmed (2026-10-06):** our us_open_orb (index_orb's rules on XAUUSD, XTIUSD, BTCUSD) lost (5Y -0.14R/tr ±0.08 on 1,773) and was no better than a random direction (placebo p 0.73); archived. Only NAS100's open carries a direction (K-trends-003).
+
+### K-trends-008 · A short-term trend signal gets better when the next timeframe up agrees
+**Rule:** A Supertrend flip on H1 is taken only when the close is on the same side of the EMA 200 and the H4 Supertrend points the same way (the trade is the flip's direction); on BTCUSD and XAUUSD.
+**Applies to:** supertrend_ema200_trend, H1 entries with the H4 context, BTCUSD and XAUUSD.
+**Source:** the Inventor's own hypothesis from our trade data (PLAN.md → Inventions 1, 2026-10-06/07): the v1 flips against the H4 trend were counter-trend wiggles. Not from a published source.
+**Evidence:** our backfill and placebo tests; proven by us (below).
+**Use:** supertrend_ema200_trend trades it on the demo (v2). Two symbols only: its out-of-sample copies on US500, GER40, XAGUSD and ETHUSD failed (supertrend_h4_diversified 10Y −0.03R, supertrend_h1_siblings 10Y −0.07R).
+**Tested by:** strategy supertrend_ema200_trend (v2 over v1, BACKFILL and the auto placebo and stress jobs), results/BACKFILL.md and results/jobs/auto-*.
+**Result (strategy supertrend_ema200_trend, 2026-10-11):** v1 1Y +0.120 ±0.123R/tr, 223 trades; 3Y +0.093 ±0.074R/tr, 639 trades; 5Y +0.040 ±0.055R/tr, 1004 trades; 10Y +0.048 ±0.046R/tr, 1754 trades · v2 1Y +0.172 ±0.146R/tr, 169 trades; 3Y +0.112 ±0.085R/tr, 471 trades; 5Y +0.081 ±0.069R/tr, 755 trades; 10Y +0.096 ±0.058R/tr, 1312 trades · v3 1Y +0.222 ±0.263R/tr, 108 trades; 3Y +0.112 ±0.144R/tr, 313 trades; 5Y +0.095 ±0.120R/tr, 493 trades; 10Y +0.074 ±0.092R/tr, 882 trades · v4 1Y +0.334 ±0.238R/tr, 169 trades; 3Y +0.210 ±0.137R/tr, 471 trades; 5Y +0.139 ±0.110R/tr, 755 trades; 10Y +0.170 ±0.093R/tr, 1312 trades · v5 1Y +0.346 ±0.272R/tr, 94 trades n<100; 3Y +0.198 ±0.176R/tr, 274 trades; 5Y +0.093 ±0.121R/tr, 479 trades; 10Y +0.176 ±0.118R/tr, 845 trades · v6 1Y +0.434 ±0.283R/tr, 129 trades; 3Y +0.264 ±0.159R/tr, 368 trades; 5Y +0.160 ±0.127R/tr, 596 trades; 10Y +0.181 ±0.108R/tr, 1033 trades → results/BACKFILL.md
+**Result (strategy supertrend_ema200_trend v2, 2026-10-07):** 3Y +0.11 ±0.08R/tr on ~500 trades; 5Y +0.08 ±0.07R/tr; 10Y +0.09 ±0.06R/tr on 1,312 trades (v1's 10Y was +0.04 ±0.05 on 1,754) → results/BACKFILL.md. Placebo p 0.011 (5Y) / 0.001 (10Y); at 3× slippage 10Y +0.054R a trade → results/jobs/auto-*.
+**Confirmed (2026-10-09, Manager):** the interval is above 0 on 3Y, 5Y and 10Y after costs on ≥ 100 trades each, and the placebo beats a random direction: proven under knowledge/README.md's definition. Its v3 (the H4 flip back as the exit) is under test beside it.
+
+## Failed
+
+40 entries in [failed.md](failed.md): one short line each.

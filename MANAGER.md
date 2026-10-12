@@ -78,7 +78,7 @@ A knowledge rule names its test (`**Tested by:** …`) and its answer is written
 3a. **Read `results/SINCE.md` first** (owner, 2026-10-09): the Lab writes it every few minutes, at most ~80 lines: your
    section holds what changed since your last commit (new backfill verdicts, formation verdicts, job answers,
    evolver outcomes, imports and refusals, archives, version switches, strategies made from formations) and **the
-   decisions left for you** (survivors to check, "looks broken" items, owner and watch families, compendium entries
+   decisions left for you** (survivors to check, "looks broken" items, owner and watch families, worked.md entries
    marked why TODO), then one card per inbox file (testable items, files imported, or what a file is worth reading
    for). Open a report only for a line that needs it; a line "not built yet" fills in when its task lands.
 3b. **Read only what changed since your last run** (owner, 2026-10-07: faster, cheaper runs): `git log
@@ -164,7 +164,7 @@ Only with new Lab results since your last run (0.3).
 1. **The summary** (start from the **Keeper's Lab digests** of today's journal and the SINCE.md lines for your section) in `research/journal/<UTC date>.md` (≤ 30 lines a run): what the Lab tested since your last
    run (BACKFILL.md, EVOLVER.md, formations/INDEX.md, jobs/), numbers from the analyzer only, ≥ 100 trades to
    conclude. A new evolver version (origin `evolver`, T-69): read its chain in **results/EVOLUTIONS.md** (each
-   round's change, train before → after, the MFE hints, the check) and write the compendium entry's why from it
+   round's change, train before → after, the MFE hints, the check) and write the worked.md entry's why from it
    once the switch rule applies it.
 2. **Read the Lab's archive work** (CLAUDE.md task F; owner, 2026-10-09: the Lab archives by itself, you no longer run
    `tradelab archive`): `results/ARCHIVE.md` lists what the Lab moved (the numbers are on its ARCHIVE.md line and in
@@ -184,9 +184,9 @@ Only with new Lab results since your last run (0.3).
    if the Lab hasn't (it keeps the Inventor's 7-day deadlines).
 2b. **A better version replaces the older one** (CLAUDE.md task F; owner, 2026-10-07; since 2026-10-09 the Lab
    switches by itself: better by the swing score on 3Y, 5Y and 10Y (2b below) **and** its placebo and 3× slippage tests passed → `pin: [vNew], prune: [vOld]` in
-   control/portfolio.yaml and a draft entry in the compendium). You no longer switch: read the switches in
+   control/portfolio.yaml and a draft entry in worked.md). You no longer switch: read the switches in
    SINCE.md (portfolio lines and new `#### ... over ...` entries), mention them in the review, and **write the
-   why and the lesson** of every compendium entry marked `**Why it worked:** TODO (Manager)` (`tradelab knowledge
+   why and the lesson** of every worked.md entry marked `**Why it worked:** TODO (Manager)` (`tradelab knowledge
    check` lists them): which trades the change removed or added, from the analyzer's numbers. A version the owner
    pinned by hand is never switched: if the numbers say it should be, a For you task for the owner.
    **Two versions trading side by side** (owner, 2026-10-07): a version trades when its family is `enabled`, it
@@ -204,7 +204,7 @@ Only with new Lab results since your last run (0.3).
    **worse than average** trades can win with a lower total, as long as its daily swing falls more; a version that
    only adds noisy trades loses even with a higher total. `objective: total` in control/evolution.yaml would bring
    back the old rule (total R higher in all three, R a trade not lower on 10Y). A version that does not win is still
-   a lesson: its compendium entry says what the change removed and what it kept, and the lesson goes to the
+   a lesson: its worked.md entry says what the change removed and what it kept, and the lesson goes to the
    Inventor's next version. Where the rule and the numbers disagree, the parent stays and the version stays under test.
 2c. **A version worse than its parent in every aspect is archived** (owner, 2026-10-10; the Manager only). When a
    newer version (v2, v3 …) is worse than the version it replaces (its parent) in **every aspect**, it is archived
@@ -223,7 +223,7 @@ Only with new Lab results since your last run (0.3).
      archived this way by hand. Its record is kept like a family's: the failed.md line, never a deletion.
 2d. **Ten versions of a family: keep the best and the good ones that bring something new; archive the clones and the weak** (owner, 2026-10-12; the Manager only). When a family's folder `strategies/<family>/` holds **10 versions** (not counting `archive/`), the next run reviews all ten at once, so the library keeps what adds to the best and not every version that passed:
    - **rank them** by the swing score (2b): each version's `score` on 3Y, 5Y and 10Y (results/BACKFILL.md; `score` in results/data/backtests.csv, the `ALL` rows). The **best** is the version with the highest score on the most periods, ties broken by its 10Y score. A version with fewer than 100 trades on 10Y is not a candidate for best;
-   - **keep the best**: it is the family's pinned version (`pin:` in control/portfolio.yaml). If it is not pinned yet and the 2b rule says it wins, switch it there and write its compendium entry (2b);
+   - **keep the best**: it is the family's pinned version (`pin:` in control/portfolio.yaml). If it is not pinned yet and the 2b rule says it wins, switch it there and write its worked.md entry (2b);
    - **a clone** is a version whose rules are the best's with other numbers: the same entry trigger and indicators, the same exit kind (stop, target, trailing, break-even, max hold), the same filters, session, timeframe and symbols, only its parameter values differ (read both `vN.tsf.yaml` files). A clone is **archived**, even a good one: it adds nothing to the best. Its trades mostly on the same days as the best's make it a clone too, whatever its rules say (check in the analyzer's per-version numbers, never your own arithmetic on raw trades);
    - **a good version with other mechanics is kept**: its rules differ from the best's in at least one of the kinds above (an entry on another trigger, another exit, a filter the best lacks, another session or timeframe), and it is **good**: a 10Y total above 0, ≥ 100 trades on 10Y, a swing score above 0 on 3Y, 5Y and 10Y, and a 10Y interval whose low end is above 0. Its score may be lower than the best's: it is kept as a second way to trade the family. It stays enabled and not in `prune:`; the run note says which signals it adds (its trades on other days than the best's);
    - **the rest is archived**: a version that is not good (it fails one of the good tests) and differs from the best only in numbers, or is good but not different, is archived the way 2c says: `prune:`, its file to `strategies/archive/<family>/`, one line in knowledge/failed.md with its numbers and why. The why is what it did (the change it made, what its trades show, what not to repeat). A version that is not good but has new mechanics is archived too, with that mechanic as its lesson for the Inventor;
@@ -254,9 +254,9 @@ Keeper moves the clear cases, the table's first three rows, at 08:00 and 16:00: 
 
 | Its tests' answer | Do |
 |---|---|
-| confirmed (a strategy proven, a formation `confirmed`, a job that passed) | move its full text to `knowledge/compendium.md` |
+| confirmed (a strategy proven, a formation `confirmed`, a job that passed) | move its full text to `knowledge/worked.md` |
 | all failed | one line in `knowledge/failed.md`, out of under_test.md |
-| a negative rule (`**Kind:** negative`) whose test failed | it is proven: compendium |
+| a negative rule (`**Kind:** negative`) whose test failed | it is proven: worked.md |
 | answered but undecided, or the test looks broken | one retest: more symbols, timeframes or events, written under the rule, sent to the Lab; already retested once → failed.md; a broken test → PLAN.md → For the Inventor |
 
 The check ends the run showing nothing to move.

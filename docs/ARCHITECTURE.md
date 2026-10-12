@@ -66,7 +66,7 @@ strategies/         <family>/v<N>.tsf.yaml · _inbox/ (never loaded) · README.m
 results/            published by the Lab (REPORTS.md)       research/  the Manager's notebook
 Z_Communication/   the shared partner mailbox, its own git repo, gitignored (COMMUNICATION.md)
                                                                  docker-compose.yml  the Lab + the Trader (one project)
-formations/         formations under test (AI_TEAM.md)      knowledge/      the market-knowledge compendium
+formations/         formations under test (AI_TEAM.md)      knowledge/      worked / under test / failed rules; compendium.md the Researcher's report
 tests/              unit/ · node/ · dashboard/ · live/ (tests/README.md)
 ```
 

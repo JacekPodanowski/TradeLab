@@ -72,7 +72,7 @@ def _cellp(t, n, m, h=0.05):
 
 
 def _switch_repo(tmp_path, v2_means=(0.12, 0.10, 0.09), v2_10y_total=130.0, placebo=(0.01, 0.002), stress=(40.0, 30.0),
-                 jobs=True, portfolio="  fam: {enabled: true, pin: [v1]}\n", compendium_pin=False, objective="total"):
+                 jobs=True, portfolio="  fam: {enabled: true, pin: [v1]}\n", worked_pin=False, objective="total"):
     root = tmp_path
     for d in ("results/jobs", "control", "knowledge"):
         (root / d).mkdir(parents=True)
@@ -88,9 +88,9 @@ def _switch_repo(tmp_path, v2_means=(0.12, 0.10, 0.09), v2_10y_total=130.0, plac
         "| strategy | 1Y | 3Y | 5Y | 10Y |\n|---|---|---|---|---|\n" + row(1, m1, 60.0) + "\n" + row(2, m2, v2_10y_total) + "\n",
         encoding="utf-8")
     (root / "control" / "portfolio.yaml").write_text("families:\n" + portfolio + "\narchived: []\n", encoding="utf-8")
-    (root / "knowledge" / "compendium.md").write_text(
+    (root / "knowledge" / "worked.md").write_text(
         "# The compendium\n\n## Improvements that worked\n\nIntro.\n\n"
-        + ("#### fam v1 over v0 · 2026-09-01\n- **Why it worked:** a reason\n\n" if compendium_pin else "")
+        + ("#### fam v1 over v0 · 2026-09-01\n- **Why it worked:** a reason\n\n" if worked_pin else "")
         + "## Proven\n\n### K-x-001 · a rule\n", encoding="utf-8")
     if jobs:
         (root / "results" / "jobs" / "auto-placebo-fam-v2.md").write_text(
@@ -109,13 +109,13 @@ def _portfolio_entry(root):
     return yaml.safe_load((root / "control" / "portfolio.yaml").read_text(encoding="utf-8"))["families"]["fam"]
 
 
-def test_a_better_version_replaces_the_older_one_with_a_draft_compendium_entry(tmp_path):
-    root = _switch_repo(tmp_path, compendium_pin=True)                    # v1 was pinned by the rule earlier
+def test_a_better_version_replaces_the_older_one_with_a_draft_worked_entry(tmp_path):
+    root = _switch_repo(tmp_path, worked_pin=True)                    # v1 was pinned by the rule earlier
     r = cd.switch_better(root, today=date(2026, 10, 9))
     assert r["switched"] == [("fam", 2, [1])]
     assert _portfolio_entry(root) == {"enabled": True, "pin": ["v2"], "prune": ["v1"]}
     assert "v2 replaces v1 (the Lab, by the total rule, 2026-10-09)" in (root / "control" / "portfolio.yaml").read_text(encoding="utf-8")
-    comp = (root / "knowledge" / "compendium.md").read_text(encoding="utf-8")
+    comp = (root / "knowledge" / "worked.md").read_text(encoding="utf-8")
     assert comp.index("#### fam v2 over v1 · 2026-10-09") < comp.index("#### fam v1 over v0") < comp.index("## Proven")
     assert "filters.h4: none → st.dir@H4 == 1" in comp and "3Y +0.08 ±0.05 → +0.12 ±0.05" in comp and "Placebo p 0.010 (5Y) / 0.002 (10Y)" in comp
     assert "**Why it worked:** TODO (Manager)" in comp
@@ -134,7 +134,7 @@ def test_a_pin_chosen_by_the_owner_is_not_switched_away_from(tmp_path):
 def test_a_version_must_beat_every_older_one_not_only_the_weakest(tmp_path):
     """The biggest total trades (owner, 2026-10-11): v3 beats v2 but not v1, the champion, so nothing switches."""
     for d, v3, switched in (("lose", (0.07, 0.06, 50.0), []), ("win", (0.10, 0.09, 90.0), [("fam", 3, [2, 1])])):
-        root = _switch_repo(tmp_path / d, v2_means=(0.05, 0.04, 0.03), v2_10y_total=30.0, compendium_pin=True)
+        root = _switch_repo(tmp_path / d, v2_means=(0.05, 0.04, 0.03), v2_10y_total=30.0, worked_pin=True)
         (root / "strategies" / "fam" / "v3.tsf.yaml").write_text(
             (root / "strategies" / "fam" / "v2.tsf.yaml").read_text(encoding="utf-8"), encoding="utf-8")
         for kind in ("placebo", "stress"):
@@ -187,7 +187,7 @@ def test_the_score_rule_switches_to_a_cleaner_version_with_a_lower_total(tmp_pat
     r = cd.switch_better(root, today=date(2026, 10, 12), data=data)
     assert r["switched"] == [("fam", 2, [1])]
     assert "by the score rule" in (root / "control" / "portfolio.yaml").read_text(encoding="utf-8")
-    assert "**The rule's numbers (swing score, T-120):** 3Y score" in (root / "knowledge" / "compendium.md").read_text(encoding="utf-8")
+    assert "**The rule's numbers (swing score, T-120):** 3Y score" in (root / "knowledge" / "worked.md").read_text(encoding="utf-8")
     assert cd.better(cd.backfill_cells(root)[("fam", 2)], cd.backfill_cells(root)[("fam", 1)], 100)[0] is False   # the old rule: no
 
 

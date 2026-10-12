@@ -1,14 +1,14 @@
 """`tradelab knowledge check`: every knowledge rule names its test, and its place matches the test's state
 (knowledge/README.md).
 
-compendium.md holds only what is proven; the rules under test wait in under_test.md, and this check lists
-them (so no hand-kept list goes stale). For each `### K-…` rule in knowledge/under_test.md and in compendium.md,
+worked.md holds only what is proven; the rules under test wait in under_test.md, and this check lists
+them (so no hand-kept list goes stale). For each `### K-…` rule in knowledge/under_test.md and in worked.md,
 the `**Tested by:**` line names `formation <id>` / `strategy <family>` / `job <id>` (a research job in control/jobs/)
 for a market claim, or, for a fact our tools are built on (fills, swaps, the trading day), `test <test_name>` (a unit
 test that applies it: `applied`) or `audit A-nn` (measured through research/TOOLS_AUDIT.md); or "test being built".
 The check reports:
   missing   a rule without a Tested by line, or naming a test that doesn't exist anywhere
-  prove     a rule under test whose formation is `confirmed`: move it to compendium.md's Proven
+  prove     a rule under test whose formation is `confirmed`: move it to worked.md's Proven
   fail      a rule under test whose tests are all rejected or archived: one line in failed.md, out of its file
   stale     a Proven rule whose test is now archived or rejected
   build     rules still waiting for a test (PLAN.md)
@@ -17,7 +17,7 @@ The check reports:
 Results are written in by the tests themselves (owner, 2026-10-06): when a research job is answered or a formation
 gets its verdict, `record_result` puts one line under the `Tested by` line of every rule that names it:
 `**Result (job placebo-orb, 2026-10-07):** index_orb@v1 5Y: beats the placebo (p 0.012, 412 signals) → results/jobs/placebo-orb.md`,
-replacing that test's earlier line. Moving a rule (to compendium.md or failed.md) stays a decision (MANAGER.md).
+replacing that test's earlier line. Moving a rule (to worked.md or failed.md) stays a decision (MANAGER.md).
 """
 from __future__ import annotations
 
@@ -35,7 +35,7 @@ KIND_OK = {"formation": lambda n: not n.startswith(("test_", "A-")), "strategy":
            "test": lambda n: n.startswith("test_"), "audit": lambda n: n.startswith("A-"),
            "job": lambda n: not n.startswith(("test_", "A-"))}
 JOB_PATH = re.compile(r"control/jobs/([a-z0-9_*-]+)\.yaml")       # a rule may name its jobs by path (a * matches)
-SKIP = {"README.md", "compendium.md", "failed.md"}
+SKIP = {"README.md", "compendium.md", "worked.md", "failed.md"}   # compendium.md: the Researcher's report, no rules
 
 
 def _formation(root: Path, fid: str) -> str | None:
@@ -101,7 +101,7 @@ def record_result(root: Path, kind: str, name: str, text: str, link: str | None 
     mine = re.compile(rf"(?m)^\*\*Result \({re.escape(kind)} {re.escape(name)}, [^)]*\):\*\*.*\n?")
     done = []
     for f in sorted((root / "knowledge").glob("*.md")):
-        if f.name in ("README.md", "failed.md"):
+        if f.name in ("README.md", "failed.md", "compendium.md"):
             continue
         old = f.read_text(encoding="utf-8")
         parts = BLOCK.split(old)
@@ -170,7 +170,7 @@ def check(root: Path) -> dict[str, list[str]]:
                 out["fail"].append(f"{title} ({f.name})")
             elif "missing" not in st:                                # a missing test is reported as missing
                 out["test"].append(f"{title} · {', '.join(states.named)} ({f.name})")
-    comp = root / "knowledge" / "compendium.md"
+    comp = root / "knowledge" / "worked.md"
     if comp.exists():
         text = comp.read_text(encoding="utf-8")
         proven = text.split("## Proven", 1)[-1].split("\n## ", 1)[0] if "## Proven" in text else ""
@@ -193,7 +193,7 @@ def named_tests(root: Path) -> set[tuple[str, str]]:
            {p.stem for p in (root / "results" / "jobs").glob("*.md")}
     out = set()
     for f in sorted((root / "knowledge").glob("*.md")):
-        if f.name in ("README.md", "failed.md"):
+        if f.name in ("README.md", "failed.md", "compendium.md"):
             continue
         for m in TESTED.finditer(f.read_text(encoding="utf-8")):
             out |= {(k, n) for k, n in REF.findall(m[1]) if k in ("formation", "strategy", "job") and KIND_OK[k](n)}

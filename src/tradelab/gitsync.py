@@ -8,7 +8,7 @@ credentials are used (they exist on the PC; the Lab's container has none).
 - publish: commit only the `publish_paths` (what the Lab writes: results/, Z_Communication/, formations/,
   strategies/ without _inbox/, control/portfolio.yaml, knowledge/: the tests' result lines, control/jobs/: the
   candidates' auto jobs, research/archive_watch.json and intake.jsonl: the
-  auto-archive's records) when they changed,
+  auto-archive's records, research/news/: the daily news) when they changed,
   bring main in, then push
 - pull:    fetch main; fast-forward, or replay the Lab's unpushed commits on top of it (a rebase). Local
   changes to files the incoming commits touch are committed first when they are the Lab's own, else refused.
@@ -47,7 +47,7 @@ UTC = timezone.utc
 DEFAULTS = {"publish": False, "pull": False, "reload_code": True, "publish_every_min": 60, "pull_every_min": 5,
             "fast_every_s": 60,
             "publish_paths": ["results", "Z_Communication", "formations", "strategies", "control/portfolio.yaml",
-                              "knowledge", "control/jobs", "research/archive_watch.json", "research/intake.jsonl"]}
+                              "knowledge", "control/jobs", "research/archive_watch.json", "research/intake.jsonl", "research/news"]}
 LOCK_STALE_S = 300                      # a git lock file older than this belongs to a git command that died
 LOCKS = ("index.lock", "HEAD.lock", "shallow.lock")
 NEVER = ("strategies/_inbox",)          # received strategy files wait for the owner's review: never published by the Lab

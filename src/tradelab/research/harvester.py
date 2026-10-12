@@ -18,11 +18,12 @@ Two halves:
                         queue/<id>.md for each topic not yet run; results/<id>.md -> research/inbox/free/<id>.md,
                         then deleted from WebHarvester; brief/ (the only TradeLab files the agents see, three of
                         them since T-67: how.md the format, vocabulary and examples; known.md what to skip, with
-                        their failed drafts and the sources already used; costs.md; never the compendium, strategies
+                        their failed drafts and the sources already used; costs.md; never the compendium, worked.md, strategies
                         that work or results); the result's draft files and blocks imported into the library
                         (research/intake.py, T-64: the Lab tests them itself; a `## TradeLab import` section under
                         the result); results/HARVESTER.md (the state, the latest imports); the `paused` flag while
-                        research is asleep. The Manager reviews the inbox as before, an imported draft once it
+                        research is asleep; the daily news topic (`news-<day>`, research/news/, for the
+                        Researcher). The Manager reviews the inbox as before, an imported draft once it
                         survives. For the panel's WebHarvester page it also writes data/research/harvester_status.json
                         (the runner's state, TradeLab's side) and keeps each result's items and sources in
                         data/research/harvester.json, so they stay after the inbox is reviewed.
@@ -458,7 +459,7 @@ def _brief_files(root: Path, ledger: dict | None = None) -> dict[str, str]:
     """WebHarvester/brief/: what the agents may see of TradeLab, as copies (the free models' providers may train
     on what they read, owner 2026-10-06), in three files (owner, 2026-10-09: fewer files to read): how.md (the
     format from research/brief/, the engine's vocabulary, the generic examples), known.md (what to skip, _known_md)
-    and costs.md. Never the compendium, under_test, strategies that work or results."""
+    and costs.md. Never the compendium, worked.md, under_test, strategies that work or results."""
     root = Path(root)
     src = root / "research" / "brief"
     out = {"known.md": _known_md(root, ledger)}
@@ -607,6 +608,42 @@ def _explore(root: Path, work: Path, st: dict, ledger: dict, now: datetime | Non
     return tid
 
 
+# ---------------- the daily news (owner, 2026-10-12) ----------------
+# Every day from NEWS_AT Polish time the Lab queues `news-<yyyymmdd>` first in the queue: the last day's market news
+# for our symbols. Its result goes to research/news/<yyyymmdd>.md, not the inbox (nothing to review, no drafts): the
+# Researcher's source for the compendium's current market situation (RESEARCHER.md). The last NEWS_KEEP days stay.
+# The crowd's mood (the Fear & Greed indexes) the Lab reads itself: research/sentiment.py.
+NEWS = "news-"
+NEWS_AT = 5                      # the hour, Polish time; the Researcher runs at 06:00
+NEWS_SEARCHES = 15
+NEWS_KEEP = 14
+NEWS_TOPIC = ("NEWS, not a strategy search: write no draft files and no strategy items. The market news of the last "
+              "24 hours for these markets: {symbols}. For each market that moved or has news: what moved it (central "
+              "banks, economic data, earnings, geopolitics, flows, crypto events) and the move if a source gives it. "
+              "Then the calendar of the next days (scheduled data, central bank meetings, auctions, expiries), and 3-5 "
+              "lines on the whole picture: risk-on or risk-off, the dollar, rates, volatility. Only dated sources of "
+              "the last 48 hours; every line names its source and date. Plain facts, no trading advice.")
+
+
+def _news(root: Path, work: Path, ledger: dict, now: datetime | None = None) -> str | None:
+    """Queue today's news topic (first in the queue) once the Polish clock reaches NEWS_AT; its id or None."""
+    from zoneinfo import ZoneInfo
+    local = (now or datetime.now(UTC)).astimezone(ZoneInfo("Europe/Warsaw"))
+    tid = f"{NEWS}{local:%Y%m%d}"
+    if local.hour < NEWS_AT or tid in ledger:
+        return None
+    topic = NEWS_TOPIC.format(symbols=", ".join(_symbols(root)))
+    (work / "queue" / f"{tid}.md").write_text(_topic_md({"id": tid, "searches": NEWS_SEARCHES, "topic": topic}, 0),
+                                              encoding="utf-8")
+    ledger[tid] = {"status": "queued", "at": now_iso()}
+    return tid
+
+
+def _keep_news(news: Path) -> None:
+    for old in sorted(news.glob("*.md"))[:-NEWS_KEEP]:
+        old.unlink()
+
+
 ITEM = re.compile(r"^##\s*\d+\s*·\s*([A-Za-z-]+)\s*·\s*(.+?)\s*$")
 
 
@@ -698,6 +735,15 @@ def sync(root: Path, work: Path | None = None, data: Path | None = None, paused:
             r.unlink()
             collected.append(tid)
             continue
+        if tid.startswith(NEWS):                         # the daily news: for the Researcher, nothing to import
+            news = root / "research" / "news"
+            news.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(r, news / f"{tid[len(NEWS):]}.md")
+            _keep_news(news)
+            ledger[tid] = {"status": "collected", "at": now_iso()}
+            r.unlink()
+            collected.append(tid)
+            continue
         shutil.copyfile(r, inbox / f"{tid}.md")
         try:
             drafts = intake.section(intake.take(root, work, tid, r.read_text(encoding="utf-8", errors="replace"),
@@ -731,6 +777,9 @@ def sync(root: Path, work: Path | None = None, data: Path | None = None, paused:
         q.write_text(_topic_md(t, pos), encoding="utf-8")
         ledger[tid] = {"status": "queued", "at": now_iso()}
         queued.append(tid)
+    news = _news(root, work, ledger)
+    if news:
+        queued.append(news)
     explored = _explore(root, work, st, ledger)
     if explored:
         queued.append(explored)

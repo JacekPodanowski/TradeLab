@@ -208,7 +208,7 @@ Every test a knowledge rule's `**Tested by:**` names (`job <id>`, a `control/job
 verdict, a strategy's finished backfill periods (mean R per trade ±90%, trades):
 `**Result (job placebo-orb, 2026-10-07):** … → results/jobs/placebo-orb.md`, replacing that test's earlier line,
 dated by the test itself. A job or a verdict writes its line the moment it ends; the coordinator checks every named
-test every 10 minutes (`knowledge.sync_results`; by hand: `tradelab knowledge results`). Moving a rule to the compendium or failed.md stays a decision. The
+test every 10 minutes (`knowledge.sync_results`; by hand: `tradelab knowledge results`). Moving a rule to worked.md or failed.md stays a decision. The
 Lab publishes `knowledge/` with its results (`git.publish_paths`).
 
 ## The PC helper

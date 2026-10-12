@@ -848,7 +848,7 @@ def _knowledge_check(args) -> int:
     from .knowledge import check
     from .paths import repo_root
     r = check(repo_root())
-    labels = {"missing": "MISSING (fix now)", "prove": "PROVEN: move to compendium.md's Proven",
+    labels = {"missing": "MISSING (fix now)", "prove": "PROVEN: move to worked.md's Proven",
               "fail": "FAILED: one line in failed.md, out of under_test.md", "stale": "PROVEN BUT ITS TEST FAILED",
               "build": "waiting for a test (PLAN.md)", "test": "under test (their tests' state)",
               "why": "IMPROVEMENT WITHOUT ITS WHY (the Lab drafted it: write the why and the lesson)"}
@@ -1366,7 +1366,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--dir", help="the WebHarvester repo (default: next to this repo, /harvester in a container)")
     p.add_argument("--once", action="store_true", help="run: one topic, then stop")
     p.set_defaults(fn=_research_harvester)
-    kn = sub.add_parser("knowledge", help="the compendium's rules and their tests").add_subparsers(dest="action", required=True)
+    kn = sub.add_parser("knowledge", help="the knowledge rules (under_test.md, worked.md) and their tests").add_subparsers(dest="action", required=True)
     kn.add_parser("check", help="every rule names its test; what to move to Proven or failed.md").set_defaults(fn=_knowledge_check)
     kn.add_parser("results", help="write every named test's current answer into its rules").set_defaults(fn=_knowledge_results)
     sz = sub.add_parser("sizing", help="equal-swing sizing: each family's risk multiplier (control/sizing.yaml)")

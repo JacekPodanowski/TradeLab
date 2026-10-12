@@ -8,7 +8,7 @@ is **the only part of TradeLab the agents see** (`research/harvester.py` → `wr
 free models' providers may train on what they read).
 
 So nothing here may be private: no results of ours (beyond failed.md and the numbers of their own failed
-drafts), no rules of a strategy or formation we trade or test (names only), nothing from the compendium or
+drafts), no rules of a strategy or formation we trade or test (names only), nothing from the compendium, worked.md or
 under_test.md, no account, money or e-mail. Generic examples only (archived, textbook ideas).
 
 - `format.md`: how the agents work for us: the draft files (TradeLab imports and tests them by itself, T-64),

@@ -4,9 +4,9 @@
 # The owner sets the routine times in Central European time: CEST (UTC+2) until 2026-10-25, CET (UTC+1) after. The Polish
 # clock times stay fixed, so the routine crons (UTC) shift by -1 hour on 2026-10-25 (owner, 2026-10-12). The crons below
 # are the CEST ones; from 2026-10-25 they become: Manager "0 0,12 * * *", Keeper "0 11,23 * * *", Inventor "0 1,13 * * *",
-# Developer "0 3 * * *". Set them on each routine (RemoteTrigger update) on that date.
+# Developer "0 3 * * *", Researcher "0 5 * * *". Set them on each routine (RemoteTrigger update) on that date.
 # Polish clock times (owner, 2026-10-12): Manager 01:00 and 13:00, Keeper 00:00 and 12:00, Inventor 02:00 and 14:00,
-# Developer 04:00.
+# Developer 04:00, Researcher 06:00 (owner, 2026-10-12).
 # Editable by you. The agent may read it, never loosen it.
 
 plan: pro                          # Claude Pro: cloud sessions and routines share its limits
@@ -31,7 +31,7 @@ manager:                           # keeps the app healthy and the research flow
     - archive_failed_work            # tradelab archive, by the rules (MANAGER.md, task 2)
     - research_topics_jobs_schedule  # research/topics.yaml, control/jobs/, control/research.yaml
     - new_strategies_and_formations  # from the research and the formation verdicts, after tradelab validate
-    - knowledge                      # knowledge/: compendium.md (proven), under_test.md (waiting for tests), failed.md
+    - knowledge                      # knowledge/: worked.md (proven), under_test.md (waiting for tests), failed.md
     - small_improvements             # fixes it can finish and test in its run (CLAUDE.md task G)
 
 keeper:                            # keeps the VPS Lab healthy between the Manager's runs, does the Haiku slots (KEEPER.md; owner, 2026-10-11)
@@ -66,6 +66,21 @@ inventor:                          # invents strategies nobody publishes, develo
     - small_and_medium_improvements  # any code, foundation included, done right away with tests (CLAUDE.md task G)
     - fix_or_rebuild_what_doesnt_work # any size, e.g. the evolver: nothing to lose; broken things fixed fast
   marks_for_developer: true        # the toughest builds, ranked in PLAN.md -> For the Developer (owner, 2026-10-09)
+
+researcher:                        # writes the compendium, "The Nature of Money" (RESEARCHER.md; owner, 2026-10-12)
+  model: opus                      # Claude Opus (currently Opus 5.5)
+  effort: medium
+  routine: "0 4 * * *"             # a claude.ai routine at 04:00 UTC (06:00 Polish time; "0 5 * * *" from 2026-10-25),
+                                   # an hour after the Lab reads the Fear & Greed indexes and queues the day's news (05:00)
+  routine_name: "TradeLab Researcher"
+  max_runs_per_day: 1
+  lands_on: main
+  decides_research: false          # no keep / archive, strategies, portfolio, rule moves: the Manager's
+  may_do_without_asking:           # demo account only
+    - compendium                     # knowledge/compendium.md: the market now, the laws, what works and what doesn't
+    - law_tests                      # a law as a rule in under_test.md; its formation, research job or new strategy family
+                                     # (enabled: false; at most 3 a run)
+    - ideas                          # IDEAS.md PROPOSED (big), PLAN.md -> For the Developer (small, medium)
 
 developer:                         # the Inventor's helping hand: one marked task a run, finished and tested (DEVELOPER.md; owner, 2026-10-09)
   model: opus                      # Claude Opus (currently Opus 5.5)

@@ -45,7 +45,7 @@ git:                            # the Lab <-> GitHub link (docs/GITHUB.md). Off 
   # what the Lab writes: reports, partner messages, formation verdicts, evolver versions, its portfolio lines,
   # the tests' result lines in knowledge/
   # (strategies/_inbox/ is never published)
-  publish_paths: [results, Z_Communication, formations, strategies, control/portfolio.yaml, research/inbox, knowledge, control/jobs, research/archive_watch.json, research/intake.jsonl]   # control/jobs: the candidates' auto jobs; the two research files: the auto-archive's and the import's records
+  publish_paths: [results, Z_Communication, formations, strategies, control/portfolio.yaml, research/inbox, knowledge, control/jobs, research/archive_watch.json, research/intake.jsonl, research/news]   # control/jobs: the candidates' auto jobs; the two research files: the auto-archive's and the import's records; research/news: the daily news
   publish_every_min: 15
   pull_every_min: 5
   fast_every_s: 60              # the minute loop: main's control/ and results/ changes in, ops answers out (gitsync.fast; 0 = off)

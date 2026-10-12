@@ -250,6 +250,11 @@ class ResearchWorker:
                 log.info("sizing: control/sizing.yaml updated")
         except Exception as e:                           # noqa: BLE001  never stops the research loop
             log.warning("sizing: %s", e)
+        try:                                             # the crowd's mood: the Fear & Greed indexes, once a day
+            from .sentiment import update as mood        # (owner, 2026-10-12; for the Researcher)
+            mood(self.root, self.data, now)
+        except Exception as e:                           # noqa: BLE001  never stops the research loop
+            log.warning("sentiment: %s", e)
 
     def _ops(self, on: bool) -> None:
         """The checks a cloud agent asked for (control/ops/*.yaml, ops.py): the ones that run in this container, in a

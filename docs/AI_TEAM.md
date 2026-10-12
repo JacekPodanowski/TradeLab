@@ -4,11 +4,12 @@ Who does what on TradeLab's thinking side, and how the AI connects to the Lab. D
 
 **Core rule: Python does the work, AI makes the decisions.** Counting, testing and statistics are Python (0 tokens): the Lab backfills, studies formations, runs jobs, evolves, archives and switches versions by itself. The AI reads compact results (results/SINCE.md first), then decides, invents and builds.
 
-**Four Claude agents, each with one job** (owner, 2026-10-09; the Keeper since 2026-10-11):
+**Five Claude agents, each with one job** (owner, 2026-10-09; the Keeper since 2026-10-11, the Researcher since 2026-10-12):
 - the **Manager** keeps the research flowing and makes the everyday decisions, once a day ([MANAGER.md](../MANAGER.md));
 - the **Keeper** keeps the VPS Lab healthy between the Manager's runs and does the small tasks every agent leaves in TODO.md's Haiku slots ([KEEPER.md](../KEEPER.md));
 - the **Inventor** invents strategies nobody publishes and develops the app ([INVENTOR.md](../INVENTOR.md), its plan in [PLAN.md](../PLAN.md));
-- the **Developer** is the Inventor's dedicated builder: one tough build a run, finished and tested ([DEVELOPER.md](../DEVELOPER.md)).
+- the **Developer** is the Inventor's dedicated builder: one tough build a run, finished and tested ([DEVELOPER.md](../DEVELOPER.md));
+- the **Researcher** writes the compendium, "The Nature of Money": the market now and the laws of how markets work, each with its test ([RESEARCHER.md](../RESEARCHER.md)).
 
 Web research runs on **free agents** (OpenCode's free models) that the Lab launches by itself in the WebHarvester repo ([FREE_RESEARCH.md](FREE_RESEARCH.md)). The **Formationer**, the analyzer and the evolver are Python tools, not agents.
 
@@ -20,6 +21,7 @@ Web research runs on **free agents** (OpenCode's free models) that the Lab launc
 | **Manager** | Claude Sonnet 5.5, effort medium, 23:00 UTC | The owner's findings, the Lab's health (after the Keeper's), the free agents' results turned into formations and strategies, what the Lab archived and switched, the knowledge waiting room, topics for the free agents, up to 3 Sonnet tasks of TODO.md. **Decides the everyday cases itself**; hands the Inventor only three kinds |
 | **Inventor** | Claude Opus 5.5, effort medium, 00:00 and 17:00 UTC | Invents strategy families from our data and tools (4 to 10 a run), reads what they brought back, evolves the ones that work, develops what its inventions need, keeps PLAN.md, **ranks the toughest builds for the Developer** |
 | **Developer** | Claude Opus 5.5, effort medium, 02:00 UTC, on the nights the owner switches it on | Takes the top build the Inventor marked (or, with none, a sensible one from TODO.md's Opus tasks and PLAN.md), finishes it and tests that it works; nothing fits → skips the run |
+| **Researcher** | Claude Opus 5.5, effort medium, 06:00 Polish time | Rewrites knowledge/compendium.md, "The Nature of Money": the market now (the crowd's mood, the news, our results), the laws, what works and what doesn't; a test for every law (a rule in under_test.md with a formation, a job or a new strategy; or a tool for the Developer); app ideas to IDEAS.md. Big picture, not a technical notebook. Decides no research |
 | **Free research agents** (WebHarvester) | OpenCode free models, launched by the Lab one at a time ($0) | Research the topics (`research/topics.yaml`) and write proposals with draft files; the Lab imports and tests the drafts. See only `brief/`. Never decide |
 | **Formationer** | Python (Lab) | Tests formations against random bars, then a mini-backtest |
 | Analyzer | Python (Lab) | Statistics, reports, and where our own strategies win or lose |
@@ -64,7 +66,7 @@ the Trader: takes new code at 01:07, 07:07, 13:07, 19:07 when idle
 
 **Vision** (owner, 2026-10-06, 2026-10-09): a dependable caretaker on Sonnet, a strong model. It works by checklists and decision tables and **decides the everyday cases itself**: keep or archive, retests, drafts coded wrong (it fixes them), testable leads (it writes the formation or job), "looks broken" items whose cause it can see. When rules conflict, the stricter reading wins and the run note says why; it never invents a statistic. Only three kinds go to the Inventor (the table above).
 
-**Tasks, each run:** the owner's findings; the Lab's health; the summary of what the Lab tested; the Lab's archive and version switches read, the why of each compendium entry written; formation verdicts into strategies; the knowledge waiting room emptied; the free inbox reviewed; at least 5 topics waiting; up to 3 Sonnet tasks when the run is quiet; the review and the journal.
+**Tasks, each run:** the owner's findings; the Lab's health; the summary of what the Lab tested; the Lab's archive and version switches read, the why of each worked.md entry written; formation verdicts into strategies; the knowledge waiting room emptied; the free inbox reviewed; at least 5 topics waiting; up to 3 Sonnet tasks when the run is quiet; the review and the journal.
 
 ---
 
@@ -92,39 +94,19 @@ the Trader: takes new code at 01:07, 07:07, 13:07, 19:07 when idle
 
 ---
 
-## Researcher (retired 2026-10-03: the WebHarvester's free agents do this now, [FREE_RESEARCH.md](FREE_RESEARCH.md))
+## Researcher: writes "The Nature of Money" (RESEARCHER.md)
 
-Kept for the history of what research is for; the agents' instructions are WebHarvester's `researcher.md`.
+**Vision** (owner, 2026-10-12): the compendium is no longer a list of what worked (that is knowledge/worked.md now)
+but a scientific report, **"The Nature of Money"**, explaining how the markets work; the app's profit is its proof.
+The Researcher (Opus, effort medium, once a day at 06:00 Polish time) rewrites it every run: the market now (its own
+assessment, dated, from what changed: the crowd's mood from the Fear & Greed indexes the Lab reads at 05:00,
+results/SENTIMENT.md; the day's news the free agents fetch at 05:00, research/news/; our own results), then the
+general laws, how the markets behave, and what works and what doesn't (from worked.md and failed.md). Every law gets
+a test: a rule in under_test.md with a formation or job the Lab runs, or a line in PLAN.md → For the Developer when
+the tool is missing. It decides no research and touches no strategies.
 
-**Vision:** bring in real-life market knowledge we can use: **leads in general**, not only strategies. It works in its own context, so long papers never fill the Manager's. It **proposes, never decides**. **Model: Sonnet, effort medium.** Reading and summarising papers doesn't need Opus, and Sonnet is lighter on the Pro limits. The Manager (**Opus, effort medium**) makes the judgement calls on what the Researcher brings. Definition: `.claude/agents/researcher.md` with `model: sonnet` and `effort: high` in its frontmatter; tools: web search and fetch, reading, `tradelab validate`.
-
-**Sources: anything useful.**
-- Scientific and economic papers (SSRN, arXiv q-fin, NBER, central banks, BIS), market-structure studies, books.
-- Practitioner material: forums, blogs, GitHub backtests, prop-firm notes.
-
-Short documents are preferred; for long ones, only the relevant sections. Keep **links and summaries only**, never PDF files.
-
-**How it hands over:** it writes its proposals, already in their final formats, to `research/inbox/<date>-<nn>.md` (≤ 150 lines), and returns a summary of at most 10 lines. The Manager decides keep / merge / drop per item without re-reading the sources, then deletes the inbox file. The Researcher writes nothing else, apart from one line per lead in `research/leads.jsonl`, and runs only `tradelab validate`. Prompt: [.claude/agents/researcher.md](../.claude/agents/researcher.md).
-
-**What it proposes** (every item says which of our strategies it affects):
-1. **Leads:** source, citation, the idea in 1–3 lines, why it may still work, and **which of our strategies it could affect, and how**.
-2. **Compendium rule proposals** for `knowledge/`: rule, applies to, source, evidence, use ([knowledge/README.md](../knowledge/README.md)).
-3. **Formation proposals** for `formations/`: a detectable definition and a claim ([formations/README.md](../formations/README.md)).
-4. **Its review of the Formationer's results:** which formations look confirmed or rejected, what the discovered shapes are (a name and a description), and what to test next.
-5. **Strategy ideas:** at most 2 a week, built only on confirmed formations, evidenced rules or trusted analyzer findings. Each comes as a validated TSF file with `meta.origin: invented`, a hypothesis and links to its evidence. It checks `strategies/_graveyard.md` first.
-
-**Trading bots.** About 70% of trading is automated, so their footprints are part of the market. Focus:
-- **Execution footprints:** VWAP/TWAP slicing, fixings and closing flows (the 16:00 London FX fix, index closes), month- and quarter-end rebalancing.
-- **Stop hunts and liquidity:** round numbers, previous highs and lows, stop clusters swept and reversed, spread spikes at opens.
-- **Momentum and trend-following bots:** CTA and trend algos after breakouts, volatility-targeting funds cutting risk after spikes.
-
-News and latency algos are out of reach (speed). They're recorded only as what **not** to trade.
-
-**When:** the Manager calls it, at most once a day, and not when more than 6 leads or formations are still untested. Per call: up to 3 items, **or** strategy work.
-
-**Kick-off (one time, in sessions with the owner):** about **30 well-known formations** and about **10 core compendium topics**, including the three bot areas. The Manager curates the result like any other research.
-
----
+(The earlier Researcher, a Sonnet subagent for web research, was retired on 2026-10-03: the WebHarvester's free
+agents do that, [FREE_RESEARCH.md](FREE_RESEARCH.md).)
 
 ## Formationer (Python tool, formerly the Patterner)
 
