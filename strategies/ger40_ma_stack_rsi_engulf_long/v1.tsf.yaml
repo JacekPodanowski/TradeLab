@@ -1,0 +1,119 @@
+# Harvested from ger40-dax-intraday-long-trend-variants#4 by the free research agents (2026-10-12); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: ger40_ma_stack_rsi_engulf_long
+  version: 1
+  name: GER40 H1 MA-Stack + RSI + Engulfing Long
+  author: webharvester
+  created: '2026-10-12'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: GER40. Long-only DAX trend continuation. On H1, buy when the 21/50/200 SMA stack is fully
+    bullish (low above SMA21, SMA21 above SMA50, SMA50 above SMA200), RSI(14) is rising between 50 and 69, and the bar is
+    a bullish engulfing bar with a body over 7 points. Stop 3.0 ATR below and target 3.5 ATR above the entry bar. Weekdays
+    only, Europe/Berlin. Source: github.com/varun-chitale gist "DAX 1H Long".
+
+    '
+  tags:
+  - trend
+  - continuation
+  - dax
+  - long-only
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: ger40-dax-intraday-long-trend-variants#4
+market:
+  symbols:
+  - GER40
+  timeframes:
+  - H1
+  context_timeframes: []
+session:
+  timezone: Europe/Berlin
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: true
+  max_hold: 48h
+params:
+  ma1: 21
+  ma2: 50
+  ma3: 200
+  rsi_len: 14
+  rsi_lo: 50
+  rsi_hi: 69
+  atr_len: 14
+  sl_atr: 3.0
+  tp_atr: 3.5
+  min_body: 7.0
+indicators:
+  ma1:
+    fn: sma
+    length: $ma1
+  ma2:
+    fn: sma
+    length: $ma2
+  ma3:
+    fn: sma
+    length: $ma3
+  rsi:
+    fn: rsi
+    length: $rsi_len
+  atr:
+    fn: atr
+    length: $atr_len
+open:
+  long:
+    trigger: 'low > ma1 and ma1 > ma2 and ma2 > ma3 and rsi > $rsi_lo and rsi < $rsi_hi and rising(rsi, 1) and close > high[1]
+      and (close - open) > $min_body
+
+      '
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    atr: $tp_atr
+evolution:
+  tune:
+    ma1:
+      role: entry
+      choices:
+      - 10
+      - 21
+      - 34
+    ma2:
+      role: entry
+      choices:
+      - 50
+      - 55
+      - 89
+    sl_atr:
+      role: stop
+      min: 2.0
+      max: 4.0
+      step: 0.5
+    tp_atr:
+      role: exit
+      min: 2.0
+      max: 5.0
+      step: 0.5
+    min_body:
+      role: filter
+      min: 0
+      max: 15
+      step: 5
+risk:
+  size: default

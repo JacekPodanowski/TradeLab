@@ -1,0 +1,90 @@
+# Harvested from ger40-dax-intraday-long-trend-variants#2 by the free research agents (2026-10-12); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: ger40_late_lunch_long
+  version: 1
+  name: GER40 Late-Lunch Overnight Long
+  author: webharvester
+  created: '2026-10-12'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: GER40. Long-only DAX trend variant with an afternoon entry and an overnight hold. Buy
+    at 13:30 Europe/Berlin when the close is above EMA(6); sell at 08:00 the next morning or on a +1.5% target. Monday-Thursday
+    only; June, July and August are excluded. No stop in the source. Source: prorealcode.com, JohnScher, "Late lunch trade
+    DAX40 strategy".
+
+    '
+  tags:
+  - trend
+  - intraday
+  - overnight
+  - dax
+  - long-only
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: ger40-dax-intraday-long-trend-variants#2
+market:
+  symbols:
+  - GER40
+  timeframes:
+  - M30
+  context_timeframes: []
+session:
+  timezone: Europe/Berlin
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  entry_windows:
+  - - '13:00'
+    - '14:00'
+  flatten:
+    before_weekend: true
+  max_hold: 24h
+params:
+  ema_len: 6
+  tp_pct: 1.5
+  sl_atr: 3.0
+  month_lo: 6
+  month_hi: 8
+indicators:
+  ema6:
+    fn: ema
+    length: $ema_len
+  atr:
+    fn: atr
+    length: 14
+filters:
+- name: months
+  when: month_of_year() < $month_lo or month_of_year() > $month_hi
+open:
+  long:
+    trigger: time_is("13:30") and close > ema6
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    pct: $tp_pct
+  exit_when: time_is("08:00")
+evolution:
+  tune:
+    ema_len:
+      role: entry
+      choices:
+      - 3
+      - 6
+      - 10
+    tp_pct:
+      role: exit
+      min: 0.75
+      max: 2.5
+      step: 0.25
+risk:
+  size: default

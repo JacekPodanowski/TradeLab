@@ -3,7 +3,7 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- nothing
+- strategy **ger40_daily_sma_adx_long**: 5Y -0.082R/tr on 145 (not above +0.02: no edge now), 10Y -45.6R (-0.15R/tr) on 311: none overall
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-12 · **xngusd_eia_pre_range_break** · 3Y -0.61R/tr ±0.09 on 262: loses now, the interval is below 0
@@ -14,6 +14,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-10-12 · **round_level_rejection** · 3Y -0.29R/tr ±0.02 on 9560: loses now, the interval is below 0
 - strategy: 2026-10-12 · **halloween_index_long** · 10Y 54 trades; **santa_claus_index_long** 30; **metals_january_long** 23: a calendar rule gives about 2-5 trades a year over the symbols, can never reach 100 (untestable); the exit key was dead too, now refused (Manager)
 - strategy: 2026-10-12 · **h_eu_open_index_long** · 3Y -0.11R/tr ±0.02 on 1235: loses now, the interval is below 0
+- strategy: 2026-10-12 · **ger40_daily_sma_adx_long** · 5Y -0.082R/tr on 145 (not above +0.02: no edge now), 10Y -45.6R (-0.15R/tr) on 311: none overall
 - strategy: 2026-10-12 · **btc_cme_close_reversal** · 3Y -0.28R/tr ±0.06 on 777: loses now, the interval is below 0
 - strategy: 2026-10-12 · **asian_session_fakeout** · 3Y -0.14R/tr ±0.03 on 3158: loses now, the interval is below 0
 - strategy: 2026-10-11 · **xtiusd_seasonal_driving_long** · 10Y +0.40R/tr ±1.12 on 17 trades: about 2 trades a year, can never reach 100, interval spans 0 (untestable)
@@ -256,6 +257,8 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - **btc_asian_sweep_reclaim**: 3Y +0.047R/tr on 422 works now, but 10Y -107.6R (-0.11R/tr) on 997: a new regime, or luck? (with the Inventor since 2026-10-10)
 - **ema200_adx_gold_cross**: 3Y +0.129R/tr on 782 works now, but 10Y -155.8R (-0.06R/tr) on 2515: a new regime, or luck? (with the Inventor since 2026-10-09)
 - **fx_ema_cross_daily_trend**: 3Y +0.041R/tr on 319 works now, but 10Y -18.6R (-0.02R/tr) on 981: a new regime, or luck? (with the Inventor since 2026-10-09)
+- **ger40_four_ema_long**: 3Y +0.000R/tr on 1042 (not above +0.02), but 10Y +0.4R (+0.00R/tr) on 2910: an edge that faded? (with the Inventor since 2026-10-12)
+- **ger40_ma_stack_rsi_engulf_long**: 3Y +0.099R/tr on 182 works now, but 10Y -1.9R (-0.00R/tr) on 537: a new regime, or luck? (with the Inventor since 2026-10-12)
 - **ger40_orb**: 3Y +0.034R/tr on 472 works now, but 10Y -34.1R (-0.02R/tr) on 1522: a new regime, or luck? (with the Inventor since 2026-10-09)
 - **gold_day_session_trend**: 3Y +0.177R/tr on 182 works now, but 10Y -28.0R (-0.03R/tr) on 870: a new regime, or luck? (with the Inventor since 2026-10-12)
 - **gold_pullback_window**: 3Y +0.070R/tr on 1379 works now, but 10Y -596.4R (-0.13R/tr) on 4725: a new regime, or luck? (with the Inventor since 2026-10-11)

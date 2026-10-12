@@ -3,7 +3,7 @@
 Written by the research worker after each evolver step (T-43), from data/evolver/ (docs/EVOLUTION.md). The chains themselves, round by round: results/EVOLUTIONS.md.
 
 - **waits:** no
-- **climbing:** nothing
+- **climbing:** C-0192 ger40_four_ema_long@v1, stage variants, e0, round 1, since 2026-10-12T11:31, 24 backtests (2 from backfill cells), 71 queued
 
 ## Last search per family
 
@@ -27,6 +27,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 | ema_pullback>XTIUSD | ema_pullback@v1>XTIUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T17:24 | refused | 0.15 | 51 | 0 | no finding: best +fresh_trend: d +0.04R < 0.10 p=0.0848 (148 tried in the family) |
 | fx_ema_cross_daily_trend | fx_ema_cross_daily_trend@v1 · costs_v3 · climb2 | 2026-10-11T19:31 | nothing | 0.00 | 20 | 0 | no evolution: no step better on train, at full and half steps |
 | ger40_h1_dual_ma_long_trend | ger40_h1_dual_ma_long_trend@v1 · costs_v3 · climb2 | 2026-10-11T23:53 | nothing | 0.02 | 42 | 0 | no evolution: no step better on train, at full and half steps |
+| ger40_late_lunch_long | ger40_late_lunch_long@v1 · costs_v3 · climb2 | 2026-10-12T11:31 | nothing | 0.01 | 50 | 1 | no evolution: no step better on train, at full and half steps |
 | ger40_orb | ger40_orb@v1 · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 · tune2 | 2026-10-09T13:14 | refused | 0.00 | 20 | 0 | no finding: best min_bar_atr 0.05→0.15: trades 147 of 533 < 60% (28 tried in the family) |
 | gold_day_session_trend | gold_day_session_trend@v1 · costs_v3 · climb2 | 2026-10-12T03:02 | nothing | 0.04 | 55 | 1 | no evolution: no step better on train, at full and half steps |
 | golden_master | golden_master@v4 · costs_v3 · climb2 | 2026-10-11T21:44 | nothing | 0.01 | 17 | 0 | no evolution: no step better on train, at full and half steps |
@@ -87,9 +88,6 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 
 ## Last 30 events
 
-- 2026-10-11T20:05 SEARCH nas100_macd_session variant=nas100_macd_session@v1 search=C-0176: climb (3Y +17.9R on 361, 5Y +46.3R on 599): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
-- 2026-10-11T20:06 REFUSED nas100_macd_session variant=nas100_macd_session@v1 search=C-0176: no evolution: no step better on train, at full and half steps
-- 2026-10-11T20:06 SEARCH bb_rsi_mean_reversion_h4 variant=bb_rsi_mean_reversion_h4@v1 search=C-0177: climb (10Y +3.2R on 1302): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
 - 2026-10-11T20:06 REFUSED bb_rsi_mean_reversion_h4 variant=bb_rsi_mean_reversion_h4@v1 search=C-0177: no evolution: no step better on train, at full and half steps
 - 2026-10-11T21:43 SEARCH xauusd_h4_donchian variant=xauusd_h4_donchian@v5 search=C-0178: climb (10Y +45.4R on 301): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
 - 2026-10-11T21:44 REFUSED xauusd_h4_donchian variant=xauusd_h4_donchian@v5 search=C-0178: no evolution: no step better on train, at full and half steps
@@ -117,3 +115,6 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 - 2026-10-12T03:02 REFUSED gold_day_session_trend variant=gold_day_session_trend@v1 search=C-0189: no evolution: no step better on train, at full and half steps
 - 2026-10-12T03:02 SEARCH index_trend_hold variant=index_trend_hold@v1 search=C-0190: climb (3Y +15.7R on 362, 5Y +2.6R on 625): train 2016-04-01..2023-04-01, check ..2026-04-01, 5 tracks
 - 2026-10-12T03:05 REFUSED index_trend_hold variant=index_trend_hold@v1 search=C-0190: no evolution: no step better on train, at full and half steps
+- 2026-10-12T11:30 SEARCH ger40_late_lunch_long variant=ger40_late_lunch_long@v1 search=C-0191: climb (10Y +29.0R on 808): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
+- 2026-10-12T11:31 REFUSED ger40_late_lunch_long variant=ger40_late_lunch_long@v1 search=C-0191: no evolution: no step better on train, at full and half steps
+- 2026-10-12T11:31 SEARCH ger40_four_ema_long variant=ger40_four_ema_long@v1 search=C-0192: climb (10Y +0.4R on 2910): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks

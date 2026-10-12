@@ -1,0 +1,131 @@
+# Harvested from ger40-dax-intraday-long-trend-variants#1 by the free research agents (2026-10-12); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: ger40_four_ema_long
+  version: 1
+  name: GER40 Four-EMA Pullback Long
+  author: webharvester
+  created: '2026-10-12'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: GER40. Long-only DAX variant of the "DAX 40 long trend" family. On 3-minute bars a fast
+    EMA(2) crossing up through EMA(4) is bought only while the slower stack is bullish (EMA20 above EMA75 and close above
+    EMA75) and ATR(14) is above a floor. Fixed point stop and percentage take-profit, entries 13:00-22:00 Europe/Berlin, flat
+    before the cash close. Source: prorealcode.com, DiBuOL, "Four EMA trading strategy for DAX (LONG ONLY)".
+
+    '
+  tags:
+  - trend
+  - intraday
+  - dax
+  - long-only
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: ger40-dax-intraday-long-trend-variants#1
+market:
+  symbols:
+  - GER40
+  timeframes:
+  - M1
+  - M5
+  context_timeframes: []
+session:
+  timezone: Europe/Berlin
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - '13:00'
+    - '22:00'
+  flatten:
+    before_weekend: true
+  max_hold: 12h
+params:
+  fast: 2
+  slow: 4
+  mid: 20
+  long: 75
+  atr_len: 14
+  atr_min: 8.0
+  sl_points: 350
+  tp_pct: 0.5
+indicators:
+  ema_f:
+    fn: ema
+    length: $fast
+  ema_s:
+    fn: ema
+    length: $slow
+  ema_m:
+    fn: ema
+    length: $mid
+  ema_l:
+    fn: ema
+    length: $long
+  atr:
+    fn: atr
+    length: $atr_len
+filters:
+- name: vol
+  when: atr > $atr_min
+open:
+  long:
+    trigger: cross_above(ema_f, ema_s) and ema_m > ema_l and close > ema_l
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    price: $sl_points
+  take_profit:
+    pct: $tp_pct
+  exit_when: time_is("21:55")
+evolution:
+  tune:
+    fast:
+      role: entry
+      choices:
+      - 2
+      - 3
+      - 5
+    slow:
+      role: entry
+      choices:
+      - 4
+      - 7
+      - 10
+    mid:
+      role: filter
+      choices:
+      - 20
+      - 22
+      - 50
+    long:
+      role: filter
+      choices:
+      - 75
+      - 77
+      - 100
+    atr_min:
+      role: filter
+      min: 4
+      max: 12
+      step: 2
+    sl_points:
+      role: stop
+      min: 150
+      max: 400
+      step: 50
+    tp_pct:
+      role: exit
+      min: 0.3
+      max: 1.0
+      step: 0.1
+risk:
+  size: default

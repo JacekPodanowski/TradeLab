@@ -2,14 +2,14 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** running `ger40-dax-intraday-long-trend-variants` since 2026-10-12T11:14:50Z
+**Agent:** running `xagusd-silver-h4-d1-trend-rules` since 2026-10-12T11:22:12Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
 | topic | state |
 |---|---|
-| `ger40-dax-intraday-long-trend-variants` | running |
-| `xagusd-silver-h4-d1-trend-rules` | queued |
+| `ger40-dax-intraday-long-trend-variants` | result in research/inbox/free/ger40-dax-intraday-long-trend-variants.md (2026-10-12) · 11 searches of about 10 |
+| `xagusd-silver-h4-d1-trend-rules` | running |
 | `gold-d1-turtle-and-channel-exits-numbers` | queued |
 | `sol-eth-h4-d1-rules-with-fees` | queued |
 | `index-overnight-and-trend-hold-rules` | queued |
@@ -25,6 +25,10 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-10-12 | `strategies/ger40_ma_stack_rsi_engulf_long/v1.tsf.yaml` | ger40-dax-intraday-long-trend-variants#4 | testing |
+| 2026-10-12 | `ger40_daily_sma_adx_long` | ger40-dax-intraday-long-trend-variants#3 | archived: 5Y -0.082R/tr on 145 (not above +0.02: no edge now), 10Y -45.6R (-0.15R/tr) on 3 |
+| 2026-10-12 | `strategies/ger40_late_lunch_long/v1.tsf.yaml` | ger40-dax-intraday-long-trend-variants#2 | testing |
+| 2026-10-12 | `strategies/ger40_four_ema_long/v1.tsf.yaml` | ger40-dax-intraday-long-trend-variants#1 | testing |
 | 2026-10-12 | `gold_cross_session_momentum` |  | archived: rejected; 1,332 events; excess +0.05 R; as a trade -0.01R after costs on 1,332 |
 | 2026-10-12 | `nas100_same_window_periodicity` |  | archived: rejected; 2,168 events; excess +0.01 R; as a trade -0.20R after costs on 3,423 |
 | 2026-10-12 | `asian_session_fakeout` | explore-20261012-0304 | archived: 3Y -0.14R/tr ±0.03 on 3158: loses now, the interval is below 0 |
@@ -41,7 +45,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-12 | `round_number_breakout` |  | archived: rejected; 3,512 events; excess +0.00 R; as a trade -0.12R after costs on 8,714 |
 | 2026-10-12 | `round_level_rejection` | explore-20261012-0153#2 | archived: 3Y -0.29R/tr ±0.02 on 9560: loses now, the interval is below 0 |
 | 2026-10-12 | `xngusd_eia_pre_range_break` | explore-20261012-0133 | archived: 3Y -0.61R/tr ±0.09 on 262: loses now, the interval is below 0 |
-| 2026-10-12 | `fvg_retest_late_us` | explore-20261012-0121#3 | invalid: dry run: never fires: true on 0 of 6275 NAS100 M5 bars in the last year (a condi |
-| 2026-10-12 | `crypto_asian_range_break_continuation` |  | archived: rejected; 5,599 events; excess +0.06 R; as a trade -0.33R after costs on 10,275 |
-| 2026-10-12 | `xagusd_late_half_hour_momentum` |  | archived: rejected; 2,445 events; excess -0.00 R; as a trade -0.78R after costs on 1,689 |
-| 2026-10-12 | `xauusd_midday_half_hour_momentum` |  | archived: rejected; 2,574 events; excess -0.00 R; as a trade -0.11R after costs on 2,574 |
