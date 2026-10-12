@@ -168,3 +168,5 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-12 · **morning_evening_star** · rejected; 5,431 events; excess +0.00 R; as a trade -0.12R after costs on 5,672
 - 2026-10-12 · **three_soldiers_crows** · rejected; 1,538 events; excess +0.03 R; as a trade -0.07R after costs on 1,583
 - 2026-10-12 · **opening_gap_size_reversion** · rejected; 3,221 events; excess +0.01 R; as a trade -0.02R after costs on 3,221
+- 2026-10-12 · **gold_cross_session_momentum** · rejected; 1,332 events; excess +0.05 R; as a trade -0.01R after costs on 1,332
+- 2026-10-12 · **nas100_same_window_periodicity** · rejected; 2,168 events; excess +0.01 R; as a trade -0.20R after costs on 3,423

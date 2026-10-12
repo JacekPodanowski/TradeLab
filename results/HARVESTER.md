@@ -25,8 +25,8 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-10-12 | `formations/gold_cross_session_momentum.yaml` | explore-20261012-0326#2 | testing |
-| 2026-10-12 | `formations/nas100_same_window_periodicity.yaml` | explore-20261012-0326#1 | testing |
+| 2026-10-12 | `gold_cross_session_momentum` |  | archived: rejected; 1,332 events; excess +0.05 R; as a trade -0.01R after costs on 1,332 |
+| 2026-10-12 | `nas100_same_window_periodicity` |  | archived: rejected; 2,168 events; excess +0.01 R; as a trade -0.20R after costs on 3,423 |
 | 2026-10-12 | `asian_session_fakeout` | explore-20261012-0304 | archived: 3Y -0.14R/tr ±0.03 on 3158: loses now, the interval is below 0 |
 | 2026-10-12 | `opening_gap_size_reversion` |  | archived: rejected; 3,221 events; excess +0.01 R; as a trade -0.02R after costs on 3,221 |
 | 2026-10-12 | `strategies/gold_day_session_trend/v1.tsf.yaml` | explore-20261012-0242#2 | testing |
