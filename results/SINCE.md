@@ -4,27 +4,8 @@ What the Lab produced since the Manager's and the Inventor's last run, then the 
 
 Research queue: empty: the cores are free.
 
-## Manager: since its last run (2026-10-11 23:10, 160716e)
-- backfill: 13 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
-  - ger40_h1_dual_ma_long_trend@v1 (new): 3Y +0.26R/tr ±0.13 on 283 · 5Y +0.15R/tr ±0.10 on 477 · 10Y +0.11R/tr ±0.07 on 950
-  - xrp_d1_bb_breakout@v1 (new): 3Y +0.97R/tr ±1.62 on 22 · 5Y +0.74R/tr ±1.01 on 36 · 10Y +0.66R/tr ±0.71 on 60
-  - xrp_d1_adx_directional@v1 (new): 3Y +0.91R/tr ±1.70 on 18 · 5Y +0.62R/tr ±1.02 on 30 · 10Y +0.53R/tr ±0.61 on 59
-  - … 10 more
-- formation verdicts: 4 new or moved → results/formations/INDEX.md:
-  - disc_nas100_h1_252699_up06: needs_more_data (edge +0.15 R (q 0.008), +0.05R/trade, CI spans 0)
-  - outside_day_reversal: needs_more_data (EvidenceError: decide.climb_better: unknown method 'climb_score' (known: any, bh, bootstra)
-  - … 2 more
-- job answers: 6 new → results/jobs/<name>.md: auto-placebo-ger40_h1_dual_ma_long_trend-v1, auto-placebo-volatility_regime_momentum-v1, auto-placebo-xauusd_d1_regime_pullback-v1 …
-- evolver: 8 search(es) → results/EVOLVER.md: 8 kept, 0 refused, 0 error(s)
-  - chandelier_exit_trend: nothing (no evolution: no step better on train, at full and half steps)
-  - disc_nas100_h1_252699_up06_f: nothing (no evolution: no step better on train, at full and half steps)
-- drafts from the free agents → research/intake.jsonl: 22 archived, 34 imported, 2 invalid
-- archived: 35 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
-  - 2026-10-12 · **spike_fade** · 3Y -0.032R/tr on 224 (not above +0.02: no edge now), 10Y -8.8R (-0.01R/tr) on 914: none overall
-  - 2026-10-12 · **xauusd_london_open_break** · 3Y -0.094R/tr on 485 (not above +0.02: no edge now), 10Y -106.2R (-0.09R/tr) on 1129
-  - … 33 more
-- strategies made from formations: disc_nas100_h1_252699_up06_f → strategies/
-- nothing new: version switches
+## Manager: since its last run (2026-10-12 11:09, f706a9d)
+- nothing new: backfill, formation verdicts, job answers, evolver searches, imports, archived, version switches, strategies from formations
 
 Decisions left for the Manager:
 - survivors to check: bb_rsi_mean_reversion_h4@v1 (both tests answered); bb_rsi_mean_reversion_h4@v2 (both tests answered); ger40_h1_dual_ma_long_trend@v1 (both tests answered) … (21 in all) → results/BACKFILL.md, results/jobs/
@@ -59,21 +40,4 @@ Decisions left for the Inventor:
 - with the Inventor (7 days): btc_asian_sweep_reclaim, ema200_adx_gold_cross, fx_ema_cross_daily_trend, ger40_orb, gold_day_session_trend …
 - formations inconclusive on all 10 years: trend_crash_rebound_wide
 
-## Inbox: 18 file(s) waiting → research/inbox/free/<name>.md
-- crypto-eth-sol-xrp-h4-d1-published-rules: testable 3 (3 strategy), files imported 2
-- explore-20261011-2303: testable 1 (1 rule), files imported 0
-- explore-20261012-0009: testable 3 (3 formation), files imported 2
-- explore-20261012-0025: testable 1 (1 strategy), files imported 1
-- explore-20261012-0043: testable 3 (1 strategy, 1 formation, 1 rule), files imported 2
-- explore-20261012-0104: testable 3 (1 strategy, 2 formation), files imported 3
-- explore-20261012-0121: testable 3 (2 strategy, 1 formation), files imported 1
-- explore-20261012-0133: nothing testable → read for: leads
-- explore-20261012-0153: testable 5 (1 strategy, 3 formation, 1 rule), files imported 4
-- explore-20261012-0204: testable 4 (3 strategy, 1 rule), files imported 3
-- explore-20261012-0224: testable 2 (2 formation), files imported 2
-- explore-20261012-0242: testable 4 (2 strategy, 1 formation, 1 rule), files imported 3
-- explore-20261012-0304: nothing testable → read for: leads
-- explore-20261012-0326: testable 3 (2 formation, 1 rule), files imported 2
-- fx-majors-h4-d1-trend-and-reversal-rules: testable 2 (1 strategy, 1 formation), files imported 2
-- ger40-xagusd-h1-h4-published-rules: testable 3 (2 strategy, 1 rule), files imported 1
-- … 2 more files: the Manager's task 4 lists them
+## Inbox: nothing waiting
