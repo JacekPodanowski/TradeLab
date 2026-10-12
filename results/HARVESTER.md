@@ -2,16 +2,16 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** running `gold-d1-turtle-and-channel-exits-numbers` since 2026-10-12T11:49:54Z
+**Agent:** running `sol-eth-h4-d1-rules-with-fees` since 2026-10-12T11:58:14Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
 | topic | state |
 |---|---|
 | `ger40-dax-intraday-long-trend-variants` | result in research/inbox/free/ger40-dax-intraday-long-trend-variants.md (2026-10-12) · 11 searches of about 10 |
-| `xagusd-silver-h4-d1-trend-rules` | queued (retry 1) |
-| `gold-d1-turtle-and-channel-exits-numbers` | running |
-| `sol-eth-h4-d1-rules-with-fees` | queued |
+| `xagusd-silver-h4-d1-trend-rules` | result in research/inbox/free/xagusd-silver-h4-d1-trend-rules.md (2026-10-12) · 8 searches of about 10 |
+| `gold-d1-turtle-and-channel-exits-numbers` | result in research/inbox/free/gold-d1-turtle-and-channel-exits-numbers.md (2026-10-12) · 9 searches of about 10 |
+| `sol-eth-h4-d1-rules-with-fees` | running |
 | `index-overnight-and-trend-hold-rules` | queued |
 | `explore-20261012-0204` | result in research/inbox/free/explore-20261012-0204.md (2026-10-12) · 16 searches of about 15 |
 | `explore-20261012-0224` | result in research/inbox/free/explore-20261012-0224.md (2026-10-12) · 18 searches of about 15 |
@@ -25,6 +25,8 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-10-12 | `strategies/xauusd_quiet_donchian/v1.tsf.yaml` | gold-d1-turtle-and-channel-exits-numbers#1 | testing |
+| 2026-10-12 | `strategies/ichimoku_silver_h1/v1.tsf.yaml` | xagusd-silver-h4-d1-trend-rules#1 | testing |
 | 2026-10-12 | `strategies/ger40_ma_stack_rsi_engulf_long/v1.tsf.yaml` | ger40-dax-intraday-long-trend-variants#4 | testing |
 | 2026-10-12 | `ger40_daily_sma_adx_long` | ger40-dax-intraday-long-trend-variants#3 | archived: 5Y -0.082R/tr on 145 (not above +0.02: no edge now), 10Y -45.6R (-0.15R/tr) on 3 |
 | 2026-10-12 | `strategies/ger40_late_lunch_long/v1.tsf.yaml` | ger40-dax-intraday-long-trend-variants#2 | testing |
@@ -43,5 +45,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-12 | `xauusd_rsi_momentum` |  | archived: superseded by xauusd_rsi_momentum_wide (the same claim on more data: rejected);  |
 | 2026-10-12 | `xauusd_pivot_london_pullback` |  | archived: rejected; 950 events; excess +0.01 R; as a trade -0.16R after costs on 1,569 |
 | 2026-10-12 | `round_number_breakout` |  | archived: rejected; 3,512 events; excess +0.00 R; as a trade -0.12R after costs on 8,714 |
-| 2026-10-12 | `round_level_rejection` | explore-20261012-0153#2 | archived: 3Y -0.29R/tr ±0.02 on 9560: loses now, the interval is below 0 |
-| 2026-10-12 | `xngusd_eia_pre_range_break` | explore-20261012-0133 | archived: 3Y -0.61R/tr ±0.09 on 262: loses now, the interval is below 0 |

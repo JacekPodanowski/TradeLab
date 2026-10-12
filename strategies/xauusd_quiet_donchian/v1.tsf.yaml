@@ -1,0 +1,125 @@
+# Harvested from gold-d1-turtle-and-channel-exits-numbers#1 by the free research agents (2026-10-12); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: xauusd_quiet_donchian
+  version: 1
+  name: Gold quiet-market Donchian breakout
+  author: webharvester
+  created: '2026-10-12'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD. Daily gold. Long when the D1 close is above the highest close of the prior N days
+    (N = 55 System 2, or 20 System 1) AND above the 200-day EMA AND ADX(14) is under $adx_max (the "quiet market" filter:
+    the source found calm gold produces the best breakouts). Stop 2 x ATR(14, D1) from entry. Exit when the D1 close falls
+    back through the counter-channel (M = 20 for N = 55, M = 10 for N = 20); no fixed target. Long only: the source found
+    the short side lost on gold (PF 0.47/0.38) and known.md''s gold short-trend lines all fail. Signals are D1; execution
+    is on the H4 track (D1 is context only). Source: arxum.com, "Turtle Trading Strategy: The 55-Day Breakout That Still Pays"
+    (James Hartwell, 2026-10-07). Revisits the dead Donchian line (known.md donchian_trend, donchian20_breakout_continuation)
+    with the new low-ADX evidence and published out-of-sample halves.
+
+    '
+  tags:
+  - trend
+  - breakout
+  - donchian
+  - metals
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: gold-d1-turtle-and-channel-exits-numbers#1
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 48h
+params:
+  entry_len: 55
+  exit_len: 20
+  atr_len: 14
+  sl_atr: 2.0
+  ema_len: 200
+  adx_max: 22
+indicators:
+  atr:
+    fn: atr
+    length: $atr_len
+    tf: D1
+  dc_entry:
+    fn: donchian
+    length: $entry_len
+    tf: D1
+  dc_exit:
+    fn: donchian
+    length: $exit_len
+    tf: D1
+  ema:
+    fn: ema
+    length: $ema_len
+    tf: D1
+  adx:
+    fn: adx
+    length: 14
+    tf: D1
+  d1_close:
+    fn: sma
+    length: 1
+    tf: D1
+filters:
+- name: quiet
+  when: adx.adx < $adx_max
+open:
+  long:
+    trigger: d1_close > dc_entry.upper[1] and d1_close > ema
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit_when: d1_close < dc_exit.lower[1]
+evolution:
+  tune:
+    entry_len:
+      role: entry
+      choices:
+      - 20
+      - 55
+    exit_len:
+      role: exit
+      choices:
+      - 10
+      - 20
+    sl_atr:
+      role: stop
+    adx_max:
+      role: filter
+      min: 18
+      max: 26
+      step: 2
+    ema_len:
+      role: filter
+      choices:
+      - 100
+      - 200
+  constraints:
+  - exit_len < entry_len
+risk:
+  size: default

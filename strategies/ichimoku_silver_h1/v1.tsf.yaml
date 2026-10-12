@@ -1,0 +1,104 @@
+# Harvested from xagusd-silver-h4-d1-trend-rules#1 by the free research agents (2026-10-12); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: ichimoku_silver_h1
+  version: 1
+  name: Silver H1 Strong-Ichimoku with D1 bias
+  author: webharvester
+  created: '2026-10-12'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAGUSD. H1. Strong Ichimoku: on the last closed bar the close is outside the Kumo (cloud
+    computed 26 bars back), Tenkan crossed Kijun within 1 bar with both sloping up (long) / down (short), the Kumo is the
+    right way round, the Chikou clears the price and the cloud of 26 bars ago, and the close agrees with the D1 EMA20. Stop
+    3.0 x ATR14(H1), target 5.0 x ATR14(H1), time stop 120 H1 bars. Long only in a D1 uptrend, short only below the D1 EMA20.
+    Source: behrouzjt/Ichimoku_Silver_EA (FTMO_Ichimoku_Silver_H1.mq5).
+
+    '
+  tags:
+  - trend
+  - ichimoku
+  - metals
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: xagusd-silver-h4-d1-trend-rules#1
+market:
+  symbols:
+  - XAGUSD
+  timeframes:
+  - H1
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 120h
+params:
+  sl_atr: 3.0
+  tp_atr: 5.0
+  time_stop: 120
+indicators:
+  dc9:
+    fn: donchian
+    length: 9
+  dc26:
+    fn: donchian
+    length: 26
+  dc52:
+    fn: donchian
+    length: 52
+  atr:
+    fn: atr
+    length: 14
+  ema_d1:
+    fn: ema
+    length: 20
+    tf: D1
+open:
+  long:
+    trigger: close > max((dc9.mid[26] + dc26.mid[26]) / 2, dc52.mid[26]) and dc9.mid > dc26.mid and dc9.mid[1] <= dc26.mid[1]
+      and dc9.mid > dc9.mid[1] and dc26.mid > dc26.mid[1] and (dc9.mid[26] + dc26.mid[26]) / 2 > dc52.mid[26] and close >
+      close[26] and close > max((dc9.mid[52] + dc26.mid[52]) / 2, dc52.mid[52]) and close > ema_d1
+    order:
+      type: market
+  short:
+    trigger: close < min((dc9.mid[26] + dc26.mid[26]) / 2, dc52.mid[26]) and dc9.mid < dc26.mid and dc9.mid[1] >= dc26.mid[1]
+      and dc9.mid < dc9.mid[1] and dc26.mid < dc26.mid[1] and (dc9.mid[26] + dc26.mid[26]) / 2 < dc52.mid[26] and close <
+      close[26] and close < min((dc9.mid[52] + dc26.mid[52]) / 2, dc52.mid[52]) and close < ema_d1
+    order:
+      type: market
+  max_per_day: 6
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    atr: $tp_atr
+  time_exit_bars: $time_stop
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+    tp_atr:
+      role: exit
+    time_stop:
+      role: exit
+      min: 60
+      max: 240
+      step: 30
+  constraints:
+  - tp_atr > sl_atr
+risk:
+  size: default
