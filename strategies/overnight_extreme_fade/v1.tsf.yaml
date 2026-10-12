@@ -1,0 +1,100 @@
+# Harvested from explore-20261012-1458#1 by the free research agents (2026-10-12); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: overnight_extreme_fade
+  version: 1
+  name: Overnight High/Low First-Touch Fade (US index open)
+  author: webharvester
+  created: '2026-10-12'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: US500, NAS100, GER40. Fade the first touch of the overnight session high or low inside
+    the first hour of the US cash session (09:30-10:30 America/New_York). Short the overnight high, long the overnight low,
+    with a limit at the level; a fixed stop beyond the entry; target 1R; one trade a day (first touch only); only when the
+    overnight range is wide enough. Source: spagnola-analytics/intraday-strategies, m4_fade/mes_m4_backtest.py; its overnight
+    window is 18:00 ET previous day to 09:30 ET, its stop a fixed 8 points (the 3-point buffer lifted to its 8-point floor)
+    and its minimum overnight range 20 points. The engine cannot span midnight in a session, so this draft measures the post-midnight
+    part of the overnight range (00:00-09:30 ET) and expresses the fixed distances in ATR.
+
+    '
+  tags:
+  - mean_reversion
+  - session
+  - index
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261012-1458#1
+market:
+  symbols:
+  - US500
+  - NAS100
+  timeframes:
+  - M5
+  context_timeframes:
+  - H1
+session:
+  timezone: America/New_York
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 09:30
+    - '10:30'
+  flatten:
+    before_weekend: true
+  max_hold: 8h
+params:
+  on_min_range_atr: 4.0
+  sl_atr: 1.5
+  tp_r: 1.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  onr:
+    fn: session_range
+    start: 00:00
+    end: 09:30
+    timezone: America/New_York
+filters:
+- name: overnight_range_ok
+  when: onr.high - onr.low >= $on_min_range_atr * atr
+open:
+  short:
+    trigger: high >= onr.high
+    order:
+      type: limit
+      price: onr.high
+  long:
+    trigger: low <= onr.low
+    order:
+      type: limit
+      price: onr.low
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    r: $tp_r
+evolution:
+  tune:
+    on_min_range_atr:
+      role: filter
+      min: 2.0
+      max: 8.0
+      step: 0.5
+    sl_atr:
+      role: stop
+    tp_r:
+      role: exit
+      min: 0.5
+      max: 2.0
+      step: 0.25
+risk:
+  size: default

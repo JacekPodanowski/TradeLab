@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** running `explore-20261012-1458` since 2026-10-12T14:59:12Z
+**Agent:** running `explore-20261012-1511` since 2026-10-12T15:11:57Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -13,11 +13,11 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `gold-d1-turtle-and-channel-exits-numbers` | result in research/inbox/free/gold-d1-turtle-and-channel-exits-numbers.md (2026-10-12) · 9 searches of about 10 |
 | `sol-eth-h4-d1-rules-with-fees` | result in research/inbox/free/sol-eth-h4-d1-rules-with-fees.md (2026-10-12) · 0 searches of about 10 |
 | `index-overnight-and-trend-hold-rules` | result in research/inbox/free/index-overnight-and-trend-hold-rules.md (2026-10-12) · 21 searches of about 10 |
-| `explore-20261012-1345` | result in research/inbox/free/explore-20261012-1345.md (2026-10-12) · 10 searches of about 15 |
 | `explore-20261012-1403` | result in research/inbox/free/explore-20261012-1403.md (2026-10-12) · 13 searches of about 15 |
 | `explore-20261012-1423` | result in research/inbox/free/explore-20261012-1423.md (2026-10-12) · 17 searches of about 15 |
 | `explore-20261012-1441` | result in research/inbox/free/explore-20261012-1441.md (2026-10-12) · 24 searches of about 15 |
-| `explore-20261012-1458` | running |
+| `explore-20261012-1458` | result in research/inbox/free/explore-20261012-1458.md (2026-10-12) · 26 searches of about 15 |
+| `explore-20261012-1511` | running |
 
 ## Imports
 
@@ -25,6 +25,7 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-10-12 | `strategies/overnight_extreme_fade/v1.tsf.yaml` | explore-20261012-1458#1 | testing |
 | 2026-10-12 | `dax_oversold_intraday` | explore-20261012-1441#1 | invalid: dry run: never fires: true on 0 of 5736 GER40 H1 bars in the last year (a condit |
 | 2026-10-12 | `atr_daily_range_reversion` | explore-20261012-1423#2 | archived: 3Y -0.09R/tr ±0.02 on 5952: loses now, the interval is below 0 |
 | 2026-10-12 | `ibs_reversion` | explore-20261012-1423#1 | archived: 3Y -0.04R/tr ±0.00 on 5897: loses now, the interval is below 0 |
@@ -44,4 +45,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-12 | `strategies/ger40_ma_stack_rsi_engulf_long/v1.tsf.yaml` | ger40-dax-intraday-long-trend-variants#4 | testing |
 | 2026-10-12 | `ger40_daily_sma_adx_long` | ger40-dax-intraday-long-trend-variants#3 | archived: 5Y -0.082R/tr on 145 (not above +0.02: no edge now), 10Y -45.6R (-0.15R/tr) on 3 |
 | 2026-10-12 | `strategies/ger40_late_lunch_long/v1.tsf.yaml` | ger40-dax-intraday-long-trend-variants#2 | testing |
-| 2026-10-12 | `strategies/ger40_four_ema_long/v1.tsf.yaml` | ger40-dax-intraday-long-trend-variants#1 | testing |
