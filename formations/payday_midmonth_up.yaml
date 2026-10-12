@@ -1,0 +1,65 @@
+# Harvested from explore-20261012-1253#1 by the free research agents (2026-10-12); imported untested (T-64).
+formation: '1'
+id: payday_midmonth_up
+name: Mid-month payday drift
+kind: timing
+source:
+  type: paper
+  ref: Ma & Pratt (2018), Payday Anomaly; Quantpedia summary and EdgeTools TradingView script
+  link: https://quantpedia.com/strategies/payday-anomaly
+  summary: 'The 16th calendar day of the month is the third-best calendar day for US equity index returns, after the 1st and
+    2nd. Semi-monthly payroll contributions (retirement plans, direct deposits) reach funds on the 15th payday and are invested
+    the next day.
+
+    '
+  harvest: explore-20261012-1253#1
+description: 'On the 16th calendar day of each month, US equity indices drift up during the session. The source''s original
+  claim is a close-to-close daily return; this formation tests the intraday part from the 16th''s US-session open.
+
+  '
+market:
+  symbols:
+  - NAS100
+  - US500
+  timeframes:
+  - M15
+  - M30
+session:
+  timezone: America/New_York
+  windows:
+  - - 09:30
+    - '10:00'
+params: {}
+indicators:
+  atr:
+    fn: atr
+    length: 14
+detect:
+  long: day_of_month() == 16 and time_is("09:30")
+claim:
+  horizon_bars: 24
+  direction: with
+  move_atr: 1.0
+status: rejected
+results:
+  tested: '2026-10-12'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 336
+  excess_r: -0.05
+  ci: [-0.201, 0.101]
+  p: 0.58166
+  q: 0.8877
+  hit: 0.488
+  baseline_hit: 0.513
+  backtest:
+    trades: 336
+    e_r: -0.216
+    ci: [-0.347, -0.085]
+    pf: 0.6
+    total_r: -72.6
+    cost_atr: 0.21
+    bracket: not needed
+    screen: true
+  why: 'doesn''t pay: excess -0.05 R (q 0.888), but as a trade -0.22R after costs, 90% CI top -0.09 < 0 on 336'
+  report: results/formations/payday_midmonth_up.md

@@ -1,0 +1,71 @@
+# Harvested from explore-20261012-1253#2 by the free research agents (2026-10-12); imported untested (T-64).
+formation: '1'
+id: pre_holiday_friday_up
+name: Pre-holiday Friday drift (Monday holidays)
+kind: timing
+source:
+  type: paper
+  ref: Ariel (1990), High stock returns before holidays; Quantpedia Pre-Holiday Effect
+  link: https://quantpedia.com/strategies/pre-holiday-effect
+  summary: 'Index returns on the trading day before a market holiday average about 9-14x a normal day (DJIA 1896-2002: 0.239%
+    mean daily return before holidays vs ~0.017% otherwise). The effect is fragile and time-varying; it is strongest for small
+    caps and largely absent for large-cap indices after the late 1980s / early 1990s.
+
+    '
+  harvest: explore-20261012-1253#2
+description: 'The last US trading day before a Monday market holiday (MLK, Presidents, Memorial, Labor) is a Friday. On that
+  Friday the index drifts up during the session. Fixed-date holidays (Jul 4, Dec 25, Jan 1, Juneteenth) and Thanksgiving are
+  not covered: the vocabulary has no market-holiday calendar, so only holidays whose preceding trading day is a fixed weekday
+  can be expressed. The source''s claim is a close-to-close daily return; this formation tests the intraday part from that
+  Friday''s US-session open.
+
+  '
+market:
+  symbols:
+  - NAS100
+  - US500
+  timeframes:
+  - M15
+  - M30
+session:
+  timezone: America/New_York
+  windows:
+  - - 09:30
+    - '10:00'
+params: {}
+indicators:
+  atr:
+    fn: atr
+    length: 14
+detect:
+  long: "time_is(\"09:30\") and weekday_in(fri) and (\n  (month_of_year() == 1 and day_of_month() >= 12 and day_of_month()\
+    \ <= 18) or\n  (month_of_year() == 2 and day_of_month() >= 12 and day_of_month() <= 18) or\n  (month_of_year() == 5 and\
+    \ day_of_month() >= 22 and day_of_month() <= 28) or\n  ((month_of_year() == 8 and day_of_month() >= 29) or (month_of_year()\
+    \ == 9 and day_of_month() <= 4))\n)\n"
+claim:
+  horizon_bars: 24
+  direction: with
+  move_atr: 1.0
+status: needs_more_data
+results:
+  tested: '2026-10-12'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 160
+  excess_r: 0.14
+  ci: [-0.087, 0.367]
+  p: 0.30547
+  q: 0.7111
+  hit: 0.581
+  baseline_hit: 0.512
+  backtest:
+    trades: 160
+    e_r: -0.061
+    ci: [-0.262, 0.14]
+    pf: 0.86
+    total_r: -9.8
+    cost_atr: 0.196
+    bracket: not needed
+    screen: true
+  why: 'inconclusive: excess +0.14 R, q 0.711; as a trade -0.06R after costs on 160'
+  report: results/formations/pre_holiday_friday_up.md

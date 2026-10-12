@@ -75,3 +75,5 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-12 · **asian_session_fakeout** · 3Y -0.14R/tr ±0.03 on 3158: loses now, the interval is below 0
 - 2026-10-12 · **ger40_daily_sma_adx_long** · 5Y -0.082R/tr on 145 (not above +0.02: no edge now), 10Y -45.6R (-0.15R/tr) on 311: none overall
 - 2026-10-12 · **dual_thrust** · 3Y -0.05R/tr ±0.03 on 6618: loses now, the interval is below 0
+- 2026-10-12 · **stc_cycle_reversal** · 3Y -0.007R/tr on 2643 (not above +0.02: no edge now), 10Y -470.0R (-0.06R/tr) on 8348: none overall
+- 2026-10-12 · **us_close_trend_long** · 3Y -0.064R/tr on 618 (not above +0.02: no edge now), 10Y -268.0R (-0.13R/tr) on 2102: none overall

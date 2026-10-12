@@ -2,7 +2,32 @@
 
 The evolver's climb (T-69, docs/EVOLUTION.md §4): from a family's best version, every round tries each tune param one step down and up and each optional filter on or off on **train**, keeps the steps better than the current best (total and R a trade higher, 80-125% of its trades, the gain >= 1 standard error, >= 60% of the years), combines them, and the round's best is evolution e<k>. **Check** (the last 36 months before the holdout) is read once, after the chain: the pick is the latest evolution at least the base's total and R a trade there, on >= 100 trades. Hints = how far the round's starting trades went (MFE, from the backtest's own record): the why of a change, never its judge.
 
-**Now:** C-0197 ger40_four_ema_long@v2 (10Y +24.3R on 2910), stage variants, e0 after 2 round(s); each round's numbers below once it ends.
+## keltner_breakout: C-0199 from keltner_breakout@v1 · 2026-10-12 · **nothing**
+
+no evolution: no step better on train, at full and half steps. Qualified by 10Y +131.1R on 4926; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 257 backtests (7 from backfill cells), 0.04 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | - | +19.9R (+0.006R/tr, 3283, score 0.25) | - | 16 | 0 | losers at +1R first 8%, winners' MFE 1.47R, TP 0%, stops back +1R 12% | no |
+| 2 (½ step) | e1 | - | +19.9R (+0.006R/tr, 3283, score 0.25) | - | 4 | 0 | losers at +1R first 8%, winners' MFE 1.47R, TP 0%, stops back +1R 12% | no |
+
+## golden_master: C-0198 from golden_master@v5 · 2026-10-12 · **nothing**
+
+no evolution: no step better on train, at full and half steps. Qualified by 10Y +11.0R on 437; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 55 backtests (0 from backfill cells), 0.03 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | - | -31.3R (-0.106R/tr, 295, score -1.21) | - | 21 | 0 | losers at +1R first 26%, winners' MFE 2.83R, TP 18%, stops back +1R 35% | no |
+| 2 (½ step) | e1 | - | -31.3R (-0.106R/tr, 295, score -1.21) | - | 6 | 0 | losers at +1R first 26%, winners' MFE 2.83R, TP 18%, stops back +1R 35% | no |
+
+## ger40_four_ema_long: C-0197 from ger40_four_ema_long@v2 · 2026-10-12 · **nothing**
+
+no evolution: no step better on train, at full and half steps. Qualified by 10Y +24.3R on 2910; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 107 backtests (2 from backfill cells), 0.14 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | - | -2.6R (-0.001R/tr, 1868, score -0.25) | - | 21 | 0 | losers at +1R first 0%, winners' MFE 0.17R, TP 35%, stops back +1R 0% | no |
+| 2 (½ step) | e1 | - | -2.6R (-0.001R/tr, 1868, score -0.25) | - | 6 | 0 | losers at +1R first 0%, winners' MFE 0.17R, TP 35%, stops back +1R 0% | no |
 
 ## ger40_h1_dual_ma_long_trend: C-0196 from ger40_h1_dual_ma_long_trend@v3 · 2026-10-12 · **nothing**
 

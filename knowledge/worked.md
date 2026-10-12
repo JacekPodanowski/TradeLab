@@ -14,6 +14,13 @@ Every time a better version replaced the older one (CLAUDE.md task F: better on 
 worked**: the mechanism, so the next improvement builds on it (owner, 2026-10-07). Newest first. The Manager writes
 the entry when it switches versions; the Inventor reads this section before it evolves any strategy.
 
+#### supertrend_ema200_trend v7 over v4 · 2026-10-12
+- **What changed:** close.break_even: none → at_r: $be_at_r (2.0), lock 0.05R
+- **Before → after (R a trade, after costs):** 3Y +0.21 ±0.14 → +0.21 ±0.14; 5Y +0.14 ±0.11 → +0.14 ±0.11; 10Y +0.17 ±0.09 on 1,312 trades → +0.17 ±0.09 on 1,312 (10Y total +223.3R → +224.7R). Placebo p 0.015 (5Y) / 0.001 (10Y); at 3× slippage 5Y +91.8R, 10Y +178.6R.
+- **The rule's numbers (swing score, T-120):** 3Y score 2.55→2.57, 5Y score 2.12→2.13, 10Y score 2.86→2.87, 10Y gain +3.01 se
+- **Why it worked:** TODO (Manager)
+- **Built by:** lab; switched by the Lab, by the rule (CLAUDE.md task F), 2026-10-12.
+
 #### supertrend_ema200_trend v4 over v3 · 2026-10-09
 - **What changed:** params.sl_atr: 5.0 → 3.0
 - **Before → after (R a trade, after costs):** 3Y +0.11 ±0.14 → +0.21 ±0.14; 5Y +0.10 ±0.12 → +0.14 ±0.11; 10Y +0.07 ±0.09 on 882 trades → +0.17 ±0.09 on 1,312 (10Y total +65.0R → +223.3R). Placebo p 0.015 (5Y) / 0.001 (10Y); at 3× slippage 5Y +91.1R, 10Y +177.1R.
