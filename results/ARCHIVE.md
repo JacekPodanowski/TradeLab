@@ -3,8 +3,8 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- strategy **stc_cycle_reversal**: 3Y -0.007R/tr on 2643 (not above +0.02: no edge now), 10Y -470.0R (-0.06R/tr) on 8348: none overall
-- strategy **us_close_trend_long**: 3Y -0.064R/tr on 618 (not above +0.02: no edge now), 10Y -268.0R (-0.13R/tr) on 2102: none overall
+- formation **pre_holiday_friday_up**: superseded by pre_holiday_friday_up_wide (the same claim on more data: rejected); 160 events; excess +0.14 R; as a trade -0.06R after costs on 160
+- formation **pre_holiday_friday_up_wide**: rejected; 1,646 events; excess +0.01 R; as a trade -0.24R after costs on 1,646
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-12 · **xngusd_eia_pre_range_break** · 3Y -0.61R/tr ±0.09 on 262: loses now, the interval is below 0
@@ -88,6 +88,9 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - formation: 2026-10-12 · **xagusd_late_half_hour_momentum** · rejected; 2,445 events; excess -0.00 R; as a trade -0.78R after costs on 1,689
 - formation: 2026-10-12 · **three_soldiers_crows** · rejected; 1,538 events; excess +0.03 R; as a trade -0.07R after costs on 1,583
 - formation: 2026-10-12 · **round_number_breakout** · rejected; 3,512 events; excess +0.00 R; as a trade -0.12R after costs on 8,714
+- formation: 2026-10-12 · **pre_holiday_friday_up_wide** · rejected; 1,646 events; excess +0.01 R; as a trade -0.24R after costs on 1,646
+- formation: 2026-10-12 · **pre_holiday_friday_up** · superseded by pre_holiday_friday_up_wide (the same claim on more data: rejected); 160 events; excess +0.14 R; as a trade -0.06R after costs on 160
+- formation: 2026-10-12 · **payday_midmonth_up** · rejected; 336 events; excess -0.05 R; as a trade -0.22R after costs on 336
 - formation: 2026-10-12 · **opening_gap_size_reversion** · rejected; 3,221 events; excess +0.01 R; as a trade -0.02R after costs on 3,221
 - formation: 2026-10-12 · **nas100_same_window_periodicity** · rejected; 2,168 events; excess +0.01 R; as a trade -0.20R after costs on 3,423
 - formation: 2026-10-12 · **mp_ib_extreme_order** · rejected; 5,028 events; excess +0.03 R; as a trade -0.16R after costs on 5,021

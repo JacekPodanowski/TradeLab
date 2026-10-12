@@ -104,6 +104,7 @@ adds a line whenever a test fails (knowledge/README.md). The full files are in `
 - **A steady fall of 3.4 ATR over 12 bars, before a 2-ATR move up within 6 bars (NAS100 H1)** · formation disc_nas100_h1_252699_up05 → archived: rejected; 1,151 events; excess -0.02 R; as a trade -0.10R after costs on 1,776 (2026-10-12)
 - **Low-volatility prior-day high/low breakout (widened)** · formation low_vol_prior_day_break_wide → archived: rejected; 6,577 events; excess +0.15 R; as a trade -0.13R after costs on 8,602 (2026-10-12)
 - **Gold RSI(14) high-band momentum continuation (widened)** · formation xauusd_rsi_momentum_wide → archived: rejected; 33,157 events; excess +0.03 R; as a trade -0.19R after costs on 57,840 (2026-10-12)
+- **Pre-holiday Friday drift (Monday holidays) (widened)** · formation pre_holiday_friday_up_wide → archived: rejected; 1,646 events; excess +0.01 R; as a trade -0.24R after costs on 1,646 (2026-10-12)
 ## Strategies
 - **donchian_trend** · strategy → 3Y -0.05R/tr ±0.04 on 4683 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02) (archived 2026-10-03)
 - **ema_pullback** · strategy → 3Y -0.10R/tr ±0.02 on 9612 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02) (archived 2026-10-03)

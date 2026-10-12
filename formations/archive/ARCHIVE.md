@@ -170,3 +170,6 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-12 · **opening_gap_size_reversion** · rejected; 3,221 events; excess +0.01 R; as a trade -0.02R after costs on 3,221
 - 2026-10-12 · **gold_cross_session_momentum** · rejected; 1,332 events; excess +0.05 R; as a trade -0.01R after costs on 1,332
 - 2026-10-12 · **nas100_same_window_periodicity** · rejected; 2,168 events; excess +0.01 R; as a trade -0.20R after costs on 3,423
+- 2026-10-12 · **payday_midmonth_up** · rejected; 336 events; excess -0.05 R; as a trade -0.22R after costs on 336
+- 2026-10-12 · **pre_holiday_friday_up** · superseded by pre_holiday_friday_up_wide (the same claim on more data: rejected); 160 events; excess +0.14 R; as a trade -0.06R after costs on 160
+- 2026-10-12 · **pre_holiday_friday_up_wide** · rejected; 1,646 events; excess +0.01 R; as a trade -0.24R after costs on 1,646

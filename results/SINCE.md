@@ -12,16 +12,16 @@ Research queue: empty: the cores are free.
   - … 13 more
 - formation verdicts: 2 new or moved → results/formations/INDEX.md:
   - pre_holiday_friday_up: needs_more_data (inconclusive: excess +0.14 R, q 0.711; as a trade -0.06R after costs on 160)
-  - payday_midmonth_up: rejected (doesn't pay: excess -0.05 R (q 0.888), but as a trade -0.22R after costs, 90% CI top -0.09)
+  - pre_holiday_friday_up_wide: rejected (doesn't pay: excess +0.01 R (q 1.000), but as a trade -0.24R after costs, 90% CI top -0.16)
 - job answers: 16 new → results/jobs/<name>.md: auto-placebo-ger40_four_ema_long-v1, auto-placebo-ger40_four_ema_long-v2, auto-placebo-ger40_h1_dual_ma_long_trend-v2 …
 - evolver: 8 search(es) → results/EVOLVER.md: 7 kept, 1 refused, 0 error(s)
   - ger40_four_ema_long: nothing (no evolution: no step better on train, at full and half steps)
   - ger40_h1_dual_ma_long_trend: nothing (no evolution: no step better on train, at full and half steps)
-- drafts from the free agents → research/intake.jsonl: 3 archived, 14 imported
-- archived: 4 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- drafts from the free agents → research/intake.jsonl: 5 archived, 14 imported
+- archived: 7 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-12 · **ger40_daily_sma_adx_long** · 5Y -0.082R/tr on 145 (not above +0.02: no edge now), 10Y -45.6R (-0.15R/tr) on 311: 
   - 2026-10-12 · **dual_thrust** · 3Y -0.05R/tr ±0.03 on 6618: loses now, the interval is below 0
-  - … 2 more
+  - … 5 more
 - version switches and improvements → control/portfolio.yaml, knowledge/worked.md: 5
   - supertrend_ema200_trend: pin ['v7'], prune ['v1', 'v2', 'v3', 'v4', 'v5', 'v6'] (was ['v4'], ['v1', 'v2', 'v3', 'v5', 'v6'])
   - worked.md entry index_orb v2 over v1 · 2026-10-09
@@ -31,9 +31,8 @@ Decisions left for the Manager:
 - survivors to check: bb_rsi_mean_reversion_h4@v1 (both tests answered); bb_rsi_mean_reversion_h4@v2 (both tests answered); ger40_four_ema_long@v1 (both tests answered) … (28 in all) → results/BACKFILL.md, results/jobs/
 - harvested drafts that survived (review against the item's Rules, MANAGER.md task 4): xauusd_h4_donchian, xauusd_h4_breakout_ema, golden_master, bb_rsi_mean_reversion_h4, ger40_h1_dual_ma_long_trend …
 - 'looks broken' items: 6 → results/ARCHIVE.md: strategy apex_180d_breakout: v1: 31 trades over 10Y (under 100): untes; strategy xagusd_h1_ema_cross: v1: 16 trades over 10Y (under 100): unte; strategy xauusd_quiet_donchian: v1: 24 trades over 10Y (under 100): un …
-- archive rule lists 0 strategy family(ies), 1 formation(s) → `tradelab archive suggest`
 - with the Inventor (7 days): apex_180d_breakout, btc_asian_sweep_reclaim, ema200_adx_gold_cross, fx_ema_cross_daily_trend, ger40_ma_stack_rsi_engulf_long …
-- formations inconclusive on all 10 years: pre_holiday_friday_up, trend_crash_rebound_wide
+- formations inconclusive on all 10 years: trend_crash_rebound_wide
 - worked.md entries marked why TODO: 1 (supertrend_ema200_trend v7 over v4 · 2026-10-12) → knowledge/worked.md
 
 ## Inventor: since its last run (2026-10-12 12:41, 24ad9d3)
@@ -44,16 +43,16 @@ Decisions left for the Manager:
   - … 5 more
 - formation verdicts: 2 new or moved → results/formations/INDEX.md:
   - pre_holiday_friday_up: needs_more_data (inconclusive: excess +0.14 R, q 0.711; as a trade -0.06R after costs on 160)
-  - payday_midmonth_up: rejected (doesn't pay: excess -0.05 R (q 0.888), but as a trade -0.22R after costs, 90% CI top -0.09)
+  - pre_holiday_friday_up_wide: rejected (doesn't pay: excess +0.01 R (q 1.000), but as a trade -0.24R after costs, 90% CI top -0.16)
 - job answers: 12 new → results/jobs/<name>.md: auto-placebo-ger40_four_ema_long-v2, auto-placebo-ger40_h1_dual_ma_long_trend-v2, auto-placebo-ger40_h1_dual_ma_long_trend-v3 …
 - evolver: 4 search(es) → results/EVOLVER.md: 4 kept, 0 refused, 0 error(s)
   - ger40_four_ema_long: nothing (no evolution: no step better on train, at full and half steps)
   - ger40_h1_dual_ma_long_trend: nothing (no evolution: no step better on train, at full and half steps)
-- drafts from the free agents → research/intake.jsonl: 2 archived, 5 imported
-- archived: 3 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- drafts from the free agents → research/intake.jsonl: 4 archived, 5 imported
+- archived: 6 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-12 · **dual_thrust** · 3Y -0.05R/tr ±0.03 on 6618: loses now, the interval is below 0
   - 2026-10-12 · **stc_cycle_reversal** · 3Y -0.007R/tr on 2643 (not above +0.02: no edge now), 10Y -470.0R (-0.06R/tr) on 8348: non
-  - … 1 more
+  - … 4 more
 - version switches and improvements → control/portfolio.yaml, knowledge/worked.md: 2
   - supertrend_ema200_trend: pin ['v7'], prune ['v1', 'v2', 'v3', 'v4', 'v5', 'v6'] (was ['v4'], ['v1', 'v2', 'v3', 'v5', 'v6'])
   - worked.md entry supertrend_ema200_trend v7 over v4 · 2026-10-12
@@ -61,7 +60,7 @@ Decisions left for the Manager:
 
 Decisions left for the Inventor:
 - with the Inventor (7 days): apex_180d_breakout, btc_asian_sweep_reclaim, ema200_adx_gold_cross, fx_ema_cross_daily_trend, ger40_ma_stack_rsi_engulf_long …
-- formations inconclusive on all 10 years: pre_holiday_friday_up, trend_crash_rebound_wide
+- formations inconclusive on all 10 years: trend_crash_rebound_wide
 
 ## Inbox: 8 file(s) waiting → research/inbox/free/<name>.md
 - explore-20261012-1215: testable 3 (2 strategy, 1 rule), files imported 2
