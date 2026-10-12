@@ -13,11 +13,11 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `trend-exit-and-stop-research-for-breakouts` | result in research/inbox/free/trend-exit-and-stop-research-for-breakouts.md (2026-10-11) · 31 searches of about 10 |
 | `gold-regime-filters-d1-published` | result in research/inbox/free/gold-regime-filters-d1-published.md (2026-10-11) · 27 searches of about 10 |
 | `fx-majors-h4-d1-trend-and-reversal-rules` | result in research/inbox/free/fx-majors-h4-d1-trend-and-reversal-rules.md (2026-10-12) · 25 searches of about 10 |
-| `explore-20261011-2202` | result in research/inbox/free/explore-20261011-2202.md (2026-10-11) · 2 searches of about 15 |
 | `explore-20261011-2223` | result in research/inbox/free/explore-20261011-2223.md (2026-10-11) · 20 searches of about 15 |
 | `explore-20261011-2245` | result in research/inbox/free/explore-20261011-2245.md (2026-10-11) · 28 searches of about 15 |
 | `explore-20261011-2303` | result in research/inbox/free/explore-20261011-2303.md (2026-10-11) · 9 searches of about 15 |
 | `explore-20261012-0009` | result in research/inbox/free/explore-20261012-0009.md (2026-10-12) · 12 searches of about 15 |
+| `explore-20261012-0025` | result in research/inbox/free/explore-20261012-0025.md (2026-10-12) · 16 searches of about 15 |
 
 ## Imports
 
@@ -25,8 +25,9 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-10-12 | `strategies/square_it_off/v1.tsf.yaml` | explore-20261012-0025#1 | testing |
 | 2026-10-12 | `formations/outside_day_reversal.yaml` | explore-20261012-0009#3 | testing |
-| 2026-10-12 | `formations/mp_ib_extreme_order.yaml` | explore-20261012-0009#2 | testing |
+| 2026-10-12 | `mp_ib_extreme_order` |  | archived: rejected; 5,028 events; excess +0.03 R; as a trade -0.16R after costs on 5,021 |
 | 2026-10-12 | `mp_open_drive` | explore-20261012-0009#1 | invalid: dry run: never fires: true on 0 of 6851 NAS100 M15 bars in the last year (a cond |
 | 2026-10-12 | `formations/low_vol_prior_day_break.yaml` | fx-majors-h4-d1-trend-and-reversal-rules#2 | testing |
 | 2026-10-12 | `spike_fade` | fx-majors-h4-d1-trend-and-reversal-rules#1 | archived: 3Y -0.032R/tr on 224 (not above +0.02: no edge now), 10Y -8.8R (-0.01R/tr) on 91 |
@@ -44,4 +45,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-11 | `xauusd_power_of_3` | explore-20261011-2140#2 | archived: 3Y -0.007R/tr on 362 (not above +0.02: no edge now), 10Y -53.8R (-0.05R/tr) on 1 |
 | 2026-10-11 | `midnight_open_retrace` |  | archived: rejected; 842 events; excess -0.01 R; as a trade -0.24R after costs on 838 |
 | 2026-10-11 | `wvf_panic_spike` | explore-20261011-2120#2 | invalid: dry run: never fires: true on 0 of 5852 XAUUSD H1 bars in the last year (a condi |
-| 2026-10-11 | `smash_day_reversal` | explore-20261011-2120#1 | archived: 3Y -0.21R/tr ±0.05 on 3045: loses now, the interval is below 0 |

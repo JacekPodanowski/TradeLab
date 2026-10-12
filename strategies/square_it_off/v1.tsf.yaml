@@ -1,0 +1,83 @@
+# Harvested from explore-20261012-0025#1 by the free research agents (2026-10-12); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: square_it_off
+  version: 1
+  name: Square it Off - short the session open, cover the session close
+  author: webharvester
+  created: '2026-10-12'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: GER40, UK100. Short the index at the regular-session open and buy it back at the same
+    session''s close, never holding overnight. Singh (2015) "Square it Off!". Xetra and the LSE share the 08:00-16:30 Europe/London
+    session. Source: https://github.com/mabdullahns007/SquareItOff-Indicator-pinescript
+
+    '
+  tags:
+  - session
+  - intraday
+  - mean-reversion
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261012-0025#1
+market:
+  symbols:
+  - GER40
+  - UK100
+  timeframes:
+  - M15
+  context_timeframes:
+  - D1
+session:
+  timezone: Europe/London
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 08:00
+    - 08:15
+  flatten:
+    before_weekend: true
+  max_hold: 9h
+params:
+  min_gap_pct: 0.0
+  sl_atr: 6.0
+indicators:
+  pd:
+    fn: prev_day
+  atr:
+    fn: atr
+    length: 14
+filters:
+- name: real_overnight_gap
+  when: abs(open - pd.close) / pd.close * 100 >= $min_gap_pct
+open:
+  short:
+    trigger: time_is("08:00")
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit_when: time_is("16:30")
+evolution:
+  tune:
+    min_gap_pct:
+      role: filter
+      min: 0.0
+      max: 0.5
+      step: 0.1
+    sl_atr:
+      role: stop
+      min: 3.0
+      max: 10.0
+      step: 1.0
+risk:
+  size: default
