@@ -2,6 +2,15 @@
 
 The evolver's climb (T-69, docs/EVOLUTION.md §4): from a family's best version, every round tries each tune param one step down and up and each optional filter on or off on **train**, keeps the steps better than the current best (total and R a trade higher, 80-125% of its trades, the gain >= 1 standard error, >= 60% of the years), combines them, and the round's best is evolution e<k>. **Check** (the last 36 months before the holdout) is read once, after the chain: the pick is the latest evolution at least the base's total and R a trade there, on >= 100 trades. Hints = how far the round's starting trades went (MFE, from the backtest's own record): the why of a change, never its judge.
 
+## h_turnaround_tuesday: C-0195 from h_turnaround_tuesday@v1 · 2026-10-12 · **nothing**
+
+no evolution: no step better on train, at full and half steps. Qualified by 10Y +23.1R on 350; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 56 backtests (2 from backfill cells), 0.01 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | - | +17.5R (+0.066R/tr, 265, score 1.57) | - | 12 | 0 | losers at +1R first 0%, winners' MFE 0.38R, TP 0%, stops back +1R 15% | no |
+| 2 (½ step) | e1 | - | +17.5R (+0.066R/tr, 265, score 1.57) | - | 2 | 0 | losers at +1R first 0%, winners' MFE 0.38R, TP 0%, stops back +1R 15% | no |
+
 ## ichimoku_silver_h1: C-0194 from ichimoku_silver_h1@v1 · 2026-10-12 · **refused**
 
 the base on train: 93 trades < 100. Qualified by 10Y +24.4R on 141; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: -; 1 backtests (1 from backfill cells), 0.0 h.

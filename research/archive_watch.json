@@ -25,5 +25,6 @@
  "xauusd_asia_drift": "2026-10-09",
  "xauusd_quiet_donchian": "2026-10-12",
  "xrp_d1_adx_directional": "2026-10-11",
- "xrp_d1_bb_breakout": "2026-10-11"
+ "xrp_d1_bb_breakout": "2026-10-11",
+ "xtiusd_below_ma20_reversion": "2026-10-12"
 }

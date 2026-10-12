@@ -1,0 +1,71 @@
+# Harvested from explore-20261012-1215#1 by the free research agents (2026-10-12); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: h_turnaround_tuesday
+  version: 1
+  name: Turnaround Tuesday
+  author: webharvester
+  created: '2026-10-12'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: NAS100, US500. Mean reversion after a down Monday: if Monday''s close is below the previous
+    trading day''s close, buy at Monday''s close and hold until the first close above the previous day''s high. The source
+    uses no stop (risk is controlled by position size); we add a wide 4-ATR stop only because the engine requires one. Source:
+    EdgeLab / Robin Eriksson, https://edgelabtrading.com/blog/turnaround-tuesday (QQQ 2003-2026, 410 trades, 77% win; OOS
+    2019-2026 CAGR 13.7%, win 81.4%, maxDD -9.9%, in-market ~18%; SPY OOS Sharpe 1.23; 0.05% commission per side modelled).
+
+    '
+  tags:
+  - mean-reversion
+  - calendar
+  - index
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261012-1215#1
+market:
+  symbols:
+  - NAS100
+  - US500
+  timeframes:
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  entry_windows:
+  - - '20:00'
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 6d
+params:
+  sl_atr: 4.0
+indicators:
+  prev_day:
+    fn: prev_day
+  atr:
+    fn: atr
+    length: 14
+filters: []
+open:
+  long:
+    trigger: weekday_in(mon) and close < prev_day.close
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit_when: close > prev_day.high
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+      min: 3.0
+      max: 6.0
+      step: 1.0
+risk:
+  size: default

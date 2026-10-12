@@ -33,6 +33,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 | ger40_orb | ger40_orb@v1 · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 · tune2 | 2026-10-09T13:14 | refused | 0.00 | 20 | 0 | no finding: best min_bar_atr 0.05→0.15: trades 147 of 533 < 60% (28 tried in the family) |
 | gold_day_session_trend | gold_day_session_trend@v1 · costs_v3 · climb2 | 2026-10-12T03:02 | nothing | 0.04 | 55 | 1 | no evolution: no step better on train, at full and half steps |
 | golden_master | golden_master@v4 · costs_v3 · climb2 | 2026-10-11T21:44 | nothing | 0.01 | 17 | 0 | no evolution: no step better on train, at full and half steps |
+| h_turnaround_tuesday | h_turnaround_tuesday@v1 · costs_v3 · climb2 | 2026-10-12T12:32 | nothing | 0.01 | 56 | 2 | no evolution: no step better on train, at full and half steps |
 | ichimoku_intraday | ichimoku_intraday@v1 · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 · tune2 | 2026-10-09T14:48 | refused | 0.02 | 58 | 7 | no finding: best -XAUUSD@M15: d +0.03R < 0.10 p=0.00568 (10 tried in the family) |
 | ichimoku_silver_h1 | ichimoku_silver_h1@v1 · costs_v3 · climb2 | 2026-10-12T11:51 | refused | 0.00 | 1 | 1 | the base on train: 93 trades < 100 |
 | index_orb | index_orb@v2 · costs_v3 · climb2 | 2026-10-11T19:23 | nothing | 0.00 | 12 | 0 | no evolution: no step better on train, at full and half steps |
@@ -91,8 +92,6 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 
 ## Last 30 events
 
-- 2026-10-11T21:44 SEARCH golden_master variant=golden_master@v4 search=C-0180: climb (10Y +26.7R on 436): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
-- 2026-10-11T21:44 REFUSED golden_master variant=golden_master@v4 search=C-0180: no evolution: no step better on train, at full and half steps
 - 2026-10-11T21:44 SEARCH bb_rsi_mean_reversion_h4 variant=bb_rsi_mean_reversion_h4@v2 search=C-0181: climb (10Y +16.6R on 1319): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
 - 2026-10-11T21:45 REFUSED bb_rsi_mean_reversion_h4 variant=bb_rsi_mean_reversion_h4@v2 search=C-0181: no evolution: no step better on train, at full and half steps
 - 2026-10-11T21:45 SEARCH rsi_trend_pullback variant=rsi_trend_pullback@v2 search=C-0182: climb (3Y +72.9R on 1921, 5Y +18.5R on 3057): train 2016-04-01..2023-04-01, check ..2026-04-01, 12 tracks
@@ -121,3 +120,5 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 - 2026-10-12T11:38 REFUSED ger40_ma_stack_rsi_engulf_long variant=ger40_ma_stack_rsi_engulf_long@v1 search=C-0193: no evolution: no step better on train, at full and half steps
 - 2026-10-12T11:51 SEARCH ichimoku_silver_h1 variant=ichimoku_silver_h1@v1 search=C-0194: climb (10Y +24.4R on 141): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
 - 2026-10-12T11:51 REFUSED ichimoku_silver_h1 variant=ichimoku_silver_h1@v1 search=C-0194: the base on train: 93 trades < 100
+- 2026-10-12T12:32 SEARCH h_turnaround_tuesday variant=h_turnaround_tuesday@v1 search=C-0195: climb (10Y +23.1R on 350): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
+- 2026-10-12T12:32 REFUSED h_turnaround_tuesday variant=h_turnaround_tuesday@v1 search=C-0195: no evolution: no step better on train, at full and half steps
