@@ -3,12 +3,12 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- strategy **h_eu_open_index_long**: 3Y -0.11R/tr ±0.02 on 1235: loses now, the interval is below 0
-- formation **xagusd_late_half_hour_momentum**: rejected; 2,445 events; excess -0.00 R; as a trade -0.78R after costs on 1,689
-- formation **xauusd_midday_half_hour_momentum**: rejected; 2,574 events; excess -0.00 R; as a trade -0.11R after costs on 2,574
+- strategy **square_it_off**: 3Y -0.08R/tr ±0.05 on 1517: loses now, the interval is below 0
+- formation **crypto_asian_range_break_continuation**: rejected; 5,599 events; excess +0.06 R; as a trade -0.33R after costs on 10,275
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-12 · **xauusd_london_open_break** · 3Y -0.094R/tr on 485 (not above +0.02: no edge now), 10Y -106.2R (-0.09R/tr) on 1129: none overall
+- strategy: 2026-10-12 · **square_it_off** · 3Y -0.08R/tr ±0.05 on 1517: loses now, the interval is below 0
 - strategy: 2026-10-12 · **spike_fade** · 3Y -0.032R/tr on 224 (not above +0.02: no edge now), 10Y -8.8R (-0.01R/tr) on 914: none overall
 - strategy: 2026-10-12 · **halloween_index_long** · 10Y 54 trades; **santa_claus_index_long** 30; **metals_january_long** 23: a calendar rule gives about 2-5 trades a year over the symbols, can never reach 100 (untestable); the exit key was dead too, now refused (Manager)
 - strategy: 2026-10-12 · **h_eu_open_index_long** · 3Y -0.11R/tr ±0.02 on 1235: loses now, the interval is below 0
@@ -85,6 +85,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - formation: 2026-10-12 · **disc_nas100_h1_252699_down03** · rejected; 2,654 events; excess -0.00 R; as a trade -0.17R after costs on 3,474
 - formation: 2026-10-12 · **disc_nas100_h1_252699_down02** · rejected; 2,955 events; excess -0.00 R; as a trade -0.17R after costs on 4,127
 - formation: 2026-10-12 · **disc_nas100_h1_252699_down01** · rejected; 3,357 events; excess -0.02 R; as a trade -0.17R after costs on 4,456
+- formation: 2026-10-12 · **crypto_asian_range_break_continuation** · rejected; 5,599 events; excess +0.06 R; as a trade -0.33R after costs on 10,275
 - formation: 2026-10-11 · **three_line_strike** · rejected; 1,488 events; excess +0.09 R; as a trade -0.03R after costs on 1,555
 - formation: 2026-10-11 · **td_sequential_setup** · rejected; 7,276 events; excess -0.01 R; as a trade -0.13R after costs on 7,541
 - formation: 2026-10-11 · **pwh_pwl_sweep_reversal_eurusd_wide** · wide copy: excess +0.07R, q 0.35 on 1003 events; -0.03R as a trade after costs on 1773
@@ -260,5 +261,4 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - **xrp_d1_bb_breakout**: 10Y done with 60 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-11)
 
 ## Formations inconclusive on the full period (a strategy test, or archive)
-- **low_vol_prior_day_break**: inconclusive: excess +0.11 R, q 0.441; as a trade +0.06R after costs on 548
 - **trend_crash_rebound_wide**: inconclusive: excess -0.00 R, q 0.997; as a trade +0.05R after costs on 337

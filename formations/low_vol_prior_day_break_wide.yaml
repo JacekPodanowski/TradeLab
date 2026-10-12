@@ -1,0 +1,31 @@
+# Written by the Formationer (formations/widen.py): low_vol_prior_day_break on more symbols and timeframes,
+# because its own test was inconclusive on the full 10 years. Tested like any formation.
+formation: '1'
+id: low_vol_prior_day_break_wide
+name: Low-volatility prior-day high/low breakout (widened)
+kind: breakout
+source: {type: widened, ref: low_vol_prior_day_break, summary: 'low_vol_prior_day_break on more data: + BTCUSD,
+    ETHUSD, EURJPY, GBPJPY, GER40, JP225, NAS100, NZDUSD, SOLUSD, UK100, US500, USDCHF, XAGUSD, XAUUSD, XMRUSD,
+    XNGUSD, XRPUSD, XTIUSD, H1 (its own test was inconclusive on the full 10 years: inconclusive: excess +0.11 R,
+    q 0.441; as a trade +0.06R after costs on 548). Written by the Formationer 2026-10-12, tested like any formation.'}
+description: 'The previous day''s range is at most half of the daily ATR(14); the current bar closes beyond the
+  previous day''s high (long) or low (short).
+
+  '
+market:
+  symbols: [EURUSD, GBPUSD, AUDUSD, USDCAD, USDJPY, BTCUSD, ETHUSD, EURJPY, GBPJPY, GER40, JP225, NAS100, NZDUSD,
+    SOLUSD, UK100, US500, USDCHF, XAGUSD, XAUUSD, XMRUSD, XNGUSD, XRPUSD, XTIUSD]
+  timeframes: [H1, H4]
+  context_timeframes: [D1]
+session:
+  timezone: UTC
+  windows:
+  - ['00:00', '23:59']
+params: {range_frac: 0.5, atr_len: 14}
+indicators:
+  atr_d1: {fn: atr, length: $atr_len, tf: D1}
+  pd: {fn: prev_day}
+detect: {long: 'pd.range <= $range_frac * atr_d1 and cross_above(close, pd.high)', short: 'pd.range <= $range_frac
+    * atr_d1 and cross_below(close, pd.low)'}
+claim: {horizon: 40h, direction: with, move_atr: 2.0}
+status: testing

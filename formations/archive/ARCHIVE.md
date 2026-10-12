@@ -158,3 +158,4 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-12 · **xauusd_overlap_range_break_filtered** · rejected; 1,354 events; excess -0.06 R; as a trade -0.23R after costs on 1,731
 - 2026-10-12 · **xagusd_late_half_hour_momentum** · rejected; 2,445 events; excess -0.00 R; as a trade -0.78R after costs on 1,689
 - 2026-10-12 · **xauusd_midday_half_hour_momentum** · rejected; 2,574 events; excess -0.00 R; as a trade -0.11R after costs on 2,574
+- 2026-10-12 · **crypto_asian_range_break_continuation** · rejected; 5,599 events; excess +0.06 R; as a trade -0.33R after costs on 10,275

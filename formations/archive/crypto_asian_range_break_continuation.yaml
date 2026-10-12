@@ -1,0 +1,79 @@
+# Harvested from explore-20261012-0121#1 by the free research agents (2026-10-12); imported untested (T-64).
+formation: '1'
+id: crypto_asian_range_break_continuation
+name: Crypto Asian-range first-break continuation
+kind: continuation
+source:
+  type: practitioner
+  ref: Vasil K., Does the Asian Range Break Fade or Follow? - FxBacktest, 2026-09-22
+  link: https://fxbacktest.app/research/asian-range-break/
+  summary: 'Across 23,520 days of Dukascopy bid-side M15, the first break of the 00:00-06:59 UTC range during 07:00-20:45
+    UTC continued one range-height 58.2% of the time on ETHUSD (663 resolved races, z = -4.23, the single result of 22 instruments
+    to survive a Bonferroni correction) and 55.0% on BTCUSD (z = -2.67); in 13 FX pairs the same first break faded 49.4% (z
+    = -1.25), a coin flip. Crypto coverage begins Oct 2023.
+
+    '
+  harvest: explore-20261012-0121#1
+description: 'The Asian range is the high and low of 00:00-06:59 UTC. The formation is the first M15 bar of the 07:00-20:45
+  UTC window that trades outside that box; the claim is that price continues in the break direction, reaching one range-height
+  beyond the break level before the opposite side of the range.
+
+  '
+market:
+  symbols:
+  - ETHUSD
+  - BTCUSD
+  timeframes:
+  - M15
+session:
+  timezone: UTC
+  windows:
+  - - 07:00
+    - '20:45'
+params:
+  range_window:
+  - 00:00
+  - 06:59
+indicators:
+  asia:
+    fn: session_range
+    start: 00:00
+    end: 07:00
+    timezone: UTC
+detect:
+  long: cross_above(high, asia.high)
+  short: cross_below(low, asia.low)
+claim:
+  horizon_bars: 50
+  direction: with
+  move_atr: 1.0
+status: rejected
+results:
+  tested: '2026-10-12'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 5599
+  excess_r: 0.06
+  ci: [0.036, 0.085]
+  p: 4.0e-05
+  q: 0.0016
+  hit: 0.529
+  baseline_hit: 0.499
+  backtest:
+    trades: 10275
+    e_r: -0.325
+    ci: [-0.344, -0.306]
+    pf: 0.49
+    total_r: -3340.3
+    cost_atr: 0.405
+    bracket:
+      stop_atr: 2.02
+      cost_atr: 0.405
+      trades: 9548
+      e_r: -0.216
+      ci: [-0.232, -0.201]
+      pf: 0.5
+      total_r: -2066.9
+      status: rejected
+  why: 'edge +0.06 R (q 0.002) doesn''t pay: -0.33R after costs; with a 2.02-ATR stop -0.22R'
+  report: results/formations/crypto_asian_range_break_continuation.md
