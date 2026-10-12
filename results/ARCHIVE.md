@@ -3,8 +3,7 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- formation **morning_evening_star**: rejected; 5,431 events; excess +0.00 R; as a trade -0.12R after costs on 5,672
-- formation **three_soldiers_crows**: rejected; 1,538 events; excess +0.03 R; as a trade -0.07R after costs on 1,583
+- formation **opening_gap_size_reversion**: rejected; 3,221 events; excess +0.01 R; as a trade -0.02R after costs on 3,221
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-12 · **xngusd_eia_pre_range_break** · 3Y -0.61R/tr ±0.09 on 262: loses now, the interval is below 0
@@ -83,6 +82,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - formation: 2026-10-12 · **xagusd_late_half_hour_momentum** · rejected; 2,445 events; excess -0.00 R; as a trade -0.78R after costs on 1,689
 - formation: 2026-10-12 · **three_soldiers_crows** · rejected; 1,538 events; excess +0.03 R; as a trade -0.07R after costs on 1,583
 - formation: 2026-10-12 · **round_number_breakout** · rejected; 3,512 events; excess +0.00 R; as a trade -0.12R after costs on 8,714
+- formation: 2026-10-12 · **opening_gap_size_reversion** · rejected; 3,221 events; excess +0.01 R; as a trade -0.02R after costs on 3,221
 - formation: 2026-10-12 · **mp_ib_extreme_order** · rejected; 5,028 events; excess +0.03 R; as a trade -0.16R after costs on 5,021
 - formation: 2026-10-12 · **morning_evening_star** · rejected; 5,431 events; excess +0.00 R; as a trade -0.12R after costs on 5,672
 - formation: 2026-10-12 · **low_vol_prior_day_break_wide** · rejected; 6,577 events; excess +0.15 R; as a trade -0.13R after costs on 8,602
@@ -254,9 +254,11 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - **ema200_adx_gold_cross**: 3Y +0.129R/tr on 782 works now, but 10Y -155.8R (-0.06R/tr) on 2515: a new regime, or luck? (with the Inventor since 2026-10-09)
 - **fx_ema_cross_daily_trend**: 3Y +0.041R/tr on 319 works now, but 10Y -18.6R (-0.02R/tr) on 981: a new regime, or luck? (with the Inventor since 2026-10-09)
 - **ger40_orb**: 3Y +0.034R/tr on 472 works now, but 10Y -34.1R (-0.02R/tr) on 1522: a new regime, or luck? (with the Inventor since 2026-10-09)
+- **gold_day_session_trend**: 3Y +0.177R/tr on 182 works now, but 10Y -28.0R (-0.03R/tr) on 870: a new regime, or luck? (with the Inventor since 2026-10-12)
 - **gold_pullback_window**: 3Y +0.070R/tr on 1379 works now, but 10Y -596.4R (-0.13R/tr) on 4725: a new regime, or luck? (with the Inventor since 2026-10-11)
 - **ichimoku_kijun_cross**: 3Y +0.038R/tr on 405 works now, but 10Y -8.0R (-0.01R/tr) on 1374: a new regime, or luck? (with the Inventor since 2026-10-09)
 - **ichimoku_tk_cloud**: 3Y +0.159R/tr on 1451 works now, but 10Y -97.3R (-0.02R/tr) on 4506: a new regime, or luck? (with the Inventor since 2026-10-09)
+- **index_trend_hold**: 3Y +0.043R/tr on 362 works now, but 10Y -32.6R (-0.03R/tr) on 1215: a new regime, or luck? (with the Inventor since 2026-10-12)
 - **nas100_macd_session**: 3Y +0.050R/tr on 361 works now, but 10Y -34.5R (-0.03R/tr) on 1180: a new regime, or luck? (with the Inventor since 2026-10-11)
 - **nas100_midday_long**: 3Y +0.034R/tr on 1541 works now, but 10Y -18.2R (-0.00R/tr) on 5144: a new regime, or luck? (with the Inventor since 2026-10-09)
 - **nas100_monday_ny_long**: 3Y +0.289R/tr on 310 works now, but 10Y -78.7R (-0.08R/tr) on 1022: a new regime, or luck? (with the Inventor since 2026-10-09)

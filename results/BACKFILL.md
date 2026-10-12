@@ -1,5 +1,5 @@
-# BACKFILL  2026-10-12 02:19 UTC
-cells 612: done 612
+# BACKFILL  2026-10-12 02:55 UTC
+cells 632: done 632
 engine: ready
 read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge shows only when the interval stays above 0; ! = data warning (below); 5Y/10Y run first where 3Y is promising or 1Y or 3Y is positive, the other tracks last in the Lab's free time (held = waiting for 3Y, or for its symbol's history to finish downloading); stale = done under an older cost model, running again under costs v3; score = the version's swing score, its total R ÷ (sd of its daily R × √days) over all its tracks: the climb and the switch compare versions by it (CLAUDE.md task F, docs/EVOLUTION.md §4.2)
 
@@ -8,7 +8,6 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | bb_rsi_mean_reversion_h4@v1 | +4.6R 128tr (+0.04R/tr ±0.12) score +0.43 | +18.5R 371tr (+0.05R/tr ±0.07) score +0.97 | +20.3R 630tr (+0.03R/tr ±0.06) score +0.81 | +3.2R 1302tr (+0.00R/tr ±0.04) score +0.09 |
 | bb_rsi_mean_reversion_h4@v2 | +5.1R 128tr (+0.04R/tr ±0.12) score +0.47 | +20.4R 373tr (+0.05R/tr ±0.07) score +1.07 | +24.2R 633tr (+0.04R/tr ±0.06) score +0.97 | +16.6R 1319tr (+0.01R/tr ±0.04) score +0.48 |
 | btc_asian_sweep_reclaim@v1 | +11.6R 134tr (+0.09R/tr ±0.10) score +1.10 | +20.0R 422tr (+0.05R/tr ±0.07) score +0.89 | -13.9R 608tr (-0.02R/tr ±0.06) score -0.49 | -107.6R 997tr (-0.11R/tr ±0.05) score -2.65 ! |
-| btc_cme_close_reversal@v1 | -63.8R 261tr (-0.24R/tr ±0.10) score -4.00 | -218.7R 777tr (-0.28R/tr ±0.06) score -7.86 | -378.3R 1290tr (-0.29R/tr ±0.04) score -11.05 | -827.3R 1994tr (-0.41R/tr ±0.03) score -19.00 ! |
 | chandelier_exit_trend@v1 | +2.1R 19tr (+0.11R/tr ±0.56) score +0.32 n<100 | +13.8R 60tr (+0.23R/tr ±0.26) score +1.45 n<100 | +23.2R 97tr (+0.24R/tr ±0.21) score +1.87 n<100 | +17.5R 170tr (+0.10R/tr ±0.15) score +1.12 ! |
 | crypto_donchian_trend@v1 | +7.7R 16tr (+0.48R/tr ±1.18) score +0.68 n<100 | +33.4R 45tr (+0.74R/tr ±0.79) score +1.52 n<100 | +51.1R 69tr (+0.74R/tr ±0.59) score +2.00 n<100 | +73.7R 119tr (+0.62R/tr ±0.46) score +2.14 ! |
 | crypto_donchian_trend@v2 | +5.8R 19tr (+0.30R/tr ±0.81) score +0.61 n<100 | +26.7R 50tr (+0.53R/tr ±0.62) score +1.39 n<100 | +40.4R 75tr (+0.54R/tr ±0.48) score +1.80 n<100 | +67.8R 126tr (+0.54R/tr ±0.39) score +2.20 ! |
@@ -18,6 +17,7 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | fx_ema_cross_daily_trend@v1 | +0.6R 106tr (+0.01R/tr ±0.26) score +0.03 | +13.0R 319tr (+0.04R/tr ±0.14) score +0.44 | +20.3R 446tr (+0.05R/tr ±0.11) score +0.61 | -18.6R 981tr (-0.02R/tr ±0.07) score -0.40 |
 | ger40_h1_dual_ma_long_trend@v1 | +13.7R 89tr (+0.15R/tr ±0.26) score +0.99 n<100 | +72.4R 283tr (+0.26R/tr ±0.13) score +3.28 | +71.7R 477tr (+0.15R/tr ±0.10) score +2.59 | +102.2R 950tr (+0.11R/tr ±0.07) score +2.76 |
 | ger40_orb@v1 | +30.4R 164tr (+0.19R/tr ±0.32) score +0.95 | +15.9R 472tr (+0.03R/tr ±0.17) score +0.32 | -16.4R 785tr (-0.02R/tr ±0.13) score -0.27 | -34.1R 1522tr (-0.02R/tr ±0.09) score -0.40 |
+| gold_day_session_trend@v1 | +0.0R 0tr n<100 | +32.2R 182tr (+0.18R/tr ±0.10) score +2.77 | +4.5R 379tr (+0.01R/tr ±0.07) score +0.27 | -28.0R 870tr (-0.03R/tr ±0.05) score -1.13 |
 | gold_pullback_window@v1 | +52.2R 440tr (+0.12R/tr ±0.17) score +1.12 | +96.8R 1379tr (+0.07R/tr ±0.10) score +1.22 | -87.7R 2335tr (-0.04R/tr ±0.07) score -0.88 | -596.4R 4725tr (-0.13R/tr ±0.05) score -4.30 |
 | golden_master@v1 | +1.0R 44tr (+0.02R/tr ±0.39) score +0.10 n<100 | +43.0R 141tr (+0.31R/tr ±0.24) score +2.10 | +47.4R 228tr (+0.21R/tr ±0.18) score +1.86 | +26.3R 429tr (+0.06R/tr ±0.13) score +0.78 |
 | golden_master@v2 | +1.0R 44tr (+0.02R/tr ±0.39) score +0.10 n<100 | +36.4R 133tr (+0.27R/tr ±0.24) score +1.82 | +49.4R 195tr (+0.25R/tr ±0.20) score +2.04 | +38.1R 369tr (+0.10R/tr ±0.14) score +1.19 |
@@ -28,6 +28,7 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | index_orb@v1 | +17.8R 172tr (+0.10R/tr ±0.24) score +0.70 | +60.7R 514tr (+0.12R/tr ±0.16) score +1.25 | +125.0R 868tr (+0.14R/tr ±0.12) score +1.94 | +251.7R 1687tr (+0.15R/tr ±0.09) score +2.72 |
 | index_orb@v2 | +19.8R 170tr (+0.12R/tr ±0.25) score +0.78 | +65.9R 508tr (+0.13R/tr ±0.16) score +1.36 | +132.2R 860tr (+0.15R/tr ±0.12) score +2.06 | +259.9R 1676tr (+0.16R/tr ±0.09) score +2.81 |
 | index_orb@v3 | +24.9R 170tr (+0.15R/tr ±0.25) score +0.97 | +66.7R 508tr (+0.13R/tr ±0.15) score +1.41 | +123.0R 860tr (+0.14R/tr ±0.12) score +1.98 | +238.1R 1675tr (+0.14R/tr ±0.09) score +2.66 |
+| index_trend_hold@v1 | +10.4R 100tr (+0.10R/tr ±0.10) score +1.40 | +15.7R 362tr (+0.04R/tr ±0.05) score +1.13 | +2.6R 625tr (+0.00R/tr ±0.03) score +0.17 | -32.6R 1215tr (-0.03R/tr ±0.02) score -1.58 |
 | nas100_macd_session@v1 | -5.8R 119tr (-0.05R/tr ±0.16) score -0.52 | +17.9R 361tr (+0.05R/tr ±0.09) score +0.92 | +46.3R 599tr (+0.08R/tr ±0.07) score +1.87 | -34.5R 1180tr (-0.03R/tr ±0.05) score -1.01 |
 | nas100_midday_long@v1 | +5.0R 514tr (+0.01R/tr ±0.05) score +0.26 | +51.7R 1541tr (+0.03R/tr ±0.03) score +1.41 | +45.8R 2574tr (+0.02R/tr ±0.02) score +0.97 | -18.2R 5144tr (-0.00R/tr ±0.02) score -0.27 |
 | nas100_monday_ny_long@v1 | +76.6R 104tr (+0.74R/tr ±0.79) score +1.28 | +89.6R 310tr (+0.29R/tr ±0.41) score +0.95 | +134.2R 514tr (+0.26R/tr ±0.33) score +1.09 | -78.7R 1022tr (-0.08R/tr ±0.18) score -0.58 |
@@ -107,7 +108,6 @@ Newly last in the queue:
 Data warnings (months without bars or thin ones):
 - btc_asian_sweep_reclaim@v1|BTCUSD|M15|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
 - btc_asian_sweep_reclaim@v1|BTCUSD|H1|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
-- btc_cme_close_reversal@v1|BTCUSD|M1|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
 - chandelier_exit_trend@v1|BTCUSD|H4|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
 - crypto_donchian_trend@v1|BTCUSD|H4|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
 - crypto_donchian_trend@v1|ETHUSD|H4|10Y: 17 of 120 months without bars (2016-04 .. 2017-08); 2 thin months (2017-09, 2018-10)

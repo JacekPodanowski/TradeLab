@@ -1,0 +1,72 @@
+# Harvested from explore-20261012-0242#3 by the free research agents (2026-10-12); imported untested (T-64).
+formation: '1'
+id: opening_gap_size_reversion
+name: Small opening gap reverts to the prior session close
+kind: reversal
+source:
+  type: practitioner
+  ref: steady-turtle (NQ 1,661 / ES 1,629 sessions, 2020-2026); Perfiltrade (ES 4,072 sessions); tradingstats.net (NQ 2,791
+    days, 2015-2025)
+  link: https://steady-turtle.com/statistics/gap-fill-probability
+  summary: 'Opening-gap fill probability is almost entirely a function of gap size. Tiny gaps (under about 0.3x ATR) trade
+    back to the prior session close within the session 78-93% of the time; gaps above 1x ATR do so only 8-22% of the time
+    and tend to continue instead.
+
+    '
+  harvest: explore-20261012-0242#3
+description: 'At the regular-session open, price gaps away from the prior session''s close by less than a fraction of ATR.
+  The prior close then acts as a magnet and price trades back to it within the session.
+
+  '
+market:
+  symbols:
+  - NAS100
+  - US500
+  timeframes:
+  - M5
+  context_timeframes:
+  - D1
+session:
+  timezone: America/New_York
+  windows:
+  - - 09:30
+    - 09:34
+params:
+  gap_atr: 0.3
+indicators:
+  atr:
+    fn: atr
+    length: 14
+    tf: D1
+  pd:
+    fn: prev_day
+detect:
+  long: open < pd.close and (pd.close - open) < $gap_atr * atr@D1
+  short: open > pd.close and (open - pd.close) < $gap_atr * atr@D1
+claim:
+  horizon_bars: 50
+  direction: with
+  move_atr: 0.5
+status: rejected
+results:
+  tested: '2026-10-12'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 3221
+  excess_r: 0.007
+  ci: [-0.006, 0.021]
+  p: 0.38602
+  q: 0.769
+  hit: 0.197
+  baseline_hit: 0.212
+  backtest:
+    trades: 3221
+    e_r: -0.021
+    ci: [-0.034, -0.007]
+    pf: 0.87
+    total_r: -66.4
+    cost_atr: 0.023
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.01 R, 90% CI top +0.02 < 0.1; as a trade -0.02R after costs on 3221'
+  report: results/formations/opening_gap_size_reversion.md

@@ -1,0 +1,121 @@
+# Harvested from explore-20261012-0242#2 by the free research agents (2026-10-12); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: gold_day_session_trend
+  version: 1
+  name: Gold Day-Session Trend (daily EMA regime + H1 Donchian breakout)
+  author: webharvester
+  created: '2026-10-12'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD. Day-session-only trend follower. A daily EMA(100)/EMA(400) regime with a 0.5%
+    dead-band gates intraday entries; on H1, buy a close above the prior 20-bar Donchian high when the regime is up, sell
+    a close below the prior 20-bar low when it is down. Initial stop 2x ATR(14), chandelier trail 4x ATR from the high/low
+    since entry, flat by 13:30. Source: github.com/Guannings/systematic-futures-research, gold-donchian/gdvt_strategy.py.
+
+    '
+  tags:
+  - trend
+  - breakout
+  - gold
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261012-0242#2
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - H1
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '13:30'
+  flatten:
+    at: '13:30'
+    before_weekend: true
+params:
+  trend_fast: 100
+  trend_slow: 400
+  deadband: 0.005
+  channel: 20
+  atr_len: 14
+  sl_atr: 2.0
+  trail_atr: 4.0
+indicators:
+  atr:
+    fn: atr
+    length: $atr_len
+  dc:
+    fn: donchian
+    length: $channel
+  ema_f:
+    fn: ema
+    length: $trend_fast
+    tf: D1
+  ema_s:
+    fn: ema
+    length: $trend_slow
+    tf: D1
+open:
+  long:
+    trigger: close > dc.upper[1] and ema_f@D1 - ema_s@D1 > $deadband * ema_s@D1
+    order:
+      type: market
+  short:
+    trigger: close < dc.lower[1] and ema_s@D1 - ema_f@D1 > $deadband * ema_s@D1
+    order:
+      type: market
+  max_per_day: 5
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  trailing:
+    type: atr
+    mult: $trail_atr
+    activate_r: 0
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+    trail_atr:
+      role: exit
+      min: 2.0
+      max: 6.0
+      step: 1.0
+    channel:
+      role: entry
+      choices:
+      - 10
+      - 20
+      - 55
+    deadband:
+      role: filter
+      min: 0.002
+      max: 0.01
+      step: 0.001
+    trend_fast:
+      role: filter
+      choices:
+      - 50
+      - 100
+    trend_slow:
+      role: filter
+      choices:
+      - 200
+      - 400
+  constraints:
+  - trail_atr >= sl_atr
+risk:
+  size: default

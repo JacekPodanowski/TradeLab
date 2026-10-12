@@ -1,0 +1,89 @@
+# Harvested from explore-20261012-0242#1 by the free research agents (2026-10-12); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: index_trend_hold
+  version: 1
+  name: Index Trend-Hold (daily EMA-50 long/flat, held overnight)
+  author: webharvester
+  created: '2026-10-12'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: NAS100, US500, GER40, UK100, JP225. Hold a long while the daily close is above its EMA(50)
+    computed through yesterday; go flat when it closes below. One decision per day at the open, position carried overnight;
+    the only exit is the trend flip (no intraday stop). Source: github.com/Guannings/systematic-futures-research, index-trend/index-futures/STRATEGY.md.
+
+    '
+  tags:
+  - trend
+  - index
+  - overnight
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261012-0242#1
+market:
+  symbols:
+  - NAS100
+  - US500
+  - GER40
+  - UK100
+  - JP225
+  timeframes:
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 60d
+params:
+  ema_len: 50
+  sl_atr: 8.0
+indicators:
+  ema_d1:
+    fn: ema
+    length: $ema_len
+    tf: D1
+  atr:
+    fn: atr
+    length: 14
+open:
+  long:
+    trigger: close > ema_d1@D1
+    order:
+      type: market
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit_when: close < ema_d1@D1
+evolution:
+  tune:
+    ema_len:
+      role: filter
+      choices:
+      - 20
+      - 30
+      - 50
+      - 75
+      - 100
+      - 150
+      - 200
+    sl_atr:
+      role: stop
+      min: 5.0
+      max: 12.0
+      step: 1.0
+risk:
+  size: default

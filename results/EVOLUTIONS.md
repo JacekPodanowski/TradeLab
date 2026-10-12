@@ -2,6 +2,17 @@
 
 The evolver's climb (T-69, docs/EVOLUTION.md §4): from a family's best version, every round tries each tune param one step down and up and each optional filter on or off on **train**, keeps the steps better than the current best (total and R a trade higher, 80-125% of its trades, the gain >= 1 standard error, >= 60% of the years), combines them, and the round's best is evolution e<k>. **Check** (the last 36 months before the holdout) is read once, after the chain: the pick is the latest evolution at least the base's total and R a trade there, on >= 100 trades. Hints = how far the round's starting trades went (MFE, from the backtest's own record): the why of a change, never its judge.
 
+**Now:** C-0190 index_trend_hold@v1 (3Y +15.7R on 362, 5Y +2.6R on 625), stage variants, e0 after 1 round(s); each round's numbers below once it ends.
+
+## gold_day_session_trend: C-0189 from gold_day_session_trend@v1 · 2026-10-12 · **nothing**
+
+no evolution: no step better on train, at full and half steps. Qualified by 3Y +32.2R on 182, 5Y +4.5R on 379; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 55 backtests (1 from backfill cells), 0.04 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | - | -31.8R (-0.061R/tr, 523, score -1.67) | - | 21 | 0 | losers at +1R first 2%, winners' MFE 0.94R, TP 0%, stops back +1R 15% | no |
+| 2 (½ step) | e1 | - | -31.8R (-0.061R/tr, 523, score -1.67) | - | 6 | 0 | losers at +1R first 2%, winners' MFE 0.94R, TP 0%, stops back +1R 15% | no |
+
 ## disc_nas100_h1_252699_up06_f: C-0188 from disc_nas100_h1_252699_up06_f@v1 · 2026-10-12 · **nothing**
 
 no evolution: no step better on train, at full and half steps. Qualified by 10Y +9.1R on 840; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 39 backtests (0 from backfill cells), 0.01 h.
