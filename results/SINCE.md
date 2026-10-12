@@ -16,7 +16,7 @@ Research queue: empty: the cores are free.
 - evolver: 8 search(es) → results/EVOLVER.md: 7 kept, 1 refused, 0 error(s)
   - ger40_four_ema_long: nothing (no evolution: no step better on train, at full and half steps)
   - ger40_h1_dual_ma_long_trend: nothing (no evolution: no step better on train, at full and half steps)
-- drafts from the free agents → research/intake.jsonl: 10 archived, 19 imported
+- drafts from the free agents → research/intake.jsonl: 10 archived, 19 imported, 1 invalid
 - archived: 13 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-12 · **ger40_daily_sma_adx_long** · 5Y -0.082R/tr on 145 (not above +0.02: no edge now), 10Y -45.6R (-0.15R/tr) on 311: 
   - 2026-10-12 · **dual_thrust** · 3Y -0.05R/tr ±0.03 on 6618: loses now, the interval is below 0
@@ -46,7 +46,7 @@ Decisions left for the Manager:
 - evolver: 4 search(es) → results/EVOLVER.md: 4 kept, 0 refused, 0 error(s)
   - ger40_four_ema_long: nothing (no evolution: no step better on train, at full and half steps)
   - ger40_h1_dual_ma_long_trend: nothing (no evolution: no step better on train, at full and half steps)
-- drafts from the free agents → research/intake.jsonl: 9 archived, 10 imported
+- drafts from the free agents → research/intake.jsonl: 9 archived, 10 imported, 1 invalid
 - archived: 12 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-12 · **dual_thrust** · 3Y -0.05R/tr ±0.03 on 6618: loses now, the interval is below 0
   - 2026-10-12 · **stc_cycle_reversal** · 3Y -0.007R/tr on 2643 (not above +0.02: no edge now), 10Y -470.0R (-0.06R/tr) on 8348: non
@@ -60,7 +60,7 @@ Decisions left for the Inventor:
 - with the Inventor (7 days): apex_180d_breakout, btc_asian_sweep_reclaim, ema200_adx_gold_cross, fx_ema_cross_daily_trend, ger40_ma_stack_rsi_engulf_long …
 - formations inconclusive on all 10 years: trend_crash_rebound_wide
 
-## Inbox: 12 file(s) waiting → research/inbox/free/<name>.md
+## Inbox: 13 file(s) waiting → research/inbox/free/<name>.md
 - explore-20261012-1215: testable 3 (2 strategy, 1 rule), files imported 2
 - explore-20261012-1233: testable 5 (4 strategy, 1 rule), files imported 3
 - explore-20261012-1253: testable 3 (2 formation, 1 rule), files imported 2
@@ -68,6 +68,7 @@ Decisions left for the Inventor:
 - explore-20261012-1345: testable 1 (1 formation), files imported 1
 - explore-20261012-1403: testable 1 (1 formation), files imported 1
 - explore-20261012-1423: testable 3 (2 strategy, 1 rule), files imported 2
+- explore-20261012-1441: testable 1 (1 strategy), files imported 0
 - ger40-dax-intraday-long-trend-variants: testable 4 (4 strategy), files imported 4
 - gold-d1-turtle-and-channel-exits-numbers: testable 3 (2 strategy, 1 rule), files imported 1
 - index-overnight-and-trend-hold-rules: testable 3 (3 rule), files imported 0
