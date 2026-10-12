@@ -3,6 +3,7 @@
 # 5-minute pause, because every month is saved as it goes. One copy at a time. Log: data/logs/history_download.log
 # It runs inside the research container: the bars come through the Trader (TRADER_URL resolves there).
 #
+#   HIST_WORKERS=7 HIST_SYMBOLS="USDCHF JP225" bash scripts/history_download_loop.sh   (optional: workers, symbols; default 3, all)
 #   bash scripts/history_download_loop.sh            (Windows, detached: see research/DATA_SOURCES.md)
 cd "$(dirname "$0")/.." || exit 1
 mkdir -p data/logs
@@ -15,7 +16,7 @@ echo $$ > "$LOCK"
 trap 'rm -f "$LOCK"' EXIT
 for try in $(seq 1 50); do
     echo "=== $(date -u +%FT%TZ) start (try $try)" >> "$LOG"
-    docker compose exec -T research python -X faulthandler scripts/history_download.py --log "$LOG" > data/logs/history_download.out 2>&1
+    docker compose exec -T research python -X faulthandler scripts/history_download.py --log "$LOG" ${HIST_WORKERS:+--workers "$HIST_WORKERS"} ${HIST_SYMBOLS:+--symbols $HIST_SYMBOLS} > data/logs/history_download.out 2>&1
     code=$?
     if [ "$code" -eq 0 ]; then
         echo "=== $(date -u +%FT%TZ) done" >> "$LOG"
