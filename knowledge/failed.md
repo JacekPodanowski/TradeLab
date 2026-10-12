@@ -102,6 +102,7 @@ adds a line whenever a test fails (knowledge/README.md). The full files are in `
 - **A steady fall of 1.8 ATR over 12 bars, before a 2-ATR move up within 6 bars (NAS100 H1)** · formation disc_nas100_h1_252699_up03 → archived: rejected; 2,152 events; excess +0.02 R; as a trade -0.10R after costs on 3,070 (2026-10-12)
 - **A steady rise of 2.4 ATR over 12 bars, before a 2-ATR move up within 6 bars (NAS100 H1)** · formation disc_nas100_h1_252699_up04 → archived: rejected; 2,519 events; excess -0.01 R; as a trade -0.13R after costs on 3,077 (2026-10-12)
 - **A steady fall of 3.4 ATR over 12 bars, before a 2-ATR move up within 6 bars (NAS100 H1)** · formation disc_nas100_h1_252699_up05 → archived: rejected; 1,151 events; excess -0.02 R; as a trade -0.10R after costs on 1,776 (2026-10-12)
+- **Low-volatility prior-day high/low breakout (widened)** · formation low_vol_prior_day_break_wide → archived: rejected; 6,577 events; excess +0.15 R; as a trade -0.13R after costs on 8,602 (2026-10-12)
 ## Strategies
 - **donchian_trend** · strategy → 3Y -0.05R/tr ±0.04 on 4683 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02) (archived 2026-10-03)
 - **ema_pullback** · strategy → 3Y -0.10R/tr ±0.02 on 9612 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02) (archived 2026-10-03)

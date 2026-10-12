@@ -28,4 +28,25 @@ indicators:
 detect: {long: 'pd.range <= $range_frac * atr_d1 and cross_above(close, pd.high)', short: 'pd.range <= $range_frac
     * atr_d1 and cross_below(close, pd.low)'}
 claim: {horizon: 40h, direction: with, move_atr: 2.0}
-status: testing
+status: rejected
+results:
+  tested: '2026-10-12'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 6577
+  excess_r: 0.154
+  ci: [0.117, 0.192]
+  p: 0.0
+  q: 0.0
+  hit: 0.342
+  baseline_hit: 0.288
+  backtest:
+    trades: 8602
+    e_r: -0.133
+    ci: [-0.166, -0.101]
+    pf: 0.81
+    total_r: -1147.0
+    cost_atr: 0.252
+    bracket: not needed
+  why: 'edge +0.15 R (q 0.000) doesn''t pay: -0.13R after costs'
+  report: results/formations/low_vol_prior_day_break_wide.md

@@ -3,10 +3,10 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- strategy **square_it_off**: 3Y -0.08R/tr ±0.05 on 1517: loses now, the interval is below 0
-- formation **crypto_asian_range_break_continuation**: rejected; 5,599 events; excess +0.06 R; as a trade -0.33R after costs on 10,275
+- nothing
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
+- strategy: 2026-10-12 · **xngusd_eia_pre_range_break** · 3Y -0.61R/tr ±0.09 on 262: loses now, the interval is below 0
 - strategy: 2026-10-12 · **xauusd_london_open_break** · 3Y -0.094R/tr on 485 (not above +0.02: no edge now), 10Y -106.2R (-0.09R/tr) on 1129: none overall
 - strategy: 2026-10-12 · **square_it_off** · 3Y -0.08R/tr ±0.05 on 1517: loses now, the interval is below 0
 - strategy: 2026-10-12 · **spike_fade** · 3Y -0.032R/tr on 224 (not above +0.02: no edge now), 10Y -8.8R (-0.01R/tr) on 914: none overall
@@ -75,6 +75,8 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - formation: 2026-10-12 · **xauusd_midday_half_hour_momentum** · rejected; 2,574 events; excess -0.00 R; as a trade -0.11R after costs on 2,574
 - formation: 2026-10-12 · **xagusd_late_half_hour_momentum** · rejected; 2,445 events; excess -0.00 R; as a trade -0.78R after costs on 1,689
 - formation: 2026-10-12 · **mp_ib_extreme_order** · rejected; 5,028 events; excess +0.03 R; as a trade -0.16R after costs on 5,021
+- formation: 2026-10-12 · **low_vol_prior_day_break_wide** · rejected; 6,577 events; excess +0.15 R; as a trade -0.13R after costs on 8,602
+- formation: 2026-10-12 · **low_vol_prior_day_break** · superseded by low_vol_prior_day_break_wide (the same claim on more data: rejected); 423 events; excess +0.10 R; as a trade +0.06R after costs on 548
 - formation: 2026-10-12 · **disc_nas100_h1_252699_up05** · rejected; 1,151 events; excess -0.02 R; as a trade -0.10R after costs on 1,776
 - formation: 2026-10-12 · **disc_nas100_h1_252699_up04** · rejected; 2,519 events; excess -0.01 R; as a trade -0.13R after costs on 3,077
 - formation: 2026-10-12 · **disc_nas100_h1_252699_up03** · rejected; 2,152 events; excess +0.02 R; as a trade -0.10R after costs on 3,070

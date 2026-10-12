@@ -2,7 +2,7 @@
 
 What the Lab produced since the Manager's and the Inventor's last run, then the decisions left for each. Read this first, open a report only for a line that needs it (MANAGER.md 0, INVENTOR.md 0). Written by lab-sync; numbers are the analyzer's.
 
-Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only (at the measured speed).
+Research queue: empty: the cores are free.
 
 ## Manager: since its last run (2026-10-11 23:10, 160716e)
 - backfill: 9 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
@@ -18,11 +18,11 @@ Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only 
 - evolver: 6 search(es) → results/EVOLVER.md: 6 kept, 0 refused, 0 error(s)
   - chandelier_exit_trend: nothing (no evolution: no step better on train, at full and half steps)
   - disc_nas100_h1_252699_up06_f: nothing (no evolution: no step better on train, at full and half steps)
-- drafts from the free agents → research/intake.jsonl: 9 archived, 19 imported, 2 invalid
-- archived: 19 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- drafts from the free agents → research/intake.jsonl: 11 archived, 19 imported, 2 invalid
+- archived: 22 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-12 · **spike_fade** · 3Y -0.032R/tr on 224 (not above +0.02: no edge now), 10Y -8.8R (-0.01R/tr) on 914: none overall
   - 2026-10-12 · **xauusd_london_open_break** · 3Y -0.094R/tr on 485 (not above +0.02: no edge now), 10Y -106.2R (-0.09R/tr) on 1129
-  - … 17 more
+  - … 20 more
 - strategies made from formations: disc_nas100_h1_252699_up06_f → strategies/
 - nothing new: version switches
 
@@ -47,11 +47,11 @@ Decisions left for the Manager:
 - evolver: 11 search(es) → results/EVOLVER.md: 11 kept, 0 refused, 0 error(s)
   - bb_rsi_mean_reversion_h4: nothing (no evolution: no step better on train, at full and half steps)
   - chandelier_exit_trend: nothing (no evolution: no step better on train, at full and half steps)
-- drafts from the free agents → research/intake.jsonl: 14 archived, 25 imported, 4 invalid
-- archived: 25 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- drafts from the free agents → research/intake.jsonl: 16 archived, 25 imported, 4 invalid
+- archived: 28 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-11 · **smash_day_reversal** · 3Y -0.21R/tr ±0.05 on 3045: loses now, the interval is below 0
   - 2026-10-11 · **xauusd_power_of_3** · 3Y -0.007R/tr on 362 (not above +0.02: no edge now), 10Y -53.8R (-0.05R/tr) on 1136: none o
-  - … 23 more
+  - … 26 more
 - strategies made from formations: disc_nas100_h1_252699_up06_f → strategies/
 - nothing new: version switches
 

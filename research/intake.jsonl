@@ -205,3 +205,5 @@
 {"name": "square_it_off", "kind": "strategy", "source": "explore-20261012-0025#1", "date": "2026-10-12", "state": "archived", "why": "3Y -0.08R/tr ±0.05 on 1517: loses now, the interval is below 0"}
 {"name": "crypto_asian_range_break_continuation", "kind": "formation", "source": "", "date": "2026-10-12", "state": "archived", "why": "rejected; 5,599 events; excess +0.06 R; as a trade -0.33R after costs on 10,275"}
 {"name": "xngusd_eia_pre_range_break", "kind": "strategy", "source": "explore-20261012-0133", "title": "", "date": "2026-10-12", "state": "imported", "why": "", "file": "strategies/xngusd_eia_pre_range_break/v1.tsf.yaml", "fingerprint": "db5a367e6c15b74c"}
+{"name": "xngusd_eia_pre_range_break", "kind": "strategy", "source": "explore-20261012-0133", "date": "2026-10-12", "state": "archived", "why": "3Y -0.61R/tr ±0.09 on 262: loses now, the interval is below 0"}
+{"name": "low_vol_prior_day_break", "kind": "formation", "source": "", "date": "2026-10-12", "state": "archived", "why": "superseded by low_vol_prior_day_break_wide (the same claim on more data: rejected); 423 events; excess +0.10 R; as a trade +0.06R after costs on 548"}

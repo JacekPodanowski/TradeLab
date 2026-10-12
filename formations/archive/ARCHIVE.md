@@ -159,3 +159,5 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-12 · **xagusd_late_half_hour_momentum** · rejected; 2,445 events; excess -0.00 R; as a trade -0.78R after costs on 1,689
 - 2026-10-12 · **xauusd_midday_half_hour_momentum** · rejected; 2,574 events; excess -0.00 R; as a trade -0.11R after costs on 2,574
 - 2026-10-12 · **crypto_asian_range_break_continuation** · rejected; 5,599 events; excess +0.06 R; as a trade -0.33R after costs on 10,275
+- 2026-10-12 · **low_vol_prior_day_break** · superseded by low_vol_prior_day_break_wide (the same claim on more data: rejected); 423 events; excess +0.10 R; as a trade +0.06R after costs on 548
+- 2026-10-12 · **low_vol_prior_day_break_wide** · rejected; 6,577 events; excess +0.15 R; as a trade -0.13R after costs on 8,602
