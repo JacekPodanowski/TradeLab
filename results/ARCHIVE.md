@@ -3,12 +3,15 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- nothing
+- strategy **h_eu_open_index_long**: 3Y -0.11R/tr ±0.02 on 1235: loses now, the interval is below 0
+- formation **xagusd_late_half_hour_momentum**: rejected; 2,445 events; excess -0.00 R; as a trade -0.78R after costs on 1,689
+- formation **xauusd_midday_half_hour_momentum**: rejected; 2,574 events; excess -0.00 R; as a trade -0.11R after costs on 2,574
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-12 · **xauusd_london_open_break** · 3Y -0.094R/tr on 485 (not above +0.02: no edge now), 10Y -106.2R (-0.09R/tr) on 1129: none overall
 - strategy: 2026-10-12 · **spike_fade** · 3Y -0.032R/tr on 224 (not above +0.02: no edge now), 10Y -8.8R (-0.01R/tr) on 914: none overall
 - strategy: 2026-10-12 · **halloween_index_long** · 10Y 54 trades; **santa_claus_index_long** 30; **metals_january_long** 23: a calendar rule gives about 2-5 trades a year over the symbols, can never reach 100 (untestable); the exit key was dead too, now refused (Manager)
+- strategy: 2026-10-12 · **h_eu_open_index_long** · 3Y -0.11R/tr ±0.02 on 1235: loses now, the interval is below 0
 - strategy: 2026-10-11 · **xtiusd_seasonal_driving_long** · 10Y +0.40R/tr ±1.12 on 17 trades: about 2 trades a year, can never reach 100, interval spans 0 (untestable)
 - strategy: 2026-10-11 · **xtiusd_ma_cross_long** · 10Y -0.03R/tr on 12 trades: about 1 trade a year, can never reach 100; the source itself shows no edge vs buy and hold
 - strategy: 2026-10-11 · **xauusd_power_of_3** · 3Y -0.007R/tr on 362 (not above +0.02: no edge now), 10Y -53.8R (-0.05R/tr) on 1136: none overall
@@ -69,6 +72,8 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-10-03 · **ema_pullback** · 3Y -0.10R/tr ±0.02 on 9612 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02)
 - strategy: 2026-10-03 · **donchian_trend** · 3Y -0.05R/tr ±0.04 on 4683 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02)
 - formation: 2026-10-12 · **xauusd_overlap_range_break_filtered** · rejected; 1,354 events; excess -0.06 R; as a trade -0.23R after costs on 1,731
+- formation: 2026-10-12 · **xauusd_midday_half_hour_momentum** · rejected; 2,574 events; excess -0.00 R; as a trade -0.11R after costs on 2,574
+- formation: 2026-10-12 · **xagusd_late_half_hour_momentum** · rejected; 2,445 events; excess -0.00 R; as a trade -0.78R after costs on 1,689
 - formation: 2026-10-12 · **mp_ib_extreme_order** · rejected; 5,028 events; excess +0.03 R; as a trade -0.16R after costs on 5,021
 - formation: 2026-10-12 · **disc_nas100_h1_252699_up05** · rejected; 1,151 events; excess -0.02 R; as a trade -0.10R after costs on 1,776
 - formation: 2026-10-12 · **disc_nas100_h1_252699_up04** · rejected; 2,519 events; excess -0.01 R; as a trade -0.13R after costs on 3,077

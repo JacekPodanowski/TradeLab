@@ -25,9 +25,9 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-10-12 | `formations/xagusd_late_half_hour_momentum.yaml` | explore-20261012-0104#3 | testing |
-| 2026-10-12 | `formations/xauusd_midday_half_hour_momentum.yaml` | explore-20261012-0104#2 | testing |
-| 2026-10-12 | `strategies/h_eu_open_index_long/v1.tsf.yaml` | explore-20261012-0104#1 | testing |
+| 2026-10-12 | `xagusd_late_half_hour_momentum` |  | archived: rejected; 2,445 events; excess -0.00 R; as a trade -0.78R after costs on 1,689 |
+| 2026-10-12 | `xauusd_midday_half_hour_momentum` |  | archived: rejected; 2,574 events; excess -0.00 R; as a trade -0.11R after costs on 2,574 |
+| 2026-10-12 | `h_eu_open_index_long` | explore-20261012-0104#1 | archived: 3Y -0.11R/tr ±0.02 on 1235: loses now, the interval is below 0 |
 | 2026-10-12 | `xauusd_overlap_range_break_filtered` |  | archived: rejected; 1,354 events; excess -0.06 R; as a trade -0.23R after costs on 1,731 |
 | 2026-10-12 | `xauusd_london_open_break` | explore-20261012-0043#1 | archived: 3Y -0.094R/tr on 485 (not above +0.02: no edge now), 10Y -106.2R (-0.09R/tr) on  |
 | 2026-10-12 | `strategies/square_it_off/v1.tsf.yaml` | explore-20261012-0025#1 | testing |

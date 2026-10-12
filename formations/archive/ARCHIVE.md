@@ -156,3 +156,5 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-12 · **disc_nas100_h1_252699_up04** · rejected; 2,519 events; excess -0.01 R; as a trade -0.13R after costs on 3,077
 - 2026-10-12 · **disc_nas100_h1_252699_up05** · rejected; 1,151 events; excess -0.02 R; as a trade -0.10R after costs on 1,776
 - 2026-10-12 · **xauusd_overlap_range_break_filtered** · rejected; 1,354 events; excess -0.06 R; as a trade -0.23R after costs on 1,731
+- 2026-10-12 · **xagusd_late_half_hour_momentum** · rejected; 2,445 events; excess -0.00 R; as a trade -0.78R after costs on 1,689
+- 2026-10-12 · **xauusd_midday_half_hour_momentum** · rejected; 2,574 events; excess -0.00 R; as a trade -0.11R after costs on 2,574
