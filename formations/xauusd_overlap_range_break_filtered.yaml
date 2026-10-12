@@ -1,0 +1,61 @@
+# Harvested from explore-20261012-0043#2 by the free research agents (2026-10-12); imported untested (T-64).
+formation: '1'
+id: xauusd_overlap_range_break_filtered
+name: Gold low-wick range break during the London/NY overlap
+kind: breakout
+source:
+  type: practitioner
+  ref: Hoai Nam Trinh, 'Session Overlap Is Where Gold Moves - Here's How to Trade It Without Getting Wrecked', MQL5 blog 770488
+    (1 Jun 2026)
+  link: https://www.mql5.com/en/blogs/post/770488
+  summary: 'Practitioner''s XAUUSD London/NY overlap framework. During the ~12:00-17:00 UTC overlap a low-wick M15 bar that
+    closes beyond a prior session''s (London) range, on a day not yet stretched against its 14-day ATR, begins a directional
+    impulse that tends to follow through. The author is a vendor selling MT5 session tools; the post reports no numbers, only
+    live experience.
+
+    '
+  harvest: explore-20261012-0043#2
+description: 'Tests the source''s core claim on XAUUSD M15: an M15 bar during the London/NY overlap closes beyond the London
+  band (the range formed so far by the session), with a body at least 4x its wick, on a day whose range used so far is still
+  below 70% of the 14-day D1 ATR. If the pattern is real, price continues in the break direction over the rest of the window.
+  Revisits the failed Asian-range->London breakout (asian_range_london_breakout, london_breakout) with two new filters the
+  failed tests did not carry: the low-wick (impulse-quality) bar and the un-stretched-day cap. Daily-range proxy note: the
+  source means the current trading day''s range; here it is approximated by the session range to that point, which on XAU
+  is built mostly in London.
+
+  '
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - M15
+  context_timeframes:
+  - D1
+session:
+  timezone: Europe/London
+  windows:
+  - - 07:00
+    - '17:00'
+params: {}
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  atr_d1:
+    fn: atr
+    length: 14
+    tf: D1
+  lnd:
+    fn: session_range
+    start: 07:00
+    end: '17:00'
+detect:
+  long: time_in("12:00", "17:00") and close > lnd.high[1] and (high - max(open, close)) < 0.25 * abs(close - open) and lnd.size
+    < 0.7 * atr_d1
+  short: time_in("12:00", "17:00") and close < lnd.low[1] and (min(open, close) - low) < 0.25 * abs(close - open) and lnd.size
+    < 0.7 * atr_d1
+claim:
+  horizon_bars: 20
+  direction: with
+  move_atr: 1.0
+status: untested

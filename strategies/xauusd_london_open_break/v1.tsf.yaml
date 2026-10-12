@@ -1,0 +1,107 @@
+# Harvested from explore-20261012-0043#1 by the free research agents (2026-10-12); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: xauusd_london_open_break
+  version: 1
+  name: XAUUSD Asian-range breakout at the London open
+  author: webharvester
+  created: '2026-10-12'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD. M15 breakout of the Asian range shortly after the London open. The Asian range
+    is the 00:00-05:00 London session band; entries only in the first 120 minutes after the London open; a candle must close
+    beyond the band by at least 0.15 x ATR(14) to avoid micro-fakeouts; stop 0.8 x ATR(14), target 1.5 x risk, one trade a
+    day. Source: MQL5 blog 767326 ("XAUUSD London Open Breakout", Feb 2026). Revisits the failed Asian-range->London breakout
+    family (asian_range_london_ breakout, london_breakout) carrying a close-penetration filter (0.15 x ATR) and a strict first-120-min
+    window that the failed tests did not; the source reports no backtest numbers, so this is a fresh test, not a repair of
+    a known-good result.
+
+    '
+  tags:
+  - breakout
+  - session
+  - gold
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261012-0043#1
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - M15
+session:
+  timezone: Europe/London
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 08:00
+    - '10:00'
+  flatten:
+    before_weekend: false
+  max_hold: 30h
+params:
+  penet_atr: 0.15
+  sl_atr: 0.8
+  tp_atr: 1.2
+  atr_min: 1.5
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  asr:
+    fn: session_range
+    start: 00:00
+    end: 05:00
+filters:
+- name: asia_done
+  when: asr.complete
+- name: not_dead
+  when: atr > $atr_min
+open:
+  long:
+    trigger: close > asr.high + $penet_atr * atr
+    order:
+      type: market
+  short:
+    trigger: close < asr.low - $penet_atr * atr
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    atr: $tp_atr
+evolution:
+  tune:
+    penet_atr:
+      role: entry
+      min: 0.1
+      max: 0.3
+      step: 0.05
+    sl_atr:
+      role: stop
+      min: 0.6
+      max: 1.2
+      step: 0.2
+    tp_atr:
+      role: exit
+      min: 0.8
+      max: 3.0
+      step: 0.2
+    atr_min:
+      role: filter
+      min: 0.8
+      max: 2.5
+      step: 0.3
+  constraints:
+  - tp_atr >= sl_atr
+risk:
+  size: default

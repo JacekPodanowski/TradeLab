@@ -1,5 +1,5 @@
-# BACKFILL  2026-10-12 00:43 UTC
-cells 604: done 600, held 4
+# BACKFILL  2026-10-12 00:49 UTC
+cells 608: done 604, held 4
 engine: ready
 read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge shows only when the interval stays above 0; ! = data warning (below); 5Y/10Y run first where 3Y is promising or 1Y or 3Y is positive, the other tracks last in the Lab's free time (held = waiting for 3Y, or for its symbol's history to finish downloading); stale = done under an older cost model, running again under costs v3
 
@@ -12,6 +12,7 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | crypto_donchian_trend@v1 | +7.7R 16tr (+0.48R/tr ±1.18) n<100 | +33.4R 45tr (+0.74R/tr ±0.79) n<100 | +51.1R 69tr (+0.74R/tr ±0.59) n<100 | +73.7R 119tr (+0.62R/tr ±0.46) ! |
 | crypto_donchian_trend@v2 | +5.8R 19tr (+0.30R/tr ±0.81) n<100 | +26.7R 50tr (+0.53R/tr ±0.62) n<100 | +40.4R 75tr (+0.54R/tr ±0.48) n<100 | +67.8R 126tr (+0.54R/tr ±0.39) ! |
 | crypto_donchian_trend@v3 | -1.5R 24tr (-0.06R/tr ±0.76) n<100 | +15.1R 67tr (+0.22R/tr ±0.53) n<100 | +25.9R 106tr (+0.24R/tr ±0.42) | +31.1R 174tr (+0.18R/tr ±0.34) ! |
+| disc_nas100_h1_252699_up06_f@v1 | -0.6R 74tr (-0.01R/tr ±0.13) n<100 | +18.4R 251tr (+0.07R/tr ±0.09) | +28.0R 408tr (+0.07R/tr ±0.07) | +9.1R 840tr (+0.01R/tr ±0.05) |
 | ema200_adx_gold_cross@v1 | +5.4R 262tr (+0.02R/tr ±0.20) | +100.5R 782tr (+0.13R/tr ±0.12) | +62.2R 1259tr (+0.05R/tr ±0.09) | -155.8R 2515tr (-0.06R/tr ±0.06) |
 | fx_ema_cross_daily_trend@v1 | +0.6R 106tr (+0.01R/tr ±0.26) | +13.0R 319tr (+0.04R/tr ±0.14) | +20.3R 446tr (+0.05R/tr ±0.11) | -18.6R 981tr (-0.02R/tr ±0.07) |
 | ger40_h1_dual_ma_long_trend@v1 | +13.7R 89tr (+0.15R/tr ±0.26) n<100 | +72.4R 283tr (+0.26R/tr ±0.13) | +71.7R 477tr (+0.15R/tr ±0.10) | +102.2R 950tr (+0.11R/tr ±0.07) |

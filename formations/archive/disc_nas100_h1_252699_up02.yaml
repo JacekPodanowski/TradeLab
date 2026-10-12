@@ -48,4 +48,26 @@ claim:
   horizon_bars: 6
   direction: with
   move_atr: 2.0
-status: untested
+status: rejected
+results:
+  tested: '2026-10-12'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 3205
+  excess_r: -0.011
+  ci: [-0.046, 0.024]
+  p: 0.60371
+  q: 0.9015
+  hit: 0.188
+  baseline_hit: 0.192
+  backtest:
+    trades: 4000
+    e_r: -0.108
+    ci: [-0.137, -0.079]
+    pf: 0.8
+    total_r: -431.9
+    cost_atr: 0.114
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.01 R, 90% CI top +0.02 < 0.1; as a trade -0.11R after costs on 4000'
+  report: results/formations/disc_nas100_h1_252699_up02.md

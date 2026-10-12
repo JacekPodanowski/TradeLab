@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** running `explore-20261012-0043` since 2026-10-12T00:43:44Z
+**Agent:** idle
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -17,7 +17,7 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `explore-20261011-2303` | result in research/inbox/free/explore-20261011-2303.md (2026-10-11) · 9 searches of about 15 |
 | `explore-20261012-0009` | result in research/inbox/free/explore-20261012-0009.md (2026-10-12) · 12 searches of about 15 |
 | `explore-20261012-0025` | result in research/inbox/free/explore-20261012-0025.md (2026-10-12) · 16 searches of about 15 |
-| `explore-20261012-0043` | running |
+| `explore-20261012-0043` | result in research/inbox/free/explore-20261012-0043.md (2026-10-12) · 6 searches of about 15 |
 
 ## Imports
 
@@ -25,6 +25,8 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-10-12 | `formations/xauusd_overlap_range_break_filtered.yaml` | explore-20261012-0043#2 | testing |
+| 2026-10-12 | `strategies/xauusd_london_open_break/v1.tsf.yaml` | explore-20261012-0043#1 | testing |
 | 2026-10-12 | `strategies/square_it_off/v1.tsf.yaml` | explore-20261012-0025#1 | testing |
 | 2026-10-12 | `formations/outside_day_reversal.yaml` | explore-20261012-0009#3 | testing |
 | 2026-10-12 | `mp_ib_extreme_order` |  | archived: rejected; 5,028 events; excess +0.03 R; as a trade -0.16R after costs on 5,021 |
@@ -43,5 +45,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-11 | `eu_open_index_long` | explore-20261011-2223#1 | archived: 3Y -0.07R/tr ±0.01 on 3090: loses now, the interval is below 0 |
 | 2026-10-11 | `hidden_bull_div_xau_m1` |  | archived: rejected; 125,794 events; excess +0.01 R; as a trade -0.54R after costs on 225,5 |
 | 2026-10-11 | `xauusd_power_of_3` | explore-20261011-2140#2 | archived: 3Y -0.007R/tr on 362 (not above +0.02: no edge now), 10Y -53.8R (-0.05R/tr) on 1 |
-| 2026-10-11 | `midnight_open_retrace` |  | archived: rejected; 842 events; excess -0.01 R; as a trade -0.24R after costs on 838 |
-| 2026-10-11 | `wvf_panic_spike` | explore-20261011-2120#2 | invalid: dry run: never fires: true on 0 of 5852 XAUUSD H1 bars in the last year (a condi |

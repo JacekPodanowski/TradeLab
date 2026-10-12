@@ -3,7 +3,16 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- nothing
+- formation **disc_nas100_h1_252699_down01**: rejected; 3,357 events; excess -0.02 R; as a trade -0.17R after costs on 4,456
+- formation **disc_nas100_h1_252699_down02**: rejected; 2,955 events; excess -0.00 R; as a trade -0.17R after costs on 4,127
+- formation **disc_nas100_h1_252699_down03**: rejected; 2,654 events; excess -0.00 R; as a trade -0.17R after costs on 3,474
+- formation **disc_nas100_h1_252699_down04**: rejected; 2,114 events; excess +0.00 R; as a trade -0.15R after costs on 3,044
+- formation **disc_nas100_h1_252699_down05**: rejected; 1,450 events; excess -0.02 R; as a trade -0.15R after costs on 1,852
+- formation **disc_nas100_h1_252699_up01**: rejected; 3,082 events; excess +0.02 R; as a trade -0.10R after costs on 4,064
+- formation **disc_nas100_h1_252699_up02**: rejected; 3,205 events; excess -0.01 R; as a trade -0.11R after costs on 4,000
+- formation **disc_nas100_h1_252699_up03**: rejected; 2,152 events; excess +0.02 R; as a trade -0.10R after costs on 3,070
+- formation **disc_nas100_h1_252699_up04**: rejected; 2,519 events; excess -0.01 R; as a trade -0.13R after costs on 3,077
+- formation **disc_nas100_h1_252699_up05**: rejected; 1,151 events; excess -0.02 R; as a trade -0.10R after costs on 1,776
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-12 · **spike_fade** · 3Y -0.032R/tr on 224 (not above +0.02: no edge now), 10Y -8.8R (-0.01R/tr) on 914: none overall
@@ -68,6 +77,16 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-10-03 · **ema_pullback** · 3Y -0.10R/tr ±0.02 on 9612 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02)
 - strategy: 2026-10-03 · **donchian_trend** · 3Y -0.05R/tr ±0.04 on 4683 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02)
 - formation: 2026-10-12 · **mp_ib_extreme_order** · rejected; 5,028 events; excess +0.03 R; as a trade -0.16R after costs on 5,021
+- formation: 2026-10-12 · **disc_nas100_h1_252699_up05** · rejected; 1,151 events; excess -0.02 R; as a trade -0.10R after costs on 1,776
+- formation: 2026-10-12 · **disc_nas100_h1_252699_up04** · rejected; 2,519 events; excess -0.01 R; as a trade -0.13R after costs on 3,077
+- formation: 2026-10-12 · **disc_nas100_h1_252699_up03** · rejected; 2,152 events; excess +0.02 R; as a trade -0.10R after costs on 3,070
+- formation: 2026-10-12 · **disc_nas100_h1_252699_up02** · rejected; 3,205 events; excess -0.01 R; as a trade -0.11R after costs on 4,000
+- formation: 2026-10-12 · **disc_nas100_h1_252699_up01** · rejected; 3,082 events; excess +0.02 R; as a trade -0.10R after costs on 4,064
+- formation: 2026-10-12 · **disc_nas100_h1_252699_down05** · rejected; 1,450 events; excess -0.02 R; as a trade -0.15R after costs on 1,852
+- formation: 2026-10-12 · **disc_nas100_h1_252699_down04** · rejected; 2,114 events; excess +0.00 R; as a trade -0.15R after costs on 3,044
+- formation: 2026-10-12 · **disc_nas100_h1_252699_down03** · rejected; 2,654 events; excess -0.00 R; as a trade -0.17R after costs on 3,474
+- formation: 2026-10-12 · **disc_nas100_h1_252699_down02** · rejected; 2,955 events; excess -0.00 R; as a trade -0.17R after costs on 4,127
+- formation: 2026-10-12 · **disc_nas100_h1_252699_down01** · rejected; 3,357 events; excess -0.02 R; as a trade -0.17R after costs on 4,456
 - formation: 2026-10-11 · **three_line_strike** · rejected; 1,488 events; excess +0.09 R; as a trade -0.03R after costs on 1,555
 - formation: 2026-10-11 · **td_sequential_setup** · rejected; 7,276 events; excess -0.01 R; as a trade -0.13R after costs on 7,541
 - formation: 2026-10-11 · **pwh_pwl_sweep_reversal_eurusd_wide** · wide copy: excess +0.07R, q 0.35 on 1003 events; -0.03R as a trade after costs on 1773

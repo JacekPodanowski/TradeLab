@@ -1,0 +1,64 @@
+# Written by the Lab from formation disc_nas100_h1_252699_up06 (edge, 2026-10-12); it is not edited: a change is a v2.
+# The formation's report: results/formations/disc_nas100_h1_252699_up06.md
+tsf: '1.1'
+meta:
+  id: disc_nas100_h1_252699_up06_f
+  version: 1
+  name: A steady rise of 3.7 ATR over 12 bars, before a 2-ATR move up within 6 bars (NAS100 H1) (as a strategy)
+  author: lab
+  created: '2026-10-12'
+  scope: {type: general}
+  description: '[GENERAL] Works on: NAS100.
+
+    From formation disc_nas100_h1_252699_up06, the Lab''s recipe for a real edge whose 1-ATR trade failed (formations/to_strategy.py).'
+  tags: [formation, continuation]
+  lineage:
+    parent: null
+    origin: formation
+    changes: []
+    evidence:
+      formation: disc_nas100_h1_252699_up06
+      verdict: edge
+      why: edge +0.15 R (q 0.008), +0.05R/trade, CI spans 0
+      event_study:
+        events: 817
+        excess_r: 0.154
+        ci: [0.083, 0.225]
+        q: 0.0075
+      mini_backtest:
+        trades: 976
+        e_r: 0.054
+        ci: [-0.007, 0.116]
+      report: results/formations/disc_nas100_h1_252699_up06.md
+  source: formation disc_nas100_h1_252699_up06
+market:
+  symbols: [NAS100]
+  timeframes: [H1]
+session:
+  timezone: UTC
+  entry_windows:
+  - ['00:00', '23:59']
+  max_hold_bars: 6
+params: {radius: 3.2217, sl_atr: 2.0, tp_atr: 4.0}
+indicators:
+  atr: {fn: atr, length: 14}
+  shape:
+    fn: shape
+    centroid: [-3.6625, -3.613, -3.5558, -3.447, -3.5396, -3.424, -3.3257, -3.1054, -2.6466, -1.9654, -0.6843, 0.0]
+    atr_length: 14
+    clip: 8.0
+open:
+  long:
+    trigger: shape <= $radius
+    order: {type: market}
+  one_position: true
+close:
+  stop_loss: {atr: $sl_atr}
+  take_profit: {atr: $tp_atr}
+  time_exit_bars: 6
+risk: {size: default}
+evolution:
+  tune:
+    sl_atr: {min: 1.0, max: 3.0, step: 0.5}
+    tp_atr: {min: 2.0, max: 6.0, step: 1.0}
+  objective: expectancy_r

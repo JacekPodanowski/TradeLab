@@ -145,3 +145,13 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-11 · **midnight_open_retrace** · rejected; 842 events; excess -0.01 R; as a trade -0.24R after costs on 838
 - 2026-10-11 · **hidden_bull_div_xau_m1** · rejected; 125,794 events; excess +0.01 R; as a trade -0.54R after costs on 225,562
 - 2026-10-12 · **mp_ib_extreme_order** · rejected; 5,028 events; excess +0.03 R; as a trade -0.16R after costs on 5,021
+- 2026-10-12 · **disc_nas100_h1_252699_down01** · rejected; 3,357 events; excess -0.02 R; as a trade -0.17R after costs on 4,456
+- 2026-10-12 · **disc_nas100_h1_252699_down02** · rejected; 2,955 events; excess -0.00 R; as a trade -0.17R after costs on 4,127
+- 2026-10-12 · **disc_nas100_h1_252699_down03** · rejected; 2,654 events; excess -0.00 R; as a trade -0.17R after costs on 3,474
+- 2026-10-12 · **disc_nas100_h1_252699_down04** · rejected; 2,114 events; excess +0.00 R; as a trade -0.15R after costs on 3,044
+- 2026-10-12 · **disc_nas100_h1_252699_down05** · rejected; 1,450 events; excess -0.02 R; as a trade -0.15R after costs on 1,852
+- 2026-10-12 · **disc_nas100_h1_252699_up01** · rejected; 3,082 events; excess +0.02 R; as a trade -0.10R after costs on 4,064
+- 2026-10-12 · **disc_nas100_h1_252699_up02** · rejected; 3,205 events; excess -0.01 R; as a trade -0.11R after costs on 4,000
+- 2026-10-12 · **disc_nas100_h1_252699_up03** · rejected; 2,152 events; excess +0.02 R; as a trade -0.10R after costs on 3,070
+- 2026-10-12 · **disc_nas100_h1_252699_up04** · rejected; 2,519 events; excess -0.01 R; as a trade -0.13R after costs on 3,077
+- 2026-10-12 · **disc_nas100_h1_252699_up05** · rejected; 1,151 events; excess -0.02 R; as a trade -0.10R after costs on 1,776
