@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Run scripts/history_download.py until it finishes cleanly: a crash or a dropped connection only costs a
-# 5-minute pause, because every month is saved as it goes. One copy at a time. Log: data/logs/history_download.log
+# short pause (until the research container answers again, 5 min at most), because every month is saved as it goes. One copy at a time. Log: data/logs/history_download.log
 # It runs inside the research container: the bars come through the Trader (TRADER_URL resolves there).
 #
 #   HIST_WORKERS=7 HIST_SYMBOLS="USDCHF JP225" bash scripts/history_download_loop.sh   (optional: workers, symbols; default 3, all)
@@ -26,8 +26,12 @@ for try in $(seq 1 50); do
         echo "=== $(date -u +%FT%TZ) not configured: $(tail -1 data/logs/history_download.out)" >> "$LOG"
         exit 2
     fi
-    echo "=== $(date -u +%FT%TZ) exited with $code, restarting in 5 min" >> "$LOG"
-    sleep 300
+    echo "=== $(date -u +%FT%TZ) exited with $code, restarting when the research container is back" >> "$LOG"
+    # relaunch as soon as the research container answers again (a restart on new code takes ~10 s); wait up to 5 min
+    for _ in $(seq 1 60); do
+        sleep 5
+        docker compose exec -T research true >/dev/null 2>&1 && break
+    done
 done
 echo "=== $(date -u +%FT%TZ) gave up after 50 tries" >> "$LOG"
 exit 1
