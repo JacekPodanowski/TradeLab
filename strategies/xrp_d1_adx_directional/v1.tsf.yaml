@@ -8,7 +8,7 @@ meta:
   created: '2026-10-11'
   scope:
     type: general
-  description: '[GENERAL] XRPUSD only. Daily rule, executed here on H4 bars with the D1 bar as context (a slow strategy written
+  description: '[GENERAL] Works on: XRPUSD. Only XRPUSD. Daily rule, executed here on H4 bars with the D1 bar as context (a slow strategy written
     on H4 with D1 context). Long when, on the daily close, +DI(8) beats -DI(8) and ADX(8) >= 37; exit when the direction flips
     or ADX(8) drops below 37. The source has no stop loss; the ATR stop below is TradeLab''s safety addition (strategies must
     carry one). Source-reported result (Upbit, KRW, 0.5% costs, 2017-09-25 to 2026-09-19, 124 trades): CAGR 106.9%, maxDD

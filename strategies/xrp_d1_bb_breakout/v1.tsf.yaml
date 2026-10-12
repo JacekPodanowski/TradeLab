@@ -8,7 +8,7 @@ meta:
   created: '2026-10-11'
   scope:
     type: general
-  description: '[GENERAL] XRPUSD only. Daily rule, executed here on H4 bars with the D1 bar as context (a slow strategy written
+  description: '[GENERAL] Works on: XRPUSD. Only XRPUSD. Daily rule, executed here on H4 bars with the D1 bar as context (a slow strategy written
     on H4 with D1 context, as brief/how.md allows). Long when the daily close breaks above the upper Bollinger band of the
     11-day mean with a 2.2 standard-deviation width; exit when the daily close falls back to the 11-day middle band. The source
     has no stop loss; the ATR stop below is TradeLab''s safety addition (strategies must carry one). Source-reported result

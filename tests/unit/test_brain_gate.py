@@ -37,7 +37,7 @@ AGENTS = """manager:
 
 def test_the_gate_reads_the_owners_limits():
     runs, wake = G.agents_limits((ROOT / "control/agents.yaml").read_text(encoding="utf-8"))
-    assert runs == 2 and wake == set()                  # 2026-10-06: the Manager runs twice a day on its schedule, the gate wakes nobody
+    assert runs == 1 and wake == set()                  # 2026-10-11: the Manager runs once a day (23:00 UTC), the gate wakes nobody
     runs, wake = G.agents_limits(AGENTS)
     assert runs == 4 and {"needs_action", "partner_reply", "research_queue_empty"} <= wake
 

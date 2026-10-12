@@ -207,7 +207,7 @@ def _meta(rep, doc, path: Path, root):
         return
     syms = list((doc.get("market") or {}).get("symbols") or [])
     if scope["type"] == "general":
-        if not first.startswith("[GENERAL]"):
+        if not first.startswith("[GENERAL] Works on:"):
             rep.add("E_SCOPE", "the description must start with [GENERAL] Works on: ...", "meta.description")
     else:
         af = scope.get("adjusted_for") or {}

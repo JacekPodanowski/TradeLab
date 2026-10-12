@@ -255,11 +255,25 @@ def _close_aliases(doc: dict) -> None:
     doc["close"] = close
 
 
+def _works_on(meta: dict, symbols: list) -> None:
+    """A general draft's description starts `[GENERAL] Works on: <its symbols>.` (validate E_SCOPE; drafts wrote
+    "[GENERAL] XRPUSD only." and the like): the first line is rewritten, the draft's own words kept after it."""
+    desc = str(meta.get("description") or "")
+    if (meta.get("scope") or {}).get("type") != "general" or not desc.strip().startswith("[GENERAL]"):
+        return
+    head = "[GENERAL] Works on: " + ", ".join(str(s) for s in symbols) + "."
+    first, _, rest = desc.strip().partition("\n")
+    if not first.startswith(head[:-1]):
+        tail = first[len("[GENERAL]"):].strip()
+        meta["description"] = head + (" " + tail if tail else "") + ("\n" + rest if rest else "")
+
+
 def _stamp(doc: dict, kind: str, name: str, source: str, today: str) -> dict:
     doc = dict(doc)
     if kind == "strategy":
         _close_aliases(doc)
         meta = dict(doc.get("meta") or {})
+        _works_on(meta, list((doc.get("market") or {}).get("symbols") or []))
         meta.update(id=name, version=1, author="webharvester", source=source, created=today,
                     lineage={"parent": None, "origin": "harvester", "changes": []})
         doc["meta"] = meta

@@ -90,6 +90,15 @@ def test_a_drafts_close_aliases_are_renamed_so_they_run(tmp_path):
     assert isinstance(close["exit_when"], str) and close["break_even"] == {"at_r": 1.0}
 
 
+def test_a_general_drafts_first_line_names_its_symbols():
+    meta = {"scope": {"type": "general"}, "description": "[GENERAL] XRPUSD only. Daily rule.\nMore words."}
+    I._works_on(meta, ["XRPUSD"])
+    assert meta["description"] == "[GENERAL] Works on: XRPUSD. XRPUSD only. Daily rule.\nMore words."
+    ok = {"scope": {"type": "general"}, "description": "[GENERAL] Works on: XRPUSD. Fine."}
+    I._works_on(ok, ["XRPUSD"])
+    assert ok["description"] == "[GENERAL] Works on: XRPUSD. Fine."
+
+
 def test_duplicates_refusals_and_invalid_drafts_are_logged_not_imported(tmp_path):
     root, work = _repo(tmp_path)
 

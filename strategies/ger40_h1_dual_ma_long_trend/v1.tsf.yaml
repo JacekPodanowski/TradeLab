@@ -8,7 +8,7 @@ meta:
   created: '2026-10-11'
   scope:
     type: general
-  description: '[GENERAL] GER40 only, H1. Long only: while close > SMA(185) and close > SMA(16) and close > 1000 and no long
+  description: '[GENERAL] Works on: GER40. Only GER40, H1. Long only: while close > SMA(185) and close > SMA(16) and close > 1000 and no long
     is open, buy at market; one position, weekdays only, no entry after 17:30. Fixed stop 67 points, fixed target 185 points
     (risk/reward about 1:2.76). Source: ProRealCode, "DAX40 H1 Long Trend System" (robertrader1973, 2026-03-30). Same rule
     was re-tested by ProRealAlgos.
