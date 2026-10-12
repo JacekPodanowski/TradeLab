@@ -6,8 +6,10 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - nothing
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
+- strategy: 2026-10-12 · **xtiusd_below_ma20_reversion** · 10Y -0.04R/tr on 79 trades, interval spans 0; no stop, about 8 trades a year, never reaches 100 (untestable)
 - strategy: 2026-10-12 · **xngusd_eia_pre_range_break** · 3Y -0.61R/tr ±0.09 on 262: loses now, the interval is below 0
 - strategy: 2026-10-12 · **xauusd_rsi_momentum_f** · 3Y +0.012R/tr on 340 (not above +0.02: no edge now), 10Y -33.4R (-0.03R/tr) on 1009: none overall
+- strategy: 2026-10-12 · **xauusd_quiet_donchian** · 10Y 24 trades (+0.05R/tr, interval spans 0): the ADX<22 quiet filter on a 55/20 daily gold breakout fires about 2 times a year, can never reach 100 trades (untestable)
 - strategy: 2026-10-12 · **xauusd_london_open_break** · 3Y -0.094R/tr on 485 (not above +0.02: no edge now), 10Y -106.2R (-0.09R/tr) on 1129: none overall
 - strategy: 2026-10-12 · **xauusd_liquidity_sweep** · 3Y -0.51R/tr ±0.05 on 1555: loses now, the interval is below 0
 - strategy: 2026-10-12 · **xauusd_ema_scalping** · 3Y -0.29R/tr ±0.14 on 1552: loses now, the interval is below 0
@@ -263,10 +265,8 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 ## Looks broken, not failed (never archived: a fix, or the Inventor)
 - strategy **apex_180d_breakout**: v1: 31 trades over 10Y (under 100): untestable, the rules are too narrow
 - strategy **xagusd_h1_ema_cross**: v1: 16 trades over 10Y (under 100): untestable, the rules are too narrow
-- strategy **xauusd_quiet_donchian**: v1: 24 trades over 10Y (under 100): untestable, the rules are too narrow
 - strategy **xrp_d1_adx_directional**: v1: 59 trades over 10Y (under 100): untestable, the rules are too narrow
 - strategy **xrp_d1_bb_breakout**: v1: 60 trades over 10Y (under 100): untestable, the rules are too narrow
-- strategy **xtiusd_below_ma20_reversion**: v1: 79 trades over 10Y (under 100): untestable, the rules are too narrow
 
 ## The rule says archive, but left (pinned, `# iterating`, or trading on the demo: the owner decides)
 - nothing
@@ -296,10 +296,8 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - **turtle_fixed_bracket**: 3Y +0.043R/tr on 280 works now, but 10Y -66.0R (-0.07R/tr) on 891: a new regime, or luck? (with the Inventor since 2026-10-11)
 - **xagusd_h1_ema_cross**: 10Y done with 16 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-10)
 - **xauusd_asia_drift**: 3Y +0.044R/tr on 771 works now, but 10Y -105.8R (-0.04R/tr) on 2576: a new regime, or luck? (with the Inventor since 2026-10-09)
-- **xauusd_quiet_donchian**: 10Y done with 24 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-12)
 - **xrp_d1_adx_directional**: 10Y done with 59 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-11)
 - **xrp_d1_bb_breakout**: 10Y done with 60 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-11)
-- **xtiusd_below_ma20_reversion**: 10Y done with 79 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-12)
 
 ## Formations inconclusive on the full period (a strategy test, or archive)
 - **trend_crash_rebound_wide**: inconclusive: excess -0.00 R, q 0.997; as a trade +0.05R after costs on 337
