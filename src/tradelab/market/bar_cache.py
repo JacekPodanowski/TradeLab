@@ -165,6 +165,7 @@ def to_bars(rows: np.ndarray) -> list[Bar]:
 class BarCache:
     def __init__(self, root: Path, source: BarSource):
         self.root, self.source = Path(root), source
+        self._write_lock = threading.Lock()           # `ensure` from several threads (tradelab bars pull): one write at a time
         self._month = lru_cache(maxsize=8)(self._read_month_uncached)
         self._arrays = lru_cache(maxsize=MONTHS_KEPT)(self._month_arrays_uncached)
 
@@ -210,8 +211,9 @@ class BarCache:
                 buf += self.source.fetch(symbol, BASE, t, t2)
                 t = t2
                 if len(buf) >= FLUSH_BARS or t >= g1:
-                    added += self._write(symbol, BASE, buf)
-                    self._save_coverage(symbol, BASE, self.coverage(symbol) + [[done.timestamp(), t.timestamp()]])
+                    with self._write_lock:
+                        added += self._write(symbol, BASE, buf)
+                        self._save_coverage(symbol, BASE, self.coverage(symbol) + [[done.timestamp(), t.timestamp()]])
                     buf, done = [], t
         return added
 
