@@ -1,43 +1,43 @@
-# VPS · 2026-10-12 16:56 UTC
+# VPS · 2026-10-12 17:18 UTC
 One look at the VPS, written by `scripts/lab_ops.py` every ~10 minutes and published with results/ (src/tradelab/vpsinfo.py). `tradelab doctor` reads the JSON block at the end. A closer look: `tradelab ops ask <kind> --wait` (CLAUDE.md → Managing the VPS).
 
 ## Containers
-- **analyzer** running · up 3h 24m · restarts 26 · CPU 0.0% · mem 279 MiB of 768 MiB (36%)
-- **autoheal** running (healthy) · up 1d 21h · restarts 0 · CPU 0.0% · mem 6 MiB of 64 MiB (10%)
-- **db** running (healthy) · up 21h 44m · restarts 0 · CPU 0.0% · mem 26 MiB of 320 MiB (8%)
-- **harvester** running · up 3m · restarts 2 · CPU 4.2% · mem 436 MiB of 1024 MiB (43%)
-- **lab-api** running (healthy) · up 3h 26m · restarts 20 · CPU 2.2% · mem 62 MiB of 256 MiB (24%)
-- **lab-sync** running · up 3h 27m · restarts 26 · CPU 0.0% · mem 89 MiB of 256 MiB (35%)
-- **research** running · up 3h 26m · restarts 27 · CPU 0.0% · mem 328 MiB of 5632 MiB (6%)
-- **trader** running (healthy) · up 13h 47m · restarts 0 · CPU 0.5% · mem 68 MiB of 256 MiB (27%)
+- **analyzer** running · up 3h 46m · restarts 26 · CPU 0.0% · mem 277 MiB of 768 MiB (36%)
+- **autoheal** running (healthy) · up 1d 22h · restarts 0 · CPU 4.6% · mem 6 MiB of 64 MiB (10%)
+- **db** running (healthy) · up 22h 6m · restarts 0 · CPU 0.0% · mem 26 MiB of 320 MiB (8%)
+- **harvester** running · up 25m · restarts 2 · CPU 6.9% · mem 430 MiB of 1024 MiB (42%)
+- **lab-api** running (healthy) · up 3h 48m · restarts 20 · CPU 0.3% · mem 63 MiB of 256 MiB (25%)
+- **lab-sync** running · up 3h 49m · restarts 26 · CPU 0.1% · mem 86 MiB of 256 MiB (34%)
+- **research** running · up 3h 48m · restarts 27 · CPU 0.0% · mem 328 MiB of 5632 MiB (6%)
+- **trader** running (healthy) · up 14h 9m · restarts 0 · CPU 0.3% · mem 67 MiB of 256 MiB (26%)
 
 ## Disk
 - data/: 5.1 GB of LAB_DISK_GB 70 (measured hourly by research)
 - disk: 22.1 of 95.8 GB used
 
 ## Checkout
-- main @ 210e9e7 (code d2b3942) · behind main 0 (as of the last fetch) · 2 changed tracked file(s)
-- last fetch 10-12 16:55 UTC (0m ago) · HEAD last moved 10-12 16:50 UTC (5m ago)
+- main @ ec3aaef (code d2b3942) · behind main 0 (as of the last fetch) · 2 changed tracked file(s)
+- last fetch 10-12 17:17 UTC (0m ago) · HEAD last moved 10-12 17:06 UTC (11m ago)
 - lock files: none
 
 ## Code each service runs
 - analyzer d2b3942 · dashboard 7d3ab9f · lab-api d2b3942 · lab-sync d2b3942 · research d2b3942 · trader 1a80d4c · main's code d2b3942
 
 ## Cron
-- lab_ops: last 10-12 16:55 UTC (1m ago), exit 0, 0.1 s
-- lab_watchdog: last 10-12 16:55 UTC (0m ago), exit 0, 2.7 s
-- trader_autodeploy: last 10-12 16:07 UTC (49m ago), exit 0, 0.0 s
+- lab_ops: last 10-12 17:17 UTC (1m ago), exit 0, 0.1 s
+- lab_watchdog: last 10-12 17:15 UTC (2m ago), exit 0, 3.9 s
+- trader_autodeploy: last 10-12 17:07 UTC (10m ago), exit 0, 3.7 s
 
 ## Trader
-- primary: <hidden> · online (lab-sync saw it 10-12 16:55 UTC (0m ago)) · broker connected · 3 position(s), 0 order(s)
+- primary: <hidden> · online (lab-sync saw it 10-12 17:17 UTC (0m ago)) · broker connected · 3 position(s), 0 order(s)
 - bundle: Trader 89a38b965c4d · Lab 89a38b965c4d · the same
 
 ## Research
-- ON (default: default on) · queue 0 task(s) · status 10-12 16:55 UTC (0m ago)
+- ON (default: default on) · queue 0 task(s) · status 10-12 17:17 UTC (0m ago)
 
 ## Newest error per service (results/ERRORS.md)
 - tradelab-research: 2026-10-12 01:36:30 UTC (1×): `BrokenPipeError: [Errno 32] Broken pipe`
 
 ```json vps-facts
-{"at":"2026-10-12T16:56:02+00:00","checkout":{"behind":0,"branch":"main","changed":2,"code_commit":"d2b3942","commit":"210e9e7","head_moved":"2026-10-12T16:50:43+00:00","last_fetch":"2026-10-12T16:55:53+00:00","locks":[],"stale_locks":[]},"code":{"analyzer":"d2b3942","dashboard":"7d3ab9f","lab-api":"d2b3942","lab-sync":"d2b3942","research":"d2b3942","trader":"1a80d4c"},"containers":[{"commit":null,"cpu_pct":0.0,"exit_code":0,"health":null,"limit_mib":768,"mem_mib":278.9,"restarts":26,"service":"analyzer","state":"running","uptime_s":12294},{"commit":null,"cpu_pct":0.0,"exit_code":0,"health":"healthy","limit_mib":64,"mem_mib":6.4,"restarts":0,"service":"autoheal","state":"running","uptime_s":164292},{"commit":null,"cpu_pct":0.0,"exit_code":0,"health":"healthy","limit_mib":320,"mem_mib":25.6,"restarts":0,"service":"db","state":"running","uptime_s":78279},{"commit":null,"cpu_pct":4.23,"exit_code":0,"health":null,"limit_mib":1024,"mem_mib":436.4,"restarts":2,"service":"harvester","state":"running","uptime_s":202},{"commit":null,"cpu_pct":2.23,"exit_code":0,"health":"healthy","limit_mib":256,"mem_mib":61.7,"restarts":20,"service":"lab-api","state":"running","uptime_s":12397},{"commit":null,"cpu_pct":0.04,"exit_code":0,"health":null,"limit_mib":256,"mem_mib":88.6,"restarts":26,"service":"lab-sync","state":"running","uptime_s":12433},{"commit":null,"cpu_pct":0.03,"exit_code":0,"health":null,"limit_mib":5632,"mem_mib":327.6,"restarts":27,"service":"research","state":"running","uptime_s":12378},{"commit":"1a80d4ccc6b8","cpu_pct":0.47,"exit_code":0,"health":"healthy","limit_mib":256,"mem_mib":68.5,"restarts":0,"service":"trader","state":"running","uptime_s":49667}],"cron":{"lab_ops":{"at":"2026-10-12T16:55:01+00:00","exit":0,"seconds":0.1},"lab_watchdog":{"at":"2026-10-12T16:55:04+00:00","exit":0,"seconds":2.7},"trader_autodeploy":{"at":"2026-10-12T16:07:01+00:00","exit":0,"seconds":0.0}},"disk":{"data_gb":5.1,"data_limit_gb":70,"disk_total_gb":95.8,"disk_used_gb":22.1},"errors":{"tradelab-research":{"count":1,"last":"2026-10-12 01:36:30","line":"BrokenPipeError: [Errno 32] Broken pipe"}},"research":{"cores_in_use":0,"next_change":null,"queue_eta_h":null,"queue_tasks":0,"reason":"default on","source":"default","state":"on","updated_at":"2026-10-12T16:55:45+00:00"},"trader":{"broker_connected":true,"bundle_applied":"89a38b965c4d","bundle_pending":null,"lab_bundle":"89a38b965c4d","last_ok":"2026-10-12T16:55:50+00:00","mode":"<hidden>","online":true,"orders":0,"positions":3,"role":"primary"}}
+{"at":"2026-10-12T17:18:04+00:00","checkout":{"behind":0,"branch":"main","changed":2,"code_commit":"d2b3942","commit":"ec3aaef","head_moved":"2026-10-12T17:06:13+00:00","last_fetch":"2026-10-12T17:17:34+00:00","locks":[],"stale_locks":[]},"code":{"analyzer":"d2b3942","dashboard":"7d3ab9f","lab-api":"d2b3942","lab-sync":"d2b3942","research":"d2b3942","trader":"1a80d4c"},"containers":[{"commit":null,"cpu_pct":0.0,"exit_code":0,"health":null,"limit_mib":768,"mem_mib":277.0,"restarts":26,"service":"analyzer","state":"running","uptime_s":13616},{"commit":null,"cpu_pct":4.61,"exit_code":0,"health":"healthy","limit_mib":64,"mem_mib":6.5,"restarts":0,"service":"autoheal","state":"running","uptime_s":165614},{"commit":null,"cpu_pct":0.0,"exit_code":0,"health":"healthy","limit_mib":320,"mem_mib":25.5,"restarts":0,"service":"db","state":"running","uptime_s":79601},{"commit":null,"cpu_pct":6.94,"exit_code":0,"health":null,"limit_mib":1024,"mem_mib":430.4,"restarts":2,"service":"harvester","state":"running","uptime_s":1524},{"commit":null,"cpu_pct":0.32,"exit_code":0,"health":"healthy","limit_mib":256,"mem_mib":62.8,"restarts":20,"service":"lab-api","state":"running","uptime_s":13719},{"commit":null,"cpu_pct":0.1,"exit_code":0,"health":null,"limit_mib":256,"mem_mib":86.1,"restarts":26,"service":"lab-sync","state":"running","uptime_s":13755},{"commit":null,"cpu_pct":0.02,"exit_code":0,"health":null,"limit_mib":5632,"mem_mib":327.6,"restarts":27,"service":"research","state":"running","uptime_s":13700},{"commit":"1a80d4ccc6b8","cpu_pct":0.33,"exit_code":0,"health":"healthy","limit_mib":256,"mem_mib":67.3,"restarts":0,"service":"trader","state":"running","uptime_s":50989}],"cron":{"lab_ops":{"at":"2026-10-12T17:17:01+00:00","exit":0,"seconds":0.1},"lab_watchdog":{"at":"2026-10-12T17:15:05+00:00","exit":0,"seconds":3.9},"trader_autodeploy":{"at":"2026-10-12T17:07:05+00:00","exit":0,"seconds":3.7}},"disk":{"data_gb":5.1,"data_limit_gb":70,"disk_total_gb":95.8,"disk_used_gb":22.1},"errors":{"tradelab-research":{"count":1,"last":"2026-10-12 01:36:30","line":"BrokenPipeError: [Errno 32] Broken pipe"}},"research":{"cores_in_use":0,"next_change":null,"queue_eta_h":null,"queue_tasks":0,"reason":"default on","source":"default","state":"on","updated_at":"2026-10-12T17:17:59+00:00"},"trader":{"broker_connected":true,"bundle_applied":"89a38b965c4d","bundle_pending":null,"lab_bundle":"89a38b965c4d","last_ok":"2026-10-12T17:17:32+00:00","mode":"<hidden>","online":true,"orders":0,"positions":3,"role":"primary"}}
 ```
