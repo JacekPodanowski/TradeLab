@@ -6,7 +6,7 @@ Where the Lab's M1 history comes from, and what we checked (2026-09-29). **Decis
 
 | | |
 |---|---|
-| Symbols | all 7 active symbols (`control/symbols.yaml`); NAS100 = the broker's USTEC |
+| Symbols | all 23 active symbols (`control/symbols.yaml`); NAS100 = the broker's USTEC |
 | M1 history | from about 2011-02 (EURUSD, GBPUSD, USDJPY), 2012-06 (XAUUSD), 2014-07 (NAS100), 2017-06 (BTCUSD), 2017-07 (XTIUSD) |
 | We keep | from **2016-01-01** (owner: about 10 years is enough); later runs only add new days, nothing is removed |
 | Prices | bid bars (cTrader trendbars) with tick volume; time = bar open, UTC |

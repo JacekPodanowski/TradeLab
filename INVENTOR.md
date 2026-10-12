@@ -6,7 +6,8 @@ and **by evolving the ones that already work** (task 2) into more and better one
 that needs. **Phase 4 (owner, 2026-10-09): 10 proven profitable strategies; then the owner decides on real
 money.** The score is kept in PLAN.md (2 of 10 on 2026-10-09: index_orb, supertrend_ema200_trend v2).
 **Proven** = knowledge/README.md, word for word: the Lab's backfill over 3 years or more has ≥ 100 trades and a 90%
-interval of R per trade wholly above 0 after costs, and 5Y and 10Y agree where they ran. The holdout exam comes
+interval of R per trade wholly above 0 after costs, and 5Y and 10Y agree where they ran. **A one-sided version (long only or short only) must also beat the timing placebo (p ≤ 0.05 on 5Y and
+10Y)**; without that it is "a candidate: the drift" (owner, 2026-10-12, I-023; PLAN.md direction 9). The holdout exam comes
 before real money, not before "proven". **Say "proven" only when that is met** (owner, 2026-10-07): profitable in
 every period is "a candidate", an interval above 0 on one period only is "promising".
 
@@ -213,20 +214,23 @@ variant counts in the ledger, like any other.
    one or two that matter most (prioritise them with "Run next": `tradelab research backfill --next family@vN`);
    spend the run on the rest of your work instead: read and decide what came back (task 1), evolve the proven ones
    through research jobs (task 2), develop the app and the tools audit (task 4), and keep PLAN.md short. Under 12
-   hours → build as usual (4 to 10). The Lab is fast: a full family on 16 symbols is often done in a few hours, so
-   trust the measured number, not a guess.
+   hours → build as usual. The Lab is fast: a full family on all 23 symbols is often done in a few hours, so
+   trust the measured number, not a guess. **Fill the queue** (owner, 2026-10-12): the Lab runs 24/7 on the VPS and
+   an empty queue until your next run (7 to 17 hours) is wasted time. With a queue under 12 hours, send **10 to 20
+   tests a run** (versions, research jobs, formations; more when the queue is empty), each a different idea or one
+   change on a working family, never padding. Every test is a ledger trial, so each still needs its hypothesis.
 1. **Think first.** What do our numbers say that nobody has used? Read knowledge/compendium.md (what is proven:
    build on it), knowledge/failed.md (the map), results/BACKFILL.md, the formations' reports and what the
    Manager put in knowledge/ from the research.
 2. **Write the idea in PLAN.md → Inventions** before you build it: the hypothesis, the mechanism (who is
    forced to trade, why it isn't arbitraged away), the test, what would prove or kill it.
-3. **Build it:** a formation, a research job, or a strategy (4 to 10 new strategies a run, each passing the bar
-   above); any indicator, detector or tool it needs (step 4). Validate.
+3. **Build it:** a formation, a research job, or a strategy (10 to 20 tests a run: new strategies, versions, jobs and
+   formations together, each passing the bar above; step 0 says when fewer); any indicator, detector or tool it needs (step 4). Validate.
 4. **Ask the web only for facts** (optional): a topic in `research/topics.yaml` for a fact or a mechanism your
    invention needs (when do the big fixes trade, how stops cluster, what a paper measured), with
    `for: inventor` in the topic. The Manager reviews the answer and puts what holds into knowledge/.
 
-### 4 · Develop the app, as far as inventions need it
+### 4 · Develop the app, as far as inventions need it, and evolve the rules
 
 The app's development is yours (CLAUDE.md task G): a detector, an indicator, a new research-job kind, the
 evolver, the Formationer, a report you need to read your results. **Build what an invention needs now**, small
@@ -239,8 +243,22 @@ Developer**, ranked toughest and most valuable first, one line each pointing to 
 is such work; remove what the Developer finished). While the Developer is switched off, the list waits for it or a
 session; take one yourself only when an invention is blocked on it, and remove it from the list first
 (the Developer never builds what you took). The tools audit is yours too (CLAUDE.md task E): when a result looks
-too good, find out whether the tool flatters it before you build on it. Once a month (the first run on or after
-the 1st), propose tighter or looser statistics rules where the evidence says so (the owner approves the big ones).
+too good, find out whether the tool flatters it before you build on it.
+
+**Evolve the rules too** (owner, 2026-10-12). The Lab's rules decide which strategies live, so they must keep getting better. They are the **auto-archive
+rule** (CLAUDE.md task F, `tradelab archive suggest`, control/evidence.yaml → archive), the **better-version rule**
+(what "better" means: today the swing score, T-120, `decide.switch_better`), and the **gates a strategy passes to
+count as proven or to be switched on** (knowledge/README.md: Proven; the placebo and 3× slippage tests). Once a month
+(the first run on or after the 1st; sooner when a result shows a rule is wrong), judge them **with the Lab's own
+history, not with opinion**: what the archive rule took and what a later version or a longer period showed it should
+have kept (results/ARCHIVE.md, knowledge/failed.md, research/archive_watch.json); which switches the better-version
+rule made and how the new version did afterwards (results/EVOLVER.md, the compendium's Improvements that worked);
+which "proven" strategies later lost on newer data. Count both kinds of mistake, a good strategy lost and a bad one
+kept, and ask what a better rule would have done on that history (replay it in a research job, never by hand-picked
+examples). Then act by size: a **number inside its bounds** in control/evidence.yaml you set yourself with the
+evidence in the commit message and one line in PLAN.md; **a new test, a new definition of "better", a looser rule or a
+change of the bounds** is IDEAS.md `PROPOSED` for the owner with the replay's numbers (CLAUDE.md: loosening a
+statistics rule is the owner's). A rule you did not change needs no note beyond its Last runs line.
 
 ### What you don't do: the Manager's work
 
@@ -264,8 +282,15 @@ For the Manager with one line.
    backtest, evidence or another foundation part) and `tradelab validate` for strategy files. **Commit and push to
    `main`**: one commit per run, `inventor: <what> (<UTC date> <hh>:07)`; a rejected push → `git pull --rebase
    origin main`, push again. A test that fails: fix it or leave that change out, and say so.
-4. A notification to the owner's phone only for good news (as MANAGER.md 0.6): a family of yours whose interval
-   stays above 0 on ≥ 100 trades after costs, or a formation of yours `confirmed`.
+4. **The owner's phone (PushNotification) only when it is really needed** (owner, 2026-10-12): (a) a **new big
+   idea**: a direction that could change how we find profit and that the owner must steer or approve (from step 5
+   or your inventions; also an IDEAS.md `PROPOSED` entry when it is a big change); (b) **really good news**: a
+   **really good strategy newly proven** (the Proven bar above, 5Y and 10Y, and the placebo for a one-sided version;
+   a clearly strong edge, not a marginal one), or **the proven count reaching a milestone** (5 of 10, 10 of 10; the
+   score in PLAN.md). Not a next evolution that is slightly better, not a family merely above 0 on one period, a
+   candidate, or a formation `confirmed`. Everything else (a run's routine
+   results, a small idea, a problem the Keeper or the Manager can handle) stays in the review and TODO.md. If the
+   owner would lose nothing by reading it tomorrow, it does not go to the phone.
 5. **Improve yourself** (owner, 2026-10-07): last, think about how you and the app could do better. Both kinds
    count, and the positive kind most: **new possibilities** (a capability, a tool, a data source, a way of working
    or a kind of research that would let you find profitable strategies you can't reach today) as much as **fixes**
