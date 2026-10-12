@@ -1,0 +1,68 @@
+# Harvested from explore-20261012-0204#3 by the free research agents (2026-10-12); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: xtiusd_monday_short
+  version: 1
+  name: Crude oil short Monday open, flat Tuesday open
+  author: webharvester
+  created: '2026-10-12'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XTIUSD / WTI. Short crude at the Monday session open and cover at the Tuesday open. Published
+    with exact rules in 2016 (Globex session) and tracked ~10 years out of sample; the compilers report the day-of-week portfolio
+    at new all-time highs. Source: Build Alpha (Bergstrom), "A Strategy For Each Day of the Week". File: this file.
+
+    '
+  tags:
+  - seasonality
+  - day-of-week
+  - oil
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261012-0204#3
+market:
+  symbols:
+  - XTIUSD
+  timeframes:
+  - H4
+  context_timeframes: []
+session:
+  timezone: UTC
+  days:
+  - mon
+  entry_windows:
+  - - 00:00
+    - 00:00
+  flatten:
+    before_weekend: false
+  max_hold: 24h
+params:
+  sl_atr: 4.0
+  tp_atr: 3.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+filters: []
+open:
+  short:
+    trigger: time_is("00:00")
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    atr: $tp_atr
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+    tp_atr:
+      role: exit
+risk:
+  size: default

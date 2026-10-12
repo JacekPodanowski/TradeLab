@@ -1,0 +1,77 @@
+# Harvested from explore-20261012-0153#4 by the free research agents (2026-10-12); imported untested (T-64).
+formation: '1'
+id: xauusd_pivot_london_pullback
+name: Gold London-open classic-pivot pullback
+kind: reversal
+source:
+  type: practitioner
+  ref: 'PipLedger FX, ''XAUUSD Intraday Strategy: Pivot Point Rules & Pine Script'''
+  link: https://pipledgerfx.com/xauusd-intraday-strategy
+  summary: 'London-open bias from the daily classic pivot: above P, longs only; the first 15-minute candle that pulls back
+    to P and closes back above it aims for R1.
+
+    '
+  harvest: explore-20261012-0153#4
+description: 'Daily classic pivots: P=(H+L+C)/3, R1=2P-low, S1=2P-high. At the London open, if the session opens above P the
+  day''s bias is long and a pullback that reclaims P is expected to run to R1; mirrored below P. (Only the directional pullback
+  claim is tested here; the source''s R1 target is level-based and is approximated by the formation''s move_atr target.)
+
+  '
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - M15
+session:
+  timezone: Europe/London
+  windows:
+  - - 08:00
+    - '16:00'
+params:
+  touch_atr: 0.1
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  pd:
+    fn: prev_day
+  sr:
+    fn: session_range
+    start: 08:00
+    end: '16:00'
+detect:
+  long: 'sr.open > (pd.high + pd.low + pd.close) / 3 and cross_above(close, (pd.high + pd.low + pd.close) / 3) and low <=
+    (pd.high + pd.low + pd.close) / 3 + $touch_atr * atr
+
+    '
+  short: 'sr.open < (pd.high + pd.low + pd.close) / 3 and cross_below(close, (pd.high + pd.low + pd.close) / 3) and high >=
+    (pd.high + pd.low + pd.close) / 3 - $touch_atr * atr
+
+    '
+claim:
+  horizon_bars: 24
+  direction: with
+  move_atr: 1.0
+status: rejected
+results:
+  tested: '2026-10-12'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 950
+  excess_r: 0.013
+  ci: [-0.041, 0.066]
+  p: 0.69825
+  q: 0.9498
+  hit: 0.505
+  baseline_hit: 0.498
+  backtest:
+    trades: 1569
+    e_r: -0.156
+    ci: [-0.197, -0.116]
+    pf: 0.72
+    total_r: -244.9
+    cost_atr: 0.19
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.01 R, 90% CI top +0.07 < 0.1; as a trade -0.16R after costs on 1569'
+  report: results/formations/xauusd_pivot_london_pullback.md

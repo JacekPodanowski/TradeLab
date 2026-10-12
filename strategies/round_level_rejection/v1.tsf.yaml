@@ -1,0 +1,99 @@
+# Harvested from explore-20261012-0153#2 by the free research agents (2026-10-12); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: round_level_rejection
+  version: 1
+  name: Round-level pin-bar rejection
+  author: webharvester
+  created: '2026-10-12'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: EURUSD, GBPUSD. Pure price action, no indicators: a candle wicks through a round ".00/.50"
+    figure and closes back on the original side (a pin-bar rejection of the figure). Enter at the close of the rejecting bar,
+    stop 1 ATR, target 1.5R. Source: algobot.live "Round Level Rejection Reversal" EA (defaults: grid step 50 pips, close
+    within 10 pips of the figure, rejecting wick >= 50% of the bar range). The source''s structural stop (beyond the rejecting
+    wick) is replaced by an ATR stop because the engine''s stop is symmetric across sides; the target stays the source''s
+    1.5 x risk.
+
+    '
+  tags:
+  - reversal
+  - price_action
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261012-0153#2
+market:
+  symbols:
+  - EURUSD
+  - GBPUSD
+  timeframes:
+  - M5
+  - M15
+  - M30
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: true
+  max_hold: 24h
+params:
+  step: 0.005
+  touch: 0.001
+  wick: 0.5
+  stop_atr: 1.0
+  reward: 1.5
+indicators:
+  atr:
+    fn: atr
+    length: 14
+open:
+  long:
+    trigger: 'high > low and abs(close - round(close / $step) * $step) < $touch and low <= round(close / $step) * $step and
+      close > round(close / $step) * $step and (min(open, close) - low) >= $wick * (high - low)
+
+      '
+    order:
+      type: market
+  short:
+    trigger: 'high > low and abs(close - round(close / $step) * $step) < $touch and high >= round(close / $step) * $step and
+      close < round(close / $step) * $step and (high - max(open, close)) >= $wick * (high - low)
+
+      '
+    order:
+      type: market
+  one_position: true
+close:
+  stop_loss:
+    atr: $stop_atr
+  take_profit:
+    r: $reward
+evolution:
+  tune:
+    step:
+      role: entry
+    touch:
+      role: filter
+    wick:
+      role: filter
+      min: 0.3
+      max: 0.7
+      step: 0.05
+    stop_atr:
+      role: stop
+    reward:
+      role: exit
+      min: 1.0
+      max: 2.5
+      step: 0.25
+risk:
+  size: default

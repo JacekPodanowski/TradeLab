@@ -1,0 +1,64 @@
+# Harvested from explore-20261012-0153#5 by the free research agents (2026-10-12); imported untested (T-64).
+formation: '1'
+id: xauusd_rsi_momentum
+name: Gold RSI(14) high-band momentum continuation
+kind: continuation
+source:
+  type: paper
+  ref: Tech Kick, 'Does RSI work on gold?' (measured study, 2014-2026, CC BY 4.0)
+  link: https://techkick.me/blog/does-rsi-work-gold
+  summary: 'Every 10-point RSI(14) band mapped over 12 years of XAUUSD. RSI 80-90 preceded a +0.174% one-day excess return
+    and 70-80 +0.061% (both momentum, both clearing the spread); 7 of the 10 surviving bands point to momentum, not the textbook
+    overbought reversal.
+
+    '
+  harvest: explore-20261012-0153#5
+description: 'RSI(14) rises into the high band. The measured claim is that forward returns are positive (momentum/continuation),
+  the opposite of the textbook overbought-reversal reading.
+
+  '
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - H1
+session:
+  timezone: UTC
+  windows:
+  - - 00:00
+    - '23:59'
+params:
+  rsi_hi: 70
+indicators:
+  rsi:
+    fn: rsi
+    length: 14
+detect:
+  long: cross_above(rsi, $rsi_hi)
+claim:
+  horizon_bars: 24
+  direction: with
+  move_atr: 1.0
+status: needs_more_data
+results:
+  tested: '2026-10-12'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 583
+  excess_r: 0.075
+  ci: [0.007, 0.143]
+  p: 0.06951
+  q: 0.3032
+  hit: 0.549
+  baseline_hit: 0.512
+  backtest:
+    trades: 1009
+    e_r: -0.033
+    ci: [-0.084, 0.017]
+    pf: 0.93
+    total_r: -33.4
+    cost_atr: 0.092
+    bracket: not needed
+    screen: true
+  why: 'inconclusive: excess +0.08 R, q 0.303; as a trade -0.03R after costs on 1009'
+  report: results/formations/xauusd_rsi_momentum.md

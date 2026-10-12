@@ -1,0 +1,78 @@
+# Harvested from explore-20261012-0204#1 by the free research agents (2026-10-12); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: btc_cme_close_reversal
+  version: 1
+  name: BTC late-day reversal into the CME close
+  author: webharvester
+  created: '2026-10-12'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: BTCUSD. Shen, Urquhart & Wang (2022) show BTC''s return is anti-persistent across the
+    last two half-hours of the CME trading day: the second-to-last half-hour (16:00-16:30 ET) return predicts the last half-hour
+    (16:30-17:00 ET) with the opposite sign. A timing strategy on that one signal earned ~17%/yr net of none of the costs,
+    versus 6.5% always-long. We test the expressible half: enter at 16:30 ET against the prior half-hour move, flat at 17:00
+    ET. Sources: Shen, Urquhart & Wang (2022), "Bitcoin intraday time-series momentum," Financial Review 57(2):319-344, doi:10.1111/fire.12290.
+    File: strategies/btc_cme_close_reversal/v1.tsf.yaml
+
+    '
+  tags:
+  - intraday
+  - reversal
+  - cme-close
+  - bitcoin
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261012-0204#1
+market:
+  symbols:
+  - BTCUSD
+  timeframes:
+  - M1
+  context_timeframes: []
+session:
+  timezone: America/New_York
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - '16:30'
+    - '16:30'
+  flatten:
+    before_weekend: true
+params:
+  sl_atr: 3.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  slh:
+    fn: roc
+    length: 30
+filters: []
+open:
+  long:
+    trigger: slh < 0
+    order:
+      type: market
+  short:
+    trigger: slh > 0
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  time_exit_bars: 30
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+risk:
+  size: default

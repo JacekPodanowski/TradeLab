@@ -1,0 +1,61 @@
+# Written by the Lab from formation xauusd_rsi_momentum (more_data, 2026-10-12); it is not edited: a change is a v2.
+# The formation's report: results/formations/xauusd_rsi_momentum.md
+tsf: '1.1'
+meta:
+  id: xauusd_rsi_momentum_f
+  version: 1
+  name: Gold RSI(14) high-band momentum continuation (as a strategy)
+  author: lab
+  created: '2026-10-12'
+  scope: {type: general}
+  description: '[GENERAL] Works on: XAUUSD.
+
+    From formation xauusd_rsi_momentum, the Lab''s recipe for a formation whose interval is above 0 but not yet
+    confirmed (formations/to_strategy.py).'
+  tags: [formation, continuation]
+  lineage:
+    parent: null
+    origin: formation
+    changes: []
+    evidence:
+      formation: xauusd_rsi_momentum
+      verdict: more_data
+      why: 'inconclusive: excess +0.08 R, q 0.303; as a trade -0.03R after costs on 1009'
+      event_study:
+        events: 583
+        excess_r: 0.075
+        ci: [0.007, 0.143]
+        q: 0.3032
+      mini_backtest:
+        trades: 1009
+        e_r: -0.033
+        ci: [-0.084, 0.017]
+      report: results/formations/xauusd_rsi_momentum.md
+  source: formation xauusd_rsi_momentum
+market:
+  symbols: [XAUUSD]
+  timeframes: [H1]
+session:
+  timezone: UTC
+  entry_windows:
+  - ['00:00', '23:59']
+  max_hold_bars: 24
+params: {rsi_hi: 70, sl_atr: 1.0, tp_atr: 1.0}
+indicators:
+  rsi: {fn: rsi, length: 14}
+  atr: {fn: atr, length: 14}
+open:
+  long:
+    trigger: cross_above(rsi, $rsi_hi)
+    order: {type: market}
+  one_position: true
+close:
+  stop_loss: {atr: $sl_atr}
+  take_profit: {atr: $tp_atr}
+  time_exit_bars: 24
+risk: {size: default}
+evolution:
+  tune:
+    sl_atr: {min: 0.5, max: 1.5, step: 0.25}
+    tp_atr: {min: 0.5, max: 1.5, step: 0.25}
+  objective: expectancy_r

@@ -37,6 +37,11 @@ families:
   volatility_regime_momentum: {enabled: false}   # harvested gold-regime-filters-d1-published#1 2026-10-11
   xauusd_d1_regime_pullback: {enabled: false}   # harvested gold-regime-filters-d1-published#2 2026-10-11
   disc_nas100_h1_252699_up06_f: {enabled: false}   # from formation disc_nas100_h1_252699_up06 2026-10-12
+  round_level_rejection: {enabled: false}   # harvested explore-20261012-0153#2 2026-10-12
+  xauusd_rsi_momentum_f: {enabled: false}   # from formation xauusd_rsi_momentum 2026-10-12
+  btc_cme_close_reversal: {enabled: false}   # harvested explore-20261012-0204#1 2026-10-12
+  xauusd_friday_long: {enabled: false}   # harvested explore-20261012-0204#2 2026-10-12
+  xtiusd_monday_short: {enabled: false}   # harvested explore-20261012-0204#3 2026-10-12
 
 # Example of later entries written by the Manager:
 #  london_breakout: {enabled: true, pin: [v3], prune: [v2, v5], note: "v3 best E after costs"}
