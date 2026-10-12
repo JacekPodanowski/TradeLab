@@ -378,7 +378,7 @@ class EvolverPlanner(Planner):
         return ended or got[0]
 
 
-# ---------------- knowledge: research jobs, the calibrator, the bar check ----------------
+# ---------------- knowledge: research jobs, the calibrator, the bar check, the baselines ----------------
 class KnowledgePlanner(Planner):
     lane = "knowledge"
 
@@ -405,7 +405,7 @@ class KnowledgePlanner(Planner):
         return syms
 
     def refresh(self, now: datetime) -> None:
-        from . import datacheck, jobs
+        from . import baselines, datacheck, jobs
         from ..evidence import calibrate
         tasks, weights = [], []
         if calibrate.due(self.root, self.data, now):     # weekly, short: first, so job runs never starve them
@@ -414,6 +414,9 @@ class KnowledgePlanner(Planner):
         if datacheck.ready(self.data, now):
             tasks.append(Task(self.lane, "datacheck", "bar data check (weekly)", datacheck.step, (self.root, self.data),
                               kind="datacheck", exclusive=True))
+        if baselines.ready(self.data, now):           # weekly: hold and long-only trend rules per symbol (direction 9)
+            tasks.append(Task(self.lane, "baselines", "long-term baselines (weekly)", baselines.step,
+                              (self.root, self.data), kind="baselines", exclusive=True, weight=3.0))
         tasks += self._discover(now)
         pending = jobs.pending(self.root, self.data)
         self.waiting_jobs = len(pending)
@@ -439,7 +442,7 @@ class KnowledgePlanner(Planner):
                                       meta={"job": job.id, "run": r, "ckey": f"{job.hash}|{r.key}"}))
         self.tasks = [t for t in tasks if t.key not in self.inflight][:SHOWN]
         self.count([1.0] * sum(t.kind != "jobs" and t.key not in self.inflight for t in tasks) + weights)
-        self.why_idle = None if self.tasks else "every research job is answered; the calibrator and the bar check aren't due"
+        self.why_idle = None if self.tasks else "every research job is answered; the calibrator, the bar check and the baselines aren't due"
 
     def _discover(self, now: datetime) -> list[Task]:
         """The formation-discovery scans due (control/discover.yaml; formations/discover.py): one task each, alone in

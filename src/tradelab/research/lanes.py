@@ -7,7 +7,8 @@ PC stays usable). The work comes in four lanes, each with its own queue (researc
     formations  the Formationer: one formation test after another
     evolver     the evolver's searches for better versions
     knowledge   tests of what we know and of our tools: research jobs (filters, placebos, cost stress, sweeps),
-                the weekly evidence calibrator, the bar data check and the formation-discovery scans
+                the weekly evidence calibrator, the bar data check, the formation-discovery scans and the long-term
+                baselines (research/baselines.py)
 
 Core n (1-4) belongs to the n-th lane; the scheduler (research/scheduler.py) gives a free core its own lane's next
 task, and another lane's only when its own queue is empty. Cores past 4 belong to no lane.
@@ -21,7 +22,7 @@ LANES: dict[str, tuple[str, ...]] = {          # lane -> the kinds of task it ru
     "backtests": ("backfill",),
     "formations": ("formations",),
     "evolver": ("evolver",),
-    "knowledge": ("jobs", "calibrate", "datacheck", "discover"),
+    "knowledge": ("jobs", "calibrate", "datacheck", "discover", "baselines"),
 }
 DEFAULTS = {"cores": 6}
 

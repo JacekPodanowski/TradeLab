@@ -45,6 +45,9 @@ results/
 │                         `manager:` / `inventor:` commit (PLAN.md → Last runs as the fallback), the decisions left for it, one card
 │                         per inbox file; ≤ 80 lines, each names the report to open; a source not built yet says so (T-70)
 ├── DATA.md               the research worker, weekly: suspect M1 bars per symbol (broken, wick spikes, jumps)
+├── BASELINES.md          the research worker, weekly (research/baselines.py; PLAN.md direction 9): per active symbol, buy and
+│                         hold and two long-only trend rules (above the 200-day average; up over 12 months) on 3Y/5Y/10Y after
+│                         costs and swaps: total % · swing score · worst drawdown in days of swing; the long-only yardstick
 ├── SENTIMENT.md          the research worker, daily from 05:00 Polish time (research/sentiment.py): CNN's Fear & Greed today,
 │                         its seven indicators' scores, the crypto Fear & Greed; for the Researcher (RESEARCHER.md)
 ├── families/
@@ -56,6 +59,7 @@ results/
 │   ├── variants.csv
 │   ├── backtests.csv
 │   ├── findings.csv
+│   ├── baselines.csv     one row per symbol × rule × period: BASELINES.md's figures plus entries, exposure, costs, swaps, worst 12 months
 │   ├── sentiment.csv     one row a day: CNN's Fear & Greed (since 2021) and its indicators' raw values, the crypto index (since 2018)
 │   └── invert.csv        every version the invert screen judged (written every run)
 └── history/

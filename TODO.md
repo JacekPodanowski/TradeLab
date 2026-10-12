@@ -65,6 +65,13 @@ Read the results on `main` (`git pull`): the VPS Lab publishes them every 15 min
 #### Re-run the backfill cells that lack the swing score (T-135)
 Sonnet. Medium. **Blocked by:** nothing. Cells finished before T-119 (`a629805`, 2026-10-12 01:41 Polish time) have no `score`, `sd_day` or `days` in their summary, and nothing re-queues them: `Backfill.old_costs` / `status` (research/backfill.py) mark a done cell `stale` only when its `costs_v` is older. The engine itself is unchanged (no fill, exit or cost rule moved since costs v3), so a re-run gives the same trades; it only adds the score data that `switch_better`, T-126's sizing and T-132's review need. Do: (1) count the done cells without `score` per period (state.json on the VPS via `tradelab ops ask pytest`-style check, or `results/data/backtests.csv` rows with an empty `score`) and write the count in the History line; (2) make a done cell without `score` count as `stale` in `status` (a small `score_missing(e)` beside `old_costs`, same `rerun_old_costs` switch), so the existing rerun order picks it up; (3) order: families that are enabled or pinned first, then the rest, and 10Y and 5Y before 1Y (what the score rule and the sizing read), never the holdout; (4) a test with a done cell with and without `score`. Passing: tests of backfill pass, `rerun_left` counts the old cells, and after the deploy (`tradelab ops ask deployed commit=<sha> --wait`) results/BACKFILL.md shows the rerun running. Then write a Haiku task: once `rerun_left` is 0, count the empty `score` cells in backtests.csv (passing: only unfinished ones left) and unblock T-132 and T-126. **Files:** src/tradelab/research/backfill.py, tests/unit/test_backfill.py. **Docs:** docs/RESEARCH.md (one line). **⚠ Careful:** the rerun competes with the climb for cores; keep it behind the evolver as `evolver_waits` does.
 
+#### Check the first long-term baselines table on the Lab (T-139)
+Haiku. Small. **When:** once the baselines commit is on the Lab (it writes the table within ~15 minutes of picking it up). Do: open
+results/BASELINES.md on `main` (`git pull`). Passing: it exists, its 10Y table has a figure (not `–`) in the `hold` column for
+XAUUSD, NAS100, EURUSD and GER40, and results/data/baselines.csv has one row per symbol × rule × period. Not there after a day:
+`tradelab ops ask logs service=research lines=300 --wait` and look for `baselines`; a traceback → a task for Opus 1 with the
+lines. Done → one History line with XAUUSD's and GER40's 10Y hold score (for the Inventor's direction 9 part 2).
+
 ### Opus 1
 
 `You are Opus 1: do every task assigned to you in TODO.md, following CLAUDE.md.`
@@ -128,6 +135,7 @@ The Inventor's (PLAN.md direction 8 part 4), or an Opus session. Small. **Blocke
 
 ## History
 
+2026-10-12 · Direction 9 part 1, the long-term baselines · MEDIUM · DONE (Developer) · research/baselines.py, weekly in the knowledge lane: buy and hold, long above the 200-day average and long while up over 12 months, per active symbol on 3Y/5Y/10Y after costs and swaps (one unit, D1, decided on a close and filled at the next open, never past the holdout) → results/BASELINES.md (total %, swing score, drawdown in days of swing, swaps, worst 12 months) and results/data/baselines.csv; check T-139.
 2026-10-12 · Flag a stop or target at a fixed price level · SMALL · DONE (Inventor) · validate warns W_PRICE_CONSTANT on a `price:` that is a number or a param holding one (the engine reads it as a level, not a distance: ger40_four_ema_long v1 ran 2,910 trades of +0.00R); the intake and the draft check refuse it; v2 tests the source's 350-point stop.
 2026-10-12 · Log Pepperstone EU and IC Markets spreads for two weeks (T-136) · MEDIUM · DONE (the code; the run waits for the owner) · `tradelab spreads log`: both brokers' spot streams sampled every minute, swaps daily, read only, its own token pair (the Trader's refused); hourly results/brokers/spreads.csv by New York hour and SPREADS.md against config/costs.yaml; 10 tests on the fake server; the VPS service is IDEAS I-025 PROPOSED; next T-137, T-138
 

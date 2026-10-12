@@ -74,7 +74,7 @@ class Task:
     title: str                 # what the panel shows
     fn: Callable               # a module-level function (pickled by reference): fn(*args) -> a picklable result
     args: tuple = ()
-    kind: str = ""             # backfill | jobs | evolver | formations | calibrate | datacheck | discover
+    kind: str = ""             # backfill | jobs | evolver | formations | calibrate | datacheck | discover | baselines
     exclusive: bool = False    # runs alone in its lane
     spare: bool = False        # free-time work: taken only when no lane has a task that isn't spare
     weight: float = 1.0        # its work, in years of data for a backtest (the finish estimate)

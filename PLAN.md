@@ -33,6 +33,10 @@ Every improvement that worked is in knowledge/worked.md → Improvements that wo
 
 ## Last runs
 
+- Developer (Opus 5.5) · 2026-10-12 13:50 UTC · Direction 9 part 1, the long-term baselines: done · research/baselines.py in the
+  knowledge lane (weekly, and when the periods move): hold, `sma200`, `mom12` per active symbol on 3Y/5Y/10Y after costs and swaps
+  → results/BASELINES.md, results/data/baselines.csv; 18 tests (costs, swaps and the triple night, no lookahead, warm-up,
+  the holdout never read, chunked loads), 10 years of one symbol in 0.6 s · the first table on the Lab: Haiku 1's check task.
 - Inventor (Opus 5.5) · 2026-10-12 13:10 UTC · Lab queue empty · **the significant step: 7 versions and 2 jobs to the Lab, and a
   tool that was wrong fixed (directions 1, 5; task G)**: ger40_h1_dual_ma_long_trend counted proven (3 of 10); its v2 (daily-ATR
   bracket), v3 (out at 10:00), jobs other-indices and timeframes; us_close_trend_long v1 (the rule at the US close);
@@ -62,8 +66,6 @@ Handoffs from the Inventor (a Manager task it saw undone), at most 3 lines each;
 
 The toughest builds, marked by the Inventor (INVENTOR.md task 4), toughest and most valuable first; one line each
 pointing to its task, with why it matters. The Developer (DEVELOPER.md) takes the top one that isn't blocked.
-- (Developer) **Direction 9 part 1, the baselines:** buy-and-hold and a simple long-only trend rule per symbol, 3Y/5Y/10Y
-  after swaps and costs, a table in results/: every long-only candidate (gold, GER40) needs this yardstick.
 - (Developer) **Direction 8 part 4:** the discovery scan on every symbol the Formationer uses, each scan counted.
 
 ## Inventions
@@ -171,7 +173,8 @@ go on top; the owner's (`for: owner`) are saved in TODO.md → For you.
    investments of the decade, do it, don't discard it as "drift". Drift strategies (gold breakouts, buy-and-hold,
    slow long-only trend rules) get their own track, compared with the day-trading ones on one yardstick (swing score
    + worst drawdown, I-024). Parts: (1) baselines: buy-and-hold and simple long-only trend rules per symbol, 3Y/5Y/10Y
-   after swaps and costs, a table in results/; (2) one comparison page: a drift strategy against holding its symbol,
+   after swaps and costs, a table in results/ (**done 2026-10-12**: research/baselines.py, weekly → results/BASELINES.md,
+   results/data/baselines.csv: hold, `sma200`, `mom12`; total %, swing score, drawdown in days of swing, worst 12 months); (2) one comparison page: a drift strategy against holding its symbol,
    a day-trading one against random entries; (3) risks: drift bets fail together when the trend turns, so size
    them as one bet and test the years the trend fell; (4) the verdict for the owner: does a long-term book beat the
    day-trading book per unit of swing, in what share to hold both. Not counted in the 10 proven (I-023) until
@@ -190,6 +193,8 @@ rule gets its test in the same run (CLAUDE.md, Rules of work 11).
 
 ## Done
 
+- 2026-10-12 · Direction 9 part 1, the long-term baselines: results/BASELINES.md (hold and two long-only trend rules per
+  symbol on 3Y/5Y/10Y after costs and swaps, on the swing score), weekly in the knowledge lane.
 - 2026-10-11 · `close:` keys the engine never read are refused by validate (E_SCHEMA) and renamed by the intake: 12
   strategies had run without a break-even, an exit or a target they wrote.
 - 2026-10-12 · The meta-label filter (T-79): job metalabel-winners says no help on either winner; part 2 dropped.
