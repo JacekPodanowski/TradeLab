@@ -3,7 +3,7 @@
 Written by the research worker after each evolver step (T-43), from data/evolver/ (docs/EVOLUTION.md). The chains themselves, round by round: results/EVOLUTIONS.md.
 
 - **waits:** no
-- **climbing:** nothing
+- **climbing:** C-0197 ger40_four_ema_long@v2, stage variants, e0, round 2, since 2026-10-12T12:50, 95 backtests (2 from backfill cells), 12 queued
 
 ## Last search per family
 
@@ -27,7 +27,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 | ema_pullback>XTIUSD | ema_pullback@v1>XTIUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T17:24 | refused | 0.15 | 51 | 0 | no finding: best +fresh_trend: d +0.04R < 0.10 p=0.0848 (148 tried in the family) |
 | fx_ema_cross_daily_trend | fx_ema_cross_daily_trend@v1 · costs_v3 · climb2 | 2026-10-11T19:31 | nothing | 0.00 | 20 | 0 | no evolution: no step better on train, at full and half steps |
 | ger40_four_ema_long | ger40_four_ema_long@v1 · costs_v3 · climb2 | 2026-10-12T11:36 | nothing | 0.09 | 107 | 2 | no evolution: no step better on train, at full and half steps |
-| ger40_h1_dual_ma_long_trend | ger40_h1_dual_ma_long_trend@v1 · costs_v3 · climb2 | 2026-10-11T23:53 | nothing | 0.02 | 42 | 0 | no evolution: no step better on train, at full and half steps |
+| ger40_h1_dual_ma_long_trend | ger40_h1_dual_ma_long_trend@v3 · costs_v3 · climb2 | 2026-10-12T12:50 | nothing | 0.05 | 52 | 0 | no evolution: no step better on train, at full and half steps |
 | ger40_late_lunch_long | ger40_late_lunch_long@v1 · costs_v3 · climb2 | 2026-10-12T11:31 | nothing | 0.01 | 50 | 1 | no evolution: no step better on train, at full and half steps |
 | ger40_ma_stack_rsi_engulf_long | ger40_ma_stack_rsi_engulf_long@v1 · costs_v3 · climb2 | 2026-10-12T11:38 | nothing | 0.04 | 55 | 0 | no evolution: no step better on train, at full and half steps |
 | ger40_orb | ger40_orb@v1 · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 · tune2 | 2026-10-09T13:14 | refused | 0.00 | 20 | 0 | no finding: best min_bar_atr 0.05→0.15: trades 147 of 533 < 60% (28 tried in the family) |
@@ -92,9 +92,6 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 
 ## Last 30 events
 
-- 2026-10-11T21:44 SEARCH bb_rsi_mean_reversion_h4 variant=bb_rsi_mean_reversion_h4@v2 search=C-0181: climb (10Y +16.6R on 1319): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
-- 2026-10-11T21:45 REFUSED bb_rsi_mean_reversion_h4 variant=bb_rsi_mean_reversion_h4@v2 search=C-0181: no evolution: no step better on train, at full and half steps
-- 2026-10-11T21:45 SEARCH rsi_trend_pullback variant=rsi_trend_pullback@v2 search=C-0182: climb (3Y +72.9R on 1921, 5Y +18.5R on 3057): train 2016-04-01..2023-04-01, check ..2026-04-01, 12 tracks
 - 2026-10-11T21:47 REFUSED rsi_trend_pullback variant=rsi_trend_pullback@v2 search=C-0182: no evolution: no step better on train, at full and half steps
 - 2026-10-11T23:52 SEARCH ger40_h1_dual_ma_long_trend variant=ger40_h1_dual_ma_long_trend@v1 search=C-0183: climb (10Y +102.2R on 950): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
 - 2026-10-11T23:53 REFUSED ger40_h1_dual_ma_long_trend variant=ger40_h1_dual_ma_long_trend@v1 search=C-0183: no evolution: no step better on train, at full and half steps
@@ -122,3 +119,6 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 - 2026-10-12T11:51 REFUSED ichimoku_silver_h1 variant=ichimoku_silver_h1@v1 search=C-0194: the base on train: 93 trades < 100
 - 2026-10-12T12:32 SEARCH h_turnaround_tuesday variant=h_turnaround_tuesday@v1 search=C-0195: climb (10Y +23.1R on 350): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
 - 2026-10-12T12:32 REFUSED h_turnaround_tuesday variant=h_turnaround_tuesday@v1 search=C-0195: no evolution: no step better on train, at full and half steps
+- 2026-10-12T12:47 SEARCH ger40_h1_dual_ma_long_trend variant=ger40_h1_dual_ma_long_trend@v3 search=C-0196: climb (10Y +80.6R on 950): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
+- 2026-10-12T12:50 REFUSED ger40_h1_dual_ma_long_trend variant=ger40_h1_dual_ma_long_trend@v3 search=C-0196: no evolution: no step better on train, at full and half steps
+- 2026-10-12T12:50 SEARCH ger40_four_ema_long variant=ger40_four_ema_long@v2 search=C-0197: climb (10Y +24.3R on 2910): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks

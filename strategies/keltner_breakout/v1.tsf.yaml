@@ -1,0 +1,96 @@
+# Harvested from explore-20261012-1233#1 by the free research agents (2026-10-12); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: keltner_breakout
+  version: 1
+  name: Keltner Channel Breakout with Midline Exit
+  author: webharvester
+  created: '2026-10-12'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: BTCUSD, XAUUSD, NAS100, XTIUSD, GER40. Long-only volatility breakout: go long when the
+    close crosses above the upper Keltner band (an EMA mid plus an ATR-scaled corridor); exit when the close crosses back
+    below the EMA mid-line. Sources: tradingstrategies.work "Keltner Channel Breakout" (EMA 20, ATR 10, mult 2.0, mid-line
+    exit); PyQuantLab (Backtrader, EMA/ATR channel, EMA-midline exit); CoinQuant BTCUSD 4H long-only variant (adds an ATR-contraction
+    filter).
+
+    '
+  tags:
+  - trend
+  - breakout
+  - volatility
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261012-1233#1
+market:
+  symbols:
+  - BTCUSD
+  - XAUUSD
+  - NAS100
+  - XTIUSD
+  - GER40
+  timeframes:
+  - H1
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: true
+  max_hold: 168h
+params:
+  kc_len: 20
+  kc_mult: 2.0
+  sl_atr: 2.5
+indicators:
+  kc:
+    fn: keltner
+    length: $kc_len
+    mult: $kc_mult
+  atr:
+    fn: atr
+    length: 14
+filters: []
+open:
+  long:
+    trigger: cross_above(close, kc.upper)
+    order:
+      type: market
+  max_per_day: 2
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit_when: cross_below(close, kc.mid)
+evolution:
+  tune:
+    kc_len:
+      role: entry
+      choices:
+      - 10
+      - 20
+      - 50
+    kc_mult:
+      role: entry
+      min: 1.5
+      max: 3.0
+      step: 0.5
+    sl_atr:
+      role: stop
+      min: 1.5
+      max: 4.0
+      step: 0.5
+risk:
+  size: default

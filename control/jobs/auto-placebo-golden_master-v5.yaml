@@ -1,0 +1,12 @@
+# Written by the Lab (research/candidates.py; owner, 2026-10-06): golden_master@v5 is profitable in every
+# backfill period (results/BACKFILL.md), a candidate for a good strategy, so it is tested at once.
+job: placebo
+question: Does golden_master@v5's direction beat a random direction at the same moments
+  and distances?
+strategies:
+- golden_master@v5
+periods:
+- 5Y
+- 10Y
+draws: 2000
+timing: true

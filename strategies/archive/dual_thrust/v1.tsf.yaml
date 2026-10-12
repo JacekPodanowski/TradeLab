@@ -1,0 +1,99 @@
+# Harvested from explore-20261012-1233#2 by the free research agents (2026-10-12); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: dual_thrust
+  version: 1
+  name: Dual Thrust Day Breakout (long side)
+  author: webharvester
+  created: '2026-10-12'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: NAS100, US500, GER40, XAUUSD, XTIUSD, EURUSD, GBPUSD. Dual Thrust (Michael Chalek). At
+    the day''s open: BuyLine = open + k1 * range and SellLine = open - k2 * range, with range = max(prev-day high - prev-day
+    close, prev-day close - prev-day low). Long-only version: go long when the close crosses above BuyLine, exit when the
+    close crosses back below SellLine (the classic reversal level), otherwise flat by end of day. Sources: QuantConnect Dual
+    Thrust tutorial (N=4, k1=k2=0.5, SPY 2004-2017 Sharpe -0.17); je-suis-tm/quant-trading Dual Thrust; WquGuru (N=1 form,
+    k=0.7); FMZ (k1=0.67, k2=0.62).
+
+    '
+  tags:
+  - breakout
+  - intraday
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261012-1233#2
+market:
+  symbols:
+  - NAS100
+  - US500
+  - GER40
+  - XAUUSD
+  - XTIUSD
+  - EURUSD
+  - GBPUSD
+  timeframes:
+  - M15
+  - H1
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: true
+  max_hold: 10h
+params:
+  k1: 0.5
+  k2: 0.5
+  sl_atr: 2.0
+indicators:
+  pd:
+    fn: prev_day
+  sr:
+    fn: session_range
+    start: 00:00
+    end: '23:00'
+  atr:
+    fn: atr
+    length: 14
+filters: []
+open:
+  long:
+    trigger: close > sr.open + $k1 * max(pd.high - pd.close, pd.close - pd.low)
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit_when: cross_below(close, sr.open - $k2 * max(pd.high - pd.close, pd.close - pd.low))
+evolution:
+  tune:
+    k1:
+      role: entry
+      min: 0.2
+      max: 0.9
+      step: 0.1
+    k2:
+      role: entry
+      min: 0.2
+      max: 0.9
+      step: 0.1
+    sl_atr:
+      role: stop
+      min: 1.5
+      max: 3.0
+      step: 0.5
+risk:
+  size: default

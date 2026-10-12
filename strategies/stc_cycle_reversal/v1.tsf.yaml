@@ -1,0 +1,116 @@
+# Harvested from explore-20261012-1233#3 by the free research agents (2026-10-12); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: stc_cycle_reversal
+  version: 1
+  name: Schaff Trend Cycle Cycle-Bottom Reversal
+  author: webharvester
+  created: '2026-10-12'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: US500, NAS100, GER40, XAUUSD, EURUSD, BTCUSD. Long-only reversal on the Schaff Trend Cycle:
+    go long when the STC crosses back above 25 out of oversold, but only while price is above a 200-period EMA (the trend
+    filter the sources insist on). Exit when the STC crosses above 75. Sources: QuantifiedStrategies (STC rules, QQQ 199 trades,
+    +1.25%/trade, 75% win); Trading Rush (STC + 200-EMA, 100 trades); Be The Puck (STC 10/23/50, 375 tests). Defaults are
+    the original Schaff settings.
+
+    '
+  tags:
+  - trend
+  - reversal
+  - oscillator
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261012-1233#3
+market:
+  symbols:
+  - US500
+  - NAS100
+  - GER40
+  - XAUUSD
+  - EURUSD
+  - BTCUSD
+  timeframes:
+  - H1
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: true
+  max_hold: 240h
+params:
+  stc_cycle: 10
+  stc_fast: 23
+  stc_slow: 50
+  trend_ema: 200
+  sl_atr: 2.0
+indicators:
+  stc:
+    fn: stc
+    length: $stc_cycle
+    fast: $stc_fast
+    slow: $stc_slow
+  ema200:
+    fn: ema
+    length: $trend_ema
+  atr:
+    fn: atr
+    length: 14
+filters:
+- name: uptrend
+  when: close > ema200
+open:
+  long:
+    trigger: cross_above(stc, 25)
+    order:
+      type: market
+  max_per_day: 2
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit_when: cross_above(stc, 75)
+evolution:
+  tune:
+    stc_cycle:
+      role: entry
+      min: 5
+      max: 14
+      step: 1
+    stc_fast:
+      role: entry
+      choices:
+      - 12
+      - 23
+      - 30
+    stc_slow:
+      role: entry
+      choices:
+      - 50
+      - 60
+      - 80
+    trend_ema:
+      role: filter
+      choices:
+      - 100
+      - 200
+    sl_atr:
+      role: stop
+      min: 1.5
+      max: 3.0
+      step: 0.5
+risk:
+  size: default
