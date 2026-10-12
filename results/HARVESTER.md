@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** running `explore-20261012-0104` since 2026-10-12T01:05:07Z
+**Agent:** running `explore-20261012-0121` since 2026-10-12T01:22:10Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -13,11 +13,11 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `trend-exit-and-stop-research-for-breakouts` | result in research/inbox/free/trend-exit-and-stop-research-for-breakouts.md (2026-10-11) · 31 searches of about 10 |
 | `gold-regime-filters-d1-published` | result in research/inbox/free/gold-regime-filters-d1-published.md (2026-10-11) · 27 searches of about 10 |
 | `fx-majors-h4-d1-trend-and-reversal-rules` | result in research/inbox/free/fx-majors-h4-d1-trend-and-reversal-rules.md (2026-10-12) · 25 searches of about 10 |
-| `explore-20261011-2303` | result in research/inbox/free/explore-20261011-2303.md (2026-10-11) · 9 searches of about 15 |
 | `explore-20261012-0009` | result in research/inbox/free/explore-20261012-0009.md (2026-10-12) · 12 searches of about 15 |
 | `explore-20261012-0025` | result in research/inbox/free/explore-20261012-0025.md (2026-10-12) · 16 searches of about 15 |
 | `explore-20261012-0043` | result in research/inbox/free/explore-20261012-0043.md (2026-10-12) · 6 searches of about 15 |
-| `explore-20261012-0104` | running |
+| `explore-20261012-0104` | result in research/inbox/free/explore-20261012-0104.md (2026-10-12) · 16 searches of about 15 |
+| `explore-20261012-0121` | running |
 
 ## Imports
 
@@ -25,6 +25,9 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-10-12 | `formations/xagusd_late_half_hour_momentum.yaml` | explore-20261012-0104#3 | testing |
+| 2026-10-12 | `formations/xauusd_midday_half_hour_momentum.yaml` | explore-20261012-0104#2 | testing |
+| 2026-10-12 | `strategies/h_eu_open_index_long/v1.tsf.yaml` | explore-20261012-0104#1 | testing |
 | 2026-10-12 | `xauusd_overlap_range_break_filtered` |  | archived: rejected; 1,354 events; excess -0.06 R; as a trade -0.23R after costs on 1,731 |
 | 2026-10-12 | `xauusd_london_open_break` | explore-20261012-0043#1 | archived: 3Y -0.094R/tr on 485 (not above +0.02: no edge now), 10Y -106.2R (-0.09R/tr) on  |
 | 2026-10-12 | `strategies/square_it_off/v1.tsf.yaml` | explore-20261012-0025#1 | testing |
@@ -42,6 +45,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-11 | `strategies/xrp_d1_bb_breakout/v1.tsf.yaml` | crypto-eth-sol-xrp-h4-d1-published-rules#1 | testing |
 | 2026-10-11 | `day_night_momentum_reversal` | explore-20261011-2303#1 | invalid: dry run: never fires: true on 0 of 4420 BTCUSD H1 bars in the last year (a condi |
 | 2026-10-11 | `strategies/gold_pullback_window/v1.tsf.yaml` | explore-20261011-2245#1 | testing |
-| 2026-10-11 | `eu_open_index_long` | explore-20261011-2223#1 | archived: 3Y -0.07R/tr ±0.01 on 3090: loses now, the interval is below 0 |
-| 2026-10-11 | `hidden_bull_div_xau_m1` |  | archived: rejected; 125,794 events; excess +0.01 R; as a trade -0.54R after costs on 225,5 |
-| 2026-10-11 | `xauusd_power_of_3` | explore-20261011-2140#2 | archived: 3Y -0.007R/tr on 362 (not above +0.02: no edge now), 10Y -53.8R (-0.05R/tr) on 1 |

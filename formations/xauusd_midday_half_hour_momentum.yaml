@@ -1,0 +1,69 @@
+# Harvested from explore-20261012-0104#2 by the free research agents (2026-10-12); imported untested (T-64).
+formation: '1'
+id: xauusd_midday_half_hour_momentum
+name: Gold - the 11:30-12:00 ET half-hour continues into the close
+kind: continuation
+source:
+  type: paper
+  ref: 'Xu, Bouri, Saeed & Wen (2020), Intraday return predictability: Evidence from commodity ETFs and their related volatility
+    indices, Resources Policy 69:101830'
+  link: https://pmc.ncbi.nlm.nih.gov/articles/PMC7480318/
+  summary: 'For SPDR Gold Shares (GLD) the fifth US-RTH half-hour return (11:30-12:00 ET) positively predicts the last half-hour
+    return (15:30-16:00 ET): beta 0.044, t 3.03, R2 0.49%, OOS R2 +0.26% (Nov 2004-May 2019). The effect is stronger on high-volatility
+    / high-jump days.
+
+    '
+  harvest: explore-20261012-0104#2
+description: 'On the US session half-hour grid, the fifth interval (11:30-12:00 ET) closing up (down) is followed by the final
+  half-hour (15:30-16:00 ET) closing in the same direction that day.
+
+  '
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - M30
+session:
+  timezone: America/New_York
+  windows:
+  - - '11:30'
+    - '12:00'
+params: {}
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  midday:
+    fn: session_range
+    start: '11:30'
+    end: '12:00'
+detect:
+  long: midday.just_completed and midday.close > midday.open
+  short: midday.just_completed and midday.close < midday.open
+claim:
+  horizon: 4h
+  direction: with
+  move_atr: 1.0
+status: rejected
+results:
+  tested: '2026-10-12'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 2574
+  excess_r: -0.004
+  ci: [-0.033, 0.025]
+  p: 0.82511
+  q: 1.0
+  hit: 0.383
+  baseline_hit: 0.368
+  backtest:
+    trades: 2574
+    e_r: -0.113
+    ci: [-0.142, -0.084]
+    pf: 0.76
+    total_r: -291.0
+    cost_atr: 0.116
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.00 R, 90% CI top +0.03 < 0.1; as a trade -0.11R after costs on 2574'
+  report: results/formations/xauusd_midday_half_hour_momentum.md

@@ -1,0 +1,78 @@
+# Harvested from explore-20261012-0104#1 by the free research agents (2026-10-12); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: h_eu_open_index_long
+  version: 1
+  name: EU-open index drift (11:30pm-3:30am ET)
+  author: webharvester
+  created: '2026-10-12'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: US500, NAS100. Bondarenko & Muravyev (JFQA 2022), "Market Return Around the Clock: A Puzzle":
+    on E-mini S&P 500 futures 2004-2018 the entire average market return accrued in the four hours spanning the European open,
+    23:30-03:30 ET (7.6% p.a., Sharpe ~1.67 gross; 3.2% p.a., Sharpe ~0.69 after paying the full bid-ask spread). Go long
+    at ~23:30 ET, hold four hours, exit at 03:30 ET. No stop and no target in the source; a wide ATR stop is added only as
+    a risk guard. Source: https://portal.northernfinanceassociation.org/viewp.php?n=2240010836
+
+    '
+  tags:
+  - time-of-day
+  - drift
+  - index
+  - overnight
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261012-0104#1
+market:
+  symbols:
+  - US500
+  - NAS100
+  timeframes:
+  - M15
+session:
+  timezone: America/New_York
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  entry_windows:
+  - - '23:30'
+    - '23:45'
+  flatten:
+    before_weekend: false
+  max_hold: 6h
+params:
+  sl_atr: 5.0
+  hold_bars: 16
+indicators:
+  atr:
+    fn: atr
+    length: 14
+open:
+  long:
+    trigger: close > 0
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  time_exit_bars: $hold_bars
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+      min: 3.0
+      max: 8.0
+      step: 1.0
+    hold_bars:
+      role: exit
+      min: 12
+      max: 20
+      step: 2
+risk:
+  size: default

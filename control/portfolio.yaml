@@ -38,6 +38,7 @@ families:
   xauusd_d1_regime_pullback: {enabled: false}   # harvested gold-regime-filters-d1-published#2 2026-10-11
   square_it_off: {enabled: false}   # harvested explore-20261012-0025#1 2026-10-12
   disc_nas100_h1_252699_up06_f: {enabled: false}   # from formation disc_nas100_h1_252699_up06 2026-10-12
+  h_eu_open_index_long: {enabled: false}   # harvested explore-20261012-0104#1 2026-10-12
 
 # Example of later entries written by the Manager:
 #  london_breakout: {enabled: true, pin: [v3], prune: [v2, v5], note: "v3 best E after costs"}
