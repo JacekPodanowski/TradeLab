@@ -1,0 +1,59 @@
+# Written by the Formationer (formations/widen.py): lw_vol_breakout on more symbols and timeframes,
+# because its own test was inconclusive on the full 10 years. Tested like any formation.
+formation: '1'
+id: lw_vol_breakout_wide
+name: Larry Williams volatility breakout - day open plus a fraction of yesterday's range (widened)
+kind: breakout
+source: {type: widened, ref: lw_vol_breakout, summary: 'lw_vol_breakout on more data: + AUDUSD, BTCUSD, ETHUSD,
+    EURJPY, EURUSD, GBPJPY, GBPUSD, GER40, JP225, NAS100, NZDUSD, SOLUSD, UK100, US500, USDCAD, USDCHF, USDJPY,
+    XAGUSD, XMRUSD, XNGUSD, XRPUSD, XTIUSD, M30, H4 (its own test was inconclusive on the full 10 years: inconclusive:
+    excess +0.09 R, q 0.189; as a trade -0.00R after costs on 2350). Written by the Formationer 2026-10-12, tested
+    like any formation.'}
+description: 'On the trading day''s bars, the claim starts when price crosses a level placed at the day''s open
+  plus (long) or minus (short) buy_mult/sell_mult times the previous full trading day''s high-low range (prev_day.range);
+  the claim then expects a move of move_atr ATR within the day''s remainder (default reward is ~3-4 x the stop distance).
+  Signals expire at the day''s end; one claim per day. Revisits a failed family in brief/known.md - prior-day-range
+  breakouts (breakout_retest_pd_level, low_vol_prior_day_break) - but differs: no retest, a half-range mid level
+  instead of the high/low, stop/target scaled by the range, and NEW published out-of-sample evidence WITH costs
+  (tick data, 2019-2026). Note that on UTC broker bars Monday''s "previous day" bar holds only ~2h of trading (the
+  Sunday proto-session); Monday levels should be built from Friday''s range (see the Sunday-bar handling note in
+  the source).
+
+  '
+market:
+  symbols: [XAUUSD, AUDUSD, BTCUSD, ETHUSD, EURJPY, EURUSD, GBPJPY, GBPUSD, GER40, JP225, NAS100, NZDUSD, SOLUSD,
+    UK100, US500, USDCAD, USDCHF, USDJPY, XAGUSD, XMRUSD, XNGUSD, XRPUSD, XTIUSD]
+  timeframes: [M30, H1, H4]
+session:
+  timezone: UTC
+  windows:
+  - ['00:00', '23:59']
+params: {buy_mult: 0.5, sell_mult: 0.5}
+indicators:
+  pd: {fn: prev_day}
+  sr: {fn: session_range, start: '00:00', end: '24:00'}
+detect: {long: 'cross_above(close, sr.open + $buy_mult * pd.range)', short: 'cross_below(close, sr.open - $sell_mult
+    * pd.range)'}
+claim: {horizon: 24h, direction: with, move_atr: 3.0}
+status: rejected
+results:
+  tested: '2026-10-12'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 97149
+  excess_r: 0.054
+  ci: [0.038, 0.07]
+  p: 0.0
+  q: 0.0
+  hit: 0.196
+  baseline_hit: 0.179
+  backtest:
+    trades: 145637
+    e_r: -0.185
+    ci: [-0.198, -0.171]
+    pf: 0.76
+    total_r: -26929.8
+    cost_atr: 0.215
+    bracket: not needed
+  why: 'edge +0.05 R (q 0.000) doesn''t pay: -0.18R after costs'
+  report: results/formations/lw_vol_breakout_wide.md
