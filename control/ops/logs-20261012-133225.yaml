@@ -1,0 +1,4 @@
+kind: logs
+service: research
+lines: 400
+note: "Developer: baselines first run"
