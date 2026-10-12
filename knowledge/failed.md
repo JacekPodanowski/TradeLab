@@ -103,6 +103,7 @@ adds a line whenever a test fails (knowledge/README.md). The full files are in `
 - **A steady rise of 2.4 ATR over 12 bars, before a 2-ATR move up within 6 bars (NAS100 H1)** · formation disc_nas100_h1_252699_up04 → archived: rejected; 2,519 events; excess -0.01 R; as a trade -0.13R after costs on 3,077 (2026-10-12)
 - **A steady fall of 3.4 ATR over 12 bars, before a 2-ATR move up within 6 bars (NAS100 H1)** · formation disc_nas100_h1_252699_up05 → archived: rejected; 1,151 events; excess -0.02 R; as a trade -0.10R after costs on 1,776 (2026-10-12)
 - **Low-volatility prior-day high/low breakout (widened)** · formation low_vol_prior_day_break_wide → archived: rejected; 6,577 events; excess +0.15 R; as a trade -0.13R after costs on 8,602 (2026-10-12)
+- **Gold RSI(14) high-band momentum continuation (widened)** · formation xauusd_rsi_momentum_wide → archived: rejected; 33,157 events; excess +0.03 R; as a trade -0.19R after costs on 57,840 (2026-10-12)
 ## Strategies
 - **donchian_trend** · strategy → 3Y -0.05R/tr ±0.04 on 4683 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02) (archived 2026-10-03)
 - **ema_pullback** · strategy → 3Y -0.10R/tr ±0.02 on 9612 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02) (archived 2026-10-03)
@@ -129,6 +130,7 @@ adds a line whenever a test fails (knowledge/README.md). The full files are in `
 - **Supertrend flip in the EMA-200 trend on H4, across indices, oil, silver, ether and FX** · strategy supertrend_h4_diversified → archived: 3Y -0.020R/tr on 779 (not above +0.02: no edge now), 10Y -71.7R (-0.03R/tr) on 2378: none overall (2026-10-09)
 - **NY 5-Minute Opening Range Breakout on the S&P 500 (index_orb out of sample)** · strategy us500_orb → archived: 3Y -0.107R/tr on 469 (not above +0.02: no edge now), 10Y -114.5R (-0.08R/tr) on 1504: none overall (2026-10-09)
 - **Previous-week high/low sweep and reversal, EURUSD only (widened) (as a strategy)** · strategy pwh_pwl_sweep_reversal_eurusd_wide_f → archived: 3Y +0.001R/tr on 490 (not above +0.02: no edge now), 10Y -60.0R (-0.03R/tr) on 1773: none overall (2026-10-09)
+- **Gold RSI(14) high-band momentum continuation (as a strategy)** · strategy xauusd_rsi_momentum_f → archived: 3Y +0.012R/tr on 340 (not above +0.02: no edge now), 10Y -33.4R (-0.03R/tr) on 1009: none overall (2026-10-12)
 ## Filters
 - **H4 / daily market-structure trend, room to the next H1 level** (levels-trend-filters-orb, -others, 2026-10-06) · no family improved: + and - within each other's intervals (index_orb 10Y +trend_d1 +0.16 vs -trend_d1 +0.14)
 - **Narrow CPR, beyond yesterday's high/low, easier open, daily EMA 50/200, beyond yesterday's first 5-minute bar** (orb-research-filters, 2026-10-06) · none passes for index_orb or nas100_orb30_break; narrow CPR was the worse side (index_orb 10Y +0.06 vs wide +0.22, intervals overlapping)

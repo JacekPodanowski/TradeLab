@@ -1,0 +1,50 @@
+# Written by the Formationer (formations/widen.py): xauusd_rsi_momentum on more symbols and timeframes,
+# because its own test was inconclusive on the full 10 years. Tested like any formation.
+formation: '1'
+id: xauusd_rsi_momentum_wide
+name: Gold RSI(14) high-band momentum continuation (widened)
+kind: continuation
+source: {type: widened, ref: xauusd_rsi_momentum, summary: 'xauusd_rsi_momentum on more data: + AUDUSD, BTCUSD,
+    ETHUSD, EURJPY, EURUSD, GBPJPY, GBPUSD, GER40, JP225, NAS100, NZDUSD, SOLUSD, UK100, US500, USDCAD, USDCHF,
+    USDJPY, XAGUSD, XMRUSD, XNGUSD, XRPUSD, XTIUSD, M30, H4 (its own test was inconclusive on the full 10 years:
+    inconclusive: excess +0.08 R, q 0.303; as a trade -0.03R after costs on 1009). Written by the Formationer 2026-10-12,
+    tested like any formation.'}
+description: 'RSI(14) rises into the high band. The measured claim is that forward returns are positive (momentum/continuation),
+  the opposite of the textbook overbought-reversal reading.
+
+  '
+market:
+  symbols: [XAUUSD, AUDUSD, BTCUSD, ETHUSD, EURJPY, EURUSD, GBPJPY, GBPUSD, GER40, JP225, NAS100, NZDUSD, SOLUSD,
+    UK100, US500, USDCAD, USDCHF, USDJPY, XAGUSD, XMRUSD, XNGUSD, XRPUSD, XTIUSD]
+  timeframes: [M30, H1, H4]
+session:
+  timezone: UTC
+  windows:
+  - ['00:00', '23:59']
+params: {rsi_hi: 70}
+indicators:
+  rsi: {fn: rsi, length: 14}
+detect: {long: 'cross_above(rsi, $rsi_hi)'}
+claim: {horizon: 1d, direction: with, move_atr: 1.0}
+status: rejected
+results:
+  tested: '2026-10-12'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 33157
+  excess_r: 0.033
+  ci: [0.021, 0.044]
+  p: 0.0
+  q: 0.0002
+  hit: 0.502
+  baseline_hit: 0.483
+  backtest:
+    trades: 57840
+    e_r: -0.189
+    ci: [-0.198, -0.179]
+    pf: 0.65
+    total_r: -10918.7
+    cost_atr: 0.225
+    bracket: not needed
+  why: 'edge +0.03 R (q 0.000) doesn''t pay: -0.19R after costs'
+  report: results/formations/xauusd_rsi_momentum_wide.md

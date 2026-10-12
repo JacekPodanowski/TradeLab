@@ -69,3 +69,6 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-12 · **h_eu_open_index_long** · 3Y -0.11R/tr ±0.02 on 1235: loses now, the interval is below 0
 - 2026-10-12 · **square_it_off** · 3Y -0.08R/tr ±0.05 on 1517: loses now, the interval is below 0
 - 2026-10-12 · **xngusd_eia_pre_range_break** · 3Y -0.61R/tr ±0.09 on 262: loses now, the interval is below 0
+- 2026-10-12 · **round_level_rejection** · 3Y -0.29R/tr ±0.02 on 9560: loses now, the interval is below 0
+- 2026-10-12 · **xauusd_rsi_momentum_f** · 3Y +0.012R/tr on 340 (not above +0.02: no edge now), 10Y -33.4R (-0.03R/tr) on 1009: none overall
+- 2026-10-12 · **btc_cme_close_reversal** · 3Y -0.28R/tr ±0.06 on 777: loses now, the interval is below 0

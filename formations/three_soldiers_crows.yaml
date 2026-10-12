@@ -1,0 +1,62 @@
+# Harvested from explore-20261012-0224#1 by the free research agents (2026-10-12); imported untested (T-64).
+formation: '1'
+id: three_soldiers_crows
+name: Three white soldiers / three black crows
+kind: reversal
+source:
+  type: practitioner
+  ref: 'Backx, Candlestick Patterns Backtest: Which Actually Work in Indian Markets?'
+  link: https://backx.in/blog/candlestick-patterns-backtest-results
+  summary: 'Backx (10y NSE daily, 2014-2024, 1.2m candles): three white soldiers move up within 3 days 65.3% of the time (n=2,847);
+    three black crows move down 63.7% (n=2,156). PineScriptForge''s post-friction GC 4H audit (Jan 2023 - Mar 2026) sees the
+    opposite: three black crows 36.8% WR, PF 0.82, n=114; three white soldiers 50.5% WR, PF 1.48, n=190.
+
+    '
+  harvest: explore-20261012-0224#1
+description: 'Three consecutive large-bodied candles in the same direction, each opening within the previous candle''s body
+  and closing near its extreme; the bar before the run is the opposite colour, so the pattern is a reversal out of a short-term
+  move.
+
+  '
+market:
+  symbols:
+  - XAUUSD
+  - NAS100
+  - EURUSD
+  - GBPUSD
+  - USDJPY
+  - BTCUSD
+  - XTIUSD
+  timeframes:
+  - H1
+  - H4
+session:
+  timezone: UTC
+  windows:
+  - - 00:00
+    - '23:59'
+params:
+  min_body: 0.6
+  close_extreme: 0.3
+indicators:
+  atr:
+    fn: atr
+    length: 14
+detect:
+  long: 'close[3] < open[3] and close > open and close[1] > open[1] and close[2] > open[2] and close > close[1] and close[1]
+    > close[2] and open > open[1] and open[1] > open[2] and (close - open) > $min_body * (high - low) and (close[1] - open[1])
+    > $min_body * (high[1] - low[1]) and (close[2] - open[2]) > $min_body * (high[2] - low[2]) and (high - close) < $close_extreme
+    * (high - low)
+
+    '
+  short: 'close[3] > open[3] and close < open and close[1] < open[1] and close[2] < open[2] and close < close[1] and close[1]
+    < close[2] and open < open[1] and open[1] < open[2] and (open - close) > $min_body * (high - low) and (open[1] - close[1])
+    > $min_body * (high[1] - low[1]) and (open[2] - close[2]) > $min_body * (high[2] - low[2]) and (close - low) < $close_extreme
+    * (high - low)
+
+    '
+claim:
+  horizon_bars: 6
+  direction: with
+  move_atr: 1.0
+status: untested

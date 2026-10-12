@@ -1,0 +1,58 @@
+# Harvested from explore-20261012-0224#2 by the free research agents (2026-10-12); imported untested (T-64).
+formation: '1'
+id: morning_evening_star
+name: Morning star / evening star
+kind: reversal
+source:
+  type: practitioner
+  ref: YouPattern, Evening Star backtest; Backx, Candlestick Patterns Backtest; Strike Money, Evening Star
+  link: https://youpattern.com/backtests/evening-star
+  summary: 'YouPattern (Binance BTC/ETH/SOL/BNB, 2018-2026, gross, no costs): morning star 68.3% (n=312), evening star 66.7%
+    (n=298); evening star +9% with 1.5x 20-bar volume. Backx (10y NSE daily): morning star 61.8% (n=3,412), evening star 59.2%
+    (n=2,987). Strike Money (NSE daily, 100 events): evening star 61%, 69% with RSI>70. CryptoPatterns.ai (crypto, gross follow-through)
+    sees ~26% on the 1h frame.
+
+    '
+  harvest: explore-20261012-0224#2
+description: 'A long candle in the direction of the prior move, then a small-bodied candle (doji or spinning top) that gaps
+  past the first candle''s close, then a strong candle back through the first candle''s body, closing beyond its midpoint.
+
+  '
+market:
+  symbols:
+  - XAUUSD
+  - NAS100
+  - EURUSD
+  - GBPUSD
+  - USDJPY
+  - BTCUSD
+  - XTIUSD
+  timeframes:
+  - H1
+  - H4
+session:
+  timezone: UTC
+  windows:
+  - - 00:00
+    - '23:59'
+params:
+  small_body: 0.35
+  star_frac: 0.5
+indicators:
+  atr:
+    fn: atr
+    length: 14
+detect:
+  long: 'close[2] < open[2] and abs(close[1] - open[1]) < $small_body * abs(close[2] - open[2]) and max(close[1], open[1])
+    < close[2] and close > open and close > open[2] + (close[2] - open[2]) * $star_frac
+
+    '
+  short: 'close[2] > open[2] and abs(close[1] - open[1]) < $small_body * abs(close[2] - open[2]) and min(close[1], open[1])
+    > close[2] and close < open and close < open[2] + (close[2] - open[2]) * $star_frac
+
+    '
+claim:
+  horizon_bars: 8
+  direction: with
+  move_atr: 1.0
+status: untested

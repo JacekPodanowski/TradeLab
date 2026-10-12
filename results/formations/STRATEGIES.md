@@ -6,6 +6,7 @@ The Lab writes a strategy from a formation's verdict by MANAGER.md task 4's reci
 |---|---|---|
 | disc_nas100_h1_252699_up06 | edge | disc_nas100_h1_252699_up06_f |
 | pwh_pwl_sweep_reversal_eurusd_wide | more_data | pwh_pwl_sweep_reversal_eurusd_wide_f |
+| xauusd_rsi_momentum | more_data | xauusd_rsi_momentum_f |
 
 ## Not written (the validator refused the file: the Manager fixes the formation or writes the strategy)
 
