@@ -1,0 +1,51 @@
+# Filed by the discovery scan nas100_h1_252699 (src/tradelab/formations/discover.py, 2026-10-12); already counted in the ledger. The Formationer writes status and results.
+formation: '1'
+id: disc_nas100_h1_252699_down04
+name: A steady rise of 2.3 ATR over 12 bars, before a 2-ATR move down within 6 bars (NAS100 H1)
+kind: reversal
+source:
+  type: discovered
+  ref: discovery scan nas100_h1_252699 (rule v1, seed 20261012)
+  link: results/formations/discover/nas100_h1_252699.md
+  chart: results/charts/disc_nas100_h1_252699_down04_shape.svg
+  summary: 'One of the k-means clusters of the 12-close paths (in ATR(14) against the last close) that came before
+    a 2-ATR move down within 6 bars, 2016-04-01 to 2026-04-01: 290 members over 11 years, 12.9% of its 1878 occurrences
+    against 11.1% of all bars (in-sample counts, not a test). Counted in the ledger''s pool formations when the
+    scan found it.'
+description: 'On H1 bars: the last 12 closes make a steady rise of 2.3 ATR over 12 bars (within 2.5795 ATR of the
+  cluster''s centre, the scan''s own distance), and a 2-ATR move down within 6 bars is claimed to follow.'
+market:
+  symbols:
+  - NAS100
+  timeframes:
+  - H1
+params:
+  radius: 2.5795
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  shape:
+    fn: shape
+    centroid:
+    - -2.2734
+    - -2.1944
+    - -2.1348
+    - -2.1028
+    - -2.0691
+    - -1.8089
+    - -1.6344
+    - -1.4251
+    - -1.1657
+    - -0.8729
+    - -0.3924
+    - 0.0
+    atr_length: 14
+    clip: 8.0
+detect:
+  short: shape <= $radius
+claim:
+  horizon_bars: 6
+  direction: with
+  move_atr: 2.0
+status: untested
