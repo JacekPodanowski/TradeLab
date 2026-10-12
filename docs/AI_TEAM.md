@@ -17,7 +17,7 @@ Web research runs on **free agents** (OpenCode's free models) that the Lab launc
 
 | Who | Kind | Job |
 |---|---|---|
-| **Keeper** | Claude Haiku 5.5, 08:00 and 16:00 UTC | The Lab's health, looked at and fixed (ops files, a restart, a small code fix); up to 3 tasks of TODO.md's Haiku slots; topics kept full; the owner's findings that are health. **Decides no research**: leaves it in PLAN.md → For the Manager |
+| **Keeper** | Claude Haiku 5.5, 00:00 and 12:00 Polish time (22:00 and 10:00 UTC) | The Lab's health, looked at and fixed (ops files, a restart, a small code fix); up to 3 tasks of TODO.md's Haiku slots; topics kept full; the owner's findings that are health. **Decides no research**: leaves it in PLAN.md → For the Manager |
 | **Manager** | Claude Sonnet 5.5, effort medium, 23:00 UTC | The owner's findings, the Lab's health (after the Keeper's), the free agents' results turned into formations and strategies, what the Lab archived and switched, the knowledge waiting room, topics for the free agents, up to 3 Sonnet tasks of TODO.md. **Decides the everyday cases itself**; hands the Inventor only three kinds |
 | **Inventor** | Claude Opus 5.5, effort medium, 00:00 and 17:00 UTC | Invents strategy families from our data and tools (4 to 10 a run), reads what they brought back, evolves the ones that work, develops what its inventions need, keeps PLAN.md, **ranks the toughest builds for the Developer** |
 | **Developer** | Claude Opus 5.5, effort medium, 02:00 UTC, on the nights the owner switches it on | Takes the top build the Inventor marked (or, with none, a sensible one from TODO.md's Opus tasks and PLAN.md), finishes it and tests that it works; nothing fits → skips the run |
@@ -34,8 +34,8 @@ Web research runs on **free agents** (OpenCode's free models) that the Lab launc
 ```
 00:00 Inventor   reads its inventions' results, invents and builds 4-10 strategies, marks tough builds ─┐
 02:00 Developer  (when on) takes the top marked build, finishes and tests it                            │ PLAN.md
-08:00 Keeper     health (fix, restart), up to 3 Haiku tasks, topics; decisions → For the Manager         │ TODO.md
-16:00 Keeper     …                                                                                       │ main
+10:00 Keeper     health (fix, restart), up to 3 Haiku tasks, topics; decisions → For the Manager         │ TODO.md
+22:00 Keeper     …                                                                                       │ main
 17:00 Inventor   …                                                                                       │
 23:00 Manager    the day's verdicts, the inbox, knowledge, formations → strategies, Sonnet tasks        ─┘
 the Lab, all day: backfill, formations, jobs, evolver, imports, archive, version switches → results/ (SINCE.md)
@@ -72,7 +72,7 @@ the Trader: takes new code at 01:07, 07:07, 13:07, 19:07 when idle
 
 ## Keeper: keeps the Lab healthy between the Manager's runs (KEEPER.md)
 
-**Vision** (owner, 2026-10-11): two cheap Haiku runs a day and one Sonnet Manager run beat two Sonnet runs: health is checked three times a day (08:00 catches a bad deploy after the Developer's push and the Trader's morning update), the Haiku slots get done without the owner starting sessions, and the decisions lose little by being made once a day on a full day of results. The Keeper works by checklist and never decides research.
+**Vision** (owner, 2026-10-11): two cheap Haiku runs a day and one Sonnet Manager run beat two Sonnet runs: health is checked three times a day (the Keeper's 10:00 UTC run catches a bad deploy after the Developer's 02:00 push and the Trader's morning update), the Haiku slots get done without the owner starting sessions, and the decisions lose little by being made once a day on a full day of results. The Keeper works by checklist and never decides research.
 
 **Tasks, each run:** the owner's findings that are health; the Lab's health (MANAGER.md Task 1's list, `tradelab doctor` once built), fixed in the run by CLAUDE.md → Managing the VPS; up to 3 Haiku tasks (not PC only); at least 5 topics waiting, chosen from PLAN.md; the bookkeeping by rule (blocked tasks moved up, the knowledge waiting room's clear cases, the Lab digest the Manager starts from, candidates' tests, Waiting for the Lab, TODO.md tidy); the docs, CLAUDE.md and the prompts kept true after every change on `main` (facts only; a rule's meaning stays the owner's); a Last runs line and a short run note. Every agent leaves it the checks after time and the simple tasks that can wait (CLAUDE.md → Who works here).
 

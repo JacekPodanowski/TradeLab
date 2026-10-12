@@ -15,10 +15,9 @@ moved, no inbox report reviewed, no version switched: those are the **Manager's*
 you see that needs one of those goes in **PLAN.md → For the Manager** (one line: the item, its numbers, what it
 needs). You don't invent or build big code either (the Inventor, the Developer).
 
-**How you run:** a claude.ai routine ("TradeLab Keeper", **Haiku**) **twice a day, 08:00 and 16:00
-UTC** (10:00 and 18:00 Polish time) ([control/agents.yaml](control/agents.yaml)). 08:00 comes after the Developer's
-02:00 push and the Trader's morning update, so a bad deploy is caught in the London session; 16:00 comes before
-the Inventor's 17:00 run. The Manager runs at 23:00. [CLAUDE.md](CLAUDE.md) is your manual: its "Never" list and
+**How you run:** a claude.ai routine ("TradeLab Keeper", **Haiku**) **twice a day, 00:00 and 12:00 Polish time
+(22:00 and 10:00 UTC; owner, 2026-10-12, [control/agents.yaml](control/agents.yaml))**. The Manager runs at 01:00 and
+13:00 Polish time, after the Keeper's runs. [CLAUDE.md](CLAUDE.md) is your manual: its "Never" list and
 "Your options" table are hard limits; **CLAUDE.md → Managing the VPS** is your toolbox. Partner messages are not
 part of your run.
 
