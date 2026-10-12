@@ -13,11 +13,11 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `gold-d1-turtle-and-channel-exits-numbers` | result in research/inbox/free/gold-d1-turtle-and-channel-exits-numbers.md (2026-10-12) · 9 searches of about 10 |
 | `sol-eth-h4-d1-rules-with-fees` | result in research/inbox/free/sol-eth-h4-d1-rules-with-fees.md (2026-10-12) · 0 searches of about 10 |
 | `index-overnight-and-trend-hold-rules` | result in research/inbox/free/index-overnight-and-trend-hold-rules.md (2026-10-12) · 21 searches of about 10 |
-| `explore-20261012-1215` | result in research/inbox/free/explore-20261012-1215.md (2026-10-12) · 19 searches of about 15 |
 | `explore-20261012-1233` | result in research/inbox/free/explore-20261012-1233.md (2026-10-12) · 16 searches of about 15 |
 | `explore-20261012-1253` | result in research/inbox/free/explore-20261012-1253.md (2026-10-12) · 17 searches of about 15 |
 | `explore-20261012-1305` | result in research/inbox/free/explore-20261012-1305.md (2026-10-12) · 17 searches of about 15 |
 | `explore-20261012-1345` | result in research/inbox/free/explore-20261012-1345.md (2026-10-12) · 10 searches of about 15 |
+| `explore-20261012-1403` | result in research/inbox/free/explore-20261012-1403.md (2026-10-12) · 13 searches of about 15 |
 
 ## Imports
 
@@ -25,8 +25,9 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-10-12 | `formations/gold_ny_open_drift.yaml` | explore-20261012-1345#1 | testing |
-| 2026-10-12 | `formations/lw_vol_breakout.yaml` | explore-20261012-1305#1 | testing |
+| 2026-10-12 | `formations/ib_midpoint_reversal.yaml` | explore-20261012-1403#1 | testing |
+| 2026-10-12 | `gold_ny_open_drift` |  | archived: rejected; 2,580 events; excess +0.02 R; as a trade -0.27R after costs on 2,579 |
+| 2026-10-12 | `lw_vol_breakout` |  | archived: superseded by lw_vol_breakout_wide (the same claim on more data: rejected); 1,67 |
 | 2026-10-12 | `pre_holiday_friday_up` |  | archived: superseded by pre_holiday_friday_up_wide (the same claim on more data: rejected) |
 | 2026-10-12 | `payday_midmonth_up` |  | archived: rejected; 336 events; excess -0.05 R; as a trade -0.22R after costs on 336 |
 | 2026-10-12 | `stc_cycle_reversal` | explore-20261012-1233#3 | archived: 3Y -0.007R/tr on 2643 (not above +0.02: no edge now), 10Y -470.0R (-0.06R/tr) on |
@@ -44,4 +45,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-12 | `gold_cross_session_momentum` |  | archived: rejected; 1,332 events; excess +0.05 R; as a trade -0.01R after costs on 1,332 |
 | 2026-10-12 | `nas100_same_window_periodicity` |  | archived: rejected; 2,168 events; excess +0.01 R; as a trade -0.20R after costs on 3,423 |
 | 2026-10-12 | `asian_session_fakeout` | explore-20261012-0304 | archived: 3Y -0.14R/tr ±0.03 on 3158: loses now, the interval is below 0 |
-| 2026-10-12 | `opening_gap_size_reversion` |  | archived: rejected; 3,221 events; excess +0.01 R; as a trade -0.02R after costs on 3,221 |

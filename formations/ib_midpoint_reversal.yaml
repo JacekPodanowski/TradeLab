@@ -1,0 +1,46 @@
+# Harvested from explore-20261012-1403#1 by the free research agents (2026-10-12); imported untested (T-64).
+formation: '1'
+id: ib_midpoint_reversal
+name: Initial-Balance Midpoint Reversal
+kind: reversal
+source:
+  type: practitioner
+  ref: GagarinTrades, IB Midpoint Reversal (NY Open), TradingView
+  link: https://www.tradingview.com/script/H02XLX8T-IB-Midpoint-Reversal-NY-Open/
+  summary: 'After a directional 30-minute Initial Balance (09:30-10:00 ET), price pulls back to the IB midpoint and then continues
+    toward the IB extreme it came from.
+
+    '
+  harvest: explore-20261012-1403#1
+description: 'The Initial Balance (IB) is the first 30 minutes of the NY cash session (09:30-10:00 ET). If the IB closes at
+  or above its open (green), a pullback that tags the IB midpoint is a long, aiming at the IB high; if it closes below its
+  open (red), a tag of the midpoint is a short aiming at the IB low.
+
+  '
+market:
+  symbols:
+  - NAS100
+  timeframes:
+  - M30
+session:
+  timezone: America/New_York
+  windows:
+  - - '10:00'
+    - '16:00'
+params: {}
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  ib:
+    fn: session_range
+    start: 09:30
+    end: '10:00'
+detect:
+  long: ib.complete and ib.close >= ib.open and cross_below(low, ib.mid)
+  short: ib.complete and ib.close < ib.open and cross_above(high, ib.mid)
+claim:
+  horizon_bars: 12
+  direction: with
+  move_atr: 1.0
+status: untested

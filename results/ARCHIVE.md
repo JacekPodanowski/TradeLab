@@ -94,8 +94,11 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - formation: 2026-10-12 · **nas100_same_window_periodicity** · rejected; 2,168 events; excess +0.01 R; as a trade -0.20R after costs on 3,423
 - formation: 2026-10-12 · **mp_ib_extreme_order** · rejected; 5,028 events; excess +0.03 R; as a trade -0.16R after costs on 5,021
 - formation: 2026-10-12 · **morning_evening_star** · rejected; 5,431 events; excess +0.00 R; as a trade -0.12R after costs on 5,672
+- formation: 2026-10-12 · **lw_vol_breakout_wide** · rejected; 97,149 events; excess +0.05 R; as a trade -0.18R after costs on 145,637
+- formation: 2026-10-12 · **lw_vol_breakout** · superseded by lw_vol_breakout_wide (the same claim on more data: rejected); 1,670 events; excess +0.09 R; as a trade -0.00R after costs on 2,350
 - formation: 2026-10-12 · **low_vol_prior_day_break_wide** · rejected; 6,577 events; excess +0.15 R; as a trade -0.13R after costs on 8,602
 - formation: 2026-10-12 · **low_vol_prior_day_break** · superseded by low_vol_prior_day_break_wide (the same claim on more data: rejected); 423 events; excess +0.10 R; as a trade +0.06R after costs on 548
+- formation: 2026-10-12 · **gold_ny_open_drift** · rejected; 2,580 events; excess +0.02 R; as a trade -0.27R after costs on 2,579
 - formation: 2026-10-12 · **gold_cross_session_momentum** · rejected; 1,332 events; excess +0.05 R; as a trade -0.01R after costs on 1,332
 - formation: 2026-10-12 · **disc_nas100_h1_252699_up05** · rejected; 1,151 events; excess -0.02 R; as a trade -0.10R after costs on 1,776
 - formation: 2026-10-12 · **disc_nas100_h1_252699_up04** · rejected; 2,519 events; excess -0.01 R; as a trade -0.13R after costs on 3,077
