@@ -29,29 +29,8 @@ Decisions left for the Manager:
 - with the Inventor (7 days): apex_180d_breakout, btc_asian_sweep_reclaim, ema200_adx_gold_cross, fx_ema_cross_daily_trend, ger40_four_ema_long …
 - formations inconclusive on all 10 years: trend_crash_rebound_wide
 
-## Inventor: since its last run (2026-10-11 21:31, bd73c67)
-- backfill: 27 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
-  - ger40_h1_dual_ma_long_trend@v1 (new): 3Y +0.26R/tr ±0.13 on 283 · 5Y +0.15R/tr ±0.10 on 477 · 10Y +0.11R/tr ±0.07 on 950
-  - crypto_donchian_trend@v2 (new): 3Y +0.53R/tr ±0.62 on 50 · 5Y +0.54R/tr ±0.48 on 75 · 10Y +0.54R/tr ±0.39 on 126
-  - xauusd_h4_donchian@v5 (new): 3Y +0.50R/tr ±0.21 on 105 · 5Y +0.27R/tr ±0.17 on 160 · 10Y +0.15R/tr ±0.12 on 301
-  - … 24 more
-- formation verdicts: 4 new or moved → results/formations/INDEX.md:
-  - disc_nas100_h1_252699_up06: needs_more_data (edge +0.15 R (q 0.008), +0.05R/trade, CI spans 0)
-  - outside_day_reversal: needs_more_data (EvidenceError: decide.climb_better: unknown method 'climb_score' (known: any, bh, bootstra)
-  - … 2 more
-- job answers: 16 new → results/jobs/<name>.md: auto-placebo-bb_rsi_mean_reversion_h4-v2, auto-placebo-ger40_four_ema_long-v1, auto-placebo-ger40_h1_dual_ma_long_trend-v1 …
-- evolver: 18 search(es) → results/EVOLVER.md: 17 kept, 1 refused, 0 error(s)
-  - bb_rsi_mean_reversion_h4: nothing (no evolution: no step better on train, at full and half steps)
-  - chandelier_exit_trend: nothing (no evolution: no step better on train, at full and half steps)
-- drafts from the free agents → research/intake.jsonl: 28 archived, 49 imported, 4 invalid
-- archived: 42 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
-  - 2026-10-11 · **smash_day_reversal** · 3Y -0.21R/tr ±0.05 on 3045: loses now, the interval is below 0
-  - 2026-10-11 · **xauusd_power_of_3** · 3Y -0.007R/tr on 362 (not above +0.02: no edge now), 10Y -53.8R (-0.05R/tr) on 1136: none o
-  - … 40 more
-- version switches and improvements → control/portfolio.yaml, knowledge/worked.md: 3
-  - worked.md entry index_orb v2 over v1 · 2026-10-09
-  - worked.md entry supertrend_ema200_trend v2 over v1 · 2026-10-07
-- strategies made from formations: disc_nas100_h1_252699_up06_f → strategies/
+## Inventor: since its last run (2026-10-12 12:41, 24ad9d3)
+- nothing new: backfill, formation verdicts, job answers, evolver searches, imports, archived, version switches, strategies from formations
 
 Decisions left for the Inventor:
 - with the Inventor (7 days): apex_180d_breakout, btc_asian_sweep_reclaim, ema200_adx_gold_cross, fx_ema_cross_daily_trend, ger40_four_ema_long …
