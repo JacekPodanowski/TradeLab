@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** running `explore-20261012-1552` since 2026-10-12T16:52:41Z
+**Agent:** running `explore-20261012-1752` since 2026-10-12T17:53:43Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -13,11 +13,11 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `gold-d1-turtle-and-channel-exits-numbers` | result in research/inbox/free/gold-d1-turtle-and-channel-exits-numbers.md (2026-10-12) · 9 searches of about 10 |
 | `sol-eth-h4-d1-rules-with-fees` | result in research/inbox/free/sol-eth-h4-d1-rules-with-fees.md (2026-10-12) · 0 searches of about 10 |
 | `index-overnight-and-trend-hold-rules` | result in research/inbox/free/index-overnight-and-trend-hold-rules.md (2026-10-12) · 21 searches of about 10 |
-| `explore-20261012-1423` | result in research/inbox/free/explore-20261012-1423.md (2026-10-12) · 17 searches of about 15 |
 | `explore-20261012-1441` | result in research/inbox/free/explore-20261012-1441.md (2026-10-12) · 24 searches of about 15 |
 | `explore-20261012-1458` | result in research/inbox/free/explore-20261012-1458.md (2026-10-12) · 26 searches of about 15 |
 | `explore-20261012-1511` | result in research/inbox/free/explore-20261012-1511.md (2026-10-12) · 0 searches of about 15 |
-| `explore-20261012-1552` | running |
+| `explore-20261012-1552` | failed (2 tries): give it a new id to run it again |
+| `explore-20261012-1752` | running |
 
 ## Imports
 
