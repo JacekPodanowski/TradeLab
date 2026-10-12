@@ -65,3 +65,4 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-11 · **eu_open_index_long** · 3Y -0.07R/tr ±0.01 on 3090: loses now, the interval is below 0
 - 2026-10-12 · **halloween_index_long** · 10Y 54 trades; **santa_claus_index_long** 30; **metals_january_long** 23: a calendar rule gives about 2-5 trades a year over the symbols, can never reach 100 (untestable); the exit key was dead too, now refused (Manager)
 - 2026-10-12 · **spike_fade** · 3Y -0.032R/tr on 224 (not above +0.02: no edge now), 10Y -8.8R (-0.01R/tr) on 914: none overall
+- 2026-10-12 · **xauusd_london_open_break** · 3Y -0.094R/tr on 485 (not above +0.02: no edge now), 10Y -106.2R (-0.09R/tr) on 1129: none overall

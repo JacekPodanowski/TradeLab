@@ -5,24 +5,24 @@ What the Lab produced since the Manager's and the Inventor's last run, then the 
 Research queue: empty: the cores are free.
 
 ## Manager: since its last run (2026-10-11 23:10, 160716e)
-- backfill: 9 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
+- backfill: 10 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
   - ger40_h1_dual_ma_long_trend@v1 (new): 3Y +0.26R/tr ±0.13 on 283 · 5Y +0.15R/tr ±0.10 on 477 · 10Y +0.11R/tr ±0.07 on 950
   - xrp_d1_bb_breakout@v1 (new): 3Y +0.97R/tr ±1.62 on 22 · 5Y +0.74R/tr ±1.01 on 36 · 10Y +0.66R/tr ±0.71 on 60
   - xrp_d1_adx_directional@v1 (new): 3Y +0.91R/tr ±1.70 on 18 · 5Y +0.62R/tr ±1.02 on 30 · 10Y +0.53R/tr ±0.61 on 59
-  - … 6 more
-- formation verdicts: 13 new or moved → results/formations/INDEX.md:
+  - … 7 more
+- formation verdicts: 4 new or moved → results/formations/INDEX.md:
   - disc_nas100_h1_252699_up06: needs_more_data (edge +0.15 R (q 0.008), +0.05R/trade, CI spans 0)
   - low_vol_prior_day_break: needs_more_data (inconclusive: excess +0.11 R, q 0.441; as a trade +0.06R after costs on 548)
-  - … 11 more
+  - … 2 more
 - job answers: 6 new → results/jobs/<name>.md: auto-placebo-ger40_h1_dual_ma_long_trend-v1, auto-placebo-volatility_regime_momentum-v1, auto-placebo-xauusd_d1_regime_pullback-v1 …
-- evolver: 5 search(es) → results/EVOLVER.md: 5 kept, 0 refused, 0 error(s)
+- evolver: 6 search(es) → results/EVOLVER.md: 6 kept, 0 refused, 0 error(s)
   - chandelier_exit_trend: nothing (no evolution: no step better on train, at full and half steps)
-  - ger40_h1_dual_ma_long_trend: nothing (no evolution: no step better on train, at full and half steps)
-- drafts from the free agents → research/intake.jsonl: 2 archived, 14 imported, 1 invalid
-- archived: 12 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+  - disc_nas100_h1_252699_up06_f: nothing (no evolution: no step better on train, at full and half steps)
+- drafts from the free agents → research/intake.jsonl: 4 archived, 14 imported, 1 invalid
+- archived: 14 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-12 · **spike_fade** · 3Y -0.032R/tr on 224 (not above +0.02: no edge now), 10Y -8.8R (-0.01R/tr) on 914: none overall
-  - 2026-10-12 · **mp_ib_extreme_order** · rejected; 5,028 events; excess +0.03 R; as a trade -0.16R after costs on 5,021
-  - … 10 more
+  - 2026-10-12 · **xauusd_london_open_break** · 3Y -0.094R/tr on 485 (not above +0.02: no edge now), 10Y -106.2R (-0.09R/tr) on 1129
+  - … 12 more
 - strategies made from formations: disc_nas100_h1_252699_up06_f → strategies/
 - nothing new: version switches
 
@@ -34,24 +34,24 @@ Decisions left for the Manager:
 - formations inconclusive on all 10 years: low_vol_prior_day_break, trend_crash_rebound_wide
 
 ## Inventor: since its last run (2026-10-11 21:31, bd73c67)
-- backfill: 16 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
+- backfill: 17 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
   - ger40_h1_dual_ma_long_trend@v1 (new): 3Y +0.26R/tr ±0.13 on 283 · 5Y +0.15R/tr ±0.10 on 477 · 10Y +0.11R/tr ±0.07 on 950
   - crypto_donchian_trend@v2 (new): 3Y +0.53R/tr ±0.62 on 50 · 5Y +0.54R/tr ±0.48 on 75 · 10Y +0.54R/tr ±0.39 on 126
   - xauusd_h4_donchian@v5 (new): 3Y +0.50R/tr ±0.21 on 105 · 5Y +0.27R/tr ±0.17 on 160 · 10Y +0.15R/tr ±0.12 on 301
-  - … 13 more
-- formation verdicts: 13 new or moved → results/formations/INDEX.md:
+  - … 14 more
+- formation verdicts: 4 new or moved → results/formations/INDEX.md:
   - disc_nas100_h1_252699_up06: needs_more_data (edge +0.15 R (q 0.008), +0.05R/trade, CI spans 0)
   - low_vol_prior_day_break: needs_more_data (inconclusive: excess +0.11 R, q 0.441; as a trade +0.06R after costs on 548)
-  - … 11 more
+  - … 2 more
 - job answers: 12 new → results/jobs/<name>.md: auto-placebo-bb_rsi_mean_reversion_h4-v2, auto-placebo-ger40_h1_dual_ma_long_trend-v1, auto-placebo-golden_master-v4 …
-- evolver: 10 search(es) → results/EVOLVER.md: 10 kept, 0 refused, 0 error(s)
+- evolver: 11 search(es) → results/EVOLVER.md: 11 kept, 0 refused, 0 error(s)
   - bb_rsi_mean_reversion_h4: nothing (no evolution: no step better on train, at full and half steps)
   - chandelier_exit_trend: nothing (no evolution: no step better on train, at full and half steps)
-- drafts from the free agents → research/intake.jsonl: 7 archived, 20 imported, 3 invalid
-- archived: 18 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- drafts from the free agents → research/intake.jsonl: 9 archived, 20 imported, 3 invalid
+- archived: 20 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-11 · **smash_day_reversal** · 3Y -0.21R/tr ±0.05 on 3045: loses now, the interval is below 0
   - 2026-10-11 · **xauusd_power_of_3** · 3Y -0.007R/tr on 362 (not above +0.02: no edge now), 10Y -53.8R (-0.05R/tr) on 1136: none o
-  - … 16 more
+  - … 18 more
 - strategies made from formations: disc_nas100_h1_252699_up06_f → strategies/
 - nothing new: version switches
 

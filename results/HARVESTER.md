@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** idle
+**Agent:** running `explore-20261012-0104` since 2026-10-12T01:05:07Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -13,11 +13,11 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `trend-exit-and-stop-research-for-breakouts` | result in research/inbox/free/trend-exit-and-stop-research-for-breakouts.md (2026-10-11) · 31 searches of about 10 |
 | `gold-regime-filters-d1-published` | result in research/inbox/free/gold-regime-filters-d1-published.md (2026-10-11) · 27 searches of about 10 |
 | `fx-majors-h4-d1-trend-and-reversal-rules` | result in research/inbox/free/fx-majors-h4-d1-trend-and-reversal-rules.md (2026-10-12) · 25 searches of about 10 |
-| `explore-20261011-2245` | result in research/inbox/free/explore-20261011-2245.md (2026-10-11) · 28 searches of about 15 |
 | `explore-20261011-2303` | result in research/inbox/free/explore-20261011-2303.md (2026-10-11) · 9 searches of about 15 |
 | `explore-20261012-0009` | result in research/inbox/free/explore-20261012-0009.md (2026-10-12) · 12 searches of about 15 |
 | `explore-20261012-0025` | result in research/inbox/free/explore-20261012-0025.md (2026-10-12) · 16 searches of about 15 |
 | `explore-20261012-0043` | result in research/inbox/free/explore-20261012-0043.md (2026-10-12) · 6 searches of about 15 |
+| `explore-20261012-0104` | running |
 
 ## Imports
 
@@ -25,8 +25,8 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-10-12 | `formations/xauusd_overlap_range_break_filtered.yaml` | explore-20261012-0043#2 | testing |
-| 2026-10-12 | `strategies/xauusd_london_open_break/v1.tsf.yaml` | explore-20261012-0043#1 | testing |
+| 2026-10-12 | `xauusd_overlap_range_break_filtered` |  | archived: rejected; 1,354 events; excess -0.06 R; as a trade -0.23R after costs on 1,731 |
+| 2026-10-12 | `xauusd_london_open_break` | explore-20261012-0043#1 | archived: 3Y -0.094R/tr on 485 (not above +0.02: no edge now), 10Y -106.2R (-0.09R/tr) on  |
 | 2026-10-12 | `strategies/square_it_off/v1.tsf.yaml` | explore-20261012-0025#1 | testing |
 | 2026-10-12 | `formations/outside_day_reversal.yaml` | explore-20261012-0009#3 | testing |
 | 2026-10-12 | `mp_ib_extreme_order` |  | archived: rejected; 5,028 events; excess +0.03 R; as a trade -0.16R after costs on 5,021 |

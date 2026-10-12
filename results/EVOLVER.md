@@ -13,6 +13,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 | chandelier_exit_trend | chandelier_exit_trend@v1 · costs_v3 · climb2 | 2026-10-11T23:54 | nothing | 0.01 | 66 | 2 | no evolution: no step better on train, at full and half steps |
 | crypto_donchian_trend | crypto_donchian_trend@v3 · costs_v3 · climb2 | 2026-10-11T21:44 | nothing | 0.00 | 14 | 0 | no evolution: no step better on train, at full and half steps |
 | d1_breakout_55_h4 | d1_breakout_55_h4@v1 · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 | 2026-10-07T12:32 | error | 0.01 | 9 | 0 | TraderError: HTTP 503: BLOCKED_PAYLOAD_TYPE: You are being rate limited |
+| disc_nas100_h1_252699_up06_f | disc_nas100_h1_252699_up06_f@v1 · costs_v3 · climb2 | 2026-10-12T00:55 | nothing | 0.01 | 39 | 0 | no evolution: no step better on train, at full and half steps |
 | donchian_trend | donchian_trend@v1 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T13:00 | refused | 0.29 | 98 | 0 | no finding: best -XTIUSD (symbol): d +0.07R < 0.10 p=0.00164 (52 tried in the family) |
 | donchian_trend>BTCUSD | donchian_trend@v1>BTCUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T16:46 | refused | 0.12 | 32 | 0 | no finding: best adx_min 18→16: d +0.02R < 0.10 p=0.0975 (72 tried in the family) |
 | donchian_trend>XAUUSD | donchian_trend@v1>XAUUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T16:54 | refused | 0.12 | 32 | 0 | no finding: best +h4_trend_s: d +0.06R < 0.10 p=0.00262 (82 tried in the family) |
@@ -84,8 +85,6 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 
 ## Last 30 events
 
-- 2026-10-11T19:30 SEARCH tsmom_12m variant=tsmom_12m@v1 search=C-0173: climb (3Y +13.1R on 207, 5Y +27.2R on 348): train 2016-04-01..2023-04-01, check ..2026-04-01, 7 tracks
-- 2026-10-11T19:31 REFUSED tsmom_12m variant=tsmom_12m@v1 search=C-0173: no evolution: no step better on train, at full and half steps
 - 2026-10-11T19:31 SEARCH fx_ema_cross_daily_trend variant=fx_ema_cross_daily_trend@v1 search=C-0174: climb (3Y +13.0R on 319, 5Y +20.3R on 446): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
 - 2026-10-11T19:31 REFUSED fx_ema_cross_daily_trend variant=fx_ema_cross_daily_trend@v1 search=C-0174: no evolution: no step better on train, at full and half steps
 - 2026-10-11T19:31 SEARCH xauusd_asia_drift variant=xauusd_asia_drift@v1 search=C-0175: climb (3Y +34.1R on 771, 5Y +6.6R on 1286): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
@@ -114,3 +113,5 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 - 2026-10-12T00:15 REFUSED volatility_regime_momentum variant=volatility_regime_momentum@v1 search=C-0186: no evolution: no step better on train, at full and half steps
 - 2026-10-12T00:15 SEARCH xauusd_d1_regime_pullback variant=xauusd_d1_regime_pullback@v1 search=C-0187: climb (10Y +3.7R on 526): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
 - 2026-10-12T00:18 REFUSED xauusd_d1_regime_pullback variant=xauusd_d1_regime_pullback@v1 search=C-0187: no evolution: no step better on train, at full and half steps
+- 2026-10-12T00:54 SEARCH disc_nas100_h1_252699_up06_f variant=disc_nas100_h1_252699_up06_f@v1 search=C-0188: climb (10Y +9.1R on 840): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
+- 2026-10-12T00:55 REFUSED disc_nas100_h1_252699_up06_f variant=disc_nas100_h1_252699_up06_f@v1 search=C-0188: no evolution: no step better on train, at full and half steps
