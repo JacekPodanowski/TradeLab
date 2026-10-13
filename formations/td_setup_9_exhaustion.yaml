@@ -1,0 +1,57 @@
+# Harvested from explore-20261013-0241#1 by the free research agents (2026-10-13); imported untested (T-64).
+formation: '1'
+id: td_setup_9_exhaustion
+name: TD Sequential Buy/Sell Setup 9 exhaustion
+kind: reversal
+source:
+  type: paper
+  ref: Sofien Kaabar, 'Magic Numbers or Market Noise? Deconstructing the TD Setup in Time Series Predictions' (Quant Atlas,
+    2025); NexusFi Academy 'TD Sequential and DeMark Indicators'; DeMark, 'The New Science of Technical Analysis'
+  link: https://www.quant-atlas.com/research/pdfs/Magic%20Numbers%20or%20Market%20Noise.pdf
+  summary: 'DeMark TD Setup: a run of nine consecutive closes, each below (Buy Setup) or above (Sell Setup) the close four
+    bars earlier. Completion of the ninth such bar is claimed to mark local exhaustion of the swing and to be followed by
+    a 1-4 bar bounce (Buy) or correction (Sell). The Quant Atlas study tests this on G10 FX H1 (~11k bars/pair, ~200-300 events/pair)
+    and finds profitability factors clustered near 1.0 with no statistically significant difference from an arbitrary (8,3)
+    counting scheme.
+
+    '
+  harvest: explore-20261013-0241#1
+description: 'TD Buy Setup fires on the exact ninth consecutive bar whose close is below the close four bars earlier. Counting
+  resets when a bar fails the condition, so the event is the single completion bar: the bar before the run must NOT have qualified
+  (close[9] >= close[13]). TD Sell Setup is the exact mirror with closes above close[4].
+
+  '
+market:
+  symbols:
+  - EURUSD
+  - GBPUSD
+  - USDJPY
+  - AUDUSD
+  - USDCAD
+  - USDCHF
+  - XAUUSD
+  - NAS100
+  - XTIUSD
+  timeframes:
+  - H1
+  - H4
+session:
+  timezone: UTC
+  windows:
+  - - 00:00
+    - '23:59'
+params: {}
+indicators:
+  atr:
+    fn: atr
+    length: 14
+detect:
+  long: close < close[4] and close[1] < close[5] and close[2] < close[6] and close[3] < close[7] and close[4] < close[8] and
+    close[5] < close[9] and close[6] < close[10] and close[7] < close[11] and close[8] < close[12] and close[9] >= close[13]
+  short: close > close[4] and close[1] > close[5] and close[2] > close[6] and close[3] > close[7] and close[4] > close[8]
+    and close[5] > close[9] and close[6] > close[10] and close[7] > close[11] and close[8] > close[12] and close[9] <= close[13]
+claim:
+  horizon_bars: 10
+  direction: with
+  move_atr: 1.0
+status: untested

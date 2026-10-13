@@ -1,0 +1,73 @@
+# Filed by the discovery scan btcusd_h4_252699 (src/tradelab/formations/discover.py, 2026-10-13); already counted in the ledger. The Formationer writes status and results.
+formation: '1'
+id: disc_btcusd_h4_252699_up02
+name: A steady rise of 2.4 ATR over 12 bars, before a 2-ATR move up within 6 bars (BTCUSD H4)
+kind: continuation
+source:
+  type: discovered
+  ref: discovery scan btcusd_h4_252699 (rule v1, seed 20261012)
+  link: results/formations/discover/btcusd_h4_252699.md
+  chart: results/charts/disc_btcusd_h4_252699_up02_shape.svg
+  summary: 'One of the k-means clusters of the 12-close paths (in ATR(14) against the last close) that came before
+    a 2-ATR move up within 6 bars, 2016-04-01 to 2026-04-01: 199 members over 10 years, 13.2% of its 1147 occurrences
+    against 12.1% of all bars (in-sample counts, not a test). Counted in the ledger''s pool formations when the
+    scan found it.'
+description: 'On H4 bars: the last 12 closes make a steady rise of 2.4 ATR over 12 bars (within 4.8129 ATR of the
+  cluster''s centre, the scan''s own distance), and a 2-ATR move up within 6 bars is claimed to follow.'
+market:
+  symbols:
+  - BTCUSD
+  timeframes:
+  - H4
+params:
+  radius: 4.8129
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  shape:
+    fn: shape
+    centroid:
+    - -2.3575
+    - -2.2858
+    - -2.2117
+    - -2.1547
+    - -1.9752
+    - -1.6614
+    - -1.3588
+    - -1.1391
+    - -0.7748
+    - -0.4847
+    - -0.022
+    - 0.0
+    atr_length: 14
+    clip: 8.0
+detect:
+  long: shape <= $radius
+claim:
+  horizon_bars: 6
+  direction: with
+  move_atr: 2.0
+status: rejected
+results:
+  tested: '2026-10-13'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 1063
+  excess_r: 0.041
+  ci: [-0.022, 0.104]
+  p: 0.28594
+  q: 0.7571
+  hit: 0.21
+  baseline_hit: 0.189
+  backtest:
+    trades: 1467
+    e_r: -0.112
+    ci: [-0.164, -0.061]
+    pf: 0.81
+    total_r: -164.9
+    cost_atr: 0.116
+    bracket: not needed
+    screen: true
+  why: 'doesn''t pay: excess +0.04 R (q 0.757), but as a trade -0.11R after costs, 90% CI top -0.06 < 0 on 1467'
+  report: results/formations/disc_btcusd_h4_252699_up02.md

@@ -184,6 +184,10 @@ adds a line whenever a test fails (knowledge/README.md). The full files are in `
 - **A steady fall of 1.5 ATR over 12 bars, before a 2-ATR move down within 6 bars (GBPUSD H4)** · formation disc_gbpusd_h4_252699_down02 → archived: rejected; 1,122 events; excess -0.01 R; as a trade -0.05R after costs on 1,765 (2026-10-13)
 - **A steady rise of 1.3 ATR over 12 bars, before a 2-ATR move up within 6 bars (GBPUSD H4)** · formation disc_gbpusd_h4_252699_up01 → archived: rejected; 1,154 events; excess -0.02 R; as a trade -0.02R after costs on 1,863 (2026-10-13)
 - **A steady fall of 1.9 ATR over 12 bars, before a 2-ATR move up within 6 bars (GBPUSD H4)** · formation disc_gbpusd_h4_252699_up02 → archived: rejected; 970 events; excess -0.04 R; as a trade -0.03R after costs on 1,681 (2026-10-13)
+- **A steady rise of 2.0 ATR over 12 bars, before a 2-ATR move down within 6 bars (USDJPY H4)** · formation disc_usdjpy_h4_252699_down01 → archived: rejected; 994 events; excess -0.05 R; as a trade -0.16R after costs on 1,731 (2026-10-13)
+- **A steady fall of 1.5 ATR over 12 bars, before a 2-ATR move down within 6 bars (USDJPY H4)** · formation disc_usdjpy_h4_252699_down02 → archived: rejected; 1,144 events; excess +0.04 R; as a trade -0.10R after costs on 1,890 (2026-10-13)
+- **A steady rise of 1.5 ATR over 12 bars, before a 2-ATR move up within 6 bars (USDJPY H4)** · formation disc_usdjpy_h4_252699_up01 → archived: rejected; 1,177 events; excess +0.03 R; as a trade +0.02R after costs on 1,845 (2026-10-13)
+- **A steady fall of 1.8 ATR over 12 bars, before a 2-ATR move up within 6 bars (USDJPY H4)** · formation disc_usdjpy_h4_252699_up02 → archived: rejected; 882 events; excess -0.03 R; as a trade -0.05R after costs on 1,551 (2026-10-13)
 ## Strategies
 - **donchian_trend** · strategy → 3Y -0.05R/tr ±0.04 on 4683 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02) (archived 2026-10-03)
 - **ema_pullback** · strategy → 3Y -0.10R/tr ±0.02 on 9612 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02) (archived 2026-10-03)

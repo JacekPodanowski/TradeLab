@@ -1,0 +1,88 @@
+# Harvested from explore-20261013-0241#2 by the free research agents (2026-10-13); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: td_setup_reversal
+  version: 1
+  name: DeMark TD Perfected Setup 9 Reversal
+  author: webharvester
+  created: '2026-10-13'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: EURUSD, GBPUSD, USDJPY, XAUUSD, NAS100. Works on: FX majors, XAUUSD, indices. Counter-trend
+    trade on a "perfected" DeMark TD Setup 9. A Buy Setup is nine consecutive closes below the close four bars earlier; it
+    is "perfected" when the low of bar 8 or bar 9 undercuts the lows of bars 6 and 7. Enter long on the setup completion bar;
+    exit on a fixed time stop after a few bars, with an ATR stop as the risk anchor. Sell Setup is the mirror. The entry rule
+    is DeMark''s exact perfected-setup definition (NexusFi ''TD Sequential and DeMark Indicators''); the 1-4 bar holding period
+    is the exhaustion claim tested by Kaabar (''Magic Numbers or Market Noise?''). The source''s structural stop at the setup
+    extreme is not directly expressible here, so an ATR stop is used and left tunable.'
+  tags:
+  - reversal
+  - demark
+  - exhaustion
+  - countertrend
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261013-0241#2
+market:
+  symbols:
+  - EURUSD
+  - GBPUSD
+  - USDJPY
+  - XAUUSD
+  - NAS100
+  timeframes:
+  - H1
+  - H4
+  context_timeframes: []
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+    before_session_close: false
+  max_hold: 24h
+params:
+  sl_atr: 1.5
+  exit_bars: 4
+indicators:
+  atr:
+    fn: atr
+    length: 14
+filters: []
+open:
+  long:
+    trigger: close < close[4] and close[1] < close[5] and close[2] < close[6] and close[3] < close[7] and close[4] < close[8]
+      and close[5] < close[9] and close[6] < close[10] and close[7] < close[11] and close[8] < close[12] and close[9] >= close[13]
+      and ((low[1] <= low[3] and low[1] <= low[2]) or (low <= low[3] and low <= low[2]))
+    order:
+      type: market
+  short:
+    trigger: close > close[4] and close[1] > close[5] and close[2] > close[6] and close[3] > close[7] and close[4] > close[8]
+      and close[5] > close[9] and close[6] > close[10] and close[7] > close[11] and close[8] > close[12] and close[9] <= close[13]
+      and ((high[1] >= high[3] and high[1] >= high[2]) or (high >= high[3] and high >= high[2]))
+    order:
+      type: market
+  max_per_day: 2
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  time_exit_bars: $exit_bars
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+    exit_bars:
+      role: exit
+risk:
+  size: default

@@ -13,11 +13,11 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `gold-fx-d1-short-term-patterns-exact-rules` | result in research/inbox/free/gold-fx-d1-short-term-patterns-exact-rules.md (2026-10-13) · 2 searches of about 10 |
 | `fx-majors-d1-h4-trend-rules-after-costs` | result in research/inbox/free/fx-majors-d1-h4-trend-rules-after-costs.md (2026-10-13) · 16 searches of about 10 |
 | `oil-xtiusd-trend-and-inventory-day-rules` | result in research/inbox/free/oil-xtiusd-trend-and-inventory-day-rules.md (2026-10-13) · 17 searches of about 10 |
-| `explore-20261013-0056` | result in research/inbox/free/explore-20261013-0056.md (2026-10-13) · 16 searches of about 15 |
 | `explore-20261013-0118` | result in research/inbox/free/explore-20261013-0118.md (2026-10-13) · 12 searches of about 15 |
 | `explore-20261013-0138` | result in research/inbox/free/explore-20261013-0138.md (2026-10-13) · 61 searches of about 15 |
 | `explore-20261013-0200` | result in research/inbox/free/explore-20261013-0200.md (2026-10-13) · 23 searches of about 15 |
 | `explore-20261013-0218` | result in research/inbox/free/explore-20261013-0218.md (2026-10-13) · 58 searches of about 15 |
+| `explore-20261013-0241` | result in research/inbox/free/explore-20261013-0241.md (2026-10-13) · 10 searches of about 15 |
 
 ## Imports
 
@@ -25,7 +25,9 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-10-13 | `strategies/r_breaker/v1.tsf.yaml` | explore-20261013-0218#1 | testing |
+| 2026-10-13 | `strategies/td_setup_reversal/v1.tsf.yaml` | explore-20261013-0241#2 | testing |
+| 2026-10-13 | `formations/td_setup_9_exhaustion.yaml` | explore-20261013-0241#1 | testing |
+| 2026-10-13 | `r_breaker` | explore-20261013-0218#1 | archived: 3Y -0.046R/tr on 2181 (not above +0.02: no edge now), 10Y -290.8R (-0.04R/tr) on |
 | 2026-10-13 | `strategies/gaussian_macd_rsi/v1.tsf.yaml` | explore-20261013-0200#1 | testing |
 | 2026-10-13 | `strategies/vwap_trend_pullback/v1.tsf.yaml` | explore-20261013-0138#1 | testing |
 | 2026-10-13 | `dual_keltner_counter` |  | archived: rejected (its inverse too); 20,430 events; excess -0.02 R |
@@ -43,5 +45,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-13 | `strategies/three_down_close_50sma/v1.tsf.yaml` | index-daily-dip-buy-rules-after-costs#2 | testing |
 | 2026-10-13 | `strategies/rsi2_index_cfd_dip/v1.tsf.yaml` | index-daily-dip-buy-rules-after-costs#1 | testing |
 | 2026-10-13 | `strategies/ichimoku_chikou_kijun_di/v1.tsf.yaml` | ichimoku-and-cloud-rules-gold-indices-with-costs#4 | testing |
-| 2026-10-13 | `strategies/ichimoku_dax_kumo/v1.tsf.yaml` | ichimoku-and-cloud-rules-gold-indices-with-costs#3 | testing |
-| 2026-10-13 | `strategies/ichimoku_gold_breakout/v1.tsf.yaml` | ichimoku-and-cloud-rules-gold-indices-with-costs#2 | testing |

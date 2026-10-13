@@ -48,4 +48,26 @@ claim:
   horizon_bars: 6
   direction: with
   move_atr: 2.0
-status: untested
+status: rejected
+results:
+  tested: '2026-10-13'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 882
+  excess_r: -0.032
+  ci: [-0.099, 0.035]
+  p: 0.42628
+  q: 0.855
+  hit: 0.187
+  baseline_hit: 0.182
+  backtest:
+    trades: 1551
+    e_r: -0.051
+    ci: [-0.103, 0.001]
+    pf: 0.91
+    total_r: -78.9
+    cost_atr: 0.064
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.03 R, 90% CI top +0.03 < 0.1; as a trade -0.05R after costs on 1551'
+  report: results/formations/disc_usdjpy_h4_252699_up02.md
