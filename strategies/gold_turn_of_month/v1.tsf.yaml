@@ -1,0 +1,71 @@
+# Harvested from gold-session-and-calendar-rules-after-costs#2 by the free research agents (2026-10-13); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: gold_turn_of_month
+  version: 1
+  name: Gold Turn-of-Month Long
+  author: webharvester
+  created: '2026-10-13'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD. Buy gold near the close of the last trading day of the month and exit about two
+    trading days later (the second trading day of the next month). Seasonax turn-of-the-month event; the effect only exists
+    from about 2006. Source: seasonax.com "How Does Gold Perform Around the Turn of the Month?".
+
+    '
+  tags:
+  - calendar
+  - seasonality
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: gold-session-and-calendar-rules-after-costs#2
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - H1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - '21:00'
+    - '22:00'
+  flatten:
+    before_weekend: false
+  max_hold: 72h
+params:
+  sl_atr: 4.0
+  hold_bars: 46
+indicators:
+  atr:
+    fn: atr
+    length: 14
+open:
+  long:
+    trigger: trading_days_to_month_end() <= 1
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  time_exit_bars: $hold_bars
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+    hold_bars:
+      role: exit
+      min: 24
+      max: 72
+      step: 6
+risk:
+  size: default

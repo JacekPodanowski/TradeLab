@@ -2,15 +2,15 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** running `gold-session-and-calendar-rules-after-costs` since 2026-10-13T11:21:26Z
+**Agent:** running `crypto-btc-eth-d1-trend-rules-with-fees` since 2026-10-13T11:36:39Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
 | topic | state |
 |---|---|
-| `gold-session-and-calendar-rules-after-costs` | running |
-| `index-calendar-effects-nas100-us500-ger40` | queued |
-| `crypto-btc-eth-d1-trend-rules-with-fees` | queued |
+| `gold-session-and-calendar-rules-after-costs` | result in research/inbox/free/gold-session-and-calendar-rules-after-costs.md (2026-10-13) · 12 searches of about 10 |
+| `index-calendar-effects-nas100-us500-ger40` | result in research/inbox/free/index-calendar-effects-nas100-us500-ger40.md (2026-10-13) · 13 searches of about 10 |
+| `crypto-btc-eth-d1-trend-rules-with-fees` | running |
 | `fx-carry-and-volatility-regime-rules-d1` | queued |
 | `tradingview-xauusd-m15-h1-strategy-scan` | queued |
 | `explore-20261013-0321` | result in research/inbox/free/explore-20261013-0321.md (2026-10-13) · 7 searches of about 15 |
@@ -25,6 +25,11 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-10-13 | `strategies/index_tom_quarter_end/v1.tsf.yaml` | index-calendar-effects-nas100-us500-ger40#2 | testing |
+| 2026-10-13 | `third_friday_intraday_reversal` |  | archived: rejected; 234 events; excess +0.07 R; as a trade -0.14R after costs on 234 |
+| 2026-10-13 | `strategies/gold_friday_reversal/v1.tsf.yaml` | gold-session-and-calendar-rules-after-costs#3 | testing |
+| 2026-10-13 | `strategies/gold_turn_of_month/v1.tsf.yaml` | gold-session-and-calendar-rules-after-costs#2 | testing |
+| 2026-10-13 | `strategies/gold_friday_calendar_long/v1.tsf.yaml` | gold-session-and-calendar-rules-after-costs#1 | testing |
 | 2026-10-13 | `raschke_ema_pullback_bounce` |  | archived: rejected; 457 events; excess -0.02 R; as a trade -0.07R after costs on 616 |
 | 2026-10-13 | `raschke_holy_grail` | explore-20261013-0503#2 | archived: 3Y -0.070R/tr on 124 (not above +0.02: no edge now), 10Y -3.8R (-0.01R/tr) on 37 |
 | 2026-10-13 | `prior_day_extreme_continuation` |  | archived: rejected; 19,518 events; excess +0.01 R; as a trade -0.18R after costs on 32,627 |
@@ -40,8 +45,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-13 | `td_setup_9_exhaustion` |  | archived: rejected; 16,602 events; excess +0.01 R; as a trade -0.09R after costs on 17,299 |
 | 2026-10-13 | `r_breaker` | explore-20261013-0218#1 | archived: 3Y -0.046R/tr on 2181 (not above +0.02: no edge now), 10Y -290.8R (-0.04R/tr) on |
 | 2026-10-13 | `strategies/gaussian_macd_rsi/v1.tsf.yaml` | explore-20261013-0200#1 | testing |
-| 2026-10-13 | `strategies/vwap_trend_pullback/v1.tsf.yaml` | explore-20261013-0138#1 | testing |
-| 2026-10-13 | `dual_keltner_counter` |  | archived: rejected (its inverse too); 20,430 events; excess -0.02 R |
-| 2026-10-13 | `asia_expansion_reversal` |  | archived: rejected; 10,668 events; excess +0.03 R; as a trade -0.52R after costs on 10,830 |
-| 2026-10-13 | `reversed_donchian_mr` |  | archived: rejected; 5,626 events; excess -0.03 R; as a trade -0.16R after costs on 10,662 |
-| 2026-10-13 | `fade_the_open` | explore-20261013-0056#2 | archived: 3Y -0.04R/tr ±0.03 on 1147: loses now, the interval is below 0 |

@@ -57,6 +57,10 @@ families:
   vwap_trend_pullback: {enabled: false}   # harvested explore-20261013-0138#1 2026-10-13
   gaussian_macd_rsi: {enabled: false}   # harvested explore-20261013-0200#1 2026-10-13
   xauusd_vwap_ema_regime: {enabled: false}   # harvested explore-20261013-0258#1 2026-10-13
+  gold_friday_calendar_long: {enabled: false}   # harvested gold-session-and-calendar-rules-after-costs#1 2026-10-13
+  gold_turn_of_month: {enabled: false}   # harvested gold-session-and-calendar-rules-after-costs#2 2026-10-13
+  gold_friday_reversal: {enabled: false}   # harvested gold-session-and-calendar-rules-after-costs#3 2026-10-13
+  index_tom_quarter_end: {enabled: false}   # harvested index-calendar-effects-nas100-us500-ger40#2 2026-10-13
 
 # Example of later entries written by the Manager:
 #  london_breakout: {enabled: true, pin: [v3], prune: [v2, v5], note: "v3 best E after costs"}

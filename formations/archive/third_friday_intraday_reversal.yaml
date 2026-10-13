@@ -1,0 +1,68 @@
+# Harvested from index-calendar-effects-nas100-us500-ger40#1 by the free research agents (2026-10-13); imported untested (T-64).
+formation: '1'
+id: third_friday_intraday_reversal
+name: Third-Friday options-expiry intraday reversal
+kind: reversal
+source:
+  type: paper
+  ref: Baltussen, Terstegge, Whelan (2023), 'The Equity Derivative Payoff Bias' (SSRN 4562800); Caporale & Plastun (2021),
+    CESifo WP 9360
+  link: https://optionshawk.com/wp-content/uploads/SSRN-id4562800-3fe0801fceb4011e.pdf
+  summary: 'On the monthly index options-expiry day (the 3rd Friday), index spot/futures drift up into the a.m. settlement
+    (SOQ, ~09:30 ET) and then reverse lower over the rest of the session. The quarterly (quad/triple) witching Fridays fall
+    the most; the reversal is present in all main US equity indices. Caporale & Plastun find the witching-day return negative
+    for the Dow (55% of cases), S&P 500 (57%) and Nasdaq (67%).
+
+    '
+  harvest: index-calendar-effects-nas100-us500-ger40#1
+description: 'The 3rd Friday of the month. At the US cash open the index is at/above the prior close (an expiry price spike);
+  from there price falls over the session. Detected at the US open so the formation is true on one bar, not the whole day.
+
+  '
+market:
+  symbols:
+  - US500
+  - NAS100
+  timeframes:
+  - M15
+session:
+  timezone: America/New_York
+  windows:
+  - - 09:30
+    - '16:00'
+params: {}
+indicators:
+  atr:
+    fn: atr
+    length: 14
+detect:
+  short: nth_weekday(3, fri) and time_is("09:30")
+claim:
+  horizon_bars: 25
+  direction: with
+  move_atr: 0.5
+status: rejected
+results:
+  tested: '2026-10-13'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 234
+  excess_r: 0.074
+  ci: [-0.013, 0.161]
+  p: 0.16127
+  q: 0.5982
+  hit: 0.701
+  baseline_hit: 0.652
+  warnings: ['random bars reach the 0.5-ATR target first 65% of the time (> 60%): a wider target makes it a real
+      claim']
+  backtest:
+    trades: 234
+    e_r: -0.135
+    ci: [-0.23, -0.039]
+    pf: 0.66
+    total_r: -31.5
+    cost_atr: 0.263
+    bracket: not needed
+    screen: true
+  why: 'doesn''t pay: excess +0.07 R (q 0.598), but as a trade -0.13R after costs, 90% CI top -0.04 < 0 on 234'
+  report: results/formations/third_friday_intraday_reversal.md

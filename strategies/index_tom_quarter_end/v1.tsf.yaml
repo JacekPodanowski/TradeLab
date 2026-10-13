@@ -1,0 +1,77 @@
+# Harvested from index-calendar-effects-nas100-us500-ger40#2 by the free research agents (2026-10-13); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: index_tom_quarter_end
+  version: 1
+  name: Index Turn-of-Month Long, Quarter-End and Semi-Year Months Only
+  author: webharvester
+  created: '2026-10-13'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: US500, NAS100, GER40. Long the index around the turn of the month (last trading day and
+    the first three trading days) but only when the month is a quarter-close (March, September) or, stronger, a semi-year
+    close (June, December). New evidence refines the all-month turn-of-month (nas100_turn_of_month already failed): the effect
+    is dead in ordinary months and concentrated at semi-year/quarter closes. Source: "Infrequent rebalancing, risk deferral,
+    and equity returns at the turn of the month" (Journal of International Financial Markets, Institutions and Money, 2026)
+    vs Han/Han/Tian (2025) "The disappearing turn-of-month effect".
+
+    '
+  tags:
+  - calendar
+  - seasonality
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: index-calendar-effects-nas100-us500-ger40#2
+market:
+  symbols:
+  - US500
+  - NAS100
+  - GER40
+  timeframes:
+  - H1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - '20:00'
+    - '23:00'
+  flatten:
+    before_weekend: false
+  max_hold: 96h
+params:
+  sl_atr: 4.0
+  hold_bars: 92
+indicators:
+  atr:
+    fn: atr
+    length: 14
+open:
+  long:
+    trigger: trading_days_to_month_end() <= 1 and (month_of_year() == 3 or month_of_year() == 6 or month_of_year() == 9 or
+      month_of_year() == 12)
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  time_exit_bars: $hold_bars
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+    hold_bars:
+      role: exit
+      min: 48
+      max: 120
+      step: 12
+risk:
+  size: default

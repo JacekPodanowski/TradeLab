@@ -1,0 +1,67 @@
+# Harvested from gold-session-and-calendar-rules-after-costs#3 by the free research agents (2026-10-13); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: gold_friday_reversal
+  version: 1
+  name: Gold Friday Reversal after Thursday
+  author: webharvester
+  created: '2026-10-13'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD. On Friday, trade against Thursday''s daily candle: if Thursday closed below its
+    open, go long; if it closed above its open, go short. Exit at the Friday close (no fixed target in the source). Source:
+    MQL5 blog "Day of the week as an entry factor" (post 771715).
+
+    '
+  tags:
+  - calendar
+  - reversal
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: gold-session-and-calendar-rules-after-costs#3
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - H1
+session:
+  timezone: UTC
+  days:
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: true
+  max_hold: 24h
+params:
+  sl_atr: 3.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  prev:
+    fn: prev_day
+open:
+  long:
+    trigger: prev.close < prev.open
+    order:
+      type: market
+  short:
+    trigger: prev.close > prev.open
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  time_exit_bars: 23
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+risk:
+  size: default

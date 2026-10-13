@@ -3,7 +3,7 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- nothing
+- formation **third_friday_intraday_reversal**: rejected; 234 events; excess +0.07 R; as a trade -0.14R after costs on 234
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-13 · **three_day_pullback** · 3Y -0.040R/tr on 781 (not above +0.02: no edge now), 10Y -116.7R (-0.04R/tr) on 2662: none overall
@@ -104,6 +104,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - formation: 2026-10-13 · **zscore_extreme_reversion** (+ its inverse) · rejected (its inverse too); 107,210 events; excess -0.03 R
 - formation: 2026-10-13 · **xtiusd_eia_third_halfhour_momentum** · rejected; 536 events; excess +0.07 R; as a trade -0.16R after costs on 703
 - formation: 2026-10-13 · **xauusd_noon_last_halfhour_momentum** · rejected; 3,869 events; excess +0.02 R; as a trade -0.10R after costs on 3,758
+- formation: 2026-10-13 · **third_friday_intraday_reversal** · rejected; 234 events; excess +0.07 R; as a trade -0.14R after costs on 234
 - formation: 2026-10-13 · **td_setup_9_exhaustion** · rejected; 16,602 events; excess +0.01 R; as a trade -0.09R after costs on 17,299
 - formation: 2026-10-13 · **reversed_donchian_mr** · rejected; 5,626 events; excess -0.03 R; as a trade -0.16R after costs on 10,662
 - formation: 2026-10-13 · **raschke_ema_pullback_bounce** · rejected; 457 events; excess -0.02 R; as a trade -0.07R after costs on 616

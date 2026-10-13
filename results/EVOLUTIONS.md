@@ -2,6 +2,40 @@
 
 The evolver's climb (T-69, docs/EVOLUTION.md §4): from a family's best version, every round tries each tune param one step down and up and each optional filter on or off on **train**, keeps the steps better than the current best (total and R a trade higher, 80-125% of its trades, the gain >= 1 standard error, >= 60% of the years), combines them, and the round's best is evolution e<k>. **Check** (the last 36 months before the holdout) is read once, after the chain: the pick is the latest evolution at least the base's total and R a trade there, on >= 100 trades. Hints = how far the round's starting trades went (MFE, from the backtest's own record): the why of a change, never its judge.
 
+## index_tom_quarter_end: C-0210 from index_tom_quarter_end@v1 · 2026-10-13 · **refused**
+
+the base on train: 99 trades < 100. Qualified by 10Y +13.5R on 144; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: -; 3 backtests (0 from backfill cells), 0.0 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+
+## gold_turn_of_month: C-0209 from gold_turn_of_month@v1 · 2026-10-13 · **nothing**
+
+no evolution: no step better on train, at full and half steps. Qualified by 10Y +21.3R on 150; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 47 backtests (0 from backfill cells), 0.01 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | - | +11.4R (+0.109R/tr, 105, score 1.11) | - | 15 | 0 | losers at +1R first 10%, winners' MFE 1.13R, TP 0%, stops back +1R 18% | no |
+| 2 (½ step) | e1 | - | +11.4R (+0.109R/tr, 105, score 1.11) | - | 4 | 0 | losers at +1R first 10%, winners' MFE 1.13R, TP 0%, stops back +1R 18% | no |
+
+## gold_friday_reversal: C-0208 from gold_friday_reversal@v1 · 2026-10-13 · **nothing**
+
+no evolution: no step better on train, at full and half steps. Qualified by 10Y +27.9R on 510; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 43 backtests (1 from backfill cells), 0.01 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | - | +20.6R (+0.058R/tr, 357, score 1.03) | - | 13 | 0 | losers at +1R first 8%, winners' MFE 1.09R, TP 0%, stops back +1R 19% | no |
+| 2 (½ step) | e1 | - | +20.6R (+0.058R/tr, 357, score 1.03) | - | 2 | 0 | losers at +1R first 8%, winners' MFE 1.09R, TP 0%, stops back +1R 19% | no |
+
+## gold_friday_calendar_long: C-0207 from gold_friday_calendar_long@v1 · 2026-10-13 · **nothing**
+
+no evolution: no step better on train, at full and half steps. Qualified by 10Y +29.5R on 507; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 43 backtests (1 from backfill cells), 0.02 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | - | +16.7R (+0.047R/tr, 356, score 1.30) | - | 13 | 0 | losers at +1R first 2%, winners' MFE 0.64R, TP 0%, stops back +1R 9% | no |
+| 2 (½ step) | e1 | - | +16.7R (+0.047R/tr, 356, score 1.30) | - | 2 | 0 | losers at +1R first 2%, winners' MFE 0.64R, TP 0%, stops back +1R 9% | no |
+
 ## vwap_trend_pullback: C-0206 from vwap_trend_pullback@v1 · 2026-10-13 · **nothing**
 
 no evolution: no step better on train, at full and half steps. Qualified by 10Y +93.0R on 1282; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 66 backtests (0 from backfill cells), 0.02 h.
