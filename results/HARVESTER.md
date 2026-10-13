@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** running `explore-20261013-0258` since 2026-10-13T02:59:08Z
+**Agent:** idle
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -13,11 +13,11 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `gold-fx-d1-short-term-patterns-exact-rules` | result in research/inbox/free/gold-fx-d1-short-term-patterns-exact-rules.md (2026-10-13) · 2 searches of about 10 |
 | `fx-majors-d1-h4-trend-rules-after-costs` | result in research/inbox/free/fx-majors-d1-h4-trend-rules-after-costs.md (2026-10-13) · 16 searches of about 10 |
 | `oil-xtiusd-trend-and-inventory-day-rules` | result in research/inbox/free/oil-xtiusd-trend-and-inventory-day-rules.md (2026-10-13) · 17 searches of about 10 |
-| `explore-20261013-0138` | result in research/inbox/free/explore-20261013-0138.md (2026-10-13) · 61 searches of about 15 |
 | `explore-20261013-0200` | result in research/inbox/free/explore-20261013-0200.md (2026-10-13) · 23 searches of about 15 |
 | `explore-20261013-0218` | result in research/inbox/free/explore-20261013-0218.md (2026-10-13) · 58 searches of about 15 |
 | `explore-20261013-0241` | result in research/inbox/free/explore-20261013-0241.md (2026-10-13) · 10 searches of about 15 |
-| `explore-20261013-0258` | running |
+| `explore-20261013-0258` | result in research/inbox/free/explore-20261013-0258.md (2026-10-13) · 32 searches of about 15 |
+| `explore-20261013-0321` | queued |
 
 ## Imports
 
@@ -25,6 +25,8 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-10-13 | `formations/xauusd_noon_last_halfhour_momentum.yaml` | explore-20261013-0258#2 | testing |
+| 2026-10-13 | `strategies/xauusd_vwap_ema_regime/v1.tsf.yaml` | explore-20261013-0258#1 | testing |
 | 2026-10-13 | `td_setup_reversal` | explore-20261013-0241#2 | archived: 3Y -0.07R/tr ±0.03 on 2315: loses now, the interval is below 0 |
 | 2026-10-13 | `td_setup_9_exhaustion` |  | archived: rejected; 16,602 events; excess +0.01 R; as a trade -0.09R after costs on 17,299 |
 | 2026-10-13 | `r_breaker` | explore-20261013-0218#1 | archived: 3Y -0.046R/tr on 2181 (not above +0.02: no edge now), 10Y -290.8R (-0.04R/tr) on |
@@ -43,5 +45,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-13 | `nr4_breakout` | gold-fx-d1-short-term-patterns-exact-rules#2 | archived: 3Y -0.03R/tr ±0.02 on 5634: loses now, the interval is below 0 |
 | 2026-10-13 | `nr7_breakout` | gold-fx-d1-short-term-patterns-exact-rules#1 | duplicate: knowledge/failed.md names it: - **K-volatility-003 · Compression comes before ex |
 | 2026-10-13 | `strategies/three_down_close_50sma/v1.tsf.yaml` | index-daily-dip-buy-rules-after-costs#2 | testing |
-| 2026-10-13 | `strategies/rsi2_index_cfd_dip/v1.tsf.yaml` | index-daily-dip-buy-rules-after-costs#1 | testing |
-| 2026-10-13 | `strategies/ichimoku_chikou_kijun_di/v1.tsf.yaml` | ichimoku-and-cloud-rules-gold-indices-with-costs#4 | testing |

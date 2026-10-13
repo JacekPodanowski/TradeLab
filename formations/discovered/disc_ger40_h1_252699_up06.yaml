@@ -1,0 +1,73 @@
+# Filed by the discovery scan ger40_h1_252699 (src/tradelab/formations/discover.py, 2026-10-13); already counted in the ledger. The Formationer writes status and results.
+formation: '1'
+id: disc_ger40_h1_252699_up06
+name: A steady fall of 4.1 ATR over 12 bars, before a 2-ATR move up within 6 bars (GER40 H1)
+kind: reversal
+source:
+  type: discovered
+  ref: discovery scan ger40_h1_252699 (rule v1, seed 20261012)
+  link: results/formations/discover/ger40_h1_252699.md
+  chart: results/charts/disc_ger40_h1_252699_up06_shape.svg
+  summary: 'One of the k-means clusters of the 12-close paths (in ATR(14) against the last close) that came before
+    a 2-ATR move up within 6 bars, 2016-04-01 to 2026-04-01: 120 members over 11 years, 14.0% of its 677 occurrences
+    against 10.9% of all bars (in-sample counts, not a test). Counted in the ledger''s pool formations when the
+    scan found it.'
+description: 'On H1 bars: the last 12 closes make a steady fall of 4.1 ATR over 12 bars (within 3.6104 ATR of the
+  cluster''s centre, the scan''s own distance), and a 2-ATR move up within 6 bars is claimed to follow.'
+market:
+  symbols:
+  - GER40
+  timeframes:
+  - H1
+params:
+  radius: 3.6104
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  shape:
+    fn: shape
+    centroid:
+    - 4.1014
+    - 4.0992
+    - 3.961
+    - 3.9256
+    - 3.8619
+    - 3.6101
+    - 3.281
+    - 2.7971
+    - 2.3167
+    - 1.8289
+    - 0.7939
+    - 0.0
+    atr_length: 14
+    clip: 8.0
+detect:
+  long: shape <= $radius
+claim:
+  horizon_bars: 6
+  direction: with
+  move_atr: 2.0
+status: rejected
+results:
+  tested: '2026-10-13'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 764
+  excess_r: -0.003
+  ci: [-0.078, 0.072]
+  p: 0.94497
+  q: 1.0
+  hit: 0.217
+  baseline_hit: 0.184
+  backtest:
+    trades: 1224
+    e_r: -0.091
+    ci: [-0.149, -0.033]
+    pf: 0.85
+    total_r: -111.7
+    cost_atr: 0.076
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.00 R, 90% CI top +0.07 < 0.1; as a trade -0.09R after costs on 1224'
+  report: results/formations/disc_ger40_h1_252699_up06.md

@@ -1,10 +1,10 @@
 # Formation discovery: every scan
 
-Written 2026-10-13 03:04 UTC by the Lab (src/tradelab/formations/discover.py, steps 8-9). The scans are listed in control/discover.yaml; one table per scan in this folder.
+Written 2026-10-13 03:19 UTC by the Lab (src/tradelab/formations/discover.py, steps 8-9). The scans are listed in control/discover.yaml; one table per scan in this folder.
 
-**Counted:** 138 discovery candidates in the ledger's pool `formations`, which holds 397 trials (35% of it). Every trial raises m in the Formationer's Benjamini-Hochberg correction (q = p · m / rank), so each scan makes every formation's test harder: a scan worth running finds more than it costs.
+**Counted:** 155 discovery candidates in the ledger's pool `formations`, which holds 415 trials (37% of it). Every trial raises m in the Formationer's Benjamini-Hochberg correction (q = p · m / rank), so each scan makes every formation's test harder: a scan worth running finds more than it costs.
 
-**Pace:** one new scan at a time, after the last one’s verdicts. Next: ger40_h1_252699 (no filed candidate waits for a verdict; it runs once its history is on disk).
+**Pace:** one new scan at a time, after the last one’s verdicts. Next: xagusd_h1_252699 (no filed candidate waits for a verdict; it runs once its history is on disk).
 
 | scan | symbol | tf | run | events | candidates | counted | filed | verdicts |
 |---|---|---|---|---|---|---|---|---|
@@ -24,8 +24,8 @@ Written 2026-10-13 03:04 UTC by the Lab (src/tradelab/formations/discover.py, st
 | [xtiusd_h4_252699](xtiusd_h4_252699.md) | XTIUSD | H4 | 2026-10-13 | 911 | 4 | 4 | 4 | 4 rejected |
 | [us500_h1_252699](us500_h1_252699.md) | US500 | H1 | 2026-10-13 | 3,655 | 13 | 13 | 12 | 12 rejected |
 | [us500_h4_252699](us500_h4_252699.md) | US500 | H4 | 2026-10-13 | 1,032 | 4 | 4 | 4 | 4 rejected |
-| ger40_h1_252699 | GER40 | H1 | not yet | – | – | 0 | 0 | – |
-| ger40_h4_252699 | GER40 | H4 | not yet | – | – | 0 | 0 | – |
+| [ger40_h1_252699](ger40_h1_252699.md) | GER40 | H1 | 2026-10-13 | 3,474 | 13 | 13 | 12 | 11 rejected, 1 needs_more_data |
+| [ger40_h4_252699](ger40_h4_252699.md) | GER40 | H4 | 2026-10-13 | 966 | 4 | 4 | 4 | 4 rejected |
 | xagusd_h1_252699 | XAGUSD | H1 | not yet | – | – | 0 | 0 | – |
 | xagusd_h4_252699 | XAGUSD | H4 | not yet | – | – | 0 | 0 | – |
 | audusd_h1_252699 | AUDUSD | H1 | not yet | – | – | 0 | 0 | – |

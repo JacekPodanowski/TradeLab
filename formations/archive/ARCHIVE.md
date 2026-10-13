@@ -286,3 +286,7 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-13 · **disc_xtiusd_h4_252699_down02** · rejected; 893 events; excess +0.04 R; as a trade -0.12R after costs on 1,487
 - 2026-10-13 · **disc_xtiusd_h4_252699_up01** · rejected; 822 events; excess -0.00 R; as a trade -0.06R after costs on 1,487
 - 2026-10-13 · **disc_xtiusd_h4_252699_up02** · rejected; 965 events; excess -0.01 R; as a trade -0.07R after costs on 1,556
+- 2026-10-13 · **disc_us500_h4_252699_down01** · rejected; 1,157 events; excess +0.02 R; as a trade -0.17R after costs on 2,114
+- 2026-10-13 · **disc_us500_h4_252699_down02** · rejected; 1,002 events; excess -0.07 R; as a trade -0.21R after costs on 1,764
+- 2026-10-13 · **disc_us500_h4_252699_up01** · rejected; 783 events; excess -0.01 R; as a trade -0.10R after costs on 1,448
+- 2026-10-13 · **disc_us500_h4_252699_up02** · rejected; 1,197 events; excess -0.02 R; as a trade -0.13R after costs on 1,918

@@ -1,0 +1,101 @@
+# Harvested from explore-20261013-0258#1 by the free research agents (2026-10-13); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: xauusd_vwap_ema_regime
+  version: 1
+  name: Gold VWAP/EMA regime pullback (close-only EMA trail)
+  author: webharvester
+  created: '2026-10-13'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD M15. 200-EMA sets the side (long above, short below); session VWAP must agree (close
+    above for longs, below for shorts). Entry: prior bar pulled back to the 50-EMA (low <= EMA50 for longs) and the current
+    bar closes back through it in the trade direction (rejection). Initial stop 1.5 ATR(14). Exit: close-only trail on the
+    50-EMA, wicks ignored. Sizing 1% risk; daily loss cap 3R. Source: Bhatti, "A Regime-Filtered Intraday Trading Framework
+    for Gold" (SSRN 6650958), rules as coded at github.com/mrZtrader68/gc-strategies.
+
+    '
+  tags:
+  - trend
+  - pullback
+  - vwap
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261013-0258#1
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - M15
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 48h
+params:
+  ema_fast: 50
+  ema_regime: 200
+  atr_len: 14
+  sl_atr: 1.5
+indicators:
+  ema50:
+    fn: ema
+    length: $ema_fast
+  ema200:
+    fn: ema
+    length: $ema_regime
+  atr:
+    fn: atr
+    length: $atr_len
+  vwap:
+    fn: vwap
+open:
+  long:
+    trigger: close > ema200 and close > vwap.value and low[1] <= ema50[1] and close > ema50 and close > open
+    order:
+      type: market
+  short:
+    trigger: close < ema200 and close < vwap.value and high[1] >= ema50[1] and close < ema50 and close < open
+    order:
+      type: market
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  trailing:
+    type: ema
+    length: $ema_fast
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+    ema_fast:
+      role: entry
+      choices:
+      - 20
+      - 50
+      - 100
+    ema_regime:
+      role: filter
+      choices:
+      - 100
+      - 200
+    atr_len:
+      role: stop
+      choices:
+      - 10
+      - 14
+      - 21
+risk:
+  size: default

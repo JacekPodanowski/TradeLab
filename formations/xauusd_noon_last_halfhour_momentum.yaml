@@ -1,0 +1,68 @@
+# Harvested from explore-20261013-0258#2 by the free research agents (2026-10-13); imported untested (T-64).
+formation: '1'
+id: xauusd_noon_last_halfhour_momentum
+name: Gold noon half-hour predicts the US-close half-hour
+kind: continuation
+source:
+  type: paper
+  ref: 'Xu, Zhang et al., Intraday return predictability: Evidence from commodity ETFs and their related volatility indices,
+    Resources Policy (2020)'
+  link: https://pmc.ncbi.nlm.nih.gov/articles/PMC7480318/
+  summary: 'GLD r5 (11:30-12:00 ET) predicts r13 (15:30-16:00 ET), in-sample beta 0.0436, t=3.03, R2 0.49%; out-of-sample
+    R2 0.26%; in the high-volatility subset beta 0.0591, t=2.82. The same pattern holds for silver (SLV r12, i.e. 15:00-15:30
+    ET) and, for the first half-hour only, oil (USO r1).
+
+    '
+  harvest: explore-20261013-0258#2
+description: 'The 11:30-12:00 ET (5th) half-hour bar closes up (down); price is claimed to continue in that direction into
+  the 15:30-16:00 close. On M30 bars the completion bar is the noon bar; the claim is measured over the 8 bars to the 16:00
+  close (the paper''s target is the last single half-hour).
+
+  '
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - M30
+session:
+  timezone: America/New_York
+  windows:
+  - - '11:30'
+    - '12:00'
+params: {}
+indicators:
+  atr:
+    fn: atr
+    length: 14
+detect:
+  long: close > close[1]
+  short: close < close[1]
+claim:
+  horizon_bars: 8
+  direction: with
+  move_atr: 0.5
+status: rejected
+results:
+  tested: '2026-10-13'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 3869
+  excess_r: 0.017
+  ci: [0.002, 0.032]
+  p: 0.05589
+  q: 0.3386
+  hit: 0.646
+  baseline_hit: 0.637
+  warnings: ['random bars reach the 0.5-ATR target first 64% of the time (> 60%): a wider target makes it a real
+      claim']
+  backtest:
+    trades: 3758
+    e_r: -0.1
+    ci: [-0.119, -0.081]
+    pf: 0.72
+    total_r: -376.1
+    cost_atr: 0.114
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.02 R, 90% CI top +0.03 < 0.1; as a trade -0.10R after costs on 3758'
+  report: results/formations/xauusd_noon_last_halfhour_momentum.md

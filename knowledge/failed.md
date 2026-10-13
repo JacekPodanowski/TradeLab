@@ -208,6 +208,10 @@ adds a line whenever a test fails (knowledge/README.md). The full files are in `
 - **A steady fall of 1.5 ATR over 12 bars, before a 2-ATR move down within 6 bars (XTIUSD H4)** · formation disc_xtiusd_h4_252699_down02 → archived: rejected; 893 events; excess +0.04 R; as a trade -0.12R after costs on 1,487 (2026-10-13)
 - **A steady fall of 1.5 ATR over 12 bars, before a 2-ATR move up within 6 bars (XTIUSD H4)** · formation disc_xtiusd_h4_252699_up01 → archived: rejected; 822 events; excess -0.00 R; as a trade -0.06R after costs on 1,487 (2026-10-13)
 - **A steady rise of 1.7 ATR over 12 bars, before a 2-ATR move up within 6 bars (XTIUSD H4)** · formation disc_xtiusd_h4_252699_up02 → archived: rejected; 965 events; excess -0.01 R; as a trade -0.07R after costs on 1,556 (2026-10-13)
+- **A steady rise of 1.8 ATR over 12 bars, before a 2-ATR move down within 6 bars (US500 H4)** · formation disc_us500_h4_252699_down01 → archived: rejected; 1,157 events; excess +0.02 R; as a trade -0.17R after costs on 2,114 (2026-10-13)
+- **A steady fall of 1.6 ATR over 12 bars, before a 2-ATR move down within 6 bars (US500 H4)** · formation disc_us500_h4_252699_down02 → archived: rejected; 1,002 events; excess -0.07 R; as a trade -0.21R after costs on 1,764 (2026-10-13)
+- **A steady fall of 1.9 ATR over 12 bars, before a 2-ATR move up within 6 bars (US500 H4)** · formation disc_us500_h4_252699_up01 → archived: rejected; 783 events; excess -0.01 R; as a trade -0.10R after costs on 1,448 (2026-10-13)
+- **A tight range (1.4 ATR high to low) over 12 bars, before a 2-ATR move up within 6 bars (US500 H4)** · formation disc_us500_h4_252699_up02 → archived: rejected; 1,197 events; excess -0.02 R; as a trade -0.13R after costs on 1,918 (2026-10-13)
 ## Strategies
 - **donchian_trend** · strategy → 3Y -0.05R/tr ±0.04 on 4683 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02) (archived 2026-10-03)
 - **ema_pullback** · strategy → 3Y -0.10R/tr ±0.02 on 9612 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02) (archived 2026-10-03)
