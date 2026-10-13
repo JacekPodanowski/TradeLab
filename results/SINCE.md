@@ -5,25 +5,25 @@ What the Lab produced since the Manager's and the Inventor's last run, then the 
 Research queue: empty: the cores are free.
 
 ## Manager: since its last run (2026-10-12 23:22, 3c40060)
-- backfill: 12 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
+- backfill: 13 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
   - keltner_breakout@v3 (new): 3Y +0.11R/tr ±0.07 on 1748 · 5Y +0.07R/tr ±0.05 on 2831 · 10Y +0.05R/tr ±0.04 on 5209
   - index_orb@v4 (new): 3Y +0.11R/tr ±0.15 on 508 · 5Y +0.15R/tr ±0.12 on 860 · 10Y +0.15R/tr ±0.09 on 1676
   - vwap_trend_pullback@v1 (new): 3Y +0.17R/tr ±0.15 on 518 · 5Y +0.19R/tr ±0.13 on 785 · 10Y +0.07R/tr ±0.10 on 1282
-  - … 9 more
-- formation verdicts: 5 new or moved → results/formations/INDEX.md:
+  - … 10 more
+- formation verdicts: 6 new or moved → results/formations/INDEX.md:
   - disc_usdjpy_h1_252699_up06: needs_more_data (inconclusive: excess +0.06 R, q 0.284; as a trade -0.04R after costs on 1522)
-  - disc_nas100_h4_252699_up02: rejected (no edge: excess -0.06 R, 90% CI top +0.02 < 0.1; as a trade -0.02R after costs on 1453)
-  - … 3 more
+  - disc_xauusd_h4_252699_up02: needs_more_data (inconclusive: excess +0.04 R, q 0.813; as a trade -0.00R after costs on 1543)
+  - … 4 more
 - job answers: 17 new → results/jobs/<name>.md: auto-placebo-ger40_h1_dual_ma_long_trend-v4, auto-placebo-ger40_h1_dual_ma_long_trend-v5, auto-placebo-ichimoku_gold_breakout-v1 …
 - evolver: 7 search(es) → results/EVOLVER.md: 6 kept, 1 refused, 0 error(s)
   - ger40_h1_dual_ma_long_trend: nothing (no evolution: no step better on train, at full and half steps)
   - ichimoku_dax_kumo: nothing (no evolution: no step better on train, at full and half steps)
-- drafts from the free agents → research/intake.jsonl: 13 archived, 1 duplicate, 18 imported
+- drafts from the free agents → research/intake.jsonl: 13 archived, 1 duplicate, 19 imported
   - nr7_breakout: duplicate (knowledge/failed.md names it: - **K-volatility-003 · Compression comes before ex)
-- archived: 79 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- archived: 86 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-13 · **ichimoku_cloud_confluence** · 3Y -0.23R/tr ±0.15 on 1121: loses now, the interval is below 0
   - 2026-10-13 · **jp225_orb** · 3Y -0.048R/tr on 428 (not above +0.02: no edge now), 10Y -84.8R (-0.07R/tr) on 1236: none overall
-  - … 77 more
+  - … 84 more
 - nothing new: version switches, strategies from formations
 
 Decisions left for the Manager:
@@ -31,39 +31,40 @@ Decisions left for the Manager:
 - harvested drafts that survived (review against the item's Rules, MANAGER.md task 4): xauusd_h4_donchian, xauusd_h4_breakout_ema, golden_master, bb_rsi_mean_reversion_h4, ger40_h1_dual_ma_long_trend …
 - 'looks broken' items: 4 → results/ARCHIVE.md: strategy apex_180d_breakout: v1: 31 trades over 10Y (under 100): untes; strategy xagusd_h1_ema_cross: v1: 16 trades over 10Y (under 100): unte; strategy xrp_d1_adx_directional: v1: 59 trades over 10Y (under 100): u …
 - archive rule lists 0 strategy family(ies), 4 formation(s) → `tradelab archive suggest`
-- with the Inventor (7 days): apex_180d_breakout, btc_asian_sweep_reclaim, ema200_adx_gold_cross, fx_ema_cross_daily_trend, ger40_ma_stack_rsi_engulf_long …
-- formations inconclusive on all 10 years: trend_crash_rebound_wide, disc_usdjpy_h1_252699_up06
+- with the Inventor (7 days): apex_180d_breakout, btc_asian_sweep_reclaim, ema200_adx_gold_cross, fx_ema_cross_daily_trend, gaussian_macd_rsi …
+- formations inconclusive on all 10 years: trend_crash_rebound_wide, disc_usdjpy_h1_252699_up06, disc_xauusd_h4_252699_up02
 
 ## Inventor: since its last run (2026-10-13 00:17, 7d22e14)
-- backfill: 12 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
+- backfill: 13 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
   - keltner_breakout@v3 (new): 3Y +0.11R/tr ±0.07 on 1748 · 5Y +0.07R/tr ±0.05 on 2831 · 10Y +0.05R/tr ±0.04 on 5209
   - index_orb@v4 (new): 3Y +0.11R/tr ±0.15 on 508 · 5Y +0.15R/tr ±0.12 on 860 · 10Y +0.15R/tr ±0.09 on 1676
   - vwap_trend_pullback@v1 (new): 3Y +0.17R/tr ±0.15 on 518 · 5Y +0.19R/tr ±0.13 on 785 · 10Y +0.07R/tr ±0.10 on 1282
-  - … 9 more
-- formation verdicts: 5 new or moved → results/formations/INDEX.md:
+  - … 10 more
+- formation verdicts: 6 new or moved → results/formations/INDEX.md:
   - disc_usdjpy_h1_252699_up06: needs_more_data (inconclusive: excess +0.06 R, q 0.284; as a trade -0.04R after costs on 1522)
-  - disc_nas100_h4_252699_up02: rejected (no edge: excess -0.06 R, 90% CI top +0.02 < 0.1; as a trade -0.02R after costs on 1453)
-  - … 3 more
+  - disc_xauusd_h4_252699_up02: needs_more_data (inconclusive: excess +0.04 R, q 0.813; as a trade -0.00R after costs on 1543)
+  - … 4 more
 - job answers: 17 new → results/jobs/<name>.md: auto-placebo-ger40_h1_dual_ma_long_trend-v4, auto-placebo-ger40_h1_dual_ma_long_trend-v5, auto-placebo-ichimoku_gold_breakout-v1 …
 - evolver: 7 search(es) → results/EVOLVER.md: 6 kept, 1 refused, 0 error(s)
   - ger40_h1_dual_ma_long_trend: nothing (no evolution: no step better on train, at full and half steps)
   - ichimoku_dax_kumo: nothing (no evolution: no step better on train, at full and half steps)
-- drafts from the free agents → research/intake.jsonl: 13 archived, 1 duplicate, 18 imported
+- drafts from the free agents → research/intake.jsonl: 13 archived, 1 duplicate, 19 imported
   - nr7_breakout: duplicate (knowledge/failed.md names it: - **K-volatility-003 · Compression comes before ex)
-- archived: 79 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- archived: 86 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-13 · **ichimoku_cloud_confluence** · 3Y -0.23R/tr ±0.15 on 1121: loses now, the interval is below 0
   - 2026-10-13 · **jp225_orb** · 3Y -0.048R/tr on 428 (not above +0.02: no edge now), 10Y -84.8R (-0.07R/tr) on 1236: none overall
-  - … 77 more
+  - … 84 more
 - nothing new: version switches, strategies from formations
 
 Decisions left for the Inventor:
-- with the Inventor (7 days): apex_180d_breakout, btc_asian_sweep_reclaim, ema200_adx_gold_cross, fx_ema_cross_daily_trend, ger40_ma_stack_rsi_engulf_long …
-- formations inconclusive on all 10 years: trend_crash_rebound_wide, disc_usdjpy_h1_252699_up06
+- with the Inventor (7 days): apex_180d_breakout, btc_asian_sweep_reclaim, ema200_adx_gold_cross, fx_ema_cross_daily_trend, gaussian_macd_rsi …
+- formations inconclusive on all 10 years: trend_crash_rebound_wide, disc_usdjpy_h1_252699_up06, disc_xauusd_h4_252699_up02
 
-## Inbox: 8 file(s) waiting → research/inbox/free/<name>.md
+## Inbox: 9 file(s) waiting → research/inbox/free/<name>.md
 - explore-20261013-0056: testable 3 (3 strategy), files imported 2
 - explore-20261013-0118: testable 3 (3 formation), files imported 3
 - explore-20261013-0138: testable 2 (1 strategy, 1 rule), files imported 1
+- explore-20261013-0200: testable 2 (1 strategy, 1 rule), files imported 1
 - fx-majors-d1-h4-trend-rules-after-costs: testable 2 (1 strategy, 1 formation), files imported 2
 - gold-fx-d1-short-term-patterns-exact-rules: testable 4 (4 strategy), files imported 3
 - ichimoku-and-cloud-rules-gold-indices-with-costs: testable 5 (4 strategy, 1 rule), files imported 4

@@ -1,10 +1,10 @@
 # Formation discovery: every scan
 
-Written 2026-10-13 02:01 UTC by the Lab (src/tradelab/formations/discover.py, steps 8-9). The scans are listed in control/discover.yaml; one table per scan in this folder.
+Written 2026-10-13 02:15 UTC by the Lab (src/tradelab/formations/discover.py, steps 8-9). The scans are listed in control/discover.yaml; one table per scan in this folder.
 
-**Counted:** 101 discovery candidates in the ledger's pool `formations`, which holds 359 trials (28% of it). Every trial raises m in the Formationer's Benjamini-Hochberg correction (q = p · m / rank), so each scan makes every formation's test harder: a scan worth running finds more than it costs.
+**Counted:** 105 discovery candidates in the ledger's pool `formations`, which holds 363 trials (29% of it). Every trial raises m in the Formationer's Benjamini-Hochberg correction (q = p · m / rank), so each scan makes every formation's test harder: a scan worth running finds more than it costs.
 
-**Pace:** one new scan at a time, after the last one’s verdicts. Next: eurusd_h4_252699, waiting for the verdicts of 4 filed candidates (disc_xauusd_h4_252699_down01, disc_xauusd_h4_252699_down02, disc_xauusd_h4_252699_up01, disc_xauusd_h4_252699_up02).
+**Pace:** one new scan at a time, after the last one’s verdicts. Next: gbpusd_h4_252699 (no filed candidate waits for a verdict; it runs once its history is on disk).
 
 | scan | symbol | tf | run | events | candidates | counted | filed | verdicts |
 |---|---|---|---|---|---|---|---|---|
@@ -16,8 +16,8 @@ Written 2026-10-13 02:01 UTC by the Lab (src/tradelab/formations/discover.py, st
 | [btcusd_h1_252699](btcusd_h1_252699.md) | BTCUSD | H1 | 2026-10-13 | 3,076 | 12 | 12 | 9 | 9 rejected |
 | [xtiusd_h1_252699](xtiusd_h1_252699.md) | XTIUSD | H1 | 2026-10-13 | 3,150 | 12 | 12 | 10 | 10 rejected |
 | [nas100_h4_252699](nas100_h4_252699.md) | NAS100 | H4 | 2026-10-13 | 1,087 | 4 | 4 | 4 | 4 rejected |
-| [xauusd_h4_252699](xauusd_h4_252699.md) | XAUUSD | H4 | 2026-10-13 | 959 | 4 | 4 | 4 | 4 untested |
-| eurusd_h4_252699 | EURUSD | H4 | not yet | – | – | 0 | 0 | – |
+| [xauusd_h4_252699](xauusd_h4_252699.md) | XAUUSD | H4 | 2026-10-13 | 959 | 4 | 4 | 4 | 3 rejected, 1 needs_more_data |
+| [eurusd_h4_252699](eurusd_h4_252699.md) | EURUSD | H4 | 2026-10-13 | 1,022 | 4 | 4 | 4 | 4 rejected |
 | gbpusd_h4_252699 | GBPUSD | H4 | not yet | – | – | 0 | 0 | – |
 | usdjpy_h4_252699 | USDJPY | H4 | not yet | – | – | 0 | 0 | – |
 | btcusd_h4_252699 | BTCUSD | H4 | not yet | – | – | 0 | 0 | – |

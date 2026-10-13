@@ -1,0 +1,91 @@
+# Harvested from explore-20261013-0200#1 by the free research agents (2026-10-13); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: gaussian_macd_rsi
+  version: 1
+  name: MACD zero-cross with RSI gate (Gaussian MACD RSI v2, standard-MACD form)
+  author: webharvester
+  created: '2026-10-13'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD. Momentum entry: go long when MACD crosses above its zero line while RSI is above
+    50; go short on the mirror. Exit when MACD crosses its signal line. The source uses a Gaussian-smoothed MACD ("Gaussian
+    MACD RSI v2", pjmauldin, TradingView script DIIm7sn0); the Gaussian filter is not in the vocabulary, so this draft uses
+    the standard MACD (12/26/9) and tests the zero-cross + RSI-gate logic. Source: pjmauldin, TradingView.
+
+    '
+  tags:
+  - momentum
+  - macd
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261013-0200#1
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - H4
+  context_timeframes: []
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 240h
+params:
+  rsi_len: 14
+  rsi_gate: 50
+  sl_atr: 2.0
+  tp_atr: 3.0
+indicators:
+  macd:
+    fn: macd
+    fast: 12
+    slow: 26
+    signal: 9
+  rsi:
+    fn: rsi
+    length: $rsi_len
+  atr:
+    fn: atr
+    length: 14
+open:
+  long:
+    trigger: cross_above(macd.line, 0) and rsi > $rsi_gate
+    order:
+      type: market
+  short:
+    trigger: cross_below(macd.line, 0) and rsi < $rsi_gate
+    order:
+      type: market
+  max_per_day: 2
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    atr: $tp_atr
+  exit_when: cross_above(macd.line, macd.signal) or cross_below(macd.line, macd.signal)
+evolution:
+  tune:
+    rsi_gate:
+      role: filter
+      min: 45
+      max: 55
+      step: 1
+    sl_atr:
+      role: stop
+    tp_atr:
+      role: target
+risk:
+  size: default

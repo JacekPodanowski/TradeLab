@@ -3,16 +3,13 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- formation **disc_xtiusd_h1_252699_down01**: rejected; 3,050 events; excess +0.02 R; as a trade -0.18R after costs on 4,126
-- formation **disc_xtiusd_h1_252699_down02**: rejected; 2,439 events; excess +0.04 R; as a trade -0.14R after costs on 3,456
-- formation **disc_xtiusd_h1_252699_down03**: rejected; 2,174 events; excess -0.06 R; as a trade -0.24R after costs on 2,820
-- formation **disc_xtiusd_h1_252699_down04**: rejected; 1,501 events; excess +0.03 R; as a trade -0.17R after costs on 2,344
-- formation **disc_xtiusd_h1_252699_down05**: rejected; 1,105 events; excess +0.01 R; as a trade -0.15R after costs on 1,495
-- formation **disc_xtiusd_h1_252699_up01**: rejected; 2,666 events; excess +0.01 R; as a trade -0.12R after costs on 3,645
-- formation **disc_xtiusd_h1_252699_up02**: rejected; 2,957 events; excess +0.01 R; as a trade -0.13R after costs on 3,850
-- formation **disc_xtiusd_h1_252699_up03**: rejected; 1,748 events; excess +0.04 R; as a trade -0.10R after costs on 2,555
-- formation **disc_xtiusd_h1_252699_up04**: rejected; 2,240 events; excess +0.02 R; as a trade -0.15R after costs on 2,814
-- formation **disc_xtiusd_h1_252699_up05**: rejected; 997 events; excess -0.00 R; as a trade -0.13R after costs on 1,198
+- formation **disc_nas100_h4_252699_down01**: rejected; 1,141 events; excess +0.02 R; as a trade -0.12R after costs on 2,026
+- formation **disc_nas100_h4_252699_down02**: rejected; 913 events; excess +0.05 R; as a trade -0.12R after costs on 1,546
+- formation **disc_nas100_h4_252699_up01**: rejected; 1,192 events; excess -0.01 R; as a trade -0.06R after costs on 1,952
+- formation **disc_nas100_h4_252699_up02**: rejected; 780 events; excess -0.06 R; as a trade -0.02R after costs on 1,453
+- formation **disc_xauusd_h4_252699_down01**: rejected; 1,199 events; excess +0.01 R; as a trade -0.09R after costs on 1,973
+- formation **disc_xauusd_h4_252699_down02**: rejected; 916 events; excess -0.01 R; as a trade -0.12R after costs on 1,669
+- formation **disc_xauusd_h4_252699_up01**: rejected; 1,078 events; excess -0.06 R; as a trade -0.07R after costs on 1,905
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-13 · **three_day_pullback** · 3Y -0.040R/tr on 781 (not above +0.02: no edge now), 10Y -116.7R (-0.04R/tr) on 2662: none overall
@@ -121,6 +118,9 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - formation: 2026-10-13 · **disc_xtiusd_h1_252699_down03** · rejected; 2,174 events; excess -0.06 R; as a trade -0.24R after costs on 2,820
 - formation: 2026-10-13 · **disc_xtiusd_h1_252699_down02** · rejected; 2,439 events; excess +0.04 R; as a trade -0.14R after costs on 3,456
 - formation: 2026-10-13 · **disc_xtiusd_h1_252699_down01** · rejected; 3,050 events; excess +0.02 R; as a trade -0.18R after costs on 4,126
+- formation: 2026-10-13 · **disc_xauusd_h4_252699_up01** · rejected; 1,078 events; excess -0.06 R; as a trade -0.07R after costs on 1,905
+- formation: 2026-10-13 · **disc_xauusd_h4_252699_down02** · rejected; 916 events; excess -0.01 R; as a trade -0.12R after costs on 1,669
+- formation: 2026-10-13 · **disc_xauusd_h4_252699_down01** · rejected; 1,199 events; excess +0.01 R; as a trade -0.09R after costs on 1,973
 - formation: 2026-10-13 · **disc_xauusd_h1_252699_up05** · rejected; 2,118 events; excess +0.00 R; as a trade -0.09R after costs on 2,543
 - formation: 2026-10-13 · **disc_xauusd_h1_252699_up04** · rejected; 1,932 events; excess -0.07 R; as a trade -0.14R after costs on 2,781
 - formation: 2026-10-13 · **disc_xauusd_h1_252699_up03** · rejected; 2,912 events; excess +0.02 R; as a trade -0.07R after costs on 3,484
@@ -141,6 +141,10 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - formation: 2026-10-13 · **disc_usdjpy_h1_252699_down03** · rejected; 3,140 events; excess +0.04 R; as a trade -0.12R after costs on 3,841
 - formation: 2026-10-13 · **disc_usdjpy_h1_252699_down02** · rejected; 3,144 events; excess -0.03 R; as a trade -0.16R after costs on 4,201
 - formation: 2026-10-13 · **disc_usdjpy_h1_252699_down01** · rejected; 3,674 events; excess -0.02 R; as a trade -0.16R after costs on 4,606
+- formation: 2026-10-13 · **disc_nas100_h4_252699_up02** · rejected; 780 events; excess -0.06 R; as a trade -0.02R after costs on 1,453
+- formation: 2026-10-13 · **disc_nas100_h4_252699_up01** · rejected; 1,192 events; excess -0.01 R; as a trade -0.06R after costs on 1,952
+- formation: 2026-10-13 · **disc_nas100_h4_252699_down02** · rejected; 913 events; excess +0.05 R; as a trade -0.12R after costs on 1,546
+- formation: 2026-10-13 · **disc_nas100_h4_252699_down01** · rejected; 1,141 events; excess +0.02 R; as a trade -0.12R after costs on 2,026
 - formation: 2026-10-13 · **disc_gbpusd_h1_252699_up06** · rejected; 594 events; excess +0.07 R; as a trade -0.08R after costs on 847
 - formation: 2026-10-13 · **disc_gbpusd_h1_252699_up05** · rejected; 2,021 events; excess -0.00 R; as a trade -0.12R after costs on 2,433
 - formation: 2026-10-13 · **disc_gbpusd_h1_252699_up04** · rejected; 1,752 events; excess +0.05 R; as a trade -0.07R after costs on 2,523
@@ -392,3 +396,4 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 ## Formations inconclusive on the full period (a strategy test, or archive)
 - **trend_crash_rebound_wide**: inconclusive: excess -0.00 R, q 0.997; as a trade +0.05R after costs on 337
 - **disc_usdjpy_h1_252699_up06**: inconclusive: excess +0.06 R, q 0.284; as a trade -0.04R after costs on 1522
+- **disc_xauusd_h4_252699_up02**: inconclusive: excess +0.04 R, q 0.813; as a trade -0.00R after costs on 1543

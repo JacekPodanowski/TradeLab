@@ -1,6 +1,6 @@
 # Formations: the Formationer's verdicts
 
-needs_more_data 5 · rejected 4
+needs_more_data 6 · rejected 4
 
 Excess = the claim's trade in R before costs vs the same trade on random bars at the same hour and volatility (study 3; a value marked ATR is from an older study, waiting for its re-test); q = Benjamini-Hochberg over every test ever run. Backtest = the claim as a trade after costs (a screen unless the excess passed FDR). Rules: src/tradelab/formations/run.py.
 
@@ -9,9 +9,10 @@ Excess = the claim's trade in R before costs vs the same trade on random bars at
 | [island_reversal_bottom_wide](island_reversal_bottom_wide.md) | needs_more_data | 38 | +0.390 R | [+0.122, +0.659] | - | - | 38 events < 100 |
 | [disc_nas100_h1_252699_up06](disc_nas100_h1_252699_up06.md) | needs_more_data | 817 | +0.154 R | [+0.083, +0.225] | 0.0075 | +0.054R | edge +0.15 R (q 0.008), +0.05R/trade, CI spans 0 |
 | [disc_usdjpy_h1_252699_up06](disc_usdjpy_h1_252699_up06.md) | needs_more_data | 1226 | +0.065 R | [+0.009, +0.121] | 0.2840 | -0.043R | inconclusive: excess +0.06 R, q 0.284; as a trade -0.04R after costs on 1522 |
+| [disc_xauusd_h4_252699_up02](disc_xauusd_h4_252699_up02.md) | needs_more_data | 980 | +0.036 R | [-0.031, +0.102] | 0.8127 | -0.001R | inconclusive: excess +0.04 R, q 0.813; as a trade -0.00R after costs on 1543 |
 | [trend_crash_rebound_wide](trend_crash_rebound_wide.md) | needs_more_data | 144 | -0.002 R | [-0.152, +0.147] | 0.9972 | +0.054R | inconclusive: excess -0.00 R, q 0.997; as a trade +0.05R after costs on 337 |
 | [quarter_hour_boundary_reversal](quarter_hour_boundary_reversal.md) | needs_more_data | - | - | - | - | - | its worker died 3 times (out of memory?): too big for this machine's research memory (LAB_RAM_MB) |
-| [disc_nas100_h4_252699_up02](disc_nas100_h4_252699_up02.md) | rejected | 780 | -0.057 R | [-0.134, +0.019] | 0.6189 | -0.022R | no edge: excess -0.06 R, 90% CI top +0.02 < 0.1; as a trade -0.02R after costs on 1453 |
-| [disc_nas100_h4_252699_down02](disc_nas100_h4_252699_down02.md) | rejected | 913 | +0.049 R | [-0.023, +0.120] | 0.7004 | -0.121R | doesn't pay: excess +0.05 R (q 0.700), but as a trade -0.12R after costs, 90% CI top -0.07 < 0 on 1546 |
-| [disc_nas100_h4_252699_down01](disc_nas100_h4_252699_down01.md) | rejected | 1141 | +0.023 R | [-0.037, +0.082] | 0.9428 | -0.121R | no edge: excess +0.02 R, 90% CI top +0.08 < 0.1; as a trade -0.12R after costs on 2026 |
-| [disc_nas100_h4_252699_up01](disc_nas100_h4_252699_up01.md) | rejected | 1192 | -0.008 R | [-0.066, +0.051] | 1.0000 | -0.060R | no edge: excess -0.01 R, 90% CI top +0.05 < 0.1; as a trade -0.06R after costs on 1952 |
+| [disc_eurusd_h4_252699_up02](disc_eurusd_h4_252699_up02.md) | rejected | 1083 | +0.031 R | [-0.030, +0.093] | 0.8339 | -0.047R | no edge: excess +0.03 R, 90% CI top +0.09 < 0.1; as a trade -0.05R after costs on 1718 |
+| [disc_eurusd_h4_252699_up01](disc_eurusd_h4_252699_up01.md) | rejected | 1015 | -0.023 R | [-0.086, +0.039] | - | -0.078R | no edge: excess -0.02 R, 90% CI top +0.04 < 0.1; as a trade -0.08R after costs on 1779 |
+| [disc_eurusd_h4_252699_down01](disc_eurusd_h4_252699_down01.md) | rejected | 878 | +0.016 R | [-0.052, +0.084] | 1.0000 | -0.022R | no edge: excess +0.02 R, 90% CI top +0.08 < 0.1; as a trade -0.02R after costs on 1548 |
+| [disc_eurusd_h4_252699_down02](disc_eurusd_h4_252699_down02.md) | rejected | 1203 | +0.005 R | [-0.053, +0.062] | 1.0000 | -0.048R | no edge: excess +0.00 R, 90% CI top +0.06 < 0.1; as a trade -0.05R after costs on 1989 |
