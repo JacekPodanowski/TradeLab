@@ -323,3 +323,4 @@
 {"name": "prior_bar_breach_commitment", "kind": "formation", "source": "", "date": "2026-10-13", "state": "archived", "why": "rejected; 27,239 events; excess -0.00 R; as a trade -0.16R after costs on 37,085"}
 {"name": "prior_day_extreme_continuation", "kind": "formation", "source": "explore-20261013-0443#2", "title": "Prior-day-extreme continuation", "date": "2026-10-13", "state": "imported", "why": "", "file": "formations/prior_day_extreme_continuation.yaml", "fingerprint": "c075e8a17e1619bb"}
 {"name": "gold_zscore_reversion", "kind": "strategy", "source": "explore-20261013-0347#1", "date": "2026-10-13", "state": "archived", "why": "3Y -0.004R/tr on 7743 (not above +0.02: no edge now), 10Y -99.4R (-0.00R/tr) on 25836: none overall"}
+{"name": "prior_day_extreme_continuation", "kind": "formation", "source": "", "date": "2026-10-13", "state": "archived", "why": "rejected; 19,518 events; excess +0.01 R; as a trade -0.18R after costs on 32,627"}

@@ -3,11 +3,7 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- strategy **gold_zscore_reversion**: 3Y -0.004R/tr on 7743 (not above +0.02: no edge now), 10Y -99.4R (-0.00R/tr) on 25836: none overall
-- formation **disc_xmrusd_h1_252699_down01**: rejected; 567 events; excess +0.02 R; as a trade -1.00R after costs on 1,227
-- formation **disc_xmrusd_h1_252699_down02**: rejected; 738 events; excess -0.03 R; as a trade -1.03R after costs on 1,395
-- formation **disc_xmrusd_h1_252699_up01**: rejected; 762 events; excess -0.08 R; as a trade -0.64R after costs on 1,083
-- formation **disc_xmrusd_h1_252699_up02**: rejected; 555 events; excess +0.01 R; as a trade -0.59R after costs on 829
+- formation **prior_day_extreme_continuation**: rejected; 19,518 events; excess +0.01 R; as a trade -0.18R after costs on 32,627
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-13 · **three_day_pullback** · 3Y -0.040R/tr on 781 (not above +0.02: no edge now), 10Y -116.7R (-0.04R/tr) on 2662: none overall
@@ -109,6 +105,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - formation: 2026-10-13 · **xauusd_noon_last_halfhour_momentum** · rejected; 3,869 events; excess +0.02 R; as a trade -0.10R after costs on 3,758
 - formation: 2026-10-13 · **td_setup_9_exhaustion** · rejected; 16,602 events; excess +0.01 R; as a trade -0.09R after costs on 17,299
 - formation: 2026-10-13 · **reversed_donchian_mr** · rejected; 5,626 events; excess -0.03 R; as a trade -0.16R after costs on 10,662
+- formation: 2026-10-13 · **prior_day_extreme_continuation** · rejected; 19,518 events; excess +0.01 R; as a trade -0.18R after costs on 32,627
 - formation: 2026-10-13 · **prior_bar_breach_commitment** · rejected; 27,239 events; excess -0.00 R; as a trade -0.16R after costs on 37,085
 - formation: 2026-10-13 · **outside_day_reversal** · rejected; 3,884 events; excess +0.00 R; as a trade -0.26R after costs on 3,812
 - formation: 2026-10-13 · **herd_euphoria_streak** · rejected; 118 events; excess -0.02 R; as a trade -0.09R after costs on 162

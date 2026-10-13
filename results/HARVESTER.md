@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** idle
+**Agent:** running `explore-20261013-0503` since 2026-10-13T05:03:42Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -13,11 +13,11 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `gold-fx-d1-short-term-patterns-exact-rules` | result in research/inbox/free/gold-fx-d1-short-term-patterns-exact-rules.md (2026-10-13) · 2 searches of about 10 |
 | `fx-majors-d1-h4-trend-rules-after-costs` | result in research/inbox/free/fx-majors-d1-h4-trend-rules-after-costs.md (2026-10-13) · 16 searches of about 10 |
 | `oil-xtiusd-trend-and-inventory-day-rules` | result in research/inbox/free/oil-xtiusd-trend-and-inventory-day-rules.md (2026-10-13) · 17 searches of about 10 |
-| `explore-20261013-0258` | result in research/inbox/free/explore-20261013-0258.md (2026-10-13) · 32 searches of about 15 |
 | `explore-20261013-0321` | result in research/inbox/free/explore-20261013-0321.md (2026-10-13) · 7 searches of about 15 |
 | `explore-20261013-0347` | result in research/inbox/free/explore-20261013-0347.md (2026-10-13) · 0 searches of about 15 |
 | `explore-20261013-0426` | result in research/inbox/free/explore-20261013-0426.md (2026-10-13) · 22 searches of about 15 |
 | `explore-20261013-0443` | result in research/inbox/free/explore-20261013-0443.md (2026-10-13) · 13 searches of about 15 |
+| `explore-20261013-0503` | running |
 
 ## Imports
 
@@ -25,7 +25,7 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-10-13 | `formations/prior_day_extreme_continuation.yaml` | explore-20261013-0443#2 | testing |
+| 2026-10-13 | `prior_day_extreme_continuation` |  | archived: rejected; 19,518 events; excess +0.01 R; as a trade -0.18R after costs on 32,627 |
 | 2026-10-13 | `prior_bar_breach_commitment` |  | archived: rejected; 27,239 events; excess -0.00 R; as a trade -0.16R after costs on 37,085 |
 | 2026-10-13 | `zscore_extreme_reversion` |  | archived: rejected (its inverse too); 107,210 events; excess -0.03 R |
 | 2026-10-13 | `london_orb_xauusd` | explore-20261013-0347#2 | archived: 3Y -0.039R/tr on 196 (not above +0.02: no edge now), 10Y -14.9R (-0.06R/tr) on 2 |

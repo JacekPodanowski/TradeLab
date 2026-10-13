@@ -42,4 +42,28 @@ claim:
   horizon_bars: 20
   direction: with
   move_atr: 0.5
-status: untested
+status: rejected
+results:
+  tested: '2026-10-13'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 19518
+  excess_r: 0.007
+  ci: [-0.002, 0.017]
+  p: 0.2012
+  q: 0.6499
+  hit: 0.669
+  baseline_hit: 0.664
+  warnings: ['random bars reach the 0.5-ATR target first 66% of the time (> 60%): a wider target makes it a real
+      claim']
+  backtest:
+    trades: 32627
+    e_r: -0.177
+    ci: [-0.186, -0.169]
+    pf: 0.56
+    total_r: -5790.6
+    cost_atr: 0.194
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.01 R, 90% CI top +0.02 < 0.1; as a trade -0.18R after costs on 32627'
+  report: results/formations/prior_day_extreme_continuation.md

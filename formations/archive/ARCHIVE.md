@@ -392,3 +392,4 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-13 · **disc_xmrusd_h1_252699_down02** · rejected; 738 events; excess -0.03 R; as a trade -1.03R after costs on 1,395
 - 2026-10-13 · **disc_xmrusd_h1_252699_up01** · rejected; 762 events; excess -0.08 R; as a trade -0.64R after costs on 1,083
 - 2026-10-13 · **disc_xmrusd_h1_252699_up02** · rejected; 555 events; excess +0.01 R; as a trade -0.59R after costs on 829
+- 2026-10-13 · **prior_day_extreme_continuation** · rejected; 19,518 events; excess +0.01 R; as a trade -0.18R after costs on 32,627

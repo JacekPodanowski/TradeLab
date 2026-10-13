@@ -1,6 +1,6 @@
 # Formations: the Formationer's verdicts
 
-needs_more_data 10 · rejected 4
+needs_more_data 10 · rejected 1
 
 Excess = the claim's trade in R before costs vs the same trade on random bars at the same hour and volatility (study 3; a value marked ATR is from an older study, waiting for its re-test); q = Benjamini-Hochberg over every test ever run. Backtest = the claim as a trade after costs (a screen unless the excess passed FDR). Rules: src/tradelab/formations/run.py.
 
@@ -16,7 +16,4 @@ Excess = the claim's trade in R before costs vs the same trade on random bars at
 | [disc_xauusd_h4_252699_up02](disc_xauusd_h4_252699_up02.md) | needs_more_data | 980 | +0.036 R | [-0.031, +0.102] | 0.8127 | -0.001R | inconclusive: excess +0.04 R, q 0.813; as a trade -0.00R after costs on 1543 |
 | [trend_crash_rebound_wide](trend_crash_rebound_wide.md) | needs_more_data | 144 | -0.002 R | [-0.152, +0.147] | 0.9972 | +0.054R | inconclusive: excess -0.00 R, q 0.997; as a trade +0.05R after costs on 337 |
 | [quarter_hour_boundary_reversal](quarter_hour_boundary_reversal.md) | needs_more_data | - | - | - | - | - | its worker died 3 times (out of memory?): too big for this machine's research memory (LAB_RAM_MB) |
-| [disc_xmrusd_h1_252699_up01](disc_xmrusd_h1_252699_up01.md) | rejected | 762 | -0.083 R | [-0.153, -0.013] | 0.3359 | -0.639R | no edge: excess -0.08 R, 90% CI top -0.01 < 0.1; as a trade -0.64R after costs on 1083 |
-| [disc_xmrusd_h1_252699_down02](disc_xmrusd_h1_252699_down02.md) | rejected | 738 | -0.034 R | [-0.097, +0.030] | 0.8132 | -1.034R | no edge: excess -0.03 R, 90% CI top +0.03 < 0.1; as a trade -1.03R after costs on 1395 |
-| [disc_xmrusd_h1_252699_down01](disc_xmrusd_h1_252699_down01.md) | rejected | 567 | +0.018 R | [-0.061, +0.096] | 1.0000 | -0.996R | no edge: excess +0.02 R, 90% CI top +0.10 < 0.1; as a trade -1.00R after costs on 1227 |
-| [disc_xmrusd_h1_252699_up02](disc_xmrusd_h1_252699_up02.md) | rejected | 555 | +0.007 R | [-0.072, +0.086] | 1.0000 | -0.587R | no edge: excess +0.01 R, 90% CI top +0.09 < 0.1; as a trade -0.59R after costs on 829 |
+| [prior_day_extreme_continuation](prior_day_extreme_continuation.md) | rejected | 19518 | +0.007 R | [-0.002, +0.017] | 0.6499 | -0.177R | no edge: excess +0.01 R, 90% CI top +0.02 < 0.1; as a trade -0.18R after costs on 32627 |
