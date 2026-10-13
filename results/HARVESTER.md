@@ -2,27 +2,24 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** running `explore-20261013-2110` since 2026-10-13T22:13:14Z
+**Agent:** running `method-price-path-clustering-before-moves` since 2026-10-13T23:13:14Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
 | topic | state |
 |---|---|
-| `gold-session-and-calendar-rules-after-costs` | result in research/inbox/free/gold-session-and-calendar-rules-after-costs.md (2026-10-13) · 12 searches of about 10 |
-| `index-calendar-effects-nas100-us500-ger40` | result in research/inbox/free/index-calendar-effects-nas100-us500-ger40.md (2026-10-13) · 13 searches of about 10 |
-| `crypto-btc-eth-d1-trend-rules-with-fees` | result in research/inbox/free/crypto-btc-eth-d1-trend-rules-with-fees.md (2026-10-13) · 3 searches of about 10 |
-| `fx-carry-and-volatility-regime-rules-d1` | result in research/inbox/free/fx-carry-and-volatility-regime-rules-d1.md (2026-10-13) · 6 searches of about 10 |
-| `tradingview-xauusd-m15-h1-strategy-scan` | result in research/inbox/free/tradingview-xauusd-m15-h1-strategy-scan.md (2026-10-13) · 4 searches of about 10 |
-| `method-price-path-clustering-before-moves` | queued |
+| `method-price-path-clustering-before-moves` | running |
 | `method-evolutionary-search-step-rules` | queued |
 | `levels-touch-count-and-age-effect` | queued |
 | `fibonacci-retracement-reaction-vs-random` | queued |
 | `low-turnover-index-trend-rules-after-costs` | queued |
+| `prorealcode-index-fx-h1-strategy-scan` | queued |
+| `mql5-codebase-gold-index-h1-h4-scan` | queued |
 | `explore-20261013-1306` | failed (2 tries): give it a new id to run it again |
 | `explore-20261013-1506` | failed (2 tries): give it a new id to run it again |
 | `explore-20261013-1708` | failed (2 tries): give it a new id to run it again |
 | `explore-20261013-1909` | failed (2 tries): give it a new id to run it again |
-| `explore-20261013-2110` | running |
+| `explore-20261013-2110` | failed (2 tries): give it a new id to run it again |
 
 ## Imports
 
