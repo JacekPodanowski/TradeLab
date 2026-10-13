@@ -1,0 +1,113 @@
+# Harvested from ichimoku-and-cloud-rules-gold-indices-with-costs#3 by the free research agents (2026-10-13); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: ichimoku_dax_kumo
+  version: 1
+  name: Ichimoku Kumo breakout with multi-confirmation (DAX)
+  author: webharvester
+  created: '2026-10-13'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: GER40. Long when close crosses above the whole 26-bar-delayed Kumo cloud while the Tenkan
+    is above the Kijun, the cloud colour is bullish (unshifted Senkou A above Senkou B), the Chikou span is positive (close
+    above the close 26 bars ago) and the cloud is at least min_cloud_atr thick. Short is the mirror. Stop = 2.5 ATR (catastrophe
+    stop); exit on the opposite TK cross or a close back through the cloud. Source: warchhold.com, trial dossier 2026-10-02
+    (5m/15m DAX, no edge proven), https://warchhold.com/algostrategien/research/build/2026-10-02_dax_ichimoku_kumo_trend.
+
+    '
+  tags:
+  - trend
+  - breakout
+  - ichimoku
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: ichimoku-and-cloud-rules-gold-indices-with-costs#3
+market:
+  symbols:
+  - GER40
+  timeframes:
+  - H1
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: Europe/Berlin
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 09:00
+    - '17:30'
+  flatten:
+    before_weekend: true
+  max_hold: 72h
+params:
+  tenkan: 9
+  kijun: 26
+  spanb: 52
+  disp: 26
+  chikou: 26
+  sl_atr: 2.5
+  min_cloud_atr: 0.5
+indicators:
+  ten:
+    fn: donchian
+    length: $tenkan
+  kij:
+    fn: donchian
+    length: $kijun
+  span:
+    fn: donchian
+    length: $spanb
+  atr:
+    fn: atr
+    length: 14
+open:
+  long:
+    trigger: cross_above(close, max(span.mid[$disp], (ten.mid[$disp] + kij.mid[$disp]) / 2)) and ten.mid > kij.mid and (ten.mid
+      + kij.mid) / 2 > span.mid and close > close[$chikou] and abs(span.mid[$disp] - (ten.mid[$disp] + kij.mid[$disp]) / 2)
+      >= $min_cloud_atr * atr
+    order:
+      type: market
+  short:
+    trigger: cross_below(close, min(span.mid[$disp], (ten.mid[$disp] + kij.mid[$disp]) / 2)) and ten.mid < kij.mid and (ten.mid
+      + kij.mid) / 2 < span.mid and close < close[$chikou] and abs(span.mid[$disp] - (ten.mid[$disp] + kij.mid[$disp]) / 2)
+      >= $min_cloud_atr * atr
+    order:
+      type: market
+  max_per_day: 3
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit_when: cross_above(ten.mid, kij.mid) or cross_below(ten.mid, kij.mid)
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+      min: 2.0
+      max: 3.0
+      step: 0.5
+    min_cloud_atr:
+      role: filter
+      min: 0.0
+      max: 1.0
+      step: 0.25
+    kijun:
+      role: entry
+      choices:
+      - 26
+      - 52
+    chikou:
+      role: filter
+      choices:
+      - 26
+      - 52
+  constraints: []
+risk:
+  size: default

@@ -1,0 +1,83 @@
+# Harvested from index-daily-dip-buy-rules-after-costs#2 by the free research agents (2026-10-13); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: three_down_close_50sma
+  version: 1
+  name: Three down closes above the 50-day average, hold five days
+  author: webharvester
+  created: '2026-10-13'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: NAS100, US500. Long only. Buy after three consecutive daily down closes while the close
+    is above the 50-day average; hold a fixed five sessions and exit. 3-ATR emergency stop. Source: KruegerAlgorithms, https://kruegeralgorithms.com/en/research/swing-patterns-daily-weekly-after-cfd-financing.
+
+    '
+  tags:
+  - mean-reversion
+  - dip-buy
+  - daily
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: index-daily-dip-buy-rules-after-costs#2
+market:
+  symbols:
+  - NAS100
+  - US500
+  timeframes:
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - '19:00'
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 10d
+params:
+  sma_filter: 50
+  sl_atr: 3.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  chg:
+    fn: roc
+    length: 1
+    tf: D1
+  s50:
+    fn: sma
+    length: $sma_filter
+    tf: D1
+open:
+  long:
+    trigger: close > s50 and chg[0] < 0 and chg[1] < 0 and chg[2] < 0
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  time_exit: 5d
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+    sma_filter:
+      role: filter
+      choices:
+      - 50
+      - 200
+  constraints: []
+risk:
+  size: default

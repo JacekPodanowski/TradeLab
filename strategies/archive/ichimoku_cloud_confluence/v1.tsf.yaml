@@ -1,0 +1,112 @@
+# Harvested from ichimoku-and-cloud-rules-gold-indices-with-costs#1 by the free research agents (2026-10-13); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: ichimoku_cloud_confluence
+  version: 1
+  name: Ichimoku cloud confluence - Kijun cross with cloud and lagging filters
+  author: webharvester
+  created: '2026-10-13'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD, NAS100, GER40. Long: close above the whole cloud (senkou A and B) and above the
+    cloud as it stood 26 bars ago (lagging-line confirmation), and close crosses up through the Kijun while above the Tenkan.
+    Short is the mirror. Fixed stop and fixed profit targets as in the source. Source: ProRealAlgos, https://strategies.prorealalgos.com/dax-ichimoku-3tf/.
+
+    '
+  tags:
+  - trend
+  - ichimoku
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: ichimoku-and-cloud-rules-gold-indices-with-costs#1
+market:
+  symbols:
+  - XAUUSD
+  - NAS100
+  - GER40
+  timeframes:
+  - H1
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 72h
+params:
+  tenkan: 9
+  kijun: 26
+  spanb: 52
+  disp: 26
+  lag: 52
+  sl_pts: 10
+  tp_long_pts: 120
+  tp_short_pts: 150
+indicators:
+  ten:
+    fn: donchian
+    length: $tenkan
+  kij:
+    fn: donchian
+    length: $kijun
+  span:
+    fn: donchian
+    length: $spanb
+  atr:
+    fn: atr
+    length: 14
+open:
+  long:
+    trigger: close > span.mid[$disp] and close > (ten.mid[$disp] + kij.mid[$disp]) / 2 and close > max(span.mid[$lag], (ten.mid[$lag]
+      + kij.mid[$lag]) / 2) and close > ten.mid and cross_above(close, kij.mid)
+    order:
+      type: market
+  short:
+    trigger: close < span.mid[$disp] and close < (ten.mid[$disp] + kij.mid[$disp]) / 2 and close < min(span.mid[$lag], (ten.mid[$lag]
+      + kij.mid[$lag]) / 2) and close < ten.mid and cross_below(close, kij.mid)
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    pips: $sl_pts
+  take_profit:
+    pips: $tp_long_pts
+evolution:
+  tune:
+    sl_pts:
+      role: stop
+      min: 5
+      max: 30
+      step: 5
+    tp_long_pts:
+      role: exit
+      min: 60
+      max: 300
+      step: 30
+    tenkan:
+      role: entry
+      choices:
+      - 9
+      - 20
+    kijun:
+      role: entry
+      choices:
+      - 26
+      - 52
+  constraints: []
+risk:
+  size: default

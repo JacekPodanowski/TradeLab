@@ -1,0 +1,95 @@
+# Harvested from ichimoku-and-cloud-rules-gold-indices-with-costs#4 by the free research agents (2026-10-13); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: ichimoku_chikou_kijun_di
+  version: 1
+  name: Chikou-Kijun cross with DI gate, Frankfurt session
+  author: webharvester
+  created: '2026-10-13'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD. Long when the Chikou span crosses above the Kijun line (close crosses the 26-bar
+    Kijun read 26 bars back) while +DI is above -DI; short on the mirror. Entries only in the Frankfurt morning window. Stop
+    = ATR; the source closes on the opposite signal and on an opposite DI cross (the opposite trigger closes/reverses here).
+    Source: n30dyn4m1c, https://github.com/n30dyn4m1c/ichimoku-chikou-kijun-crossover-ea.
+
+    '
+  tags:
+  - trend
+  - ichimoku
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: ichimoku-and-cloud-rules-gold-indices-with-costs#4
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - M30
+  context_timeframes: []
+session:
+  timezone: Europe/Berlin
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 08:00
+    - '11:00'
+  flatten:
+    before_weekend: false
+  max_hold: 48h
+params:
+  kijun: 26
+  adx_len: 14
+  sl_atr: 2.0
+indicators:
+  kij:
+    fn: donchian
+    length: $kijun
+  ten:
+    fn: donchian
+    length: 9
+  span:
+    fn: donchian
+    length: 52
+  adx:
+    fn: adx
+    length: $adx_len
+  atr:
+    fn: atr
+    length: 14
+open:
+  long:
+    trigger: cross_above(close, kij.mid[$kijun]) and adx.plus_di > adx.minus_di
+    order:
+      type: market
+  short:
+    trigger: cross_below(close, kij.mid[$kijun]) and adx.minus_di > adx.plus_di
+    order:
+      type: market
+  max_per_day: 2
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+    kijun:
+      role: entry
+      choices:
+      - 26
+      - 52
+    adx_len:
+      role: filter
+      choices:
+      - 14
+      - 20
+  constraints: []
+risk:
+  size: default

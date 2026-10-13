@@ -1,0 +1,105 @@
+# Harvested from index-daily-dip-buy-rules-after-costs#1 by the free research agents (2026-10-13); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: rsi2_index_cfd_dip
+  version: 1
+  name: RSI(2) daily dip-buy on US index CFDs
+  author: webharvester
+  created: '2026-10-13'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: NAS100, US500. Long only. Buy a short, sharp pullback inside an uptrend: daily close above
+    the 200-day average AND the 2-period daily RSI below 10. Exit at the first close back above the 5-day average, at most
+    20 sessions later. 3-ATR emergency stop (the source''s tested stand-in for the no-stop rule). Source: KruegerAlgorithms,
+    https://kruegeralgorithms.com/en/research/rsi2-dip-buying-index-cfds-holdout.
+
+    '
+  tags:
+  - mean-reversion
+  - dip-buy
+  - daily
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: index-daily-dip-buy-rules-after-costs#1
+market:
+  symbols:
+  - NAS100
+  - US500
+  timeframes:
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - '19:00'
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 30d
+params:
+  rsi_len: 2
+  rsi_buy: 10
+  sma_trend: 200
+  sma_exit: 5
+  sl_atr: 3.0
+  max_sessions: 20d
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  r2:
+    fn: rsi
+    length: $rsi_len
+    tf: D1
+  s5:
+    fn: sma
+    length: $sma_exit
+    tf: D1
+  s200:
+    fn: sma
+    length: $sma_trend
+    tf: D1
+open:
+  long:
+    trigger: close > s200 and r2 < $rsi_buy
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit_when: close > s5
+  time_exit: 20d
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+    rsi_buy:
+      role: entry
+      min: 5
+      max: 15
+      step: 5
+    sma_trend:
+      role: filter
+      choices:
+      - 150
+      - 200
+      - 250
+    sma_exit:
+      role: exit
+      choices:
+      - 5
+      - 10
+  constraints: []
+risk:
+  size: default

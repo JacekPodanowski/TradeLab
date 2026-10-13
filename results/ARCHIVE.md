@@ -3,9 +3,10 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- nothing
+- strategy **ichimoku_cloud_confluence**: 3Y -0.23R/tr ±0.15 on 1121: loses now, the interval is below 0
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
+- strategy: 2026-10-13 · **ichimoku_cloud_confluence** · 3Y -0.23R/tr ±0.15 on 1121: loses now, the interval is below 0
 - strategy: 2026-10-12 · **xtiusd_below_ma20_reversion** · 10Y -0.04R/tr on 79 trades, interval spans 0; no stop, about 8 trades a year, never reaches 100 (untestable)
 - strategy: 2026-10-12 · **xngusd_eia_pre_range_break** · 3Y -0.61R/tr ±0.09 on 262: loses now, the interval is below 0
 - strategy: 2026-10-12 · **xauusd_rsi_momentum_f** · 3Y +0.012R/tr on 340 (not above +0.02: no edge now), 10Y -33.4R (-0.03R/tr) on 1009: none overall
@@ -86,6 +87,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-10-03 · **intraday_momentum** · 3Y -0.08R/tr ±0.04 on 1599 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02)
 - strategy: 2026-10-03 · **ema_pullback** · 3Y -0.10R/tr ±0.02 on 9612 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02)
 - strategy: 2026-10-03 · **donchian_trend** · 3Y -0.05R/tr ±0.04 on 4683 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02)
+- formation: 2026-10-13 · **outside_day_reversal** · rejected; 3,884 events; excess +0.00 R; as a trade -0.26R after costs on 3,812
 - formation: 2026-10-12 · **xauusd_rsi_momentum_wide** · rejected; 33,157 events; excess +0.03 R; as a trade -0.19R after costs on 57,840
 - formation: 2026-10-12 · **xauusd_rsi_momentum** · superseded by xauusd_rsi_momentum_wide (the same claim on more data: rejected); 583 events; excess +0.07 R; as a trade -0.03R after costs on 1,009
 - formation: 2026-10-12 · **xauusd_pivot_london_pullback** · rejected; 950 events; excess +0.01 R; as a trade -0.16R after costs on 1,569
