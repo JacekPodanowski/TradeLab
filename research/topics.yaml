@@ -29,3 +29,33 @@ topics:
   - id: tradingview-xauusd-m15-h1-strategy-scan
     topic: "TradingView public strategy scripts for XAUUSD on M15/H1 with exact rules (entry, stop, target, session) and stated backtest results after commission/slippage; open-source only, prefer more than 100 trades."
     searches: 10
+  # Keeper 2026-10-13: direction 8 part 3 (the discovery scan's clustering rule: a method for the app)
+  - id: method-price-path-clustering-before-moves
+    topic: "Published methods that cluster normalised price paths (fixed-length windows of bars) to find recurring shapes that come before large moves: the distance measure, the clustering rule, how many clusters and how a cluster is tested against chance (out-of-sample or permutation), with the code link and any published results on FX, indices or gold."
+    focus: "the method in steps and its code link (MIT, BSD or Apache preferred), the tests it uses against chance, the sample sizes it reports, and whether it held out of sample"
+    where: "GitHub repos and papers on time-series clustering of price patterns, pattern discovery in finance"
+    searches: 10
+  # Keeper 2026-10-13: direction 6 (the evolver's jump variant and step rule: a method for the app)
+  - id: method-evolutionary-search-step-rules
+    topic: "Published methods for evolutionary or stepwise search of trading-rule parameters that limit overfitting: step size and mutation rules, early stopping, walk-forward or nested validation, and how the number of variants tried is counted (multiple testing)."
+    focus: "the method in steps, its stop rule, its validation split, and any code link; a repo with tests preferred"
+    where: "GitHub repos on genetic or evolutionary search for trading strategies, papers on overfitting in backtest search"
+    searches: 10
+  # Keeper 2026-10-13: direction 3 (levels v2: touches and age)
+  - id: levels-touch-count-and-age-effect
+    topic: "Published tests of whether a support or resistance level's strength depends on how many times it was touched and how old it is: the touch count and age buckets, the reaction measured after costs, and the sample size, on FX majors, index futures or gold intraday."
+    focus: "exact rules to code (what counts as a touch, the level's construction, the holding window), the number of events and the reaction in pips or points after spread"
+    where: "academic papers on support and resistance levels, trading research blogs with published event counts"
+    searches: 10
+  # Keeper 2026-10-13: direction 4 (Fibonacci retracements against random levels)
+  - id: fibonacci-retracement-reaction-vs-random
+    topic: "Published tests of Fibonacci retracement levels (38.2, 50, 61.8 percent of a measured swing) against random or non-Fibonacci levels: how often price reacts at each level, the reaction size and the sample, with and without costs."
+    focus: "a comparison with random levels of the same swing, the number of swings tested, the symbols and years; a yes or no on any reaction beyond chance"
+    where: "academic or practitioner studies of retracement levels, GitHub repos with the test code"
+    searches: 10
+  # Keeper 2026-10-13: direction 2 (slow, low-turnover designs: the one database scan of this batch)
+  - id: low-turnover-index-trend-rules-after-costs
+    topic: "Weekly or monthly trend and rebalance rules on US500, NAS100 and GER40 with published out-of-sample results after costs and financing: exact rules, trades per year, 2000+ where published, and the cost assumption."
+    focus: "exact entry and exit rules, the number of trades (at least 100 wanted), the years and the cost per round trip; a QuantConnect or Darwinex record preferred"
+    where: "QuantConnect public algorithms, Darwinex and Myfxbook verified records, economics papers on time-series momentum in equity indices"
+    searches: 10

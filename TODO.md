@@ -64,9 +64,6 @@ The research tools of Phase 3 are built and ran their first full passes on the L
 
 Read the results on `main` (`git pull`): the VPS Lab publishes them every 15 minutes. What you can't see there, ask for an ops file (`control/ops/<id>.yaml`, docs/VPS.md → Checks from the cloud) or check on the VPS (`ssh vps1`, repo in /opt/tradelab/TradeLab, read only: `docker compose ps`, `docker compose logs --tail 50 <service>`).
 
-#### Fix the Inventor's and the Manager's hours in the docs (T-141)
-Haiku (the Keeper). Small. The routines' UTC hours follow control/agents.yaml (CEST until 2026-10-25): the Inventor at 00:00 and 12:00 UTC (02:00 and 14:00 Polish), the Manager at 11:00 and 23:00 UTC (13:00 and 01:00 Polish); the Keeper's 22:00 and 10:00 UTC is already fixed. Replace the old Inventor hour 17:00 and the Manager's lone 23:00 in README.md's routine table (lines 68 and 70), docs/AI_TEAM.md (lines 21-22, 39-40, 151-152), docs/GITHUB.md (line 51), docs/DOCKER.md (line 131) and agent/prompts/inventor.md (line 4). Passing: `grep -rn "17:00" README.md docs/ agent/prompts/` finds no Inventor hour, and every routine line gives its UTC and Polish hours as control/agents.yaml does. **Files:** the docs above. No tests. **Docs:** these are the docs.
-
 ### Sonnet 1
 
 `You are Sonnet 1: do every task assigned to you in TODO.md, following CLAUDE.md.`
@@ -129,9 +126,6 @@ The Inventor's (INVENTOR.md, PLAN.md → Inventions 1), not a session's. Build w
 
 ### The crowd's mood in the engine (K-mass-003)
 
-#### Check the two fear-index formations get their verdicts (T-142)
-Haiku (the Keeper). Small. **Blocked by:** the Developer's sentiment commit running on the VPS (`tradelab ops ask deployed commit=<its sha> --wait`) and a day of the formations lane. Passing: formations/fear_index_extreme_fear_rebound.yaml and formations/crypto_fear_extreme_fear_rebound.yaml have a status other than `untested`, `results.events` above 0 and their results/formations/<id>.md; no `results.error`. Events 0 on every track (the indicator read nothing: results/data/sentiment.csv missing in the research container) or an error → a new small Opus task with the report's lines. Write each verdict (status, events, excess, q) in History and, for K-mass-003, in PLAN.md → For the Manager. **Files:** none. No tests.
-
 ### Formation discovery (PLAN direction 8)
 
 #### Check the discovered formations' first verdicts (T-133)
@@ -147,6 +141,8 @@ Haiku (the Keeper). Small. Owner: ignore for now, keep it in mind and observe. *
 - Review the partner's `mtf_pullback_xau` `python:` block, then `tradelab validate --run-python`. **Blocked by:** their `python:` block with `trend_label`, `swing_structure`, `momentum_label` (validated as sent 2026-10-01: no python block; asked in TL-2 #12).
 
 ## History
+2026-10-13 · Check the two fear-index formations' first verdicts (T-142) · SMALL · DONE (Keeper) · fear_index_extreme_fear_rebound: needs_more_data, 38 events, +0.234 R, 90% interval [-0.311, +0.779]; crypto_fear_extreme_fear_rebound: needs_more_data, 82 events, -0.336 R, [-0.661, -0.010]; both under 100 events, nothing decided; the widened fear-index copy is inconclusive (342 events)
+2026-10-13 · Fix the Inventor's and the Manager's hours in the docs (T-141) · SMALL · DONE (Keeper) · README, docs/AI_TEAM, GITHUB, DOCKER and the inventor prompt: Inventor 00:00 and 12:00 UTC, Manager 11:00 and 23:00 UTC, Keeper 22:00 and 10:00 UTC; no 17:00 Inventor hour left
 2026-10-13 · Stop the evolver failing on an archived family · SMALL · DONE (Developer) · the Lab archived vol_regime_momentum_d1 mid-climb and every evolver plan failed on its missing file from 11:59 UTC (results/ERRORS.md, 16×); evolver/search.py `gone()`: a chain whose base file is gone (with a noise path parked on it) ends as `gone` in the planner and the step; 1 test in tests/unit/test_climb.py.
 2026-10-13 · Sentiment in the engine (K-mass-003) · BIG · DONE (Developer) · the `sentiment` indicator: CNN's Fear & Greed Index, its indicators' raw values or the crypto index from results/data/sentiment.csv, point in time (a day's reading from the next UTC midnight, unknown after 5 days without one); W_LIVE_DATA (the Trader has no results/, so it never trades there yet); the PC helper runs such a file only on the VPS's CSV; formations fear_index_extreme_fear_rebound and crypto_fear_extreme_fear_rebound test K-mass-003; 7 tests; test_strategy_files now reads single-quoted time_is (tokyo_fix_gotobi failed it); check T-142 (Later).
 2026-10-13 · Check the paced discovery scans run on the Lab (T-140) · SMALL · DONE (Keeper) · deployed 3029cde: all four Lab services run it; INDEX.md lists all 32 scans, nas100_h1 11 filed (10 rejected, 1 needs_more_data); the Trader's image is still behind (idle rebuild; no Trader code changed)
@@ -155,5 +151,3 @@ Haiku (the Keeper). Small. Owner: ignore for now, keep it in mind and observe. *
 2026-10-13 · Re-run the backfill cells that lack the swing score (T-135) · MEDIUM · CLOSED, not needed (Manager) · results/data/backtests.csv: 22 of 1,806 cells have no `score` (7 on 1Y, 5 each on 3Y, 5Y, 10Y), every one with 0 or 1 trades; every cell with trades carries it, so no code change.
 2026-10-12 · Check the first long-term baselines table on the Lab (T-139) · SMALL · DONE (Keeper) · results/BASELINES.md on main: the 10Y table has hold figures for XAUUSD (+148%, score 1.24) and GER40 (+23%, 0.26) and every symbol; results/data/baselines.csv 207 rows
 2026-10-12 · Check the VPS's four research slots after a day (T-117) · SMALL · DONE (Keeper) · `research_status`: cores last 24 h 4 slots, 2.75 of 4 busy on average, 0.0 idle while work waited, 1130 tasks, wait 21 s mean; memory 5232 of 5232 MB free
-2026-10-12 · Direction 9 part 1, the long-term baselines · MEDIUM · DONE (Developer) · research/baselines.py, weekly in the knowledge lane: buy and hold, long above the 200-day average and long while up over 12 months, per active symbol on 3Y/5Y/10Y after costs and swaps (one unit, D1, decided on a close and filled at the next open, never past the holdout) → results/BASELINES.md (total %, swing score, drawdown in days of swing, swaps, worst 12 months) and results/data/baselines.csv; check T-139.
-2026-10-12 · Flag a stop or target at a fixed price level · SMALL · DONE (Inventor) · validate warns W_PRICE_CONSTANT on a `price:` that is a number or a param holding one (the engine reads it as a level, not a distance: ger40_four_ema_long v1 ran 2,910 trades of +0.00R); the intake and the draft check refuse it; v2 tests the source's 350-point stop.

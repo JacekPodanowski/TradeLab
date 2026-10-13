@@ -1,7 +1,7 @@
 # The Inventor's routine prompt
 
 The prompt of the claude.ai routine "TradeLab Inventor" (docs/GITHUB.md §4): this repository, **Opus 5.5, effort
-medium**, at **00:00 and 17:00 UTC** (02:00 and 19:00 Polish time; cron `0 0,17 * * *`; owner, 2026-10-09). The role itself lives in the repo:
+medium**, at **00:00 and 12:00 UTC** (02:00 and 14:00 Polish time; cron `0 0,12 * * *`; owner, 2026-10-09). The role itself lives in the repo:
 INVENTOR.md, so changing it never needs the routine's settings touched.
 
 ---

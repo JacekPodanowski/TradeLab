@@ -18,8 +18,8 @@ Web research runs on **free agents** (OpenCode's free models) that the Lab launc
 | Who | Kind | Job |
 |---|---|---|
 | **Keeper** | Claude Haiku 5.5, 00:00 and 12:00 Polish time (22:00 and 10:00 UTC) | The Lab's health, looked at and fixed (ops files, a restart, a small code fix); up to 3 tasks of TODO.md's Haiku slots; topics kept full; the owner's findings that are health. **Decides no research**: leaves it in PLAN.md → For the Manager |
-| **Manager** | Claude Sonnet 5.5, effort medium, 23:00 UTC | The owner's findings, the Lab's health (after the Keeper's), the free agents' results turned into formations and strategies, what the Lab archived and switched, the knowledge waiting room, topics for the free agents, up to 3 Sonnet tasks of TODO.md. **Decides the everyday cases itself**; hands the Inventor only three kinds |
-| **Inventor** | Claude Opus 5.5, effort medium, 00:00 and 17:00 UTC | Invents strategy families from our data and tools (4 to 10 a run), reads what they brought back, evolves the ones that work, develops what its inventions need, keeps PLAN.md, **ranks the toughest builds for the Developer** |
+| **Manager** | Claude Sonnet 5.5, effort medium, 11:00 and 23:00 UTC | The owner's findings, the Lab's health (after the Keeper's), the free agents' results turned into formations and strategies, what the Lab archived and switched, the knowledge waiting room, topics for the free agents, up to 3 Sonnet tasks of TODO.md. **Decides the everyday cases itself**; hands the Inventor only three kinds |
+| **Inventor** | Claude Opus 5.5, effort medium, 00:00 and 12:00 UTC | Invents strategy families from our data and tools (4 to 10 a run), reads what they brought back, evolves the ones that work, develops what its inventions need, keeps PLAN.md, **ranks the toughest builds for the Developer** |
 | **Developer** | Claude Opus 5.5, effort medium, 02:00 UTC, on the nights the owner switches it on | Takes the top build the Inventor marked (or, with none, a sensible one from TODO.md's Opus tasks and PLAN.md), finishes it and tests that it works; nothing fits → skips the run |
 | **Researcher** | Claude Opus 5.5, effort medium, 06:00 Polish time | Rewrites knowledge/compendium.md, "The Nature of Money": the market now (the crowd's mood, the news, our results), the laws, what works and what doesn't; a test for every law (a rule in under_test.md with a formation, a job or a new strategy; or a tool for the Developer); app ideas to IDEAS.md. Big picture, not a technical notebook. Decides no research |
 | **Free research agents** (WebHarvester) | OpenCode free models, launched by the Lab one at a time ($0) | Research the topics (`research/topics.yaml`) and write proposals with draft files; the Lab imports and tests the drafts. See only `brief/`. Never decide |
@@ -35,9 +35,10 @@ Web research runs on **free agents** (OpenCode's free models) that the Lab launc
 00:00 Inventor   reads its inventions' results, invents and builds 4-10 strategies, marks tough builds ─┐
 02:00 Developer  (when on) takes the top marked build, finishes and tests it                            │ PLAN.md
 10:00 Keeper     health (fix, restart), up to 3 Haiku tasks, topics; decisions → For the Manager         │ TODO.md
-22:00 Keeper     …                                                                                       │ main
-17:00 Inventor   …                                                                                       │
-23:00 Manager    the day's verdicts, the inbox, knowledge, formations → strategies, Sonnet tasks        ─┘
+11:00 Manager    the day's verdicts, the inbox, knowledge, formations → strategies, Sonnet tasks        │ main
+12:00 Inventor   …                                                                                       │
+22:00 Keeper     …                                                                                       │
+23:00 Manager    …                                                                                       ─┘
 the Lab, all day: backfill, formations, jobs, evolver, imports, archive, version switches → results/ (SINCE.md)
 the Trader: takes new code at 01:07, 07:07, 13:07, 19:07 when idle
 ```
@@ -148,8 +149,8 @@ The AI never touches the Trader or the Lab's processes; everything goes **throug
   - a drawdown alert
   - an empty research queue
 
-  Otherwise it stops at zero tokens. **Off since 2026-10-05:** the routines run on their schedules instead (the Inventor at 00:00 and 17:00, the Developer at 02:00 when on, the Keeper at 22:00 and 10:00 UTC, the Manager at 23:00 UTC; [GITHUB.md §4](GITHUB.md)); the gate stays built but unused.
-- **Engine:** four Claude Code **routines** on the Pro subscription (cloud session credits first, until 2026-11-05): the Inventor on **Opus, effort medium** (00:00, 17:00 UTC), the Developer on **Opus, effort medium** (02:00 UTC, switched on by the owner when the plan's usage is free) the Keeper on **Haiku 5.5** (08:00, 16:00 UTC) and the Manager on **Sonnet 5.5, effort medium** (23:00 UTC). No API key, **$0** paid usage, 5 or 6 runs a day.
+  Otherwise it stops at zero tokens. **Off since 2026-10-05:** the routines run on their schedules instead (the Inventor at 00:00 and 12:00, the Developer at 02:00 when on, the Keeper at 22:00 and 10:00 UTC, the Manager at 11:00 and 23:00 UTC; [GITHUB.md §4](GITHUB.md)); the gate stays built but unused.
+- **Engine:** four Claude Code **routines** on the Pro subscription (cloud session credits first, until 2026-11-05): the Inventor on **Opus, effort medium** (00:00, 12:00 UTC), the Developer on **Opus, effort medium** (02:00 UTC, switched on by the owner when the plan's usage is free) the Keeper on **Haiku 5.5** (22:00, 10:00 UTC) and the Manager on **Sonnet 5.5, effort medium** (11:00, 23:00 UTC). No API key, **$0** paid usage, 5 or 6 runs a day.
 - **Down:** each agent commits its work (code included, after its tests pass) and pushes straight to `main` (owner, 2026-10-05, 2026-10-09). The Trader picks up new code an hour after each run (01:07, 07:07, 13:07, 19:07 UTC) when it is idle ([DOCKER.md](DOCKER.md#the-trader-updates-itself)).
 - **Apply:** the Lab pulls `main` every 5 minutes (its own unpushed commits replayed on top; a conflict changes nothing and is an alert), validates, and sends the settings to the Trader. A bad file is refused and reported. New `src/` restarts the Lab's workers on it ([GITHUB.md §5](GITHUB.md#5-cloud-sessions-and-the-lab)).
 - **Guards:** the AI never sees `.env` and never edits `control/safety.yaml`.
