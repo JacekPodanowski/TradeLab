@@ -1,20 +1,21 @@
-# FAMILY index_orb | GENERAL | versions 1/10
-[GENERAL] Works on: NAS100, US30. v2 (after the first 5-minute bar of the New York cash session, enter in its direction; target 10R, otherwise out at the close; no trade on an opening bar under 0.08 of the daily ATR), and one change: the stop sits 0.1 of the M5 ATR beyond the opposite end of the ope
+# FAMILY index_orb | GENERAL | versions 2/10
+[GENERAL] Works on: NAS100, US30. v2 (the first 5-minute bar's direction at the New York open, stop beyond its other end, target 10R or the close, no bar under 0.08 daily ATR) and one change: the stop moves to the entry once a trade reaches 3R.
 
 ## LINEAGE (live)
 |variant|st|N|WR|E|CI|PF|DD|E30|v|
 |index_orb@v1|✕|3|0|-0.94|-1.27..-0.61|0.0|-2.8|-|n<100|
-|index_orb@v2|★|1|0|-1.07|-|0.0|-1.1|-|n<100|
+|index_orb@v2|★|2|50|-0.16|-5.90..+5.59|0.7|-1.1|-|n<100|
 
 ## TRACKS (live, by E)
 |variant|track|N|E|CI|v|
+|index_orb@v2|NAS100@M5|2|-0.16|-5.90..+5.59|n<100|
 |index_orb@v1|NAS100@M5|3|-0.94|-1.27..-0.61|n<100|
-|index_orb@v2|NAS100@M5|1|-1.07|-|n<100|
 
 ## EXITS (live)
 |variant|exit|N|avg R|
 |index_orb@v1|FLATTEN|1|-0.72|
 |index_orb@v1|SL|2|-1.05|
+|index_orb@v2|FLATTEN|1|+0.75|
 |index_orb@v2|SL|1|-1.07|
 
 ## MANAGEMENT (live; E and SD of the same trades: real, first bracket untouched, no stop/target moves)
@@ -31,6 +32,8 @@
 |variant|track|period|N|E|CI|PF|v|
 |index_orb@v2|NAS100@M5|10Y|1676|+0.16|+0.06..+0.25|1.2|FAV|
 |index_orb@v2|NAS100@M5|5Y|860|+0.15|+0.03..+0.28|1.2|FAV|
+|index_orb@v4|NAS100@M5|10Y|1676|+0.15|+0.06..+0.24|1.2|FAV|
+|index_orb@v4|NAS100@M5|5Y|860|+0.15|+0.03..+0.27|1.2|FAV|
 |index_orb@v1|NAS100@M5|10Y|1687|+0.15|+0.06..+0.24|1.2|FAV|
 |index_orb@v3|NAS100@M5|1Y|170|+0.15|-0.10..+0.40|1.2|OPEN|
 |index_orb@v1|NAS100@M5|5Y|868|+0.14|+0.02..+0.27|1.2|FAV|
@@ -40,4 +43,6 @@
 |index_orb@v2|NAS100@M5|3Y|508|+0.13|-0.03..+0.29|1.2|OPEN|
 |index_orb@v1|NAS100@M5|3Y|514|+0.12|-0.04..+0.27|1.2|OPEN|
 |index_orb@v2|NAS100@M5|1Y|170|+0.12|-0.13..+0.37|1.2|OPEN|
+|index_orb@v4|NAS100@M5|3Y|508|+0.11|-0.04..+0.26|1.2|OPEN|
 |index_orb@v1|NAS100@M5|1Y|172|+0.10|-0.14..+0.35|1.2|OPEN|
+|index_orb@v4|NAS100@M5|1Y|170|+0.08|-0.15..+0.32|1.1|OPEN|

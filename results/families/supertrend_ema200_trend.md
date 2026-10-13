@@ -2,16 +2,26 @@
 [GENERAL] Works on: BTCUSD, XAUUSD. On H1 and H4, go long when the Supertrend (10, 3) flips up while the close is above the EMA 200 (short: the mirror); no target, the trade is held until the Supertrend flips back, with a wide 5-ATR safety stop. Source: "Bitcoin SuperFlip" (TradingView, open source,
 
 ## LINEAGE (live)
--
+|variant|st|N|WR|E|CI|PF|DD|E30|v|
+|supertrend_ema200_trend@v4|✕|1|0|-1.00|-|0.0|-1.0|-|n<100|
+|supertrend_ema200_trend@v7|★|2|0|-0.75|-|0.0|-1.5|-|n<100|
 
 ## TRACKS (live, by E)
--
+|variant|track|N|E|CI|v|
+|supertrend_ema200_trend@v7|BTCUSD@H1|1|-0.49|-|n<100|
+|supertrend_ema200_trend@v4|BTCUSD@H1|1|-1.00|-|n<100|
+|supertrend_ema200_trend@v7|XAUUSD@H1|1|-1.01|-|n<100|
 
 ## EXITS (live)
--
+|variant|exit|N|avg R|
+|supertrend_ema200_trend@v4|SL|1|-1.00|
+|supertrend_ema200_trend@v7|SIGNAL|1|-0.49|
+|supertrend_ema200_trend@v7|SL|1|-1.01|
 
 ## MANAGEMENT (live; E and SD of the same trades: real, first bracket untouched, no stop/target moves)
 - (no shadow outcomes yet: the Lab's M1 cache must cover the trades)
+
+![equity](../charts/supertrend_ema200_trend_equity.svg) ![hours](../charts/supertrend_ema200_trend_hours.svg)
 
 ## FINDINGS (live; kept: >= 15 trades, |effect| >= 0.15R, BH q <= 0.1; MFE/MAE checks)
 - (fewer than 15 trades per segment yet)

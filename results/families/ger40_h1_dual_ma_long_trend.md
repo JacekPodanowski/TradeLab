@@ -1,5 +1,5 @@
-# FAMILY ger40_h1_dual_ma_long_trend | GENERAL | versions 3/10
-[GENERAL] Works on: GER40 H1. Long only. v1 (above SMA 185 and SMA 16 at the 17:00 Berlin close, 67-point stop, 185-point target) and one change: a trade still open 17 hours after entry (10:00 Berlin the next day, an hour after the Xetra open) closes at market, instead of being held up to a day.
+# FAMILY ger40_h1_dual_ma_long_trend | GENERAL | versions 6/10
+[GENERAL] Works on: GER40 H1. Long only. v1 (long at the 17:00 Berlin H1 close above SMA 185 and SMA 16, a 67-point stop and 185-point target, held up to a day) and one change: the target 260 points instead of 185.
 
 ## LINEAGE (live)
 -
@@ -18,15 +18,24 @@
 
 ## BACKTESTS (backfill, iid CI)
 |variant|track|period|N|E|CI|PF|v|
+|ger40_h1_dual_ma_long_trend@v5|GER40@H1|3Y|241|+0.32|+0.15..+0.48|1.6|FAV|
+|ger40_h1_dual_ma_long_trend@v6|GER40@H1|3Y|283|+0.31|+0.16..+0.46|1.7|FAV|
 |ger40_h1_dual_ma_long_trend@v1|GER40@H1|3Y|283|+0.26|+0.12..+0.39|1.6|FAV|
+|ger40_h1_dual_ma_long_trend@v6|GER40@H1|1Y|89|+0.25|-0.05..+0.55|1.4|n<100|
 |ger40_h1_dual_ma_long_trend@v2|GER40@H1|3Y|283|+0.25|+0.12..+0.38|1.6|FAV|
+|ger40_h1_dual_ma_long_trend@v5|GER40@H1|1Y|83|+0.21|-0.08..+0.50|1.4|n<100|
+|ger40_h1_dual_ma_long_trend@v6|GER40@H1|5Y|477|+0.19|+0.08..+0.30|1.4|FAV|
+|ger40_h1_dual_ma_long_trend@v4|GER40@H1|3Y|173|+0.19|+0.02..+0.35|1.4|FAV|
+|ger40_h1_dual_ma_long_trend@v5|GER40@H1|5Y|405|+0.18|+0.06..+0.30|1.3|FAV|
 |ger40_h1_dual_ma_long_trend@v3|GER40@H1|1Y|89|+0.17|-0.07..+0.41|1.4|n<100|
 |ger40_h1_dual_ma_long_trend@v3|GER40@H1|3Y|283|+0.17|+0.06..+0.28|1.5|FAV|
 |ger40_h1_dual_ma_long_trend@v1|GER40@H1|1Y|89|+0.15|-0.11..+0.42|1.3|n<100|
 |ger40_h1_dual_ma_long_trend@v2|GER40@H1|5Y|477|+0.15|+0.05..+0.25|1.3|FAV|
 |ger40_h1_dual_ma_long_trend@v1|GER40@H1|5Y|477|+0.15|+0.05..+0.25|1.3|FAV|
 |ger40_h1_dual_ma_long_trend@v2|GER40@H1|1Y|89|+0.13|-0.10..+0.36|1.3|n<100|
+|ger40_h1_dual_ma_long_trend@v6|GER40@H1|10Y|950|+0.13|+0.06..+0.20|1.3|FAV|
+|ger40_h1_dual_ma_long_trend@v5|GER40@H1|10Y|790|+0.12|+0.03..+0.20|1.2|FAV|
 |ger40_h1_dual_ma_long_trend@v1|GER40@H1|10Y|950|+0.11|+0.04..+0.17|1.2|FAV|
 |ger40_h1_dual_ma_long_trend@v3|GER40@H1|5Y|477|+0.10|+0.02..+0.18|1.3|FAV|
 |ger40_h1_dual_ma_long_trend@v3|GER40@H1|10Y|950|+0.08|+0.03..+0.14|1.2|FAV|
-|ger40_h1_dual_ma_long_trend@v2|GER40@H1|10Y|950|+0.08|+0.01..+0.15|1.2|FAV|
+(+4 more → data/backtests.csv)

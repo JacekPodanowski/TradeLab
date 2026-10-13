@@ -1,5 +1,5 @@
-# BRIEF 2026-10-13T19:45Z | window 15:45→19:45 | DEMO
-STATUS  warn | eq 998,675 (+0.05% 4h, -1,325 since start; base 1,000,000 demo) | open 2 pos, risk 0.02% (192) | kill-DD 0.1/20%
+# BRIEF 2026-10-13T22:15Z | window 18:15→22:15 | DEMO
+STATUS  warn | eq 998,675 (+0.01% 4h, -1,325 since start; base 1,000,000 demo) | open 2 pos, risk 0.02% (192) | kill-DD 0.1/20%
 NEEDS_ACTION no
 Δ4h     trades 0 | R 0.00 | P/L +0 | W/L 0/0 | cost -
 BEST    -
