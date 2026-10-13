@@ -1,0 +1,51 @@
+# Filed by the discovery scan xauusd_h4_252699 (src/tradelab/formations/discover.py, 2026-10-13); already counted in the ledger. The Formationer writes status and results.
+formation: '1'
+id: disc_xauusd_h4_252699_up02
+name: A steady rise of 2.1 ATR over 12 bars, before a 2-ATR move up within 6 bars (XAUUSD H4)
+kind: continuation
+source:
+  type: discovered
+  ref: discovery scan xauusd_h4_252699 (rule v1, seed 20261012)
+  link: results/formations/discover/xauusd_h4_252699.md
+  chart: results/charts/disc_xauusd_h4_252699_up02_shape.svg
+  summary: 'One of the k-means clusters of the 12-close paths (in ATR(14) against the last close) that came before
+    a 2-ATR move up within 6 bars, 2016-04-01 to 2026-04-01: 239 members over 11 years, 15.6% of its 1149 occurrences
+    against 12.6% of all bars (in-sample counts, not a test). Counted in the ledger''s pool formations when the
+    scan found it.'
+description: 'On H4 bars: the last 12 closes make a steady rise of 2.1 ATR over 12 bars (within 3.8902 ATR of the
+  cluster''s centre, the scan''s own distance), and a 2-ATR move up within 6 bars is claimed to follow.'
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - H4
+params:
+  radius: 3.8902
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  shape:
+    fn: shape
+    centroid:
+    - -2.1016
+    - -2.0074
+    - -1.874
+    - -1.7836
+    - -1.6367
+    - -1.3137
+    - -1.0134
+    - -0.7268
+    - -0.576
+    - -0.2499
+    - 0.0267
+    - 0.0
+    atr_length: 14
+    clip: 8.0
+detect:
+  long: shape <= $radius
+claim:
+  horizon_bars: 6
+  direction: with
+  move_atr: 2.0
+status: untested

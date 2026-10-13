@@ -1,0 +1,51 @@
+# Filed by the discovery scan xauusd_h4_252699 (src/tradelab/formations/discover.py, 2026-10-13); already counted in the ledger. The Formationer writes status and results.
+formation: '1'
+id: disc_xauusd_h4_252699_up01
+name: A tight range (1.3 ATR high to low) over 12 bars, before a 2-ATR move up within 6 bars (XAUUSD H4)
+kind: breakout
+source:
+  type: discovered
+  ref: discovery scan xauusd_h4_252699 (rule v1, seed 20261012)
+  link: results/formations/discover/xauusd_h4_252699.md
+  chart: results/charts/disc_xauusd_h4_252699_up01_shape.svg
+  summary: 'One of the k-means clusters of the 12-close paths (in ATR(14) against the last close) that came before
+    a 2-ATR move up within 6 bars, 2016-04-01 to 2026-04-01: 277 members over 11 years, 10.5% of its 1272 occurrences
+    against 12.6% of all bars (in-sample counts, not a test). Counted in the ledger''s pool formations when the
+    scan found it.'
+description: 'On H4 bars: the last 12 closes make a tight range (1.3 ATR high to low) over 12 bars (within 4.0351
+  ATR of the cluster''s centre, the scan''s own distance), and a 2-ATR move up within 6 bars is claimed to follow.'
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - H4
+params:
+  radius: 4.0351
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  shape:
+    fn: shape
+    centroid:
+    - 1.2733
+    - 1.3077
+    - 1.2502
+    - 1.1802
+    - 1.1558
+    - 0.9661
+    - 0.8206
+    - 0.7386
+    - 0.6686
+    - 0.56
+    - 0.3535
+    - 0.0
+    atr_length: 14
+    clip: 8.0
+detect:
+  long: shape <= $radius
+claim:
+  horizon_bars: 6
+  direction: with
+  move_atr: 2.0
+status: untested

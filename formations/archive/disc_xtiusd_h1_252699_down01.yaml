@@ -1,0 +1,73 @@
+# Filed by the discovery scan xtiusd_h1_252699 (src/tradelab/formations/discover.py, 2026-10-13); already counted in the ledger. The Formationer writes status and results.
+formation: '1'
+id: disc_xtiusd_h1_252699_down01
+name: A tight range (0.3 ATR high to low) over 12 bars, before a 2-ATR move down within 6 bars (XTIUSD H1)
+kind: breakout
+source:
+  type: discovered
+  ref: discovery scan xtiusd_h1_252699 (rule v1, seed 20261012)
+  link: results/formations/discover/xtiusd_h1_252699.md
+  chart: results/charts/disc_xtiusd_h1_252699_down01_shape.svg
+  summary: 'One of the k-means clusters of the 12-close paths (in ATR(14) against the last close) that came before
+    a 2-ATR move down within 6 bars, 2016-04-01 to 2026-04-01: 420 members over 10 years, 12.6% of its 2943 occurrences
+    against 10.9% of all bars (in-sample counts, not a test). Counted in the ledger''s pool formations when the
+    scan found it.'
+description: 'On H1 bars: the last 12 closes make a tight range (0.3 ATR high to low) over 12 bars (within 2.4154
+  ATR of the cluster''s centre, the scan''s own distance), and a 2-ATR move down within 6 bars is claimed to follow.'
+market:
+  symbols:
+  - XTIUSD
+  timeframes:
+  - H1
+params:
+  radius: 2.4154
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  shape:
+    fn: shape
+    centroid:
+    - 0.1855
+    - 0.1865
+    - 0.1339
+    - 0.127
+    - 0.1014
+    - 0.0533
+    - 0.0061
+    - -0.1164
+    - -0.1347
+    - -0.1251
+    - -0.1292
+    - 0.0
+    atr_length: 14
+    clip: 8.0
+detect:
+  short: shape <= $radius
+claim:
+  horizon_bars: 6
+  direction: with
+  move_atr: 2.0
+status: rejected
+results:
+  tested: '2026-10-13'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 3050
+  excess_r: 0.019
+  ci: [-0.018, 0.056]
+  p: 0.40611
+  q: 0.8459
+  hit: 0.216
+  baseline_hit: 0.205
+  backtest:
+    trades: 4126
+    e_r: -0.182
+    ci: [-0.213, -0.151]
+    pf: 0.72
+    total_r: -750.9
+    cost_atr: 0.184
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.02 R, 90% CI top +0.06 < 0.1; as a trade -0.18R after costs on 4126'
+  report: results/formations/disc_xtiusd_h1_252699_down01.md

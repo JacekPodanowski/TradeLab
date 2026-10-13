@@ -1,0 +1,88 @@
+# Harvested from explore-20261013-0138#1 by the free research agents (2026-10-13); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: vwap_trend_pullback
+  version: 1
+  name: Daily-VWAP trend pullback (4H)
+  author: webharvester
+  created: '2026-10-13'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: BTCUSD, ETHUSD (crypto majors). 4H only. Trend filter EMA(100) - longs only above it,
+    shorts only below. Entry: price pulls back and touches the daily VWAP, then closes back in the trend direction. Stop fixed
+    at entry +/- 2.0 x ATR(14), never trailed. Exit on a close back through the EMA(100), or the stop. Source: Strategy Verdict
+    7-Gate (Binance spot, Jul 2024-Jul 2026, 0.06%/side, intrabar stops).
+
+    '
+  tags:
+  - trend
+  - pullback
+  - vwap
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261013-0138#1
+market:
+  symbols:
+  - BTCUSD
+  - ETHUSD
+  timeframes:
+  - H4
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  - sat
+  - sun
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 20d
+params:
+  ema_len: 100
+  sl_atr: 2.0
+indicators:
+  ema:
+    fn: ema
+    length: $ema_len
+  atr:
+    fn: atr
+    length: 14
+  vwap:
+    fn: vwap
+open:
+  long:
+    trigger: close > ema and low <= vwap.value and close > vwap.value
+    order:
+      type: market
+  short:
+    trigger: close < ema and high >= vwap.value and close < vwap.value
+    order:
+      type: market
+  max_per_day: 2
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit_when: cross_below(close, ema) or cross_above(close, ema)
+evolution:
+  tune:
+    ema_len:
+      role: filter
+      min: 50
+      max: 200
+      step: 25
+    sl_atr:
+      role: stop
+      min: 1.5
+      max: 3.0
+      step: 0.5
+risk:
+  size: default

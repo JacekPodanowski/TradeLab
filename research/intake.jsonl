@@ -300,3 +300,4 @@
 {"name": "asia_expansion_reversal", "kind": "formation", "source": "", "date": "2026-10-13", "state": "archived", "why": "rejected; 10,668 events; excess +0.03 R; as a trade -0.52R after costs on 10,830"}
 {"name": "dual_keltner_counter", "kind": "formation", "source": "", "date": "2026-10-13", "state": "archived", "why": "rejected (its inverse too); 20,430 events; excess -0.02 R"}
 {"name": "reversed_donchian_mr", "kind": "formation", "source": "", "date": "2026-10-13", "state": "archived", "why": "rejected; 5,626 events; excess -0.03 R; as a trade -0.16R after costs on 10,662"}
+{"name": "vwap_trend_pullback", "kind": "strategy", "source": "explore-20261013-0138#1", "title": "Daily-VWAP trend pullback (4H)", "date": "2026-10-13", "state": "imported", "why": "", "file": "strategies/vwap_trend_pullback/v1.tsf.yaml", "fingerprint": "eb9a456c2fb00d1a"}

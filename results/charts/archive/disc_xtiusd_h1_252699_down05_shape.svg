@@ -1,0 +1,13 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='640' height='260' viewBox='0 0 640 260' font-family='Inter,Segoe UI,Arial,sans-serif'>
+<title>disc_xtiusd_h1_252699_down05: the shape and the claimed move</title>
+<rect width='640' height='260' rx='8' fill='#1C191C'/>
+<text x='16' y='24' font-size='13' fill='#E6DFDC'>disc_xtiusd_h1_252699_down05: the shape and the claimed move</text>
+<line x1='44' x2='616' y1='155.2' y2='155.2' stroke='#272225' stroke-width='1'/>
+<line x1='414.1' x2='414.1' y1='40' y2='232' stroke='#272225' stroke-width='1'/>
+<text x='38' y='159.2' font-size='10' fill='#948A87' text-anchor='end'>0</text>
+<text x='38' y='50.0' font-size='10' fill='#948A87' text-anchor='end'>+3.4</text>
+<text x='38' y='232.0' font-size='10' fill='#948A87' text-anchor='end'>-2.3</text>
+<text x='418.1' y='252' font-size='10' fill='#948A87'>now · ATR units</text>
+<polyline points='44.0,51.1 77.6,50.0 111.3,50.5 144.9,52.0 178.6,53.8 212.2,58.0 245.9,65.6 279.5,75.4 313.2,86.3 346.8,104.2 380.5,140.2 414.1,155.2' fill='none' stroke='#D9826F' stroke-width='2' stroke-linejoin='round'><title>disc_xtiusd_h1_252699_down05: 146 members, radius 3.3247 ATR</title></polyline>
+<line x1='414.1' y1='155.2' x2='616.0' y2='222.0' stroke='#948A87' stroke-width='2' stroke-dasharray='5 4'><title>the claim: -2 ATR within 6 bars</title></line>
+</svg>

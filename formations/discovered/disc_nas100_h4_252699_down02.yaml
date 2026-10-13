@@ -1,0 +1,73 @@
+# Filed by the discovery scan nas100_h4_252699 (src/tradelab/formations/discover.py, 2026-10-13); already counted in the ledger. The Formationer writes status and results.
+formation: '1'
+id: disc_nas100_h4_252699_down02
+name: A steady fall of 1.8 ATR over 12 bars, before a 2-ATR move down within 6 bars (NAS100 H4)
+kind: continuation
+source:
+  type: discovered
+  ref: discovery scan nas100_h4_252699 (rule v1, seed 20261012)
+  link: results/formations/discover/nas100_h4_252699.md
+  chart: results/charts/disc_nas100_h4_252699_down02_shape.svg
+  summary: 'One of the k-means clusters of the 12-close paths (in ATR(14) against the last close) that came before
+    a 2-ATR move down within 6 bars, 2016-04-01 to 2026-04-01: 188 members over 11 years, 12.5% of its 1081 occurrences
+    against 12.1% of all bars (in-sample counts, not a test). Counted in the ledger''s pool formations when the
+    scan found it.'
+description: 'On H4 bars: the last 12 closes make a steady fall of 1.8 ATR over 12 bars (within 4.3968 ATR of the
+  cluster''s centre, the scan''s own distance), and a 2-ATR move down within 6 bars is claimed to follow.'
+market:
+  symbols:
+  - NAS100
+  timeframes:
+  - H4
+params:
+  radius: 4.3968
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  shape:
+    fn: shape
+    centroid:
+    - 1.8045
+    - 1.7797
+    - 1.7495
+    - 1.6384
+    - 1.5546
+    - 1.2505
+    - 1.0076
+    - 0.8381
+    - 0.5536
+    - 0.2344
+    - -0.1067
+    - 0.0
+    atr_length: 14
+    clip: 8.0
+detect:
+  short: shape <= $radius
+claim:
+  horizon_bars: 6
+  direction: with
+  move_atr: 2.0
+status: rejected
+results:
+  tested: '2026-10-13'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 913
+  excess_r: 0.049
+  ci: [-0.023, 0.12]
+  p: 0.26165
+  q: 0.7004
+  hit: 0.261
+  baseline_hit: 0.217
+  backtest:
+    trades: 1546
+    e_r: -0.121
+    ci: [-0.174, -0.069]
+    pf: 0.81
+    total_r: -187.2
+    cost_atr: 0.064
+    bracket: not needed
+    screen: true
+  why: 'doesn''t pay: excess +0.05 R (q 0.700), but as a trade -0.12R after costs, 90% CI top -0.07 < 0 on 1546'
+  report: results/formations/disc_nas100_h4_252699_down02.md

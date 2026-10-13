@@ -5,6 +5,7 @@ The Lab writes a strategy from a formation's verdict by MANAGER.md task 4's reci
 | formation | recipe | strategy |
 |---|---|---|
 | disc_nas100_h1_252699_up06 | edge | disc_nas100_h1_252699_up06_f |
+| disc_usdjpy_h1_252699_up06 | more_data | disc_usdjpy_h1_252699_up06_f |
 | lw_vol_breakout | more_data | lw_vol_breakout_f |
 | pwh_pwl_sweep_reversal_eurusd_wide | more_data | pwh_pwl_sweep_reversal_eurusd_wide_f |
 | xauusd_rsi_momentum | more_data | xauusd_rsi_momentum_f |

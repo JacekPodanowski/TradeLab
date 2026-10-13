@@ -88,6 +88,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 | vwap_reversion | vwap_reversion@v1 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T12:42 | refused | 1.96 | 48 | 0 | no finding: best -XAUUSD (symbol): trades 552 of 1625 < 60% (37 tried in the family) |
 | vwap_reversion>NAS100 | vwap_reversion@v1>NAS100 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T20:37 | refused | 0.09 | 24 | 0 | no finding: best time_exit 2h→1h: d +0.01R < 0.10 p=0.268 (51 tried in the family) |
 | vwap_reversion>XAUUSD | vwap_reversion@v1>XAUUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T20:31 | refused | 0.10 | 24 | 0 | no finding: best +h1_flat: d +0.03R < 0.10 p=0.0619 (44 tried in the family) |
+| vwap_trend_pullback | vwap_trend_pullback@v1 · costs_v3 · climb2 | 2026-10-13T01:56 | nothing | 0.02 | 66 | 0 | no evolution: no step better on train, at full and half steps |
 | w52wh_long | w52wh_long@v1 · costs_v3 · climb2 | 2026-10-11T19:24 | nothing | 0.00 | 39 | 0 | no evolution: no step better on train, at full and half steps |
 | xauusd_asia_drift | xauusd_asia_drift@v1 · costs_v3 · climb2 | 2026-10-11T19:31 | nothing | 0.00 | 7 | 0 | no evolution: no step better on train, at full and half steps |
 | xauusd_d1_regime_pullback | xauusd_d1_regime_pullback@v1 · costs_v3 · climb2 | 2026-10-12T00:18 | nothing | 0.05 | 49 | 1 | no evolution: no step better on train, at full and half steps |
@@ -97,8 +98,6 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 
 ## Last 30 events
 
-- 2026-10-12T11:30 SEARCH ger40_late_lunch_long variant=ger40_late_lunch_long@v1 search=C-0191: climb (10Y +29.0R on 808): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
-- 2026-10-12T11:31 REFUSED ger40_late_lunch_long variant=ger40_late_lunch_long@v1 search=C-0191: no evolution: no step better on train, at full and half steps
 - 2026-10-12T11:31 SEARCH ger40_four_ema_long variant=ger40_four_ema_long@v1 search=C-0192: climb (10Y +0.4R on 2910): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
 - 2026-10-12T11:36 REFUSED ger40_four_ema_long variant=ger40_four_ema_long@v1 search=C-0192: no evolution: no step better on train, at full and half steps
 - 2026-10-12T11:36 SEARCH ger40_ma_stack_rsi_engulf_long variant=ger40_ma_stack_rsi_engulf_long@v1 search=C-0193: climb (3Y +18.0R on 182, 5Y +25.0R on 285): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
@@ -127,3 +126,5 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 - 2026-10-13T00:35 REFUSED ichimoku_dax_kumo variant=ichimoku_dax_kumo@v1 search=C-0204: no evolution: no step better on train, at full and half steps
 - 2026-10-13T00:35 SEARCH keltner_breakout variant=keltner_breakout@v3 search=C-0205: climb (10Y +257.2R on 5209): train 2016-04-01..2023-04-01, check ..2026-04-01, 10 tracks
 - 2026-10-13T00:37 REFUSED keltner_breakout variant=keltner_breakout@v3 search=C-0205: no evolution: no step better on train, at full and half steps
+- 2026-10-13T01:55 SEARCH vwap_trend_pullback variant=vwap_trend_pullback@v1 search=C-0206: climb (10Y +93.0R on 1282): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
+- 2026-10-13T01:56 REFUSED vwap_trend_pullback variant=vwap_trend_pullback@v1 search=C-0206: no evolution: no step better on train, at full and half steps
