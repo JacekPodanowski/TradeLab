@@ -1,0 +1,55 @@
+# Written by the Formationer: the inverse of zscore_extreme_reversion (its event study moved against its claim).
+# Rewritten whenever zscore_extreme_reversion is tested; change zscore_extreme_reversion, not this file.
+formation: '1'
+id: zscore_extreme_reversion_inverse
+name: M1 Z-Score Extreme Reversion (inverse)
+kind: reversal
+source: {type: inverted, ref: zscore_extreme_reversion, summary: 'The opposite of zscore_extreme_reversion: its
+    event study moved against its claim (2026-10-13). Written and tested by the Formationer together with it, never
+    on its own.'}
+market:
+  symbols: [XAUUSD]
+  timeframes: [M1]
+session:
+  timezone: UTC
+  windows:
+  - ['00:00', '23:59']
+params: {entry_z: 2.0, horizon_bars: 30, move_atr: 0.8}
+indicators:
+  ma: {fn: sma, length: 20}
+  stdev: {fn: stdev, length: 20}
+  atr: {fn: atr, length: 14}
+detect: {long: (close - ma)/stdev < -$entry_z, short: (close - ma)/stdev > $entry_z}
+claim: {horizon_bars: 30, direction: with, move_atr: 0.8}
+description: 'M1 XAUUSD: when rolling z-score exceeds +/-entry_z, price tends to revert toward the mean within horizon.
+
+  '
+status: rejected
+results:
+  tested: '2026-10-13'
+  study_v: 4
+  inverted_from: zscore_extreme_reversion
+  period: 2016-04 .. 2026-04
+  events: 107210
+  excess_r: 0.018
+  ci: [0.013, 0.023]
+  p: 0.0
+  q: 0.0
+  backtest:
+    trades: 299453
+    e_r: -0.622
+    ci: [-0.63, -0.614]
+    pf: 0.18
+    total_r: -186335.1
+    cost_atr: 0.724
+    bracket:
+      stop_atr: 3.62
+      cost_atr: 0.724
+      trades: 188998
+      e_r: -0.217
+      ci: [-0.221, -0.213]
+      pf: 0.24
+      total_r: -41032.1
+      status: rejected
+  why: 'edge +0.02 R (q 0.000) doesn''t pay: -0.62R after costs; with a 3.62-ATR stop -0.22R'
+  report: results/formations/zscore_extreme_reversion_inverse.md

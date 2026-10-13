@@ -118,7 +118,7 @@ comes in only with its test (knowledge/README.md).
 **Source:** Barberis, Shleifer & Vishny (1998), A Model of Investor Sentiment, Journal of Financial Economics 49(3); Daniel, Hirshleifer & Subrahmanyam (1998), Journal of Finance 53(6). Counter-evidence we already hold: nas100_three_down_days failed (K-trends-004's short-horizon reversal did not pay).
 **Evidence:** paper.
 **Tested by:** formation herd_euphoria_streak
-**Result (formation herd_euphoria_streak, 2026-10-13):** rejected: no edge: excess -0.02 R, 90% CI top +0.09 < 0.1; as a trade -0.09R after costs on 162 → results/formations/herd_euphoria_streak.md
+**Result (formation herd_euphoria_streak, 2026-10-13):** rejected (archived): no edge: excess -0.02 R, 90% CI top +0.09 < 0.1; as a trade -0.09R after costs on 162 → results/formations/herd_euphoria_streak.md
 **Use:** if confirmed, a fade for long strategies (do not add to a long after seven up days); if rejected with its inverse, streaks are trend, not exhaustion.
 
 ### K-mass-003 · After the crowd's fear index falls below 25, stocks rise over the next month more often than on random days

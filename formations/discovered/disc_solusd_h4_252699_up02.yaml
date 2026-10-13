@@ -1,0 +1,73 @@
+# Filed by the discovery scan solusd_h4_252699 (src/tradelab/formations/discover.py, 2026-10-13); already counted in the ledger. The Formationer writes status and results.
+formation: '1'
+id: disc_solusd_h4_252699_up02
+name: A steady rise of 1.6 ATR over 12 bars, before a 2-ATR move up within 6 bars (SOLUSD H4)
+kind: continuation
+source:
+  type: discovered
+  ref: discovery scan solusd_h4_252699 (rule v1, seed 20261012)
+  link: results/formations/discover/solusd_h4_252699.md
+  chart: results/charts/disc_solusd_h4_252699_up02_shape.svg
+  summary: 'One of the k-means clusters of the 12-close paths (in ATR(14) against the last close) that came before
+    a 2-ATR move up within 6 bars, 2016-04-01 to 2026-04-01: 124 members over 5 years, 11.4% of its 711 occurrences
+    against 10.3% of all bars (in-sample counts, not a test). Counted in the ledger''s pool formations when the
+    scan found it.'
+description: 'On H4 bars: the last 12 closes make a steady rise of 1.6 ATR over 12 bars (within 3.9715 ATR of the
+  cluster''s centre, the scan''s own distance), and a 2-ATR move up within 6 bars is claimed to follow.'
+market:
+  symbols:
+  - SOLUSD
+  timeframes:
+  - H4
+params:
+  radius: 3.9715
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  shape:
+    fn: shape
+    centroid:
+    - -1.6352
+    - -1.5719
+    - -1.5394
+    - -1.4729
+    - -1.2856
+    - -1.0323
+    - -0.8541
+    - -0.6752
+    - -0.4444
+    - -0.2411
+    - 0.086
+    - 0.0
+    atr_length: 14
+    clip: 8.0
+detect:
+  long: shape <= $radius
+claim:
+  horizon_bars: 6
+  direction: with
+  move_atr: 2.0
+status: rejected
+results:
+  tested: '2026-10-13'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 552
+  excess_r: 0.123
+  ci: [0.035, 0.21]
+  p: 0.02138
+  q: 0.2001
+  hit: 0.237
+  baseline_hit: 0.183
+  backtest:
+    trades: 772
+    e_r: -0.316
+    ci: [-0.378, -0.253]
+    pf: 0.52
+    total_r: -243.9
+    cost_atr: 0.399
+    bracket: not needed
+    screen: true
+  why: 'doesn''t pay: excess +0.12 R (q 0.200), but as a trade -0.32R after costs, 90% CI top -0.25 < 0 on 772'
+  report: results/formations/disc_solusd_h4_252699_up02.md

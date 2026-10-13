@@ -23,4 +23,19 @@ indicators:
   day: {fn: sma, length: 1, tf: D1}
 detect: {long: 'time_is("17:00") and close < day[1] - 2.5 * atr'}
 claim: {horizon: 5d, direction: with, move_atr: 0.5}
-status: untested
+status: needs_more_data
+results:
+  tested: '2026-10-13'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 59
+  excess_r: 0.122
+  ci: [-0.033, 0.277]
+  p: 0.19213
+  q: null
+  hit: 0.746
+  baseline_hit: 0.636
+  warnings: ['random bars reach the 0.5-ATR target first 64% of the time (> 60%): a wider target makes it a real
+      claim']
+  why: 59 events < 100
+  report: results/formations/herd_climax_reversal_wide.md

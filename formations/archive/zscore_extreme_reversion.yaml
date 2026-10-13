@@ -45,4 +45,18 @@ claim:
 description: 'M1 XAUUSD: when rolling z-score exceeds +/-entry_z, price tends to revert toward the mean within horizon.
 
   '
-status: testing
+status: rejected
+results:
+  tested: '2026-10-13'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 107210
+  excess_r: -0.028
+  ci: [-0.032, -0.023]
+  p: 0.0
+  q: 0.0
+  hit: 0.531
+  baseline_hit: 0.546
+  why: 'moves the other way: excess -0.03 R (q 0.000); the inverse zscore_extreme_reversion_inverse: rejected'
+  report: results/formations/zscore_extreme_reversion.md
+  inverse: {id: zscore_extreme_reversion_inverse, status: rejected, file: formations/zscore_extreme_reversion_inverse.yaml}

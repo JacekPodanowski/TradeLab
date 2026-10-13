@@ -1,10 +1,10 @@
 # Formation discovery: every scan
 
-Written 2026-10-13 04:21 UTC by the Lab (src/tradelab/formations/discover.py, steps 8-9). The scans are listed in control/discover.yaml; one table per scan in this folder.
+Written 2026-10-13 04:37 UTC by the Lab (src/tradelab/formations/discover.py, steps 8-9). The scans are listed in control/discover.yaml; one table per scan in this folder.
 
-**Counted:** 231 discovery candidates in the ledger's pool `formations`, which holds 495 trials (47% of it). Every trial raises m in the Formationer's Benjamini-Hochberg correction (q = p · m / rank), so each scan makes every formation's test harder: a scan worth running finds more than it costs.
+**Counted:** 245 discovery candidates in the ledger's pool `formations`, which holds 511 trials (48% of it). Every trial raises m in the Formationer's Benjamini-Hochberg correction (q = p · m / rank), so each scan makes every formation's test harder: a scan worth running finds more than it costs.
 
-**Pace:** one new scan at a time, after the last one’s verdicts. Next: xrpusd_h4_252699 (no filed candidate waits for a verdict; it runs once its history is on disk).
+**Pace:** one new scan at a time, after the last one’s verdicts. Next: xmrusd_h1_252699 (no filed candidate waits for a verdict; it runs once its history is on disk).
 
 | scan | symbol | tf | run | events | candidates | counted | filed | verdicts |
 |---|---|---|---|---|---|---|---|---|
@@ -35,9 +35,9 @@ Written 2026-10-13 04:21 UTC by the Lab (src/tradelab/formations/discover.py, st
 | [ethusd_h1_252699](ethusd_h1_252699.md) | ETHUSD | H1 | 2026-10-13 | 3,108 | 12 | 12 | 9 | 9 rejected |
 | [ethusd_h4_252699](ethusd_h4_252699.md) | ETHUSD | H4 | 2026-10-13 | 889 | 4 | 4 | 4 | 4 rejected |
 | [xrpusd_h1_252699](xrpusd_h1_252699.md) | XRPUSD | H1 | 2026-10-13 | 2,439 | 9 | 9 | 8 | 8 rejected |
-| xrpusd_h4_252699 | XRPUSD | H4 | not yet | – | – | 0 | 0 | – |
-| solusd_h1_252699 | SOLUSD | H1 | not yet | – | – | 0 | 0 | – |
-| solusd_h4_252699 | SOLUSD | H4 | not yet | – | – | 0 | 0 | – |
+| [xrpusd_h4_252699](xrpusd_h4_252699.md) | XRPUSD | H4 | 2026-10-13 | 674 | 4 | 4 | 2 | 2 rejected |
+| [solusd_h1_252699](solusd_h1_252699.md) | SOLUSD | H1 | 2026-10-13 | 1,806 | 6 | 6 | 6 | 6 rejected |
+| [solusd_h4_252699](solusd_h4_252699.md) | SOLUSD | H4 | 2026-10-13 | 470 | 4 | 4 | 4 | 4 rejected |
 | xmrusd_h1_252699 | XMRUSD | H1 | not yet | – | – | 0 | 0 | – |
 | xmrusd_h4_252699 | XMRUSD | H4 | not yet | – | – | 0 | 0 | – |
 
