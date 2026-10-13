@@ -6,6 +6,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - nothing
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
+- strategy: 2026-10-13 · **vol_regime_momentum_d1** · 3Y +0.006R/tr on 1099 (not above +0.02: no edge now), 10Y -7.9R (-0.00R/tr) on 2752: none overall
 - strategy: 2026-10-13 · **three_day_pullback** · 3Y -0.040R/tr on 781 (not above +0.02: no edge now), 10Y -116.7R (-0.04R/tr) on 2662: none overall
 - strategy: 2026-10-13 · **td_setup_reversal** · 3Y -0.07R/tr ±0.03 on 2315: loses now, the interval is below 0
 - strategy: 2026-10-13 · **raschke_holy_grail** · 3Y -0.070R/tr on 124 (not above +0.02: no edge now), 10Y -3.8R (-0.01R/tr) on 372: none overall

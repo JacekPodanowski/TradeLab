@@ -2,6 +2,8 @@
 
 The evolver's climb (T-69, docs/EVOLUTION.md §4): from a family's best version, every round tries each tune param one step down and up and each optional filter on or off on **train**, keeps the steps better than the current best (total and R a trade higher, 80-125% of its trades, the gain >= 1 standard error, >= 60% of the years), combines them, and the round's best is evolution e<k>. **Check** (the last 36 months before the holdout) is read once, after the chain: the pick is the latest evolution at least the base's total and R a trade there, on >= 100 trades. Hints = how far the round's starting trades went (MFE, from the backtest's own record): the why of a change, never its judge.
 
+**Now:** C-0212 vol_regime_momentum_d1@v1 (3Y +6.2R on 1099, 5Y +8.8R on 1536), stage variants, e0 after 1 round(s); each round's numbers below once it ends.
+
 ## crypto_ma_momentum_d1: C-0211 from crypto_ma_momentum_d1@v1 · 2026-10-13 · **refused**
 
 the base on train: 79 trades < 100. Qualified by 10Y +88.0R on 138; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: -; 2 backtests (0 from backfill cells), 0.0 h.

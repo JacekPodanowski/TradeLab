@@ -3,7 +3,7 @@
 Written by the research worker after each evolver step (T-43), from data/evolver/ (docs/EVOLUTION.md). The chains themselves, round by round: results/EVOLUTIONS.md.
 
 - **waits:** no
-- **climbing:** nothing
+- **climbing:** C-0212 vol_regime_momentum_d1@v1, stage variants, e0, round 1, since 2026-10-13T11:57, 60 backtests (6 from backfill cells), 102 queued
 
 ## Last search per family
 
@@ -103,7 +103,6 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 
 ## Last 30 events
 
-- 2026-10-12T12:50 SEARCH ger40_four_ema_long variant=ger40_four_ema_long@v2 search=C-0197: climb (10Y +24.3R on 2910): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
 - 2026-10-12T12:59 REFUSED ger40_four_ema_long variant=ger40_four_ema_long@v2 search=C-0197: no evolution: no step better on train, at full and half steps
 - 2026-10-12T12:59 SEARCH golden_master variant=golden_master@v5 search=C-0198: climb (10Y +11.0R on 437): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
 - 2026-10-12T13:01 REFUSED golden_master variant=golden_master@v5 search=C-0198: no evolution: no step better on train, at full and half steps
@@ -133,3 +132,4 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 - 2026-10-13T11:39 REFUSED index_tom_quarter_end variant=index_tom_quarter_end@v1 search=C-0210: the base on train: 99 trades < 100
 - 2026-10-13T11:52 SEARCH crypto_ma_momentum_d1 variant=crypto_ma_momentum_d1@v1 search=C-0211: climb (10Y +88.0R on 138): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
 - 2026-10-13T11:52 REFUSED crypto_ma_momentum_d1 variant=crypto_ma_momentum_d1@v1 search=C-0211: the base on train: 79 trades < 100
+- 2026-10-13T11:57 SEARCH vol_regime_momentum_d1 variant=vol_regime_momentum_d1@v1 search=C-0212: climb (3Y +6.2R on 1099, 5Y +8.8R on 1536): train 2016-04-01..2023-04-01, check ..2026-04-01, 6 tracks

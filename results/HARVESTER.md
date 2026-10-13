@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** running `tradingview-xauusd-m15-h1-strategy-scan` since 2026-10-13T11:49:58Z
+**Agent:** running `explore-20261013-1210` since 2026-10-13T12:11:35Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -12,12 +12,12 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `index-calendar-effects-nas100-us500-ger40` | result in research/inbox/free/index-calendar-effects-nas100-us500-ger40.md (2026-10-13) · 13 searches of about 10 |
 | `crypto-btc-eth-d1-trend-rules-with-fees` | result in research/inbox/free/crypto-btc-eth-d1-trend-rules-with-fees.md (2026-10-13) · 3 searches of about 10 |
 | `fx-carry-and-volatility-regime-rules-d1` | result in research/inbox/free/fx-carry-and-volatility-regime-rules-d1.md (2026-10-13) · 6 searches of about 10 |
-| `tradingview-xauusd-m15-h1-strategy-scan` | running |
-| `explore-20261013-0321` | result in research/inbox/free/explore-20261013-0321.md (2026-10-13) · 7 searches of about 15 |
+| `tradingview-xauusd-m15-h1-strategy-scan` | result in research/inbox/free/tradingview-xauusd-m15-h1-strategy-scan.md (2026-10-13) · 4 searches of about 10 |
 | `explore-20261013-0347` | result in research/inbox/free/explore-20261013-0347.md (2026-10-13) · 0 searches of about 15 |
 | `explore-20261013-0426` | result in research/inbox/free/explore-20261013-0426.md (2026-10-13) · 22 searches of about 15 |
 | `explore-20261013-0443` | result in research/inbox/free/explore-20261013-0443.md (2026-10-13) · 13 searches of about 15 |
 | `explore-20261013-0503` | result in research/inbox/free/explore-20261013-0503.md (2026-10-13) · 19 searches of about 15 |
+| `explore-20261013-1210` | running |
 
 ## Imports
 
@@ -25,7 +25,7 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-10-13 | `strategies/vol_regime_momentum_d1/v1.tsf.yaml` | fx-carry-and-volatility-regime-rules-d1#1 | testing |
+| 2026-10-13 | `vol_regime_momentum_d1` | fx-carry-and-volatility-regime-rules-d1#1 | archived: 3Y +0.006R/tr on 1099 (not above +0.02: no edge now), 10Y -7.9R (-0.00R/tr) on 2 |
 | 2026-10-13 | `strategies/crypto_ma_momentum_d1/v1.tsf.yaml` | crypto-btc-eth-d1-trend-rules-with-fees#2 | testing |
 | 2026-10-13 | `strategies/concretum_donchian_trend/v1.tsf.yaml` | crypto-btc-eth-d1-trend-rules-with-fees#1 | testing |
 | 2026-10-13 | `strategies/index_tom_quarter_end/v1.tsf.yaml` | index-calendar-effects-nas100-us500-ger40#2 | testing |
