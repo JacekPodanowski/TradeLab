@@ -134,6 +134,8 @@ adds a line whenever a test fails (knowledge/README.md). The full files are in `
 - **Previous-week high/low sweep and reversal, EURUSD only (widened) (as a strategy)** · strategy pwh_pwl_sweep_reversal_eurusd_wide_f → archived: 3Y +0.001R/tr on 490 (not above +0.02: no edge now), 10Y -60.0R (-0.03R/tr) on 1773: none overall (2026-10-09)
 - **Gold RSI(14) high-band momentum continuation (as a strategy)** · strategy xauusd_rsi_momentum_f → archived: 3Y +0.012R/tr on 340 (not above +0.02: no edge now), 10Y -33.4R (-0.03R/tr) on 1009: none overall (2026-10-12)
 - **US index long at the cash close in an H1 uptrend** · strategy us_close_trend_long → archived: 3Y -0.064R/tr on 618 (not above +0.02: no edge now), 10Y -268.0R (-0.13R/tr) on 2102: none overall (2026-10-12)
+- **Tokyo 5-Minute Opening Range Breakout (JP225)** · strategy jp225_orb → archived: 3Y -0.048R/tr on 428 (not above +0.02: no edge now), 10Y -84.8R (-0.07R/tr) on 1236: none overall (2026-10-13)
+- **London 5-Minute Opening Range Breakout (UK100, EURUSD, GBPUSD)** · strategy london_open_orb → archived: 3Y -0.25R/tr ±0.11 on 654: loses now, the interval is below 0 (2026-10-13)
 ## Filters
 - **H4 / daily market-structure trend, room to the next H1 level** (levels-trend-filters-orb, -others, 2026-10-06) · no family improved: + and - within each other's intervals (index_orb 10Y +trend_d1 +0.16 vs -trend_d1 +0.14)
 - **Narrow CPR, beyond yesterday's high/low, easier open, daily EMA 50/200, beyond yesterday's first 5-minute bar** (orb-research-filters, 2026-10-06) · none passes for index_orb or nas100_orb30_break; narrow CPR was the worse side (index_orb 10Y +0.06 vs wide +0.22, intervals overlapping)

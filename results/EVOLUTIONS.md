@@ -1,6 +1,51 @@
-# EVOLUTIONS · 2026-10-12
+# EVOLUTIONS · 2026-10-13
 
 The evolver's climb (T-69, docs/EVOLUTION.md §4): from a family's best version, every round tries each tune param one step down and up and each optional filter on or off on **train**, keeps the steps better than the current best (total and R a trade higher, 80-125% of its trades, the gain >= 1 standard error, >= 60% of the years), combines them, and the round's best is evolution e<k>. **Check** (the last 36 months before the holdout) is read once, after the chain: the pick is the latest evolution at least the base's total and R a trade there, on >= 100 trades. Hints = how far the round's starting trades went (MFE, from the backtest's own record): the why of a change, never its judge.
+
+**Now:** C-0205 keltner_breakout@v3 (10Y +257.2R on 5209), stage variants, e0 after 1 round(s); each round's numbers below once it ends.
+
+## ichimoku_dax_kumo: C-0204 from ichimoku_dax_kumo@v1 · 2026-10-13 · **nothing**
+
+no evolution: no step better on train, at full and half steps. Qualified by 3Y +4.9R on 124, 5Y +0.3R on 234; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 95 backtests (2 from backfill cells), 0.02 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | - | -22.4R (-0.065R/tr, 346, score -0.99) | - | 17 | 0 | losers at +1R first 9%, winners' MFE 1.54R, TP 0%, stops back +1R 13% | no |
+| 2 (½ step) | e1 | - | -22.4R (-0.065R/tr, 346, score -0.99) | - | 4 | 0 | losers at +1R first 9%, winners' MFE 1.54R, TP 0%, stops back +1R 13% | no |
+
+## three_down_close_50sma: C-0203 from three_down_close_50sma@v1 · 2026-10-13 · **refused**
+
+the base on train: 95 trades < 100. Qualified by 10Y +5.9R on 136; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: -; 2 backtests (2 from backfill cells), 0.0 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+
+## rsi2_index_cfd_dip: C-0202 from rsi2_index_cfd_dip@v1 · 2026-10-13 · **nothing**
+
+no evolution: no step better on train, at full and half steps. Qualified by 10Y +8.0R on 212; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 70 backtests (2 from backfill cells), 0.07 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | - | -3.6R (-0.029R/tr, 123, score -0.29) | - | 17 | 0 | losers at +1R first 4%, winners' MFE 0.83R, TP 0%, stops back +1R 31% | no |
+| 2 (½ step) | e1 | - | -3.6R (-0.029R/tr, 123, score -0.29) | - | 4 | 0 | losers at +1R first 4%, winners' MFE 0.83R, TP 0%, stops back +1R 31% | no |
+
+## ger40_h1_dual_ma_long_trend: C-0201 from ger40_h1_dual_ma_long_trend@v5 · 2026-10-13 · **nothing**
+
+no evolution: no step better on train, at full and half steps. Qualified by 10Y +92.6R on 790; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 52 backtests (0 from backfill cells), 0.08 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | - | +16.2R (+0.030R/tr, 549, score 0.52) | - | 20 | 0 | losers at +1R first 19%, winners' MFE 1.91R, TP 15%, stops back +1R 34% | no |
+| 2 (½ step) | e1 | - | +16.2R (+0.030R/tr, 549, score 0.52) | - | 4 | 0 | losers at +1R first 19%, winners' MFE 1.91R, TP 15%, stops back +1R 34% | no |
+
+## ichimoku_gold_breakout: C-0200 from ichimoku_gold_breakout@v1 · 2026-10-13 · **nothing**
+
+no evolution: no step better on train, at full and half steps. Qualified by 10Y +40.6R on 1050; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 48 backtests (1 from backfill cells), 0.07 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | - | -13.0R (-0.018R/tr, 703, score -0.37) | - | 16 | 0 | losers at +1R first 18%, winners' MFE 1.92R, TP 32%, stops back +1R 35% | no |
+| 2 (½ step) | e1 | - | -13.0R (-0.018R/tr, 703, score -0.37) | - | 4 | 0 | losers at +1R first 18%, winners' MFE 1.92R, TP 32%, stops back +1R 35% | no |
 
 ## keltner_breakout: C-0199 from keltner_breakout@v1 · 2026-10-12 · **nothing**
 
