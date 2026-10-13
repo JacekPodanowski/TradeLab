@@ -1,0 +1,9 @@
+# Inventor, 2026-10-13: the target sweep put ger40_h1_dual_ma_long_trend v1's edge on a trend day (260 / 400 points above
+# 185: v6 tests 260). The 67-point stop is the other half of the bracket: 45 / 67 / 100 / 135 points (with the 185 target)
+# says whether the first evening dip stops good trades out. Read on 5Y and 10Y; every value is a ledger trial.
+job: sweep
+question: "On GER40 H1, does ger40_h1_dual_ma_long_trend@v1 earn more with a 45, 67, 100 or 135-point stop?"
+strategies: [ger40_h1_dual_ma_long_trend@v1]
+symbols: [GER40]
+periods: [5Y, 10Y]
+params: {sl_points: [45, 67, 100, 135]}

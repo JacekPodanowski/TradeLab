@@ -1,0 +1,9 @@
+# Inventor, 2026-10-13: keltner_breakout v3's 1.5-ATR stop (from v1's 2.5) raised the swing score on every period; is 1.5
+# the end of the slope or a step on it? A sweep of the stop (1.0 / 1.25 / 1.5 / 2.0 ATR) on its own markets decides the
+# next version. Its 3x slippage test fails on 10Y, so a tighter stop must keep R per trade well above the round trip.
+# Read on 5Y and 10Y; every value is a ledger trial.
+job: sweep
+question: "Does keltner_breakout@v3 earn more with a 1.0, 1.25, 1.5 or 2.0-ATR stop?"
+strategies: [keltner_breakout@v3]
+periods: [5Y, 10Y]
+params: {sl_atr: [1.0, 1.25, 1.5, 2.0]}

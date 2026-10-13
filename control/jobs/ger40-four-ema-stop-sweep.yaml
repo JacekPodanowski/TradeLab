@@ -1,0 +1,10 @@
+# Inventor, 2026-10-13: ger40_four_ema_long v2 (the source's 350-point stop) is above 0 everywhere but thin (10Y +0.008R
+# on 2,910): the stop is far from where its intraday trades end (out by 21:55 or at a 0.5% target ~100 points), so each
+# trade risks 350 for ~100. A stop sweep (150 / 200 / 250 / 350) shows whether R per trade grows as the stop meets the
+# trade. Read on 5Y and 10Y; every value is a ledger trial.
+job: sweep
+question: "Does ger40_four_ema_long@v2 earn more per trade with a 150, 200, 250 or 350-point stop?"
+strategies: [ger40_four_ema_long@v2]
+symbols: [GER40]
+periods: [5Y, 10Y]
+params: {sl_points: [150, 200, 250, 350]}

@@ -1,0 +1,94 @@
+tsf: '1.2'
+meta:
+  id: ichimoku_tk_cloud
+  version: 2
+  name: Ichimoku TK-cross with cloud and D1 trend, out on the opposite TK cross
+  author: inventor
+  created: '2026-10-13'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD, NAS100, US500. Tenkan/Kijun = Donchian(9)/(26) midpoints; cloud = 26-bar-lagged max/min of (tenkan+kijun)/2 and
+    Donchian(52); TK cross beyond the cloud with the D1 SMA(200). v2: v1 and one change, out on the opposite TK cross (v1 had no exit but its 1.5-ATR stop and 5 days). Sources: Deng et al. 2021 IJFE (OOS fails on FX); Liberated
+    Stock Trader 15,024 trades.'
+  tags:
+  - ichimoku
+  - trend
+  - invented
+  lineage:
+    parent: ichimoku_tk_cloud@v1
+    origin: lab
+    changes:
+    - path: close.exit_when
+      from: none (the 1.5-ATR stop or 5 days)
+      to: 'the opposite TK cross: long cross_below(dc9.mid, dc26.mid), short the mirror'
+    evidence:
+      why: >
+        With the Inventor by the archive rule (3Y +0.16R on 1,451, 10Y -97R on 4,506). Its only exits are a 1.5-ATR stop and
+        5 days, so a winning trend trade either hits the stop on its first pullback or is cut at 5 days, whatever the trend
+        does (Inventor, 2026-10-13). The two families that hold for 10 years exit their winners on their own signal
+        (supertrend_ema200_trend: the flip; keltner_breakout: the mid-line; worked.md): the trend decides when to leave, the
+        tight stop only cuts the failures. The opposite TK cross is the rule's own signal that the short trend turned. Proves:
+        swing score above v1 on 3Y and 5Y with a 10Y paired gain, the 10Y total above 0; kills: 10Y still below 0 (the
+        2023-26 gain was the gold and NAS100 trend, not the entry).
+  source: explore-20261007-1924#1
+market:
+  symbols:
+  - XAUUSD
+  - NAS100
+  - US500
+  timeframes:
+  - M30
+  - H1
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  max_hold: 5d
+params:
+  sl_atr: 1.5
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  dc9:
+    fn: donchian
+    length: 9
+  dc26:
+    fn: donchian
+    length: 26
+  dc52:
+    fn: donchian
+    length: 52
+  sma_d1:
+    fn: sma
+    length: 200
+    tf: D1
+open:
+  long:
+    trigger: cross_above(dc9.mid, dc26.mid) and close > max((dc9.mid[26] + dc26.mid[26]) / 2, dc52.mid[26]) and close > sma_d1
+    order:
+      type: market
+  short:
+    trigger: cross_below(dc9.mid, dc26.mid) and close < min((dc9.mid[26] + dc26.mid[26]) / 2, dc52.mid[26]) and close < sma_d1
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit_when:
+    long: cross_below(dc9.mid, dc26.mid)
+    short: cross_above(dc9.mid, dc26.mid)
+risk:
+  size: default

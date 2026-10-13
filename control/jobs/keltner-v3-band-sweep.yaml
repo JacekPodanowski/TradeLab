@@ -1,0 +1,8 @@
+# Inventor, 2026-10-13: keltner_breakout v3 trades ~520 times a year on ten tracks, +0.05R a trade on 10Y, and fails the
+# 3x slippage test: costs eat a thin edge. A wider band (2.5 / 3.0 ATR) takes fewer, stronger breakouts with the same
+# mid-line exit; if R per trade rises faster than the count falls, the version is cost-robust. Read on 5Y and 10Y.
+job: sweep
+question: "Does keltner_breakout@v3 earn more per trade with the band at 1.5, 2.0, 2.5 or 3.0 ATR?"
+strategies: [keltner_breakout@v3]
+periods: [5Y, 10Y]
+params: {kc_mult: [1.5, 2.0, 2.5, 3.0]}

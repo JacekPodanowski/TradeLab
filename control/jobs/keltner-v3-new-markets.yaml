@@ -1,0 +1,11 @@
+# Inventor, 2026-10-13 (INVENTOR.md task 2, "other symbols: a research job first"): keltner_breakout@v3 meets the Proven
+# bar on its five markets (3Y +0.11R ±0.07 on 1,748, 5Y +0.07 ±0.05, 10Y +0.05 ±0.04 on 5,209; direction and timing placebo
+# p 0.001), but thin, and oil loses. Does the same rule (a close above the upper Keltner band, out below the mid-line, a
+# 1.5-ATR stop) earn on the other trending markets with 10 years of bars? A new family only where 5Y and 10Y show an
+# interval above 0 on >= 100 trades.
+job: backtest
+question: "Does keltner_breakout@v3 earn on XAGUSD, US500, ETHUSD, EURUSD, GBPUSD, USDJPY, AUDUSD, XRPUSD (H1, H4)?"
+strategies: [keltner_breakout@v3]
+symbols: [XAGUSD, US500, ETHUSD, EURUSD, GBPUSD, USDJPY, AUDUSD, XRPUSD]
+timeframes: [H1, H4]
+periods: [3Y, 5Y, 10Y]

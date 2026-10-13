@@ -1,0 +1,107 @@
+tsf: '1.2'
+meta:
+  id: turtle_fixed_bracket
+  version: 2
+  name: Donchian breakout, 2-ATR stop, out on the 10-bar opposite channel
+  author: inventor
+  created: '2026-10-13'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD, XAGUSD. v2: v1 with its 6-ATR target replaced by the Turtle exit (a close beyond the opposite 10-bar channel). Donchian breakout: enter on a close beyond the previous 20-bar channel,
+    place a fixed bracket at the fill - stop 2 x ATR, target 6 x ATR - and leave it alone (no trailing, no break-even). Source:
+    PrimeFold Press (''The Exit Rule That Survived'' / ''The Turtle System Is Famous for the Wrong Reason''): on 12 validated
+    cells a fixed 2-ATR/6-ATR bracket beat a trailing+breakeven exit 12/12; on a silver 4-hour turtle breakout the trailing
+    stop cut PF 2.07 -> 0.88 while a wide target gave 2.52.
+
+    '
+  tags:
+  - trend
+  - breakout
+  - exit
+  - invented
+  lineage:
+    parent: turtle_fixed_bracket@v1
+    origin: lab
+    changes:
+    - path: close.take_profit
+      from: 'a 6-ATR target'
+      to: 'none: out on a close beyond the opposite 10-bar channel (the Turtle System 1 exit)'
+    evidence:
+      why: >
+        With the Inventor by the archive rule (3Y +0.04R on 280, 10Y -66R on 891). The source's claim (a fixed 6-ATR target
+        beats a trailing stop with break-even) does not hold on our gold and silver 10Y; the exit it never compared is the
+        Turtles' own, a close beyond the opposite 10-bar channel, a signal exit like the two families that hold for 10 years
+        (supertrend_ema200_trend, keltner_breakout; worked.md: the trend decides when to leave, the stop only cuts the
+        failures; a trail is not that, golden_master v5's 2-ATR trail lost). A 6-ATR cap cuts gold's long runs (Inventor,
+        2026-10-13). Proves: swing score above v1 on 3Y and 5Y with a 10Y paired gain, the 10Y total above 0; kills: 10Y
+        still below 0.
+  source: trend-exit-and-stop-research-for-breakouts#2
+market:
+  symbols:
+  - XAUUSD
+  - XAGUSD
+  timeframes:
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 30d
+params:
+  channel: 20
+  sl_atr: 2.0
+  exit_channel: 10
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  dc:
+    fn: donchian
+    length: $channel
+  dcx:
+    fn: donchian
+    length: $exit_channel
+open:
+  long:
+    trigger: close > dc.upper[1]
+    order:
+      type: market
+  short:
+    trigger: close < dc.lower[1]
+    order:
+      type: market
+  max_per_day: 2
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit_when:
+    long: close < dcx.lower[1]
+    short: close > dcx.upper[1]
+evolution:
+  tune:
+    channel:
+      role: entry
+      choices:
+      - 20
+      - 55
+    sl_atr:
+      role: stop
+    exit_channel:
+      role: exit
+      choices:
+      - 10
+      - 20
+risk:
+  size: default

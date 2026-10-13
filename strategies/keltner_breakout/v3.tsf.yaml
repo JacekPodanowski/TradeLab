@@ -96,8 +96,6 @@ evolution:
       step: 0.5
     sl_atr:
       role: stop
-      min: 1.5
-      max: 4.0
-      step: 0.5
+      choices: [1.0, 1.25, 1.5, 2.0, 2.5, 3.0, 4.0]   # Inventor 2026-10-13: job keltner-v3-stop-sweep
 risk:
   size: default

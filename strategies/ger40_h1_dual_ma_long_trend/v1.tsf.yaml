@@ -87,6 +87,7 @@ evolution:
       - 30
     sl_points:
       role: stop
+      choices: [45, 67, 100, 135]   # Inventor 2026-10-13: job ger40-dual-ma-stop-sweep
     tp_points:
       role: target
       choices: [120, 185, 260, 400]   # Inventor 2026-10-13: job ger40-dual-ma-target-sweep

@@ -1,0 +1,102 @@
+tsf: '1.2'
+meta:
+  id: ger40_h1_dual_ma_long_trend
+  version: 6
+  name: GER40 H1 Long Trend at the cash close, a 260-point target
+  author: inventor
+  created: '2026-10-13'
+  scope:
+    type: general
+  description: >
+    [GENERAL] Works on: GER40 H1. Long only. v1 (long at the 17:00 Berlin H1 close above SMA 185 and SMA 16, a 67-point
+    stop and 185-point target, held up to a day) and one change: the target 260 points instead of 185.
+  tags:
+  - trend
+  - indices
+  - invented
+  lineage:
+    parent: ger40_h1_dual_ma_long_trend@v1
+    origin: lab
+    changes:
+    - path: params.tp_points
+      from: 185
+      to: 260
+    evidence:
+      why: >
+        The target sweep (Inventor, 2026-10-13; job ger40-dual-ma-target-sweep, v1 on GER40): 120 / 185 / 260 / 400 points
+        earned +103 / +102 / +120 / +115R on 10Y and +81 / +72 / +92 / +90R on 5Y, on the same 950 / 477 trades: 260 and
+        400 both above 185, a plateau rather than one lucky value, so the rule rides a trend day more than an overnight
+        lift (v3, out at 10:00, lost; v5, a second day, scored lower: the extra room has to come inside the same day). A
+        sweep screens; the version is the test on 3Y as well. Proves: swing score above v1 on 3Y and 5Y with a 10Y paired
+        gain; kills: lower on 3Y or the 10Y gain under 1.3 standard errors (the sweep's gain was noise).
+  source: ger40-xagusd-h1-h4-published-rules#2
+market:
+  symbols:
+  - GER40
+  timeframes:
+  - H1
+session:
+  timezone: Europe/Berlin
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - '16:59'
+    - '17:30'
+  flatten:
+    before_weekend: false
+  max_hold: 1d
+params:
+  slow: 185
+  fast: 16
+  min_price: 1000
+  sl_points: 67
+  tp_points: 260
+indicators:
+  sma_slow:
+    fn: sma
+    length: $slow
+  sma_fast:
+    fn: sma
+    length: $fast
+filters:
+- name: above_floor
+  when: close > $min_price
+open:
+  long:
+    trigger: close > sma_slow and close > sma_fast
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    pips: $sl_points
+  take_profit:
+    pips: $tp_points
+evolution:
+  tune:
+    slow:
+      role: entry
+      choices:
+      - 100
+      - 150
+      - 185
+      - 200
+    fast:
+      role: entry
+      choices:
+      - 10
+      - 16
+      - 20
+      - 30
+    sl_points:
+      role: stop
+    tp_points:
+      role: target
+      choices: [120, 185, 260, 400]   # Inventor 2026-10-13: job ger40-dual-ma-target-sweep
+risk:
+  size: default

@@ -1,0 +1,110 @@
+tsf: '1.2'
+meta:
+  id: keltner_breakout
+  version: 4
+  name: Keltner Channel Breakout, 1.5-ATR stop, break-even at 1.5R
+  author: inventor
+  created: '2026-10-13'
+  scope:
+    type: general
+  description: >
+    [GENERAL] Works on: BTCUSD, XAUUSD, NAS100, XTIUSD, GER40 H1 and H4. Long only. v3 (a close above the upper Keltner
+    band, out below its mid-line, a 1.5-ATR stop) and one change: the stop moves to the entry once a trade is 1.5R up.
+  tags:
+  - trend
+  - breakout
+  - volatility
+  - invented
+  lineage:
+    parent: keltner_breakout@v3
+    origin: lab
+    changes:
+    - path: close.break_even
+      from: none
+      to: 'at_r: $be_at_r (1.5)'
+    evidence:
+      why: >
+        Its 3x slippage test fails on 10Y (Inventor, 2026-10-13: +0.049R a trade falls to -0.005R): the edge is thin and
+        the H1 tracks carry the cost. The proven break-even kind (golden_master v4 over v1: the exits wasted good entries)
+        aims at the trades that run 1.5R and then fall back through the mid-line to the stop: with the stop at the entry
+        they cost ~0 instead of -1R, while the winners exited by the mid-line are unchanged. Proves: swing score above v3
+        on 3Y and 5Y with a 10Y paired gain; kills: lower (the winners retest the entry after 1.5R before they run).
+  source: explore-20261012-1233#1
+market:
+  symbols:
+  - BTCUSD
+  - XAUUSD
+  - NAS100
+  - XTIUSD
+  - GER40
+  timeframes:
+  - H1
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: true
+  max_hold: 168h
+params:
+  kc_len: 20
+  kc_mult: 2.0
+  sl_atr: 1.5
+  be_at_r: 1.5
+indicators:
+  kc:
+    fn: keltner
+    length: $kc_len
+    mult: $kc_mult
+  atr:
+    fn: atr
+    length: 14
+filters: []
+open:
+  long:
+    trigger: cross_above(close, kc.upper)
+    order:
+      type: market
+  max_per_day: 2
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit_when: cross_below(close, kc.mid)
+  break_even:
+    at_r: $be_at_r
+evolution:
+  tune:
+    kc_len:
+      role: entry
+      choices:
+      - 10
+      - 20
+      - 50
+    kc_mult:
+      role: entry
+      min: 1.5
+      max: 3.0
+      step: 0.5
+    sl_atr:
+      role: stop
+      min: 1.5
+      max: 4.0
+      step: 0.5
+    be_at_r:
+      role: exit
+      min: 1.0
+      max: 2.5
+      step: 0.5
+risk:
+  size: default
