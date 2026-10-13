@@ -31,7 +31,7 @@ families:
   gold_pullback_window: {enabled: false}   # harvested explore-20261011-2245#1 2026-10-11
   xrp_d1_bb_breakout: {enabled: false}   # harvested crypto-eth-sol-xrp-h4-d1-published-rules#1 2026-10-11
   xrp_d1_adx_directional: {enabled: false}   # harvested crypto-eth-sol-xrp-h4-d1-published-rules#2 2026-10-11
-  ger40_h1_dual_ma_long_trend: {enabled: false}   # harvested ger40-xagusd-h1-h4-published-rules#2 2026-10-11
+  ger40_h1_dual_ma_long_trend: {enabled: true, pin: [v6], prune: [v1, v2, v3, v4, v5]}   # harvested ger40-xagusd-h1-h4-published-rules#2 2026-10-11; on the demo (Manager, 2026-10-14: proven; v6 has the best swing score on 3Y/5Y/10Y 3.57/3.03/3.01 vs v1 3.28/2.59/2.76; 10Y +0.13R/tr [+0.06,+0.19] on 950; placebo and 3x stress (5Y +74.5R, 10Y +85.9R) passed; one version alone, Trader flat)
   chandelier_exit_trend: {enabled: false}   # harvested trend-exit-and-stop-research-for-breakouts#1 2026-10-11
   turtle_fixed_bracket: {enabled: false}   # harvested trend-exit-and-stop-research-for-breakouts#2 2026-10-11
   volatility_regime_momentum: {enabled: false}   # harvested gold-regime-filters-d1-published#1 2026-10-11

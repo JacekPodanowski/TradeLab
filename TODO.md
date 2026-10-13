@@ -36,22 +36,6 @@
 Everything runs (2026-10-11): the VPS runs the Lab, the Trader, the harvester and the lab-api (no panel); the PC runs the panel (reading the VPS through the lab-api) and the helper (lending its cores); the ops cron is on; `.env` carries `LAB_TOKEN` and the link settings, `.env.vps` the VPS's `LAB_LINK_HOST`. Left for you:
 - When YES joins (~2026-11-10): set `.env.vps` back to `LAB_CORES=3` and `LAB_RAM_MB` 2304-3072 (the tray pushes it on save).
 
-### Switch xauusd_h4_donchian@v5 on for the demo?
-Manager, 2026-10-12. Long gold on an H4 break of the 20-bar high above the EMA 200, break-even at 1R. 3Y +0.50R/tr ±0.21 on 105, 5Y +0.27 ±0.17 on 160, 10Y +0.15 ±0.12 on 301 (every 90% interval above 0). Direction placebo p 0.003 (5Y) / 0.002 (10Y); 3x slippage 5Y +0.27, 10Y +0.14. **Caveat:** the timing placebo (10Y p 0.056) says much of the edge is gold's drift above the EMA 200, not the breakout; gold is long-only here. Recommend yes on the demo, small. Switch on = `enabled: true` for the family in control/portfolio.yaml (v1 would trade beside v5; `prune: [v1]` if you want v5 alone).
-
-
-### Switch ger40_h1_dual_ma_long_trend@v1 on for the demo?
-Manager, 2026-10-12. Long GER40 on H1 when the close is above SMA 185 and SMA 16, entry window 16:59-17:30 Berlin, fixed 67-point stop and 185-point target, from ProRealCode. 3Y +0.26R/tr ±0.13 on 283, 5Y +0.15 ±0.10 on 477, 10Y +0.11 ±0.07 on 950 (every 90% interval above 0). Direction placebo p 0.001 (5Y, 10Y); timing placebo p 0.012 / 0.002 (it beats entering at any moment); 3x slippage 5Y +0.116, 10Y +0.074 (both above 0). Coded as the source's Rules say. Candidate by knowledge/README.md (proven needs the Inventor's check of the fixed-point stop's fragility). Recommend yes on the demo, small. **Inventor, 2026-10-12: proven** (every bar of knowledge/README.md, the timing placebo included: 3 of 10; knowledge/worked.md K-indices-005); the fixed-point bracket's fragility is tested by v2 (the bracket in daily ATR) and v3, which don't block the demo. Switch on = `enabled: true` in control/portfolio.yaml.
-
-### Switch five more candidates on for the demo? (Keeper, 2026-10-13)
-Keeper, 2026-10-13: versions that trade nothing yet and pass the candidate rule (placebo p ≤ 0.05 on 5Y and 10Y; stressed 5Y and 10Y totals above 0). Each line: R a trade ±90% on the 5Y and the 10Y (results/BACKFILL.md), then the stressed totals in R. None is switched on. The 10Y interval reaches 0 on four of them (the data warning `!` on two).
-- vwap_trend_pullback@v1: +0.19 ±0.13 on 785 and +0.07 ±0.10 on 1282 (`!`); stressed +133.6R and +27.6R.
-- xauusd_h4_breakout_ema@v1: +0.27 ±0.18 on 168 and +0.10 ±0.13 on 325; stressed +43.1R and +25.7R.
-- ger40_late_lunch_long@v1: +0.06 ±0.08 on 425 and +0.04 ±0.06 on 808; stressed +14.4R and +4.8R.
-- volatility_regime_momentum@v1: +0.04 ±0.04 on 375 and +0.01 ±0.03 on 689 (`!`); stressed +15.6R and +1.8R.
-- ger40_h1_dual_ma_long_trend@v5 (a later version of the v1 above): +0.18 ±0.12 on 405 and +0.12 ±0.08 on 790; stressed +60.8R and +66.7R. Its v2 and v3 pass too.
-Left out: ger40_four_ema_long@v2 (the Manager's 2026-10-12 note: +0.01 R a trade on 2,910, below its round trip); xauusd_h4_donchian@v1 and v4 (the same numbers as each other, and a sibling of v5 in the For you above). Switch on = `enabled: true` for the family in control/portfolio.yaml, the Manager's call.
-
 ## Current
 
 The research tools of Phase 3 are built and ran their first full passes on the Lab (2026-10-01/02): no tuned version, no confirmed formation. On 2026-10-02 the owner lowered the evolver's bar to +0.10R a trade and approved better formation testing and safe research improvements; the cloud session built them (History) and merged them into `main`, and the Lab runs them by itself: the evolver searches every family again, the Formationer re-tests its edges with the cost-aware stop, the bar check writes results/DATA.md. Their results are read (History, 2026-10-05): nothing passed; the Manager's routine now reads the Lab's results every run (MANAGER.md). Checks on the running Lab are small Haiku tasks (`ssh vps1`). `data/` stays on the VPS; what a cloud task needs comes as a summary in `results/` (GITHUB.md §5).
@@ -146,6 +130,7 @@ Haiku (the Keeper). Small. Owner: ignore for now, keep it in mind and observe. *
 - Review the partner's `mtf_pullback_xau` `python:` block, then `tradelab validate --run-python`. **Blocked by:** their `python:` block with `trend_label`, `swing_structure`, `momentum_label` (validated as sent 2026-10-01: no python block; asked in TL-2 #12).
 
 ## History
+2026-10-14 · Decide the demo switches (the three For you items) · SMALL · DONE (Manager) · ger40_h1_dual_ma_long_trend switched on, pin v6 (best swing score on 3Y/5Y/10Y 3.57/3.03/3.01; placebo and 3x stress passed; v1-v5 pruned). Not switched: xauusd_h4_donchian@v5 and xauusd_h4_breakout_ema (drift candidates, timing placebo 10Y p 0.056), keltner_breakout v3/v4 (3x stress 10Y total below 0), vwap_trend_pullback, ger40_late_lunch_long, volatility_regime_momentum (10Y interval reaches 0)
 2026-10-13 · Check the two fear-index formations' first verdicts (T-142) · SMALL · DONE (Keeper) · fear_index_extreme_fear_rebound: needs_more_data, 38 events, +0.234 R, 90% interval [-0.311, +0.779]; crypto_fear_extreme_fear_rebound: needs_more_data, 82 events, -0.336 R, [-0.661, -0.010]; both under 100 events, nothing decided; the widened fear-index copy is inconclusive (342 events)
 2026-10-13 · Fix the Inventor's and the Manager's hours in the docs (T-141) · SMALL · DONE (Keeper) · README, docs/AI_TEAM, GITHUB, DOCKER and the inventor prompt: Inventor 00:00 and 12:00 UTC, Manager 11:00 and 23:00 UTC, Keeper 22:00 and 10:00 UTC; no 17:00 Inventor hour left
 2026-10-13 · Stop the evolver failing on an archived family · SMALL · DONE (Developer) · the Lab archived vol_regime_momentum_d1 mid-climb and every evolver plan failed on its missing file from 11:59 UTC (results/ERRORS.md, 16×); evolver/search.py `gone()`: a chain whose base file is gone (with a noise path parked on it) ends as `gone` in the planner and the step; 1 test in tests/unit/test_climb.py.

@@ -14,21 +14,6 @@
 
 topics:
   # Manager 2026-10-13 13:00: the five reviewed topics removed; new gaps: gold sessions, index calendar effects, crypto D1 trend, FX carry/vol, TradingView XAUUSD scan
-  - id: gold-session-and-calendar-rules-after-costs
-    topic: "XAUUSD session (Asia/London/NY) and calendar rules (fix times, month-end, FOMC day) on M15 to H4 with exact entry/exit and published results after costs, 2016+. Skip ORB variants and Ichimoku (tested)."
-    searches: 10
-  - id: index-calendar-effects-nas100-us500-ger40
-    topic: "Turn-of-month, pre-holiday, options-expiry week and FOMC-day rules on NAS100, US500, GER40 (daily bars) with trade counts and results after costs and financing, 2016+. Skip Turnaround Tuesday and IBS (tested)."
-    searches: 10
-  - id: crypto-btc-eth-d1-trend-rules-with-fees
-    topic: "BTCUSD and ETHUSD D1/H4 trend and breakout rules with published out-of-sample results after fees and funding: exact rules, trade count, 2018+. Skip Aroon, Williams %R and single textbook oscillators (rejected)."
-    searches: 10
-  - id: fx-carry-and-volatility-regime-rules-d1
-    topic: "FX majors D1 carry/volatility-regime filters (rate differential, realised-vol percentile, trend-with-vol-filter) with exact rules and results after swap, 2016+; GitHub and QuantConnect write-ups preferred."
-    searches: 10
-  - id: tradingview-xauusd-m15-h1-strategy-scan
-    topic: "TradingView public strategy scripts for XAUUSD on M15/H1 with exact rules (entry, stop, target, session) and stated backtest results after commission/slippage; open-source only, prefer more than 100 trades."
-    searches: 10
   # Keeper 2026-10-13: direction 8 part 3 (the discovery scan's clustering rule: a method for the app)
   - id: method-price-path-clustering-before-moves
     topic: "Published methods that cluster normalised price paths (fixed-length windows of bars) to find recurring shapes that come before large moves: the distance measure, the clustering rule, how many clusters and how a cluster is tested against chance (out-of-sample or permutation), with the code link and any published results on FX, indices or gold."
@@ -58,4 +43,11 @@ topics:
     topic: "Weekly or monthly trend and rebalance rules on US500, NAS100 and GER40 with published out-of-sample results after costs and financing: exact rules, trades per year, 2000+ where published, and the cost assumption."
     focus: "exact entry and exit rules, the number of trades (at least 100 wanted), the years and the cost per round trip; a QuantConnect or Darwinex record preferred"
     where: "QuantConnect public algorithms, Darwinex and Myfxbook verified records, economics papers on time-series momentum in equity indices"
+    searches: 10
+  # Manager 2026-10-14 01:00: new gaps (strategy databases, our symbols)
+  - id: prorealcode-index-fx-h1-strategy-scan
+    topic: "ProRealCode library strategies for DAX/GER40, NAS100, US500 and EURUSD/USDJPY on H1/H4 with exact rules (entry, stop, target, session) and any stated backtest after costs; the ger40 dual-MA came from here. Skip anything without exact numbers."
+    searches: 10
+  - id: mql5-codebase-gold-index-h1-h4-scan
+    topic: "MQL5 CodeBase and Articles: EAs and indicators with exact rules for XAUUSD, GER40, NAS100 on H1/H4 and a stated test with costs and trade count >= 100. Skip martingale, grid and hedging."
     searches: 10
