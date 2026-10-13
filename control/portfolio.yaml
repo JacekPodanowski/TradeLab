@@ -61,6 +61,9 @@ families:
   gold_turn_of_month: {enabled: false}   # harvested gold-session-and-calendar-rules-after-costs#2 2026-10-13
   gold_friday_reversal: {enabled: false}   # harvested gold-session-and-calendar-rules-after-costs#3 2026-10-13
   index_tom_quarter_end: {enabled: false}   # harvested index-calendar-effects-nas100-us500-ger40#2 2026-10-13
+  concretum_donchian_trend: {enabled: false}   # harvested crypto-btc-eth-d1-trend-rules-with-fees#1 2026-10-13
+  crypto_ma_momentum_d1: {enabled: false}   # harvested crypto-btc-eth-d1-trend-rules-with-fees#2 2026-10-13
+  vol_regime_momentum_d1: {enabled: false}   # harvested fx-carry-and-volatility-regime-rules-d1#1 2026-10-13
 
 # Example of later entries written by the Manager:
 #  london_breakout: {enabled: true, pin: [v3], prune: [v2, v5], note: "v3 best E after costs"}

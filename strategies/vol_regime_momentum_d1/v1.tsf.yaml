@@ -1,0 +1,126 @@
+# Harvested from fx-carry-and-volatility-regime-rules-d1#1 by the free research agents (2026-10-13); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: vol_regime_momentum_d1
+  version: 1
+  name: Volatility-regime momentum with soft expansion filter
+  author: webharvester
+  created: '2026-10-13'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD, EURUSD, USDJPY, NAS100, XTIUSD, US500. Long-only daily momentum gated by a 200-day
+    trend and a soft volatility-expansion filter. Enter when the daily close is above its 200-day simple moving average, the
+    20-day price change normalised by ATR(14) is above 0.5, and ATR(14) is at least 0.95x its value 5 days earlier (volatility
+    at or above its recent level). Exits: 10-trading-day time stop, 4x ATR profit target, 5x ATR catastrophic stop. The source
+    computes signals on the daily close and fills at the next bar''s open. Source: erhungn (2026), "Volatility-Regime Momentum
+    Strategy", https://github.com/erhungn/volatility-regime-momentum
+
+    '
+  tags:
+  - momentum
+  - trend
+  - volatility
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: fx-carry-and-volatility-regime-rules-d1#1
+market:
+  symbols:
+  - XAUUSD
+  - EURUSD
+  - USDJPY
+  - NAS100
+  - XTIUSD
+  - US500
+  timeframes:
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 15d
+params:
+  mom_period: 20
+  mom_min: 0.5
+  trend_len: 200
+  vol_mult: 0.95
+  tp_atr: 4.0
+  stop_atr: 5.0
+  time_exit_bars: 10
+indicators:
+  atr:
+    fn: atr
+    length: 14
+    tf: D1
+  px:
+    fn: sma
+    length: 1
+    tf: D1
+  trendma:
+    fn: sma
+    length: $trend_len
+    tf: D1
+open:
+  long:
+    trigger: px > trendma and ((px - px[$mom_period]) / atr) > $mom_min and atr > (atr[5] * $vol_mult)
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $stop_atr
+  take_profit:
+    atr: $tp_atr
+  time_exit_bars: $time_exit_bars
+evolution:
+  tune:
+    mom_period:
+      role: entry
+      choices:
+      - 10
+      - 20
+      - 40
+    mom_min:
+      role: entry
+      min: 0.25
+      max: 1.0
+      step: 0.25
+    trend_len:
+      role: filter
+      choices:
+      - 100
+      - 200
+    vol_mult:
+      role: filter
+      min: 0.9
+      max: 1.0
+      step: 0.05
+    tp_atr:
+      role: exit
+      min: 2.0
+      max: 6.0
+      step: 1.0
+    stop_atr:
+      role: stop
+    time_exit_bars:
+      role: exit
+      choices:
+      - 5
+      - 7
+      - 10
+      - 15
+risk:
+  size: default

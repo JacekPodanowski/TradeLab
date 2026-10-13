@@ -3,7 +3,7 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- formation **third_friday_intraday_reversal**: rejected; 234 events; excess +0.07 R; as a trade -0.14R after costs on 234
+- nothing
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-13 · **three_day_pullback** · 3Y -0.040R/tr on 781 (not above +0.02: no edge now), 10Y -116.7R (-0.04R/tr) on 2662: none overall
@@ -497,6 +497,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 
 ## Looks broken, not failed (never archived: a fix, or the Inventor)
 - strategy **apex_180d_breakout**: v1: 31 trades over 10Y (under 100): untestable, the rules are too narrow
+- strategy **concretum_donchian_trend**: v1: 41 trades over 10Y (under 100): untestable, the rules are too narrow
 - strategy **xagusd_h1_ema_cross**: v1: 16 trades over 10Y (under 100): untestable, the rules are too narrow
 - strategy **xrp_d1_adx_directional**: v1: 59 trades over 10Y (under 100): untestable, the rules are too narrow
 - strategy **xrp_d1_bb_breakout**: v1: 60 trades over 10Y (under 100): untestable, the rules are too narrow
@@ -507,6 +508,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 ## With the Inventor (works now or overall, not both; archived after 7 days without a new version)
 - **apex_180d_breakout**: 10Y done with 31 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-12)
 - **btc_asian_sweep_reclaim**: 3Y +0.047R/tr on 422 works now, but 10Y -107.6R (-0.11R/tr) on 997: a new regime, or luck? (with the Inventor since 2026-10-10)
+- **concretum_donchian_trend**: 10Y done with 41 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-13)
 - **ema200_adx_gold_cross**: 3Y +0.129R/tr on 782 works now, but 10Y -155.8R (-0.06R/tr) on 2515: a new regime, or luck? (with the Inventor since 2026-10-09)
 - **fx_ema_cross_daily_trend**: 3Y +0.041R/tr on 319 works now, but 10Y -18.6R (-0.02R/tr) on 981: a new regime, or luck? (with the Inventor since 2026-10-09)
 - **gaussian_macd_rsi**: 3Y +0.052R/tr on 123 works now, but 10Y -3.9R (-0.01R/tr) on 455: a new regime, or luck? (with the Inventor since 2026-10-13)

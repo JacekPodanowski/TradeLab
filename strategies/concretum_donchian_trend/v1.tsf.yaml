@@ -1,0 +1,89 @@
+# Harvested from crypto-btc-eth-d1-trend-rules-with-fees#1 by the free research agents (2026-10-13); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: concretum_donchian_trend
+  version: 1
+  name: Donchian channel trend with midline trail (Concretum crypto Combo)
+  author: webharvester
+  created: '2026-10-13'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: BTCUSD, ETHUSD. Long-only daily Donchian trend, traded on H4 with the daily channel read
+    as context (D1 is not a trading timeframe here). Enter when the daily close reaches the n-day highest close (Donchian
+    upper band); hold until the first daily close below the trailing stop, which is the running maximum of the Donchian midline
+    (initial stop = midline at entry) and never moves down. The source averages nine lookbacks (5,10,20,30,60,90,150,250,360
+    days); here the channel is one param. Source: Zarattini, Pagani & Barbon (2025), "Catching Crypto Trends", Concretum Research.
+
+    '
+  tags:
+  - trend
+  - breakout
+  - crypto
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: crypto-btc-eth-d1-trend-rules-with-fees#1
+market:
+  symbols:
+  - BTCUSD
+  - ETHUSD
+  timeframes:
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  - sat
+  - sun
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 365d
+params:
+  channel: 60
+  sl_atr: 3.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  px:
+    fn: sma
+    length: 1
+    tf: D1
+  dc:
+    fn: donchian
+    length: $channel
+    tf: D1
+open:
+  long:
+    trigger: px > dc.upper[1]
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit_when: px < dc.mid
+evolution:
+  tune:
+    channel:
+      role: entry
+      choices:
+      - 5
+      - 20
+      - 60
+      - 150
+      - 250
+      - 360
+    sl_atr:
+      role: stop

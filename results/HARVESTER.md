@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** running `crypto-btc-eth-d1-trend-rules-with-fees` since 2026-10-13T11:36:39Z
+**Agent:** running `tradingview-xauusd-m15-h1-strategy-scan` since 2026-10-13T11:49:58Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -10,9 +10,9 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 |---|---|
 | `gold-session-and-calendar-rules-after-costs` | result in research/inbox/free/gold-session-and-calendar-rules-after-costs.md (2026-10-13) · 12 searches of about 10 |
 | `index-calendar-effects-nas100-us500-ger40` | result in research/inbox/free/index-calendar-effects-nas100-us500-ger40.md (2026-10-13) · 13 searches of about 10 |
-| `crypto-btc-eth-d1-trend-rules-with-fees` | running |
-| `fx-carry-and-volatility-regime-rules-d1` | queued |
-| `tradingview-xauusd-m15-h1-strategy-scan` | queued |
+| `crypto-btc-eth-d1-trend-rules-with-fees` | result in research/inbox/free/crypto-btc-eth-d1-trend-rules-with-fees.md (2026-10-13) · 3 searches of about 10 |
+| `fx-carry-and-volatility-regime-rules-d1` | result in research/inbox/free/fx-carry-and-volatility-regime-rules-d1.md (2026-10-13) · 6 searches of about 10 |
+| `tradingview-xauusd-m15-h1-strategy-scan` | running |
 | `explore-20261013-0321` | result in research/inbox/free/explore-20261013-0321.md (2026-10-13) · 7 searches of about 15 |
 | `explore-20261013-0347` | result in research/inbox/free/explore-20261013-0347.md (2026-10-13) · 0 searches of about 15 |
 | `explore-20261013-0426` | result in research/inbox/free/explore-20261013-0426.md (2026-10-13) · 22 searches of about 15 |
@@ -25,6 +25,9 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-10-13 | `strategies/vol_regime_momentum_d1/v1.tsf.yaml` | fx-carry-and-volatility-regime-rules-d1#1 | testing |
+| 2026-10-13 | `strategies/crypto_ma_momentum_d1/v1.tsf.yaml` | crypto-btc-eth-d1-trend-rules-with-fees#2 | testing |
+| 2026-10-13 | `strategies/concretum_donchian_trend/v1.tsf.yaml` | crypto-btc-eth-d1-trend-rules-with-fees#1 | testing |
 | 2026-10-13 | `strategies/index_tom_quarter_end/v1.tsf.yaml` | index-calendar-effects-nas100-us500-ger40#2 | testing |
 | 2026-10-13 | `third_friday_intraday_reversal` |  | archived: rejected; 234 events; excess +0.07 R; as a trade -0.14R after costs on 234 |
 | 2026-10-13 | `strategies/gold_friday_reversal/v1.tsf.yaml` | gold-session-and-calendar-rules-after-costs#3 | testing |
@@ -42,6 +45,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-13 | `xauusd_noon_last_halfhour_momentum` |  | archived: rejected; 3,869 events; excess +0.02 R; as a trade -0.10R after costs on 3,758 |
 | 2026-10-13 | `strategies/xauusd_vwap_ema_regime/v1.tsf.yaml` | explore-20261013-0258#1 | testing |
 | 2026-10-13 | `td_setup_reversal` | explore-20261013-0241#2 | archived: 3Y -0.07R/tr ±0.03 on 2315: loses now, the interval is below 0 |
-| 2026-10-13 | `td_setup_9_exhaustion` |  | archived: rejected; 16,602 events; excess +0.01 R; as a trade -0.09R after costs on 17,299 |
-| 2026-10-13 | `r_breaker` | explore-20261013-0218#1 | archived: 3Y -0.046R/tr on 2181 (not above +0.02: no edge now), 10Y -290.8R (-0.04R/tr) on |
-| 2026-10-13 | `strategies/gaussian_macd_rsi/v1.tsf.yaml` | explore-20261013-0200#1 | testing |

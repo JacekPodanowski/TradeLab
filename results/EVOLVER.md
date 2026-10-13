@@ -12,6 +12,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 | bb_rsi_mean_reversion_h4 | bb_rsi_mean_reversion_h4@v2 · costs_v3 · climb2 | 2026-10-11T21:45 | nothing | 0.01 | 54 | 2 | no evolution: no step better on train, at full and half steps |
 | chandelier_exit_trend | chandelier_exit_trend@v1 · costs_v3 · climb2 | 2026-10-11T23:54 | nothing | 0.01 | 66 | 2 | no evolution: no step better on train, at full and half steps |
 | crypto_donchian_trend | crypto_donchian_trend@v3 · costs_v3 · climb2 | 2026-10-11T21:44 | nothing | 0.00 | 14 | 0 | no evolution: no step better on train, at full and half steps |
+| crypto_ma_momentum_d1 | crypto_ma_momentum_d1@v1 · costs_v3 · climb2 | 2026-10-13T11:52 | refused | 0.00 | 2 | 0 | the base on train: 79 trades < 100 |
 | d1_breakout_55_h4 | d1_breakout_55_h4@v1 · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 | 2026-10-07T12:32 | error | 0.01 | 9 | 0 | TraderError: HTTP 503: BLOCKED_PAYLOAD_TYPE: You are being rate limited |
 | disc_nas100_h1_252699_up06_f | disc_nas100_h1_252699_up06_f@v1 · costs_v3 · climb2 | 2026-10-12T00:55 | nothing | 0.01 | 39 | 0 | no evolution: no step better on train, at full and half steps |
 | donchian_trend | donchian_trend@v1 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T13:00 | refused | 0.29 | 98 | 0 | no finding: best -XTIUSD (symbol): d +0.07R < 0.10 p=0.00164 (52 tried in the family) |
@@ -102,8 +103,6 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 
 ## Last 30 events
 
-- 2026-10-12T12:47 SEARCH ger40_h1_dual_ma_long_trend variant=ger40_h1_dual_ma_long_trend@v3 search=C-0196: climb (10Y +80.6R on 950): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
-- 2026-10-12T12:50 REFUSED ger40_h1_dual_ma_long_trend variant=ger40_h1_dual_ma_long_trend@v3 search=C-0196: no evolution: no step better on train, at full and half steps
 - 2026-10-12T12:50 SEARCH ger40_four_ema_long variant=ger40_four_ema_long@v2 search=C-0197: climb (10Y +24.3R on 2910): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
 - 2026-10-12T12:59 REFUSED ger40_four_ema_long variant=ger40_four_ema_long@v2 search=C-0197: no evolution: no step better on train, at full and half steps
 - 2026-10-12T12:59 SEARCH golden_master variant=golden_master@v5 search=C-0198: climb (10Y +11.0R on 437): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
@@ -132,3 +131,5 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 - 2026-10-13T11:39 REFUSED gold_turn_of_month variant=gold_turn_of_month@v1 search=C-0209: no evolution: no step better on train, at full and half steps
 - 2026-10-13T11:39 SEARCH index_tom_quarter_end variant=index_tom_quarter_end@v1 search=C-0210: climb (10Y +13.5R on 144): train 2016-04-01..2023-04-01, check ..2026-04-01, 3 tracks
 - 2026-10-13T11:39 REFUSED index_tom_quarter_end variant=index_tom_quarter_end@v1 search=C-0210: the base on train: 99 trades < 100
+- 2026-10-13T11:52 SEARCH crypto_ma_momentum_d1 variant=crypto_ma_momentum_d1@v1 search=C-0211: climb (10Y +88.0R on 138): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
+- 2026-10-13T11:52 REFUSED crypto_ma_momentum_d1 variant=crypto_ma_momentum_d1@v1 search=C-0211: the base on train: 79 trades < 100

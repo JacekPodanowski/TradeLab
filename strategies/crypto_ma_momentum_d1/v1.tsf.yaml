@@ -1,0 +1,87 @@
+# Harvested from crypto-btc-eth-d1-trend-rules-with-fees#2 by the free research agents (2026-10-13); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: crypto_ma_momentum_d1
+  version: 1
+  name: Crypto moving-average trend (Monash)
+  author: webharvester
+  created: '2026-10-13'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: BTCUSD, ETHUSD. Long-only moving-average trend on daily closes, traded on H4 with the
+    daily MA read as context (D1 is not a trading timeframe here). Go long when the daily close rises above its n-day simple
+    moving average; hold while the close stays above the MA and go flat on the first close below it. The source tests n =
+    20, 65, 150, 200 days (BTC prefers 65d, ETH 20d). Source: Le & Ruthbah (2023), "Trend-following Strategies for Crypto
+    Investors", Monash Business School.
+
+    '
+  tags:
+  - trend
+  - momentum
+  - crypto
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: crypto-btc-eth-d1-trend-rules-with-fees#2
+market:
+  symbols:
+  - BTCUSD
+  - ETHUSD
+  timeframes:
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  - sat
+  - sun
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 365d
+params:
+  ma_len: 65
+  sl_atr: 4.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  px:
+    fn: sma
+    length: 1
+    tf: D1
+  ma:
+    fn: sma
+    length: $ma_len
+    tf: D1
+open:
+  long:
+    trigger: cross_above(px, ma)
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit_when: px < ma
+evolution:
+  tune:
+    ma_len:
+      role: entry
+      choices:
+      - 20
+      - 65
+      - 150
+      - 200
+    sl_atr:
+      role: stop
