@@ -202,7 +202,7 @@ Signposts, so you open the right file first. Each module's docstring says the re
 | What | Code | Doc |
 |---|---|---|
 | A strategy, a new family | `strategies/<family>/vN.tsf.yaml`, `control/portfolio.yaml`; check: `tradelab validate` (`strategy/validate.py`) | STRATEGY_FORMAT.md |
-| An indicator or detector (`sr_levels`, `structure`, `shape`, `session_range`, `price_at` …) | `strategy/indicators.py` (+ `test_strategy_engine.py`, `test_indicator_reference.py`) | STRATEGY_FORMAT.md §3.5 |
+| An indicator or detector (`sr_levels`, `structure`, `shape`, `session_range`, `price_at`, `sentiment` …) | `strategy/indicators.py` (+ `test_strategy_engine.py`, `test_indicator_reference.py`) | STRATEGY_FORMAT.md §3.5 |
 | A condition or function in expressions | `strategy/expr.py` | STRATEGY_FORMAT.md §3.6 |
 | Stop / target / break-even / trailing behaviour | `strategy/manage.py`, `strategy/orders.py`, `backtest/fills.py` (one reading for the backtester and the Trader) | STRATEGY_FORMAT.md, ARCHITECTURE.md |
 | Costs, swaps, slippage | `config/costs.yaml`, `execution/costs.py`, `backtest/extra.py` | RESEARCH.md, research/TOOLS_AUDIT.md (A-02, A-24, A-25) |

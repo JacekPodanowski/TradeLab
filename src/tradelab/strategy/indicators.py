@@ -7,12 +7,16 @@ from __future__ import annotations
 
 from bisect import bisect_left, bisect_right
 
+import csv
 import math
+from datetime import date, datetime, timezone as _tz
+from pathlib import Path
 
 import numpy as np
 from numpy.lib.stride_tricks import sliding_window_view
 
 from ..broker.base import TF_MINUTES
+from ..paths import repo_root
 from .series import BarSeries, parse_hm
 
 NAN = np.nan
@@ -616,6 +620,75 @@ def shape(s, centroid, atr_length=14, clip=8.0):
     return {"value": np.sqrt(((x - np.array(c[:-1])) ** 2).sum(axis=1))}
 
 
+# ---------------- the crowd's mood (K-mass-003, 2026-10-13) ----------------
+MOOD_CSV = Path("results") / "data" / "sentiment.csv"     # one row a day, written by the Lab (research/sentiment.py)
+MOOD_FIELDS = ("fear_greed", "sp500", "sp500_ma125", "strength", "breadth", "put_call", "vix", "vix_ma50",
+               "safe_haven", "junk_spread", "crypto")
+_MOOD: dict = {}
+
+
+def mood_table(path: Path | None = None) -> dict[str, tuple[np.ndarray, np.ndarray]]:
+    """field -> (the row's day at 00:00 UTC as unix seconds, its value), the days that have a value, oldest first.
+    Read once per file version (path, mtime, size); no file (the Trader's image has no results/) = {}."""
+    p = Path(path) if path is not None else repo_root() / MOOD_CSV
+    try:
+        st = p.stat()
+    except OSError:
+        return {}
+    key = (str(p), st.st_mtime_ns, st.st_size)
+    if _MOOD.get("key") != key:
+        cols: dict[str, dict[float, float]] = {f: {} for f in MOOD_FIELDS}
+        with open(p, newline="", encoding="utf-8") as fh:
+            for row in csv.DictReader(fh):
+                try:
+                    d = date.fromisoformat((row.get("date") or "").strip())
+                except ValueError:
+                    continue
+                t = datetime(d.year, d.month, d.day, tzinfo=_tz.utc).timestamp()
+                for f in MOOD_FIELDS:
+                    try:
+                        v = float(row.get(f) or "")
+                    except ValueError:
+                        continue
+                    if math.isfinite(v):
+                        cols[f][t] = v
+        table = {}
+        for f, kv in cols.items():
+            if kv:
+                ts = sorted(kv)
+                table[f] = (np.array(ts, dtype=np.float64), np.array([kv[t] for t in ts], dtype=np.float64))
+        _MOOD.clear()
+        _MOOD.update(key=key, table=table)
+    return _MOOD["table"]
+
+
+def sentiment(s, field="fear_greed", lag=1, max_age=5):
+    """The crowd's mood: CNN's Fear & Greed Index (0-100: below 25 extreme fear, above 75 extreme greed), one of its
+    indicators' raw values, or the crypto Fear & Greed Index, as of this bar's close (results/data/sentiment.csv).
+    Point in time: a day's reading counts from `lag` days after that day's 00:00 UTC (lag 1 = the next UTC midnight,
+    after the US close), never earlier. NaN when no reading is that recent within `max_age` days (no file, before the
+    history, a gap); on the Trader, which has no results/, it is always NaN, so a condition on it is never true."""
+    if field not in MOOD_FIELDS:
+        raise ValueError(f"sentiment: unknown field {field!r} ({' '.join(MOOD_FIELDS)})")
+    lag_d, age_d = float(lag), float(max_age)
+    if lag_d < 1:
+        raise ValueError("sentiment: lag must be at least 1 day (a day's reading isn't final before its US close)")
+    if age_d <= 0:
+        raise ValueError("sentiment: max_age must be above 0 days")
+    out = np.full(len(s), NAN)
+    col = mood_table().get(field)
+    if col is None or not len(s):
+        return {"value": out}
+    avail = col[0] + lag_d * 86400.0
+    ct = s.close_time
+    idx = np.searchsorted(avail, ct, side="right") - 1
+    ok = idx >= 0
+    j = np.clip(idx, 0, None)
+    ok &= ct - avail[j] <= age_d * 86400.0
+    out[ok] = col[1][j[ok]]
+    return {"value": out}
+
+
 # name -> (function, outputs, time-based: reads `timezone`)
 LIBRARY = {
     "sma": (sma, ["value"], False), "ema": (ema, ["value"], False), "wma": (wma, ["value"], False),
@@ -636,6 +709,7 @@ LIBRARY = {
                               "resistance_age", "count"], False),
     "structure": (structure, ["dir", "bos", "bars", "swing", "last_high", "last_low"], False),
     "shape": (shape, ["value"], False),
+    "sentiment": (sentiment, ["value"], False),
 }
 RESERVED = {"model": "ML model indicators (fn: model) are reserved for a later version"}
 # the longest look-back each indicator needs, in bars, for `requirements` and warm-up

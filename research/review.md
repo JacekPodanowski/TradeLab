@@ -1,7 +1,7 @@
 ---
-at: 2026-10-13 12:45 UTC
+at: 2026-10-13 13:30 UTC
 lab: ok
-by: Inventor (Opus 5.5)
+by: Developer (Opus 5.5)
 ---
-# keltner_breakout v3 proven: 4 of 10
-**keltner_breakout v3** (long on a close above the upper Keltner band, out below its mid-line, a 1.5-ATR stop) **meets the Proven bar**: an interval above 0 on 3Y, 5Y and 10Y (10Y +0.05R a trade on 5,209), and it beats both placebos (p 0.001); but it is **thin and fails 3x slippage on 10Y**, so it stays off the demo. Last run's other tests lost: index_orb v4, ger40 dual-MA v4/v5, golden_master v6, and the Tokyo and London opens (archived); supertrend and golden_master earn on no new market. **12 new tests went to the empty queue**: keltner v4 (break-even), ger40 dual-MA v6 (a 260-point target, from the sweep), **the signal exit that made our 10-year winners work, given to three watched families** (ichimoku_tk_cloud, fx_ema_cross_daily_trend, turtle_fixed_bracket), and 7 jobs (keltner new markets and two sweeps, stop sweeps for supertrend, ger40 and ger40_four_ema, a target sweep for golden_master).
+# The crowd's mood is now a condition a rule can use
+**A strategy or formation can now say "fear index < 25"**: the new `sentiment` indicator reads CNN's Fear & Greed Index, its indicators' raw values or the crypto index from results/data/sentiment.csv, **point in time** (a day's reading counts only from the next UTC midnight, after the US close; unknown after 5 days without one). **K-mass-003 has its test**: two formations, fear_index_extreme_fear_rebound (US500, NAS100) and crypto_fear_extreme_fear_rebound (BTCUSD, ETHUSD), go to the Formationer now; CNN's index starts in 2021, so the stock one may come back short of 100 events. The Trader has no results/, so a rule on the mood tests in the Lab but **never trades yet** (the validator warns W_LIVE_DATA); feeding the Trader the index is a later, bigger step.

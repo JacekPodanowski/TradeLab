@@ -34,6 +34,12 @@ Every improvement that worked is in knowledge/worked.md → Improvements that wo
 
 ## Last runs
 
+- Developer (Opus 5.5) · 2026-10-13 13:30 UTC · Sentiment in the engine (K-mass-003): done · `sentiment` indicator
+  (strategy/indicators.py): CNN's index, its indicators' raw values or the crypto index as of the bar's close, a day's
+  reading only from the next UTC midnight, unknown after 5 days without one; the validator warns W_LIVE_DATA (the Trader has
+  no results/, so it never trades there yet); the PC helper runs such a file only on the VPS's copy of the CSV · formations
+  fear_index_extreme_fear_rebound (US500, NAS100) and crypto_fear_extreme_fear_rebound (BTCUSD, ETHUSD) test K-mass-003 ·
+  7 new tests, the reached suite · left: the verdicts (Haiku check T-142).
 - Inventor (Opus 5.5) · 2026-10-13 12:40 UTC · Lab queue empty · **the significant step: 5 versions and 7 jobs to the Lab
   (directions 1, 2)**: keltner v4 (break-even), ger40 dual-MA v6 (260-point target, from the sweep), the signal exit for three
   watched families (ichimoku_tk_cloud v2, fx_ema_cross_daily_trend v2, turtle_fixed_bracket v2); jobs: keltner new markets,
@@ -68,9 +74,11 @@ Handoffs from the Inventor (a Manager task it saw undone), at most 3 lines each;
 
 The toughest builds, marked by the Inventor (INVENTOR.md task 4), toughest and most valuable first; one line each
 pointing to its task, with why it matters. The Developer (DEVELOPER.md) takes the top one that isn't blocked.
-- **Sentiment in the engine (Researcher, K-mass-003):** a condition/indicator that reads results/data/sentiment.csv (CNN index, its 7 parts, crypto index; point-in-time, no lookahead) so a formation can say "fear index < 25"; the test would show whether US500/NAS100/BTCUSD rise over the next 20 days more often after extreme fear than on random days.
 - **Direction 9 part 2:** one comparison page (results/): each long-only drift strategy against holding its symbol
   (results/data/baselines.csv), each day-trading one against its random entries: decides how the gold candidates count.
+- (Developer) The mood on the Trader: the `sentiment` indicator is unknown there (its image has no results/), so a mood rule
+  that proves out can't trade; it needs the daily reading in the bundle or the Trader's own read (a new data source for the
+  Trader: IDEAS.md first). Only worth it once a mood formation or filter passes.
 
 ## Inventions
 
@@ -187,6 +195,7 @@ rule gets its test in the same run (CLAUDE.md, Rules of work 11).
 
 ## Done
 
+- 2026-10-13 · Sentiment in the engine: the `sentiment` indicator (point in time) and K-mass-003's two formations.
 - 2026-10-13 · Dead: jp225_orb (10Y -0.07R on 1,236), london_open_orb (3Y -0.25R on 654): index_orb's rule is NAS100-only.
 - 2026-10-13 · Direction 8 part 4 (discovery on 16 symbols, paced; discover/INDEX.md); SINCE.md flags a version equal to its parent.
 - 2026-10-13 · Dead: bb_rsi_mean_reversion_h4 v2, rsi_trend_pullback v2, us_close_trend_long.

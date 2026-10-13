@@ -291,6 +291,10 @@ def _market(rep, doc, root, broker):
                 rep.add("E_TF_ORDER", f"indicator {name} uses {tf}, smaller than a trading timeframe", f"indicators.{name}")
             elif tf not in (m.get("context_timeframes") or []) and tf not in tfs:
                 rep.add("E_SCHEMA", f"indicator {name} uses {tf}: add it to market.context_timeframes", f"indicators.{name}")
+        if spec.get("fn") == "sentiment":
+            rep.add("W_LIVE_DATA", f"indicator {name} reads the crowd's mood from results/data/sentiment.csv, which the "
+                    "Trader doesn't have: it is unknown there, so this rule tests in the Lab but never trades yet",
+                    f"indicators.{name}", "warning")
 
 
 def _session(rep, doc):

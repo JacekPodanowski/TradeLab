@@ -1,0 +1,29 @@
+formation: '1'
+id: crypto_fear_extreme_fear_rebound
+name: Bitcoin and Ether rise in the month after the crypto fear index reads extreme fear
+kind: timing
+source:
+  type: paper
+  ref: 'Brown & Cliff (2004), Investor Sentiment and the Near-Term Stock Market, Journal of Empirical Finance 11(1);
+    Baker & Wurgler (2006), Investor Sentiment and the Cross-Section of Stock Returns, Journal of Finance 61(4)'
+  summary: 'Extreme pessimism is followed by above-average returns as the crowd''s overreaction unwinds. The crypto
+    side of knowledge/under_test.md K-mass-003 (the Researcher, 2026-10-13): alternative.me''s crypto Fear & Greed
+    Index, daily since 2018.
+
+    '
+description: 'At the crypto trading day''s close (the H4 bar closing 00:00 UTC) the latest reading of the crypto Fear &
+  Greed Index is below 25, extreme fear (a day''s value counts only from the next UTC midnight). Claim: a long on
+  BTCUSD or ETHUSD reaches 2 daily ATR before a 1-ATR stop within 4 weeks more often than at random closes.
+
+  '
+market:
+  symbols: [BTCUSD, ETHUSD]
+  timeframes: [H4]
+  context_timeframes: [D1]
+session: {timezone: UTC}
+indicators:
+  atr: {fn: atr, length: 14, tf: D1}
+  mood: {fn: sentiment, field: crypto}
+detect: {long: 'time_is("00:00") and mood < 25'}
+claim: {horizon: 28d, direction: with, move_atr: 2.0}
+status: untested

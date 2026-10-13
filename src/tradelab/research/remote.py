@@ -29,6 +29,7 @@ import hmac
 import logging
 import os
 import pickle
+import re
 import threading
 import time
 import urllib.error
@@ -37,6 +38,8 @@ from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Mapping
+
+from ..strategy.indicators import MOOD_CSV
 
 log = logging.getLogger("tradelab.research")
 UTC = timezone.utc
@@ -88,8 +91,12 @@ def file_hash(p: Path) -> str:
     return hashlib.sha1(p.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
+_MOOD_FN = re.compile(r"""\bfn:\s*["']?sentiment\b""")
+
+
 def files_of(args, root: Path, data: Path) -> dict[str, str]:
-    """{path relative to root: content hash} of every repo file (not data/) the arguments name."""
+    """{path relative to root: content hash} of every repo file (not data/) the arguments name, and
+    results/data/sentiment.csv when a named strategy or formation reads it (fn: sentiment)."""
     root, data = Path(root).resolve(), Path(data).resolve()
     out = {}
     for s in _strings(args):
@@ -101,6 +108,10 @@ def files_of(args, root: Path, data: Path) -> dict[str, str]:
             if not rp.is_file() or rp.is_relative_to(data):
                 continue
             out[rp.relative_to(root).as_posix()] = file_hash(rp)
+            if rp.suffix in (".yaml", ".yml") and _MOOD_FN.search(rp.read_text(encoding="utf-8", errors="replace")):
+                mood = root / MOOD_CSV                  # the `sentiment` indicator reads it: the same copy, or the VPS runs it
+                if mood.is_file():
+                    out[MOOD_CSV.as_posix()] = file_hash(mood)
         except (OSError, ValueError):
             continue
     return out

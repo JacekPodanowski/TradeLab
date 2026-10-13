@@ -149,7 +149,7 @@ def test_times_fall_on_bar_closes(path):
                 times += resolve(ind[k], params)
     for expr in walk({k: v for k, v in s.items() if k in ("filters", "open", "close")}):
         for arg in re.findall(r"time_is\(([^)]*)\)", expr):
-            arg = arg.strip().strip('"')
+            arg = arg.strip().strip("\"'")
             times += resolve(arg, params)
             if arg.startswith("$"):
                 times += s.get("evolution", {}).get("tune", {}).get(arg[1:], {}).get("choices", [])

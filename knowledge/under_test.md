@@ -117,6 +117,6 @@ comes in only with its test (knowledge/README.md).
 **Applies to:** US500 and NAS100, daily, the index since 2021 (results/data/sentiment.csv); the crypto index since 2018 for BTCUSD.
 **Source:** Brown & Cliff (2004), Investor Sentiment and the Near-Term Stock Market, Journal of Empirical Finance 11(1); Baker & Wurgler (2006), Investor Sentiment and the Cross-Section of Stock Returns, Journal of Finance 61(4).
 **Evidence:** paper.
-**Tested by:** nothing yet: test being built (PLAN.md → For the Developer: a sentiment condition in the engine)
+**Tested by:** formation fear_index_extreme_fear_rebound (US500, NAS100), formation crypto_fear_extreme_fear_rebound (BTCUSD, ETHUSD); both read the `sentiment` indicator (point in time)
 **Use:** a sizing or entry filter on long-only strategies in extreme fear; today's reading is 46 (neutral), so no signal now.
 
