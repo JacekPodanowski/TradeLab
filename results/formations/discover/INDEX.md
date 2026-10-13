@@ -1,10 +1,10 @@
 # Formation discovery: every scan
 
-Written 2026-10-13 03:50 UTC by the Lab (src/tradelab/formations/discover.py, steps 8-9). The scans are listed in control/discover.yaml; one table per scan in this folder.
+Written 2026-10-13 04:05 UTC by the Lab (src/tradelab/formations/discover.py, steps 8-9). The scans are listed in control/discover.yaml; one table per scan in this folder.
 
-**Counted:** 202 discovery candidates in the ledger's pool `formations`, which holds 463 trials (44% of it). Every trial raises m in the Formationer's Benjamini-Hochberg correction (q = p · m / rank), so each scan makes every formation's test harder: a scan worth running finds more than it costs.
+**Counted:** 218 discovery candidates in the ledger's pool `formations`, which holds 479 trials (46% of it). Every trial raises m in the Formationer's Benjamini-Hochberg correction (q = p · m / rank), so each scan makes every formation's test harder: a scan worth running finds more than it costs.
 
-**Pace:** one new scan at a time, after the last one’s verdicts. Next: usdcad_h4_252699 (no filed candidate waits for a verdict; it runs once its history is on disk).
+**Pace:** one new scan at a time, after the last one’s verdicts. Next: ethusd_h4_252699 (no filed candidate waits for a verdict; it runs once its history is on disk).
 
 | scan | symbol | tf | run | events | candidates | counted | filed | verdicts |
 |---|---|---|---|---|---|---|---|---|
@@ -31,8 +31,8 @@ Written 2026-10-13 03:50 UTC by the Lab (src/tradelab/formations/discover.py, st
 | [audusd_h1_252699](audusd_h1_252699.md) | AUDUSD | H1 | 2026-10-13 | 3,715 | 14 | 14 | 13 | 12 rejected, 1 needs_more_data |
 | [audusd_h4_252699](audusd_h4_252699.md) | AUDUSD | H4 | 2026-10-13 | 965 | 4 | 4 | 4 | 3 rejected, 1 needs_more_data |
 | [usdcad_h1_252699](usdcad_h1_252699.md) | USDCAD | H1 | 2026-10-13 | 3,578 | 13 | 13 | 11 | 11 rejected |
-| usdcad_h4_252699 | USDCAD | H4 | not yet | – | – | 0 | 0 | – |
-| ethusd_h1_252699 | ETHUSD | H1 | not yet | – | – | 0 | 0 | – |
+| [usdcad_h4_252699](usdcad_h4_252699.md) | USDCAD | H4 | 2026-10-13 | 929 | 4 | 4 | 4 | 4 rejected |
+| [ethusd_h1_252699](ethusd_h1_252699.md) | ETHUSD | H1 | 2026-10-13 | 3,108 | 12 | 12 | 9 | 9 rejected |
 | ethusd_h4_252699 | ETHUSD | H4 | not yet | – | – | 0 | 0 | – |
 | xrpusd_h1_252699 | XRPUSD | H1 | not yet | – | – | 0 | 0 | – |
 | xrpusd_h4_252699 | XRPUSD | H4 | not yet | – | – | 0 | 0 | – |

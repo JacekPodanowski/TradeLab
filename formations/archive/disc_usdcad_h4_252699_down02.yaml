@@ -1,0 +1,73 @@
+# Filed by the discovery scan usdcad_h4_252699 (src/tradelab/formations/discover.py, 2026-10-13); already counted in the ledger. The Formationer writes status and results.
+formation: '1'
+id: disc_usdcad_h4_252699_down02
+name: A tight range (1.4 ATR high to low) over 12 bars, before a 2-ATR move down within 6 bars (USDCAD H4)
+kind: breakout
+source:
+  type: discovered
+  ref: discovery scan usdcad_h4_252699 (rule v1, seed 20261012)
+  link: results/formations/discover/usdcad_h4_252699.md
+  chart: results/charts/disc_usdcad_h4_252699_down02_shape.svg
+  summary: 'One of the k-means clusters of the 12-close paths (in ATR(14) against the last close) that came before
+    a 2-ATR move down within 6 bars, 2016-04-01 to 2026-04-01: 209 members over 11 years, 10.2% of its 1313 occurrences
+    against 10.4% of all bars (in-sample counts, not a test). Counted in the ledger''s pool formations when the
+    scan found it.'
+description: 'On H4 bars: the last 12 closes make a tight range (1.4 ATR high to low) over 12 bars (within 3.8001
+  ATR of the cluster''s centre, the scan''s own distance), and a 2-ATR move down within 6 bars is claimed to follow.'
+market:
+  symbols:
+  - USDCAD
+  timeframes:
+  - H4
+params:
+  radius: 3.8001
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  shape:
+    fn: shape
+    centroid:
+    - 1.2204
+    - 1.1827
+    - 1.1895
+    - 1.1915
+    - 1.0979
+    - 0.8555
+    - 0.6336
+    - 0.4182
+    - 0.2221
+    - 0.0188
+    - -0.1883
+    - 0.0
+    atr_length: 14
+    clip: 8.0
+detect:
+  short: shape <= $radius
+claim:
+  horizon_bars: 6
+  direction: with
+  move_atr: 2.0
+status: rejected
+results:
+  tested: '2026-10-13'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 1116
+  excess_r: -0.061
+  ci: [-0.118, -0.004]
+  p: 0.07928
+  q: 0.4077
+  hit: 0.159
+  baseline_hit: 0.183
+  backtest:
+    trades: 1788
+    e_r: -0.117
+    ci: [-0.162, -0.072]
+    pf: 0.8
+    total_r: -208.8
+    cost_atr: 0.062
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.06 R, 90% CI top -0.00 < 0.1; as a trade -0.12R after costs on 1788'
+  report: results/formations/disc_usdcad_h4_252699_down02.md
