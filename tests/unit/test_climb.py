@@ -295,6 +295,21 @@ def test_a_chain_never_mixes_cost_models(tmp_path):
     assert [e["variant"] for e in events(data, "NEW")] == [f"{FAM}@v2"]
 
 
+def test_a_chain_whose_file_is_archived_ends_instead_of_failing_every_plan(tmp_path):
+    root, data = repo(tmp_path), tmp_path / "data"
+    cells(root, data)
+    bt = fake({"trend_h1_l": (0.9, 0.2, -0.9)})
+    evolver.step(root, data, now=NOW, backtest_fn=bt, cache=object())      # the chain starts
+    st = Store(data).state()
+    path = root / st["search"]["path"]
+    path.rename(path.with_suffix(".gone"))                                 # the Lab archived the family meanwhile
+    units, ended = Climber(root, data, now=NOW, backtest_fn=bt, cache=object()).units(st)
+    assert units == [] and "gone" in ended and st["search"] is None        # the planner's side
+    assert st["done"][FAM]["outcome"] == "gone"
+    assert "gone" in evolver.step(root, data, now=NOW, backtest_fn=bt, cache=object())   # the step's side
+    assert Store(data).state()["search"] is None
+
+
 def _outcome(data):
     rows = [(r["role"], r.get("n"), r.get("d"), r.get("ok")) for r in Store(data).registry()]
     return rows, [(e["event"], e.get("variant"), e.get("why")) for e in events(data) if e["event"] in ("NEW", "REFUSED")]

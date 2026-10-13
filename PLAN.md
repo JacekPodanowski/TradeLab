@@ -39,7 +39,8 @@ Every improvement that worked is in knowledge/worked.md → Improvements that wo
   reading only from the next UTC midnight, unknown after 5 days without one; the validator warns W_LIVE_DATA (the Trader has
   no results/, so it never trades there yet); the PC helper runs such a file only on the VPS's copy of the CSV · formations
   fear_index_extreme_fear_rebound (US500, NAS100) and crypto_fear_extreme_fear_rebound (BTCUSD, ETHUSD) test K-mass-003 ·
-  7 new tests, the reached suite · left: the verdicts (Haiku check T-142).
+  7 new tests, the reached suite · left: the verdicts (Haiku check T-142). Also fixed: every evolver plan failed since 11:59 UTC on
+  vol_regime_momentum_d1's archived file; a chain whose base file is gone now ends as `gone`.
 - Inventor (Opus 5.5) · 2026-10-13 12:40 UTC · Lab queue empty · **the significant step: 5 versions and 7 jobs to the Lab
   (directions 1, 2)**: keltner v4 (break-even), ger40 dual-MA v6 (260-point target, from the sweep), the signal exit for three
   watched families (ichimoku_tk_cloud v2, fx_ema_cross_daily_trend v2, turtle_fixed_bracket v2); jobs: keltner new markets,

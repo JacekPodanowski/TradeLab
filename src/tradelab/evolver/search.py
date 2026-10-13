@@ -171,7 +171,7 @@ class Evolver:
             from .lifecycle import lifecycle
             msg = lifecycle(self, st)
             if not msg:
-                msg = self.start(st) if not st.get("search") else self.advance(st)
+                msg = self.start(st) if not st.get("search") else (self.gone(st) or self.advance(st))
             self.store.save(st)
             return msg
         finally:
@@ -184,6 +184,19 @@ class Evolver:
     def valid(self, s: dict) -> bool:
         """A search measured under the current rules: never mix cost models (a new one starts it again)."""
         return s.get("costs_v") == COSTS_V
+
+    def gone(self, st: dict) -> str | None:
+        """The search's parent file is gone (the Lab archived the family while it climbed): the search, and a noise
+        path parked on it, end here, so planning never fails on the missing file (2026-10-13: 16 failed plans an hour)."""
+        s = st.get("search") or {}
+        if not s.get("path") or (self.root / s["path"]).is_file():
+            return None
+        parked = st.pop("parked", None)
+        if parked:
+            for k in set((s.get("results") or {}).values()):
+                self.store.drop_run(k)
+            st["search"] = s = parked
+        return Evolver._done(self, st, s["family"], s["key"], "gone", f"{s['path']} is gone (archived or removed)")
 
     def _done(self, st: dict, fam: str, key: str, outcome: str, why: str, refuse: bool = False, **kw) -> str:
         s = st.get("search") or {}
@@ -365,6 +378,9 @@ class Evolver:
         s = st.get("search")
         if not s or not s.get("todo") or not self.valid(s):
             return [], None                                     # nothing, or a search decide() drops
+        ended = self.gone(st)
+        if ended:
+            return [], ended
         out = []
         for item in [list(x) for x in s["todo"]]:
             if self.unit_key(s, item) in busy or item not in s["todo"]:
@@ -423,6 +439,9 @@ class Evolver:
         s = st.get("search")
         if not s:
             return self.start(st)
+        ended = self.gone(st)
+        if ended:
+            return ended
         if s.get("todo") and self.valid(s):
             return None
         return self.advance(st)                                 # the next stage, or a search from older rules dropped
