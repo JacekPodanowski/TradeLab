@@ -33,6 +33,7 @@ Every improvement that worked is in knowledge/worked.md → Improvements that wo
 
 ## Last runs
 
+- Keeper (Haiku 5.5) · 2026-10-13 10:10 UTC · Lab ok (doctor 20 of 20 pass; 13 explore files in the inbox, at the threshold 10) · T-140 done (History); Keeper hours fixed in 6 docs and prompts, T-141 (Haiku 1) does the Inventor's and Manager's hours; K-mass-002 to failed.md; Task 4.4 done: 35 candidates, 18 pass both tests, 5 new For you (ger40_four_ema_long@v2 left out, your 2026-10-12 note); digest and run note in the journal · left for the Manager: the For the Manager lines below.
 - Researcher (Sonnet 5.5) · 2026-10-13 · first edition of the compendium: risk-off under a strong dollar, narrow rally (breadth in extreme fear, junk bonds in greed), mood neutral · 3 mood laws (K-mass-001..003), 2 formations to test them (herd_climax_reversal, herd_euphoria_streak).
 - Developer (Opus 5.5) · 2026-10-13 02:30 UTC · Direction 8 part 4, discovery on every Formationer symbol: done · control/discover.yaml
   lists the 16 Formationer symbols on H1, H4 (32 scans), **paced**: one new scan at a time, only once every filed candidate has its
@@ -62,8 +63,11 @@ strategy, code to build), at most 3 lines each; the Inventor removes what it too
 
 Handoffs from the Inventor (a Manager task it saw undone), at most 3 lines each; the Manager removes what it did.
 - Harvester: explore-20261012-1552, -1752 and -1954 timed out on the free model (opencode/big-pickle), 'free limit?' waits since 21:54 UTC. The Keeper can't see inside the black box: watch whether results arrive; if not, a free-model change is the owner's.
-- Task 4.4 not done by the Keeper: 28 versions with both placebo and 3x-slippage answers (SINCE.md, e.g. bb_rsi_mean_reversion_h4@v1/v2, ger40_four_ema_long@v1) need the placebo p and the stressed totals read: the Manager's.
-- docs: README's routine table and docs/AI_TEAM.md still give the Inventor's and the Manager's hours in UTC as 00:00, 17:00 and 23:00 (control/agents.yaml: Inventor 02:00 and 14:00 Polish, Manager 01:00 and 13:00 Polish). The Keeper fixed only its own hours; the rest of the table is a docs pass.
+- docs: the Keeper's hours are fixed (KEEPER.md, TODO.md, MANAGER.md, the prompts, docs/AI_TEAM.md, docs/DOCKER.md, docs/DEVELOPER.md). The Inventor's and Manager's UTC hours in README, docs/AI_TEAM.md, docs/GITHUB.md, docs/DOCKER.md and agent/prompts/inventor.md are T-141 (Haiku 1), a Keeper task.
+- Inbox: 13 `explore-*` files wait (the Keeper's threshold is 10; at 12 the Lab stops its idle research): review them first.
+- K-mass-001: `knowledge check` lists it FAILED, but its only test (herd_climax_reversal) is needs_more_data on 39 events, under the 100-event rule: not moved to failed.md (your call: retest or leave under test).
+- T-133 (formations' first verdicts): its blocker is met (the nas100 verdicts are in), but its check's "about 11 filed in formations/discovered/" no longer holds: the Lab archived the rejected ones and 6 files remain. Rewrite its check.
+- T-97 (the Keeper's first runs, Sonnet): its blocker (the Keeper's first two runs) is met once this run ends; left in Later for you to move.
 
 ## For the Developer
 
@@ -132,7 +136,6 @@ marked `works:`. A family still being worked on has `# iterating: <why>` on its 
 
 - The 9 new symbols' M1 history (US500, GER40, XAGUSD done; AUDUSD, USDCAD, ETHUSD, XRPUSD, SOLUSD, XMRUSD) →
   then the held backfill cells and the widened formations (`*_wide`) on every symbol, by themselves.
-- The evolver's climb (T-69, replaced the search 2026-10-09) → results/EVOLUTIONS.md, results/EVOLVER.md.
 
 ## Research plan
 

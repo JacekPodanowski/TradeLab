@@ -112,15 +112,6 @@ comes in only with its test (knowledge/README.md).
 **Result (formation herd_climax_reversal, 2026-10-13):** needs_more_data (archived): 39 events < 100 → results/formations/herd_climax_reversal.md
 **Use:** if confirmed, a reversal entry after a capitulation day; if flat, a trend filter must not be switched off on panic days.
 
-### K-mass-002 · Seven rising days in a row are followed by a pullback
-**Rule:** After seven daily closes in a row above the previous close, the next 5 days fall by at least 0.5 ATR more often than on random days: a long unbroken run is a crowd that extrapolates, and the buyers left are the late ones.
-**Applies to:** indices, gold, silver, oil and the major FX pairs, the daily close.
-**Source:** Barberis, Shleifer & Vishny (1998), A Model of Investor Sentiment, Journal of Financial Economics 49(3); Daniel, Hirshleifer & Subrahmanyam (1998), Journal of Finance 53(6). Counter-evidence we already hold: nas100_three_down_days failed (K-trends-004's short-horizon reversal did not pay).
-**Evidence:** paper.
-**Tested by:** formation herd_euphoria_streak
-**Result (formation herd_euphoria_streak, 2026-10-13):** rejected (archived): no edge: excess -0.02 R, 90% CI top +0.09 < 0.1; as a trade -0.09R after costs on 162 → results/formations/herd_euphoria_streak.md
-**Use:** if confirmed, a fade for long strategies (do not add to a long after seven up days); if rejected with its inverse, streaks are trend, not exhaustion.
-
 ### K-mass-003 · After the crowd's fear index falls below 25, stocks rise over the next month more often than on random days
 **Rule:** The days after CNN's Fear & Greed Index closes below 25 (extreme fear), US500 rises over the next 20 trading days more often than after random days; the mirror above 75 (extreme greed) is weaker or absent.
 **Applies to:** US500 and NAS100, daily, the index since 2021 (results/data/sentiment.csv); the crypto index since 2018 for BTCUSD.

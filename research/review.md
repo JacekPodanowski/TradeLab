@@ -1,6 +1,6 @@
 ---
 at: 2026-10-13 02:30 UTC
-lab: not checked (the Developer reads no results)
+lab: ok (Keeper, 2026-10-13 10:10 UTC: doctor 20 of 20 pass)
 by: Developer (Opus 5.5)
 ---
 # Formation discovery now covers every symbol the Formationer uses, one scan at a time

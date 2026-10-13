@@ -4,7 +4,7 @@
 research flowing**, so that the strategies that make money are found and proven:
 - the owner's findings first;
 - the inbox kept clear: every incoming report reviewed and cleaned, every run;
-- the Lab's health (the **Keeper** looked at it at 08:00 and 16:00: read what it found and left you);
+- the Lab's health (the **Keeper** looked at it at 00:00 and 12:00 Polish time: read what it found and left you);
 - the free agents' research turned into formations and strategies;
 - what failed archived;
 - the knowledge tests kept up to date;
@@ -16,7 +16,7 @@ at night when the owner switches it on). **You make the everyday decisions yours
 only the few heaviest go to the Inventor.
 
 **How you run:** a claude.ai routine ("TradeLab Manager", Sonnet) **twice a day, 01:00 and 13:00 Polish time** (owner, 2026-10-12; 2026-10-11 it was once a day) ([control/agents.yaml](control/agents.yaml)): each run reviews the results since its last run. The **Keeper**
-([KEEPER.md](KEEPER.md), Haiku, 08:00 and 16:00) keeps the Lab healthy between your runs and does the Haiku slots'
+([KEEPER.md](KEEPER.md), Haiku, 00:00 and 12:00 Polish time) keeps the Lab healthy between your runs and does the Haiku slots'
 small tasks; it decides no research and leaves what needs a decision in PLAN.md → For the Manager. The Inventor
 runs at 00:00 and 17:00 and the Developer (when on) at 02:00, so you find their new families and code already on
 `main` and in the backfill. Each run follows this file,
@@ -128,7 +128,7 @@ Right after the owner's findings (0 · Start, step 4) and before Task 1, every r
 ## Task 1 · Health
 
 The Lab, the Trader and the harvester run 24/7 on the VPS (docs/VPS.md), so silence is a fault, not the PC
-being off. **The Keeper checked this at 08:00 and 16:00** (KEEPER.md): read its PLAN.md → Last runs lines and what it
+being off. **The Keeper checked this at 00:00 and 12:00 Polish time** (KEEPER.md): read its PLAN.md → Last runs lines and what it
 left in For the Manager first, act on those, then check what changed since its last run. **Run `tradelab doctor
 --since <the Keeper's last run>` first** (T-108): it prints this list as pass / fail lines from `results/` on `main`
 (results/VPS.md: containers, disk, checkout, cron, the Trader, research; LAB, BRIEF, HEALTH, HARVESTER, ERRORS, the
@@ -230,7 +230,7 @@ Only with new Lab results since your last run (0.3).
    - **if all are clones**: keep only the best, archive the rest (the family then has one version);
    - **never**: a version the owner pinned by hand, or one marked `# iterating`. They keep their place, with the reason in the run note. A version the Lab is still testing (its placebo or stress job is open) waits until the answer, and is not archived before it;
    - **the count** after the review (kept, archived, waiting) goes in the run note and in review.md's `lab:` line. A family that is back at 10 versions after new ones are made is reviewed again the same way.
-3. **Candidates' tests** (owner, 2026-10-06; the Keeper applies this rule at 08:00 and 16:00, KEEPER.md Task 4: check only one it left you or missed): a version profitable in every backfill period gets its placebo
+3. **Candidates' tests** (owner, 2026-10-06; the Keeper applies this rule at 00:00 and 12:00 Polish time, KEEPER.md Task 4: check only one it left you or missed): a version profitable in every backfill period gets its placebo
    and 3× slippage jobs from the Lab by itself (`results/jobs/auto-placebo-*`, `auto-stress-*`; RESEARCH.md →
    Research jobs). When both answer for a version that doesn't trade yet: the placebo's p ≤ 0.05 on 5Y and 10Y
    **and** the stressed 5Y and 10Y totals above 0 → a "For you" task in TODO.md ("Switch <family> on for the demo?",
@@ -250,7 +250,7 @@ Only with new Lab results since your last run (0.3).
 ## Task 3 · Knowledge: empty the waiting room, every run
 
 `tradelab knowledge check`, then decide **each rule in knowledge/under_test.md whose test has answered** (the
-Keeper moves the clear cases, the table's first three rows, at 08:00 and 16:00: you decide what is left):
+Keeper moves the clear cases, the table's first three rows, at 00:00 and 12:00 Polish time: you decide what is left):
 
 | Its tests' answer | Do |
 |---|---|
