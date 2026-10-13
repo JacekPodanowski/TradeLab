@@ -1,0 +1,113 @@
+# Harvested from explore-20261013-0347#1 by the free research agents (2026-10-13); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: gold_zscore_reversion
+  version: 1
+  name: XAUUSD M1 Z-Score Reversion
+  author: webharvester
+  created: '2026-10-13'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD. Based on open-source MQL5 logic (n30dyn4m1c/gold-pro-scalper): trade M1 mean reversion
+    when |(close - ma)/stdev| >= entry_z, exit near 0 (exit_z), with 800pt SL and 1500pt TP (source defaults). Costs apply
+    (CFD XAUUSD).
+
+    '
+  tags:
+  - meanreversion
+  - scalping
+  - xauusd
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261013-0347#1
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - M1
+  context_timeframes:
+  - H1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 6h
+params:
+  entry_z: 2.0
+  exit_z: 0.5
+  sl_pts: 800
+  tp_pts: 1500
+  ma_len: 20
+  zwin_len: 20
+indicators:
+  ma:
+    fn: sma
+    length: $ma_len
+  stdev:
+    fn: stdev
+    length: $zwin_len
+  atr:
+    fn: atr
+    length: 14
+  ema_h1:
+    fn: ema
+    length: 50
+    tf: H1
+filters:
+- name: base
+  when: 'true'
+open:
+  long:
+    trigger: (close - ma)/stdev < -$entry_z
+    order:
+      type: market
+  short:
+    trigger: (close - ma)/stdev > $entry_z
+    order:
+      type: market
+  max_per_day: 10
+  one_position: true
+close:
+  stop_loss:
+    pips: $sl_pts
+  take_profit:
+    pips: $tp_pts
+  exit_when:
+    long: (close - ma)/stdev >= -$exit_z
+    short: (close - ma)/stdev <= $exit_z
+  time_exit_bars: 120
+evolution:
+  tune:
+    entry_z:
+      role: entry
+      min: 1.8
+      max: 2.4
+      step: 0.2
+    exit_z:
+      role: exit
+      min: 0.3
+      max: 0.8
+      step: 0.1
+    sl_pts:
+      role: stop
+      min: 600
+      max: 1000
+      step: 100
+    tp_pts:
+      role: exit
+      min: 1200
+      max: 1800
+      step: 100
+risk:
+  size: default

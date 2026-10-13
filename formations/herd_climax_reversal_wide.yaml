@@ -1,0 +1,26 @@
+# Written by the Formationer (formations/widen.py): herd_climax_reversal on more symbols and timeframes,
+# because its own test was inconclusive on the full 10 years. Tested like any formation.
+formation: '1'
+id: herd_climax_reversal_wide
+name: A one-day panic drop (climax) rebounds (widened)
+kind: reversal
+source: {type: widened, ref: herd_climax_reversal, summary: 'herd_climax_reversal on more data: + BTCUSD, ETHUSD,
+    EURJPY, GBPJPY, JP225, NZDUSD, SOLUSD, UK100, USDCHF, XMRUSD, XNGUSD, XRPUSD (its own test was inconclusive
+    on the full 10 years: 39 events < 100). Written by the Formationer 2026-10-13, tested like any formation.'}
+description: 'At the trading day''s close (the H4 bar closing 17:00 New York) the close is more than 2.5 daily ATR
+  below the previous daily close. Claim: a long rebounds by 0.5 daily ATR within 5 days (30 H4 bars). Bitcoin is
+  left out: its trading day ends at UTC midnight.
+
+  '
+market:
+  symbols: [NAS100, US500, GER40, XAUUSD, XAGUSD, XTIUSD, EURUSD, GBPUSD, USDJPY, AUDUSD, USDCAD, BTCUSD, ETHUSD,
+    EURJPY, GBPJPY, JP225, NZDUSD, SOLUSD, UK100, USDCHF, XMRUSD, XNGUSD, XRPUSD]
+  timeframes: [H4]
+  context_timeframes: [D1]
+session: {timezone: America/New_York}
+indicators:
+  atr: {fn: atr, length: 14, tf: D1}
+  day: {fn: sma, length: 1, tf: D1}
+detect: {long: 'time_is("17:00") and close < day[1] - 2.5 * atr'}
+claim: {horizon: 5d, direction: with, move_atr: 0.5}
+status: untested

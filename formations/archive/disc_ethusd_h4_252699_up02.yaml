@@ -1,0 +1,73 @@
+# Filed by the discovery scan ethusd_h4_252699 (src/tradelab/formations/discover.py, 2026-10-13); already counted in the ledger. The Formationer writes status and results.
+formation: '1'
+id: disc_ethusd_h4_252699_up02
+name: A steady rise of 2.1 ATR over 12 bars, before a 2-ATR move up within 6 bars (ETHUSD H4)
+kind: continuation
+source:
+  type: discovered
+  ref: discovery scan ethusd_h4_252699 (rule v1, seed 20261012)
+  link: results/formations/discover/ethusd_h4_252699.md
+  chart: results/charts/disc_ethusd_h4_252699_up02_shape.svg
+  summary: 'One of the k-means clusters of the 12-close paths (in ATR(14) against the last close) that came before
+    a 2-ATR move up within 6 bars, 2016-04-01 to 2026-04-01: 196 members over 10 years, 12.4% of its 1119 occurrences
+    against 11.9% of all bars (in-sample counts, not a test). Counted in the ledger''s pool formations when the
+    scan found it.'
+description: 'On H4 bars: the last 12 closes make a steady rise of 2.1 ATR over 12 bars (within 4.4009 ATR of the
+  cluster''s centre, the scan''s own distance), and a 2-ATR move up within 6 bars is claimed to follow.'
+market:
+  symbols:
+  - ETHUSD
+  timeframes:
+  - H4
+params:
+  radius: 4.4009
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  shape:
+    fn: shape
+    centroid:
+    - -2.136
+    - -2.0428
+    - -1.9786
+    - -1.8693
+    - -1.7541
+    - -1.5911
+    - -1.3593
+    - -0.9967
+    - -0.6745
+    - -0.3399
+    - 0.0201
+    - 0.0
+    atr_length: 14
+    clip: 8.0
+detect:
+  long: shape <= $radius
+claim:
+  horizon_bars: 6
+  direction: with
+  move_atr: 2.0
+status: rejected
+results:
+  tested: '2026-10-13'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 1021
+  excess_r: 0.007
+  ci: [-0.056, 0.071]
+  p: 0.84955
+  q: 1.0
+  hit: 0.201
+  baseline_hit: 0.183
+  backtest:
+    trades: 1392
+    e_r: -0.202
+    ci: [-0.251, -0.152]
+    pf: 0.67
+    total_r: -280.7
+    cost_atr: 0.17
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.01 R, 90% CI top +0.07 < 0.1; as a trade -0.20R after costs on 1392'
+  report: results/formations/disc_ethusd_h4_252699_up02.md

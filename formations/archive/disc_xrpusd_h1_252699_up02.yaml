@@ -1,0 +1,73 @@
+# Filed by the discovery scan xrpusd_h1_252699 (src/tradelab/formations/discover.py, 2026-10-13); already counted in the ledger. The Formationer writes status and results.
+formation: '1'
+id: disc_xrpusd_h1_252699_up02
+name: A tight range (1.5 ATR high to low) over 12 bars, before a 2-ATR move up within 6 bars (XRPUSD H1)
+kind: breakout
+source:
+  type: discovered
+  ref: discovery scan xrpusd_h1_252699 (rule v1, seed 20261012)
+  link: results/formations/discover/xrpusd_h1_252699.md
+  chart: results/charts/disc_xrpusd_h1_252699_up02_shape.svg
+  summary: 'One of the k-means clusters of the 12-close paths (in ATR(14) against the last close) that came before
+    a 2-ATR move up within 6 bars, 2016-04-01 to 2026-04-01: 335 members over 8 years, 9.1% of its 3270 occurrences
+    against 8.1% of all bars (in-sample counts, not a test). Counted in the ledger''s pool formations when the scan
+    found it.'
+description: 'On H1 bars: the last 12 closes make a tight range (1.5 ATR high to low) over 12 bars (within 2.7378
+  ATR of the cluster''s centre, the scan''s own distance), and a 2-ATR move up within 6 bars is claimed to follow.'
+market:
+  symbols:
+  - XRPUSD
+  timeframes:
+  - H1
+params:
+  radius: 2.7378
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  shape:
+    fn: shape
+    centroid:
+    - -1.3484
+    - -1.3082
+    - -1.2409
+    - -1.0856
+    - -0.9555
+    - -0.813
+    - -0.6129
+    - -0.4036
+    - -0.1774
+    - 0.0354
+    - 0.1488
+    - 0.0
+    atr_length: 14
+    clip: 8.0
+detect:
+  long: shape <= $radius
+claim:
+  horizon_bars: 6
+  direction: with
+  move_atr: 2.0
+status: rejected
+results:
+  tested: '2026-10-13'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 2472
+  excess_r: 0.013
+  ci: [-0.027, 0.052]
+  p: 0.59886
+  q: 0.9692
+  hit: 0.178
+  baseline_hit: 0.149
+  backtest:
+    trades: 3173
+    e_r: -0.638
+    ci: [-0.664, -0.611]
+    pf: 0.18
+    total_r: -2023.4
+    cost_atr: 0.668
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.01 R, 90% CI top +0.05 < 0.1; as a trade -0.64R after costs on 3173'
+  report: results/formations/disc_xrpusd_h1_252699_up02.md

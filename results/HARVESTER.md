@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** running `explore-20261013-0347` since 2026-10-13T03:47:48Z
+**Agent:** idle
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -17,7 +17,7 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `explore-20261013-0241` | result in research/inbox/free/explore-20261013-0241.md (2026-10-13) · 10 searches of about 15 |
 | `explore-20261013-0258` | result in research/inbox/free/explore-20261013-0258.md (2026-10-13) · 32 searches of about 15 |
 | `explore-20261013-0321` | result in research/inbox/free/explore-20261013-0321.md (2026-10-13) · 7 searches of about 15 |
-| `explore-20261013-0347` | running |
+| `explore-20261013-0347` | result in research/inbox/free/explore-20261013-0347.md (2026-10-13) · 0 searches of about 15 |
 
 ## Imports
 
@@ -25,6 +25,9 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-10-13 | `formations/zscore_extreme_reversion.yaml` | explore-20261013-0347#3 | testing |
+| 2026-10-13 | `strategies/london_orb_xauusd/v1.tsf.yaml` | explore-20261013-0347#2 | testing |
+| 2026-10-13 | `strategies/gold_zscore_reversion/v1.tsf.yaml` | explore-20261013-0347#1 | testing |
 | 2026-10-13 | `us500_gap_and_go` | explore-20261013-0321#2 | invalid: dry run: never fires: true on 0 of 516 US500 M15 bars in the last year (a condit |
 | 2026-10-13 | `gap_fill_extension` |  | archived: rejected; 3,291 events; excess -0.01 R; as a trade -0.20R after costs on 4,615 |
 | 2026-10-13 | `xauusd_noon_last_halfhour_momentum` |  | archived: rejected; 3,869 events; excess +0.02 R; as a trade -0.10R after costs on 3,758 |
@@ -42,6 +45,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-13 | `xtiusd_eia_third_halfhour_momentum` |  | archived: rejected; 536 events; excess +0.07 R; as a trade -0.16R after costs on 703 |
 | 2026-10-13 | `fx_d1_momentum_signflip` |  | archived: superseded by fx_d1_momentum_signflip_wide (the same claim on more data: rejecte |
 | 2026-10-13 | `fx_tsmom_d1` | fx-majors-d1-h4-trend-rules-after-costs#1 | archived: 3Y -0.21R/tr ±0.18 on 116: loses now, the interval is below 0 |
-| 2026-10-13 | `three_day_pullback` | gold-fx-d1-short-term-patterns-exact-rules#4 | archived: 3Y -0.040R/tr on 781 (not above +0.02: no edge now), 10Y -116.7R (-0.04R/tr) on  |
-| 2026-10-13 | `outside_day` | gold-fx-d1-short-term-patterns-exact-rules#3 | archived: 3Y -0.05R/tr ±0.02 on 3899: loses now, the interval is below 0 |
-| 2026-10-13 | `nr4_breakout` | gold-fx-d1-short-term-patterns-exact-rules#2 | archived: 3Y -0.03R/tr ±0.02 on 5634: loses now, the interval is below 0 |

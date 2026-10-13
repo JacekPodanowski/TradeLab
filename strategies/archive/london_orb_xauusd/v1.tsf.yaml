@@ -1,0 +1,89 @@
+# Harvested from explore-20261013-0347#2 by the free research agents (2026-10-13); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: london_orb_xauusd
+  version: 1
+  name: XAUUSD London Opening Range Breakout (15m)
+  author: webharvester
+  created: '2026-10-13'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD. London ORB: define range 08:00-08:15 London, breakout on close beyond range high/low.
+    SL = opposite of range; TP = range size*tp_mult (practitioner variant). Costs apply (CFD XAUUSD).
+
+    '
+  tags:
+  - orb
+  - london
+  - breakout
+  - xauusd
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261013-0347#2
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - M15
+  context_timeframes:
+  - H1
+session:
+  timezone: Europe/London
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 08:15
+    - '11:00'
+  flatten:
+    before_weekend: false
+  max_hold: 4h
+params:
+  orb_start: 08:00
+  orb_end: 08:15
+  tp_mult: 1.0
+  min_range_pips: 5
+indicators:
+  sr:
+    fn: session_range
+    start: $orb_start
+    end: $orb_end
+filters:
+- name: has_range
+  when: sr.size > $min_range_pips
+open:
+  long:
+    trigger: close > sr.high[1]
+    order:
+      type: market
+  short:
+    trigger: close < sr.low[1]
+    order:
+      type: market
+  max_per_day: 2
+  one_position: true
+close:
+  stop_loss:
+    price: sr.low
+  take_profit:
+    price: sr.high + (sr.high - sr.low)*$tp_mult
+  time_exit_bars: 48
+evolution:
+  tune:
+    tp_mult:
+      role: exit
+      min: 0.5
+      max: 2.0
+      step: 0.5
+    min_range_pips:
+      role: filter
+      min: 3
+      max: 10
+      step: 1
+risk:
+  size: default

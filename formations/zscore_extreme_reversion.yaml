@@ -1,0 +1,48 @@
+# Harvested from explore-20261013-0347#3 by the free research agents (2026-10-13); imported untested (T-64).
+formation: '1'
+id: zscore_extreme_reversion
+name: M1 Z-Score Extreme Reversion
+kind: reversal
+source:
+  type: practitioner
+  ref: n30dyn4m1c/gold-pro-scalper (MQL5 open source)
+  link: https://github.com/n30dyn4m1c/gold-pro-scalper
+  summary: 'Gold M1 mean reversion: extreme z-score (>2.0 or < -2.0) tends to revert toward mean; exit near 0. Costs matter.
+
+    '
+  harvest: explore-20261013-0347#3
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - M1
+session:
+  timezone: UTC
+  windows:
+  - - 00:00
+    - '23:59'
+params:
+  entry_z: 2.0
+  horizon_bars: 30
+  move_atr: 0.8
+indicators:
+  ma:
+    fn: sma
+    length: 20
+  stdev:
+    fn: stdev
+    length: 20
+  atr:
+    fn: atr
+    length: 14
+detect:
+  long: (close - ma)/stdev < -$entry_z
+  short: (close - ma)/stdev > $entry_z
+claim:
+  horizon_bars: 30
+  direction: against
+  move_atr: 0.8
+description: 'M1 XAUUSD: when rolling z-score exceeds +/-entry_z, price tends to revert toward the mean within horizon.
+
+  '
+status: testing

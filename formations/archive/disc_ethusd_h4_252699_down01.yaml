@@ -1,0 +1,73 @@
+# Filed by the discovery scan ethusd_h4_252699 (src/tradelab/formations/discover.py, 2026-10-13); already counted in the ledger. The Formationer writes status and results.
+formation: '1'
+id: disc_ethusd_h4_252699_down01
+name: A steady rise of 1.5 ATR over 12 bars, before a 2-ATR move down within 6 bars (ETHUSD H4)
+kind: reversal
+source:
+  type: discovered
+  ref: discovery scan ethusd_h4_252699 (rule v1, seed 20261012)
+  link: results/formations/discover/ethusd_h4_252699.md
+  chart: results/charts/disc_ethusd_h4_252699_down01_shape.svg
+  summary: 'One of the k-means clusters of the 12-close paths (in ATR(14) against the last close) that came before
+    a 2-ATR move down within 6 bars, 2016-04-01 to 2026-04-01: 266 members over 10 years, 8.5% of its 1297 occurrences
+    against 10.6% of all bars (in-sample counts, not a test). Counted in the ledger''s pool formations when the
+    scan found it.'
+description: 'On H4 bars: the last 12 closes make a steady rise of 1.5 ATR over 12 bars (within 4.0667 ATR of the
+  cluster''s centre, the scan''s own distance), and a 2-ATR move down within 6 bars is claimed to follow.'
+market:
+  symbols:
+  - ETHUSD
+  timeframes:
+  - H4
+params:
+  radius: 4.0667
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  shape:
+    fn: shape
+    centroid:
+    - -1.5003
+    - -1.4287
+    - -1.2648
+    - -1.1954
+    - -1.1368
+    - -1.0225
+    - -0.9358
+    - -0.7966
+    - -0.6864
+    - -0.5071
+    - -0.3138
+    - 0.0
+    atr_length: 14
+    clip: 8.0
+detect:
+  short: shape <= $radius
+claim:
+  horizon_bars: 6
+  direction: with
+  move_atr: 2.0
+status: rejected
+results:
+  tested: '2026-10-13'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 1191
+  excess_r: 0.016
+  ci: [-0.042, 0.075]
+  p: 0.64819
+  q: 0.9827
+  hit: 0.186
+  baseline_hit: 0.199
+  backtest:
+    trades: 1819
+    e_r: -0.226
+    ci: [-0.276, -0.176]
+    pf: 0.66
+    total_r: -410.3
+    cost_atr: 0.237
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.02 R, 90% CI top +0.07 < 0.1; as a trade -0.23R after costs on 1819'
+  report: results/formations/disc_ethusd_h4_252699_down01.md
