@@ -118,5 +118,7 @@ comes in only with its test (knowledge/README.md).
 **Source:** Brown & Cliff (2004), Investor Sentiment and the Near-Term Stock Market, Journal of Empirical Finance 11(1); Baker & Wurgler (2006), Investor Sentiment and the Cross-Section of Stock Returns, Journal of Finance 61(4).
 **Evidence:** paper.
 **Tested by:** formation fear_index_extreme_fear_rebound (US500, NAS100), formation crypto_fear_extreme_fear_rebound (BTCUSD, ETHUSD); both read the `sentiment` indicator (point in time)
+**Result (formation fear_index_extreme_fear_rebound, 2026-10-13):** needs_more_data: 38 events < 100 → results/formations/fear_index_extreme_fear_rebound.md
+**Result (formation crypto_fear_extreme_fear_rebound, 2026-10-13):** needs_more_data: 82 events < 100 → results/formations/crypto_fear_extreme_fear_rebound.md
 **Use:** a sizing or entry filter on long-only strategies in extreme fear; today's reading is 46 (neutral), so no signal now.
 

@@ -1,0 +1,51 @@
+# Written by the Formationer (formations/widen.py): fear_index_extreme_fear_rebound on more symbols and timeframes,
+# because its own test was inconclusive on the full 10 years. Tested like any formation.
+formation: '1'
+id: fear_index_extreme_fear_rebound_wide
+name: US stocks rise in the month after CNN's fear index closes in extreme fear (widened)
+kind: timing
+source: {type: widened, ref: fear_index_extreme_fear_rebound, summary: 'fear_index_extreme_fear_rebound on more
+    data: + AUDUSD, BTCUSD, ETHUSD, EURJPY, EURUSD, GBPJPY, GBPUSD, GER40, JP225, NZDUSD, SOLUSD, UK100, USDCAD,
+    USDCHF, USDJPY, XAGUSD, XAUUSD, XMRUSD, XNGUSD, XRPUSD, XTIUSD (its own test was inconclusive on the full 10
+    years: 38 events < 100). Written by the Formationer 2026-10-13, tested like any formation.'}
+description: 'At the trading day''s close (the H4 bar closing 17:00 New York) the latest final reading of CNN''s
+  Fear & Greed Index (the previous US day''s: the `sentiment` indicator reads a day''s value only from the next
+  UTC midnight) is below 25, extreme fear. Claim: a long on US500 or NAS100 reaches 2 daily ATR before a 1-ATR stop
+  within 4 weeks (20 trading days) more often than at random closes. The index exists from 2021, so the study has
+  about 5 years.
+
+  '
+market:
+  symbols: [US500, NAS100, AUDUSD, BTCUSD, ETHUSD, EURJPY, EURUSD, GBPJPY, GBPUSD, GER40, JP225, NZDUSD, SOLUSD,
+    UK100, USDCAD, USDCHF, USDJPY, XAGUSD, XAUUSD, XMRUSD, XNGUSD, XRPUSD, XTIUSD]
+  timeframes: [H4]
+  context_timeframes: [D1]
+session: {timezone: America/New_York}
+indicators:
+  atr: {fn: atr, length: 14, tf: D1}
+  fear: {fn: sentiment, field: fear_greed}
+detect: {long: 'time_is("17:00") and fear < 25'}
+claim: {horizon: 28d, direction: with, move_atr: 2.0}
+status: needs_more_data
+results:
+  tested: '2026-10-13'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 342
+  excess_r: 0.168
+  ci: [-0.029, 0.365]
+  p: 0.15717
+  q: 0.5866
+  hit: 0.418
+  baseline_hit: 0.351
+  backtest:
+    trades: 1024
+    e_r: 0.08
+    ci: [-0.028, 0.189]
+    pf: 1.13
+    total_r: 82.1
+    cost_atr: 0.03
+    bracket: not needed
+    screen: true
+  why: 'inconclusive: excess +0.17 R, q 0.587; as a trade +0.08R after costs on 1024'
+  report: results/formations/fear_index_extreme_fear_rebound_wide.md

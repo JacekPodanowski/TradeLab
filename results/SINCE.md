@@ -2,16 +2,18 @@
 
 What the Lab produced since the Manager's and the Inventor's last run, then the decisions left for each. Read this first, open a report only for a line that needs it (MANAGER.md 0, INVENTOR.md 0). Written by lab-sync; numbers are the analyzer's.
 
-Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only (at the measured speed).
+Research queue: empty: the cores are free.
 
 ## Manager: since its last run (2026-10-13 11:18, 99f17b0)
-- backfill: 13 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
+- backfill: 12 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
   - keltner_breakout@v4 (new): 3Y +0.11R/tr ±0.07 on 1753 · 5Y +0.07R/tr ±0.05 on 2837 · 10Y +0.05R/tr ±0.04 on 5220
   - tokyo_fix_gotobi@v1 (new): 3Y +0.18R/tr ±0.05 on 492 · 5Y +0.17R/tr ±0.04 on 813 · 10Y +0.08R/tr ±0.02 on 1629
   - ger40_h1_dual_ma_long_trend@v6 (new): 3Y +0.31R/tr ±0.15 on 283 · 5Y +0.19R/tr ±0.11 on 477 · 10Y +0.13R/tr ±0.07 on 950
-  - … 10 more
-- formation verdicts: 1 new or moved → results/formations/INDEX.md:
-  - wvf_capitulation: rejected (no edge: excess -0.00 R, 90% CI top +0.03 < 0.1; as a trade -0.16R after costs on 3276)
+  - … 9 more
+- formation verdicts: 4 new or moved → results/formations/INDEX.md:
+  - crypto_fear_extreme_fear_rebound: needs_more_data (82 events < 100)
+  - fear_index_extreme_fear_rebound: needs_more_data (38 events < 100)
+  - … 2 more
 - job answers: 15 new → results/jobs/<name>.md: auto-placebo-ger40_h1_dual_ma_long_trend-v6, auto-placebo-gold_friday_calendar_long-v1, auto-placebo-keltner_breakout-v4 …
 - evolver: 5 search(es) → results/EVOLVER.md: 3 kept, 2 refused, 0 error(s)
   - gold_friday_calendar_long: nothing (no evolution: no step better on train, at full and half steps)
@@ -27,17 +29,20 @@ Decisions left for the Manager:
 - survivors to check: bb_rsi_mean_reversion_h4@v1 (both tests answered); bb_rsi_mean_reversion_h4@v2 (both tests answered); ger40_four_ema_long@v1 (both tests answered) … (39 in all) → results/BACKFILL.md, results/jobs/
 - harvested drafts that survived (review against the item's Rules, MANAGER.md task 4): xauusd_h4_donchian, xauusd_h4_breakout_ema, golden_master, bb_rsi_mean_reversion_h4, ger40_h1_dual_ma_long_trend …
 - 'looks broken' items: 5 → results/ARCHIVE.md: strategy apex_180d_breakout: v1: 31 trades over 10Y (under 100): untes; strategy concretum_donchian_trend: v1: 41 trades over 10Y (under 100):; strategy xagusd_h1_ema_cross: v1: 16 trades over 10Y (under 100): unte …
+- archive rule lists 0 strategy family(ies), 3 formation(s) → `tradelab archive suggest`
 - with the Inventor (7 days): apex_180d_breakout, btc_asian_sweep_reclaim, concretum_donchian_trend, ema200_adx_gold_cross, fx_ema_cross_daily_trend …
-- formations inconclusive on all 10 years: trend_crash_rebound_wide, disc_audusd_h1_252699_down06, disc_audusd_h4_252699_down01, disc_ger40_h1_252699_down06, disc_usdjpy_h1_252699_up06 …
+- formations inconclusive on all 10 years: fear_index_extreme_fear_rebound_wide, trend_crash_rebound_wide, disc_audusd_h1_252699_down06, disc_audusd_h4_252699_down01, disc_ger40_h1_252699_down06 …
 
 ## Inventor: since its last run (2026-10-13 12:32, 79a4565)
-- backfill: 6 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
+- backfill: 5 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
   - keltner_breakout@v4 (new): 3Y +0.11R/tr ±0.07 on 1753 · 5Y +0.07R/tr ±0.05 on 2837 · 10Y +0.05R/tr ±0.04 on 5220
   - ger40_h1_dual_ma_long_trend@v6 (new): 3Y +0.31R/tr ±0.15 on 283 · 5Y +0.19R/tr ±0.11 on 477 · 10Y +0.13R/tr ±0.07 on 950
   - turtle_fixed_bracket@v2 (new): 3Y +0.15R/tr ±0.20 on 266 · 5Y +0.03R/tr ±0.14 on 459 · 10Y -0.01R/tr ±0.10 on 925
-  - … 3 more
-- formation verdicts: 1 new or moved → results/formations/INDEX.md:
-  - wvf_capitulation: rejected (no edge: excess -0.00 R, 90% CI top +0.03 < 0.1; as a trade -0.16R after costs on 3276)
+  - … 2 more
+- formation verdicts: 4 new or moved → results/formations/INDEX.md:
+  - crypto_fear_extreme_fear_rebound: needs_more_data (82 events < 100)
+  - fear_index_extreme_fear_rebound: needs_more_data (38 events < 100)
+  - … 2 more
 - job answers: 13 new → results/jobs/<name>.md: auto-placebo-ger40_h1_dual_ma_long_trend-v6, auto-placebo-keltner_breakout-v4, auto-placebo-tokyo_fix_gotobi-v1 …
 - drafts from the free agents → research/intake.jsonl: 4 archived, 2 imported
 - archived: 4 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
@@ -48,7 +53,7 @@ Decisions left for the Manager:
 
 Decisions left for the Inventor:
 - with the Inventor (7 days): apex_180d_breakout, btc_asian_sweep_reclaim, concretum_donchian_trend, ema200_adx_gold_cross, fx_ema_cross_daily_trend …
-- formations inconclusive on all 10 years: trend_crash_rebound_wide, disc_audusd_h1_252699_down06, disc_audusd_h4_252699_down01, disc_ger40_h1_252699_down06, disc_usdjpy_h1_252699_up06 …
+- formations inconclusive on all 10 years: fear_index_extreme_fear_rebound_wide, trend_crash_rebound_wide, disc_audusd_h1_252699_down06, disc_audusd_h4_252699_down01, disc_ger40_h1_252699_down06 …
 
 ## Inbox: 8 file(s) waiting → research/inbox/free/<name>.md
 - crypto-btc-eth-d1-trend-rules-with-fees: testable 3 (2 strategy, 1 rule), files imported 2

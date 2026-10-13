@@ -1,0 +1,49 @@
+# Written by the Formationer (formations/widen.py): crypto_fear_extreme_fear_rebound on more symbols and timeframes,
+# because its own test was inconclusive on the full 10 years. Tested like any formation.
+formation: '1'
+id: crypto_fear_extreme_fear_rebound_wide
+name: Bitcoin and Ether rise in the month after the crypto fear index reads extreme fear (widened)
+kind: timing
+source: {type: widened, ref: crypto_fear_extreme_fear_rebound, summary: 'crypto_fear_extreme_fear_rebound on more
+    data: + AUDUSD, EURJPY, EURUSD, GBPJPY, GBPUSD, GER40, JP225, NAS100, NZDUSD, SOLUSD, UK100, US500, USDCAD,
+    USDCHF, USDJPY, XAGUSD, XAUUSD, XMRUSD, XNGUSD, XRPUSD, XTIUSD (its own test was inconclusive on the full 10
+    years: 82 events < 100). Written by the Formationer 2026-10-13, tested like any formation.'}
+description: 'At the crypto trading day''s close (the H4 bar closing 00:00 UTC) the latest reading of the crypto
+  Fear & Greed Index is below 25, extreme fear (a day''s value counts only from the next UTC midnight). Claim: a
+  long on BTCUSD or ETHUSD reaches 2 daily ATR before a 1-ATR stop within 4 weeks more often than at random closes.
+
+  '
+market:
+  symbols: [BTCUSD, ETHUSD, AUDUSD, EURJPY, EURUSD, GBPJPY, GBPUSD, GER40, JP225, NAS100, NZDUSD, SOLUSD, UK100,
+    US500, USDCAD, USDCHF, USDJPY, XAGUSD, XAUUSD, XMRUSD, XNGUSD, XRPUSD, XTIUSD]
+  timeframes: [H4]
+  context_timeframes: [D1]
+session: {timezone: UTC}
+indicators:
+  atr: {fn: atr, length: 14, tf: D1}
+  mood: {fn: sentiment, field: crypto}
+detect: {long: 'time_is("00:00") and mood < 25'}
+claim: {horizon: 28d, direction: with, move_atr: 2.0}
+status: rejected
+results:
+  tested: '2026-10-13'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 127
+  excess_r: -0.29
+  ci: [-0.565, -0.014]
+  p: 0.08464
+  q: null
+  hit: 0.252
+  baseline_hit: 0.347
+  backtest:
+    trades: 355
+    e_r: -0.382
+    ci: [-0.515, -0.25]
+    pf: 0.52
+    total_r: -135.7
+    cost_atr: 0.098
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.29 R, 90% CI top -0.01 < 0.1; as a trade -0.38R after costs on 355'
+  report: results/formations/crypto_fear_extreme_fear_rebound_wide.md

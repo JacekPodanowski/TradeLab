@@ -1,5 +1,5 @@
-# BACKFILL  2026-10-13 12:58 UTC
-cells 1048: done 1048
+# BACKFILL  2026-10-13 13:15 UTC
+cells 1040: done 1040
 engine: ready
 read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge shows only when the interval stays above 0; ! = data warning (below); 5Y/10Y run first where 3Y is promising or 1Y or 3Y is positive, the other tracks last in the Lab's free time (held = waiting for 3Y, or for its symbol's history to finish downloading); stale = done under an older cost model, running again under costs v3; score = the version's swing score, its total R ÷ (sd of its daily R × √days) over all its tracks: the climb and the switch compare versions by it (CLAUDE.md task F, docs/EVOLUTION.md §4.2)
 
@@ -100,7 +100,6 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | xauusd_h4_donchian@v4 | +27.1R 39tr (+0.70R/tr ±0.38) score +2.78 n<100 | +52.3R 103tr (+0.51R/tr ±0.24) score +3.34 | +49.5R 156tr (+0.32R/tr ±0.19) score +2.71 | +40.7R 291tr (+0.14R/tr ±0.14) score +1.69 |
 | xauusd_h4_donchian@v5 | +23.3R 40tr (+0.58R/tr ±0.35) score +2.59 n<100 | +52.8R 105tr (+0.50R/tr ±0.21) score +3.68 | +43.3R 160tr (+0.27R/tr ±0.17) score +2.58 | +45.4R 301tr (+0.15R/tr ±0.12) score +2.05 |
 | xauusd_vwap_ema_regime@v1 | +78.1R 378tr (+0.21R/tr ±0.31) score +1.07 | +78.7R 1219tr (+0.06R/tr ±0.15) score +0.66 | -196.1R 2118tr (-0.09R/tr ±0.11) score -1.32 | -395.0R 4237tr (-0.09R/tr ±0.08) score -1.87 |
-| xngusd_weekday_seasonality@v1 | -95.7R 208tr (-0.46R/tr ±0.09) score -6.15 | -254.3R 620tr (-0.41R/tr ±0.05) score -9.75 | -346.5R 1032tr (-0.34R/tr ±0.04) score -10.18 | -761.2R 1780tr (-0.43R/tr ±0.03) score -16.97 ! |
 | xrp_d1_adx_directional@v1 | -0.6R 4tr (-0.16R/tr ±0.50) score -0.57 n<100 | +16.4R 18tr (+0.91R/tr ±1.70) score +0.89 n<100 | +18.7R 30tr (+0.62R/tr ±1.02) score +1.01 n<100 | +31.6R 59tr (+0.53R/tr ±0.61) score +1.45 n<100 ! |
 | xrp_d1_bb_breakout@v1 | +1.7R 5tr (+0.33R/tr ±0.58) score +0.95 n<100 | +21.4R 22tr (+0.97R/tr ±1.62) score +0.99 n<100 | +26.6R 36tr (+0.74R/tr ±1.01) score +1.20 n<100 | +39.5R 60tr (+0.66R/tr ±0.71) score +1.51 n<100 ! |
 | xtiusd_monday_short@v1 | +0.0R 0tr n<100 | +0.0R 0tr n<100 | +0.0R 0tr n<100 | +0.0R 0tr n<100 ! |
@@ -202,8 +201,6 @@ Data warnings (months without bars or thin ones):
 - volatility_regime_momentum@v1|XTIUSD|H4|10Y: 15 of 120 months without bars (2016-04 .. 2017-06); 1 thin months (2017-07)
 - vwap_trend_pullback@v1|BTCUSD|H4|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
 - vwap_trend_pullback@v1|ETHUSD|H4|10Y: 17 of 120 months without bars (2016-04 .. 2017-08); 2 thin months (2017-09, 2018-10)
-- xngusd_weekday_seasonality@v1|XNGUSD|H1|10Y: 15 of 120 months without bars (2016-04 .. 2017-06); 6 thin months (2017-07, 2018-07, 2019-03, 2019-04 ...)
-- xngusd_weekday_seasonality@v1|XNGUSD|H4|10Y: 15 of 120 months without bars (2016-04 .. 2017-06); 6 thin months (2017-07, 2018-07, 2019-03, 2019-04 ...)
 - xrp_d1_adx_directional@v1|XRPUSD|H4|10Y: 1 of 120 months without bars (2016-04); 54 thin months (2016-05, 2016-06, 2016-07, 2016-08 ...)
 - xrp_d1_bb_breakout@v1|XRPUSD|H4|10Y: 1 of 120 months without bars (2016-04); 54 thin months (2016-05, 2016-06, 2016-07, 2016-08 ...)
 - xtiusd_monday_short@v1|XTIUSD|H4|10Y: 15 of 120 months without bars (2016-04 .. 2017-06); 1 thin months (2017-07)

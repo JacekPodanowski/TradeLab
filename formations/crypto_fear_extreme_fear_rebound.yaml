@@ -26,4 +26,17 @@ indicators:
   mood: {fn: sentiment, field: crypto}
 detect: {long: 'time_is("00:00") and mood < 25'}
 claim: {horizon: 28d, direction: with, move_atr: 2.0}
-status: untested
+status: needs_more_data
+results:
+  tested: '2026-10-13'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 82
+  excess_r: -0.336
+  ci: [-0.661, -0.01]
+  p: 0.09019
+  q: null
+  hit: 0.244
+  baseline_hit: 0.352
+  why: 82 events < 100
+  report: results/formations/crypto_fear_extreme_fear_rebound.md

@@ -26,4 +26,17 @@ indicators:
   fear: {fn: sentiment, field: fear_greed}
 detect: {long: 'time_is("17:00") and fear < 25'}
 claim: {horizon: 28d, direction: with, move_atr: 2.0}
-status: untested
+status: needs_more_data
+results:
+  tested: '2026-10-13'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 38
+  excess_r: 0.234
+  ci: [-0.311, 0.779]
+  p: 0.46619
+  q: null
+  hit: 0.474
+  baseline_hit: 0.376
+  why: 38 events < 100
+  report: results/formations/fear_index_extreme_fear_rebound.md
