@@ -2,17 +2,17 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** idle
+**Agent:** running `gold-session-and-calendar-rules-after-costs` since 2026-10-13T11:21:26Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
 | topic | state |
 |---|---|
-| `ichimoku-and-cloud-rules-gold-indices-with-costs` | result in research/inbox/free/ichimoku-and-cloud-rules-gold-indices-with-costs.md (2026-10-13) · 15 searches of about 10 |
-| `index-daily-dip-buy-rules-after-costs` | result in research/inbox/free/index-daily-dip-buy-rules-after-costs.md (2026-10-13) · 9 searches of about 10 |
-| `gold-fx-d1-short-term-patterns-exact-rules` | result in research/inbox/free/gold-fx-d1-short-term-patterns-exact-rules.md (2026-10-13) · 2 searches of about 10 |
-| `fx-majors-d1-h4-trend-rules-after-costs` | result in research/inbox/free/fx-majors-d1-h4-trend-rules-after-costs.md (2026-10-13) · 16 searches of about 10 |
-| `oil-xtiusd-trend-and-inventory-day-rules` | result in research/inbox/free/oil-xtiusd-trend-and-inventory-day-rules.md (2026-10-13) · 17 searches of about 10 |
+| `gold-session-and-calendar-rules-after-costs` | running |
+| `index-calendar-effects-nas100-us500-ger40` | queued |
+| `crypto-btc-eth-d1-trend-rules-with-fees` | queued |
+| `fx-carry-and-volatility-regime-rules-d1` | queued |
+| `tradingview-xauusd-m15-h1-strategy-scan` | queued |
 | `explore-20261013-0321` | result in research/inbox/free/explore-20261013-0321.md (2026-10-13) · 7 searches of about 15 |
 | `explore-20261013-0347` | result in research/inbox/free/explore-20261013-0347.md (2026-10-13) · 0 searches of about 15 |
 | `explore-20261013-0426` | result in research/inbox/free/explore-20261013-0426.md (2026-10-13) · 22 searches of about 15 |
