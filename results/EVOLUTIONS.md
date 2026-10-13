@@ -2,7 +2,41 @@
 
 The evolver's climb (T-69, docs/EVOLUTION.md §4): from a family's best version, every round tries each tune param one step down and up and each optional filter on or off on **train**, keeps the steps better than the current best (total and R a trade higher, 80-125% of its trades, the gain >= 1 standard error, >= 60% of the years), combines them, and the round's best is evolution e<k>. **Check** (the last 36 months before the holdout) is read once, after the chain: the pick is the latest evolution at least the base's total and R a trade there, on >= 100 trades. Hints = how far the round's starting trades went (MFE, from the backtest's own record): the why of a change, never its judge.
 
-**Now:** C-0212 vol_regime_momentum_d1@v1 (3Y +6.2R on 1099, 5Y +8.8R on 1536), stage variants, e0 after 1 round(s); each round's numbers below once it ends.
+## turtle_fixed_bracket: C-0216 from turtle_fixed_bracket@v2 · 2026-10-13 · **nothing**
+
+no evolution: no step better on train, at full and half steps. Qualified by 3Y +40.4R on 266, 5Y +15.2R on 459; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 58 backtests (0 from backfill cells), 0.01 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | - | -50.8R (-0.077R/tr, 660, score -1.02) | - | 13 | 0 | losers at +1R first 22%, winners' MFE 3.05R, TP 0%, stops back +1R 29% | no |
+| 2 (½ step) | e1 | - | -50.8R (-0.077R/tr, 660, score -1.02) | - | 2 | 0 | losers at +1R first 22%, winners' MFE 3.05R, TP 0%, stops back +1R 29% | no |
+
+## ger40_h1_dual_ma_long_trend: C-0215 from ger40_h1_dual_ma_long_trend@v6 · 2026-10-13 · **nothing**
+
+no evolution: no step better on train, at full and half steps. Qualified by 10Y +119.5R on 950; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 50 backtests (0 from backfill cells), 0.01 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | - | +31.2R (+0.047R/tr, 667, score 1.01) | - | 20 | 0 | losers at +1R first 12%, winners' MFE 1.47R, TP 3%, stops back +1R 32% | no |
+| 2 (½ step) | e1 | - | +31.2R (+0.047R/tr, 667, score 1.01) | - | 2 | 0 | losers at +1R first 12%, winners' MFE 1.47R, TP 3%, stops back +1R 32% | no |
+
+## tokyo_fix_gotobi: C-0214 from tokyo_fix_gotobi@v1 · 2026-10-13 · **nothing**
+
+no evolution: no step better on train, at full and half steps. Qualified by 10Y +126.4R on 1629; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 81 backtests (3 from backfill cells), 0.02 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | - | +38.5R (+0.034R/tr, 1137, score 1.43) | - | 15 | 0 | losers at +1R first 1%, winners' MFE 0.58R, TP 0%, stops back +1R 15% | no |
+| 2 (½ step) | e1 | - | +38.5R (+0.034R/tr, 1137, score 1.43) | - | 2 | 0 | losers at +1R first 1%, winners' MFE 0.58R, TP 0%, stops back +1R 15% | no |
+
+## keltner_breakout: C-0213 from keltner_breakout@v4 · 2026-10-13 · **nothing**
+
+no evolution: no step better on train, at full and half steps. Qualified by 10Y +276.8R on 5220; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 277 backtests (7 from backfill cells), 0.05 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | - | +75.4R (+0.022R/tr, 3465, score 0.64) | - | 17 | 0 | losers at +1R first 22%, winners' MFE 2.35R, TP 0%, stops back +1R 25% | no |
+| 2 (½ step) | e1 | - | +75.4R (+0.022R/tr, 3465, score 0.64) | - | 5 | 0 | losers at +1R first 22%, winners' MFE 2.35R, TP 0%, stops back +1R 25% | no |
 
 ## crypto_ma_momentum_d1: C-0211 from crypto_ma_momentum_d1@v1 · 2026-10-13 · **refused**
 

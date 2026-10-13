@@ -397,3 +397,6 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-13 · **third_friday_intraday_reversal** · rejected; 234 events; excess +0.07 R; as a trade -0.14R after costs on 234
 - 2026-10-13 · **d1_breakout_reading_fade** · rejected; 1,549 events; excess -0.04 R; as a trade -0.10R after costs on 3,942
 - 2026-10-13 · **wvf_capitulation** · rejected; 2,791 events; excess -0.00 R; as a trade -0.16R after costs on 3,276
+- 2026-10-13 · **crypto_fear_extreme_fear_rebound** · superseded by crypto_fear_extreme_fear_rebound_wide (the same claim on more data: rejected); 82 events; excess -0.34 R
+- 2026-10-13 · **crypto_fear_extreme_fear_rebound_wide** · rejected; 127 events; excess -0.29 R; as a trade -0.38R after costs on 355
+- 2026-10-13 · **fear_index_extreme_fear_rebound** · superseded by fear_index_extreme_fear_rebound_wide (the same claim on more data: needs_more_data); 38 events; excess +0.23 R

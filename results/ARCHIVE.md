@@ -120,6 +120,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - formation: 2026-10-13 · **gap_fill_extension** · rejected; 3,291 events; excess -0.01 R; as a trade -0.20R after costs on 4,615
 - formation: 2026-10-13 · **fx_d1_momentum_signflip_wide** · rejected; 1,079 events; excess -0.05 R; as a trade -0.15R after costs on 1,198
 - formation: 2026-10-13 · **fx_d1_momentum_signflip** · superseded by fx_d1_momentum_signflip_wide (the same claim on more data: rejected); 144 events; excess -0.05 R; as a trade -0.16R after costs on 149
+- formation: 2026-10-13 · **fear_index_extreme_fear_rebound** · superseded by fear_index_extreme_fear_rebound_wide (the same claim on more data: needs_more_data); 38 events; excess +0.23 R
 - formation: 2026-10-13 · **dual_keltner_counter** (+ its inverse) · rejected (its inverse too); 20,430 events; excess -0.02 R
 - formation: 2026-10-13 · **disc_xtiusd_h4_252699_up02** · rejected; 965 events; excess -0.01 R; as a trade -0.07R after costs on 1,556
 - formation: 2026-10-13 · **disc_xtiusd_h4_252699_up01** · rejected; 822 events; excess -0.00 R; as a trade -0.06R after costs on 1,487
@@ -323,6 +324,8 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - formation: 2026-10-13 · **disc_audusd_h1_252699_down02** · rejected; 2,113 events; excess +0.02 R; as a trade -0.07R after costs on 2,911
 - formation: 2026-10-13 · **disc_audusd_h1_252699_down01** · rejected; 3,309 events; excess -0.00 R; as a trade -0.11R after costs on 4,033
 - formation: 2026-10-13 · **d1_breakout_reading_fade** · rejected; 1,549 events; excess -0.04 R; as a trade -0.10R after costs on 3,942
+- formation: 2026-10-13 · **crypto_fear_extreme_fear_rebound_wide** · rejected; 127 events; excess -0.29 R; as a trade -0.38R after costs on 355
+- formation: 2026-10-13 · **crypto_fear_extreme_fear_rebound** · superseded by crypto_fear_extreme_fear_rebound_wide (the same claim on more data: rejected); 82 events; excess -0.34 R
 - formation: 2026-10-13 · **asia_expansion_reversal** · rejected; 10,668 events; excess +0.03 R; as a trade -0.52R after costs on 10,830
 - formation: 2026-10-12 · **xauusd_rsi_momentum_wide** · rejected; 33,157 events; excess +0.03 R; as a trade -0.19R after costs on 57,840
 - formation: 2026-10-12 · **xauusd_rsi_momentum** · superseded by xauusd_rsi_momentum_wide (the same claim on more data: rejected); 583 events; excess +0.07 R; as a trade -0.03R after costs on 1,009
@@ -544,6 +547,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - **xrp_d1_bb_breakout**: 10Y done with 60 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-11)
 
 ## Formations inconclusive on the full period (a strategy test, or archive)
+- **fear_index_extreme_fear_rebound_wide**: inconclusive: excess +0.17 R, q 0.587; as a trade +0.08R after costs on 1024
 - **trend_crash_rebound_wide**: inconclusive: excess -0.00 R, q 0.997; as a trade +0.05R after costs on 337
 - **disc_audusd_h1_252699_down06**: inconclusive: excess +0.05 R, q 0.598; as a trade -0.03R after costs on 1660
 - **disc_audusd_h4_252699_down01**: inconclusive: excess +0.05 R, q 0.630; as a trade -0.04R after costs on 1659
