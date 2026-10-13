@@ -1,0 +1,86 @@
+# Harvested from fx-majors-d1-h4-trend-rules-after-costs#1 by the free research agents (2026-10-13); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: fx_tsmom_d1
+  version: 1
+  name: FX Time-Series Momentum (daily lookback, H4 execution)
+  author: webharvester
+  created: '2026-10-13'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: EURUSD, USDJPY. Time-series momentum on spot FX majors: stay long while the cumulative
+    return over the past N daily bars is positive, short while it is negative (N = 63 / 126 / 252 days). The daily signal
+    is read as context and executed on H4 bars. Source: QuantInsti EPAT project, "Trend-Following Strategies in Major Currency
+    Markets: A Walk-Forward Validation Study" (Max Di Franco, 2026), which charged FX swap costs from interest-rate differentials
+    plus transaction costs on every position change and ran 23 rolling 3-year-train / 1-year-test folds over 2003-2025. Only
+    USDJPY (Sharpe 0.78) and EURUSD (0.54) TSM cleared its 0.5 tradeability bar; overall out-of-sample Sharpe across all strategies/pairs
+    was 0.14.
+
+    '
+  tags:
+  - trend
+  - momentum
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: fx-majors-d1-h4-trend-rules-after-costs#1
+market:
+  symbols:
+  - EURUSD
+  - USDJPY
+  timeframes:
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 720h
+params:
+  lookback: 252
+  sl_atr: 4.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  mom:
+    fn: roc
+    length: $lookback
+    tf: D1
+open:
+  long:
+    trigger: mom > 0
+    order:
+      type: market
+  short:
+    trigger: mom < 0
+    order:
+      type: market
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+evolution:
+  tune:
+    lookback:
+      role: entry
+      choices:
+      - 63
+      - 126
+      - 252
+    sl_atr:
+      role: stop
+  constraints: []
+risk:
+  size: default

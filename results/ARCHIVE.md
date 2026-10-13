@@ -3,8 +3,7 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- strategy **jp225_orb**: 3Y -0.048R/tr on 428 (not above +0.02: no edge now), 10Y -84.8R (-0.07R/tr) on 1236: none overall
-- strategy **london_open_orb**: 3Y -0.25R/tr ±0.11 on 654: loses now, the interval is below 0
+- nothing
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-13 · **london_open_orb** · 3Y -0.25R/tr ±0.11 on 654: loses now, the interval is below 0

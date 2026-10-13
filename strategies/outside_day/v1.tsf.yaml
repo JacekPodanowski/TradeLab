@@ -1,0 +1,84 @@
+# Harvested from gold-fx-d1-short-term-patterns-exact-rules#3 by the free research agents (2026-10-13); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: outside_day
+  version: 1
+  name: Outside Day Breakout
+  author: webharvester
+  created: '2026-10-13'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD, EURUSD, GBPUSD, USDJPY, AUDUSD, USDCAD, USDCHF, NZDUSD. Outside day: current bar''s
+    high > previous bar''s high AND current bar''s low < previous bar''s low (engulfs prior day). Trade in direction of close
+    relative to open of the outside day.
+
+    '
+  tags:
+  - reversal
+  - breakout
+  - outside_day
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: gold-fx-d1-short-term-patterns-exact-rules#3
+market:
+  symbols:
+  - XAUUSD
+  - EURUSD
+  - GBPUSD
+  - USDJPY
+  - AUDUSD
+  - USDCAD
+  - USDCHF
+  - NZDUSD
+  timeframes:
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  max_hold: 24h
+params:
+  sl_atr: 1.5
+  tp_atr: 2.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+open:
+  long:
+    trigger: high > high[1] and low < low[1] and close > open
+    order:
+      type: market
+  short:
+    trigger: high > high[1] and low < low[1] and close < open
+    order:
+      type: market
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    atr: $tp_atr
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+      min: 1.0
+      max: 2.5
+      step: 0.5
+    tp_atr:
+      role: exit
+      min: 1.5
+      max: 3.0
+      step: 0.5

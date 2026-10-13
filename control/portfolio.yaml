@@ -54,6 +54,10 @@ families:
   ichimoku_chikou_kijun_di: {enabled: false}   # harvested ichimoku-and-cloud-rules-gold-indices-with-costs#4 2026-10-13
   rsi2_index_cfd_dip: {enabled: false}   # harvested index-daily-dip-buy-rules-after-costs#1 2026-10-13
   three_down_close_50sma: {enabled: false}   # harvested index-daily-dip-buy-rules-after-costs#2 2026-10-13
+  nr4_breakout: {enabled: false}   # harvested gold-fx-d1-short-term-patterns-exact-rules#2 2026-10-13
+  outside_day: {enabled: false}   # harvested gold-fx-d1-short-term-patterns-exact-rules#3 2026-10-13
+  three_day_pullback: {enabled: false}   # harvested gold-fx-d1-short-term-patterns-exact-rules#4 2026-10-13
+  fx_tsmom_d1: {enabled: false}   # harvested fx-majors-d1-h4-trend-rules-after-costs#1 2026-10-13
 
 # Example of later entries written by the Manager:
 #  london_breakout: {enabled: true, pin: [v3], prune: [v2, v5], note: "v3 best E after costs"}

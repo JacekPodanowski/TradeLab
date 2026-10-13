@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** running `gold-fx-d1-short-term-patterns-exact-rules` since 2026-10-13T00:16:58Z
+**Agent:** running `oil-xtiusd-trend-and-inventory-day-rules` since 2026-10-13T00:49:27Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -10,9 +10,9 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 |---|---|
 | `ichimoku-and-cloud-rules-gold-indices-with-costs` | result in research/inbox/free/ichimoku-and-cloud-rules-gold-indices-with-costs.md (2026-10-13) · 15 searches of about 10 |
 | `index-daily-dip-buy-rules-after-costs` | result in research/inbox/free/index-daily-dip-buy-rules-after-costs.md (2026-10-13) · 9 searches of about 10 |
-| `gold-fx-d1-short-term-patterns-exact-rules` | running |
-| `fx-majors-d1-h4-trend-rules-after-costs` | queued |
-| `oil-xtiusd-trend-and-inventory-day-rules` | queued |
+| `gold-fx-d1-short-term-patterns-exact-rules` | result in research/inbox/free/gold-fx-d1-short-term-patterns-exact-rules.md (2026-10-13) · 2 searches of about 10 |
+| `fx-majors-d1-h4-trend-rules-after-costs` | result in research/inbox/free/fx-majors-d1-h4-trend-rules-after-costs.md (2026-10-13) · 16 searches of about 10 |
+| `oil-xtiusd-trend-and-inventory-day-rules` | running |
 | `explore-20261012-1511` | result in research/inbox/free/explore-20261012-1511.md (2026-10-12) · 0 searches of about 15 |
 | `explore-20261012-1552` | failed (2 tries): give it a new id to run it again |
 | `explore-20261012-1752` | failed (2 tries): give it a new id to run it again |
@@ -25,6 +25,12 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-10-13 | `formations/fx_d1_momentum_signflip.yaml` | fx-majors-d1-h4-trend-rules-after-costs#2 | testing |
+| 2026-10-13 | `strategies/fx_tsmom_d1/v1.tsf.yaml` | fx-majors-d1-h4-trend-rules-after-costs#1 | testing |
+| 2026-10-13 | `strategies/three_day_pullback/v1.tsf.yaml` | gold-fx-d1-short-term-patterns-exact-rules#4 | testing |
+| 2026-10-13 | `strategies/outside_day/v1.tsf.yaml` | gold-fx-d1-short-term-patterns-exact-rules#3 | testing |
+| 2026-10-13 | `strategies/nr4_breakout/v1.tsf.yaml` | gold-fx-d1-short-term-patterns-exact-rules#2 | testing |
+| 2026-10-13 | `nr7_breakout` | gold-fx-d1-short-term-patterns-exact-rules#1 | duplicate: knowledge/failed.md names it: - **K-volatility-003 · Compression comes before ex |
 | 2026-10-13 | `strategies/three_down_close_50sma/v1.tsf.yaml` | index-daily-dip-buy-rules-after-costs#2 | testing |
 | 2026-10-13 | `strategies/rsi2_index_cfd_dip/v1.tsf.yaml` | index-daily-dip-buy-rules-after-costs#1 | testing |
 | 2026-10-13 | `strategies/ichimoku_chikou_kijun_di/v1.tsf.yaml` | ichimoku-and-cloud-rules-gold-indices-with-costs#4 | testing |
@@ -39,9 +45,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-12 | `ibs_reversion` | explore-20261012-1423#1 | archived: 3Y -0.04R/tr ±0.00 on 5897: loses now, the interval is below 0 |
 | 2026-10-12 | `ib_midpoint_reversal` |  | archived: rejected; 1,016 events; excess -0.03 R; as a trade -0.12R after costs on 1,241 |
 | 2026-10-12 | `gold_ny_open_drift` |  | archived: rejected; 2,580 events; excess +0.02 R; as a trade -0.27R after costs on 2,579 |
-| 2026-10-12 | `lw_vol_breakout` |  | archived: superseded by lw_vol_breakout_wide (the same claim on more data: rejected); 1,67 |
-| 2026-10-12 | `pre_holiday_friday_up` |  | archived: superseded by pre_holiday_friday_up_wide (the same claim on more data: rejected) |
-| 2026-10-12 | `payday_midmonth_up` |  | archived: rejected; 336 events; excess -0.05 R; as a trade -0.22R after costs on 336 |
-| 2026-10-12 | `stc_cycle_reversal` | explore-20261012-1233#3 | archived: 3Y -0.007R/tr on 2643 (not above +0.02: no edge now), 10Y -470.0R (-0.06R/tr) on |
-| 2026-10-12 | `dual_thrust` | explore-20261012-1233#2 | archived: 3Y -0.05R/tr ±0.03 on 6618: loses now, the interval is below 0 |
-| 2026-10-12 | `strategies/keltner_breakout/v1.tsf.yaml` | explore-20261012-1233#1 | testing |

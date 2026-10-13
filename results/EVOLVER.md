@@ -3,7 +3,7 @@
 Written by the research worker after each evolver step (T-43), from data/evolver/ (docs/EVOLUTION.md). The chains themselves, round by round: results/EVOLUTIONS.md.
 
 - **waits:** no
-- **climbing:** C-0205 keltner_breakout@v3, stage variants, e0, round 1, since 2026-10-13T00:35, 110 backtests (7 from backfill cells), 97 queued
+- **climbing:** nothing
 
 ## Last search per family
 
@@ -41,7 +41,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 | index_orb | index_orb@v2 · costs_v3 · climb2 | 2026-10-11T19:23 | nothing | 0.00 | 12 | 0 | no evolution: no step better on train, at full and half steps |
 | index_trend_hold | index_trend_hold@v1 · costs_v3 · climb2 | 2026-10-12T03:05 | nothing | 0.04 | 101 | 1 | no evolution: no step better on train, at full and half steps |
 | intraday_momentum | intraday_momentum@v1 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T14:05 | refused | 0.13 | 40 | 0 | no finding: best entry_time 15:30→15:00: p 0.0231 > level 0.000113 (LORD++ test 18, 0 earlier discoveries) (18 tried in the family) |
-| keltner_breakout | keltner_breakout@v1 · costs_v3 · climb2 | 2026-10-12T13:08 | nothing | 0.04 | 257 | 7 | no evolution: no step better on train, at full and half steps |
+| keltner_breakout | keltner_breakout@v3 · costs_v3 · climb2 | 2026-10-13T00:37 | nothing | 0.03 | 237 | 7 | no evolution: no step better on train, at full and half steps |
 | london_breakout | london_breakout@v1 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T14:21 | refused | 0.25 | 84 | 0 | no finding: best +trend_h1_l: d +0.03R < 0.10 p=0.0758 (36 tried in the family) |
 | london_breakout>EURUSD | london_breakout@v1>EURUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T17:58 | refused | 0.11 | 28 | 0 | no finding: best +trend_h1_l: d +0.04R < 0.10 p=0.17 (54 tried in the family) |
 | london_breakout>GBPUSD | london_breakout@v1>GBPUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T17:51 | refused | 0.10 | 28 | 0 | no finding: best +trend_h1_l: d +0.07R < 0.10 p=0.0471 (45 tried in the family) |
@@ -97,7 +97,6 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 
 ## Last 30 events
 
-- 2026-10-12T03:05 REFUSED index_trend_hold variant=index_trend_hold@v1 search=C-0190: no evolution: no step better on train, at full and half steps
 - 2026-10-12T11:30 SEARCH ger40_late_lunch_long variant=ger40_late_lunch_long@v1 search=C-0191: climb (10Y +29.0R on 808): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
 - 2026-10-12T11:31 REFUSED ger40_late_lunch_long variant=ger40_late_lunch_long@v1 search=C-0191: no evolution: no step better on train, at full and half steps
 - 2026-10-12T11:31 SEARCH ger40_four_ema_long variant=ger40_four_ema_long@v1 search=C-0192: climb (10Y +0.4R on 2910): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
@@ -127,3 +126,4 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 - 2026-10-13T00:34 SEARCH ichimoku_dax_kumo variant=ichimoku_dax_kumo@v1 search=C-0204: climb (3Y +4.9R on 124, 5Y +0.3R on 234): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
 - 2026-10-13T00:35 REFUSED ichimoku_dax_kumo variant=ichimoku_dax_kumo@v1 search=C-0204: no evolution: no step better on train, at full and half steps
 - 2026-10-13T00:35 SEARCH keltner_breakout variant=keltner_breakout@v3 search=C-0205: climb (10Y +257.2R on 5209): train 2016-04-01..2023-04-01, check ..2026-04-01, 10 tracks
+- 2026-10-13T00:37 REFUSED keltner_breakout variant=keltner_breakout@v3 search=C-0205: no evolution: no step better on train, at full and half steps

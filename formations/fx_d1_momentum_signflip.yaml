@@ -1,0 +1,54 @@
+# Harvested from fx-majors-d1-h4-trend-rules-after-costs#2 by the free research agents (2026-10-13); imported untested (T-64).
+formation: '1'
+id: fx_d1_momentum_signflip
+name: FX daily time-series momentum sign-flip continues
+kind: continuation
+source:
+  type: paper
+  ref: 'QuantInsti EPAT, Trend-Following Strategies in Major Currency Markets: A Walk-Forward Validation Study (Max Di Franco,
+    2026)'
+  link: https://www.quantinsti.com/articles/trend-following-strategies-major-currency-markets-epat-project/
+  summary: 'Time-series momentum: the sign of the past lookback return (here the 252-day cumulative return) predicts the next
+    move. Over 23 walk-forward folds (2003-2025) after swap and transaction costs only USDJPY (Sharpe 0.78) and EURUSD (0.54)
+    TSM cleared a 0.5 tradeability bar; overall OOS Sharpe 0.14.
+
+    '
+  harvest: fx-majors-d1-h4-trend-rules-after-costs#2
+description: 'The daily time-series momentum flips sign: close crosses above its level N daily bars ago (long) or below it
+  (short). Claim: price keeps moving in the new sign''s direction over the following H4 bars.
+
+  '
+market:
+  symbols:
+  - EURUSD
+  - USDJPY
+  timeframes:
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+params:
+  lookback: 252
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  mom:
+    fn: roc
+    length: $lookback
+    tf: D1
+detect:
+  long: cross_above(mom, 0)
+  short: cross_below(mom, 0)
+claim:
+  horizon_bars: 30
+  direction: with
+  move_atr: 2.0
+status: testing
