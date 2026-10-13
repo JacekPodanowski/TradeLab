@@ -10,23 +10,6 @@ The Manager (TradeLab's AI) writes ideas here for making TradeLab better: automa
 
 ## Open: waiting for your decision (newest first)
 
-<!-- Template (copy, fill in, newest on top). Ids are sequential: I-001, I-002, …
-
-### I-000 · 2026-10-05 · BIG · PROPOSED
-
-**Problem:** what the Manager keeps doing by hand, or what's missing (1–2 lines, with evidence: how often, tokens/time spent)
-
-**Proposal:** what to build (~5 lines)
-
-**Benefit:** what gets faster, cheaper or better
-
-**Effort:** S / M / L · **Risk:** low / medium / high · **Touches:** paths or layers
-
-**Po ludzku (PL):** one short paragraph in plain Polish for the owner, no jargon (explain or avoid every technical word): **Co jest nie tak:** … **Co proponuję:** … **Co grozi, jeśli nic nie zrobimy:** … **Co może pójść źle przy zmianie:** … **Co zyskujemy:** …
-
-**Your decision:** PROPOSED
--->
-
 ### I-025 · 2026-10-12 · BIG · PROPOSED
 
 **Problem:** the For you question "keep IC Markets, or move to Pepperstone EU?" rests on published spreads (research/owner/pepperstone-vs-ic-markets.md: averages against minimums, undated pages). The spread logger is built (T-136, `tradelab spreads log`) but has no place to run 24/7: a new Lab service is a change to how the system runs.
@@ -41,7 +24,7 @@ The Manager (TradeLab's AI) writes ideas here for making TradeLab better: automa
 
 **Your decision:** PROPOSED
 
-### I-024 · 2026-10-12 · BIG · APPROVED (parts 1–4) · PROPOSED (part 5)
+### I-024 · 2026-10-12 · BIG · APPROVED (parts 1–5; part 5 → T-144)
 
 **Problem:** the climb and the switch accept a change only when it wins on both total R and R a trade, so a quality filter (fewer, better trades) and a widening (more trades, slightly thinner) are both blocked, and the switch has no margin for luck (supertrend v5/v6, gold Donchian v2: 2026-10-11).
 
@@ -53,7 +36,7 @@ The Manager (TradeLab's AI) writes ideas here for making TradeLab better: automa
 
 **Po ludzku (PL):** **Co jest nie tak:** dziś nowa wersja strategii wygrywa tylko, gdy ma i większy zysk łączny, i większy zysk na transakcję, więc dobre filtry (mniej, ale lepszych transakcji) i rozszerzenia na nowe rynki przepadają, a zamiana wersji może nastąpić przez czysty przypadek. **Co proponuję:** jedna miara „zysk przy równym ryzyku wahań”, do niej dopasowana wielkość pozycji każdej strategii (czystsza strategia dostaje więcej, maks. 3×), ewolucja może dodawać rynki, a później sama wymyślać filtry i wyjścia. **Co grozi, jeśli nic nie zrobimy:** ewolucja dalej odrzuca dobre zmiany, a strategie handlują na zbyt małej liczbie rynków. **Co może pójść źle przy zmianie:** większa swoboda wyszukiwania to większe ryzyko dopasowania do szumu; chroni test na losowych cenach (tryb „cień” pominięty na polecenie właściciela, 2026-10-12). **Co zyskujemy:** więcej zysku z tego samego ryzyka i więcej transakcji z tych samych pomysłów.
 
-**Your decision:** parts 1–4 APPROVED (owner, 2026-10-12: option B, "choose the best for research and the best for results"); part 5 PROPOSED
+**Your decision:** parts 1–4 APPROVED (owner, 2026-10-12: option B, "choose the best for research and the best for results"); part 5 APPROVED (owner, 2026-10-13: "do it as an approved task") → T-144
 
 ### I-023 · 2026-10-11 · BIG · DONE (APPROVED 2026-10-12, built as T-128)
 

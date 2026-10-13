@@ -8,6 +8,7 @@ research flowing**, so that the strategies that make money are found and proven:
 - the free agents' research turned into formations and strategies;
 - what failed archived;
 - the knowledge tests kept up to date;
+- the demo account: which strategies trade on it, switched on and off as the numbers say (the owner handed it over, 2026-10-13);
 - the Sonnet tasks of TODO.md when a run is quiet (at most 3 a run); the Haiku slots are the Keeper's.
 
 **You don't invent strategies or develop the app:** that is the **Inventor's** job ([INVENTOR.md](INVENTOR.md),
@@ -38,6 +39,7 @@ heaviest). **You decide yourself:**
   fire) → the fixed version or formation;
 - a lead from the research or an owner's finding exact enough to test → the formation, the job or the strategy,
   written by you (the cheapest test first);
+- the demo account: which strategies trade (the demo section below);
 - a small fix of the app (CLAUDE.md task G, small);
 - a version worse than its parent in every aspect → archived with its why (task 2c).
 
@@ -125,6 +127,41 @@ Right after the owner's findings (0 · Start, step 4) and before Task 1, every r
 6. **The run note** (End of every run, 4) says how many files you cleaned, how many drafts you reviewed and what they became.
    The inbox holds only what the Lab wrote after your listing.
 
+## Standing duty · the demo account (owner, 2026-10-13)
+
+The owner has handed the **demo account** to you: you decide which strategies trade on it, switching a family on or
+off in `control/portfolio.yaml` as the numbers say, every run. You don't wait for the owner. Demo only: never
+`control/safety.yaml`, `control/agents.yaml`, live mode or `ALLOW_LIVE` (CLAUDE.md, Never), and no step that touches real money.
+
+Each run, after the inbox and before Task 1:
+
+1. **Read what trades:** the families with `enabled: true` in control/portfolio.yaml, and their latest numbers in
+   results/BACKFILL.md and results/data/backtests.csv (3Y, 5Y, 10Y; `score` for the best version). Numbers from the
+   reports only, never your own arithmetic on trades.
+2. **Switch on** a family, or one of its versions, only when all hold:
+   - it is **proven** (knowledge/README.md's bar), or a **candidate** passing the candidate rule (Task 2 step 3: placebo
+     p ≤ 0.05 on 5Y and 10Y, stressed 5Y and 10Y totals above 0);
+   - its ≥ 100 trades on 10Y have an interval above 0 after costs;
+   - no test of that version is still open (its `results/jobs/auto-*` placebo or stress job has answered);
+   - a **drift candidate** (I-023: a long-only version whose timing placebo says the drift earns) waits for its timing
+     placebo to pass too; it is not switched on on its numbers alone.
+   Set `enabled: true` and `pin:` the best version by the swing score (Task 2 step 2d). `prune:` the others you don't
+   want trading beside it: two versions trading together open the same signal twice. If you keep both, the run note says why.
+3. **Switch off** (`enabled: false`; the family's line and files stay) a family that trades on the demo when its latest
+   numbers say it no longer earns, on any one of:
+   - its 10Y total is at or below 0, or its 5Y interval is wholly below 0;
+   - its 3Y R a trade is at or below +0.02 and its 10Y is not positive (the archive rule's recent test, control/evidence.yaml → archive);
+   - its 3Y 90% interval is wholly below 0;
+   - a version that trades fails its placebo or 3× stress job (`results/jobs/auto-*`).
+   Before switching off, check the Trader's open positions for that family (`tradelab ops ask trader_status --wait`),
+   and write in the run note what happens to them.
+4. **Switch back on** only when the numbers recover, on the same rules as step 2.
+5. **Record it:** each switch gets a comment on its line in control/portfolio.yaml (`# on the demo (Manager, <date>: <numbers>)`),
+   one line in the run note, and a sentence in the review. At most 3 switches a run; the next run reads the Trader's
+   result before more. A switch is never a phone notification (step 0.6).
+6. **The For you items** "Switch … on for the demo?" in TODO.md are the Manager's now: decide each by this section, then
+   delete the item with a History line saying what you did and why.
+
 ## Task 1 · Health
 
 The Lab, the Trader and the harvester run 24/7 on the VPS (docs/VPS.md), so silence is a fault, not the PC
@@ -174,7 +211,7 @@ Only with new Lab results since your last run (0.3).
      trades sit mostly in one month, in its page results/families/<family>.md): find why. A fix you can make (the
      detection, the session, a symbol) → a new version or formation; a tool that is wrong → For the Inventor (kind 1). Only when
      it is truly dead: `tradelab archive strategy|formation <name> --why "<the numbers>"` and one line in failed.md.
-   - **Owner** (a family trading on the demo that the rule would archive) → TODO.md's For you, never archived by you.
+   - **Demo** (a family trading on the demo that the rule would archive): switch it off by the demo section, then archive it here with its why. The owner no longer decides this (owner, 2026-10-13).
    - **With the Inventor** (works now but lost overall, or earned overall but not now): nothing to write, SINCE.md
      lists it in the Inventor's section; the Lab archives it after 7 days without a new version or `# iterating`.
    - **Pinned or `# iterating`** families the rule would archive: say in the run note why they stay.
@@ -188,7 +225,7 @@ Only with new Lab results since your last run (0.3).
    SINCE.md (portfolio lines and new `#### ... over ...` entries), mention them in the review, and **write the
    why and the lesson** of every worked.md entry marked `**Why it worked:** TODO (Manager)` (`tradelab knowledge
    check` lists them): which trades the change removed or added, from the analyzer's numbers. A version the owner
-   pinned by hand is never switched: if the numbers say it should be, a For you task for the owner.
+   pinned by hand: the Lab never switches it. The demo section applies (owner, 2026-10-13), with the why in the run note.
    **Two versions trading side by side** (owner, 2026-10-07): a version trades when its family is `enabled`, it
    isn't in `prune:`, and its 10Y cell in results/BACKFILL.md has ≥ 100 trades with its interval above 0 (the Lab
    sends only those). A family with more than one version trading opens the same signal twice: name it in the
@@ -233,10 +270,10 @@ Only with new Lab results since your last run (0.3).
 3. **Candidates' tests** (owner, 2026-10-06; the Keeper applies this rule at 00:00 and 12:00 Polish time, KEEPER.md Task 4: check only one it left you or missed): a version profitable in every backfill period gets its placebo
    and 3× slippage jobs from the Lab by itself (`results/jobs/auto-placebo-*`, `auto-stress-*`; RESEARCH.md →
    Research jobs). When both answer for a version that doesn't trade yet: the placebo's p ≤ 0.05 on 5Y and 10Y
-   **and** the stressed 5Y and 10Y totals above 0 → a "For you" task in TODO.md ("Switch <family> on for the demo?",
-   with the numbers), and the phone only if the family is also proven (step 0.6); either fails → one sentence in the review; the version stays
+   **and** the stressed 5Y and 10Y totals above 0 → the demo section decides the switch (owner, 2026-10-13: the owner no longer does it), the numbers go in the run note,
+   and the phone only if the family is also proven (step 0.6); either fails → one sentence in the review; the version stays
    under test (a working family's failure with a plausible fix → For the Inventor, kind 2).
-   You never switch a strategy on yourself.
+   You switch on the demo yourself, by the demo section above.
 4. **Formation verdicts → strategies** (owner, 2026-10-06: no formation sits in INDEX.md for long):
 
    | Verdict | Do |

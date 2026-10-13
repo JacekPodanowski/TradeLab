@@ -48,6 +48,8 @@ an hour; never the Trader with positions), `research_sleep for=… reason=…` o
 (disk filling). A cause you can't see, or a fix bigger than small → PLAN.md → For the Manager (one line) and, when
 it needs the owner's PC (`ssh vps1`, a rebuild), a **PC only** task in a Haiku slot.
 
+**Free research that times out** (owner, 2026-10-13): when the free agents' topics time out ("timed out" or "free limit" in the harvester's log, `ops ask logs service=harvester lines=200`), or a topic in results/HARVESTER.md has been running for over 2 hours with no answer, **restart the harvester container**: `tradelab ops ask restart service=harvester --wait` (one restart an hour at most; nothing else is restarted for this). Write the restart and the log lines that showed the timeouts in the run note. At the next run, check the log: topics finishing again → done; still timing out after the restart → one line in PLAN.md → For the Manager (the choice of the free model is the owner's). Never open the WebHarvester's folder: it stays a black box (CLAUDE.md, B); the container restart is the only step.
+
 **The phone (owner, 2026-10-12): the Keeper sends no notification at all, except when the VPS is down or other
 urgent VPS action is needed**: the Lab or the Trader unreachable (no `results/VPS.md` update for over an hour, or
 `doctor` failing on the Lab's services) and this run's fix did not bring it back; or a VPS problem that needs the
