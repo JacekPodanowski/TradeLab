@@ -43,7 +43,8 @@ results/
 ├── LAB.md                lab-sync: the code each Lab worker runs, git switches, CPU (GITHUB.md §5)
 ├── SINCE.md              lab-sync, every few minutes (research/since.py): per agent (Manager, Inventor) what changed since its last
 │                         `manager:` / `inventor:` commit (PLAN.md → Last runs as the fallback), the decisions left for it, one card
-│                         per inbox file; ≤ 80 lines, each names the report to open; a source not built yet says so (T-70)
+│                         per inbox file; ≤ 80 lines, each names the report to open; a source not built yet says so (T-70); the Inventor's
+│                         decisions flag a version whose backfill equals its parent's to the cent (the change didn't bite)
 ├── DATA.md               the research worker, weekly: suspect M1 bars per symbol (broken, wick spikes, jumps)
 ├── BASELINES.md          the research worker, weekly (research/baselines.py; PLAN.md direction 9): per active symbol, buy and
 │                         hold and two long-only trend rules (above the 200-day average; up over 12 months) on 3Y/5Y/10Y after

@@ -1,0 +1,120 @@
+tsf: '1.2'
+meta:
+  id: golden_master
+  version: 6
+  name: Golden Master v4 with the H4 Supertrend agreeing
+  author: inventor
+  created: '2026-10-13'
+  scope:
+    type: general
+  description: >
+    [GENERAL] Works on: XAUUSD H1. Long only. v4 (MACD crossing up below zero in an EMA 200 uptrend, stop the 4-bar low,
+    3R, break-even at 1.5R) and one change: the H4 Supertrend must point up at the entry.
+  tags:
+  - trend
+  - pullback
+  - momentum
+  - invented
+  lineage:
+    parent: golden_master@v4
+    origin: lab
+    changes:
+    - path: open.long.trigger
+      from: v4's trigger
+      to: v4's trigger and st.dir@H4 == 1
+    evidence:
+      why: >
+        The proven kind of change, tried on the next strategy (Inventor, 2026-10-13; knowledge/worked.md, supertrend v2
+        over v1: a trend signal on a low timeframe gets better when the next timeframe up agrees). golden_master buys an
+        H1 MACD pullback above the EMA 200; v2 asked the H4 EMA 200 (a level: higher on 5Y and 10Y, lower on 3Y), not the
+        H4 direction. When the H4 Supertrend points down the H1 pullback is often the first leg of an H4 correction, and
+        those trades hit the 4-bar-low stop. Proves: swing score above v4 on 3Y and 5Y with a 10Y paired gain; kills: lower
+        (the H4 filter cuts the earning pullbacks that start H4 legs, as every entry filter did on supertrend).
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - H1
+  context_timeframes:
+  - H4
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 72h
+params:
+  ema_len: 200
+  stop_bars: 4
+  rr: 3.0
+  be_at_r: 1.5
+indicators:
+  ema200:
+    fn: ema
+    length: $ema_len
+  macd:
+    fn: macd
+    fast: 12
+    slow: 26
+    signal: 9
+  sllow:
+    fn: lowest
+    length: $stop_bars
+  st:
+    fn: supertrend
+    length: 10
+    mult: 3.0
+    tfs:
+    - H1
+    - H4
+filters: []
+open:
+  long:
+    trigger: >
+      close > ema200 and cross_above(macd.line, macd.signal) and macd.line < 0 and macd.hist > macd.hist[1] and st.dir@H4
+      == 1
+    order:
+      type: market
+  max_per_day: 5
+  one_position: true
+close:
+  stop_loss:
+    price: sllow
+  take_profit:
+    r: $rr
+  break_even:
+    at_r: $be_at_r
+evolution:
+  tune:
+    ema_len:
+      role: filter
+      min: 150
+      max: 250
+      step: 25
+    stop_bars:
+      role: stop
+      choices:
+      - 3
+      - 4
+      - 5
+      - 6
+    rr:
+      role: target
+      min: 2.0
+      max: 4.0
+      step: 0.5
+    be_at_r:
+      role: exit
+      min: 1.0
+      max: 2.0
+      step: 0.25
+risk:
+  size: default

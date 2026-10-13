@@ -1,0 +1,10 @@
+# Inventor, 2026-10-13: golden_master@v4 (XAUUSD H1, a MACD pullback below zero in an EMA 200 uptrend, break-even at 1.5R)
+# is positive in every period but long only in a decade of rising gold, and its 10Y interval touches 0. Does the pullback
+# rule work where the trend is not gold's? Long-only markets that trended up over the decade (XAGUSD, NAS100, US500, GER40)
+# and the same rule on H4. A new family only where 5Y and 10Y show an interval above 0 on >= 100 trades.
+job: backtest
+question: "Does golden_master@v4 earn on XAGUSD, NAS100, US500, GER40 H1, and on XAUUSD H4?"
+strategies: [golden_master@v4]
+symbols: [XAGUSD, NAS100, US500, GER40, XAUUSD]
+timeframes: [H1, H4]
+periods: [3Y, 5Y, 10Y]

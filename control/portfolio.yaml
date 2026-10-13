@@ -48,6 +48,8 @@ families:
   apex_180d_breakout: {enabled: false}   # harvested sol-eth-h4-d1-rules-with-fees#1 2026-10-12
   h_turnaround_tuesday: {enabled: false}   # harvested explore-20261012-1215#1 2026-10-12
   keltner_breakout: {enabled: false}   # harvested explore-20261012-1233#1 2026-10-12
+  jp225_orb: {enabled: false}   # under test (Inventor 2026-10-13): index_orb's rule at the Tokyo cash open (direction 5)
+  london_open_orb: {enabled: false}   # under test (Inventor 2026-10-13): index_orb's rule at the London open, UK100 EURUSD GBPUSD (direction 5)
   lw_vol_breakout_f: {enabled: false}   # from formation lw_vol_breakout 2026-10-12
 
 # Example of later entries written by the Manager:

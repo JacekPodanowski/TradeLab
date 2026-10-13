@@ -1,0 +1,10 @@
+# Inventor, 2026-10-13: where does ger40_h1_dual_ma_long_trend@v1's edge sit in its bracket? v2 (the bracket in daily ATR)
+# lost on 10Y and v3 (out at 10:00) lost everywhere: the 185-point target and the full next day matter. A sweep of the
+# target (the stop stays 67) reads whether the edge is a few points of overnight lift (a small target as good) or a
+# trend day (a larger target better): it decides the next version. Read on 5Y and 10Y only; every value is a ledger trial.
+job: sweep
+question: "On GER40 H1, does ger40_h1_dual_ma_long_trend@v1 earn more with a 120, 185, 260 or 400-point target?"
+strategies: [ger40_h1_dual_ma_long_trend@v1]
+symbols: [GER40]
+periods: [5Y, 10Y]
+params: {tp_points: [120, 185, 260, 400]}

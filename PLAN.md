@@ -33,6 +33,10 @@ Every improvement that worked is in knowledge/worked.md → Improvements that wo
 
 ## Last runs
 
+- Inventor (Opus 5.5) · 2026-10-13 00:50 UTC · Lab queue empty · **the significant step: 8 strategies and 3 jobs to the Lab, and a
+  tool (task G; directions 1, 5)**: SINCE.md flags a version with its parent's trades to the cent; golden_master v6, keltner v2/v3,
+  index_orb v4, ger40 dual-MA v4/v5, jp225_orb and london_open_orb v1 (direction 5); jobs supertrend and golden_master new markets,
+  the ger40 target sweep. Read: us_close_trend_long, golden_master v5, ger40 v2/v3 lost; ger40's rule is GER40-only.
 - Manager (Sonnet 5.5) · 2026-10-13 00:30 UTC · Lab ok (doctor's 6 fails are lag or known: Trader TRADING, heartbeat 6 s, 2 positions, BROKER_LOST last 10-12 03:03; harvester: free model timing out, 5 restarts) · cleared the inbox (15 files; most imported drafts already archived by the Lab; **ichimoku_silver_h1** (10Y +0.17R ±0.17 on 141, 5Y +0.27, 3Y +0.37 on 48) and **h_turnaround_tuesday** (10Y +0.07R on 350, interval above 0) survive and wait for placebo/stress), archived 2 untestable drafts, why written for supertrend v7, 5 new topics, T-135 closed (22 of 1,806 cells lack a score, all with 0-1 trades). The 28-survivor placebo/stress read was not done in full.
 - Keeper (Haiku 5.5) · 2026-10-12 22:23 UTC · Lab ok (doctor 17 of 20 pass; its 3 fails: cron and Trader were lag, both checked by ops answers at 22:15 UTC, OK; the harvester: 3 explore topics timed out on its free model, retrying) · T-139 and T-117 done (History); the Keeper's hours in KEEPER.md, README and AI_TEAM.md set to 00:00 and 12:00 Polish (control/agents.yaml); digest and run note in the journal; the Manager gets the rest (For the Manager).
 - Developer (Opus 5.5) · 2026-10-12 13:50 UTC · Direction 9 part 1, the long-term baselines: done · research/baselines.py in the
@@ -44,12 +48,6 @@ Every improvement that worked is in knowledge/worked.md → Improvements that wo
   bracket), v3 (out at 10:00), jobs other-indices and timeframes; us_close_trend_long v1 (the rule at the US close);
   supertrend v7 (break-even 2R), golden_master v5 (trail from 2R); validate's W_PRICE_CONSTANT (a stop at a fixed price
   level: ger40_four_ema_long v1's +0.00R), the intake refuses it; ger40_four_ema_long v2 (the 350-point stop).
-- Developer (Opus 5.5) · 2026-10-12 11:49 UTC · Log Pepperstone EU and IC Markets spreads for two weeks (T-136): done (the code) · 10 tests on the fake cTrader server (both brokers, read only, own token pair, a broker down, swaps, New York hours across the clock change), 230 reached tests passed · the VPS service is IDEAS I-025 PROPOSED; T-137 (start it) and T-138 (the answer) in Later. The meta-label line below is dead (job metalabel-winners: no help on either winner): the Inventor's to remove.
-- Manager (Sonnet 5.5) · 2026-10-12 11:30 UTC · Lab ok (doctor's 4 fails are lag: Trader TRADING, heartbeat 7 s, positions 0; BROKER_LOST last 10-11 19:31) · cleared the inbox (18 files, drafts checked, most already archived by the Lab), ger40_h1_dual_ma_long_trend@v1 survived all tests -> For you, 5 new topics; 3 invalid drafts (never fire: sr_levels misuse) dropped, not rewritten.
-- Manager (Sonnet 5.5) · 2026-10-12 00:15 UTC · Lab ok (restarts are planned code exits; lab commit 22:54, Trader healthy) · cleared the inbox (13 files, all drafts checked: 8 already archived by the Lab, bb_rsi/gold_pullback/nas100_macd under test), archived 3 untestable seasonal calendar longs, 5 new topics; **xauusd_h4_donchian@v5 passes placebo + stress: For you task**; no tools run (venv install stalled), so knowledge check and doctor not run.
-- Inventor (Opus 5.5) · 2026-10-11 21:30 UTC · Lab queue empty · **the significant step: a tool that was wrong, fixed (direction 1,
-  CLAUDE.md task G)**: `close:` keys the engine never read (`breakeven`, `exit`, `target`) ran 12 strategies without their exits; validate
-  refuses them, the intake renames them; 6 versions test the rules as written; IDEAS I-023 (the timing placebo for "proven").
 
 ## For the Inventor
 
@@ -72,6 +70,8 @@ Handoffs from the Inventor (a Manager task it saw undone), at most 3 lines each;
 The toughest builds, marked by the Inventor (INVENTOR.md task 4), toughest and most valuable first; one line each
 pointing to its task, with why it matters. The Developer (DEVELOPER.md) takes the top one that isn't blocked.
 - (Developer) **Direction 8 part 4:** the discovery scan on every symbol the Formationer uses, each scan counted.
+- **Direction 9 part 2:** one comparison page (results/): each long-only drift strategy against holding its symbol
+  (results/data/baselines.csv), each day-trading one against its random entries: decides how the gold candidates count.
 
 ## Inventions
 
@@ -79,18 +79,19 @@ The Inventor's current work (INVENTOR.md, tasks 2 and 3): each idea with its hyp
 what would prove or kill it, then `· <date>: <what was done, what's left>`; a strategy that works in every period is
 marked `works:`. A family still being worked on has `# iterating: <why>` on its control/portfolio.yaml line.
 
-1. **works: supertrend_ema200_trend.** v4 (3-ATR stop) trades. v3 (held to the H4 flip), v5 (D1 Supertrend: 10Y +148.9R)
+1. **works: supertrend_ema200_trend.** v7 (v4's 3-ATR stop, break-even 2R) trades. v3 (held to the H4 flip), v5 (D1 Supertrend: 10Y +148.9R)
    and v6 (EMA 200 slope: +187.0R vs v4 +223.3R) lost. **Lesson: no entry filter helps; every flip in the trend earns.**
-   · 2026-10-12: **v7** = v4 + break-even at 2R (the trades that run +2R and ride back to -1R before the flip).
+   · 2026-10-12: **v7** = v4 + break-even at 2R: switched by the Lab (10Y +224.7R vs +223.3R: a tiny gain, same trades).
+   · 2026-10-13: job **supertrend-v7-new-markets** (8 markets, H1/H4): the 2026-10-07 copies carried the 5-ATR stop.
 2. **works: index_orb.** v2 (skips opening bars under 0.08 daily ATR) trades; cost-fragile (break-even ~2-3 points).
    No filter can raise its total (every tested filter cut earning trades): change exits and stops. v3 (stop 0.1 ATR
    beyond the bar) dead: 10Y +238.1R vs +259.9R, the wider stop costs more than the sweeps. Next (one per version): a
-   later, calmer entry; the premarket trend.
-7. **works (by the letter): xauusd_h4_donchian** (harvested; long gold above the EMA 200 on an H4 break of the 20-bar
-   high, 2 ATR stop, 2R). v2 (D1 Supertrend, 10Y +26.7R) and v3 (trend exit, +33.6R) both below v1 (+40.7R): v1's
-   entry and 2R are right. donchian-new-markets: no market above 0 on 5Y and 10Y (USDJPY 5Y +0.20 ±0.19, 10Y touches
-   0): no new family. v4 wrote `breakeven:` (never read): v1's trades to the cent. **Timing placebo: the 10Y edge is the
-   drift above the EMA 200 (p 0.14), not the breakout.** · 2026-10-11: **v5** = v1 + `break_even` at 1R, v4 done right.
+   later, calmer entry; the premarket trend. · 2026-10-13: **v4** = v2 + break-even at 3R (a day that reverses from 3R
+   gives back 4R; kill: lower score, the big days retest the open).
+7. **candidate, the drift: xauusd_h4_donchian** (harvested; long gold above the EMA 200 on an H4 20-bar high, 2 ATR
+   stop, 2R). v2 (D1 Supertrend), v3 (trend exit) below v1; no new market (donchian-new-markets). **Timing placebo: the
+   10Y edge is the drift above the EMA 200 (p 0.14), not the breakout.** v5 (break-even 1R) above v1 on 3Y (score 3.68
+   vs 3.34) and 10Y (2.05 vs 1.69), below on 5Y (2.58 vs 2.71): no switch. Its home is direction 9.
 6. **Levels** (2026-10-06): v1 levels and breaks of structure beat random bars nowhere; left: the lifecycle (direction 3).
 8. **The archive watch:** families that earn on 3Y and lost over 10Y (gold and NAS100 trends 2023-26): left to the rule.
 9. **works (all four periods positive): golden_master** (harvested 2026-10-10; XAUUSD H1 MACD-below-zero pullback above
@@ -99,16 +100,11 @@ marked `works:`. A family still being worked on has `# iterating: <why>` on its 
    placebo weak (p 0.06/0.09), timing strong (p 0.002/0.001): the entries are good, the exits waste them. v1-v3 never ran
    the source's break-even (`breakeven:`). · 2026-10-11: **v4** = v1 + `break_even` at 1.5R (the source's rule). · 2026-10-12:
    v4 scores above v1 on 3Y (2.42 vs 2.10), 5Y (2.01 vs 1.86), 10Y (0.80 vs 0.78): the break-even was the waste; **v5** = v4 +
-   a 2-ATR trail from 2R (the next waste: 2-2.9R runs back to entry).
-10. **promising: crypto_donchian_trend** (harvested; BTCUSD, ETHUSD H4 on the D1 20-day breakout, out at the channel's
-   middle): 10Y +0.62 ±0.46 on 119, under 100 trades on 3Y and 5Y; timing placebo strong (anytime -0.16R on 10Y). **v1
-   never ran its mid exit** (`exit:`): it held to a 4 ATR stop or 30 days. New markets: +0.20 ±0.26 on 317, none alone.
-   · 2026-10-11: **v2** = v1 + the paper's exit below the channel middle; **v3** = v1 with a 10-day channel (the trades).
-   · 2026-10-12: v2 10Y +0.54 ±0.39 on 126 (score 2.20 vs 2.14, 5Y lower), still < 100 trades on 3Y/5Y; v3 (10-day) worse
-   everywhere (10Y +0.18 on 174): the 20-day channel is right; two coins can't reach 100 trades: waits for a wider idea.
-11. **The source's rules as written** (2026-10-11): bb_rsi_mean_reversion_h4 v2 (its 150-pip target; v1 10Y +0.00R on
-   1,302 had none) and rsi_trend_pullback v2 (its RSI < 40 exit; v1 10Y -0.03R on 4,713). Kill: still ~0 over 10Y.
-
+   a 2-ATR trail from 2R. · 2026-10-13: v5 below v4 everywhere (10Y score 0.34 vs 0.80): the trail cuts the 3R runs, v4's
+   exits stay. **v6** = v4 + the H4 Supertrend agreeing (the proven kind); job **golden-master-new-markets** (XAGUSD, NAS100,
+   US500, GER40 H1; XAUUSD H4).
+10. **promising: crypto_donchian_trend** (harvested; BTCUSD, ETHUSD H4, the D1 20-day breakout): v2 (the paper's mid exit)
+   10Y +0.54 ±0.39 on 126, < 100 trades on 3Y/5Y; v3 (10-day) worse. Two coins can't reach 100: waits for a wider idea.
 12. **works: ger40_h1_dual_ma_long_trend** (proven 2026-10-12, above). **Mechanism:** the trend at the cash close: the
    day's institutional flow is done, close imbalances and the next morning's buying lift a market already rising
    (Lou, Polk & Skouras 2019); its timing placebo (any day at 17:00: +0.01R) and the archived nas100_overnight_drift
@@ -117,16 +113,25 @@ marked `works:`. A family still being worked on has `# iterating: <why>` on its 
    **v2** the bracket in daily ATR (0.3 / 0.85; kill: well below v1 = one lucky size); **v3** out at 10:00 the next
    day (where it earns: overnight or the next session); jobs **ger40-dual-ma-other-indices** (v2 on UK100, US500,
    NAS100, JP225) and **ger40-dual-ma-timeframes** (v1 on M30, M15: the moment or the H1 span); **us_close_trend_long
-   v1** (the mechanism at the 16:00 New York close, US500 and NAS100, v2's bracket; kill: 10Y at or below 0).
+   v1** (the mechanism at the 16:00 New York close). · 2026-10-13: v2 10Y +0.08 (score 2.00 vs 2.76), v3 below on every
+   period: v1's bracket and the whole next day are right. Other indices fail (UK100 10Y -0.18, JP225 -0.09, US500 -0.04,
+   NAS100 +0.02), M30/M15 weaker (10Y +0.04/+0.07), us_close_trend_long dead (10Y -0.13 on 2,102): **GER40-only, H1**.
+   **v4** = v1 + the D1 Supertrend agreeing; **v5** = v1 held up to two days; job **ger40-dual-ma-target-sweep** (120-400).
 13. **ger40_four_ema_long** (harvested, with the Inventor): v1 ran with a stop at the price 350 (`price: $sl_points`),
    +0.00R on 2,910: broken, not failed. · 2026-10-12: validate warns W_PRICE_CONSTANT, the intake refuses it; **v2** =
-   the source's 350-point stop (kill: 10Y at or below 0).
+   the source's 350-point stop (kill: 10Y at or below 0). · 2026-10-13: v2 above 0 in every period but thin (10Y +0.008
+   ±0.008 on 2,910, 3Y +0.026): the 350-point stop is far from where trades end; next: an ATR stop.
+14. **keltner_breakout** (harvested 2026-10-12; long on a close above the upper Keltner band, out below its mid-line):
+   3Y +0.07 ±0.06 on 1,641, 10Y +0.03 ±0.03 on 4,926: many trades, a thin edge. · 2026-10-13: **v2** = v1 + the D1
+   Supertrend agreeing, **v3** = v1 with a 1.5-ATR stop (supertrend v4's lesson: the signal exit keeps the winners).
+15. **Other cash opens for index_orb's rule** (direction 5, 2026-10-13): **jp225_orb v1** (Tokyo 09:00: Nikkei futures
+   trade all night, a big overnight imbalance like NAS100's) and **london_open_orb v1** (08:00 London: UK100, EURUSD,
+   GBPUSD; the opening bar's own direction, not the Asian-range break that failed). Kill: 10Y at or below 0.
 
 ## Waiting for the Lab
 
 - The 9 new symbols' M1 history (US500, GER40, XAGUSD done; AUDUSD, USDCAD, ETHUSD, XRPUSD, SOLUSD, XMRUSD) →
   then the held backfill cells and the widened formations (`*_wide`) on every symbol, by themselves.
-- xauusd_us_to_asia_continuation (XAUUSD, XAGUSD H1) → the Formationer's verdict.
 - The evolver's climb (T-69, replaced the search 2026-10-09) → results/EVOLUTIONS.md, results/EVOLVER.md.
 
 ## Research plan
@@ -156,40 +161,26 @@ go on top; the owner's (`for: owner`) are saved in TODO.md → For you.
 7. **GitHub repos for the technical side** (owner, 2026-10-05): the 57-repo list in research/REPOS.md, scanned by
    the free agents (`repo-*` topics); open a repo only when its answer says `take`. Done when each is proven or dropped.
 
-8. **Formation discovery** (owner-approved 2026-10-09, IDEAS I-021, T-81). Scan the history for recurring shapes
-   nobody described, one part per run; each part's result is written under it here. The Formationer's rules apply
-   to every part.
-   - **Part 1, the scan** (done 2026-10-12, T-129): `formations/discover.py`, run by the knowledge lane per scan in
-     `control/discover.yaml` (NAS100 H1 first); every candidate a ledger trial (pool `formations`). First look: trend and
-     range shapes that tell **that** a big move may come more than **which way** (judge both sides).
-   - **Part 2, the candidates** (done 2026-10-12, T-130): the `shape` indicator and the filer: a candidate with ≥ 100
-     members becomes `formations/discovered/<id>.yaml` + `results/charts/<id>_shape.svg` (11 of 14 on NAS100 H1).
-     First verdict: disc_nas100_h1_252699_up06 needs_more_data (edge +0.15 R, q 0.008; its strategy 10Y +0.01R on 840).
-   - **Part 3, the test:** each candidate goes through the Formationer like any formation (the event study against
-     random bars, then the mini-backtest). A failed one is archived with one line in `knowledge/failed.md`; the
-     Manager keeps a passing one (AI_TEAM.md). Done: every candidate has a verdict.
-   - **Part 4, the rest:** the other symbols and timeframes, each scan counted; tests in
-     `tests/unit/test_formation_discover.py`; docs in docs/AI_TEAM.md (the Formationer's part 2) and
-     formations/README.md. Done: the scan covers every symbol the Formationer uses.
-   **Files:** src/tradelab/formations/discover.py, formations/discovered/, results/charts/, tests/unit/test_formation_discover.py.
-   **Docs:** docs/AI_TEAM.md, formations/README.md. Big: one part per run.
+8. **Formation discovery** (owner-approved 2026-10-09, IDEAS I-021, T-81): scan the history for recurring shapes nobody
+   described, one part per run, the Formationer's rules on each. **Part 1, the scan** (done 2026-10-12, T-129:
+   `formations/discover.py`, `control/discover.yaml`, every candidate a ledger trial). **Part 2, the candidates** (done
+   2026-10-12, T-130: the `shape` indicator; ≥ 100 members → `formations/discovered/<id>.yaml`; 11 of 14 on NAS100 H1;
+   disc_nas100_h1_252699_up06 needs_more_data, its strategy 10Y +0.01R on 840). **Part 3, the test:** every candidate
+   through the Formationer; done when each has a verdict. **Part 4, the rest:** every symbol the Formationer uses, each
+   scan counted (tests/unit/test_formation_discover.py; docs AI_TEAM.md, formations/README.md). Big: one part per run.
 
 9. **Long-term investing: its own research section** (owner, 2026-10-12): if holding gold long is among the best
-   investments of the decade, do it, don't discard it as "drift". Drift strategies (gold breakouts, buy-and-hold,
-   slow long-only trend rules) get their own track, compared with the day-trading ones on one yardstick (swing score
-   + worst drawdown, I-024). Parts: (1) baselines: buy-and-hold and simple long-only trend rules per symbol, 3Y/5Y/10Y
-   after swaps and costs, a table in results/ (**done 2026-10-12**: research/baselines.py, weekly → results/BASELINES.md,
-   results/data/baselines.csv: hold, `sma200`, `mom12`; total %, swing score, drawdown in days of swing, worst 12 months); (2) one comparison page: a drift strategy against holding its symbol,
-   a day-trading one against random entries; (3) risks: drift bets fail together when the trend turns, so size
-   them as one bet and test the years the trend fell; (4) the verdict for the owner: does a long-term book beat the
-   day-trading book per unit of swing, in what share to hold both. Not counted in the 10 proven (I-023) until
-   the owner says how the two books are scored.
+   investments of the decade, do it. Drift strategies (gold breakouts, buy-and-hold, slow long-only trend rules) get
+   their own track, on one yardstick with the day-trading ones (swing score + worst drawdown, I-024). Parts: (1)
+   baselines (**done 2026-10-12**: results/BASELINES.md: hold, `sma200`, `mom12` per symbol, 3Y/5Y/10Y after costs and
+   swaps); (2) one comparison page: a drift strategy against holding its symbol, a day-trading one against random
+   entries; (3) risks: drift bets fail together, size them as one bet, test the years the trend fell; (4) the verdict
+   for the owner: does a long-term book beat the day-trading one per unit of swing, in what share. Not counted in the
+   10 proven (I-023) until the owner says how the two books are scored.
 
 ## Next improvements (task G, the Inventor's)
 
 1. **The climb's first chains** (direction 6): do the MFE hints point where the steps went? (results/EVOLUTIONS.md)
-2. **A "the change didn't bite" flag** in results/SINCE.md: a new version whose backfill equals its parent's to the cent
-   (xauusd_h4_donchian v4) is a broken change, not a result; it would have caught the dead `close:` keys a day sooner.
 
 ## Knowledge rules and their tests
 
@@ -198,12 +189,12 @@ rule gets its test in the same run (CLAUDE.md, Rules of work 11).
 
 ## Done
 
+- 2026-10-13 · SINCE.md flags a version whose backfill equals its parent's to the cent (the change didn't bite).
+- 2026-10-13 · Dead: bb_rsi_mean_reversion_h4 v2 (10Y +0.01R on 1,319), rsi_trend_pullback v2 (10Y -0.03R), us_close_trend_long.
 - 2026-10-12 · Direction 9 part 1, the long-term baselines: results/BASELINES.md (hold and two long-only trend rules per
   symbol on 3Y/5Y/10Y after costs and swaps, on the swing score), weekly in the knowledge lane.
-- 2026-10-11 · `close:` keys the engine never read are refused by validate (E_SCHEMA) and renamed by the intake: 12
-  strategies had run without a break-even, an exit or a target they wrote.
-- 2026-10-12 · The meta-label filter (T-79): job metalabel-winners says no help on either winner; part 2 dropped.
-- 2026-10-10 · The random-moment placebo (audit A-32): `timing: true` in a placebo job; the auto placebo jobs carry it.
+- 2026-10-11 · validate refuses `close:` keys the engine never read; the intake renames them (12 strategies had run without).
+- 2026-10-12 · The meta-label filter (T-79): no help on either winner. 2026-10-10 · The timing placebo (A-32).
 - 2026-10-07 and older: supertrend v2 over v1; the proven rules don't carry to other markets; the backfill holds
   downloading symbols; the evolver's plateau score and CPCV; the Formationer fixed; the random-direction placebo.
 - 2026-10-05 · Cost stress for research jobs (audit A-25): `costs:` in a job file, never cheaper than the model.

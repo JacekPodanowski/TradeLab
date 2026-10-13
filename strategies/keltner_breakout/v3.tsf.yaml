@@ -1,0 +1,103 @@
+tsf: '1.2'
+meta:
+  id: keltner_breakout
+  version: 3
+  name: Keltner Channel Breakout with a 1.5-ATR stop
+  author: inventor
+  created: '2026-10-13'
+  scope:
+    type: general
+  description: >
+    [GENERAL] Works on: BTCUSD, XAUUSD, NAS100, XTIUSD, GER40 H1 and H4. Long only. v1 (a close above the upper Keltner
+    band, out below its mid-line) and one change: the stop 1.5 ATR instead of 2.5.
+  tags:
+  - trend
+  - breakout
+  - volatility
+  - invented
+  lineage:
+    parent: keltner_breakout@v1
+    origin: lab
+    changes:
+    - path: params.sl_atr
+      from: 2.5
+      to: 1.5
+    evidence:
+      why: >
+        The proven kind of change (Inventor, 2026-10-13; worked.md, supertrend v4 over v3: a 3-ATR stop instead of 5 cut
+        every failed flip's loss while the winners, exited by the signal, were unchanged). keltner_breakout exits its winners
+        by a signal too (a close below the channel mid-line); a failed breakout that falls back through the band usually
+        needs more than 1.5 ATR to reach the mid-line, so a tighter stop cuts the failures' loss, and since R is the stop
+        distance every winner counts for more R. Proves: swing score above v1 on 3Y and 5Y with a 10Y paired gain; kills:
+        lower (the winners dip 1.5 ATR before they run).
+  source: explore-20261012-1233#1
+market:
+  symbols:
+  - BTCUSD
+  - XAUUSD
+  - NAS100
+  - XTIUSD
+  - GER40
+  timeframes:
+  - H1
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: true
+  max_hold: 168h
+params:
+  kc_len: 20
+  kc_mult: 2.0
+  sl_atr: 1.5
+indicators:
+  kc:
+    fn: keltner
+    length: $kc_len
+    mult: $kc_mult
+  atr:
+    fn: atr
+    length: 14
+filters: []
+open:
+  long:
+    trigger: cross_above(close, kc.upper)
+    order:
+      type: market
+  max_per_day: 2
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit_when: cross_below(close, kc.mid)
+evolution:
+  tune:
+    kc_len:
+      role: entry
+      choices:
+      - 10
+      - 20
+      - 50
+    kc_mult:
+      role: entry
+      min: 1.5
+      max: 3.0
+      step: 0.5
+    sl_atr:
+      role: stop
+      min: 1.5
+      max: 4.0
+      step: 0.5
+risk:
+  size: default

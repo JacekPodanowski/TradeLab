@@ -1,0 +1,76 @@
+tsf: "1.2"
+
+meta:
+  id: london_open_orb
+  version: 1
+  name: London 5-Minute Opening Range Breakout (UK100, EURUSD, GBPUSD)
+  author: inventor
+  created: 2026-10-13
+  scope: {type: general}
+  description: >
+    [GENERAL] Works on: UK100, EURUSD, GBPUSD M5. index_orb's rule at the London open: after the first 5-minute bar
+    from 08:00 London, enter in its direction (bullish -> long, bearish -> short), stop beyond its other end, target
+    10R, otherwise out at 16:20 London. No trade when the bar is under 0.12 of the daily ATR (costs).
+  tags: [breakout, orb, momentum, fx, indices, invented]
+  lineage:
+    parent: null
+    origin: lab
+    changes: []
+    evidence:
+      why: >
+        PLAN.md direction 5 (Inventor, 2026-10-13): index_orb's proven idea (NAS100, 10Y +0.16R, placebo p 0.001) at
+        the open untried so far. Mechanism: 08:00 London is when the FTSE cash auction opens and the biggest FX desks
+        start; the orders that waited through the thin Asian night (corporate hedges, European asset managers, the
+        overnight news) are executed in the first minutes, and the first bar's direction shows the larger side. What is
+        different from the failures (knowledge/failed.md): london_breakout and london_breakout_au traded a break of the
+        Asian range (a level, placebo p 0.84); asian_range_london_breakout and the Judas swing were levels too. This one
+        trades the opening bar's own direction with a stop at its other end and a 10R or end-of-day exit, the shape that
+        works on NAS100. Costs: EURUSD ~1.3 pips round trip, GBPUSD ~1.7, UK100 ~3 points; the 0.12 daily-ATR minimum
+        makes the opening bar ~8 pips / ~12 points or more, costs under ~20% of 1R. Proves: 5Y and 10Y intervals above
+        0 and the direction placebo p ≤ 0.05; kills: 10Y at or below 0 (London's open carries no direction).
+      is: {n: 0, E: 0.0}
+
+market:
+  symbols: [UK100, EURUSD, GBPUSD]
+  timeframes: [M5]
+  context_timeframes: [D1]
+
+session:
+  timezone: Europe/London
+  days: [mon, tue, wed, thu, fri]
+  entry_windows: [["08:05", "08:15"]]
+  flatten: {at: "16:20", before_weekend: true}
+
+params:
+  rr: 10
+  range_minutes: 5
+  min_bar_atr: 0.05
+  min_range_atr: 0.12
+
+indicators:
+  atr:   {fn: atr, length: 14}
+  atr_d: {fn: atr, length: 14, tf: D1}
+  orb:   {fn: session_range, start: "08:00", minutes: $range_minutes}
+
+filters:
+  - {name: orb_now,   when: orb.just_completed}
+  - {name: bar_body,  when: abs(orb.close - orb.open) > $min_bar_atr * atr_d}
+  - {name: orb_range, when: orb.size >= $min_range_atr * atr_d}
+
+open:
+  long:  {trigger: "orb.close > orb.open", order: {type: market}}
+  short: {trigger: "orb.close < orb.open", order: {type: market}}
+  max_per_day: 1
+  one_position: true
+
+close:
+  stop_loss:   {price: {long: orb.low, short: orb.high}, min_atr: 0.2, max_atr: 6.0}
+  take_profit: {r: $rr}
+
+risk:
+  size: default
+
+evolution:
+  tune:
+    rr:            {choices: [3, 5, 10]}
+    min_range_atr: {choices: [0.08, 0.12, 0.16]}

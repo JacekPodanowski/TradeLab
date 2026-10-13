@@ -151,3 +151,34 @@ def test_looks_broken_reads_the_archive_report_once_it_exists(tmp_path):
     assert "1 → results/ARCHIVE.md" in out and "strategy zero_cells: 0 trades" in out
     _w(root, "results/ARCHIVE.md", "## Looks broken, not failed\n- nothing\n\n## Next\n- x\n")
     assert since.looks_broken(root).endswith("none")
+
+
+def _bt(rows):
+    head = "variant,symbol,tf,period,start,end,n,e,sd,ci_lo,ci_hi,pf,dd,skipped,verdict,data_warning,score,sd_day,tracks\n"
+    return head + "".join(f"{v},ALL,,{p},,,{n},{e},,,,,,,,,,,\n" for v, p, n, e in rows)
+
+
+def _strat(root, fam, n, parent):
+    _w(root, f"strategies/{fam}/v{n}.tsf.yaml", f"meta:\n  id: {fam}\n  version: {n}\n  lineage: {{parent: {parent}}}\n")
+
+
+def test_no_bite_flags_a_version_with_its_parents_trades(tmp_path):
+    for n, parent in ((1, "null"), (2, "fam@v1"), (3, "fam@v1")):
+        _strat(tmp_path, "fam", n, parent)
+    _w(tmp_path, "results/data/backtests.csv", _bt([
+        ("fam@v1", "3Y", 300, 0.1), ("fam@v1", "5Y", 500, 0.2),
+        ("fam@v2", "3Y", 300, 0.1), ("fam@v2", "5Y", 500, 0.2),          # the same to the cent: flagged
+        ("fam@v3", "3Y", 300, 0.1), ("fam@v3", "5Y", 501, 0.2)]))        # one trade more: a real result
+    got = since.no_bite(tmp_path)
+    assert len(got) == 1 and "fam@v2 = fam@v1 (3Y, 5Y)" in got[0] and "fam@v3" not in got[0]
+
+
+def test_no_bite_needs_two_periods_and_skips_pruned_versions(tmp_path):
+    _strat(tmp_path, "fam", 1, "null")
+    _strat(tmp_path, "fam", 2, "fam@v1")
+    _w(tmp_path, "results/data/backtests.csv", _bt([("fam@v1", "3Y", 300, 0.1), ("fam@v2", "3Y", 300, 0.1)]))
+    assert since.no_bite(tmp_path) == []                                 # one period is too early to say
+    _w(tmp_path, "results/data/backtests.csv", _bt([("fam@v1", "3Y", 300, 0.1), ("fam@v1", "5Y", 5, 0.2),
+                                                    ("fam@v2", "3Y", 300, 0.1), ("fam@v2", "5Y", 5, 0.2)]))
+    _w(tmp_path, "control/portfolio.yaml", "families:\n  fam: {enabled: false, prune: [v2]}\n")
+    assert since.no_bite(tmp_path) == []

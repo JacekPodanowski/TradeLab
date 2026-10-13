@@ -1,0 +1,109 @@
+tsf: '1.2'
+meta:
+  id: keltner_breakout
+  version: 2
+  name: Keltner Channel Breakout with the daily Supertrend agreeing
+  author: inventor
+  created: '2026-10-13'
+  scope:
+    type: general
+  description: >
+    [GENERAL] Works on: BTCUSD, XAUUSD, NAS100, XTIUSD, GER40 H1 and H4. Long only. v1 (a close above the upper Keltner
+    band, out below its mid-line, a 2.5-ATR stop) and one change: the D1 Supertrend must point up at the entry.
+  tags:
+  - trend
+  - breakout
+  - volatility
+  - invented
+  lineage:
+    parent: keltner_breakout@v1
+    origin: lab
+    changes:
+    - path: open.long.trigger
+      from: cross_above(close, kc.upper)
+      to: cross_above(close, kc.upper) and st_d.dir@D1 == 1
+    evidence:
+      why: >
+        The proven kind of change (Inventor, 2026-10-13; worked.md, supertrend v2: the next timeframe up must agree). v1
+        earns on 3Y (+0.07R ±0.06 on 1,641) and barely over 10Y (+0.03 ±0.03 on 4,926): many breakouts. A long breakout
+        of the H1 or H4 channel while the daily trend points down is a counter-trend spike that the mid-line exit closes
+        at a loss; with the daily trend up the breakout joins the trend followers adding at the same highs. Proves: swing
+        score above v1 on 3Y and 5Y with a 10Y paired gain, R a trade up; kills: lower (the filter cuts the breakouts that
+        start daily trends).
+  source: explore-20261012-1233#1
+market:
+  symbols:
+  - BTCUSD
+  - XAUUSD
+  - NAS100
+  - XTIUSD
+  - GER40
+  timeframes:
+  - H1
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: true
+  max_hold: 168h
+params:
+  kc_len: 20
+  kc_mult: 2.0
+  sl_atr: 2.5
+indicators:
+  kc:
+    fn: keltner
+    length: $kc_len
+    mult: $kc_mult
+  atr:
+    fn: atr
+    length: 14
+  st_d:
+    fn: supertrend
+    length: 10
+    mult: 3.0
+    tfs:
+    - D1
+filters: []
+open:
+  long:
+    trigger: cross_above(close, kc.upper) and st_d.dir@D1 == 1
+    order:
+      type: market
+  max_per_day: 2
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit_when: cross_below(close, kc.mid)
+evolution:
+  tune:
+    kc_len:
+      role: entry
+      choices:
+      - 10
+      - 20
+      - 50
+    kc_mult:
+      role: entry
+      min: 1.5
+      max: 3.0
+      step: 0.5
+    sl_atr:
+      role: stop
+      min: 1.5
+      max: 4.0
+      step: 0.5
+risk:
+  size: default

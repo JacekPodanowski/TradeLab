@@ -1,0 +1,109 @@
+tsf: '1.2'
+meta:
+  id: ger40_h1_dual_ma_long_trend
+  version: 4
+  name: GER40 H1 Long Trend at the cash close, the daily Supertrend agreeing
+  author: inventor
+  created: '2026-10-13'
+  scope:
+    type: general
+  description: >
+    [GENERAL] Works on: GER40 H1. Long only. v1 (long at the 17:00 Berlin H1 close above SMA 185 and SMA 16, a 67-point
+    stop and 185-point target, held up to a day) and one change: the D1 Supertrend must point up.
+  tags:
+  - trend
+  - indices
+  - invented
+  lineage:
+    parent: ger40_h1_dual_ma_long_trend@v1
+    origin: lab
+    changes:
+    - path: open.long.trigger
+      from: close > sma_slow and close > sma_fast
+      to: close > sma_slow and close > sma_fast and st_d.dir@D1 == 1
+    evidence:
+      why: >
+        The trend condition is this rule's edge (Inventor, 2026-10-13; its timing placebo: any day at 17:00 earns +0.01R),
+        and the proven kind of change is the next timeframe up agreeing (worked.md, supertrend v2). SMA 185 on H1 is about
+        3 weeks of trading hours; an H1 uptrend inside a falling daily trend is a bear-market rally, where the overnight
+        lift that carries the rule (Lou, Polk & Skouras 2019: trend profits come overnight) is weakest. v2 (daily-ATR bracket)
+        and v3 (out at 10:00) both lost: the entry and the bracket stay v1's. Proves: swing score above v1 on 3Y and 5Y
+        with a 10Y paired gain; kills: lower or under 100 trades on 3Y.
+  source: ger40-xagusd-h1-h4-published-rules#2
+market:
+  symbols:
+  - GER40
+  timeframes:
+  - H1
+  context_timeframes:
+  - D1
+session:
+  timezone: Europe/Berlin
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - '16:59'
+    - '17:30'
+  flatten:
+    before_weekend: false
+  max_hold: 1d
+params:
+  slow: 185
+  fast: 16
+  min_price: 1000
+  sl_points: 67
+  tp_points: 185
+indicators:
+  sma_slow:
+    fn: sma
+    length: $slow
+  sma_fast:
+    fn: sma
+    length: $fast
+  st_d:
+    fn: supertrend
+    length: 10
+    mult: 3.0
+    tfs:
+    - D1
+filters:
+- name: above_floor
+  when: close > $min_price
+open:
+  long:
+    trigger: close > sma_slow and close > sma_fast and st_d.dir@D1 == 1
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    pips: $sl_points
+  take_profit:
+    pips: $tp_points
+evolution:
+  tune:
+    slow:
+      role: entry
+      choices:
+      - 100
+      - 150
+      - 185
+      - 200
+    fast:
+      role: entry
+      choices:
+      - 10
+      - 16
+      - 20
+      - 30
+    sl_points:
+      role: stop
+    tp_points:
+      role: target
+risk:
+  size: default

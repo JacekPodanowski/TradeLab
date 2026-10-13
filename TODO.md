@@ -122,6 +122,7 @@ The Inventor's (PLAN.md direction 8 part 4), or an Opus session. Small. **Blocke
 
 ## History
 
+2026-10-13 · Flag versions whose change didn't bite in SINCE.md · SMALL · DONE (Inventor) · research/since.py `no_bite`: a version whose pooled backfill equals its parent's on every shared period (≥ 2) is listed in the Inventor's decisions; pruned versions skipped; 2 tests in tests/unit/test_since.py; docs/REPORTS.md.
 2026-10-13 · Re-run the backfill cells that lack the swing score (T-135) · MEDIUM · CLOSED, not needed (Manager) · results/data/backtests.csv: 22 of 1,806 cells have no `score` (7 on 1Y, 5 each on 3Y, 5Y, 10Y), every one with 0 or 1 trades; every cell with trades carries it, so no code change.
 2026-10-12 · Check the first long-term baselines table on the Lab (T-139) · SMALL · DONE (Keeper) · results/BASELINES.md on main: the 10Y table has hold figures for XAUUSD (+148%, score 1.24) and GER40 (+23%, 0.26) and every symbol; results/data/baselines.csv 207 rows
 2026-10-12 · Check the VPS's four research slots after a day (T-117) · SMALL · DONE (Keeper) · `research_status`: cores last 24 h 4 slots, 2.75 of 4 busy on average, 0.0 idle while work waited, 1130 tasks, wait 21 s mean; memory 5232 of 5232 MB free

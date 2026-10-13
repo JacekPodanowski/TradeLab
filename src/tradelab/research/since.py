@@ -297,6 +297,48 @@ def worked_todo(root: Path) -> str | None:
     return f"- worked.md entries marked why TODO: {len(todo)} ({'; '.join(todo[:3])}) → knowledge/worked.md" if todo else None
 
 
+def _all_rows(root: Path) -> dict[str, dict[str, tuple[str, str]]]:
+    """results/data/backtests.csv, the pooled rows: {family@vN: {period: (trades, mean R a trade)}}."""
+    import csv
+    out: dict[str, dict[str, tuple[str, str]]] = {}
+    try:
+        with open(Path(root) / "results" / "data" / "backtests.csv", encoding="utf-8", newline="") as f:
+            for r in csv.DictReader(f):
+                if r.get("symbol") == "ALL" and r.get("n"):
+                    out.setdefault(r["variant"], {})[r["period"]] = (r["n"], r["e"])
+    except OSError:
+        pass
+    return out
+
+
+def no_bite(root: Path) -> list[str]:
+    """Versions whose backfill equals their parent's to the cent on every period both finished (two or more): the
+    change never reached a trade (a key the engine doesn't read, a filter that never binds), a broken change and not a
+    result (PLAN.md Next improvements 2: xauusd_h4_donchian v4's `breakeven:` ran v1's trades exactly)."""
+    rows, out = _all_rows(root), []
+    try:
+        fams = (yaml.safe_load(_read(root, "control/portfolio.yaml")) or {}).get("families") or {}
+    except yaml.YAMLError:
+        fams = {}
+    for v, mine in rows.items():
+        fam, _, n = v.partition("@v")
+        if f"v{n}" in ((fams.get(fam) or {}).get("prune") or []):     # pruned: already read and set aside
+            continue
+        try:
+            doc = yaml.safe_load((Path(root) / "strategies" / fam / f"v{n}.tsf.yaml").read_text(encoding="utf-8"))
+            parent = str(((doc.get("meta") or {}).get("lineage") or {}).get("parent") or "")
+        except (OSError, yaml.YAMLError, AttributeError):
+            continue
+        theirs = rows.get(parent, {})
+        both = [p for p in PERIODS if p in mine and p in theirs]
+        if len(both) >= 2 and all(mine[p] == theirs[p] for p in both):
+            out.append(f"{v} = {parent} ({', '.join(both)})")
+    if not out:
+        return []
+    return [f"- the change didn't bite (the same trades as the parent to the cent; fix the version, it is no result): "
+            + "; ".join(out[:4]) + (" …" if len(out) > 4 else "") + " → results/data/backtests.csv"]
+
+
 def looks_broken(root: Path) -> str:
     """The Lab's "looks broken, not failed" list (T-68: the section of results/ARCHIVE.md the archive step writes)."""
     p = Path(root) / "results" / "ARCHIVE.md"
@@ -341,6 +383,7 @@ def decisions(root: Path, agent: str) -> list[str]:
     else:
         lines += [l for l in archive_waiting(root) if "Inventor" in l or "formations inconclusive" in l] or \
                  ["- nothing waiting for the Inventor in the archive rule"]
+        lines += no_bite(root)
     return lines
 
 

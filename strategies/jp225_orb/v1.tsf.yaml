@@ -1,0 +1,76 @@
+tsf: "1.2"
+
+meta:
+  id: jp225_orb
+  version: 1
+  name: Tokyo 5-Minute Opening Range Breakout (JP225)
+  author: inventor
+  created: 2026-10-13
+  scope: {type: general}
+  description: >
+    [GENERAL] Works on: JP225 M5. index_orb's rule at the Tokyo cash open: after the first 5-minute bar from 09:00
+    Tokyo, enter in its direction (bullish -> long, bearish -> short), stop beyond its other end, target 10R,
+    otherwise out before the 15:30 close. No trade when the bar is under 0.12 of the daily ATR (costs).
+  tags: [breakout, orb, momentum, indices, invented]
+  lineage:
+    parent: null
+    origin: lab
+    changes: []
+    evidence:
+      why: >
+        PLAN.md direction 5 (Inventor, 2026-10-13): index_orb is proven on NAS100 (10Y +0.16R on 1,676, placebo p
+        0.001) and failed at the US500 and GER40 opens. Mechanism: the cash open is when the orders that piled up
+        overnight (funds, retail, the futures' overnight move) must be executed in the cash auction and the first
+        minutes; the first bar's direction shows which side is larger and its rest arrives over the day. Nikkei
+        futures trade all night in Chicago and Singapore, so Tokyo's open resolves a large overnight imbalance, more
+        like NAS100's open after a night of US-futures and Asian news than the DAX's. JP225 has 5-minute bars back to
+        2016 and ~245 sessions a year, enough for 100 trades on 3Y. Costs: ~16 points round trip against a 5-minute
+        opening bar of typically 80-200 points; the 0.12 daily-ATR minimum (index_orb v2's lesson) keeps costs under
+        ~20% of 1R. Proves: 5Y and 10Y intervals above 0 and the direction placebo p ≤ 0.05; kills: 10Y at or below 0
+        (the open carries no direction, as at the DAX).
+      is: {n: 0, E: 0.0}
+
+market:
+  symbols: [JP225]
+  timeframes: [M5]
+  context_timeframes: [D1]
+
+session:
+  timezone: Asia/Tokyo
+  days: [mon, tue, wed, thu, fri]
+  entry_windows: [["09:05", "09:15"]]
+  flatten: {at: "15:20", before_weekend: true}
+
+params:
+  rr: 10
+  range_minutes: 5
+  min_bar_atr: 0.05
+  min_range_atr: 0.12
+
+indicators:
+  atr:   {fn: atr, length: 14}
+  atr_d: {fn: atr, length: 14, tf: D1}
+  orb:   {fn: session_range, start: "09:00", minutes: $range_minutes}
+
+filters:
+  - {name: orb_now,   when: orb.just_completed}
+  - {name: bar_body,  when: abs(orb.close - orb.open) > $min_bar_atr * atr_d}
+  - {name: orb_range, when: orb.size >= $min_range_atr * atr_d}
+
+open:
+  long:  {trigger: "orb.close > orb.open", order: {type: market}}
+  short: {trigger: "orb.close < orb.open", order: {type: market}}
+  max_per_day: 1
+  one_position: true
+
+close:
+  stop_loss:   {price: {long: orb.low, short: orb.high}, min_atr: 0.2, max_atr: 6.0}
+  take_profit: {r: $rr}
+
+risk:
+  size: default
+
+evolution:
+  tune:
+    rr:            {choices: [3, 5, 10]}
+    min_range_atr: {choices: [0.08, 0.12, 0.16]}

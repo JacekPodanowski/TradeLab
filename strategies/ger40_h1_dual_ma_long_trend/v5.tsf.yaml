@@ -1,0 +1,100 @@
+tsf: '1.2'
+meta:
+  id: ger40_h1_dual_ma_long_trend
+  version: 5
+  name: GER40 H1 Long Trend at the cash close, held up to two days
+  author: inventor
+  created: '2026-10-13'
+  scope:
+    type: general
+  description: >
+    [GENERAL] Works on: GER40 H1. Long only. v1 (long at the 17:00 Berlin H1 close above SMA 185 and SMA 16, a 67-point
+    stop and 185-point target) and one change: held up to two days instead of one.
+  tags:
+  - trend
+  - indices
+  - invented
+  lineage:
+    parent: ger40_h1_dual_ma_long_trend@v1
+    origin: lab
+    changes:
+    - path: session.max_hold
+      from: 1d
+      to: 2d
+    evidence:
+      why: >
+        Where the rule earns (Inventor, 2026-10-13): v3 (out at 10:00 the next morning) scored below v1 on every period
+        (10Y +0.08 vs +0.11R), so the next day's session after 10:00 earns too, not only the overnight gap. The trades still
+        open at v1's one-day limit are the ones neither stop nor target reached: a quiet uptrend, the kind the rule bets
+        on. A second day lets them reach the 185-point target. Proves: swing score above v1 on 3Y and 5Y with a 10Y paired
+        gain; kills: lower (the second day only adds swing and swap).
+  source: ger40-xagusd-h1-h4-published-rules#2
+market:
+  symbols:
+  - GER40
+  timeframes:
+  - H1
+session:
+  timezone: Europe/Berlin
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - '16:59'
+    - '17:30'
+  flatten:
+    before_weekend: false
+  max_hold: 2d
+params:
+  slow: 185
+  fast: 16
+  min_price: 1000
+  sl_points: 67
+  tp_points: 185
+indicators:
+  sma_slow:
+    fn: sma
+    length: $slow
+  sma_fast:
+    fn: sma
+    length: $fast
+filters:
+- name: above_floor
+  when: close > $min_price
+open:
+  long:
+    trigger: close > sma_slow and close > sma_fast
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    pips: $sl_points
+  take_profit:
+    pips: $tp_points
+evolution:
+  tune:
+    slow:
+      role: entry
+      choices:
+      - 100
+      - 150
+      - 185
+      - 200
+    fast:
+      role: entry
+      choices:
+      - 10
+      - 16
+      - 20
+      - 30
+    sl_points:
+      role: stop
+    tp_points:
+      role: target
+risk:
+  size: default

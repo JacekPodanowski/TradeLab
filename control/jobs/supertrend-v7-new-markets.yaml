@@ -1,0 +1,11 @@
+# Inventor, 2026-10-13 (INVENTOR.md task 2, "other symbols: a research job first"): supertrend_ema200_trend's copies on
+# US500, GER40, XAGUSD and ETHUSD failed on 2026-10-07 (supertrend_h4_diversified, supertrend_h1_siblings), but they
+# carried v1/v2's 5-ATR stop. v4's 3-ATR stop more than tripled the 10Y total (+65R -> +223R, worked.md) by cutting every
+# failed flip's loss: a new reason to ask again, with v7 as it trades now, on the trending markets with 10 years of bars.
+# A new family only where 5Y and 10Y show an interval above 0 on >= 100 trades.
+job: backtest
+question: "Does supertrend_ema200_trend@v7 (3-ATR stop, H4 agreeing) earn on XAGUSD, ETHUSD, NAS100, US500, GER40, JP225, USDJPY, GBPJPY?"
+strategies: [supertrend_ema200_trend@v7]
+symbols: [XAGUSD, ETHUSD, NAS100, US500, GER40, JP225, USDJPY, GBPJPY]
+timeframes: [H1, H4]
+periods: [3Y, 5Y, 10Y]

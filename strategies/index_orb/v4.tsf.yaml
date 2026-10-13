@@ -1,0 +1,147 @@
+tsf: '1.0'
+meta:
+  id: index_orb
+  version: 4
+  name: NY 5-Minute Opening Range Breakout v2 with a break-even at 3R
+  author: inventor
+  created: '2026-10-13'
+  scope:
+    type: general
+  description: >
+    [GENERAL] Works on: NAS100, US30. v2 (the first 5-minute bar's direction at the New York open, stop beyond its other
+    end, target 10R or the close, no bar under 0.08 daily ATR) and one change: the stop moves to the entry once a trade
+    reaches 3R.
+  tags:
+  - breakout
+  - orb
+  - momentum
+  - indices
+  - invented
+  lineage:
+    parent: index_orb@v2
+    origin: lab
+    changes:
+    - path: close.break_even
+      from: none
+      to: 'at_r: $be_at_r (3.0), lock 0.05R'
+    evidence:
+      why: >
+        Exits are index_orb's lever (Inventor, 2026-10-13; PLAN.md Inventions 2: every filter cut earning trades, the wider
+        stop of v3 cost more). The stop is the opening bar's other end, so R is small and a trade at +3R has moved several
+        times the opening range; a day that reverses from there to the far side of the opening bar gives back 4R. The break-even
+        kind of change won on supertrend v7 (2R) and golden_master v4 (1.5R); here at 3R so the ordinary pullbacks of a
+        trend day stay open. Proves: swing score above v2 on 3Y and 5Y with a 10Y paired gain; kills: lower (the big days
+        retest the open before they run to 10R or the close).
+market:
+  symbols:
+  - NAS100
+  - US30
+  timeframes:
+  - M5
+  context_timeframes:
+  - D1
+session:
+  timezone: America/New_York
+  entry_windows:
+  - - 09:35
+    - '10:05'
+  flatten:
+    at: '15:55'
+    before_weekend: true
+params:
+  rr: 10
+  range_minutes: 5
+  min_bar_atr: 0.05
+  gap_max_atr: 1.5
+  min_range_atr: 0.08
+  be_at_r: 3.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  atr_d:
+    fn: atr
+    length: 14
+    tf: D1
+  orb:
+    fn: session_range
+    start: 09:30
+    minutes: $range_minutes
+  pd:
+    fn: prev_day
+    rollover: '16:00'
+filters:
+- name: orb_now
+  when: orb.just_completed
+- name: bar_body
+  when: abs(orb.close - orb.open) > $min_bar_atr * atr_d
+- name: orb_range
+  when: orb.size >= $min_range_atr * atr_d
+open:
+  long:
+    trigger: orb.close > orb.open
+    order:
+      type: market
+  short:
+    trigger: orb.close < orb.open
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    price:
+      long: orb.low
+      short: orb.high
+    min_atr: 0.2
+    max_atr: 6.0
+  take_profit:
+    r: $rr
+  break_even:
+    at_r: $be_at_r
+    lock_r: 0.05
+risk:
+  size: default
+evolution:
+  tune:
+    rr:
+      choices:
+      - 2
+      - 3
+      - 5
+      - 10
+    range_minutes:
+      choices:
+      - 5
+      - 15
+      - 30
+    min_bar_atr:
+      min: 0.0
+      max: 0.2
+      step: 0.025
+    min_range_atr:
+      choices:
+      - 0.05
+      - 0.08
+      - 0.12
+    be_at_r:
+      choices:
+      - 2.0
+      - 3.0
+      - 5.0
+  optional_filters:
+  - name: gap_small
+    when: abs(orb.open - pd.close) < $gap_max_atr * atr
+  - name: with_prev_day_l
+    when: orb.close > pd.close
+    side: long
+  - name: with_prev_day_s
+    when: orb.close < pd.close
+    side: short
+  max_changes_per_version: 2
+  objective: expectancy_r
+learn:
+  context:
+    orb_body_atr_d: abs(orb.close - orb.open) / atr_d
+    gap_atr: (orb.open - pd.close) / atr
+    orb_range_atr_d: orb.size / atr_d
