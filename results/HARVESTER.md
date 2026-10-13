@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** running `explore-20261013-1708` since 2026-10-13T18:08:55Z
+**Agent:** running `explore-20261013-1909` since 2026-10-13T19:09:56Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -13,11 +13,11 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `crypto-btc-eth-d1-trend-rules-with-fees` | result in research/inbox/free/crypto-btc-eth-d1-trend-rules-with-fees.md (2026-10-13) · 3 searches of about 10 |
 | `fx-carry-and-volatility-regime-rules-d1` | result in research/inbox/free/fx-carry-and-volatility-regime-rules-d1.md (2026-10-13) · 6 searches of about 10 |
 | `tradingview-xauusd-m15-h1-strategy-scan` | result in research/inbox/free/tradingview-xauusd-m15-h1-strategy-scan.md (2026-10-13) · 4 searches of about 10 |
-| `explore-20261013-1229` | result in research/inbox/free/explore-20261013-1229.md (2026-10-13) · 15 searches of about 15 |
 | `explore-20261013-1247` | result in research/inbox/free/explore-20261013-1247.md (2026-10-13) · 23 searches of about 15 |
 | `explore-20261013-1306` | failed (2 tries): give it a new id to run it again |
 | `explore-20261013-1506` | failed (2 tries): give it a new id to run it again |
-| `explore-20261013-1708` | running |
+| `explore-20261013-1708` | failed (2 tries): give it a new id to run it again |
+| `explore-20261013-1909` | running |
 
 ## Imports
 
