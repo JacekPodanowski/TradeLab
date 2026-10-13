@@ -1,0 +1,73 @@
+# Harvested from explore-20261013-0503#2 by the free research agents (2026-10-13); imported untested (T-64).
+formation: '1'
+id: raschke_ema_pullback_bounce
+name: Strong-trend pullback to the 20-EMA bounces
+kind: continuation
+source:
+  type: book
+  ref: Linda Bradford Raschke & Larry Connors, Street Smarts (1995); rule as coded by Be The Puck
+  link: https://bethepuck.com/guides/raschke-holy-grail/
+  summary: 'In a strong uptrend (ADX(14) > 30 and +DI > -DI), the first pullback whose low reaches the 20-period EMA tends
+    to resume upward. Be The Puck''s 375-stock daily test: only 5% beat buy-and-hold on risk-adjusted return, but it cut the
+    worst drawdown in 100% of tests (13,464 calls, 42% right, ~2 switches a year).
+
+    '
+  harvest: explore-20261013-0503#2
+description: 'On an H4 bar in a strong uptrend, price dips to (or below) the 20-period EMA for the first time. The claim tested
+  here is that price then moves up by at least 1 ATR within 5 bars. This isolates the core event of the Street Smarts "Holy
+  Grail" setup; the full rule enters on a close above the pullback bar''s high, which our vocabulary cannot reference statefully.
+
+  '
+market:
+  symbols:
+  - XAUUSD
+  - NAS100
+  - EURUSD
+  - GBPUSD
+  - XTIUSD
+  timeframes:
+  - H4
+session:
+  timezone: UTC
+  windows:
+  - - 00:00
+    - '23:59'
+params:
+  ema_len: 20
+  adx_min: 30
+indicators:
+  ema:
+    fn: ema
+    length: $ema_len
+  adx:
+    fn: adx
+    length: 14
+detect:
+  long: cross_below(low, ema) and adx.adx > $adx_min and adx.plus_di > adx.minus_di
+claim:
+  horizon_bars: 5
+  direction: with
+  move_atr: 1.0
+status: rejected
+results:
+  tested: '2026-10-13'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 457
+  excess_r: -0.017
+  ci: [-0.096, 0.062]
+  p: 0.72484
+  q: 1.0
+  hit: 0.427
+  baseline_hit: 0.426
+  backtest:
+    trades: 616
+    e_r: -0.066
+    ci: [-0.134, 0.002]
+    pf: 0.86
+    total_r: -40.7
+    cost_atr: 0.059
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.02 R, 90% CI top +0.06 < 0.1; as a trade -0.07R after costs on 616'
+  report: results/formations/raschke_ema_pullback_bounce.md

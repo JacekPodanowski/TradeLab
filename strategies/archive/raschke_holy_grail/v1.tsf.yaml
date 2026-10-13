@@ -1,0 +1,80 @@
+# Harvested from explore-20261013-0503#2 by the free research agents (2026-10-13); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: raschke_holy_grail
+  version: 1
+  name: Raschke Holy Grail 20-EMA pullback
+  author: webharvester
+  created: '2026-10-13'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD, NAS100, EURUSD, GBPUSD, XTIUSD. Daily-bar idea from Street Smarts (Raschke & Connors,
+    1995), traded here on H4. In a strong uptrend (ADX(14) > 30 and +DI > -DI), buy after a pullback whose low reaches the
+    20-period EMA once price closes back above the pullback bar''s high; stop just below the pullback low; target the highest
+    high of the 20 bars before the pullback. This draft encodes the source''s rules for the immediate-next bar; the source
+    allows the breakout up to 5 days after the pullback, which needs stateful reference to the pullback bar and is not expressible
+    here. Source: https://bethepuck.com/guides/raschke-holy-grail/ (13,464 calls, 42% right, worst drawdown cut in 100% of
+    375 stock tests, only 5% beat buy-and-hold risk-adjusted).
+
+    '
+  tags:
+  - trend
+  - pullback
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261013-0503#2
+market:
+  symbols:
+  - XAUUSD
+  - NAS100
+  - EURUSD
+  - GBPUSD
+  - XTIUSD
+  timeframes:
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 120h
+params:
+  adx_min: 30
+  ema_len: 20
+  lookback: 20
+indicators:
+  ema:
+    fn: ema
+    length: $ema_len
+  adx:
+    fn: adx
+    length: 14
+  atr:
+    fn: atr
+    length: 14
+filters:
+- name: strong_uptrend
+  when: adx.adx > $adx_min and adx.plus_di > adx.minus_di
+open:
+  long:
+    trigger: low[1] <= ema[1] and close > high[1]
+    order:
+      type: market
+close:
+  stop_loss:
+    price: low[1]
+  take_profit:
+    price: highest(high, $lookback)[1]
+  time_exit_bars: 10

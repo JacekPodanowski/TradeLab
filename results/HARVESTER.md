@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** running `explore-20261013-0503` since 2026-10-13T05:03:42Z
+**Agent:** idle
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -17,7 +17,7 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `explore-20261013-0347` | result in research/inbox/free/explore-20261013-0347.md (2026-10-13) · 0 searches of about 15 |
 | `explore-20261013-0426` | result in research/inbox/free/explore-20261013-0426.md (2026-10-13) · 22 searches of about 15 |
 | `explore-20261013-0443` | result in research/inbox/free/explore-20261013-0443.md (2026-10-13) · 13 searches of about 15 |
-| `explore-20261013-0503` | running |
+| `explore-20261013-0503` | result in research/inbox/free/explore-20261013-0503.md (2026-10-13) · 19 searches of about 15 |
 
 ## Imports
 
@@ -25,6 +25,8 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-10-13 | `raschke_ema_pullback_bounce` |  | archived: rejected; 457 events; excess -0.02 R; as a trade -0.07R after costs on 616 |
+| 2026-10-13 | `raschke_holy_grail` | explore-20261013-0503#2 | archived: 3Y -0.070R/tr on 124 (not above +0.02: no edge now), 10Y -3.8R (-0.01R/tr) on 37 |
 | 2026-10-13 | `prior_day_extreme_continuation` |  | archived: rejected; 19,518 events; excess +0.01 R; as a trade -0.18R after costs on 32,627 |
 | 2026-10-13 | `prior_bar_breach_commitment` |  | archived: rejected; 27,239 events; excess -0.00 R; as a trade -0.16R after costs on 37,085 |
 | 2026-10-13 | `zscore_extreme_reversion` |  | archived: rejected (its inverse too); 107,210 events; excess -0.03 R |
@@ -43,5 +45,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-13 | `asia_expansion_reversal` |  | archived: rejected; 10,668 events; excess +0.03 R; as a trade -0.52R after costs on 10,830 |
 | 2026-10-13 | `reversed_donchian_mr` |  | archived: rejected; 5,626 events; excess -0.03 R; as a trade -0.16R after costs on 10,662 |
 | 2026-10-13 | `fade_the_open` | explore-20261013-0056#2 | archived: 3Y -0.04R/tr ±0.03 on 1147: loses now, the interval is below 0 |
-| 2026-10-13 | `formed_orb` | explore-20261013-0056#1 | archived: 3Y -0.049R/tr on 1273 (not above +0.02: no edge now), 10Y -267.7R (-0.08R/tr) on |
-| 2026-10-13 | `xtiusd_eia_third_halfhour_momentum` |  | archived: rejected; 536 events; excess +0.07 R; as a trade -0.16R after costs on 703 |

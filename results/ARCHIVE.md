@@ -3,11 +3,12 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- formation **prior_day_extreme_continuation**: rejected; 19,518 events; excess +0.01 R; as a trade -0.18R after costs on 32,627
+- nothing
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-13 · **three_day_pullback** · 3Y -0.040R/tr on 781 (not above +0.02: no edge now), 10Y -116.7R (-0.04R/tr) on 2662: none overall
 - strategy: 2026-10-13 · **td_setup_reversal** · 3Y -0.07R/tr ±0.03 on 2315: loses now, the interval is below 0
+- strategy: 2026-10-13 · **raschke_holy_grail** · 3Y -0.070R/tr on 124 (not above +0.02: no edge now), 10Y -3.8R (-0.01R/tr) on 372: none overall
 - strategy: 2026-10-13 · **r_breaker** · 3Y -0.046R/tr on 2181 (not above +0.02: no edge now), 10Y -290.8R (-0.04R/tr) on 7422: none overall
 - strategy: 2026-10-13 · **outside_day** · 3Y -0.05R/tr ±0.02 on 3899: loses now, the interval is below 0
 - strategy: 2026-10-13 · **nr4_breakout** · 3Y -0.03R/tr ±0.02 on 5634: loses now, the interval is below 0
@@ -105,6 +106,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - formation: 2026-10-13 · **xauusd_noon_last_halfhour_momentum** · rejected; 3,869 events; excess +0.02 R; as a trade -0.10R after costs on 3,758
 - formation: 2026-10-13 · **td_setup_9_exhaustion** · rejected; 16,602 events; excess +0.01 R; as a trade -0.09R after costs on 17,299
 - formation: 2026-10-13 · **reversed_donchian_mr** · rejected; 5,626 events; excess -0.03 R; as a trade -0.16R after costs on 10,662
+- formation: 2026-10-13 · **raschke_ema_pullback_bounce** · rejected; 457 events; excess -0.02 R; as a trade -0.07R after costs on 616
 - formation: 2026-10-13 · **prior_day_extreme_continuation** · rejected; 19,518 events; excess +0.01 R; as a trade -0.18R after costs on 32,627
 - formation: 2026-10-13 · **prior_bar_breach_commitment** · rejected; 27,239 events; excess -0.00 R; as a trade -0.16R after costs on 37,085
 - formation: 2026-10-13 · **outside_day_reversal** · rejected; 3,884 events; excess +0.00 R; as a trade -0.26R after costs on 3,812

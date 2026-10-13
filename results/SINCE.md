@@ -18,12 +18,12 @@ Research queue: empty: the cores are free.
 - evolver: 7 search(es) → results/EVOLVER.md: 6 kept, 1 refused, 0 error(s)
   - ger40_h1_dual_ma_long_trend: nothing (no evolution: no step better on train, at full and half steps)
   - ichimoku_dax_kumo: nothing (no evolution: no step better on train, at full and half steps)
-- drafts from the free agents → research/intake.jsonl: 23 archived, 1 duplicate, 30 imported, 1 invalid
+- drafts from the free agents → research/intake.jsonl: 25 archived, 1 duplicate, 32 imported, 1 invalid
   - nr7_breakout: duplicate (knowledge/failed.md names it: - **K-volatility-003 · Compression comes before ex)
-- archived: 230 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- archived: 232 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-13 · **ichimoku_cloud_confluence** · 3Y -0.23R/tr ±0.15 on 1121: loses now, the interval is below 0
   - 2026-10-13 · **jp225_orb** · 3Y -0.048R/tr on 428 (not above +0.02: no edge now), 10Y -84.8R (-0.07R/tr) on 1236: none overall
-  - … 228 more
+  - … 230 more
 - nothing new: version switches, strategies from formations
 
 Decisions left for the Manager:
@@ -47,19 +47,19 @@ Decisions left for the Manager:
 - evolver: 7 search(es) → results/EVOLVER.md: 6 kept, 1 refused, 0 error(s)
   - ger40_h1_dual_ma_long_trend: nothing (no evolution: no step better on train, at full and half steps)
   - ichimoku_dax_kumo: nothing (no evolution: no step better on train, at full and half steps)
-- drafts from the free agents → research/intake.jsonl: 23 archived, 1 duplicate, 30 imported, 1 invalid
+- drafts from the free agents → research/intake.jsonl: 25 archived, 1 duplicate, 32 imported, 1 invalid
   - nr7_breakout: duplicate (knowledge/failed.md names it: - **K-volatility-003 · Compression comes before ex)
-- archived: 230 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- archived: 232 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-13 · **ichimoku_cloud_confluence** · 3Y -0.23R/tr ±0.15 on 1121: loses now, the interval is below 0
   - 2026-10-13 · **jp225_orb** · 3Y -0.048R/tr on 428 (not above +0.02: no edge now), 10Y -84.8R (-0.07R/tr) on 1236: none overall
-  - … 228 more
+  - … 230 more
 - nothing new: version switches, strategies from formations
 
 Decisions left for the Inventor:
 - with the Inventor (7 days): apex_180d_breakout, btc_asian_sweep_reclaim, ema200_adx_gold_cross, fx_ema_cross_daily_trend, gaussian_macd_rsi …
 - formations inconclusive on all 10 years: trend_crash_rebound_wide, disc_audusd_h1_252699_down06, disc_audusd_h4_252699_down01, disc_ger40_h1_252699_down06, disc_usdjpy_h1_252699_up06 …
 
-## Inbox: 16 file(s) waiting → research/inbox/free/<name>.md
+## Inbox: 17 file(s) waiting → research/inbox/free/<name>.md
 - explore-20261013-0056: testable 3 (3 strategy), files imported 2
 - explore-20261013-0118: testable 3 (3 formation), files imported 3
 - explore-20261013-0138: testable 2 (1 strategy, 1 rule), files imported 1
@@ -71,8 +71,9 @@ Decisions left for the Inventor:
 - explore-20261013-0347: testable 3 (2 strategy, 1 formation), files imported 3
 - explore-20261013-0426: testable 3 (1 formation, 2 rule), files imported 1
 - explore-20261013-0443: testable 2 (1 formation, 1 rule), files imported 1
+- explore-20261013-0503: testable 3 (1 strategy, 2 rule), files imported 2
 - fx-majors-d1-h4-trend-rules-after-costs: testable 2 (1 strategy, 1 formation), files imported 2
 - gold-fx-d1-short-term-patterns-exact-rules: testable 4 (4 strategy), files imported 3
 - ichimoku-and-cloud-rules-gold-indices-with-costs: testable 5 (4 strategy, 1 rule), files imported 4
 - index-daily-dip-buy-rules-after-costs: testable 3 (2 strategy, 1 rule), files imported 2
-- oil-xtiusd-trend-and-inventory-day-rules: testable 2 (1 formation, 1 rule), files imported 1
+- … 1 more files: the Manager's task 4 lists them
