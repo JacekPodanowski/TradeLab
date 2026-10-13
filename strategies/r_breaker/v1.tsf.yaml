@@ -1,0 +1,90 @@
+# Harvested from explore-20261013-0218#1 by the free research agents (2026-10-13); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: r_breaker
+  version: 1
+  name: R-Breaker pivot breakout and reversal
+  author: webharvester
+  created: '2026-10-13'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: US500, NAS100, GER40, XAUUSD, XTIUSD. R-Breaker. Seven daily levels from yesterday''s
+    high/low/close: pivot=(H+L+C)/3, r1=2P-L, r2=P+(H-L), r3=H+2(P-L), s1=2P-H, s2=P-(H-L), s3=L-2(H-P). Trend mode: long
+    when price breaks above r3, short when it breaks below s3. Reverse mode: a long is closed and flipped short when the day''s
+    high has exceeded r2 and price falls back below r1; a short is flipped long when the day''s low is below s2 and price
+    climbs back above s1. Encoded as opposite-signal reversal entries (open triggers) plus a protective ATR stop; the source
+    has no fixed target (exits are the reversal levels). Source: FMZ, R-Breaker (Saidenberg 1994).
+
+    '
+  tags:
+  - pivot
+  - intraday
+  - reversal
+  - breakout
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261013-0218#1
+market:
+  symbols:
+  - US500
+  - NAS100
+  - GER40
+  - XAUUSD
+  - XTIUSD
+  timeframes:
+  - M5
+  - M15
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 08:00
+    - '20:00'
+  flatten:
+    at: '20:30'
+    before_weekend: true
+  max_hold: 24h
+params:
+  sl_atr: 2.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  pd:
+    fn: prev_day
+  day:
+    fn: session_range
+    start: 08:00
+    end: '20:30'
+open:
+  long:
+    trigger: 'close > (pd.high + 2 * (((pd.high + pd.low + pd.close) / 3) - pd.low)) or (day.low < (((pd.high + pd.low + pd.close)
+      / 3) - (pd.high - pd.low)) and close > (2 * ((pd.high + pd.low + pd.close) / 3) - pd.high))
+
+      '
+    order:
+      type: market
+  short:
+    trigger: 'close < (pd.low - 2 * (pd.high - ((pd.high + pd.low + pd.close) / 3))) or (day.high > (((pd.high + pd.low +
+      pd.close) / 3) + (pd.high - pd.low)) and close < (2 * ((pd.high + pd.low + pd.close) / 3) - pd.low))
+
+      '
+    order:
+      type: market
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+risk:
+  size: default

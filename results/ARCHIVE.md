@@ -3,13 +3,10 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- formation **disc_nas100_h4_252699_down01**: rejected; 1,141 events; excess +0.02 R; as a trade -0.12R after costs on 2,026
-- formation **disc_nas100_h4_252699_down02**: rejected; 913 events; excess +0.05 R; as a trade -0.12R after costs on 1,546
-- formation **disc_nas100_h4_252699_up01**: rejected; 1,192 events; excess -0.01 R; as a trade -0.06R after costs on 1,952
-- formation **disc_nas100_h4_252699_up02**: rejected; 780 events; excess -0.06 R; as a trade -0.02R after costs on 1,453
-- formation **disc_xauusd_h4_252699_down01**: rejected; 1,199 events; excess +0.01 R; as a trade -0.09R after costs on 1,973
-- formation **disc_xauusd_h4_252699_down02**: rejected; 916 events; excess -0.01 R; as a trade -0.12R after costs on 1,669
-- formation **disc_xauusd_h4_252699_up01**: rejected; 1,078 events; excess -0.06 R; as a trade -0.07R after costs on 1,905
+- formation **disc_gbpusd_h4_252699_down01**: rejected; 994 events; excess -0.00 R; as a trade -0.06R after costs on 1,782
+- formation **disc_gbpusd_h4_252699_down02**: rejected; 1,122 events; excess -0.01 R; as a trade -0.05R after costs on 1,765
+- formation **disc_gbpusd_h4_252699_up01**: rejected; 1,154 events; excess -0.02 R; as a trade -0.02R after costs on 1,863
+- formation **disc_gbpusd_h4_252699_up02**: rejected; 970 events; excess -0.04 R; as a trade -0.03R after costs on 1,681
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-13 · **three_day_pullback** · 3Y -0.040R/tr on 781 (not above +0.02: no edge now), 10Y -116.7R (-0.04R/tr) on 2662: none overall
@@ -145,6 +142,10 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - formation: 2026-10-13 · **disc_nas100_h4_252699_up01** · rejected; 1,192 events; excess -0.01 R; as a trade -0.06R after costs on 1,952
 - formation: 2026-10-13 · **disc_nas100_h4_252699_down02** · rejected; 913 events; excess +0.05 R; as a trade -0.12R after costs on 1,546
 - formation: 2026-10-13 · **disc_nas100_h4_252699_down01** · rejected; 1,141 events; excess +0.02 R; as a trade -0.12R after costs on 2,026
+- formation: 2026-10-13 · **disc_gbpusd_h4_252699_up02** · rejected; 970 events; excess -0.04 R; as a trade -0.03R after costs on 1,681
+- formation: 2026-10-13 · **disc_gbpusd_h4_252699_up01** · rejected; 1,154 events; excess -0.02 R; as a trade -0.02R after costs on 1,863
+- formation: 2026-10-13 · **disc_gbpusd_h4_252699_down02** · rejected; 1,122 events; excess -0.01 R; as a trade -0.05R after costs on 1,765
+- formation: 2026-10-13 · **disc_gbpusd_h4_252699_down01** · rejected; 994 events; excess -0.00 R; as a trade -0.06R after costs on 1,782
 - formation: 2026-10-13 · **disc_gbpusd_h1_252699_up06** · rejected; 594 events; excess +0.07 R; as a trade -0.08R after costs on 847
 - formation: 2026-10-13 · **disc_gbpusd_h1_252699_up05** · rejected; 2,021 events; excess -0.00 R; as a trade -0.12R after costs on 2,433
 - formation: 2026-10-13 · **disc_gbpusd_h1_252699_up04** · rejected; 1,752 events; excess +0.05 R; as a trade -0.07R after costs on 2,523
@@ -157,6 +158,10 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - formation: 2026-10-13 · **disc_gbpusd_h1_252699_down03** · rejected; 3,378 events; excess +0.01 R; as a trade -0.09R after costs on 4,221
 - formation: 2026-10-13 · **disc_gbpusd_h1_252699_down02** · rejected; 2,507 events; excess +0.00 R; as a trade -0.09R after costs on 3,431
 - formation: 2026-10-13 · **disc_gbpusd_h1_252699_down01** · rejected; 3,238 events; excess +0.03 R; as a trade -0.07R after costs on 4,103
+- formation: 2026-10-13 · **disc_eurusd_h4_252699_up02** · rejected; 1,083 events; excess +0.03 R; as a trade -0.05R after costs on 1,718
+- formation: 2026-10-13 · **disc_eurusd_h4_252699_up01** · rejected; 1,015 events; excess -0.02 R; as a trade -0.08R after costs on 1,779
+- formation: 2026-10-13 · **disc_eurusd_h4_252699_down02** · rejected; 1,203 events; excess +0.01 R; as a trade -0.05R after costs on 1,989
+- formation: 2026-10-13 · **disc_eurusd_h4_252699_down01** · rejected; 878 events; excess +0.02 R; as a trade -0.02R after costs on 1,548
 - formation: 2026-10-13 · **disc_eurusd_h1_252699_up06** · rejected; 865 events; excess +0.04 R; as a trade -0.12R after costs on 1,313
 - formation: 2026-10-13 · **disc_eurusd_h1_252699_up05** · rejected; 2,115 events; excess -0.03 R; as a trade -0.14R after costs on 2,572
 - formation: 2026-10-13 · **disc_eurusd_h1_252699_up04** · rejected; 1,826 events; excess +0.07 R; as a trade -0.07R after costs on 2,546
@@ -368,6 +373,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - **btc_asian_sweep_reclaim**: 3Y +0.047R/tr on 422 works now, but 10Y -107.6R (-0.11R/tr) on 997: a new regime, or luck? (with the Inventor since 2026-10-10)
 - **ema200_adx_gold_cross**: 3Y +0.129R/tr on 782 works now, but 10Y -155.8R (-0.06R/tr) on 2515: a new regime, or luck? (with the Inventor since 2026-10-09)
 - **fx_ema_cross_daily_trend**: 3Y +0.041R/tr on 319 works now, but 10Y -18.6R (-0.02R/tr) on 981: a new regime, or luck? (with the Inventor since 2026-10-09)
+- **gaussian_macd_rsi**: 3Y +0.052R/tr on 123 works now, but 10Y -3.9R (-0.01R/tr) on 455: a new regime, or luck? (with the Inventor since 2026-10-13)
 - **ger40_ma_stack_rsi_engulf_long**: 3Y +0.099R/tr on 182 works now, but 10Y -1.9R (-0.00R/tr) on 537: a new regime, or luck? (with the Inventor since 2026-10-12)
 - **ger40_orb**: 3Y +0.034R/tr on 472 works now, but 10Y -34.1R (-0.02R/tr) on 1522: a new regime, or luck? (with the Inventor since 2026-10-09)
 - **gold_day_session_trend**: 3Y +0.177R/tr on 182 works now, but 10Y -28.0R (-0.03R/tr) on 870: a new regime, or luck? (with the Inventor since 2026-10-12)

@@ -1,0 +1,51 @@
+# Filed by the discovery scan usdjpy_h4_252699 (src/tradelab/formations/discover.py, 2026-10-13); already counted in the ledger. The Formationer writes status and results.
+formation: '1'
+id: disc_usdjpy_h4_252699_down02
+name: A steady fall of 1.5 ATR over 12 bars, before a 2-ATR move down within 6 bars (USDJPY H4)
+kind: continuation
+source:
+  type: discovered
+  ref: discovery scan usdjpy_h4_252699 (rule v1, seed 20261012)
+  link: results/formations/discover/usdjpy_h4_252699.md
+  chart: results/charts/disc_usdjpy_h4_252699_down02_shape.svg
+  summary: 'One of the k-means clusters of the 12-close paths (in ATR(14) against the last close) that came before
+    a 2-ATR move down within 6 bars, 2016-04-01 to 2026-04-01: 231 members over 11 years, 12.0% of its 1336 occurrences
+    against 10.9% of all bars (in-sample counts, not a test). Counted in the ledger''s pool formations when the
+    scan found it.'
+description: 'On H4 bars: the last 12 closes make a steady fall of 1.5 ATR over 12 bars (within 4.3509 ATR of the
+  cluster''s centre, the scan''s own distance), and a 2-ATR move down within 6 bars is claimed to follow.'
+market:
+  symbols:
+  - USDJPY
+  timeframes:
+  - H4
+params:
+  radius: 4.3509
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  shape:
+    fn: shape
+    centroid:
+    - 1.5143
+    - 1.4225
+    - 1.3921
+    - 1.342
+    - 1.1969
+    - 0.98
+    - 0.7172
+    - 0.5396
+    - 0.3033
+    - 0.0535
+    - -0.1436
+    - 0.0
+    atr_length: 14
+    clip: 8.0
+detect:
+  short: shape <= $radius
+claim:
+  horizon_bars: 6
+  direction: with
+  move_atr: 2.0
+status: untested

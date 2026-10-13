@@ -253,3 +253,11 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-13 · **disc_xauusd_h4_252699_down01** · rejected; 1,199 events; excess +0.01 R; as a trade -0.09R after costs on 1,973
 - 2026-10-13 · **disc_xauusd_h4_252699_down02** · rejected; 916 events; excess -0.01 R; as a trade -0.12R after costs on 1,669
 - 2026-10-13 · **disc_xauusd_h4_252699_up01** · rejected; 1,078 events; excess -0.06 R; as a trade -0.07R after costs on 1,905
+- 2026-10-13 · **disc_eurusd_h4_252699_down01** · rejected; 878 events; excess +0.02 R; as a trade -0.02R after costs on 1,548
+- 2026-10-13 · **disc_eurusd_h4_252699_down02** · rejected; 1,203 events; excess +0.01 R; as a trade -0.05R after costs on 1,989
+- 2026-10-13 · **disc_eurusd_h4_252699_up01** · rejected; 1,015 events; excess -0.02 R; as a trade -0.08R after costs on 1,779
+- 2026-10-13 · **disc_eurusd_h4_252699_up02** · rejected; 1,083 events; excess +0.03 R; as a trade -0.05R after costs on 1,718
+- 2026-10-13 · **disc_gbpusd_h4_252699_down01** · rejected; 994 events; excess -0.00 R; as a trade -0.06R after costs on 1,782
+- 2026-10-13 · **disc_gbpusd_h4_252699_down02** · rejected; 1,122 events; excess -0.01 R; as a trade -0.05R after costs on 1,765
+- 2026-10-13 · **disc_gbpusd_h4_252699_up01** · rejected; 1,154 events; excess -0.02 R; as a trade -0.02R after costs on 1,863
+- 2026-10-13 · **disc_gbpusd_h4_252699_up02** · rejected; 970 events; excess -0.04 R; as a trade -0.03R after costs on 1,681

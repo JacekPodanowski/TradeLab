@@ -1,0 +1,73 @@
+# Filed by the discovery scan gbpusd_h4_252699 (src/tradelab/formations/discover.py, 2026-10-13); already counted in the ledger. The Formationer writes status and results.
+formation: '1'
+id: disc_gbpusd_h4_252699_down01
+name: A steady rise of 1.8 ATR over 12 bars, before a 2-ATR move down within 6 bars (GBPUSD H4)
+kind: reversal
+source:
+  type: discovered
+  ref: discovery scan gbpusd_h4_252699 (rule v1, seed 20261012)
+  link: results/formations/discover/gbpusd_h4_252699.md
+  chart: results/charts/disc_gbpusd_h4_252699_down01_shape.svg
+  summary: 'One of the k-means clusters of the 12-close paths (in ATR(14) against the last close) that came before
+    a 2-ATR move down within 6 bars, 2016-04-01 to 2026-04-01: 287 members over 11 years, 11.9% of its 1184 occurrences
+    against 11.0% of all bars (in-sample counts, not a test). Counted in the ledger''s pool formations when the
+    scan found it.'
+description: 'On H4 bars: the last 12 closes make a steady rise of 1.8 ATR over 12 bars (within 3.9773 ATR of the
+  cluster''s centre, the scan''s own distance), and a 2-ATR move down within 6 bars is claimed to follow.'
+market:
+  symbols:
+  - GBPUSD
+  timeframes:
+  - H4
+params:
+  radius: 3.9773
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  shape:
+    fn: shape
+    centroid:
+    - -1.8292
+    - -1.8127
+    - -1.7393
+    - -1.697
+    - -1.5428
+    - -1.3509
+    - -1.1005
+    - -0.97
+    - -0.8188
+    - -0.6493
+    - -0.3888
+    - 0.0
+    atr_length: 14
+    clip: 8.0
+detect:
+  short: shape <= $radius
+claim:
+  horizon_bars: 6
+  direction: with
+  move_atr: 2.0
+status: rejected
+results:
+  tested: '2026-10-13'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 994
+  excess_r: -0.002
+  ci: [-0.065, 0.062]
+  p: 0.96845
+  q: 1.0
+  hit: 0.193
+  baseline_hit: 0.194
+  backtest:
+    trades: 1782
+    e_r: -0.059
+    ci: [-0.108, -0.01]
+    pf: 0.9
+    total_r: -104.9
+    cost_atr: 0.046
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.00 R, 90% CI top +0.06 < 0.1; as a trade -0.06R after costs on 1782'
+  report: results/formations/disc_gbpusd_h4_252699_down01.md

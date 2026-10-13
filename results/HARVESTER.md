@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** running `explore-20261013-0218` since 2026-10-13T02:18:28Z
+**Agent:** idle
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -17,7 +17,7 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `explore-20261013-0118` | result in research/inbox/free/explore-20261013-0118.md (2026-10-13) · 12 searches of about 15 |
 | `explore-20261013-0138` | result in research/inbox/free/explore-20261013-0138.md (2026-10-13) · 61 searches of about 15 |
 | `explore-20261013-0200` | result in research/inbox/free/explore-20261013-0200.md (2026-10-13) · 23 searches of about 15 |
-| `explore-20261013-0218` | running |
+| `explore-20261013-0218` | result in research/inbox/free/explore-20261013-0218.md (2026-10-13) · 58 searches of about 15 |
 
 ## Imports
 
@@ -25,6 +25,7 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-10-13 | `strategies/r_breaker/v1.tsf.yaml` | explore-20261013-0218#1 | testing |
 | 2026-10-13 | `strategies/gaussian_macd_rsi/v1.tsf.yaml` | explore-20261013-0200#1 | testing |
 | 2026-10-13 | `strategies/vwap_trend_pullback/v1.tsf.yaml` | explore-20261013-0138#1 | testing |
 | 2026-10-13 | `dual_keltner_counter` |  | archived: rejected (its inverse too); 20,430 events; excess -0.02 R |
@@ -44,4 +45,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-13 | `strategies/ichimoku_chikou_kijun_di/v1.tsf.yaml` | ichimoku-and-cloud-rules-gold-indices-with-costs#4 | testing |
 | 2026-10-13 | `strategies/ichimoku_dax_kumo/v1.tsf.yaml` | ichimoku-and-cloud-rules-gold-indices-with-costs#3 | testing |
 | 2026-10-13 | `strategies/ichimoku_gold_breakout/v1.tsf.yaml` | ichimoku-and-cloud-rules-gold-indices-with-costs#2 | testing |
-| 2026-10-13 | `ichimoku_cloud_confluence` | ichimoku-and-cloud-rules-gold-indices-with-costs#1 | archived: 3Y -0.23R/tr ±0.15 on 1121: loses now, the interval is below 0 |
