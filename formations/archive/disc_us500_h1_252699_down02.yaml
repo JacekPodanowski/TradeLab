@@ -1,0 +1,73 @@
+# Filed by the discovery scan us500_h1_252699 (src/tradelab/formations/discover.py, 2026-10-13); already counted in the ledger. The Formationer writes status and results.
+formation: '1'
+id: disc_us500_h1_252699_down02
+name: A tight range (1.0 ATR high to low) over 12 bars, before a 2-ATR move down within 6 bars (US500 H1)
+kind: breakout
+source:
+  type: discovered
+  ref: discovery scan us500_h1_252699 (rule v1, seed 20261012)
+  link: results/formations/discover/us500_h1_252699.md
+  chart: results/charts/disc_us500_h1_252699_down02_shape.svg
+  summary: 'One of the k-means clusters of the 12-close paths (in ATR(14) against the last close) that came before
+    a 2-ATR move down within 6 bars, 2016-04-01 to 2026-04-01: 440 members over 11 years, 12.8% of its 3045 occurrences
+    against 10.9% of all bars (in-sample counts, not a test). Counted in the ledger''s pool formations when the
+    scan found it.'
+description: 'On H1 bars: the last 12 closes make a tight range (1.0 ATR high to low) over 12 bars (within 2.3473
+  ATR of the cluster''s centre, the scan''s own distance), and a 2-ATR move down within 6 bars is claimed to follow.'
+market:
+  symbols:
+  - US500
+  timeframes:
+  - H1
+params:
+  radius: 2.3473
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  shape:
+    fn: shape
+    centroid:
+    - -0.9824
+    - -0.9605
+    - -0.9093
+    - -0.8332
+    - -0.7545
+    - -0.6455
+    - -0.5375
+    - -0.4727
+    - -0.4135
+    - -0.3353
+    - -0.241
+    - 0.0
+    atr_length: 14
+    clip: 8.0
+detect:
+  short: shape <= $radius
+claim:
+  horizon_bars: 6
+  direction: with
+  move_atr: 2.0
+status: rejected
+results:
+  tested: '2026-10-13'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 3224
+  excess_r: 0.032
+  ci: [-0.003, 0.067]
+  p: 0.13652
+  q: 0.5433
+  hit: 0.212
+  baseline_hit: 0.204
+  backtest:
+    trades: 4706
+    e_r: -0.284
+    ci: [-0.312, -0.256]
+    pf: 0.59
+    total_r: -1336.9
+    cost_atr: 0.275
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.03 R, 90% CI top +0.07 < 0.1; as a trade -0.28R after costs on 4706'
+  report: results/formations/disc_us500_h1_252699_down02.md

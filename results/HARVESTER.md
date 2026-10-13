@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** idle
+**Agent:** running `explore-20261013-0258` since 2026-10-13T02:59:08Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -13,11 +13,11 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `gold-fx-d1-short-term-patterns-exact-rules` | result in research/inbox/free/gold-fx-d1-short-term-patterns-exact-rules.md (2026-10-13) · 2 searches of about 10 |
 | `fx-majors-d1-h4-trend-rules-after-costs` | result in research/inbox/free/fx-majors-d1-h4-trend-rules-after-costs.md (2026-10-13) · 16 searches of about 10 |
 | `oil-xtiusd-trend-and-inventory-day-rules` | result in research/inbox/free/oil-xtiusd-trend-and-inventory-day-rules.md (2026-10-13) · 17 searches of about 10 |
-| `explore-20261013-0118` | result in research/inbox/free/explore-20261013-0118.md (2026-10-13) · 12 searches of about 15 |
 | `explore-20261013-0138` | result in research/inbox/free/explore-20261013-0138.md (2026-10-13) · 61 searches of about 15 |
 | `explore-20261013-0200` | result in research/inbox/free/explore-20261013-0200.md (2026-10-13) · 23 searches of about 15 |
 | `explore-20261013-0218` | result in research/inbox/free/explore-20261013-0218.md (2026-10-13) · 58 searches of about 15 |
 | `explore-20261013-0241` | result in research/inbox/free/explore-20261013-0241.md (2026-10-13) · 10 searches of about 15 |
+| `explore-20261013-0258` | running |
 
 ## Imports
 
@@ -25,8 +25,8 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-10-13 | `strategies/td_setup_reversal/v1.tsf.yaml` | explore-20261013-0241#2 | testing |
-| 2026-10-13 | `formations/td_setup_9_exhaustion.yaml` | explore-20261013-0241#1 | testing |
+| 2026-10-13 | `td_setup_reversal` | explore-20261013-0241#2 | archived: 3Y -0.07R/tr ±0.03 on 2315: loses now, the interval is below 0 |
+| 2026-10-13 | `td_setup_9_exhaustion` |  | archived: rejected; 16,602 events; excess +0.01 R; as a trade -0.09R after costs on 17,299 |
 | 2026-10-13 | `r_breaker` | explore-20261013-0218#1 | archived: 3Y -0.046R/tr on 2181 (not above +0.02: no edge now), 10Y -290.8R (-0.04R/tr) on |
 | 2026-10-13 | `strategies/gaussian_macd_rsi/v1.tsf.yaml` | explore-20261013-0200#1 | testing |
 | 2026-10-13 | `strategies/vwap_trend_pullback/v1.tsf.yaml` | explore-20261013-0138#1 | testing |

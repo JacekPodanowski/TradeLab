@@ -1,0 +1,73 @@
+# Filed by the discovery scan us500_h4_252699 (src/tradelab/formations/discover.py, 2026-10-13); already counted in the ledger. The Formationer writes status and results.
+formation: '1'
+id: disc_us500_h4_252699_up02
+name: A tight range (1.4 ATR high to low) over 12 bars, before a 2-ATR move up within 6 bars (US500 H4)
+kind: breakout
+source:
+  type: discovered
+  ref: discovery scan us500_h4_252699 (rule v1, seed 20261012)
+  link: results/formations/discover/us500_h4_252699.md
+  chart: results/charts/disc_us500_h4_252699_up02_shape.svg
+  summary: 'One of the k-means clusters of the 12-close paths (in ATR(14) against the last close) that came before
+    a 2-ATR move up within 6 bars, 2016-04-01 to 2026-04-01: 273 members over 11 years, 12.0% of its 1412 occurrences
+    against 12.6% of all bars (in-sample counts, not a test). Counted in the ledger''s pool formations when the
+    scan found it.'
+description: 'On H4 bars: the last 12 closes make a tight range (1.4 ATR high to low) over 12 bars (within 3.9427
+  ATR of the cluster''s centre, the scan''s own distance), and a 2-ATR move up within 6 bars is claimed to follow.'
+market:
+  symbols:
+  - US500
+  timeframes:
+  - H4
+params:
+  radius: 3.9427
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  shape:
+    fn: shape
+    centroid:
+    - -1.2788
+    - -1.2443
+    - -1.1782
+    - -1.0829
+    - -1.0453
+    - -0.7679
+    - -0.5621
+    - -0.3618
+    - -0.1627
+    - 0.0001
+    - 0.1694
+    - 0.0
+    atr_length: 14
+    clip: 8.0
+detect:
+  long: shape <= $radius
+claim:
+  horizon_bars: 6
+  direction: with
+  move_atr: 2.0
+status: rejected
+results:
+  tested: '2026-10-13'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 1197
+  excess_r: -0.022
+  ci: [-0.08, 0.036]
+  p: 0.52829
+  q: 0.9434
+  hit: 0.183
+  baseline_hit: 0.202
+  backtest:
+    trades: 1918
+    e_r: -0.13
+    ci: [-0.171, -0.09]
+    pf: 0.77
+    total_r: -250.1
+    cost_atr: 0.116
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.02 R, 90% CI top +0.04 < 0.1; as a trade -0.13R after costs on 1918'
+  report: results/formations/disc_us500_h4_252699_up02.md

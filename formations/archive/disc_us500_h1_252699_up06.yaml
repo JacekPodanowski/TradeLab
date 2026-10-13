@@ -1,0 +1,72 @@
+# Filed by the discovery scan us500_h1_252699 (src/tradelab/formations/discover.py, 2026-10-13); already counted in the ledger. The Formationer writes status and results.
+formation: '1'
+id: disc_us500_h1_252699_up06
+name: A steady rise of 3.2 ATR over 12 bars, before a 2-ATR move up within 6 bars (US500 H1)
+kind: continuation
+source:
+  type: discovered
+  ref: discovery scan us500_h1_252699 (rule v1, seed 20261012)
+  link: results/formations/discover/us500_h1_252699.md
+  chart: results/charts/disc_us500_h1_252699_up06_shape.svg
+  summary: 'One of the k-means clusters of the 12-close paths (in ATR(14) against the last close) that came before
+    a 2-ATR move up within 6 bars, 2016-04-01 to 2026-04-01: 124 members over 11 years, 14.8% of its 1071 occurrences
+    against 11.6% of all bars (in-sample counts, not a test). Counted in the ledger''s pool formations when the
+    scan found it.'
+description: 'On H1 bars: the last 12 closes make a steady rise of 3.2 ATR over 12 bars (within 2.9021 ATR of the
+  cluster''s centre, the scan''s own distance), and a 2-ATR move up within 6 bars is claimed to follow.'
+market:
+  symbols:
+  - US500
+  timeframes:
+  - H1
+params:
+  radius: 2.9021
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  shape:
+    fn: shape
+    centroid:
+    - -3.1823
+    - -3.2085
+    - -3.132
+    - -3.1137
+    - -3.0861
+    - -2.8756
+    - -2.7777
+    - -2.4802
+    - -2.1758
+    - -1.5679
+    - -0.4815
+    - 0.0
+    atr_length: 14
+    clip: 8.0
+detect:
+  long: shape <= $radius
+claim:
+  horizon_bars: 6
+  direction: with
+  move_atr: 2.0
+status: rejected
+results:
+  tested: '2026-10-13'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 1112
+  excess_r: 0.116
+  ci: [0.056, 0.175]
+  p: 0.00135
+  q: 0.0232
+  hit: 0.219
+  baseline_hit: 0.215
+  backtest:
+    trades: 1270
+    e_r: -0.11
+    ci: [-0.16, -0.06]
+    pf: 0.8
+    total_r: -140.2
+    cost_atr: 0.21
+    bracket: not needed
+  why: 'edge +0.12 R (q 0.023) doesn''t pay: -0.11R after costs'
+  report: results/formations/disc_us500_h1_252699_up06.md

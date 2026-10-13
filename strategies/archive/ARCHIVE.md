@@ -95,3 +95,4 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-13 · **formed_orb** · 3Y -0.049R/tr on 1273 (not above +0.02: no edge now), 10Y -267.7R (-0.08R/tr) on 3418: none overall
 - 2026-10-13 · **disc_usdjpy_h1_252699_up06_f** · 3Y +0.008R/tr on 467 (not above +0.02: no edge now), 10Y -64.8R (-0.04R/tr) on 1522: none overall
 - 2026-10-13 · **r_breaker** · 3Y -0.046R/tr on 2181 (not above +0.02: no edge now), 10Y -290.8R (-0.04R/tr) on 7422: none overall
+- 2026-10-13 · **td_setup_reversal** · 3Y -0.07R/tr ±0.03 on 2315: loses now, the interval is below 0

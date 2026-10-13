@@ -1,0 +1,73 @@
+# Filed by the discovery scan xtiusd_h4_252699 (src/tradelab/formations/discover.py, 2026-10-13); already counted in the ledger. The Formationer writes status and results.
+formation: '1'
+id: disc_xtiusd_h4_252699_down02
+name: A steady fall of 1.5 ATR over 12 bars, before a 2-ATR move down within 6 bars (XTIUSD H4)
+kind: continuation
+source:
+  type: discovered
+  ref: discovery scan xtiusd_h4_252699 (rule v1, seed 20261012)
+  link: results/formations/discover/xtiusd_h4_252699.md
+  chart: results/charts/disc_xtiusd_h4_252699_down02_shape.svg
+  summary: 'One of the k-means clusters of the 12-close paths (in ATR(14) against the last close) that came before
+    a 2-ATR move down within 6 bars, 2016-04-01 to 2026-04-01: 179 members over 10 years, 12.7% of its 1073 occurrences
+    against 12.0% of all bars (in-sample counts, not a test). Counted in the ledger''s pool formations when the
+    scan found it.'
+description: 'On H4 bars: the last 12 closes make a steady fall of 1.5 ATR over 12 bars (within 4.2323 ATR of the
+  cluster''s centre, the scan''s own distance), and a 2-ATR move down within 6 bars is claimed to follow.'
+market:
+  symbols:
+  - XTIUSD
+  timeframes:
+  - H4
+params:
+  radius: 4.2323
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  shape:
+    fn: shape
+    centroid:
+    - 1.4761
+    - 1.4871
+    - 1.3499
+    - 1.4101
+    - 1.4455
+    - 1.1045
+    - 0.7992
+    - 0.4851
+    - 0.3279
+    - 0.0504
+    - -0.2038
+    - 0.0
+    atr_length: 14
+    clip: 8.0
+detect:
+  short: shape <= $radius
+claim:
+  horizon_bars: 6
+  direction: with
+  move_atr: 2.0
+status: rejected
+results:
+  tested: '2026-10-13'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 893
+  excess_r: 0.04
+  ci: [-0.03, 0.109]
+  p: 0.35071
+  q: 0.8017
+  hit: 0.237
+  baseline_hit: 0.212
+  backtest:
+    trades: 1487
+    e_r: -0.122
+    ci: [-0.175, -0.07]
+    pf: 0.8
+    total_r: -181.7
+    cost_atr: 0.097
+    bracket: not needed
+    screen: true
+  why: 'doesn''t pay: excess +0.04 R (q 0.802), but as a trade -0.12R after costs, 90% CI top -0.07 < 0 on 1487'
+  report: results/formations/disc_xtiusd_h4_252699_down02.md

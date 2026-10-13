@@ -18,12 +18,12 @@ Research queue: empty: the cores are free.
 - evolver: 7 search(es) → results/EVOLVER.md: 6 kept, 1 refused, 0 error(s)
   - ger40_h1_dual_ma_long_trend: nothing (no evolution: no step better on train, at full and half steps)
   - ichimoku_dax_kumo: nothing (no evolution: no step better on train, at full and half steps)
-- drafts from the free agents → research/intake.jsonl: 14 archived, 1 duplicate, 22 imported
+- drafts from the free agents → research/intake.jsonl: 16 archived, 1 duplicate, 22 imported
   - nr7_breakout: duplicate (knowledge/failed.md names it: - **K-volatility-003 · Compression comes before ex)
-- archived: 99 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- archived: 121 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-13 · **ichimoku_cloud_confluence** · 3Y -0.23R/tr ±0.15 on 1121: loses now, the interval is below 0
   - 2026-10-13 · **jp225_orb** · 3Y -0.048R/tr on 428 (not above +0.02: no edge now), 10Y -84.8R (-0.07R/tr) on 1236: none overall
-  - … 97 more
+  - … 119 more
 - nothing new: version switches, strategies from formations
 
 Decisions left for the Manager:
@@ -48,12 +48,12 @@ Decisions left for the Manager:
 - evolver: 7 search(es) → results/EVOLVER.md: 6 kept, 1 refused, 0 error(s)
   - ger40_h1_dual_ma_long_trend: nothing (no evolution: no step better on train, at full and half steps)
   - ichimoku_dax_kumo: nothing (no evolution: no step better on train, at full and half steps)
-- drafts from the free agents → research/intake.jsonl: 14 archived, 1 duplicate, 22 imported
+- drafts from the free agents → research/intake.jsonl: 16 archived, 1 duplicate, 22 imported
   - nr7_breakout: duplicate (knowledge/failed.md names it: - **K-volatility-003 · Compression comes before ex)
-- archived: 99 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- archived: 121 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-13 · **ichimoku_cloud_confluence** · 3Y -0.23R/tr ±0.15 on 1121: loses now, the interval is below 0
   - 2026-10-13 · **jp225_orb** · 3Y -0.048R/tr on 428 (not above +0.02: no edge now), 10Y -84.8R (-0.07R/tr) on 1236: none overall
-  - … 97 more
+  - … 119 more
 - nothing new: version switches, strategies from formations
 
 Decisions left for the Inventor:

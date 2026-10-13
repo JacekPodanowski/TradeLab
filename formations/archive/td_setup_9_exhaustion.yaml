@@ -54,4 +54,26 @@ claim:
   horizon_bars: 10
   direction: with
   move_atr: 1.0
-status: untested
+status: rejected
+results:
+  tested: '2026-10-13'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 16602
+  excess_r: 0.01
+  ci: [-0.005, 0.024]
+  p: 0.25964
+  q: 0.7168
+  hit: 0.471
+  baseline_hit: 0.467
+  backtest:
+    trades: 17299
+    e_r: -0.094
+    ci: [-0.109, -0.08]
+    pf: 0.82
+    total_r: -1632.4
+    cost_atr: 0.104
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.01 R, 90% CI top +0.02 < 0.1; as a trade -0.09R after costs on 17299'
+  report: results/formations/td_setup_9_exhaustion.md
