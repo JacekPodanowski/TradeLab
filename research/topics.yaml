@@ -13,19 +13,19 @@
 # GitHub repos first (owner, 2026-10-05): repos with code and published results are the top source.
 
 topics:
-  # Manager 2026-10-13 01:00: the five reviewed topics removed; new gaps: Ichimoku and silver survivors, index dip-buy, gold/FX D1 short-term patterns, FX majors trend after costs, oil trend and inventory days
-  - id: ichimoku-and-cloud-rules-gold-indices-with-costs
-    topic: "Ichimoku (cloud, Tenkan/Kijun, Chikou) entry rules on XAUUSD, XAGUSD, NAS100, GER40 on H1 to D1 with exact stops/targets and a tester result after costs (trade count, years 2016+). Prefer GitHub EAs and MQL5 CodeBase with a results table. Skip plain Tenkan/Kijun crosses without a cloud filter (already tested)."
+  # Manager 2026-10-13 13:00: the five reviewed topics removed; new gaps: gold sessions, index calendar effects, crypto D1 trend, FX carry/vol, TradingView XAUUSD scan
+  - id: gold-session-and-calendar-rules-after-costs
+    topic: "XAUUSD session (Asia/London/NY) and calendar rules (fix times, month-end, FOMC day) on M15 to H4 with exact entry/exit and published results after costs, 2016+. Skip ORB variants and Ichimoku (tested)."
     searches: 10
-  - id: index-daily-dip-buy-rules-after-costs
-    topic: "NAS100, US500, GER40 daily-bar dip-buy rules (RSI(2), consecutive down closes, close below a short MA in an uptrend) with published results after costs and financing: exact entry/exit, trade count over 5+ years. Skip Turnaround Tuesday and IBS (already tested)."
+  - id: index-calendar-effects-nas100-us500-ger40
+    topic: "Turn-of-month, pre-holiday, options-expiry week and FOMC-day rules on NAS100, US500, GER40 (daily bars) with trade counts and results after costs and financing, 2016+. Skip Turnaround Tuesday and IBS (tested)."
     searches: 10
-  - id: gold-fx-d1-short-term-patterns-exact-rules
-    topic: "Larry Williams, Raschke and Crabel style short-term daily patterns (outside day, narrow-range NR4/NR7 breakout, 3-day pullback) on XAUUSD and FX majors with exact rules and tester results after costs, 2016+. Skip ORB variants and Dual Thrust (archived)."
+  - id: crypto-btc-eth-d1-trend-rules-with-fees
+    topic: "BTCUSD and ETHUSD D1/H4 trend and breakout rules with published out-of-sample results after fees and funding: exact rules, trade count, 2018+. Skip Aroon, Williams %R and single textbook oscillators (rejected)."
     searches: 10
-  - id: fx-majors-d1-h4-trend-rules-after-costs
-    topic: "EURUSD, GBPUSD, USDJPY, AUDUSD D1/H4 trend rules (MA, Donchian, time-series momentum) with published out-of-sample results after spread and swap: exact rules, trade count, years 2016+. Prefer GitHub repos and QuantConnect/ProRealCode write-ups with numbers."
+  - id: fx-carry-and-volatility-regime-rules-d1
+    topic: "FX majors D1 carry/volatility-regime filters (rate differential, realised-vol percentile, trend-with-vol-filter) with exact rules and results after swap, 2016+; GitHub and QuantConnect write-ups preferred."
     searches: 10
-  - id: oil-xtiusd-trend-and-inventory-day-rules
-    topic: "WTI crude (XTIUSD) trend and EIA-inventory-Wednesday rules on H1 to D1 with exact entry/exit and published results after costs and roll: trade count, years 2016+. Skip pure seasonality and MA(20/50) longs (archived)."
+  - id: tradingview-xauusd-m15-h1-strategy-scan
+    topic: "TradingView public strategy scripts for XAUUSD on M15/H1 with exact rules (entry, stop, target, session) and stated backtest results after commission/slippage; open-source only, prefer more than 100 trades."
     searches: 10
