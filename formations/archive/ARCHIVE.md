@@ -191,3 +191,29 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-13 · **disc_xauusd_h1_252699_up03** · rejected; 2,912 events; excess +0.02 R; as a trade -0.07R after costs on 3,484
 - 2026-10-13 · **disc_xauusd_h1_252699_up04** · rejected; 1,932 events; excess -0.07 R; as a trade -0.14R after costs on 2,781
 - 2026-10-13 · **disc_xauusd_h1_252699_up05** · rejected; 2,118 events; excess +0.00 R; as a trade -0.09R after costs on 2,543
+- 2026-10-13 · **asia_expansion_reversal** · rejected; 10,668 events; excess +0.03 R; as a trade -0.52R after costs on 10,830
+- 2026-10-13 · **dual_keltner_counter** (+ its inverse) · rejected (its inverse too); 20,430 events; excess -0.02 R
+- 2026-10-13 · **reversed_donchian_mr** · rejected; 5,626 events; excess -0.03 R; as a trade -0.16R after costs on 10,662
+- 2026-10-13 · **disc_eurusd_h1_252699_down01** · rejected; 3,246 events; excess +0.01 R; as a trade -0.09R after costs on 4,205
+- 2026-10-13 · **disc_eurusd_h1_252699_down02** · rejected; 2,642 events; excess +0.01 R; as a trade -0.07R after costs on 3,601
+- 2026-10-13 · **disc_eurusd_h1_252699_down03** · rejected; 3,221 events; excess -0.00 R; as a trade -0.11R after costs on 3,946
+- 2026-10-13 · **disc_eurusd_h1_252699_down04** (+ its inverse) · rejected (its inverse too); 2,335 events; excess -0.06 R
+- 2026-10-13 · **disc_eurusd_h1_252699_down05** · rejected; 1,341 events; excess +0.02 R; as a trade -0.08R after costs on 1,920
+- 2026-10-13 · **disc_eurusd_h1_252699_up01** · rejected; 3,410 events; excess -0.02 R; as a trade -0.12R after costs on 4,350
+- 2026-10-13 · **disc_eurusd_h1_252699_up02** · rejected; 2,512 events; excess +0.07 R; as a trade -0.06R after costs on 3,188
+- 2026-10-13 · **disc_eurusd_h1_252699_up03** · rejected; 2,992 events; excess -0.00 R; as a trade -0.11R after costs on 3,594
+- 2026-10-13 · **disc_eurusd_h1_252699_up04** · rejected; 1,826 events; excess +0.07 R; as a trade -0.07R after costs on 2,546
+- 2026-10-13 · **disc_eurusd_h1_252699_up05** · rejected; 2,115 events; excess -0.03 R; as a trade -0.14R after costs on 2,572
+- 2026-10-13 · **disc_eurusd_h1_252699_up06** · rejected; 865 events; excess +0.04 R; as a trade -0.12R after costs on 1,313
+- 2026-10-13 · **disc_gbpusd_h1_252699_down01** · rejected; 3,238 events; excess +0.03 R; as a trade -0.07R after costs on 4,103
+- 2026-10-13 · **disc_gbpusd_h1_252699_down02** · rejected; 2,507 events; excess +0.00 R; as a trade -0.09R after costs on 3,431
+- 2026-10-13 · **disc_gbpusd_h1_252699_down03** · rejected; 3,378 events; excess +0.01 R; as a trade -0.09R after costs on 4,221
+- 2026-10-13 · **disc_gbpusd_h1_252699_down04** · rejected; 2,401 events; excess -0.02 R; as a trade -0.12R after costs on 2,955
+- 2026-10-13 · **disc_gbpusd_h1_252699_down05** · rejected; 1,301 events; excess -0.04 R; as a trade -0.10R after costs on 1,868
+- 2026-10-13 · **disc_gbpusd_h1_252699_down06** · rejected; 1,010 events; excess -0.01 R; as a trade -0.10R after costs on 1,267
+- 2026-10-13 · **disc_gbpusd_h1_252699_up01** · rejected; 3,233 events; excess -0.00 R; as a trade -0.10R after costs on 4,116
+- 2026-10-13 · **disc_gbpusd_h1_252699_up02** · rejected; 2,728 events; excess +0.01 R; as a trade -0.10R after costs on 3,641
+- 2026-10-13 · **disc_gbpusd_h1_252699_up03** · rejected; 3,226 events; excess -0.00 R; as a trade -0.09R after costs on 3,937
+- 2026-10-13 · **disc_gbpusd_h1_252699_up04** · rejected; 1,752 events; excess +0.05 R; as a trade -0.07R after costs on 2,523
+- 2026-10-13 · **disc_gbpusd_h1_252699_up05** · rejected; 2,021 events; excess -0.00 R; as a trade -0.12R after costs on 2,433
+- 2026-10-13 · **disc_gbpusd_h1_252699_up06** · rejected; 594 events; excess +0.07 R; as a trade -0.08R after costs on 847

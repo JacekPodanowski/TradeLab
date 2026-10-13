@@ -3,16 +3,32 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- formation **disc_xauusd_h1_252699_down01**: rejected; 3,743 events; excess -0.02 R; as a trade -0.11R after costs on 5,002
-- formation **disc_xauusd_h1_252699_down02**: rejected; 3,453 events; excess +0.01 R; as a trade -0.11R after costs on 4,308
-- formation **disc_xauusd_h1_252699_down03**: rejected; 2,219 events; excess -0.04 R; as a trade -0.12R after costs on 3,215
-- formation **disc_xauusd_h1_252699_down04**: rejected; 2,139 events; excess +0.00 R; as a trade -0.10R after costs on 2,662
-- formation **disc_xauusd_h1_252699_down05**: rejected; 917 events; excess +0.01 R; as a trade -0.11R after costs on 1,421
-- formation **disc_xauusd_h1_252699_up01**: rejected; 3,390 events; excess +0.01 R; as a trade -0.09R after costs on 4,193
-- formation **disc_xauusd_h1_252699_up02**: rejected; 2,869 events; excess +0.01 R; as a trade -0.08R after costs on 3,707
-- formation **disc_xauusd_h1_252699_up03**: rejected; 2,912 events; excess +0.02 R; as a trade -0.07R after costs on 3,484
-- formation **disc_xauusd_h1_252699_up04**: rejected; 1,932 events; excess -0.07 R; as a trade -0.14R after costs on 2,781
-- formation **disc_xauusd_h1_252699_up05**: rejected; 2,118 events; excess +0.00 R; as a trade -0.09R after costs on 2,543
+- formation **asia_expansion_reversal**: rejected; 10,668 events; excess +0.03 R; as a trade -0.52R after costs on 10,830
+- formation **dual_keltner_counter**: rejected (its inverse too); 20,430 events; excess -0.02 R
+- formation **reversed_donchian_mr**: rejected; 5,626 events; excess -0.03 R; as a trade -0.16R after costs on 10,662
+- formation **disc_eurusd_h1_252699_down01**: rejected; 3,246 events; excess +0.01 R; as a trade -0.09R after costs on 4,205
+- formation **disc_eurusd_h1_252699_down02**: rejected; 2,642 events; excess +0.01 R; as a trade -0.07R after costs on 3,601
+- formation **disc_eurusd_h1_252699_down03**: rejected; 3,221 events; excess -0.00 R; as a trade -0.11R after costs on 3,946
+- formation **disc_eurusd_h1_252699_down04**: rejected (its inverse too); 2,335 events; excess -0.06 R
+- formation **disc_eurusd_h1_252699_down05**: rejected; 1,341 events; excess +0.02 R; as a trade -0.08R after costs on 1,920
+- formation **disc_eurusd_h1_252699_up01**: rejected; 3,410 events; excess -0.02 R; as a trade -0.12R after costs on 4,350
+- formation **disc_eurusd_h1_252699_up02**: rejected; 2,512 events; excess +0.07 R; as a trade -0.06R after costs on 3,188
+- formation **disc_eurusd_h1_252699_up03**: rejected; 2,992 events; excess -0.00 R; as a trade -0.11R after costs on 3,594
+- formation **disc_eurusd_h1_252699_up04**: rejected; 1,826 events; excess +0.07 R; as a trade -0.07R after costs on 2,546
+- formation **disc_eurusd_h1_252699_up05**: rejected; 2,115 events; excess -0.03 R; as a trade -0.14R after costs on 2,572
+- formation **disc_eurusd_h1_252699_up06**: rejected; 865 events; excess +0.04 R; as a trade -0.12R after costs on 1,313
+- formation **disc_gbpusd_h1_252699_down01**: rejected; 3,238 events; excess +0.03 R; as a trade -0.07R after costs on 4,103
+- formation **disc_gbpusd_h1_252699_down02**: rejected; 2,507 events; excess +0.00 R; as a trade -0.09R after costs on 3,431
+- formation **disc_gbpusd_h1_252699_down03**: rejected; 3,378 events; excess +0.01 R; as a trade -0.09R after costs on 4,221
+- formation **disc_gbpusd_h1_252699_down04**: rejected; 2,401 events; excess -0.02 R; as a trade -0.12R after costs on 2,955
+- formation **disc_gbpusd_h1_252699_down05**: rejected; 1,301 events; excess -0.04 R; as a trade -0.10R after costs on 1,868
+- formation **disc_gbpusd_h1_252699_down06**: rejected; 1,010 events; excess -0.01 R; as a trade -0.10R after costs on 1,267
+- formation **disc_gbpusd_h1_252699_up01**: rejected; 3,233 events; excess -0.00 R; as a trade -0.10R after costs on 4,116
+- formation **disc_gbpusd_h1_252699_up02**: rejected; 2,728 events; excess +0.01 R; as a trade -0.10R after costs on 3,641
+- formation **disc_gbpusd_h1_252699_up03**: rejected; 3,226 events; excess -0.00 R; as a trade -0.09R after costs on 3,937
+- formation **disc_gbpusd_h1_252699_up04**: rejected; 1,752 events; excess +0.05 R; as a trade -0.07R after costs on 2,523
+- formation **disc_gbpusd_h1_252699_up05**: rejected; 2,021 events; excess -0.00 R; as a trade -0.12R after costs on 2,433
+- formation **disc_gbpusd_h1_252699_up06**: rejected; 594 events; excess +0.07 R; as a trade -0.08R after costs on 847
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-13 · **three_day_pullback** · 3Y -0.040R/tr on 781 (not above +0.02: no edge now), 10Y -116.7R (-0.04R/tr) on 2662: none overall
@@ -105,9 +121,11 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-10-03 · **ema_pullback** · 3Y -0.10R/tr ±0.02 on 9612 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02)
 - strategy: 2026-10-03 · **donchian_trend** · 3Y -0.05R/tr ±0.04 on 4683 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02)
 - formation: 2026-10-13 · **xtiusd_eia_third_halfhour_momentum** · rejected; 536 events; excess +0.07 R; as a trade -0.16R after costs on 703
+- formation: 2026-10-13 · **reversed_donchian_mr** · rejected; 5,626 events; excess -0.03 R; as a trade -0.16R after costs on 10,662
 - formation: 2026-10-13 · **outside_day_reversal** · rejected; 3,884 events; excess +0.00 R; as a trade -0.26R after costs on 3,812
 - formation: 2026-10-13 · **fx_d1_momentum_signflip_wide** · rejected; 1,079 events; excess -0.05 R; as a trade -0.15R after costs on 1,198
 - formation: 2026-10-13 · **fx_d1_momentum_signflip** · superseded by fx_d1_momentum_signflip_wide (the same claim on more data: rejected); 144 events; excess -0.05 R; as a trade -0.16R after costs on 149
+- formation: 2026-10-13 · **dual_keltner_counter** (+ its inverse) · rejected (its inverse too); 20,430 events; excess -0.02 R
 - formation: 2026-10-13 · **disc_xauusd_h1_252699_up05** · rejected; 2,118 events; excess +0.00 R; as a trade -0.09R after costs on 2,543
 - formation: 2026-10-13 · **disc_xauusd_h1_252699_up04** · rejected; 1,932 events; excess -0.07 R; as a trade -0.14R after costs on 2,781
 - formation: 2026-10-13 · **disc_xauusd_h1_252699_up03** · rejected; 2,912 events; excess +0.02 R; as a trade -0.07R after costs on 3,484
@@ -118,6 +136,30 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - formation: 2026-10-13 · **disc_xauusd_h1_252699_down03** · rejected; 2,219 events; excess -0.04 R; as a trade -0.12R after costs on 3,215
 - formation: 2026-10-13 · **disc_xauusd_h1_252699_down02** · rejected; 3,453 events; excess +0.01 R; as a trade -0.11R after costs on 4,308
 - formation: 2026-10-13 · **disc_xauusd_h1_252699_down01** · rejected; 3,743 events; excess -0.02 R; as a trade -0.11R after costs on 5,002
+- formation: 2026-10-13 · **disc_gbpusd_h1_252699_up06** · rejected; 594 events; excess +0.07 R; as a trade -0.08R after costs on 847
+- formation: 2026-10-13 · **disc_gbpusd_h1_252699_up05** · rejected; 2,021 events; excess -0.00 R; as a trade -0.12R after costs on 2,433
+- formation: 2026-10-13 · **disc_gbpusd_h1_252699_up04** · rejected; 1,752 events; excess +0.05 R; as a trade -0.07R after costs on 2,523
+- formation: 2026-10-13 · **disc_gbpusd_h1_252699_up03** · rejected; 3,226 events; excess -0.00 R; as a trade -0.09R after costs on 3,937
+- formation: 2026-10-13 · **disc_gbpusd_h1_252699_up02** · rejected; 2,728 events; excess +0.01 R; as a trade -0.10R after costs on 3,641
+- formation: 2026-10-13 · **disc_gbpusd_h1_252699_up01** · rejected; 3,233 events; excess -0.00 R; as a trade -0.10R after costs on 4,116
+- formation: 2026-10-13 · **disc_gbpusd_h1_252699_down06** · rejected; 1,010 events; excess -0.01 R; as a trade -0.10R after costs on 1,267
+- formation: 2026-10-13 · **disc_gbpusd_h1_252699_down05** · rejected; 1,301 events; excess -0.04 R; as a trade -0.10R after costs on 1,868
+- formation: 2026-10-13 · **disc_gbpusd_h1_252699_down04** · rejected; 2,401 events; excess -0.02 R; as a trade -0.12R after costs on 2,955
+- formation: 2026-10-13 · **disc_gbpusd_h1_252699_down03** · rejected; 3,378 events; excess +0.01 R; as a trade -0.09R after costs on 4,221
+- formation: 2026-10-13 · **disc_gbpusd_h1_252699_down02** · rejected; 2,507 events; excess +0.00 R; as a trade -0.09R after costs on 3,431
+- formation: 2026-10-13 · **disc_gbpusd_h1_252699_down01** · rejected; 3,238 events; excess +0.03 R; as a trade -0.07R after costs on 4,103
+- formation: 2026-10-13 · **disc_eurusd_h1_252699_up06** · rejected; 865 events; excess +0.04 R; as a trade -0.12R after costs on 1,313
+- formation: 2026-10-13 · **disc_eurusd_h1_252699_up05** · rejected; 2,115 events; excess -0.03 R; as a trade -0.14R after costs on 2,572
+- formation: 2026-10-13 · **disc_eurusd_h1_252699_up04** · rejected; 1,826 events; excess +0.07 R; as a trade -0.07R after costs on 2,546
+- formation: 2026-10-13 · **disc_eurusd_h1_252699_up03** · rejected; 2,992 events; excess -0.00 R; as a trade -0.11R after costs on 3,594
+- formation: 2026-10-13 · **disc_eurusd_h1_252699_up02** · rejected; 2,512 events; excess +0.07 R; as a trade -0.06R after costs on 3,188
+- formation: 2026-10-13 · **disc_eurusd_h1_252699_up01** · rejected; 3,410 events; excess -0.02 R; as a trade -0.12R after costs on 4,350
+- formation: 2026-10-13 · **disc_eurusd_h1_252699_down05** · rejected; 1,341 events; excess +0.02 R; as a trade -0.08R after costs on 1,920
+- formation: 2026-10-13 · **disc_eurusd_h1_252699_down04** (+ its inverse) · rejected (its inverse too); 2,335 events; excess -0.06 R
+- formation: 2026-10-13 · **disc_eurusd_h1_252699_down03** · rejected; 3,221 events; excess -0.00 R; as a trade -0.11R after costs on 3,946
+- formation: 2026-10-13 · **disc_eurusd_h1_252699_down02** · rejected; 2,642 events; excess +0.01 R; as a trade -0.07R after costs on 3,601
+- formation: 2026-10-13 · **disc_eurusd_h1_252699_down01** · rejected; 3,246 events; excess +0.01 R; as a trade -0.09R after costs on 4,205
+- formation: 2026-10-13 · **asia_expansion_reversal** · rejected; 10,668 events; excess +0.03 R; as a trade -0.52R after costs on 10,830
 - formation: 2026-10-12 · **xauusd_rsi_momentum_wide** · rejected; 33,157 events; excess +0.03 R; as a trade -0.19R after costs on 57,840
 - formation: 2026-10-12 · **xauusd_rsi_momentum** · superseded by xauusd_rsi_momentum_wide (the same claim on more data: rejected); 583 events; excess +0.07 R; as a trade -0.03R after costs on 1,009
 - formation: 2026-10-12 · **xauusd_pivot_london_pullback** · rejected; 950 events; excess +0.01 R; as a trade -0.16R after costs on 1,569

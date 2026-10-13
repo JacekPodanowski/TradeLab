@@ -1,5 +1,5 @@
-# BACKFILL  2026-10-13 01:18 UTC
-cells 896: done 896
+# BACKFILL  2026-10-13 01:44 UTC
+cells 880: done 880
 engine: ready
 read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge shows only when the interval stays above 0; ! = data warning (below); 5Y/10Y run first where 3Y is promising or 1Y or 3Y is positive, the other tracks last in the Lab's free time (held = waiting for 3Y, or for its symbol's history to finish downloading); stale = done under an older cost model, running again under costs v3; score = the version's swing score, its total R ÷ (sd of its daily R × √days) over all its tracks: the climb and the switch compare versions by it (CLAUDE.md task F, docs/EVOLUTION.md §4.2)
 
@@ -14,9 +14,8 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | crypto_donchian_trend@v2 | +5.8R 19tr (+0.30R/tr ±0.81) score +0.61 n<100 | +26.7R 50tr (+0.53R/tr ±0.62) score +1.39 n<100 | +40.4R 75tr (+0.54R/tr ±0.48) score +1.80 n<100 | +67.8R 126tr (+0.54R/tr ±0.39) score +2.20 ! |
 | crypto_donchian_trend@v3 | -1.5R 24tr (-0.06R/tr ±0.76) score -0.13 n<100 | +15.1R 67tr (+0.22R/tr ±0.53) score +0.69 n<100 | +25.9R 106tr (+0.24R/tr ±0.42) score +0.92 | +31.1R 174tr (+0.18R/tr ±0.34) score +0.82 ! |
 | disc_nas100_h1_252699_up06_f@v1 | -0.6R 74tr (-0.01R/tr ±0.13) score -0.10 n<100 | +18.4R 251tr (+0.07R/tr ±0.09) score +1.35 | +28.0R 408tr (+0.07R/tr ±0.07) score +1.61 | +9.1R 840tr (+0.01R/tr ±0.05) score +0.36 |
+| disc_usdjpy_h1_252699_up06_f@v1 | +0.1R 155tr (+0.00R/tr ±0.16) score +0.01 | +3.7R 467tr (+0.01R/tr ±0.09) score +0.14 | -19.4R 805tr (-0.02R/tr ±0.07) score -0.56 | -64.8R 1522tr (-0.04R/tr ±0.05) score -1.42 |
 | ema200_adx_gold_cross@v1 | +5.4R 262tr (+0.02R/tr ±0.20) score +0.17 | +100.5R 782tr (+0.13R/tr ±0.12) score +1.70 | +62.2R 1259tr (+0.05R/tr ±0.09) score +0.85 | -155.8R 2515tr (-0.06R/tr ±0.06) score -1.58 |
-| fade_the_open@v1 | -35.9R 394tr (-0.09R/tr ±0.06) score -1.93 | -43.6R 1147tr (-0.04R/tr ±0.03) score -1.40 | -93.1R 2306tr (-0.04R/tr ±0.02) score -2.02 | -169.6R 4204tr (-0.04R/tr ±0.02) score -2.88 |
-| formed_orb@v1 | +39.4R 385tr (+0.10R/tr ±0.27) score +0.48 | -62.9R 1273tr (-0.05R/tr ±0.15) score -0.46 | +46.3R 1752tr (+0.03R/tr ±0.13) score +0.28 | -267.7R 3418tr (-0.08R/tr ±0.09) score -1.13 |
 | fx_ema_cross_daily_trend@v1 | +0.6R 106tr (+0.01R/tr ±0.26) score +0.03 | +13.0R 319tr (+0.04R/tr ±0.14) score +0.44 | +20.3R 446tr (+0.05R/tr ±0.11) score +0.61 | -18.6R 981tr (-0.02R/tr ±0.07) score -0.40 |
 | ger40_four_ema_long@v1 | +0.3R 427tr (+0.00R/tr ±0.00) score +2.66 | +0.5R 1042tr (+0.00R/tr ±0.00) score +2.80 | +0.6R 1734tr (+0.00R/tr ±0.00) score +2.23 | +0.4R 2910tr (+0.00R/tr ±0.00) score +1.03 |
 | ger40_four_ema_long@v2 | +19.5R 427tr (+0.05R/tr ±0.02) score +2.62 | +26.9R 1042tr (+0.03R/tr ±0.01) score +2.77 | +28.4R 1734tr (+0.02R/tr ±0.01) score +2.33 | +24.3R 2910tr (+0.01R/tr ±0.01) score +1.71 |

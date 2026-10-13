@@ -1,0 +1,66 @@
+# Written by the Lab from formation disc_usdjpy_h1_252699_up06 (more_data, 2026-10-13); it is not edited: a change is a v2.
+# The formation's report: results/formations/disc_usdjpy_h1_252699_up06.md
+tsf: '1.1'
+meta:
+  id: disc_usdjpy_h1_252699_up06_f
+  version: 1
+  name: A steady rise of 3.6 ATR over 12 bars, before a 2-ATR move up within 6 bars (USDJPY H1) (as a strategy)
+  author: lab
+  created: '2026-10-13'
+  scope: {type: general}
+  description: '[GENERAL] Works on: USDJPY.
+
+    From formation disc_usdjpy_h1_252699_up06, the Lab''s recipe for a formation whose interval is above 0 but not
+    yet confirmed (formations/to_strategy.py).'
+  tags: [formation, continuation]
+  lineage:
+    parent: null
+    origin: formation
+    changes: []
+    evidence:
+      formation: disc_usdjpy_h1_252699_up06
+      verdict: more_data
+      why: 'inconclusive: excess +0.06 R, q 0.284; as a trade -0.04R after costs on 1522'
+      event_study:
+        events: 1226
+        excess_r: 0.065
+        ci: [0.009, 0.121]
+        q: 0.284
+      mini_backtest:
+        trades: 1522
+        e_r: -0.043
+        ci: [-0.092, 0.007]
+      report: results/formations/disc_usdjpy_h1_252699_up06.md
+  source: formation disc_usdjpy_h1_252699_up06
+market:
+  symbols: [USDJPY]
+  timeframes: [H1]
+session:
+  timezone: UTC
+  entry_windows:
+  - ['00:00', '23:59']
+  max_hold_bars: 6
+params: {radius: 3.4287, sl_atr: 1.0, tp_atr: 2.0}
+indicators:
+  atr: {fn: atr, length: 14}
+  shape:
+    fn: shape
+    centroid: [-3.634, -3.6132, -3.5693, -3.4077, -3.2846, -3.0236, -2.6715, -2.2748, -1.9659, -1.4593, -0.4036,
+      0.0]
+    atr_length: 14
+    clip: 8.0
+open:
+  long:
+    trigger: shape <= $radius
+    order: {type: market}
+  one_position: true
+close:
+  stop_loss: {atr: $sl_atr}
+  take_profit: {atr: $tp_atr}
+  time_exit_bars: 6
+risk: {size: default}
+evolution:
+  tune:
+    sl_atr: {min: 0.5, max: 1.5, step: 0.25}
+    tp_atr: {min: 1.0, max: 3.0, step: 0.5}
+  objective: expectancy_r
