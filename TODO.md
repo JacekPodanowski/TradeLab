@@ -62,6 +62,11 @@ The research tools of Phase 3 are built and ran their first full passes on the L
 
 **Suggested model:** Haiku: running, reporting and simple tasks; hand the searches and reads to a Haiku subagent (CLAUDE.md Rules of work 13).
 
+#### Find why the VPS's cron stopped and 17 Trader rows wait (Keeper, 2026-10-13)
+Haiku (the Keeper), **PC only.** Small. The VPS's host cron (lab_ops and lab_watchdog) last ran 21:55 UTC; results/VPS.md is 20+ minutes old, while the Trader itself is TRADING (trader_status 22:15, heartbeat 7.8 s, bundle 8af155e0ab28 the same) and git on the VPS is current (git_status 22:18). The journal reports `17 rows not collected (oldest 2026-10-13T19:41:42)`. Check on `ssh vps1` (read only): `crontab -l` and `grep CRON /var/log/syslog | tail -20` (or `journalctl -u cron --since "2026-10-13 21:00"`), and `docker compose logs --tail 50 lab-sync`. Passing: the cause written under this task, and either the cron running again (results/VPS.md `at` time less than 15 min old) or a one-line cause for the Manager. A cron fix that needs a code change → a new small task. **Files:** TODO.md. **Docs:** none.
+
+**Suggested model:** Haiku: running, reporting and simple tasks; hand the searches and reads to a Haiku subagent (CLAUDE.md Rules of work 13).
+
 Read the results on `main` (`git pull`): the VPS Lab publishes them every 15 minutes. What you can't see there, ask for an ops file (`control/ops/<id>.yaml`, docs/VPS.md → Checks from the cloud) or check on the VPS (`ssh vps1`, repo in /opt/tradelab/TradeLab, read only: `docker compose ps`, `docker compose logs --tail 50 <service>`).
 
 ### Sonnet 1
