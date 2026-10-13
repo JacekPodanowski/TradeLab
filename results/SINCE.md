@@ -1,16 +1,19 @@
-# SINCE · 2026-10-12
+# SINCE · 2026-10-13
 
 What the Lab produced since the Manager's and the Inventor's last run, then the decisions left for each. Read this first, open a report only for a line that needs it (MANAGER.md 0, INVENTOR.md 0). Written by lab-sync; numbers are the analyzer's.
 
 Research queue: empty: the cores are free.
 
 ## Manager: since its last run (2026-10-12 23:22, 3c40060)
-- nothing new: backfill, formation verdicts, job answers, evolver searches, imports, archived, version switches, strategies from formations
+- formation verdicts: 1 new or moved → results/formations/INDEX.md:
+  - outside_day_reversal: needs_more_data → rejected (no edge: excess +0.00 R, 90% CI top +0.04 < 0.1; as a trade -0.26R after costs on 3812)
+- nothing new: backfill, job answers, evolver searches, imports, archived, version switches, strategies from formations
 
 Decisions left for the Manager:
 - survivors to check: bb_rsi_mean_reversion_h4@v1 (both tests answered); bb_rsi_mean_reversion_h4@v2 (both tests answered); ger40_four_ema_long@v1 (both tests answered) … (28 in all) → results/BACKFILL.md, results/jobs/
 - harvested drafts that survived (review against the item's Rules, MANAGER.md task 4): xauusd_h4_donchian, xauusd_h4_breakout_ema, golden_master, bb_rsi_mean_reversion_h4, ger40_h1_dual_ma_long_trend …
 - 'looks broken' items: 4 → results/ARCHIVE.md: strategy apex_180d_breakout: v1: 31 trades over 10Y (under 100): untes; strategy xagusd_h1_ema_cross: v1: 16 trades over 10Y (under 100): unte; strategy xrp_d1_adx_directional: v1: 59 trades over 10Y (under 100): u …
+- archive rule lists 0 strategy family(ies), 1 formation(s) → `tradelab archive suggest`
 - with the Inventor (7 days): apex_180d_breakout, btc_asian_sweep_reclaim, ema200_adx_gold_cross, fx_ema_cross_daily_trend, ger40_ma_stack_rsi_engulf_long …
 - formations inconclusive on all 10 years: trend_crash_rebound_wide
 
@@ -21,7 +24,7 @@ Decisions left for the Manager:
   - ger40_h1_dual_ma_long_trend@v3 (new): 3Y +0.17R/tr ±0.11 on 283 · 5Y +0.10R/tr ±0.08 on 477 · 10Y +0.08R/tr ±0.05 on 950
   - … 6 more
 - formation verdicts: 1 new or moved → results/formations/INDEX.md:
-  - ib_midpoint_reversal: rejected (no edge: excess -0.03 R, 90% CI top +0.03 < 0.1; as a trade -0.12R after costs on 1241)
+  - outside_day_reversal: needs_more_data → rejected (no edge: excess +0.00 R, 90% CI top +0.04 < 0.1; as a trade -0.26R after costs on 3812)
 - job answers: 12 new → results/jobs/<name>.md: auto-placebo-ger40_four_ema_long-v2, auto-placebo-ger40_h1_dual_ma_long_trend-v2, auto-placebo-ger40_h1_dual_ma_long_trend-v3 …
 - evolver: 4 search(es) → results/EVOLVER.md: 4 kept, 0 refused, 0 error(s)
   - ger40_four_ema_long: nothing (no evolution: no step better on train, at full and half steps)

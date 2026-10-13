@@ -2,13 +2,13 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** running `explore-20261012-2155` since 2026-10-12T22:55:53Z
+**Agent:** running `ichimoku-and-cloud-rules-gold-indices-with-costs` since 2026-10-12T23:55:55Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
 | topic | state |
 |---|---|
-| `ichimoku-and-cloud-rules-gold-indices-with-costs` | queued |
+| `ichimoku-and-cloud-rules-gold-indices-with-costs` | running |
 | `index-daily-dip-buy-rules-after-costs` | queued |
 | `gold-fx-d1-short-term-patterns-exact-rules` | queued |
 | `fx-majors-d1-h4-trend-rules-after-costs` | queued |
@@ -17,7 +17,7 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `explore-20261012-1552` | failed (2 tries): give it a new id to run it again |
 | `explore-20261012-1752` | failed (2 tries): give it a new id to run it again |
 | `explore-20261012-1954` | failed (2 tries): give it a new id to run it again |
-| `explore-20261012-2155` | running |
+| `explore-20261012-2155` | failed (2 tries): give it a new id to run it again |
 
 ## Imports
 

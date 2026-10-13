@@ -46,7 +46,26 @@ claim:
   horizon_bars: 20
   direction: against
   move_atr: 1.0
-status: needs_more_data
-results: {tested: '2026-10-12', study_v: 4, error: 'EvidenceError: decide.climb_better: unknown method ''climb_score''
-    (known: any, bh, bootstrap_better, ci, climb_better, climb_check, climb_noise, drawdown, dsr, effect, flip,
-    floor, folds, halving, mean, neighbours, online_fdr, oos, paired, pbo, ratio, sequential)', report: results/formations/outside_day_reversal.md}
+status: rejected
+results:
+  tested: '2026-10-13'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 3884
+  excess_r: 0.001
+  ci: [-0.035, 0.038]
+  p: 0.95559
+  q: 1.0
+  hit: 0.487
+  baseline_hit: 0.482
+  backtest:
+    trades: 3812
+    e_r: -0.258
+    ci: [-0.291, -0.225]
+    pf: 0.56
+    total_r: -982.7
+    cost_atr: 0.271
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.00 R, 90% CI top +0.04 < 0.1; as a trade -0.26R after costs on 3812'
+  report: results/formations/outside_day_reversal.md
