@@ -2,6 +2,19 @@
 # The Lab's knowledge lane runs each scan listed here once (results/formations/discover/<scan id>.md); every
 # candidate it finds is counted in the formations' multiple-testing total before any test. Optional per scan:
 # path (bars in the shape, 12), horizon (bars the move is measured over, 6), move_atr (the large move, 2.0 ATR);
-# changing one is a new scan, its candidates counted again. Agents may add scans (CLAUDE.md task C).
+# changing one is a new scan, its candidates counted again. A line `{symbols: [..], tfs: [..]}` is every pair.
+# Agents may add scans (CLAUDE.md task C) or take out one not run yet.
+#
+# pace: verdicts (the default) runs one new scan at a time, in this order, and only once every candidate filed
+# so far has its verdict: each scan adds ~10-24 trials to the Formationer's BH m, so a line that stops paying can
+# come out before it is counted. `pace: none` runs every due scan. Every scan, its count and its verdicts:
+# results/formations/discover/INDEX.md.
+#
+# Part 4 (2026-10-13): every symbol the Formationer uses (the 16 of its library), H1 then H4; the seven with
+# history from 2016 first.
+pace: verdicts
 scans:
   - {symbol: NAS100, tf: H1}
+  - {symbols: [XAUUSD, EURUSD, GBPUSD, USDJPY, BTCUSD, XTIUSD], tfs: [H1]}
+  - {symbols: [NAS100, XAUUSD, EURUSD, GBPUSD, USDJPY, BTCUSD, XTIUSD], tfs: [H4]}
+  - {symbols: [US500, GER40, XAGUSD, AUDUSD, USDCAD, ETHUSD, XRPUSD, SOLUSD, XMRUSD], tfs: [H1, H4]}

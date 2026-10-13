@@ -308,15 +308,28 @@ def apply(root: Path, data: Path, path: Path, out: dict, now: datetime | None = 
         write_verdict(path, "needs_more_data", results)
         write_report(root, f, "needs_more_data", results, None)
         write_index(root, data)
+        _discover_index(root, data, f)
         return f"{f['id']}: error ({out['error'].split(':')[0]})"
     status, results, extra = out["status"], out["results"], out["extra"]
     write_verdict(path, status, results)
     write_report(root, load(path), status, results, extra)
     write_inverse(root, f, extra, now)
     write_index(root, data)
+    _discover_index(root, data, f)
     _knowledge(root, f["id"], status, results)
     _strategy(root, f["id"])
     return f"{f['id']}: {status} ({results['why']})"
+
+
+def _discover_index(root: Path, data: Path, f: dict) -> None:
+    """A verdict on a discovered formation: results/formations/discover/INDEX.md reads it back (discover.py step 9)."""
+    if (f.get("source") or {}).get("type") != "discovered":
+        return
+    from .discover import write_index as discover_index
+    try:
+        discover_index(root, data)
+    except Exception:                                             # noqa: BLE001  a report, never the verdict
+        log.exception("results/formations/discover/INDEX.md not written")
 
 
 def _strategy(root: Path, fid: str) -> None:

@@ -210,3 +210,82 @@ def test_archive_and_restore_a_discovered_formation(filed):
     archive.restore(root, "formation", fid)
     assert (root / "formations" / "discovered" / f"{fid}.yaml").exists()
     assert (root / "results" / "charts" / f"{fid}_shape.svg").exists()
+
+
+# ---------------- part 4: every symbol, paced, each scan counted ----------------
+def _control(root: Path, text: str) -> None:
+    (root / "control").mkdir(exist_ok=True)
+    (root / "control" / "discover.yaml").write_text(text)
+
+
+def test_a_line_for_many_symbols_and_timeframes(tmp_path: Path):
+    _control(tmp_path, "scans:\n  - {symbol: NAS100, tf: H1}\n  - {symbols: [NAS100, XAUUSD], tfs: [H1, H4], move_atr: 2.0}\n")
+    assert [(s.symbol, s.tf) for s in dc.scans(tmp_path)] == [("NAS100", "H1"), ("NAS100", "H4"), ("XAUUSD", "H1"),
+                                                              ("XAUUSD", "H4")]          # listed twice: one scan
+
+
+def test_new_scans_run_one_at_a_time_after_the_verdicts(tmp_path: Path):
+    _control(tmp_path, "scans:\n  - {symbols: [NAS100, XAUUSD, EURUSD], tfs: [H1]}\n")
+    have = lambda sym: sym != "NAS100"                 # noqa: E731  NAS100's history isn't there: the next one goes
+    data = tmp_path / "data"
+    assert [s.symbol for s in dc.due(tmp_path, data, NOW.date(), have)] == ["XAUUSD"]
+    disc = tmp_path / "formations" / "discovered"
+    disc.mkdir(parents=True)
+    (disc / "disc_a.yaml").write_text("id: disc_a\nstatus: untested\n")
+    assert dc.waiting(tmp_path) == ["disc_a"] and dc.due(tmp_path, data, NOW.date(), have) == []
+    (disc / "disc_a.yaml").write_text("id: disc_a\nstatus: needs_more_data\n")
+    assert [s.symbol for s in dc.due(tmp_path, data, NOW.date(), have)] == ["XAUUSD"]
+    _control(tmp_path, "pace: none\nscans:\n  - {symbols: [NAS100, XAUUSD, EURUSD], tfs: [H1]}\n")
+    (disc / "disc_a.yaml").write_text("id: disc_a\nstatus: testing\n")
+    assert [s.symbol for s in dc.due(tmp_path, data, NOW.date(), have)] == ["XAUUSD", "EURUSD"]
+
+
+def test_a_failed_scan_is_paced_a_refile_is_not(tmp_path: Path):
+    _control(tmp_path, "scans:\n  - {symbols: [NAS100, XAUUSD], tfs: [H1]}\n")
+    data = tmp_path / "data"
+    a, b = dc.Scan("NAS100", "H1"), dc.Scan("XAUUSD", "H1")
+    dc._write_json(dc.out_json(data, a), {"scan": a.id, "at": NOW.isoformat(), "candidates": []})   # from before filing
+    dc._write_json(dc.out_json(data, b), {"scan": b.id, "at": "2026-10-11T00:00:00", "error": "x"})
+    disc = tmp_path / "formations" / "discovered"
+    disc.mkdir(parents=True)
+    (disc / "disc_a.yaml").write_text("status: untested\n")
+    assert [s.id for s in dc.due(tmp_path, data, NOW.date(), lambda sym: True)] == [a.id]
+
+
+def test_index_counts_every_scan_and_reads_the_verdicts(filed):
+    root, rec = filed
+    data = root / "data"
+    s = dc.Scan("NAS100", "H1")
+    _control(root, "scans:\n  - {symbols: [NAS100, XAUUSD], tfs: [H1]}\n")
+    first, second = rec["filed"][0], rec["filed"][1]
+    p = root / "formations" / "discovered" / f"{first}.yaml"
+    p.write_text(p.read_text().replace("status: untested", "status: rejected"))
+    arch = root / "formations" / "archive" / f"{second}.yaml"
+    arch.parent.mkdir(parents=True)
+    (root / "formations" / "discovered" / arch.name).replace(arch)
+    arch.write_text(arch.read_text().replace("status: untested", "status: confirmed"))
+    ix = dc.index(root, data)
+    row = ix["scans"][0]
+    assert row["scan"] == s.id and row["counted"] == len(rec["candidates"]) == ix["trials"] == ix["pool"]
+    assert row["verdicts"] == {"rejected": 1, "confirmed": 1, "untested": len(rec["filed"]) - 2}
+    assert ix["scans"][1]["at"] is None and ix["next"] == dc.Scan("XAUUSD", "H1").id
+    assert ix["waiting"] and ix["paced"]
+    _control(root, "scans:\n  - {symbol: XAUUSD, tf: H1}\n")       # taken out of the list: still counted
+    text = dc.write_index(root, data, NOW).read_text(encoding="utf-8")
+    assert f"{s.id}](" in text and "no longer listed" in text and f"{len(rec['candidates'])} discovery candidates" in text
+    assert f"[{second}](../{second}.md)" in text and "waiting for the verdicts" in text
+
+
+def test_a_scan_run_writes_the_index(tmp_path: Path, bars):
+    dc.run(tmp_path, tmp_path / "data", dc.Scan("NAS100", "H1"), NOW, bars=bars)
+    assert dc.index_path(tmp_path).exists()
+
+
+def test_a_verdict_on_a_discovered_formation_rewrites_the_index(filed, monkeypatch):
+    from tradelab.formations import run as frun
+    root, rec = filed
+    dc.index_path(root).unlink()
+    frun._discover_index(root, root / "data", {"source": {"type": "paper"}})
+    assert not dc.index_path(root).exists()
+    frun._discover_index(root, root / "data", {"source": {"type": "discovered"}})
+    assert dc.index_path(root).exists()

@@ -33,6 +33,10 @@ Every improvement that worked is in knowledge/worked.md → Improvements that wo
 
 ## Last runs
 
+- Developer (Opus 5.5) · 2026-10-13 02:30 UTC · Direction 8 part 4, discovery on every Formationer symbol: done · control/discover.yaml
+  lists the 16 Formationer symbols on H1, H4 (32 scans), **paced**: one new scan at a time, only once every filed candidate has its
+  verdict (each scan adds ~10-24 trials to the BH m: a line can come out before it counts); results/formations/discover/INDEX.md:
+  every scan ever run, its ledger count, its filed candidates' verdicts · 7 new tests (30 in the file) · left: T-140 (Haiku 1).
 - Inventor (Opus 5.5) · 2026-10-13 00:50 UTC · Lab queue empty · **the significant step: 8 strategies and 3 jobs to the Lab, and a
   tool (task G; directions 1, 5)**: SINCE.md flags a version with its parent's trades to the cent; golden_master v6, keltner v2/v3,
   index_orb v4, ger40 dual-MA v4/v5, jp225_orb and london_open_orb v1 (direction 5); jobs supertrend and golden_master new markets,
@@ -43,11 +47,6 @@ Every improvement that worked is in knowledge/worked.md → Improvements that wo
   knowledge lane (weekly, and when the periods move): hold, `sma200`, `mom12` per active symbol on 3Y/5Y/10Y after costs and swaps
   → results/BASELINES.md, results/data/baselines.csv; 18 tests (costs, swaps and the triple night, no lookahead, warm-up,
   the holdout never read, chunked loads), 10 years of one symbol in 0.6 s · the first table on the Lab: Haiku 1's check task.
-- Inventor (Opus 5.5) · 2026-10-12 13:10 UTC · Lab queue empty · **the significant step: 7 versions and 2 jobs to the Lab, and a
-  tool that was wrong fixed (directions 1, 5; task G)**: ger40_h1_dual_ma_long_trend counted proven (3 of 10); its v2 (daily-ATR
-  bracket), v3 (out at 10:00), jobs other-indices and timeframes; us_close_trend_long v1 (the rule at the US close);
-  supertrend v7 (break-even 2R), golden_master v5 (trail from 2R); validate's W_PRICE_CONSTANT (a stop at a fixed price
-  level: ger40_four_ema_long v1's +0.00R), the intake refuses it; ger40_four_ema_long v2 (the 350-point stop).
 
 ## For the Inventor
 
@@ -69,7 +68,6 @@ Handoffs from the Inventor (a Manager task it saw undone), at most 3 lines each;
 
 The toughest builds, marked by the Inventor (INVENTOR.md task 4), toughest and most valuable first; one line each
 pointing to its task, with why it matters. The Developer (DEVELOPER.md) takes the top one that isn't blocked.
-- (Developer) **Direction 8 part 4:** the discovery scan on every symbol the Formationer uses, each scan counted.
 - **Direction 9 part 2:** one comparison page (results/): each long-only drift strategy against holding its symbol
   (results/data/baselines.csv), each day-trading one against its random entries: decides how the gold candidates count.
 
@@ -165,9 +163,10 @@ go on top; the owner's (`for: owner`) are saved in TODO.md → For you.
    described, one part per run, the Formationer's rules on each. **Part 1, the scan** (done 2026-10-12, T-129:
    `formations/discover.py`, `control/discover.yaml`, every candidate a ledger trial). **Part 2, the candidates** (done
    2026-10-12, T-130: the `shape` indicator; ≥ 100 members → `formations/discovered/<id>.yaml`; 11 of 14 on NAS100 H1;
-   disc_nas100_h1_252699_up06 needs_more_data, its strategy 10Y +0.01R on 840). **Part 3, the test:** every candidate
-   through the Formationer; done when each has a verdict. **Part 4, the rest:** every symbol the Formationer uses, each
-   scan counted (tests/unit/test_formation_discover.py; docs AI_TEAM.md, formations/README.md). Big: one part per run.
+   disc_nas100_h1_252699_up06 needs_more_data, its strategy 10Y +0.01R on 840). **Part 3, the test** (done 2026-10-12:
+   10 rejected, up06 needs_more_data). **Part 4, the rest** (done 2026-10-13): the 16 Formationer symbols on H1, H4,
+   paced (one new scan after the last one's verdicts; `pace:` in control/discover.yaml), every scan's count and verdicts
+   in results/formations/discover/INDEX.md. Next: take out the lines that stop paying (each costs ~10-24 BH trials).
 
 9. **Long-term investing: its own research section** (owner, 2026-10-12): if holding gold long is among the best
    investments of the decade, do it. Drift strategies (gold breakouts, buy-and-hold, slow long-only trend rules) get
@@ -189,6 +188,7 @@ rule gets its test in the same run (CLAUDE.md, Rules of work 11).
 
 ## Done
 
+- 2026-10-13 · Direction 8 part 4: discovery scans on the 16 Formationer symbols, H1/H4, paced by verdicts; results/formations/discover/INDEX.md.
 - 2026-10-13 · SINCE.md flags a version whose backfill equals its parent's to the cent (the change didn't bite).
 - 2026-10-13 · Dead: bb_rsi_mean_reversion_h4 v2 (10Y +0.01R on 1,319), rsi_trend_pullback v2 (10Y -0.03R), us_close_trend_long.
 - 2026-10-12 · Direction 9 part 1, the long-term baselines: results/BASELINES.md (hold and two long-only trend rules per

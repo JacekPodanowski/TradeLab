@@ -170,7 +170,7 @@ research/  topics.yaml (the free agents' topics)  inbox/free/ (their results)  b
            journal/<date>.md (run notes)  review.md (the last run's review: the panel's card)  archive_watch.json (the 7-day watch)
 results/   SINCE.md (read first: what changed since your last run, the decisions left for you)  ops/<id>.md (ops answers)  VPS (one look
            at the VPS)  SENTIMENT (the Fear & Greed indexes today)  ERRORS  ROLLBACK (only after a rollback)  BACKFILL  EVOLVER  EVOLUTIONS  ARCHIVE  HARVESTER  LAB (workers, research
-           queue)  HEALTH  DATA  BASELINES (hold and long-only trend per symbol, the long-only yardstick)  BRIEF  SUMMARY  REVIEW · jobs/<id>.md · formations/ (INDEX, STRATEGIES, discover/) · families/<family>.md · charts/
+           queue)  HEALTH  DATA  BASELINES (hold and long-only trend per symbol, the long-only yardstick)  BRIEF  SUMMARY  REVIEW · jobs/<id>.md · formations/ (INDEX, STRATEGIES, discover/ (INDEX: every scan, its count)) · families/<family>.md · charts/
            · brokers/ (the spread logger: spreads.csv, SPREADS.md) · data/*.csv (the numbers: backtests trades variants findings sentiment). All written by the Lab; data/ stays on the VPS (GITHUB.md §5)
 Z_Communication/   every partner message: tradelab/ ours · trading_bot/ theirs (docs/COMMUNICATION.md §7; docs/PARTNER.md the threads)
 src/tradelab/  the code: see the Code map below

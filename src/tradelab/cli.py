@@ -787,10 +787,15 @@ def _research_discover(args) -> int:
     if not args.run:
         for s in scans:
             st = dc.state(data, s)
-            said = ("due" if st is None else f"error: {st['error']}" if st.get("error") else
+            said = ("not run" if st is None else f"error: {st['error']}" if st.get("error") else
                     f"{st['at'][:10]}: {st['events']} events, {len(st['candidates'])} candidates")
             print(f"{s.id}  {s.symbol} {s.tf}  {said}")
-        print("" if scans else "no scan in control/discover.yaml")
+        wait = dc.waiting(root) if dc.paced(root) else []
+        print(f"paced: the next new scan waits for {len(wait)} filed candidate(s) still untested" if wait else
+              "" if scans else "no scan in control/discover.yaml")
+        ix = dc.index(root, data)
+        print(f"counted: {ix['trials']} discovery candidates of {ix['pool']} trials in the pool formations "
+              "(results/formations/discover/INDEX.md)")
         return 0
     todo = scans if (args.symbol or args.tf) else dc.due(root, data)
     for s in todo:

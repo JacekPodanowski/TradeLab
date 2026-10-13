@@ -32,10 +32,21 @@ any number below is a new scan, its candidates counted again):
    to it (evidence/ledger.py `pool`), one hypothesis, one count. A file already there (tested, or edited) is never
    rewritten; an archived one is never filed again.
 
-The scans to run are listed in control/discover.yaml; the Lab's knowledge lane runs each due one as one task on a
-core (research/planners.py). Output: data/formations/discover/<scan id>.json (every number),
-results/formations/discover/<scan id>.md and the filed candidates. Parts 3-4 (the Formationer's verdicts read
-back, the other symbols) come next.
+The scans to run are listed in control/discover.yaml (a line `{symbol, tf}`, or `{symbols: [..], tfs: [..]}` for
+every pair); the Lab's knowledge lane runs each due one as one task on a core (research/planners.py). Output:
+data/formations/discover/<scan id>.json (every number), results/formations/discover/<scan id>.md and the filed
+candidates.
+
+8. The pace (part 4, `pace: verdicts`, the default): every scan's candidates raise m in the Formationer's BH, so a
+   scan that would count new trials (one not run yet, or a failed one tried again) starts only when no filed
+   candidate is still untested or testing, and only one at a time, in the file's order. Each scan's verdicts are
+   in before the next one is counted, so a line can still be taken out of control/discover.yaml before it costs
+   anything. `pace: none` runs every due scan. A scan run before its candidates were filed adds no count: never
+   paced.
+9. results/formations/discover/INDEX.md (written after each scan and each verdict on a discovered formation): every
+   scan ever run (one taken out of control/discover.yaml too: its trials still count), what it counted in the
+   ledger, what it filed and the verdicts read back from the formation files, and the scans' share of the pool
+   `formations`.
 
     tradelab research discover [--run] [--symbol NAS100 --tf H1]
 """
@@ -253,19 +264,50 @@ def control_file(root: Path) -> Path:
     return Path(root) / "control" / "discover.yaml"
 
 
-def scans(root: Path) -> list[Scan]:
-    """Every scan in control/discover.yaml (`scans: [{symbol, tf, path?, horizon?, move_atr?}]`); a bad line is
-    skipped with a log line."""
+def _control(root: Path) -> dict:
     try:
         doc = yaml.safe_load(control_file(root).read_text(encoding="utf-8")) or {}
     except (OSError, yaml.YAMLError):
-        return []
-    out = []
-    for s in doc.get("scans") or []:
+        return {}
+    return doc if isinstance(doc, dict) else {}
+
+
+def scans(root: Path) -> list[Scan]:
+    """Every scan in control/discover.yaml, in its order (`scans: [{symbol, tf, path?, horizon?, move_atr?}]`, or
+    `{symbols: [..], tfs: [..], ...}` for each symbol on each timeframe); a bad line is skipped with a log line, a
+    scan listed twice is one scan."""
+    out, seen = [], set()
+    for s in _control(root).get("scans") or []:
         try:
-            out.append(Scan(str(s["symbol"]), str(s["tf"]), **{k: type(getattr(Scan, k))(s[k]) for k in PARAMS if k in s}))
+            pairs = ([(sym, tf) for sym in s["symbols"] for tf in s["tfs"]] if "symbols" in s
+                     else [(s["symbol"], s["tf"])])
+            extra = {k: type(getattr(Scan, k))(s[k]) for k in PARAMS if k in s}
+            got = [Scan(str(sym), str(tf), **extra) for sym, tf in pairs]
         except (KeyError, TypeError, ValueError) as err:
             log.warning("control/discover.yaml: a scan skipped (%s): %s", err, s)
+            continue
+        for sc in got:
+            if sc.id not in seen:
+                seen.add(sc.id)
+                out.append(sc)
+    return out
+
+
+def paced(root: Path) -> bool:
+    """Step 8: `pace: verdicts` (the default) or `pace: none` in control/discover.yaml."""
+    return str(_control(root).get("pace", "verdicts")).lower() != "none"
+
+
+def waiting(root: Path) -> list[str]:
+    """The filed candidates still untested or being tested (formations/discovered/): a new scan waits for them."""
+    out = []
+    for p in sorted(formation_dir(root).glob("*.yaml")):
+        try:
+            st = (yaml.safe_load(p.read_text(encoding="utf-8")) or {}).get("status")
+        except (OSError, yaml.YAMLError):
+            continue
+        if st in ("untested", "testing"):
+            out.append(p.stem)
     return out
 
 
@@ -287,20 +329,26 @@ def state(data: Path, scan: Scan) -> dict | None:
 def due(root: Path, data: Path, today: date | None = None, have=None) -> list[Scan]:
     """The scans not run yet, one that failed on an earlier day (tried again once a day) and one run before its
     candidates were filed (step 7; the same clusters, nothing counted again); `have(symbol)` says
-    whether the symbol's M1 history is on disk (default: data/bars/<broker>/<symbol>/M1 holds a month)."""
+    whether the symbol's M1 history is on disk (default: data/bars/<broker>/<symbol>/M1 holds a month). Paced
+    (step 8): of the scans that would count new trials, only the first, and none while a filed candidate waits."""
     today = today or date.today()
     if have is None:
         from ..research.topup import bars_dir
         bars = bars_dir(data)
         have = lambda sym: bars is not None and any((bars / sym / "M1").glob("*.csv.gz"))      # noqa: E731
-    out = []
+    refile, new = [], []
     for s in scans(root):
         st = state(data, s)
         failed = st is not None and st.get("error")
-        if (st is None or (failed and str(st.get("at", ""))[:10] < f"{today}") or (not failed and "filed" not in st)) \
-                and have(s.symbol):                              # a scan from before filing: once more (adds no count)
-            out.append(s)
-    return out
+        if not have(s.symbol):
+            continue
+        if st is None or (failed and str(st.get("at", ""))[:10] < f"{today}"):
+            new.append(s)
+        elif not failed and "filed" not in st:                   # a scan from before filing: once more (adds no count)
+            refile.append(s)
+    if new and paced(root):
+        new = [] if waiting(root) else new[:1]
+    return refile + new
 
 
 # ---------------- running one scan ----------------
@@ -347,6 +395,7 @@ def run(root: Path, data: Path, scan: Scan, now: datetime | None = None, cache=N
         p = out_md(root, scan)
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(report(rec), encoding="utf-8", newline="\n")
+        write_index(root, data, now)
     return rec
 
 
@@ -413,6 +462,115 @@ def report(rec: dict) -> str:
               f"each, the inverse too): " + (", ".join(f"[{i}](../../../formations/discovered/{i}.yaml)" for i in filed)
                                              if filed else "none.")]
     return "\n".join(lines) + "\n"
+
+
+# ---------------- every scan ever run, its count and its verdicts (step 9) ----------------
+def index_path(root: Path) -> Path:
+    return Path(root) / "results" / "formations" / "discover" / "INDEX.md"
+
+
+def runs(data: Path) -> list[dict]:
+    """Every scan's json on disk (data/formations/discover/), listed or not, oldest run first."""
+    out = []
+    for p in sorted((Path(data) / "formations" / "discover").glob("*.json")):
+        try:
+            out.append(json.loads(p.read_text(encoding="utf-8")))
+        except (OSError, ValueError):
+            continue
+    return sorted(out, key=lambda r: str(r.get("at", "")))
+
+
+def verdict(root: Path, cid: str) -> str:
+    """A filed candidate's status, read from its formation file (formations/discovered/, or archive/ once failed)."""
+    for p in (formation_dir(root) / f"{cid}.yaml", Path(root) / "formations" / "archive" / f"{cid}.yaml"):
+        try:
+            return str((yaml.safe_load(p.read_text(encoding="utf-8")) or {}).get("status") or "untested")
+        except FileNotFoundError:
+            continue
+        except (OSError, yaml.YAMLError):
+            return "unreadable"
+    return "missing"
+
+
+def index(root: Path, data: Path) -> dict:
+    """The numbers of INDEX.md: every scan (control/discover.yaml's order, then the runs no longer listed), the
+    ledger's discovery trials per scan, the filed candidates' verdicts, the pool's total."""
+    root, data = Path(root), Path(data)
+    led = Ledger(data)
+    counted: dict[str, set] = {}
+    for r in led.pool_all(POOL):
+        if r.get("scan"):
+            counted.setdefault(r["scan"], set()).add(r.get("fingerprint"))
+    done = {r["scan"]: r for r in runs(data) if r.get("scan")}
+    listed = scans(root)
+    rows = [(s.id, s.symbol, s.tf, True, done.get(s.id)) for s in listed]
+    ids = {s.id for s in listed}
+    for sid in list(done) + sorted(set(counted) - set(done)):           # counted without a json: still counted
+        if sid not in ids:
+            r = done.get(sid)
+            rows.append((sid, (r or {}).get("symbol", "?"), (r or {}).get("tf", "?"), False, r))
+            ids.add(sid)
+    out = []
+    for sid, sym, tf, on, r in rows:
+        filed = list((r or {}).get("filed") or [])
+        verdicts: dict[str, int] = {}
+        for cid in filed:
+            v = verdict(root, cid)
+            verdicts[v] = verdicts.get(v, 0) + 1
+        out.append({"scan": sid, "symbol": sym, "tf": tf, "listed": on, "at": (r or {}).get("at"),
+                    "error": (r or {}).get("error"), "events": (r or {}).get("events"),
+                    "candidates": len((r or {}).get("candidates") or []) if r and not r.get("error") else None,
+                    "counted": len(counted.get(sid, ())), "filed": filed, "verdicts": verdicts})
+    nxt = next((x for x in out if x["listed"] and (x["at"] is None or x["error"])), None)
+    return {"scans": out, "trials": sum(len(v) for v in counted.values()), "pool": len(led.pool(POOL)),
+            "paced": paced(root), "waiting": waiting(root), "next": nxt["scan"] if nxt else None}
+
+
+def write_index(root: Path, data: Path, now: datetime | None = None) -> Path:
+    """results/formations/discover/INDEX.md (step 9)."""
+    ix = index(root, data)
+    now = now or datetime.now(UTC)
+    share = f" ({ix['trials'] / ix['pool']:.0%} of it)" if ix["pool"] else ""
+    if not ix["next"]:
+        pace = "Every listed scan has run."
+    elif not ix["paced"]:
+        pace = f"Next: {ix['next']} (`pace: none`: every due scan runs)."
+    elif ix["waiting"]:
+        pace = (f"Next: {ix['next']}, waiting for the verdicts of {len(ix['waiting'])} filed candidate"
+                f"{'s' if len(ix['waiting']) != 1 else ''} ({', '.join(ix['waiting'][:6])}"
+                f"{' …' if len(ix['waiting']) > 6 else ''}).")
+    else:
+        pace = f"Next: {ix['next']} (no filed candidate waits for a verdict; it runs once its history is on disk)."
+    lines = [f"# Formation discovery: every scan", "",
+             f"Written {now:%Y-%m-%d %H:%M} UTC by the Lab (src/tradelab/formations/discover.py, steps 8-9). The scans "
+             f"are listed in control/discover.yaml; one table per scan in this folder.", "",
+             f"**Counted:** {ix['trials']} discovery candidates in the ledger's pool `formations`, which holds "
+             f"{ix['pool']} trials{share}. Every trial raises m in the Formationer's Benjamini-Hochberg correction "
+             f"(q = p · m / rank), so each scan makes every formation's test harder: a scan worth running finds "
+             f"more than it costs.", "",
+             f"**Pace:** {'one new scan at a time, after the last one’s verdicts' if ix['paced'] else 'none'}. {pace}",
+             "", "| scan | symbol | tf | run | events | candidates | counted | filed | verdicts |",
+             "|---|---|---|---|---|---|---|---|---|"]
+    for x in ix["scans"]:
+        run_at = ("error: " + str(x["error"])[:60]) if x["error"] else (str(x["at"])[:10] if x["at"] else "not yet")
+        name = f"[{x['scan']}]({x['scan']}.md)" if x["at"] and not x["error"] else x["scan"]
+        if not x["listed"]:
+            name += " (no longer listed)"
+        verd = ", ".join(f"{n} {v}" for v, n in sorted(x["verdicts"].items(), key=lambda kv: (-kv[1], kv[0]))) or "–"
+        lines.append(f"| {name} | {x['symbol']} | {x['tf']} | {run_at} | {_n(x['events'])} | {_n(x['candidates'])} | "
+                     f"{x['counted']} | {len(x['filed'])} | {verd} |")
+    if not ix["scans"]:
+        lines.append("| – | | | | | | | | no scan listed |")
+    good = [cid for x in ix["scans"] for cid in x["filed"] if verdict(root, cid) == "confirmed"]
+    lines += ["", "**Confirmed:** " + (", ".join(f"[{c}](../{c}.md)" for c in good) if good else "**Confirmed:** none yet.")]
+    p = index_path(root)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+    return p
+
+
+def _n(x) -> str:
+    return "–" if x is None else f"{x:,}"
 
 
 # ---------------- filing the candidates as formations (step 7) ----------------
