@@ -13,11 +13,11 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `gold-fx-d1-short-term-patterns-exact-rules` | result in research/inbox/free/gold-fx-d1-short-term-patterns-exact-rules.md (2026-10-13) · 2 searches of about 10 |
 | `fx-majors-d1-h4-trend-rules-after-costs` | result in research/inbox/free/fx-majors-d1-h4-trend-rules-after-costs.md (2026-10-13) · 16 searches of about 10 |
 | `oil-xtiusd-trend-and-inventory-day-rules` | result in research/inbox/free/oil-xtiusd-trend-and-inventory-day-rules.md (2026-10-13) · 17 searches of about 10 |
-| `explore-20261013-0241` | result in research/inbox/free/explore-20261013-0241.md (2026-10-13) · 10 searches of about 15 |
 | `explore-20261013-0258` | result in research/inbox/free/explore-20261013-0258.md (2026-10-13) · 32 searches of about 15 |
 | `explore-20261013-0321` | result in research/inbox/free/explore-20261013-0321.md (2026-10-13) · 7 searches of about 15 |
 | `explore-20261013-0347` | result in research/inbox/free/explore-20261013-0347.md (2026-10-13) · 0 searches of about 15 |
 | `explore-20261013-0426` | result in research/inbox/free/explore-20261013-0426.md (2026-10-13) · 22 searches of about 15 |
+| `explore-20261013-0443` | result in research/inbox/free/explore-20261013-0443.md (2026-10-13) · 13 searches of about 15 |
 
 ## Imports
 
@@ -25,10 +25,11 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-10-13 | `formations/prior_bar_breach_commitment.yaml` | explore-20261013-0426#1 | testing |
+| 2026-10-13 | `formations/prior_day_extreme_continuation.yaml` | explore-20261013-0443#2 | testing |
+| 2026-10-13 | `prior_bar_breach_commitment` |  | archived: rejected; 27,239 events; excess -0.00 R; as a trade -0.16R after costs on 37,085 |
 | 2026-10-13 | `zscore_extreme_reversion` |  | archived: rejected (its inverse too); 107,210 events; excess -0.03 R |
 | 2026-10-13 | `london_orb_xauusd` | explore-20261013-0347#2 | archived: 3Y -0.039R/tr on 196 (not above +0.02: no edge now), 10Y -14.9R (-0.06R/tr) on 2 |
-| 2026-10-13 | `strategies/gold_zscore_reversion/v1.tsf.yaml` | explore-20261013-0347#1 | testing |
+| 2026-10-13 | `gold_zscore_reversion` | explore-20261013-0347#1 | archived: 3Y -0.004R/tr on 7743 (not above +0.02: no edge now), 10Y -99.4R (-0.00R/tr) on  |
 | 2026-10-13 | `us500_gap_and_go` | explore-20261013-0321#2 | invalid: dry run: never fires: true on 0 of 516 US500 M15 bars in the last year (a condit |
 | 2026-10-13 | `gap_fill_extension` |  | archived: rejected; 3,291 events; excess -0.01 R; as a trade -0.20R after costs on 4,615 |
 | 2026-10-13 | `xauusd_noon_last_halfhour_momentum` |  | archived: rejected; 3,869 events; excess +0.02 R; as a trade -0.10R after costs on 3,758 |
@@ -44,4 +45,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-13 | `fade_the_open` | explore-20261013-0056#2 | archived: 3Y -0.04R/tr ±0.03 on 1147: loses now, the interval is below 0 |
 | 2026-10-13 | `formed_orb` | explore-20261013-0056#1 | archived: 3Y -0.049R/tr on 1273 (not above +0.02: no edge now), 10Y -267.7R (-0.08R/tr) on |
 | 2026-10-13 | `xtiusd_eia_third_halfhour_momentum` |  | archived: rejected; 536 events; excess +0.07 R; as a trade -0.16R after costs on 703 |
-| 2026-10-13 | `fx_d1_momentum_signflip` |  | archived: superseded by fx_d1_momentum_signflip_wide (the same claim on more data: rejecte |

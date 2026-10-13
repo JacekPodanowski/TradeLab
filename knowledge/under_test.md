@@ -109,7 +109,7 @@ comes in only with its test (knowledge/README.md).
 **Source:** De Bondt & Thaler (1985), Does the Stock Market Overreact?, Journal of Finance 40(3); Brunnermeier & Pedersen (2009), Market Liquidity and Funding Liquidity, Review of Financial Studies 22(6). Our trend_crash_rebound_wide (a fall with a volatility spike) was inconclusive: this is the simpler one-day form.
 **Evidence:** paper.
 **Tested by:** formation herd_climax_reversal
-**Result (formation herd_climax_reversal, 2026-10-13):** needs_more_data: 39 events < 100 → results/formations/herd_climax_reversal.md
+**Result (formation herd_climax_reversal, 2026-10-13):** needs_more_data (archived): 39 events < 100 → results/formations/herd_climax_reversal.md
 **Use:** if confirmed, a reversal entry after a capitulation day; if flat, a trend filter must not be switched off on panic days.
 
 ### K-mass-002 · Seven rising days in a row are followed by a pullback

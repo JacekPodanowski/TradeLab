@@ -1,0 +1,45 @@
+# Harvested from explore-20261013-0443#2 by the free research agents (2026-10-13); imported untested (T-64).
+formation: '1'
+id: prior_day_extreme_continuation
+name: Prior-day-extreme continuation
+kind: breakout
+source:
+  type: paper
+  ref: Daru Finance (Daniel Gatto), 'Do markets hunt the stops beyond yesterday's high and low?', Alpha Research, 9 Oct 2026
+  link: https://daru.finance/alpha/stop-hunts
+  summary: 'Pre-registered test on Binance and OKX USDT perpetuals, 1-minute bars, Feb 2020-Sep 2026, ~37,000 first touches
+    of a prior-UTC-day high/low. Price reverses at the visible level 5.1 points LESS often than at an undrawn control level
+    built the same way (0.468 vs 0.519; 95% CI -6.7 to -3.6); it breaks through more often. The continuation excess is confined
+    to the first 0.1 daily ATR past the level. The authors'' own sweep-fade and breakout trades both lose after costs; only
+    the directional continuation claim is taken here, not their trade sizing.
+
+    '
+  harvest: explore-20261013-0443#2
+description: 'When price first closes beyond yesterday''s high (or low), it continues in that direction more often than chance
+  over the following bars. Detected on the crossing bar, per side.
+
+  '
+market:
+  symbols:
+  - BTCUSD
+  - XAUUSD
+  - NAS100
+  - EURUSD
+  timeframes:
+  - M15
+  - H1
+params: {}
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  prev_day:
+    fn: prev_day
+detect:
+  long: cross_above(close, prev_day.high)
+  short: cross_below(close, prev_day.low)
+claim:
+  horizon_bars: 20
+  direction: with
+  move_atr: 0.5
+status: untested

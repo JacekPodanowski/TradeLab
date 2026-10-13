@@ -383,3 +383,12 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-13 · **disc_solusd_h1_252699_up03** · rejected; 1,286 events; excess +0.03 R; as a trade -0.53R after costs on 1,718
 - 2026-10-13 · **disc_xrpusd_h4_252699_down01** · rejected; 1,232 events; excess +0.03 R; as a trade -0.59R after costs on 2,021
 - 2026-10-13 · **disc_xrpusd_h4_252699_up01** · rejected; 1,224 events; excess -0.03 R; as a trade -0.50R after costs on 1,870
+- 2026-10-13 · **prior_bar_breach_commitment** · rejected; 27,239 events; excess -0.00 R; as a trade -0.16R after costs on 37,085
+- 2026-10-13 · **disc_solusd_h4_252699_down01** · rejected; 503 events; excess -0.08 R; as a trade -0.50R after costs on 854
+- 2026-10-13 · **disc_solusd_h4_252699_down02** · rejected; 614 events; excess +0.06 R; as a trade -0.53R after costs on 920
+- 2026-10-13 · **disc_solusd_h4_252699_up01** · rejected; 555 events; excess -0.06 R; as a trade -0.44R after costs on 869
+- 2026-10-13 · **disc_solusd_h4_252699_up02** · rejected; 552 events; excess +0.12 R; as a trade -0.32R after costs on 772
+- 2026-10-13 · **disc_xmrusd_h1_252699_down01** · rejected; 567 events; excess +0.02 R; as a trade -1.00R after costs on 1,227
+- 2026-10-13 · **disc_xmrusd_h1_252699_down02** · rejected; 738 events; excess -0.03 R; as a trade -1.03R after costs on 1,395
+- 2026-10-13 · **disc_xmrusd_h1_252699_up01** · rejected; 762 events; excess -0.08 R; as a trade -0.64R after costs on 1,083
+- 2026-10-13 · **disc_xmrusd_h1_252699_up02** · rejected; 555 events; excess +0.01 R; as a trade -0.59R after costs on 829
