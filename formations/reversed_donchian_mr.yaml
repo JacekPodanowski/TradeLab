@@ -1,0 +1,72 @@
+# Harvested from explore-20261013-0118#2 by the free research agents (2026-10-13); imported untested (T-64).
+formation: '1'
+id: reversed_donchian_mr
+name: Reversed Donchian mean reversion
+kind: reversal
+source:
+  type: practitioner
+  ref: 'Algomatic Trading, Strategy #20: The Reversed Donchian MR System'
+  link: https://algomatictrading.substack.com/p/strategy-20-the-reversed-donchian
+  summary: 'Long-only mean reversion on indices: buy when price closes below the recent Donchian low, exit when the recovery
+    stalls. SP500 futures 2000-2026: 316 trades, 226/90 winners/losers, max drawdown -7.5%, mean hold 3.5 days, average gain
+    $59.81, spread 1p; Nasdaq100: 323 trades, 220/103, DD -6.7%, spread 3p. Four exit variants are paid-gated; this is the
+    entry claim only.
+
+    '
+  harvest: explore-20261013-0118#2
+description: 'A close below the lowest low of the last N bars is a stretch rather than the start of a new trend: in mean-reverting
+  index markets buyers step back in and price recovers within a few sessions. This is the inverse of the failed donchian20_breakout_continuation
+  and donchian_trend lines.
+
+  '
+market:
+  symbols:
+  - NAS100
+  - US500
+  timeframes:
+  - H1
+  - H4
+session:
+  timezone: UTC
+  windows:
+  - - 00:00
+    - '23:59'
+params:
+  channel: 20
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  dc:
+    fn: donchian
+    length: $channel
+detect:
+  long: cross_below(close, dc.lower[1])
+  short: cross_above(close, dc.upper[1])
+claim:
+  horizon_bars: 20
+  direction: with
+  move_atr: 1.0
+status: rejected
+results:
+  tested: '2026-10-13'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 5626
+  excess_r: -0.033
+  ci: [-0.06, -0.006]
+  p: 0.04219
+  q: 0.226
+  hit: 0.48
+  baseline_hit: 0.497
+  backtest:
+    trades: 10662
+    e_r: -0.164
+    ci: [-0.185, -0.144]
+    pf: 0.71
+    total_r: -1751.1
+    cost_atr: 0.145
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.03 R, 90% CI top -0.01 < 0.1; as a trade -0.16R after costs on 10662'
+  report: results/formations/reversed_donchian_mr.md

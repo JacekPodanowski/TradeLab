@@ -1,0 +1,73 @@
+# Filed by the discovery scan xauusd_h1_252699 (src/tradelab/formations/discover.py, 2026-10-13); already counted in the ledger. The Formationer writes status and results.
+formation: '1'
+id: disc_xauusd_h1_252699_down05
+name: A steady rise of 3.7 ATR over 12 bars, before a 2-ATR move down within 6 bars (XAUUSD H1)
+kind: reversal
+source:
+  type: discovered
+  ref: discovery scan xauusd_h1_252699 (rule v1, seed 20261012)
+  link: results/formations/discover/xauusd_h1_252699.md
+  chart: results/charts/disc_xauusd_h1_252699_down05_shape.svg
+  summary: 'One of the k-means clusters of the 12-close paths (in ATR(14) against the last close) that came before
+    a 2-ATR move down within 6 bars, 2016-04-01 to 2026-04-01: 113 members over 11 years, 11.1% of its 799 occurrences
+    against 9.4% of all bars (in-sample counts, not a test). Counted in the ledger''s pool formations when the scan
+    found it.'
+description: 'On H1 bars: the last 12 closes make a steady rise of 3.7 ATR over 12 bars (within 3.226 ATR of the
+  cluster''s centre, the scan''s own distance), and a 2-ATR move down within 6 bars is claimed to follow.'
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - H1
+params:
+  radius: 3.226
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  shape:
+    fn: shape
+    centroid:
+    - -3.7389
+    - -3.7076
+    - -3.7087
+    - -3.5456
+    - -3.4659
+    - -3.1355
+    - -2.8947
+    - -2.495
+    - -2.1268
+    - -1.6574
+    - -0.6289
+    - 0.0
+    atr_length: 14
+    clip: 8.0
+detect:
+  short: shape <= $radius
+claim:
+  horizon_bars: 6
+  direction: with
+  move_atr: 2.0
+status: rejected
+results:
+  tested: '2026-10-13'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 917
+  excess_r: 0.012
+  ci: [-0.054, 0.078]
+  p: 0.76975
+  q: 0.9993
+  hit: 0.192
+  baseline_hit: 0.186
+  backtest:
+    trades: 1421
+    e_r: -0.112
+    ci: [-0.165, -0.058]
+    pf: 0.82
+    total_r: -158.7
+    cost_atr: 0.1
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.01 R, 90% CI top +0.08 < 0.1; as a trade -0.11R after costs on 1421'
+  report: results/formations/disc_xauusd_h1_252699_down05.md

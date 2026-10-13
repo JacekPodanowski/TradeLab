@@ -1,0 +1,68 @@
+# Harvested from explore-20261013-0118#4 by the free research agents (2026-10-13); imported untested (T-64).
+formation: '1'
+id: dual_keltner_counter
+name: Dual Keltner channels two-step counter-trend
+kind: reversal
+source:
+  type: practitioner
+  ref: eastgate3194, Dual Keltner Channels Strategy, TradingView
+  link: https://www.tradingview.com/script/M6YPrmR2-Dual-Keltner-Channels-Strategy-Eastgate3194/
+  summary: 'Two Keltner channels of the same length with different multipliers. Long: close crosses under the outer lower
+    band, then close crosses back over the inner lower band. Short mirrors at the upper bands. No backtest statistics published;
+    no cost model stated.
+
+    '
+  harvest: explore-20261013-0118#4
+description: 'A close beyond the outer Keltner band marks an overstretch; the cross back through the inner band confirms the
+  reversal is underway. Two-stage confirmation of a volatility-channel mean reversion.
+
+  '
+market:
+  symbols:
+  - XAUUSD
+  - NAS100
+  - EURUSD
+  timeframes:
+  - M15
+  - H1
+session:
+  timezone: UTC
+  windows:
+  - - 00:00
+    - '23:59'
+params:
+  length: 20
+  mult_outer: 2.0
+  mult_inner: 1.0
+  lookback: 5
+indicators:
+  outer:
+    fn: keltner
+    length: $length
+    mult: $mult_outer
+  inner:
+    fn: keltner
+    length: $length
+    mult: $mult_inner
+detect:
+  long: bars_since(close < outer.lower) <= $lookback and cross_above(close, inner.lower)
+  short: bars_since(close > outer.upper) <= $lookback and cross_below(close, inner.upper)
+claim:
+  horizon_bars: 10
+  direction: with
+  move_atr: 1.0
+status: rejected
+results:
+  tested: '2026-10-13'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 20430
+  excess_r: -0.02
+  ci: [-0.031, -0.009]
+  p: 0.00283
+  q: 0.0354
+  hit: 0.455
+  baseline_hit: 0.464
+  why: 'moves the other way: excess -0.02 R (q 0.035); the inverse dual_keltner_counter_inverse: rejected'
+  report: results/formations/dual_keltner_counter.md
+  inverse: {id: dual_keltner_counter_inverse, status: rejected, file: formations/dual_keltner_counter_inverse.yaml}

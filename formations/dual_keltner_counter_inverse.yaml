@@ -1,0 +1,47 @@
+# Written by the Formationer: the inverse of dual_keltner_counter (its event study moved against its claim).
+# Rewritten whenever dual_keltner_counter is tested; change dual_keltner_counter, not this file.
+formation: '1'
+id: dual_keltner_counter_inverse
+name: Dual Keltner channels two-step counter-trend (inverse)
+kind: reversal
+source: {type: inverted, ref: dual_keltner_counter, summary: 'The opposite of dual_keltner_counter: its event study
+    moved against its claim (2026-10-13). Written and tested by the Formationer together with it, never on its own.'}
+description: 'A close beyond the outer Keltner band marks an overstretch; the cross back through the inner band
+  confirms the reversal is underway. Two-stage confirmation of a volatility-channel mean reversion.
+
+  '
+market:
+  symbols: [XAUUSD, NAS100, EURUSD]
+  timeframes: [M15, H1]
+session:
+  timezone: UTC
+  windows:
+  - ['00:00', '23:59']
+params: {length: 20, mult_outer: 2.0, mult_inner: 1.0, lookback: 5}
+indicators:
+  outer: {fn: keltner, length: $length, mult: $mult_outer}
+  inner: {fn: keltner, length: $length, mult: $mult_inner}
+detect: {long: 'bars_since(close < outer.lower) <= $lookback and cross_above(close, inner.lower)', short: 'bars_since(close
+    > outer.upper) <= $lookback and cross_below(close, inner.upper)'}
+claim: {horizon_bars: 10, direction: against, move_atr: 1.0}
+status: rejected
+results:
+  tested: '2026-10-13'
+  study_v: 4
+  inverted_from: dual_keltner_counter
+  period: 2016-04 .. 2026-04
+  events: 20430
+  excess_r: 0.022
+  ci: [0.01, 0.033]
+  p: 0.00144
+  q: 0.0354
+  backtest:
+    trades: 23931
+    e_r: -0.151
+    ci: [-0.161, -0.141]
+    pf: 0.72
+    total_r: -3613.3
+    cost_atr: 0.17
+    bracket: not needed
+  why: 'edge +0.02 R (q 0.035) doesn''t pay: -0.15R after costs'
+  report: results/formations/dual_keltner_counter_inverse.md

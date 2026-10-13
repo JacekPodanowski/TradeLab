@@ -181,3 +181,13 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-13 · **xtiusd_eia_third_halfhour_momentum** · rejected; 536 events; excess +0.07 R; as a trade -0.16R after costs on 703
 - 2026-10-13 · **fx_d1_momentum_signflip** · superseded by fx_d1_momentum_signflip_wide (the same claim on more data: rejected); 144 events; excess -0.05 R; as a trade -0.16R after costs on 149
 - 2026-10-13 · **fx_d1_momentum_signflip_wide** · rejected; 1,079 events; excess -0.05 R; as a trade -0.15R after costs on 1,198
+- 2026-10-13 · **disc_xauusd_h1_252699_down01** · rejected; 3,743 events; excess -0.02 R; as a trade -0.11R after costs on 5,002
+- 2026-10-13 · **disc_xauusd_h1_252699_down02** · rejected; 3,453 events; excess +0.01 R; as a trade -0.11R after costs on 4,308
+- 2026-10-13 · **disc_xauusd_h1_252699_down03** · rejected; 2,219 events; excess -0.04 R; as a trade -0.12R after costs on 3,215
+- 2026-10-13 · **disc_xauusd_h1_252699_down04** · rejected; 2,139 events; excess +0.00 R; as a trade -0.10R after costs on 2,662
+- 2026-10-13 · **disc_xauusd_h1_252699_down05** · rejected; 917 events; excess +0.01 R; as a trade -0.11R after costs on 1,421
+- 2026-10-13 · **disc_xauusd_h1_252699_up01** · rejected; 3,390 events; excess +0.01 R; as a trade -0.09R after costs on 4,193
+- 2026-10-13 · **disc_xauusd_h1_252699_up02** · rejected; 2,869 events; excess +0.01 R; as a trade -0.08R after costs on 3,707
+- 2026-10-13 · **disc_xauusd_h1_252699_up03** · rejected; 2,912 events; excess +0.02 R; as a trade -0.07R after costs on 3,484
+- 2026-10-13 · **disc_xauusd_h1_252699_up04** · rejected; 1,932 events; excess -0.07 R; as a trade -0.14R after costs on 2,781
+- 2026-10-13 · **disc_xauusd_h1_252699_up05** · rejected; 2,118 events; excess +0.00 R; as a trade -0.09R after costs on 2,543

@@ -1,0 +1,76 @@
+# Harvested from explore-20261013-0118#3 by the free research agents (2026-10-13); imported untested (T-64).
+formation: '1'
+id: asia_expansion_reversal
+name: Asia-session range-expansion reversal
+kind: reversal
+source:
+  type: paper
+  ref: 'Mathias Mesfin, Structural Limits of OHLCV-Based Intraday Momentum Signals in MNQ Futures: A Systematic Falsification
+    Study, arXiv:2605.04004 (SSRN 6709401)'
+  link: https://arxiv.org/abs/2605.04004
+  summary: 'MNQ 5-min RTH bars, Dec 2021-Aug 2025 (947 days), walk-forward. Fading the session-expansion bar is the strongest
+    directional finding in the paper: trading WITH a 1.5x Asia expansion bar gives mean net -2.27 pts, T = -11.52; the reverse
+    (fade) is the positive side, though both lose to the 2.0-pt round-trip friction.
+
+    '
+  harvest: explore-20261013-0118#3
+description: 'An Asia-session 5-minute bar whose range exceeds a multiple of its recent average range is an exhaustion burst:
+  the directional move is consumed within the breakout bar, so price reverses over the next few bars. Revisits the archived
+  atr_spike_mean_reversion formation with a session restriction and new evidence.
+
+  '
+market:
+  symbols:
+  - NAS100
+  timeframes:
+  - M5
+session:
+  timezone: UTC
+  windows:
+  - - 01:00
+    - 07:00
+params:
+  mult: 1.5
+indicators:
+  atr:
+    fn: atr
+    length: 20
+detect:
+  long: cross_above(high - low, $mult * atr) and close < open
+  short: cross_above(high - low, $mult * atr) and close > open
+claim:
+  horizon_bars: 6
+  direction: with
+  move_atr: 0.5
+status: rejected
+results:
+  tested: '2026-10-13'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 10668
+  excess_r: 0.028
+  ci: [0.017, 0.04]
+  p: 2.0e-05
+  q: 0.0011
+  hit: 0.665
+  baseline_hit: 0.637
+  warnings: ['random bars reach the 0.5-ATR target first 64% of the time (> 60%): a wider target makes it a real
+      claim']
+  backtest:
+    trades: 10830
+    e_r: -0.524
+    ci: [-0.534, -0.514]
+    pf: 0.1
+    total_r: -5674.8
+    cost_atr: 0.565
+    bracket:
+      stop_atr: 2.82
+      cost_atr: 0.565
+      trades: 11596
+      e_r: -0.308
+      ci: [-0.317, -0.3]
+      pf: 0.1
+      total_r: -3576.7
+      status: rejected
+  why: 'edge +0.03 R (q 0.001) doesn''t pay: -0.52R after costs; with a 2.82-ATR stop -0.31R'
+  report: results/formations/asia_expansion_reversal.md

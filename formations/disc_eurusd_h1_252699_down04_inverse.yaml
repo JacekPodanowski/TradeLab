@@ -1,0 +1,45 @@
+# Written by the Formationer: the inverse of disc_eurusd_h1_252699_down04 (its event study moved against its claim).
+# Rewritten whenever disc_eurusd_h1_252699_down04 is tested; change disc_eurusd_h1_252699_down04, not this file.
+formation: '1'
+id: disc_eurusd_h1_252699_down04_inverse
+name: A steady fall of 2.1 ATR over 12 bars, before a 2-ATR move down within 6 bars (EURUSD H1) (inverse)
+kind: continuation
+source: {type: inverted, ref: disc_eurusd_h1_252699_down04, summary: 'The opposite of disc_eurusd_h1_252699_down04:
+    its event study moved against its claim (2026-10-13). Written and tested by the Formationer together with it,
+    never on its own.'}
+description: 'On H1 bars: the last 12 closes make a steady fall of 2.1 ATR over 12 bars (within 2.6571 ATR of the
+  cluster''s centre, the scan''s own distance), and a 2-ATR move down within 6 bars is claimed to follow.'
+market:
+  symbols: [EURUSD]
+  timeframes: [H1]
+params: {radius: 2.6571}
+indicators:
+  atr: {fn: atr, length: 14}
+  shape:
+    fn: shape
+    centroid: [2.0924, 2.075, 1.9897, 1.9123, 1.8932, 1.632, 1.3702, 1.1041, 0.7836, 0.4043, -0.1019, 0.0]
+    atr_length: 14
+    clip: 8.0
+detect: {short: shape <= $radius}
+claim: {horizon_bars: 6, direction: against, move_atr: 2.0}
+status: rejected
+results:
+  tested: '2026-10-13'
+  study_v: 4
+  inverted_from: disc_eurusd_h1_252699_down04
+  period: 2016-04 .. 2026-04
+  events: 2335
+  excess_r: 0.021
+  ci: [-0.019, 0.061]
+  p: 0.3811
+  q: 0.0908
+  backtest:
+    trades: 3291
+    e_r: -0.082
+    ci: [-0.116, -0.048]
+    pf: 0.86
+    total_r: -269.0
+    cost_atr: 0.097
+    bracket: not needed
+  why: 'edge +0.02 R (q 0.091) doesn''t pay: -0.08R after costs'
+  report: results/formations/disc_eurusd_h1_252699_down04_inverse.md

@@ -3,8 +3,16 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- formation **fx_d1_momentum_signflip**: superseded by fx_d1_momentum_signflip_wide (the same claim on more data: rejected); 144 events; excess -0.05 R; as a trade -0.16R after costs on 149
-- formation **fx_d1_momentum_signflip_wide**: rejected; 1,079 events; excess -0.05 R; as a trade -0.15R after costs on 1,198
+- formation **disc_xauusd_h1_252699_down01**: rejected; 3,743 events; excess -0.02 R; as a trade -0.11R after costs on 5,002
+- formation **disc_xauusd_h1_252699_down02**: rejected; 3,453 events; excess +0.01 R; as a trade -0.11R after costs on 4,308
+- formation **disc_xauusd_h1_252699_down03**: rejected; 2,219 events; excess -0.04 R; as a trade -0.12R after costs on 3,215
+- formation **disc_xauusd_h1_252699_down04**: rejected; 2,139 events; excess +0.00 R; as a trade -0.10R after costs on 2,662
+- formation **disc_xauusd_h1_252699_down05**: rejected; 917 events; excess +0.01 R; as a trade -0.11R after costs on 1,421
+- formation **disc_xauusd_h1_252699_up01**: rejected; 3,390 events; excess +0.01 R; as a trade -0.09R after costs on 4,193
+- formation **disc_xauusd_h1_252699_up02**: rejected; 2,869 events; excess +0.01 R; as a trade -0.08R after costs on 3,707
+- formation **disc_xauusd_h1_252699_up03**: rejected; 2,912 events; excess +0.02 R; as a trade -0.07R after costs on 3,484
+- formation **disc_xauusd_h1_252699_up04**: rejected; 1,932 events; excess -0.07 R; as a trade -0.14R after costs on 2,781
+- formation **disc_xauusd_h1_252699_up05**: rejected; 2,118 events; excess +0.00 R; as a trade -0.09R after costs on 2,543
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-13 · **three_day_pullback** · 3Y -0.040R/tr on 781 (not above +0.02: no edge now), 10Y -116.7R (-0.04R/tr) on 2662: none overall
@@ -14,6 +22,8 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-10-13 · **jp225_orb** · 3Y -0.048R/tr on 428 (not above +0.02: no edge now), 10Y -84.8R (-0.07R/tr) on 1236: none overall
 - strategy: 2026-10-13 · **ichimoku_cloud_confluence** · 3Y -0.23R/tr ±0.15 on 1121: loses now, the interval is below 0
 - strategy: 2026-10-13 · **fx_tsmom_d1** · 3Y -0.21R/tr ±0.18 on 116: loses now, the interval is below 0
+- strategy: 2026-10-13 · **formed_orb** · 3Y -0.049R/tr on 1273 (not above +0.02: no edge now), 10Y -267.7R (-0.08R/tr) on 3418: none overall
+- strategy: 2026-10-13 · **fade_the_open** · 3Y -0.04R/tr ±0.03 on 1147: loses now, the interval is below 0
 - strategy: 2026-10-12 · **xtiusd_below_ma20_reversion** · 10Y -0.04R/tr on 79 trades, interval spans 0; no stop, about 8 trades a year, never reaches 100 (untestable)
 - strategy: 2026-10-12 · **xngusd_eia_pre_range_break** · 3Y -0.61R/tr ±0.09 on 262: loses now, the interval is below 0
 - strategy: 2026-10-12 · **xauusd_rsi_momentum_f** · 3Y +0.012R/tr on 340 (not above +0.02: no edge now), 10Y -33.4R (-0.03R/tr) on 1009: none overall
@@ -98,6 +108,16 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - formation: 2026-10-13 · **outside_day_reversal** · rejected; 3,884 events; excess +0.00 R; as a trade -0.26R after costs on 3,812
 - formation: 2026-10-13 · **fx_d1_momentum_signflip_wide** · rejected; 1,079 events; excess -0.05 R; as a trade -0.15R after costs on 1,198
 - formation: 2026-10-13 · **fx_d1_momentum_signflip** · superseded by fx_d1_momentum_signflip_wide (the same claim on more data: rejected); 144 events; excess -0.05 R; as a trade -0.16R after costs on 149
+- formation: 2026-10-13 · **disc_xauusd_h1_252699_up05** · rejected; 2,118 events; excess +0.00 R; as a trade -0.09R after costs on 2,543
+- formation: 2026-10-13 · **disc_xauusd_h1_252699_up04** · rejected; 1,932 events; excess -0.07 R; as a trade -0.14R after costs on 2,781
+- formation: 2026-10-13 · **disc_xauusd_h1_252699_up03** · rejected; 2,912 events; excess +0.02 R; as a trade -0.07R after costs on 3,484
+- formation: 2026-10-13 · **disc_xauusd_h1_252699_up02** · rejected; 2,869 events; excess +0.01 R; as a trade -0.08R after costs on 3,707
+- formation: 2026-10-13 · **disc_xauusd_h1_252699_up01** · rejected; 3,390 events; excess +0.01 R; as a trade -0.09R after costs on 4,193
+- formation: 2026-10-13 · **disc_xauusd_h1_252699_down05** · rejected; 917 events; excess +0.01 R; as a trade -0.11R after costs on 1,421
+- formation: 2026-10-13 · **disc_xauusd_h1_252699_down04** · rejected; 2,139 events; excess +0.00 R; as a trade -0.10R after costs on 2,662
+- formation: 2026-10-13 · **disc_xauusd_h1_252699_down03** · rejected; 2,219 events; excess -0.04 R; as a trade -0.12R after costs on 3,215
+- formation: 2026-10-13 · **disc_xauusd_h1_252699_down02** · rejected; 3,453 events; excess +0.01 R; as a trade -0.11R after costs on 4,308
+- formation: 2026-10-13 · **disc_xauusd_h1_252699_down01** · rejected; 3,743 events; excess -0.02 R; as a trade -0.11R after costs on 5,002
 - formation: 2026-10-12 · **xauusd_rsi_momentum_wide** · rejected; 33,157 events; excess +0.03 R; as a trade -0.19R after costs on 57,840
 - formation: 2026-10-12 · **xauusd_rsi_momentum** · superseded by xauusd_rsi_momentum_wide (the same claim on more data: rejected); 583 events; excess +0.07 R; as a trade -0.03R after costs on 1,009
 - formation: 2026-10-12 · **xauusd_pivot_london_pullback** · rejected; 950 events; excess +0.01 R; as a trade -0.16R after costs on 1,569

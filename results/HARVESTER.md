@@ -13,11 +13,11 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `gold-fx-d1-short-term-patterns-exact-rules` | result in research/inbox/free/gold-fx-d1-short-term-patterns-exact-rules.md (2026-10-13) · 2 searches of about 10 |
 | `fx-majors-d1-h4-trend-rules-after-costs` | result in research/inbox/free/fx-majors-d1-h4-trend-rules-after-costs.md (2026-10-13) · 16 searches of about 10 |
 | `oil-xtiusd-trend-and-inventory-day-rules` | result in research/inbox/free/oil-xtiusd-trend-and-inventory-day-rules.md (2026-10-13) · 17 searches of about 10 |
-| `explore-20261012-1552` | failed (2 tries): give it a new id to run it again |
 | `explore-20261012-1752` | failed (2 tries): give it a new id to run it again |
 | `explore-20261012-1954` | failed (2 tries): give it a new id to run it again |
 | `explore-20261012-2155` | failed (2 tries): give it a new id to run it again |
 | `explore-20261013-0056` | result in research/inbox/free/explore-20261013-0056.md (2026-10-13) · 16 searches of about 15 |
+| `explore-20261013-0118` | result in research/inbox/free/explore-20261013-0118.md (2026-10-13) · 12 searches of about 15 |
 
 ## Imports
 
@@ -25,8 +25,11 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-10-13 | `strategies/fade_the_open/v1.tsf.yaml` | explore-20261013-0056#2 | testing |
-| 2026-10-13 | `strategies/formed_orb/v1.tsf.yaml` | explore-20261013-0056#1 | testing |
+| 2026-10-13 | `formations/dual_keltner_counter.yaml` | explore-20261013-0118#4 | testing |
+| 2026-10-13 | `formations/asia_expansion_reversal.yaml` | explore-20261013-0118#3 | testing |
+| 2026-10-13 | `formations/reversed_donchian_mr.yaml` | explore-20261013-0118#2 | testing |
+| 2026-10-13 | `fade_the_open` | explore-20261013-0056#2 | archived: 3Y -0.04R/tr ±0.03 on 1147: loses now, the interval is below 0 |
+| 2026-10-13 | `formed_orb` | explore-20261013-0056#1 | archived: 3Y -0.049R/tr on 1273 (not above +0.02: no edge now), 10Y -267.7R (-0.08R/tr) on |
 | 2026-10-13 | `xtiusd_eia_third_halfhour_momentum` |  | archived: rejected; 536 events; excess +0.07 R; as a trade -0.16R after costs on 703 |
 | 2026-10-13 | `fx_d1_momentum_signflip` |  | archived: superseded by fx_d1_momentum_signflip_wide (the same claim on more data: rejecte |
 | 2026-10-13 | `fx_tsmom_d1` | fx-majors-d1-h4-trend-rules-after-costs#1 | archived: 3Y -0.21R/tr ±0.18 on 116: loses now, the interval is below 0 |
@@ -42,6 +45,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-13 | `ichimoku_cloud_confluence` | ichimoku-and-cloud-rules-gold-indices-with-costs#1 | archived: 3Y -0.23R/tr ±0.15 on 1121: loses now, the interval is below 0 |
 | 2026-10-12 | `xauusd_liquidity_sweep` | explore-20261012-1511#2 | archived: 3Y -0.51R/tr ±0.05 on 1555: loses now, the interval is below 0 |
 | 2026-10-12 | `xauusd_ema_scalping` | explore-20261012-1511#1 | archived: 3Y -0.29R/tr ±0.14 on 1552: loses now, the interval is below 0 |
-| 2026-10-12 | `overnight_extreme_fade` | explore-20261012-1458#1 | archived: 3Y -0.09R/tr ±0.06 on 1129: loses now, the interval is below 0 |
-| 2026-10-12 | `dax_oversold_intraday` | explore-20261012-1441#1 | invalid: dry run: never fires: true on 0 of 5736 GER40 H1 bars in the last year (a condit |
-| 2026-10-12 | `atr_daily_range_reversion` | explore-20261012-1423#2 | archived: 3Y -0.09R/tr ±0.02 on 5952: loses now, the interval is below 0 |

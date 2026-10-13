@@ -1,0 +1,73 @@
+# Filed by the discovery scan eurusd_h1_252699 (src/tradelab/formations/discover.py, 2026-10-13); already counted in the ledger. The Formationer writes status and results.
+formation: '1'
+id: disc_eurusd_h1_252699_up04
+name: A steady fall of 2.3 ATR over 12 bars, before a 2-ATR move up within 6 bars (EURUSD H1)
+kind: reversal
+source:
+  type: discovered
+  ref: discovery scan eurusd_h1_252699 (rule v1, seed 20261012)
+  link: results/formations/discover/eurusd_h1_252699.md
+  chart: results/charts/disc_eurusd_h1_252699_up04_shape.svg
+  summary: 'One of the k-means clusters of the 12-close paths (in ATR(14) against the last close) that came before
+    a 2-ATR move up within 6 bars, 2016-04-01 to 2026-04-01: 246 members over 11 years, 12.1% of its 1561 occurrences
+    against 10.0% of all bars (in-sample counts, not a test). Counted in the ledger''s pool formations when the
+    scan found it.'
+description: 'On H1 bars: the last 12 closes make a steady fall of 2.3 ATR over 12 bars (within 2.4304 ATR of the
+  cluster''s centre, the scan''s own distance), and a 2-ATR move up within 6 bars is claimed to follow.'
+market:
+  symbols:
+  - EURUSD
+  timeframes:
+  - H1
+params:
+  radius: 2.4304
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  shape:
+    fn: shape
+    centroid:
+    - 2.2811
+    - 2.2319
+    - 2.1489
+    - 2.0609
+    - 1.9824
+    - 1.7027
+    - 1.536
+    - 1.295
+    - 1.0633
+    - 0.7624
+    - 0.3416
+    - 0.0
+    atr_length: 14
+    clip: 8.0
+detect:
+  long: shape <= $radius
+claim:
+  horizon_bars: 6
+  direction: with
+  move_atr: 2.0
+status: rejected
+results:
+  tested: '2026-10-13'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 1826
+  excess_r: 0.07
+  ci: [0.022, 0.118]
+  p: 0.01592
+  q: 0.1257
+  hit: 0.215
+  baseline_hit: 0.197
+  backtest:
+    trades: 2546
+    e_r: -0.073
+    ci: [-0.113, -0.032]
+    pf: 0.87
+    total_r: -185.6
+    cost_atr: 0.098
+    bracket: not needed
+    screen: true
+  why: 'doesn''t pay: excess +0.07 R (q 0.126), but as a trade -0.07R after costs, 90% CI top -0.03 < 0 on 2546'
+  report: results/formations/disc_eurusd_h1_252699_up04.md
