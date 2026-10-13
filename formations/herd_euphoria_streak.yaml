@@ -1,0 +1,25 @@
+# The Researcher's test of K-mass-002 (compendium "The Nature of Money"): overconfidence after a run of gains.
+formation: '1'
+id: herd_euphoria_streak
+name: Seven rising days in a row are followed by a pullback
+kind: reversal
+source: {type: researcher, ref: 'knowledge/compendium.md law K-mass-002 (euphoria and overconfidence)', summary: 'A long
+    unbroken run of daily gains is the footprint of a crowd that extrapolates and chases (Barberis, Shleifer & Vishny
+    1998; Daniel, Hirshleifer & Subrahmanyam 1998, overconfidence); the buyers left are the late ones, so the next
+    days should give back part of the run.'}
+description: 'At the trading day''s close (the H4 bar closing 17:00 New York) the close is above the previous daily close
+  and each of the six days before it also closed above its own previous close (seven rises in a row). Claim: a short
+  falls by 0.5 daily ATR within 5 days (30 H4 bars). Bitcoin is left out: its trading day ends at UTC midnight.
+
+  '
+market:
+  symbols: [NAS100, US500, GER40, XAUUSD, XAGUSD, XTIUSD, EURUSD, GBPUSD, USDJPY, AUDUSD, USDCAD]
+  timeframes: [H4]
+  context_timeframes: [D1]
+session: {timezone: America/New_York}
+indicators:
+  atr: {fn: atr, length: 14, tf: D1}
+  day: {fn: sma, length: 1, tf: D1}
+detect: {short: 'time_is("17:00") and close > day[1] and day[1] > day[2] and day[2] > day[3] and day[3] > day[4] and day[4] > day[5] and day[5] > day[6] and day[6] > day[7]'}
+claim: {horizon: 5d, direction: with, move_atr: 0.5}
+status: untested

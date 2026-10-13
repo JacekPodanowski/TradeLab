@@ -33,6 +33,7 @@ Every improvement that worked is in knowledge/worked.md → Improvements that wo
 
 ## Last runs
 
+- Researcher (Sonnet 5.5) · 2026-10-13 · first edition of the compendium: risk-off under a strong dollar, narrow rally (breadth in extreme fear, junk bonds in greed), mood neutral · 3 mood laws (K-mass-001..003), 2 formations to test them (herd_climax_reversal, herd_euphoria_streak).
 - Developer (Opus 5.5) · 2026-10-13 02:30 UTC · Direction 8 part 4, discovery on every Formationer symbol: done · control/discover.yaml
   lists the 16 Formationer symbols on H1, H4 (32 scans), **paced**: one new scan at a time, only once every filed candidate has its
   verdict (each scan adds ~10-24 trials to the BH m: a line can come out before it counts); results/formations/discover/INDEX.md:
@@ -68,6 +69,7 @@ Handoffs from the Inventor (a Manager task it saw undone), at most 3 lines each;
 
 The toughest builds, marked by the Inventor (INVENTOR.md task 4), toughest and most valuable first; one line each
 pointing to its task, with why it matters. The Developer (DEVELOPER.md) takes the top one that isn't blocked.
+- **Sentiment in the engine (Researcher, K-mass-003):** a condition/indicator that reads results/data/sentiment.csv (CNN index, its 7 parts, crypto index; point-in-time, no lookahead) so a formation can say "fear index < 25"; the test would show whether US500/NAS100/BTCUSD rise over the next 20 days more often after extreme fear than on random days.
 - **Direction 9 part 2:** one comparison page (results/): each long-only drift strategy against holding its symbol
   (results/data/baselines.csv), each day-trading one against its random entries: decides how the gold candidates count.
 

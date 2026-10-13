@@ -1,0 +1,25 @@
+# The Researcher's test of K-mass-001 (compendium "The Nature of Money"): a one-day panic is the crowd's forced selling.
+formation: '1'
+id: herd_climax_reversal
+name: A one-day panic drop (climax) rebounds
+kind: reversal
+source: {type: researcher, ref: 'knowledge/compendium.md law K-mass-001 (panic and capitulation)', summary: 'Margin calls and
+    stop-outs make a one-day fall of more than 2.5 daily ATR a forced flow, not an opinion; once the forced sellers are
+    done, price should recover part of the fall within a week (De Bondt & Thaler 1985, overreaction; Brunnermeier &
+    Pedersen 2009, liquidity spirals).'}
+description: 'At the trading day''s close (the H4 bar closing 17:00 New York) the close is more than 2.5 daily ATR below
+  the previous daily close. Claim: a long rebounds by 0.5 daily ATR within 5 days (30 H4 bars). Bitcoin is left out: its
+  trading day ends at UTC midnight.
+
+  '
+market:
+  symbols: [NAS100, US500, GER40, XAUUSD, XAGUSD, XTIUSD, EURUSD, GBPUSD, USDJPY, AUDUSD, USDCAD]
+  timeframes: [H4]
+  context_timeframes: [D1]
+session: {timezone: America/New_York}
+indicators:
+  atr: {fn: atr, length: 14, tf: D1}
+  day: {fn: sma, length: 1, tf: D1}
+detect: {long: 'time_is("17:00") and close < day[1] - 2.5 * atr'}
+claim: {horizon: 5d, direction: with, move_atr: 0.5}
+status: untested

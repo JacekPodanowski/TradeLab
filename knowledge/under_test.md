@@ -100,3 +100,30 @@ comes in only with its test (knowledge/README.md).
 **Evidence:** practitioner (broker mechanics).
 **Tested by:** test test_a_position_held_over_the_rollover_pays_its_swap (swaps per rollover, the triple day: A-24)
 **Use:** the cost model needs a swap term per symbol and side, tripled on Wednesdays, for every trade held over 17:00 New York.
+
+## Mass psychology (the Researcher, 2026-10-13)
+
+### K-mass-001 · A one-day panic is forced selling and rebounds within a week
+**Rule:** When a market closes a day more than 2.5 daily ATR below the previous close, price recovers at least 0.5 ATR within the next 5 days more often than on random days.
+**Applies to:** indices, gold, silver, oil and the major FX pairs, the daily close.
+**Source:** De Bondt & Thaler (1985), Does the Stock Market Overreact?, Journal of Finance 40(3); Brunnermeier & Pedersen (2009), Market Liquidity and Funding Liquidity, Review of Financial Studies 22(6). Our trend_crash_rebound_wide (a fall with a volatility spike) was inconclusive: this is the simpler one-day form.
+**Evidence:** paper.
+**Tested by:** formation herd_climax_reversal
+**Use:** if confirmed, a reversal entry after a capitulation day; if flat, a trend filter must not be switched off on panic days.
+
+### K-mass-002 · Seven rising days in a row are followed by a pullback
+**Rule:** After seven daily closes in a row above the previous close, the next 5 days fall by at least 0.5 ATR more often than on random days: a long unbroken run is a crowd that extrapolates, and the buyers left are the late ones.
+**Applies to:** indices, gold, silver, oil and the major FX pairs, the daily close.
+**Source:** Barberis, Shleifer & Vishny (1998), A Model of Investor Sentiment, Journal of Financial Economics 49(3); Daniel, Hirshleifer & Subrahmanyam (1998), Journal of Finance 53(6). Counter-evidence we already hold: nas100_three_down_days failed (K-trends-004's short-horizon reversal did not pay).
+**Evidence:** paper.
+**Tested by:** formation herd_euphoria_streak
+**Use:** if confirmed, a fade for long strategies (do not add to a long after seven up days); if rejected with its inverse, streaks are trend, not exhaustion.
+
+### K-mass-003 · After the crowd's fear index falls below 25, stocks rise over the next month more often than on random days
+**Rule:** The days after CNN's Fear & Greed Index closes below 25 (extreme fear), US500 rises over the next 20 trading days more often than after random days; the mirror above 75 (extreme greed) is weaker or absent.
+**Applies to:** US500 and NAS100, daily, the index since 2021 (results/data/sentiment.csv); the crypto index since 2018 for BTCUSD.
+**Source:** Brown & Cliff (2004), Investor Sentiment and the Near-Term Stock Market, Journal of Empirical Finance 11(1); Baker & Wurgler (2006), Investor Sentiment and the Cross-Section of Stock Returns, Journal of Finance 61(4).
+**Evidence:** paper.
+**Tested by:** nothing yet: test being built (PLAN.md → For the Developer: a sentiment condition in the engine)
+**Use:** a sizing or entry filter on long-only strategies in extreme fear; today's reading is 46 (neutral), so no signal now.
+
