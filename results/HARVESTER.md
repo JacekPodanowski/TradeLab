@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** running `explore-20261013-1210` since 2026-10-13T12:11:35Z
+**Agent:** idle
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -17,7 +17,7 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `explore-20261013-0426` | result in research/inbox/free/explore-20261013-0426.md (2026-10-13) · 22 searches of about 15 |
 | `explore-20261013-0443` | result in research/inbox/free/explore-20261013-0443.md (2026-10-13) · 13 searches of about 15 |
 | `explore-20261013-0503` | result in research/inbox/free/explore-20261013-0503.md (2026-10-13) · 19 searches of about 15 |
-| `explore-20261013-1210` | running |
+| `explore-20261013-1210` | result in research/inbox/free/explore-20261013-1210.md (2026-10-13) · 4 searches of about 15 |
 
 ## Imports
 
@@ -25,6 +25,9 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-10-13 | `formations/d1_breakout_reading_fade.yaml` | explore-20261013-1210#3 | testing |
+| 2026-10-13 | `strategies/rangerevert_london/v1.tsf.yaml` | explore-20261013-1210#2 | testing |
+| 2026-10-13 | `strategies/tokyo_fix_gotobi/v1.tsf.yaml` | explore-20261013-1210#1 | testing |
 | 2026-10-13 | `vol_regime_momentum_d1` | fx-carry-and-volatility-regime-rules-d1#1 | archived: 3Y +0.006R/tr on 1099 (not above +0.02: no edge now), 10Y -7.9R (-0.00R/tr) on 2 |
 | 2026-10-13 | `strategies/crypto_ma_momentum_d1/v1.tsf.yaml` | crypto-btc-eth-d1-trend-rules-with-fees#2 | testing |
 | 2026-10-13 | `strategies/concretum_donchian_trend/v1.tsf.yaml` | crypto-btc-eth-d1-trend-rules-with-fees#1 | testing |
@@ -42,6 +45,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-13 | `gold_zscore_reversion` | explore-20261013-0347#1 | archived: 3Y -0.004R/tr on 7743 (not above +0.02: no edge now), 10Y -99.4R (-0.00R/tr) on  |
 | 2026-10-13 | `us500_gap_and_go` | explore-20261013-0321#2 | invalid: dry run: never fires: true on 0 of 516 US500 M15 bars in the last year (a condit |
 | 2026-10-13 | `gap_fill_extension` |  | archived: rejected; 3,291 events; excess -0.01 R; as a trade -0.20R after costs on 4,615 |
-| 2026-10-13 | `xauusd_noon_last_halfhour_momentum` |  | archived: rejected; 3,869 events; excess +0.02 R; as a trade -0.10R after costs on 3,758 |
-| 2026-10-13 | `strategies/xauusd_vwap_ema_regime/v1.tsf.yaml` | explore-20261013-0258#1 | testing |
-| 2026-10-13 | `td_setup_reversal` | explore-20261013-0241#2 | archived: 3Y -0.07R/tr ±0.03 on 2315: loses now, the interval is below 0 |

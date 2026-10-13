@@ -16,4 +16,4 @@ Excess = the claim's trade in R before costs vs the same trade on random bars at
 | [disc_xauusd_h4_252699_up02](disc_xauusd_h4_252699_up02.md) | needs_more_data | 980 | +0.036 R | [-0.031, +0.102] | 0.8127 | -0.001R | inconclusive: excess +0.04 R, q 0.813; as a trade -0.00R after costs on 1543 |
 | [trend_crash_rebound_wide](trend_crash_rebound_wide.md) | needs_more_data | 144 | -0.002 R | [-0.152, +0.147] | 0.9972 | +0.054R | inconclusive: excess -0.00 R, q 0.997; as a trade +0.05R after costs on 337 |
 | [quarter_hour_boundary_reversal](quarter_hour_boundary_reversal.md) | needs_more_data | - | - | - | - | - | its worker died 3 times (out of memory?): too big for this machine's research memory (LAB_RAM_MB) |
-| [third_friday_intraday_reversal](third_friday_intraday_reversal.md) | rejected | 234 | +0.074 R | [-0.013, +0.161] | 0.5982 | -0.135R | doesn't pay: excess +0.07 R (q 0.598), but as a trade -0.13R after costs, 90% CI top -0.04 < 0 on 234 |
+| [d1_breakout_reading_fade](d1_breakout_reading_fade.md) | rejected | 1549 | -0.036 R | [-0.083, +0.011] | 0.6565 | -0.097R | no edge: excess -0.04 R, 90% CI top +0.01 < 0.1; as a trade -0.10R after costs on 3942 |

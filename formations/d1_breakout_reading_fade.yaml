@@ -1,0 +1,74 @@
+# Harvested from explore-20261013-1210#3 by the free research agents (2026-10-13); imported untested (T-64).
+formation: '1'
+id: d1_breakout_reading_fade
+name: Daily breakout reading fade (reversal of the Kurosawa D1 breakout analyzer)
+kind: reversal
+source:
+  type: practitioner
+  ref: 1kpips/kurosawa-trading-systems, Strategies/Fade.mqh + D1_Signal_Breakout.mq5 (forward-return study 2026-09-09)
+  link: https://github.com/1kpips/kurosawa-trading-systems/blob/main/Experts/KurosawaEA/Strategies/Fade.mqh
+  summary: 'The D1 breakout analyzer posts a direction + 0-100 strength when a daily close clears the prior 20-day range (range
+    of the 20 bars before the signal bar, ATR(14) expansion vs its 20-bar average). Its readings are anti-predictive over
+    10y x 10 FX pairs: the stronger the reading, the worse the forward return. Fading a Breakout reading of strength >= 80
+    returned ~+74 bp per event on a 5-day hold entered at the next open (65% hit), in both half-decades.
+
+    '
+  harvest: explore-20261013-1210#3
+description: 'The daily close clears the highest high (long) or lowest low (short) of the previous 20 daily bars. On an H4
+  chart that is the prior 120-bar extreme; the formation is the bar that closes beyond it. The source''s filter (an ATR(14)
+  expansion >= 1.0x its 20-bar average, and strength >= 70/80) is not expressible here and is recorded in words.
+
+  '
+market:
+  symbols:
+  - EURUSD
+  - GBPUSD
+  - USDJPY
+  - AUDUSD
+  - NZDUSD
+  - USDCAD
+  - USDCHF
+  - EURJPY
+  - GBPJPY
+  timeframes:
+  - H4
+session:
+  timezone: UTC
+  windows:
+  - - 00:00
+    - '23:59'
+params: {}
+indicators:
+  atr:
+    fn: atr
+    length: 14
+detect:
+  long: cross_above(close, highest(high, 120)[1])
+  short: cross_below(close, lowest(low, 120)[1])
+claim:
+  horizon_bars: 30
+  direction: against
+  move_atr: 1.0
+status: rejected
+results:
+  tested: '2026-10-13'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 1549
+  excess_r: -0.036
+  ci: [-0.083, 0.011]
+  p: 0.20546
+  q: 0.6565
+  hit: 0.48
+  baseline_hit: 0.498
+  backtest:
+    trades: 3942
+    e_r: -0.097
+    ci: [-0.137, -0.057]
+    pf: 0.82
+    total_r: -382.4
+    cost_atr: 0.061
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.04 R, 90% CI top +0.01 < 0.1; as a trade -0.10R after costs on 3942'
+  report: results/formations/d1_breakout_reading_fade.md

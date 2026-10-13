@@ -1,0 +1,118 @@
+# Harvested from explore-20261013-1210#2 by the free research agents (2026-10-13); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: rangerevert_london
+  version: 1
+  name: London morning RangeRevert (Bollinger + RSI, long only)
+  author: webharvester
+  created: '2026-10-13'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: EURUSD (source also runs AUDJPY, EURJPY, GBPJPY, NZDJPY, USDJPY). Long only. In the 07:00-13:00
+    broker-server European-morning window, buy when the closed M15 bar''s low touches the lower Bollinger band (20, 1.7) and
+    RSI(14) <= 30, with ADX(14) < 34 (range regime) and ATR(14) >= 30 points. The lower-band penetration must be at least
+    8 points and at least 1x the spread. Exit at the Bollinger mid-band, or a 1.5 ATR stop / 2.4R target, or 240 min. Shorts
+    switched off (~790 shorts across 4 pairs x 2 windows net ~0). Source: 1kpips/kurosawa-trading-systems, Strategies/RangeRevert.mqh
+    + London_RangeRevert_EURUSD_M15.set.
+
+    '
+  tags:
+  - mean-reversion
+  - bollinger
+  - rsi
+  - session
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261013-1210#2
+market:
+  symbols:
+  - EURUSD
+  timeframes:
+  - M15
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 04:00
+    - '10:00'
+  flatten:
+    before_weekend: false
+  max_hold: 4h
+params:
+  bb_period: 20
+  bb_dev: 1.7
+  rsi_period: 14
+  rsi_buy_below: 30
+  adx_max: 34
+  atr_min: 0.0003
+  sl_atr: 1.5
+  tp_r: 2.4
+indicators:
+  bb:
+    fn: bbands
+    length: $bb_period
+    mult: $bb_dev
+  rsi:
+    fn: rsi
+    length: $rsi_period
+  adx:
+    fn: adx
+    length: 14
+  atr:
+    fn: atr
+    length: 14
+filters:
+- name: range_regime
+  when: adx.adx < $adx_max
+- name: atr_floor
+  when: atr > $atr_min
+open:
+  long:
+    trigger: low <= bb.lower and rsi <= $rsi_buy_below
+    order:
+      type: market
+  max_per_day: 20
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    atr: $sl_atr
+    mult: $tp_r
+  exit_when: close >= bb.mid
+  time_exit: 240m
+evolution:
+  tune:
+    bb_dev:
+      role: entry
+      min: 1.5
+      max: 2.2
+      step: 0.1
+    rsi_buy_below:
+      role: entry
+      min: 20
+      max: 35
+      step: 5
+    adx_max:
+      role: filter
+      min: 24
+      max: 40
+      step: 2
+    sl_atr:
+      role: stop
+    tp_r:
+      role: exit
+      min: 1.5
+      max: 3.0
+      step: 0.5
+  constraints:
+  - tp_r >= 1.5
+risk:
+  size: default
