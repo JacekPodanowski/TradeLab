@@ -179,3 +179,5 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-12 · **ib_midpoint_reversal** · rejected; 1,016 events; excess -0.03 R; as a trade -0.12R after costs on 1,241
 - 2026-10-13 · **outside_day_reversal** · rejected; 3,884 events; excess +0.00 R; as a trade -0.26R after costs on 3,812
 - 2026-10-13 · **xtiusd_eia_third_halfhour_momentum** · rejected; 536 events; excess +0.07 R; as a trade -0.16R after costs on 703
+- 2026-10-13 · **fx_d1_momentum_signflip** · superseded by fx_d1_momentum_signflip_wide (the same claim on more data: rejected); 144 events; excess -0.05 R; as a trade -0.16R after costs on 149
+- 2026-10-13 · **fx_d1_momentum_signflip_wide** · rejected; 1,079 events; excess -0.05 R; as a trade -0.15R after costs on 1,198

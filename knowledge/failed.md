@@ -106,6 +106,7 @@ adds a line whenever a test fails (knowledge/README.md). The full files are in `
 - **Gold RSI(14) high-band momentum continuation (widened)** · formation xauusd_rsi_momentum_wide → archived: rejected; 33,157 events; excess +0.03 R; as a trade -0.19R after costs on 57,840 (2026-10-12)
 - **Pre-holiday Friday drift (Monday holidays) (widened)** · formation pre_holiday_friday_up_wide → archived: rejected; 1,646 events; excess +0.01 R; as a trade -0.24R after costs on 1,646 (2026-10-12)
 - **Larry Williams volatility breakout - day open plus a fraction of yesterday's range (widened)** · formation lw_vol_breakout_wide → archived: rejected; 97,149 events; excess +0.05 R; as a trade -0.18R after costs on 145,637 (2026-10-12)
+- **FX daily time-series momentum sign-flip continues (widened)** · formation fx_d1_momentum_signflip_wide → archived: rejected; 1,079 events; excess -0.05 R; as a trade -0.15R after costs on 1,198 (2026-10-13)
 ## Strategies
 - **donchian_trend** · strategy → 3Y -0.05R/tr ±0.04 on 4683 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02) (archived 2026-10-03)
 - **ema_pullback** · strategy → 3Y -0.10R/tr ±0.02 on 9612 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02) (archived 2026-10-03)

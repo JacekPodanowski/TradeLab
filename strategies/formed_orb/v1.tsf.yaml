@@ -1,0 +1,93 @@
+# Harvested from explore-20261013-0056#1 by the free research agents (2026-10-13); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: formed_orb
+  version: 1
+  name: Opening-move continuation (formed ORB)
+  author: webharvester
+  created: '2026-10-13'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: NAS100, US500. Long only. On the first 5-minute bar of the US cash session, if it closes
+    above its open (the opening move is up), buy at the next bar''s open, but only while the daily close is above its 200-day
+    SMA. Stop at entry minus a fixed daily-ATR multiple (source uses 0.05), exit at 15:55 New York, one trade a day. Source:
+    EdgeLab Trading, "Is the Opening Range Breakout Dead? Tested on 16 Years of Nasdaq Data", https://edgelabtrading.com/blog/opening-range-breakout-nasdaq/
+
+    '
+  tags:
+  - trend
+  - momentum
+  - intraday
+  - opening-range
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261013-0056#1
+market:
+  symbols:
+  - NAS100
+  - US500
+  timeframes:
+  - M5
+  context_timeframes:
+  - D1
+session:
+  timezone: America/New_York
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 09:30
+    - 09:40
+  flatten:
+    before_weekend: false
+  max_hold: 7h
+params:
+  sl_atr: 0.05
+  sma_len: 200
+indicators:
+  atr:
+    fn: atr
+    length: 14
+    tf: D1
+  d1_close:
+    fn: sma
+    length: 1
+    tf: D1
+  sma:
+    fn: sma
+    length: $sma_len
+    tf: D1
+filters:
+- name: daily_uptrend
+  when: d1_close > sma
+open:
+  long:
+    trigger: close > open
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit_when: time_is("15:55")
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+      min: 0.025
+      max: 0.1
+      step: 0.025
+    sma_len:
+      role: filter
+      choices:
+      - 100
+      - 200
+  constraints: []
+risk:
+  size: default

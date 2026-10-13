@@ -1,0 +1,83 @@
+# Harvested from explore-20261013-0056#2 by the free research agents (2026-10-13); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: fade_the_open
+  version: 1
+  name: Fade The Open (session-open band mean reversion)
+  author: webharvester
+  created: '2026-10-13'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: AUDUSD, NZDUSD, EURUSD. At 06:00 store the last 15-minute close as the session open; plot
+    bands at open x 0.995 and open x 1.005. From 06:00 to 22:00, buy when a 15-minute close is below the lower band, sell
+    when it is above the upper band; stop 0.5% of price; take profit at the session open; auto-close at 22:45. Source: Profectus
+    AI, "Fade The Open - Mean Reversion", https://www.profectus.ai/post/fade-the-open---mean-reversion
+
+    '
+  tags:
+  - mean-reversion
+  - intraday
+  - session-open
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261013-0056#2
+market:
+  symbols:
+  - AUDUSD
+  - NZDUSD
+  - EURUSD
+  timeframes:
+  - M15
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 06:00
+    - '22:00'
+  flatten:
+    before_weekend: false
+  max_hold: 17h
+params:
+  band: 0.005
+  sl_pct: 0.5
+indicators:
+  sess:
+    fn: session_range
+    start: 06:00
+    end: '22:00'
+open:
+  long:
+    trigger: close < sess.open * (1 - $band)
+    order:
+      type: market
+  short:
+    trigger: close > sess.open * (1 + $band)
+    order:
+      type: market
+  max_per_day: 2
+  one_position: true
+close:
+  stop_loss:
+    pct: $sl_pct
+  take_profit:
+    price: sess.open
+  exit_when: time_is("22:45")
+evolution:
+  tune:
+    band:
+      role: entry
+      min: 0.003
+      max: 0.008
+      step: 0.001
+    sl_pct:
+      role: stop
+  constraints: []
+risk:
+  size: default

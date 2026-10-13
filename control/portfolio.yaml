@@ -54,6 +54,8 @@ families:
   ichimoku_chikou_kijun_di: {enabled: false}   # harvested ichimoku-and-cloud-rules-gold-indices-with-costs#4 2026-10-13
   rsi2_index_cfd_dip: {enabled: false}   # harvested index-daily-dip-buy-rules-after-costs#1 2026-10-13
   three_down_close_50sma: {enabled: false}   # harvested index-daily-dip-buy-rules-after-costs#2 2026-10-13
+  formed_orb: {enabled: false}   # harvested explore-20261013-0056#1 2026-10-13
+  fade_the_open: {enabled: false}   # harvested explore-20261013-0056#2 2026-10-13
 
 # Example of later entries written by the Manager:
 #  london_breakout: {enabled: true, pin: [v3], prune: [v2, v5], note: "v3 best E after costs"}
