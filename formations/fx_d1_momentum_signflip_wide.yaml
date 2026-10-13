@@ -1,0 +1,52 @@
+# Written by the Formationer (formations/widen.py): fx_d1_momentum_signflip on more symbols and timeframes,
+# because its own test was inconclusive on the full 10 years. Tested like any formation.
+formation: '1'
+id: fx_d1_momentum_signflip_wide
+name: FX daily time-series momentum sign-flip continues (widened)
+kind: continuation
+source: {type: widened, ref: fx_d1_momentum_signflip, summary: 'fx_d1_momentum_signflip on more data: + AUDUSD,
+    BTCUSD, ETHUSD, EURJPY, GBPJPY, GBPUSD, GER40, JP225, NAS100, NZDUSD, SOLUSD, UK100, US500, USDCAD, USDCHF,
+    XAGUSD, XAUUSD, XMRUSD, XNGUSD, XRPUSD, XTIUSD (its own test was inconclusive on the full 10 years: inconclusive:
+    excess -0.05 R, q -; as a trade -0.16R after costs on 149). Written by the Formationer 2026-10-13, tested like
+    any formation.'}
+description: 'The daily time-series momentum flips sign: close crosses above its level N daily bars ago (long) or
+  below it (short). Claim: price keeps moving in the new sign''s direction over the following H4 bars.
+
+  '
+market:
+  symbols: [EURUSD, USDJPY, AUDUSD, BTCUSD, ETHUSD, EURJPY, GBPJPY, GBPUSD, GER40, JP225, NAS100, NZDUSD, SOLUSD,
+    UK100, US500, USDCAD, USDCHF, XAGUSD, XAUUSD, XMRUSD, XNGUSD, XRPUSD, XTIUSD]
+  timeframes: [H4]
+  context_timeframes: [D1]
+session:
+  timezone: UTC
+  days: [mon, tue, wed, thu, fri]
+params: {lookback: 252}
+indicators:
+  atr: {fn: atr, length: 14}
+  mom: {fn: roc, length: $lookback, tf: D1}
+detect: {long: 'cross_above(mom, 0)', short: 'cross_below(mom, 0)'}
+claim: {horizon: 5d, direction: with, move_atr: 2.0}
+status: rejected
+results:
+  tested: '2026-10-13'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 1079
+  excess_r: -0.051
+  ci: [-0.12, 0.018]
+  p: 0.22602
+  q: null
+  hit: 0.295
+  baseline_hit: 0.315
+  backtest:
+    trades: 1198
+    e_r: -0.153
+    ci: [-0.226, -0.08]
+    pf: 0.79
+    total_r: -183.7
+    cost_atr: 0.134
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.05 R, 90% CI top +0.02 < 0.1; as a trade -0.15R after costs on 1198'
+  report: results/formations/fx_d1_momentum_signflip_wide.md

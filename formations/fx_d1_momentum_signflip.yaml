@@ -51,4 +51,26 @@ claim:
   horizon_bars: 30
   direction: with
   move_atr: 2.0
-status: testing
+status: needs_more_data
+results:
+  tested: '2026-10-13'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 144
+  excess_r: -0.05
+  ci: [-0.239, 0.139]
+  p: 0.6598
+  q: null
+  hit: 0.306
+  baseline_hit: 0.326
+  backtest:
+    trades: 149
+    e_r: -0.161
+    ci: [-0.351, 0.03]
+    pf: 0.78
+    total_r: -23.9
+    cost_atr: 0.074
+    bracket: not needed
+    screen: true
+  why: 'inconclusive: excess -0.05 R, q -; as a trade -0.16R after costs on 149'
+  report: results/formations/fx_d1_momentum_signflip.md

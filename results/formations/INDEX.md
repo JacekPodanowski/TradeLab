@@ -1,6 +1,6 @@
 # Formations: the Formationer's verdicts
 
-needs_more_data 4 · rejected 1
+needs_more_data 5 · rejected 1
 
 Excess = the claim's trade in R before costs vs the same trade on random bars at the same hour and volatility (study 3; a value marked ATR is from an older study, waiting for its re-test); q = Benjamini-Hochberg over every test ever run. Backtest = the claim as a trade after costs (a screen unless the excess passed FDR). Rules: src/tradelab/formations/run.py.
 
@@ -8,6 +8,7 @@ Excess = the claim's trade in R before costs vs the same trade on random bars at
 |---|---|---|---|---|---|---|---|
 | [island_reversal_bottom_wide](island_reversal_bottom_wide.md) | needs_more_data | 38 | +0.390 R | [+0.122, +0.659] | - | - | 38 events < 100 |
 | [disc_nas100_h1_252699_up06](disc_nas100_h1_252699_up06.md) | needs_more_data | 817 | +0.154 R | [+0.083, +0.225] | 0.0075 | +0.054R | edge +0.15 R (q 0.008), +0.05R/trade, CI spans 0 |
+| [fx_d1_momentum_signflip](fx_d1_momentum_signflip.md) | needs_more_data | 144 | -0.050 R | [-0.239, +0.139] | - | -0.161R | inconclusive: excess -0.05 R, q -; as a trade -0.16R after costs on 149 |
 | [trend_crash_rebound_wide](trend_crash_rebound_wide.md) | needs_more_data | 144 | -0.002 R | [-0.152, +0.147] | 0.9972 | +0.054R | inconclusive: excess -0.00 R, q 0.997; as a trade +0.05R after costs on 337 |
 | [quarter_hour_boundary_reversal](quarter_hour_boundary_reversal.md) | needs_more_data | - | - | - | - | - | its worker died 3 times (out of memory?): too big for this machine's research memory (LAB_RAM_MB) |
-| [outside_day_reversal](outside_day_reversal.md) | rejected | 3884 | +0.001 R | [-0.035, +0.038] | 1.0000 | -0.258R | no edge: excess +0.00 R, 90% CI top +0.04 < 0.1; as a trade -0.26R after costs on 3812 |
+| [fx_d1_momentum_signflip_wide](fx_d1_momentum_signflip_wide.md) | rejected | 1079 | -0.051 R | [-0.120, +0.018] | - | -0.153R | no edge: excess -0.05 R, 90% CI top +0.02 < 0.1; as a trade -0.15R after costs on 1198 |

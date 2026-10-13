@@ -87,3 +87,7 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-13 · **ichimoku_cloud_confluence** · 3Y -0.23R/tr ±0.15 on 1121: loses now, the interval is below 0
 - 2026-10-13 · **jp225_orb** · 3Y -0.048R/tr on 428 (not above +0.02: no edge now), 10Y -84.8R (-0.07R/tr) on 1236: none overall
 - 2026-10-13 · **london_open_orb** · 3Y -0.25R/tr ±0.11 on 654: loses now, the interval is below 0
+- 2026-10-13 · **fx_tsmom_d1** · 3Y -0.21R/tr ±0.18 on 116: loses now, the interval is below 0
+- 2026-10-13 · **nr4_breakout** · 3Y -0.03R/tr ±0.02 on 5634: loses now, the interval is below 0
+- 2026-10-13 · **outside_day** · 3Y -0.05R/tr ±0.02 on 3899: loses now, the interval is below 0
+- 2026-10-13 · **three_day_pullback** · 3Y -0.040R/tr on 781 (not above +0.02: no edge now), 10Y -116.7R (-0.04R/tr) on 2662: none overall

@@ -1,5 +1,5 @@
-# BACKFILL  2026-10-13 00:51 UTC
-cells 980: done 957, empty 22, running 1
+# BACKFILL  2026-10-13 00:52 UTC
+cells 908: done 908
 engine: ready
 read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge shows only when the interval stays above 0; ! = data warning (below); 5Y/10Y run first where 3Y is promising or 1Y or 3Y is positive, the other tracks last in the Lab's free time (held = waiting for 3Y, or for its symbol's history to finish downloading); stale = done under an older cost model, running again under costs v3; score = the version's swing score, its total R ÷ (sd of its daily R × √days) over all its tracks: the climb and the switch compare versions by it (CLAUDE.md task F, docs/EVOLUTION.md §4.2)
 
@@ -16,7 +16,6 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | disc_nas100_h1_252699_up06_f@v1 | -0.6R 74tr (-0.01R/tr ±0.13) score -0.10 n<100 | +18.4R 251tr (+0.07R/tr ±0.09) score +1.35 | +28.0R 408tr (+0.07R/tr ±0.07) score +1.61 | +9.1R 840tr (+0.01R/tr ±0.05) score +0.36 |
 | ema200_adx_gold_cross@v1 | +5.4R 262tr (+0.02R/tr ±0.20) score +0.17 | +100.5R 782tr (+0.13R/tr ±0.12) score +1.70 | +62.2R 1259tr (+0.05R/tr ±0.09) score +0.85 | -155.8R 2515tr (-0.06R/tr ±0.06) score -1.58 |
 | fx_ema_cross_daily_trend@v1 | +0.6R 106tr (+0.01R/tr ±0.26) score +0.03 | +13.0R 319tr (+0.04R/tr ±0.14) score +0.44 | +20.3R 446tr (+0.05R/tr ±0.11) score +0.61 | -18.6R 981tr (-0.02R/tr ±0.07) score -0.40 |
-| fx_tsmom_d1@v1 | -6.0R 41tr (-0.15R/tr ±0.32) score -0.76 n<100 | -24.5R 116tr (-0.21R/tr ±0.18) score -1.75 | -1.8R 169tr (-0.01R/tr ±0.20) score -0.09 | 1/2 empty |
 | ger40_four_ema_long@v1 | +0.3R 427tr (+0.00R/tr ±0.00) score +2.66 | +0.5R 1042tr (+0.00R/tr ±0.00) score +2.80 | +0.6R 1734tr (+0.00R/tr ±0.00) score +2.23 | +0.4R 2910tr (+0.00R/tr ±0.00) score +1.03 |
 | ger40_four_ema_long@v2 | +19.5R 427tr (+0.05R/tr ±0.02) score +2.62 | +26.9R 1042tr (+0.03R/tr ±0.01) score +2.77 | +28.4R 1734tr (+0.02R/tr ±0.01) score +2.33 | +24.3R 2910tr (+0.01R/tr ±0.01) score +1.71 |
 | ger40_h1_dual_ma_long_trend@v1 | +13.7R 89tr (+0.15R/tr ±0.26) score +0.99 n<100 | +72.4R 283tr (+0.26R/tr ±0.13) score +3.28 | +71.7R 477tr (+0.15R/tr ±0.10) score +2.59 | +102.2R 950tr (+0.11R/tr ±0.07) score +2.76 |
@@ -55,11 +54,9 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | nas100_midday_long@v1 | +5.0R 514tr (+0.01R/tr ±0.05) score +0.26 | +51.7R 1541tr (+0.03R/tr ±0.03) score +1.41 | +45.8R 2574tr (+0.02R/tr ±0.02) score +0.97 | -18.2R 5144tr (-0.00R/tr ±0.02) score -0.27 |
 | nas100_monday_ny_long@v1 | +76.6R 104tr (+0.74R/tr ±0.79) score +1.28 | +89.6R 310tr (+0.29R/tr ±0.41) score +0.95 | +134.2R 514tr (+0.26R/tr ±0.33) score +1.09 | -78.7R 1022tr (-0.08R/tr ±0.18) score -0.58 |
 | nas100_orb30_break@v1 | +8.9R 228tr (+0.04R/tr ±0.14) score +0.48 | +35.3R 694tr (+0.05R/tr ±0.08) score +1.06 | +71.5R 1155tr (+0.06R/tr ±0.06) score +1.66 | -62.4R 2276tr (-0.03R/tr ±0.04) score -1.06 |
-| nr4_breakout@v1 | -34.3R 1858tr (-0.02R/tr ±0.03) score -0.59 | -154.5R 5634tr (-0.03R/tr ±0.02) score -1.50 | -384.5R 9534tr (-0.04R/tr ±0.02) score -2.90 | 3/8 empty |
 | opening_range_breakout@v1 | -8.6R 1526tr (-0.01R/tr ±0.07) score -0.07 | +94.2R 4594tr (+0.02R/tr ±0.04) score +0.39 | +530.1R 7651tr (+0.07R/tr ±0.03) score +1.61 | -728.2R 15279tr (-0.05R/tr ±0.02) score -1.58 |
 | opex_week_long@v1 | -2.8R 36tr (-0.08R/tr ±0.32) score -0.28 n<100 | +27.0R 108tr (+0.25R/tr ±0.25) score +1.07 | -6.3R 180tr (-0.03R/tr ±0.17) score -0.22 | -11.8R 359tr (-0.03R/tr ±0.12) score -0.31 |
 | orb_dynamic_range@v1 | +11.7R 510tr (+0.02R/tr ±0.09) score +0.32 | +60.0R 1525tr (+0.04R/tr ±0.05) score +0.97 | +122.8R 2543tr (+0.05R/tr ±0.04) score +1.53 | -227.2R 5047tr (-0.05R/tr ±0.03) score -2.07 |
-| outside_day@v1 | -58.2R 1270tr (-0.05R/tr ±0.04) score -1.51 | -212.9R 3899tr (-0.05R/tr ±0.02) score -3.10 | 6/8 running | 3/8 empty |
 | rsi2_index_cfd_dip@v1 | +8.3R 24tr (+0.34R/tr ±0.23) score +1.97 n<100 | +11.6R 89tr (+0.13R/tr ±0.13) score +1.38 n<100 | +10.6R 117tr (+0.09R/tr ±0.12) score +1.06 | +8.0R 212tr (+0.04R/tr ±0.09) score +0.54 |
 | rsi_trend_pullback@v1 | -20.6R 549tr (-0.04R/tr ±0.13) score -0.39 | +64.0R 1517tr (+0.04R/tr ±0.08) score +0.64 | +45.5R 2386tr (+0.02R/tr ±0.06) score +0.37 | -159.2R 4713tr (-0.03R/tr ±0.04) score -0.99 |
 | rsi_trend_pullback@v2 | -5.9R 680tr (-0.01R/tr ±0.10) score -0.12 | +72.9R 1921tr (+0.04R/tr ±0.07) score +0.76 | +18.5R 3057tr (+0.01R/tr ±0.05) score +0.16 | -166.8R 5971tr (-0.03R/tr ±0.03) score -1.11 |
@@ -70,7 +67,7 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | supertrend_ema200_trend@v5 | +32.6R 94tr (+0.35R/tr ±0.27) score +2.05 n<100 | +54.1R 274tr (+0.20R/tr ±0.18) score +1.83 | +44.6R 479tr (+0.09R/tr ±0.12) score +1.25 | +148.9R 845tr (+0.18R/tr ±0.12) score +2.24 ! |
 | supertrend_ema200_trend@v6 | +56.0R 129tr (+0.43R/tr ±0.28) score +2.56 | +97.0R 368tr (+0.26R/tr ±0.16) score +2.75 | +95.3R 596tr (+0.16R/tr ±0.13) score +2.09 | +187.0R 1033tr (+0.18R/tr ±0.11) score +2.77 ! |
 | supertrend_ema200_trend@v7 | +56.3R 169tr (+0.33R/tr ±0.24) score +2.34 | +99.6R 471tr (+0.21R/tr ±0.14) score +2.57 | +105.9R 755tr (+0.14R/tr ±0.11) score +2.13 | +224.7R 1312tr (+0.17R/tr ±0.09) score +2.87 ! |
-| three_day_pullback@v1 | -13.2R 222tr (-0.06R/tr ±0.10) score -0.78 | -31.1R 781tr (-0.04R/tr ±0.05) score -1.07 | 3/8 empty | 3/8 empty |
+| three_day_pullback@v1 | -13.2R 222tr (-0.06R/tr ±0.10) score -0.78 | -31.1R 781tr (-0.04R/tr ±0.05) score -1.07 | -84.0R 1315tr (-0.06R/tr ±0.04) score -2.25 | -116.7R 2662tr (-0.04R/tr ±0.03) score -2.25 |
 | three_down_close_50sma@v1 | +0.8R 11tr (+0.07R/tr ±0.44) score +0.26 n<100 | +10.7R 41tr (+0.26R/tr ±0.22) score +1.69 n<100 | +16.7R 70tr (+0.24R/tr ±0.20) score +1.55 n<100 | +5.9R 136tr (+0.04R/tr ±0.14) score +0.43 |
 | tsmom_12m@v1 | +12.7R 66tr (+0.19R/tr ±0.18) score +1.22 n<100 | +13.1R 207tr (+0.06R/tr ±0.11) score +0.75 | +27.2R 348tr (+0.08R/tr ±0.08) score +1.15 | -7.9R 677tr (-0.01R/tr ±0.06) score -0.26 ! |
 | tsmom_12m@v2 | +24.5R 144tr (+0.17R/tr ±0.13) score +1.17 | +22.2R 447tr (+0.05R/tr ±0.08) score +0.64 | +9.8R 753tr (+0.01R/tr ±0.06) score +0.22 | -60.3R 1342tr (-0.04R/tr ±0.04) score -1.06 ! |

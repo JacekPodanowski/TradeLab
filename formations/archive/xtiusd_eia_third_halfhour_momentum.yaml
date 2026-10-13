@@ -1,0 +1,70 @@
+# Harvested from oil-xtiusd-trend-and-inventory-day-rules#1 by the free research agents (2026-10-13); imported untested (T-64).
+formation: '1'
+id: xtiusd_eia_third_halfhour_momentum
+name: XTIUSD EIA-day third half-hour momentum
+kind: continuation
+source:
+  type: paper
+  ref: 'Wen, Indriawan, Lien & Xu, Intraday Return Predictability in the Crude Oil Market: The Role of EIA Inventory Announcements,
+    The Energy Journal 44(5), 149-171 (2023)'
+  link: https://hdl.handle.net/2440/141224
+  summary: 'On the EIA inventory-announcement Wednesday the third half-hour return (the interval starting at 10:30 ET, when
+    the release lands) positively predicts the last half-hour return. On non-announcement days only the first half-hour (mainly
+    its overnight component) predicts.
+
+    '
+  harvest: oil-xtiusd-trend-and-inventory-day-rules#1
+description: 'On EIA Wednesdays the return of the 10:30-11:00 ET ("third") half-hour is positive (long) or negative (short);
+  claim: the price then keeps moving the same way into the last half-hour of the session.
+
+  '
+market:
+  symbols:
+  - XTIUSD
+  timeframes:
+  - M15
+session:
+  timezone: America/New_York
+  days:
+  - wed
+  windows:
+  - - '10:45'
+    - '11:00'
+params: {}
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  r30:
+    fn: roc
+    length: 2
+detect:
+  long: r30 > 0
+  short: r30 < 0
+claim:
+  horizon_bars: 20
+  direction: with
+  move_atr: 1.0
+status: rejected
+results:
+  tested: '2026-10-13'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 536
+  excess_r: 0.073
+  ci: [0.003, 0.143]
+  p: 0.08719
+  q: 0.3608
+  hit: 0.534
+  baseline_hit: 0.497
+  backtest:
+    trades: 703
+    e_r: -0.158
+    ci: [-0.217, -0.1]
+    pf: 0.71
+    total_r: -111.3
+    cost_atr: 0.233
+    bracket: not needed
+    screen: true
+  why: 'doesn''t pay: excess +0.07 R (q 0.361), but as a trade -0.16R after costs, 90% CI top -0.10 < 0 on 703'
+  report: results/formations/xtiusd_eia_third_halfhour_momentum.md
