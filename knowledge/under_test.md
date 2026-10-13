@@ -24,8 +24,8 @@ comes in only with its test (knowledge/README.md).
 **Source:** Jegadeesh, N. (1990), Journal of Finance 45(3); Lehmann, B. (1990), Quarterly Journal of Economics 105(1); Jegadeesh, Luo, Subrahmanyam & Titman, Short-Term Reversals and Longer-Term Momentum Around the World, SSRN 4069575.
 **Evidence:** paper.
 **Tested by:** formation nas100_down_week_long (the short-horizon reversal) and strategy tsmom_12m (the medium-horizon continuation)
-**Result (formation nas100_down_week_long, 2026-10-06):** rejected (archived): no edge: excess -0.07 R, 90% CI top +0.02 < 0.1; as a trade -0.09R after costs on 183 → results/formations/nas100_down_week_long.md
 **Result (strategy tsmom_12m, 2026-10-10):** v1 1Y +0.192 ±0.184R/tr, 66 trades n<100; 3Y +0.063 ±0.109R/tr, 207 trades; 5Y +0.078 ±0.084R/tr, 348 trades; 10Y -0.012 ±0.058R/tr, 677 trades · v2 1Y +0.170 ±0.132R/tr, 144 trades; 3Y +0.050 ±0.079R/tr, 447 trades; 5Y +0.013 ±0.058R/tr, 753 trades; 10Y -0.045 ±0.043R/tr, 1342 trades · v3 1Y +0.169 ±0.174R/tr, 78 trades n<100; 3Y +0.091 ±0.107R/tr, 242 trades; 5Y +0.085 ±0.080R/tr, 407 trades; 10Y -0.014 ±0.057R/tr, 760 trades → results/BACKFILL.md
+**Result (formation nas100_down_week_long, 2026-10-06):** rejected (archived): no edge: excess -0.07 R, 90% CI top +0.02 < 0.1; as a trade -0.09R after costs on 183 → results/formations/nas100_down_week_long.md
 **Use:** why our reversal family (rsi2_reversion, vwap_reversion, pdh_pdl_sweep) and trend family (donchian_trend, supertrend_adx, ema_pullback) must be judged on their own horizons. No change to any file.
 
 ## Indices (NAS100)
