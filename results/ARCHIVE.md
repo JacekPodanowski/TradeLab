@@ -6,6 +6,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - nothing
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
+- strategy: 2026-10-13 · **xngusd_weekday_seasonality** · 3Y -0.41R/tr ±0.05 on 620: loses now, the interval is below 0
 - strategy: 2026-10-13 · **vol_regime_momentum_d1** · 3Y +0.006R/tr on 1099 (not above +0.02: no edge now), 10Y -7.9R (-0.00R/tr) on 2752: none overall
 - strategy: 2026-10-13 · **three_day_pullback** · 3Y -0.040R/tr on 781 (not above +0.02: no edge now), 10Y -116.7R (-0.04R/tr) on 2662: none overall
 - strategy: 2026-10-13 · **td_setup_reversal** · 3Y -0.07R/tr ±0.03 on 2315: loses now, the interval is below 0
@@ -523,6 +524,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - **ichimoku_chikou_kijun_di**: 3Y +0.043R/tr on 157 works now, but 10Y -32.6R (-0.06R/tr) on 546: a new regime, or luck? (with the Inventor since 2026-10-13)
 - **ichimoku_dax_kumo**: 3Y +0.040R/tr on 124 works now, but 10Y -17.5R (-0.04R/tr) on 470: a new regime, or luck? (with the Inventor since 2026-10-13)
 - **ichimoku_kijun_cross**: 3Y +0.038R/tr on 405 works now, but 10Y -8.0R (-0.01R/tr) on 1374: a new regime, or luck? (with the Inventor since 2026-10-09)
+- **ichimoku_tk_cloud**: 3Y +0.159R/tr on 1451 works now, but 10Y -97.3R (-0.02R/tr) on 4506: a new regime, or luck? (with the Inventor since 2026-10-13)
 - **index_trend_hold**: 3Y +0.043R/tr on 362 works now, but 10Y -32.6R (-0.03R/tr) on 1215: a new regime, or luck? (with the Inventor since 2026-10-12)
 - **lw_vol_breakout_f**: 3Y +0.025R/tr on 732 works now, but 10Y -5.2R (-0.00R/tr) on 2350: a new regime, or luck? (with the Inventor since 2026-10-12)
 - **nas100_macd_session**: 3Y +0.050R/tr on 361 works now, but 10Y -34.5R (-0.03R/tr) on 1180: a new regime, or luck? (with the Inventor since 2026-10-11)

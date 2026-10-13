@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** idle
+**Agent:** running `explore-20261013-1306` since 2026-10-13T13:06:44Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -13,11 +13,11 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `crypto-btc-eth-d1-trend-rules-with-fees` | result in research/inbox/free/crypto-btc-eth-d1-trend-rules-with-fees.md (2026-10-13) · 3 searches of about 10 |
 | `fx-carry-and-volatility-regime-rules-d1` | result in research/inbox/free/fx-carry-and-volatility-regime-rules-d1.md (2026-10-13) · 6 searches of about 10 |
 | `tradingview-xauusd-m15-h1-strategy-scan` | result in research/inbox/free/tradingview-xauusd-m15-h1-strategy-scan.md (2026-10-13) · 4 searches of about 10 |
-| `explore-20261013-0443` | result in research/inbox/free/explore-20261013-0443.md (2026-10-13) · 13 searches of about 15 |
 | `explore-20261013-0503` | result in research/inbox/free/explore-20261013-0503.md (2026-10-13) · 19 searches of about 15 |
 | `explore-20261013-1210` | result in research/inbox/free/explore-20261013-1210.md (2026-10-13) · 4 searches of about 15 |
 | `explore-20261013-1229` | result in research/inbox/free/explore-20261013-1229.md (2026-10-13) · 15 searches of about 15 |
 | `explore-20261013-1247` | result in research/inbox/free/explore-20261013-1247.md (2026-10-13) · 23 searches of about 15 |
+| `explore-20261013-1306` | running |
 
 ## Imports
 
@@ -25,7 +25,7 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-10-13 | `strategies/xngusd_weekday_seasonality/v1.tsf.yaml` | explore-20261013-1247#1 | testing |
+| 2026-10-13 | `xngusd_weekday_seasonality` | explore-20261013-1247#1 | archived: 3Y -0.41R/tr ±0.05 on 620: loses now, the interval is below 0 |
 | 2026-10-13 | `wvf_capitulation` |  | archived: rejected; 2,791 events; excess -0.00 R; as a trade -0.16R after costs on 3,276 |
 | 2026-10-13 | `d1_breakout_reading_fade` |  | archived: rejected; 1,549 events; excess -0.04 R; as a trade -0.10R after costs on 3,942 |
 | 2026-10-13 | `rangerevert_london` | explore-20261013-1210#2 | archived: 3Y -0.097R/tr on 280 (not above +0.02: no edge now), 10Y -68.1R (-0.07R/tr) on 1 |

@@ -12,22 +12,21 @@ Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only 
   - … 10 more
 - formation verdicts: 1 new or moved → results/formations/INDEX.md:
   - wvf_capitulation: rejected (no edge: excess -0.00 R, 90% CI top +0.03 < 0.1; as a trade -0.16R after costs on 3276)
-- job answers: 13 new → results/jobs/<name>.md: auto-placebo-ger40_h1_dual_ma_long_trend-v6, auto-placebo-gold_friday_calendar_long-v1, auto-placebo-tokyo_fix_gotobi-v1 …
+- job answers: 15 new → results/jobs/<name>.md: auto-placebo-ger40_h1_dual_ma_long_trend-v6, auto-placebo-gold_friday_calendar_long-v1, auto-placebo-keltner_breakout-v4 …
 - evolver: 5 search(es) → results/EVOLVER.md: 3 kept, 2 refused, 0 error(s)
   - gold_friday_calendar_long: nothing (no evolution: no step better on train, at full and half steps)
   - gold_friday_reversal: nothing (no evolution: no step better on train, at full and half steps)
-- drafts from the free agents → research/intake.jsonl: 5 archived, 13 imported
-- archived: 5 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- drafts from the free agents → research/intake.jsonl: 6 archived, 13 imported
+- archived: 6 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-13 · **vol_regime_momentum_d1** · 3Y +0.006R/tr on 1099 (not above +0.02: no edge now), 10Y -7.9R (-0.00R/tr) on 2752: n
   - 2026-10-13 · **rangerevert_london** · 3Y -0.097R/tr on 280 (not above +0.02: no edge now), 10Y -68.1R (-0.07R/tr) on 1006: none 
-  - … 3 more
+  - … 4 more
 - nothing new: version switches, strategies from formations
 
 Decisions left for the Manager:
 - survivors to check: bb_rsi_mean_reversion_h4@v1 (both tests answered); bb_rsi_mean_reversion_h4@v2 (both tests answered); ger40_four_ema_long@v1 (both tests answered) … (39 in all) → results/BACKFILL.md, results/jobs/
 - harvested drafts that survived (review against the item's Rules, MANAGER.md task 4): xauusd_h4_donchian, xauusd_h4_breakout_ema, golden_master, bb_rsi_mean_reversion_h4, ger40_h1_dual_ma_long_trend …
 - 'looks broken' items: 5 → results/ARCHIVE.md: strategy apex_180d_breakout: v1: 31 trades over 10Y (under 100): untes; strategy concretum_donchian_trend: v1: 41 trades over 10Y (under 100):; strategy xagusd_h1_ema_cross: v1: 16 trades over 10Y (under 100): unte …
-- archive rule lists 1 strategy family(ies), 0 formation(s) → `tradelab archive suggest`
 - with the Inventor (7 days): apex_180d_breakout, btc_asian_sweep_reclaim, concretum_donchian_trend, ema200_adx_gold_cross, fx_ema_cross_daily_trend …
 - formations inconclusive on all 10 years: trend_crash_rebound_wide, disc_audusd_h1_252699_down06, disc_audusd_h4_252699_down01, disc_ger40_h1_252699_down06, disc_usdjpy_h1_252699_up06 …
 
@@ -39,12 +38,12 @@ Decisions left for the Manager:
   - … 3 more
 - formation verdicts: 1 new or moved → results/formations/INDEX.md:
   - wvf_capitulation: rejected (no edge: excess -0.00 R, 90% CI top +0.03 < 0.1; as a trade -0.16R after costs on 3276)
-- job answers: 11 new → results/jobs/<name>.md: auto-placebo-ger40_h1_dual_ma_long_trend-v6, auto-placebo-tokyo_fix_gotobi-v1, auto-stress-ger40_h1_dual_ma_long_trend-v6 …
-- drafts from the free agents → research/intake.jsonl: 3 archived, 2 imported
-- archived: 3 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- job answers: 13 new → results/jobs/<name>.md: auto-placebo-ger40_h1_dual_ma_long_trend-v6, auto-placebo-keltner_breakout-v4, auto-placebo-tokyo_fix_gotobi-v1 …
+- drafts from the free agents → research/intake.jsonl: 4 archived, 2 imported
+- archived: 4 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-13 · **rangerevert_london** · 3Y -0.097R/tr on 280 (not above +0.02: no edge now), 10Y -68.1R (-0.07R/tr) on 1006: none 
-  - 2026-10-13 · **d1_breakout_reading_fade** · rejected; 1,549 events; excess -0.04 R; as a trade -0.10R after costs on 3,942
-  - … 1 more
+  - 2026-10-13 · **xngusd_weekday_seasonality** · 3Y -0.41R/tr ±0.05 on 620: loses now, the interval is below 0
+  - … 2 more
 - nothing new: evolver searches, version switches, strategies from formations
 
 Decisions left for the Inventor:

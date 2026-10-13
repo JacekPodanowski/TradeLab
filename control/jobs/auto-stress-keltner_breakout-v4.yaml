@@ -1,0 +1,20 @@
+# Written by the Lab (research/candidates.py; owner, 2026-10-06): keltner_breakout@v4 is profitable in every
+# backfill period (results/BACKFILL.md), a candidate for a good strategy, so it is tested at once.
+job: backtest
+question: Does keltner_breakout@v4 keep its result at 3 times the model's slippage?
+strategies:
+- keltner_breakout@v4
+periods:
+- 5Y
+- 10Y
+costs:
+  BTCUSD:
+    slippage: 30.0
+  XAUUSD:
+    slippage: 0.3
+  NAS100:
+    slippage: 1.5
+  XTIUSD:
+    slippage: 0.06
+  GER40:
+    slippage: 1.8
