@@ -17,7 +17,7 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `explore-20261013-0218` | result in research/inbox/free/explore-20261013-0218.md (2026-10-13) · 58 searches of about 15 |
 | `explore-20261013-0241` | result in research/inbox/free/explore-20261013-0241.md (2026-10-13) · 10 searches of about 15 |
 | `explore-20261013-0258` | result in research/inbox/free/explore-20261013-0258.md (2026-10-13) · 32 searches of about 15 |
-| `explore-20261013-0321` | queued |
+| `explore-20261013-0321` | result in research/inbox/free/explore-20261013-0321.md (2026-10-13) · 7 searches of about 15 |
 
 ## Imports
 
@@ -25,7 +25,9 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-10-13 | `formations/xauusd_noon_last_halfhour_momentum.yaml` | explore-20261013-0258#2 | testing |
+| 2026-10-13 | `us500_gap_and_go` | explore-20261013-0321#2 | invalid: dry run: never fires: true on 0 of 516 US500 M15 bars in the last year (a condit |
+| 2026-10-13 | `formations/gap_fill_extension.yaml` | explore-20261013-0321#1 | testing |
+| 2026-10-13 | `xauusd_noon_last_halfhour_momentum` |  | archived: rejected; 3,869 events; excess +0.02 R; as a trade -0.10R after costs on 3,758 |
 | 2026-10-13 | `strategies/xauusd_vwap_ema_regime/v1.tsf.yaml` | explore-20261013-0258#1 | testing |
 | 2026-10-13 | `td_setup_reversal` | explore-20261013-0241#2 | archived: 3Y -0.07R/tr ±0.03 on 2315: loses now, the interval is below 0 |
 | 2026-10-13 | `td_setup_9_exhaustion` |  | archived: rejected; 16,602 events; excess +0.01 R; as a trade -0.09R after costs on 17,299 |
@@ -43,5 +45,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-13 | `three_day_pullback` | gold-fx-d1-short-term-patterns-exact-rules#4 | archived: 3Y -0.040R/tr on 781 (not above +0.02: no edge now), 10Y -116.7R (-0.04R/tr) on  |
 | 2026-10-13 | `outside_day` | gold-fx-d1-short-term-patterns-exact-rules#3 | archived: 3Y -0.05R/tr ±0.02 on 3899: loses now, the interval is below 0 |
 | 2026-10-13 | `nr4_breakout` | gold-fx-d1-short-term-patterns-exact-rules#2 | archived: 3Y -0.03R/tr ±0.02 on 5634: loses now, the interval is below 0 |
-| 2026-10-13 | `nr7_breakout` | gold-fx-d1-short-term-patterns-exact-rules#1 | duplicate: knowledge/failed.md names it: - **K-volatility-003 · Compression comes before ex |
-| 2026-10-13 | `strategies/three_down_close_50sma/v1.tsf.yaml` | index-daily-dip-buy-rules-after-costs#2 | testing |

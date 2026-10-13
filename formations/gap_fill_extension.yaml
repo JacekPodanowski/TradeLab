@@ -1,0 +1,52 @@
+# Harvested from explore-20261013-0321#1 by the free research agents (2026-10-13); imported untested (T-64).
+formation: '1'
+id: gap_fill_extension
+name: Opening-gap fill then extension
+kind: continuation
+source:
+  type: practitioner
+  ref: 'tradingstats.net, Gap Fill Strategy: 2,791 Days of NQ Data (2015-2025)'
+  link: https://tradingstats.net/gap-fill-strategy/
+  summary: 'On NQ RTH 2015-2025 (2,791 trading days) 60.3% of opening gaps fill by the close; after a full fill price extends
+    past the prior session close by a median 39.5 points (69.2% extend at least 20, 43.3% at least 50) in the direction of
+    the fill move.
+
+    '
+  harvest: explore-20261013-0321#1
+description: 'Today''s session opens at a gap from the previous session close. Price then trades back to the previous close,
+  filling the gap; the completing bar is the one that closes through the previous session close from the gap side. Claim:
+  after the fill, price continues past the previous close in the direction of the fill move. Distinct from fading the gap
+  at the open (the failed opening_gap_size_reversion line): the entry is the crossing of the previous close, not the open.
+
+  '
+market:
+  symbols:
+  - NAS100
+  - US500
+  timeframes:
+  - M15
+session:
+  timezone: America/New_York
+  windows:
+  - - 09:30
+    - '16:00'
+params: {}
+indicators:
+  sr:
+    fn: session_range
+    start: 09:30
+    end: '16:00'
+    timezone: America/New_York
+  pd:
+    fn: prev_day
+  atr:
+    fn: atr
+    length: 14
+detect:
+  long: sr.open < pd.close and cross_above(close, pd.close)
+  short: sr.open > pd.close and cross_below(close, pd.close)
+claim:
+  horizon_bars: 12
+  direction: with
+  move_atr: 1.0
+status: untested

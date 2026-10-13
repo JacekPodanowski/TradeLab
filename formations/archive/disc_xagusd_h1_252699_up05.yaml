@@ -1,0 +1,73 @@
+# Filed by the discovery scan xagusd_h1_252699 (src/tradelab/formations/discover.py, 2026-10-13); already counted in the ledger. The Formationer writes status and results.
+formation: '1'
+id: disc_xagusd_h1_252699_up05
+name: A steady rise of 3.6 ATR over 12 bars, before a 2-ATR move up within 6 bars (XAGUSD H1)
+kind: continuation
+source:
+  type: discovered
+  ref: discovery scan xagusd_h1_252699 (rule v1, seed 20261012)
+  link: results/formations/discover/xagusd_h1_252699.md
+  chart: results/charts/disc_xagusd_h1_252699_up05_shape.svg
+  summary: 'One of the k-means clusters of the 12-close paths (in ATR(14) against the last close) that came before
+    a 2-ATR move up within 6 bars, 2016-04-01 to 2026-04-01: 118 members over 11 years, 13.6% of its 962 occurrences
+    against 10.2% of all bars (in-sample counts, not a test). Counted in the ledger''s pool formations when the
+    scan found it.'
+description: 'On H1 bars: the last 12 closes make a steady rise of 3.6 ATR over 12 bars (within 3.5421 ATR of the
+  cluster''s centre, the scan''s own distance), and a 2-ATR move up within 6 bars is claimed to follow.'
+market:
+  symbols:
+  - XAGUSD
+  timeframes:
+  - H1
+params:
+  radius: 3.5421
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  shape:
+    fn: shape
+    centroid:
+    - -3.6493
+    - -3.5914
+    - -3.5113
+    - -3.3533
+    - -3.3127
+    - -2.9579
+    - -2.699
+    - -2.4044
+    - -1.8742
+    - -1.3417
+    - -0.3341
+    - 0.0
+    atr_length: 14
+    clip: 8.0
+detect:
+  long: shape <= $radius
+claim:
+  horizon_bars: 6
+  direction: with
+  move_atr: 2.0
+status: rejected
+results:
+  tested: '2026-10-13'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 1136
+  excess_r: 0.074
+  ci: [0.013, 0.134]
+  p: 0.04578
+  q: 0.3015
+  hit: 0.214
+  baseline_hit: 0.174
+  backtest:
+    trades: 1447
+    e_r: -0.321
+    ci: [-0.365, -0.276]
+    pf: 0.49
+    total_r: -464.0
+    cost_atr: 0.406
+    bracket: not needed
+    screen: true
+  why: 'doesn''t pay: excess +0.07 R (q 0.301), but as a trade -0.32R after costs, 90% CI top -0.28 < 0 on 1447'
+  report: results/formations/disc_xagusd_h1_252699_up05.md
