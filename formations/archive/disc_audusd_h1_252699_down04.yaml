@@ -1,0 +1,73 @@
+# Filed by the discovery scan audusd_h1_252699 (src/tradelab/formations/discover.py, 2026-10-13); already counted in the ledger. The Formationer writes status and results.
+formation: '1'
+id: disc_audusd_h1_252699_down04
+name: A steady fall of 2.1 ATR over 12 bars, before a 2-ATR move down within 6 bars (AUDUSD H1)
+kind: continuation
+source:
+  type: discovered
+  ref: discovery scan audusd_h1_252699 (rule v1, seed 20261012)
+  link: results/formations/discover/audusd_h1_252699.md
+  chart: results/charts/disc_audusd_h1_252699_down04_shape.svg
+  summary: 'One of the k-means clusters of the 12-close paths (in ATR(14) against the last close) that came before
+    a 2-ATR move down within 6 bars, 2016-04-01 to 2026-04-01: 278 members over 11 years, 10.0% of its 2483 occurrences
+    against 10.3% of all bars (in-sample counts, not a test). Counted in the ledger''s pool formations when the
+    scan found it.'
+description: 'On H1 bars: the last 12 closes make a steady fall of 2.1 ATR over 12 bars (within 2.7803 ATR of the
+  cluster''s centre, the scan''s own distance), and a 2-ATR move down within 6 bars is claimed to follow.'
+market:
+  symbols:
+  - AUDUSD
+  timeframes:
+  - H1
+params:
+  radius: 2.7803
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  shape:
+    fn: shape
+    centroid:
+    - 2.0723
+    - 2.0834
+    - 2.0034
+    - 1.8576
+    - 1.6907
+    - 1.3144
+    - 0.9575
+    - 0.6374
+    - 0.343
+    - 0.097
+    - -0.1553
+    - 0.0
+    atr_length: 14
+    clip: 8.0
+detect:
+  short: shape <= $radius
+claim:
+  horizon_bars: 6
+  direction: with
+  move_atr: 2.0
+status: rejected
+results:
+  tested: '2026-10-13'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 2663
+  excess_r: -0.04
+  ci: [-0.078, -0.003]
+  p: 0.07852
+  q: 0.428
+  hit: 0.176
+  baseline_hit: 0.183
+  backtest:
+    trades: 3217
+    e_r: -0.126
+    ci: [-0.16, -0.092]
+    pf: 0.79
+    total_r: -404.5
+    cost_atr: 0.109
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.04 R, 90% CI top -0.00 < 0.1; as a trade -0.13R after costs on 3217'
+  report: results/formations/disc_audusd_h1_252699_down04.md

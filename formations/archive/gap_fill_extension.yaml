@@ -49,4 +49,26 @@ claim:
   horizon_bars: 12
   direction: with
   move_atr: 1.0
-status: untested
+status: rejected
+results:
+  tested: '2026-10-13'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 3291
+  excess_r: -0.01
+  ci: [-0.041, 0.021]
+  p: 0.58859
+  q: 1.0
+  hit: 0.481
+  baseline_hit: 0.486
+  backtest:
+    trades: 4615
+    e_r: -0.201
+    ci: [-0.227, -0.175]
+    pf: 0.65
+    total_r: -927.3
+    cost_atr: 0.193
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.01 R, 90% CI top +0.02 < 0.1; as a trade -0.20R after costs on 4615'
+  report: results/formations/gap_fill_extension.md

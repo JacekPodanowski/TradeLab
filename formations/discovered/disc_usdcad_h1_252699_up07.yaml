@@ -1,0 +1,73 @@
+# Filed by the discovery scan usdcad_h1_252699 (src/tradelab/formations/discover.py, 2026-10-13); already counted in the ledger. The Formationer writes status and results.
+formation: '1'
+id: disc_usdcad_h1_252699_up07
+name: A steady rise of 3.0 ATR over 12 bars, before a 2-ATR move up within 6 bars (USDCAD H1)
+kind: continuation
+source:
+  type: discovered
+  ref: discovery scan usdcad_h1_252699 (rule v1, seed 20261012)
+  link: results/formations/discover/usdcad_h1_252699.md
+  chart: results/charts/disc_usdcad_h1_252699_up07_shape.svg
+  summary: 'One of the k-means clusters of the 12-close paths (in ATR(14) against the last close) that came before
+    a 2-ATR move up within 6 bars, 2016-04-01 to 2026-04-01: 125 members over 11 years, 14.2% of its 1021 occurrences
+    against 10.4% of all bars (in-sample counts, not a test). Counted in the ledger''s pool formations when the
+    scan found it.'
+description: 'On H1 bars: the last 12 closes make a steady rise of 3.0 ATR over 12 bars (within 2.8169 ATR of the
+  cluster''s centre, the scan''s own distance), and a 2-ATR move up within 6 bars is claimed to follow.'
+market:
+  symbols:
+  - USDCAD
+  timeframes:
+  - H1
+params:
+  radius: 2.8169
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  shape:
+    fn: shape
+    centroid:
+    - -3.0345
+    - -3.0282
+    - -3.0592
+    - -3.1008
+    - -3.1506
+    - -2.9645
+    - -2.8255
+    - -2.4894
+    - -2.1551
+    - -1.4737
+    - -0.4542
+    - 0.0
+    atr_length: 14
+    clip: 8.0
+detect:
+  long: shape <= $radius
+claim:
+  horizon_bars: 6
+  direction: with
+  move_atr: 2.0
+status: rejected
+results:
+  tested: '2026-10-13'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 1052
+  excess_r: -0.045
+  ci: [-0.108, 0.017]
+  p: 0.23334
+  q: 0.6607
+  hit: 0.215
+  baseline_hit: 0.204
+  backtest:
+    trades: 1235
+    e_r: -0.14
+    ci: [-0.2, -0.081]
+    pf: 0.78
+    total_r: -173.4
+    cost_atr: 0.124
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.05 R, 90% CI top +0.02 < 0.1; as a trade -0.14R after costs on 1235'
+  report: results/formations/disc_usdcad_h1_252699_up07.md

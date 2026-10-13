@@ -1,0 +1,73 @@
+# Filed by the discovery scan usdcad_h1_252699 (src/tradelab/formations/discover.py, 2026-10-13); already counted in the ledger. The Formationer writes status and results.
+formation: '1'
+id: disc_usdcad_h1_252699_up04
+name: A tight range (1.0 ATR high to low) over 12 bars, before a 2-ATR move up within 6 bars (USDCAD H1)
+kind: breakout
+source:
+  type: discovered
+  ref: discovery scan usdcad_h1_252699 (rule v1, seed 20261012)
+  link: results/formations/discover/usdcad_h1_252699.md
+  chart: results/charts/disc_usdcad_h1_252699_up04_shape.svg
+  summary: 'One of the k-means clusters of the 12-close paths (in ATR(14) against the last close) that came before
+    a 2-ATR move up within 6 bars, 2016-04-01 to 2026-04-01: 276 members over 11 years, 13.2% of its 2112 occurrences
+    against 10.4% of all bars (in-sample counts, not a test). Counted in the ledger''s pool formations when the
+    scan found it.'
+description: 'On H1 bars: the last 12 closes make a tight range (1.0 ATR high to low) over 12 bars (within 2.0299
+  ATR of the cluster''s centre, the scan''s own distance), and a 2-ATR move up within 6 bars is claimed to follow.'
+market:
+  symbols:
+  - USDCAD
+  timeframes:
+  - H1
+params:
+  radius: 2.0299
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  shape:
+    fn: shape
+    centroid:
+    - 0.2538
+    - 0.3487
+    - 0.4762
+    - 0.6595
+    - 0.8353
+    - 0.8838
+    - 1.0254
+    - 1.0454
+    - 1.0054
+    - 0.9097
+    - 0.5896
+    - 0.0
+    atr_length: 14
+    clip: 8.0
+detect:
+  long: shape <= $radius
+claim:
+  horizon_bars: 6
+  direction: with
+  move_atr: 2.0
+status: rejected
+results:
+  tested: '2026-10-13'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 2331
+  excess_r: 0.052
+  ci: [0.01, 0.094]
+  p: 0.04365
+  q: 0.2893
+  hit: 0.218
+  baseline_hit: 0.202
+  backtest:
+    trades: 2596
+    e_r: -0.072
+    ci: [-0.112, -0.033]
+    pf: 0.88
+    total_r: -187.8
+    cost_atr: 0.131
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.05 R, 90% CI top +0.09 < 0.1; as a trade -0.07R after costs on 2596'
+  report: results/formations/disc_usdcad_h1_252699_up04.md

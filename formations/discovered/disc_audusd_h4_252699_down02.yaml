@@ -1,0 +1,73 @@
+# Filed by the discovery scan audusd_h4_252699 (src/tradelab/formations/discover.py, 2026-10-13); already counted in the ledger. The Formationer writes status and results.
+formation: '1'
+id: disc_audusd_h4_252699_down02
+name: A tight range (1.5 ATR high to low) over 12 bars, before a 2-ATR move down within 6 bars (AUDUSD H4)
+kind: breakout
+source:
+  type: discovered
+  ref: discovery scan audusd_h4_252699 (rule v1, seed 20261012)
+  link: results/formations/discover/audusd_h4_252699.md
+  chart: results/charts/disc_audusd_h4_252699_down02_shape.svg
+  summary: 'One of the k-means clusters of the 12-close paths (in ATR(14) against the last close) that came before
+    a 2-ATR move down within 6 bars, 2016-04-01 to 2026-04-01: 230 members over 11 years, 10.4% of its 1368 occurrences
+    against 10.6% of all bars (in-sample counts, not a test). Counted in the ledger''s pool formations when the
+    scan found it.'
+description: 'On H4 bars: the last 12 closes make a tight range (1.5 ATR high to low) over 12 bars (within 3.9477
+  ATR of the cluster''s centre, the scan''s own distance), and a 2-ATR move down within 6 bars is claimed to follow.'
+market:
+  symbols:
+  - AUDUSD
+  timeframes:
+  - H4
+params:
+  radius: 3.9477
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  shape:
+    fn: shape
+    centroid:
+    - 1.2985
+    - 1.1852
+    - 1.1889
+    - 1.1872
+    - 1.1539
+    - 0.9528
+    - 0.6808
+    - 0.4305
+    - 0.1446
+    - 0.0001
+    - -0.1669
+    - 0.0
+    atr_length: 14
+    clip: 8.0
+detect:
+  short: shape <= $radius
+claim:
+  horizon_bars: 6
+  direction: with
+  move_atr: 2.0
+status: rejected
+results:
+  tested: '2026-10-13'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 1151
+  excess_r: 0.024
+  ci: [-0.035, 0.083]
+  p: 0.50402
+  q: 0.9129
+  hit: 0.195
+  baseline_hit: 0.18
+  backtest:
+    trades: 1893
+    e_r: -0.066
+    ci: [-0.11, -0.021]
+    pf: 0.88
+    total_r: -124.2
+    cost_atr: 0.055
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.02 R, 90% CI top +0.08 < 0.1; as a trade -0.07R after costs on 1893'
+  report: results/formations/disc_audusd_h4_252699_down02.md

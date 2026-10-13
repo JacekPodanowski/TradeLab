@@ -1,0 +1,73 @@
+# Filed by the discovery scan audusd_h4_252699 (src/tradelab/formations/discover.py, 2026-10-13); already counted in the ledger. The Formationer writes status and results.
+formation: '1'
+id: disc_audusd_h4_252699_up01
+name: A steady fall of 1.5 ATR over 12 bars, before a 2-ATR move up within 6 bars (AUDUSD H4)
+kind: reversal
+source:
+  type: discovered
+  ref: discovery scan audusd_h4_252699 (rule v1, seed 20261012)
+  link: results/formations/discover/audusd_h4_252699.md
+  chart: results/charts/disc_audusd_h4_252699_up01_shape.svg
+  summary: 'One of the k-means clusters of the 12-close paths (in ATR(14) against the last close) that came before
+    a 2-ATR move up within 6 bars, 2016-04-01 to 2026-04-01: 264 members over 11 years, 10.0% of its 1166 occurrences
+    against 9.6% of all bars (in-sample counts, not a test). Counted in the ledger''s pool formations when the scan
+    found it.'
+description: 'On H4 bars: the last 12 closes make a steady fall of 1.5 ATR over 12 bars (within 3.6869 ATR of the
+  cluster''s centre, the scan''s own distance), and a 2-ATR move up within 6 bars is claimed to follow.'
+market:
+  symbols:
+  - AUDUSD
+  timeframes:
+  - H4
+params:
+  radius: 3.6869
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  shape:
+    fn: shape
+    centroid:
+    - 1.5337
+    - 1.5581
+    - 1.5356
+    - 1.5112
+    - 1.3832
+    - 1.2182
+    - 1.1554
+    - 1.0431
+    - 0.8903
+    - 0.6822
+    - 0.418
+    - 0.0
+    atr_length: 14
+    clip: 8.0
+detect:
+  long: shape <= $radius
+claim:
+  horizon_bars: 6
+  direction: with
+  move_atr: 2.0
+status: rejected
+results:
+  tested: '2026-10-13'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 973
+  excess_r: 0.031
+  ci: [-0.034, 0.096]
+  p: 0.43608
+  q: 0.8626
+  hit: 0.202
+  baseline_hit: 0.194
+  backtest:
+    trades: 1757
+    e_r: -0.046
+    ci: [-0.096, 0.004]
+    pf: 0.92
+    total_r: -80.9
+    cost_atr: 0.056
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.03 R, 90% CI top +0.10 < 0.1; as a trade -0.05R after costs on 1757'
+  report: results/formations/disc_audusd_h4_252699_up01.md

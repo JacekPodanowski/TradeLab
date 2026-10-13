@@ -1,0 +1,73 @@
+# Filed by the discovery scan audusd_h4_252699 (src/tradelab/formations/discover.py, 2026-10-13); already counted in the ledger. The Formationer writes status and results.
+formation: '1'
+id: disc_audusd_h4_252699_down01
+name: A steady rise of 1.7 ATR over 12 bars, before a 2-ATR move down within 6 bars (AUDUSD H4)
+kind: reversal
+source:
+  type: discovered
+  ref: discovery scan audusd_h4_252699 (rule v1, seed 20261012)
+  link: results/formations/discover/audusd_h4_252699.md
+  chart: results/charts/disc_audusd_h4_252699_down01_shape.svg
+  summary: 'One of the k-means clusters of the 12-close paths (in ATR(14) against the last close) that came before
+    a 2-ATR move down within 6 bars, 2016-04-01 to 2026-04-01: 264 members over 11 years, 11.6% of its 1134 occurrences
+    against 10.6% of all bars (in-sample counts, not a test). Counted in the ledger''s pool formations when the
+    scan found it.'
+description: 'On H4 bars: the last 12 closes make a steady rise of 1.7 ATR over 12 bars (within 3.6194 ATR of the
+  cluster''s centre, the scan''s own distance), and a 2-ATR move down within 6 bars is claimed to follow.'
+market:
+  symbols:
+  - AUDUSD
+  timeframes:
+  - H4
+params:
+  radius: 3.6194
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  shape:
+    fn: shape
+    centroid:
+    - -1.7275
+    - -1.7398
+    - -1.685
+    - -1.6498
+    - -1.5707
+    - -1.3326
+    - -1.1435
+    - -1.0333
+    - -0.9133
+    - -0.642
+    - -0.3668
+    - 0.0
+    atr_length: 14
+    clip: 8.0
+detect:
+  short: shape <= $radius
+claim:
+  horizon_bars: 6
+  direction: with
+  move_atr: 2.0
+status: needs_more_data
+results:
+  tested: '2026-10-13'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 981
+  excess_r: 0.051
+  ci: [-0.012, 0.114]
+  p: 0.1858
+  q: 0.6301
+  hit: 0.19
+  baseline_hit: 0.179
+  backtest:
+    trades: 1659
+    e_r: -0.039
+    ci: [-0.089, 0.011]
+    pf: 0.93
+    total_r: -64.8
+    cost_atr: 0.055
+    bracket: not needed
+    screen: true
+  why: 'inconclusive: excess +0.05 R, q 0.630; as a trade -0.04R after costs on 1659'
+  report: results/formations/disc_audusd_h4_252699_down01.md

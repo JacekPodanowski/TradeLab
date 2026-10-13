@@ -1,0 +1,73 @@
+# Filed by the discovery scan usdcad_h1_252699 (src/tradelab/formations/discover.py, 2026-10-13); already counted in the ledger. The Formationer writes status and results.
+formation: '1'
+id: disc_usdcad_h1_252699_up02
+name: A steady fall of 2.1 ATR over 12 bars, before a 2-ATR move up within 6 bars (USDCAD H1)
+kind: reversal
+source:
+  type: discovered
+  ref: discovery scan usdcad_h1_252699 (rule v1, seed 20261012)
+  link: results/formations/discover/usdcad_h1_252699.md
+  chart: results/charts/disc_usdcad_h1_252699_up02_shape.svg
+  summary: 'One of the k-means clusters of the 12-close paths (in ATR(14) against the last close) that came before
+    a 2-ATR move up within 6 bars, 2016-04-01 to 2026-04-01: 345 members over 11 years, 12.5% of its 2018 occurrences
+    against 10.4% of all bars (in-sample counts, not a test). Counted in the ledger''s pool formations when the
+    scan found it.'
+description: 'On H1 bars: the last 12 closes make a steady fall of 2.1 ATR over 12 bars (within 2.421 ATR of the
+  cluster''s centre, the scan''s own distance), and a 2-ATR move up within 6 bars is claimed to follow.'
+market:
+  symbols:
+  - USDCAD
+  timeframes:
+  - H1
+params:
+  radius: 2.421
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  shape:
+    fn: shape
+    centroid:
+    - 2.064
+    - 2.0114
+    - 1.8593
+    - 1.7849
+    - 1.7234
+    - 1.4979
+    - 1.3436
+    - 1.1498
+    - 0.9793
+    - 0.7716
+    - 0.3576
+    - 0.0
+    atr_length: 14
+    clip: 8.0
+detect:
+  long: shape <= $radius
+claim:
+  horizon_bars: 6
+  direction: with
+  move_atr: 2.0
+status: rejected
+results:
+  tested: '2026-10-13'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 2221
+  excess_r: 0.052
+  ci: [0.01, 0.094]
+  p: 0.04273
+  q: 0.2873
+  hit: 0.206
+  baseline_hit: 0.197
+  backtest:
+    trades: 3027
+    e_r: -0.064
+    ci: [-0.1, -0.027]
+    pf: 0.89
+    total_r: -192.5
+    cost_atr: 0.124
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.05 R, 90% CI top +0.09 < 0.1; as a trade -0.06R after costs on 3027'
+  report: results/formations/disc_usdcad_h1_252699_up02.md
