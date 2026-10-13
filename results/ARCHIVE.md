@@ -3,7 +3,7 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- formation **wvf_capitulation**: rejected; 2,791 events; excess -0.00 R; as a trade -0.16R after costs on 3,276
+- nothing
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-13 · **vol_regime_momentum_d1** · 3Y +0.006R/tr on 1099 (not above +0.02: no edge now), 10Y -7.9R (-0.00R/tr) on 2752: none overall
@@ -534,6 +534,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - **orb_dynamic_range**: 3Y +0.039R/tr on 1525 works now, but 10Y -227.2R (-0.05R/tr) on 5047: a new regime, or luck? (with the Inventor since 2026-10-09)
 - **rsi_trend_pullback**: 3Y +0.042R/tr on 1517 works now, but 10Y -159.2R (-0.03R/tr) on 4713: a new regime, or luck? (with the Inventor since 2026-10-11)
 - **tsmom_12m**: 3Y +0.063R/tr on 207 works now, but 10Y -7.9R (-0.01R/tr) on 677: a new regime, or luck? (with the Inventor since 2026-10-10)
+- **turtle_fixed_bracket**: 3Y +0.043R/tr on 280 works now, but 10Y -66.0R (-0.07R/tr) on 891: a new regime, or luck? (with the Inventor since 2026-10-13)
 - **xagusd_h1_ema_cross**: 10Y done with 16 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-10)
 - **xauusd_asia_drift**: 3Y +0.044R/tr on 771 works now, but 10Y -105.8R (-0.04R/tr) on 2576: a new regime, or luck? (with the Inventor since 2026-10-09)
 - **xauusd_vwap_ema_regime**: 3Y +0.065R/tr on 1219 works now, but 10Y -395.0R (-0.09R/tr) on 4237: a new regime, or luck? (with the Inventor since 2026-10-13)

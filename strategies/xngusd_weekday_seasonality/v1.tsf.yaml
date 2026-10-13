@@ -1,0 +1,79 @@
+# Harvested from explore-20261013-1247#1 by the free research agents (2026-10-13); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: xngusd_weekday_seasonality
+  version: 1
+  name: Natural-gas reverse weekend (Friday short / Monday long)
+  author: webharvester
+  created: '2026-10-13'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XNGUSD. Natural-gas day-of-week seasonality. Short from the first bar of Friday, exit
+    at the end of Friday; long from the first bar of Monday, exit at the end of Monday. Source: Hoelscher, Mbanga & Nelson,
+    "TGIF? The Weekend Effect in Energy Commodities" (reverse weekend effect: NG Friday returns strongly negative, Monday
+    positive, 1997-2017) and Meek (2023), Cogent Economics & Finance (NG Monday +13bp, Thursday -17bp, Tuesday +15-19bp, Jan2002-Dec2021).
+
+    '
+  tags:
+  - seasonality
+  - calendar
+  - mean-reversion
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261013-1247#1
+market:
+  symbols:
+  - XNGUSD
+  timeframes:
+  - H1
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: America/New_York
+  days:
+  - mon
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 24h
+params:
+  sl_atr: 2.0
+  tp_atr: 2.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+open:
+  long:
+    trigger: weekday_in(mon)
+    order:
+      type: market
+  short:
+    trigger: weekday_in(fri)
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    atr: $tp_atr
+  time_exit: 15h
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+    tp_atr:
+      role: exit
+      min: 1.0
+      max: 3.0
+      step: 0.5
+risk:
+  size: default
