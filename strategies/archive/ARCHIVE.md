@@ -100,3 +100,4 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-13 · **gold_zscore_reversion** · 3Y -0.004R/tr on 7743 (not above +0.02: no edge now), 10Y -99.4R (-0.00R/tr) on 25836: none overall
 - 2026-10-13 · **raschke_holy_grail** · 3Y -0.070R/tr on 124 (not above +0.02: no edge now), 10Y -3.8R (-0.01R/tr) on 372: none overall
 - 2026-10-13 · **vol_regime_momentum_d1** · 3Y +0.006R/tr on 1099 (not above +0.02: no edge now), 10Y -7.9R (-0.00R/tr) on 2752: none overall
+- 2026-10-13 · **rangerevert_london** · 3Y -0.097R/tr on 280 (not above +0.02: no edge now), 10Y -68.1R (-0.07R/tr) on 1006: none overall

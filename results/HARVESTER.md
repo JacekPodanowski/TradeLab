@@ -13,11 +13,11 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `crypto-btc-eth-d1-trend-rules-with-fees` | result in research/inbox/free/crypto-btc-eth-d1-trend-rules-with-fees.md (2026-10-13) · 3 searches of about 10 |
 | `fx-carry-and-volatility-regime-rules-d1` | result in research/inbox/free/fx-carry-and-volatility-regime-rules-d1.md (2026-10-13) · 6 searches of about 10 |
 | `tradingview-xauusd-m15-h1-strategy-scan` | result in research/inbox/free/tradingview-xauusd-m15-h1-strategy-scan.md (2026-10-13) · 4 searches of about 10 |
-| `explore-20261013-0347` | result in research/inbox/free/explore-20261013-0347.md (2026-10-13) · 0 searches of about 15 |
 | `explore-20261013-0426` | result in research/inbox/free/explore-20261013-0426.md (2026-10-13) · 22 searches of about 15 |
 | `explore-20261013-0443` | result in research/inbox/free/explore-20261013-0443.md (2026-10-13) · 13 searches of about 15 |
 | `explore-20261013-0503` | result in research/inbox/free/explore-20261013-0503.md (2026-10-13) · 19 searches of about 15 |
 | `explore-20261013-1210` | result in research/inbox/free/explore-20261013-1210.md (2026-10-13) · 4 searches of about 15 |
+| `explore-20261013-1229` | result in research/inbox/free/explore-20261013-1229.md (2026-10-13) · 15 searches of about 15 |
 
 ## Imports
 
@@ -25,8 +25,9 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-10-13 | `formations/d1_breakout_reading_fade.yaml` | explore-20261013-1210#3 | testing |
-| 2026-10-13 | `strategies/rangerevert_london/v1.tsf.yaml` | explore-20261013-1210#2 | testing |
+| 2026-10-13 | `wvf_capitulation` |  | archived: rejected; 2,791 events; excess -0.00 R; as a trade -0.16R after costs on 3,276 |
+| 2026-10-13 | `d1_breakout_reading_fade` |  | archived: rejected; 1,549 events; excess -0.04 R; as a trade -0.10R after costs on 3,942 |
+| 2026-10-13 | `rangerevert_london` | explore-20261013-1210#2 | archived: 3Y -0.097R/tr on 280 (not above +0.02: no edge now), 10Y -68.1R (-0.07R/tr) on 1 |
 | 2026-10-13 | `strategies/tokyo_fix_gotobi/v1.tsf.yaml` | explore-20261013-1210#1 | testing |
 | 2026-10-13 | `vol_regime_momentum_d1` | fx-carry-and-volatility-regime-rules-d1#1 | archived: 3Y +0.006R/tr on 1099 (not above +0.02: no edge now), 10Y -7.9R (-0.00R/tr) on 2 |
 | 2026-10-13 | `strategies/crypto_ma_momentum_d1/v1.tsf.yaml` | crypto-btc-eth-d1-trend-rules-with-fees#2 | testing |
@@ -44,4 +45,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-13 | `london_orb_xauusd` | explore-20261013-0347#2 | archived: 3Y -0.039R/tr on 196 (not above +0.02: no edge now), 10Y -14.9R (-0.06R/tr) on 2 |
 | 2026-10-13 | `gold_zscore_reversion` | explore-20261013-0347#1 | archived: 3Y -0.004R/tr on 7743 (not above +0.02: no edge now), 10Y -99.4R (-0.00R/tr) on  |
 | 2026-10-13 | `us500_gap_and_go` | explore-20261013-0321#2 | invalid: dry run: never fires: true on 0 of 516 US500 M15 bars in the last year (a condit |
-| 2026-10-13 | `gap_fill_extension` |  | archived: rejected; 3,291 events; excess -0.01 R; as a trade -0.20R after costs on 4,615 |

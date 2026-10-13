@@ -1,0 +1,74 @@
+# Harvested from explore-20261013-1229#2 by the free research agents (2026-10-13); imported untested (T-64).
+formation: '1'
+id: wvf_capitulation
+name: Williams Vix Fix capitulation spike that has peaked
+kind: reversal
+source:
+  type: practitioner
+  ref: Larry Williams, Williams Vix Fix (2007); quantifiedstrategies.com Williamsvixfix; the fundedtrader / Pine 'VixFix'
+    filtered entry
+  link: https://www.quantifiedstrategies.com/williamsvixfix/
+  summary: 'WVF = (HighestClose(pd) - Low) / HighestClose(pd) * 100. A high reading means price has fallen far below its recent
+    high; the classic ''filtered'' entry waits for the spike to peak (WVF back below its band/threshold) and a reversal bar,
+    then claims a bounce over the next few bars.
+
+    '
+  harvest: explore-20261013-1229#2
+description: 'The WVF spike peaks and falls back below the spike threshold on the current bar, while the bar itself turns
+  up (low above the prior low and close above the prior high); a short-term bounce is claimed.
+
+  '
+market:
+  symbols:
+  - NAS100
+  - US500
+  - XAUUSD
+  - BTCUSD
+  - EURUSD
+  timeframes:
+  - H1
+  - H4
+session:
+  timezone: UTC
+  windows:
+  - - 00:00
+    - '23:59'
+params:
+  wvf_len: 22
+  wvf_spike: 0.1
+indicators:
+  atr:
+    fn: atr
+    length: 14
+detect:
+  long: cross_below((highest(close, $wvf_len) - low) / highest(close, $wvf_len) * 100, $wvf_spike) and low > low[1] and close
+    > high[1]
+  short: cross_below((highest(high, $wvf_len) - close) / highest(high, $wvf_len) * 100, $wvf_spike) and high < high[1] and
+    close < low[1]
+claim:
+  horizon_bars: 10
+  direction: with
+  move_atr: 1.0
+status: rejected
+results:
+  tested: '2026-10-13'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 2791
+  excess_r: -0.001
+  ci: [-0.034, 0.031]
+  p: 0.95455
+  q: 1.0
+  hit: 0.47
+  baseline_hit: 0.476
+  backtest:
+    trades: 3276
+    e_r: -0.156
+    ci: [-0.184, -0.127]
+    pf: 0.69
+    total_r: -510.0
+    cost_atr: 0.156
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.00 R, 90% CI top +0.03 < 0.1; as a trade -0.16R after costs on 3276'
+  report: results/formations/wvf_capitulation.md
