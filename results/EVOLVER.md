@@ -38,7 +38,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 | gold_friday_reversal | gold_friday_reversal@v1 · costs_v3 · climb2 | 2026-10-13T11:39 | nothing | 0.01 | 43 | 1 | no evolution: no step better on train, at full and half steps |
 | gold_h4_donchian_2r | gold_h4_donchian_2r@v1 · costs_v3 · climb2 | 2026-10-14T00:52 | nothing | 0.06 | 48 | 0 | no evolution: no step better on train, at full and half steps |
 | gold_turn_of_month | gold_turn_of_month@v1 · costs_v3 · climb2 | 2026-10-13T11:39 | nothing | 0.01 | 47 | 0 | no evolution: no step better on train, at full and half steps |
-| golden_master | golden_master@v7 · costs_v3 · climb2 | 2026-10-14T00:38 | nothing | 0.13 | 53 | 0 | no evolution: no step better on train, at full and half steps |
+| golden_master | golden_master@v8 · costs_v3 · climb2 | 2026-10-14T12:41 | nothing | 0.08 | 53 | 0 | no evolution: no step better on train, at full and half steps |
 | h_turnaround_tuesday | h_turnaround_tuesday@v1 · costs_v3 · climb2 | 2026-10-12T12:32 | nothing | 0.01 | 56 | 2 | no evolution: no step better on train, at full and half steps |
 | ichimoku_dax_kumo | ichimoku_dax_kumo@v1 · costs_v3 · climb2 | 2026-10-13T00:35 | nothing | 0.02 | 95 | 2 | no evolution: no step better on train, at full and half steps |
 | ichimoku_gold_breakout | ichimoku_gold_breakout@v1 · costs_v3 · climb2 | 2026-10-13T00:25 | nothing | 0.07 | 48 | 1 | no evolution: no step better on train, at full and half steps |
@@ -110,8 +110,6 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 
 ## Last 30 events
 
-- 2026-10-13T11:39 REFUSED gold_friday_reversal variant=gold_friday_reversal@v1 search=C-0208: no evolution: no step better on train, at full and half steps
-- 2026-10-13T11:39 SEARCH gold_turn_of_month variant=gold_turn_of_month@v1 search=C-0209: climb (10Y +21.3R on 150): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
 - 2026-10-13T11:39 REFUSED gold_turn_of_month variant=gold_turn_of_month@v1 search=C-0209: no evolution: no step better on train, at full and half steps
 - 2026-10-13T11:39 SEARCH index_tom_quarter_end variant=index_tom_quarter_end@v1 search=C-0210: climb (10Y +13.5R on 144): train 2016-04-01..2023-04-01, check ..2026-04-01, 3 tracks
 - 2026-10-13T11:39 REFUSED index_tom_quarter_end variant=index_tom_quarter_end@v1 search=C-0210: the base on train: 99 trades < 100
@@ -140,3 +138,5 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 - 2026-10-14T01:34 REFUSED keltner_breakout variant=keltner_breakout@v6 search=C-0222: no evolution: no step better on train, at full and half steps
 - 2026-10-14T02:36 SEARCH envelope_reversion_index variant=envelope_reversion_index@v1 search=C-0223: climb (10Y +10.8R on 342): train 2016-04-01..2023-04-01, check ..2026-04-01, 3 tracks
 - 2026-10-14T02:40 REFUSED envelope_reversion_index variant=envelope_reversion_index@v1 search=C-0223: no evolution: no step better on train, at full and half steps
+- 2026-10-14T12:36 SEARCH golden_master variant=golden_master@v8 search=C-0224: climb (10Y +58.7R on 430): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
+- 2026-10-14T12:41 REFUSED golden_master variant=golden_master@v8 search=C-0224: no evolution: no step better on train, at full and half steps
