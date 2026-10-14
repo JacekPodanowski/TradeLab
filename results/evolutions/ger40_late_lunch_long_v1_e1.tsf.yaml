@@ -1,0 +1,87 @@
+# Evolution e1 of ger40_late_lunch_long@v1 (C-0247): for reading only, never loaded, backfilled or traded.
+# The chain's version, if any, is in strategies/ger40_late_lunch_long/; results/EVOLUTIONS.md.
+tsf: '1.2'
+meta:
+  id: ger40_late_lunch_long
+  version: 1e1
+  name: GER40 Late-Lunch Overnight Long
+  author: webharvester
+  created: 2026-10-14
+  scope: {type: general}
+  description: '[GENERAL] Works on: GER40. Long-only DAX trend variant with an afternoon entry and an overnight
+    hold. Buy at 13:30 Europe/Berlin when the close is above EMA(6); sell at 08:00 the next morning or on a +1.5%
+    target. Monday-Thursday only; June, July and August are excluded. No stop in the source. Source: prorealcode.com,
+    JohnScher, "Late lunch trade DAX40 strategy".
+
+    '
+  tags: [trend, intraday, overnight, dax, long-only]
+  lineage:
+    parent: ger40_late_lunch_long@v1
+    origin: evolver
+    created: 2026-10-14T13:54Z
+    changes:
+    - path: evolution.optional_filters.inv_trend_d1_max
+      from: 'off'
+      to: 'on'
+      invented: {feature: trend_d1, op: <=, cut: 7.429, side: null}
+    - path: evolution.optional_filters.inv_trend_h4_max
+      from: 'off'
+      to: 'on'
+      invented: {feature: trend_h4, op: <=, cut: -2.101, side: null}
+    evidence:
+      chain: C-0247
+      evolution: 1
+      why: 'the climb (T-69): each step better than the one before on train (decide.climb_better: by the swing score
+        since T-120), the pick at least the base''s score with a total above 0 on check (decide.climb_check)'
+      steps: ['+inv_trend_d1_max [invented: trend_d1 <= 7.429]; +inv_trend_h4_max [invented: trend_h4 <= -2.101]']
+      window:
+        train: ['2016-04-01', '2023-04-01']
+        check: ['2023-04-01', '2026-04-01']
+      train:
+        base: {n: 565, total_r: 15.78, r_per_trade: 0.028, score: 0.706}
+        new: {n: 112, total_r: 25.55, r_per_trade: 0.228, score: 2.24}
+      check: {base: null, new: null}
+      invented: ['+inv_trend_d1_max [invented: trend_d1 <= 7.429]', '+inv_trend_h4_max [invented: trend_h4 <= -2.101]']
+  source: ger40-dax-intraday-long-trend-variants#2
+market:
+  symbols: [GER40]
+  timeframes: [M30]
+  context_timeframes: [D1, H4]
+session:
+  timezone: Europe/Berlin
+  days: [mon, tue, wed, thu]
+  entry_windows:
+  - ['13:00', '14:00']
+  flatten: {before_weekend: true}
+  max_hold: 24h
+params: {ema_len: 6, tp_pct: 1.5, sl_atr: 3.0, month_lo: 6, month_hi: 8}
+indicators:
+  ema6: {fn: ema, length: $ema_len}
+  atr: {fn: atr, length: 14}
+  inv_ema20_d1: {fn: ema, source: close, length: 20, tf: D1}
+  inv_atr14: {fn: atr, length: 14}
+  inv_ema50_h4: {fn: ema, source: close, length: 50, tf: H4}
+filters:
+- {name: months, when: month_of_year() < $month_lo or month_of_year() > $month_hi}
+- {name: inv_trend_d1_max, when: ((close - inv_ema20_d1) / inv_atr14) <= 7.429}
+- {name: inv_trend_h4_max, when: ((close - inv_ema50_h4) / inv_atr14) <= -2.101}
+open:
+  long:
+    trigger: time_is("13:30") and close > ema6
+    order: {type: market}
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss: {atr: $sl_atr}
+  take_profit: {pct: $tp_pct}
+  exit_when: time_is("08:00")
+evolution:
+  tune:
+    ema_len:
+      role: entry
+      choices: [3, 6, 10]
+    tp_pct: {role: exit, min: 0.75, max: 2.5, step: 0.25}
+  optional_filters:
+  - {name: inv_trend_d1_max, when: ((close - inv_ema20_d1) / inv_atr14) <= 7.429}
+  - {name: inv_trend_h4_max, when: ((close - inv_ema50_h4) / inv_atr14) <= -2.101}
+risk: {size: default}

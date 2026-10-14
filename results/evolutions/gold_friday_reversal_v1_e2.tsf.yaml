@@ -1,0 +1,78 @@
+# Evolution e2 of gold_friday_reversal@v1 (C-0248): for reading only, never loaded, backfilled or traded.
+# The chain's version, if any, is in strategies/gold_friday_reversal/; results/EVOLUTIONS.md.
+tsf: '1.2'
+meta:
+  id: gold_friday_reversal
+  version: 1e2
+  name: Gold Friday Reversal after Thursday
+  author: webharvester
+  created: 2026-10-14
+  scope: {type: general}
+  description: '[GENERAL] Works on: XAUUSD. On Friday, trade against Thursday''s daily candle: if Thursday closed
+    below its open, go long; if it closed above its open, go short. Exit at the Friday close (no fixed target in
+    the source). Source: MQL5 blog "Day of the week as an entry factor" (post 771715).
+
+    '
+  tags: [calendar, reversal]
+  lineage:
+    parent: gold_friday_reversal@v1
+    origin: evolver
+    created: 2026-10-14T13:57Z
+    changes:
+    - path: evolution.optional_filters.inv_trend_d1_max
+      from: 'off'
+      to: 'on'
+      invented: {feature: trend_d1, op: <=, cut: 6.546, side: null}
+    - {path: params.sl_atr, from: 3.0, to: 2.75}
+    evidence:
+      chain: C-0248
+      evolution: 2
+      why: 'the climb (T-69): each step better than the one before on train (decide.climb_better: by the swing score
+        since T-120), the pick at least the base''s score with a total above 0 on check (decide.climb_check)'
+      steps: ['+inv_trend_d1_max [invented: trend_d1 <= 6.546]', sl_atr 3.0→2.75]
+      window:
+        train: ['2016-04-01', '2023-04-01']
+        check: ['2023-04-01', '2026-04-01']
+      train:
+        base: {n: 357, total_r: 20.62, r_per_trade: 0.058, score: 1.028}
+        new: {n: 316, total_r: 35.64, r_per_trade: 0.113, score: 1.781}
+      check: {base: null, new: null}
+      invented: ['+inv_trend_d1_max [invented: trend_d1 <= 6.546]']
+  source: gold-session-and-calendar-rules-after-costs#3
+market:
+  symbols: [XAUUSD]
+  timeframes: [H1]
+  context_timeframes: [D1]
+session:
+  timezone: UTC
+  days: [fri]
+  entry_windows:
+  - ['00:00', '23:59']
+  flatten: {before_weekend: true}
+  max_hold: 24h
+params: {sl_atr: 2.75}
+indicators:
+  atr: {fn: atr, length: 14}
+  prev: {fn: prev_day}
+  inv_ema20_d1: {fn: ema, source: close, length: 20, tf: D1}
+  inv_atr14: {fn: atr, length: 14}
+open:
+  long:
+    trigger: prev.close < prev.open
+    order: {type: market}
+  short:
+    trigger: prev.close > prev.open
+    order: {type: market}
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss: {atr: $sl_atr}
+  time_exit_bars: 23
+evolution:
+  tune:
+    sl_atr: {role: stop}
+  optional_filters:
+  - {name: inv_trend_d1_max, when: ((close - inv_ema20_d1) / inv_atr14) <= 6.546}
+risk: {size: default}
+filters:
+- {name: inv_trend_d1_max, when: ((close - inv_ema20_d1) / inv_atr14) <= 6.546}

@@ -10,9 +10,9 @@ Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only 
   - keltner_breakout@v7 (new): 3Y +0.06R/tr ±0.06 on 2246 · 5Y +0.04R/tr ±0.04 on 3667 · 10Y +0.02R/tr ±0.03 on 6812
   - golden_master@v8 (new): 3Y +0.43R/tr ±0.30 on 138 · 5Y +0.34R/tr ±0.24 on 226 · 10Y +0.14R/tr ±0.16 on 430
 - job answers: 11 new → results/jobs/<name>.md: auto-placebo-keltner_breakout-v7, auto-placebo-supertrend_ema200_trend-v9, auto-stress-keltner_breakout-v7 …
-- evolver: 8 search(es) → results/EVOLVER.md: 6 kept, 1 refused, 1 error(s)
+- evolver: 14 search(es) → results/EVOLVER.md: 13 kept, 1 refused, 0 error(s)
+  - crypto_donchian_trend: nothing (no evolution: no step better on train, at full and half steps)
   - ger40_h1_dual_ma_long_trend: nothing (no evolution: no step better on train, at full and half steps)
-  - golden_master: too_few (too few trades to check (each evolution under 100 on check))
 - nothing new: formation verdicts, imports, archived, version switches, strategies from formations
 
 Decisions left for the Manager:
@@ -28,9 +28,9 @@ Decisions left for the Manager:
   - keltner_breakout@v7 (new): 3Y +0.06R/tr ±0.06 on 2246 · 5Y +0.04R/tr ±0.04 on 3667 · 10Y +0.02R/tr ±0.03 on 6812
   - golden_master@v8 (new): 3Y +0.43R/tr ±0.30 on 138 · 5Y +0.34R/tr ±0.24 on 226 · 10Y +0.14R/tr ±0.16 on 430
 - job answers: 11 new → results/jobs/<name>.md: auto-placebo-keltner_breakout-v7, auto-placebo-supertrend_ema200_trend-v9, auto-stress-keltner_breakout-v7 …
-- evolver: 8 search(es) → results/EVOLVER.md: 6 kept, 1 refused, 1 error(s)
+- evolver: 14 search(es) → results/EVOLVER.md: 13 kept, 1 refused, 0 error(s)
+  - crypto_donchian_trend: nothing (no evolution: no step better on train, at full and half steps)
   - ger40_h1_dual_ma_long_trend: nothing (no evolution: no step better on train, at full and half steps)
-  - golden_master: too_few (too few trades to check (each evolution under 100 on check))
 - nothing new: formation verdicts, imports, archived, version switches, strategies from formations
 
 Decisions left for the Inventor:

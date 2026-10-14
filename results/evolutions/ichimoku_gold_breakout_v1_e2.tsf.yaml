@@ -1,4 +1,4 @@
-# Evolution e2 of ichimoku_gold_breakout@v1 (C-0234): for reading only, never loaded, backfilled or traded.
+# Evolution e2 of ichimoku_gold_breakout@v1 (C-0243): for reading only, never loaded, backfilled or traded.
 # The chain's version, if any, is in strategies/ichimoku_gold_breakout/; results/EVOLUTIONS.md.
 tsf: '1.2'
 meta:
@@ -18,7 +18,7 @@ meta:
   lineage:
     parent: ichimoku_gold_breakout@v1
     origin: evolver
-    created: 2026-10-14T13:43Z
+    created: 2026-10-14T13:46Z
     changes:
     - path: evolution.optional_filters.inv_range100_max
       from: 'off'
@@ -29,7 +29,7 @@ meta:
       to: 'on'
       invented: {feature: vol, op: '>=', cut: 0.851, side: null}
     evidence:
-      chain: C-0234
+      chain: C-0243
       evolution: 2
       why: 'the climb (T-69): each step better than the one before on train (decide.climb_better: by the swing score
         since T-120), the pick at least the base''s score with a total above 0 on check (decide.climb_check)'

@@ -1,0 +1,90 @@
+# Evolution e1 of gold_h4_donchian_2r@v1 (C-0249): for reading only, never loaded, backfilled or traded.
+# The chain's version, if any, is in strategies/gold_h4_donchian_2r/; results/EVOLUTIONS.md.
+tsf: '1.2'
+meta:
+  id: gold_h4_donchian_2r
+  version: 1e1
+  name: Gold H4 20-bar breakout, buys only, 200-EMA trend, fixed 2R target
+  author: webharvester
+  created: 2026-10-14
+  scope: {type: general}
+  description: '[GENERAL] Works on: XAUUSD. Long-only Donchian breakout on gold H4. On each new H4 bar, if the just-closed
+    bar closed above the highest high of the previous 20 bars and the bar before it did not, and the close is above
+    the 200 EMA, buy at market. Stop 2 x ATR(20) below the fill, take profit at 2R (4 x ATR). One position at a
+    time, no grid, no averaging. Sells are disabled by default. Source: Ali Akbar (RanaAli878), MQL5 CodeBase expert
+    "Gold Breakout EA for XAUUSD H4 +90 Percent in a 2020 to 2026 Backtest" (code id 77691). The author tested XAUUSD
+    H4, 2020-01 to 2026-09, MetaQuotes-Demo, every tick from M1 with a random delay, spread and swap charged (no
+    commission): 198 trades, all buys, 46.97% win, PF 1.77, +9,029.72 on 10,000 at 1% risk, max equity DD 11.38%,
+    Sharpe 2.25, swap paid -472.01. It revisits the failed Donchian/Turtle continuation line (donchian_trend, xauusd_quiet_donchian)
+    with a fixed 2R target, a 200-EMA filter and buys-only; the author''s own exit comparison on the same data had
+    the fixed target (+4,579 over 7 years) beat a 3-ATR trail (+2,554) and the Turtle 10-bar channel (+3,393). Most
+    profit came in 2024-2025 (a gold bull run); 2020-2023 was between -2.9% and +5.1% a year.
+
+    '
+  tags: [trend, breakout, bullion]
+  lineage:
+    parent: gold_h4_donchian_2r@v1
+    origin: evolver
+    created: 2026-10-14T13:59Z
+    changes:
+    - path: evolution.optional_filters.inv_trend_d1_min
+      from: 'off'
+      to: 'on'
+      invented: {feature: trend_d1, op: '>=', cut: 4.932, side: null}
+    evidence:
+      chain: C-0249
+      evolution: 1
+      why: 'the climb (T-69): each step better than the one before on train (decide.climb_better: by the swing score
+        since T-120), the pick at least the base''s score with a total above 0 on check (decide.climb_check)'
+      steps: ['+inv_trend_d1_min [invented: trend_d1 >= 4.932]']
+      window:
+        train: ['2016-04-01', '2023-04-01']
+        check: ['2023-04-01', '2026-04-01']
+      train:
+        base: {n: 251, total_r: -13.3, r_per_trade: -0.053, score: -0.848}
+        new: {n: 111, total_r: 7.56, r_per_trade: 0.068, score: 0.723}
+      check: {base: null, new: null}
+      invented: ['+inv_trend_d1_min [invented: trend_d1 >= 4.932]']
+  source: mql5-codebase-gold-index-h1-h4-scan#1
+market:
+  symbols: [XAUUSD]
+  timeframes: [H4]
+  context_timeframes: [D1]
+session:
+  timezone: UTC
+  days: [mon, tue, wed, thu, fri]
+  entry_windows:
+  - ['00:00', '23:59']
+  flatten: {before_weekend: false}
+  max_hold: 20d
+params: {channel: 20, atr_len: 20, trend_ema: 200, sl_atr: 2.0, rr_tp: 2.0}
+indicators:
+  dc: {fn: donchian, length: $channel}
+  atr: {fn: atr, length: $atr_len}
+  trend: {fn: ema, length: $trend_ema}
+  inv_ema20_d1: {fn: ema, source: close, length: 20, tf: D1}
+  inv_atr14: {fn: atr, length: 14}
+open:
+  long:
+    trigger: close > dc.upper[1] and close[1] <= dc.upper[2] and close > trend
+    order: {type: market}
+  one_position: true
+close:
+  stop_loss: {atr: $sl_atr}
+  take_profit: {atr: $sl_atr, mult: $rr_tp}
+evolution:
+  tune:
+    channel:
+      role: entry
+      choices: [10, 20, 55]
+    sl_atr: {role: stop, min: 1.0, max: 3.0, step: 0.5}
+    rr_tp: {role: target, min: 1.0, max: 3.0, step: 0.5}
+    trend_ema:
+      role: filter
+      choices: [50, 100, 200]
+  constraints: [rr_tp >= 1.0]
+  optional_filters:
+  - {name: inv_trend_d1_min, when: ((close - inv_ema20_d1) / inv_atr14) >= 4.932}
+risk: {size: default}
+filters:
+- {name: inv_trend_d1_min, when: ((close - inv_ema20_d1) / inv_atr14) >= 4.932}

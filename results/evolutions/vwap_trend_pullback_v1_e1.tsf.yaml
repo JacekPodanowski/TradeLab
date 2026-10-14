@@ -1,4 +1,4 @@
-# Evolution e1 of vwap_trend_pullback@v1 (C-0230): for reading only, never loaded, backfilled or traded.
+# Evolution e1 of vwap_trend_pullback@v1 (C-0239): for reading only, never loaded, backfilled or traded.
 # The chain's version, if any, is in strategies/vwap_trend_pullback/; results/EVOLUTIONS.md.
 tsf: '1.2'
 meta:
@@ -18,7 +18,7 @@ meta:
   lineage:
     parent: vwap_trend_pullback@v1
     origin: evolver
-    created: 2026-10-14T13:37Z
+    created: 2026-10-14T13:46Z
     changes:
     - path: evolution.optional_filters.inv_trend_d1_min
       from: 'off'
@@ -29,7 +29,7 @@ meta:
       to: 'on'
       invented: {feature: range20, op: '>=', cut: 0.84, side: null}
     evidence:
-      chain: C-0230
+      chain: C-0239
       evolution: 1
       why: 'the climb (T-69): each step better than the one before on train (decide.climb_better: by the swing score
         since T-120), the pick at least the base''s score with a total above 0 on check (decide.climb_check)'

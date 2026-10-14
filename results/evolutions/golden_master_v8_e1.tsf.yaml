@@ -1,4 +1,4 @@
-# Evolution e1 of golden_master@v8 (C-0232): for reading only, never loaded, backfilled or traded.
+# Evolution e1 of golden_master@v8 (C-0241): for reading only, never loaded, backfilled or traded.
 # The chain's version, if any, is in strategies/golden_master/; results/EVOLUTIONS.md.
 tsf: '1.2'
 meta:
@@ -14,14 +14,14 @@ meta:
   lineage:
     parent: golden_master@v8
     origin: evolver
-    created: 2026-10-14T13:39Z
+    created: 2026-10-14T13:46Z
     changes:
     - path: evolution.optional_filters.inv_range100_max
       from: 'off'
       to: 'on'
       invented: {feature: range100, op: <=, cut: 0.501, side: null}
     evidence:
-      chain: C-0232
+      chain: C-0241
       evolution: 1
       why: 'the climb (T-69): each step better than the one before on train (decide.climb_better: by the swing score
         since T-120), the pick at least the base''s score with a total above 0 on check (decide.climb_check)'

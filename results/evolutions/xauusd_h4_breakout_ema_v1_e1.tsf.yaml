@@ -1,0 +1,79 @@
+# Evolution e1 of xauusd_h4_breakout_ema@v1 (C-0244): for reading only, never loaded, backfilled or traded.
+# The chain's version, if any, is in strategies/xauusd_h4_breakout_ema/; results/EVOLUTIONS.md.
+tsf: '1.2'
+meta:
+  id: xauusd_h4_breakout_ema
+  version: 1e1
+  name: XAUUSD H4 Donchian break above EMA200 (2 ATR stop, 2R target)
+  author: webharvester
+  created: 2026-10-14
+  scope: {type: general}
+  description: '[GENERAL] Works on: XAUUSD. Long only. Trend filter: H4 close above the 200-period EMA. Entry: an
+    H4 bar closes above the previous 20-bar high (a Donchian break). Initial stop: 2 x ATR(14) below entry. Target:
+    2R (twice the stop distance). Risk 1% of equity per trade. Source: MQL5 CodeBase 77691, https://www.mql5.com/en/code/77691
+    (RanaAli878). Author reports Jan 2020-Sep 2026 on XAUUSD H4.
+
+    '
+  tags: [trend, breakout, gold, h4]
+  lineage:
+    parent: xauusd_h4_breakout_ema@v1
+    origin: evolver
+    created: 2026-10-14T13:51Z
+    changes:
+    - path: market.symbols
+      from: [XAUUSD]
+      to: [XAUUSD, USDJPY, EURJPY, GBPJPY]
+      group: jpy
+    evidence:
+      chain: C-0244
+      evolution: 1
+      why: 'the climb (T-69): each step better than the one before on train (decide.climb_better: by the swing score
+        since T-120), the pick at least the base''s score with a total above 0 on check (decide.climb_check)'
+      steps: ['+group jpy: USDJPY,EURJPY,GBPJPY (symbol)']
+      window:
+        train: ['2016-04-01', '2023-04-01']
+        check: ['2023-04-01', '2026-04-01']
+      train:
+        base: {n: 211, total_r: -10.13, r_per_trade: -0.048, score: -0.537}
+        new: {n: 790, total_r: 64.05, r_per_trade: 0.081, score: 1.491}
+      check: {base: null, new: null}
+  source: tv-xauusd-h4-trend-scripts#1
+market:
+  symbols: [XAUUSD, USDJPY, EURJPY, GBPJPY]
+  timeframes: [H4]
+  context_timeframes: []
+session:
+  timezone: UTC
+  days: [mon, tue, wed, thu, fri]
+  entry_windows:
+  - ['00:00', '23:59']
+  flatten: {before_weekend: false}
+  max_hold: 240h
+params: {channel: 20, ema_len: 200, sl_atr: 2.0, tp_r: 2.0}
+indicators:
+  atr: {fn: atr, length: 14}
+  dc: {fn: donchian, length: $channel}
+  ema200: {fn: ema, length: $ema_len}
+filters:
+- {name: uptrend, when: close > ema200}
+open:
+  long:
+    trigger: close > dc.upper[1]
+    order: {type: market}
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss: {atr: $sl_atr}
+  take_profit: {r: $tp_r}
+evolution:
+  tune:
+    sl_atr: {role: stop}
+    tp_r: {role: exit}
+    channel:
+      role: entry
+      choices: [10, 20, 55]
+    ema_len:
+      role: filter
+      choices: [100, 200]
+  constraints: []
+risk: {size: default}

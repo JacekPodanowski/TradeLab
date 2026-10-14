@@ -1,0 +1,78 @@
+# Evolution e1 of gold_friday_calendar_long@v1 (C-0246): for reading only, never loaded, backfilled or traded.
+# The chain's version, if any, is in strategies/gold_friday_calendar_long/; results/EVOLUTIONS.md.
+tsf: '1.2'
+meta:
+  id: gold_friday_calendar_long
+  version: 1e1
+  name: Gold Friday Calendar Long
+  author: webharvester
+  created: 2026-10-14
+  scope: {type: general}
+  description: '[GENERAL] Works on: XAUUSD. Buy gold at Thursday''s US close (~21:00 UTC) and hold through Friday,
+    exit at Friday''s close. The Friday calendar-drift long. Revisits the earlier draft xauusd_friday_long with
+    new evidence (23 years of daily gold, and a CFD cost that is ~8x smaller than the 0.10% round trip that flattened
+    the same trade on GLD).
+
+    '
+  tags: [calendar, seasonality]
+  lineage:
+    parent: gold_friday_calendar_long@v1
+    origin: evolver
+    created: 2026-10-14T13:53Z
+    changes:
+    - path: evolution.optional_filters.inv_range20_max
+      from: 'off'
+      to: 'on'
+      invented: {feature: range20, op: <=, cut: 0.799, side: null}
+    - path: evolution.optional_filters.inv_body_max
+      from: 'off'
+      to: 'on'
+      invented: {feature: body, op: <=, cut: 0.017, side: null}
+    evidence:
+      chain: C-0246
+      evolution: 1
+      why: 'the climb (T-69): each step better than the one before on train (decide.climb_better: by the swing score
+        since T-120), the pick at least the base''s score with a total above 0 on check (decide.climb_check)'
+      steps: ['+inv_range20_max [invented: range20 <= 0.799]; +inv_body_max [invented: body <= 0.017]']
+      window:
+        train: ['2016-04-01', '2023-04-01']
+        check: ['2023-04-01', '2026-04-01']
+      train:
+        base: {n: 356, total_r: 16.72, r_per_trade: 0.047, score: 1.3}
+        new: {n: 240, total_r: 22.98, r_per_trade: 0.096, score: 2.121}
+      check: {base: null, new: null}
+      invented: ['+inv_range20_max [invented: range20 <= 0.799]', '+inv_body_max [invented: body <= 0.017]']
+  source: gold-session-and-calendar-rules-after-costs#1
+market:
+  symbols: [XAUUSD]
+  timeframes: [H1]
+session:
+  timezone: UTC
+  days: [thu]
+  entry_windows:
+  - ['21:00', '23:00']
+  flatten: {before_weekend: true}
+  max_hold: 28h
+params: {sl_atr: 5.0}
+indicators:
+  atr: {fn: atr, length: 14}
+  inv_atr14: {fn: atr, length: 14}
+open:
+  long:
+    trigger: close > 0
+    order: {type: market}
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss: {atr: $sl_atr}
+  time_exit_bars: 24
+evolution:
+  tune:
+    sl_atr: {role: stop}
+  optional_filters:
+  - {name: inv_range20_max, when: '((close - lowest(low, 20)) / (highest(high, 20) - lowest(low, 20))) <= 0.799'}
+  - {name: inv_body_max, when: ((close - open) / inv_atr14) <= 0.017}
+risk: {size: default}
+filters:
+- {name: inv_range20_max, when: '((close - lowest(low, 20)) / (highest(high, 20) - lowest(low, 20))) <= 0.799'}
+- {name: inv_body_max, when: ((close - open) / inv_atr14) <= 0.017}
