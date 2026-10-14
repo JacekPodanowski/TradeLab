@@ -1,0 +1,3 @@
+kind: logs
+service: analyzer
+lines: 150
