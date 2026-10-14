@@ -1,0 +1,53 @@
+# Harvested from explore-20261014-0105#1 by the free research agents (2026-10-14); imported untested (T-64).
+formation: '1'
+id: daily_abnormal_return_reversal
+name: Gold reverses the day after an abnormal open-to-close move
+kind: reversal
+source:
+  type: paper
+  ref: Caporale, G. M. & Plastun, A. (2021), Financial Markets and Portfolio Management 35, 103-125
+  link: https://d-nb.info/1234222981/34
+  summary: 'Dynamic-trigger abnormal returns: a day whose open-to-close return is beyond k standard deviations of daily returns.
+    For gold the following day moves in the opposite direction, most pronounced at 06:00 GMT+3; the effect lasts to the end
+    of that day for negative abnormal returns.
+
+    '
+  harvest: explore-20261014-0105#1
+description: 'The previous GMT+3 trading day closed abnormally far from its own open (|close - open| > k x volatility). On
+  the first bar of the next day take the side opposite that abnormal direction (prior abnormal up -> short, prior abnormal
+  down -> long). The source''s day runs 00:00-23:00 GMT+3 and the contrarian effect peaks around 06:00 GMT+3. Volatility is
+  approximated here by stdev of price over sigma_len bars (the paper uses stdev of daily returns, which the vocabulary cannot
+  compute directly).
+
+  '
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - H1
+session:
+  timezone: Europe/Moscow
+  windows:
+  - - 00:00
+    - '23:59'
+params:
+  k_sigma: 2.0
+  sigma_len: 20
+  atr_len: 14
+indicators:
+  atr:
+    fn: atr
+    length: $atr_len
+  pd:
+    fn: prev_day
+  sigma:
+    fn: stdev
+    length: $sigma_len
+detect:
+  long: time_is('00:00') and (pd.close - pd.open) < -$k_sigma * sigma
+  short: time_is('00:00') and (pd.close - pd.open) > $k_sigma * sigma
+claim:
+  horizon_bars: 6
+  direction: with
+  move_atr: 1.0
+status: untested

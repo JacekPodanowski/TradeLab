@@ -1,0 +1,52 @@
+# Harvested from explore-20261014-0105#2 by the free research agents (2026-10-14); imported untested (T-64).
+formation: '1'
+id: daily_abnormal_return_continuation
+name: Oil continues the day after an abnormal open-to-close move
+kind: continuation
+source:
+  type: paper
+  ref: Caporale, G. M. & Plastun, A. (2021), Financial Markets and Portfolio Management 35, 103-125
+  link: https://d-nb.info/1234222981/34
+  summary: 'Dynamic-trigger abnormal returns: a day whose open-to-close return is beyond k standard deviations of daily returns.
+    For oil the following day moves in the same direction, peaking around 09:00 GMT+3 (positive abnormal days) and 10:00 GMT+3
+    (negative abnormal days), and the effect lasts a few hours.
+
+    '
+  harvest: explore-20261014-0105#2
+description: 'The previous GMT+3 trading day closed abnormally far from its own open (|close - open| > k x volatility). On
+  the first bar of the next day take the same side as that abnormal direction (prior abnormal up -> long, prior abnormal down
+  -> short). The source''s day runs 00:00-23:00 GMT+3. Volatility is approximated here by stdev of price over sigma_len bars
+  (the paper uses stdev of daily returns, which the vocabulary cannot compute directly).
+
+  '
+market:
+  symbols:
+  - XTIUSD
+  timeframes:
+  - H1
+session:
+  timezone: Europe/Moscow
+  windows:
+  - - 00:00
+    - '23:59'
+params:
+  k_sigma: 2.0
+  sigma_len: 20
+  atr_len: 14
+indicators:
+  atr:
+    fn: atr
+    length: $atr_len
+  pd:
+    fn: prev_day
+  sigma:
+    fn: stdev
+    length: $sigma_len
+detect:
+  long: time_is('00:00') and (pd.close - pd.open) > $k_sigma * sigma
+  short: time_is('00:00') and (pd.close - pd.open) < -$k_sigma * sigma
+claim:
+  horizon_bars: 6
+  direction: with
+  move_atr: 1.0
+status: untested

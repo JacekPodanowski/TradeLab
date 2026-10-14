@@ -12,11 +12,11 @@ Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only 
   - … 6 more
 - formation verdicts: 1 new or moved → results/formations/INDEX.md:
   - fib_retracement_reaction: rejected (no edge: excess -0.01 R, 90% CI top -0.00 < 0.1; as a trade -0.22R after costs on 127117)
-- job answers: 18 new → results/jobs/<name>.md: auto-placebo-gold_h4_donchian_2r-v1, auto-placebo-golden_master-v7, auto-placebo-stoch_daily_breakout_xauusd_h1-v1 …
+- job answers: 19 new → results/jobs/<name>.md: auto-placebo-gold_h4_donchian_2r-v1, auto-placebo-golden_master-v7, auto-placebo-keltner_breakout-v5 …
 - evolver: 5 search(es) → results/EVOLVER.md: 5 kept, 0 refused, 0 error(s)
   - gold_h4_donchian_2r: nothing (no evolution: no step better on train, at full and half steps)
   - golden_master: nothing (no evolution: no step better on train, at full and half steps)
-- drafts from the free agents → research/intake.jsonl: 4 archived, 9 imported, 1 invalid
+- drafts from the free agents → research/intake.jsonl: 4 archived, 12 imported, 1 invalid
 - archived: 4 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-14 · **fib_retracement_pullback** · 3Y -0.07R/tr ±0.05 on 1435: loses now, the interval is below 0
   - 2026-10-14 · **dax_h4_trend_ma200_macd** · 3Y -0.020R/tr on 658 (not above +0.02: no edge now), 10Y -85.2R (-0.04R/tr) on 2293: 
@@ -38,11 +38,11 @@ Decisions left for the Manager:
   - … 6 more
 - formation verdicts: 1 new or moved → results/formations/INDEX.md:
   - fib_retracement_reaction: rejected (no edge: excess -0.01 R, 90% CI top -0.00 < 0.1; as a trade -0.22R after costs on 127117)
-- job answers: 18 new → results/jobs/<name>.md: auto-placebo-gold_h4_donchian_2r-v1, auto-placebo-golden_master-v7, auto-placebo-stoch_daily_breakout_xauusd_h1-v1 …
+- job answers: 19 new → results/jobs/<name>.md: auto-placebo-gold_h4_donchian_2r-v1, auto-placebo-golden_master-v7, auto-placebo-keltner_breakout-v5 …
 - evolver: 5 search(es) → results/EVOLVER.md: 5 kept, 0 refused, 0 error(s)
   - gold_h4_donchian_2r: nothing (no evolution: no step better on train, at full and half steps)
   - golden_master: nothing (no evolution: no step better on train, at full and half steps)
-- drafts from the free agents → research/intake.jsonl: 4 archived, 9 imported, 1 invalid
+- drafts from the free agents → research/intake.jsonl: 4 archived, 12 imported, 1 invalid
 - archived: 4 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-14 · **fib_retracement_pullback** · 3Y -0.07R/tr ±0.05 on 1435: loses now, the interval is below 0
   - 2026-10-14 · **dax_h4_trend_ma200_macd** · 3Y -0.020R/tr on 658 (not above +0.02: no edge now), 10Y -85.2R (-0.04R/tr) on 2293: 
@@ -53,8 +53,9 @@ Decisions left for the Inventor:
 - with the Inventor (7 days): apex_180d_breakout, btc_asian_sweep_reclaim, concretum_donchian_trend, ema200_adx_gold_cross, fx_ema_cross_daily_trend …
 - formations inconclusive on all 10 years: fear_index_extreme_fear_rebound_wide, trend_crash_rebound_wide, disc_audusd_h1_252699_down06, disc_audusd_h4_252699_down01, disc_ger40_h1_252699_down06 …
 
-## Inbox: 8 file(s) waiting → research/inbox/free/<name>.md
+## Inbox: 9 file(s) waiting → research/inbox/free/<name>.md
 - explore-20261014-0046: nothing testable → read for: tools
+- explore-20261014-0105: testable 3 (1 strategy, 2 formation), files imported 3
 - fibonacci-retracement-reaction-vs-random: testable 3 (1 strategy, 1 formation, 1 rule), files imported 2
 - levels-touch-count-and-age-effect: testable 3 (2 formation, 1 rule), files imported 2
 - low-turnover-index-trend-rules-after-costs: testable 3 (2 strategy, 1 rule), files imported 1
