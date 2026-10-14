@@ -42,7 +42,6 @@ AREAS = [
     ("src/tradelab/dashboard/fixtures/", ["dashboard"]),
     ("scripts/trader_autodeploy.py", ["unit/test_trader_autodeploy.py"]),
     ("scripts/lab_watchdog.py", ["unit/test_lab_watchdog.py"]),
-    ("scripts/brain_gate.py", ["unit/test_brain_gate.py"]),
 ]
 NO_TESTS = ("docs/", "results/", "research/", "knowledge/", "data/", "Z_Communication/", "agent/", "archive/", ".github/")
 

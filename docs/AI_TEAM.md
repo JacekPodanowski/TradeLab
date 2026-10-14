@@ -142,14 +142,7 @@ Our own trades (where strategies win or lose) are the **analyzer's** job. Its fi
 The AI never touches the Trader or the Lab's processes; everything goes **through the private GitHub repo** ([GITHUB.md](GITHUB.md)). Every decision is a commit: visible and reversible.
 
 - **Up:** the Lab publishes what it writes: `results/` (the brief every 4 hours, the nightly reports, `LAB.md`), formation verdicts, evolver versions, partner messages ([GITHUB.md §3](GITHUB.md#3-rules)).
-- **Gate (GitHub Actions, free):** on every push to `results/`, a check reads the brief's `NEEDS_ACTION` / wake lines. It wakes the Manager only for a real reason:
-  - `NEEDS_ACTION`
-  - a newly trusted finding or a confirmed formation
-  - a partner reply
-  - a drawdown alert
-  - an empty research queue
-
-  Otherwise it stops at zero tokens. **Off since 2026-10-05:** the routines run on their schedules instead (the Inventor at 00:00 and 12:00, the Developer at 02:00 when on, the Keeper at 22:00 and 10:00 UTC, the Manager at 11:00 and 23:00 UTC; [GITHUB.md §4](GITHUB.md)); the gate stays built but unused.
+- **Gate:** removed 2026-10-14 (owner: the routines used up the free GitHub Actions minutes); the routines run on their schedules, and nothing runs on GitHub Actions: every agent tests on its own machine (CLAUDE.md, Never).
 - **Engine:** four Claude Code **routines** on the Pro subscription (cloud session credits first, until 2026-11-05): the Inventor on **Opus, effort medium** (00:00, 12:00 UTC), the Developer on **Opus, effort medium** (02:00 UTC, switched on by the owner when the plan's usage is free) the Keeper on **Haiku 5.5** (22:00, 10:00 UTC) and the Manager on **Sonnet 5.5, effort medium** (11:00, 23:00 UTC). No API key, **$0** paid usage, 5 or 6 runs a day.
 - **Down:** each agent commits its work (code included, after its tests pass) and pushes straight to `main` (owner, 2026-10-05, 2026-10-09). The Trader picks up new code an hour after each run (01:07, 07:07, 13:07, 19:07 UTC) when it is idle ([DOCKER.md](DOCKER.md#the-trader-updates-itself)).
 - **Apply:** the Lab pulls `main` every 5 minutes (its own unpushed commits replayed on top; a conflict changes nothing and is an alert), validates, and sends the settings to the Trader. A bad file is refused and reported. New `src/` restarts the Lab's workers on it ([GITHUB.md §5](GITHUB.md#5-cloud-sessions-and-the-lab)).
@@ -167,8 +160,7 @@ The AI never touches the Trader or the Lab's processes; everything goes **throug
 - WebHarvester's `researcher.md` and the `harvester` service: the free research agents ([FREE_RESEARCH.md](FREE_RESEARCH.md)) ✅
 
 - `agent/prompts/manager.md`, `inventor.md` and `developer.md`: the routines' prompts ("follow MANAGER.md" / "INVENTOR.md" / "DEVELOPER.md"); the models and efforts are set on the routines' pages ✅ (T-09; the Inventor 2026-10-06; the Developer 2026-10-09)
-- `.github/workflows/brain-gate.yml` + `scripts/brain_gate.py`: the gate ✅ (T-09)
-- `.github/workflows/auto-merge.yml` + `scripts/automerge_check.py`: merges the Manager's own changes once `ci` passes ✅ (T-09)
+- `.github/workflows/auto-merge.yml` + `scripts/automerge_check.py`: merges the Manager's own changes (unused; CI and the gate removed 2026-10-14) (T-09)
 - `src/tradelab/formations/`: the Formationer ✅ (T-08)
 
 Switched on by the owner's steps in [GITHUB.md §4](GITHUB.md#4-the-managers-routine-the-gate-and-auto-merge-t-09).

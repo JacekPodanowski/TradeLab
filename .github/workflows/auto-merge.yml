@@ -1,6 +1,6 @@
 # Auto-merge the Manager's own changes (docs/AI_TEAM.md → Down, T-09). A pull request labelled `manager`, from a
 # branch of this repo, whose every path is one the Manager may change alone (scripts/automerge_check.py, read from
-# main, never from the PR), gets GitHub's auto-merge: it merges once the required checks (ci / tests) pass. Anything
+# main, never from the PR), gets GitHub's auto-merge: it merges once the required checks pass (no CI since 2026-10-14: unused). Anything
 # else waits for the owner. This workflow never runs the PR's code.
 name: auto-merge
 
