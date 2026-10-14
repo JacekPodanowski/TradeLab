@@ -34,10 +34,10 @@ Every improvement that worked is in knowledge/worked.md → Improvements that wo
 
 ## Last runs
 
+- Developer (Opus 5.5) · 2026-10-14 13:30 UTC · Let the evolver invent filters (T-144): part 1 of 2 done · evolver/features.py, the backtest's per-trade feature record, the climb's features run, decide.climb_invented (1.5 se), the null chains invent too; 7 new tests in test_features.py, 2 in test_climb.py, 1 in test_strategy_engine.py, the full suite · left: exits and entries (T-144 part 2, Later, blocked by part 1 earning its keep), the Lab check T-147 (Haiku, Later)
 - Inventor (Opus 5.5) · 2026-10-14 12:40 UTC · Lab queue empty · **the significant step: 3 versions and 7 jobs (directions 1, 3)**: golden_master v8 (6R), supertrend v9 (2.0 band), keltner v7 (the mirror short); jobs: golden_master 6-12R, supertrend band 1.5-2.5, keltner break-even, index_orb premarket filters, levels as room / strong-break filters on the four winners, the ger40 v6 stop sweep re-sent. Read: keltner v6 and golden_master v7 won (v6 passes 3x slippage), supertrend v8 lost.
 - Manager (Sonnet 5.5) · 2026-10-14 13:10 UTC · Lab ok (doctor 17 of 20, the 3 fails are snapshot lag and the harvester's free-model timeouts) · cleared the inbox (17 files, 0 left; 24 drafts, 5 survivors checked; eurusd_dom16_long and usdjpy_dom7_short archived, 85 trades) · demo: no switch (vwap_trend_pullback interval below 0, ger40_four_ema_long v2 edge within noise, keltner v6 waits for its timing row) · 5 topics added · waits: COMPARE rows for keltner v5/v6, T-143
 - Keeper (Haiku 5.5) · 2026-10-14 10:10 UTC · Lab ok (doctor 17 of 20 pass; the Trader TRADING, 0 positions, bundle the same, VPS checkout clean at 10:01; the three fails: the cron and Trader lines are snapshot lag, the harvester times out) · T-146 done (comparison page on main); the candidates list (For you); Lab digest in the journal; 2 lines for the Manager · left: the cron check (PC only, Haiku 1), T-145 watch (to 2026-10-20), T-133 (blocked)
-- Developer (Opus 5.5) · 2026-10-14 02:30 UTC · the comparison page (direction 9 part 2): research/compare.py → results/COMPARE.md, compare.csv; 7 tests · left: the Lab check (T-146); parts 3 and 4 are the Inventor's.
 - Researcher (Opus 5.5) · 2026-10-14 06:00 · inflation squeeze held, CNN mood 45 (fear), narrow rally (breadth 6) · K-mass-002 contradicted (failed.md), K-mass-001/003 inconclusive (crypto fear went the wrong way), K-mass-004 added: two greed-side tests (crypto_extreme_greed_pullback, fear_index_extreme_greed_pullback)
 
 ## For the Inventor
@@ -190,6 +190,7 @@ rule gets its test in the same run (CLAUDE.md, Rules of work 11).
 
 ## Done
 
+- 2026-10-14 · The evolver invents filters (T-144 part 1; evolver/features.py, `climb.invent`): exits and entries are part 2.
 - 2026-10-14 · Direction 9 part 2, the comparison page (results/COMPARE.md, research/compare.py).
 - 2026-10-14 · Sweeps read the evolver's default ranges (a role alone); dead: the signal exit kind for ichimoku_tk_cloud, fx_ema_cross_daily_trend, turtle_fixed_bracket.
 - 2026-10-13 · Sentiment in the engine: the `sentiment` indicator (point in time) and K-mass-003's two formations.

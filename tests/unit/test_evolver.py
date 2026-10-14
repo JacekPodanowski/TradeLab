@@ -59,7 +59,8 @@ def set_workers(root: Path, n: int) -> None:
     cfg["parallel"] = {"workers": n}
     cfg["search"] = {"grid_points": 0}                          # ... and the ±1 search (the grid has its own tests)
     cfg.setdefault("validation", {})["history_months"] = 36     # these tests pin the T-15 window (the repo may tune it)
-    cfg.setdefault("climb", {}).update(noise_test=False, noise_retest=[])   # the noise test has its own tests (T-82)
+    cfg.setdefault("climb", {}).update(noise_test=False, noise_retest=[],   # the noise test has its own tests (T-82),
+                                       invent=[])                           # the invented filters theirs (T-144)
     p.write_text(yaml.safe_dump(cfg, sort_keys=False), encoding="utf-8")
 
 

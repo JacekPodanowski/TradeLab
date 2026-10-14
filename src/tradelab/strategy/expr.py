@@ -36,7 +36,7 @@ STATE_CLOSE = ("entry_price", "bars_in_trade", "open_r")
 CONSTS = {"true": 1.0, "false": 0.0, "True": 1.0, "False": 0.0, "long": 1.0, "short": -1.0, "none": 0.0}
 FUNCS = ("cross_above", "cross_below", "highest", "lowest", "rising", "falling", "bars_since", "between",
          "abs", "min", "max", "round", "time_in", "time_is", "weekday_in", "pips", "points", "pct",
-         "day_of_month", "month_of_year", "trading_days_to_month_end", "nth_weekday")
+         "day_of_month", "month_of_year", "trading_days_to_month_end", "nth_weekday", "hour_of_day", "day_of_week")
 
 
 class ExprError(ValueError):
@@ -329,6 +329,21 @@ def f_nth_weekday(env, n: int, wd: int):
     return ((np.asarray(env.weekday) == wd) & hit).astype(np.float64)
 
 
+def f_hour_of_day(env):
+    """0..24 (exclusive): the bar close's local time of day in hours, e.g. 14.5 for 14:30 (unknown without a time)."""
+    if env.minute is None:
+        return np.full(env.n, NAN)
+    return np.asarray(env.minute, dtype=np.float64) / 60.0
+
+
+def f_day_of_week(env):
+    """0 (Monday) .. 6 (Sunday): the bar close's local weekday (unknown without one)."""
+    if env.weekday is None:
+        return np.full(env.n, NAN)
+    wd = np.asarray(env.weekday, dtype=np.float64)
+    return np.where(wd < 0, NAN, wd)
+
+
 def f_weekday_in(env, *days: str):
     want = [DAYS.index(d) for d in days]
     return np.isin(env.weekday, want).astype(np.float64)
@@ -572,10 +587,11 @@ class Compiler:
             if not days:
                 raise ExprError("weekday_in() needs at least one day")
             return SeriesFn(lambda env: f_weekday_in(env, *days))
-        if name in ("day_of_month", "month_of_year", "trading_days_to_month_end"):
+        if name in ("day_of_month", "month_of_year", "trading_days_to_month_end", "hour_of_day", "day_of_week"):
             need(0)
             fn = {"day_of_month": f_day_of_month, "month_of_year": f_month_of_year,
-                  "trading_days_to_month_end": f_trading_days_to_month_end}[name]
+                  "trading_days_to_month_end": f_trading_days_to_month_end, "hour_of_day": f_hour_of_day,
+                  "day_of_week": f_day_of_week}[name]
             return SeriesFn(lambda env: fn(env))
         if name == "nth_weekday":
             need(2)

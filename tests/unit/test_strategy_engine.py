@@ -598,6 +598,16 @@ def test_calendar_functions_across_month_and_year_ends():
     assert all(math.isnan(x) for x in _cal("day_of_month()", env_of(close=[1.0, 2.0])))   # no date known -> unknown
 
 
+def test_hour_of_day_and_day_of_week_read_the_local_bar_close():
+    # T-144: the time features an invented filter cuts on; noon in New York on a Monday and a Saturday
+    env = _cal_env(["2026-10-12", "2026-10-17"], "America/New_York")
+    assert _cal("hour_of_day()", env) == [12.0, 12.0] and _cal("day_of_week()", env) == [0, 5]
+    assert _cal("hour_of_day() >= 12 and day_of_week() <= 4", env) == [1, 0]
+    assert all(math.isnan(x) for x in _cal("hour_of_day() + day_of_week()", env_of(close=[1.0])))   # unknown
+    with pytest.raises(ExprError):
+        compile_expr("hour_of_day(1)", Scope(series={"close"}))
+
+
 def test_month_of_year_is_the_local_calendar_month():
     env = _cal_env(["2026-01-29", "2026-02-02", "2025-12-31", "2024-02-29", "2026-10-09"])
     assert _cal("month_of_year()", env) == [1, 2, 12, 2, 10]

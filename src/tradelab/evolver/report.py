@@ -33,6 +33,13 @@ def _pct(x) -> str:
     return "-" if x is None else f"{x:.0%}"
 
 
+def _invented(inv: dict | None) -> str:
+    """The round's invented filters (T-144): the cuts tried of all the proposer made."""
+    if not inv:
+        return ""
+    return f" (invented: {', '.join(inv.get('tried') or []) or 'none'}; {inv.get('cuts', 0)} cuts made)"
+
+
 def _hints(h: dict | None) -> str:
     if not h or not h.get("measured"):
         return "-"
@@ -122,7 +129,8 @@ def evolutions_md(data: Path, now: datetime | None = None) -> str:
     retests = {e.get("search"): e for e in store.events() if e.get("event") == "NOISE"}
     lines = [f"# EVOLUTIONS · {now:%Y-%m-%d}", "",
              "The evolver's climb (T-69, docs/EVOLUTION.md §4): from a family's best version, every round tries each "
-             "tune param one step down and up and each optional filter on or off on **train**, keeps the steps better "
+             "tune param one step down and up and each optional filter on or off on **train** (and, T-144, up to 3 "
+             "invented filters: cuts of the trades' own features, judged at 1.5 standard errors), keeps the steps better "
              "than the current best (total and R a trade higher, 80-125% of its trades, the gain >= 1 standard error, "
              ">= 60% of the years), combines them, and the round's best is evolution e<k>. **Check** (the last 36 "
              "months before the holdout) is read once, after the chain: the pick is the latest evolution at least the "
@@ -151,7 +159,8 @@ def evolutions_md(data: Path, now: datetime | None = None) -> str:
         for r in c.get("rounds") or []:
             half = " (½ step)" if r.get("half") else ""
             lines.append(f"| {r.get('round')}{half} | e{r.get('k')} | {r.get('change') or '-'} | {_q(r.get('before'))} | "
-                         f"{_q(r.get('after'))} | {r.get('tried', 0)} | {r.get('better', 0)} | {_hints(r.get('hints'))} | "
+                         f"{_q(r.get('after'))} | {r.get('tried', 0)}{_invented(r.get('invented'))} | {r.get('better', 0)} | "
+                         f"{_hints(r.get('hints'))} | "
                          f"{'yes' if r.get('kept') else 'no'} |")
         evo = c.get("evolutions") or []
         if evo:

@@ -14,9 +14,12 @@ docs/EVOLUTION.md §4a) or a widening of it (the climb's two widening moves, T-1
                      it trades on the engine's ladder M1, M5, M15, M30, H1, H4, on every symbol it trades (each with bars
                      over the whole train window)
 
-A widening adds tracks (`tracks_after`); a kept track runs as before, and an added one runs the same document. The
-evolver can't invent rules, touch `python:`, or change anything else. The climb's moves (one step of each tune
-param, each optional filter on or off, the widenings) are climb.moves.
+A widening adds tracks (`tracks_after`); a kept track runs as before, and an added one runs the same document. An
+invented filter (T-144, evolver/features.py) is an optional filter switched on whose change also says what it is
+(`"invented": {feature, op, cut, side}`): apply() first puts it into the file's `evolution.optional_filters` (with the
+indicators it reads), so the version written keeps it and the climb can switch it off again. The evolver invents
+nothing else (no exits or entries yet), never touches `python:` or anything else. The climb's moves (one step of each
+tune param, each optional filter on or off, the widenings, the invented filters) are climb.moves.
 
 The `tune` it searches is the file's plus a default range for each stop or target param the file leaves out
 (TSF 1.2, `strategy/params.py`, T-66); a variant that breaks one of the file's `evolution.constraints` isn't made.
@@ -106,6 +109,11 @@ def apply(doc: dict, changes: list[dict]) -> dict:
             name = path[len(FILTER):]
             spec = next((f for f in (out.get("evolution") or {}).get("optional_filters") or []
                          if isinstance(f, dict) and f.get("name") == name), None)
+            if spec is None and c.get("invented") and c["to"] == "on":
+                from .features import attach, name_of
+                if name_of(c["invented"]) != name:
+                    raise ValueError(f"{path}: the invented filter's name doesn't match what it cuts")
+                spec = attach(out, c["invented"])
             if spec is None:
                 raise ValueError(f"{path} isn't an optional filter")
             if c["to"] == "on":
@@ -244,7 +252,10 @@ def label(changes: list[dict]) -> str:
     """rr 1.5→1.75; +adx_min"""
     parts = []
     for c in changes:
-        if c["path"].startswith(FILTER):
+        if c["path"].startswith(FILTER) and c.get("invented") and c["to"] == "on":
+            from .features import label as inv_label
+            parts.append(f"+{c['path'][len(FILTER):]} [invented: {inv_label(c['invented'])}]")
+        elif c["path"].startswith(FILTER):
             parts.append(("-" if c["to"] == "off" else "+") + c["path"][len(FILTER):])
         elif c["path"] == "market.avoid":
             parts.append("-" + ",".join(sorted(set(c["to"]) - set(c["from"]))))

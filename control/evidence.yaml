@@ -82,6 +82,11 @@ gates:
     steps:                              # sd-scaled daily gain >= z se, >= year_share of the years, the floors and cost guard
       - {method: climb_score, z: {value: 1.0, min: 1.0, max: 2.0}, year_share: {value: 0.60, min: 0.60, max: 0.80},
          cost_multiple: {value: 1.0, min: 1.0, max: 3.0}, n: {value: 100, min: 100, max: 1000}}
+  decide.climb_invented:                # T-144 (owner-approved 2026-10-13, I-024 part 5): an invented filter (evolver/features.py)
+    tier: decide                        # is better than the current best only on a paired gain >= 1.5 se (the design's §5:
+    steps:                              # more freedom, a stricter bar); the rest as decide.climb_better
+      - {method: climb_score, z: {value: 1.5, min: 1.5, max: 2.5}, year_share: {value: 0.60, min: 0.60, max: 0.80},
+         cost_multiple: {value: 1.0, min: 1.0, max: 3.0}, n: {value: 100, min: 100, max: 1000}}
   decide.climb_better_total:            # the way back (control/evolution.yaml objective: total): the biggest total R (owner, 2026-10-11)
     tier: decide
     steps:

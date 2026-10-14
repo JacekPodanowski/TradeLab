@@ -11,6 +11,7 @@ import yaml
 from tradelab import evolver
 from tradelab.backtest.engine import COSTS_V
 from tradelab.evidence import Ledger, Sample, gate
+from tradelab.evolver import features as F
 from tradelab.evolver import variants as V
 from tradelab.evolver.climb import Climber, hints, merge
 from tradelab.evolver.report import evolutions_md
@@ -18,7 +19,7 @@ from tradelab.evolver.store import Store
 from tradelab.research.backfill import holdout_start
 from tradelab.strategy.validate import validate_file
 
-from .test_evolver import FAM, NOW, events, fake, repo
+from .test_evolver import FAM, NOW, Fake, events, fake, repo
 
 UTC = timezone.utc
 
@@ -430,3 +431,80 @@ def test_the_null_climb_widens_like_the_real_one(tmp_path):
     late = Climber(root, data, now=NOW)
     late.widen_on = False                                             # climb.widen: false, the way back
     assert not [c for c in late.moves(doc, False, real) if c["path"] in V.MARKET]
+
+
+# ---------------- invented filters (T-144) ----------------
+class FakeInv(Fake):
+    """The fake market plus a feature the file never names: each trade's `vol` (0..2, from the trade alone); a trade
+    under 0.4 loses 1.5R more. A features run (context=True) returns each trade's values; an invented filter on
+    `vol` that is switched on keeps only the trades its cut keeps (the other invented filters change nothing)."""
+
+    def __call__(self, doc, symbol, tf, start, end, cache=None, context=False, noise=None):
+        import random
+        import re
+        import zlib
+        out = super().__call__(doc, symbol, tf, start, end, cache)
+        on = V.filters_on(doc)
+        cuts = [(m.group(1), float(m.group(2))) for f in (doc.get("evolution") or {}).get("optional_filters") or []
+                if f["name"] in on and f["name"].startswith("inv_vol")
+                for m in [re.search(r"(>=|<=) (-?[\d.]+)$", f["when"])] if m]
+        rows, ctx = [], []
+        for t in out["trade_log"]:
+            vol = random.Random(zlib.crc32(f"{symbol}{tf}{t[0]}".encode())).uniform(0, 2)
+            if not all(vol >= c if op == ">=" else vol <= c for op, c in cuts):
+                continue
+            t = list(t)
+            t[3] = round(t[3] - (1.5 if vol < 0.4 else 0.0), 4)
+            rows.append(t)
+            ctx.append({"inv_vol": round(vol, 4), "inv_hour": float(t[0][11:13])})
+        out.update(trades=len(rows), trade_log=rows, **({"trade_context": ctx} if context else {}))
+        return out
+
+
+def invent_on(root):
+    p = root / "control" / "evolution.yaml"
+    cfg = yaml.safe_load(p.read_text(encoding="utf-8"))
+    cfg["climb"]["invent"] = ["filters"]
+    p.write_text(yaml.safe_dump(cfg, sort_keys=False), encoding="utf-8")
+
+
+def test_a_planted_feature_is_invented_as_a_filter_and_becomes_a_valid_version(tmp_path):
+    root, data = repo(tmp_path), tmp_path / "data"
+    invent_on(root)
+    cells(root, data)
+    drive(root, data, FakeInv(shift={"EURUSD@M5": 0.3, "EURUSD@M15": 0.3}))
+    chain = Store(data).chains(FAM)[-1]
+    first = chain["rounds"][0]
+    assert first["invented"]["cuts"] > 3 and first["invented"]["tried"][0].startswith("vol >= ")
+    assert chain["outcome"] == "new", chain["why"]
+    doc = yaml.safe_load((root / "strategies" / FAM / "v2.tsf.yaml").read_text(encoding="utf-8"))
+    inv = [c for c in doc["meta"]["lineage"]["changes"] if c.get("invented")]
+    assert [c["invented"]["feature"] for c in inv] == ["vol"] and inv[0]["path"].endswith("inv_vol_min")
+    assert 0.3 <= inv[0]["invented"]["cut"] <= 0.5
+    assert doc["meta"]["lineage"]["evidence"]["invented"][0].startswith("+inv_vol_min [invented: vol >= ")
+    assert any(f["name"] == "inv_vol_min" for f in doc["filters"]) and doc["indicators"]["inv_atr100"]
+    assert validate_file(root / "strategies" / FAM / "v2.tsf.yaml", root=root).ok
+    # the stricter bar: every invented filter taken passed 1.5 se, and every cut made is a ledger trial
+    reg = [r for r in Store(data).registry(FAM) if r["role"] == "climb" and (r.get("step") or {}).get("invented")]
+    assert reg and all(r["z"] >= 1.5 for r in reg if r["ok"])
+    trials = [t for t in Ledger(data).pool(f"evolver:{FAM}") if t.get("role") == "invented"]
+    assert len(trials) == sum((r.get("invented") or {}).get("cuts", 0) for r in chain["rounds"])
+    assert sum(1 for r in chain["rounds"] if r.get("invented")) <= 10
+    assert "invented" in evolutions_md(data, now=NOW)
+
+
+def test_invention_is_off_by_setting_and_never_in_a_half_step_retry(tmp_path):
+    root, data = repo(tmp_path), tmp_path / "data"
+    cells(root, data)
+    drive(root, data, FakeInv())                                    # climb.invent: [] (test_evolver's repo)
+    chain = Store(data).chains(FAM)[-1]
+    assert not any(r.get("invented") for r in chain["rounds"])
+    invent_on(root)
+    ev = Climber(root, data, now=NOW)
+    s = {"half": True, "variants": {"P": {"changes": []}}, "best": "P", "path": f"strategies/{FAM}/v1.tsf.yaml"}
+    assert ev.invent == {"filters"} and not ev.inventing(s) and ev.inventing({**s, "half": False})
+    two = [F.change({"feature": f, "op": ">=", "cut": 0.5, "side": None}) for f in ("vol", "trend")]
+    assert not ev.inventing({**s, "half": False, "variants": {"P": {"changes": two}}})     # 2 a chain at most
+    # a null chain's features run measures on its own shuffled path
+    null = {"noise": {"seed": 3}, "variants": {"R1F": {"features": True}, "R1V1": {}}}
+    assert ev.unit_kw(null, "R1F") == {"noise": {"seed": 3}, "context": True} and ev.unit_kw(null, "R1V1") == {"noise": {"seed": 3}}

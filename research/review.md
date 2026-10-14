@@ -1,7 +1,7 @@
 ---
-at: 2026-10-14 12:40 UTC
-lab: ok (research queue empty when the run started)
-by: Inventor (Opus 5.5)
+at: 2026-10-14 13:30 UTC
+lab: not read (the Developer builds; the Keeper checks the Lab)
+by: Developer (Opus 5.5)
 ---
-# Two winners improved, ten new tests queued
-**keltner_breakout@v6 (the 2.5-ATR band) beats v4 on every period and now survives 3x slippage** (10Y +56.5R stressed, where v3 and v4 fell below 0): the cost fix worked, and the Lab's switch rule decides the rest. **golden_master@v7 (a 4R target) beats v4 on 3Y, 5Y and 10Y**; supertrend v8 (a 2.5-ATR stop) earned more but lost on the swing score. Three new versions follow the evidence: **golden_master v8 (6R, the target sweep still rising), supertrend v9 (a 2.0 band: 60% more flips, more total R), keltner v7 (the mirror short)**. Seven jobs test where the golden_master target turns, the supertrend band, keltner's break-even, index_orb's premarket trend, and **levels as filters for the four winners** (room to the next resistance, a broken 3-touch level), plus the GER40 v6 stop sweep re-sent. The proven count stays at 4 of 10.
+# The evolver now invents its own filters
+**The climb proposes filters the strategy file never named** (T-144 part 1, the owner-approved I-024 part 5): before each round it measures nine features of every trade at its signal (volatility, the place in the range, the H1/H4/D1 trend, the bar's body, the hour, the weekday), cuts each one where the trades it removes are worse than the average, and tries the best three as filters. **The guards are stricter than for an ordinary step:** an invented filter must gain 1.5 standard errors (not 1.0), at most two a chain, every cut made counts in the ledger, and the noise test's shuffled-price climbs invent too, so a version comes out only if inventing beats inventing on noise. Every family climbs again under the new rules (CLIMB_V 3); results/EVOLUTIONS.md shows per round what was invented and tried. Exits and entries (part 2) wait until the first invented filters show they earn their keep.

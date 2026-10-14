@@ -54,6 +54,7 @@ def evolved(root: Path, s: dict, vid: str, version, now: datetime, origin: str =
             "check": {"base": _nums((s.get("checks") or {}).get("P")), "new": _nums((s.get("checks") or {}).get(vid))},
             **({"noise": {k: s["noise_test"].get(k) for k in ("gain", "k", "paths", "p", "alpha")}}
                if s.get("noise_test") else {}),                  # T-82: the noise test it passed
+            **({"invented": inv} if (inv := [V.label([c]) for c in v["changes"] if c.get("invented")]) else {}),
         },
     }
     return doc

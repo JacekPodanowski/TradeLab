@@ -13,7 +13,12 @@ best version, on train, and check the steps once on the years it never saw.
              optional filter switched on or off, and the widenings (`market`, T-121, `climb.widen`): each symbol
              group of config/symbol_groups.yaml not yet traded added whole (its symbols active, with bars over the
              whole train window), each neighbour timeframe added (variants.py); a widening also needs its added
-             tracks' own train total > 0, so a group can't ride on the old symbols. Better = decide.climb_better against the current best,
+             tracks' own train total > 0, so a group can't ride on the old symbols; and the invented filters
+             (T-144, `climb.invent: [filters]`, under `objective: score`; evolver/features.py): before a round (not a
+             half-step retry) the current best runs once more on train recording each trade's features (the round's
+             features run), the proposer cuts them, and its best 3 cuts are tried as optional filters; every cut it
+             made is a ledger trial; an invented filter must pass decide.climb_invented (a paired gain >= 1.5 se, not
+             1.0), at most 2 a chain, one a feature. Better = decide.climb_better against the current best,
              by the swing score (T-120, `objective: score` in control/evolution.yaml; evolver/score.py): the paired
              gain at equal swing (both daily series scaled to a daily sd of 1) >= 1 standard error, better or equal in
              >= 60% of the train years, >= 100 trades, total > 0, R a trade after costs >= its round trip (`cost_r`);
@@ -33,7 +38,9 @@ best version, on train, and check the steps once on the years it never saw.
              base's train trades: the pick's for the real chain, the last evolution's (0 if none) for a null. p =
              (1 + nulls at least as good) / (paths + 1) <= alpha (decide.climb_noise: 100 paths, 0.02, the owner's);
              it stops at the first null that makes the bar unreachable. Under `objective: score` the gain is the
-             score's (the evolution's train score - the base's), for the chain and its nulls alike. Fails: no version, outcome `noise`. A null
+             score's (the evolution's train score - the base's), for the chain and its nulls alike. The null chains invent
+             filters exactly as the real one (their own features runs on their own path), so inventing only pays
+             if it beats inventing on noise. Fails: no version, outcome `noise`. A null
              chain records nothing (no ledger trial, registry row, event or file) and its runs are deleted after it.
              `climb.noise_retest: [C-nnnn]` runs the test once for a chain that already made its version (its
              answer is a NOISE event, shown under the chain in results/EVOLUTIONS.md; nothing is changed).
@@ -60,15 +67,17 @@ from ..research.backfill import HOLDOUT_MONTHS, PERIODS, add_months, month_start
 from ..strategy import params as P
 from ..strategy.spec import SpecError
 from ..symbols import active_symbols, is_active
+from . import features as F
 from . import score as SC
 from . import variants as V
 from .noise import BLOCK_DAYS
 from .search import Evolver, _yaml
 from .stats import difference, plateau
 
-CLIMB_V = 2                     # the climb's rules: a new value climbs every family again
+CLIMB_V = 3                     # the climb's rules: a new value climbs every family again (3: invented filters, T-144)
 ORDER = ("stop", "target", "exit", "filter", "market", "entry", "time")
 HISTORY_MONTHS, CHECK_MONTHS, MAX_EVOLUTIONS, MIN_TRADES = 120, 36, 10, 100
+MAX_INVENTED_FILTERS = 2        # a chain's invented filters (the design's §5 guards)
 
 
 def summ(trades: list[tuple[str, float]]) -> dict:
@@ -114,10 +123,10 @@ def hints(rows: list[dict]) -> dict:
     return out
 
 
-def moves(doc: dict, half: bool = False, widen: list[dict] = ()) -> list[dict]:
+def moves(doc: dict, half: bool = False, widen: list[dict] = (), invented: list[dict] = ()) -> list[dict]:
     """Every single step from `doc`: each tune param one step down and up (half the step: the retry), each
-    optional filter switched on or off and each widening in `widen` (variants.widenings; neither in a half-step
-    retry: it would be the same test again)."""
+    optional filter switched on or off, each widening in `widen` (variants.widenings) and each invented filter in
+    `invented` (features.change; none of these in a half-step retry: it would be the same test again)."""
     params = doc.get("params") or {}
     roles = P.roles(doc)
     out = []
@@ -137,6 +146,7 @@ def moves(doc: dict, half: bool = False, widen: list[dict] = ()) -> list[dict]:
                 out.append(("filter", {"path": V.FILTER + f["name"], "from": was,
                                        "to": "off" if was == "on" else "on"}))
         out += [("market", c) for c in widen]
+        out += [("filter", c) for c in invented]
     rank = {r: i for i, r in enumerate(ORDER)}
     return [c for _, c in sorted(out, key=lambda x: rank.get(x[0], len(ORDER)))]
 
@@ -154,6 +164,9 @@ class Climber(Evolver):
         self.noise_retest = [str(x) for x in c.get("noise_retest") or []]
         self.widen_on = bool(c.get("widen", True))
         self.objective = "total" if str(self.cfg.get("objective") or "score") == "total" else "score"   # T-120
+        inv = c.get("invent") or []
+        self.invent = {str(x) for x in ([inv] if isinstance(inv, str) else inv)} & {"filters"} \
+            if self.objective == "score" else set()            # T-144: stage 1, the filters (a score rule)
 
     # ---------------- the swing score (T-120) ----------------
     def score(self, s: dict, vid: str, period: str) -> float | None:
@@ -267,15 +280,16 @@ class Climber(Evolver):
                 if not cur or q["family"] != cur.get("family")]
         return out[:n]
 
-    def moves(self, doc: dict, half: bool = False, s: dict | None = None) -> list[dict]:
-        """climb.moves, with the widenings when a chain's train window is known (`s`)."""
+    def moves(self, doc: dict, half: bool = False, s: dict | None = None, invented: list[dict] = ()) -> list[dict]:
+        """climb.moves, with the widenings when a chain's train window is known (`s`) and the round's invented
+        filters."""
         widen = []
         if s is not None and not half and self.widen_on:
             a, b = (datetime.fromisoformat(x).timestamp() for x in s["window"]["train"])
             act = active_symbols(self.root)
             widen = V.widenings(doc, V.symbol_groups(self.root),
                                 lambda sym: is_active(sym, act) and V.covers(self.coverage(sym), a, b))
-        return moves(doc, half, widen)
+        return moves(doc, half, widen, invented)
 
     def coverage(self, symbol: str) -> list[list[float]]:
         """The symbol's M1 bar coverage (coverage.json of the bar cache: the backtest's own cache, else the one
@@ -338,19 +352,57 @@ class Climber(Evolver):
         return self._round(st, s)
 
     def _round(self, st: dict, s: dict) -> str:
-        best = s["variants"][s["best"]]
-        doc = self.doc_of(s, s["best"])
         s["round"] += 1
         r = s["round"]
+        s["rounds"].append({"round": r, "k": s["k"] + 1, "half": s["half"], "from": s["best"],
+                            "before": self.summ(s, s["best"], "train"),
+                            "hints": hints(self.rows(s, s["best"], "train"))})
+        if self.inventing(s):                                   # T-144: first the features run of the current best
+            fid = f"R{r}F"
+            s["variants"][fid] = {"changes": [dict(c) for c in s["variants"][s["best"]]["changes"]],
+                                  "role": "features", "features": True, "round": r}
+            self._queue(s, fid, "train")
+            s["stage"] = "features"
+            return f"evolver: {s['id']} {s['parent']} round {r}: measuring the features of e{s['k']} for invented filters"
+        return self._variants(st, s, [])
+
+    def inventing(self, s: dict) -> bool:
+        """Invented filters this round: switched on, not a half-step retry, under the chain's limit, a feature left."""
+        if "filters" not in self.invent or s["half"]:
+            return False
+        ch = s["variants"][s["best"]]["changes"]
+        if sum(1 for c in ch if c.get("invented") and c["to"] == "on") >= MAX_INVENTED_FILTERS:
+            return False
+        return bool(set(F.FEATURES) - F.taken(self.doc_of(s, s["best"])))
+
+    def _after_features(self, st: dict, s: dict) -> str:
+        """The proposer on the features run's trades: its best cuts become this round's invented filters; every
+        cut it made is a ledger trial (a null chain records nothing)."""
+        r = s["round"]
+        fid = f"R{r}F"
+        rows = self.rows(s, fid, "train")
+        win = self.window_of(s, "train")
+        days = SC.weekdays(*win) if win else sorted({SC.day_of(t["exit"]) for t in rows})
+        pick, cuts = F.propose(rows, days, skip=F.taken(self.doc_of(s, s["best"])))
+        s["rounds"][-1]["invented"] = {"measured": sum(1 for t in rows if t.get("ctx") is not None),
+                                       "cuts": len(cuts), "tried": [F.label(x) for x in pick]}
+        if not s.get("noise"):
+            for c in cuts:                                      # every cut made counts, not only the ones tried
+                self.ledger.trial(f"evolver:{s['family']}", f"{s['id']}:{fid}:{F.name_of(c)}@{c['cut']:g}", c["p"],
+                                  discovery=False, n=c["kept"], effect_r=c["d"], role="invented")
+        return self._variants(st, s, [F.change(x) for x in pick])
+
+    def _variants(self, st: dict, s: dict, invented: list[dict]) -> str:
+        best = s["variants"][s["best"]]
+        doc = self.doc_of(s, s["best"])
+        r = s["round"]
         made = []
-        for i, c in enumerate(self.moves(doc, s["half"], s), 1):
+        for i, c in enumerate(self.moves(doc, s["half"], s, invented), 1):
             vid = f"R{r}V{i}"
             s["variants"][vid] = {"changes": merge(best["changes"], c), "role": "variant", "step": c, "round": r}
             self._queue(s, vid, "train")
             made.append(vid)
-        s["rounds"].append({"round": r, "k": s["k"] + 1, "half": s["half"], "from": s["best"], "tried": len(made),
-                            "before": self.summ(s, s["best"], "train"),
-                            "hints": hints(self.rows(s, s["best"], "train"))})
+        s["rounds"][-1]["tried"] = len(made)
         if not made:
             return self._to_check(st, s, "nothing left to change")
         s["stage"] = "variants"
@@ -368,6 +420,8 @@ class Climber(Evolver):
         mine, old = self.trades(s, vid, period), self.trades(s, base, period)
         if gate_name == "decide.climb_better" and self.objective == "total":
             gate_name = "decide.climb_better_total"             # the way back (control/evolution.yaml objective)
+        elif gate_name == "decide.climb_better" and (v.get("step") or {}).get("invented"):
+            gate_name = "decide.climb_invented"                 # T-144: more freedom, a stricter bar (1.5 se)
         ver = self.g(gate_name).test(Sample.trades(mine, base=Sample.trades(old)), family=s["family"],
                                      subject=f"{s['id']}:{vid}", record=False, objective=self.objective,
                                      window=self.window_of(s, period), cost_r=self.cost_r(s, vid, period))

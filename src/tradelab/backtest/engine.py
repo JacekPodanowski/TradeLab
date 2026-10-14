@@ -25,6 +25,9 @@ way, on bid bars from the fill): `mfe_r` / `mae_r` = the best and the worst move
 the exit bar only the minutes up to the exit); `post_r` = the best move in the trade's direction after the exit,
 from the exit price, for as long again as the trade was held (at least a minute): after a stop, did price come
 back; after a target, how much further it ran. A cell measured before them has none (its rows are shorter).
+With `context=True` (T-144, the climb's invented filters: evolver/features.py) every trade also keeps the values of
+the file's `learn.context` at its signal bar, the engine's own numbers (`trade_context`, one dict a trade, in the
+order of `trade_log`; None where a value was unknown); off, nothing changes.
 
 The state keeps only the last N bars per timeframe (N from the warm-up plan) plus the bars not processed
 yet: a main bar is processed once the month's M1 covers it, so a D1 bar opening on a month's last evening
@@ -101,7 +104,7 @@ class BackfillEngine:
 
     # ---------------- the protocol ----------------
     def start(self, strategy_path: Path, symbol: str, tf: str, start: datetime, end: datetime,
-              warmup: dict[str, list]) -> dict:
+              warmup: dict[str, list], context: bool = False) -> dict:
         from ..research.backfill import warmup_plan
         doc = load(strategy_path)
         track = self._track(str(strategy_path), symbol, tf, doc)          # compiles: a bad file fails the cell now
@@ -119,7 +122,8 @@ class BackfillEngine:
                 "keep": keep, "bars": bars, "seen": len(bars[tf]), "m1": [], "done": start.timestamp(), "last": None,
                 "positions": [], "pending": [], "shadows": [], "post": [], "today": [None, 0], "trades": [],
                 "counts": {"skipped": {}, "exits": {}, "both_in_bar": 0, "stop_first": 0, "not_evaluated_bars": 0,
-                           "signals": 0, "swap_r": 0.0}}
+                           "signals": 0, "swap_r": 0.0},
+                **({"context": sorted(track.learn), "trade_ctx": []} if context else {})}
 
     def run_month(self, state: dict, bars: dict[str, list]) -> dict:
         s = state
@@ -237,7 +241,8 @@ class BackfillEngine:
                 "swap_r": round(cnt.get("swap_r", 0.0), 4),
                 "cost_r": round(cnt.get("cost_r", 0.0) / n, 4) if n else None,   # round trip per trade, in R (T-22)
                 "pending_unfilled": sum(1 for q in s["pending"] if q.get("type", "market") != "market"),
-                "trade_fields": TRADE_FIELDS, "trade_log": s["trades"]}
+                "trade_fields": TRADE_FIELDS, "trade_log": s["trades"],
+                **({"trade_context": s["trade_ctx"]} if "trade_ctx" in s else {})}
 
     # ---------------- one bar ----------------
     def _at_open(self, s: dict, bar, c: Costs) -> None:
@@ -262,7 +267,8 @@ class BackfillEngine:
     def _open(self, s: dict, q: dict, fill: float, t: float) -> dict:
         p = {"side": q["side"], "fill": fill, "risk": abs(fill - q["sl"]), "sl": q["sl"], "tp": q["tp"],
              "initial_sl": q["sl"], "initial_tp": q["tp"], "open_t": t, "signal_t": q["t"], "open_g": q["g"],
-             "be_done": False, "sl_reason": "SL", "closing": None, "sb": None, "nm": None}
+             "be_done": False, "sl_reason": "SL", "closing": None, "sb": None, "nm": None,
+             **({"ctx": q.get("ctx") or {}} if "trade_ctx" in s else {})}
         s["positions"].append(p)
         day, n = s["today"]
         s["today"] = [q["day"], n + 1 if day == q["day"] else 1]
@@ -379,6 +385,8 @@ class BackfillEngine:
                         p["closing"] = "REVERSE"
             q = {"side": sig.side, "sl": float(sig.sl), "tp": None if sig.tp is None else float(sig.tp),
                  "t": float(sig.time), "g": g, "day": day}
+            if "trade_ctx" in s:                                    # the learn.context values at the signal bar
+                q["ctx"] = {k: (sig.context or {}).get(k) for k in s["context"]}
             spec = (s.get("orders") or {}).get(sig.side)
             if spec:                                                # a stop or limit entry at its price
                 price = self._price(s, track, sig.side, j)
@@ -408,6 +416,8 @@ class BackfillEngine:
         if p["nm"] is None and reason in STRATEGY_EXITS:
             p["nm"] = r                                             # the strategy's own exit: no_manage leaves too
         s["trades"].append([_iso(p["open_t"]), _iso(t), p["side"], r, reason, p["sb"], p["nm"], mfe, mae, None])
+        if "trade_ctx" in s:
+            s["trade_ctx"].append(p.get("ctx") or {})
         if after is not None and risk > 0:                          # how far price goes after the exit (post_r)
             s.setdefault("post", []).append({"k": len(s["trades"]) - 1, "sign": sg, "ref": price, "risk": risk,
                                              "from": after, "until": t + max(t - p["open_t"], 60.0), "best": None})

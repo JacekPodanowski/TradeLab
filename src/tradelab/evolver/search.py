@@ -8,6 +8,9 @@ their results (data/evolver/runs/, by the variant's document, track, dates and c
 never runs a backtest twice). The base version's trades come from its backfill cell when that cell's continuous run
 splits exactly like a separate run (`segment`). A search with `noise` (a null chain of the climb's noise test, T-82)
 runs every backtest on that shuffled price path: its results are keyed by the path too and never come from a cell.
+A variant with `features` (the climb's features run, T-144) is the current best recording every invented-filter
+feature at each signal (evolver/features.py `with_context`, the backtest's `context=True`): its kept run carries each
+trade's values and side (`context`, in the order of `trades`).
 
 Two ways to run it: in the Lab, the research scheduler's evolver lane (research/planners.py) hands each backtest
 unit of the current stage to a core as its own task (`units`, then `unit_done` with its result) and takes the
@@ -229,6 +232,10 @@ class Evolver:
         """The backtest's extra arguments for this search: a null chain's shuffled price path (climb.py, T-82)."""
         return {"noise": s["noise"]} if s.get("noise") else {}
 
+    def unit_kw(self, s: dict, vid: str) -> dict:
+        """backtest_kw, plus `context` for a features run (T-144: each trade's feature values)."""
+        return {**self.backtest_kw(s), **({"context": True} if s["variants"][vid].get("features") else {})}
+
     def _runner(self, n_jobs: int):
         """(fn, cache) for pool.run: in a pool the children open their own cache (fn None = the real backtest)."""
         real = self._backtest is None or getattr(self._backtest, "__module__", "") == "tradelab.backtest.run"
@@ -251,7 +258,10 @@ class Evolver:
         backfill's cell when it splits exactly (`segment`)."""
         a, b = self.period(s, period)
         doc = V.apply(self.parent_doc(s), V.run_changes(s["variants"][vid]["changes"]))   # a drop: kept tracks as before
-        kw = self.backtest_kw(s)
+        if s["variants"][vid].get("features"):                  # the features run: every feature recorded (T-144)
+            from .features import with_context
+            doc = with_context(doc)
+        kw = self.unit_kw(s, vid)
         key = V.fingerprint([doc, sym, tf, a, b, COSTS_V] + ([kw] if kw else []))   # a new cost model never reuses old results
         res = self.store.run(key)
         if res is None and vid == "P" and not kw:
@@ -264,6 +274,11 @@ class Evolver:
     def _keep(self, key: str, out: dict) -> dict:
         res = {"trades": rows(out), "n": out.get("trades"), "data_warning": out.get("data_warning"),
                "cost_r": out.get("cost_r")}                     # the score rule's cost guard (T-120)
+        if out.get("trade_context") is not None:                # a features run (T-144): values and side a trade
+            f = out.get("trade_fields") or ["open", "exit", "side", "r"]
+            i = f.index("side") if "side" in f else None
+            res["context"] = [{**(c or {}), "side": None if i is None else t[i]}
+                              for t, c in zip(out.get("trade_log") or [], out["trade_context"])]
         self.store.keep_run(key, res)
         return res
 
@@ -273,7 +288,7 @@ class Evolver:
         if res is None:
             t = time.time()
             out = self.run_backtest(doc, sym, tf, datetime.fromisoformat(a), datetime.fromisoformat(b),
-                                    **self.backtest_kw(s))
+                                    **self.unit_kw(s, vid))
             s["cpu_s"] = s.get("cpu_s", 0.0) + time.time() - t
             self._keep(key, out)
         s["results"][f"{vid}|{sym}|{tf}|{period}"] = key
@@ -311,12 +326,19 @@ class Evolver:
         return sorted(out)
 
     def rows(self, s: dict, vid: str, period: str) -> list[dict]:
-        """A variant's trades over a period as {exit, r, open, exit_reason, mfe_r, mae_r, post_r} (None = unknown)."""
+        """A variant's trades over a period as {exit, r, open, exit_reason, mfe_r, mae_r, post_r} (None = unknown),
+        a features run's with `side` and `ctx` (the feature values) too."""
         out = []
         for sym, tf in self.vtracks(s, vid):
             key = s["results"].get(f"{vid}|{sym}|{tf}|{period}")
             res = self.store.run(key) if key else None
-            out += [dict(zip(KEPT, list(t) + [None] * (len(KEPT) - len(t)))) for t in (res or {}).get("trades") or []]
+            got = [dict(zip(KEPT, list(t) + [None] * (len(KEPT) - len(t)))) for t in (res or {}).get("trades") or []]
+            ctx = (res or {}).get("context")
+            if ctx is not None and len(ctx) == len(got):
+                for row, c in zip(got, ctx):
+                    row["side"] = c.get("side")
+                    row["ctx"] = {k: v for k, v in c.items() if k != "side"}
+            out += got
         return sorted(out, key=lambda x: x["exit"])
 
     # ---------------- the stages ----------------
@@ -344,7 +366,8 @@ class Evolver:
                 continue
             if res is None:
                 prepared.append((item, key, len(jobs), None))
-                jobs.append((doc, sym, tf, a, b) + ((self.backtest_kw(s),) if s.get("noise") else ()))
+                kw = self.unit_kw(s, vid)
+                jobs.append((doc, sym, tf, a, b) + ((kw,) if kw else ()))
             else:
                 prepared.append((item, key, None, ("known", res, 0.0)))
         fn, cache = self._runner(len(jobs))
@@ -397,8 +420,8 @@ class Evolver:
                 if ended:
                     return [], ended
                 continue
-            out.append({"item": item, "key": key,
-                        "unit": (doc, sym, tf, a, b) + ((self.backtest_kw(s),) if s.get("noise") else ())})
+            kw = self.unit_kw(s, vid)
+            out.append({"item": item, "key": key, "unit": (doc, sym, tf, a, b) + ((kw,) if kw else ())})
         return out, None
 
     def unit_done(self, st: dict, item: list, key: str | None, got: tuple) -> str | None:
