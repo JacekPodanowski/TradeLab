@@ -1,0 +1,109 @@
+tsf: '1.2'
+meta:
+  id: golden_master
+  version: 8
+  name: Golden Master, 6R target, break-even at 1.5R
+  author: inventor
+  created: '2026-10-14'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD H1. Long only. v4 (MACD crossing up below zero in an EMA 200 uptrend, stop the
+    4-bar low, break-even at 1.5R) and the 4R target of v7, then one change: a 6R target.'
+  tags:
+  - trend
+  - pullback
+  - momentum
+  - invented
+  lineage:
+    parent: golden_master@v7
+    origin: lab
+    changes:
+    - path: params.rr
+      from: 4.0
+      to: 6.0
+    evidence:
+      why: 'v7 (4R) beat v4 on every period (swing score 2.67 / 2.47 / 1.17 vs 2.42 / 2.01 / 0.80) and its target sweep
+        (results/jobs/golden-master-v4-target-high.md) still rises at the top: 10Y +26.7R at 3R, +44.4 at 4, +47.5 at 5, +58.7
+        at 6; 5Y +50.8 / +73.2 / +72.0 / +77.4, on the same ~430 trades. The pullback entries in gold''s uptrend catch the
+        start of legs that run far; with the break-even at 1.5R a farther target costs only the trades that turn between 4R
+        and 6R. Proves: swing score above v7 on 3Y and 5Y with a 10Y paired gain; kills: lower score (the 6R gain is the
+        few biggest legs: luck). The tune now reaches 12R for the next sweep.'
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - H1
+  context_timeframes:
+  - H4
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 72h
+params:
+  ema_len: 200
+  stop_bars: 4
+  rr: 6.0
+  be_at_r: 1.5
+indicators:
+  ema200:
+    fn: ema
+    length: $ema_len
+  macd:
+    fn: macd
+    fast: 12
+    slow: 26
+    signal: 9
+  sllow:
+    fn: lowest
+    length: $stop_bars
+filters: []
+open:
+  long:
+    trigger: close > ema200 and cross_above(macd.line, macd.signal) and macd.line < 0 and macd.hist > macd.hist[1]
+    order:
+      type: market
+  max_per_day: 5
+  one_position: true
+close:
+  stop_loss:
+    price: sllow
+  take_profit:
+    r: $rr
+  break_even:
+    at_r: $be_at_r
+evolution:
+  tune:
+    ema_len:
+      role: filter
+      min: 150
+      max: 250
+      step: 25
+    stop_bars:
+      role: stop
+      choices:
+      - 3
+      - 4
+      - 5
+      - 6
+    rr:
+      role: target
+      min: 2.0
+      max: 12.0
+      step: 0.5
+    be_at_r:
+      role: exit
+      min: 1.0
+      max: 2.0
+      step: 0.25
+risk:
+  size: default

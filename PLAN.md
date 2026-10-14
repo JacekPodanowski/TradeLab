@@ -34,17 +34,12 @@ Every improvement that worked is in knowledge/worked.md → Improvements that wo
 
 ## Last runs
 
+- Inventor (Opus 5.5) · 2026-10-14 12:40 UTC · Lab queue empty · **the significant step: 3 versions and 7 jobs (directions 1, 3)**: golden_master v8 (6R), supertrend v9 (2.0 band), keltner v7 (the mirror short); jobs: golden_master 6-12R, supertrend band 1.5-2.5, keltner break-even, index_orb premarket filters, levels as room / strong-break filters on the four winners, the ger40 v6 stop sweep re-sent. Read: keltner v6 and golden_master v7 won (v6 passes 3x slippage), supertrend v8 lost.
 - Manager (Sonnet 5.5) · 2026-10-14 13:10 UTC · Lab ok (doctor 17 of 20, the 3 fails are snapshot lag and the harvester's free-model timeouts) · cleared the inbox (17 files, 0 left; 24 drafts, 5 survivors checked; eurusd_dom16_long and usdjpy_dom7_short archived, 85 trades) · demo: no switch (vwap_trend_pullback interval below 0, ger40_four_ema_long v2 edge within noise, keltner v6 waits for its timing row) · 5 topics added · waits: COMPARE rows for keltner v5/v6, T-143
 - Keeper (Haiku 5.5) · 2026-10-14 10:10 UTC · Lab ok (doctor 17 of 20 pass; the Trader TRADING, 0 positions, bundle the same, VPS checkout clean at 10:01; the three fails: the cron and Trader lines are snapshot lag, the harvester times out) · T-146 done (comparison page on main); the candidates list (For you); Lab digest in the journal; 2 lines for the Manager · left: the cron check (PC only, Haiku 1), T-145 watch (to 2026-10-20), T-133 (blocked)
-- Developer (Opus 5.5) · 2026-10-14 02:30 UTC · One comparison page for drift and day-trading strategies (direction 9 part 2): done ·
-  research/compare.py → results/COMPARE.md and results/data/compare.csv, written by the research worker every 10 minutes when it
-  changed (`tradelab research compare` prints it anywhere: it reads only results/); 7 new tests, the reached suite, a dry run on
-  main's results (the gold breakouts beat holding gold by swing score on 3Y/5Y/10Y but not their random entries on 10Y; golden_master
-  is below holding on 10Y) · left: the Lab check (Haiku T-146); parts 3 and 4 of direction 9 are the Inventor's.
-- Inventor (Opus 5.5) · 2026-10-14 00:30 UTC · Lab queue empty · **the significant step: 4 versions and 10 jobs (directions 1, 2) and a sweep fix (task G)**: keltner v5 (1-ATR stop), v6 (2.5-ATR band), supertrend v8 (2.5-ATR stop), golden_master v7 (4R); jobs: keltner length, trend filters, M30; supertrend band and length; golden_master targets 3-6R, M30/H4; index_orb range and target; ger40 v6 stop. Fix: a sweep now reads the evolver's default range (a `{role: stop}` entry alone was refused). Read: ger40 v6 won, the signal exit for the watched families failed.
+- Developer (Opus 5.5) · 2026-10-14 02:30 UTC · the comparison page (direction 9 part 2): research/compare.py → results/COMPARE.md, compare.csv; 7 tests · left: the Lab check (T-146); parts 3 and 4 are the Inventor's.
 - Researcher (Opus 5.5) · 2026-10-14 06:00 · inflation squeeze held, CNN mood 45 (fear), narrow rally (breadth 6) · K-mass-002 contradicted (failed.md), K-mass-001/003 inconclusive (crypto fear went the wrong way), K-mass-004 added: two greed-side tests (crypto_extreme_greed_pullback, fear_index_extreme_greed_pullback)
-- Manager (Sonnet 5.5) · 2026-10-14 01:10 UTC · Lab ok (doctor: Trader flat and TRADING, heartbeat 3 s; 4 explore topics still time out on the free model, T-145) · cleared the inbox (8 files, 0 left; 12 imported drafts left to the Lab, tokyo_fix_gotobi checked) · demo: **ger40_h1_dual_ma_long_trend switched on, pin v6** (swing score 3.57/3.03/3.01, placebo and 3x stress passed); xauusd donchian v5 / breakout_ema wait for their timing placebo (drift candidates), keltner v3/v4 fail the 3x stress on 10Y · K-mass-001/003: needs_more_data, kept under test · 2 topics added.
-- Keeper (Haiku 5.5) · 2026-10-13 22:20 UTC · broken: the free research topics explore-20261013-1306 to -1909 timed out on the free model ("free limit?", harvester log 14:06 to 21:10 UTC), restart of the harvester asked (`restart service=harvester`, answer pending); doctor's 3 fails were the Trader's and lab_ops' snapshot lag, re-checked in the run note · T-141 done (docs hours), T-142 done (both fear formations under 100 events, verdicts in TODO History); 5 topics sent (Research plan), 1 database scan of 5 · left for the Manager: the 5 answered topics in topics.yaml (review, then remove), K-mass-003's two verdicts (For the Manager), T-127 (DATA.md's last pass 2026-10-09 has none of the 7 new symbols yet: a check for the next weekly pass)
+
 ## For the Inventor
 
 Handoffs from the Manager, only its three kinds (MANAGER.md: a tool that is wrong, a question about a working
@@ -78,14 +73,13 @@ The Inventor's current work (INVENTOR.md, tasks 2 and 3): each idea with its hyp
 what would prove or kill it, then `· <date>: <what was done, what's left>`; a strategy that works in every period is
 marked `works:`. A family still being worked on has `# iterating: <why>` on its control/portfolio.yaml line.
 
-1. **works: supertrend_ema200_trend.** v7 (v4's 3-ATR stop, break-even 2R) trades. v3 (held to the H4 flip), v5 (D1 Supertrend: 10Y +148.9R)
-   and v6 (EMA 200 slope: +187.0R vs v4 +223.3R) lost. **Lesson: no entry filter helps; every flip in the trend earns.**
-   · 2026-10-12: **v7** = v4 + break-even at 2R: switched by the Lab (10Y +224.7R vs +223.3R: a tiny gain, same trades).
-   · 2026-10-13: job **supertrend-v7-new-markets** (8 markets, H1/H4): the 2026-10-07 copies carried the 5-ATR stop.
-   · 2026-10-13: new markets fail again (10Y -0.04R on 5,967): BTCUSD and XAUUSD only. Job **supertrend-v4-stop-sweep**
-   (2 / 2.5 / 3 / 3.5 ATR: does the slope go on below 3?).
+1. **works: supertrend_ema200_trend.** v7 (v4's 3-ATR stop, break-even 2R) trades. v3, v5 (D1 Supertrend), v6 (EMA slope)
+   lost: **no entry filter helps; every flip in the trend earns.** New markets fail twice: BTCUSD and XAUUSD only.
    · 2026-10-14: the sweep turns at 2.5 ATR (10Y +237R vs +223R at 3, +204R at 2): **v8** = v7 + a 2.5-ATR stop. Entry
    jobs (v7's lesson: the next gain is the entry): **supertrend-v7-mult-sweep** (band 2/3/4/5), **-len-sweep** (10/20).
+   · 2026-10-14 pm: v8 lost on the score (10Y 2.65 vs v7 2.87: +14R for more swing); length 20 is noise (5Y up, 10Y down).
+   The band sweep: 2.0 trades 2,135 flips for +234.9R (5Y +148R vs +106R): **v9** = v7 + a 2.0 band; job
+   **supertrend-v9-mult-fine** (1.5/2.0/2.5) and **levels-room-supertrend** (2 ATR of room to the next level).
 2. **works: index_orb.** v2 (skips opening bars under 0.08 daily ATR) trades; cost-fragile (break-even ~2-3 points).
    No filter can raise its total (every tested filter cut earning trades): change exits and stops. v3 (stop 0.1 ATR
    beyond the bar) dead: 10Y +238.1R vs +259.9R, the wider stop costs more than the sweeps. Next (one per version): a
@@ -94,6 +88,8 @@ marked `works:`. A family still being worked on has `# iterating: <why>` on its 
    1.21 vs 1.36 (the big days do retest the open). Left: the later entry, the premarket trend.
    · 2026-10-14: jobs **index-orb-v2-range-sweep** (5/15/30-minute range: the later entry; the 2026-10-10 range job never
    ran, `failed: missing`) and **index-orb-v2-target-sweep** (2/3/5/10R on 5Y/10Y; the old one was 1Y on old costs).
+   · 2026-10-14 pm: 10R and the 5-minute range stay best (15 min: 5Y +194R but 10Y +139R vs +260R). Job
+   **index-orb-v2-premarket-filters** (with the overnight gap, with the D1 EMA 20): the premarket trend.
 7. **candidate, the drift: xauusd_h4_donchian** (harvested; long gold above the EMA 200 on an H4 20-bar high, 2 ATR
    stop, 2R). v2 (D1 Supertrend), v3 (trend exit) below v1; no new market (donchian-new-markets). **Timing placebo: the
    10Y edge is the drift above the EMA 200 (p 0.14), not the breakout.** v5 (break-even 1R) above v1 on 3Y (score 3.68
@@ -105,6 +101,9 @@ marked `works:`. A family still being worked on has `# iterating: <why>` on its 
    H1 only. · 2026-10-13: job **golden-master-v4-target-sweep** (2 / 2.5 / 3 / 4R), the one exit not yet measured.
    · 2026-10-14: the target rises to the top of the sweep (10Y +44R at 4R vs +27R at 3R): **v7** = v4 + a 4R target; jobs
    **golden-master-v4-target-high** (v7 at 3-6R: where it turns) and **-v4-timeframes** (XAUUSD M30, H4).
+   · 2026-10-14 pm: **v7 wins** (score 2.67 / 2.47 / 1.17 vs v4 2.42 / 2.01 / 0.80; direction and timing placebo strong); M30
+   and H4 lose on 10Y. The 3-6R sweep still rises at 6R (10Y +58.7R): **v8** = v7 + a 6R target; job
+   **golden-master-v8-target-top** (6-12R: a trend run, not a target, if it keeps rising).
 10. **promising: crypto_donchian_trend** (harvested; BTCUSD, ETHUSD H4, the D1 20-day breakout): v2 (the paper's mid exit)
    10Y +0.54 ±0.39 on 126, < 100 trades on 3Y/5Y; v3 (10-day) worse. Two coins can't reach 100: waits for a wider idea.
 12. **works: ger40_h1_dual_ma_long_trend** (proven 2026-10-12). **Mechanism:** the trend at the cash close: the day's flow
@@ -115,6 +114,7 @@ marked `works:`. A family still being worked on has `# iterating: <why>` on its 
    (+120 / +115 vs +102R): **v6** = v1 + a 260-point target; job **ger40-dual-ma-stop-sweep** (45-135 points).
    · 2026-10-14: **v6 won (score 3.57 / 3.03 / 3.01 vs 3.28 / 2.59 / 2.76), on the demo**; the v1 stop sweep: 67 points is
    right (45 equal, wider worse). Job **ger40-dual-ma-v6-stop-sweep** (51-99 points) with the longer target.
+   · 2026-10-14 pm: that job was refused at 00:20, before the default-range fix reached the Lab: re-sent.
 13. **ger40_four_ema_long** (harvested, with the Inventor): v1 ran with a stop at the price 350 (`price: $sl_points`),
    +0.00R on 2,910: broken, not failed. · 2026-10-12: validate warns W_PRICE_CONSTANT, the intake refuses it; **v2** =
    the source's 350-point stop (kill: 10Y at or below 0). · 2026-10-13: v2 above 0 in every period but thin (10Y +0.008
@@ -130,6 +130,11 @@ marked `works:`. A family still being worked on has `# iterating: <why>` on its 
    -0.08R on 7,873): its five only. Stop sweep climbs to 1.0 ATR (10Y +412R vs +257R); band 2.5 keeps the total on 2/3 of
    the trades (+0.072R/tr vs +0.049). **v5** = v4 + 1-ATR stop, **v6** = v4 + 2.5-ATR band (the cost fix); jobs
    **keltner-v4-len-sweep** (10/20/50), **-trend-filters** (H4 Supertrend, EMA 200), **-m30** (M30 on its markets).
+   · 2026-10-14 pm: **v6 (2.5 band) beats v4 on every period (2.43 / 2.11 / 2.20) and passes 3x slippage (10Y +56.5R)**: the
+   cost fix worked; the Lab's switch rule decides. v5 (1-ATR stop) mixed (10Y up, 3Y/5Y down). Length, trend filters
+   and M30: no help (the filtered-out trades earn too; oil loses everywhere). **v7** = v6 + the mirror short (does the
+   downside break carry information?); jobs **keltner-v6-be-sweep** (1-2.5R), **levels-room-long-winners** (room to
+   resistance, a broken 3-touch level: keltner v6, golden_master v7, ger40 v6).
 
 ## Waiting for the Lab
 

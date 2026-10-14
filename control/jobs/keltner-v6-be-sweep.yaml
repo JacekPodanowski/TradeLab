@@ -1,0 +1,8 @@
+# Inventor, 2026-10-14 (PLAN.md Inventions 14): v6 (2.5-ATR band) passes the 3x slippage test where v3/v4 failed.
+# Its break-even at 1.5R was set on the 2.0 band; the wider band's breakouts are stronger and may run further
+# before they retest. Where should the stop go to entry?
+job: sweep
+question: "Does keltner_breakout@v6 earn more with break-even at 1.0, 1.5, 2.0 or 2.5R?"
+strategies: [keltner_breakout@v6]
+periods: [5Y, 10Y]
+params: {be_at_r: [1.0, 1.5, 2.0, 2.5]}

@@ -1,0 +1,8 @@
+# Inventor, 2026-10-14 (PLAN.md Inventions 9): the 3-6R sweep on v7 still rose at 6R (10Y +58.7R vs +44.4R at 4R).
+# Where does it turn? A gain that keeps rising to 12R would say the legs are trend runs, not targets: then the
+# next version is a trail or the signal exit, not a farther target.
+job: sweep
+question: "Does golden_master@v8 earn more with a 6, 8, 10 or 12R target?"
+strategies: [golden_master@v8]
+periods: [5Y, 10Y]
+params: {rr: [6.0, 8.0, 10.0, 12.0]}

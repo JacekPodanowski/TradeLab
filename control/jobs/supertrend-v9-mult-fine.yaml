@@ -1,0 +1,7 @@
+# Inventor, 2026-10-14 (PLAN.md Inventions 1): v9 narrows the Supertrend band to 2.0 (the v7 band sweep: 10Y +234.9R
+# on 2,135 flips vs +224.7R on 1,312 at 3.0). Is 2.0 the top, or does 1.5 / 2.5 do better on the same trend filter?
+job: sweep
+question: "Does supertrend_ema200_trend@v9 earn more with a Supertrend band of 1.5, 2.0 or 2.5?"
+strategies: [supertrend_ema200_trend@v9]
+periods: [5Y, 10Y]
+params: {st_mult: [1.5, 2.0, 2.5]}

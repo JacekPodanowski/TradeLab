@@ -1,6 +1,7 @@
 # Inventor, 2026-10-14 (PLAN.md Inventions 12): the stop sweep ran on v1 (185-point target: 45 and 67 points equal, wider
 # worse). v6 has a 260-point target and trades on the demo: is 67 still the right stop with the longer target? v6's tune
-# gives the stop a role alone, so the values sit on its default range (sweeps read it since 2026-10-14).
+# gives the stop a role alone, so the values sit on its default range (sweeps read it since 2026-10-14). Re-sent
+# 2026-10-14 12:30 (Inventor): refused at 00:20 before the default-range fix reached the Lab.
 job: sweep
 question: "On GER40 H1, does ger40_h1_dual_ma_long_trend@v6 earn more with a 51, 67, 83 or 99-point stop?"
 strategies: [ger40_h1_dual_ma_long_trend@v6]

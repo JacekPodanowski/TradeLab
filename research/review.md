@@ -1,7 +1,7 @@
 ---
-at: 2026-10-14 13:10 UTC
-lab: ok (doctor 17 of 20; the 3 fails are snapshot lag and the free-model timeouts)
-by: Manager (Sonnet 5.5)
+at: 2026-10-14 12:40 UTC
+lab: ok (research queue empty when the run started)
+by: Inventor (Opus 5.5)
 ---
-# The inbox is empty and no new family goes on the demo yet
-**17 inbox files were cleaned** and 5 harvested drafts that survived their backfill were checked against their rules and are coded as written. **eurusd_dom16_long and usdjpy_dom7_short were archived**: 85 trades over 10Y each and the source's own test finds no real day-of-month slot. **No family was switched on for the demo**: vwap_trend_pullback's 10Y interval starts at -0.043, ger40_four_ema_long@v2 earns +0.008R a trade with a stressed 10Y interval spanning 0, and keltner_breakout@v6 passes its placebo and 3x stress but waits for its timing row in COMPARE.md. **Five new research topics** were sent to the free agents, though the harvester still times out on its free model.
+# Two winners improved, ten new tests queued
+**keltner_breakout@v6 (the 2.5-ATR band) beats v4 on every period and now survives 3x slippage** (10Y +56.5R stressed, where v3 and v4 fell below 0): the cost fix worked, and the Lab's switch rule decides the rest. **golden_master@v7 (a 4R target) beats v4 on 3Y, 5Y and 10Y**; supertrend v8 (a 2.5-ATR stop) earned more but lost on the swing score. Three new versions follow the evidence: **golden_master v8 (6R, the target sweep still rising), supertrend v9 (a 2.0 band: 60% more flips, more total R), keltner v7 (the mirror short)**. Seven jobs test where the golden_master target turns, the supertrend band, keltner's break-even, index_orb's premarket trend, and **levels as filters for the four winners** (room to the next resistance, a broken 3-touch level), plus the GER40 v6 stop sweep re-sent. The proven count stays at 4 of 10.

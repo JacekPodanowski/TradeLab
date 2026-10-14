@@ -1,0 +1,11 @@
+# Inventor, 2026-10-14 (PLAN.md direction 3, the same question as levels-room-long-winners for the two-sided
+# supertrend v7): is a flip better with 2 ATR of room to the next level in its direction?
+job: filter
+question: "Does supertrend_ema200_trend@v7 do better with 2 ATR of room to the next level in the trade's direction?"
+strategies: [supertrend_ema200_trend@v7]
+periods: [5Y, 10Y]
+indicators:
+  lv_f:  {fn: sr_levels, lookback: 300, tol_atr: 0.25}
+  atr_f: {fn: atr, length: 14}
+filters:
+  room_2atr: "(st.dir == 1 and lv_f.resistance - close > 2 * atr_f) or (st.dir == -1 and close - lv_f.support > 2 * atr_f)"

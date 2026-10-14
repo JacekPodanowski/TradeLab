@@ -1,0 +1,126 @@
+tsf: '1.1'
+meta:
+  id: supertrend_ema200_trend
+  version: 9
+  name: Supertrend EMA200 trend v7, a 2.0 Supertrend band
+  author: inventor
+  created: '2026-10-14'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: BTCUSD, XAUUSD. On H1 and H4, go long when the Supertrend (10, 3) flips up while the close
+    is above the EMA 200 (short: the mirror); no target, the trade is held until the Supertrend flips back, with a wide 5-ATR
+    safety stop. Source: "Bitcoin SuperFlip" (TradingView, open source, BTCUSD 1H): its report ran 2011-2026 with 107 trades,
+    PF 2.45 and, unlike almost every other script on the site, a commission of 0.075% and one tick of slippage; the Supertrend
+    length and factor are not stated on the page, so the usual 10 and 3 are used and tuned. Hypothesis: our supertrend_adx
+    failed on short timeframes (-0.06R over 5,185 trades); a slow trend-follower on H1 and H4 trades ~10 times a year, so
+    costs matter little and the few big winners of a trending market (bitcoin, gold) can pay for many small losses. Tested
+    by the backfill. v9: v7 (v4 with break-even at 2R) and one change, a Supertrend band of 2.0 instead of 3.0.
+
+    '
+  tags:
+  - trend
+  - supertrend
+  - ema
+  - btc
+  - gold
+  - h1
+  - h4
+  - tradingview
+  - invented
+  lineage:
+    parent: supertrend_ema200_trend@v7
+    origin: lab
+    changes:
+    - path: params.st_mult
+      from: 3.0
+      to: 2.0
+    evidence:
+      why: 'v7''s lesson (Inventions 1): no entry filter helps, every flip in the trend earns, so more flips may earn more.
+        The band sweep on v7 (results/jobs/supertrend-v7-mult-sweep.md): a 2.0 band trades 2,135 flips over 10Y instead of
+        1,312 for +234.9R vs +224.7R, and 5Y +148.0R vs +105.9R (1,202 vs 755 trades); per trade less (+0.11 vs +0.17R) but
+        the same 3-ATR stop and break-even. A narrower band flips earlier into a new leg (less of the move given back at
+        entry and exit), at the cost of more whipsaws. The stop sweep (v8, 2.5 ATR) raised the total but not the score: the
+        swing decides. Proves: swing score above v7 on 3Y and 5Y with a 10Y paired gain; kills: lower score (the extra flips
+        are noise that only adds swing).'
+market:
+  symbols:
+  - BTCUSD
+  - XAUUSD
+  timeframes:
+  - H1
+  - H4
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  - sat
+  - sun
+  flatten:
+    before_weekend: false
+  max_hold: 60d
+params:
+  st_len: 10
+  st_mult: 2.0
+  sl_atr: 3.0
+  be_at_r: 2.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  st:
+    fn: supertrend
+    length: $st_len
+    mult: $st_mult
+    tfs:
+    - H1
+    - H4
+  ema_t:
+    fn: ema
+    length: 200
+open:
+  long:
+    trigger: st.dir == 1 and st.dir[1] == -1 and close > ema_t and st.dir@H4 == 1
+    order:
+      type: market
+  short:
+    trigger: st.dir == -1 and st.dir[1] == 1 and close < ema_t and st.dir@H4 == -1
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit_when:
+    long: st.dir == -1
+    short: st.dir == 1
+  break_even:
+    at_r: $be_at_r
+    lock_r: 0.05
+risk:
+  size: default
+evolution:
+  tune:
+    st_mult:
+      choices:
+      - 1.5
+      - 2.0
+      - 2.5
+      - 3.0
+      - 4.0
+      - 5.0
+    st_len:
+      choices:
+      - 10
+      - 20
+    be_at_r:
+      choices:
+      - 1.5
+      - 2.0
+      - 3.0
+  max_changes_per_version: 1
+  objective: expectancy_r

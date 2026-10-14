@@ -1,0 +1,13 @@
+# Inventor, 2026-10-14 (PLAN.md Inventions 2: "left: the premarket trend"). The opening bar's direction is index_orb's
+# signal; does it work better when the overnight move (the gap from yesterday's close) or the daily trend agrees?
+# Mechanism: an open that continues the overnight flow has the imbalance of the night behind it; one against it is
+# the night's buyers taking profit. Every filter so far cut earning trades: a filter wins only when "-" is worse.
+job: filter
+question: "Does index_orb@v2 do better when the opening bar agrees with the overnight gap, or with the D1 EMA 20?"
+strategies: [index_orb@v2]
+periods: [5Y, 10Y]
+indicators:
+  ema_d_f: {fn: ema, length: 20, tf: D1}
+filters:
+  with_gap:      "(orb.close - orb.open) * (orb.open - pd.close) > 0"
+  with_d1_trend: "(orb.close - orb.open) * (orb.close - ema_d_f) > 0"
