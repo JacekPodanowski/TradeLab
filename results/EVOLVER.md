@@ -49,7 +49,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 | index_tom_quarter_end | index_tom_quarter_end@v1 · costs_v3 · climb2 | 2026-10-13T11:39 | refused | 0.00 | 3 | 0 | the base on train: 99 trades < 100 |
 | index_trend_hold | index_trend_hold@v1 · costs_v3 · climb2 | 2026-10-12T03:05 | nothing | 0.04 | 101 | 1 | no evolution: no step better on train, at full and half steps |
 | intraday_momentum | intraday_momentum@v1 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T14:05 | refused | 0.13 | 40 | 0 | no finding: best entry_time 15:30→15:00: p 0.0231 > level 0.000113 (LORD++ test 18, 0 earlier discoveries) (18 tried in the family) |
-| keltner_breakout | keltner_breakout@v6 · costs_v3 · climb2 | 2026-10-14T01:34 | nothing | 0.45 | 277 | 8 | no evolution: no step better on train, at full and half steps |
+| keltner_breakout | keltner_breakout@v7 · costs_v3 · climb2 | 2026-10-14T12:59 | nothing | 0.05 | 277 | 8 | no evolution: no step better on train, at full and half steps |
 | london_breakout | london_breakout@v1 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T14:21 | refused | 0.25 | 84 | 0 | no finding: best +trend_h1_l: d +0.03R < 0.10 p=0.0758 (36 tried in the family) |
 | london_breakout>EURUSD | london_breakout@v1>EURUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T17:58 | refused | 0.11 | 28 | 0 | no finding: best +trend_h1_l: d +0.04R < 0.10 p=0.17 (54 tried in the family) |
 | london_breakout>GBPUSD | london_breakout@v1>GBPUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T17:51 | refused | 0.10 | 28 | 0 | no finding: best +trend_h1_l: d +0.07R < 0.10 p=0.0471 (45 tried in the family) |
@@ -110,8 +110,6 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 
 ## Last 30 events
 
-- 2026-10-13T11:39 REFUSED gold_turn_of_month variant=gold_turn_of_month@v1 search=C-0209: no evolution: no step better on train, at full and half steps
-- 2026-10-13T11:39 SEARCH index_tom_quarter_end variant=index_tom_quarter_end@v1 search=C-0210: climb (10Y +13.5R on 144): train 2016-04-01..2023-04-01, check ..2026-04-01, 3 tracks
 - 2026-10-13T11:39 REFUSED index_tom_quarter_end variant=index_tom_quarter_end@v1 search=C-0210: the base on train: 99 trades < 100
 - 2026-10-13T11:52 SEARCH crypto_ma_momentum_d1 variant=crypto_ma_momentum_d1@v1 search=C-0211: climb (10Y +88.0R on 138): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
 - 2026-10-13T11:52 REFUSED crypto_ma_momentum_d1 variant=crypto_ma_momentum_d1@v1 search=C-0211: the base on train: 79 trades < 100
@@ -140,3 +138,5 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 - 2026-10-14T02:40 REFUSED envelope_reversion_index variant=envelope_reversion_index@v1 search=C-0223: no evolution: no step better on train, at full and half steps
 - 2026-10-14T12:36 SEARCH golden_master variant=golden_master@v8 search=C-0224: climb (10Y +58.7R on 430): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
 - 2026-10-14T12:41 REFUSED golden_master variant=golden_master@v8 search=C-0224: no evolution: no step better on train, at full and half steps
+- 2026-10-14T12:56 SEARCH keltner_breakout variant=keltner_breakout@v7 search=C-0225: climb (10Y +103.5R on 6812): train 2016-04-01..2023-04-01, check ..2026-04-01, 10 tracks
+- 2026-10-14T12:59 REFUSED keltner_breakout variant=keltner_breakout@v7 search=C-0225: no evolution: no step better on train, at full and half steps
