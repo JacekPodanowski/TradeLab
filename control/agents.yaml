@@ -21,7 +21,6 @@ manager:                           # keeps the app healthy and the research flow
   routine: "0 11,23 * * *"         # a claude.ai routine at 11:00 and 23:00 UTC (13:00 and 01:00 Polish time) (owner, 2026-10-12: twice a day)
   routine_name: "TradeLab Manager" # https://claude.ai/code/routines/trig_01KPfqSEA7LeR4iY9ygXKjsy (effort: set on the routine page)
   max_runs_per_day: 2              # = the schedule; no extra wakes
-  wake_if: []                      # the gate (.github/workflows/brain-gate.yml) wakes nobody: the schedule runs it
   lands_on: main                   # commits and pushes straight to main after its tests pass (owner, 2026-10-05)
   todo_tasks_when_idle: sonnet_slots   # at most 3 a run (owner, 2026-10-09); Haiku slots: the Keeper; Opus tasks: the Developer or a session
   hands_to_inventor: [wrong_tool, working_strategy_question, code_to_build]   # all else it decides (owner, 2026-10-09)

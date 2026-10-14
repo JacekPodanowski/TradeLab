@@ -41,25 +41,19 @@ git:
 - **Publish commits only `git.publish_paths`**: what the Lab writes, `results/` (with `results/LAB.md`, `EVOLVER.md` and `BACKFILL.md`, §5), `Z_Communication/`, `formations/` (the Formationer's verdicts), `strategies/` (the evolver's versions), `control/portfolio.yaml` (its lines for adjusted families), `research/inbox/` (the free agents' results) and `knowledge/` (the tests' result lines, docs/CORES.md). **`strategies/_inbox/` is never published** (received files wait for your review). Work in progress elsewhere in the repo is never committed by the Lab. A commit is named after what it holds (`lab: results 12, formations 1 (… UTC)`). A push also sends any local commits already on `main`: commit your own work normally.
 - **Only on `main`** (or `GIT_BRANCH`). While another branch is checked out, publish and pull do nothing and report it once, so a feature branch is never pushed to `main`.
 - **Main is brought in, never merged over.** Pull (every 5 min) and publish (before its push) fetch `main`: no local commits → a fast-forward; local commits (the Lab's, the panel's, yours) → they are replayed on top of `main` (a rebase; they were never pushed, so nobody else has them). A local change to a file `main` also changed is committed first when it is under the publish paths, refused otherwise. **Refused doesn't stop publishing** (2026-10-06): when an uncommitted edit outside the publish paths (an agent session at work in this checkout) blocks the pull, the Lab still pushes its own commits, replayed onto `main` in a temporary worktree inside `.git` (`gitsync.push_aside`); nobody's working files are touched, commits that aren't the Lab's stay local, and once the edit is committed the next rebase drops what `main` already has. `results/LAB.md` keeps showing the blocked pull until then, and the Lab's code updates wait for it. **A conflict changes nothing:** the rebase is aborted, a `GIT_FAILED` alert names the files (the panel's Trader page, and `results/LAB.md`'s last error). Fix it by hand (`git pull --rebase`, resolve, `git rebase --continue`), and the Lab continues by itself. Never a merge commit, never a force-push.
-- **No CI, no gate** (owner, 2026-10-14): the routines used up the free GitHub Actions minutes, so `ci.yml` and `brain-gate.yml` are gone; every agent tests on its own machine before it pushes (CLAUDE.md, Never and rule 10).
+- **No CI, no gate** (owner, 2026-10-14): the routines used up the free GitHub Actions minutes, so every workflow is gone (§4); every agent tests on its own machine before it pushes (CLAUDE.md, Never and rule 10).
 - **Commands:** `tradelab git status [--fetch]` (also the switches and the publish paths), `tradelab git publish [-m msg] [--no-push]`, `tradelab git pull`.
 
-## 4. The Manager's routine, the gate and auto-merge (T-09)
+## 4. The routines and GitHub
 
-Built 2026-10-01 (cloud session); the switches are yours:
+**No GitHub Actions** (owner, 2026-10-14): the routines used up the free Actions minutes, so the CI, the brain gate and auto-merge workflows are gone and `.github/workflows/` is empty. Nothing runs on GitHub: every agent tests on its own machine before it pushes, and no agent creates a workflow or any other GitHub Actions file without the owner's permission (CLAUDE.md, Never).
 
-**Since 2026-10-06 (owner):** two routines, the Manager (Sonnet, **11:00 and 23:00 UTC** since 2026-10-14, its prompt `agent/prompts/manager.md`: "follow MANAGER.md") and the Inventor (Opus, **00:00 and 12:00 UTC**, `agent/prompts/inventor.md`: "follow INVENTOR.md"); and since 2026-10-09 the Developer (Opus, **02:00 UTC**, switched on by the owner when the plan's usage is free, `agent/prompts/developer.md`: "follow DEVELOPER.md"); and since 2026-10-11 the Keeper (Haiku, **22:00 and 10:00 UTC**, `agent/prompts/keeper.md`: "follow KEEPER.md"); and since 2026-10-12 the Researcher (Opus, **04:00 UTC**, 06:00 Polish time, `agent/prompts/researcher.md`: "follow RESEARCHER.md"); each **commits and pushes straight to `main`** (no pull request, no label). So step 1 is that schedule instead of the daily one with an API trigger, steps 2 and 4 are only needed if the gate is switched on again, and in step 3 the Claude GitHub App must be on the bypass list. The gate and CI were removed on 2026-10-14 (Actions minutes); auto-merge stays built but unused, and steps 1–2 and 4 below are history.
-
-
-- **`.github/workflows/auto-merge.yml`**: a pull request labelled `manager` whose every path is the Manager's own (`scripts/automerge_check.py`, read from `main`, never from the PR) gets GitHub's auto-merge (no `ci / tests` check since 2026-10-14, so nothing tests it first: unused, keep it off). Anything else waits for you.
-- **`agent/prompts/manager.md`**: the routine's prompt.
+The five routines (their times and models: CLAUDE.md, control/agents.yaml; their prompts: `agent/prompts/<name>.md`, "follow <NAME>.md") each **commit and push straight to `main`**: no pull request, no label.
 
 **Your steps, once:**
-1. claude.ai → Code → **Routines** → new routine on this repository: the prompt from `agent/prompts/manager.md`, Opus, effort medium, a schedule (its times: control/agents.yaml), and an **API trigger**. Copy the trigger's URL and token.
-2. GitHub → the repo → **Settings → Secrets and variables → Actions**: `MANAGER_ROUTINE_URL` and `MANAGER_ROUTINE_TOKEN`. Without them the gate only writes what it would have done (a warning in the run).
-3. **Settings → General → Pull Requests:** allow auto-merge. **Settings → Rules → Rulesets** → new branch ruleset on `main`: add **Repository admin** (your token, which the Lab pushes with) and the **Claude** GitHub App (cloud sessions merge their finished work, CLAUDE.md rule 9) to the **bypass list**, so their direct pushes to `main` aren't refused. Don't turn on "Restrict pushes" without that list.
-4. **Issues → Labels:** create `manager`.
-5. Then switch publishing on (§2): on the VPS Lab only.
+1. claude.ai → Code → **Routines** → a routine on this repository per prompt in `agent/prompts/`, its model and a schedule (control/agents.yaml).
+2. If `main` has a branch ruleset: add **Repository admin** (your token, which the Lab pushes with) and the **Claude** GitHub App to its **bypass list**, so direct pushes to `main` aren't refused, and require no status checks (nothing produces them now). Don't turn on "Restrict pushes" without that list.
+3. Then switch publishing on (§2): on the VPS Lab only.
 
 ## 5. Cloud sessions and the Lab
 

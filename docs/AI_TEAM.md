@@ -160,7 +160,6 @@ The AI never touches the Trader or the Lab's processes; everything goes **throug
 - WebHarvester's `researcher.md` and the `harvester` service: the free research agents ([FREE_RESEARCH.md](FREE_RESEARCH.md)) ✅
 
 - `agent/prompts/manager.md`, `inventor.md` and `developer.md`: the routines' prompts ("follow MANAGER.md" / "INVENTOR.md" / "DEVELOPER.md"); the models and efforts are set on the routines' pages ✅ (T-09; the Inventor 2026-10-06; the Developer 2026-10-09)
-- `.github/workflows/auto-merge.yml` + `scripts/automerge_check.py`: merges the Manager's own changes (unused; CI and the gate removed 2026-10-14) (T-09)
 - `src/tradelab/formations/`: the Formationer ✅ (T-08)
 
-Switched on by the owner's steps in [GITHUB.md §4](GITHUB.md#4-the-managers-routine-the-gate-and-auto-merge-t-09).
+Switched on by the owner's steps in [GITHUB.md §4](GITHUB.md#4-the-routines-and-github).

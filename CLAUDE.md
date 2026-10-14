@@ -29,7 +29,7 @@ Polish time is CEST (UTC+2) until 2026-10-25, CET (UTC+1) after; the routines ke
 - Change `control/safety.yaml`, `control/agents.yaml`, live mode or `ALLOW_LIVE` (unless the owner asks for that change).
 - Run a received strategy's `python:` block before the owner reviewed it (`tradelab validate --run-python`).
 - Conclude anything from fewer than 100 trades, from the 6-month holdout, or from your own arithmetic on raw trades. Read the analyzer's numbers.
-- Use GitHub Actions (owner, 2026-10-14: the routines used up all the free Actions minutes; `ci.yml` and `brain-gate.yml` were removed). There is no CI: **every agent runs its tests on its own machine** (a routine or cloud session in its own container, a PC session on the PC, the Lab through `tradelab ops ask pytest`) before it pushes. Never add a workflow that runs tests, `tradelab validate` or anything heavy on GitHub.
+- Use or create anything GitHub Actions without the owner's permission: no workflow, no `.github/workflows/` file, no Actions secret or trigger (owner, 2026-10-14: the routines used up all the free Actions minutes; the CI, brain gate and auto-merge workflows were removed). There is no CI: **every agent runs its tests on its own machine** (a routine or cloud session in its own container, a PC session on the PC, the Lab through `tradelab ops ask pytest`) before it pushes.
 - Commit anything before the tests of what you changed pass (plus `tradelab validate` for strategy changes; the full suite only when needed: Rules of work 10).
 - Report a task to the owner by its id alone: always its title first (Start of every session, 4).
 - Draft, read, file or send partner messages unless the owner asks (task D).
