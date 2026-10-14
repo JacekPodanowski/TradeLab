@@ -1,0 +1,107 @@
+# Harvested from mql5-codebase-gold-index-h1-h4-scan#1 by the free research agents (2026-10-14); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: gold_h4_donchian_2r
+  version: 1
+  name: Gold H4 20-bar breakout, buys only, 200-EMA trend, fixed 2R target
+  author: webharvester
+  created: '2026-10-14'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD. Long-only Donchian breakout on gold H4. On each new H4 bar, if the just-closed
+    bar closed above the highest high of the previous 20 bars and the bar before it did not, and the close is above the 200
+    EMA, buy at market. Stop 2 x ATR(20) below the fill, take profit at 2R (4 x ATR). One position at a time, no grid, no
+    averaging. Sells are disabled by default. Source: Ali Akbar (RanaAli878), MQL5 CodeBase expert "Gold Breakout EA for XAUUSD
+    H4 +90 Percent in a 2020 to 2026 Backtest" (code id 77691). The author tested XAUUSD H4, 2020-01 to 2026-09, MetaQuotes-Demo,
+    every tick from M1 with a random delay, spread and swap charged (no commission): 198 trades, all buys, 46.97% win, PF
+    1.77, +9,029.72 on 10,000 at 1% risk, max equity DD 11.38%, Sharpe 2.25, swap paid -472.01. It revisits the failed Donchian/Turtle
+    continuation line (donchian_trend, xauusd_quiet_donchian) with a fixed 2R target, a 200-EMA filter and buys-only; the
+    author''s own exit comparison on the same data had the fixed target (+4,579 over 7 years) beat a 3-ATR trail (+2,554)
+    and the Turtle 10-bar channel (+3,393). Most profit came in 2024-2025 (a gold bull run); 2020-2023 was between -2.9% and
+    +5.1% a year.
+
+    '
+  tags:
+  - trend
+  - breakout
+  - bullion
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: mql5-codebase-gold-index-h1-h4-scan#1
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - H4
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 20d
+params:
+  channel: 20
+  atr_len: 20
+  trend_ema: 200
+  sl_atr: 2.0
+  rr_tp: 2.0
+indicators:
+  dc:
+    fn: donchian
+    length: $channel
+  atr:
+    fn: atr
+    length: $atr_len
+  trend:
+    fn: ema
+    length: $trend_ema
+open:
+  long:
+    trigger: close > dc.upper[1] and close[1] <= dc.upper[2] and close > trend
+    order:
+      type: market
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    atr: $sl_atr
+    mult: $rr_tp
+evolution:
+  tune:
+    channel:
+      role: entry
+      choices:
+      - 10
+      - 20
+      - 55
+    sl_atr:
+      role: stop
+      min: 1.0
+      max: 3.0
+      step: 0.5
+    rr_tp:
+      role: target
+      min: 1.0
+      max: 3.0
+      step: 0.5
+    trend_ema:
+      role: filter
+      choices:
+      - 50
+      - 100
+      - 200
+  constraints:
+  - rr_tp >= 1.0
+risk:
+  size: default

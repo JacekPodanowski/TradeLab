@@ -1,0 +1,94 @@
+# Harvested from prorealcode-index-fx-h1-strategy-scan#1 by the free research agents (2026-10-14); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: dax_h4_trend_ma200_macd
+  version: 1
+  name: DAX H4 day-trade with the trend (200-SMA + MACD)
+  author: webharvester
+  created: '2026-10-14'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: GER40. Intraday trend-follow on H4. At and after 09:00 Europe/Berlin, go long when the
+    bar''s close is above its 200-period SMA and the MACD(12,26,9) line is above 0; go short when the close is below the SMA
+    and the MACD line is below 0. Stop 1%, target 3%, and any open position is flattened at 21:00 (the strategy only trades
+    the 09:00-21:00 window). Source: Doctrading, ProRealCode "Day-Trading the DAX with the Trend" (Apr 2016). The author reports
+    it positive on the last 10 years with a 1-point spread, flat before 2014 (the DAX CFD hours changed) and with a maximum
+    of 8 losing trades in a row.
+
+    '
+  tags:
+  - intraday
+  - trend
+  - momentum
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: prorealcode-index-fx-h1-strategy-scan#1
+market:
+  symbols:
+  - GER40
+  timeframes:
+  - H4
+session:
+  timezone: Europe/Berlin
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 09:00
+    - '21:00'
+  flatten:
+    before_weekend: false
+    after: '21:00'
+  max_hold: 12h
+params:
+  sma_len: 200
+  sl_pct: 1.0
+  tp_pct: 3.0
+indicators:
+  sma:
+    fn: sma
+    length: $sma_len
+  macd:
+    fn: macd
+    fast: 12
+    slow: 26
+    signal: 9
+open:
+  long:
+    trigger: close > sma and macd.line > 0
+    order:
+      type: market
+  short:
+    trigger: close < sma and macd.line < 0
+    order:
+      type: market
+  one_position: true
+close:
+  stop_loss:
+    pct: $sl_pct
+  take_profit:
+    pct: $tp_pct
+evolution:
+  tune:
+    sl_pct:
+      role: stop
+      min: 0.5
+      max: 2.0
+      step: 0.25
+    tp_pct:
+      role: target
+      min: 1.5
+      max: 5.0
+      step: 0.5
+    sma_len:
+      role: filter
+      choices:
+      - 100
+      - 200
+risk:
+  size: default

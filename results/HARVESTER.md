@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** running `prorealcode-index-fx-h1-strategy-scan` since 2026-10-14T00:28:04Z
+**Agent:** running `explore-20261014-0046` since 2026-10-14T00:46:28Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -13,13 +13,13 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `levels-touch-count-and-age-effect` | result in research/inbox/free/levels-touch-count-and-age-effect.md (2026-10-14) · 6 searches of about 10 |
 | `fibonacci-retracement-reaction-vs-random` | result in research/inbox/free/fibonacci-retracement-reaction-vs-random.md (2026-10-14) · 7 searches of about 10 |
 | `low-turnover-index-trend-rules-after-costs` | result in research/inbox/free/low-turnover-index-trend-rules-after-costs.md (2026-10-14) · 16 searches of about 10 |
-| `prorealcode-index-fx-h1-strategy-scan` | running |
-| `mql5-codebase-gold-index-h1-h4-scan` | queued |
-| `explore-20261013-1306` | failed (2 tries): give it a new id to run it again |
+| `prorealcode-index-fx-h1-strategy-scan` | result in research/inbox/free/prorealcode-index-fx-h1-strategy-scan.md (2026-10-14) · 23 searches of about 10 |
+| `mql5-codebase-gold-index-h1-h4-scan` | result in research/inbox/free/mql5-codebase-gold-index-h1-h4-scan.md (2026-10-14) · 13 searches of about 10 |
 | `explore-20261013-1506` | failed (2 tries): give it a new id to run it again |
 | `explore-20261013-1708` | failed (2 tries): give it a new id to run it again |
 | `explore-20261013-1909` | failed (2 tries): give it a new id to run it again |
 | `explore-20261013-2110` | failed (2 tries): give it a new id to run it again |
+| `explore-20261014-0046` | running |
 
 ## Imports
 
@@ -27,10 +27,14 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-10-14 | `strategies/nas100_macd_us_session/v1.tsf.yaml` | mql5-codebase-gold-index-h1-h4-scan#3 | testing |
+| 2026-10-14 | `strategies/stoch_daily_breakout_xauusd_h1/v1.tsf.yaml` | mql5-codebase-gold-index-h1-h4-scan#2 | testing |
+| 2026-10-14 | `strategies/gold_h4_donchian_2r/v1.tsf.yaml` | mql5-codebase-gold-index-h1-h4-scan#1 | testing |
+| 2026-10-14 | `strategies/dax_h4_trend_ma200_macd/v1.tsf.yaml` | prorealcode-index-fx-h1-strategy-scan#1 | testing |
 | 2026-10-14 | `index_golden_cross` | low-turnover-index-trend-rules-after-costs#2 | invalid: dry run: never fires: true on 0 of 1546 US500 H4 bars in the last year (a condit |
 | 2026-10-14 | `strategies/index_sma200_timing/v1.tsf.yaml` | low-turnover-index-trend-rules-after-costs#1 | testing |
-| 2026-10-14 | `strategies/fib_retracement_pullback/v1.tsf.yaml` | fibonacci-retracement-reaction-vs-random#3 | testing |
-| 2026-10-14 | `formations/fib_retracement_reaction.yaml` | fibonacci-retracement-reaction-vs-random#2 | testing |
+| 2026-10-14 | `fib_retracement_pullback` | fibonacci-retracement-reaction-vs-random#3 | archived: 3Y -0.07R/tr ±0.05 on 1435: loses now, the interval is below 0 |
+| 2026-10-14 | `fib_retracement_reaction` |  | archived: rejected; 95,050 events; excess -0.01 R; as a trade -0.22R after costs on 127,11 |
 | 2026-10-14 | `sr_level_age_decay` |  | archived: rejected; 264,519 events; excess +0.01 R; as a trade -0.31R after costs on 344,5 |
 | 2026-10-14 | `formations/sr_touch_count_bounce.yaml` | levels-touch-count-and-age-effect#1 | testing |
 | 2026-10-13 | `xngusd_weekday_seasonality` | explore-20261013-1247#1 | archived: 3Y -0.41R/tr ±0.05 on 620: loses now, the interval is below 0 |
@@ -43,7 +47,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-13 | `strategies/concretum_donchian_trend/v1.tsf.yaml` | crypto-btc-eth-d1-trend-rules-with-fees#1 | testing |
 | 2026-10-13 | `strategies/index_tom_quarter_end/v1.tsf.yaml` | index-calendar-effects-nas100-us500-ger40#2 | testing |
 | 2026-10-13 | `third_friday_intraday_reversal` |  | archived: rejected; 234 events; excess +0.07 R; as a trade -0.14R after costs on 234 |
-| 2026-10-13 | `strategies/gold_friday_reversal/v1.tsf.yaml` | gold-session-and-calendar-rules-after-costs#3 | testing |
-| 2026-10-13 | `strategies/gold_turn_of_month/v1.tsf.yaml` | gold-session-and-calendar-rules-after-costs#2 | testing |
-| 2026-10-13 | `strategies/gold_friday_calendar_long/v1.tsf.yaml` | gold-session-and-calendar-rules-after-costs#1 | testing |
-| 2026-10-13 | `raschke_ema_pullback_bounce` |  | archived: rejected; 457 events; excess -0.02 R; as a trade -0.07R after costs on 616 |

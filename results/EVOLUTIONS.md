@@ -2,7 +2,16 @@
 
 The evolver's climb (T-69, docs/EVOLUTION.md §4): from a family's best version, every round tries each tune param one step down and up and each optional filter on or off on **train**, keeps the steps better than the current best (total and R a trade higher, 80-125% of its trades, the gain >= 1 standard error, >= 60% of the years), combines them, and the round's best is evolution e<k>. **Check** (the last 36 months before the holdout) is read once, after the chain: the pick is the latest evolution at least the base's total and R a trade there, on >= 100 trades. Hints = how far the round's starting trades went (MFE, from the backtest's own record): the why of a change, never its judge.
 
-**Now:** C-0217 golden_master@v7 (10Y +44.4R on 435), stage variants, e0 after 1 round(s); each round's numbers below once it ends.
+**Now:** C-0218 gold_h4_donchian_2r@v1 (10Y +26.5R on 405), stage variants, e0 after 2 round(s); each round's numbers below once it ends.
+
+## golden_master: C-0217 from golden_master@v7 · 2026-10-14 · **nothing**
+
+no evolution: no step better on train, at full and half steps. Qualified by 10Y +44.4R on 435; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 53 backtests (0 from backfill cells), 0.13 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | - | -19.0R (-0.065R/tr, 293, score -0.65) | - | 19 | 0 | losers at +1R first 30%, winners' MFE 3.61R, TP 14%, stops back +1R 35% | no |
+| 2 (½ step) | e1 | - | -19.0R (-0.065R/tr, 293, score -0.65) | - | 6 | 0 | losers at +1R first 30%, winners' MFE 3.61R, TP 14%, stops back +1R 35% | no |
 
 ## turtle_fixed_bracket: C-0216 from turtle_fixed_bracket@v2 · 2026-10-13 · **nothing**
 
