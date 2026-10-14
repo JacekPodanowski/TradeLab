@@ -3,7 +3,8 @@
 Written by the research worker after each evolver step (T-43), from data/evolver/ (docs/EVOLUTION.md). The chains themselves, round by round: results/EVOLUTIONS.md.
 
 - **waits:** no
-- **climbing:** C-0249 gold_h4_donchian_2r@v1, stage variants, e1, round 2, since 2026-10-14T13:58, 61 backtests (0 from backfill cells), 33 queued
+- **noise test:** C-0254 w52wh_long@v1: path 9 of 100, 0 of 8 at least as good as its gain +1.416R a trade
+- **climbing:** C-0254/N009 w52wh_long@v1, stage variants, e0, round 1, since 2026-10-14T14:13, 36 backtests (0 from backfill cells), 43 queued
 
 ## Last search per family
 
@@ -28,7 +29,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 | ema_pullback>XTIUSD | ema_pullback@v1>XTIUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T17:24 | refused | 0.15 | 51 | 0 | no finding: best +fresh_trend: d +0.04R < 0.10 p=0.0848 (148 tried in the family) |
 | envelope_reversion_index | envelope_reversion_index@v1 · costs_v3 · climb2 | 2026-10-14T02:40 | nothing | 0.07 | 104 | 3 | no evolution: no step better on train, at full and half steps |
 | fx_ema_cross_daily_trend | fx_ema_cross_daily_trend@v1 · costs_v3 · climb2 | 2026-10-11T19:31 | nothing | 0.00 | 20 | 0 | no evolution: no step better on train, at full and half steps |
-| ger40_four_ema_long | ger40_four_ema_long@v2 · costs_v3 · climb2 | 2026-10-12T12:59 | nothing | 0.14 | 107 | 2 | no evolution: no step better on train, at full and half steps |
+| ger40_four_ema_long | ger40_four_ema_long@v2 · costs_v3 · climb4 | 2026-10-14T14:01 | nothing | 0.02 | 115 | 0 | no evolution: no step better on train, at full and half steps |
 | ger40_h1_dual_ma_long_trend | ger40_h1_dual_ma_long_trend@v6 · costs_v3 · climb4 | 2026-10-14T13:46 | nothing | 0.00 | 54 | 0 | no evolution: no step better on train, at full and half steps |
 | ger40_late_lunch_long | ger40_late_lunch_long@v1 · costs_v3 · climb4 | 2026-10-14T13:56 | too_few | 0.04 | 153 | 1 | too few trades to check (each evolution under 100 on check) |
 | ger40_ma_stack_rsi_engulf_long | ger40_ma_stack_rsi_engulf_long@v1 · costs_v3 · climb2 | 2026-10-12T11:38 | nothing | 0.04 | 55 | 0 | no evolution: no step better on train, at full and half steps |
@@ -36,14 +37,14 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 | gold_day_session_trend | gold_day_session_trend@v1 · costs_v3 · climb2 | 2026-10-12T03:02 | nothing | 0.04 | 55 | 1 | no evolution: no step better on train, at full and half steps |
 | gold_friday_calendar_long | gold_friday_calendar_long@v1 · costs_v3 · climb4 | 2026-10-14T13:54 | too_few | 0.01 | 92 | 1 | too few trades to check (each evolution under 100 on check) |
 | gold_friday_reversal | gold_friday_reversal@v1 · costs_v3 · climb4 | 2026-10-14T13:58 | nothing | 0.04 | 192 | 0 | no evolution holds on check: at least the base's score there, on a total above 0 |
-| gold_h4_donchian_2r | gold_h4_donchian_2r@v1 · costs_v3 · climb2 | 2026-10-14T00:52 | nothing | 0.06 | 48 | 0 | no evolution: no step better on train, at full and half steps |
-| gold_turn_of_month | gold_turn_of_month@v1 · costs_v3 · climb2 | 2026-10-13T11:39 | nothing | 0.01 | 47 | 0 | no evolution: no step better on train, at full and half steps |
+| gold_h4_donchian_2r | gold_h4_donchian_2r@v1 · costs_v3 · climb4 | 2026-10-14T14:00 | too_few | 0.02 | 100 | 0 | too few trades to check (each evolution under 100 on check) |
+| gold_turn_of_month | gold_turn_of_month@v1 · costs_v3 · climb4 | 2026-10-14T14:01 | nothing | 0.00 | 48 | 0 | no evolution: no step better on train, at full and half steps |
 | golden_master | golden_master@v8 · costs_v3 · climb4 | 2026-10-14T13:46 | too_few | 0.00 | 159 | 0 | too few trades to check (each evolution under 100 on check) |
-| h_turnaround_tuesday | h_turnaround_tuesday@v1 · costs_v3 · climb2 | 2026-10-12T12:32 | nothing | 0.01 | 56 | 2 | no evolution: no step better on train, at full and half steps |
+| h_turnaround_tuesday | h_turnaround_tuesday@v1 · costs_v3 · climb4 | 2026-10-14T14:01 | nothing | 0.00 | 64 | 0 | no evolution: no step better on train, at full and half steps |
 | ichimoku_dax_kumo | ichimoku_dax_kumo@v1 · costs_v3 · climb2 | 2026-10-13T00:35 | nothing | 0.02 | 95 | 2 | no evolution: no step better on train, at full and half steps |
 | ichimoku_gold_breakout | ichimoku_gold_breakout@v1 · costs_v3 · climb4 | 2026-10-14T13:50 | too_few | 0.06 | 199 | 1 | too few trades to check (each evolution under 100 on check) |
 | ichimoku_intraday | ichimoku_intraday@v1 · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 · tune2 | 2026-10-09T14:48 | refused | 0.02 | 58 | 7 | no finding: best -XAUUSD@M15: d +0.03R < 0.10 p=0.00568 (10 tried in the family) |
-| ichimoku_silver_h1 | ichimoku_silver_h1@v1 · costs_v3 · climb2 | 2026-10-12T11:51 | refused | 0.00 | 1 | 1 | the base on train: 93 trades < 100 |
+| ichimoku_silver_h1 | ichimoku_silver_h1@v1 · costs_v3 · climb4 | 2026-10-14T14:00 | refused | 0.00 | 1 | 0 | the base on train: 93 trades < 100 |
 | index_orb | index_orb@v2 · costs_v3 · climb4 | 2026-10-14T13:46 | nothing | 0.01 | 49 | 0 | no evolution: no step better on train, at full and half steps |
 | index_sma200_timing | index_sma200_timing@v1 · costs_v3 · climb2 | 2026-10-14T00:57 | nothing | 0.09 | 77 | 0 | no evolution: no step better on train, at full and half steps |
 | index_tom_quarter_end | index_tom_quarter_end@v1 · costs_v3 · climb2 | 2026-10-13T11:39 | refused | 0.00 | 3 | 0 | the base on train: 99 trades < 100 |
@@ -110,16 +111,6 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 
 ## Last 30 events
 
-- 2026-10-14T13:42 SEARCH ichimoku_gold_breakout variant=ichimoku_gold_breakout@v1 search=C-0234: climb (10Y +40.6R on 1050): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
-- 2026-10-14T13:44 SEARCH index_orb variant=index_orb@v2 search=C-0235: climb (10Y +259.9R on 1676): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
-- 2026-10-14T13:46 REFUSED index_orb variant=index_orb@v2 search=C-0235: no evolution: no step better on train, at full and half steps
-- 2026-10-14T13:46 SEARCH tokyo_fix_gotobi variant=tokyo_fix_gotobi@v1 search=C-0236: climb (10Y +126.4R on 1629): train 2016-04-01..2023-04-01, check ..2026-04-01, 3 tracks
-- 2026-10-14T13:46 REFUSED tokyo_fix_gotobi variant=tokyo_fix_gotobi@v1 search=C-0236: no evolution: no step better on train, at full and half steps
-- 2026-10-14T13:46 SEARCH ger40_h1_dual_ma_long_trend variant=ger40_h1_dual_ma_long_trend@v6 search=C-0237: climb (10Y +119.5R on 950): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
-- 2026-10-14T13:46 REFUSED ger40_h1_dual_ma_long_trend variant=ger40_h1_dual_ma_long_trend@v6 search=C-0237: no evolution: no step better on train, at full and half steps
-- 2026-10-14T13:46 SEARCH keltner_breakout variant=keltner_breakout@v7 search=C-0238: climb (10Y +103.5R on 6812): train 2016-04-01..2023-04-01, check ..2026-04-01, 10 tracks
-- 2026-10-14T13:46 REFUSED keltner_breakout variant=keltner_breakout@v7 search=C-0238: no evolution: no step better on train, at full and half steps
-- 2026-10-14T13:46 SEARCH vwap_trend_pullback variant=vwap_trend_pullback@v1 search=C-0239: climb (10Y +93.0R on 1282): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
 - 2026-10-14T13:46 REFUSED vwap_trend_pullback variant=vwap_trend_pullback@v1 search=C-0239: no evolution holds on check: at least the base's score there, on a total above 0
 - 2026-10-14T13:46 SEARCH crypto_ma_momentum_d1 variant=crypto_ma_momentum_d1@v1 search=C-0240: climb (10Y +88.0R on 138): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
 - 2026-10-14T13:46 REFUSED crypto_ma_momentum_d1 variant=crypto_ma_momentum_d1@v1 search=C-0240: the base on train: 79 trades < 100
@@ -140,3 +131,13 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 - 2026-10-14T13:56 SEARCH gold_friday_reversal variant=gold_friday_reversal@v1 search=C-0248: climb (10Y +27.9R on 510): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
 - 2026-10-14T13:58 REFUSED gold_friday_reversal variant=gold_friday_reversal@v1 search=C-0248: no evolution holds on check: at least the base's score there, on a total above 0
 - 2026-10-14T13:58 SEARCH gold_h4_donchian_2r variant=gold_h4_donchian_2r@v1 search=C-0249: climb (10Y +26.5R on 405): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
+- 2026-10-14T14:00 REFUSED gold_h4_donchian_2r variant=gold_h4_donchian_2r@v1 search=C-0249: too few trades to check (each evolution under 100 on check)
+- 2026-10-14T14:00 SEARCH ichimoku_silver_h1 variant=ichimoku_silver_h1@v1 search=C-0250: climb (10Y +24.4R on 141): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
+- 2026-10-14T14:00 REFUSED ichimoku_silver_h1 variant=ichimoku_silver_h1@v1 search=C-0250: the base on train: 93 trades < 100
+- 2026-10-14T14:00 SEARCH ger40_four_ema_long variant=ger40_four_ema_long@v2 search=C-0251: climb (10Y +24.3R on 2910): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
+- 2026-10-14T14:01 REFUSED ger40_four_ema_long variant=ger40_four_ema_long@v2 search=C-0251: no evolution: no step better on train, at full and half steps
+- 2026-10-14T14:01 SEARCH h_turnaround_tuesday variant=h_turnaround_tuesday@v1 search=C-0252: climb (10Y +23.1R on 350): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
+- 2026-10-14T14:01 REFUSED h_turnaround_tuesday variant=h_turnaround_tuesday@v1 search=C-0252: no evolution: no step better on train, at full and half steps
+- 2026-10-14T14:01 SEARCH gold_turn_of_month variant=gold_turn_of_month@v1 search=C-0253: climb (10Y +21.3R on 150): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
+- 2026-10-14T14:01 REFUSED gold_turn_of_month variant=gold_turn_of_month@v1 search=C-0253: no evolution: no step better on train, at full and half steps
+- 2026-10-14T14:01 SEARCH w52wh_long variant=w52wh_long@v1 search=C-0254: climb (10Y +18.9R on 227): train 2016-04-01..2023-04-01, check ..2026-04-01, 3 tracks

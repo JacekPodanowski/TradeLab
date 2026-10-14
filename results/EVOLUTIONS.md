@@ -2,7 +2,55 @@
 
 The evolver's climb (T-69, docs/EVOLUTION.md §4): from a family's best version, every round tries each tune param one step down and up and each optional filter on or off on **train** (and, T-144, up to 3 invented filters: cuts of the trades' own features, judged at 1.5 standard errors), keeps the steps better than the current best (total and R a trade higher, 80-125% of its trades, the gain >= 1 standard error, >= 60% of the years), combines them, and the round's best is evolution e<k>. **Check** (the last 36 months before the holdout) is read once, after the chain: the pick is the latest evolution at least the base's total and R a trade there, on >= 100 trades. Hints = how far the round's starting trades went (MFE, from the backtest's own record): the why of a change, never its judge.
 
-**Now:** C-0249 gold_h4_donchian_2r@v1 (10Y +26.5R on 405), stage variants, e1 after 2 round(s); each round's numbers below once it ends.
+**Now:** noise test of C-0254 w52wh_long@v1: path 9 of 100, 0 of 8 at least as good as its gain +1.416R a trade.
+
+## gold_turn_of_month: C-0253 from gold_turn_of_month@v1 · 2026-10-14 · **nothing**
+
+no evolution: no step better on train, at full and half steps. Qualified by 10Y +21.3R on 150; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 48 backtests (0 from backfill cells), 0.0 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | - | +11.4R (+0.109R/tr, 105, score 1.11) | - | 15 (invented: none; 0 cuts made) | 0 | losers at +1R first 10%, winners' MFE 1.13R, TP 0%, stops back +1R 18% | no |
+| 2 (½ step) | e1 | - | +11.4R (+0.109R/tr, 105, score 1.11) | - | 4 | 0 | losers at +1R first 10%, winners' MFE 1.13R, TP 0%, stops back +1R 18% | no |
+
+## h_turnaround_tuesday: C-0252 from h_turnaround_tuesday@v1 · 2026-10-14 · **nothing**
+
+no evolution: no step better on train, at full and half steps. Qualified by 10Y +23.1R on 350; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 64 backtests (0 from backfill cells), 0.0 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | - | +17.5R (+0.066R/tr, 265, score 1.57) | - | 15 (invented: body <= -0.419, range20 <= 0.254, trend_h4 <= 1.35; 43 cuts made) | 0 | losers at +1R first 0%, winners' MFE 0.38R, TP 0%, stops back +1R 15% | no |
+| 2 (½ step) | e1 | - | +17.5R (+0.066R/tr, 265, score 1.57) | - | 2 | 0 | losers at +1R first 0%, winners' MFE 0.38R, TP 0%, stops back +1R 15% | no |
+
+## ger40_four_ema_long: C-0251 from ger40_four_ema_long@v2 · 2026-10-14 · **nothing**
+
+no evolution: no step better on train, at full and half steps. Qualified by 10Y +24.3R on 2910; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 115 backtests (0 from backfill cells), 0.02 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | - | -2.6R (-0.001R/tr, 1868, score -0.25) | - | 24 (invented: range100 <= 0.611, range20 <= 0.795, vol <= 0.976; 71 cuts made) | 0 | losers at +1R first 0%, winners' MFE 0.17R, TP 35%, stops back +1R 0% | no |
+| 2 (½ step) | e1 | - | -2.6R (-0.001R/tr, 1868, score -0.25) | - | 6 | 0 | losers at +1R first 0%, winners' MFE 0.17R, TP 35%, stops back +1R 0% | no |
+
+## ichimoku_silver_h1: C-0250 from ichimoku_silver_h1@v1 · 2026-10-14 · **refused**
+
+the base on train: 93 trades < 100. Qualified by 10Y +24.4R on 141; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: -; 1 backtests (0 from backfill cells), 0.0 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+
+## gold_h4_donchian_2r: C-0249 from gold_h4_donchian_2r@v1 · 2026-10-14 · **too_few**
+
+too few trades to check (each evolution under 100 on check). Qualified by 10Y +26.5R on 405; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 100 backtests (0 from backfill cells), 0.02 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | +inv_trend_d1_min [invented: trend_d1 >= 4.932] | -13.3R (-0.053R/tr, 251, score -0.85) | +7.6R (+0.068R/tr, 111, score 0.72) | 20 (invented: trend_d1 >= 4.932, trend_h4 >= 3.513, vol <= 0.979; 49 cuts made) | 2 | losers at +1R first 0%, winners' MFE 0.99R, TP 52%, stops back +1R 24% | yes |
+| 2 | e2 | - | +7.6R (+0.068R/tr, 111, score 0.72) | - | 18 (invented: none; 0 cuts made) | 0 | losers at +1R first 0%, winners' MFE 0.99R, TP 58%, stops back +1R 35% | no |
+| 3 (½ step) | e2 | - | +7.6R (+0.068R/tr, 111, score 0.72) | - | 4 | 0 | losers at +1R first 0%, winners' MFE 0.99R, TP 58%, stops back +1R 35% | no |
+
+Check (base: +40.6R (+0.263R/tr, 154, score 3.42)):
+
+- e1 (+inv_trend_d1_min [invented: trend_d1 >= 4.932]): train +7.6R (+0.068R/tr, 111, score 0.72), check +23.6R (+0.268R/tr, 88): 88 trades < 100
 
 ## gold_friday_reversal: C-0248 from gold_friday_reversal@v1 · 2026-10-14 · **nothing**
 

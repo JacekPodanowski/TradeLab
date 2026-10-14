@@ -1,0 +1,71 @@
+# Evolution e1 of w52wh_long@v1 (C-0254): for reading only, never loaded, backfilled or traded.
+# The chain's version, if any, is in strategies/w52wh_long/; results/EVOLUTIONS.md.
+tsf: '1.2'
+meta:
+  id: w52wh_long
+  version: 1e1
+  name: 52-Week-High Proximity Long
+  author: webharvester
+  created: 2026-10-14
+  scope: {type: general}
+  description: '[GENERAL] Works on: NAS100, XAUUSD, EURUSD. Long-only time-series proxy of George & Hwang (2004).
+    D1 context, H4 entries. Enter at the next H4 open when the close first comes within prox (2%) of the highest
+    close of the last 250 trading days (the entry also fires on a new high). Exit after max_hold or at a risk-cap
+    stop of sl_atr x D1-ATR; the paper has no stop, so 3x D1-ATR is ours. The paper''s re-arm rule (the price/52-week-
+    high ratio must fall below 0.96 before a new entry) is stateful and not expressible here, so the entry may repeat
+    while price stays near the high. Source: Thomas George & Chuan-Yang Hwang, "The 52-Week High and Momentum Investing",
+    Journal of Finance 59(5) 2004.
+
+    '
+  tags: [momentum, breakout, long-only]
+  lineage:
+    parent: w52wh_long@v1
+    origin: evolver
+    created: 2026-10-14T14:03Z
+    changes:
+    - path: market.symbols
+      from: [NAS100, XAUUSD, EURUSD]
+      to: [NAS100, XAUUSD, EURUSD, BTCUSD, ETHUSD, XRPUSD, SOLUSD, XMRUSD]
+      group: crypto
+    evidence:
+      chain: C-0254
+      evolution: 1
+      why: 'the climb (T-69): each step better than the one before on train (decide.climb_better: by the swing score
+        since T-120), the pick at least the base''s score with a total above 0 on check (decide.climb_check)'
+      steps: ['+group crypto: BTCUSD,ETHUSD,XRPUSD,SOLUSD,XMRUSD (symbol)']
+      window:
+        train: ['2016-04-01', '2023-04-01']
+        check: ['2023-04-01', '2026-04-01']
+      train:
+        base: {n: 124, total_r: 5.83, r_per_trade: 0.047, score: 0.607}
+        new: {n: 162, total_r: 49.26, r_per_trade: 0.304, score: 2.024}
+      check: {base: null, new: null}
+  source: explore-20261007-1857#5
+market:
+  symbols: [NAS100, XAUUSD, EURUSD, BTCUSD, ETHUSD, XRPUSD, SOLUSD, XMRUSD]
+  timeframes: [H4]
+  context_timeframes: [D1]
+session:
+  timezone: UTC
+  days: [mon, tue, wed, thu, fri]
+  entry_windows:
+  - ['00:00', '23:59']
+  flatten: {before_weekend: false}
+  max_hold: 480h
+params: {lookback: 250, prox: 0.98, sl_atr: 3.0}
+indicators:
+  hh: {fn: highest, source: close, length: $lookback, tf: D1}
+  atr: {fn: atr, length: 14, tf: D1}
+open:
+  long:
+    trigger: close >= $prox * hh
+    order: {type: market}
+  one_position: true
+close:
+  stop_loss: {atr: $sl_atr}
+evolution:
+  tune:
+    lookback: {role: entry, min: 120, max: 300, step: 30}
+    prox: {role: entry, min: 0.95, max: 1.0, step: 0.01}
+    sl_atr: {role: stop, min: 2.0, max: 5.0, step: 0.5}
+risk: {size: default}
