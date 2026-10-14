@@ -1,0 +1,60 @@
+# Harvested from levels-touch-count-and-age-effect#2 by the free research agents (2026-10-14); imported untested (T-64).
+formation: '1'
+id: sr_level_age_decay
+name: Support/resistance level age decay (penetration of stale levels)
+kind: continuation
+source:
+  type: practitioner
+  ref: dhawal.org, Technical Analysis for Futures Traders, Ch.5 Support, Resistance and the Quality of a Level; Chung & Bellotti
+    (2021), arXiv 2101.07410
+  link: https://dhawal.org/research/futures-ta/chapters/ch05-support-resistance
+  summary: 'A level''s reliability decays exponentially with bars since formation (age_decay = exp(-bars/decay_constant),
+    decay_constant = 200 five-minute RTH ES bars). Chung & Bellotti find bounce probability falls as the level-discovery window
+    lengthens (macro decay) and, for EURUSD, as time since the previous bounce grows (micro decay).
+
+    '
+  harvest: levels-touch-count-and-age-effect#2
+description: 'Support = rolling-window minimum, resistance = rolling-window maximum (with a width gamma). The claim: once
+  a support/resistance level is old (>= min_age bars since formation), a fresh touch is more likely to be a penetration than
+  a bounce, so price should continue through the level in the direction it arrived (down for a support, up for a resistance).
+  dhawal.org''s practitioner calibration uses an exponential decay of exp(-bars/200) on 5-minute ES bars (1 session ~ 78 bars
+  -> 0.68; 2.5 sessions -> 0.37; 5 sessions -> 0.14) and exempts naked POCs and weekly/monthly extremes. Chung & Bellotti''s
+  decay is weaker and asset-dependent (statistically significant only for 4-5 prior bounces on EURUSD). This is the direct
+  complement of sr_touch_count_bounce: that formation bets on a bounce, this one bets on the penetration of a level that has
+  gone stale.
+
+  '
+market:
+  symbols:
+  - EURUSD
+  - GBPUSD
+  - XAUUSD
+  - NAS100
+  - US500
+  - XTIUSD
+  timeframes:
+  - M5
+  - M15
+  - H1
+  - H4
+session:
+  timezone: UTC
+  windows:
+  - - 00:00
+    - '23:59'
+params:
+  min_age: 200
+indicators:
+  sr:
+    fn: sr_levels
+  atr:
+    fn: atr
+    length: 14
+detect:
+  long: cross_below(low, sr.support) and sr.support_age >= $min_age
+  short: cross_above(high, sr.resistance) and sr.resistance_age >= $min_age
+claim:
+  horizon_bars: 10
+  direction: against
+  move_atr: 1.0
+status: testing

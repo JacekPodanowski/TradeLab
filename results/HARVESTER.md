@@ -2,16 +2,16 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** running `method-evolutionary-search-step-rules` since 2026-10-14T00:06:05Z
+**Agent:** running `fibonacci-retracement-reaction-vs-random` since 2026-10-14T00:14:51Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
 | topic | state |
 |---|---|
 | `method-price-path-clustering-before-moves` | result in research/inbox/free/method-price-path-clustering-before-moves.md (2026-10-14) · 6 searches of about 10 |
-| `method-evolutionary-search-step-rules` | running |
-| `levels-touch-count-and-age-effect` | queued |
-| `fibonacci-retracement-reaction-vs-random` | queued |
+| `method-evolutionary-search-step-rules` | result in research/inbox/free/method-evolutionary-search-step-rules.md (2026-10-14) · 0 searches of about 10 |
+| `levels-touch-count-and-age-effect` | result in research/inbox/free/levels-touch-count-and-age-effect.md (2026-10-14) · 6 searches of about 10 |
+| `fibonacci-retracement-reaction-vs-random` | running |
 | `low-turnover-index-trend-rules-after-costs` | queued |
 | `prorealcode-index-fx-h1-strategy-scan` | queued |
 | `mql5-codebase-gold-index-h1-h4-scan` | queued |
@@ -27,6 +27,8 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-10-14 | `formations/sr_level_age_decay.yaml` | levels-touch-count-and-age-effect#2 | testing |
+| 2026-10-14 | `formations/sr_touch_count_bounce.yaml` | levels-touch-count-and-age-effect#1 | testing |
 | 2026-10-13 | `xngusd_weekday_seasonality` | explore-20261013-1247#1 | archived: 3Y -0.41R/tr ±0.05 on 620: loses now, the interval is below 0 |
 | 2026-10-13 | `wvf_capitulation` |  | archived: rejected; 2,791 events; excess -0.00 R; as a trade -0.16R after costs on 3,276 |
 | 2026-10-13 | `d1_breakout_reading_fade` |  | archived: rejected; 1,549 events; excess -0.04 R; as a trade -0.10R after costs on 3,942 |
@@ -45,5 +47,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-13 | `prior_day_extreme_continuation` |  | archived: rejected; 19,518 events; excess +0.01 R; as a trade -0.18R after costs on 32,627 |
 | 2026-10-13 | `prior_bar_breach_commitment` |  | archived: rejected; 27,239 events; excess -0.00 R; as a trade -0.16R after costs on 37,085 |
 | 2026-10-13 | `zscore_extreme_reversion` |  | archived: rejected (its inverse too); 107,210 events; excess -0.03 R |
-| 2026-10-13 | `london_orb_xauusd` | explore-20261013-0347#2 | archived: 3Y -0.039R/tr on 196 (not above +0.02: no edge now), 10Y -14.9R (-0.06R/tr) on 2 |
-| 2026-10-13 | `gold_zscore_reversion` | explore-20261013-0347#1 | archived: 3Y -0.004R/tr on 7743 (not above +0.02: no edge now), 10Y -99.4R (-0.00R/tr) on  |
