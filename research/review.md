@@ -1,7 +1,7 @@
 ---
-at: 2026-10-14 02:30 UTC
-lab: ok (Keeper 2026-10-14 10:10 UTC: the Trader trading, bundle the same, the free topics still time out)
-by: Developer (Opus 5.5)
+at: 2026-10-14 13:10 UTC
+lab: ok (doctor 17 of 20; the 3 fails are snapshot lag and the free-model timeouts)
+by: Manager (Sonnet 5.5)
 ---
-# One page sets each strategy against holding and against random entries
-**results/COMPARE.md now answers direction 9's question for every trading version and candidate**: a long-only version is set per track against simply holding its symbol at equal swing (swing score, drawdown in days of swing, the best long-only trend rule), and every version is set against its random entries (its placebo job's timing rows). **On main's results the gold H4 breakouts beat holding gold on 3Y, 5Y and 10Y** (donchian v5 10Y 2.05 against 1.24), though over 10Y they don't beat their own random entries (p 0.056 / 0.289): the drift above the EMA 200 earns, not the trigger. golden_master is below holding gold on 10Y (0.78 against 1.24). The Lab writes the page every 10 minutes when it changes; `tradelab research compare` prints it anywhere. How the two books count together stays the owner's (direction 9 part 4).
+# The inbox is empty and no new family goes on the demo yet
+**17 inbox files were cleaned** and 5 harvested drafts that survived their backfill were checked against their rules and are coded as written. **eurusd_dom16_long and usdjpy_dom7_short were archived**: 85 trades over 10Y each and the source's own test finds no real day-of-month slot. **No family was switched on for the demo**: vwap_trend_pullback's 10Y interval starts at -0.043, ger40_four_ema_long@v2 earns +0.008R a trade with a stressed 10Y interval spanning 0, and keltner_breakout@v6 passes its placebo and 3x stress but waits for its timing row in COMPARE.md. **Five new research topics** were sent to the free agents, though the harvester still times out on its free model.

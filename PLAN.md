@@ -34,6 +34,7 @@ Every improvement that worked is in knowledge/worked.md → Improvements that wo
 
 ## Last runs
 
+- Manager (Sonnet 5.5) · 2026-10-14 13:10 UTC · Lab ok (doctor 17 of 20, the 3 fails are snapshot lag and the harvester's free-model timeouts) · cleared the inbox (17 files, 0 left; 24 drafts, 5 survivors checked; eurusd_dom16_long and usdjpy_dom7_short archived, 85 trades) · demo: no switch (vwap_trend_pullback interval below 0, ger40_four_ema_long v2 edge within noise, keltner v6 waits for its timing row) · 5 topics added · waits: COMPARE rows for keltner v5/v6, T-143
 - Keeper (Haiku 5.5) · 2026-10-14 10:10 UTC · Lab ok (doctor 17 of 20 pass; the Trader TRADING, 0 positions, bundle the same, VPS checkout clean at 10:01; the three fails: the cron and Trader lines are snapshot lag, the harvester times out) · T-146 done (comparison page on main); the candidates list (For you); Lab digest in the journal; 2 lines for the Manager · left: the cron check (PC only, Haiku 1), T-145 watch (to 2026-10-20), T-133 (blocked)
 - Developer (Opus 5.5) · 2026-10-14 02:30 UTC · One comparison page for drift and day-trading strategies (direction 9 part 2): done ·
   research/compare.py → results/COMPARE.md and results/data/compare.csv, written by the research worker every 10 minutes when it
@@ -56,7 +57,6 @@ strategy, code to build), at most 3 lines each; the Inventor removes what it too
 ## For the Manager
 
 Handoffs from the Inventor (a Manager task it saw undone), at most 3 lines each; the Manager removes what it did.
-- Inbox (Keeper, 2026-10-14 10:10): 10 `explore-20261014-*` files waiting (the Lab stops its idle research at 12): review them in the Manager run.
 - Harvester (Keeper, 2026-10-14): the restart of 2026-10-13 22:11 did not help: every topic since has timed out on the free model (explore-20261014-0420 and -0621 failed twice; -0822 timed out at 09:23, the container restarted itself). The choice of free model is the owner's (T-145 watch to 2026-10-20; the candidates list is For you).
 - K-mass-003 (Keeper, 2026-10-13): fear_index_extreme_fear_rebound has 38 events (needs_more_data, +0.234 R, interval [-0.311, +0.779]); crypto_fear_extreme_fear_rebound has 82 (needs_more_data, -0.336 R, [-0.661, -0.010]). Both under 100: nothing to decide yet; the widened fear copy is inconclusive (342 events, q 0.587). Your call on the wait.
 - Harvester: explore-20261012-1552, -1752 and -1954 timed out on the free model (opencode/big-pickle), 'free limit?' waits since 21:54 UTC. The Keeper can't see inside the black box: watch whether results arrive; if not, a free-model change is the owner's.
