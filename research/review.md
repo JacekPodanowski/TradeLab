@@ -1,6 +1,6 @@
 ---
 at: 2026-10-14 13:30 UTC
-lab: not read (the Developer builds; the Keeper checks the Lab)
+lab: broken: the analyzer restarts at its 768 MiB cap (For you: RAM_ANALYZER_MB); the harvester's free topics time out (For the Manager)
 by: Developer (Opus 5.5)
 ---
 # The evolver now invents its own filters

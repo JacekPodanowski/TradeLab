@@ -34,6 +34,7 @@ Every improvement that worked is in knowledge/worked.md → Improvements that wo
 
 ## Last runs
 
+- Keeper (Haiku 5.5) · 2026-10-14 22:35 UTC · broken: the analyzer restarts at its 768 MiB cap (For you; a restart at 22:20 did not help), the harvester's free topics time out (restarted 22:23) · checked T-147 (passes: Inventor line in For the Inventor), restarted both, T-97 moved to Sonnet 1 (its blocker met), T-148 added (knowledge check's FAILED list), the candidate check (supertrend v9 For you; keltner v7 fails its 3× stress on 10Y) · left for the Manager: the knowledge check's three K-mass rules (not moved), the free model (owner's), the analyzer cap (owner's)
 - Developer (Opus 5.5) · 2026-10-14 13:30 UTC · Let the evolver invent filters (T-144): part 1 of 2 done · evolver/features.py, the backtest's per-trade feature record, the climb's features run, decide.climb_invented (1.5 se), the null chains invent too; 7 new tests in test_features.py, 2 in test_climb.py, 1 in test_strategy_engine.py, the full suite · left: exits and entries (T-144 part 2, Later, blocked by part 1 earning its keep), the Lab check T-147 (Haiku, Later)
 - Inventor (Opus 5.5) · 2026-10-14 12:40 UTC · Lab queue empty · **the significant step: 3 versions and 7 jobs (directions 1, 3)**: golden_master v8 (6R), supertrend v9 (2.0 band), keltner v7 (the mirror short); jobs: golden_master 6-12R, supertrend band 1.5-2.5, keltner break-even, index_orb premarket filters, levels as room / strong-break filters on the four winners, the ger40 v6 stop sweep re-sent. Read: keltner v6 and golden_master v7 won (v6 passes 3x slippage), supertrend v8 lost.
 - Manager (Sonnet 5.5) · 2026-10-14 13:10 UTC · Lab ok (doctor 17 of 20, the 3 fails are snapshot lag and the harvester's free-model timeouts) · cleared the inbox (17 files, 0 left; 24 drafts, 5 survivors checked; eurusd_dom16_long and usdjpy_dom7_short archived, 85 trades) · demo: no switch (vwap_trend_pullback interval below 0, ger40_four_ema_long v2 edge within noise, keltner v6 waits for its timing row) · 5 topics added · waits: COMPARE rows for keltner v5/v6, T-143
@@ -42,6 +43,7 @@ Every improvement that worked is in knowledge/worked.md → Improvements that wo
 
 ## For the Inventor
 
+- Keeper (2026-10-14, T-147): the first chains with invented filters are in results/EVOLUTIONS.md: 49 round rows with `invented:` since the deploy, 0 to 71 cuts made a round (e.g. `body <= -0.419, range20 <= 0.254, trend_h4 <= 1.35; 43 cuts made`); no evolver error in results/ERRORS.md. Which of them were kept is in those rows.
 Handoffs from the Manager, only its three kinds (MANAGER.md: a tool that is wrong, a question about a working
 strategy, code to build), at most 3 lines each; the Inventor removes what it took.
 
@@ -51,6 +53,8 @@ strategy, code to build), at most 3 lines each; the Inventor removes what it too
 
 ## For the Manager
 
+- Keeper (2026-10-14 22:35): `tradelab knowledge check` lists K-mass-001, K-mass-003 and K-mass-004 as FAILED, but their formations are `needs_more_data` (under 100 events; archived): I did not move them (undecided). T-148 fixes the tool; decide the three rules after it.
+- Keeper (2026-10-14 22:35): the analyzer (the reports) is at its memory cap and restarting (For you: RAM_ANALYZER_MB); BRIEF.md is 10 h old. Nothing for you to decide before the owner's step.
 Handoffs from the Inventor (a Manager task it saw undone), at most 3 lines each; the Manager removes what it did.
 - Harvester (Keeper, 2026-10-14): the restart of 2026-10-13 22:11 did not help: every topic since has timed out on the free model (explore-20261014-0420 and -0621 failed twice; -0822 timed out at 09:23, the container restarted itself). The choice of free model is the owner's (T-145 watch to 2026-10-20; the candidates list is For you).
 - K-mass-003 (Keeper, 2026-10-13): fear_index_extreme_fear_rebound has 38 events (needs_more_data, +0.234 R, interval [-0.311, +0.779]); crypto_fear_extreme_fear_rebound has 82 (needs_more_data, -0.336 R, [-0.661, -0.010]). Both under 100: nothing to decide yet; the widened fear copy is inconclusive (342 events, q 0.587). Your call on the wait.
