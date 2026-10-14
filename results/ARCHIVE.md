@@ -3,13 +3,15 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- nothing
+- formation **opening_week_tuesday_tell**: superseded by opening_week_tuesday_tell_wide (the same claim on more data: rejected); 251 events; excess +0.05 R; as a trade -0.06R after costs on 252
+- formation **opening_week_tuesday_tell_wide**: rejected; 11,613 events; excess -0.00 R; as a trade -0.20R after costs on 12,892
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-14 · **pivot_boundary_breakout** · 3Y -0.030R/tr on 1697 (not above +0.02: no edge now), 10Y -660.8R (-0.12R/tr) on 5678: none overall
 - strategy: 2026-10-14 · **fractal_bos_displacement** · 3Y -0.14R/tr ±0.03 on 3818: loses now, the interval is below 0
 - strategy: 2026-10-14 · **fib_retracement_pullback** · 3Y -0.07R/tr ±0.05 on 1435: loses now, the interval is below 0
 - strategy: 2026-10-14 · **dax_h4_trend_ma200_macd** · 3Y -0.020R/tr on 658 (not above +0.02: no edge now), 10Y -85.2R (-0.04R/tr) on 2293: none overall
+- strategy: 2026-10-14 · **armani_formula_xauusd** · 3Y -0.008R/tr on 862 (not above +0.02: no edge now), 10Y -194.4R (-0.08R/tr) on 2346: none overall
 - strategy: 2026-10-13 · **xngusd_weekday_seasonality** · 3Y -0.41R/tr ±0.05 on 620: loses now, the interval is below 0
 - strategy: 2026-10-13 · **vol_regime_momentum_d1** · 3Y +0.006R/tr on 1099 (not above +0.02: no edge now), 10Y -7.9R (-0.00R/tr) on 2752: none overall
 - strategy: 2026-10-13 · **three_day_pullback** · 3Y -0.040R/tr on 781 (not above +0.02: no edge now), 10Y -116.7R (-0.04R/tr) on 2662: none overall
@@ -108,7 +110,13 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-10-03 · **intraday_momentum** · 3Y -0.08R/tr ±0.04 on 1599 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02)
 - strategy: 2026-10-03 · **ema_pullback** · 3Y -0.10R/tr ±0.02 on 9612 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02)
 - strategy: 2026-10-03 · **donchian_trend** · 3Y -0.05R/tr ±0.04 on 4683 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02)
+- formation: 2026-10-14 · **sr_touch_count_bounce** (+ its inverse) · rejected (its inverse too); 1,806,159 events; excess -0.00 R
 - formation: 2026-10-14 · **sr_level_age_decay** · rejected; 264,519 events; excess +0.01 R; as a trade -0.31R after costs on 344,510
+- formation: 2026-10-14 · **opening_week_tuesday_tell_wide** · rejected; 11,613 events; excess -0.00 R; as a trade -0.20R after costs on 12,892
+- formation: 2026-10-14 · **opening_week_tuesday_tell** · superseded by opening_week_tuesday_tell_wide (the same claim on more data: rejected); 251 events; excess +0.05 R; as a trade -0.06R after costs on 252
+- formation: 2026-10-14 · **open_test_drive_reversal** · rejected; 5,550 events; excess +0.02 R; as a trade -0.22R after costs on 7,471
+- formation: 2026-10-14 · **open_drive_continuation** · rejected; 2,673 events; excess +0.05 R; as a trade -0.18R after costs on 2,644
+- formation: 2026-10-14 · **modified_hikkake** · rejected; 30,182 events; excess -0.00 R; as a trade -0.10R after costs on 40,832
 - formation: 2026-10-14 · **fib_retracement_reaction** · rejected; 95,050 events; excess -0.01 R; as a trade -0.22R after costs on 127,117
 - formation: 2026-10-14 · **daily_abnormal_return_reversal** · rejected; 962 events; excess +0.00 R; as a trade -0.12R after costs on 956
 - formation: 2026-10-14 · **daily_abnormal_return_continuation** · rejected; 803 events; excess -0.05 R; as a trade -0.22R after costs on 808

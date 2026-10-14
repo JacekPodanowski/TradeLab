@@ -1,0 +1,80 @@
+# Harvested from explore-20261014-0239#1 by the free research agents (2026-10-14); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: eurusd_dom16_long
+  version: 1
+  name: EURUSD long on the 16th day of the month (TDOM)
+  author: webharvester
+  created: '2026-10-14'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: EURUSD. Trading-day-of-month seasonality: buy at the day''s open on the 16th day of the
+    month and hold to the day''s close. Buy-at-open / sell-at-close, one trade per month, no intraday filter. From Larry Williams''
+    "Long Term Secrets to Short Term Trading" TDOM rule; BacktestMarket reports EURUSD gains on the 16th over decades of daily
+    data (and USDJPY falls on the 7th, gold rises on Fridays, the S&P 500 rises on day 1, the Dow is bullish the first 6 days
+    and bearish days 7-9). Revisits the failed turn-of-month / third-Friday calendar lines with a different axis: a specific
+    within-month day direction, not the turn of month or expiry. Source: https://backtestmarket.com/en/blog/high-potential-days-strategy
+
+    '
+  tags:
+  - seasonality
+  - calendar
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261014-0239#1
+market:
+  symbols:
+  - EURUSD
+  timeframes:
+  - H1
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 23h
+params:
+  dom: 16
+  sl_atr: 2.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+open:
+  long:
+    trigger: day_of_month() == $dom
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  time_exit: 23h
+evolution:
+  tune:
+    dom:
+      role: entry
+      min: 1
+      max: 28
+      step: 1
+    sl_atr:
+      role: stop
+      min: 1.0
+      max: 3.0
+      step: 0.5
+  constraints: []
+risk:
+  size: default

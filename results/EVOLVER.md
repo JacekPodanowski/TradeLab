@@ -3,7 +3,7 @@
 Written by the research worker after each evolver step (T-43), from data/evolver/ (docs/EVOLUTION.md). The chains themselves, round by round: results/EVOLUTIONS.md.
 
 - **waits:** no
-- **climbing:** C-0223 envelope_reversion_index@v1, stage variants, e0, round 1, since 2026-10-14T02:36, 33 backtests (3 from backfill cells), 53 queued
+- **climbing:** nothing
 
 ## Last search per family
 
@@ -26,6 +26,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 | ema_pullback>NAS100 | ema_pullback@v1>NAS100 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T17:14 | refused | 0.15 | 51 | 0 | no finding: best swing_bars 5→8: d +0.01R < 0.10 p=0.105 (137 tried in the family) |
 | ema_pullback>XAUUSD | ema_pullback@v1>XAUUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T17:34 | refused | 0.15 | 51 | 0 | no finding: best swing_bars 5→8: d +0.02R < 0.10 p=0.0789 (159 tried in the family) |
 | ema_pullback>XTIUSD | ema_pullback@v1>XTIUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T17:24 | refused | 0.15 | 51 | 0 | no finding: best +fresh_trend: d +0.04R < 0.10 p=0.0848 (148 tried in the family) |
+| envelope_reversion_index | envelope_reversion_index@v1 · costs_v3 · climb2 | 2026-10-14T02:40 | nothing | 0.07 | 104 | 3 | no evolution: no step better on train, at full and half steps |
 | fx_ema_cross_daily_trend | fx_ema_cross_daily_trend@v1 · costs_v3 · climb2 | 2026-10-11T19:31 | nothing | 0.00 | 20 | 0 | no evolution: no step better on train, at full and half steps |
 | ger40_four_ema_long | ger40_four_ema_long@v2 · costs_v3 · climb2 | 2026-10-12T12:59 | nothing | 0.14 | 107 | 2 | no evolution: no step better on train, at full and half steps |
 | ger40_h1_dual_ma_long_trend | ger40_h1_dual_ma_long_trend@v6 · costs_v3 · climb2 | 2026-10-13T13:36 | nothing | 0.01 | 50 | 0 | no evolution: no step better on train, at full and half steps |
@@ -109,7 +110,6 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 
 ## Last 30 events
 
-- 2026-10-13T11:38 SEARCH gold_friday_reversal variant=gold_friday_reversal@v1 search=C-0208: climb (10Y +27.9R on 510): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
 - 2026-10-13T11:39 REFUSED gold_friday_reversal variant=gold_friday_reversal@v1 search=C-0208: no evolution: no step better on train, at full and half steps
 - 2026-10-13T11:39 SEARCH gold_turn_of_month variant=gold_turn_of_month@v1 search=C-0209: climb (10Y +21.3R on 150): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
 - 2026-10-13T11:39 REFUSED gold_turn_of_month variant=gold_turn_of_month@v1 search=C-0209: no evolution: no step better on train, at full and half steps
@@ -139,3 +139,4 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 - 2026-10-14T01:07 SEARCH keltner_breakout variant=keltner_breakout@v6 search=C-0222: climb (10Y +251.0R on 3454): train 2016-04-01..2023-04-01, check ..2026-04-01, 10 tracks
 - 2026-10-14T01:34 REFUSED keltner_breakout variant=keltner_breakout@v6 search=C-0222: no evolution: no step better on train, at full and half steps
 - 2026-10-14T02:36 SEARCH envelope_reversion_index variant=envelope_reversion_index@v1 search=C-0223: climb (10Y +10.8R on 342): train 2016-04-01..2023-04-01, check ..2026-04-01, 3 tracks
+- 2026-10-14T02:40 REFUSED envelope_reversion_index variant=envelope_reversion_index@v1 search=C-0223: no evolution: no step better on train, at full and half steps

@@ -1,6 +1,6 @@
 # Formations: the Formationer's verdicts
 
-needs_more_data 12 · rejected 5
+needs_more_data 12 · rejected 1
 
 Excess = the claim's trade in R before costs vs the same trade on random bars at the same hour and volatility (study 3; a value marked ATR is from an older study, waiting for its re-test); q = Benjamini-Hochberg over every test ever run. Backtest = the claim as a trade after costs (a screen unless the excess passed FDR). Rules: src/tradelab/formations/run.py.
 
@@ -18,8 +18,4 @@ Excess = the claim's trade in R before costs vs the same trade on random bars at
 | [disc_xauusd_h4_252699_up02](disc_xauusd_h4_252699_up02.md) | needs_more_data | 980 | +0.036 R | [-0.031, +0.102] | 0.8127 | -0.001R | inconclusive: excess +0.04 R, q 0.813; as a trade -0.00R after costs on 1543 |
 | [trend_crash_rebound_wide](trend_crash_rebound_wide.md) | needs_more_data | 144 | -0.002 R | [-0.152, +0.147] | 0.9972 | +0.054R | inconclusive: excess -0.00 R, q 0.997; as a trade +0.05R after costs on 337 |
 | [quarter_hour_boundary_reversal](quarter_hour_boundary_reversal.md) | needs_more_data | - | - | - | - | - | its worker died 3 times (out of memory?): too big for this machine's research memory (LAB_RAM_MB) |
-| [open_drive_continuation](open_drive_continuation.md) | rejected | 2673 | +0.049 R | [+0.011, +0.087] | 0.2642 | -0.185R | no edge: excess +0.05 R, 90% CI top +0.09 < 0.1; as a trade -0.19R after costs on 2644 |
-| [open_test_drive_reversal](open_test_drive_reversal.md) | rejected | 5550 | +0.022 R | [-0.002, +0.045] | 0.5229 | -0.223R | no edge: excess +0.02 R, 90% CI top +0.04 < 0.1; as a trade -0.22R after costs on 7471 |
-| [sr_touch_count_bounce_inverse](sr_touch_count_bounce_inverse.md) | rejected | 1806159 | +0.003 R | [+0.002, +0.004] | 0.0936 | -0.606R / -0.262R at 3.32 ATR | edge +0.00 R (q 0.094) doesn't pay: -0.61R after costs; with a 3.32-ATR stop -0.26R |
-| [modified_hikkake](modified_hikkake.md) | rejected | 30182 | -0.002 R | [-0.011, +0.007] | 1.0000 | -0.098R | no edge: excess -0.00 R, 90% CI top +0.01 < 0.1; as a trade -0.10R after costs on 40832 |
-| [sr_touch_count_bounce](sr_touch_count_bounce.md) | rejected | 1806159 | -0.002 R | [-0.003, -0.001] | 0.0936 | - | moves the other way: excess -0.00 R (q 0.094); the inverse sr_touch_count_bounce_inverse: rejected |
+| [opening_week_tuesday_tell_wide](opening_week_tuesday_tell_wide.md) | rejected | 11613 | -0.000 R | [-0.023, +0.023] | - | -0.199R | no edge: excess -0.00 R, 90% CI top +0.02 < 0.1; as a trade -0.20R after costs on 12892 |

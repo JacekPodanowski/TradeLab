@@ -405,3 +405,9 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-14 · **cross_session_momentum_gold** · rejected; 4,120 events; excess -0.01 R; as a trade -0.33R after costs on 3,961
 - 2026-10-14 · **daily_abnormal_return_continuation** · rejected; 803 events; excess -0.05 R; as a trade -0.22R after costs on 808
 - 2026-10-14 · **daily_abnormal_return_reversal** · rejected; 962 events; excess +0.00 R; as a trade -0.12R after costs on 956
+- 2026-10-14 · **modified_hikkake** · rejected; 30,182 events; excess -0.00 R; as a trade -0.10R after costs on 40,832
+- 2026-10-14 · **open_drive_continuation** · rejected; 2,673 events; excess +0.05 R; as a trade -0.18R after costs on 2,644
+- 2026-10-14 · **open_test_drive_reversal** · rejected; 5,550 events; excess +0.02 R; as a trade -0.22R after costs on 7,471
+- 2026-10-14 · **sr_touch_count_bounce** (+ its inverse) · rejected (its inverse too); 1,806,159 events; excess -0.00 R
+- 2026-10-14 · **opening_week_tuesday_tell** · superseded by opening_week_tuesday_tell_wide (the same claim on more data: rejected); 251 events; excess +0.05 R; as a trade -0.06R after costs on 252
+- 2026-10-14 · **opening_week_tuesday_tell_wide** · rejected; 11,613 events; excess -0.00 R; as a trade -0.20R after costs on 12,892

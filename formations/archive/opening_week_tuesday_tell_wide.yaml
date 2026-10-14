@@ -1,0 +1,58 @@
+# Written by the Formationer (formations/widen.py): opening_week_tuesday_tell on more symbols and timeframes,
+# because its own test was inconclusive on the full 10 years. Tested like any formation.
+formation: '1'
+id: opening_week_tuesday_tell_wide
+name: Opening-week Tuesday-close directional tell (widened)
+kind: breakout
+source: {type: widened, ref: opening_week_tuesday_tell, summary: 'opening_week_tuesday_tell on more data: + AUDUSD,
+    BTCUSD, ETHUSD, EURJPY, EURUSD, GBPJPY, GBPUSD, GER40, JP225, NZDUSD, SOLUSD, UK100, USDCAD, USDCHF, USDJPY,
+    XAGUSD, XAUUSD, XMRUSD, XNGUSD, XRPUSD, XTIUSD, H1 (its own test was inconclusive on the full 10 years: inconclusive:
+    excess +0.05 R, q 0.914; as a trade -0.05R after costs on 252). Written by the Formationer 2026-10-14, tested
+    like any formation.'}
+description: 'Detected on the Tuesday H4 bar where price first closes in the top third (long) or bottom third (short)
+  of the highest-high/lowest-low range of the prior two sessions. Approximate: the source builds the range from
+  Monday+Tuesday regular-trading-hours only, while this draft uses the last 12 H4 bars (about two calendar days)
+  of a 24h CFD session; it removes the effect of simple proximity being a one-bar-crossing event but not of session
+  filtering. Claim follows the source: the first break of the opening range continues in the detect side''s direction
+  over the rest of the week.
+
+  '
+market:
+  symbols: [NAS100, US500, AUDUSD, BTCUSD, ETHUSD, EURJPY, EURUSD, GBPJPY, GBPUSD, GER40, JP225, NZDUSD, SOLUSD,
+    UK100, USDCAD, USDCHF, USDJPY, XAGUSD, XAUUSD, XMRUSD, XNGUSD, XRPUSD, XTIUSD]
+  timeframes: [H1, H4]
+session:
+  timezone: America/New_York
+  windows:
+  - ['09:30', '16:00']
+params: {range_bars: 12, thresh: 0.66}
+indicators:
+  atr: {fn: atr, length: 14}
+  hh: {fn: highest, length: $range_bars}
+  ll: {fn: lowest, length: $range_bars}
+detect: {long: 'weekday_in(tue) and cross_above((close - ll) / (hh - ll), $thresh)', short: 'weekday_in(tue) and
+    cross_below((close - ll) / (hh - ll), 1 - $thresh)'}
+claim: {horizon: 2d, direction: with, move_atr: 1.0}
+status: rejected
+results:
+  tested: '2026-10-14'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 11613
+  excess_r: -0.0
+  ci: [-0.023, 0.023]
+  p: 0.99821
+  q: null
+  hit: 0.5
+  baseline_hit: 0.456
+  backtest:
+    trades: 12892
+    e_r: -0.199
+    ci: [-0.219, -0.178]
+    pf: 0.66
+    total_r: -2564.4
+    cost_atr: 0.203
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.00 R, 90% CI top +0.02 < 0.1; as a trade -0.20R after costs on 12892'
+  report: results/formations/opening_week_tuesday_tell_wide.md

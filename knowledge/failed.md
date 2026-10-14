@@ -311,6 +311,7 @@ adds a line whenever a test fails (knowledge/README.md). The full files are in `
 - **A tight range (1.2 ATR high to low) over 12 bars, before a 2-ATR move up within 6 bars (XMRUSD H1)** · formation disc_xmrusd_h1_252699_up01 → archived: rejected; 762 events; excess -0.08 R; as a trade -0.64R after costs on 1,083 (2026-10-13)
 - **A steady fall of 1.7 ATR over 12 bars, before a 2-ATR move up within 6 bars (XMRUSD H1)** · formation disc_xmrusd_h1_252699_up02 → archived: rejected; 555 events; excess +0.01 R; as a trade -0.59R after costs on 829 (2026-10-13)
 - **Bitcoin and Ether rise in the month after the crypto fear index reads extreme fear (widened)** · formation crypto_fear_extreme_fear_rebound_wide → archived: rejected; 127 events; excess -0.29 R; as a trade -0.38R after costs on 355 (2026-10-13)
+- **Opening-week Tuesday-close directional tell (widened)** · formation opening_week_tuesday_tell_wide → archived: rejected; 11,613 events; excess -0.00 R; as a trade -0.20R after costs on 12,892 (2026-10-14)
 ## Strategies
 - **donchian_trend** · strategy → 3Y -0.05R/tr ±0.04 on 4683 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02) (archived 2026-10-03)
 - **ema_pullback** · strategy → 3Y -0.10R/tr ±0.02 on 9612 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02) (archived 2026-10-03)

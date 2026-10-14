@@ -15,11 +15,11 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `low-turnover-index-trend-rules-after-costs` | result in research/inbox/free/low-turnover-index-trend-rules-after-costs.md (2026-10-14) · 16 searches of about 10 |
 | `prorealcode-index-fx-h1-strategy-scan` | result in research/inbox/free/prorealcode-index-fx-h1-strategy-scan.md (2026-10-14) · 23 searches of about 10 |
 | `mql5-codebase-gold-index-h1-h4-scan` | result in research/inbox/free/mql5-codebase-gold-index-h1-h4-scan.md (2026-10-14) · 13 searches of about 10 |
-| `explore-20261014-0105` | result in research/inbox/free/explore-20261014-0105.md (2026-10-14) · 13 searches of about 15 |
 | `explore-20261014-0115` | result in research/inbox/free/explore-20261014-0115.md (2026-10-14) · 4 searches of about 15 |
 | `explore-20261014-0138` | result in research/inbox/free/explore-20261014-0138.md (2026-10-14) · 11 searches of about 15 |
 | `explore-20261014-0155` | result in research/inbox/free/explore-20261014-0155.md (2026-10-14) · 30 searches of about 15 |
 | `explore-20261014-0220` | result in research/inbox/free/explore-20261014-0220.md (2026-10-14) · 12 searches of about 15 |
+| `explore-20261014-0239` | result in research/inbox/free/explore-20261014-0239.md (2026-10-14) · 20 searches of about 15 |
 
 ## Imports
 
@@ -27,12 +27,14 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-10-14 | `strategies/usdjpy_dom7_short/v1.tsf.yaml` | explore-20261014-0239#1 | testing |
+| 2026-10-14 | `strategies/eurusd_dom16_long/v1.tsf.yaml` | explore-20261014-0239#1 | testing |
 | 2026-10-14 | `strategies/envelope_reversion_index/v1.tsf.yaml` | explore-20261014-0220#3 | testing |
-| 2026-10-14 | `formations/opening_week_tuesday_tell.yaml` | explore-20261014-0220#2 | testing |
-| 2026-10-14 | `strategies/armani_formula_xauusd/v1.tsf.yaml` | explore-20261014-0220#1 | testing |
-| 2026-10-14 | `formations/open_test_drive_reversal.yaml` | explore-20261014-0155#2 | testing |
-| 2026-10-14 | `formations/open_drive_continuation.yaml` | explore-20261014-0155#1 | testing |
-| 2026-10-14 | `formations/modified_hikkake.yaml` | explore-20261014-0138#2 | testing |
+| 2026-10-14 | `opening_week_tuesday_tell` |  | archived: superseded by opening_week_tuesday_tell_wide (the same claim on more data: rejec |
+| 2026-10-14 | `armani_formula_xauusd` | explore-20261014-0220#1 | archived: 3Y -0.008R/tr on 862 (not above +0.02: no edge now), 10Y -194.4R (-0.08R/tr) on  |
+| 2026-10-14 | `open_test_drive_reversal` |  | archived: rejected; 5,550 events; excess +0.02 R; as a trade -0.22R after costs on 7,471 |
+| 2026-10-14 | `open_drive_continuation` |  | archived: rejected; 2,673 events; excess +0.05 R; as a trade -0.18R after costs on 2,644 |
+| 2026-10-14 | `modified_hikkake` |  | archived: rejected; 30,182 events; excess -0.00 R; as a trade -0.10R after costs on 40,832 |
 | 2026-10-14 | `pivot_boundary_breakout` | explore-20261014-0138#1 | archived: 3Y -0.030R/tr on 1697 (not above +0.02: no edge now), 10Y -660.8R (-0.12R/tr) on |
 | 2026-10-14 | `cross_session_momentum_gold` |  | archived: rejected; 4,120 events; excess -0.01 R; as a trade -0.33R after costs on 3,961 |
 | 2026-10-14 | `fractal_bos_displacement` | explore-20261014-0105#3 | archived: 3Y -0.14R/tr ±0.03 on 3818: loses now, the interval is below 0 |
@@ -45,5 +47,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-14 | `index_golden_cross` | low-turnover-index-trend-rules-after-costs#2 | invalid: dry run: never fires: true on 0 of 1546 US500 H4 bars in the last year (a condit |
 | 2026-10-14 | `strategies/index_sma200_timing/v1.tsf.yaml` | low-turnover-index-trend-rules-after-costs#1 | testing |
 | 2026-10-14 | `fib_retracement_pullback` | fibonacci-retracement-reaction-vs-random#3 | archived: 3Y -0.07R/tr ±0.05 on 1435: loses now, the interval is below 0 |
-| 2026-10-14 | `fib_retracement_reaction` |  | archived: rejected; 95,050 events; excess -0.01 R; as a trade -0.22R after costs on 127,11 |
-| 2026-10-14 | `sr_level_age_decay` |  | archived: rejected; 264,519 events; excess +0.01 R; as a trade -0.31R after costs on 344,5 |

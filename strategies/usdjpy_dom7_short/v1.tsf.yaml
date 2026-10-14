@@ -1,0 +1,78 @@
+# Harvested from explore-20261014-0239#1 by the free research agents (2026-10-14); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: usdjpy_dom7_short
+  version: 1
+  name: USDJPY short on the 7th day of the month (TDOM)
+  author: webharvester
+  created: '2026-10-14'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: USDJPY. Trading-day-of-month seasonality: sell at the day''s open on the 7th day of the
+    month and hold to the day''s close. Buy-at-open / sell-at-close equivalent, one trade per month, no intraday filter. BacktestMarket
+    reports the Japanese Yen tends to gain versus the US Dollar on the 7th day of the month (so USDJPY falls), over decades
+    of daily data. Same TDOM family as the EURUSD day-16 long. Source: https://backtestmarket.com/en/blog/high-potential-days-strategy
+
+    '
+  tags:
+  - seasonality
+  - calendar
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261014-0239#1
+market:
+  symbols:
+  - USDJPY
+  timeframes:
+  - H1
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 23h
+params:
+  dom: 7
+  sl_atr: 2.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+open:
+  short:
+    trigger: day_of_month() == $dom
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  time_exit: 23h
+evolution:
+  tune:
+    dom:
+      role: entry
+      min: 1
+      max: 28
+      step: 1
+    sl_atr:
+      role: stop
+      min: 1.0
+      max: 3.0
+      step: 0.5
+  constraints: []
+risk:
+  size: default
