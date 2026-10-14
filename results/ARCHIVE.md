@@ -117,6 +117,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - formation: 2026-10-14 · **open_test_drive_reversal** · rejected; 5,550 events; excess +0.02 R; as a trade -0.22R after costs on 7,471
 - formation: 2026-10-14 · **open_drive_continuation** · rejected; 2,673 events; excess +0.05 R; as a trade -0.18R after costs on 2,644
 - formation: 2026-10-14 · **modified_hikkake** · rejected; 30,182 events; excess -0.00 R; as a trade -0.10R after costs on 40,832
+- formation: 2026-10-14 · **gold_comex_open_decline** · rejected; 2,580 events; excess +0.02 R; as a trade -0.20R after costs on 4,293
 - formation: 2026-10-14 · **fib_retracement_reaction** · rejected; 95,050 events; excess -0.01 R; as a trade -0.22R after costs on 127,117
 - formation: 2026-10-14 · **daily_abnormal_return_reversal** · rejected; 962 events; excess +0.00 R; as a trade -0.12R after costs on 956
 - formation: 2026-10-14 · **daily_abnormal_return_continuation** · rejected; 803 events; excess -0.05 R; as a trade -0.22R after costs on 808

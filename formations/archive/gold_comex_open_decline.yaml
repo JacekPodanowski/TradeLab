@@ -42,4 +42,26 @@ claim:
   horizon_bars: 12
   direction: with
   move_atr: 1.0
-status: untested
+status: rejected
+results:
+  tested: '2026-10-14'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 2580
+  excess_r: 0.019
+  ci: [-0.013, 0.051]
+  p: 0.33358
+  q: 0.7726
+  hit: 0.507
+  baseline_hit: 0.498
+  backtest:
+    trades: 4293
+    e_r: -0.195
+    ci: [-0.221, -0.169]
+    pf: 0.68
+    total_r: -838.1
+    cost_atr: 0.214
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.02 R, 90% CI top +0.05 < 0.1; as a trade -0.20R after costs on 4293'
+  report: results/formations/gold_comex_open_decline.md

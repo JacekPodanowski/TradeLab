@@ -24,4 +24,17 @@ indicators:
   mood: {fn: sentiment, field: crypto}
 detect: {short: 'time_is("00:00") and mood > 75'}
 claim: {horizon: 28d, direction: with, move_atr: 2.0}
-status: untested
+status: needs_more_data
+results:
+  tested: '2026-10-14'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 42
+  excess_r: 0.164
+  ci: [-0.343, 0.671]
+  p: 0.58324
+  q: null
+  hit: 0.381
+  baseline_hit: 0.304
+  why: 42 events < 100
+  report: results/formations/crypto_extreme_greed_pullback.md

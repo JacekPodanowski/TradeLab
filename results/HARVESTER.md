@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** idle
+**Agent:** running `explore-20261014-0420` since 2026-10-14T04:20:53Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -15,11 +15,11 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `low-turnover-index-trend-rules-after-costs` | result in research/inbox/free/low-turnover-index-trend-rules-after-costs.md (2026-10-14) · 16 searches of about 10 |
 | `prorealcode-index-fx-h1-strategy-scan` | result in research/inbox/free/prorealcode-index-fx-h1-strategy-scan.md (2026-10-14) · 23 searches of about 10 |
 | `mql5-codebase-gold-index-h1-h4-scan` | result in research/inbox/free/mql5-codebase-gold-index-h1-h4-scan.md (2026-10-14) · 13 searches of about 10 |
-| `explore-20261014-0220` | result in research/inbox/free/explore-20261014-0220.md (2026-10-14) · 12 searches of about 15 |
 | `explore-20261014-0239` | result in research/inbox/free/explore-20261014-0239.md (2026-10-14) · 20 searches of about 15 |
 | `explore-20261014-0258` | result in research/inbox/free/explore-20261014-0258.md (2026-10-14) · 5 searches of about 15 |
 | `explore-20261014-0337` | result in research/inbox/free/explore-20261014-0337.md (2026-10-14) · 16 searches of about 15 |
 | `explore-20261014-0355` | result in research/inbox/free/explore-20261014-0355.md (2026-10-14) · 79 searches of about 15 |
+| `explore-20261014-0420` | running |
 
 ## Imports
 
@@ -27,7 +27,7 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-10-14 | `formations/gold_comex_open_decline.yaml` | explore-20261014-0355 | testing |
+| 2026-10-14 | `gold_comex_open_decline` |  | archived: rejected; 2,580 events; excess +0.02 R; as a trade -0.20R after costs on 4,293 |
 | 2026-10-14 | `beanbag_xauusd_m5_trend` | explore-20261014-0258#2 | archived: 3Y -0.19R/tr ±0.04 on 1549: loses now, the interval is below 0 |
 | 2026-10-14 | `strategies/usdjpy_dom7_short/v1.tsf.yaml` | explore-20261014-0239#1 | testing |
 | 2026-10-14 | `strategies/eurusd_dom16_long/v1.tsf.yaml` | explore-20261014-0239#1 | testing |
