@@ -3,7 +3,7 @@
 Written by the research worker after each evolver step (T-43), from data/evolver/ (docs/EVOLUTION.md). The chains themselves, round by round: results/EVOLUTIONS.md.
 
 - **waits:** no
-- **climbing:** C-0222 keltner_breakout@v6, stage variants, e0, round 1, since 2026-10-14T01:07, 110 backtests (8 from backfill cells), 117 queued
+- **climbing:** C-0222 keltner_breakout@v6, stage variants, e0, round 2, since 2026-10-14T01:07, 227 backtests (8 from backfill cells), 50 queued
 
 ## Last search per family
 

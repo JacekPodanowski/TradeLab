@@ -10,13 +10,15 @@ Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only 
   - keltner_breakout@v6 (new): 3Y +0.14R/tr ±0.08 on 1180 · 5Y +0.10R/tr ±0.06 on 1860 · 10Y +0.07R/tr ±0.05 on 3454
   - supertrend_ema200_trend@v8 (new): 3Y +0.24R/tr ±0.16 on 471 · 5Y +0.16R/tr ±0.13 on 755 · 10Y +0.18R/tr ±0.11 on 1312
   - … 6 more
-- formation verdicts: 1 new or moved → results/formations/INDEX.md:
-  - fib_retracement_reaction: rejected (no edge: excess -0.01 R, 90% CI top -0.00 < 0.1; as a trade -0.22R after costs on 127117)
-- job answers: 19 new → results/jobs/<name>.md: auto-placebo-gold_h4_donchian_2r-v1, auto-placebo-golden_master-v7, auto-placebo-keltner_breakout-v5 …
+- formation verdicts: 3 new or moved → results/formations/INDEX.md:
+  - daily_abnormal_return_continuation: rejected (no edge: excess -0.05 R, 90% CI top -0.01 < 0.1; as a trade -0.22R after costs on 808)
+  - cross_session_momentum_gold: rejected (no edge: excess -0.00 R, 90% CI top +0.02 < 0.1; as a trade -0.33R after costs on 3961)
+  - … 1 more
+- job answers: 21 new → results/jobs/<name>.md: auto-placebo-gold_h4_donchian_2r-v1, auto-placebo-golden_master-v7, auto-placebo-keltner_breakout-v5 …
 - evolver: 5 search(es) → results/EVOLVER.md: 5 kept, 0 refused, 0 error(s)
   - gold_h4_donchian_2r: nothing (no evolution: no step better on train, at full and half steps)
   - golden_master: nothing (no evolution: no step better on train, at full and half steps)
-- drafts from the free agents → research/intake.jsonl: 4 archived, 12 imported, 1 invalid
+- drafts from the free agents → research/intake.jsonl: 4 archived, 13 imported, 1 invalid
 - archived: 4 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-14 · **fib_retracement_pullback** · 3Y -0.07R/tr ±0.05 on 1435: loses now, the interval is below 0
   - 2026-10-14 · **dax_h4_trend_ma200_macd** · 3Y -0.020R/tr on 658 (not above +0.02: no edge now), 10Y -85.2R (-0.04R/tr) on 2293: 
@@ -27,6 +29,7 @@ Decisions left for the Manager:
 - survivors to check: bb_rsi_mean_reversion_h4@v1 (both tests answered); bb_rsi_mean_reversion_h4@v2 (both tests answered); ger40_four_ema_long@v1 (both tests answered) … (45 in all) → results/BACKFILL.md, results/jobs/
 - harvested drafts that survived (review against the item's Rules, MANAGER.md task 4): xauusd_h4_donchian, xauusd_h4_breakout_ema, golden_master, bb_rsi_mean_reversion_h4, ger40_h1_dual_ma_long_trend …
 - 'looks broken' items: 5 → results/ARCHIVE.md: strategy apex_180d_breakout: v1: 31 trades over 10Y (under 100): untes; strategy concretum_donchian_trend: v1: 41 trades over 10Y (under 100):; strategy xagusd_h1_ema_cross: v1: 16 trades over 10Y (under 100): unte …
+- archive rule lists 1 strategy family(ies), 3 formation(s) → `tradelab archive suggest`
 - with the Inventor (7 days): apex_180d_breakout, btc_asian_sweep_reclaim, concretum_donchian_trend, ema200_adx_gold_cross, fx_ema_cross_daily_trend …
 - formations inconclusive on all 10 years: fear_index_extreme_fear_rebound_wide, trend_crash_rebound_wide, disc_audusd_h1_252699_down06, disc_audusd_h4_252699_down01, disc_ger40_h1_252699_down06 …
 
@@ -36,13 +39,15 @@ Decisions left for the Manager:
   - keltner_breakout@v6 (new): 3Y +0.14R/tr ±0.08 on 1180 · 5Y +0.10R/tr ±0.06 on 1860 · 10Y +0.07R/tr ±0.05 on 3454
   - supertrend_ema200_trend@v8 (new): 3Y +0.24R/tr ±0.16 on 471 · 5Y +0.16R/tr ±0.13 on 755 · 10Y +0.18R/tr ±0.11 on 1312
   - … 6 more
-- formation verdicts: 1 new or moved → results/formations/INDEX.md:
-  - fib_retracement_reaction: rejected (no edge: excess -0.01 R, 90% CI top -0.00 < 0.1; as a trade -0.22R after costs on 127117)
-- job answers: 19 new → results/jobs/<name>.md: auto-placebo-gold_h4_donchian_2r-v1, auto-placebo-golden_master-v7, auto-placebo-keltner_breakout-v5 …
+- formation verdicts: 3 new or moved → results/formations/INDEX.md:
+  - daily_abnormal_return_continuation: rejected (no edge: excess -0.05 R, 90% CI top -0.01 < 0.1; as a trade -0.22R after costs on 808)
+  - cross_session_momentum_gold: rejected (no edge: excess -0.00 R, 90% CI top +0.02 < 0.1; as a trade -0.33R after costs on 3961)
+  - … 1 more
+- job answers: 21 new → results/jobs/<name>.md: auto-placebo-gold_h4_donchian_2r-v1, auto-placebo-golden_master-v7, auto-placebo-keltner_breakout-v5 …
 - evolver: 5 search(es) → results/EVOLVER.md: 5 kept, 0 refused, 0 error(s)
   - gold_h4_donchian_2r: nothing (no evolution: no step better on train, at full and half steps)
   - golden_master: nothing (no evolution: no step better on train, at full and half steps)
-- drafts from the free agents → research/intake.jsonl: 4 archived, 12 imported, 1 invalid
+- drafts from the free agents → research/intake.jsonl: 4 archived, 13 imported, 1 invalid
 - archived: 4 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-14 · **fib_retracement_pullback** · 3Y -0.07R/tr ±0.05 on 1435: loses now, the interval is below 0
   - 2026-10-14 · **dax_h4_trend_ma200_macd** · 3Y -0.020R/tr on 658 (not above +0.02: no edge now), 10Y -85.2R (-0.04R/tr) on 2293: 
@@ -53,9 +58,10 @@ Decisions left for the Inventor:
 - with the Inventor (7 days): apex_180d_breakout, btc_asian_sweep_reclaim, concretum_donchian_trend, ema200_adx_gold_cross, fx_ema_cross_daily_trend …
 - formations inconclusive on all 10 years: fear_index_extreme_fear_rebound_wide, trend_crash_rebound_wide, disc_audusd_h1_252699_down06, disc_audusd_h4_252699_down01, disc_ger40_h1_252699_down06 …
 
-## Inbox: 9 file(s) waiting → research/inbox/free/<name>.md
+## Inbox: 10 file(s) waiting → research/inbox/free/<name>.md
 - explore-20261014-0046: nothing testable → read for: tools
 - explore-20261014-0105: testable 3 (1 strategy, 2 formation), files imported 3
+- explore-20261014-0115: testable 2 (1 formation, 1 rule), files imported 1
 - fibonacci-retracement-reaction-vs-random: testable 3 (1 strategy, 1 formation, 1 rule), files imported 2
 - levels-touch-count-and-age-effect: testable 3 (2 formation, 1 rule), files imported 2
 - low-turnover-index-trend-rules-after-costs: testable 3 (2 strategy, 1 rule), files imported 1

@@ -50,4 +50,26 @@ claim:
   horizon_bars: 6
   direction: with
   move_atr: 1.0
-status: untested
+status: rejected
+results:
+  tested: '2026-10-14'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 962
+  excess_r: 0.002
+  ci: [-0.044, 0.048]
+  p: 0.9432
+  q: 1.0
+  hit: 0.341
+  baseline_hit: 0.35
+  backtest:
+    trades: 956
+    e_r: -0.118
+    ci: [-0.164, -0.071]
+    pf: 0.74
+    total_r: -112.4
+    cost_atr: 0.098
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.00 R, 90% CI top +0.05 < 0.1; as a trade -0.12R after costs on 956'
+  report: results/formations/daily_abnormal_return_reversal.md

@@ -1,0 +1,75 @@
+# Harvested from explore-20261014-0115#1 by the free research agents (2026-10-14); imported untested (T-64).
+formation: '1'
+id: cross_session_momentum_gold
+name: Gold/silver session momentum continuing into the Asian session
+kind: continuation
+source:
+  type: paper
+  ref: Wenling Wei (2026) - Who Moves the Price? Trading-Session Return Decomposition and Cross-Session Momentum in Gold and
+    Silver Markets, SSRN 7257240
+  link: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7257240
+  summary: 'Hourly spot XAU/USD and XAG/USD, 22 Jul 2024 - 7 Aug 2026, split into Asia (00:00-08:00 UTC), Europe (08:00-14:30
+    UTC) and US (14:30-24:00 UTC): session returns show short-horizon momentum, lag-1 autocorrelation +0.13 for gold and +0.12
+    for silver, concentrated in continuation into the Asian session. Asia produced 77.2% of gold''s cumulative log return,
+    the US session subtracted. Before costs a session-momentum rule beats buy-and-hold; after 0.02% per position change only
+    the long-only variant survives (net Sharpe 1.68 gold, 0.84 silver).
+
+    '
+  harvest: explore-20261014-0115#1
+description: 'A completed US session (14:30-24:00 UTC) that closed up is followed by a positive Asian session (00:00-08:00
+  UTC) more often than chance; a US session that closed down is followed by a weak Asian session. Tested as the raw lag-1
+  session-return autocorrelation the paper reports, not only its long-only trading variant.
+
+  '
+market:
+  symbols:
+  - XAUUSD
+  - XAGUSD
+  timeframes:
+  - M30
+session:
+  timezone: UTC
+  windows:
+  - - '14:30'
+    - '23:30'
+params: {}
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  ses:
+    fn: session_range
+    start: '14:30'
+    end: '23:30'
+detect:
+  long: ses.just_completed and ses.close > ses.open
+  short: ses.just_completed and ses.close < ses.open
+claim:
+  horizon_bars: 16
+  direction: with
+  move_atr: 0.5
+status: rejected
+results:
+  tested: '2026-10-14'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 4120
+  excess_r: -0.005
+  ci: [-0.025, 0.016]
+  p: 0.70845
+  q: 1.0
+  hit: 0.666
+  baseline_hit: 0.669
+  warnings: ['random bars reach the 0.5-ATR target first 67% of the time (> 60%): a wider target makes it a real
+      claim']
+  backtest:
+    trades: 3961
+    e_r: -0.329
+    ci: [-0.349, -0.309]
+    pf: 0.34
+    total_r: -1302.3
+    cost_atr: 0.359
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.00 R, 90% CI top +0.02 < 0.1; as a trade -0.33R after costs on 3961'
+  report: results/formations/cross_session_momentum_gold.md
