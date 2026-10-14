@@ -1,0 +1,45 @@
+# Harvested from explore-20261014-0355 by the free research agents (2026-10-14); imported untested (T-64).
+formation: '1'
+id: gold_comex_open_decline
+name: Gold declines into the COMEX open / New York session
+kind: timing
+source:
+  type: book
+  ref: Dimitri Speck, 'The Strange Intraday Behaviour of Gold' in The Gold Cartel (Palgrave, 2013); Speck, 'Price Anomalies
+    in the Gold Market', Gold-Eagle (2005)
+  link: https://www.gold-eagle.com/article/price-anomalies-gold-market
+  summary: 'Gold''s average intraday path falls during New York / COMEX trading hours and rises during the remaining (Asian
+    and European) hours. Over 1991-2005 (several thousand intraday days): 948 days gold fell in New York while rising overseas
+    vs only 543 the reverse (ratio > 2:1; more than 2:1 before May 2001). The irregularity is dated to start 5 August 1993
+    (the 1993 Fed meeting).
+
+    '
+  harvest: explore-20261014-0355
+description: 'Shortly after the COMEX open in New York (08:20 ET) gold tends to decline through the London PM fixing and the
+  New York session; the offsetting rise happens overnight / in Asia-Europe. Tested as a timing formation: at the COMEX open,
+  expect a downward move over the next few hours.
+
+  '
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - M15
+  - H1
+session:
+  timezone: America/New_York
+  windows:
+  - - 08:15
+    - 08:45
+params: {}
+indicators:
+  atr:
+    fn: atr
+    length: 14
+detect:
+  short: time_in("08:15", "08:30")
+claim:
+  horizon_bars: 12
+  direction: with
+  move_atr: 1.0
+status: untested
