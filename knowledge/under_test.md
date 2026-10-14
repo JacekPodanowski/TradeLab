@@ -118,8 +118,8 @@ comes in only with its test (knowledge/README.md).
 **Source:** Baker & Wurgler (2006), Investor Sentiment and the Cross-Section of Stock Returns, Journal of Finance 61(4); Brown & Cliff (2004), Journal of Empirical Finance 11(1).
 **Evidence:** paper.
 **Tested by:** formation crypto_extreme_greed_pullback (BTCUSD, ETHUSD), formation fear_index_extreme_greed_pullback (US500, NAS100); both read the `sentiment` indicator
-**Result (formation fear_index_extreme_greed_pullback, 2026-10-14):** needs_more_data: 20 events < 100 → results/formations/fear_index_extreme_greed_pullback.md
-**Result (formation crypto_extreme_greed_pullback, 2026-10-14):** needs_more_data: 42 events < 100 → results/formations/crypto_extreme_greed_pullback.md
+**Result (formation fear_index_extreme_greed_pullback, 2026-10-14):** needs_more_data (archived): 20 events < 100 → results/formations/fear_index_extreme_greed_pullback.md
+**Result (formation crypto_extreme_greed_pullback, 2026-10-14):** needs_more_data (archived): 42 events < 100 → results/formations/crypto_extreme_greed_pullback.md
 **Use:** if greed does predict falls, a short or a risk-reduction filter at extreme greed; if not, mood is used only on the fear side.
 
 ### K-mass-003 · After the crowd's fear index falls below 25, stocks rise over the next month more often than on random days

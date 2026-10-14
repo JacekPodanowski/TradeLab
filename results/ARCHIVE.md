@@ -3,9 +3,7 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- formation **crypto_extreme_greed_pullback**: superseded by crypto_extreme_greed_pullback_wide (the same claim on more data: needs_more_data); 42 events; excess +0.16 R
-- formation **fear_index_extreme_greed_pullback**: superseded by fear_index_extreme_greed_pullback_wide (the same claim on more data: rejected); 20 events; excess +0.69 R
-- formation **fear_index_extreme_greed_pullback_wide**: rejected; 180 events; excess -0.05 R; as a trade -0.25R after costs on 444
+- nothing
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-14 · **pivot_boundary_breakout** · 3Y -0.030R/tr on 1697 (not above +0.02: no edge now), 10Y -660.8R (-0.12R/tr) on 5678: none overall
