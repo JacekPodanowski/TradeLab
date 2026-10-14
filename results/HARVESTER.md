@@ -2,24 +2,22 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** running `explore-20261014-1023` since 2026-10-14T10:24:11Z
+**Agent:** running `tv-nas100-us500-h1-h4-published-rules` since 2026-10-14T11:24:13Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
 | topic | state |
 |---|---|
-| `method-price-path-clustering-before-moves` | result in research/inbox/free/method-price-path-clustering-before-moves.md (2026-10-14) · 6 searches of about 10 |
-| `method-evolutionary-search-step-rules` | result in research/inbox/free/method-evolutionary-search-step-rules.md (2026-10-14) · 0 searches of about 10 |
-| `levels-touch-count-and-age-effect` | result in research/inbox/free/levels-touch-count-and-age-effect.md (2026-10-14) · 6 searches of about 10 |
-| `fibonacci-retracement-reaction-vs-random` | result in research/inbox/free/fibonacci-retracement-reaction-vs-random.md (2026-10-14) · 7 searches of about 10 |
-| `low-turnover-index-trend-rules-after-costs` | result in research/inbox/free/low-turnover-index-trend-rules-after-costs.md (2026-10-14) · 16 searches of about 10 |
-| `prorealcode-index-fx-h1-strategy-scan` | result in research/inbox/free/prorealcode-index-fx-h1-strategy-scan.md (2026-10-14) · 23 searches of about 10 |
-| `mql5-codebase-gold-index-h1-h4-scan` | result in research/inbox/free/mql5-codebase-gold-index-h1-h4-scan.md (2026-10-14) · 13 searches of about 10 |
+| `tv-nas100-us500-h1-h4-published-rules` | running |
+| `ctrader-cbots-gold-fx-h1-h4-scan` | queued |
+| `quantconnect-d1-trend-and-carry-rules-after-costs` | queued |
+| `crypto-btc-eth-h4-d1-published-trend-rules` | queued |
+| `why-intraday-index-edges-vanish-after-costs` | queued |
 | `explore-20261014-0355` | result in research/inbox/free/explore-20261014-0355.md (2026-10-14) · 79 searches of about 15 |
 | `explore-20261014-0420` | failed (2 tries): give it a new id to run it again |
 | `explore-20261014-0621` | failed (2 tries): give it a new id to run it again |
 | `explore-20261014-0822` | failed (2 tries): give it a new id to run it again |
-| `explore-20261014-1023` | running |
+| `explore-20261014-1023` | queued (retry 1) |
 
 ## Imports
 
@@ -29,8 +27,8 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 |---|---|---|---|
 | 2026-10-14 | `gold_comex_open_decline` |  | archived: rejected; 2,580 events; excess +0.02 R; as a trade -0.20R after costs on 4,293 |
 | 2026-10-14 | `beanbag_xauusd_m5_trend` | explore-20261014-0258#2 | archived: 3Y -0.19R/tr ±0.04 on 1549: loses now, the interval is below 0 |
-| 2026-10-14 | `strategies/usdjpy_dom7_short/v1.tsf.yaml` | explore-20261014-0239#1 | testing |
-| 2026-10-14 | `strategies/eurusd_dom16_long/v1.tsf.yaml` | explore-20261014-0239#1 | testing |
+| 2026-10-14 | `strategies/usdjpy_dom7_short/v1.tsf.yaml` | explore-20261014-0239#1 | archived |
+| 2026-10-14 | `strategies/eurusd_dom16_long/v1.tsf.yaml` | explore-20261014-0239#1 | archived |
 | 2026-10-14 | `strategies/envelope_reversion_index/v1.tsf.yaml` | explore-20261014-0220#3 | testing |
 | 2026-10-14 | `opening_week_tuesday_tell` |  | archived: superseded by opening_week_tuesday_tell_wide (the same claim on more data: rejec |
 | 2026-10-14 | `armani_formula_xauusd` | explore-20261014-0220#1 | archived: 3Y -0.008R/tr on 862 (not above +0.02: no edge now), 10Y -194.4R (-0.08R/tr) on  |
