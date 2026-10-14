@@ -1,6 +1,6 @@
 ---
 at: 2026-10-14 02:30 UTC
-lab: not checked (Developer run)
+lab: ok (Keeper 2026-10-14 10:10 UTC: the Trader trading, bundle the same, the free topics still time out)
 by: Developer (Opus 5.5)
 ---
 # One page sets each strategy against holding and against random entries

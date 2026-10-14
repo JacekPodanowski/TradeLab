@@ -34,6 +34,7 @@ Every improvement that worked is in knowledge/worked.md → Improvements that wo
 
 ## Last runs
 
+- Keeper (Haiku 5.5) · 2026-10-14 10:10 UTC · Lab ok (doctor 17 of 20 pass; the Trader TRADING, 0 positions, bundle the same, VPS checkout clean at 10:01; the three fails: the cron and Trader lines are snapshot lag, the harvester times out) · T-146 done (comparison page on main); the candidates list (For you); Lab digest in the journal; 2 lines for the Manager · left: the cron check (PC only, Haiku 1), T-145 watch (to 2026-10-20), T-133 (blocked)
 - Developer (Opus 5.5) · 2026-10-14 02:30 UTC · One comparison page for drift and day-trading strategies (direction 9 part 2): done ·
   research/compare.py → results/COMPARE.md and results/data/compare.csv, written by the research worker every 10 minutes when it
   changed (`tradelab research compare` prints it anywhere: it reads only results/); 7 new tests, the reached suite, a dry run on
@@ -43,19 +44,6 @@ Every improvement that worked is in knowledge/worked.md → Improvements that wo
 - Researcher (Opus 5.5) · 2026-10-14 06:00 · inflation squeeze held, CNN mood 45 (fear), narrow rally (breadth 6) · K-mass-002 contradicted (failed.md), K-mass-001/003 inconclusive (crypto fear went the wrong way), K-mass-004 added: two greed-side tests (crypto_extreme_greed_pullback, fear_index_extreme_greed_pullback)
 - Manager (Sonnet 5.5) · 2026-10-14 01:10 UTC · Lab ok (doctor: Trader flat and TRADING, heartbeat 3 s; 4 explore topics still time out on the free model, T-145) · cleared the inbox (8 files, 0 left; 12 imported drafts left to the Lab, tokyo_fix_gotobi checked) · demo: **ger40_h1_dual_ma_long_trend switched on, pin v6** (swing score 3.57/3.03/3.01, placebo and 3x stress passed); xauusd donchian v5 / breakout_ema wait for their timing placebo (drift candidates), keltner v3/v4 fail the 3x stress on 10Y · K-mass-001/003: needs_more_data, kept under test · 2 topics added.
 - Keeper (Haiku 5.5) · 2026-10-13 22:20 UTC · broken: the free research topics explore-20261013-1306 to -1909 timed out on the free model ("free limit?", harvester log 14:06 to 21:10 UTC), restart of the harvester asked (`restart service=harvester`, answer pending); doctor's 3 fails were the Trader's and lab_ops' snapshot lag, re-checked in the run note · T-141 done (docs hours), T-142 done (both fear formations under 100 events, verdicts in TODO History); 5 topics sent (Research plan), 1 database scan of 5 · left for the Manager: the 5 answered topics in topics.yaml (review, then remove), K-mass-003's two verdicts (For the Manager), T-127 (DATA.md's last pass 2026-10-09 has none of the 7 new symbols yet: a check for the next weekly pass)
-- Developer (Opus 5.5) · 2026-10-13 13:30 UTC · Sentiment in the engine (K-mass-003): done · `sentiment` indicator
-  (strategy/indicators.py): CNN's index, its indicators' raw values or the crypto index as of the bar's close, a day's
-  reading only from the next UTC midnight, unknown after 5 days without one; the validator warns W_LIVE_DATA (the Trader has
-  no results/, so it never trades there yet); the PC helper runs such a file only on the VPS's copy of the CSV · formations
-  fear_index_extreme_fear_rebound (US500, NAS100) and crypto_fear_extreme_fear_rebound (BTCUSD, ETHUSD) test K-mass-003 ·
-  7 new tests, the reached suite · left: the verdicts (Haiku check T-142). Also fixed: every evolver plan failed since 11:59 UTC on
-  vol_regime_momentum_d1's archived file; a chain whose base file is gone now ends as `gone`.
-- Inventor (Opus 5.5) · 2026-10-13 12:40 UTC · Lab queue empty · **the significant step: 5 versions and 7 jobs to the Lab
-  (directions 1, 2)**: keltner v4 (break-even), ger40 dual-MA v6 (260-point target, from the sweep), the signal exit for three
-  watched families (ichimoku_tk_cloud v2, fx_ema_cross_daily_trend v2, turtle_fixed_bracket v2); jobs: keltner new markets,
-  stop and band sweeps, supertrend and ger40 stop sweeps, golden_master target sweep, ger40_four_ema stop sweep. Read:
-  **keltner_breakout v3 proven (4 of 10)**; index_orb v4, ger40 v4/v5, golden_master v6 lost; jp225 and London opens archived.
-
 ## For the Inventor
 
 Handoffs from the Manager, only its three kinds (MANAGER.md: a tool that is wrong, a question about a working
@@ -68,6 +56,8 @@ strategy, code to build), at most 3 lines each; the Inventor removes what it too
 ## For the Manager
 
 Handoffs from the Inventor (a Manager task it saw undone), at most 3 lines each; the Manager removes what it did.
+- Inbox (Keeper, 2026-10-14 10:10): 10 `explore-20261014-*` files waiting (the Lab stops its idle research at 12): review them in the Manager run.
+- Harvester (Keeper, 2026-10-14): the restart of 2026-10-13 22:11 did not help: every topic since has timed out on the free model (explore-20261014-0420 and -0621 failed twice; -0822 timed out at 09:23, the container restarted itself). The choice of free model is the owner's (T-145 watch to 2026-10-20; the candidates list is For you).
 - K-mass-003 (Keeper, 2026-10-13): fear_index_extreme_fear_rebound has 38 events (needs_more_data, +0.234 R, interval [-0.311, +0.779]); crypto_fear_extreme_fear_rebound has 82 (needs_more_data, -0.336 R, [-0.661, -0.010]). Both under 100: nothing to decide yet; the widened fear copy is inconclusive (342 events, q 0.587). Your call on the wait.
 - Harvester: explore-20261012-1552, -1752 and -1954 timed out on the free model (opencode/big-pickle), 'free limit?' waits since 21:54 UTC. The Keeper can't see inside the black box: watch whether results arrive; if not, a free-model change is the owner's.
 - docs: the Keeper's hours are fixed (KEEPER.md, TODO.md, MANAGER.md, the prompts, docs/AI_TEAM.md, docs/DOCKER.md, docs/DEVELOPER.md). The Inventor's and Manager's UTC hours in README, docs/AI_TEAM.md, docs/GITHUB.md, docs/DOCKER.md and agent/prompts/inventor.md are T-141 (Haiku 1), a Keeper task.
