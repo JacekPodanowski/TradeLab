@@ -121,6 +121,11 @@ For the Manager).
 5. **PLAN.md → Waiting for the Lab:** remove each line whose answer arrived (named in the digest).
 6. **TODO.md tidy:** History keeps the 10 newest lines; a task or For you line that is plainly done or no longer
    true is corrected (CLAUDE.md, Rules of work 8), never a `· WORKING` slot.
+7. **Old branches** (owner, 2026-10-14): `git fetch --prune origin`, then for every remote branch but `main`:
+   merged into `main` (`git branch -r --merged origin/main`) and no commit in the last 24 h → delete it
+   (`git push origin --delete <branch>`); not merged and no commit for 14 days → one For you line in TODO.md
+   ("Delete old branch <name>? last commit <date>, <subject>"), never deleted by you. One line in the run note:
+   how many deleted, which wait for the owner.
 
 ## Task 5 · Keep the docs true
 
