@@ -3,10 +3,11 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- strategy **fib_retracement_pullback**: 3Y -0.07R/tr ±0.05 on 1435: loses now, the interval is below 0
+- strategy **dax_h4_trend_ma200_macd**: 3Y -0.020R/tr on 658 (not above +0.02: no edge now), 10Y -85.2R (-0.04R/tr) on 2293: none overall
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-14 · **fib_retracement_pullback** · 3Y -0.07R/tr ±0.05 on 1435: loses now, the interval is below 0
+- strategy: 2026-10-14 · **dax_h4_trend_ma200_macd** · 3Y -0.020R/tr on 658 (not above +0.02: no edge now), 10Y -85.2R (-0.04R/tr) on 2293: none overall
 - strategy: 2026-10-13 · **xngusd_weekday_seasonality** · 3Y -0.41R/tr ±0.05 on 620: loses now, the interval is below 0
 - strategy: 2026-10-13 · **vol_regime_momentum_d1** · 3Y +0.006R/tr on 1099 (not above +0.02: no edge now), 10Y -7.9R (-0.00R/tr) on 2752: none overall
 - strategy: 2026-10-13 · **three_day_pullback** · 3Y -0.040R/tr on 781 (not above +0.02: no edge now), 10Y -116.7R (-0.04R/tr) on 2662: none overall
@@ -534,6 +535,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - **index_trend_hold**: 3Y +0.043R/tr on 362 works now, but 10Y -32.6R (-0.03R/tr) on 1215: a new regime, or luck? (with the Inventor since 2026-10-12)
 - **lw_vol_breakout_f**: 3Y +0.025R/tr on 732 works now, but 10Y -5.2R (-0.00R/tr) on 2350: a new regime, or luck? (with the Inventor since 2026-10-12)
 - **nas100_macd_session**: 3Y +0.050R/tr on 361 works now, but 10Y -34.5R (-0.03R/tr) on 1180: a new regime, or luck? (with the Inventor since 2026-10-11)
+- **nas100_macd_us_session**: 3Y +0.036R/tr on 371 works now, but 10Y -40.8R (-0.03R/tr) on 1207: a new regime, or luck? (with the Inventor since 2026-10-14)
 - **nas100_midday_long**: 3Y +0.034R/tr on 1541 works now, but 10Y -18.2R (-0.00R/tr) on 5144: a new regime, or luck? (with the Inventor since 2026-10-09)
 - **nas100_monday_ny_long**: 3Y +0.289R/tr on 310 works now, but 10Y -78.7R (-0.08R/tr) on 1022: a new regime, or luck? (with the Inventor since 2026-10-09)
 - **nas100_orb30_break**: 3Y +0.051R/tr on 694 works now, but 10Y -62.4R (-0.03R/tr) on 2276: a new regime, or luck? (with the Inventor since 2026-10-09)

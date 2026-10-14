@@ -2,7 +2,41 @@
 
 The evolver's climb (T-69, docs/EVOLUTION.md §4): from a family's best version, every round tries each tune param one step down and up and each optional filter on or off on **train**, keeps the steps better than the current best (total and R a trade higher, 80-125% of its trades, the gain >= 1 standard error, >= 60% of the years), combines them, and the round's best is evolution e<k>. **Check** (the last 36 months before the holdout) is read once, after the chain: the pick is the latest evolution at least the base's total and R a trade there, on >= 100 trades. Hints = how far the round's starting trades went (MFE, from the backtest's own record): the why of a change, never its judge.
 
-**Now:** C-0218 gold_h4_donchian_2r@v1 (10Y +26.5R on 405), stage variants, e0 after 2 round(s); each round's numbers below once it ends.
+## nas100_macd_us_session: C-0221 from nas100_macd_us_session@v1 · 2026-10-14 · **nothing**
+
+no evolution: no step better on train, at full and half steps. Qualified by 3Y +13.5R on 371, 5Y +35.5R on 613; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 48 backtests (1 from backfill cells), 0.05 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | - | -54.3R (-0.065R/tr, 836, score -2.03) | - | 16 | 0 | losers at +1R first 0%, winners' MFE 1.00R, TP 43%, stops back +1R 25% | no |
+| 2 (½ step) | e1 | - | -54.3R (-0.065R/tr, 836, score -2.03) | - | 4 | 0 | losers at +1R first 0%, winners' MFE 1.00R, TP 43%, stops back +1R 25% | no |
+
+## stoch_daily_breakout_xauusd_h1: C-0220 from stoch_daily_breakout_xauusd_h1@v1 · 2026-10-14 · **nothing**
+
+no evolution: no step better on train, at full and half steps. Qualified by 10Y +10.1R on 659; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 55 backtests (0 from backfill cells), 0.07 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | - | -12.7R (-0.029R/tr, 431, score -0.88) | - | 21 | 0 | losers at +1R first 0%, winners' MFE 0.88R, TP 21%, stops back +1R 14% | no |
+| 2 (½ step) | e1 | - | -12.7R (-0.029R/tr, 431, score -0.88) | - | 6 | 0 | losers at +1R first 0%, winners' MFE 0.88R, TP 21%, stops back +1R 14% | no |
+
+## index_sma200_timing: C-0219 from index_sma200_timing@v1 · 2026-10-14 · **nothing**
+
+no evolution: no step better on train, at full and half steps. Qualified by 10Y +13.1R on 156; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 77 backtests (0 from backfill cells), 0.09 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | - | -1.0R (-0.008R/tr, 127, score -0.15) | - | 14 | 0 | losers at +1R first 4%, winners' MFE 2.84R, TP 0% | no |
+| 2 (½ step) | e1 | - | -1.0R (-0.008R/tr, 127, score -0.15) | - | 2 | 0 | losers at +1R first 4%, winners' MFE 2.84R, TP 0% | no |
+
+## gold_h4_donchian_2r: C-0218 from gold_h4_donchian_2r@v1 · 2026-10-14 · **nothing**
+
+no evolution: no step better on train, at full and half steps. Qualified by 10Y +26.5R on 405; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 48 backtests (0 from backfill cells), 0.06 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | - | -13.3R (-0.053R/tr, 251, score -0.85) | - | 17 | 0 | losers at +1R first 0%, winners' MFE 0.99R, TP 52%, stops back +1R 24% | no |
+| 2 (½ step) | e1 | - | -13.3R (-0.053R/tr, 251, score -0.85) | - | 4 | 0 | losers at +1R first 0%, winners' MFE 0.99R, TP 52%, stops back +1R 24% | no |
 
 ## golden_master: C-0217 from golden_master@v7 · 2026-10-14 · **nothing**
 
