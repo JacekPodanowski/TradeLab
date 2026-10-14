@@ -3,7 +3,7 @@
 Written by the research worker after each evolver step (T-43), from data/evolver/ (docs/EVOLUTION.md). The chains themselves, round by round: results/EVOLUTIONS.md.
 
 - **waits:** no
-- **climbing:** nothing
+- **climbing:** C-0223 envelope_reversion_index@v1, stage variants, e0, round 1, since 2026-10-14T02:36, 33 backtests (3 from backfill cells), 53 queued
 
 ## Last search per family
 
@@ -109,7 +109,6 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 
 ## Last 30 events
 
-- 2026-10-13T11:38 REFUSED gold_friday_calendar_long variant=gold_friday_calendar_long@v1 search=C-0207: no evolution: no step better on train, at full and half steps
 - 2026-10-13T11:38 SEARCH gold_friday_reversal variant=gold_friday_reversal@v1 search=C-0208: climb (10Y +27.9R on 510): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
 - 2026-10-13T11:39 REFUSED gold_friday_reversal variant=gold_friday_reversal@v1 search=C-0208: no evolution: no step better on train, at full and half steps
 - 2026-10-13T11:39 SEARCH gold_turn_of_month variant=gold_turn_of_month@v1 search=C-0209: climb (10Y +21.3R on 150): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
@@ -139,3 +138,4 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 - 2026-10-14T01:04 REFUSED nas100_macd_us_session variant=nas100_macd_us_session@v1 search=C-0221: no evolution: no step better on train, at full and half steps
 - 2026-10-14T01:07 SEARCH keltner_breakout variant=keltner_breakout@v6 search=C-0222: climb (10Y +251.0R on 3454): train 2016-04-01..2023-04-01, check ..2026-04-01, 10 tracks
 - 2026-10-14T01:34 REFUSED keltner_breakout variant=keltner_breakout@v6 search=C-0222: no evolution: no step better on train, at full and half steps
+- 2026-10-14T02:36 SEARCH envelope_reversion_index variant=envelope_reversion_index@v1 search=C-0223: climb (10Y +10.8R on 342): train 2016-04-01..2023-04-01, check ..2026-04-01, 3 tracks

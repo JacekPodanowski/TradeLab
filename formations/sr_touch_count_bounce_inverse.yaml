@@ -1,0 +1,61 @@
+# Written by the Formationer: the inverse of sr_touch_count_bounce (its event study moved against its claim).
+# Rewritten whenever sr_touch_count_bounce is tested; change sr_touch_count_bounce, not this file.
+formation: '1'
+id: sr_touch_count_bounce_inverse
+name: Support/resistance bounce conditioned on prior touch count (inverse)
+kind: reversal
+source: {type: inverted, ref: sr_touch_count_bounce, summary: 'The opposite of sr_touch_count_bounce: its event
+    study moved against its claim (2026-10-14). Written and tested by the Formationer together with it, never on
+    its own.'}
+description: 'Support = a rolling-window minimum; resistance = a rolling-window maximum (the papers add a width
+  gamma equal to the average price increment, i.e. a level zone, not a razor line). A "bounce" is price entering
+  the level zone from above (support) / below (resistance) and exiting back the way it came without penetrating;
+  a "penetration" exits the far side. The claim tested here: after price first reaches the level, if the level already
+  has >= min_touches previous bounces, price should move away from the level (bounce), not through it. The 2014
+  tick study found the effect at time scales of 45/60/90 seconds and no longer significant at 180 seconds; the 2021
+  minute study found it at 60- and 240-minute level-discovery windows.
+
+  '
+market:
+  symbols: [EURUSD, GBPUSD, XAUUSD, NAS100, US500, XTIUSD]
+  timeframes: [M1, M5, M15, H1, H4]
+session:
+  timezone: UTC
+  windows:
+  - ['00:00', '23:59']
+params: {min_touches: 2}
+indicators:
+  sr: {fn: sr_levels}
+  atr: {fn: atr, length: 14}
+detect: {long: 'cross_below(low, sr.support) and sr.support_touches >= $min_touches', short: 'cross_above(high,
+    sr.resistance) and sr.resistance_touches >= $min_touches'}
+claim: {horizon_bars: 10, direction: against, move_atr: 1.0}
+status: rejected
+results:
+  tested: '2026-10-14'
+  study_v: 4
+  inverted_from: sr_touch_count_bounce
+  period: 2016-04 .. 2026-04
+  events: 1806159
+  excess_r: 0.003
+  ci: [0.002, 0.004]
+  p: 1.0e-05
+  q: 0.0936
+  backtest:
+    trades: 2288099
+    e_r: -0.606
+    ci: [-0.609, -0.602]
+    pf: 0.23
+    total_r: -1385469.3
+    cost_atr: 0.663
+    bracket:
+      stop_atr: 3.32
+      cost_atr: 0.663
+      trades: 1740129
+      e_r: -0.262
+      ci: [-0.264, -0.26]
+      pf: 0.24
+      total_r: -456095.8
+      status: rejected
+  why: 'edge +0.00 R (q 0.094) doesn''t pay: -0.61R after costs; with a 3.32-ATR stop -0.26R'
+  report: results/formations/sr_touch_count_bounce_inverse.md

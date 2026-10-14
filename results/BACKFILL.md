@@ -1,11 +1,12 @@
-# BACKFILL  2026-10-14 01:50 UTC
-cells 1172: done 1172
+# BACKFILL  2026-10-14 02:32 UTC
+cells 1180: done 1180
 engine: ready
 read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge shows only when the interval stays above 0; ! = data warning (below); 5Y/10Y run first where 3Y is promising or 1Y or 3Y is positive, the other tracks last in the Lab's free time (held = waiting for 3Y, or for its symbol's history to finish downloading); stale = done under an older cost model, running again under costs v3; score = the version's swing score, its total R ÷ (sd of its daily R × √days) over all its tracks: the climb and the switch compare versions by it (CLAUDE.md task F, docs/EVOLUTION.md §4.2)
 
 | strategy | 1Y | 3Y | 5Y | 10Y |
 |---|---|---|---|---|
 | apex_180d_breakout@v1 | -4.8R 6tr (-0.81R/tr ±0.27) score -2.25 n<100 | +8.1R 20tr (+0.41R/tr ±1.83) score +0.37 n<100 | +8.1R 20tr (+0.41R/tr ±1.83) score +0.37 n<100 ! | +7.9R 31tr (+0.25R/tr ±1.41) score +0.30 n<100 ! |
+| armani_formula_xauusd@v1 | +3.9R 237tr (+0.02R/tr ±0.10) score +0.24 | -7.1R 862tr (-0.01R/tr ±0.05) score -0.24 | -97.3R 1395tr (-0.07R/tr ±0.04) score -2.56 | -194.4R 2346tr (-0.08R/tr ±0.03) score -4.02 |
 | bb_rsi_mean_reversion_h4@v1 | +4.6R 128tr (+0.04R/tr ±0.12) score +0.43 | +18.5R 371tr (+0.05R/tr ±0.07) score +0.97 | +20.3R 630tr (+0.03R/tr ±0.06) score +0.81 | +3.2R 1302tr (+0.00R/tr ±0.04) score +0.09 |
 | bb_rsi_mean_reversion_h4@v2 | +5.1R 128tr (+0.04R/tr ±0.12) score +0.47 | +20.4R 373tr (+0.05R/tr ±0.07) score +1.07 | +24.2R 633tr (+0.04R/tr ±0.06) score +0.97 | +16.6R 1319tr (+0.01R/tr ±0.04) score +0.48 |
 | btc_asian_sweep_reclaim@v1 | +11.6R 134tr (+0.09R/tr ±0.10) score +1.10 | +20.0R 422tr (+0.05R/tr ±0.07) score +0.89 | -13.9R 608tr (-0.02R/tr ±0.06) score -0.49 | -107.6R 997tr (-0.11R/tr ±0.05) score -2.65 ! |
@@ -17,6 +18,7 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | crypto_ma_momentum_d1@v1 | +4.3R 17tr (+0.25R/tr ±0.91) score +0.47 n<100 | +16.5R 59tr (+0.28R/tr ±0.46) score +1.00 n<100 | +11.7R 95tr (+0.12R/tr ±0.30) score +0.66 n<100 | +88.0R 138tr (+0.64R/tr ±0.98) score +1.07 ! |
 | disc_nas100_h1_252699_up06_f@v1 | -0.6R 74tr (-0.01R/tr ±0.13) score -0.10 n<100 | +18.4R 251tr (+0.07R/tr ±0.09) score +1.35 | +28.0R 408tr (+0.07R/tr ±0.07) score +1.61 | +9.1R 840tr (+0.01R/tr ±0.05) score +0.36 |
 | ema200_adx_gold_cross@v1 | +5.4R 262tr (+0.02R/tr ±0.20) score +0.17 | +100.5R 782tr (+0.13R/tr ±0.12) score +1.70 | +62.2R 1259tr (+0.05R/tr ±0.09) score +0.85 | -155.8R 2515tr (-0.06R/tr ±0.06) score -1.58 |
+| envelope_reversion_index@v1 | +5.8R 53tr (+0.11R/tr ±0.11) score +1.32 n<100 | +12.1R 136tr (+0.09R/tr ±0.08) score +1.38 | +8.7R 193tr (+0.04R/tr ±0.07) score +0.80 | +10.8R 342tr (+0.03R/tr ±0.05) score +0.76 |
 | fx_ema_cross_daily_trend@v1 | +0.6R 106tr (+0.01R/tr ±0.26) score +0.03 | +13.0R 319tr (+0.04R/tr ±0.14) score +0.44 | +20.3R 446tr (+0.05R/tr ±0.11) score +0.61 | -18.6R 981tr (-0.02R/tr ±0.07) score -0.40 |
 | fx_ema_cross_daily_trend@v2 | -3.8R 109tr (-0.04R/tr ±0.30) score -0.16 | +11.8R 325tr (+0.04R/tr ±0.22) score +0.23 | -1.6R 501tr (-0.00R/tr ±0.16) score -0.03 | -34.2R 994tr (-0.03R/tr ±0.11) score -0.45 |
 | gaussian_macd_rsi@v1 | +7.6R 39tr (+0.19R/tr ±0.23) score +1.35 n<100 | +6.4R 123tr (+0.05R/tr ±0.14) score +0.60 | -4.4R 222tr (-0.02R/tr ±0.11) score -0.30 | -3.9R 455tr (-0.01R/tr ±0.07) score -0.19 |
@@ -74,7 +76,6 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | opening_range_breakout@v1 | -8.6R 1526tr (-0.01R/tr ±0.07) score -0.07 | +94.2R 4594tr (+0.02R/tr ±0.04) score +0.39 | +530.1R 7651tr (+0.07R/tr ±0.03) score +1.61 | -728.2R 15279tr (-0.05R/tr ±0.02) score -1.58 |
 | opex_week_long@v1 | -2.8R 36tr (-0.08R/tr ±0.32) score -0.28 n<100 | +27.0R 108tr (+0.25R/tr ±0.25) score +1.07 | -6.3R 180tr (-0.03R/tr ±0.17) score -0.22 | -11.8R 359tr (-0.03R/tr ±0.12) score -0.31 |
 | orb_dynamic_range@v1 | +11.7R 510tr (+0.02R/tr ±0.09) score +0.32 | +60.0R 1525tr (+0.04R/tr ±0.05) score +0.97 | +122.8R 2543tr (+0.05R/tr ±0.04) score +1.53 | -227.2R 5047tr (-0.05R/tr ±0.03) score -2.07 |
-| pivot_boundary_breakout@v1 | -34.3R 540tr (-0.06R/tr ±0.10) score -0.77 | -50.4R 1697tr (-0.03R/tr ±0.06) score -0.61 | -69.0R 2849tr (-0.02R/tr ±0.05) score -0.66 | -660.8R 5678tr (-0.12R/tr ±0.03) score -4.64 |
 | rsi2_index_cfd_dip@v1 | +8.3R 24tr (+0.34R/tr ±0.23) score +1.97 n<100 | +11.6R 89tr (+0.13R/tr ±0.13) score +1.38 n<100 | +10.6R 117tr (+0.09R/tr ±0.12) score +1.06 | +8.0R 212tr (+0.04R/tr ±0.09) score +0.54 |
 | rsi_trend_pullback@v1 | -20.6R 549tr (-0.04R/tr ±0.13) score -0.39 | +64.0R 1517tr (+0.04R/tr ±0.08) score +0.64 | +45.5R 2386tr (+0.02R/tr ±0.06) score +0.37 | -159.2R 4713tr (-0.03R/tr ±0.04) score -0.99 |
 | rsi_trend_pullback@v2 | -5.9R 680tr (-0.01R/tr ±0.10) score -0.12 | +72.9R 1921tr (+0.04R/tr ±0.07) score +0.76 | +18.5R 3057tr (+0.01R/tr ±0.05) score +0.16 | -166.8R 5971tr (-0.03R/tr ±0.03) score -1.11 |

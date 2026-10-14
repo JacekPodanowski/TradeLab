@@ -1,0 +1,71 @@
+# Harvested from explore-20261014-0155#2 by the free research agents (2026-10-14); imported untested (T-64).
+formation: '1'
+id: open_test_drive_reversal
+name: Open-test-drive reversal (Market Profile)
+kind: reversal
+source:
+  type: practitioner
+  ref: AMT, Market Profile Opening Types; James Dalton, Mind Over Markets
+  link: https://amtbalance.com/opening-types
+  summary: 'Market Profile claim: if the first move probes one side of the open and is rejected, price then drives the other
+    way (an "Open Test Drive"). ES 2008-2026: 1,026 open-test-drive sessions, 55.8% continued in the direction of the drive.
+    The source flags the classification as fuzzy (OTD vs Open Rejection Reverse).
+
+    '
+  harvest: explore-20261014-0155#2
+description: 'A probe of the session low below the open that fails, followed by a close back above the open, is an open test
+  drive to the upside (mirror below the open for a downside drive); the drive side is expected to continue into the session.
+  Revisits the prose shape of the failed judas-swing / false-probe line, but the pivot here is the session open, not a prior
+  range high or low.
+
+  '
+market:
+  symbols:
+  - US500
+  - NAS100
+  timeframes:
+  - M5
+session:
+  timezone: America/New_York
+  windows:
+  - - 09:30
+    - '11:00'
+params: {}
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  sr:
+    fn: session_range
+    start: 09:30
+    end: '16:00'
+detect:
+  long: sr.low < sr.open and cross_above(close, sr.open)
+  short: sr.high > sr.open and cross_below(close, sr.open)
+claim:
+  horizon_bars: 30
+  direction: with
+  move_atr: 1.0
+status: rejected
+results:
+  tested: '2026-10-14'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 5550
+  excess_r: 0.022
+  ci: [-0.002, 0.045]
+  p: 0.12588
+  q: 0.5229
+  hit: 0.509
+  baseline_hit: 0.499
+  backtest:
+    trades: 7471
+    e_r: -0.223
+    ci: [-0.243, -0.203]
+    pf: 0.61
+    total_r: -1668.4
+    cost_atr: 0.261
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.02 R, 90% CI top +0.04 < 0.1; as a trade -0.22R after costs on 7471'
+  report: results/formations/open_test_drive_reversal.md

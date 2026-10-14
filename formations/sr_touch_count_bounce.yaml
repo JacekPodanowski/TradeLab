@@ -56,4 +56,18 @@ claim:
   horizon_bars: 10
   direction: with
   move_atr: 1.0
-status: testing
+status: rejected
+results:
+  tested: '2026-10-14'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 1806159
+  excess_r: -0.002
+  ci: [-0.003, -0.001]
+  p: 0.00629
+  q: 0.0936
+  hit: 0.48
+  baseline_hit: 0.482
+  why: 'moves the other way: excess -0.00 R (q 0.094); the inverse sr_touch_count_bounce_inverse: rejected'
+  report: results/formations/sr_touch_count_bounce.md
+  inverse: {id: sr_touch_count_bounce_inverse, status: rejected, file: formations/sr_touch_count_bounce_inverse.yaml}

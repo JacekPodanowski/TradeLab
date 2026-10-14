@@ -1,0 +1,215 @@
+# Harvested from explore-20261014-0220#1 by the free research agents (2026-10-14); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: armani_formula_xauusd
+  version: 1
+  name: Armani Formula 3.0 — H4 bias, H1 confirmation, M15 momentum trigger (XAUUSD)
+  author: webharvester
+  created: '2026-10-14'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD. A fully-specified, non-discretionary multi-timeframe long/short rule set posted
+    as a paid MQL5 job (Armani Formula 3.0, v1.1 defaults). Hierarchy: H4 = directional bias (EMA50, MA20 slope, RSI(14),
+    MACD(12,26,9), Bollinger(20,2), market structure); H1 = confirmation (same tools plus Stochastic(5,3,3) and ATR(14));
+    M15 = entry trigger (RSI, MACD histogram, Stochastic, candle close above the last 3-bar high / lower-60% close). Defaults:
+    H4MinScore 7 (bearish <=3), H1MinScore 6 (opposite <=3), M15 at least 4 triggers including >=1 momentum and >=1 candle,
+    ATR(H1,14) >= 2.0, ATR(M15,14) in [1.2, 8.0], SL = min(recent swing low, support low, entry low) - 0.20 x ATR(M15), TP1
+    = 1R, TP2 = 2R, move to break-even at +1R, ATR trailing after +1R; 1% equity risk per trade. ENGINE GAP: the source is
+    a weighted score engine (sums of boolean conditions, e.g. "H4 bullish score >= 7 of 11"). Our vocabulary cannot sum booleans,
+    so this draft encodes the hard alignment gates as conjunctions (H4 trend + momentum, H1 trend + momentum, M15 momentum
+    + price-action) and uses an ATR stop instead of the structure-derived stop. It is stricter than the source in places and
+    uses an ATR stop; the full score version needs new engine code. Source: https://www.mql5.com/en/job/247894
+
+    '
+  tags:
+  - multi-timeframe
+  - trend
+  - pullback
+  - xauusd
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261014-0220#1
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - M15
+  context_timeframes:
+  - H1
+  - H4
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: true
+  max_hold: 48h
+params:
+  ema_len: 50
+  ma_len: 20
+  rsi_len: 14
+  macd_fast: 12
+  macd_slow: 26
+  macd_sig: 9
+  stoch_k: 5
+  stoch_d: 3
+  bb_len: 20
+  bb_mult: 2.0
+  atr_len: 14
+  h4_rsi_bull: 55
+  h1_rsi_bull: 52
+  min_atr_h1: 2.0
+  min_atr_m15: 1.2
+  max_atr_m15: 8.0
+  sl_atr: 1.5
+  rr_tp2: 2.0
+  trail_atr: 1.0
+indicators:
+  ema50_h4:
+    fn: ema
+    length: $ema_len
+    tf: H4
+  ma20_h4:
+    fn: sma
+    length: $ma_len
+    tf: H4
+  rsi_h4:
+    fn: rsi
+    length: $rsi_len
+    tf: H4
+  macd_h4:
+    fn: macd
+    fast: $macd_fast
+    slow: $macd_slow
+    signal: $macd_sig
+    tf: H4
+  bb_h4:
+    fn: bbands
+    length: $bb_len
+    mult: $bb_mult
+    tf: H4
+  ema50_h1:
+    fn: ema
+    length: $ema_len
+    tf: H1
+  ma20_h1:
+    fn: sma
+    length: $ma_len
+    tf: H1
+  rsi_h1:
+    fn: rsi
+    length: $rsi_len
+    tf: H1
+  macd_h1:
+    fn: macd
+    fast: $macd_fast
+    slow: $macd_slow
+    signal: $macd_sig
+    tf: H1
+  bb_h1:
+    fn: bbands
+    length: $bb_len
+    mult: $bb_mult
+    tf: H1
+  atr_h1:
+    fn: atr
+    length: $atr_len
+    tf: H1
+  rsi_m15:
+    fn: rsi
+    length: $rsi_len
+  macd_m15:
+    fn: macd
+    fast: $macd_fast
+    slow: $macd_slow
+    signal: $macd_sig
+  stoch_m15:
+    fn: stoch
+    k: $stoch_k
+    d: $stoch_d
+  atr:
+    fn: atr
+    length: $atr_len
+  hh3:
+    fn: highest
+    length: 3
+  ll3:
+    fn: lowest
+    length: 3
+open:
+  long:
+    trigger: 'close > ema50_h4 and ma20_h4 > ema50_h4 and ma20_h4 > ma20_h4[1] and rsi_h4 > $h4_rsi_bull and macd_h4.line
+      > macd_h4.signal and macd_h4.hist > 0 and close > bb_h4.mid and close > ema50_h1 and ma20_h1 > ema50_h1 and rsi_h1 >
+      $h1_rsi_bull and macd_h1.line > macd_h1.signal and close > bb_h1.mid and atr_h1 >= $min_atr_h1 and atr >= $min_atr_m15
+      and atr <= $max_atr_m15 and (cross_above(rsi_m15, 50) or cross_above(macd_m15.line, macd_m15.signal) or cross_above(stoch_m15.k,
+      stoch_m15.d)) and (close > hh3[1] or (close - low) / (high - low) >= 0.4)
+
+      '
+    order:
+      type: market
+  short:
+    trigger: 'close < ema50_h4 and ma20_h4 < ema50_h4 and ma20_h4 < ma20_h4[1] and rsi_h4 < 45 and macd_h4.line < macd_h4.signal
+      and macd_h4.hist < 0 and close < bb_h4.mid and close < ema50_h1 and ma20_h1 < ema50_h1 and rsi_h1 < 48 and macd_h1.line
+      < macd_h1.signal and close < bb_h1.mid and atr_h1 >= $min_atr_h1 and atr >= $min_atr_m15 and atr <= $max_atr_m15 and
+      (cross_below(rsi_m15, 50) or cross_below(macd_m15.line, macd_m15.signal) or cross_below(stoch_m15.k, stoch_m15.d)) and
+      (close < ll3[1] or (close - low) / (high - low) <= 0.6)
+
+      '
+    order:
+      type: market
+  max_per_day: 6
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    atr: $sl_atr
+    mult: $rr_tp2
+  trailing:
+    type: atr
+    mult: $trail_atr
+    activate_r: 1.0
+evolution:
+  tune:
+    h4_rsi_bull:
+      role: filter
+      min: 50
+      max: 60
+      step: 1
+    h1_rsi_bull:
+      role: filter
+      min: 50
+      max: 55
+      step: 1
+    min_atr_h1:
+      role: filter
+      min: 1.0
+      max: 3.0
+      step: 0.5
+    sl_atr:
+      role: stop
+      min: 1.0
+      max: 2.5
+      step: 0.25
+    rr_tp2:
+      role: exit
+      min: 1.5
+      max: 2.5
+      step: 0.5
+    trail_atr:
+      role: exit
+      min: 0.5
+      max: 2.0
+      step: 0.25
+  constraints: []
+risk:
+  size: 1%

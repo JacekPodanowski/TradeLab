@@ -1,0 +1,115 @@
+# Harvested from explore-20261014-0220#3 by the free research agents (2026-10-14); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: envelope_reversion_index
+  version: 1
+  name: Envelope Reversion on index CFDs — buy the lower-band dip above the 200-day MA
+  author: webharvester
+  created: '2026-10-14'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: US500, NAS100, GER40. Long-only mean reversion inside a long-term uptrend: when price
+    closes below a moving-average envelope around the trend mean but is still above the 200-period trend MA, buy; exit when
+    price closes back above the upper envelope. No fixed stop (the source runs it without a stop), a time-stop as a backstop.
+    The source is a DAILY strategy on S&P 500 futures; we execute on H4 with D1 indicators. The exact MA length and envelope
+    width sit behind the vendor''s paywall (unknown); the envelope is encoded as Bollinger(20, mult) on D1 with mult as the
+    tunable width, and the trend filter as SMA(200) on D1. It revisits the failed daily index dip-buy line (rsi2_index_cfd_dip,
+    IBS reversion): the new evidence is a 25-year record with a band exit. Source: https://www.algomatictrading.com/post/the-envelope-reversion-system-for-equity-indices
+
+    '
+  tags:
+  - mean-reversion
+  - daily
+  - index
+  - trend-filter
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261014-0220#3
+market:
+  symbols:
+  - US500
+  - NAS100
+  - GER40
+  timeframes:
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 30d
+params:
+  bb_len: 20
+  bb_mult: 0.5
+  trend_len: 200
+  max_bars: 60
+  sl_atr: 3.0
+indicators:
+  bb_d:
+    fn: bbands
+    length: $bb_len
+    mult: $bb_mult
+    tf: D1
+  sma_d:
+    fn: sma
+    length: $trend_len
+    tf: D1
+  atr:
+    fn: atr
+    length: 14
+    tf: D1
+open:
+  long:
+    trigger: close < bb_d.lower and close > sma_d
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit_when: close > bb_d.upper
+  time_exit_bars: $max_bars
+evolution:
+  tune:
+    bb_mult:
+      role: entry
+      min: 0.2
+      max: 1.5
+      step: 0.1
+    bb_len:
+      role: entry
+      choices:
+      - 10
+      - 20
+      - 50
+    trend_len:
+      role: filter
+      choices:
+      - 100
+      - 200
+    max_bars:
+      role: exit
+      min: 30
+      max: 120
+      step: 10
+    sl_atr:
+      role: stop
+      min: 2.0
+      max: 5.0
+      step: 0.5
+  constraints: []
+risk:
+  size: 1%

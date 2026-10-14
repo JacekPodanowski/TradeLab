@@ -1,0 +1,77 @@
+# Harvested from explore-20261014-0220#2 by the free research agents (2026-10-14); imported untested (T-64).
+formation: '1'
+id: opening_week_tuesday_tell
+name: Opening-week Tuesday-close directional tell
+kind: breakout
+source:
+  type: practitioner
+  ref: TradingStats, The opening week's range — and the Tuesday tell
+  link: https://tradingstats.net/opening-week-range-tuesday-tell/
+  summary: 'Over 12 years of NQ/ES RTH 1-minute data, when Tuesday (day 2) closes in the top third of the Monday-Tuesday range,
+    the first break of that range is up ~84-85% of the time and the week closes up ~77-78%; a decisive Tuesday makes the break
+    stick more (fails back inside 24% vs 32%). The effect persists to the Friday close, beyond simple proximity to the level.
+    This is one bar in round: Tuesday completes in the top third of its two-day range.
+
+    '
+  harvest: explore-20261014-0220#2
+description: 'Detected on the Tuesday H4 bar where price first closes in the top third (long) or bottom third (short) of the
+  highest-high/lowest-low range of the prior two sessions. Approximate: the source builds the range from Monday+Tuesday regular-trading-hours
+  only, while this draft uses the last 12 H4 bars (about two calendar days) of a 24h CFD session; it removes the effect of
+  simple proximity being a one-bar-crossing event but not of session filtering. Claim follows the source: the first break
+  of the opening range continues in the detect side''s direction over the rest of the week.
+
+  '
+market:
+  symbols:
+  - NAS100
+  - US500
+  timeframes:
+  - H4
+session:
+  timezone: America/New_York
+  windows:
+  - - 09:30
+    - '16:00'
+params:
+  range_bars: 12
+  thresh: 0.66
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  hh:
+    fn: highest
+    length: $range_bars
+  ll:
+    fn: lowest
+    length: $range_bars
+detect:
+  long: weekday_in(tue) and cross_above((close - ll) / (hh - ll), $thresh)
+  short: weekday_in(tue) and cross_below((close - ll) / (hh - ll), 1 - $thresh)
+claim:
+  horizon_bars: 12
+  direction: with
+  move_atr: 1.0
+status: needs_more_data
+results:
+  tested: '2026-10-14'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 251
+  excess_r: 0.05
+  ci: [-0.075, 0.176]
+  p: 0.50768
+  q: 0.9138
+  hit: 0.518
+  baseline_hit: 0.494
+  backtest:
+    trades: 252
+    e_r: -0.055
+    ci: [-0.175, 0.066]
+    pf: 0.89
+    total_r: -13.8
+    cost_atr: 0.077
+    bracket: not needed
+    screen: true
+  why: 'inconclusive: excess +0.05 R, q 0.914; as a trade -0.05R after costs on 252'
+  report: results/formations/opening_week_tuesday_tell.md

@@ -1,0 +1,73 @@
+# Harvested from explore-20261014-0155#1 by the free research agents (2026-10-14); imported untested (T-64).
+formation: '1'
+id: open_drive_continuation
+name: Open-drive continuation (Market Profile)
+kind: continuation
+source:
+  type: practitioner
+  ref: AMT, Market Profile Opening Types; James Dalton, Mind Over Markets
+  link: https://amtbalance.com/opening-types
+  summary: 'Market Profile claim: a session that opens with an aggressive directional move away from the open and little retracement
+    (an "Open Drive") tends to keep going that way. ES 2008-2026 (4,662 sessions): 793 open-drive sessions continued 62.5%
+    of the time (avg range 22.4 pts), the strongest of the four opening types (Open Test Drive 55.8%, Open Rejection Reverse
+    51.2%, Open Auction 50.1%).
+
+    '
+  harvest: explore-20261014-0155#1
+description: 'The opening drive is complete once the session has moved at least $drive_atr x ATR(14) away from its open inside
+  the first 30 minutes while staying near the session extreme (its pullback from that extreme is at most $retrace of the current
+  session range). Price is then expected to keep moving the same way.
+
+  '
+market:
+  symbols:
+  - US500
+  - NAS100
+  timeframes:
+  - M5
+session:
+  timezone: America/New_York
+  windows:
+  - - 09:30
+    - '10:05'
+params:
+  drive_atr: 0.75
+  retrace: 0.25
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  sr:
+    fn: session_range
+    start: 09:30
+    end: '16:00'
+detect:
+  long: time_is("10:00") and close > sr.open + $drive_atr * atr and (sr.high - close) <= $retrace * (sr.high - sr.low)
+  short: time_is("10:00") and close < sr.open - $drive_atr * atr and (close - sr.low) <= $retrace * (sr.high - sr.low)
+claim:
+  horizon_bars: 40
+  direction: with
+  move_atr: 1.0
+status: rejected
+results:
+  tested: '2026-10-14'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 2673
+  excess_r: 0.049
+  ci: [0.011, 0.087]
+  p: 0.03425
+  q: 0.2642
+  hit: 0.526
+  baseline_hit: 0.501
+  backtest:
+    trades: 2644
+    e_r: -0.185
+    ci: [-0.22, -0.15]
+    pf: 0.65
+    total_r: -489.3
+    cost_atr: 0.258
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.05 R, 90% CI top +0.09 < 0.1; as a trade -0.19R after costs on 2644'
+  report: results/formations/open_drive_continuation.md
