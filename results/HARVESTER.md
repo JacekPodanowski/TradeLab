@@ -2,14 +2,14 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** running `method-price-path-clustering-before-moves` since 2026-10-13T23:13:14Z
+**Agent:** running `method-evolutionary-search-step-rules` since 2026-10-14T00:06:05Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
 | topic | state |
 |---|---|
-| `method-price-path-clustering-before-moves` | running |
-| `method-evolutionary-search-step-rules` | queued |
+| `method-price-path-clustering-before-moves` | result in research/inbox/free/method-price-path-clustering-before-moves.md (2026-10-14) · 6 searches of about 10 |
+| `method-evolutionary-search-step-rules` | running |
 | `levels-touch-count-and-age-effect` | queued |
 | `fibonacci-retracement-reaction-vs-random` | queued |
 | `low-turnover-index-trend-rules-after-costs` | queued |

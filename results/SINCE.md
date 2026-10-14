@@ -1,4 +1,4 @@
-# SINCE · 2026-10-13
+# SINCE · 2026-10-14
 
 What the Lab produced since the Manager's and the Inventor's last run, then the decisions left for each. Read this first, open a report only for a line that needs it (MANAGER.md 0, INVENTOR.md 0). Written by lab-sync; numbers are the analyzer's.
 
@@ -20,10 +20,8 @@ Decisions left for the Manager:
   - ger40_h1_dual_ma_long_trend@v6 (new): 3Y +0.31R/tr ±0.15 on 283 · 5Y +0.19R/tr ±0.11 on 477 · 10Y +0.13R/tr ±0.07 on 950
   - turtle_fixed_bracket@v2 (new): 3Y +0.15R/tr ±0.20 on 266 · 5Y +0.03R/tr ±0.14 on 459 · 10Y -0.01R/tr ±0.10 on 925
   - … 2 more
-- formation verdicts: 4 new or moved → results/formations/INDEX.md:
-  - crypto_fear_extreme_fear_rebound: needs_more_data (82 events < 100)
-  - fear_index_extreme_fear_rebound: needs_more_data (38 events < 100)
-  - … 2 more
+- formation verdicts: 1 new or moved → results/formations/INDEX.md:
+  - fear_index_extreme_fear_rebound_wide: needs_more_data (inconclusive: excess +0.17 R, q 0.587; as a trade +0.08R after costs on 1024)
 - job answers: 13 new → results/jobs/<name>.md: auto-placebo-ger40_h1_dual_ma_long_trend-v6, auto-placebo-keltner_breakout-v4, auto-placebo-tokyo_fix_gotobi-v1 …
 - evolver: 5 search(es) → results/EVOLVER.md: 5 kept, 0 refused, 0 error(s)
   - ger40_h1_dual_ma_long_trend: nothing (no evolution: no step better on train, at full and half steps)
@@ -42,4 +40,5 @@ Decisions left for the Inventor:
 - with the Inventor (7 days): apex_180d_breakout, btc_asian_sweep_reclaim, concretum_donchian_trend, ema200_adx_gold_cross, fx_ema_cross_daily_trend …
 - formations inconclusive on all 10 years: fear_index_extreme_fear_rebound_wide, trend_crash_rebound_wide, disc_audusd_h1_252699_down06, disc_audusd_h4_252699_down01, disc_ger40_h1_252699_down06 …
 
-## Inbox: nothing waiting
+## Inbox: 1 file(s) waiting → research/inbox/free/<name>.md
+- method-price-path-clustering-before-moves: testable 1 (1 formation), files imported 0
