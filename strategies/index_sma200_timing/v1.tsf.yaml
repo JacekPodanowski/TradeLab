@@ -1,0 +1,86 @@
+# Harvested from low-turnover-index-trend-rules-after-costs#1 by the free research agents (2026-10-14); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: index_sma200_timing
+  version: 1
+  name: Index long/flat on the 200-day SMA (10-month timing)
+  author: webharvester
+  created: '2026-10-14'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: US500, NAS100, GER40. Faber''s 10-month (200-day) moving-average timing rule: hold long
+    while the close is above its 200-day SMA, be flat (cash) while it is below. The daily SMA is read on H4 bars; enter on
+    the bar that closes back above it, exit on the bar that closes below it. No target and no stop; the exit is the price/SMA
+    cross itself. Revisits the failed line tsmom_12m with new out-of-sample evidence after costs (Concretum 2006-2025). Source:
+    https://concretumgroup.com/does-timing-the-market-with-the-10-month-moving-average-still-work/
+
+    '
+  tags:
+  - trend
+  - timing
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: low-turnover-index-trend-rules-after-costs#1
+market:
+  symbols:
+  - US500
+  - NAS100
+  - GER40
+  timeframes:
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 250d
+params:
+  sma_len: 200
+  sl_atr: 10.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  sma_d:
+    fn: sma
+    length: $sma_len
+    tf: D1
+open:
+  long:
+    trigger: cross_above(close, sma_d)
+    order:
+      type: market
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit_when: cross_below(close, sma_d)
+evolution:
+  tune:
+    sma_len:
+      role: filter
+      choices:
+      - 100
+      - 150
+      - 200
+      - 250
+    sl_atr:
+      role: stop
+      min: 5.0
+      max: 15.0
+      step: 2.5
+  constraints: []
+risk:
+  size: default

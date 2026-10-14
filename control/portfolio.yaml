@@ -64,6 +64,8 @@ families:
   concretum_donchian_trend: {enabled: false}   # harvested crypto-btc-eth-d1-trend-rules-with-fees#1 2026-10-13
   crypto_ma_momentum_d1: {enabled: false}   # harvested crypto-btc-eth-d1-trend-rules-with-fees#2 2026-10-13
   tokyo_fix_gotobi: {enabled: false}   # harvested explore-20261013-1210#1 2026-10-13
+  fib_retracement_pullback: {enabled: false}   # harvested fibonacci-retracement-reaction-vs-random#3 2026-10-14
+  index_sma200_timing: {enabled: false}   # harvested low-turnover-index-trend-rules-after-costs#1 2026-10-14
 
 # Example of later entries written by the Manager:
 #  london_breakout: {enabled: true, pin: [v3], prune: [v2, v5], note: "v3 best E after costs"}

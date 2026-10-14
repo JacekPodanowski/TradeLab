@@ -57,4 +57,26 @@ claim:
   horizon_bars: 10
   direction: against
   move_atr: 1.0
-status: testing
+status: rejected
+results:
+  tested: '2026-10-14'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 264519
+  excess_r: 0.005
+  ci: [0.002, 0.008]
+  p: 0.00783
+  q: 0.1155
+  hit: 0.474
+  baseline_hit: 0.472
+  backtest:
+    trades: 344510
+    e_r: -0.311
+    ci: [-0.315, -0.307]
+    pf: 0.5
+    total_r: -107266.1
+    cost_atr: 0.342
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.00 R, 90% CI top +0.01 < 0.1; as a trade -0.31R after costs on 344510'
+  report: results/formations/sr_level_age_decay.md

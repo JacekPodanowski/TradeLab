@@ -1,9 +1,9 @@
-# EVOLVER · 2026-10-13
+# EVOLVER · 2026-10-14
 
 Written by the research worker after each evolver step (T-43), from data/evolver/ (docs/EVOLUTION.md). The chains themselves, round by round: results/EVOLUTIONS.md.
 
 - **waits:** no
-- **climbing:** nothing
+- **climbing:** C-0217 golden_master@v7, stage variants, e0, round 1, since 2026-10-14T00:30, 12 backtests (0 from backfill cells), 35 queued
 
 ## Last search per family
 
@@ -105,7 +105,6 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 
 ## Last 30 events
 
-- 2026-10-13T00:30 REFUSED ger40_h1_dual_ma_long_trend variant=ger40_h1_dual_ma_long_trend@v5 search=C-0201: no evolution: no step better on train, at full and half steps
 - 2026-10-13T00:30 SEARCH rsi2_index_cfd_dip variant=rsi2_index_cfd_dip@v1 search=C-0202: climb (10Y +8.0R on 212): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
 - 2026-10-13T00:34 REFUSED rsi2_index_cfd_dip variant=rsi2_index_cfd_dip@v1 search=C-0202: no evolution: no step better on train, at full and half steps
 - 2026-10-13T00:34 SEARCH three_down_close_50sma variant=three_down_close_50sma@v1 search=C-0203: climb (10Y +5.9R on 136): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
@@ -135,3 +134,4 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 - 2026-10-13T13:36 REFUSED ger40_h1_dual_ma_long_trend variant=ger40_h1_dual_ma_long_trend@v6 search=C-0215: no evolution: no step better on train, at full and half steps
 - 2026-10-13T13:36 SEARCH turtle_fixed_bracket variant=turtle_fixed_bracket@v2 search=C-0216: climb (3Y +40.4R on 266, 5Y +15.2R on 459): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
 - 2026-10-13T13:37 REFUSED turtle_fixed_bracket variant=turtle_fixed_bracket@v2 search=C-0216: no evolution: no step better on train, at full and half steps
+- 2026-10-14T00:30 SEARCH golden_master variant=golden_master@v7 search=C-0217: climb (10Y +44.4R on 435): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks

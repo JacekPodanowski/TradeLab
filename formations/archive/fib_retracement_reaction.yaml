@@ -1,0 +1,82 @@
+# Harvested from fibonacci-retracement-reaction-vs-random#2 by the free research agents (2026-10-14); imported untested (T-64).
+formation: '1'
+id: fib_retracement_reaction
+name: Fibonacci retracement of the prior swing and the reaction there
+kind: reversal
+source:
+  type: paper
+  ref: Tsinaslanidis, Guijarro & Voukelatos (2022), Automatic identification and evaluation of Fibonacci retracements, Expert
+    Systems with Applications 187:115893; Ampeld (2026), Do Fibonacci Retracements Work? We Tested 22,400 Pullbacks; Grimes
+    (2013), Testing Fibonaccis
+  link: https://riunet.upv.es/server/api/core/bitstreams/07add8c4-4239-44e7-bf1f-93d66108918d/content
+  summary: 'Practitioner and textbook claim: after a swing, price retraces to 38.2%, 50% or 61.8% of that swing and then turns
+    back in the direction of the swing. Published tests of this claim against random or non-Fibonacci levels of the same swing
+    find no reaction beyond chance (Tsinaslanidis et al. 2022: the logit slope of a Fibonacci dummy is inside the bootstrapped
+    CI of zero in the Dow, DAX and NASDAQ; Ampeld: 47.6% of 15,158 Fibonacci-level touches turned, the same 47.6% of 19,410
+    ordinary-level touches; Grimes: no clustering of retracements at craft ratios in 600 stocks, 16 futures and 6 FX pairs).
+
+    '
+  harvest: fibonacci-retracement-reaction-vs-random#2
+description: 'Swing = the highest high and lowest low of the last $lookback bars (a rolling window, the machine-readable proxy
+  for the "significant swing" a trader draws). Retracement level of the window: on the up-swing side, level = high - $fib
+  x (high - low); on the down-swing side, level = low + $fib x (high - low). The formation completes on the bar where, after
+  price has been beyond the level, the close comes back across it (a hold / rejection of the level). Claim: price then moves
+  in the direction of the prior swing, i.e. the level acts as support (long side) / resistance (short side) and the swing
+  resumes. $fib is the level under test; the web evidence says 0.382, 0.5 or 0.618 is not better than any value in between.
+
+  '
+market:
+  symbols:
+  - XAUUSD
+  - NAS100
+  - EURUSD
+  - GBPUSD
+  - USDJPY
+  - BTCUSD
+  - XTIUSD
+  timeframes:
+  - M15
+  - H1
+  - H4
+session:
+  timezone: UTC
+  windows:
+  - - 00:00
+    - '23:59'
+params:
+  fib: 0.618
+  lookback: 50
+indicators:
+  dc:
+    fn: donchian
+    length: $lookback
+detect:
+  long: cross_above(close, dc.upper - (dc.upper - dc.lower) * $fib)
+  short: cross_below(close, dc.lower + (dc.upper - dc.lower) * $fib)
+claim:
+  horizon_bars: 10
+  direction: with
+  move_atr: 1.0
+status: rejected
+results:
+  tested: '2026-10-14'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 95050
+  excess_r: -0.007
+  ci: [-0.013, -0.002]
+  p: 0.03313
+  q: 0.2631
+  hit: 0.468
+  baseline_hit: 0.469
+  backtest:
+    trades: 127117
+    e_r: -0.217
+    ci: [-0.223, -0.212]
+    pf: 0.63
+    total_r: -27626.3
+    cost_atr: 0.225
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.01 R, 90% CI top -0.00 < 0.1; as a trade -0.22R after costs on 127117'
+  report: results/formations/fib_retracement_reaction.md

@@ -1,0 +1,131 @@
+# Harvested from fibonacci-retracement-reaction-vs-random#3 by the free research agents (2026-10-14); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: fib_retracement_pullback
+  version: 1
+  name: Fibonacci retracement pullback with trend filter
+  author: webharvester
+  created: '2026-10-14'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: NAS100, US500, XAUUSD, EURUSD, GBPUSD, USDJPY, BTCUSD (H1/H4). Source rule set: trade
+    only with the higher-timeframe trend; when price pulls back to the 61.8% retracement of the prior swing and closes back
+    across it, enter with the trend; stop beyond the swing origin; target the prior swing extreme; exit after a fixed number
+    of bars if neither is hit. Published results are negative-to-null: jmahana16 expectancy -0.259R per trade over 238 trades
+    (p=0.00016); MPM Markets pooled Fibonacci exits beat only 74% of matched random-level sets. Source: https://github.com/jmahana16/fibonacci-backtest-monte-carlo
+
+    '
+  tags:
+  - trend
+  - pullback
+  - fibonacci
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: fibonacci-retracement-reaction-vs-random#3
+market:
+  symbols:
+  - NAS100
+  - US500
+  - XAUUSD
+  - EURUSD
+  - GBPUSD
+  - USDJPY
+  - BTCUSD
+  timeframes:
+  - H1
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 120h
+params:
+  fib: 0.618
+  lookback: 50
+  ema_fast: 50
+  ema_slow: 200
+  sl_atr: 2.0
+  tp_atr: 3.0
+  time_exit_bars: 60
+indicators:
+  ema_f:
+    fn: ema
+    length: $ema_fast
+  ema_s:
+    fn: ema
+    length: $ema_slow
+  dc:
+    fn: donchian
+    length: $lookback
+  atr:
+    fn: atr
+    length: 14
+filters:
+- name: with_trend
+  when: ema_f > ema_s
+open:
+  long:
+    trigger: cross_above(close, dc.upper - (dc.upper - dc.lower) * $fib)
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    atr: $tp_atr
+  time_exit_bars: $time_exit_bars
+evolution:
+  tune:
+    fib:
+      role: entry
+      choices:
+      - 0.382
+      - 0.5
+      - 0.618
+      - 0.786
+    lookback:
+      role: entry
+      choices:
+      - 20
+      - 50
+      - 100
+    sl_atr:
+      role: stop
+      min: 1.0
+      max: 2.5
+      step: 0.5
+    tp_atr:
+      role: exit
+      min: 2.0
+      max: 4.0
+      step: 1.0
+    ema_fast:
+      role: filter
+      choices:
+      - 20
+      - 50
+      - 100
+    ema_slow:
+      role: filter
+      choices:
+      - 100
+      - 200
+  constraints:
+  - tp_atr >= sl_atr
+risk:
+  size: default
