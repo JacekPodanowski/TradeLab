@@ -1,9 +1,9 @@
 # VPS errors, last 24h
-Written 2026-10-14 12:52 UTC on the VPS from `docker compose logs --since 24h`: errors and tracebacks of every service, grouped by their text (numbers, ids, paths and times stripped), the one most recently seen first. Secrets masked. A closer look: `tradelab ops ask logs service=<service> lines=200 --wait`.
+Written 2026-10-14 13:14 UTC on the VPS from `docker compose logs --since 24h`: errors and tracebacks of every service, grouped by their text (numbers, ids, paths and times stripped), the one most recently seen first. Secrets masked. A closer look: `tradelab ops ask logs service=<service> lines=200 --wait`.
 
-1 group(s), 10 error(s) in total.
+1 group(s), 5 error(s) in total.
 
-## 1. tradelab-research · 10× · first 2026-10-13 12:55:03 UTC · last 2026-10-13 13:27:18 UTC
+## 1. tradelab-research · 5× · first 2026-10-13 13:16:05 UTC · last 2026-10-13 13:27:18 UTC
 ```text
 2026-10-13 13:27:18,469 ERROR <hidden>.research: research evolver: planning failed: [Errno 2] No such file or directory: '/repo/strategies/vol_regime_momentum_d1/v1.tsf.yaml'
   File "/repo/src/<hidden>/evolver/search.py", line 204, in parent_doc

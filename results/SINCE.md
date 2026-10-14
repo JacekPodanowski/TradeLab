@@ -9,7 +9,7 @@ Research queue: empty: the cores are free.
   - supertrend_ema200_trend@v9 (new): 3Y +0.17R/tr ±0.09 on 765 · 5Y +0.12R/tr ±0.07 on 1202 · 10Y +0.11R/tr ±0.05 on 2135
   - keltner_breakout@v7 (new): 3Y +0.06R/tr ±0.06 on 2246 · 5Y +0.04R/tr ±0.04 on 3667 · 10Y +0.02R/tr ±0.03 on 6812
   - golden_master@v8 (new): 3Y +0.43R/tr ±0.30 on 138 · 5Y +0.34R/tr ±0.24 on 226 · 10Y +0.14R/tr ±0.16 on 430
-- job answers: 9 new → results/jobs/<name>.md: auto-placebo-supertrend_ema200_trend-v9, auto-stress-supertrend_ema200_trend-v9, ger40-dual-ma-v6-stop-sweep …
+- job answers: 11 new → results/jobs/<name>.md: auto-placebo-keltner_breakout-v7, auto-placebo-supertrend_ema200_trend-v9, auto-stress-keltner_breakout-v7 …
 - evolver: 2 search(es) → results/EVOLVER.md: 2 kept, 0 refused, 0 error(s)
   - golden_master: nothing (no evolution: no step better on train, at full and half steps)
   - keltner_breakout: nothing (no evolution: no step better on train, at full and half steps)
@@ -27,7 +27,7 @@ Decisions left for the Manager:
   - supertrend_ema200_trend@v9 (new): 3Y +0.17R/tr ±0.09 on 765 · 5Y +0.12R/tr ±0.07 on 1202 · 10Y +0.11R/tr ±0.05 on 2135
   - keltner_breakout@v7 (new): 3Y +0.06R/tr ±0.06 on 2246 · 5Y +0.04R/tr ±0.04 on 3667 · 10Y +0.02R/tr ±0.03 on 6812
   - golden_master@v8 (new): 3Y +0.43R/tr ±0.30 on 138 · 5Y +0.34R/tr ±0.24 on 226 · 10Y +0.14R/tr ±0.16 on 430
-- job answers: 9 new → results/jobs/<name>.md: auto-placebo-supertrend_ema200_trend-v9, auto-stress-supertrend_ema200_trend-v9, ger40-dual-ma-v6-stop-sweep …
+- job answers: 11 new → results/jobs/<name>.md: auto-placebo-keltner_breakout-v7, auto-placebo-supertrend_ema200_trend-v9, auto-stress-keltner_breakout-v7 …
 - evolver: 2 search(es) → results/EVOLVER.md: 2 kept, 0 refused, 0 error(s)
   - golden_master: nothing (no evolution: no step better on train, at full and half steps)
   - keltner_breakout: nothing (no evolution: no step better on train, at full and half steps)
