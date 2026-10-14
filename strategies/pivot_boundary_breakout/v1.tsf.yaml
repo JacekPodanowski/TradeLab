@@ -1,0 +1,90 @@
+# Harvested from explore-20261014-0138#1 by the free research agents (2026-10-14); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: pivot_boundary_breakout
+  version: 1
+  name: Floor-pivot session-boundary breakout (index)
+  author: webharvester
+  created: '2026-10-14'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: NAS100, US500. Floor-pivot breakout on H1. Pivot PP = (prior session high + prior session
+    low + prior session close)/3. Go long when price crosses above PP + $mult x ATR($atr_len); short when it crosses below
+    PP - $mult x ATR. The source''s winning config was the midday session boundary, ATR(20), multiplier 1.4 on E-mini NASDAQ
+    60-minute bars; its midnight pivot was the top raw in-sample boundary. The source gives no stop, so an ATR stop is fitted
+    here. Source: https://breakouttradingacademy.com/i-backtested-300-pivot-point-strategies-heres-the-winner
+
+    '
+  tags:
+  - intraday
+  - breakout
+  - pivot
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261014-0138#1
+market:
+  symbols:
+  - NAS100
+  - US500
+  timeframes:
+  - H1
+  context_timeframes:
+  - D1
+session:
+  timezone: America/New_York
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: true
+  max_hold: 20h
+params:
+  atr_len: 20
+  mult: 1.4
+  sl_atr: 1.5
+indicators:
+  atr:
+    fn: atr
+    length: $atr_len
+  pd:
+    fn: prev_day
+open:
+  long:
+    trigger: cross_above(close, (pd.high + pd.low + pd.close)/3 + $mult * atr)
+    order:
+      type: market
+  short:
+    trigger: cross_below(close, (pd.high + pd.low + pd.close)/3 - $mult * atr)
+    order:
+      type: market
+  max_per_day: 2
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+evolution:
+  tune:
+    atr_len:
+      role: filter
+      choices:
+      - 5
+      - 20
+      - 40
+    mult:
+      role: entry
+      min: 0.2
+      max: 3.0
+      step: 0.2
+    sl_atr:
+      role: stop
+  constraints: []
+risk:
+  size: default

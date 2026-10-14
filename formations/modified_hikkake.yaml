@@ -1,0 +1,46 @@
+# Harvested from explore-20261014-0138#2 by the free research agents (2026-10-14); imported untested (T-64).
+formation: '1'
+id: modified_hikkake
+name: Modified Hikkake (inside-day false breakout) reversal
+kind: reversal
+source:
+  type: book
+  ref: Dan Chesler / Oxfordstrat, 'Modified Hikkake Pattern'; Crabel (1990)
+  link: https://oxfordstrat.com/trading-strategies/modified-hikkake-pattern/
+  summary: 'Two-bar false-breakout: an inside bar, then a bar that closes below it (bullish) or above it (bearish); price
+    is then expected to reverse and break the pattern extreme.
+
+    '
+  harvest: explore-20261014-0138#2
+description: 'Bullish: bar[1] is an inside bar (high[1] < high[2] and low[1] > low[2]) and the current bar closes below bar[1].
+  Bearish: same inside bar and the current bar closes above bar[1].
+
+  '
+market:
+  symbols:
+  - XAUUSD
+  - NAS100
+  - EURUSD
+  - GBPUSD
+  - USDJPY
+  timeframes:
+  - H1
+  - H4
+session:
+  timezone: UTC
+  windows:
+  - - 00:00
+    - '23:59'
+params: {}
+indicators:
+  atr:
+    fn: atr
+    length: 14
+detect:
+  long: high[1] < high[2] and low[1] > low[2] and close < close[1]
+  short: high[1] < high[2] and low[1] > low[2] and close > close[1]
+claim:
+  horizon_bars: 12
+  direction: with
+  move_atr: 1.0
+status: untested

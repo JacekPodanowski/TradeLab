@@ -6,6 +6,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - nothing
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
+- strategy: 2026-10-14 · **fractal_bos_displacement** · 3Y -0.14R/tr ±0.03 on 3818: loses now, the interval is below 0
 - strategy: 2026-10-14 · **fib_retracement_pullback** · 3Y -0.07R/tr ±0.05 on 1435: loses now, the interval is below 0
 - strategy: 2026-10-14 · **dax_h4_trend_ma200_macd** · 3Y -0.020R/tr on 658 (not above +0.02: no edge now), 10Y -85.2R (-0.04R/tr) on 2293: none overall
 - strategy: 2026-10-13 · **xngusd_weekday_seasonality** · 3Y -0.41R/tr ±0.05 on 620: loses now, the interval is below 0
@@ -108,6 +109,9 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-10-03 · **donchian_trend** · 3Y -0.05R/tr ±0.04 on 4683 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02)
 - formation: 2026-10-14 · **sr_level_age_decay** · rejected; 264,519 events; excess +0.01 R; as a trade -0.31R after costs on 344,510
 - formation: 2026-10-14 · **fib_retracement_reaction** · rejected; 95,050 events; excess -0.01 R; as a trade -0.22R after costs on 127,117
+- formation: 2026-10-14 · **daily_abnormal_return_reversal** · rejected; 962 events; excess +0.00 R; as a trade -0.12R after costs on 956
+- formation: 2026-10-14 · **daily_abnormal_return_continuation** · rejected; 803 events; excess -0.05 R; as a trade -0.22R after costs on 808
+- formation: 2026-10-14 · **cross_session_momentum_gold** · rejected; 4,120 events; excess -0.01 R; as a trade -0.33R after costs on 3,961
 - formation: 2026-10-13 · **zscore_extreme_reversion** (+ its inverse) · rejected (its inverse too); 107,210 events; excess -0.03 R
 - formation: 2026-10-13 · **xtiusd_eia_third_halfhour_momentum** · rejected; 536 events; excess +0.07 R; as a trade -0.16R after costs on 703
 - formation: 2026-10-13 · **xauusd_noon_last_halfhour_momentum** · rejected; 3,869 events; excess +0.02 R; as a trade -0.10R after costs on 3,758

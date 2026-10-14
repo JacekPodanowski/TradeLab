@@ -15,11 +15,11 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `low-turnover-index-trend-rules-after-costs` | result in research/inbox/free/low-turnover-index-trend-rules-after-costs.md (2026-10-14) · 16 searches of about 10 |
 | `prorealcode-index-fx-h1-strategy-scan` | result in research/inbox/free/prorealcode-index-fx-h1-strategy-scan.md (2026-10-14) · 23 searches of about 10 |
 | `mql5-codebase-gold-index-h1-h4-scan` | result in research/inbox/free/mql5-codebase-gold-index-h1-h4-scan.md (2026-10-14) · 13 searches of about 10 |
-| `explore-20261013-1909` | failed (2 tries): give it a new id to run it again |
 | `explore-20261013-2110` | failed (2 tries): give it a new id to run it again |
 | `explore-20261014-0046` | result in research/inbox/free/explore-20261014-0046.md (2026-10-14) · 20 searches of about 15 |
 | `explore-20261014-0105` | result in research/inbox/free/explore-20261014-0105.md (2026-10-14) · 13 searches of about 15 |
 | `explore-20261014-0115` | result in research/inbox/free/explore-20261014-0115.md (2026-10-14) · 4 searches of about 15 |
+| `explore-20261014-0138` | result in research/inbox/free/explore-20261014-0138.md (2026-10-14) · 11 searches of about 15 |
 
 ## Imports
 
@@ -27,10 +27,12 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-10-14 | `formations/cross_session_momentum_gold.yaml` | explore-20261014-0115#1 | testing |
-| 2026-10-14 | `strategies/fractal_bos_displacement/v1.tsf.yaml` | explore-20261014-0105#3 | testing |
-| 2026-10-14 | `formations/daily_abnormal_return_continuation.yaml` | explore-20261014-0105#2 | testing |
-| 2026-10-14 | `formations/daily_abnormal_return_reversal.yaml` | explore-20261014-0105#1 | testing |
+| 2026-10-14 | `formations/modified_hikkake.yaml` | explore-20261014-0138#2 | testing |
+| 2026-10-14 | `strategies/pivot_boundary_breakout/v1.tsf.yaml` | explore-20261014-0138#1 | testing |
+| 2026-10-14 | `cross_session_momentum_gold` |  | archived: rejected; 4,120 events; excess -0.01 R; as a trade -0.33R after costs on 3,961 |
+| 2026-10-14 | `fractal_bos_displacement` | explore-20261014-0105#3 | archived: 3Y -0.14R/tr ±0.03 on 3818: loses now, the interval is below 0 |
+| 2026-10-14 | `daily_abnormal_return_continuation` |  | archived: rejected; 803 events; excess -0.05 R; as a trade -0.22R after costs on 808 |
+| 2026-10-14 | `daily_abnormal_return_reversal` |  | archived: rejected; 962 events; excess +0.00 R; as a trade -0.12R after costs on 956 |
 | 2026-10-14 | `strategies/nas100_macd_us_session/v1.tsf.yaml` | mql5-codebase-gold-index-h1-h4-scan#3 | testing |
 | 2026-10-14 | `strategies/stoch_daily_breakout_xauusd_h1/v1.tsf.yaml` | mql5-codebase-gold-index-h1-h4-scan#2 | testing |
 | 2026-10-14 | `strategies/gold_h4_donchian_2r/v1.tsf.yaml` | mql5-codebase-gold-index-h1-h4-scan#1 | testing |
@@ -45,5 +47,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-13 | `wvf_capitulation` |  | archived: rejected; 2,791 events; excess -0.00 R; as a trade -0.16R after costs on 3,276 |
 | 2026-10-13 | `d1_breakout_reading_fade` |  | archived: rejected; 1,549 events; excess -0.04 R; as a trade -0.10R after costs on 3,942 |
 | 2026-10-13 | `rangerevert_london` | explore-20261013-1210#2 | archived: 3Y -0.097R/tr on 280 (not above +0.02: no edge now), 10Y -68.1R (-0.07R/tr) on 1 |
-| 2026-10-13 | `strategies/tokyo_fix_gotobi/v1.tsf.yaml` | explore-20261013-1210#1 | testing |
-| 2026-10-13 | `vol_regime_momentum_d1` | fx-carry-and-volatility-regime-rules-d1#1 | archived: 3Y +0.006R/tr on 1099 (not above +0.02: no edge now), 10Y -7.9R (-0.00R/tr) on 2 |
