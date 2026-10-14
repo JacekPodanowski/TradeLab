@@ -244,6 +244,11 @@ class ResearchWorker:
         except Exception as e:                           # noqa: BLE001  never stops the research loop
             log.warning("archive: %s", e)
 
+        try:                                             # each version against holding its symbol and its random
+            from .compare import write as compare        # entries (PLAN.md direction 9 part 2): results/COMPARE.md
+            compare(self.root, now)
+        except Exception as e:                           # noqa: BLE001  never stops the research loop
+            log.warning("compare: %s", e)
         try:                                             # equal-swing sizing: control/sizing.yaml, once a month
             from .sizing import update                   # (owner, 2026-10-12; I-024)
             if update(self.root):

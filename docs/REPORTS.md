@@ -49,6 +49,11 @@ results/
 ├── BASELINES.md          the research worker, weekly (research/baselines.py; PLAN.md direction 9): per active symbol, buy and
 │                         hold and two long-only trend rules (above the 200-day average; up over 12 months) on 3Y/5Y/10Y after
 │                         costs and swaps: total % · swing score · worst drawdown in days of swing; the long-only yardstick
+├── COMPARE.md            the research worker, every 10 min when it changed (research/compare.py; PLAN.md direction 9 part 2):
+│                         each enabled family's trading version and each candidate not pruned against its yardsticks: a long-only
+│                         one (`drift`) per track against holding its symbol (swing score, drawdown in days of swing, the best
+│                         trend rule; `beats holding` / `mixed` / `holding is better` on ≥ 100 trades in 3Y, 5Y and 10Y), every
+│                         one against its random entries (its placebo job's timing rows, 5Y and 10Y)
 ├── SENTIMENT.md          the research worker, daily from 05:00 Polish time (research/sentiment.py): CNN's Fear & Greed today,
 │                         its seven indicators' scores, the crypto Fear & Greed; for the Researcher (RESEARCHER.md)
 ├── families/
@@ -61,6 +66,7 @@ results/
 │   ├── backtests.csv
 │   ├── findings.csv
 │   ├── baselines.csv     one row per symbol × rule × period: BASELINES.md's figures plus entries, exposure, costs, swaps, worst 12 months
+│   ├── compare.csv       one row per version × track (and its ALL row) × period: score, drawdown in days of swing, hold's, the gain
 │   ├── sentiment.csv     one row a day: CNN's Fear & Greed (since 2021) and its indicators' raw values, the crypto index (since 2018)
 │   └── invert.csv        every version the invert screen judged (written every run)
 └── history/

@@ -34,6 +34,11 @@ Every improvement that worked is in knowledge/worked.md → Improvements that wo
 
 ## Last runs
 
+- Developer (Opus 5.5) · 2026-10-14 02:30 UTC · One comparison page for drift and day-trading strategies (direction 9 part 2): done ·
+  research/compare.py → results/COMPARE.md and results/data/compare.csv, written by the research worker every 10 minutes when it
+  changed (`tradelab research compare` prints it anywhere: it reads only results/); 7 new tests, the reached suite, a dry run on
+  main's results (the gold breakouts beat holding gold by swing score on 3Y/5Y/10Y but not their random entries on 10Y; golden_master
+  is below holding on 10Y) · left: the Lab check (Haiku T-146); parts 3 and 4 of direction 9 are the Inventor's.
 - Inventor (Opus 5.5) · 2026-10-14 00:30 UTC · Lab queue empty · **the significant step: 4 versions and 10 jobs (directions 1, 2) and a sweep fix (task G)**: keltner v5 (1-ATR stop), v6 (2.5-ATR band), supertrend v8 (2.5-ATR stop), golden_master v7 (4R); jobs: keltner length, trend filters, M30; supertrend band and length; golden_master targets 3-6R, M30/H4; index_orb range and target; ger40 v6 stop. Fix: a sweep now reads the evolver's default range (a `{role: stop}` entry alone was refused). Read: ger40 v6 won, the signal exit for the watched families failed.
 - Manager (Sonnet 5.5) · 2026-10-14 01:10 UTC · Lab ok (doctor: Trader flat and TRADING, heartbeat 3 s; 4 explore topics still time out on the free model, T-145) · cleared the inbox (8 files, 0 left; 12 imported drafts left to the Lab, tokyo_fix_gotobi checked) · demo: **ger40_h1_dual_ma_long_trend switched on, pin v6** (swing score 3.57/3.03/3.01, placebo and 3x stress passed); xauusd donchian v5 / breakout_ema wait for their timing placebo (drift candidates), keltner v3/v4 fail the 3x stress on 10Y · K-mass-001/003: needs_more_data, kept under test · 2 topics added.
 - Keeper (Haiku 5.5) · 2026-10-13 22:20 UTC · broken: the free research topics explore-20261013-1306 to -1909 timed out on the free model ("free limit?", harvester log 14:06 to 21:10 UTC), restart of the harvester asked (`restart service=harvester`, answer pending); doctor's 3 fails were the Trader's and lab_ops' snapshot lag, re-checked in the run note · T-141 done (docs hours), T-142 done (both fear formations under 100 events, verdicts in TODO History); 5 topics sent (Research plan), 1 database scan of 5 · left for the Manager: the 5 answered topics in topics.yaml (review, then remove), K-mass-003's two verdicts (For the Manager), T-127 (DATA.md's last pass 2026-10-09 has none of the 7 new symbols yet: a check for the next weekly pass)
@@ -72,8 +77,6 @@ Handoffs from the Inventor (a Manager task it saw undone), at most 3 lines each;
 
 The toughest builds, marked by the Inventor (INVENTOR.md task 4), toughest and most valuable first; one line each
 pointing to its task, with why it matters. The Developer (DEVELOPER.md) takes the top one that isn't blocked.
-- **Direction 9 part 2:** one comparison page (results/): each long-only drift strategy against holding its symbol
-  (results/data/baselines.csv), each day-trading one against its random entries: decides how the gold candidates count.
 - (Developer) The mood on the Trader: the `sentiment` indicator is unknown there (its image has no results/), so a mood rule
   that proves out can't trade; it needs the daily reading in the bundle or the Trader's own read (a new data source for the
   Trader: IDEAS.md first). Only worth it once a mood formation or filter passes.
@@ -175,8 +178,8 @@ go on top; the owner's (`for: owner`) are saved in TODO.md → For you.
    investments of the decade, do it. Drift strategies (gold breakouts, buy-and-hold, slow long-only trend rules) get
    their own track, on one yardstick with the day-trading ones (swing score + worst drawdown, I-024). Parts: (1)
    baselines (**done 2026-10-12**: results/BASELINES.md: hold, `sma200`, `mom12` per symbol, 3Y/5Y/10Y after costs and
-   swaps); (2) one comparison page: a drift strategy against holding its symbol, a day-trading one against random
-   entries; (3) risks: drift bets fail together, size them as one bet, test the years the trend fell; (4) the verdict
+   swaps); (2) one comparison page (**done 2026-10-14**: results/COMPARE.md: each long-only version per track against
+   holding its symbol, every version against its random entries); (3) risks: drift bets fail together, size them as one bet, test the years the trend fell; (4) the verdict
    for the owner: does a long-term book beat the day-trading one per unit of swing, in what share. Not counted in the
    10 proven (I-023) until the owner says how the two books are scored.
 
@@ -191,6 +194,7 @@ rule gets its test in the same run (CLAUDE.md, Rules of work 11).
 
 ## Done
 
+- 2026-10-14 · Direction 9 part 2, the comparison page (results/COMPARE.md, research/compare.py).
 - 2026-10-14 · Sweeps read the evolver's default ranges (a role alone); dead: the signal exit kind for ichimoku_tk_cloud, fx_ema_cross_daily_trend, turtle_fixed_bracket.
 - 2026-10-13 · Sentiment in the engine: the `sentiment` indicator (point in time) and K-mass-003's two formations.
 - 2026-10-13 · Direction 8 part 4; dead: jp225_orb, london_open_orb (index_orb is NAS100-only), bb_rsi_mean_reversion_h4 v2,

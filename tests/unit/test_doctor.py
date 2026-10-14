@@ -264,7 +264,13 @@ def test_render_and_exit_code(capsys, monkeypatch, tmp_path):
     assert "      look closer: tradelab ops ask logs service=x --wait" in out and "      (then y)" in out
     assert out.endswith("1 of 2 checks failed")
     monkeypatch.setattr(doctor, "source", lambda root, fetch, local: FakeSource(good_files(), lab_at=datetime.now(UTC)))
-    assert doctor.main(tmp_path) == 2                           # the fixtures' times are fixed in the past: stale now
+
+    class Later(datetime):                                      # doctor's clock two days after the fixtures' times
+        @classmethod
+        def now(cls, tz=None):
+            return NOW + timedelta(days=2)
+    monkeypatch.setattr(doctor, "datetime", Later)
+    assert doctor.main(tmp_path) == 2                           # the fixtures' times are fixed: stale two days on
     assert "checks failed" in capsys.readouterr().out
 
 

@@ -816,6 +816,23 @@ def _research_since(args) -> int:
     return 0
 
 
+def _research_compare(args) -> int:
+    """results/COMPARE.md (research/compare.py): every trading version and candidate against holding its symbol and
+    its random entries; reads only results/ on main, so it answers anywhere."""
+    from datetime import datetime, timezone
+    from .archive import rule
+    from .paths import repo_root
+    from .research import compare
+    root = repo_root()
+    if args.write:
+        print("results/COMPARE.md " + ("written" if compare.write(root) else "unchanged"))
+    else:
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+        print(compare.report(compare.rows(root), compare.timing(root), rule(root)["min_trades"],
+                             datetime.now(timezone.utc)), end="")
+    return 0
+
+
 def _research_harvester(args) -> int:
     """The WebHarvester (docs/FREE_RESEARCH.md): sync = the Lab's half once; run = the agents' loop; status."""
     from .paths import data_dir, repo_root
@@ -1386,6 +1403,10 @@ def build_parser() -> argparse.ArgumentParser:
     p = rs.add_parser("since", help="results/SINCE.md: what changed since the Manager's and the Inventor's last run")
     p.add_argument("--write", action="store_true", help="write results/SINCE.md (the Lab does it every few minutes)")
     p.set_defaults(fn=_research_since)
+    p = rs.add_parser("compare", help="results/COMPARE.md: each trading version and candidate against holding its "
+                                      "symbol (long-only) and its random entries")
+    p.add_argument("--write", action="store_true", help="write results/COMPARE.md (the Lab does it every 10 minutes)")
+    p.set_defaults(fn=_research_compare)
     p = rs.add_parser("harvester", help="the free research agents (WebHarvester): status | sync | run | check <inbox file> "
                                         "| convert (once: the waiting reports into draft files)")
     p.add_argument("what", choices=("status", "sync", "run", "check", "convert"), nargs="?", default="status")

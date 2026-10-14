@@ -1,7 +1,7 @@
 ---
-at: 2026-10-14 00:30 UTC
-lab: ok
-by: Inventor (Opus 5.5)
+at: 2026-10-14 02:30 UTC
+lab: not checked (Developer run)
+by: Developer (Opus 5.5)
 ---
-# Four new versions and ten jobs from yesterday's sweeps
-**The sweeps point the way:** keltner_breakout earns more with a 1-ATR stop (10Y +412R vs +257R) and keeps its total on a third fewer trades with a 2.5-ATR band, supertrend's stop turns at 2.5 ATR, golden_master's target keeps rising to 4R; each is now a version (keltner v5, v6, supertrend v8, golden_master v7). **Keltner's v6 is the cost fix to watch:** its v3/v4 fail the 3x slippage test on 10Y. Ten jobs ask the next questions (keltner length, trend filters and M30; supertrend band and length; golden_master 3-6R and M30/H4; index_orb's later range and target; ger40 v6's stop). **The signal exit for the three watched trend families failed** (ichimoku, fx_ema_cross, turtle all still below 0 over 10Y). Fixed: a research sweep refused any parameter whose tune entry had a role but no range, though the evolver gives it a default range.
+# One page sets each strategy against holding and against random entries
+**results/COMPARE.md now answers direction 9's question for every trading version and candidate**: a long-only version is set per track against simply holding its symbol at equal swing (swing score, drawdown in days of swing, the best long-only trend rule), and every version is set against its random entries (its placebo job's timing rows). **On main's results the gold H4 breakouts beat holding gold on 3Y, 5Y and 10Y** (donchian v5 10Y 2.05 against 1.24), though over 10Y they don't beat their own random entries (p 0.056 / 0.289): the drift above the EMA 200 earns, not the trigger. golden_master is below holding gold on 10Y (0.78 against 1.24). The Lab writes the page every 10 minutes when it changes; `tradelab research compare` prints it anywhere. How the two books count together stays the owner's (direction 9 part 4).
