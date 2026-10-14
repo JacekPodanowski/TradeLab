@@ -1,43 +1,43 @@
-# VPS · 2026-10-14 02:45 UTC
+# VPS · 2026-10-14 03:07 UTC
 One look at the VPS, written by `scripts/lab_ops.py` every ~10 minutes and published with results/ (src/tradelab/vpsinfo.py). `tradelab doctor` reads the JSON block at the end. A closer look: `tradelab ops ask <kind> --wait` (CLAUDE.md → Managing the VPS).
 
 ## Containers
-- **analyzer** running · up 1h 22m · restarts 32 · CPU 0.0% · mem 48 MiB of 768 MiB (6%)
-- **autoheal** running (healthy) · up 3d 7h · restarts 0 · CPU 6.2% · mem 6 MiB of 64 MiB (10%)
+- **analyzer** running · up 1h 44m · restarts 32 · CPU 0.0% · mem 48 MiB of 768 MiB (6%)
+- **autoheal** running (healthy) · up 3d 7h · restarts 0 · CPU 0.0% · mem 6 MiB of 64 MiB (10%)
 - **db** running (healthy) · up 2d 7h · restarts 0 · CPU 0.0% · mem 26 MiB of 320 MiB (8%)
-- **harvester** running · up 33m · restarts 1 · CPU 154.8% · mem 507 MiB of 1024 MiB (50%)
-- **lab-api** running (healthy) · up 1h 26m · restarts 26 · CPU 2.0% · mem 62 MiB of 256 MiB (24%)
-- **lab-sync** running · up 1h 26m · restarts 32 · CPU 0.0% · mem 99 MiB of 256 MiB (39%)
-- **research** running · up 1h 16m · restarts 33 · CPU 0.1% · mem 1230 MiB of 5632 MiB (22%)
-- **trader** running (healthy) · up 1h 36m · restarts 0 · CPU 0.9% · mem 63 MiB of 256 MiB (25%)
+- **harvester** running · up 55m · restarts 1 · CPU 17.6% · mem 455 MiB of 1024 MiB (44%)
+- **lab-api** running (healthy) · up 1h 48m · restarts 26 · CPU 0.2% · mem 62 MiB of 256 MiB (24%)
+- **lab-sync** running · up 1h 48m · restarts 32 · CPU 114.2% · mem 125 MiB of 256 MiB (49%)
+- **research** running · up 1h 38m · restarts 33 · CPU 0.0% · mem 365 MiB of 5632 MiB (6%)
+- **trader** running (healthy) · up 1h 58m · restarts 0 · CPU 2.7% · mem 64 MiB of 256 MiB (25%)
 
 ## Disk
 - data/: 5.28 GB of LAB_DISK_GB 70 (measured hourly by research)
 - disk: 23.0 of 95.8 GB used
 
 ## Checkout
-- main @ 832f2bb (code 197f6ef) · behind main 0 (as of the last fetch) · 24 changed tracked file(s)
-- last fetch 10-14 02:44 UTC (0m ago) · HEAD last moved 10-14 02:36 UTC (8m ago)
+- main @ a21d698 (code 197f6ef) · behind main 0 (as of the last fetch) · 10 changed tracked file(s)
+- last fetch 10-14 03:07 UTC (-1m ago) · HEAD last moved 10-14 02:52 UTC (14m ago)
 - lock files: none
 
 ## Code each service runs
 - analyzer 197f6ef · dashboard 7d3ab9f · lab-api 197f6ef · lab-sync 197f6ef · research 197f6ef · trader 611c5c7 · main's code 197f6ef
 
 ## Cron
-- lab_ops: last 10-14 02:44 UTC (1m ago), exit 0, 0.1 s
-- lab_watchdog: last 10-14 02:45 UTC (0m ago), exit 0, 1.6 s
-- trader_autodeploy: last 10-14 02:07 UTC (38m ago), exit 0, 0.0 s
+- lab_ops: last 10-14 03:06 UTC (1m ago), exit 0, 0.1 s
+- lab_watchdog: last 10-14 03:05 UTC (2m ago), exit 0, 1.1 s
+- trader_autodeploy: last 10-14 02:07 UTC (1h 0m ago), exit 0, 0.0 s
 
 ## Trader
-- primary: <hidden> · online (lab-sync saw it 10-14 02:44 UTC (0m ago)) · broker connected · 0 position(s), 0 order(s)
-- bundle: Trader be30e24aa46d · Lab be30e24aa46d · the same
+- primary: <hidden> · online (lab-sync saw it 10-14 03:06 UTC (0m ago)) · broker connected · 0 position(s), 0 order(s)
+- bundle: Trader a51584a0ee53 · Lab a51584a0ee53 · the same
 
 ## Research
-- ON (default: default on) · queue 0 task(s) · status 10-14 02:45 UTC (0m ago)
+- ON (default: default on) · queue 0 task(s) · status 10-14 03:06 UTC (0m ago)
 
 ## Newest error per service (results/ERRORS.md)
 - tradelab-research: 2026-10-13 13:27:18 UTC (22×): `FileNotFoundError: [Errno 2] No such file or directory: '/repo/strategies/vol_regime_momentum_d1/v1.tsf.yaml'`
 
 ```json vps-facts
-{"at":"2026-10-14T02:45:03+00:00","checkout":{"behind":0,"branch":"main","changed":24,"code_commit":"197f6ef","commit":"832f2bb","head_moved":"2026-10-14T02:36:40+00:00","last_fetch":"2026-10-14T02:44:58+00:00","locks":[],"stale_locks":[]},"code":{"analyzer":"197f6ef","dashboard":"7d3ab9f","lab-api":"197f6ef","lab-sync":"197f6ef","research":"197f6ef","trader":"611c5c7"},"containers":[{"commit":null,"cpu_pct":0.0,"exit_code":0,"health":null,"limit_mib":768,"mem_mib":47.6,"restarts":32,"service":"analyzer","state":"running","uptime_s":4949},{"commit":null,"cpu_pct":6.22,"exit_code":0,"health":"healthy","limit_mib":64,"mem_mib":6.3,"restarts":0,"service":"autoheal","state":"running","uptime_s":286033},{"commit":null,"cpu_pct":0.0,"exit_code":0,"health":"healthy","limit_mib":320,"mem_mib":25.6,"restarts":0,"service":"db","state":"running","uptime_s":200019},{"commit":null,"cpu_pct":154.82,"exit_code":0,"health":null,"limit_mib":1024,"mem_mib":507.1,"restarts":1,"service":"harvester","state":"running","uptime_s":2018},{"commit":null,"cpu_pct":1.99,"exit_code":0,"health":"healthy","limit_mib":256,"mem_mib":61.5,"restarts":26,"service":"lab-api","state":"running","uptime_s":5182},{"commit":null,"cpu_pct":0.0,"exit_code":0,"health":null,"limit_mib":256,"mem_mib":99.0,"restarts":32,"service":"lab-sync","state":"running","uptime_s":5218},{"commit":null,"cpu_pct":0.06,"exit_code":0,"health":null,"limit_mib":5632,"mem_mib":1229.8,"restarts":33,"service":"research","state":"running","uptime_s":4599},{"commit":"611c5c7eff18","cpu_pct":0.93,"exit_code":0,"health":"healthy","limit_mib":256,"mem_mib":63.4,"restarts":0,"service":"trader","state":"running","uptime_s":5800}],"cron":{"lab_ops":{"at":"2026-10-14T02:44:01+00:00","exit":0,"seconds":0.1},"lab_watchdog":{"at":"2026-10-14T02:45:03+00:00","exit":0,"seconds":1.6},"trader_autodeploy":{"at":"2026-10-14T02:07:01+00:00","exit":0,"seconds":0.0}},"disk":{"data_gb":5.28,"data_limit_gb":70,"disk_total_gb":95.8,"disk_used_gb":23.0},"errors":{"tradelab-research":{"count":22,"last":"2026-10-13 13:27:18","line":"FileNotFoundError: [Errno 2] No such file or directory: '/repo/strategies/vol_regime_momentum_d1/v1.tsf.yaml'"}},"research":{"cores_in_use":0,"next_change":null,"queue_eta_h":null,"queue_tasks":0,"reason":"default on","source":"default","state":"on","updated_at":"2026-10-14T02:45:01+00:00"},"trader":{"broker_connected":true,"bundle_applied":"be30e24aa46d","bundle_pending":null,"lab_bundle":"be30e24aa46d","last_ok":"2026-10-14T02:44:56+00:00","mode":"<hidden>","online":true,"orders":0,"positions":0,"role":"primary"}}
+{"at":"2026-10-14T03:07:03+00:00","checkout":{"behind":0,"branch":"main","changed":10,"code_commit":"197f6ef","commit":"a21d698","head_moved":"2026-10-14T02:52:15+00:00","last_fetch":"2026-10-14T03:07:04+00:00","locks":[],"stale_locks":[]},"code":{"analyzer":"197f6ef","dashboard":"7d3ab9f","lab-api":"197f6ef","lab-sync":"197f6ef","research":"197f6ef","trader":"611c5c7"},"containers":[{"commit":null,"cpu_pct":0.0,"exit_code":0,"health":null,"limit_mib":768,"mem_mib":47.7,"restarts":32,"service":"analyzer","state":"running","uptime_s":6269},{"commit":null,"cpu_pct":0.0,"exit_code":0,"health":"healthy","limit_mib":64,"mem_mib":6.3,"restarts":0,"service":"autoheal","state":"running","uptime_s":287353},{"commit":null,"cpu_pct":0.02,"exit_code":0,"health":"healthy","limit_mib":320,"mem_mib":25.6,"restarts":0,"service":"db","state":"running","uptime_s":201339},{"commit":null,"cpu_pct":17.58,"exit_code":0,"health":null,"limit_mib":1024,"mem_mib":455.1,"restarts":1,"service":"harvester","state":"running","uptime_s":3338},{"commit":null,"cpu_pct":0.25,"exit_code":0,"health":"healthy","limit_mib":256,"mem_mib":61.5,"restarts":26,"service":"lab-api","state":"running","uptime_s":6502},{"commit":null,"cpu_pct":114.19,"exit_code":0,"health":null,"limit_mib":256,"mem_mib":124.9,"restarts":32,"service":"lab-sync","state":"running","uptime_s":6538},{"commit":null,"cpu_pct":0.02,"exit_code":0,"health":null,"limit_mib":5632,"mem_mib":364.9,"restarts":33,"service":"research","state":"running","uptime_s":5919},{"commit":"611c5c7eff18","cpu_pct":2.67,"exit_code":0,"health":"healthy","limit_mib":256,"mem_mib":64.1,"restarts":0,"service":"trader","state":"running","uptime_s":7120}],"cron":{"lab_ops":{"at":"2026-10-14T03:06:01+00:00","exit":0,"seconds":0.1},"lab_watchdog":{"at":"2026-10-14T03:05:03+00:00","exit":0,"seconds":1.1},"trader_autodeploy":{"at":"2026-10-14T02:07:01+00:00","exit":0,"seconds":0.0}},"disk":{"data_gb":5.28,"data_limit_gb":70,"disk_total_gb":95.8,"disk_used_gb":23.0},"errors":{"tradelab-research":{"count":22,"last":"2026-10-13 13:27:18","line":"FileNotFoundError: [Errno 2] No such file or directory: '/repo/strategies/vol_regime_momentum_d1/v1.tsf.yaml'"}},"research":{"cores_in_use":0,"next_change":null,"queue_eta_h":null,"queue_tasks":0,"reason":"default on","source":"default","state":"on","updated_at":"2026-10-14T03:06:36+00:00"},"trader":{"broker_connected":true,"bundle_applied":"a51584a0ee53","bundle_pending":null,"lab_bundle":"a51584a0ee53","last_ok":"2026-10-14T03:06:44+00:00","mode":"<hidden>","online":true,"orders":0,"positions":0,"role":"primary"}}
 ```

@@ -5,11 +5,11 @@ What the Lab produced since the Manager's and the Inventor's last run, then the 
 Research queue: empty: the cores are free.
 
 ## Manager: since its last run (2026-10-13 23:17, a7d4ad5)
-- backfill: 10 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
+- backfill: 11 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
   - keltner_breakout@v5 (new): 3Y +0.13R/tr ±0.08 on 1919 · 5Y +0.09R/tr ±0.06 on 3093 · 10Y +0.07R/tr ±0.05 on 5674
   - keltner_breakout@v6 (new): 3Y +0.14R/tr ±0.08 on 1180 · 5Y +0.10R/tr ±0.06 on 1860 · 10Y +0.07R/tr ±0.05 on 3454
   - supertrend_ema200_trend@v8 (new): 3Y +0.24R/tr ±0.16 on 471 · 5Y +0.16R/tr ±0.13 on 755 · 10Y +0.18R/tr ±0.11 on 1312
-  - … 7 more
+  - … 8 more
 - formation verdicts: 2 new or moved → results/formations/INDEX.md:
   - opening_week_tuesday_tell: needs_more_data (inconclusive: excess +0.05 R, q 0.914; as a trade -0.05R after costs on 252)
   - opening_week_tuesday_tell_wide: rejected (no edge: excess -0.00 R, 90% CI top +0.02 < 0.1; as a trade -0.20R after costs on 12892)
@@ -27,16 +27,16 @@ Research queue: empty: the cores are free.
 Decisions left for the Manager:
 - survivors to check: bb_rsi_mean_reversion_h4@v1 (both tests answered); bb_rsi_mean_reversion_h4@v2 (both tests answered); envelope_reversion_index@v1 (both tests answered) … (46 in all) → results/BACKFILL.md, results/jobs/
 - harvested drafts that survived (review against the item's Rules, MANAGER.md task 4): xauusd_h4_donchian, xauusd_h4_breakout_ema, golden_master, bb_rsi_mean_reversion_h4, ger40_h1_dual_ma_long_trend …
-- 'looks broken' items: 5 → results/ARCHIVE.md: strategy apex_180d_breakout: v1: 31 trades over 10Y (under 100): untes; strategy concretum_donchian_trend: v1: 41 trades over 10Y (under 100):; strategy xagusd_h1_ema_cross: v1: 16 trades over 10Y (under 100): unte …
-- with the Inventor (7 days): apex_180d_breakout, btc_asian_sweep_reclaim, concretum_donchian_trend, ema200_adx_gold_cross, fx_ema_cross_daily_trend …
+- 'looks broken' items: 7 → results/ARCHIVE.md: strategy apex_180d_breakout: v1: 31 trades over 10Y (under 100): untes; strategy concretum_donchian_trend: v1: 41 trades over 10Y (under 100):; strategy eurusd_dom16_long: v1: 85 trades over 10Y (under 100): untest …
+- with the Inventor (7 days): apex_180d_breakout, btc_asian_sweep_reclaim, concretum_donchian_trend, ema200_adx_gold_cross, eurusd_dom16_long …
 - formations inconclusive on all 10 years: fear_index_extreme_fear_rebound_wide, trend_crash_rebound_wide, disc_audusd_h1_252699_down06, disc_audusd_h4_252699_down01, disc_ger40_h1_252699_down06 …
 
 ## Inventor: since its last run (2026-10-14 00:19, aeefef8)
-- backfill: 10 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
+- backfill: 11 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
   - keltner_breakout@v5 (new): 3Y +0.13R/tr ±0.08 on 1919 · 5Y +0.09R/tr ±0.06 on 3093 · 10Y +0.07R/tr ±0.05 on 5674
   - keltner_breakout@v6 (new): 3Y +0.14R/tr ±0.08 on 1180 · 5Y +0.10R/tr ±0.06 on 1860 · 10Y +0.07R/tr ±0.05 on 3454
   - supertrend_ema200_trend@v8 (new): 3Y +0.24R/tr ±0.16 on 471 · 5Y +0.16R/tr ±0.13 on 755 · 10Y +0.18R/tr ±0.11 on 1312
-  - … 7 more
+  - … 8 more
 - formation verdicts: 2 new or moved → results/formations/INDEX.md:
   - opening_week_tuesday_tell: needs_more_data (inconclusive: excess +0.05 R, q 0.914; as a trade -0.05R after costs on 252)
   - opening_week_tuesday_tell_wide: rejected (no edge: excess -0.00 R, 90% CI top +0.02 < 0.1; as a trade -0.20R after costs on 12892)
@@ -52,7 +52,7 @@ Decisions left for the Manager:
 - nothing new: version switches, strategies from formations
 
 Decisions left for the Inventor:
-- with the Inventor (7 days): apex_180d_breakout, btc_asian_sweep_reclaim, concretum_donchian_trend, ema200_adx_gold_cross, fx_ema_cross_daily_trend …
+- with the Inventor (7 days): apex_180d_breakout, btc_asian_sweep_reclaim, concretum_donchian_trend, ema200_adx_gold_cross, eurusd_dom16_long …
 - formations inconclusive on all 10 years: fear_index_extreme_fear_rebound_wide, trend_crash_rebound_wide, disc_audusd_h1_252699_down06, disc_audusd_h4_252699_down01, disc_ger40_h1_252699_down06 …
 
 ## Inbox: 14 file(s) waiting → research/inbox/free/<name>.md
