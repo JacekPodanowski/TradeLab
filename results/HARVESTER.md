@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** running `explore-20261014-0621` since 2026-10-14T07:22:04Z
+**Agent:** running `explore-20261014-0822` since 2026-10-14T08:23:05Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -15,11 +15,11 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `low-turnover-index-trend-rules-after-costs` | result in research/inbox/free/low-turnover-index-trend-rules-after-costs.md (2026-10-14) · 16 searches of about 10 |
 | `prorealcode-index-fx-h1-strategy-scan` | result in research/inbox/free/prorealcode-index-fx-h1-strategy-scan.md (2026-10-14) · 23 searches of about 10 |
 | `mql5-codebase-gold-index-h1-h4-scan` | result in research/inbox/free/mql5-codebase-gold-index-h1-h4-scan.md (2026-10-14) · 13 searches of about 10 |
-| `explore-20261014-0258` | result in research/inbox/free/explore-20261014-0258.md (2026-10-14) · 5 searches of about 15 |
 | `explore-20261014-0337` | result in research/inbox/free/explore-20261014-0337.md (2026-10-14) · 16 searches of about 15 |
 | `explore-20261014-0355` | result in research/inbox/free/explore-20261014-0355.md (2026-10-14) · 79 searches of about 15 |
 | `explore-20261014-0420` | failed (2 tries): give it a new id to run it again |
-| `explore-20261014-0621` | running |
+| `explore-20261014-0621` | failed (2 tries): give it a new id to run it again |
+| `explore-20261014-0822` | running |
 
 ## Imports
 
