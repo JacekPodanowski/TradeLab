@@ -1,0 +1,28 @@
+formation: '1'
+id: fear_index_extreme_greed_pullback
+name: US stocks fall in the month after CNN's fear index closes in extreme greed
+kind: timing
+source:
+  type: paper
+  ref: 'Brown & Cliff (2004), Investor Sentiment and the Near-Term Stock Market, Journal of Empirical Finance 11(1);
+    Baker & Wurgler (2006), Investor Sentiment and the Cross-Section of Stock Returns, Journal of Finance 61(4)'
+  summary: 'The mirror of K-mass-003 (the Researcher, 2026-10-14): the law says greed is a weaker signal than fear;
+    this tests whether it is any signal at all.
+
+    '
+description: 'At the trading day''s close (the H4 bar closing 17:00 New York) the latest final reading of CNN''s Fear &
+  Greed Index is above 75, extreme greed. Claim: a short on US500 or NAS100 reaches 2 daily ATR before a 1-ATR stop
+  within 4 weeks (20 trading days) more often than at random closes. The index exists from 2021.
+
+  '
+market:
+  symbols: [US500, NAS100]
+  timeframes: [H4]
+  context_timeframes: [D1]
+session: {timezone: America/New_York}
+indicators:
+  atr: {fn: atr, length: 14, tf: D1}
+  fear: {fn: sentiment, field: fear_greed}
+detect: {short: 'time_is("17:00") and fear > 75'}
+claim: {horizon: 28d, direction: with, move_atr: 2.0}
+status: untested

@@ -112,6 +112,14 @@ comes in only with its test (knowledge/README.md).
 **Result (formation herd_climax_reversal, 2026-10-13):** needs_more_data (archived): 39 events < 100 → results/formations/herd_climax_reversal.md
 **Use:** if confirmed, a reversal entry after a capitulation day; if flat, a trend filter must not be switched off on panic days.
 
+### K-mass-004 · Extreme greed does not mark a selling chance, or only a weak one
+**Rule:** After the crypto Fear & Greed Index closes above 75, BTCUSD and ETHUSD fall over the next 4 weeks no more often than after random days; likewise US500 and NAS100 after CNN's index closes above 75. The mirror of K-mass-003: if fear pays and greed does not, a mood strategy is long-only.
+**Applies to:** BTCUSD, ETHUSD (crypto index since 2018); US500, NAS100 (CNN's index since 2021).
+**Source:** Baker & Wurgler (2006), Investor Sentiment and the Cross-Section of Stock Returns, Journal of Finance 61(4); Brown & Cliff (2004), Journal of Empirical Finance 11(1).
+**Evidence:** paper.
+**Tested by:** formation crypto_extreme_greed_pullback (BTCUSD, ETHUSD), formation fear_index_extreme_greed_pullback (US500, NAS100); both read the `sentiment` indicator
+**Use:** if greed does predict falls, a short or a risk-reduction filter at extreme greed; if not, mood is used only on the fear side.
+
 ### K-mass-003 · After the crowd's fear index falls below 25, stocks rise over the next month more often than on random days
 **Rule:** The days after CNN's Fear & Greed Index closes below 25 (extreme fear), US500 rises over the next 20 trading days more often than after random days; the mirror above 75 (extreme greed) is weaker or absent.
 **Applies to:** US500 and NAS100, daily, the index since 2021 (results/data/sentiment.csv); the crypto index since 2018 for BTCUSD.
