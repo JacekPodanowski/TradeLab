@@ -3,9 +3,10 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- nothing
+- strategy **pivot_boundary_breakout**: 3Y -0.030R/tr on 1697 (not above +0.02: no edge now), 10Y -660.8R (-0.12R/tr) on 5678: none overall
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
+- strategy: 2026-10-14 · **pivot_boundary_breakout** · 3Y -0.030R/tr on 1697 (not above +0.02: no edge now), 10Y -660.8R (-0.12R/tr) on 5678: none overall
 - strategy: 2026-10-14 · **fractal_bos_displacement** · 3Y -0.14R/tr ±0.03 on 3818: loses now, the interval is below 0
 - strategy: 2026-10-14 · **fib_retracement_pullback** · 3Y -0.07R/tr ±0.05 on 1435: loses now, the interval is below 0
 - strategy: 2026-10-14 · **dax_h4_trend_ma200_macd** · 3Y -0.020R/tr on 658 (not above +0.02: no edge now), 10Y -85.2R (-0.04R/tr) on 2293: none overall

@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** idle
+**Agent:** running `explore-20261014-0155` since 2026-10-14T01:56:33Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -15,11 +15,11 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `low-turnover-index-trend-rules-after-costs` | result in research/inbox/free/low-turnover-index-trend-rules-after-costs.md (2026-10-14) · 16 searches of about 10 |
 | `prorealcode-index-fx-h1-strategy-scan` | result in research/inbox/free/prorealcode-index-fx-h1-strategy-scan.md (2026-10-14) · 23 searches of about 10 |
 | `mql5-codebase-gold-index-h1-h4-scan` | result in research/inbox/free/mql5-codebase-gold-index-h1-h4-scan.md (2026-10-14) · 13 searches of about 10 |
-| `explore-20261013-2110` | failed (2 tries): give it a new id to run it again |
 | `explore-20261014-0046` | result in research/inbox/free/explore-20261014-0046.md (2026-10-14) · 20 searches of about 15 |
 | `explore-20261014-0105` | result in research/inbox/free/explore-20261014-0105.md (2026-10-14) · 13 searches of about 15 |
 | `explore-20261014-0115` | result in research/inbox/free/explore-20261014-0115.md (2026-10-14) · 4 searches of about 15 |
 | `explore-20261014-0138` | result in research/inbox/free/explore-20261014-0138.md (2026-10-14) · 11 searches of about 15 |
+| `explore-20261014-0155` | running |
 
 ## Imports
 
@@ -28,7 +28,7 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | date | file | from | state |
 |---|---|---|---|
 | 2026-10-14 | `formations/modified_hikkake.yaml` | explore-20261014-0138#2 | testing |
-| 2026-10-14 | `strategies/pivot_boundary_breakout/v1.tsf.yaml` | explore-20261014-0138#1 | testing |
+| 2026-10-14 | `pivot_boundary_breakout` | explore-20261014-0138#1 | archived: 3Y -0.030R/tr on 1697 (not above +0.02: no edge now), 10Y -660.8R (-0.12R/tr) on |
 | 2026-10-14 | `cross_session_momentum_gold` |  | archived: rejected; 4,120 events; excess -0.01 R; as a trade -0.33R after costs on 3,961 |
 | 2026-10-14 | `fractal_bos_displacement` | explore-20261014-0105#3 | archived: 3Y -0.14R/tr ±0.03 on 3818: loses now, the interval is below 0 |
 | 2026-10-14 | `daily_abnormal_return_continuation` |  | archived: rejected; 803 events; excess -0.05 R; as a trade -0.22R after costs on 808 |

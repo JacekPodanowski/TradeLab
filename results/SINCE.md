@@ -18,11 +18,11 @@ Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only 
 - evolver: 6 search(es) → results/EVOLVER.md: 6 kept, 0 refused, 0 error(s)
   - gold_h4_donchian_2r: nothing (no evolution: no step better on train, at full and half steps)
   - golden_master: nothing (no evolution: no step better on train, at full and half steps)
-- drafts from the free agents → research/intake.jsonl: 8 archived, 15 imported, 1 invalid
-- archived: 8 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- drafts from the free agents → research/intake.jsonl: 9 archived, 15 imported, 1 invalid
+- archived: 9 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-14 · **fib_retracement_pullback** · 3Y -0.07R/tr ±0.05 on 1435: loses now, the interval is below 0
   - 2026-10-14 · **dax_h4_trend_ma200_macd** · 3Y -0.020R/tr on 658 (not above +0.02: no edge now), 10Y -85.2R (-0.04R/tr) on 2293: 
-  - … 6 more
+  - … 7 more
 - nothing new: version switches, strategies from formations
 
 Decisions left for the Manager:
@@ -46,11 +46,11 @@ Decisions left for the Manager:
 - evolver: 6 search(es) → results/EVOLVER.md: 6 kept, 0 refused, 0 error(s)
   - gold_h4_donchian_2r: nothing (no evolution: no step better on train, at full and half steps)
   - golden_master: nothing (no evolution: no step better on train, at full and half steps)
-- drafts from the free agents → research/intake.jsonl: 8 archived, 15 imported, 1 invalid
-- archived: 8 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- drafts from the free agents → research/intake.jsonl: 9 archived, 15 imported, 1 invalid
+- archived: 9 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-14 · **fib_retracement_pullback** · 3Y -0.07R/tr ±0.05 on 1435: loses now, the interval is below 0
   - 2026-10-14 · **dax_h4_trend_ma200_macd** · 3Y -0.020R/tr on 658 (not above +0.02: no edge now), 10Y -85.2R (-0.04R/tr) on 2293: 
-  - … 6 more
+  - … 7 more
 - nothing new: version switches, strategies from formations
 
 Decisions left for the Inventor:
