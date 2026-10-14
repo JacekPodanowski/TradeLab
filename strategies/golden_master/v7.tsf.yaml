@@ -1,0 +1,108 @@
+tsf: '1.2'
+meta:
+  id: golden_master
+  version: 7
+  name: Golden Master, 4R target, break-even at 1.5R
+  author: inventor
+  created: '2026-10-14'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD H1. Long only. v4 (MACD crossing up below zero in an EMA 200 uptrend, stop the
+    4-bar low, break-even at 1.5R) and one change: a 4R target instead of 3R.'
+  tags:
+  - trend
+  - pullback
+  - momentum
+  - invented
+  lineage:
+    parent: golden_master@v4
+    origin: lab
+    changes:
+    - path: params.rr
+      from: 3.0
+      to: 4.0
+    evidence:
+      why: 'The target sweep on v4 (results/jobs/golden-master-v4-target-sweep.md) rises with the target: 10Y -7.6R at 2R,
+        +9.0R at 2.5, +26.7R at 3, +44.4R at 4; 5Y +24.5 / +42.9 / +50.8 / +73.2R, on the same ~435 trades. Its timing placebo
+        is strong and its direction weak: the entries are good, the exits waste them; with the break-even at 1.5R a longer
+        target costs little on the trades that turn. Proves: swing score above v4 on 3Y and 5Y with a 10Y paired gain; kills:
+        lower score.'
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - H1
+  context_timeframes:
+  - H4
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 72h
+params:
+  ema_len: 200
+  stop_bars: 4
+  rr: 4.0
+  be_at_r: 1.5
+indicators:
+  ema200:
+    fn: ema
+    length: $ema_len
+  macd:
+    fn: macd
+    fast: 12
+    slow: 26
+    signal: 9
+  sllow:
+    fn: lowest
+    length: $stop_bars
+filters: []
+open:
+  long:
+    trigger: close > ema200 and cross_above(macd.line, macd.signal) and macd.line < 0 and macd.hist > macd.hist[1]
+    order:
+      type: market
+  max_per_day: 5
+  one_position: true
+close:
+  stop_loss:
+    price: sllow
+  take_profit:
+    r: $rr
+  break_even:
+    at_r: $be_at_r
+evolution:
+  tune:
+    ema_len:
+      role: filter
+      min: 150
+      max: 250
+      step: 25
+    stop_bars:
+      role: stop
+      choices:
+      - 3
+      - 4
+      - 5
+      - 6
+    rr:
+      role: target
+      min: 2.0
+      max: 6.0
+      step: 0.5
+    be_at_r:
+      role: exit
+      min: 1.0
+      max: 2.0
+      step: 0.25
+risk:
+  size: default

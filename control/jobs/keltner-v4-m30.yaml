@@ -1,0 +1,8 @@
+# Inventor, 2026-10-14 (INVENTOR.md: a new timeframe is a job first): keltner_breakout earns on its five markets on H1 and
+# H4. On M30 there would be twice the trades; does the edge per trade stay above the round trip, or do the costs eat it?
+# A new version on M30 only where 5Y and 10Y show an interval above 0 on >= 100 trades.
+job: backtest
+question: "Does keltner_breakout@v4 earn on M30 on its own five markets?"
+strategies: [keltner_breakout@v4]
+timeframes: [M30]
+periods: [3Y, 5Y, 10Y]

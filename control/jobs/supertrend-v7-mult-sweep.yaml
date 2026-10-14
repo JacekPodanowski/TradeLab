@@ -1,0 +1,8 @@
+# Inventor, 2026-10-14 (knowledge/worked.md, v7's lesson: the exit is done, the next gain must come from the entry). The
+# Supertrend's band (mult) decides which flips are taken and when the trade ends: 2.0 more and shorter, 5.0 fewer and
+# longer trends. One parameter, both tracks.
+job: sweep
+question: "Does supertrend_ema200_trend@v7 earn more with a Supertrend band of 2.0, 3.0, 4.0 or 5.0?"
+strategies: [supertrend_ema200_trend@v7]
+periods: [5Y, 10Y]
+params: {st_mult: [2.0, 3.0, 4.0, 5.0]}

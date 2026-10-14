@@ -1,0 +1,9 @@
+# Inventor, 2026-10-14 (PLAN.md Inventions 2: "a later, calmer entry"): index_orb takes the first 5-minute bar's direction.
+# The 15 and 30-minute ranges enter later, after the opening auction's noise, with a wider stop (the range's other end)
+# and so fewer points of slippage per R. Does a later range keep the edge (and the 10R target) at a lower cost share?
+job: sweep
+question: "Does index_orb@v2 earn more with a 5, 15 or 30-minute opening range?"
+strategies: [index_orb@v2]
+symbols: [NAS100]
+periods: [5Y, 10Y]
+params: {range_minutes: [5, 15, 30]}

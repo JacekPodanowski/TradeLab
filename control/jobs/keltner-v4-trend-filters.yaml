@@ -1,0 +1,13 @@
+# Inventor, 2026-10-14 (PLAN.md Inventions 14; knowledge/worked.md: "the next timeframe up must agree", supertrend v2).
+# keltner v2 tried the D1 Supertrend and lost (it cut too many earning trades); the H4 Supertrend (supertrend v2's own
+# filter) and the H1 EMA 200 are untested on it. A filter helps when + beats the base and - is below it.
+job: filter
+question: "Does keltner_breakout@v4 do better when the H4 Supertrend is up, or the close is above the EMA 200?"
+strategies: [keltner_breakout@v4]
+periods: [5Y, 10Y]
+indicators:
+  st_f:   {fn: supertrend, length: 10, mult: 3.0, tf: H4}
+  ema_f:  {fn: ema, length: 200}
+filters:
+  st_h4_up:  "st_f.dir == 1"
+  above_ema: "close > ema_f"

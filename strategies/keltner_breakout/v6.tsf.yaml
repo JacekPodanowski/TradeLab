@@ -1,0 +1,109 @@
+tsf: '1.2'
+meta:
+  id: keltner_breakout
+  version: 6
+  name: Keltner Channel Breakout, 2.5-ATR band, break-even at 1.5R
+  author: inventor
+  created: '2026-10-14'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: BTCUSD, XAUUSD, NAS100, XTIUSD, GER40 H1 and H4. Long only. v4 and one change: the upper
+    band at 2.5 ATR from the mid-line instead of 2.0 (fewer, stronger breakouts).'
+  tags:
+  - trend
+  - breakout
+  - volatility
+  - invented
+  lineage:
+    parent: keltner_breakout@v4
+    origin: lab
+    changes:
+    - path: params.kc_mult
+      from: 2.0
+      to: 2.5
+    evidence:
+      why: 'v3 and v4 fail the 3x slippage test on 10Y (the edge per trade is too thin for the H1 tracks). The band sweep
+        on v3 (results/jobs/keltner-v3-band-sweep.md) at 2.5 ATR keeps nearly the whole 10Y total (+249R vs +257R) on two
+        thirds of the trades (3,448 vs 5,209): +0.072R a trade vs +0.049, so the round trip is a smaller share of each trade.
+        Mechanism: a close 2.5 ATR above the mean is a move the trend followers must chase; the 2.0 breakouts include the
+        drift of quiet days. Proves: swing score above v4 on 3Y and 5Y with a 10Y paired gain, and the 3x stress positive;
+        kills: lower score.'
+  source: explore-20261012-1233#1
+market:
+  symbols:
+  - BTCUSD
+  - XAUUSD
+  - NAS100
+  - XTIUSD
+  - GER40
+  timeframes:
+  - H1
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: true
+  max_hold: 168h
+params:
+  kc_len: 20
+  kc_mult: 2.5
+  sl_atr: 1.5
+  be_at_r: 1.5
+indicators:
+  kc:
+    fn: keltner
+    length: $kc_len
+    mult: $kc_mult
+  atr:
+    fn: atr
+    length: 14
+filters: []
+open:
+  long:
+    trigger: cross_above(close, kc.upper)
+    order:
+      type: market
+  max_per_day: 2
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit_when: cross_below(close, kc.mid)
+  break_even:
+    at_r: $be_at_r
+evolution:
+  tune:
+    kc_len:
+      role: entry
+      choices:
+      - 10
+      - 20
+      - 50
+    kc_mult:
+      role: entry
+      min: 1.5
+      max: 3.0
+      step: 0.5
+    sl_atr:
+      role: stop
+      min: 1.5
+      max: 4.0
+      step: 0.5
+    be_at_r:
+      role: exit
+      min: 1.0
+      max: 2.5
+      step: 0.5
+risk:
+  size: default

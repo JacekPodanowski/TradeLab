@@ -1,0 +1,8 @@
+# Inventor, 2026-10-14 (PLAN.md Inventions 14): the stop and the band are swept; the channel's length is not. A 50-bar
+# channel is a slower mean and fewer, longer trends (cost robustness: v3/v4 fail the 3x stress on 10Y); a 10-bar one more,
+# shorter trades. Read on 5Y and 10Y; a version only for a value above the base on both.
+job: sweep
+question: "Does keltner_breakout@v4 earn more with a 10, 20 or 50-bar channel?"
+strategies: [keltner_breakout@v4]
+periods: [5Y, 10Y]
+params: {kc_len: [10, 20, 50]}

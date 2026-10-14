@@ -272,6 +272,22 @@ def test_a_bad_job_is_refused_with_its_reason(tmp_path, job, reason):
     assert "REFUSED" in (root / "results/jobs/j1.md").read_text() and J.step(root, data, None) is None
 
 
+def test_a_role_alone_sweeps_on_its_default_range(tmp_path):
+    from tradelab.strategy.params import default_range
+    root = job_repo(tmp_path, {"job": "sweep", "strategies": ["brk@v1"], "params": {"rr": [1.0]}})
+    p = root / "strategies/brk/v1.tsf.yaml"
+    doc = yaml.safe_load(p.read_text())
+    doc["evolution"]["tune"] = {"rr": {"role": "target"}}          # a role alone: the evolver's default range
+    p.write_text(yaml.safe_dump(doc))
+    rng = default_range(1.5)
+    on, off = rng["min"] + rng["step"], rng["max"] + rng["step"]
+    (root / "control/jobs/j1.yaml").write_text(yaml.safe_dump({"job": "sweep", "strategies": ["brk@v1"], "params": {"rr": [on]}}))
+    assert J.parse(root, root / "control/jobs/j1.yaml").runs
+    (root / "control/jobs/j1.yaml").write_text(yaml.safe_dump({"job": "sweep", "strategies": ["brk@v1"], "params": {"rr": [off]}}))
+    with pytest.raises(J.JobError, match="outside its evolution.tune"):
+        J.parse(root, root / "control/jobs/j1.yaml")
+
+
 def test_too_many_runs_are_refused(tmp_path, monkeypatch):
     monkeypatch.setattr(J, "MAX_RUNS", 3)
     root = job_repo(tmp_path, {"job": "sweep", "strategies": ["brk@v1"], "params": {"rr": [1.0, 2.0, 3.0]}})

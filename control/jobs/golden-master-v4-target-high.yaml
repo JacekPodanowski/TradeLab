@@ -1,0 +1,7 @@
+# Inventor, 2026-10-14 (PLAN.md Inventions 9): the target sweep on v4 rose to its top (4R: 10Y +44.4R vs +26.7R at 3R)
+# without turning. Where does it turn? v7 (the 4R target as a version, its tune range to 6R) at 3, 4, 5 and 6R.
+job: sweep
+question: "Does golden_master@v7 earn more with a 3, 4, 5 or 6R target?"
+strategies: [golden_master@v7]
+periods: [5Y, 10Y]
+params: {rr: [3.0, 4.0, 5.0, 6.0]}

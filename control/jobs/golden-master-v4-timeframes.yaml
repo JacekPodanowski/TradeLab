@@ -1,0 +1,8 @@
+# Inventor, 2026-10-14 (PLAN.md Inventions 9): golden_master fails on other markets but its timeframes were never tried:
+# the same MACD pullback above the EMA 200 on gold M30 (more trades) and H4 (slower, cheaper). A version only where 5Y and
+# 10Y show an interval above 0 on >= 100 trades.
+job: backtest
+question: "Does golden_master@v4 earn on XAUUSD M30 and H4?"
+strategies: [golden_master@v4]
+timeframes: [M30, H4]
+periods: [3Y, 5Y, 10Y]

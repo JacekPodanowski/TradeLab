@@ -1,0 +1,113 @@
+tsf: '1.1'
+meta:
+  id: supertrend_ema200_trend
+  version: 8
+  name: Supertrend EMA200 Trend, H4 agreeing, 2.5-ATR stop, break-even 2R
+  author: inventor
+  created: '2026-10-14'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: BTCUSD, XAUUSD H1 and H4. v7 (a Supertrend (10, 3) flip on the side of the EMA 200 with
+    the H4 Supertrend agreeing, out on the flip back, break-even at 2R) and one change: a 2.5-ATR safety stop instead of 3.0.'
+  tags:
+  - trend
+  - supertrend
+  - ema
+  - btc
+  - gold
+  - h1
+  - h4
+  - tradingview
+  - invented
+  lineage:
+    parent: supertrend_ema200_trend@v7
+    origin: lab
+    changes:
+    - path: params.sl_atr
+      from: 3.0
+      to: 2.5
+    evidence:
+      why: 'The stop sweep on v4 (results/jobs/supertrend-v4-stop-sweep.md): 10Y +204R at 2.0 ATR, +237R at 2.5, +223R at
+        3.0, +183R at 3.5; 5Y +119R at 2.5 vs +105R. The slope of v4 (5 -> 3 ATR: +65R -> +223R) goes on one step and turns
+        at 2.0. Same trades (1,312), only the failed flips cost less. Proves: swing score above v7 on 3Y and 5Y with a 10Y
+        paired gain; kills: lower score (a 2.5-ATR stop cuts trends that retrace before they run).'
+market:
+  symbols:
+  - BTCUSD
+  - XAUUSD
+  timeframes:
+  - H1
+  - H4
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  - sat
+  - sun
+  flatten:
+    before_weekend: false
+  max_hold: 60d
+params:
+  st_len: 10
+  st_mult: 3.0
+  sl_atr: 2.5
+  be_at_r: 2.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  st:
+    fn: supertrend
+    length: $st_len
+    mult: $st_mult
+    tfs:
+    - H1
+    - H4
+  ema_t:
+    fn: ema
+    length: 200
+open:
+  long:
+    trigger: st.dir == 1 and st.dir[1] == -1 and close > ema_t and st.dir@H4 == 1
+    order:
+      type: market
+  short:
+    trigger: st.dir == -1 and st.dir[1] == 1 and close < ema_t and st.dir@H4 == -1
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit_when:
+    long: st.dir == -1
+    short: st.dir == 1
+  break_even:
+    at_r: $be_at_r
+    lock_r: 0.05
+risk:
+  size: default
+evolution:
+  tune:
+    st_mult:
+      choices:
+      - 2.0
+      - 3.0
+      - 4.0
+      - 5.0
+    st_len:
+      choices:
+      - 10
+      - 20
+    be_at_r:
+      choices:
+      - 1.5
+      - 2.0
+      - 3.0
+  max_changes_per_version: 1
+  objective: expectancy_r

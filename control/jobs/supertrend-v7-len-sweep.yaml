@@ -1,0 +1,7 @@
+# Inventor, 2026-10-14 (the companion of supertrend-v7-mult-sweep): the Supertrend's ATR length (10 or 20 bars: its tune choices),
+# a smoother or a quicker band at the same width.
+job: sweep
+question: "Does supertrend_ema200_trend@v7 earn more with a Supertrend length of 10 or 20?"
+strategies: [supertrend_ema200_trend@v7]
+periods: [5Y, 10Y]
+params: {st_len: [10, 20]}

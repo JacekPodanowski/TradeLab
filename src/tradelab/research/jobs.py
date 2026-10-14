@@ -327,7 +327,11 @@ def _max_changes(root: Path, sdoc: dict) -> int:
 
 
 def _variants(root: Path, name: str, sdoc: dict, params) -> dict[str, dict]:
-    tune = (sdoc.get("evolution") or {}).get("tune") or {}
+    from ..strategy.params import effective_tune, load_defaults
+    # the evolver's own ranges: a `{role: stop}` entry alone, or a stop / target param the tune leaves out, gets
+    # the default range around its value (STRATEGY_FORMAT.md §3.11), so a sweep may vary it like the climb does
+    tune = {k: {x: y for x, y in v.items() if x != "default"}
+            for k, v in effective_tune(sdoc, load_defaults(root)).items()}
     if not tune:
         raise JobError(f"{name} has no evolution.tune: it is frozen, a sweep may not vary it")
     if not isinstance(params, dict) or not params:

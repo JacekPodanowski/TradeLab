@@ -1,0 +1,8 @@
+# Inventor, 2026-10-14 (PLAN.md Inventions 2: no filter helps, change exits): the 10R target is the source's; a 2R, 3R or 5R
+# target banks more days before the 15:55 flatten (the 1Y-only sweep of 2026-09-30, on old costs, put 5R first). Same entries.
+job: sweep
+question: "Does index_orb@v2 earn more with a 2, 3, 5 or 10R target?"
+strategies: [index_orb@v2]
+symbols: [NAS100]
+periods: [5Y, 10Y]
+params: {rr: [2, 3, 5, 10]}
