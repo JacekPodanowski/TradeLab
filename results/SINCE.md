@@ -4,16 +4,8 @@ What the Lab produced since the Manager's and the Inventor's last run, then the 
 
 Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only (at the measured speed).
 
-## Manager: since its last run (2026-10-14 11:18, 8ee0a72)
-- backfill: 3 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
-  - supertrend_ema200_trend@v9 (new): 3Y +0.17R/tr ±0.09 on 765 · 5Y +0.12R/tr ±0.07 on 1202 · 10Y +0.11R/tr ±0.05 on 2135
-  - keltner_breakout@v7 (new): 3Y +0.06R/tr ±0.06 on 2246 · 5Y +0.04R/tr ±0.04 on 3667 · 10Y +0.02R/tr ±0.03 on 6812
-  - golden_master@v8 (new): 3Y +0.43R/tr ±0.30 on 138 · 5Y +0.34R/tr ±0.24 on 226 · 10Y +0.14R/tr ±0.16 on 430
-- job answers: 11 new → results/jobs/<name>.md: auto-placebo-keltner_breakout-v7, auto-placebo-supertrend_ema200_trend-v9, auto-stress-keltner_breakout-v7 …
-- evolver: 19 search(es) → results/EVOLVER.md: 17 kept, 2 refused, 0 error(s)
-  - crypto_donchian_trend: nothing (no evolution: no step better on train, at full and half steps)
-  - ger40_four_ema_long: nothing (no evolution: no step better on train, at full and half steps)
-- nothing new: formation verdicts, imports, archived, version switches, strategies from formations
+## Manager: since its last run (2026-10-14 23:17, 3ef70ff)
+- nothing new: backfill, formation verdicts, job answers, evolver searches, imports, archived, version switches, strategies from formations
 
 Decisions left for the Manager:
 - survivors to check: bb_rsi_mean_reversion_h4@v1 (both tests answered); bb_rsi_mean_reversion_h4@v2 (both tests answered); envelope_reversion_index@v1 (both tests answered) … (48 in all) → results/BACKFILL.md, results/jobs/
@@ -31,7 +23,9 @@ Decisions left for the Manager:
 - evolver: 19 search(es) → results/EVOLVER.md: 17 kept, 2 refused, 0 error(s)
   - crypto_donchian_trend: nothing (no evolution: no step better on train, at full and half steps)
   - ger40_four_ema_long: nothing (no evolution: no step better on train, at full and half steps)
-- nothing new: formation verdicts, imports, archived, version switches, strategies from formations
+- version switches and improvements → control/portfolio.yaml, knowledge/worked.md: 1
+  - supertrend_ema200_trend: pin ['v9'], prune ['v1', 'v2', 'v3', 'v4', 'v5', 'v6', 'v7'] (was ['v7'], ['v1', 'v2', 'v3', 'v4', 'v5', 
+- nothing new: formation verdicts, imports, archived, strategies from formations
 
 Decisions left for the Inventor:
 - with the Inventor (7 days): apex_180d_breakout, btc_asian_sweep_reclaim, concretum_donchian_trend, ema200_adx_gold_cross, fx_ema_cross_daily_trend …
