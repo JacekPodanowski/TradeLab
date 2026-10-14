@@ -1,0 +1,119 @@
+# Harvested from explore-20261014-0258#2 by the free research agents (2026-10-14); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: beanbag_xauusd_m5_trend
+  version: 1
+  name: BeanBag XAUUSD M5 EMA10/80 + MACD(22,60,6) + ADX6>35 + Stoch19/2/15
+  author: webharvester
+  created: '2026-10-14'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD. Trend+momentum rules approximating BeanBagData''s discovered M5 sweet spot for
+    XAUUSD. Long: EMA10 > EMA80, ADX(6).adx > 35, MACD(22,60,6).hist > 0, Stoch(19,2,15).k > Stoch(19,2,15).d, close > EMA10.
+    Short mirrored. SL = 1.5*ATR(14), TP = 2.5*ATR(14). Max 2 trades/day, one position. Source: https://github.com/BeanBagData/Gold-Predictive-AutoResearch-Backtesting-System
+
+    '
+  tags:
+  - trend
+  - momentum
+  - macd
+  - stoch
+  - adx
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261014-0258#2
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - M5
+  context_timeframes: []
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 4h
+params:
+  ema_fast: 10
+  ema_slow: 80
+  macd_fast: 22
+  macd_slow: 60
+  macd_signal: 6
+  adx_len: 6
+  adx_min: 35.0
+  stoch_k: 19
+  stoch_d: 2
+  stoch_s: 15
+  sl_atr: 1.5
+  tp_atr: 2.5
+indicators:
+  ema_f:
+    fn: ema
+    length: $ema_fast
+  ema_s:
+    fn: ema
+    length: $ema_slow
+  macd:
+    fn: macd
+    fast: $macd_fast
+    slow: $macd_slow
+    signal: $macd_signal
+  adx:
+    fn: adx
+    length: $adx_len
+  stoch:
+    fn: stoch
+    k: $stoch_k
+    d: $stoch_d
+    smooth: $stoch_s
+  atr:
+    fn: atr
+    length: 14
+filters:
+- name: adx_strong
+  when: adx.adx > $adx_min
+open:
+  long:
+    trigger: ema_f > ema_s and macd.hist > 0 and stoch.k > stoch.d and close > ema_f
+    order:
+      type: market
+  short:
+    trigger: ema_f < ema_s and macd.hist < 0 and stoch.k < stoch.d and close < ema_f
+    order:
+      type: market
+  max_per_day: 2
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    atr: $sl_atr
+    mult: $tp_atr
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+      min: 1.0
+      max: 2.0
+      step: 0.1
+    tp_atr:
+      role: exit
+      min: 1.5
+      max: 3.0
+      step: 0.1
+    adx_min:
+      role: filter
+      min: 30.0
+      max: 40.0
+      step: 1.0
