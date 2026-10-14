@@ -161,11 +161,13 @@ def tracks_after(tracks: list[list[str]], changes: list[dict], avoid=()) -> list
         if key == "avoid":
             out = [t for t in out if f"{t[0]}@{t[1]}" not in set(c["to"])]
         elif key == "timeframes" and set(c["to"]) > set(c["from"]):
-            out += [[s, tf] for tf in c["to"] if tf not in tfs for s in syms if f"{s}@{tf}" not in skip]
+            out += [[s, tf] for tf in c["to"] if tf not in tfs and tf not in c["from"] for s in syms
+                    if f"{s}@{tf}" not in skip]
         elif key == "timeframes":
             out = [t for t in out if t[1] in set(c["to"])]
         elif key == "symbols" and set(c["to"]) > set(c["from"]):
-            out += [[s, tf] for s in c["to"] if s not in syms for tf in tfs if f"{s}@{tf}" not in skip]
+            out += [[s, tf] for s in c["to"] if s not in syms and s not in c["from"] for tf in tfs
+                    if f"{s}@{tf}" not in skip]               # only what it adds: never the file's inactive symbols
         elif key == "symbols":
             out = [t for t in out if t[0] in set(c["to"])]
     return out

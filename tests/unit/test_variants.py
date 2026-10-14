@@ -60,6 +60,16 @@ def test_a_widening_adds_tracks_and_skips_the_avoided_ones():
     assert V.tracks_after(both, [drop]) == [t for t in both if t[0] == "EURUSD"]   # a narrowing as before
 
 
+def test_a_widening_never_brings_back_the_files_inactive_symbols():
+    # 2026-10-14: index_orb lists US30 (inactive: not a track); a group widening added it back, and its backtest
+    # failed for want of costs, which ended the family's chain
+    tracks = [["NAS100", "M5"]]
+    grp = {"path": "market.symbols", "from": ["NAS100", "US30"], "to": ["NAS100", "US30", "GER40"], "group": "eu"}
+    assert V.tracks_after(tracks, [grp]) == tracks + [["GER40", "M5"]]
+    tf = {"path": "market.timeframes", "from": ["M5"], "to": ["M5", "M15"]}
+    assert V.tracks_after(tracks, [tf, grp]) == tracks + [["NAS100", "M15"], ["GER40", "M5"], ["GER40", "M15"]]
+
+
 def test_apply_widens_or_narrows_but_never_both_at_once():
     d = {"market": {"symbols": ["EURUSD", "GBPUSD"], "timeframe": "M15"}}
     wide = V.apply(d, [{"path": "market.symbols", "from": ["EURUSD", "GBPUSD"], "to": ["EURUSD", "GBPUSD", "USDJPY"]},

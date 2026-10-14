@@ -74,7 +74,8 @@ from .noise import BLOCK_DAYS
 from .search import Evolver, _yaml
 from .stats import difference, plateau
 
-CLIMB_V = 3                     # the climb's rules: a new value climbs every family again (3: invented filters, T-144)
+CLIMB_V = 4                     # the climb's rules: a new value climbs every family again (3: invented filters, T-144;
+                                # 4: a widening never adds the file's inactive symbols)
 ORDER = ("stop", "target", "exit", "filter", "market", "entry", "time")
 HISTORY_MONTHS, CHECK_MONTHS, MAX_EVOLUTIONS, MIN_TRADES = 120, 36, 10, 100
 MAX_INVENTED_FILTERS = 2        # a chain's invented filters (the design's §5 guards)
