@@ -10,18 +10,19 @@ Research queue: empty: the cores are free.
   - keltner_breakout@v6 (new): 3Y +0.14R/tr ±0.08 on 1180 · 5Y +0.10R/tr ±0.06 on 1860 · 10Y +0.07R/tr ±0.05 on 3454
   - supertrend_ema200_trend@v8 (new): 3Y +0.24R/tr ±0.16 on 471 · 5Y +0.16R/tr ±0.13 on 755 · 10Y +0.18R/tr ±0.11 on 1312
   - … 9 more
-- formation verdicts: 2 new or moved → results/formations/INDEX.md:
+- formation verdicts: 4 new or moved → results/formations/INDEX.md:
   - fear_index_extreme_greed_pullback: needs_more_data (20 events < 100)
   - crypto_extreme_greed_pullback: needs_more_data (42 events < 100)
+  - … 2 more
 - job answers: 24 new → results/jobs/<name>.md: auto-placebo-envelope_reversion_index-v1, auto-placebo-gold_h4_donchian_2r-v1, auto-placebo-golden_master-v7 …
 - evolver: 7 search(es) → results/EVOLVER.md: 7 kept, 0 refused, 0 error(s)
   - envelope_reversion_index: nothing (no evolution: no step better on train, at full and half steps)
   - gold_h4_donchian_2r: nothing (no evolution: no step better on train, at full and half steps)
 - drafts from the free agents → research/intake.jsonl: 17 archived, 24 imported, 1 invalid
-- archived: 18 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- archived: 21 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-14 · **fib_retracement_pullback** · 3Y -0.07R/tr ±0.05 on 1435: loses now, the interval is below 0
   - 2026-10-14 · **dax_h4_trend_ma200_macd** · 3Y -0.020R/tr on 658 (not above +0.02: no edge now), 10Y -85.2R (-0.04R/tr) on 2293: 
-  - … 16 more
+  - … 19 more
 - nothing new: version switches, strategies from formations
 
 Decisions left for the Manager:
@@ -37,18 +38,19 @@ Decisions left for the Manager:
   - keltner_breakout@v6 (new): 3Y +0.14R/tr ±0.08 on 1180 · 5Y +0.10R/tr ±0.06 on 1860 · 10Y +0.07R/tr ±0.05 on 3454
   - supertrend_ema200_trend@v8 (new): 3Y +0.24R/tr ±0.16 on 471 · 5Y +0.16R/tr ±0.13 on 755 · 10Y +0.18R/tr ±0.11 on 1312
   - … 9 more
-- formation verdicts: 2 new or moved → results/formations/INDEX.md:
+- formation verdicts: 4 new or moved → results/formations/INDEX.md:
   - fear_index_extreme_greed_pullback: needs_more_data (20 events < 100)
   - crypto_extreme_greed_pullback: needs_more_data (42 events < 100)
+  - … 2 more
 - job answers: 24 new → results/jobs/<name>.md: auto-placebo-envelope_reversion_index-v1, auto-placebo-gold_h4_donchian_2r-v1, auto-placebo-golden_master-v7 …
 - evolver: 7 search(es) → results/EVOLVER.md: 7 kept, 0 refused, 0 error(s)
   - envelope_reversion_index: nothing (no evolution: no step better on train, at full and half steps)
   - gold_h4_donchian_2r: nothing (no evolution: no step better on train, at full and half steps)
 - drafts from the free agents → research/intake.jsonl: 17 archived, 24 imported, 1 invalid
-- archived: 18 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- archived: 21 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-14 · **fib_retracement_pullback** · 3Y -0.07R/tr ±0.05 on 1435: loses now, the interval is below 0
   - 2026-10-14 · **dax_h4_trend_ma200_macd** · 3Y -0.020R/tr on 658 (not above +0.02: no edge now), 10Y -85.2R (-0.04R/tr) on 2293: 
-  - … 16 more
+  - … 19 more
 - nothing new: version switches, strategies from formations
 
 Decisions left for the Inventor:

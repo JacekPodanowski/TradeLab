@@ -24,4 +24,26 @@ indicators:
   fear: {fn: sentiment, field: fear_greed}
 detect: {short: 'time_is("17:00") and fear > 75'}
 claim: {horizon: 28d, direction: with, move_atr: 2.0}
-status: untested
+status: rejected
+results:
+  tested: '2026-10-14'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 180
+  excess_r: -0.052
+  ci: [-0.236, 0.131]
+  p: 0.6189
+  q: 0.9623
+  hit: 0.261
+  baseline_hit: 0.288
+  backtest:
+    trades: 444
+    e_r: -0.248
+    ci: [-0.375, -0.121]
+    pf: 0.67
+    total_r: -110.0
+    cost_atr: 0.046
+    bracket: not needed
+    screen: true
+  why: 'doesn''t pay: excess -0.05 R (q 0.962), but as a trade -0.25R after costs, 90% CI top -0.12 < 0 on 444'
+  report: results/formations/fear_index_extreme_greed_pullback_wide.md

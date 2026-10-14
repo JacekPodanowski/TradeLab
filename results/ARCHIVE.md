@@ -3,7 +3,9 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- nothing
+- formation **crypto_extreme_greed_pullback**: superseded by crypto_extreme_greed_pullback_wide (the same claim on more data: needs_more_data); 42 events; excess +0.16 R
+- formation **fear_index_extreme_greed_pullback**: superseded by fear_index_extreme_greed_pullback_wide (the same claim on more data: rejected); 20 events; excess +0.69 R
+- formation **fear_index_extreme_greed_pullback_wide**: rejected; 180 events; excess -0.05 R; as a trade -0.25R after costs on 444
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-14 · **pivot_boundary_breakout** · 3Y -0.030R/tr on 1697 (not above +0.02: no edge now), 10Y -660.8R (-0.12R/tr) on 5678: none overall
@@ -119,8 +121,11 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - formation: 2026-10-14 · **modified_hikkake** · rejected; 30,182 events; excess -0.00 R; as a trade -0.10R after costs on 40,832
 - formation: 2026-10-14 · **gold_comex_open_decline** · rejected; 2,580 events; excess +0.02 R; as a trade -0.20R after costs on 4,293
 - formation: 2026-10-14 · **fib_retracement_reaction** · rejected; 95,050 events; excess -0.01 R; as a trade -0.22R after costs on 127,117
+- formation: 2026-10-14 · **fear_index_extreme_greed_pullback_wide** · rejected; 180 events; excess -0.05 R; as a trade -0.25R after costs on 444
+- formation: 2026-10-14 · **fear_index_extreme_greed_pullback** · superseded by fear_index_extreme_greed_pullback_wide (the same claim on more data: rejected); 20 events; excess +0.69 R
 - formation: 2026-10-14 · **daily_abnormal_return_reversal** · rejected; 962 events; excess +0.00 R; as a trade -0.12R after costs on 956
 - formation: 2026-10-14 · **daily_abnormal_return_continuation** · rejected; 803 events; excess -0.05 R; as a trade -0.22R after costs on 808
+- formation: 2026-10-14 · **crypto_extreme_greed_pullback** · superseded by crypto_extreme_greed_pullback_wide (the same claim on more data: needs_more_data); 42 events; excess +0.16 R
 - formation: 2026-10-14 · **cross_session_momentum_gold** · rejected; 4,120 events; excess -0.01 R; as a trade -0.33R after costs on 3,961
 - formation: 2026-10-13 · **zscore_extreme_reversion** (+ its inverse) · rejected (its inverse too); 107,210 events; excess -0.03 R
 - formation: 2026-10-13 · **xtiusd_eia_third_halfhour_momentum** · rejected; 536 events; excess +0.07 R; as a trade -0.16R after costs on 703

@@ -412,3 +412,6 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-14 · **opening_week_tuesday_tell** · superseded by opening_week_tuesday_tell_wide (the same claim on more data: rejected); 251 events; excess +0.05 R; as a trade -0.06R after costs on 252
 - 2026-10-14 · **opening_week_tuesday_tell_wide** · rejected; 11,613 events; excess -0.00 R; as a trade -0.20R after costs on 12,892
 - 2026-10-14 · **gold_comex_open_decline** · rejected; 2,580 events; excess +0.02 R; as a trade -0.20R after costs on 4,293
+- 2026-10-14 · **crypto_extreme_greed_pullback** · superseded by crypto_extreme_greed_pullback_wide (the same claim on more data: needs_more_data); 42 events; excess +0.16 R
+- 2026-10-14 · **fear_index_extreme_greed_pullback** · superseded by fear_index_extreme_greed_pullback_wide (the same claim on more data: rejected); 20 events; excess +0.69 R
+- 2026-10-14 · **fear_index_extreme_greed_pullback_wide** · rejected; 180 events; excess -0.05 R; as a trade -0.25R after costs on 444
