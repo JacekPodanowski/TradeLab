@@ -1,0 +1,91 @@
+# Evolution e2 of ichimoku_gold_breakout@v1 (C-0234): for reading only, never loaded, backfilled or traded.
+# The chain's version, if any, is in strategies/ichimoku_gold_breakout/; results/EVOLUTIONS.md.
+tsf: '1.2'
+meta:
+  id: ichimoku_gold_breakout
+  version: 1e2
+  name: Ichimoku cloud filter plus previous-day-high breakout on gold H1
+  author: webharvester
+  created: 2026-10-14
+  scope: {type: general}
+  description: '[GENERAL] Works on: XAUUSD. Long only, H1. Trend filter: close above the Ichimoku cloud (senkou
+    B midpoint and the tenkan/kijun midpoint, both read 26 bars back) and above the Kijun. Entry: a close above
+    the previous day''s high. Stop and target = ATR multiples; flat before the weekend. Source: David Sanchez Clavero,
+    MQL5 Market product 175585, https://www.mql5.com/en/market/product/175585.
+
+    '
+  tags: [trend, breakout, ichimoku]
+  lineage:
+    parent: ichimoku_gold_breakout@v1
+    origin: evolver
+    created: 2026-10-14T13:43Z
+    changes:
+    - path: evolution.optional_filters.inv_range100_max
+      from: 'off'
+      to: 'on'
+      invented: {feature: range100, op: <=, cut: 0.651, side: null}
+    - path: evolution.optional_filters.inv_vol_min
+      from: 'off'
+      to: 'on'
+      invented: {feature: vol, op: '>=', cut: 0.851, side: null}
+    evidence:
+      chain: C-0234
+      evolution: 2
+      why: 'the climb (T-69): each step better than the one before on train (decide.climb_better: by the swing score
+        since T-120), the pick at least the base''s score with a total above 0 on check (decide.climb_check)'
+      steps: ['+inv_range100_max [invented: range100 <= 0.651]', '+inv_vol_min [invented: vol >= 0.851]']
+      window:
+        train: ['2016-04-01', '2023-04-01']
+        check: ['2023-04-01', '2026-04-01']
+      train:
+        base: {n: 703, total_r: -12.98, r_per_trade: -0.018, score: -0.37}
+        new: {n: 116, total_r: 32.7, r_per_trade: 0.282, score: 2.201}
+      check: {base: null, new: null}
+      invented: ['+inv_range100_max [invented: range100 <= 0.651]', '+inv_vol_min [invented: vol >= 0.851]']
+  source: ichimoku-and-cloud-rules-gold-indices-with-costs#2
+market:
+  symbols: [XAUUSD]
+  timeframes: [H1]
+  context_timeframes: [D1]
+session:
+  timezone: UTC
+  days: [mon, tue, wed, thu, fri]
+  entry_windows:
+  - ['00:00', '23:59']
+  flatten: {before_weekend: true}
+  max_hold: 72h
+params: {kijun: 26, spanb: 52, disp: 26, sl_atr: 1.5, tp_atr: 3.0}
+indicators:
+  ten: {fn: donchian, length: 9}
+  kij: {fn: donchian, length: $kijun}
+  span: {fn: donchian, length: $spanb}
+  pd: {fn: prev_day}
+  atr: {fn: atr, length: 14}
+  inv_atr14: {fn: atr, length: 14}
+  inv_atr100: {fn: atr, length: 100}
+filters:
+- {name: above_cloud, when: 'close > span.mid[$disp] and close > (ten.mid[$disp] + kij.mid[$disp]) / 2 and close
+    > kij.mid'}
+- {name: inv_range100_max, when: '((close - lowest(low, 100)) / (highest(high, 100) - lowest(low, 100))) <= 0.651'}
+- {name: inv_vol_min, when: (inv_atr14 / inv_atr100) >= 0.851}
+open:
+  long:
+    trigger: cross_above(close, pd.high)
+    order: {type: market}
+  max_per_day: 3
+  one_position: true
+close:
+  stop_loss: {atr: $sl_atr}
+  take_profit: {atr: $tp_atr}
+evolution:
+  tune:
+    sl_atr: {role: stop}
+    tp_atr: {role: exit}
+    kijun:
+      role: entry
+      choices: [26, 52]
+  constraints: [tp_atr >= sl_atr]
+  optional_filters:
+  - {name: inv_range100_max, when: '((close - lowest(low, 100)) / (highest(high, 100) - lowest(low, 100))) <= 0.651'}
+  - {name: inv_vol_min, when: (inv_atr14 / inv_atr100) >= 0.851}
+risk: {size: default}

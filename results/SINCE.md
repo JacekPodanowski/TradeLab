@@ -2,7 +2,7 @@
 
 What the Lab produced since the Manager's and the Inventor's last run, then the decisions left for each. Read this first, open a report only for a line that needs it (MANAGER.md 0, INVENTOR.md 0). Written by lab-sync; numbers are the analyzer's.
 
-Research queue: empty: the cores are free.
+Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only (at the measured speed).
 
 ## Manager: since its last run (2026-10-14 11:18, 8ee0a72)
 - backfill: 3 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
@@ -10,9 +10,9 @@ Research queue: empty: the cores are free.
   - keltner_breakout@v7 (new): 3Y +0.06R/tr ±0.06 on 2246 · 5Y +0.04R/tr ±0.04 on 3667 · 10Y +0.02R/tr ±0.03 on 6812
   - golden_master@v8 (new): 3Y +0.43R/tr ±0.30 on 138 · 5Y +0.34R/tr ±0.24 on 226 · 10Y +0.14R/tr ±0.16 on 430
 - job answers: 11 new → results/jobs/<name>.md: auto-placebo-keltner_breakout-v7, auto-placebo-supertrend_ema200_trend-v9, auto-stress-keltner_breakout-v7 …
-- evolver: 2 search(es) → results/EVOLVER.md: 2 kept, 0 refused, 0 error(s)
-  - golden_master: nothing (no evolution: no step better on train, at full and half steps)
-  - keltner_breakout: nothing (no evolution: no step better on train, at full and half steps)
+- evolver: 8 search(es) → results/EVOLVER.md: 6 kept, 1 refused, 1 error(s)
+  - ger40_h1_dual_ma_long_trend: nothing (no evolution: no step better on train, at full and half steps)
+  - golden_master: too_few (too few trades to check (each evolution under 100 on check))
 - nothing new: formation verdicts, imports, archived, version switches, strategies from formations
 
 Decisions left for the Manager:
@@ -28,9 +28,9 @@ Decisions left for the Manager:
   - keltner_breakout@v7 (new): 3Y +0.06R/tr ±0.06 on 2246 · 5Y +0.04R/tr ±0.04 on 3667 · 10Y +0.02R/tr ±0.03 on 6812
   - golden_master@v8 (new): 3Y +0.43R/tr ±0.30 on 138 · 5Y +0.34R/tr ±0.24 on 226 · 10Y +0.14R/tr ±0.16 on 430
 - job answers: 11 new → results/jobs/<name>.md: auto-placebo-keltner_breakout-v7, auto-placebo-supertrend_ema200_trend-v9, auto-stress-keltner_breakout-v7 …
-- evolver: 2 search(es) → results/EVOLVER.md: 2 kept, 0 refused, 0 error(s)
-  - golden_master: nothing (no evolution: no step better on train, at full and half steps)
-  - keltner_breakout: nothing (no evolution: no step better on train, at full and half steps)
+- evolver: 8 search(es) → results/EVOLVER.md: 6 kept, 1 refused, 1 error(s)
+  - ger40_h1_dual_ma_long_trend: nothing (no evolution: no step better on train, at full and half steps)
+  - golden_master: too_few (too few trades to check (each evolution under 100 on check))
 - nothing new: formation verdicts, imports, archived, version switches, strategies from formations
 
 Decisions left for the Inventor:
