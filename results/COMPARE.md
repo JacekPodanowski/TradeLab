@@ -1,4 +1,4 @@
-# Strategies against their yardsticks (2026-10-14 01:28 UTC)
+# Strategies against their yardsticks (2026-10-14 23:27 UTC)
 
 PLAN.md direction 9 part 2 (src/tradelab/research/compare.py): each trading version and each candidate against what it must beat. A **long-only** version (`drift`) against holding its symbol (results/BASELINES.md); **every** version against its random entries (the timing placebo: the same filters, stop and exits, entering at any moment). Scores are swing scores (total ÷ (daily sd × √days)): at equal swing a higher score earns more, so a strategy's R and a symbol's points compare. A verdict needs ≥ 100 trades in each period; the periods end where the 6-month holdout begins.
 
@@ -7,7 +7,6 @@ PLAN.md direction 9 part 2 (src/tradelab/research/compare.py): each trading vers
 | version | kind | demo | against holding (long-only tracks) | random entries: real vs anytime R, p (5Y · 10Y) | against random entries |
 |---|---|---|---|---|---|
 | index_orb@v2 | trading | yes | – | +0.154 vs -0.006, p 0.001 · +0.155 vs -0.077, p 0.001 | beats random entries |
-| supertrend_ema200_trend@v7 | trading | yes | – | +0.140 vs -0.011, p 0.001 · +0.171 vs -0.036, p 0.001 | beats random entries |
 | ger40_h1_dual_ma_long_trend@v6 | drift | yes | beats holding: 1 (tracks) | +0.192 vs +0.037, p 0.003 · +0.126 vs +0.012, p 0.002 | beats random entries |
 | bb_rsi_mean_reversion_h4@v1 | trading |  | – | +0.032 vs -0.022, p 0.033 · +0.003 vs -0.026, p 0.102 | mixed |
 | bb_rsi_mean_reversion_h4@v2 | trading |  | – | +0.038 vs -0.022, p 0.018 · +0.013 vs -0.025, p 0.038 | beats random entries |
