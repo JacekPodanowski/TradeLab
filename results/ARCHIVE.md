@@ -3,7 +3,7 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- strategy **beanbag_xauusd_m5_trend**: 3Y -0.19R/tr ±0.04 on 1549: loses now, the interval is below 0
+- nothing
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-14 · **pivot_boundary_breakout** · 3Y -0.030R/tr on 1697 (not above +0.02: no edge now), 10Y -660.8R (-0.12R/tr) on 5678: none overall
