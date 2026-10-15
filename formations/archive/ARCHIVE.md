@@ -426,3 +426,4 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-15 · **overnight_first_half_reversal** · rejected; 5,337 events; excess -0.01 R; as a trade -0.34R after costs on 9,894
 - 2026-10-15 · **fear_index_mild_fear_control** · superseded by fear_index_mild_fear_control_wide (the same claim on more data: rejected); 66 events; excess -0.43 R
 - 2026-10-15 · **fear_index_mild_fear_control_wide** · rejected; 594 events; excess -0.09 R; as a trade +0.00R after costs on 1,657
+- 2026-10-15 · **flip_retest_close_break** · rejected; 88,553 events; excess -0.00 R; as a trade -0.24R after costs on 148,681

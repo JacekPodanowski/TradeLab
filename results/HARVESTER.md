@@ -2,21 +2,17 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** idle
+**Agent:** running `tv-nas100-us500-h1-h4-published-rules-b` since 2026-10-15T11:24:45Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
 | topic | state |
 |---|---|
-| `tv-nas100-us500-h1-h4-published-rules` | failed (2 tries): give it a new id to run it again |
-| `ctrader-cbots-gold-fx-h1-h4-scan` | failed (2 tries): give it a new id to run it again |
-| `quantconnect-d1-trend-and-carry-rules-after-costs` | failed (2 tries): give it a new id to run it again |
-| `crypto-btc-eth-h4-d1-published-trend-rules` | failed (2 tries): give it a new id to run it again |
-| `why-intraday-index-edges-vanish-after-costs` | failed (2 tries): give it a new id to run it again |
-| `method-shuffled-paths-robustness-test` | result in research/inbox/free/method-shuffled-paths-robustness-test.md (2026-10-15) · 10 searches of about 10 |
-| `method-many-rules-false-discovery-control` | result in research/inbox/free/method-many-rules-false-discovery-control.md (2026-10-15) · 8 searches of about 10 |
-| `method-correlated-drift-bets-risk-budget` | result in research/inbox/free/method-correlated-drift-bets-risk-budget.md (2026-10-15) · 6 searches of about 10 |
-| `slow-trend-monthly-rebalance-after-costs` | result in research/inbox/free/slow-trend-monthly-rebalance-after-costs.md (2026-10-15) · 11 searches of about 10 |
+| `tv-nas100-us500-h1-h4-published-rules-b` | running |
+| `ctrader-cbots-gold-fx-h1-h4-scan-b` | queued |
+| `quantconnect-d1-trend-and-carry-rules-after-costs-b` | queued |
+| `crypto-btc-eth-h4-d1-published-trend-rules-b` | queued |
+| `why-intraday-index-edges-vanish-after-costs-b` | queued |
 | `levels-close-confirmed-break-and-flip-evidence` | result in research/inbox/free/levels-close-confirmed-break-and-flip-evidence.md (2026-10-15) · 21 searches of about 10 |
 | `explore-20261015-0230` | result in research/inbox/free/explore-20261015-0230.md (2026-10-15) · 14 searches of about 15 |
 | `explore-20261015-0250` | result in research/inbox/free/explore-20261015-0250.md (2026-10-15) · 63 searches of about 15 |
@@ -30,7 +26,7 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-10-15 | `formations/flip_retest_close_break.yaml` | levels-close-confirmed-break-and-flip-evidence#2 | testing |
+| 2026-10-15 | `flip_retest_close_break` |  | archived: rejected; 88,553 events; excess -0.00 R; as a trade -0.24R after costs on 148,68 |
 | 2026-10-15 | `strategies/tsmom_sign_12m_monthly/v1.tsf.yaml` | slow-trend-monthly-rebalance-after-costs#2 | testing |
 | 2026-10-15 | `ewmac_slow_250_20` | slow-trend-monthly-rebalance-after-costs#1 | archived: 10Y -0.049R/tr on 144 (not above +0.02: no edge now), 10Y -7.1R (-0.05R/tr) on 1 |
 | 2026-10-15 | `strategies/usdjpy_spx_selloff_rebound/v1.tsf.yaml` | explore-20261015-0344#1 | testing |
