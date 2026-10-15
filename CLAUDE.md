@@ -154,7 +154,7 @@ Every change: tests with the code (Rules of work 10), the one doc it belongs to,
 MANAGER.md KEEPER.md INVENTOR.md DEVELOPER.md RESEARCHER.md   the five routines' runs (agent/prompts/ = their one-paragraph routine prompts)
 PLAN.md                                     the Inventor's plan: Last runs, For the Inventor / Manager / Developer, Inventions, Directions
 TODO.md  IDEAS.md  README.md                what's open (slots by model) · proposals for the owner · overview
-control/   bot.yaml portfolio.yaml (what trades: enabled, pin, prune, archived) sizing.yaml (equal-swing risk multipliers, `enabled: false` until the owner switches it on) evolution.yaml research.yaml evidence.yaml
+control/   bot.yaml portfolio.yaml (what trades: enabled, pin, prune, archived) sizing.yaml (equal-swing risk multipliers; `mode: auto`: the risk book's demo verdict switches it, results/RISK.md) evolution.yaml research.yaml evidence.yaml
            jobs/<id>.yaml (research jobs; auto-* = the Lab's own) · ops/<id>.yaml (ops files) · discover.yaml (the discovery scans) · owner only: symbols.yaml agents.yaml safety.yaml
            symbols.yaml = 23 symbols: XAUUSD NAS100 EURUSD GBPUSD USDJPY BTCUSD XTIUSD (2016 →), US500 GER40 XAGUSD AUDUSD
            USDCAD ETHUSD XRPUSD SOLUSD XMRUSD, new 2026-10-12: USDCHF NZDUSD EURJPY GBPJPY UK100 JP225 XNGUSD (download state: results/DATA.md)

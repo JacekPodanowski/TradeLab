@@ -22,12 +22,13 @@ sqrt 52), the worst drawdown and the worst 52 weeks, in units of the book's week
 when a scheme counts as better: a drawdown at least 10% smaller without losing more than 5% of the Sharpe.
 
 Information, never a cull (owner, 2026-10-15): a strategy is never removed, archived, paused or switched off because
-of its risk here; the report is for knowing the risk and limiting it by size, and only the owner's switch below acts.
+of its risk here; the report is for knowing the risk and limiting it by size only.
 
 Two books: `demo` (the trading version of each enabled family) and `wide` (the demo plus each other family's pinned
 or newest candidate, research/candidates.py). Read only (data/research/backfill/, control/portfolio.yaml,
-results/BACKFILL.md); nothing is chosen, so no trial in the evidence ledger. The cluster factors it reports are applied
-to control/sizing.yaml only when that file says `cluster_budget: true` (research/sizing.py; the owner's switch).
+results/BACKFILL.md); nothing is chosen, so no trial in the evidence ledger. Its demo verdict switches the demo's sizing
+(research/sizing.py `mode: auto`; owner, 2026-10-15: the demo is the agents' to manage): `cluster` → equal swing with
+the cluster factors, `equal_swing` → equal swing, none → off.
 
     weekly(series) -> {week: R}                 a daily series summed by week (week = (day + 3) // 7, Monday first)
     clusters(names, wk) -> [[name, ...], ...]   who loses together
@@ -50,6 +51,7 @@ RHO_WEEK, RHO_QUARTER = 0.30, 0.40      # one bet: weekly or quarterly R this co
 MIN_WEEKS, MIN_QUARTERS = 104, 12       # the common history a correlation needs
 QUARTER = 13                            # weeks in a quarter
 SCHEMES = ("equal_r", "equal_swing", "cluster", "erc")
+APPLIED = ("cluster", "equal_swing")    # what control/sizing.yaml can apply (erc is shown, for comparison)
 VERDICT_DD, VERDICT_SHARPE = 0.10, 0.05
 STRESS = {"gold fall 2020-08..2022-09": (date(2020, 8, 7), date(2022, 9, 30)),
           "bear 2022": (date(2022, 1, 3), date(2022, 12, 30)),
@@ -268,8 +270,8 @@ def verdict(oos: dict) -> tuple[str | None, str]:
     base = oos.get("equal_r") or {}
     if not base.get("max_dd") or base.get("sharpe") is None:
         return None, "not enough history to judge"
-    best, why = None, "no scheme beats equal R at the same swing on the second half"
-    for sc in ("cluster", "erc", "equal_swing"):
+    best, why = None, "no scheme the Trader can apply beats equal R at the same swing on the second half"
+    for sc in APPLIED:
         m = oos.get(sc) or {}
         if m.get("max_dd") is None or m.get("sharpe") is None:
             continue
@@ -316,8 +318,9 @@ def report(res: dict[str, dict], now: datetime) -> tuple[str, str]:
           "Which strategies are one bet, and does sizing them as one cut the risk? research/risk.py (owner, "
           "2026-10-15). Weekly R of each version's 10Y backfill; the sizing schemes are fitted on the first half of "
           "the weeks and scored on the second, all at the same weekly swing of the whole book (units: the book's "
-          "weekly sd). **Information only** (owner, 2026-10-15): no strategy is removed for its risk; nothing here changes "
-          "what trades; `cluster_budget: true` in control/sizing.yaml applies the cluster factors (the owner's switch).", ""]
+          "weekly sd). No strategy is removed for its risk (owner, 2026-10-15); the demo book's verdict sets the demo's "
+          "sizing by itself (control/sizing.yaml `mode: auto`): equal swing, with the cluster factors when `cluster` wins, "
+          "or off.", ""]
     out = io.StringIO()
     wr = csv.writer(out, lineterminator="\n")
     wr.writerow(COLS)
@@ -360,7 +363,7 @@ def report(res: dict[str, dict], now: datetime) -> tuple[str, str]:
             wr.writerow((bk, "pair", p["a"], p["b"], p["week"] if p["week"] is not None else "",
                          f"quarter {p['quarter']:.3f}" if p["quarter"] is not None else ""))
         if any(abs(f - 1) > 1e-3 for f in r["factors"].values()):
-            md += ["", "**Cluster factors** (× the equal-swing weight, for `cluster_budget: true`): "
+            md += ["", "**Cluster factors** (× the equal-swing weight, applied when `cluster` is the demo verdict): "
                    + ", ".join(f"{n} {f:.2f}" for n, f in sorted(r["factors"].items()) if abs(f - 1) > 1e-3), ""]
         for n, f in sorted(r["factors"].items()):
             wr.writerow((bk, "factor", n, "", f, ""))
@@ -390,6 +393,18 @@ def write(root: Path, data: Path, now: datetime | None = None, force: bool = Fal
     pc.write_text(data_csv, encoding="utf-8", newline="\n")
     pm.write_text(md, encoding="utf-8", newline="\n")
     return True
+
+
+def demo_verdict(root: Path) -> str | None:
+    """The demo book's verdict from results/data/risk.csv: a scheme, "" (none beats equal R), None (no report yet)."""
+    try:
+        with (Path(root) / CSV).open(encoding="utf-8", newline="") as f:
+            for r in csv.DictReader(f):
+                if r.get("book") == "demo" and r.get("kind") == "verdict":
+                    return r.get("a") or ""
+    except OSError:
+        return None
+    return None
 
 
 def factors(root: Path) -> dict[str, float]:

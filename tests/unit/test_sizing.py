@@ -25,8 +25,13 @@ def test_weight_limits_and_defaults():
     assert S.weight(1.0, 0.5, 500, 1.0) == 1.5 and S.weight(1.0, 4.0, 500, 1.0) == round(1 / 1.5, 3)  # monthly step
 
 
+def manual(tmp_path):
+    (tmp_path / "control" / "sizing.yaml").write_text("mode: manual\nenabled: false\n", encoding="utf-8")
+
+
 def test_first_run_freezes_the_median_target(tmp_path):
     make(tmp_path, [("a@v1", 200, 1.0), ("b@v1", 300, 3.0)])
+    manual(tmp_path)
     doc = S.update(tmp_path, date(2026, 11, 1))
     assert doc["target_sd_day"] == 2.0 and doc["enabled"] is False
     assert doc["weights"] == {"a": 2.0, "b": 0.667} and "c" not in doc["weights"]
@@ -50,12 +55,35 @@ def test_the_trading_version_is_the_pin_else_the_newest_not_pruned():
     assert S.trading_version({"prune": ["v3"]}, [1, 2, 3]) == 2
 
 
-def test_the_cluster_budget_multiplies_weights_only_when_switched_on(tmp_path):
-    make(tmp_path, [("a@v1", 200, 1.0), ("b@v1", 300, 1.0)])
+def risk_csv(tmp_path, verdict):
     (tmp_path / "results" / "data" / "risk.csv").write_text(
-        "book,kind,a,b,value,note\ndemo,factor,a@v1,,0.5,\ndemo,factor,b@v1,,1.0,\nwide,factor,a@v1,,0.1,\n",
-        encoding="utf-8")
+        f"book,kind,a,b,value,note\ndemo,verdict,{verdict},,,why\ndemo,factor,a@v1,,0.5,\ndemo,factor,b@v1,,1.0,\n"
+        "wide,factor,a@v1,,0.1,\n", encoding="utf-8")
+
+
+def test_manual_mode_applies_the_cluster_factors_only_when_written(tmp_path):
+    make(tmp_path, [("a@v1", 200, 1.0), ("b@v1", 300, 1.0)])
+    risk_csv(tmp_path, "cluster")
+    manual(tmp_path)
     assert S.update(tmp_path, date(2026, 11, 1))["weights"] == {"a": 1.0, "b": 1.0}      # off: no effect
-    (tmp_path / "control" / "sizing.yaml").write_text("enabled: false\ncluster_budget: true\n", encoding="utf-8")
+    (tmp_path / "control" / "sizing.yaml").write_text("mode: manual\ncluster_budget: true\n", encoding="utf-8")
     doc = S.update(tmp_path, date(2026, 11, 1))
     assert doc["cluster_budget"] is True and doc["weights"] == {"a": 0.5, "b": 1.0}       # the demo book's factor
+
+
+def test_auto_mode_follows_the_risk_books_demo_verdict(tmp_path):
+    make(tmp_path, [("a@v1", 200, 1.0), ("b@v1", 300, 3.0)])
+    doc = S.update(tmp_path, date(2026, 11, 1))                        # no risk book yet: off
+    assert doc["mode"] == "auto" and doc["enabled"] is False and "no risk book" in doc["why"]
+    assert doc["weights"] == {"a": 1.5, "b": 0.5}                      # scaled to a mean of 1: no extra risk
+    risk_csv(tmp_path, "equal_swing")
+    doc = S.update(tmp_path, date(2026, 11, 2))                        # the switches changed: recomputed mid-month
+    assert doc["enabled"] is True and doc["cluster_budget"] is False
+    assert S.update(tmp_path, date(2026, 11, 3)) is None               # nothing changed
+    risk_csv(tmp_path, "cluster")
+    doc = S.update(tmp_path, date(2026, 11, 4))
+    assert doc["enabled"] is True and doc["cluster_budget"] is True
+    assert doc["weights"]["a"] < doc["weights"]["b"] * 3               # a's factor 0.5 applied before the scaling
+    risk_csv(tmp_path, "")
+    doc = S.update(tmp_path, date(2026, 11, 5))
+    assert doc["enabled"] is False and "equal R" in doc["why"]

@@ -171,7 +171,7 @@ go on top; the owner's (`for: owner`) are saved in TODO.md → For you.
    their own track, on one yardstick with the day-trading ones (swing score + worst drawdown, I-024). Parts: (1)
    baselines (**done 2026-10-12**: results/BASELINES.md: hold, `sma200`, `mom12` per symbol, 3Y/5Y/10Y after costs and
    swaps); (2) one comparison page (**done 2026-10-14**: results/COMPARE.md: each long-only version per track against
-   holding its symbol, every version against its random entries); (3) risks: drift bets fail together, size them as one bet, test the years the trend fell (**started 2026-10-15**: Inventions 17); (4) the verdict
+   holding its symbol, every version against its random entries); (3) risks: drift bets fail together, size them as one bet, test the years the trend fell (**started 2026-10-15**: Inventions 17); **the risk book** (results/RISK.md, 2026-10-15) measures who is one bet and sizes the demo by itself; (4) the verdict
    for the owner: does a long-term book beat the day-trading one per unit of swing, in what share. Not counted in the
    10 proven (I-023) until the owner says how the two books are scored.
 10. **The Execution Lab** (owner-chosen 2026-10-15, IDEAS.md D-03; the Developer's): pay less for the same signals: (1) measured costs (T-157; NAS100's

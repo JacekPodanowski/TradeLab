@@ -47,7 +47,7 @@ UTC = timezone.utc
 DEFAULTS = {"publish": False, "pull": False, "reload_code": True, "publish_every_min": 60, "pull_every_min": 5,
             "fast_every_s": 60,
             "publish_paths": ["results", "Z_Communication", "formations", "strategies", "control/portfolio.yaml",
-                              "knowledge", "control/jobs", "research/archive_watch.json", "research/intake.jsonl", "research/news"]}
+                              "control/sizing.yaml", "knowledge", "control/jobs", "research/archive_watch.json", "research/intake.jsonl", "research/news"]}
 LOCK_STALE_S = 300                      # a git lock file older than this belongs to a git command that died
 LOCKS = ("index.lock", "HEAD.lock", "shallow.lock")
 NEVER = ("strategies/_inbox",)          # received strategy files wait for the owner's review: never published by the Lab

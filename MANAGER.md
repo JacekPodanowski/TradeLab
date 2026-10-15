@@ -159,7 +159,12 @@ Each run, after the inbox and before Task 1:
 5. **Record it:** each switch gets a comment on its line in control/portfolio.yaml (`# on the demo (Manager, <date>: <numbers>)`),
    one line in the run note, and a sentence in the review. At most 3 switches a run; the next run reads the Trader's
    result before more. A switch is never a phone notification (step 0.6).
-6. **The For you items** "Switch … on for the demo?" in TODO.md are the Manager's now: decide each by this section, then
+6. **Sizing and the risk book** (owner, 2026-10-15: the demo is the agents' to manage): control/sizing.yaml (`mode: auto`)
+   follows results/RISK.md's demo verdict by itself. Read the verdict and the clusters once a run: a cluster of two or
+   more demo families (one bet) goes in the review with its stress-window numbers; a verdict that flips back and forth
+   or weights that make no sense → PLAN.md → For the Inventor (kind 1, a tool that is wrong). Never switch a family off
+   for its risk alone (owner, 2026-10-15): risk is limited by size.
+7. **The For you items** "Switch … on for the demo?" in TODO.md are the Manager's now: decide each by this section, then
    delete the item with a History line saying what you did and why.
 
 ## Task 1 · Health

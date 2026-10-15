@@ -8,11 +8,16 @@ result. Once a month the Lab sets each family's risk multiplier
 within MIN_W..MAX_W, moving at most STEP x (up or down) from last month; w = 1 without a 10Y figure or with fewer
 than MIN_TRADES trades on it. `target_sd_day` is set once (the median sd_day of the enabled families on the first
 run) and then frozen. The result is control/sizing.yaml; the Trader reads it through the bundle and applies it only
-while `enabled: true` (execution/risk.py `Sizing`). The owner's T-126 switches it on.
+while `enabled: true` (execution/risk.py `Sizing`).
 
-Strategies that lose together (research/risk.py, results/RISK.md) can share one budget: with `cluster_budget: true`
-in control/sizing.yaml (the owner's switch, default off) each weight is multiplied by its family's cluster factor
-from results/data/risk.csv (the demo book), so a cluster swings like one strategy; still within MIN_W..MAX_W.
+Who switches it (owner, 2026-10-15: "the demo account is yours to manage, do it the best way you can"): `mode: auto`
+(the default) follows the risk book's verdict for the demo (research/risk.py, results/data/risk.csv): `equal_swing`
+→ enabled; `cluster` → enabled with `cluster_budget` (each weight × its family's cluster factor, so strategies that lose
+together swing like one); no verdict (equal R is as good at the same swing, or no risk book yet) → off, every family
+at 1. The verdict is out of sample: the weights are fitted on the first half of 10Y and judged on the second. In auto
+mode the weights are scaled to a mean of 1, so sizing moves risk between families and never adds to the total. The
+file is recomputed on the first run of a month and whenever the verdict's switches change. `mode: manual` keeps the
+file's own `enabled` and `cluster_budget`. Demo only: real money is the owner's (CLAUDE.md).
 
 The figures come from results/data/backtests.csv: the row of a family's trading version, period 10Y, whole-version
 (symbol empty or ALL), with the columns `sd_day` and `n` (research/backfill.py, T-119).
@@ -88,11 +93,24 @@ def load(root: Path) -> dict:
         return {}
 
 
+def switches(root: Path, cur: dict) -> tuple[bool, bool, str]:
+    """(enabled, cluster_budget, why): `mode: auto` from the risk book's demo verdict, `manual` from the file."""
+    if cur.get("mode", "auto") == "manual":
+        return bool(cur.get("enabled", False)), bool(cur.get("cluster_budget", False)), "manual"
+    from .risk import demo_verdict
+    v = demo_verdict(root)
+    if v is None:
+        return False, False, "auto: no risk book yet (results/data/risk.csv)"
+    return v in ("equal_swing", "cluster"), v == "cluster", f"auto: the risk book's demo verdict is {v or 'equal R'}"
+
+
 def update(root: Path, today: date | None = None, force: bool = False) -> dict | None:
-    """Recompute control/sizing.yaml once a month (the first run of a month); None = nothing to do."""
+    """Recompute control/sizing.yaml on the first run of a month, or when the switches change; None = nothing to do."""
     root, today = Path(root), today or date.today()
     cur = load(root)
-    if not force and str(cur.get("updated", ""))[:7] == today.isoformat()[:7]:
+    enabled, cluster_on, why = switches(root, cur)
+    same = (bool(cur.get("enabled", False)), bool(cur.get("cluster_budget", False))) == (enabled, cluster_on)
+    if not force and same and str(cur.get("updated", ""))[:7] == today.isoformat()[:7]:
         return None
     figures, fams = family_sd_day(root), _families(root)
     sds = {f: figures.get(f"{f}@v{v}") for f, v in fams.items() if v is not None}
@@ -104,7 +122,7 @@ def update(root: Path, today: date | None = None, force: bool = False) -> dict |
         target = round(statistics.median(known), 4)
     old = cur.get("weights") or {}
     cluster = {}
-    if cur.get("cluster_budget"):
+    if cluster_on:
         from .risk import factors
         cluster = factors(root)
     weights, src = {}, {}
@@ -115,10 +133,14 @@ def update(root: Path, today: date | None = None, force: bool = False) -> dict |
             weights[f] = round(min(MAX_W, max(MIN_W, weights[f] * cluster[f])), 3)
         if s:
             src[f] = {"version": f"v{v}", "sd_day": round(s["sd_day"], 4)}
-    doc = {"enabled": bool(cur.get("enabled", False)), "cluster_budget": bool(cur.get("cluster_budget", False)),
-           "target_sd_day": target, "weights": weights,
-           "updated": today.isoformat(), "from": src}
+    auto = cur.get("mode", "auto") != "manual"
+    if auto and weights:                                          # move risk between families, never add to it
+        m = sum(weights.values()) / len(weights)
+        weights = {f: round(min(MAX_W, max(MIN_W, w / m)), 3) for f, w in weights.items()}
+    doc = {"mode": "auto" if auto else "manual", "enabled": enabled, "cluster_budget": cluster_on, "why": why,
+           "target_sd_day": target, "weights": weights, "updated": today.isoformat(), "from": src}
     (root / FILE).write_text(
-        "# Equal-swing sizing (research/sizing.py, monthly). enabled: false = no effect; the owner switches it on (T-126).\n"
+        "# Equal-swing sizing (research/sizing.py). mode: auto = the risk book's demo verdict switches it (results/RISK.md);\n"
+        "# manual = enabled / cluster_budget as written. enabled: false = every family at 1.\n"
         + yaml.safe_dump(doc, sort_keys=False), encoding="utf-8")
     return doc
