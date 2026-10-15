@@ -120,6 +120,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - formation: 2026-10-15 · **range20_failed_breakout** · rejected; 101,106 events; excess -0.00 R; as a trade -0.18R after costs on 124,035
 - formation: 2026-10-15 · **nr7_compression_breakout** · rejected; 17,331 events; excess -0.01 R; as a trade -0.12R after costs on 18,474
 - formation: 2026-10-15 · **momentum12_exhaustion** · rejected; 38,249 events; excess +0.01 R; as a trade -0.17R after costs on 42,586
+- formation: 2026-10-15 · **four_bar_run_breakout** (+ its inverse) · rejected (its inverse too); 22,988 events; excess -0.04 R
 - formation: 2026-10-15 · **crt_sweep_reversal** · rejected; 131,071 events; excess +0.00 R; as a trade -0.17R after costs on 136,912
 - formation: 2026-10-14 · **sr_touch_count_bounce** (+ its inverse) · rejected (its inverse too); 1,806,159 events; excess -0.00 R
 - formation: 2026-10-14 · **sr_level_age_decay** · rejected; 264,519 events; excess +0.01 R; as a trade -0.31R after costs on 344,510

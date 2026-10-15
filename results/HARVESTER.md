@@ -25,7 +25,7 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-10-15 | `formations/four_bar_run_breakout.yaml` | explore-20261015-0143#1 | testing |
+| 2026-10-15 | `four_bar_run_breakout` |  | archived: rejected (its inverse too); 22,988 events; excess -0.04 R |
 | 2026-10-15 | `usdjpy_london_open_momentum` | explore-20261015-0123#1 | archived: 3Y +0.018R/tr on 776 (not above +0.02: no edge now), 10Y -107.5R (-0.04R/tr) on  |
 | 2026-10-15 | `strategies/vortex_approx_15m/v1.tsf.yaml` | explore-20261015-0106#1 | testing |
 | 2026-10-15 | `rsi_divergence_reversal_h4` | explore-20261015-0047#2 | archived: 3Y +0.004R/tr on 647 (not above +0.02: no edge now), 10Y -208.2R (-0.12R/tr) on  |
