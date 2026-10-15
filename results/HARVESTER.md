@@ -2,14 +2,14 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** running `tv-nas100-us500-h1-h4-published-rules-b` since 2026-10-15T12:24:51Z
+**Agent:** running `ctrader-cbots-gold-fx-h1-h4-scan-b` since 2026-10-15T13:24:54Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
 | topic | state |
 |---|---|
-| `tv-nas100-us500-h1-h4-published-rules-b` | running |
-| `ctrader-cbots-gold-fx-h1-h4-scan-b` | queued |
+| `tv-nas100-us500-h1-h4-published-rules-b` | failed (2 tries): give it a new id to run it again |
+| `ctrader-cbots-gold-fx-h1-h4-scan-b` | running |
 | `quantconnect-d1-trend-and-carry-rules-after-costs-b` | queued |
 | `crypto-btc-eth-h4-d1-published-trend-rules-b` | queued |
 | `why-intraday-index-edges-vanish-after-costs-b` | queued |
