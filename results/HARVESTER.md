@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** running `quantconnect-d1-trend-and-carry-rules-after-costs-b` since 2026-10-15T16:25:06Z
+**Agent:** running `crypto-btc-eth-h4-d1-published-trend-rules-b` since 2026-10-15T17:25:09Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -10,8 +10,8 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 |---|---|
 | `tv-nas100-us500-h1-h4-published-rules-b` | failed (2 tries): give it a new id to run it again |
 | `ctrader-cbots-gold-fx-h1-h4-scan-b` | failed (2 tries): give it a new id to run it again |
-| `quantconnect-d1-trend-and-carry-rules-after-costs-b` | running |
-| `crypto-btc-eth-h4-d1-published-trend-rules-b` | queued |
+| `quantconnect-d1-trend-and-carry-rules-after-costs-b` | failed (2 tries): give it a new id to run it again |
+| `crypto-btc-eth-h4-d1-published-trend-rules-b` | running |
 | `why-intraday-index-edges-vanish-after-costs-b` | queued |
 | `levels-close-confirmed-break-and-flip-evidence` | result in research/inbox/free/levels-close-confirmed-break-and-flip-evidence.md (2026-10-15) · 21 searches of about 10 |
 | `vix-free-daily-history-source` | queued |
