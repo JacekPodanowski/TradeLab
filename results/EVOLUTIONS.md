@@ -2,7 +2,53 @@
 
 The evolver's climb (T-69, docs/EVOLUTION.md §4): from a family's best version, every round tries each tune param one step down and up and each optional filter on or off on **train** (and, T-144, up to 3 invented filters: cuts of the trades' own features, judged at 1.5 standard errors), keeps the steps better than the current best (total and R a trade higher, 80-125% of its trades, the gain >= 1 standard error, >= 60% of the years), combines them, and the round's best is evolution e<k>. **Check** (the last 36 months before the holdout) is read once, after the chain: the pick is the latest evolution at least the base's total and R a trade there, on >= 100 trades. Hints = how far the round's starting trades went (MFE, from the backtest's own record): the why of a change, never its judge.
 
-**Now:** noise test of C-0257 keltner_d1_trend@v1: path 2 of 100, 1 of 1 at least as good as its gain +0.417R a trade.
+**Now:** C-0260 bb_rsi_mean_reversion_h4@v2 (10Y +16.6R on 1319), stage combo, e0 after 1 round(s); each round's numbers below once it ends.
+
+## chandelier_exit_trend: C-0259 from chandelier_exit_trend@v1 · 2026-10-15 · **too_few**
+
+too few trades to check (each evolution under 100 on check). Qualified by 10Y +17.5R on 170; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 148 backtests (2 from backfill cells), 0.05 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | sl_atr 4.0→3.5 | +3.7R (+0.033R/tr, 110, score 0.30) | +4.8R (+0.043R/tr, 110, score 0.34) | 18 (invented: none; 0 cuts made) | 1 | losers at +1R first 3%, winners' MFE 1.82R, TP 0%, stops back +1R 17% | yes |
+| 2 | e2 | - | +4.8R (+0.043R/tr, 110, score 0.34) | - | 18 (invented: none; 0 cuts made) | 0 | losers at +1R first 4%, winners' MFE 2.08R, TP 0%, stops back +1R 12% | no |
+| 3 (½ step) | e2 | - | +4.8R (+0.043R/tr, 110, score 0.34) | - | 6 | 0 | losers at +1R first 4%, winners' MFE 2.08R, TP 0%, stops back +1R 12% | no |
+
+Check (base: +13.8R (+0.230R/tr, 60, score 1.45)):
+
+- e1 (sl_atr 4.0→3.5): train +4.8R (+0.043R/tr, 110, score 0.34), check +16.0R (+0.266R/tr, 60): 60 trades < 100
+
+## usdjpy_spx_selloff_rebound: C-0258 from usdjpy_spx_selloff_rebound@v1 · 2026-10-15 · **too_few**
+
+too few trades to check (each evolution under 100 on check). Qualified by 10Y +42.8R on 593; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 98 backtests (2 from backfill cells), 0.03 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | +inv_body_max [invented: body <= 0.122]; +inv_weekday_max [invented: weekday <= 1] | +20.5R (+0.049R/tr, 414, score 0.79) | +36.5R (+0.281R/tr, 130, score 2.27) | 19 (invented: body <= 0.122, weekday <= 1, trend_d1 <= -2.574; 47 cuts made) | 2 | losers at +1R first 14%, winners' MFE 1.51R, TP 0%, stops back +1R 25% | yes |
+| 2 | e2 | - | +36.5R (+0.281R/tr, 130, score 2.27) | - | 18 | 0 | losers at +1R first 20%, winners' MFE 1.74R, TP 0%, stops back +1R 31% | no |
+| 3 (½ step) | e2 | - | +36.5R (+0.281R/tr, 130, score 2.27) | - | 4 | 0 | losers at +1R first 20%, winners' MFE 1.74R, TP 0%, stops back +1R 31% | no |
+
+Check (base: +22.3R (+0.124R/tr, 179, score 1.27)):
+
+- e1 (+inv_body_max [invented: body <= 0.122]; +inv_weekday_max [invented: weekday <= 1]): train +36.5R (+0.281R/tr, 130, score 2.27), check +11.8R (+0.311R/tr, 38): 38 trades < 100
+
+## keltner_d1_trend: C-0257 from keltner_d1_trend@v1 · 2026-10-15 · **noise**
+
+the climb finds as much on shuffled prices: gain +0.417R a trade; 2 of 4 shuffled paths at least as good (best +1.578), p ≥ 0.030 > 0.02. Qualified by 10Y +43.4R on 377; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 1916 backtests (6 from backfill cells), 0.43 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | +H1 (timeframe) | +3.1R (+0.012R/tr, 250, score 0.13) | +16.6R (+0.032R/tr, 521, score 0.35) | 14 (invented: hour >= 16, range100 <= 0.975, body >= 1.315; 49 cuts made) | 1 | losers at +1R first 19%, winners' MFE 2.69R, TP 0%, stops back +1R 8% | yes |
+| 2 | e2 | +M30 (timeframe) | +16.6R (+0.032R/tr, 521, score 0.35) | +39.1R (+0.049R/tr, 794, score 0.55) | 14 (invented: trend_d1 <= 5.489, vol >= 0.971, hour >= 16; 70 cuts made) | 1 | losers at +1R first 17%, winners' MFE 2.52R, TP 0%, stops back +1R 8% | yes |
+| 3 | e3 | - | +39.1R (+0.049R/tr, 794, score 0.55) | - | 14 (invented: vol >= 1.303, body >= 1.358, hour >= 15.5; 70 cuts made) | 0 | losers at +1R first 17%, winners' MFE 2.48R, TP 0%, stops back +1R 7% | no |
+| 4 (½ step) | e3 | - | +39.1R (+0.049R/tr, 794, score 0.55) | - | 2 | 0 | losers at +1R first 17%, winners' MFE 2.48R, TP 0%, stops back +1R 7% | no |
+
+Check (base: +38.6R (+0.295R/tr, 131, score 1.91)):
+
+- e1 (+H1 (timeframe)): train +16.6R (+0.032R/tr, 521, score 0.35), check +87.5R (+0.317R/tr, 276, score 2.24): 276 trades; check score +1.91→+2.24, total +38.6→+87.5R
+- e2 (+M30,H1 (timeframe)): train +39.1R (+0.049R/tr, 794, score 0.55), check +135.0R (+0.317R/tr, 426, score 2.18): 426 trades; check score +1.91→+2.18, total +38.6→+135.0R ← **the pick**
+
+Noise test (the same climb on shuffled prices): **failed**: gain +0.417 in score; 2 of 4 paths at least as good (their best +1.578), p 0.0297, needs ≤ 0.02 on 100; 966 backtests on noise.
 
 ## crypto_donchian_trend: C-0256 from crypto_donchian_trend@v2 · 2026-10-15 · **refused**
 

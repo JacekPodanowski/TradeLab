@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** running `explore-20261015-0344` since 2026-10-15T03:44:56Z
+**Agent:** idle
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -17,7 +17,7 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `explore-20261015-0250` | result in research/inbox/free/explore-20261015-0250.md (2026-10-15) · 63 searches of about 15 |
 | `explore-20261015-0314` | result in research/inbox/free/explore-20261015-0314.md (2026-10-15) · 38 searches of about 15 |
 | `explore-20261015-0325` | result in research/inbox/free/explore-20261015-0325.md (2026-10-15) · 18 searches of about 15 |
-| `explore-20261015-0344` | running |
+| `explore-20261015-0344` | result in research/inbox/free/explore-20261015-0344.md (2026-10-15) · 21 searches of about 15 |
 
 ## Imports
 
@@ -25,6 +25,7 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-10-15 | `strategies/usdjpy_spx_selloff_rebound/v1.tsf.yaml` | explore-20261015-0344#1 | testing |
 | 2026-10-15 | `strategies/golden_cross_h1_gold/v1.tsf.yaml` | explore-20261015-0325#2 | testing |
 | 2026-10-15 | `strategies/xauusd_h1_trend_follow_or/v1.tsf.yaml` | explore-20261015-0314#2 | testing |
 | 2026-10-15 | `overnight_first_half_reversal` |  | archived: rejected; 5,337 events; excess -0.01 R; as a trade -0.34R after costs on 9,894 |
@@ -44,4 +45,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-15 | `sixty_min_range_reversal` |  | archived: rejected; 80,759 events; excess +0.01 R; as a trade -0.34R after costs on 103,81 |
 | 2026-10-15 | `nr7_compression_breakout` |  | archived: rejected; 17,331 events; excess -0.01 R; as a trade -0.12R after costs on 18,474 |
 | 2026-10-15 | `strategies/m15_exhaustion_reversal/v1.tsf.yaml` | explore-20261014-2323#2 | testing |
-| 2026-10-14 | `gold_comex_open_decline` |  | archived: rejected; 2,580 events; excess +0.02 R; as a trade -0.20R after costs on 4,293 |

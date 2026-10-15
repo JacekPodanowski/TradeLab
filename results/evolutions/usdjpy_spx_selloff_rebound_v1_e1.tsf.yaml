@@ -1,0 +1,87 @@
+# Evolution e1 of usdjpy_spx_selloff_rebound@v1 (C-0258): for reading only, never loaded, backfilled or traded.
+# The chain's version, if any, is in strategies/usdjpy_spx_selloff_rebound/; results/EVOLUTIONS.md.
+tsf: '1.2'
+meta:
+  id: usdjpy_spx_selloff_rebound
+  version: 1e1
+  name: USD/JPY overnight rebound after a big S&P 500 selloff (ATR stop)
+  author: webharvester
+  created: 2026-10-15
+  scope: {type: general}
+  description: '[GENERAL] Works on: USDJPY (signal read from US500). Cross-asset mean reversion. At 23:00 UTC, if
+    the latest US500 daily return is below $spx_sd standard deviations of its last 60 daily returns (a big down
+    day), buy USDJPY; hold one night and exit about 22h later (~20:55 UTC next day), long only. Friday signals are
+    skipped (no fresh Friday entries). Source''s tested version used a fixed 40-pip stop: in-sample 2017-2021, 215
+    signals, +8.9 pips/trade before costs, PF 2.09, max DD 4.3%; frozen out-of-sample 2022-2025 was flat, PF 1.00
+    / -$32 over 172 trades, max DD 21% (the fixed 40-pip stop was hit on 101 of 172 OOS trades). The source rejected
+    it but named the untested branch: a stop that grows with volatility. This draft codes that branch ($sl_atr x
+    ATR(14) instead of a fixed stop); entry, hold and filter are the source''s rules as written. Note for our books:
+    the source earned ~+1.6 pips/night swap on long USDJPY; our long USDJPY swap is 0, so this is strictly less
+    profitable for us than the source''s numbers. Source: https://yuratrading.com/blogs/usdjpy-riskoff-rebound
+
+    '
+  tags: [mean-reversion, cross-asset, overnight, fx]
+  lineage:
+    parent: usdjpy_spx_selloff_rebound@v1
+    origin: evolver
+    created: 2026-10-15T04:02Z
+    changes:
+    - path: evolution.optional_filters.inv_body_max
+      from: 'off'
+      to: 'on'
+      invented: {feature: body, op: <=, cut: 0.122, side: null}
+    - path: evolution.optional_filters.inv_weekday_max
+      from: 'off'
+      to: 'on'
+      invented: {feature: weekday, op: <=, cut: 1.0, side: null}
+    evidence:
+      chain: C-0258
+      evolution: 1
+      why: 'the climb (T-69): each step better than the one before on train (decide.climb_better: by the swing score
+        since T-120), the pick at least the base''s score with a total above 0 on check (decide.climb_check)'
+      steps: ['+inv_body_max [invented: body <= 0.122]; +inv_weekday_max [invented: weekday <= 1]']
+      window:
+        train: ['2016-04-01', '2023-04-01']
+        check: ['2023-04-01', '2026-04-01']
+      train:
+        base: {n: 414, total_r: 20.47, r_per_trade: 0.049, score: 0.788}
+        new: {n: 130, total_r: 36.48, r_per_trade: 0.281, score: 2.268}
+      check: {base: null, new: null}
+      invented: ['+inv_body_max [invented: body <= 0.122]', '+inv_weekday_max [invented: weekday <= 1]']
+  source: explore-20261015-0344#1
+market:
+  symbols: [USDJPY]
+  timeframes: [H1]
+  context_timeframes: [D1]
+session:
+  timezone: UTC
+  days: [mon, tue, wed, thu]
+  entry_windows:
+  - ['23:00', '23:59']
+  flatten: {before_weekend: false}
+  max_hold: 22h
+params: {spx_sd: 0.6, sl_atr: 2.5}
+indicators:
+  atr: {fn: atr, length: 14}
+  spx_roc: {fn: roc, length: 1, symbol: US500, tf: D1}
+  inv_atr14: {fn: atr, length: 14}
+filters:
+- {name: inv_body_max, when: ((close - open) / inv_atr14) <= 0.122}
+- {name: inv_weekday_max, when: day_of_week() <= 1}
+open:
+  long:
+    trigger: spx_roc < -$spx_sd * stdev(spx_roc, 60)
+    order: {type: market}
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss: {atr: $sl_atr}
+evolution:
+  tune:
+    spx_sd: {role: entry, min: 0.4, max: 1.0, step: 0.1}
+    sl_atr: {role: stop, min: 1.5, max: 4.0, step: 0.5}
+  constraints: []
+  optional_filters:
+  - {name: inv_body_max, when: ((close - open) / inv_atr14) <= 0.122}
+  - {name: inv_weekday_max, when: day_of_week() <= 1}
+risk: {size: default}
