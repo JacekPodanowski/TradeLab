@@ -1,0 +1,66 @@
+# Evolution e1 of keltner_d1_trend@v1 (C-0257): for reading only, never loaded, backfilled or traded.
+# The chain's version, if any, is in strategies/keltner_d1_trend/; results/EVOLUTIONS.md.
+tsf: '1.2'
+meta:
+  id: keltner_d1_trend
+  version: 1e1
+  name: The daily Keltner breakout, held to the daily mid-line
+  author: inventor
+  created: 2026-10-15
+  scope: {type: general}
+  description: '[GENERAL] Works on: BTCUSD, XAUUSD, NAS100, GER40, US500, XAGUSD, ETHUSD, USDJPY H4 with D1 context.
+    Long only. Buy the first H4 close above the daily (D1) Keltner band, 20 days and 2 ATR; the stop and the exit
+    are the daily mid-line (a close below it), held up to 60 days.'
+  tags: [trend, breakout, slow, invented]
+  lineage:
+    parent: keltner_d1_trend@v1
+    origin: evolver
+    created: 2026-10-15T03:37Z
+    changes:
+    - path: market.timeframes
+      from: [H4]
+      to: [H1, H4]
+    evidence:
+      chain: C-0257
+      evolution: 1
+      why: 'the climb (T-69): each step better than the one before on train (decide.climb_better: by the swing score
+        since T-120), the pick at least the base''s score with a total above 0 on check (decide.climb_check)'
+      steps: [+H1 (timeframe)]
+      window:
+        train: ['2016-04-01', '2023-04-01']
+        check: ['2023-04-01', '2026-04-01']
+      train:
+        base: {n: 250, total_r: 3.11, r_per_trade: 0.012, score: 0.133}
+        new: {n: 521, total_r: 16.58, r_per_trade: 0.032, score: 0.352}
+      check: {base: null, new: null}
+market:
+  symbols: [BTCUSD, XAUUSD, NAS100, GER40, US500, XAGUSD, ETHUSD, USDJPY]
+  timeframes: [H1, H4]
+  context_timeframes: [D1]
+session:
+  timezone: UTC
+  days: [mon, tue, wed, thu, fri]
+  entry_windows:
+  - ['00:00', '23:59']
+  flatten: {before_weekend: false}
+  max_hold: 60d
+params: {kc_len: 20, kc_mult: 2.0}
+indicators:
+  kc_d: {fn: keltner, length: $kc_len, mult: $kc_mult, tf: D1}
+filters: []
+open:
+  long:
+    trigger: close > kc_d.upper and close[1] <= kc_d.upper
+    order: {type: market}
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss: {price: kc_d.mid}
+  exit_when: close < kc_d.mid
+evolution:
+  tune:
+    kc_len:
+      role: entry
+      choices: [20, 50]
+    kc_mult: {role: entry, min: 1.5, max: 3.0, step: 0.5}
+risk: {size: default}

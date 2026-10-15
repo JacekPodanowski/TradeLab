@@ -3,7 +3,8 @@
 Written by the research worker after each evolver step (T-43), from data/evolver/ (docs/EVOLUTION.md). The chains themselves, round by round: results/EVOLUTIONS.md.
 
 - **waits:** no
-- **climbing:** C-0257 keltner_d1_trend@v1, stage variants, e0, round 1, since 2026-10-15T03:35, 80 backtests (3 from backfill cells), 73 queued
+- **noise test:** C-0257 keltner_d1_trend@v1: path 2 of 100, 1 of 1 at least as good as its gain +0.417R a trade
+- **climbing:** C-0257/N002 keltner_d1_trend@v1, stage variants, e0, round 1, since 2026-10-15T03:48, 80 backtests (0 from backfill cells), 73 queued
 
 ## Last search per family
 

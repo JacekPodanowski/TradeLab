@@ -5,11 +5,11 @@ What the Lab produced since the Manager's and the Inventor's last run, then the 
 Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only (at the measured speed).
 
 ## Manager: since its last run (2026-10-14 23:17, 3ef70ff)
-- backfill: 9 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
+- backfill: 10 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
   - supertrend_ema200_trend@v10 (new): 3Y +0.26R/tr ±0.12 on 579 · 5Y +0.18R/tr ±0.09 on 915 · 10Y +0.14R/tr ±0.07 on 1635
   - keltner_d1_trend@v1 (new): 3Y +0.29R/tr ±0.25 on 131 · 5Y +0.28R/tr ±0.20 on 197 · 10Y +0.12R/tr ±0.13 on 377
-  - m15_exhaustion_reversal@v1 (new): 3Y -0.01R/tr ±0.62 on 7 · 5Y -0.14R/tr ±0.52 on 10 · 10Y +0.13R/tr ±0.37 on 17
-  - … 6 more
+  - golden_cross_h1_gold@v1 (new): 3Y +0.17R/tr ±0.19 on 56 · 5Y +0.16R/tr ±0.15 on 88 · 10Y +0.03R/tr ±0.11 on 178
+  - … 7 more
 - formation verdicts: 1 new or moved → results/formations/INDEX.md:
   - overnight_first_half_reversal: rejected (no edge: excess -0.01 R, 90% CI top +0.02 < 0.1; as a trade -0.34R after costs on 9894)
 - job answers: 10 new → results/jobs/<name>.md: auto-placebo-keltner_d1_trend-v1, auto-placebo-supertrend_ema200_trend-v10, auto-stress-keltner_d1_trend-v1 …
@@ -31,11 +31,11 @@ Decisions left for the Manager:
 - formations inconclusive on all 10 years: fear_index_extreme_fear_rebound_wide, trend_crash_rebound_wide, disc_audusd_h1_252699_down06, disc_audusd_h4_252699_down01, disc_ger40_h1_252699_down06 …
 
 ## Inventor: since its last run (2026-10-15 00:25, 9d018da)
-- backfill: 9 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
+- backfill: 10 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
   - supertrend_ema200_trend@v10 (new): 3Y +0.26R/tr ±0.12 on 579 · 5Y +0.18R/tr ±0.09 on 915 · 10Y +0.14R/tr ±0.07 on 1635
   - keltner_d1_trend@v1 (new): 3Y +0.29R/tr ±0.25 on 131 · 5Y +0.28R/tr ±0.20 on 197 · 10Y +0.12R/tr ±0.13 on 377
-  - m15_exhaustion_reversal@v1 (new): 3Y -0.01R/tr ±0.62 on 7 · 5Y -0.14R/tr ±0.52 on 10 · 10Y +0.13R/tr ±0.37 on 17
-  - … 6 more
+  - golden_cross_h1_gold@v1 (new): 3Y +0.17R/tr ±0.19 on 56 · 5Y +0.16R/tr ±0.15 on 88 · 10Y +0.03R/tr ±0.11 on 178
+  - … 7 more
 - formation verdicts: 1 new or moved → results/formations/INDEX.md:
   - overnight_first_half_reversal: rejected (no edge: excess -0.01 R, 90% CI top +0.02 < 0.1; as a trade -0.34R after costs on 9894)
 - job answers: 10 new → results/jobs/<name>.md: auto-placebo-keltner_d1_trend-v1, auto-placebo-supertrend_ema200_trend-v10, auto-stress-keltner_d1_trend-v1 …
