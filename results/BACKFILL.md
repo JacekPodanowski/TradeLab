@@ -1,5 +1,5 @@
-# BACKFILL  2026-10-15 12:32 UTC
-cells 1464: done 1446, empty 12, held 6
+# BACKFILL  2026-10-15 12:38 UTC
+cells 1464: done 1462, empty 2
 engine: ready
 read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge shows only when the interval stays above 0; ! = data warning (below); 5Y/10Y run first where 3Y is promising or 1Y or 3Y is positive, the other tracks last in the Lab's free time (held = waiting for 3Y, or for its symbol's history to finish downloading); stale = done under an older cost model, running again under costs v3; score = the version's swing score, its total R ÷ (sd of its daily R × √days) over all its tracks: the climb and the switch compare versions by it (CLAUDE.md task F, docs/EVOLUTION.md §4.2)
 
@@ -102,8 +102,8 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | supertrend_ema200_trend@v9 | +73.7R 276tr (+0.27R/tr ±0.14) score +2.97 | +133.1R 765tr (+0.17R/tr ±0.09) score +3.07 | +148.0R 1202tr (+0.12R/tr ±0.07) score +3.00 | +234.9R 2135tr (+0.11R/tr ±0.05) score +3.15 ! |
 | three_down_close_50sma@v1 | +0.8R 11tr (+0.07R/tr ±0.44) score +0.26 n<100 | +10.7R 41tr (+0.26R/tr ±0.22) score +1.69 n<100 | +16.7R 70tr (+0.24R/tr ±0.20) score +1.55 n<100 | +5.9R 136tr (+0.04R/tr ±0.14) score +0.43 |
 | tokyo_fix_gotobi@v1 | +42.0R 162tr (+0.26R/tr ±0.09) score +2.69 | +87.9R 492tr (+0.18R/tr ±0.05) score +3.33 | +134.9R 813tr (+0.17R/tr ±0.04) score +4.41 | +126.4R 1629tr (+0.08R/tr ±0.02) score +3.35 |
-| tokyo_fix_gotobi@v2 | +20.9R 213tr (+0.10R/tr ±0.08) score +1.22 | +84.5R 639tr (+0.13R/tr ±0.05) score +2.83 | 2/3 empty | 0/3 empty |
-| tokyo_fix_gotobi@v3 | 0/3 empty | 0/3 empty | 0/3 held | 0/3 held |
+| tokyo_fix_gotobi@v2 | +20.9R 213tr (+0.10R/tr ±0.08) score +1.22 | +84.5R 639tr (+0.13R/tr ±0.05) score +2.83 | +150.3R 1071tr (+0.14R/tr ±0.03) score +4.19 | +293.9R 2139tr (+0.14R/tr ±0.10) score +1.79 |
+| tokyo_fix_gotobi@v3 | +45.6R 174tr (+0.26R/tr ±0.08) score +2.90 | +93.8R 531tr (+0.18R/tr ±0.05) score +3.49 | +138.6R 873tr (+0.16R/tr ±0.04) score +4.37 | +135.3R 1755tr (+0.08R/tr ±0.02) score +3.46 |
 | tsmom_12m@v1 | +12.7R 66tr (+0.19R/tr ±0.18) score +1.22 n<100 | +13.1R 207tr (+0.06R/tr ±0.11) score +0.75 | +27.2R 348tr (+0.08R/tr ±0.08) score +1.15 | -7.9R 677tr (-0.01R/tr ±0.06) score -0.26 ! |
 | tsmom_12m@v2 | +24.5R 144tr (+0.17R/tr ±0.13) score +1.17 | +22.2R 447tr (+0.05R/tr ±0.08) score +0.64 | +9.8R 753tr (+0.01R/tr ±0.06) score +0.22 | -60.3R 1342tr (-0.04R/tr ±0.04) score -1.06 ! |
 | tsmom_12m@v3 | +13.2R 78tr (+0.17R/tr ±0.17) score +1.20 n<100 | +22.1R 242tr (+0.09R/tr ±0.11) score +1.10 | +34.5R 407tr (+0.08R/tr ±0.08) score +1.29 | -10.9R 760tr (-0.01R/tr ±0.06) score -0.32 ! |

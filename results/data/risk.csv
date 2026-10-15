@@ -1,0 +1,301 @@
+book,kind,a,b,value,note
+demo,verdict,,,,no scheme beats equal R at the same swing on the second half
+demo,oos,equal_r,sharpe,2.388,
+demo,oos,equal_r,total,86.42,
+demo,oos,equal_r,max_dd,6.02,
+demo,oos,equal_r,worst_year,1.25,
+demo,oos,equal_swing,sharpe,2.615,
+demo,oos,equal_swing,total,94.63,
+demo,oos,equal_swing,max_dd,5.78,
+demo,oos,equal_swing,worst_year,4.65,
+demo,oos,cluster,sharpe,2.615,
+demo,oos,cluster,total,94.63,
+demo,oos,cluster,max_dd,5.78,
+demo,oos,cluster,worst_year,4.65,
+demo,oos,erc,sharpe,2.631,
+demo,oos,erc,total,95.21,
+demo,oos,erc,max_dd,5.88,
+demo,oos,erc,worst_year,4.62,
+demo,stress,gold fall 2020-08..2022-09,equal_r,23.17,
+demo,stress,gold fall 2020-08..2022-09,equal_swing,20.57,
+demo,stress,gold fall 2020-08..2022-09,cluster,20.57,
+demo,stress,gold fall 2020-08..2022-09,erc,20.77,
+demo,stress,bear 2022,equal_r,9.83,
+demo,stress,bear 2022,equal_swing,10.69,
+demo,stress,bear 2022,cluster,10.69,
+demo,stress,bear 2022,erc,10.73,
+demo,stress,covid crash 2020-02..04,equal_r,8.03,
+demo,stress,covid crash 2020-02..04,equal_swing,8.19,
+demo,stress,covid crash 2020-02..04,cluster,8.19,
+demo,stress,covid crash 2020-02..04,erc,8.14,
+demo,pair,ger40_h1_dual_ma_long_trend@v6,index_orb@v2,0.0819387828487825,quarter 0.144
+demo,pair,ger40_h1_dual_ma_long_trend@v6,supertrend_ema200_trend@v9,0.05928378610543188,quarter 0.177
+demo,pair,ger40_h1_dual_ma_long_trend@v6,tokyo_fix_gotobi@v1,0.07956928539563717,quarter 0.326
+demo,pair,index_orb@v2,supertrend_ema200_trend@v9,0.006816973137027965,quarter -0.232
+demo,pair,index_orb@v2,tokyo_fix_gotobi@v1,0.05760419825776835,quarter -0.013
+demo,pair,supertrend_ema200_trend@v9,tokyo_fix_gotobi@v1,-0.005971343956536772,quarter 0.301
+demo,factor,ger40_h1_dual_ma_long_trend@v6,,1.0,
+demo,factor,index_orb@v2,,1.0,
+demo,factor,supertrend_ema200_trend@v9,,1.0,
+demo,factor,tokyo_fix_gotobi@v1,,1.0,
+wide,verdict,,,,no scheme beats equal R at the same swing on the second half
+wide,cluster,envelope_reversion_index@v1;ger40_four_ema_long@v2;ger40_late_lunch_long@v1;gold_h4_donchian_2r@v1;ichimoku_gold_breakout@v1;keltner_breakout@v7;stoch_daily_breakout_xauusd_h1@v1;supertrend_ema200_trend@v9;tokyo_fix_gotobi@v1;volatility_regime_momentum@v1;vwap_trend_pullback@v1;xauusd_d1_regime_pullback@v1;xauusd_h4_breakout_ema@v1;xauusd_h4_donchian@v5,,14,
+wide,oos,equal_r,sharpe,2.63,
+wide,oos,equal_r,total,95.18,
+wide,oos,equal_r,max_dd,5.07,
+wide,oos,equal_r,worst_year,0.04,
+wide,oos,equal_swing,sharpe,2.745,
+wide,oos,equal_swing,total,99.36,
+wide,oos,equal_swing,max_dd,6.69,
+wide,oos,equal_swing,worst_year,1.14,
+wide,oos,cluster,sharpe,3.147,
+wide,oos,cluster,total,113.89,
+wide,oos,cluster,max_dd,4.88,
+wide,oos,cluster,worst_year,5.71,
+wide,oos,erc,sharpe,2.865,
+wide,oos,erc,total,103.71,
+wide,oos,erc,max_dd,5.87,
+wide,oos,erc,worst_year,2.2,
+wide,stress,gold fall 2020-08..2022-09,equal_r,11.54,
+wide,stress,gold fall 2020-08..2022-09,equal_swing,3.47,
+wide,stress,gold fall 2020-08..2022-09,cluster,7.83,
+wide,stress,gold fall 2020-08..2022-09,erc,8.95,
+wide,stress,bear 2022,equal_r,4.88,
+wide,stress,bear 2022,equal_swing,3.97,
+wide,stress,bear 2022,cluster,5.16,
+wide,stress,bear 2022,erc,5.23,
+wide,stress,covid crash 2020-02..04,equal_r,9.03,
+wide,stress,covid crash 2020-02..04,equal_swing,2.51,
+wide,stress,covid crash 2020-02..04,cluster,2.48,
+wide,stress,covid crash 2020-02..04,erc,1.84,
+wide,pair,ger40_h1_dual_ma_long_trend@v6,index_orb@v2,0.0819387828487825,quarter 0.144
+wide,pair,ger40_h1_dual_ma_long_trend@v6,supertrend_ema200_trend@v9,0.05928378610543188,quarter 0.177
+wide,pair,ger40_h1_dual_ma_long_trend@v6,tokyo_fix_gotobi@v1,0.07956928539563717,quarter 0.326
+wide,pair,ger40_h1_dual_ma_long_trend@v6,bb_rsi_mean_reversion_h4@v2,0.03456101406478091,quarter 0.310
+wide,pair,ger40_h1_dual_ma_long_trend@v6,envelope_reversion_index@v1,0.08233523346094998,quarter 0.035
+wide,pair,ger40_h1_dual_ma_long_trend@v6,ger40_four_ema_long@v2,0.24605843886145212,quarter 0.267
+wide,pair,ger40_h1_dual_ma_long_trend@v6,ger40_late_lunch_long@v1,0.2740751565670399,quarter 0.222
+wide,pair,ger40_h1_dual_ma_long_trend@v6,gold_friday_calendar_long@v1,-0.002745967771001256,quarter -0.079
+wide,pair,ger40_h1_dual_ma_long_trend@v6,gold_h4_donchian_2r@v1,-0.025178167504865935,quarter 0.300
+wide,pair,ger40_h1_dual_ma_long_trend@v6,golden_master@v7,0.014500323625565133,quarter 0.229
+wide,pair,ger40_h1_dual_ma_long_trend@v6,ichimoku_gold_breakout@v1,0.08556175284892377,quarter 0.399
+wide,pair,ger40_h1_dual_ma_long_trend@v6,keltner_breakout@v7,0.20796950689889676,quarter 0.239
+wide,pair,ger40_h1_dual_ma_long_trend@v6,keltner_d1_trend@v1,-0.027758240139051194,quarter 0.002
+wide,pair,ger40_h1_dual_ma_long_trend@v6,stoch_daily_breakout_xauusd_h1@v1,0.0633346609078931,quarter 0.179
+wide,pair,ger40_h1_dual_ma_long_trend@v6,usdjpy_spx_selloff_rebound@v1,-0.018513944637856734,quarter 0.019
+wide,pair,ger40_h1_dual_ma_long_trend@v6,volatility_regime_momentum@v1,0.07905535075725058,quarter 0.137
+wide,pair,ger40_h1_dual_ma_long_trend@v6,vwap_trend_pullback@v1,-0.0037913129414432686,quarter -0.020
+wide,pair,ger40_h1_dual_ma_long_trend@v6,xauusd_d1_regime_pullback@v1,-0.052342121386266066,quarter 0.200
+wide,pair,ger40_h1_dual_ma_long_trend@v6,xauusd_h4_breakout_ema@v1,0.030983588326799875,quarter 0.120
+wide,pair,ger40_h1_dual_ma_long_trend@v6,xauusd_h4_donchian@v5,0.01565111277584523,quarter 0.121
+wide,pair,index_orb@v2,supertrend_ema200_trend@v9,0.006816973137027965,quarter -0.232
+wide,pair,index_orb@v2,tokyo_fix_gotobi@v1,0.05760419825776835,quarter -0.013
+wide,pair,index_orb@v2,bb_rsi_mean_reversion_h4@v2,-0.0028498107808996504,quarter 0.064
+wide,pair,index_orb@v2,envelope_reversion_index@v1,0.0008506565776216153,quarter -0.060
+wide,pair,index_orb@v2,ger40_four_ema_long@v2,-0.005590005546270766,quarter -0.146
+wide,pair,index_orb@v2,ger40_late_lunch_long@v1,-0.0137924492469788,quarter -0.003
+wide,pair,index_orb@v2,gold_friday_calendar_long@v1,-0.007892402714828231,quarter -0.265
+wide,pair,index_orb@v2,gold_h4_donchian_2r@v1,-0.03761951706056348,quarter -0.027
+wide,pair,index_orb@v2,golden_master@v7,0.017167692428925862,quarter -0.274
+wide,pair,index_orb@v2,ichimoku_gold_breakout@v1,-0.00039125543340424676,quarter -0.097
+wide,pair,index_orb@v2,keltner_breakout@v7,0.05459192634842632,quarter -0.134
+wide,pair,index_orb@v2,keltner_d1_trend@v1,-0.07727605818771814,quarter -0.013
+wide,pair,index_orb@v2,stoch_daily_breakout_xauusd_h1@v1,0.011123300962773494,quarter 0.000
+wide,pair,index_orb@v2,usdjpy_spx_selloff_rebound@v1,0.07375412056969438,quarter 0.295
+wide,pair,index_orb@v2,volatility_regime_momentum@v1,0.001187651554514521,quarter -0.033
+wide,pair,index_orb@v2,vwap_trend_pullback@v1,-0.012005650667611414,quarter 0.170
+wide,pair,index_orb@v2,xauusd_d1_regime_pullback@v1,0.06498052646821446,quarter 0.174
+wide,pair,index_orb@v2,xauusd_h4_breakout_ema@v1,-0.059719712379705824,quarter -0.014
+wide,pair,index_orb@v2,xauusd_h4_donchian@v5,-0.05749339745970095,quarter -0.052
+wide,pair,supertrend_ema200_trend@v9,tokyo_fix_gotobi@v1,-0.005971343956536772,quarter 0.301
+wide,pair,supertrend_ema200_trend@v9,bb_rsi_mean_reversion_h4@v2,-0.009344954330718476,quarter -0.054
+wide,pair,supertrend_ema200_trend@v9,envelope_reversion_index@v1,-0.09343151309758306,quarter -0.126
+wide,pair,supertrend_ema200_trend@v9,ger40_four_ema_long@v2,-0.037413636165765284,quarter 0.115
+wide,pair,supertrend_ema200_trend@v9,ger40_late_lunch_long@v1,0.07001119244292743,quarter 0.247
+wide,pair,supertrend_ema200_trend@v9,gold_friday_calendar_long@v1,-0.0561032849414554,quarter 0.155
+wide,pair,supertrend_ema200_trend@v9,gold_h4_donchian_2r@v1,0.14806271636292445,quarter 0.212
+wide,pair,supertrend_ema200_trend@v9,golden_master@v7,-0.009973061024387306,quarter 0.196
+wide,pair,supertrend_ema200_trend@v9,ichimoku_gold_breakout@v1,0.09700499213189011,quarter 0.517
+wide,pair,supertrend_ema200_trend@v9,keltner_breakout@v7,0.19243298397190153,quarter 0.487
+wide,pair,supertrend_ema200_trend@v9,keltner_d1_trend@v1,0.02155183430783306,quarter 0.166
+wide,pair,supertrend_ema200_trend@v9,stoch_daily_breakout_xauusd_h1@v1,0.18682251832439797,quarter 0.423
+wide,pair,supertrend_ema200_trend@v9,usdjpy_spx_selloff_rebound@v1,0.04538075781822727,quarter -0.122
+wide,pair,supertrend_ema200_trend@v9,volatility_regime_momentum@v1,0.03965297718439536,quarter 0.048
+wide,pair,supertrend_ema200_trend@v9,vwap_trend_pullback@v1,0.13174686044913544,quarter 0.311
+wide,pair,supertrend_ema200_trend@v9,xauusd_d1_regime_pullback@v1,0.008705975844566583,quarter 0.169
+wide,pair,supertrend_ema200_trend@v9,xauusd_h4_breakout_ema@v1,0.15360311141872957,quarter 0.451
+wide,pair,supertrend_ema200_trend@v9,xauusd_h4_donchian@v5,0.14001235006645726,quarter 0.160
+wide,pair,tokyo_fix_gotobi@v1,bb_rsi_mean_reversion_h4@v2,0.05681274860978103,quarter 0.029
+wide,pair,tokyo_fix_gotobi@v1,envelope_reversion_index@v1,0.022505769145966994,quarter 0.042
+wide,pair,tokyo_fix_gotobi@v1,ger40_four_ema_long@v2,0.060698385273927576,quarter 0.488
+wide,pair,tokyo_fix_gotobi@v1,ger40_late_lunch_long@v1,0.053187113395962604,quarter 0.323
+wide,pair,tokyo_fix_gotobi@v1,gold_friday_calendar_long@v1,0.045425608654986814,quarter -0.084
+wide,pair,tokyo_fix_gotobi@v1,gold_h4_donchian_2r@v1,0.009222467939329562,quarter 0.349
+wide,pair,tokyo_fix_gotobi@v1,golden_master@v7,0.0478585621509185,quarter 0.235
+wide,pair,tokyo_fix_gotobi@v1,ichimoku_gold_breakout@v1,0.09959343991554633,quarter 0.414
+wide,pair,tokyo_fix_gotobi@v1,keltner_breakout@v7,0.018931884302380648,quarter 0.257
+wide,pair,tokyo_fix_gotobi@v1,keltner_d1_trend@v1,0.02943472919279707,quarter 0.198
+wide,pair,tokyo_fix_gotobi@v1,stoch_daily_breakout_xauusd_h1@v1,0.08148490429144833,quarter 0.229
+wide,pair,tokyo_fix_gotobi@v1,usdjpy_spx_selloff_rebound@v1,0.0012915350441691916,quarter 0.089
+wide,pair,tokyo_fix_gotobi@v1,volatility_regime_momentum@v1,-0.011186819036429724,quarter 0.343
+wide,pair,tokyo_fix_gotobi@v1,vwap_trend_pullback@v1,0.08248731396499452,quarter 0.188
+wide,pair,tokyo_fix_gotobi@v1,xauusd_d1_regime_pullback@v1,0.03932012781371051,quarter 0.379
+wide,pair,tokyo_fix_gotobi@v1,xauusd_h4_breakout_ema@v1,0.04846767880034081,quarter 0.372
+wide,pair,tokyo_fix_gotobi@v1,xauusd_h4_donchian@v5,0.06873736873540394,quarter 0.237
+wide,pair,bb_rsi_mean_reversion_h4@v2,envelope_reversion_index@v1,0.053582401120563256,quarter 0.048
+wide,pair,bb_rsi_mean_reversion_h4@v2,ger40_four_ema_long@v2,0.009331977289853155,quarter 0.255
+wide,pair,bb_rsi_mean_reversion_h4@v2,ger40_late_lunch_long@v1,0.0317268437394502,quarter -0.041
+wide,pair,bb_rsi_mean_reversion_h4@v2,gold_friday_calendar_long@v1,-0.115750559507346,quarter -0.132
+wide,pair,bb_rsi_mean_reversion_h4@v2,gold_h4_donchian_2r@v1,-0.12741944124921148,quarter -0.051
+wide,pair,bb_rsi_mean_reversion_h4@v2,golden_master@v7,-0.023036564503883656,quarter 0.111
+wide,pair,bb_rsi_mean_reversion_h4@v2,ichimoku_gold_breakout@v1,-0.020283622589094098,quarter 0.078
+wide,pair,bb_rsi_mean_reversion_h4@v2,keltner_breakout@v7,-0.0756254700759553,quarter -0.154
+wide,pair,bb_rsi_mean_reversion_h4@v2,keltner_d1_trend@v1,0.026599881197724835,quarter 0.295
+wide,pair,bb_rsi_mean_reversion_h4@v2,stoch_daily_breakout_xauusd_h1@v1,-0.08039823169370593,quarter -0.158
+wide,pair,bb_rsi_mean_reversion_h4@v2,usdjpy_spx_selloff_rebound@v1,0.01329632054962395,quarter -0.139
+wide,pair,bb_rsi_mean_reversion_h4@v2,volatility_regime_momentum@v1,-0.00830081810501728,quarter 0.075
+wide,pair,bb_rsi_mean_reversion_h4@v2,vwap_trend_pullback@v1,-0.032016863424136524,quarter 0.028
+wide,pair,bb_rsi_mean_reversion_h4@v2,xauusd_d1_regime_pullback@v1,0.07340058474398121,quarter 0.187
+wide,pair,bb_rsi_mean_reversion_h4@v2,xauusd_h4_breakout_ema@v1,-0.08102066582508506,quarter -0.092
+wide,pair,bb_rsi_mean_reversion_h4@v2,xauusd_h4_donchian@v5,-0.042146458616624465,quarter 0.001
+wide,pair,envelope_reversion_index@v1,ger40_four_ema_long@v2,0.19892896128334764,quarter 0.309
+wide,pair,envelope_reversion_index@v1,ger40_late_lunch_long@v1,0.11579577501340572,quarter -0.080
+wide,pair,envelope_reversion_index@v1,gold_friday_calendar_long@v1,0.1061109195932067,quarter -0.093
+wide,pair,envelope_reversion_index@v1,gold_h4_donchian_2r@v1,0.05442482905755456,quarter 0.048
+wide,pair,envelope_reversion_index@v1,golden_master@v7,0.10726425132337554,quarter -0.017
+wide,pair,envelope_reversion_index@v1,ichimoku_gold_breakout@v1,0.11995041651267363,quarter -0.036
+wide,pair,envelope_reversion_index@v1,keltner_breakout@v7,-0.2317009127509581,quarter -0.457
+wide,pair,envelope_reversion_index@v1,keltner_d1_trend@v1,0.032940499164737,quarter 0.240
+wide,pair,envelope_reversion_index@v1,stoch_daily_breakout_xauusd_h1@v1,0.0207641140026607,quarter -0.073
+wide,pair,envelope_reversion_index@v1,usdjpy_spx_selloff_rebound@v1,0.014322472890333268,quarter -0.060
+wide,pair,envelope_reversion_index@v1,volatility_regime_momentum@v1,0.3112699437531194,quarter 0.477
+wide,pair,envelope_reversion_index@v1,vwap_trend_pullback@v1,0.042191179597230316,quarter 0.208
+wide,pair,envelope_reversion_index@v1,xauusd_d1_regime_pullback@v1,-0.024584288975146244,quarter -0.156
+wide,pair,envelope_reversion_index@v1,xauusd_h4_breakout_ema@v1,0.0448075209333583,quarter -0.048
+wide,pair,envelope_reversion_index@v1,xauusd_h4_donchian@v5,0.035292358862632565,quarter 0.011
+wide,pair,ger40_four_ema_long@v2,ger40_late_lunch_long@v1,0.29270665103190013,quarter 0.184
+wide,pair,ger40_four_ema_long@v2,gold_friday_calendar_long@v1,-0.05724683424311258,quarter -0.042
+wide,pair,ger40_four_ema_long@v2,gold_h4_donchian_2r@v1,0.05739418864874353,quarter 0.218
+wide,pair,ger40_four_ema_long@v2,golden_master@v7,-0.00791356221522291,quarter 0.214
+wide,pair,ger40_four_ema_long@v2,ichimoku_gold_breakout@v1,0.027282916609536325,quarter 0.406
+wide,pair,ger40_four_ema_long@v2,keltner_breakout@v7,-0.0460285705542534,quarter 0.002
+wide,pair,ger40_four_ema_long@v2,keltner_d1_trend@v1,0.0269713761372174,quarter 0.060
+wide,pair,ger40_four_ema_long@v2,stoch_daily_breakout_xauusd_h1@v1,0.021573272752594484,quarter 0.292
+wide,pair,ger40_four_ema_long@v2,usdjpy_spx_selloff_rebound@v1,-0.04657377422890245,quarter -0.144
+wide,pair,ger40_four_ema_long@v2,volatility_regime_momentum@v1,0.09992237379755885,quarter 0.440
+wide,pair,ger40_four_ema_long@v2,vwap_trend_pullback@v1,0.014978625058744253,quarter 0.306
+wide,pair,ger40_four_ema_long@v2,xauusd_d1_regime_pullback@v1,0.08604401598686612,quarter 0.393
+wide,pair,ger40_four_ema_long@v2,xauusd_h4_breakout_ema@v1,-0.012759477448939295,quarter 0.189
+wide,pair,ger40_four_ema_long@v2,xauusd_h4_donchian@v5,0.0043235477499488605,quarter 0.126
+wide,pair,ger40_late_lunch_long@v1,gold_friday_calendar_long@v1,-0.09214880692385712,quarter 0.153
+wide,pair,ger40_late_lunch_long@v1,gold_h4_donchian_2r@v1,-0.04811154209695896,quarter 0.426
+wide,pair,ger40_late_lunch_long@v1,golden_master@v7,-0.13198681398929155,quarter 0.117
+wide,pair,ger40_late_lunch_long@v1,ichimoku_gold_breakout@v1,0.05890713444616866,quarter 0.326
+wide,pair,ger40_late_lunch_long@v1,keltner_breakout@v7,0.1376830217171672,quarter 0.377
+wide,pair,ger40_late_lunch_long@v1,keltner_d1_trend@v1,0.06623037099520472,quarter 0.292
+wide,pair,ger40_late_lunch_long@v1,stoch_daily_breakout_xauusd_h1@v1,-0.03958567049585531,quarter 0.175
+wide,pair,ger40_late_lunch_long@v1,usdjpy_spx_selloff_rebound@v1,-0.024105811290979235,quarter 0.015
+wide,pair,ger40_late_lunch_long@v1,volatility_regime_momentum@v1,-0.037085564274578604,quarter -0.001
+wide,pair,ger40_late_lunch_long@v1,vwap_trend_pullback@v1,-0.044762990724085176,quarter 0.226
+wide,pair,ger40_late_lunch_long@v1,xauusd_d1_regime_pullback@v1,0.1272037419099013,quarter -0.026
+wide,pair,ger40_late_lunch_long@v1,xauusd_h4_breakout_ema@v1,-0.03628197677861113,quarter 0.251
+wide,pair,ger40_late_lunch_long@v1,xauusd_h4_donchian@v5,-0.02668402730341372,quarter 0.202
+wide,pair,gold_friday_calendar_long@v1,gold_h4_donchian_2r@v1,0.21113045614621215,quarter 0.282
+wide,pair,gold_friday_calendar_long@v1,golden_master@v7,0.1956366008319471,quarter 0.206
+wide,pair,gold_friday_calendar_long@v1,ichimoku_gold_breakout@v1,0.18886002711356256,quarter 0.162
+wide,pair,gold_friday_calendar_long@v1,keltner_breakout@v7,-0.0025641981279498466,quarter 0.350
+wide,pair,gold_friday_calendar_long@v1,keltner_d1_trend@v1,-0.09860155115561951,quarter -0.058
+wide,pair,gold_friday_calendar_long@v1,stoch_daily_breakout_xauusd_h1@v1,0.06826615569528031,quarter 0.268
+wide,pair,gold_friday_calendar_long@v1,usdjpy_spx_selloff_rebound@v1,-0.07381968898253818,quarter -0.185
+wide,pair,gold_friday_calendar_long@v1,volatility_regime_momentum@v1,0.07440461914655515,quarter -0.092
+wide,pair,gold_friday_calendar_long@v1,vwap_trend_pullback@v1,-0.037675976930182695,quarter 0.042
+wide,pair,gold_friday_calendar_long@v1,xauusd_d1_regime_pullback@v1,-0.01894633170864419,quarter -0.035
+wide,pair,gold_friday_calendar_long@v1,xauusd_h4_breakout_ema@v1,0.22362569181059905,quarter 0.313
+wide,pair,gold_friday_calendar_long@v1,xauusd_h4_donchian@v5,0.1684665803480986,quarter 0.269
+wide,pair,gold_h4_donchian_2r@v1,golden_master@v7,0.18149070753638274,quarter 0.206
+wide,pair,gold_h4_donchian_2r@v1,ichimoku_gold_breakout@v1,0.35528574966691423,quarter 0.425
+wide,pair,gold_h4_donchian_2r@v1,keltner_breakout@v7,0.1535531686979542,quarter 0.273
+wide,pair,gold_h4_donchian_2r@v1,keltner_d1_trend@v1,-0.01387403954851352,quarter 0.227
+wide,pair,gold_h4_donchian_2r@v1,stoch_daily_breakout_xauusd_h1@v1,0.27588366666717146,quarter 0.400
+wide,pair,gold_h4_donchian_2r@v1,usdjpy_spx_selloff_rebound@v1,0.0007710496854048905,quarter 0.171
+wide,pair,gold_h4_donchian_2r@v1,volatility_regime_momentum@v1,0.07549738851271322,quarter 0.237
+wide,pair,gold_h4_donchian_2r@v1,vwap_trend_pullback@v1,-0.0652893347601761,quarter -0.066
+wide,pair,gold_h4_donchian_2r@v1,xauusd_d1_regime_pullback@v1,0.02715042469480052,quarter 0.296
+wide,pair,gold_h4_donchian_2r@v1,xauusd_h4_breakout_ema@v1,0.6323383305076071,quarter 0.737
+wide,pair,gold_h4_donchian_2r@v1,xauusd_h4_donchian@v5,0.7390578643466084,quarter 0.850
+wide,pair,golden_master@v7,ichimoku_gold_breakout@v1,0.16858743311836039,quarter 0.226
+wide,pair,golden_master@v7,keltner_breakout@v7,-0.03765747044000393,quarter 0.207
+wide,pair,golden_master@v7,keltner_d1_trend@v1,0.06843850151996353,quarter 0.243
+wide,pair,golden_master@v7,stoch_daily_breakout_xauusd_h1@v1,0.0633894238898859,quarter 0.187
+wide,pair,golden_master@v7,usdjpy_spx_selloff_rebound@v1,-0.07154037116669598,quarter -0.174
+wide,pair,golden_master@v7,volatility_regime_momentum@v1,0.0944944471661016,quarter 0.160
+wide,pair,golden_master@v7,vwap_trend_pullback@v1,0.007111092325563375,quarter 0.234
+wide,pair,golden_master@v7,xauusd_d1_regime_pullback@v1,-0.033794213096519206,quarter 0.202
+wide,pair,golden_master@v7,xauusd_h4_breakout_ema@v1,0.1915445610335325,quarter 0.321
+wide,pair,golden_master@v7,xauusd_h4_donchian@v5,0.16274052063243133,quarter 0.235
+wide,pair,ichimoku_gold_breakout@v1,keltner_breakout@v7,0.14998534478816716,quarter 0.173
+wide,pair,ichimoku_gold_breakout@v1,keltner_d1_trend@v1,-0.028367162756305953,quarter 0.108
+wide,pair,ichimoku_gold_breakout@v1,stoch_daily_breakout_xauusd_h1@v1,0.1861213740178048,quarter 0.344
+wide,pair,ichimoku_gold_breakout@v1,usdjpy_spx_selloff_rebound@v1,-0.03102260048142754,quarter -0.202
+wide,pair,ichimoku_gold_breakout@v1,volatility_regime_momentum@v1,0.05790717483947655,quarter -0.039
+wide,pair,ichimoku_gold_breakout@v1,vwap_trend_pullback@v1,-0.09736460831854395,quarter -0.013
+wide,pair,ichimoku_gold_breakout@v1,xauusd_d1_regime_pullback@v1,-0.0049532245455988335,quarter 0.275
+wide,pair,ichimoku_gold_breakout@v1,xauusd_h4_breakout_ema@v1,0.3096679553037027,quarter 0.382
+wide,pair,ichimoku_gold_breakout@v1,xauusd_h4_donchian@v5,0.3140824214254112,quarter 0.185
+wide,pair,keltner_breakout@v7,keltner_d1_trend@v1,-0.06819163865388385,quarter 0.034
+wide,pair,keltner_breakout@v7,stoch_daily_breakout_xauusd_h1@v1,0.12167724440704589,quarter 0.237
+wide,pair,keltner_breakout@v7,usdjpy_spx_selloff_rebound@v1,-0.05813283001762383,quarter -0.131
+wide,pair,keltner_breakout@v7,volatility_regime_momentum@v1,-0.0914178750163577,quarter -0.138
+wide,pair,keltner_breakout@v7,vwap_trend_pullback@v1,0.006716278395252965,quarter 0.205
+wide,pair,keltner_breakout@v7,xauusd_d1_regime_pullback@v1,-0.034539207666921305,quarter 0.075
+wide,pair,keltner_breakout@v7,xauusd_h4_breakout_ema@v1,0.19626296469609356,quarter 0.402
+wide,pair,keltner_breakout@v7,xauusd_h4_donchian@v5,0.18170755420002208,quarter 0.204
+wide,pair,keltner_d1_trend@v1,stoch_daily_breakout_xauusd_h1@v1,0.015864493696918544,quarter -0.109
+wide,pair,keltner_d1_trend@v1,usdjpy_spx_selloff_rebound@v1,0.06204657261858008,quarter -0.028
+wide,pair,keltner_d1_trend@v1,volatility_regime_momentum@v1,0.023753834416736192,quarter 0.197
+wide,pair,keltner_d1_trend@v1,vwap_trend_pullback@v1,0.08370835007427278,quarter 0.307
+wide,pair,keltner_d1_trend@v1,xauusd_d1_regime_pullback@v1,0.004647852706083841,quarter 0.014
+wide,pair,keltner_d1_trend@v1,xauusd_h4_breakout_ema@v1,0.011176098906007298,quarter 0.214
+wide,pair,keltner_d1_trend@v1,xauusd_h4_donchian@v5,0.01812506445575971,quarter 0.313
+wide,pair,stoch_daily_breakout_xauusd_h1@v1,usdjpy_spx_selloff_rebound@v1,0.06854993433530085,quarter 0.056
+wide,pair,stoch_daily_breakout_xauusd_h1@v1,volatility_regime_momentum@v1,0.11427051982493526,quarter 0.180
+wide,pair,stoch_daily_breakout_xauusd_h1@v1,vwap_trend_pullback@v1,-0.031967985901002464,quarter 0.102
+wide,pair,stoch_daily_breakout_xauusd_h1@v1,xauusd_d1_regime_pullback@v1,0.06747138828252564,quarter 0.454
+wide,pair,stoch_daily_breakout_xauusd_h1@v1,xauusd_h4_breakout_ema@v1,0.36893851190344734,quarter 0.430
+wide,pair,stoch_daily_breakout_xauusd_h1@v1,xauusd_h4_donchian@v5,0.3011838610956495,quarter 0.329
+wide,pair,usdjpy_spx_selloff_rebound@v1,volatility_regime_momentum@v1,0.05992453905367593,quarter 0.105
+wide,pair,usdjpy_spx_selloff_rebound@v1,vwap_trend_pullback@v1,0.07686458580576366,quarter 0.110
+wide,pair,usdjpy_spx_selloff_rebound@v1,xauusd_d1_regime_pullback@v1,-0.015193137779058799,quarter 0.071
+wide,pair,usdjpy_spx_selloff_rebound@v1,xauusd_h4_breakout_ema@v1,0.01914572860367814,quarter 0.059
+wide,pair,usdjpy_spx_selloff_rebound@v1,xauusd_h4_donchian@v5,0.025284408883985136,quarter 0.212
+wide,pair,volatility_regime_momentum@v1,vwap_trend_pullback@v1,-0.02460545533484754,quarter 0.352
+wide,pair,volatility_regime_momentum@v1,xauusd_d1_regime_pullback@v1,0.11572998430567175,quarter 0.477
+wide,pair,volatility_regime_momentum@v1,xauusd_h4_breakout_ema@v1,0.13301269376540678,quarter 0.282
+wide,pair,volatility_regime_momentum@v1,xauusd_h4_donchian@v5,0.0981377191217807,quarter 0.333
+wide,pair,vwap_trend_pullback@v1,xauusd_d1_regime_pullback@v1,0.0029292202731213994,quarter 0.432
+wide,pair,vwap_trend_pullback@v1,xauusd_h4_breakout_ema@v1,-0.0034637276924067446,quarter 0.087
+wide,pair,vwap_trend_pullback@v1,xauusd_h4_donchian@v5,0.006377576398356732,quarter 0.032
+wide,pair,xauusd_d1_regime_pullback@v1,xauusd_h4_breakout_ema@v1,0.11048402469138957,quarter 0.378
+wide,pair,xauusd_d1_regime_pullback@v1,xauusd_h4_donchian@v5,0.09593148755912179,quarter 0.409
+wide,pair,xauusd_h4_breakout_ema@v1,xauusd_h4_donchian@v5,0.7962130344894343,quarter 0.768
+wide,factor,bb_rsi_mean_reversion_h4@v2,,2.189,
+wide,factor,envelope_reversion_index@v1,,0.393,
+wide,factor,ger40_four_ema_long@v2,,0.393,
+wide,factor,ger40_h1_dual_ma_long_trend@v6,,2.189,
+wide,factor,ger40_late_lunch_long@v1,,0.393,
+wide,factor,gold_friday_calendar_long@v1,,2.189,
+wide,factor,gold_h4_donchian_2r@v1,,0.393,
+wide,factor,golden_master@v7,,2.189,
+wide,factor,ichimoku_gold_breakout@v1,,0.393,
+wide,factor,index_orb@v2,,2.189,
+wide,factor,keltner_breakout@v7,,0.393,
+wide,factor,keltner_d1_trend@v1,,2.189,
+wide,factor,stoch_daily_breakout_xauusd_h1@v1,,0.393,
+wide,factor,supertrend_ema200_trend@v9,,0.393,
+wide,factor,tokyo_fix_gotobi@v1,,0.393,
+wide,factor,usdjpy_spx_selloff_rebound@v1,,2.189,
+wide,factor,volatility_regime_momentum@v1,,0.393,
+wide,factor,vwap_trend_pullback@v1,,0.393,
+wide,factor,xauusd_d1_regime_pullback@v1,,0.393,
+wide,factor,xauusd_h4_breakout_ema@v1,,0.393,
+wide,factor,xauusd_h4_donchian@v5,,0.393,

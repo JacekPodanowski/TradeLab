@@ -314,6 +314,8 @@ adds a line whenever a test fails (knowledge/README.md). The full files are in `
 - **Opening-week Tuesday-close directional tell (widened)** · formation opening_week_tuesday_tell_wide → archived: rejected; 11,613 events; excess -0.00 R; as a trade -0.20R after costs on 12,892 (2026-10-14)
 - **US stocks fall in the month after CNN's fear index closes in extreme greed (widened)** · formation fear_index_extreme_greed_pullback_wide → archived: rejected; 180 events; excess -0.05 R; as a trade -0.25R after costs on 444 (2026-10-14)
 - **Mild fear (CNN index 25 to 40) does not mark a buying chance in US stocks (widened)** · formation fear_index_mild_fear_control_wide → archived: rejected; 594 events; excess -0.09 R; as a trade +0.00R after costs on 1,657 (2026-10-15)
+- **Equity indices fade a break of the daily Keltner band** · formation index_daily_band_break_fade → archived: rejected; 612 events; excess -0.08 R; as a trade -0.09R after costs on 1,426 (2026-10-15)
+- **Silver catches up after gold breaks its daily band alone (widened)** · formation silver_lags_gold_daily_break_wide → archived: rejected; 2,474 events; excess -0.01 R; as a trade -0.15R after costs on 4,618 (2026-10-15)
 ## Strategies
 - **donchian_trend** · strategy → 3Y -0.05R/tr ±0.04 on 4683 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02) (archived 2026-10-03)
 - **ema_pullback** · strategy → 3Y -0.10R/tr ±0.02 on 9612 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02) (archived 2026-10-03)

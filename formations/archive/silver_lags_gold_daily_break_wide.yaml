@@ -1,0 +1,52 @@
+# Written by the Formationer (formations/widen.py): silver_lags_gold_daily_break on more symbols and timeframes,
+# because its own test was inconclusive on the full 10 years. Tested like any formation.
+formation: '1'
+id: silver_lags_gold_daily_break_wide
+name: Silver catches up after gold breaks its daily band alone (widened)
+kind: flow
+source: {type: widened, ref: silver_lags_gold_daily_break, summary: 'silver_lags_gold_daily_break on more data:
+    + AUDUSD, BTCUSD, ETHUSD, EURJPY, EURUSD, GBPJPY, GBPUSD, GER40, JP225, NAS100, NZDUSD, SOLUSD, UK100, US500,
+    USDCAD, USDCHF, USDJPY, XAUUSD, XMRUSD, XNGUSD, XRPUSD, XTIUSD (its own test was inconclusive on the full 10
+    years: 91 events < 100). Written by the Formationer 2026-10-15, tested like any formation.'}
+description: 'On XAGUSD H4: gold closes above its daily Keltner band (20 days, 2 ATR) for the first time while silver
+  is still below its own daily upper band; the claim is that silver moves 1.5 H4 ATR in gold''s direction within
+  5 days (30 bars). The mirror on the downside. Mechanism: the gold buyers move first; the rotation into silver
+  (cheaper, higher beta, the gold/silver ratio stretched by gold''s move) comes after, from slower metals funds
+  and retail. Kills: no excess over random bars (silver moves with gold at once, nothing to catch), or the inverse
+  (the lag means silver is weak, it falls back).'
+market:
+  symbols: [XAGUSD, AUDUSD, BTCUSD, ETHUSD, EURJPY, EURUSD, GBPJPY, GBPUSD, GER40, JP225, NAS100, NZDUSD, SOLUSD,
+    UK100, US500, USDCAD, USDCHF, USDJPY, XAUUSD, XMRUSD, XNGUSD, XRPUSD, XTIUSD]
+  timeframes: [H4]
+  context_timeframes: [D1]
+params: {}
+indicators:
+  atr: {fn: atr, length: 14}
+  au_kc: {fn: keltner, length: 20, mult: 2.0, tf: D1, symbol: XAUUSD}
+  ag_kc: {fn: keltner, length: 20, mult: 2.0, tf: D1}
+detect: {long: 'close@XAUUSD > au_kc.upper and close@XAUUSD[1] <= au_kc.upper and close < ag_kc.upper', short: 'close@XAUUSD
+    < au_kc.lower and close@XAUUSD[1] >= au_kc.lower and close > ag_kc.lower'}
+claim: {horizon: 5d, direction: with, move_atr: 1.5}
+status: rejected
+results:
+  tested: '2026-10-15'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 2474
+  excess_r: -0.009
+  ci: [-0.073, 0.054]
+  p: 0.81258
+  q: null
+  hit: 0.392
+  baseline_hit: 0.395
+  backtest:
+    trades: 4618
+    e_r: -0.149
+    ci: [-0.192, -0.105]
+    pf: 0.77
+    total_r: -686.0
+    cost_atr: 0.135
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.01 R, 90% CI top +0.05 < 0.1; as a trade -0.15R after costs on 4618'
+  report: results/formations/silver_lags_gold_daily_break_wide.md
