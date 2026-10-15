@@ -1,0 +1,32 @@
+formation: '1'
+id: index_daily_band_break_fade
+name: Equity indices fade a break of the daily Keltner band
+kind: reversal
+source:
+  type: lead
+  ref: 'Inventor (2026-10-15): keltner_d1_trend v1 by market (results/jobs/auto-stress-keltner_d1_trend-v1.md)'
+  summary: 'The daily Keltner breakout (keltner_d1_trend v1) earns on gold, bitcoin, silver, ether and USDJPY but loses on
+    all three equity indices over 10Y (NAS100 -0.12, GER40 -0.13, US500 -0.15R a trade on ~50 trades each): on indices
+    the break of the daily band is sold, not followed.'
+description: 'On H4: the first close above the daily (D1) Keltner band (20 days, 2 ATR) is sold, the first close below
+  the lower band is bought; the claim is a move of 1.5 H4 ATR back towards the daily mid-line within 5 days (30 H4 bars).
+  Mechanism: options dealers are long gamma on equity indices most of the time (investors buy puts and sell calls), so
+  they sell into rallies and buy into dips to stay hedged, and index vol-sellers do the same; a stretched daily move is
+  absorbed and reverts. Commodities and crypto have no such book, so their breaks run (keltner_d1_trend). Kills: no
+  excess over random bars, or the inverse moving (then the indices follow their breaks too).'
+market:
+  symbols: [NAS100, US500, GER40, UK100, JP225]
+  timeframes: [H4]
+  context_timeframes: [D1]
+params: {}
+indicators:
+  atr: {fn: atr, length: 14}
+  kc_d: {fn: keltner, length: 20, mult: 2.0, tf: D1}
+detect:
+  long: close < kc_d.lower and close[1] >= kc_d.lower
+  short: close > kc_d.upper and close[1] <= kc_d.upper
+claim:
+  horizon_bars: 30
+  direction: with
+  move_atr: 1.5
+status: untested

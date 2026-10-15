@@ -107,7 +107,7 @@ def test_params_and_tuning(path):
     s = load(path)
     params = s.get("params", {})
     text = path.read_text(encoding="utf-8")
-    missing = set(re.findall(r"\$(\w+)", text)) - set(params)
+    missing = set(re.findall(r"\$([A-Za-z_]\w*)", text)) - set(params)   # "$32" in a description is money
     assert not missing, f"undefined params: {missing}"
     for name, space in s.get("evolution", {}).get("tune", {}).items():
         assert name in params, f"E_TUNE_NOT_PARAM: {name}"

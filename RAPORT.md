@@ -13,6 +13,8 @@ The date of the owner's last audit: when the owner reads the brief and clears th
 
 ## Inventor
 
+- 2026-10-15 12:50 UTC · Read last night's six jobs: supertrend's and ger40's trades earn 2-3x more when entered in a calm volatility regime, and every long-only gold rule lost together in 2020-22 (one bet). Built 4 strategies (supertrend v11 calm-only, tokyo_fix_gotobi v2/v3, the new pension_rebalance_month_end), 2 formations (index daily-break fade, silver following gold) and 6 jobs (the calm gradient, keltner_d1_trend's markets and band, a gold daily-trend gate, the Tokyo hold); the Lab now writes an auto-regime job for each family's best candidate. golden_master v9 and keltner_first_pullback are dead; keltner_d1_trend is promising. Waits for the Lab's backfill and jobs; the gold one-budget idea waits for the owner (TODO For you).
+
 ## Developer
 
 ## Keeper

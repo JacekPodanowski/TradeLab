@@ -1,0 +1,16 @@
+# Inventor, 2026-10-15 (direction 9 part 3: the drift bets' risk). gold-bear-2020-22 showed every long-only gold rule
+# losing in gold's 2020-22 fall (golden_master v7 -10R, the two H4 breakouts -11R and -9R, keltner v6 -36R; only the
+# two-sided supertrend held at -5R): they are one bet on gold's drift. Their own trend filters are short (H1 / H4 EMA 200,
+# days to weeks). Does a slow gate, the daily close above its 200-day SMA or a positive 12-month return, keep them out
+# of the long fall and cost little in the decade's rise? + keeps, - removes; the fall is read as its own period.
+job: filter
+question: "Does a daily trend gate (close above the D1 SMA 200, or a positive 12-month return) keep the gold longs out of the 2020-22 fall?"
+strategies: [golden_master@v7, xauusd_h4_donchian@v1, xauusd_h4_breakout_ema@v1, keltner_breakout@v6, keltner_d1_trend@v1]
+symbols: [XAUUSD]
+periods: [5Y, 10Y, {from: 2020-08-07, to: 2022-09-30}]
+indicators:
+  sma_d: {fn: sma, length: 200, tf: D1}
+  mom_d: {fn: roc, length: 252, tf: D1}
+filters:
+  d1_above_sma200: "close > sma_d"
+  d1_mom12_up: "mom_d > 0"

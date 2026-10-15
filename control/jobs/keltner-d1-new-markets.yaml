@@ -1,0 +1,11 @@
+# Inventor, 2026-10-15 (direction 2: slow designs). keltner_d1_trend@v1 (an H4 close above the daily Keltner band, out
+# at the daily mid-line) earns on gold, bitcoin, silver, ether and USDJPY and loses on the three equity indices; its
+# timing placebo passes (5Y p 0.003, 10Y p 0.002: not the drift). Its 10Y interval still touches 0 on 377 trades. Do the
+# daily band breaks run on the other markets: FX majors and yen crosses, oil and gas, the other coins, UK100 and JP225?
+# A market joins a later version only with its own interval above 0 on 5Y and 10Y (INVENTOR.md: new markets).
+job: backtest
+question: "Does keltner_d1_trend@v1's daily band break earn on the 15 symbols it doesn't trade yet?"
+strategies: [keltner_d1_trend@v1]
+symbols: [EURUSD, GBPUSD, AUDUSD, USDCAD, USDCHF, NZDUSD, EURJPY, GBPJPY, XTIUSD, XNGUSD, SOLUSD, XRPUSD, XMRUSD, UK100, JP225]
+timeframes: [H4]
+periods: [3Y, 5Y, 10Y]

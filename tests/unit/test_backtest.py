@@ -256,21 +256,28 @@ def test_no_lookahead_future_bars_never_change_the_past(tmp_path):
 def test_the_library_runs_on_synthetic_bars():
     """Every library strategy's first track backtests a month of synthetic M1 without an error."""
     from tradelab.research.backfill import warmup_plan
+    from tradelab.strategy.series import split_key
     from tradelab.strategy.spec import load, tracks
     eng = BackfillEngine()
     for p in sorted((ROOT / "strategies").glob("*/v*.tsf.yaml")):
         doc = load(p)
         trs = tracks(doc)                                    # a familiar symbol first, else its own first track
         sym, tf = next(((s, t) for s, t in trs if s in ("EURUSD", "XAUUSD", "NAS100", "BTCUSD", "XTIUSD")), trs[0])
-        base = synthetic.m1(sym, 45, 11, start=datetime(2026, 1, 5, tzinfo=UTC))
-        m1 = [Bar(datetime.fromtimestamp(t, UTC), o, h, lo, c, v)
-              for t, o, h, lo, c, v in zip(base.time, base.open, base.high, base.low, base.close, base.volume)]
+        def bars(s):                                         # another symbol's key ("US500:D1") gets its own bars
+            base = synthetic.m1(s, 45, 11, start=datetime(2026, 1, 5, tzinfo=UTC))
+            return [Bar(datetime.fromtimestamp(t, UTC), o, h, lo, c, v)
+                    for t, o, h, lo, c, v in zip(base.time, base.open, base.high, base.low, base.close, base.volume)]
+        m1 = bars(sym)
         start, end = datetime(2026, 2, 1, tzinfo=UTC), datetime(2026, 2, 18, tzinfo=UTC)
         plan = warmup_plan(doc, sym, tf)
-        day = trading_day(sym)
-        warm = {x: [b for b in resample(m1, x, day=day) if b.time < start][-n:] for x, n in plan.items()}
+
+        def frame(key, a=None, z=None):
+            other, x = split_key(key)
+            s = other or sym
+            return resample(m1 if s == sym else bars(s), x, a, z, day=trading_day(s))
+        warm = {x: [b for b in frame(x) if b.time < start][-n:] for x, n in plan.items()}
         st = eng.start(p, sym, tf, start, end, warm)
-        st = eng.run_month(st, {**{x: resample(m1, x, start, end, day=day) for x in plan},
+        st = eng.run_month(st, {**{x: frame(x, start, end) for x in plan},
                                 "M1": [b for b in m1 if start <= b.time < end]})
         s = eng.finish(json.loads(json.dumps(st)))
         assert s["trades"] == len(s["trades_r"]), p

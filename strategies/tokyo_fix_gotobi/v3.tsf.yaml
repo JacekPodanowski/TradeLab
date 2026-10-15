@@ -1,0 +1,90 @@
+tsf: '1.2'
+meta:
+  id: tokyo_fix_gotobi
+  version: 3
+  name: Tokyo 09:55 fix unwind short, the 30th as a gotobi day
+  author: inventor
+  created: '2026-10-15'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: USDJPY, EURJPY, GBPJPY. On gotobi days (5th/10th/15th/20th/25th, rolled back to the previous
+    business day when they fall on a weekend) and the last business day of the month, sell at the 09:55 JST Tokyo fix and
+    exit 25 minutes later (the 10:20 JST open). 20-pip protective stop, no take-profit. Source: 1kpips/kurosawa-trading-systems,
+    TokyoFix.mqh + Tokyo_Fix_USDJPY_M5.set; fix-time study 2026-09-10 on OANDA M5 2019-2026. Japan has no DST; JST = broker
+    server +6h (summer) / +7h (winter). v3: v1 and one change, the 30th of the month is a gotobi day too.
+
+    '
+  tags:
+  - session
+  - mean-reversion
+  - fix
+  - day-of-month
+  - invented
+  lineage:
+    parent: tokyo_fix_gotobi@v1
+    origin: lab
+    changes:
+    - path: filters.gotobi_or_monthend
+      from: gotobi days and the month's last business day
+      to: also the 30th of the month
+    evidence:
+      why: 'In Japanese practice the gotobi are the days ending in 5 or 0: the 5th, 10th, 15th, 20th, 25th and the 30th; v1 (proven 2026-10-15, K-fx-001) codes the 30th only when it is the month''s last business day, so in a 31-day month the 30th is skipped. Mechanism: the 30th is a settlement day for importers like the others, and the month-end settlement the next day may pull its dollar buying forward or add to it. Not a repeat: one more settlement day of the same proven flow, nothing else changed. Proves: swing score above v1 on 3Y and 5Y with a 10Y paired gain; kills: a lower score (the 30th of a 31-day month is an ordinary day).'
+market:
+  symbols:
+  - USDJPY
+  - EURJPY
+  - GBPJPY
+  timeframes:
+  - M5
+session:
+  timezone: Asia/Tokyo
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 09:55
+    - '10:00'
+  flatten:
+    before_weekend: false
+  max_hold: 25m
+params:
+  stop_pips: 20
+  hold_bars: 5
+  tick_size: 0.001
+indicators:
+  atr:
+    fn: atr
+    length: 14
+filters:
+- name: gotobi_or_monthend
+  when: day_of_month() == 5 or day_of_month() == 10 or day_of_month() == 15 or day_of_month() == 20 or day_of_month() == 25
+    or day_of_month() == 30 or trading_days_to_month_end() == 0
+open:
+  short:
+    trigger: time_is('09:55')
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    pips: $stop_pips
+  time_exit_bars: $hold_bars
+evolution:
+  tune:
+    stop_pips:
+      role: stop
+      min: 10
+      max: 30
+      step: 5
+    hold_bars:
+      role: exit
+      min: 3
+      max: 8
+      step: 1
+  constraints: []
+risk:
+  size: default

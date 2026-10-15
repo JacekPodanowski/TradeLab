@@ -1,0 +1,92 @@
+tsf: '1.2'
+meta:
+  id: tokyo_fix_gotobi
+  version: 2
+  name: Tokyo 09:55 fix unwind short, weekend gotobi rolled back to Friday
+  author: inventor
+  created: '2026-10-15'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: USDJPY, EURJPY, GBPJPY. On gotobi days (5th/10th/15th/20th/25th, rolled back to the previous
+    business day when they fall on a weekend) and the last business day of the month, sell at the 09:55 JST Tokyo fix and
+    exit 25 minutes later (the 10:20 JST open). 20-pip protective stop, no take-profit. Source: 1kpips/kurosawa-trading-systems,
+    TokyoFix.mqh + Tokyo_Fix_USDJPY_M5.set; fix-time study 2026-09-10 on OANDA M5 2019-2026. Japan has no DST; JST = broker
+    server +6h (summer) / +7h (winter). v2: v1 and one change, the Friday before a weekend gotobi is a gotobi too (the rollback the description states).
+
+    '
+  tags:
+  - session
+  - mean-reversion
+  - fix
+  - day-of-month
+  - invented
+  lineage:
+    parent: tokyo_fix_gotobi@v1
+    origin: lab
+    changes:
+    - path: filters.gotobi_or_monthend
+      from: gotobi days and the month's last business day
+      to: also the Friday before a gotobi day that falls on a weekend
+    evidence:
+      why: 'v1 (proven 2026-10-15, worked.md K-fx-001) says in its description and its knowledge rule that a gotobi day on a weekend rolls back to the previous business day, but its filter never coded it: a 5th, 10th, 15th, 20th or 25th on a Saturday or Sunday is skipped. Mechanism: Japanese importers settle their dollar invoices on the gotobi; when it falls on a weekend the settlement, and the dollar buying at the 09:55 fix it needs, moves to the Friday before, so the fix squeeze and its unwind happen that Friday. About 2 of 7 gotobi fall on a weekend, so this adds ~25% more trades of the same kind. Proves: swing score above v1 on 3Y and 5Y with a 10Y paired gain (the Friday fixes are as good as the gotobi ones); kills: a lower score, the Friday trades no better than an ordinary day (then the rollback is not where the flow goes).'
+market:
+  symbols:
+  - USDJPY
+  - EURJPY
+  - GBPJPY
+  timeframes:
+  - M5
+session:
+  timezone: Asia/Tokyo
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 09:55
+    - '10:00'
+  flatten:
+    before_weekend: false
+  max_hold: 25m
+params:
+  stop_pips: 20
+  hold_bars: 5
+  tick_size: 0.001
+indicators:
+  atr:
+    fn: atr
+    length: 14
+filters:
+- name: gotobi_or_monthend
+  when: day_of_month() == 5 or day_of_month() == 10 or day_of_month() == 15 or day_of_month() == 20 or day_of_month() == 25
+    or trading_days_to_month_end() == 0 or (day_of_week() == 4 and (day_of_month() == 3 or day_of_month() == 4
+    or day_of_month() == 8 or day_of_month() == 9 or day_of_month() == 13 or day_of_month() == 14 or day_of_month() == 18
+    or day_of_month() == 19 or day_of_month() == 23 or day_of_month() == 24))
+open:
+  short:
+    trigger: time_is('09:55')
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    pips: $stop_pips
+  time_exit_bars: $hold_bars
+evolution:
+  tune:
+    stop_pips:
+      role: stop
+      min: 10
+      max: 30
+      step: 5
+    hold_bars:
+      role: exit
+      min: 3
+      max: 8
+      step: 1
+  constraints: []
+risk:
+  size: default

@@ -4,6 +4,10 @@ strategy, so it gets its two tests at once, without waiting for an agent:
     auto-placebo-<family>-v<N>.yaml   job: placebo, 5Y and 10Y: does its direction beat a coin at the same moments?
     auto-stress-<family>-v<N>.yaml    job: backtest, 5Y and 10Y, at STRESS_X times the model's slippage on every
                                       symbol it trades (tools audit A-25: real fills were worse than modelled)
+    auto-regime-<family>-v<N>.yaml    job: filter, 5Y and 10Y (10Y alone when that is too many runs): its trades
+                                      split by the regime at entry (REGIME_FILTERS: calm or expanding volatility, the
+                                      daily trend); per family its pinned or newest candidate (Inventor, 2026-10-15: vol-regime-winners
+                                      found supertrend's calm flips earn 3x the rest, a split nobody had asked for)
 
 A candidate (results/BACKFILL.md, its first table): all four periods 1Y / 3Y / 5Y / 10Y finished with a total R
 above 0, and at least archive.rule's min_trades from 3Y on. The research worker writes the two job files into
@@ -34,6 +38,11 @@ from ..archive import CELL, PERIODS, ROW, _cell, rule
 log = logging.getLogger("tradelab.candidates")
 STRESS_X = 3                     # the stress multiplies the model's slippage (index_orb's break-even was ~3-4x)
 JOB_PERIODS = ["5Y", "10Y"]
+REGIME_INDICATORS = {"vr_fast": {"fn": "atr", "length": 14}, "vr_slow": {"fn": "atr", "length": 100},
+                     "sma_d": {"fn": "sma", "length": 200, "tf": "D1"}}
+REGIME_FILTERS = {"vol_calm": "vr_fast < 0.9 * vr_slow", "vol_expanding": "vr_fast > 1.1 * vr_slow",
+                  "d1_uptrend": "close > sma_d"}
+MAX_RUNS = 200                   # jobs.parse refuses a bigger job
 
 
 def candidates(root: Path) -> list[str]:
@@ -60,7 +69,7 @@ def candidates(root: Path) -> list[str]:
 
 def _covered(root: Path) -> dict[str, set[str]]:
     """{"placebo": versions with a placebo job, "stress": versions with a cost-stressed backtest}."""
-    out = {"placebo": set(), "stress": set()}
+    out = {"placebo": set(), "stress": set(), "regime": set()}
     for p in sorted((Path(root) / "control" / "jobs").glob("*.yaml")):
         try:
             doc = yaml.safe_load(p.read_text(encoding="utf-8")) or {}
@@ -72,6 +81,8 @@ def _covered(root: Path) -> dict[str, set[str]]:
             out["placebo"] |= names
         elif doc.get("job") == "backtest" and doc.get("costs"):
             out["stress"] |= names
+        elif doc.get("job") == "filter" and "vol_calm" in (doc.get("filters") or {}):
+            out["regime"] |= names
     return out
 
 
@@ -85,15 +96,49 @@ def _stressed(root: Path, symbols: list[str]) -> dict[str, dict]:
     return out
 
 
+def _regime_versions(root: Path, names: list[str]) -> set[str]:
+    """The candidates worth a regime split: per family its pinned candidates, else its newest one, never a pruned one."""
+    p = Path(root) / "control" / "portfolio.yaml"
+    try:
+        fams = (yaml.safe_load(p.read_text(encoding="utf-8")) or {}).get("families") or {}
+    except (OSError, yaml.YAMLError):
+        fams = {}
+    by: dict[str, list[int]] = {}
+    for n in names:
+        fam, ver = n.split("@v")
+        e = fams.get(fam) if isinstance(fams.get(fam), dict) else {}
+        if f"v{ver}" not in (e.get("prune") or []):
+            by.setdefault(fam, []).append(int(ver))
+    out = set()
+    for fam, vers in by.items():
+        pins = {int(str(v).lstrip("v")) for v in ((fams.get(fam) or {}).get("pin") or [])} & set(vers)
+        out |= {f"{fam}@v{v}" for v in (pins or {max(vers)})}
+    return out
+
+
+def _regime_job(name: str, sdoc: dict, syms: list[str]) -> dict | None:
+    """The regime split of `name`, on 5Y and 10Y when it fits in MAX_RUNS runs, else 10Y alone, else None."""
+    tracks = len(syms) * len((sdoc.get("market") or {}).get("timeframes") or [])
+    for periods in (JOB_PERIODS, JOB_PERIODS[-1:]):
+        if 0 < tracks * len(periods) * (1 + 2 * len(REGIME_FILTERS)) <= MAX_RUNS:
+            return {"job": "filter", "question": f"Does {name} earn more in a calm or an expanding volatility regime, "
+                                                 f"or with the daily trend up?",
+                    "strategies": [name], "periods": list(periods), "indicators": REGIME_INDICATORS,
+                    "filters": REGIME_FILTERS}
+    return None
+
+
 def write_jobs(root: Path) -> list[str]:
-    """Write the missing placebo and stress jobs of every candidate; returns the job ids written."""
+    """Write the missing placebo, stress and regime jobs of every candidate; returns the job ids written."""
     from ..symbols import active_symbols, is_active
     root = Path(root)
     jdir = root / "control" / "jobs"
     covered = _covered(root)
     active = active_symbols(root)
+    names = candidates(root)
+    split = _regime_versions(root, names)
     written = []
-    for name in candidates(root):
+    for name in names:
         fam, ver = name.split("@v")
         sdoc = yaml.safe_load((root / "strategies" / fam / f"v{ver}.tsf.yaml").read_text(encoding="utf-8")) or {}
         syms = [s for s in (sdoc.get("market") or {}).get("symbols") or [] if is_active(s, active)]
@@ -111,6 +156,9 @@ def write_jobs(root: Path) -> list[str]:
             jobs.append((f"auto-stress-{fam}-v{ver}", {
                 "job": "backtest", "question": f"Does {name} keep its result at {STRESS_X} times the model's slippage?",
                 "strategies": [name], "periods": JOB_PERIODS, "costs": stress}))
+        regime = _regime_job(name, sdoc, syms)
+        if name not in covered["regime"] and name in split and regime:
+            jobs.append((f"auto-regime-{fam}-v{ver}", regime))
         for jid, doc in jobs:
             p = jdir / f"{jid}.yaml"
             if p.exists():

@@ -36,6 +36,15 @@
 Everything runs (2026-10-11): the VPS runs the Lab, the Trader, the harvester and the lab-api (no panel); the PC runs the panel (reading the VPS through the lab-api) and the helper (lending its cores); the ops cron is on; `.env` carries `LAB_TOKEN` and the link settings, `.env.vps` the VPS's `LAB_LINK_HOST`. Left for you:
 - When YES joins (~2026-11-10): set `.env.vps` back to `LAB_CORES=3` and `LAB_RAM_MB` 2304-3072 (the tray pushes it on save).
 
+### Inventor's idea: one risk budget for the gold longs
+**Seen (2026-10-15, job gold-bear-2020-22):** every long-only gold rule we have lost together in gold's 2020-22 fall
+(golden_master v7 -10R, the two H4 breakouts -11R / -9R, keltner_breakout's gold tracks -36R); only the two-sided
+supertrend held (-5R). On the demo they would size as four independent edges, but they are one bet on gold's drift.
+**Proposed:** when sizing is switched on (control/sizing.yaml, yours), count the long-only gold tracks as one book: their
+summed risk capped at one strategy's, shared by swing (research/methods/method-correlated-drift-bets-risk-budget.md has
+the ERC method). **Gain:** a gold fall like 2020-22 costs one strategy's drawdown, not four; the job gold-longs-d1-gate
+(running) says whether a slow daily gate also keeps them out. Your call; a Developer task once you say yes.
+
 ## Current
 
 The research tools of Phase 3 are built and ran their first full passes on the Lab (2026-10-01/02): no tuned version, no confirmed formation. On 2026-10-02 the owner lowered the evolver's bar to +0.10R a trade and approved better formation testing and safe research improvements; the cloud session built them (History) and merged them into `main`, and the Lab runs them by itself: the evolver searches every family again, the Formationer re-tests its edges with the cost-aware stop, the bar check writes results/DATA.md. Their results are read (History, 2026-10-05): nothing passed; the Manager's routine now reads the Lab's results every run (MANAGER.md). Checks on the running Lab are small Haiku tasks (`ssh vps1`). `data/` stays on the VPS; what a cloud task needs comes as a summary in `results/` (GITHUB.md §5).
@@ -147,6 +156,7 @@ Haiku (the Keeper). Small. Owner: ignore for now, keep it in mind and observe. *
 
 ## History
 
+2026-10-15 · The Lab splits every candidate's trades by regime (auto-regime jobs) (Inventor, Opus 5.5) · MEDIUM · DONE · research/candidates.py writes `auto-regime-<family>-v<N>.yaml` (calm / expanding volatility, the daily trend) for each family's pinned or newest candidate; tests/unit/test_candidates.py (+3); docs/RESEARCH.md. Also fixed two red tests on main: the library test builds another symbol's bars (`US500:D1`), the params test ignores `$32` in a description.
 2026-10-15 · The Developer's two modes: build, or invent (owner) · SMALL · DONE · DEVELOPER.md step 2–3: Mode A builds the work it finds; Mode B (no work) invents new tools and keeps three big developments, whole new subsystems, in IDEAS.md → Big developments (new section) for the owner to mark `CHOSEN`; CLAUDE.md, docs/AI_TEAM.md, agent/prompts/developer.md follow.
 2026-10-15 · A version may drop a market its parent proves bad (owner-approved, the Inventor's idea) · MEDIUM · DONE · validate's `_drop` (strategy/drop.py): `market.avoid` added only when the parent's rows show the track below 0 on 3Y, 5Y and 10Y (≥ 100 trades, the 90% interval wholly below 0) and it is the version's only change; tests/unit/test_drop.py (10); docs/STRATEGY_FORMAT.md §3.2. keltner v8 (oil H1 dropped) waits for keltner v6's rows (T-152). Owner: the analyzer's memory raised and the spread app submitted (T-151, T-137).
 2026-10-15 · Knowledge check: an inconclusive archived test stays under test (T-148) (Keeper, Haiku 5.5) · SMALL · DONE · src/tradelab/knowledge.py `_formation` reads an archived formation's verdict: needs_more_data is not a rejection; K-mass-001, -003, -004 now sit under test. Test: tests/unit/test_knowledge.py (6 passed); knowledge/README.md says the same.

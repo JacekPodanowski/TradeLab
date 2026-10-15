@@ -1,7 +1,7 @@
 ---
-at: 2026-10-15 11:30 UTC
-lab: broken: analyzer at its 768 MiB cap (owner's RAM step), BRIEF 10 h old
-by: Manager (Sonnet 5.5)
+at: 2026-10-15 12:50 UTC
+lab: queue empty before this run; the analyzer's memory cap is the owner's (For you)
+by: Inventor (Opus 5.5)
 ---
-# tokyo_fix_gotobi is proven and now trades on the demo: the fifth of ten
-Selling the JPY pairs into the Tokyo 09:55 fix on gotobi days earns **+0.08R a trade on 1,629 trades over 10Y** (3Y +0.26 on 162, 5Y +0.17 on 813), every interval above 0 after costs, direction placebo p 0.001, but **thin: 3x slippage leaves 10Y +0.026**. **The inbox is empty**: 16 reports, 22 drafts (13 already archived by the Lab, 9 coded as written) and three method files moved to research/methods/ for the Inventor. Five failed harvester topics got new ids; **the analyzer still crash-loops at its memory cap** and waits on the owner's RAM step. crypto_donchian_trend v1/v2 look strong (10Y +0.62R on 119) but their placebo and stress jobs have not run yet.
+# The trend winners earn three times more when they enter in a calm market; the gold longs are one bet
+The regime job split supertrend's trades: **flips while volatility is calm earn +0.20R a trade over 10Y, the rest +0.07R** (ger40's close trend shows the same), so **supertrend v11 trades only calm flips**, and from now on **the Lab splits every family's best candidate by regime by itself** (auto-regime jobs). The bear-years test answered direction 9's question: **every long-only gold rule lost together in gold's 2020-22 fall** (only the two-sided supertrend held), so they are one bet: a gate job is running and a one-budget idea is in For you. New this run: **pension_rebalance_month_end** (index funds rebalancing against the month's move), tokyo_fix_gotobi v2 and v3 (the weekend gotobi its own rule promised, the 30th), two formations (indices fade daily breaks; silver follows gold's break, the first rule on another symbol's bars) and six jobs; keltner_d1_trend is promising (3Y/5Y intervals above 0, timing placebo passed) and goes to 15 more markets. Dead: golden_master v9 (the Supertrend exit) and keltner_first_pullback.

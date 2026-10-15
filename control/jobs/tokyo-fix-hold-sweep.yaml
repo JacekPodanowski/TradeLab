@@ -1,0 +1,9 @@
+# Inventor, 2026-10-15 (direction 1: evolve the proven ones; tokyo_fix_gotobi proven 2026-10-15). v1 holds 25 minutes
+# (5 M5 bars, to the 10:20 JST open) as its source set it. The unwind of the fix squeeze is the edge: does it finish
+# within 15 minutes, or run past the open to 40? The answer is the exit of a later version. Thin edge (3x slippage
+# 10Y +0.026): a longer hold may carry the costs better.
+job: sweep
+question: "Does tokyo_fix_gotobi@v1 earn more holding 15, 20, 30 or 40 minutes instead of 25?"
+strategies: [tokyo_fix_gotobi@v1]
+periods: [3Y, 5Y, 10Y]
+params: {hold_bars: [3, 4, 5, 6, 8]}

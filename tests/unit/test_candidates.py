@@ -48,7 +48,7 @@ def test_a_candidate_is_profitable_in_every_finished_period_with_enough_trades(t
 
 def test_it_gets_a_placebo_and_a_stress_job_once_and_they_parse(tmp_path):
     root = _repo(tmp_path)
-    assert cd.write_jobs(root) == ["auto-placebo-good-v1", "auto-stress-good-v1"]
+    assert cd.write_jobs(root) == ["auto-placebo-good-v1", "auto-stress-good-v1", "auto-regime-good-v1"]
     stress = yaml.safe_load((root / "control" / "jobs" / "auto-stress-good-v1.yaml").read_text(encoding="utf-8"))
     costs = yaml.safe_load((root / "config" / "costs.yaml").read_text(encoding="utf-8"))["symbols"]
     assert stress["costs"]["XAUUSD"]["slippage"] == pytest.approx(costs["XAUUSD"]["slippage"] * cd.STRESS_X)
@@ -63,7 +63,38 @@ def test_a_version_an_agent_already_tests_gets_no_second_job(tmp_path):
         "job: placebo\nstrategies: [good@v1]\n", encoding="utf-8")
     (root / "control" / "jobs" / "plain-good.yaml").write_text(                    # no costs: not a stress test
         "job: backtest\nstrategies: [good@v1]\n", encoding="utf-8")
-    assert cd.write_jobs(root) == ["auto-stress-good-v1"]
+    assert cd.write_jobs(root) == ["auto-stress-good-v1", "auto-regime-good-v1"]
+
+
+def test_the_regime_split_parses_and_skips_a_pruned_version_or_one_already_split(tmp_path):
+    root = _repo(tmp_path)
+    (root / "strategies" / "good" / "v1.tsf.yaml").write_text(
+        (ROOT / "strategies" / "supertrend_ema200_trend" / "v9.tsf.yaml").read_text(encoding="utf-8"), encoding="utf-8")
+    assert "auto-regime-good-v1" in cd.write_jobs(root)
+    doc = yaml.safe_load((root / "control" / "jobs" / "auto-regime-good-v1.yaml").read_text(encoding="utf-8"))
+    assert doc["job"] == "filter" and set(doc["filters"]) == set(cd.REGIME_FILTERS) and doc["periods"] == ["5Y", "10Y"]
+    assert len(jobs.parse(root, root / "control" / "jobs" / "auto-regime-good-v1.yaml").runs) <= cd.MAX_RUNS
+    root2 = _repo(tmp_path / "b")
+    (root2 / "control" / "portfolio.yaml").write_text("families:\n  good: {enabled: false, prune: [v1]}\n",
+                                                      encoding="utf-8")
+    assert "auto-regime-good-v1" not in cd.write_jobs(root2)
+    root3 = _repo(tmp_path / "c")
+    (root3 / "control" / "jobs" / "mine.yaml").write_text(
+        "job: filter\nstrategies: [good@v1]\nfilters: {vol_calm: 'atr < 1'}\n", encoding="utf-8")
+    assert "auto-regime-good-v1" not in cd.write_jobs(root3)
+
+
+def test_the_regime_split_takes_the_pinned_or_newest_candidate_of_a_family(tmp_path):
+    (tmp_path / "control").mkdir()
+    (tmp_path / "control" / "portfolio.yaml").write_text(
+        "families:\n  a: {enabled: true, pin: [v2]}\n  b: {enabled: false, prune: [v3]}\n", encoding="utf-8")
+    assert cd._regime_versions(tmp_path, ["a@v1", "a@v2", "a@v3", "b@v1", "b@v2", "b@v3"]) == {"a@v2", "b@v2"}
+
+
+def test_a_regime_split_too_big_for_one_job_keeps_10y_or_is_skipped():
+    two = {"market": {"timeframes": ["H1", "H4"]}}
+    assert cd._regime_job("x@v1", two, ["A"] * 10)["periods"] == ["10Y"]          # 20 tracks x 7 x 2 > 200
+    assert cd._regime_job("x@v1", two, ["A"] * 20) is None                        # 40 tracks x 7 > 200
 
 
 # ---------------- the Lab switches to a better version by itself (switch_better) ----------------

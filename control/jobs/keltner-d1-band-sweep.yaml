@@ -1,0 +1,8 @@
+# Inventor, 2026-10-15 (direction 2). keltner_breakout's lesson (worked.md: v6's 2.5 band beat 2.0 on every period and
+# passed the 3x slippage test): fewer, stronger breaks beat costs. Does the same hold on the daily band, where costs are
+# already small, or does the slow version want the earlier break? A sweep before a version: 1.5 / 2.5 / 3.0 against 2.0.
+job: sweep
+question: "Does keltner_d1_trend@v1 earn more with a daily band of 1.5, 2.5 or 3.0 ATR instead of 2.0?"
+strategies: [keltner_d1_trend@v1]
+periods: [3Y, 5Y, 10Y]
+params: {kc_mult: [1.5, 2.0, 2.5, 3.0]}

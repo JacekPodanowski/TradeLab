@@ -1,0 +1,16 @@
+# Inventor, 2026-10-15 (directions 1 and 2). vol-regime-winners found that supertrend v9's flips in a calm regime (ATR 14
+# below 0.9 x ATR 100) earn +0.20R a trade against +0.07 for the rest (10Y), ger40_h1_dual_ma v6's +0.22 against +0.10,
+# golden_master v7's +0.21 against +0.07; keltner v6 showed no such split. One cut can be luck: a real regime effect
+# grows as the cut gets stricter (0.8 better than 0.9 better than 1.0). Read the gradient per strategy; supertrend v11
+# (the 0.9 cut as a version) waits on the same answer. The slow rules join to see whether calm helps them too.
+job: filter
+question: "Do the trend winners earn more the calmer the regime at entry (ATR 14 below 0.8, 0.9, 1.0 x ATR 100)?"
+strategies: [supertrend_ema200_trend@v9, ger40_h1_dual_ma_long_trend@v6, golden_master@v7]
+periods: [3Y, 5Y, 10Y]
+indicators:
+  vr_fast: {fn: atr, length: 14}
+  vr_slow: {fn: atr, length: 100}
+filters:
+  calm_08: "vr_fast < 0.8 * vr_slow"
+  calm_09: "vr_fast < 0.9 * vr_slow"
+  calm_10: "vr_fast < 1.0 * vr_slow"
