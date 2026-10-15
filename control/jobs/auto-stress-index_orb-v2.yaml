@@ -10,3 +10,4 @@ periods:
 costs:
   NAS100:
     slippage: 1.5
+# Manager 2026-10-15: re-run, the 2026-10-10 answer had 0 trades (missing bars)

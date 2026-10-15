@@ -9,3 +9,4 @@ periods:
 - 5Y
 - 10Y
 draws: 2000
+# Manager 2026-10-15: re-run, the 2026-10-10 answer had 0 trades (missing bars)

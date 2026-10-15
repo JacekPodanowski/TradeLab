@@ -28,6 +28,8 @@ The date of the owner's last audit: when the owner reads the brief and clears th
 
 ## Manager
 
+- 2026-10-15 23:30 UTC · Demo pass over the 4 enabled families: nothing switched; supertrend v11 and tokyo_fix_gotobi v2/v3 declined (lower swing score / timing p 1.000), index_orb v2's empty placebo and stress re-queued. Inbox empty; the survivors and 'looks broken' lists wait for the next run.
+
 ## Sessions
 
 Owner-driven sessions that changed the repo (CLAUDE.md, Rules of work 14): the date, the model, the summary.

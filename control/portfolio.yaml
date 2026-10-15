@@ -63,7 +63,7 @@ families:
   index_tom_quarter_end: {enabled: false}   # harvested index-calendar-effects-nas100-us500-ger40#2 2026-10-13
   concretum_donchian_trend: {enabled: false}   # harvested crypto-btc-eth-d1-trend-rules-with-fees#1 2026-10-13
   crypto_ma_momentum_d1: {enabled: false}   # harvested crypto-btc-eth-d1-trend-rules-with-fees#2 2026-10-13
-  tokyo_fix_gotobi: {enabled: true, pin: [v1]}   # harvested explore-20261013-1210#1 2026-10-13; on the demo (Manager, 2026-10-15: proven, 3Y +0.26 on 162, 5Y +0.17 on 813, 10Y +0.08 on 1629, every interval above 0; placebo p 0.001; 3x slippage 10Y +0.026, 5Y +0.112)
+  tokyo_fix_gotobi: {enabled: true, pin: [v1]}   # harvested explore-20261013-1210#1 2026-10-13; on the demo (Manager, 2026-10-15: proven, 3Y +0.26 on 162, 5Y +0.17 on 813, 10Y +0.08 on 1629, every interval above 0; placebo p 0.001; 3x slippage 10Y +0.026, 5Y +0.112) # Manager 2026-10-15: v2 (swing 0.97/0.91/2.93) and v3 not pinned: timing p 1.000, v2 1Y negative
   index_sma200_timing: {enabled: false}   # harvested low-turnover-index-trend-rules-after-costs#1 2026-10-14
   gold_h4_donchian_2r: {enabled: false}   # harvested mql5-codebase-gold-index-h1-h4-scan#1 2026-10-14
   stoch_daily_breakout_xauusd_h1: {enabled: false}   # harvested mql5-codebase-gold-index-h1-h4-scan#2 2026-10-14
