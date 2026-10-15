@@ -10,17 +10,18 @@ Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only 
   - keltner_d1_trend@v1 (new): 3Y +0.29R/tr ±0.25 on 131 · 5Y +0.28R/tr ±0.20 on 197 · 10Y +0.12R/tr ±0.13 on 377
   - usdjpy_spx_selloff_rebound@v1 (new): 3Y +0.12R/tr ±0.16 on 179 · 5Y +0.06R/tr ±0.12 on 311 · 10Y +0.07R/tr ±0.09 on 593
   - … 8 more
-- formation verdicts: 1 new or moved → results/formations/INDEX.md:
+- formation verdicts: 2 new or moved → results/formations/INDEX.md:
   - fear_index_mild_fear_control: needs_more_data (66 events < 100)
+  - fear_index_mild_fear_control_wide: rejected (no edge: excess -0.09 R, 90% CI top +0.07 < 0.1; as a trade +0.00R after costs on 1657)
 - job answers: 12 new → results/jobs/<name>.md: auto-placebo-keltner_d1_trend-v1, auto-placebo-supertrend_ema200_trend-v10, auto-placebo-usdjpy_spx_selloff_rebound-v1 …
-- evolver: 6 search(es) → results/EVOLVER.md: 5 kept, 1 refused, 0 error(s)
+- evolver: 8 search(es) → results/EVOLVER.md: 6 kept, 2 refused, 0 error(s)
+  - bb_rsi_mean_reversion_h4: noise (the climb finds as much on shuffled prices: gain +2.141R a trade; 2 of 4 shuffled paths at)
   - chandelier_exit_trend: too_few (too few trades to check (each evolution under 100 on check))
-  - keltner_breakout: nothing (no evolution: no step better on train, at full and half steps)
 - drafts from the free agents → research/intake.jsonl: 13 archived, 20 imported
-- archived: 13 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- archived: 15 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-15 · **crt_sweep_entry** · 3Y -0.16R/tr ±0.01 on 28913: loses now, the interval is below 0
   - 2026-10-15 · **hidden_rsi_divergence_cont** · 3Y -0.032R/tr on 2239 (not above +0.02: no edge now), 10Y -466.3R (-0.06R/tr) on 7
-  - … 11 more
+  - … 13 more
 - nothing new: version switches, strategies from formations
 
 Decisions left for the Manager:
@@ -36,17 +37,18 @@ Decisions left for the Manager:
   - keltner_d1_trend@v1 (new): 3Y +0.29R/tr ±0.25 on 131 · 5Y +0.28R/tr ±0.20 on 197 · 10Y +0.12R/tr ±0.13 on 377
   - usdjpy_spx_selloff_rebound@v1 (new): 3Y +0.12R/tr ±0.16 on 179 · 5Y +0.06R/tr ±0.12 on 311 · 10Y +0.07R/tr ±0.09 on 593
   - … 8 more
-- formation verdicts: 1 new or moved → results/formations/INDEX.md:
+- formation verdicts: 2 new or moved → results/formations/INDEX.md:
   - fear_index_mild_fear_control: needs_more_data (66 events < 100)
+  - fear_index_mild_fear_control_wide: rejected (no edge: excess -0.09 R, 90% CI top +0.07 < 0.1; as a trade +0.00R after costs on 1657)
 - job answers: 12 new → results/jobs/<name>.md: auto-placebo-keltner_d1_trend-v1, auto-placebo-supertrend_ema200_trend-v10, auto-placebo-usdjpy_spx_selloff_rebound-v1 …
-- evolver: 6 search(es) → results/EVOLVER.md: 5 kept, 1 refused, 0 error(s)
+- evolver: 8 search(es) → results/EVOLVER.md: 6 kept, 2 refused, 0 error(s)
+  - bb_rsi_mean_reversion_h4: noise (the climb finds as much on shuffled prices: gain +2.141R a trade; 2 of 4 shuffled paths at)
   - chandelier_exit_trend: too_few (too few trades to check (each evolution under 100 on check))
-  - keltner_breakout: nothing (no evolution: no step better on train, at full and half steps)
 - drafts from the free agents → research/intake.jsonl: 13 archived, 17 imported
-- archived: 13 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- archived: 15 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-15 · **crt_sweep_entry** · 3Y -0.16R/tr ±0.01 on 28913: loses now, the interval is below 0
   - 2026-10-15 · **hidden_rsi_divergence_cont** · 3Y -0.032R/tr on 2239 (not above +0.02: no edge now), 10Y -466.3R (-0.06R/tr) on 7
-  - … 11 more
+  - … 13 more
 - nothing new: version switches, strategies from formations
 
 Decisions left for the Inventor:

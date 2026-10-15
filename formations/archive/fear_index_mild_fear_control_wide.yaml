@@ -1,0 +1,50 @@
+# Written by the Formationer (formations/widen.py): fear_index_mild_fear_control on more symbols and timeframes,
+# because its own test was inconclusive on the full 10 years. Tested like any formation.
+formation: '1'
+id: fear_index_mild_fear_control_wide
+name: Mild fear (CNN index 25 to 40) does not mark a buying chance in US stocks (widened)
+kind: timing
+source: {type: widened, ref: fear_index_mild_fear_control, summary: 'fear_index_mild_fear_control on more data:
+    + AUDUSD, BTCUSD, ETHUSD, EURJPY, EURUSD, GBPJPY, GBPUSD, GER40, JP225, NZDUSD, SOLUSD, UK100, USDCAD, USDCHF,
+    USDJPY, XAGUSD, XAUUSD, XMRUSD, XNGUSD, XRPUSD, XTIUSD (its own test was inconclusive on the full 10 years:
+    66 events < 100). Written by the Formationer 2026-10-15, tested like any formation.'}
+description: 'At the trading day''s close (the H4 bar closing 17:00 New York) the latest final reading of CNN''s
+  Fear & Greed Index is from 25 up to 40 (fear, not extreme). Claim: a long on US500 or NAS100 reaches 2 daily ATR
+  before a 1-ATR stop within 4 weeks (20 trading days) more often than at random closes. If it does as well as extreme
+  fear (K-mass-003), the buying edge is stocks'' drift, not the crowd''s fear.
+
+  '
+market:
+  symbols: [US500, NAS100, AUDUSD, BTCUSD, ETHUSD, EURJPY, EURUSD, GBPJPY, GBPUSD, GER40, JP225, NZDUSD, SOLUSD,
+    UK100, USDCAD, USDCHF, USDJPY, XAGUSD, XAUUSD, XMRUSD, XNGUSD, XRPUSD, XTIUSD]
+  timeframes: [H4]
+  context_timeframes: [D1]
+session: {timezone: America/New_York}
+indicators:
+  atr: {fn: atr, length: 14, tf: D1}
+  fear: {fn: sentiment, field: fear_greed}
+detect: {long: 'time_is("17:00") and fear >= 25 and fear < 40'}
+claim: {horizon: 28d, direction: with, move_atr: 2.0}
+status: rejected
+results:
+  tested: '2026-10-15'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 594
+  excess_r: -0.094
+  ci: [-0.261, 0.073]
+  p: 0.34783
+  q: null
+  hit: 0.332
+  baseline_hit: 0.352
+  backtest:
+    trades: 1657
+    e_r: 0.004
+    ci: [-0.078, 0.086]
+    pf: 1.01
+    total_r: 6.6
+    cost_atr: 0.033
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.09 R, 90% CI top +0.07 < 0.1; as a trade +0.00R after costs on 1657'
+  report: results/formations/fear_index_mild_fear_control_wide.md

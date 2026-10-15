@@ -2,7 +2,32 @@
 
 The evolver's climb (T-69, docs/EVOLUTION.md §4): from a family's best version, every round tries each tune param one step down and up and each optional filter on or off on **train** (and, T-144, up to 3 invented filters: cuts of the trades' own features, judged at 1.5 standard errors), keeps the steps better than the current best (total and R a trade higher, 80-125% of its trades, the gain >= 1 standard error, >= 60% of the years), combines them, and the round's best is evolution e<k>. **Check** (the last 36 months before the holdout) is read once, after the chain: the pick is the latest evolution at least the base's total and R a trade there, on >= 100 trades. Hints = how far the round's starting trades went (MFE, from the backtest's own record): the why of a change, never its judge.
 
-**Now:** noise test of C-0260 bb_rsi_mean_reversion_h4@v2: path 3 of 100, 1 of 2 at least as good as its gain +2.141R a trade.
+**Now:** C-0262 index_sma200_timing@v1 (10Y +13.1R on 156), stage variants, e1 after 2 round(s); each round's numbers below once it ends.
+
+## index_tom_quarter_end: C-0261 from index_tom_quarter_end@v1 · 2026-10-15 · **refused**
+
+the base on train: 99 trades < 100. Qualified by 10Y +13.5R on 144; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: -; 3 backtests (0 from backfill cells), 0.0 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+
+## bb_rsi_mean_reversion_h4: C-0260 from bb_rsi_mean_reversion_h4@v2 · 2026-10-15 · **noise**
+
+the climb finds as much on shuffled prices: gain +2.141R a trade; 2 of 4 shuffled paths at least as good (best +3.925), p ≥ 0.030 > 0.02. Qualified by 10Y +16.6R on 1319; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 1095 backtests (1 from backfill cells), 0.51 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | +inv_vol_long_max [invented: vol <= 0.894 (long)] | -3.8R (-0.004R/tr, 946, score -0.13) | +40.1R (+0.069R/tr, 582, score 1.67) | 28 (invented: trend_h4 >= 1.279, vol <= 0.894 (long), trend >= 1.325; 174 cuts made) | 3 | losers at +1R first 7%, winners' MFE 0.98R, TP 7%, stops back +1R 21% | yes |
+| 2 | e2 | rsi_period 8→9 | +40.1R (+0.069R/tr, 582, score 1.67) | +45.6R (+0.087R/tr, 524, score 2.01) | 29 (invented: range100 <= 0.835, hour <= 14 (short), trend_h4 >= 1.221 (short); 121 cuts made) | 1 | losers at +1R first 8%, winners' MFE 1.03R, TP 9%, stops back +1R 21% | yes |
+| 3 | e3 | - | +45.6R (+0.087R/tr, 524, score 2.01) | - | 29 (invented: hour <= 13 (short), range100 <= 0.847, range20 >= 0.922 (short); 121 cuts made) | 0 | losers at +1R first 8%, winners' MFE 1.00R, TP 9%, stops back +1R 23% | no |
+| 4 (½ step) | e3 | - | +45.6R (+0.087R/tr, 524, score 2.01) | - | 12 | 0 | losers at +1R first 8%, winners' MFE 1.00R, TP 9%, stops back +1R 23% | no |
+
+Check (base: +20.4R (+0.055R/tr, 373, score 1.07)):
+
+- e1 (+inv_vol_long_max [invented: vol <= 0.894 (long)]): train +40.1R (+0.069R/tr, 582, score 1.67), check +16.9R (+0.074R/tr, 229, score 1.11): 229 trades; check score +1.07→+1.11, total +20.4→+16.9R
+- e2 (+inv_vol_long_max [invented: vol <= 0.894 (long)]; rsi_period 8→9): train +45.6R (+0.087R/tr, 524, score 2.01), check +16.7R (+0.082R/tr, 203, score 1.19): 203 trades; check score +1.07→+1.19, total +20.4→+16.7R ← **the pick**
+
+Noise test (the same climb on shuffled prices): **failed**: gain +2.141 in score; 2 of 4 paths at least as good (their best +3.925), p 0.0297, needs ≤ 0.02 on 100; 804 backtests on noise.
 
 ## chandelier_exit_trend: C-0259 from chandelier_exit_trend@v1 · 2026-10-15 · **too_few**
 

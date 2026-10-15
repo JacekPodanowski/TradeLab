@@ -3,14 +3,13 @@
 Written by the research worker after each evolver step (T-43), from data/evolver/ (docs/EVOLUTION.md). The chains themselves, round by round: results/EVOLUTIONS.md.
 
 - **waits:** no
-- **noise test:** C-0260 bb_rsi_mean_reversion_h4@v2: path 3 of 100, 1 of 2 at least as good as its gain +2.141R a trade
-- **climbing:** C-0260/N003 bb_rsi_mean_reversion_h4@v2, stage features, e0, round 1, since 2026-10-15T04:23, 2 backtests (0 from backfill cells), 2 queued
+- **climbing:** C-0262 index_sma200_timing@v1, stage variants, e1, round 2, since 2026-10-15T04:37, 122 backtests (0 from backfill cells), 38 queued
 
 ## Last search per family
 
 | family | key | at | outcome | hours | backtests | from cells | why |
 |---|---|---|---|---|---|---|---|
-| bb_rsi_mean_reversion_h4 | bb_rsi_mean_reversion_h4@v2 · costs_v3 · climb2 | 2026-10-11T21:45 | nothing | 0.01 | 54 | 2 | no evolution: no step better on train, at full and half steps |
+| bb_rsi_mean_reversion_h4 | bb_rsi_mean_reversion_h4@v2 · costs_v3 · climb4 | 2026-10-15T04:37 | noise | 0.51 | 1095 | 1 | the climb finds as much on shuffled prices: gain +2.141R a trade; 2 of 4 shuffled paths at least as good (best +3.925), p ≥ 0.030 > 0.02 |
 | chandelier_exit_trend | chandelier_exit_trend@v1 · costs_v3 · climb4 | 2026-10-15T04:06 | too_few | 0.05 | 148 | 2 | too few trades to check (each evolution under 100 on check) |
 | crypto_donchian_trend | crypto_donchian_trend@v2 · costs_v3 · climb4 | 2026-10-15T03:35 | refused | 0.00 | 2 | 0 | the base on train: 77 trades < 100 |
 | crypto_ma_momentum_d1 | crypto_ma_momentum_d1@v1 · costs_v3 · climb4 | 2026-10-14T13:46 | refused | 0.00 | 2 | 0 | the base on train: 79 trades < 100 |
@@ -47,7 +46,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 | ichimoku_silver_h1 | ichimoku_silver_h1@v1 · costs_v3 · climb4 | 2026-10-14T14:00 | refused | 0.00 | 1 | 0 | the base on train: 93 trades < 100 |
 | index_orb | index_orb@v2 · costs_v3 · climb4 | 2026-10-14T13:46 | nothing | 0.01 | 49 | 0 | no evolution: no step better on train, at full and half steps |
 | index_sma200_timing | index_sma200_timing@v1 · costs_v3 · climb2 | 2026-10-14T00:57 | nothing | 0.09 | 77 | 0 | no evolution: no step better on train, at full and half steps |
-| index_tom_quarter_end | index_tom_quarter_end@v1 · costs_v3 · climb2 | 2026-10-13T11:39 | refused | 0.00 | 3 | 0 | the base on train: 99 trades < 100 |
+| index_tom_quarter_end | index_tom_quarter_end@v1 · costs_v3 · climb4 | 2026-10-15T04:37 | refused | 0.00 | 3 | 0 | the base on train: 99 trades < 100 |
 | index_trend_hold | index_trend_hold@v1 · costs_v3 · climb2 | 2026-10-12T03:05 | nothing | 0.04 | 101 | 1 | no evolution: no step better on train, at full and half steps |
 | intraday_momentum | intraday_momentum@v1 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T14:05 | refused | 0.13 | 40 | 0 | no finding: best entry_time 15:30→15:00: p 0.0231 > level 0.000113 (LORD++ test 18, 0 earlier discoveries) (18 tried in the family) |
 | keltner_breakout | keltner_breakout@v6 · costs_v3 · climb4 | 2026-10-15T03:35 | nothing | 0.02 | 317 | 0 | no evolution: no step better on train, at full and half steps |
@@ -113,10 +112,6 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 
 ## Last 30 events
 
-- 2026-10-14T13:53 REFUSED crypto_donchian_trend variant=crypto_donchian_trend@v3 search=C-0245: no evolution: no step better on train, at full and half steps
-- 2026-10-14T13:53 SEARCH gold_friday_calendar_long variant=gold_friday_calendar_long@v1 search=C-0246: climb (10Y +29.5R on 507): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
-- 2026-10-14T13:54 REFUSED gold_friday_calendar_long variant=gold_friday_calendar_long@v1 search=C-0246: too few trades to check (each evolution under 100 on check)
-- 2026-10-14T13:54 SEARCH ger40_late_lunch_long variant=ger40_late_lunch_long@v1 search=C-0247: climb (10Y +29.0R on 808): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
 - 2026-10-14T13:56 REFUSED ger40_late_lunch_long variant=ger40_late_lunch_long@v1 search=C-0247: too few trades to check (each evolution under 100 on check)
 - 2026-10-14T13:56 SEARCH gold_friday_reversal variant=gold_friday_reversal@v1 search=C-0248: climb (10Y +27.9R on 510): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
 - 2026-10-14T13:58 REFUSED gold_friday_reversal variant=gold_friday_reversal@v1 search=C-0248: no evolution holds on check: at least the base's score there, on a total above 0
@@ -143,3 +138,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 - 2026-10-15T04:02 SEARCH chandelier_exit_trend variant=chandelier_exit_trend@v1 search=C-0259: climb (10Y +17.5R on 170): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
 - 2026-10-15T04:06 REFUSED chandelier_exit_trend variant=chandelier_exit_trend@v1 search=C-0259: too few trades to check (each evolution under 100 on check)
 - 2026-10-15T04:06 SEARCH bb_rsi_mean_reversion_h4 variant=bb_rsi_mean_reversion_h4@v2 search=C-0260: climb (10Y +16.6R on 1319): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
+- 2026-10-15T04:37 REFUSED bb_rsi_mean_reversion_h4 variant=bb_rsi_mean_reversion_h4@v2 search=C-0260: the climb finds as much on shuffled prices: gain +2.141R a trade; 2 of 4 shuffled paths at least as good (best +3.925), p ≥ 0.030 > 0.02
+- 2026-10-15T04:37 SEARCH index_tom_quarter_end variant=index_tom_quarter_end@v1 search=C-0261: climb (10Y +13.5R on 144): train 2016-04-01..2023-04-01, check ..2026-04-01, 3 tracks
+- 2026-10-15T04:37 REFUSED index_tom_quarter_end variant=index_tom_quarter_end@v1 search=C-0261: the base on train: 99 trades < 100
+- 2026-10-15T04:37 SEARCH index_sma200_timing variant=index_sma200_timing@v1 search=C-0262: climb (10Y +13.1R on 156): train 2016-04-01..2023-04-01, check ..2026-04-01, 3 tracks

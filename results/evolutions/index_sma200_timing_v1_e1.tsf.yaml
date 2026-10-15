@@ -1,0 +1,79 @@
+# Evolution e1 of index_sma200_timing@v1 (C-0262): for reading only, never loaded, backfilled or traded.
+# The chain's version, if any, is in strategies/index_sma200_timing/; results/EVOLUTIONS.md.
+tsf: '1.2'
+meta:
+  id: index_sma200_timing
+  version: 1e1
+  name: Index long/flat on the 200-day SMA (10-month timing)
+  author: webharvester
+  created: 2026-10-15
+  scope: {type: general}
+  description: '[GENERAL] Works on: US500, NAS100, GER40. Faber''s 10-month (200-day) moving-average timing rule:
+    hold long while the close is above its 200-day SMA, be flat (cash) while it is below. The daily SMA is read
+    on H4 bars; enter on the bar that closes back above it, exit on the bar that closes below it. No target and
+    no stop; the exit is the price/SMA cross itself. Revisits the failed line tsmom_12m with new out-of-sample evidence
+    after costs (Concretum 2006-2025). Source: https://concretumgroup.com/does-timing-the-market-with-the-10-month-moving-average-still-work/
+
+    '
+  tags: [trend, timing]
+  lineage:
+    parent: index_sma200_timing@v1
+    origin: evolver
+    created: 2026-10-15T04:38Z
+    changes:
+    - path: evolution.optional_filters.inv_trend_max
+      from: 'off'
+      to: 'on'
+      invented: {feature: trend, op: <=, cut: 3.214, side: null}
+    evidence:
+      chain: C-0262
+      evolution: 1
+      why: 'the climb (T-69): each step better than the one before on train (decide.climb_better: by the swing score
+        since T-120), the pick at least the base''s score with a total above 0 on check (decide.climb_check)'
+      steps: ['+inv_trend_max [invented: trend <= 3.214]']
+      window:
+        train: ['2016-04-01', '2023-04-01']
+        check: ['2023-04-01', '2026-04-01']
+      train:
+        base: {n: 127, total_r: -1.03, r_per_trade: -0.008, score: -0.147}
+        new: {n: 100, total_r: 4.0, r_per_trade: 0.04, score: 0.584}
+      check: {base: null, new: null}
+      invented: ['+inv_trend_max [invented: trend <= 3.214]']
+  source: low-turnover-index-trend-rules-after-costs#1
+market:
+  symbols: [US500, NAS100, GER40]
+  timeframes: [H4]
+  context_timeframes: [D1]
+session:
+  timezone: UTC
+  days: [mon, tue, wed, thu, fri]
+  entry_windows:
+  - ['00:00', '23:59']
+  flatten: {before_weekend: false}
+  max_hold: 250d
+params: {sma_len: 200, sl_atr: 10.0}
+indicators:
+  atr: {fn: atr, length: 14}
+  sma_d: {fn: sma, length: $sma_len, tf: D1}
+  inv_sma50: {fn: sma, source: close, length: 50}
+  inv_atr14: {fn: atr, length: 14}
+open:
+  long:
+    trigger: cross_above(close, sma_d)
+    order: {type: market}
+  one_position: true
+close:
+  stop_loss: {atr: $sl_atr}
+  exit_when: cross_below(close, sma_d)
+evolution:
+  tune:
+    sma_len:
+      role: filter
+      choices: [100, 150, 200, 250]
+    sl_atr: {role: stop, min: 5.0, max: 15.0, step: 2.5}
+  constraints: []
+  optional_filters:
+  - {name: inv_trend_max, when: ((close - inv_sma50) / inv_atr14) <= 3.214}
+risk: {size: default}
+filters:
+- {name: inv_trend_max, when: ((close - inv_sma50) / inv_atr14) <= 3.214}

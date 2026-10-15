@@ -3,7 +3,8 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- nothing
+- formation **fear_index_mild_fear_control**: superseded by fear_index_mild_fear_control_wide (the same claim on more data: rejected); 66 events; excess -0.43 R
+- formation **fear_index_mild_fear_control_wide**: rejected; 594 events; excess -0.09 R; as a trade +0.00R after costs on 1,657
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-15 · **usdjpy_london_open_momentum** · 3Y +0.018R/tr on 776 (not above +0.02: no edge now), 10Y -107.5R (-0.04R/tr) on 2590: none overall
@@ -124,6 +125,8 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - formation: 2026-10-15 · **momentum12_exhaustion** · rejected; 38,249 events; excess +0.01 R; as a trade -0.17R after costs on 42,586
 - formation: 2026-10-15 · **gold_rsi_extreme_ema_reversion** · rejected; 880 events; excess +0.02 R; as a trade -0.06R after costs on 956
 - formation: 2026-10-15 · **four_bar_run_breakout** (+ its inverse) · rejected (its inverse too); 22,988 events; excess -0.04 R
+- formation: 2026-10-15 · **fear_index_mild_fear_control_wide** · rejected; 594 events; excess -0.09 R; as a trade +0.00R after costs on 1,657
+- formation: 2026-10-15 · **fear_index_mild_fear_control** · superseded by fear_index_mild_fear_control_wide (the same claim on more data: rejected); 66 events; excess -0.43 R
 - formation: 2026-10-15 · **crt_sweep_reversal** · rejected; 131,071 events; excess +0.00 R; as a trade -0.17R after costs on 136,912
 - formation: 2026-10-14 · **sr_touch_count_bounce** (+ its inverse) · rejected (its inverse too); 1,806,159 events; excess -0.00 R
 - formation: 2026-10-14 · **sr_level_age_decay** · rejected; 264,519 events; excess +0.01 R; as a trade -0.31R after costs on 344,510
