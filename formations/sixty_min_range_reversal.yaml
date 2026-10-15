@@ -1,0 +1,53 @@
+# Harvested from explore-20261014-2323#4 by the free research agents (2026-10-15); imported untested (T-64).
+formation: '1'
+id: sixty_min_range_reversal
+name: 60-minute range extreme reversal
+kind: reversal
+source:
+  type: practitioner
+  ref: Quantheus, EURUSD_45Hypotheses_Research (H10 60-Minute Move Reversal)
+  link: https://github.com/Quantheus/EURUSD_45Hypotheses_Research
+  summary: 'After price moves far enough in 60 minutes to sit at the top of its 12-bar range, a reversal candle closing the
+    other way is claimed to mark a mean-reversion move.
+
+    '
+  harvest: explore-20261014-2323#4
+description: 'On M5 (12 bars = 60 min): the previous bar closed within 0.15 ATR of the 12-bar high and the current bar closes
+  down (short), or the previous bar closed within 0.15 ATR of the 12-bar low and the current bar closes up (long). The 12-bar
+  high-low range must be at least 1 ATR. The source also required an EMA200 retest within 20 bars; this formation measures
+  only the reversal claim itself.
+
+  '
+market:
+  symbols:
+  - EURUSD
+  - XAUUSD
+  - GBPUSD
+  timeframes:
+  - M5
+session:
+  timezone: UTC
+  windows:
+  - - 00:00
+    - '23:59'
+params:
+  range_atr: 1.0
+  tol_atr: 0.15
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  hh:
+    fn: highest
+    length: 12
+  ll:
+    fn: lowest
+    length: 12
+detect:
+  long: hh[1] - ll[1] >= $range_atr * atr and close[1] <= ll[1] + $tol_atr * atr and close > open
+  short: hh[1] - ll[1] >= $range_atr * atr and close[1] >= hh[1] - $tol_atr * atr and close < open
+claim:
+  horizon_bars: 12
+  direction: with
+  move_atr: 1.0
+status: untested

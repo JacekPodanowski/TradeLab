@@ -69,6 +69,7 @@ families:
   stoch_daily_breakout_xauusd_h1: {enabled: false}   # harvested mql5-codebase-gold-index-h1-h4-scan#2 2026-10-14
   nas100_macd_us_session: {enabled: false}   # harvested mql5-codebase-gold-index-h1-h4-scan#3 2026-10-14
   envelope_reversion_index: {enabled: false}   # harvested explore-20261014-0220#3 2026-10-14
+  m15_exhaustion_reversal: {enabled: false}   # harvested explore-20261014-2323#2 2026-10-15
 
 # Example of later entries written by the Manager:
 #  london_breakout: {enabled: true, pin: [v3], prune: [v2, v5], note: "v3 best E after costs"}

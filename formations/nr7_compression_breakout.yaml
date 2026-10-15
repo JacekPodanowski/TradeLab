@@ -1,0 +1,46 @@
+# Harvested from explore-20261014-2323#3 by the free research agents (2026-10-15); imported untested (T-64).
+formation: '1'
+id: nr7_compression_breakout
+name: NR7 narrow-range compression breakout
+kind: breakout
+source:
+  type: book
+  ref: Toby Crabel, Day Trading with Short Term Price Patterns and Opening Range Breakout (NR7); mql5 NR7 Opening Range Breakout
+    EA write-up
+  link: https://www.mql5.com/en/blogs/post/772126
+  summary: 'An NR7 bar (its high-low range is the narrowest of the last seven) marks compression; a close beyond its high
+    or low is claimed to start a directional expansion.
+
+    '
+  harvest: explore-20261014-2323#3
+description: 'The previous bar''s high-low range is smaller than each of the six bars before it (NR7). The current bar closes
+  above that bar''s high (long) or below its low (short). Crabel''s and the vendor''s claim is that the compression resolves
+  with follow-through in the breakout direction. Reported on M30 intraday up to Daily; here H1/H4.
+
+  '
+market:
+  symbols:
+  - XAUUSD
+  - NAS100
+  - XTIUSD
+  - EURUSD
+  timeframes:
+  - H1
+  - H4
+params: {}
+indicators:
+  atr:
+    fn: atr
+    length: 14
+detect:
+  long: (high[1]-low[1]) < (high[2]-low[2]) and (high[1]-low[1]) < (high[3]-low[3]) and (high[1]-low[1]) < (high[4]-low[4])
+    and (high[1]-low[1]) < (high[5]-low[5]) and (high[1]-low[1]) < (high[6]-low[6]) and (high[1]-low[1]) < (high[7]-low[7])
+    and close > high[1]
+  short: (high[1]-low[1]) < (high[2]-low[2]) and (high[1]-low[1]) < (high[3]-low[3]) and (high[1]-low[1]) < (high[4]-low[4])
+    and (high[1]-low[1]) < (high[5]-low[5]) and (high[1]-low[1]) < (high[6]-low[6]) and (high[1]-low[1]) < (high[7]-low[7])
+    and close < low[1]
+claim:
+  horizon_bars: 10
+  direction: with
+  move_atr: 1.0
+status: untested

@@ -1,11 +1,12 @@
-# SINCE · 2026-10-14
+# SINCE · 2026-10-15
 
 What the Lab produced since the Manager's and the Inventor's last run, then the decisions left for each. Read this first, open a report only for a line that needs it (MANAGER.md 0, INVENTOR.md 0). Written by lab-sync; numbers are the analyzer's.
 
 Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only (at the measured speed).
 
 ## Manager: since its last run (2026-10-14 23:17, 3ef70ff)
-- nothing new: backfill, formation verdicts, job answers, evolver searches, imports, archived, version switches, strategies from formations
+- drafts from the free agents → research/intake.jsonl: 3 imported
+- nothing new: backfill, formation verdicts, job answers, evolver searches, archived, version switches, strategies from formations
 
 Decisions left for the Manager:
 - survivors to check: bb_rsi_mean_reversion_h4@v1 (both tests answered); bb_rsi_mean_reversion_h4@v2 (both tests answered); envelope_reversion_index@v1 (both tests answered) … (48 in all) → results/BACKFILL.md, results/jobs/
@@ -23,12 +24,14 @@ Decisions left for the Manager:
 - evolver: 19 search(es) → results/EVOLVER.md: 17 kept, 2 refused, 0 error(s)
   - crypto_donchian_trend: nothing (no evolution: no step better on train, at full and half steps)
   - ger40_four_ema_long: nothing (no evolution: no step better on train, at full and half steps)
+- drafts from the free agents → research/intake.jsonl: 3 imported
 - version switches and improvements → control/portfolio.yaml, knowledge/worked.md: 1
   - supertrend_ema200_trend: pin ['v9'], prune ['v1', 'v2', 'v3', 'v4', 'v5', 'v6', 'v7'] (was ['v7'], ['v1', 'v2', 'v3', 'v4', 'v5', 
-- nothing new: formation verdicts, imports, archived, strategies from formations
+- nothing new: formation verdicts, archived, strategies from formations
 
 Decisions left for the Inventor:
 - with the Inventor (7 days): apex_180d_breakout, btc_asian_sweep_reclaim, concretum_donchian_trend, ema200_adx_gold_cross, fx_ema_cross_daily_trend …
 - formations inconclusive on all 10 years: fear_index_extreme_fear_rebound_wide, trend_crash_rebound_wide, disc_audusd_h1_252699_down06, disc_audusd_h4_252699_down01, disc_ger40_h1_252699_down06 …
 
-## Inbox: nothing waiting
+## Inbox: 1 file(s) waiting → research/inbox/free/<name>.md
+- explore-20261014-2323: testable 3 (1 strategy, 2 formation), files imported 3

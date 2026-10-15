@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** running `explore-20261014-2323` since 2026-10-14T23:24:14Z
+**Agent:** idle
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -17,7 +17,7 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `explore-20261014-0621` | failed (2 tries): give it a new id to run it again |
 | `explore-20261014-0822` | failed (2 tries): give it a new id to run it again |
 | `explore-20261014-1023` | failed (2 tries): give it a new id to run it again |
-| `explore-20261014-2323` | running |
+| `explore-20261014-2323` | result in research/inbox/free/explore-20261014-2323.md (2026-10-15) · 3 searches of about 15 |
 
 ## Imports
 
@@ -25,6 +25,9 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-10-15 | `formations/sixty_min_range_reversal.yaml` | explore-20261014-2323#4 | testing |
+| 2026-10-15 | `formations/nr7_compression_breakout.yaml` | explore-20261014-2323#3 | testing |
+| 2026-10-15 | `strategies/m15_exhaustion_reversal/v1.tsf.yaml` | explore-20261014-2323#2 | testing |
 | 2026-10-14 | `gold_comex_open_decline` |  | archived: rejected; 2,580 events; excess +0.02 R; as a trade -0.20R after costs on 4,293 |
 | 2026-10-14 | `beanbag_xauusd_m5_trend` | explore-20261014-0258#2 | archived: 3Y -0.19R/tr ±0.04 on 1549: loses now, the interval is below 0 |
 | 2026-10-14 | `strategies/usdjpy_dom7_short/v1.tsf.yaml` | explore-20261014-0239#1 | archived |
@@ -42,6 +45,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-14 | `daily_abnormal_return_reversal` |  | archived: rejected; 962 events; excess +0.00 R; as a trade -0.12R after costs on 956 |
 | 2026-10-14 | `strategies/nas100_macd_us_session/v1.tsf.yaml` | mql5-codebase-gold-index-h1-h4-scan#3 | testing |
 | 2026-10-14 | `strategies/stoch_daily_breakout_xauusd_h1/v1.tsf.yaml` | mql5-codebase-gold-index-h1-h4-scan#2 | testing |
-| 2026-10-14 | `strategies/gold_h4_donchian_2r/v1.tsf.yaml` | mql5-codebase-gold-index-h1-h4-scan#1 | testing |
-| 2026-10-14 | `dax_h4_trend_ma200_macd` | prorealcode-index-fx-h1-strategy-scan#1 | archived: 3Y -0.020R/tr on 658 (not above +0.02: no edge now), 10Y -85.2R (-0.04R/tr) on 2 |
-| 2026-10-14 | `index_golden_cross` | low-turnover-index-trend-rules-after-costs#2 | invalid: dry run: never fires: true on 0 of 1546 US500 H4 bars in the last year (a condit |
