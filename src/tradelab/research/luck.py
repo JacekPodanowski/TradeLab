@@ -15,8 +15,9 @@ model; the periods end where the 6-month holdout begins):
                          are near copies; the low end)
               every try  N = every version ever backfilled in the period, archive included, + every evolver trial
                          in the evidence ledger + every research-job variant (research/jobs.py; the high end)
-    rc    White's Reality Check (White 2000), studentised as Hansen's SPA (2005), with Romano & Wolf's stepdown
-          (2005) for a p-value per version: every backfilled version's daily R over the period (zero on a day
+    rc    White's Reality Check (White 2000), studentised and recentred as Hansen's SPA (2005: a clearly losing
+          try keeps its loss, so the many losers don't raise the bar), with Romano & Wolf's stepdown (2005) for a
+          p-value per version (Hsu, Hsu & Kuan 2010): every backfilled version's daily R over the period (zero on a day
           without a closed trade), one stationary bootstrap (Politis & Romano 1994, mean block √days) shared by all,
           each draw recentred so no version has skill; t = √days · mean / sd. `library p` = the version's adjusted
           p among every version (the search's correlation is in the bootstrap: no trial count to get wrong);
@@ -49,7 +50,7 @@ PERIODS = ("5Y", "10Y")
 P_MAX = 0.05                     # the library p a version must reach
 DRAWS = 1000                     # bootstrap draws
 CSV = Path("results") / "data" / "luck.csv"
-LUCK_V = 1                       # bump when the method changes: the file is redone the same day
+LUCK_V = 2                       # bump when the method changes: the file is redone the same day
 COLS = ("version", "period", "n", "sr", "n_families", "dsr_families", "n_tries", "dsr_tries", "library_p",
         "library_k", "family_p", "family_k", "verdict", "at")
 
@@ -113,10 +114,11 @@ def stationary_index(rng, t: int, block: float):
 
 def stepdown(x, draws: int = DRAWS, block: float | None = None, seed: int = 0):
     """x: (days × k) daily R. One-sided H0 for each column: mean ≤ 0. Returns (t, p): each column's studentised
-    statistic √days · mean / sd and its Romano-Wolf stepdown p (the Reality Check's p for the best column; a column
-    with no swing: t 0, p 1). The bootstrap is recentred (each draw's mean minus the sample mean), so it holds the
-    null for every column at once, and studentised by each column's own sd (Hansen): a noisy column can't swamp
-    the max."""
+    statistic √days · mean / sd and its stepdown p (the Reality Check's p for the best column; a column with no
+    swing: t 0, p 1). Each draw is recentred (its mean minus the sample mean) so it holds the null, studentised by
+    each column's own sd so a noisy column can't swamp the max, and a clearly losing column (t ≤ -√(2 log log
+    days)) keeps its own negative mean, so a library full of cost-dragged losers doesn't raise the bar (Hansen's
+    consistent SPA, 2005); with Romano & Wolf's stepdown this is Hsu, Hsu & Kuan's stepwise SPA (2010)."""
     import numpy as np
     x = np.asarray(x, dtype=float)
     t_days, k = x.shape
@@ -126,13 +128,14 @@ def stepdown(x, draws: int = DRAWS, block: float | None = None, seed: int = 0):
     live = sd > 0
     scale = np.where(live, math.sqrt(t_days) / np.where(live, sd, 1.0), 0.0)
     stat = mean * scale
+    keep = np.where(stat <= -math.sqrt(2 * math.log(max(math.log(t_days), 1.0 + 1e-9))), mean, 0.0)
     rng = np.random.default_rng(seed)
     block = block or math.sqrt(t_days)
     order = np.argsort(-stat, kind="stable")                    # best first
     hits = np.zeros(k)
     for _ in range(draws):
         idx = stationary_index(rng, t_days, block)
-        bs = (x[idx].mean(axis=0) - mean) * scale
+        bs = (x[idx].mean(axis=0) - mean + keep) * scale
         tail = np.maximum.accumulate(bs[order][::-1])[::-1]     # max over the columns not yet rejected
         hits += tail >= stat[order] - 1e-12
     p_sorted = np.maximum.accumulate((1 + hits) / (draws + 1))  # stepdown: never below a better column's p

@@ -137,3 +137,13 @@ def test_a_day_with_nothing_to_measure_is_still_done_once(tmp_path):
     assert L.write(tmp_path, tmp_path / "data", NOW, draws=10)
     assert not L.write(tmp_path, tmp_path / "data", NOW + timedelta(hours=1), draws=10)
     assert L.load(tmp_path) == {}
+
+
+def test_clearly_losing_tries_do_not_raise_the_bar():
+    rng = np.random.default_rng(5)
+    good = rng.normal(0.05, 1, (1500, 1))                      # t about 2.7: the max of 200 noise tries
+    losers = rng.normal(-0.3, 1, (1500, 200))                   # cost-dragged: far below 0
+    _, p_alone = L.stepdown(good, draws=300)
+    _, p_lib = L.stepdown(np.hstack([good, losers]), draws=300)
+    assert p_alone[0] < 0.05 and p_lib[0] <= p_alone[0] + 0.02  # 200 sure losers cost the real edge nothing
+    assert p_lib[1:].min() == 1.0 or p_lib[1:].min() > 0.5
