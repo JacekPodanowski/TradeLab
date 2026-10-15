@@ -3,8 +3,8 @@
 Written by the research worker after each evolver step (T-43), from data/evolver/ (docs/EVOLUTION.md). The chains themselves, round by round: results/EVOLUTIONS.md.
 
 - **waits:** no
-- **noise test:** C-0254 w52wh_long@v1: path 22 of 100, 0 of 21 at least as good as its gain +1.416R a trade
-- **climbing:** C-0254/N022 w52wh_long@v1, stage features, e0, round 1, since 2026-10-15T01:45, 3 backtests (0 from backfill cells), 3 queued
+- **noise test:** C-0254 w52wh_long@v1: path 25 of 100, 0 of 24 at least as good as its gain +1.416R a trade
+- **climbing:** C-0254/N025 w52wh_long@v1, stage variants, e0, round 2, since 2026-10-15T01:58, 79 backtests (0 from backfill cells), 18 queued
 
 ## Last search per family
 

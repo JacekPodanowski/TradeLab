@@ -1,0 +1,60 @@
+# Harvested from explore-20261015-0143#1 by the free research agents (2026-10-15); imported untested (T-64).
+formation: '1'
+id: four_bar_run_breakout
+name: Four-bar run continuation
+kind: continuation
+source:
+  type: practitioner
+  ref: Shivkeerth Laj, Sritej Koduri, Muhammad Babar Khan - XAUUSD Backtesting (rules from an Instagram clip)
+  link: https://github.com/Shivkeerth-Laj/XAUUSD-Backtesting
+  summary: 'Practitioner claim: after four consecutive bars closing in the same direction, price breaks the fourth (most recent)
+    run bar''s extreme and continues. The source trades it with the stop at the run bar''s opposite extreme and a target of
+    2x that bar''s range.
+
+    '
+  harvest: explore-20261015-0143#1
+description: 'Four consecutive bars each close above their open (bull run) or below it (bear run). The formation completes
+  on the first bar whose close crosses beyond the most recent run bar''s extreme: close above high[1] after a bull run, or
+  close below low[1] after a bear run.
+
+  '
+market:
+  symbols:
+  - XAUUSD
+  - NAS100
+  - US500
+  timeframes:
+  - M5
+  - M15
+session:
+  timezone: UTC
+  windows:
+  - - 00:00
+    - '23:59'
+params: {}
+indicators:
+  atr:
+    fn: atr
+    length: 14
+detect:
+  long: close[4] > open[4] and close[3] > open[3] and close[2] > open[2] and close[1] > open[1] and cross_above(close, high[1])
+  short: close[4] < open[4] and close[3] < open[3] and close[2] < open[2] and close[1] < open[1] and cross_below(close, low[1])
+claim:
+  horizon_bars: 20
+  direction: with
+  move_atr: 1.0
+status: rejected
+results:
+  tested: '2026-10-15'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 22988
+  excess_r: -0.039
+  ci: [-0.051, -0.027]
+  p: 0.0
+  q: 0.0
+  hit: 0.475
+  baseline_hit: 0.493
+  why: 'moves the other way: excess -0.04 R (q 0.000); the inverse four_bar_run_breakout_inverse: rejected'
+  report: results/formations/four_bar_run_breakout.md
+  inverse: {id: four_bar_run_breakout_inverse, status: rejected, file: formations/four_bar_run_breakout_inverse.yaml}

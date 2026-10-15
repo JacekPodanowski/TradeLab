@@ -10,18 +10,22 @@ Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only 
   - keltner_d1_trend@v1 (new): 3Y +0.29R/tr ±0.25 on 131 · 5Y +0.28R/tr ±0.20 on 197 · 10Y +0.12R/tr ±0.13 on 377
   - m15_exhaustion_reversal@v1 (new): 3Y -0.01R/tr ±0.62 on 7 · 5Y -0.14R/tr ±0.52 on 10 · 10Y +0.13R/tr ±0.37 on 17
   - … 3 more
+- formation verdicts: 2 new or moved → results/formations/INDEX.md:
+  - four_bar_run_breakout: rejected (moves the other way: excess -0.04 R (q 0.000); the inverse four_bar_run_breakout_inverse: )
+  - four_bar_run_breakout_inverse: rejected (edge +0.04 R (q 0.000) doesn't pay: -0.31R after costs; with a 1.83-ATR stop -0.22R)
 - job answers: 10 new → results/jobs/<name>.md: auto-placebo-keltner_d1_trend-v1, auto-placebo-supertrend_ema200_trend-v10, auto-stress-keltner_d1_trend-v1 …
-- drafts from the free agents → research/intake.jsonl: 9 archived, 11 imported
+- drafts from the free agents → research/intake.jsonl: 9 archived, 12 imported
 - archived: 9 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-15 · **crt_sweep_entry** · 3Y -0.16R/tr ±0.01 on 28913: loses now, the interval is below 0
   - 2026-10-15 · **hidden_rsi_divergence_cont** · 3Y -0.032R/tr on 2239 (not above +0.02: no edge now), 10Y -466.3R (-0.06R/tr) on 7
   - … 7 more
-- nothing new: formation verdicts, evolver searches, version switches, strategies from formations
+- nothing new: evolver searches, version switches, strategies from formations
 
 Decisions left for the Manager:
 - survivors to check: bb_rsi_mean_reversion_h4@v1 (both tests answered); bb_rsi_mean_reversion_h4@v2 (both tests answered); envelope_reversion_index@v1 (both tests answered) … (50 in all) → results/BACKFILL.md, results/jobs/
 - harvested drafts that survived (review against the item's Rules, MANAGER.md task 4): xauusd_h4_donchian, xauusd_h4_breakout_ema, golden_master, bb_rsi_mean_reversion_h4, ger40_h1_dual_ma_long_trend …
 - 'looks broken' items: 6 → results/ARCHIVE.md: strategy apex_180d_breakout: v1: 31 trades over 10Y (under 100): untes; strategy concretum_donchian_trend: v1: 41 trades over 10Y (under 100):; strategy m15_exhaustion_reversal: v1: 17 trades over 10Y (under 100):  …
+- archive rule lists 0 strategy family(ies), 1 formation(s) → `tradelab archive suggest`
 - with the Inventor (7 days): apex_180d_breakout, btc_asian_sweep_reclaim, concretum_donchian_trend, ema200_adx_gold_cross, fx_ema_cross_daily_trend …
 - formations inconclusive on all 10 years: fear_index_extreme_fear_rebound_wide, trend_crash_rebound_wide, disc_audusd_h1_252699_down06, disc_audusd_h4_252699_down01, disc_ger40_h1_252699_down06 …
 
@@ -31,21 +35,25 @@ Decisions left for the Manager:
   - keltner_d1_trend@v1 (new): 3Y +0.29R/tr ±0.25 on 131 · 5Y +0.28R/tr ±0.20 on 197 · 10Y +0.12R/tr ±0.13 on 377
   - m15_exhaustion_reversal@v1 (new): 3Y -0.01R/tr ±0.62 on 7 · 5Y -0.14R/tr ±0.52 on 10 · 10Y +0.13R/tr ±0.37 on 17
   - … 3 more
+- formation verdicts: 2 new or moved → results/formations/INDEX.md:
+  - four_bar_run_breakout: rejected (moves the other way: excess -0.04 R (q 0.000); the inverse four_bar_run_breakout_inverse: )
+  - four_bar_run_breakout_inverse: rejected (edge +0.04 R (q 0.000) doesn't pay: -0.31R after costs; with a 1.83-ATR stop -0.22R)
 - job answers: 10 new → results/jobs/<name>.md: auto-placebo-keltner_d1_trend-v1, auto-placebo-supertrend_ema200_trend-v10, auto-stress-keltner_d1_trend-v1 …
-- drafts from the free agents → research/intake.jsonl: 9 archived, 8 imported
+- drafts from the free agents → research/intake.jsonl: 9 archived, 9 imported
 - archived: 9 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-15 · **crt_sweep_entry** · 3Y -0.16R/tr ±0.01 on 28913: loses now, the interval is below 0
   - 2026-10-15 · **hidden_rsi_divergence_cont** · 3Y -0.032R/tr on 2239 (not above +0.02: no edge now), 10Y -466.3R (-0.06R/tr) on 7
   - … 7 more
-- nothing new: formation verdicts, evolver searches, version switches, strategies from formations
+- nothing new: evolver searches, version switches, strategies from formations
 
 Decisions left for the Inventor:
 - with the Inventor (7 days): apex_180d_breakout, btc_asian_sweep_reclaim, concretum_donchian_trend, ema200_adx_gold_cross, fx_ema_cross_daily_trend …
 - formations inconclusive on all 10 years: fear_index_extreme_fear_rebound_wide, trend_crash_rebound_wide, disc_audusd_h1_252699_down06, disc_audusd_h4_252699_down01, disc_ger40_h1_252699_down06 …
 
-## Inbox: 5 file(s) waiting → research/inbox/free/<name>.md
+## Inbox: 6 file(s) waiting → research/inbox/free/<name>.md
 - explore-20261014-2323: testable 3 (1 strategy, 2 formation), files imported 3
 - explore-20261015-0017: testable 4 (1 strategy, 3 formation), files imported 4
 - explore-20261015-0047: testable 3 (2 strategy, 1 rule), files imported 2
 - explore-20261015-0106: testable 1 (1 strategy), files imported 1
 - explore-20261015-0123: testable 1 (1 strategy), files imported 1
+- explore-20261015-0143: testable 1 (1 formation), files imported 1
