@@ -1,0 +1,49 @@
+# Harvested from explore-20261015-0250#1 by the free research agents (2026-10-15); imported untested (T-64).
+formation: '1'
+id: overnight_first_half_reversal
+name: Overnight-gap reversal into the first half-hour (US indices)
+kind: reversal
+source:
+  type: paper
+  ref: Iwanaga & Sakemoto (2026), North American Journal of Economics and Finance 86, art. 102707; Bloomfield, O'Hara & Saar
+    (2017), Int. Rev. Econ. & Finance, S1059056016301563
+  link: https://www.sciencedirect.com/science/article/abs/pii/S1062940826001294
+  summary: 'A high overnight return negatively predicts the first half-hour return for U.S. market indices (SPY): an intraday
+    time-series reversal, explicitly distinct from intraday momentum. Strengthens in high-volatility regimes, weakened after
+    the 2010s. Not observed on non-US index ETFs. Bloomfield et al. (2017) report the same negative overnight->first-half-hour
+    relation in and out of sample (1999-2014, US ETFs and E-mini futures).
+
+    '
+  harvest: explore-20261015-0250#1
+description: 'At the U.S. cash open, take the opposite side of the overnight move. If the day''s open is below the previous
+  day''s close (overnight down), expect the first half-hour to rise; if it opened above the previous close, expect the first
+  half-hour to fall. Detected on the first bar of the cash session; horizon is the first half-hour (~6 M5 bars).
+
+  '
+market:
+  symbols:
+  - US500
+  - NAS100
+  timeframes:
+  - M5
+session:
+  timezone: America/New_York
+  windows:
+  - - 09:30
+    - 09:35
+params:
+  min_gap_atr: 0.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  prev_day:
+    fn: prev_day
+detect:
+  long: open < prev_day.close - $min_gap_atr * atr
+  short: open > prev_day.close + $min_gap_atr * atr
+claim:
+  horizon_bars: 6
+  direction: with
+  move_atr: 1.0
+status: untested

@@ -541,6 +541,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 ## Looks broken, not failed (never archived: a fix, or the Inventor)
 - strategy **apex_180d_breakout**: v1: 31 trades over 10Y (under 100): untestable, the rules are too narrow
 - strategy **concretum_donchian_trend**: v1: 41 trades over 10Y (under 100): untestable, the rules are too narrow
+- strategy **index_event_day_ftse_uk100**: v1: 80 trades over 10Y (under 100): untestable, the rules are too narrow
 - strategy **liquidity_sweep_mtf_xauusd**: v1: 35 trades over 10Y (under 100): untestable, the rules are too narrow
 - strategy **m15_exhaustion_reversal**: v1: 17 trades over 10Y (under 100): untestable, the rules are too narrow
 - strategy **xagusd_h1_ema_cross**: v1: 16 trades over 10Y (under 100): untestable, the rules are too narrow
@@ -565,6 +566,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - **ichimoku_dax_kumo**: 3Y +0.040R/tr on 124 works now, but 10Y -17.5R (-0.04R/tr) on 470: a new regime, or luck? (with the Inventor since 2026-10-13)
 - **ichimoku_kijun_cross**: 3Y +0.038R/tr on 405 works now, but 10Y -8.0R (-0.01R/tr) on 1374: a new regime, or luck? (with the Inventor since 2026-10-09)
 - **ichimoku_tk_cloud**: 3Y +0.159R/tr on 1451 works now, but 10Y -97.3R (-0.02R/tr) on 4506: a new regime, or luck? (with the Inventor since 2026-10-13)
+- **index_event_day_ftse_uk100**: 10Y done with 80 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-15)
 - **index_trend_hold**: 3Y +0.043R/tr on 362 works now, but 10Y -32.6R (-0.03R/tr) on 1215: a new regime, or luck? (with the Inventor since 2026-10-12)
 - **keltner_first_pullback**: 3Y +0.020R/tr on 415 works now, but 10Y -82.0R (-0.06R/tr) on 1281: a new regime, or luck? (with the Inventor since 2026-10-15)
 - **liquidity_sweep_mtf_xauusd**: 10Y done with 35 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-15)

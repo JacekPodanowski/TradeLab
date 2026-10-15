@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** idle
+**Agent:** running `news-20261015` since 2026-10-15T03:03:35Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -13,11 +13,11 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `quantconnect-d1-trend-and-carry-rules-after-costs` | failed (2 tries): give it a new id to run it again |
 | `crypto-btc-eth-h4-d1-published-trend-rules` | failed (2 tries): give it a new id to run it again |
 | `why-intraday-index-edges-vanish-after-costs` | failed (2 tries): give it a new id to run it again |
-| `explore-20261015-0106` | result in research/inbox/free/explore-20261015-0106.md (2026-10-15) · 15 searches of about 15 |
 | `explore-20261015-0123` | result in research/inbox/free/explore-20261015-0123.md (2026-10-15) · 37 searches of about 15 |
 | `explore-20261015-0143` | result in research/inbox/free/explore-20261015-0143.md (2026-10-15) · 18 searches of about 15 |
 | `explore-20261015-0201` | result in research/inbox/free/explore-20261015-0201.md (2026-10-15) · 3 searches of about 15 |
 | `explore-20261015-0230` | result in research/inbox/free/explore-20261015-0230.md (2026-10-15) · 14 searches of about 15 |
+| `explore-20261015-0250` | result in research/inbox/free/explore-20261015-0250.md (2026-10-15) · 63 searches of about 15 |
 
 ## Imports
 
@@ -25,6 +25,7 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-10-15 | `formations/overnight_first_half_reversal.yaml` | explore-20261015-0250#1 | testing |
 | 2026-10-15 | `strategies/index_event_day_ftse_uk100/v1.tsf.yaml` | explore-20261015-0230#1 | testing |
 | 2026-10-15 | `gold_rsi_extreme_ema_reversion` |  | archived: rejected; 880 events; excess +0.02 R; as a trade -0.06R after costs on 956 |
 | 2026-10-15 | `session_vwap_stretch_fade` |  | archived: rejected; 5,041 events; excess -0.01 R; as a trade -0.18R after costs on 9,310 |
@@ -44,4 +45,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-14 | `gold_comex_open_decline` |  | archived: rejected; 2,580 events; excess +0.02 R; as a trade -0.20R after costs on 4,293 |
 | 2026-10-14 | `beanbag_xauusd_m5_trend` | explore-20261014-0258#2 | archived: 3Y -0.19R/tr ±0.04 on 1549: loses now, the interval is below 0 |
 | 2026-10-14 | `strategies/usdjpy_dom7_short/v1.tsf.yaml` | explore-20261014-0239#1 | archived |
-| 2026-10-14 | `strategies/eurusd_dom16_long/v1.tsf.yaml` | explore-20261014-0239#1 | archived |

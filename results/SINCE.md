@@ -14,7 +14,7 @@ Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only 
   - gold_rsi_extreme_ema_reversion: rejected (no edge: excess +0.02 R, 90% CI top +0.06 < 0.1; as a trade -0.06R after costs on 956)
   - session_vwap_stretch_fade: rejected (no edge: excess -0.01 R, 90% CI top +0.01 < 0.1; as a trade -0.18R after costs on 9310)
 - job answers: 10 new → results/jobs/<name>.md: auto-placebo-keltner_d1_trend-v1, auto-placebo-supertrend_ema200_trend-v10, auto-stress-keltner_d1_trend-v1 …
-- drafts from the free agents → research/intake.jsonl: 12 archived, 16 imported
+- drafts from the free agents → research/intake.jsonl: 12 archived, 17 imported
 - archived: 12 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-15 · **crt_sweep_entry** · 3Y -0.16R/tr ±0.01 on 28913: loses now, the interval is below 0
   - 2026-10-15 · **hidden_rsi_divergence_cont** · 3Y -0.032R/tr on 2239 (not above +0.02: no edge now), 10Y -466.3R (-0.06R/tr) on 7
@@ -24,7 +24,7 @@ Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only 
 Decisions left for the Manager:
 - survivors to check: bb_rsi_mean_reversion_h4@v1 (both tests answered); bb_rsi_mean_reversion_h4@v2 (both tests answered); envelope_reversion_index@v1 (both tests answered) … (50 in all) → results/BACKFILL.md, results/jobs/
 - harvested drafts that survived (review against the item's Rules, MANAGER.md task 4): xauusd_h4_donchian, xauusd_h4_breakout_ema, golden_master, bb_rsi_mean_reversion_h4, ger40_h1_dual_ma_long_trend …
-- 'looks broken' items: 7 → results/ARCHIVE.md: strategy apex_180d_breakout: v1: 31 trades over 10Y (under 100): untes; strategy concretum_donchian_trend: v1: 41 trades over 10Y (under 100):; strategy liquidity_sweep_mtf_xauusd: v1: 35 trades over 10Y (under 100 …
+- 'looks broken' items: 8 → results/ARCHIVE.md: strategy apex_180d_breakout: v1: 31 trades over 10Y (under 100): untes; strategy concretum_donchian_trend: v1: 41 trades over 10Y (under 100):; strategy index_event_day_ftse_uk100: v1: 80 trades over 10Y (under 100 …
 - with the Inventor (7 days): apex_180d_breakout, btc_asian_sweep_reclaim, concretum_donchian_trend, ema200_adx_gold_cross, fx_ema_cross_daily_trend …
 - formations inconclusive on all 10 years: fear_index_extreme_fear_rebound_wide, trend_crash_rebound_wide, disc_audusd_h1_252699_down06, disc_audusd_h4_252699_down01, disc_ger40_h1_252699_down06 …
 
@@ -38,7 +38,7 @@ Decisions left for the Manager:
   - gold_rsi_extreme_ema_reversion: rejected (no edge: excess +0.02 R, 90% CI top +0.06 < 0.1; as a trade -0.06R after costs on 956)
   - session_vwap_stretch_fade: rejected (no edge: excess -0.01 R, 90% CI top +0.01 < 0.1; as a trade -0.18R after costs on 9310)
 - job answers: 10 new → results/jobs/<name>.md: auto-placebo-keltner_d1_trend-v1, auto-placebo-supertrend_ema200_trend-v10, auto-stress-keltner_d1_trend-v1 …
-- drafts from the free agents → research/intake.jsonl: 12 archived, 13 imported
+- drafts from the free agents → research/intake.jsonl: 12 archived, 14 imported
 - archived: 12 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-15 · **crt_sweep_entry** · 3Y -0.16R/tr ±0.01 on 28913: loses now, the interval is below 0
   - 2026-10-15 · **hidden_rsi_divergence_cont** · 3Y -0.032R/tr on 2239 (not above +0.02: no edge now), 10Y -466.3R (-0.06R/tr) on 7
@@ -49,7 +49,7 @@ Decisions left for the Inventor:
 - with the Inventor (7 days): apex_180d_breakout, btc_asian_sweep_reclaim, concretum_donchian_trend, ema200_adx_gold_cross, fx_ema_cross_daily_trend …
 - formations inconclusive on all 10 years: fear_index_extreme_fear_rebound_wide, trend_crash_rebound_wide, disc_audusd_h1_252699_down06, disc_audusd_h4_252699_down01, disc_ger40_h1_252699_down06 …
 
-## Inbox: 8 file(s) waiting → research/inbox/free/<name>.md
+## Inbox: 9 file(s) waiting → research/inbox/free/<name>.md
 - explore-20261014-2323: testable 3 (1 strategy, 2 formation), files imported 3
 - explore-20261015-0017: testable 4 (1 strategy, 3 formation), files imported 4
 - explore-20261015-0047: testable 3 (2 strategy, 1 rule), files imported 2
@@ -58,3 +58,4 @@ Decisions left for the Inventor:
 - explore-20261015-0143: testable 1 (1 formation), files imported 1
 - explore-20261015-0201: testable 3 (1 strategy, 2 formation), files imported 3
 - explore-20261015-0230: testable 3 (1 strategy, 2 rule), files imported 1
+- explore-20261015-0250: testable 2 (1 formation, 1 rule), files imported 1
