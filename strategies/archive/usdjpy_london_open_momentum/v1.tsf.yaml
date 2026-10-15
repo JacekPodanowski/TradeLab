@@ -1,0 +1,90 @@
+# Harvested from explore-20261015-0123#1 by the free research agents (2026-10-15); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: usdjpy_london_open_momentum
+  version: 1
+  name: USDJPY London-open 30-minute momentum
+  author: webharvester
+  created: '2026-10-15'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: USDJPY (source also tests EURUSD, GBPUSD, AUDJPY, GBPJPY). Intraday momentum on the London
+    open: take the sign of the price change over the first 30 minutes after the 08:00 Europe/London open, then at 08:30 trade
+    in that direction (long if the first 30 minutes rose, short if it fell) and hold into the London-New York session. The
+    source''s exit time is selected in-sample somewhere in that session and is not published; we hold to about 16:30 London
+    as a stand-in. The source trades the directional return with no stop; a wide ATR stop is added here only because our engine
+    requires one. Revisits the failed intraday_momentum line with new evidence: a 13-year M5 Dukascopy study (2012-2024; IS
+    2012-2018, OOS 2019-2024) finds the London-open 30-minute sign predicts the rest of the session on five of six instruments,
+    with USDJPY the only one clearing a realistic 1.47-pip round-trip cost (OOS Sortino +0.748, Sharpe +0.722, max DD -15.4%,
+    win rate 50.8%). Source: Seeck (2026), "Intraday Momentum in Spot FX and Currency Futures: Signal Persistence, the JPY
+    Amplification Mechanism, and the Cost Barrier to Retail Exploitability", SSRN 7008318.
+
+    '
+  tags:
+  - intraday
+  - momentum
+  - session
+  - fx
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261015-0123#1
+market:
+  symbols:
+  - USDJPY
+  timeframes:
+  - M5
+  context_timeframes:
+  - H1
+session:
+  timezone: Europe/London
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 08:30
+    - 08:35
+  flatten:
+    before_weekend: false
+  max_hold: 8h
+params:
+  atr_len: 14
+  sl_atr: 2.0
+indicators:
+  atr:
+    fn: atr
+    length: $atr_len
+  london:
+    fn: session_range
+    start: 08:00
+    end: 08:30
+filters: []
+open:
+  long:
+    trigger: close > london.open
+    order:
+      type: market
+  short:
+    trigger: close < london.open
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  time_exit: 8h
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+      min: 1.0
+      max: 3.0
+      step: 0.5
+  constraints: []
+risk:
+  size: default

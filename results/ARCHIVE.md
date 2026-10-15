@@ -3,9 +3,14 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- nothing
+- strategy **hidden_rsi_divergence_cont**: 3Y -0.032R/tr on 2239 (not above +0.02: no edge now), 10Y -466.3R (-0.06R/tr) on 7473: none overall
+- strategy **rsi_divergence_reversal_h4**: 3Y +0.004R/tr on 647 (not above +0.02: no edge now), 10Y -208.2R (-0.12R/tr) on 1742: none overall
+- strategy **usdjpy_london_open_momentum**: 3Y +0.018R/tr on 776 (not above +0.02: no edge now), 10Y -107.5R (-0.04R/tr) on 2590: none overall
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
+- strategy: 2026-10-15 · **usdjpy_london_open_momentum** · 3Y +0.018R/tr on 776 (not above +0.02: no edge now), 10Y -107.5R (-0.04R/tr) on 2590: none overall
+- strategy: 2026-10-15 · **rsi_divergence_reversal_h4** · 3Y +0.004R/tr on 647 (not above +0.02: no edge now), 10Y -208.2R (-0.12R/tr) on 1742: none overall
+- strategy: 2026-10-15 · **hidden_rsi_divergence_cont** · 3Y -0.032R/tr on 2239 (not above +0.02: no edge now), 10Y -466.3R (-0.06R/tr) on 7473: none overall
 - strategy: 2026-10-15 · **crt_sweep_entry** · 3Y -0.16R/tr ±0.01 on 28913: loses now, the interval is below 0
 - strategy: 2026-10-14 · **usdjpy_dom7_short** · 85 trades over 10Y (one a month, can never reach 100); same TDOM family, 0 of 285 slots real in the source's null
 - strategy: 2026-10-14 · **pivot_boundary_breakout** · 3Y -0.030R/tr on 1697 (not above +0.02: no edge now), 10Y -660.8R (-0.12R/tr) on 5678: none overall
@@ -535,6 +540,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 ## Looks broken, not failed (never archived: a fix, or the Inventor)
 - strategy **apex_180d_breakout**: v1: 31 trades over 10Y (under 100): untestable, the rules are too narrow
 - strategy **concretum_donchian_trend**: v1: 41 trades over 10Y (under 100): untestable, the rules are too narrow
+- strategy **m15_exhaustion_reversal**: v1: 17 trades over 10Y (under 100): untestable, the rules are too narrow
 - strategy **xagusd_h1_ema_cross**: v1: 16 trades over 10Y (under 100): untestable, the rules are too narrow
 - strategy **xrp_d1_adx_directional**: v1: 59 trades over 10Y (under 100): untestable, the rules are too narrow
 - strategy **xrp_d1_bb_breakout**: v1: 60 trades over 10Y (under 100): untestable, the rules are too narrow
@@ -560,6 +566,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - **index_trend_hold**: 3Y +0.043R/tr on 362 works now, but 10Y -32.6R (-0.03R/tr) on 1215: a new regime, or luck? (with the Inventor since 2026-10-12)
 - **keltner_first_pullback**: 3Y +0.020R/tr on 415 works now, but 10Y -82.0R (-0.06R/tr) on 1281: a new regime, or luck? (with the Inventor since 2026-10-15)
 - **lw_vol_breakout_f**: 3Y +0.025R/tr on 732 works now, but 10Y -5.2R (-0.00R/tr) on 2350: a new regime, or luck? (with the Inventor since 2026-10-12)
+- **m15_exhaustion_reversal**: 10Y done with 17 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-15)
 - **nas100_macd_session**: 3Y +0.050R/tr on 361 works now, but 10Y -34.5R (-0.03R/tr) on 1180: a new regime, or luck? (with the Inventor since 2026-10-11)
 - **nas100_macd_us_session**: 3Y +0.036R/tr on 371 works now, but 10Y -40.8R (-0.03R/tr) on 1207: a new regime, or luck? (with the Inventor since 2026-10-14)
 - **nas100_midday_long**: 3Y +0.034R/tr on 1541 works now, but 10Y -18.2R (-0.00R/tr) on 5144: a new regime, or luck? (with the Inventor since 2026-10-09)
