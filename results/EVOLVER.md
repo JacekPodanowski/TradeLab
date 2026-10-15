@@ -3,8 +3,7 @@
 Written by the research worker after each evolver step (T-43), from data/evolver/ (docs/EVOLUTION.md). The chains themselves, round by round: results/EVOLUTIONS.md.
 
 - **waits:** no
-- **noise test:** C-0274 nas100_orb30_break@v1: path 12 of 100, 1 of 11 at least as good as its gain +3.479R a trade
-- **climbing:** C-0274/N012 nas100_orb30_break@v1, stage variants, e1, round 2, since 2026-10-15T06:09, 67 backtests (0 from backfill cells), 39 queued
+- **climbing:** C-0278 rsi_trend_pullback@v1, stage variants, e0, round 1, since 2026-10-15T06:24, 144 backtests (4 from backfill cells), 162 queued
 
 ## Last search per family
 
@@ -20,7 +19,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 | donchian_trend>BTCUSD | donchian_trend@v1>BTCUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T16:46 | refused | 0.12 | 32 | 0 | no finding: best adx_min 18→16: d +0.02R < 0.10 p=0.0975 (72 tried in the family) |
 | donchian_trend>XAUUSD | donchian_trend@v1>XAUUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T16:54 | refused | 0.12 | 32 | 0 | no finding: best +h4_trend_s: d +0.06R < 0.10 p=0.00262 (82 tried in the family) |
 | donchian_trend>XTIUSD | donchian_trend@v1>XTIUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T16:39 | refused | 0.11 | 32 | 0 | no finding: best channel 20→10: d +0.06R < 0.10 p=0.00418 (62 tried in the family) |
-| ema200_adx_gold_cross | ema200_adx_gold_cross@v1 · costs_v3 · climb2 | 2026-10-11T19:25 | nothing | 0.00 | 50 | 0 | no evolution: no step better on train, at full and half steps |
+| ema200_adx_gold_cross | ema200_adx_gold_cross@v1 · costs_v3 · climb4 | 2026-10-15T06:19 | nothing | 0.03 | 106 | 0 | no evolution: no step better on train, at full and half steps |
 | ema_pullback | ema_pullback@v1 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T13:52 | refused | 0.85 | 348 | 0 | no finding: best -XTIUSD (symbol): d +0.02R < 0.10 p=0.0011 (113 tried in the family) |
 | ema_pullback>BTCUSD | ema_pullback@v1>BTCUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T17:05 | refused | 0.17 | 57 | 0 | no finding: best swing_bars 5→8: d +0.03R < 0.10 p=0.00361 (126 tried in the family) |
 | ema_pullback>EURUSD | ema_pullback@v1>EURUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T17:44 | refused | 0.17 | 57 | 0 | no finding: best +fresh_trend: d +0.07R < 0.10 p=0.00776 (172 tried in the family) |
@@ -57,11 +56,11 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 | london_breakout>EURUSD | london_breakout@v1>EURUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T17:58 | refused | 0.11 | 28 | 0 | no finding: best +trend_h1_l: d +0.04R < 0.10 p=0.17 (54 tried in the family) |
 | london_breakout>GBPUSD | london_breakout@v1>GBPUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T17:51 | refused | 0.10 | 28 | 0 | no finding: best +trend_h1_l: d +0.07R < 0.10 p=0.0471 (45 tried in the family) |
 | london_breakout_au | london_breakout_au@v1 · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 | 2026-10-06T17:25 | refused | 0.00 | 58 | 0 | no finding: best +adx_min: d +0.05R < 0.10 p=0.0251 (67 tried in the family) |
-| nas100_macd_session | nas100_macd_session@v1 · costs_v3 · climb2 | 2026-10-11T20:06 | nothing | 0.01 | 18 | 0 | no evolution: no step better on train, at full and half steps |
+| nas100_macd_session | nas100_macd_session@v1 · costs_v3 · climb4 | 2026-10-15T06:21 | too_few | 0.04 | 227 | 0 | too few trades to check (each evolution under 100 on check) |
 | nas100_macd_us_session | nas100_macd_us_session@v1 · costs_v3 · climb2 | 2026-10-14T01:04 | nothing | 0.05 | 48 | 1 | no evolution: no step better on train, at full and half steps |
-| nas100_midday_long | nas100_midday_long@v1 · costs_v3 · climb2 | 2026-10-11T19:25 | nothing | 0.00 | 10 | 0 | no evolution: no step better on train, at full and half steps |
+| nas100_midday_long | nas100_midday_long@v1 · costs_v3 · climb4 | 2026-10-15T06:24 | nothing | 0.05 | 194 | 0 | no evolution holds on check: at least the base's score there, on a total above 0 |
 | nas100_monday_ny_long | nas100_monday_ny_long@v1 · costs_v3 · climb4 | 2026-10-15T04:53 | nothing | 0.03 | 94 | 0 | no evolution: no step better on train, at full and half steps |
-| nas100_orb30_break | nas100_orb30_break@v1 · costs_v3 · climb2 | 2026-10-11T19:25 | nothing | 0.00 | 27 | 0 | no evolution holds on check: at least the base's total and R a trade there |
+| nas100_orb30_break | nas100_orb30_break@v1 · costs_v3 · climb4 | 2026-10-15T06:17 | noise | 1.28 | 1670 | 0 | the climb finds as much on shuffled prices: gain +3.479R a trade; 2 of 12 shuffled paths at least as good (best +4.618), p ≥ 0.030 > 0.02 |
 | nas100_orb_retrace | nas100_orb_retrace@v1 · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 | 2026-10-06T17:25 | refused | 0.00 | 22 | 0 | no finding: best break_frac 0.25→0.0: p 0.136 > level 6.92e-05 (LORD++ test 30, 0 earlier discoveries) (30 tried in the family) |
 | nas100_overnight_drift | nas100_overnight_drift@v1 · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 | 2026-10-06T17:25 | refused | 0.00 | 10 | 0 | no finding: best sl_atr 1.0→0.5: d +0.00R < 0.10 p=0.395 (12 tried in the family) |
 | opening_range_breakout | opening_range_breakout@v1 · costs_v3 · climb4 | 2026-10-15T04:51 | nothing | 0.06 | 72 | 2 | no evolution: no step better on train, at full and half steps |
@@ -114,14 +113,6 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 
 ## Last 30 events
 
-- 2026-10-15T04:06 REFUSED chandelier_exit_trend variant=chandelier_exit_trend@v1 search=C-0259: too few trades to check (each evolution under 100 on check)
-- 2026-10-15T04:06 SEARCH bb_rsi_mean_reversion_h4 variant=bb_rsi_mean_reversion_h4@v2 search=C-0260: climb (10Y +16.6R on 1319): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
-- 2026-10-15T04:37 REFUSED bb_rsi_mean_reversion_h4 variant=bb_rsi_mean_reversion_h4@v2 search=C-0260: the climb finds as much on shuffled prices: gain +2.141R a trade; 2 of 4 shuffled paths at least as good (best +3.925), p ≥ 0.030 > 0.02
-- 2026-10-15T04:37 SEARCH index_tom_quarter_end variant=index_tom_quarter_end@v1 search=C-0261: climb (10Y +13.5R on 144): train 2016-04-01..2023-04-01, check ..2026-04-01, 3 tracks
-- 2026-10-15T04:37 REFUSED index_tom_quarter_end variant=index_tom_quarter_end@v1 search=C-0261: the base on train: 99 trades < 100
-- 2026-10-15T04:37 SEARCH index_sma200_timing variant=index_sma200_timing@v1 search=C-0262: climb (10Y +13.1R on 156): train 2016-04-01..2023-04-01, check ..2026-04-01, 3 tracks
-- 2026-10-15T04:40 REFUSED index_sma200_timing variant=index_sma200_timing@v1 search=C-0262: too few trades to check (each evolution under 100 on check)
-- 2026-10-15T04:40 SEARCH envelope_reversion_index variant=envelope_reversion_index@v1 search=C-0263: climb (10Y +10.8R on 342): train 2016-04-01..2023-04-01, check ..2026-04-01, 3 tracks
 - 2026-10-15T04:41 REFUSED envelope_reversion_index variant=envelope_reversion_index@v1 search=C-0263: no evolution: no step better on train, at full and half steps
 - 2026-10-15T04:41 SEARCH stoch_daily_breakout_xauusd_h1 variant=stoch_daily_breakout_xauusd_h1@v1 search=C-0264: climb (10Y +10.1R on 659): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
 - 2026-10-15T04:41 REFUSED stoch_daily_breakout_xauusd_h1 variant=stoch_daily_breakout_xauusd_h1@v1 search=C-0264: no evolution: no step better on train, at full and half steps
@@ -144,3 +135,11 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 - 2026-10-15T04:53 SEARCH orb_dynamic_range variant=orb_dynamic_range@v1 search=C-0273: climb (3Y +60.0R on 1525, 5Y +122.8R on 2543): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
 - 2026-10-15T05:00 REFUSED orb_dynamic_range variant=orb_dynamic_range@v1 search=C-0273: no evolution: no step better on train, at full and half steps
 - 2026-10-15T05:00 SEARCH nas100_orb30_break variant=nas100_orb30_break@v1 search=C-0274: climb (3Y +35.3R on 694, 5Y +71.5R on 1155): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
+- 2026-10-15T06:17 REFUSED nas100_orb30_break variant=nas100_orb30_break@v1 search=C-0274: the climb finds as much on shuffled prices: gain +3.479R a trade; 2 of 12 shuffled paths at least as good (best +4.618), p ≥ 0.030 > 0.02
+- 2026-10-15T06:17 SEARCH ema200_adx_gold_cross variant=ema200_adx_gold_cross@v1 search=C-0275: climb (3Y +100.5R on 782, 5Y +62.2R on 1259): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
+- 2026-10-15T06:19 REFUSED ema200_adx_gold_cross variant=ema200_adx_gold_cross@v1 search=C-0275: no evolution: no step better on train, at full and half steps
+- 2026-10-15T06:19 SEARCH nas100_macd_session variant=nas100_macd_session@v1 search=C-0276: climb (3Y +17.9R on 361, 5Y +46.3R on 599): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
+- 2026-10-15T06:21 REFUSED nas100_macd_session variant=nas100_macd_session@v1 search=C-0276: too few trades to check (each evolution under 100 on check)
+- 2026-10-15T06:21 SEARCH nas100_midday_long variant=nas100_midday_long@v1 search=C-0277: climb (3Y +51.7R on 1541, 5Y +45.8R on 2574): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
+- 2026-10-15T06:24 REFUSED nas100_midday_long variant=nas100_midday_long@v1 search=C-0277: no evolution holds on check: at least the base's score there, on a total above 0
+- 2026-10-15T06:24 SEARCH rsi_trend_pullback variant=rsi_trend_pullback@v1 search=C-0278: climb (3Y +64.0R on 1517, 5Y +45.5R on 2386): train 2016-04-01..2023-04-01, check ..2026-04-01, 12 tracks
