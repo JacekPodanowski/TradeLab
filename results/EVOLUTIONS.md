@@ -2,7 +2,50 @@
 
 The evolver's climb (T-69, docs/EVOLUTION.md §4): from a family's best version, every round tries each tune param one step down and up and each optional filter on or off on **train** (and, T-144, up to 3 invented filters: cuts of the trades' own features, judged at 1.5 standard errors), keeps the steps better than the current best (total and R a trade higher, 80-125% of its trades, the gain >= 1 standard error, >= 60% of the years), combines them, and the round's best is evolution e<k>. **Check** (the last 36 months before the holdout) is read once, after the chain: the pick is the latest evolution at least the base's total and R a trade there, on >= 100 trades. Hints = how far the round's starting trades went (MFE, from the backtest's own record): the why of a change, never its judge.
 
-**Now:** C-0282 fx_ema_cross_daily_trend@v1 (3Y +13.0R on 319, 5Y +20.3R on 446), stage variants, e0 after 1 round(s); each round's numbers below once it ends.
+**Now:** C-0286 keltner_first_pullback@v1 (3Y +8.4R on 415, 5Y +2.7R on 675), stage variants, e0 after 2 round(s); each round's numbers below once it ends.
+
+## gold_day_session_trend: C-0285 from gold_day_session_trend@v1 · 2026-10-15 · **nothing**
+
+no evolution: no step better on train, at full and half steps. Qualified by 3Y +32.2R on 182, 5Y +4.5R on 379; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 59 backtests (0 from backfill cells), 0.01 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | - | -31.8R (-0.061R/tr, 523, score -1.67) | - | 24 (invented: weekday >= 3, range20 >= 0.952, range100 <= 0.418; 136 cuts made) | 0 | losers at +1R first 2%, winners' MFE 0.94R, TP 0%, stops back +1R 15% | no |
+| 2 (½ step) | e1 | - | -31.8R (-0.061R/tr, 523, score -1.67) | - | 6 | 0 | losers at +1R first 2%, winners' MFE 0.94R, TP 0%, stops back +1R 15% | no |
+
+## xauusd_asia_drift: C-0284 from xauusd_asia_drift@v1 · 2026-10-15 · **nothing**
+
+no evolution: no step better on train, at full and half steps. Qualified by 3Y +34.1R on 771, 5Y +6.6R on 1286; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 48 backtests (0 from backfill cells), 0.04 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | - | -139.9R (-0.077R/tr, 1805, score -3.02) | - | 17 (invented: range20 >= 0.808, trend <= -1.978, range100 <= 0.226; 62 cuts made) | 0 | - | no |
+| 2 (½ step) | e1 | - | -139.9R (-0.077R/tr, 1805, score -3.02) | - | 2 | 0 | - | no |
+
+## turtle_fixed_bracket: C-0283 from turtle_fixed_bracket@v2 · 2026-10-15 · **nothing**
+
+no evolution: no step better on train, at full and half steps. Qualified by 3Y +40.4R on 266, 5Y +15.2R on 459; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 66 backtests (0 from backfill cells), 0.01 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | - | -50.8R (-0.077R/tr, 660, score -1.02) | - | 16 (invented: trend >= 2.172, weekday >= 4, trend_h4 >= 2.063; 172 cuts made) | 0 | losers at +1R first 22%, winners' MFE 3.05R, TP 0%, stops back +1R 29% | no |
+| 2 (½ step) | e1 | - | -50.8R (-0.077R/tr, 660, score -1.02) | - | 2 | 0 | losers at +1R first 22%, winners' MFE 3.05R, TP 0%, stops back +1R 29% | no |
+
+## fx_ema_cross_daily_trend: C-0282 from fx_ema_cross_daily_trend@v1 · 2026-10-15 · **nothing**
+
+no evolution holds on check: at least the base's score there, on a total above 0. Qualified by 3Y +13.0R on 319, 5Y +20.3R on 446; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 223 backtests (2 from backfill cells), 0.15 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | +inv_body_min [invented: body >= 0.502] | -31.5R (-0.048R/tr, 662, score -0.86) | +13.5R (+0.101R/tr, 133, score 0.79) | 20 (invented: body >= 0.502, vol >= 1.126, trend >= -0.893 (short); 173 cuts made) | 1 | - | yes |
+| 2 | e2 | +inv_range100_long_min [invented: range100 >= 0.527 (long)]; +clear_of_daily | +13.5R (+0.101R/tr, 133, score 0.79) | +25.4R (+0.242R/tr, 105, score 1.65) | 21 (invented: hour <= 14, range100 >= 0.527 (long), vol <= 0.872 (short); 33 cuts made) | 2 | losers at +1R first 24%, winners' MFE 2.02R, TP 37%, stops back +1R 33% | yes |
+| 3 | e3 | - | +25.4R (+0.242R/tr, 105, score 1.65) | - | 19 | 0 | losers at +1R first 24%, winners' MFE 2.02R, TP 41%, stops back +1R 27% | no |
+| 4 (½ step) | e3 | - | +25.4R (+0.242R/tr, 105, score 1.65) | - | 4 | 0 | losers at +1R first 24%, winners' MFE 2.02R, TP 41%, stops back +1R 27% | no |
+
+Check (base: +13.0R (+0.041R/tr, 319, score 0.44)):
+
+- e1 (+inv_body_min [invented: body >= 0.502]): train +13.5R (+0.101R/tr, 133, score 0.79), check -23.9R (-0.214R/tr, 112, score -1.83): check score +0.44→-1.83, total +13.0→-23.9R: below the base
+- e2 (+inv_body_min [invented: body >= 0.502]; +inv_range100_long_min [invented: range100 >= 0.527 (long)]; +clear_of_daily): train +25.4R (+0.242R/tr, 105, score 1.65), check -19.5R (-0.226R/tr, 86): 86 trades < 100
 
 ## ger40_ma_stack_rsi_engulf_long: C-0281 from ger40_ma_stack_rsi_engulf_long@v1 · 2026-10-15 · **nothing**
 
