@@ -1,0 +1,15 @@
+# Inventor, 2026-10-15 (direction 1: evolve the proven ones). Do the trend winners earn more when volatility is
+# expanding (the H-timeframe ATR 14 above its ATR 100) than in a calm regime? Mechanism: trend funds size by volatility;
+# a rise in volatility after a calm spell is when their positions turn and their flows push for days, while breaks in a
+# calm, shrinking range fade. The meta-label job (T-79) read the same ratio among many features and found nothing on
+# two winners; this asks the one question directly on five, with + and - to show what each side holds.
+job: filter
+question: "Do the proven trend winners do better when volatility is expanding (ATR 14 above ATR 100) or when it is calm?"
+strategies: [keltner_breakout@v6, supertrend_ema200_trend@v9, golden_master@v7, ger40_h1_dual_ma_long_trend@v6, index_orb@v2]
+periods: [5Y, 10Y]
+indicators:
+  vr_fast: {fn: atr, length: 14}
+  vr_slow: {fn: atr, length: 100}
+filters:
+  vol_expanding: "vr_fast > 1.1 * vr_slow"
+  vol_calm:      "vr_fast < 0.9 * vr_slow"

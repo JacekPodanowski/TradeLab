@@ -4,7 +4,8 @@ best version, on train, and check the steps once on the years it never saw.
     windows  train = the 10Y backfill's start up to `climb.check_months` (36) before the holdout (about 2016-04 to
              2022-12); check = those last 36 months (about 2023-01 to 2026-04); the 6-month holdout stays sealed.
              Fixed per chain (its `window`); the base's trades come from its 10Y backfill cell when it splits cleanly.
-    the base each portfolio family's trading version (an enabled family's champion) or, under test, its newest one, when
+    the base each portfolio family's trading version (an enabled family's champion) or, under test, its best finished
+             one by the 10Y swing score (the newest while its 10Y runs; `base_version`), when
              its backfill under the current costs earns it: 10Y total > 0 on >= 100 trades, or 3Y and 5Y totals both
              > 0 on >= 100 trades each. The 10Y-positive first, by 10Y total, then the others by 5Y total; one chain at
              a time; decide.climb_base (>= 100 trades on train). A chain runs once per base version and cost model.
@@ -230,12 +231,39 @@ class Climber(Evolver):
             r += float(doc.get("r") or 0.0)
         return n, r
 
-    def base_version(self, entry: dict, vs) -> int | None:
-        """An enabled family's champion (what trades); under test, the newest version not pruned."""
+    def base_version(self, fam: str, entry: dict, vs) -> int | None:
+        """An enabled family's champion (what trades); under test, the version not pruned with the best 10Y swing score
+        (the 10Y total where a cell has no daily trade log) among those whose 10Y backfill is finished on >= 100
+        trades, or the newest while its own 10Y is still running (Inventor, 2026-10-15: the newest alone climbed
+        keltner_breakout@v7 and golden_master@v8, both below their parents)."""
         if entry.get("enabled", True) is not False:
             return self.champion(entry, self.active(entry, vs))
         act = self.active({**entry, "enabled": True}, vs)
-        return max(act) if act else None
+        if not act:
+            return None
+        newest = max(act)
+        best, key = newest, None
+        for v in act:
+            try:
+                trs = self.tracks(_yaml(vs[v]))
+            except (OSError, ValueError, SpecError):
+                continue
+            ten = self.backfill(fam, v, "10Y", trs) if trs else None
+            if ten is None or ten[0] < MIN_TRADES:
+                if v == newest and ten is None:
+                    return newest                                     # its 10Y still runs: wait for it
+                continue
+            k = (self._score10(fam, v), ten[1])
+            if key is None or k > key:
+                best, key = v, k
+        return best
+
+    def _score10(self, fam: str, v: int) -> float:
+        """A version's 10Y swing score over its tracks (evolver/score.py), -inf without daily trade logs."""
+        from ..research.candidates import version_period
+        per = version_period(self.data, fam, v, "10Y")
+        sc = SC.score(per["series"]) if per and per.get("series") else None
+        return float("-inf") if sc is None else sc
 
     def queue(self, st: dict) -> list[dict]:
         """The families a chain may start from now, in order: 10Y-positive by 10Y total, then 3Y and 5Y-positive by
@@ -244,7 +272,7 @@ class Climber(Evolver):
         for fam, entry in self.portfolio().items():
             entry = entry or {}
             vs = self.versions(fam)
-            v = self.base_version(entry, vs)
+            v = self.base_version(fam, entry, vs)
             if v is None:
                 continue
             doc = _yaml(vs[v])

@@ -1,0 +1,107 @@
+tsf: '1.2'
+meta:
+  id: golden_master
+  version: 9
+  name: Golden Master, out on the Supertrend flip instead of a target
+  author: inventor
+  created: '2026-10-15'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD H1. Long only. v7 (MACD crossing up below zero in an EMA 200 uptrend, stop the
+    4-bar low, break-even at 1.5R, a 4R target) and one change: no target, out when the H1 Supertrend (10, 3) turns down.'
+  tags:
+  - trend
+  - pullback
+  - momentum
+  - invented
+  lineage:
+    parent: golden_master@v7
+    origin: lab
+    changes:
+    - path: close
+      from: take_profit 4R
+      to: exit_when the H1 Supertrend turns down
+    evidence:
+      why: 'The targets climbed from 2R to 8R and then fell (results/jobs/golden-master-v8-target-top.md: 10Y +72.8R at 8R,
+        +38.8R at 10R); v8 (6R) gained on 10Y but lost on 3Y and 5Y (score 2.31 / 2.34 / 1.38 vs v7 2.67 / 2.47 / 1.17): no
+        fixed target fits every year, because the size of a gold leg changes with its volatility. The lesson carried three
+        times (supertrend v4, keltner v3, ger40''s plateau): a signal exit keeps the long runs and cuts the turns, where a
+        fixed target caps one or the other. Mechanism: the pullback buyers ride the leg until the trend followers'' own
+        signal turns. v5''s 2-ATR trail cut the 3R runs; a Supertrend (10, 3) trails at 3 ATR and only on closes. Proves: swing
+        score above v7 on 3Y and 5Y with a 10Y paired gain; kills: lower score (the flip comes too late and gives back the leg).'
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - H1
+  context_timeframes:
+  - H4
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 72h
+params:
+  ema_len: 200
+  stop_bars: 4
+  be_at_r: 1.5
+indicators:
+  ema200:
+    fn: ema
+    length: $ema_len
+  macd:
+    fn: macd
+    fast: 12
+    slow: 26
+    signal: 9
+  sllow:
+    fn: lowest
+    length: $stop_bars
+  st:
+    fn: supertrend
+    length: 10
+    mult: 3.0
+filters: []
+open:
+  long:
+    trigger: close > ema200 and cross_above(macd.line, macd.signal) and macd.line < 0 and macd.hist > macd.hist[1]
+    order:
+      type: market
+  max_per_day: 5
+  one_position: true
+close:
+  stop_loss:
+    price: sllow
+  exit_when: st.dir == -1
+  break_even:
+    at_r: $be_at_r
+evolution:
+  tune:
+    ema_len:
+      role: filter
+      min: 150
+      max: 250
+      step: 25
+    stop_bars:
+      role: stop
+      choices:
+      - 3
+      - 4
+      - 5
+      - 6
+    be_at_r:
+      role: exit
+      min: 1.0
+      max: 2.0
+      step: 0.25
+risk:
+  size: default

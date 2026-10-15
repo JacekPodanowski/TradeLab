@@ -1,0 +1,9 @@
+# Inventor, 2026-10-15 (direction 9 part 3: the risks of the drift bets: test the years the trend fell). Gold fell from
+# its August 2020 high (about $2,070) to about $1,620 by September 2022. Do our long-only gold rules lose in that fall,
+# and by how much? A rule that only earns the decade's drift loses together with every other gold long; one that holds
+# its own in the fall has an edge beyond the drift. Read the totals side by side: they are one bet if they fall together.
+job: backtest
+question: "How do the long-only gold rules do in gold's fall from August 2020 to September 2022?"
+strategies: [golden_master@v7, xauusd_h4_donchian@v1, xauusd_h4_breakout_ema@v1, keltner_breakout@v6, supertrend_ema200_trend@v9]
+symbols: [XAUUSD]
+periods: [{from: 2020-08-07, to: 2022-09-30}]

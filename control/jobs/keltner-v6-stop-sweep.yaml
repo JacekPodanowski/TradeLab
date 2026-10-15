@@ -1,0 +1,7 @@
+# Inventor, 2026-10-15 (direction 1). keltner v3's stop sweep (2.0 band) climbed toward the tightest stop, and v5 (1 ATR)
+# was mixed; with v6's 2.5 band the entries are later and stronger, so the stop that fits may differ. Bounds 1.5-4.0.
+job: sweep
+question: "Does keltner_breakout@v6 (the 2.5 band) earn more with a 1.5, 2.0, 2.5 or 3.0-ATR stop?"
+strategies: [keltner_breakout@v6]
+periods: [5Y, 10Y]
+params: {sl_atr: [1.5, 2.0, 2.5, 3.0]}

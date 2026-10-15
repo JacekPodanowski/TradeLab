@@ -1,0 +1,112 @@
+tsf: '1.2'
+meta:
+  id: keltner_first_pullback
+  version: 1
+  name: The first pullback to the Keltner mid-line after a 2.5-ATR breakout
+  author: inventor
+  created: '2026-10-15'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: BTCUSD, XAUUSD, NAS100, GER40 H1 and H4. Long only. After a close above the 2.5-ATR
+    upper Keltner band (keltner_breakout v6''s entry), wait for the first bar that dips to the mid-line and closes back
+    above it within 20 bars; buy that close, a 1.5-ATR stop, break-even at 1.5R, a 3R target.'
+  tags:
+  - trend
+  - pullback
+  - volatility
+  - invented
+  lineage:
+    origin: lab
+    evidence:
+      why: 'keltner_breakout v6 is proven on these four markets (the 2.5-ATR break: 10Y +0.073R a trade on 3,454, both
+        placebos p 0.001): a close 2.5 ATR above the mean marks a trend the followers must chase. Its trades enter late
+        (after the break, a wide stop below) and pay the round trip on the quiet breaks that fade. Mechanism: those who
+        missed the break buy the first return to the mean (anchored to the breakout price), and the shorts trapped by the
+        break sold the bounce already; the first test of the mid-line in a fresh trend holds, later tests are a tired
+        trend. Not a repeat: the failed pullbacks (ema_pullback, rsi2_oversold_uptrend, breakout_retest_pd_level in
+        failed.md) bought any dip in any trend; this buys only the first one after a proven 2.5-ATR break, on the markets
+        where the break earns. Oil is left out (keltner loses there on every period). Costs: the 1.5-ATR stop is 15-50
+        round trips on H1 for these four. Proves: a 90% interval above 0 on 3Y, 5Y and 10Y on 100 or more trades and the
+        timing placebo; kills: 10Y at or below 0, or below keltner_breakout v6''s R a trade on 10Y (the pullback adds
+        nothing to the break).'
+market:
+  symbols:
+  - BTCUSD
+  - XAUUSD
+  - NAS100
+  - GER40
+  timeframes:
+  - H1
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: true
+  max_hold: 168h
+params:
+  kc_len: 20
+  kc_mult: 2.5
+  within: 20
+  sl_atr: 1.5
+  be_at_r: 1.5
+  rr: 3.0
+indicators:
+  kc:
+    fn: keltner
+    length: $kc_len
+    mult: $kc_mult
+  atr:
+    fn: atr
+    length: 14
+filters:
+- name: fresh_break
+  when: bars_since(cross_above(close, kc.upper)) <= $within
+- name: first_touch
+  when: bars_since(low <= kc.mid)[1] > bars_since(cross_above(close, kc.upper))
+open:
+  long:
+    trigger: low <= kc.mid and close > kc.mid
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    r: $rr
+  break_even:
+    at_r: $be_at_r
+evolution:
+  tune:
+    within:
+      role: entry
+      choices: [10, 20, 40]
+    sl_atr:
+      role: stop
+      min: 1.0
+      max: 3.0
+      step: 0.5
+    rr:
+      role: target
+      min: 2.0
+      max: 5.0
+      step: 0.5
+    be_at_r:
+      role: exit
+      min: 1.0
+      max: 2.5
+      step: 0.5
+risk:
+  size: default

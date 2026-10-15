@@ -151,6 +151,22 @@ def test_which_families_climb_and_in_what_order(tmp_path):
     assert ev.queue({}) == []                                           # 10Y positive on too few trades
 
 
+def test_under_test_the_base_is_the_best_finished_version_not_the_newest(tmp_path):
+    root = repo(tmp_path, portfolio="families:\n  london_breakout: {enabled: false}\n", versions=3)
+    data = tmp_path / "data"
+    ev = Climber(root, data, now=NOW)
+    vs = ev.versions(FAM)
+    cells(root, data, v=1, **{"10Y": (300, 4.0)})
+    cells(root, data, v=2, **{"10Y": (300, 9.0)})                     # the best 10Y (no trade logs: by total)
+    assert ev.base_version(FAM, {"enabled": False}, vs) == 3           # v3's 10Y still runs: wait for it
+    cells(root, data, v=3, **{"10Y": (300, 1.0)})                      # v3 lost to its parent
+    assert ev.base_version(FAM, {"enabled": False}, vs) == 2
+    assert ev.base_version(FAM, {"enabled": False, "prune": ["v2"]}, vs) == 1
+    cells(root, data, v=3, **{"10Y": (40, 20.0)})                      # 80 trades: not judged
+    assert ev.base_version(FAM, {"enabled": False}, vs) == 2
+    assert ev.base_version(FAM, {"enabled": True}, vs) == 1            # enabled: the champion, as before
+
+
 def test_the_base_needs_100_trades_on_train(tmp_path):
     root, data = repo(tmp_path), tmp_path / "data"
     cells(root, data)

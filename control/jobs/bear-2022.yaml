@@ -1,0 +1,8 @@
+# Inventor, 2026-10-15 (direction 9 part 3: the years the trend fell). 2022: NAS100 -33%, GER40 -12% (down to October),
+# BTCUSD -65%. The proven winners are trend rules, most long only: do they lose together in a falling year? A loss in
+# every one at once says the book is one bet on the decade's rise (size it as one); a small or positive year for the
+# two-sided ones (index_orb, supertrend) says they hedge it.
+job: backtest
+question: "How do the proven winners do in 2022, the year indices and bitcoin fell?"
+strategies: [index_orb@v2, ger40_h1_dual_ma_long_trend@v6, keltner_breakout@v6, supertrend_ema200_trend@v9]
+periods: [{from: 2022-01-03, to: 2022-12-30}]

@@ -1,0 +1,125 @@
+tsf: '1.1'
+meta:
+  id: supertrend_ema200_trend
+  version: 10
+  name: Supertrend EMA200 trend v9, a 2.5 Supertrend band
+  author: inventor
+  created: '2026-10-15'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: BTCUSD, XAUUSD. On H1 and H4, go long when the Supertrend (10, 3) flips up while the close
+    is above the EMA 200 (short: the mirror); no target, the trade is held until the Supertrend flips back, with a wide 5-ATR
+    safety stop. Source: "Bitcoin SuperFlip" (TradingView, open source, BTCUSD 1H): its report ran 2011-2026 with 107 trades,
+    PF 2.45 and, unlike almost every other script on the site, a commission of 0.075% and one tick of slippage; the Supertrend
+    length and factor are not stated on the page, so the usual 10 and 3 are used and tuned. Hypothesis: our supertrend_adx
+    failed on short timeframes (-0.06R over 5,185 trades); a slow trend-follower on H1 and H4 trades ~10 times a year, so
+    costs matter little and the few big winners of a trending market (bitcoin, gold) can pay for many small losses. Tested
+    by the backfill. v10: v9 (v7 with a 2.0 band) and one change, a Supertrend band of 2.5 instead of 2.0.
+
+    '
+  tags:
+  - trend
+  - supertrend
+  - ema
+  - btc
+  - gold
+  - h1
+  - h4
+  - tradingview
+  - invented
+  lineage:
+    parent: supertrend_ema200_trend@v9
+    origin: lab
+    changes:
+    - path: params.st_mult
+      from: 2.0
+      to: 2.5
+    evidence:
+      why: 'The fine band sweep on v9 (results/jobs/supertrend-v9-mult-fine.md): 1.5 is noise (10Y +0.041R a trade on
+        2,860), 2.5 trades 1,635 flips over 10Y for +224.1R (+0.137R a trade) vs 2.0''s 2,135 for +234.9R (+0.110R), and on
+        5Y +168.7R on 915 vs +148.0R on 1,202: nearly the same total on a quarter fewer trades, so less swing and less cost
+        per R (keltner_breakout v6''s lesson: fewer, stronger breaks beat costs). v9 (2.0) beat v7 (3.0) on the score, so
+        the optimum may lie between. Proves: swing score above v9 on 3Y and 5Y with a 10Y paired gain; kills: lower score
+        (the flips 2.5 skips are the ones that earn).'
+market:
+  symbols:
+  - BTCUSD
+  - XAUUSD
+  timeframes:
+  - H1
+  - H4
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  - sat
+  - sun
+  flatten:
+    before_weekend: false
+  max_hold: 60d
+params:
+  st_len: 10
+  st_mult: 2.5
+  sl_atr: 3.0
+  be_at_r: 2.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  st:
+    fn: supertrend
+    length: $st_len
+    mult: $st_mult
+    tfs:
+    - H1
+    - H4
+  ema_t:
+    fn: ema
+    length: 200
+open:
+  long:
+    trigger: st.dir == 1 and st.dir[1] == -1 and close > ema_t and st.dir@H4 == 1
+    order:
+      type: market
+  short:
+    trigger: st.dir == -1 and st.dir[1] == 1 and close < ema_t and st.dir@H4 == -1
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit_when:
+    long: st.dir == -1
+    short: st.dir == 1
+  break_even:
+    at_r: $be_at_r
+    lock_r: 0.05
+risk:
+  size: default
+evolution:
+  tune:
+    st_mult:
+      choices:
+      - 1.5
+      - 2.0
+      - 2.5
+      - 3.0
+      - 4.0
+      - 5.0
+    st_len:
+      choices:
+      - 10
+      - 20
+    be_at_r:
+      choices:
+      - 1.5
+      - 2.0
+      - 3.0
+  max_changes_per_version: 1
+  objective: expectancy_r

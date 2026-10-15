@@ -1,0 +1,8 @@
+# Inventor, 2026-10-15 (direction 1). golden_master's targets are measured (best 4-8R, no target fits every period); its
+# break-even (1.5R, the source's) is the one exit left unmeasured. With a 4R target, a later break-even lets more trades
+# run to it; an earlier one saves the turns.
+job: sweep
+question: "Does golden_master@v7 earn more with break-even at 1.0, 1.5 or 2.0R?"
+strategies: [golden_master@v7]
+periods: [5Y, 10Y]
+params: {be_at_r: [1.0, 1.5, 2.0]}

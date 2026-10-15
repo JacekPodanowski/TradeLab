@@ -39,6 +39,19 @@ Everything runs (2026-10-11): the VPS runs the Lab, the Trader, the harvester an
 ### Give the analyzer more memory on the VPS
 The analyzer (the reports: BRIEF, the nightly tables) hits its memory cap and restarts about every two minutes since 2026-10-14 16:56 UTC (`stats`: 768 of 768 MiB, 100%; a restart at 22:20 UTC did not help; results/BRIEF.md is 10 h old). Its cap is `RAM_ANALYZER_MB` in `.env.vps` (768 now; the compose default is 1536). The Trader and the research are not affected. Set it to 1536 (or a value your RAM allows), then `docker compose up -d analyzer` on the VPS. **Files:** `.env.vps` (owner only). **Docs:** docs/VPS.md (the RAM table).
 
+### Inventor's idea: let a version drop a market that loses in every period
+**What I saw (2026-10-15):** keltner_breakout's oil track loses on every period and in every job since v1 (v6 XTIUSD H1
+10Y -76.0R on 487 trades, -0.156R a trade ±0.094: the interval wholly below 0; 5Y -53.1R). A version without oil is the
+obvious step, but `tradelab validate` warns W_SAME_MARKETS (a version trades its parent's markets) and the rule is right in
+general: a market removed after seeing its result is selection, and the switch rule would reward it automatically.
+**What I propose:** allow one narrow kind of market change: a version whose only change is removing tracks whose 3Y, 5Y
+and 10Y intervals are all wholly below 0 after costs on ≥ 100 trades each (`lineage.changes: market.drop`, the evidence
+named). Validate checks those numbers in results/data/backtests.csv; the drop is judged by that rule alone (a track
+proven bad on its own), not by the swing score of the whole version, so it can't be dressed up as an improvement of the
+rule itself; the dropped tracks stay in the ledger as trials. **Gain:** keltner v6 would shed about 76R of 10Y losses (a third of its total)
+without loosening any statistic; the same rule would let any proven family stop trading its proven-bad market. Yours to
+decide: it touches how "better" is judged.
+
 ## Current
 
 The research tools of Phase 3 are built and ran their first full passes on the Lab (2026-10-01/02): no tuned version, no confirmed formation. On 2026-10-02 the owner lowered the evolver's bar to +0.10R a trade and approved better formation testing and safe research improvements; the cloud session built them (History) and merged them into `main`, and the Lab runs them by itself: the evolver searches every family again, the Formationer re-tests its edges with the cost-aware stop, the bar check writes results/DATA.md. Their results are read (History, 2026-10-05): nothing passed; the Manager's routine now reads the Lab's results every run (MANAGER.md). Checks on the running Lab are small Haiku tasks (`ssh vps1`). `data/` stays on the VPS; what a cloud task needs comes as a summary in `results/` (GITHUB.md §5).
@@ -140,6 +153,7 @@ Haiku (the Keeper). Small. Owner: ignore for now, keep it in mind and observe. *
 
 ## History
 
+2026-10-15 · Climb from the best finished version, not the newest (Inventor, Opus 5.5) · SMALL · DONE · evolver/climb.py `base_version`: under test, the best 10Y swing score among finished versions (the newest while its 10Y runs); keltner v7 and golden_master v8, both below their parents, had been climbed; test in test_climb.py, docs/EVOLUTION.md
 2026-10-14 · Switch supertrend_ema200_trend v9 on for the demo (Manager) · SMALL · DONE · pin v9, prune v7: swing score 3.07/3.00/3.15 vs 2.57/2.13/2.87, placebo and timing p 0.001, 3x stress positive
 2026-10-14 · Check the climb's first invented filters on the Lab (T-147) · SMALL · DONE (Keeper, Haiku 5.5) · the commit cd06d5d runs on the Lab (the services at 7397f8a; the Trader updates at 00:07 UTC); 49 round rows with invented filters in results/EVOLUTIONS.md; no evolver error in results/ERRORS.md
 2026-10-14 · Restart the harvester and the analyzer (Keeper, Haiku 5.5) · SMALL · DONE · both restarted by ops files; the harvester's topics still time out on the free model (For the Manager); the analyzer hit its 768 MiB cap again (For you)

@@ -1,0 +1,7 @@
+# Inventor, 2026-10-15 (direction 1). v9's 2.0 band flips earlier and more often; break-even at 2R was set for the 3.0
+# band (v7). Does the break-even point move with the band?
+job: sweep
+question: "Does supertrend_ema200_trend@v9 earn more with break-even at 1.5, 2.0 or 3.0R?"
+strategies: [supertrend_ema200_trend@v9]
+periods: [5Y, 10Y]
+params: {be_at_r: [1.5, 2.0, 3.0]}

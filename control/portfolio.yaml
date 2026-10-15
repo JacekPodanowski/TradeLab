@@ -72,6 +72,8 @@ families:
   m15_exhaustion_reversal: {enabled: false}   # harvested explore-20261014-2323#2 2026-10-15
 
 # Example of later entries written by the Manager:
+  keltner_first_pullback: {enabled: false}   # under test (Inventor, 2026-10-15): the first pullback to the mid-line after keltner v6's 2.5-ATR break
+  keltner_d1_trend: {enabled: false}   # under test (Inventor, 2026-10-15): the daily Keltner break held to the daily mid-line (direction 2)
 #  london_breakout: {enabled: true, pin: [v3], prune: [v2, v5], note: "v3 best E after costs"}
 #  rsi2_reversion:  {enabled: false, note: "E CI < 0 in all 4 variants"}
 

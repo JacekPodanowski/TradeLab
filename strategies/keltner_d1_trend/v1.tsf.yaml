@@ -1,0 +1,93 @@
+tsf: '1.2'
+meta:
+  id: keltner_d1_trend
+  version: 1
+  name: The daily Keltner breakout, held to the daily mid-line
+  author: inventor
+  created: '2026-10-15'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: BTCUSD, XAUUSD, NAS100, GER40, US500, XAGUSD, ETHUSD, USDJPY H4 with D1 context. Long
+    only. Buy the first H4 close above the daily (D1) Keltner band, 20 days and 2 ATR; the stop and the exit are the daily
+    mid-line (a close below it), held up to 60 days.'
+  tags:
+  - trend
+  - breakout
+  - slow
+  - invented
+  lineage:
+    origin: lab
+    evidence:
+      why: 'keltner_breakout is proven on H1/H4 and its lesson is that fewer, stronger breaks beat costs (v6, the 2.5 band,
+        passed the 3x slippage test that v3 and v4 failed). The slow end of that lesson is the daily band: the break that
+        the trend funds'' daily systems see, which they then add to for days (their vol-targeted buying follows the
+        break, not the bar). Direction 2 (slow, low-turnover designs): a few trades a year per market, a stop of about 2
+        daily ATR, so the round trip is under 2% of R and the swaps, not the spread, are the cost (the backtest charges
+        them). Not a repeat: tsmom_12m (12-month return, monthly) and the D1 Donchian copies trade the long return or a
+        price high; this trades a volatility-scaled break and exits on the mean, the exit that made keltner work.
+        The markets: keltner''s four winners plus four trending assets with 10 years of bars, so it can reach 100 trades
+        on 3Y; keltner''s H1 rule failed on new markets (keltner-v3-new-markets), so each market''s line is read on its own.
+        Proves: a 90% interval above 0 on 3Y, 5Y and 10Y on 100 or more trades and the timing placebo (a long-only rule
+        on drifting assets: the drift must not be the edge, I-023); kills: 10Y at or below 0, or the timing placebo
+        failing (it is the drift).'
+market:
+  symbols:
+  - BTCUSD
+  - XAUUSD
+  - NAS100
+  - GER40
+  - US500
+  - XAGUSD
+  - ETHUSD
+  - USDJPY
+  timeframes:
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 60d
+params:
+  kc_len: 20
+  kc_mult: 2.0
+indicators:
+  kc_d:
+    fn: keltner
+    length: $kc_len
+    mult: $kc_mult
+    tf: D1
+filters: []
+open:
+  long:
+    trigger: close > kc_d.upper and close[1] <= kc_d.upper
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    price: kc_d.mid
+  exit_when: close < kc_d.mid
+evolution:
+  tune:
+    kc_len:
+      role: entry
+      choices: [20, 50]
+    kc_mult:
+      role: entry
+      min: 1.5
+      max: 3.0
+      step: 0.5
+risk:
+  size: default
