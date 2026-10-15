@@ -1,0 +1,91 @@
+# Evolution e1 of nas100_macd_us_session@v1 (C-0279): for reading only, never loaded, backfilled or traded.
+# The chain's version, if any, is in strategies/nas100_macd_us_session/; results/EVOLUTIONS.md.
+tsf: '1.2'
+meta:
+  id: nas100_macd_us_session
+  version: 1e1
+  name: NAS100 H1 MACD histogram crossover, US session only
+  author: webharvester
+  created: 2026-10-15
+  scope: {type: general}
+  description: '[GENERAL] Works on: NAS100. MACD(12,26,9) histogram zero-line crossovers on NQ100 H1, taken only
+    inside the main US session 14:00-20:00 UTC. Long on a negative-to-positive histogram cross, short on a positive-to-negative
+    cross; stop 2.5 x ATR(14), target 1.2R, time exit after 48 bars. Source: Marcelo Alejandro Borasi, MQL5 article
+    "Three MACD Filters on US_TECH100: Five Years of Broker Data" (code id 22290). The author tested AvaTrade US_TECH100
+    H1, 2021-04 to 2026-04, 29,646 bars. The raw crossover is barely positive (2,213 trades, PF 1.03, +0.017R);
+    an ADX/ATR-percentile regime filter and a 200-EMA higher-timeframe filter each moved it by less than noise (config
+    3: PF 1.01), while the session window lifted it to 195 trades, PF 1.20, +0.100R expectancy, -9.7R max drawdown.
+    This draft codes the testable core the article identifies — the raw crossover gated to the US session — not
+    the regime/HTF layers, which the author''s own data show add nothing. Costs are excluded in the source; the
+    author estimates roughly 0.05R of friction per trade, and the test is not walk-forward.
+
+    '
+  tags: [intraday, momentum, session]
+  lineage:
+    parent: nas100_macd_us_session@v1
+    origin: evolver
+    created: 2026-10-15T06:37Z
+    changes:
+    - path: evolution.optional_filters.inv_range20_min
+      from: 'off'
+      to: 'on'
+      invented: {feature: range20, op: '>=', cut: 0.9, side: null}
+    - path: evolution.optional_filters.inv_trend_min
+      from: 'off'
+      to: 'on'
+      invented: {feature: trend, op: '>=', cut: 2.878, side: null}
+    evidence:
+      chain: C-0279
+      evolution: 1
+      why: 'the climb (T-69): each step better than the one before on train (decide.climb_better: by the swing score
+        since T-120), the pick at least the base''s score with a total above 0 on check (decide.climb_check)'
+      steps: ['+inv_range20_min [invented: range20 >= 0.9]; +inv_trend_min [invented: trend >= 2.878]']
+      window:
+        train: ['2016-04-01', '2023-04-01']
+        check: ['2023-04-01', '2026-04-01']
+      train:
+        base: {n: 836, total_r: -54.28, r_per_trade: -0.065, score: -2.033}
+        new: {n: 118, total_r: 18.24, r_per_trade: 0.155, score: 1.879}
+      check: {base: null, new: null}
+      invented: ['+inv_range20_min [invented: range20 >= 0.9]', '+inv_trend_min [invented: trend >= 2.878]']
+  source: mql5-codebase-gold-index-h1-h4-scan#3
+market:
+  symbols: [NAS100]
+  timeframes: [H1]
+session:
+  timezone: UTC
+  days: [mon, tue, wed, thu, fri]
+  entry_windows:
+  - ['14:00', '20:00']
+  flatten: {before_weekend: false}
+  max_hold: 48h
+params: {sl_atr: 2.5, rr_tp: 1.2, macd_fast: 12, macd_slow: 26, macd_signal: 9, atr_len: 14}
+indicators:
+  macd: {fn: macd, fast: $macd_fast, slow: $macd_slow, signal: $macd_signal}
+  atr: {fn: atr, length: $atr_len}
+  inv_sma50: {fn: sma, source: close, length: 50}
+  inv_atr14: {fn: atr, length: 14}
+open:
+  long:
+    trigger: cross_above(macd.hist, 0)
+    order: {type: market}
+  short:
+    trigger: cross_below(macd.hist, 0)
+    order: {type: market}
+  one_position: true
+close:
+  stop_loss: {atr: $sl_atr}
+  take_profit: {atr: $sl_atr, mult: $rr_tp}
+  time_exit_bars: 48
+evolution:
+  tune:
+    sl_atr: {role: stop, min: 1.5, max: 3.5, step: 0.5}
+    rr_tp: {role: target, min: 0.8, max: 2.0, step: 0.2}
+  constraints: [rr_tp >= 0.8]
+  optional_filters:
+  - {name: inv_range20_min, when: '((close - lowest(low, 20)) / (highest(high, 20) - lowest(low, 20))) >= 0.9'}
+  - {name: inv_trend_min, when: ((close - inv_sma50) / inv_atr14) >= 2.878}
+risk: {size: default}
+filters:
+- {name: inv_range20_min, when: '((close - lowest(low, 20)) / (highest(high, 20) - lowest(low, 20))) >= 0.9'}
+- {name: inv_trend_min, when: ((close - inv_sma50) / inv_atr14) >= 2.878}

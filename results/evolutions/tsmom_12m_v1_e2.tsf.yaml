@@ -1,0 +1,93 @@
+# Evolution e2 of tsmom_12m@v1 (C-0280): for reading only, never loaded, backfilled or traded.
+# The chain's version, if any, is in strategies/tsmom_12m/; results/EVOLUTIONS.md.
+tsf: '1.1'
+meta:
+  id: tsmom_12m
+  version: 1e2
+  name: 12-month time-series momentum, monthly
+  author: manager
+  created: 2026-10-15
+  scope: {type: general}
+  description: '[GENERAL] Works on: XAUUSD, NAS100, EURUSD, GBPUSD, USDJPY, BTCUSD, XTIUSD. On the last trading
+    day of each month, go long when the close is above the close 12 months (252 trading days) earlier, short when
+    below; hold about four weeks, a 3-ATR daily stop. Hypothesis: 1-12-month trends continue (time-series momentum:
+    Moskowitz, Ooi & Pedersen 2012, J. Financial Economics 104(2), 58 futures 1965-2009; Hurst, Ooi & Pedersen 2017,
+    a century of evidence), and CTA returns are mostly this signal. Low turnover: 12 trades a year a symbol, so
+    spread costs barely matter; the swaps of ~20 nights a trade are charged. Tests knowledge K-trends-001 and K-algo-006.
+
+    '
+  tags: [trend, momentum, monthly, low-turnover]
+  lineage:
+    parent: tsmom_12m@v1
+    origin: evolver
+    created: 2026-10-15T06:42Z
+    changes:
+    - path: evolution.optional_filters.inv_vol_max
+      from: 'off'
+      to: 'on'
+      invented: {feature: vol, op: <=, cut: 0.956, side: null}
+    - path: evolution.optional_filters.inv_trend_short_min
+      from: 'off'
+      to: 'on'
+      invented: {feature: trend, op: '>=', cut: 1.813, side: short}
+    evidence:
+      chain: C-0280
+      evolution: 2
+      why: 'the climb (T-69): each step better than the one before on train (decide.climb_better: by the swing score
+        since T-120), the pick at least the base''s score with a total above 0 on check (decide.climb_check)'
+      steps: ['+inv_vol_max [invented: vol <= 0.956]', '+inv_trend_short_min [invented: trend >= 1.813 (short)]']
+      window:
+        train: ['2016-04-01', '2023-04-01']
+        check: ['2023-04-01', '2026-04-01']
+      train:
+        base: {n: 464, total_r: -22.84, r_per_trade: -0.049, score: -0.899}
+        new: {n: 115, total_r: 28.48, r_per_trade: 0.248, score: 2.18}
+      check: {base: null, new: null}
+      invented: ['+inv_vol_max [invented: vol <= 0.956]', '+inv_trend_short_min [invented: trend >= 1.813 (short)]']
+market:
+  symbols: [XAUUSD, NAS100, EURUSD, GBPUSD, USDJPY, BTCUSD, XTIUSD]
+  timeframes: [H4]
+  context_timeframes: [D1]
+session:
+  timezone: America/New_York
+  days: [mon, tue, wed, thu, fri, sat, sun]
+  flatten: {before_weekend: false}
+  max_hold: 27d
+params: {lookback: 252, sl_atr: 3.0}
+indicators:
+  atr_d: {fn: atr, length: 14, tf: D1}
+  day: {fn: sma, length: 1, tf: D1}
+  inv_atr14: {fn: atr, length: 14}
+  inv_atr100: {fn: atr, length: 100}
+  inv_sma50: {fn: sma, source: close, length: 50}
+filters:
+  both:
+  - {name: month_end, when: 'trading_days_to_month_end() == 0 and time_is("17:00")'}
+  - {name: inv_vol_max, when: (inv_atr14 / inv_atr100) <= 0.956}
+  short:
+  - {name: inv_trend_short_min, when: ((close - inv_sma50) / inv_atr14) >= 1.813}
+open:
+  long:
+    trigger: close > day[$lookback]
+    order: {type: market}
+  short:
+    trigger: close < day[$lookback]
+    order: {type: market}
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    price: {long: close - $sl_atr * atr_d, short: close + $sl_atr * atr_d}
+risk: {size: default}
+requirements:
+  history_bars: {D1: 270}
+evolution:
+  tune:
+    lookback:
+      choices: [63, 126, 252]
+    sl_atr: {min: 2.0, max: 5.0, step: 0.5}
+  max_changes_per_version: 1
+  objective: expectancy_r
+  optional_filters:
+  - {name: inv_vol_max, when: (inv_atr14 / inv_atr100) <= 0.956}
+  - {name: inv_trend_short_min, when: ((close - inv_sma50) / inv_atr14) >= 1.813, side: short}

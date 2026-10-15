@@ -1,0 +1,78 @@
+# Evolution e1 of rsi_trend_pullback@v1 (C-0278): for reading only, never loaded, backfilled or traded.
+# The chain's version, if any, is in strategies/rsi_trend_pullback/; results/EVOLUTIONS.md.
+tsf: '1.2'
+meta:
+  id: rsi_trend_pullback
+  version: 1e1
+  name: RSI momentum-resumption pullback in an uptrend
+  author: webharvester
+  created: 2026-10-15
+  scope: {type: general}
+  description: '[GENERAL] Works on: EURUSD, GBPUSD, USDJPY, XAUUSD, NAS100, GER40. Long-only trend-pullback. Price
+    above its 200-period EMA; RSI(14) dips below 45 and then crosses back above 45, enter at the close; exit when
+    RSI(14) falls back below 40. Source: arxum.com, "RSI Divergence Strategy: The High Win Rate Trap" (2026).
+
+    '
+  tags: [trend, pullback, momentum]
+  lineage:
+    parent: rsi_trend_pullback@v1
+    origin: evolver
+    created: 2026-10-15T06:30Z
+    changes:
+    - path: evolution.optional_filters.inv_body_min
+      from: 'off'
+      to: 'on'
+      invented: {feature: body, op: '>=', cut: 1.332, side: null}
+    evidence:
+      chain: C-0278
+      evolution: 1
+      why: 'the climb (T-69): each step better than the one before on train (decide.climb_better: by the swing score
+        since T-120), the pick at least the base''s score with a total above 0 on check (decide.climb_check)'
+      steps: ['+inv_body_min [invented: body >= 1.332]']
+      window:
+        train: ['2016-04-01', '2023-04-01']
+        check: ['2023-04-01', '2026-04-01']
+      train:
+        base: {n: 3198, total_r: -221.67, r_per_trade: -0.069, score: -1.756}
+        new: {n: 897, total_r: 64.38, r_per_trade: 0.072, score: 1.018}
+      check: {base: null, new: null}
+      invented: ['+inv_body_min [invented: body >= 1.332]']
+  source: explore-20261009-1928#1
+market:
+  symbols: [EURUSD, GBPUSD, USDJPY, XAUUSD, NAS100, GER40]
+  timeframes: [H1, H4]
+  context_timeframes: [D1]
+session:
+  timezone: UTC
+  days: [mon, tue, wed, thu, fri]
+  entry_windows:
+  - ['00:00', '23:59']
+  flatten: {before_weekend: false}
+  max_hold: 120h
+params: {trend_ema: 200, rsi_len: 14, rsi_mid: 45, rsi_exit: 40, sl_atr: 2.0}
+indicators:
+  ema_trend: {fn: ema, length: $trend_ema}
+  rsi: {fn: rsi, length: $rsi_len}
+  atr: {fn: atr, length: 14}
+  inv_atr14: {fn: atr, length: 14}
+open:
+  long:
+    trigger: close > ema_trend and cross_above(rsi, $rsi_mid)
+    order: {type: market}
+  max_per_day: 2
+  one_position: true
+close:
+  stop_loss: {atr: $sl_atr}
+evolution:
+  tune:
+    sl_atr: {role: stop}
+    rsi_mid: {role: entry, min: 40, max: 50, step: 5}
+    rsi_exit: {role: exit, min: 35, max: 45, step: 5}
+    trend_ema:
+      role: filter
+      choices: [100, 150, 200]
+  optional_filters:
+  - {name: inv_body_min, when: ((close - open) / inv_atr14) >= 1.332}
+risk: {size: default}
+filters:
+- {name: inv_body_min, when: ((close - open) / inv_atr14) >= 1.332}
