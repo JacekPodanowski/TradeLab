@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** running `explore-20261015-0230` since 2026-10-15T02:30:51Z
+**Agent:** idle
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -17,7 +17,7 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `explore-20261015-0123` | result in research/inbox/free/explore-20261015-0123.md (2026-10-15) · 37 searches of about 15 |
 | `explore-20261015-0143` | result in research/inbox/free/explore-20261015-0143.md (2026-10-15) · 18 searches of about 15 |
 | `explore-20261015-0201` | result in research/inbox/free/explore-20261015-0201.md (2026-10-15) · 3 searches of about 15 |
-| `explore-20261015-0230` | running |
+| `explore-20261015-0230` | result in research/inbox/free/explore-20261015-0230.md (2026-10-15) · 14 searches of about 15 |
 
 ## Imports
 
@@ -25,8 +25,9 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-10-15 | `formations/gold_rsi_extreme_ema_reversion.yaml` | explore-20261015-0201#3 | testing |
-| 2026-10-15 | `formations/session_vwap_stretch_fade.yaml` | explore-20261015-0201#2 | testing |
+| 2026-10-15 | `strategies/index_event_day_ftse_uk100/v1.tsf.yaml` | explore-20261015-0230#1 | testing |
+| 2026-10-15 | `gold_rsi_extreme_ema_reversion` |  | archived: rejected; 880 events; excess +0.02 R; as a trade -0.06R after costs on 956 |
+| 2026-10-15 | `session_vwap_stretch_fade` |  | archived: rejected; 5,041 events; excess -0.01 R; as a trade -0.18R after costs on 9,310 |
 | 2026-10-15 | `strategies/liquidity_sweep_mtf_xauusd/v1.tsf.yaml` | explore-20261015-0201#1 | testing |
 | 2026-10-15 | `four_bar_run_breakout` |  | archived: rejected (its inverse too); 22,988 events; excess -0.04 R |
 | 2026-10-15 | `usdjpy_london_open_momentum` | explore-20261015-0123#1 | archived: 3Y +0.018R/tr on 776 (not above +0.02: no edge now), 10Y -107.5R (-0.04R/tr) on  |
@@ -44,4 +45,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-14 | `beanbag_xauusd_m5_trend` | explore-20261014-0258#2 | archived: 3Y -0.19R/tr ±0.04 on 1549: loses now, the interval is below 0 |
 | 2026-10-14 | `strategies/usdjpy_dom7_short/v1.tsf.yaml` | explore-20261014-0239#1 | archived |
 | 2026-10-14 | `strategies/eurusd_dom16_long/v1.tsf.yaml` | explore-20261014-0239#1 | archived |
-| 2026-10-14 | `strategies/envelope_reversion_index/v1.tsf.yaml` | explore-20261014-0220#3 | testing |

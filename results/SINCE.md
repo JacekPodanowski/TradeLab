@@ -5,16 +5,16 @@ What the Lab produced since the Manager's and the Inventor's last run, then the 
 Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only (at the measured speed).
 
 ## Manager: since its last run (2026-10-14 23:17, 3ef70ff)
-- backfill: 7 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
+- backfill: 8 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
   - supertrend_ema200_trend@v10 (new): 3Y +0.26R/tr ±0.12 on 579 · 5Y +0.18R/tr ±0.09 on 915 · 10Y +0.14R/tr ±0.07 on 1635
   - keltner_d1_trend@v1 (new): 3Y +0.29R/tr ±0.25 on 131 · 5Y +0.28R/tr ±0.20 on 197 · 10Y +0.12R/tr ±0.13 on 377
   - m15_exhaustion_reversal@v1 (new): 3Y -0.01R/tr ±0.62 on 7 · 5Y -0.14R/tr ±0.52 on 10 · 10Y +0.13R/tr ±0.37 on 17
-  - … 4 more
+  - … 5 more
 - formation verdicts: 2 new or moved → results/formations/INDEX.md:
   - gold_rsi_extreme_ema_reversion: rejected (no edge: excess +0.02 R, 90% CI top +0.06 < 0.1; as a trade -0.06R after costs on 956)
   - session_vwap_stretch_fade: rejected (no edge: excess -0.01 R, 90% CI top +0.01 < 0.1; as a trade -0.18R after costs on 9310)
 - job answers: 10 new → results/jobs/<name>.md: auto-placebo-keltner_d1_trend-v1, auto-placebo-supertrend_ema200_trend-v10, auto-stress-keltner_d1_trend-v1 …
-- drafts from the free agents → research/intake.jsonl: 12 archived, 15 imported
+- drafts from the free agents → research/intake.jsonl: 12 archived, 16 imported
 - archived: 12 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-15 · **crt_sweep_entry** · 3Y -0.16R/tr ±0.01 on 28913: loses now, the interval is below 0
   - 2026-10-15 · **hidden_rsi_divergence_cont** · 3Y -0.032R/tr on 2239 (not above +0.02: no edge now), 10Y -466.3R (-0.06R/tr) on 7
@@ -29,16 +29,16 @@ Decisions left for the Manager:
 - formations inconclusive on all 10 years: fear_index_extreme_fear_rebound_wide, trend_crash_rebound_wide, disc_audusd_h1_252699_down06, disc_audusd_h4_252699_down01, disc_ger40_h1_252699_down06 …
 
 ## Inventor: since its last run (2026-10-15 00:25, 9d018da)
-- backfill: 7 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
+- backfill: 8 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
   - supertrend_ema200_trend@v10 (new): 3Y +0.26R/tr ±0.12 on 579 · 5Y +0.18R/tr ±0.09 on 915 · 10Y +0.14R/tr ±0.07 on 1635
   - keltner_d1_trend@v1 (new): 3Y +0.29R/tr ±0.25 on 131 · 5Y +0.28R/tr ±0.20 on 197 · 10Y +0.12R/tr ±0.13 on 377
   - m15_exhaustion_reversal@v1 (new): 3Y -0.01R/tr ±0.62 on 7 · 5Y -0.14R/tr ±0.52 on 10 · 10Y +0.13R/tr ±0.37 on 17
-  - … 4 more
+  - … 5 more
 - formation verdicts: 2 new or moved → results/formations/INDEX.md:
   - gold_rsi_extreme_ema_reversion: rejected (no edge: excess +0.02 R, 90% CI top +0.06 < 0.1; as a trade -0.06R after costs on 956)
   - session_vwap_stretch_fade: rejected (no edge: excess -0.01 R, 90% CI top +0.01 < 0.1; as a trade -0.18R after costs on 9310)
 - job answers: 10 new → results/jobs/<name>.md: auto-placebo-keltner_d1_trend-v1, auto-placebo-supertrend_ema200_trend-v10, auto-stress-keltner_d1_trend-v1 …
-- drafts from the free agents → research/intake.jsonl: 12 archived, 12 imported
+- drafts from the free agents → research/intake.jsonl: 12 archived, 13 imported
 - archived: 12 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-15 · **crt_sweep_entry** · 3Y -0.16R/tr ±0.01 on 28913: loses now, the interval is below 0
   - 2026-10-15 · **hidden_rsi_divergence_cont** · 3Y -0.032R/tr on 2239 (not above +0.02: no edge now), 10Y -466.3R (-0.06R/tr) on 7
@@ -49,7 +49,7 @@ Decisions left for the Inventor:
 - with the Inventor (7 days): apex_180d_breakout, btc_asian_sweep_reclaim, concretum_donchian_trend, ema200_adx_gold_cross, fx_ema_cross_daily_trend …
 - formations inconclusive on all 10 years: fear_index_extreme_fear_rebound_wide, trend_crash_rebound_wide, disc_audusd_h1_252699_down06, disc_audusd_h4_252699_down01, disc_ger40_h1_252699_down06 …
 
-## Inbox: 7 file(s) waiting → research/inbox/free/<name>.md
+## Inbox: 8 file(s) waiting → research/inbox/free/<name>.md
 - explore-20261014-2323: testable 3 (1 strategy, 2 formation), files imported 3
 - explore-20261015-0017: testable 4 (1 strategy, 3 formation), files imported 4
 - explore-20261015-0047: testable 3 (2 strategy, 1 rule), files imported 2
@@ -57,3 +57,4 @@ Decisions left for the Inventor:
 - explore-20261015-0123: testable 1 (1 strategy), files imported 1
 - explore-20261015-0143: testable 1 (1 formation), files imported 1
 - explore-20261015-0201: testable 3 (1 strategy, 2 formation), files imported 3
+- explore-20261015-0230: testable 3 (1 strategy, 2 rule), files imported 1

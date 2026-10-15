@@ -3,8 +3,7 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- formation **gold_rsi_extreme_ema_reversion**: rejected; 880 events; excess +0.02 R; as a trade -0.06R after costs on 956
-- formation **session_vwap_stretch_fade**: rejected; 5,041 events; excess -0.01 R; as a trade -0.18R after costs on 9,310
+- nothing
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-15 · **usdjpy_london_open_momentum** · 3Y +0.018R/tr on 776 (not above +0.02: no edge now), 10Y -107.5R (-0.04R/tr) on 2590: none overall
