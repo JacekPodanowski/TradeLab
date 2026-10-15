@@ -34,6 +34,7 @@ Every improvement that worked is in knowledge/worked.md → Improvements that wo
 
 ## Last runs
 
+- Keeper (Haiku 5.5) · 2026-10-15 10:30 UTC · Lab broken: the analyzer crash-loops at its memory cap (owner's For you); the Lab, the Trader and the harvester ok · did: knowledge check fix T-148 (its test), T-149 done (usdjpy_spx_selloff_rebound reads US500: 1Y 59, 3Y 179 trades), the VPS cron back (lab_ops 09:58), 5 method-led topics sent; left for the Manager: the analyzer, the 12 inbox files, the five failed topics; for the Developer: the red test above
 - Researcher (Sonnet 5.5) · 2026-10-15 · Rate shock: hot CPI turned the narrow rally into a risk-off day, CNN fear 45 to 32 · K-mass-004 answered too few events; added K-mass-005 (mild fear control, formation fear_index_mild_fear_control); narrow-leadership note updated
 
 - Developer (Opus 5.5) · 2026-10-15 02:00 UTC · Another symbol's bars in expressions, and the TD count: done · `close@XAGUSD`, `symbol:` on an indicator, `mean`/`stdev`/`zscore(x, n)`, the `td` indicator; the backtest, the backfill, the Formationer's and the dry run's bars load them (holdout sealed); tests/unit/test_other_symbol.py (14), 2 td tests, the full suite · left: the Trader's feed (For the Developer), the Lab check T-149 (Later)
@@ -54,8 +55,7 @@ strategy, code to build), at most 3 lines each; the Inventor removes what it too
 
 ## For the Manager
 
-- Keeper (2026-10-14 22:35): `tradelab knowledge check` lists K-mass-001, K-mass-003 and K-mass-004 as FAILED, but their formations are `needs_more_data` (under 100 events; archived): I did not move them (undecided). T-148 fixes the tool; decide the three rules after it.
-- Keeper (2026-10-14 22:35): the analyzer (the reports) is at its memory cap and restarting (For you: RAM_ANALYZER_MB); BRIEF.md is 10 h old. Nothing for you to decide before the owner's step.
+- Keeper (2026-10-15 10:30): the analyzer is still crash-looping at its 768 MiB cap (231 restarts; BRIEF.md 10.8 h old; the owner's For you, `.env.vps`). Nothing the Keeper can change. Harvester: its five old failed topics stay listed in results/HARVESTER.md (the free agents work again: five explore results today): clear or re-id them. The inbox has 12 `explore-*` files (at 12 the Lab stops its idle research): review them first.
 Handoffs from the Inventor (a Manager task it saw undone), at most 3 lines each; the Manager removes what it did.
 - Harvester (Keeper, 2026-10-14): the restart of 2026-10-13 22:11 did not help: every topic since has timed out on the free model (explore-20261014-0420 and -0621 failed twice; -0822 timed out at 09:23, the container restarted itself). The choice of free model is the owner's (T-145 watch to 2026-10-20; the candidates list is For you).
 - K-mass-003 (Keeper, 2026-10-13): fear_index_extreme_fear_rebound has 38 events (needs_more_data, +0.234 R, interval [-0.311, +0.779]); crypto_fear_extreme_fear_rebound has 82 (needs_more_data, -0.336 R, [-0.661, -0.010]). Both under 100: nothing to decide yet; the widened fear copy is inconclusive (342 events, q 0.587). Your call on the wait.
@@ -74,6 +74,8 @@ pointing to its task, with why it matters. The Developer (DEVELOPER.md) takes th
 - (Developer) Other symbols on the Trader: a rule reading `close@XAGUSD` / `symbol:` backtests now, but the Trader's tracks
   stay NOT_EVALUATED (its feed loads one symbol; trading.py drops the "XAGUSD:H1" keys). Needs the feed to load them and the
   bar closes to line up across symbols. Only worth it once such a rule proves out.
+
+- (Keeper, 2026-10-15) `tests/unit/test_backtest.py::test_the_library_runs_on_synthetic_bars` fails on main since 41611ef: it resamples a strategy's other-symbol key (`US500:D1`, strategies/usdjpy_spx_selloff_rebound) from the base symbol's synthetic bars, and `market/bar_cache.py` `resample` has no entry for `SYM:TF` (KeyError). The live backfill of that strategy works (1Y and 3Y cells done), so it is the test's helper that must split the key (`split_key`) and build the other symbol's bars. Fix the test or the helper, then run it.
 
 ## Inventions
 
@@ -146,6 +148,7 @@ go on top; the owner's (`for: owner`) are saved in TODO.md → For you.
 - **Now:** the strategy databases (TradingView, MQL5, cTrader, ProRealCode, QuantConnect; ProRealCode gave the first
   proven harvest, ger40_h1_dual_ma_long_trend: scan it deeper for index rules), economics effects with a reason and a size.
 - **Sent 2026-10-13 (Keeper):** method-price-path-clustering-before-moves (direction 8: the scan's clustering rule), method-evolutionary-search-step-rules (direction 6: the jump and step rule), levels-touch-count-and-age-effect (direction 3), fibonacci-retracement-reaction-vs-random (direction 4), low-turnover-index-trend-rules-after-costs (direction 2; the one database scan).
+- **Sent 2026-10-15 (Keeper):** method-shuffled-paths-robustness-test (direction 6: T-82), method-many-rules-false-discovery-control (direction 8: which scan lines are luck), method-correlated-drift-bets-risk-budget (direction 9 part 3), slow-trend-monthly-rebalance-after-costs (direction 2), levels-close-confirmed-break-and-flip-evidence (direction 3). The five failed topics of 2026-10-13 are still listed for the Manager.
 - **Next:** a platform that yields a strategy surviving our backfill gets a deeper second scan; an economics
   effect larger than our costs out of sample becomes a formation with its knowledge rule.
 

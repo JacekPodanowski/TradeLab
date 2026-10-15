@@ -106,3 +106,15 @@ def test_every_named_test_gets_its_current_answer(tmp_path):
     assert "formation open" not in text.split("**Tested by:** formation open")[1].split("###")[0].replace(
         "**Tested by:** formation open", "")                   # no verdict yet: nothing written
     assert sync_results(root, tmp_path / "data") == []          # nothing new: no file changes
+
+
+def test_an_archived_inconclusive_formation_is_not_a_rejection(tmp_path):
+    root = _repo(tmp_path, "".join([
+        r(1, "**Tested by:** formation inc (needs_more_data)"),
+        r(2, "**Tested by:** formation old (rejected)"),
+    ]))
+    (root / "formations" / "archive" / "inc.yaml").write_text("status: needs_more_data\n")
+    out = check(root)
+    assert any("K-gold-001" in x for x in out["test"])
+    assert not any("K-gold-001" in x for x in out["fail"])
+    assert any("K-gold-002" in x for x in out["fail"])

@@ -39,11 +39,15 @@ SKIP = {"README.md", "compendium.md", "worked.md", "failed.md"}   # compendium.m
 
 
 def _formation(root: Path, fid: str) -> str | None:
-    """Its status, 'archived' when in formations/archive/, None when it doesn't exist."""
+    """Its verdict status; an archived one keeps its verdict (an inconclusive one is not a rejection), and
+    'archived' when the file has none. None when it doesn't exist."""
     p = root / "formations" / f"{fid}.yaml"
     if p.exists():
         return str((yaml.safe_load(p.read_text(encoding="utf-8")) or {}).get("status"))
-    return "archived" if (root / "formations" / "archive" / f"{fid}.yaml").exists() else None
+    a = root / "formations" / "archive" / f"{fid}.yaml"
+    if a.exists():
+        return str((yaml.safe_load(a.read_text(encoding="utf-8")) or {}).get("status") or "archived")
+    return None
 
 
 def _strategy(root: Path, fam: str) -> str | None:

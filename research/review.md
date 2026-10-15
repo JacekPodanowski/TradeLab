@@ -1,6 +1,6 @@
 ---
 at: 2026-10-15 02:00 UTC
-lab: not read (the Developer builds; the Keeper checks the Lab)
+lab: broken: the analyzer crash-loops at its memory cap (owner's For you: RAM_ANALYZER_MB); the Lab and the Trader ok (the Keeper checks the Lab)
 by: Developer (Opus 5.5)
 ---
 # A strategy can now read a second symbol, and the TD count exists
