@@ -3,8 +3,7 @@
 Written by the research worker after each evolver step (T-43), from data/evolver/ (docs/EVOLUTION.md). The chains themselves, round by round: results/EVOLUTIONS.md.
 
 - **waits:** no
-- **noise test:** C-0254 w52wh_long@v1: path 63 of 100, 1 of 62 at least as good as its gain +1.416R a trade
-- **climbing:** C-0254/N063 w52wh_long@v1, stage base, e0, round 0, since 2026-10-15T03:20, 0 backtests (0 from backfill cells), 3 queued
+- **climbing:** C-0257 keltner_d1_trend@v1, stage variants, e0, round 1, since 2026-10-15T03:35, 80 backtests (3 from backfill cells), 73 queued
 
 ## Last search per family
 
@@ -12,7 +11,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 |---|---|---|---|---|---|---|---|
 | bb_rsi_mean_reversion_h4 | bb_rsi_mean_reversion_h4@v2 · costs_v3 · climb2 | 2026-10-11T21:45 | nothing | 0.01 | 54 | 2 | no evolution: no step better on train, at full and half steps |
 | chandelier_exit_trend | chandelier_exit_trend@v1 · costs_v3 · climb2 | 2026-10-11T23:54 | nothing | 0.01 | 66 | 2 | no evolution: no step better on train, at full and half steps |
-| crypto_donchian_trend | crypto_donchian_trend@v3 · costs_v3 · climb4 | 2026-10-14T13:53 | nothing | 0.01 | 64 | 0 | no evolution: no step better on train, at full and half steps |
+| crypto_donchian_trend | crypto_donchian_trend@v2 · costs_v3 · climb4 | 2026-10-15T03:35 | refused | 0.00 | 2 | 0 | the base on train: 77 trades < 100 |
 | crypto_ma_momentum_d1 | crypto_ma_momentum_d1@v1 · costs_v3 · climb4 | 2026-10-14T13:46 | refused | 0.00 | 2 | 0 | the base on train: 79 trades < 100 |
 | d1_breakout_55_h4 | d1_breakout_55_h4@v1 · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 | 2026-10-07T12:32 | error | 0.01 | 9 | 0 | TraderError: HTTP 503: BLOCKED_PAYLOAD_TYPE: You are being rate limited |
 | disc_nas100_h1_252699_up06_f | disc_nas100_h1_252699_up06_f@v1 · costs_v3 · climb2 | 2026-10-12T00:55 | nothing | 0.01 | 39 | 0 | no evolution: no step better on train, at full and half steps |
@@ -50,7 +49,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 | index_tom_quarter_end | index_tom_quarter_end@v1 · costs_v3 · climb2 | 2026-10-13T11:39 | refused | 0.00 | 3 | 0 | the base on train: 99 trades < 100 |
 | index_trend_hold | index_trend_hold@v1 · costs_v3 · climb2 | 2026-10-12T03:05 | nothing | 0.04 | 101 | 1 | no evolution: no step better on train, at full and half steps |
 | intraday_momentum | intraday_momentum@v1 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T14:05 | refused | 0.13 | 40 | 0 | no finding: best entry_time 15:30→15:00: p 0.0231 > level 0.000113 (LORD++ test 18, 0 earlier discoveries) (18 tried in the family) |
-| keltner_breakout | keltner_breakout@v7 · costs_v3 · climb4 | 2026-10-14T13:46 | nothing | 0.00 | 317 | 0 | no evolution: no step better on train, at full and half steps |
+| keltner_breakout | keltner_breakout@v6 · costs_v3 · climb4 | 2026-10-15T03:35 | nothing | 0.02 | 317 | 0 | no evolution: no step better on train, at full and half steps |
 | london_breakout | london_breakout@v1 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T14:21 | refused | 0.25 | 84 | 0 | no finding: best +trend_h1_l: d +0.03R < 0.10 p=0.0758 (36 tried in the family) |
 | london_breakout>EURUSD | london_breakout@v1>EURUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T17:58 | refused | 0.11 | 28 | 0 | no finding: best +trend_h1_l: d +0.04R < 0.10 p=0.17 (54 tried in the family) |
 | london_breakout>GBPUSD | london_breakout@v1>GBPUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T17:51 | refused | 0.10 | 28 | 0 | no finding: best +trend_h1_l: d +0.07R < 0.10 p=0.0471 (45 tried in the family) |
@@ -102,7 +101,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 | vwap_reversion>NAS100 | vwap_reversion@v1>NAS100 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T20:37 | refused | 0.09 | 24 | 0 | no finding: best time_exit 2h→1h: d +0.01R < 0.10 p=0.268 (51 tried in the family) |
 | vwap_reversion>XAUUSD | vwap_reversion@v1>XAUUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T20:31 | refused | 0.10 | 24 | 0 | no finding: best +h1_flat: d +0.03R < 0.10 p=0.0619 (44 tried in the family) |
 | vwap_trend_pullback | vwap_trend_pullback@v1 · costs_v3 · climb4 | 2026-10-14T13:46 | nothing | 0.00 | 140 | 0 | no evolution holds on check: at least the base's score there, on a total above 0 |
-| w52wh_long | w52wh_long@v1 · costs_v3 · climb2 | 2026-10-11T19:24 | nothing | 0.00 | 39 | 0 | no evolution: no step better on train, at full and half steps |
+| w52wh_long | w52wh_long@v1 · costs_v3 · climb4 | 2026-10-15T03:33 | noise | 13.53 | 3917 | 1 | the climb finds as much on shuffled prices: gain +1.416R a trade; 2 of 64 shuffled paths at least as good (best +1.591), p ≥ 0.030 > 0.02 |
 | xauusd_asia_drift | xauusd_asia_drift@v1 · costs_v3 · climb2 | 2026-10-11T19:31 | nothing | 0.00 | 7 | 0 | no evolution: no step better on train, at full and half steps |
 | xauusd_d1_regime_pullback | xauusd_d1_regime_pullback@v1 · costs_v3 · climb2 | 2026-10-12T00:18 | nothing | 0.05 | 49 | 1 | no evolution: no step better on train, at full and half steps |
 | xauusd_h4_breakout_ema | xauusd_h4_breakout_ema@v1 · costs_v3 · climb4 | 2026-10-14T13:52 | nothing | 0.04 | 173 | 0 | no evolution holds on check: at least the base's score there, on a total above 0 |
@@ -111,12 +110,6 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 
 ## Last 30 events
 
-- 2026-10-14T13:46 REFUSED vwap_trend_pullback variant=vwap_trend_pullback@v1 search=C-0239: no evolution holds on check: at least the base's score there, on a total above 0
-- 2026-10-14T13:46 SEARCH crypto_ma_momentum_d1 variant=crypto_ma_momentum_d1@v1 search=C-0240: climb (10Y +88.0R on 138): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
-- 2026-10-14T13:46 REFUSED crypto_ma_momentum_d1 variant=crypto_ma_momentum_d1@v1 search=C-0240: the base on train: 79 trades < 100
-- 2026-10-14T13:46 SEARCH golden_master variant=golden_master@v8 search=C-0241: climb (10Y +58.7R on 430): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
-- 2026-10-14T13:46 REFUSED golden_master variant=golden_master@v8 search=C-0241: too few trades to check (each evolution under 100 on check)
-- 2026-10-14T13:46 SEARCH xauusd_h4_donchian variant=xauusd_h4_donchian@v5 search=C-0242: climb (10Y +45.4R on 301): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
 - 2026-10-14T13:46 REFUSED xauusd_h4_donchian variant=xauusd_h4_donchian@v5 search=C-0242: no evolution: no step better on train, at full and half steps
 - 2026-10-14T13:46 SEARCH ichimoku_gold_breakout variant=ichimoku_gold_breakout@v1 search=C-0243: climb (10Y +40.6R on 1050): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
 - 2026-10-14T13:50 REFUSED ichimoku_gold_breakout variant=ichimoku_gold_breakout@v1 search=C-0243: too few trades to check (each evolution under 100 on check)
@@ -141,3 +134,9 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 - 2026-10-14T14:01 SEARCH gold_turn_of_month variant=gold_turn_of_month@v1 search=C-0253: climb (10Y +21.3R on 150): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
 - 2026-10-14T14:01 REFUSED gold_turn_of_month variant=gold_turn_of_month@v1 search=C-0253: no evolution: no step better on train, at full and half steps
 - 2026-10-14T14:01 SEARCH w52wh_long variant=w52wh_long@v1 search=C-0254: climb (10Y +18.9R on 227): train 2016-04-01..2023-04-01, check ..2026-04-01, 3 tracks
+- 2026-10-15T03:33 REFUSED w52wh_long variant=w52wh_long@v1 search=C-0254: the climb finds as much on shuffled prices: gain +1.416R a trade; 2 of 64 shuffled paths at least as good (best +1.591), p ≥ 0.030 > 0.02
+- 2026-10-15T03:33 SEARCH keltner_breakout variant=keltner_breakout@v6 search=C-0255: climb (10Y +251.0R on 3454): train 2016-04-01..2023-04-01, check ..2026-04-01, 10 tracks
+- 2026-10-15T03:35 REFUSED keltner_breakout variant=keltner_breakout@v6 search=C-0255: no evolution: no step better on train, at full and half steps
+- 2026-10-15T03:35 SEARCH crypto_donchian_trend variant=crypto_donchian_trend@v2 search=C-0256: climb (10Y +67.8R on 126): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
+- 2026-10-15T03:35 REFUSED crypto_donchian_trend variant=crypto_donchian_trend@v2 search=C-0256: the base on train: 77 trades < 100
+- 2026-10-15T03:35 SEARCH keltner_d1_trend variant=keltner_d1_trend@v1 search=C-0257: climb (10Y +43.4R on 377): train 2016-04-01..2023-04-01, check ..2026-04-01, 8 tracks

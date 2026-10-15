@@ -3,7 +3,7 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- formation **overnight_first_half_reversal**: rejected; 5,337 events; excess -0.01 R; as a trade -0.34R after costs on 9,894
+- nothing
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-15 · **usdjpy_london_open_momentum** · 3Y +0.018R/tr on 776 (not above +0.02: no edge now), 10Y -107.5R (-0.04R/tr) on 2590: none overall
@@ -586,6 +586,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - **turtle_fixed_bracket**: 3Y +0.043R/tr on 280 works now, but 10Y -66.0R (-0.07R/tr) on 891: a new regime, or luck? (with the Inventor since 2026-10-13)
 - **xagusd_h1_ema_cross**: 10Y done with 16 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-10)
 - **xauusd_asia_drift**: 3Y +0.044R/tr on 771 works now, but 10Y -105.8R (-0.04R/tr) on 2576: a new regime, or luck? (with the Inventor since 2026-10-09)
+- **xauusd_h1_trend_follow_or**: 3Y +0.028R/tr on 735 works now, but 10Y -104.6R (-0.05R/tr) on 2242: a new regime, or luck? (with the Inventor since 2026-10-15)
 - **xauusd_vwap_ema_regime**: 3Y +0.065R/tr on 1219 works now, but 10Y -395.0R (-0.09R/tr) on 4237: a new regime, or luck? (with the Inventor since 2026-10-13)
 - **xrp_d1_adx_directional**: 10Y done with 59 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-11)
 - **xrp_d1_bb_breakout**: 10Y done with 60 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-11)

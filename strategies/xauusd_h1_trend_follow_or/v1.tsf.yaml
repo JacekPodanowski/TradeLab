@@ -1,0 +1,142 @@
+# Harvested from explore-20261015-0314#2 by the free research agents (2026-10-15); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: xauusd_h1_trend_follow_or
+  version: 1
+  name: XAUUSD H1 long-only trend follow (EMA200 + ADX, OR of MACD/Stoch/EMA triggers, 4.8R target)
+  author: webharvester
+  created: '2026-10-15'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD, H1. Long only. Trend filter: previous close above EMA(200). Momentum filter: ADX(14)
+    >= 20. Entry: any one of three bar-close crossovers fires — MACD line crosses above its signal, Stochastic %K crosses
+    above %D with %K below 60, or EMA(9) crosses above EMA(21). Stop 1.25 ATR(14), target 6.0 ATR (about 4.8R), no trailing;
+    a position held longer than 60 H1 bars is closed at market. Evaluated once per completed H1 bar. Revisits the gold "EMA200
+    + ADX cross" line (name ema200_adx_gold_cross) with new evidence: an OR of three independent crossovers (not one), a 6-ATR
+    target, a 60-bar time stop, a stated 2022-2023 in-sample / 2024-2026 out-of-sample split, and a measured 0.30 spread.
+    Source: https://github.com/maker-tung/xauusd-trend-follow
+
+    '
+  tags:
+  - trend
+  - momentum
+  - gold
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261015-0314#2
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - H1
+  context_timeframes:
+  - H4
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 60h
+params:
+  ema_trend: 200
+  ema_fast: 9
+  ema_slow: 21
+  adx_min: 20
+  stoch_max: 60
+  sl_atr: 1.25
+  tp_mult: 4.8
+indicators:
+  ema_trend:
+    fn: ema
+    length: $ema_trend
+  ema_fast:
+    fn: ema
+    length: $ema_fast
+  ema_slow:
+    fn: ema
+    length: $ema_slow
+  adx:
+    fn: adx
+    length: 14
+  macd:
+    fn: macd
+    fast: 12
+    slow: 26
+    signal: 9
+  stoch:
+    fn: stoch
+    k: 5
+    d: 3
+  atr:
+    fn: atr
+    length: 14
+filters:
+- name: uptrend
+  when: close > ema_trend
+- name: momentum
+  when: adx.adx >= $adx_min
+open:
+  long:
+    trigger: cross_above(macd.line, macd.signal) or (cross_above(stoch.k, stoch.d) and stoch.k < $stoch_max) or cross_above(ema_fast,
+      ema_slow)
+    order:
+      type: market
+  max_per_day: 6
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    atr: $sl_atr
+    mult: $tp_mult
+  time_exit_bars: 60
+evolution:
+  tune:
+    ema_fast:
+      role: entry
+      choices:
+      - 5
+      - 9
+      - 12
+      - 20
+    ema_slow:
+      role: entry
+      choices:
+      - 21
+      - 34
+      - 50
+      - 55
+    adx_min:
+      role: filter
+      min: 14
+      max: 26
+      step: 4
+    stoch_max:
+      role: filter
+      min: 50
+      max: 80
+      step: 10
+    sl_atr:
+      role: stop
+      min: 0.75
+      max: 2.0
+      step: 0.25
+    tp_mult:
+      role: exit
+      min: 3.0
+      max: 6.0
+      step: 0.5
+  constraints:
+  - tp_mult >= 2.0
+risk:
+  size: default

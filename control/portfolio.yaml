@@ -77,6 +77,8 @@ families:
   vortex_approx_15m: {enabled: false}   # harvested explore-20261015-0106#1 2026-10-15
   liquidity_sweep_mtf_xauusd: {enabled: false}   # harvested explore-20261015-0201#1 2026-10-15
   index_event_day_ftse_uk100: {enabled: false}   # harvested explore-20261015-0230#1 2026-10-15
+  xauusd_h1_trend_follow_or: {enabled: false}   # harvested explore-20261015-0314#2 2026-10-15
+  golden_cross_h1_gold: {enabled: false}   # harvested explore-20261015-0325#2 2026-10-15
 #  london_breakout: {enabled: true, pin: [v3], prune: [v2, v5], note: "v3 best E after costs"}
 #  rsi2_reversion:  {enabled: false, note: "E CI < 0 in all 4 variants"}
 

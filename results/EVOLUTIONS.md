@@ -2,7 +2,39 @@
 
 The evolver's climb (T-69, docs/EVOLUTION.md §4): from a family's best version, every round tries each tune param one step down and up and each optional filter on or off on **train** (and, T-144, up to 3 invented filters: cuts of the trades' own features, judged at 1.5 standard errors), keeps the steps better than the current best (total and R a trade higher, 80-125% of its trades, the gain >= 1 standard error, >= 60% of the years), combines them, and the round's best is evolution e<k>. **Check** (the last 36 months before the holdout) is read once, after the chain: the pick is the latest evolution at least the base's total and R a trade there, on >= 100 trades. Hints = how far the round's starting trades went (MFE, from the backtest's own record): the why of a change, never its judge.
 
-**Now:** noise test of C-0254 w52wh_long@v1: path 63 of 100, 1 of 62 at least as good as its gain +1.416R a trade.
+**Now:** C-0257 keltner_d1_trend@v1 (10Y +43.4R on 377), stage variants, e0 after 1 round(s); each round's numbers below once it ends.
+
+## crypto_donchian_trend: C-0256 from crypto_donchian_trend@v2 · 2026-10-15 · **refused**
+
+the base on train: 77 trades < 100. Qualified by 10Y +67.8R on 126; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: -; 2 backtests (0 from backfill cells), 0.0 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+
+## keltner_breakout: C-0255 from keltner_breakout@v6 · 2026-10-15 · **nothing**
+
+no evolution: no step better on train, at full and half steps. Qualified by 10Y +251.0R on 3454; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 317 backtests (0 from backfill cells), 0.02 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | - | +85.2R (+0.037R/tr, 2273, score 0.93) | - | 20 (invented: vol <= 1.053, weekday >= 3, trend >= 4.251; 71 cuts made) | 0 | losers at +1R first 24%, winners' MFE 2.42R, TP 0%, stops back +1R 26% | no |
+| 2 (½ step) | e1 | - | +85.2R (+0.037R/tr, 2273, score 0.93) | - | 5 | 0 | losers at +1R first 24%, winners' MFE 2.42R, TP 0%, stops back +1R 26% | no |
+
+## w52wh_long: C-0254 from w52wh_long@v1 · 2026-10-15 · **noise**
+
+the climb finds as much on shuffled prices: gain +1.416R a trade; 2 of 64 shuffled paths at least as good (best +1.591), p ≥ 0.030 > 0.02. Qualified by 10Y +18.9R on 227; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 3917 backtests (1 from backfill cells), 13.53 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | +group crypto: BTCUSD,ETHUSD,XRPUSD,SOLUSD,XMRUSD (symbol) | +5.8R (+0.047R/tr, 124, score 0.61) | +49.3R (+0.304R/tr, 162, score 2.02) | 18 (invented: range100 >= 0.585, hour <= 17; 5 cuts made) | 1 | losers at +1R first 7%, winners' MFE 0.81R, TP 0%, stops back +1R 18% | yes |
+| 2 | e2 | - | +49.3R (+0.304R/tr, 162, score 2.02) | - | 18 (invented: range100 >= 0.657, trend_d1 >= 1.934, range20 <= 0.96; 18 cuts made) | 0 | losers at +1R first 8%, winners' MFE 1.01R, TP 0%, stops back +1R 12% | no |
+| 3 (½ step) | e2 | - | +49.3R (+0.304R/tr, 162, score 2.02) | - | 6 | 0 | losers at +1R first 8%, winners' MFE 1.01R, TP 0%, stops back +1R 12% | no |
+
+Check (base: +12.6R (+0.121R/tr, 104, score 1.39)):
+
+- e1 (+group crypto: BTCUSD,ETHUSD,XRPUSD,SOLUSD,XMRUSD (symbol)): train +49.3R (+0.304R/tr, 162, score 2.02), check +31.6R (+0.233R/tr, 136, score 1.47): 136 trades; check score +1.39→+1.47, total +12.6→+31.6R ← **the pick**
+
+Noise test (the same climb on shuffled prices): **failed**: gain +1.416 in score; 2 of 64 paths at least as good (their best +1.591), p 0.0297, needs ≤ 0.02 on 100; 3596 backtests on noise.
 
 ## gold_turn_of_month: C-0253 from gold_turn_of_month@v1 · 2026-10-14 · **nothing**
 

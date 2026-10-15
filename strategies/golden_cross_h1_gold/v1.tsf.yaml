@@ -1,0 +1,101 @@
+# Harvested from explore-20261015-0325#2 by the free research agents (2026-10-15); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: golden_cross_h1_gold
+  version: 1
+  name: Golden cross 50/200 on 1H gold, long only
+  author: webharvester
+  created: '2026-10-15'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD. Enter long on a cross of the 50-bar above the 200-bar simple average of the 1-hour
+    closes; trade every hour of the 24-hour session and hold over weekends; exit on the opposite (death) cross. The source''s
+    surviving variant uses no stop and no target; the stop and target here are left wide so the draft behaves like the source
+    while still letting TradeLab tighten them. Revisits our failed moving-average trend lines; the new evidence is an honest
+    protocol: 387 trades, 2004-2026, +646 R, PF 1.91, above its shifted-state control at the 99.4th percentile, but Inconclusive
+    (thin/gappy development data), fails in dollars and percent, and does not beat buy-and-hold. Source: https://ripbacktest.com/posts/golden-cross-1-hour/
+
+    '
+  tags:
+  - trend
+  - moving-average
+  - daily-context
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261015-0325#2
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - H1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 30d
+params:
+  fast: 50
+  slow: 200
+  sl_atr: 6.0
+  tp_rr: 10.0
+indicators:
+  ma_fast:
+    fn: sma
+    length: $fast
+  ma_slow:
+    fn: sma
+    length: $slow
+  atr:
+    fn: atr
+    length: 14
+open:
+  long:
+    trigger: cross_above(ma_fast, ma_slow)
+    order:
+      type: market
+  max_per_day: 2
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    atr: $sl_atr
+    mult: $tp_rr
+  exit_when: cross_below(ma_fast, ma_slow)
+evolution:
+  tune:
+    fast:
+      role: entry
+      choices:
+      - 20
+      - 50
+    slow:
+      role: entry
+      choices:
+      - 100
+      - 200
+    sl_atr:
+      role: stop
+      min: 2.0
+      max: 12.0
+      step: 1.0
+    tp_rr:
+      role: exit
+      min: 3.0
+      max: 20.0
+      step: 1.0
+  constraints:
+  - slow > fast
+risk:
+  size: default
