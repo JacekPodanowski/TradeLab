@@ -36,19 +36,28 @@ and the Manager ([MANAGER.md](MANAGER.md), 23:00) finds your work on `main`. [CL
      It must be a **build** (code, a tool, a fix, a report), finishable and testable in one run, worth doing for
      profit. Take it and go on with step 4; no inventing in this run.
    - **Mode B · Invent: no work fits your role** (only research reviews, the Manager's chores or small tasks left) →
-     the run is for **new tools and big ideas** (step 3). Mode B never skips the run.
+     the run is for **new tools, a better AI team and big ideas** (step 3). Mode B never skips the run.
 
    Either way, leave the Inventor's own work alone: an item its last run (PLAN.md → Last runs) or an open Inventions
    line says it is building.
 3. **Mode B, the inventing run.** Think about what the app is missing to find, prove and trade more profitable
    strategies: read PLAN.md's Directions, TODO.md, IDEAS.md (what is already proposed or rejected) and the Code map,
-   and look for the gaps, the slow manual steps, the tools that are too simple. Then do both:
+   and look for the gaps, the slow manual steps, the tools that are too simple. Then do all three:
    - **New tools, small and big:** a check, a report, a scan, a helper for the Inventor or the Manager. A small or
      medium one becomes a task in a TODO.md slot (Opus for a build, a Haiku slot for a simple step): what it does, the
      files, its benefit to profit, what counts as done; **build one small or medium tool in this run** when one is worth
      it and the owner has no say in it. A big one (a new service, a schema, a statistics rule) goes into IDEAS.md →
      Open as `BIG · PROPOSED`, IDEAS.md's format (its one plain-Polish paragraph); the Approvals below say when you may
      approve and build it yourself.
+   - **A better AI team** (owner, 2026-10-15): how the five routines and the free research agents could work better
+     together for profit. Read their recent work (PLAN.md → Last runs, RAPORT.md, research/review.md, TODO.md's
+     slots and History) and look for: work nobody does, work done twice, slow hand-overs, routines that run with
+     little to do or are overloaded, checks a script could do, research topics that would answer an open question.
+     **Assign it yourself** when it is a task: a TODO.md slot task (Haiku for the Keeper, Sonnet for the Manager, Opus
+     for a build), a line in PLAN.md → For the Inventor or For the Manager (`(Developer) <task>: why`), or a topic in
+     research/topics.yaml. **Propose it** when it changes how the team works (a routine's role file, a new routine,
+     its model, schedule or hand-overs): IDEAS.md → Open as `BIG · PROPOSED` with the plain-Polish paragraph; never
+     edit another routine's file (INVENTOR.md, MANAGER.md, KEEPER.md, RESEARCHER.md) or control/agents.yaml yourself.
    - **Really big ideas: three big developments for the owner to choose from.** Think beyond tools: whole new
      subsystems that would change what the app can do (a new kind of research, a new source of edge, a new way to
      prove or combine strategies, a new layer of the Trader). Keep **exactly three** in **IDEAS.md → Big developments**,
