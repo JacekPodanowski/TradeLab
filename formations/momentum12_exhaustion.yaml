@@ -1,0 +1,70 @@
+# Harvested from explore-20261015-0017#3 by the free research agents (2026-10-15); imported untested (T-64).
+formation: '1'
+id: momentum12_exhaustion
+name: 12-bar momentum exhaustion
+kind: reversal
+source:
+  type: practitioner
+  ref: FX structural momentum screen (frozen models)
+  link: https://github.com/YannVladimir/fx-structural-momentum-bot
+  summary: 'Strong directional momentum over 12 bars; bar closes in the direction of that momentum but forms a rejection wick
+    outside the prior range and back inside, indicating exhaustion of the impulse.
+
+    '
+  harvest: explore-20261015-0017#3
+description: 'Momentum exhaustion: price moved in direction over ~12 bars; the completed bar tests the extreme and fails to
+  hold, closing inside the preceding bar''s range. This is a compact exhaustion formation suitable for intraday timeframes.
+
+  '
+market:
+  symbols:
+  - EURUSD
+  - GBPUSD
+  - USDJPY
+  timeframes:
+  - M15
+  - H1
+session:
+  timezone: UTC
+  windows:
+  - - 00:00
+    - '23:59'
+params: {}
+indicators:
+  atr:
+    fn: atr
+    length: 14
+detect:
+  long: close[2] < close[1] and close[3] < close[1] and close[4] < close[1] and close[5] < close[1] and close[6] < close[1]
+    and close[7] < close[1] and close[8] < close[1] and close[9] < close[1] and close[10] < close[1] and close[11] < close[1]
+    and close[12] < close[1] and high[1] > high[2] and close[1] <= high[2] and close[1] >= low[2]
+  short: close[2] > close[1] and close[3] > close[1] and close[4] > close[1] and close[5] > close[1] and close[6] > close[1]
+    and close[7] > close[1] and close[8] > close[1] and close[9] > close[1] and close[10] > close[1] and close[11] > close[1]
+    and close[12] > close[1] and low[1] < low[2] and close[1] >= low[2] and close[1] <= high[2]
+claim:
+  horizon_bars: 1
+  direction: against
+  move_atr: 0.6
+status: rejected
+results:
+  tested: '2026-10-15'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 38249
+  excess_r: 0.005
+  ci: [0.0, 0.01]
+  p: 0.09275
+  q: 0.4444
+  hit: 0.323
+  baseline_hit: 0.318
+  backtest:
+    trades: 42586
+    e_r: -0.171
+    ci: [-0.176, -0.166]
+    pf: 0.48
+    total_r: -7261.7
+    cost_atr: 0.195
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.01 R, 90% CI top +0.01 < 0.1; as a trade -0.17R after costs on 42586'
+  report: results/formations/momentum12_exhaustion.md

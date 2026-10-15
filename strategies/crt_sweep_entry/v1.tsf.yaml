@@ -1,0 +1,87 @@
+# Harvested from explore-20261015-0017#4 by the free research agents (2026-10-15); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: crt_sweep_entry
+  version: 1
+  name: CRT sweep reversal (strategy form)
+  author: webharvester
+  created: '2026-10-15'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: EURUSD, GBPUSD, XAUUSD. Candle Range Theory (CRT): enter after a completed CRT bar sweeps
+    one side of the prior bar with lower wick >= 2*body (bullish) and closes back inside C1''s range; stop at the CRT bar''s
+    extreme (invalidation), target at C1''s opposite extreme (C1 high for bullish). This is a testable strategy form of the
+    CRT formation.
+
+    '
+  tags:
+  - reversal
+  - sweep
+  - crt
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261015-0017#4
+market:
+  symbols:
+  - EURUSD
+  - GBPUSD
+  - XAUUSD
+  timeframes:
+  - M15
+  - H1
+  context_timeframes:
+  - H4
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 6h
+params:
+  sl_atr: 1.0
+  tp_atr: 0.9
+indicators:
+  atr:
+    fn: atr
+    length: 14
+filters: []
+open:
+  long:
+    trigger: low[1] < low[2] and high[1] <= high[2] and min(open[1],close[1]) - low[1] >= 2.0 * abs(close[1]-open[1]) and
+      close[1] >= low[2] and close[1] <= high[2]
+    order:
+      type: market
+  short:
+    trigger: high[1] > high[2] and low[1] >= low[2] and high[1] - max(open[1],close[1]) >= 2.0 * abs(close[1]-open[1]) and
+      close[1] >= low[2] and close[1] <= high[2]
+    order:
+      type: market
+  max_per_day: 20
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    atr: $tp_atr
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+    tp_atr:
+      role: exit
+      min: 0.5
+      max: 1.5
+      step: 0.1
+  constraints: []
+risk:
+  size: default

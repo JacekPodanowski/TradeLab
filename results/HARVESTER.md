@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** running `explore-20261015-0017` since 2026-10-15T00:17:51Z
+**Agent:** idle
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -17,7 +17,7 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `explore-20261014-0822` | failed (2 tries): give it a new id to run it again |
 | `explore-20261014-1023` | failed (2 tries): give it a new id to run it again |
 | `explore-20261014-2323` | result in research/inbox/free/explore-20261014-2323.md (2026-10-15) · 3 searches of about 15 |
-| `explore-20261015-0017` | running |
+| `explore-20261015-0017` | result in research/inbox/free/explore-20261015-0017.md (2026-10-15) · 24 searches of about 15 |
 
 ## Imports
 
@@ -25,6 +25,10 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-10-15 | `strategies/crt_sweep_entry/v1.tsf.yaml` | explore-20261015-0017#4 | testing |
+| 2026-10-15 | `formations/momentum12_exhaustion.yaml` | explore-20261015-0017#3 | testing |
+| 2026-10-15 | `formations/range20_failed_breakout.yaml` | explore-20261015-0017#2 | testing |
+| 2026-10-15 | `formations/crt_sweep_reversal.yaml` | explore-20261015-0017#1 | testing |
 | 2026-10-15 | `formations/sixty_min_range_reversal.yaml` | explore-20261014-2323#4 | testing |
 | 2026-10-15 | `formations/nr7_compression_breakout.yaml` | explore-20261014-2323#3 | testing |
 | 2026-10-15 | `strategies/m15_exhaustion_reversal/v1.tsf.yaml` | explore-20261014-2323#2 | testing |
@@ -41,7 +45,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-14 | `pivot_boundary_breakout` | explore-20261014-0138#1 | archived: 3Y -0.030R/tr on 1697 (not above +0.02: no edge now), 10Y -660.8R (-0.12R/tr) on |
 | 2026-10-14 | `cross_session_momentum_gold` |  | archived: rejected; 4,120 events; excess -0.01 R; as a trade -0.33R after costs on 3,961 |
 | 2026-10-14 | `fractal_bos_displacement` | explore-20261014-0105#3 | archived: 3Y -0.14R/tr ±0.03 on 3818: loses now, the interval is below 0 |
-| 2026-10-14 | `daily_abnormal_return_continuation` |  | archived: rejected; 803 events; excess -0.05 R; as a trade -0.22R after costs on 808 |
-| 2026-10-14 | `daily_abnormal_return_reversal` |  | archived: rejected; 962 events; excess +0.00 R; as a trade -0.12R after costs on 956 |
-| 2026-10-14 | `strategies/nas100_macd_us_session/v1.tsf.yaml` | mql5-codebase-gold-index-h1-h4-scan#3 | testing |
-| 2026-10-14 | `strategies/stoch_daily_breakout_xauusd_h1/v1.tsf.yaml` | mql5-codebase-gold-index-h1-h4-scan#2 | testing |

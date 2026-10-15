@@ -1,15 +1,13 @@
 # Formations: the Formationer's verdicts
 
-needs_more_data 14 · rejected 1
+needs_more_data 12 · rejected 2 · untested 3
 
 Excess = the claim's trade in R before costs vs the same trade on random bars at the same hour and volatility (study 3; a value marked ATR is from an older study, waiting for its re-test); q = Benjamini-Hochberg over every test ever run. Backtest = the claim as a trade after costs (a screen unless the excess passed FDR). Rules: src/tradelab/formations/run.py.
 
 | formation | status | events | excess | 90% CI | q | backtest E | why |
 |---|---|---|---|---|---|---|---|
-| [fear_index_extreme_greed_pullback](fear_index_extreme_greed_pullback.md) | needs_more_data | 20 | +0.685 R | [-0.201, +1.572] | - | - | 20 events < 100 |
 | [island_reversal_bottom_wide](island_reversal_bottom_wide.md) | needs_more_data | 38 | +0.390 R | [+0.122, +0.659] | - | - | 38 events < 100 |
 | [fear_index_extreme_fear_rebound_wide](fear_index_extreme_fear_rebound_wide.md) | needs_more_data | 342 | +0.168 R | [-0.029, +0.365] | 0.5866 | +0.080R | inconclusive: excess +0.17 R, q 0.587; as a trade +0.08R after costs on 1024 |
-| [crypto_extreme_greed_pullback](crypto_extreme_greed_pullback.md) | needs_more_data | 42 | +0.164 R | [-0.343, +0.671] | - | - | 42 events < 100 |
 | [disc_nas100_h1_252699_up06](disc_nas100_h1_252699_up06.md) | needs_more_data | 817 | +0.154 R | [+0.083, +0.225] | 0.0075 | +0.054R | edge +0.15 R (q 0.008), +0.05R/trade, CI spans 0 |
 | [herd_climax_reversal_wide](herd_climax_reversal_wide.md) | needs_more_data | 59 | +0.122 R | [-0.033, +0.277] | - | - | 59 events < 100 |
 | [crypto_extreme_greed_pullback_wide](crypto_extreme_greed_pullback_wide.md) | needs_more_data | 70 | +0.117 R | [-0.288, +0.522] | - | - | 70 events < 100 |
@@ -20,4 +18,8 @@ Excess = the claim's trade in R before costs vs the same trade on random bars at
 | [disc_xauusd_h4_252699_up02](disc_xauusd_h4_252699_up02.md) | needs_more_data | 980 | +0.036 R | [-0.031, +0.102] | 0.8127 | -0.001R | inconclusive: excess +0.04 R, q 0.813; as a trade -0.00R after costs on 1543 |
 | [trend_crash_rebound_wide](trend_crash_rebound_wide.md) | needs_more_data | 144 | -0.002 R | [-0.152, +0.147] | 0.9972 | +0.054R | inconclusive: excess -0.00 R, q 0.997; as a trade +0.05R after costs on 337 |
 | [quarter_hour_boundary_reversal](quarter_hour_boundary_reversal.md) | needs_more_data | - | - | - | - | - | its worker died 3 times (out of memory?): too big for this machine's research memory (LAB_RAM_MB) |
-| [fear_index_extreme_greed_pullback_wide](fear_index_extreme_greed_pullback_wide.md) | rejected | 180 | -0.052 R | [-0.236, +0.131] | 0.9623 | -0.248R | doesn't pay: excess -0.05 R (q 0.962), but as a trade -0.25R after costs, 90% CI top -0.12 < 0 on 444 |
+| [momentum12_exhaustion](momentum12_exhaustion.md) | rejected | 38249 | +0.005 R | [+0.000, +0.010] | 0.4444 | -0.171R | no edge: excess +0.01 R, 90% CI top +0.01 < 0.1; as a trade -0.17R after costs on 42586 |
+| [crt_sweep_reversal](crt_sweep_reversal.md) | rejected | 131071 | +0.001 R | [-0.002, +0.004] | 0.9287 | -0.166R | no edge: excess +0.00 R, 90% CI top +0.00 < 0.1; as a trade -0.17R after costs on 136912 |
+| nr7_compression_breakout | untested | - | - | - | - | - |  |
+| range20_failed_breakout | untested | - | - | - | - | - |  |
+| sixty_min_range_reversal | untested | - | - | - | - | - |  |

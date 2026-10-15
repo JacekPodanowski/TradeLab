@@ -1,0 +1,46 @@
+# Harvested from explore-20261015-0017#2 by the free research agents (2026-10-15); imported untested (T-64).
+formation: '1'
+id: range20_failed_breakout
+name: 20-bar range failed breakout
+kind: reversal
+source:
+  type: practitioner
+  ref: FX structural momentum screen (frozen models)
+  link: https://github.com/YannVladimir/fx-structural-momentum-bot
+  summary: 'Price breaks above the preceding 20-bar high (or below low) but closes back inside the 20-bar range in the same
+    completed bar; the bar''s range includes the breakout and the rejection, suggesting exhaustion.
+
+    '
+  harvest: explore-20261015-0017#2
+description: 'A failed breakout of the prior 20-bar range: long case when the bar makes a new high above max of prior 20 bars
+  (high > hi20) but closes <= hi20 and >= lo20; short mirror. Completion on the bar. Claim is reversion toward the middle
+  or opposite side within a short horizon.
+
+  '
+market:
+  symbols:
+  - EURUSD
+  - GBPUSD
+  - USDJPY
+  - XAUUSD
+  timeframes:
+  - M15
+  - H1
+session:
+  timezone: UTC
+  windows:
+  - - 00:00
+    - '23:59'
+params: {}
+indicators:
+  atr:
+    fn: atr
+    length: 14
+detect:
+  long: high > highest(high[2], 20) and close <= highest(high[2], 20) and close >= lowest(low[2], 20)
+  short: low < lowest(low[2], 20) and close >= lowest(low[2], 20) and close <= highest(high[2], 20)
+claim:
+  horizon_bars: 2
+  direction: against
+  move_atr: 0.5
+status: untested

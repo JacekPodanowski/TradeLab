@@ -1,0 +1,70 @@
+# Harvested from explore-20261015-0017#1 by the free research agents (2026-10-15); imported untested (T-64).
+formation: '1'
+id: crt_sweep_reversal
+name: CRT one-sided sweep reversal
+kind: reversal
+source:
+  type: practitioner
+  ref: YannVladimir/fx-structural-momentum-bot (CRT specification)
+  link: https://github.com/YannVladimir/fx-structural-momentum-bot
+  summary: 'Candle Range Theory (CRT): a completed CRT bar sweeps one side of the prior bar (C1) with a dominant wick >= 2*body
+    and closes back inside C1''s range; structural observation suggests reversion toward the opposite side of C1 within the
+    next bar.
+
+    '
+  harvest: explore-20261015-0017#1
+description: 'Detects a bullish CRT bar: C2 low < C1 low, C2 high <= C1 high (or close inside C1), lower wick >= 2*body (min(open,close)-low
+  >= 2*abs(close-open)), and C2 close inside C1. Detects bearish mirror. This is a pattern completion on the CRT bar (C2);
+  claim is reversion in the direction opposite to the sweep within 1-2 bars.
+
+  '
+market:
+  symbols:
+  - EURUSD
+  - GBPUSD
+  - XAUUSD
+  timeframes:
+  - M15
+  - H1
+session:
+  timezone: UTC
+  windows:
+  - - 00:00
+    - '23:59'
+params: {}
+indicators:
+  atr:
+    fn: atr
+    length: 14
+detect:
+  long: low[1] < low[2] and high[1] <= high[2] and min(open[1],close[1]) - low[1] >= 2.0 * abs(close[1]-open[1]) and close[1]
+    >= low[2] and close[1] <= high[2]
+  short: high[1] > high[2] and low[1] >= low[2] and high[1] - max(open[1],close[1]) >= 2.0 * abs(close[1]-open[1]) and close[1]
+    >= low[2] and close[1] <= high[2]
+claim:
+  horizon_bars: 1
+  direction: with
+  move_atr: 0.8
+status: rejected
+results:
+  tested: '2026-10-15'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 131071
+  excess_r: 0.001
+  ci: [-0.002, 0.004]
+  p: 0.51068
+  q: 0.9287
+  hit: 0.191
+  baseline_hit: 0.193
+  backtest:
+    trades: 136912
+    e_r: -0.166
+    ci: [-0.169, -0.163]
+    pf: 0.5
+    total_r: -22667.5
+    cost_atr: 0.185
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.00 R, 90% CI top +0.00 < 0.1; as a trade -0.17R after costs on 136912'
+  report: results/formations/crt_sweep_reversal.md
