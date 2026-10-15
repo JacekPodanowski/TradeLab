@@ -12,14 +12,16 @@ bet. This module measures that on the strategies' own results and replays four w
 The data: each version's daily R over its 10Y backfill cells (candidates.version_period, evolver/score.py), summed
 into weeks (days are mostly zero for slow strategies; weeks are the unit of the book). Two strategies are one bet when
 their weekly R correlates at RHO_WEEK or more, or their quarterly R (13-week sums: the slow drift that weekly noise
-hides, the gold-long case) at RHO_QUARTER or more, each over enough common weeks; clusters are the connected groups.
+hides, the gold-long case) at RHO_QUARTER or more, each over enough common weeks; groups merge by average linkage
+(their mean relation over all cross pairs at the line or above), so one chance pair does not chain a dozen together.
 
 Is it worth it? Never judged on the data the weights came from: the weights, the correlations and the clusters are
 fitted on the first half of the weeks and the schemes are scored on the second half (walk-forward), every scheme
 scaled to the same weekly swing of the whole book, so the comparison is at equal risk: the Sharpe (mean / sd x
 sqrt 52), the worst drawdown and the worst 52 weeks, in units of the book's weekly swing. The stress windows (gold's
-2020-22 fall, the 2022 bear, the Covid crash) are read with the full-sample weights. VERDICT_DD and VERDICT_SHARPE set
-when a scheme counts as better: a drawdown at least 10% smaller without losing more than 5% of the Sharpe.
+2020-22 fall, the 2022 bear, the Covid crash) are read with the full-sample weights. A scheme counts as better than equal R
+when it is at least as good on all three (Sharpe, worst drawdown, worst 52 weeks), or when it cuts the worst drawdown
+by VERDICT_DD (10%) or more without losing more than VERDICT_SHARPE (5%) of the Sharpe; of those, the highest Sharpe.
 
 Information, never a cull (owner, 2026-10-15): a strategy is never removed, archived, paused or switched off because
 of its risk here; the report is for knowing the risk and limiting it by size only.
@@ -56,6 +58,7 @@ VERDICT_DD, VERDICT_SHARPE = 0.10, 0.05
 STRESS = {"gold fall 2020-08..2022-09": (date(2020, 8, 7), date(2022, 9, 30)),
           "bear 2022": (date(2022, 1, 3), date(2022, 12, 30)),
           "covid crash 2020-02..04": (date(2020, 2, 19), date(2020, 4, 30))}
+RISK_V = 2                              # + 1 when the method changes: today's report is redone at once
 CSV = Path("results") / "data" / "risk.csv"
 MD = Path("results") / "RISK.md"
 COLS = ("book", "kind", "a", "b", "value", "note")
@@ -109,25 +112,31 @@ def pair(a: dict[int, float], b: dict[int, float], lo: int | None = None, hi: in
             "quarter": _corr(qx, qy) if len(qx) >= MIN_QUARTERS else None}
 
 
+def related(p: dict) -> float:
+    """How much two strategies are one bet: the larger of weekly / RHO_WEEK and quarterly / RHO_QUARTER (1 = the line)."""
+    return max((p["week"] or 0.0) / RHO_WEEK, (p["quarter"] or 0.0) / RHO_QUARTER, 0.0)
+
+
 def clusters(names: list[str], wk: dict[str, dict[int, float]], lo: int | None = None,
              hi: int | None = None) -> list[list[str]]:
-    """The groups that lose together (union of every pair over RHO_WEEK weekly or RHO_QUARTER quarterly); singletons too."""
-    parent = {n: n for n in names}
-
-    def root(n):
-        while parent[n] != n:
-            parent[n] = parent[parent[n]]
-            n = parent[n]
-        return n
+    """The groups that lose together, by average linkage: two groups merge while the mean `related` over all their
+    cross pairs is 1 or more (a single chance link no longer chains unrelated strategies); singletons too."""
+    rel = {}
     for i, a in enumerate(names):
         for b in names[i + 1:]:
-            p = pair(wk[a], wk[b], lo, hi)
-            if (p["week"] or 0) >= RHO_WEEK or (p["quarter"] or 0) >= RHO_QUARTER:
-                parent[root(a)] = root(b)
-    groups: dict[str, list[str]] = {}
-    for n in names:
-        groups.setdefault(root(n), []).append(n)
-    return sorted((sorted(g) for g in groups.values()), key=lambda g: (-len(g), g))
+            rel[a, b] = rel[b, a] = related(pair(wk[a], wk[b], lo, hi))
+    groups = [[n] for n in names]
+    while len(groups) > 1:
+        best, bi, bj = 0.0, -1, -1
+        for i in range(len(groups)):
+            for j in range(i + 1, len(groups)):
+                m = sum(rel[a, b] for a in groups[i] for b in groups[j]) / (len(groups[i]) * len(groups[j]))
+                if m > best:
+                    best, bi, bj = m, i, j
+        if best < 1.0:
+            break
+        groups[bi] += groups.pop(bj)
+    return sorted((sorted(g) for g in groups), key=lambda g: (-len(g), g))
 
 
 # ---------------- the sizing schemes ----------------
@@ -266,7 +275,7 @@ def analyse(names: list[str], series: dict[str, dict[int, float]]) -> dict:
 
 
 def verdict(oos: dict) -> tuple[str | None, str]:
-    """The best scheme against equal_r on the second half: (scheme or None, why)."""
+    """The best scheme the Trader can apply against equal_r on the second half: (scheme or None, why)."""
     base = oos.get("equal_r") or {}
     if not base.get("max_dd") or base.get("sharpe") is None:
         return None, "not enough history to judge"
@@ -277,11 +286,14 @@ def verdict(oos: dict) -> tuple[str | None, str]:
             continue
         dd_cut = 1 - m["max_dd"] / base["max_dd"]
         sh_loss = (base["sharpe"] - m["sharpe"]) / abs(base["sharpe"]) if base["sharpe"] else 0.0
-        if dd_cut >= VERDICT_DD and sh_loss <= VERDICT_SHARPE:
-            if best is None or m["max_dd"] < oos[best]["max_dd"]:
-                best = sc
-                why = (f"{sc}: worst drawdown {dd_cut:.0%} smaller, Sharpe {m['sharpe']:+.2f} vs {base['sharpe']:+.2f} "
-                       f"(equal R), at the same swing, on the half its weights never saw")
+        all_better = (m["sharpe"] >= base["sharpe"] and m["max_dd"] <= base["max_dd"]
+                      and (m.get("worst_year") or 0) >= (base.get("worst_year") or 0))
+        if (all_better or (dd_cut >= VERDICT_DD and sh_loss <= VERDICT_SHARPE)) and \
+                (best is None or m["sharpe"] > oos[best]["sharpe"]):
+            best = sc
+            why = (f"{sc}: Sharpe {m['sharpe']:+.2f} vs {base['sharpe']:+.2f}, worst drawdown {m['max_dd']:.2f} vs "
+                   f"{base['max_dd']:.2f}, worst 52 weeks {_f(m.get('worst_year'))} vs {_f(base.get('worst_year'))} "
+                   f"(equal R), at the same swing, on the half its weights never saw")
     return best, why
 
 
@@ -314,7 +326,7 @@ def _f(x) -> str:
 
 def report(res: dict[str, dict], now: datetime) -> tuple[str, str]:
     """(RISK.md, risk.csv) from {book: analyse(...)}."""
-    md = [f"# RISK · {now:%Y-%m-%d %H:%M} UTC", "",
+    md = [f"# RISK · {now:%Y-%m-%d %H:%M} UTC · risk v{RISK_V}", "",
           "Which strategies are one bet, and does sizing them as one cut the risk? research/risk.py (owner, "
           "2026-10-15). Weekly R of each version's 10Y backfill; the sizing schemes are fitted on the first half of "
           "the weeks and scored on the second, all at the same weekly swing of the whole book (units: the book's "
@@ -375,12 +387,13 @@ def write(root: Path, data: Path, now: datetime | None = None, force: bool = Fal
     """results/RISK.md and results/data/risk.csv, once a day (unless `force`) and only when the numbers changed."""
     root, now = Path(root), now or datetime.now(UTC)
     try:
-        if not force and (root / MD).read_text(encoding="utf-8").startswith(f"# RISK · {now:%Y-%m-%d}"):
+        head = (root / MD).read_text(encoding="utf-8").split("\n", 1)[0]
+        if not force and head.startswith(f"# RISK · {now:%Y-%m-%d}") and head.endswith(f"risk v{RISK_V}"):
             return False
     except OSError:
         pass
     bks = books(root)
-    series = load_series(Path(data), sorted(set(bks["wide"])))
+    series = load_series(Path(data), sorted({n for ns in bks.values() for n in ns}))
     res = {b: analyse(ns, series) for b, ns in bks.items()}
     md, data_csv = report(res, now)
     pm, pc = root / MD, root / CSV

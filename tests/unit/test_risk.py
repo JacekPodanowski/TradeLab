@@ -76,8 +76,20 @@ def test_the_verdict_needs_a_smaller_drawdown_at_no_real_cost_in_sharpe():
     base = {"sharpe": 1.0, "max_dd": 10.0}
     assert R.verdict({"equal_r": base, "cluster": {"sharpe": 0.97, "max_dd": 7.0}})[0] == "cluster"
     assert R.verdict({"equal_r": base, "cluster": {"sharpe": 0.80, "max_dd": 5.0}})[0] is None     # Sharpe lost
-    assert R.verdict({"equal_r": base, "cluster": {"sharpe": 1.2, "max_dd": 9.5}})[0] is None      # dd barely cut
+    base = {"sharpe": 1.0, "max_dd": 10.0, "worst_year": 1.0}
+    assert R.verdict({"equal_r": base, "cluster": {"sharpe": 1.2, "max_dd": 9.5, "worst_year": 0.5}})[0] is None
+    assert R.verdict({"equal_r": base, "equal_swing": {"sharpe": 1.1, "max_dd": 9.6, "worst_year": 4.0},
+                      "cluster": {"sharpe": 1.05, "max_dd": 9.6, "worst_year": 4.0}})[0] == "equal_swing"   # better on all three
+    assert R.verdict({"equal_r": base, "erc": {"sharpe": 2.0, "max_dd": 1.0, "worst_year": 9.0}})[0] is None  # not applied
 
+
+def test_one_chance_link_does_not_chain_unrelated_strategies(monkeypatch):
+    # a~b and c~d are one bet each; one chance link b~c alone must not join the two pairs (single linkage would)
+    q = {frozenset("ab"): 0.8, frozenset("cd"): 0.8, frozenset("bc"): 0.45}
+    monkeypatch.setattr(R, "pair", lambda x, y, lo=None, hi=None: {"weeks": 520, "week": 0.0,
+                                                                   "quarter": q.get(frozenset((x, y)), 0.0)})
+    names = list("abcd")
+    assert R.clusters(names, {n: n for n in names}) == [["a", "b"], ["c", "d"]]
 
 def test_the_report_and_its_csv_give_the_demo_factors(tmp_path):
     res = {"demo": R.analyse(sorted(book()), book())}
@@ -93,3 +105,15 @@ def test_a_book_of_one_has_nothing_to_compare():
     res = R.analyse(["a@v1", "x@v1"], {"a@v1": book()["a@v1"]})
     assert res["names"] == ["a@v1"] and res["oos"] == {}
     assert "Fewer than two" in R.report({"demo": res}, datetime(2026, 10, 15, tzinfo=timezone.utc))[0]
+
+
+def test_the_report_is_daily_but_redone_when_the_method_changes(tmp_path, monkeypatch):
+    monkeypatch.setattr(R, "books", lambda root: {"demo": sorted(book())})
+    monkeypatch.setattr(R, "load_series", lambda data, names: book())
+    now = datetime(2026, 10, 15, 13, tzinfo=timezone.utc)
+    assert R.write(tmp_path, tmp_path, now)
+    (tmp_path / "results" / "data" / "risk.csv").write_text("changed", encoding="utf-8")
+    assert not R.write(tmp_path, tmp_path, now)                         # once a day
+    md = tmp_path / "results" / "RISK.md"
+    md.write_text(md.read_text(encoding="utf-8").replace(f"risk v{R.RISK_V}", "risk v1"), encoding="utf-8")
+    assert R.write(tmp_path, tmp_path, now)                             # an older method: redone at once
