@@ -1,0 +1,75 @@
+# Evolution e1 of disc_nas100_h1_252699_up06_f@v1 (C-0265): for reading only, never loaded, backfilled or traded.
+# The chain's version, if any, is in strategies/disc_nas100_h1_252699_up06_f/; results/EVOLUTIONS.md.
+tsf: '1.1'
+meta:
+  id: disc_nas100_h1_252699_up06_f
+  version: 1e1
+  name: A steady rise of 3.7 ATR over 12 bars, before a 2-ATR move up within 6 bars (NAS100 H1) (as a strategy)
+  author: lab
+  created: 2026-10-15
+  scope: {type: general}
+  description: '[GENERAL] Works on: NAS100.
+
+    From formation disc_nas100_h1_252699_up06, the Lab''s recipe for a real edge whose 1-ATR trade failed (formations/to_strategy.py).'
+  tags: [formation, continuation]
+  lineage:
+    parent: disc_nas100_h1_252699_up06_f@v1
+    origin: evolver
+    created: 2026-10-15T04:42Z
+    changes:
+    - path: evolution.optional_filters.inv_vol_max
+      from: 'off'
+      to: 'on'
+      invented: {feature: vol, op: <=, cut: 0.829, side: null}
+    evidence:
+      chain: C-0265
+      evolution: 1
+      why: 'the climb (T-69): each step better than the one before on train (decide.climb_better: by the swing score
+        since T-120), the pick at least the base''s score with a total above 0 on check (decide.climb_check)'
+      steps: ['+inv_vol_max [invented: vol <= 0.829]']
+      window:
+        train: ['2016-04-01', '2023-04-01']
+        check: ['2023-04-01', '2026-04-01']
+      train:
+        base: {n: 589, total_r: -8.58, r_per_trade: -0.015, score: -0.409}
+        new: {n: 126, total_r: 20.1, r_per_trade: 0.16, score: 1.831}
+      check: {base: null, new: null}
+      invented: ['+inv_vol_max [invented: vol <= 0.829]']
+  source: formation disc_nas100_h1_252699_up06
+market:
+  symbols: [NAS100]
+  timeframes: [H1]
+session:
+  timezone: UTC
+  entry_windows:
+  - ['00:00', '23:59']
+  max_hold_bars: 6
+params: {radius: 3.2217, sl_atr: 2.0, tp_atr: 4.0}
+indicators:
+  atr: {fn: atr, length: 14}
+  shape:
+    fn: shape
+    centroid: [-3.6625, -3.613, -3.5558, -3.447, -3.5396, -3.424, -3.3257, -3.1054, -2.6466, -1.9654, -0.6843, 0.0]
+    atr_length: 14
+    clip: 8.0
+  inv_atr14: {fn: atr, length: 14}
+  inv_atr100: {fn: atr, length: 100}
+open:
+  long:
+    trigger: shape <= $radius
+    order: {type: market}
+  one_position: true
+close:
+  stop_loss: {atr: $sl_atr}
+  take_profit: {atr: $tp_atr}
+  time_exit_bars: 6
+risk: {size: default}
+evolution:
+  tune:
+    sl_atr: {min: 1.0, max: 3.0, step: 0.5}
+    tp_atr: {min: 2.0, max: 6.0, step: 1.0}
+  objective: expectancy_r
+  optional_filters:
+  - {name: inv_vol_max, when: (inv_atr14 / inv_atr100) <= 0.829}
+filters:
+- {name: inv_vol_max, when: (inv_atr14 / inv_atr100) <= 0.829}
