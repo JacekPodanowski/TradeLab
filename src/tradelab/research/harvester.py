@@ -491,7 +491,10 @@ def _brief_files(root: Path, ledger: dict | None = None) -> dict[str, str]:
             *[f"- `{k}` → {', '.join(v[1])}" for k, v in LIBRARY.items()], "",
             "**Functions in conditions:** " + ", ".join(f"`{f}`" for f in FUNCS), "",
             "**Bars:** `open high low close` (bid), `x[1]` = one bar back, `x@H4` = the H4 value. Timeframes M1 to H4 trade; "
-            "D1 is context. Sessions in any timezone (`session.timezone`)."]) + "\n"
+            "D1 is context. Sessions in any timezone (`session.timezone`).", "",
+            "**Another symbol** (pairs, ratios, lead-lag): `close@XAGUSD` = XAGUSD's close on the same timeframe "
+            "(unknown when it had no bar then), e.g. `zscore(close / close@XAGUSD, 100) < -2`; `symbol: XAGUSD` on an "
+            "indicator computes it on that symbol."]) + "\n"
     except ImportError:
         vocab = ""
     parts = [(src / "format.md").read_text(encoding="utf-8") if (src / "format.md").exists() else "", vocab]

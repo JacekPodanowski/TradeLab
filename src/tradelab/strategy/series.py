@@ -140,3 +140,15 @@ def parse_duration(s) -> float:
     if not m:
         raise ValueError(f"not a duration like '30m', '3h' or '2d': {s!r}")
     return float(m.group(1)) * {"m": 1, "h": 60, "d": 1440}[m.group(2)]
+
+
+# ---------------- another symbol's bars (STRATEGY_FORMAT.md §3.5: `symbol:`, `close@XAGUSD`) ----------------
+def data_key(symbol: str | None, tf: str) -> str:
+    """The key of a timeframe's bars in a track's data: "H1" for the track's own symbol, "XAGUSD:H1" for another's."""
+    return f"{symbol}:{tf}" if symbol else tf
+
+
+def split_key(key: str) -> tuple[str | None, str]:
+    """data_key() undone: "XAGUSD:H1" -> ("XAGUSD", "H1"), "H1" -> (None, "H1")."""
+    sym, _, tf = key.rpartition(":")
+    return (sym or None), tf

@@ -137,6 +137,11 @@ The Inventor's (INVENTOR.md, PLAN.md → Inventions 1), not a session's. Build w
 
 ### The crowd's mood in the engine (K-mass-003)
 
+### Another symbol's bars in strategies
+
+#### Check the first rule reading another symbol on the Lab (T-149)
+Haiku. Small. The engine reads another symbol's bars since 2026-10-15 (`close@XAGUSD`, an indicator's `symbol:`; docs/STRATEGY_FORMAT.md §3.5). Find the first strategy that uses one (`git grep -l "@XAGUSD\|symbol: " strategies/`, or any `close@<SYMBOL>`) and its rows in results/BACKFILL.md / results/data/backtests.csv. **Passes:** its 1Y and 3Y cells are done with trades > 0, and results/ERRORS.md has no research error naming `XAGUSD:` (or the other symbol), `split_key` or `KeyError`. A cell `failed` or 0 trades on every period: `tradelab ops ask logs service=research lines=300 --wait`, and a line in PLAN.md → For the Developer with the error. **Blocked by:** the Inventor's first strategy that reads another symbol, and its 1Y/3Y backfill.
+
 ### Formation discovery (PLAN direction 8)
 
 #### Check the discovered formations' first verdicts (T-133)
@@ -152,6 +157,8 @@ Haiku (the Keeper). Small. Owner: ignore for now, keep it in mind and observe. *
 - Review the partner's `mtf_pullback_xau` `python:` block, then `tradelab validate --run-python`. **Blocked by:** their `python:` block with `trend_label`, `swing_structure`, `momentum_label` (validated as sent 2026-10-01: no python block; asked in TL-2 #12).
 
 ## History
+
+2026-10-15 · Another symbol's bars in expressions, and the TD count (Developer, Opus 5.5) · MEDIUM · DONE · `close@XAGUSD` (open high low close volume of another symbol on the track's timeframe: its bar closed at this close, unknown when it had none in this bar) and `symbol: XAGUSD` on any library indicator; `mean(x, n)`, `stdev(x, n)`, `zscore(x, n)` over any expression (a ratio's z-score); the data key "XAGUSD:H1" (strategy/series.py), Track.needed_others, warmup_plan / load_plan / ensure_others (research/backfill.py) feed the backtest, the backfill cells, formations/data.py (the Formationer, the dry run) with the same holdout end; validate: `W_OTHER_SYMBOL` (the Trader has no feed yet), `E_SYMBOL_MAP` for an unknown one; a mirror_of side refuses them; the free agents' brief names them. The `td` indicator (DeMark's TD Sequential setup and countdown, 7 drafts refused for it). tests/unit/test_other_symbol.py, test_strategy_engine.py; docs/STRATEGY_FORMAT.md §3.5/3.6/6. Left: the Trader's feed (PLAN.md → For the Developer), the Lab check (T-149)
 
 2026-10-15 · Climb from the best finished version, not the newest (Inventor, Opus 5.5) · SMALL · DONE · evolver/climb.py `base_version`: under test, the best 10Y swing score among finished versions (the newest while its 10Y runs); keltner v7 and golden_master v8, both below their parents, had been climbed; test in test_climb.py, docs/EVOLUTION.md
 2026-10-14 · Switch supertrend_ema200_trend v9 on for the demo (Manager) · SMALL · DONE · pin v9, prune v7: swing score 3.07/3.00/3.15 vs 2.57/2.13/2.87, placebo and timing p 0.001, 3x stress positive

@@ -21,11 +21,11 @@ import yaml
 
 from ..broker.base import TF_MINUTES
 from .engine import SIDES, InsufficientData, Track
-from .expr import Env, ExprError, NAN, truth
+from .expr import Env, ExprError, NAN, symbol_refs, truth
 from .manage import Rounding
 from .mirror import mirror_test
 from .pyblock import PyBlock, PyError
-from .series import DAYS, parse_duration, parse_hm
+from .series import DAYS, parse_duration, parse_hm, split_key
 from .orders import entry_orders
 from .spec import (ALL_TFS, OVERRIDABLE, OVERRIDE_KEY, RESERVED_TOP, TOP_10, TOP_11, TRADING_TFS, VERSIONS, SpecError, load,
                    track_doc, tracks)
@@ -291,10 +291,23 @@ def _market(rep, doc, root, broker):
                 rep.add("E_TF_ORDER", f"indicator {name} uses {tf}, smaller than a trading timeframe", f"indicators.{name}")
             elif tf not in (m.get("context_timeframes") or []) and tf not in tfs:
                 rep.add("E_SCHEMA", f"indicator {name} uses {tf}: add it to market.context_timeframes", f"indicators.{name}")
+        sym = spec.get("symbol")
+        if sym is not None and (not isinstance(sym, str) or sym not in known):
+            rep.add("E_SYMBOL_MAP", f"indicator {name}: symbol {sym!r} isn't a known logical symbol", f"indicators.{name}")
         if spec.get("fn") == "sentiment":
             rep.add("W_LIVE_DATA", f"indicator {name} reads the crowd's mood from results/data/sentiment.csv, which the "
                     "Trader doesn't have: it is unknown there, so this rule tests in the Lab but never trades yet",
                     f"indicators.{name}", "warning")
+
+
+    others = symbol_refs(doc) | {str(sp["symbol"]) for sp in (doc.get("indicators") or {}).values()
+                                 if isinstance(sp, dict) and sp.get("symbol")}
+    for s in sorted(symbol_refs(doc) - set(known)):
+        rep.add("E_SYMBOL_MAP", f"{s} (in an expression) isn't a known logical symbol", "")
+    others -= set(m["symbols"]) if len(m["symbols"]) == 1 else set()
+    if others:
+        rep.add("W_OTHER_SYMBOL", f"reads {', '.join(sorted(others))}'s bars: the backtest has them, the Trader doesn't "
+                "yet, so this rule tests in the Lab but never trades", "", "warning")
 
 
 def _session(rep, doc):
@@ -565,6 +578,9 @@ def _synthetic_run(rep, doc, compiled: list[Track], days: int):
     for tr in compiled:
         try:
             data = synthetic.data_for(tr.symbol, tr.needed_tfs(), days=days)
+            for k in tr.needed_others():                                       # another symbol's bars: its own walk
+                sym, tf = split_key(k)
+                data[k] = synthetic.data_for(sym, [tf], days=days, seed=11)[tf]
             tr.prepare(data)
             tr.scan()
         except InsufficientData as e:

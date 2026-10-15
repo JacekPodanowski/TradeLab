@@ -10,6 +10,14 @@
 ONE_POSITION ...). `manage()` returns Actions (close, set SL, set TP) after the engine's invariants:
 the stop only tightens, the target stays ahead of price and on the profit side. The engine never talks to
 a broker; the Trader and the backtester act on what it returns.
+
+Another symbol's bars (the Inventor's ask, 2026-10-15: gold/silver, lead-lag, pairs): an indicator with `symbol:
+XAGUSD` is computed on that symbol's bars, and `close@XAGUSD` (open high low close volume) reads its bars on the
+track's timeframe. Their bars come in `prepare()` under `data_key("XAGUSD", tf)` ("XAGUSD:H1"; `needed_others()`).
+Each value is that symbol's last bar closed by this bar's close; on the track's timeframe or a shorter one it is
+unknown when that bar closed before this bar opened (its market shut, a gap, no history yet), so a value is never
+an hour old beside a fresh one. An empty series is all unknown. The Trader has no such feed yet: its tracks stay
+NOT_EVALUATED (validate warns W_OTHER_SYMBOL).
 """
 from __future__ import annotations
 
@@ -20,10 +28,11 @@ import numpy as np
 
 from ..broker.base import TF_MINUTES
 from . import indicators as I
-from .expr import NAN, Compiler, Const, Env, ExprError, Node, Ref, Scope, STATE_CLOSE, STATE_ENTRY, is_true, truth
+from .expr import (NAN, SYMBOL_FIELDS, Compiler, Const, Env, ExprError, Node, Ref, Scope, STATE_CLOSE, STATE_ENTRY,
+                   is_true, symbol_refs, truth)
 from .manage import Rounding, better_sl, round_price, tp_allowed
 from .pyblock import BarCtx, PyBlock, Request, condition_series
-from .series import DAYS, BarSeries, parse_duration, parse_hm
+from .series import DAYS, BarSeries, data_key, parse_duration, parse_hm
 from ..symbols import trading_day
 from .spec import SpecError, identity, resolve, track_doc
 
@@ -146,14 +155,25 @@ class Track:
             else:
                 raise SpecError("E_SCHEMA", f"indicator {name}: unknown fn {fn!r}", f"indicators.{name}")
             tfs = spec.get("tfs") or ([spec["tf"]] if spec.get("tf") else [self.tf])
-            args = {k: resolve(v, self.params) for k, v in spec.items() if k not in ("fn", "tf", "tfs")}
+            sym = spec.get("symbol")
+            if sym is not None and (not isinstance(sym, str) or not sym.strip()):
+                raise SpecError("E_SCHEMA", f"indicator {name}: symbol: must be a symbol name like XAGUSD",
+                                f"indicators.{name}")
+            sym = None if sym is None or sym == self.symbol else str(sym)
+            if sym and fn.startswith("py."):
+                raise SpecError("E_NOT_SUPPORTED", f"indicator {name}: a python indicator on another symbol isn't "
+                                "supported", f"indicators.{name}")
+            args = {k: resolve(v, self.params) for k, v in spec.items() if k not in ("fn", "tf", "tfs", "symbol")}
             if fn == "prev_day" and "rollover" not in args:            # the symbol's trading day (I-003)
-                close, day_tz = trading_day(self.symbol)
+                close, day_tz = trading_day(sym or self.symbol)
                 args.update(rollover=f"{close // 60:02d}:{close % 60:02d}", timezone=day_tz)
             if fn in I.LIBRARY and I.LIBRARY[fn][2]:
                 args.setdefault("timezone", self.tz)
             self.inds[name] = {"fn": fn, "args": args, "tfs": [str(t) for t in tfs], "plain": spec.get("tf"),
-                               "outputs": outputs}
+                               "outputs": outputs, "symbol": sym}
+        refs = symbol_refs(self.doc)
+        self.sym_refs = sorted(refs - {self.symbol})                    # close@XAGUSD: on the track's timeframe
+        self.own_ref = self.symbol in refs                              # close@XAUUSD on XAUUSD: its own bars
 
     def _keys(self, name, spec) -> list[tuple[str, str, str]]:
         """(series key, tf, output) for every value an indicator provides."""
@@ -187,7 +207,12 @@ class Track:
                 multi[name] = outs
             keys = self._keys(name, spec)
             series |= {k for k, _, _ in keys}
-            context |= {k for k, tf, _ in keys if tf != self.tf}
+            context |= {k for k, tf, _ in keys if tf != self.tf or spec["symbol"]}
+        for sym in self.sym_refs:
+            series |= {f"{f}@{sym}" for f in SYMBOL_FIELDS}
+            context |= {f"{f}@{sym}" for f in SYMBOL_FIELDS}
+        if self.own_ref:
+            series |= {f"{f}@{self.symbol}" for f in SYMBOL_FIELDS}
         self.scope = Scope(series=series, multi=multi, params=self.params, py_conditions=set(py_cond), context=context)
 
     def _c(self, text, where: str, scope: Scope | None = None) -> Node:
@@ -237,6 +262,9 @@ class Track:
             self.sides[side] = self._side(side, s)
         if self.mirror and "long" not in self.sides:
             raise SpecError("E_SCHEMA", "short mirrors long, but there is no long side", "open.short")
+        if self.mirror and self.needed_others():
+            raise SpecError("E_NOT_SUPPORTED", "short: {mirror_of: long} with another symbol's values has no clean "
+                            "mirror: write the short side out", "open.short")
         # close
         cl = d.get("close") or {}
         if not cl.get("stop_loss"):
@@ -375,13 +403,23 @@ class Track:
 
     # ---------------- data ----------------
     def needed_tfs(self) -> list[str]:
+        """The track's own symbol's timeframes."""
         tfs = {self.tf}
         for spec in self.inds.values():
-            tfs |= set(spec["tfs"])
+            if not spec["symbol"]:
+                tfs |= set(spec["tfs"])
         return sorted(tfs, key=lambda t: TF_MINUTES[t])
 
+    def needed_others(self) -> list[str]:
+        """The data keys of other symbols' bars the track reads ("XAGUSD:H1"), none for most strategies."""
+        keys = {data_key(sym, self.tf) for sym in self.sym_refs}
+        for spec in self.inds.values():
+            if spec["symbol"]:
+                keys |= {data_key(spec["symbol"], tf) for tf in spec["tfs"]}
+        return sorted(keys)
+
     def prepare(self, data: dict[str, BarSeries]) -> None:
-        missing = [t for t in self.needed_tfs() if t not in data]
+        missing = [t for t in self.needed_tfs() + self.needed_others() if t not in data]
         if missing:
             raise InsufficientData(f"{self.symbol}@{self.tf}: no bars for {', '.join(missing)}")
         for tf, n in self.need_bars.items():
@@ -403,10 +441,21 @@ class Track:
         series = {k: getattr(main, k) for k in BASE_KEYS}
         ctx = {}
         close_t = main.close_time
+        if self.own_ref:
+            series.update({f"{f}@{self.symbol}": getattr(main, f) for f in SYMBOL_FIELDS})
+        for sym in self.sym_refs:                                            # close@XAGUSD
+            src = data[data_key(sym, self.tf)]
+            idx = self._other_index(src, main)
+            for f in SYMBOL_FIELDS:
+                raw = np.asarray(getattr(src, f), dtype=np.float64)
+                series[f"{f}@{sym}"] = np.where(idx >= 0, raw[np.clip(idx, 0, None)], NAN) if len(raw) else np.full(len(main), NAN)
+                ctx[f"{f}@{sym}"] = (raw, idx)
         for name, spec in self.inds.items():
             for tf in spec["tfs"]:
-                src = data[tf]
-                if spec["fn"].startswith("py."):
+                src = data[data_key(spec["symbol"], tf)]
+                if spec["symbol"] and not len(src):                          # no history of that symbol yet
+                    vals = {o: np.array([], dtype=np.float64) for o in (spec["outputs"] or ["value"])}
+                elif spec["fn"].startswith("py."):
                     vals = self.py.indicator(spec["fn"][3:], src, spec["args"])
                 else:
                     try:
@@ -414,14 +463,15 @@ class Track:
                     except (TypeError, ValueError) as e:
                         raise SpecError("E_SCHEMA", f"indicator {name}: {e}", f"indicators.{name}") from None
                 raw = vals
-                if tf != self.tf:                                            # align: the last context bar CLOSED by now
-                    idx = np.searchsorted(src.close_time, close_t, side="right") - 1
+                if tf != self.tf or spec["symbol"]:                          # align: the last context bar CLOSED by now
+                    idx = self._other_index(src, main) if spec["symbol"] else \
+                        np.searchsorted(src.close_time, close_t, side="right") - 1
                     vals = {o: np.where(idx >= 0, v[np.clip(idx, 0, None)], NAN) if len(v) else np.full(len(main), NAN)
                             for o, v in vals.items()}
                 for key, ktf, o in self._keys(name, spec):
                     if ktf == tf:
                         series[key] = vals[o]
-                        if tf != self.tf:
+                        if tf != self.tf or spec["symbol"]:
                             ctx[key] = (np.asarray(raw[o], dtype=np.float64), idx)
         lt = main.close_local(self.tz)
         env = Env(series, len(main), minute=lt.minute, weekday=lt.weekday, day=lt.day, point=self.point, pip=self.pip,
@@ -440,6 +490,16 @@ class Track:
             for st in side["stages"]:
                 self._stage_values(env, st)
         return env
+
+    def _other_index(self, src: BarSeries, main: BarSeries) -> np.ndarray:
+        """Per main bar, another symbol's last bar closed by its close (-1: none). On the track's timeframe or a
+        shorter one, a bar that closed before the main bar opened doesn't count: that market had no bar in it."""
+        if not len(src):
+            return np.full(len(main), -1, dtype=np.int64)
+        idx = np.searchsorted(src.close_time, main.close_time, side="right") - 1
+        if TF_MINUTES[src.tf] <= self.tf_min:
+            idx = np.where((idx >= 0) & (src.close_time[np.clip(idx, 0, None)] > main.time), idx, -1)
+        return idx
 
     def _stage_values(self, env: Env, st: dict) -> None:
         name = st["name"]

@@ -7,7 +7,9 @@
 It does what `Backfill.run_cell` does, in one go: the warm-up bars before `start` (research.backfill.warmup_plan),
 then BackfillEngine month by month with every timeframe the track reads plus M1, then `finish()`. The result
 is the engine's summary plus `start`, `end`, `data_warning`, `m1_bars` (bars per month) and `days` (the UTC days
-with M1 bars, as days since 1970: the swing score's zero days, evolver/score.py).
+with M1 bars, as days since 1970: the swing score's zero days, evolver/score.py). Another symbol's bars a strategy
+reads (`close@XAGUSD`, `symbol:`) come with the same `until`, so the holdout stays sealed for them too; a gap there
+is no error (those values are unknown).
 
 The 6-month holdout is sealed: a period ending after it begins is refused (HoldoutError). Only the backfill's
 recorded `tradelab research holdout` opens it. The evolver (T-06), the Formationer (T-08) and research jobs
@@ -33,7 +35,8 @@ from pathlib import Path
 import yaml
 
 from ..research import progress
-from ..research.backfill import data_warning, holdout_start, months, warmup_days, warmup_plan
+from ..research.backfill import (data_warning, ensure_others, holdout_start, load_plan, months, other_keys, warmup_days,
+                                 warmup_plan)
 from ..sync.client import TraderError, TraderUnreachable
 from ..strategy.spec import load
 from ..execution.costs import costs_for
@@ -131,7 +134,8 @@ def _run(path: Path, doc: dict, symbol: str, tf: str, start: datetime, end: date
         c = replace(c, **{k: float(stress.get(k, getattr(c, k))) for k in ("spread", "commission", "slippage")})
         engine = BackfillEngine(costs={symbol: c}, extra={symbol: extra_for(symbol)})
     plan = warmup_plan(doc, symbol, tf)
-    tfs = sorted(set(plan) | {"M1"})
+    others = other_keys(plan)                                 # another symbol's bars ("XAGUSD:H1"), same `until`
+    tfs = sorted((set(plan) - set(others)) | {"M1"})
     chunks = months(start, end)
     if resume and resume.get("costs_v") == COSTS_V and resume.get("months") == len(chunks):
         state, m1_bars, first = resume["state"], dict(resume["m1_bars"]), int(resume["month"])
@@ -142,8 +146,11 @@ def _run(path: Path, doc: dict, symbol: str, tf: str, start: datetime, end: date
         w0 = start - timedelta(days=warmup_days(plan))
         ensure(cache, symbol, tf, w0, start, warmup=True)
         multi = getattr(cache, "load_rows_multi", None)       # the warm-up's months read once for every timeframe
-        got = multi(symbol, list(plan), w0, start, until=end) if multi else \
-            {x: _load(cache, symbol, x, w0, start, until=end) for x in plan}
+        got = multi(symbol, [x for x in plan if x not in others], w0, start, until=end) if multi else \
+            {x: _load(cache, symbol, x, w0, start, until=end) for x in plan if x not in others}
+        if others:
+            ensure_others(cache, plan, w0, start)
+            got.update(load_plan(cache, symbol, others, w0, start, until=end))
         warm = {x: got[x][-n:] for x, n in plan.items()}
         state, m1_bars, first = engine.start(path, symbol, tf, start, end, warm, context=context), {}, 0
         days = set()
@@ -152,6 +159,9 @@ def _run(path: Path, doc: dict, symbol: str, tf: str, start: datetime, end: date
         ensure(cache, symbol, tf, m0, min(m1 + timedelta(days=1), end))     # a D1 bar opening on the last evening
         multi = getattr(cache, "load_rows_multi", None)
         month = multi(symbol, tfs, m0, m1, until=end) if multi else {x: _load(cache, symbol, x, m0, m1, until=end) for x in tfs}
+        if others:
+            ensure_others(cache, plan, m0, min(m1 + timedelta(days=1), end))
+            month.update(load_plan(cache, symbol, others, m0, m1, until=end))
         m1_bars[f"{m0:%Y-%m}"] = len(month["M1"])                          # the same minutes as before
         days |= bar_days(month["M1"])                                      # the swing score's days (T-119)
         state = engine.run_month(state, month)

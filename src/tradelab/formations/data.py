@@ -17,7 +17,7 @@ from datetime import datetime, timezone
 import numpy as np
 
 from ..broker.base import TF_MINUTES
-from ..strategy.series import BarSeries
+from ..strategy.series import BarSeries, data_key, split_key
 from ..strategy.synthetic import resample
 from ..symbols import trading_day
 
@@ -62,7 +62,20 @@ def m1(cache, symbol: str, start: datetime, end: datetime) -> np.ndarray:
 
 def series(cache, symbol: str, tfs, start: datetime, end: datetime) -> dict[str, BarSeries]:
     """{tf: BarSeries} of bars that open in [start, end) and close by `end` (never a bar reaching past it,
-    so nothing after `end`, e.g. the holdout, is ever seen)."""
+    so nothing after `end`, e.g. the holdout, is ever seen). Another symbol's keys ("XAGUSD:H1", a strategy that
+    reads its bars: strategy/engine.py) get that symbol's bars, the same way."""
+    others: dict[str, list[str]] = {}
+    for k in set(tfs):
+        sym, tf = split_key(k)
+        if sym:
+            others.setdefault(sym, []).append(tf)
+    out = _series(cache, symbol, [k for k in set(tfs) if not split_key(k)[0]], start, end)
+    for sym, x in sorted(others.items()):
+        out.update({data_key(sym, tf): v for tf, v in _series(cache, sym, x, start, end).items()})
+    return out
+
+
+def _series(cache, symbol: str, tfs, start: datetime, end: datetime) -> dict[str, BarSeries]:
     tfs = sorted(set(tfs), key=lambda x: TF_MINUTES[x])
     src = str(cache.dir(symbol)) if hasattr(cache, "dir") else id(cache)
     key = lambda tf: (src, symbol, tf, start.timestamp(), end.timestamp())       # noqa: E731

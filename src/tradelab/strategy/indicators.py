@@ -591,6 +591,45 @@ def structure(s, swing=5):
     return {o: np.array(v, dtype=np.float64) for o, v in out.items()}
 
 
+def td(s, lookback=4, setup=9, countdown=13, cd_lookback=2):
+    """DeMark's TD Sequential counts (2026-10-15: 7 harvested drafts asked for them). The setup: closes in a row
+    below the close `lookback` bars earlier (`buy_setup`, the count so far, 0 when broken) or above it
+    (`sell_setup`); `setup` is the same signed (+ sell, - buy). A setup completes on its `setup`-th bar (9) and
+    starts its countdown: from that bar on, every close at or below the low `cd_lookback` bars earlier counts
+    (`buy_countdown`; a sell one: at or above the high), not in a row, up to `countdown` (13, its completing
+    bar); the bar after it is 0 again. A newer setup of the same side starts the countdown over (recycle); a
+    completed opposite setup cancels it. NaN until `lookback` bars are there. Exactly mirror-symmetric."""
+    lb, n_set, n_cd, cl = _int(lookback, "lookback"), _int(setup, "setup"), _int(countdown, "countdown"), \
+        _int(cd_lookback, "cd_lookback")
+    n = len(s)
+    names = ("setup", "buy_setup", "sell_setup", "buy_countdown", "sell_countdown")
+    out = {o: [NAN] * n for o in names}
+    c, hi, lo = s.close.tolist(), s.high.tolist(), s.low.tolist()
+    bs = ss = 0
+    bc = sc = -1                                                  # -1: no countdown running
+    for i in range(n):
+        if i < lb:
+            continue
+        bs = bs + 1 if c[i] < c[i - lb] else 0
+        ss = ss + 1 if c[i] > c[i - lb] else 0
+        if bs == n_set:                                           # a buy setup completes: its countdown (re)starts
+            bc, sc = 0, -1
+        if ss == n_set:
+            sc, bc = 0, -1
+        if bc >= 0 and i >= cl and c[i] <= lo[i - cl]:
+            bc += 1
+        if sc >= 0 and i >= cl and c[i] >= hi[i - cl]:
+            sc += 1
+        out["buy_setup"][i], out["sell_setup"][i] = float(bs), float(ss)
+        out["setup"][i] = float(ss) if ss else -float(bs)
+        out["buy_countdown"][i], out["sell_countdown"][i] = float(max(bc, 0)), float(max(sc, 0))
+        if bc >= n_cd:
+            bc = -1
+        if sc >= n_cd:
+            sc = -1
+    return {o: np.array(v, dtype=np.float64) for o, v in out.items()}
+
+
 # ---------------- shapes found by the discovery scan (PLAN direction 8) ----------------
 def shape_paths_(close: np.ndarray, a: np.ndarray, n: int, clip: float) -> np.ndarray:
     """Row t = (close[t-n+1 .. t-1] - close[t]) / a[t], clipped to +-clip; NaN where the path or the ATR isn't
@@ -709,6 +748,7 @@ LIBRARY = {
                               "resistance_age", "count"], False),
     "structure": (structure, ["dir", "bos", "bars", "swing", "last_high", "last_low"], False),
     "shape": (shape, ["value"], False),
+    "td": (td, ["setup", "buy_setup", "sell_setup", "buy_countdown", "sell_countdown"], False),
     "sentiment": (sentiment, ["value"], False),
 }
 RESERVED = {"model": "ML model indicators (fn: model) are reserved for a later version"}
@@ -719,4 +759,5 @@ WARMUP_BARS = {
     "sr_levels": lambda a: sum(int(float(a.get(k, d))) for k, d in (("lookback", 300), ("left", 5), ("atr_length", 14))),
     "structure": lambda a: 40 * int(float(a.get("swing", 5))),          # a few swings and a break on each side
     "shape": lambda a: 10 * int(float(a.get("atr_length", 14))) + len(a.get("centroid") or []),   # the ATR settled
+    "td": lambda a: 10 * (int(float(a.get("setup", 9))) + int(float(a.get("countdown", 13)))),   # a setup and a countdown
 }

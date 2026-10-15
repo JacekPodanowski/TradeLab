@@ -185,8 +185,11 @@ MIN_WARMUP_BARS = 50
 
 def warmup_plan(doc: dict, symbol: str, tf: str) -> dict[str, int]:
     """{timeframe: bars needed before the period} for every timeframe the track reads, from its indicators'
-    longest look-back x WARMUP_FACTOR and `requirements.history_bars`. Reads the file only (no python: block runs)."""
+    longest look-back x WARMUP_FACTOR and `requirements.history_bars`. Reads the file only (no python: block runs).
+    Another symbol's bars have their data key ("XAGUSD:H1", strategy/series.py data_key): `load_plan` reads them."""
+    from ..strategy.expr import symbol_refs
     from ..strategy.indicators import WARMUP_BARS, WARMUP_KEYS
+    from ..strategy.series import data_key
     from ..strategy.spec import resolve, track_doc
     d = track_doc(doc, symbol, tf)
     params = d.get("params") or {}
@@ -208,17 +211,59 @@ def warmup_plan(doc: dict, symbol: str, tf: str) -> dict[str, int]:
                 bars = max(bars, WARMUP_BARS[spec["fn"]](args))
             except (TypeError, ValueError):
                 pass
+        sym = spec.get("symbol") if spec.get("symbol") != symbol else None
         for x in tfs:
-            need[str(x)] = max(need.get(str(x), MIN_WARMUP_BARS), bars)
+            k = data_key(sym, str(x))
+            need[k] = max(need.get(k, MIN_WARMUP_BARS), bars)
+    for sym in sorted(symbol_refs(d) - {symbol}):                  # close@XAGUSD: the track's timeframe
+        k = data_key(sym, tf)
+        need[k] = max(need.get(k, MIN_WARMUP_BARS), need[tf])
     for x, n in ((d.get("requirements") or {}).get("history_bars") or {}).items():
         need[str(x)] = max(need.get(str(x), 0), int(n))
     return need
 
 
+def load_plan(cache, symbol: str, keys, start: datetime, end: datetime, until: datetime | None = None) -> dict:
+    """{key: rows} for every key of a warm-up plan or a month (the track's timeframes and other symbols' "XAGUSD:H1"):
+    each symbol's bars read once for all its timeframes (BarCache.load_rows_multi), else as Bars (`cache.load`)."""
+    from ..strategy.series import data_key, split_key
+    by: dict[str | None, list[str]] = {}
+    for k in keys:
+        sym, x = split_key(k)
+        by.setdefault(sym, []).append(x)
+    out = {}
+    multi = getattr(cache, "load_rows_multi", None)
+    for sym, tfs in by.items():
+        name = sym or symbol
+        got = multi(name, tfs, start, end, until=until) if multi else \
+            {x: cache.load(name, x, start, end, until=until) for x in tfs}
+        out.update({data_key(sym, x): v for x, v in got.items()})
+    return out
+
+
+def other_keys(plan) -> list[str]:
+    """The plan's keys of other symbols' bars ("XAGUSD:H1"), none for most strategies."""
+    from ..strategy.series import split_key
+    return sorted(k for k in plan if split_key(k)[0])
+
+
+def ensure_others(cache, plan, a: datetime, b: datetime) -> None:
+    """Fill the cache's gaps in [a, b) for the other symbols a plan reads. A gap there is never an error: those
+    values are unknown where that symbol has no bars (strategy/engine.py), as before its history begins."""
+    from ..strategy.series import split_key
+    for sym in sorted({split_key(k)[0] for k in other_keys(plan)}):
+        try:
+            cache.ensure(sym, "M1", a, b)
+        except (TraderUnreachable, TraderError, LookupError) as err:
+            if isinstance(err, TraderError) and err.status not in (502, 503, 504):
+                raise
+
+
 def warmup_days(plan: dict[str, int]) -> int:
     """Calendar days that hold the plan's bars, with weekends and a margin (5 trading days a week)."""
     from ..broker.base import TF_MINUTES
-    return max(math.ceil(n * TF_MINUTES[x] / 1440 * 7 / 5) + 3 for x, n in plan.items())
+    from ..strategy.series import split_key
+    return max(math.ceil(n * TF_MINUTES[split_key(x)[1]] / 1440 * 7 / 5) + 3 for x, n in plan.items())
 
 
 def pooled(cells: list[dict]) -> tuple[int, float, float] | None:
@@ -461,7 +506,10 @@ class Backfill:
                 e["checkpoint"] = 0
                 w0 = start - timedelta(days=warmup_days(plan))
                 self._ensure(cache, cell, w0, start, e, warmup=True)
-                warm = {x: cache.load(cell.symbol, x, w0, start, until=end)[-n:] for x, n in plan.items()}
+                others = other_keys(plan)
+                ensure_others(cache, plan, w0, start)
+                warm = {x: cache.load(cell.symbol, x, w0, start, until=end)[-n:] for x, n in plan.items() if x not in others}
+                warm.update({x: v[-plan[x]:] for x, v in load_plan(cache, cell.symbol, others, w0, start, until=end).items()})
                 e["warmup"] = {x: len(v) for x, v in warm.items()}
                 engine_state = self.engine.start(self.root / cell.path, cell.symbol, cell.tf, start, end, warm)
             for i in range(e.get("checkpoint", 0), len(chunks)):
@@ -475,8 +523,11 @@ class Backfill:
                 e.setdefault("m1_bars", {})[f"{m0:%Y-%m}"] = len(got_m1)
                 e["days"] = sorted(set(e.get("days") or []) | bar_days(got_m1))      # the swing score's days (T-119)
                 if self.engine is not None:
-                    engine_state = self.engine.run_month(engine_state, {x: cache.load(cell.symbol, x, m0, m1, until=end)
-                                                                        for x in tfs})
+                    others = other_keys(plan)
+                    ensure_others(cache, plan, m0, min(m1 + timedelta(days=1), end))
+                    month = {x: cache.load(cell.symbol, x, m0, m1, until=end) for x in tfs if x not in others}
+                    month.update(load_plan(cache, cell.symbol, others, m0, m1, until=end))
+                    engine_state = self.engine.run_month(engine_state, month)
                 e.update(checkpoint=i + 1, engine_state=engine_state)
                 self.save()
                 if progress:

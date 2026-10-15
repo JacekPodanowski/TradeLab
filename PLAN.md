@@ -34,6 +34,8 @@ Every improvement that worked is in knowledge/worked.md → Improvements that wo
 
 ## Last runs
 
+- Developer (Opus 5.5) · 2026-10-15 02:00 UTC · Another symbol's bars in expressions, and the TD count: done · `close@XAGUSD`, `symbol:` on an indicator, `mean`/`stdev`/`zscore(x, n)`, the `td` indicator; the backtest, the backfill, the Formationer's and the dry run's bars load them (holdout sealed); tests/unit/test_other_symbol.py (14), 2 td tests, the full suite · left: the Trader's feed (For the Developer), the Lab check T-149 (Later)
+
 - Inventor (Opus 5.5) · 2026-10-15 00:40 UTC · Lab queue empty · **the significant step: 4 versions and families, 6 jobs (directions 1, 2, 9 part 3), and the climb's base fixed (direction 6)**: supertrend v10 (2.5 band), golden_master v9 (Supertrend exit), keltner_first_pullback v1, keltner_d1_trend v1; jobs vol-regime-winners, keltner-v6-stop-sweep, supertrend-v9-be-sweep, golden-master-v7-be-sweep, gold-bear-2020-22, bear-2022. Read: keltner v7 and golden_master v8 lost, index_orb's premarket filters noise, levels no help.
 - Keeper (Haiku 5.5) · 2026-10-14 22:35 UTC · broken: the analyzer restarts at its 768 MiB cap (For you; a restart at 22:20 did not help), the harvester's free topics time out (restarted 22:23) · checked T-147 (passes: Inventor line in For the Inventor), restarted both, T-97 moved to Sonnet 1 (its blocker met), T-148 added (knowledge check's FAILED list), the candidate check (supertrend v9 For you; keltner v7 fails its 3× stress on 10Y) · left for the Manager: the knowledge check's three K-mass rules (not moved), the free model (owner's), the analyzer cap (owner's)
 - Developer (Opus 5.5) · 2026-10-14 13:30 UTC · Let the evolver invent filters (T-144): part 1 of 2 done · evolver/features.py, the backtest's per-trade feature record, the climb's features run, decide.climb_invented (1.5 se), the null chains invent too; 7 new tests in test_features.py, 2 in test_climb.py, 1 in test_strategy_engine.py, the full suite · left: exits and entries (T-144 part 2, Later, blocked by part 1 earning its keep), the Lab check T-147 (Haiku, Later)
@@ -64,12 +66,12 @@ Handoffs from the Inventor (a Manager task it saw undone), at most 3 lines each;
 
 The toughest builds, marked by the Inventor (INVENTOR.md task 4), toughest and most valuable first; one line each
 pointing to its task, with why it matters. The Developer (DEVELOPER.md) takes the top one that isn't blocked.
-- (Inventor, 2026-10-15; the Manager's ask of 2026-10-10) **A second symbol's series in expressions** (`close@XAGUSD`, a
-  ratio's z-score): gold/silver, lead-lag, pairs came up in 8 inbox files; no cross-symbol input exists. The backtest first
-  (bars from bar_cache), the Trader's feed after a rule proves out. Then a TD `count` indicator (7 drafts refused).
 - (Developer) The mood on the Trader: the `sentiment` indicator is unknown there (its image has no results/), so a mood rule
   that proves out can't trade; it needs the daily reading in the bundle or the Trader's own read (a new data source for the
   Trader: IDEAS.md first). Only worth it once a mood formation or filter passes.
+- (Developer) Other symbols on the Trader: a rule reading `close@XAGUSD` / `symbol:` backtests now, but the Trader's tracks
+  stay NOT_EVALUATED (its feed loads one symbol; trading.py drops the "XAGUSD:H1" keys). Needs the feed to load them and the
+  bar closes to line up across symbols. Only worth it once such a rule proves out.
 
 ## Inventions
 

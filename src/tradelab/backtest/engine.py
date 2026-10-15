@@ -55,7 +55,7 @@ from ..execution.costs import Costs, costs_for
 from ..strategy import synthetic
 from ..strategy.engine import InsufficientData, Position, Track
 from ..strategy.orders import entry_orders, order_price
-from ..strategy.series import BarSeries
+from ..strategy.series import BarSeries, split_key
 from ..strategy.spec import load, track_doc
 from ..symbols import trading_day
 from .extra import NONE, Extra, carry, extra_for, spread_factors
@@ -112,7 +112,7 @@ class BackfillEngine:
         orders = self._orders(str(strategy_path), symbol, tf, track, d)
         c = self._costs(symbol)
         keep = {x: int(n) for x, n in warmup_plan(doc, symbol, tf).items()}
-        keep = {x: n for x, n in keep.items() if x in set(track.needed_tfs()) | {tf}}
+        keep = {x: n for x, n in keep.items() if x in set(track.needed_tfs() + track.needed_others()) | {tf}}
         bars = {x: _rows(warmup.get(x)) for x in keep}
         return {"v": STATE_VERSION, "path": str(strategy_path), "symbol": symbol, "tf": tf,
                 "start": start.timestamp(), "end": end.timestamp(),
@@ -153,10 +153,11 @@ class BackfillEngine:
 
         track = self._track(s["path"], s["symbol"], tf)
         e = Extra.from_state(s.get("extra"))
-        data = {x: _series(x, rows, _spreads(rows, c.spread, e)) for x, rows in arrs.items()}
+        data = {x: _series(split_key(x)[1], rows, None if split_key(x)[0] else _spreads(rows, c.spread, e))
+                for x, rows in arrs.items()}                       # another symbol's bars ("XAGUSD:H1"): no spread
         main = data[tf]
         try:
-            if any(len(v) == 0 for v in data.values()):            # months before the symbol's first bar (BTC, XTI 10Y)
+            if any(len(v) == 0 for x, v in data.items() if not split_key(x)[0]):   # before the symbol's first bar (BTC, XTI 10Y)
                 raise InsufficientData("no bars yet")
             track.prepare(data)
             ready = True

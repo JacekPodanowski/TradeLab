@@ -14,6 +14,10 @@ anything. Division by zero gives NaN.
 Extra syntax on top of Python expressions:
   $name        a params value
   name@H4      the indicator `name` computed on H4 (declared with `tf:` or `tfs:`)
+  close@XAGUSD another symbol's open / high / low / close / volume on the track's timeframe: its bar that
+               closed by this bar's close, unknown when it had none inside this bar (that market shut, or no
+               data yet); `close@XAGUSD[1]` is its bar before. An indicator on another symbol: `symbol:` in
+               its spec (strategy/engine.py)
   long / short / none   +1 / -1 / 0, for comparing states (`bias == long`)
 """
 from __future__ import annotations
@@ -30,17 +34,35 @@ from .series import DAYS, parse_hm
 NAN = np.nan
 TFS = ("M1", "M5", "M15", "M30", "H1", "H4", "D1")
 AT_TF = re.compile(r"\b([A-Za-z_]\w*)(\.[A-Za-z_]\w*)?@(" + "|".join(TFS) + r")\b")
+SYMBOL_FIELDS = ("open", "high", "low", "close", "volume")
+AT_SYM = re.compile(r"\b(" + "|".join(SYMBOL_FIELDS) + r")@(?!(?:" + "|".join(TFS) + r")\b)([A-Z][A-Z0-9]{2,11})\b")
 PARAM = re.compile(r"\$([A-Za-z_]\w*)")
 STATE_ENTRY = ("position", "trades_today")
 STATE_CLOSE = ("entry_price", "bars_in_trade", "open_r")
 CONSTS = {"true": 1.0, "false": 0.0, "True": 1.0, "False": 0.0, "long": 1.0, "short": -1.0, "none": 0.0}
 FUNCS = ("cross_above", "cross_below", "highest", "lowest", "rising", "falling", "bars_since", "between",
          "abs", "min", "max", "round", "time_in", "time_is", "weekday_in", "pips", "points", "pct",
-         "day_of_month", "month_of_year", "trading_days_to_month_end", "nth_weekday", "hour_of_day", "day_of_week")
+         "day_of_month", "month_of_year", "trading_days_to_month_end", "nth_weekday", "hour_of_day", "day_of_week",
+         "mean", "stdev", "zscore")
 
 
 class ExprError(ValueError):
     """An expression that doesn't compile (E_EXPR)."""
+
+
+def symbol_refs(obj, skip=("python",)) -> set[str]:
+    """The other symbols a document's expressions read with `close@XAGUSD` (every string, the python block aside)."""
+    out: set[str] = set()
+    if isinstance(obj, str):
+        out |= {m.group(2) for m in AT_SYM.finditer(obj)}
+    elif isinstance(obj, dict):
+        for k, v in obj.items():
+            if k not in skip:
+                out |= symbol_refs(v, skip)
+    elif isinstance(obj, (list, tuple)):
+        for v in obj:
+            out |= symbol_refs(v, skip)
+    return out
 
 
 @dataclass
@@ -250,6 +272,16 @@ def _rolling(env, x, n, fn):
     return _window(x, n, fn)
 
 
+def f_zscore(env, x, n):
+    """(x - its mean) / its SD over the last n bars, as the zscore indicator (0 where the SD is 0)."""
+    from .indicators import sma_, stdev_
+    x = _as_series(env, x)
+    m, sd = sma_(x, n), stdev_(x, n)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        z = np.where(sd > 0, (x - m) / sd, 0.0)
+    return np.where(np.isnan(sd) | np.isnan(x), NAN, z)
+
+
 def f_rising(env, x, n):
     d = np.diff(_as_series(env, x), prepend=NAN)
     return _rolling(env, _cmp(np.greater, d, 0.0), n, np.min)
@@ -377,6 +409,7 @@ class Compiler:
         if not isinstance(text, str) or not text.strip():
             raise ExprError(f"expected an expression, got {text!r}")
         src = PARAM.sub(lambda m: f"__p_{m.group(1)}", text.strip())
+        src = AT_SYM.sub(lambda m: f"{m.group(1)}__sym__{m.group(2)}", src)
         src = AT_TF.sub(lambda m: f"{m.group(1)}__at__{m.group(3)}{m.group(2) or ''}", src)
         try:
             tree = ast.parse(src, mode="eval")
@@ -472,6 +505,9 @@ class Compiler:
             ind, tf = base.split("__at__")
             key = f"{ind}.{rest}@{tf}" if rest else f"{ind}@{tf}"
             shown = f"{ind}{'.' + rest if rest else ''}@{tf}"
+        elif "__sym__" in base:
+            fld, sym = base.split("__sym__")
+            key = shown = f"{fld}@{sym}"
         else:
             key = shown = ident
         if boolean and key in self.scope.bool_names:
@@ -490,6 +526,8 @@ class Compiler:
         if plain in self.scope.multi:
             outs = ", ".join(f"{plain}.{o}" for o in self.scope.multi[plain])
             raise ExprError(f"{shown} has several outputs, pick one: {outs}")
+        if "__sym__" in base:
+            raise ExprError(f"{shown}: no bars of {shown.split('@')[1]} in this track")
         if "@" in key:
             raise ExprError(f"{shown}: the indicator isn't computed on that timeframe (add it to `tf:`/`tfs:`)")
         raise ExprError(f"unknown name {shown!r}")
@@ -540,6 +578,13 @@ class Compiler:
             need(2)
             k = whole(args[1])
             fn = np.max if name == "highest" else np.min
+            return SeriesFn(lambda env, x: _rolling(env, x, k, fn), self.node(args[0]), what=f"{name}()")
+        if name in ("mean", "stdev", "zscore"):
+            need(2)
+            k = whole(args[1])
+            if name == "zscore":
+                return SeriesFn(lambda env, x: f_zscore(env, x, k), self.node(args[0]), what="zscore()")
+            fn = np.mean if name == "mean" else np.std
             return SeriesFn(lambda env, x: _rolling(env, x, k, fn), self.node(args[0]), what=f"{name}()")
         if name in ("rising", "falling"):
             need(2)

@@ -444,6 +444,29 @@ def test_levels_and_structure_are_mirrored_and_start_free_after_their_warm_up(fn
             np.testing.assert_array_equal(late[o][w:], a[o][off + w:], err_msg=f"{fn}.{o} depends on where the data starts")
 
 
+def test_td_counts_a_setup_then_its_countdown_and_is_mirrored():
+    x = 100.0 - np.arange(30, dtype=np.float64)                                    # every close below the one 4 back
+    s = BarSeries.from_arrays("H1", np.arange(30) * 3600, x, x, x, x)
+    td = I.td(s)
+    assert np.isnan(td["setup"][:4]).all() and td["buy_setup"][4:13].tolist() == list(range(1, 10))
+    assert td["setup"][12] == -9 and (td["sell_setup"][4:] == 0).all()
+    assert td["buy_countdown"][11] == 0 and td["buy_countdown"][12] == 1          # it starts on the 9th bar
+    assert td["buy_countdown"][24] == 13 and td["buy_countdown"][25] == 0         # done at 13, then over
+    assert td["buy_setup"][21] == 18                                              # no restart: the same setup runs on
+    m = I.td(mirror_data({"H1": s}, reference(s))["H1"])
+    for a, b in (("sell_setup", "buy_setup"), ("sell_countdown", "buy_countdown")):
+        np.testing.assert_array_equal(m[a], td[b])
+    np.testing.assert_array_equal(m["setup"], -td["setup"])
+
+
+def test_td_an_opposite_setup_cancels_the_countdown():
+    x = np.concatenate([100.0 - np.arange(14), 87.0 + np.arange(1, 12)])          # down 9+, then up 9+
+    s = BarSeries.from_arrays("H1", np.arange(len(x)) * 3600, x, x, x, x)
+    td = I.td(s)
+    up9 = int(np.flatnonzero(td["sell_setup"] == 9)[0])
+    assert td["buy_countdown"][13] > 0 and (td["buy_countdown"][up9:] == 0).all()
+
+
 # ---------------- management invariants ----------------
 def test_invariants_on_random_price_paths_both_sides():
     rng = np.random.default_rng(1)

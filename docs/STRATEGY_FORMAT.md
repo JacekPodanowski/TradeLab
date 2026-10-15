@@ -209,6 +209,7 @@ indicators:
 - `tf:` computes the indicator on a context timeframe. Only **closed** higher-timeframe bars are used, so there's no lookahead.
 - `tfs: [H4, H1, M15]` (TSF 1.1) computes it on several timeframes. Read each one as `name@H4`, `name@H1`; the plain `name` is the trading timeframe's value. Every timeframe must be in `market.timeframes` or `market.context_timeframes`.
 - A lookback on a context value counts **its own** bars: `ema@H4[1]` is the H4 bar before the last closed one, and `atr_d[1]` (with `tf: D1`) is the day before. Put the lookback on the value itself: `(ema@H4 - close)[1]` is `E_EXPR`; write `ema@H4[1] - close[1]`.
+- **Another symbol's bars** (2026-10-15: gold/silver, lead-lag, pairs): `symbol: XAGUSD` computes the indicator on that symbol's bars (`ag_ema: {fn: ema, length: 50, symbol: XAGUSD}`, with `tf:`/`tfs:` as usual); `close@XAGUSD` (also `open high low volume`) reads its bar on the trading timeframe. A value is that symbol's last bar closed by this bar's close; on the trading timeframe or a shorter one it is **unknown** when that bar closed before this bar opened (its market shut, a gap, no history yet), never an hour-old price. `close@XAGUSD[1]` is its own bar before. The backtest loads them with the same end, so the holdout stays sealed. A python indicator and `short: {mirror_of: long}` can't use them. **The Trader has no feed of other symbols yet** (its tracks stay NOT_EVALUATED; validate warns `W_OTHER_SYMBOL`): it comes once such a rule proves out.
 - `fn: model` (machine-learning scores) is **reserved**: the validator rejects it with `E_NOT_SUPPORTED` until it is built.
 - Indicators with several outputs are read with a dot: `asia.high`, `bb.upper`, `adx.plus_di`.
 
@@ -239,6 +240,7 @@ indicators:
 | `sr_levels` | `left=5`, `right=5` (swing pivot bars each side), `lookback=300`, `tol_atr=0.25`, `min_touches=1`, `atr_length=14` | `support`, `resistance` (the nearest level below / above the close), `support_touches`, `resistance_touches`, `support_age`, `resistance_age` (bars since the level's first pivot), `count` |
 | `structure` | `swing=5` (swing pivot bars each side) | `dir` (+1/−1: the direction of the last break of structure), `bos` (+1/−1 on the bar that breaks, else 0), `bars` (since `dir` turned), `swing` (+1 higher highs and lows, −1 lower, 0 mixed), `last_high`, `last_low` |
 | `shape` | `centroid` (a list: the last N closes as (close − the current close) / ATR, oldest first, the last one 0), `atr_length=14`, `clip=8.0` | value: the distance of the last N closes, measured the same way and clipped to ±clip, from `centroid` (Euclidean, over the points before the current close). A discovered formation's detection is `shape <= $radius` (formations/discover.py writes both; the scan's own numbers) |
+| `td` | `lookback=4`, `setup=9`, `countdown=13`, `cd_lookback=2` | DeMark's TD Sequential: `buy_setup` / `sell_setup` (closes in a row below / above the close `lookback` bars earlier, 0 when broken), `setup` (the same signed: + sell, − buy), `buy_countdown` / `sell_countdown` (from the bar a setup reaches `setup`: closes at or below the low (above the high) `cd_lookback` bars earlier, not in a row, up to `countdown`, 0 the bar after; a new same-side setup restarts it, a completed opposite one cancels it). A 9 buy setup: `td.buy_setup == 9`; a 13: `td.buy_countdown == 13` |
 
 **Levels and market structure** (2026-10-06, PLAN.md direction 1): both read swing pivots (a high above the `left` bars before it and not below the `right` bars after it), known only `right` bars later. `sr_levels` groups the pivots (highs and lows alike) born in the last `lookback` bars into zones: a price gap over `tol_atr` × the simple-average true range splits them, a zone wider than twice that is split at its largest gap. Each zone is a level: its price the mean of its pivots, its touches their number. Below the close it is support, above it resistance, so a broken level changes role by itself; a level exactly at the close is neither. `structure`'s trend is the direction of the last close beyond a swing point (each swing point breaks once); the small and the big trend are the same detector on different timeframes: `trend: {fn: structure, swing: 3, tfs: [M15, H4, D1]}` → `trend.dir@H4`. Both are exactly mirror-symmetric, and both have a finite memory: after their warm-up (`lookback + left + atr_length` bars, and 40 × `swing`), a value doesn't depend on where the data starts.
 
@@ -275,7 +277,7 @@ trigger:
 > **YAML quoting rule:** inside inline `{ … }` or `[ … ]` blocks, put the expression in quotes if it contains `,` `[` `]` `{` `}` or `: `.
 > For example: `{name: x, when: "close[1] > highest(high, 5)"}`. On its own line (block style), quotes are optional. `tradelab validate` reports `E_SCHEMA` if you forget.
 
-**Values:** `open high low close volume spread`, indicator names and outputs, `name@TF`, states, `$params`, numbers, `true`/`false`, and `long` / `short` / `none` (+1 / −1 / 0, for states).
+**Values:** `open high low close volume spread`, indicator names and outputs, `name@TF`, another symbol's `close@XAGUSD` (§3.5), states, `$params`, numbers, `true`/`false`, and `long` / `short` / `none` (+1 / −1 / 0, for states).
 **Operators:** `+ - * /`, `< <= > >= == !=`, `and or not`, parentheses, and `x[n]` lookback.
 
 **One number type.** Every value is a 64-bit float; a condition is 1 (true), 0 (false) or *unknown* (not enough history, missing data). Logic is three-valued: `not unknown` stays unknown, and only a true condition opens or closes anything. Dividing by zero gives unknown, not an error. This removes a whole class of bugs (the partner's `numpy.bool_ is True` rule that never fired).
@@ -288,6 +290,7 @@ trigger:
 | `highest(x, n)` / `lowest(x, n)` | Max/min of the last `n` bars |
 | `rising(x, n)` / `falling(x, n)` | `x` strictly rising/falling for `n` bars |
 | `bars_since(cond)` | Bars since `cond` was last true |
+| `mean(x, n)` / `stdev(x, n)` / `zscore(x, n)` | Mean, SD and z-score of any expression over the last `n` bars, as the `sma`/`stdev`/`zscore` indicators (z = 0 where the SD is 0): `zscore(close / close@XAGUSD, 100) < -2` |
 | `between(x, lo, hi)` | `lo <= x <= hi` |
 | `abs min max round` | Math |
 | `time_in("HH:MM","HH:MM")` | Bar close time inside the window |
@@ -610,6 +613,7 @@ examples:                                 # golden tests: run by `tradelab valid
 | `W_TUNE_DEFAULT` | Warning: a param's current value is outside its `tune` range |
 | `W_STOP_NOT_TUNABLE` | Warning: a stop or target distance is a bare number, not a param, so the evolver can't move it |
 | `W_FLATTEN_EARLY` | Warning: `flatten.at` isn't a bar close on a timeframe, so positions close at the bar close before it |
+| `W_OTHER_SYMBOL` | Warning: the file reads another symbol's bars (`close@XAGUSD`, `symbol:`), which the Trader doesn't have yet: the rule tests in the Lab but never trades |
 | `W_LIVE_DATA` | Warning: an indicator reads a Lab-only file (`sentiment`: results/data/sentiment.csv), which the Trader doesn't have: the rule tests in the Lab but never trades yet |
 | `W_PRICE_CONSTANT` | Warning: a `stop_loss` or `take_profit` `price:` is a plain number (or a param holding one): the engine reads it as a fixed price level, not a distance; write `pips:`, `atr:` or `pct:`. The intake and the draft check refuse it |
 | `N_PYTHON` | Note: the `python:` block wasn't run (use `--run-python` after reviewing it) |
