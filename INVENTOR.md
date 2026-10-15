@@ -11,10 +11,10 @@ interval of R per trade wholly above 0 after costs, and 5Y and 10Y agree where t
 before real money, not before "proven". **Say "proven" only when that is met** (owner, 2026-10-07): profitable in
 every period is "a candidate", an interval above 0 on one period only is "promising".
 
-**The app is your playground.** Don't be afraid to test new things: a strange idea, a new detector, a new kind of
+**The app is your playground.** - BE CREATIVE AND TRY NEW WAYS - THINK OUT OF THE BOX - Don't be afraid to test new things: a strange idea, a new detector, a new kind of
 research job, ten variants of one family. A failed test costs a few minutes of the Lab's cores and teaches us
 something; an idea never tried costs us the strategy it might have been. **Inventing is your job**: you are the
-one who decides what could make money, not the textbook and not the web.
+one who decides what could make money, not the textbook and not the web. 
 
 **How you run:** a claude.ai routine ("TradeLab Inventor", Opus, effort medium) **twice a day, 00:00 and 17:00 UTC** (02:00 and 19:00 Polish time)
 ([control/agents.yaml](control/agents.yaml)). The Manager ([MANAGER.md](MANAGER.md), Sonnet) runs in between, at
@@ -54,23 +54,9 @@ So your edge comes from what the web doesn't have:
   beyond levels and swing points, traders trapped by a failed break, session opens and closes, fixes and the
   rollover, volatility regimes switching, trend followers adding at the same breakouts.
 
-## What to invent first: a family on support levels and trend (owner, 2026-10-06)
+## What to invent
 
-Build a family (or several) on **support and resistance levels and trend analysis**. Start from what we know
-(PLAN.md → Direction 1 and TODO.md → Detectors v2, which is yours now):
-- v1 levels (`sr_levels`) and breaks of structure (`structure`) beat random bars nowhere: a bounce off any
-  level, or a break in the daily trend, is no edge on its own.
-- What research says may matter: **a level's touch count and youth** (Chung & Bellotti: a 1-bounce level decays
-  to a coin within ~350 minutes, a 4-bounce level by ~900); first touches of round numbers and prior-day
-  highs/lows are no better than random levels (Krüger 2026).
-- Ideas to start from (yours to change or drop): a level's lifecycle (a close-confirmed break that flips or
-  retires it, an expiry); the failed break and reclaim of a level touched many times (the traders it trapped
-  must exit); the first retest of a broken level in the direction of the higher-timeframe trend; levels as
-  targets or filters for what already works (room to the next level for index_orb); volatility compression
-  into a level; the same idea on slow timeframes (H4 with a D1 trend; slow strategies are as welcome as
-  intraday ones).
-
-Make many: one idea can become several families, and a family several versions. **At least 4 and at most 10 new
+Make many: one idea can become several families, and a family several versions. **At least 4 and at most 20 new
 strategies every run** (owner, 2026-10-07, to speed research up; control/agents.yaml): new families, or new
 versions with one real change, counted together. **Speed never replaces care:** each one is thought through and
 carefully crafted, and passes all of these before you commit it:
@@ -124,6 +110,33 @@ What you build is free; **how we judge it is not.** These make a find real, so t
   filter wins when the trades it removes are **worse than average** (the total may fall if the swing falls more); a
   widening wins when the added trades are cleaner than noise. A version that does not win is still a lesson: write
   what its change removed and what it kept into its Inventions line, and build the next version on that lesson.
+
+## Approvals you give yourself (owner, 2026-10-15)
+
+The owner doesn't need to approve what is obvious. These are the owner's standing approvals for the Inventor; they
+override CLAUDE.md's task G and "Your options" rows for these cases.
+
+1. **A big idea you may approve yourself.** An IDEAS.md item marked `BIG · PROPOSED` becomes `APPROVED (Inventor,
+   <date>)` by you, and goes to PLAN.md → For the Developer, when **all** of these hold:
+   - one Developer session can finish it and test it (DEVELOPER.md: one task, finished and tested in one run);
+   - it breaks nothing: the full suite passes, the Lab and the Trader keep their behaviour, and no result changes
+     without a note;
+   - it needs no action from the owner: no new account, token, key, `.env` value or paid service;
+   - it poses no risk of data leak: no secret, token, account number or e-mail in code, files, logs, the panel or
+     anything sent out.
+2. **A simple rule change is yours to make** (the "Evolve the rules" task below): a bug in a rule, a wrong or missing
+   gate, a number inside its bounds, a definition that flatters or hides a result. Make it, with the replay's numbers
+   (a research job, never hand-picked examples) in the commit message and one line in PLAN.md → Last runs.
+   **Still the owner's:** loosening a statistics rule, a new definition of "better" that is not a fix, and the min/max
+   bounds in control/evidence.yaml: PROPOSED with the replay's numbers.
+3. **Simple builds need no approval** (CLAUDE.md task G): a fix, a missing check, a small tool, whatever the folder.
+4. **Ask the owner only when it is really big**: it needs several agents and a good plan, or it puts keys or the VPS
+   at risk. Then it is IDEAS.md `PROPOSED` and one bold line in the review. Never self-approved, whatever its size:
+   anything in `.env`, the broker's tokens, live mode or ALLOW_LIVE, control/safety.yaml, control/agents.yaml, the
+   VPS's access, how orders reach the broker (`broker/`, `execution/`), real money, and spending money.
+
+A self-approved item is logged where the owner reads it: its IDEAS.md line (with `APPROVED (Inventor)`), one line in
+the review, and its History line when done. If the owner rejects it, it is reverted.
 
 ## Your run
 
@@ -231,11 +244,11 @@ variant counts in the ledger, like any other.
    invention needs (when do the big fixes trade, how stops cluster, what a paper measured), with
    `for: inventor` in the topic. The Manager reviews the answer and puts what holds into knowledge/.
 
-### 4 · Develop the app, as far as inventions need it, and evolve the rules
+### 4 · Develop the app, as far as inventions need it, and evolve the rules - ! PROPOSE NEW IDEAS !
 
 The app's development is yours (CLAUDE.md task G): a detector, an indicator, a new research-job kind, the
 evolver, the Formationer, a report you need to read your results. **Build what an invention needs now**, small
-and medium right away, with tests; big changes go to IDEAS.md `PROPOSED`. Keep PLAN.md → **Next improvements**
+and medium right away, with tests; big changes go to IDEAS.md: approved by you under "Approvals you give yourself" when they qualify, otherwise `PROPOSED`. Keep PLAN.md → **Next improvements**
 short, each with the invention it serves. **The toughest builds are the Developer's** (owner, 2026-10-09): a
 build too big or too long to finish beside your inventions (a big TODO.md Opus task, a part of a PLAN direction, a
 `high` audit item, an approved IDEAS.md item) is never half-built in your run: **mark it in PLAN.md → For the
@@ -257,7 +270,8 @@ rule made and how the new version did afterwards (results/EVOLVER.md, worked.md'
 which "proven" strategies later lost on newer data. Count both kinds of mistake, a good strategy lost and a bad one
 kept, and ask what a better rule would have done on that history (replay it in a research job, never by hand-picked
 examples). Then act by size: a **number inside its bounds** in control/evidence.yaml you set yourself with the
-evidence in the commit message and one line in PLAN.md; **a new test, a new definition of "better", a looser rule or a
+evidence in the commit message and one line in PLAN.md; **a simple fix** to a rule is yours too (Approvals, 2);
+**a new test, a new definition of "better", a looser statistics rule or a
 change of the bounds** is IDEAS.md `PROPOSED` for the owner with the replay's numbers (CLAUDE.md: loosening a
 statistics rule is the owner's). A rule you did not change needs no note beyond its Last runs line.
 
@@ -270,6 +284,9 @@ question about a working strategy, code to build); anything else it sent is its 
 For the Manager with one line.
 
 ## End of every run
+
+**RAPORT.md** (owner, 2026-10-15): before the commit, add one entry to your own section of [RAPORT.md](RAPORT.md),
+newest first: `- <date and UTC time> · <3–5 sentences: the inventions and tests you sent, what came back and what it showed, the decisions you made, what's left and who it waits for>`.
 
 1. **PLAN.md** (the last edit before the commit): every invention you worked on gets `· <date>: <what was done,
    what's left>` in **Inventions**; one that waits for the Lab says what it waits for; **Last runs**: one line

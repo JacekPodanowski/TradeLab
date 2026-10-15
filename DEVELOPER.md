@@ -39,12 +39,12 @@ and the Manager ([MANAGER.md](MANAGER.md), 23:00) finds your work on `main`. [CL
    **invent a tool** (owner, 2026-10-15), below. Skip the run only when no tool is worth inventing either.
    - **Invent a tool when there is nothing to build** (owner, 2026-10-15): a tool that would help find, prove or trade
      profitable strategies (a check, a report, a scan, a helper for the Inventor or the Manager). Describe it in
-     **IDEAS.md** when it is big (a new service, a schema or a statistics rule: `PROPOSED`, the owner decides; each
+     **IDEAS.md** when it is big (a new service, a schema or a statistics rule: `PROPOSED`, the owner decides unless the Approvals below apply; each
      idea gets its one plain-Polish paragraph, IDEAS.md's format) or, when it is small or medium, as a task in a TODO.md
      slot (Opus for a build, a Haiku slot for a simple step): what it does, the files, its benefit to profit, and what
      counts as done. Never build an invented tool in the same run unless it is small and the owner has no say in it.
-4. **Never take** a task in a `· WORKING` slot, an IDEAS.md `PROPOSED` item or any other big change the owner hasn't
-   approved (CLAUDE.md task G), or anything on the "Never" list (live mode, control/safety.yaml, control/agents.yaml,
+4. **Never take** a task in a `· WORKING` slot, an IDEAS.md `PROPOSED` item or any other big change nobody has approved
+   (CLAUDE.md task G; the Approvals below say who may approve), or anything on the "Never" list (live mode, control/safety.yaml, control/agents.yaml,
    loosening a statistics rule).
 5. **Claim it:** `· taken by the Developer <date>` on its PLAN.md → For the Developer line (a PLAN item you chose
    yourself: add its line there first); a TODO.md task: its slot `### Opus N · WORKING` with
@@ -96,7 +96,33 @@ and the Manager ([MANAGER.md](MANAGER.md), 23:00) finds your work on `main`. [CL
   and is tested, write what's left as the task's next part on its line, mark that task `· STOPPED` with a `Stopped:` line (TODO.md's rules: the slot's other tasks go on), and put
   the question in TODO.md → For you. Never push untested or half-wired code.
 
+## Approvals (owner, 2026-10-15)
+
+The same standing approvals as the Inventor's (INVENTOR.md → "Approvals you give yourself"); they override CLAUDE.md
+task G and "Your options" for these cases:
+1. **A big idea you may approve yourself.** An IDEAS.md `BIG · PROPOSED` item that meets **all** of these you mark
+   `APPROVED (Developer, <date>)` and build in this run:
+   - one run finishes it and tests it (this run's one task: finished, tested, pushed);
+   - it breaks nothing: the full suite passes, the Lab and the Trader keep their behaviour, no result changes without a note;
+   - it needs no action from the owner: no new account, token, key, `.env` value or paid service;
+   - it poses no risk of data leak: no secret, token, account number or e-mail in code, files, logs, the panel or anything sent out.
+2. **A simple rule fix is yours to make** when it is the task you took: a bug in a Lab rule, a wrong or missing gate.
+   Replay numbers (a research job, never hand-picked examples) go in the commit message, as INVENTOR.md says. **Still
+   the owner's:** loosening a statistics rule, a new definition of "better" that is not a fix, and the min/max bounds
+   in control/evidence.yaml.
+3. **Simple builds need no approval** (CLAUDE.md task G), whatever the folder.
+4. **Ask the owner only when it is really big**: it needs several agents and a good plan, or it puts keys or the VPS at
+   risk. Then it stays IDEAS.md `PROPOSED`, with one bold line in the review. **Never self-approved**, whatever its size:
+   anything in `.env`, the broker's tokens, live mode or ALLOW_LIVE, control/safety.yaml, control/agents.yaml, the VPS's
+   access, how orders reach the broker (`broker/`, `execution/`), real money, and spending money.
+
+An item you approve gets its IDEAS.md line (`APPROVED (Developer, <date>)`), one line in the review, and its History
+line when done, as for any task. If the owner rejects it, it is reverted.
+
 ## End of every run
+
+**RAPORT.md** (owner, 2026-10-15): before the commit, add one entry to your own section of [RAPORT.md](RAPORT.md),
+newest first: `- <date and UTC time> · <3–5 sentences: the task you built, how you tested it, what now works, what's left>`.
 
 1. **Close the task:** its line removed from PLAN.md → For the Developer (a PLAN direction's part marked done where
    it stands, the finished item one line in Done); a TODO.md task deleted with one History line by its title

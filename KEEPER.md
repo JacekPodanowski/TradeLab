@@ -149,6 +149,9 @@ schedules change fast, and a stale line misleads every agent after you.
 
 ## End of every run
 
+**RAPORT.md** (owner, 2026-10-15): before the commit, add one entry to your own section of [RAPORT.md](RAPORT.md),
+newest first: `- <date and UTC time> · ok` when the Lab is healthy and nothing needed doing; otherwise `- <date and UTC time> · <one short line: what you fixed or asked, and for whom>`.
+
 1. **PLAN.md → Last runs:** one line, `Keeper · <UTC time> · Lab ok (or: broken, what) · what you did, what you
    left for the Manager`.
 2. **research/review.md:** leave it (it is the Manager's and the Developer's card for the owner), except its `lab:`

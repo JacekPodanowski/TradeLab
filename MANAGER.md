@@ -358,6 +358,9 @@ still working runs it).
 
 ## End of every run
 
+**RAPORT.md** (owner, 2026-10-15): before the commit, add one entry to your own section of [RAPORT.md](RAPORT.md),
+newest first: `- <date and UTC time> · <1–3 short sentences: the decisions you made and what you wait for>`.
+
 1. **PLAN.md** (the last edit before the commit): **Last runs** gets one line (`Manager · <UTC time> · Lab
    ok (or: broken, what) · what you did, what you wait for`); **Waiting for the Lab**: remove what arrived, add what
    you sent; **For the Inventor**: your handoffs, **at most 3 lines each** (one item, its numbers, what you

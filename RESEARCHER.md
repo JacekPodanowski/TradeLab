@@ -104,6 +104,8 @@ than on random days").
 
 ## 4 · Finish
 
+0. **RAPORT.md** (owner, 2026-10-15): before the commit, add one entry to your own section of [RAPORT.md](RAPORT.md),
+   newest first: `- <date and UTC time> · <3–5 sentences: the regime in a few words, the laws added, changed or tested and their verdicts, what's left>`.
 1. Write the compendium and the saved state in knowledge/history/ (date and your name and model in its byline: Rules of work 12), plus any rules, tests and
    PLAN.md lines from task 3. Add your line to PLAN.md → Last runs: `<date time> · Researcher (<model>) · <the
    regime in a few words; laws added, changed, tested>`.
