@@ -3,13 +3,10 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- formation **crt_sweep_reversal**: rejected; 131,071 events; excess +0.00 R; as a trade -0.17R after costs on 136,912
-- formation **momentum12_exhaustion**: rejected; 38,249 events; excess +0.01 R; as a trade -0.17R after costs on 42,586
-- formation **nr7_compression_breakout**: rejected; 17,331 events; excess -0.01 R; as a trade -0.12R after costs on 18,474
-- formation **range20_failed_breakout**: rejected; 101,106 events; excess -0.00 R; as a trade -0.18R after costs on 124,035
-- formation **sixty_min_range_reversal**: rejected; 80,759 events; excess +0.01 R; as a trade -0.34R after costs on 103,814
+- nothing
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
+- strategy: 2026-10-15 · **crt_sweep_entry** · 3Y -0.16R/tr ±0.01 on 28913: loses now, the interval is below 0
 - strategy: 2026-10-14 · **usdjpy_dom7_short** · 85 trades over 10Y (one a month, can never reach 100); same TDOM family, 0 of 285 slots real in the source's null
 - strategy: 2026-10-14 · **pivot_boundary_breakout** · 3Y -0.030R/tr on 1697 (not above +0.02: no edge now), 10Y -660.8R (-0.12R/tr) on 5678: none overall
 - strategy: 2026-10-14 · **fractal_bos_displacement** · 3Y -0.14R/tr ±0.03 on 3818: loses now, the interval is below 0

@@ -1,0 +1,137 @@
+# Harvested from explore-20261015-0106#1 by the free research agents (2026-10-15); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: vortex_approx_15m
+  version: 1
+  name: EMA crossover with ADX direction + SMA200 trend filter (15m)
+  author: webharvester
+  created: '2026-10-15'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: BTCUSD, NAS100, XAUUSD, EURUSD, USDJPY. Intraday 15m strategy adapted from FMZ "Vortex
+    Cloud Strategy". Uses EMA9/EMA50 crossover with directional confirmation via ADX +DI/-DI (plus_di > minus_di for long,
+    reverse for short), SMA200 trend filter, ADX >= 20. Dynamic exit on DI cross against position. Risk 1.5x ATR SL, 3.0x
+    ATR TP (2:1 R:R). Vortex approximation using ADX directional indicators (conceptually related).
+
+    '
+  tags:
+  - intraday
+  - trend
+  - adx
+  - ema
+  - sma200
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261015-0106#1
+market:
+  symbols:
+  - BTCUSD
+  - NAS100
+  - XAUUSD
+  - EURUSD
+  - USDJPY
+  timeframes:
+  - M15
+  context_timeframes:
+  - H1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 12h
+params:
+  ema_fast: 9
+  ema_slow: 50
+  sma200_len: 200
+  adx_len: 14
+  adx_min: 20
+  sl_atr: 1.5
+  tp_atr: 3.0
+indicators:
+  ema_fast:
+    fn: ema
+    length: $ema_fast
+  ema_slow:
+    fn: ema
+    length: $ema_slow
+  sma200:
+    fn: sma
+    length: $sma200_len
+  adx:
+    fn: adx
+    length: $adx_len
+  atr:
+    fn: atr
+    length: 14
+filters:
+- name: trend_long
+  when: close > sma200 and adx.adx >= $adx_min
+- name: trend_short
+  when: close < sma200 and adx.adx >= $adx_min
+open:
+  long:
+    trigger: cross_above(ema_fast, ema_slow) and adx.plus_di > adx.minus_di and close > sma200 and adx.adx >= $adx_min
+    order:
+      type: market
+  short:
+    trigger: cross_below(ema_fast, ema_slow) and adx.minus_di > adx.plus_di and close < sma200 and adx.adx >= $adx_min
+    order:
+      type: market
+  max_per_day: 6
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    atr: $sl_atr
+    mult: $tp_atr
+  exit_when:
+    long: cross_below(adx.plus_di, adx.minus_di)
+    short: cross_above(adx.plus_di, adx.minus_di)
+  time_exit_bars: 48
+evolution:
+  tune:
+    ema_fast:
+      role: entry
+      choices:
+      - 5
+      - 9
+      - 12
+      - 20
+    ema_slow:
+      role: entry
+      choices:
+      - 34
+      - 50
+      - 55
+      - 89
+    adx_min:
+      role: filter
+      min: 15
+      max: 30
+      step: 5
+    sl_atr:
+      role: stop
+      min: 1.0
+      max: 2.0
+      step: 0.25
+    tp_atr:
+      role: exit
+      min: 2.0
+      max: 4.0
+      step: 0.5
+  constraints:
+  - tp_atr >= 2.0*sl_atr
+risk:
+  size: default
