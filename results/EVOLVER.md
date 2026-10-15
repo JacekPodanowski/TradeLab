@@ -3,7 +3,8 @@
 Written by the research worker after each evolver step (T-43), from data/evolver/ (docs/EVOLUTION.md). The chains themselves, round by round: results/EVOLUTIONS.md.
 
 - **waits:** no
-- **climbing:** C-0274 nas100_orb30_break@v1, stage variants, e5, round 7, since 2026-10-15T05:00, 274 backtests (0 from backfill cells), 36 queued
+- **noise test:** C-0274 nas100_orb30_break@v1: path 4 of 100, 0 of 3 at least as good as its gain +3.479R a trade
+- **climbing:** C-0274/N004 nas100_orb30_break@v1, stage combo, e1, round 2, since 2026-10-15T05:21, 108 backtests (0 from backfill cells), 1 queued
 
 ## Last search per family
 
