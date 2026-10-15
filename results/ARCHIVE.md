@@ -3,12 +3,13 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- nothing
+- strategy **ewmac_slow_250_20**: 10Y -0.049R/tr on 144 (not above +0.02: no edge now), 10Y -7.1R (-0.05R/tr) on 144: none overall
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-15 · **usdjpy_london_open_momentum** · 3Y +0.018R/tr on 776 (not above +0.02: no edge now), 10Y -107.5R (-0.04R/tr) on 2590: none overall
 - strategy: 2026-10-15 · **rsi_divergence_reversal_h4** · 3Y +0.004R/tr on 647 (not above +0.02: no edge now), 10Y -208.2R (-0.12R/tr) on 1742: none overall
 - strategy: 2026-10-15 · **hidden_rsi_divergence_cont** · 3Y -0.032R/tr on 2239 (not above +0.02: no edge now), 10Y -466.3R (-0.06R/tr) on 7473: none overall
+- strategy: 2026-10-15 · **ewmac_slow_250_20** · 10Y -0.049R/tr on 144 (not above +0.02: no edge now), 10Y -7.1R (-0.05R/tr) on 144: none overall
 - strategy: 2026-10-15 · **crt_sweep_entry** · 3Y -0.16R/tr ±0.01 on 28913: loses now, the interval is below 0
 - strategy: 2026-10-14 · **usdjpy_dom7_short** · 85 trades over 10Y (one a month, can never reach 100); same TDOM family, 0 of 285 slots real in the source's null
 - strategy: 2026-10-14 · **pivot_boundary_breakout** · 3Y -0.030R/tr on 1697 (not above +0.02: no edge now), 10Y -660.8R (-0.12R/tr) on 5678: none overall
@@ -585,6 +586,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - **orb_dynamic_range**: 3Y +0.039R/tr on 1525 works now, but 10Y -227.2R (-0.05R/tr) on 5047: a new regime, or luck? (with the Inventor since 2026-10-09)
 - **rsi_trend_pullback**: 3Y +0.042R/tr on 1517 works now, but 10Y -159.2R (-0.03R/tr) on 4713: a new regime, or luck? (with the Inventor since 2026-10-11)
 - **tsmom_12m**: 3Y +0.063R/tr on 207 works now, but 10Y -7.9R (-0.01R/tr) on 677: a new regime, or luck? (with the Inventor since 2026-10-10)
+- **tsmom_sign_12m_monthly**: 3Y +0.057R/tr on 206 works now, but 10Y -16.9R (-0.02R/tr) on 686: a new regime, or luck? (with the Inventor since 2026-10-15)
 - **turtle_fixed_bracket**: 3Y +0.043R/tr on 280 works now, but 10Y -66.0R (-0.07R/tr) on 891: a new regime, or luck? (with the Inventor since 2026-10-13)
 - **xagusd_h1_ema_cross**: 10Y done with 16 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-10)
 - **xauusd_asia_drift**: 3Y +0.044R/tr on 771 works now, but 10Y -105.8R (-0.04R/tr) on 2576: a new regime, or luck? (with the Inventor since 2026-10-09)

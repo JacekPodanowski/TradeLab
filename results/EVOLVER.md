@@ -97,6 +97,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 | three_down_close_50sma | three_down_close_50sma@v1 · costs_v3 · climb4 | 2026-10-15T04:45 | refused | 0.00 | 2 | 0 | the base on train: 95 trades < 100 |
 | tokyo_fix_gotobi | tokyo_fix_gotobi@v1 · costs_v3 · climb4 | 2026-10-14T13:46 | nothing | 0.00 | 93 | 0 | no evolution: no step better on train, at full and half steps |
 | tsmom_12m | tsmom_12m@v1 · costs_v3 · climb4 | 2026-10-15T06:43 | too_few | 0.08 | 492 | 7 | too few trades to check (each evolution under 100 on check) |
+| tsmom_sign_12m_monthly | tsmom_sign_12m_monthly@v1 · costs_v3 · climb4 | 2026-10-15T11:07 | nothing | 0.10 | 176 | 0 | no evolution: no step better on train, at full and half steps |
 | turtle_fixed_bracket | turtle_fixed_bracket@v2 · costs_v3 · climb4 | 2026-10-15T06:53 | nothing | 0.01 | 66 | 0 | no evolution: no step better on train, at full and half steps |
 | usdjpy_spx_selloff_rebound | usdjpy_spx_selloff_rebound@v1 · costs_v3 · climb4 | 2026-10-15T04:02 | too_few | 0.03 | 98 | 2 | too few trades to check (each evolution under 100 on check) |
 | vol_regime_momentum_d1 | vol_regime_momentum_d1@v1 · costs_v3 · climb2 | 2026-10-13T13:31 | gone | 1.57 | 111 | 6 | strategies/vol_regime_momentum_d1/v1.tsf.yaml is gone (archived or removed) |
@@ -114,8 +115,6 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 
 ## Last 30 events
 
-- 2026-10-15T05:00 SEARCH nas100_orb30_break variant=nas100_orb30_break@v1 search=C-0274: climb (3Y +35.3R on 694, 5Y +71.5R on 1155): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
-- 2026-10-15T06:17 REFUSED nas100_orb30_break variant=nas100_orb30_break@v1 search=C-0274: the climb finds as much on shuffled prices: gain +3.479R a trade; 2 of 12 shuffled paths at least as good (best +4.618), p ≥ 0.030 > 0.02
 - 2026-10-15T06:17 SEARCH ema200_adx_gold_cross variant=ema200_adx_gold_cross@v1 search=C-0275: climb (3Y +100.5R on 782, 5Y +62.2R on 1259): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
 - 2026-10-15T06:19 REFUSED ema200_adx_gold_cross variant=ema200_adx_gold_cross@v1 search=C-0275: no evolution: no step better on train, at full and half steps
 - 2026-10-15T06:19 SEARCH nas100_macd_session variant=nas100_macd_session@v1 search=C-0276: climb (3Y +17.9R on 361, 5Y +46.3R on 599): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
@@ -144,3 +143,5 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 - 2026-10-15T07:01 REFUSED index_trend_hold variant=index_trend_hold@v1 search=C-0287: no evolution: no step better on train, at full and half steps
 - 2026-10-15T07:01 SEARCH ichimoku_dax_kumo variant=ichimoku_dax_kumo@v1 search=C-0288: climb (3Y +4.9R on 124, 5Y +0.3R on 234): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
 - 2026-10-15T07:04 REFUSED ichimoku_dax_kumo variant=ichimoku_dax_kumo@v1 search=C-0288: too few trades to check (each evolution under 100 on check)
+- 2026-10-15T11:01 SEARCH tsmom_sign_12m_monthly variant=tsmom_sign_12m_monthly@v1 search=C-0289: climb (3Y +11.7R on 206, 5Y +9.6R on 321): train 2016-04-01..2023-04-01, check ..2026-04-01, 8 tracks
+- 2026-10-15T11:07 REFUSED tsmom_sign_12m_monthly variant=tsmom_sign_12m_monthly@v1 search=C-0289: no evolution: no step better on train, at full and half steps

@@ -114,3 +114,4 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-15 · **hidden_rsi_divergence_cont** · 3Y -0.032R/tr on 2239 (not above +0.02: no edge now), 10Y -466.3R (-0.06R/tr) on 7473: none overall
 - 2026-10-15 · **rsi_divergence_reversal_h4** · 3Y +0.004R/tr on 647 (not above +0.02: no edge now), 10Y -208.2R (-0.12R/tr) on 1742: none overall
 - 2026-10-15 · **usdjpy_london_open_momentum** · 3Y +0.018R/tr on 776 (not above +0.02: no edge now), 10Y -107.5R (-0.04R/tr) on 2590: none overall
+- 2026-10-15 · **ewmac_slow_250_20** · 10Y -0.049R/tr on 144 (not above +0.02: no edge now), 10Y -7.1R (-0.05R/tr) on 144: none overall

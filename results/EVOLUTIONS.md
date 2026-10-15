@@ -2,6 +2,15 @@
 
 The evolver's climb (T-69, docs/EVOLUTION.md §4): from a family's best version, every round tries each tune param one step down and up and each optional filter on or off on **train** (and, T-144, up to 3 invented filters: cuts of the trades' own features, judged at 1.5 standard errors), keeps the steps better than the current best (total and R a trade higher, 80-125% of its trades, the gain >= 1 standard error, >= 60% of the years), combines them, and the round's best is evolution e<k>. **Check** (the last 36 months before the holdout) is read once, after the chain: the pick is the latest evolution at least the base's total and R a trade there, on >= 100 trades. Hints = how far the round's starting trades went (MFE, from the backtest's own record): the why of a change, never its judge.
 
+## tsmom_sign_12m_monthly: C-0289 from tsmom_sign_12m_monthly@v1 · 2026-10-15 · **nothing**
+
+no evolution: no step better on train, at full and half steps. Qualified by 3Y +11.7R on 206, 5Y +9.6R on 321; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 176 backtests (0 from backfill cells), 0.1 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | - | -27.8R (-0.060R/tr, 465, score -1.88) | - | 15 (invented: body >= 0.133, trend_h4 >= 1.041, trend >= 1.086; 148 cuts made) | 0 | losers at +1R first 0%, winners' MFE 0.56R, TP 0%, stops back +1R 4% | no |
+| 2 (½ step) | e1 | - | -27.8R (-0.060R/tr, 465, score -1.88) | - | 2 | 0 | losers at +1R first 0%, winners' MFE 0.56R, TP 0%, stops back +1R 4% | no |
+
 ## ichimoku_dax_kumo: C-0288 from ichimoku_dax_kumo@v1 · 2026-10-15 · **too_few**
 
 too few trades to check (each evolution under 100 on check). Qualified by 3Y +4.9R on 124, 5Y +0.3R on 234; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 297 backtests (2 from backfill cells), 0.05 h.
