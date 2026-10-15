@@ -84,6 +84,9 @@ def test_auto_mode_follows_the_risk_books_demo_verdict(tmp_path):
     doc = S.update(tmp_path, date(2026, 11, 4))
     assert doc["enabled"] is True and doc["cluster_budget"] is True
     assert doc["weights"]["a"] < doc["weights"]["b"] * 3               # a's factor 0.5 applied before the scaling
+    make(tmp_path, [("a@v1", 200, 1.0)])                              # b without a 10Y figure: stays at 1
+    doc = S.update(tmp_path, date(2026, 12, 1))
+    assert doc["weights"]["b"] == 1.0 and doc["weights"]["a"] == 1.0
     risk_csv(tmp_path, "")
-    doc = S.update(tmp_path, date(2026, 11, 5))
+    doc = S.update(tmp_path, date(2026, 12, 5))
     assert doc["enabled"] is False and "equal R" in doc["why"]

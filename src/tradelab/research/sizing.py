@@ -15,7 +15,8 @@ Who switches it (owner, 2026-10-15: "the demo account is yours to manage, do it 
 → enabled; `cluster` → enabled with `cluster_budget` (each weight × its family's cluster factor, so strategies that lose
 together swing like one); no verdict (equal R is as good at the same swing, or no risk book yet) → off, every family
 at 1. The verdict is out of sample: the weights are fitted on the first half of 10Y and judged on the second. In auto
-mode the weights are scaled to a mean of 1, so sizing moves risk between families and never adds to the total. The
+mode the measured weights are scaled to a mean of 1 (a family without a 10Y figure stays at 1), so sizing moves risk
+between families and never adds to the total. The
 file is recomputed on the first run of a month and whenever the verdict's switches change. `mode: manual` keeps the
 file's own `enabled` and `cluster_budget`. Demo only: real money is the owner's (CLAUDE.md).
 
@@ -33,6 +34,7 @@ from pathlib import Path
 import yaml
 
 MIN_W, MAX_W, STEP, MIN_TRADES = 0.25, 3.0, 1.5, 100
+SIZING_V = 2                      # + 1 when the method changes: the file is redone at once, not next month
 FILE = Path("control") / "sizing.yaml"
 
 
@@ -110,7 +112,7 @@ def update(root: Path, today: date | None = None, force: bool = False) -> dict |
     cur = load(root)
     enabled, cluster_on, why = switches(root, cur)
     same = (bool(cur.get("enabled", False)), bool(cur.get("cluster_budget", False))) == (enabled, cluster_on)
-    if not force and same and str(cur.get("updated", ""))[:7] == today.isoformat()[:7]:
+    if not force and same and cur.get("v") == SIZING_V and str(cur.get("updated", ""))[:7] == today.isoformat()[:7]:
         return None
     figures, fams = family_sd_day(root), _families(root)
     sds = {f: figures.get(f"{f}@v{v}") for f, v in fams.items() if v is not None}
@@ -134,10 +136,11 @@ def update(root: Path, today: date | None = None, force: bool = False) -> dict |
         if s:
             src[f] = {"version": f"v{v}", "sd_day": round(s["sd_day"], 4)}
     auto = cur.get("mode", "auto") != "manual"
-    if auto and weights:                                          # move risk between families, never add to it
-        m = sum(weights.values()) / len(weights)
-        weights = {f: round(min(MAX_W, max(MIN_W, w / m)), 3) for f, w in weights.items()}
-    doc = {"mode": "auto" if auto else "manual", "enabled": enabled, "cluster_budget": cluster_on, "why": why,
+    measured = [f for f in weights if f in src and src[f]["sd_day"] > 0 and (sds.get(f) or {}).get("n", 0) >= MIN_TRADES]
+    if auto and measured:                                         # move risk between the measured families, never add
+        m = sum(weights[f] for f in measured) / len(measured)     # to it; one without a 10Y figure stays at 1
+        weights.update({f: round(min(MAX_W, max(MIN_W, weights[f] / m)), 3) for f in measured})
+    doc = {"v": SIZING_V, "mode": "auto" if auto else "manual", "enabled": enabled, "cluster_budget": cluster_on, "why": why,
            "target_sd_day": target, "weights": weights, "updated": today.isoformat(), "from": src}
     (root / FILE).write_text(
         "# Equal-swing sizing (research/sizing.py). mode: auto = the risk book's demo verdict switches it (results/RISK.md);\n"
