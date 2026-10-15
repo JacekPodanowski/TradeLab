@@ -80,6 +80,8 @@ families:
   xauusd_h1_trend_follow_or: {enabled: false}   # harvested explore-20261015-0314#2 2026-10-15
   golden_cross_h1_gold: {enabled: false}   # harvested explore-20261015-0325#2 2026-10-15
   usdjpy_spx_selloff_rebound: {enabled: false}   # harvested explore-20261015-0344#1 2026-10-15
+  ewmac_slow_250_20: {enabled: false}   # harvested slow-trend-monthly-rebalance-after-costs#1 2026-10-15
+  tsmom_sign_12m_monthly: {enabled: false}   # harvested slow-trend-monthly-rebalance-after-costs#2 2026-10-15
 #  london_breakout: {enabled: true, pin: [v3], prune: [v2, v5], note: "v3 best E after costs"}
 #  rsi2_reversion:  {enabled: false, note: "E CI < 0 in all 4 variants"}
 

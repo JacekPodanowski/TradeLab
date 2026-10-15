@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** running `method-correlated-drift-bets-risk-budget` since 2026-10-15T10:41:35Z
+**Agent:** running `levels-close-confirmed-break-and-flip-evidence` since 2026-10-15T10:55:26Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -15,9 +15,9 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `why-intraday-index-edges-vanish-after-costs` | failed (2 tries): give it a new id to run it again |
 | `method-shuffled-paths-robustness-test` | result in research/inbox/free/method-shuffled-paths-robustness-test.md (2026-10-15) · 10 searches of about 10 |
 | `method-many-rules-false-discovery-control` | result in research/inbox/free/method-many-rules-false-discovery-control.md (2026-10-15) · 8 searches of about 10 |
-| `method-correlated-drift-bets-risk-budget` | running |
-| `slow-trend-monthly-rebalance-after-costs` | queued |
-| `levels-close-confirmed-break-and-flip-evidence` | queued |
+| `method-correlated-drift-bets-risk-budget` | result in research/inbox/free/method-correlated-drift-bets-risk-budget.md (2026-10-15) · 6 searches of about 10 |
+| `slow-trend-monthly-rebalance-after-costs` | result in research/inbox/free/slow-trend-monthly-rebalance-after-costs.md (2026-10-15) · 11 searches of about 10 |
+| `levels-close-confirmed-break-and-flip-evidence` | running |
 | `explore-20261015-0230` | result in research/inbox/free/explore-20261015-0230.md (2026-10-15) · 14 searches of about 15 |
 | `explore-20261015-0250` | result in research/inbox/free/explore-20261015-0250.md (2026-10-15) · 63 searches of about 15 |
 | `explore-20261015-0314` | result in research/inbox/free/explore-20261015-0314.md (2026-10-15) · 38 searches of about 15 |
@@ -30,6 +30,8 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-10-15 | `strategies/tsmom_sign_12m_monthly/v1.tsf.yaml` | slow-trend-monthly-rebalance-after-costs#2 | testing |
+| 2026-10-15 | `strategies/ewmac_slow_250_20/v1.tsf.yaml` | slow-trend-monthly-rebalance-after-costs#1 | testing |
 | 2026-10-15 | `strategies/usdjpy_spx_selloff_rebound/v1.tsf.yaml` | explore-20261015-0344#1 | testing |
 | 2026-10-15 | `strategies/golden_cross_h1_gold/v1.tsf.yaml` | explore-20261015-0325#2 | testing |
 | 2026-10-15 | `strategies/xauusd_h1_trend_follow_or/v1.tsf.yaml` | explore-20261015-0314#2 | testing |
@@ -48,5 +50,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-15 | `range20_failed_breakout` |  | archived: rejected; 101,106 events; excess -0.00 R; as a trade -0.18R after costs on 124,0 |
 | 2026-10-15 | `crt_sweep_reversal` |  | archived: rejected; 131,071 events; excess +0.00 R; as a trade -0.17R after costs on 136,9 |
 | 2026-10-15 | `sixty_min_range_reversal` |  | archived: rejected; 80,759 events; excess +0.01 R; as a trade -0.34R after costs on 103,81 |
-| 2026-10-15 | `nr7_compression_breakout` |  | archived: rejected; 17,331 events; excess -0.01 R; as a trade -0.12R after costs on 18,474 |
-| 2026-10-15 | `strategies/m15_exhaustion_reversal/v1.tsf.yaml` | explore-20261014-2323#2 | testing |

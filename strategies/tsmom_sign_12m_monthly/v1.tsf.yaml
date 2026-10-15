@@ -1,0 +1,107 @@
+# Harvested from slow-trend-monthly-rebalance-after-costs#2 by the free research agents (2026-10-15); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: tsmom_sign_12m_monthly
+  version: 1
+  name: 12-month time-series momentum, monthly rebalance
+  author: webharvester
+  created: '2026-10-15'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD, XTIUSD, NAS100, US500, GER40, EURUSD, GBPUSD, USDJPY. Time-series momentum of
+    Moskowitz, Ooi & Pedersen (2012): at each month-end, go long if the trailing 12-month return of the instrument is positive
+    and short if it is negative; hold until the sign flips the next month. Positions are sized to a constant per-instrument
+    volatility target in the source (our engine uses its default sizing). AQR (Hurst, Ooi & Pedersen 2017) apply the same
+    signal, blended over 1/3/12 months, to 67 markets back to 1880 and find positive net-of-cost returns in every decade;
+    Sepp & Lucic (2026) get net-of-cost, net-of-2/20 Sharpe 0.55 for TSMOM (L=M=10, i.e. rebalance every 10 days) versus 0.47
+    for the SG Trend index over 1999-2026. Source: https://www.aqr.com/Insights/Research/Journal-Article/A-Century-of-Evidence-on-Trend-Following-Investing
+    ; https://trendfollowingsystems.readthedocs.io/en/stable/tsmom_system.html ; https://www.cmegroup.com/education/files/jpm-momentum-strategies-2015-04-15-1681565.pdf
+
+    '
+  tags:
+  - trend
+  - slow
+  - momentum
+  - monthly
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: slow-trend-monthly-rebalance-after-costs#2
+market:
+  symbols:
+  - XAUUSD
+  - XTIUSD
+  - NAS100
+  - US500
+  - GER40
+  - EURUSD
+  - GBPUSD
+  - USDJPY
+  timeframes:
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 720h
+params:
+  lookback: 252
+  atr_len: 14
+  sl_atr: 6.0
+indicators:
+  roc12:
+    fn: roc
+    length: $lookback
+    tf: D1
+  atr:
+    fn: atr
+    length: $atr_len
+    tf: D1
+filters:
+- name: month_end
+  when: trading_days_to_month_end() < 1
+open:
+  long:
+    trigger: roc12 > 0
+    order:
+      type: market
+  short:
+    trigger: roc12 < 0
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit_when:
+    long: roc12 < 0
+    short: roc12 > 0
+evolution:
+  tune:
+    lookback:
+      role: entry
+      choices:
+      - 63
+      - 126
+      - 252
+    sl_atr:
+      role: stop
+      min: 4.0
+      max: 8.0
+      step: 1.0
+  constraints: []
+risk:
+  size: default

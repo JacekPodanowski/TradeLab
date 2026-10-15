@@ -1,0 +1,118 @@
+# Harvested from slow-trend-monthly-rebalance-after-costs#1 by the free research agents (2026-10-15); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: ewmac_slow_250_20
+  version: 1
+  name: Slow EWMA crossover (20/250) on daily context
+  author: webharvester
+  created: '2026-10-15'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD, XTIUSD, NAS100, US500, GER40, EURUSD, GBPUSD, USDJPY. The "European system" of
+    the trend-following literature: an exponentially weighted moving-average long-short filter with fast span 20 (about one
+    month) and slow span 250 (about one year), computed on daily closes. Go long when the fast EWMA is above the slow EWMA,
+    short when below, and exit on the cross back. Position is volatility-scaled in the source; no fixed target. Sepp & Lucic
+    (2026) run LS(250,20) on 84 futures daily 1959-2026 and report realised round-trip costs of 1.7% a year and a net Sharpe
+    of 0.47 (1999-2026, after 2/20 fees) versus 0.47 for the SG Trend index. Carver''s EWMAC is the same rule (span pairs
+    N / 4N) with a buffered position. Source: https://trendfollowingsystems.readthedocs.io/en/stable/tsmom_system.html ; https://arxiv.org/abs/2607.19497
+    (Sepp & Lucic, The Science and Practice of Trend-Following Systems, 2026, Sections 3, 7).
+
+    '
+  tags:
+  - trend
+  - slow
+  - ewmac
+  - daily
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: slow-trend-monthly-rebalance-after-costs#1
+market:
+  symbols:
+  - XAUUSD
+  - XTIUSD
+  - NAS100
+  - US500
+  - GER40
+  - EURUSD
+  - GBPUSD
+  - USDJPY
+  timeframes:
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 720h
+params:
+  fast_span: 20
+  slow_span: 250
+  atr_len: 14
+  sl_atr: 5.0
+indicators:
+  ema_fast:
+    fn: ema
+    length: $fast_span
+    tf: D1
+  ema_slow:
+    fn: ema
+    length: $slow_span
+    tf: D1
+  atr:
+    fn: atr
+    length: $atr_len
+    tf: D1
+open:
+  long:
+    trigger: cross_above(ema_fast, ema_slow)
+    order:
+      type: market
+  short:
+    trigger: cross_below(ema_fast, ema_slow)
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit_when:
+    long: cross_below(ema_fast, ema_slow)
+    short: cross_above(ema_fast, ema_slow)
+evolution:
+  tune:
+    fast_span:
+      role: entry
+      choices:
+      - 10
+      - 20
+      - 40
+      - 50
+    slow_span:
+      role: entry
+      choices:
+      - 100
+      - 200
+      - 250
+      - 500
+    sl_atr:
+      role: stop
+      min: 3.0
+      max: 8.0
+      step: 1.0
+  constraints:
+  - slow_span >= 4*fast_span
+risk:
+  size: default
