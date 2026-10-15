@@ -10,15 +10,14 @@ Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only 
   - keltner_d1_trend@v1 (new): 3Y +0.29R/tr ±0.25 on 131 · 5Y +0.28R/tr ±0.20 on 197 · 10Y +0.12R/tr ±0.13 on 377
   - m15_exhaustion_reversal@v1 (new): 3Y -0.01R/tr ±0.62 on 7 · 5Y -0.14R/tr ±0.52 on 10 · 10Y +0.13R/tr ±0.37 on 17
   - … 5 more
-- formation verdicts: 2 new or moved → results/formations/INDEX.md:
-  - gold_rsi_extreme_ema_reversion: rejected (no edge: excess +0.02 R, 90% CI top +0.06 < 0.1; as a trade -0.06R after costs on 956)
-  - session_vwap_stretch_fade: rejected (no edge: excess -0.01 R, 90% CI top +0.01 < 0.1; as a trade -0.18R after costs on 9310)
+- formation verdicts: 1 new or moved → results/formations/INDEX.md:
+  - overnight_first_half_reversal: rejected (no edge: excess -0.01 R, 90% CI top +0.02 < 0.1; as a trade -0.34R after costs on 9894)
 - job answers: 10 new → results/jobs/<name>.md: auto-placebo-keltner_d1_trend-v1, auto-placebo-supertrend_ema200_trend-v10, auto-stress-keltner_d1_trend-v1 …
-- drafts from the free agents → research/intake.jsonl: 12 archived, 17 imported
-- archived: 12 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- drafts from the free agents → research/intake.jsonl: 13 archived, 17 imported
+- archived: 13 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-15 · **crt_sweep_entry** · 3Y -0.16R/tr ±0.01 on 28913: loses now, the interval is below 0
   - 2026-10-15 · **hidden_rsi_divergence_cont** · 3Y -0.032R/tr on 2239 (not above +0.02: no edge now), 10Y -466.3R (-0.06R/tr) on 7
-  - … 10 more
+  - … 11 more
 - nothing new: evolver searches, version switches, strategies from formations
 
 Decisions left for the Manager:
@@ -34,15 +33,14 @@ Decisions left for the Manager:
   - keltner_d1_trend@v1 (new): 3Y +0.29R/tr ±0.25 on 131 · 5Y +0.28R/tr ±0.20 on 197 · 10Y +0.12R/tr ±0.13 on 377
   - m15_exhaustion_reversal@v1 (new): 3Y -0.01R/tr ±0.62 on 7 · 5Y -0.14R/tr ±0.52 on 10 · 10Y +0.13R/tr ±0.37 on 17
   - … 5 more
-- formation verdicts: 2 new or moved → results/formations/INDEX.md:
-  - gold_rsi_extreme_ema_reversion: rejected (no edge: excess +0.02 R, 90% CI top +0.06 < 0.1; as a trade -0.06R after costs on 956)
-  - session_vwap_stretch_fade: rejected (no edge: excess -0.01 R, 90% CI top +0.01 < 0.1; as a trade -0.18R after costs on 9310)
+- formation verdicts: 1 new or moved → results/formations/INDEX.md:
+  - overnight_first_half_reversal: rejected (no edge: excess -0.01 R, 90% CI top +0.02 < 0.1; as a trade -0.34R after costs on 9894)
 - job answers: 10 new → results/jobs/<name>.md: auto-placebo-keltner_d1_trend-v1, auto-placebo-supertrend_ema200_trend-v10, auto-stress-keltner_d1_trend-v1 …
-- drafts from the free agents → research/intake.jsonl: 12 archived, 14 imported
-- archived: 12 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- drafts from the free agents → research/intake.jsonl: 13 archived, 14 imported
+- archived: 13 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-15 · **crt_sweep_entry** · 3Y -0.16R/tr ±0.01 on 28913: loses now, the interval is below 0
   - 2026-10-15 · **hidden_rsi_divergence_cont** · 3Y -0.032R/tr on 2239 (not above +0.02: no edge now), 10Y -466.3R (-0.06R/tr) on 7
-  - … 10 more
+  - … 11 more
 - nothing new: evolver searches, version switches, strategies from formations
 
 Decisions left for the Inventor:
