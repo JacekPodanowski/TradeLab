@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** idle
+**Agent:** running `method-correlated-drift-bets-risk-budget` since 2026-10-15T10:41:35Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -13,6 +13,11 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `quantconnect-d1-trend-and-carry-rules-after-costs` | failed (2 tries): give it a new id to run it again |
 | `crypto-btc-eth-h4-d1-published-trend-rules` | failed (2 tries): give it a new id to run it again |
 | `why-intraday-index-edges-vanish-after-costs` | failed (2 tries): give it a new id to run it again |
+| `method-shuffled-paths-robustness-test` | result in research/inbox/free/method-shuffled-paths-robustness-test.md (2026-10-15) · 10 searches of about 10 |
+| `method-many-rules-false-discovery-control` | result in research/inbox/free/method-many-rules-false-discovery-control.md (2026-10-15) · 8 searches of about 10 |
+| `method-correlated-drift-bets-risk-budget` | running |
+| `slow-trend-monthly-rebalance-after-costs` | queued |
+| `levels-close-confirmed-break-and-flip-evidence` | queued |
 | `explore-20261015-0230` | result in research/inbox/free/explore-20261015-0230.md (2026-10-15) · 14 searches of about 15 |
 | `explore-20261015-0250` | result in research/inbox/free/explore-20261015-0250.md (2026-10-15) · 63 searches of about 15 |
 | `explore-20261015-0314` | result in research/inbox/free/explore-20261015-0314.md (2026-10-15) · 38 searches of about 15 |

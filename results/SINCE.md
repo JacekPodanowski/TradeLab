@@ -55,7 +55,7 @@ Decisions left for the Inventor:
 - with the Inventor (7 days): apex_180d_breakout, btc_asian_sweep_reclaim, concretum_donchian_trend, ema200_adx_gold_cross, fx_ema_cross_daily_trend …
 - formations inconclusive on all 10 years: fear_index_extreme_fear_rebound_wide, trend_crash_rebound_wide, disc_audusd_h1_252699_down06, disc_audusd_h4_252699_down01, disc_ger40_h1_252699_down06 …
 
-## Inbox: 12 file(s) waiting → research/inbox/free/<name>.md
+## Inbox: 14 file(s) waiting → research/inbox/free/<name>.md
 - explore-20261014-2323: testable 3 (1 strategy, 2 formation), files imported 3
 - explore-20261015-0017: testable 4 (1 strategy, 3 formation), files imported 4
 - explore-20261015-0047: testable 3 (2 strategy, 1 rule), files imported 2
@@ -68,3 +68,5 @@ Decisions left for the Inventor:
 - explore-20261015-0314: testable 2 (2 strategy), files imported 1
 - explore-20261015-0325: testable 3 (2 strategy, 1 rule), files imported 1
 - explore-20261015-0344: testable 2 (1 strategy, 1 rule), files imported 1
+- method-many-rules-false-discovery-control: testable 5 (5 rule), files imported 0
+- method-shuffled-paths-robustness-test: testable 4 (4 rule), files imported 0
