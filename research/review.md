@@ -1,6 +1,6 @@
 ---
 at: 2026-10-15 14:30 UTC
-lab: not checked this run beyond the new tool (the Developer reads no results); the analyzer's memory cap is the owner's (For you)
+lab: ok (Keeper, 2026-10-15 22:25 UTC): the analyzer is under its raised cap (1.5 GiB, 544 MiB used); the harvester's free topics time out, restarted (T-145 watches)
 by: Developer (Opus 5.5)
 ---
 # Which of our strategies could be luck: only one clearly isn't

@@ -22,6 +22,8 @@ The date of the owner's last audit: when the owner reads the brief and clears th
 
 ## Keeper
 
+- 2026-10-15 22:25 UTC · harvester restarted (its free topics still time out; T-145 watches); T-151 done; T-133: the six discovered formations are needs_more_data and their charts are missing (T-163 to Opus 2); three switch candidates for the owner (For you)
+
 ## Researcher
 
 ## Manager
