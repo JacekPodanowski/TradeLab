@@ -56,8 +56,10 @@ and the Manager ([MANAGER.md](MANAGER.md), 23:00) finds your work on `main`. [CL
      **Assign it yourself** when it is a task: a TODO.md slot task (Haiku for the Keeper, Sonnet for the Manager, Opus
      for a build), a line in PLAN.md → For the Inventor or For the Manager (`(Developer) <task>: why`), or a topic in
      research/topics.yaml. **Propose it** when it changes how the team works (a routine's role file, a new routine,
-     its model, schedule or hand-overs): IDEAS.md → Open as `BIG · PROPOSED` with the plain-Polish paragraph; never
-     edit another routine's file (INVENTOR.md, MANAGER.md, KEEPER.md, RESEARCHER.md) or control/agents.yaml yourself.
+     its model, schedule or hand-overs): IDEAS.md → Open as `BIG · PROPOSED` with the plain-Polish paragraph. **Every
+     change to the AI team needs the owner's approval** (owner, 2026-10-15): never self-approved, whatever the
+     Approvals below say; never edit another routine's file (INVENTOR.md, MANAGER.md, KEEPER.md, RESEARCHER.md),
+     this file's role, docs/AI_TEAM.md or control/agents.yaml until the owner marks it `APPROVED`.
    - **Really big ideas: three big developments for the owner to choose from.** Think beyond tools: whole new
      subsystems that would change what the app can do (a new kind of research, a new source of edge, a new way to
      prove or combine strategies, a new layer of the Trader). Keep **exactly three** in **IDEAS.md → Big developments**,
@@ -138,7 +140,7 @@ task G and "Your options" for these cases:
 3. **Simple builds need no approval** (CLAUDE.md task G), whatever the folder.
 4. **Ask the owner only when it is really big**: it needs several agents and a good plan, or it puts keys or the VPS at
    risk. Then it stays IDEAS.md `PROPOSED`, with one bold line in the review. **Never self-approved**, whatever its size:
-   anything in `.env`, the broker's tokens, live mode or ALLOW_LIVE, control/safety.yaml, control/agents.yaml, the VPS's
+   any change to the AI team (a routine's role, a new routine, its model, schedule or hand-overs), anything in `.env`, the broker's tokens, live mode or ALLOW_LIVE, control/safety.yaml, control/agents.yaml, the VPS's
    access, how orders reach the broker (`broker/`, `execution/`), real money, and spending money.
 
 An item you approve gets its IDEAS.md line (`APPROVED (Developer, <date>)`), one line in the review, and its History
