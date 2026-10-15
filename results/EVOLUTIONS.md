@@ -2,6 +2,20 @@
 
 The evolver's climb (T-69, docs/EVOLUTION.md §4): from a family's best version, every round tries each tune param one step down and up and each optional filter on or off on **train** (and, T-144, up to 3 invented filters: cuts of the trades' own features, judged at 1.5 standard errors), keeps the steps better than the current best (total and R a trade higher, 80-125% of its trades, the gain >= 1 standard error, >= 60% of the years), combines them, and the round's best is evolution e<k>. **Check** (the last 36 months before the holdout) is read once, after the chain: the pick is the latest evolution at least the base's total and R a trade there, on >= 100 trades. Hints = how far the round's starting trades went (MFE, from the backtest's own record): the why of a change, never its judge.
 
+## pension_rebalance_month_end: C-0290 from pension_rebalance_month_end@v1 · 2026-10-15 · **too_few**
+
+too few trades to check (each evolution under 100 on check). Qualified by 10Y +0.3R on 425; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 267 backtests (10 from backfill cells), 0.06 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | +inv_trend_min [invented: trend >= -0.189] | +5.2R (+0.018R/tr, 295, score 0.31) | +17.1R (+0.097R/tr, 177, score 1.50) | 16 (invented: body >= 0.242, trend >= -0.189, trend_d1 >= 1.176; 120 cuts made) | 2 | losers at +1R first 0%, winners' MFE 0.69R, TP 0%, stops back +1R 5% | yes |
+| 2 | e2 | - | +17.1R (+0.097R/tr, 177, score 1.50) | - | 17 (invented: range20 <= 0.865, body >= 0.506 (long), vol <= 1.145; 78 cuts made) | 0 | losers at +1R first 0%, winners' MFE 0.67R, TP 0%, stops back +1R 0% | no |
+| 3 (½ step) | e2 | - | +17.1R (+0.097R/tr, 177, score 1.50) | - | 2 | 0 | losers at +1R first 0%, winners' MFE 0.67R, TP 0%, stops back +1R 0% | no |
+
+Check (base: -4.9R (-0.037R/tr, 130, score -0.54)):
+
+- e1 (+inv_trend_min [invented: trend >= -0.189]): train +17.1R (+0.097R/tr, 177, score 1.50), check -5.3R (-0.072R/tr, 74): 74 trades < 100
+
 ## tsmom_sign_12m_monthly: C-0289 from tsmom_sign_12m_monthly@v1 · 2026-10-15 · **nothing**
 
 no evolution: no step better on train, at full and half steps. Qualified by 3Y +11.7R on 206, 5Y +9.6R on 321; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 176 backtests (0 from backfill cells), 0.1 h.

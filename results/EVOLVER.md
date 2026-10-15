@@ -70,6 +70,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 | pdh_pdl_sweep>EURUSD | pdh_pdl_sweep@v1>EURUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T18:14 | refused | 0.12 | 34 | 0 | no finding: best -M5 (timeframe): d +0.10R < 0.10 p=0.00933 (85 tried in the family) |
 | pdh_pdl_sweep>GBPUSD | pdh_pdl_sweep@v1>GBPUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T18:06 | refused | 0.12 | 34 | 0 | no finding: best -M5 (timeframe): d +0.10R < 0.10 p=0.00451 (73 tried in the family) |
 | pdh_pdl_sweep>XAUUSD | pdh_pdl_sweep@v1>XAUUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T18:21 | refused | 0.11 | 34 | 0 | no finding: best +rsi_div_l: d +0.00R < 0.10 p=0.16 (96 tried in the family) |
+| pension_rebalance_month_end | pension_rebalance_month_end@v1 · costs_v3 · climb4 | 2026-10-15T14:11 | too_few | 0.06 | 267 | 10 | too few trades to check (each evolution under 100 on check) |
 | pwh_pwl_sweep_reversal_eurusd_wide_f | pwh_pwl_sweep_reversal_eurusd_wide_f@v1 · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 | 2026-10-09T12:58 | refused | 0.01 | 30 | 4 | no finding: best tp_atr 1.5→1.95: d +0.02R < 0.10 p=0.205 (10 tried in the family) |
 | rsi2_index_cfd_dip | rsi2_index_cfd_dip@v1 · costs_v3 · climb4 | 2026-10-15T04:43 | nothing | 0.01 | 74 | 0 | no evolution: no step better on train, at full and half steps |
 | rsi2_reversion | rsi2_reversion@v1 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T15:16 | refused | 0.45 | 172 | 0 | no finding: best -M15 (timeframe): d +0.02R < 0.10 p=0.0329 (81 tried in the family) |
@@ -115,8 +116,6 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 
 ## Last 30 events
 
-- 2026-10-15T06:17 SEARCH ema200_adx_gold_cross variant=ema200_adx_gold_cross@v1 search=C-0275: climb (3Y +100.5R on 782, 5Y +62.2R on 1259): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
-- 2026-10-15T06:19 REFUSED ema200_adx_gold_cross variant=ema200_adx_gold_cross@v1 search=C-0275: no evolution: no step better on train, at full and half steps
 - 2026-10-15T06:19 SEARCH nas100_macd_session variant=nas100_macd_session@v1 search=C-0276: climb (3Y +17.9R on 361, 5Y +46.3R on 599): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
 - 2026-10-15T06:21 REFUSED nas100_macd_session variant=nas100_macd_session@v1 search=C-0276: too few trades to check (each evolution under 100 on check)
 - 2026-10-15T06:21 SEARCH nas100_midday_long variant=nas100_midday_long@v1 search=C-0277: climb (3Y +51.7R on 1541, 5Y +45.8R on 2574): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
@@ -145,3 +144,5 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 - 2026-10-15T07:04 REFUSED ichimoku_dax_kumo variant=ichimoku_dax_kumo@v1 search=C-0288: too few trades to check (each evolution under 100 on check)
 - 2026-10-15T11:01 SEARCH tsmom_sign_12m_monthly variant=tsmom_sign_12m_monthly@v1 search=C-0289: climb (3Y +11.7R on 206, 5Y +9.6R on 321): train 2016-04-01..2023-04-01, check ..2026-04-01, 8 tracks
 - 2026-10-15T11:07 REFUSED tsmom_sign_12m_monthly variant=tsmom_sign_12m_monthly@v1 search=C-0289: no evolution: no step better on train, at full and half steps
+- 2026-10-15T14:07 SEARCH pension_rebalance_month_end variant=pension_rebalance_month_end@v1 search=C-0290: climb (10Y +0.3R on 425): train 2016-04-01..2023-04-01, check ..2026-04-01, 5 tracks
+- 2026-10-15T14:11 REFUSED pension_rebalance_month_end variant=pension_rebalance_month_end@v1 search=C-0290: too few trades to check (each evolution under 100 on check)

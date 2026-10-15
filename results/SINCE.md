@@ -2,7 +2,7 @@
 
 What the Lab produced since the Manager's and the Inventor's last run, then the decisions left for each. Read this first, open a report only for a line that needs it (MANAGER.md 0, INVENTOR.md 0). Written by lab-sync; numbers are the analyzer's.
 
-Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only (at the measured speed).
+Research queue: empty: the cores are free.
 
 ## Manager: since its last run (2026-10-15 11:19, fd42814)
 - backfill: 4 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
@@ -13,13 +13,15 @@ Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only 
 - formation verdicts: 2 new or moved → results/formations/INDEX.md:
   - silver_lags_gold_daily_break: needs_more_data (91 events < 100)
   - silver_lags_gold_daily_break_wide: rejected (no edge: excess -0.01 R, 90% CI top +0.05 < 0.1; as a trade -0.15R after costs on 4618)
-- job answers: 28 new → results/jobs/<name>.md: auto-placebo-supertrend_ema200_trend-v11, auto-placebo-tokyo_fix_gotobi-v2, auto-placebo-tokyo_fix_gotobi-v3 …
+- job answers: 29 new → results/jobs/<name>.md: auto-placebo-supertrend_ema200_trend-v11, auto-placebo-tokyo_fix_gotobi-v2, auto-placebo-tokyo_fix_gotobi-v3 …
+- evolver: 1 search(es) → results/EVOLVER.md: 1 kept, 0 refused, 0 error(s)
+  - pension_rebalance_month_end: too_few (too few trades to check (each evolution under 100 on check))
 - drafts from the free agents → research/intake.jsonl: 1 archived
 - archived: 4 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-15 · **flip_retest_close_break** · rejected; 88,553 events; excess -0.00 R; as a trade -0.24R after costs on 148,681
   - 2026-10-15 · **index_daily_band_break_fade** · rejected; 612 events; excess -0.08 R; as a trade -0.09R after costs on 1,426
   - … 2 more
-- nothing new: evolver searches, version switches, strategies from formations
+- nothing new: version switches, strategies from formations
 
 Decisions left for the Manager:
 - survivors to check: bb_rsi_mean_reversion_h4@v1 (both tests answered); bb_rsi_mean_reversion_h4@v2 (both tests answered); envelope_reversion_index@v1 (both tests answered) … (54 in all) → results/BACKFILL.md, results/jobs/
@@ -37,12 +39,14 @@ Decisions left for the Manager:
 - formation verdicts: 2 new or moved → results/formations/INDEX.md:
   - silver_lags_gold_daily_break: needs_more_data (91 events < 100)
   - silver_lags_gold_daily_break_wide: rejected (no edge: excess -0.01 R, 90% CI top +0.05 < 0.1; as a trade -0.15R after costs on 4618)
-- job answers: 28 new → results/jobs/<name>.md: auto-placebo-supertrend_ema200_trend-v11, auto-placebo-tokyo_fix_gotobi-v2, auto-placebo-tokyo_fix_gotobi-v3 …
+- job answers: 29 new → results/jobs/<name>.md: auto-placebo-supertrend_ema200_trend-v11, auto-placebo-tokyo_fix_gotobi-v2, auto-placebo-tokyo_fix_gotobi-v3 …
+- evolver: 1 search(es) → results/EVOLVER.md: 1 kept, 0 refused, 0 error(s)
+  - pension_rebalance_month_end: too_few (too few trades to check (each evolution under 100 on check))
 - archived: 3 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-15 · **index_daily_band_break_fade** · rejected; 612 events; excess -0.08 R; as a trade -0.09R after costs on 1,426
   - 2026-10-15 · **silver_lags_gold_daily_break** · superseded by silver_lags_gold_daily_break_wide (the same claim on more data: re
   - … 1 more
-- nothing new: evolver searches, imports, version switches, strategies from formations
+- nothing new: imports, version switches, strategies from formations
 
 Decisions left for the Inventor:
 - with the Inventor (7 days): apex_180d_breakout, btc_asian_sweep_reclaim, concretum_donchian_trend, ema200_adx_gold_cross, fx_ema_cross_daily_trend …
