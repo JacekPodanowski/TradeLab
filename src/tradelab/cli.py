@@ -934,6 +934,18 @@ def _sizing(args) -> int:
     return 0
 
 
+def _risk(args) -> int:
+    """tradelab risk: who loses together and how to size them (research/risk.py → results/RISK.md)."""
+    from .paths import data_dir, repo_root
+    from .research import risk
+    root = repo_root()
+    if args.write:
+        print("results/RISK.md written" if risk.write(root, data_dir(), force=True) else "results/RISK.md unchanged")
+    p = root / risk.MD
+    print(p.read_text(encoding="utf-8") if p.exists() else "no results/RISK.md yet (the Lab writes it once a day)")
+    return 0
+
+
 def _archive(args) -> int:
     """Move what doesn't work to archive/ (src/tradelab/archive.py), bring it back, or list what the rules suggest."""
     from . import archive as ar
@@ -1437,6 +1449,9 @@ def build_parser() -> argparse.ArgumentParser:
     sz.add_argument("action", choices=("show", "update"), nargs="?", default="show")
     sz.add_argument("--force", action="store_true", help="update: recompute even if this month's is done")
     sz.set_defaults(fn=_sizing)
+    rk = sub.add_parser("risk", help="the risk book: which strategies are one bet, and how to size them (results/RISK.md)")
+    rk.add_argument("--write", action="store_true", help="recompute from data/research/backfill/ (the Lab's data)")
+    rk.set_defaults(fn=_risk)
     ar = sub.add_parser("archive", help="move a failed strategy / formation and its reports to archive/")
     a = ar.add_subparsers(dest="what", required=True)
     for kind in ("strategy", "formation"):

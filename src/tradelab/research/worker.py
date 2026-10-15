@@ -249,6 +249,12 @@ class ResearchWorker:
             compare(self.root, now)
         except Exception as e:                           # noqa: BLE001  never stops the research loop
             log.warning("compare: %s", e)
+        try:                                             # the risk book: who loses together, how to size it
+            from .risk import write as risk              # (owner, 2026-10-15): results/RISK.md, once a day
+            if risk(self.root, self.data, now):
+                log.info("risk: results/RISK.md written")
+        except Exception as e:                           # noqa: BLE001  never stops the research loop
+            log.warning("risk: %s", e)
         try:                                             # equal-swing sizing: control/sizing.yaml, once a month
             from .sizing import update                   # (owner, 2026-10-12; I-024)
             if update(self.root):

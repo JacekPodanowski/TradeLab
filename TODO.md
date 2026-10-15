@@ -36,14 +36,14 @@
 Everything runs (2026-10-11): the VPS runs the Lab, the Trader, the harvester and the lab-api (no panel); the PC runs the panel (reading the VPS through the lab-api) and the helper (lending its cores); the ops cron is on; `.env` carries `LAB_TOKEN` and the link settings, `.env.vps` the VPS's `LAB_LINK_HOST`. Left for you:
 - When YES joins (~2026-11-10): set `.env.vps` back to `LAB_CORES=3` and `LAB_RAM_MB` 2304-3072 (the tray pushes it on save).
 
-### Inventor's idea: one risk budget for the gold longs
-**Seen (2026-10-15, job gold-bear-2020-22):** every long-only gold rule we have lost together in gold's 2020-22 fall
-(golden_master v7 -10R, the two H4 breakouts -11R / -9R, keltner_breakout's gold tracks -36R); only the two-sided
-supertrend held (-5R). On the demo they would size as four independent edges, but they are one bet on gold's drift.
-**Proposed:** when sizing is switched on (control/sizing.yaml, yours), count the long-only gold tracks as one book: their
-summed risk capped at one strategy's, shared by swing (research/methods/method-correlated-drift-bets-risk-budget.md has
-the ERC method). **Gain:** a gold fall like 2020-22 costs one strategy's drawdown, not four; the job gold-longs-d1-gate
-(running) says whether a slow daily gate also keeps them out. Your call; a Developer task once you say yes.
+### The risk book is built: read it, decide the switch
+**Built (owner's ask, 2026-10-15):** results/RISK.md (research/risk.py, the Lab writes it daily; `tradelab risk`): which
+strategies lose together (weekly or quarterly R correlated), and four ways of sizing them (equal R as today, equal swing,
+one budget per cluster, risk parity), fitted on the first half of 10 years and scored on the second at the same total
+swing, plus the stress windows (gold's 2020-22 fall, 2022, Covid). Its **Verdict** line says whether a scheme cuts the
+worst drawdown by 10% or more without costing over 5% of the Sharpe. **Information only:** no strategy is removed or
+paused for its risk. **Your switch:** `cluster_budget: true` in control/sizing.yaml applies the cluster factors (only
+while sizing itself is `enabled: true`, T-126); both are off.
 
 ## Current
 
@@ -155,6 +155,7 @@ Haiku (the Keeper). Small. Owner: ignore for now, keep it in mind and observe. *
 
 ## History
 
+2026-10-15 · The risk book: who loses together and how to size them (owner's ask) (Inventor, Opus 5.5) · MEDIUM · DONE · src/tradelab/research/risk.py → results/RISK.md, results/data/risk.csv (daily, worker.py); `tradelab risk [--write]`; control/sizing.yaml `cluster_budget` (off) applies its factors; information only, never removes a strategy (owner). tests/unit/test_risk.py (9), test_sizing.py (+1); docs/REPORTS.md, COMMANDS.md, CLAUDE.md.
 2026-10-15 · Which idea sources give strategies that hold up (Developer, Opus 5.5) · SMALL · DONE · `tradelab research sources` (research/sources.py): each family credited to its first version's source, counted by its best version; today 9 of 11 families with a 10Y interval above 0 are harvests, 0 of the Inventor's 12; tests/unit/test_sources.py (4), docs/COMMANDS.md. Same run: T-155 (Opus 1), I-026 and D-01..D-03 in IDEAS.md; the Developer keeps up to three big developments, one new a run at most (owner).
 2026-10-15 · The Lab splits every candidate's trades by regime (auto-regime jobs) (Inventor, Opus 5.5) · MEDIUM · DONE · research/candidates.py writes `auto-regime-<family>-v<N>.yaml` (calm / expanding volatility, the daily trend) for each family's pinned or newest candidate; tests/unit/test_candidates.py (+3); docs/RESEARCH.md. Also fixed two red tests on main: the library test builds another symbol's bars (`US500:D1`), the params test ignores `$32` in a description.
 2026-10-15 · The Developer's two modes: build, or invent (owner) · SMALL · DONE · DEVELOPER.md step 2–3: Mode A builds the work it finds; Mode B (no work) invents new tools and keeps three big developments, whole new subsystems, in IDEAS.md → Big developments (new section) for the owner to mark `CHOSEN`; CLAUDE.md, docs/AI_TEAM.md, agent/prompts/developer.md follow.

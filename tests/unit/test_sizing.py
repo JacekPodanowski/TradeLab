@@ -48,3 +48,14 @@ def test_no_10y_figure_gives_weight_one_and_no_file_without_any(tmp_path):
 def test_the_trading_version_is_the_pin_else_the_newest_not_pruned():
     assert S.trading_version({"pin": ["v2"], "prune": ["v1"]}, [1, 2, 3]) == 2
     assert S.trading_version({"prune": ["v3"]}, [1, 2, 3]) == 2
+
+
+def test_the_cluster_budget_multiplies_weights_only_when_switched_on(tmp_path):
+    make(tmp_path, [("a@v1", 200, 1.0), ("b@v1", 300, 1.0)])
+    (tmp_path / "results" / "data" / "risk.csv").write_text(
+        "book,kind,a,b,value,note\ndemo,factor,a@v1,,0.5,\ndemo,factor,b@v1,,1.0,\nwide,factor,a@v1,,0.1,\n",
+        encoding="utf-8")
+    assert S.update(tmp_path, date(2026, 11, 1))["weights"] == {"a": 1.0, "b": 1.0}      # off: no effect
+    (tmp_path / "control" / "sizing.yaml").write_text("enabled: false\ncluster_budget: true\n", encoding="utf-8")
+    doc = S.update(tmp_path, date(2026, 11, 1))
+    assert doc["cluster_budget"] is True and doc["weights"] == {"a": 0.5, "b": 1.0}       # the demo book's factor

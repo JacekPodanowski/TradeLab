@@ -72,6 +72,7 @@ The `tradelab` CLI. In the Lab's containers prefix `docker compose exec lab-sync
 | `tradelab research harvester [status\|sync\|check <file>]` | The free research agents: state / the Lab's half once / an inbox file's draft blocks validated ([FREE_RESEARCH.md](FREE_RESEARCH.md)); `run` is the container's (refused on the PC without `--on-host`) |
 | `tradelab archive suggest` | What the rules say should go to the archive (rejected formations; families by the archive rule: no edge now and none over 10Y, or losing now); `watch`: families with the Inventor (since when; archived after 7 days without a new version or `# iterating`); `owner`: a demo-trading family the rule would archive. Updates research/archive_watch.json |
 | `tradelab sizing show` / `update [--force]` | The equal-swing risk multipliers (`control/sizing.yaml`: `enabled`, `target_sd_day`, per-family `weights`); `update` recomputes now (the Lab does it once a month) |
+| `tradelab risk [--write]` | The risk book (results/RISK.md, research/risk.py): which strategies lose together, and four sizings (equal R, equal swing, one budget per cluster, risk parity) scored at the same swing on the half of 10Y their weights never saw; `--write` recomputes (the Lab's data; the Lab does it daily). Information only: no strategy is removed for its risk |
 | `tradelab archive strategy\|formation <name> --why "…"` / `restore strategy\|formation <name>` | Move one (and its reports; a family also leaves the portfolio) to `archive/`, or bring it back (CLAUDE.md task F) |
 
 ## Git (the Lab ↔ GitHub)

@@ -10,6 +10,10 @@ than MIN_TRADES trades on it. `target_sd_day` is set once (the median sd_day of 
 run) and then frozen. The result is control/sizing.yaml; the Trader reads it through the bundle and applies it only
 while `enabled: true` (execution/risk.py `Sizing`). The owner's T-126 switches it on.
 
+Strategies that lose together (research/risk.py, results/RISK.md) can share one budget: with `cluster_budget: true`
+in control/sizing.yaml (the owner's switch, default off) each weight is multiplied by its family's cluster factor
+from results/data/risk.csv (the demo book), so a cluster swings like one strategy; still within MIN_W..MAX_W.
+
 The figures come from results/data/backtests.csv: the row of a family's trading version, period 10Y, whole-version
 (symbol empty or ALL), with the columns `sd_day` and `n` (research/backfill.py, T-119).
 """
@@ -99,13 +103,20 @@ def update(root: Path, today: date | None = None, force: bool = False) -> dict |
             return None                                           # nothing measured yet: try again later
         target = round(statistics.median(known), 4)
     old = cur.get("weights") or {}
+    cluster = {}
+    if cur.get("cluster_budget"):
+        from .risk import factors
+        cluster = factors(root)
     weights, src = {}, {}
     for f, v in fams.items():
         s = sds.get(f)
         weights[f] = weight(target, s and s["sd_day"], s["n"] if s else 0, old.get(f))
+        if cluster and f in cluster:
+            weights[f] = round(min(MAX_W, max(MIN_W, weights[f] * cluster[f])), 3)
         if s:
             src[f] = {"version": f"v{v}", "sd_day": round(s["sd_day"], 4)}
-    doc = {"enabled": bool(cur.get("enabled", False)), "target_sd_day": target, "weights": weights,
+    doc = {"enabled": bool(cur.get("enabled", False)), "cluster_budget": bool(cur.get("cluster_budget", False)),
+           "target_sd_day": target, "weights": weights,
            "updated": today.isoformat(), "from": src}
     (root / FILE).write_text(
         "# Equal-swing sizing (research/sizing.py, monthly). enabled: false = no effect; the owner switches it on (T-126).\n"
