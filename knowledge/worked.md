@@ -81,6 +81,15 @@ the entry when it switches versions; the Inventor reads this section before it e
 **Use:** what not to trade: no filter or sweep rescues an archetype that fails its placebo (the source's pre-registered rule); index_orb on NAS100 faces the same test (control/jobs/placebo-orb.yaml).
 **Confirmed (2026-10-06):** our us_open_orb (index_orb's rules on XAUUSD, XTIUSD, BTCUSD) lost (5Y -0.14R/tr ±0.08 on 1,773) and was no better than a random direction (placebo p 0.73); archived. Only NAS100's open carries a direction (K-trends-003).
 
+### K-fx-001 · Selling JPY pairs into the Tokyo 09:55 fix on gotobi days earns, thinly
+**Rule:** Short USDJPY, EURJPY, GBPJPY at the 09:55 JST Tokyo fix on gotobi days (5th/10th/15th/20th/25th, rolled back to the previous business day, and the last business day of the month), exit 25 minutes later; 20-pip stop, no target.
+**Applies to:** tokyo_fix_gotobi (M5); GBPJPY loses on 10Y (-0.028R/tr), USDJPY and EURJPY carry it.
+**Source:** 1kpips kurosawa-trading-systems, TokyoFix (harvested 2026-10-13); the mechanism: importers' dollar buying for settlement at the fix.
+**Evidence:** our backfill, placebo and stress tests (below).
+**Use:** the fifth proven strategy (Manager, 2026-10-15); on the demo. Thin: 10Y +0.078R a trade, 3x slippage 10Y +0.026 ±0.023 (the edge is the first minutes of a 25-minute hold, so slippage eats it fast). The timing placebo is empty by design (the calendar filters are the timing).
+**Tested by:** strategy tokyo_fix_gotobi (results/BACKFILL.md; results/jobs/auto-placebo-tokyo_fix_gotobi-v1.md, auto-stress-…).
+**Result (strategy tokyo_fix_gotobi v1, 2026-10-15, Manager):** 3Y +0.26 ±0.09R/tr on 162 trades; 5Y +0.17 ±0.04 on 813; 10Y +0.08 ±0.02 on 1,629 (every 90% interval above 0 after costs). Direction placebo p 0.001 (5Y, 10Y); flipped -0.29R/tr on 10Y; 3x slippage 5Y +0.112, 10Y +0.026: proven under knowledge/README.md.
+
 ### K-trends-008 · A short-term trend signal gets better when the next timeframe up agrees
 **Rule:** A Supertrend flip on H1 is taken only when the close is on the same side of the EMA 200 and the H4 Supertrend points the same way (the trade is the flip's direction); on BTCUSD and XAUUSD.
 **Applies to:** supertrend_ema200_trend, H1 entries with the H4 context, BTCUSD and XAUUSD.

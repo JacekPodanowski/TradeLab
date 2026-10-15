@@ -1,7 +1,7 @@
 ---
-at: 2026-10-15 02:00 UTC
-lab: broken: the analyzer crash-loops at its memory cap (owner's For you: RAM_ANALYZER_MB); the Lab and the Trader ok (the Keeper checks the Lab)
-by: Developer (Opus 5.5)
+at: 2026-10-15 11:30 UTC
+lab: broken: analyzer at its 768 MiB cap (owner's RAM step), BRIEF 10 h old
+by: Manager (Sonnet 5.5)
 ---
-# A strategy can now read a second symbol, and the TD count exists
-**A rule can read another symbol's bars**: `close@XAGUSD` (its bar at the same close, unknown when that market had none) and `symbol: XAGUSD` on any indicator, so gold/silver ratios, lead-lag and pairs ideas (8 inbox files asked) can be written and backtested. **`zscore(x, n)`, `mean(x, n)` and `stdev(x, n)` work on any expression**, e.g. `zscore(close / close@XAGUSD, 100) < -2`. The backtest, the backfill, the Formationer and the drafts' dry run load the other symbol with the same end, so **the holdout stays sealed**; validate warns `W_OTHER_SYMBOL` because **the Trader can't trade such a rule yet** (its feed comes once one proves out). **DeMark's TD Sequential is an indicator** (`td`: the 9 setup and the 13 countdown), which 7 harvested drafts were refused for.
+# tokyo_fix_gotobi is proven and now trades on the demo: the fifth of ten
+Selling the JPY pairs into the Tokyo 09:55 fix on gotobi days earns **+0.08R a trade on 1,629 trades over 10Y** (3Y +0.26 on 162, 5Y +0.17 on 813), every interval above 0 after costs, direction placebo p 0.001, but **thin: 3x slippage leaves 10Y +0.026**. **The inbox is empty**: 16 reports, 22 drafts (13 already archived by the Lab, 9 coded as written) and three method files moved to research/methods/ for the Inventor. Five failed harvester topics got new ids; **the analyzer still crash-loops at its memory cap** and waits on the owner's RAM step. crypto_donchian_trend v1/v2 look strong (10Y +0.62R on 119) but their placebo and stress jobs have not run yet.
