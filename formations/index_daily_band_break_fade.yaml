@@ -29,4 +29,26 @@ claim:
   horizon_bars: 30
   direction: with
   move_atr: 1.5
-status: untested
+status: rejected
+results:
+  tested: '2026-10-15'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 612
+  excess_r: -0.076
+  ci: [-0.166, 0.013]
+  p: 0.16155
+  q: 0.5762
+  hit: 0.369
+  baseline_hit: 0.4
+  backtest:
+    trades: 1426
+    e_r: -0.091
+    ci: [-0.155, -0.028]
+    pf: 0.86
+    total_r: -130.4
+    cost_atr: 0.087
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.08 R, 90% CI top +0.01 < 0.1; as a trade -0.09R after costs on 1426'
+  report: results/formations/index_daily_band_break_fade.md

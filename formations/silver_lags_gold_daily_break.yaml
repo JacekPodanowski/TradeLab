@@ -29,4 +29,17 @@ claim:
   horizon_bars: 30
   direction: with
   move_atr: 1.5
-status: untested
+status: needs_more_data
+results:
+  tested: '2026-10-15'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 91
+  excess_r: 0.155
+  ci: [-0.063, 0.374]
+  p: 0.24096
+  q: null
+  hit: 0.462
+  baseline_hit: 0.399
+  why: 91 events < 100
+  report: results/formations/silver_lags_gold_daily_break.md

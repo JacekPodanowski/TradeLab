@@ -1,0 +1,25 @@
+# Written by the Lab (research/candidates.py; owner, 2026-10-06): xauusd_h4_breakout_ema@v1 is profitable in every
+# backfill period (results/BACKFILL.md), a candidate for a good strategy, so it is tested at once.
+job: filter
+question: Does xauusd_h4_breakout_ema@v1 earn more in a calm or an expanding volatility
+  regime, or with the daily trend up?
+strategies:
+- xauusd_h4_breakout_ema@v1
+periods:
+- 5Y
+- 10Y
+indicators:
+  vr_fast:
+    fn: atr
+    length: 14
+  vr_slow:
+    fn: atr
+    length: 100
+  sma_d:
+    fn: sma
+    length: 200
+    tf: D1
+filters:
+  vol_calm: vr_fast < 0.9 * vr_slow
+  vol_expanding: vr_fast > 1.1 * vr_slow
+  d1_uptrend: close > sma_d
