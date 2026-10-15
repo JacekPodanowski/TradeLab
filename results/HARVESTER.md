@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** idle
+**Agent:** running `explore-20261015-0123` since 2026-10-15T01:24:10Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -13,11 +13,11 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `quantconnect-d1-trend-and-carry-rules-after-costs` | failed (2 tries): give it a new id to run it again |
 | `crypto-btc-eth-h4-d1-published-trend-rules` | failed (2 tries): give it a new id to run it again |
 | `why-intraday-index-edges-vanish-after-costs` | failed (2 tries): give it a new id to run it again |
-| `explore-20261014-1023` | failed (2 tries): give it a new id to run it again |
 | `explore-20261014-2323` | result in research/inbox/free/explore-20261014-2323.md (2026-10-15) · 3 searches of about 15 |
 | `explore-20261015-0017` | result in research/inbox/free/explore-20261015-0017.md (2026-10-15) · 24 searches of about 15 |
 | `explore-20261015-0047` | result in research/inbox/free/explore-20261015-0047.md (2026-10-15) · 20 searches of about 15 |
 | `explore-20261015-0106` | result in research/inbox/free/explore-20261015-0106.md (2026-10-15) · 15 searches of about 15 |
+| `explore-20261015-0123` | running |
 
 ## Imports
 
