@@ -138,4 +138,5 @@ comes in only with its test (knowledge/README.md).
 **Source:** Brown & Cliff (2004), Investor Sentiment and the Near-Term Stock Market, Journal of Empirical Finance 11(1); Baker & Wurgler (2006), Journal of Finance 61(4).
 **Evidence:** paper.
 **Tested by:** formation fear_index_mild_fear_control (reads the `sentiment` indicator, point in time)
+**Result (formation fear_index_mild_fear_control, 2026-10-15):** needs_more_data: 66 events < 100 → results/formations/fear_index_mild_fear_control.md
 **Use:** if it pays as much as extreme fear, a fear filter adds nothing over buy-and-hold on stocks; if not, the extreme threshold is the signal.

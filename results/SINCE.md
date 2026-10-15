@@ -11,8 +11,8 @@ Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only 
   - usdjpy_spx_selloff_rebound@v1 (new): 3Y +0.12R/tr ±0.16 on 179 · 5Y +0.06R/tr ±0.12 on 311 · 10Y +0.07R/tr ±0.09 on 593
   - … 8 more
 - formation verdicts: 1 new or moved → results/formations/INDEX.md:
-  - overnight_first_half_reversal: rejected (no edge: excess -0.01 R, 90% CI top +0.02 < 0.1; as a trade -0.34R after costs on 9894)
-- job answers: 10 new → results/jobs/<name>.md: auto-placebo-keltner_d1_trend-v1, auto-placebo-supertrend_ema200_trend-v10, auto-stress-keltner_d1_trend-v1 …
+  - fear_index_mild_fear_control: needs_more_data (66 events < 100)
+- job answers: 12 new → results/jobs/<name>.md: auto-placebo-keltner_d1_trend-v1, auto-placebo-supertrend_ema200_trend-v10, auto-placebo-usdjpy_spx_selloff_rebound-v1 …
 - evolver: 6 search(es) → results/EVOLVER.md: 5 kept, 1 refused, 0 error(s)
   - chandelier_exit_trend: too_few (too few trades to check (each evolution under 100 on check))
   - keltner_breakout: nothing (no evolution: no step better on train, at full and half steps)
@@ -37,8 +37,8 @@ Decisions left for the Manager:
   - usdjpy_spx_selloff_rebound@v1 (new): 3Y +0.12R/tr ±0.16 on 179 · 5Y +0.06R/tr ±0.12 on 311 · 10Y +0.07R/tr ±0.09 on 593
   - … 8 more
 - formation verdicts: 1 new or moved → results/formations/INDEX.md:
-  - overnight_first_half_reversal: rejected (no edge: excess -0.01 R, 90% CI top +0.02 < 0.1; as a trade -0.34R after costs on 9894)
-- job answers: 10 new → results/jobs/<name>.md: auto-placebo-keltner_d1_trend-v1, auto-placebo-supertrend_ema200_trend-v10, auto-stress-keltner_d1_trend-v1 …
+  - fear_index_mild_fear_control: needs_more_data (66 events < 100)
+- job answers: 12 new → results/jobs/<name>.md: auto-placebo-keltner_d1_trend-v1, auto-placebo-supertrend_ema200_trend-v10, auto-placebo-usdjpy_spx_selloff_rebound-v1 …
 - evolver: 6 search(es) → results/EVOLVER.md: 5 kept, 1 refused, 0 error(s)
   - chandelier_exit_trend: too_few (too few trades to check (each evolution under 100 on check))
   - keltner_breakout: nothing (no evolution: no step better on train, at full and half steps)

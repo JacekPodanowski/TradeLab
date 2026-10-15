@@ -1,0 +1,84 @@
+# Evolution e1 of bb_rsi_mean_reversion_h4@v2 (C-0260): for reading only, never loaded, backfilled or traded.
+# The chain's version, if any, is in strategies/bb_rsi_mean_reversion_h4/; results/EVOLUTIONS.md.
+tsf: '1.2'
+meta:
+  id: bb_rsi_mean_reversion_h4
+  version: 2e1
+  name: BB-RSI H4 mean reversion with its source 150-pip target
+  author: inventor
+  created: 2026-10-15
+  scope: {type: general}
+  description: '[GENERAL] Works on: EURUSD, GBPUSD H4. v1 (fade a close back inside the Bollinger band after an
+    RSI(8) extreme, 75-pip stop) and one change: the source''s 150-pip target, which v1 wrote as target: and so
+    never ran.
+
+    '
+  tags: [mean-reversion, bands, h4, invented]
+  lineage:
+    parent: bb_rsi_mean_reversion_h4@v2
+    origin: evolver
+    created: 2026-10-15T04:07Z
+    changes:
+    - path: evolution.optional_filters.inv_vol_long_max
+      from: 'off'
+      to: 'on'
+      invented: {feature: vol, op: <=, cut: 0.894, side: long}
+    evidence:
+      chain: C-0260
+      evolution: 1
+      why: 'the climb (T-69): each step better than the one before on train (decide.climb_better: by the swing score
+        since T-120), the pick at least the base''s score with a total above 0 on check (decide.climb_check)'
+      steps: ['+inv_vol_long_max [invented: vol <= 0.894 (long)]']
+      window:
+        train: ['2016-04-01', '2023-04-01']
+        check: ['2023-04-01', '2026-04-01']
+      train:
+        base: {n: 946, total_r: -3.81, r_per_trade: -0.004, score: -0.13}
+        new: {n: 582, total_r: 40.15, r_per_trade: 0.069, score: 1.671}
+      check: {base: null, new: null}
+      invented: ['+inv_vol_long_max [invented: vol <= 0.894 (long)]']
+market:
+  symbols: [EURUSD, GBPUSD]
+  timeframes: [H4]
+  context_timeframes: [D1]
+session:
+  timezone: UTC
+  days: [mon, tue, wed, thu, fri]
+  entry_windows:
+  - ['00:00', '23:59']
+  flatten: {before_weekend: true}
+  max_hold: 48h
+params: {bb_period: 20, bb_dev: 2.0, rsi_period: 8, rsi_high: 70, rsi_low: 30, sl_pips: 75, tp_pips: 150}
+indicators:
+  bb: {fn: bbands, length: $bb_period, mult: $bb_dev}
+  rsi: {fn: rsi, length: $rsi_period}
+  inv_atr14: {fn: atr, length: 14}
+  inv_atr100: {fn: atr, length: 100}
+open:
+  long:
+    trigger: close[1] < bb.lower[1] and close > bb.lower and rsi[1] < $rsi_low
+    order: {type: market}
+  short:
+    trigger: close[1] > bb.upper[1] and close < bb.upper and rsi[1] > $rsi_high
+    order: {type: market}
+  max_per_day: 2
+  one_position: true
+close:
+  stop_loss: {pips: $sl_pips}
+  take_profit: {pips: $tp_pips}
+evolution:
+  tune:
+    bb_period: {role: entry, min: 14, max: 30, step: 2}
+    bb_dev: {role: entry, min: 1.5, max: 2.5, step: 0.25}
+    rsi_period: {role: entry, min: 5, max: 14, step: 1}
+    rsi_high: {role: filter, min: 65, max: 75, step: 5}
+    rsi_low: {role: filter, min: 25, max: 35, step: 5}
+    sl_pips: {role: stop, min: 50, max: 100, step: 10}
+    tp_pips: {role: target, min: 100, max: 200, step: 25}
+  constraints: [tp_pips >= sl_pips]
+  optional_filters:
+  - {name: inv_vol_long_max, when: (inv_atr14 / inv_atr100) <= 0.894, side: long}
+risk: {size: default}
+filters:
+  long:
+  - {name: inv_vol_long_max, when: (inv_atr14 / inv_atr100) <= 0.894}

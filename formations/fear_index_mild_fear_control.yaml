@@ -19,4 +19,17 @@ indicators:
   fear: {fn: sentiment, field: fear_greed}
 detect: {long: 'time_is("17:00") and fear >= 25 and fear < 40'}
 claim: {horizon: 28d, direction: with, move_atr: 2.0}
-status: untested
+status: needs_more_data
+results:
+  tested: '2026-10-15'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 66
+  excess_r: -0.426
+  ci: [-0.758, -0.095]
+  p: 0.03698
+  q: null
+  hit: 0.242
+  baseline_hit: 0.381
+  why: 66 events < 100
+  report: results/formations/fear_index_mild_fear_control.md

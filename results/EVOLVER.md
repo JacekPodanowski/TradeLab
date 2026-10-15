@@ -3,7 +3,8 @@
 Written by the research worker after each evolver step (T-43), from data/evolver/ (docs/EVOLUTION.md). The chains themselves, round by round: results/EVOLUTIONS.md.
 
 - **waits:** no
-- **climbing:** C-0260 bb_rsi_mean_reversion_h4@v2, stage combo, e0, round 1, since 2026-10-15T04:06, 87 backtests (0 from backfill cells), 2 queued
+- **noise test:** C-0260 bb_rsi_mean_reversion_h4@v2: path 3 of 100, 1 of 2 at least as good as its gain +2.141R a trade
+- **climbing:** C-0260/N003 bb_rsi_mean_reversion_h4@v2, stage features, e0, round 1, since 2026-10-15T04:23, 2 backtests (0 from backfill cells), 2 queued
 
 ## Last search per family
 
