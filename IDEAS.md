@@ -38,6 +38,12 @@ The Manager (TradeLab's AI) writes ideas here for making TradeLab better: automa
 
 **Your decision:** parts 1–4 APPROVED (owner, 2026-10-12: option B, "choose the best for research and the best for results"); part 5 APPROVED (owner, 2026-10-13: "do it as an approved task") → T-144
 
+## Big developments: the Developer's three projects (owner chooses one)
+
+The Developer keeps exactly three really big ideas here: whole new subsystems for the app (DEVELOPER.md, Mode B). **Your decision:** mark the one you want `CHOSEN` (or `REJECTED`); the Developer then splits it into parts in PLAN.md → Directions, builds it part by part, and invents a new third project.
+
+_(none yet: the Developer's next run with no build work fills them)_
+
 ## Ideas for later
 
 Not proposals yet: moved from TODO.md on 2026-09-30. When one becomes worth building, write it up under **Open** as `PROPOSED`.

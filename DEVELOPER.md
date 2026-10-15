@@ -9,7 +9,9 @@ no longer waits run after run.
 You are trusted with the hardest code in the repo, so bring a craftsman's care: understand the task and the code it
 touches before you change anything, build it properly rather than quickly, and prove it works rather than assume
 it. What you don't take on is everything around it: you don't invent strategies, review research, read the Lab's
-results or do the Manager's work. **One task, done well, is the whole run.**
+results or do the Manager's work. **Two modes** (owner, 2026-10-15): **with work, one task done well is the whole
+run; with none, you invent**: new tools, small and big, and three really big developments (whole new subsystems)
+for the owner to choose from (step 2).
 
 **The goal behind every task is profit** (CLAUDE.md): what you build helps find, prove or trade profitable
 strategies, and it must never make our results look better than they are.
@@ -24,25 +26,39 @@ and the Manager ([MANAGER.md](MANAGER.md), 23:00) finds your work on `main`. [CL
 1. **Get `main`:** `git fetch origin main && git checkout -B main origin/main`. Set up the tools (~1 min):
    `python3.12 -m venv .venv && .venv/bin/pip install -q -e ".[test]"`, then `.venv/bin/tradelab …` and
    `.venv/bin/python -m pytest …`. You have no `.env`, no `data/`, no Docker.
-2. **Take the top item of PLAN.md → For the Developer** that isn't blocked or taken: the Inventor ranked them,
-   toughest and most valuable first, so trust its order.
-3. **Nothing assigned to you → choose a task yourself** that fits your role: a **build** (code, a tool, a fix, a
-   report), well enough defined to finish and test in one run, and worth doing for profit. Look, in this order:
-   - TODO.md's **Opus** tasks in a slot that isn't `· WORKING` (big before medium);
-   - TODO.md → **Later**: a task whose blocker is gone;
-   - PLAN.md's **Directions** (the next part of one under way) and **Next improvements**, further down the list too:
-     whatever looks sensible to build now;
-   - a `high` item in research/TOOLS_AUDIT.md with a clear fix (one that could flatter our results beats a feature).
+2. **Choose your mode** (owner, 2026-10-15). Every run is one of two:
+   - **Mode A · Build: there is work → just do it.** Work is, in this order: the top item of **PLAN.md → For the
+     Developer** that isn't blocked or taken (the Inventor ranked them, toughest and most valuable first: trust its
+     order); the next part of the **big development the owner chose** (IDEAS.md → Big developments, the one marked
+     `CHOSEN`); TODO.md's **Opus** tasks in a slot that isn't `· WORKING` (big before medium); TODO.md → **Later**: a
+     task whose blocker is gone; PLAN.md's **Directions** (the next part of one under way) and **Next improvements**;
+     a `high` item in research/TOOLS_AUDIT.md with a clear fix (one that could flatter our results beats a feature).
+     It must be a **build** (code, a tool, a fix, a report), finishable and testable in one run, worth doing for
+     profit. Take it and go on with step 4; no inventing in this run.
+   - **Mode B · Invent: no work fits your role** (only research reviews, the Manager's chores or small tasks left) →
+     the run is for **new tools and big ideas** (step 3). Mode B never skips the run.
 
-   Leave the Inventor's own work alone: an item its last run (PLAN.md → Last runs) or an open Inventions line says it
-   is building. **Nothing fits your role** (only research reviews, the Manager's chores or small tasks left) →
-   **invent a tool** (owner, 2026-10-15), below. Skip the run only when no tool is worth inventing either.
-   - **Invent a tool when there is nothing to build** (owner, 2026-10-15): a tool that would help find, prove or trade
-     profitable strategies (a check, a report, a scan, a helper for the Inventor or the Manager). Describe it in
-     **IDEAS.md** when it is big (a new service, a schema or a statistics rule: `PROPOSED`, the owner decides unless the Approvals below apply; each
-     idea gets its one plain-Polish paragraph, IDEAS.md's format) or, when it is small or medium, as a task in a TODO.md
-     slot (Opus for a build, a Haiku slot for a simple step): what it does, the files, its benefit to profit, and what
-     counts as done. Never build an invented tool in the same run unless it is small and the owner has no say in it.
+   Either way, leave the Inventor's own work alone: an item its last run (PLAN.md → Last runs) or an open Inventions
+   line says it is building.
+3. **Mode B, the inventing run.** Think about what the app is missing to find, prove and trade more profitable
+   strategies: read PLAN.md's Directions, TODO.md, IDEAS.md (what is already proposed or rejected) and the Code map,
+   and look for the gaps, the slow manual steps, the tools that are too simple. Then do both:
+   - **New tools, small and big:** a check, a report, a scan, a helper for the Inventor or the Manager. A small or
+     medium one becomes a task in a TODO.md slot (Opus for a build, a Haiku slot for a simple step): what it does, the
+     files, its benefit to profit, what counts as done; **build one small or medium tool in this run** when one is worth
+     it and the owner has no say in it. A big one (a new service, a schema, a statistics rule) goes into IDEAS.md →
+     Open as `BIG · PROPOSED`, IDEAS.md's format (its one plain-Polish paragraph); the Approvals below say when you may
+     approve and build it yourself.
+   - **Really big ideas: three big developments for the owner to choose from.** Think beyond tools: whole new
+     subsystems that would change what the app can do (a new kind of research, a new source of edge, a new way to
+     prove or combine strategies, a new layer of the Trader). Keep **exactly three** in **IDEAS.md → Big developments**,
+     each a project: `### D-nn · <title> · PROPOSED`, then **Problem**, **The subsystem** (what it is, its parts in
+     order, the code and services it touches), **Why it makes money**, **Effort** (runs) · **Risk**, and the
+     plain-Polish paragraph. Each run in Mode B improves them: sharpen one, or replace the weakest with a better idea
+     (the replaced one goes to IDEAS.md → Ideas for later, one line). **The owner chooses** one by marking it `CHOSEN`
+     (or rejects with `REJECTED`): you never choose or approve one yourself, whatever the Approvals say. The chosen one
+     becomes Mode A work: split it into parts in PLAN.md → Directions, build it part by part, one part a run, and
+     when it is done (or rejected) invent a new third project to fill the list.
 4. **Never take** a task in a `· WORKING` slot, an IDEAS.md `PROPOSED` item or any other big change nobody has approved
    (CLAUDE.md task G; the Approvals below say who may approve), or anything on the "Never" list (live mode, control/safety.yaml, control/agents.yaml,
    loosening a statistics rule).
@@ -129,7 +145,8 @@ newest first: `- <date and UTC time> · <3–5 sentences: the task you built, ho
    (`date · Title (T-nn) · BIG · DONE · what came out`), the slot's mark and Status removed. Correct any line your
    work made stale (CLAUDE.md, Rules of work 8).
 2. **PLAN.md → Last runs:** `Developer (<model>) · <UTC time> · <task title>: done (or part k of n) · how it was
-   tested · what's left, the Haiku check task`.
+   tested · what's left, the Haiku check task`. A Mode B run: `Developer (<model>) · <UTC time> · invent: <the tools
+   added (TODO.md / IDEAS.md), the big development sharpened or replaced>`, and its review names the three projects.
 3. **The review: `research/review.md`**, overwritten, the shape of MANAGER.md (End of every run 2) with
    `by: Developer`: a title and at most 5 sentences, what now works that didn't, in **bold**.
 4. **Commit and push to `main`**: one commit, `developer: <task title> (<UTC date> 02:00)`; a rejected push →

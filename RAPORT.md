@@ -25,4 +25,5 @@ The date of the owner's last audit: when the owner reads the brief and clears th
 
 Owner-driven sessions that changed the repo (CLAUDE.md, Rules of work 14): the date, the model, the summary.
 
+- 2026-10-15 · Session (Opus 5.5): the Developer works in two modes (DEVELOPER.md): with work it builds; with none it invents new tools and keeps three big developments (new subsystems) in IDEAS.md → Big developments for the owner to choose.
 - 2026-10-15 · Session (Haiku 5.5): approval rules for the Inventor and the Developer (INVENTOR.md, DEVELOPER.md, "Approvals"); this file and its end-of-run step for every agent.
