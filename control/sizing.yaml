@@ -1,14 +1,23 @@
-# Equal-swing sizing (research/sizing.py, monthly). enabled: false = no effect; the owner switches it on (T-126).
-enabled: false
+# Equal-swing sizing (research/sizing.py). mode: auto = the risk book's demo verdict switches it (results/RISK.md);
+# manual = enabled / cluster_budget as written. enabled: false = every family at 1.
+mode: auto
+enabled: true
+cluster_budget: true
+why: 'auto: the risk book''s demo verdict is cluster'
 target_sd_day: 1.5934
 weights:
-  index_orb: 0.88
-  supertrend_ema200_trend: 1.158
-updated: '2026-10-12'
+  index_orb: 0.545
+  supertrend_ema200_trend: 0.62
+  ger40_h1_dual_ma_long_trend: 1.372
+  tokyo_fix_gotobi: 1.462
+updated: '2026-10-15'
 from:
   index_orb:
     version: v2
     sd_day: 1.8114
-  supertrend_ema200_trend:
-    version: v7
-    sd_day: 1.3755
+  ger40_h1_dual_ma_long_trend:
+    version: v6
+    sd_day: 0.7196
+  tokyo_fix_gotobi:
+    version: v1
+    sd_day: 0.6754

@@ -13,7 +13,7 @@ Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only 
 - formation verdicts: 2 new or moved → results/formations/INDEX.md:
   - silver_lags_gold_daily_break: needs_more_data (91 events < 100)
   - silver_lags_gold_daily_break_wide: rejected (no edge: excess -0.01 R, 90% CI top +0.05 < 0.1; as a trade -0.15R after costs on 4618)
-- job answers: 11 new → results/jobs/<name>.md: auto-placebo-supertrend_ema200_trend-v11, auto-placebo-tokyo_fix_gotobi-v2, auto-placebo-tokyo_fix_gotobi-v3 …
+- job answers: 15 new → results/jobs/<name>.md: auto-placebo-supertrend_ema200_trend-v11, auto-placebo-tokyo_fix_gotobi-v2, auto-placebo-tokyo_fix_gotobi-v3 …
 - drafts from the free agents → research/intake.jsonl: 1 archived
 - archived: 4 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-15 · **flip_retest_close_break** · rejected; 88,553 events; excess -0.00 R; as a trade -0.24R after costs on 148,681
@@ -37,7 +37,7 @@ Decisions left for the Manager:
 - formation verdicts: 2 new or moved → results/formations/INDEX.md:
   - silver_lags_gold_daily_break: needs_more_data (91 events < 100)
   - silver_lags_gold_daily_break_wide: rejected (no edge: excess -0.01 R, 90% CI top +0.05 < 0.1; as a trade -0.15R after costs on 4618)
-- job answers: 11 new → results/jobs/<name>.md: auto-placebo-supertrend_ema200_trend-v11, auto-placebo-tokyo_fix_gotobi-v2, auto-placebo-tokyo_fix_gotobi-v3 …
+- job answers: 15 new → results/jobs/<name>.md: auto-placebo-supertrend_ema200_trend-v11, auto-placebo-tokyo_fix_gotobi-v2, auto-placebo-tokyo_fix_gotobi-v3 …
 - archived: 3 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-15 · **index_daily_band_break_fade** · rejected; 612 events; excess -0.08 R; as a trade -0.09R after costs on 1,426
   - 2026-10-15 · **silver_lags_gold_daily_break** · superseded by silver_lags_gold_daily_break_wide (the same claim on more data: re
