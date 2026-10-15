@@ -17,6 +17,8 @@ The date of the owner's last audit: when the owner reads the brief and clears th
 
 ## Developer
 
+- 2026-10-15 12:40 UTC · Mode B (inventing), run at the owner's request. Built `tradelab research sources` (research/sources.py, 4 tests): which idea sources give families that hold up; it shows 9 of the 11 families with a 10Y interval above 0 are free-agent harvests and none of the Inventor's 12 own families yet (handoffs in PLAN.md to the Inventor and the Manager). Added T-155, matching each demo trade to its backtest twin (Opus 1), and I-026, the Lab's nightly full test run with red tests owned by the Keeper (PROPOSED: an AI-team change). Three big developments wait for the owner's choice in IDEAS.md: D-01 the Book (portfolio layer), D-02 the Event Lab (scheduled events calendar), D-03 the Execution Lab (lower costs).
+
 ## Keeper
 
 ## Researcher
@@ -27,5 +29,6 @@ The date of the owner's last audit: when the owner reads the brief and clears th
 
 Owner-driven sessions that changed the repo (CLAUDE.md, Rules of work 14): the date, the model, the summary.
 
+- 2026-10-15 · Session (Opus 5.5): the Developer keeps up to three big developments, at most one new a run, never forced (owner).
 - 2026-10-15 · Session (Opus 5.5): the Developer works in two modes (DEVELOPER.md): with work it builds; with none it invents new tools and keeps three big developments (new subsystems) in IDEAS.md → Big developments for the owner to choose.
 - 2026-10-15 · Session (Haiku 5.5): approval rules for the Inventor and the Developer (INVENTOR.md, DEVELOPER.md, "Approvals"); this file and its end-of-run step for every agent.

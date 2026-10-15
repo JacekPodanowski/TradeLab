@@ -55,8 +55,6 @@ The research tools of Phase 3 are built and ran their first full passes on the L
 
 **Suggested model:** Haiku: running, reporting and simple tasks; hand the searches and reads to a Haiku subagent (CLAUDE.md Rules of work 13).
 
-**Suggested model:** Haiku: running, reporting and simple tasks; hand the searches and reads to a Haiku subagent (CLAUDE.md Rules of work 13).
-
 Read the results on `main` (`git pull`): the VPS Lab publishes them every 15 minutes. What you can't see there, ask for an ops file (`control/ops/<id>.yaml`, docs/VPS.md → Checks from the cloud) or check on the VPS (`ssh vps1`, repo in /opt/tradelab/TradeLab, read only: `docker compose ps`, `docker compose logs --tail 50 <service>`).
 
 #### Check the analyzer's new memory limit worked (T-151)
@@ -83,7 +81,8 @@ Sonnet (not the Keeper: it doesn't grade itself). **PC only.** for its last part
 
 **Suggested model:** Opus: design, statistics and foundation code.
 
-(No task: T-144's part 1, the invented filters, is done (History); its part 2 waits in Later.)
+#### Match each demo trade to its backtest twin (T-155)
+Opus. Medium. Invented by the Developer (2026-10-15, Mode B). Before real money we must know the Trader trades what the Lab proved: today the analyzer compares costs (W-SLIP) and shadow brackets, but never asks "would the backtest of the same version have taken this trade, at this price, and closed it the same way?". Build `analyzer/twin.py`: for each enabled family's version, the days it traded on the demo (journal `trades` and `decisions`, journal/read.py), run `backtest/run.py` `backtest()` on the same version × symbol × timeframe over those days (the Lab's bar cache, no holdout issue: the demo days are after it, and nothing here is a trial); pair trades by signal bar (same side, entry within one bar); per pair the entry price, exit reason and R difference in R; unpaired trades listed both ways (missed by the Trader: a feed gap, a refused order, a NOT_EVALUATED track; extra on the Trader: a duplicate, a restart). Write results/TWIN.md (per family: paired, missed, extra, mean R gap with its interval, the worst 5 pairs) and results/data/twin.csv, in the analyzer's nightly run. **Passing:** tests on synthetic bars (a perfect twin pairs everything with 0 gap; a dropped bar shows as missed; a slipped fill shows its gap), the analyzer's tests, docs/REPORTS.md one section; then a Haiku task: after the next nightly run, results/TWIN.md lists every enabled family. A family whose mean R gap is worse than its backtest's interval half-width is a For you line (the gap is a cost the backtest misses). Never a conclusion on fewer than 100 paired trades (CLAUDE.md, Never): the report says "n < 100: descriptive". **Files:** src/tradelab/analyzer/twin.py, analyzer/run.py, analyzer/reports.py, tests/unit/test_twin.py. **Docs:** docs/REPORTS.md, CLAUDE.md (Code map, Project map).
 
 
 ## Later
@@ -156,6 +155,7 @@ Haiku (the Keeper). Small. Owner: ignore for now, keep it in mind and observe. *
 
 ## History
 
+2026-10-15 · Which idea sources give strategies that hold up (Developer, Opus 5.5) · SMALL · DONE · `tradelab research sources` (research/sources.py): each family credited to its first version's source, counted by its best version; today 9 of 11 families with a 10Y interval above 0 are harvests, 0 of the Inventor's 12; tests/unit/test_sources.py (4), docs/COMMANDS.md. Same run: T-155 (Opus 1), I-026 and D-01..D-03 in IDEAS.md; the Developer keeps up to three big developments, one new a run at most (owner).
 2026-10-15 · The Lab splits every candidate's trades by regime (auto-regime jobs) (Inventor, Opus 5.5) · MEDIUM · DONE · research/candidates.py writes `auto-regime-<family>-v<N>.yaml` (calm / expanding volatility, the daily trend) for each family's pinned or newest candidate; tests/unit/test_candidates.py (+3); docs/RESEARCH.md. Also fixed two red tests on main: the library test builds another symbol's bars (`US500:D1`), the params test ignores `$32` in a description.
 2026-10-15 · The Developer's two modes: build, or invent (owner) · SMALL · DONE · DEVELOPER.md step 2–3: Mode A builds the work it finds; Mode B (no work) invents new tools and keeps three big developments, whole new subsystems, in IDEAS.md → Big developments (new section) for the owner to mark `CHOSEN`; CLAUDE.md, docs/AI_TEAM.md, agent/prompts/developer.md follow.
 2026-10-15 · A version may drop a market its parent proves bad (owner-approved, the Inventor's idea) · MEDIUM · DONE · validate's `_drop` (strategy/drop.py): `market.avoid` added only when the parent's rows show the track below 0 on 3Y, 5Y and 10Y (≥ 100 trades, the 90% interval wholly below 0) and it is the version's only change; tests/unit/test_drop.py (10); docs/STRATEGY_FORMAT.md §3.2. keltner v8 (oil H1 dropped) waits for keltner v6's rows (T-152). Owner: the analyzer's memory raised and the spread app submitted (T-151, T-137).

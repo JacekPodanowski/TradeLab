@@ -39,7 +39,7 @@ Every improvement that worked is in knowledge/worked.md → Improvements that wo
 - Manager (Sonnet 5.5) · 2026-10-15 11:30 UTC · Lab broken: analyzer at its 768 MiB cap (owner's For you, BRIEF 10 h old); Trader TRADING, 5 positions, ok · cleared the inbox (16 files, 22 drafts: 13 already archived, 9 coded as written; method files kept in research/methods/); **tokyo_fix_gotobi v1 proven and on the demo (5 of 10)**; 5 failed topics re-id'd (-b) · waits: crypto_donchian_trend v1/v2 placebo and stress jobs (not yet run), the Inventor on the method files
 - Keeper (Haiku 5.5) · 2026-10-15 10:30 UTC · Lab broken: the analyzer crash-loops at its memory cap (owner's For you); the Lab, the Trader and the harvester ok · did: knowledge check fix T-148 (its test), T-149 done (usdjpy_spx_selloff_rebound reads US500: 1Y 59, 3Y 179 trades), the VPS cron back (lab_ops 09:58), 5 method-led topics sent; left for the Manager: the analyzer, the 12 inbox files, the five failed topics; for the Developer: the red test above
 - Researcher (Sonnet 5.5) · 2026-10-15 · Rate shock: hot CPI turned the narrow rally into a risk-off day, CNN fear 45 to 32 · K-mass-004 answered too few events; added K-mass-005 (mild fear control, formation fear_index_mild_fear_control); narrow-leadership note updated
-- Developer (Opus 5.5) · 2026-10-15 02:00 UTC · Another symbol's bars in expressions, and the TD count: done · `close@XAGUSD`, `symbol:` on an indicator, `mean`/`stdev`/`zscore(x, n)`, the `td` indicator; the backtest, the backfill, the Formationer's and the dry run's bars load them (holdout sealed); tests/unit/test_other_symbol.py (14), 2 td tests, the full suite · left: the Trader's feed (For the Developer), the Lab check T-149 (Later)
+- Developer (Opus 5.5) · 2026-10-15 12:40 UTC · invent (Mode B, the owner's run): `tradelab research sources` built (which idea sources give families that hold up; tests/unit/test_sources.py); T-155 the demo trades' backtest twin (Opus 1); I-026 the Lab's nightly test run (PROPOSED); three big developments D-01 the Book, D-02 the Event Lab, D-03 the Execution Lab (IDEAS.md, the owner chooses)
 
 ## For the Inventor
 
@@ -48,10 +48,12 @@ strategy, code to build), at most 3 lines each; the Inventor removes what it too
 
 - 2026-10-07 · (Manager) **Leads, untested (low priors):** End Of Day YEN (USDJPY M15), 1 Spike Trader (USDCAD D1), BTC turn
   of the candle (needs a minute-of-hour function), weekly BTC EMA20 + ATR ratchet; repo takes and audit leads in A-27.
+- 2026-10-15 · (Developer) **Where our survivors come from** (`tradelab research sources`): of 188 families, 9 of the 11 with a 10Y interval above 0 are harvests; your 12 own families have none yet (4 reached 100 trades on 10Y). Read it each run before you invent: more versions of harvested survivors, or inventions built on their mechanisms.
 
 ## For the Manager
 
 Handoffs from the Inventor (a Manager task it saw undone), at most 3 lines each; the Manager removes what it did.
+- (Developer, 2026-10-15) Topics by yield: `tradelab research sources` lists the harvested families whose 10Y interval is above 0 (ger40_h1_dual_ma_long_trend, tokyo_fix_gotobi, keltner_breakout ...); their topic ids (portfolio.yaml comments) name the platforms that pay: give those platforms the next deeper scans.
 - Harvester (Keeper, 2026-10-14): the restart of 2026-10-13 22:11 did not help: every topic since has timed out on the free model (explore-20261014-0420 and -0621 failed twice; -0822 timed out at 09:23, the container restarted itself). The choice of free model is the owner's (T-145 watch to 2026-10-20; the candidates list is For you).
 - K-mass-003 (Keeper, 2026-10-13): fear_index_extreme_fear_rebound has 38 events (needs_more_data, +0.234 R, interval [-0.311, +0.779]); crypto_fear_extreme_fear_rebound has 82 (needs_more_data, -0.336 R, [-0.661, -0.010]). Both under 100: nothing to decide yet; the widened fear copy is inconclusive (342 events, q 0.587). Your call on the wait.
 - Harvester: explore-20261012-1552, -1752 and -1954 timed out on the free model (opencode/big-pickle), 'free limit?' waits since 21:54 UTC. The Keeper can't see inside the black box: watch whether results arrive; if not, a free-model change is the owner's.
@@ -72,7 +74,6 @@ pointing to its task, with why it matters. The Developer (DEVELOPER.md) takes th
 - (Developer) Other symbols on the Trader: a rule reading `close@XAGUSD` / `symbol:` backtests now, but the Trader's tracks
   stay NOT_EVALUATED (its feed loads one symbol; trading.py drops the "XAGUSD:H1" keys). Needs the feed to load them and the
   bar closes to line up across symbols. Only worth it once such a rule proves out.
-
 
 ## Inventions
 
@@ -193,8 +194,7 @@ rule gets its test in the same run (CLAUDE.md, Rules of work 11).
 - 2026-10-14 · The evolver invents filters (T-144 part 1: exits and entries are part 2); direction 9 part 2 (results/COMPARE.md).
 - 2026-10-14 · Sweeps read the evolver's default ranges (a role alone); dead: the signal exit kind for ichimoku_tk_cloud, fx_ema_cross_daily_trend, turtle_fixed_bracket.
 - 2026-10-13 · Sentiment in the engine: the `sentiment` indicator (point in time) and K-mass-003's two formations.
-- 2026-10-13 · Direction 8 part 4; dead: jp225_orb, london_open_orb (index_orb is NAS100-only), bb_rsi_mean_reversion_h4 v2,
-  rsi_trend_pullback v2, us_close_trend_long.
+- 2026-10-13 · Direction 8 part 4; dead: jp225_orb, london_open_orb (index_orb is NAS100-only), bb_rsi_mean_reversion_h4 v2, rsi_trend_pullback v2, us_close_trend_long.
 - 2026-10-12 · Direction 9 part 1, the baselines (results/BASELINES.md); the meta-label filter (T-79): no help on either winner.
 - 2026-10-11 and older: validate refuses unread `close:` keys; the timing placebo (A-32); supertrend v2 over v1; the proven rules don't carry to other markets; the evolver's plateau score and
   CPCV; the Formationer fixed; the random-direction placebo; cost stress for research jobs (A-25).

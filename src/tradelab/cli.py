@@ -816,6 +816,17 @@ def _research_since(args) -> int:
     return 0
 
 
+def _research_sources(args) -> int:
+    """Which idea sources (the free agents, the Inventor, formations ...) give families that hold up
+    (research/sources.py); reads only strategies/, control/ and results/ on main, so it answers anywhere."""
+    from .archive import rule
+    from .paths import repo_root
+    from .research import sources
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    print(sources.report(repo_root(), rule(repo_root())["min_trades"]), end="")
+    return 0
+
+
 def _research_compare(args) -> int:
     """results/COMPARE.md (research/compare.py): every trading version and candidate against holding its symbol and
     its random entries; reads only results/ on main, so it answers anywhere."""
@@ -1407,6 +1418,9 @@ def build_parser() -> argparse.ArgumentParser:
                                       "symbol (long-only) and its random entries")
     p.add_argument("--write", action="store_true", help="write results/COMPARE.md (the Lab does it every 10 minutes)")
     p.set_defaults(fn=_research_compare)
+    p = rs.add_parser("sources", help="which idea sources (free agents, Inventor, formations ...) give families that "
+                                      "hold up over 10Y, and how many are on the demo")
+    p.set_defaults(fn=_research_sources)
     p = rs.add_parser("harvester", help="the free research agents (WebHarvester): status | sync | run | check <inbox file> "
                                         "| convert (once: the waiting reports into draft files)")
     p.add_argument("what", choices=("status", "sync", "run", "check", "convert"), nargs="?", default="status")

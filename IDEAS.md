@@ -10,6 +10,20 @@ The Manager (TradeLab's AI) writes ideas here for making TradeLab better: automa
 
 ## Open: waiting for your decision (newest first)
 
+### I-026 · 2026-10-15 · BIG · PROPOSED (the AI team: the owner's decision)
+
+**Problem:** since the CI went (2026-10-14) every agent tests only what its change reaches, and red tests land on `main` between runs: on 2026-10-15 the Keeper found one (test_the_library_runs_on_synthetic_bars) and the Inventor spent part of its run fixing two. Nobody owns a red test, so the next agent that touches nearby code trips over it and pays for it.
+
+**Proposal:** the Lab runs the full suite once a night on the newest `main` (the research container, the cores' quietest hour, `pytest -q -n 2`, as `tradelab ops ask pytest path=tests` does), writes `results/TESTS.md` (the commit, passed / failed, each red test with the last commit touching its file and that commit's author), and `tradelab doctor` fails on a red one. **The team change:** the Keeper's run reads it first; a red test becomes the Keeper's own small fix when it is a data file (`test_schema[...]`) or a one-line expectation, else a task in an Opus slot for the agent whose commit broke it (KEEPER.md, MANAGER.md, docs/AI_TEAM.md: one line each).
+
+**Benefit:** `main` is green every morning; the Inventor's and the Developer's runs go to inventing and building, not to others' red tests.
+
+**Effort:** S (one Lab schedule entry, one report, one doctor check, three doc lines) · **Risk:** low (read only; a few CPU-minutes a night) · **Touches:** research/ (a nightly task), doctor.py, KEEPER.md, MANAGER.md, docs/AI_TEAM.md
+
+**Po ludzku (PL):** **Co jest nie tak:** od kiedy nie ma CI, zepsute testy trafiają na `main` i naprawia je ten agent, który akurat na nie wpadnie, kosztem swojej pracy. **Co proponuję:** VPS co noc uruchamia wszystkie testy na najnowszym kodzie i zapisuje wynik w jednym pliku; Keeper rano go czyta i albo sam naprawia drobny błąd, albo daje zadanie agentowi, którego zmiana go zepsuła. **Co grozi, jeśli nic nie zrobimy:** Inventor i Developer dalej tracą czas na cudze błędy, a błąd może tygodniami psuć wyniki. **Co może pójść źle przy zmianie:** nic groźnego: VPS tylko czyta kod, kilka minut procesora w nocy. **Co zyskujemy:** zawsze zielony `main` i jasne, kto co naprawia.
+
+**Your decision:** PROPOSED
+
 ### I-025 · 2026-10-12 · BIG · PROPOSED
 
 **Problem:** the For you question "keep IC Markets, or move to Pepperstone EU?" rests on published spreads (research/owner/pepperstone-vs-ic-markets.md: averages against minimums, undated pages). The spread logger is built (T-136, `tradelab spreads log`) but has no place to run 24/7: a new Lab service is a change to how the system runs.
@@ -38,11 +52,45 @@ The Manager (TradeLab's AI) writes ideas here for making TradeLab better: automa
 
 **Your decision:** parts 1–4 APPROVED (owner, 2026-10-12: option B, "choose the best for research and the best for results"); part 5 APPROVED (owner, 2026-10-13: "do it as an approved task") → T-144
 
-## Big developments: the Developer's three projects (owner chooses one)
+## Big developments: the Developer's projects, up to three (owner chooses one)
 
-The Developer keeps exactly three really big ideas here: whole new subsystems for the app (DEVELOPER.md, Mode B). **Your decision:** mark the one you want `CHOSEN` (or `REJECTED`); the Developer then splits it into parts in PLAN.md → Directions, builds it part by part, and invents a new third project.
+The Developer keeps up to three really big ideas here, at most one new one a run and never forced: whole new subsystems for the app (DEVELOPER.md, Mode B). **Your decision:** mark the one you want `CHOSEN` (or `REJECTED`); the Developer then splits it into parts in PLAN.md → Directions and builds it part by part.
 
-_(none yet: the Developer's next run with no build work fills them)_
+### D-01 · The Book: strategies judged and sized as one portfolio · PROPOSED
+
+**Problem:** every strategy is proven, switched and sized on its own, but the money comes from the book. Correlation was found by hand: the four gold longs lost together in 2020-22 (job gold-bear-2020-22) and would size as four edges. Our five proven strategies are thin one by one (keltner and tokyo fail or barely pass 3x slippage); nobody measures whether together they make a strong book, or whether a sixth adds anything.
+
+**The subsystem:** a portfolio layer between the backfill and the Trader. Parts, in order: (1) **daily R streams** of every candidate version (the backfill cells already hold each trade: results/data/daily_r.csv); (2) **the map**: correlation and clusters of the streams over 10Y and in the bad years (gold 2020-22, 2022), results/BOOK.md; (3) **the marginal test**: a candidate is worth trading when it raises the book's swing score at equal swing (paired, with its standard error), a gate beside today's per-strategy proof, so a weak-alone but uncorrelated edge gets in and a strong but duplicate one waits; (4) **allocation**: hierarchical risk parity or equal risk contribution inside the owner's caps, replacing the equal-swing weights of control/sizing.yaml (I-024 part 3), a cluster capped like one strategy (the gold-longs idea in For you, made general); (5) **the book's own exam**: its placebo (every member on random entries together), worst drawdown in days, the years the trend fell; (6) a panel card. Code: research/book.py (new), research/sizing.py, analyzer/reports.py, evidence/ (one gate, `decide.book_marginal`); the Trader only through control/sizing.yaml.
+
+**Why it makes money:** thin uncorrelated edges together have a far higher swing score than any alone (an equal-weight book's score grows with the square root of its uncorrelated members), so the same risk earns more, and correlated bets stop doubling drawdowns. It also sharpens the owner's real-money decision: a proven book, not ten separate tickets.
+
+**Effort:** about 5 Developer runs (parts 1-3: 2; part 4: 1; parts 5-6: 2) · **Risk:** medium (allocation changes what the Trader risks, through sizing only; the new gate loosens no existing rule)
+
+**Po ludzku (PL):** **Co jest nie tak:** każdą strategię oceniamy i wymiarujemy osobno, a pieniądze zarabia cały portfel; to, że cztery strategie na złocie to jeden zakład, odkryliśmy ręcznie. **Co proponuję:** warstwę portfela: dzienne wyniki każdej strategii, mapa, które chodzą razem, test „czy ta nowa strategia poprawia cały portfel”, podział ryzyka, w którym grupa podobnych strategii liczy się jak jedna, i egzamin całego portfela. **Co grozi, jeśli nic nie zrobimy:** w złym roku kilka strategii traci naraz, a słabe, ale niezależne strategie odrzucamy, choć poprawiłyby wynik. **Co może pójść źle przy zmianie:** zły podział ryzyka zmieni wielkość pozycji na demo; zmiany idą tylko przez control/sizing.yaml i Twoje limity. **Co zyskujemy:** więcej zysku z tego samego ryzyka i jasna odpowiedź przed prawdziwymi pieniędzmi: ile zarabia cały portfel.
+
+### D-02 · The Event Lab: scheduled market events as a new source of edge · PROPOSED
+
+**Problem:** our edges are price patterns and clock times (opens, fixes, month ends), but the biggest scheduled moves of the year are the central-bank and data releases (FOMC, CPI, NFP, ECB, BoJ), and we can't see them: no strategy can trade the pre-FOMC drift (Lucca & Moench 2015, a published, long-lived effect in US indices), none can stand aside in the news minutes our costs hate (audit A-24), and the Formationer can't study a move around an event. (I-001, a news-calendar service, was put off until after Phase 3 on 2026-10-04; this is a file, not a service.)
+
+**The subsystem:** (1) **the calendar**: config/events/<year>.yaml, every scheduled event from 2016 with its exact time (FOMC, CPI, NFP, PCE, GDP, ECB, BoE, BoJ, US holidays and half days, OPEX, index rebalances), built from the official published schedules (the Fed's, the BLS's, the ECB's: free, no API), checked by a script and topped up yearly; only times, never forecasts or values, so no new price source (the one-data-source rule is about bars: the owner confirms); (2) **the engine**: `event(name)`, `minutes_to(name)`, `minutes_since(name)` in expressions, point in time, the same in the backtest and the Trader (the bundle carries the calendar); (3) **the Formationer**: an event study per event type and symbol (the move before, during, after), each a ledger trial; (4) **a news-avoid filter job** for every family (does standing aside 30 minutes around the big releases raise its score?); (5) **event strategies**: pre-FOMC drift on US500 and NAS100, post-CPI continuation, ECB-day EURUSD, invented by the Inventor from (3).
+
+**Why it makes money:** a published effect with a reason (pre-FOMC: a large share of the US equity premium earned in the 24 hours before the announcement, 1994-2011) and a family of rules few retail platforms code cleanly; and every existing family may earn more by skipping the minutes where spreads explode.
+
+**Effort:** about 4 Developer runs (the calendar and its checker 1, the engine 1, the Formationer and the filter jobs 1, the Trader's bundle 1) · **Risk:** low to medium (a wrong event time is a wrong test: the checker compares each year's dates with the official lists; the Trader part changes the bundle)
+
+**Po ludzku (PL):** **Co jest nie tak:** nasze strategie nie widzą najważniejszych zaplanowanych wydarzeń rynku (decyzje Fed, inflacja, raport z rynku pracy), więc nie mogą ani na nich zarabiać, ani ich unikać. **Co proponuję:** plik z kalendarzem wszystkich takich wydarzeń od 2016 (z oficjalnych harmonogramów, bez płatnych źródeł), funkcję „ile minut do wydarzenia” w strategiach, badanie ruchu cen wokół każdego typu wydarzenia i filtr „przeczekaj wiadomości” dla każdej strategii. **Co grozi, jeśli nic nie zrobimy:** omijają nas znane, opisane w badaniach zyski (np. wzrost indeksów przed decyzją Fed), a nasze strategie dalej wchodzą w rynek w minutach najdroższych spreadów. **Co może pójść źle przy zmianie:** błędna godzina wydarzenia da błędny test; chroni to skrypt porównujący daty z oficjalnymi listami. **Co zyskujemy:** nowe źródło przewagi i tańsze transakcje istniejących strategii.
+
+### D-03 · The Execution Lab: pay less to trade the same signals · PROPOSED
+
+**Problem:** our proven edges are thin against costs: index_orb breaks even at 2-3 points of slippage (A-25), keltner_breakout fails 3x slippage on 10Y, tokyo_fix_gotobi keeps +0.026R at 3x. Each enters with a market or stop order at the most crowded moment, and the backtester models one cost per symbol and hour, never a smarter order. A tenth of an R saved on every trade is worth more than most filters we test.
+
+**The subsystem:** (1) **the measured cost model**: the demo's real fills (the journal's spread and slippage by order type, minute and symbol) and the spread logger (T-137) fitted into config/costs.yaml's hours, refreshed monthly, with their intervals: the backtester's costs stop being a guess; (2) **passive orders in the backtester**: a limit entry at the signal price ± k ticks, waiting n bars, filled only when the price trades through it (a touch is no fill), the missed trades counted; (3) **execution as a variant**: each proven version tested with market / limit-and-wait / limit-then-market, a research job kind `job: execution`, whose winner must keep the edge (the missed trades are often the best ones: the job measures that); (4) **the Trader**: the same order reading (strategy/orders.py already shares stop and limit entries with the backtester), a limit-then-market fallback with its timeout; (5) results/EXECUTION.md: what each family pays now and what it would pay.
+
+**Why it makes money:** costs are the one part of every trade we control. Half a point saved at NAS100's open doubles index_orb's margin over its break-even; keltner's H1 tracks may pass the stress test; edges refused as "too thin after costs" (many in failed.md) get a second look.
+
+**Effort:** about 5 Developer runs (part 1: 1; parts 2-3: 2; part 4: 1, the owner's approval: it changes how orders reach the broker; part 5: 1) · **Risk:** medium-high in part 4 (orders at the broker: never self-approved), low in parts 1-3 (research only)
+
+**Po ludzku (PL):** **Co jest nie tak:** nasze sprawdzone strategie zarabiają mało na transakcję, a koszty (spread, poślizg) zjadają dużą część zysku, bo wchodzimy zleceniem rynkowym w najbardziej zatłoczonych minutach. **Co proponuję:** zmierzyć prawdziwe koszty z konta demo, nauczyć backtester zleceń z limitem ceny (realistycznie: dotknięcie ceny to jeszcze nie wypełnienie), sprawdzić dla każdej strategii, który sposób wejścia zarabia najwięcej, a potem, za Twoją zgodą, nauczyć tego Tradera. **Co grozi, jeśli nic nie zrobimy:** cienkie strategie przy wyższych kosztach na prawdziwym koncie przestaną zarabiać. **Co może pójść źle przy zmianie:** zlecenia z limitem czasem się nie wypełnią i ominą najlepsze transakcje; test mierzy to, zanim cokolwiek trafi do Tradera. **Co zyskujemy:** ten sam sygnał, niższy koszt, więcej strategii powyżej progu opłacalności.
 
 ## Ideas for later
 

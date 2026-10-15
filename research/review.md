@@ -1,7 +1,7 @@
 ---
-at: 2026-10-15 12:50 UTC
-lab: queue empty before this run; the analyzer's memory cap is the owner's (For you)
-by: Inventor (Opus 5.5)
+at: 2026-10-15 12:40 UTC
+lab: research queue empty; the analyzer's memory cap is the owner's (For you)
+by: Developer (Opus 5.5)
 ---
-# The trend winners earn three times more when they enter in a calm market; the gold longs are one bet
-The regime job split supertrend's trades: **flips while volatility is calm earn +0.20R a trade over 10Y, the rest +0.07R** (ger40's close trend shows the same), so **supertrend v11 trades only calm flips**, and from now on **the Lab splits every family's best candidate by regime by itself** (auto-regime jobs). The bear-years test answered direction 9's question: **every long-only gold rule lost together in gold's 2020-22 fall** (only the two-sided supertrend held), so they are one bet: a gate job is running and a one-budget idea is in For you. New this run: **pension_rebalance_month_end** (index funds rebalancing against the month's move), tokyo_fix_gotobi v2 and v3 (the weekend gotobi its own rule promised, the 30th), two formations (indices fade daily breaks; silver follows gold's break, the first rule on another symbol's bars) and six jobs; keltner_d1_trend is promising (3Y/5Y intervals above 0, timing placebo passed) and goes to 15 more markets. Dead: golden_master v9 (the Supertrend exit) and keltner_first_pullback.
+# Where our good strategies come from, and three big developments for the owner to choose
+**`tradelab research sources`** now answers which idea sources pay: of 188 families, **9 of the 11 whose 10Y interval is above 0 are the free agents' harvests**, and none of the Inventor's 12 own families yet (the Inventor and the Manager have a handoff each in PLAN.md). New task **T-155**: match each demo trade to its backtest twin, so we know the Trader trades what the Lab proved before real money. **I-026** (an AI-team change, the owner's decision): the Lab runs the full test suite nightly and the Keeper owns red tests. **Three big developments wait for the owner's `CHOSEN`** in IDEAS.md: **D-01 the Book** (strategies judged and sized as one portfolio), **D-02 the Event Lab** (a calendar of scheduled market events as a new source of edge), **D-03 the Execution Lab** (smarter orders, lower costs).
