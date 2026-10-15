@@ -1,4 +1,4 @@
-# FAMILY ger40_h1_dual_ma_long_trend | GENERAL | versions 6/10
+# FAMILY ger40_h1_dual_ma_long_trend | GENERAL | versions 1/10
 [GENERAL] Works on: GER40 H1. Long only. v1 (long at the 17:00 Berlin H1 close above SMA 185 and SMA 16, a 67-point stop and 185-point target, held up to a day) and one change: the target 260 points instead of 185.
 
 ## LINEAGE (live)

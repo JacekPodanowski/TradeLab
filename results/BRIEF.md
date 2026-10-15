@@ -1,11 +1,11 @@
-# BRIEF 2026-10-15T19:45Z | window 15:45→19:45 | DEMO
+# BRIEF 2026-10-15T22:15Z | window 18:15→22:15 | DEMO
 STATUS  warn | eq 998,671 (+0.01% 4h, -1,329 since start; base 1,000,000 demo) | open 3 pos, risk 0.03% (302) | kill-DD 0.1/20%
 NEEDS_ACTION no
-Δ4h     trades 1 | R -0.05 | P/L -5 | W/L 0/1 | cost 0.01R/tr
+Δ4h     trades 0 | R 0.00 | P/L +0 | W/L 0/0 | cost -
 BEST    -
-WORST   supertrend_ema200_trend@v8 BTCUSD@H1 -0.1
+WORST   -
 NEAR    -
-TF      best H1 -0.1 | worst H1 -0.1
+TF      -
 FLAGS   new - | open W-SLIP:NAS100, W-LOWN:index_orb@v1, W-LOWN:intraday_momentum@v1, W-LOWN:london_breakout@v1, W-LOWN:london_breakout_au@v1, W-LOWN:pdh_pdl_sweep@v1
 EVOLVER new - | promote - | retire - | refused 0 | idle
 JOBS    done - | waiting 0 | running - | backfill cells done 0 | sweep variants tried 191
