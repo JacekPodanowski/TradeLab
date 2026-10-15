@@ -30,6 +30,7 @@ The date of the owner's last audit: when the owner reads the brief and clears th
 
 Owner-driven sessions that changed the repo (CLAUDE.md, Rules of work 14): the date, the model, the summary.
 
+- 2026-10-15 · Session (Haiku 5.5): the Manager does at least one Sonnet TODO.md task in every run, more only when they are easy (MANAGER.md Task 6; CLAUDE.md, docs/AI_TEAM.md).
 - 2026-10-15 · Session (Opus 5.5): the Developer improves the AI team every run, both modes; at least one AI-team improvement always waits for the owner or is queued in TODO.md (DEVELOPER.md section 3).
 - 2026-10-15 · Session (Opus 5.5): the Developer keeps up to three big developments, at most one new a run, never forced (owner).
 - 2026-10-15 · Session (Opus 5.5): the Developer works in two modes (DEVELOPER.md): with work it builds; with none it invents new tools and keeps three big developments (new subsystems) in IDEAS.md → Big developments for the owner to choose.

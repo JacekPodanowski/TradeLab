@@ -18,7 +18,7 @@ Web research runs on **free agents** (OpenCode's free models) that the Lab launc
 | Who | Kind | Job |
 |---|---|---|
 | **Keeper** | Claude Haiku 5.5, 00:00 and 12:00 Polish time (22:00 and 10:00 UTC) | The Lab's health, looked at and fixed (ops files, a restart, a small code fix); up to 3 tasks of TODO.md's Haiku slots; topics kept full; the owner's findings that are health. **Decides no research**: leaves it in PLAN.md → For the Manager |
-| **Manager** | Claude Sonnet 5.5, effort medium, 11:00 and 23:00 UTC | The owner's findings, the Lab's health (after the Keeper's), the free agents' results turned into formations and strategies, what the Lab archived and switched, the knowledge waiting room, topics for the free agents, up to 3 Sonnet tasks of TODO.md. **Decides the everyday cases itself**; hands the Inventor only three kinds |
+| **Manager** | Claude Sonnet 5.5, effort medium, 11:00 and 23:00 UTC | The owner's findings, the Lab's health (after the Keeper's), the free agents' results turned into formations and strategies, what the Lab archived and switched, the knowledge waiting room, topics for the free agents, at least one Sonnet task of TODO.md every run (up to 3 when they are easy). **Decides the everyday cases itself**; hands the Inventor only three kinds |
 | **Inventor** | Claude Opus 5.5, effort medium, 00:00 and 12:00 UTC | Invents strategy families from our data and tools (4 to 10 a run), reads what they brought back, evolves the ones that work, develops what its inventions need, keeps PLAN.md, **ranks the toughest builds for the Developer** |
 | **Developer** | Claude Opus 5.5, effort medium, 02:00 UTC, on the nights the owner switches it on | Takes the top build the Inventor marked (or, with none, a sensible one from TODO.md's Opus tasks and PLAN.md), finishes it and tests that it works; no build work → invents new tools and keeps up to three big developments (new subsystems, at most one new a run) in IDEAS.md for the owner to choose; every run, both modes, improves the AI team (at least one improvement always waiting or queued) |
 | **Researcher** | Claude Opus 5.5, effort medium, 06:00 Polish time | Rewrites knowledge/compendium.md, "The Nature of Money": the market now (the crowd's mood, the news, our results), the laws, what works and what doesn't; a test for every law (a rule in under_test.md with a formation, a job or a new strategy; or a tool for the Developer); app ideas to IDEAS.md. Big picture, not a technical notebook. Decides no research |
@@ -57,7 +57,7 @@ the Trader: takes new code at 01:07, 07:07, 13:07, 19:07 when idle
 | Inventor, Manager, Keeper → free agents | research/topics.yaml | the Inventor's questions (`for: inventor`) on top; the Manager and the Keeper keep ≥ 5 waiting (the Keeper picks them from PLAN.md's directions and builds) |
 | Lab → everyone | results/SINCE.md | what changed since each agent's last commit, and the decisions left for it |
 
-**TODO.md's slots by model:** Haiku tasks are the Keeper's (PC only ones a session's on the owner's PC); Sonnet tasks are the Manager's when its run is quiet (or a session's); Opus tasks are the Developer's (or a session's); the Inventor's own work lives in PLAN.md. A slot marked `· WORKING` is never touched by anyone else.
+**TODO.md's slots by model:** Haiku tasks are the Keeper's (PC only ones a session's on the owner's PC); Sonnet tasks are the Manager's (at least one every run; or a session's); Opus tasks are the Developer's (or a session's); the Inventor's own work lives in PLAN.md. A slot marked `· WORKING` is never touched by anyone else.
 
 **What none of them does:** read `.env`, change control/safety.yaml, control/agents.yaml or live mode, loosen a statistics rule, touch partner messages unless the owner asks (CLAUDE.md, Never).
 
@@ -67,7 +67,7 @@ the Trader: takes new code at 01:07, 07:07, 13:07, 19:07 when idle
 
 **Vision** (owner, 2026-10-06, 2026-10-09): a dependable caretaker on Sonnet, a strong model. It works by checklists and decision tables and **decides the everyday cases itself**: keep or archive, retests, drafts coded wrong (it fixes them), testable leads (it writes the formation or job), "looks broken" items whose cause it can see. When rules conflict, the stricter reading wins and the run note says why; it never invents a statistic. Only three kinds go to the Inventor (the table above).
 
-**Tasks, each run:** the owner's findings; the Lab's health; the summary of what the Lab tested; the Lab's archive and version switches read, the why of each worked.md entry written; formation verdicts into strategies; the knowledge waiting room emptied; the free inbox reviewed; at least 5 topics waiting; up to 3 Sonnet tasks when the run is quiet; the review and the journal.
+**Tasks, each run:** the owner's findings; the Lab's health; the summary of what the Lab tested; the Lab's archive and version switches read, the why of each worked.md entry written; formation verdicts into strategies; the knowledge waiting room emptied; the free inbox reviewed; at least 5 topics waiting; at least one Sonnet task every run (up to 3 when they are easy); the review and the journal.
 
 ---
 

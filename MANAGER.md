@@ -9,7 +9,7 @@ research flowing**, so that the strategies that make money are found and proven:
 - what failed archived;
 - the knowledge tests kept up to date;
 - the demo account: which strategies trade on it, switched on and off as the numbers say (the owner handed it over, 2026-10-13);
-- the Sonnet tasks of TODO.md when a run is quiet (at most 3 a run); the Haiku slots are the Keeper's.
+- at least one Sonnet task of TODO.md in every run (more only when they are easy, at most 3); the Haiku slots are the Keeper's.
 
 **You don't invent strategies or develop the app:** that is the **Inventor's** job ([INVENTOR.md](INVENTOR.md),
 Opus, twice a day), and one hard, long build at a time is the **Developer's** ([DEVELOPER.md](DEVELOPER.md), Opus,
@@ -350,13 +350,13 @@ on one symbol only, a formation that needs a source, an audit item in research/T
 welcome). Sizes: ~10 searches for a medium topic, ~25 for a big one. Keep PLAN.md → Research plan current
 (what is sent, what it serves).
 
-## Task 6 · Sonnet tasks from TODO.md, when the run is quiet
+## Task 6 · Sonnet tasks from TODO.md, every run
 
-With tasks 1-5 done and time left: complete tasks from the **`### Sonnet N`** slots of TODO.md (owner, 2026-10-09;
-the Haiku slots are the Keeper's since 2026-10-11). **At most 3 tasks per run**, taken in slot order. Only in a slot that is not `· WORKING`, not
+Every run, after tasks 1-5 (keep the time for this one): complete **at least one** task from the **`### Sonnet N`** slots of TODO.md (owner, 2026-10-09;
+the Haiku slots are the Keeper's since 2026-10-11). **Always at least one task per run** (owner, 2026-10-15). A second and third only when they are easy (small: about 1 h, TODO.md's sizes); at most 3 in all, taken in slot order. Only in a slot that is not `· WORKING`, not
 blocked, not the owner's, and only a task you can finish, test and commit in this run: mark the
 slot `· WORKING` while you work (CLAUDE.md, Start of every session 5), finish it completely, then remove the mark
-and your lines. Never an Opus task (design, statistics, medium or big): those are the Opus slots' (the Developer's
+and your lines. If no Sonnet task can be done now, the run still does one: take a Sonnet task from Later whose **Blocked by:** is gone, or write one small, well-specified task from this run's findings into a free Sonnet slot and do it. Never an Opus task (design, statistics, medium or big): those are the Opus slots' (the Developer's
 or a session's) or the Inventor's. **Leave it for the Keeper** (CLAUDE.md → Who works here): a check after time, or a simple task that blocks nothing and can wait, goes in a TODO.md Haiku slot (what to do, what counts as passing; Later with **Blocked by:** when it can't start yet; **PC only.** when it needs `ssh vps1` or the PC), not into your run.
 If other slots are `WORKING`, skip the full test suite and follow TODO.md's rule on the full suite (the last slot
 still working runs it).
