@@ -88,6 +88,7 @@ the entry when it switches versions; the Inventor reads this section before it e
 **Evidence:** our backfill, placebo and stress tests (below).
 **Use:** the fifth proven strategy (Manager, 2026-10-15); on the demo. Thin: 10Y +0.078R a trade, 3x slippage 10Y +0.026 ±0.023 (the edge is the first minutes of a 25-minute hold, so slippage eats it fast). The timing placebo is empty by design (the calendar filters are the timing).
 **Tested by:** strategy tokyo_fix_gotobi (results/BACKFILL.md; results/jobs/auto-placebo-tokyo_fix_gotobi-v1.md, auto-stress-…).
+**Result (strategy tokyo_fix_gotobi, 2026-10-13):** v1 1Y +0.259 ±0.090R/tr, 162 trades; 3Y +0.179 ±0.051R/tr, 492 trades; 5Y +0.166 ±0.036R/tr, 813 trades; 10Y +0.078 ±0.023R/tr, 1629 trades → results/BACKFILL.md
 **Result (strategy tokyo_fix_gotobi v1, 2026-10-15, Manager):** 3Y +0.26 ±0.09R/tr on 162 trades; 5Y +0.17 ±0.04 on 813; 10Y +0.08 ±0.02 on 1,629 (every 90% interval above 0 after costs). Direction placebo p 0.001 (5Y, 10Y); flipped -0.29R/tr on 10Y; 3x slippage 5Y +0.112, 10Y +0.026: proven under knowledge/README.md.
 
 ### K-trends-008 · A short-term trend signal gets better when the next timeframe up agrees

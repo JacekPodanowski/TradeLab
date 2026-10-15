@@ -1,4 +1,4 @@
-# Strategies against their yardsticks (2026-10-14 23:27 UTC)
+# Strategies against their yardsticks (2026-10-15 11:28 UTC)
 
 PLAN.md direction 9 part 2 (src/tradelab/research/compare.py): each trading version and each candidate against what it must beat. A **long-only** version (`drift`) against holding its symbol (results/BASELINES.md); **every** version against its random entries (the timing placebo: the same filters, stop and exits, entering at any moment). Scores are swing scores (total ÷ (daily sd × √days)): at equal swing a higher score earns more, so a strategy's R and a symbol's points compare. A verdict needs ≥ 100 trades in each period; the periods end where the 6-month holdout begins.
 
@@ -8,6 +8,7 @@ PLAN.md direction 9 part 2 (src/tradelab/research/compare.py): each trading vers
 |---|---|---|---|---|---|
 | index_orb@v2 | trading | yes | – | +0.154 vs -0.006, p 0.001 · +0.155 vs -0.077, p 0.001 | beats random entries |
 | ger40_h1_dual_ma_long_trend@v6 | drift | yes | beats holding: 1 (tracks) | +0.192 vs +0.037, p 0.003 · +0.126 vs +0.012, p 0.002 | beats random entries |
+| tokyo_fix_gotobi@v1 | trading | yes | – | +0.166 vs +0.166, p 1.000 · +0.078 vs +0.078, p 1.000 | no better than random entries: the filters' drift |
 | bb_rsi_mean_reversion_h4@v1 | trading |  | – | +0.032 vs -0.022, p 0.033 · +0.003 vs -0.026, p 0.102 | mixed |
 | bb_rsi_mean_reversion_h4@v2 | trading |  | – | +0.038 vs -0.022, p 0.018 · +0.013 vs -0.025, p 0.038 | beats random entries |
 | ger40_four_ema_long@v1 | drift |  | beats holding: 2 (tracks) | +0.000 vs +0.000, p 0.025 · +0.000 vs +0.000, p 0.064 | mixed |
@@ -22,7 +23,6 @@ PLAN.md direction 9 part 2 (src/tradelab/research/compare.py): each trading vers
 | keltner_breakout@v2 | drift |  | beats holding: 1, mixed: 1, holding is better: 1 (tracks) | +0.033 vs -0.014, p 0.036 · +0.022 vs -0.034, p 0.002 | beats random entries |
 | keltner_breakout@v3 | drift |  | beats holding: 1, mixed: 3 (tracks) | +0.072 vs -0.020, p 0.001 · +0.049 vs -0.050, p 0.001 | beats random entries |
 | keltner_breakout@v4 | drift |  | beats holding: 1, mixed: 3 (tracks) | +0.074 vs -0.018, p 0.001 · +0.053 vs -0.048, p 0.001 | beats random entries |
-| tokyo_fix_gotobi@v1 | trading |  | – | +0.166 vs +0.166, p 1.000 · +0.078 vs +0.078, p 1.000 | no better than random entries: the filters' drift |
 | volatility_regime_momentum@v1 | drift |  | under 100 trades | +0.043 vs +0.023, p 0.166 · +0.006 vs +0.002, p 0.415 | no better than random entries: the filters' drift |
 | vwap_trend_pullback@v1 | trading |  | – | +0.194 vs -0.045, p 0.001 · +0.072 vs -0.180, p 0.001 | beats random entries |
 | xauusd_d1_regime_pullback@v1 | drift |  | mixed: 1 (tracks) | +0.041 vs +0.028, p 0.213 · +0.007 vs +0.009, p 0.600 | no better than random entries: the filters' drift |
