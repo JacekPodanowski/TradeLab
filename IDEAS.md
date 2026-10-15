@@ -38,20 +38,6 @@ The Manager (TradeLab's AI) writes ideas here for making TradeLab better: automa
 
 **Your decision:** parts 1–4 APPROVED (owner, 2026-10-12: option B, "choose the best for research and the best for results"); part 5 APPROVED (owner, 2026-10-13: "do it as an approved task") → T-144
 
-### I-023 · 2026-10-11 · BIG · DONE (APPROVED 2026-10-12, built as T-128)
-
-**Problem:** "Proven" (knowledge/README.md) asks only for an interval above 0. A long-only version in a decade of rising prices passes that by riding the drift: the timing placebo (job timing-placebo-winners, 2026-10-11) shows xauusd_h4_donchian@v1 and xauusd_h4_breakout_ema@v1 earn no more over 10Y than entering long at **any** moment their EMA 200 filter allows (p 0.14 and 0.29), yet they count as 2 of the 4 proven.
-
-**Proposal:** a one-sided version (long only or short only) counts as proven only when it also beats the timing placebo (p ≤ 0.05) on 5Y and 10Y; two-sided versions keep today's rule. The score in PLAN.md would drop from 4 to 2 by the letter (index_orb and supertrend pass every placebo); the gold breakouts become "candidates: the drift". A statistics rule, so yours to decide.
-
-**Benefit:** the 10 proven strategies before real money are 10 edges, not 10 bets on gold or bitcoin going up; a drift strategy is still allowed, sized and judged as one.
-
-**Effort:** S (one line in knowledge/README.md and INVENTOR.md; the placebo job exists) · **Risk:** low · **Touches:** knowledge/README.md, the Proven count
-
-**Po ludzku (PL):** **Co jest nie tak:** dwie z czterech "udowodnionych" strategii na złocie zarabiają głównie dlatego, że złoto przez 10 lat rosło; test pokazał, że kupowanie w dowolnym momencie (z tym samym filtrem trendu) daje prawie to samo. **Co proponuję:** strategia grająca tylko w jedną stronę liczy się jako udowodniona dopiero, gdy wybiera momenty lepiej niż losowe wejścia. **Co grozi, jeśli nic nie zrobimy:** licznik 10 strategii będzie zawyżony, a przy odwróceniu trendu złota obie stracą naraz. **Co może pójść źle przy zmianie:** licznik spadnie z 4 do 2, cel odsunie się w czasie. **Co zyskujemy:** prawdziwe przewagi zamiast jednego zakładu na wzrost złota.
-
-**Your decision:** APPROVED (owner, 2026-10-12). Built by T-128 (TODO.md). The owner also asked for a separate long-term research section (PLAN.md direction 9), so a drift strategy is judged on its own terms there, not dropped.
-
 ## Ideas for later
 
 Not proposals yet: moved from TODO.md on 2026-09-30. When one becomes worth building, write it up under **Open** as `PROPOSED`.
@@ -69,6 +55,7 @@ Not proposals yet: moved from TODO.md on 2026-09-30. When one becomes worth buil
 2026-10-04 · I-001 · BIG · REJECTED · separate news-calendar service (you: "later, after Phase 3")
 -->
 
+2026-10-12 · I-023 · BIG · APPROVED (owner, 2026-10-12) → DONE (T-128) · a one-sided version (long or short only) counts as proven only if it also beats the timing placebo (p ≤ 0.05) on 5Y and 10Y; two-sided versions keep today's rule; the gold breakouts became "candidates: the drift" (knowledge/README.md, INVENTOR.md)
 2026-10-10 · I-022 · BIG · APPROVED (owner, 2026-10-10) → DONE: phase 1 (T-87), 2 the PC helper (T-88), 3 the PC's panel (T-89), 4 ops files (T-90); switched on by the owner (TODO.md → For you) · TradeLab 24/7 on a VPS shared with a web-hosting project (3 of 4 cores at most, giving way to it; RAM and disk caps in .env; the Trader and the WebHarvester VPS only, the Trader's failover manual only); the PC Lab becomes a helper that leases the VPS coordinator's tasks over Tailscale (back-off while the owner uses the PC, a Full power button, time estimates per machine); one panel on the PC reading the VPS, the VPS page replaced by the separate VPS Manager app (owner, 2026-10-10); managed only from the cloud (control/ops/, no local agent) · docs/VPS.md
 2026-10-09 · I-019 · BIG · APPROVED → DONE (T-79, 2026-10-10: `job: metalabel`) · a second, shallow model learns which of a strategy's trades to skip (meta-labelling; purged CPCV folds; a filter job first)
 2026-10-09 · I-020 · BIG · APPROVED → DONE (T-82, 2026-10-11: the climb's noise test, decide.climb_noise) · the search run on 100 shuffled price paths (A-27 part 3), after the climb (T-69) and a cost estimate; the 0.02 threshold stays the owner's. **The estimate** (measured 2026-10-11): a climb backtest on train ≈ 9 CPU-s on the VPS, the shuffled path adds 0-2 s; a null chain that finds nothing ≈ 10-50 backtests, so 100 paths ≈ 10 CPU-h ≈ 3 h on the VPS's 4 cores (≈ 10 h if the nulls climb as long as a real chain), and a failing test stops after a few paths; the task's 0.5 h a chain was ~10 times too high, so the full design runs: 100 paths, train only, every family, run before a pick is written
