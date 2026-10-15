@@ -1,0 +1,103 @@
+# Evolution e2 of ichimoku_dax_kumo@v1 (C-0288): for reading only, never loaded, backfilled or traded.
+# The chain's version, if any, is in strategies/ichimoku_dax_kumo/; results/EVOLUTIONS.md.
+tsf: '1.2'
+meta:
+  id: ichimoku_dax_kumo
+  version: 1e2
+  name: Ichimoku Kumo breakout with multi-confirmation (DAX)
+  author: webharvester
+  created: 2026-10-15
+  scope: {type: general}
+  description: '[GENERAL] Works on: GER40. Long when close crosses above the whole 26-bar-delayed Kumo cloud while
+    the Tenkan is above the Kijun, the cloud colour is bullish (unshifted Senkou A above Senkou B), the Chikou span
+    is positive (close above the close 26 bars ago) and the cloud is at least min_cloud_atr thick. Short is the
+    mirror. Stop = 2.5 ATR (catastrophe stop); exit on the opposite TK cross or a close back through the cloud.
+    Source: warchhold.com, trial dossier 2026-10-02 (5m/15m DAX, no edge proven), https://warchhold.com/algostrategien/research/build/2026-10-02_dax_ichimoku_kumo_trend.
+
+    '
+  tags: [trend, breakout, ichimoku]
+  lineage:
+    parent: ichimoku_dax_kumo@v1
+    origin: evolver
+    created: 2026-10-15T07:03Z
+    changes:
+    - path: evolution.optional_filters.inv_trend_d1_max
+      from: 'off'
+      to: 'on'
+      invented: {feature: trend_d1, op: <=, cut: 2.481, side: null}
+    - path: evolution.optional_filters.inv_weekday_short_min
+      from: 'off'
+      to: 'on'
+      invented: {feature: weekday, op: '>=', cut: 3.0, side: short}
+    evidence:
+      chain: C-0288
+      evolution: 2
+      why: 'the climb (T-69): each step better than the one before on train (decide.climb_better: by the swing score
+        since T-120), the pick at least the base''s score with a total above 0 on check (decide.climb_check)'
+      steps: ['+inv_trend_d1_max [invented: trend_d1 <= 2.481]', '+inv_weekday_short_min [invented: weekday >= 3
+          (short)]']
+      window:
+        train: ['2016-04-01', '2023-04-01']
+        check: ['2023-04-01', '2026-04-01']
+      train:
+        base: {n: 346, total_r: -22.41, r_per_trade: -0.065, score: -0.995}
+        new: {n: 142, total_r: 30.84, r_per_trade: 0.217, score: 2.105}
+      check: {base: null, new: null}
+      invented: ['+inv_trend_d1_max [invented: trend_d1 <= 2.481]', '+inv_weekday_short_min [invented: weekday >=
+          3 (short)]']
+  source: ichimoku-and-cloud-rules-gold-indices-with-costs#3
+market:
+  symbols: [GER40]
+  timeframes: [H1, H4]
+  context_timeframes: [D1]
+session:
+  timezone: Europe/Berlin
+  days: [mon, tue, wed, thu, fri]
+  entry_windows:
+  - ['09:00', '17:30']
+  flatten: {before_weekend: true}
+  max_hold: 72h
+params: {tenkan: 9, kijun: 26, spanb: 52, disp: 26, chikou: 26, sl_atr: 2.5, min_cloud_atr: 0.5}
+indicators:
+  ten: {fn: donchian, length: $tenkan}
+  kij: {fn: donchian, length: $kijun}
+  span: {fn: donchian, length: $spanb}
+  atr: {fn: atr, length: 14}
+  inv_ema20_d1: {fn: ema, source: close, length: 20, tf: D1}
+  inv_atr14: {fn: atr, length: 14}
+open:
+  long:
+    trigger: cross_above(close, max(span.mid[$disp], (ten.mid[$disp] + kij.mid[$disp]) / 2)) and ten.mid > kij.mid
+      and (ten.mid + kij.mid) / 2 > span.mid and close > close[$chikou] and abs(span.mid[$disp] - (ten.mid[$disp]
+      + kij.mid[$disp]) / 2) >= $min_cloud_atr * atr
+    order: {type: market}
+  short:
+    trigger: cross_below(close, min(span.mid[$disp], (ten.mid[$disp] + kij.mid[$disp]) / 2)) and ten.mid < kij.mid
+      and (ten.mid + kij.mid) / 2 < span.mid and close < close[$chikou] and abs(span.mid[$disp] - (ten.mid[$disp]
+      + kij.mid[$disp]) / 2) >= $min_cloud_atr * atr
+    order: {type: market}
+  max_per_day: 3
+  one_position: true
+close:
+  stop_loss: {atr: $sl_atr}
+  exit_when: cross_above(ten.mid, kij.mid) or cross_below(ten.mid, kij.mid)
+evolution:
+  tune:
+    sl_atr: {role: stop, min: 2.0, max: 3.0, step: 0.5}
+    min_cloud_atr: {role: filter, min: 0.0, max: 1.0, step: 0.25}
+    kijun:
+      role: entry
+      choices: [26, 52]
+    chikou:
+      role: filter
+      choices: [26, 52]
+  constraints: []
+  optional_filters:
+  - {name: inv_trend_d1_max, when: ((close - inv_ema20_d1) / inv_atr14) <= 2.481}
+  - {name: inv_weekday_short_min, when: day_of_week() >= 3, side: short}
+risk: {size: default}
+filters:
+  both:
+  - {name: inv_trend_d1_max, when: ((close - inv_ema20_d1) / inv_atr14) <= 2.481}
+  short:
+  - {name: inv_weekday_short_min, when: day_of_week() >= 3}

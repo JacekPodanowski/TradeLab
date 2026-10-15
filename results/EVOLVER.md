@@ -3,7 +3,7 @@
 Written by the research worker after each evolver step (T-43), from data/evolver/ (docs/EVOLUTION.md). The chains themselves, round by round: results/EVOLUTIONS.md.
 
 - **waits:** no
-- **climbing:** C-0286 keltner_first_pullback@v1, stage variants, e0, round 2, since 2026-10-15T06:56, 232 backtests (8 from backfill cells), 48 queued
+- **climbing:** nothing
 
 ## Last search per family
 
@@ -41,17 +41,18 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 | golden_cross_h1_gold | golden_cross_h1_gold@v1 · costs_v3 · climb4 | 2026-10-15T04:45 | nothing | 0.02 | 51 | 0 | no evolution: no step better on train, at full and half steps |
 | golden_master | golden_master@v8 · costs_v3 · climb4 | 2026-10-14T13:46 | too_few | 0.00 | 159 | 0 | too few trades to check (each evolution under 100 on check) |
 | h_turnaround_tuesday | h_turnaround_tuesday@v1 · costs_v3 · climb4 | 2026-10-14T14:01 | nothing | 0.00 | 64 | 0 | no evolution: no step better on train, at full and half steps |
-| ichimoku_dax_kumo | ichimoku_dax_kumo@v1 · costs_v3 · climb2 | 2026-10-13T00:35 | nothing | 0.02 | 95 | 2 | no evolution: no step better on train, at full and half steps |
+| ichimoku_dax_kumo | ichimoku_dax_kumo@v1 · costs_v3 · climb4 | 2026-10-15T07:04 | too_few | 0.05 | 297 | 2 | too few trades to check (each evolution under 100 on check) |
 | ichimoku_gold_breakout | ichimoku_gold_breakout@v1 · costs_v3 · climb4 | 2026-10-14T13:50 | too_few | 0.06 | 199 | 1 | too few trades to check (each evolution under 100 on check) |
 | ichimoku_intraday | ichimoku_intraday@v1 · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 · tune2 | 2026-10-09T14:48 | refused | 0.02 | 58 | 7 | no finding: best -XAUUSD@M15: d +0.03R < 0.10 p=0.00568 (10 tried in the family) |
 | ichimoku_silver_h1 | ichimoku_silver_h1@v1 · costs_v3 · climb4 | 2026-10-14T14:00 | refused | 0.00 | 1 | 0 | the base on train: 93 trades < 100 |
 | index_orb | index_orb@v2 · costs_v3 · climb4 | 2026-10-14T13:46 | nothing | 0.01 | 49 | 0 | no evolution: no step better on train, at full and half steps |
 | index_sma200_timing | index_sma200_timing@v1 · costs_v3 · climb4 | 2026-10-15T04:40 | too_few | 0.05 | 172 | 0 | too few trades to check (each evolution under 100 on check) |
 | index_tom_quarter_end | index_tom_quarter_end@v1 · costs_v3 · climb4 | 2026-10-15T04:37 | refused | 0.00 | 3 | 0 | the base on train: 99 trades < 100 |
-| index_trend_hold | index_trend_hold@v1 · costs_v3 · climb2 | 2026-10-12T03:05 | nothing | 0.04 | 101 | 1 | no evolution: no step better on train, at full and half steps |
+| index_trend_hold | index_trend_hold@v1 · costs_v3 · climb4 | 2026-10-15T07:01 | nothing | 0.01 | 121 | 0 | no evolution: no step better on train, at full and half steps |
 | intraday_momentum | intraday_momentum@v1 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T14:05 | refused | 0.13 | 40 | 0 | no finding: best entry_time 15:30→15:00: p 0.0231 > level 0.000113 (LORD++ test 18, 0 earlier discoveries) (18 tried in the family) |
 | keltner_breakout | keltner_breakout@v6 · costs_v3 · climb4 | 2026-10-15T03:35 | nothing | 0.02 | 317 | 0 | no evolution: no step better on train, at full and half steps |
 | keltner_d1_trend | keltner_d1_trend@v1 · costs_v3 · climb4 | 2026-10-15T04:01 | noise | 0.43 | 1916 | 6 | the climb finds as much on shuffled prices: gain +0.417R a trade; 2 of 4 shuffled paths at least as good (best +1.578), p ≥ 0.030 > 0.02 |
+| keltner_first_pullback | keltner_first_pullback@v1 · costs_v3 · climb4 | 2026-10-15T07:00 | nothing | 0.07 | 280 | 8 | no evolution: no step better on train, at full and half steps |
 | london_breakout | london_breakout@v1 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T14:21 | refused | 0.25 | 84 | 0 | no finding: best +trend_h1_l: d +0.03R < 0.10 p=0.0758 (36 tried in the family) |
 | london_breakout>EURUSD | london_breakout@v1>EURUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T17:58 | refused | 0.11 | 28 | 0 | no finding: best +trend_h1_l: d +0.04R < 0.10 p=0.17 (54 tried in the family) |
 | london_breakout>GBPUSD | london_breakout@v1>GBPUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T17:51 | refused | 0.10 | 28 | 0 | no finding: best +trend_h1_l: d +0.07R < 0.10 p=0.0471 (45 tried in the family) |
@@ -113,11 +114,6 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 
 ## Last 30 events
 
-- 2026-10-15T04:51 REFUSED opening_range_breakout variant=opening_range_breakout@v1 search=C-0271: no evolution: no step better on train, at full and half steps
-- 2026-10-15T04:51 SEARCH nas100_monday_ny_long variant=nas100_monday_ny_long@v1 search=C-0272: climb (3Y +89.6R on 310, 5Y +134.2R on 514): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
-- 2026-10-15T04:53 REFUSED nas100_monday_ny_long variant=nas100_monday_ny_long@v1 search=C-0272: no evolution: no step better on train, at full and half steps
-- 2026-10-15T04:53 SEARCH orb_dynamic_range variant=orb_dynamic_range@v1 search=C-0273: climb (3Y +60.0R on 1525, 5Y +122.8R on 2543): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
-- 2026-10-15T05:00 REFUSED orb_dynamic_range variant=orb_dynamic_range@v1 search=C-0273: no evolution: no step better on train, at full and half steps
 - 2026-10-15T05:00 SEARCH nas100_orb30_break variant=nas100_orb30_break@v1 search=C-0274: climb (3Y +35.3R on 694, 5Y +71.5R on 1155): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
 - 2026-10-15T06:17 REFUSED nas100_orb30_break variant=nas100_orb30_break@v1 search=C-0274: the climb finds as much on shuffled prices: gain +3.479R a trade; 2 of 12 shuffled paths at least as good (best +4.618), p ≥ 0.030 > 0.02
 - 2026-10-15T06:17 SEARCH ema200_adx_gold_cross variant=ema200_adx_gold_cross@v1 search=C-0275: climb (3Y +100.5R on 782, 5Y +62.2R on 1259): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
@@ -143,3 +139,8 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 - 2026-10-15T06:55 SEARCH gold_day_session_trend variant=gold_day_session_trend@v1 search=C-0285: climb (3Y +32.2R on 182, 5Y +4.5R on 379): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
 - 2026-10-15T06:56 REFUSED gold_day_session_trend variant=gold_day_session_trend@v1 search=C-0285: no evolution: no step better on train, at full and half steps
 - 2026-10-15T06:56 SEARCH keltner_first_pullback variant=keltner_first_pullback@v1 search=C-0286: climb (3Y +8.4R on 415, 5Y +2.7R on 675): train 2016-04-01..2023-04-01, check ..2026-04-01, 8 tracks
+- 2026-10-15T07:00 REFUSED keltner_first_pullback variant=keltner_first_pullback@v1 search=C-0286: no evolution: no step better on train, at full and half steps
+- 2026-10-15T07:00 SEARCH index_trend_hold variant=index_trend_hold@v1 search=C-0287: climb (3Y +15.7R on 362, 5Y +2.6R on 625): train 2016-04-01..2023-04-01, check ..2026-04-01, 5 tracks
+- 2026-10-15T07:01 REFUSED index_trend_hold variant=index_trend_hold@v1 search=C-0287: no evolution: no step better on train, at full and half steps
+- 2026-10-15T07:01 SEARCH ichimoku_dax_kumo variant=ichimoku_dax_kumo@v1 search=C-0288: climb (3Y +4.9R on 124, 5Y +0.3R on 234): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
+- 2026-10-15T07:04 REFUSED ichimoku_dax_kumo variant=ichimoku_dax_kumo@v1 search=C-0288: too few trades to check (each evolution under 100 on check)

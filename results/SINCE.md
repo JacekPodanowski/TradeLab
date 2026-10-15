@@ -2,7 +2,7 @@
 
 What the Lab produced since the Manager's and the Inventor's last run, then the decisions left for each. Read this first, open a report only for a line that needs it (MANAGER.md 0, INVENTOR.md 0). Written by lab-sync; numbers are the analyzer's.
 
-Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only (at the measured speed).
+Research queue: empty: the cores are free.
 
 ## Manager: since its last run (2026-10-14 23:17, 3ef70ff)
 - backfill: 11 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
@@ -14,7 +14,7 @@ Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only 
   - fear_index_mild_fear_control: needs_more_data (66 events < 100)
   - fear_index_mild_fear_control_wide: rejected (no edge: excess -0.09 R, 90% CI top +0.07 < 0.1; as a trade +0.00R after costs on 1657)
 - job answers: 12 new → results/jobs/<name>.md: auto-placebo-keltner_d1_trend-v1, auto-placebo-supertrend_ema200_trend-v10, auto-placebo-usdjpy_spx_selloff_rebound-v1 …
-- evolver: 32 search(es) → results/EVOLVER.md: 29 kept, 3 refused, 0 error(s)
+- evolver: 35 search(es) → results/EVOLVER.md: 32 kept, 3 refused, 0 error(s)
   - bb_rsi_mean_reversion_h4: noise (the climb finds as much on shuffled prices: gain +2.141R a trade; 2 of 4 shuffled paths at)
   - chandelier_exit_trend: too_few (too few trades to check (each evolution under 100 on check))
 - drafts from the free agents → research/intake.jsonl: 13 archived, 20 imported
@@ -41,7 +41,7 @@ Decisions left for the Manager:
   - fear_index_mild_fear_control: needs_more_data (66 events < 100)
   - fear_index_mild_fear_control_wide: rejected (no edge: excess -0.09 R, 90% CI top +0.07 < 0.1; as a trade +0.00R after costs on 1657)
 - job answers: 12 new → results/jobs/<name>.md: auto-placebo-keltner_d1_trend-v1, auto-placebo-supertrend_ema200_trend-v10, auto-placebo-usdjpy_spx_selloff_rebound-v1 …
-- evolver: 32 search(es) → results/EVOLVER.md: 29 kept, 3 refused, 0 error(s)
+- evolver: 35 search(es) → results/EVOLVER.md: 32 kept, 3 refused, 0 error(s)
   - bb_rsi_mean_reversion_h4: noise (the climb finds as much on shuffled prices: gain +2.141R a trade; 2 of 4 shuffled paths at)
   - chandelier_exit_trend: too_few (too few trades to check (each evolution under 100 on check))
 - drafts from the free agents → research/intake.jsonl: 13 archived, 17 imported

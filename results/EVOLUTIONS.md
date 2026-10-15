@@ -2,7 +2,39 @@
 
 The evolver's climb (T-69, docs/EVOLUTION.md §4): from a family's best version, every round tries each tune param one step down and up and each optional filter on or off on **train** (and, T-144, up to 3 invented filters: cuts of the trades' own features, judged at 1.5 standard errors), keeps the steps better than the current best (total and R a trade higher, 80-125% of its trades, the gain >= 1 standard error, >= 60% of the years), combines them, and the round's best is evolution e<k>. **Check** (the last 36 months before the holdout) is read once, after the chain: the pick is the latest evolution at least the base's total and R a trade there, on >= 100 trades. Hints = how far the round's starting trades went (MFE, from the backtest's own record): the why of a change, never its judge.
 
-**Now:** C-0286 keltner_first_pullback@v1 (3Y +8.4R on 415, 5Y +2.7R on 675), stage variants, e0 after 2 round(s); each round's numbers below once it ends.
+## ichimoku_dax_kumo: C-0288 from ichimoku_dax_kumo@v1 · 2026-10-15 · **too_few**
+
+too few trades to check (each evolution under 100 on check). Qualified by 3Y +4.9R on 124, 5Y +0.3R on 234; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 297 backtests (2 from backfill cells), 0.05 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | +inv_trend_d1_max [invented: trend_d1 <= 2.481] | -22.4R (-0.065R/tr, 346, score -0.99) | +17.7R (+0.085R/tr, 209, score 1.05) | 20 (invented: trend_d1 <= 2.481, weekday >= 3, body <= -0.629; 154 cuts made) | 3 | losers at +1R first 9%, winners' MFE 1.54R, TP 0%, stops back +1R 13% | yes |
+| 2 | e2 | +inv_weekday_short_min [invented: weekday >= 3 (short)] | +17.7R (+0.085R/tr, 209, score 1.05) | +30.8R (+0.217R/tr, 142, score 2.10) | 21 (invented: weekday >= 3 (short), hour >= 13 (short), trend_h4 >= -0.718 (short); 117 cuts made) | 1 | losers at +1R first 11%, winners' MFE 1.56R, TP 0%, stops back +1R 20% | yes |
+| 3 | e3 | - | +30.8R (+0.217R/tr, 142, score 2.10) | - | 19 | 0 | losers at +1R first 11%, winners' MFE 1.48R, TP 0%, stops back +1R 25% | no |
+| 4 (½ step) | e3 | - | +30.8R (+0.217R/tr, 142, score 2.10) | - | 4 | 0 | losers at +1R first 11%, winners' MFE 1.48R, TP 0%, stops back +1R 25% | no |
+
+Check (base: +4.9R (+0.039R/tr, 124, score 0.36)):
+
+- e1 (+inv_trend_d1_max [invented: trend_d1 <= 2.481]): train +17.7R (+0.085R/tr, 209, score 1.05), check -5.6R (-0.076R/tr, 74): 74 trades < 100
+- e2 (+inv_trend_d1_max [invented: trend_d1 <= 2.481]; +inv_weekday_short_min [invented: weekday >= 3 (short)]): train +30.8R (+0.217R/tr, 142, score 2.10), check -10.4R (-0.218R/tr, 48): 48 trades < 100
+
+## index_trend_hold: C-0287 from index_trend_hold@v1 · 2026-10-15 · **nothing**
+
+no evolution: no step better on train, at full and half steps. Qualified by 3Y +15.7R on 362, 5Y +2.6R on 625; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 121 backtests (0 from backfill cells), 0.01 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | - | -48.8R (-0.057R/tr, 857, score -3.25) | - | 15 (invented: vol >= 1.207, range20 <= 0.374, body >= 1.261; 70 cuts made) | 0 | losers at +1R first 2%, winners' MFE 1.51R, TP 0%, stops back +1R 17% | no |
+| 2 (½ step) | e1 | - | -48.8R (-0.057R/tr, 857, score -3.25) | - | 2 | 0 | losers at +1R first 2%, winners' MFE 1.51R, TP 0%, stops back +1R 17% | no |
+
+## keltner_first_pullback: C-0286 from keltner_first_pullback@v1 · 2026-10-15 · **nothing**
+
+no evolution: no step better on train, at full and half steps. Qualified by 3Y +8.4R on 415, 5Y +2.7R on 675; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 280 backtests (8 from backfill cells), 0.07 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | - | -90.4R (-0.104R/tr, 866, score -2.06) | - | 21 (invented: vol >= 1.163, range20 >= 0.764, trend_h4 <= 1.687; 71 cuts made) | 0 | losers at +1R first 23%, winners' MFE 2.62R, TP 18%, stops back +1R 33% | no |
+| 2 (½ step) | e1 | - | -90.4R (-0.104R/tr, 866, score -2.06) | - | 6 | 0 | losers at +1R first 23%, winners' MFE 2.62R, TP 18%, stops back +1R 33% | no |
 
 ## gold_day_session_trend: C-0285 from gold_day_session_trend@v1 · 2026-10-15 · **nothing**
 
