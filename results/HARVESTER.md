@@ -14,6 +14,11 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `crypto-btc-eth-h4-d1-published-trend-rules-b` | queued |
 | `why-intraday-index-edges-vanish-after-costs-b` | queued |
 | `levels-close-confirmed-break-and-flip-evidence` | result in research/inbox/free/levels-close-confirmed-break-and-flip-evidence.md (2026-10-15) · 21 searches of about 10 |
+| `vix-free-daily-history-source` | queued |
+| `vix-risk-off-filter-rules-after-costs` | queued |
+| `indicator-sources-formulas-and-licences` | queued |
+| `indicator-libraries-open-source-catalogue` | queued |
+| `market-data-apis-for-indicators-and-vix` | queued |
 | `explore-20261015-0230` | result in research/inbox/free/explore-20261015-0230.md (2026-10-15) · 14 searches of about 15 |
 | `explore-20261015-0250` | result in research/inbox/free/explore-20261015-0250.md (2026-10-15) · 63 searches of about 15 |
 | `explore-20261015-0314` | result in research/inbox/free/explore-20261015-0314.md (2026-10-15) · 38 searches of about 15 |
