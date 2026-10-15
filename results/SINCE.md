@@ -17,27 +17,8 @@ Decisions left for the Manager:
 - with the Inventor (7 days): apex_180d_breakout, btc_asian_sweep_reclaim, concretum_donchian_trend, ema200_adx_gold_cross, fx_ema_cross_daily_trend …
 - formations inconclusive on all 10 years: fear_index_extreme_fear_rebound_wide, trend_crash_rebound_wide, disc_audusd_h1_252699_down06, disc_audusd_h4_252699_down01, disc_ger40_h1_252699_down06 …
 
-## Inventor: since its last run (2026-10-15 00:25, 9d018da)
-- backfill: 12 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
-  - supertrend_ema200_trend@v10 (new): 3Y +0.26R/tr ±0.12 on 579 · 5Y +0.18R/tr ±0.09 on 915 · 10Y +0.14R/tr ±0.07 on 1635
-  - keltner_d1_trend@v1 (new): 3Y +0.29R/tr ±0.25 on 131 · 5Y +0.28R/tr ±0.20 on 197 · 10Y +0.12R/tr ±0.13 on 377
-  - usdjpy_spx_selloff_rebound@v1 (new): 3Y +0.12R/tr ±0.16 on 179 · 5Y +0.06R/tr ±0.12 on 311 · 10Y +0.07R/tr ±0.09 on 593
-  - … 9 more
-- formation verdicts: 1 new or moved → results/formations/INDEX.md:
-  - flip_retest_close_break: rejected (no edge: excess -0.00 R, 90% CI top +0.00 < 0.1; as a trade -0.24R after costs on 148681)
-- job answers: 12 new → results/jobs/<name>.md: auto-placebo-keltner_d1_trend-v1, auto-placebo-supertrend_ema200_trend-v10, auto-placebo-usdjpy_spx_selloff_rebound-v1 …
-- evolver: 36 search(es) → results/EVOLVER.md: 33 kept, 3 refused, 0 error(s)
-  - bb_rsi_mean_reversion_h4: noise (the climb finds as much on shuffled prices: gain +2.141R a trade; 2 of 4 shuffled paths at)
-  - chandelier_exit_trend: too_few (too few trades to check (each evolution under 100 on check))
-- drafts from the free agents → research/intake.jsonl: 15 archived, 20 imported
-- archived: 17 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
-  - 2026-10-15 · **crt_sweep_entry** · 3Y -0.16R/tr ±0.01 on 28913: loses now, the interval is below 0
-  - 2026-10-15 · **hidden_rsi_divergence_cont** · 3Y -0.032R/tr on 2239 (not above +0.02: no edge now), 10Y -466.3R (-0.06R/tr) on 7
-  - … 15 more
-- version switches and improvements → control/portfolio.yaml, knowledge/worked.md: 2
-  - tokyo_fix_gotobi: pin ['v1'], prune - (was -, -)
-  - tokyo_fix_gotobi: now trades
-- nothing new: strategies from formations
+## Inventor: since its last run (2026-10-15 12:19, 736718d)
+- nothing new: backfill, formation verdicts, job answers, evolver searches, imports, archived, version switches, strategies from formations
 
 Decisions left for the Inventor:
 - with the Inventor (7 days): apex_180d_breakout, btc_asian_sweep_reclaim, concretum_donchian_trend, ema200_adx_gold_cross, fx_ema_cross_daily_trend …
