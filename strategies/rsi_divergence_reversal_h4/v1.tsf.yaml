@@ -1,0 +1,105 @@
+# Harvested from explore-20261015-0047#2 by the free research agents (2026-10-15); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: rsi_divergence_reversal_h4
+  version: 1
+  name: 4H regular RSI divergence reversal (BTC/ETH)
+  author: webharvester
+  created: '2026-10-15'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: BTCUSD, ETHUSD. Classic regular RSI(14) divergence on H4: go long when the bar prints
+    a lower low than the previous $lookback-bar window while RSI prints a higher low; mirror for shorts. Enter at the next
+    bar''s open after confirmation, stop 2 x ATR(14), target 3 x ATR(14) (1.5R), one position. The source tested 4H BTC/USDT
+    and ETH/USDT, Jan-Dec 2024: 270 trades, 52.6% wins, PF 1.30, Sharpe 0.98, +31.2% annual (fees unstated; vendor marketing
+    page, not peer-reviewed). Source: https://www.futuresai.io/en/insights/rsi-divergence-backtest
+
+    '
+  tags:
+  - reversal
+  - divergence
+  - rsi
+  - crypto
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261015-0047#2
+market:
+  symbols:
+  - BTCUSD
+  - ETHUSD
+  timeframes:
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 48h
+params:
+  rsi_len: 14
+  lookback: 14
+  sl_atr: 2.0
+  rr_tp: 1.5
+indicators:
+  rsi:
+    fn: rsi
+    length: $rsi_len
+  atr:
+    fn: atr
+    length: 14
+filters: []
+open:
+  long:
+    trigger: low < lowest(low, $lookback)[1] and rsi > lowest(rsi, $lookback)[1]
+    order:
+      type: market
+  short:
+    trigger: high > highest(high, $lookback)[1] and rsi < highest(rsi, $lookback)[1]
+    order:
+      type: market
+  max_per_day: 4
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    atr: $sl_atr
+    mult: $rr_tp
+evolution:
+  tune:
+    lookback:
+      role: entry
+      min: 7
+      max: 30
+      step: 1
+    rsi_len:
+      role: filter
+      choices:
+      - 7
+      - 14
+      - 21
+    sl_atr:
+      role: stop
+      min: 1.5
+      max: 3.0
+      step: 0.5
+    rr_tp:
+      role: exit
+      min: 1.0
+      max: 2.5
+      step: 0.5
+  constraints: []
+risk:
+  size: default

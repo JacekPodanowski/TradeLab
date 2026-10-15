@@ -3,7 +3,11 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- nothing
+- formation **crt_sweep_reversal**: rejected; 131,071 events; excess +0.00 R; as a trade -0.17R after costs on 136,912
+- formation **momentum12_exhaustion**: rejected; 38,249 events; excess +0.01 R; as a trade -0.17R after costs on 42,586
+- formation **nr7_compression_breakout**: rejected; 17,331 events; excess -0.01 R; as a trade -0.12R after costs on 18,474
+- formation **range20_failed_breakout**: rejected; 101,106 events; excess -0.00 R; as a trade -0.18R after costs on 124,035
+- formation **sixty_min_range_reversal**: rejected; 80,759 events; excess +0.01 R; as a trade -0.34R after costs on 103,814
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-14 · **usdjpy_dom7_short** · 85 trades over 10Y (one a month, can never reach 100); same TDOM family, 0 of 285 slots real in the source's null
@@ -112,6 +116,11 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-10-03 · **intraday_momentum** · 3Y -0.08R/tr ±0.04 on 1599 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02)
 - strategy: 2026-10-03 · **ema_pullback** · 3Y -0.10R/tr ±0.02 on 9612 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02)
 - strategy: 2026-10-03 · **donchian_trend** · 3Y -0.05R/tr ±0.04 on 4683 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02)
+- formation: 2026-10-15 · **sixty_min_range_reversal** · rejected; 80,759 events; excess +0.01 R; as a trade -0.34R after costs on 103,814
+- formation: 2026-10-15 · **range20_failed_breakout** · rejected; 101,106 events; excess -0.00 R; as a trade -0.18R after costs on 124,035
+- formation: 2026-10-15 · **nr7_compression_breakout** · rejected; 17,331 events; excess -0.01 R; as a trade -0.12R after costs on 18,474
+- formation: 2026-10-15 · **momentum12_exhaustion** · rejected; 38,249 events; excess +0.01 R; as a trade -0.17R after costs on 42,586
+- formation: 2026-10-15 · **crt_sweep_reversal** · rejected; 131,071 events; excess +0.00 R; as a trade -0.17R after costs on 136,912
 - formation: 2026-10-14 · **sr_touch_count_bounce** (+ its inverse) · rejected (its inverse too); 1,806,159 events; excess -0.00 R
 - formation: 2026-10-14 · **sr_level_age_decay** · rejected; 264,519 events; excess +0.01 R; as a trade -0.31R after costs on 344,510
 - formation: 2026-10-14 · **opening_week_tuesday_tell_wide** · rejected; 11,613 events; excess -0.00 R; as a trade -0.20R after costs on 12,892

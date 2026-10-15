@@ -4,7 +4,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 
 - **waits:** no
 - **noise test:** C-0254 w52wh_long@v1: path 10 of 100, 0 of 9 at least as good as its gain +1.416R a trade
-- **climbing:** C-0254/N010 w52wh_long@v1, stage variants, e0, round 1, since 2026-10-14T14:17, 36 backtests (0 from backfill cells), 52 queued
+- **climbing:** C-0254/N010 w52wh_long@v1, stage variants, e0, round 2, since 2026-10-14T14:17, 88 backtests (0 from backfill cells), 18 queued
 
 ## Last search per family
 

@@ -415,3 +415,8 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-14 · **crypto_extreme_greed_pullback** · superseded by crypto_extreme_greed_pullback_wide (the same claim on more data: needs_more_data); 42 events; excess +0.16 R
 - 2026-10-14 · **fear_index_extreme_greed_pullback** · superseded by fear_index_extreme_greed_pullback_wide (the same claim on more data: rejected); 20 events; excess +0.69 R
 - 2026-10-14 · **fear_index_extreme_greed_pullback_wide** · rejected; 180 events; excess -0.05 R; as a trade -0.25R after costs on 444
+- 2026-10-15 · **crt_sweep_reversal** · rejected; 131,071 events; excess +0.00 R; as a trade -0.17R after costs on 136,912
+- 2026-10-15 · **momentum12_exhaustion** · rejected; 38,249 events; excess +0.01 R; as a trade -0.17R after costs on 42,586
+- 2026-10-15 · **nr7_compression_breakout** · rejected; 17,331 events; excess -0.01 R; as a trade -0.12R after costs on 18,474
+- 2026-10-15 · **range20_failed_breakout** · rejected; 101,106 events; excess -0.00 R; as a trade -0.18R after costs on 124,035
+- 2026-10-15 · **sixty_min_range_reversal** · rejected; 80,759 events; excess +0.01 R; as a trade -0.34R after costs on 103,814

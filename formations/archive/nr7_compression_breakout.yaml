@@ -43,4 +43,26 @@ claim:
   horizon_bars: 10
   direction: with
   move_atr: 1.0
-status: testing
+status: rejected
+results:
+  tested: '2026-10-15'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 17331
+  excess_r: -0.011
+  ci: [-0.023, 0.001]
+  p: 0.12936
+  q: 0.5363
+  hit: 0.442
+  baseline_hit: 0.448
+  backtest:
+    trades: 18474
+    e_r: -0.117
+    ci: [-0.128, -0.105]
+    pf: 0.78
+    total_r: -2153.4
+    cost_atr: 0.106
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.01 R, 90% CI top +0.00 < 0.1; as a trade -0.12R after costs on 18474'
+  report: results/formations/nr7_compression_breakout.md

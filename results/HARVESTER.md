@@ -13,11 +13,11 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `quantconnect-d1-trend-and-carry-rules-after-costs` | failed (2 tries): give it a new id to run it again |
 | `crypto-btc-eth-h4-d1-published-trend-rules` | failed (2 tries): give it a new id to run it again |
 | `why-intraday-index-edges-vanish-after-costs` | failed (2 tries): give it a new id to run it again |
-| `explore-20261014-0621` | failed (2 tries): give it a new id to run it again |
 | `explore-20261014-0822` | failed (2 tries): give it a new id to run it again |
 | `explore-20261014-1023` | failed (2 tries): give it a new id to run it again |
 | `explore-20261014-2323` | result in research/inbox/free/explore-20261014-2323.md (2026-10-15) · 3 searches of about 15 |
 | `explore-20261015-0017` | result in research/inbox/free/explore-20261015-0017.md (2026-10-15) · 24 searches of about 15 |
+| `explore-20261015-0047` | result in research/inbox/free/explore-20261015-0047.md (2026-10-15) · 20 searches of about 15 |
 
 ## Imports
 
@@ -25,12 +25,14 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-10-15 | `strategies/rsi_divergence_reversal_h4/v1.tsf.yaml` | explore-20261015-0047#2 | testing |
+| 2026-10-15 | `strategies/hidden_rsi_divergence_cont/v1.tsf.yaml` | explore-20261015-0047#1 | testing |
 | 2026-10-15 | `strategies/crt_sweep_entry/v1.tsf.yaml` | explore-20261015-0017#4 | testing |
-| 2026-10-15 | `formations/momentum12_exhaustion.yaml` | explore-20261015-0017#3 | testing |
-| 2026-10-15 | `formations/range20_failed_breakout.yaml` | explore-20261015-0017#2 | testing |
-| 2026-10-15 | `formations/crt_sweep_reversal.yaml` | explore-20261015-0017#1 | testing |
-| 2026-10-15 | `formations/sixty_min_range_reversal.yaml` | explore-20261014-2323#4 | testing |
-| 2026-10-15 | `formations/nr7_compression_breakout.yaml` | explore-20261014-2323#3 | testing |
+| 2026-10-15 | `momentum12_exhaustion` |  | archived: rejected; 38,249 events; excess +0.01 R; as a trade -0.17R after costs on 42,586 |
+| 2026-10-15 | `range20_failed_breakout` |  | archived: rejected; 101,106 events; excess -0.00 R; as a trade -0.18R after costs on 124,0 |
+| 2026-10-15 | `crt_sweep_reversal` |  | archived: rejected; 131,071 events; excess +0.00 R; as a trade -0.17R after costs on 136,9 |
+| 2026-10-15 | `sixty_min_range_reversal` |  | archived: rejected; 80,759 events; excess +0.01 R; as a trade -0.34R after costs on 103,81 |
+| 2026-10-15 | `nr7_compression_breakout` |  | archived: rejected; 17,331 events; excess -0.01 R; as a trade -0.12R after costs on 18,474 |
 | 2026-10-15 | `strategies/m15_exhaustion_reversal/v1.tsf.yaml` | explore-20261014-2323#2 | testing |
 | 2026-10-14 | `gold_comex_open_decline` |  | archived: rejected; 2,580 events; excess +0.02 R; as a trade -0.20R after costs on 4,293 |
 | 2026-10-14 | `beanbag_xauusd_m5_trend` | explore-20261014-0258#2 | archived: 3Y -0.19R/tr ±0.04 on 1549: loses now, the interval is below 0 |
@@ -43,5 +45,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-14 | `open_drive_continuation` |  | archived: rejected; 2,673 events; excess +0.05 R; as a trade -0.18R after costs on 2,644 |
 | 2026-10-14 | `modified_hikkake` |  | archived: rejected; 30,182 events; excess -0.00 R; as a trade -0.10R after costs on 40,832 |
 | 2026-10-14 | `pivot_boundary_breakout` | explore-20261014-0138#1 | archived: 3Y -0.030R/tr on 1697 (not above +0.02: no edge now), 10Y -660.8R (-0.12R/tr) on |
-| 2026-10-14 | `cross_session_momentum_gold` |  | archived: rejected; 4,120 events; excess -0.01 R; as a trade -0.33R after costs on 3,961 |
-| 2026-10-14 | `fractal_bos_displacement` | explore-20261014-0105#3 | archived: 3Y -0.14R/tr ±0.03 on 3818: loses now, the interval is below 0 |

@@ -1,0 +1,130 @@
+# Harvested from explore-20261015-0047#1 by the free research agents (2026-10-15); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: hidden_rsi_divergence_cont
+  version: 1
+  name: Hidden RSI divergence trend continuation
+  author: webharvester
+  created: '2026-10-15'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD, EURUSD, GBPUSD (source symbol unstated). Hidden (continuation) divergence: in
+    an uptrend (close above the $trend_len SMA) go long when price holds a higher low than the prior window while RSI prints
+    a lower low; mirror for shorts (close below the SMA, lower high in price, higher high in RSI). One position, take profit
+    1R, optional ATR trail. The MQL5 EA (RSI 14; swing strength 5; 5-50 bars between swings; a tolerance filter; an RSI slope-angle
+    filter on by default; fixes SL=TP=300 pips and trails 30 pips after 50) reported only screenshots of its backtest, no
+    numbers; the article''s linked guide gives the same continuation logic on daily EURUSD/GBPUSD with a pin-bar entry. Simplifications
+    vs source: fixed lookback instead of swing-pivot strength, ATR stop/target instead of fixed 300 pips (symbol unknown),
+    no slope-angle filter (not expressible here). Source: https://www.mql5.com/en/articles/20157 ; https://www.tradingsetupsreview.com/rsi-hidden-divergence-pullback-trading-guide/
+
+    '
+  tags:
+  - continuation
+  - divergence
+  - rsi
+  - trend
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261015-0047#1
+market:
+  symbols:
+  - XAUUSD
+  - EURUSD
+  - GBPUSD
+  timeframes:
+  - H1
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 72h
+params:
+  rsi_len: 14
+  lookback: 20
+  trend_len: 200
+  sl_atr: 1.5
+  rr_tp: 1.0
+  trail_atr: 0.5
+indicators:
+  rsi:
+    fn: rsi
+    length: $rsi_len
+  atr:
+    fn: atr
+    length: 14
+  sma:
+    fn: sma
+    length: $trend_len
+filters: []
+open:
+  long:
+    trigger: low > lowest(low, $lookback)[1] and rsi < lowest(rsi, $lookback)[1] and close > sma
+    order:
+      type: market
+  short:
+    trigger: high < highest(high, $lookback)[1] and rsi > highest(rsi, $lookback)[1] and close < sma
+    order:
+      type: market
+  max_per_day: 4
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    atr: $sl_atr
+    mult: $rr_tp
+  trailing:
+    type: atr
+    mult: $trail_atr
+    activate_r: 0.5
+evolution:
+  tune:
+    lookback:
+      role: entry
+      min: 10
+      max: 50
+      step: 5
+    rsi_len:
+      role: filter
+      choices:
+      - 7
+      - 14
+      - 21
+    trend_len:
+      role: filter
+      choices:
+      - 50
+      - 100
+      - 200
+    sl_atr:
+      role: stop
+      min: 1.0
+      max: 3.0
+      step: 0.25
+    rr_tp:
+      role: exit
+      min: 0.75
+      max: 2.0
+      step: 0.25
+    trail_atr:
+      role: exit
+      min: 0.25
+      max: 1.0
+      step: 0.25
+  constraints: []
+risk:
+  size: default
