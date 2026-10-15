@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** running `quantconnect-d1-trend-and-carry-rules-after-costs-b` since 2026-10-15T15:24:59Z
+**Agent:** running `quantconnect-d1-trend-and-carry-rules-after-costs-b` since 2026-10-15T16:25:06Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
