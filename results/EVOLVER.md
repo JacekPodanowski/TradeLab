@@ -3,7 +3,7 @@
 Written by the research worker after each evolver step (T-43), from data/evolver/ (docs/EVOLUTION.md). The chains themselves, round by round: results/EVOLUTIONS.md.
 
 - **waits:** no
-- **climbing:** C-0273 orb_dynamic_range@v1, stage variants, e0, round 1, since 2026-10-15T04:53, 24 backtests (2 from backfill cells), 40 queued
+- **climbing:** C-0274 nas100_orb30_break@v1, stage variants, e5, round 7, since 2026-10-15T05:00, 274 backtests (0 from backfill cells), 36 queued
 
 ## Last search per family
 
@@ -64,7 +64,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 | nas100_orb_retrace | nas100_orb_retrace@v1 · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 | 2026-10-06T17:25 | refused | 0.00 | 22 | 0 | no finding: best break_frac 0.25→0.0: p 0.136 > level 6.92e-05 (LORD++ test 30, 0 earlier discoveries) (30 tried in the family) |
 | nas100_overnight_drift | nas100_overnight_drift@v1 · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 | 2026-10-06T17:25 | refused | 0.00 | 10 | 0 | no finding: best sl_atr 1.0→0.5: d +0.00R < 0.10 p=0.395 (12 tried in the family) |
 | opening_range_breakout | opening_range_breakout@v1 · costs_v3 · climb4 | 2026-10-15T04:51 | nothing | 0.06 | 72 | 2 | no evolution: no step better on train, at full and half steps |
-| orb_dynamic_range | orb_dynamic_range@v1 · costs_v3 · climb2 | 2026-10-11T19:25 | nothing | 0.00 | 22 | 0 | no evolution: no step better on train, at full and half steps |
+| orb_dynamic_range | orb_dynamic_range@v1 · costs_v3 · climb4 | 2026-10-15T05:00 | nothing | 0.11 | 72 | 2 | no evolution: no step better on train, at full and half steps |
 | pdh_pdl_sweep | pdh_pdl_sweep@v1 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T14:48 | refused | 0.32 | 117 | 0 | no finding: best -EURUSD@M5: d +0.03R < 0.10 p=0.0123 (61 tried in the family) |
 | pdh_pdl_sweep>EURUSD | pdh_pdl_sweep@v1>EURUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T18:14 | refused | 0.12 | 34 | 0 | no finding: best -M5 (timeframe): d +0.10R < 0.10 p=0.00933 (85 tried in the family) |
 | pdh_pdl_sweep>GBPUSD | pdh_pdl_sweep@v1>GBPUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T18:06 | refused | 0.12 | 34 | 0 | no finding: best -M5 (timeframe): d +0.10R < 0.10 p=0.00451 (73 tried in the family) |
@@ -113,8 +113,6 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 
 ## Last 30 events
 
-- 2026-10-15T04:02 REFUSED usdjpy_spx_selloff_rebound variant=usdjpy_spx_selloff_rebound@v1 search=C-0258: too few trades to check (each evolution under 100 on check)
-- 2026-10-15T04:02 SEARCH chandelier_exit_trend variant=chandelier_exit_trend@v1 search=C-0259: climb (10Y +17.5R on 170): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
 - 2026-10-15T04:06 REFUSED chandelier_exit_trend variant=chandelier_exit_trend@v1 search=C-0259: too few trades to check (each evolution under 100 on check)
 - 2026-10-15T04:06 SEARCH bb_rsi_mean_reversion_h4 variant=bb_rsi_mean_reversion_h4@v2 search=C-0260: climb (10Y +16.6R on 1319): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
 - 2026-10-15T04:37 REFUSED bb_rsi_mean_reversion_h4 variant=bb_rsi_mean_reversion_h4@v2 search=C-0260: the climb finds as much on shuffled prices: gain +2.141R a trade; 2 of 4 shuffled paths at least as good (best +3.925), p ≥ 0.030 > 0.02
@@ -143,3 +141,5 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 - 2026-10-15T04:51 SEARCH nas100_monday_ny_long variant=nas100_monday_ny_long@v1 search=C-0272: climb (3Y +89.6R on 310, 5Y +134.2R on 514): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
 - 2026-10-15T04:53 REFUSED nas100_monday_ny_long variant=nas100_monday_ny_long@v1 search=C-0272: no evolution: no step better on train, at full and half steps
 - 2026-10-15T04:53 SEARCH orb_dynamic_range variant=orb_dynamic_range@v1 search=C-0273: climb (3Y +60.0R on 1525, 5Y +122.8R on 2543): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
+- 2026-10-15T05:00 REFUSED orb_dynamic_range variant=orb_dynamic_range@v1 search=C-0273: no evolution: no step better on train, at full and half steps
+- 2026-10-15T05:00 SEARCH nas100_orb30_break variant=nas100_orb30_break@v1 search=C-0274: climb (3Y +35.3R on 694, 5Y +71.5R on 1155): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks

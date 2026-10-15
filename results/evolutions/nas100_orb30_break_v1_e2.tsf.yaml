@@ -1,0 +1,106 @@
+# Evolution e2 of nas100_orb30_break@v1 (C-0274): for reading only, never loaded, backfilled or traded.
+# The chain's version, if any, is in strategies/nas100_orb30_break/; results/EVOLUTIONS.md.
+tsf: '1.0'
+meta:
+  id: nas100_orb30_break
+  version: 1e2
+  name: NAS100 30-minute opening range break, stop at the range middle
+  author: manager
+  created: 2026-10-15
+  scope: {type: general}
+  description: '[GENERAL] Works on: NAS100. index_orb''s opening-order-imbalance edge (+0.15R a trade, 1,687 trades
+    on 10 years after costs, results/BACKFILL.md), rebuilt to survive real fills. The cost stress jobs show index_orb
+    is cost-fragile: its 5-minute-bar stop is small, so 2 points of slippage a fill cut its 10-year result to +0.02R
+    ±0.085 and 3 points to -0.06R ±0.08 (results/jobs/index-orb-slippage-2/-3.md), while the Trader measured several
+    points a fill on NAS100 (audit A-25). Here the range is the first 30 minutes (09:30-10:00 ET), a bar close beyond
+    it is the entry (the side the opening flow chose, not the first bar''s colour), the stop sits at the range middle
+    and the target is 2R. Hypothesis: the same imbalance carries, and a risk of half a 30-minute range (several
+    times the 5-minute bar) makes a few points of slippage a small fraction of R (K-costs-004: costs under 20-25%
+    of the target). Fewer whipsaws too: one decision a day, after the noisiest minutes. Manager 2026-10-06 (PLAN.md
+    direction 4, Task 3).
+
+    '
+  tags: [breakout, orb, momentum, indices, cost-robust]
+  lineage:
+    parent: nas100_orb30_break@v1
+    origin: evolver
+    created: 2026-10-15T05:04Z
+    changes:
+    - path: evolution.optional_filters.inv_range100_min
+      from: 'off'
+      to: 'on'
+      invented: {feature: range100, op: '>=', cut: 0.964, side: null}
+    - path: evolution.optional_filters.inv_body_max
+      from: 'off'
+      to: 'on'
+      invented: {feature: body, op: <=, cut: 1.227, side: null}
+    - {path: params.rr, from: 2, to: 3}
+    evidence:
+      chain: C-0274
+      evolution: 2
+      why: 'the climb (T-69): each step better than the one before on train (decide.climb_better: by the swing score
+        since T-120), the pick at least the base''s score with a total above 0 on check (decide.climb_check)'
+      steps: ['+inv_range100_min [invented: range100 >= 0.964]', '+inv_body_max [invented: body <= 1.227]; rr 2→3']
+      window:
+        train: ['2016-04-01', '2023-04-01']
+        check: ['2023-04-01', '2026-04-01']
+      train:
+        base: {n: 1582, total_r: -97.65, r_per_trade: -0.062, score: -2.004}
+        new: {n: 224, total_r: 59.52, r_per_trade: 0.266, score: 2.893}
+      check: {base: null, new: null}
+      invented: ['+inv_range100_min [invented: range100 >= 0.964]', '+inv_body_max [invented: body <= 1.227]']
+market:
+  symbols: [NAS100]
+  timeframes: [M5]
+  context_timeframes: [D1]
+session:
+  timezone: America/New_York
+  entry_windows:
+  - ['10:00', '12:00']
+  flatten: {at: '15:55', before_weekend: true}
+params: {rr: 3, min_range_atr: 0.15, gap_max_atr: 1.5}
+indicators:
+  atr: {fn: atr, length: 14}
+  atr_d: {fn: atr, length: 14, tf: D1}
+  orb: {fn: session_range, start: '09:30', minutes: 30}
+  pd: {fn: prev_day, rollover: '16:00'}
+  big: {fn: structure, swing: 3, tf: D1}
+  inv_atr14: {fn: atr, length: 14}
+filters:
+- {name: orb_done, when: orb.complete}
+- {name: orb_size, when: orb.size > $min_range_atr * atr_d}
+- {name: inv_range100_min, when: '((close - lowest(low, 100)) / (highest(high, 100) - lowest(low, 100))) >= 0.964'}
+- {name: inv_body_max, when: ((close - open) / inv_atr14) <= 1.227}
+open:
+  long:
+    trigger: cross_above(close, orb.high)
+    order: {type: market}
+  short:
+    trigger: cross_below(close, orb.low)
+    order: {type: market}
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    price: {long: orb.mid, short: orb.mid}
+    min_atr: 0.5
+    max_atr: 12.0
+  take_profit: {r: $rr}
+risk: {size: default}
+evolution:
+  tune:
+    rr:
+      choices: [1.5, 2, 3, 4]
+    min_range_atr: {min: 0.0, max: 0.4, step: 0.05}
+  optional_filters:
+  - {name: gap_small, when: abs(orb.open - pd.close) < $gap_max_atr * atr_d}
+  - {name: daily_trend_l, when: big.dir == 1, side: long}
+  - {name: daily_trend_s, when: big.dir == -1, side: short}
+  - {name: with_prev_day_l, when: close > pd.close, side: long}
+  - {name: with_prev_day_s, when: close < pd.close, side: short}
+  - {name: inv_range100_min, when: '((close - lowest(low, 100)) / (highest(high, 100) - lowest(low, 100))) >= 0.964'}
+  - {name: inv_body_max, when: ((close - open) / inv_atr14) <= 1.227}
+  max_changes_per_version: 2
+  objective: expectancy_r
+learn:
+  context: {orb_size_atr_d: orb.size / atr_d, gap_atr_d: (orb.open - pd.close) / atr_d, daily_trend: big.dir}

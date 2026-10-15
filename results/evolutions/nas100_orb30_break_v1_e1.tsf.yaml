@@ -1,4 +1,4 @@
-# Evolution e1 of nas100_orb30_break@v1 (C-0169): for reading only, never loaded, backfilled or traded.
+# Evolution e1 of nas100_orb30_break@v1 (C-0274): for reading only, never loaded, backfilled or traded.
 # The chain's version, if any, is in strategies/nas100_orb30_break/; results/EVOLUTIONS.md.
 tsf: '1.0'
 meta:
@@ -6,7 +6,7 @@ meta:
   version: 1e1
   name: NAS100 30-minute opening range break, stop at the range middle
   author: manager
-  created: 2026-10-11
+  created: 2026-10-15
   scope: {type: general}
   description: '[GENERAL] Works on: NAS100. index_orb''s opening-order-imbalance edge (+0.15R a trade, 1,687 trades
     on 10 years after costs, results/BACKFILL.md), rebuilt to survive real fills. The cost stress jobs show index_orb
@@ -24,22 +24,26 @@ meta:
   lineage:
     parent: nas100_orb30_break@v1
     origin: evolver
-    created: 2026-10-11T19:25Z
+    created: 2026-10-15T05:02Z
     changes:
-    - {path: evolution.optional_filters.with_prev_day_l, from: 'off', to: 'on'}
+    - path: evolution.optional_filters.inv_range100_min
+      from: 'off'
+      to: 'on'
+      invented: {feature: range100, op: '>=', cut: 0.964, side: null}
     evidence:
-      chain: C-0169
+      chain: C-0274
       evolution: 1
-      why: 'the climb (T-69): each step better than the one before on train (decide.climb_better), the pick at least
-        the base''s total and R a trade on check (decide.climb_check)'
-      steps: [+with_prev_day_l]
+      why: 'the climb (T-69): each step better than the one before on train (decide.climb_better: by the swing score
+        since T-120), the pick at least the base''s score with a total above 0 on check (decide.climb_check)'
+      steps: ['+inv_range100_min [invented: range100 >= 0.964]']
       window:
         train: ['2016-04-01', '2023-04-01']
         check: ['2023-04-01', '2026-04-01']
       train:
-        base: {n: 1582, total_r: -97.65, r_per_trade: -0.062}
-        new: {n: 1428, total_r: -63.77, r_per_trade: -0.045}
+        base: {n: 1582, total_r: -97.65, r_per_trade: -0.062, score: -2.004}
+        new: {n: 370, total_r: 33.34, r_per_trade: 0.09, score: 1.475}
       check: {base: null, new: null}
+      invented: ['+inv_range100_min [invented: range100 >= 0.964]']
 market:
   symbols: [NAS100]
   timeframes: [M5]
@@ -57,11 +61,9 @@ indicators:
   pd: {fn: prev_day, rollover: '16:00'}
   big: {fn: structure, swing: 3, tf: D1}
 filters:
-  both:
-  - {name: orb_done, when: orb.complete}
-  - {name: orb_size, when: orb.size > $min_range_atr * atr_d}
-  long:
-  - {name: with_prev_day_l, when: close > pd.close}
+- {name: orb_done, when: orb.complete}
+- {name: orb_size, when: orb.size > $min_range_atr * atr_d}
+- {name: inv_range100_min, when: '((close - lowest(low, 100)) / (highest(high, 100) - lowest(low, 100))) >= 0.964'}
 open:
   long:
     trigger: cross_above(close, orb.high)
@@ -89,6 +91,7 @@ evolution:
   - {name: daily_trend_s, when: big.dir == -1, side: short}
   - {name: with_prev_day_l, when: close > pd.close, side: long}
   - {name: with_prev_day_s, when: close < pd.close, side: short}
+  - {name: inv_range100_min, when: '((close - lowest(low, 100)) / (highest(high, 100) - lowest(low, 100))) >= 0.964'}
   max_changes_per_version: 2
   objective: expectancy_r
 learn:
