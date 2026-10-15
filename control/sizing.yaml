@@ -1,4 +1,14 @@
-# Equal-swing sizing (research/sizing.py fills it once a month). enabled: false = no effect; the owner switches it on (T-126).
+# Equal-swing sizing (research/sizing.py, monthly). enabled: false = no effect; the owner switches it on (T-126).
 enabled: false
-target_sd_day:
-weights: {}
+target_sd_day: 1.5934
+weights:
+  index_orb: 0.88
+  supertrend_ema200_trend: 1.158
+updated: '2026-10-12'
+from:
+  index_orb:
+    version: v2
+    sd_day: 1.8114
+  supertrend_ema200_trend:
+    version: v7
+    sd_day: 1.3755

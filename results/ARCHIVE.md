@@ -3,8 +3,7 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- formation **silver_lags_gold_daily_break**: superseded by silver_lags_gold_daily_break_wide (the same claim on more data: rejected); 91 events; excess +0.15 R
-- formation **silver_lags_gold_daily_break_wide**: rejected; 2,474 events; excess -0.01 R; as a trade -0.15R after costs on 4,618
+- nothing
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-15 · **usdjpy_london_open_momentum** · 3Y +0.018R/tr on 776 (not above +0.02: no edge now), 10Y -107.5R (-0.04R/tr) on 2590: none overall
