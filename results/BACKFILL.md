@@ -1,5 +1,5 @@
-# BACKFILL  2026-10-15 01:41 UTC
-cells 1348: done 1348
+# BACKFILL  2026-10-15 02:24 UTC
+cells 1352: done 1352
 engine: ready
 read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge shows only when the interval stays above 0; ! = data warning (below); 5Y/10Y run first where 3Y is promising or 1Y or 3Y is positive, the other tracks last in the Lab's free time (held = waiting for 3Y, or for its symbol's history to finish downloading); stale = done under an older cost model, running again under costs v3; score = the version's swing score, its total R ÷ (sd of its daily R × √days) over all its tracks: the climb and the switch compare versions by it (CLAUDE.md task F, docs/EVOLUTION.md §4.2)
 
@@ -71,6 +71,7 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | keltner_breakout@v7 | +29.7R 734tr (+0.04R/tr ±0.10) score +0.51 | +139.5R 2246tr (+0.06R/tr ±0.06) score +1.44 | +146.8R 3667tr (+0.04R/tr ±0.04) score +1.24 | +103.5R 6812tr (+0.02R/tr ±0.03) score +0.63 ! |
 | keltner_d1_trend@v1 | +11.0R 46tr (+0.24R/tr ±0.47) score +0.83 n<100 | +38.6R 131tr (+0.29R/tr ±0.25) score +1.91 | +55.5R 197tr (+0.28R/tr ±0.20) score +2.26 | +43.4R 377tr (+0.12R/tr ±0.13) score +1.42 ! |
 | keltner_first_pullback@v1 | -49.0R 124tr (-0.40R/tr ±0.18) score -3.19 | +8.4R 415tr (+0.02R/tr ±0.12) score +0.26 | +2.7R 675tr (+0.00R/tr ±0.10) score +0.07 | -82.0R 1281tr (-0.06R/tr ±0.07) score -1.50 ! |
+| liquidity_sweep_mtf_xauusd@v1 | -39.4R 29tr (-1.36R/tr ±0.14) score -3.74 n<100 | -44.0R 32tr (-1.38R/tr ±0.13) score -4.01 n<100 | -44.0R 32tr (-1.38R/tr ±0.13) score -4.00 n<100 | -49.0R 35tr (-1.40R/tr ±0.12) score -4.30 n<100 |
 | lw_vol_breakout_f@v1 | +17.5R 247tr (+0.07R/tr ±0.18) score +0.63 | +18.2R 732tr (+0.02R/tr ±0.10) score +0.40 | -36.5R 1210tr (-0.03R/tr ±0.08) score -0.63 | -5.2R 2350tr (-0.00R/tr ±0.06) score -0.06 |
 | m15_exhaustion_reversal@v1 | +0.8R 1tr score +1.00 n<100 | -0.1R 7tr (-0.01R/tr ±0.62) score -0.04 n<100 | -1.4R 10tr (-0.14R/tr ±0.52) score -0.45 n<100 | +2.2R 17tr (+0.13R/tr ±0.37) score +0.59 n<100 |
 | nas100_macd_session@v1 | -5.8R 119tr (-0.05R/tr ±0.16) score -0.52 | +17.9R 361tr (+0.05R/tr ±0.09) score +0.92 | +46.3R 599tr (+0.08R/tr ±0.07) score +1.87 | -34.5R 1180tr (-0.03R/tr ±0.05) score -1.01 |

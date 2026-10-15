@@ -1,0 +1,63 @@
+# Harvested from explore-20261015-0201#3 by the free research agents (2026-10-15); imported untested (T-64).
+formation: '1'
+id: gold_rsi_extreme_ema_reversion
+name: Gold RSI(14) extreme reverts to EMA20
+kind: reversal
+source:
+  type: practitioner
+  ref: 'pro-scalper.com, Gold Mean Reversion Strategy: Fade RSI Extremes on XAUUSD'
+  link: https://www.pro-scalper.com/xauusd-strategies/gold-mean-reversion
+  summary: 'Vendor claim: on XAUUSD H1, after RSI(14) closes above 75 (short) or below 25 (long), price returns to the 20-EMA
+    within ~3 candles about 68% of the time; after a full H1 body close outside the 20/2 Bollinger band, price returns inside
+    the band within 3-5 candles ~73% of the time. Stop 10-15 pips beyond the swing extreme.
+
+    '
+  harvest: explore-20261015-0201#3
+description: 'XAUUSD H1: RSI(14) closes beyond 75/25 (extreme), then the next candle closes back toward the 20-EMA. The formation
+  is the RSI extreme cross; the claim is a move back toward the mean (this engine''s parameters trade it with a 1-ATR stop
+  and an ATR target, so the exact 68% mean-return claim is an approximation here).
+
+  '
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - H1
+params: {}
+indicators:
+  rsi:
+    fn: rsi
+    length: 14
+  ema:
+    fn: ema
+    length: 20
+detect:
+  long: cross_below(rsi, 25)
+  short: cross_above(rsi, 75)
+claim:
+  horizon_bars: 3
+  direction: with
+  move_atr: 0.5
+status: rejected
+results:
+  tested: '2026-10-15'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 880
+  excess_r: 0.018
+  ci: [-0.019, 0.056]
+  p: 0.42057
+  q: 0.8473
+  hit: 0.632
+  baseline_hit: 0.569
+  backtest:
+    trades: 956
+    e_r: -0.061
+    ci: [-0.098, -0.023]
+    pf: 0.82
+    total_r: -58.1
+    cost_atr: 0.095
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.02 R, 90% CI top +0.06 < 0.1; as a trade -0.06R after costs on 956'
+  report: results/formations/gold_rsi_extreme_ema_reversion.md

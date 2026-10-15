@@ -75,6 +75,7 @@ families:
   keltner_first_pullback: {enabled: false}   # under test (Inventor, 2026-10-15): the first pullback to the mid-line after keltner v6's 2.5-ATR break
   keltner_d1_trend: {enabled: false}   # under test (Inventor, 2026-10-15): the daily Keltner break held to the daily mid-line (direction 2)
   vortex_approx_15m: {enabled: false}   # harvested explore-20261015-0106#1 2026-10-15
+  liquidity_sweep_mtf_xauusd: {enabled: false}   # harvested explore-20261015-0201#1 2026-10-15
 #  london_breakout: {enabled: true, pin: [v3], prune: [v2, v5], note: "v3 best E after costs"}
 #  rsi2_reversion:  {enabled: false, note: "E CI < 0 in all 4 variants"}
 

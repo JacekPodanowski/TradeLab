@@ -3,7 +3,8 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- nothing
+- formation **gold_rsi_extreme_ema_reversion**: rejected; 880 events; excess +0.02 R; as a trade -0.06R after costs on 956
+- formation **session_vwap_stretch_fade**: rejected; 5,041 events; excess -0.01 R; as a trade -0.18R after costs on 9,310
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-15 · **usdjpy_london_open_momentum** · 3Y +0.018R/tr on 776 (not above +0.02: no edge now), 10Y -107.5R (-0.04R/tr) on 2590: none overall
@@ -117,9 +118,11 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-10-03 · **ema_pullback** · 3Y -0.10R/tr ±0.02 on 9612 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02)
 - strategy: 2026-10-03 · **donchian_trend** · 3Y -0.05R/tr ±0.04 on 4683 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02)
 - formation: 2026-10-15 · **sixty_min_range_reversal** · rejected; 80,759 events; excess +0.01 R; as a trade -0.34R after costs on 103,814
+- formation: 2026-10-15 · **session_vwap_stretch_fade** · rejected; 5,041 events; excess -0.01 R; as a trade -0.18R after costs on 9,310
 - formation: 2026-10-15 · **range20_failed_breakout** · rejected; 101,106 events; excess -0.00 R; as a trade -0.18R after costs on 124,035
 - formation: 2026-10-15 · **nr7_compression_breakout** · rejected; 17,331 events; excess -0.01 R; as a trade -0.12R after costs on 18,474
 - formation: 2026-10-15 · **momentum12_exhaustion** · rejected; 38,249 events; excess +0.01 R; as a trade -0.17R after costs on 42,586
+- formation: 2026-10-15 · **gold_rsi_extreme_ema_reversion** · rejected; 880 events; excess +0.02 R; as a trade -0.06R after costs on 956
 - formation: 2026-10-15 · **four_bar_run_breakout** (+ its inverse) · rejected (its inverse too); 22,988 events; excess -0.04 R
 - formation: 2026-10-15 · **crt_sweep_reversal** · rejected; 131,071 events; excess +0.00 R; as a trade -0.17R after costs on 136,912
 - formation: 2026-10-14 · **sr_touch_count_bounce** (+ its inverse) · rejected (its inverse too); 1,806,159 events; excess -0.00 R
@@ -539,6 +542,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 ## Looks broken, not failed (never archived: a fix, or the Inventor)
 - strategy **apex_180d_breakout**: v1: 31 trades over 10Y (under 100): untestable, the rules are too narrow
 - strategy **concretum_donchian_trend**: v1: 41 trades over 10Y (under 100): untestable, the rules are too narrow
+- strategy **liquidity_sweep_mtf_xauusd**: v1: 35 trades over 10Y (under 100): untestable, the rules are too narrow
 - strategy **m15_exhaustion_reversal**: v1: 17 trades over 10Y (under 100): untestable, the rules are too narrow
 - strategy **xagusd_h1_ema_cross**: v1: 16 trades over 10Y (under 100): untestable, the rules are too narrow
 - strategy **xrp_d1_adx_directional**: v1: 59 trades over 10Y (under 100): untestable, the rules are too narrow
@@ -564,6 +568,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - **ichimoku_tk_cloud**: 3Y +0.159R/tr on 1451 works now, but 10Y -97.3R (-0.02R/tr) on 4506: a new regime, or luck? (with the Inventor since 2026-10-13)
 - **index_trend_hold**: 3Y +0.043R/tr on 362 works now, but 10Y -32.6R (-0.03R/tr) on 1215: a new regime, or luck? (with the Inventor since 2026-10-12)
 - **keltner_first_pullback**: 3Y +0.020R/tr on 415 works now, but 10Y -82.0R (-0.06R/tr) on 1281: a new regime, or luck? (with the Inventor since 2026-10-15)
+- **liquidity_sweep_mtf_xauusd**: 10Y done with 35 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-15)
 - **lw_vol_breakout_f**: 3Y +0.025R/tr on 732 works now, but 10Y -5.2R (-0.00R/tr) on 2350: a new regime, or luck? (with the Inventor since 2026-10-12)
 - **m15_exhaustion_reversal**: 10Y done with 17 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-15)
 - **nas100_macd_session**: 3Y +0.050R/tr on 361 works now, but 10Y -34.5R (-0.03R/tr) on 1180: a new regime, or luck? (with the Inventor since 2026-10-11)

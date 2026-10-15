@@ -1,0 +1,73 @@
+# Harvested from explore-20261015-0201#1 by the free research agents (2026-10-15); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: liquidity_sweep_mtf_xauusd
+  version: 1
+  name: Multi-Timeframe Liquidity Sweep Reversal XAUUSD
+  author: webharvester
+  created: '2026-10-15'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD. M1-triggered liquidity sweep: a candle wicks >=40 pips beyond the prior N-bar
+    extreme then closes back inside, in the reversal direction; SL 3 pips beyond the sweep wick, TP via RR. Extracted from
+    glitchX-Harshit/liquidity-sweep-reversal-bot (Python sweep_detector.py; MIN wick/range 0.25, MAX body/range 0.60, buffer
+    40 pips). Source''s live config analyses H1 only.
+
+    '
+  tags:
+  - liquidity
+  - sweep
+  - reversal
+  - xauusd
+  source: explore-20261015-0201#1
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - M1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 8h
+params:
+  lookback: 20
+  buf: 4.0
+  sl_pips: 0.3
+  rr: 6.0
+  max_hold_bars: 480
+indicators:
+  atr:
+    fn: atr
+    length: 14
+open:
+  long:
+    trigger: low <= lowest(low, $lookback)[1] - $buf and close > open and close >= lowest(low, $lookback)[1] and (min(open,
+      close) - low) >= 0.25 * (high - low) and abs(close - open) <= 0.60 * (high - low)
+    order:
+      type: market
+  short:
+    trigger: high >= highest(high, $lookback)[1] + $buf and close < open and close <= highest(high, $lookback)[1] and (high
+      - max(open, close)) >= 0.25 * (high - low) and abs(close - open) <= 0.60 * (high - low)
+    order:
+      type: market
+  one_position: true
+close:
+  stop_loss:
+    pips: $sl_pips
+  take_profit:
+    r: $rr
+  time_exit_bars: $max_hold_bars

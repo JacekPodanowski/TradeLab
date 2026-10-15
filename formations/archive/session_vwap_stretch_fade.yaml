@@ -1,0 +1,68 @@
+# Harvested from explore-20261015-0201#2 by the free research agents (2026-10-15); imported untested (T-64).
+formation: '1'
+id: session_vwap_stretch_fade
+name: Session-VWAP stretch fade
+kind: reversal
+source:
+  type: practitioner
+  ref: goldhunts.com, Gold Mean Reversion
+  link: https://goldhunts.com/gold-strategies/gold-mean-reversion
+  summary: 'Gold rotates around session VWAP most of the time; when price stretches 2.0-2.5 ATR(14) away and prints a rejection
+    candle back toward the anchor, it tends to return to VWAP. Source warns it must not be traded on trend days (regime filter:
+    >=2 VWAP crosses, no consecutive higher-highs/higher-lows).
+
+    '
+  harvest: explore-20261015-0201#2
+description: 'XAUUSD M15: a candle closes at or beyond 2x ATR14 from session VWAP and reverses (closes back toward VWAP).
+  Source also requires a rotational regime (>=2 VWAP crosses this session); a simplified price-only proxy is used here, so
+  treat the regime filter as a variant TradeLab can add.
+
+  '
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - M15
+session:
+  timezone: UTC
+  windows:
+  - - 09:30
+    - '20:00'
+params:
+  atr_mult: 2.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  vwap:
+    fn: vwap
+detect:
+  long: close <= vwap.value - $atr_mult * atr and close > open
+  short: close >= vwap.value + $atr_mult * atr and close < open
+claim:
+  horizon_bars: 10
+  direction: with
+  move_atr: 1.0
+status: rejected
+results:
+  tested: '2026-10-15'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 5041
+  excess_r: -0.011
+  ci: [-0.034, 0.011]
+  p: 0.40485
+  q: 0.8272
+  hit: 0.441
+  baseline_hit: 0.447
+  backtest:
+    trades: 9310
+    e_r: -0.18
+    ci: [-0.196, -0.164]
+    pf: 0.68
+    total_r: -1674.3
+    cost_atr: 0.173
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.01 R, 90% CI top +0.01 < 0.1; as a trade -0.18R after costs on 9310'
+  report: results/formations/session_vwap_stretch_fade.md
