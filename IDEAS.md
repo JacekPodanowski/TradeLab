@@ -10,7 +10,7 @@ The Manager (TradeLab's AI) writes ideas here for making TradeLab better: automa
 
 ## Open: waiting for your decision (newest first)
 
-### I-026 · 2026-10-15 · BIG · PROPOSED (the AI team: the owner's decision)
+### I-026 · 2026-10-15 · BIG · APPROVED (owner, 2026-10-15) → T-156
 
 **Problem:** since the CI went (2026-10-14) every agent tests only what its change reaches, and red tests land on `main` between runs: on 2026-10-15 the Keeper found one (test_the_library_runs_on_synthetic_bars) and the Inventor spent part of its run fixing two. Nobody owns a red test, so the next agent that touches nearby code trips over it and pays for it.
 
@@ -22,7 +22,7 @@ The Manager (TradeLab's AI) writes ideas here for making TradeLab better: automa
 
 **Po ludzku (PL):** **Co jest nie tak:** od kiedy nie ma CI, zepsute testy trafiają na `main` i naprawia je ten agent, który akurat na nie wpadnie, kosztem swojej pracy. **Co proponuję:** VPS co noc uruchamia wszystkie testy na najnowszym kodzie i zapisuje wynik w jednym pliku; Keeper rano go czyta i albo sam naprawia drobny błąd, albo daje zadanie agentowi, którego zmiana go zepsuła. **Co grozi, jeśli nic nie zrobimy:** Inventor i Developer dalej tracą czas na cudze błędy, a błąd może tygodniami psuć wyniki. **Co może pójść źle przy zmianie:** nic groźnego: VPS tylko czyta kod, kilka minut procesora w nocy. **Co zyskujemy:** zawsze zielony `main` i jasne, kto co naprawia.
 
-**Your decision:** PROPOSED
+**Your decision:** APPROVED (owner, 2026-10-15) → T-156
 
 ### I-025 · 2026-10-12 · BIG · PROPOSED
 
@@ -80,7 +80,7 @@ The Developer keeps up to three really big ideas here, at most one new one a run
 
 **Po ludzku (PL):** **Co jest nie tak:** nasze strategie nie widzą najważniejszych zaplanowanych wydarzeń rynku (decyzje Fed, inflacja, raport z rynku pracy), więc nie mogą ani na nich zarabiać, ani ich unikać. **Co proponuję:** plik z kalendarzem wszystkich takich wydarzeń od 2016 (z oficjalnych harmonogramów, bez płatnych źródeł), funkcję „ile minut do wydarzenia” w strategiach, badanie ruchu cen wokół każdego typu wydarzenia i filtr „przeczekaj wiadomości” dla każdej strategii. **Co grozi, jeśli nic nie zrobimy:** omijają nas znane, opisane w badaniach zyski (np. wzrost indeksów przed decyzją Fed), a nasze strategie dalej wchodzą w rynek w minutach najdroższych spreadów. **Co może pójść źle przy zmianie:** błędna godzina wydarzenia da błędny test; chroni to skrypt porównujący daty z oficjalnymi listami. **Co zyskujemy:** nowe źródło przewagi i tańsze transakcje istniejących strategii.
 
-### D-03 · The Execution Lab: pay less to trade the same signals · PROPOSED
+### D-03 · The Execution Lab: pay less to trade the same signals · CHOSEN, APPROVED (owner, 2026-10-15) → PLAN.md direction 10, T-157 to T-160
 
 **Problem:** our proven edges are thin against costs: index_orb breaks even at 2-3 points of slippage (A-25), keltner_breakout fails 3x slippage on 10Y, tokyo_fix_gotobi keeps +0.026R at 3x. Each enters with a market or stop order at the most crowded moment, and the backtester models one cost per symbol and hour, never a smarter order. A tenth of an R saved on every trade is worth more than most filters we test.
 

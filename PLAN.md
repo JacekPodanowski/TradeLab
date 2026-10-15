@@ -174,6 +174,8 @@ go on top; the owner's (`for: owner`) are saved in TODO.md → For you.
    holding its symbol, every version against its random entries); (3) risks: drift bets fail together, size them as one bet, test the years the trend fell (**started 2026-10-15**: Inventions 17); (4) the verdict
    for the owner: does a long-term book beat the day-trading one per unit of swing, in what share. Not counted in the
    10 proven (I-023) until the owner says how the two books are scored.
+10. **The Execution Lab** (owner-chosen 2026-10-15, IDEAS.md D-03; the Developer's): pay less for the same signals: (1) measured costs (T-157; NAS100's
+   demo slippage is ~10x the model), (2) limit entries in the backtester (T-158), (3, 5) the execution job and results/EXECUTION.md (T-159), (4) the Trader (T-160).
 
 ## Next improvements (task G, the Inventor's)
 
@@ -191,10 +193,8 @@ rule gets its test in the same run (CLAUDE.md, Rules of work 11).
 - 2026-10-15 · Dead: keltner_first_pullback (10Y -82R on 1,281: the first dip after a break is no entry); golden_master v9 (the signal exit).
 - 2026-10-15 · Dead: ger40_four_ema_long (every stop 150-350 points earns ~+0.01R a trade; the climb found nothing), left to the archive rule.
 - 2026-10-15 · The climb's base under test is the best finished version by the 10Y score, not the newest (keltner v7, golden_master v8 had climbed).
-- 2026-10-14 · The evolver invents filters (T-144 part 1: exits and entries are part 2); direction 9 part 2 (results/COMPARE.md).
-- 2026-10-14 · Sweeps read the evolver's default ranges (a role alone); dead: the signal exit kind for ichimoku_tk_cloud, fx_ema_cross_daily_trend, turtle_fixed_bracket.
+- 2026-10-14 · The evolver invents filters (T-144 part 1: exits and entries are part 2); direction 9 part 2 (results/COMPARE.md); sweeps read the evolver's default ranges (a role alone); dead: the signal exit kind for ichimoku_tk_cloud, fx_ema_cross_daily_trend, turtle_fixed_bracket.
 - 2026-10-13 · Sentiment in the engine: the `sentiment` indicator (point in time) and K-mass-003's two formations.
 - 2026-10-13 · Direction 8 part 4; dead: jp225_orb, london_open_orb (index_orb is NAS100-only), bb_rsi_mean_reversion_h4 v2, rsi_trend_pullback v2, us_close_trend_long.
 - 2026-10-12 · Direction 9 part 1, the baselines (results/BASELINES.md); the meta-label filter (T-79): no help on either winner.
-- 2026-10-11 and older: validate refuses unread `close:` keys; the timing placebo (A-32); supertrend v2 over v1; the proven rules don't carry to other markets; the evolver's plateau score and
-  CPCV; the Formationer fixed; the random-direction placebo; cost stress for research jobs (A-25).
+- 2026-10-11 and older: validate refuses unread `close:` keys; the timing placebo (A-32); supertrend v2 over v1; the proven rules don't carry to other markets; the evolver's plateau score and CPCV; the Formationer fixed; the random-direction placebo; cost stress for research jobs (A-25).
