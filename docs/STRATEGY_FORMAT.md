@@ -158,6 +158,8 @@ market:
   avoid: []                    # general only; symbol@timeframe tracks with proven negative results
 ```
 
+A hand-made version may add a track to `avoid` (a **market drop**, owner 2026-10-15) only when its parent's own backfill rows (`results/data/backtests.csv`) show that track below 0 on 3Y, 5Y and 10Y, each with ≥ 100 trades and the 90% interval wholly below 0; the drop is the version's only change, listed in `lineage.changes` as `{path: market.avoid, from: [...], to: [...]}`. `tradelab validate` checks it (`strategy/drop.py`, codes `E_DROP_*`).
+
 **Several timeframes at once.** Every combination of symbol × timeframe runs as its own **track**, in parallel and fully independently. For example, `EURUSD@M5` and `EURUSD@M15` each have their own positions, `max_per_day`, `one_position` and statistics. That's how the bot finds out which timeframe suits a strategy best, per symbol, without you creating separate files. (`timeframe: M5` still works as shorthand for a single timeframe.)
 
 - Indicator lengths are in **bars**, so `ema 20` on M5 looks back 100 minutes and on M15 looks back 5 hours. Testing that difference is the point of running several timeframes.

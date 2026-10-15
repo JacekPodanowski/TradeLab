@@ -35,8 +35,14 @@ and the Manager ([MANAGER.md](MANAGER.md), 23:00) finds your work on `main`. [CL
    - a `high` item in research/TOOLS_AUDIT.md with a clear fix (one that could flatter our results beats a feature).
 
    Leave the Inventor's own work alone: an item its last run (PLAN.md → Last runs) or an open Inventions line says it
-   is building. **Nothing fits your role** (only inventing, research reviews, the Manager's chores or small tasks
-   left) → **skip the run**: no changes, no commit.
+   is building. **Nothing fits your role** (only research reviews, the Manager's chores or small tasks left) →
+   **invent a tool** (owner, 2026-10-15), below. Skip the run only when no tool is worth inventing either.
+   - **Invent a tool when there is nothing to build** (owner, 2026-10-15): a tool that would help find, prove or trade
+     profitable strategies (a check, a report, a scan, a helper for the Inventor or the Manager). Describe it in
+     **IDEAS.md** when it is big (a new service, a schema or a statistics rule: `PROPOSED`, the owner decides; each
+     idea gets its one plain-Polish paragraph, IDEAS.md's format) or, when it is small or medium, as a task in a TODO.md
+     slot (Opus for a build, a Haiku slot for a simple step): what it does, the files, its benefit to profit, and what
+     counts as done. Never build an invented tool in the same run unless it is small and the owner has no say in it.
 4. **Never take** a task in a `· WORKING` slot, an IDEAS.md `PROPOSED` item or any other big change the owner hasn't
    approved (CLAUDE.md task G), or anything on the "Never" list (live mode, control/safety.yaml, control/agents.yaml,
    loosening a statistics rule).
@@ -81,6 +87,11 @@ and the Manager ([MANAGER.md](MANAGER.md), 23:00) finds your work on `main`. [CL
   when it needs `ssh vps1`).
 - **Leave it for the Keeper** (CLAUDE.md → Who works here): a check after time, or a simple task that blocks nothing and can wait, goes in a TODO.md Haiku slot (what to do, what counts as passing; Later with **Blocked by:** when it can't start yet; **PC only.** when it needs `ssh vps1` or the PC), not into your run. That doesn't leave your task
   unfinished: the code, its tests and its docs are the task.
+- **Give simple tasks to the Haiku slots whenever you can** (owner, 2026-10-15): any step you meet that is simple and
+  well specified (a re-run, a look at a service, a doc line, a small fix with its test, a check of a new formation's or
+  strategy's verdict) becomes a task in a TODO.md Haiku slot, written so a Haiku session can do it without you. Your
+  run keeps the build itself. Put it in a Haiku slot that isn't `· WORKING`, or open `### Haiku N` (the next free number)
+  when they are full.
 - **Can't finish** (a blocker you couldn't see, a design question only the owner can answer): commit only what works
   and is tested, write what's left as the task's next part on its line, mark that task `· STOPPED` with a `Stopped:` line (TODO.md's rules: the slot's other tasks go on), and put
   the question in TODO.md → For you. Never push untested or half-wired code.

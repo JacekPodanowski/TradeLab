@@ -42,8 +42,6 @@ The Manager (TradeLab's AI) writes ideas here for making TradeLab better: automa
 
 Not proposals yet: moved from TODO.md on 2026-09-30. When one becomes worth building, write it up under **Open** as `PROPOSED`.
 
-- **Two or three free research agents at once, kept apart by tags** (owner, 2026-10-06; only if one agent turns out too slow): each topic in research/topics.yaml gets `tags:` for the sites or site groups it will use (`reddit`, `tradingview`, `github`, `ssrn`, `mql5` …); the harvester starts the top waiting topic whose tags share none with a running topic, up to `free_research.agents_at_once` (control/agents.yaml, the owner's), so two agents never hit Reddit (or any one site) together and never research the same ground. A topic without tags runs alone. *Po ludzku:* zamiast jednego darmowego badacza naraz mogłyby pracować dwa lub trzy, ale nigdy na tej samej stronie (np. dwa na Reddicie naraz = blokada); Python pilnuje tego etykietami tematów.
-
 - **VIX as a signal** (not traded): a strategy reads another symbol's values (e.g. `vix@D1 > 25` as a risk-off filter for NAS100 and gold). Needs a VIX source (the broker has no VIX symbol mapped) and cross-symbol data in strategies. Natural gas (`XNGUSD`) could join the symbol policy once the cost model covers it.
 
 ---

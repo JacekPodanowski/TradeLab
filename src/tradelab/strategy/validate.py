@@ -29,6 +29,7 @@ from .series import DAYS, parse_duration, parse_hm, split_key
 from .orders import entry_orders
 from .spec import (ALL_TFS, OVERRIDABLE, OVERRIDE_KEY, RESERVED_TOP, TOP_10, TOP_11, TRADING_TFS, VERSIONS, SpecError, load,
                    track_doc, tracks)
+from . import drop as D
 from . import params as P
 from . import synthetic
 
@@ -201,6 +202,7 @@ def _meta(rep, doc, path: Path, root):
             rep.add("E_SCHEMA", f"an inverted strategy's id must be <parent family>_inv: expected "
                                 f"{parent.split('@')[0]}_inv", "meta.id")
     _one_change(rep, doc, mid, lin, origin, root)
+    _drop(rep, doc, mid, lin, root)
     scope = meta.get("scope")
     first = str(meta.get("description") or "").strip().splitlines()[0] if meta.get("description") else ""
     if not isinstance(scope, dict) or scope.get("type") not in ("general", "adjusted"):
@@ -257,6 +259,47 @@ def _one_change(rep, doc, mid, lin, origin, root) -> None:
             rep.add("W_SAME_MARKETS", f"market.{key} differ from {parent}'s: a version trades its parent's markets, so "
                     "it compares like for like; new markets are a new family (INVENTOR.md)", f"market.{key}",
                     level="warning")
+
+
+def _drop(rep, doc, mid, lin, root) -> None:
+    """A version may drop a track its parent trades (`market.avoid`) only when the parent's own history proves the
+    track below 0 on 3Y, 5Y and 10Y (strategy/drop.py), and the drop is its only change (owner, 2026-10-15)."""
+    if not isinstance(lin, dict):
+        return
+    parent = str(lin.get("parent") or "")
+    m = re.fullmatch(r"([a-z0-9_]+)@v(\d+)", parent)
+    if not m or m[1] != mid:
+        return
+    try:
+        pdoc = yaml.safe_load((Path(root) / "strategies" / m[1] / f"v{m[2]}.tsf.yaml").read_text(encoding="utf-8")) or {}
+    except (OSError, yaml.YAMLError):
+        return
+    lost = [t for t in D.tracks(pdoc.get("market")) if t not in D.tracks(doc.get("market"))]
+    if lost:
+        rep.add("E_DROP_ONLY", f"a version can't bring back a track its parent avoids: {', '.join(lost)}", "market.avoid")
+    new = D.added(doc, pdoc)
+    if not new:
+        return
+    changes = [c for c in lin.get("changes") or [] if isinstance(c, dict)]
+    others = [str(c.get("path")) for c in changes if c.get("path") != "market.avoid"]
+    if others:
+        rep.add("E_DROP_ONLY", f"a market drop is the version's only change (also {', '.join(others)})",
+                "meta.lineage.changes")
+    if not any(c.get("path") == "market.avoid" for c in changes):
+        rep.add("E_DROP_ONLY", "name the drop in lineage.changes: {path: market.avoid, from: [...], to: [...]}",
+                "meta.lineage.changes")
+    pm = pdoc.get("market") or {}
+    symbols, tfs = set(pm.get("symbols") or []), set(pm.get("timeframes") or [pm.get("timeframe")])
+    rows = D.evidence(root)
+    for t in new:
+        sym, _, tf = t.partition("@")
+        if sym not in symbols or tf not in tfs:
+            rep.add("E_DROP_TRACK", f"{t} isn't a track of {parent}", "market.avoid")
+            continue
+        why = D.judge(rows, parent, t)
+        if why:
+            rep.add("E_DROP_EVIDENCE", f"{t} isn't proven bad on {parent} (results/data/backtests.csv): "
+                    + "; ".join(why), "market.avoid")
 
 
 def _market(rep, doc, root, broker):
