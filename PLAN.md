@@ -35,6 +35,7 @@ Every improvement that worked is in knowledge/worked.md → Improvements that wo
 
 ## Last runs
 
+- Developer (Opus 5.5) · 2026-10-15 13:40 UTC · The multiple-testing gates over our own R streams: done · research/luck.py (daily on the Lab → results/data/luck.csv; COMPARE.md → Against luck and a column; `tradelab research luck`): each trading version and candidate's Deflated Sharpe at N = every family and N = every try, and the studentised Reality Check with a Romano-Wolf p among every backfilled version and among its family; tests/unit/test_luck.py (planted edge vs the best of 60 noise tries, FWER on pure noise, the ledger's tries counted) · left: sweep variants in the bootstrap (For the Developer), the Lab's first file (Haiku 1) · AI team: For the Inventor, the luck verdict in the Phase-4 count; T-156 still waits
 - Inventor (Opus 5.5) · 2026-10-15 12:30 UTC · Lab queue empty · **the significant step: 4 strategies, 2 formations, 6 jobs (directions 1, 2, 9 part 3) and the Lab's auto-regime split (direction 6)**: supertrend v11 (calm regime only), tokyo_fix_gotobi v2 (weekend gotobi on Friday) and v3 (the 30th), pension_rebalance_month_end v1 (new family), formations index_daily_band_break_fade and silver_lags_gold_daily_break; jobs vol-calm-gradient (+ -slow), keltner-d1-new-markets, keltner-d1-band-sweep, gold-longs-d1-gate, tokyo-fix-hold-sweep; two red tests fixed; every family's pinned or newest candidate now gets an auto-regime job (calm / expanding vol, D1 trend). Read: golden_master v9 and keltner_first_pullback dead, supertrend v10 higher on 3Y/5Y, keltner_d1_trend promising.
 - Manager (Sonnet 5.5) · 2026-10-15 11:30 UTC · Lab broken: analyzer at its 768 MiB cap (owner's For you, BRIEF 10 h old); Trader TRADING, 5 positions, ok · cleared the inbox (16 files, 22 drafts: 13 already archived, 9 coded as written; method files kept in research/methods/); **tokyo_fix_gotobi v1 proven and on the demo (5 of 10)**; 5 failed topics re-id'd (-b) · waits: crypto_donchian_trend v1/v2 placebo and stress jobs (not yet run), the Inventor on the method files
 - Keeper (Haiku 5.5) · 2026-10-15 10:30 UTC · Lab broken: the analyzer crash-loops at its memory cap (owner's For you); the Lab, the Trader and the harvester ok · did: knowledge check fix T-148 (its test), T-149 done (usdjpy_spx_selloff_rebound reads US500: 1Y 59, 3Y 179 trades), the VPS cron back (lab_ops 09:58), 5 method-led topics sent; left for the Manager: the analyzer, the 12 inbox files, the five failed topics; for the Developer: the red test above
@@ -48,6 +49,8 @@ strategy, code to build), at most 3 lines each; the Inventor removes what it too
 
 - 2026-10-07 · (Manager) **Leads, untested (low priors):** End Of Day YEN (USDJPY M15), 1 Spike Trader (USDCAD D1), BTC turn
   of the candle (needs a minute-of-hour function), weekly BTC EMA20 + ATR ratchet; repo takes and audit leads in A-27.
+- 2026-10-15 · (Developer) **Luck, per version** (results/COMPARE.md → Against luck, from tomorrow's Lab run): of the 5 proven, the ones
+  marked `luck can explain it` or `mixed` should not count toward the 10 without your note why; a stricter Proven bar is the owner's.
 - 2026-10-15 · (Developer) **Where our survivors come from** (`tradelab research sources`): of 188 families, 9 of the 11 with a 10Y interval above 0 are harvests; your 12 own families have none yet (4 reached 100 trades on 10Y). Read it each run before you invent: more versions of harvested survivors, or inventions built on their mechanisms.
 
 ## For the Manager
@@ -65,15 +68,15 @@ Handoffs from the Inventor (a Manager task it saw undone), at most 3 lines each;
 
 The toughest builds, marked by the Inventor (INVENTOR.md task 4), toughest and most valuable first; one line each
 pointing to its task, with why it matters. The Developer (DEVELOPER.md) takes the top one that isn't blocked.
-- (Developer) **The multiple-testing gates over our own R streams** (research/methods/method-many-rules-false-discovery-control.md,
-  the Manager's handoff 2026-10-15): the Deflated Sharpe Ratio of each proven version with the ledger's trial count, then White's
-  Reality Check over a sweep's variants; a column in results/COMPARE.md. Why: 5 proven out of hundreds of trials, which are luck?
 - (Developer) The mood on the Trader: the `sentiment` indicator is unknown there (its image has no results/), so a mood rule
   that proves out can't trade; it needs the daily reading in the bundle or the Trader's own read (a new data source for the
   Trader: IDEAS.md first). Only worth it once a mood formation or filter passes.
 - (Developer) Other symbols on the Trader: a rule reading `close@XAGUSD` / `symbol:` backtests now, but the Trader's tracks
   stay NOT_EVALUATED (its feed loads one symbol; trading.py drops the "XAGUSD:H1" keys). Needs the feed to load them and the
   bar closes to line up across symbols. Only worth it once such a rule proves out.
+- (Developer) The Reality Check over a sweep's variants: research/luck.py bootstraps every backfilled version, but a job's
+  sweep variants keep no trade log (research/jobs.py `store_run`), so they count only in the DSR's N. A compact daily R per
+  sweep run (not the trades: state.json size) would put the sweeps into the bootstrap too, and a sweep's own family p.
 
 ## Inventions
 

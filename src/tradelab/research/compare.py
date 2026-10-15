@@ -11,12 +11,16 @@ four backfill periods, research/candidates.py) against its yardstick, so a drift
                           `(timing)` rows; audit A-32): does its trigger pick better moments than any moment its
                           filters allow, or does the result come from the filters (a trend, a drift)?
 
+    every version         against luck: of everything we tried, would the best unskilled tries reach it? The
+                          Deflated Sharpe and the Reality Check of research/luck.py (results/data/luck.csv, written
+                          on the Lab, which holds the trades), shown here per period.
+
 A track's verdict against holding needs its own trades (archive.rule's min_trades, 100) in each of 3Y, 5Y and 10Y
 and the hold figure of the same period start (a stale baseline whose periods have not moved yet gives none):
 `beats holding` (a higher score in all three), `holding is better` (lower in all three), else `mixed`. The whole
 version (`ALL`) is shown for its score only: a basket of symbols has no single yardstick.
 
-Read only: results/data/backtests.csv (the analyzer), results/data/baselines.csv, results/jobs/*.md,
+Read only: results/data/backtests.csv (the analyzer), results/data/baselines.csv, results/data/luck.csv, results/jobs/*.md,
 control/portfolio.yaml, strategies/. Nothing is chosen here, so it adds no trial to the evidence ledger; how the two
 books are scored is the owner's (I-023, direction 9 part 4).
 
@@ -200,7 +204,7 @@ def _f(x, fmt: str = "{:.2f}") -> str:
     return "–" if x is None else fmt.format(x)
 
 
-def report(rws: list[dict], tim: dict, min_trades: int, now: datetime) -> str:
+def report(rws: list[dict], tim: dict, min_trades: int, now: datetime, lk: dict | None = None) -> str:
     by: dict[str, dict[tuple[str, str], dict[str, dict]]] = {}
     for r in rws:
         by.setdefault(r["version"], {}).setdefault((r["symbol"], r["tf"]), {})[r["period"]] = r
@@ -213,8 +217,8 @@ def report(rws: list[dict], tim: dict, min_trades: int, now: datetime) -> str:
              "at equal swing a higher score earns more, so a strategy's R and a symbol's points compare. "
              f"A verdict needs ≥ {min_trades} trades in each period; the periods end where the 6-month holdout begins.", "",
              "## Every version", "",
-             "| version | kind | demo | against holding (long-only tracks) | random entries: real vs anytime R, p (5Y · 10Y) | against random entries |",
-             "|---|---|---|---|---|---|"]
+             "| version | kind | demo | against holding (long-only tracks) | random entries: real vs anytime R, p (5Y · 10Y) | against random entries | against luck |",
+             "|---|---|---|---|---|---|---|"]
     for v in by:
         kind, demo = kinds[v]
         hold = "–"
@@ -226,7 +230,8 @@ def report(rws: list[dict], tim: dict, min_trades: int, now: datetime) -> str:
         t = tim.get(v) or {}
         rnd = " · ".join(f"{t[p]['real']:+.3f} vs {t[p]['anytime']:+.3f}, p {t[p]['p']:.3f}" if p in t else "–"
                          for p in PLACEBO_PERIODS)
-        lines.append(f"| {v} | {kind} | {'yes' if demo else ''} | {hold} | {rnd} | {timing_verdict(t, min_trades)} |")
+        lines.append(f"| {v} | {kind} | {'yes' if demo else ''} | {hold} | {rnd} | {timing_verdict(t, min_trades)} | "
+                     f"{luck_summary(lk or {}, v)} |")
     drift = [v for v in by if kinds[v][0] == "drift"]
     lines += ["", "## Long-only versions against holding their symbol", "",
               "Each cell: **the version's score / holding's score · worst drawdown in days of swing, the version's / "
@@ -255,9 +260,43 @@ def report(rws: list[dict], tim: dict, min_trades: int, now: datetime) -> str:
                                  + (f" · trend {_f(r.get('trend_score'))}" if r.get("trend_score") is not None else ""))
             lines.append(f"| {s} {tf} | {ns} | " + " | ".join(cells) + f" | {track_verdict(per, min_trades)} |")
         lines.append("")
+    lines += luck_section(lk or {}, list(by))
     lines += ["", "Numbers: results/data/compare.csv (one row per version × track × period). How a drift book and a "
               "day-trading book are scored together is the owner's (I-023; direction 9 part 4)."]
     return "\n".join(lines) + "\n"
+
+
+def luck_section(lk: dict, names: list[str]) -> list[str]:
+    """The luck table (research/luck.py): each version's Deflated Sharpe over the band of trial counts and its
+    Reality Check p among the library and among its family."""
+    from .luck import PERIODS as LP
+    lines = ["", "## Against luck", "",
+             "Of everything we ever backfilled, would the best unskilled tries reach this? (research/luck.py) **DSR** = "
+             "the Deflated Sharpe Ratio of the version's trades: P(its Sharpe per trade beats the best of N tries by "
+             "luck), N = every family (one idea each) · every try (every version, the evolver's and the jobs' "
+             "variants). **p** = the Reality Check's Romano-Wolf p (studentised, stationary bootstrap of the daily "
+             "R) among every backfilled version · among its own family's versions. `beats luck` = the DSR bar of "
+             "commit.holdout at both N and the library p ≤ 0.05.", ""]
+    rows = [(v, p) for v in names for p in LP if (v, p) in lk]
+    if not rows:
+        return lines + ["Not measured yet (the Lab writes results/data/luck.csv once a day)."]
+    lines += ["| version | period | trades | Sharpe/trade | DSR: families · every try (N) | p: library · family (versions) | verdict |",
+              "|---|---|---|---|---|---|---|"]
+    for v, p in rows:
+        r = lk[(v, p)]
+        lines.append(f"| {v} | {p} | {r['n']} | {_s(r['sr'], '{:+.3f}')} | {_s(r['dsr_families'])} · "
+                     f"{_s(r['dsr_tries'])} ({r['n_families']} · {r['n_tries']}) | {_s(r['library_p'], '{:.3f}')} · "
+                     f"{_s(r['family_p'], '{:.3f}')} ({r['library_k']} · {r['family_k']}) | {r['verdict']} |")
+    return lines
+
+
+def luck_summary(lk: dict, v: str) -> str:
+    from .luck import summary
+    return summary(lk, v)
+
+
+def _s(x: str | None, fmt: str = "{:.2f}") -> str:
+    return "–" if x in (None, "") else fmt.format(float(x))
 
 
 def csv_text(rws: list[dict]) -> str:
@@ -278,7 +317,8 @@ def write(root: Path, now: datetime | None = None) -> bool:
     from ..archive import rule
     root, now = Path(root), now or datetime.now(UTC)
     rws = rows(root)
-    md, data = report(rws, timing(root), rule(root)["min_trades"], now), csv_text(rws)
+    from .luck import load as luck
+    md, data = report(rws, timing(root), rule(root)["min_trades"], now, luck(root)), csv_text(rws)
     pm, pc = root / MD, root / CSV
     try:
         same = _body(pm.read_text(encoding="utf-8")) == _body(md) and pc.read_text(encoding="utf-8") == data

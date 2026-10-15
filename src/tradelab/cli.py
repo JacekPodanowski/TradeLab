@@ -833,14 +833,14 @@ def _research_compare(args) -> int:
     from datetime import datetime, timezone
     from .archive import rule
     from .paths import repo_root
-    from .research import compare
+    from .research import compare, luck
     root = repo_root()
     if args.write:
         print("results/COMPARE.md " + ("written" if compare.write(root) else "unchanged"))
     else:
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
         print(compare.report(compare.rows(root), compare.timing(root), rule(root)["min_trades"],
-                             datetime.now(timezone.utc)), end="")
+                             datetime.now(timezone.utc), luck.load(root)), end="")
     return 0
 
 
@@ -931,6 +931,18 @@ def _sizing(args) -> int:
         print("control/sizing.yaml written" if doc else "nothing to update (this month's is done, or no 10Y figures yet)")
     doc = sizing.load(root)
     print(yaml.safe_dump(doc, sort_keys=False) if doc else "no control/sizing.yaml yet")
+    return 0
+
+
+def _research_luck(args) -> int:
+    """results/data/luck.csv (research/luck.py), shown as COMPARE.md's luck table; --write measures it on data/."""
+    from .paths import data_dir, repo_root
+    from .research import compare, luck
+    root = repo_root()
+    if args.write:
+        print("results/data/luck.csv " + ("written" if luck.write(root, data_dir(), force=True) else "unchanged"))
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    print("\n".join(compare.luck_section(luck.load(root), sorted(compare.versions(root)))).lstrip("\n"))
     return 0
 
 
@@ -1430,6 +1442,10 @@ def build_parser() -> argparse.ArgumentParser:
                                       "symbol (long-only) and its random entries")
     p.add_argument("--write", action="store_true", help="write results/COMPARE.md (the Lab does it every 10 minutes)")
     p.set_defaults(fn=_research_compare)
+    p = rs.add_parser("luck", help="results/data/luck.csv: would the best of every version we tried reach each trading "
+                                   "version and candidate by luck (Deflated Sharpe, Reality Check)")
+    p.add_argument("--write", action="store_true", help="measure it now on this machine's data/ (the Lab does it daily)")
+    p.set_defaults(fn=_research_luck)
     p = rs.add_parser("sources", help="which idea sources (free agents, Inventor, formations ...) give families that "
                                       "hold up over 10Y, and how many are on the demo")
     p.set_defaults(fn=_research_sources)

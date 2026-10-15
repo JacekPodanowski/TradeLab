@@ -218,14 +218,12 @@ def objective(root: Path) -> str:
     return "total" if str(doc.get("objective") or "score") == "total" else "score"
 
 
-def version_period(data: Path, fam: str, ver: int, period: str) -> dict | None:
-    """One version's period over all its done tracks under the current cost model: {n, total, cost_r, series, tracks}
-    (series = the daily R, evolver/score.py); None without a cell or when a cell has no trade log."""
+def period_cells(data: Path, fam: str, ver: int, period: str) -> list[dict]:
+    """One version's done backfill cells of a period under the current cost model (data/research/backfill/)."""
     from ..backtest.engine import COSTS_V
-    from ..evolver.score import cell_series, combine
     import json
     d = Path(data) / "research" / "backfill" / fam / f"v{ver}"
-    n, total, cost, series, k = 0, 0.0, 0.0, [], 0
+    out = []
     for p in sorted(d.glob(f"*_{period}.json")) if d.is_dir() else []:
         if p.stem.count("_") != 2:                                # a kept old result: <name>.costs_vN.json
             continue
@@ -233,8 +231,17 @@ def version_period(data: Path, fam: str, ver: int, period: str) -> dict | None:
             c = json.loads(p.read_text(encoding="utf-8"))
         except (OSError, ValueError):
             continue
-        if int(c.get("costs_v") or 1) < COSTS_V:
-            continue
+        if int(c.get("costs_v") or 1) >= COSTS_V:
+            out.append(c)
+    return out
+
+
+def version_period(data: Path, fam: str, ver: int, period: str) -> dict | None:
+    """One version's period over all its done tracks under the current cost model: {n, total, cost_r, series, tracks}
+    (series = the daily R, evolver/score.py); None without a cell or when a cell has no trade log."""
+    from ..evolver.score import cell_series, combine
+    n, total, cost, series, k = 0, 0.0, 0.0, [], 0
+    for c in period_cells(data, fam, ver, period):
         sr = cell_series(c)
         if sr is None:
             return None

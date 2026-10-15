@@ -244,6 +244,12 @@ class ResearchWorker:
         except Exception as e:                           # noqa: BLE001  never stops the research loop
             log.warning("archive: %s", e)
 
+        try:                                             # would the best of every try reach it by luck? Once a
+            from .luck import write as luck              # day: results/data/luck.csv, read by COMPARE.md
+            if luck(self.root, self.data, now):
+                log.info("luck: results/data/luck.csv written")
+        except Exception as e:                           # noqa: BLE001  never stops the research loop
+            log.warning("luck: %s", e)
         try:                                             # each version against holding its symbol and its random
             from .compare import write as compare        # entries (PLAN.md direction 9 part 2): results/COMPARE.md
             compare(self.root, now)
