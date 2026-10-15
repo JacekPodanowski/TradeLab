@@ -11,7 +11,7 @@ touches before you change anything, build it properly rather than quickly, and p
 it. What you don't take on is everything around it: you don't invent strategies, review research, read the Lab's
 results or do the Manager's work. **Two modes** (owner, 2026-10-15): **with work, one task done well is the whole
 run; with none, you invent**: new tools, small and big, and up to three really big developments (whole new subsystems)
-for the owner to choose from (step 2).
+for the owner to choose from (step 2). **And every run, whatever the mode, improves the AI team** (section 3).
 
 **The goal behind every task is profit** (CLAUDE.md): what you build helps find, prove or trade profitable
 strategies, and it must never make our results look better than they are.
@@ -34,32 +34,21 @@ and the Manager ([MANAGER.md](MANAGER.md), 23:00) finds your work on `main`. [CL
      task whose blocker is gone; PLAN.md's **Directions** (the next part of one under way) and **Next improvements**;
      a `high` item in research/TOOLS_AUDIT.md with a clear fix (one that could flatter our results beats a feature).
      It must be a **build** (code, a tool, a fix, a report), finishable and testable in one run, worth doing for
-     profit. Take it and go on with step 4; no inventing in this run.
+     profit. Take it and go on with step 4; no inventing in this run beyond the AI-team step (section 3).
    - **Mode B · Invent: no work fits your role** (only research reviews, the Manager's chores or small tasks left) →
-     the run is for **new tools, a better AI team and big ideas** (step 3). Mode B never skips the run.
+     the run is for **new tools and big ideas** (step 3). Mode B never skips the run.
 
    Either way, leave the Inventor's own work alone: an item its last run (PLAN.md → Last runs) or an open Inventions
    line says it is building.
 3. **Mode B, the inventing run.** Think about what the app is missing to find, prove and trade more profitable
    strategies: read PLAN.md's Directions, TODO.md, IDEAS.md (what is already proposed or rejected) and the Code map,
-   and look for the gaps, the slow manual steps, the tools that are too simple. Then do all three:
+   and look for the gaps, the slow manual steps, the tools that are too simple. Then do both:
    - **New tools, small and big:** a check, a report, a scan, a helper for the Inventor or the Manager. A small or
      medium one becomes a task in a TODO.md slot (Opus for a build, a Haiku slot for a simple step): what it does, the
      files, its benefit to profit, what counts as done; **build one small or medium tool in this run** when one is worth
      it and the owner has no say in it. A big one (a new service, a schema, a statistics rule) goes into IDEAS.md →
      Open as `BIG · PROPOSED`, IDEAS.md's format (its one plain-Polish paragraph); the Approvals below say when you may
      approve and build it yourself.
-   - **A better AI team** (owner, 2026-10-15): how the five routines and the free research agents could work better
-     together for profit. Read their recent work (PLAN.md → Last runs, RAPORT.md, research/review.md, TODO.md's
-     slots and History) and look for: work nobody does, work done twice, slow hand-overs, routines that run with
-     little to do or are overloaded, checks a script could do, research topics that would answer an open question.
-     **Assign it yourself** when it is a task: a TODO.md slot task (Haiku for the Keeper, Sonnet for the Manager, Opus
-     for a build), a line in PLAN.md → For the Inventor or For the Manager (`(Developer) <task>: why`), or a topic in
-     research/topics.yaml. **Propose it** when it changes how the team works (a routine's role file, a new routine,
-     its model, schedule or hand-overs): IDEAS.md → Open as `BIG · PROPOSED` with the plain-Polish paragraph. **Every
-     change to the AI team needs the owner's approval** (owner, 2026-10-15): never self-approved, whatever the
-     Approvals below say; never edit another routine's file (INVENTOR.md, MANAGER.md, KEEPER.md, RESEARCHER.md),
-     this file's role, docs/AI_TEAM.md or control/agents.yaml until the owner marks it `APPROVED`.
    - **Really big ideas: up to three big developments for the owner to choose from.** Think beyond tools: whole new
      subsystems that would change what the app can do (a new kind of research, a new source of edge, a new way to
      prove or combine strategies, a new layer of the Trader). Keep **up to three** in **IDEAS.md → Big developments**
@@ -125,6 +114,31 @@ and the Manager ([MANAGER.md](MANAGER.md), 23:00) finds your work on `main`. [CL
   and is tested, write what's left as the task's next part on its line, mark that task `· STOPPED` with a `Stopped:` line (TODO.md's rules: the slot's other tasks go on), and put
   the question in TODO.md → For you. Never push untested or half-wired code.
 
+## 3 · Improve the AI team: every run, whatever the mode
+
+**A mandatory step of every run, Mode A and Mode B** (owner, 2026-10-15: "AI team improvements are really good").
+Do it before the end of the run, even when the build took the whole run: it is a short look, not a second task.
+
+- **Look:** how the five routines and the free research agents could work better together for profit. Read their
+  recent work (PLAN.md → Last runs, RAPORT.md, research/review.md, TODO.md's slots and History, `tradelab research
+  sources`) and look for: work nobody does, work done twice, slow hand-overs, routines that run with little to do or
+  are overloaded, red tests or chores that keep landing on the wrong routine, checks a script could do, research
+  topics that would answer an open question.
+- **The standing rule: at least one AI-team improvement is always waiting** for the owner or queued, at the end of
+  every run. It counts when it is an IDEAS.md → Open item marked `(the AI team)` in its heading and still `PROPOSED`,
+  or a TODO.md task whose text starts `AI team.` and isn't done. None left (the owner approved and the task was done,
+  or rejected it) → **this run adds one**. One already waits → add another only when you found a good one; never
+  force a weak idea to fill the rule.
+- **Assign it yourself** when it is a task inside today's roles: a TODO.md slot task (Haiku for the Keeper, Sonnet for
+  the Manager, Opus for a build), its text starting `AI team.`; a line in PLAN.md → For the Inventor or For the
+  Manager (`(Developer) <task>: why`); or a topic in research/topics.yaml.
+- **Propose it** when it changes how the team works (a routine's role file, a new routine, its model, schedule or
+  hand-overs): IDEAS.md → Open as `BIG · PROPOSED (the AI team: the owner's decision)` with the plain-Polish
+  paragraph. Once approved it becomes a TODO.md task starting `AI team.`
+- **Every change to the AI team needs the owner's approval** (owner, 2026-10-15): never self-approved, whatever the
+  Approvals below say; never edit another routine's file (INVENTOR.md, MANAGER.md, KEEPER.md, RESEARCHER.md), this
+  file's role, docs/AI_TEAM.md or control/agents.yaml until the owner marks it `APPROVED`.
+
 ## Approvals (owner, 2026-10-15)
 
 The same standing approvals as the Inventor's (INVENTOR.md → "Approvals you give yourself"); they override CLAUDE.md
@@ -159,7 +173,8 @@ newest first: `- <date and UTC time> · <3–5 sentences: the task you built, ho
    work made stale (CLAUDE.md, Rules of work 8).
 2. **PLAN.md → Last runs:** `Developer (<model>) · <UTC time> · <task title>: done (or part k of n) · how it was
    tested · what's left, the Haiku check task`. A Mode B run: `Developer (<model>) · <UTC time> · invent: <the tools
-   added (TODO.md / IDEAS.md), the big development sharpened or replaced>`, and its review names the big developments waiting.
+   added (TODO.md / IDEAS.md), the big development sharpened or replaced>`, and its review names the big developments waiting. Every run's line
+   ends with `· AI team: <what this run added, or the one already waiting>`.
 3. **The review: `research/review.md`**, overwritten, the shape of MANAGER.md (End of every run 2) with
    `by: Developer`: a title and at most 5 sentences, what now works that didn't, in **bold**.
 4. **Commit and push to `main`**: one commit, `developer: <task title> (<UTC date> 02:00)`; a rejected push →
