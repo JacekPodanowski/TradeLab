@@ -132,3 +132,10 @@ comes in only with its test (knowledge/README.md).
 **Result (formation crypto_fear_extreme_fear_rebound, 2026-10-13):** needs_more_data (archived): 82 events < 100 → results/formations/crypto_fear_extreme_fear_rebound.md
 **Use:** a sizing or entry filter on long-only strategies in extreme fear; today's reading is 46 (neutral), so no signal now.
 
+### K-mass-005 · Only extreme fear pays, not mild fear
+**Rule:** After CNN's Fear & Greed Index closes from 25 up to 40 (fear, not extreme), US500 and NAS100 rise over the next 20 trading days no more often than after random days. The control for K-mass-003: if mild fear pays as much as extreme fear, the buying edge is stocks' drift, not the crowd's fear.
+**Applies to:** US500 and NAS100, daily, the index since 2021 (results/data/sentiment.csv).
+**Source:** Brown & Cliff (2004), Investor Sentiment and the Near-Term Stock Market, Journal of Empirical Finance 11(1); Baker & Wurgler (2006), Journal of Finance 61(4).
+**Evidence:** paper.
+**Tested by:** formation fear_index_mild_fear_control (reads the `sentiment` indicator, point in time)
+**Use:** if it pays as much as extreme fear, a fear filter adds nothing over buy-and-hold on stocks; if not, the extreme threshold is the signal.

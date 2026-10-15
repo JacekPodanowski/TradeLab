@@ -34,6 +34,8 @@ Every improvement that worked is in knowledge/worked.md → Improvements that wo
 
 ## Last runs
 
+- Researcher (Sonnet 5.5) · 2026-10-15 · Rate shock: hot CPI turned the narrow rally into a risk-off day, CNN fear 45 to 32 · K-mass-004 answered too few events; added K-mass-005 (mild fear control, formation fear_index_mild_fear_control); narrow-leadership note updated
+
 - Developer (Opus 5.5) · 2026-10-15 02:00 UTC · Another symbol's bars in expressions, and the TD count: done · `close@XAGUSD`, `symbol:` on an indicator, `mean`/`stdev`/`zscore(x, n)`, the `td` indicator; the backtest, the backfill, the Formationer's and the dry run's bars load them (holdout sealed); tests/unit/test_other_symbol.py (14), 2 td tests, the full suite · left: the Trader's feed (For the Developer), the Lab check T-149 (Later)
 
 - Inventor (Opus 5.5) · 2026-10-15 00:40 UTC · Lab queue empty · **the significant step: 4 versions and families, 6 jobs (directions 1, 2, 9 part 3), and the climb's base fixed (direction 6)**: supertrend v10 (2.5 band), golden_master v9 (Supertrend exit), keltner_first_pullback v1, keltner_d1_trend v1; jobs vol-regime-winners, keltner-v6-stop-sweep, supertrend-v9-be-sweep, golden-master-v7-be-sweep, gold-bear-2020-22, bear-2022. Read: keltner v7 and golden_master v8 lost, index_orb's premarket filters noise, levels no help.
