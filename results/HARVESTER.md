@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** idle
+**Agent:** running `explore-20261016-0111` since 2026-10-16T01:12:03Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -19,11 +19,11 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `indicator-sources-formulas-and-licences` | result in research/inbox/free/indicator-sources-formulas-and-licences.md (2026-10-16) · 28 searches of about 15 |
 | `indicator-libraries-open-source-catalogue` | result in research/inbox/free/indicator-libraries-open-source-catalogue.md (2026-10-16) · 3 searches of about 10 |
 | `market-data-apis-for-indicators-and-vix` | result in research/inbox/free/market-data-apis-for-indicators-and-vix.md (2026-10-16) · 39 searches of about 15 |
-| `explore-20261015-0250` | result in research/inbox/free/explore-20261015-0250.md (2026-10-15) · 63 searches of about 15 |
 | `explore-20261015-0314` | result in research/inbox/free/explore-20261015-0314.md (2026-10-15) · 38 searches of about 15 |
 | `explore-20261015-0325` | result in research/inbox/free/explore-20261015-0325.md (2026-10-15) · 18 searches of about 15 |
 | `explore-20261015-0344` | result in research/inbox/free/explore-20261015-0344.md (2026-10-15) · 21 searches of about 15 |
 | `explore-20261016-0047` | result in research/inbox/free/explore-20261016-0047.md (2026-10-16) · 36 searches of about 15 |
+| `explore-20261016-0111` | running |
 
 ## Imports
 
@@ -31,7 +31,7 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-10-16 | `formations/td_sequential_setup9_reversal.yaml` | explore-20261016-0047#1 | testing |
+| 2026-10-16 | `td_sequential_setup9_reversal` |  | archived: rejected; 51,827 events; excess +0.02 R; as a trade -0.20R after costs on 53,556 |
 | 2026-10-16 | `formations/pgo_breakout.yaml` | indicator-libraries-open-source-catalogue#5 | testing |
 | 2026-10-16 | `strategies/williams_r_trend_pullback/v1.tsf.yaml` | indicator-sources-formulas-and-licences#2 | testing |
 | 2026-10-16 | `strategies/aroon_cross/v1.tsf.yaml` | indicator-sources-formulas-and-licences#1 | testing |

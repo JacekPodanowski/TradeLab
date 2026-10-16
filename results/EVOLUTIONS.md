@@ -2,7 +2,23 @@
 
 The evolver's climb (T-69, docs/EVOLUTION.md §4): from a family's best version, every round tries each tune param one step down and up and each optional filter on or off on **train** (and, T-144, up to 3 invented filters: cuts of the trades' own features, judged at 1.5 standard errors), keeps the steps better than the current best (total and R a trade higher, 80-125% of its trades, the gain >= 1 standard error, >= 60% of the years), combines them, and the round's best is evolution e<k>. **Check** (the last 36 months before the holdout) is read once, after the chain: the pick is the latest evolution at least the base's total and R a trade there, on >= 100 trades. Hints = how far the round's starting trades went (MFE, from the backtest's own record): the why of a change, never its judge.
 
-**Now:** C-0291 golden_master@v10 (10Y +55.4R on 311), stage variants, e2 after 3 round(s); each round's numbers below once it ends.
+**Now:** noise test of C-0292 xauusd_h4_breakout_ema@v2: path 1 of 100, 0 of 0 at least as good as its gain +0.997R a trade.
+
+## golden_master: C-0291 from golden_master@v10 · 2026-10-16 · **nothing**
+
+no evolution holds on check: at least the base's score there, on a total above 0. Qualified by 10Y +55.4R on 311; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 157 backtests (0 from backfill cells), 0.52 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | +inv_hour_max [invented: hour <= 13] | -4.2R (-0.025R/tr, 170, score -0.19) | +17.1R (+0.153R/tr, 112, score 0.88) | 22 (invented: hour <= 13, body <= 1.003, range100 <= 0.606; 35 cuts made) | 1 | losers at +1R first 31%, winners' MFE 3.71R, TP 15%, stops back +1R 35% | yes |
+| 2 | e2 | ema_len 200→175 | +17.1R (+0.153R/tr, 112, score 0.88) | +19.6R (+0.180R/tr, 109, score 1.01) | 20 (invented: none; 0 cuts made) | 1 | losers at +1R first 38%, winners' MFE 3.75R, TP 20%, stops back +1R 47% | yes |
+| 3 | e3 | - | +19.6R (+0.180R/tr, 109, score 1.01) | - | 20 (invented: none; 0 cuts made) | 0 | losers at +1R first 38%, winners' MFE 3.75R, TP 20%, stops back +1R 48% | no |
+| 4 (½ step) | e3 | - | +19.6R (+0.180R/tr, 109, score 1.01) | - | 6 | 0 | losers at +1R first 38%, winners' MFE 3.75R, TP 20%, stops back +1R 48% | no |
+
+Check (base: +60.5R (+0.429R/tr, 141, score 2.54)):
+
+- e1 (+inv_hour_max [invented: hour <= 13]): train +17.1R (+0.153R/tr, 112, score 0.88), check +41.4R (+0.413R/tr, 100, score 1.96): check score +2.54→+1.96, total +60.5→+41.4R: below the base
+- e2 (+inv_hour_max [invented: hour <= 13]; ema_len 200→175): train +19.6R (+0.180R/tr, 109, score 1.01), check +45.5R (+0.474R/tr, 96): 96 trades < 100
 
 ## pension_rebalance_month_end: C-0290 from pension_rebalance_month_end@v1 · 2026-10-15 · **too_few**
 

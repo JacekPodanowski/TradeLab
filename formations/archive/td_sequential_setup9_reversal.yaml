@@ -49,4 +49,25 @@ claim:
   horizon_bars: 13
   direction: with
   move_atr: 1.0
-status: untested
+status: rejected
+results:
+  tested: '2026-10-16'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 51827
+  excess_r: 0.018
+  ci: [0.01, 0.026]
+  p: 0.00028
+  q: 0.008
+  hit: 0.482
+  baseline_hit: 0.474
+  backtest:
+    trades: 53556
+    e_r: -0.199
+    ci: [-0.207, -0.191]
+    pf: 0.65
+    total_r: -10680.1
+    cost_atr: 0.225
+    bracket: not needed
+  why: 'edge +0.02 R (q 0.008) doesn''t pay: -0.20R after costs'
+  report: results/formations/td_sequential_setup9_reversal.md

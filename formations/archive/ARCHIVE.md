@@ -432,3 +432,4 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-15 · **silver_lags_gold_daily_break_wide** · rejected; 2,474 events; excess -0.01 R; as a trade -0.15R after costs on 4,618
 - 2026-10-16 · **fib_0618_retracement_bounce** (+ its inverse) · rejected (its inverse too); 16,949 events; excess -0.03 R
 - 2026-10-16 · **fib_control_0700_retracement_bounce** · rejected; 15,012 events; excess -0.02 R; as a trade -0.15R after costs on 19,583
+- 2026-10-16 · **td_sequential_setup9_reversal** · rejected; 51,827 events; excess +0.02 R; as a trade -0.20R after costs on 53,556

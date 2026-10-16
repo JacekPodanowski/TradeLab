@@ -1,0 +1,89 @@
+# Evolution e1 of xauusd_h4_breakout_ema@v2 (C-0292): for reading only, never loaded, backfilled or traded.
+# The chain's version, if any, is in strategies/xauusd_h4_breakout_ema/; results/EVOLUTIONS.md.
+tsf: '1.2'
+meta:
+  id: xauusd_h4_breakout_ema
+  version: 2e1
+  name: Gold H4 breakout above the EMA 200, 12-month return up
+  author: inventor
+  created: 2026-10-16
+  scope: {type: general}
+  description: '[GENERAL] Works on: XAUUSD H4. Long only. v1 (an H4 close above the channel high above the EMA 200)
+    and one change: no entry while golds 12-month (252 daily bars) return is negative.'
+  tags: [trend, breakout, gold, h4, invented]
+  lineage:
+    parent: xauusd_h4_breakout_ema@v2
+    origin: evolver
+    created: 2026-10-16T01:10Z
+    changes:
+    - path: evolution.optional_filters.inv_trend_min
+      from: 'off'
+      to: 'on'
+      invented: {feature: trend, op: '>=', cut: 1.729, side: null}
+    - path: evolution.optional_filters.inv_trend_d1_min
+      from: 'off'
+      to: 'on'
+      invented: {feature: trend_d1, op: '>=', cut: 1.79, side: null}
+    evidence:
+      chain: C-0292
+      evolution: 1
+      why: 'the climb (T-69): each step better than the one before on train (decide.climb_better: by the swing score
+        since T-120), the pick at least the base''s score with a total above 0 on check (decide.climb_check)'
+      steps: ['+inv_trend_min [invented: trend >= 1.729]; +inv_trend_d1_min [invented: trend_d1 >= 1.79]']
+      window:
+        train: ['2016-04-01', '2023-04-01']
+        check: ['2023-04-01', '2026-04-01']
+      train:
+        base: {n: 127, total_r: -1.77, r_per_trade: -0.014, score: -0.122}
+        new: {n: 104, total_r: 11.6, r_per_trade: 0.112, score: 0.875}
+      check: {base: null, new: null}
+      invented: ['+inv_trend_min [invented: trend >= 1.729]', '+inv_trend_d1_min [invented: trend_d1 >= 1.79]']
+market:
+  symbols: [XAUUSD]
+  timeframes: [H4]
+  context_timeframes: [D1]
+session:
+  timezone: UTC
+  days: [mon, tue, wed, thu, fri]
+  entry_windows:
+  - ['00:00', '23:59']
+  flatten: {before_weekend: false}
+  max_hold: 240h
+params: {channel: 20, ema_len: 200, sl_atr: 2.0, tp_r: 2.0}
+indicators:
+  atr: {fn: atr, length: 14}
+  dc: {fn: donchian, length: $channel}
+  ema200: {fn: ema, length: $ema_len}
+  mom_d: {fn: roc, length: 252, tf: D1}
+  inv_sma50: {fn: sma, source: close, length: 50}
+  inv_atr14: {fn: atr, length: 14}
+  inv_ema20_d1: {fn: ema, source: close, length: 20, tf: D1}
+filters:
+- {name: uptrend, when: close > ema200}
+- {name: d1_mom12_up, when: mom_d > 0}
+- {name: inv_trend_min, when: ((close - inv_sma50) / inv_atr14) >= 1.729}
+- {name: inv_trend_d1_min, when: ((close - inv_ema20_d1) / inv_atr14) >= 1.79}
+open:
+  long:
+    trigger: close > dc.upper[1]
+    order: {type: market}
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss: {atr: $sl_atr}
+  take_profit: {r: $tp_r}
+evolution:
+  tune:
+    sl_atr: {role: stop}
+    tp_r: {role: exit}
+    channel:
+      role: entry
+      choices: [10, 20, 55]
+    ema_len:
+      role: filter
+      choices: [100, 200]
+  constraints: []
+  optional_filters:
+  - {name: inv_trend_min, when: ((close - inv_sma50) / inv_atr14) >= 1.729}
+  - {name: inv_trend_d1_min, when: ((close - inv_ema20_d1) / inv_atr14) >= 1.79}
+risk: {size: default}

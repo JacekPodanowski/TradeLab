@@ -3,7 +3,8 @@
 Written by the research worker after each evolver step (T-43), from data/evolver/ (docs/EVOLUTION.md). The chains themselves, round by round: results/EVOLUTIONS.md.
 
 - **waits:** no
-- **climbing:** C-0291 golden_master@v10, stage variants, e2, round 3, since 2026-10-16T00:36, 115 backtests (0 from backfill cells), 33 queued
+- **noise test:** C-0292 xauusd_h4_breakout_ema@v2: path 1 of 100, 0 of 0 at least as good as its gain +0.997R a trade
+- **climbing:** C-0292/N001 xauusd_h4_breakout_ema@v2, stage variants, e0, round 1, since 2026-10-16T01:14, 12 backtests (0 from backfill cells), 36 queued
 
 ## Last search per family
 
@@ -39,7 +40,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 | gold_h4_donchian_2r | gold_h4_donchian_2r@v1 · costs_v3 · climb4 | 2026-10-14T14:00 | too_few | 0.02 | 100 | 0 | too few trades to check (each evolution under 100 on check) |
 | gold_turn_of_month | gold_turn_of_month@v1 · costs_v3 · climb4 | 2026-10-14T14:01 | nothing | 0.00 | 48 | 0 | no evolution: no step better on train, at full and half steps |
 | golden_cross_h1_gold | golden_cross_h1_gold@v1 · costs_v3 · climb4 | 2026-10-15T04:45 | nothing | 0.02 | 51 | 0 | no evolution: no step better on train, at full and half steps |
-| golden_master | golden_master@v8 · costs_v3 · climb4 | 2026-10-14T13:46 | too_few | 0.00 | 159 | 0 | too few trades to check (each evolution under 100 on check) |
+| golden_master | golden_master@v10 · costs_v3 · climb4 | 2026-10-16T01:07 | nothing | 0.52 | 157 | 0 | no evolution holds on check: at least the base's score there, on a total above 0 |
 | h_turnaround_tuesday | h_turnaround_tuesday@v1 · costs_v3 · climb4 | 2026-10-14T14:01 | nothing | 0.00 | 64 | 0 | no evolution: no step better on train, at full and half steps |
 | ichimoku_dax_kumo | ichimoku_dax_kumo@v1 · costs_v3 · climb4 | 2026-10-15T07:04 | too_few | 0.05 | 297 | 2 | too few trades to check (each evolution under 100 on check) |
 | ichimoku_gold_breakout | ichimoku_gold_breakout@v1 · costs_v3 · climb4 | 2026-10-14T13:50 | too_few | 0.06 | 199 | 1 | too few trades to check (each evolution under 100 on check) |
@@ -116,8 +117,6 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 
 ## Last 30 events
 
-- 2026-10-15T06:21 REFUSED nas100_macd_session variant=nas100_macd_session@v1 search=C-0276: too few trades to check (each evolution under 100 on check)
-- 2026-10-15T06:21 SEARCH nas100_midday_long variant=nas100_midday_long@v1 search=C-0277: climb (3Y +51.7R on 1541, 5Y +45.8R on 2574): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
 - 2026-10-15T06:24 REFUSED nas100_midday_long variant=nas100_midday_long@v1 search=C-0277: no evolution holds on check: at least the base's score there, on a total above 0
 - 2026-10-15T06:24 SEARCH rsi_trend_pullback variant=rsi_trend_pullback@v1 search=C-0278: climb (3Y +64.0R on 1517, 5Y +45.5R on 2386): train 2016-04-01..2023-04-01, check ..2026-04-01, 12 tracks
 - 2026-10-15T06:37 REFUSED rsi_trend_pullback variant=rsi_trend_pullback@v1 search=C-0278: no evolution holds on check: at least the base's score there, on a total above 0
@@ -146,3 +145,5 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 - 2026-10-15T14:07 SEARCH pension_rebalance_month_end variant=pension_rebalance_month_end@v1 search=C-0290: climb (10Y +0.3R on 425): train 2016-04-01..2023-04-01, check ..2026-04-01, 5 tracks
 - 2026-10-15T14:11 REFUSED pension_rebalance_month_end variant=pension_rebalance_month_end@v1 search=C-0290: too few trades to check (each evolution under 100 on check)
 - 2026-10-16T00:36 SEARCH golden_master variant=golden_master@v10 search=C-0291: climb (10Y +55.4R on 311): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
+- 2026-10-16T01:07 REFUSED golden_master variant=golden_master@v10 search=C-0291: no evolution holds on check: at least the base's score there, on a total above 0
+- 2026-10-16T01:07 SEARCH xauusd_h4_breakout_ema variant=xauusd_h4_breakout_ema@v2 search=C-0292: climb (10Y +40.9R on 241): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
