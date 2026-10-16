@@ -303,6 +303,22 @@ def test_a_sweep_value_holds_in_the_overrides_too():
     assert J.allowed(0.075, {"min": 0.0, "max": 0.2, "step": 0.025}) and not J.allowed(0.07, {"min": 0.0, "max": 0.2, "step": 0.025})
 
 
+def test_a_filter_job_may_run_on_new_markets(tmp_path):
+    root = job_repo(tmp_path, {"job": "filter", "strategies": ["brk@v1"], "symbols": ["GBPUSD"],
+                               "filters": {"up": "close > open"}})
+    job = J.parse(root, root / "control/jobs/j1.yaml")
+    assert job.runs and {r.symbol for r in job.runs} == {"GBPUSD"}
+
+
+def test_a_sweep_refuses_holds_past_max_hold():
+    doc = {"market": {"timeframes": ["M5"]}, "session": {"max_hold": "25m"},
+           "close": {"time_exit_bars": "$hold_bars"}, "params": {"hold_bars": 5}}
+    assert J._past_max_hold(doc, "hold_bars", 6) and not J._past_max_hold(doc, "hold_bars", 5)
+    assert not J._past_max_hold(doc, "stop_pips", 60)                 # not the time exit
+    doc["session"]["max_hold"] = "40m"
+    assert not J._past_max_hold(doc, "hold_bars", 8) and J._past_max_hold(doc, "hold_bars", 9)
+
+
 # ---------------- in the reports ----------------
 def test_the_brief_and_health_show_jobs_and_the_bar_cache(tmp_path, m1):
     from tradelab.analyzer import jobs as report

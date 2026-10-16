@@ -1,0 +1,91 @@
+# Inventor, 2026-10-16. One change from its parent; the why is in meta.lineage.evidence.
+tsf: '1.2'
+meta:
+  id: tokyo_fix_gotobi
+  version: 4
+  name: Tokyo 09:55 fix unwind short, held 40 minutes
+  author: inventor
+  created: '2026-10-16'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: USDJPY, EURJPY, GBPJPY M5. On gotobi days and the last business day of the month, sell
+    at the 09:55 JST fix; v1 and one change: held 40 minutes (to 10:35 JST) instead of 25.'
+  tags:
+  - session
+  - mean-reversion
+  - fix
+  - day-of-month
+  - invented
+  lineage:
+    parent: tokyo_fix_gotobi@v1
+    origin: lab
+    changes:
+    - path: params.hold_bars
+      from: 5
+      to: 8
+    evidence:
+      why: 'The sweep tokyo-fix-hold-sweep (2026-10-15) rises with the hold: 15 min +0.037R a trade (10Y), 20 min +0.056,
+        25 min +0.078, on the same 1,629 trades (5Y +0.099 / +0.130 / +0.166). Its 30 and 40 minute variants were identical
+        to 25 because session.max_hold (25m) cut them: the sweep never tested them. This version lifts both (the hold is one
+        change). Mechanism: the importers dollar buying is filled at the fix price; the dealers who pre-bought sell the surplus
+        after 09:55 and the unwind runs past the 10:00 JST open. Proves: higher swing score on 3Y, 5Y and 10Y; kills: lower
+        (the unwind is done by 10:20).'
+market:
+  symbols:
+  - USDJPY
+  - EURJPY
+  - GBPJPY
+  timeframes:
+  - M5
+session:
+  timezone: Asia/Tokyo
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 09:55
+    - '10:00'
+  flatten:
+    before_weekend: false
+  max_hold: 40m
+params:
+  stop_pips: 20
+  hold_bars: 8
+  tick_size: 0.001
+indicators:
+  atr:
+    fn: atr
+    length: 14
+filters:
+- name: gotobi_or_monthend
+  when: day_of_month() == 5 or day_of_month() == 10 or day_of_month() == 15 or day_of_month() == 20 or day_of_month() == 25
+    or trading_days_to_month_end() == 0
+open:
+  short:
+    trigger: time_is('09:55')
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    pips: $stop_pips
+  time_exit_bars: $hold_bars
+evolution:
+  tune:
+    stop_pips:
+      role: stop
+      min: 10
+      max: 30
+      step: 5
+    hold_bars:
+      role: exit
+      min: 3
+      max: 8
+      step: 1
+  constraints: []
+risk:
+  size: default

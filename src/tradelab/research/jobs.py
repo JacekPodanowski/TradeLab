@@ -190,8 +190,9 @@ def parse(root: Path, path: Path, now: datetime | None = None) -> Job:
         own_syms = [s for s in market.get("symbols") or [] if is_active(s, active)]
         own_tfs = list(market.get("timeframes") or [market.get("timeframe")])
         # a backtest or a placebo may run a version on new markets (owner, 2026-10-07: "does this rule work on
-        # US500, on H4?" is a job, not a new family): any active symbol, any timeframe the engine trades
-        wide = kind in ("backtest", "placebo")
+        # US500, on H4?" is a job, not a new family): any active symbol, any timeframe the engine trades; a filter
+        # job too ("does the regime split hold beyond gold?", Inventor 2026-10-16): its base is that backtest
+        wide = kind in ("backtest", "placebo", "filter")
         others = (sorted(active) if active is not None                       # no symbol policy: every one counts
                   else [str(x) for x in ([doc["symbols"]] if isinstance(doc.get("symbols"), str) else doc.get("symbols") or [])])
         syms = _pick(doc.get("symbols"), own_syms, "symbols", name, others if wide else None)
@@ -348,6 +349,11 @@ def _variants(root: Path, name: str, sdoc: dict, params) -> dict[str, dict]:
         if bad:
             raise JobError(f"params: {k} = {', '.join(map(str, bad))} is outside its evolution.tune range {tune[k]}")
         grid[k] = list(dict.fromkeys(vals))
+        capped = [v for v in grid[k] if _past_max_hold(sdoc, k, v)]
+        if capped:     # tokyo-fix-hold-sweep 2026-10-15: its 30 and 40 minute holds equalled 25 and counted as tries
+            raise JobError(f"params: {k} = {', '.join(map(str, capped))} holds past session.max_hold "
+                           f"({(sdoc.get('session') or {}).get('max_hold')}): those variants would be the cap itself; "
+                           "raise max_hold in a version first")
     base = sdoc.get("params") or {}
     out = {"base": sdoc}
     for combo in itertools.product(*grid.values()):
@@ -356,6 +362,27 @@ def _variants(root: Path, name: str, sdoc: dict, params) -> dict[str, dict]:
             continue                                            # that is the version itself
         out[",".join(f"{k}={v}" for k, v in change.items())] = variant_doc(sdoc, change)
     return out
+
+
+def _past_max_hold(sdoc: dict, k: str, v) -> bool:
+    """Would `k = v` hold a trade past session.max_hold? Only for a param that sets close.time_exit_bars (on the
+    shortest timeframe) or close.time_exit: past the cap the engine closes at max_hold, so the variant isn't one."""
+    from ..broker.base import TF_MINUTES
+    from ..strategy.series import parse_duration
+    try:
+        cap = parse_duration((sdoc.get("session") or {}).get("max_hold"))
+    except ValueError:
+        return False
+    close = sdoc.get("close") or {}
+    tfs = [t for t in (sdoc.get("market") or {}).get("timeframes") or [] if t in TF_MINUTES]
+    try:
+        if close.get("time_exit_bars") == f"${k}" and tfs:
+            return float(v) * min(TF_MINUTES[t] for t in tfs) > cap + 1e-9
+        if close.get("time_exit") == f"${k}":
+            return parse_duration(v) > cap + 1e-9
+    except (TypeError, ValueError):
+        return False
+    return False
 
 
 def variant_doc(sdoc: dict, change: dict) -> dict:

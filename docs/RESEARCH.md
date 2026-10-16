@@ -96,12 +96,13 @@ Once both jobs have answered, `switch_better` applies "a better version replaces
 job: sweep                        # backtest | sweep | filter | placebo | metalabel  (walkforward, compare, replay: later)
 question: "Is 10R still best on NAS100 after costs?"
 strategies: [index_orb@v1]        # a sweep: exactly one (or target: family@vN)
-symbols: [NAS100]                 # optional: the version's active symbols; a backtest or placebo may name any other
+symbols: [NAS100]                 # optional: the version's active symbols; a backtest, filter or placebo may name any other
                                   # active symbol or timeframe M1-H4 (new markets: a job first, not a new family;
                                   # a run on a symbol still downloading waits for it)
 timeframes: [M5]                  # optional: its timeframes
 periods: [1Y]                     # optional (1Y): 1Y 3Y 5Y 10Y (the backfill's) or {from: YYYY-MM-DD, to: YYYY-MM-DD}
-params: {rr: [2, 3, 5, 10]}       # a sweep only: `evolution.tune` params, values inside their bounds
+params: {rr: [2, 3, 5, 10]}       # a sweep only: `evolution.tune` params, values inside their bounds (a hold past
+                                  # session.max_hold is refused: the cap would close it anyway)
 costs: {NAS100: {slippage: 7}}    # optional cost stress: spread / commission / slippage over config/costs.yaml
 ```
 

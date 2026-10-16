@@ -1,0 +1,110 @@
+# Inventor, 2026-10-16. One change from its parent; the why is in meta.lineage.evidence.
+tsf: '1.2'
+meta:
+  id: xauusd_h4_breakout_ema
+  version: 2
+  name: Gold H4 breakout above the EMA 200, 12-month return up
+  author: inventor
+  created: '2026-10-16'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD H4. Long only. v1 (an H4 close above the channel high above the EMA 200) and one
+    change: no entry while golds 12-month (252 daily bars) return is negative.'
+  tags:
+  - trend
+  - breakout
+  - gold
+  - h4
+  - invented
+  lineage:
+    parent: xauusd_h4_breakout_ema@v1
+    origin: lab
+    changes:
+    - path: filters
+      from:
+      - uptrend
+      to:
+      - uptrend
+      - d1_mom12_up
+    evidence:
+      why: 'The job gold-longs-d1-gate (2026-10-15): v1 with a positive 12-month return earns +0.170R a trade on 241 (10Y;
+        5Y +0.328 on 142), the trades it removes -0.131 on 63 (10Y); in 2020-22 the kept +3.2R, the removed -3.1R. The same
+        mechanism and test as xauusd_h4_donchian v6 (one MQL5 rule twice): if both gain, the gate is the lesson, not luck
+        in one file. Proves: higher swing score on 3Y, 5Y and 10Y with 100+ trades; kills: lower score.'
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 240h
+params:
+  channel: 20
+  ema_len: 200
+  sl_atr: 2.0
+  tp_r: 2.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  dc:
+    fn: donchian
+    length: $channel
+  ema200:
+    fn: ema
+    length: $ema_len
+  mom_d:
+    fn: roc
+    length: 252
+    tf: D1
+filters:
+- name: uptrend
+  when: close > ema200
+- name: d1_mom12_up
+  when: mom_d > 0
+open:
+  long:
+    trigger: close > dc.upper[1]
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    r: $tp_r
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+    tp_r:
+      role: exit
+    channel:
+      role: entry
+      choices:
+      - 10
+      - 20
+      - 55
+    ema_len:
+      role: filter
+      choices:
+      - 100
+      - 200
+  constraints: []
+risk:
+  size: default

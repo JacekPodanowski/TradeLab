@@ -1,0 +1,19 @@
+# Inventor, 2026-10-16 (directions 2 and 9). The auto-regime jobs split the gold H4 breakouts by the volatility regime:
+# xauusd_h4_breakout_ema v1 in an expanding regime (ATR 14 above 1.1 x ATR 100) earns +0.363R a trade on 103 (10Y), the
+# rest +0.022 on 244; xauusd_h4_donchian v1 outside a calm regime +0.286 on 171 against +0.031 (vol-calm-gradient-slow). 5Y and 10Y: the 3Y
+# count follows if it holds.
+# On gold alone neither reaches 100 trades on 3Y. Mechanism: a break that comes with widening ranges is news being priced
+# (a regime shift that keeps running); a break in a quiet tape is drift through a narrow band. Is that true beyond gold?
+# Both rules on the trending markets they never traded, + keeps the expanding / not-calm breaks, - removes them. A family
+# follows only where the + side has its own interval above 0 on 5Y and 10Y (INVENTOR.md: new markets).
+job: filter
+question: "Do the gold H4 breakouts earn on other markets when volatility is expanding at the break?"
+strategies: [xauusd_h4_breakout_ema@v1, xauusd_h4_donchian@v1]
+symbols: [BTCUSD, ETHUSD, NAS100, US500, GER40, JP225, UK100, XAGUSD, USDJPY, XTIUSD]
+timeframes: [H4]
+periods: [5Y, 10Y]
+indicators:
+  vr_fast: {fn: atr, length: 14}
+  vr_slow: {fn: atr, length: 100}
+filters:
+  vol_expanding: "vr_fast > 1.1 * vr_slow"

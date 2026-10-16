@@ -1,0 +1,123 @@
+# Inventor, 2026-10-16. One change from its parent; the why is in meta.lineage.evidence.
+tsf: '1.2'
+meta:
+  id: xauusd_h4_donchian
+  version: 6
+  name: Gold H4 Donchian-20 breakout, 200-EMA filter, 2R, 12-month return up
+  author: inventor
+  created: '2026-10-16'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD H4. Long only. v1 (an H4 close above the 20-bar high above the EMA 200, a 2-ATR
+    stop, 2R) and one change: no entry while golds 12-month (252 daily bars) return is negative.'
+  tags:
+  - trend
+  - breakout
+  - gold
+  - invented
+  lineage:
+    parent: xauusd_h4_donchian@v1
+    origin: lab
+    changes:
+    - path: filters
+      from:
+      - above_trend_ema
+      to:
+      - above_trend_ema
+      - d1_mom12_up
+    evidence:
+      why: 'The job gold-longs-d1-gate (2026-10-15): v1 with a positive 12-month return earns +0.194R a trade on 215 (10Y;
+        5Y +0.398 on 131), the trades it removes -0.135 on 59 (10Y); in 2020-22 the kept +4.4R, the removed -4.2R. Mechanism:
+        time-series momentum (Moskowitz, Ooi & Pedersen 2012) is the slow trend the H4 break rides; a break against a falling
+        year is a bear-market rally the years sellers fade. Proves: higher swing score on 3Y, 5Y and 10Y with 100+ trades
+        (3Y has 103 for v1, the gate rarely bites in 2023-26); kills: lower score or 3Y under 100.'
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 336h
+params:
+  channel: 20
+  atr_len: 20
+  ema_len: 200
+  sl_atr: 2.0
+  target_r: 2.0
+indicators:
+  atr:
+    fn: atr
+    length: $atr_len
+  dc:
+    fn: donchian
+    length: $channel
+  ema:
+    fn: ema
+    length: $ema_len
+  mom_d:
+    fn: roc
+    length: 252
+    tf: D1
+filters:
+- name: above_trend_ema
+  when: close > ema[1]
+- name: d1_mom12_up
+  when: mom_d > 0
+open:
+  long:
+    trigger: cross_above(close, dc.upper[1])
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    r: $target_r
+evolution:
+  tune:
+    channel:
+      role: entry
+      choices:
+      - 10
+      - 20
+      - 55
+    atr_len:
+      role: filter
+      choices:
+      - 14
+      - 20
+      - 28
+    ema_len:
+      role: filter
+      choices:
+      - 100
+      - 150
+      - 200
+    sl_atr:
+      role: stop
+      min: 1.5
+      max: 3.0
+      step: 0.5
+    target_r:
+      role: exit
+      min: 1.0
+      max: 3.0
+      step: 0.5
+risk:
+  size: default

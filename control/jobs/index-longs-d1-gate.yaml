@@ -1,0 +1,15 @@
+# Inventor, 2026-10-16 (direction 9 part 3: the drift bets' risk). gold-longs-d1-gate showed a slow gate (the daily close
+# above its 200-day SMA, or a positive 12-month return) keeping gold's long-only rules out of the 2020-22 fall at little
+# cost in the rise (golden_master v7: kept +0.178R a trade on 10Y, removed -0.021). ger40_h1_dual_ma_long_trend v6, the
+# proven long-only index rule on the demo, is the same kind of bet on GER40's drift. Does the gate keep it out of the 2022
+# fall too, and what does it cost in 2023-26? + keeps, - removes; 2022 is read as its own period.
+job: filter
+question: "Does a daily trend gate keep ger40_h1_dual_ma_long_trend out of the 2022 fall, and at what cost?"
+strategies: [ger40_h1_dual_ma_long_trend@v6]
+periods: [3Y, 5Y, 10Y, {from: 2022-01-03, to: 2022-10-31}]
+indicators:
+  sma_d: {fn: sma, length: 200, tf: D1}
+  mom_d: {fn: roc, length: 252, tf: D1}
+filters:
+  d1_above_sma200: "close > sma_d"
+  d1_mom12_up: "mom_d > 0"

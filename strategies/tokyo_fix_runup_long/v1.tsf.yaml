@@ -1,0 +1,84 @@
+tsf: '1.2'
+meta:
+  id: tokyo_fix_runup_long
+  version: 1
+  name: Tokyo fix run-up long (gotobi / month-end), into the 09:55 fix
+  author: inventor
+  created: '2026-10-16'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: USDJPY, EURJPY, GBPJPY M5. On gotobi days (5th/10th/15th/20th/25th) and the last
+    business day of the month, buy at the 09:20 JST bar close and sell at the 09:55 JST fix (35 minutes). 20-pip
+    protective stop, no target: the exit design of tokyo_fix_gotobi, its proven mirror.'
+  tags:
+  - session
+  - fix
+  - day-of-month
+  - flow
+  - invented
+  lineage:
+    origin: lab
+    evidence:
+      why: 'tokyo_fix_gotobi (proven 2026-10-15, the only proven rule that beats luck across the library) sells the fix
+        and earns as the dealers unwind; the other half of the same flow is the run-up. On gotobi days the importers
+        (settling on the 5th/10th) send their dollar orders to be filled at the 09:55 fix price; the dealers who will be
+        short dollars at the fix buy ahead of it, and the price rises into 09:55 (Ito & Yamada 2017). The flow is forced:
+        the settlement dates are contractual and the fix price is the customers'' price, whatever it is. Not a repeat:
+        formation usdjpy_gotobi_prefix_rise found the rise real (+0.60 ATR, q 0.005) but its 1-ATR M5 trade paid -0.50R
+        after costs (the stop was a few pips, the spread a large part of it); this trades it with the proven sibling''s
+        design (a 20-pip stop, out at a fixed time), so a pip of spread is 0.05R, and on all three yen pairs. Proves: a
+        90% interval above 0 on 3Y, 5Y and 10Y on 100+ trades (~490 on 3Y); kills: 10Y at or below 0 (the run-up is too
+        small to pay the spread), or only one pair earning.'
+market:
+  symbols:
+  - USDJPY
+  - EURJPY
+  - GBPJPY
+  timeframes:
+  - M5
+session:
+  timezone: Asia/Tokyo
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 09:20
+    - 09:25
+  flatten:
+    before_weekend: false
+  max_hold: 35m
+params:
+  stop_pips: 20
+  hold_bars: 7
+indicators:
+  atr:
+    fn: atr
+    length: 14
+filters:
+- name: gotobi_or_monthend
+  when: day_of_month() == 5 or day_of_month() == 10 or day_of_month() == 15 or day_of_month() == 20 or day_of_month() == 25
+    or trading_days_to_month_end() == 0
+open:
+  long:
+    trigger: time_is('09:20')
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    pips: $stop_pips
+  time_exit_bars: $hold_bars
+evolution:
+  tune:
+    stop_pips:
+      role: stop
+      min: 10
+      max: 30
+      step: 5
+  constraints: []
+risk:
+  size: default

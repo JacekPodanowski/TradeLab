@@ -1,0 +1,9 @@
+# Inventor, 2026-10-16 (direction 1: evolve the proven ones). tokyo_fix_gotobi v1's 20-pip stop came with its source.
+# The trade is a 25-minute unwind: a tight stop may cut trades the unwind would have paid, a wide one only changes R.
+# The hold is tested by v4 (40 minutes; the hold sweep was capped by max_hold, see PLAN.md). Thin edge (3x slippage 10Y
+# +0.026): a wider stop puts the spread at a smaller part of R. The answer is the stop of a later version.
+job: sweep
+question: "Does tokyo_fix_gotobi@v1 earn more with a 10, 15, 25 or 30 pip stop instead of 20?"
+strategies: [tokyo_fix_gotobi@v1]
+periods: [3Y, 5Y, 10Y]
+params: {stop_pips: [10, 15, 20, 25, 30]}

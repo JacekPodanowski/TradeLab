@@ -1,0 +1,119 @@
+# Inventor, 2026-10-16. One change from its parent; the why is in meta.lineage.evidence.
+tsf: '1.2'
+meta:
+  id: golden_master
+  version: 10
+  name: Golden Master, 4R, break-even 1.5R, only above the daily SMA 200
+  author: inventor
+  created: '2026-10-16'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD H1. Long only. v7 (MACD crossing up below zero in an EMA 200 uptrend, stop the
+    4-bar low, break-even at 1.5R, 4R target) and one change: no entry while the close is below the daily (D1) SMA 200.'
+  tags:
+  - trend
+  - pullback
+  - momentum
+  - invented
+  lineage:
+    parent: golden_master@v7
+    origin: lab
+    changes:
+    - path: filters
+      from: []
+      to:
+      - d1_above_sma200
+    evidence:
+      why: 'The job gold-longs-d1-gate (results/jobs/gold-longs-d1-gate.md, 2026-10-15): v7 above the D1 SMA 200 earns +0.178R
+        a trade on 311 (10Y; 5Y +0.362 on 183), the trades it removes -0.021 on 100 (10Y); in golds 2020-22 fall the kept
+        trades are +2.0R, the removed -4.1R. Mechanism: golden_master buys pullbacks in an hourly uptrend; under the 200-day
+        average the hourly uptrends are bear-market rallies that the long holders sell into (the drift it feeds on is gone).
+        Direction 9 part 3: the gold longs lose together in a long fall; a slow gate is the cheapest guard. Proves: swing
+        score above v7 on 3Y and 5Y (the gate rarely bites there: about equal is expected) and a 10Y paired gain; kills: a
+        lower 10Y score.'
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - H1
+  context_timeframes:
+  - H4
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 72h
+params:
+  ema_len: 200
+  stop_bars: 4
+  rr: 4.0
+  be_at_r: 1.5
+indicators:
+  ema200:
+    fn: ema
+    length: $ema_len
+  macd:
+    fn: macd
+    fast: 12
+    slow: 26
+    signal: 9
+  sllow:
+    fn: lowest
+    length: $stop_bars
+  sma_d:
+    fn: sma
+    length: 200
+    tf: D1
+filters:
+- name: d1_above_sma200
+  when: close > sma_d
+open:
+  long:
+    trigger: close > ema200 and cross_above(macd.line, macd.signal) and macd.line < 0 and macd.hist > macd.hist[1]
+    order:
+      type: market
+  max_per_day: 5
+  one_position: true
+close:
+  stop_loss:
+    price: sllow
+  take_profit:
+    r: $rr
+  break_even:
+    at_r: $be_at_r
+evolution:
+  tune:
+    ema_len:
+      role: filter
+      min: 150
+      max: 250
+      step: 25
+    stop_bars:
+      role: stop
+      choices:
+      - 3
+      - 4
+      - 5
+      - 6
+    rr:
+      role: target
+      min: 2.0
+      max: 6.0
+      step: 0.5
+    be_at_r:
+      role: exit
+      min: 1.0
+      max: 2.0
+      step: 0.25
+risk:
+  size: default

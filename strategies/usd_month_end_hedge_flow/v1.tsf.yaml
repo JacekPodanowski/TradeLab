@@ -1,0 +1,101 @@
+tsf: '1.2'
+meta:
+  id: usd_month_end_hedge_flow
+  version: 1
+  name: Month-end dollar hedge flow into the London 4 pm fix
+  author: inventor
+  created: '2026-10-16'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: EURUSD, GBPUSD, AUDUSD, NZDUSD M15. On the month''s last weekday, at 13:00 London:
+    when US500 rose more than 0.5% over the last 21 daily bars, buy the pair (sell dollars); when it fell more than 0.5%,
+    sell it. Out at 16:00 London (the WM/R fix); a stop of 0.6 daily ATR.'
+  tags:
+  - fix
+  - month-end
+  - flow
+  - fx
+  - invented
+  lineage:
+    origin: lab
+    evidence:
+      why: 'Foreign investors who hold US shares and hedge the currency reset their hedges to the new value at the month-end
+        4 pm London fix (the WM/R benchmark their mandates and custodians use). When US shares rose during the month the
+        hedge is too small, so they sell more dollars forward at the fix; when shares fell they buy dollars back. The
+        orders are forced (mandates, a fixed date and price), known to be large, and executed in the hours before 16:00;
+        Melvin & Prins 2015 (J. Financial Markets, "Equity hedging and exchange rates at the London 4 p.m. fix") measured
+        it. Not a repeat: month_end_fix_reversal and london_fix_reversal (failed.md) traded the reversal after the fix and
+        a pre-fix move without a sign; this trades the sign the month''s equity move gives the flow, before the fix. The
+        pairs: the dollar against the four currencies quoted xxxUSD (one sign rule); 3 hours inside London hours, no
+        rollover; the stop (~0.6 daily ATR, 35-50 pips) puts a 1-pip spread near 2-3% of R. Proves: a 90% interval above
+        0 on 3Y, 5Y and 10Y on 100+ trades (~130 on 3Y) with both sides earning; kills: 10Y at or below 0, or one side
+        only (then it is the dollar''s drift, not the hedge).'
+market:
+  symbols:
+  - EURUSD
+  - GBPUSD
+  - AUDUSD
+  - NZDUSD
+  timeframes:
+  - M15
+  context_timeframes:
+  - D1
+session:
+  timezone: Europe/London
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - '13:00'
+    - '13:15'
+  flatten:
+    before_weekend: false
+  max_hold: 4h
+params:
+  lookback: 21
+  move_pct: 0.5
+  sl_atr: 0.6
+indicators:
+  spx_m:
+    fn: roc
+    length: $lookback
+    tf: D1
+    symbol: US500
+  atr:
+    fn: atr
+    length: 14
+    tf: D1
+filters:
+- name: last_weekday
+  when: trading_days_to_month_end() == 0
+open:
+  long:
+    trigger: time_is('13:00') and spx_m > $move_pct
+    order:
+      type: market
+  short:
+    trigger: time_is('13:00') and spx_m < -$move_pct
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit_when: hour_of_day() >= 16
+evolution:
+  tune:
+    move_pct:
+      role: entry
+      choices: [0.0, 0.5, 1.5]
+    sl_atr:
+      role: stop
+      min: 0.4
+      max: 1.2
+      step: 0.2
+  constraints: []
+risk:
+  size: default

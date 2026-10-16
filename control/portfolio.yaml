@@ -64,6 +64,8 @@ families:
   keltner_first_pullback: {enabled: false}   # under test (Inventor, 2026-10-15): the first pullback to the mid-line after keltner v6's 2.5-ATR break
   keltner_d1_trend: {enabled: false}   # under test (Inventor, 2026-10-15): the daily Keltner break held to the daily mid-line (direction 2)
   pension_rebalance_month_end: {enabled: false}   # under test (Inventor, 2026-10-15): month-end pension rebalancing against the month's index move (5 indices H1)
+  tokyo_fix_runup_long: {enabled: false}   # under test (Inventor, 2026-10-16): the gotobi run-up into the 09:55 Tokyo fix, the proven short's other half
+  usd_month_end_hedge_flow: {enabled: false}   # under test (Inventor, 2026-10-16): month-end equity-hedge dollar flow into the London 4 pm fix (reads US500)
   vortex_approx_15m: {enabled: false}   # harvested explore-20261015-0106#1 2026-10-15
   liquidity_sweep_mtf_xauusd: {enabled: false}   # harvested explore-20261015-0201#1 2026-10-15
   index_event_day_ftse_uk100: {enabled: false}   # harvested explore-20261015-0230#1 2026-10-15

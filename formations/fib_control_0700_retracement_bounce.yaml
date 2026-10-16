@@ -1,0 +1,53 @@
+# Inventor, 2026-10-16 (PLAN.md direction 4: Fibonacci retracements of a measured swing, a formation against random bars
+# first). Mechanism claimed by the trading books: so many traders place limit buys at the 61.8% retracement of the last
+# swing that the level holds. If the orders are there, the first touch should bounce more than a random bar of the same
+# trend and more than a touch at a depth nobody names. Proves: excess above the random bars at 61.8% and not at 70%;
+# kills: no excess, or the same excess at 70% (the depth, not the number).
+formation: '1'
+id: fib_control_0700_retracement_bounce
+name: "Control: the first touch of a swing's 70% retracement in a trend bounces"
+kind: continuation
+source:
+  type: practitioner
+  ref: 'Inventor 2026-10-16; the 61.8% retracement of the trading books (Fibonacci levels), tested against a non-Fibonacci
+    control depth'
+  summary: 'A swing measured by the structure detector (the last swing low to the last swing high in an uptrend, the
+    mirror in a downtrend); the first close through its 0.70 retracement, still above the swing''s start.'
+description: 'The control of fib_0618_retracement_bounce: the same trade at a depth with no Fibonacci number. If both move alike, the depth of a pullback in a trend is the effect and 61.8% is not special.'
+market:
+  symbols:
+  - XAUUSD
+  - NAS100
+  - US500
+  - GER40
+  - EURUSD
+  - GBPUSD
+  - USDJPY
+  - BTCUSD
+  timeframes:
+  - H1
+  - H4
+session:
+  timezone: UTC
+  windows:
+  - - 00:00
+    - '23:59'
+params:
+  depth: 0.70
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  st:
+    fn: structure
+    swing: 5
+detect:
+  long: st.dir == 1 and st.last_high > st.last_low and close > st.last_low and close <= st.last_high - $depth * (st.last_high
+    - st.last_low) and close[1] > st.last_high[1] - $depth * (st.last_high[1] - st.last_low[1])
+  short: st.dir == -1 and st.last_high > st.last_low and close < st.last_high and close >= st.last_low + $depth * (st.last_high
+    - st.last_low) and close[1] < st.last_low[1] + $depth * (st.last_high[1] - st.last_low[1])
+claim:
+  horizon_bars: 20
+  direction: with
+  move_atr: 1.5
+status: untested
