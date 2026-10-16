@@ -289,6 +289,8 @@ class Slot:
     last_progress: float | None = None
     remote: bool = False          # one of the PC helper's cores (research/remote.py)
     need: int = 0                 # the memory its task was started with (MB, the budget's estimate; 0: no budget)
+    seen: int = 0                 # the most its worker was seen holding during the task (MB; the guard reads it)
+    known: bool = True            # its task's memory was measured before (False: an unknown task, one at a time)
 
 
 def msg_progress(slot: Slot, task: Task) -> float | None:
@@ -381,6 +383,7 @@ class Scheduler:
             for msg in self.ex.poll(wait):
                 changed |= self._handle(msg)
             changed |= self._check_dead()
+            changed |= self._guard()
         elif wait > 0:
             time.sleep(min(wait, 1.0))
         if self.remote is not None:
@@ -456,7 +459,7 @@ class Scheduler:
         self._free(slot)
         if not slot.remote and self.budget is not None:
             peak = msg[5] if len(msg) > 5 else None
-            if peak and status == "ok":
+            if peak:                                           # a failed or stopped task's peak counts too (T-162)
                 self.budget.model.observe(task, int(peak))
             self._recycle(slot)
         planner = self.planners[task.lane]
@@ -521,6 +524,7 @@ class Scheduler:
     def _free(self, slot: Slot) -> None:
         slot.last_progress = slot.progress
         slot.task, slot.progress, slot.helping, slot.started_at, slot.need = None, None, False, "", 0
+        slot.seen, slot.known = 0, True
 
     def _pid(self, n: int) -> int | None:
         pid = getattr(self.ex, "pid", None) if self.ex is not None else None
@@ -550,7 +554,7 @@ class Scheduler:
     def _died(self, s: Slot, why: str) -> None:
         k = (s.task.lane, s.task.key)
         if self.budget is not None and not s.remote:           # out of memory, likely: it needs more room next time
-            need = self.budget.model.died(s.task, self.budget.total)
+            need = self.budget.model.died(s.task, self.budget.total, seen_mb=s.seen or None)
             log.warning("research core %d: %s %s now needs ~%d MB", s.n, s.task.lane, s.task.title, need)
         self.deaths[k] = self.deaths.get(k, 0) + 1
         if self.deaths[k] >= MAX_DEATHS:
@@ -558,6 +562,30 @@ class Scheduler:
                              "machine's research memory (LAB_RAM_MB)")
         else:
             self._requeue(s, why)
+
+    def _guard(self) -> bool:
+        """The memory guard (T-162): each running task's worker is read; when the workers and the coordinator hold
+        GUARD_SHARE of LAB_RAM_MB, the task holding the most is stopped now (its worker ends, the task goes back to its
+        queue needing what it held x DIED_FACTOR), before the kernel kills a process at the cap, maybe the
+        coordinator itself. It counts as a death (MAX_DEATHS)."""
+        if self.budget is None or self.ex is None:
+            return False
+        used, top = 0, None
+        for s in self._local():
+            mb = self.budget.rss(self._pid(s.n)) or 0
+            used += mb
+            if s.task is not None:
+                s.seen = max(s.seen, mb)
+                if top is None or mb > top[0]:
+                    top = (mb, s)
+        if top is None or not self.budget.over_guard(used + self.budget.coordinator_mb()):
+            return False
+        mb, s = top
+        log.warning("research core %d: the Lab holds %d MB of %d: %s (%d MB) is stopped to keep the others", s.n,
+                    used + self.budget.coordinator_mb(), self.budget.ram_mb, s.task.title, mb)
+        self._died(s, f"stopped by the memory guard at {mb} MB")
+        self.ex.restart(s.n)
+        return True
 
     def _check_remote(self) -> bool:
         """A remote core whose lease ran out (the PC slept, the link fell): its task goes back to its queue."""
@@ -688,6 +716,8 @@ class Scheduler:
         need, free = self.budget.need(task), self._free_mb(slot)
         if need > free and not any(s.task is not None for s in self._local()):
             return True                                        # nothing else runs: it starts alone, the most room there is
+        if not self._known(task) and any(not s.known for s in self._local() if s.task is not None):
+            return False                                       # one unmeasured task at a time: its peak is learned first
         r = self.reserved
         if r is not None and (r["task"].lane, r["task"].key) == (task.lane, task.key):
             return need <= free
@@ -697,6 +727,10 @@ class Scheduler:
                 log.info("research: %s needs ~%d MB, %d MB free: the memory is kept for it", task.title, need, free)
             return False
         return r is None or self._backfill_ok(task, need, free)
+
+    def _known(self, task: Task) -> bool:
+        known = getattr(self.budget.model, "known", None)
+        return True if known is None else bool(known(task))
 
     def _expect_s(self, task: Task) -> float | None:
         r = self._rate(task.lane, False)
@@ -809,7 +843,7 @@ class Scheduler:
             t = self.clock()
             slot.task, slot.tid, slot.started, slot.started_at = task, self._tid, t, now_iso(t)
             if self.budget is not None and not slot.remote:
-                slot.need = self.budget.need(task)
+                slot.need, slot.known = self.budget.need(task), self._known(task)
             r = self.reserved
             if r is not None and (r["task"].lane, r["task"].key) == (task.lane, task.key):
                 self.reserved = None

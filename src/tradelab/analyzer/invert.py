@@ -32,10 +32,11 @@ def _doc(root: Path, variant: str) -> dict | None:
 INVERT_COLS = ["variant", "period", "mode", "n", "e", "hi", "cost_r", "flip_r", "passed", "why"]
 
 
-def strategy_candidates(root: Path, data: Path, cells: list[dict], judged: list | None = None) -> list[dict]:
+def strategy_candidates(root: Path, data: Path, cells: list[dict], judged: list | None = None, g=None) -> list[dict]:
     """[{variant, period, n, e, hi, flip_r, mode, why}] for the versions that pass `screen.invert`, best first.
     `judged` (a list) gets every version the gate judged, passed or not (results/data/invert.csv, T-29), with
-    the flip worked out from the interval's top even when an earlier step stopped the gate."""
+    the flip worked out from the interval's top even when an earlier step stopped the gate. `g`: the gate, when a
+    caller judges version by version (the analyzer's run, T-162)."""
     from ..evidence import Sample, gate
     from ..strategy.invert import invertible
     by: dict[tuple[str, str], list[dict]] = {}
@@ -48,7 +49,7 @@ def strategy_candidates(root: Path, data: Path, cells: list[dict], judged: list 
         # the longest period that holds all of the version's tracks: a 10Y column of one retried track isn't it (T-29)
         if len(cs) == tracks[v] and (v not in best or PERIOD_ORDER[per] > PERIOD_ORDER[best[v][0]]):
             best[v] = (per, cs)
-    g = gate("screen.invert", root, data)
+    g = g or gate("screen.invert", root, data)
     out = []
     for v, (per, cs) in sorted(best.items()):
         doc = _doc(root, v)

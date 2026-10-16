@@ -16,6 +16,11 @@ when what it will need fits next to what the running tasks hold:
   with the room reserved for it (the scheduler's `reserved`): it takes the memory of several slots, up to all of them,
   while the other slots run only what ends before it can start or fits beside it (scheduler._backfill_ok).
 - **A worker that holds much after a heavy task** (over RECYCLE_MB) is started fresh, so Python's kept heap goes back.
+- **Headroom and the guard** (T-162, the VPS's 8 GB are shared with another app): the budget keeps HEADROOM_SHARE of
+  LAB_RAM_MB unplanned (a peak above its estimate lands there, not on the cap); a task nothing like it was measured
+  yet starts only while no other unmeasured task runs (two unknown heavy tasks together were the OOM kills); and the
+  scheduler's guard (`over_guard`) stops the task holding the most before the kernel would kill one at the cap:
+  its worker ends, the task goes back to its queue with its need raised to what it really held.
 
 The model lives in data/research/memory.json. Without a RAM limit (the PC) there is no budget: every core runs.
 """
@@ -32,6 +37,9 @@ MARGIN = 1.15                 # room above the highest peak measured for tasks l
 KEEP = 20                     # the peaks kept per level: a heavier task kind is seen soon, an old one ages out
 DIED_FACTOR = 1.5             # a task whose worker died needs at least this much more than its estimate said
 RECYCLE_MB = 600              # a worker still holding more than this after its task is started fresh
+HEADROOM_SHARE = 0.10         # of LAB_RAM_MB never planned: room for a peak above its estimate (T-162)
+HEADROOM_MIN_MB = 256
+GUARD_SHARE = 0.92            # the workers and the coordinator holding this much of LAB_RAM_MB: the biggest task stops
 
 
 def _peak_kb(field: str, pid: int | str = "self") -> int | None:
@@ -115,10 +123,11 @@ class Model:
             self.peaks[k] = (self.peaks.get(k, []) + [int(peak_mb)])[-KEEP:]
         self.save()
 
-    def died(self, task, cap_mb: int | None = None) -> int:
-        """Its worker died (out of memory): the task's own level now needs DIED_FACTOR x its estimate (at most cap_mb,
-        all the room there is, so it can still run alone). Returns the new estimate."""
-        need = int(self.estimate(task) * DIED_FACTOR / MARGIN)
+    def died(self, task, cap_mb: int | None = None, seen_mb: int | None = None) -> int:
+        """Its worker died (out of memory) or the guard stopped it: the task's own level now needs DIED_FACTOR x its
+        estimate, or x what it was seen holding (`seen_mb`) when that is more (at most cap_mb, all the room there is,
+        so it can still run alone). Returns the new estimate."""
+        need = int(max(self.estimate(task), int((seen_mb or 0) * MARGIN)) * DIED_FACTOR / MARGIN)
         if cap_mb:
             need = min(need, int(cap_mb / MARGIN))
         k = levels(task)[0]
@@ -140,11 +149,12 @@ class Model:
 
 class Budget:
     """The memory the workers may hold together (LAB_RAM_MB - COORDINATOR_MB) and the model of what tasks need.
-    `rss(pid)` reads a process's memory now (tests pass a fake)."""
+    `rss(pid)` reads a process's memory now (tests pass a fake); `headroom_mb` defaults to headroom(ram_mb)."""
 
-    def __init__(self, ram_mb: int, model: Model | None = None, rss=rss_mb):
+    def __init__(self, ram_mb: int, model: Model | None = None, rss=rss_mb, headroom_mb: int | None = None):
         self.ram_mb = int(ram_mb)
-        self.total = max(self.ram_mb - COORDINATOR_MB, 1)
+        self.headroom = headroom(self.ram_mb) if headroom_mb is None else int(headroom_mb)
+        self.total = max(self.ram_mb - COORDINATOR_MB - self.headroom, 1)
         self.model = model or Model()
         self.rss = rss
 
@@ -162,3 +172,17 @@ class Budget:
     def free(self, running: list[tuple[int, int | None]], idle: list[int | None]) -> int:
         """MB left for a new task: running = [(estimate, pid)], idle = the idle workers' pids."""
         return self.total - sum(self.held(e, p) for e, p in running) - sum(self.idle(p) for p in idle)
+
+    def coordinator_mb(self) -> int:
+        """The research service's own process: what it holds now, at least COORDINATOR_MB."""
+        return max(COORDINATOR_MB, self.rss(os.getpid()) or 0)
+
+    def over_guard(self, used_mb: int) -> bool:
+        """The research container holds so much (`used_mb`: its workers and the coordinator, measured) that the next
+        peak would reach the cap: the scheduler stops the task holding the most."""
+        return used_mb >= GUARD_SHARE * self.ram_mb
+
+
+def headroom(ram_mb: int) -> int:
+    """The share of the research memory never planned (HEADROOM_SHARE, at least HEADROOM_MIN_MB)."""
+    return max(HEADROOM_MIN_MB, int(ram_mb * HEADROOM_SHARE)) if ram_mb > 0 else 0

@@ -28,10 +28,12 @@ class Journal:
     hash_changed: list[dict] = field(default_factory=list)
 
 
-def journal(engine: Engine, since: str | None = None, sync: bool = True) -> Journal:
+def journal(engine: Engine, since: str | None = None, sync: bool = True, signals_since: str | None = None) -> Journal:
     """Every row kind the reports need, oldest first: all trades, opens and equity rows (one per 15 min);
-    decisions, orders and events from `since` (they only feed the recent health and flags). `sync` first imports
-    raw rows the typed tables don't have yet (the same idempotent import lab-sync runs after every pull)."""
+    orders and events from `since` (they only feed the recent health and flags); of the decisions only the signals
+    (W-SPREAD's, flags.py) from `signals_since` (default `since`), streamed: every other decision is let go as it is
+    read (T-162). `sync` first imports raw rows the typed tables don't have yet (the same idempotent import lab-sync
+    runs after every pull)."""
     from ..journal import Journal as Importer, read
     changed = []
     if sync:
@@ -39,32 +41,49 @@ def journal(engine: Engine, since: str | None = None, sync: bool = True) -> Jour
             changed = Importer(engine).sync().get("hash_changed") or []
         except Exception:                              # a failed import must not stop the reports
             log.exception("journal import")
-    return Journal(trades=read.trades(engine), decisions=read.decisions(engine, since), orders=read.orders(engine, since),
+    return Journal(trades=read.trades(engine), decisions=read.decisions(engine, signals_since or since, signals=True),
+                   orders=read.orders(engine, since),
                    opens=read.opens(engine), events=read.events(engine, since), equity=read.equity(engine),
                    variants=read.variants(engine), hash_changed=changed)
 
 
-def backtests(data: Path, costs_v: int | None = None) -> list[dict]:
-    """Part 2's finished cells: data/research/backfill/<family>/v<N>/<SYMBOL>_<TF>_<PERIOD>.json. Holdout
-    cells (HO) are never read: the holdout stays sealed (docs/EVOLUTION.md §4). With `costs_v`, a cell measured
-    under an older cost model is left out (the backfill runs it again; its numbers must not mix with the new
-    ones); a kept old result (`*.costs_v<N>.json`) is never read."""
+def backtest_groups(data: Path, costs_v: int | None = None):
+    """Part 2's finished cells, one version at a time: yields the cells of data/research/backfill/<family>/v<N>/
+    (<SYMBOL>_<TF>_<PERIOD>.json). Each cell holds its whole trade log, so a caller works through one version and
+    lets it go before the next (T-162: all versions at once held over a GB). Holdout cells (HO) are never read:
+    the holdout stays sealed (docs/EVOLUTION.md §4). With `costs_v`, a cell measured under an older cost model is
+    left out (the backfill runs it again; its numbers must not mix with the new ones); a kept old result
+    (`*.costs_v<N>.json`) is never read."""
     root = data / "research" / "backfill"
-    out = []
-    for p in sorted(root.glob("*/v*/*.json")):
-        m = CELL_FILE.match(p.name)
-        if not m or m["period"] == "HO":
+    for vdir in sorted(root.glob("*/v*")):
+        if not vdir.is_dir():
             continue
         try:
-            doc = json.loads(p.read_text(encoding="utf-8"))
-            version = int(p.parent.name[1:])
-        except (OSError, ValueError):
+            version = int(vdir.name[1:])
+        except ValueError:
             continue
-        if costs_v is not None and int(doc.get("costs_v") or 1) < costs_v:
-            continue
-        out.append({**doc, "family": p.parent.parent.name, "version": version, "variant": f"{p.parent.parent.name}@v{version}",
-                    "symbol": m["symbol"], "tf": m["tf"], "period": m["period"]})
-    return out
+        out = []
+        for p in sorted(vdir.glob("*.json")):
+            m = CELL_FILE.match(p.name)
+            if not m or m["period"] == "HO":
+                continue
+            try:
+                doc = json.loads(p.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                continue
+            if costs_v is not None and int(doc.get("costs_v") or 1) < costs_v:
+                continue
+            fam = vdir.parent.name
+            out.append({**doc, "family": fam, "version": version, "variant": f"{fam}@v{version}",
+                        "symbol": m["symbol"], "tf": m["tf"], "period": m["period"]})
+        if out:
+            yield out
+
+
+def backtests(data: Path, costs_v: int | None = None) -> list[dict]:
+    """Every finished cell at once (backtest_groups, flattened): only for small callers and tests; the analyzer's
+    run goes version by version."""
+    return [c for cs in backtest_groups(data, costs_v) for c in cs]
 
 
 def _yaml(p: Path) -> dict:

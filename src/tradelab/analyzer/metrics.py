@@ -201,7 +201,9 @@ def backtest_versions(cells: list[dict]) -> list[dict]:
 
 def build(trades: list[dict], dropped: dict, open_: list[dict], equity_rows: list[dict], library: dict, portfolio: dict,
           model_costs: dict, cells: list[dict], now: datetime, mode: str = "demo", cap_max: int = 10,
-          risk_per_trade: float | None = None) -> Model:
+          risk_per_trade: float | None = None, bt: tuple[list[dict], list[dict]] | None = None) -> Model:
+    """`bt` = (backtest rows, version rows) already worked out version by version (the analyzer's run, T-162);
+    without it they come from `cells`."""
     m = Model(now=now, mode=mode, trades=trades, dropped=dropped, open=open_, library=library, portfolio=portfolio,
               cap_max=cap_max)
     m.variants = group_stats(trades, lambda t: t["variant"])
@@ -221,8 +223,7 @@ def build(trades: list[dict], dropped: dict, open_: list[dict], equity_rows: lis
             ss["by_tf"] = group_stats(ss["trades"], lambda t: t["tf"])
     m.daily, m.equity_curve = daily_rows(trades, equity_rows)
     m.costs = costs_table(trades, model_costs, now - timedelta(days=30))
-    m.backtests = backtest_rows(cells)
-    m.backtest_versions = backtest_versions(cells)
+    m.backtests, m.backtest_versions = bt if bt is not None else (backtest_rows(cells), backtest_versions(cells))
 
     eq = [r for r in equity_rows if (r.get("equity") if r.get("equity") is not None else r.get("balance")) is not None]
     equity = start = None

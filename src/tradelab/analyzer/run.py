@@ -102,14 +102,45 @@ def _archive_brief(results: Path, now: datetime) -> None:
             p.unlink()
 
 
+def backtest_tables(root: Path, data: Path, out: Path, fresh: bool = True) -> dict:
+    """{rows, versions, invert, judged}: the backfill cells' tables (metrics.backtest_rows / backtest_versions) and
+    the invert screen, worked out one version at a time so only one version's trade logs are held at once (T-162).
+    The nightly run (`fresh`) works them out and keeps them in data/analyzer/backtests.json; a BRIEF reuses that copy
+    (reading every cell every 4 h was the analyzer's biggest load), working them out only when there is none."""
+    p = out / "backtests.json"
+    if not fresh:
+        try:
+            got = json.loads(p.read_text(encoding="utf-8"))
+            if all(k in got for k in ("rows", "versions", "invert", "judged")):
+                return got
+        except (OSError, ValueError, AttributeError):
+            pass
+    from ..backtest.engine import COSTS_V
+    from ..evidence import gate
+    from .metrics import backtest_rows, backtest_versions
+    g = gate("screen.invert", root, data)
+    rows, versions, inv, judged = [], [], [], []
+    for cs in load.backtest_groups(data, costs_v=COSTS_V):     # old cost model: left out while it reruns
+        rows += backtest_rows(cs)
+        versions += backtest_versions(cs)
+        inv += invert.strategy_candidates(root, data, cs, judged, g=g)
+        del cs                                                 # this version's trade logs go before the next is read
+    got = {"rows": rows, "versions": versions, "invert": sorted(inv, key=lambda x: -(x["flip_r"] or 0)),
+           "judged": judged}
+    _write(p, json.dumps(got, default=str))
+    return got
+
+
 def run(root: Path, engine, kind: str = "nightly", now: datetime | None = None, data: Path | None = None) -> dict:
     t0 = time.monotonic()
+    from ..research.memory import own_peak_mb, reset_peak
+    peak_reset = reset_peak()                                  # this run's own peak goes into run.json (T-162)
     now = (now or datetime.now(UTC)).astimezone(UTC).replace(microsecond=0)
     data = data or root / "data"
     results = root / "results"
     out = data / "analyzer"
 
-    j = load.journal(engine, since=iso(now - timedelta(days=30)))
+    j = load.journal(engine, since=iso(now - timedelta(days=30)), signals_since=iso(now - timedelta(days=7)))
     trades, dropped = clean_trades(j.trades)
     shadow.fill(trades, root, data)
     segments.tag(trades, data)                                # NOTE T-10: MFE/MAE, vol_reg, trend_reg per trade
@@ -120,11 +151,11 @@ def run(root: Path, engine, kind: str = "nightly", now: datetime | None = None, 
     risk = (bot or {}).get("risk") or {}
     cap = int(((load.evolution(root).get("limits") or {}).get("max_variants_per_family")) or 10)
     kill_dd = load.safety(root).get("kill_drawdown_pct")
-    from ..backtest.engine import COSTS_V
-    cells = load.backtests(data, costs_v=COSTS_V)              # old cost model: left out while it reruns
-    m = build(trades, dropped, open_, j.equity, lib, pf, load.model_costs(root), cells, now,
+    bt = backtest_tables(root, data, out, fresh=kind == "nightly")
+    m = build(trades, dropped, open_, j.equity, lib, pf, load.model_costs(root), [], now,
               mode=str((bot or {}).get("mode") or "demo"), cap_max=cap,
-              risk_per_trade=risk.get("per_trade") if risk.get("mode", "fixed_money") == "fixed_money" else None)
+              risk_per_trade=risk.get("per_trade") if risk.get("mode", "fixed_money") == "fixed_money" else None,
+              bt=(bt["rows"], bt["versions"]))
     m.hash_changed, m.registry = j.hash_changed, j.variants
     m.health = health(j.events, j.equity, j.orders, trades, j.opens, start=now - timedelta(days=7))
     m.health["window"] = health(j.events, j.equity, j.orders, trades, j.opens, start=now - WINDOW)
@@ -151,9 +182,8 @@ def run(root: Path, engine, kind: str = "nightly", now: datetime | None = None, 
     m.evidence = evidence_report.load(root, data)              # NOTE T-19: the EVIDENCE line, a calibrator move wakes the Manager
     job["evidence"] = evidence_report.brief_line(m.evidence)
     why += evidence_report.why_lines(m.evidence, a, now)
-    judged: list[dict] = []
-    inv_s, inv_f = invert.strategy_candidates(root, data, cells, judged), invert.formation_candidates(root, data)   # NOTE T-22
-    _write(results / "data" / "invert.csv", invert.judged_csv(judged))    # every version judged, for cloud sessions (T-29)
+    inv_s, inv_f = bt["invert"], invert.formation_candidates(root, data)   # NOTE T-22
+    _write(results / "data" / "invert.csv", invert.judged_csv(bt["judged"]))    # every version judged, for cloud sessions (T-29)
     job["invert"] = invert.brief_line(inv_s, inv_f) if inv_s or inv_f else None
     inv_ids = sorted([c["variant"] for c in inv_s] + [f"formation:{f['formation']}" for f in inv_f])
     why += [f"invert candidate {x} → BRIEF INVERT line (I-012)" for x in inv_ids
@@ -193,6 +223,8 @@ def run(root: Path, engine, kind: str = "nightly", now: datetime | None = None, 
             "needs_action": bool(why), "written": written, "error": False, "duration_s": round(time.monotonic() - t0, 2)}
     if kind == "nightly":
         info["last_nightly"] = iso(now)
+    if peak_reset and (peak := own_peak_mb()):
+        info["peak_mb"] = peak                                 # the next run waits for this much free (service.py)
     panel.write(m, out, {**_state(out / "run.json"), **info})
     _write(state_p, json.dumps({"at": iso(now), "flags": sorted(flag_key(f) for f in m.flags),
                                 "review_ids": sorted(it["id"] for it in open_items), "invert": inv_ids}, indent=1))

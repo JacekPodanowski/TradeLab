@@ -6,6 +6,9 @@
 - a run the PC slept through happens once on wake: at start, and whenever the loop notices it missed one
 - while research is asleep (the panel's Sleep, meditation; research/schedule.asleep) a due run waits, and runs once
   the Lab wakes (owner, 2026-10-06: Sleep stops all heavy work)
+- a due run also waits while the machine hasn't the memory its last run peaked at (+ROOM_MARGIN; MemAvailable in
+  /proc/meminfo, the host's: the VPS's 8 GB are shared with another app and the research cores, T-162), at most
+  ROOM_WAIT_S, then it runs anyway; each run's own peak is kept in data/analyzer/run.json (`peak_mb`)
 """
 from __future__ import annotations
 
@@ -21,6 +24,35 @@ from .clean import iso, ts
 
 log = logging.getLogger("tradelab.analyzer")
 UTC = timezone.utc
+ROOM_MARGIN = 1.3              # a run waits for its last peak x this of free memory on the machine
+ROOM_DEFAULT_MB = 400          # its need before any run measured one
+ROOM_WAIT_S = 2 * 3600         # it waits at most this long for the room, then runs anyway (its reports stay on time)
+
+
+def mem_available_mb(path: str = "/proc/meminfo") -> int | None:
+    """The machine's free memory for a new process (MemAvailable), in MB; None where it can't be read."""
+    try:
+        for line in Path(path).read_text().splitlines():
+            if line.startswith("MemAvailable:"):
+                return int(line.split()[1]) // 1024
+    except (OSError, ValueError, IndexError):
+        return None
+    return None
+
+
+def room_need_mb(data: Path) -> int:
+    """What the next run needs free: the last run's peak (run.json `peak_mb`) x ROOM_MARGIN."""
+    try:
+        peak = json.loads((data / "analyzer" / "run.json").read_text(encoding="utf-8")).get("peak_mb")
+    except (OSError, ValueError, AttributeError):
+        peak = None
+    return int((peak or ROOM_DEFAULT_MB) * ROOM_MARGIN)
+
+
+def room_ok(data: Path, waited_s: float, available=mem_available_mb) -> bool:
+    """May a due run start now? Yes when the machine has its need free, it can't tell, or it waited ROOM_WAIT_S."""
+    free = available()
+    return free is None or free >= room_need_mb(data) or waited_s >= ROOM_WAIT_S
 
 
 def slots(sched: dict) -> tuple[list[tuple[int, int]], tuple[int, int]]:
@@ -76,7 +108,7 @@ def worker(root: Path, data: Path, env=None, stop: threading.Event | None = None
     stop = stop or threading.Event()
     from ..research.schedule import asleep
     db = LabDB(db_url(env, data))
-    waiting = False
+    waiting, room_since = False, None
     while not stop.is_set():
         now = datetime.now(UTC)
         kind = due(root, data, now)
@@ -84,8 +116,13 @@ def worker(root: Path, data: Path, env=None, stop: threading.Event | None = None
             if not waiting:
                 log.info("analyzer: the %s run waits while research is asleep", kind)
             waiting, kind = True, None
+        elif kind and not room_ok(data, 0 if room_since is None else (now - room_since).total_seconds()):
+            if room_since is None:
+                room_since = now
+                log.info("analyzer: the %s run waits for %d MB free on the machine", kind, room_need_mb(data))
+            waiting, kind = True, None
         else:
-            waiting = False
+            waiting, room_since = False, None
         ran = bool(kind)
         if kind:
             try:

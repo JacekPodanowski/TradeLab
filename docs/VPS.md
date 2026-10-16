@@ -48,7 +48,7 @@ VPS Manager's push gives the VPS the same one), and binds only to the VPS's Tail
 | `LAB_CORES` | empty (= `research.cores`, 6) | `4` until YES joins (~2026-11-10), then `3` | research workers at most, and the research container's CPU cap (`cpus:`) |
 | `LAB_RAM_MB` | empty (no cap) | `5632` until YES joins, then 2304-3072 (2304 alone ran out of memory) | the research container's memory, no swap on top; the tasks share it by their learned need (CORES.md → Memory) |
 | `LAB_DISK_GB` | empty | `70` | data/ at most: over it no new bars are downloaded and the research status says so |
-| `RAM_DB_MB`, `RAM_SYNC_MB`, `RAM_ANALYZER_MB`, `RAM_PANEL_MB`, `RAM_HARVESTER_MB` | empty (512, 512, 1536, 512, 1024) | `320`, `256`, `768`, `256`, `1024` | the other containers' caps (the Trader 256 and autoheal 64 are fixed) |
+| `RAM_DB_MB`, `RAM_SYNC_MB`, `RAM_ANALYZER_MB`, `RAM_PANEL_MB`, `RAM_HARVESTER_MB` | empty (128, 512, 1536, 512, 1024) | `128`, `256`, `1536` (768 once a day shows its new peak), `256`, `1024` | the other containers' caps (the Trader 256 and autoheal 64 are fixed; the Trader is guaranteed 128 MB and the db 64 MB, `mem_reservation`, so on a full machine the others give way first) |
 
 **How the limits behave** (`src/tradelab/research/resources.py`):
 - **CPU:** the research container gets at most `LAB_CORES` cores. Every Lab container has a low CPU weight
@@ -61,6 +61,13 @@ VPS Manager's push gives the VPS the same one), and binds only to the VPS's Tail
   task when it is on, but the VPS manages without it. How it works: [CORES.md → Memory](CORES.md#memory-the-tasks-share-the-ram).
   A worker that is killed for memory anyway is restarted, its task needs 1.5× more next time, and the task is
   queued again (an error after 3 deaths).
+- **The memory rules** (T-162; the VPS's 8 GB are shared with the web-hosting project, so the peaks are cut, not the
+  caps raised): research keeps 10% of `LAB_RAM_MB` unplanned, runs one unmeasured task at a time and stops its
+  biggest task itself at 92% of the cap (CORES.md → Memory). The analyzer reads the backfill cells one version at a
+  time (`analyzer/load.py backtest_groups`) and only the nightly run reads them: a BRIEF reuses its tables
+  (data/analyzer/backtests.json); of the decisions it keeps only the week's signals, streamed. Each run records its
+  own peak (`peak_mb` in data/analyzer/run.json), and a due run waits, at most 2 h, until the machine has that peak
+  x1.3 free (MemAvailable). Check with `tradelab ops ask stats --wait` and `compose_ps` (restarts).
 - **The VPS start values** (all caps together about 4.7 GB at worst, less in normal use) are a first guess: the VPS
   page (phase 3) shows the real use to tune them. If the web-hosting project needs more RAM at its peak, lower
   `LAB_RAM_MB` first.

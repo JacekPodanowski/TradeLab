@@ -52,7 +52,7 @@ def test_a_task_whose_worker_died_needs_more_but_never_more_than_all_the_room():
 
 def test_the_budget_counts_running_tasks_at_their_estimate_or_their_use_and_the_idle_workers():
     rss = {1: 900, 2: 100, 3: None}
-    b = M.Budget(5632, M.Model(), rss=lambda p: rss.get(p))
+    b = M.Budget(5632, M.Model(), rss=lambda p: rss.get(p), headroom_mb=0)
     assert b.total == 5632 - M.COORDINATOR_MB
     assert b.free([(600, 1), (1500, 2)], [3, None]) == b.total - 900 - 1500 - 2 * M.IDLE_MB
     assert b.need(task()) == M.DEFAULT_MB
@@ -63,7 +63,7 @@ class Needs:
     """A model whose estimate is set per task key (default 500 MB); it records what it learns."""
 
     def __init__(self, needs=None):
-        self.needs, self.seen, self.dead = dict(needs or {}), [], []
+        self.needs, self.seen, self.dead, self.unknown = dict(needs or {}), [], [], set()
 
     def estimate(self, t):
         return self.needs.get(t.key, 500)
@@ -71,9 +71,12 @@ class Needs:
     def observe(self, t, mb):
         self.seen.append((t.key, mb))
 
-    def died(self, t, cap_mb=None):
+    def known(self, t):
+        return t.key not in self.unknown
+
+    def died(self, t, cap_mb=None, seen_mb=None):
         self.dead.append(t.key)
-        self.needs[t.key] = min(int(self.estimate(t) * 1.5), cap_mb or 10 ** 9)
+        self.needs[t.key] = min(int(max(self.estimate(t), seen_mb or 0) * 1.5), cap_mb or 10 ** 9)
         return self.needs[t.key]
 
 
@@ -85,10 +88,10 @@ class Clock:
         return self.t
 
 
-def build(keys, needs=None, cores=4, ram=5632, rss=None, clock=None, remote=None):
+def build(keys, needs=None, cores=4, ram=5632, rss=None, clock=None, remote=None, headroom=0):
     bt = Fake("backtests", keys)
     others = [Fake("formations"), Fake("evolver"), Fake("knowledge")]
-    budget = M.Budget(ram, Needs(needs), rss=rss or (lambda p: None))
+    budget = M.Budget(ram, Needs(needs), rss=rss or (lambda p: None), headroom_mb=headroom)
     s = Scheduler({p.lane: p for p in [bt, *others]}, cores, Manual, clock=clock or Clock(), remote=remote,
                   budget=budget)
     s.set_on(True)
@@ -159,6 +162,52 @@ def test_a_measured_peak_teaches_the_model_and_a_dead_worker_raises_the_need():
     assert s.budget.model.dead == ["b"] and s.budget.model.needs["b"] == 900
 
 
+def test_the_budget_keeps_headroom_off_the_plan():
+    b = M.Budget(5632, M.Model(), rss=lambda p: None)
+    assert b.headroom == int(5632 * M.HEADROOM_SHARE) and b.total == 5632 - M.COORDINATOR_MB - b.headroom
+    assert M.headroom(1000) == M.HEADROOM_MIN_MB and M.headroom(0) == 0
+
+
+def test_a_failed_tasks_peak_teaches_the_model_too():
+    s, _ = build(["a"])
+    s.step(NOW)
+    ex = Manual.made[-1]
+    ex.msgs.append(("done", 1, s.slots[0].tid, pickle.dumps(("error", "MemoryError")), 5.0, 2100))
+    s.step(NOW)
+    assert s.budget.model.seen == [("a", 2100)]
+
+
+def test_two_unmeasured_tasks_never_run_together():
+    s, _ = build(["u1", "u2", "k"])
+    s.budget.model.unknown |= {"u1", "u2"}
+    s.step(NOW)
+    assert {x[1] for x in on_cores(s) if x} == {"u1", "k"}         # u2 waits until u1's peak is learned
+
+
+def test_the_guard_stops_the_biggest_task_before_the_cap():
+    rss = {}
+    s, _ = build(["a", "b"], rss=lambda p: rss.get(p))
+    s.step(NOW)
+    ex = Manual.made[-1]
+    ex.pid = lambda i: 100 + i
+    rss[101], rss[102] = 600, int(M.GUARD_SHARE * 5632)             # b grew far past its 500 MB estimate
+    s.step(NOW)
+    assert 2 in ex.restarted and s.budget.model.dead == ["b"]
+    assert s.budget.model.needs["b"] >= int(M.GUARD_SHARE * 5632)   # it waits for what it really held
+    assert all(sl.task is None or sl.task.key != "b" or sl.n != 2 for sl in s.slots)
+
+
+def test_the_guard_leaves_tasks_alone_under_the_line():
+    rss = {}
+    s, _ = build(["a", "b"], rss=lambda p: rss.get(p))
+    s.step(NOW)
+    ex = Manual.made[-1]
+    ex.pid = lambda i: 100 + i
+    rss[101], rss[102] = 900, 1200
+    s.step(NOW)
+    assert not ex.restarted and s.budget.model.dead == []
+
+
 def test_a_worker_holding_much_after_its_task_starts_fresh():
     rss = {}
     s, _ = build(["a"], rss=lambda p: rss.get(p))
@@ -175,7 +224,7 @@ def test_the_pc_takes_the_task_that_needs_the_most_memory():
     from .test_research_remote import Lane, hello, setup
     bt = Lane("backtests", [("a", "backfill", 1.0), ("H", "backfill", 1.0), ("b", "backfill", 1.0)])
     s, hub, _, _ = setup(local=4, lanes=[bt, Lane("formations"), Lane("evolver"), Lane("knowledge")])
-    s.budget = M.Budget(5632, Needs({"a": 3000, "H": 4800, "b": 300}), rss=lambda p: None)
+    s.budget = M.Budget(5632, Needs({"a": 3000, "H": 4800, "b": 300}), rss=lambda p: None, headroom_mb=0)
     s.make, s.ex = Manual, None
     s.paused, s.on = True, False
     s.set_on(True)
@@ -216,7 +265,7 @@ def simulate(cores, budget_mb, tasks, peak_rule=False):
     bt = Fake("backtests", [])
     planners = {p.lane: p for p in [bt, Fake("formations"), Fake("evolver"), Fake("knowledge")]}
     budget = None if peak_rule else M.Budget(budget_mb + M.COORDINATOR_MB, Needs(
-        {k: n for k, (_, _, n) in zip(keys, tasks)}), rss=lambda p: None)
+        {k: n for k, (_, _, n) in zip(keys, tasks)}), rss=lambda p: None, headroom_mb=0)
     s = Scheduler(planners, cores, Manual, clock=clock, budget=budget)
     s.set_on(True)
     s.rates = {"backtests": float(tasks[0][1])}                     # its learned time (every task's weight is 1)

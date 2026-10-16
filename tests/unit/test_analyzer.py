@@ -336,6 +336,70 @@ def test_backtest_cells_are_read_and_the_holdout_never(lab):
     assert "alpha@v1|EURUSD@M15|1Y|120|" in lab.read("SUMMARY.md") and "HO" not in lab.read("families/alpha.md")
 
 
+# ---------------- memory (T-162): one version's cells at a time, the BRIEF reuses the nightly tables ----------------
+def _cell(lab, fam, v, sym="EURUSD", n=120):
+    d = lab.data / "research" / "backfill" / fam / f"v{v}"
+    d.mkdir(parents=True, exist_ok=True)
+    rs = [2.0 if i % 3 == 0 else -1.0 for i in range(n)]
+    (d / f"{sym}_M15_1Y.json").write_text(json.dumps({"r": sum(rs), "trades": n, "sd_r": 1.4, "trades_r": rs,
+                                                       "costs_v": COSTS_V}))
+
+
+def test_backtest_cells_come_one_version_at_a_time(lab):
+    from tradelab.analyzer import load
+    _cell(lab, "alpha", 1)
+    _cell(lab, "alpha", 1, "XAUUSD")
+    _cell(lab, "beta", 1)
+    groups = [[c["variant"] for c in cs] for cs in load.backtest_groups(lab.data, costs_v=COSTS_V)]
+    assert groups == [["alpha@v1", "alpha@v1"], ["beta@v1"]]
+    assert len(load.backtests(lab.data, costs_v=COSTS_V)) == 3
+
+
+def test_the_brief_reuses_the_nightly_backtest_tables(lab):
+    _cell(lab, "alpha", 1)
+    lab.run("nightly")
+    assert (lab.data / "analyzer" / "backtests.json").exists()
+    import shutil
+    shutil.rmtree(lab.data / "research" / "backfill")                    # a BRIEF reads no cell
+    lab.run("brief", NOW + timedelta(hours=4))
+    rows = json.loads((lab.data / "analyzer" / "backtests.json").read_text())["rows"]
+    assert [r["variant"] for r in rows] == ["alpha@v1"]
+    lab.run("nightly", NOW + timedelta(days=1))                         # the nightly run works them out again
+    assert json.loads((lab.data / "analyzer" / "backtests.json").read_text())["rows"] == []
+
+
+def test_the_run_keeps_only_the_signal_decisions_of_the_last_week(lab):
+    from tradelab.analyzer import load
+    lab.add("decision", NOW - timedelta(days=1), {"key": "k", "strategy": "alpha@v1", "outcome": "SPREAD", "sl": 1.0})
+    lab.add("decision", NOW - timedelta(days=1), {"key": "k", "strategy": "alpha@v1", "outcome": "NO_SIGNAL"})
+    lab.add("decision", NOW - timedelta(days=9), {"key": "k", "strategy": "alpha@v1", "outcome": "SPREAD", "sl": 1.0})
+    lab.flush()
+    j = load.journal(lab.db.engine, since=(NOW - timedelta(days=30)).isoformat(),
+                     signals_since=(NOW - timedelta(days=7)).isoformat())
+    assert [(d["outcome"], d["sl"]) for d in j.decisions] == [("SPREAD", 1.0)]
+
+
+def test_a_run_records_its_own_memory_peak(lab, monkeypatch):
+    import tradelab.research.memory as M
+    monkeypatch.setattr(M, "reset_peak", lambda: True)
+    monkeypatch.setattr(M, "own_peak_mb", lambda: 321)
+    lab.run()
+    assert json.loads((lab.data / "analyzer" / "run.json").read_text())["peak_mb"] == 321
+
+
+def test_a_due_run_waits_for_room_on_the_machine(lab, tmp_path):
+    from tradelab.analyzer import service as S
+    meminfo = tmp_path / "meminfo"
+    meminfo.write_text("MemTotal: 8000000 kB\nMemAvailable:  512000 kB\n")
+    assert S.mem_available_mb(str(meminfo)) == 500 and S.mem_available_mb(str(tmp_path / "none")) is None
+    (lab.data / "analyzer").mkdir(parents=True, exist_ok=True)
+    (lab.data / "analyzer" / "run.json").write_text(json.dumps({"peak_mb": 600}))
+    assert S.room_need_mb(lab.data) == int(600 * S.ROOM_MARGIN)
+    assert not S.room_ok(lab.data, 0, available=lambda: 500)            # 780 MB needed, 500 free: it waits
+    assert S.room_ok(lab.data, S.ROOM_WAIT_S, available=lambda: 500)    # but never longer than ROOM_WAIT_S
+    assert S.room_ok(lab.data, 0, available=lambda: 2000) and S.room_ok(lab.data, 0, available=lambda: None)
+
+
 def test_an_empty_lab_still_writes_every_report(lab):
     got = lab.run()
     assert got["trades"] == 0

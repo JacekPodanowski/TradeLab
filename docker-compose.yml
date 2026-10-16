@@ -46,7 +46,8 @@ services:
     container_name: tradelab-db
     restart: unless-stopped
     logging: *logging
-    mem_limit: ${RAM_DB_MB:-512}m
+    mem_limit: ${RAM_DB_MB:-128}m   # peaks ~40 MB with these settings (T-162, 7 days on the VPS)
+    mem_reservation: 64m          # its guarantee: short of memory, the others give way first
     cpu_shares: 256
     command: ["postgres", "-c", "shared_buffers=${PG_SHARED_MB:-64}MB", "-c", "work_mem=8MB", "-c", "maintenance_work_mem=32MB",
               "-c", "max_connections=30"]      # small at rest (T-99): the stock 128 MB buffers + 100 connections are for a bigger box
@@ -200,6 +201,7 @@ services:
     volumes:
       - trader_data:/data
     mem_limit: 256m
+    mem_reservation: 128m         # its guarantee (T-162): the Trader is the last to be squeezed on a full machine
     cpu_shares: 512
     logging: *logging
     labels: ["autoheal=true"]

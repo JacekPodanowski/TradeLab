@@ -166,14 +166,23 @@ and never cuts them to save RAM. Until then one heavy task (2.3 GB on 2026-10-10
 `research/memory.py` (the model and the budget), `Scheduler(budget=...)` (the admission).
 
 - **Each task's memory is measured**: its worker resets its high-water mark before the task and sends the task's
-  own peak with its result (`run_task`; the PC helper ignores the extra field, its tasks teach nothing here).
+  own peak with its result (`run_task`; the PC helper ignores the extra field, its tasks teach nothing here). A task
+  that failed or was stopped teaches its peak too (T-162: a heavy task that errored used to teach nothing).
 - **What a task needs is learned** from the peaks of earlier tasks like it, the most alike first: kind + family +
   timeframe + period (`Task.size`, set by the planners), then kind + timeframe + period, kind + timeframe, kind. The
   estimate is the highest of the last 20 peaks at that level, +15%; nothing measured yet: 600 MB.
   `data/research/memory.json` keeps them.
-- **A task starts only when it fits**: room = `LAB_RAM_MB` - 400 MB (the coordinator) - what each running task
-  holds (its estimate, or what its worker uses now when that is more) - each idle worker (~200 MB). A core looks
-  up to 12 tasks deep into the lanes, in the usual order, for one that fits.
+- **A task starts only when it fits**: room = `LAB_RAM_MB` - 400 MB (the coordinator) - the headroom (10% of
+  `LAB_RAM_MB`, at least 256 MB: never planned, so a peak above its estimate lands there and not on the cap) - what
+  each running task holds (its estimate, or what its worker uses now when that is more) - each idle worker (~200 MB).
+  A core looks up to 12 tasks deep into the lanes, in the usual order, for one that fits.
+- **One unmeasured task at a time** (T-162): a task nothing like it was measured yet (its estimate is the 600 MB
+  guess) starts only while no other unmeasured task runs, so two unknown heavy tasks never meet; its peak is learned
+  first.
+- **The memory guard** (T-162, `Scheduler._guard`): every step the coordinator reads each worker's memory; when the
+  workers and the coordinator hold 92% of `LAB_RAM_MB`, the task holding the most is stopped at once (its worker
+  ends, the task goes back to its queue needing 1.5× what it really held). It counts as a death (`MAX_DEATHS`). The
+  kernel's OOM kill at the cap, which could take the coordinator and restart the whole service, no longer comes first.
 - **A heavy task takes several slots**: the first task that doesn't fit is **reserved** ("held" on the card,
   `memory.reserved` in the status): the memory is kept for it, up to all of it. While it waits, a free core takes
   only a task that **doesn't delay it** (EASY backfilling): one that will still fit beside the heavy task once its
@@ -252,8 +261,9 @@ backfill:
   `research.cores` (and caps the container's CPUs) and is always the number of workers; with `LAB_RAM_MB` (or a
   container memory limit) the tasks share the memory ([Memory](#memory-the-tasks-share-the-ram), below).
   `LAB_DISK_GB` stops the bar top-up while data/ is over it. The status's `resources` shows the numbers and why.
-- **A worker that dies** (out of memory): its task goes back to its queue, the worker starts again, logged; with a
-  memory budget the task needs 1.5× its estimate from then on (at most all the room). After 3 deaths
+- **A worker that dies** (out of memory) or that the memory guard stops: its task goes back to its queue, the worker
+  starts again, logged; with a memory budget the task needs 1.5× its estimate (or 1.5× what its worker was seen
+  holding, when that is more) from then on (at most all the room). After 3 deaths
   (`MAX_DEATHS`) the task is recorded as an error ("too big for LAB_RAM_MB") and its lane moves on.
 - **New code on `main`**: every task saves its place, the service exits, Docker starts it on the new code.
 - **A crashed service** (any of the Lab's containers): `scripts/lab_watchdog.py` starts it again within 5 minutes

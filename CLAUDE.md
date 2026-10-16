@@ -143,7 +143,7 @@ Every change: tests with the code (Rules of work 10), the one doc it belongs to,
 |---|---|
 | **Small and medium app improvements, any code, foundation included** (task G) | **Big changes** (task G): IDEAS.md `PROPOSED` → `APPROVED` |
 | Pin, prune, pause, restart strategies: `control/portfolio.yaml`; archive what failed (task F) | |
-| Research schedule and jobs: `control/research.yaml`, `control/jobs/`; the research topics: `research/topics.yaml` | `control/safety.yaml`, `control/agents.yaml`, `control/symbols.yaml` (propose symbol changes in IDEAS.md), `.env`, live mode |
+| Research schedule and jobs: `control/research.yaml`, `control/jobs/`; the research topics: `research/topics.yaml` · `.env.vps` (owner, 2026-10-16: it holds no keys, only the VPS's limits such as `LAB_RAM_MB`, `RAM_*_MB`, `LAB_CORES`; on the owner's PC, gitignored, the tray pushes it to the VPS on save; say every change in your report) | `control/safety.yaml`, `control/agents.yaml`, `control/symbols.yaml` (propose symbol changes in IDEAS.md), `.env`, live mode |
 | Tune within `control/evolution.yaml` limits; set `control/evidence.yaml` values inside their bounds | Loosening a statistics rule; the `min` / `max` bounds in `control/evidence.yaml` |
 | New versions or families that pass `tradelab validate` | Spending money (**$0** paid AI usage) |
 | Keep / merge / drop research; edit `knowledge/`, `formations/`; docs | Partner messages, any part of them (task D) |
