@@ -105,6 +105,8 @@ class ResearchWorker:
         self.sched = None
         self.topup_thread: threading.Thread | None = None
         self.ops_thread: threading.Thread | None = None
+        self.tests_thread: threading.Thread | None = None
+        self.tests_day = None
         self.checked_at: datetime | None = None
         self.knowledge_at: datetime | None = None
         self.disk_at: datetime | None = None
@@ -158,6 +160,7 @@ class ResearchWorker:
             self._harvest(asleep=not st.on)
             self._knowledge(now)
             self._ops(st.on)
+            self._nightly_tests(now, st.on)
         sch = self.scheduler()
         if self.hub is not None:                         # the commit the helper must check out follows HEAD
             self.hub.refresh_code()
@@ -297,6 +300,30 @@ class ResearchWorker:
                 log.info("ops: answered %s", ", ".join(done))
         except Exception as e:                           # noqa: BLE001
             log.warning("ops: %s", e)
+
+    def _nightly_tests(self, now: datetime, on: bool) -> None:
+        """Once a day after 03:00 UTC, while research is awake: the whole suite in a thread of its own, results/TESTS.md
+        (research/nightly_tests.py, T-156). Only the VPS runs it."""
+        from .. import ops
+        from . import nightly_tests
+        if not on or not ops.enabled() or (self.tests_thread is not None and self.tests_thread.is_alive()):
+            return
+        try:
+            if self.tests_day == now.date() or not nightly_tests.due(self.root, now):
+                return
+        except Exception as e:                           # noqa: BLE001  never stops the research loop
+            log.warning("nightly tests: %s", e)
+            return
+        self.tests_day = now.date()                      # one try a day, even when the write fails
+        self.tests_thread = threading.Thread(target=self._run_nightly_tests, args=(now,), name="nightly-tests", daemon=True)
+        self.tests_thread.start()
+
+    def _run_nightly_tests(self, now: datetime) -> None:
+        from . import nightly_tests
+        try:
+            log.info("nightly tests: %s", nightly_tests.run(self.root, now))
+        except Exception as e:                           # noqa: BLE001
+            log.warning("nightly tests: %s", e)
 
     def _harvest(self, asleep: bool = False) -> None:
         try:

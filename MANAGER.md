@@ -175,7 +175,7 @@ left in For the Manager first, act on those, then check what changed since its l
 --since <the Keeper's last run>` first** (T-108): it prints this list as pass / fail lines from `results/` on `main`
 (results/VPS.md: containers, disk, checkout, cron, the Trader, research; LAB, BRIEF, HEALTH, HARVESTER, ERRORS, the
 newest ops answers), each fail with its evidence and the ops kind to look closer with; exit 0 all pass, 2 a fail.
-Open a file yourself only for a fail. The list, in its order:
+Open a file yourself only for a fail. The list, in its order (**Nightly tests** last but one: `results/TESTS.md` from the Lab's nightly full run must be green and under 36 h old; a red test is the Keeper's if it is a data file, else a task in a free Opus slot naming the breaking commit):
 
 - **Publishing:** the newest `lab:` commit (`git log -1 --grep '^lab:' --format=%cI`) is under 1 hour old.
 - **Reports on time:** `results/LAB.md` (every worker on the newest commit, no git error), `results/BRIEF.md`

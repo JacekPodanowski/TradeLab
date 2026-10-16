@@ -108,9 +108,14 @@ HARVESTER = """# HARVESTER: the free research agents
 """
 
 
+TESTS = (f"# TESTS\n\nWritten {NOW - timedelta(hours=9):%Y-%m-%d %H:%M} UTC, commit abc\n\n**Status:** green (all tests pass)\n"
+         "**Counts:** 10 passed, 0 failed, 0 errors, 0 skipped\n")
+
+
 def good_files(f: dict | None = None) -> dict[str, str]:
     return {"results/LAB.md": LAB, "results/BRIEF.md": "# BRIEF\n", "results/HEALTH.md": HEALTH,
             "results/HARVESTER.md": HARVESTER, "results/ERRORS.md": ERRORS,
+            "results/TESTS.md": TESTS,
             vpsinfo.RESULT: vpsinfo.render(f or facts()),
             "results/ops/a.md": f"# ops a: stats\nOK (exit 0) | ran {NOW - timedelta(hours=2):%Y-%m-%d %H:%M} UTC on the VPS | 1 s\n",
             "results/ops/b.md": f"# ops b: rebuild service=research\nFAILED (refused) | ran {NOW - timedelta(hours=1):%Y-%m-%d %H:%M}"
@@ -126,7 +131,7 @@ def checks(files=None, times=None, lab_at=NOW - timedelta(minutes=10)) -> dict[s
 def test_all_pass_on_good_files():
     cs = checks()
     assert [n for n, c in cs.items() if not c.ok] == []
-    assert len(cs) == 20
+    assert len(cs) == 21
 
 
 def test_publishing_fails_after_an_hour():
@@ -307,3 +312,15 @@ def test_reads_main_in_a_fresh_clone_without_docker_or_env(tmp_path):
     assert "results/ops/a.md" in src.list("results/ops")
     cs = {c.name: c for c in doctor.run(src)}
     assert cs["Publishing"].ok and cs["VPS snapshot fresh"].ok and cs["Lab workers on main's code"].ok
+
+
+def test_red_or_old_nightly_tests_fail():
+    red = TESTS.replace("green (all tests pass)", "red (1 red)")
+    c = checks({**good_files(), "results/TESTS.md": red})["Nightly tests (TESTS.md)"]
+    assert not c.ok and "status red" in c.evidence and c.look == "pytest path=tests"
+    old = checks(times={"results/TESTS.md": NOW - timedelta(hours=1)}, files={**good_files(), "results/TESTS.md": TESTS.replace(
+        f"{NOW - timedelta(hours=9):%Y-%m-%d %H:%M}", f"{NOW - timedelta(hours=40):%Y-%m-%d %H:%M}")})["Nightly tests (TESTS.md)"]
+    assert not old.ok and "limit 36 h" in old.evidence
+    files = good_files()
+    del files["results/TESTS.md"]
+    assert not checks(files)["Nightly tests (TESTS.md)"].ok

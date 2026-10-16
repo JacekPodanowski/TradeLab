@@ -37,6 +37,7 @@ DISK_FULL = 0.90
 CRASH_LOOP = (3, timedelta(minutes=5))              # restarts and an uptime shorter than this (a planned exit for new code restarts once and then runs for minutes)
 ERROR_BURST = (10, timedelta(hours=1))             # an error group this often, last seen this recently
 HARVESTER_STUCK = timedelta(hours=2)               # one topic is cut at 1 h (research/harvester.py TOPIC_LIMIT_S)
+TESTS_MAX = timedelta(hours=36)                   # results/TESTS.md: the nightly full test run (research/nightly_tests.py)
 HARVESTER_FAILED = 2                               # topics marked failed
 
 
@@ -349,6 +350,22 @@ def harvester(src: Source, now: datetime) -> list[Check]:
     return [Check("Harvester", not probs, "; ".join(probs) or f"agent {agent}", "logs service=harvester" if probs else "")]
 
 
+def nightly_tests(src: Source, now: datetime) -> list[Check]:
+    text = src.read("results/TESTS.md")
+    if text is None:
+        return [Check("Nightly tests (TESTS.md)", False, "results/TESTS.md missing (the research service writes it after 03:00 UTC)",
+                      "pytest path=tests", "if research was asleep all night, the run waits for it")]
+    m = re.search(r"Written (\d{4}-\d\d-\d\d \d\d:\d\d) UTC", text)
+    at = datetime.strptime(m.group(1), "%Y-%m-%d %H:%M").replace(tzinfo=UTC) if m else src.changed_at("results/TESTS.md")
+    status = (re.search(r"\*\*Status:\*\* (\w+)", text) or [None, "?"])[1]
+    counts = (re.search(r"\*\*Counts:\*\* (.*)", text) or [None, ""])[1].strip()
+    stale = at is None or now - at > TESTS_MAX
+    ok = status == "green" and not stale
+    why = ([f"status {status}: {counts}"] if status != "green" else []) + ([f"written {_age(at, now)} (limit 36 h)"] if stale else [])
+    return [Check("Nightly tests (TESTS.md)", ok, "; ".join(why) or f"all green: {counts}, written {_age(at, now)}",
+                  "" if ok else "pytest path=tests", "" if ok else "the red tests and their last authors are in results/TESTS.md")]
+
+
 def ops_answers(src: Source, now: datetime, since: datetime) -> list[Check]:
     bad, seen = [], 0
     for path in src.list("results/ops"):
@@ -372,7 +389,7 @@ def run(src: Source, now: datetime | None = None, since: datetime | None = None)
     now = now or datetime.now(UTC)
     since = since or now - timedelta(hours=24)
     return [*publishing(src, now), *reports(src, now), *trader(src, now, since), *vps(src, now), *errors(src, now),
-            *harvester(src, now), *ops_answers(src, now, since)]
+            *harvester(src, now), *nightly_tests(src, now), *ops_answers(src, now, since)]
 
 
 def parse_since(text: str | None, now: datetime) -> datetime | None:
