@@ -34,6 +34,7 @@ The date of the owner's last audit: when the owner reads the brief and clears th
 
 ## Manager
 
+- 2026-10-16 11:40 UTC · Cleared the inbox (12 files), declined ger40 v7 and tokyo v5 for the demo (not better by the swing score), closed the Keeper-run check. Waits for the Lab's verdicts on the new imports.
 - 2026-10-15 23:30 UTC · Demo pass over the 4 enabled families: nothing switched; supertrend v11 and tokyo_fix_gotobi v2/v3 declined (lower swing score / timing p 1.000), index_orb v2's empty placebo and stress re-queued. Inbox empty; the survivors and 'looks broken' lists wait for the next run.
 
 ## Sessions

@@ -45,19 +45,4 @@ topics:
     topic: "Evidence on support and resistance levels that a close beyond the level (by a fraction of ATR) breaks, and whether a broken level then acts as the opposite level (flip) or expires after N bars: sample sizes, the ATR multiple used, the markets, the costs, and whether a random-level placebo was used. Papers and published rule sets with exact rules."
     searches: 10
   # Owner 2026-10-15: the VIX as a signal (the broker has no VIX symbol) and sources for indicators we can test
-  - id: vix-free-daily-history-source
-    topic: "A daily VIX history we can load and test. Our broker (IC Markets, cTrader) is the first place to look, but its symbol list is checked separately (a Haiku check), so start from outside sources: give at least three ways to get a daily VIX series (for example CBOE's own files, FRED series VIXCLS, Stooq), each with its series name, start date, close or intraday, licence for our research use, cost, how it updates, and how a script fetches it. Rank them and name the first choice and a backup."
-    searches: 6
-  - id: vix-risk-off-filter-rules-after-costs
-    topic: "Published trading rules that use the VIX (its level, its change, its term structure, or the VIX against realised volatility) as a filter or signal for index, gold or FX trades, with out-of-sample results, trade counts and costs. Rules exact enough to code on daily or H1 bars; skip discretionary ones."
-    searches: 10
-  - id: indicator-sources-formulas-and-licences
-    topic: "Technical indicators with a published, exact formula that can be computed from open, high, low, close and volume bars, and that a trading engine does not already have. For each one: the source (a paper, or a repo with its licence: MIT, BSD or Apache preferred; GPL, AGPL or paid means describe the method only), the formula, and any out-of-sample test reported. Five to ten indicators at most."
-    searches: 15
   # Owner 2026-10-15: more indicators, and the best API to get them and the non-broker series (VIX, sentiment, macro)
-  - id: indicator-libraries-open-source-catalogue
-    topic: "The open-source technical-indicator libraries (TA-Lib, tulipindicators, pandas-ta, the ta package and others with a public repo): for each, its licence (MIT, BSD or Apache preferred), how many indicators it has, whether each has an exact published formula, and its test coverage. Name the indicators that none of the others has and that a trading engine could use on OHLCV bars; skip the ones that are only moving averages or oscillators with no published use."
-    searches: 10
-  - id: market-data-apis-for-indicators-and-vix
-    topic: "The ways to get the non-broker series we might need (a VIX history, macro series, a fear index such as CNN Fear and Greed, crypto indices): compare FRED, CBOE, Stooq, Tiingo, Alpha Vantage, Polygon and any other free source. For each series give one first choice and two backups, with the exact endpoint, the format, the rate limit, the history depth, the licence for our own research, and the cost (free preferred). The owner's rule is one data source for prices (the broker), so outside sources are proposals for the owner, not adoptions."
-    searches: 15
