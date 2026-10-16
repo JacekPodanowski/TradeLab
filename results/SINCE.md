@@ -14,7 +14,7 @@ Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only 
   - fear_index_sharp_drop_rebound: needs_more_data (64 events < 100)
   - pgo_breakout: needs_more_data (edge +0.14 R (q 0.029), +0.00R/trade, CI spans 0)
   - … 1 more
-- job answers: 25 new → results/jobs/<name>.md: auto-placebo-ger40_h1_dual_ma_long_trend-v7, auto-placebo-golden_master-v10, auto-placebo-index_orb-v2 …
+- job answers: 28 new → results/jobs/<name>.md: auto-placebo-ger40_h1_dual_ma_long_trend-v7, auto-placebo-golden_master-v10, auto-placebo-index_orb-v2 …
 - evolver: 7 search(es) → results/EVOLVER.md: 7 kept, 0 refused, 0 error(s)
   - golden_master: nothing (no evolution holds on check: at least the base's score there, on a total above 0)
   - index_tiny_gap_fade: nothing (no evolution: no step better on train, at full and half steps)
@@ -38,7 +38,7 @@ Decisions left for the Manager:
   - tokyo_fix_gotobi@v5 (new): 3Y +0.13R/tr ±0.03 on 492 · 5Y +0.12R/tr ±0.02 on 813 · 10Y +0.06R/tr ±0.02 on 1629
   - ger40_h1_dual_ma_long_trend@v7 (new): 3Y +0.31R/tr ±0.15 on 283 · 5Y +0.28R/tr ±0.14 on 300 · 10Y +0.14R/tr ±0.08 on 642
   - fx_carry_calm@v1 (new): 3Y +0.02R/tr ±0.11 on 84 · 5Y running · 10Y running
-- job answers: 3 new → results/jobs/<name>.md: auto-placebo-ger40_h1_dual_ma_long_trend-v7, auto-placebo-tokyo_fix_gotobi-v5, auto-stress-ger40_h1_dual_ma_long_trend-v7
+- job answers: 7 new → results/jobs/<name>.md: auto-placebo-ger40_h1_dual_ma_long_trend-v7, auto-placebo-tokyo_fix_gotobi-v5, auto-stress-ger40_h1_dual_ma_long_trend-v7 …
 - nothing new: formation verdicts, evolver searches, imports, archived, version switches, strategies from formations
 
 Decisions left for the Inventor:
