@@ -1,12 +1,11 @@
-# BACKFILL  2026-10-16 01:14 UTC
-cells 1532: done 1532
+# BACKFILL  2026-10-16 01:28 UTC
+cells 1540: done 1485, empty 27, held 28
 engine: ready
 read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge shows only when the interval stays above 0; ! = data warning (below); 5Y/10Y run first where 3Y is promising or 1Y or 3Y is positive, the other tracks last in the Lab's free time (held = waiting for 3Y, or for its symbol's history to finish downloading); stale = done under an older cost model, running again under costs v3; score = the version's swing score, its total R ÷ (sd of its daily R × √days) over all its tracks: the climb and the switch compare versions by it (CLAUDE.md task F, docs/EVOLUTION.md §4.2)
 
 | strategy | 1Y | 3Y | 5Y | 10Y |
 |---|---|---|---|---|
 | apex_180d_breakout@v1 | -4.8R 6tr (-0.81R/tr ±0.27) score -2.25 n<100 | +8.1R 20tr (+0.41R/tr ±1.83) score +0.37 n<100 | +8.1R 20tr (+0.41R/tr ±1.83) score +0.37 n<100 ! | +7.9R 31tr (+0.25R/tr ±1.41) score +0.30 n<100 ! |
-| aroon_cross@v1 | +57.4R 1177tr (+0.05R/tr ±0.08) score +0.81 | -57.8R 3485tr (-0.02R/tr ±0.05) score -0.48 | -119.1R 5847tr (-0.02R/tr ±0.04) score -0.77 | -560.7R 11071tr (-0.05R/tr ±0.03) score -2.59 ! |
 | bb_rsi_mean_reversion_h4@v1 | +4.6R 128tr (+0.04R/tr ±0.12) score +0.43 | +18.5R 371tr (+0.05R/tr ±0.07) score +0.97 | +20.3R 630tr (+0.03R/tr ±0.06) score +0.81 | +3.2R 1302tr (+0.00R/tr ±0.04) score +0.09 |
 | bb_rsi_mean_reversion_h4@v2 | +5.1R 128tr (+0.04R/tr ±0.12) score +0.47 | +20.4R 373tr (+0.05R/tr ±0.07) score +1.07 | +24.2R 633tr (+0.04R/tr ±0.06) score +0.97 | +16.6R 1319tr (+0.01R/tr ±0.04) score +0.48 |
 | btc_asian_sweep_reclaim@v1 | +11.6R 134tr (+0.09R/tr ±0.10) score +1.10 | +20.0R 422tr (+0.05R/tr ±0.07) score +0.89 | -13.9R 608tr (-0.02R/tr ±0.06) score -0.49 | -107.6R 997tr (-0.11R/tr ±0.05) score -2.65 ! |
@@ -93,6 +92,7 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | supertrend_ema200_trend@v7 | +56.3R 169tr (+0.33R/tr ±0.24) score +2.34 | +99.6R 471tr (+0.21R/tr ±0.14) score +2.57 | +105.9R 755tr (+0.14R/tr ±0.11) score +2.13 | +224.7R 1312tr (+0.17R/tr ±0.09) score +2.87 ! |
 | supertrend_ema200_trend@v8 | +54.7R 169tr (+0.32R/tr ±0.26) score +2.09 | +113.8R 471tr (+0.24R/tr ±0.16) score +2.56 | +120.0R 755tr (+0.16R/tr ±0.13) score +2.09 | +238.8R 1312tr (+0.18R/tr ±0.11) score +2.65 ! |
 | supertrend_ema200_trend@v9 | +73.7R 276tr (+0.27R/tr ±0.14) score +2.97 | +133.1R 765tr (+0.17R/tr ±0.09) score +3.07 | +148.0R 1202tr (+0.12R/tr ±0.07) score +3.00 | +234.9R 2135tr (+0.11R/tr ±0.05) score +3.15 ! |
+| thestrat_ftfc@v1 | 1/14 empty | 0/14 empty | 0/14 held | 0/14 held |
 | three_down_close_50sma@v1 | +0.8R 11tr (+0.07R/tr ±0.44) score +0.26 n<100 | +10.7R 41tr (+0.26R/tr ±0.22) score +1.69 n<100 | +16.7R 70tr (+0.24R/tr ±0.20) score +1.55 n<100 | +5.9R 136tr (+0.04R/tr ±0.14) score +0.43 |
 | tokyo_fix_gotobi@v1 | +42.0R 162tr (+0.26R/tr ±0.09) score +2.69 | +87.9R 492tr (+0.18R/tr ±0.05) score +3.33 | +134.9R 813tr (+0.17R/tr ±0.04) score +4.41 | +126.4R 1629tr (+0.08R/tr ±0.02) score +3.35 |
 | tokyo_fix_gotobi@v2 | +20.9R 213tr (+0.10R/tr ±0.08) score +1.22 | +84.5R 639tr (+0.13R/tr ±0.05) score +2.83 | +150.3R 1071tr (+0.14R/tr ±0.03) score +4.19 | +293.9R 2139tr (+0.14R/tr ±0.10) score +1.79 |
@@ -163,10 +163,6 @@ Data warnings (months without bars or thin ones):
 - apex_180d_breakout@v1|SOLUSD|H4|5Y: 11 of 60 months without bars (2021-04 .. 2022-02); 1 thin months (2022-03)
 - apex_180d_breakout@v1|ETHUSD|H4|10Y: 17 of 120 months without bars (2016-04 .. 2017-08); 2 thin months (2017-09, 2018-10)
 - apex_180d_breakout@v1|SOLUSD|H4|10Y: 71 of 120 months without bars (2016-04 .. 2022-02); 1 thin months (2022-03)
-- aroon_cross@v1|BTCUSD|H1|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
-- aroon_cross@v1|BTCUSD|H4|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
-- aroon_cross@v1|XTIUSD|H1|10Y: 15 of 120 months without bars (2016-04 .. 2017-06); 1 thin months (2017-07)
-- aroon_cross@v1|XTIUSD|H4|10Y: 15 of 120 months without bars (2016-04 .. 2017-06); 1 thin months (2017-07)
 - btc_asian_sweep_reclaim@v1|BTCUSD|M15|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
 - btc_asian_sweep_reclaim@v1|BTCUSD|H1|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
 - chandelier_exit_trend@v1|BTCUSD|H4|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)

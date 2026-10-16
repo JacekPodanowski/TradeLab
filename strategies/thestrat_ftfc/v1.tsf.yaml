@@ -1,0 +1,96 @@
+# Harvested from explore-20261016-0111#1 by the free research agents (2026-10-16); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: thestrat_ftfc
+  version: 1
+  name: TheStrat FTFC (daily-open) prior-bar break
+  author: webharvester
+  created: '2026-10-16'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD, NAS100, EURUSD, GBPUSD, USDJPY, BTCUSD, XTIUSD. Rob Smith''s "TheStrat", in the
+    author''s own one-sentence form: break the prior bar''s high/low only in the direction of full timeframe continuity (FTFC),
+    i.e. while the last price is above (below) the day''s open. Entry on the close beyond the prior bar''s extreme (the "actionable
+    signal"), 1.5 ATR stop, 2R target, 24h time exit. FTFC''s H1/H4/30m/15m opening legs cannot be written in the engine vocabulary
+    (only the same-timeframe bar fields and price_at/prev_day are available), so this codes its daily leg; the raw prior-bar
+    break is already a tested idea (prior_bar_breach_commitment), so any value must come from the daily-open direction filter.
+    Source: https://thestrat.ai/docs/full-timeframe-continuity/ ; https://thestrat.ai/docs/price-trades-in-the-direction-of-the-most-2s/
+
+    '
+  tags:
+  - breakout
+  - trend
+  - daily-open
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261016-0111#1
+market:
+  symbols:
+  - XAUUSD
+  - NAS100
+  - EURUSD
+  - GBPUSD
+  - USDJPY
+  - BTCUSD
+  - XTIUSD
+  timeframes:
+  - M15
+  - M30
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 24h
+params:
+  sl_atr: 1.5
+  rr_tp: 2.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  d_open:
+    fn: price_at
+    time: 00:00
+open:
+  long:
+    trigger: close > high[1] and close > d_open
+    order:
+      type: market
+  short:
+    trigger: close < low[1] and close < d_open
+    order:
+      type: market
+  max_per_day: 6
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    atr: $sl_atr
+    mult: $rr_tp
+  time_exit: 24h
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+    rr_tp:
+      role: exit
+      min: 1.0
+      max: 4.0
+      step: 0.5
+  constraints: []
+risk:
+  size: default

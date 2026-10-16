@@ -3,7 +3,7 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- formation **td_sequential_setup9_reversal**: rejected; 51,827 events; excess +0.02 R; as a trade -0.20R after costs on 53,556
+- nothing
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-16 · **xauusd_asia_drift** · 3Y +0.044R/tr on 771 works now, but 10Y -105.8R (-0.04R/tr) on 2576: a new regime, or luck?; 7 days with the Inventor, no new version
@@ -18,6 +18,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-10-16 · **ger40_orb** · 3Y +0.034R/tr on 472 works now, but 10Y -34.1R (-0.02R/tr) on 1522: a new regime, or luck?; 7 days with the Inventor, no new version
 - strategy: 2026-10-16 · **fx_ema_cross_daily_trend** · 3Y +0.041R/tr on 319 works now, but 10Y -18.6R (-0.02R/tr) on 981: a new regime, or luck?; 7 days with the Inventor, no new version
 - strategy: 2026-10-16 · **ema200_adx_gold_cross** · 3Y +0.129R/tr on 782 works now, but 10Y -155.8R (-0.06R/tr) on 2515: a new regime, or luck?; 7 days with the Inventor, no new version
+- strategy: 2026-10-16 · **aroon_cross** · 3Y -0.017R/tr on 3485 (not above +0.02: no edge now), 10Y -560.7R (-0.05R/tr) on 11071: none overall
 - strategy: 2026-10-15 · **usdjpy_london_open_momentum** · 3Y +0.018R/tr on 776 (not above +0.02: no edge now), 10Y -107.5R (-0.04R/tr) on 2590: none overall
 - strategy: 2026-10-15 · **rsi_divergence_reversal_h4** · 3Y +0.004R/tr on 647 (not above +0.02: no edge now), 10Y -208.2R (-0.12R/tr) on 1742: none overall
 - strategy: 2026-10-15 · **hidden_rsi_divergence_cont** · 3Y -0.032R/tr on 2239 (not above +0.02: no edge now), 10Y -466.3R (-0.06R/tr) on 7473: none overall

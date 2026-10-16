@@ -1,0 +1,75 @@
+# Harvested from explore-20261016-0111#2 by the free research agents (2026-10-16); imported untested (T-64).
+formation: '1'
+id: thestrat_312_continuation
+name: TheStrat 3-1-2 continuation
+kind: continuation
+source:
+  type: practitioner
+  ref: TheStrat LLC (Rob Smith), 'The 3-1-2 (312 Chicago)'
+  link: https://thestrat.ai/docs/3-1-2/
+  summary: 'Practitioner claim: after an outside bar (3), an inside bar (1), and a directional bar (2) that breaks the inside
+    bar''s extreme in the same direction the outside bar closed, price continues to the outside bar''s extreme.
+
+    '
+  harvest: explore-20261016-0111#2
+description: 'Bar two back is an outside bar of the bar before it (breaks both its high and low); the previous bar is contained
+  inside it; the current bar closes beyond the inside bar''s high (long) or low (short) in the direction the outside bar closed.
+  The outside bar''s extreme is the magnitude.
+
+  '
+market:
+  symbols:
+  - XAUUSD
+  - NAS100
+  - EURUSD
+  - GBPUSD
+  - USDJPY
+  - BTCUSD
+  - XTIUSD
+  timeframes:
+  - M15
+  - M30
+  - H1
+  - H4
+session:
+  timezone: UTC
+  windows:
+  - - 00:00
+    - '23:59'
+params: {}
+indicators:
+  atr:
+    fn: atr
+    length: 14
+detect:
+  long: high[2] > high[3] and low[2] < low[3] and high[1] < high[2] and low[1] > low[2] and close[2] > open[2] and close >
+    high[1]
+  short: high[2] > high[3] and low[2] < low[3] and high[1] < high[2] and low[1] > low[2] and close[2] < open[2] and close
+    < low[1]
+claim:
+  horizon_bars: 10
+  direction: with
+  move_atr: 1.0
+status: rejected
+results:
+  tested: '2026-10-16'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 13278
+  excess_r: -0.021
+  ci: [-0.036, -0.007]
+  p: 0.01367
+  q: 0.1536
+  hit: 0.454
+  baseline_hit: 0.461
+  backtest:
+    trades: 13449
+    e_r: -0.216
+    ci: [-0.23, -0.202]
+    pf: 0.63
+    total_r: -2900.5
+    cost_atr: 0.211
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.02 R, 90% CI top -0.01 < 0.1; as a trade -0.22R after costs on 13449'
+  report: results/formations/thestrat_312_continuation.md

@@ -1,0 +1,51 @@
+# Harvested from explore-20261016-0111#3 by the free research agents (2026-10-16); imported untested (T-64).
+formation: '1'
+id: thestrat_momo_stack
+name: TheStrat momentum-stack pullback continuation
+kind: continuation
+source:
+  type: practitioner
+  ref: 'TheStrat LLC (Rob Smith), ''The 2-2 Reversal: 1-2-2, 3-2-2 & the Momentum Stack'''
+  link: https://thestrat.ai/docs/2-2-reversal/
+  summary: 'Practitioner claim: in a trend, a directional bar (2), a one-bar opposite directional bar (the pullback), then
+    a bar that takes back the pullback''s extreme continues the trend.
+
+    '
+  harvest: explore-20261016-0111#3
+description: 'Uptrend: a bar breaks the prior bar''s high without breaking its low (2u), the next bar is a pullback (2d, breaks
+  that bar''s low), and the current bar closes back above the pullback''s high. Downtrend mirror. This is a single-bar pullback
+  continuation, entered at the middle bar''s extreme.
+
+  '
+market:
+  symbols:
+  - XAUUSD
+  - NAS100
+  - EURUSD
+  - GBPUSD
+  - USDJPY
+  - BTCUSD
+  - XTIUSD
+  timeframes:
+  - M15
+  - M30
+  - H1
+  - H4
+session:
+  timezone: UTC
+  windows:
+  - - 00:00
+    - '23:59'
+params: {}
+indicators:
+  atr:
+    fn: atr
+    length: 14
+detect:
+  long: high[2] > high[3] and low[2] >= low[3] and low[1] < low[2] and high[1] <= high[2] and close > high[1]
+  short: low[2] < low[3] and high[2] <= high[3] and high[1] > high[2] and low[1] >= low[2] and close < low[1]
+claim:
+  horizon_bars: 10
+  direction: with
+  move_atr: 1.0
+status: testing
