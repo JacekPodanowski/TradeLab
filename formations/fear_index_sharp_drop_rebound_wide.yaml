@@ -25,4 +25,26 @@ indicators:
   fear_before: {fn: sentiment, field: fear_greed, lag: 2}
 detect: {long: 'time_is("17:00") and fear - fear_before <= -8'}
 claim: {horizon: 28d, direction: with, move_atr: 2.0}
-status: untested
+status: needs_more_data
+results:
+  tested: '2026-10-16'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 576
+  excess_r: -0.013
+  ci: [-0.179, 0.154]
+  p: 0.89935
+  q: null
+  hit: 0.358
+  baseline_hit: 0.354
+  backtest:
+    trades: 896
+    e_r: 0.037
+    ci: [-0.075, 0.148]
+    pf: 1.06
+    total_r: 32.7
+    cost_atr: 0.035
+    bracket: not needed
+    screen: true
+  why: 'inconclusive: excess -0.01 R, q -; as a trade +0.04R after costs on 896'
+  report: results/formations/fear_index_sharp_drop_rebound_wide.md

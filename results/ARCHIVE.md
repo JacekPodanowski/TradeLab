@@ -3,7 +3,7 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- nothing
+- formation **fear_index_sharp_drop_rebound**: superseded by fear_index_sharp_drop_rebound_wide (the same claim on more data: needs_more_data); 64 events; excess -0.27 R
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-16 · **xauusd_asia_drift** · 3Y +0.044R/tr on 771 works now, but 10Y -105.8R (-0.04R/tr) on 2576: a new regime, or luck?; 7 days with the Inventor, no new version
@@ -144,6 +144,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - formation: 2026-10-16 · **fvg_midpoint_reaction** · rejected; 102,382 events; excess +0.01 R; as a trade -0.34R after costs on 174,936
 - formation: 2026-10-16 · **fib_control_0700_retracement_bounce** · rejected; 15,012 events; excess -0.02 R; as a trade -0.15R after costs on 19,583
 - formation: 2026-10-16 · **fib_0618_retracement_bounce** (+ its inverse) · rejected (its inverse too); 16,949 events; excess -0.03 R
+- formation: 2026-10-16 · **fear_index_sharp_drop_rebound** · superseded by fear_index_sharp_drop_rebound_wide (the same claim on more data: needs_more_data); 64 events; excess -0.27 R
 - formation: 2026-10-15 · **sixty_min_range_reversal** · rejected; 80,759 events; excess +0.01 R; as a trade -0.34R after costs on 103,814
 - formation: 2026-10-15 · **silver_lags_gold_daily_break_wide** · rejected; 2,474 events; excess -0.01 R; as a trade -0.15R after costs on 4,618
 - formation: 2026-10-15 · **silver_lags_gold_daily_break** · superseded by silver_lags_gold_daily_break_wide (the same claim on more data: rejected); 91 events; excess +0.15 R
@@ -622,6 +623,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 
 ## Formations inconclusive on the full period (a strategy test, or archive)
 - **fear_index_extreme_fear_rebound_wide**: inconclusive: excess +0.17 R, q 0.587; as a trade +0.08R after costs on 1024
+- **fear_index_sharp_drop_rebound_wide**: inconclusive: excess -0.01 R, q -; as a trade +0.04R after costs on 896
 - **trend_crash_rebound_wide**: inconclusive: excess -0.00 R, q 0.997; as a trade +0.05R after costs on 337
 - **disc_audusd_h1_252699_down06**: inconclusive: excess +0.05 R, q 0.598; as a trade -0.03R after costs on 1660
 - **disc_audusd_h4_252699_down01**: inconclusive: excess +0.05 R, q 0.630; as a trade -0.04R after costs on 1659
