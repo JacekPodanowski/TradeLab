@@ -115,3 +115,14 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-15 · **rsi_divergence_reversal_h4** · 3Y +0.004R/tr on 647 (not above +0.02: no edge now), 10Y -208.2R (-0.12R/tr) on 1742: none overall
 - 2026-10-15 · **usdjpy_london_open_momentum** · 3Y +0.018R/tr on 776 (not above +0.02: no edge now), 10Y -107.5R (-0.04R/tr) on 2590: none overall
 - 2026-10-15 · **ewmac_slow_250_20** · 10Y -0.049R/tr on 144 (not above +0.02: no edge now), 10Y -7.1R (-0.05R/tr) on 144: none overall
+- 2026-10-16 · **ema200_adx_gold_cross** · 3Y +0.129R/tr on 782 works now, but 10Y -155.8R (-0.06R/tr) on 2515: a new regime, or luck?; 7 days with the Inventor, no new version
+- 2026-10-16 · **fx_ema_cross_daily_trend** · 3Y +0.041R/tr on 319 works now, but 10Y -18.6R (-0.02R/tr) on 981: a new regime, or luck?; 7 days with the Inventor, no new version
+- 2026-10-16 · **ger40_orb** · 3Y +0.034R/tr on 472 works now, but 10Y -34.1R (-0.02R/tr) on 1522: a new regime, or luck?; 7 days with the Inventor, no new version
+- 2026-10-16 · **ichimoku_kijun_cross** · 3Y +0.038R/tr on 405 works now, but 10Y -8.0R (-0.01R/tr) on 1374: a new regime, or luck?; 7 days with the Inventor, no new version
+- 2026-10-16 · **nas100_midday_long** · 3Y +0.034R/tr on 1541 works now, but 10Y -18.2R (-0.00R/tr) on 5144: a new regime, or luck?; 7 days with the Inventor, no new version
+- 2026-10-16 · **nas100_monday_ny_long** · 3Y +0.289R/tr on 310 works now, but 10Y -78.7R (-0.08R/tr) on 1022: a new regime, or luck?; 7 days with the Inventor, no new version
+- 2026-10-16 · **nas100_orb30_break** · 3Y +0.051R/tr on 694 works now, but 10Y -62.4R (-0.03R/tr) on 2276: a new regime, or luck?; 7 days with the Inventor, no new version
+- 2026-10-16 · **opening_range_breakout** · 3Y +0.021R/tr on 4594 works now, but 10Y -728.2R (-0.05R/tr) on 15279: a new regime, or luck?; 7 days with the Inventor, no new version
+- 2026-10-16 · **opex_week_long** · 3Y +0.250R/tr on 108 works now, but 10Y -11.8R (-0.03R/tr) on 359: a new regime, or luck?; 7 days with the Inventor, no new version
+- 2026-10-16 · **orb_dynamic_range** · 3Y +0.039R/tr on 1525 works now, but 10Y -227.2R (-0.05R/tr) on 5047: a new regime, or luck?; 7 days with the Inventor, no new version
+- 2026-10-16 · **xauusd_asia_drift** · 3Y +0.044R/tr on 771 works now, but 10Y -105.8R (-0.04R/tr) on 2576: a new regime, or luck?; 7 days with the Inventor, no new version

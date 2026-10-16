@@ -347,6 +347,9 @@ adds a line whenever a test fails (knowledge/README.md). The full files are in `
 - **Tokyo 5-Minute Opening Range Breakout (JP225)** · strategy jp225_orb → archived: 3Y -0.048R/tr on 428 (not above +0.02: no edge now), 10Y -84.8R (-0.07R/tr) on 1236: none overall (2026-10-13)
 - **London 5-Minute Opening Range Breakout (UK100, EURUSD, GBPUSD)** · strategy london_open_orb → archived: 3Y -0.25R/tr ±0.11 on 654: loses now, the interval is below 0 (2026-10-13)
 - **A steady rise of 3.6 ATR over 12 bars, before a 2-ATR move up within 6 bars (USDJPY H1) (as a strategy)** · strategy disc_usdjpy_h1_252699_up06_f → archived: 3Y +0.008R/tr on 467 (not above +0.02: no edge now), 10Y -64.8R (-0.04R/tr) on 1522: none overall (2026-10-13)
+- **FX H1 EMA 21/50 cross in the daily EMA-200 trend** · strategy fx_ema_cross_daily_trend → archived: 3Y +0.041R/tr on 319 works now, but 10Y -18.6R (-0.02R/tr) on 981: a new regime, or luck?; 7 days with the Inventor, no new version (2026-10-16)
+- **Xetra 5-Minute Opening Range Breakout on the DAX** · strategy ger40_orb → archived: 3Y +0.034R/tr on 472 works now, but 10Y -34.1R (-0.02R/tr) on 1522: a new regime, or luck?; 7 days with the Inventor, no new version (2026-10-16)
+- **Gold Asia-session drift** · strategy xauusd_asia_drift → archived: 3Y +0.044R/tr on 771 works now, but 10Y -105.8R (-0.04R/tr) on 2576: a new regime, or luck?; 7 days with the Inventor, no new version (2026-10-16)
 ## Filters
 - **H4 / daily market-structure trend, room to the next H1 level** (levels-trend-filters-orb, -others, 2026-10-06) · no family improved: + and - within each other's intervals (index_orb 10Y +trend_d1 +0.16 vs -trend_d1 +0.14)
 - **Narrow CPR, beyond yesterday's high/low, easier open, daily EMA 50/200, beyond yesterday's first 5-minute bar** (orb-research-filters, 2026-10-06) · none passes for index_orb or nas100_orb30_break; narrow CPR was the worse side (index_orb 10Y +0.06 vs wide +0.22, intervals overlapping)
