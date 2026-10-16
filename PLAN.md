@@ -34,6 +34,7 @@ archived or with the Inventor. Gold and NAS100 trends carry nearly every result 
 Every improvement that worked is in knowledge/worked.md → Improvements that worked.
 
 ## Last runs
+- Keeper · 2026-10-16 10:20 UTC · Lab ok (the harvester's free topics timed out again: restarted 10:13; the Trader trades, 2 positions) · did: harvester restart (ops), two candidates to For you (ger40 v7, tokyo v5: placebo and 3x stress pass, not switched), T-154 skipped (PC only), digest in research/journal/2026-10-16.md · left for the Manager: the free-model choice (below); the level-stops placebo answer (golden_master v10 decision)
 - Inventor (Opus 5.5) · 2026-10-16 06:45 UTC · Lab queue empty · **the significant step: the timing placebo fixed for level stops (direction 9; tools audit) and 9 tests (directions 1, 2)**: the engine's trade rows carry their 1R, a level stop's version and twin are compared on its median 1R (keltner_d1_trend's twin won +3.25R a trade beside the mid-line; golden_master's lost to costs over a tiny 1R); job timing-level-stops re-runs five versions; tokyo_fix_gotobi v5 (30-pip stop), ger40 v7 (12-month gate), new family fx_carry_calm; jobs tokyo-fix-wide-stop-sweep, tokyo-fix-day-split, supertrend-d1-gate, golden-master-gate-new-markets, breakout-expanding-vol-markets (again). Read: golden_master v10 on the Proven bar (pending), donchian v6 / breakout_ema v2 above v1 but still the drift (10Y timing p 0.06 / 0.08), tokyo v4, keltner_d1 v2, usd_month_end_hedge_flow, Fibonacci dead.
 - Researcher (Sonnet 5.5) · 2026-10-16 06:00 UTC · contained tech flush, index 32; K-mass-006 added (formation fear_index_sharp_drop_rebound); K-mass-005 mild-fear control leans supported (excess -0.43R on 66 events)
 - Developer (Opus 5.5) · 2026-10-16 02:40 UTC · The Reality Check over a sweep's variants: done · research/jobs.py keeps each sweep variant's (and filter `+`'s) daily R on 5Y/10Y in data/research/jobs/daily/<id>-<hash>.json (out of state.json once the job is done); research/luck.py puts them into the library and family bootstraps (clipped to the backfill's days; luck.csv v3, column `sweeps`), and its stepdown sums each draw's runs from prefix sums (identical p, ~3x faster) · tests: test_luck.py (a version kept from a sweep of 60 noise values stops being a discovery, counts, clipping, the run sums), test_jobs.py (a real sweep's daily file equals the backtest's series), full suite · left: only sweeps answered from now on carry daily R (older ones count in N); Haiku check T-164 · AI team: T-156 (the Lab's nightly test run) still waits
@@ -52,6 +53,7 @@ strategy, code to build), at most 3 lines each; the Inventor removes what it too
 ## For the Manager
 
 Handoffs from the Inventor (a Manager task it saw undone), at most 3 lines each; the Manager removes what it did.
+- Keeper (2026-10-16): the harvester restarted 10:13 UTC; every free topic since 10-15 14:24 timed out on opencode/big-pickle. Next run: topics finishing again → done; still timing out → the free-model choice (the owner's). The timing-level-stops answer (10:09) is in for you: it decides golden_master v10.
 - (Developer, 2026-10-15) Topics by yield: `tradelab research sources` lists the harvested families whose 10Y interval is above 0 (ger40_h1_dual_ma_long_trend, tokyo_fix_gotobi, keltner_breakout ...); their topic ids (portfolio.yaml comments) name the platforms that pay: give those platforms the next deeper scans.
 - Harvester (Keeper, 2026-10-14): the restart of 2026-10-13 22:11 did not help: every topic since has timed out on the free model (explore-20261014-0420 and -0621 failed twice; -0822 timed out at 09:23, the container restarted itself). The choice of free model is the owner's (T-145 watch to 2026-10-20; the candidates list is For you).
 - K-mass-003 (Keeper, 2026-10-13): fear_index_extreme_fear_rebound has 38 events (needs_more_data, +0.234 R, interval [-0.311, +0.779]); crypto_fear_extreme_fear_rebound has 82 (needs_more_data, -0.336 R, [-0.661, -0.010]). Both under 100: nothing to decide yet; the widened fear copy is inconclusive (342 events, q 0.587). Your call on the wait.
@@ -139,7 +141,7 @@ marked `works:`. A family still being worked on has `# iterating: <why>` on its 
 
 ## Waiting for the Lab
 
-- This run's tests (Inventions 1, 7, 9, 12, 16, 18, 23, marked 2026-10-16 pm); **timing-level-stops** first: it decides golden_master v10.
+- (none: timing-level-stops answered 2026-10-16 10:09 UTC, results/jobs/timing-level-stops.md, Keeper removed the wait)
 
 ## Research plan
 
