@@ -54,5 +54,6 @@ Decisions left for the Manager:
 Decisions left for the Inventor:
 - with the Inventor (7 days): apex_180d_breakout, btc_asian_sweep_reclaim, concretum_donchian_trend, crypto_weekend_monday_continuation_f, ftse_rebalance_auction_short …
 - formations inconclusive on all 10 years: fear_index_extreme_fear_rebound_wide, fear_index_sharp_drop_rebound_wide, trend_crash_rebound_wide, disc_audusd_h1_252699_down06, disc_audusd_h4_252699_down01 …
+- the change didn't bite (the same trades as the parent to the cent; fix the version, it is no result): keltner_breakout@v8 = keltner_breakout@v6 (1Y, 3Y, 5Y, 10Y) → results/data/backtests.csv
 
 ## Inbox: nothing waiting

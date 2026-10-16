@@ -4,13 +4,13 @@
 ## LINEAGE (live)
 |variant|st|N|WR|E|CI|PF|DD|E30|v|
 |index_orb@v1|✕|3|0|-0.94|-1.27..-0.61|0.0|-2.8|-|n<100|
-|index_orb@v2|★|3|67|+0.59|-2.07..+3.25|2.7|-1.1|-|n<100|
-|index_orb@v4|◆|1|100|+2.25|-|-|0.0|-|n<100|
+|index_orb@v2|★|4|75|+2.99|-2.86..+8.85|12.2|-1.1|-|n<100|
+|index_orb@v4|◆|2|100|+6.16|-18.51..+30.83|-|0.0|-|n<100|
 
 ## TRACKS (live, by E)
 |variant|track|N|E|CI|v|
-|index_orb@v4|NAS100@M5|1|+2.25|-|n<100|
-|index_orb@v2|NAS100@M5|3|+0.59|-2.07..+3.25|n<100|
+|index_orb@v4|NAS100@M5|2|+6.16|-18.51..+30.83|n<100|
+|index_orb@v2|NAS100@M5|4|+2.99|-2.86..+8.85|n<100|
 |index_orb@v1|NAS100@M5|3|-0.94|-1.27..-0.61|n<100|
 
 ## EXITS (live)
@@ -19,13 +19,15 @@
 |index_orb@v1|SL|2|-1.05|
 |index_orb@v2|FLATTEN|2|+1.42|
 |index_orb@v2|SL|1|-1.07|
+|index_orb@v2|TP|1|+10.20|
 |index_orb@v4|FLATTEN|1|+2.25|
+|index_orb@v4|TP|1|+10.06|
 
 ## MANAGEMENT (live; E and SD of the same trades: real, first bracket untouched, no stop/target moves)
 |variant|N|E real|E bracket|E no-manage|SD real|SD bracket|SD no-manage|
 |index_orb@v1|3|-0.94|-1.01|-0.84|+0.19|+0.01|+0.29|
-|index_orb@v2|3|+0.59|+2.79|+0.63|+1.58|+6.59|+1.60|
-|index_orb@v4|1|+2.25|-1.01|+2.37|-|-|-|
+|index_orb@v2|4|+2.99|+4.65|+3.03|+4.98|+6.54|+4.97|
+|index_orb@v4|2|+6.16|+4.52|+6.21|+5.53|+7.82|+5.43|
 
 ![equity](../charts/index_orb_equity.svg) ![hours](../charts/index_orb_hours.svg)
 

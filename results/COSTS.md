@@ -1,0 +1,47 @@
+# COSTS 2026-10-16T22:15Z (measured on the demo against config/costs.yaml)
+
+Every fill the Trader made: price units, the median and its 90% interval (order statistics); slippage + = worse for us. The model's figure is backtest/fills.py's for the same order type and hour. A proposal needs ≥ 30 fills and an interval that excludes the model; **changing config/costs.yaml is the Manager's reviewed step** (it moves every backtest; say why in its comment). analyzer/costs.py; docs/REPORTS.md → COSTS.
+
+## Proposals
+- none
+
+## Slippage by order type
+|symbol|type|N|median|90% CI|model|x model|proposal|
+|BTCUSD|market entry|20|0.09|[-4.68, 8.83]|5|0.02x|descriptive (n < 30)|
+|BTCUSD|stop exit|7|4.88|[0.23, 23.83]|10|0.49x|descriptive (n < 30)|
+|EURUSD|market entry|13|1e-05|[-1e-05, 7e-05]|1e-05|1.00x|descriptive (n < 30)|
+|EURUSD|stop exit|2|6.5e-05|-|2e-05|3.25x|descriptive (n < 30)|
+|EURUSD|take-profit|2|-1.5e-05|-|0|-|descriptive (n < 30)|
+|GBPUSD|market entry|9|-0|[-1e-05, 2e-05]|1.5e-05|-0.00x|descriptive (n < 30)|
+|GBPUSD|stop exit|3|2e-05|-|3e-05|0.67x|descriptive (n < 30)|
+|GER40|market entry|3|0.5|-|0.6|0.83x|descriptive (n < 30)|
+|GER40|stop exit|2|0.35|-|0.6|0.58x|descriptive (n < 30)|
+|GER40|take-profit|1|-0.1|-|0|-|descriptive (n < 30)|
+|NAS100|market entry|21|-0.1|[-0.8, 0.2]|0.5|-0.20x|descriptive (n < 30)|
+|NAS100|stop exit|9|2.1|[0.1, 5.8]|0.5|4.20x|descriptive (n < 30)|
+|NAS100|take-profit|4|-0.5|-|0|-|descriptive (n < 30)|
+|USDJPY|market entry|7|0.001|[-0.001, 0.006]|0.0015|0.67x|descriptive (n < 30)|
+|USDJPY|stop exit|3|0.007|-|0.003|2.33x|descriptive (n < 30)|
+|XAUUSD|market entry|13|-0.03|[-0.24, 0.05]|0.05|-0.60x|descriptive (n < 30)|
+|XAUUSD|stop exit|9|0.08|[0.02, 0.19]|0.1|0.80x|descriptive (n < 30)|
+|XAUUSD|take-profit|2|-0.18|-|0|-|descriptive (n < 30)|
+|XTIUSD|market entry|13|-0|[-0.01, 0.01]|0.01|-0.00x|descriptive (n < 30)|
+|XTIUSD|stop exit|6|0|[-0, -0]|0.02|0.00x|descriptive (n < 30)|
+|XTIUSD|take-profit|1|-0|-|0|-|descriptive (n < 30)|
+
+## Spread (at the signal bar's close; x model = measured / the model at each fill's hour)
+|symbol|N|median|90% CI|model|x model|x 90% CI|proposal|
+|BTCUSD|20|5|[5, 5]|20|0.25x|[0.25, 0.25]|descriptive (n < 30)|
+|EURUSD|13|1e-05|[1e-05, 1e-05]|2e-05|0.50x|[0.50, 0.50]|descriptive (n < 30)|
+|GBPUSD|9|2e-05|[1e-05, 2e-05]|4e-05|0.50x|[0.25, 0.50]|descriptive (n < 30)|
+|GER40|3|0.5|-|1.8|0.28x|-|descriptive (n < 30)|
+|NAS100|21|0.9|[0.9, 0.9]|1|0.90x|[0.90, 0.90]|descriptive (n < 30)|
+|USDJPY|7|0.001|[0.001, 0.002]|0.003|0.33x|[0.33, 0.67]|descriptive (n < 30)|
+|XAUUSD|13|0.06|[0.05, 0.08]|0.15|0.40x|[0.33, 0.53]|descriptive (n < 30)|
+|XTIUSD|13|0.02|[0.02, 0.02]|0.03|0.67x|[0.67, 0.67]|descriptive (n < 30)|
+
+## Spread by local hour (the hours of config/costs.yaml's spread_by_hour; N ≥ 5)
+|symbol|hour|N|median|model|x model|
+|BTCUSD|11|6|5|20|0.25x|
+|EURUSD|09|5|1e-05|2e-05|0.50x|
+|NAS100|09|10|0.9|1|0.90x|

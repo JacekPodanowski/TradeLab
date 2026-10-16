@@ -1,5 +1,5 @@
-# FAMILY xauusd_h4_breakout_ema | GENERAL | versions 1/10
-[GENERAL] Works on: XAUUSD. Long only. Trend filter: H4 close above the 200-period EMA. Entry: an H4 bar closes above the previous 20-bar high (a Donchian break). Initial stop: 2 x ATR(14) below entry. Target: 2R (twice the stop distance). Risk 1% of equity per trade. Source: MQL5 CodeBase 77691, ht
+# FAMILY xauusd_h4_breakout_ema | GENERAL | versions 2/10
+[GENERAL] Works on: XAUUSD H4. Long only. v1 (an H4 close above the channel high above the EMA 200) and one change: no entry while golds 12-month (252 daily bars) return is negative.
 
 ## LINEAGE (live)
 -
@@ -19,6 +19,10 @@
 ## BACKTESTS (backfill, iid CI)
 |variant|track|period|N|E|CI|PF|v|
 |xauusd_h4_breakout_ema@v1|XAUUSD@H4|1Y|43|+0.55|+0.18..+0.92|2.3|n<100|
+|xauusd_h4_breakout_ema@v2|XAUUSD@H4|1Y|43|+0.55|+0.18..+0.92|2.3|n<100|
 |xauusd_h4_breakout_ema@v1|XAUUSD@H4|3Y|114|+0.38|+0.16..+0.60|1.8|FAV|
+|xauusd_h4_breakout_ema@v2|XAUUSD@H4|3Y|114|+0.38|+0.16..+0.60|1.8|FAV|
+|xauusd_h4_breakout_ema@v2|XAUUSD@H4|5Y|142|+0.33|+0.13..+0.52|1.6|FAV|
 |xauusd_h4_breakout_ema@v1|XAUUSD@H4|5Y|168|+0.27|+0.09..+0.45|1.5|FAV|
+|xauusd_h4_breakout_ema@v2|XAUUSD@H4|10Y|241|+0.17|+0.02..+0.32|1.3|FAV|
 |xauusd_h4_breakout_ema@v1|XAUUSD@H4|10Y|325|+0.10|-0.03..+0.23|1.2|OPEN|
