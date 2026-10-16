@@ -14,11 +14,6 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `crypto-btc-eth-h4-d1-published-trend-rules-b` | failed (2 tries): give it a new id to run it again |
 | `why-intraday-index-edges-vanish-after-costs-b` | failed (2 tries): give it a new id to run it again |
 | `levels-close-confirmed-break-and-flip-evidence` | result in research/inbox/free/levels-close-confirmed-break-and-flip-evidence.md (2026-10-15) · 21 searches of about 10 |
-| `vix-free-daily-history-source` | result in research/inbox/free/vix-free-daily-history-source.md (2026-10-16) · 28 searches of about 6 |
-| `vix-risk-off-filter-rules-after-costs` | result in research/inbox/free/vix-risk-off-filter-rules-after-costs.md (2026-10-16) · 20 searches of about 10 |
-| `indicator-sources-formulas-and-licences` | result in research/inbox/free/indicator-sources-formulas-and-licences.md (2026-10-16) · 28 searches of about 15 |
-| `indicator-libraries-open-source-catalogue` | result in research/inbox/free/indicator-libraries-open-source-catalogue.md (2026-10-16) · 3 searches of about 10 |
-| `market-data-apis-for-indicators-and-vix` | result in research/inbox/free/market-data-apis-for-indicators-and-vix.md (2026-10-16) · 39 searches of about 15 |
 | `explore-20261016-0321` | result in research/inbox/free/explore-20261016-0321.md (2026-10-16) · 26 searches of about 15 |
 | `explore-20261016-0340` | failed (2 tries): give it a new id to run it again |
 | `explore-20261016-0541` | failed (2 tries): give it a new id to run it again |
