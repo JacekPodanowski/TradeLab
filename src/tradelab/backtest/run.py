@@ -125,14 +125,27 @@ def backtest(strategy_path_or_doc, symbol: str, tf: str, start: datetime, end: d
             path.unlink(missing_ok=True)
 
 
+def replay(strategy_path: Path, symbol: str, tf: str, start: datetime, end: datetime, cache) -> dict:
+    """The demo Trader's own days backtested, to compare its trades with their backtest twins (analyzer/twin.py,
+    T-155). The same steps as backtest(), but the days are inside the sealed holdout, which only this execution check
+    may read: it is never a trial, never a strategy's score and never recorded; its report shows only how far the
+    demo's trades are from their twins. Each trade row also carries its fill price and signal bar (TWIN_FIELDS)."""
+    start, end = _utc(start), _utc(end)
+    if end <= start:
+        raise ValueError(f"empty period: {start:%Y-%m-%d} .. {end:%Y-%m-%d}")
+    path = Path(strategy_path)
+    return _run(path, load(path), symbol, tf, start, end, cache, twin=True)
+
+
 def _run(path: Path, doc: dict, symbol: str, tf: str, start: datetime, end: datetime, cache,
-         stress: dict | None = None, resume: dict | None = None, context: bool = False) -> dict:
+         stress: dict | None = None, resume: dict | None = None, context: bool = False, twin: bool = False) -> dict:
     # the same steps as research.backfill.Backfill.run_cell; its checkpoint only when a scheduler worker stops it
     engine = BackfillEngine()
     if stress:                                  # the engine drops a symbol's extra when its costs are overridden
         c = costs_for(symbol)
         c = replace(c, **{k: float(stress.get(k, getattr(c, k))) for k in ("spread", "commission", "slippage")})
         engine = BackfillEngine(costs={symbol: c}, extra={symbol: extra_for(symbol)})
+    engine.twin = twin
     plan = warmup_plan(doc, symbol, tf)
     others = other_keys(plan)                                 # another symbol's bars ("XAGUSD:H1"), same `until`
     tfs = sorted((set(plan) - set(others)) | {"M1"})

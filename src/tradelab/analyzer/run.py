@@ -18,7 +18,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 
-from . import charts, costs, evolution, invert, load, panel, reports, segments, shadow
+from . import charts, costs, evolution, invert, load, panel, reports, segments, shadow, twin
 from . import evidence as evidence_report           # NOTE T-19
 from . import jobs as jobs_report
 from .clean import clean_trades, iso, open_positions
@@ -140,7 +140,7 @@ def run(root: Path, engine, kind: str = "nightly", now: datetime | None = None, 
     results = root / "results"
     out = data / "analyzer"
 
-    j = load.journal(engine, since=iso(now - timedelta(days=30)), signals_since=iso(now - timedelta(days=7)))
+    j = load.journal(engine, since=iso(now - timedelta(days=30)), signals_since=iso(now - timedelta(days=twin.TWIN_DAYS)))
     trades, dropped = clean_trades(j.trades)
     shadow.fill(trades, root, data)
     segments.tag(trades, data)                                # NOTE T-10: MFE/MAE, vol_reg, trend_reg per trade
@@ -203,6 +203,12 @@ def run(root: Path, engine, kind: str = "nightly", now: datetime | None = None, 
         measured = costs.measure(j.opens, j.trades, root)                                  # T-157: the measured costs
         _write(results / "COSTS.md", costs.report(measured, now))
         _write(results / "data" / "costs_measured.csv", costs.csv_text(measured))
+        try:                                                           # T-155: each demo trade beside its twin
+            t_rows, t_pairs = twin.run(root, data, trades, j.decisions, j.variants, now, versions=bt["versions"])
+            _write(results / "TWIN.md", twin.report(t_rows, now))
+            _write(results / "data" / "twin.csv", twin.csv_text(t_pairs))
+        except Exception:                                              # the other reports still go out
+            log.exception("analyzer: the twin check")
         adir = root / "strategies" / "archive"                         # archived families: their reports stay frozen
         arch = {d.name for d in adir.iterdir() if d.is_dir()} if adir.is_dir() else set()   # in archive/ (archive.py)
         charts.write(results, {f: [t for t in trades if t["family"] == f] for f in {t["family"] for t in trades} - arch})  # NOTE T-10
@@ -217,7 +223,7 @@ def run(root: Path, engine, kind: str = "nightly", now: datetime | None = None, 
         wk.mkdir(parents=True, exist_ok=True)
         for name in ("SUMMARY.md", "REVIEW.md", "HEALTH.md"):
             shutil.copyfile(results / name, wk / name)
-        written += ["SUMMARY.md", "REVIEW.md", "HEALTH.md", "COSTS.md", "data/*.csv", f"families/ ({len(fams)})"]
+        written += ["SUMMARY.md", "REVIEW.md", "HEALTH.md", "COSTS.md", "TWIN.md", "data/*.csv", f"families/ ({len(fams)})"]
 
     info = {"at": iso(now), "kind": kind, "trades": len(trades), "open": len(open_), "flags": len(m.flags),
             "needs_action": bool(why), "written": written, "error": False, "duration_s": round(time.monotonic() - t0, 2)}

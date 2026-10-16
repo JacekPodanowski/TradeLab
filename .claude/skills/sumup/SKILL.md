@@ -7,6 +7,8 @@ description: Brief the owner on what changed in the TradeLab repo recently - the
 
 A brief of TradeLab for a time window, written for the owner (Jacek), who sets direction and approves big steps. Its job: in one screen, what moved, what it means for the goal, and what needs the owner's answer. It gathers and reads; it edits only RAPORT.md, and only when the owner says `clear`; it never commits or pushes.
 
+## 0. Fetch incoming changes
+
 ## 1. Read the window
 
 The argument is the text after `/sumup`. **RAPORT.md sets the window** (owner, 2026-10-15): the agents' entries

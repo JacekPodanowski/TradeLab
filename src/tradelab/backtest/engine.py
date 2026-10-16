@@ -72,6 +72,7 @@ TRADE_FIELDS = ["open", "exit", "side", "r", "exit_reason", "static_bracket_r", 
 SB, NM = 5, 6                                   # the shadow columns of a trade row
 MFE, MAE, POST = 7, 8, 9                        # T-69: how far the trade went, and how far price went after it
 RISK = 10                                       # the fill-to-first-stop distance in price: the trade's 1R
+TWIN_FIELDS = ["fill", "signal"]                # only with `twin` (analyzer/twin.py, T-155): the fill price, the signal bar
 STRATEGY_EXITS = {"FLATTEN", "TIME", "SIGNAL", "REVERSE", "END"}     # closes at market, not a stop or a target
 
 
@@ -103,6 +104,7 @@ class BackfillEngine:
         self.costs_override = costs or {}
         self.extra_override = extra or {}
         self.root = root
+        self.twin = False                           # each trade row also carries TWIN_FIELDS (the demo's twin check)
         self._tracks: dict[tuple, Track] = {}
         self._prices: dict[tuple, dict] = {}
 
@@ -246,7 +248,7 @@ class BackfillEngine:
                 "swap_r": round(cnt.get("swap_r", 0.0), 4),
                 "cost_r": round(cnt.get("cost_r", 0.0) / n, 4) if n else None,   # round trip per trade, in R (T-22)
                 "pending_unfilled": sum(1 for q in s["pending"] if q.get("type", "market") != "market"),
-                "trade_fields": TRADE_FIELDS, "trade_log": s["trades"],
+                "trade_fields": TRADE_FIELDS + (TWIN_FIELDS if self.twin else []), "trade_log": s["trades"],
                 **({"trade_context": s["trade_ctx"]} if "trade_ctx" in s else {})}
 
     # ---------------- one bar ----------------
@@ -421,7 +423,7 @@ class BackfillEngine:
         if p["nm"] is None and reason in STRATEGY_EXITS:
             p["nm"] = r                                             # the strategy's own exit: no_manage leaves too
         s["trades"].append([_iso(p["open_t"]), _iso(t), p["side"], r, reason, p["sb"], p["nm"], mfe, mae, None,
-                            round(risk, 10)])
+                            round(risk, 10)] + ([p["fill"], _iso(p["signal_t"])] if self.twin else []))
         if "trade_ctx" in s:
             s["trade_ctx"].append(p.get("ctx") or {})
         if after is not None and risk > 0:                          # how far price goes after the exit (post_r)

@@ -180,6 +180,23 @@ pay `slippage`, a market order `market_slippage` x `slippage`, a limit entry and
   backtest: the reason in its comment).
 - SUMMARY.md → COSTS stays the 30-day per-symbol view that feeds W-SLIP and W-COST.
 
+## TWIN.md (nightly: each demo trade beside its backtest twin, T-155)
+
+`analyzer/twin.py`: does the Trader trade what the Lab proved? Every version the demo Trader loaded in the last 30
+days (the hash registry: from its first load until now while the newest load lists it, else until its last load) is
+backtested track by track over those days (`backtest/run.py replay`: the same engine and the bar cache; the days lie
+in the sealed holdout, which only this execution check reads: never a trial, never a score, never recorded).
+- **Pairing:** by signal bar and side (the trade's signal decision, `bar_time`; the engine's `signal`, the bar's
+  close), else an entry within one bar. A twin still open at the window's end and trades past the cached bars are
+  left out.
+- **Per version:** tracks, paired, **missed** (the twin traded, the demo didn't: a feed gap, a refused order, a
+  NOT_EVALUATED track), **extra** (the demo traded, the twin didn't: a duplicate, a restart), the **R gap** (demo R -
+  twin R, + the demo did better) with its interval, the mean **entry gap** in the twin's R (+ the demo paid more), the
+  share with the same exit reason, and the worst 5 pairs. results/data/twin.csv lists every pair, missed and extra.
+- **Verdict:** under 100 pairs `n < 100: descriptive` (CLAUDE.md, Never). From 100, `WORSE than its backtest` when
+  the mean R gap is below minus the version's 3Y interval half-width (over all its tracks): a cost the backtest
+  misses, a For you line for the Manager; else `within`.
+
 ## REVIEW.md
 
 Items that need a human only. Each has a recommendation and the one-line reason:
