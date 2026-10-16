@@ -3,7 +3,7 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- formation **fear_index_sharp_drop_rebound**: superseded by fear_index_sharp_drop_rebound_wide (the same claim on more data: needs_more_data); 64 events; excess -0.27 R
+- nothing
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-16 · **xauusd_asia_drift** · 3Y +0.044R/tr on 771 works now, but 10Y -105.8R (-0.04R/tr) on 2576: a new regime, or luck?; 7 days with the Inventor, no new version

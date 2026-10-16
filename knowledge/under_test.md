@@ -147,5 +147,5 @@ comes in only with its test (knowledge/README.md).
 **Source:** forced de-risking in Brunnermeier & Pedersen (2009), Market Liquidity and Funding Liquidity, Review of Financial Studies 22(6); the 14 October 2026 case (45 to 27).
 **Evidence:** paper.
 **Tested by:** formation fear_index_sharp_drop_rebound (reads the `sentiment` indicator, point in time)
-**Result (formation fear_index_sharp_drop_rebound, 2026-10-16):** needs_more_data: 64 events < 100 → results/formations/fear_index_sharp_drop_rebound.md
+**Result (formation fear_index_sharp_drop_rebound, 2026-10-16):** needs_more_data (archived): 64 events < 100 → results/formations/fear_index_sharp_drop_rebound.md
 **Use:** an entry trigger for a long-only mood strategy if it holds; the index was flat on the last day (32 to 32), so no signal now.
