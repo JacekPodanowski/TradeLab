@@ -1,0 +1,9 @@
+# Inventor, 2026-10-16 (direction 1: evolve the proven ones). tokyo-fix-stop-sweep: the edge at equal swing (mean over
+# its interval) rose with every step from a 10 to a 30-pip stop, on 3Y, 5Y and 10Y; v5 takes 30. Where does it stop
+# rising? A stop wide enough never fills and the trade is the 25-minute time exit alone: then the stop is only the risk
+# unit, and too wide a unit sizes the trade down to nothing worth its spread. The plateau's edge is the next version.
+job: sweep
+question: "Does tokyo_fix_gotobi@v5's edge at equal swing keep rising with a 40, 50 or 60-pip stop?"
+strategies: [tokyo_fix_gotobi@v5]
+periods: [3Y, 5Y, 10Y]
+params: {stop_pips: [30, 40, 50, 60]}

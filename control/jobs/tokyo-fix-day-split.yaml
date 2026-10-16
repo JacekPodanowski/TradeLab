@@ -1,0 +1,12 @@
+# Inventor, 2026-10-16 (direction 1). tokyo_fix_gotobi trades every gotobi (5, 10, 15, 20, 25) and the month's last
+# business day. The Japanese importers' settlement is heaviest on the 25th (pay day, the month's invoices) and at the
+# month end; the 5th and 10th are smaller. If the unwind follows the size of the flow, the big days carry the edge and
+# a version trading only them earns more at equal swing; if all days earn alike, the flow is broad and the rule stays.
+# + keeps those days, - removes them.
+job: filter
+question: "Do tokyo_fix_gotobi's big settlement days (the 25th, the month end) carry the edge, or do all gotobi days earn?"
+strategies: [tokyo_fix_gotobi@v1]
+periods: [3Y, 5Y, 10Y]
+filters:
+  big_day: "day_of_month() == 25 or trading_days_to_month_end() == 0"
+  early_month: "day_of_month() <= 10"

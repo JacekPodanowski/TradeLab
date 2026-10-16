@@ -1,3 +1,4 @@
+# Inventor, 2026-10-16 06:30: run again; it was refused at 00:30, before the commit that lets a filter job run on new markets reached the Lab.
 # Inventor, 2026-10-16 (directions 2 and 9). The auto-regime jobs split the gold H4 breakouts by the volatility regime:
 # xauusd_h4_breakout_ema v1 in an expanding regime (ATR 14 above 1.1 x ATR 100) earns +0.363R a trade on 103 (10Y), the
 # rest +0.022 on 244; xauusd_h4_donchian v1 outside a calm regime +0.286 on 171 against +0.031 (vol-calm-gradient-slow). 5Y and 10Y: the 3Y

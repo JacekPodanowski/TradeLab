@@ -1,0 +1,11 @@
+# Inventor, 2026-10-16 (directions 1 and 9). golden_master failed on other markets before its daily gate (Inventions 9:
+# other markets lost). v10 adds the gate (no entry under the D1 SMA 200), and the gate turned gold's 10Y from +0.10 to
+# +0.18R a trade by removing the bear-market rallies. The same mechanism (an hourly MACD pullback in an uptrend, only in a
+# daily bull market) may hold where the earlier version lost for the same reason: silver, the US and German indices,
+# bitcoin. A new family follows only where a market's 5Y and 10Y intervals are above 0 on 100 trades (INVENTOR.md).
+job: backtest
+question: "Does golden_master v10 (with its daily SMA 200 gate) earn on silver, the indices and bitcoin?"
+strategies: [golden_master@v10]
+symbols: [XAGUSD, NAS100, US500, GER40, BTCUSD]
+timeframes: [H1]
+periods: [5Y, 10Y]

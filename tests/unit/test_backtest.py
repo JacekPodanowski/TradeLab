@@ -104,9 +104,10 @@ def test_each_trade_says_how_far_it_went_and_how_far_price_went_after_it(tmp_pat
     # after the exit counts: post_r = (1.1004 - 1.0990) / 0.0010 = 1.4
     s = run(strategy(tmp_path), [(1.1, 1.1, 7, ()), (1.1, 1.1004, 0, (1.1015, 1.0989))] + flat(1.0985, 3))
     from tradelab.backtest.engine import TRADE_FIELDS
-    assert TRADE_FIELDS[-3:] == ["mfe_r", "mae_r", "post_r"] and s["exits"] == {"SL": 1}
+    assert TRADE_FIELDS[-4:] == ["mfe_r", "mae_r", "post_r", "risk"] and s["exits"] == {"SL": 1}
     row = dict(zip(TRADE_FIELDS, s["trade_log"][0]))
     assert row["mfe_r"] == pytest.approx(1.5) and row["mae_r"] == pytest.approx(-1.1) and row["post_r"] == pytest.approx(1.4)
+    assert row["risk"] == pytest.approx(0.001)
     # a target at 1.1020 in minute 1 (held one minute): the next minute reaches 1.1024, the one after doesn't count
     s = run(strategy(tmp_path), [(1.1, 1.1, 7, ()), (1.1, 1.1026, 0, (1.1005, 1.1021, 1.1024, 1.1030))] + flat(1.1, 2))
     row = dict(zip(TRADE_FIELDS, s["trade_log"][0]))

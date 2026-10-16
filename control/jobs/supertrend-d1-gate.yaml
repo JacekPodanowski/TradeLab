@@ -1,0 +1,16 @@
+# Inventor, 2026-10-16 (direction 1 and direction 9 part 3). The daily gates kept gold's long-only rules out of the
+# 2020-22 fall at little cost (golden_master v10, xauusd_h4_donchian v6: higher 10Y scores). supertrend_ema200_trend
+# v9 is two-sided (BTCUSD, XAUUSD; H1, H4) and its earlier trend filters were hourly (v3, v5, v6: the H4 EMA, its slope);
+# a daily gate is slower and was never asked. Mechanism: a flip against the 200-day trend is a counter-trend swing the
+# long holders fade. A filter wins only if the trades it removes earn less than the average (v11's lesson). + keeps the
+# flips with the daily trend, - the ones against it.
+job: filter
+question: "Do supertrend_ema200_trend v9's flips against the daily trend (the 200-day SMA, the 12-month return) earn less?"
+strategies: [supertrend_ema200_trend@v9]
+periods: [3Y, 5Y, 10Y]
+indicators:
+  sma_d: {fn: sma, length: 200, tf: D1}
+  mom_d: {fn: roc, length: 252, tf: D1}
+filters:
+  d1_sma200_with: {long: "close > sma_d", short: "close < sma_d"}
+  d1_mom12_with: {long: "mom_d > 0", short: "mom_d < 0"}

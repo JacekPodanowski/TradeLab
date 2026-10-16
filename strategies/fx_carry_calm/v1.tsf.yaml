@@ -1,0 +1,117 @@
+# Inventor, 2026-10-16. Invented (direction 2: slow, low-turnover designs); the why is in meta.lineage.evidence.
+tsf: '1.2'
+meta:
+  id: fx_carry_calm
+  version: 1
+  name: Yen and franc carry, only while currency volatility is calm
+  author: inventor
+  created: '2026-10-16'
+  scope:
+    type: general
+  description: >
+    [GENERAL] Works on: USDJPY, EURJPY, GBPJPY, USDCHF H4 (D1 context). Long only: buy the higher-yielding currency
+    against the funding one (yen, franc) on an H4 close crossing above the daily SMA 50 while daily volatility is calm
+    (ATR 20 under 0.9 x ATR 100 on D1); out on a close back under the SMA 50 or when volatility expands (ATR 20 above
+    1.2 x ATR 100), a 2-daily-ATR stop, held up to 40 days.
+  tags:
+  - trend
+  - fx
+  - carry
+  - invented
+  lineage:
+    parent: null
+    origin: lab
+    changes: []
+    evidence:
+      why: >
+        Mechanism: the carry trade (borrow yen or francs, hold dollars, euros, pounds) earns the rate gap, and the
+        forward-premium puzzle says the high-yielder does not fall back as theory wants: in calm markets it drifts up as
+        carry money keeps arriving. It crashes when volatility rises and the carry traders all unwind at once
+        (Brunnermeier, Nagel & Pedersen 2008, Carry Trades and Currency Crashes; Menkhoff, Sarno, Schmeling & Schrimpf
+        2012: carry losses come with global FX volatility). So hold it only while daily volatility is below its own
+        100-day level, and leave when it rises: the crash is the carry traders forced to sell, and the volatility rise
+        comes first. Our costs model pays no swap to us (config/costs.yaml: conservative), so the backfill sees the
+        price drift alone; the real carry would add to it. Not a repeat: no carry rule was tried (knowledge/failed.md);
+        fx_ema_cross_daily_trend (a plain daily trend on FX) died on its signal exit; the calm gate and the vol exit are
+        the new parts. Costs: the 2-D1-ATR stop is 100-300 pips on these pairs, the round trip 1-3 pips. Proves: 3Y-10Y
+        intervals above 0 on 100 trades and the timing placebo (a long-only rule); kills: the 10Y at or below 0, or a
+        filter job showing the calm gate's removed side earns as much (then it is a plain trend rule).
+  source: invented (Inventor, 2026-10-16)
+market:
+  symbols:
+  - USDJPY
+  - EURJPY
+  - GBPJPY
+  - USDCHF
+  timeframes:
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 40d
+params:
+  sma_len: 50
+  calm: 0.9
+  storm: 1.2
+  sl_atr: 2.0
+indicators:
+  atr:
+    fn: atr
+    length: 20
+    tf: D1
+  atr_slow:
+    fn: atr
+    length: 100
+    tf: D1
+  sma_d:
+    fn: sma
+    length: $sma_len
+    tf: D1
+filters:
+- name: calm_volatility
+  when: atr < $calm * atr_slow
+open:
+  long:
+    trigger: close > sma_d and close[1] <= sma_d
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit_when: close < sma_d or atr > $storm * atr_slow
+evolution:
+  tune:
+    sma_len:
+      role: entry
+      choices: [20, 50, 100]
+    calm:
+      role: filter
+      min: 0.8
+      max: 1.0
+      step: 0.05
+    storm:
+      role: exit
+      min: 1.1
+      max: 1.5
+      step: 0.1
+    sl_atr:
+      role: stop
+      min: 1.5
+      max: 3.0
+      step: 0.5
+risk:
+  size: default

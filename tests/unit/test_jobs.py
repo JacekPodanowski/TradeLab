@@ -210,6 +210,28 @@ def test_a_timing_placebo_job_runs_an_anytime_twin_and_ranks_the_version_among_a
         J.parse(root, root / "control/jobs/j1.yaml")
 
 
+def test_a_level_stop_puts_the_timing_placebo_on_the_versions_median_risk():
+    # 2026-10-16: keltner_d1_trend's stop is the daily mid-line; its anytime twin entered beside it with a tiny 1R and
+    # won or lost tens of R (USDJPY +3.25R a trade), so its timing p meant nothing. One unit: R x 1R / median real 1R.
+    from types import SimpleNamespace
+    assert J.level_stop({"close": {"stop_loss": {"price": "kc.mid"}}})
+    assert J.level_stop({"close": {"stop_loss": {"atr": 2}}, "overrides": {"X": {"close": {"stop_loss": {"price": "lo"}}}}})
+    assert not J.level_stop({"close": {"stop_loss": {"pips": 20}}})
+    runs_ = [SimpleNamespace(strategy="s@v1", symbol="EURUSD", tf="H4", period="5Y")]
+    runs = {"s@v1|base|EURUSD|H4|5Y": {"log": [["t1", 1.0, "long", 0.01], ["t2", -1.0, "long", 0.03]]},
+            "s@v1|anytime|EURUSD|H4|5Y": {"log": [["t3", 40.0, "long", 0.0005], ["t4", -1.0, "long", 0.02]]}}
+    twin = {"close": {"stop_loss": {"price": "kc.mid"}}, "open": {"long": {"trigger": "true"}}}
+    job = SimpleNamespace(docs={("s@v1", "base"): {}, ("s@v1", "anytime"): twin}, runs=runs_)
+    real, pool = J.timing_samples(job, runs, "s@v1", "5Y")
+    assert real["EURUSD H4"] == pytest.approx([0.5, -1.5]) and pool["EURUSD H4"] == pytest.approx([1.0, -1.0])
+    job.docs[("s@v1", "anytime")] = {"close": {"stop_loss": {"atr": 2}}, "open": {"long": {"trigger": "true"}}}
+    real, pool = J.timing_samples(job, runs, "s@v1", "5Y")                     # an ATR stop: R is already one unit
+    assert real["EURUSD H4"] == [1.0, -1.0] and pool["EURUSD H4"] == [40.0, -1.0]
+    runs["s@v1|base|EURUSD|H4|5Y"]["log"][0] = ["t1", 1.0, "long"]           # an old log without 1R: as it was
+    job.docs[("s@v1", "anytime")] = twin
+    assert J.timing_samples(job, runs, "s@v1", "5Y")[1]["EURUSD H4"] == [40.0, -1.0]
+
+
 def test_the_anytime_twin_frees_every_trigger_and_keeps_the_rest():
     doc = {"filters": [{"name": "up", "when": "close > ema"}], "close": {"stop_loss": {"atr": 2}},
            "open": {"long": {"stages": [{"name": "a", "when": "x"}], "order": {"type": "stop", "price": "high"}},

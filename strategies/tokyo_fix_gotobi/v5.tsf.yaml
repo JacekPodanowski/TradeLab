@@ -1,0 +1,100 @@
+# Inventor, 2026-10-16. One change from its parent; the why is in meta.lineage.evidence.
+tsf: '1.2'
+meta:
+  id: tokyo_fix_gotobi
+  version: 5
+  name: Tokyo 09:55 fix unwind short (gotobi / month-end), a 30-pip stop
+  author: inventor
+  created: '2026-10-16'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: USDJPY, EURJPY, GBPJPY. On gotobi days (5th/10th/15th/20th/25th, rolled back to the previous
+    business day when they fall on a weekend) and the last business day of the month, sell at the 09:55 JST Tokyo fix and
+    exit 25 minutes later (the 10:20 JST open). 30-pip protective stop (v1: 20), no take-profit. Source: 1kpips/kurosawa-trading-systems,
+    TokyoFix.mqh + Tokyo_Fix_USDJPY_M5.set; fix-time study 2026-09-10 on OANDA M5 2019-2026. Japan has no DST; JST = broker
+    server +6h (summer) / +7h (winter).
+
+    '
+  tags:
+  - session
+  - mean-reversion
+  - fix
+  - day-of-month
+  - invented
+  lineage:
+    parent: tokyo_fix_gotobi@v1
+    origin: lab
+    changes:
+    - path: params.stop_pips
+      from: 20
+      to: 30
+    evidence:
+      why: >
+        The job tokyo-fix-stop-sweep (results/jobs/tokyo-fix-stop-sweep.md, 2026-10-16), v1 on the same 492 / 813 / 1,629
+        trades: the stop 10 / 15 / 20 / 25 / 30 pips gives 10Y +0.116 ±0.045 / +0.093 ±0.031 / +0.078 ±0.023 / +0.067 ±0.019 /
+        +0.059 ±0.015R a trade: the ratio of mean to interval (the edge at equal swing) rises with every step, on 3Y and 5Y
+        too, and in pips the trade earns more the wider the stop (about 3.6 pips at 20, 3.9 at 30): a tight stop cuts
+        unwinds that would have paid. The R grows only by the smaller unit. Mechanism: the fix's buyers are gone at 09:55,
+        the price falls back over the next 25 minutes, but the path has spikes a 20-pip stop catches. A wider stop also puts
+        the spread at a smaller part of R (v1's 3x slippage 10Y +0.026, thin). Proves: swing score above v1 on 3Y and 5Y
+        and a 10Y paired gain; kills: a lower score (the sweep's rise was noise).
+  source: explore-20261013-1210#1
+market:
+  symbols:
+  - USDJPY
+  - EURJPY
+  - GBPJPY
+  timeframes:
+  - M5
+session:
+  timezone: Asia/Tokyo
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 09:55
+    - '10:00'
+  flatten:
+    before_weekend: false
+  max_hold: 25m
+params:
+  stop_pips: 30
+  hold_bars: 5
+  tick_size: 0.001
+indicators:
+  atr:
+    fn: atr
+    length: 14
+filters:
+- name: gotobi_or_monthend
+  when: day_of_month() == 5 or day_of_month() == 10 or day_of_month() == 15 or day_of_month() == 20 or day_of_month() == 25
+    or trading_days_to_month_end() == 0
+open:
+  short:
+    trigger: time_is('09:55')
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    pips: $stop_pips
+  time_exit_bars: $hold_bars
+evolution:
+  tune:
+    stop_pips:
+      role: stop
+      min: 10
+      max: 60
+      step: 5
+    hold_bars:
+      role: exit
+      min: 3
+      max: 8
+      step: 1
+  constraints: []
+risk:
+  size: default

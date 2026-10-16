@@ -1,0 +1,115 @@
+# Inventor, 2026-10-16. One change from its parent; the why is in meta.lineage.evidence.
+tsf: '1.2'
+meta:
+  id: ger40_h1_dual_ma_long_trend
+  version: 7
+  name: GER40 H1 Long Trend at the cash close, 260 points, only after a rising year
+  author: inventor
+  created: '2026-10-16'
+  scope:
+    type: general
+  description: >
+    [GENERAL] Works on: GER40 H1. Long only. v6 (long at the 17:00 Berlin H1 close above SMA 185 and SMA 16, a 67-point
+    stop and 260-point target, held up to a day) and one change: no entry while GER40's 12-month (252-day) return is negative.
+  tags:
+  - trend
+  - indices
+  - invented
+  lineage:
+    parent: ger40_h1_dual_ma_long_trend@v6
+    origin: lab
+    changes:
+    - path: filters
+      from:
+      - above_floor
+      to:
+      - above_floor
+      - d1_mom12_up
+    evidence:
+      why: >
+        The job index-longs-d1-gate (results/jobs/index-longs-d1-gate.md, 2026-10-16): v6 with a positive 12-month return
+        keeps +0.284R a trade on 300 (5Y; all 477: +0.192) and +0.144 on 642 (10Y; all 950: +0.126); the trades it removes
+        earn +0.073 on 215 (10Y), below the average: a filter that removes worse-than-average trades (v11's lesson: it
+        wins only then). 3Y is untouched (283 trades, the same). The SMA 200 gate removed better-than-average trades
+        (+0.232): not that one. Mechanism: the 17:00 trend-at-the-close lift is the trend funds and the cash close's
+        buyers; after a falling year the funds are short or flat in German equities and the lift has no one behind it.
+        Proves: swing score above v6 on 5Y (3Y equal) and a 10Y paired gain; kills: a lower 10Y score.
+  source: ger40-xagusd-h1-h4-published-rules#2
+market:
+  symbols:
+  - GER40
+  timeframes:
+  - H1
+  context_timeframes:
+  - D1
+session:
+  timezone: Europe/Berlin
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - '16:59'
+    - '17:30'
+  flatten:
+    before_weekend: false
+  max_hold: 1d
+params:
+  slow: 185
+  fast: 16
+  min_price: 1000
+  sl_points: 67
+  tp_points: 260
+indicators:
+  sma_slow:
+    fn: sma
+    length: $slow
+  sma_fast:
+    fn: sma
+    length: $fast
+  mom_d:
+    fn: roc
+    length: 252
+    tf: D1
+filters:
+- name: above_floor
+  when: close > $min_price
+- name: d1_mom12_up
+  when: mom_d > 0
+open:
+  long:
+    trigger: close > sma_slow and close > sma_fast
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    pips: $sl_points
+  take_profit:
+    pips: $tp_points
+evolution:
+  tune:
+    slow:
+      role: entry
+      choices:
+      - 100
+      - 150
+      - 185
+      - 200
+    fast:
+      role: entry
+      choices:
+      - 10
+      - 16
+      - 20
+      - 30
+    sl_points:
+      role: stop
+    tp_points:
+      role: target
+      choices: [120, 185, 260, 400]   # Inventor 2026-10-13: job ger40-dual-ma-target-sweep
+risk:
+  size: default

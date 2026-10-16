@@ -24,7 +24,9 @@ Every trade also says how far it went (T-69, the climb's hints; analyzer/segment
 way, on bid bars from the fill): `mfe_r` / `mae_r` = the best and the worst move from the fill to the exit, in R (on
 the exit bar only the minutes up to the exit); `post_r` = the best move in the trade's direction after the exit,
 from the exit price, for as long again as the trade was held (at least a minute): after a stop, did price come
-back; after a target, how much further it ran. A cell measured before them has none (its rows are shorter).
+back; after a target, how much further it ran; `risk` = the fill-to-first-stop distance in price (the trade's 1R:
+the timing placebo puts a level stop's trades on one unit with it). A cell measured before them has none (its rows
+are shorter).
 With `context=True` (T-144, the climb's invented filters: evolver/features.py) every trade also keeps the values of
 the file's `learn.context` at its signal bar, the engine's own numbers (`trade_context`, one dict a trade, in the
 order of `trade_log`; None where a value was unknown); off, nothing changes.
@@ -65,9 +67,11 @@ UTC = timezone.utc
 STATE_VERSION = 1
 COSTS_V = 3                                     # 3 (T-75): spread by session per symbol, slippage by order type;
                                                 # 2 (T-10): swaps, spread by hour, stop/limit entries; 1 before
-TRADE_FIELDS = ["open", "exit", "side", "r", "exit_reason", "static_bracket_r", "no_manage_r", "mfe_r", "mae_r", "post_r"]
+TRADE_FIELDS = ["open", "exit", "side", "r", "exit_reason", "static_bracket_r", "no_manage_r", "mfe_r", "mae_r", "post_r",
+                "risk"]
 SB, NM = 5, 6                                   # the shadow columns of a trade row
 MFE, MAE, POST = 7, 8, 9                        # T-69: how far the trade went, and how far price went after it
+RISK = 10                                       # the fill-to-first-stop distance in price: the trade's 1R
 STRATEGY_EXITS = {"FLATTEN", "TIME", "SIGNAL", "REVERSE", "END"}     # closes at market, not a stop or a target
 
 
@@ -416,7 +420,8 @@ class BackfillEngine:
         s["counts"]["cost_r"] = s["counts"].get("cost_r", 0.0) + c.round_trip() / p["risk"]   # T-22: the flip gate
         if p["nm"] is None and reason in STRATEGY_EXITS:
             p["nm"] = r                                             # the strategy's own exit: no_manage leaves too
-        s["trades"].append([_iso(p["open_t"]), _iso(t), p["side"], r, reason, p["sb"], p["nm"], mfe, mae, None])
+        s["trades"].append([_iso(p["open_t"]), _iso(t), p["side"], r, reason, p["sb"], p["nm"], mfe, mae, None,
+                            round(risk, 10)])
         if "trade_ctx" in s:
             s["trade_ctx"].append(p.get("ctx") or {})
         if after is not None and risk > 0:                          # how far price goes after the exit (post_r)

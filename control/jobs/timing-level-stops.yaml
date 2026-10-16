@@ -1,0 +1,14 @@
+# Inventor, 2026-10-16 (direction 9, the tools audit: a test that looked wrong). The timing placebo measured a level
+# stop's `anytime` twin in each trade's own R: keltner_d1_trend's twin entered beside the daily mid-line with a tiny 1R
+# and won tens of R (USDJPY +3.25R a trade, the pool's mean +0.71 against the version's +0.29), so its p (0.54) meant
+# nothing; golden_master's 4-bar-low stop has the same flaw the other way (costs over a tiny 1R make its twin lose,
+# -0.18R, which flatters the version's p 0.001). Fixed today: a level stop puts both on the version's median 1R per
+# track (research/jobs.py timing_samples). Every version whose "proven" or "candidate" rests on a level-stop timing p,
+# again: golden_master v10 (meets the Proven bar on its old p), v7, keltner_d1_trend v1 and v2, index_orb v2 (its
+# opening-range stop; two-sided, its direction p carries it).
+job: placebo
+question: "With the level stop measured on one unit, do these versions' entries still beat any moment their filters allow?"
+strategies: [golden_master@v10, golden_master@v7, keltner_d1_trend@v1, keltner_d1_trend@v2, index_orb@v2]
+periods: [5Y, 10Y]
+draws: 2000
+timing: true

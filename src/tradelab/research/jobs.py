@@ -523,18 +523,42 @@ def _side(x) -> str:
     return "short" if str(x).lower() in ("short", "-1", "-1.0", "sell") else "long"
 
 
+def level_stop(sdoc: dict) -> bool:
+    """True when the version's stop is a price level (`stop_loss: {price: <expr>}`, base or an override): its 1R is
+    wherever that level happens to be, so an `anytime` entry right beside it has a tiny R and an outsized result."""
+    closes = [sdoc.get("close")] + [o.get("close") for o in (sdoc.get("overrides") or {}).values() if isinstance(o, dict)]
+    return any(isinstance(c, dict) and isinstance(c.get("stop_loss"), dict) and "price" in c["stop_loss"] for c in closes)
+
+
+def _one_unit(real: list, pool: list) -> tuple[list[float], list[float]] | None:
+    """A level stop's trades in one unit: each trade's R times its 1R over the version's median 1R on the track (its
+    net result in price, per the version's typical risk); None when a 1R is missing (a log from before 2026-10-16)."""
+    import statistics
+    risks = [x[3] if len(x) > 3 else None for x in real + pool]
+    if not real or any(not isinstance(v, (int, float)) or v <= 0 for v in risks):
+        return None
+    ref = statistics.median(x[3] for x in real)
+    return [x[1] * x[3] / ref for x in real], [x[1] * x[3] / ref for x in pool]
+
+
 def timing_samples(job: Job, runs: dict, strategy: str, period: str) -> tuple[dict, dict]:
     """({track: R of the version's trades}, {track: R of its `anytime` twin's}) in `period`; a two-sided version's
-    track is split by side, each side against its own twin (`anytime_long`, `anytime_short`)."""
+    track is split by side, each side against its own twin (`anytime_long`, `anytime_short`). A level stop
+    (level_stop()) puts both on one unit, the version's median 1R on the track (_one_unit): measured in each trade's
+    own R, an `anytime` entry beside the level wins or loses tens of R and its costs alone come to whole R."""
     real, pool = {}, {}
     two = any(v.startswith("anytime_") for (s_, v) in job.docs if s_ == strategy)
+    twin_doc = next((d for (s_, v), d in job.docs.items() if s_ == strategy and v.startswith("anytime")), None)
+    level = bool(twin_doc) and level_stop(twin_doc)
     for sym, tf in dict.fromkeys((r.symbol, r.tf) for r in job.runs if r.strategy == strategy and r.period == period):
         log_ = (runs.get(f"{strategy}|base|{sym}|{tf}|{period}") or {}).get("log") or []
         for side in (("long", "short") if two else (None,)):
             k = f"{sym} {tf}" + (f" {side}" if side else "")
-            real[k] = [x[1] for x in log_ if side is None or (len(x) > 2 and _side(x[2]) == side)]
+            a = [x for x in log_ if side is None or (len(x) > 2 and _side(x[2]) == side)]
             twin = f"anytime_{side}" if side else "anytime"
-            pool[k] = [x[1] for x in (runs.get(f"{strategy}|{twin}|{sym}|{tf}|{period}") or {}).get("log") or []]
+            b = list((runs.get(f"{strategy}|{twin}|{sym}|{tf}|{period}") or {}).get("log") or [])
+            both = _one_unit(a, b) if level else None
+            real[k], pool[k] = both if both else ([x[1] for x in a], [x[1] for x in b])
     return real, pool
 
 
@@ -628,7 +652,8 @@ def store_run(job: Job, rec: dict, r: Run, got: tuple) -> None:
     if kind == "ok":
         rec["runs"][r.key] = {k: v for k, v in s.items() if not isinstance(v, list) and k != "m1_bars"}
         if job.kind == "placebo":                                # the trades' entry times and R, to pair them
-            rec["runs"][r.key]["log"] = [[t[0], t[3], t[2]] for t in s.get("trade_log") or []]   # time, R, side
+            rec["runs"][r.key]["log"] = [[t[0], t[3], t[2], t[10] if len(t) > 10 else None]   # time, R, side, 1R in price
+                                         for t in s.get("trade_log") or []]
         if job.kind == "metalabel":                              # open, exit, R, features (None: too little history)
             fs = s.get("trade_features") or []
             rec["runs"][r.key]["log"] = [[t[0], t[1], t[3], fs[i] if i < len(fs) else None]
@@ -992,7 +1017,9 @@ def write_answer(root: Path, job: Job, rec: dict) -> Path:
                       "`anytime` = the version entering at market whenever it is flat and its filters pass (the same "
                       "filters, stop, target and exits); each draw takes as many `anytime` trades per track as the "
                       f"version took. p <= {PLACEBO_P} = its trigger picks better moments than any moment; above it the "
-                      "result is the filters' (a trend, a drift), not the trigger's.",
+                      "result is the filters' (a trend, a drift), not the trigger's. A stop at a price level (the band's "
+                      "mid-line, the 4-bar low) puts both on one unit, the version's median 1R on each track (an anytime "
+                      "entry beside the level would otherwise win or lose tens of R).",
                       "| strategy | period | trades | anytime pool | real mean R | anytime mean R | random median | random 95% | p | verdict |",
                       "|---|---|---|---|---|---|---|---|---|---|"]
             for strat, per in dict.fromkeys((r.strategy, r.period) for r in job.runs):
