@@ -275,7 +275,8 @@ def luck_section(lk: dict, names: list[str]) -> list[str]:
              "the Deflated Sharpe Ratio of the version's trades: P(its Sharpe per trade beats the best of N tries by "
              "luck), N = every family (one idea each) · every try (every version, the evolver's and the jobs' "
              "variants). **p** = the Reality Check's Romano-Wolf p (studentised, stationary bootstrap of the daily "
-             "R) among every backfilled version · among its own family's versions. `beats luck` = the DSR bar of "
+             "R) among every backfilled version and research-job sweep variant · among its own family's (the count in "
+             "brackets: versions and sweep variants). `beats luck` = the DSR bar of "
              "commit.holdout at both N and the library p ≤ 0.05.", ""]
     rows = [(v, p) for v in names for p in LP if (v, p) in lk]
     if not rows:

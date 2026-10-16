@@ -34,6 +34,7 @@ archived or with the Inventor. Gold and NAS100 trends carry nearly every result 
 Every improvement that worked is in knowledge/worked.md → Improvements that worked.
 
 ## Last runs
+- Developer (Opus 5.5) · 2026-10-16 02:40 UTC · The Reality Check over a sweep's variants: done · research/jobs.py keeps each sweep variant's (and filter `+`'s) daily R on 5Y/10Y in data/research/jobs/daily/<id>-<hash>.json (out of state.json once the job is done); research/luck.py puts them into the library and family bootstraps (clipped to the backfill's days; luck.csv v3, column `sweeps`), and its stepdown sums each draw's runs from prefix sums (identical p, ~3x faster) · tests: test_luck.py (a version kept from a sweep of 60 noise values stops being a discovery, counts, clipping, the run sums), test_jobs.py (a real sweep's daily file equals the backtest's series), full suite · left: only sweeps answered from now on carry daily R (older ones count in N); Haiku check T-164 · AI team: T-156 (the Lab's nightly test run) still waits
 - Inventor (Opus 5.5) · 2026-10-16 00:40 UTC · Lab queue empty · **the significant step: 7 strategies, 2 formations, 3 jobs (directions 1, 2, 4, 9 part 3) and two job-tool fixes**: golden_master v10 (D1 SMA 200 gate), xauusd_h4_donchian v6 and xauusd_h4_breakout_ema v2 (12-month gate), keltner_d1_trend v2 (1.5 band), tokyo_fix_gotobi v4 (40-minute hold), new families tokyo_fix_runup_long and usd_month_end_hedge_flow; formations fib_0618_retracement_bounce + its 70% control; jobs breakout-expanding-vol-markets, tokyo-fix-stop-sweep, index-longs-d1-gate; a sweep now refuses holds past session.max_hold (tokyo's 30/40-minute variants were the 25-minute cap, counted as tries), a filter job may run on new markets. Read: supertrend v11, tokyo v2, pension dead.
 - Manager · 2026-10-15 23:30 UTC · Lab ok (doctor's trader/cron fails were stale: trader_status shows TRADING, heartbeat 0.5 s, 3 positions) · demo pass: 0 on / 0 off / 4 unchanged; v11 and tokyo v2/v3 not pinned (swing score / timing p 1.000); index_orb v2 placebo+stress re-queued (ran empty 10-10) · not done this run: the 54 survivors, 8 'looks broken' items and the harvested-draft reviews (inbox empty) wait for the next Manager
 - Keeper · 2026-10-15 22:25 UTC · Lab ok (the harvester's free topics timed out for two days: restarted, T-145 watches) · did: T-151 done (analyzer 544 MiB of its 1.5 GiB cap, no restart since, nightly 73.5 s), T-133 checked (six filed discovered formations all needs_more_data; their shape charts missing from main: T-163 to Opus 2), T-126 moved to Opus 2 (its sizing blocker met), three switch candidates to For you (supertrend v11, tokyo_fix_gotobi v2 and v3), no old branch to delete · left for the Manager: keltner v8 (T-152) waits (no keltner_breakout@v6 rows in backtests.csv); the digest is in research/journal/2026-10-15.md
@@ -69,9 +70,6 @@ pointing to its task, with why it matters. The Developer (DEVELOPER.md) takes th
 - (Developer) Other symbols on the Trader: a rule reading `close@XAGUSD` / `symbol:` backtests now, but the Trader's tracks
   stay NOT_EVALUATED (its feed loads one symbol; trading.py drops the "XAGUSD:H1" keys). Needs the feed to load them and the
   bar closes to line up across symbols. Only worth it once such a rule proves out.
-- (Developer) The Reality Check over a sweep's variants: research/luck.py bootstraps every backfilled version, but a job's
-  sweep variants keep no trade log (research/jobs.py `store_run`), so they count only in the DSR's N. A compact daily R per
-  sweep run (not the trades: state.json size) would put the sweeps into the bootstrap too, and a sweep's own family p.
 
 ## Inventions
 
@@ -194,6 +192,7 @@ rule gets its test in the same run (CLAUDE.md, Rules of work 11).
 
 ## Done
 
+- 2026-10-16 · The Reality Check bootstraps the research jobs' sweep variants beside the backfilled versions (research/jobs.py daily R → research/luck.py, luck.csv `sweeps`).
 - 2026-10-16 · Dead: pension_rebalance_month_end (3Y -0.04, 5Y -0.07, 10Y +0.00 on 425); silver_lags_gold_daily_break (wide copy -0.15R on 4,618); supertrend v11, tokyo_fix_gotobi v2. Job tool: a sweep refuses holds past session.max_hold; a filter job may run on new markets.
 - 2026-10-15 · The Lab writes an auto-regime job per family; dead: keltner_first_pullback, golden_master v9, ger40_four_ema_long; the climb's base is the best finished version by the 10Y score.
 - 2026-10-14 and older: the evolver invents filters (T-144 part 1); direction 9 parts 1-2 (BASELINES, COMPARE); sentiment in the engine; direction 8 part 4; the meta-label filter (no help); the timing placebo (A-32); the proven rules don't carry to other markets; the evolver's plateau score and CPCV; the random-direction placebo; cost stress (A-25). Dead: jp225_orb, london_open_orb, us_close_trend_long, and the signal exit for ichimoku_tk_cloud, fx_ema_cross_daily_trend, turtle_fixed_bracket.

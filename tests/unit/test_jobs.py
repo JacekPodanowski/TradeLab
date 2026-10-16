@@ -110,6 +110,38 @@ def test_a_sweep_runs_every_variant_and_answers(tmp_path, m1):
     assert J.step(root, data, cache) == "job j1 done: 1 runs"
 
 
+def test_a_sweep_keeps_each_variants_daily_r_for_the_luck_bootstrap(tmp_path, m1, monkeypatch):
+    from tradelab.evolver.score import cell_series
+    from tradelab.research import luck
+    per = "2026-01-12..2026-02-28"
+    monkeypatch.setattr(luck, "PERIODS", ("5Y", per))           # the test's period stands in for a luck period
+    root = job_repo(tmp_path, {"job": "sweep", "question": "which rr?", "strategies": ["brk@v1"], "periods": [PERIOD],
+                               "params": {"rr": [1.5, 2.5, 3.0]}})
+    data, cache = tmp_path / "data", BarCache(tmp_path / "bars", Source(m1))
+    assert J.step(root, data, cache) == "job j1 done: 3 runs"
+    st = J.load_state(data)["j1"]
+    assert all("daily" not in r for r in st["runs"].values())  # the state keeps no daily R once the job is done
+    files = list((data / "research/jobs/daily").glob("j1-*.json"))
+    assert [f.name for f in files] == [f"j1-{st['hash']}.json"]
+    got = J.variant_series(data, per)
+    assert sorted(got) == [f"j1-{st['hash']}:brk@v1|rr=2.5", f"j1-{st['hash']}:brk@v1|rr=3.0"]   # base: the version
+    fam, days, r = got[f"j1-{st['hash']}:brk@v1|rr=2.5"]
+    direct = backtest(J.parse(root, root / "control/jobs/j1.yaml").docs[("brk@v1", "rr=2.5")], "EURUSD", "M15",
+                      datetime(2026, 1, 12, tzinfo=UTC), datetime(2026, 2, 28, tzinfo=UTC), cache=cache)
+    want = cell_series(direct)
+    assert fam == "brk" and days == list(want) and r == [round(v, 4) for v in want.values()]
+    assert abs(sum(r) - st["runs"][f"brk@v1|rr=2.5|EURUSD|M15|{per}"]["r"]) < 1e-3
+    assert J.variant_series(data, "10Y") == {}
+
+
+def test_a_jobs_variants_on_other_periods_keep_no_daily_r(tmp_path, m1):
+    root = job_repo(tmp_path, {"job": "sweep", "question": "which rr?", "strategies": ["brk@v1"], "periods": [PERIOD],
+                               "params": {"rr": [2.5]}})
+    data, cache = tmp_path / "data", BarCache(tmp_path / "bars", Source(m1))
+    J.step(root, data, cache)
+    assert not (data / "research/jobs/daily").exists()
+
+
 def test_a_filter_job_runs_each_filter_kept_and_removed_beside_the_base(tmp_path, m1):
     # PLAN direction 1 (2026-10-06): do the level and trend detectors make our other strategies better?
     root = job_repo(tmp_path, {"job": "filter", "question": "trend agrees?", "strategies": ["brk@v1"], "periods": [PERIOD],

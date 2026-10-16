@@ -69,7 +69,8 @@ results/
 │   ├── baselines.csv     one row per symbol × rule × period: BASELINES.md's figures plus entries, exposure, costs, swaps, worst 12 months
 │   ├── compare.csv       one row per version × track (and its ALL row) × period: score, drawdown in days of swing, hold's, the gain
 │   ├── luck.csv          the research worker, once a day (research/luck.py): per version × 5Y/10Y the trades, Sharpe a trade,
-│                         the DSR at N = families and N = every try, the Reality Check's library and family p, the verdict
+│                         the DSR at N = families and N = every try, the Reality Check's library and family p (the jobs'
+│                         sweep variants in its bootstrap: `sweeps`), the verdict
 │   ├── sentiment.csv     one row a day: CNN's Fear & Greed (since 2021) and its indicators' raw values, the crypto index (since 2018)
 │   └── invert.csv        every version the invert screen judged (written every run)
 └── history/

@@ -147,3 +147,62 @@ def test_clearly_losing_tries_do_not_raise_the_bar():
     _, p_lib = L.stepdown(np.hstack([good, losers]), draws=300)
     assert p_alone[0] < 0.05 and p_lib[0] <= p_alone[0] + 0.02  # 200 sure losers cost the real edge nothing
     assert p_lib[1:].min() == 1.0 or p_lib[1:].min() > 0.5
+
+
+def _sweep(data, job, variants, family="good", period="5Y", seed=9, mean=0.0):
+    """data/research/jobs/daily/<job>-h.json: `variants` noise variants of `family`@v1 on the period's weekdays."""
+    from tradelab.evolver.score import day_of
+    rnd = random.Random(seed)
+    days = [day_of(datetime(d.year, d.month, d.day, tzinfo=UTC)) for d in DAYS]
+    series = [{"strategy": f"{family}@v1", "variant": f"rr={k}", "period": period, "tracks": 1, "days": days,
+               "r": [round(mean + rnd.gauss(0, 1), 4) for _ in days]} for k in range(variants)]
+    d = data / "research" / "jobs" / "daily"
+    d.mkdir(parents=True, exist_ok=True)
+    (d / f"{job}-h.json").write_text(json.dumps({"job": job, "hash": "h", "series": series}), encoding="utf-8")
+    return days
+
+
+def test_a_sweeps_variants_join_both_bootstraps(tmp_path):
+    data = _lib(tmp_path, edge=0.1, noise=3)
+    (tmp_path / "control").mkdir()
+    alone = L.analyse(tmp_path, data, "5Y", ["good@v1"], draws=200)[0]
+    assert alone["sweeps"] == 0 and alone["library_k"] == 5 and alone["family_k"] == 2
+    _sweep(data, "s1", 30)
+    _sweep(data, "other", 4, family="noise_0")
+    _sweep(data, "ten", 7, period="10Y")                                   # another period: not in this one
+    row = L.analyse(tmp_path, data, "5Y", ["good@v1"], draws=200)[0]
+    assert row["sweeps"] == 34 and row["library_k"] == 5 + 34 and row["family_k"] == 2 + 30
+    assert row["family_p"] >= alone["family_p"] and row["library_p"] >= alone["library_p"]
+    assert row["n_tries"] == alone["n_tries"]                              # N counts variants.jsonl, not these files
+
+
+def test_a_version_kept_from_a_sweep_of_noise_is_no_discovery(tmp_path):
+    """Alone it beats its family; beside the 60 values its sweep tried (no edge), its best is what luck reaches."""
+    data = _lib(tmp_path, edge=0.1, noise=0, n=1200)
+    (tmp_path / "control").mkdir()
+    alone = L.analyse(tmp_path, data, "5Y", ["good@v1"], draws=300)[0]
+    _sweep(data, "s1", 60)
+    row = L.analyse(tmp_path, data, "5Y", ["good@v1"], draws=300)[0]
+    assert alone["family_p"] <= 0.05 and row["family_p"] > 0.05 and row["library_p"] > 0.05
+
+
+def test_sweep_days_outside_the_library_are_clipped(tmp_path):
+    data = _lib(tmp_path, noise=1)
+    days = _sweep(data, "s1", 1)
+    doc = json.loads((data / "research/jobs/daily/s1-h.json").read_text(encoding="utf-8"))
+    doc["series"][0]["days"] = [d + 4000 for d in days]                    # years after every backfilled day
+    (data / "research/jobs/daily/s1-h.json").write_text(json.dumps(doc), encoding="utf-8")
+    assert L.sweeps(data, "5Y", L.library(data, "5Y")) == {}
+    assert L.sweeps(data, "5Y", {}) == {}
+
+
+def test_the_stepdown_sums_runs_as_the_positions_draw_would():
+    rng = np.random.default_rng(6)
+    x = rng.normal(0.01, 1, (700, 9))
+    starts, lens = L.stationary_runs(np.random.default_rng(1), 700, 26.0)
+    idx = L.stationary_index(np.random.default_rng(1), 700, 26.0)
+    assert lens.sum() == 700 and list(idx[:lens[0]]) == [(starts[0] + i) % 700 for i in range(lens[0])]
+    cum = np.vstack([np.zeros((1, 9)), np.cumsum(x, axis=0)])
+    end = starts + lens
+    tot = (cum[np.minimum(end, 700)] - cum[starts] + cum[np.where(end > 700, end - 700, 0)]).sum(axis=0)
+    assert np.allclose(tot, x[idx].sum(axis=0))

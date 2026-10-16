@@ -105,6 +105,11 @@ Opus. Small. Found by the Keeper (T-133, 2026-10-15). The six filed formations i
 
 ## Later
 
+### Checks after time
+
+#### Check the luck bootstrap holds the sweeps (T-164)
+Haiku. Small. **Blocked by:** 2026-10-17 (the Lab's next daily luck run after the Developer's push of 2026-10-16) for part 1; a sweep or filter job on 5Y or 10Y answered after 2026-10-16 (results/jobs/<id>.md dated after it) for part 2. (1) results/data/luck.csv on `main`: every row's `at` ends `luck v3` and the header has the `sweeps` column; results/COMPARE.md → Against luck still lists every trading version. (2) once such a job is answered: luck.csv's `sweeps` > 0 on that period, and `tradelab ops ask logs service=research lines=300 --wait` shows no `luck` or `daily` error. Passing: both; a fail → a task in a free Opus slot naming the line. **Files:** TODO.md. **Docs:** none.
+
 ### The Execution Lab: pay less for the same signals (IDEAS.md D-03, owner-chosen 2026-10-15)
 
 #### Simulate limit entries in the backtester (T-158)
@@ -176,6 +181,7 @@ Haiku (the Keeper). Small. Owner: ignore for now, keep it in mind and observe. *
 
 ## History
 
+2026-10-16 · The Reality Check over a sweep's variants (Developer, Opus 5.5) · MEDIUM · DONE · research/jobs.py keeps each sweep variant's (and filter `+`'s) daily R on 5Y/10Y in data/research/jobs/daily/<id>-<hash>.json; research/luck.py bootstraps them beside every backfilled version (library and family p; luck.csv v3 `sweeps`), the stepdown sums runs from prefix sums (same p, ~3x faster); tests/unit/test_luck.py (4), tests/unit/test_jobs.py (2), docs/EVIDENCE.md, RESEARCH.md, REPORTS.md; Haiku check T-164.
 2026-10-16 · Research jobs: sweeps refuse holds past max_hold, filters run on new markets (Inventor, Opus 5.5) · SMALL · DONE · research/jobs.py: a sweep value whose time exit outlasts session.max_hold is refused (tokyo-fix-hold-sweep's 30/40-minute variants were the 25-minute cap and counted as 2 extra tries); a filter job may name any active symbol like a backtest (breakout-expanding-vol-markets); tests/unit/test_jobs.py (2 tests), docs/RESEARCH.md.
 2026-10-15 · Demo pass over every family and the three "switch on?" items (T-143, Manager, Sonnet 5.5) · MEDIUM · DONE · 4 families enabled (index_orb v2, supertrend v9, ger40_h1_dual_ma_long_trend v6, tokyo_fix_gotobi v1): 0 on, 0 off, 4 unchanged; no open positions affected. supertrend v11 NOT pinned (swing score 0.96/0.83/0.87 vs v9 1.34/1.21/1.31); tokyo v2/v3 NOT pinned (v2 timing p 1.000, 1Y negative, 10Y sd outlier; v3 stressed 10Y +0.026R); index_orb v2's placebo/stress ran empty on 10-10, re-queued.
 2026-10-15 · Check the analyzer's new memory limit worked (T-151) (Keeper, Haiku 5.5) · SMALL · DONE · the cap is 1.5 GiB and the analyzer uses 544 MiB (stats 22:18 UTC); up 9 h with no restart; the nightly run at 22:16 UTC took 73.5 s; no memory kill or import error in its last 150 log lines

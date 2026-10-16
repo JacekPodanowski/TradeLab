@@ -51,7 +51,10 @@ Every run (strategy or variant x symbol x timeframe x period) goes through backt
 once it is edited (its content hash changes). In the Lab each run is one task on the research scheduler's cores
 (research/planners.py); runs are saved in data/research/jobs/state.json as they end, so a pause loses at most the
 runs in flight. Every variant a sweep tries is appended to data/research/jobs/variants.jsonl: the evolver
-counts them in its multiple-testing total (docs/EVOLUTION.md).
+counts them in its multiple-testing total (docs/EVOLUTION.md). A sweep's or filter's variants on the luck periods
+(5Y, 10Y: research/luck.py) also keep their daily R, each variant's tracks summed (not the trades: state.json holds
+them only while the job runs), in data/research/jobs/daily/<id>-<hash>.json, so the Reality Check bootstraps them
+beside the backfilled versions.
 """
 from __future__ import annotations
 
@@ -630,6 +633,10 @@ def store_run(job: Job, rec: dict, r: Run, got: tuple) -> None:
             fs = s.get("trade_features") or []
             rec["runs"][r.key]["log"] = [[t[0], t[1], t[3], fs[i] if i < len(fs) else None]
                                          for i, t in enumerate(s.get("trade_log") or [])]
+        if _keeps_daily(job, r):                                 # the luck bootstrap's input: day, R
+            from ..evolver.score import cell_series
+            sr = cell_series(s) or {}
+            rec["runs"][r.key]["daily"] = [[d, round(v, 4)] for d, v in sr.items()]
     else:                                                        # one bad run is reported, the job goes on
         log.warning("job %s run %s: %s", job.id, r.key, s)
         rec["runs"][r.key] = {"error": str(s)[:300]}
@@ -664,6 +671,10 @@ def close_job(root: Path, data: Path, job: Job) -> str:
         _count_meta(data, job, rec)
     if job.kind in ("sweep", "filter"):
         _count_variants(data, job, rec)
+        _save_daily(data, job, rec)
+        for x in rec["runs"].values():
+            x.pop("daily", None)
+        _save(data, st)
     write_answer(root, job, rec)
     try:
         from ..knowledge import record_result
@@ -750,6 +761,53 @@ def _count_variants(data: Path, job: Job, rec: dict) -> None:
             f.write(json.dumps({"at": at, "job": job.id, "hash": job.hash, "family": strategy.split("@")[0],
                                 "strategy": strategy, "variant": variant, "period": first, "runs": len(runs),
                                 "trades": n, "r": round(pool["r"], 4), "p": None if p is None else round(p, 6)}) + "\n")
+
+
+def _keeps_daily(job: Job, r: Run) -> bool:
+    """A run whose daily R the luck bootstrap reads: a sweep's variant or a filter's `+`, on a luck period."""
+    from .luck import PERIODS as LP
+    return (job.kind in ("sweep", "filter") and r.variant != "base" and not r.variant.startswith("-")
+            and r.period in LP)
+
+
+def _save_daily(data: Path, job: Job, rec: dict) -> None:
+    """Each variant's daily R per luck period, its tracks summed, into data/research/jobs/daily/<id>-<hash>.json
+    (one file per version of the job file: an edited job adds its own, as variants.jsonl counts it again)."""
+    from ..evolver.score import combine
+    out: dict[tuple[str, str, str], list[dict]] = {}
+    for r in job.runs:
+        if _keeps_daily(job, r) and "daily" in (rec["runs"].get(r.key) or {}):
+            out.setdefault((r.strategy, r.variant, r.period), []).append(
+                {int(d): float(v) for d, v in rec["runs"][r.key]["daily"]})
+    if not out:
+        return
+    series = []
+    for (strategy, variant, period), parts in out.items():
+        s = combine(parts)
+        series.append({"strategy": strategy, "variant": variant, "period": period, "tracks": len(parts),
+                       "days": list(s), "r": [round(v, 4) for v in s.values()]})
+    d = _dir(data) / "daily"
+    d.mkdir(parents=True, exist_ok=True)
+    tmp = d / f"{job.id}-{job.hash}.tmp"
+    tmp.write_text(json.dumps({"job": job.id, "hash": job.hash, "series": series}, separators=(",", ":")),
+                   encoding="utf-8")
+    os.replace(tmp, d / f"{job.id}-{job.hash}.json")
+
+
+def variant_series(data: Path, period: str) -> dict[str, tuple[str, list[int], list[float]]]:
+    """{"<job>-<hash>:family@vN|variant": (family, days, daily R)} of every job variant kept for `period`
+    (data/research/jobs/daily/); a file that can't be read is skipped."""
+    out = {}
+    d = _dir(data) / "daily"
+    for f in sorted(d.glob("*.json")) if d.is_dir() else []:
+        try:
+            doc = json.loads(f.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        for x in doc.get("series") or []:
+            if x.get("period") == period and x.get("days"):
+                out[f"{f.stem}:{x['strategy']}|{x['variant']}"] = (str(x["strategy"]).split("@")[0], x["days"], x["r"])
+    return out
 
 
 def _count_meta(data: Path, job: Job, rec: dict) -> None:

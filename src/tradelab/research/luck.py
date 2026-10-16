@@ -22,15 +22,20 @@ model; the periods end where the 6-month holdout begins):
           each draw recentred so no version has skill; t = √days · mean / sd. `library p` = the version's adjusted
           p among every version (the search's correlation is in the bootstrap: no trial count to get wrong);
           `family p` = the same among its own family's versions (the search that picked it in its family).
+          A research job's sweep variants (and a filter's `+`) on the period are columns of both bootstraps too
+          (research/jobs.py keeps their daily R, data/research/jobs/daily/; clipped to the backfill's days): the
+          best of a sweep's values can't hide behind the one version that was kept. `sweeps` = how many.
 
 The verdict per version × period (≥ archive.rule's min_trades trades, else `under N trades`): `beats luck` when the
 DSR clears commit.holdout's dsr min (control/evidence.yaml) at both ends of the band and the library p is ≤ P_MAX;
 `luck can explain it` when it clears neither; else `mixed`. Information only: nothing is chosen, archived or switched
-here, so it adds no trial to the evidence ledger. A research job's sweep variants keep no trade log
-(research/jobs.py `store_run`), so they are counted in N but not in the bootstrap.
+here, so it adds no trial to the evidence ledger. The DSR's N counts every job variant ever tried; the bootstrap
+holds the ones that kept their daily R (sweeps answered since 2026-10-16; older ones are counted in N only).
 
     trades(cells) -> ([R per trade], {day: R})       one version's period
+    sweeps(data, period, lib) -> {name: (family, days, daily R)}   the research jobs' variants in the bootstrap
     stationary_index(rng, t, block) -> idx            one stationary-bootstrap draw of positions
+    stationary_runs(rng, t, block) -> (starts, lens)  the same draw as its runs (what stepdown sums)
     stepdown(x, draws, block, seed) -> (t, p)         studentised Reality Check, Romano-Wolf adjusted p per column
     analyse(root, data, period) -> [row, ...]         every compared version's row in one period
     write(root, data, now, force) -> bool             results/data/luck.csv, once a day
@@ -50,9 +55,9 @@ PERIODS = ("5Y", "10Y")
 P_MAX = 0.05                     # the library p a version must reach
 DRAWS = 1000                     # bootstrap draws
 CSV = Path("results") / "data" / "luck.csv"
-LUCK_V = 2                       # bump when the method changes: the file is redone the same day
+LUCK_V = 3                       # bump when the method changes: the file is redone the same day
 COLS = ("version", "period", "n", "sr", "n_families", "dsr_families", "n_tries", "dsr_tries", "library_p",
-        "library_k", "family_p", "family_k", "verdict", "at")
+        "library_k", "sweeps", "family_p", "family_k", "verdict", "at")
 
 
 # ---------------- the data ----------------
@@ -91,6 +96,27 @@ def library(data: Path, period: str) -> dict[str, tuple]:
     return out
 
 
+def sweeps(data: Path, period: str, lib: dict[str, tuple]) -> dict[str, tuple]:
+    """{"<job>-<hash>:family@vN|variant": (family, days, daily R)} of the research jobs' variants kept for `period`
+    (research/jobs.py `variant_series`), clipped to the library's days (a job's period ends where it ran, a backfill
+    cell's where it ran: a few days apart); none without a library to stand beside."""
+    import numpy as np
+    from .jobs import variant_series
+    if not lib:
+        return {}
+    days = [v[1] for v in lib.values() if len(v[1])]
+    if not days:
+        return {}
+    lo, hi = min(int(d.min()) for d in days), max(int(d.max()) for d in days)
+    out = {}
+    for name, (fam, d, r) in variant_series(data, period).items():
+        d, r = np.asarray(d, dtype=np.int64), np.asarray(r, dtype=float)
+        keep = (d >= lo) & (d <= hi)
+        if keep.any():
+            out[name] = (fam, d[keep], r[keep])
+    return out
+
+
 def ledger_tries(data: Path) -> int:
     """Every evolver trial in the evidence ledger and every research-job variant."""
     from ..evidence.ledger import Ledger
@@ -110,6 +136,16 @@ def stationary_index(rng, t: int, block: float):
     first = np.flatnonzero(new)
     starts = rng.integers(0, t, size=len(first))
     return (starts[seg] + np.arange(t) - first[seg]) % t
+
+
+def stationary_runs(rng, t: int, block: float):
+    """The same draw as stationary_index as its runs: (start position of each run, its length)."""
+    import numpy as np
+    new = rng.random(t) < 1.0 / max(block, 1.0)
+    new[0] = True
+    first = np.flatnonzero(new)
+    starts = rng.integers(0, t, size=len(first))
+    return starts, np.diff(np.append(first, t))
 
 
 def stepdown(x, draws: int = DRAWS, block: float | None = None, seed: int = 0):
@@ -132,10 +168,15 @@ def stepdown(x, draws: int = DRAWS, block: float | None = None, seed: int = 0):
     rng = np.random.default_rng(seed)
     block = block or math.sqrt(t_days)
     order = np.argsort(-stat, kind="stable")                    # best first
+    cum = np.zeros((t_days + 1, k))                             # a draw's mean from its runs' sums: √days runs, not
+    np.cumsum(x, axis=0, out=cum[1:])                           # days rows, per draw (thousands of sweep columns)
+    del x
     hits = np.zeros(k)
     for _ in range(draws):
-        idx = stationary_index(rng, t_days, block)
-        bs = (x[idx].mean(axis=0) - mean + keep) * scale
+        s0, ln = stationary_runs(rng, t_days, block)
+        end = s0 + ln                                           # a run past the last day wraps to the first
+        tot = (cum[np.minimum(end, t_days)] - cum[s0] + cum[np.where(end > t_days, end - t_days, 0)]).sum(axis=0)
+        bs = (tot / t_days - mean + keep) * scale
         tail = np.maximum.accumulate(bs[order][::-1])[::-1]     # max over the columns not yet rejected
         hits += tail >= stat[order] - 1e-12
     p_sorted = np.maximum.accumulate((1 + hits) / (draws + 1))  # stepdown: never below a better column's p
@@ -188,14 +229,20 @@ def analyse(root: Path, data: Path, period: str, names: list[str], draws: int = 
     fams = sorted({n.split("@v")[0] for n in lib})
     n_fam, n_try = len(fams), len(lib) + ledger_tries(data)
     keys = [n for n in sorted(lib) if len(lib[n][0]) > 0]
-    _, p_lib = stepdown(_matrix([lib[n][1:] for n in keys]), draws) if keys else ([], [])
-    col = {n: i for i, n in enumerate(keys)}
+    sw = sweeps(data, period, lib)
+    cols = {n: lib[n][1:] for n in keys} | {n: v[1:] for n, v in sw.items()}
+    fam_of = {n: n.split("@v")[0] for n in keys} | {n: v[0] for n, v in sw.items()}
+    names_ = list(cols)
+    _, p_lib = stepdown(_matrix([cols[n] for n in names_]), draws) if names_ else ([], [])
+    col = {n: i for i, n in enumerate(names_)}
     fam_p: dict[str, float] = {}
+    fam_k: dict[str, int] = {}
     for f in {n.split("@v")[0] for n in todo}:
-        mine = [n for n in keys if n.split("@v")[0] == f]
+        mine = [n for n in names_ if fam_of[n] == f]
+        fam_k[f] = len(mine)
         if mine:
-            _, pf = stepdown(_matrix([lib[n][1:] for n in mine]), draws)
-            fam_p.update(zip(mine, (float(x) for x in pf)))
+            _, pf = stepdown(_matrix([cols[n] for n in mine]), draws)
+            fam_p.update((n, float(x)) for n, x in zip(mine, pf) if n in lib)
     need, mt = dsr_min(root), rule(root)["min_trades"]
     out = []
     for n in todo:
@@ -204,8 +251,8 @@ def analyse(root: Path, data: Path, period: str, names: list[str], draws: int = 
         f = n.split("@v")[0]
         row = {"version": n, "period": period, "n": len(rs), "sr": a["sr"], "n_families": n_fam,
                "dsr_families": a["dsr"], "n_tries": n_try, "dsr_tries": b["dsr"],
-               "library_p": float(p_lib[col[n]]) if n in col else None, "library_k": len(keys),
-               "family_p": fam_p.get(n), "family_k": sum(1 for x in keys if x.split("@v")[0] == f)}
+               "library_p": float(p_lib[col[n]]) if n in col else None, "library_k": len(names_),
+               "sweeps": len(sw), "family_p": fam_p.get(n), "family_k": fam_k.get(f, 0)}
         row["verdict"] = verdict(row, need, mt)
         out.append(row)
     return out
