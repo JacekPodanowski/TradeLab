@@ -593,6 +593,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - **btc_asian_sweep_reclaim**: 3Y +0.047R/tr on 422 works now, but 10Y -107.6R (-0.11R/tr) on 997: a new regime, or luck? (with the Inventor since 2026-10-10)
 - **concretum_donchian_trend**: 10Y done with 41 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-13)
 - **ftse_rebalance_auction_short**: 10Y done with 40 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-16)
+- **fx_carry_calm**: 10Y +0.009R/tr on 225 (not above +0.02), but 10Y +2.0R (+0.01R/tr) on 225: an edge that faded? (with the Inventor since 2026-10-16)
 - **gaussian_macd_rsi**: 3Y +0.052R/tr on 123 works now, but 10Y -3.9R (-0.01R/tr) on 455: a new regime, or luck? (with the Inventor since 2026-10-13)
 - **ger40_ma_stack_rsi_engulf_long**: 3Y +0.099R/tr on 182 works now, but 10Y -1.9R (-0.00R/tr) on 537: a new regime, or luck? (with the Inventor since 2026-10-12)
 - **gold_day_session_trend**: 3Y +0.177R/tr on 182 works now, but 10Y -28.0R (-0.03R/tr) on 870: a new regime, or luck? (with the Inventor since 2026-10-12)

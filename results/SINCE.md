@@ -15,9 +15,9 @@ Research queue: empty: the cores are free.
   - pgo_breakout: needs_more_data (edge +0.14 R (q 0.029), +0.00R/trade, CI spans 0)
   - … 1 more
 - job answers: 31 new → results/jobs/<name>.md: auto-placebo-ger40_h1_dual_ma_long_trend-v7, auto-placebo-golden_master-v10, auto-placebo-index_orb-v2 …
-- evolver: 7 search(es) → results/EVOLVER.md: 7 kept, 0 refused, 0 error(s)
+- evolver: 8 search(es) → results/EVOLVER.md: 8 kept, 0 refused, 0 error(s)
+  - fx_carry_calm: too_few (too few trades to check (each evolution under 100 on check))
   - golden_master: nothing (no evolution holds on check: at least the base's score there, on a total above 0)
-  - index_tiny_gap_fade: nothing (no evolution: no step better on train, at full and half steps)
 - drafts from the free agents → research/intake.jsonl: 19 archived, 17 imported
 - archived: 28 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-16 · **ema200_adx_gold_cross** · 3Y +0.129R/tr on 782 works now, but 10Y -155.8R (-0.06R/tr) on 2515: a new regime, or l
@@ -39,7 +39,9 @@ Decisions left for the Manager:
   - ger40_h1_dual_ma_long_trend@v7 (new): 3Y +0.31R/tr ±0.15 on 283 · 5Y +0.28R/tr ±0.14 on 300 · 10Y +0.14R/tr ±0.08 on 642
   - fx_carry_calm@v1 (new): 3Y +0.02R/tr ±0.11 on 84 · 5Y -0.02R/tr ±0.10 on 96 · 10Y +0.01R/tr ±0.09 on 225
 - job answers: 10 new → results/jobs/<name>.md: auto-placebo-ger40_h1_dual_ma_long_trend-v7, auto-placebo-tokyo_fix_gotobi-v5, auto-stress-ger40_h1_dual_ma_long_trend-v7 …
-- nothing new: formation verdicts, evolver searches, imports, archived, version switches, strategies from formations
+- evolver: 1 search(es) → results/EVOLVER.md: 1 kept, 0 refused, 0 error(s)
+  - fx_carry_calm: too_few (too few trades to check (each evolution under 100 on check))
+- nothing new: formation verdicts, imports, archived, version switches, strategies from formations
 
 Decisions left for the Inventor:
 - with the Inventor (7 days): apex_180d_breakout, btc_asian_sweep_reclaim, concretum_donchian_trend, ftse_rebalance_auction_short, fx_carry_calm …

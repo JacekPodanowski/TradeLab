@@ -1,0 +1,80 @@
+# Evolution e1 of fx_carry_calm@v1 (C-0298): for reading only, never loaded, backfilled or traded.
+# The chain's version, if any, is in strategies/fx_carry_calm/; results/EVOLUTIONS.md.
+tsf: '1.2'
+meta:
+  id: fx_carry_calm
+  version: 1e1
+  name: Yen and franc carry, only while currency volatility is calm
+  author: inventor
+  created: 2026-10-16
+  scope: {type: general}
+  description: '[GENERAL] Works on: USDJPY, EURJPY, GBPJPY, USDCHF H4 (D1 context). Long only: buy the higher-yielding
+    currency against the funding one (yen, franc) on an H4 close crossing above the daily SMA 50 while daily volatility
+    is calm (ATR 20 under 0.9 x ATR 100 on D1); out on a close back under the SMA 50 or when volatility expands
+    (ATR 20 above 1.2 x ATR 100), a 2-daily-ATR stop, held up to 40 days.
+
+    '
+  tags: [trend, fx, carry, invented]
+  lineage:
+    parent: fx_carry_calm@v1
+    origin: evolver
+    created: 2026-10-16T07:24Z
+    changes:
+    - path: evolution.optional_filters.inv_range20_max
+      from: 'off'
+      to: 'on'
+      invented: {feature: range20, op: <=, cut: 0.933, side: null}
+    evidence:
+      chain: C-0298
+      evolution: 1
+      why: 'the climb (T-69): each step better than the one before on train (decide.climb_better: by the swing score
+        since T-120), the pick at least the base''s score with a total above 0 on check (decide.climb_check)'
+      steps: ['+inv_range20_max [invented: range20 <= 0.933]']
+      window:
+        train: ['2016-04-01', '2023-04-01']
+        check: ['2023-04-01', '2026-04-01']
+      train:
+        base: {n: 141, total_r: 0.24, r_per_trade: 0.002, score: 0.024}
+        new: {n: 115, total_r: 4.24, r_per_trade: 0.037, score: 0.428}
+      check: {base: null, new: null}
+      invented: ['+inv_range20_max [invented: range20 <= 0.933]']
+  source: invented (Inventor, 2026-10-16)
+market:
+  symbols: [USDJPY, EURJPY, GBPJPY, USDCHF]
+  timeframes: [H4]
+  context_timeframes: [D1]
+session:
+  timezone: UTC
+  days: [mon, tue, wed, thu, fri]
+  entry_windows:
+  - ['00:00', '23:59']
+  flatten: {before_weekend: false}
+  max_hold: 40d
+params: {sma_len: 50, calm: 0.9, storm: 1.2, sl_atr: 2.0}
+indicators:
+  atr: {fn: atr, length: 20, tf: D1}
+  atr_slow: {fn: atr, length: 100, tf: D1}
+  sma_d: {fn: sma, length: $sma_len, tf: D1}
+filters:
+- {name: calm_volatility, when: atr < $calm * atr_slow}
+- {name: inv_range20_max, when: '((close - lowest(low, 20)) / (highest(high, 20) - lowest(low, 20))) <= 0.933'}
+open:
+  long:
+    trigger: close > sma_d and close[1] <= sma_d
+    order: {type: market}
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss: {atr: $sl_atr}
+  exit_when: close < sma_d or atr > $storm * atr_slow
+evolution:
+  tune:
+    sma_len:
+      role: entry
+      choices: [20, 50, 100]
+    calm: {role: filter, min: 0.8, max: 1.0, step: 0.05}
+    storm: {role: exit, min: 1.1, max: 1.5, step: 0.1}
+    sl_atr: {role: stop, min: 1.5, max: 3.0, step: 0.5}
+  optional_filters:
+  - {name: inv_range20_max, when: '((close - lowest(low, 20)) / (highest(high, 20) - lowest(low, 20))) <= 0.933'}
+risk: {size: default}

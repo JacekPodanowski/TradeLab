@@ -2,6 +2,20 @@
 
 The evolver's climb (T-69, docs/EVOLUTION.md §4): from a family's best version, every round tries each tune param one step down and up and each optional filter on or off on **train** (and, T-144, up to 3 invented filters: cuts of the trades' own features, judged at 1.5 standard errors), keeps the steps better than the current best (total and R a trade higher, 80-125% of its trades, the gain >= 1 standard error, >= 60% of the years), combines them, and the round's best is evolution e<k>. **Check** (the last 36 months before the holdout) is read once, after the chain: the pick is the latest evolution at least the base's total and R a trade there, on >= 100 trades. Hints = how far the round's starting trades went (MFE, from the backtest's own record): the why of a change, never its judge.
 
+## fx_carry_calm: C-0298 from fx_carry_calm@v1 · 2026-10-16 · **too_few**
+
+too few trades to check (each evolution under 100 on check). Qualified by 10Y +2.0R on 225; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 252 backtests (8 from backfill cells), 0.16 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | +inv_range20_max [invented: range20 <= 0.933] | +0.2R (+0.002R/tr, 141, score 0.02) | +4.2R (+0.037R/tr, 115, score 0.43) | 21 (invented: range100 >= 0.32, range20 <= 0.933, trend_h4 <= 2.12; 17 cuts made) | 1 | losers at +1R first 5%, winners' MFE 2.58R, TP 0%, stops back +1R 33% | yes |
+| 2 | e2 | - | +4.2R (+0.037R/tr, 115, score 0.43) | - | 19 (invented: none; 0 cuts made) | 0 | losers at +1R first 4%, winners' MFE 2.58R, TP 0%, stops back +1R 0% | no |
+| 3 (½ step) | e2 | - | +4.2R (+0.037R/tr, 115, score 0.43) | - | 6 | 0 | losers at +1R first 4%, winners' MFE 2.58R, TP 0%, stops back +1R 0% | no |
+
+Check (base: +1.7R (+0.020R/tr, 84, score 0.31)):
+
+- e1 (+inv_range20_max [invented: range20 <= 0.933]): train +4.2R (+0.037R/tr, 115, score 0.43), check +1.6R (+0.023R/tr, 70): 70 trades < 100
+
 ## index_tiny_gap_fade: C-0297 from index_tiny_gap_fade@v1 · 2026-10-16 · **nothing**
 
 no evolution: no step better on train, at full and half steps. Qualified by 3Y +59.6R on 189, 5Y +96.0R on 336; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 80 backtests (2 from backfill cells), 0.03 h.

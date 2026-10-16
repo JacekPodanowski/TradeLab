@@ -27,6 +27,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 | ema_pullback>XAUUSD | ema_pullback@v1>XAUUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T17:34 | refused | 0.15 | 51 | 0 | no finding: best swing_bars 5→8: d +0.02R < 0.10 p=0.0789 (159 tried in the family) |
 | ema_pullback>XTIUSD | ema_pullback@v1>XTIUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T17:24 | refused | 0.15 | 51 | 0 | no finding: best +fresh_trend: d +0.04R < 0.10 p=0.0848 (148 tried in the family) |
 | envelope_reversion_index | envelope_reversion_index@v1 · costs_v3 · climb4 | 2026-10-15T04:41 | nothing | 0.01 | 116 | 0 | no evolution: no step better on train, at full and half steps |
+| fx_carry_calm | fx_carry_calm@v1 · costs_v3 · climb4 | 2026-10-16T07:30 | too_few | 0.16 | 252 | 8 | too few trades to check (each evolution under 100 on check) |
 | fx_ema_cross_daily_trend | fx_ema_cross_daily_trend@v1 · costs_v3 · climb4 | 2026-10-15T06:53 | nothing | 0.15 | 223 | 2 | no evolution holds on check: at least the base's score there, on a total above 0 |
 | ger40_four_ema_long | ger40_four_ema_long@v2 · costs_v3 · climb4 | 2026-10-14T14:01 | nothing | 0.02 | 115 | 0 | no evolution: no step better on train, at full and half steps |
 | ger40_h1_dual_ma_long_trend | ger40_h1_dual_ma_long_trend@v6 · costs_v3 · climb4 | 2026-10-14T13:46 | nothing | 0.00 | 54 | 0 | no evolution: no step better on train, at full and half steps |
@@ -120,8 +121,6 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 
 ## Last 30 events
 
-- 2026-10-15T06:53 SEARCH turtle_fixed_bracket variant=turtle_fixed_bracket@v2 search=C-0283: climb (3Y +40.4R on 266, 5Y +15.2R on 459): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
-- 2026-10-15T06:53 REFUSED turtle_fixed_bracket variant=turtle_fixed_bracket@v2 search=C-0283: no evolution: no step better on train, at full and half steps
 - 2026-10-15T06:53 SEARCH xauusd_asia_drift variant=xauusd_asia_drift@v1 search=C-0284: climb (3Y +34.1R on 771, 5Y +6.6R on 1286): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
 - 2026-10-15T06:55 REFUSED xauusd_asia_drift variant=xauusd_asia_drift@v1 search=C-0284: no evolution: no step better on train, at full and half steps
 - 2026-10-15T06:55 SEARCH gold_day_session_trend variant=gold_day_session_trend@v1 search=C-0285: climb (3Y +32.2R on 182, 5Y +4.5R on 379): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
@@ -150,3 +149,5 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 - 2026-10-16T02:50 REFUSED williams_r_trend_pullback variant=williams_r_trend_pullback@v1 search=C-0296: too few trades to check (each evolution under 100 on check)
 - 2026-10-16T03:35 SEARCH index_tiny_gap_fade variant=index_tiny_gap_fade@v1 search=C-0297: climb (3Y +59.6R on 189, 5Y +96.0R on 336): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
 - 2026-10-16T03:37 REFUSED index_tiny_gap_fade variant=index_tiny_gap_fade@v1 search=C-0297: no evolution: no step better on train, at full and half steps
+- 2026-10-16T07:20 SEARCH fx_carry_calm variant=fx_carry_calm@v1 search=C-0298: climb (10Y +2.0R on 225): train 2016-04-01..2023-04-01, check ..2026-04-01, 4 tracks
+- 2026-10-16T07:30 REFUSED fx_carry_calm variant=fx_carry_calm@v1 search=C-0298: too few trades to check (each evolution under 100 on check)
