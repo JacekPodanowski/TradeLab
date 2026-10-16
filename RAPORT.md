@@ -28,6 +28,8 @@ The date of the owner's last audit: when the owner reads the brief and clears th
 
 ## Researcher
 
+- 2026-10-16 06:00 UTC · The market is a contained tech flush after the rate shock, index 32 (fear) and held. Added K-mass-006 (a one-day mood collapse rebounds) with formation fear_index_sharp_drop_rebound; the mild-fear control K-mass-005 answered against random closes (-0.43R excess, 66 events) so extreme fear stays the signal. Left: the greed-side tests and K-mass-006 await the Lab.
+
 ## Manager
 
 - 2026-10-15 23:30 UTC · Demo pass over the 4 enabled families: nothing switched; supertrend v11 and tokyo_fix_gotobi v2/v3 declined (lower swing score / timing p 1.000), index_orb v2's empty placebo and stress re-queued. Inbox empty; the survivors and 'looks broken' lists wait for the next run.

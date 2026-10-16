@@ -1,0 +1,21 @@
+formation: '1'
+id: fear_index_sharp_drop_rebound
+name: A sudden fall of the CNN Fear & Greed Index (8+ points in a day) is followed by a US stock rebound
+kind: timing
+source: {type: researcher, ref: K-mass-006, summary: 'A mood that collapses in one day is forced de-risking (margin calls, hedging bought at once), which should unwind within weeks. Seen on 14 October 2026 (index 45 to 27). Written by the Researcher 2026-10-16.'}
+description: 'At the trading day''s close (the H4 bar closing 17:00 New York) the latest final reading of CNN''s Fear & Greed Index is at least 8 points below the reading before it. Claim: a long on US500 or NAS100 reaches 2 daily ATR before a 1-ATR stop within 4 weeks (20 trading days) more often than at random closes.
+
+  '
+market:
+  symbols: [US500, NAS100]
+  timeframes: [H4]
+  context_timeframes: [D1]
+session: {timezone: America/New_York}
+indicators:
+  atr: {fn: atr, length: 14, tf: D1}
+  fear: {fn: sentiment, field: fear_greed}
+  fear_before: {fn: sentiment, field: fear_greed, lag: 2}
+
+detect: {long: 'time_is("17:00") and fear - fear_before <= -8'}
+claim: {horizon: 28d, direction: with, move_atr: 2.0}
+status: untested

@@ -7,7 +7,7 @@ under test, contradicted, not testable yet) and cites its test: proven rules in 
 ones in [failed.md](failed.md), the ones waiting in [under_test.md](under_test.md). Every past market state is kept,
 dated, in [history/](history/).
 
-**First edition:** 2026-10-13. **This edition:** 2026-10-15, Researcher (Sonnet 5.5).
+**First edition:** 2026-10-13. **This edition:** 2026-10-16, Researcher (Sonnet 5.5).
 
 ## Introduction
 
@@ -15,21 +15,21 @@ Markets are crowds that must trade, with money that is borrowed, benchmarked or 
 
 ## The market now
 
-*Edition of 2026-10-15, Researcher (Sonnet 5.5). Today's news file was complete; the previous state is saved in history/2026-10-14.md.*
+*Edition of 2026-10-16, Researcher (Sonnet 5.5). Today's news file was complete; the previous state is saved in history/2026-10-15.md.*
 
-**The state in one line (my reading):** the rate shock arrived: a hot US CPI turned a narrow, hedged rally into a risk-off day led by AI and chip stocks (Nasdaq -1.9%, S&P -1.1%, Nikkei -3.9%, Kospi -7.1%), with the dollar at an 18-month high, the 10-year yield near 5.2% and oil still bid by Gulf attacks.
+**The state in one line (my reading):** the shock was a targeted flush of the AI and chip complex, not a systemic break: hot CPI and PPI did not lift yields (the 10-year fell about 10-13bp to ~5.07% and the dollar slipped to ~102 from an 18-month high), US indices ended the day flat to up (S&P 500 7,744, +0.3%) while Asia bounced on Friday after the Nikkei's sixth straight fall (-4.9% on the 15th).
 
-**Fear & Greed:** CNN's index is **32 (fear)** at the 14 October close, 45 at the previous reading, 42 a week ago, 31 a month ago, 28 a year ago. The crypto index is **53 (neutral)** (62 yesterday, 57 on the 13th). Source: results/SENTIMENT.md, results/data/sentiment.csv.
+**Fear & Greed:** CNN's index is **32 (fear)**, 32 at the previous close, 40 a week ago, 28 a month ago, 27 a year ago. The crypto index is **63 (greed)** (53 yesterday, 62 the day before). Source: results/SENTIMENT.md, results/data/sentiment.csv.
 
-**The crowd's attitude (my reading):** a 13-point one-day drop in the index, the largest in this edition's history, and the split between leaders and the rest has closed from above: junk-bond demand fell from 75 to 59 (still greed), safe-haven demand from 72 to 46, momentum from 68 to 36 and options to 26; stock-price strength (10) and breadth (8) were already in extreme fear. The leaders gave way to the average stock, not the reverse: the narrow-rally pattern of the last two editions resolved downward, on the first shock. Volatility (43) shows hedging more than panic (VIX about 17, a two-week high, below the 20 stress line). The crypto crowd cooled from greed to neutral after being liquidated and sold ETFs (about $0.7bn out of Bitcoin funds in a week).
+**The crowd's attitude (my reading):** the index fell 18 points in two days (45, then 27 on the 14th) and then held at 32 while price recovered, so the mood is still ahead of the tape: stock strength (10), breadth (10) and options (23) stay in extreme fear, while junk-bond demand (51) and volatility (50) are neutral, down from greed. That is a crowd that hedged hard and is not chasing: hedges are paid for, stocks are not owned broadly, the market rose on rotation (equal-weight S&P +1.3%, defensives and healthcare) rather than on leaders. Crypto flipped back to greed on a bounce after about $0.95bn of long liquidations: the crypto crowd's mood is the faster and less anchored one.
 
-**What drives it:** inflation and the rate path. September CPI +3.7% (3.6% expected), core +0.3%: a hike at the 27-28 October Fed meeting went from about 22% to 35-50% priced and one by December about 91%. Higher yields hit the longest-duration assets first: semiconductor stocks fell six sessions in a row (about -12%) and debt of AI-financing firms weakened. Gold (about $4,100-4,140) and silver (about $56, an 11-month low) fell on the stronger dollar; oil (WTI about $93-95) is held up by Hormuz, Houthi and refinery attacks and capped by talk of easing sanctions (news file 2026-10-15).
+**What drives it:** two forces that disagree. Inflation data are hot (PPI +1.3% m/m, the largest since 2022), which kept hike talk alive; but long yields fell because of a flight into Treasuries from AI-credit fears and Chinese custody shifts, so bonds and gold (about $4,170, near a record) behaved as havens while risk assets and the dollar softened: a stagflation-flavoured tape. Oil (WTI about $98) is bid by Hormuz and refinery attacks. The Fed's October-hike odds fell from about 50% to 25-34%.
 
-**Our own evidence:** the Lab's newest backfills again favour slow trend and breakout families: supertrend_ema200_trend v10 (10Y +0.14R a trade on 1,635) and keltner_d1_trend v1 (10Y +0.12R on 377) are positive; a mean-reversion draft after S&P sell-offs (usdjpy_spx_selloff_rebound, 10Y +0.07R on 593) is the first reversal-type result worth watching; 13 more items were archived, including reversal and pattern ideas (results/SINCE.md). The first mood tests answered with too few events (below).
+**Our own evidence:** unchanged in kind: slow trend and breakout families lead the newest backfills (tokyo_fix_gotobi v4 10Y +0.07R a trade on 1,629; keltner_d1_trend v2 +0.12R on 539; pgo_breakout_f v1 +0.10R on 831, formation edge not yet clear); 27 more items archived, mostly crossover and pattern rules that earn today but lost over ten years (results/SINCE.md). The first mild-fear test answered against the law's null: mild fear did worse than random closes (below).
 
-**What changed since the last edition:** the regime turned from a narrow rally to risk-off; the mood moved from neutral-fear (45) to fear (32). My reading, not a signal.
+**What changed since the last edition:** the risk-off turned from a rate shock into a contained tech unwind; the index held at 32 instead of falling further. My reading, not a signal.
 
-**The calendar ahead:** US PPI and retail sales today (15 October); Fed Chair Warsh speaks 16 October, then the pre-FOMC silence starts; EU final CPI on the 16th; France's budget vote on the 20th, Moody's on the 23rd; FOMC 27-28 October; ECB 29 October; BoJ 29-30 October; RBA 3 November.
+**The calendar ahead:** today US options expiry, Warsh speaks, Michigan sentiment, euro-area final CPI; 19 Oct Canada CPI and China Q3; 21 Oct UK CPI and NZ CPI; 23 Oct flash PMIs; FOMC 27-28 Oct, BoC 28 Oct, ECB 29 Oct, BoJ 29-30 Oct; BoE 5 Nov.
 
 ## General laws: the psychology of the mass
 
@@ -41,7 +41,9 @@ Markets are crowds that must trade, with money that is borrowed, benchmarked or 
 
 **K-mass-004 · Extreme greed does not mark a selling chance.** *Claim:* after the index closes above 75, a short does no better than at random. *Why:* greed is slow, and momentum keeps buyers in. *Evidence:* ours: both versions answered with too few events (US stocks 20, crypto 42, widened 70: +0.12 ATR excess, interval [-0.29, +0.52]); no verdict. *Status:* **under test, too few events** (K-mass-004).
 
-**K-mass-005 · Only extreme fear pays, not mild fear.** *Claim:* after CNN's index closes between 25 and 40, US stocks do no better over the next 4 weeks than on random days. *Why:* mild fear is the normal state of an ordinary correction; forced sellers appear only at the extreme. If mild fear pays as much as extreme fear (K-mass-003), the edge is just stocks' upward drift. *Evidence:* none yet; this is the control for K-mass-003. *Status:* **under test** (formation fear_index_mild_fear_control, K-mass-005 in under_test.md). Note for the test: today's reading, 32, is exactly this zone.
+**K-mass-005 · Only extreme fear pays, not mild fear.** *Claim:* after CNN's index closes between 25 and 40, US stocks do no better over the next 4 weeks than on random days. *Why:* mild fear is the normal state of an ordinary correction; forced sellers appear only at the extreme. If mild fear pays as much as extreme fear (K-mass-003), the edge is just stocks' upward drift. *Evidence:* ours: 66 events (too few), the long reached its 2-ATR target in 24% of cases against 38% at random closes, excess -0.43 R, interval [-0.76, -0.10]. Mild fear was a worse time to buy than a random day, so the buying edge in K-mass-003 is not the drift of stocks. *Status:* **under test, leaning supported** (formation fear_index_mild_fear_control, archived as needs_more_data; K-mass-005). Today's reading, 32, is in this zone.
+
+**K-mass-006 · A sudden collapse of the mood is forced de-risking and unwinds.** *Claim:* after the index falls 8 points or more in a day, US stocks reach a 2-ATR gain before a 1-ATR loss within 4 weeks more often than at random closes. *Why:* a one-day drop is hedges bought at once and positions cut by rules, not a slow change of view; when the forced part is done the price has no sellers left. It differs from K-mass-003 (a level) in testing the speed. *Evidence:* none yet; 14 October (45 to 27) is the case that suggested it, and the market recovered within two days. *Status:* **under test** (formation fear_index_sharp_drop_rebound, K-mass-006).
 
 **Narrow leadership is fragile (observed, now confirmed once, not yet a law).** On 13-14 October breadth sat in extreme fear while junk-bond demand and momentum were in greed; the first rate shock (a hot CPI) resolved it downward, with the leaders falling hardest (history/2026-10-13, 10-14 and today). One case is an anecdote; the sentiment history needs more such splits before a rule can be written and tested.
 
@@ -67,4 +69,4 @@ What survives all our tests, and why (details: worked.md): **one rule on higher-
 
 What fails, in one sentence each: calendar events and fixes (forced flows too small); chart patterns and levels (no information beyond the price); the first-hour momentum of oil and indices (no direction); gap fills and expiry pins (too few events or negative after costs). Our default for any new idea: assume it is a pattern the crowd remembers, and require the placebo to say otherwise.
 
-**Open for tomorrow:** (1) the greed-side mood tests (K-mass-004) answer within a day or two; (2) the stock mood laws still need more than five years of index history, so the widened tests are the ones to watch; (3) a law about narrow breadth needs weeks of history: history/ now holds 13 and 14 October; (4) today's CPI is the first shock to a narrow, hedged market: see tomorrow's state.
+**Open for tomorrow:** (1) the greed-side mood tests (K-mass-004) still lack events; (2) K-mass-006 answers within a day or two; (3) the mild-fear control (K-mass-005) leans the right way but needs the widened copy to reach 100 events; (4) the narrow-breadth pattern: history/ holds 13-15 October, and the first shock resolved in a contained flush, not a crash.

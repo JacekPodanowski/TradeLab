@@ -140,3 +140,11 @@ comes in only with its test (knowledge/README.md).
 **Tested by:** formation fear_index_mild_fear_control (reads the `sentiment` indicator, point in time)
 **Result (formation fear_index_mild_fear_control, 2026-10-15):** needs_more_data (archived): 66 events < 100 → results/formations/fear_index_mild_fear_control.md
 **Use:** if it pays as much as extreme fear, a fear filter adds nothing over buy-and-hold on stocks; if not, the extreme threshold is the signal.
+
+### K-mass-006 · A one-day collapse of the fear index is followed by a US stock rebound
+**Rule:** After CNN's Fear & Greed Index closes 8 or more points below its reading of the day before, US500 and NAS100 reach +2 daily ATR before -1 ATR within the next 20 trading days more often than after random days. Tests the speed of the mood, K-mass-003 tests its level.
+**Applies to:** US500 and NAS100, daily, the index since 2021 (results/data/sentiment.csv).
+**Source:** forced de-risking in Brunnermeier & Pedersen (2009), Market Liquidity and Funding Liquidity, Review of Financial Studies 22(6); the 14 October 2026 case (45 to 27).
+**Evidence:** paper.
+**Tested by:** formation fear_index_sharp_drop_rebound (reads the `sentiment` indicator, point in time)
+**Use:** an entry trigger for a long-only mood strategy if it holds; the index was flat on the last day (32 to 32), so no signal now.
