@@ -1,0 +1,3 @@
+kind: restart
+service: harvester
+note: "Keeper: harvester topics timing out (free model), restart per KEEPER.md"
