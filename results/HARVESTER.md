@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** running `vix-risk-off-filter-rules-after-costs` since 2026-10-16T00:07:05Z
+**Agent:** running `indicator-sources-formulas-and-licences` since 2026-10-16T00:19:14Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -15,8 +15,8 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `why-intraday-index-edges-vanish-after-costs-b` | failed (2 tries): give it a new id to run it again |
 | `levels-close-confirmed-break-and-flip-evidence` | result in research/inbox/free/levels-close-confirmed-break-and-flip-evidence.md (2026-10-15) · 21 searches of about 10 |
 | `vix-free-daily-history-source` | result in research/inbox/free/vix-free-daily-history-source.md (2026-10-16) · 28 searches of about 6 |
-| `vix-risk-off-filter-rules-after-costs` | running |
-| `indicator-sources-formulas-and-licences` | queued |
+| `vix-risk-off-filter-rules-after-costs` | result in research/inbox/free/vix-risk-off-filter-rules-after-costs.md (2026-10-16) · 20 searches of about 10 |
+| `indicator-sources-formulas-and-licences` | running |
 | `indicator-libraries-open-source-catalogue` | queued |
 | `market-data-apis-for-indicators-and-vix` | queued |
 | `explore-20261015-0230` | result in research/inbox/free/explore-20261015-0230.md (2026-10-15) · 14 searches of about 15 |
