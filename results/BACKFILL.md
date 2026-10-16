@@ -1,5 +1,5 @@
-# BACKFILL  2026-10-16 11:43 UTC
-cells 1588: done 1586, empty 2
+# BACKFILL  2026-10-16 12:05 UTC
+cells 1628: done 1609, empty 18, running 1
 engine: ready
 read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge shows only when the interval stays above 0; ! = data warning (below); 5Y/10Y run first where 3Y is promising or 1Y or 3Y is positive, the other tracks last in the Lab's free time (held = waiting for 3Y, or for its symbol's history to finish downloading); stale = done under an older cost model, running again under costs v3; score = the version's swing score, its total R ÷ (sd of its daily R × √days) over all its tracks: the climb and the switch compare versions by it (CLAUDE.md task F, docs/EVOLUTION.md §4.2)
 
@@ -72,6 +72,7 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | keltner_breakout@v5 | +45.1R 632tr (+0.07R/tr ±0.13) score +0.71 | +252.1R 1919tr (+0.13R/tr ±0.08) score +2.15 | +272.9R 3093tr (+0.09R/tr ±0.06) score +1.87 | +372.5R 5674tr (+0.07R/tr ±0.05) score +1.92 ! |
 | keltner_breakout@v6 | +24.8R 373tr (+0.07R/tr ±0.13) score +0.67 | +166.0R 1180tr (+0.14R/tr ±0.08) score +2.43 | +176.7R 1860tr (+0.10R/tr ±0.06) score +2.11 | +251.0R 3454tr (+0.07R/tr ±0.05) score +2.20 ! |
 | keltner_breakout@v7 | +29.7R 734tr (+0.04R/tr ±0.10) score +0.51 | +139.5R 2246tr (+0.06R/tr ±0.06) score +1.44 | +146.8R 3667tr (+0.04R/tr ±0.04) score +1.24 | +103.5R 6812tr (+0.02R/tr ±0.03) score +0.63 ! |
+| keltner_breakout@v8 | +24.8R 373tr (+0.07R/tr ±0.13) score +0.67 | +166.0R 1180tr (+0.14R/tr ±0.08) score +2.43 | 3/10 running | 0/10 empty |
 | keltner_d1_trend@v1 | +11.0R 46tr (+0.24R/tr ±0.47) score +0.83 n<100 | +38.6R 131tr (+0.29R/tr ±0.25) score +1.91 | +55.5R 197tr (+0.28R/tr ±0.20) score +2.26 | +43.4R 377tr (+0.12R/tr ±0.13) score +1.42 ! |
 | keltner_d1_trend@v2 | +26.4R 60tr (+0.44R/tr ±0.62) score +1.16 n<100 | +56.9R 184tr (+0.31R/tr ±0.26) score +1.82 | +79.8R 280tr (+0.29R/tr ±0.20) score +2.22 | +65.5R 539tr (+0.12R/tr ±0.13) score +1.48 ! |
 | keltner_d1_trend@v3 | +12.3R 41tr (+0.30R/tr ±0.52) score +0.96 n<100 | +39.2R 115tr (+0.34R/tr ±0.27) score +2.02 | 7/8 empty | 7/8 empty ! |

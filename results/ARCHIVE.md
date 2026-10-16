@@ -3,8 +3,7 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- formation **sge_am_auction_unwind**: rejected (its inverse too); 2,579 events; excess -0.06 R
-- formation **sge_pm_auction_unwind**: rejected (its inverse too); 2,580 events; excess -0.04 R
+- nothing
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-16 · **xauusd_asia_drift** · 3Y +0.044R/tr on 771 works now, but 10Y -105.8R (-0.04R/tr) on 2576: a new regime, or luck?; 7 days with the Inventor, no new version
@@ -148,6 +147,8 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - formation: 2026-10-16 · **fib_control_0700_retracement_bounce** · rejected; 15,012 events; excess -0.02 R; as a trade -0.15R after costs on 19,583
 - formation: 2026-10-16 · **fib_0618_retracement_bounce** (+ its inverse) · rejected (its inverse too); 16,949 events; excess -0.03 R
 - formation: 2026-10-16 · **fear_index_sharp_drop_rebound** · superseded by fear_index_sharp_drop_rebound_wide (the same claim on more data: needs_more_data); 64 events; excess -0.27 R
+- formation: 2026-10-16 · **crypto_weekend_monday_continuation_wide** · rejected; 8,027 events; excess +0.01 R; as a trade -0.18R after costs on 7,943
+- formation: 2026-10-16 · **crypto_weekend_monday_continuation** · superseded by crypto_weekend_monday_continuation_wide (the same claim on more data: rejected); 569 events; excess +0.09 R; as a trade -0.07R after costs on 574
 - formation: 2026-10-15 · **sixty_min_range_reversal** · rejected; 80,759 events; excess +0.01 R; as a trade -0.34R after costs on 103,814
 - formation: 2026-10-15 · **silver_lags_gold_daily_break_wide** · rejected; 2,474 events; excess -0.01 R; as a trade -0.15R after costs on 4,618
 - formation: 2026-10-15 · **silver_lags_gold_daily_break** · superseded by silver_lags_gold_daily_break_wide (the same claim on more data: rejected); 91 events; excess +0.15 R
@@ -595,6 +596,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - **apex_180d_breakout**: 10Y done with 31 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-12)
 - **btc_asian_sweep_reclaim**: 3Y +0.047R/tr on 422 works now, but 10Y -107.6R (-0.11R/tr) on 997: a new regime, or luck? (with the Inventor since 2026-10-10)
 - **concretum_donchian_trend**: 10Y done with 41 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-13)
+- **crypto_weekend_monday_continuation_f**: 3Y +0.070R/tr on 175 works now, but 10Y -37.3R (-0.06R/tr) on 574: a new regime, or luck? (with the Inventor since 2026-10-16)
 - **ftse_rebalance_auction_short**: 10Y done with 40 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-16)
 - **fx_carry_calm**: 10Y +0.009R/tr on 225 (not above +0.02), but 10Y +2.0R (+0.01R/tr) on 225: an edge that faded? (with the Inventor since 2026-10-16)
 - **gaussian_macd_rsi**: 3Y +0.052R/tr on 123 works now, but 10Y -3.9R (-0.01R/tr) on 455: a new regime, or luck? (with the Inventor since 2026-10-13)
