@@ -3,7 +3,7 @@
 Written by the research worker after each evolver step (T-43), from data/evolver/ (docs/EVOLUTION.md). The chains themselves, round by round: results/EVOLUTIONS.md.
 
 - **waits:** no
-- **climbing:** nothing
+- **climbing:** C-0300 keltner_breakout@v8, stage variants, e0, round 1, since 2026-10-16T12:07, 108 backtests (2 from backfill cells), 137 queued
 
 ## Last search per family
 
@@ -122,7 +122,6 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 
 ## Last 30 events
 
-- 2026-10-15T06:55 SEARCH gold_day_session_trend variant=gold_day_session_trend@v1 search=C-0285: climb (3Y +32.2R on 182, 5Y +4.5R on 379): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
 - 2026-10-15T06:56 REFUSED gold_day_session_trend variant=gold_day_session_trend@v1 search=C-0285: no evolution: no step better on train, at full and half steps
 - 2026-10-15T06:56 SEARCH keltner_first_pullback variant=keltner_first_pullback@v1 search=C-0286: climb (3Y +8.4R on 415, 5Y +2.7R on 675): train 2016-04-01..2023-04-01, check ..2026-04-01, 8 tracks
 - 2026-10-15T07:00 REFUSED keltner_first_pullback variant=keltner_first_pullback@v1 search=C-0286: no evolution: no step better on train, at full and half steps
@@ -152,3 +151,4 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 - 2026-10-16T07:30 REFUSED fx_carry_calm variant=fx_carry_calm@v1 search=C-0298: too few trades to check (each evolution under 100 on check)
 - 2026-10-16T11:44 SEARCH crypto_weekend_monday_continuation_f variant=crypto_weekend_monday_continuation_f@v1 search=C-0299: climb (3Y +12.3R on 175, 5Y +21.7R on 314): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
 - 2026-10-16T11:52 REFUSED crypto_weekend_monday_continuation_f variant=crypto_weekend_monday_continuation_f@v1 search=C-0299: no evolution: no step better on train, at full and half steps
+- 2026-10-16T12:07 SEARCH keltner_breakout variant=keltner_breakout@v8 search=C-0300: climb (3Y +194.9R on 1004, 5Y +229.8R on 1577): train 2016-04-01..2023-04-01, check ..2026-04-01, 9 tracks
