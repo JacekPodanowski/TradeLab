@@ -38,20 +38,6 @@ The Manager (TradeLab's AI) writes ideas here for making TradeLab better: automa
 
 **Your decision:** PROPOSED
 
-### I-024 · 2026-10-12 · BIG · APPROVED (parts 1–5; part 5 → T-144)
-
-**Problem:** the climb and the switch accept a change only when it wins on both total R and R a trade, so a quality filter (fewer, better trades) and a widening (more trades, slightly thinner) are both blocked, and the switch has no margin for luck (supertrend v5/v6, gold Donchian v2: 2026-10-11).
-
-**Proposal:** the design [docs/superpowers/specs/2026-10-12-swing-score-design.md](docs/superpowers/specs/2026-10-12-swing-score-design.md): (1) a swing score (total R ÷ the swing of daily R: profit at equal swing); (2) the climb and the switch judged by it, with a luck margin and a cost guard; (3) each family sized to an equal swing on the demo (0.25–3× the $100, monthly, `control/sizing.yaml`); (4) the climb may add symbol groups and timeframes, not only drop them; (5) later: the evolver invents filters, exits and entries from the engine's vocabulary, the noise test inventing too.
-
-**Benefit:** the Lab looks for the cleanest version on the most markets, and the sizing turns cleanliness into money; switches stop happening on noise.
-
-**Effort:** L (parts 1–4), part 5 M then L · **Risk:** medium (sizing touches the Trader; no shadow step, owner 2026-10-12) · **Touches:** evolver/, research/candidates.py, execution/risk.py, node/bundle.py, control/evidence.yaml
-
-**Po ludzku (PL):** **Co jest nie tak:** dziś nowa wersja strategii wygrywa tylko, gdy ma i większy zysk łączny, i większy zysk na transakcję, więc dobre filtry (mniej, ale lepszych transakcji) i rozszerzenia na nowe rynki przepadają, a zamiana wersji może nastąpić przez czysty przypadek. **Co proponuję:** jedna miara „zysk przy równym ryzyku wahań”, do niej dopasowana wielkość pozycji każdej strategii (czystsza strategia dostaje więcej, maks. 3×), ewolucja może dodawać rynki, a później sama wymyślać filtry i wyjścia. **Co grozi, jeśli nic nie zrobimy:** ewolucja dalej odrzuca dobre zmiany, a strategie handlują na zbyt małej liczbie rynków. **Co może pójść źle przy zmianie:** większa swoboda wyszukiwania to większe ryzyko dopasowania do szumu; chroni test na losowych cenach (tryb „cień” pominięty na polecenie właściciela, 2026-10-12). **Co zyskujemy:** więcej zysku z tego samego ryzyka i więcej transakcji z tych samych pomysłów.
-
-**Your decision:** parts 1–4 APPROVED (owner, 2026-10-12: option B, "choose the best for research and the best for results"); part 5 APPROVED (owner, 2026-10-13: "do it as an approved task") → T-144
-
 ## Big developments: the Developer's projects, up to three (owner chooses one)
 
 The Developer keeps up to three really big ideas here, at most one new one a run and never forced: whole new subsystems for the app (DEVELOPER.md, Mode B). **Your decision:** mark the one you want `CHOSEN` (or `REJECTED`); the Developer then splits it into parts in PLAN.md → Directions and builds it part by part.
@@ -107,6 +93,7 @@ Not proposals yet: moved from TODO.md on 2026-09-30. When one becomes worth buil
 2026-10-04 · I-001 · BIG · REJECTED · separate news-calendar service (you: "later, after Phase 3")
 -->
 
+2026-10-12 · I-024 · BIG · APPROVED (owner, 2026-10-12; part 5 2026-10-13) → parts 1–4 DONE (T-119 to T-122, T-126 2026-10-16: the swing score, the climb and switch by it, equal-swing sizing on the demo in `mode: auto`, the climb adds groups and timeframes); part 5 → T-144 (part 1 the invented filters DONE, part 2 exits and entries in TODO.md Later) · the climb, the switch and the sizing judged by profit at equal swing · docs/superpowers/specs/2026-10-12-swing-score-design.md
 2026-10-12 · I-023 · BIG · APPROVED (owner, 2026-10-12) → DONE (T-128) · a one-sided version (long or short only) counts as proven only if it also beats the timing placebo (p ≤ 0.05) on 5Y and 10Y; two-sided versions keep today's rule; the gold breakouts became "candidates: the drift" (knowledge/README.md, INVENTOR.md)
 2026-10-10 · I-022 · BIG · APPROVED (owner, 2026-10-10) → DONE: phase 1 (T-87), 2 the PC helper (T-88), 3 the PC's panel (T-89), 4 ops files (T-90); switched on by the owner (TODO.md → For you) · TradeLab 24/7 on a VPS shared with a web-hosting project (3 of 4 cores at most, giving way to it; RAM and disk caps in .env; the Trader and the WebHarvester VPS only, the Trader's failover manual only); the PC Lab becomes a helper that leases the VPS coordinator's tasks over Tailscale (back-off while the owner uses the PC, a Full power button, time estimates per machine); one panel on the PC reading the VPS, the VPS page replaced by the separate VPS Manager app (owner, 2026-10-10); managed only from the cloud (control/ops/, no local agent) · docs/VPS.md
 2026-10-09 · I-019 · BIG · APPROVED → DONE (T-79, 2026-10-10: `job: metalabel`) · a second, shallow model learns which of a strategy's trades to skip (meta-labelling; purged CPCV folds; a filter job first)

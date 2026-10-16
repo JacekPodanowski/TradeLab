@@ -90,3 +90,29 @@ def test_auto_mode_follows_the_risk_books_demo_verdict(tmp_path):
     risk_csv(tmp_path, "")
     doc = S.update(tmp_path, date(2026, 12, 5))
     assert doc["enabled"] is False and "equal R" in doc["why"]
+
+
+def test_auto_mode_steps_the_scaled_weight_not_the_raw_one(tmp_path):
+    make(tmp_path, [("a@v1", 200, 1.0), ("b@v1", 300, 3.0)])
+    (tmp_path / "results" / "data" / "risk.csv").write_text(
+        "book,kind,a,b,value,note\ndemo,verdict,equal_swing,,,why\n", encoding="utf-8")
+    first = S.update(tmp_path, date(2026, 11, 1))
+    assert first["weights"] == {"a": 1.5, "b": 0.5}
+    nxt = S.update(tmp_path, date(2026, 12, 1))                        # same figures next month: unchanged
+    assert nxt["weights"] == {"a": 1.5, "b": 0.5}                      # (raw b 0.667 vs 0.5 must not be stepped)
+
+
+def test_a_new_version_or_first_10y_figure_redoes_the_file_mid_month(tmp_path):
+    make(tmp_path, [("a@v1", 200, 1.0)])
+    (tmp_path / "results" / "data" / "risk.csv").write_text(
+        "book,kind,a,b,value,note\ndemo,verdict,equal_swing,,,why\n", encoding="utf-8")
+    assert S.update(tmp_path, date(2026, 11, 1))["weights"] == {"a": 1.0, "b": 1.0}
+    assert S.update(tmp_path, date(2026, 11, 2)) is None
+    make(tmp_path, [("a@v1", 200, 1.0), ("b@v1", 300, 3.0)])           # b's 10Y row lands mid-month
+    doc = S.update(tmp_path, date(2026, 11, 3))
+    assert doc["weights"] == {"a": 1.5, "b": 0.5} and doc["from"]["b"]["version"] == "v1"
+    (tmp_path / "strategies" / "b" / "v2.tsf.yaml").write_text("x: 1\n", encoding="utf-8")
+    make(tmp_path, [("a@v1", 200, 1.0), ("b@v1", 300, 3.0), ("b@v2", 300, 1.0)])
+    (tmp_path / "strategies" / "b" / "v2.tsf.yaml").write_text("x: 1\n", encoding="utf-8")
+    doc = S.update(tmp_path, date(2026, 11, 4))                        # b's trading version moves to v2
+    assert doc["from"]["b"]["version"] == "v2" and doc["weights"] == {"a": 1.0, "b": 1.0}
