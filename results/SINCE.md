@@ -2,7 +2,7 @@
 
 What the Lab produced since the Manager's and the Inventor's last run, then the decisions left for each. Read this first, open a report only for a line that needs it (MANAGER.md 0, INVENTOR.md 0). Written by lab-sync; numbers are the analyzer's.
 
-Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only (at the measured speed).
+Research queue: empty: the cores are free.
 
 ## Manager: since its last run (2026-10-16 11:16, 1a2b126)
 - backfill: 4 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
@@ -13,7 +13,7 @@ Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only 
 - formation verdicts: 2 new or moved → results/formations/INDEX.md:
   - crypto_weekend_monday_continuation: needs_more_data (inconclusive: excess +0.09 R, q 0.324; as a trade -0.06R after costs on 574)
   - crypto_weekend_monday_continuation_wide: rejected (no edge: excess +0.01 R, 90% CI top +0.04 < 0.1; as a trade -0.18R after costs on 7943)
-- job answers: 9 new → results/jobs/<name>.md: auto-placebo-keltner_breakout-v8, auto-placebo-keltner_d1_trend-v3, auto-placebo-supertrend_ema200_trend-v12 …
+- job answers: 12 new → results/jobs/<name>.md: auto-placebo-keltner_breakout-v8, auto-placebo-keltner_d1_trend-v3, auto-placebo-supertrend_ema200_trend-v12 …
 - evolver: 2 search(es) → results/EVOLVER.md: 2 kept, 0 refused, 0 error(s)
   - crypto_weekend_monday_continuation_f: nothing (no evolution: no step better on train, at full and half steps)
   - keltner_breakout: nothing (no evolution: no step better on train, at full and half steps)
@@ -40,7 +40,7 @@ Decisions left for the Manager:
 - formation verdicts: 2 new or moved → results/formations/INDEX.md:
   - crypto_weekend_monday_continuation: needs_more_data (inconclusive: excess +0.09 R, q 0.324; as a trade -0.06R after costs on 574)
   - crypto_weekend_monday_continuation_wide: rejected (no edge: excess +0.01 R, 90% CI top +0.04 < 0.1; as a trade -0.18R after costs on 7943)
-- job answers: 9 new → results/jobs/<name>.md: auto-placebo-keltner_breakout-v8, auto-placebo-keltner_d1_trend-v3, auto-placebo-supertrend_ema200_trend-v12 …
+- job answers: 12 new → results/jobs/<name>.md: auto-placebo-keltner_breakout-v8, auto-placebo-keltner_d1_trend-v3, auto-placebo-supertrend_ema200_trend-v12 …
 - evolver: 2 search(es) → results/EVOLVER.md: 2 kept, 0 refused, 0 error(s)
   - crypto_weekend_monday_continuation_f: nothing (no evolution: no step better on train, at full and half steps)
   - keltner_breakout: nothing (no evolution: no step better on train, at full and half steps)

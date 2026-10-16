@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** running `explore-20261016-1215` since 2026-10-16T12:16:24Z
+**Agent:** running `news-20261016` since 2026-10-16T13:16:29Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -18,7 +18,7 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `explore-20261016-0541` | failed (2 tries): give it a new id to run it again |
 | `explore-20261016-0742` | failed (2 tries): give it a new id to run it again |
 | `explore-20261016-0943` | failed (2 tries): give it a new id to run it again |
-| `explore-20261016-1215` | running |
+| `explore-20261016-1215` | queued (retry 1) |
 
 ## Imports
 
