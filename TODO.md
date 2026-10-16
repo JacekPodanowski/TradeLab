@@ -41,6 +41,9 @@
 Everything runs (2026-10-11): the VPS runs the Lab, the Trader, the harvester and the lab-api (no panel); the PC runs the panel (reading the VPS through the lab-api) and the helper (lending its cores); the ops cron is on; `.env` carries `LAB_TOKEN` and the link settings, `.env.vps` the VPS's `LAB_LINK_HOST`. Left for you:
 - When YES joins (~2026-11-10): set `.env.vps` back to `LAB_CORES=3` and `LAB_RAM_MB` 2304-3072 (the tray pushes it on save).
 
+### Let the Lab list IC Markets' symbols (T-154)
+The VIX-name check could not run (T-154 is stopped): no tool reads the broker's full symbol list without the Trader's token or a second login. Proposed: a small ops kind that the Trader's own process answers with the list (it touches the ops allowlist and the Trader's API, so it is yours). Say yes and a Sonnet slot builds it, or say skip and the VIX question is dropped until a source is decided (T-153).
+
 ### Haiku 1
 
 `You are Haiku 1: do every task assigned to you in TODO.md, following CLAUDE.md.`
@@ -49,10 +52,8 @@ Everything runs (2026-10-11): the VPS runs the Lab, the Trader, the harvester an
 
 Read the results on `main` (`git pull`): the VPS Lab publishes them every 15 minutes. What you can't see there, ask for an ops file (`control/ops/<id>.yaml`, docs/VPS.md → Checks from the cloud) or check on the VPS (`ssh vps1`, repo in /opt/tradelab/TradeLab, read only: `docker compose ps`, `docker compose logs --tail 50 <service>`).
 
-#### Check the PC's containers are only the panel and the helper (T-165)
-Haiku. **PC only.** Small. Moved out of T-97 (Manager 2026-10-16, which checked the Keeper's runs from main: its last run left a Last runs line, no research file changed; the VPS lists 8 containers running, none restarting). On the PC, `docker compose ps` lists autoheal, dashboard and helper only (no lab-sync, so nothing on the PC can commit). Passing: exactly those three; History says so, or what else runs. **Files:** TODO.md. **Docs:** none.
-
-#### Check whether the broker lists a VIX-like index (T-154)
+#### Check whether the broker lists a VIX-like index (T-154) · STOPPED
+Stopped: nothing on the PC or in an ops file can list IC Markets' symbols yet. The PC's `.env` has no cTrader keys (the Trader holds the one login, on the VPS), so `tradelab broker symbols icmarkets` cannot connect; the Trader's `GET /symbols` answers 401 without its token (no agent reads that), and a second cTrader login from the Trader's container risks logging the Trader out (the spread logger's rule). What's left: an ops kind that the Trader's own process answers with the symbol list, then the VIX-name search (For you).
 Haiku. **PC only.** Small. Our broker map (config/brokers/icmarkets.yaml) has no VIX symbol, and the owner wants the broker first before any outside source (T-153). List every symbol IC Markets' cTrader offers (`tradelab broker symbols icmarkets`, or the Trader's `GET /symbols`) and search the names for a volatility index (VIX, VOL, VIXX, a volatility CFD). Passing: History says either the exact name of a VIX-like symbol with its history start (from `tradelab broker check` or the symbol's details), or "none listed" with the count of symbols searched. Do not add a symbol to control/symbols.yaml (owner only): if one exists, write it in IDEAS.md as PROPOSED. **Files:** TODO.md, IDEAS.md (only if one exists). **Docs:** none.
 
 ### Sonnet 1
@@ -114,6 +115,9 @@ Haiku. Small. **Blocked by:** 2026-10-17 23:00 UTC (one nightly analyzer run and
 
 #### Check the luck bootstrap holds the sweeps (T-164)
 Haiku. Small. **Blocked by:** 2026-10-17 (the Lab's next daily luck run after the Developer's push of 2026-10-16) for part 1; a sweep or filter job on 5Y or 10Y answered after 2026-10-16 (results/jobs/<id>.md dated after it) for part 2. (1) results/data/luck.csv on `main`: every row's `at` ends `luck v3` and the header has the `sweeps` column; results/COMPARE.md → Against luck still lists every trading version. (2) once such a job is answered: luck.csv's `sweeps` > 0 on that period, and `tradelab ops ask logs service=research lines=300 --wait` shows no `luck` or `daily` error. Passing: both; a fail → a task in a free Opus slot naming the line. **Files:** TODO.md. **Docs:** none.
+
+#### Check the PC's containers are only the panel and the helper (T-165)
+Haiku. **PC only.** Small. **Blocked by:** Docker Desktop running on the PC (2026-10-16: it was off, its engine not reachable, so `docker compose ps` could not connect; the owner starts it when the panel is wanted). Moved out of T-97 (Manager 2026-10-16). On the PC, `docker compose ps` lists autoheal, dashboard and helper only (no lab-sync, so nothing on the PC can commit). Passing: exactly those three; History says so, or what else runs. **Files:** TODO.md. **Docs:** none.
 
 ### The Execution Lab: pay less for the same signals (IDEAS.md D-03, owner-chosen 2026-10-15)
 
