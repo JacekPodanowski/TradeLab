@@ -10,10 +10,9 @@ Research queue: empty: the cores are free.
   - pgo_breakout_f@v1 (new): 3Y +0.04R/tr ±0.14 on 275 · 5Y +0.11R/tr ±0.11 on 459 · 10Y +0.10R/tr ±0.08 on 831
   - keltner_d1_trend@v2 (new): 3Y +0.31R/tr ±0.26 on 184 · 5Y +0.29R/tr ±0.20 on 280 · 10Y +0.12R/tr ±0.13 on 539
   - … 8 more
-- formation verdicts: 4 new or moved → results/formations/INDEX.md:
-  - index_expiry_morning_reversion: needs_more_data (inconclusive: excess +0.15 R, q 0.313; as a trade -0.12R after costs on 234)
+- formation verdicts: 2 new or moved → results/formations/INDEX.md:
+  - fear_index_sharp_drop_rebound: needs_more_data (64 events < 100)
   - pgo_breakout: needs_more_data (edge +0.14 R (q 0.029), +0.00R/trade, CI spans 0)
-  - … 2 more
 - job answers: 22 new → results/jobs/<name>.md: auto-placebo-golden_master-v10, auto-placebo-index_orb-v2, auto-placebo-keltner_d1_trend-v2 …
 - evolver: 7 search(es) → results/EVOLVER.md: 7 kept, 0 refused, 0 error(s)
   - golden_master: nothing (no evolution holds on check: at least the base's score there, on a total above 0)
@@ -39,10 +38,9 @@ Decisions left for the Manager:
   - pgo_breakout_f@v1 (new): 3Y +0.04R/tr ±0.14 on 275 · 5Y +0.11R/tr ±0.11 on 459 · 10Y +0.10R/tr ±0.08 on 831
   - keltner_d1_trend@v2 (new): 3Y +0.31R/tr ±0.26 on 184 · 5Y +0.29R/tr ±0.20 on 280 · 10Y +0.12R/tr ±0.13 on 539
   - … 8 more
-- formation verdicts: 4 new or moved → results/formations/INDEX.md:
-  - index_expiry_morning_reversion: needs_more_data (inconclusive: excess +0.15 R, q 0.313; as a trade -0.12R after costs on 234)
+- formation verdicts: 2 new or moved → results/formations/INDEX.md:
+  - fear_index_sharp_drop_rebound: needs_more_data (64 events < 100)
   - pgo_breakout: needs_more_data (edge +0.14 R (q 0.029), +0.00R/trade, CI spans 0)
-  - … 2 more
 - job answers: 20 new → results/jobs/<name>.md: auto-placebo-golden_master-v10, auto-placebo-keltner_d1_trend-v2, auto-placebo-tokyo_fix_gotobi-v4 …
 - evolver: 7 search(es) → results/EVOLVER.md: 7 kept, 0 refused, 0 error(s)
   - golden_master: nothing (no evolution holds on check: at least the base's score there, on a total above 0)

@@ -1,0 +1,28 @@
+# Written by the Formationer (formations/widen.py): fear_index_sharp_drop_rebound on more symbols and timeframes,
+# because its own test was inconclusive on the full 10 years. Tested like any formation.
+formation: '1'
+id: fear_index_sharp_drop_rebound_wide
+name: A sudden fall of the CNN Fear & Greed Index (8+ points in a day) is followed by a US stock rebound (widened)
+kind: timing
+source: {type: widened, ref: fear_index_sharp_drop_rebound, summary: 'fear_index_sharp_drop_rebound on more data:
+    + AUDUSD, BTCUSD, ETHUSD, EURJPY, EURUSD, GBPJPY, GBPUSD, GER40, JP225, NZDUSD, SOLUSD, UK100, USDCAD, USDCHF,
+    USDJPY, XAGUSD, XAUUSD, XMRUSD, XNGUSD, XRPUSD, XTIUSD (its own test was inconclusive on the full 10 years:
+    64 events < 100). Written by the Formationer 2026-10-16, tested like any formation.'}
+description: 'At the trading day''s close (the H4 bar closing 17:00 New York) the latest final reading of CNN''s
+  Fear & Greed Index is at least 8 points below the reading before it. Claim: a long on US500 or NAS100 reaches
+  2 daily ATR before a 1-ATR stop within 4 weeks (20 trading days) more often than at random closes.
+
+  '
+market:
+  symbols: [US500, NAS100, AUDUSD, BTCUSD, ETHUSD, EURJPY, EURUSD, GBPJPY, GBPUSD, GER40, JP225, NZDUSD, SOLUSD,
+    UK100, USDCAD, USDCHF, USDJPY, XAGUSD, XAUUSD, XMRUSD, XNGUSD, XRPUSD, XTIUSD]
+  timeframes: [H4]
+  context_timeframes: [D1]
+session: {timezone: America/New_York}
+indicators:
+  atr: {fn: atr, length: 14, tf: D1}
+  fear: {fn: sentiment, field: fear_greed}
+  fear_before: {fn: sentiment, field: fear_greed, lag: 2}
+detect: {long: 'time_is("17:00") and fear - fear_before <= -8'}
+claim: {horizon: 28d, direction: with, move_atr: 2.0}
+status: untested
