@@ -316,6 +316,8 @@ adds a line whenever a test fails (knowledge/README.md). The full files are in `
 - **Mild fear (CNN index 25 to 40) does not mark a buying chance in US stocks (widened)** · formation fear_index_mild_fear_control_wide → archived: rejected; 594 events; excess -0.09 R; as a trade +0.00R after costs on 1,657 (2026-10-15)
 - **Equity indices fade a break of the daily Keltner band** · formation index_daily_band_break_fade → archived: rejected; 612 events; excess -0.08 R; as a trade -0.09R after costs on 1,426 (2026-10-15)
 - **Silver catches up after gold breaks its daily band alone (widened)** · formation silver_lags_gold_daily_break_wide → archived: rejected; 2,474 events; excess -0.01 R; as a trade -0.15R after costs on 4,618 (2026-10-15)
+- **The first touch of a swing's 61.8% retracement in a trend bounces** · formation fib_0618_retracement_bounce → archived: rejected (its inverse too); 16,949 events; excess -0.03 R (2026-10-16)
+- **Control: the first touch of a swing's 70% retracement in a trend bounces** · formation fib_control_0700_retracement_bounce → archived: rejected; 15,012 events; excess -0.02 R; as a trade -0.15R after costs on 19,583 (2026-10-16)
 ## Strategies
 - **donchian_trend** · strategy → 3Y -0.05R/tr ±0.04 on 4683 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02) (archived 2026-10-03)
 - **ema_pullback** · strategy → 3Y -0.10R/tr ±0.02 on 9612 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02) (archived 2026-10-03)

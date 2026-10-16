@@ -50,4 +50,26 @@ claim:
   horizon_bars: 20
   direction: with
   move_atr: 1.5
-status: untested
+status: rejected
+results:
+  tested: '2026-10-16'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 15012
+  excess_r: -0.024
+  ci: [-0.042, -0.006]
+  p: 0.02586
+  q: 0.224
+  hit: 0.386
+  baseline_hit: 0.395
+  backtest:
+    trades: 19583
+    e_r: -0.154
+    ci: [-0.169, -0.139]
+    pf: 0.77
+    total_r: -3022.4
+    cost_atr: 0.116
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.02 R, 90% CI top -0.01 < 0.1; as a trade -0.15R after costs on 19583'
+  report: results/formations/fib_control_0700_retracement_bounce.md

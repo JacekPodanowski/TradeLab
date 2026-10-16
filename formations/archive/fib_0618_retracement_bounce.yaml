@@ -50,4 +50,18 @@ claim:
   horizon_bars: 20
   direction: with
   move_atr: 1.5
-status: untested
+status: rejected
+results:
+  tested: '2026-10-16'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 16949
+  excess_r: -0.031
+  ci: [-0.048, -0.015]
+  p: 0.00216
+  q: 0.0451
+  hit: 0.383
+  baseline_hit: 0.395
+  why: 'moves the other way: excess -0.03 R (q 0.045); the inverse fib_0618_retracement_bounce_inverse: rejected'
+  report: results/formations/fib_0618_retracement_bounce.md
+  inverse: {id: fib_0618_retracement_bounce_inverse, status: rejected, file: formations/fib_0618_retracement_bounce_inverse.yaml}

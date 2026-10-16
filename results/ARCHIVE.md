@@ -3,7 +3,8 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- nothing
+- formation **fib_0618_retracement_bounce**: rejected (its inverse too); 16,949 events; excess -0.03 R
+- formation **fib_control_0700_retracement_bounce**: rejected; 15,012 events; excess -0.02 R; as a trade -0.15R after costs on 19,583
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-16 · **xauusd_asia_drift** · 3Y +0.044R/tr on 771 works now, but 10Y -105.8R (-0.04R/tr) on 2576: a new regime, or luck?; 7 days with the Inventor, no new version
@@ -128,6 +129,8 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-10-03 · **intraday_momentum** · 3Y -0.08R/tr ±0.04 on 1599 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02)
 - strategy: 2026-10-03 · **ema_pullback** · 3Y -0.10R/tr ±0.02 on 9612 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02)
 - strategy: 2026-10-03 · **donchian_trend** · 3Y -0.05R/tr ±0.04 on 4683 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02)
+- formation: 2026-10-16 · **fib_control_0700_retracement_bounce** · rejected; 15,012 events; excess -0.02 R; as a trade -0.15R after costs on 19,583
+- formation: 2026-10-16 · **fib_0618_retracement_bounce** (+ its inverse) · rejected (its inverse too); 16,949 events; excess -0.03 R
 - formation: 2026-10-15 · **sixty_min_range_reversal** · rejected; 80,759 events; excess +0.01 R; as a trade -0.34R after costs on 103,814
 - formation: 2026-10-15 · **silver_lags_gold_daily_break_wide** · rejected; 2,474 events; excess -0.01 R; as a trade -0.15R after costs on 4,618
 - formation: 2026-10-15 · **silver_lags_gold_daily_break** · superseded by silver_lags_gold_daily_break_wide (the same claim on more data: rejected); 91 events; excess +0.15 R

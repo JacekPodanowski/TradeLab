@@ -73,6 +73,9 @@ families:
   golden_cross_h1_gold: {enabled: false}   # harvested explore-20261015-0325#2 2026-10-15
   usdjpy_spx_selloff_rebound: {enabled: false}   # harvested explore-20261015-0344#1 2026-10-15
   tsmom_sign_12m_monthly: {enabled: false}   # harvested slow-trend-monthly-rebalance-after-costs#2 2026-10-15
+  aroon_cross: {enabled: false}   # harvested indicator-sources-formulas-and-licences#1 2026-10-16
+  williams_r_trend_pullback: {enabled: false}   # harvested indicator-sources-formulas-and-licences#2 2026-10-16
+  pgo_breakout_f: {enabled: false}   # from formation pgo_breakout 2026-10-16
 #  london_breakout: {enabled: true, pin: [v3], prune: [v2, v5], note: "v3 best E after costs"}
 #  rsi2_reversion:  {enabled: false, note: "E CI < 0 in all 4 variants"}
 

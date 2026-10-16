@@ -1,0 +1,97 @@
+# Harvested from indicator-sources-formulas-and-licences#1 by the free research agents (2026-10-16); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: aroon_cross
+  version: 1
+  name: Aroon Up/Down crossover
+  author: webharvester
+  created: '2026-10-16'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD, NAS100, EURUSD, USDJPY, BTCUSD, XTIUSD. Chande''s Aroon: Up = 100*(n - bars since
+    n-bar high)/n, Down = 100*(n - bars since n-bar low)/n. Long when Up crosses above Down, short when Down crosses above
+    Up; exit when the two lines recross (the source''s own swing rule). No target; 2-ATR protective stop. Default n=25 (Chande);
+    TA-Lib ships n=14. Source: Tushar S. Chande, Aroon (1995); formula and licence from TA-Lib (BSD-3), https://ta-lib.org/functions/aroon.html
+
+    '
+  tags:
+  - trend
+  - aroon
+  - crossover
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: indicator-sources-formulas-and-licences#1
+market:
+  symbols:
+  - XAUUSD
+  - NAS100
+  - EURUSD
+  - USDJPY
+  - BTCUSD
+  - XTIUSD
+  timeframes:
+  - H1
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 120h
+params:
+  n: 25
+  sl_atr: 2.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+filters: []
+open:
+  long:
+    trigger: cross_above((($n - bars_since(high == highest(high, $n))) * 100.0) / $n, (($n - bars_since(low == lowest(low,
+      $n))) * 100.0) / $n)
+    order:
+      type: market
+  short:
+    trigger: cross_above((($n - bars_since(low == lowest(low, $n))) * 100.0) / $n, (($n - bars_since(high == highest(high,
+      $n))) * 100.0) / $n)
+    order:
+      type: market
+  max_per_day: 4
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  time_exit_bars: 120
+  exit_when:
+    long: bars_since(high == highest(high, $n)) > bars_since(low == lowest(low, $n))
+    short: bars_since(high == highest(high, $n)) < bars_since(low == lowest(low, $n))
+evolution:
+  tune:
+    n:
+      role: entry
+      choices:
+      - 14
+      - 20
+      - 25
+      - 30
+    sl_atr:
+      role: stop
+      min: 1.0
+      max: 3.0
+      step: 0.5
+  constraints: []
+risk:
+  size: default

@@ -1,0 +1,48 @@
+# Written by the Formationer: the inverse of fib_0618_retracement_bounce (its event study moved against its claim).
+# Rewritten whenever fib_0618_retracement_bounce is tested; change fib_0618_retracement_bounce, not this file.
+formation: '1'
+id: fib_0618_retracement_bounce_inverse
+name: The first touch of a swing's 61.8% retracement in a trend bounces (inverse)
+kind: continuation
+source: {type: inverted, ref: fib_0618_retracement_bounce, summary: 'The opposite of fib_0618_retracement_bounce:
+    its event study moved against its claim (2026-10-16). Written and tested by the Formationer together with it,
+    never on its own.'}
+description: 'The control is fib_control_0700_retracement_bounce: the same trade at 70%, a depth with no Fibonacci
+  number. The Fibonacci claim holds only if 61.8% beats both the random bars and that control.'
+market:
+  symbols: [XAUUSD, NAS100, US500, GER40, EURUSD, GBPUSD, USDJPY, BTCUSD]
+  timeframes: [H1, H4]
+session:
+  timezone: UTC
+  windows:
+  - ['00:00', '23:59']
+params: {depth: 0.618}
+indicators:
+  atr: {fn: atr, length: 14}
+  st: {fn: structure, swing: 5}
+detect: {long: 'st.dir == 1 and st.last_high > st.last_low and close > st.last_low and close <= st.last_high - $depth
+    * (st.last_high - st.last_low) and close[1] > st.last_high[1] - $depth * (st.last_high[1] - st.last_low[1])',
+  short: 'st.dir == -1 and st.last_high > st.last_low and close < st.last_high and close >= st.last_low + $depth
+    * (st.last_high - st.last_low) and close[1] < st.last_low[1] + $depth * (st.last_high[1] - st.last_low[1])'}
+claim: {horizon_bars: 20, direction: against, move_atr: 1.5}
+status: rejected
+results:
+  tested: '2026-10-16'
+  study_v: 4
+  inverted_from: fib_0618_retracement_bounce
+  period: 2016-04 .. 2026-04
+  events: 16949
+  excess_r: 0.031
+  ci: [0.014, 0.048]
+  p: 0.00266
+  q: 0.0451
+  backtest:
+    trades: 24948
+    e_r: -0.105
+    ci: [-0.119, -0.091]
+    pf: 0.84
+    total_r: -2617.2
+    cost_atr: 0.119
+    bracket: not needed
+  why: 'edge +0.03 R (q 0.045) doesn''t pay: -0.10R after costs'
+  report: results/formations/fib_0618_retracement_bounce_inverse.md

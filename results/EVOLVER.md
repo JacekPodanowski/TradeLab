@@ -1,9 +1,9 @@
-# EVOLVER · 2026-10-15
+# EVOLVER · 2026-10-16
 
 Written by the research worker after each evolver step (T-43), from data/evolver/ (docs/EVOLUTION.md). The chains themselves, round by round: results/EVOLUTIONS.md.
 
 - **waits:** no
-- **climbing:** nothing
+- **climbing:** C-0291 golden_master@v10, stage variants, e0, round 1, since 2026-10-16T00:36, 13 backtests (0 from backfill cells), 38 queued
 
 ## Last search per family
 
@@ -116,7 +116,6 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 
 ## Last 30 events
 
-- 2026-10-15T06:19 SEARCH nas100_macd_session variant=nas100_macd_session@v1 search=C-0276: climb (3Y +17.9R on 361, 5Y +46.3R on 599): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
 - 2026-10-15T06:21 REFUSED nas100_macd_session variant=nas100_macd_session@v1 search=C-0276: too few trades to check (each evolution under 100 on check)
 - 2026-10-15T06:21 SEARCH nas100_midday_long variant=nas100_midday_long@v1 search=C-0277: climb (3Y +51.7R on 1541, 5Y +45.8R on 2574): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
 - 2026-10-15T06:24 REFUSED nas100_midday_long variant=nas100_midday_long@v1 search=C-0277: no evolution holds on check: at least the base's score there, on a total above 0
@@ -146,3 +145,4 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 - 2026-10-15T11:07 REFUSED tsmom_sign_12m_monthly variant=tsmom_sign_12m_monthly@v1 search=C-0289: no evolution: no step better on train, at full and half steps
 - 2026-10-15T14:07 SEARCH pension_rebalance_month_end variant=pension_rebalance_month_end@v1 search=C-0290: climb (10Y +0.3R on 425): train 2016-04-01..2023-04-01, check ..2026-04-01, 5 tracks
 - 2026-10-15T14:11 REFUSED pension_rebalance_month_end variant=pension_rebalance_month_end@v1 search=C-0290: too few trades to check (each evolution under 100 on check)
+- 2026-10-16T00:36 SEARCH golden_master variant=golden_master@v10 search=C-0291: climb (10Y +55.4R on 311): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks

@@ -1,0 +1,106 @@
+# Harvested from indicator-sources-formulas-and-licences#2 by the free research agents (2026-10-16); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: williams_r_trend_pullback
+  version: 1
+  name: Williams %R midline pullback in a 200-EMA uptrend
+  author: webharvester
+  created: '2026-10-16'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD, EURUSD, BTCUSD. Williams %R = 100*(close - highest(high,n)) / (highest(high,n)
+    - lowest(low,n)); it runs 0 (top of the n-bar range) to -100 (bottom). Rule: while price is above its 200-period EMA,
+    buy when %R crosses back up through -50 (trend pullback), and stand aside below the EMA. Exit on a close back under the
+    EMA or the protective stop. Source: arxum.com "Williams %R: The Oversold Bounce Is a Trap" (8y, net of fees; OOS profit
+    factors: gold 2.26, EUR/USD 1.58, BTC 1.39). Formula/licence: TA-Lib WILLR (BSD-3), https://ta-lib.org/functions/willr.html
+
+    '
+  tags:
+  - trend
+  - pullback
+  - oscillator
+  - williams
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: indicator-sources-formulas-and-licences#2
+market:
+  symbols:
+  - XAUUSD
+  - EURUSD
+  - BTCUSD
+  timeframes:
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 120h
+params:
+  n: 14
+  ema_len: 200
+  mid: -50.0
+  sl_atr: 2.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  ema:
+    fn: ema
+    length: $ema_len
+filters:
+- name: uptrend
+  when: close > ema
+open:
+  long:
+    trigger: close > ema and cross_above(((close - highest(high, $n)) / (highest(high, $n) - lowest(low, $n))) * 100.0, $mid)
+    order:
+      type: market
+  max_per_day: 2
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  time_exit_bars: 120
+  exit_when:
+    long: close < ema
+evolution:
+  tune:
+    n:
+      role: entry
+      choices:
+      - 7
+      - 10
+      - 14
+      - 21
+    ema_len:
+      role: filter
+      choices:
+      - 100
+      - 150
+      - 200
+    mid:
+      role: entry
+      min: -60.0
+      max: -40.0
+      step: 5.0
+    sl_atr:
+      role: stop
+      min: 1.0
+      max: 3.0
+      step: 0.5
+  constraints: []
+risk:
+  size: default

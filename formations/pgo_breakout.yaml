@@ -1,0 +1,72 @@
+# Harvested from indicator-libraries-open-source-catalogue#5 by the free research agents (2026-10-16); imported untested (T-64).
+formation: '1'
+id: pgo_breakout
+name: Pretty Good Oscillator breakout
+kind: breakout
+source:
+  type: practitioner
+  ref: Mark Johnson, Pretty Good Oscillator (via pandas-ta-classic pgo)
+  link: https://library.tradingtechnologies.com/trade/chrt-ti-pretty-good-oscillator.html
+  summary: 'Johnson''s rule: long when PGO is above +3.0, short when below -3.0, as a longer-term breakout system. PGO = (close
+    - SMA(close, length)) / EMA(ATR(high, low, close, length), length), default length 14.
+
+    '
+  harvest: indicator-libraries-open-source-catalogue#5
+description: 'The close is more than trigger x ATR away from its own SMA. A large positive PGO marks an upward breakout, a
+  large negative PGO a downward one.
+
+  '
+market:
+  symbols:
+  - XAUUSD
+  - NAS100
+  - EURUSD
+  - USDJPY
+  - BTCUSD
+  timeframes:
+  - H4
+session:
+  timezone: UTC
+  windows:
+  - - 00:00
+    - '23:59'
+params:
+  length: 14
+  up_level: 3.0
+  dn_level: -3.0
+indicators:
+  sma:
+    fn: sma
+    length: $length
+  atr:
+    fn: atr
+    length: $length
+detect:
+  long: cross_above((close - sma) / atr, $up_level)
+  short: cross_below((close - sma) / atr, $dn_level)
+claim:
+  horizon_bars: 50
+  direction: with
+  move_atr: 1.0
+status: needs_more_data
+results:
+  tested: '2026-10-16'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 598
+  excess_r: 0.136
+  ci: [0.066, 0.205]
+  p: 0.00138
+  q: 0.0288
+  hit: 0.565
+  baseline_hit: 0.5
+  backtest:
+    trades: 1002
+    e_r: 0.003
+    ci: [-0.05, 0.056]
+    pf: 1.01
+    total_r: 3.0
+    cost_atr: 0.069
+    bracket: not needed
+  why: edge +0.14 R (q 0.029), +0.00R/trade, CI spans 0
+  report: results/formations/pgo_breakout.md
