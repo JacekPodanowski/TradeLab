@@ -1,0 +1,80 @@
+# Every family under the new engine (Manager, Sonnet 5.5, 2026-10-16, T-132)
+
+Source: results/data/backtests.csv (`ALL` rows, the swing `score`), control/portfolio.yaml. Best = the version with the highest score on the most periods among versions with ≥ 100 trades on 10Y and all of 3Y/5Y/10Y; ties by the 10Y score. A reading of the numbers, not a switch: the Lab's `switch_better` decides.
+
+Families reviewed: 74. Differing from today's pin: 3 (index_orb, supertrend_ema200_trend, tokyo_fix_gotobi), below.
+
+- apex_180d_breakout: no version with ≥100 trades on 10Y and all three periods; enabled=False, pin=[]
+- bb_rsi_mean_reversion_h4: best v2 score 3Y/5Y/10Y 1.07/0.97/0.48, R/trade +0.055/+0.038/+0.013, trades 373/633/1319; enabled=False, pin=None (no pin)
+- btc_asian_sweep_reclaim: best v1 score 3Y/5Y/10Y 0.89/-0.49/-2.65, R/trade +0.048/-0.023/-0.108, trades 422/608/997; enabled=False, pin=None
+- chandelier_exit_trend: best v1 score 3Y/5Y/10Y 1.45/1.87/1.12, R/trade +0.230/+0.239/+0.103, trades 60/97/170; enabled=False, pin=None
+- concretum_donchian_trend: no version with ≥100 trades on 10Y and all three periods; enabled=False, pin=[]
+- crypto_donchian_trend: best v1 score 3Y/5Y/10Y 1.52/2.00/2.14, R/trade +0.743/+0.741/+0.619, trades 45/69/119; enabled=False, pin=None (no pin)
+- crypto_ma_momentum_d1: best v1 score 3Y/5Y/10Y 1.00/0.66/1.07, R/trade +0.280/+0.124/+0.638, trades 59/95/138; enabled=False, pin=None
+- crypto_weekend_monday_continuation_f: best v1 score 3Y/5Y/10Y 0.83/1.07/-1.39, R/trade +0.070/+0.069/-0.065, trades 175/314/574; enabled=False, pin=None
+- disc_nas100_h1_252699_up06_f: best v1 score 3Y/5Y/10Y 1.35/1.61/0.36, R/trade +0.073/+0.069/+0.011, trades 251/408/840; enabled=False, pin=None
+- envelope_reversion_index: best v1 score 3Y/5Y/10Y 1.38/0.80/0.76, R/trade +0.089/+0.045/+0.032, trades 136/193/342; enabled=False, pin=None
+- ftse_rebalance_auction_short: no version with ≥100 trades on 10Y and all three periods; enabled=False, pin=[]
+- fx_carry_calm: best v1 score 3Y/5Y/10Y 0.31/-0.36/0.17, R/trade +0.020/-0.022/+0.009, trades 84/96/225; enabled=False, pin=None
+- gaussian_macd_rsi: best v1 score 3Y/5Y/10Y 0.60/-0.30/-0.19, R/trade +0.052/-0.020/-0.009, trades 123/222/455; enabled=False, pin=None
+- ger40_four_ema_long: best v2 score 3Y/5Y/10Y 2.77/2.33/1.71, R/trade +0.026/+0.016/+0.008, trades 1042/1734/2910; enabled=False, pin=None (no pin)
+- ger40_h1_dual_ma_long_trend: best v6 score 3Y/5Y/10Y 3.57/3.03/3.01, R/trade +0.312/+0.192/+0.126, trades 283/477/950; enabled=True, pin=v6
+- ger40_late_lunch_long: best v1 score 3Y/5Y/10Y 0.89/1.32/1.08, R/trade +0.054/+0.059/+0.036, trades 243/425/808; enabled=False, pin=None
+- ger40_ma_stack_rsi_engulf_long: best v1 score 3Y/5Y/10Y 1.39/1.54/-0.09, R/trade +0.099/+0.088/-0.004, trades 182/285/537; enabled=False, pin=None
+- gold_day_session_trend: best v1 score 3Y/5Y/10Y 2.77/0.27/-1.13, R/trade +0.177/+0.012/-0.032, trades 182/379/870; enabled=False, pin=None
+- gold_friday_calendar_long: best v1 score 3Y/5Y/10Y 1.42/1.34/1.88, R/trade +0.085/+0.061/+0.058, trades 151/254/507; enabled=False, pin=None
+- gold_friday_reversal: best v1 score 3Y/5Y/10Y 0.47/0.35/1.11, R/trade +0.048/+0.026/+0.055, trades 153/255/510; enabled=False, pin=None
+- gold_h4_donchian_2r: best v1 score 3Y/5Y/10Y 3.42/1.76/1.34, R/trade +0.263/+0.113/+0.066, trades 154/226/405; enabled=False, pin=None
+- gold_pullback_window: best v1 score 3Y/5Y/10Y 1.22/-0.88/-4.30, R/trade +0.070/-0.038/-0.126, trades 1379/2335/4725; enabled=False, pin=None
+- gold_turn_of_month: best v1 score 3Y/5Y/10Y 1.34/1.59/1.65, R/trade +0.232/+0.200/+0.142, trades 45/75/150; enabled=False, pin=None
+- golden_cross_h1_gold: best v1 score 3Y/5Y/10Y 1.44/1.75/0.51, R/trade +0.168/+0.163/+0.034, trades 56/88/178; enabled=False, pin=None
+- golden_master: best v10 score 3Y/5Y/10Y 2.54/2.50/1.68, R/trade +0.429/+0.362/+0.178, trades 141/183/311; enabled=False, pin=None (no pin)
+- h_turnaround_tuesday: best v1 score 3Y/5Y/10Y 0.89/1.92/1.81, R/trade +0.066/+0.103/+0.066, trades 85/171/350; enabled=False, pin=None
+- ichimoku_chikou_kijun_di: best v1 score 3Y/5Y/10Y 0.23/-0.66/-0.59, R/trade +0.043/-0.089/-0.060, trades 157/278/546; enabled=False, pin=None
+- ichimoku_dax_kumo: best v1 score 3Y/5Y/10Y 0.36/0.02/-0.67, R/trade +0.039/+0.001/-0.037, trades 124/234/470; enabled=False, pin=None
+- ichimoku_gold_breakout: best v1 score 3Y/5Y/10Y 2.03/0.97/0.92, R/trade +0.154/+0.057/+0.039, trades 347/547/1050; enabled=False, pin=None
+- ichimoku_silver_h1: best v1 score 3Y/5Y/10Y 2.03/1.88/1.72, R/trade +0.372/+0.266/+0.173, trades 48/77/141; enabled=False, pin=None
+- ichimoku_tk_cloud: best v1 score 3Y/5Y/10Y 1.53/0.68/-0.42, R/trade +0.160/+0.055/-0.022, trades 1451/2165/4506; enabled=False, pin=None (no pin)
+- index_event_day_ftse_uk100: no version with ≥100 trades on 10Y and all three periods; enabled=False, pin=[]
+- index_orb: best v4 score 3Y/5Y/10Y 1.21/2.04/2.82, R/trade +0.112/+0.150/+0.153, trades 508/860/1676; enabled=True, pin=v2 DIFFERS from pin v2
+- index_sma200_timing: best v1 score 3Y/5Y/10Y 1.86/1.67/1.34, R/trade +0.446/+0.176/+0.084, trades 29/72/156; enabled=False, pin=None
+- index_tiny_gap_fade: best v1 score 3Y/5Y/10Y 1.06/1.26/-0.80, R/trade +0.316/+0.286/-0.111, trades 189/336/599; enabled=False, pin=None
+- index_tom_quarter_end: best v1 score 3Y/5Y/10Y -0.69/-0.41/0.71, R/trade -0.156/-0.071/+0.094, trades 45/78/144; enabled=False, pin=None
+- index_trend_hold: best v1 score 3Y/5Y/10Y 1.13/0.17/-1.58, R/trade +0.043/+0.004/-0.027, trades 362/625/1215; enabled=False, pin=None
+- keltner_breakout: best v6 score 3Y/5Y/10Y 2.43/2.11/2.20, R/trade +0.141/+0.095/+0.073, trades 1180/1860/3454; enabled=True, pin=v6
+- keltner_d1_trend: best v2 score 3Y/5Y/10Y 1.82/2.22/1.48, R/trade +0.309/+0.285/+0.122, trades 184/280/539; enabled=False, pin=None (no pin)
+- keltner_first_pullback: best v1 score 3Y/5Y/10Y 0.26/0.07/-1.50, R/trade +0.020/+0.004/-0.064, trades 415/675/1281; enabled=False, pin=None
+- liquidity_sweep_mtf_xauusd: no version with ≥100 trades on 10Y and all three periods; enabled=False, pin=[]
+- lw_vol_breakout_f: best v1 score 3Y/5Y/10Y 0.40/-0.63/-0.06, R/trade +0.025/-0.030/-0.002, trades 732/1210/2350; enabled=False, pin=None
+- m15_exhaustion_reversal: no version with ≥100 trades on 10Y and all three periods; enabled=False, pin=[]
+- nas100_macd_session: best v1 score 3Y/5Y/10Y 0.92/1.87/-1.01, R/trade +0.050/+0.077/-0.029, trades 361/599/1180; enabled=False, pin=None
+- nas100_macd_us_session: best v1 score 3Y/5Y/10Y 0.77/1.57/-1.28, R/trade +0.036/+0.058/-0.034, trades 371/613/1207; enabled=False, pin=None
+- pension_rebalance_month_end: best v1 score 3Y/5Y/10Y -0.54/-1.28/0.02, R/trade -0.037/-0.070/+0.001, trades 130/219/425; enabled=False, pin=None
+- pgo_breakout_f: best v1 score 3Y/5Y/10Y 0.51/1.63/1.93, R/trade +0.043/+0.110/+0.097, trades 275/459/831; enabled=False, pin=None
+- rsi2_index_cfd_dip: best v1 score 3Y/5Y/10Y 1.38/1.06/0.54, R/trade +0.130/+0.091/+0.038, trades 89/117/212; enabled=False, pin=None
+- rsi_trend_pullback: best v1 score 3Y/5Y/10Y 0.64/0.37/-0.99, R/trade +0.042/+0.019/-0.034, trades 1517/2386/4713; enabled=False, pin=None (no pin)
+- stoch_daily_breakout_xauusd_h1: best v1 score 3Y/5Y/10Y 1.80/1.33/0.55, R/trade +0.090/+0.053/+0.015, trades 229/344/659; enabled=False, pin=None
+- supertrend_ema200_trend: best v10 score 3Y/5Y/10Y 3.39/3.20/3.01, R/trade +0.256/+0.184/+0.137, trades 579/915/1635; enabled=True, pin=v9 DIFFERS from pin v9
+- three_down_close_50sma: best v1 score 3Y/5Y/10Y 1.69/1.55/0.43, R/trade +0.261/+0.239/+0.043, trades 41/70/136; enabled=False, pin=None
+- tokyo_fix_gotobi: best v5 score 3Y/5Y/10Y 3.63/4.60/3.79, R/trade +0.130/+0.116/+0.059, trades 492/813/1629; enabled=True, pin=v1 DIFFERS from pin v1
+- tsmom_12m: best v3 score 3Y/5Y/10Y 1.10/1.29/-0.32, R/trade +0.091/+0.085/-0.014, trades 242/407/760; enabled=False, pin=None (no pin)
+- tsmom_sign_12m_monthly: best v1 score 3Y/5Y/10Y 1.08/0.69/-0.91, R/trade +0.057/+0.030/-0.025, trades 206/321/686; enabled=False, pin=None
+- turtle_fixed_bracket: best v2 score 3Y/5Y/10Y 1.14/0.37/-0.15, R/trade +0.152/+0.033/-0.010, trades 266/459/925; enabled=False, pin=None (no pin)
+- usd_month_end_hedge_flow: best v1 score 3Y/5Y/10Y 1.61/0.04/0.62, R/trade +0.147/+0.003/+0.032, trades 140/232/452; enabled=False, pin=None
+- usdjpy_spx_selloff_rebound: best v1 score 3Y/5Y/10Y 1.27/0.87/1.36, R/trade +0.124/+0.062/+0.072, trades 179/311/593; enabled=False, pin=None
+- volatility_regime_momentum: best v1 score 3Y/5Y/10Y 1.78/1.71/0.30, R/trade +0.054/+0.043/+0.006, trades 267/375/689; enabled=False, pin=None
+- vortex_approx_15m: no version with ≥100 trades on 10Y and all three periods; enabled=False, pin=[]
+- vwap_trend_pullback: best v1 score 3Y/5Y/10Y 1.64/2.21/1.03, R/trade +0.170/+0.194/+0.072, trades 518/785/1282; enabled=False, pin=None
+- w52wh_long: best v1 score 3Y/5Y/10Y 1.02/1.50/1.43, R/trade +0.102/+0.131/+0.083, trades 85/105/227; enabled=False, pin=None
+- williams_r_trend_pullback: best v1 score 3Y/5Y/10Y 0.95/0.45/0.26, R/trade +0.078/+0.029/+0.012, trades 363/528/962; enabled=False, pin=None
+- xagusd_h1_ema_cross: no version with ≥100 trades on 10Y and all three periods; enabled=False, pin=[]
+- xauusd_cme_reopen_drift: best v1 score 3Y/5Y/10Y 1.49/-1.27/-4.60, R/trade +0.020/-0.012/-0.034, trades 609/1020/2046; enabled=False, pin=None
+- xauusd_d1_regime_pullback: best v1 score 3Y/5Y/10Y 2.03/1.88/0.68, R/trade +0.046/+0.041/+0.007, trades 185/242/526; enabled=False, pin=None
+- xauusd_friday_long: no version with ≥100 trades on 10Y and all three periods; enabled=False, pin=[]
+- xauusd_h1_trend_follow_or: best v1 score 3Y/5Y/10Y 0.79/-0.06/-2.27, R/trade +0.028/-0.002/-0.047, trades 735/1164/2242; enabled=False, pin=None
+- xauusd_h4_breakout_ema: best v2 score 3Y/5Y/10Y 2.76/2.73/1.91, R/trade +0.381/+0.328/+0.170, trades 114/142/241; enabled=False, pin=None (no pin)
+- xauusd_h4_donchian: best v5 score 3Y/5Y/10Y 3.68/2.58/2.05, R/trade +0.503/+0.271/+0.151, trades 105/160/301; enabled=False, pin=None (no pin)
+- xauusd_vwap_ema_regime: best v1 score 3Y/5Y/10Y 0.66/-1.32/-1.87, R/trade +0.065/-0.093/-0.093, trades 1219/2118/4237; enabled=False, pin=None
+- xrp_d1_adx_directional: no version with ≥100 trades on 10Y and all three periods; enabled=False, pin=[]
+- xrp_d1_bb_breakout: no version with ≥100 trades on 10Y and all three periods; enabled=False, pin=[]
+- xtiusd_monday_short: no version with ≥100 trades on 10Y and all three periods; enabled=False, pin=[]

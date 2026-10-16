@@ -36,7 +36,7 @@ families:
   ichimoku_silver_h1: {enabled: false}   # harvested xagusd-silver-h4-d1-trend-rules#1 2026-10-12
   apex_180d_breakout: {enabled: false}   # harvested sol-eth-h4-d1-rules-with-fees#1 2026-10-12
   h_turnaround_tuesday: {enabled: false}   # harvested explore-20261012-1215#1 2026-10-12
-  keltner_breakout: {enabled: false}   # harvested explore-20261012-1233#1 2026-10-12
+  keltner_breakout: {enabled: true, pin: [v6], prune: [v1, v2, v3, v4, v5, v7, v8]}   # harvested explore-20261012-1233#1 2026-10-12; on the demo (Manager, 2026-10-16: v6 swing score 3Y/5Y/10Y 2.43/2.11/2.20 vs v3 2.14/1.82/1.72; 10Y +0.073R/tr [+0.019,+0.127] on 3454, 5Y +0.095, 3Y +0.141; placebo p 0.001/0.001, timing p 0.001, 3x stress 5Y +106R, 10Y +57R; v8 = v6 to the cent, pruned)
   lw_vol_breakout_f: {enabled: false}   # from formation lw_vol_breakout 2026-10-12
   ichimoku_gold_breakout: {enabled: false}   # harvested ichimoku-and-cloud-rules-gold-indices-with-costs#2 2026-10-13
   ichimoku_dax_kumo: {enabled: false}   # harvested ichimoku-and-cloud-rules-gold-indices-with-costs#3 2026-10-13
