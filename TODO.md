@@ -64,7 +64,8 @@ Haiku. **PC only.** Small. Our broker map (config/brokers/icmarkets.yaml) has no
 **Suggested model:** Sonnet: well-specified work on existing code and data.
 
 
-### Opus 1
+### Opus 1 · WORKING
+Status: Cut the Lab's memory peaks (T-162): reading the analyzer and the scheduler.
 
 `You are Opus 1: do every task assigned to you in TODO.md, following CLAUDE.md.`
 
