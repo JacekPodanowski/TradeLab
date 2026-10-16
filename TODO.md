@@ -51,8 +51,6 @@ Read the results on `main` (`git pull`): the VPS Lab publishes them every 15 min
 
 #### Check the PC's containers are only the panel and the helper (T-165)
 Haiku. **PC only.** Small. Moved out of T-97 (Manager 2026-10-16, which checked the Keeper's runs from main: its last run left a Last runs line, no research file changed; the VPS lists 8 containers running, none restarting). On the PC, `docker compose ps` lists autoheal, dashboard and helper only (no lab-sync, so nothing on the PC can commit). Passing: exactly those three; History says so, or what else runs. **Files:** TODO.md. **Docs:** none.
-#### Check the measured costs report and the NAS100 slippage job (T-166)
-Haiku. Small. Built by the Developer (T-157, 2026-10-16). (1) After the next nightly analyzer run (22:15 UTC): results/COSTS.md and results/data/costs_measured.csv on `main`, dated after 2026-10-16 22:00 UTC; COSTS.md lists NAS100 with a `market entry` row. (2) Once results/jobs/index-orb-v2-measured-slippage.md is answered: copy its 3Y/5Y/10Y R a trade for index_orb@v2 (and keltner_breakout@v3's NAS100 tracks) into History. Passing: both; COSTS.md missing or the analyzer's log (`tradelab ops ask logs service=analyzer lines=200 --wait`) shows a `costs` error → a task in a free Opus slot naming the line. A COSTS.md proposal is the Manager's to review, not yours. **Files:** TODO.md. **Docs:** none.
 
 #### Check whether the broker lists a VIX-like index (T-154)
 Haiku. **PC only.** Small. Our broker map (config/brokers/icmarkets.yaml) has no VIX symbol, and the owner wants the broker first before any outside source (T-153). List every symbol IC Markets' cTrader offers (`tradelab broker symbols icmarkets`, or the Trader's `GET /symbols`) and search the names for a volatility index (VIX, VOL, VIXX, a volatility CFD). Passing: History says either the exact name of a VIX-like symbol with its history start (from `tradelab broker check` or the symbol's details), or "none listed" with the count of symbols searched. Do not add a symbol to control/symbols.yaml (owner only): if one exists, write it in IDEAS.md as PROPOSED. **Files:** TODO.md, IDEAS.md (only if one exists). **Docs:** none.
@@ -62,6 +60,9 @@ Haiku. **PC only.** Small. Our broker map (config/brokers/icmarkets.yaml) has no
 `You are Sonnet 1: do every task assigned to you in TODO.md, following CLAUDE.md.`
 
 **Suggested model:** Sonnet: well-specified work on existing code and data.
+
+#### Make keltner v8 without the oil H1 track, the first market drop (T-152)
+Sonnet. Small. The owner's OK on the Inventor's idea: `validate` accepts a version that drops a track its parent proves bad (strategy/drop.py, `market.avoid` with `lineage.changes`; tests/unit/test_drop.py). Its blocker is met (2026-10-16): results/data/backtests.csv holds keltner_breakout@v6's XTIUSD H1 rows on 3Y (176 trades), 5Y (283) and 10Y (487). Write `strategies/keltner_breakout/v8.tsf.yaml` = v6 with `market.avoid: [XTIUSD@H1]` and one `lineage.changes` entry (`{path: market.avoid, from: [], to: [XTIUSD@H1]}`), `tradelab validate` clean (E_DROP_EVIDENCE must not appear), and its line in strategies/keltner_breakout/CHANGELOG.md. Keltner's H4 oil track is not dropped: v3's 10Y interval reaches above 0 there. Passing: validate clean and the commit pushed. The Lab's backfill rows for v8 (10Y, 5Y, 3Y in results/data/backtests.csv) are a check after time: write them as a Haiku task in Later with **Blocked by:** the Lab's backfill of v8. The switch stays the swing-score rule (research/candidates.py); a version that wins by it goes into worked.md's Improvements. **Files:** strategies/keltner_breakout/v8.tsf.yaml, CHANGELOG.md, TODO.md. **Docs:** docs/STRATEGY_FORMAT.md §3.2 (one line).
 
 
 ### Opus 1 · WORKING
@@ -103,6 +104,9 @@ Opus. Small. Found by the Keeper (T-133, 2026-10-15). The six filed formations i
 
 ### Checks after time
 
+#### Check the measured costs report and the NAS100 slippage job (T-166)
+Haiku. Small. Built by the Developer (T-157, 2026-10-16). **Blocked by:** results/COSTS.md on `main`, dated after the nightly analyzer run of 2026-10-16 22:00 UTC (not there yet at 2026-10-16 11:50 UTC). (1) results/COSTS.md and results/data/costs_measured.csv on `main`; COSTS.md lists NAS100 with a `market entry` row. (2) results/jobs/index-orb-v2-measured-slippage.md is answered: copy its 3Y/5Y/10Y R a trade for index_orb@v2 (and keltner_breakout@v3's NAS100 tracks) into History. Passing: both; COSTS.md missing or the analyzer's log (`tradelab ops ask logs service=analyzer lines=200 --wait`) shows a `costs` error → a task in a free Opus slot naming the line. A COSTS.md proposal is the Manager's to review, not yours. **Files:** TODO.md. **Docs:** none.
+
 #### Check the Lab's memory peaks after a day (T-167)
 Haiku. Small. **Blocked by:** 2026-10-17 23:00 UTC (one nightly analyzer run and a day of research on T-162's code and the new `.env.vps` caps: LAB_RAM_MB 4608, RAM_DB_MB 128). (1) `tradelab ops ask compose_ps --wait`: no new restart of analyzer, research or db since the deploy (the restarts count did not grow; T-162's deploy itself may add one). (2) `tradelab ops ask stats --wait`: each container under its cap with room (research < 92% of 4608, db < 128, analyzer < 1536). (3) `tradelab ops ask logs service=research lines=500 --wait`: count "stopped by the memory guard" lines (a few are fine; many on one task kind → a task in a free Opus slot). (4) the analyzer's own peak: `tradelab ops ask logs service=analyzer lines=200 --wait` or data/analyzer/run.json `peak_mb` through the panel; if it is under 500 MB, set `RAM_ANALYZER_MB=768` in `.env.vps` (agents may edit it, CLAUDE.md) and say so. Passing: (1)-(3) clean. **PC only.** for step (4)'s `.env.vps` edit. **Files:** TODO.md, .env.vps. **Docs:** none.
 
@@ -127,11 +131,6 @@ Haiku (the Keeper), then **PC only.** for the compose step. Small. **Blocked by:
 
 #### Answer IC Markets or Pepperstone EU from 14 days of spreads (T-138)
 Haiku (the Keeper). Small. **Blocked by:** T-137 plus 14 days (`days` ≥ 13 for both brokers on every symbol in results/brokers/SPREADS.md). Read SPREADS.md (never your own arithmetic on the samples): per symbol which broker's `good` median is lower, the rollover (`all` against `good`, the 17 and 18 rows of results/brokers/spreads.csv) and the swaps; the symbols our strategies trade (control/portfolio.yaml's enabled families) first. Write the answer in TODO.md → For you ("Keep IC Markets, or move to Pepperstone EU?"): a table-free list, and every `×costs` above 1.2 named (config/costs.yaml changes only if the owner says so). Then ask the owner to stop the `spreads` service. Passing: the answer written. **Files:** TODO.md.
-
-### Market drop: keltner without its losing oil track (owner, 2026-10-15)
-
-#### Make keltner v8 without the oil H1 track, the first market drop (T-152)
-Sonnet. Small. The owner's OK on the Inventor's idea: `validate` accepts a version that drops a track its parent proves bad (strategy/drop.py, `market.avoid` with `lineage.changes`; tests/unit/test_drop.py). **Blocked by:** results/data/backtests.csv holding keltner_breakout@v6's rows for XTIUSD H1 on 3Y, 5Y and 10Y with ≥ 100 trades (the analyzer's nightly run, T-151's check). Then write `strategies/keltner_breakout/v8.tsf.yaml` = v6 with `market.avoid: [XTIUSD@H1]` and one `lineage.changes` entry (`{path: market.avoid, from: [], to: [XTIUSD@H1]}`), `tradelab validate` clean (E_DROP_EVIDENCE must not appear), and its line in strategies/keltner_breakout/CHANGELOG.md. Keltner's H4 oil track is not dropped: v3's 10Y interval reaches above 0 there. Passing: validate clean; the Lab backfills v8 and its 10Y, 5Y and 3Y rows appear in results/data/backtests.csv. The switch stays the swing-score rule (research/candidates.py); a version that wins by it goes into worked.md's Improvements. **Files:** strategies/keltner_breakout/v8.tsf.yaml, CHANGELOG.md, TODO.md. **Docs:** docs/STRATEGY_FORMAT.md §3.2 (one line).
 
 ### Indicators and the VIX signal (owner, 2026-10-15)
 
