@@ -23,4 +23,26 @@ detect:
   long:  "weekday_in(mon) and time_is(\"00:00\") and close - close[12] > $min_move_atr * atr"
   short: "weekday_in(mon) and time_is(\"00:00\") and close[12] - close > $min_move_atr * atr"
 claim: {horizon: "1d", direction: with, move_atr: 1.0}
-status: untested
+status: needs_more_data
+results:
+  tested: '2026-10-16'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 569
+  excess_r: 0.092
+  ci: [0.012, 0.172]
+  p: 0.05836
+  q: 0.3243
+  hit: 0.497
+  baseline_hit: 0.423
+  backtest:
+    trades: 574
+    e_r: -0.065
+    ci: [-0.142, 0.012]
+    pf: 0.86
+    total_r: -37.3
+    cost_atr: 0.166
+    bracket: not needed
+    screen: true
+  why: 'inconclusive: excess +0.09 R, q 0.324; as a trade -0.06R after costs on 574'
+  report: results/formations/crypto_weekend_monday_continuation.md

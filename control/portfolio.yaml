@@ -78,6 +78,7 @@ families:
   xauusd_cme_reopen_drift: {enabled: false}   # harvested explore-20261016-0147#1 2026-10-16
   ftse_rebalance_auction_short: {enabled: false}   # harvested explore-20261016-0211#1 2026-10-16
   index_tiny_gap_fade: {enabled: false}   # harvested explore-20261016-0321#1 2026-10-16
+  crypto_weekend_monday_continuation_f: {enabled: false}   # from formation crypto_weekend_monday_continuation 2026-10-16
 #  london_breakout: {enabled: true, pin: [v3], prune: [v2, v5], note: "v3 best E after costs"}
 #  rsi2_reversion:  {enabled: false, note: "E CI < 0 in all 4 variants"}
 

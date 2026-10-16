@@ -1,0 +1,55 @@
+# Written by the Formationer: the inverse of sge_am_auction_unwind (its event study moved against its claim).
+# Rewritten whenever sge_am_auction_unwind is tested; change sge_am_auction_unwind, not this file.
+formation: '1'
+id: sge_am_auction_unwind_inverse
+name: Gold gives back the Shanghai morning benchmark auction's buying (inverse)
+kind: flow
+source: {type: inverted, ref: sge_am_auction_unwind, summary: 'The opposite of sge_am_auction_unwind: its event
+    study moved against its claim (2026-10-16). Written and tested by the Formationer together with it, never on
+    its own.'}
+description: 'On XAUUSD M5, sell at the 10:15 Beijing bar (the morning auction''s start); the claim is a fall over
+  the next 30 minutes, measured against random bars.
+
+  '
+market:
+  symbols: [XAUUSD]
+  timeframes: [M5]
+session:
+  timezone: Asia/Shanghai
+  days: [mon, tue, wed, thu, fri]
+  windows:
+  - ['10:15', '10:15']
+params: {}
+indicators:
+  atr: {fn: atr, length: 14}
+detect: {short: 'time_is("10:15")'}
+claim: {horizon: 30m, direction: against, move_atr: 0.5}
+status: rejected
+results:
+  tested: '2026-10-16'
+  study_v: 4
+  inverted_from: sge_am_auction_unwind
+  period: 2016-04 .. 2026-04
+  events: 2579
+  excess_r: 0.057
+  ci: [0.035, 0.078]
+  p: 2.0e-05
+  q: 0.0016
+  backtest:
+    trades: 2578
+    e_r: -0.217
+    ci: [-0.237, -0.198]
+    pf: 0.36
+    total_r: -559.8
+    cost_atr: 0.334
+    bracket:
+      stop_atr: 1.67
+      cost_atr: 0.334
+      trades: 2578
+      e_r: -0.129
+      ci: [-0.143, -0.115]
+      pf: 0.39
+      total_r: -332.5
+      status: rejected
+  why: 'edge +0.06 R (q 0.002) doesn''t pay: -0.22R after costs; with a 1.67-ATR stop -0.13R'
+  report: results/formations/sge_am_auction_unwind_inverse.md

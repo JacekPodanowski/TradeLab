@@ -23,4 +23,20 @@ indicators:
 detect:
   short: "time_is(\"14:15\")"
 claim: {horizon: "30m", direction: with, move_atr: 0.5}
-status: untested
+status: rejected
+results:
+  tested: '2026-10-16'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 2580
+  excess_r: -0.044
+  ci: [-0.067, -0.02]
+  p: 0.00214
+  q: 0.0391
+  hit: 0.629
+  baseline_hit: 0.66
+  warnings: ['random bars reach the 0.5-ATR target first 66% of the time (> 60%): a wider target makes it a real
+      claim']
+  why: 'moves the other way: excess -0.04 R (q 0.039); the inverse sge_pm_auction_unwind_inverse: rejected'
+  report: results/formations/sge_pm_auction_unwind.md
+  inverse: {id: sge_pm_auction_unwind_inverse, status: rejected, file: formations/sge_pm_auction_unwind_inverse.yaml}

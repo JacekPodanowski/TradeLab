@@ -1,0 +1,64 @@
+# Written by the Lab from formation crypto_weekend_monday_continuation (more_data, 2026-10-16); it is not edited: a change is a v2.
+# The formation's report: results/formations/crypto_weekend_monday_continuation.md
+tsf: '1.1'
+meta:
+  id: crypto_weekend_monday_continuation_f
+  version: 1
+  name: Bitcoin and ether continue the weekend move on Monday (as a strategy)
+  author: lab
+  created: '2026-10-16'
+  scope: {type: general}
+  description: '[GENERAL] Works on: BTCUSD, ETHUSD.
+
+    From formation crypto_weekend_monday_continuation, the Lab''s recipe for a formation whose interval is above
+    0 but not yet confirmed (formations/to_strategy.py).'
+  tags: [formation, continuation]
+  lineage:
+    parent: null
+    origin: formation
+    changes: []
+    evidence:
+      formation: crypto_weekend_monday_continuation
+      verdict: more_data
+      why: 'inconclusive: excess +0.09 R, q 0.324; as a trade -0.06R after costs on 574'
+      event_study:
+        events: 569
+        excess_r: 0.092
+        ci: [0.012, 0.172]
+        q: 0.3243
+      mini_backtest:
+        trades: 574
+        e_r: -0.065
+        ci: [-0.142, 0.012]
+      report: results/formations/crypto_weekend_monday_continuation.md
+  source: formation crypto_weekend_monday_continuation
+market:
+  symbols: [BTCUSD, ETHUSD]
+  timeframes: [H4]
+session:
+  timezone: UTC
+  entry_windows:
+  - ['00:00', '23:59']
+  max_hold: 1d
+  days: [mon, tue, wed, thu, fri, sat, sun]
+params: {min_move_atr: 1.0, sl_atr: 1.0, tp_atr: 1.0}
+indicators:
+  atr: {fn: atr, length: 14}
+open:
+  long:
+    trigger: weekday_in(mon) and time_is("00:00") and close - close[12] > $min_move_atr * atr
+    order: {type: market}
+  short:
+    trigger: weekday_in(mon) and time_is("00:00") and close[12] - close > $min_move_atr * atr
+    order: {type: market}
+  one_position: true
+close:
+  stop_loss: {atr: $sl_atr}
+  take_profit: {atr: $tp_atr}
+  time_exit: 1d
+risk: {size: default}
+evolution:
+  tune:
+    sl_atr: {min: 0.5, max: 1.5, step: 0.25}
+    tp_atr: {min: 0.5, max: 1.5, step: 0.25}
+  objective: expectancy_r
