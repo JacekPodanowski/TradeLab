@@ -12,15 +12,16 @@ Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only 
   - … 6 more
 - formation verdicts: 2 new or moved → results/formations/INDEX.md:
   - pgo_breakout: needs_more_data (edge +0.14 R (q 0.029), +0.00R/trade, CI spans 0)
-  - pairs_ratio_zscore_index: rejected (no edge: excess -0.04 R, 90% CI top +0.01 < 0.1; as a trade -0.14R after costs on 1374)
+  - xauusd_swing_level_hold: rejected (no edge: excess -0.01 R, 90% CI top -0.00 < 0.1; as a trade -0.60R after costs on 59235)
 - job answers: 22 new → results/jobs/<name>.md: auto-placebo-golden_master-v10, auto-placebo-index_orb-v2, auto-placebo-keltner_d1_trend-v2 …
-- evolver: 1 search(es) → results/EVOLVER.md: 1 kept, 0 refused, 0 error(s)
+- evolver: 2 search(es) → results/EVOLVER.md: 2 kept, 0 refused, 0 error(s)
   - golden_master: nothing (no evolution holds on check: at least the base's score there, on a total above 0)
-- drafts from the free agents → research/intake.jsonl: 14 archived, 11 imported
-- archived: 21 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+  - xauusd_h4_breakout_ema: noise (the climb finds as much on shuffled prices: gain +0.997R a trade; 2 of 9 shuffled paths at)
+- drafts from the free agents → research/intake.jsonl: 15 archived, 11 imported
+- archived: 22 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-16 · **ema200_adx_gold_cross** · 3Y +0.129R/tr on 782 works now, but 10Y -155.8R (-0.06R/tr) on 2515: a new regime, or l
   - 2026-10-16 · **fx_ema_cross_daily_trend** · 3Y +0.041R/tr on 319 works now, but 10Y -18.6R (-0.02R/tr) on 981: a new regime, or 
-  - … 19 more
+  - … 20 more
 - strategies made from formations: pgo_breakout_f → strategies/
 - nothing new: version switches
 
@@ -39,15 +40,16 @@ Decisions left for the Manager:
   - … 6 more
 - formation verdicts: 2 new or moved → results/formations/INDEX.md:
   - pgo_breakout: needs_more_data (edge +0.14 R (q 0.029), +0.00R/trade, CI spans 0)
-  - pairs_ratio_zscore_index: rejected (no edge: excess -0.04 R, 90% CI top +0.01 < 0.1; as a trade -0.14R after costs on 1374)
+  - xauusd_swing_level_hold: rejected (no edge: excess -0.01 R, 90% CI top -0.00 < 0.1; as a trade -0.60R after costs on 59235)
 - job answers: 20 new → results/jobs/<name>.md: auto-placebo-golden_master-v10, auto-placebo-keltner_d1_trend-v2, auto-placebo-tokyo_fix_gotobi-v4 …
-- evolver: 1 search(es) → results/EVOLVER.md: 1 kept, 0 refused, 0 error(s)
+- evolver: 2 search(es) → results/EVOLVER.md: 2 kept, 0 refused, 0 error(s)
   - golden_master: nothing (no evolution holds on check: at least the base's score there, on a total above 0)
-- drafts from the free agents → research/intake.jsonl: 7 archived, 11 imported
-- archived: 10 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+  - xauusd_h4_breakout_ema: noise (the climb finds as much on shuffled prices: gain +0.997R a trade; 2 of 9 shuffled paths at)
+- drafts from the free agents → research/intake.jsonl: 8 archived, 11 imported
+- archived: 11 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-16 · **tokyo_fix_runup_long** · 3Y -0.06R/tr ±0.05 on 492: loses now, the interval is below 0
   - 2026-10-16 · **aroon_cross** · 3Y -0.017R/tr on 3485 (not above +0.02: no edge now), 10Y -560.7R (-0.05R/tr) on 11071: none over
-  - … 8 more
+  - … 9 more
 - strategies made from formations: pgo_breakout_f → strategies/
 - nothing new: version switches
 

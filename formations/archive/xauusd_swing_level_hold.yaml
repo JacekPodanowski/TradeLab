@@ -50,4 +50,26 @@ claim:
   horizon_bars: 30
   direction: with
   move_atr: 1.0
-status: untested
+status: rejected
+results:
+  tested: '2026-10-16'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 49203
+  excess_r: -0.012
+  ci: [-0.02, -0.004]
+  p: 0.01197
+  q: 0.145
+  hit: 0.491
+  baseline_hit: 0.497
+  backtest:
+    trades: 59235
+    e_r: -0.595
+    ci: [-0.605, -0.586]
+    pf: 0.25
+    total_r: -35249.5
+    cost_atr: 0.65
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.01 R, 90% CI top -0.00 < 0.1; as a trade -0.60R after costs on 59235'
+  report: results/formations/xauusd_swing_level_hold.md

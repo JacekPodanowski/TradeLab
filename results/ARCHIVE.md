@@ -3,7 +3,7 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- nothing
+- formation **xauusd_swing_level_hold**: rejected; 49,203 events; excess -0.01 R; as a trade -0.59R after costs on 59,235
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-16 · **xauusd_asia_drift** · 3Y +0.044R/tr on 771 works now, but 10Y -105.8R (-0.04R/tr) on 2576: a new regime, or luck?; 7 days with the Inventor, no new version
@@ -132,6 +132,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-10-03 · **intraday_momentum** · 3Y -0.08R/tr ±0.04 on 1599 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02)
 - strategy: 2026-10-03 · **ema_pullback** · 3Y -0.10R/tr ±0.02 on 9612 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02)
 - strategy: 2026-10-03 · **donchian_trend** · 3Y -0.05R/tr ±0.04 on 4683 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02)
+- formation: 2026-10-16 · **xauusd_swing_level_hold** · rejected; 49,203 events; excess -0.01 R; as a trade -0.59R after costs on 59,235
 - formation: 2026-10-16 · **thestrat_momo_stack** (+ its inverse) · rejected (its inverse too); 95,740 events; excess -0.01 R
 - formation: 2026-10-16 · **thestrat_312_continuation** · rejected; 13,278 events; excess -0.02 R; as a trade -0.22R after costs on 13,449
 - formation: 2026-10-16 · **td_sequential_setup9_reversal** · rejected; 51,827 events; excess +0.02 R; as a trade -0.20R after costs on 53,556
@@ -605,6 +606,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - **tsmom_sign_12m_monthly**: 3Y +0.057R/tr on 206 works now, but 10Y -16.9R (-0.02R/tr) on 686: a new regime, or luck? (with the Inventor since 2026-10-15)
 - **turtle_fixed_bracket**: 3Y +0.043R/tr on 280 works now, but 10Y -66.0R (-0.07R/tr) on 891: a new regime, or luck? (with the Inventor since 2026-10-13)
 - **xagusd_h1_ema_cross**: 10Y done with 16 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-10)
+- **xauusd_cme_reopen_drift**: 3Y +0.021R/tr on 609 works now, but 10Y -69.4R (-0.03R/tr) on 2046: a new regime, or luck? (with the Inventor since 2026-10-16)
 - **xauusd_h1_trend_follow_or**: 3Y +0.028R/tr on 735 works now, but 10Y -104.6R (-0.05R/tr) on 2242: a new regime, or luck? (with the Inventor since 2026-10-15)
 - **xauusd_vwap_ema_regime**: 3Y +0.065R/tr on 1219 works now, but 10Y -395.0R (-0.09R/tr) on 4237: a new regime, or luck? (with the Inventor since 2026-10-13)
 - **xrp_d1_adx_directional**: 10Y done with 59 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-11)

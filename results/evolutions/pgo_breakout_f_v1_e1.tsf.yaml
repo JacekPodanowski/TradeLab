@@ -1,0 +1,73 @@
+# Evolution e1 of pgo_breakout_f@v1 (C-0293): for reading only, never loaded, backfilled or traded.
+# The chain's version, if any, is in strategies/pgo_breakout_f/; results/EVOLUTIONS.md.
+tsf: '1.1'
+meta:
+  id: pgo_breakout_f
+  version: 1e1
+  name: Pretty Good Oscillator breakout (as a strategy)
+  author: lab
+  created: 2026-10-16
+  scope: {type: general}
+  description: '[GENERAL] Works on: XAUUSD, NAS100, EURUSD, USDJPY, BTCUSD.
+
+    From formation pgo_breakout, the Lab''s recipe for a real edge whose 1-ATR trade failed (formations/to_strategy.py).'
+  tags: [formation, breakout]
+  lineage:
+    parent: pgo_breakout_f@v1
+    origin: evolver
+    created: 2026-10-16T02:18Z
+    changes:
+    - path: evolution.optional_filters.inv_hour_short_max
+      from: 'off'
+      to: 'on'
+      invented: {feature: hour, op: <=, cut: 13.0, side: short}
+    evidence:
+      chain: C-0293
+      evolution: 1
+      why: 'the climb (T-69): each step better than the one before on train (decide.climb_better: by the swing score
+        since T-120), the pick at least the base''s score with a total above 0 on check (decide.climb_check)'
+      steps: ['+inv_hour_short_max [invented: hour <= 13 (short)]']
+      window:
+        train: ['2016-04-01', '2023-04-01']
+        check: ['2023-04-01', '2026-04-01']
+      train:
+        base: {n: 555, total_r: 69.87, r_per_trade: 0.126, score: 2.013}
+        new: {n: 420, total_r: 86.74, r_per_trade: 0.206, score: 2.819}
+      check: {base: null, new: null}
+      invented: ['+inv_hour_short_max [invented: hour <= 13 (short)]']
+  source: formation pgo_breakout
+market:
+  symbols: [XAUUSD, NAS100, EURUSD, USDJPY, BTCUSD]
+  timeframes: [H4]
+session:
+  timezone: UTC
+  entry_windows:
+  - ['00:00', '23:59']
+  max_hold_bars: 50
+params: {length: 14, up_level: 3.0, dn_level: -3.0, sl_atr: 2.0, tp_atr: 4.0}
+indicators:
+  sma: {fn: sma, length: $length}
+  atr: {fn: atr, length: $length}
+open:
+  long:
+    trigger: cross_above((close - sma) / atr, $up_level)
+    order: {type: market}
+  short:
+    trigger: cross_below((close - sma) / atr, $dn_level)
+    order: {type: market}
+  one_position: true
+close:
+  stop_loss: {atr: $sl_atr}
+  take_profit: {atr: $tp_atr}
+  time_exit_bars: 50
+risk: {size: default}
+evolution:
+  tune:
+    sl_atr: {min: 1.0, max: 3.0, step: 0.5}
+    tp_atr: {min: 2.0, max: 6.0, step: 1.0}
+  objective: expectancy_r
+  optional_filters:
+  - {name: inv_hour_short_max, when: hour_of_day() <= 13, side: short}
+filters:
+  short:
+  - {name: inv_hour_short_max, when: hour_of_day() <= 13}

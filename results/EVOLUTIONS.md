@@ -2,7 +2,23 @@
 
 The evolver's climb (T-69, docs/EVOLUTION.md §4): from a family's best version, every round tries each tune param one step down and up and each optional filter on or off on **train** (and, T-144, up to 3 invented filters: cuts of the trades' own features, judged at 1.5 standard errors), keeps the steps better than the current best (total and R a trade higher, 80-125% of its trades, the gain >= 1 standard error, >= 60% of the years), combines them, and the round's best is evolution e<k>. **Check** (the last 36 months before the holdout) is read once, after the chain: the pick is the latest evolution at least the base's total and R a trade there, on >= 100 trades. Hints = how far the round's starting trades went (MFE, from the backtest's own record): the why of a change, never its judge.
 
-**Now:** noise test of C-0292 xauusd_h4_breakout_ema@v2: path 6 of 100, 0 of 5 at least as good as its gain +0.997R a trade.
+**Now:** noise test of C-0293 pgo_breakout_f@v1: path 1 of 100, 0 of 0 at least as good as its gain +0.806R a trade.
+
+## xauusd_h4_breakout_ema: C-0292 from xauusd_h4_breakout_ema@v2 · 2026-10-16 · **noise**
+
+the climb finds as much on shuffled prices: gain +0.997R a trade; 2 of 9 shuffled paths at least as good (best +3.477), p ≥ 0.030 > 0.02. Qualified by 10Y +40.9R on 241; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 834 backtests (0 from backfill cells), 1.15 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | +inv_trend_min [invented: trend >= 1.729]; +inv_trend_d1_min [invented: trend_d1 >= 1.79] | -1.8R (-0.014R/tr, 127, score -0.12) | +11.6R (+0.112R/tr, 104, score 0.88) | 20 (invented: trend >= 1.729, range100 >= 0.661, trend_d1 >= 1.79; 16 cuts made) | 2 | losers at +1R first 22%, winners' MFE 1.97R, TP 33%, stops back +1R 16% | yes |
+| 2 | e2 | - | +11.6R (+0.112R/tr, 104, score 0.88) | - | 19 | 0 | losers at +1R first 25%, winners' MFE 1.98R, TP 36%, stops back +1R 16% | no |
+| 3 (½ step) | e2 | - | +11.6R (+0.112R/tr, 104, score 0.88) | - | 4 | 0 | losers at +1R first 25%, winners' MFE 1.98R, TP 36%, stops back +1R 16% | no |
+
+Check (base: +43.4R (+0.381R/tr, 114, score 2.76)):
+
+- e1 (+inv_trend_min [invented: trend >= 1.729]; +inv_trend_d1_min [invented: trend_d1 >= 1.79]): train +11.6R (+0.112R/tr, 104, score 0.88), check +42.6R (+0.422R/tr, 101, score 2.82): 101 trades; check score +2.76→+2.82, total +43.4→+42.6R ← **the pick**
+
+Noise test (the same climb on shuffled prices): **failed**: gain +0.997 in score; 2 of 9 paths at least as good (their best +3.477), p 0.0297, needs ≤ 0.02 on 100; 734 backtests on noise.
 
 ## golden_master: C-0291 from golden_master@v10 · 2026-10-16 · **nothing**
 

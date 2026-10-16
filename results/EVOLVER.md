@@ -3,8 +3,8 @@
 Written by the research worker after each evolver step (T-43), from data/evolver/ (docs/EVOLUTION.md). The chains themselves, round by round: results/EVOLUTIONS.md.
 
 - **waits:** no
-- **noise test:** C-0292 xauusd_h4_breakout_ema@v2: path 6 of 100, 0 of 5 at least as good as its gain +0.997R a trade
-- **climbing:** C-0292/N006 xauusd_h4_breakout_ema@v2, stage variants, e2, round 4, since 2026-10-16T01:45, 337 backtests (0 from backfill cells), 24 queued
+- **noise test:** C-0293 pgo_breakout_f@v1: path 1 of 100, 0 of 0 at least as good as its gain +0.806R a trade
+- **climbing:** C-0293/N001 pgo_breakout_f@v1, stage features, e0, round 1, since 2026-10-16T02:20, 5 backtests (0 from backfill cells), 5 queued
 
 ## Last search per family
 
@@ -111,14 +111,12 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 | w52wh_long | w52wh_long@v1 · costs_v3 · climb4 | 2026-10-15T03:33 | noise | 13.53 | 3917 | 1 | the climb finds as much on shuffled prices: gain +1.416R a trade; 2 of 64 shuffled paths at least as good (best +1.591), p ≥ 0.030 > 0.02 |
 | xauusd_asia_drift | xauusd_asia_drift@v1 · costs_v3 · climb4 | 2026-10-15T06:55 | nothing | 0.04 | 48 | 0 | no evolution: no step better on train, at full and half steps |
 | xauusd_d1_regime_pullback | xauusd_d1_regime_pullback@v1 · costs_v3 · climb4 | 2026-10-15T04:48 | nothing | 0.01 | 60 | 0 | no evolution: no step better on train, at full and half steps |
-| xauusd_h4_breakout_ema | xauusd_h4_breakout_ema@v1 · costs_v3 · climb4 | 2026-10-14T13:52 | nothing | 0.04 | 173 | 0 | no evolution holds on check: at least the base's score there, on a total above 0 |
+| xauusd_h4_breakout_ema | xauusd_h4_breakout_ema@v2 · costs_v3 · climb4 | 2026-10-16T02:16 | noise | 1.15 | 834 | 0 | the climb finds as much on shuffled prices: gain +0.997R a trade; 2 of 9 shuffled paths at least as good (best +3.477), p ≥ 0.030 > 0.02 |
 | xauusd_h4_donchian | xauusd_h4_donchian@v5 · costs_v3 · climb4 | 2026-10-14T13:46 | nothing | 0.00 | 58 | 0 | no evolution: no step better on train, at full and half steps |
 | zz_pending_check | zz_pending_check@v1 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T13:01 | refused | 0.00 | 0 | 0 | evidence (backfill IS): parent n=1, E +0.08 ±-R; needs ≥100 trades |
 
 ## Last 30 events
 
-- 2026-10-15T06:24 REFUSED nas100_midday_long variant=nas100_midday_long@v1 search=C-0277: no evolution holds on check: at least the base's score there, on a total above 0
-- 2026-10-15T06:24 SEARCH rsi_trend_pullback variant=rsi_trend_pullback@v1 search=C-0278: climb (3Y +64.0R on 1517, 5Y +45.5R on 2386): train 2016-04-01..2023-04-01, check ..2026-04-01, 12 tracks
 - 2026-10-15T06:37 REFUSED rsi_trend_pullback variant=rsi_trend_pullback@v1 search=C-0278: no evolution holds on check: at least the base's score there, on a total above 0
 - 2026-10-15T06:37 SEARCH nas100_macd_us_session variant=nas100_macd_us_session@v1 search=C-0279: climb (3Y +13.5R on 371, 5Y +35.5R on 613): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
 - 2026-10-15T06:39 REFUSED nas100_macd_us_session variant=nas100_macd_us_session@v1 search=C-0279: too few trades to check (each evolution under 100 on check)
@@ -147,3 +145,5 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 - 2026-10-16T00:36 SEARCH golden_master variant=golden_master@v10 search=C-0291: climb (10Y +55.4R on 311): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
 - 2026-10-16T01:07 REFUSED golden_master variant=golden_master@v10 search=C-0291: no evolution holds on check: at least the base's score there, on a total above 0
 - 2026-10-16T01:07 SEARCH xauusd_h4_breakout_ema variant=xauusd_h4_breakout_ema@v2 search=C-0292: climb (10Y +40.9R on 241): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
+- 2026-10-16T02:16 REFUSED xauusd_h4_breakout_ema variant=xauusd_h4_breakout_ema@v2 search=C-0292: the climb finds as much on shuffled prices: gain +0.997R a trade; 2 of 9 shuffled paths at least as good (best +3.477), p ≥ 0.030 > 0.02
+- 2026-10-16T02:16 SEARCH pgo_breakout_f variant=pgo_breakout_f@v1 search=C-0293: climb (10Y +80.7R on 831): train 2016-04-01..2023-04-01, check ..2026-04-01, 5 tracks
