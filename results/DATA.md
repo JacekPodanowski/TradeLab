@@ -1,26 +1,34 @@
-# DATA · 2026-10-09
+# DATA · 2026-10-16
 
 The research worker's weekly check of the M1 bars (tools audit A-13; src/tradelab/research/datacheck.py). Report only, nothing is changed. Spike = range over 40x the month's median M1 range (wick = body under a fifth of it: the typical bad tick); jump = consecutive minutes over 40x apart.
-Last full pass: 2026-10-09T12:22:12+00:00.
+Last full pass: 2026-10-16T12:22:41+00:00.
 
 | symbol | months | bars | broken | spikes | of them wick | jumps | unreadable |
 |---|---|---|---|---|---|---|---|
-| AUDUSD | 130 | 3,976,137 | 0 | 55 | 1 | 0 | 0 |
-| BTCUSD | 113 | 3,789,041 | 0 | 109 | 6 | 28 | 0 |
-| ETHUSD | 110 | 3,594,610 | 0 | 106 | 11 | 3 | 0 |
-| EURUSD | 140 | 4,271,162 | 0 | 93 | 3 | 0 | 0 |
-| GBPUSD | 143 | 4,367,004 | 0 | 111 | 8 | 1 | 0 |
-| GER40 | 134 | 3,618,500 | 0 | 12 | 0 | 0 | 0 |
-| NAS100 | 140 | 4,018,986 | 0 | 36 | 0 | 1 | 0 |
-| SOLUSD | 56 | 2,315,311 | 0 | 243 | 66 | 13 | 0 |
-| US500 | 140 | 3,672,943 | 0 | 49 | 0 | 0 | 0 |
-| USDCAD | 130 | 3,970,346 | 0 | 91 | 3 | 0 | 0 |
-| USDJPY | 140 | 4,284,288 | 0 | 224 | 20 | 2 | 0 |
-| XAGUSD | 134 | 3,751,554 | 0 | 65 | 8 | 0 | 0 |
-| XAUUSD | 160 | 4,641,544 | 0 | 81 | 4 | 1 | 0 |
-| XMRUSD | 23 | 950,724 | 0 | 54 | 4 | 0 | 0 |
-| XRPUSD | 126 | 3,009,359 | 0 | 230 | 47 | 0 | 0 |
-| XTIUSD | 112 | 3,072,203 | 0 | 17 | 2 | 2 | 0 |
+| AUDUSD | 143 | 4,366,126 | 0 | 69 | 3 | 0 | 0 |
+| BTCUSD | 113 | 3,799,024 | 0 | 109 | 6 | 28 | 0 |
+| ETHUSD | 110 | 3,604,591 | 0 | 106 | 11 | 3 | 0 |
+| EURJPY | 143 | 4,395,030 | 0 | 93 | 3 | 0 | 0 |
+| EURUSD | 183 | 5,594,517 | 0 | 136 | 6 | 0 | 0 |
+| GBPJPY | 158 | 4,821,365 | 0 | 107 | 8 | 4 | 0 |
+| GBPUSD | 160 | 4,887,505 | 0 | 145 | 8 | 1 | 0 |
+| GER40 | 148 | 4,004,026 | 0 | 15 | 0 | 0 | 0 |
+| JP225 | 150 | 3,756,242 | 0 | 33 | 5 | 1 | 0 |
+| NAS100 | 148 | 4,235,781 | 0 | 36 | 0 | 1 | 0 |
+| NZDUSD | 143 | 4,354,572 | 0 | 85 | 6 | 3 | 0 |
+| SOLUSD | 56 | 2,325,264 | 0 | 243 | 66 | 13 | 0 |
+| UK100 | 148 | 3,942,697 | 0 | 18 | 3 | 1 | 0 |
+| US30 | 7 | 185,839 | 0 | 1 | 0 | 0 | 0 |
+| US500 | 149 | 3,863,606 | 0 | 49 | 0 | 0 | 0 |
+| USDCAD | 143 | 4,356,906 | 0 | 97 | 3 | 1 | 0 |
+| USDCHF | 174 | 5,269,858 | 0 | 129 | 11 | 8 | 0 |
+| USDJPY | 183 | 5,630,348 | 0 | 288 | 26 | 2 | 0 |
+| XAGUSD | 151 | 4,181,048 | 0 | 71 | 8 | 1 | 0 |
+| XAUUSD | 173 | 5,016,847 | 0 | 91 | 4 | 1 | 0 |
+| XMRUSD | 23 | 960,599 | 0 | 54 | 4 | 0 | 0 |
+| XNGUSD | 112 | 2,542,870 | 0 | 102 | 6 | 53 | 0 |
+| XRPUSD | 126 | 3,019,336 | 0 | 230 | 47 | 0 | 0 |
+| XTIUSD | 112 | 3,079,073 | 0 | 17 | 2 | 2 | 0 |
 
 ## Suspect months (broken bars, wick spikes or jumps; first examples)
 
@@ -42,24 +50,83 @@ Last full pass: 2026-10-09T12:22:12+00:00.
   - 2017-06-26 04:21 jump: open 2390.63 vs previous close 2543.24 (65x)
   - 2017-06-26 04:23 jump: open 2542.98 vs previous close 2400.05 (61x)
   - 2017-06-26 04:24 jump: open 2389.23 vs previous close 2542.97 (65x)
+- XNGUSD 2018-03: 11 suspect
+  - 2018-03-06 00:37 spike: range 0.045 = 45x the month's median
+  - 2018-03-06 00:46 spike: range 0.044 = 44x the month's median
+  - 2018-03-06 01:12 jump: open 2.685 vs previous close 2.726 (41x)
+  - 2018-03-06 07:17 jump: open 2.727 vs previous close 2.683 (44x)
+  - 2018-03-14 23:34 spike: range 0.048 = 48x the month's median
+- XNGUSD 2017-08: 10 suspect
+  - 2017-08-08 01:20 wick spike: range 0.041 = 41x the month's median
+  - 2017-08-08 01:21 jump: open 2.83 vs previous close 2.789 (41x)
+  - 2017-08-08 01:23 wick spike: range 0.041 = 41x the month's median
+  - 2017-08-08 01:24 jump: open 2.83 vs previous close 2.789 (41x)
+  - 2017-08-08 01:25 spike: range 0.041 = 41x the month's median
+- XNGUSD 2017-09: 10 suspect
+  - 2017-09-14 00:39 spike: range 0.042 = 42x the month's median
+  - 2017-09-14 00:49 spike: range 0.042 = 42x the month's median
+  - 2017-09-18 00:08 spike: range 0.048 = 48x the month's median
+  - 2017-09-18 00:35 spike: range 0.055 = 55x the month's median
+  - 2017-09-18 02:07 spike: range 0.044 = 44x the month's median
+- XNGUSD 2018-04: 7 suspect
+  - 2018-04-02 01:20 spike: range 0.042 = 42x the month's median
+  - 2018-04-02 23:15 jump: open 2.693 vs previous close 2.644 (49x)
+  - 2018-04-02 23:50 spike: range 0.047 = 47x the month's median
+  - 2018-04-03 00:00 spike: range 0.051 = 51x the month's median
+  - 2018-04-04 05:34 spike: range 0.045 = 45x the month's median
 - ETHUSD 2023-08: 6 suspect
   - 2023-08-17 21:41 spike: range 53.92 = 87x the month's median
   - 2023-08-17 21:42 spike: range 50.23 = 81x the month's median
   - 2023-08-17 21:43 spike: range 64.2 = 104x the month's median
   - 2023-08-17 21:44 spike: range 69.27 = 112x the month's median
   - 2023-08-17 21:45 jump: open 1537.41 vs previous close 1511.83 (41x)
+- GBPJPY 2022-03: 6 suspect
+  - 2022-03-31 21:01 wick spike: range 1.225 = 42x the month's median
+  - 2022-03-31 21:02 wick spike: range 1.282 = 44x the month's median
+  - 2022-03-31 21:03 wick spike: range 1.272 = 44x the month's median
+  - 2022-03-31 21:04 spike: range 1.258 = 43x the month's median
+  - 2022-03-31 21:05 wick spike: range 1.272 = 44x the month's median
 - SOLUSD 2023-08: 6 suspect
   - 2023-08-01 00:05 spike: range 0.7362 = 49x the month's median
   - 2023-08-01 00:59 wick spike: range 0.679 = 45x the month's median
   - 2023-08-01 01:01 spike: range 0.648 = 43x the month's median
   - 2023-08-01 01:14 spike: range 0.615 = 41x the month's median
   - 2023-08-01 01:15 spike: range 0.625 = 42x the month's median
+- USDCHF 2015-01: 6 suspect
+  - 2015-01-04 22:09 wick spike: range 0.02176 = 109x the month's median
+  - 2015-01-15 09:30 spike: range 0.04034 = 202x the month's median
+  - 2015-01-15 09:31 spike: range 0.01037 = 52x the month's median
+  - 2015-01-15 09:32 jump: open 0.98463 vs previous close 0.97387 (54x)
+  - 2015-01-15 09:55 spike: range 0.03901 = 195x the month's median
+- USDCHF 2015-12: 6 suspect
+  - 2015-12-03 12:45 wick spike: range 0.00941 = 72x the month's median
+  - 2015-12-03 13:33 spike: range 0.00685 = 53x the month's median
+  - 2015-12-04 13:30 spike: range 0.00662 = 51x the month's median
+  - 2015-12-25 03:17 jump: open 0.97464 vs previous close 0.98575 (85x)
+  - 2015-12-25 03:18 jump: open 0.98575 vs previous close 0.97464 (85x)
+- XNGUSD 2018-02: 6 suspect
+  - 2018-02-02 07:31 wick spike: range 0.042 = 42x the month's median
+  - 2018-02-15 00:15 spike: range 0.042 = 42x the month's median
+  - 2018-02-15 01:15 spike: range 0.044 = 44x the month's median
+  - 2018-02-15 03:22 jump: open 2.634 vs previous close 2.593 (41x)
+  - 2018-02-23 21:11 jump: open 2.671 vs previous close 2.63 (41x)
+- XNGUSD 2018-05: 6 suspect
+  - 2018-05-01 00:15 jump: open 2.778 vs previous close 2.736 (42x)
+  - 2018-05-01 01:06 spike: range 0.043 = 43x the month's median
+  - 2018-05-01 04:02 spike: range 0.045 = 45x the month's median
+  - 2018-05-03 04:00 spike: range 0.043 = 43x the month's median
+  - 2018-05-03 04:29 spike: range 0.044 = 44x the month's median
 - GBPUSD 2016-10: 4 suspect
   - 2016-10-06 23:07 spike: range 0.05421 = 246x the month's median
   - 2016-10-06 23:08 wick spike: range 0.01686 = 77x the month's median
   - 2016-10-06 23:09 spike: range 0.02719 = 124x the month's median
   - 2016-10-06 23:10 wick spike: range 0.02102 = 96x the month's median
   - 2016-10-06 23:11 wick spike: range 0.01924 = 87x the month's median
+- JP225 2025-04: 4 suspect
+  - 2025-04-06 22:01 wick spike: range 903.1 = 45x the month's median
+  - 2025-04-06 22:02 spike: range 998.96 = 50x the month's median
+  - 2025-04-06 22:04 wick spike: range 883.96 = 44x the month's median
+  - 2025-04-06 22:05 wick spike: range 875.46 = 44x the month's median
 - SOLUSD 2023-05: 4 suspect
   - 2023-05-05 15:30 spike: range 0.6474 = 45x the month's median
   - 2023-05-08 04:44 spike: range 0.6533 = 45x the month's median
@@ -72,74 +139,15 @@ Last full pass: 2026-10-09T12:22:12+00:00.
   - 2025-04-28 01:25 wick spike: range 11.67 = 69x the month's median
   - 2025-04-28 01:26 spike: range 8.79 = 52x the month's median
   - 2025-04-28 01:27 spike: range 11.76 = 69x the month's median
+- XNGUSD 2017-07: 4 suspect
+  - 2017-07-27 01:03 spike: range 0.095 = 48x the month's median
+  - 2017-07-27 01:33 spike: range 0.096 = 48x the month's median
+  - 2017-07-27 01:39 wick spike: range 0.097 = 49x the month's median
+  - 2017-07-27 01:40 spike: range 0.097 = 49x the month's median
+  - 2017-07-27 01:50 spike: range 0.094 = 47x the month's median
 - XRPUSD 2024-06: 4 suspect
   - 2024-06-07 21:00 spike: range 0.0148 = 49x the month's median
   - 2024-06-07 21:01 wick spike: range 0.0171 = 57x the month's median
   - 2024-06-07 21:02 spike: range 0.0214 = 71x the month's median
   - 2024-06-07 21:04 spike: range 0.0347 = 116x the month's median
   - 2024-06-07 21:05 wick spike: range 0.0155 = 52x the month's median
-- SOLUSD 2022-12: 3 suspect
-  - 2022-12-04 00:05 spike: range 1.1645 = 123x the month's median
-  - 2022-12-13 15:31 wick spike: range 0.4961 = 52x the month's median
-  - 2022-12-18 00:05 spike: range 1.8199 = 192x the month's median
-  - 2022-12-24 07:22 spike: range 0.6765 = 71x the month's median
-  - 2022-12-25 00:05 spike: range 1.8344 = 193x the month's median
-- SOLUSD 2023-06: 3 suspect
-  - 2023-06-10 01:00 spike: range 0.746 = 46x the month's median
-  - 2023-06-10 07:21 spike: range 1.4687 = 90x the month's median
-  - 2023-06-10 07:22 wick spike: range 0.8098 = 50x the month's median
-  - 2023-06-10 07:23 spike: range 0.7996 = 49x the month's median
-  - 2023-06-10 07:24 spike: range 1.0828 = 67x the month's median
-- SOLUSD 2023-09: 3 suspect
-  - 2023-09-01 00:05 wick spike: range 0.915 = 73x the month's median
-  - 2023-09-04 00:05 spike: range 0.9289 = 74x the month's median
-  - 2023-09-05 00:05 spike: range 0.5562 = 44x the month's median
-  - 2023-09-07 00:05 wick spike: range 0.8214 = 66x the month's median
-  - 2023-09-10 07:07 spike: range 0.5097 = 41x the month's median
-- USDJPY 2019-01: 3 suspect
-  - 2019-01-02 22:35 spike: range 0.985 = 82x the month's median
-  - 2019-01-02 22:39 wick spike: range 0.525 = 44x the month's median
-  - 2019-01-02 22:44 jump: open 106.74 vs previous close 106.164 (48x)
-  - 2019-01-02 22:45 jump: open 106.316 vs previous close 106.848 (44x)
-  - 2019-01-02 22:51 spike: range 0.542 = 45x the month's median
-- USDJPY 2026-07: 3 suspect
-  - 2026-07-02 06:49 spike: range 0.483 = 44x the month's median
-  - 2026-07-02 06:50 spike: range 0.565 = 51x the month's median
-  - 2026-07-02 12:30 spike: range 0.581 = 53x the month's median
-  - 2026-07-14 12:30 spike: range 0.528 = 48x the month's median
-  - 2026-07-30 10:16 spike: range 0.581 = 53x the month's median
-- XAGUSD 2026-04: 3 suspect
-  - 2026-04-01 22:05 spike: range 3.698 = 62x the month's median
-  - 2026-04-01 22:06 wick spike: range 4.311 = 72x the month's median
-  - 2026-04-01 22:07 spike: range 3.933 = 66x the month's median
-  - 2026-04-01 22:09 wick spike: range 2.727 = 45x the month's median
-  - 2026-04-01 22:10 spike: range 2.751 = 46x the month's median
-- XRPUSD 2023-07: 3 suspect
-  - 2023-07-13 18:27 spike: range 0.048 = 96x the month's median
-  - 2023-07-13 18:28 spike: range 0.0238 = 48x the month's median
-  - 2023-07-13 18:44 spike: range 0.0235 = 47x the month's median
-  - 2023-07-13 18:45 spike: range 0.0288 = 58x the month's median
-  - 2023-07-13 18:46 spike: range 0.0251 = 50x the month's median
-- XTIUSD 2017-11: 3 suspect
-  - 2017-11-07 07:03 spike: range 0.9 = 45x the month's median
-  - 2017-11-07 07:05 spike: range 0.91 = 45x the month's median
-  - 2017-11-07 07:06 spike: range 0.89 = 44x the month's median
-  - 2017-11-07 07:07 jump: open 57.39 vs previous close 56.5 (44x)
-  - 2017-11-22 14:20 wick spike: range 0.89 = 44x the month's median
-- BTCUSD 2019-04: 2 suspect
-  - 2019-04-02 05:35 spike: range 167.75 = 61x the month's median
-  - 2019-04-02 05:36 wick spike: range 211 = 76x the month's median
-  - 2019-04-03 22:44 wick spike: range 267.5 = 97x the month's median
-  - 2019-04-03 22:45 spike: range 160.45 = 58x the month's median
-  - 2019-04-03 23:06 spike: range 146 = 53x the month's median
-- ETHUSD 2020-03: 2 suspect
-  - 2020-03-12 10:49 spike: range 13.78 = 46x the month's median
-  - 2020-03-12 10:57 spike: range 13.19 = 44x the month's median
-  - 2020-03-12 11:06 wick spike: range 13.02 = 43x the month's median
-  - 2020-03-12 11:10 spike: range 12.06 = 40x the month's median
-  - 2020-03-12 11:11 spike: range 12.37 = 41x the month's median
-- SOLUSD 2023-04: 2 suspect
-  - 2023-04-16 00:05 wick spike: range 0.9083 = 40x the month's median
-  - 2023-04-19 11:22 spike: range 2.1411 = 95x the month's median
-  - 2023-04-19 11:23 wick spike: range 1.074 = 48x the month's median
-  - 2023-04-27 00:05 spike: range 1.15 = 51x the month's median
