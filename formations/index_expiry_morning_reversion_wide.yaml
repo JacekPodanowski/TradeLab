@@ -1,0 +1,29 @@
+# Written by the Formationer (formations/widen.py): index_expiry_morning_reversion on more symbols and timeframes,
+# because its own test was inconclusive on the full 10 years. Tested like any formation.
+formation: '1'
+id: index_expiry_morning_reversion_wide
+name: 3rd-Friday morning reversion after the index option SOQ (widened)
+kind: timing
+source: {type: widened, ref: index_expiry_morning_reversion, summary: 'index_expiry_morning_reversion on more data:
+    + AUDUSD, BTCUSD, ETHUSD, EURJPY, EURUSD, GBPJPY, GBPUSD, GER40, JP225, NZDUSD, SOLUSD, UK100, USDCAD, USDCHF,
+    USDJPY, XAGUSD, XAUUSD, XMRUSD, XNGUSD, XRPUSD, XTIUSD (its own test was inconclusive on the full 10 years:
+    inconclusive: excess +0.15 R, q 0.313; as a trade -0.12R after costs on 234). Written by the Formationer 2026-10-16,
+    tested like any formation.'}
+description: 'On the monthly 3rd Friday, from the 09:30 ET open (when the a.m.-settled index option SOQ prints),
+  price moves down over the morning; the paper says the spike fully reverts by about noon.
+
+  '
+market:
+  symbols: [NAS100, US500, AUDUSD, BTCUSD, ETHUSD, EURJPY, EURUSD, GBPJPY, GBPUSD, GER40, JP225, NZDUSD, SOLUSD,
+    UK100, USDCAD, USDCHF, USDJPY, XAGUSD, XAUUSD, XMRUSD, XNGUSD, XRPUSD, XTIUSD]
+  timeframes: [M15]
+session:
+  timezone: America/New_York
+  windows:
+  - ['09:30', '12:30']
+params: {}
+indicators:
+  atr: {fn: atr, length: 14}
+detect: {short: 'weekday_in(fri) and day_of_month() >= 15 and day_of_month() <= 21 and time_is(''09:30'')'}
+claim: {horizon: 150m, direction: with, move_atr: 1.0}
+status: untested

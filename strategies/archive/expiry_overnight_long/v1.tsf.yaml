@@ -1,0 +1,69 @@
+# Harvested from explore-20261016-0234#2 by the free research agents (2026-10-16); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: expiry_overnight_long
+  version: 1
+  name: 3rd-Thursday overnight long into the 3rd-Friday index option SOQ
+  author: webharvester
+  created: '2026-10-16'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: NAS100, US500. Buy the index at the 3rd-Thursday 16:00 ET close and exit at the 3rd-Friday
+    09:30 ET open, the window in which a.m.-settled SPX/NDX option payoffs are fixed via the SOQ. Source: Baltussen, Terstegge
+    & Whelan, "The Derivative Payoff Bias" (Sept 2024); Caporale & Plastun, CESifo WP 9360 (2021).
+
+    '
+  tags:
+  - timing
+  - overnight
+  - index
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261016-0234#2
+market:
+  symbols:
+  - NAS100
+  - US500
+  timeframes:
+  - M15
+session:
+  timezone: America/New_York
+  days:
+  - thu
+  - fri
+  entry_windows:
+  - - '16:00'
+    - '16:15'
+  flatten:
+    before_weekend: false
+  max_hold: 18h
+params:
+  sl_atr: 3.0
+  tp_atr: 4.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+open:
+  long:
+    trigger: weekday_in(thu) and day_of_month() >= 14 and day_of_month() <= 20
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    atr: $tp_atr
+  exit_when: time_is('09:30')
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+    tp_atr:
+      role: target
+risk:
+  size: default

@@ -3,7 +3,7 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- nothing
+- strategy **expiry_overnight_long**: 5Y -0.15R/tr ±0.12 on 118: loses now, the interval is below 0
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-16 · **xauusd_asia_drift** · 3Y +0.044R/tr on 771 works now, but 10Y -105.8R (-0.04R/tr) on 2576: a new regime, or luck?; 7 days with the Inventor, no new version
@@ -18,6 +18,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-10-16 · **ichimoku_kijun_cross** · 3Y +0.038R/tr on 405 works now, but 10Y -8.0R (-0.01R/tr) on 1374: a new regime, or luck?; 7 days with the Inventor, no new version
 - strategy: 2026-10-16 · **ger40_orb** · 3Y +0.034R/tr on 472 works now, but 10Y -34.1R (-0.02R/tr) on 1522: a new regime, or luck?; 7 days with the Inventor, no new version
 - strategy: 2026-10-16 · **fx_ema_cross_daily_trend** · 3Y +0.041R/tr on 319 works now, but 10Y -18.6R (-0.02R/tr) on 981: a new regime, or luck?; 7 days with the Inventor, no new version
+- strategy: 2026-10-16 · **expiry_overnight_long** · 5Y -0.15R/tr ±0.12 on 118: loses now, the interval is below 0
 - strategy: 2026-10-16 · **ema200_adx_gold_cross** · 3Y +0.129R/tr on 782 works now, but 10Y -155.8R (-0.06R/tr) on 2515: a new regime, or luck?; 7 days with the Inventor, no new version
 - strategy: 2026-10-16 · **btc_altcoin_leadlag_m5** · 3Y -0.32R/tr ±0.03 on 1125: loses now, the interval is below 0
 - strategy: 2026-10-16 · **aroon_cross** · 3Y -0.017R/tr on 3485 (not above +0.02: no edge now), 10Y -560.7R (-0.05R/tr) on 11071: none overall

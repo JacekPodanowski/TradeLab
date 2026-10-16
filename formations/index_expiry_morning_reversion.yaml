@@ -1,0 +1,65 @@
+# Harvested from explore-20261016-0234#1 by the free research agents (2026-10-16); imported untested (T-64).
+formation: '1'
+id: index_expiry_morning_reversion
+name: 3rd-Friday morning reversion after the index option SOQ
+kind: timing
+source:
+  type: paper
+  ref: Baltussen, Terstegge & Whelan (2024), The Derivative Payoff Bias; Caporale & Plastun, CESifo WP 9360 (2021)
+  link: https://www.aeaweb.org/conference/2025/program/paper/N7rsBN2N
+  summary: 'Index prices spike up from the 3rd-Thursday close to the 3rd-Friday a.m. settlement (SOQ, ~09:30 ET), then give
+    it back: SOQ minus the prior close averages +18bp (t=3.5) over 2003-2021 (mean zero on all other days), the 3rd-Thursday
+    overnight leg is about +26bp and the intraday reversal about -37bp on quarterly expiries (~+14bp / -6bp off-quarterly).
+    Present in S&P 500, DJIA and Nasdaq 100.
+
+    '
+  harvest: explore-20261016-0234#1
+description: 'On the monthly 3rd Friday, from the 09:30 ET open (when the a.m.-settled index option SOQ prints), price moves
+  down over the morning; the paper says the spike fully reverts by about noon.
+
+  '
+market:
+  symbols:
+  - NAS100
+  - US500
+  timeframes:
+  - M15
+session:
+  timezone: America/New_York
+  windows:
+  - - 09:30
+    - '12:30'
+params: {}
+indicators:
+  atr:
+    fn: atr
+    length: 14
+detect:
+  short: weekday_in(fri) and day_of_month() >= 15 and day_of_month() <= 21 and time_is('09:30')
+claim:
+  horizon_bars: 10
+  direction: with
+  move_atr: 1.0
+status: needs_more_data
+results:
+  tested: '2026-10-16'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 234
+  excess_r: 0.152
+  ci: [0.022, 0.282]
+  p: 0.05488
+  q: 0.3127
+  hit: 0.564
+  baseline_hit: 0.488
+  backtest:
+    trades: 234
+    e_r: -0.123
+    ci: [-0.251, 0.005]
+    pf: 0.78
+    total_r: -28.8
+    cost_atr: 0.263
+    bracket: not needed
+    screen: true
+  why: 'inconclusive: excess +0.15 R, q 0.313; as a trade -0.12R after costs on 234'
+  report: results/formations/index_expiry_morning_reversion.md
