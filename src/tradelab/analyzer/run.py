@@ -18,7 +18,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 
-from . import charts, evolution, invert, load, panel, reports, segments, shadow
+from . import charts, costs, evolution, invert, load, panel, reports, segments, shadow
 from . import evidence as evidence_report           # NOTE T-19
 from . import jobs as jobs_report
 from .clean import clean_trades, iso, open_positions
@@ -170,6 +170,9 @@ def run(root: Path, engine, kind: str = "nightly", now: datetime | None = None, 
         _write(results / "data" / "variants.csv", reports.variants_csv(m))
         _write(results / "data" / "backtests.csv", reports.backtests_csv(m))
         _write(results / "data" / "findings.csv", reports.findings_csv(m))                  # NOTE T-10
+        measured = costs.measure(j.opens, j.trades, root)                                  # T-157: the measured costs
+        _write(results / "COSTS.md", costs.report(measured, now))
+        _write(results / "data" / "costs_measured.csv", costs.csv_text(measured))
         adir = root / "strategies" / "archive"                         # archived families: their reports stay frozen
         arch = {d.name for d in adir.iterdir() if d.is_dir()} if adir.is_dir() else set()   # in archive/ (archive.py)
         charts.write(results, {f: [t for t in trades if t["family"] == f] for f in {t["family"] for t in trades} - arch})  # NOTE T-10
@@ -184,7 +187,7 @@ def run(root: Path, engine, kind: str = "nightly", now: datetime | None = None, 
         wk.mkdir(parents=True, exist_ok=True)
         for name in ("SUMMARY.md", "REVIEW.md", "HEALTH.md"):
             shutil.copyfile(results / name, wk / name)
-        written += ["SUMMARY.md", "REVIEW.md", "HEALTH.md", "data/*.csv", f"families/ ({len(fams)})"]
+        written += ["SUMMARY.md", "REVIEW.md", "HEALTH.md", "COSTS.md", "data/*.csv", f"families/ ({len(fams)})"]
 
     info = {"at": iso(now), "kind": kind, "trades": len(trades), "open": len(open_), "flags": len(m.flags),
             "needs_action": bool(why), "written": written, "error": False, "duration_s": round(time.monotonic() - t0, 2)}

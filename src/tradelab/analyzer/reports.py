@@ -186,7 +186,7 @@ def summary(m: Model, eq_rows: list[dict]) -> str:
     lines += ["", "## FLAGS"]
     lines += table(["code", "item", "detail"], [[f["code"], f["item"], f["detail"]] for f in m.flags], 15,
                    "BRIEF.md FLAGS") if m.flags else ["-"]
-    lines += ["", "## COSTS (recorded vs config/costs.yaml, price units; slippage last 30 days)"]
+    lines += ["", "## COSTS (recorded vs config/costs.yaml, price units; slippage last 30 days; by order type and hour → COSTS.md)"]
     crow = [[c["symbol"], c["n"], _g(c["spread"]), _g(c["spread_model"]),
              "-" if not (c["spread"] and c["spread_model"]) else f"{c['spread'] / c['spread_model']:.1f}x",
              _g(c["slip"]), _g(c["slip_model"]), "-" if c["cost_r"] is None else f"{c['cost_r']:.2f}"] for c in m.costs]

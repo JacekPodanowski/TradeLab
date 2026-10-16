@@ -1,0 +1,11 @@
+# The Execution Lab, part 1 (T-157, IDEAS.md D-03): what do the proven NAS100 versions earn at the slippage the demo
+# really pays? results/SUMMARY.md → COSTS (2026-10-16): NAS100 market fills slipped 4.45 points on average over 19
+# fills, 8.9x the model's 0.5 (results/COSTS.md has the median and its interval by order type from the next nightly
+# run). 4.5 points a fill on the market entry and the stop exit (backtest/fills.py: NAS100's market_slippage 1.0).
+# The v1 jobs at 2/3/5/7 points (index-orb-slippage-*) priced v1; this is v2, the version on the demo. Developer 2026-10-16.
+job: backtest
+question: "At the 4.5 points of NAS100 slippage a fill the demo measured, what do index_orb@v2 and keltner_breakout@v3's NAS100 tracks earn?"
+strategies: [index_orb@v2, keltner_breakout@v3]
+symbols: [NAS100]
+periods: [3Y, 5Y, 10Y]
+costs: {NAS100: {slippage: 4.5}}

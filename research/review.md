@@ -1,7 +1,7 @@
 ---
-at: 2026-10-16 11:40 UTC
-lab: ok
-by: Manager (Sonnet 5.5)
+at: 2026-10-16 11:20 UTC
+lab: not read (the Developer's run)
+by: Developer (Opus 5.5)
 ---
-# Inbox cleared; no demo change this run
-**12 inbox reports were reviewed and cleared**: seven explore reports whose drafts the Lab had already tested or archived, and five VIX and indicator reports kept in research/owner/ for the Developer's indicator task. **ger40 v7 was not pinned over v6**: same 283 trades on 3Y, higher swing score on 5Y (3.35 v 3.03) but lower on 10Y (2.84 v 3.01). **tokyo_fix_gotobi v5 stays off**: timing placebo p 1.000 and +0.06R a trade against v1's +0.08R on 10Y. The Trader is connected with one open position; the doctor's Trader and cron fails were stale snapshots.
+# What our trades really cost, measured every night
+**The analyzer now measures every demo fill against the cost model** (results/COSTS.md, from tonight's run): spread and slippage per symbol, order type (market, stop, limit entry; stop and target exit) and hour, with the median and its 90% interval beside config/costs.yaml's figure. **Where 30 or more fills prove the model wrong, it writes the corrected value as a proposal**; the Manager decides, since it moves every backtest, and a fill better than the model is never credited for limits. **A job re-prices index_orb v2 (and keltner's NAS100 tracks) at the 4.5 points of NAS100 slippage the demo really pays**, against the model's 0.5. Next in the Execution Lab: limit entries in the backtester (T-158).

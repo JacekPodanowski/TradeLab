@@ -160,6 +160,26 @@ LEGEND N=trades WR=win% E=avg R/trade CI=90% CI of E, clustered by exit day PF=p
 trades 212 | E +0.07 | P/L +1,480 | best day +14.2R | worst -9.8R | gaps 3 (total 11h40m) | errors 4 (see HEALTH)
 ```
 
+## COSTS.md (nightly: the measured cost model, T-157)
+
+`analyzer/costs.py`, the Execution Lab's part 1 (IDEAS.md D-03): every fill the Trader made, against
+config/costs.yaml's figure for the same order type and hour (backtest/fills.py's reading: a stop entry and a stop exit
+pay `slippage`, a market order `market_slippage` x `slippage`, a limit entry and a take-profit nothing; the spread is
+`spread` x the local hour's `spread_by_hour` factor).
+- **Samples:** entry slippage from the `open` rows (a market order against the quote it took; a stop or limit entry
+  against its order price, `order_type`), exit slippage from the `trade` rows (SL / BE / TRAIL against the stop it
+  left on, TP against its target; `OFFLINE_*` closes are no fills), the spread from the `open` rows at the signal
+  bar's close. + = worse for us; price units; every fill since the start (one per position).
+- **Per symbol x order type** (and per local hour in results/data/costs_measured.csv): the count, the median and its
+  distribution-free 90% interval (order statistics), the model, `x model`. The spread's `x model` is the median of
+  measured / model at each fill's own hour, so the hour factors are already in it.
+- **Proposals, never the switch:** with ≥ 30 fills of one symbol and type and an interval that excludes the model, the
+  suggested config/costs.yaml value (a market order's slippage divided by its `market_slippage` share; the spread's
+  good-hours figure x the median ratio). Fewer fills: `descriptive (n < 30)`. A limit or target filled better than
+  the model's 0 is never credited. **Changing config/costs.yaml is the Manager's reviewed step** (it moves every
+  backtest: the reason in its comment).
+- SUMMARY.md → COSTS stays the 30-day per-symbol view that feeds W-SLIP and W-COST.
+
 ## REVIEW.md
 
 Items that need a human only. Each has a recommendation and the one-line reason:
