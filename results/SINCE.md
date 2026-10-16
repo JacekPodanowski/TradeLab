@@ -2,7 +2,7 @@
 
 What the Lab produced since the Manager's and the Inventor's last run, then the decisions left for each. Read this first, open a report only for a line that needs it (MANAGER.md 0, INVENTOR.md 0). Written by lab-sync; numbers are the analyzer's.
 
-Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only (at the measured speed).
+Research queue: empty: the cores are free.
 
 ## Manager: since its last run (2026-10-15 23:17, f533f9b)
 - backfill: 10 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
@@ -14,9 +14,9 @@ Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only 
   - pgo_breakout: needs_more_data (edge +0.14 R (q 0.029), +0.00R/trade, CI spans 0)
   - fvg_midpoint_reaction: rejected (no edge: excess +0.01 R, 90% CI top +0.01 < 0.1; as a trade -0.34R after costs on 174936)
 - job answers: 22 new → results/jobs/<name>.md: auto-placebo-golden_master-v10, auto-placebo-index_orb-v2, auto-placebo-keltner_d1_trend-v2 …
-- evolver: 3 search(es) → results/EVOLVER.md: 3 kept, 0 refused, 0 error(s)
+- evolver: 6 search(es) → results/EVOLVER.md: 6 kept, 0 refused, 0 error(s)
   - golden_master: nothing (no evolution holds on check: at least the base's score there, on a total above 0)
-  - pgo_breakout_f: noise (the climb finds as much on shuffled prices: gain +0.806R a trade; 2 of 2 shuffled paths at)
+  - keltner_d1_trend: nothing (no evolution: no step better on train, at full and half steps)
 - drafts from the free agents → research/intake.jsonl: 16 archived, 13 imported
 - archived: 23 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-16 · **ema200_adx_gold_cross** · 3Y +0.129R/tr on 782 works now, but 10Y -155.8R (-0.06R/tr) on 2515: a new regime, or l
@@ -42,9 +42,9 @@ Decisions left for the Manager:
   - pgo_breakout: needs_more_data (edge +0.14 R (q 0.029), +0.00R/trade, CI spans 0)
   - fvg_midpoint_reaction: rejected (no edge: excess +0.01 R, 90% CI top +0.01 < 0.1; as a trade -0.34R after costs on 174936)
 - job answers: 20 new → results/jobs/<name>.md: auto-placebo-golden_master-v10, auto-placebo-keltner_d1_trend-v2, auto-placebo-tokyo_fix_gotobi-v4 …
-- evolver: 3 search(es) → results/EVOLVER.md: 3 kept, 0 refused, 0 error(s)
+- evolver: 6 search(es) → results/EVOLVER.md: 6 kept, 0 refused, 0 error(s)
   - golden_master: nothing (no evolution holds on check: at least the base's score there, on a total above 0)
-  - pgo_breakout_f: noise (the climb finds as much on shuffled prices: gain +0.806R a trade; 2 of 2 shuffled paths at)
+  - keltner_d1_trend: nothing (no evolution: no step better on train, at full and half steps)
 - drafts from the free agents → research/intake.jsonl: 9 archived, 13 imported
 - archived: 12 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-16 · **tokyo_fix_runup_long** · 3Y -0.06R/tr ±0.05 on 492: loses now, the interval is below 0

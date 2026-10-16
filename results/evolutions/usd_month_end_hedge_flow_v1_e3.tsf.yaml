@@ -1,0 +1,94 @@
+# Evolution e3 of usd_month_end_hedge_flow@v1 (C-0295): for reading only, never loaded, backfilled or traded.
+# The chain's version, if any, is in strategies/usd_month_end_hedge_flow/; results/EVOLUTIONS.md.
+tsf: '1.2'
+meta:
+  id: usd_month_end_hedge_flow
+  version: 1e3
+  name: Month-end dollar hedge flow into the London 4 pm fix
+  author: inventor
+  created: 2026-10-16
+  scope: {type: general}
+  description: '[GENERAL] Works on: EURUSD, GBPUSD, AUDUSD, NZDUSD M15. On the month''s last weekday, at 13:00 London:
+    when US500 rose more than 0.5% over the last 21 daily bars, buy the pair (sell dollars); when it fell more than
+    0.5%, sell it. Out at 16:00 London (the WM/R fix); a stop of 0.6 daily ATR.'
+  tags: [fix, month-end, flow, fx, invented]
+  lineage:
+    parent: usd_month_end_hedge_flow@v1
+    origin: evolver
+    created: 2026-10-16T02:41Z
+    changes:
+    - path: evolution.optional_filters.inv_trend_short_min
+      from: 'off'
+      to: 'on'
+      invented: {feature: trend, op: '>=', cut: 1.731, side: short}
+    - path: evolution.optional_filters.inv_range20_min
+      from: 'off'
+      to: 'on'
+      invented: {feature: range20, op: '>=', cut: 0.6, side: null}
+    - path: market.symbols
+      from: [EURUSD, GBPUSD, AUDUSD, NZDUSD]
+      to: [EURUSD, GBPUSD, AUDUSD, NZDUSD, USDJPY, EURJPY, GBPJPY]
+      group: jpy
+    - {path: params.sl_atr, from: 0.6, to: 0.5}
+    evidence:
+      chain: C-0295
+      evolution: 3
+      why: 'the climb (T-69): each step better than the one before on train (decide.climb_better: by the swing score
+        since T-120), the pick at least the base''s score with a total above 0 on check (decide.climb_check)'
+      steps: ['+inv_trend_short_min [invented: trend >= 1.731 (short)]; +inv_range20_min [invented: range20 >= 0.6]',
+        '+group jpy: USDJPY,EURJPY,GBPJPY (symbol)', sl_atr 0.6→0.5]
+      window:
+        train: ['2016-04-01', '2023-04-01']
+        check: ['2023-04-01', '2026-04-01']
+      train:
+        base: {n: 312, total_r: -6.16, r_per_trade: -0.02, score: -0.32}
+        new: {n: 209, total_r: 48.94, r_per_trade: 0.234, score: 2.462}
+      check: {base: null, new: null}
+      invented: ['+inv_trend_short_min [invented: trend >= 1.731 (short)]', '+inv_range20_min [invented: range20
+          >= 0.6]']
+market:
+  symbols: [EURUSD, GBPUSD, AUDUSD, NZDUSD, USDJPY, EURJPY, GBPJPY]
+  timeframes: [M15]
+  context_timeframes: [D1]
+session:
+  timezone: Europe/London
+  days: [mon, tue, wed, thu, fri]
+  entry_windows:
+  - ['13:00', '13:15']
+  flatten: {before_weekend: false}
+  max_hold: 4h
+params: {lookback: 21, move_pct: 0.5, sl_atr: 0.5}
+indicators:
+  spx_m: {fn: roc, length: $lookback, tf: D1, symbol: US500}
+  atr: {fn: atr, length: 14, tf: D1}
+  inv_sma50: {fn: sma, source: close, length: 50}
+  inv_atr14: {fn: atr, length: 14}
+filters:
+  both:
+  - {name: last_weekday, when: trading_days_to_month_end() == 0}
+  - {name: inv_range20_min, when: '((close - lowest(low, 20)) / (highest(high, 20) - lowest(low, 20))) >= 0.6'}
+  short:
+  - {name: inv_trend_short_min, when: ((close - inv_sma50) / inv_atr14) >= 1.731}
+open:
+  long:
+    trigger: time_is('13:00') and spx_m > $move_pct
+    order: {type: market}
+  short:
+    trigger: time_is('13:00') and spx_m < -$move_pct
+    order: {type: market}
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss: {atr: $sl_atr}
+  exit_when: hour_of_day() >= 16
+evolution:
+  tune:
+    move_pct:
+      role: entry
+      choices: [0.0, 0.5, 1.5]
+    sl_atr: {role: stop, min: 0.4, max: 1.2, step: 0.2}
+  constraints: []
+  optional_filters:
+  - {name: inv_trend_short_min, when: ((close - inv_sma50) / inv_atr14) >= 1.731, side: short}
+  - {name: inv_range20_min, when: '((close - lowest(low, 20)) / (highest(high, 20) - lowest(low, 20))) >= 0.6'}
+risk: {size: default}

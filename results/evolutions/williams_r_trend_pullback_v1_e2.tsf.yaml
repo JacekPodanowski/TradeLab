@@ -1,0 +1,97 @@
+# Evolution e2 of williams_r_trend_pullback@v1 (C-0296): for reading only, never loaded, backfilled or traded.
+# The chain's version, if any, is in strategies/williams_r_trend_pullback/; results/EVOLUTIONS.md.
+tsf: '1.2'
+meta:
+  id: williams_r_trend_pullback
+  version: 1e2
+  name: Williams %R midline pullback in a 200-EMA uptrend
+  author: webharvester
+  created: 2026-10-16
+  scope: {type: general}
+  description: '[GENERAL] Works on: XAUUSD, EURUSD, BTCUSD. Williams %R = 100*(close - highest(high,n)) / (highest(high,n)
+    - lowest(low,n)); it runs 0 (top of the n-bar range) to -100 (bottom). Rule: while price is above its 200-period
+    EMA, buy when %R crosses back up through -50 (trend pullback), and stand aside below the EMA. Exit on a close
+    back under the EMA or the protective stop. Source: arxum.com "Williams %R: The Oversold Bounce Is a Trap" (8y,
+    net of fees; OOS profit factors: gold 2.26, EUR/USD 1.58, BTC 1.39). Formula/licence: TA-Lib WILLR (BSD-3),
+    https://ta-lib.org/functions/willr.html
+
+    '
+  tags: [trend, pullback, oscillator, williams]
+  lineage:
+    parent: williams_r_trend_pullback@v1
+    origin: evolver
+    created: 2026-10-16T02:49Z
+    changes:
+    - path: evolution.optional_filters.inv_trend_max
+      from: 'off'
+      to: 'on'
+      invented: {feature: trend, op: <=, cut: -0.4, side: null}
+    - path: evolution.optional_filters.inv_trend_h4_max
+      from: 'off'
+      to: 'on'
+      invented: {feature: trend_h4, op: <=, cut: 0.085, side: null}
+    - {path: params.sl_atr, from: 2.0, to: 1.75}
+    evidence:
+      chain: C-0296
+      evolution: 2
+      why: 'the climb (T-69): each step better than the one before on train (decide.climb_better: by the swing score
+        since T-120), the pick at least the base''s score with a total above 0 on check (decide.climb_check)'
+      steps: ['+inv_trend_max [invented: trend <= -0.4]; +inv_trend_h4_max [invented: trend_h4 <= 0.085]', sl_atr
+          2.0→1.75]
+      window:
+        train: ['2016-04-01', '2023-04-01']
+        check: ['2023-04-01', '2026-04-01']
+      train:
+        base: {n: 599, total_r: -14.76, r_per_trade: -0.025, score: -0.443}
+        new: {n: 108, total_r: 25.23, r_per_trade: 0.234, score: 1.525}
+      check: {base: null, new: null}
+      invented: ['+inv_trend_max [invented: trend <= -0.4]', '+inv_trend_h4_max [invented: trend_h4 <= 0.085]']
+  source: indicator-sources-formulas-and-licences#2
+market:
+  symbols: [XAUUSD, EURUSD, BTCUSD]
+  timeframes: [H4]
+  context_timeframes: [D1]
+session:
+  timezone: UTC
+  days: [mon, tue, wed, thu, fri]
+  entry_windows:
+  - ['00:00', '23:59']
+  flatten: {before_weekend: false}
+  max_hold: 120h
+params: {n: 14, ema_len: 200, mid: -50.0, sl_atr: 1.75}
+indicators:
+  atr: {fn: atr, length: 14}
+  ema: {fn: ema, length: $ema_len}
+  inv_sma50: {fn: sma, source: close, length: 50}
+  inv_atr14: {fn: atr, length: 14}
+  inv_ema50_h4: {fn: ema, source: close, length: 50, tf: H4}
+filters:
+- {name: uptrend, when: close > ema}
+- {name: inv_trend_max, when: ((close - inv_sma50) / inv_atr14) <= -0.4}
+- {name: inv_trend_h4_max, when: ((close - inv_ema50_h4) / inv_atr14) <= 0.085}
+open:
+  long:
+    trigger: close > ema and cross_above(((close - highest(high, $n)) / (highest(high, $n) - lowest(low, $n))) *
+      100.0, $mid)
+    order: {type: market}
+  max_per_day: 2
+  one_position: true
+close:
+  stop_loss: {atr: $sl_atr}
+  time_exit_bars: 120
+  exit_when: {long: close < ema}
+evolution:
+  tune:
+    n:
+      role: entry
+      choices: [7, 10, 14, 21]
+    ema_len:
+      role: filter
+      choices: [100, 150, 200]
+    mid: {role: entry, min: -60.0, max: -40.0, step: 5.0}
+    sl_atr: {role: stop, min: 1.0, max: 3.0, step: 0.5}
+  constraints: []
+  optional_filters:
+  - {name: inv_trend_max, when: ((close - inv_sma50) / inv_atr14) <= -0.4}
+  - {name: inv_trend_h4_max, when: ((close - inv_ema50_h4) / inv_atr14) <= 0.085}
+risk: {size: default}
