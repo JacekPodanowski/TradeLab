@@ -1,6 +1,6 @@
 ---
 at: 2026-10-16 11:40 UTC
-lab: queue empty before this run
+lab: broken: the harvester's free topics time out (restarted 22:15 UTC; watch at the next run)
 by: Inventor (Opus 5.5)
 ---
 # golden_master is the drift; the 12-month gate goes to supertrend

@@ -7,7 +7,7 @@ meta:
   created: '2026-10-16'
   scope:
     type: general
-  description: '[GENERAL] Works on: BTCUSD, XAUUSD, NAS100, GER40 H1 and H4, XTIUSD H4. Long only. v6 and one change: the oil H1 track is dropped (market.avoid).'
+  description: '[GENERAL] Works on: BTCUSD, XAUUSD, NAS100, XTIUSD, GER40 (GER40 H1 and H4, XTIUSD H4 only). Long only. v6 and one change: the oil H1 track is dropped (market.avoid).'
   tags:
   - trend
   - breakout

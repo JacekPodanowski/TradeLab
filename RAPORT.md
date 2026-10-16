@@ -27,6 +27,7 @@ The date of the owner's last audit: when the owner reads the brief and clears th
 
 ## Keeper
 
+- 2026-10-16 22:15 UTC · harvester restarted (its free topics time out again: 9 failed, two tries each); keltner_breakout v8's description line fixed for the nightly scope test (on branch main-hwu3bz, not yet on main); the old branch claude/jolly-wright-upi2yc for the owner
 - 2026-10-16 10:20 UTC · harvester restarted (its free topics time out again since 10-15); two candidates for the owner (ger40 v7, tokyo v5: placebo and 3x stress pass, not switched); T-154 skipped (PC only)
 - 2026-10-15 22:25 UTC · harvester restarted (its free topics still time out; T-145 watches); T-151 done; T-133: the six discovered formations are needs_more_data and their charts are missing (T-163 to Opus 2); three switch candidates for the owner (For you)
 

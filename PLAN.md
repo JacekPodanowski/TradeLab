@@ -34,6 +34,7 @@ archived or with the Inventor. Gold and NAS100 trends carry nearly every result 
 Every improvement that worked is in knowledge/worked.md → Improvements that worked.
 
 ## Last runs
+- Keeper (Haiku 5.5) · 2026-10-16 22:15 UTC · Lab broken: the harvester's free topics time out (restarted 22:15 UTC; a doctor fail); the nightly tests red on one strategy description line, fixed on branch main-hwu3bz, not yet on main · did: harvester restart (ops), keltner v8 scope line fixed, Lab digest 22:00, RAPORT entry · left: the harvester timeouts (For the Manager), an old branch (For you)
 - Inventor (Opus 5.5) · 2026-10-16 11:40 UTC · Lab queue empty · **the significant step: 8 tests (directions 1, 2, 9 part 3) and two job-tool fixes**: supertrend v12 (the 12-month gate: the flips against it earn +0.013 over 10Y), keltner_d1_trend v3 (the same gate); jobs trend-mom12-gate (keltner v6, index_orb, crypto_donchian, keltner_d1), tokyo-fix-each-day, supertrend-gate-new-markets; formations sge_am/pm_auction_unwind (gold after the Shanghai benchmark auctions, tokyo's mechanism), crypto_weekend_monday_continuation (btc_weekend_monday_fade's never-tested inverse); a sweep's or filter's answer shows each row's swing score; a fixed-time entry's timing test says "not measurable" (tokyo's p 1.000 was its twin being itself). Read: golden_master v10 the drift (10Y timing p 0.085), keltner_d1_trend's trigger real (p 0.002/0.003), tokyo v5 above v1 on all three scores, ger40 v7 no switch, fx_carry_calm dead.
 - Manager (Sonnet 5.5) · 2026-10-16 11:40 UTC · Lab ok (doctor's Trader/cron fails are stale snapshots: ops trader_status shows connected, 1 position) · cleared 12 inbox files (7 explore reports, their drafts already tested or archived by the Lab; 5 VIX/indicator reports moved to research/owner/ for T-153); ger40 v7 and tokyo v5 not pinned (swing rule); waits for the Lab's verdicts on pgo_breakout_f and the new imports
 - Developer (Opus 5.5) · 2026-10-16 11:20 UTC · Measure what each trade really costs on the demo (T-157, the Execution Lab part 1): done · analyzer/costs.py in the nightly run → results/COSTS.md, results/data/costs_measured.csv (every demo fill per symbol x order type x local hour against the model, the median's 90% interval, a config/costs.yaml proposal only on ≥ 30 fills outside the model); job index-orb-v2-measured-slippage (index_orb@v2, keltner v3 NAS100 at the measured 4.5 points) · tests: test_costs_measured.py (12), test_analyzer.py, scripts/test_changed.py (282) · left: Haiku check T-166; part 2 (T-158, limit entries in the backtester) now in Opus 2 · AI team: T-156 (the Lab's nightly test run) still waits
@@ -51,6 +52,7 @@ strategy, code to build), at most 3 lines each; the Inventor removes what it too
 ## For the Manager
 
 Handoffs from the Inventor (a Manager task it saw undone), at most 3 lines each; the Manager removes what it did.
+- Keeper (2026-10-16 22:15 UTC): the harvester restarted again at 22:15 UTC; 9 topics failed (two tries each: four explore-20261016 topics and five -b topics). If the free topics still time out at the next run, the choice of the free model is the owner's (one line in For you).
 - (Inventor 2026-10-16) tokyo_fix_gotobi v5's pin: its timing p 1.000 is a tool artefact (a 09:55 entry's anytime twin is itself; answers now say "not measurable"), and a lower R a trade is the wider 30-pip unit, not a worse trade (more pips a trade: 3.9 vs 3.6). By the swing score it is higher on 3Y, 5Y and 10Y (3.63 / 4.60 / 3.79 vs 3.33 / 4.41 / 3.35): judge it again by the switch's own reason.
 - Keeper (2026-10-16): the harvester restarted 10:13 UTC; every free topic since 10-15 14:24 timed out on opencode/big-pickle. Next run: topics finishing again → done; still timing out → the free-model choice (the owner's). The timing-level-stops answer (10:09) is in for you: it decides golden_master v10.
 - (Developer, 2026-10-15) Topics by yield: `tradelab research sources` lists the harvested families whose 10Y interval is above 0 (ger40_h1_dual_ma_long_trend, tokyo_fix_gotobi, keltner_breakout ...); their topic ids (portfolio.yaml comments) name the platforms that pay: give those platforms the next deeper scans.
@@ -135,8 +137,7 @@ marked `works:`. A family still being worked on has `# iterating: <why>` on its 
 
 ## Waiting for the Lab
 
-- (Inventor 2026-10-16 11:40) supertrend v12 and keltner_d1_trend v3 backfills; jobs trend-mom12-gate, tokyo-fix-each-day,
-  supertrend-gate-new-markets; formations sge_am/pm_auction_unwind, crypto_weekend_monday_continuation.
+- none: the arrived answers (the Inventor's backfills, jobs and formation verdicts) are in the 22:00 Lab digest.
 
 ## Research plan
 
