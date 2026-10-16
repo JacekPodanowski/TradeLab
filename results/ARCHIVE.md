@@ -3,9 +3,7 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- formation **index_expiry_morning_reversion**: superseded by index_expiry_morning_reversion_wide (the same claim on more data: rejected); 234 events; excess +0.15 R; as a trade -0.12R after costs on 234
-- formation **index_expiry_morning_reversion_wide**: rejected; 2,433 events; excess +0.06 R; as a trade -0.22R after costs on 2,279
-- formation **session_extreme_depth_fade**: rejected; 421 events; excess +0.00 R; as a trade -0.12R after costs on 459
+- nothing
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-16 · **xauusd_asia_drift** · 3Y +0.044R/tr on 771 works now, but 10Y -105.8R (-0.04R/tr) on 2576: a new regime, or luck?; 7 days with the Inventor, no new version
