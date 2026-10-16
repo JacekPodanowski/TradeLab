@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** running `market-data-apis-for-indicators-and-vix` since 2026-10-16T00:41:16Z
+**Agent:** idle
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -18,12 +18,12 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `vix-risk-off-filter-rules-after-costs` | result in research/inbox/free/vix-risk-off-filter-rules-after-costs.md (2026-10-16) · 20 searches of about 10 |
 | `indicator-sources-formulas-and-licences` | result in research/inbox/free/indicator-sources-formulas-and-licences.md (2026-10-16) · 28 searches of about 15 |
 | `indicator-libraries-open-source-catalogue` | result in research/inbox/free/indicator-libraries-open-source-catalogue.md (2026-10-16) · 3 searches of about 10 |
-| `market-data-apis-for-indicators-and-vix` | running |
-| `explore-20261015-0230` | result in research/inbox/free/explore-20261015-0230.md (2026-10-15) · 14 searches of about 15 |
+| `market-data-apis-for-indicators-and-vix` | result in research/inbox/free/market-data-apis-for-indicators-and-vix.md (2026-10-16) · 39 searches of about 15 |
 | `explore-20261015-0250` | result in research/inbox/free/explore-20261015-0250.md (2026-10-15) · 63 searches of about 15 |
 | `explore-20261015-0314` | result in research/inbox/free/explore-20261015-0314.md (2026-10-15) · 38 searches of about 15 |
 | `explore-20261015-0325` | result in research/inbox/free/explore-20261015-0325.md (2026-10-15) · 18 searches of about 15 |
 | `explore-20261015-0344` | result in research/inbox/free/explore-20261015-0344.md (2026-10-15) · 21 searches of about 15 |
+| `explore-20261016-0047` | result in research/inbox/free/explore-20261016-0047.md (2026-10-16) · 36 searches of about 15 |
 
 ## Imports
 
@@ -31,6 +31,7 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-10-16 | `formations/td_sequential_setup9_reversal.yaml` | explore-20261016-0047#1 | testing |
 | 2026-10-16 | `formations/pgo_breakout.yaml` | indicator-libraries-open-source-catalogue#5 | testing |
 | 2026-10-16 | `strategies/williams_r_trend_pullback/v1.tsf.yaml` | indicator-sources-formulas-and-licences#2 | testing |
 | 2026-10-16 | `strategies/aroon_cross/v1.tsf.yaml` | indicator-sources-formulas-and-licences#1 | testing |
@@ -50,4 +51,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-15 | `strategies/vortex_approx_15m/v1.tsf.yaml` | explore-20261015-0106#1 | testing |
 | 2026-10-15 | `rsi_divergence_reversal_h4` | explore-20261015-0047#2 | archived: 3Y +0.004R/tr on 647 (not above +0.02: no edge now), 10Y -208.2R (-0.12R/tr) on  |
 | 2026-10-15 | `hidden_rsi_divergence_cont` | explore-20261015-0047#1 | archived: 3Y -0.032R/tr on 2239 (not above +0.02: no edge now), 10Y -466.3R (-0.06R/tr) on |
-| 2026-10-15 | `crt_sweep_entry` | explore-20261015-0017#4 | archived: 3Y -0.16R/tr ±0.01 on 28913: loses now, the interval is below 0 |

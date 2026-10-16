@@ -1,0 +1,78 @@
+# Evolution e1 of golden_master@v10 (C-0291): for reading only, never loaded, backfilled or traded.
+# The chain's version, if any, is in strategies/golden_master/; results/EVOLUTIONS.md.
+tsf: '1.2'
+meta:
+  id: golden_master
+  version: 10e1
+  name: Golden Master, 4R, break-even 1.5R, only above the daily SMA 200
+  author: inventor
+  created: 2026-10-16
+  scope: {type: general}
+  description: '[GENERAL] Works on: XAUUSD H1. Long only. v7 (MACD crossing up below zero in an EMA 200 uptrend,
+    stop the 4-bar low, break-even at 1.5R, 4R target) and one change: no entry while the close is below the daily
+    (D1) SMA 200.'
+  tags: [trend, pullback, momentum, invented]
+  lineage:
+    parent: golden_master@v10
+    origin: evolver
+    created: 2026-10-16T00:48Z
+    changes:
+    - path: evolution.optional_filters.inv_hour_max
+      from: 'off'
+      to: 'on'
+      invented: {feature: hour, op: <=, cut: 13.0, side: null}
+    evidence:
+      chain: C-0291
+      evolution: 1
+      why: 'the climb (T-69): each step better than the one before on train (decide.climb_better: by the swing score
+        since T-120), the pick at least the base''s score with a total above 0 on check (decide.climb_check)'
+      steps: ['+inv_hour_max [invented: hour <= 13]']
+      window:
+        train: ['2016-04-01', '2023-04-01']
+        check: ['2023-04-01', '2026-04-01']
+      train:
+        base: {n: 170, total_r: -4.23, r_per_trade: -0.025, score: -0.187}
+        new: {n: 112, total_r: 17.12, r_per_trade: 0.153, score: 0.875}
+      check: {base: null, new: null}
+      invented: ['+inv_hour_max [invented: hour <= 13]']
+market:
+  symbols: [XAUUSD]
+  timeframes: [H1]
+  context_timeframes: [H4, D1]
+session:
+  timezone: UTC
+  days: [mon, tue, wed, thu, fri]
+  entry_windows:
+  - ['00:00', '23:59']
+  flatten: {before_weekend: false}
+  max_hold: 72h
+params: {ema_len: 200, stop_bars: 4, rr: 4.0, be_at_r: 1.5}
+indicators:
+  ema200: {fn: ema, length: $ema_len}
+  macd: {fn: macd, fast: 12, slow: 26, signal: 9}
+  sllow: {fn: lowest, length: $stop_bars}
+  sma_d: {fn: sma, length: 200, tf: D1}
+filters:
+- {name: d1_above_sma200, when: close > sma_d}
+- {name: inv_hour_max, when: hour_of_day() <= 13}
+open:
+  long:
+    trigger: close > ema200 and cross_above(macd.line, macd.signal) and macd.line < 0 and macd.hist > macd.hist[1]
+    order: {type: market}
+  max_per_day: 5
+  one_position: true
+close:
+  stop_loss: {price: sllow}
+  take_profit: {r: $rr}
+  break_even: {at_r: $be_at_r}
+evolution:
+  tune:
+    ema_len: {role: filter, min: 150, max: 250, step: 25}
+    stop_bars:
+      role: stop
+      choices: [3, 4, 5, 6]
+    rr: {role: target, min: 2.0, max: 6.0, step: 0.5}
+    be_at_r: {role: exit, min: 1.0, max: 2.0, step: 0.25}
+  optional_filters:
+  - {name: inv_hour_max, when: hour_of_day() <= 13}
+risk: {size: default}

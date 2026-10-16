@@ -3,11 +3,11 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- formation **fib_0618_retracement_bounce**: rejected (its inverse too); 16,949 events; excess -0.03 R
-- formation **fib_control_0700_retracement_bounce**: rejected; 15,012 events; excess -0.02 R; as a trade -0.15R after costs on 19,583
+- strategy **tokyo_fix_runup_long**: 3Y -0.06R/tr ±0.05 on 492: loses now, the interval is below 0
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-16 · **xauusd_asia_drift** · 3Y +0.044R/tr on 771 works now, but 10Y -105.8R (-0.04R/tr) on 2576: a new regime, or luck?; 7 days with the Inventor, no new version
+- strategy: 2026-10-16 · **tokyo_fix_runup_long** · 3Y -0.06R/tr ±0.05 on 492: loses now, the interval is below 0
 - strategy: 2026-10-16 · **orb_dynamic_range** · 3Y +0.039R/tr on 1525 works now, but 10Y -227.2R (-0.05R/tr) on 5047: a new regime, or luck?; 7 days with the Inventor, no new version
 - strategy: 2026-10-16 · **opex_week_long** · 3Y +0.250R/tr on 108 works now, but 10Y -11.8R (-0.03R/tr) on 359: a new regime, or luck?; 7 days with the Inventor, no new version
 - strategy: 2026-10-16 · **opening_range_breakout** · 3Y +0.021R/tr on 4594 works now, but 10Y -728.2R (-0.05R/tr) on 15279: a new regime, or luck?; 7 days with the Inventor, no new version
