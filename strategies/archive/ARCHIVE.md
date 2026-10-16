@@ -129,3 +129,4 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-16 · **tokyo_fix_runup_long** · 3Y -0.06R/tr ±0.05 on 492: loses now, the interval is below 0
 - 2026-10-16 · **aroon_cross** · 3Y -0.017R/tr on 3485 (not above +0.02: no edge now), 10Y -560.7R (-0.05R/tr) on 11071: none overall
 - 2026-10-16 · **btc_altcoin_leadlag_m5** · 3Y -0.32R/tr ±0.03 on 1125: loses now, the interval is below 0
+- 2026-10-16 · **thestrat_ftfc** · 3Y -0.11R/tr ±0.01 on 61058: loses now, the interval is below 0

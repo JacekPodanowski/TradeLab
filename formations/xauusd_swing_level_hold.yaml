@@ -1,0 +1,53 @@
+# Harvested from explore-20261016-0147#2 by the free research agents (2026-10-16); imported untested (T-64).
+formation: '1'
+id: xauusd_swing_level_hold
+name: Gold holds a prior swing level with EMA 9/21 aligned
+kind: continuation
+source:
+  type: practitioner
+  ref: r/algotrading, u/uponmars_, 'Gold swing model' (2026-09-20)
+  link: https://www.reddit.com/r/algotrading/comments/1wledqw/gold_swing_model/
+  summary: 'Claimed M1 gold model: price comes within 0.3 ATR of a swing level, holds the right side of it, and EMA 9 / EMA
+    21 are aligned with the direction, plus "enough volatility". The author reports 4,521 trades at 72.7% wins and +81% gross
+    May 2025-Jul 2026, and ~36% net after ~0.01% a trade; only 5 live days of confirmation (12%, 65% wins). No stop, target
+    or holding time is stated.
+
+    '
+  harvest: explore-20261016-0147#2
+description: 'First touch of a prior swing low/high on M1 gold: price steps into a 0.3-ATR band above the last swing low (or
+  below the last swing high) after not being in that band on the previous bar, closes back on the correct side of the level,
+  and EMA 9 is aligned with EMA 21.
+
+  '
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - M1
+  - M5
+session:
+  timezone: UTC
+  windows:
+  - - 00:00
+    - '23:59'
+params: {}
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  ema9:
+    fn: ema
+    length: 9
+  ema21:
+    fn: ema
+    length: 21
+  st:
+    fn: structure
+detect:
+  long: low <= st.last_low + 0.3*atr and low[1] > st.last_low + 0.3*atr and close > st.last_low and ema9 > ema21
+  short: high >= st.last_high - 0.3*atr and high[1] < st.last_high - 0.3*atr and close < st.last_high and ema9 < ema21
+claim:
+  horizon_bars: 30
+  direction: with
+  move_atr: 1.0
+status: untested

@@ -4,7 +4,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 
 - **waits:** no
 - **noise test:** C-0292 xauusd_h4_breakout_ema@v2: path 6 of 100, 0 of 5 at least as good as its gain +0.997R a trade
-- **climbing:** C-0292/N006 xauusd_h4_breakout_ema@v2, stage variants, e0, round 1, since 2026-10-16T01:45, 12 backtests (0 from backfill cells), 33 queued
+- **climbing:** C-0292/N006 xauusd_h4_breakout_ema@v2, stage variants, e2, round 4, since 2026-10-16T01:45, 337 backtests (0 from backfill cells), 24 queued
 
 ## Last search per family
 

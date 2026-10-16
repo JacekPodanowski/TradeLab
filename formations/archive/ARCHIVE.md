@@ -435,3 +435,4 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-16 · **td_sequential_setup9_reversal** · rejected; 51,827 events; excess +0.02 R; as a trade -0.20R after costs on 53,556
 - 2026-10-16 · **thestrat_312_continuation** · rejected; 13,278 events; excess -0.02 R; as a trade -0.22R after costs on 13,449
 - 2026-10-16 · **thestrat_momo_stack** (+ its inverse) · rejected (its inverse too); 95,740 events; excess -0.01 R
+- 2026-10-16 · **pairs_ratio_zscore_index** · rejected; 1,049 events; excess -0.04 R; as a trade -0.14R after costs on 1,374

@@ -3,13 +3,12 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- strategy **btc_altcoin_leadlag_m5**: 3Y -0.32R/tr ±0.03 on 1125: loses now, the interval is below 0
-- formation **thestrat_312_continuation**: rejected; 13,278 events; excess -0.02 R; as a trade -0.22R after costs on 13,449
-- formation **thestrat_momo_stack**: rejected (its inverse too); 95,740 events; excess -0.01 R
+- nothing
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-16 · **xauusd_asia_drift** · 3Y +0.044R/tr on 771 works now, but 10Y -105.8R (-0.04R/tr) on 2576: a new regime, or luck?; 7 days with the Inventor, no new version
 - strategy: 2026-10-16 · **tokyo_fix_runup_long** · 3Y -0.06R/tr ±0.05 on 492: loses now, the interval is below 0
+- strategy: 2026-10-16 · **thestrat_ftfc** · 3Y -0.11R/tr ±0.01 on 61058: loses now, the interval is below 0
 - strategy: 2026-10-16 · **orb_dynamic_range** · 3Y +0.039R/tr on 1525 works now, but 10Y -227.2R (-0.05R/tr) on 5047: a new regime, or luck?; 7 days with the Inventor, no new version
 - strategy: 2026-10-16 · **opex_week_long** · 3Y +0.250R/tr on 108 works now, but 10Y -11.8R (-0.03R/tr) on 359: a new regime, or luck?; 7 days with the Inventor, no new version
 - strategy: 2026-10-16 · **opening_range_breakout** · 3Y +0.021R/tr on 4594 works now, but 10Y -728.2R (-0.05R/tr) on 15279: a new regime, or luck?; 7 days with the Inventor, no new version
@@ -136,6 +135,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - formation: 2026-10-16 · **thestrat_momo_stack** (+ its inverse) · rejected (its inverse too); 95,740 events; excess -0.01 R
 - formation: 2026-10-16 · **thestrat_312_continuation** · rejected; 13,278 events; excess -0.02 R; as a trade -0.22R after costs on 13,449
 - formation: 2026-10-16 · **td_sequential_setup9_reversal** · rejected; 51,827 events; excess +0.02 R; as a trade -0.20R after costs on 53,556
+- formation: 2026-10-16 · **pairs_ratio_zscore_index** · rejected; 1,049 events; excess -0.04 R; as a trade -0.14R after costs on 1,374
 - formation: 2026-10-16 · **fib_control_0700_retracement_bounce** · rejected; 15,012 events; excess -0.02 R; as a trade -0.15R after costs on 19,583
 - formation: 2026-10-16 · **fib_0618_retracement_bounce** (+ its inverse) · rejected (its inverse too); 16,949 events; excess -0.03 R
 - formation: 2026-10-15 · **sixty_min_range_reversal** · rejected; 80,759 events; excess +0.01 R; as a trade -0.34R after costs on 103,814

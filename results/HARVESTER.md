@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** running `explore-20261016-0147` since 2026-10-16T01:47:48Z
+**Agent:** idle
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -23,7 +23,7 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `explore-20261016-0047` | result in research/inbox/free/explore-20261016-0047.md (2026-10-16) · 36 searches of about 15 |
 | `explore-20261016-0111` | result in research/inbox/free/explore-20261016-0111.md (2026-10-16) · 25 searches of about 15 |
 | `explore-20261016-0126` | result in research/inbox/free/explore-20261016-0126.md (2026-10-16) · 34 searches of about 15 |
-| `explore-20261016-0147` | running |
+| `explore-20261016-0147` | result in research/inbox/free/explore-20261016-0147.md (2026-10-16) · 10 searches of about 15 |
 
 ## Imports
 
@@ -31,11 +31,13 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-10-16 | `formations/xauusd_swing_level_hold.yaml` | explore-20261016-0147#2 | testing |
+| 2026-10-16 | `strategies/xauusd_cme_reopen_drift/v1.tsf.yaml` | explore-20261016-0147#1 | testing |
 | 2026-10-16 | `btc_altcoin_leadlag_m5` | explore-20261016-0126#2 | archived: 3Y -0.32R/tr ±0.03 on 1125: loses now, the interval is below 0 |
-| 2026-10-16 | `formations/pairs_ratio_zscore_index.yaml` | explore-20261016-0126#1 | testing |
+| 2026-10-16 | `pairs_ratio_zscore_index` |  | archived: rejected; 1,049 events; excess -0.04 R; as a trade -0.14R after costs on 1,374 |
 | 2026-10-16 | `thestrat_momo_stack` |  | archived: rejected (its inverse too); 95,740 events; excess -0.01 R |
 | 2026-10-16 | `thestrat_312_continuation` |  | archived: rejected; 13,278 events; excess -0.02 R; as a trade -0.22R after costs on 13,449 |
-| 2026-10-16 | `strategies/thestrat_ftfc/v1.tsf.yaml` | explore-20261016-0111#1 | testing |
+| 2026-10-16 | `thestrat_ftfc` | explore-20261016-0111#1 | archived: 3Y -0.11R/tr ±0.01 on 61058: loses now, the interval is below 0 |
 | 2026-10-16 | `td_sequential_setup9_reversal` |  | archived: rejected; 51,827 events; excess +0.02 R; as a trade -0.20R after costs on 53,556 |
 | 2026-10-16 | `formations/pgo_breakout.yaml` | indicator-libraries-open-source-catalogue#5 | testing |
 | 2026-10-16 | `strategies/williams_r_trend_pullback/v1.tsf.yaml` | indicator-sources-formulas-and-licences#2 | testing |
@@ -49,5 +51,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-15 | `overnight_first_half_reversal` |  | archived: rejected; 5,337 events; excess -0.01 R; as a trade -0.34R after costs on 9,894 |
 | 2026-10-15 | `strategies/index_event_day_ftse_uk100/v1.tsf.yaml` | explore-20261015-0230#1 | testing |
 | 2026-10-15 | `gold_rsi_extreme_ema_reversion` |  | archived: rejected; 880 events; excess +0.02 R; as a trade -0.06R after costs on 956 |
-| 2026-10-15 | `session_vwap_stretch_fade` |  | archived: rejected; 5,041 events; excess -0.01 R; as a trade -0.18R after costs on 9,310 |
-| 2026-10-15 | `strategies/liquidity_sweep_mtf_xauusd/v1.tsf.yaml` | explore-20261015-0201#1 | testing |
