@@ -1,4 +1,4 @@
-# Strategies against their yardsticks (2026-10-16 22:22 UTC)
+# Strategies against their yardsticks (2026-10-16 23:24 UTC)
 
 PLAN.md direction 9 part 2 (src/tradelab/research/compare.py): each trading version and each candidate against what it must beat. A **long-only** version (`drift`) against holding its symbol (results/BASELINES.md); **every** version against its random entries (the timing placebo: the same filters, stop and exits, entering at any moment). Scores are swing scores (total ÷ (daily sd × √days)): at equal swing a higher score earns more, so a strategy's R and a symbol's points compare. A verdict needs ≥ 100 trades in each period; the periods end where the 6-month holdout begins.
 
@@ -9,6 +9,7 @@ PLAN.md direction 9 part 2 (src/tradelab/research/compare.py): each trading vers
 | index_orb@v2 | trading | yes | – | +0.154 vs -0.006, p 0.001 · +0.155 vs -0.077, p 0.001 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
 | supertrend_ema200_trend@v9 | trading | yes | – | +0.123 vs -0.012, p 0.001 · +0.110 vs -0.038, p 0.001 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
 | ger40_h1_dual_ma_long_trend@v6 | drift | yes | beats holding: 1 (tracks) | +0.192 vs +0.037, p 0.003 · +0.126 vs +0.012, p 0.002 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
+| keltner_breakout@v6 | drift | yes | beats holding: 1, mixed: 1, holding is better: 1 (tracks) | +0.095 vs -0.018, p 0.001 · +0.073 vs -0.048, p 0.001 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
 | tokyo_fix_gotobi@v1 | trading | yes | – | +0.166 vs +0.166, p 1.000 · +0.078 vs +0.078, p 1.000 | not measurable: a fixed-time entry | 5Y beats luck · 10Y mixed |
 | bb_rsi_mean_reversion_h4@v1 | trading |  | – | +0.032 vs -0.022, p 0.033 · +0.003 vs -0.026, p 0.102 | mixed | 5Y luck can explain it · 10Y luck can explain it |
 | bb_rsi_mean_reversion_h4@v2 | trading |  | – | +0.038 vs -0.022, p 0.018 · +0.013 vs -0.025, p 0.038 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
@@ -26,13 +27,6 @@ PLAN.md direction 9 part 2 (src/tradelab/research/compare.py): each trading vers
 | golden_master@v7 | drift |  | mixed: 1 (tracks) | +0.318 vs -0.161, p 0.001 · +0.102 vs -0.212, p 0.001 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
 | ichimoku_gold_breakout@v1 | drift |  | mixed: 1 (tracks) | +0.057 vs +0.019, p 0.204 · +0.039 vs -0.009, p 0.074 | no better than random entries: the filters' drift | 5Y luck can explain it · 10Y luck can explain it |
 | index_orb@v4 | trading |  | – | +0.150 vs -0.016, p 0.001 · +0.153 vs -0.082, p 0.001 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
-| keltner_breakout@v2 | drift |  | beats holding: 1, mixed: 1, holding is better: 1 (tracks) | +0.033 vs -0.014, p 0.036 · +0.022 vs -0.034, p 0.002 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
-| keltner_breakout@v3 | drift |  | beats holding: 1, mixed: 3 (tracks) | +0.072 vs -0.020, p 0.001 · +0.049 vs -0.050, p 0.001 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
-| keltner_breakout@v4 | drift |  | beats holding: 1, mixed: 3 (tracks) | +0.074 vs -0.018, p 0.001 · +0.053 vs -0.048, p 0.001 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
-| keltner_breakout@v5 | drift |  | beats holding: 1, mixed: 4 (tracks) | +0.088 vs -0.024, p 0.001 · +0.066 vs -0.068, p 0.001 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
-| keltner_breakout@v6 | drift |  | beats holding: 1, mixed: 1, holding is better: 1 (tracks) | +0.095 vs -0.018, p 0.001 · +0.073 vs -0.048, p 0.001 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
-| keltner_breakout@v7 | trading |  | – | +0.040 vs -0.048, p 0.001 · +0.015 vs -0.082, p 0.001 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
-| keltner_breakout@v8 | drift |  | beats holding: 1, mixed: 1, holding is better: 1 (tracks) | +0.095 vs -0.018, p 0.001 · +0.073 vs -0.048, p 0.001 | beats random entries | not measured yet |
 | keltner_d1_trend@v1 | drift |  | under 100 trades | +0.281 vs +0.711, p 0.542 · +0.115 vs +0.256, p 0.465 | no better than random entries: the filters' drift | 5Y luck can explain it · 10Y luck can explain it |
 | keltner_d1_trend@v2 | drift |  | under 100 trades | +0.285 vs +0.711, p 0.599 · +0.122 vs +0.256, p 0.510 | no better than random entries: the filters' drift | 5Y luck can explain it · 10Y luck can explain it |
 | keltner_d1_trend@v3 | drift |  | under 100 trades | +0.321 vs +0.049, p 0.004 · +0.190 vs +0.026, p 0.011 | beats random entries | not measured yet |
@@ -66,6 +60,22 @@ Each cell: **the version's score / holding's score · worst drawdown in days of 
 |---|---|---|---|---|---|
 | GER40 H1 | 283 · 477 · 950 | 3.57 / 0.70 · dd -12 / -18 · trend 0.62 | 3.03 / 0.33 · dd -21 / -27 · trend 0.24 | 3.01 / 0.26 · dd -27 / -45 · trend -0.05 | beats holding |
 | whole version | 283 · 477 · 950 | 3.57 · dd -12 | 3.03 · dd -21 | 3.01 · dd -27 | no single yardstick |
+
+### keltner_breakout@v6
+
+| track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
+|---|---|---|---|---|---|
+| BTCUSD H1 | 177 · 270 · 446 | 1.35 / 0.12 · dd -17 / -36 · trend 0.43 | 1.97 / -0.65 · dd -19 / -38 · trend -0.13 | 2.34 · history from 2017-06-19 | no yardstick |
+| BTCUSD H4 | 53 · 81 · 158 | 1.79 / 0.12 · dd -9 / -36 · trend 0.43 | 1.91 / -0.65 · dd -18 / -38 · trend -0.13 | 2.19 · history from 2017-06-19 | under 100 trades |
+| GER40 H1 | 156 · 250 · 506 | 1.41 / 0.70 · dd -19 / -18 · trend 0.62 | 1.21 / 0.33 · dd -22 / -27 · trend 0.24 | 1.40 / 0.26 · dd -33 / -45 · trend -0.05 | beats holding |
+| GER40 H4 | 57 · 85 · 157 | 0.95 / 0.70 · dd -21 / -18 · trend 0.62 | 0.52 / 0.33 · dd -31 / -27 · trend 0.24 | 1.23 / 0.26 · dd -56 / -45 · trend -0.05 | under 100 trades |
+| NAS100 H1 | 183 · 299 · 602 | 0.99 / 0.99 · dd -27 / -22 · trend 1.06 | 2.13 / 0.48 · dd -29 / -32 · trend 1.10 | 1.18 / 0.69 · dd -44 / -40 · trend 1.09 | mixed |
+| NAS100 H4 | 64 · 104 · 200 | 0.57 / 0.99 · dd -30 / -22 · trend 1.06 | 0.42 / 0.48 · dd -34 / -32 · trend 1.10 | -0.50 / 0.69 · dd -51 / -40 · trend 1.09 | under 100 trades |
+| XAUUSD H1 | 193 · 311 · 567 | 1.42 / 1.67 · dd -27 / -23 · trend 1.67 | 0.35 / 1.54 · dd -58 / -28 · trend 1.42 | 0.91 / 1.24 · dd -58 / -38 · trend 1.21 | holding is better |
+| XAUUSD H4 | 79 · 111 · 196 | 1.09 / 1.67 · dd -18 / -23 · trend 1.67 | 0.60 / 1.54 · dd -37 / -28 · trend 1.42 | 0.88 / 1.24 · dd -40 / -38 · trend 1.21 | under 100 trades |
+| XTIUSD H1 | 176 · 283 · 487 | -1.73 / 0.20 · dd -77 / -25 · trend 0.42 | -2.57 / 0.30 · dd -111 / -40 · trend 0.26 | -2.70 · history from 2017-07-16 | no yardstick |
+| XTIUSD H4 | 42 · 66 · 135 | 0.64 / 0.20 · dd -16 / -25 · trend 0.42 | -0.05 / 0.30 · dd -42 / -40 · trend 0.26 | -0.31 · history from 2017-07-16 | under 100 trades |
+| whole version | 1180 · 1860 · 3454 | 2.43 · dd -14 | 2.11 · dd -23 | 2.20 · dd -35 | no single yardstick |
 
 ### envelope_reversion_index@v1
 
@@ -161,102 +171,6 @@ Each cell: **the version's score / holding's score · worst drawdown in days of 
 |---|---|---|---|---|---|
 | XAUUSD H1 | 347 · 547 · 1050 | 2.03 / 1.67 · dd -25 / -23 · trend 1.67 | 0.97 / 1.54 · dd -69 / -28 · trend 1.42 | 0.92 / 1.24 · dd -72 / -38 · trend 1.21 | mixed |
 | whole version | 347 · 547 · 1050 | 2.03 · dd -25 | 0.97 · dd -69 | 0.92 · dd -72 | no single yardstick |
-
-### keltner_breakout@v2
-
-| track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
-|---|---|---|---|---|---|
-| BTCUSD H1 | 128 · 190 · 330 | 0.14 / 0.12 · dd -18 / -36 · trend 0.43 | 0.04 / -0.65 · dd -20 / -38 · trend -0.13 | 1.06 · history from 2017-06-19 | no yardstick |
-| BTCUSD H4 | 42 · 61 · 133 | 0.78 / 0.12 · dd -17 / -36 · trend 0.43 | 0.66 / -0.65 · dd -23 / -38 · trend -0.13 | 1.71 · history from 2017-06-19 | under 100 trades |
-| GER40 H1 | 127 · 188 · 398 | 1.22 / 0.70 · dd -16 / -18 · trend 0.62 | 0.81 / 0.33 · dd -22 / -27 · trend 0.24 | 0.49 / 0.26 · dd -43 / -45 · trend -0.05 | beats holding |
-| GER40 H4 | 47 · 69 · 141 | 1.28 / 0.70 · dd -20 / -18 · trend 0.62 | 0.66 / 0.33 · dd -29 / -27 · trend 0.24 | 1.29 / 0.26 · dd -36 / -45 · trend -0.05 | under 100 trades |
-| NAS100 H1 | 173 · 254 · 550 | 0.66 / 0.99 · dd -27 / -22 · trend 1.06 | 0.91 / 0.48 · dd -29 / -32 · trend 1.10 | -0.80 / 0.69 · dd -94 / -40 · trend 1.09 | mixed |
-| NAS100 H4 | 75 · 112 · 238 | 0.50 / 0.99 · dd -26 / -22 · trend 1.06 | 0.65 / 0.48 · dd -29 / -32 · trend 1.10 | -0.93 / 0.69 · dd -94 / -40 · trend 1.09 | under 100 trades |
-| XAUUSD H1 | 154 · 249 · 457 | 1.47 / 1.67 · dd -24 / -23 · trend 1.67 | 0.35 / 1.54 · dd -63 / -28 · trend 1.42 | 0.91 / 1.24 · dd -65 / -38 · trend 1.21 | holding is better |
-| XAUUSD H4 | 60 · 93 · 179 | 1.80 / 1.67 · dd -19 / -23 · trend 1.67 | 1.30 / 1.54 · dd -33 / -28 · trend 1.42 | 0.95 / 1.24 · dd -42 / -38 · trend 1.21 | under 100 trades |
-| XTIUSD H1 | 114 · 185 · 358 | -1.08 / 0.20 · dd -42 / -25 · trend 0.42 | -1.59 / 0.30 · dd -66 / -40 · trend 0.26 | -0.86 · history from 2017-07-16 | no yardstick |
-| XTIUSD H4 | 37 · 63 · 143 | 0.73 / 0.20 · dd -14 / -25 · trend 0.42 | 0.29 / 0.30 · dd -34 / -40 · trend 0.26 | -0.63 · history from 2017-07-16 | under 100 trades |
-| whole version | 957 · 1464 · 2927 | 1.89 · dd -16 | 0.96 · dd -41 | 0.89 · dd -39 | no single yardstick |
-
-### keltner_breakout@v3
-
-| track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
-|---|---|---|---|---|---|
-| BTCUSD H1 | 263 · 399 · 638 | 0.36 / 0.12 · dd -19 / -36 · trend 0.43 | 0.82 / -0.65 · dd -20 / -38 · trend -0.13 | 1.33 · history from 2017-06-19 | no yardstick |
-| BTCUSD H4 | 82 · 117 · 221 | 1.31 / 0.12 · dd -13 / -36 · trend 0.43 | 1.72 / -0.65 · dd -14 / -38 · trend -0.13 | 2.34 · history from 2017-06-19 | under 100 trades |
-| GER40 H1 | 239 · 385 · 760 | 1.37 / 0.70 · dd -15 / -18 · trend 0.62 | 1.54 / 0.33 · dd -17 / -27 · trend 0.24 | 1.15 / 0.26 · dd -54 / -45 · trend -0.05 | beats holding |
-| GER40 H4 | 79 · 128 · 248 | 1.76 / 0.70 · dd -14 / -18 · trend 0.62 | 1.54 / 0.33 · dd -25 / -27 · trend 0.24 | 2.41 / 0.26 · dd -29 / -45 · trend -0.05 | under 100 trades |
-| NAS100 H1 | 277 · 446 · 905 | 0.29 / 0.99 · dd -42 / -22 · trend 1.06 | 1.09 / 0.48 · dd -43 / -32 · trend 1.10 | -0.09 / 0.69 · dd -60 / -40 · trend 1.09 | mixed |
-| NAS100 H4 | 101 · 168 · 340 | 1.13 / 0.99 · dd -36 / -22 · trend 1.06 | 1.27 / 0.48 · dd -38 / -32 · trend 1.10 | -0.06 / 0.69 · dd -72 / -40 · trend 1.09 | mixed |
-| XAUUSD H1 | 266 · 452 · 819 | 2.32 / 1.67 · dd -23 / -23 · trend 1.67 | 0.81 / 1.54 · dd -65 / -28 · trend 1.42 | 1.27 / 1.24 · dd -67 / -38 · trend 1.21 | mixed |
-| XAUUSD H4 | 93 · 153 · 287 | 2.49 / 1.67 · dd -13 / -23 · trend 1.67 | 1.67 / 1.54 · dd -38 / -28 · trend 1.42 | 1.20 / 1.24 · dd -50 / -38 · trend 1.21 | under 100 trades |
-| XTIUSD H1 | 272 · 448 · 750 | -1.84 / 0.20 · dd -68 / -25 · trend 0.42 | -1.93 / 0.30 · dd -95 / -40 · trend 0.26 | -1.68 · history from 2017-07-16 | no yardstick |
-| XTIUSD H4 | 76 · 135 · 241 | 0.12 / 0.20 · dd -28 / -25 · trend 0.42 | -0.51 / 0.30 · dd -55 / -40 · trend 0.26 | -0.76 · history from 2017-07-16 | under 100 trades |
-| whole version | 1748 · 2831 · 5209 | 2.14 · dd -17 | 1.82 · dd -27 | 1.72 · dd -46 | no single yardstick |
-
-### keltner_breakout@v4
-
-| track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
-|---|---|---|---|---|---|
-| BTCUSD H1 | 263 · 400 · 639 | 0.47 / 0.12 · dd -19 / -36 · trend 0.43 | 0.77 / -0.65 · dd -20 / -38 · trend -0.13 | 1.31 · history from 2017-06-19 | no yardstick |
-| BTCUSD H4 | 82 · 117 · 222 | 1.38 / 0.12 · dd -13 / -36 · trend 0.43 | 1.83 / -0.65 · dd -14 / -38 · trend -0.13 | 2.38 · history from 2017-06-19 | under 100 trades |
-| GER40 H1 | 239 · 385 · 760 | 1.41 / 0.70 · dd -16 / -18 · trend 0.62 | 1.60 / 0.33 · dd -18 / -27 · trend 0.24 | 1.28 / 0.26 · dd -52 / -45 · trend -0.05 | beats holding |
-| GER40 H4 | 79 · 128 · 248 | 1.77 / 0.70 · dd -14 / -18 · trend 0.62 | 1.55 / 0.33 · dd -25 / -27 · trend 0.24 | 2.49 / 0.26 · dd -29 / -45 · trend -0.05 | under 100 trades |
-| NAS100 H1 | 278 · 447 · 908 | 0.33 / 0.99 · dd -43 / -22 · trend 1.06 | 1.13 / 0.48 · dd -45 / -32 · trend 1.10 | -0.06 / 0.69 · dd -62 / -40 · trend 1.09 | mixed |
-| NAS100 H4 | 101 · 168 · 340 | 1.32 / 0.99 · dd -34 / -22 · trend 1.06 | 1.42 / 0.48 · dd -35 / -32 · trend 1.10 | 0.08 / 0.69 · dd -74 / -40 · trend 1.09 | mixed |
-| XAUUSD H1 | 268 · 454 · 822 | 2.29 / 1.67 · dd -23 / -23 · trend 1.67 | 0.91 / 1.54 · dd -60 / -28 · trend 1.42 | 1.46 / 1.24 · dd -62 / -38 · trend 1.21 | mixed |
-| XAUUSD H4 | 95 · 155 · 289 | 2.35 / 1.67 · dd -12 / -23 · trend 1.67 | 1.52 / 1.54 · dd -39 / -28 · trend 1.42 | 1.15 / 1.24 · dd -50 / -38 · trend 1.21 | under 100 trades |
-| XTIUSD H1 | 272 · 448 · 751 | -1.86 / 0.20 · dd -68 / -25 · trend 0.42 | -1.93 / 0.30 · dd -95 / -40 · trend 0.26 | -1.64 · history from 2017-07-16 | no yardstick |
-| XTIUSD H4 | 76 · 135 · 241 | 0.14 / 0.20 · dd -28 / -25 · trend 0.42 | -0.49 / 0.30 · dd -54 / -40 · trend 0.26 | -0.75 · history from 2017-07-16 | under 100 trades |
-| whole version | 1753 · 2837 · 5220 | 2.21 · dd -17 | 1.90 · dd -26 | 1.87 · dd -47 | no single yardstick |
-
-### keltner_breakout@v5
-
-| track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
-|---|---|---|---|---|---|
-| BTCUSD H1 | 285 · 436 · 708 | 0.81 / 0.12 · dd -19 / -36 · trend 0.43 | 0.86 / -0.65 · dd -20 / -38 · trend -0.13 | 0.75 · history from 2017-06-19 | no yardstick |
-| BTCUSD H4 | 88 · 124 · 237 | 1.61 / 0.12 · dd -8 / -36 · trend 0.43 | 2.10 / -0.65 · dd -10 / -38 · trend -0.13 | 2.67 · history from 2017-06-19 | under 100 trades |
-| GER40 H1 | 264 · 424 · 834 | 1.36 / 0.70 · dd -16 / -18 · trend 0.62 | 1.49 / 0.33 · dd -18 / -27 · trend 0.24 | 1.46 / 0.26 · dd -45 / -45 · trend -0.05 | beats holding |
-| GER40 H4 | 85 · 137 · 264 | 1.59 / 0.70 · dd -10 / -18 · trend 0.62 | 1.49 / 0.33 · dd -24 / -27 · trend 0.24 | 2.51 / 0.26 · dd -31 / -45 · trend -0.05 | under 100 trades |
-| NAS100 H1 | 298 · 474 · 968 | 0.58 / 0.99 · dd -41 / -22 · trend 1.06 | 1.93 / 0.48 · dd -41 / -32 · trend 1.10 | 1.04 / 0.69 · dd -47 / -40 · trend 1.09 | mixed |
-| NAS100 H4 | 105 · 176 · 354 | 1.48 / 0.99 · dd -28 / -22 · trend 1.06 | 1.36 / 0.48 · dd -29 / -32 · trend 1.10 | 0.18 / 0.69 · dd -52 / -40 · trend 1.09 | mixed |
-| XAUUSD H1 | 300 · 498 · 903 | 1.71 / 1.67 · dd -25 / -23 · trend 1.67 | 0.56 / 1.54 · dd -60 / -28 · trend 1.42 | 0.99 / 1.24 · dd -61 / -38 · trend 1.21 | mixed |
-| XAUUSD H4 | 106 · 172 · 314 | 1.75 / 1.67 · dd -14 / -23 · trend 1.67 | 1.05 / 1.54 · dd -44 / -28 · trend 1.42 | 0.92 / 1.24 · dd -49 / -38 · trend 1.21 | mixed |
-| XTIUSD H1 | 305 · 507 · 836 | -2.05 / 0.20 · dd -73 / -25 · trend 0.42 | -2.78 / 0.30 · dd -117 / -40 · trend 0.26 | -2.09 · history from 2017-07-16 | no yardstick |
-| XTIUSD H4 | 83 · 145 · 256 | -0.02 / 0.20 · dd -40 / -25 · trend 0.42 | -0.45 / 0.30 · dd -58 / -40 · trend 0.26 | -0.64 · history from 2017-07-16 | under 100 trades |
-| whole version | 1919 · 3093 · 5674 | 2.15 · dd -15 | 1.87 · dd -35 | 1.92 · dd -43 | no single yardstick |
-
-### keltner_breakout@v6
-
-| track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
-|---|---|---|---|---|---|
-| BTCUSD H1 | 177 · 270 · 446 | 1.35 / 0.12 · dd -17 / -36 · trend 0.43 | 1.97 / -0.65 · dd -19 / -38 · trend -0.13 | 2.34 · history from 2017-06-19 | no yardstick |
-| BTCUSD H4 | 53 · 81 · 158 | 1.79 / 0.12 · dd -9 / -36 · trend 0.43 | 1.91 / -0.65 · dd -18 / -38 · trend -0.13 | 2.19 · history from 2017-06-19 | under 100 trades |
-| GER40 H1 | 156 · 250 · 506 | 1.41 / 0.70 · dd -19 / -18 · trend 0.62 | 1.21 / 0.33 · dd -22 / -27 · trend 0.24 | 1.40 / 0.26 · dd -33 / -45 · trend -0.05 | beats holding |
-| GER40 H4 | 57 · 85 · 157 | 0.95 / 0.70 · dd -21 / -18 · trend 0.62 | 0.52 / 0.33 · dd -31 / -27 · trend 0.24 | 1.23 / 0.26 · dd -56 / -45 · trend -0.05 | under 100 trades |
-| NAS100 H1 | 183 · 299 · 602 | 0.99 / 0.99 · dd -27 / -22 · trend 1.06 | 2.13 / 0.48 · dd -29 / -32 · trend 1.10 | 1.18 / 0.69 · dd -44 / -40 · trend 1.09 | mixed |
-| NAS100 H4 | 64 · 104 · 200 | 0.57 / 0.99 · dd -30 / -22 · trend 1.06 | 0.42 / 0.48 · dd -34 / -32 · trend 1.10 | -0.50 / 0.69 · dd -51 / -40 · trend 1.09 | under 100 trades |
-| XAUUSD H1 | 193 · 311 · 567 | 1.42 / 1.67 · dd -27 / -23 · trend 1.67 | 0.35 / 1.54 · dd -58 / -28 · trend 1.42 | 0.91 / 1.24 · dd -58 / -38 · trend 1.21 | holding is better |
-| XAUUSD H4 | 79 · 111 · 196 | 1.09 / 1.67 · dd -18 / -23 · trend 1.67 | 0.60 / 1.54 · dd -37 / -28 · trend 1.42 | 0.88 / 1.24 · dd -40 / -38 · trend 1.21 | under 100 trades |
-| XTIUSD H1 | 176 · 283 · 487 | -1.73 / 0.20 · dd -77 / -25 · trend 0.42 | -2.57 / 0.30 · dd -111 / -40 · trend 0.26 | -2.70 · history from 2017-07-16 | no yardstick |
-| XTIUSD H4 | 42 · 66 · 135 | 0.64 / 0.20 · dd -16 / -25 · trend 0.42 | -0.05 / 0.30 · dd -42 / -40 · trend 0.26 | -0.31 · history from 2017-07-16 | under 100 trades |
-| whole version | 1180 · 1860 · 3454 | 2.43 · dd -14 | 2.11 · dd -23 | 2.20 · dd -35 | no single yardstick |
-
-### keltner_breakout@v8
-
-| track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
-|---|---|---|---|---|---|
-| BTCUSD H1 | 177 · 270 · 446 | 1.35 / 0.12 · dd -17 / -36 · trend 0.43 | 1.97 / -0.65 · dd -19 / -38 · trend -0.13 | 2.34 · history from 2017-06-19 | no yardstick |
-| BTCUSD H4 | 53 · 81 · 158 | 1.79 / 0.12 · dd -9 / -36 · trend 0.43 | 1.91 / -0.65 · dd -18 / -38 · trend -0.13 | 2.19 · history from 2017-06-19 | under 100 trades |
-| GER40 H1 | 156 · 250 · 506 | 1.41 / 0.70 · dd -19 / -18 · trend 0.62 | 1.21 / 0.33 · dd -22 / -27 · trend 0.24 | 1.40 / 0.26 · dd -33 / -45 · trend -0.05 | beats holding |
-| GER40 H4 | 57 · 85 · 157 | 0.95 / 0.70 · dd -21 / -18 · trend 0.62 | 0.52 / 0.33 · dd -31 / -27 · trend 0.24 | 1.23 / 0.26 · dd -56 / -45 · trend -0.05 | under 100 trades |
-| NAS100 H1 | 183 · 299 · 602 | 0.99 / 0.99 · dd -27 / -22 · trend 1.06 | 2.13 / 0.48 · dd -29 / -32 · trend 1.10 | 1.18 / 0.69 · dd -44 / -40 · trend 1.09 | mixed |
-| NAS100 H4 | 64 · 104 · 200 | 0.57 / 0.99 · dd -30 / -22 · trend 1.06 | 0.42 / 0.48 · dd -34 / -32 · trend 1.10 | -0.50 / 0.69 · dd -51 / -40 · trend 1.09 | under 100 trades |
-| XAUUSD H1 | 193 · 311 · 567 | 1.42 / 1.67 · dd -27 / -23 · trend 1.67 | 0.35 / 1.54 · dd -58 / -28 · trend 1.42 | 0.91 / 1.24 · dd -58 / -38 · trend 1.21 | holding is better |
-| XAUUSD H4 | 79 · 111 · 196 | 1.09 / 1.67 · dd -18 / -23 · trend 1.67 | 0.60 / 1.54 · dd -37 / -28 · trend 1.42 | 0.88 / 1.24 · dd -40 / -38 · trend 1.21 | under 100 trades |
-| XTIUSD H1 | 176 · 283 · 487 | -1.73 / 0.20 · dd -77 / -25 · trend 0.42 | -2.57 / 0.30 · dd -111 / -40 · trend 0.26 | -2.70 · history from 2017-07-16 | no yardstick |
-| XTIUSD H4 | 42 · 66 · 135 | 0.64 / 0.20 · dd -16 / -25 · trend 0.42 | -0.05 / 0.30 · dd -42 / -40 · trend 0.26 | -0.31 · history from 2017-07-16 | under 100 trades |
-| whole version | 1180 · 1860 · 3454 | 2.43 · dd -14 | 2.11 · dd -23 | 2.20 · dd -35 | no single yardstick |
 
 ### keltner_d1_trend@v1
 
@@ -383,6 +297,8 @@ Of everything we ever backfilled, would the best unskilled tries reach this? (re
 | supertrend_ema200_trend@v9 | 10Y | 2135 | +0.072 | 0.76 · 0.25 (153 · 12005) | 0.169 · 0.010 (204 · 11) | luck can explain it |
 | ger40_h1_dual_ma_long_trend@v6 | 5Y | 477 | +0.135 | 0.61 · 0.15 (155 · 12007) | 0.229 · 0.017 (206 · 6) | luck can explain it |
 | ger40_h1_dual_ma_long_trend@v6 | 10Y | 950 | +0.095 | 0.61 · 0.15 (153 · 12005) | 0.218 · 0.003 (204 · 6) | luck can explain it |
+| keltner_breakout@v6 | 5Y | 1860 | +0.059 | 0.43 · 0.07 (155 · 12007) | 0.773 · 0.045 (206 · 7) | luck can explain it |
+| keltner_breakout@v6 | 10Y | 3454 | +0.045 | 0.48 · 0.09 (153 · 12005) | 0.708 · 0.039 (204 · 7) | luck can explain it |
 | tokyo_fix_gotobi@v1 | 5Y | 813 | +0.264 | 1.00 · 1.00 (155 · 12007) | 0.008 · 0.002 (206 · 4) | beats luck |
 | tokyo_fix_gotobi@v1 | 10Y | 1629 | +0.137 | 1.00 · 0.95 (153 · 12005) | 0.119 · 0.011 (204 · 4) | mixed |
 | bb_rsi_mean_reversion_h4@v1 | 5Y | 630 | +0.038 | 0.04 · 0.00 (155 · 12007) | 1.000 · 0.233 (206 · 2) | luck can explain it |
@@ -415,18 +331,6 @@ Of everything we ever backfilled, would the best unskilled tries reach this? (re
 | ichimoku_gold_breakout@v1 | 10Y | 1050 | +0.029 | 0.04 · 0.00 (153 · 12005) | 1.000 · 0.180 (204 · 1) | luck can explain it |
 | index_orb@v4 | 5Y | 860 | +0.070 | 0.25 · 0.02 (155 · 12007) | 0.810 · 0.006 (206 · 4) | luck can explain it |
 | index_orb@v4 | 10Y | 1676 | +0.069 | 0.56 · 0.12 (153 · 12005) | 0.300 · 0.005 (204 · 4) | luck can explain it |
-| keltner_breakout@v2 | 5Y | 1464 | +0.029 | 0.05 · 0.00 (155 · 12007) | 1.000 · 0.182 (206 · 7) | luck can explain it |
-| keltner_breakout@v2 | 10Y | 2927 | +0.019 | 0.05 · 0.00 (153 · 12005) | 1.000 · 0.272 (204 · 7) | luck can explain it |
-| keltner_breakout@v3 | 5Y | 2831 | +0.044 | 0.36 · 0.05 (155 · 12007) | 0.914 · 0.075 (206 · 7) | luck can explain it |
-| keltner_breakout@v3 | 10Y | 5209 | +0.030 | 0.31 · 0.04 (153 · 12005) | 0.943 · 0.089 (204 · 7) | luck can explain it |
-| keltner_breakout@v4 | 5Y | 2837 | +0.046 | 0.40 · 0.06 (155 · 12007) | 0.883 · 0.058 (206 · 7) | luck can explain it |
-| keltner_breakout@v4 | 10Y | 5220 | +0.033 | 0.37 · 0.05 (153 · 12005) | 0.875 · 0.064 (204 · 7) | luck can explain it |
-| keltner_breakout@v5 | 5Y | 3093 | +0.042 | 0.37 · 0.05 (155 · 12007) | 0.892 · 0.065 (206 · 7) | luck can explain it |
-| keltner_breakout@v5 | 10Y | 5674 | +0.032 | 0.38 · 0.06 (153 · 12005) | 0.857 · 0.064 (204 · 7) | luck can explain it |
-| keltner_breakout@v6 | 5Y | 1860 | +0.059 | 0.43 · 0.07 (155 · 12007) | 0.773 · 0.045 (206 · 7) | luck can explain it |
-| keltner_breakout@v6 | 10Y | 3454 | +0.045 | 0.48 · 0.09 (153 · 12005) | 0.708 · 0.039 (204 · 7) | luck can explain it |
-| keltner_breakout@v7 | 5Y | 3667 | +0.025 | 0.11 · 0.01 (155 · 12007) | 0.999 · 0.146 (206 · 7) | luck can explain it |
-| keltner_breakout@v7 | 10Y | 6812 | +0.009 | 0.03 · 0.00 (153 · 12005) | 1.000 · 0.272 (204 · 7) | luck can explain it |
 | keltner_d1_trend@v1 | 5Y | 197 | +0.167 | 0.33 · 0.02 (155 · 12007) | 0.676 · 0.022 (206 · 2) | luck can explain it |
 | keltner_d1_trend@v1 | 10Y | 377 | +0.075 | 0.09 · 0.00 (153 · 12005) | 0.993 · 0.107 (204 · 2) | luck can explain it |
 | keltner_d1_trend@v2 | 5Y | 280 | +0.142 | 0.34 · 0.02 (155 · 12007) | 0.698 · 0.022 (206 · 2) | luck can explain it |

@@ -26,6 +26,39 @@ ger40_h1_dual_ma_long_trend@v6,drift,True,GER40,H1,10Y,2016-04-01,950,3.0132,-27
 ger40_h1_dual_ma_long_trend@v6,drift,True,ALL,ALL,3Y,2023-04-01,283,3.5667,-12.0,,,,,,
 ger40_h1_dual_ma_long_trend@v6,drift,True,ALL,ALL,5Y,2021-04-01,477,3.0294,-20.9,,,,,,
 ger40_h1_dual_ma_long_trend@v6,drift,True,ALL,ALL,10Y,2016-04-01,950,3.0132,-27.3,,,,,,
+keltner_breakout@v6,drift,True,BTCUSD,H1,3Y,2023-04-01,177,1.3546,-17.4,0.124,-36.0,mom12,0.435,1.231,
+keltner_breakout@v6,drift,True,BTCUSD,H1,5Y,2021-04-01,270,1.9723,-18.7,-0.648,-38.4,mom12,-0.132,2.62,
+keltner_breakout@v6,drift,True,BTCUSD,H1,10Y,2016-04-01,446,2.3432,-17.4,,,,,,history from 2017-06-19
+keltner_breakout@v6,drift,True,BTCUSD,H4,3Y,2023-04-01,53,1.789,-9.2,0.124,-36.0,mom12,0.435,1.665,n<100
+keltner_breakout@v6,drift,True,BTCUSD,H4,5Y,2021-04-01,81,1.9051,-17.5,-0.648,-38.4,mom12,-0.132,2.553,n<100
+keltner_breakout@v6,drift,True,BTCUSD,H4,10Y,2016-04-01,158,2.19,-17.2,,,,,,history from 2017-06-19
+keltner_breakout@v6,drift,True,GER40,H1,3Y,2023-04-01,156,1.4139,-18.9,0.703,-18.4,mom12,0.625,0.711,
+keltner_breakout@v6,drift,True,GER40,H1,5Y,2021-04-01,250,1.2136,-21.7,0.328,-27.0,sma200,0.244,0.886,
+keltner_breakout@v6,drift,True,GER40,H1,10Y,2016-04-01,506,1.4,-33.0,0.255,-45.4,sma200,-0.048,1.145,
+keltner_breakout@v6,drift,True,GER40,H4,3Y,2023-04-01,57,0.9513,-20.8,0.703,-18.4,mom12,0.625,0.248,n<100
+keltner_breakout@v6,drift,True,GER40,H4,5Y,2021-04-01,85,0.5173,-30.7,0.328,-27.0,sma200,0.244,0.189,n<100
+keltner_breakout@v6,drift,True,GER40,H4,10Y,2016-04-01,157,1.2339,-56.5,0.255,-45.4,sma200,-0.048,0.979,
+keltner_breakout@v6,drift,True,NAS100,H1,3Y,2023-04-01,183,0.9862,-27.4,0.995,-22.2,sma200,1.058,-0.009,
+keltner_breakout@v6,drift,True,NAS100,H1,5Y,2021-04-01,299,2.1324,-29.4,0.481,-31.7,sma200,1.103,1.651,
+keltner_breakout@v6,drift,True,NAS100,H1,10Y,2016-04-01,602,1.1845,-43.8,0.689,-39.9,sma200,1.095,0.496,
+keltner_breakout@v6,drift,True,NAS100,H4,3Y,2023-04-01,64,0.5671,-30.5,0.995,-22.2,sma200,1.058,-0.428,n<100
+keltner_breakout@v6,drift,True,NAS100,H4,5Y,2021-04-01,104,0.4156,-33.8,0.481,-31.7,sma200,1.103,-0.065,
+keltner_breakout@v6,drift,True,NAS100,H4,10Y,2016-04-01,200,-0.4975,-51.0,0.689,-39.9,sma200,1.095,-1.186,
+keltner_breakout@v6,drift,True,XAUUSD,H1,3Y,2023-04-01,193,1.4154,-27.0,1.667,-23.0,mom12,1.667,-0.252,
+keltner_breakout@v6,drift,True,XAUUSD,H1,5Y,2021-04-01,311,0.3499,-57.7,1.543,-28.5,mom12,1.42,-1.193,
+keltner_breakout@v6,drift,True,XAUUSD,H1,10Y,2016-04-01,567,0.9104,-58.2,1.239,-38.1,sma200,1.213,-0.329,
+keltner_breakout@v6,drift,True,XAUUSD,H4,3Y,2023-04-01,79,1.0872,-17.8,1.667,-23.0,mom12,1.667,-0.58,n<100
+keltner_breakout@v6,drift,True,XAUUSD,H4,5Y,2021-04-01,111,0.6001,-37.3,1.543,-28.5,mom12,1.42,-0.943,
+keltner_breakout@v6,drift,True,XAUUSD,H4,10Y,2016-04-01,196,0.8772,-40.4,1.239,-38.1,sma200,1.213,-0.362,
+keltner_breakout@v6,drift,True,XTIUSD,H1,3Y,2023-04-01,176,-1.7276,-76.6,0.196,-25.0,mom12,0.419,-1.924,
+keltner_breakout@v6,drift,True,XTIUSD,H1,5Y,2021-04-01,283,-2.5714,-111.0,0.301,-40.1,sma200,0.259,-2.872,
+keltner_breakout@v6,drift,True,XTIUSD,H1,10Y,2016-04-01,487,-2.701,-167.6,,,,,,history from 2017-07-16
+keltner_breakout@v6,drift,True,XTIUSD,H4,3Y,2023-04-01,42,0.6428,-16.2,0.196,-25.0,mom12,0.419,0.447,n<100
+keltner_breakout@v6,drift,True,XTIUSD,H4,5Y,2021-04-01,66,-0.047,-41.8,0.301,-40.1,sma200,0.259,-0.348,n<100
+keltner_breakout@v6,drift,True,XTIUSD,H4,10Y,2016-04-01,135,-0.3129,-74.2,,,,,,history from 2017-07-16
+keltner_breakout@v6,drift,True,ALL,ALL,3Y,2023-04-01,1180,2.4266,-13.6,,,,,,
+keltner_breakout@v6,drift,True,ALL,ALL,5Y,2021-04-01,1860,2.1088,-23.0,,,,,,
+keltner_breakout@v6,drift,True,ALL,ALL,10Y,2016-04-01,3454,2.1999,-34.9,,,,,,
 tokyo_fix_gotobi@v1,trading,True,EURJPY,M5,3Y,2023-04-01,164,3.6741,-13.0,,,,,,
 tokyo_fix_gotobi@v1,trading,True,EURJPY,M5,5Y,2021-04-01,271,4.6698,-14.3,,,,,,
 tokyo_fix_gotobi@v1,trading,True,EURJPY,M5,10Y,2016-04-01,543,3.3856,-37.4,,,,,,
@@ -152,237 +185,6 @@ index_orb@v4,trading,False,NAS100,M5,10Y,2016-04-01,1676,2.8191,-27.8,,,,,,
 index_orb@v4,trading,False,ALL,ALL,3Y,2023-04-01,508,1.2121,-14.6,,,,,,
 index_orb@v4,trading,False,ALL,ALL,5Y,2021-04-01,860,2.0439,-15.6,,,,,,
 index_orb@v4,trading,False,ALL,ALL,10Y,2016-04-01,1676,2.8191,-27.8,,,,,,
-keltner_breakout@v2,drift,False,BTCUSD,H1,3Y,2023-04-01,128,0.1446,-18.0,0.124,-36.0,mom12,0.435,0.021,
-keltner_breakout@v2,drift,False,BTCUSD,H1,5Y,2021-04-01,190,0.0396,-20.4,-0.648,-38.4,mom12,-0.132,0.688,
-keltner_breakout@v2,drift,False,BTCUSD,H1,10Y,2016-04-01,330,1.0592,-22.7,,,,,,history from 2017-06-19
-keltner_breakout@v2,drift,False,BTCUSD,H4,3Y,2023-04-01,42,0.7819,-17.0,0.124,-36.0,mom12,0.435,0.658,n<100
-keltner_breakout@v2,drift,False,BTCUSD,H4,5Y,2021-04-01,61,0.6586,-23.3,-0.648,-38.4,mom12,-0.132,1.307,n<100
-keltner_breakout@v2,drift,False,BTCUSD,H4,10Y,2016-04-01,133,1.7067,-17.7,,,,,,history from 2017-06-19
-keltner_breakout@v2,drift,False,GER40,H1,3Y,2023-04-01,127,1.215,-15.7,0.703,-18.4,mom12,0.625,0.512,
-keltner_breakout@v2,drift,False,GER40,H1,5Y,2021-04-01,188,0.8122,-21.8,0.328,-27.0,sma200,0.244,0.484,
-keltner_breakout@v2,drift,False,GER40,H1,10Y,2016-04-01,398,0.4855,-42.9,0.255,-45.4,sma200,-0.048,0.23,
-keltner_breakout@v2,drift,False,GER40,H4,3Y,2023-04-01,47,1.2835,-20.2,0.703,-18.4,mom12,0.625,0.581,n<100
-keltner_breakout@v2,drift,False,GER40,H4,5Y,2021-04-01,69,0.6584,-28.8,0.328,-27.0,sma200,0.244,0.33,n<100
-keltner_breakout@v2,drift,False,GER40,H4,10Y,2016-04-01,141,1.2929,-36.3,0.255,-45.4,sma200,-0.048,1.038,
-keltner_breakout@v2,drift,False,NAS100,H1,3Y,2023-04-01,173,0.6557,-27.4,0.995,-22.2,sma200,1.058,-0.339,
-keltner_breakout@v2,drift,False,NAS100,H1,5Y,2021-04-01,254,0.9087,-29.4,0.481,-31.7,sma200,1.103,0.428,
-keltner_breakout@v2,drift,False,NAS100,H1,10Y,2016-04-01,550,-0.7971,-94.4,0.689,-39.9,sma200,1.095,-1.486,
-keltner_breakout@v2,drift,False,NAS100,H4,3Y,2023-04-01,75,0.5,-25.7,0.995,-22.2,sma200,1.058,-0.495,n<100
-keltner_breakout@v2,drift,False,NAS100,H4,5Y,2021-04-01,112,0.646,-28.8,0.481,-31.7,sma200,1.103,0.165,
-keltner_breakout@v2,drift,False,NAS100,H4,10Y,2016-04-01,238,-0.9323,-94.2,0.689,-39.9,sma200,1.095,-1.621,
-keltner_breakout@v2,drift,False,XAUUSD,H1,3Y,2023-04-01,154,1.4718,-23.7,1.667,-23.0,mom12,1.667,-0.195,
-keltner_breakout@v2,drift,False,XAUUSD,H1,5Y,2021-04-01,249,0.3501,-63.3,1.543,-28.5,mom12,1.42,-1.193,
-keltner_breakout@v2,drift,False,XAUUSD,H1,10Y,2016-04-01,457,0.9141,-64.7,1.239,-38.1,sma200,1.213,-0.325,
-keltner_breakout@v2,drift,False,XAUUSD,H4,3Y,2023-04-01,60,1.8031,-19.0,1.667,-23.0,mom12,1.667,0.136,n<100
-keltner_breakout@v2,drift,False,XAUUSD,H4,5Y,2021-04-01,93,1.3015,-33.3,1.543,-28.5,mom12,1.42,-0.241,n<100
-keltner_breakout@v2,drift,False,XAUUSD,H4,10Y,2016-04-01,179,0.9539,-41.6,1.239,-38.1,sma200,1.213,-0.285,
-keltner_breakout@v2,drift,False,XTIUSD,H1,3Y,2023-04-01,114,-1.0796,-41.6,0.196,-25.0,mom12,0.419,-1.276,
-keltner_breakout@v2,drift,False,XTIUSD,H1,5Y,2021-04-01,185,-1.5898,-65.9,0.301,-40.1,sma200,0.259,-1.891,
-keltner_breakout@v2,drift,False,XTIUSD,H1,10Y,2016-04-01,358,-0.8633,-85.3,,,,,,history from 2017-07-16
-keltner_breakout@v2,drift,False,XTIUSD,H4,3Y,2023-04-01,37,0.7266,-13.6,0.196,-25.0,mom12,0.419,0.531,n<100
-keltner_breakout@v2,drift,False,XTIUSD,H4,5Y,2021-04-01,63,0.2906,-34.0,0.301,-40.1,sma200,0.259,-0.01,n<100
-keltner_breakout@v2,drift,False,XTIUSD,H4,10Y,2016-04-01,143,-0.6338,-78.3,,,,,,history from 2017-07-16
-keltner_breakout@v2,drift,False,ALL,ALL,3Y,2023-04-01,957,1.888,-15.5,,,,,,
-keltner_breakout@v2,drift,False,ALL,ALL,5Y,2021-04-01,1464,0.9621,-41.1,,,,,,
-keltner_breakout@v2,drift,False,ALL,ALL,10Y,2016-04-01,2927,0.887,-38.6,,,,,,
-keltner_breakout@v3,drift,False,BTCUSD,H1,3Y,2023-04-01,263,0.3574,-18.9,0.124,-36.0,mom12,0.435,0.233,
-keltner_breakout@v3,drift,False,BTCUSD,H1,5Y,2021-04-01,399,0.818,-20.1,-0.648,-38.4,mom12,-0.132,1.466,
-keltner_breakout@v3,drift,False,BTCUSD,H1,10Y,2016-04-01,638,1.3343,-19.0,,,,,,history from 2017-06-19
-keltner_breakout@v3,drift,False,BTCUSD,H4,3Y,2023-04-01,82,1.3081,-13.2,0.124,-36.0,mom12,0.435,1.184,n<100
-keltner_breakout@v3,drift,False,BTCUSD,H4,5Y,2021-04-01,117,1.7192,-14.0,-0.648,-38.4,mom12,-0.132,2.367,
-keltner_breakout@v3,drift,False,BTCUSD,H4,10Y,2016-04-01,221,2.3448,-15.2,,,,,,history from 2017-06-19
-keltner_breakout@v3,drift,False,GER40,H1,3Y,2023-04-01,239,1.3742,-14.9,0.703,-18.4,mom12,0.625,0.671,
-keltner_breakout@v3,drift,False,GER40,H1,5Y,2021-04-01,385,1.5394,-16.8,0.328,-27.0,sma200,0.244,1.211,
-keltner_breakout@v3,drift,False,GER40,H1,10Y,2016-04-01,760,1.1491,-53.6,0.255,-45.4,sma200,-0.048,0.894,
-keltner_breakout@v3,drift,False,GER40,H4,3Y,2023-04-01,79,1.7633,-14.2,0.703,-18.4,mom12,0.625,1.06,n<100
-keltner_breakout@v3,drift,False,GER40,H4,5Y,2021-04-01,128,1.5414,-25.0,0.328,-27.0,sma200,0.244,1.213,
-keltner_breakout@v3,drift,False,GER40,H4,10Y,2016-04-01,248,2.4109,-29.0,0.255,-45.4,sma200,-0.048,2.156,
-keltner_breakout@v3,drift,False,NAS100,H1,3Y,2023-04-01,277,0.291,-41.8,0.995,-22.2,sma200,1.058,-0.704,
-keltner_breakout@v3,drift,False,NAS100,H1,5Y,2021-04-01,446,1.092,-43.0,0.481,-31.7,sma200,1.103,0.611,
-keltner_breakout@v3,drift,False,NAS100,H1,10Y,2016-04-01,905,-0.0894,-60.4,0.689,-39.9,sma200,1.095,-0.778,
-keltner_breakout@v3,drift,False,NAS100,H4,3Y,2023-04-01,101,1.1334,-35.6,0.995,-22.2,sma200,1.058,0.138,
-keltner_breakout@v3,drift,False,NAS100,H4,5Y,2021-04-01,168,1.2672,-37.6,0.481,-31.7,sma200,1.103,0.786,
-keltner_breakout@v3,drift,False,NAS100,H4,10Y,2016-04-01,340,-0.0618,-72.2,0.689,-39.9,sma200,1.095,-0.751,
-keltner_breakout@v3,drift,False,XAUUSD,H1,3Y,2023-04-01,266,2.3211,-23.0,1.667,-23.0,mom12,1.667,0.654,
-keltner_breakout@v3,drift,False,XAUUSD,H1,5Y,2021-04-01,452,0.8124,-64.9,1.543,-28.5,mom12,1.42,-0.731,
-keltner_breakout@v3,drift,False,XAUUSD,H1,10Y,2016-04-01,819,1.2661,-66.8,1.239,-38.1,sma200,1.213,0.027,
-keltner_breakout@v3,drift,False,XAUUSD,H4,3Y,2023-04-01,93,2.4868,-12.6,1.667,-23.0,mom12,1.667,0.82,n<100
-keltner_breakout@v3,drift,False,XAUUSD,H4,5Y,2021-04-01,153,1.6677,-38.3,1.543,-28.5,mom12,1.42,0.125,
-keltner_breakout@v3,drift,False,XAUUSD,H4,10Y,2016-04-01,287,1.2043,-49.5,1.239,-38.1,sma200,1.213,-0.035,
-keltner_breakout@v3,drift,False,XTIUSD,H1,3Y,2023-04-01,272,-1.8401,-67.6,0.196,-25.0,mom12,0.419,-2.036,
-keltner_breakout@v3,drift,False,XTIUSD,H1,5Y,2021-04-01,448,-1.9275,-94.6,0.301,-40.1,sma200,0.259,-2.228,
-keltner_breakout@v3,drift,False,XTIUSD,H1,10Y,2016-04-01,750,-1.677,-112.0,,,,,,history from 2017-07-16
-keltner_breakout@v3,drift,False,XTIUSD,H4,3Y,2023-04-01,76,0.1151,-28.5,0.196,-25.0,mom12,0.419,-0.081,n<100
-keltner_breakout@v3,drift,False,XTIUSD,H4,5Y,2021-04-01,135,-0.506,-55.3,0.301,-40.1,sma200,0.259,-0.807,
-keltner_breakout@v3,drift,False,XTIUSD,H4,10Y,2016-04-01,241,-0.7646,-83.6,,,,,,history from 2017-07-16
-keltner_breakout@v3,drift,False,ALL,ALL,3Y,2023-04-01,1748,2.1439,-17.2,,,,,,
-keltner_breakout@v3,drift,False,ALL,ALL,5Y,2021-04-01,2831,1.818,-26.6,,,,,,
-keltner_breakout@v3,drift,False,ALL,ALL,10Y,2016-04-01,5209,1.7152,-46.3,,,,,,
-keltner_breakout@v4,drift,False,BTCUSD,H1,3Y,2023-04-01,263,0.4706,-19.0,0.124,-36.0,mom12,0.435,0.347,
-keltner_breakout@v4,drift,False,BTCUSD,H1,5Y,2021-04-01,400,0.7733,-20.2,-0.648,-38.4,mom12,-0.132,1.421,
-keltner_breakout@v4,drift,False,BTCUSD,H1,10Y,2016-04-01,639,1.3095,-19.1,,,,,,history from 2017-06-19
-keltner_breakout@v4,drift,False,BTCUSD,H4,3Y,2023-04-01,82,1.3848,-13.2,0.124,-36.0,mom12,0.435,1.261,n<100
-keltner_breakout@v4,drift,False,BTCUSD,H4,5Y,2021-04-01,117,1.8337,-14.1,-0.648,-38.4,mom12,-0.132,2.482,
-keltner_breakout@v4,drift,False,BTCUSD,H4,10Y,2016-04-01,222,2.3773,-15.2,,,,,,history from 2017-06-19
-keltner_breakout@v4,drift,False,GER40,H1,3Y,2023-04-01,239,1.406,-15.5,0.703,-18.4,mom12,0.625,0.703,
-keltner_breakout@v4,drift,False,GER40,H1,5Y,2021-04-01,385,1.601,-17.5,0.328,-27.0,sma200,0.244,1.273,
-keltner_breakout@v4,drift,False,GER40,H1,10Y,2016-04-01,760,1.2775,-52.4,0.255,-45.4,sma200,-0.048,1.022,
-keltner_breakout@v4,drift,False,GER40,H4,3Y,2023-04-01,79,1.7679,-14.2,0.703,-18.4,mom12,0.625,1.065,n<100
-keltner_breakout@v4,drift,False,GER40,H4,5Y,2021-04-01,128,1.5453,-25.0,0.328,-27.0,sma200,0.244,1.217,
-keltner_breakout@v4,drift,False,GER40,H4,10Y,2016-04-01,248,2.4852,-29.1,0.255,-45.4,sma200,-0.048,2.23,
-keltner_breakout@v4,drift,False,NAS100,H1,3Y,2023-04-01,278,0.3335,-43.4,0.995,-22.2,sma200,1.058,-0.661,
-keltner_breakout@v4,drift,False,NAS100,H1,5Y,2021-04-01,447,1.1299,-44.7,0.481,-31.7,sma200,1.103,0.649,
-keltner_breakout@v4,drift,False,NAS100,H1,10Y,2016-04-01,908,-0.06,-62.5,0.689,-39.9,sma200,1.095,-0.749,
-keltner_breakout@v4,drift,False,NAS100,H4,3Y,2023-04-01,101,1.3237,-33.5,0.995,-22.2,sma200,1.058,0.329,
-keltner_breakout@v4,drift,False,NAS100,H4,5Y,2021-04-01,168,1.422,-35.3,0.481,-31.7,sma200,1.103,0.941,
-keltner_breakout@v4,drift,False,NAS100,H4,10Y,2016-04-01,340,0.0754,-73.9,0.689,-39.9,sma200,1.095,-0.614,
-keltner_breakout@v4,drift,False,XAUUSD,H1,3Y,2023-04-01,268,2.2896,-23.2,1.667,-23.0,mom12,1.667,0.623,
-keltner_breakout@v4,drift,False,XAUUSD,H1,5Y,2021-04-01,454,0.9094,-60.2,1.543,-28.5,mom12,1.42,-0.634,
-keltner_breakout@v4,drift,False,XAUUSD,H1,10Y,2016-04-01,822,1.4566,-61.5,1.239,-38.1,sma200,1.213,0.218,
-keltner_breakout@v4,drift,False,XAUUSD,H4,3Y,2023-04-01,95,2.3484,-12.2,1.667,-23.0,mom12,1.667,0.681,n<100
-keltner_breakout@v4,drift,False,XAUUSD,H4,5Y,2021-04-01,155,1.5153,-38.9,1.543,-28.5,mom12,1.42,-0.028,
-keltner_breakout@v4,drift,False,XAUUSD,H4,10Y,2016-04-01,289,1.1467,-49.8,1.239,-38.1,sma200,1.213,-0.092,
-keltner_breakout@v4,drift,False,XTIUSD,H1,3Y,2023-04-01,272,-1.864,-68.4,0.196,-25.0,mom12,0.419,-2.06,
-keltner_breakout@v4,drift,False,XTIUSD,H1,5Y,2021-04-01,448,-1.9299,-94.7,0.301,-40.1,sma200,0.259,-2.231,
-keltner_breakout@v4,drift,False,XTIUSD,H1,10Y,2016-04-01,751,-1.6385,-108.6,,,,,,history from 2017-07-16
-keltner_breakout@v4,drift,False,XTIUSD,H4,3Y,2023-04-01,76,0.1392,-27.8,0.196,-25.0,mom12,0.419,-0.057,n<100
-keltner_breakout@v4,drift,False,XTIUSD,H4,5Y,2021-04-01,135,-0.4853,-54.5,0.301,-40.1,sma200,0.259,-0.786,
-keltner_breakout@v4,drift,False,XTIUSD,H4,10Y,2016-04-01,241,-0.7456,-82.6,,,,,,history from 2017-07-16
-keltner_breakout@v4,drift,False,ALL,ALL,3Y,2023-04-01,1753,2.2147,-16.7,,,,,,
-keltner_breakout@v4,drift,False,ALL,ALL,5Y,2021-04-01,2837,1.9006,-26.4,,,,,,
-keltner_breakout@v4,drift,False,ALL,ALL,10Y,2016-04-01,5220,1.8686,-47.1,,,,,,
-keltner_breakout@v5,drift,False,BTCUSD,H1,3Y,2023-04-01,285,0.8078,-18.6,0.124,-36.0,mom12,0.435,0.684,
-keltner_breakout@v5,drift,False,BTCUSD,H1,5Y,2021-04-01,436,0.8599,-20.0,-0.648,-38.4,mom12,-0.132,1.508,
-keltner_breakout@v5,drift,False,BTCUSD,H1,10Y,2016-04-01,708,0.749,-19.8,,,,,,history from 2017-06-19
-keltner_breakout@v5,drift,False,BTCUSD,H4,3Y,2023-04-01,88,1.6073,-8.4,0.124,-36.0,mom12,0.435,1.483,n<100
-keltner_breakout@v5,drift,False,BTCUSD,H4,5Y,2021-04-01,124,2.0965,-9.6,-0.648,-38.4,mom12,-0.132,2.744,
-keltner_breakout@v5,drift,False,BTCUSD,H4,10Y,2016-04-01,237,2.6692,-14.5,,,,,,history from 2017-06-19
-keltner_breakout@v5,drift,False,GER40,H1,3Y,2023-04-01,264,1.3599,-15.9,0.703,-18.4,mom12,0.625,0.657,
-keltner_breakout@v5,drift,False,GER40,H1,5Y,2021-04-01,424,1.4925,-18.0,0.328,-27.0,sma200,0.244,1.164,
-keltner_breakout@v5,drift,False,GER40,H1,10Y,2016-04-01,834,1.4571,-44.7,0.255,-45.4,sma200,-0.048,1.202,
-keltner_breakout@v5,drift,False,GER40,H4,3Y,2023-04-01,85,1.5907,-10.1,0.703,-18.4,mom12,0.625,0.888,n<100
-keltner_breakout@v5,drift,False,GER40,H4,5Y,2021-04-01,137,1.4927,-23.9,0.328,-27.0,sma200,0.244,1.165,
-keltner_breakout@v5,drift,False,GER40,H4,10Y,2016-04-01,264,2.506,-31.3,0.255,-45.4,sma200,-0.048,2.251,
-keltner_breakout@v5,drift,False,NAS100,H1,3Y,2023-04-01,298,0.5784,-40.9,0.995,-22.2,sma200,1.058,-0.417,
-keltner_breakout@v5,drift,False,NAS100,H1,5Y,2021-04-01,474,1.93,-40.9,0.481,-31.7,sma200,1.103,1.449,
-keltner_breakout@v5,drift,False,NAS100,H1,10Y,2016-04-01,968,1.0373,-46.7,0.689,-39.9,sma200,1.095,0.348,
-keltner_breakout@v5,drift,False,NAS100,H4,3Y,2023-04-01,105,1.4773,-28.3,0.995,-22.2,sma200,1.058,0.482,
-keltner_breakout@v5,drift,False,NAS100,H4,5Y,2021-04-01,176,1.3637,-29.4,0.481,-31.7,sma200,1.103,0.883,
-keltner_breakout@v5,drift,False,NAS100,H4,10Y,2016-04-01,354,0.1753,-52.2,0.689,-39.9,sma200,1.095,-0.514,
-keltner_breakout@v5,drift,False,XAUUSD,H1,3Y,2023-04-01,300,1.7059,-25.3,1.667,-23.0,mom12,1.667,0.039,
-keltner_breakout@v5,drift,False,XAUUSD,H1,5Y,2021-04-01,498,0.558,-60.1,1.543,-28.5,mom12,1.42,-0.985,
-keltner_breakout@v5,drift,False,XAUUSD,H1,10Y,2016-04-01,903,0.9899,-60.9,1.239,-38.1,sma200,1.213,-0.249,
-keltner_breakout@v5,drift,False,XAUUSD,H4,3Y,2023-04-01,106,1.755,-13.8,1.667,-23.0,mom12,1.667,0.088,
-keltner_breakout@v5,drift,False,XAUUSD,H4,5Y,2021-04-01,172,1.0466,-43.8,1.543,-28.5,mom12,1.42,-0.496,
-keltner_breakout@v5,drift,False,XAUUSD,H4,10Y,2016-04-01,314,0.9247,-48.6,1.239,-38.1,sma200,1.213,-0.314,
-keltner_breakout@v5,drift,False,XTIUSD,H1,3Y,2023-04-01,305,-2.0512,-73.0,0.196,-25.0,mom12,0.419,-2.247,
-keltner_breakout@v5,drift,False,XTIUSD,H1,5Y,2021-04-01,507,-2.7755,-117.2,0.301,-40.1,sma200,0.259,-3.077,
-keltner_breakout@v5,drift,False,XTIUSD,H1,10Y,2016-04-01,836,-2.0859,-128.7,,,,,,history from 2017-07-16
-keltner_breakout@v5,drift,False,XTIUSD,H4,3Y,2023-04-01,83,-0.0192,-40.2,0.196,-25.0,mom12,0.419,-0.215,n<100
-keltner_breakout@v5,drift,False,XTIUSD,H4,5Y,2021-04-01,145,-0.4492,-58.2,0.301,-40.1,sma200,0.259,-0.75,
-keltner_breakout@v5,drift,False,XTIUSD,H4,10Y,2016-04-01,256,-0.6353,-87.1,,,,,,history from 2017-07-16
-keltner_breakout@v5,drift,False,ALL,ALL,3Y,2023-04-01,1919,2.1505,-15.0,,,,,,
-keltner_breakout@v5,drift,False,ALL,ALL,5Y,2021-04-01,3093,1.8736,-35.4,,,,,,
-keltner_breakout@v5,drift,False,ALL,ALL,10Y,2016-04-01,5674,1.9212,-43.3,,,,,,
-keltner_breakout@v6,drift,False,BTCUSD,H1,3Y,2023-04-01,177,1.3546,-17.4,0.124,-36.0,mom12,0.435,1.231,
-keltner_breakout@v6,drift,False,BTCUSD,H1,5Y,2021-04-01,270,1.9723,-18.7,-0.648,-38.4,mom12,-0.132,2.62,
-keltner_breakout@v6,drift,False,BTCUSD,H1,10Y,2016-04-01,446,2.3432,-17.4,,,,,,history from 2017-06-19
-keltner_breakout@v6,drift,False,BTCUSD,H4,3Y,2023-04-01,53,1.789,-9.2,0.124,-36.0,mom12,0.435,1.665,n<100
-keltner_breakout@v6,drift,False,BTCUSD,H4,5Y,2021-04-01,81,1.9051,-17.5,-0.648,-38.4,mom12,-0.132,2.553,n<100
-keltner_breakout@v6,drift,False,BTCUSD,H4,10Y,2016-04-01,158,2.19,-17.2,,,,,,history from 2017-06-19
-keltner_breakout@v6,drift,False,GER40,H1,3Y,2023-04-01,156,1.4139,-18.9,0.703,-18.4,mom12,0.625,0.711,
-keltner_breakout@v6,drift,False,GER40,H1,5Y,2021-04-01,250,1.2136,-21.7,0.328,-27.0,sma200,0.244,0.886,
-keltner_breakout@v6,drift,False,GER40,H1,10Y,2016-04-01,506,1.4,-33.0,0.255,-45.4,sma200,-0.048,1.145,
-keltner_breakout@v6,drift,False,GER40,H4,3Y,2023-04-01,57,0.9513,-20.8,0.703,-18.4,mom12,0.625,0.248,n<100
-keltner_breakout@v6,drift,False,GER40,H4,5Y,2021-04-01,85,0.5173,-30.7,0.328,-27.0,sma200,0.244,0.189,n<100
-keltner_breakout@v6,drift,False,GER40,H4,10Y,2016-04-01,157,1.2339,-56.5,0.255,-45.4,sma200,-0.048,0.979,
-keltner_breakout@v6,drift,False,NAS100,H1,3Y,2023-04-01,183,0.9862,-27.4,0.995,-22.2,sma200,1.058,-0.009,
-keltner_breakout@v6,drift,False,NAS100,H1,5Y,2021-04-01,299,2.1324,-29.4,0.481,-31.7,sma200,1.103,1.651,
-keltner_breakout@v6,drift,False,NAS100,H1,10Y,2016-04-01,602,1.1845,-43.8,0.689,-39.9,sma200,1.095,0.496,
-keltner_breakout@v6,drift,False,NAS100,H4,3Y,2023-04-01,64,0.5671,-30.5,0.995,-22.2,sma200,1.058,-0.428,n<100
-keltner_breakout@v6,drift,False,NAS100,H4,5Y,2021-04-01,104,0.4156,-33.8,0.481,-31.7,sma200,1.103,-0.065,
-keltner_breakout@v6,drift,False,NAS100,H4,10Y,2016-04-01,200,-0.4975,-51.0,0.689,-39.9,sma200,1.095,-1.186,
-keltner_breakout@v6,drift,False,XAUUSD,H1,3Y,2023-04-01,193,1.4154,-27.0,1.667,-23.0,mom12,1.667,-0.252,
-keltner_breakout@v6,drift,False,XAUUSD,H1,5Y,2021-04-01,311,0.3499,-57.7,1.543,-28.5,mom12,1.42,-1.193,
-keltner_breakout@v6,drift,False,XAUUSD,H1,10Y,2016-04-01,567,0.9104,-58.2,1.239,-38.1,sma200,1.213,-0.329,
-keltner_breakout@v6,drift,False,XAUUSD,H4,3Y,2023-04-01,79,1.0872,-17.8,1.667,-23.0,mom12,1.667,-0.58,n<100
-keltner_breakout@v6,drift,False,XAUUSD,H4,5Y,2021-04-01,111,0.6001,-37.3,1.543,-28.5,mom12,1.42,-0.943,
-keltner_breakout@v6,drift,False,XAUUSD,H4,10Y,2016-04-01,196,0.8772,-40.4,1.239,-38.1,sma200,1.213,-0.362,
-keltner_breakout@v6,drift,False,XTIUSD,H1,3Y,2023-04-01,176,-1.7276,-76.6,0.196,-25.0,mom12,0.419,-1.924,
-keltner_breakout@v6,drift,False,XTIUSD,H1,5Y,2021-04-01,283,-2.5714,-111.0,0.301,-40.1,sma200,0.259,-2.872,
-keltner_breakout@v6,drift,False,XTIUSD,H1,10Y,2016-04-01,487,-2.701,-167.6,,,,,,history from 2017-07-16
-keltner_breakout@v6,drift,False,XTIUSD,H4,3Y,2023-04-01,42,0.6428,-16.2,0.196,-25.0,mom12,0.419,0.447,n<100
-keltner_breakout@v6,drift,False,XTIUSD,H4,5Y,2021-04-01,66,-0.047,-41.8,0.301,-40.1,sma200,0.259,-0.348,n<100
-keltner_breakout@v6,drift,False,XTIUSD,H4,10Y,2016-04-01,135,-0.3129,-74.2,,,,,,history from 2017-07-16
-keltner_breakout@v6,drift,False,ALL,ALL,3Y,2023-04-01,1180,2.4266,-13.6,,,,,,
-keltner_breakout@v6,drift,False,ALL,ALL,5Y,2021-04-01,1860,2.1088,-23.0,,,,,,
-keltner_breakout@v6,drift,False,ALL,ALL,10Y,2016-04-01,3454,2.1999,-34.9,,,,,,
-keltner_breakout@v7,trading,False,BTCUSD,H1,3Y,2023-04-01,349,0.9799,-22.4,,,,,,
-keltner_breakout@v7,trading,False,BTCUSD,H1,5Y,2021-04-01,538,2.0761,-23.6,,,,,,
-keltner_breakout@v7,trading,False,BTCUSD,H1,10Y,2016-04-01,892,1.9072,-24.0,,,,,,
-keltner_breakout@v7,trading,False,BTCUSD,H4,3Y,2023-04-01,99,1.2553,-12.2,,,,,,n<100
-keltner_breakout@v7,trading,False,BTCUSD,H4,5Y,2021-04-01,160,1.7851,-13.3,,,,,,
-keltner_breakout@v7,trading,False,BTCUSD,H4,10Y,2016-04-01,292,2.2148,-15.4,,,,,,
-keltner_breakout@v7,trading,False,GER40,H1,3Y,2023-04-01,312,1.5122,-13.8,,,,,,
-keltner_breakout@v7,trading,False,GER40,H1,5Y,2021-04-01,519,1.5302,-15.0,,,,,,
-keltner_breakout@v7,trading,False,GER40,H1,10Y,2016-04-01,1046,1.3544,-32.9,,,,,,
-keltner_breakout@v7,trading,False,GER40,H4,3Y,2023-04-01,100,0.9683,-27.6,,,,,,
-keltner_breakout@v7,trading,False,GER40,H4,5Y,2021-04-01,172,-0.245,-52.3,,,,,,
-keltner_breakout@v7,trading,False,GER40,H4,10Y,2016-04-01,331,0.3971,-56.1,,,,,,
-keltner_breakout@v7,trading,False,NAS100,H1,3Y,2023-04-01,365,0.7868,-27.0,,,,,,
-keltner_breakout@v7,trading,False,NAS100,H1,5Y,2021-04-01,626,1.4013,-28.0,,,,,,
-keltner_breakout@v7,trading,False,NAS100,H1,10Y,2016-04-01,1237,-0.4903,-99.5,,,,,,
-keltner_breakout@v7,trading,False,NAS100,H4,3Y,2023-04-01,122,0.1476,-37.1,,,,,,
-keltner_breakout@v7,trading,False,NAS100,H4,5Y,2021-04-01,212,-1.0419,-52.9,,,,,,
-keltner_breakout@v7,trading,False,NAS100,H4,10Y,2016-04-01,388,-1.7352,-104.5,,,,,,
-keltner_breakout@v7,trading,False,XAUUSD,H1,3Y,2023-04-01,349,0.2395,-39.0,,,,,,
-keltner_breakout@v7,trading,False,XAUUSD,H1,5Y,2021-04-01,554,-0.1153,-52.8,,,,,,
-keltner_breakout@v7,trading,False,XAUUSD,H1,10Y,2016-04-01,1049,-0.1504,-60.4,,,,,,
-keltner_breakout@v7,trading,False,XAUUSD,H4,3Y,2023-04-01,115,0.6317,-27.8,,,,,,
-keltner_breakout@v7,trading,False,XAUUSD,H4,5Y,2021-04-01,174,0.1092,-43.7,,,,,,
-keltner_breakout@v7,trading,False,XAUUSD,H4,10Y,2016-04-01,322,0.2242,-47.2,,,,,,
-keltner_breakout@v7,trading,False,XTIUSD,H1,3Y,2023-04-01,344,-1.0148,-55.3,,,,,,
-keltner_breakout@v7,trading,False,XTIUSD,H1,5Y,2021-04-01,563,-1.7069,-72.8,,,,,,
-keltner_breakout@v7,trading,False,XTIUSD,H1,10Y,2016-04-01,972,-1.8709,-109.3,,,,,,
-keltner_breakout@v7,trading,False,XTIUSD,H4,3Y,2023-04-01,91,-0.3524,-36.3,,,,,,n<100
-keltner_breakout@v7,trading,False,XTIUSD,H4,5Y,2021-04-01,149,-1.6209,-92.2,,,,,,
-keltner_breakout@v7,trading,False,XTIUSD,H4,10Y,2016-04-01,283,-0.8047,-94.4,,,,,,
-keltner_breakout@v7,trading,False,ALL,ALL,3Y,2023-04-01,2246,1.4434,-14.1,,,,,,
-keltner_breakout@v7,trading,False,ALL,ALL,5Y,2021-04-01,3667,1.2401,-14.9,,,,,,
-keltner_breakout@v7,trading,False,ALL,ALL,10Y,2016-04-01,6812,0.627,-37.9,,,,,,
-keltner_breakout@v8,drift,False,BTCUSD,H1,3Y,2023-04-01,177,1.3546,-17.4,0.124,-36.0,mom12,0.435,1.231,
-keltner_breakout@v8,drift,False,BTCUSD,H1,5Y,2021-04-01,270,1.9723,-18.7,-0.648,-38.4,mom12,-0.132,2.62,
-keltner_breakout@v8,drift,False,BTCUSD,H1,10Y,2016-04-01,446,2.3432,-17.4,,,,,,history from 2017-06-19
-keltner_breakout@v8,drift,False,BTCUSD,H4,3Y,2023-04-01,53,1.789,-9.2,0.124,-36.0,mom12,0.435,1.665,n<100
-keltner_breakout@v8,drift,False,BTCUSD,H4,5Y,2021-04-01,81,1.9051,-17.5,-0.648,-38.4,mom12,-0.132,2.553,n<100
-keltner_breakout@v8,drift,False,BTCUSD,H4,10Y,2016-04-01,158,2.19,-17.2,,,,,,history from 2017-06-19
-keltner_breakout@v8,drift,False,GER40,H1,3Y,2023-04-01,156,1.4139,-18.9,0.703,-18.4,mom12,0.625,0.711,
-keltner_breakout@v8,drift,False,GER40,H1,5Y,2021-04-01,250,1.2136,-21.7,0.328,-27.0,sma200,0.244,0.886,
-keltner_breakout@v8,drift,False,GER40,H1,10Y,2016-04-01,506,1.4,-33.0,0.255,-45.4,sma200,-0.048,1.145,
-keltner_breakout@v8,drift,False,GER40,H4,3Y,2023-04-01,57,0.9513,-20.8,0.703,-18.4,mom12,0.625,0.248,n<100
-keltner_breakout@v8,drift,False,GER40,H4,5Y,2021-04-01,85,0.5173,-30.7,0.328,-27.0,sma200,0.244,0.189,n<100
-keltner_breakout@v8,drift,False,GER40,H4,10Y,2016-04-01,157,1.2339,-56.5,0.255,-45.4,sma200,-0.048,0.979,
-keltner_breakout@v8,drift,False,NAS100,H1,3Y,2023-04-01,183,0.9862,-27.4,0.995,-22.2,sma200,1.058,-0.009,
-keltner_breakout@v8,drift,False,NAS100,H1,5Y,2021-04-01,299,2.1324,-29.4,0.481,-31.7,sma200,1.103,1.651,
-keltner_breakout@v8,drift,False,NAS100,H1,10Y,2016-04-01,602,1.1845,-43.8,0.689,-39.9,sma200,1.095,0.496,
-keltner_breakout@v8,drift,False,NAS100,H4,3Y,2023-04-01,64,0.5671,-30.5,0.995,-22.2,sma200,1.058,-0.428,n<100
-keltner_breakout@v8,drift,False,NAS100,H4,5Y,2021-04-01,104,0.4156,-33.8,0.481,-31.7,sma200,1.103,-0.065,
-keltner_breakout@v8,drift,False,NAS100,H4,10Y,2016-04-01,200,-0.4975,-51.0,0.689,-39.9,sma200,1.095,-1.186,
-keltner_breakout@v8,drift,False,XAUUSD,H1,3Y,2023-04-01,193,1.4154,-27.0,1.667,-23.0,mom12,1.667,-0.252,
-keltner_breakout@v8,drift,False,XAUUSD,H1,5Y,2021-04-01,311,0.3499,-57.7,1.543,-28.5,mom12,1.42,-1.193,
-keltner_breakout@v8,drift,False,XAUUSD,H1,10Y,2016-04-01,567,0.9104,-58.2,1.239,-38.1,sma200,1.213,-0.329,
-keltner_breakout@v8,drift,False,XAUUSD,H4,3Y,2023-04-01,79,1.0872,-17.8,1.667,-23.0,mom12,1.667,-0.58,n<100
-keltner_breakout@v8,drift,False,XAUUSD,H4,5Y,2021-04-01,111,0.6001,-37.3,1.543,-28.5,mom12,1.42,-0.943,
-keltner_breakout@v8,drift,False,XAUUSD,H4,10Y,2016-04-01,196,0.8772,-40.4,1.239,-38.1,sma200,1.213,-0.362,
-keltner_breakout@v8,drift,False,XTIUSD,H1,3Y,2023-04-01,176,-1.7276,-76.6,0.196,-25.0,mom12,0.419,-1.924,
-keltner_breakout@v8,drift,False,XTIUSD,H1,5Y,2021-04-01,283,-2.5714,-111.0,0.301,-40.1,sma200,0.259,-2.872,
-keltner_breakout@v8,drift,False,XTIUSD,H1,10Y,2016-04-01,487,-2.701,-167.6,,,,,,history from 2017-07-16
-keltner_breakout@v8,drift,False,XTIUSD,H4,3Y,2023-04-01,42,0.6428,-16.2,0.196,-25.0,mom12,0.419,0.447,n<100
-keltner_breakout@v8,drift,False,XTIUSD,H4,5Y,2021-04-01,66,-0.047,-41.8,0.301,-40.1,sma200,0.259,-0.348,n<100
-keltner_breakout@v8,drift,False,XTIUSD,H4,10Y,2016-04-01,135,-0.3129,-74.2,,,,,,history from 2017-07-16
-keltner_breakout@v8,drift,False,ALL,ALL,3Y,2023-04-01,1180,2.4266,-13.6,,,,,,
-keltner_breakout@v8,drift,False,ALL,ALL,5Y,2021-04-01,1860,2.1088,-23.0,,,,,,
-keltner_breakout@v8,drift,False,ALL,ALL,10Y,2016-04-01,3454,2.1999,-34.9,,,,,,
 keltner_d1_trend@v1,drift,False,BTCUSD,H4,3Y,2023-04-01,16,1.2386,-6.7,0.124,-36.0,mom12,0.435,1.115,n<100
 keltner_d1_trend@v1,drift,False,BTCUSD,H4,5Y,2021-04-01,24,1.5109,-8.3,-0.648,-38.4,mom12,-0.132,2.159,n<100
 keltner_d1_trend@v1,drift,False,BTCUSD,H4,10Y,2016-04-01,45,1.9875,-10.5,,,,,,n<100; history from 2017-06-19
