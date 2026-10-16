@@ -1,5 +1,5 @@
-# BACKFILL  2026-10-16 03:30 UTC
-cells 1500: done 1500
+# BACKFILL  2026-10-16 06:40 UTC
+cells 1532: done 1528, empty 4
 engine: ready
 read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge shows only when the interval stays above 0; ! = data warning (below); 5Y/10Y run first where 3Y is promising or 1Y or 3Y is positive, the other tracks last in the Lab's free time (held = waiting for 3Y, or for its symbol's history to finish downloading); stale = done under an older cost model, running again under costs v3; score = the version's swing score, its total R ÷ (sd of its daily R × √days) over all its tracks: the climb and the switch compare versions by it (CLAUDE.md task F, docs/EVOLUTION.md §4.2)
 
@@ -18,6 +18,7 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | disc_nas100_h1_252699_up06_f@v1 | -0.6R 74tr (-0.01R/tr ±0.13) score -0.10 n<100 | +18.4R 251tr (+0.07R/tr ±0.09) score +1.35 | +28.0R 408tr (+0.07R/tr ±0.07) score +1.61 | +9.1R 840tr (+0.01R/tr ±0.05) score +0.36 |
 | envelope_reversion_index@v1 | +5.8R 53tr (+0.11R/tr ±0.11) score +1.32 n<100 | +12.1R 136tr (+0.09R/tr ±0.08) score +1.38 | +8.7R 193tr (+0.04R/tr ±0.07) score +0.80 | +10.8R 342tr (+0.03R/tr ±0.05) score +0.76 |
 | ftse_rebalance_auction_short@v1 | +2.2R 4tr (+0.55R/tr ±0.92) score +0.98 n<100 | +5.5R 12tr (+0.46R/tr ±0.49) score +1.47 n<100 | +6.2R 20tr (+0.31R/tr ±0.43) score +1.16 n<100 | +3.6R 40tr (+0.09R/tr ±0.32) score +0.46 n<100 |
+| fx_carry_calm@v1 | +3.1R 36tr (+0.09R/tr ±0.22) score +0.68 n<100 | +1.7R 84tr (+0.02R/tr ±0.11) score +0.31 n<100 | 2/4 empty | 2/4 empty |
 | gaussian_macd_rsi@v1 | +7.6R 39tr (+0.19R/tr ±0.23) score +1.35 n<100 | +6.4R 123tr (+0.05R/tr ±0.14) score +0.60 | -4.4R 222tr (-0.02R/tr ±0.11) score -0.30 | -3.9R 455tr (-0.01R/tr ±0.07) score -0.19 |
 | ger40_four_ema_long@v1 | +0.3R 427tr (+0.00R/tr ±0.00) score +2.66 | +0.5R 1042tr (+0.00R/tr ±0.00) score +2.80 | +0.6R 1734tr (+0.00R/tr ±0.00) score +2.23 | +0.4R 2910tr (+0.00R/tr ±0.00) score +1.03 |
 | ger40_four_ema_long@v2 | +19.5R 427tr (+0.05R/tr ±0.02) score +2.62 | +26.9R 1042tr (+0.03R/tr ±0.01) score +2.77 | +28.4R 1734tr (+0.02R/tr ±0.01) score +2.33 | +24.3R 2910tr (+0.01R/tr ±0.01) score +1.71 |
@@ -27,6 +28,7 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | ger40_h1_dual_ma_long_trend@v4 | +2.8R 42tr (+0.07R/tr ±0.37) score +0.30 n<100 | +32.1R 173tr (+0.19R/tr ±0.16) score +1.97 | +14.8R 271tr (+0.05R/tr ±0.12) score +0.76 | +44.4R 577tr (+0.08R/tr ±0.08) score +1.62 |
 | ger40_h1_dual_ma_long_trend@v5 | +17.6R 83tr (+0.21R/tr ±0.29) score +1.23 n<100 | +76.5R 241tr (+0.32R/tr ±0.16) score +3.25 | +74.3R 405tr (+0.18R/tr ±0.12) score +2.57 | +92.6R 790tr (+0.12R/tr ±0.08) score +2.37 |
 | ger40_h1_dual_ma_long_trend@v6 | +22.3R 89tr (+0.25R/tr ±0.30) score +1.39 n<100 | +88.4R 283tr (+0.31R/tr ±0.15) score +3.57 | +91.7R 477tr (+0.19R/tr ±0.11) score +3.03 | +119.5R 950tr (+0.13R/tr ±0.07) score +3.01 |
+| ger40_h1_dual_ma_long_trend@v7 | +22.3R 89tr (+0.25R/tr ±0.30) score +1.39 n<100 | +88.4R 283tr (+0.31R/tr ±0.15) score +3.57 | +85.2R 300tr (+0.28R/tr ±0.14) score +3.35 | +92.1R 642tr (+0.14R/tr ±0.08) score +2.84 |
 | ger40_late_lunch_long@v1 | +8.4R 79tr (+0.11R/tr ±0.16) score +1.06 n<100 | +13.2R 243tr (+0.05R/tr ±0.10) score +0.89 | +25.3R 425tr (+0.06R/tr ±0.08) score +1.32 | +29.0R 808tr (+0.04R/tr ±0.06) score +1.08 |
 | ger40_ma_stack_rsi_engulf_long@v1 | -2.8R 62tr (-0.04R/tr ±0.21) score -0.35 n<100 | +18.0R 182tr (+0.10R/tr ±0.12) score +1.39 | +25.0R 285tr (+0.09R/tr ±0.09) score +1.54 | -1.9R 537tr (-0.00R/tr ±0.07) score -0.09 |
 | gold_day_session_trend@v1 | +0.0R 0tr n<100 | +32.2R 182tr (+0.18R/tr ±0.10) score +2.77 | +4.5R 379tr (+0.01R/tr ±0.07) score +0.27 | -28.0R 870tr (-0.03R/tr ±0.05) score -1.13 |
@@ -99,6 +101,7 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | tokyo_fix_gotobi@v2 | +20.9R 213tr (+0.10R/tr ±0.08) score +1.22 | +84.5R 639tr (+0.13R/tr ±0.05) score +2.83 | +150.3R 1071tr (+0.14R/tr ±0.03) score +4.19 | +293.9R 2139tr (+0.14R/tr ±0.10) score +1.79 |
 | tokyo_fix_gotobi@v3 | +45.6R 174tr (+0.26R/tr ±0.08) score +2.90 | +93.8R 531tr (+0.18R/tr ±0.05) score +3.49 | +138.6R 873tr (+0.16R/tr ±0.04) score +4.37 | +135.3R 1755tr (+0.08R/tr ±0.02) score +3.46 |
 | tokyo_fix_gotobi@v4 | +20.5R 162tr (+0.13R/tr ±0.09) score +1.39 | +67.3R 492tr (+0.14R/tr ±0.06) score +2.32 | +102.9R 813tr (+0.13R/tr ±0.04) score +3.04 | +107.5R 1629tr (+0.07R/tr ±0.03) score +2.47 |
+| tokyo_fix_gotobi@v5 | +28.8R 162tr (+0.18R/tr ±0.06) score +2.76 | +64.0R 492tr (+0.13R/tr ±0.03) score +3.63 | +94.6R 813tr (+0.12R/tr ±0.02) score +4.60 | +95.4R 1629tr (+0.06R/tr ±0.02) score +3.79 |
 | tsmom_12m@v1 | +12.7R 66tr (+0.19R/tr ±0.18) score +1.22 n<100 | +13.1R 207tr (+0.06R/tr ±0.11) score +0.75 | +27.2R 348tr (+0.08R/tr ±0.08) score +1.15 | -7.9R 677tr (-0.01R/tr ±0.06) score -0.26 ! |
 | tsmom_12m@v2 | +24.5R 144tr (+0.17R/tr ±0.13) score +1.17 | +22.2R 447tr (+0.05R/tr ±0.08) score +0.64 | +9.8R 753tr (+0.01R/tr ±0.06) score +0.22 | -60.3R 1342tr (-0.04R/tr ±0.04) score -1.06 ! |
 | tsmom_12m@v3 | +13.2R 78tr (+0.17R/tr ±0.17) score +1.20 n<100 | +22.1R 242tr (+0.09R/tr ±0.11) score +1.10 | +34.5R 407tr (+0.08R/tr ±0.08) score +1.29 | -10.9R 760tr (-0.01R/tr ±0.06) score -0.32 ! |
