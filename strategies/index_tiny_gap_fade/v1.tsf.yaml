@@ -1,0 +1,96 @@
+# Harvested from explore-20261016-0321#1 by the free research agents (2026-10-16); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: index_tiny_gap_fade
+  version: 1
+  name: Index tiny-gap fade (RTH open vs prior close, size-gated)
+  author: webharvester
+  created: '2026-10-16'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: NAS100, US500. At the cash-session open (09:30 New York) compare the session open with
+    the previous day''s close. If the gap is small ("tiny": |open - prev_close| < $gap_atr x ATR(14)) fade it: long a small
+    gap down, short a small gap up. Enter at the first session bar; stop 1 ATR; exit when price returns to the previous close
+    (the gap fill) or at session end. Source: tradingstats.net, "Gap Fill Strategy: 2,791 Days of NQ Futures Data" (Jan 2015
+    - Dec 2025): tiny gaps (<0.3x ATR) fill 100% by the close 77.8% of the time vs 8.2% for large gaps; tiny + first-15-min
+    candle toward the fill 93.1% (773 cases); median time to a full fill 7 min for tiny gaps, 18 min overall. Revisits the
+    failed "overnight to first-half-hour reversal" line, but with the gap SIZE tiering the source makes the through-line (all
+    gaps blended fill only 60.3%) and a fill target rather than a fixed first-half-hour exit.
+
+    '
+  tags:
+  - mean-reversion
+  - gap
+  - index
+  - session
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261016-0321#1
+market:
+  symbols:
+  - NAS100
+  - US500
+  timeframes:
+  - M5
+  context_timeframes:
+  - D1
+session:
+  timezone: America/New_York
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 09:30
+    - 09:45
+  flatten:
+    before_weekend: false
+  max_hold: 8h
+params:
+  gap_atr: 0.3
+  sl_atr: 1.0
+  time_exit_bars: 78
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  pd:
+    fn: prev_day
+filters: []
+open:
+  long:
+    trigger: open < pd.close and (pd.close - open) < $gap_atr * atr
+    order:
+      type: market
+  short:
+    trigger: open > pd.close and (open - pd.close) < $gap_atr * atr
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit_when: abs(close - pd.close) < 0.1 * atr
+  time_exit_bars: 78
+evolution:
+  tune:
+    gap_atr:
+      role: entry
+      min: 0.2
+      max: 0.5
+      step: 0.1
+    sl_atr:
+      role: stop
+    time_exit_bars:
+      role: exit
+      min: 12
+      max: 78
+      step: 6
+  constraints: []
+risk:
+  size: default

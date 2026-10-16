@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** running `explore-20261016-0321` since 2026-10-16T03:22:25Z
+**Agent:** idle
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -23,7 +23,7 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `explore-20261016-0147` | result in research/inbox/free/explore-20261016-0147.md (2026-10-16) · 10 searches of about 15 |
 | `explore-20261016-0211` | result in research/inbox/free/explore-20261016-0211.md (2026-10-16) · 27 searches of about 15 |
 | `explore-20261016-0234` | result in research/inbox/free/explore-20261016-0234.md (2026-10-16) · 10 searches of about 15 |
-| `explore-20261016-0321` | running |
+| `explore-20261016-0321` | result in research/inbox/free/explore-20261016-0321.md (2026-10-16) · 26 searches of about 15 |
 
 ## Imports
 
@@ -31,8 +31,10 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-10-16 | `session_extreme_depth_fade` |  | archived: rejected; 421 events; excess +0.00 R; as a trade -0.12R after costs on 459 |
+| 2026-10-16 | `strategies/index_tiny_gap_fade/v1.tsf.yaml` | explore-20261016-0321#1 | testing |
 | 2026-10-16 | `expiry_overnight_long` | explore-20261016-0234#2 | archived: 5Y -0.15R/tr ±0.12 on 118: loses now, the interval is below 0 |
-| 2026-10-16 | `formations/index_expiry_morning_reversion.yaml` | explore-20261016-0234#1 | testing |
+| 2026-10-16 | `index_expiry_morning_reversion` |  | archived: superseded by index_expiry_morning_reversion_wide (the same claim on more data:  |
 | 2026-10-16 | `fvg_midpoint_reaction` |  | archived: rejected; 102,382 events; excess +0.01 R; as a trade -0.34R after costs on 174,9 |
 | 2026-10-16 | `strategies/ftse_rebalance_auction_short/v1.tsf.yaml` | explore-20261016-0211#1 | testing |
 | 2026-10-16 | `xauusd_swing_level_hold` |  | archived: rejected; 49,203 events; excess -0.01 R; as a trade -0.59R after costs on 59,235 |
@@ -49,5 +51,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-15 | `flip_retest_close_break` |  | archived: rejected; 88,553 events; excess -0.00 R; as a trade -0.24R after costs on 148,68 |
 | 2026-10-15 | `strategies/tsmom_sign_12m_monthly/v1.tsf.yaml` | slow-trend-monthly-rebalance-after-costs#2 | testing |
 | 2026-10-15 | `ewmac_slow_250_20` | slow-trend-monthly-rebalance-after-costs#1 | archived: 10Y -0.049R/tr on 144 (not above +0.02: no edge now), 10Y -7.1R (-0.05R/tr) on 1 |
-| 2026-10-15 | `strategies/usdjpy_spx_selloff_rebound/v1.tsf.yaml` | explore-20261015-0344#1 | testing |
-| 2026-10-15 | `strategies/golden_cross_h1_gold/v1.tsf.yaml` | explore-20261015-0325#2 | testing |

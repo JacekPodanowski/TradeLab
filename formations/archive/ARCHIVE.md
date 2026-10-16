@@ -438,3 +438,6 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-16 · **pairs_ratio_zscore_index** · rejected; 1,049 events; excess -0.04 R; as a trade -0.14R after costs on 1,374
 - 2026-10-16 · **xauusd_swing_level_hold** · rejected; 49,203 events; excess -0.01 R; as a trade -0.59R after costs on 59,235
 - 2026-10-16 · **fvg_midpoint_reaction** · rejected; 102,382 events; excess +0.01 R; as a trade -0.34R after costs on 174,936
+- 2026-10-16 · **index_expiry_morning_reversion** · superseded by index_expiry_morning_reversion_wide (the same claim on more data: rejected); 234 events; excess +0.15 R; as a trade -0.12R after costs on 234
+- 2026-10-16 · **index_expiry_morning_reversion_wide** · rejected; 2,433 events; excess +0.06 R; as a trade -0.22R after costs on 2,279
+- 2026-10-16 · **session_extreme_depth_fade** · rejected; 421 events; excess +0.00 R; as a trade -0.12R after costs on 459

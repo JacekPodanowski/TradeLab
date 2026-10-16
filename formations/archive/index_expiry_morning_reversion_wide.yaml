@@ -26,4 +26,26 @@ indicators:
   atr: {fn: atr, length: 14}
 detect: {short: 'weekday_in(fri) and day_of_month() >= 15 and day_of_month() <= 21 and time_is(''09:30'')'}
 claim: {horizon: 150m, direction: with, move_atr: 1.0}
-status: untested
+status: rejected
+results:
+  tested: '2026-10-16'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 2433
+  excess_r: 0.061
+  ci: [0.007, 0.115]
+  p: 0.0615
+  q: 0.3289
+  hit: 0.532
+  baseline_hit: 0.502
+  backtest:
+    trades: 2279
+    e_r: -0.224
+    ci: [-0.277, -0.171]
+    pf: 0.64
+    total_r: -510.4
+    cost_atr: 0.301
+    bracket: not needed
+    screen: true
+  why: 'doesn''t pay: excess +0.06 R (q 0.329), but as a trade -0.22R after costs, 90% CI top -0.17 < 0 on 2279'
+  report: results/formations/index_expiry_morning_reversion_wide.md

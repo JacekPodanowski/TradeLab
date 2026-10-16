@@ -3,7 +3,9 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- strategy **expiry_overnight_long**: 5Y -0.15R/tr ±0.12 on 118: loses now, the interval is below 0
+- formation **index_expiry_morning_reversion**: superseded by index_expiry_morning_reversion_wide (the same claim on more data: rejected); 234 events; excess +0.15 R; as a trade -0.12R after costs on 234
+- formation **index_expiry_morning_reversion_wide**: rejected; 2,433 events; excess +0.06 R; as a trade -0.22R after costs on 2,279
+- formation **session_extreme_depth_fade**: rejected; 421 events; excess +0.00 R; as a trade -0.12R after costs on 459
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-16 · **xauusd_asia_drift** · 3Y +0.044R/tr on 771 works now, but 10Y -105.8R (-0.04R/tr) on 2576: a new regime, or luck?; 7 days with the Inventor, no new version
@@ -137,7 +139,10 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - formation: 2026-10-16 · **thestrat_momo_stack** (+ its inverse) · rejected (its inverse too); 95,740 events; excess -0.01 R
 - formation: 2026-10-16 · **thestrat_312_continuation** · rejected; 13,278 events; excess -0.02 R; as a trade -0.22R after costs on 13,449
 - formation: 2026-10-16 · **td_sequential_setup9_reversal** · rejected; 51,827 events; excess +0.02 R; as a trade -0.20R after costs on 53,556
+- formation: 2026-10-16 · **session_extreme_depth_fade** · rejected; 421 events; excess +0.00 R; as a trade -0.12R after costs on 459
 - formation: 2026-10-16 · **pairs_ratio_zscore_index** · rejected; 1,049 events; excess -0.04 R; as a trade -0.14R after costs on 1,374
+- formation: 2026-10-16 · **index_expiry_morning_reversion_wide** · rejected; 2,433 events; excess +0.06 R; as a trade -0.22R after costs on 2,279
+- formation: 2026-10-16 · **index_expiry_morning_reversion** · superseded by index_expiry_morning_reversion_wide (the same claim on more data: rejected); 234 events; excess +0.15 R; as a trade -0.12R after costs on 234
 - formation: 2026-10-16 · **fvg_midpoint_reaction** · rejected; 102,382 events; excess +0.01 R; as a trade -0.34R after costs on 174,936
 - formation: 2026-10-16 · **fib_control_0700_retracement_bounce** · rejected; 15,012 events; excess -0.02 R; as a trade -0.15R after costs on 19,583
 - formation: 2026-10-16 · **fib_0618_retracement_bounce** (+ its inverse) · rejected (its inverse too); 16,949 events; excess -0.03 R
@@ -597,6 +602,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - **ichimoku_dax_kumo**: 3Y +0.040R/tr on 124 works now, but 10Y -17.5R (-0.04R/tr) on 470: a new regime, or luck? (with the Inventor since 2026-10-13)
 - **ichimoku_tk_cloud**: 3Y +0.159R/tr on 1451 works now, but 10Y -97.3R (-0.02R/tr) on 4506: a new regime, or luck? (with the Inventor since 2026-10-13)
 - **index_event_day_ftse_uk100**: 10Y done with 80 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-15)
+- **index_tiny_gap_fade**: 3Y +0.315R/tr on 189 works now, but 10Y -66.2R (-0.11R/tr) on 599: a new regime, or luck? (with the Inventor since 2026-10-16)
 - **index_trend_hold**: 3Y +0.043R/tr on 362 works now, but 10Y -32.6R (-0.03R/tr) on 1215: a new regime, or luck? (with the Inventor since 2026-10-12)
 - **keltner_first_pullback**: 3Y +0.020R/tr on 415 works now, but 10Y -82.0R (-0.06R/tr) on 1281: a new regime, or luck? (with the Inventor since 2026-10-15)
 - **liquidity_sweep_mtf_xauusd**: 10Y done with 35 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-15)

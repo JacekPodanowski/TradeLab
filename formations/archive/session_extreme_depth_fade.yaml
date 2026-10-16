@@ -1,0 +1,75 @@
+# Harvested from explore-20261016-0321#2 by the free research agents (2026-10-16); imported untested (T-64).
+formation: '1'
+id: session_extreme_depth_fade
+name: Shallow session extreme fades (depth-gated)
+kind: reversal
+source:
+  type: practitioner
+  ref: TradingStats, How Often Does the High of the Day Hold? 7-year NQ/ES/YM/RTY study (2019-2026)
+  link: https://tradingstats.net/high-of-the-day-hold/
+  summary: 'A new running session high/low that is shallow (small excursion from the session open) fades ~85% of the time;
+    one that has run more than a full day''s range fades <20%. Lows revert ~5-6 points more often than highs. Reverts mostly
+    early in the session and early after it forms.
+
+    '
+  harvest: explore-20261016-0321#2
+description: 'On the bar that extends the session''s running high or low, measure the excursion from the session open in ATR
+  units. If it is still shallow (< $depth x ATR) the extreme is expected to fade: price should retrace back toward the open.
+
+  '
+market:
+  symbols:
+  - NAS100
+  - US500
+  - GER40
+  timeframes:
+  - M15
+session:
+  timezone: America/New_York
+  windows:
+  - - 09:30
+    - '16:00'
+params:
+  depth: 0.3
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  sr:
+    fn: session_range
+    start: 09:30
+    end: '16:00'
+    timezone: America/New_York
+detect:
+  long: sr.low < sr.low[1] and (sr.open - sr.low) < $depth * atr
+  short: sr.high > sr.high[1] and (sr.high - sr.open) < $depth * atr
+claim:
+  horizon_bars: 60
+  direction: with
+  move_atr: 0.15
+status: rejected
+results:
+  tested: '2026-10-16'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 421
+  excess_r: 0.001
+  ci: [-0.032, 0.034]
+  p: 0.97152
+  q: 1.0
+  hit: 0.857
+  baseline_hit: 0.857
+  warnings: ['horizon 60 bars is 60 bars of the M15 ATR on M15 (> 50): a higher timeframe, a daily ATR or a shorter
+      horizon', 'random bars reach the 0.15-ATR target first 86% of the time (> 60%): a wider target makes it a
+      real claim']
+  backtest:
+    trades: 459
+    e_r: -0.125
+    ci: [-0.16, -0.09]
+    pf: 0.36
+    total_r: -57.3
+    cost_atr: 0.154
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.00 R, 90% CI top +0.03 < 0.1; as a trade -0.12R after costs on 459'
+  report: results/formations/session_extreme_depth_fade.md

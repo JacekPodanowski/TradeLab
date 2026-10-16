@@ -47,6 +47,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 | ichimoku_silver_h1 | ichimoku_silver_h1@v1 · costs_v3 · climb4 | 2026-10-14T14:00 | refused | 0.00 | 1 | 0 | the base on train: 93 trades < 100 |
 | index_orb | index_orb@v2 · costs_v3 · climb4 | 2026-10-14T13:46 | nothing | 0.01 | 49 | 0 | no evolution: no step better on train, at full and half steps |
 | index_sma200_timing | index_sma200_timing@v1 · costs_v3 · climb4 | 2026-10-15T04:40 | too_few | 0.05 | 172 | 0 | too few trades to check (each evolution under 100 on check) |
+| index_tiny_gap_fade | index_tiny_gap_fade@v1 · costs_v3 · climb4 | 2026-10-16T03:37 | nothing | 0.03 | 80 | 2 | no evolution: no step better on train, at full and half steps |
 | index_tom_quarter_end | index_tom_quarter_end@v1 · costs_v3 · climb4 | 2026-10-15T04:37 | refused | 0.00 | 3 | 0 | the base on train: 99 trades < 100 |
 | index_trend_hold | index_trend_hold@v1 · costs_v3 · climb4 | 2026-10-15T07:01 | nothing | 0.01 | 121 | 0 | no evolution: no step better on train, at full and half steps |
 | intraday_momentum | intraday_momentum@v1 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T14:05 | refused | 0.13 | 40 | 0 | no finding: best entry_time 15:30→15:00: p 0.0231 > level 0.000113 (LORD++ test 18, 0 earlier discoveries) (18 tried in the family) |
@@ -119,8 +120,6 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 
 ## Last 30 events
 
-- 2026-10-15T06:44 SEARCH fx_ema_cross_daily_trend variant=fx_ema_cross_daily_trend@v1 search=C-0282: climb (3Y +13.0R on 319, 5Y +20.3R on 446): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
-- 2026-10-15T06:53 REFUSED fx_ema_cross_daily_trend variant=fx_ema_cross_daily_trend@v1 search=C-0282: no evolution holds on check: at least the base's score there, on a total above 0
 - 2026-10-15T06:53 SEARCH turtle_fixed_bracket variant=turtle_fixed_bracket@v2 search=C-0283: climb (3Y +40.4R on 266, 5Y +15.2R on 459): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
 - 2026-10-15T06:53 REFUSED turtle_fixed_bracket variant=turtle_fixed_bracket@v2 search=C-0283: no evolution: no step better on train, at full and half steps
 - 2026-10-15T06:53 SEARCH xauusd_asia_drift variant=xauusd_asia_drift@v1 search=C-0284: climb (3Y +34.1R on 771, 5Y +6.6R on 1286): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
@@ -149,3 +148,5 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 - 2026-10-16T02:45 REFUSED usd_month_end_hedge_flow variant=usd_month_end_hedge_flow@v1 search=C-0295: too few trades to check (each evolution under 100 on check)
 - 2026-10-16T02:45 SEARCH williams_r_trend_pullback variant=williams_r_trend_pullback@v1 search=C-0296: climb (10Y +11.8R on 962): train 2016-04-01..2023-04-01, check ..2026-04-01, 3 tracks
 - 2026-10-16T02:50 REFUSED williams_r_trend_pullback variant=williams_r_trend_pullback@v1 search=C-0296: too few trades to check (each evolution under 100 on check)
+- 2026-10-16T03:35 SEARCH index_tiny_gap_fade variant=index_tiny_gap_fade@v1 search=C-0297: climb (3Y +59.6R on 189, 5Y +96.0R on 336): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
+- 2026-10-16T03:37 REFUSED index_tiny_gap_fade variant=index_tiny_gap_fade@v1 search=C-0297: no evolution: no step better on train, at full and half steps
