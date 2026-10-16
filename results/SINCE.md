@@ -33,27 +33,8 @@ Decisions left for the Manager:
 - with the Inventor (7 days): apex_180d_breakout, btc_asian_sweep_reclaim, concretum_donchian_trend, ftse_rebalance_auction_short, gaussian_macd_rsi …
 - formations inconclusive on all 10 years: fear_index_extreme_fear_rebound_wide, fear_index_sharp_drop_rebound_wide, trend_crash_rebound_wide, disc_audusd_h1_252699_down06, disc_audusd_h4_252699_down01 …
 
-## Inventor: since its last run (2026-10-16 00:26, 9143b4c)
-- backfill: 11 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
-  - tokyo_fix_gotobi@v4 (new): 3Y +0.14R/tr ±0.06 on 492 · 5Y +0.13R/tr ±0.04 on 813 · 10Y +0.07R/tr ±0.03 on 1629
-  - pgo_breakout_f@v1 (new): 3Y +0.04R/tr ±0.14 on 275 · 5Y +0.11R/tr ±0.11 on 459 · 10Y +0.10R/tr ±0.08 on 831
-  - keltner_d1_trend@v2 (new): 3Y +0.31R/tr ±0.26 on 184 · 5Y +0.29R/tr ±0.20 on 280 · 10Y +0.12R/tr ±0.13 on 539
-  - … 8 more
-- formation verdicts: 3 new or moved → results/formations/INDEX.md:
-  - fear_index_sharp_drop_rebound: needs_more_data (64 events < 100)
-  - pgo_breakout: needs_more_data (edge +0.14 R (q 0.029), +0.00R/trade, CI spans 0)
-  - … 1 more
-- job answers: 20 new → results/jobs/<name>.md: auto-placebo-golden_master-v10, auto-placebo-keltner_d1_trend-v2, auto-placebo-tokyo_fix_gotobi-v4 …
-- evolver: 7 search(es) → results/EVOLVER.md: 7 kept, 0 refused, 0 error(s)
-  - golden_master: nothing (no evolution holds on check: at least the base's score there, on a total above 0)
-  - index_tiny_gap_fade: nothing (no evolution: no step better on train, at full and half steps)
-- drafts from the free agents → research/intake.jsonl: 12 archived, 17 imported
-- archived: 17 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
-  - 2026-10-16 · **tokyo_fix_runup_long** · 3Y -0.06R/tr ±0.05 on 492: loses now, the interval is below 0
-  - 2026-10-16 · **aroon_cross** · 3Y -0.017R/tr on 3485 (not above +0.02: no edge now), 10Y -560.7R (-0.05R/tr) on 11071: none over
-  - … 15 more
-- strategies made from formations: pgo_breakout_f → strategies/
-- nothing new: version switches
+## Inventor: since its last run (2026-10-16 06:32, a0df5c9)
+- nothing new: backfill, formation verdicts, job answers, evolver searches, imports, archived, version switches, strategies from formations
 
 Decisions left for the Inventor:
 - with the Inventor (7 days): apex_180d_breakout, btc_asian_sweep_reclaim, concretum_donchian_trend, ftse_rebalance_auction_short, gaussian_macd_rsi …
