@@ -1,0 +1,47 @@
+# Written by the Formationer: the inverse of thestrat_momo_stack (its event study moved against its claim).
+# Rewritten whenever thestrat_momo_stack is tested; change thestrat_momo_stack, not this file.
+formation: '1'
+id: thestrat_momo_stack_inverse
+name: TheStrat momentum-stack pullback continuation (inverse)
+kind: continuation
+source: {type: inverted, ref: thestrat_momo_stack, summary: 'The opposite of thestrat_momo_stack: its event study
+    moved against its claim (2026-10-16). Written and tested by the Formationer together with it, never on its own.'}
+description: 'Uptrend: a bar breaks the prior bar''s high without breaking its low (2u), the next bar is a pullback
+  (2d, breaks that bar''s low), and the current bar closes back above the pullback''s high. Downtrend mirror. This
+  is a single-bar pullback continuation, entered at the middle bar''s extreme.
+
+  '
+market:
+  symbols: [XAUUSD, NAS100, EURUSD, GBPUSD, USDJPY, BTCUSD, XTIUSD]
+  timeframes: [M15, M30, H1, H4]
+session:
+  timezone: UTC
+  windows:
+  - ['00:00', '23:59']
+params: {}
+indicators:
+  atr: {fn: atr, length: 14}
+detect: {long: 'high[2] > high[3] and low[2] >= low[3] and low[1] < low[2] and high[1] <= high[2] and close > high[1]',
+  short: 'low[2] < low[3] and high[2] <= high[3] and high[1] > high[2] and low[1] >= low[2] and close < low[1]'}
+claim: {horizon_bars: 10, direction: against, move_atr: 1.0}
+status: rejected
+results:
+  tested: '2026-10-16'
+  study_v: 4
+  inverted_from: thestrat_momo_stack
+  period: 2016-04 .. 2026-04
+  events: 95740
+  excess_r: 0.01
+  ci: [0.005, 0.016]
+  p: 0.00186
+  q: 0.0289
+  backtest:
+    trades: 101902
+    e_r: -0.192
+    ci: [-0.197, -0.186]
+    pf: 0.66
+    total_r: -19537.8
+    cost_atr: 0.213
+    bracket: not needed
+  why: 'edge +0.01 R (q 0.029) doesn''t pay: -0.19R after costs'
+  report: results/formations/thestrat_momo_stack_inverse.md

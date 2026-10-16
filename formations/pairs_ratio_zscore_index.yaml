@@ -1,0 +1,69 @@
+# Harvested from explore-20261016-0126#1 by the free research agents (2026-10-16); imported untested (T-64).
+formation: '1'
+id: pairs_ratio_zscore_index
+name: Cross-index ratio z-score reversion (NAS100 vs US500)
+kind: reversal
+source:
+  type: practitioner
+  ref: Rahul S. P., Cross-Asset Lead-Lag Dynamics (2026); michaelchak6/pairs-trading-backtest; QuantConnect intraday pairs
+    tutorial
+  link: https://rahulsp.com/papers/cross-asset-lead-lag
+  summary: 'When the price ratio of two near-substitutes is stretched far from its recent mean (|z| >= ~2 over 60 bars) the
+    cheap/rich leg tends to revert toward the ratio mean within a few bars. Raw lagged cross-asset returns fail out of sample;
+    the ratio z-score is the transform the source finds useful. Classic pairs desks enter near 2 sigma and exit near the mean.
+
+    '
+  harvest: explore-20261016-0126#1
+description: 'NAS100 priced against US500 on H1. z = zscore(close / close@US500, 60). A close of the ratio below the -z band
+  marks NAS100 cheap versus US500 (expect NAS100 up); above +z marks it rich (expect NAS100 down). Detected on the crossing
+  bar only. The same ratio-z transform is the paper''s recommended feature for XAUUSD/XAGUSD and applies unchanged to GER40/UK100
+  or EURUSD/GBPUSD.
+
+  '
+market:
+  symbols:
+  - NAS100
+  timeframes:
+  - H1
+session:
+  timezone: UTC
+  windows:
+  - - 00:00
+    - '23:59'
+params:
+  z_win: 60
+  z_entry: 2.2
+indicators:
+  atr:
+    fn: atr
+    length: 14
+detect:
+  long: cross_below(zscore(close / close@US500, $z_win), -$z_entry)
+  short: cross_above(zscore(close / close@US500, $z_win), $z_entry)
+claim:
+  horizon_bars: 12
+  direction: with
+  move_atr: 1.0
+status: rejected
+results:
+  tested: '2026-10-16'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 1049
+  excess_r: -0.035
+  ci: [-0.086, 0.015]
+  p: 0.24632
+  q: 0.6631
+  hit: 0.464
+  baseline_hit: 0.479
+  backtest:
+    trades: 1374
+    e_r: -0.139
+    ci: [-0.182, -0.095]
+    pf: 0.75
+    total_r: -190.5
+    cost_atr: 0.101
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.04 R, 90% CI top +0.01 < 0.1; as a trade -0.14R after costs on 1374'
+  report: results/formations/pairs_ratio_zscore_index.md

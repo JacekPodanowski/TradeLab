@@ -48,4 +48,18 @@ claim:
   horizon_bars: 10
   direction: with
   move_atr: 1.0
-status: testing
+status: rejected
+results:
+  tested: '2026-10-16'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 95740
+  excess_r: -0.011
+  ci: [-0.016, -0.005]
+  p: 0.00148
+  q: 0.0289
+  hit: 0.458
+  baseline_hit: 0.46
+  why: 'moves the other way: excess -0.01 R (q 0.029); the inverse thestrat_momo_stack_inverse: rejected'
+  report: results/formations/thestrat_momo_stack.md
+  inverse: {id: thestrat_momo_stack_inverse, status: rejected, file: formations/thestrat_momo_stack_inverse.yaml}

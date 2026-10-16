@@ -1,6 +1,6 @@
 # Formations: the Formationer's verdicts
 
-needs_more_data 13 · rejected 1 · untested 1
+needs_more_data 13 · rejected 1
 
 Excess = the claim's trade in R before costs vs the same trade on random bars at the same hour and volatility (study 3; a value marked ATR is from an older study, waiting for its re-test); q = Benjamini-Hochberg over every test ever run. Backtest = the claim as a trade after costs (a screen unless the excess passed FDR). Rules: src/tradelab/formations/run.py.
 
@@ -19,5 +19,4 @@ Excess = the claim's trade in R before costs vs the same trade on random bars at
 | [disc_xauusd_h4_252699_up02](disc_xauusd_h4_252699_up02.md) | needs_more_data | 980 | +0.036 R | [-0.031, +0.102] | 0.8127 | -0.001R | inconclusive: excess +0.04 R, q 0.813; as a trade -0.00R after costs on 1543 |
 | [trend_crash_rebound_wide](trend_crash_rebound_wide.md) | needs_more_data | 144 | -0.002 R | [-0.152, +0.147] | 0.9972 | +0.054R | inconclusive: excess -0.00 R, q 0.997; as a trade +0.05R after costs on 337 |
 | [quarter_hour_boundary_reversal](quarter_hour_boundary_reversal.md) | needs_more_data | - | - | - | - | - | its worker died 3 times (out of memory?): too big for this machine's research memory (LAB_RAM_MB) |
-| [thestrat_312_continuation](thestrat_312_continuation.md) | rejected | 13278 | -0.021 R | [-0.036, -0.007] | 0.1536 | -0.216R | no edge: excess -0.02 R, 90% CI top -0.01 < 0.1; as a trade -0.22R after costs on 13449 |
-| thestrat_momo_stack | untested | - | - | - | - | - |  |
+| [pairs_ratio_zscore_index](pairs_ratio_zscore_index.md) | rejected | 1049 | -0.035 R | [-0.086, +0.015] | 0.6631 | -0.139R | no edge: excess -0.04 R, 90% CI top +0.01 < 0.1; as a trade -0.14R after costs on 1374 |

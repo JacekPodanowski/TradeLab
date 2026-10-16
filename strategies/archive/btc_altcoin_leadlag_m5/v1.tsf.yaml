@@ -1,0 +1,133 @@
+# Harvested from explore-20261016-0126#2 by the free research agents (2026-10-16); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: btc_altcoin_leadlag_m5
+  version: 1
+  name: BTC-to-altcoin sharp-move lead-lag (dual regime)
+  author: webharvester
+  created: '2026-10-16'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: ETHUSD, SOLUSD. When BTC moves sharply within 5 minutes, altcoins follow with a lag of
+    seconds to minutes. Bull regime (BTC 7d return >= 0): long the alt when BTC dips > dip_pct in 5m and BTC 3d return >=
+    0. Bear regime (BTC 7d return <= -5): short the alt when BTC drops > dump_pct in 5m, skipping drops beyond max_dump_pct
+    (crash bounce risk). Time-of-day filter skips UTC hours 07:00-11:00. M5 bars; positions last 15-30 minutes. roc is treated
+    as percent. Source: mamipour/lead-lag-trader (4-year simulation: +378% total, ~49% ann., 55% win, 25,230 trades, -47%
+    max DD, net of 0.02% maker + 1 bp slippage per side).
+
+    '
+  tags:
+  - intraday
+  - lead-lag
+  - crypto
+  - momentum
+  - mean-reversion
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261016-0126#2
+market:
+  symbols:
+  - ETHUSD
+  - SOLUSD
+  timeframes:
+  - M5
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  - sat
+  - sun
+  entry_windows:
+  - - 00:00
+    - 07:00
+  - - '11:00'
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 1h
+params:
+  dip_pct: 0.5
+  dump_pct: 1.0
+  max_dump_pct: 2.0
+  bull_7d: 0.0
+  bear_7d: -5.0
+  mom_3d: 0.0
+  sl_atr: 2.0
+  tp_atr: 2.0
+  hold_bars: 6
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  btc_5m:
+    fn: roc
+    length: 1
+    symbol: BTCUSD
+  btc_7d:
+    fn: roc
+    length: 7
+    symbol: BTCUSD
+    tf: D1
+  btc_3d:
+    fn: roc
+    length: 3
+    symbol: BTCUSD
+    tf: D1
+filters: []
+open:
+  long:
+    trigger: btc_5m <= -$dip_pct and btc_7d >= $bull_7d and btc_3d >= $mom_3d
+    order:
+      type: market
+  short:
+    trigger: btc_5m <= -$dump_pct and btc_5m >= -$max_dump_pct and btc_7d <= $bear_7d
+    order:
+      type: market
+  max_per_day: 20
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    atr: $sl_atr
+    mult: $tp_atr
+  time_exit_bars: $hold_bars
+evolution:
+  tune:
+    dip_pct:
+      role: entry
+      min: 0.3
+      max: 1.0
+      step: 0.1
+    dump_pct:
+      role: entry
+      min: 0.7
+      max: 1.5
+      step: 0.1
+    sl_atr:
+      role: stop
+      min: 1.0
+      max: 3.0
+      step: 0.5
+    tp_atr:
+      role: exit
+      min: 1.0
+      max: 3.0
+      step: 0.5
+    hold_bars:
+      role: exit
+      min: 3
+      max: 12
+      step: 1
+  constraints:
+  - tp_atr >= sl_atr
+risk:
+  size: default
