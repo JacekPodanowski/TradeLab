@@ -1,0 +1,26 @@
+# Inventor, 2026-10-16 (invented; direction 2's cousin: a benchmark auction's forced flow, tokyo_fix_gotobi's mechanism on gold).
+formation: "1"
+id: sge_am_auction_unwind
+name: Gold gives back the Shanghai morning benchmark auction's buying
+kind: flow
+source:
+  type: lead
+  ref: "Shanghai Gold Exchange, Shanghai Gold Benchmark Price (since 2016-04-19): yuan-priced call auctions at 10:15 and 14:15 Beijing time; our own tokyo_fix_gotobi (proven 2026-10-15: the price falls back after the 09:55 Tokyo fix's importer buying)"
+  link: null
+  summary: >
+    The Shanghai benchmark is set by a call auction where China's banks, jewellers and importers buy physical gold at one
+    price; their demand is one-sided (China imports), so the price is lifted into the auction and the lift unwinds once
+    it is set, as the Tokyo fix's USD buying unwinds after 09:55. Not tested by anyone we know at this horizon; the times
+    are the SGE's; direction, size and horizon are our hypothesis.
+description: >
+  On XAUUSD M5, sell at the 10:15 Beijing bar (the morning auction's start); the claim is a fall over the next 30
+  minutes, measured against random bars.
+market: {symbols: [XAUUSD], timeframes: [M5]}
+session: {timezone: Asia/Shanghai, days: [mon, tue, wed, thu, fri], windows: [["10:15", "10:15"]]}
+params: {}
+indicators:
+  atr: {fn: atr, length: 14}
+detect:
+  short: "time_is(\"10:15\")"
+claim: {horizon: "30m", direction: with, move_atr: 0.5}
+status: untested

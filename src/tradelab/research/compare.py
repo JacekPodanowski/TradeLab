@@ -124,7 +124,8 @@ def timing(root: Path) -> dict[str, dict[str, dict]]:
             m = TIMING.match(ln)
             if m:
                 out.setdefault(m["name"], {})[m["per"]] = {"n": int(m["n"]), "real": float(m["real"]),
-                                                          "anytime": float(m["any"]), "p": float(m["p"])}
+                                                          "anytime": float(m["any"]), "p": float(m["p"]),
+                                                          "same": m["n"] == m["pool"] and m["real"] == m["any"]}
     return out
 
 
@@ -132,6 +133,8 @@ def timing_verdict(t: dict[str, dict] | None, min_trades: int) -> str:
     """The version against its random entries, over 5Y and 10Y."""
     if not t or any(p not in t for p in PLACEBO_PERIODS):
         return "no timing placebo yet"
+    if all(t[p].get("same") for p in PLACEBO_PERIODS):           # a fixed-time entry: its twin is itself
+        return "not measurable: a fixed-time entry"
     if any(t[p]["n"] < min_trades for p in PLACEBO_PERIODS):
         return f"under {min_trades} trades"
     beats = [t[p]["p"] <= P_MAX for p in PLACEBO_PERIODS]

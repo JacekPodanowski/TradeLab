@@ -87,13 +87,15 @@ def test_long_only_is_a_long_side_and_no_short_one(tmp_path):
 def test_the_auto_placebo_answer_wins_and_the_timing_verdicts(tmp_path):
     t = cp.timing(_repo(tmp_path))
     assert t["orb@v1"]["5Y"]["p"] == 0.001                            # not the agent's job's 0.20
-    assert t["gold_drift@v2"]["10Y"] == {"n": 430, "real": 0.10, "anytime": 0.07, "p": 0.29}
+    assert t["gold_drift@v2"]["10Y"] == {"n": 430, "real": 0.10, "anytime": 0.07, "p": 0.29, "same": False}
     assert cp.timing_verdict(t["orb@v1"], 100) == "beats random entries"
     assert cp.timing_verdict(t["gold_drift@v2"], 100) == "mixed"
     late = {"5Y": {"n": 200, "p": 0.4}, "10Y": {"n": 400, "p": 0.3}}
     assert cp.timing_verdict(late, 100).startswith("no better than random entries")
     assert cp.timing_verdict({"5Y": {"n": 60, "p": 0.01}, "10Y": {"n": 400, "p": 0.01}}, 100) == "under 100 trades"
     assert cp.timing_verdict({"10Y": {"n": 400, "p": 0.01}}, 100) == "no timing placebo yet"
+    fixed = {p: {"n": 800, "p": 1.0, "same": True} for p in ("5Y", "10Y")}   # tokyo_fix_gotobi: a 09:55 sell
+    assert cp.timing_verdict(fixed, 100) == "not measurable: a fixed-time entry"
 
 
 def test_a_long_only_track_gets_holding_as_its_yardstick(tmp_path):

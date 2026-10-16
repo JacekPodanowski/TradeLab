@@ -1,0 +1,14 @@
+# Inventor, 2026-10-16 (direction 1 and direction 9 part 3). The 12-month gate removed the weak trades of every trend rule
+# it was asked about so far: gold's H4 breakouts (-0.135 / -0.131 a trade removed, 10Y), supertrend v9 (+0.013 removed
+# against an average of +0.110). Is it a law of our trend rules or luck on gold? Asked of the rest of the trend library:
+# keltner_breakout v6 (lost -36R in gold's 2020-22 fall and -22R in 2022), index_orb v2 (two-sided, NAS100), the
+# crypto Donchian trend v2 and keltner_d1_trend v1 (its v3 takes the gate). + keeps the trades with the year's trend,
+# - the ones against it; a filter wins only when the - side earns clearly less than the average (v11's lesson).
+job: filter
+question: "Do our trend rules' trades against the 12-month return earn less than the rest?"
+strategies: [keltner_breakout@v6, index_orb@v2, crypto_donchian_trend@v2, keltner_d1_trend@v1]
+periods: [3Y, 5Y, 10Y]
+indicators:
+  mom_d: {fn: roc, length: 252, tf: D1}
+filters:
+  d1_mom12_with: {long: "mom_d > 0", short: "mom_d < 0"}

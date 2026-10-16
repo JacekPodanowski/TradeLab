@@ -54,7 +54,8 @@ runs in flight. Every variant a sweep tries is appended to data/research/jobs/va
 counts them in its multiple-testing total (docs/EVOLUTION.md). A sweep's or filter's variants on the luck periods
 (5Y, 10Y: research/luck.py) also keep their daily R, each variant's tracks summed (not the trades: state.json holds
 them only while the job runs), in data/research/jobs/daily/<id>-<hash>.json, so the Reality Check bootstraps them
-beside the backfilled versions.
+beside the backfilled versions. Every sweep and filter row of the answer also carries its swing score (the base's
+too, all periods; `_scores`), so a variant reads at once against the better-version switch's measure.
 """
 from __future__ import annotations
 
@@ -541,6 +542,9 @@ def _one_unit(real: list, pool: list) -> tuple[list[float], list[float]] | None:
     return [x[1] * x[3] / ref for x in real], [x[1] * x[3] / ref for x in pool]
 
 
+SAME_TRADES = "not measurable: the anytime twin took the same trades (the entry is its time window)"
+
+
 def timing_samples(job: Job, runs: dict, strategy: str, period: str) -> tuple[dict, dict]:
     """({track: R of the version's trades}, {track: R of its `anytime` twin's}) in `period`; a two-sided version's
     track is split by side, each side against its own twin (`anytime_long`, `anytime_short`). A level stop
@@ -563,6 +567,10 @@ def timing_samples(job: Job, runs: dict, strategy: str, period: str) -> tuple[di
 
 
 def _timing_verdict(t: dict) -> str:
+    """A twin that took the very same trades (a fixed-time entry: its `anytime` is its trigger's window) can't tell
+    the trigger from the filters: not measurable, never "no better" (tokyo_fix_gotobi's 09:55 sell read p 1.000)."""
+    if t["pool"] == t["n"] and t["real"] == t["anytime"]:
+        return SAME_TRADES
     return ("too few to conclude" if t["n"] < MIN_TRADES else
             "beats any moment" if t["p"] <= PLACEBO_P else "no better than any moment its filters allow")
 
@@ -658,7 +666,7 @@ def store_run(job: Job, rec: dict, r: Run, got: tuple) -> None:
             fs = s.get("trade_features") or []
             rec["runs"][r.key]["log"] = [[t[0], t[1], t[3], fs[i] if i < len(fs) else None]
                                          for i, t in enumerate(s.get("trade_log") or [])]
-        if _keeps_daily(job, r):                                 # the luck bootstrap's input: day, R
+        if job.kind in ("sweep", "filter"):                      # the luck bootstrap's input and each variant's score
             from ..evolver.score import cell_series
             sr = cell_series(s) or {}
             rec["runs"][r.key]["daily"] = [[d, round(v, 4)] for d, v in sr.items()]
@@ -697,6 +705,7 @@ def close_job(root: Path, data: Path, job: Job) -> str:
     if job.kind in ("sweep", "filter"):
         _count_variants(data, job, rec)
         _save_daily(data, job, rec)
+        rec["scores"] = _scores(job, rec)
         for x in rec["runs"].values():
             x.pop("daily", None)
         _save(data, st)
@@ -817,6 +826,26 @@ def _save_daily(data: Path, job: Job, rec: dict) -> None:
     tmp.write_text(json.dumps({"job": job.id, "hash": job.hash, "series": series}, separators=(",", ":")),
                    encoding="utf-8")
     os.replace(tmp, d / f"{job.id}-{job.hash}.json")
+
+
+def _scores(job: Job, rec: dict) -> dict[str, float]:
+    """{"strategy|variant|period": swing score} of a sweep's or filter's variants, the base included, their tracks
+    summed day by day (the score the better-version switch compares: evolver/score.py); a group with a run lacking
+    its daily R has none."""
+    from ..evolver.score import combine, score
+    parts: dict[str, list[dict] | None] = {}
+    for r in job.runs:
+        k, x = f"{r.strategy}|{r.variant}|{r.period}", rec["runs"].get(r.key) or {}
+        if "daily" not in x:
+            parts[k] = None
+        elif parts.get(k, []) is not None:
+            parts.setdefault(k, []).append({int(d): float(v) for d, v in x["daily"]})
+    out = {}
+    for k, ps in parts.items():
+        sc = score(combine(ps)) if ps else None
+        if sc is not None:
+            out[k] = round(sc, 2)
+    return out
 
 
 def variant_series(data: Path, period: str) -> dict[str, tuple[str, list[int], list[float]]]:
@@ -985,14 +1014,21 @@ def write_answer(root: Path, job: Job, rec: dict) -> Path:
         lines.append(f"tried {tried} variants besides the version itself: the best of {tried + 1} flatters itself "
                      "(counted for the evolver's FDR in data/research/jobs/variants.jsonl); a difference inside "
                      "the intervals is noise.")
+    scores = rec.get("scores") if job.kind in ("sweep", "filter") else None
+    if scores is not None:
+        lines.append("score = the swing score of the variant's tracks together, total R ÷ (sd of daily R × √days): the "
+                     "measure the better-version switch compares (CLAUDE.md task F); a version wins on a higher score, "
+                     "not a higher mean, so a filter whose + scores below base removes trades that still pay.")
     lines += ["", "## By " + ("variant" if job.kind != "backtest" else "strategy") + " and period (tracks pooled)",
-              "| strategy | variant | period | N | R | mean R/tr ±90% | note |", "|---|---|---|---|---|---|---|"]
+              "| strategy | variant | period | N | R | mean R/tr ±90% | " + ("score | " if scores is not None else "")
+              + "note |", "|---|---|---|---|---|---|---|" + ("---|" if scores is not None else "")]
     for (strat, var, per), parts in groups.items():
         p = _pool(parts)
         note = [f"n<{MIN_TRADES}"] if p["trades"] < MIN_TRADES else []
         if screened(root, p):
             note.append("screen ✓")
-        lines.append(f"| {strat} | {label(strat, var)} | {per} | " + " | ".join(_fmt(p)) + f" | {' '.join(note)} |")
+        sc = "" if scores is None else (f" {scores[k]:+.2f} |" if (k := f"{strat}|{var}|{per}") in scores else " - |")
+        lines.append(f"| {strat} | {label(strat, var)} | {per} | " + " | ".join(_fmt(p)) + f" |{sc} {' '.join(note)} |")
     if job.kind == "placebo":
         from ..evidence.stats import direction_placebo
         lines += ["", f"## Placebo: the direction drawn at random ({job.draws} draws a row, tracks pooled)",

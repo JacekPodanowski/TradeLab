@@ -1,0 +1,18 @@
+# Inventor, 2026-10-16 (direction 1). tokyo-fix-day-split said the opposite of the lore: the 25th and the month end
+# (the heaviest importer settlement) earn less (10Y +0.050 on 594) than the other gotobi days (+0.094 on 1,035), and the
+# 5th and 10th less too (+0.033 on 516). So the 15th and 20th would carry the edge, or the split is noise. Each day on
+# its own, on v5 (the 30-pip stop, the better swing score): one filter per day, so no day hides in a group.
+# Mechanism to test: the big days are the anticipated ones, where the banks pre-position and the fix absorbs the flow;
+# the middle days surprise the market with less. A version follows only if a day's - side (the others) is clearly
+# better on all three periods, never from one period.
+job: filter
+question: "Which gotobi days carry tokyo_fix_gotobi@v5's unwind: the 5th, 10th, 15th, 20th, 25th or the month end?"
+strategies: [tokyo_fix_gotobi@v5]
+periods: [3Y, 5Y, 10Y]
+filters:
+  d05: "day_of_month() == 5"
+  d10: "day_of_month() == 10"
+  d15: "day_of_month() == 15"
+  d20: "day_of_month() == 20"
+  d25: "day_of_month() == 25"
+  month_end: "trading_days_to_month_end() == 0"

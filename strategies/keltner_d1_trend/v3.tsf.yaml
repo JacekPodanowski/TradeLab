@@ -1,0 +1,103 @@
+# Inventor, 2026-10-16. One change from its parent; the why is in meta.lineage.evidence.
+tsf: '1.2'
+meta:
+  id: keltner_d1_trend
+  version: 3
+  name: The daily Keltner breakout, held to the daily mid-line, only with the 12-month trend
+  author: inventor
+  created: '2026-10-16'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: BTCUSD, XAUUSD, NAS100, GER40, US500, XAGUSD, ETHUSD, USDJPY H4 with D1 context. Long
+    only. Buy the first H4 close above the daily (D1) Keltner band, 20 days and 2 ATR; the stop and the exit are the daily
+    mid-line (a close below it), held up to 60 days. v3: v1 and one change, no entry while the daily close is at or below its level of 252 days ago.'
+  tags:
+  - trend
+  - breakout
+  - slow
+  - d1-gate
+  - invented
+  lineage:
+    parent: keltner_d1_trend@v1
+    origin: lab
+    changes:
+    - path: filters
+      from: []
+      to: [mom12_up]
+    evidence:
+      why: 'v1''s trigger is real: the timing placebo with the level stop on one unit (results/jobs/timing-level-stops.md,
+        2026-10-16) puts it above any moment its filters allow, p 0.002 on 5Y and 0.003 on 10Y. What keeps its 10Y interval
+        at 0 (+0.115 ±0.130 on 377) is the years the trend fell: the indices lose, and every long-only rule on gold lost in
+        2020-22 (Inventions 17). The daily gate is the change that fixed those years elsewhere: the 12-month gate on
+        xauusd_h4_donchian (v6) removed -0.135 a trade on 59 and kept +0.194 (10Y), on supertrend v9 it removed +0.013
+        (10Y) against an average of +0.110. Mechanism: a break above the daily band inside a falling year is a bear-market
+        rally that the 12-month books sell into; inside a rising year they buy it. Proves: swing score above v1 on 3Y and
+        5Y and a 10Y paired gain; kills: a lower score (the removed breaks earned as much). Also read in job
+        trend-mom12-gate beside keltner_breakout and index_orb.'
+market:
+  symbols:
+  - BTCUSD
+  - XAUUSD
+  - NAS100
+  - GER40
+  - US500
+  - XAGUSD
+  - ETHUSD
+  - USDJPY
+  timeframes:
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 60d
+params:
+  kc_len: 20
+  kc_mult: 2.0
+indicators:
+  kc_d:
+    fn: keltner
+    length: $kc_len
+    mult: $kc_mult
+    tf: D1
+  mom_d:
+    fn: roc
+    length: 252
+    tf: D1
+filters:
+- name: mom12_up
+  when: mom_d > 0
+open:
+  long:
+    trigger: close > kc_d.upper and close[1] <= kc_d.upper
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    price: kc_d.mid
+  exit_when: close < kc_d.mid
+evolution:
+  tune:
+    kc_len:
+      role: entry
+      choices: [20, 50]
+    kc_mult:
+      role: entry
+      min: 1.5
+      max: 3.0
+      step: 0.5
+risk:
+  size: default

@@ -441,3 +441,29 @@ def test_a_metalabel_verdict_needs_the_skipped_trades_to_lose_beyond_the_noise()
     log_ = [[t["open"], t["exit"], t["r"] - 0.8, t["x"]] for t in synthetic()]
     res = J.metalabel_results(ROOT, job, {"runs": {job.runs[0].key: {"log": log_}}})["x@v1|6Y"]
     assert res["verdict"].startswith("no help") and res["skipped"]["mean"] < 0
+
+
+def test_a_sweeps_answer_shows_each_variants_swing_score(tmp_path, m1):
+    # Inventor, 2026-10-16: a filter or sweep was judged by hand from means; the switch compares swing scores
+    from tradelab.evolver.score import cell_series, score
+    root = job_repo(tmp_path, {"job": "sweep", "question": "which rr?", "strategies": ["brk@v1"], "periods": [PERIOD],
+                               "params": {"rr": [1.5, 2.5]}})
+    data, cache = tmp_path / "data", BarCache(tmp_path / "bars", Source(m1))
+    J.step(root, data, cache)
+    st = J.load_state(data)["j1"]
+    per = "2026-01-12..2026-02-28"
+    direct = backtest(root / "strategies/brk/v1.tsf.yaml", "EURUSD", "M15", datetime(2026, 1, 12, tzinfo=UTC),
+                      datetime(2026, 2, 28, tzinfo=UTC), cache=cache)
+    want = round(score(cell_series(direct)), 2)
+    assert st["scores"][f"brk@v1|base|{per}"] == want and f"brk@v1|rr=2.5|{per}" in st["scores"]
+    assert all("daily" not in r for r in st["runs"].values())
+    md = (root / "results/jobs/j1.md").read_text(encoding="utf-8")
+    assert "| mean R/tr ±90% | score | note |" in md
+    assert any(ln.startswith("| brk@v1 | base (rr=") and f"| {want:+.2f} |" in ln for ln in md.splitlines())
+
+
+def test_a_twin_with_the_very_same_trades_is_not_measurable():
+    # 2026-10-16: tokyo_fix_gotobi sells at 09:55 in a 09:55-10:00 window; its anytime twin is itself (p 1.000)
+    same = {"n": 813, "pool": 813, "real": 0.116, "anytime": 0.116, "p": 1.0}
+    assert J._timing_verdict(same) == J.SAME_TRADES
+    assert J._timing_verdict(same | {"pool": 2000, "anytime": 0.05}) == "no better than any moment its filters allow"
