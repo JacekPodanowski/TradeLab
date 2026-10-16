@@ -3,7 +3,7 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- formation **xauusd_swing_level_hold**: rejected; 49,203 events; excess -0.01 R; as a trade -0.59R after costs on 59,235
+- formation **fvg_midpoint_reaction**: rejected; 102,382 events; excess +0.01 R; as a trade -0.34R after costs on 174,936
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-16 · **xauusd_asia_drift** · 3Y +0.044R/tr on 771 works now, but 10Y -105.8R (-0.04R/tr) on 2576: a new regime, or luck?; 7 days with the Inventor, no new version
@@ -137,6 +137,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - formation: 2026-10-16 · **thestrat_312_continuation** · rejected; 13,278 events; excess -0.02 R; as a trade -0.22R after costs on 13,449
 - formation: 2026-10-16 · **td_sequential_setup9_reversal** · rejected; 51,827 events; excess +0.02 R; as a trade -0.20R after costs on 53,556
 - formation: 2026-10-16 · **pairs_ratio_zscore_index** · rejected; 1,049 events; excess -0.04 R; as a trade -0.14R after costs on 1,374
+- formation: 2026-10-16 · **fvg_midpoint_reaction** · rejected; 102,382 events; excess +0.01 R; as a trade -0.34R after costs on 174,936
 - formation: 2026-10-16 · **fib_control_0700_retracement_bounce** · rejected; 15,012 events; excess -0.02 R; as a trade -0.15R after costs on 19,583
 - formation: 2026-10-16 · **fib_0618_retracement_bounce** (+ its inverse) · rejected (its inverse too); 16,949 events; excess -0.03 R
 - formation: 2026-10-15 · **sixty_min_range_reversal** · rejected; 80,759 events; excess +0.01 R; as a trade -0.34R after costs on 103,814
@@ -571,6 +572,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 ## Looks broken, not failed (never archived: a fix, or the Inventor)
 - strategy **apex_180d_breakout**: v1: 31 trades over 10Y (under 100): untestable, the rules are too narrow
 - strategy **concretum_donchian_trend**: v1: 41 trades over 10Y (under 100): untestable, the rules are too narrow
+- strategy **ftse_rebalance_auction_short**: v1: 40 trades over 10Y (under 100): untestable, the rules are too narrow
 - strategy **index_event_day_ftse_uk100**: v1: 80 trades over 10Y (under 100): untestable, the rules are too narrow
 - strategy **liquidity_sweep_mtf_xauusd**: v1: 35 trades over 10Y (under 100): untestable, the rules are too narrow
 - strategy **m15_exhaustion_reversal**: v1: 17 trades over 10Y (under 100): untestable, the rules are too narrow
@@ -585,6 +587,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - **apex_180d_breakout**: 10Y done with 31 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-12)
 - **btc_asian_sweep_reclaim**: 3Y +0.047R/tr on 422 works now, but 10Y -107.6R (-0.11R/tr) on 997: a new regime, or luck? (with the Inventor since 2026-10-10)
 - **concretum_donchian_trend**: 10Y done with 41 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-13)
+- **ftse_rebalance_auction_short**: 10Y done with 40 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-16)
 - **gaussian_macd_rsi**: 3Y +0.052R/tr on 123 works now, but 10Y -3.9R (-0.01R/tr) on 455: a new regime, or luck? (with the Inventor since 2026-10-13)
 - **ger40_ma_stack_rsi_engulf_long**: 3Y +0.099R/tr on 182 works now, but 10Y -1.9R (-0.00R/tr) on 537: a new regime, or luck? (with the Inventor since 2026-10-12)
 - **gold_day_session_trend**: 3Y +0.177R/tr on 182 works now, but 10Y -28.0R (-0.03R/tr) on 870: a new regime, or luck? (with the Inventor since 2026-10-12)

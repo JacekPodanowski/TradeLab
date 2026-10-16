@@ -437,3 +437,4 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-16 · **thestrat_momo_stack** (+ its inverse) · rejected (its inverse too); 95,740 events; excess -0.01 R
 - 2026-10-16 · **pairs_ratio_zscore_index** · rejected; 1,049 events; excess -0.04 R; as a trade -0.14R after costs on 1,374
 - 2026-10-16 · **xauusd_swing_level_hold** · rejected; 49,203 events; excess -0.01 R; as a trade -0.59R after costs on 59,235
+- 2026-10-16 · **fvg_midpoint_reaction** · rejected; 102,382 events; excess +0.01 R; as a trade -0.34R after costs on 174,936

@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** running `explore-20261016-0211` since 2026-10-16T02:12:25Z
+**Agent:** running `explore-20261016-0234` since 2026-10-16T02:34:44Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -19,11 +19,11 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `indicator-sources-formulas-and-licences` | result in research/inbox/free/indicator-sources-formulas-and-licences.md (2026-10-16) · 28 searches of about 15 |
 | `indicator-libraries-open-source-catalogue` | result in research/inbox/free/indicator-libraries-open-source-catalogue.md (2026-10-16) · 3 searches of about 10 |
 | `market-data-apis-for-indicators-and-vix` | result in research/inbox/free/market-data-apis-for-indicators-and-vix.md (2026-10-16) · 39 searches of about 15 |
-| `explore-20261016-0047` | result in research/inbox/free/explore-20261016-0047.md (2026-10-16) · 36 searches of about 15 |
 | `explore-20261016-0111` | result in research/inbox/free/explore-20261016-0111.md (2026-10-16) · 25 searches of about 15 |
 | `explore-20261016-0126` | result in research/inbox/free/explore-20261016-0126.md (2026-10-16) · 34 searches of about 15 |
 | `explore-20261016-0147` | result in research/inbox/free/explore-20261016-0147.md (2026-10-16) · 10 searches of about 15 |
-| `explore-20261016-0211` | running |
+| `explore-20261016-0211` | result in research/inbox/free/explore-20261016-0211.md (2026-10-16) · 27 searches of about 15 |
+| `explore-20261016-0234` | running |
 
 ## Imports
 
@@ -31,6 +31,8 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-10-16 | `fvg_midpoint_reaction` |  | archived: rejected; 102,382 events; excess +0.01 R; as a trade -0.34R after costs on 174,9 |
+| 2026-10-16 | `strategies/ftse_rebalance_auction_short/v1.tsf.yaml` | explore-20261016-0211#1 | testing |
 | 2026-10-16 | `xauusd_swing_level_hold` |  | archived: rejected; 49,203 events; excess -0.01 R; as a trade -0.59R after costs on 59,235 |
 | 2026-10-16 | `strategies/xauusd_cme_reopen_drift/v1.tsf.yaml` | explore-20261016-0147#1 | testing |
 | 2026-10-16 | `btc_altcoin_leadlag_m5` | explore-20261016-0126#2 | archived: 3Y -0.32R/tr ±0.03 on 1125: loses now, the interval is below 0 |
@@ -49,5 +51,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-15 | `strategies/golden_cross_h1_gold/v1.tsf.yaml` | explore-20261015-0325#2 | testing |
 | 2026-10-15 | `strategies/xauusd_h1_trend_follow_or/v1.tsf.yaml` | explore-20261015-0314#2 | testing |
 | 2026-10-15 | `overnight_first_half_reversal` |  | archived: rejected; 5,337 events; excess -0.01 R; as a trade -0.34R after costs on 9,894 |
-| 2026-10-15 | `strategies/index_event_day_ftse_uk100/v1.tsf.yaml` | explore-20261015-0230#1 | testing |
-| 2026-10-15 | `gold_rsi_extreme_ema_reversion` |  | archived: rejected; 880 events; excess +0.02 R; as a trade -0.06R after costs on 956 |

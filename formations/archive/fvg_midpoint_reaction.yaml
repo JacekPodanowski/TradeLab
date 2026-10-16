@@ -1,0 +1,70 @@
+# Harvested from explore-20261016-0211#2 by the free research agents (2026-10-16); imported untested (T-64).
+formation: '1'
+id: fvg_midpoint_reaction
+name: Fair value gap retrace (3-candle imbalance)
+kind: reversal
+source:
+  type: paper
+  ref: MPM Markets Research, D. Barot, 'Fair Value Gaps Work — Until You Try to Trade Them' (July 2026)
+  link: https://mpmmarkets.com/research/does-the-fair-value-gap-strategy-work
+  summary: 'Practitioner claim: a three-candle imbalance marks a level price returns to and reacts from. MPM measured ~40,000
+    FVGs in ES, NQ, GC and SI (5m/15m/1H): price reacted at the FVG midpoint about 5 percentage points more often than at
+    a matched-random level (34 of 36 cells), i.e. the reaction is real but faint; no trade construction survived costs. KruegerAlgorithms''
+    ICT scan (order block, FVG, OTE, Silver Bullet, Power of Three; 3,308 rules) likewise found nothing past the multiple-testing
+    correction.
+
+    '
+  harvest: explore-20261016-0211#2
+description: 'Bullish FVG: candle-1 high is below candle-3 low (a three-candle gap); the zone spans that gap. Bearish FVG:
+  candle-1 low is above candle-3 high. Detected on the bar the third candle closes.
+
+  '
+market:
+  symbols:
+  - NAS100
+  - US500
+  - XAUUSD
+  - XAGUSD
+  timeframes:
+  - M15
+  - H1
+session:
+  timezone: UTC
+  windows:
+  - - 00:00
+    - '23:59'
+params: {}
+indicators:
+  atr:
+    fn: atr
+    length: 14
+detect:
+  long: high[2] < low
+  short: low[2] > high
+claim:
+  horizon_bars: 12
+  direction: against
+  move_atr: 1.0
+status: rejected
+results:
+  tested: '2026-10-16'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 102382
+  excess_r: 0.008
+  ci: [0.003, 0.014]
+  p: 0.01302
+  q: 0.1458
+  hit: 0.472
+  baseline_hit: 0.468
+  backtest:
+    trades: 174936
+    e_r: -0.339
+    ci: [-0.344, -0.333]
+    pf: 0.46
+    total_r: -59228.2
+    cost_atr: 0.363
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.01 R, 90% CI top +0.01 < 0.1; as a trade -0.34R after costs on 174936'
+  report: results/formations/fvg_midpoint_reaction.md

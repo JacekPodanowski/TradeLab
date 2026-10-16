@@ -75,6 +75,7 @@ families:
   williams_r_trend_pullback: {enabled: false}   # harvested indicator-sources-formulas-and-licences#2 2026-10-16
   pgo_breakout_f: {enabled: false}   # from formation pgo_breakout 2026-10-16
   xauusd_cme_reopen_drift: {enabled: false}   # harvested explore-20261016-0147#1 2026-10-16
+  ftse_rebalance_auction_short: {enabled: false}   # harvested explore-20261016-0211#1 2026-10-16
 #  london_breakout: {enabled: true, pin: [v3], prune: [v2, v5], note: "v3 best E after costs"}
 #  rsi2_reversion:  {enabled: false, note: "E CI < 0 in all 4 variants"}
 

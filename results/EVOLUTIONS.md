@@ -2,7 +2,23 @@
 
 The evolver's climb (T-69, docs/EVOLUTION.md §4): from a family's best version, every round tries each tune param one step down and up and each optional filter on or off on **train** (and, T-144, up to 3 invented filters: cuts of the trades' own features, judged at 1.5 standard errors), keeps the steps better than the current best (total and R a trade higher, 80-125% of its trades, the gain >= 1 standard error, >= 60% of the years), combines them, and the round's best is evolution e<k>. **Check** (the last 36 months before the holdout) is read once, after the chain: the pick is the latest evolution at least the base's total and R a trade there, on >= 100 trades. Hints = how far the round's starting trades went (MFE, from the backtest's own record): the why of a change, never its judge.
 
-**Now:** noise test of C-0293 pgo_breakout_f@v1: path 1 of 100, 0 of 0 at least as good as its gain +0.806R a trade.
+**Now:** C-0294 keltner_d1_trend@v2 (10Y +65.5R on 539), stage variants, e0 after 1 round(s); each round's numbers below once it ends.
+
+## pgo_breakout_f: C-0293 from pgo_breakout_f@v1 · 2026-10-16 · **noise**
+
+the climb finds as much on shuffled prices: gain +0.806R a trade; 2 of 2 shuffled paths at least as good (best +4.010), p ≥ 0.030 > 0.02. Qualified by 10Y +80.7R on 831; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 937 backtests (10 from backfill cells), 0.32 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | +inv_hour_short_max [invented: hour <= 13 (short)] | +69.9R (+0.126R/tr, 555, score 2.01) | +86.7R (+0.206R/tr, 420, score 2.82) | 17 (invented: range20 <= 0.015 (short), hour <= 13 (short), trend_d1 >= -2.979 (short); 174 cuts made) | 1 | losers at +1R first 28%, winners' MFE 1.99R, TP 38%, stops back +1R 35% | yes |
+| 2 | e2 | - | +86.7R (+0.206R/tr, 420, score 2.82) | - | 18 (invented: range100 <= 0.985, trend_d1 >= -3.203, weekday >= 4 (short); 126 cuts made) | 0 | losers at +1R first 24%, winners' MFE 1.98R, TP 41%, stops back +1R 33% | no |
+| 3 (½ step) | e2 | - | +86.7R (+0.206R/tr, 420, score 2.82) | - | 4 | 0 | losers at +1R first 24%, winners' MFE 1.98R, TP 41%, stops back +1R 33% | no |
+
+Check (base: +10.8R (+0.039R/tr, 276, score 0.46)):
+
+- e1 (+inv_hour_short_max [invented: hour <= 13 (short)]): train +86.7R (+0.206R/tr, 420, score 2.82), check +17.4R (+0.077R/tr, 227, score 0.83): 227 trades; check score +0.46→+0.83, total +10.8→+17.4R ← **the pick**
+
+Noise test (the same climb on shuffled prices): **failed**: gain +0.806 in score; 2 of 2 paths at least as good (their best +4.010), p 0.0297, needs ≤ 0.02 on 100; 669 backtests on noise.
 
 ## xauusd_h4_breakout_ema: C-0292 from xauusd_h4_breakout_ema@v2 · 2026-10-16 · **noise**
 
