@@ -4,6 +4,7 @@ The Lab writes a strategy from a formation's verdict by MANAGER.md task 4's reci
 
 | formation | recipe | strategy |
 |---|---|---|
+| crypto_weekend_monday_continuation | more_data | crypto_weekend_monday_continuation_f |
 | disc_nas100_h1_252699_up06 | edge | disc_nas100_h1_252699_up06_f |
 | disc_usdjpy_h1_252699_up06 | more_data | disc_usdjpy_h1_252699_up06_f |
 | lw_vol_breakout | more_data | lw_vol_breakout_f |

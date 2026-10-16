@@ -3,7 +3,7 @@
 Written by the research worker after each evolver step (T-43), from data/evolver/ (docs/EVOLUTION.md). The chains themselves, round by round: results/EVOLUTIONS.md.
 
 - **waits:** no
-- **climbing:** nothing
+- **climbing:** C-0299 crypto_weekend_monday_continuation_f@v1, stage variants, e0, round 2, since 2026-10-16T11:44, 66 backtests (2 from backfill cells), 8 queued
 
 ## Last search per family
 
@@ -121,7 +121,6 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 
 ## Last 30 events
 
-- 2026-10-15T06:53 SEARCH xauusd_asia_drift variant=xauusd_asia_drift@v1 search=C-0284: climb (3Y +34.1R on 771, 5Y +6.6R on 1286): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
 - 2026-10-15T06:55 REFUSED xauusd_asia_drift variant=xauusd_asia_drift@v1 search=C-0284: no evolution: no step better on train, at full and half steps
 - 2026-10-15T06:55 SEARCH gold_day_session_trend variant=gold_day_session_trend@v1 search=C-0285: climb (3Y +32.2R on 182, 5Y +4.5R on 379): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
 - 2026-10-15T06:56 REFUSED gold_day_session_trend variant=gold_day_session_trend@v1 search=C-0285: no evolution: no step better on train, at full and half steps
@@ -151,3 +150,4 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 - 2026-10-16T03:37 REFUSED index_tiny_gap_fade variant=index_tiny_gap_fade@v1 search=C-0297: no evolution: no step better on train, at full and half steps
 - 2026-10-16T07:20 SEARCH fx_carry_calm variant=fx_carry_calm@v1 search=C-0298: climb (10Y +2.0R on 225): train 2016-04-01..2023-04-01, check ..2026-04-01, 4 tracks
 - 2026-10-16T07:30 REFUSED fx_carry_calm variant=fx_carry_calm@v1 search=C-0298: too few trades to check (each evolution under 100 on check)
+- 2026-10-16T11:44 SEARCH crypto_weekend_monday_continuation_f variant=crypto_weekend_monday_continuation_f@v1 search=C-0299: climb (3Y +12.3R on 175, 5Y +21.7R on 314): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks

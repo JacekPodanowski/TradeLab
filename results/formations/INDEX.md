@@ -1,6 +1,6 @@
 # Formations: the Formationer's verdicts
 
-needs_more_data 15 · rejected 4
+needs_more_data 15 · rejected 1
 
 Excess = the claim's trade in R before costs vs the same trade on random bars at the same hour and volatility (study 3; a value marked ATR is from an older study, waiting for its re-test); q = Benjamini-Hochberg over every test ever run. Backtest = the claim as a trade after costs (a screen unless the excess passed FDR). Rules: src/tradelab/formations/run.py.
 
@@ -21,7 +21,4 @@ Excess = the claim's trade in R before costs vs the same trade on random bars at
 | [fear_index_sharp_drop_rebound_wide](fear_index_sharp_drop_rebound_wide.md) | needs_more_data | 576 | -0.013 R | [-0.179, +0.154] | - | +0.037R | inconclusive: excess -0.01 R, q -; as a trade +0.04R after costs on 896 |
 | [trend_crash_rebound_wide](trend_crash_rebound_wide.md) | needs_more_data | 144 | -0.002 R | [-0.152, +0.147] | 0.9972 | +0.054R | inconclusive: excess -0.00 R, q 0.997; as a trade +0.05R after costs on 337 |
 | [quarter_hour_boundary_reversal](quarter_hour_boundary_reversal.md) | needs_more_data | - | - | - | - | - | its worker died 3 times (out of memory?): too big for this machine's research memory (LAB_RAM_MB) |
-| [sge_am_auction_unwind](sge_am_auction_unwind.md) | rejected | 2579 | -0.059 R | [-0.082, -0.036] | 0.0016 | - | moves the other way: excess -0.06 R (q 0.002); the inverse sge_am_auction_unwind_inverse: rejected |
-| [sge_am_auction_unwind_inverse](sge_am_auction_unwind_inverse.md) | rejected | 2579 | +0.057 R | [+0.035, +0.078] | 0.0016 | -0.217R / -0.129R at 1.67 ATR | edge +0.06 R (q 0.002) doesn't pay: -0.22R after costs; with a 1.67-ATR stop -0.13R |
-| [sge_pm_auction_unwind](sge_pm_auction_unwind.md) | rejected | 2580 | -0.044 R | [-0.067, -0.020] | 0.0391 | - | moves the other way: excess -0.04 R (q 0.039); the inverse sge_pm_auction_unwind_inverse: rejected |
-| [sge_pm_auction_unwind_inverse](sge_pm_auction_unwind_inverse.md) | rejected | 2580 | +0.026 R | [+0.003, +0.048] | 0.0391 | -0.299R / -0.178R at 1.91 ATR | edge +0.03 R (q 0.039) doesn't pay: -0.30R after costs; with a 1.91-ATR stop -0.18R |
+| [crypto_weekend_monday_continuation_wide](crypto_weekend_monday_continuation_wide.md) | rejected | 8027 | +0.012 R | [-0.018, +0.042] | 0.9029 | -0.182R | no edge: excess +0.01 R, 90% CI top +0.04 < 0.1; as a trade -0.18R after costs on 7943 |

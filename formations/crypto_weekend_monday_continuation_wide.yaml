@@ -1,0 +1,51 @@
+# Written by the Formationer (formations/widen.py): crypto_weekend_monday_continuation on more symbols and timeframes,
+# because its own test was inconclusive on the full 10 years. Tested like any formation.
+formation: '1'
+id: crypto_weekend_monday_continuation_wide
+name: Bitcoin and ether continue the weekend move on Monday (widened)
+kind: continuation
+source: {type: widened, ref: crypto_weekend_monday_continuation, summary: 'crypto_weekend_monday_continuation on
+    more data: + AUDUSD, EURJPY, EURUSD, GBPJPY, GBPUSD, GER40, JP225, NAS100, NZDUSD, SOLUSD, UK100, US500, USDCAD,
+    USDCHF, USDJPY, XAGUSD, XAUUSD, XMRUSD, XNGUSD, XRPUSD, XTIUSD, H1 (its own test was inconclusive on the full
+    10 years: inconclusive: excess +0.09 R, q 0.324; as a trade -0.06R after costs on 574). Written by the Formationer
+    2026-10-16, tested like any formation.'}
+description: 'On the H4 bar that closes at Monday 00:00 UTC: the close moved more than $min_move_atr ATR since Saturday
+  00:00 UTC (12 bars earlier); the detected side is with that weekend move, held one day.
+
+  '
+market:
+  symbols: [BTCUSD, ETHUSD, AUDUSD, EURJPY, EURUSD, GBPJPY, GBPUSD, GER40, JP225, NAS100, NZDUSD, SOLUSD, UK100,
+    US500, USDCAD, USDCHF, USDJPY, XAGUSD, XAUUSD, XMRUSD, XNGUSD, XRPUSD, XTIUSD]
+  timeframes: [H1, H4]
+session:
+  timezone: UTC
+  days: [mon, tue, wed, thu, fri, sat, sun]
+params: {min_move_atr: 1.0}
+indicators:
+  atr: {fn: atr, length: 14}
+detect: {long: 'weekday_in(mon) and time_is("00:00") and close - close[12] > $min_move_atr * atr', short: 'weekday_in(mon)
+    and time_is("00:00") and close[12] - close > $min_move_atr * atr'}
+claim: {horizon: 1d, direction: with, move_atr: 1.0}
+status: rejected
+results:
+  tested: '2026-10-16'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 8027
+  excess_r: 0.012
+  ci: [-0.018, 0.042]
+  p: 0.51817
+  q: 0.9029
+  hit: 0.5
+  baseline_hit: 0.491
+  backtest:
+    trades: 7943
+    e_r: -0.182
+    ci: [-0.211, -0.153]
+    pf: 0.68
+    total_r: -1443.6
+    cost_atr: 0.211
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.01 R, 90% CI top +0.04 < 0.1; as a trade -0.18R after costs on 7943'
+  report: results/formations/crypto_weekend_monday_continuation_wide.md

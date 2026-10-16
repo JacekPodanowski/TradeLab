@@ -442,3 +442,5 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-16 · **index_expiry_morning_reversion_wide** · rejected; 2,433 events; excess +0.06 R; as a trade -0.22R after costs on 2,279
 - 2026-10-16 · **session_extreme_depth_fade** · rejected; 421 events; excess +0.00 R; as a trade -0.12R after costs on 459
 - 2026-10-16 · **fear_index_sharp_drop_rebound** · superseded by fear_index_sharp_drop_rebound_wide (the same claim on more data: needs_more_data); 64 events; excess -0.27 R
+- 2026-10-16 · **sge_am_auction_unwind** (+ its inverse) · rejected (its inverse too); 2,579 events; excess -0.06 R
+- 2026-10-16 · **sge_pm_auction_unwind** (+ its inverse) · rejected (its inverse too); 2,580 events; excess -0.04 R

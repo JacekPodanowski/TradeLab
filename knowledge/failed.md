@@ -319,6 +319,8 @@ adds a line whenever a test fails (knowledge/README.md). The full files are in `
 - **The first touch of a swing's 61.8% retracement in a trend bounces** · formation fib_0618_retracement_bounce → archived: rejected (its inverse too); 16,949 events; excess -0.03 R (2026-10-16)
 - **Control: the first touch of a swing's 70% retracement in a trend bounces** · formation fib_control_0700_retracement_bounce → archived: rejected; 15,012 events; excess -0.02 R; as a trade -0.15R after costs on 19,583 (2026-10-16)
 - **3rd-Friday morning reversion after the index option SOQ (widened)** · formation index_expiry_morning_reversion_wide → archived: rejected; 2,433 events; excess +0.06 R; as a trade -0.22R after costs on 2,279 (2026-10-16)
+- **Gold gives back the Shanghai morning benchmark auction's buying** · formation sge_am_auction_unwind → archived: rejected (its inverse too); 2,579 events; excess -0.06 R (2026-10-16)
+- **Gold gives back the Shanghai afternoon benchmark auction's buying** · formation sge_pm_auction_unwind → archived: rejected (its inverse too); 2,580 events; excess -0.04 R (2026-10-16)
 ## Strategies
 - **donchian_trend** · strategy → 3Y -0.05R/tr ±0.04 on 4683 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02) (archived 2026-10-03)
 - **ema_pullback** · strategy → 3Y -0.10R/tr ±0.02 on 9612 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02) (archived 2026-10-03)

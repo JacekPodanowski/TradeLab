@@ -3,7 +3,8 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- nothing
+- formation **sge_am_auction_unwind**: rejected (its inverse too); 2,579 events; excess -0.06 R
+- formation **sge_pm_auction_unwind**: rejected (its inverse too); 2,580 events; excess -0.04 R
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-16 · **xauusd_asia_drift** · 3Y +0.044R/tr on 771 works now, but 10Y -105.8R (-0.04R/tr) on 2576: a new regime, or luck?; 7 days with the Inventor, no new version
@@ -137,6 +138,8 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - formation: 2026-10-16 · **thestrat_momo_stack** (+ its inverse) · rejected (its inverse too); 95,740 events; excess -0.01 R
 - formation: 2026-10-16 · **thestrat_312_continuation** · rejected; 13,278 events; excess -0.02 R; as a trade -0.22R after costs on 13,449
 - formation: 2026-10-16 · **td_sequential_setup9_reversal** · rejected; 51,827 events; excess +0.02 R; as a trade -0.20R after costs on 53,556
+- formation: 2026-10-16 · **sge_pm_auction_unwind** (+ its inverse) · rejected (its inverse too); 2,580 events; excess -0.04 R
+- formation: 2026-10-16 · **sge_am_auction_unwind** (+ its inverse) · rejected (its inverse too); 2,579 events; excess -0.06 R
 - formation: 2026-10-16 · **session_extreme_depth_fade** · rejected; 421 events; excess +0.00 R; as a trade -0.12R after costs on 459
 - formation: 2026-10-16 · **pairs_ratio_zscore_index** · rejected; 1,049 events; excess -0.04 R; as a trade -0.14R after costs on 1,374
 - formation: 2026-10-16 · **index_expiry_morning_reversion_wide** · rejected; 2,433 events; excess +0.06 R; as a trade -0.22R after costs on 2,279

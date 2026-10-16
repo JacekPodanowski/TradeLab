@@ -2,6 +2,8 @@
 
 The evolver's climb (T-69, docs/EVOLUTION.md §4): from a family's best version, every round tries each tune param one step down and up and each optional filter on or off on **train** (and, T-144, up to 3 invented filters: cuts of the trades' own features, judged at 1.5 standard errors), keeps the steps better than the current best (total and R a trade higher, 80-125% of its trades, the gain >= 1 standard error, >= 60% of the years), combines them, and the round's best is evolution e<k>. **Check** (the last 36 months before the holdout) is read once, after the chain: the pick is the latest evolution at least the base's total and R a trade there, on >= 100 trades. Hints = how far the round's starting trades went (MFE, from the backtest's own record): the why of a change, never its judge.
 
+**Now:** C-0299 crypto_weekend_monday_continuation_f@v1 (3Y +12.3R on 175, 5Y +21.7R on 314), stage variants, e0 after 2 round(s); each round's numbers below once it ends.
+
 ## fx_carry_calm: C-0298 from fx_carry_calm@v1 · 2026-10-16 · **too_few**
 
 too few trades to check (each evolution under 100 on check). Qualified by 10Y +2.0R on 225; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 252 backtests (8 from backfill cells), 0.16 h.
