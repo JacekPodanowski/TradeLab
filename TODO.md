@@ -61,9 +61,6 @@ Haiku. **PC only.** Small. Our broker map (config/brokers/icmarkets.yaml) has no
 
 **Suggested model:** Sonnet: well-specified work on existing code and data.
 
-#### Make keltner v8 without the oil H1 track, the first market drop (T-152)
-Sonnet. Small. The owner's OK on the Inventor's idea: `validate` accepts a version that drops a track its parent proves bad (strategy/drop.py, `market.avoid` with `lineage.changes`; tests/unit/test_drop.py). Its blocker is met (2026-10-16): results/data/backtests.csv holds keltner_breakout@v6's XTIUSD H1 rows on 3Y (176 trades), 5Y (283) and 10Y (487). Write `strategies/keltner_breakout/v8.tsf.yaml` = v6 with `market.avoid: [XTIUSD@H1]` and one `lineage.changes` entry (`{path: market.avoid, from: [], to: [XTIUSD@H1]}`), `tradelab validate` clean (E_DROP_EVIDENCE must not appear), and its line in strategies/keltner_breakout/CHANGELOG.md. Keltner's H4 oil track is not dropped: v3's 10Y interval reaches above 0 there. Passing: validate clean and the commit pushed. The Lab's backfill rows for v8 (10Y, 5Y, 3Y in results/data/backtests.csv) are a check after time: write them as a Haiku task in Later with **Blocked by:** the Lab's backfill of v8. The switch stays the swing-score rule (research/candidates.py); a version that wins by it goes into worked.md's Improvements. **Files:** strategies/keltner_breakout/v8.tsf.yaml, CHANGELOG.md, TODO.md. **Docs:** docs/STRATEGY_FORMAT.md §3.2 (one line).
-
 
 ### Opus 1 · WORKING
 Status: Match each demo trade to its backtest twin (T-155): starting.
@@ -76,7 +73,8 @@ Status: Match each demo trade to its backtest twin (T-155): starting.
 Opus. Medium. Invented by the Developer (2026-10-15, Mode B). Before real money we must know the Trader trades what the Lab proved: today the analyzer compares costs (W-SLIP) and shadow brackets, but never asks "would the backtest of the same version have taken this trade, at this price, and closed it the same way?". Build `analyzer/twin.py`: for each enabled family's version, the days it traded on the demo (journal `trades` and `decisions`, journal/read.py), run `backtest/run.py` `backtest()` on the same version × symbol × timeframe over those days (the Lab's bar cache, no holdout issue: the demo days are after it, and nothing here is a trial); pair trades by signal bar (same side, entry within one bar); per pair the entry price, exit reason and R difference in R; unpaired trades listed both ways (missed by the Trader: a feed gap, a refused order, a NOT_EVALUATED track; extra on the Trader: a duplicate, a restart). Write results/TWIN.md (per family: paired, missed, extra, mean R gap with its interval, the worst 5 pairs) and results/data/twin.csv, in the analyzer's nightly run. **Passing:** tests on synthetic bars (a perfect twin pairs everything with 0 gap; a dropped bar shows as missed; a slipped fill shows its gap), the analyzer's tests, docs/REPORTS.md one section; then a Haiku task: after the next nightly run, results/TWIN.md lists every enabled family. A family whose mean R gap is worse than its backtest's interval half-width is a For you line (the gap is a cost the backtest misses). Never a conclusion on fewer than 100 paired trades (CLAUDE.md, Never): the report says "n < 100: descriptive". **Files:** src/tradelab/analyzer/twin.py, analyzer/run.py, analyzer/reports.py, tests/unit/test_twin.py. **Docs:** docs/REPORTS.md, CLAUDE.md (Code map, Project map).
 
 
-### Sonnet 2
+### Sonnet 2 · WORKING
+Status: Nightly test suite (T-156): reading the code.
 
 `You are Sonnet 2: do every task assigned to you in TODO.md, following CLAUDE.md.`
 
@@ -85,7 +83,8 @@ Opus. Medium. Invented by the Developer (2026-10-15, Mode B). Before real money 
 #### Run the full test suite on the Lab every night (T-156)
 AI team. Sonnet. Small to medium. Owner-approved (IDEAS.md I-026, 2026-10-15). Red tests land on `main` since the CI went (2026-10-14) and whoever trips over them pays. Build: (a) a nightly task on the Lab, beside the 10-minute tasks of the `research` service (research/worker.py or its schedule), once a day at the cores' quietest hour (about 03:00 UTC, after the Developer's push): `pytest -q -n 2` on the checked-out `main` inside the research container (the same runner as the ops kind `pytest`, ops.py), skipped while research sleeps, at most 30 minutes; (b) `results/TESTS.md`: the commit, the time, passed / failed / skipped counts, and each red test with the last commit touching its file and that commit's author line (`git log -1 --format='%h %an %s' -- <file>`); (c) `tradelab doctor` (doctor.py) fails when TESTS.md shows a red test or is older than 36 hours, naming the ops kind `pytest`; (d) the team change, one line each: KEEPER.md (read results/TESTS.md first; a red test in a data file such as `test_schema[...]` or a one-line expectation is the Keeper's own small fix, anything else a task in a free Opus slot naming the commit that broke it), MANAGER.md Task 1's health list, docs/AI_TEAM.md. **Passing:** tests for the report and the doctor check (tests/unit/test_doctor.py, a new tests/unit/test_nightly_tests.py with a fake pytest result, never a real nested run), `python scripts/test_changed.py`; then a Haiku task: after the first night, results/TESTS.md on `main` with today's commit. **Files:** src/tradelab/research/ (the nightly task), doctor.py, KEEPER.md, MANAGER.md, docs/AI_TEAM.md. **Docs:** docs/VPS.md (one line), CLAUDE.md Project map (results/TESTS.md).
 
-### Opus 2
+### Opus 2 · WORKING
+Status: Switch on the sizing and climb every family again (T-126): reading the switches and picks since T-120.
 
 `You are Opus 2: do every task assigned to you in TODO.md, following CLAUDE.md.`
 
@@ -103,6 +102,9 @@ Opus. Small. Found by the Keeper (T-133, 2026-10-15). The six filed formations i
 ## Later
 
 ### Checks after time
+
+#### Check the backfill rows of keltner v8 (T-169)
+Haiku. Small. Built by Sonnet 1 (T-152, 2026-10-16). **Blocked by:** the Lab's backfill of keltner_breakout@v8 (10Y, 5Y, 3Y rows in results/data/backtests.csv). Read v8's rows and v6's for the same symbols and periods (from the csv, not your own arithmetic). Passing: History says the swing score (or total R and R a trade) of v8 against v6 on 3Y, 5Y and 10Y, and whether the switch rule (research/candidates.py) took v8; if v8 won, a line in knowledge/worked.md Improvements that worked. **Files:** TODO.md, knowledge/worked.md (only if v8 won). **Docs:** none.
 
 #### Check the measured costs report and the NAS100 slippage job (T-166)
 Haiku. Small. Built by the Developer (T-157, 2026-10-16). **Blocked by:** results/COSTS.md on `main`, dated after the nightly analyzer run of 2026-10-16 22:00 UTC (not there yet at 2026-10-16 11:50 UTC). (1) results/COSTS.md and results/data/costs_measured.csv on `main`; COSTS.md lists NAS100 with a `market entry` row. (2) results/jobs/index-orb-v2-measured-slippage.md is answered: copy its 3Y/5Y/10Y R a trade for index_orb@v2 (and keltner_breakout@v3's NAS100 tracks) into History. Passing: both; COSTS.md missing or the analyzer's log (`tradelab ops ask logs service=analyzer lines=200 --wait`) shows a `costs` error → a task in a free Opus slot naming the line. A COSTS.md proposal is the Manager's to review, not yours. **Files:** TODO.md. **Docs:** none.
@@ -176,6 +178,7 @@ Haiku (the Keeper). Small. Owner: ignore for now, keep it in mind and observe. *
 
 ## History
 
+2026-10-16 · Make keltner v8 without the oil H1 track, the first market drop (T-152) · SMALL · DONE · strategies/keltner_breakout/v8 = v6 with market.avoid [XTIUSD@H1]; validate clean (no E_DROP_EVIDENCE); CHANGELOG.md started; backfill check is T-167 in Later
 2026-10-16 · Cut the Lab's memory peaks (T-162) · BIG · DONE · the analyzer reads backfill cells one version at a time, only at night (the BRIEF reuses data/analyzer/backtests.json), keeps only the week's signal decisions, records its peak and waits for that much free memory; research keeps 10% headroom, runs one unmeasured task at a time, learns failed tasks' peaks and stops its biggest task at 92% of the cap; db cap 128 MB, guarantees for the Trader and db; .env.vps LAB_RAM_MB 5632 → 4608, RAM_DB_MB 320 → 128
 2026-10-16 · Pin ger40 v7 and tokyo_fix_gotobi v5 on the demo? (Manager) · SMALL · DONE · neither: ger40 v7 equals v6 on 3Y (same 283 trades, score 3.57), is higher on 5Y (3.35 v 3.03) but lower on 10Y (2.84 v 3.01), so not better by the swing rule; tokyo v5 has timing p 1.000 and a lower R a trade than v1 (10Y +0.06 v +0.08). v6 and v1 stay pinned
 2026-10-16 · Check the Keeper's first runs and both machines' containers (T-97) · SMALL · DONE · the Keeper's run followed KEEPER.md (Last runs line, no research file changed); the PC's containers became T-165

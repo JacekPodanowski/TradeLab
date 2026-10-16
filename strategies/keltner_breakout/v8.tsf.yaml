@@ -1,0 +1,106 @@
+tsf: '1.2'
+meta:
+  id: keltner_breakout
+  version: 8
+  name: Keltner Channel Breakout, 2.5-ATR band, no oil H1
+  author: inventor
+  created: '2026-10-16'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: BTCUSD, XAUUSD, NAS100, GER40 H1 and H4, XTIUSD H4. Long only. v6 and one change: the oil H1 track is dropped (market.avoid).'
+  tags:
+  - trend
+  - breakout
+  - volatility
+  - invented
+  lineage:
+    parent: keltner_breakout@v6
+    origin: lab
+    changes:
+    - path: market.avoid
+      from: []
+      to:
+      - XTIUSD@H1
+    evidence:
+      why: 'v6 XTIUSD H1 is below 0 on 3Y (176 trades), 5Y (283) and 10Y (487), 90% interval wholly below 0 after costs (results/data/backtests.csv). The H4 oil track is kept: its 10Y interval reaches above 0. Proves: a higher swing score than v6 on 3Y and 5Y with a 10Y paired gain; kills: lower score.'
+  source: explore-20261012-1233#1
+market:
+  symbols:
+  - BTCUSD
+  - XAUUSD
+  - NAS100
+  - XTIUSD
+  - GER40
+  timeframes:
+  - H1
+  - H4
+  avoid:
+  - XTIUSD@H1
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: true
+  max_hold: 168h
+params:
+  kc_len: 20
+  kc_mult: 2.5
+  sl_atr: 1.5
+  be_at_r: 1.5
+indicators:
+  kc:
+    fn: keltner
+    length: $kc_len
+    mult: $kc_mult
+  atr:
+    fn: atr
+    length: 14
+filters: []
+open:
+  long:
+    trigger: cross_above(close, kc.upper)
+    order:
+      type: market
+  max_per_day: 2
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit_when: cross_below(close, kc.mid)
+  break_even:
+    at_r: $be_at_r
+evolution:
+  tune:
+    kc_len:
+      role: entry
+      choices:
+      - 10
+      - 20
+      - 50
+    kc_mult:
+      role: entry
+      min: 1.5
+      max: 3.0
+      step: 0.5
+    sl_atr:
+      role: stop
+      min: 1.5
+      max: 4.0
+      step: 0.5
+    be_at_r:
+      role: exit
+      min: 1.0
+      max: 2.5
+      step: 0.5
+risk:
+  size: default
