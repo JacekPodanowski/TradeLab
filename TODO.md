@@ -32,6 +32,11 @@
 
 ## For you
 
+### Inventor's idea: let a safety gate switch when it changes nothing recent
+**What I saw (2026-10-16):** a slow trend gate (gold above its 200-day average, or a positive 12-month return) keeps the gold longs out of their 2020-22 loss: golden_master's 10Y trades it keeps earn +0.18R, the ones it drops -0.02R. But in 2023-26 gold was always above its average, so on 3Y and 5Y the gated version trades the same trades. The better-version rule asks for a **higher** swing score on 3Y and 5Y, so a gate that only bites in bad years can never switch, however much it saves.
+**Proposal:** on 3Y and 5Y, "not lower" (within a small tolerance, or the same trades) instead of "higher", while the 10Y paired gain of ≥ 1.3 standard errors stays the test. It is a change in the definition of better, so it is yours. The three gated versions now in the backfill (golden_master v10, xauusd_h4_donchian v6, xauusd_h4_breakout_ema v2) will show whether it matters.
+**Gain:** the drift strategies would keep their gains and lose less in the next long fall, and the switch would stop favouring changes that help only in recent years.
+
 ### Finish the VPS
 Everything runs (2026-10-11): the VPS runs the Lab, the Trader, the harvester and the lab-api (no panel); the PC runs the panel (reading the VPS through the lab-api) and the helper (lending its cores); the ops cron is on; `.env` carries `LAB_TOKEN` and the link settings, `.env.vps` the VPS's `LAB_LINK_HOST`. Left for you:
 - When YES joins (~2026-11-10): set `.env.vps` back to `LAB_CORES=3` and `LAB_RAM_MB` 2304-3072 (the tray pushes it on save).
