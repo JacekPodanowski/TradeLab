@@ -11,16 +11,16 @@ Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only 
   - h_ichimoku_tk_cloud@v1 (new): 3Y +0.04R/tr ±0.05 on 2293 · 5Y +0.05R/tr ±0.04 on 3834 · 10Y +0.02R/tr ±0.03 on 7282
   - … 5 more
 - formation verdicts: 2 new or moved → results/formations/INDEX.md:
+  - vol_control_relever_wide: needs_more_data (inconclusive: excess +0.08 R, q 0.767; as a trade +0.08R after costs on 147)
   - vol_control_relever: needs_more_data (55 events < 100)
-  - trend_consensus_flip: rejected (no edge: excess +0.01 R, 90% CI top +0.07 < 0.1; as a trade -0.02R after costs on 863)
-- job answers: 14 new → results/jobs/<name>.md: auto-placebo-h_ichimoku_tk_cloud-v1, auto-placebo-keltner_breakout-v10, auto-placebo-keltner_breakout-v9 …
+- job answers: 16 new → results/jobs/<name>.md: auto-placebo-h_ichimoku_tk_cloud-v1, auto-placebo-keltner_breakout-v10, auto-placebo-keltner_breakout-v9 …
 - evolver: 1 search(es) → results/EVOLVER.md: 1 kept, 0 refused, 0 error(s)
   - keltner_breakout: nothing (no evolution: no step better on train, at full and half steps)
 - drafts from the free agents → research/intake.jsonl: 11 archived, 12 imported
-- archived: 13 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- archived: 14 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-17 · **btc_asian_sweep_reclaim** · 3Y +0.047R/tr on 422 works now, but 10Y -107.6R (-0.11R/tr) on 997: a new regime, or 
   - 2026-10-17 · **tsmom_12m** · 3Y +0.063R/tr on 207 works now, but 10Y -7.9R (-0.01R/tr) on 677: a new regime, or luck?; 7 days wi
-  - … 11 more
+  - … 12 more
 - nothing new: version switches, strategies from formations
 
 Decisions left for the Manager:
@@ -28,22 +28,24 @@ Decisions left for the Manager:
 - harvested drafts that survived (review against the item's Rules, MANAGER.md task 4): xauusd_h4_donchian, xauusd_h4_breakout_ema, golden_master, bb_rsi_mean_reversion_h4, ger40_h1_dual_ma_long_trend …
 - 'looks broken' items: 10 → results/ARCHIVE.md: strategy apex_180d_breakout: v1: 31 trades over 10Y (under 100): untes; strategy concretum_donchian_trend: v1: 41 trades over 10Y (under 100):; strategy ftse_rebalance_auction_short: v1: 40 trades over 10Y (under 1 …
 - with the Inventor (7 days): apex_180d_breakout, concretum_donchian_trend, crypto_weekend_monday_continuation_f, ftse_rebalance_auction_short, fx_carry_calm …
-- formations inconclusive on all 10 years: fear_index_extreme_fear_rebound_wide, fear_index_sharp_drop_rebound_wide, trend_crash_rebound_wide, disc_audusd_h1_252699_down06, disc_audusd_h4_252699_down01 …
+- formations inconclusive on all 10 years: fear_index_extreme_fear_rebound_wide, fear_index_sharp_drop_rebound_wide, trend_crash_rebound_wide, vol_control_relever_wide, disc_audusd_h1_252699_down06 …
 
 ## Inventor: since its last run (2026-10-17 06:20, eae3e96)
 - backfill: 2 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
   - bear_year_breakdown_reversal@v1 (new): 3Y -0.15R/tr ±0.27 on 15 · 5Y running · 10Y running
   - nas100_macd_session@v2 (new): 3Y running · 5Y running · 10Y running
 - formation verdicts: 2 new or moved → results/formations/INDEX.md:
+  - vol_control_relever_wide: needs_more_data (inconclusive: excess +0.08 R, q 0.767; as a trade +0.08R after costs on 147)
   - vol_control_relever: needs_more_data (55 events < 100)
-  - trend_consensus_flip: rejected (no edge: excess +0.01 R, 90% CI top +0.07 < 0.1; as a trade -0.02R after costs on 863)
-- archived: 1 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- job answers: 2 new → results/jobs/<name>.md: auto-regime-envelope_reversion_index-v1, auto-regime-golden_master-v10
+- archived: 2 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-17 · **trend_consensus_flip** · rejected; 767 events; excess +0.01 R; as a trade -0.02R after costs on 863
-- nothing new: job answers, evolver searches, imports, version switches, strategies from formations
+  - 2026-10-17 · **vol_control_relever** · superseded by vol_control_relever_wide (the same claim on more data: needs_more_data); 55
+- nothing new: evolver searches, imports, version switches, strategies from formations
 
 Decisions left for the Inventor:
 - with the Inventor (7 days): apex_180d_breakout, concretum_donchian_trend, crypto_weekend_monday_continuation_f, ftse_rebalance_auction_short, fx_carry_calm …
-- formations inconclusive on all 10 years: fear_index_extreme_fear_rebound_wide, fear_index_sharp_drop_rebound_wide, trend_crash_rebound_wide, disc_audusd_h1_252699_down06, disc_audusd_h4_252699_down01 …
+- formations inconclusive on all 10 years: fear_index_extreme_fear_rebound_wide, fear_index_sharp_drop_rebound_wide, trend_crash_rebound_wide, vol_control_relever_wide, disc_audusd_h1_252699_down06 …
 
 ## Inbox: 7 file(s) waiting → research/inbox/free/<name>.md
 - explore-20261016-2314: testable 1 (1 strategy), files imported 1
