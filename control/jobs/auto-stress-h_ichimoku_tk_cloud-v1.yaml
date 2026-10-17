@@ -1,0 +1,20 @@
+# Written by the Lab (research/candidates.py; owner, 2026-10-06): h_ichimoku_tk_cloud@v1 is profitable in every
+# backfill period (results/BACKFILL.md), a candidate for a good strategy, so it is tested at once.
+job: backtest
+question: Does h_ichimoku_tk_cloud@v1 keep its result at 3 times the model's slippage?
+strategies:
+- h_ichimoku_tk_cloud@v1
+periods:
+- 5Y
+- 10Y
+costs:
+  XAUUSD:
+    slippage: 0.3
+  NAS100:
+    slippage: 1.5
+  EURUSD:
+    slippage: 6.0e-05
+  USDJPY:
+    slippage: 0.009
+  BTCUSD:
+    slippage: 30.0

@@ -1,9 +1,9 @@
-# EVOLVER · 2026-10-16
+# EVOLVER · 2026-10-17
 
 Written by the research worker after each evolver step (T-43), from data/evolver/ (docs/EVOLUTION.md). The chains themselves, round by round: results/EVOLUTIONS.md.
 
 - **waits:** no
-- **climbing:** nothing
+- **climbing:** C-0302 h_ichimoku_tk_cloud@v1, stage variants, e1, round 2, since 2026-10-17T02:33, 363 backtests (7 from backfill cells), 123 queued
 
 ## Last search per family
 
@@ -122,7 +122,6 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 
 ## Last 30 events
 
-- 2026-10-15T07:00 SEARCH index_trend_hold variant=index_trend_hold@v1 search=C-0287: climb (3Y +15.7R on 362, 5Y +2.6R on 625): train 2016-04-01..2023-04-01, check ..2026-04-01, 5 tracks
 - 2026-10-15T07:01 REFUSED index_trend_hold variant=index_trend_hold@v1 search=C-0287: no evolution: no step better on train, at full and half steps
 - 2026-10-15T07:01 SEARCH ichimoku_dax_kumo variant=ichimoku_dax_kumo@v1 search=C-0288: climb (3Y +4.9R on 124, 5Y +0.3R on 234): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
 - 2026-10-15T07:04 REFUSED ichimoku_dax_kumo variant=ichimoku_dax_kumo@v1 search=C-0288: too few trades to check (each evolution under 100 on check)
@@ -152,3 +151,4 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 - 2026-10-16T12:25 REFUSED keltner_breakout variant=keltner_breakout@v8 search=C-0300: no evolution: no step better on train, at full and half steps
 - 2026-10-16T23:24 SEARCH keltner_breakout variant=keltner_breakout@v6 search=C-0301: climb (10Y +251.0R on 3454): train 2016-04-01..2023-04-01, check ..2026-04-01, 10 tracks
 - 2026-10-16T23:24 REFUSED keltner_breakout variant=keltner_breakout@v6 search=C-0301: no evolution: no step better on train, at full and half steps
+- 2026-10-17T02:33 SEARCH h_ichimoku_tk_cloud variant=h_ichimoku_tk_cloud@v1 search=C-0302: climb (10Y +146.5R on 7282): train 2016-04-01..2023-04-01, check ..2026-04-01, 10 tracks

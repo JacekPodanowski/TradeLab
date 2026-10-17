@@ -140,6 +140,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-10-03 · **intraday_momentum** · 3Y -0.08R/tr ±0.04 on 1599 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02)
 - strategy: 2026-10-03 · **ema_pullback** · 3Y -0.10R/tr ±0.02 on 9612 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02)
 - strategy: 2026-10-03 · **donchian_trend** · 3Y -0.05R/tr ±0.04 on 4683 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02)
+- formation: 2026-10-17 · **ichimoku_kumo_break** · rejected; 9,805 events; excess +0.02 R; as a trade -0.11R after costs on 15,099
 - formation: 2026-10-16 · **xauusd_swing_level_hold** · rejected; 49,203 events; excess -0.01 R; as a trade -0.59R after costs on 59,235
 - formation: 2026-10-16 · **thestrat_momo_stack** (+ its inverse) · rejected (its inverse too); 95,740 events; excess -0.01 R
 - formation: 2026-10-16 · **thestrat_312_continuation** · rejected; 13,278 events; excess -0.02 R; as a trade -0.22R after costs on 13,449
