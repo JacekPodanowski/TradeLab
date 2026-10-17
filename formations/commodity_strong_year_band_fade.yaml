@@ -26,4 +26,26 @@ indicators:
 detect:
   short: 'cross_above(close, kc.upper) and m12 > 10'
 claim: {horizon: 1d, direction: with, move_atr: 1.0}
-status: untested
+status: rejected
+results:
+  tested: '2026-10-17'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 466
+  excess_r: -0.035
+  ci: [-0.11, 0.041]
+  p: 0.44807
+  q: 0.843
+  hit: 0.468
+  baseline_hit: 0.469
+  backtest:
+    trades: 674
+    e_r: -0.444
+    ci: [-0.512, -0.376]
+    pf: 0.41
+    total_r: -299.2
+    cost_atr: 0.448
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.03 R, 90% CI top +0.04 < 0.1; as a trade -0.44R after costs on 674'
+  report: results/formations/commodity_strong_year_band_fade.md
