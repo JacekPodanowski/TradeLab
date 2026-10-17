@@ -149,6 +149,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - formation: 2026-10-17 · **macd_v_regime_extreme** · rejected; 7,627 events; excess +0.02 R; as a trade -0.17R after costs on 8,110
 - formation: 2026-10-17 · **ichimoku_kumo_break** · rejected; 9,805 events; excess +0.02 R; as a trade -0.11R after costs on 15,099
 - formation: 2026-10-17 · **gold_r5_last_half_hour_momentum** · rejected; 2,497 events; excess +0.02 R; as a trade -0.09R after costs on 2,496
+- formation: 2026-10-17 · **commodity_strong_year_band_fade** · rejected; 466 events; excess -0.04 R; as a trade -0.44R after costs on 674
 - formation: 2026-10-16 · **xauusd_swing_level_hold** · rejected; 49,203 events; excess -0.01 R; as a trade -0.59R after costs on 59,235
 - formation: 2026-10-16 · **thestrat_momo_stack** (+ its inverse) · rejected (its inverse too); 95,740 events; excess -0.01 R
 - formation: 2026-10-16 · **thestrat_312_continuation** · rejected; 13,278 events; excess -0.02 R; as a trade -0.22R after costs on 13,449

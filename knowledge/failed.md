@@ -323,6 +323,7 @@ adds a line whenever a test fails (knowledge/README.md). The full files are in `
 - **Gold gives back the Shanghai afternoon benchmark auction's buying** · formation sge_pm_auction_unwind → archived: rejected (its inverse too); 2,580 events; excess -0.04 R (2026-10-16)
 - **Bitcoin and ether continue the weekend move on Monday (widened)** · formation crypto_weekend_monday_continuation_wide → archived: rejected; 8,027 events; excess +0.01 R; as a trade -0.18R after costs on 7,943 (2026-10-16)
 - **The 3-, 6- and 12-month returns come to agree (the trend books' flows land)** · formation trend_consensus_flip → archived: rejected; 767 events; excess +0.01 R; as a trade -0.02R after costs on 863 (2026-10-17)
+- **Oil and gas breaks above the Keltner band in a strong year fail (producers hedge into the rally)** · formation commodity_strong_year_band_fade → archived: rejected; 466 events; excess -0.04 R; as a trade -0.44R after costs on 674 (2026-10-17)
 ## Strategies
 - **donchian_trend** · strategy → 3Y -0.05R/tr ±0.04 on 4683 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02) (archived 2026-10-03)
 - **ema_pullback** · strategy → 3Y -0.10R/tr ±0.02 on 9612 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02) (archived 2026-10-03)
