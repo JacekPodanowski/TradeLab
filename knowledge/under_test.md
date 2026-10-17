@@ -36,6 +36,20 @@ comes in only with its test (knowledge/README.md).
 **Tested by:** strategy bear_year_breakdown_reversal (the daily breakdown bought inside a falling year)
 **Result (strategy bear_year_breakdown_reversal, 2026-10-17):** v1 1Y -0.385 ±0.331R/tr, 8 trades n<100; 3Y -0.145 ±0.269R/tr, 15 trades n<100; 5Y +0.033 ±0.140R/tr, 73 trades n<100; 10Y -0.097 ±0.105R/tr, 155 trades → results/BACKFILL.md
 
+### K-trends-011 · Our trend edge grows with the size of the year's move
+**Rule:** Inside K-trends-009, a trend entry earns in proportion to the strength of the 12-month move: entries in a year moved more than ~10-25% carry the edge, entries in a barely rising (or falling) year earn about 0 or lose after costs.
+**Applies to:** keltner_breakout v9 (BTCUSD, XAUUSD, NAS100, GER40; oil the exception: K-trends-012), supertrend_ema200_trend v12 (BTCUSD, XAUUSD).
+**Source:** our own job trend-mom12-strength (2026-10-17): keltner v9 above +25% 10Y +0.217 ±0.086 on 1,145 (score 3.71 vs 2.98), 0-25% +0.010 on 1,084; supertrend v12 above 10% 10Y +0.271 ±0.105 on 815 (3.94 vs 3.36), 0-10% -0.060 on 299; the trend books size by signal strength (Moskowitz, Ooi & Pedersen 2012; K-trends-001).
+**Evidence:** one filter job on two families' own trades; not yet a version backfill.
+**Tested by:** job trend-mom12-volscaled (is it the move in units of its volatility?), job trend-mom12-strength-wide (the library's other trend rules), job trend-strong-new-markets-keltner, job trend-strong-new-markets-supertrend, strategy keltner_breakout (v11), strategy supertrend_ema200_trend (v13)
+
+### K-trends-012 · Oil and gas rallies in a strong year are sold by the producers' hedges
+**Rule:** In oil and gas, a close above the upper Keltner band while the 12-month return is above +10% is followed by a fall, not a continuation: producers sell their output forward into strong rallies (hedging pressure), so the trend books' buying meets a natural seller.
+**Applies to:** XTIUSD, XNGUSD (H1, H4).
+**Source:** trend-mom12-strength (2026-10-17): keltner v9's oil breaks above +10% lose 10Y -0.247 ±0.160 on 138 (H1); de Roon, Nijman & Veld 2000 (hedging pressure in futures) for the mechanism.
+**Evidence:** one market's losing trades inside a filter job; the reverse trade not yet tested.
+**Tested by:** formation commodity_strong_year_band_fade
+
 ### K-trends-009 · Our trend rules earn only on the side of the 12-month return
 **Rule:** A trend entry (a breakout, a Supertrend flip) taken against the sign of the market's 12-month return earns about 0 or less after costs; the edge of our trend rules sits in the entries with it.
 **Applies to:** keltner_breakout (H1/H4), supertrend_ema200_trend (BTCUSD, XAUUSD), the gold H4 breakouts; not index_orb (an intraday breakout, whose trades against the year earn more).

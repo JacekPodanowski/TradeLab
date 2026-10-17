@@ -1,0 +1,15 @@
+# Inventor, 2026-10-17 12:30 (directions 1, 2, 9 part 3). The strength law (trend-mom12-strength: keltner v9 and
+# supertrend v12 earn ~2x where the year moved more than 10-25%, ~0 or less elsewhere) on the other trend rules of the
+# library: the gold H4 breakouts and golden_master (drift candidates: does strength turn their timing p below 0.05?),
+# ger40's close trend (v7 = v1 + the gate), the daily Keltner, nas100_macd_session v2 (the one rescue) and the coins'
+# daily breakout. A family whose + side has a higher score on 5Y and 10Y and whose removed side is ~0 or below gets a
+# version; a family where the removed side earns more is the exception to write into K-trends-009.
+job: filter
+question: "Do the library's other trend rules earn more when the year's move is large?"
+strategies: [xauusd_h4_donchian@v6, xauusd_h4_breakout_ema@v2, golden_master@v10, ger40_h1_dual_ma_long_trend@v7, keltner_d1_trend@v3, nas100_macd_session@v2, crypto_donchian_trend@v2]
+periods: [5Y, 10Y]
+indicators:
+  ysw_m12: {fn: roc, length: 252, tf: D1}
+filters:
+  mom12_strong: {long: "ysw_m12 > 10", short: "ysw_m12 < -10"}
+  mom12_very: {long: "ysw_m12 > 25", short: "ysw_m12 < -25"}

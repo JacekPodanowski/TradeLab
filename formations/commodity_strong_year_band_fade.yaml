@@ -1,0 +1,29 @@
+# Inventor, 2026-10-17 12:40 (directions 1, 3): the producers' hedge caps the rally of a strong commodity year.
+formation: '1'
+id: commodity_strong_year_band_fade
+name: Oil and gas breaks above the Keltner band in a strong year fail (producers hedge into the rally)
+kind: reversal
+source: {type: lead, ref: K-trends-009, summary: 'Invented by the Inventor 2026-10-17. trend-mom12-strength: keltner_breakout
+    v9''s oil breaks lose MORE in a strong year (XTIUSD H1 10Y -0.247 ±0.160 on 138 above +10%, H4 -0.325 on 45) while every
+    other market earns more there. Mechanism: hedging pressure (Keynes; de Roon, Nijman & Veld 2000): oil and gas producers
+    sell their future output forward when prices are high, and their hedge desks sell into sharp rallies of a strong year;
+    gold, indices and bitcoin have no such natural seller. Not keltner''s mirror short (v7, dead): only oil and gas, only
+    in a strong year, a short horizon.'}
+description: 'On H1 and H4, the close crosses above the Keltner band (20, 2.5 ATR) while the 12-month return is above
+  +10%. Claim: price falls 1 ATR (of the timeframe) within a day. Kill: rejected, or the event study real but the trade
+  below 0 after costs. Proves: confirmed on both timeframes pooled (then a family, XTIUSD and XNGUSD, short only).
+
+  '
+market:
+  symbols: [XTIUSD, XNGUSD]
+  timeframes: [H1, H4]
+  context_timeframes: [D1]
+session: {timezone: UTC}
+indicators:
+  atr: {fn: atr, length: 14}
+  kc: {fn: keltner, length: 20, mult: 2.5}
+  m12: {fn: roc, length: 252, tf: D1}
+detect:
+  short: 'cross_above(close, kc.upper) and m12 > 10'
+claim: {horizon: 1d, direction: with, move_atr: 1.0}
+status: untested

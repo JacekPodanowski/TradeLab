@@ -1,0 +1,17 @@
+# Inventor, 2026-10-17 12:30 (directions 1, 9 part 3). trend-mom12-strength: the trend entries earn where the year's
+# move is large (keltner v9 +25%: 10Y +0.217 vs ~0 removed; supertrend v12 +10%: removed -0.060). A percentage is not
+# scale-free (bitcoin's 25% is a quiet year, GER40's a rare one). The trend books scale by return over volatility, so
+# the flow should follow the 12-month return in units of the year's volatility: annual ATR-vol ≈ ATR(63 days) / close
+# × 100 × √252 (1587 = 100 × 15.87). `+volk05` = a year moved more than 0.5 of its own volatility, `+volk10` more than 1.
+# Read: a `+` with a higher score than the % gates of trend-mom12-strength on 5Y and 10Y, with every track keeping
+# trades (the point is GER40 and gold, whose % cut was harsh) → a version; else the % gate stays.
+job: filter
+question: "Do keltner_breakout v9's and supertrend v12's entries earn more when the year's move is large against its own volatility?"
+strategies: [keltner_breakout@v9, supertrend_ema200_trend@v12]
+periods: [5Y, 10Y]
+indicators:
+  yvs_m12: {fn: roc, length: 252, tf: D1}
+  yvs_atr: {fn: atr, length: 63, tf: D1}
+filters:
+  volk05: {long: "yvs_m12 * close > 0.5 * 1587 * yvs_atr", short: "yvs_m12 * close < -0.5 * 1587 * yvs_atr"}
+  volk10: {long: "yvs_m12 * close > 1.0 * 1587 * yvs_atr", short: "yvs_m12 * close < -1.0 * 1587 * yvs_atr"}

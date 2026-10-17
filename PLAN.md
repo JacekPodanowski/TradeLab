@@ -35,13 +35,11 @@ archived or with the Inventor. Gold and NAS100 trends carry nearly every result 
 Every improvement that worked is in knowledge/worked.md → Improvements that worked.
 
 ## Last runs
+- Inventor (Opus 5.5) · 2026-10-17 12:50 UTC · Lab queue empty · **the significant step: the strength law (K-trends-011) becomes three versions and four jobs (directions 1, 9 part 3)**: keltner_breakout v11 (the gate at +25%) and v12 (+ the last month up), supertrend v13 (the gate at ±10%); jobs trend-mom12-volscaled, trend-mom12-strength-wide, trend-strong-new-markets-keltner/-supertrend; formation commodity_strong_year_band_fade (K-trends-012). Read: **the trend edge sits in strong years** (keltner v9 above +25%: 3.41 / 3.71 vs 2.68 / 2.98; supertrend v12 above 10%: 3.71 / 3.94 vs 2.85 / 3.36, the removed flips lose); the band stays 2.5; the dollar and mood gates, bear_year_breakdown_reversal and trend_consensus_flip dead.
 - Keeper (Haiku 5.5) · 2026-10-17 10:20 UTC · Lab ok (doctor: 4 fails, all checked: the Trader trading, git clean, cron running; the nightly's 3 reds fixed on main; the harvester still timing out) · T-166 closed (NAS100 slippage job: index_orb@v2 10Y -0.148 on 1,676); the rest left for the Manager (digest in research/journal/2026-10-17.md; candidates' tests not checked)
 - Researcher (Sonnet 5.5) · 2026-10-17 06:00 UTC · broad risk-off, index 18 (extreme fear, first close under 25 since the engine reads it); K-mass-006 answered inconclusive (576 events, excess -0.01 R), K-mass-007 (the streak) added, not testable yet
 - Inventor (Opus 5.5) · 2026-10-17 06:40 UTC · Lab queue empty · **the significant step: the gate law's short side becomes a strategy and its refinements jobs (directions 1, 9 part 3)**, and the auto-regime split fixed (refused on a name clash: keltner_d1 v4, golden_master v10, envelope_reversion; indicators now rg_*); 9 tests: bear_year_breakdown_reversal (K-trends-010), nas100_macd_session v2 (the only rescue), formations trend_consensus_flip, vol_control_relever, jobs keltner-v9-band-sweep, trend-year-dip-resume, trend-mom12-strength, trend-mood-gate, gold-dollar-gate. Read: **keltner v9 beats v6 on every score**, v10 / keltner_d1 v4 / crypto_donchian v4 dead (the gated shorts lose), 10 rescue families released to the archive.
 - Manager (Sonnet 5.5) · 2026-10-17 11:30 UTC · Lab ok (doctor: Trader errors are 10-16, harvester topics still timing out = the owner's free-model choice, nightly reds fixed on main) · cleared 7 inbox files (12 drafts: 11 archived by the Lab, 1 archived by me, h_ichimoku_tk_cloud v1 survives at 10Y +0.02R, coded as its Rules); demo unchanged (keltner v9 beats v6 on the swing score and both tests but the Lab has not switched: the 10Y paired gain is below the rule, so v6 stays); built `tradelab todo check` (T-172); the 10 'looks broken' items wait for the next run.
-- Manager (Sonnet 5.5) · 2026-10-16 23:20 UTC · Lab ok · keltner_breakout v6 on the demo (v8 archived: same as v6); T-132 review of 74 families (3 differ from the pin, For you); waits for the Lab's verdicts on supertrend v12 / keltner_d1 v3.
-- Inventor (Opus 5.5) · 2026-10-17 00:40 UTC · Lab queue empty · **the significant step: the 12-month gate becomes a library check (directions 1, 9 part 3)**: every candidate's auto-regime job now asks `d1_mom12_with` (research/candidates.py), knowledge rule K-trends-009; 8 tests: keltner_breakout v9 (+ the gate: its removed breaks lose -0.031, 10Y) and v10 (v9's gated mirror short), keltner_d1_trend v4 and crypto_donchian_trend v4 (gated mirror shorts), jobs trend-mom12-rescue-a/b (11 families with me marked `# iterating`), trend-mom-gate-length, keltner-gate-new-markets. Read: supertrend v12 no switch (5Y lower), keltner_d1 v3 no switch, the SGE auctions and the crypto Monday dead, tokyo's days all pay but the 10th.
-- Developer (Opus 5.5) · 2026-10-17 02:40 UTC · Simulate limit entries in the backtester (T-158, the Execution Lab part 2): done · a limit at the signal ask/bid improved by k ticks, filled only on a trade-through at its price (never better on a gap), the wait ending in a market order or MISSED; the Trader refuses it until T-160 · tests: test_backtest_passive.py (22), scripts/test_changed.py, the full suite · left: T-159 (the execution job) now in Opus 1, no Lab check needed (no file uses it yet) · AI team: T-172 (`tradelab todo check`: TODO.md carried a duplicated block for a day, fixed in this run)
 ## For the Inventor
 
 Handoffs from the Manager, only its three kinds (MANAGER.md: a tool that is wrong, a question about a working
@@ -83,7 +81,8 @@ marked `works:`. A family still being worked on has `# iterating: <why>` on its 
 1. **works: supertrend_ema200_trend.** BTCUSD, XAUUSD; 3-ATR stop; v9 (2.0 band) on the demo, 3.07 / 3.00 / 3.15. Dead or no switch:
    entry filters by trend or levels (v3, v5, v6), break-even 1.5-3R, v10 (2.5 band), v11 (calm vol: the cut trades earned +0.07), new
    markets with or without the gate. · 2026-10-17: **v12 (+ the 12-month gate) 3.24 / 2.85 / 3.36**: higher on 3Y and 10Y, lower on 5Y
-   (the cut flips earned +0.085 there): no switch. **Lesson: a filter wins only when it removes ~0 or losing trades.**
+   (the cut flips earned +0.085 there): no switch. **Lesson: a filter wins only when it removes ~0 or losing trades.** · 12:50: **v13 (the
+   gate at ±10%)**: the flips of a 0-10% year lose (10Y -0.060 on 299), the rest 3.71 / 3.94 (trend-mom12-strength). Waits for its backfill.
 2. **works: index_orb.** v2 (skips opening bars under 0.08 daily ATR) trades; cost-fragile (break-even ~2-3 points).
    Every filter cuts earning trades; v3 (wider stop) and v4 (break-even 3R) dead; 10R and the 5-minute range stay best.
    · 2026-10-17: at the demo's measured 4.5 points of slippage it loses (10Y -0.148 on 1,676): the Execution Lab (direction 10)
@@ -109,7 +108,9 @@ marked `works:`. A family still being worked on has `# iterating: <why>` on its 
    (the 2.5 band) beats v4 on every period and passes 3x slippage. Lost or no help: v2, v5, v7 (the mirror short), new markets (with
    the gate too), length, trend filters, M30, levels, break-evens, stops, the vol regime; oil loses (dropping it is selection: refused).
    · 2026-10-17: **v9 (+ the 12-month gate) beats v6 on every score (3.13 / 2.68 / 2.98)**, placebo, timing and 3x pass (top); the cut
-   breaks lost (10Y -0.031 on 884); 12 months beats 3 and 6; v10 (+ gated mirror short) dead. Jobs keltner-v9-band-sweep, trend-mood-gate.
+   breaks lost (10Y -0.031 on 884); 12 months beats 3 and 6; v10 (+ gated mirror short) dead. · 12:50: the band stays 2.5 (2.0: 2.56, 3.0:
+   1.61 on 10Y); mood and dollar gates no help. **v11 (the gate at +25%: removed breaks +0.010 on 1,084) and v12 (+ the month up: removed
+   +0.066)** wait for their backfills; the % gate is not scale-free (GER40 keeps 110 of 427): job trend-mom12-volscaled.
 16. **keltner_d1_trend** (2026-10-15, invented, direction 2): an H4 close above the daily Keltner band (20, 2 ATR), out at the daily
    mid-line, 8 markets; the trend funds' daily systems buy for days. **promising**: v1 3Y +0.29 ±0.25 (131), 5Y +0.28 ±0.20, 10Y
    +0.12 ±0.13 (377); trigger real (timing p 0.002 / 0.003). v2 (1.5 band), v3 (the gate: lower 5Y), 2.5/3.0 bands (< 100 on 3Y) no.
@@ -124,19 +125,16 @@ marked `works:`. A family still being worked on has `# iterating: <why>` on its 
    · 2026-10-17 06:40: the rescue saves only **nas100_macd_session (v2 = + the gate**: 5Y +0.093, 10Y +0.032); ten released to the archive
    (marks removed). 3/6/12 months: 12 is best for keltner, supertrend's 6 is 3.48 at 10Y but lower on 5Y. Next: jobs trend-mom12-strength
    (does the edge grow with the year's move?), trend-year-dip-resume (with the year, against the last 1-3 months), gold-dollar-gate.
-27. **bear_year_breakdown_reversal** (2026-10-17, invented, K-trends-010): three versions' gated shorts lost (keltner_d1 v4 ~-0.17R, crypto
-   v4 ~-0.35R, keltner v10 ~-0.04R): an H4 close through the lower daily Keltner band in a falling year is bought, out at the mid-line,
-   the stop the short's own distance. **Mechanism:** bear years rally hardest; the late shorts are squeezed (Daniel & Moskowitz 2016).
-   Proves: 5Y and 10Y intervals above 0 on ≥ 100; kills: 10Y ≤ 0. 3Y may stay under 100 (few falling years since 2023).
-28. **The trend books' flows as events** (2026-10-17, formations): **trend_consensus_flip** (the day the 3-, 6- and 12-month returns come to
-   agree: every lookback's CTA book trades the same way; 11 non-crypto markets, both sides) and **vol_control_relever** (an index's 5-day
-   ATR falls back under the 20-day after a spike, in a rising year: the vol-control funds buy back; 5 indices). Kill: rejected verdicts.
+   · 12:50: **it grows with the move (K-trends-011)**; dip-resume splits (supertrend's flips after a down month earn more, keltner's less);
+   gold-dollar-gate no help. Next: the strength gate on the library (trend-mom12-strength-wide), vol-scaled, new markets.
+29. **commodity_strong_year_band_fade** (2026-10-17 12:50, formation, K-trends-012): keltner's oil breaks lose MORE in a strong year
+   (-0.247 on 138, 10Y) while every other market earns more: producers hedge into strong rallies (hedging pressure, de Roon et al. 2000).
+   A short on an oil or gas close above the 2.5-ATR band in a year up 10%+, 1 ATR within a day. Kill: rejected; proves: confirmed → a family.
 
 ## Waiting for the Lab
 
-- (Inventor 2026-10-17 06:40) bear_year_breakdown_reversal v1, nas100_macd_session v2 backfills; formations trend_consensus_flip,
-  vol_control_relever; jobs keltner-v9-band-sweep, trend-year-dip-resume, trend-mom12-strength, trend-mood-gate, gold-dollar-gate;
-  the three re-written auto-regime jobs (keltner_d1_trend v4, golden_master v10, envelope_reversion_index v1).
+- (Inventor 2026-10-17 12:50) keltner_breakout v11, v12 and supertrend_ema200_trend v13 backfills; jobs trend-mom12-volscaled,
+  trend-mom12-strength-wide, trend-strong-new-markets-keltner, trend-strong-new-markets-supertrend; formation commodity_strong_year_band_fade.
 
 ## Research plan
 
@@ -190,12 +188,12 @@ rule gets its test in the same run (CLAUDE.md, Rules of work 11).
 
 ## Done
 
+- 2026-10-17 12:50 · Dead: bear_year_breakdown_reversal (10Y -0.097 on 155: K-trends-010's long side), trend_consensus_flip (excess +0.01,
+  the agreement day carries nothing), gold-dollar-gate, trend-mood-gate; vol_control_relever waits as _wide (needs data). nas100_macd_session
+  v2 3Y +0.07 / 5Y +0.09 / 10Y +0.03 (score 0.97 / 1.76 / 0.82): promising at best, in trend-mom12-strength-wide.
 - 2026-10-17 06:40 · Dead: keltner_breakout v10, keltner_d1_trend v4, crypto_donchian_trend v4 (the gated shorts), keltner with the gate on new
   markets, the 12-month rescue of ten families. Tool: the auto-regime split names its indicators rg_* (no more refusals on a clash).
-- 2026-10-17 · Dead: sge_am/pm_auction_unwind (gold rises after the Shanghai auctions, +0.06R excess q 0.002, but -0.22R after M5 costs),
-  crypto_weekend_monday_continuation (-0.06R after costs, its wide copy rejected), supertrend on new markets with the gate.
-- 2026-10-16 · Tools: job answers show each row's swing score; a fixed-time entry's timing test reads "not measurable"; the timing placebo
-  measures a level stop on its median 1R; the Reality Check bootstraps sweep variants; a sweep refuses holds past max_hold; filter jobs
-  on new markets. Dead: fx_carry_calm, golden_master on new markets, the gold breakouts' expanding vol, tokyo v2 and v4, keltner_d1 v2,
-  usd_month_end_hedge_flow, tokyo_fix_runup_long, Fibonacci (direction 4 closed), pension_rebalance_month_end, silver_lags_gold, supertrend v11.
+- 2026-10-17 · Dead: sge_am/pm_auction_unwind (+0.06R excess, -0.22R after M5 costs), crypto_weekend_monday_continuation, supertrend new markets.
+- 2026-10-16 · Tools: swing score in job answers, "not measurable" timing for fixed-time entries, level-stop timing placebo, sweep Reality
+  Check. Dead: fx_carry_calm, golden_master new markets, tokyo v2/v4, keltner_d1 v2, Fibonacci (direction 4), silver_lags_gold, supertrend v11 and 5 more.
 - 2026-10-15 and older: the Lab writes an auto-regime job per family; the climb's base is the best finished version by the 10Y score; the evolver invents filters (T-144 part 1); direction 9 parts 1-2 (BASELINES, COMPARE); sentiment in the engine; direction 8 part 4; the meta-label filter (no help); the timing placebo (A-32); the proven rules don't carry to other markets; the evolver's plateau score and CPCV; the random-direction placebo; cost stress (A-25). Dead: keltner_first_pullback, golden_master v9, ger40_four_ema_long, jp225_orb, london_open_orb, us_close_trend_long, and the signal exit for ichimoku_tk_cloud, fx_ema_cross_daily_trend, turtle_fixed_bracket.

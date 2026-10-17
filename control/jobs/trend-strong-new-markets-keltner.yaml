@@ -1,0 +1,18 @@
+# Inventor, 2026-10-17 12:30 (direction 1; INVENTOR.md: new markets, a job first). keltner v6 lost on eight new markets
+# with or without the sign gate (keltner-gate-new-markets: 10Y -0.011 on 3,400 with it). If the edge is the trend books'
+# flow and the flow is sized by signal strength, the new markets may pay only in their strong years, which a sign gate
+# dilutes. keltner v9 and supertrend v12 on ten markets they never traded, with the % gate (25) and the vol-scaled gate
+# (1 year-vol: FX's moves are small in %). A new family only if a + side shows a 90% interval above 0 on ≥ 100 trades on
+# 5Y and 10Y; else the trend rules stay on their home markets (K-trends-009 notes it).
+job: filter
+question: "Do keltner_breakout v9's breaks in a strong year earn on markets it never traded?"
+strategies: [keltner_breakout@v9]
+symbols: [US500, XAGUSD, ETHUSD, SOLUSD, JP225, UK100, USDJPY, EURJPY, GBPJPY, AUDUSD]
+timeframes: [H1, H4]
+periods: [5Y, 10Y]
+indicators:
+  ysn_m12: {fn: roc, length: 252, tf: D1}
+  ysn_atr: {fn: atr, length: 63, tf: D1}
+filters:
+  mom12_very: {long: "ysn_m12 > 25", short: "ysn_m12 < -25"}
+  volk10: {long: "ysn_m12 * close > 1.0 * 1587 * ysn_atr", short: "ysn_m12 * close < -1.0 * 1587 * ysn_atr"}
