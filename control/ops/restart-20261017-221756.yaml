@@ -1,0 +1,3 @@
+kind: restart
+service: harvester
+note: "Keeper: free topics timing out (big-pickle), harvester log 2026-10-12..10-17"
