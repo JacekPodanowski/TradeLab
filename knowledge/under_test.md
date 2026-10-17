@@ -34,6 +34,7 @@ comes in only with its test (knowledge/README.md).
 **Source:** our own backfills (2026-10-17): keltner_d1_trend v4 10Y +21.5R on 400 against v3 +40.1R on 288 (its shorts about -0.17R), crypto_donchian_trend v4 +55.0R on 163 against v2 +67.8R on 126 (about -0.35R), keltner_breakout v10 +232.9R on 3,139 against v9 +268.7R on 2,205 (about -0.04R); Daniel & Moskowitz 2016 (momentum crashes come from the short side in rebounds) for the mechanism.
 **Evidence:** three versions' totals, not yet a strategy built on it.
 **Tested by:** strategy bear_year_breakdown_reversal (the daily breakdown bought inside a falling year)
+**Result (strategy bear_year_breakdown_reversal, 2026-10-17):** v1 1Y -0.385 ±0.331R/tr, 8 trades n<100; 3Y -0.145 ±0.269R/tr, 15 trades n<100 → results/BACKFILL.md
 
 ### K-trends-009 · Our trend rules earn only on the side of the 12-month return
 **Rule:** A trend entry (a breakout, a Supertrend flip) taken against the sign of the market's 12-month return earns about 0 or less after costs; the edge of our trend rules sits in the entries with it.

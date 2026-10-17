@@ -27,4 +27,17 @@ indicators:
 detect:
   long: 'time_is("17:00") and atr_fast < atr_mid and atr_fast[1] >= atr_mid[1] and highest(atr_fast / atr_slow, 60) > 1.5 and m12 > 0'
 claim: {horizon: 8d, direction: with, move_atr: 1.0}
-status: untested
+status: needs_more_data
+results:
+  tested: '2026-10-17'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 55
+  excess_r: 0.055
+  ci: [-0.185, 0.295]
+  p: 0.70185
+  q: null
+  hit: 0.473
+  baseline_hit: 0.476
+  why: 55 events < 100
+  report: results/formations/vol_control_relever.md
