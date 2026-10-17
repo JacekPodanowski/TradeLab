@@ -1,5 +1,6 @@
 # Written by the Lab (research/candidates.py; owner, 2026-10-06): golden_master@v10 is profitable in every
 # backfill period (results/BACKFILL.md), a candidate for a good strategy, so it is tested at once.
+# Inventor, 2026-10-17: indicators renamed rg_* (it was refused: a name clash with the strategy's own).
 job: filter
 question: Does golden_master@v10 earn more in a calm or an expanding volatility regime,
   or with the daily trend up?
@@ -9,17 +10,24 @@ periods:
 - 5Y
 - 10Y
 indicators:
-  vr_fast:
+  rg_vr_fast:
     fn: atr
     length: 14
-  vr_slow:
+  rg_vr_slow:
     fn: atr
     length: 100
-  sma_d:
+  rg_sma_d:
     fn: sma
     length: 200
     tf: D1
+  rg_mom_d:
+    fn: roc
+    length: 252
+    tf: D1
 filters:
-  vol_calm: vr_fast < 0.9 * vr_slow
-  vol_expanding: vr_fast > 1.1 * vr_slow
-  d1_uptrend: close > sma_d
+  vol_calm: rg_vr_fast < 0.9 * rg_vr_slow
+  vol_expanding: rg_vr_fast > 1.1 * rg_vr_slow
+  d1_uptrend: close > rg_sma_d
+  d1_mom12_with:
+    long: rg_mom_d > 0
+    short: rg_mom_d < 0

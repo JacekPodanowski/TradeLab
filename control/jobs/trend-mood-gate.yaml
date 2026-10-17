@@ -1,0 +1,13 @@
+# Inventor, 2026-10-17 (K-mass-003, the compendium's extreme fear on 2026-10-17). Does the crowd's mood decide whether a
+# gated trend break holds? In extreme fear (CNN index < 25) the vol-control funds have sold and an upside break can be a
+# short-covering spike that fades; in greed (> 55) the breaks may be late. CNN's index starts 2021: read 3Y and 5Y only
+# (before it the condition is unknown and blocks both sides). `-mood_not_extreme_fear` = the breaks taken in extreme fear.
+job: filter
+question: "Do keltner_breakout v9's and supertrend v12's entries in extreme fear or in greed earn differently?"
+strategies: [keltner_breakout@v9, supertrend_ema200_trend@v12]
+periods: [3Y, 5Y]
+indicators:
+  tmg_fg: {fn: sentiment, field: fear_greed}
+filters:
+  mood_not_extreme_fear: "tmg_fg >= 25"
+  mood_greed: "tmg_fg > 55"

@@ -1,0 +1,13 @@
+# Inventor, 2026-10-17 (directions 1, 9 part 3). The gate (K-trends-009) is a sign: 0.1% up on the year counts like 60%.
+# If the edge is the trend books' flow, it should grow with the year's move (their positions scale with the signal's
+# strength); if it is a regime switch, any positive year is the same. `+strong` = a 12-month return of more than 10%
+# (crypto's +10% is small: read the per-track rows), `+very` more than 25%.
+job: filter
+question: "Do keltner_breakout v9's and supertrend v12's trend entries earn more when the year's move is large?"
+strategies: [keltner_breakout@v9, supertrend_ema200_trend@v12]
+periods: [5Y, 10Y]
+indicators:
+  yst_m12: {fn: roc, length: 252, tf: D1}
+filters:
+  mom12_strong: {long: "yst_m12 > 10", short: "yst_m12 < -10"}
+  mom12_very: {long: "yst_m12 > 25", short: "yst_m12 < -25"}

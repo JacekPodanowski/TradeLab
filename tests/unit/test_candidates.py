@@ -74,7 +74,7 @@ def test_the_regime_split_parses_and_skips_a_pruned_version_or_one_already_split
     doc = yaml.safe_load((root / "control" / "jobs" / "auto-regime-good-v1.yaml").read_text(encoding="utf-8"))
     assert doc["job"] == "filter" and set(doc["filters"]) == set(cd.REGIME_FILTERS) and doc["periods"] == ["5Y", "10Y"]
     assert len(jobs.parse(root, root / "control" / "jobs" / "auto-regime-good-v1.yaml").runs) <= cd.MAX_RUNS
-    assert doc["filters"]["d1_mom12_with"] == {"long": "mom_d > 0", "short": "mom_d < 0"}   # the side of the year
+    assert doc["filters"]["d1_mom12_with"] == {"long": "rg_mom_d > 0", "short": "rg_mom_d < 0"}   # the side of the year
     root2 = _repo(tmp_path / "b")
     (root2 / "control" / "portfolio.yaml").write_text("families:\n  good: {enabled: false, prune: [v1]}\n",
                                                       encoding="utf-8")
@@ -83,6 +83,16 @@ def test_the_regime_split_parses_and_skips_a_pruned_version_or_one_already_split
     (root3 / "control" / "jobs" / "mine.yaml").write_text(
         "job: filter\nstrategies: [good@v1]\nfilters: {vol_calm: 'atr < 1'}\n", encoding="utf-8")
     assert "auto-regime-good-v1" not in cd.write_jobs(root3)
+
+
+def test_the_regime_split_parses_for_a_version_with_its_own_mom_d_and_sma_d(tmp_path):
+    root = _repo(tmp_path)                       # keltner_d1_trend v4 has mom_d, golden_master v10 sma_d: was refused
+    src = (ROOT / "strategies" / "keltner_breakout" / "v9.tsf.yaml").read_text(encoding="utf-8")
+    src = src.replace("  atr:\n    fn: atr\n    length: 14\n", "  atr:\n    fn: atr\n    length: 14\n  sma_d:\n    fn: sma\n    length: 200\n    tf: D1\n")
+    assert "sma_d:" in src and "mom_d:" in src
+    (root / "strategies" / "good" / "v1.tsf.yaml").write_text(src, encoding="utf-8")
+    assert "auto-regime-good-v1" in cd.write_jobs(root)
+    assert jobs.parse(root, root / "control" / "jobs" / "auto-regime-good-v1.yaml").runs
 
 
 def test_the_regime_split_takes_the_pinned_or_newest_candidate_of_a_family(tmp_path):

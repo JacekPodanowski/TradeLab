@@ -38,13 +38,15 @@ from ..archive import CELL, PERIODS, ROW, _cell, rule
 log = logging.getLogger("tradelab.candidates")
 STRESS_X = 3                     # the stress multiplies the model's slippage (index_orb's break-even was ~3-4x)
 JOB_PERIODS = ["5Y", "10Y"]
-REGIME_INDICATORS = {"vr_fast": {"fn": "atr", "length": 14}, "vr_slow": {"fn": "atr", "length": 100},
-                     "sma_d": {"fn": "sma", "length": 200, "tf": "D1"},
-                     "mom_d": {"fn": "roc", "length": 252, "tf": "D1"}}
+# the job's own names start rg_ (Inventor, 2026-10-17): a family that already has `sma_d` or `mom_d` (golden_master v10,
+# keltner_d1_trend v4) had its split refused ("already exists in ...")
+REGIME_INDICATORS = {"rg_vr_fast": {"fn": "atr", "length": 14}, "rg_vr_slow": {"fn": "atr", "length": 100},
+                     "rg_sma_d": {"fn": "sma", "length": 200, "tf": "D1"},
+                     "rg_mom_d": {"fn": "roc", "length": 252, "tf": "D1"}}
 # d1_mom12_with (Inventor, 2026-10-17): the trade on the side of the 12-month return; trend-mom12-gate found the
 # trades against it earn ~0 for supertrend, keltner_breakout and the gold breakouts, so every candidate is asked
-REGIME_FILTERS = {"vol_calm": "vr_fast < 0.9 * vr_slow", "vol_expanding": "vr_fast > 1.1 * vr_slow",
-                  "d1_uptrend": "close > sma_d", "d1_mom12_with": {"long": "mom_d > 0", "short": "mom_d < 0"}}
+REGIME_FILTERS = {"vol_calm": "rg_vr_fast < 0.9 * rg_vr_slow", "vol_expanding": "rg_vr_fast > 1.1 * rg_vr_slow",
+                  "d1_uptrend": "close > rg_sma_d", "d1_mom12_with": {"long": "rg_mom_d > 0", "short": "rg_mom_d < 0"}}
 MAX_RUNS = 200                   # jobs.parse refuses a bigger job
 
 

@@ -1,0 +1,30 @@
+# Inventor, 2026-10-17 (direction 9 part 3): the volatility-control funds buy back once the storm passes.
+formation: '1'
+id: vol_control_relever
+name: Index volatility falls back after a spike in a rising year (the vol-control funds re-lever)
+kind: continuation
+source: {type: lead, ref: K-trends-009, summary: 'Invented by the Inventor 2026-10-17. Volatility-targeting and risk-parity
+    funds size their equity exposure on realised volatility: a spike forces them to sell, and they buy back mechanically
+    as realised volatility falls, whatever the news. Not the crash bottom (trend_crash_rebound: inconclusive) and not the
+    last hour (failed.md): the day the fast volatility drops back under the slower one, only while the 12-month return is
+    above 0 (K-trends-009: the side of the year).'}
+description: 'At the trading day''s close (the H4 bar closing 17:00 New York), the 5-day daily ATR has crossed back below
+  the 20-day ATR, the 5-day ATR was over 1.5 times the 60-day ATR at some point in the last ~10 days (60 H4 bars), and the
+  252-day return is above 0. Claim: a long gains 1 daily ATR within 8 days (48 H4 bars).
+
+  '
+market:
+  symbols: [NAS100, US500, GER40, UK100, JP225]
+  timeframes: [H4]
+  context_timeframes: [D1]
+session: {timezone: America/New_York}
+indicators:
+  atr: {fn: atr, length: 14, tf: D1}
+  atr_fast: {fn: atr, length: 5, tf: D1}
+  atr_mid: {fn: atr, length: 20, tf: D1}
+  atr_slow: {fn: atr, length: 60, tf: D1}
+  m12: {fn: roc, length: 252, tf: D1}
+detect:
+  long: 'time_is("17:00") and atr_fast < atr_mid and atr_fast[1] >= atr_mid[1] and highest(atr_fast / atr_slow, 60) > 1.5 and m12 > 0'
+claim: {horizon: 8d, direction: with, move_atr: 1.0}
+status: untested

@@ -1,7 +1,7 @@
 ---
-at: 2026-10-17 02:40 UTC
-lab: not checked (no Lab run needed: no strategy uses the new keys yet)
-by: Developer (Opus 5.5)
+at: 2026-10-17 06:40 UTC
+lab: queue empty before this run; 9 new tests sent
+by: Inventor (Opus 5.5)
 ---
-# The backtester can now test patient limit entries
-**A strategy can now enter with a limit at the signal price instead of a market order** (`order: {type: limit, offset_ticks, wait_bars, then: market | skip}`), and the backtest fills it honestly: only when a later minute trades through the price, at the limit and never better, with the misses counted. This is the second part of the Execution Lab: index_orb loses at the demo's measured 4.5 points of slippage, and **the next part (T-159) can now ask whether a limit entry keeps its edge** on every proven strategy. The Trader refuses such files until it can place these orders itself (T-160). TODO.md had a duplicated block for a day; it is removed and a checker is queued (T-172).
+# keltner_breakout v9 is our strongest trend version yet
+**keltner_breakout v9 (the 12-month gate) beats v6 on every score** (3.13 / 2.68 / 2.98 against 2.43 / 2.11 / 2.20): 10Y +0.12R a trade ±0.06 on 2,205, direction and timing placebos p 0.001, and it holds at 3x slippage (+0.075R on 10Y). The Lab's switch decides v6 → v9 on the demo; the proven count stays **5 of 10** (same family). **Every gated short lost** (keltner v10, keltner_d1 v4, crypto_donchian v4), so this run turns that into a strategy, bear_year_breakdown_reversal (buy the daily breakdown in a falling year). It also sends 8 more tests: a gated nas100_macd_session v2 (the only one of 11 families the gate rescued; the other ten are released to the archive), two formations on the trend funds' flows, and five jobs. The Lab's automatic regime job was refused for three families because of a name clash; that is fixed and the three jobs run again.

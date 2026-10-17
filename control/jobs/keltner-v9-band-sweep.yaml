@@ -1,0 +1,8 @@
+# Inventor, 2026-10-17 (direction 1). v6's 2.5-ATR band beat 2.0 (keltner-v3-band-sweep) partly by skipping weak breaks;
+# v9's 12-month gate now removes the weakest ones (the breaks inside a falling year). With the gate, does the narrower
+# 2.0 band add clean trades (more trades, same R a trade), or is 2.5 still best, or 3.0? Read the score on 5Y and 10Y.
+job: sweep
+question: "With the 12-month gate, is keltner_breakout's best band still 2.5 ATR, or 2.0 or 3.0?"
+strategies: [keltner_breakout@v9]
+periods: [5Y, 10Y]
+params: {kc_mult: [2.0, 2.5, 3.0]}

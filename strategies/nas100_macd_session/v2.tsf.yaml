@@ -1,0 +1,129 @@
+# Inventor, 2026-10-17. One change from its parent; the why is in meta.lineage.evidence.
+tsf: '1.2'
+meta:
+  id: nas100_macd_session
+  version: 2
+  name: NAS100 H1 MACD crossover in the US session, only with the 12-month trend
+  author: inventor
+  created: '2026-10-17'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: NAS100 H1. v1 (the MACD histogram crossing zero, 14:00-20:00 UTC, 2.5 ATR stop, 3 ATR
+    target, 48 bars) and one change: a long only while the daily close is above its level of 252 days ago, a short only
+    while it is below (the 12-month return, K-trends-009).'
+  tags:
+  - trend
+  - macd
+  - session
+  - d1-gate
+  lineage:
+    parent: nas100_macd_session@v1
+    origin: lab
+    changes:
+    - path: filters
+      from: []
+      to: [mom12_up (long), mom12_down (short)]
+    evidence:
+      why: 'The job trend-mom12-rescue-b (results/jobs/trend-mom12-rescue-b.md, 2026-10-17) on v1''s own trades: with the
+        12-month return 5Y +0.093 ±0.087 on 360 (score 1.76), 10Y +0.032 ±0.064 on 648 (score +0.82), against it 5Y +0.067
+        on 337, 10Y -0.035 on 598 (score -0.84): v1''s 10-year loss (-34.5R, score -1.01) sits in the crossings against the
+        year, the rule the rescue set (a + side above 0 on 5Y and 10Y earns a gated version). Mechanism: the same as
+        keltner_breakout v9: an intraday trend signal against the year''s trend fights the trend books that rebalance
+        into it. Proves: the swing score above 0 on 3Y, 5Y and 10Y with ≥ 100 trades each; kills: 10Y at or below 0.'
+  source: tv-nas100-us500-h1-h4-strategy-scripts#1
+market:
+  symbols:
+  - NAS100
+  timeframes:
+  - H1
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - '14:00'
+    - '20:00'
+  flatten:
+    before_weekend: false
+  max_hold: 48h
+params:
+  macd_fast: 12
+  macd_slow: 26
+  macd_signal: 9
+  atr_len: 14
+  sl_atr: 2.5
+  tp_atr: 3.0
+  max_bars: 48
+indicators:
+  macd:
+    fn: macd
+    fast: $macd_fast
+    slow: $macd_slow
+    signal: $macd_signal
+  atr:
+    fn: atr
+    length: $atr_len
+  mom_d:
+    fn: roc
+    length: 252
+    tf: D1
+filters:
+  long:
+  - name: mom12_up
+    when: mom_d > 0
+  short:
+  - name: mom12_down
+    when: mom_d < 0
+open:
+  long:
+    trigger: cross_above(macd.hist, 0)
+    order:
+      type: market
+  short:
+    trigger: cross_below(macd.hist, 0)
+    order:
+      type: market
+  max_per_day: 4
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    atr: $tp_atr
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+      min: 1.5
+      max: 3.5
+      step: 0.5
+    tp_atr:
+      role: target
+      min: 1.5
+      max: 4.0
+      step: 0.5
+    macd_fast:
+      role: entry
+      choices:
+      - 8
+      - 12
+      - 16
+    macd_slow:
+      role: entry
+      choices:
+      - 21
+      - 26
+      - 34
+    max_bars:
+      role: exit
+      min: 24
+      max: 96
+      step: 24
+risk:
+  size: default

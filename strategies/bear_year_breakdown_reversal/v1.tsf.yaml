@@ -1,0 +1,101 @@
+# Inventor, 2026-10-17 (directions 1 and 9 part 3): invented from three of our own versions' short sides.
+tsf: '1.2'
+meta:
+  id: bear_year_breakdown_reversal
+  version: 1
+  name: Buy the daily Keltner breakdown inside a falling year (the squeeze of the late shorts)
+  author: inventor
+  created: '2026-10-17'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: BTCUSD, XAUUSD, NAS100, GER40, US500, XAGUSD, ETHUSD, USDJPY H4 (keltner_d1_trend''s
+    markets). Long when an H4 close falls through the lower daily Keltner band (20, 2 ATR) while the 12-month return is
+    below 0; out on an H4 close back above the daily mid-line, the stop as far below the entry as the mid-line is above
+    it (the short''s geometry turned over), 20 days at most.'
+  tags:
+  - reversal
+  - keltner
+  - d1-gate
+  - invented
+  lineage:
+    parent: null
+    origin: lab
+    changes: []
+    evidence:
+      why: 'Three of our versions added the short side only inside a falling year (K-trends-009''s mirror) and each
+        short side lost: keltner_d1_trend v4 (the same trigger on these 8 markets) 10Y +21.5R on 400 against v3''s +40.1R
+        on 288 (its 112 shorts about -0.17R a trade), crypto_donchian_trend v4 +55.0R on 163 against v2''s +67.8R on 126
+        (37 shorts about -0.35R), keltner_breakout v10 +232.9R on 3,139 against v9''s +268.7R on 2,205 (H1/H4 band, about
+        -0.04R) (results/BACKFILL.md, 2026-10-17). A breakdown in a bear year is where the late shorts and the trend books
+        sell, and bear markets rally hardest (short covering, dip buyers, policy: Daniel & Moskowitz 2016, momentum
+        crashes come from the short side in rebounds). The daily band lost most, so it is taken the other way here, with
+        the losing short''s own distances. Proves: 10Y and 5Y intervals above 0 on ≥ 100 trades (3Y may stay short:
+        few falling years since 2023); kills: 10Y at or below 0, or the flip losing as much as the original.'
+market:
+  symbols:
+  - BTCUSD
+  - XAUUSD
+  - NAS100
+  - GER40
+  - US500
+  - XAGUSD
+  - ETHUSD
+  - USDJPY
+  timeframes:
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 20d
+params:
+  kc_len: 20
+  kc_mult: 2.0
+indicators:
+  kc_d:
+    fn: keltner
+    length: $kc_len
+    mult: $kc_mult
+    tf: D1
+  mom_d:
+    fn: roc
+    length: 252
+    tf: D1
+filters:
+  long:
+  - name: mom12_down
+    when: mom_d < 0
+open:
+  long:
+    trigger: close < kc_d.lower and close[1] >= kc_d.lower
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    price: close - (kc_d.mid - close)
+  exit_when: close > kc_d.mid
+evolution:
+  tune:
+    kc_len:
+      role: entry
+      choices: [20, 50]
+    kc_mult:
+      role: entry
+      min: 1.5
+      max: 3.0
+      step: 0.5
+risk:
+  size: default

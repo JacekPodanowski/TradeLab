@@ -1,0 +1,13 @@
+# Inventor, 2026-10-17 (direction 9 part 3: the gold longs are one bet, results/RISK.md). Gold is priced in dollars: a
+# gold break while the dollar falls (EURUSD up over 3 months) has the reserve managers' and the dollar hedgers' flow
+# behind it; one while the dollar rises fights it (2022: the dollar's year, gold's breakouts lost). The three gold longs
+# (keltner v9's gold tracks, xauusd_h4_donchian v6, golden_master v10) with the 3-month EURUSD return as a filter.
+job: filter
+question: "Do the gold trend longs earn more while the dollar is falling over 3 months?"
+strategies: [keltner_breakout@v9, xauusd_h4_donchian@v6, golden_master@v10]
+symbols: [XAUUSD]
+periods: [5Y, 10Y]
+indicators:
+  gdg_eur3: {fn: roc, length: 63, tf: D1, symbol: EURUSD}
+filters:
+  dollar_falling: "gdg_eur3 > 0"
