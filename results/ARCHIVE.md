@@ -3,10 +3,7 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- strategy **eia_ng_storage_short**: 3Y -0.26R/tr ±0.09 on 154: loses now, the interval is below 0
-- strategy **xngusd_intraday_dual_tod**: 3Y -0.17R/tr ±0.02 on 688: loses now, the interval is below 0
-- strategy **xtiusd_intraday_momentum**: 3Y -0.09R/tr ±0.07 on 773: loses now, the interval is below 0
-- strategy **xtiusd_pre_eia_drift**: 3Y -0.12R/tr ±0.07 on 154: loses now, the interval is below 0
+- nothing
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-17 · **xtiusd_pre_eia_drift** · 3Y -0.12R/tr ±0.07 on 154: loses now, the interval is below 0

@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** idle
+**Agent:** running `explore-20261017-0203` since 2026-10-17T02:04:37Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -14,11 +14,11 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `crypto-btc-eth-h4-d1-published-trend-rules-b` | failed (2 tries): give it a new id to run it again |
 | `why-intraday-index-edges-vanish-after-costs-b` | failed (2 tries): give it a new id to run it again |
 | `levels-close-confirmed-break-and-flip-evidence` | result in research/inbox/free/levels-close-confirmed-break-and-flip-evidence.md (2026-10-15) · 21 searches of about 10 |
-| `explore-20261016-2018` | failed (2 tries): give it a new id to run it again |
 | `explore-20261016-2314` | result in research/inbox/free/explore-20261016-2314.md (2026-10-17) · 0 searches of about 15 |
 | `explore-20261017-0111` | result in research/inbox/free/explore-20261017-0111.md (2026-10-17) · 30 searches of about 15 |
 | `explore-20261017-0128` | result in research/inbox/free/explore-20261017-0128.md (2026-10-17) · 46 searches of about 15 |
 | `explore-20261017-0139` | result in research/inbox/free/explore-20261017-0139.md (2026-10-17) · 43 searches of about 15 |
+| `explore-20261017-0203` | running |
 
 ## Imports
 
