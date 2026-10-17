@@ -13,7 +13,7 @@ Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only 
 - formation verdicts: 2 new or moved → results/formations/INDEX.md:
   - vol_control_relever_wide: needs_more_data (inconclusive: excess +0.08 R, q 0.767; as a trade +0.08R after costs on 147)
   - vol_control_relever: needs_more_data (55 events < 100)
-- job answers: 16 new → results/jobs/<name>.md: auto-placebo-h_ichimoku_tk_cloud-v1, auto-placebo-keltner_breakout-v10, auto-placebo-keltner_breakout-v9 …
+- job answers: 17 new → results/jobs/<name>.md: auto-placebo-h_ichimoku_tk_cloud-v1, auto-placebo-keltner_breakout-v10, auto-placebo-keltner_breakout-v9 …
 - evolver: 1 search(es) → results/EVOLVER.md: 1 kept, 0 refused, 0 error(s)
   - keltner_breakout: nothing (no evolution: no step better on train, at full and half steps)
 - drafts from the free agents → research/intake.jsonl: 11 archived, 12 imported
@@ -37,7 +37,7 @@ Decisions left for the Manager:
 - formation verdicts: 2 new or moved → results/formations/INDEX.md:
   - vol_control_relever_wide: needs_more_data (inconclusive: excess +0.08 R, q 0.767; as a trade +0.08R after costs on 147)
   - vol_control_relever: needs_more_data (55 events < 100)
-- job answers: 3 new → results/jobs/<name>.md: auto-regime-envelope_reversion_index-v1, auto-regime-golden_master-v10, auto-regime-keltner_d1_trend-v4
+- job answers: 4 new → results/jobs/<name>.md: auto-regime-envelope_reversion_index-v1, auto-regime-golden_master-v10, auto-regime-keltner_d1_trend-v4 …
 - archived: 2 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-17 · **trend_consensus_flip** · rejected; 767 events; excess +0.01 R; as a trade -0.02R after costs on 863
   - 2026-10-17 · **vol_control_relever** · superseded by vol_control_relever_wide (the same claim on more data: needs_more_data); 55
