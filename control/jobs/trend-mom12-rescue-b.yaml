@@ -1,0 +1,11 @@
+# Inventor, 2026-10-17 (direction 1 and direction 9 part 3). The second half of trend-mom12-rescue-a: the single-market
+# trend families that work now but lost over 10 years. Rescued only if the + side earns above 0 on 5Y and 10Y with
+# ≥ 100 trades and the - side clearly less (then a version with the gate), else the archive takes them.
+job: filter
+question: "Are the 10-year losses of eight single-market trend families the trades against the 12-month return?"
+strategies: [lw_vol_breakout_f@v1, gaussian_macd_rsi@v1, ger40_ma_stack_rsi_engulf_long@v1, nas100_macd_session@v1, xauusd_h1_trend_follow_or@v1, gold_day_session_trend@v1, turtle_fixed_bracket@v2, xauusd_vwap_ema_regime@v1]
+periods: [5Y, 10Y]
+indicators:
+  mom_d: {fn: roc, length: 252, tf: D1}
+filters:
+  d1_mom12_with: {long: "mom_d > 0", short: "mom_d < 0"}

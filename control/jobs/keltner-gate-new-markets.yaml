@@ -1,0 +1,14 @@
+# Inventor, 2026-10-17 (direction 1). keltner_breakout's new markets lost (2026-10-13), but its losses on its own
+# markets were the breaks against the year (trend-mom12-gate: -0.031 a trade removed, 10Y). Did the new markets lose
+# for the same reason? v6 on eight markets it has never traded, with and without the 12-month gate. A new family only
+# if the + side shows a 90% interval above 0 on ≥ 100 trades on 5Y and 10Y (INVENTOR.md: a job before a family).
+job: filter
+question: "Do keltner_breakout v6's breaks with the 12-month trend earn on US500, silver, ether, JP225, UK100 and the yen pairs?"
+strategies: [keltner_breakout@v6]
+symbols: [US500, XAGUSD, ETHUSD, JP225, UK100, USDJPY, EURJPY, GBPJPY]
+timeframes: [H1, H4]
+periods: [5Y, 10Y]
+indicators:
+  mom_d: {fn: roc, length: 252, tf: D1}
+filters:
+  d1_mom12_with: {long: "mom_d > 0", short: "mom_d < 0"}

@@ -1,0 +1,13 @@
+# Inventor, 2026-10-17 (direction 1 and direction 9 part 3). The 12-month gate cut the losing trades of every trend
+# rule asked so far (keltner_breakout v6: -0.031 removed, 10Y; supertrend v9 +0.013; gold's H4 breakouts -0.13).
+# These trend families work now but lost over 10 years (archive suggest: with the Inventor): is their 10Y loss the
+# trades against the year? A family is rescued only if its + side earns above 0 on 5Y and 10Y with ≥ 100 trades and
+# its - side clearly less; then a version with the gate, else the archive takes it.
+job: filter
+question: "Are the 10-year losses of ichimoku_tk_cloud, rsi_trend_pullback and index_trend_hold the trades against the 12-month return?"
+strategies: [ichimoku_tk_cloud@v2, rsi_trend_pullback@v2, index_trend_hold@v1]
+periods: [5Y, 10Y]
+indicators:
+  mom_d: {fn: roc, length: 252, tf: D1}
+filters:
+  d1_mom12_with: {long: "mom_d > 0", short: "mom_d < 0"}

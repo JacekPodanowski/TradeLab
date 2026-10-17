@@ -1,0 +1,114 @@
+# Inventor, 2026-10-17. One change from its parent; the why is in meta.lineage.evidence.
+tsf: '1.2'
+meta:
+  id: keltner_d1_trend
+  version: 4
+  name: The daily Keltner breakout, both sides, each only with the 12-month trend
+  author: inventor
+  created: '2026-10-17'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: BTCUSD, XAUUSD, NAS100, GER40, US500, XAGUSD, ETHUSD, USDJPY H4 with D1 context. v3
+    (buy the first H4 close above the daily Keltner band, 20 days and 2 ATR, while the 12-month return is above 0; stop
+    and exit the daily mid-line; up to 60 days) and one change: its mirror short, the first H4 close below the lower
+    daily band while the 12-month return is below 0, out on a close above the mid-line.'
+  tags:
+  - trend
+  - breakout
+  - slow
+  - d1-gate
+  - two-sided
+  - invented
+  lineage:
+    parent: keltner_d1_trend@v3
+    origin: lab
+    changes:
+    - path: open.short
+      from: null
+      to: 'close < kc_d.lower and close[1] >= kc_d.lower, filtered by mom12_down (mom_d < 0): the mirror of the long'
+    evidence:
+      why: 'v1''s trigger beats its timing placebo (p 0.002 / 0.003, results/jobs/timing-level-stops.md), but the long
+        side alone sits out every falling year, and those are the years the indices and gold lost (Inventions 17). The
+        job trend-mom12-gate showed our trend rules earn on the side of the 12-month return and ~0 or less against it
+        (keltner_breakout v6: +0.122 with, -0.031 against, 10Y). Mechanism: the daily trend books (CTAs, the 12-month
+        time-series momentum of Moskowitz, Ooi & Pedersen 2012) are two-sided: in a falling year they sell the daily
+        band break as they buy it in a rising one. Not v7 of keltner_breakout (an ungated hourly short that lost): this
+        short only fires inside a falling year, on daily bands. Proves: swing score above v3 on 3Y and 5Y and a 10Y paired
+        gain, more trades (v3 has 115 on 3Y); kills: a lower score or shorts below 0 over 10Y.'
+market:
+  symbols:
+  - BTCUSD
+  - XAUUSD
+  - NAS100
+  - GER40
+  - US500
+  - XAGUSD
+  - ETHUSD
+  - USDJPY
+  timeframes:
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 60d
+params:
+  kc_len: 20
+  kc_mult: 2.0
+indicators:
+  kc_d:
+    fn: keltner
+    length: $kc_len
+    mult: $kc_mult
+    tf: D1
+  mom_d:
+    fn: roc
+    length: 252
+    tf: D1
+filters:
+  long:
+  - name: mom12_up
+    when: mom_d > 0
+  short:
+  - name: mom12_down
+    when: mom_d < 0
+open:
+  long:
+    trigger: close > kc_d.upper and close[1] <= kc_d.upper
+    order:
+      type: market
+  short:
+    trigger: close < kc_d.lower and close[1] >= kc_d.lower
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    price: kc_d.mid
+  exit_when:
+    long: close < kc_d.mid
+    short: close > kc_d.mid
+evolution:
+  tune:
+    kc_len:
+      role: entry
+      choices: [20, 50]
+    kc_mult:
+      role: entry
+      min: 1.5
+      max: 3.0
+      step: 0.5
+risk:
+  size: default

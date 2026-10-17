@@ -86,7 +86,8 @@ on) is a candidate for a good strategy. Within 10 minutes the research worker wr
 (5Y and 10Y at 3 times the model's slippage on its symbols), unless a job of that kind already names it; the Lab
 publishes them with their answers. Per family its pinned (else newest) candidate also gets `auto-regime-<family>-v<N>.yaml`
 (Inventor, 2026-10-15): a filter job splitting its trades by the regime at entry (calm or expanding volatility, ATR 14
-against ATR 100; the daily close above its SMA 200), 5Y and 10Y (10Y alone when too big), unless a filter job with
+against ATR 100; the daily close above its SMA 200; since 2026-10-17 also `d1_mom12_with`, the side of the 12-month
+return, K-trends-009), 5Y and 10Y (10Y alone when too big), unless a filter job with
 `vol_calm` already names it: where a version earns, by regime, is the next version's filter. `tradelab research candidates [--write]` lists them (and writes what's missing).
 Once both jobs have answered, `switch_better` applies "a better version replaces the older one" (CLAUDE.md task F) and drafts the worked.md entry. The rule (since T-120, owner 2026-10-12: the swing score, `decide.switch_better` via `candidates.better_score`, from the cells' daily R): a higher score on 3Y and 5Y, on 10Y a paired gain at equal swing ≥ 1.3 standard errors, in each of the three ≥ 100 trades, a total above 0 and R a trade after costs ≥ its cost; `objective: total` in control/evolution.yaml brings back the old one (`candidates.better`: total R higher in all three, R a trade not lower on 10Y); `--switch` runs it by hand. The Lab also archives what the rule lists (`tradelab archive auto`, results/ARCHIVE.md).
 

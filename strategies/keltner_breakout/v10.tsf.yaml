@@ -1,0 +1,129 @@
+# Inventor, 2026-10-17. One change from its parent; the why is in meta.lineage.evidence.
+tsf: '1.2'
+meta:
+  id: keltner_breakout
+  version: 10
+  name: Keltner Channel Breakout, both sides, each only with the 12-month trend
+  author: inventor
+  created: '2026-10-17'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: BTCUSD, XAUUSD, NAS100, XTIUSD, GER40 H1 and H4. v9 (long on a close above the
+    2.5-ATR band while the 12-month return is above 0) and one change: its mirror short, a close below the lower band
+    while the 12-month return is below 0, out on a close above the mid-line.'
+  tags:
+  - trend
+  - breakout
+  - volatility
+  - d1-gate
+  - invented
+  lineage:
+    parent: keltner_breakout@v9
+    origin: lab
+    changes:
+    - path: open.short
+      from: null
+      to: 'cross_below(close, kc.lower), filtered by mom12_down (mom_d < 0): the mirror of the long, out on cross_above(close, kc.mid)'
+    evidence:
+      why: 'v7 (v4''s mirror short, ungated) lost: 10Y +0.015 on 6,812 against v4''s +0.05, because it shorted the
+        breaks of every rising year (gold 2019-26, NAS100, BTC). This short only fires inside a falling year, the side
+        the 12-month gate (job trend-mom12-gate) showed carries the trend: on v6 the breaks with the year earn +0.122
+        (10Y), against it -0.031. Mechanism: the 12-month trend books (CTAs, risk parity de-leveraging) sell the breaks
+        below the band in a falling year as they buy the breaks above it in a rising one; v6 lost -36R in gold''s
+        2020-22 fall and -22R in 2022, the years this side would trade. Proves: swing score above v9 on 3Y and 5Y with
+        a 10Y paired gain (the added shorts cleaner than noise); kills: a lower score, or shorts below 0 on 10Y.'
+  source: explore-20261012-1233#1
+market:
+  symbols:
+  - BTCUSD
+  - XAUUSD
+  - NAS100
+  - XTIUSD
+  - GER40
+  timeframes:
+  - H1
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: true
+  max_hold: 168h
+params:
+  kc_len: 20
+  kc_mult: 2.5
+  sl_atr: 1.5
+  be_at_r: 1.5
+indicators:
+  kc:
+    fn: keltner
+    length: $kc_len
+    mult: $kc_mult
+  atr:
+    fn: atr
+    length: 14
+  mom_d:
+    fn: roc
+    length: 252
+    tf: D1
+filters:
+  long:
+  - name: mom12_up
+    when: mom_d > 0
+  short:
+  - name: mom12_down
+    when: mom_d < 0
+open:
+  long:
+    trigger: cross_above(close, kc.upper)
+    order:
+      type: market
+  short:
+    trigger: cross_below(close, kc.lower)
+    order:
+      type: market
+  max_per_day: 2
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit_when:
+    long: cross_below(close, kc.mid)
+    short: cross_above(close, kc.mid)
+  break_even:
+    at_r: $be_at_r
+evolution:
+  tune:
+    kc_len:
+      role: entry
+      choices:
+      - 10
+      - 20
+      - 50
+    kc_mult:
+      role: entry
+      min: 1.5
+      max: 3.0
+      step: 0.5
+    sl_atr:
+      role: stop
+      min: 1.5
+      max: 4.0
+      step: 0.5
+    be_at_r:
+      role: exit
+      min: 1.0
+      max: 2.5
+      step: 0.5
+risk:
+  size: default

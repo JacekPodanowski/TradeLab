@@ -6,44 +6,44 @@ families:
   index_orb:         {enabled: true, pin: [v2], prune: [v1, v3]}   # v2 replaces v1 (the Lab, by the rule, 2026-10-09); v3 (stop buffer) pruned: 5Y +123.0R vs +132.2R, 10Y +238.1R vs +259.9R (owner, 2026-10-11: the biggest total R trades)
   supertrend_ema200_trend: {enabled: true, pin: [v9], prune: [v1, v2, v3, v4, v5, v6, v7]}    # on the demo (owner, 2026-10-06); v2 replaces v1 (owner, 2026-10-07: a better version is used instead): the H4 trend must agree, 10Y +0.09R/tr ±0.06 on 1,312 (v1 +0.04 ±0.05), above 0 from 3Y on, beats its placebo (p 0.011/0.001), 3x slippage 10Y +0.054; v4 replaces v3, v2 (the Lab, by the rule, 2026-10-09); v5, v6 pruned: below v4 (10Y +148.9R, +187.0R vs +223.3R; v6 5Y +95.3R vs +105.2R), the switch of v6 over v5 undone: it never beat v4 (owner, 2026-10-11: the biggest total R trades); v7 replaces v4 (the Lab, by the score rule, 2026-10-12); on the demo (Manager, 2026-10-14: v9 replaces v7, swing score 3Y/5Y/10Y 3.07/3.00/3.15 vs 2.57/2.13/2.87; 10Y +0.11R/tr ±0.05 on 2135; placebo p 0.001/0.001, timing p 0.001, 3x stress 5Y +128R, 10Y +171R)
   w52wh_long: {enabled: false}   # harvested explore-20261007-1857#5 2026-10-09
-  ichimoku_tk_cloud: {enabled: false}   # harvested explore-20261007-1924#1 2026-10-09
+  ichimoku_tk_cloud: {enabled: false}   # harvested explore-20261007-1924#1 2026-10-09 # iterating: job trend-mom12-rescue-a, are its 10Y losses the trades against the year? (Inventor, 2026-10-17)
   xauusd_h4_donchian: {enabled: false, prune: [v2, v3, v4]}   # v2 (D1 trend), v3 (trend exit) below v1 on 3Y, 5Y, 10Y; v4 (break-even at 1R) the same trades as v1 to the cent (owner, 2026-10-11); harvested slow-fx-carry-trend-gold-swing-rules#1 2026-10-09
   xagusd_h1_ema_cross: {enabled: false}   # harvested slow-fx-carry-trend-gold-swing-rules#2 2026-10-09; v2 = relative ATR floor + expansion gate (v1 had 16 trades)
   xauusd_h4_breakout_ema: {enabled: false}   # harvested tv-xauusd-h4-trend-scripts#1 2026-10-09
-  rsi_trend_pullback: {enabled: false}   # harvested explore-20261009-1928#1 2026-10-09
+  rsi_trend_pullback: {enabled: false}   # harvested explore-20261009-1928#1 2026-10-09 # iterating: job trend-mom12-rescue-a, are its 10Y losses the trades against the year? (Inventor, 2026-10-17)
   golden_master: {enabled: false, prune: [v2, v3]}   # v2 (H4 EMA 200) 3Y +36.4R vs v1 +43.0R (5Y, 10Y higher: not better by the rule), v3 (07-20 UTC) below on all (owner, 2026-10-11); harvested tv-xagusd-xauusd-h1-strategy-scripts#1 2026-10-10
   crypto_donchian_trend: {enabled: false}   # harvested bitcoin-ethereum-h1-h4-published-rules#2 2026-10-10
-  nas100_macd_session: {enabled: false}   # harvested tv-nas100-us500-h1-h4-strategy-scripts#1 2026-10-11
+  nas100_macd_session: {enabled: false}   # harvested tv-nas100-us500-h1-h4-strategy-scripts#1 2026-10-11 # iterating: job trend-mom12-rescue-b, are its 10Y losses the trades against the year? (Inventor, 2026-10-17)
   bb_rsi_mean_reversion_h4: {enabled: false}   # harvested tv-eurusd-gbpusd-h4-d1-strategy-scripts#1 2026-10-11
   gold_pullback_window: {enabled: false}   # harvested explore-20261011-2245#1 2026-10-11
   xrp_d1_bb_breakout: {enabled: false}   # harvested crypto-eth-sol-xrp-h4-d1-published-rules#1 2026-10-11
   xrp_d1_adx_directional: {enabled: false}   # harvested crypto-eth-sol-xrp-h4-d1-published-rules#2 2026-10-11
   ger40_h1_dual_ma_long_trend: {enabled: true, pin: [v6], prune: [v1, v2, v3, v4, v5]}   # harvested ger40-xagusd-h1-h4-published-rules#2 2026-10-11; on the demo (Manager, 2026-10-14: proven; v6 has the best swing score on 3Y/5Y/10Y 3.57/3.03/3.01 vs v1 3.28/2.59/2.76; 10Y +0.13R/tr [+0.06,+0.19] on 950; placebo and 3x stress (5Y +74.5R, 10Y +85.9R) passed; one version alone, Trader flat) # Manager 2026-10-16: v7 not pinned: 10Y score 2.84 below v6 3.01, 3Y same trades
   chandelier_exit_trend: {enabled: false}   # harvested trend-exit-and-stop-research-for-breakouts#1 2026-10-11
-  turtle_fixed_bracket: {enabled: false}   # harvested trend-exit-and-stop-research-for-breakouts#2 2026-10-11
+  turtle_fixed_bracket: {enabled: false}   # harvested trend-exit-and-stop-research-for-breakouts#2 2026-10-11 # iterating: job trend-mom12-rescue-b, are its 10Y losses the trades against the year? (Inventor, 2026-10-17)
   volatility_regime_momentum: {enabled: false}   # harvested gold-regime-filters-d1-published#1 2026-10-11
   xauusd_d1_regime_pullback: {enabled: false}   # harvested gold-regime-filters-d1-published#2 2026-10-11
   disc_nas100_h1_252699_up06_f: {enabled: false}   # from formation disc_nas100_h1_252699_up06 2026-10-12
   xauusd_friday_long: {enabled: false}   # harvested explore-20261012-0204#2 2026-10-12
   xtiusd_monday_short: {enabled: false}   # harvested explore-20261012-0204#3 2026-10-12
-  index_trend_hold: {enabled: false}   # harvested explore-20261012-0242#1 2026-10-12
-  gold_day_session_trend: {enabled: false}   # harvested explore-20261012-0242#2 2026-10-12
+  index_trend_hold: {enabled: false}   # harvested explore-20261012-0242#1 2026-10-12 # iterating: job trend-mom12-rescue-a, are its 10Y losses the trades against the year? (Inventor, 2026-10-17)
+  gold_day_session_trend: {enabled: false}   # harvested explore-20261012-0242#2 2026-10-12 # iterating: job trend-mom12-rescue-b, are its 10Y losses the trades against the year? (Inventor, 2026-10-17)
   ger40_four_ema_long: {enabled: false}   # harvested ger40-dax-intraday-long-trend-variants#1 2026-10-12
   ger40_late_lunch_long: {enabled: false}   # harvested ger40-dax-intraday-long-trend-variants#2 2026-10-12
-  ger40_ma_stack_rsi_engulf_long: {enabled: false}   # harvested ger40-dax-intraday-long-trend-variants#4 2026-10-12
+  ger40_ma_stack_rsi_engulf_long: {enabled: false}   # harvested ger40-dax-intraday-long-trend-variants#4 2026-10-12 # iterating: job trend-mom12-rescue-b, are its 10Y losses the trades against the year? (Inventor, 2026-10-17)
   ichimoku_silver_h1: {enabled: false}   # harvested xagusd-silver-h4-d1-trend-rules#1 2026-10-12
   apex_180d_breakout: {enabled: false}   # harvested sol-eth-h4-d1-rules-with-fees#1 2026-10-12
   h_turnaround_tuesday: {enabled: false}   # harvested explore-20261012-1215#1 2026-10-12
   keltner_breakout: {enabled: true, pin: [v6], prune: [v1, v2, v3, v4, v5, v7, v8]}   # harvested explore-20261012-1233#1 2026-10-12; on the demo (Manager, 2026-10-16: v6 swing score 3Y/5Y/10Y 2.43/2.11/2.20 vs v3 2.14/1.82/1.72; 10Y +0.073R/tr [+0.019,+0.127] on 3454, 5Y +0.095, 3Y +0.141; placebo p 0.001/0.001, timing p 0.001, 3x stress 5Y +106R, 10Y +57R; v8 = v6 to the cent, pruned)
-  lw_vol_breakout_f: {enabled: false}   # from formation lw_vol_breakout 2026-10-12
+  lw_vol_breakout_f: {enabled: false}   # from formation lw_vol_breakout 2026-10-12 # iterating: job trend-mom12-rescue-b, are its 10Y losses the trades against the year? (Inventor, 2026-10-17)
   ichimoku_gold_breakout: {enabled: false}   # harvested ichimoku-and-cloud-rules-gold-indices-with-costs#2 2026-10-13
   ichimoku_dax_kumo: {enabled: false}   # harvested ichimoku-and-cloud-rules-gold-indices-with-costs#3 2026-10-13
   ichimoku_chikou_kijun_di: {enabled: false}   # harvested ichimoku-and-cloud-rules-gold-indices-with-costs#4 2026-10-13
   rsi2_index_cfd_dip: {enabled: false}   # harvested index-daily-dip-buy-rules-after-costs#1 2026-10-13
   three_down_close_50sma: {enabled: false}   # harvested index-daily-dip-buy-rules-after-costs#2 2026-10-13
   vwap_trend_pullback: {enabled: false}   # harvested explore-20261013-0138#1 2026-10-13
-  gaussian_macd_rsi: {enabled: false}   # harvested explore-20261013-0200#1 2026-10-13
-  xauusd_vwap_ema_regime: {enabled: false}   # harvested explore-20261013-0258#1 2026-10-13
+  gaussian_macd_rsi: {enabled: false}   # harvested explore-20261013-0200#1 2026-10-13 # iterating: job trend-mom12-rescue-b, are its 10Y losses the trades against the year? (Inventor, 2026-10-17)
+  xauusd_vwap_ema_regime: {enabled: false}   # harvested explore-20261013-0258#1 2026-10-13 # iterating: job trend-mom12-rescue-b, are its 10Y losses the trades against the year? (Inventor, 2026-10-17)
   gold_friday_calendar_long: {enabled: false}   # harvested gold-session-and-calendar-rules-after-costs#1 2026-10-13
   gold_turn_of_month: {enabled: false}   # harvested gold-session-and-calendar-rules-after-costs#2 2026-10-13
   gold_friday_reversal: {enabled: false}   # harvested gold-session-and-calendar-rules-after-costs#3 2026-10-13
@@ -67,7 +67,7 @@ families:
   vortex_approx_15m: {enabled: false}   # harvested explore-20261015-0106#1 2026-10-15
   liquidity_sweep_mtf_xauusd: {enabled: false}   # harvested explore-20261015-0201#1 2026-10-15
   index_event_day_ftse_uk100: {enabled: false}   # harvested explore-20261015-0230#1 2026-10-15
-  xauusd_h1_trend_follow_or: {enabled: false}   # harvested explore-20261015-0314#2 2026-10-15
+  xauusd_h1_trend_follow_or: {enabled: false}   # harvested explore-20261015-0314#2 2026-10-15 # iterating: job trend-mom12-rescue-b, are its 10Y losses the trades against the year? (Inventor, 2026-10-17)
   golden_cross_h1_gold: {enabled: false}   # harvested explore-20261015-0325#2 2026-10-15
   usdjpy_spx_selloff_rebound: {enabled: false}   # harvested explore-20261015-0344#1 2026-10-15
   tsmom_sign_12m_monthly: {enabled: false}   # harvested slow-trend-monthly-rebalance-after-costs#2 2026-10-15

@@ -28,6 +28,14 @@ comes in only with its test (knowledge/README.md).
 **Result (formation nas100_down_week_long, 2026-10-06):** rejected (archived): no edge: excess -0.07 R, 90% CI top +0.02 < 0.1; as a trade -0.09R after costs on 183 → results/formations/nas100_down_week_long.md
 **Use:** why our reversal family (rsi2_reversion, vwap_reversion, pdh_pdl_sweep) and trend family (donchian_trend, supertrend_adx, ema_pullback) must be judged on their own horizons. No change to any file.
 
+### K-trends-009 · Our trend rules earn only on the side of the 12-month return
+**Rule:** A trend entry (a breakout, a Supertrend flip) taken against the sign of the market's 12-month return earns about 0 or less after costs; the edge of our trend rules sits in the entries with it.
+**Applies to:** keltner_breakout (H1/H4), supertrend_ema200_trend (BTCUSD, XAUUSD), the gold H4 breakouts; not index_orb (an intraday breakout, whose trades against the year earn more).
+**Source:** our own job trend-mom12-gate (2026-10-16): keltner_breakout v6 +0.122 with the year on 2,205, -0.031 against on 884 (10Y); supertrend v9 +0.182 with, +0.013 against (supertrend-d1-gate); K-trends-001 (Moskowitz, Ooi & Pedersen 2012) for the mechanism.
+**Evidence:** our backfills (one job per family, every row in the ledger); not yet a version backfill.
+**Tested by:** job trend-mom-gate-length (is it robust to 3 and 6 months?), job trend-mom12-rescue-a, job trend-mom12-rescue-b, strategy keltner_breakout (v9, v10), strategy keltner_d1_trend (v3, v4), strategy crypto_donchian_trend (v4)
+**Use:** the gate `mom_d = roc(252) on D1`, long only above 0, short only below; asked of every candidate by its auto-regime job (`d1_mom12_with`).
+
 ## Indices (NAS100)
 
 ## Gold (XAUUSD)

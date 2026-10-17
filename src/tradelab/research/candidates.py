@@ -6,7 +6,7 @@ strategy, so it gets its two tests at once, without waiting for an agent:
                                       symbol it trades (tools audit A-25: real fills were worse than modelled)
     auto-regime-<family>-v<N>.yaml    job: filter, 5Y and 10Y (10Y alone when that is too many runs): its trades
                                       split by the regime at entry (REGIME_FILTERS: calm or expanding volatility, the
-                                      daily trend); per family its pinned or newest candidate (Inventor, 2026-10-15: vol-regime-winners
+                                      daily trend, the side of the 12-month return); per family its pinned or newest candidate (Inventor, 2026-10-15: vol-regime-winners
                                       found supertrend's calm flips earn 3x the rest, a split nobody had asked for)
 
 A candidate (results/BACKFILL.md, its first table): all four periods 1Y / 3Y / 5Y / 10Y finished with a total R
@@ -39,9 +39,12 @@ log = logging.getLogger("tradelab.candidates")
 STRESS_X = 3                     # the stress multiplies the model's slippage (index_orb's break-even was ~3-4x)
 JOB_PERIODS = ["5Y", "10Y"]
 REGIME_INDICATORS = {"vr_fast": {"fn": "atr", "length": 14}, "vr_slow": {"fn": "atr", "length": 100},
-                     "sma_d": {"fn": "sma", "length": 200, "tf": "D1"}}
+                     "sma_d": {"fn": "sma", "length": 200, "tf": "D1"},
+                     "mom_d": {"fn": "roc", "length": 252, "tf": "D1"}}
+# d1_mom12_with (Inventor, 2026-10-17): the trade on the side of the 12-month return; trend-mom12-gate found the
+# trades against it earn ~0 for supertrend, keltner_breakout and the gold breakouts, so every candidate is asked
 REGIME_FILTERS = {"vol_calm": "vr_fast < 0.9 * vr_slow", "vol_expanding": "vr_fast > 1.1 * vr_slow",
-                  "d1_uptrend": "close > sma_d"}
+                  "d1_uptrend": "close > sma_d", "d1_mom12_with": {"long": "mom_d > 0", "short": "mom_d < 0"}}
 MAX_RUNS = 200                   # jobs.parse refuses a bigger job
 
 
@@ -122,7 +125,7 @@ def _regime_job(name: str, sdoc: dict, syms: list[str]) -> dict | None:
     for periods in (JOB_PERIODS, JOB_PERIODS[-1:]):
         if 0 < tracks * len(periods) * (1 + 2 * len(REGIME_FILTERS)) <= MAX_RUNS:
             return {"job": "filter", "question": f"Does {name} earn more in a calm or an expanding volatility regime, "
-                                                 f"or with the daily trend up?",
+                                                 f"with the daily trend up, or with the 12-month return?",
                     "strategies": [name], "periods": list(periods), "indicators": REGIME_INDICATORS,
                     "filters": REGIME_FILTERS}
     return None

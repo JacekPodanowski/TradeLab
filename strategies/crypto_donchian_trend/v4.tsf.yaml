@@ -1,0 +1,109 @@
+# Inventor, 2026-10-17. One change from its parent; the why is in meta.lineage.evidence.
+tsf: '1.2'
+meta:
+  id: crypto_donchian_trend
+  version: 4
+  name: Crypto D1 Donchian breakout, both sides, the short only in a falling year
+  author: inventor
+  created: '2026-10-17'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: BTCUSD, ETHUSD H4. v2 (long on a close above the 20-day Donchian high, out below
+    the channel middle, a 4 ATR stop, 30 days at most) and one change: its mirror short (a close below the 20-day low,
+    out above the middle), only while the 12-month return is below 0 (365 daily bars: crypto trades every day).'
+  tags:
+  - trend
+  - breakout
+  - donchian
+  - two-sided
+  - d1-gate
+  - invented
+  lineage:
+    parent: crypto_donchian_trend@v2
+    origin: lab
+    changes:
+    - path: open.short
+      from: null
+      to: 'cross_below(close, dc.lower[1]), filtered by mom12_down (mom_d < 0): the mirror of the long, out on cross_above(close, dc.mid[1])'
+    evidence:
+      why: 'v2 earns +0.54R a trade over 10Y on 126 but can never reach 100 trades on 3Y or 5Y (50 / 75): two coins, long
+        only, sit out every bear market (2018, 2022), where crypto falls as hard as it rises. Its longs earn on both sides
+        of the 12-month return (job trend-mom12-gate: +0.53 with on 84, +0.20 against on 40), so the long stays ungated;
+        the short is gated because a short against a rising year is v7''s mistake on keltner_breakout (the mirror short
+        that lost). Mechanism: crypto''s trend followers and its leveraged longs are forced out together when a falling
+        year breaks the 20-day low (liquidation cascades), as they pile in on the 20-day high. Proves: swing score above
+        v2 on 5Y and 10Y with ≥ 100 trades on 5Y; kills: shorts below 0 over 10Y or a lower score.'
+market:
+  symbols:
+  - BTCUSD
+  - ETHUSD
+  timeframes:
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  - sat
+  - sun
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 720h
+params:
+  channel: 20
+  sl_atr: 4.0
+indicators:
+  dc:
+    fn: donchian
+    length: $channel
+    tf: D1
+  atr:
+    fn: atr
+    length: 14
+  mom_d:
+    fn: roc
+    length: 365
+    tf: D1
+filters:
+  short:
+  - name: mom12_down
+    when: mom_d < 0
+open:
+  long:
+    trigger: cross_above(close, dc.upper[1])
+    order:
+      type: market
+  short:
+    trigger: cross_below(close, dc.lower[1])
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit_when:
+    long: cross_below(close, dc.mid[1])
+    short: cross_above(close, dc.mid[1])
+evolution:
+  tune:
+    channel:
+      role: entry
+      choices:
+      - 5
+      - 10
+      - 20
+      - 30
+      - 60
+    sl_atr:
+      role: stop
+risk:
+  size: default

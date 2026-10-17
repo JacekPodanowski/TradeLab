@@ -1,0 +1,16 @@
+# Inventor, 2026-10-17 (direction 1). Is the 12-month gate a law or a lucky length? The gate removed the weak trades of
+# keltner_breakout v6 and supertrend v9 at 252 days; if the 3- and 6-month returns cut the same kind of trades, the law
+# is "trade with the trend of the year", robust to its length; if only 252 works, it is one lucky number of three
+# (every row counts in the ledger). Read the - rows: a gate helps only when its removed trades earn ~0 or less.
+job: filter
+question: "Do the 3-, 6- and 12-month returns cut the same weak trades from keltner_breakout v6 and supertrend v9?"
+strategies: [keltner_breakout@v6, supertrend_ema200_trend@v9]
+periods: [5Y, 10Y]
+indicators:
+  mom3_d: {fn: roc, length: 63, tf: D1}
+  mom6_d: {fn: roc, length: 126, tf: D1}
+  mom12_d: {fn: roc, length: 252, tf: D1}
+filters:
+  d1_mom3_with: {long: "mom3_d > 0", short: "mom3_d < 0"}
+  d1_mom6_with: {long: "mom6_d > 0", short: "mom6_d < 0"}
+  d1_mom12_with: {long: "mom12_d > 0", short: "mom12_d < 0"}

@@ -74,6 +74,7 @@ def test_the_regime_split_parses_and_skips_a_pruned_version_or_one_already_split
     doc = yaml.safe_load((root / "control" / "jobs" / "auto-regime-good-v1.yaml").read_text(encoding="utf-8"))
     assert doc["job"] == "filter" and set(doc["filters"]) == set(cd.REGIME_FILTERS) and doc["periods"] == ["5Y", "10Y"]
     assert len(jobs.parse(root, root / "control" / "jobs" / "auto-regime-good-v1.yaml").runs) <= cd.MAX_RUNS
+    assert doc["filters"]["d1_mom12_with"] == {"long": "mom_d > 0", "short": "mom_d < 0"}   # the side of the year
     root2 = _repo(tmp_path / "b")
     (root2 / "control" / "portfolio.yaml").write_text("families:\n  good: {enabled: false, prune: [v1]}\n",
                                                       encoding="utf-8")
@@ -93,8 +94,8 @@ def test_the_regime_split_takes_the_pinned_or_newest_candidate_of_a_family(tmp_p
 
 def test_a_regime_split_too_big_for_one_job_keeps_10y_or_is_skipped():
     two = {"market": {"timeframes": ["H1", "H4"]}}
-    assert cd._regime_job("x@v1", two, ["A"] * 10)["periods"] == ["10Y"]          # 20 tracks x 7 x 2 > 200
-    assert cd._regime_job("x@v1", two, ["A"] * 20) is None                        # 40 tracks x 7 > 200
+    assert cd._regime_job("x@v1", two, ["A"] * 10)["periods"] == ["10Y"]          # 20 tracks x 9 x 2 > 200
+    assert cd._regime_job("x@v1", two, ["A"] * 20) is None                        # 40 tracks x 9 > 200
 
 
 # ---------------- the Lab switches to a better version by itself (switch_better) ----------------

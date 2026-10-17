@@ -1,0 +1,120 @@
+# Inventor, 2026-10-17. One change from its parent; the why is in meta.lineage.evidence.
+tsf: '1.2'
+meta:
+  id: keltner_breakout
+  version: 9
+  name: Keltner Channel Breakout, 2.5-ATR band, only with the 12-month trend
+  author: inventor
+  created: '2026-10-17'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: BTCUSD, XAUUSD, NAS100, XTIUSD, GER40 H1 and H4. Long only. v6 (the upper band at 2.5 ATR)
+    and one change: no entry while the daily close is at or below its level of 252 days ago (the 12-month return).'
+  tags:
+  - trend
+  - breakout
+  - volatility
+  - d1-gate
+  - invented
+  lineage:
+    parent: keltner_breakout@v6
+    origin: lab
+    changes:
+    - path: filters
+      from: []
+      to: [mom12_up]
+    evidence:
+      why: 'The job trend-mom12-gate (results/jobs/trend-mom12-gate.md, 2026-10-16) on v6''s own trades: the breaks with
+        the 12-month return keep 3Y +0.205 ±0.095 on 981, 5Y +0.150 ±0.082 on 1,212, 10Y +0.122 ±0.059 on 2,205, swing
+        score 3.13 / 2.68 / 2.98 against v6''s 2.43 / 2.11 / 2.20; the breaks against it lose: 3Y -0.236 on 129, 5Y -0.008
+        on 474, 10Y -0.031 on 884. The removed trades are worse than the average on every period and below 0 over 10
+        years, the cut v11''s lesson asks for (a filter wins only when it removes ~0 or losing trades); the same gate
+        removed ~0 trades from supertrend v9 and gold''s H4 breakouts. Mechanism: a close above the band inside a falling
+        year is a bear-market rally that the 12-month trend books sell into (v6 lost -36R in gold''s 2020-22 fall, -22R
+        in 2022); inside a rising year they add to it. Proves: swing score above v6 on 3Y and 5Y with a 10Y paired gain;
+        kills: a lower score.'
+  source: explore-20261012-1233#1
+market:
+  symbols:
+  - BTCUSD
+  - XAUUSD
+  - NAS100
+  - XTIUSD
+  - GER40
+  timeframes:
+  - H1
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: true
+  max_hold: 168h
+params:
+  kc_len: 20
+  kc_mult: 2.5
+  sl_atr: 1.5
+  be_at_r: 1.5
+indicators:
+  kc:
+    fn: keltner
+    length: $kc_len
+    mult: $kc_mult
+  atr:
+    fn: atr
+    length: 14
+  mom_d:
+    fn: roc
+    length: 252
+    tf: D1
+filters:
+- name: mom12_up
+  when: mom_d > 0
+open:
+  long:
+    trigger: cross_above(close, kc.upper)
+    order:
+      type: market
+  max_per_day: 2
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit_when: cross_below(close, kc.mid)
+  break_even:
+    at_r: $be_at_r
+evolution:
+  tune:
+    kc_len:
+      role: entry
+      choices:
+      - 10
+      - 20
+      - 50
+    kc_mult:
+      role: entry
+      min: 1.5
+      max: 3.0
+      step: 0.5
+    sl_atr:
+      role: stop
+      min: 1.5
+      max: 4.0
+      step: 0.5
+    be_at_r:
+      role: exit
+      min: 1.0
+      max: 2.5
+      step: 0.5
+risk:
+  size: default
