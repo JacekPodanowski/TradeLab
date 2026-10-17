@@ -3,13 +3,14 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- nothing
+- strategy **macd_v_70_77**: 10Y -0.036R/tr on 135 (not above +0.02: no edge now), 10Y -4.9R (-0.04R/tr) on 135: none overall
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-17 · **xtiusd_pre_eia_drift** · 3Y -0.12R/tr ±0.07 on 154: loses now, the interval is below 0
 - strategy: 2026-10-17 · **xtiusd_intraday_momentum** · 3Y -0.09R/tr ±0.07 on 773: loses now, the interval is below 0
 - strategy: 2026-10-17 · **xngusd_intraday_dual_tod** · 3Y -0.17R/tr ±0.02 on 688: loses now, the interval is below 0
 - strategy: 2026-10-17 · **tsmom_12m** · 3Y +0.063R/tr on 207 works now, but 10Y -7.9R (-0.01R/tr) on 677: a new regime, or luck?; 7 days with the Inventor, no new version
+- strategy: 2026-10-17 · **macd_v_70_77** · 10Y -0.036R/tr on 135 (not above +0.02: no edge now), 10Y -4.9R (-0.04R/tr) on 135: none overall
 - strategy: 2026-10-17 · **gold_reversion_m1_costgate** · 3Y -0.14R/tr ±0.10 on 144: loses now, the interval is below 0
 - strategy: 2026-10-17 · **eia_ng_storage_short** · 3Y -0.26R/tr ±0.09 on 154: loses now, the interval is below 0
 - strategy: 2026-10-17 · **btc_asian_sweep_reclaim** · 3Y +0.047R/tr on 422 works now, but 10Y -107.6R (-0.11R/tr) on 997: a new regime, or luck?; 7 days with the Inventor, no new version
@@ -140,6 +141,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-10-03 · **intraday_momentum** · 3Y -0.08R/tr ±0.04 on 1599 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02)
 - strategy: 2026-10-03 · **ema_pullback** · 3Y -0.10R/tr ±0.02 on 9612 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02)
 - strategy: 2026-10-03 · **donchian_trend** · 3Y -0.05R/tr ±0.04 on 4683 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02)
+- formation: 2026-10-17 · **macd_v_regime_extreme** · rejected; 7,627 events; excess +0.02 R; as a trade -0.17R after costs on 8,110
 - formation: 2026-10-17 · **ichimoku_kumo_break** · rejected; 9,805 events; excess +0.02 R; as a trade -0.11R after costs on 15,099
 - formation: 2026-10-16 · **xauusd_swing_level_hold** · rejected; 49,203 events; excess -0.01 R; as a trade -0.59R after costs on 59,235
 - formation: 2026-10-16 · **thestrat_momo_stack** (+ its inverse) · rejected (its inverse too); 95,740 events; excess -0.01 R

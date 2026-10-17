@@ -5,21 +5,21 @@ What the Lab produced since the Manager's and the Inventor's last run, then the 
 Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only (at the measured speed).
 
 ## Manager: since its last run (2026-10-16 23:21, 5096fe8)
-- backfill: 6 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
+- backfill: 7 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
   - keltner_breakout@v9 (new): 3Y +0.21R/tr ±0.09 on 981 · 5Y +0.15R/tr ±0.08 on 1212 · 10Y +0.12R/tr ±0.06 on 2205
   - keltner_breakout@v10 (new): 3Y +0.18R/tr ±0.09 on 1129 · 5Y +0.09R/tr ±0.07 on 1728 · 10Y +0.07R/tr ±0.05 on 3139
   - h_ichimoku_tk_cloud@v1 (new): 3Y +0.04R/tr ±0.05 on 2293 · 5Y +0.05R/tr ±0.04 on 3834 · 10Y +0.02R/tr ±0.03 on 7282
-  - … 3 more
+  - … 4 more
 - formation verdicts: 1 new or moved → results/formations/INDEX.md:
-  - ichimoku_kumo_break: rejected (no edge: excess +0.02 R, 90% CI top +0.04 < 0.1; as a trade -0.11R after costs on 15099)
+  - macd_v_regime_extreme: rejected (no edge: excess +0.02 R, 90% CI top +0.04 < 0.1; as a trade -0.17R after costs on 8110)
 - job answers: 12 new → results/jobs/<name>.md: auto-placebo-h_ichimoku_tk_cloud-v1, auto-placebo-keltner_breakout-v10, auto-placebo-keltner_breakout-v9 …
 - evolver: 1 search(es) → results/EVOLVER.md: 1 kept, 0 refused, 0 error(s)
   - keltner_breakout: nothing (no evolution: no step better on train, at full and half steps)
-- drafts from the free agents → research/intake.jsonl: 7 archived, 10 imported
-- archived: 8 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- drafts from the free agents → research/intake.jsonl: 9 archived, 10 imported
+- archived: 10 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-17 · **btc_asian_sweep_reclaim** · 3Y +0.047R/tr on 422 works now, but 10Y -107.6R (-0.11R/tr) on 997: a new regime, or 
   - 2026-10-17 · **tsmom_12m** · 3Y +0.063R/tr on 207 works now, but 10Y -7.9R (-0.01R/tr) on 677: a new regime, or luck?; 7 days wi
-  - … 6 more
+  - … 8 more
 - nothing new: version switches, strategies from formations
 
 Decisions left for the Manager:
@@ -30,19 +30,19 @@ Decisions left for the Manager:
 - formations inconclusive on all 10 years: fear_index_extreme_fear_rebound_wide, fear_index_sharp_drop_rebound_wide, trend_crash_rebound_wide, disc_audusd_h1_252699_down06, disc_audusd_h4_252699_down01 …
 
 ## Inventor: since its last run (2026-10-17 00:23, ca6dac8)
-- backfill: 6 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
+- backfill: 7 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
   - keltner_breakout@v9 (new): 3Y +0.21R/tr ±0.09 on 981 · 5Y +0.15R/tr ±0.08 on 1212 · 10Y +0.12R/tr ±0.06 on 2205
   - keltner_breakout@v10 (new): 3Y +0.18R/tr ±0.09 on 1129 · 5Y +0.09R/tr ±0.07 on 1728 · 10Y +0.07R/tr ±0.05 on 3139
   - h_ichimoku_tk_cloud@v1 (new): 3Y +0.04R/tr ±0.05 on 2293 · 5Y +0.05R/tr ±0.04 on 3834 · 10Y +0.02R/tr ±0.03 on 7282
-  - … 3 more
+  - … 4 more
 - formation verdicts: 1 new or moved → results/formations/INDEX.md:
-  - ichimoku_kumo_break: rejected (no edge: excess +0.02 R, 90% CI top +0.04 < 0.1; as a trade -0.11R after costs on 15099)
+  - macd_v_regime_extreme: rejected (no edge: excess +0.02 R, 90% CI top +0.04 < 0.1; as a trade -0.17R after costs on 8110)
 - job answers: 12 new → results/jobs/<name>.md: auto-placebo-h_ichimoku_tk_cloud-v1, auto-placebo-keltner_breakout-v10, auto-placebo-keltner_breakout-v9 …
-- drafts from the free agents → research/intake.jsonl: 6 archived, 10 imported
-- archived: 6 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- drafts from the free agents → research/intake.jsonl: 8 archived, 10 imported
+- archived: 8 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-17 · **gold_reversion_m1_costgate** · 3Y -0.14R/tr ±0.10 on 144: loses now, the interval is below 0
   - 2026-10-17 · **eia_ng_storage_short** · 3Y -0.26R/tr ±0.09 on 154: loses now, the interval is below 0
-  - … 4 more
+  - … 6 more
 - nothing new: evolver searches, version switches, strategies from formations
 
 Decisions left for the Inventor:

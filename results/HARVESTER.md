@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** running `news-20261017` since 2026-10-17T03:01:17Z
+**Agent:** running `explore-20261017-0315` since 2026-10-17T03:15:15Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -14,11 +14,11 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `crypto-btc-eth-h4-d1-published-trend-rules-b` | failed (2 tries): give it a new id to run it again |
 | `why-intraday-index-edges-vanish-after-costs-b` | failed (2 tries): give it a new id to run it again |
 | `levels-close-confirmed-break-and-flip-evidence` | result in research/inbox/free/levels-close-confirmed-break-and-flip-evidence.md (2026-10-15) · 21 searches of about 10 |
-| `explore-20261017-0111` | result in research/inbox/free/explore-20261017-0111.md (2026-10-17) · 30 searches of about 15 |
 | `explore-20261017-0128` | result in research/inbox/free/explore-20261017-0128.md (2026-10-17) · 46 searches of about 15 |
 | `explore-20261017-0139` | result in research/inbox/free/explore-20261017-0139.md (2026-10-17) · 43 searches of about 15 |
 | `explore-20261017-0203` | result in research/inbox/free/explore-20261017-0203.md (2026-10-17) · 20 searches of about 15 |
 | `explore-20261017-0226` | result in research/inbox/free/explore-20261017-0226.md (2026-10-17) · 11 searches of about 15 |
+| `explore-20261017-0315` | running |
 
 ## Imports
 
@@ -26,8 +26,8 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-10-17 | `strategies/macd_v_70_77/v1.tsf.yaml` | explore-20261017-0226#2 | testing |
-| 2026-10-17 | `formations/macd_v_regime_extreme.yaml` | explore-20261017-0226#1 | testing |
+| 2026-10-17 | `macd_v_70_77` | explore-20261017-0226#2 | archived: 10Y -0.036R/tr on 135 (not above +0.02: no edge now), 10Y -4.9R (-0.04R/tr) on 1 |
+| 2026-10-17 | `macd_v_regime_extreme` |  | archived: rejected; 7,627 events; excess +0.02 R; as a trade -0.17R after costs on 8,110 |
 | 2026-10-17 | `ichimoku_kumo_break` |  | archived: rejected; 9,805 events; excess +0.02 R; as a trade -0.11R after costs on 15,099 |
 | 2026-10-17 | `strategies/h_ichimoku_tk_cloud/v1.tsf.yaml` | explore-20261017-0203#1 | testing |
 | 2026-10-17 | `xtiusd_pre_eia_drift` | explore-20261017-0128#4 | archived: 3Y -0.12R/tr ±0.07 on 154: loses now, the interval is below 0 |

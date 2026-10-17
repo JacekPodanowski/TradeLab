@@ -447,3 +447,4 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-16 · **crypto_weekend_monday_continuation** · superseded by crypto_weekend_monday_continuation_wide (the same claim on more data: rejected); 569 events; excess +0.09 R; as a trade -0.07R after costs on 574
 - 2026-10-16 · **crypto_weekend_monday_continuation_wide** · rejected; 8,027 events; excess +0.01 R; as a trade -0.18R after costs on 7,943
 - 2026-10-17 · **ichimoku_kumo_break** · rejected; 9,805 events; excess +0.02 R; as a trade -0.11R after costs on 15,099
+- 2026-10-17 · **macd_v_regime_extreme** · rejected; 7,627 events; excess +0.02 R; as a trade -0.17R after costs on 8,110

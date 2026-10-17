@@ -20,4 +20,4 @@ Excess = the claim's trade in R before costs vs the same trade on random bars at
 | [fear_index_sharp_drop_rebound_wide](fear_index_sharp_drop_rebound_wide.md) | needs_more_data | 576 | -0.013 R | [-0.179, +0.154] | - | +0.037R | inconclusive: excess -0.01 R, q -; as a trade +0.04R after costs on 896 |
 | [trend_crash_rebound_wide](trend_crash_rebound_wide.md) | needs_more_data | 144 | -0.002 R | [-0.152, +0.147] | 0.9972 | +0.054R | inconclusive: excess -0.00 R, q 0.997; as a trade +0.05R after costs on 337 |
 | [quarter_hour_boundary_reversal](quarter_hour_boundary_reversal.md) | needs_more_data | - | - | - | - | - | its worker died 3 times (out of memory?): too big for this machine's research memory (LAB_RAM_MB) |
-| [ichimoku_kumo_break](ichimoku_kumo_break.md) | rejected | 9805 | +0.020 R | [+0.002, +0.038] | 0.3323 | -0.106R | no edge: excess +0.02 R, 90% CI top +0.04 < 0.1; as a trade -0.11R after costs on 15099 |
+| [macd_v_regime_extreme](macd_v_regime_extreme.md) | rejected | 7627 | +0.017 R | [-0.004, +0.037] | 0.5701 | -0.169R | no edge: excess +0.02 R, 90% CI top +0.04 < 0.1; as a trade -0.17R after costs on 8110 |
