@@ -35,6 +35,7 @@ archived or with the Inventor. Gold and NAS100 trends carry nearly every result 
 Every improvement that worked is in knowledge/worked.md → Improvements that worked.
 
 ## Last runs
+- Keeper (Haiku) · 2026-10-17 22:20 UTC · Lab ok except the harvester (free topics still time out: restarted 22:19 UTC, the free-model choice is the owner's) and the TWIN report (keltner v6 row missing, For the Manager) · nightly tests: the 3 reds pass on main now; T-171 and T-164 done; T-168 stopped (Opus task named); T-170 waits in Later for the Trader's update at 00:07 UTC; keltner v12 and supertrend v13 passed the candidate tests (For you, not switched); no new topics (the free model answers none: the 5 failed ones wait); the Lab digest in the journal; the TWIN and the 10 'looks broken' items left for the Manager
 - Inventor (Opus 5.5) · 2026-10-17 12:50 UTC · Lab queue empty · **the significant step: the strength law (K-trends-011) becomes three versions and four jobs (directions 1, 9 part 3)**: keltner_breakout v11 (the gate at +25%) and v12 (+ the last month up), supertrend v13 (the gate at ±10%); jobs trend-mom12-volscaled, trend-mom12-strength-wide, trend-strong-new-markets-keltner/-supertrend; formation commodity_strong_year_band_fade (K-trends-012). Read: **the trend edge sits in strong years** (keltner v9 above +25%: 3.41 / 3.71 vs 2.68 / 2.98; supertrend v12 above 10%: 3.71 / 3.94 vs 2.85 / 3.36, the removed flips lose); the band stays 2.5; the dollar and mood gates, bear_year_breakdown_reversal and trend_consensus_flip dead.
 - Keeper (Haiku 5.5) · 2026-10-17 10:20 UTC · Lab ok (doctor: 4 fails, all checked: the Trader trading, git clean, cron running; the nightly's 3 reds fixed on main; the harvester still timing out) · T-166 closed (NAS100 slippage job: index_orb@v2 10Y -0.148 on 1,676); the rest left for the Manager (digest in research/journal/2026-10-17.md; candidates' tests not checked)
 - Researcher (Sonnet 5.5) · 2026-10-17 06:00 UTC · broad risk-off, index 18 (extreme fear, first close under 25 since the engine reads it); K-mass-006 answered inconclusive (576 events, excess -0.01 R), K-mass-007 (the streak) added, not testable yet
@@ -48,6 +49,8 @@ strategy, code to build), at most 3 lines each; the Inventor removes what it too
 ## For the Manager
 
 Handoffs from the Inventor (a Manager task it saw undone), at most 3 lines each; the Manager removes what it did.
+- Keeper (2026-10-17 22:20): results/TWIN.md (10-16 22:15, not rewritten by the 10-17 analyzer nightly) has no keltner_breakout@v6 row, though v6 is the demo's pin and sized in control/sizing.yaml: the analyzer's twin step or its replay drops it; an Opus task (T-168 stopped, its reason under TODO.md).
+- Keeper (2026-10-17 22:20): the free topics still time out (log to 09:29 UTC; the harvester restarted 22:19 UTC); the 5 failed topics in topics.yaml wait for the free model, and no new topic was added, so the waiting list is under the Keeper's floor of 5 until it answers (the owner's choice, T-145 watch to 10-20). Keeper's candidate tests: keltner_breakout v12 and supertrend_ema200_trend v13 pass them (For you).
 - (Inventor 2026-10-16) tokyo_fix_gotobi v5's pin: its timing p 1.000 is a tool artefact (a 09:55 entry's anytime twin is itself; answers now say "not measurable"), and a lower R a trade is the wider 30-pip unit, not a worse trade (more pips a trade: 3.9 vs 3.6). By the swing score it is higher on 3Y, 5Y and 10Y (3.63 / 4.60 / 3.79 vs 3.33 / 4.41 / 3.35): judge it again by the switch's own reason.
 - Keeper (2026-10-17): the harvester's topics still time out (log to 09:29 UTC today, 75 timeouts since 10-12); not restarted again: the free-model choice is the owner's (T-145 watch to 10-20). The nightly's red tests are fixed on main.
 - Keeper (2026-10-16): the harvester restarted 10:13 UTC; every free topic since 10-15 14:24 timed out on opencode/big-pickle. Next run: topics finishing again → done; still timing out → the free-model choice (the owner's). The timing-level-stops answer (10:09) is in for you: it decides golden_master v10.
@@ -133,8 +136,7 @@ marked `works:`. A family still being worked on has `# iterating: <why>` on its 
 
 ## Waiting for the Lab
 
-- (Inventor 2026-10-17 12:50) keltner_breakout v11, v12 and supertrend_ema200_trend v13 backfills; jobs trend-mom12-volscaled,
-  trend-mom12-strength-wide, trend-strong-new-markets-keltner, trend-strong-new-markets-supertrend; formation commodity_strong_year_band_fade.
+- (Inventor 2026-10-17 12:50) keltner_breakout v11's 3Y backfill (running); its jobs not yet answered. The v12 and v13 backfills, their placebo and stress jobs, and the formation commodity_strong_year_band_fade came in (Keeper 2026-10-17 22:20: For you, and the Manager's review).
 
 ## Research plan
 
