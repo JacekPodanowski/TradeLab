@@ -11,7 +11,7 @@ Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only 
   - keltner_breakout@v11 (new): 3Y running · 5Y running · 10Y running
 - formation verdicts: 1 new or moved → results/formations/INDEX.md:
   - commodity_strong_year_band_fade: rejected (no edge: excess -0.03 R, 90% CI top +0.04 < 0.1; as a trade -0.44R after costs on 674)
-- job answers: 2 new → results/jobs/<name>.md: auto-placebo-keltner_breakout-v12, auto-placebo-supertrend_ema200_trend-v13
+- job answers: 4 new → results/jobs/<name>.md: auto-placebo-keltner_breakout-v12, auto-placebo-supertrend_ema200_trend-v13, auto-stress-keltner_breakout-v12 …
 - archived: 1 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-17 · **commodity_strong_year_band_fade** · rejected; 466 events; excess -0.04 R; as a trade -0.44R after costs on 674
 - nothing new: evolver searches, imports, version switches, strategies from formations
@@ -30,7 +30,7 @@ Decisions left for the Manager:
   - keltner_breakout@v11 (new): 3Y running · 5Y running · 10Y running
 - formation verdicts: 1 new or moved → results/formations/INDEX.md:
   - commodity_strong_year_band_fade: rejected (no edge: excess -0.03 R, 90% CI top +0.04 < 0.1; as a trade -0.44R after costs on 674)
-- job answers: 2 new → results/jobs/<name>.md: auto-placebo-keltner_breakout-v12, auto-placebo-supertrend_ema200_trend-v13
+- job answers: 4 new → results/jobs/<name>.md: auto-placebo-keltner_breakout-v12, auto-placebo-supertrend_ema200_trend-v13, auto-stress-keltner_breakout-v12 …
 - archived: 1 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-17 · **commodity_strong_year_band_fade** · rejected; 466 events; excess -0.04 R; as a trade -0.44R after costs on 674
 - nothing new: evolver searches, imports, version switches, strategies from formations
