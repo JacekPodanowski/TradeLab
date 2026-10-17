@@ -1,5 +1,5 @@
-# BACKFILL  2026-10-17 01:01 UTC
-cells 1596: done 1592, empty 4
+# BACKFILL  2026-10-17 01:43 UTC
+cells 1612: done 1602, empty 10
 engine: ready
 read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge shows only when the interval stays above 0; ! = data warning (below); 5Y/10Y run first where 3Y is promising or 1Y or 3Y is positive, the other tracks last in the Lab's free time (held = waiting for 3Y, or for its symbol's history to finish downloading); stale = done under an older cost model, running again under costs v3; score = the version's swing score, its total R ÷ (sd of its daily R × √days) over all its tracks: the climb and the switch compare versions by it (CLAUDE.md task F, docs/EVOLUTION.md §4.2)
 
@@ -17,6 +17,7 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | crypto_ma_momentum_d1@v1 | +4.3R 17tr (+0.25R/tr ±0.91) score +0.47 n<100 | +16.5R 59tr (+0.28R/tr ±0.46) score +1.00 n<100 | +11.7R 95tr (+0.12R/tr ±0.30) score +0.66 n<100 | +88.0R 138tr (+0.64R/tr ±0.98) score +1.07 ! |
 | crypto_weekend_monday_continuation_f@v1 | +7.6R 54tr (+0.14R/tr ±0.21) score +0.84 n<100 | +12.3R 175tr (+0.07R/tr ±0.12) score +0.83 | +21.7R 314tr (+0.07R/tr ±0.09) score +1.07 | -37.3R 574tr (-0.06R/tr ±0.06) score -1.39 ! |
 | disc_nas100_h1_252699_up06_f@v1 | -0.6R 74tr (-0.01R/tr ±0.13) score -0.10 n<100 | +18.4R 251tr (+0.07R/tr ±0.09) score +1.35 | +28.0R 408tr (+0.07R/tr ±0.07) score +1.61 | +9.1R 840tr (+0.01R/tr ±0.05) score +0.36 |
+| eia_ng_storage_short@v1 | -7.1R 50tr (-0.14R/tr ±0.16) score -1.45 n<100 | -39.6R 154tr (-0.26R/tr ±0.09) score -4.38 | 0/1 empty | 0/1 empty |
 | envelope_reversion_index@v1 | +5.8R 53tr (+0.11R/tr ±0.11) score +1.32 n<100 | +12.1R 136tr (+0.09R/tr ±0.08) score +1.38 | +8.7R 193tr (+0.04R/tr ±0.07) score +0.80 | +10.8R 342tr (+0.03R/tr ±0.05) score +0.76 |
 | ftse_rebalance_auction_short@v1 | +2.2R 4tr (+0.55R/tr ±0.92) score +0.98 n<100 | +5.5R 12tr (+0.46R/tr ±0.49) score +1.47 n<100 | +6.2R 20tr (+0.31R/tr ±0.43) score +1.16 n<100 | +3.6R 40tr (+0.09R/tr ±0.32) score +0.46 n<100 |
 | fx_carry_calm@v1 | +3.1R 36tr (+0.09R/tr ±0.22) score +0.68 n<100 | +1.7R 84tr (+0.02R/tr ±0.11) score +0.31 n<100 | -2.1R 96tr (-0.02R/tr ±0.10) score -0.36 n<100 | +2.0R 225tr (+0.01R/tr ±0.09) score +0.17 |
@@ -37,7 +38,6 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | gold_friday_reversal@v1 | -4.3R 51tr (-0.08R/tr ±0.22) score -0.62 n<100 | +7.3R 153tr (+0.05R/tr ±0.17) score +0.47 | +6.7R 255tr (+0.03R/tr ±0.12) score +0.35 | +27.9R 510tr (+0.05R/tr ±0.08) score +1.11 |
 | gold_h4_donchian_2r@v1 | +19.0R 57tr (+0.33R/tr ±0.20) score +2.56 n<100 | +40.6R 154tr (+0.26R/tr ±0.13) score +3.42 | +25.5R 226tr (+0.11R/tr ±0.11) score +1.76 | +26.5R 405tr (+0.07R/tr ±0.08) score +1.34 |
 | gold_pullback_window@v1 | +52.2R 440tr (+0.12R/tr ±0.17) score +1.12 | +96.8R 1379tr (+0.07R/tr ±0.10) score +1.22 | -87.7R 2335tr (-0.04R/tr ±0.07) score -0.88 | -596.4R 4725tr (-0.13R/tr ±0.05) score -4.30 |
-| gold_reversion_m1_costgate@v1 | -6.9R 75tr (-0.09R/tr ±0.15) score -1.03 n<100 | -19.7R 144tr (-0.14R/tr ±0.10) score -2.20 | 0/1 empty | 0/1 empty |
 | gold_turn_of_month@v1 | +6.4R 14tr (+0.46R/tr ±0.53) score +1.37 n<100 | +10.4R 45tr (+0.23R/tr ±0.28) score +1.34 n<100 | +15.0R 75tr (+0.20R/tr ±0.21) score +1.59 n<100 | +21.3R 150tr (+0.14R/tr ±0.14) score +1.65 |
 | golden_cross_h1_gold@v1 | +1.8R 18tr (+0.10R/tr ±0.35) score +0.48 n<100 | +9.4R 56tr (+0.17R/tr ±0.19) score +1.44 n<100 | +14.4R 88tr (+0.16R/tr ±0.15) score +1.75 n<100 | +6.0R 178tr (+0.03R/tr ±0.11) score +0.51 |
 | golden_master@v1 | +1.0R 44tr (+0.02R/tr ±0.39) score +0.10 n<100 | +43.0R 141tr (+0.31R/tr ±0.24) score +2.10 | +47.4R 228tr (+0.21R/tr ±0.18) score +1.86 | +26.3R 429tr (+0.06R/tr ±0.13) score +0.78 |
@@ -134,9 +134,13 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | xauusd_h4_donchian@v5 | +23.3R 40tr (+0.58R/tr ±0.35) score +2.59 n<100 | +52.8R 105tr (+0.50R/tr ±0.21) score +3.68 | +43.3R 160tr (+0.27R/tr ±0.17) score +2.58 | +45.4R 301tr (+0.15R/tr ±0.12) score +2.05 |
 | xauusd_h4_donchian@v6 | +27.1R 39tr (+0.70R/tr ±0.38) score +2.77 n<100 | +52.3R 103tr (+0.51R/tr ±0.24) score +3.34 | +52.2R 131tr (+0.40R/tr ±0.21) score +3.07 | +41.8R 215tr (+0.19R/tr ±0.16) score +2.00 |
 | xauusd_vwap_ema_regime@v1 | +78.1R 378tr (+0.21R/tr ±0.31) score +1.07 | +78.7R 1219tr (+0.06R/tr ±0.15) score +0.66 | -196.1R 2118tr (-0.09R/tr ±0.11) score -1.32 | -395.0R 4237tr (-0.09R/tr ±0.08) score -1.87 |
+| xngusd_intraday_dual_tod@v1 | -27.0R 231tr (-0.12R/tr ±0.04) score -5.16 | -119.4R 688tr (-0.17R/tr ±0.02) score -12.04 | 0/1 empty | 0/1 empty |
 | xrp_d1_adx_directional@v1 | -0.6R 4tr (-0.16R/tr ±0.50) score -0.57 n<100 | +16.4R 18tr (+0.91R/tr ±1.70) score +0.89 n<100 | +18.7R 30tr (+0.62R/tr ±1.02) score +1.01 n<100 | +31.6R 59tr (+0.53R/tr ±0.61) score +1.45 n<100 ! |
 | xrp_d1_bb_breakout@v1 | +1.7R 5tr (+0.33R/tr ±0.58) score +0.95 n<100 | +21.4R 22tr (+0.97R/tr ±1.62) score +0.99 n<100 | +26.6R 36tr (+0.74R/tr ±1.01) score +1.20 n<100 | +39.5R 60tr (+0.66R/tr ±0.71) score +1.51 n<100 ! |
+| xtiusd_intraday_momentum@v1 | -31.6R 258tr (-0.12R/tr ±0.12) score -1.72 | -67.4R 773tr (-0.09R/tr ±0.07) score -2.17 | 0/1 empty | 0/1 empty |
 | xtiusd_monday_short@v1 | +0.0R 0tr n<100 | +0.0R 0tr n<100 | +0.0R 0tr n<100 | +0.0R 0tr n<100 ! |
+| xtiusd_pre_eia_drift@v1 | -9.8R 52tr (-0.19R/tr ±0.10) score -2.87 n<100 | -18.3R 154tr (-0.12R/tr ±0.07) score -2.57 | 0/1 empty | 0/1 empty |
+| xtiusd_tue_thu_range_dip@v1 | +0.3R 9tr (+0.04R/tr ±0.37) score +0.17 n<100 | -0.2R 20tr (-0.01R/tr ±0.23) score -0.08 n<100 | -0.6R 31tr (-0.02R/tr ±0.17) score -0.18 n<100 | -0.1R 58tr (-0.00R/tr ±0.12) score -0.02 n<100 ! |
 
 ## Costs: the old cost model next to v3
 Per period: the cells measured under an older cost model (`costs_v` in brackets): their pooled mean R per trade and trades then, and the same cells under costs v3 (`k/m` = redone of them; 5Y/10Y cells the new 3Y result finds not promising run again last, in the Lab's free time).
@@ -261,3 +265,4 @@ Data warnings (months without bars or thin ones):
 - xrp_d1_adx_directional@v1|XRPUSD|H4|10Y: 1 of 120 months without bars (2016-04); 54 thin months (2016-05, 2016-06, 2016-07, 2016-08 ...)
 - xrp_d1_bb_breakout@v1|XRPUSD|H4|10Y: 1 of 120 months without bars (2016-04); 54 thin months (2016-05, 2016-06, 2016-07, 2016-08 ...)
 - xtiusd_monday_short@v1|XTIUSD|H4|10Y: 15 of 120 months without bars (2016-04 .. 2017-06); 1 thin months (2017-07)
+- xtiusd_tue_thu_range_dip@v1|XTIUSD|H4|10Y: 15 of 120 months without bars (2016-04 .. 2017-06); 1 thin months (2017-07)

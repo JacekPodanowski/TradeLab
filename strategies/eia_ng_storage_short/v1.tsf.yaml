@@ -1,0 +1,73 @@
+# Harvested from explore-20261017-0128#1 by the free research agents (2026-10-17); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: eia_ng_storage_short
+  version: 1
+  name: Natural gas EIA storage announcement-day short
+  author: webharvester
+  created: '2026-10-17'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XNGUSD. Pure time-based announcement trade on natural gas (Henry Hub front month, proxied
+    by XNGUSD). Short at 09:00 ET, 90 minutes before the weekly EIA Natural Gas Storage Report (Thursdays 10:30 ET), and cover
+    30 minutes after the release: enter 09:00 ET, exit 11:00 ET. No signal filter, no target (exit is time); the source specifies
+    no stop, only a 2-hour hold, so the wide ATR stop below is a backstop only. Source: Prokopczuk, Wese Simen & Wichmann
+    (2021), "The natural gas announcement day puzzle", The Energy Journal 42(2), https://centaur.reading.ac.uk/90003/1/NG_paper_final_round.pdf
+
+    '
+  tags:
+  - event
+  - announcement
+  - energy
+  - short
+  - seasonality
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261017-0128#1
+market:
+  symbols:
+  - XNGUSD
+  timeframes:
+  - M5
+  context_timeframes:
+  - H1
+session:
+  timezone: America/New_York
+  days:
+  - thu
+  entry_windows:
+  - - 09:00
+    - 09:10
+  flatten:
+    before_weekend: false
+  max_hold: 130m
+params:
+  sl_atr: 6.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+filters: []
+open:
+  short:
+    trigger: close > 0
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  time_exit: 120m
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+      min: 4.0
+      max: 10.0
+      step: 1.0
+  constraints: []
+risk:
+  size: default

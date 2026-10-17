@@ -1,0 +1,94 @@
+# Harvested from explore-20261017-0128#3 by the free research agents (2026-10-17); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: xtiusd_intraday_momentum
+  version: 1
+  name: Crude oil intraday momentum (first half-hour predicts the day)
+  author: webharvester
+  created: '2026-10-17'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XTIUSD. Crude oil intraday momentum: read the sign of the first half-hour return (09:30-10:00
+    ET) and hold that direction to the close. On M1 the first-half-hour return is roc(30); enter at 10:00 ET in its direction
+    and exit at 16:00 ET. No target; wide ATR stop is a backstop only (source gives none). Expresses the practitioner reading
+    of the crude-oil intraday-momentum finding: the first half-hour predicts the rest of the day (the paper''s headline timing
+    variant trades only the last half-hour 15:30-16:00 ET, which the engine cannot express without a stored 10:00 signal;
+    noted as a gap). It revisits the failed market intraday-momentum line (Kruger: NQ/SPX/Dow/DAX/FTSE slopes approx 0) with
+    a new market; bring it as new evidence, expect our costs to be the decider. Source: Wen, Gong, Ma & Xu (2021), "Intraday
+    momentum and return predictability in the crude oil market", Economic Modelling 95:374-384 (abstract via search index;
+    page not opened).
+
+    '
+  tags:
+  - momentum
+  - intraday
+  - energy
+  - session
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261017-0128#3
+market:
+  symbols:
+  - XTIUSD
+  timeframes:
+  - M1
+  context_timeframes:
+  - M15
+session:
+  timezone: America/New_York
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - '10:00'
+    - '10:01'
+  flatten:
+    before_weekend: false
+  max_hold: 365m
+params:
+  roc_len: 30
+  sl_atr: 8.0
+indicators:
+  roc:
+    fn: roc
+    length: $roc_len
+  atr:
+    fn: atr
+    length: 14
+filters: []
+open:
+  long:
+    trigger: roc > 0
+    order:
+      type: market
+  short:
+    trigger: roc < 0
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit_when: time_is('16:00')
+evolution:
+  tune:
+    roc_len:
+      role: entry
+      choices:
+      - 15
+      - 30
+      - 60
+    sl_atr:
+      role: stop
+      min: 5.0
+      max: 12.0
+      step: 1.0
+  constraints: []
+risk:
+  size: default

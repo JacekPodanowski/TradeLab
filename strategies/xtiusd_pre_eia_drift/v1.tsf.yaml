@@ -1,0 +1,88 @@
+# Harvested from explore-20261017-0128#4 by the free research agents (2026-10-17); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: xtiusd_pre_eia_drift
+  version: 1
+  name: Crude oil pre-EIA inventory-report drift
+  author: webharvester
+  created: '2026-10-17'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XTIUSD. Following the market''s move into the EIA Weekly Petroleum Status Report (Wednesdays
+    10:30 ET): if WTI rose over 10:20-10:25 ET, go long at 10:25; if it fell, go short; hold through the 10:30 release and
+    exit 25 minutes after the entry (about 10:50). On M1 the 10:20-10:25 move is roc(5). No target; wide ATR stop is a backstop
+    only (source gives none). The paper documents that WTI reacts within about 25 minutes to EIA inventory shocks and then
+    reverts, and proposes this pre-report sign-following as an alternative to trading after the release (a pre-release leakage/momentum
+    play). Source: Geman & Li (2018), "An analysis of intraday market response to crude oil inventory shocks", Journal of
+    Energy Markets, doi 10.21314/jem.2018.174 (abstract via search index; page not opened).
+
+    '
+  tags:
+  - event
+  - announcement
+  - energy
+  - momentum
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261017-0128#4
+market:
+  symbols:
+  - XTIUSD
+  timeframes:
+  - M1
+  context_timeframes:
+  - M15
+session:
+  timezone: America/New_York
+  days:
+  - wed
+  entry_windows:
+  - - '10:25'
+    - '10:26'
+  flatten:
+    before_weekend: false
+  max_hold: 40m
+params:
+  roc_len: 5
+  sl_atr: 8.0
+indicators:
+  roc:
+    fn: roc
+    length: $roc_len
+  atr:
+    fn: atr
+    length: 14
+filters: []
+open:
+  long:
+    trigger: roc > 0
+    order:
+      type: market
+  short:
+    trigger: roc < 0
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  time_exit: 25m
+evolution:
+  tune:
+    roc_len:
+      role: entry
+      choices:
+      - 3
+      - 5
+      - 10
+    sl_atr:
+      role: stop
+      min: 5.0
+      max: 12.0
+      step: 1.0
+  constraints: []
+risk:
+  size: default

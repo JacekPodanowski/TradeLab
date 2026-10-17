@@ -78,6 +78,10 @@ families:
   index_tiny_gap_fade: {enabled: false}   # harvested explore-20261016-0321#1 2026-10-16
   crypto_weekend_monday_continuation_f: {enabled: false}   # from formation crypto_weekend_monday_continuation 2026-10-16
   xtiusd_tue_thu_range_dip: {enabled: false}   # harvested explore-20261017-0111#1 2026-10-17
+  eia_ng_storage_short: {enabled: false}   # harvested explore-20261017-0128#1 2026-10-17
+  xngusd_intraday_dual_tod: {enabled: false}   # harvested explore-20261017-0128#2 2026-10-17
+  xtiusd_intraday_momentum: {enabled: false}   # harvested explore-20261017-0128#3 2026-10-17
+  xtiusd_pre_eia_drift: {enabled: false}   # harvested explore-20261017-0128#4 2026-10-17
 #  london_breakout: {enabled: true, pin: [v3], prune: [v2, v5], note: "v3 best E after costs"}
 #  rsi2_reversion:  {enabled: false, note: "E CI < 0 in all 4 variants"}
 
