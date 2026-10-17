@@ -1,0 +1,106 @@
+# Harvested from explore-20261017-0111#1 by the free research agents (2026-10-17); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: xtiusd_tue_thu_range_dip
+  version: 1
+  name: WTI Tuesday/Thursday range-drop buy-the-dip (QuantifiedStrategies)
+  author: webharvester
+  created: '2026-10-17'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XTIUSD. Buy the dip in crude oil only on a Tuesday or Thursday. On the daily close: if
+    today''s close is below yesterday''s close by more than the 25-day average of the daily High-minus-Low range, go long
+    and exit at the next trading day''s close. The source reports 169 trades and +0.4% average per trade on USO, 2008-2026,
+    then says it is meant for sideways or mean-reverting regimes and uses no stop. Written on H4 with the daily close and
+    daily ATR(25) read as context. Source: https://www.quantifiedstrategies.com/crude-oil-futures-analysis (page is behind
+    a reCAPTCHA wall; rules and numbers read from search-result snippets).
+
+    '
+  tags:
+  - mean-reversion
+  - seasonality
+  - energy
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261017-0111#1
+market:
+  symbols:
+  - XTIUSD
+  timeframes:
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 24h
+params:
+  range_len: 25
+  range_mult: 1.0
+  sl_atr: 3.0
+  tp_atr: 3.0
+indicators:
+  pd:
+    fn: prev_day
+  atr:
+    fn: atr
+    length: 14
+  avg_range:
+    fn: atr
+    length: $range_len
+    tf: D1
+filters:
+- name: dip_day
+  when: weekday_in(tue, thu)
+open:
+  long:
+    trigger: close < pd.close - $range_mult * avg_range
+    order:
+      type: market
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    atr: $sl_atr
+    mult: $tp_atr
+  time_exit: 24h
+evolution:
+  tune:
+    range_len:
+      role: entry
+      choices:
+      - 15
+      - 20
+      - 25
+      - 40
+    range_mult:
+      role: entry
+      min: 0.5
+      max: 1.5
+      step: 0.25
+    sl_atr:
+      role: stop
+      min: 2.0
+      max: 5.0
+      step: 0.5
+    tp_atr:
+      role: exit
+      min: 2.0
+      max: 5.0
+      step: 0.5
+  constraints: []
+risk:
+  size: default
