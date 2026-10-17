@@ -1,0 +1,116 @@
+# Harvested from explore-20261017-0203#1 by the free research agents (2026-10-17); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: h_ichimoku_tk_cloud
+  version: 1
+  name: Ichimoku TK cross with Kumo filter, Kijun exit
+  author: webharvester
+  created: '2026-10-17'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD, NAS100, EURUSD, USDJPY, BTCUSD. Classic Ichimoku Kinko Hyo. Long when Tenkan-sen
+    crosses above Kijun-sen while price is above the Kumo (cloud); short on the mirror. Exit when price closes back through
+    Kijun-sen. ATR stop is a catastrophic backstop only. Tenkan=donchian(9).mid (midpoint of the 9-bar range), Kijun=donchian(26).mid,
+    Senkou B=donchian(52).mid, Senkou A=(Tenkan+Kijun)/2; the cloud drawn at the current bar is these values displaced 26
+    bars forward.
+
+    '
+  tags:
+  - trend
+  - ichimoku
+  - kumo
+  - donchian
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261017-0203#1
+market:
+  symbols:
+  - XAUUSD
+  - NAS100
+  - EURUSD
+  - USDJPY
+  - BTCUSD
+  timeframes:
+  - H1
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 10d
+params:
+  tenkan_len: 9
+  kijun_len: 26
+  senkou_len: 52
+  kumo_shift: 26
+  sl_atr: 2.0
+  atr_len: 14
+indicators:
+  tenkan:
+    fn: donchian
+    length: $tenkan_len
+  kijun:
+    fn: donchian
+    length: $kijun_len
+  senkoub:
+    fn: donchian
+    length: $senkou_len
+  atr:
+    fn: atr
+    length: $atr_len
+open:
+  long:
+    trigger: cross_above(tenkan.mid, kijun.mid) and close > max((tenkan.mid[$kumo_shift] + kijun.mid[$kumo_shift]) / 2, senkoub.mid[$kumo_shift])
+    order:
+      type: market
+  short:
+    trigger: cross_below(tenkan.mid, kijun.mid) and close < min((tenkan.mid[$kumo_shift] + kijun.mid[$kumo_shift]) / 2, senkoub.mid[$kumo_shift])
+    order:
+      type: market
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit_when:
+    long: close < kijun.mid
+    short: close > kijun.mid
+  time_exit_bars: 120
+evolution:
+  tune:
+    tenkan_len:
+      role: entry
+      choices:
+      - 9
+      - 12
+    kijun_len:
+      role: entry
+      choices:
+      - 26
+      - 34
+    senkou_len:
+      role: filter
+      choices:
+      - 52
+      - 60
+    sl_atr:
+      role: stop
+      min: 1.5
+      max: 3.0
+      step: 0.25
+  constraints:
+  - senkou_len > kijun_len
+risk:
+  size: default

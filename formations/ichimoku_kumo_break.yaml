@@ -1,0 +1,82 @@
+# Harvested from explore-20261017-0203#2 by the free research agents (2026-10-17); imported untested (T-64).
+formation: '1'
+id: ichimoku_kumo_break
+name: Ichimoku Kumo (cloud) breakout
+kind: breakout
+source:
+  type: lead
+  ref: fxbacktest.app, Ichimoku results (4,162 days x 22 instruments)
+  link: https://fxbacktest.app/research/
+  summary: 'Lead: on daily data a close below the Kumo cloud carried a small positive edge (+1.8 pts vs matched random entry)
+    while the upward break was near flat. Classic Ichimoku continuation claim: price leaving the cloud continues in that direction.
+
+    '
+  harvest: explore-20261017-0203#2
+description: 'Cloud at the current bar = Senkou A/B displaced 26 bars: Senkou A is the midpoint of the Tenkan (9) and Kijun
+  (26) midpoints, Senkou B is the 52-bar range midpoint. A long completes when close crosses above the top of the cloud; a
+  short when close crosses below the bottom of the cloud. Tenkan = donchian(9).mid, Kijun = donchian(26).mid, Senkou B = donchian(52).mid.
+
+  '
+market:
+  symbols:
+  - XAUUSD
+  - NAS100
+  - EURUSD
+  - USDJPY
+  - BTCUSD
+  timeframes:
+  - H1
+  - H4
+session:
+  timezone: UTC
+  windows:
+  - - 00:00
+    - '23:59'
+params:
+  tenkan_len: 9
+  kijun_len: 26
+  senkou_len: 52
+  kumo_shift: 26
+indicators:
+  tenkan:
+    fn: donchian
+    length: $tenkan_len
+  kijun:
+    fn: donchian
+    length: $kijun_len
+  senkoub:
+    fn: donchian
+    length: $senkou_len
+  atr:
+    fn: atr
+    length: 14
+detect:
+  long: cross_above(close, max((tenkan.mid[$kumo_shift] + kijun.mid[$kumo_shift]) / 2, senkoub.mid[$kumo_shift]))
+  short: cross_below(close, min((tenkan.mid[$kumo_shift] + kijun.mid[$kumo_shift]) / 2, senkoub.mid[$kumo_shift]))
+claim:
+  horizon_bars: 20
+  direction: with
+  move_atr: 1.0
+status: rejected
+results:
+  tested: '2026-10-17'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 9805
+  excess_r: 0.02
+  ci: [0.002, 0.038]
+  p: 0.06424
+  q: 0.3323
+  hit: 0.509
+  baseline_hit: 0.498
+  backtest:
+    trades: 15099
+    e_r: -0.106
+    ci: [-0.12, -0.092]
+    pf: 0.81
+    total_r: -1596.6
+    cost_atr: 0.115
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.02 R, 90% CI top +0.04 < 0.1; as a trade -0.11R after costs on 15099'
+  report: results/formations/ichimoku_kumo_break.md
