@@ -162,4 +162,13 @@ comes in only with its test (knowledge/README.md).
 **Evidence:** paper.
 **Tested by:** formation fear_index_sharp_drop_rebound (reads the `sentiment` indicator, point in time)
 **Result (formation fear_index_sharp_drop_rebound, 2026-10-16):** needs_more_data (archived): 64 events < 100 → results/formations/fear_index_sharp_drop_rebound.md
-**Use:** an entry trigger for a long-only mood strategy if it holds; the index was flat on the last day (32 to 32), so no signal now.
+**Result (widened copy fear_index_sharp_drop_rebound_wide, 2026-10-17):** inconclusive: 576 events, excess -0.01 R, interval [-0.18, +0.15], +0.04R a trade after costs on 896 → results/formations/fear_index_sharp_drop_rebound_wide.md
+**Use:** an entry trigger for a long-only mood strategy if it holds; it does not look like holding. 16 October (30 to 18) is a fresh case.
+
+### K-mass-007 · Extreme fear is a streak, not a spike
+**Rule:** After CNN's Fear & Greed Index closes below 25, it closes below 40 on each of the next 5 trading days in more than half of the cases (not a one-day dip that reverts at once).
+**Applies to:** the index itself, since 2021 (results/data/sentiment.csv); a statistic on the mood series, no price test.
+**Source:** loss aversion and risk limits keep de-risked crowds away (Kahneman & Tversky 1979; Brunnermeier & Pedersen 2009); the 14-16 October 2026 sequence (45, 27, 30, 18).
+**Evidence:** none yet.
+**Tested by:** test being built (PLAN.md For the Developer: a mood-history statistic)
+**Use:** decides whether a mood strategy buys the first extreme-fear close or waits for the index to recover.

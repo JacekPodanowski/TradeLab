@@ -34,6 +34,7 @@ The date of the owner's last audit: when the owner reads the brief and clears th
 
 ## Researcher
 
+- 2026-10-17 06:00 UTC · The flush broadened into a risk-off day: Nasdaq -2.15%, VIX +21%, CNN's index 18 (extreme fear), crypto still in greed. K-mass-006 (one-day mood collapse) answered inconclusive on the widened copy (576 events, excess -0.01 R), so it leans contradicted; K-mass-003 now has its live case. Added K-mass-007 (extreme fear is a streak), not testable yet; a mood-history statistic is queued for the Developer. No new formation or job this run.
 - 2026-10-16 06:00 UTC · The market is a contained tech flush after the rate shock, index 32 (fear) and held. Added K-mass-006 (a one-day mood collapse rebounds) with formation fear_index_sharp_drop_rebound; the mild-fear control K-mass-005 answered against random closes (-0.43R excess, 66 events) so extreme fear stays the signal. Left: the greed-side tests and K-mass-006 await the Lab.
 
 ## Manager

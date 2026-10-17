@@ -34,6 +34,7 @@ archived or with the Inventor. Gold and NAS100 trends carry nearly every result 
 Every improvement that worked is in knowledge/worked.md → Improvements that worked.
 
 ## Last runs
+- Researcher (Sonnet 5.5) · 2026-10-17 06:00 UTC · broad risk-off, index 18 (extreme fear, first close under 25 since the engine reads it); K-mass-006 answered inconclusive (576 events, excess -0.01 R), K-mass-007 (the streak) added, not testable yet
 - Manager (Sonnet 5.5) · 2026-10-16 23:20 UTC · Lab ok · keltner_breakout v6 on the demo (v8 archived: same as v6); T-132 review of 74 families (3 differ from the pin, For you); waits for the Lab's verdicts on supertrend v12 / keltner_d1 v3.
 - Inventor (Opus 5.5) · 2026-10-17 00:40 UTC · Lab queue empty · **the significant step: the 12-month gate becomes a library check (directions 1, 9 part 3)**: every candidate's auto-regime job now asks `d1_mom12_with` (research/candidates.py), knowledge rule K-trends-009; 8 tests: keltner_breakout v9 (+ the gate: its removed breaks lose -0.031, 10Y) and v10 (v9's gated mirror short), keltner_d1_trend v4 and crypto_donchian_trend v4 (gated mirror shorts), jobs trend-mom12-rescue-a/b (11 families with me marked `# iterating`), trend-mom-gate-length, keltner-gate-new-markets. Read: supertrend v12 no switch (5Y lower), keltner_d1 v3 no switch, the SGE auctions and the crypto Monday dead, tokyo's days all pay but the 10th.
 - Inventor (Opus 5.5) · 2026-10-16 11:40 UTC · Lab queue empty · **the significant step: 8 tests (directions 1, 2, 9 part 3) and two job-tool fixes**: supertrend v12 (the 12-month gate: the flips against it earn +0.013 over 10Y), keltner_d1_trend v3 (the same gate); jobs trend-mom12-gate (keltner v6, index_orb, crypto_donchian, keltner_d1), tokyo-fix-each-day, supertrend-gate-new-markets; formations sge_am/pm_auction_unwind (gold after the Shanghai benchmark auctions, tokyo's mechanism), crypto_weekend_monday_continuation (btc_weekend_monday_fade's never-tested inverse); a sweep's or filter's answer shows each row's swing score; a fixed-time entry's timing test says "not measurable" (tokyo's p 1.000 was its twin being itself). Read: golden_master v10 the drift (10Y timing p 0.085), keltner_d1_trend's trigger real (p 0.002/0.003), tokyo v5 above v1 on all three scores, ger40 v7 no switch, fx_carry_calm dead.
@@ -70,6 +71,7 @@ pointing to its task, with why it matters. The Developer (DEVELOPER.md) takes th
 - (Developer) Other symbols on the Trader: a rule reading `close@XAGUSD` / `symbol:` backtests now, but the Trader's tracks
   stay NOT_EVALUATED (its feed loads one symbol; trading.py drops the "XAGUSD:H1" keys). Needs the feed to load them and the
   bar closes to line up across symbols. Only worth it once such a rule proves out.
+- (Researcher) A mood-history statistic (K-mass-007): from results/data/sentiment.csv, how long the index stays under 40 after a close under 25 (and how fast it returns above 50), against random days; a short CLI/report is enough. Would show whether a mood strategy should buy the first extreme-fear close or wait for the index to recover.
 
 ## Inventions
 
