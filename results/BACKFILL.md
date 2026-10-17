@@ -1,5 +1,5 @@
-# BACKFILL  2026-10-16 12:26 UTC
-cells 1628: done 1628
+# BACKFILL  2026-10-17 00:42 UTC
+cells 1592: done 1538, empty 33, held 20, running 1
 engine: ready
 read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge shows only when the interval stays above 0; ! = data warning (below); 5Y/10Y run first where 3Y is promising or 1Y or 3Y is positive, the other tracks last in the Lab's free time (held = waiting for 3Y, or for its symbol's history to finish downloading); stale = done under an older cost model, running again under costs v3; score = the version's swing score, its total R ÷ (sd of its daily R × √days) over all its tracks: the climb and the switch compare versions by it (CLAUDE.md task F, docs/EVOLUTION.md §4.2)
 
@@ -8,12 +8,12 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | apex_180d_breakout@v1 | -4.8R 6tr (-0.81R/tr ±0.27) score -2.25 n<100 | +8.1R 20tr (+0.41R/tr ±1.83) score +0.37 n<100 | +8.1R 20tr (+0.41R/tr ±1.83) score +0.37 n<100 ! | +7.9R 31tr (+0.25R/tr ±1.41) score +0.30 n<100 ! |
 | bb_rsi_mean_reversion_h4@v1 | +4.6R 128tr (+0.04R/tr ±0.12) score +0.43 | +18.5R 371tr (+0.05R/tr ±0.07) score +0.97 | +20.3R 630tr (+0.03R/tr ±0.06) score +0.81 | +3.2R 1302tr (+0.00R/tr ±0.04) score +0.09 |
 | bb_rsi_mean_reversion_h4@v2 | +5.1R 128tr (+0.04R/tr ±0.12) score +0.47 | +20.4R 373tr (+0.05R/tr ±0.07) score +1.07 | +24.2R 633tr (+0.04R/tr ±0.06) score +0.97 | +16.6R 1319tr (+0.01R/tr ±0.04) score +0.48 |
-| btc_asian_sweep_reclaim@v1 | +11.6R 134tr (+0.09R/tr ±0.10) score +1.10 | +20.0R 422tr (+0.05R/tr ±0.07) score +0.89 | -13.9R 608tr (-0.02R/tr ±0.06) score -0.49 | -107.6R 997tr (-0.11R/tr ±0.05) score -2.65 ! |
 | chandelier_exit_trend@v1 | +2.1R 19tr (+0.11R/tr ±0.56) score +0.32 n<100 | +13.8R 60tr (+0.23R/tr ±0.26) score +1.45 n<100 | +23.2R 97tr (+0.24R/tr ±0.21) score +1.87 n<100 | +17.5R 170tr (+0.10R/tr ±0.15) score +1.12 ! |
 | concretum_donchian_trend@v1 | +3.4R 6tr (+0.57R/tr ±1.94) score +0.51 n<100 | +18.3R 16tr (+1.14R/tr ±1.16) score +1.54 n<100 | +5.8R 29tr (+0.20R/tr ±0.72) score +0.47 n<100 | +115.1R 41tr (+2.81R/tr ±3.03) score +1.50 n<100 ! |
 | crypto_donchian_trend@v1 | +7.7R 16tr (+0.48R/tr ±1.18) score +0.68 n<100 | +33.4R 45tr (+0.74R/tr ±0.79) score +1.52 n<100 | +51.1R 69tr (+0.74R/tr ±0.59) score +2.00 n<100 | +73.7R 119tr (+0.62R/tr ±0.46) score +2.14 ! |
 | crypto_donchian_trend@v2 | +5.8R 19tr (+0.30R/tr ±0.81) score +0.61 n<100 | +26.7R 50tr (+0.53R/tr ±0.62) score +1.39 n<100 | +40.4R 75tr (+0.54R/tr ±0.48) score +1.80 n<100 | +67.8R 126tr (+0.54R/tr ±0.39) score +2.20 ! |
 | crypto_donchian_trend@v3 | -1.5R 24tr (-0.06R/tr ±0.76) score -0.13 n<100 | +15.1R 67tr (+0.22R/tr ±0.53) score +0.69 n<100 | +25.9R 106tr (+0.24R/tr ±0.42) score +0.92 | +31.1R 174tr (+0.18R/tr ±0.34) score +0.82 ! |
+| crypto_donchian_trend@v4 | +5.8R 19tr (+0.30R/tr ±0.81) score +0.61 n<100 | +30.6R 57tr (+0.54R/tr ±0.57) score +1.53 n<100 | +36.0R 100tr (+0.36R/tr ±0.38) score +1.52 | +55.0R 163tr (+0.34R/tr ±0.32) score +1.70 ! |
 | crypto_ma_momentum_d1@v1 | +4.3R 17tr (+0.25R/tr ±0.91) score +0.47 n<100 | +16.5R 59tr (+0.28R/tr ±0.46) score +1.00 n<100 | +11.7R 95tr (+0.12R/tr ±0.30) score +0.66 n<100 | +88.0R 138tr (+0.64R/tr ±0.98) score +1.07 ! |
 | crypto_weekend_monday_continuation_f@v1 | +7.6R 54tr (+0.14R/tr ±0.21) score +0.84 n<100 | +12.3R 175tr (+0.07R/tr ±0.12) score +0.83 | +21.7R 314tr (+0.07R/tr ±0.09) score +1.07 | -37.3R 574tr (-0.06R/tr ±0.06) score -1.39 ! |
 | disc_nas100_h1_252699_up06_f@v1 | -0.6R 74tr (-0.01R/tr ±0.13) score -0.10 n<100 | +18.4R 251tr (+0.07R/tr ±0.09) score +1.35 | +28.0R 408tr (+0.07R/tr ±0.07) score +1.61 | +9.1R 840tr (+0.01R/tr ±0.05) score +0.36 |
@@ -66,16 +66,18 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | index_tom_quarter_end@v1 | +6.0R 14tr (+0.43R/tr ±0.58) score +0.88 n<100 | -7.0R 45tr (-0.16R/tr ±0.26) score -0.69 n<100 | -5.5R 78tr (-0.07R/tr ±0.20) score -0.41 n<100 | +13.5R 144tr (+0.09R/tr ±0.15) score +0.71 |
 | index_trend_hold@v1 | +10.4R 100tr (+0.10R/tr ±0.10) score +1.40 | +15.7R 362tr (+0.04R/tr ±0.05) score +1.13 | +2.6R 625tr (+0.00R/tr ±0.03) score +0.17 | -32.6R 1215tr (-0.03R/tr ±0.02) score -1.58 |
 | keltner_breakout@v1 | -1.4R 554tr (-0.00R/tr ±0.07) score -0.04 | +109.0R 1641tr (+0.07R/tr ±0.05) score +1.84 | +106.0R 2660tr (+0.04R/tr ±0.04) score +1.46 | +131.1R 4926tr (+0.03R/tr ±0.03) score +1.33 ! |
+| keltner_breakout@v10 | +59.5R 370tr (+0.16R/tr ±0.14) score +1.53 | +204.0R 1129tr (+0.18R/tr ±0.09) score +3.01 | +159.2R 1728tr (+0.09R/tr ±0.07) score +2.02 | +232.9R 3139tr (+0.07R/tr ±0.05) score +2.20 ! |
 | keltner_breakout@v2 | +12.9R 259tr (+0.05R/tr ±0.11) score +0.62 | +81.0R 957tr (+0.08R/tr ±0.06) score +1.89 | +47.6R 1464tr (+0.03R/tr ±0.05) score +0.96 | +65.0R 2927tr (+0.02R/tr ±0.03) score +0.89 ! |
 | keltner_breakout@v3 | +16.3R 583tr (+0.03R/tr ±0.11) score +0.33 | +193.7R 1748tr (+0.11R/tr ±0.07) score +2.14 | +203.3R 2831tr (+0.07R/tr ±0.05) score +1.82 | +257.2R 5209tr (+0.05R/tr ±0.04) score +1.72 ! |
 | keltner_breakout@v4 | +14.4R 585tr (+0.02R/tr ±0.11) score +0.30 | +197.7R 1753tr (+0.11R/tr ±0.07) score +2.21 | +209.8R 2837tr (+0.07R/tr ±0.05) score +1.90 | +276.8R 5220tr (+0.05R/tr ±0.04) score +1.87 ! |
 | keltner_breakout@v5 | +45.1R 632tr (+0.07R/tr ±0.13) score +0.71 | +252.1R 1919tr (+0.13R/tr ±0.08) score +2.15 | +272.9R 3093tr (+0.09R/tr ±0.06) score +1.87 | +372.5R 5674tr (+0.07R/tr ±0.05) score +1.92 ! |
 | keltner_breakout@v6 | +24.8R 373tr (+0.07R/tr ±0.13) score +0.67 | +166.0R 1180tr (+0.14R/tr ±0.08) score +2.43 | +176.7R 1860tr (+0.10R/tr ±0.06) score +2.11 | +251.0R 3454tr (+0.07R/tr ±0.05) score +2.20 ! |
 | keltner_breakout@v7 | +29.7R 734tr (+0.04R/tr ±0.10) score +0.51 | +139.5R 2246tr (+0.06R/tr ±0.06) score +1.44 | +146.8R 3667tr (+0.04R/tr ±0.04) score +1.24 | +103.5R 6812tr (+0.02R/tr ±0.03) score +0.63 ! |
-| keltner_breakout@v8 | +24.8R 373tr (+0.07R/tr ±0.13) score +0.67 | +166.0R 1180tr (+0.14R/tr ±0.08) score +2.43 | +176.7R 1860tr (+0.10R/tr ±0.06) score +2.11 | +251.0R 3454tr (+0.07R/tr ±0.05) score +2.20 ! |
+| keltner_breakout@v9 | +43.9R 285tr (+0.15R/tr ±0.16) score +1.32 | 8/10 running | 0/10 empty | 0/10 empty |
 | keltner_d1_trend@v1 | +11.0R 46tr (+0.24R/tr ±0.47) score +0.83 n<100 | +38.6R 131tr (+0.29R/tr ±0.25) score +1.91 | +55.5R 197tr (+0.28R/tr ±0.20) score +2.26 | +43.4R 377tr (+0.12R/tr ±0.13) score +1.42 ! |
 | keltner_d1_trend@v2 | +26.4R 60tr (+0.44R/tr ±0.62) score +1.16 n<100 | +56.9R 184tr (+0.31R/tr ±0.26) score +1.82 | +79.8R 280tr (+0.29R/tr ±0.20) score +2.22 | +65.5R 539tr (+0.12R/tr ±0.13) score +1.48 ! |
 | keltner_d1_trend@v3 | +12.3R 41tr (+0.30R/tr ±0.52) score +0.96 n<100 | +39.2R 115tr (+0.34R/tr ±0.27) score +2.02 | +46.3R 152tr (+0.30R/tr ±0.24) score +2.03 | +40.1R 288tr (+0.14R/tr ±0.16) score +1.46 ! |
+| keltner_d1_trend@v4 | 0/8 empty | 0/8 empty | 0/8 held | 0/8 held |
 | keltner_first_pullback@v1 | -49.0R 124tr (-0.40R/tr ±0.18) score -3.19 | +8.4R 415tr (+0.02R/tr ±0.12) score +0.26 | +2.7R 675tr (+0.00R/tr ±0.10) score +0.07 | -82.0R 1281tr (-0.06R/tr ±0.07) score -1.50 ! |
 | liquidity_sweep_mtf_xauusd@v1 | -39.4R 29tr (-1.36R/tr ±0.14) score -3.74 n<100 | -44.0R 32tr (-1.38R/tr ±0.13) score -4.01 n<100 | -44.0R 32tr (-1.38R/tr ±0.13) score -4.00 n<100 | -49.0R 35tr (-1.40R/tr ±0.12) score -4.30 n<100 |
 | lw_vol_breakout_f@v1 | +17.5R 247tr (+0.07R/tr ±0.18) score +0.63 | +18.2R 732tr (+0.02R/tr ±0.10) score +0.40 | -36.5R 1210tr (-0.03R/tr ±0.08) score -0.63 | -5.2R 2350tr (-0.00R/tr ±0.06) score -0.06 |
@@ -106,9 +108,6 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | tokyo_fix_gotobi@v3 | +45.6R 174tr (+0.26R/tr ±0.08) score +2.90 | +93.8R 531tr (+0.18R/tr ±0.05) score +3.49 | +138.6R 873tr (+0.16R/tr ±0.04) score +4.37 | +135.3R 1755tr (+0.08R/tr ±0.02) score +3.46 |
 | tokyo_fix_gotobi@v4 | +20.5R 162tr (+0.13R/tr ±0.09) score +1.39 | +67.3R 492tr (+0.14R/tr ±0.06) score +2.32 | +102.9R 813tr (+0.13R/tr ±0.04) score +3.04 | +107.5R 1629tr (+0.07R/tr ±0.03) score +2.47 |
 | tokyo_fix_gotobi@v5 | +28.8R 162tr (+0.18R/tr ±0.06) score +2.76 | +64.0R 492tr (+0.13R/tr ±0.03) score +3.63 | +94.6R 813tr (+0.12R/tr ±0.02) score +4.60 | +95.4R 1629tr (+0.06R/tr ±0.02) score +3.79 |
-| tsmom_12m@v1 | +12.7R 66tr (+0.19R/tr ±0.18) score +1.22 n<100 | +13.1R 207tr (+0.06R/tr ±0.11) score +0.75 | +27.2R 348tr (+0.08R/tr ±0.08) score +1.15 | -7.9R 677tr (-0.01R/tr ±0.06) score -0.26 ! |
-| tsmom_12m@v2 | +24.5R 144tr (+0.17R/tr ±0.13) score +1.17 | +22.2R 447tr (+0.05R/tr ±0.08) score +0.64 | +9.8R 753tr (+0.01R/tr ±0.06) score +0.22 | -60.3R 1342tr (-0.04R/tr ±0.04) score -1.06 ! |
-| tsmom_12m@v3 | +13.2R 78tr (+0.17R/tr ±0.17) score +1.20 n<100 | +22.1R 242tr (+0.09R/tr ±0.11) score +1.10 | +34.5R 407tr (+0.08R/tr ±0.08) score +1.29 | -10.9R 760tr (-0.01R/tr ±0.06) score -0.32 ! |
 | tsmom_sign_12m_monthly@v1 | +3.6R 75tr (+0.05R/tr ±0.09) score +0.69 n<100 | +11.7R 206tr (+0.06R/tr ±0.06) score +1.08 | +9.6R 321tr (+0.03R/tr ±0.05) score +0.69 | -16.9R 686tr (-0.02R/tr ±0.03) score -0.91 ! |
 | turtle_fixed_bracket@v1 | +28.1R 96tr (+0.29R/tr ±0.30) score +1.55 n<100 | +12.0R 280tr (+0.04R/tr ±0.17) score +0.41 | +12.4R 433tr (+0.03R/tr ±0.14) score +0.33 | -66.0R 891tr (-0.07R/tr ±0.09) score -1.24 |
 | turtle_fixed_bracket@v2 | +38.8R 80tr (+0.49R/tr ±0.47) score +1.52 n<100 | +40.4R 266tr (+0.15R/tr ±0.20) score +1.14 | +15.2R 459tr (+0.03R/tr ±0.14) score +0.37 | -9.0R 925tr (-0.01R/tr ±0.10) score -0.15 |
@@ -149,31 +148,23 @@ Per period: the cells measured under an older cost model (`costs_v` in brackets)
 | supertrend_ema200_trend@v1 | v2 +0.118R/tr n=223 → +0.120R/tr n=223 4/4 | v2 +0.089R/tr n=639 → +0.093R/tr n=639 4/4 | v2 +0.036R/tr n=1004 → +0.040R/tr n=1004 4/4 | v2 +0.040R/tr n=1754 → +0.048R/tr n=1754 4/4 |
 | supertrend_ema200_trend@v2 | v2 +0.170R/tr n=169 → +0.172R/tr n=169 4/4 | v2 +0.108R/tr n=471 → +0.112R/tr n=471 4/4 | v2 +0.077R/tr n=755 → +0.081R/tr n=755 4/4 | v2 +0.087R/tr n=1312 → +0.096R/tr n=1312 4/4 |
 | supertrend_ema200_trend@v3 | v2 +0.220R/tr n=108 → +0.222R/tr n=108 4/4 | v2 +0.109R/tr n=313 → +0.112R/tr n=313 4/4 | v2 +0.092R/tr n=493 → +0.095R/tr n=493 4/4 | v2 +0.067R/tr n=882 → +0.074R/tr n=882 4/4 |
-| tsmom_12m@v1 | v2 +0.194R/tr n=66 → +0.192R/tr n=66 7/7 | v2 +0.065R/tr n=207 → +0.063R/tr n=207 7/7 | v2 +0.080R/tr n=348 → +0.078R/tr n=348 7/7 | v2 -0.005R/tr n=665 → -0.012R/tr n=677 7/7 |
-| tsmom_12m@v2 | v2 +0.174R/tr n=144 → +0.170R/tr n=144 13/13 | v2 +0.053R/tr n=447 → +0.050R/tr n=447 13/13 | v2 +0.018R/tr n=753 → +0.013R/tr n=753 13/13 | v2 -0.031R/tr n=1274 → -0.045R/tr n=1342 13/13 |
 | w52wh_long@v1 | v2 +0.087R/tr n=45 → +0.087R/tr n=45 3/3 | v2 +0.102R/tr n=85 → +0.102R/tr n=85 3/3 | v2 +0.131R/tr n=105 → +0.131R/tr n=105 3/3 | v2 +0.085R/tr n=227 → +0.083R/tr n=227 3/3 |
 | xagusd_h1_ema_cross@v1 | v2 +0.236R/tr n=14 → +0.243R/tr n=14 1/1 | v2 +0.236R/tr n=14 → +0.243R/tr n=14 1/1 | v2 +0.236R/tr n=14 → +0.243R/tr n=14 1/1 | v2 +0.208R/tr n=16 → +0.215R/tr n=16 1/1 |
 | xauusd_h4_breakout_ema@v1 | v2 +0.553R/tr n=43 → +0.554R/tr n=43 1/1 | v2 +0.380R/tr n=114 → +0.381R/tr n=114 1/1 | v2 +0.271R/tr n=168 → +0.272R/tr n=168 1/1 | v2 +0.100R/tr n=325 → +0.100R/tr n=325 1/1 |
 | xauusd_h4_donchian@v1 | v2 +0.694R/tr n=39 → +0.695R/tr n=39 1/1 | v2 +0.507R/tr n=103 → +0.507R/tr n=103 1/1 | v2 +0.317R/tr n=156 → +0.318R/tr n=156 1/1 | v2 +0.139R/tr n=291 → +0.140R/tr n=291 1/1 |
 
-5Y/10Y re-gated on the new 3Y result: 9 newly last in the queue (they ran under the old costs), 0 newly promising (they never ran), 0 still held
+5Y/10Y re-gated on the new 3Y result: 5 newly last in the queue (they ran under the old costs), 0 newly promising (they never ran), 0 still held
 Newly last in the queue:
 - ichimoku_tk_cloud@v1|US500|H1: 3Y -0.072R/tr n=187 → -0.118R/tr n=187
 - ichimoku_tk_cloud@v1|US500|H4: 3Y -0.006R/tr n=56 → -0.027R/tr n=56
 - ichimoku_tk_cloud@v1|US500|M30: 3Y -0.166R/tr n=274 → -0.192R/tr n=274
 - supertrend_ema200_trend@v3|BTCUSD|H1: 3Y -0.153R/tr n=102 → -0.150R/tr n=102
-- tsmom_12m@v1|BTCUSD|H4: 3Y n=0 → n=0
-- tsmom_12m@v1|EURUSD|H4: 3Y -0.227R/tr n=35 → -0.228R/tr n=35
-- tsmom_12m@v2|ETHUSD|H4: 3Y -0.061R/tr n=35 → -0.059R/tr n=35
-- tsmom_12m@v2|EURUSD|H4: 3Y -0.227R/tr n=35 → -0.228R/tr n=35
 - w52wh_long@v1|NAS100|H4: 3Y -0.104R/tr n=29 → -0.106R/tr n=29
 
 Data warnings (months without bars or thin ones):
 - apex_180d_breakout@v1|SOLUSD|H4|5Y: 11 of 60 months without bars (2021-04 .. 2022-02); 1 thin months (2022-03)
 - apex_180d_breakout@v1|ETHUSD|H4|10Y: 17 of 120 months without bars (2016-04 .. 2017-08); 2 thin months (2017-09, 2018-10)
 - apex_180d_breakout@v1|SOLUSD|H4|10Y: 71 of 120 months without bars (2016-04 .. 2022-02); 1 thin months (2022-03)
-- btc_asian_sweep_reclaim@v1|BTCUSD|M15|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
-- btc_asian_sweep_reclaim@v1|BTCUSD|H1|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
 - chandelier_exit_trend@v1|BTCUSD|H4|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
 - concretum_donchian_trend@v1|BTCUSD|H4|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
 - concretum_donchian_trend@v1|ETHUSD|H4|10Y: 17 of 120 months without bars (2016-04 .. 2017-08); 2 thin months (2017-09, 2018-10)
@@ -183,6 +174,8 @@ Data warnings (months without bars or thin ones):
 - crypto_donchian_trend@v2|ETHUSD|H4|10Y: 17 of 120 months without bars (2016-04 .. 2017-08); 2 thin months (2017-09, 2018-10)
 - crypto_donchian_trend@v3|BTCUSD|H4|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
 - crypto_donchian_trend@v3|ETHUSD|H4|10Y: 17 of 120 months without bars (2016-04 .. 2017-08); 2 thin months (2017-09, 2018-10)
+- crypto_donchian_trend@v4|BTCUSD|H4|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
+- crypto_donchian_trend@v4|ETHUSD|H4|10Y: 17 of 120 months without bars (2016-04 .. 2017-08); 2 thin months (2017-09, 2018-10)
 - crypto_ma_momentum_d1@v1|BTCUSD|H4|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
 - crypto_ma_momentum_d1@v1|ETHUSD|H4|10Y: 17 of 120 months without bars (2016-04 .. 2017-08); 2 thin months (2017-09, 2018-10)
 - crypto_weekend_monday_continuation_f@v1|BTCUSD|H4|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
@@ -191,6 +184,10 @@ Data warnings (months without bars or thin ones):
 - keltner_breakout@v1|BTCUSD|H4|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
 - keltner_breakout@v1|XTIUSD|H1|10Y: 15 of 120 months without bars (2016-04 .. 2017-06); 1 thin months (2017-07)
 - keltner_breakout@v1|XTIUSD|H4|10Y: 15 of 120 months without bars (2016-04 .. 2017-06); 1 thin months (2017-07)
+- keltner_breakout@v10|BTCUSD|H1|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
+- keltner_breakout@v10|BTCUSD|H4|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
+- keltner_breakout@v10|XTIUSD|H1|10Y: 15 of 120 months without bars (2016-04 .. 2017-06); 1 thin months (2017-07)
+- keltner_breakout@v10|XTIUSD|H4|10Y: 15 of 120 months without bars (2016-04 .. 2017-06); 1 thin months (2017-07)
 - keltner_breakout@v2|BTCUSD|H1|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
 - keltner_breakout@v2|BTCUSD|H4|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
 - keltner_breakout@v2|XTIUSD|H1|10Y: 15 of 120 months without bars (2016-04 .. 2017-06); 1 thin months (2017-07)
@@ -215,10 +212,6 @@ Data warnings (months without bars or thin ones):
 - keltner_breakout@v7|BTCUSD|H4|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
 - keltner_breakout@v7|XTIUSD|H1|10Y: 15 of 120 months without bars (2016-04 .. 2017-06); 1 thin months (2017-07)
 - keltner_breakout@v7|XTIUSD|H4|10Y: 15 of 120 months without bars (2016-04 .. 2017-06); 1 thin months (2017-07)
-- keltner_breakout@v8|BTCUSD|H1|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
-- keltner_breakout@v8|BTCUSD|H4|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
-- keltner_breakout@v8|XTIUSD|H1|10Y: 15 of 120 months without bars (2016-04 .. 2017-06); 1 thin months (2017-07)
-- keltner_breakout@v8|XTIUSD|H4|10Y: 15 of 120 months without bars (2016-04 .. 2017-06); 1 thin months (2017-07)
 - keltner_d1_trend@v1|BTCUSD|H4|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
 - keltner_d1_trend@v1|ETHUSD|H4|10Y: 17 of 120 months without bars (2016-04 .. 2017-08); 2 thin months (2017-09, 2018-10)
 - keltner_d1_trend@v2|BTCUSD|H4|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
@@ -252,13 +245,6 @@ Data warnings (months without bars or thin ones):
 - supertrend_ema200_trend@v8|BTCUSD|H4|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
 - supertrend_ema200_trend@v9|BTCUSD|H1|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
 - supertrend_ema200_trend@v9|BTCUSD|H4|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
-- tsmom_12m@v1|BTCUSD|H4|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
-- tsmom_12m@v1|XTIUSD|H4|10Y: 15 of 120 months without bars (2016-04 .. 2017-06); 1 thin months (2017-07)
-- tsmom_12m@v2|BTCUSD|H4|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
-- tsmom_12m@v2|XTIUSD|H4|10Y: 15 of 120 months without bars (2016-04 .. 2017-06); 1 thin months (2017-07)
-- tsmom_12m@v2|ETHUSD|H4|10Y: 17 of 120 months without bars (2016-04 .. 2017-08); 2 thin months (2017-09, 2018-10)
-- tsmom_12m@v3|BTCUSD|H4|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
-- tsmom_12m@v3|XTIUSD|H4|10Y: 15 of 120 months without bars (2016-04 .. 2017-06); 1 thin months (2017-07)
 - tsmom_sign_12m_monthly@v1|XTIUSD|H4|10Y: 15 of 120 months without bars (2016-04 .. 2017-06); 1 thin months (2017-07)
 - volatility_regime_momentum@v1|XTIUSD|H4|10Y: 15 of 120 months without bars (2016-04 .. 2017-06); 1 thin months (2017-07)
 - vortex_approx_15m@v1|BTCUSD|M15|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
