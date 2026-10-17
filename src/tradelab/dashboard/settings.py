@@ -20,6 +20,17 @@ def is_local_host(host: str | None) -> bool:
         return False
 
 
+TAILNET = ipaddress.ip_network("100.64.0.0/10")     # the address range Tailscale hands out
+
+
+def is_tailnet_host(host: str | None) -> bool:
+    """True for a Tailscale address (100.64.0.0/10): only devices on the owner's tailnet can reach it."""
+    try:
+        return ipaddress.ip_address((host or "").strip().strip("[]")) in TAILNET
+    except ValueError:
+        return False
+
+
 def _flag(name: str, default: str = "0") -> bool:
     return os.environ.get(name, default).strip().lower() in {"1", "true", "yes", "on"}
 
@@ -43,6 +54,7 @@ class Settings:
     cookie_secure: bool | None = None        # None = Secure only over https
     lab_url: str | None = None               # read the VPS Lab through its lab-api (docs/VPS.md); None = this machine
     lab_token: str = ""                       # LAB_TOKEN for that lab-api
+    trust_tailnet: bool = False              # DASHBOARD_TRUST_TAILNET: no login when published on a Tailscale address only
 
     def __post_init__(self):
         if self.auth not in {"none", "login"}:
@@ -63,6 +75,7 @@ class Settings:
             cookie_secure=None if secure is None else secure.strip().lower() in {"1", "true", "yes", "on"},
             lab_url=lab_url_from_env(),
             lab_token=(os.environ.get("LAB_TOKEN") or "").strip(),
+            trust_tailnet=_flag("DASHBOARD_TRUST_TAILNET"),
         )
 
     def unsafe_reason(self, bind_host: str | None = None) -> str | None:
@@ -72,5 +85,7 @@ class Settings:
         host = self.published_host or bind_host
         if host is None or is_local_host(host):
             return None
+        if self.trust_tailnet and self.published_host and is_tailnet_host(self.published_host):
+            return None                                  # owner, 2026-10-17: Tailscale is the lock (never a public address)
         return (f"DASHBOARD_AUTH=none but the panel is published on {host}. "
                 "Bind it to 127.0.0.1 or set DASHBOARD_AUTH=login (see docs/FRONTEND.md §7).")

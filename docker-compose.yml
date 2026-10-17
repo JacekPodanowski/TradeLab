@@ -165,6 +165,7 @@ services:
     environment:
       DASHBOARD_HOST: ${DASHBOARD_HOST:-127.0.0.1}        # where the port is published (login safety net); the VPS: its
                                                           # Tailscale address + DASHBOARD_AUTH=login (.env.vps), never public
+      DASHBOARD_TRUST_TAILNET: ${DASHBOARD_TRUST_TAILNET:-0}   # 1 = no login when DASHBOARD_HOST is a Tailscale address
       DASHBOARD_FIXTURES: ${DASHBOARD_FIXTURES:-0}        # 0 = real data; 1 = the design's sample data
     ports:
       - "${DASHBOARD_HOST:-127.0.0.1}:${DASHBOARD_PORT:-7777}:7777"

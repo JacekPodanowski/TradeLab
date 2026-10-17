@@ -149,3 +149,13 @@ def test_login_page_explains_missing_password(make_client, tmp_path):
     c = make_client(auth="login", auth_file=tmp_path / "none.json")
     assert "tradelab dashboard set-password" in c.get("/login").text
     assert sign_in(c).status_code == 401
+
+
+def test_no_login_is_accepted_only_on_a_tailscale_address_when_trusted(tmp_path):
+    from tradelab.dashboard.settings import Settings
+    mk = lambda host, trust: Settings(auth="none", published_host=host, repo_root=tmp_path, trust_tailnet=trust)
+    assert mk("100.104.120.1", True).unsafe_reason() is None             # the VPS: Tailscale is the lock
+    assert mk("100.104.120.1", False).unsafe_reason()                    # not trusted: still refused
+    assert mk("203.0.113.7", True).unsafe_reason()                       # a public address: always refused
+    assert mk("0.0.0.0", True).unsafe_reason() and mk("192.168.1.5", True).unsafe_reason()
+    assert mk("127.0.0.1", False).unsafe_reason() is None

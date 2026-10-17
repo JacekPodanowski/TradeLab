@@ -154,12 +154,15 @@ is the owner's (it needs the PC, the VPS and `.env`); nothing here reads or prin
 The PC has no front end: the owner often turns Docker off there. The `dashboard` service is in the `vps` profile and
 runs beside the Lab (reads its files directly: with `LAB_MODE=vps` the panel never builds a lab-api client). Open
 **http://vps1:7777** (MagicDNS; or http://100.x.y.z:7777) from the PC, a phone or any device on the tailnet.
-- **Safety, in layers:** (1) the port is published on the VPS's Tailscale address only (`DASHBOARD_HOST` in `.env.vps`,
-  the same address as `LAB_LINK_HOST`): not on the public IP, so nothing outside the tailnet can even connect; (2) the
-  panel's own login (`DASHBOARD_AUTH=login`, argon2, rate-limited, HttpOnly cookie; it refuses to start without a
-  password); (3) recommended in the Tailscale admin console: an ACL that lets only the owner's devices reach
+- **Safety:** the port is published on the VPS's Tailscale address only (`DASHBOARD_HOST` in `.env.vps`, the same
+  address as `LAB_LINK_HOST`): not on the public IP, so nothing outside the tailnet can even connect. **No password**
+  (owner, 2026-10-17: Tailscale is the lock): `DASHBOARD_AUTH=none` with `DASHBOARD_TRUST_TAILNET=1`, which the
+  safety net accepts only while `DASHBOARD_HOST` is a Tailscale address (100.64.0.0/10); on any other non-local
+  address it still refuses to start. Anyone on the tailnet gets in, so keep the tailnet to your own devices:
+  recommended in the Tailscale admin console: an ACL that lets only the owner's devices reach
   `vps1:7777`, and key expiry on every device (a lost phone drops off the tailnet by itself).
-- **Set or change the password** (on the VPS, in the repo folder):
+- **To bring the login back** (`DASHBOARD_AUTH=login`, drop `DASHBOARD_TRUST_TAILNET`), set a password first (on the
+  VPS, in the repo folder):
   `printf '%s
 ' 'new-password' | docker compose exec -T dashboard tradelab dashboard set-password --username jacek --password-stdin`
   (at least 10 characters; every session is logged out).
