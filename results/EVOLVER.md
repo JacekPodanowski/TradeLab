@@ -3,7 +3,7 @@
 Written by the research worker after each evolver step (T-43), from data/evolver/ (docs/EVOLUTION.md). The chains themselves, round by round: results/EVOLUTIONS.md.
 
 - **waits:** no
-- **climbing:** C-0303 nas100_macd_session@v2, stage variants, e0, round 1, since 2026-10-17T16:13, 14 backtests (1 from backfill cells), 40 queued
+- **climbing:** nothing
 
 ## Last search per family
 
@@ -61,7 +61,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 | london_breakout>EURUSD | london_breakout@v1>EURUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T17:58 | refused | 0.11 | 28 | 0 | no finding: best +trend_h1_l: d +0.04R < 0.10 p=0.17 (54 tried in the family) |
 | london_breakout>GBPUSD | london_breakout@v1>GBPUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T17:51 | refused | 0.10 | 28 | 0 | no finding: best +trend_h1_l: d +0.07R < 0.10 p=0.0471 (45 tried in the family) |
 | london_breakout_au | london_breakout_au@v1 · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 | 2026-10-06T17:25 | refused | 0.00 | 58 | 0 | no finding: best +adx_min: d +0.05R < 0.10 p=0.0251 (67 tried in the family) |
-| nas100_macd_session | nas100_macd_session@v1 · costs_v3 · climb4 | 2026-10-15T06:21 | too_few | 0.04 | 227 | 0 | too few trades to check (each evolution under 100 on check) |
+| nas100_macd_session | nas100_macd_session@v2 · costs_v3 · climb4 | 2026-10-17T16:21 | too_few | 0.12 | 116 | 2 | too few trades to check (each evolution under 100 on check) |
 | nas100_macd_us_session | nas100_macd_us_session@v1 · costs_v3 · climb4 | 2026-10-15T06:39 | too_few | 0.03 | 191 | 0 | too few trades to check (each evolution under 100 on check) |
 | nas100_midday_long | nas100_midday_long@v1 · costs_v3 · climb4 | 2026-10-15T06:24 | nothing | 0.05 | 194 | 0 | no evolution holds on check: at least the base's score there, on a total above 0 |
 | nas100_monday_ny_long | nas100_monday_ny_long@v1 · costs_v3 · climb4 | 2026-10-15T04:53 | nothing | 0.03 | 94 | 0 | no evolution: no step better on train, at full and half steps |
@@ -123,7 +123,6 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 
 ## Last 30 events
 
-- 2026-10-15T07:04 REFUSED ichimoku_dax_kumo variant=ichimoku_dax_kumo@v1 search=C-0288: too few trades to check (each evolution under 100 on check)
 - 2026-10-15T11:01 SEARCH tsmom_sign_12m_monthly variant=tsmom_sign_12m_monthly@v1 search=C-0289: climb (3Y +11.7R on 206, 5Y +9.6R on 321): train 2016-04-01..2023-04-01, check ..2026-04-01, 8 tracks
 - 2026-10-15T11:07 REFUSED tsmom_sign_12m_monthly variant=tsmom_sign_12m_monthly@v1 search=C-0289: no evolution: no step better on train, at full and half steps
 - 2026-10-15T14:07 SEARCH pension_rebalance_month_end variant=pension_rebalance_month_end@v1 search=C-0290: climb (10Y +0.3R on 425): train 2016-04-01..2023-04-01, check ..2026-04-01, 5 tracks
@@ -153,3 +152,4 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 - 2026-10-17T02:33 SEARCH h_ichimoku_tk_cloud variant=h_ichimoku_tk_cloud@v1 search=C-0302: climb (10Y +146.5R on 7282): train 2016-04-01..2023-04-01, check ..2026-04-01, 10 tracks
 - 2026-10-17T16:13 REFUSED h_ichimoku_tk_cloud variant=h_ichimoku_tk_cloud@v1 search=C-0302: the climb finds as much on shuffled prices: gain +1.430R a trade; 2 of 77 shuffled paths at least as good (best +5.318), p ≥ 0.030 > 0.02
 - 2026-10-17T16:13 SEARCH nas100_macd_session variant=nas100_macd_session@v2 search=C-0303: climb (10Y +20.6R on 648): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
+- 2026-10-17T16:21 REFUSED nas100_macd_session variant=nas100_macd_session@v2 search=C-0303: too few trades to check (each evolution under 100 on check)

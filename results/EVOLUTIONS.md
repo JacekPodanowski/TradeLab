@@ -2,7 +2,19 @@
 
 The evolver's climb (T-69, docs/EVOLUTION.md §4): from a family's best version, every round tries each tune param one step down and up and each optional filter on or off on **train** (and, T-144, up to 3 invented filters: cuts of the trades' own features, judged at 1.5 standard errors), keeps the steps better than the current best (total and R a trade higher, 80-125% of its trades, the gain >= 1 standard error, >= 60% of the years), combines them, and the round's best is evolution e<k>. **Check** (the last 36 months before the holdout) is read once, after the chain: the pick is the latest evolution at least the base's total and R a trade there, on >= 100 trades. Hints = how far the round's starting trades went (MFE, from the backtest's own record): the why of a change, never its judge.
 
-**Now:** C-0303 nas100_macd_session@v2 (10Y +20.6R on 648), stage variants, e0 after 1 round(s); each round's numbers below once it ends.
+## nas100_macd_session: C-0303 from nas100_macd_session@v2 · 2026-10-17 · **too_few**
+
+too few trades to check (each evolution under 100 on check). Qualified by 10Y +20.6R on 648; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 116 backtests (2 from backfill cells), 0.12 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | +inv_range100_min [invented: range100 >= 0.561]; +inv_range20_long_min [invented: range20 >= 0.882 (long)]; +inv_trend_long_min [invented: trend >= 2.052 (long)] | +5.9R (+0.014R/tr, 423, score 0.29) | +26.3R (+0.204R/tr, 129, score 2.37) | 25 (invented: range100 >= 0.561, range20 >= 0.882 (long), trend >= 2.052 (long); 125 cuts made) | 3 | losers at +1R first 3%, winners' MFE 1.17R, TP 40%, stops back +1R 22% | yes |
+| 2 | e2 | - | +26.3R (+0.204R/tr, 129, score 2.37) | - | 25 | 0 | losers at +1R first 0%, winners' MFE 1.16R, TP 49%, stops back +1R 23% | no |
+| 3 (½ step) | e2 | - | +26.3R (+0.204R/tr, 129, score 2.37) | - | 6 | 0 | losers at +1R first 0%, winners' MFE 1.16R, TP 49%, stops back +1R 23% | no |
+
+Check (base: +14.7R (+0.065R/tr, 225, score 0.97)):
+
+- e1 (+inv_range100_min [invented: range100 >= 0.561]; +inv_range20_long_min [invented: range20 >= 0.882 (long)]; +inv_trend_long_min [invented: trend >= 2.052 (long)]): train +26.3R (+0.204R/tr, 129, score 2.37), check +23.6R (+0.319R/tr, 74): 74 trades < 100
 
 ## h_ichimoku_tk_cloud: C-0302 from h_ichimoku_tk_cloud@v1 · 2026-10-17 · **noise**
 
