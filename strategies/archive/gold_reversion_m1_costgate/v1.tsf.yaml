@@ -1,0 +1,176 @@
+# Harvested from explore-20261016-2314#1 by the free research agents (2026-10-17); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: gold_reversion_m1_costgate
+  version: 1
+  name: XAUUSD M1 Z-score Mean-Reversion Cost-Gate
+  author: webharvester
+  created: '2026-10-17'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD. M1 Z-score mean reversion as coded in n30dyn4m1c/gold-pro-scalper (TickRobust):
+    buy when the closed-bar Z of close vs SMA/StdDev(20) is <= -2.2 and the last bar stopped making lower closes; sell mirrored.
+    Only in a ranging market (ADX <= 22), with ATR between 0.4x and 2.0x its 50-bar average, with the H1 SMA(50) trend, and
+    only when StdDev >= 3.0x and distance-to-mean >= 4.0x the round-trip cost. Exit when Z reverts inside +-0.2; SL 2.5 ATR;
+    break-even after ~1 ATR; max hold 40 bars; entry window 10:00-19:59.
+
+    '
+  tags:
+  - mean-reversion
+  - zscore
+  - cost-gate
+  - xauusd
+  - scalper
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261016-2314#1
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - M1
+  context_timeframes:
+  - H1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - '10:00'
+    - '19:59'
+  flatten:
+    before_weekend: true
+  max_hold_bars: $max_hold_bars
+params:
+  z_len: 20
+  entry_z: 2.2
+  exit_z: 0.2
+  sd_mult: 3.0
+  tp_mult: 4.0
+  rt_cost: 0.22
+  adx_len: 14
+  adx_max: 22.0
+  atr_len: 14
+  atr_avg_len: 50
+  max_atr_ratio: 2.0
+  min_atr_ratio: 0.4
+  sl_atr: 2.5
+  be_r: 0.4
+  max_hold_bars: 40
+  h1_sma: 50
+indicators:
+  ma:
+    fn: sma
+    length: $z_len
+  sd:
+    fn: stdev
+    length: $z_len
+  atr:
+    fn: atr
+    length: $atr_len
+  adx:
+    fn: adx
+    length: $adx_len
+  h1ma:
+    fn: sma
+    length: $h1_sma
+    tf: H1
+filters:
+  both:
+  - name: adx_ranging
+    when: adx.adx <= $adx_max
+  - name: atr_not_spike
+    when: atr <= $max_atr_ratio * mean(atr, $atr_avg_len)
+  - name: atr_not_dead
+    when: atr >= $min_atr_ratio * mean(atr, $atr_avg_len)
+  - name: sd_gate
+    when: sd >= $sd_mult * $rt_cost
+  - name: dist_gate
+    when: abs(close - ma) >= $tp_mult * $rt_cost
+  long:
+  - name: h1_trend_up
+    when: close > h1ma
+  short:
+  - name: h1_trend_down
+    when: close < h1ma
+open:
+  long:
+    trigger: zscore(close, $z_len) <= -$entry_z and close >= close[1]
+    order:
+      type: market
+  short:
+    trigger: zscore(close, $z_len) >= $entry_z and close <= close[1]
+    order:
+      type: market
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  break_even:
+    at_r: $be_r
+    lock_r: 0
+  exit_when:
+    long: zscore(close, $z_len) >= -$exit_z
+    short: zscore(close, $z_len) <= $exit_z
+evolution:
+  tune:
+    entry_z:
+      role: entry
+      min: 1.8
+      max: 2.8
+      step: 0.2
+    exit_z:
+      role: exit
+      min: 0.0
+      max: 0.6
+      step: 0.2
+    sd_mult:
+      role: filter
+      min: 2.0
+      max: 5.0
+      step: 0.5
+    tp_mult:
+      role: filter
+      min: 2.0
+      max: 6.0
+      step: 0.5
+    adx_max:
+      role: filter
+      min: 18.0
+      max: 30.0
+      step: 2.0
+    max_atr_ratio:
+      role: filter
+      min: 1.5
+      max: 3.0
+      step: 0.5
+    min_atr_ratio:
+      role: filter
+      min: 0.2
+      max: 0.6
+      step: 0.1
+    sl_atr:
+      role: stop
+      min: 1.5
+      max: 3.5
+      step: 0.5
+    be_r:
+      role: exit
+      min: 0.2
+      max: 0.8
+      step: 0.2
+    max_hold_bars:
+      role: exit
+      min: 20
+      max: 80
+      step: 10
+  constraints:
+  - tp_mult >= sd_mult
+risk:
+  size: default

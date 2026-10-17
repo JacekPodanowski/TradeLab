@@ -3,10 +3,11 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- nothing
+- strategy **gold_reversion_m1_costgate**: 3Y -0.14R/tr ±0.10 on 144: loses now, the interval is below 0
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-17 · **tsmom_12m** · 3Y +0.063R/tr on 207 works now, but 10Y -7.9R (-0.01R/tr) on 677: a new regime, or luck?; 7 days with the Inventor, no new version
+- strategy: 2026-10-17 · **gold_reversion_m1_costgate** · 3Y -0.14R/tr ±0.10 on 144: loses now, the interval is below 0
 - strategy: 2026-10-17 · **btc_asian_sweep_reclaim** · 3Y +0.047R/tr on 422 works now, but 10Y -107.6R (-0.11R/tr) on 997: a new regime, or luck?; 7 days with the Inventor, no new version
 - strategy: 2026-10-16 · **xauusd_asia_drift** · 3Y +0.044R/tr on 771 works now, but 10Y -105.8R (-0.04R/tr) on 2576: a new regime, or luck?; 7 days with the Inventor, no new version
 - strategy: 2026-10-16 · **tokyo_fix_runup_long** · 3Y -0.06R/tr ±0.05 on 492: loses now, the interval is below 0

@@ -133,3 +133,4 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-16 · **expiry_overnight_long** · 5Y -0.15R/tr ±0.12 on 118: loses now, the interval is below 0
 - 2026-10-17 · **btc_asian_sweep_reclaim** · 3Y +0.047R/tr on 422 works now, but 10Y -107.6R (-0.11R/tr) on 997: a new regime, or luck?; 7 days with the Inventor, no new version
 - 2026-10-17 · **tsmom_12m** · 3Y +0.063R/tr on 207 works now, but 10Y -7.9R (-0.01R/tr) on 677: a new regime, or luck?; 7 days with the Inventor, no new version
+- 2026-10-17 · **gold_reversion_m1_costgate** · 3Y -0.14R/tr ±0.10 on 144: loses now, the interval is below 0
