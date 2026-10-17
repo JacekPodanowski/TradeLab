@@ -30,6 +30,7 @@ The date of the owner's last audit: when the owner reads the brief and clears th
 
 ## Keeper
 
+- 2026-10-17 10:20 UTC · the Lab ok (doctor's 4 fails checked: Trader trading, nightly reds fixed on main); T-166 closed (NAS100 slippage job); harvester still timing out, not restarted again (the owner's choice of free model, For the Manager)
 - 2026-10-16 10:20 UTC · harvester restarted (its free topics time out again since 10-15); two candidates for the owner (ger40 v7, tokyo v5: placebo and 3x stress pass, not switched); T-154 skipped (PC only)
 - 2026-10-15 22:25 UTC · harvester restarted (its free topics still time out; T-145 watches); T-151 done; T-133: the six discovered formations are needs_more_data and their charts are missing (T-163 to Opus 2); three switch candidates for the owner (For you)
 
