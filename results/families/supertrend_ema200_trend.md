@@ -1,4 +1,4 @@
-# FAMILY supertrend_ema200_trend | GENERAL | versions 5/10
+# FAMILY supertrend_ema200_trend | GENERAL | versions 6/10
 [GENERAL] Works on: BTCUSD, XAUUSD. On H1 and H4, go long when the Supertrend (10, 3) flips up while the close is above the EMA 200 (short: the mirror); no target, the trade is held until the Supertrend flips back, with a wide 5-ATR safety stop. Source: "Bitcoin SuperFlip" (TradingView, open source,
 
 ## LINEAGE (live)
@@ -43,6 +43,7 @@
 |supertrend_ema200_trend@v4|XAUUSD@H4|1Y|20|+0.93|+0.04..+1.83|4.2|n<100|
 |supertrend_ema200_trend@v7|XAUUSD@H4|1Y|20|+0.93|+0.04..+1.82|4.2|n<100|
 |supertrend_ema200_trend@v12|XAUUSD@H4|1Y|27|+0.89|+0.23..+1.54|5.3|n<100|
+|supertrend_ema200_trend@v13|XAUUSD@H4|1Y|27|+0.89|+0.23..+1.54|5.3|n<100|
 |supertrend_ema200_trend@v10|XAUUSD@H4|1Y|19|+0.89|+0.09..+1.68|5.7|n<100|
 |supertrend_ema200_trend@v11|XAUUSD@H1|3Y|72|+0.58|+0.22..+0.94|2.6|n<100|
 |supertrend_ema200_trend@v6|XAUUSD@H4|3Y|38|+0.57|+0.07..+1.07|2.5|n<100|
@@ -53,8 +54,7 @@
 |supertrend_ema200_trend@v11|XAUUSD@H1|1Y|25|+0.53|-0.03..+1.09|2.9|n<100|
 |supertrend_ema200_trend@v9|XAUUSD@H4|1Y|31|+0.46|-0.03..+0.95|2.6|n<100|
 |supertrend_ema200_trend@v3|XAUUSD@H1|3Y|75|+0.46|+0.04..+0.87|1.9|n<100|
+|supertrend_ema200_trend@v13|XAUUSD@H4|3Y|74|+0.44|+0.14..+0.75|2.5|n<100|
 |supertrend_ema200_trend@v4|XAUUSD@H4|3Y|57|+0.42|+0.02..+0.83|2.1|n<100|
 |supertrend_ema200_trend@v7|XAUUSD@H4|3Y|57|+0.42|+0.02..+0.83|2.1|n<100|
-|supertrend_ema200_trend@v12|XAUUSD@H4|3Y|83|+0.40|+0.11..+0.69|2.3|n<100|
-|supertrend_ema200_trend@v5|XAUUSD@H1|1Y|33|+0.39|-0.08..+0.85|2.0|n<100|
-(+172 more → data/backtests.csv)
+(+188 more → data/backtests.csv)

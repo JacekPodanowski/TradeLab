@@ -1,5 +1,5 @@
-# FAMILY crypto_donchian_trend | GENERAL | versions 3/10
-[GENERAL] Works on: BTCUSD, ETHUSD H4. v1 (long on a close above the 20-day Donchian high, a 4 ATR stop, 30 days at most) and one change: a 10-day channel instead of 20.
+# FAMILY crypto_donchian_trend | GENERAL | versions 4/10
+[GENERAL] Works on: BTCUSD, ETHUSD H4. v2 (long on a close above the 20-day Donchian high, out below the channel middle, a 4 ATR stop, 30 days at most) and one change: its mirror short (a close below the 20-day low, out above the middle), only while the 12-month return is below 0 (365 daily bars: cr
 
 ## LINEAGE (live)
 -
@@ -26,16 +26,16 @@
 |crypto_donchian_trend@v1|BTCUSD@H4|3Y|24|+0.67|-0.51..+1.86|2.0|n<100|
 |crypto_donchian_trend@v2|BTCUSD@H4|10Y|68|+0.59|-0.01..+1.19|1.9|n<100|
 |crypto_donchian_trend@v2|ETHUSD@H4|3Y|23|+0.59|-0.35..+1.53|2.1|n<100|
+|crypto_donchian_trend@v4|ETHUSD@H4|3Y|28|+0.56|-0.25..+1.37|2.1|n<100|
 |crypto_donchian_trend@v1|BTCUSD@H4|5Y|37|+0.54|-0.30..+1.39|1.8|n<100|
 |crypto_donchian_trend@v1|ETHUSD@H4|10Y|55|+0.54|-0.11..+1.19|1.7|n<100|
+|crypto_donchian_trend@v4|BTCUSD@H4|3Y|29|+0.52|-0.35..+1.38|2.0|n<100|
+|crypto_donchian_trend@v4|ETHUSD@H4|5Y|48|+0.50|-0.04..+1.04|2.0|n<100|
 |crypto_donchian_trend@v2|BTCUSD@H4|3Y|27|+0.49|-0.42..+1.40|1.9|n<100|
 |crypto_donchian_trend@v2|ETHUSD@H4|10Y|58|+0.48|-0.01..+0.97|1.9|n<100|
+|crypto_donchian_trend@v4|BTCUSD@H4|10Y|84|+0.42|-0.08..+0.92|1.6|n<100|
 |crypto_donchian_trend@v3|ETHUSD@H4|5Y|52|+0.41|-0.23..+1.05|1.6|n<100|
 |crypto_donchian_trend@v2|ETHUSD@H4|1Y|10|+0.38|-0.90..+1.65|1.6|n<100|
+|crypto_donchian_trend@v4|ETHUSD@H4|1Y|10|+0.38|-0.90..+1.65|1.6|n<100|
 |crypto_donchian_trend@v2|BTCUSD@H4|5Y|41|+0.36|-0.33..+1.06|1.6|n<100|
-|crypto_donchian_trend@v3|ETHUSD@H4|3Y|33|+0.35|-0.49..+1.20|1.5|n<100|
-|crypto_donchian_trend@v2|BTCUSD@H4|1Y|9|+0.22|-1.15..+1.59|1.4|n<100|
-|crypto_donchian_trend@v3|ETHUSD@H4|1Y|12|+0.21|-1.12..+1.53|1.3|n<100|
-|crypto_donchian_trend@v3|ETHUSD@H4|10Y|83|+0.19|-0.31..+0.69|1.2|n<100|
-|crypto_donchian_trend@v3|BTCUSD@H4|10Y|91|+0.17|-0.32..+0.66|1.2|n<100|
-(+4 more → data/backtests.csv)
+(+12 more → data/backtests.csv)
