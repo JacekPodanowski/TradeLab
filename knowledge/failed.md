@@ -359,6 +359,7 @@ adds a line whenever a test fails (knowledge/README.md). The full files are in `
 - **Gold Asia-session drift** · strategy xauusd_asia_drift → archived: 3Y +0.044R/tr on 771 works now, but 10Y -105.8R (-0.04R/tr) on 2576: a new regime, or luck?; 7 days with the Inventor, no new version (2026-10-16)
 - **Tokyo fix run-up long (gotobi / month-end), into the 09:55 fix** · strategy tokyo_fix_runup_long → archived: 3Y -0.06R/tr ±0.05 on 492: loses now, the interval is below 0 (2026-10-16)
 - **12-month time-series momentum, monthly** · strategy tsmom_12m → archived: 3Y +0.063R/tr on 207 works now, but 10Y -7.9R (-0.01R/tr) on 677: a new regime, or luck?; 7 days with the Inventor, no new version (2026-10-17)
+- **Buy the daily Keltner breakdown inside a falling year (the squeeze of the late shorts)** · strategy bear_year_breakdown_reversal → archived: 10Y -0.097R/tr on 155 (not above +0.02: no edge now), 10Y -15.1R (-0.10R/tr) on 155: none overall (2026-10-17)
 ## Filters
 - **H4 / daily market-structure trend, room to the next H1 level** (levels-trend-filters-orb, -others, 2026-10-06) · no family improved: + and - within each other's intervals (index_orb 10Y +trend_d1 +0.16 vs -trend_d1 +0.14)
 - **Narrow CPR, beyond yesterday's high/low, easier open, daily EMA 50/200, beyond yesterday's first 5-minute bar** (orb-research-filters, 2026-10-06) · none passes for index_orb or nas100_orb30_break; narrow CPR was the worse side (index_orb 10Y +0.06 vs wide +0.22, intervals overlapping)

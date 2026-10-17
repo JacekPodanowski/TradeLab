@@ -3,7 +3,7 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- nothing
+- strategy **bear_year_breakdown_reversal**: 10Y -0.097R/tr on 155 (not above +0.02: no edge now), 10Y -15.1R (-0.10R/tr) on 155: none overall
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-17 · **xtiusd_pre_eia_drift** · 3Y -0.12R/tr ±0.07 on 154: loses now, the interval is below 0
@@ -14,6 +14,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-10-17 · **gold_reversion_m1_costgate** · 3Y -0.14R/tr ±0.10 on 144: loses now, the interval is below 0
 - strategy: 2026-10-17 · **eia_ng_storage_short** · 3Y -0.26R/tr ±0.09 on 154: loses now, the interval is below 0
 - strategy: 2026-10-17 · **btc_asian_sweep_reclaim** · 3Y +0.047R/tr on 422 works now, but 10Y -107.6R (-0.11R/tr) on 997: a new regime, or luck?; 7 days with the Inventor, no new version
+- strategy: 2026-10-17 · **bear_year_breakdown_reversal** · 10Y -0.097R/tr on 155 (not above +0.02: no edge now), 10Y -15.1R (-0.10R/tr) on 155: none overall
 - strategy: 2026-10-16 · **xauusd_asia_drift** · 3Y +0.044R/tr on 771 works now, but 10Y -105.8R (-0.04R/tr) on 2576: a new regime, or luck?; 7 days with the Inventor, no new version
 - strategy: 2026-10-16 · **tokyo_fix_runup_long** · 3Y -0.06R/tr ±0.05 on 492: loses now, the interval is below 0
 - strategy: 2026-10-16 · **thestrat_ftfc** · 3Y -0.11R/tr ±0.01 on 61058: loses now, the interval is below 0

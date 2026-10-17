@@ -13,14 +13,14 @@ Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only 
 - formation verdicts: 2 new or moved → results/formations/INDEX.md:
   - vol_control_relever_wide: needs_more_data (inconclusive: excess +0.08 R, q 0.767; as a trade +0.08R after costs on 147)
   - vol_control_relever: needs_more_data (55 events < 100)
-- job answers: 20 new → results/jobs/<name>.md: auto-placebo-h_ichimoku_tk_cloud-v1, auto-placebo-keltner_breakout-v10, auto-placebo-keltner_breakout-v9 …
+- job answers: 21 new → results/jobs/<name>.md: auto-placebo-h_ichimoku_tk_cloud-v1, auto-placebo-keltner_breakout-v10, auto-placebo-keltner_breakout-v9 …
 - evolver: 1 search(es) → results/EVOLVER.md: 1 kept, 0 refused, 0 error(s)
   - keltner_breakout: nothing (no evolution: no step better on train, at full and half steps)
 - drafts from the free agents → research/intake.jsonl: 11 archived, 12 imported
-- archived: 14 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- archived: 15 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-17 · **btc_asian_sweep_reclaim** · 3Y +0.047R/tr on 422 works now, but 10Y -107.6R (-0.11R/tr) on 997: a new regime, or 
   - 2026-10-17 · **tsmom_12m** · 3Y +0.063R/tr on 207 works now, but 10Y -7.9R (-0.01R/tr) on 677: a new regime, or luck?; 7 days wi
-  - … 12 more
+  - … 13 more
 - nothing new: version switches, strategies from formations
 
 Decisions left for the Manager:
@@ -32,15 +32,16 @@ Decisions left for the Manager:
 
 ## Inventor: since its last run (2026-10-17 06:20, eae3e96)
 - backfill: 2 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
-  - bear_year_breakdown_reversal@v1 (new): 3Y -0.15R/tr ±0.27 on 15 · 5Y running · 10Y running
-  - nas100_macd_session@v2 (new): 3Y running · 5Y running · 10Y running
+  - nas100_macd_session@v2 (new): 3Y +0.07R/tr ±0.11 on 225 · 5Y +0.09R/tr ±0.09 on 360 · 10Y +0.03R/tr ±0.06 on 648
+  - bear_year_breakdown_reversal@v1 (new): 3Y -0.15R/tr ±0.27 on 15 · 5Y +0.03R/tr ±0.14 on 73 · 10Y -0.10R/tr ±0.10 on 155
 - formation verdicts: 2 new or moved → results/formations/INDEX.md:
   - vol_control_relever_wide: needs_more_data (inconclusive: excess +0.08 R, q 0.767; as a trade +0.08R after costs on 147)
   - vol_control_relever: needs_more_data (55 events < 100)
-- job answers: 7 new → results/jobs/<name>.md: auto-regime-envelope_reversion_index-v1, auto-regime-golden_master-v10, auto-regime-keltner_d1_trend-v4 …
-- archived: 2 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- job answers: 8 new → results/jobs/<name>.md: auto-regime-envelope_reversion_index-v1, auto-regime-golden_master-v10, auto-regime-keltner_d1_trend-v4 …
+- archived: 3 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+  - 2026-10-17 · **bear_year_breakdown_reversal** · 10Y -0.097R/tr on 155 (not above +0.02: no edge now), 10Y -15.1R (-0.10R/tr) on 
   - 2026-10-17 · **trend_consensus_flip** · rejected; 767 events; excess +0.01 R; as a trade -0.02R after costs on 863
-  - 2026-10-17 · **vol_control_relever** · superseded by vol_control_relever_wide (the same claim on more data: needs_more_data); 55
+  - … 1 more
 - nothing new: evolver searches, imports, version switches, strategies from formations
 
 Decisions left for the Inventor:
