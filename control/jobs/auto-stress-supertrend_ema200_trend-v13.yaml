@@ -1,0 +1,15 @@
+# Written by the Lab (research/candidates.py; owner, 2026-10-06): supertrend_ema200_trend@v13 is profitable in every
+# backfill period (results/BACKFILL.md), a candidate for a good strategy, so it is tested at once.
+job: backtest
+question: Does supertrend_ema200_trend@v13 keep its result at 3 times the model's
+  slippage?
+strategies:
+- supertrend_ema200_trend@v13
+periods:
+- 5Y
+- 10Y
+costs:
+  BTCUSD:
+    slippage: 30.0
+  XAUUSD:
+    slippage: 0.3
