@@ -30,22 +30,8 @@ Decisions left for the Manager:
 - with the Inventor (7 days): apex_180d_breakout, concretum_donchian_trend, crypto_weekend_monday_continuation_f, ftse_rebalance_auction_short, fx_carry_calm …
 - formations inconclusive on all 10 years: fear_index_extreme_fear_rebound_wide, fear_index_sharp_drop_rebound_wide, trend_crash_rebound_wide, disc_audusd_h1_252699_down06, disc_audusd_h4_252699_down01 …
 
-## Inventor: since its last run (2026-10-17 00:23, ca6dac8)
-- backfill: 7 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
-  - keltner_breakout@v9 (new): 3Y +0.21R/tr ±0.09 on 981 · 5Y +0.15R/tr ±0.08 on 1212 · 10Y +0.12R/tr ±0.06 on 2205
-  - keltner_breakout@v10 (new): 3Y +0.18R/tr ±0.09 on 1129 · 5Y +0.09R/tr ±0.07 on 1728 · 10Y +0.07R/tr ±0.05 on 3139
-  - h_ichimoku_tk_cloud@v1 (new): 3Y +0.04R/tr ±0.05 on 2293 · 5Y +0.05R/tr ±0.04 on 3834 · 10Y +0.02R/tr ±0.03 on 7282
-  - … 4 more
-- formation verdicts: 2 new or moved → results/formations/INDEX.md:
-  - gold_r5_last_half_hour_momentum: rejected (no edge: excess +0.02 R, 90% CI top +0.03 < 0.1; as a trade -0.09R after costs on 2496)
-  - silver_r12_last_half_hour_momentum: rejected (no edge: excess +0.00 R, 90% CI top +0.02 < 0.1; as a trade -0.47R after costs on 2434)
-- job answers: 14 new → results/jobs/<name>.md: auto-placebo-h_ichimoku_tk_cloud-v1, auto-placebo-keltner_breakout-v10, auto-placebo-keltner_breakout-v9 …
-- drafts from the free agents → research/intake.jsonl: 10 archived, 12 imported
-- archived: 10 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
-  - 2026-10-17 · **gold_reversion_m1_costgate** · 3Y -0.14R/tr ±0.10 on 144: loses now, the interval is below 0
-  - 2026-10-17 · **eia_ng_storage_short** · 3Y -0.26R/tr ±0.09 on 154: loses now, the interval is below 0
-  - … 8 more
-- nothing new: evolver searches, version switches, strategies from formations
+## Inventor: since its last run (2026-10-17 06:20, eae3e96)
+- nothing new: backfill, formation verdicts, job answers, evolver searches, imports, archived, version switches, strategies from formations
 
 Decisions left for the Inventor:
 - with the Inventor (7 days): apex_180d_breakout, concretum_donchian_trend, crypto_weekend_monday_continuation_f, ftse_rebalance_auction_short, fx_carry_calm …
