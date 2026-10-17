@@ -3,7 +3,7 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- formation **vol_control_relever**: superseded by vol_control_relever_wide (the same claim on more data: needs_more_data); 55 events; excess +0.06 R
+- nothing
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-17 · **xtiusd_pre_eia_drift** · 3Y -0.12R/tr ±0.07 on 154: loses now, the interval is below 0
