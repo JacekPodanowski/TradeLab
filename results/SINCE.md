@@ -6,9 +6,9 @@ Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only 
 
 ## Manager: since its last run (2026-10-16 23:21, 5096fe8)
 - backfill: 4 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
+  - keltner_breakout@v9 (new): 3Y +0.21R/tr ±0.09 on 981 · 5Y +0.15R/tr ±0.08 on 1212 · 10Y +0.12R/tr ±0.06 on 2205
   - keltner_breakout@v10 (new): 3Y +0.18R/tr ±0.09 on 1129 · 5Y +0.09R/tr ±0.07 on 1728 · 10Y +0.07R/tr ±0.05 on 3139
   - crypto_donchian_trend@v4 (new): 3Y +0.54R/tr ±0.57 on 57 · 5Y +0.36R/tr ±0.38 on 100 · 10Y +0.34R/tr ±0.32 on 163
-  - keltner_breakout@v9 (new): 3Y running · 5Y running · 10Y running
   - … 1 more
 - evolver: 1 search(es) → results/EVOLVER.md: 1 kept, 0 refused, 0 error(s)
   - keltner_breakout: nothing (no evolution: no step better on train, at full and half steps)
@@ -19,7 +19,7 @@ Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only 
 - nothing new: formation verdicts, job answers, version switches, strategies from formations
 
 Decisions left for the Manager:
-- survivors to check: bb_rsi_mean_reversion_h4@v1 (both tests answered); bb_rsi_mean_reversion_h4@v2 (both tests answered); envelope_reversion_index@v1 (both tests answered) … (65 in all) → results/BACKFILL.md, results/jobs/
+- survivors to check: bb_rsi_mean_reversion_h4@v1 (both tests answered); bb_rsi_mean_reversion_h4@v2 (both tests answered); envelope_reversion_index@v1 (both tests answered) … (66 in all) → results/BACKFILL.md, results/jobs/
 - harvested drafts that survived (review against the item's Rules, MANAGER.md task 4): xauusd_h4_donchian, xauusd_h4_breakout_ema, golden_master, bb_rsi_mean_reversion_h4, ger40_h1_dual_ma_long_trend …
 - 'looks broken' items: 9 → results/ARCHIVE.md: strategy apex_180d_breakout: v1: 31 trades over 10Y (under 100): untes; strategy concretum_donchian_trend: v1: 41 trades over 10Y (under 100):; strategy ftse_rebalance_auction_short: v1: 40 trades over 10Y (under 1 …
 - with the Inventor (7 days): apex_180d_breakout, concretum_donchian_trend, crypto_weekend_monday_continuation_f, ftse_rebalance_auction_short, fx_carry_calm …
@@ -27,9 +27,9 @@ Decisions left for the Manager:
 
 ## Inventor: since its last run (2026-10-17 00:23, ca6dac8)
 - backfill: 4 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
+  - keltner_breakout@v9 (new): 3Y +0.21R/tr ±0.09 on 981 · 5Y +0.15R/tr ±0.08 on 1212 · 10Y +0.12R/tr ±0.06 on 2205
   - keltner_breakout@v10 (new): 3Y +0.18R/tr ±0.09 on 1129 · 5Y +0.09R/tr ±0.07 on 1728 · 10Y +0.07R/tr ±0.05 on 3139
   - crypto_donchian_trend@v4 (new): 3Y +0.54R/tr ±0.57 on 57 · 5Y +0.36R/tr ±0.38 on 100 · 10Y +0.34R/tr ±0.32 on 163
-  - keltner_breakout@v9 (new): 3Y running · 5Y running · 10Y running
   - … 1 more
 - nothing new: formation verdicts, job answers, evolver searches, imports, archived, version switches, strategies from formations
 
