@@ -366,6 +366,16 @@ def nightly_tests(src: Source, now: datetime) -> list[Check]:
                   "" if ok else "pytest path=tests", "" if ok else "the red tests and their last authors are in results/TESTS.md")]
 
 
+def todo_shape(src: Source) -> list[Check]:
+    text = src.read("TODO.md")
+    if text is None:
+        return []
+    from . import todocheck
+    bad = todocheck.check(text)
+    return [Check("TODO.md shape", not bad, "; ".join(bad[:3]) + (f" (+{len(bad) - 3} more)" if len(bad) > 3 else "") or "sections once and in order, no task id twice",
+                  "", "run `tradelab todo check`; fix the file (a pasted copy of a section is the usual cause)" if bad else "")]
+
+
 def ops_answers(src: Source, now: datetime, since: datetime) -> list[Check]:
     bad, seen = [], 0
     for path in src.list("results/ops"):
@@ -389,7 +399,7 @@ def run(src: Source, now: datetime | None = None, since: datetime | None = None)
     now = now or datetime.now(UTC)
     since = since or now - timedelta(hours=24)
     return [*publishing(src, now), *reports(src, now), *trader(src, now, since), *vps(src, now), *errors(src, now),
-            *harvester(src, now), *nightly_tests(src, now), *ops_answers(src, now, since)]
+            *harvester(src, now), *nightly_tests(src, now), *todo_shape(src), *ops_answers(src, now, since)]
 
 
 def parse_since(text: str | None, now: datetime) -> datetime | None:

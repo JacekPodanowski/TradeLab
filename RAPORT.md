@@ -41,6 +41,7 @@ The date of the owner's last audit: when the owner reads the brief and clears th
 
 ## Manager
 
+- 2026-10-17 11:30 UTC · Cleared the inbox (7 files; 12 drafts, 11 already archived by the Lab, xtiusd_tue_thu_range_dip archived by me), left the demo as it is (keltner v9 is better by the score but the Lab's 10Y gain rule does not switch it), and built `tradelab todo check` with a doctor line (T-172). Waits for the Lab's verdict on h_ichimoku_tk_cloud and the 10 looks-broken items.
 - 2026-10-16 23:20 UTC · Switched keltner_breakout v6 on for the demo (swing score above v3, placebo and 3x stress passed) and archived its clone v8; fixed v8's red test; reviewed all 74 families (T-132), 3 pins differ, left to the owner. Waits for the Lab's verdicts on supertrend v12.
 - 2026-10-16 11:40 UTC · Cleared the inbox (12 files), declined ger40 v7 and tokyo v5 for the demo (not better by the swing score), closed the Keeper-run check. Waits for the Lab's verdicts on the new imports.
 - 2026-10-15 23:30 UTC · Demo pass over the 4 enabled families: nothing switched; supertrend v11 and tokyo_fix_gotobi v2/v3 declined (lower swing score / timing p 1.000), index_orb v2's empty placebo and stress re-queued. Inbox empty; the survivors and 'looks broken' lists wait for the next run.

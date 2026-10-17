@@ -1241,6 +1241,13 @@ def _doctor(args) -> int:
         return 1
 
 
+def _todo(args) -> int:
+    """`tradelab todo check` (todocheck.py): TODO.md's shape, exit 0 clean, 2 a problem."""
+    from . import todocheck
+    from .paths import repo_root
+    return todocheck.main(repo_root())
+
+
 # ======================================================================
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="tradelab")
@@ -1276,6 +1283,10 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--no-fetch", action="store_true", help="don't fetch main first")
     p.add_argument("--local", action="store_true", help="read the working tree, not origin/main")
     p.set_defaults(fn=_doctor)
+
+    pt = sub.add_parser("todo", help="TODO.md's shape: sections once and in order, no task id twice, slot headings, "
+                                     "History at most 10 lines newest first").add_subparsers(dest="action", required=True)
+    pt.add_parser("check", help="list each problem (exit 0 clean, 2 a problem)").set_defaults(fn=_todo)
 
     pa = sub.add_parser("partner", help="partner messages: a simple inbox (docs/COMMUNICATION.md)").add_subparsers(
         dest="action", required=True)

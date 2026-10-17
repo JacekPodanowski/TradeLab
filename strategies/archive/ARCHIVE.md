@@ -140,3 +140,4 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-17 · **xtiusd_pre_eia_drift** · 3Y -0.12R/tr ±0.07 on 154: loses now, the interval is below 0
 - 2026-10-17 · **macd_v_70_77** · 10Y -0.036R/tr on 135 (not above +0.02: no edge now), 10Y -4.9R (-0.04R/tr) on 135: none overall
 - 2026-10-17 · **bear_year_breakdown_reversal** · 10Y -0.097R/tr on 155 (not above +0.02: no edge now), 10Y -15.1R (-0.10R/tr) on 155: none overall
+- 2026-10-17 · **xtiusd_tue_thu_range_dip** · 10Y -0.00R/tr ±0.12 on 58 (under 100, 15 months of XTIUSD bars missing): no edge; the abnormal-drop reversal family is closed for oil too (daily_abnormal_return_reversal -0.12R)
