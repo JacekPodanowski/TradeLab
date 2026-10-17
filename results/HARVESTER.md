@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** running `explore-20261017-0226` since 2026-10-17T02:27:23Z
+**Agent:** running `news-20261017` since 2026-10-17T03:01:17Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -18,7 +18,7 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `explore-20261017-0128` | result in research/inbox/free/explore-20261017-0128.md (2026-10-17) · 46 searches of about 15 |
 | `explore-20261017-0139` | result in research/inbox/free/explore-20261017-0139.md (2026-10-17) · 43 searches of about 15 |
 | `explore-20261017-0203` | result in research/inbox/free/explore-20261017-0203.md (2026-10-17) · 20 searches of about 15 |
-| `explore-20261017-0226` | running |
+| `explore-20261017-0226` | result in research/inbox/free/explore-20261017-0226.md (2026-10-17) · 11 searches of about 15 |
 
 ## Imports
 
@@ -26,6 +26,8 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-10-17 | `strategies/macd_v_70_77/v1.tsf.yaml` | explore-20261017-0226#2 | testing |
+| 2026-10-17 | `formations/macd_v_regime_extreme.yaml` | explore-20261017-0226#1 | testing |
 | 2026-10-17 | `ichimoku_kumo_break` |  | archived: rejected; 9,805 events; excess +0.02 R; as a trade -0.11R after costs on 15,099 |
 | 2026-10-17 | `strategies/h_ichimoku_tk_cloud/v1.tsf.yaml` | explore-20261017-0203#1 | testing |
 | 2026-10-17 | `xtiusd_pre_eia_drift` | explore-20261017-0128#4 | archived: 3Y -0.12R/tr ±0.07 on 154: loses now, the interval is below 0 |
@@ -44,5 +46,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-16 | `strategies/xauusd_cme_reopen_drift/v1.tsf.yaml` | explore-20261016-0147#1 | testing |
 | 2026-10-16 | `btc_altcoin_leadlag_m5` | explore-20261016-0126#2 | archived: 3Y -0.32R/tr ±0.03 on 1125: loses now, the interval is below 0 |
 | 2026-10-16 | `pairs_ratio_zscore_index` |  | archived: rejected; 1,049 events; excess -0.04 R; as a trade -0.14R after costs on 1,374 |
-| 2026-10-16 | `thestrat_momo_stack` |  | archived: rejected (its inverse too); 95,740 events; excess -0.01 R |
-| 2026-10-16 | `thestrat_312_continuation` |  | archived: rejected; 13,278 events; excess -0.02 R; as a trade -0.22R after costs on 13,449 |

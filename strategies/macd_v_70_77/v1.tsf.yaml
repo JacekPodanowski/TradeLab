@@ -1,0 +1,116 @@
+# Harvested from explore-20261017-0226#2 by the free research agents (2026-10-17); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: macd_v_70_77
+  version: 1
+  name: MACD-V 70 & 77 strong-momentum continuation
+  author: webharvester
+  created: '2026-10-17'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: GER40. Long-only momentum continuation on volatility-normalised momentum. MACD-V = (EMA12-EMA26)/ATR26*100.
+    Enter long when MACD-V enters the strong-momentum range (cross above 70); take profit at +2.85%; exit after 77 days at
+    the latest. Source trades 1 DAX futures contract (daily bars), long only, 1991-2021, deducing EUR 25 per round trip for
+    slippage+commission (no financing charged). Source: Spiroglou, "MACD-V: Volatility Normalised Momentum" (2022), section
+    6.4. NOTE: the source also exits after 15 days if in profit (target not reached) - not expressible here. NOTE: the source
+    uses daily bars; we run H4 as the tradeable stand-in (D1 would be context only). NOTE: the source gives no stop loss;
+    the ATR stop below is our addition, not the author''s.
+
+    '
+  tags:
+  - momentum
+  - trend
+  - continuation
+  - macd
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261017-0226#2
+market:
+  symbols:
+  - GER40
+  timeframes:
+  - H4
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 77d
+params:
+  macd_fast: 12
+  macd_slow: 26
+  atr_len: 26
+  entry_level: 70
+  tp_pct: 2.85
+  max_bars: 462
+  sl_atr: 3.0
+indicators:
+  macd:
+    fn: macd
+    fast: $macd_fast
+    slow: $macd_slow
+    signal: 9
+  atr:
+    fn: atr
+    length: $atr_len
+open:
+  long:
+    trigger: cross_above(macd.line / atr * 100, $entry_level)
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    pct: $tp_pct
+  time_exit_bars: $max_bars
+evolution:
+  tune:
+    entry_level:
+      role: entry
+      min: 50
+      max: 90
+      step: 10
+    tp_pct:
+      role: exit
+      min: 2.0
+      max: 4.0
+      step: 0.25
+    max_bars:
+      role: exit
+      choices:
+      - 231
+      - 462
+      - 693
+    macd_fast:
+      role: entry
+      choices:
+      - 8
+      - 12
+      - 16
+    macd_slow:
+      role: entry
+      choices:
+      - 21
+      - 26
+      - 34
+    sl_atr:
+      role: stop
+      min: 2.0
+      max: 4.0
+      step: 0.5
+  constraints: []
+risk:
+  size: default

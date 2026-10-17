@@ -79,6 +79,7 @@ families:
   crypto_weekend_monday_continuation_f: {enabled: false}   # from formation crypto_weekend_monday_continuation 2026-10-16
   xtiusd_tue_thu_range_dip: {enabled: false}   # harvested explore-20261017-0111#1 2026-10-17
   h_ichimoku_tk_cloud: {enabled: false}   # harvested explore-20261017-0203#1 2026-10-17
+  macd_v_70_77: {enabled: false}   # harvested explore-20261017-0226#2 2026-10-17
 #  london_breakout: {enabled: true, pin: [v3], prune: [v2, v5], note: "v3 best E after costs"}
 #  rsi2_reversion:  {enabled: false, note: "E CI < 0 in all 4 variants"}
 

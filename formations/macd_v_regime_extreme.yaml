@@ -1,0 +1,66 @@
+# Harvested from explore-20261017-0226#1 by the free research agents (2026-10-17); imported untested (T-64).
+formation: '1'
+id: macd_v_regime_extreme
+name: MACD-V extreme against the 200-EMA regime
+kind: reversal
+source:
+  type: paper
+  ref: 'Alex Spiroglou, ''MACD-V: Volatility Normalised Momentum'' (Charles H. Dow Award / NAAIM Founders Award, 2022)'
+  link: https://www.naaim.org/wp-content/uploads/2022/05/MACD-V-Alex-Spiroglou-WEB.pdf
+  summary: 'Claim: volatility-normalised momentum (MACD divided by ATR26, x100) is bounded and its tails are regime-dependent.
+    Above a 200-EMA, 99.4% of readings stay above -100 and 0% ever reach -150, so a dip to -100 is the "new oversold" where
+    a bull-market decline should stop; symmetric below the 200-EMA, 99.8% of readings stay below +100 and 0% reach +150, so
+    a bear-market rally should stop at +100.
+
+    '
+  harvest: explore-20261017-0226#1
+description: 'MACD-V = (EMA12 - EMA26) / ATR26 * 100. The formation is the first crossing of MACD-V into the regime tail:
+  in a bull regime (close above the D1 200-EMA) a cross below -100; in a bear regime (close below the D1 200-EMA) a cross
+  above +100. Price is expected to turn back toward equilibrium.
+
+  '
+market:
+  symbols:
+  - US500
+  - NAS100
+  - GER40
+  - XAUUSD
+  - XTIUSD
+  timeframes:
+  - M15
+  - H1
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  windows:
+  - - 00:00
+    - '23:59'
+params:
+  extreme: 100
+  regime_len: 200
+  macd_fast: 12
+  macd_slow: 26
+  atr_len: 26
+indicators:
+  macd:
+    fn: macd
+    fast: $macd_fast
+    slow: $macd_slow
+    signal: 9
+  atr:
+    fn: atr
+    length: $atr_len
+  regime:
+    fn: ema
+    length: $regime_len
+    tf: D1
+detect:
+  long: close > regime and cross_below(macd.line / atr * 100, -$extreme)
+  short: close < regime and cross_above(macd.line / atr * 100, $extreme)
+claim:
+  horizon_bars: 20
+  direction: with
+  move_atr: 1.0
+status: testing
