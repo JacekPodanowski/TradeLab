@@ -75,5 +75,5 @@ claim:
   direction: with
   move_atr: 0.1
 status: needs_more_data
-results: {tested: '2026-10-16', study_v: 4, error: 'its worker died 3 times (out of memory?): too big for this machine''s
+results: {tested: '2026-10-17', study_v: 4, error: 'its worker died 3 times (out of memory?): too big for this machine''s
     research memory (LAB_RAM_MB)', report: results/formations/quarter_hour_boundary_reversal.md}

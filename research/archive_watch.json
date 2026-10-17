@@ -1,6 +1,5 @@
 {
  "apex_180d_breakout": "2026-10-12",
- "btc_asian_sweep_reclaim": "2026-10-10",
  "concretum_donchian_trend": "2026-10-13",
  "crypto_weekend_monday_continuation_f": "2026-10-16",
  "ftse_rebalance_auction_short": "2026-10-16",
@@ -23,10 +22,8 @@
  "nas100_macd_us_session": "2026-10-14",
  "pension_rebalance_month_end": "2026-10-15",
  "rsi_trend_pullback": "2026-10-11",
- "tsmom_12m": "2026-10-10",
  "tsmom_sign_12m_monthly": "2026-10-15",
  "turtle_fixed_bracket": "2026-10-13",
- "xagusd_h1_ema_cross": "2026-10-10",
  "xauusd_cme_reopen_drift": "2026-10-16",
  "xauusd_h1_trend_follow_or": "2026-10-15",
  "xauusd_vwap_ema_regime": "2026-10-13",
