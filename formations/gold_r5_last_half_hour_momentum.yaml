@@ -1,0 +1,67 @@
+# Harvested from explore-20261017-0315#1 by the free research agents (2026-10-17); imported untested (T-64).
+formation: '1'
+id: gold_r5_last_half_hour_momentum
+name: Gold last-half-hour momentum after a strong 5th half-hour
+kind: continuation
+source:
+  type: paper
+  ref: 'Xu, Bouri, Saeed & Wen (2020), Intraday return predictability: Evidence from commodity ETFs and their related volatility
+    indices, Resources Policy 69:101830'
+  link: https://pmc.ncbi.nlm.nih.gov/articles/PMC7480318/
+  summary: 'In the gold ETF GLD the 5th half-hour return (11:30-12:00 ET) positively predicts the last half-hour return (15:30-16:00
+    ET): in-sample beta 0.0436, Newey-West t=3.03, R2 0.49%; out-of-sample R2 0.26%. The effect is strongest on high-volatility
+    / high-jump days (high-volatility subgroup beta 0.0591, t=2.82, R2 0.73%; low-volatility subgroup beta 0.0084, t=0.44,
+    insignificant). A market-timing rule that goes long (short) at the start of the last half hour when r5 is positive (negative)
+    and closes at 16:00 returned mean 0.81% per day, Sharpe 5.43, success rate 53% on GLD (no transaction costs modelled).
+
+    '
+  harvest: explore-20261017-0315#1
+description: 'On M30, at the close of the 15:00-15:30 ET bar: if the 11:30-12:00 ET bar (7 bars back) closed up, expect the
+  next bar - the last half hour, 15:30-16:00 ET - to rise; if it closed down, expect it to fall.
+
+  '
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - M30
+session:
+  timezone: America/New_York
+  windows:
+  - - '15:00'
+    - '15:15'
+params: {}
+indicators:
+  atr:
+    fn: atr
+    length: 14
+detect:
+  long: close[7] > open[7]
+  short: close[7] < open[7]
+claim:
+  horizon_bars: 1
+  direction: with
+  move_atr: 1.0
+status: rejected
+results:
+  tested: '2026-10-17'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 2497
+  excess_r: 0.017
+  ci: [0.002, 0.032]
+  p: 0.06755
+  q: 0.3453
+  hit: 0.054
+  baseline_hit: 0.046
+  backtest:
+    trades: 2496
+    e_r: -0.09
+    ci: [-0.105, -0.075]
+    pf: 0.6
+    total_r: -223.8
+    cost_atr: 0.121
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.02 R, 90% CI top +0.03 < 0.1; as a trade -0.09R after costs on 2496'
+  report: results/formations/gold_r5_last_half_hour_momentum.md

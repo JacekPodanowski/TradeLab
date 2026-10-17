@@ -1,0 +1,67 @@
+# Harvested from explore-20261017-0315#2 by the free research agents (2026-10-17); imported untested (T-64).
+formation: '1'
+id: silver_r12_last_half_hour_momentum
+name: Silver last-half-hour momentum after a strong 12th half-hour
+kind: continuation
+source:
+  type: paper
+  ref: 'Xu, Bouri, Saeed & Wen (2020), Intraday return predictability: Evidence from commodity ETFs and their related volatility
+    indices, Resources Policy 69:101830'
+  link: https://pmc.ncbi.nlm.nih.gov/articles/PMC7480318/
+  summary: 'In the silver ETF SLV the 12th half-hour return (15:00-15:30 ET) positively predicts the last half-hour return
+    (15:30-16:00 ET): in-sample beta 0.1260, Newey-West t=3.03, R2 1.72%; out-of-sample R2 0.18%. Stronger on high-volatility
+    days (high-volatility subgroup beta 0.1447, t=2.76, R2 2.30%; low-volatility subgroup beta 0.0638, t=1.60, insignificant).
+    A market-timing rule long/short on the sign of r12, entered at the start of the last half hour and closed at 16:00, returned
+    mean 2.35% per day, Sharpe 9.76, success rate 57% on SLV (no transaction costs modelled).
+
+    '
+  harvest: explore-20261017-0315#2
+description: 'On M30, at the close of the 15:00-15:30 ET bar: if that bar closed up, expect the next bar - the last half hour,
+  15:30-16:00 ET - to rise; if it closed down, expect it to fall.
+
+  '
+market:
+  symbols:
+  - XAGUSD
+  timeframes:
+  - M30
+session:
+  timezone: America/New_York
+  windows:
+  - - '15:00'
+    - '15:15'
+params: {}
+indicators:
+  atr:
+    fn: atr
+    length: 14
+detect:
+  long: close > open
+  short: close < open
+claim:
+  horizon_bars: 1
+  direction: with
+  move_atr: 1.0
+status: rejected
+results:
+  tested: '2026-10-17'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 2450
+  excess_r: 0.004
+  ci: [-0.01, 0.019]
+  p: 0.63274
+  q: 0.9433
+  hit: 0.044
+  baseline_hit: 0.037
+  backtest:
+    trades: 2434
+    e_r: -0.47
+    ci: [-0.485, -0.454]
+    pf: 0.08
+    total_r: -1143.4
+    cost_atr: 0.544
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.00 R, 90% CI top +0.02 < 0.1; as a trade -0.47R after costs on 2434'
+  report: results/formations/silver_r12_last_half_hour_momentum.md

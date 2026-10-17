@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** running `explore-20261017-0315` since 2026-10-17T03:15:15Z
+**Agent:** running `explore-20261017-0325` since 2026-10-17T03:26:56Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -14,11 +14,11 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `crypto-btc-eth-h4-d1-published-trend-rules-b` | failed (2 tries): give it a new id to run it again |
 | `why-intraday-index-edges-vanish-after-costs-b` | failed (2 tries): give it a new id to run it again |
 | `levels-close-confirmed-break-and-flip-evidence` | result in research/inbox/free/levels-close-confirmed-break-and-flip-evidence.md (2026-10-15) · 21 searches of about 10 |
-| `explore-20261017-0128` | result in research/inbox/free/explore-20261017-0128.md (2026-10-17) · 46 searches of about 15 |
 | `explore-20261017-0139` | result in research/inbox/free/explore-20261017-0139.md (2026-10-17) · 43 searches of about 15 |
 | `explore-20261017-0203` | result in research/inbox/free/explore-20261017-0203.md (2026-10-17) · 20 searches of about 15 |
 | `explore-20261017-0226` | result in research/inbox/free/explore-20261017-0226.md (2026-10-17) · 11 searches of about 15 |
-| `explore-20261017-0315` | running |
+| `explore-20261017-0315` | result in research/inbox/free/explore-20261017-0315.md (2026-10-17) · 46 searches of about 15 |
+| `explore-20261017-0325` | running |
 
 ## Imports
 
@@ -26,6 +26,8 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-10-17 | `formations/silver_r12_last_half_hour_momentum.yaml` | explore-20261017-0315#2 | testing |
+| 2026-10-17 | `formations/gold_r5_last_half_hour_momentum.yaml` | explore-20261017-0315#1 | testing |
 | 2026-10-17 | `macd_v_70_77` | explore-20261017-0226#2 | archived: 10Y -0.036R/tr on 135 (not above +0.02: no edge now), 10Y -4.9R (-0.04R/tr) on 1 |
 | 2026-10-17 | `macd_v_regime_extreme` |  | archived: rejected; 7,627 events; excess +0.02 R; as a trade -0.17R after costs on 8,110 |
 | 2026-10-17 | `ichimoku_kumo_break` |  | archived: rejected; 9,805 events; excess +0.02 R; as a trade -0.11R after costs on 15,099 |
@@ -44,5 +46,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-16 | `strategies/ftse_rebalance_auction_short/v1.tsf.yaml` | explore-20261016-0211#1 | testing |
 | 2026-10-16 | `xauusd_swing_level_hold` |  | archived: rejected; 49,203 events; excess -0.01 R; as a trade -0.59R after costs on 59,235 |
 | 2026-10-16 | `strategies/xauusd_cme_reopen_drift/v1.tsf.yaml` | explore-20261016-0147#1 | testing |
-| 2026-10-16 | `btc_altcoin_leadlag_m5` | explore-20261016-0126#2 | archived: 3Y -0.32R/tr ±0.03 on 1125: loses now, the interval is below 0 |
-| 2026-10-16 | `pairs_ratio_zscore_index` |  | archived: rejected; 1,049 events; excess -0.04 R; as a trade -0.14R after costs on 1,374 |

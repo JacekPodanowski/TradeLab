@@ -1,6 +1,6 @@
 # Formations: the Formationer's verdicts
 
-needs_more_data 14 · rejected 1
+needs_more_data 14 · rejected 2
 
 Excess = the claim's trade in R before costs vs the same trade on random bars at the same hour and volatility (study 3; a value marked ATR is from an older study, waiting for its re-test); q = Benjamini-Hochberg over every test ever run. Backtest = the claim as a trade after costs (a screen unless the excess passed FDR). Rules: src/tradelab/formations/run.py.
 
@@ -20,4 +20,5 @@ Excess = the claim's trade in R before costs vs the same trade on random bars at
 | [fear_index_sharp_drop_rebound_wide](fear_index_sharp_drop_rebound_wide.md) | needs_more_data | 576 | -0.013 R | [-0.179, +0.154] | - | +0.037R | inconclusive: excess -0.01 R, q -; as a trade +0.04R after costs on 896 |
 | [trend_crash_rebound_wide](trend_crash_rebound_wide.md) | needs_more_data | 144 | -0.002 R | [-0.152, +0.147] | 0.9972 | +0.054R | inconclusive: excess -0.00 R, q 0.997; as a trade +0.05R after costs on 337 |
 | [quarter_hour_boundary_reversal](quarter_hour_boundary_reversal.md) | needs_more_data | - | - | - | - | - | its worker died 3 times (out of memory?): too big for this machine's research memory (LAB_RAM_MB) |
-| [macd_v_regime_extreme](macd_v_regime_extreme.md) | rejected | 7627 | +0.017 R | [-0.004, +0.037] | 0.5701 | -0.169R | no edge: excess +0.02 R, 90% CI top +0.04 < 0.1; as a trade -0.17R after costs on 8110 |
+| [gold_r5_last_half_hour_momentum](gold_r5_last_half_hour_momentum.md) | rejected | 2497 | +0.017 R | [+0.002, +0.032] | 0.3453 | -0.090R | no edge: excess +0.02 R, 90% CI top +0.03 < 0.1; as a trade -0.09R after costs on 2496 |
+| [silver_r12_last_half_hour_momentum](silver_r12_last_half_hour_momentum.md) | rejected | 2450 | +0.004 R | [-0.010, +0.019] | 0.9433 | -0.470R | no edge: excess +0.00 R, 90% CI top +0.02 < 0.1; as a trade -0.47R after costs on 2434 |
