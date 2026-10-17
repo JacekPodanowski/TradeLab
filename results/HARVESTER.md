@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
 
-**Agent:** running `explore-20261017-0929` since 2026-10-17T10:30:12Z
+**Agent:** running `explore-20261017-1130` since 2026-10-17T11:31:13Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -14,11 +14,11 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `crypto-btc-eth-h4-d1-published-trend-rules-b` | failed (2 tries): give it a new id to run it again |
 | `why-intraday-index-edges-vanish-after-costs-b` | failed (2 tries): give it a new id to run it again |
 | `levels-close-confirmed-break-and-flip-evidence` | result in research/inbox/free/levels-close-confirmed-break-and-flip-evidence.md (2026-10-15) · 21 searches of about 10 |
-| `explore-20261017-0315` | result in research/inbox/free/explore-20261017-0315.md (2026-10-17) · 46 searches of about 15 |
 | `explore-20261017-0325` | failed (2 tries): give it a new id to run it again |
 | `explore-20261017-0527` | failed (2 tries): give it a new id to run it again |
 | `explore-20261017-0728` | failed (2 tries): give it a new id to run it again |
-| `explore-20261017-0929` | running |
+| `explore-20261017-0929` | failed (2 tries): give it a new id to run it again |
+| `explore-20261017-1130` | running |
 
 ## Imports
 
@@ -36,7 +36,7 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-17 | `xtiusd_intraday_momentum` | explore-20261017-0128#3 | archived: 3Y -0.09R/tr ±0.07 on 773: loses now, the interval is below 0 |
 | 2026-10-17 | `xngusd_intraday_dual_tod` | explore-20261017-0128#2 | archived: 3Y -0.17R/tr ±0.02 on 688: loses now, the interval is below 0 |
 | 2026-10-17 | `eia_ng_storage_short` | explore-20261017-0128#1 | archived: 3Y -0.26R/tr ±0.09 on 154: loses now, the interval is below 0 |
-| 2026-10-17 | `strategies/xtiusd_tue_thu_range_dip/v1.tsf.yaml` | explore-20261017-0111#1 | testing |
+| 2026-10-17 | `strategies/xtiusd_tue_thu_range_dip/v1.tsf.yaml` | explore-20261017-0111#1 | archived |
 | 2026-10-17 | `gold_reversion_m1_costgate` | explore-20261016-2314#1 | archived: 3Y -0.14R/tr ±0.10 on 144: loses now, the interval is below 0 |
 | 2026-10-16 | `session_extreme_depth_fade` |  | archived: rejected; 421 events; excess +0.00 R; as a trade -0.12R after costs on 459 |
 | 2026-10-16 | `strategies/index_tiny_gap_fade/v1.tsf.yaml` | explore-20261016-0321#1 | testing |
