@@ -1,0 +1,4 @@
+kind: logs
+service: analyzer
+lines: 50
+note: "Keeper: T-168 check"
