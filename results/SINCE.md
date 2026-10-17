@@ -7,11 +7,11 @@ Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only 
 ## Manager: since its last run (2026-10-17 11:13, 93ccc8d)
 - backfill: 3 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
   - keltner_breakout@v12 (new): 3Y +0.28R/tr ±0.11 on 711 · 5Y +0.21R/tr ±0.10 on 877 · 10Y +0.16R/tr ±0.07 on 1620
+  - keltner_breakout@v11 (new): 3Y running · 5Y +0.28R/tr ±0.12 on 617 · 10Y +0.22R/tr ±0.09 on 1145
   - supertrend_ema200_trend@v13 (new): 3Y +0.30R/tr ±0.13 on 436 · 5Y +0.27R/tr ±0.12 on 512 · 10Y +0.27R/tr ±0.11 on 815
-  - keltner_breakout@v11 (new): 3Y running · 5Y running · 10Y running
 - formation verdicts: 1 new or moved → results/formations/INDEX.md:
   - commodity_strong_year_band_fade: rejected (no edge: excess -0.03 R, 90% CI top +0.04 < 0.1; as a trade -0.44R after costs on 674)
-- job answers: 7 new → results/jobs/<name>.md: auto-placebo-keltner_breakout-v12, auto-placebo-supertrend_ema200_trend-v13, auto-stress-keltner_breakout-v12 …
+- job answers: 8 new → results/jobs/<name>.md: auto-placebo-keltner_breakout-v12, auto-placebo-supertrend_ema200_trend-v13, auto-stress-keltner_breakout-v12 …
 - archived: 1 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-17 · **commodity_strong_year_band_fade** · rejected; 466 events; excess -0.04 R; as a trade -0.44R after costs on 674
 - nothing new: evolver searches, imports, version switches, strategies from formations
@@ -26,11 +26,11 @@ Decisions left for the Manager:
 ## Inventor: since its last run (2026-10-17 12:11, b4302df)
 - backfill: 3 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
   - keltner_breakout@v12 (new): 3Y +0.28R/tr ±0.11 on 711 · 5Y +0.21R/tr ±0.10 on 877 · 10Y +0.16R/tr ±0.07 on 1620
+  - keltner_breakout@v11 (new): 3Y running · 5Y +0.28R/tr ±0.12 on 617 · 10Y +0.22R/tr ±0.09 on 1145
   - supertrend_ema200_trend@v13 (new): 3Y +0.30R/tr ±0.13 on 436 · 5Y +0.27R/tr ±0.12 on 512 · 10Y +0.27R/tr ±0.11 on 815
-  - keltner_breakout@v11 (new): 3Y running · 5Y running · 10Y running
 - formation verdicts: 1 new or moved → results/formations/INDEX.md:
   - commodity_strong_year_band_fade: rejected (no edge: excess -0.03 R, 90% CI top +0.04 < 0.1; as a trade -0.44R after costs on 674)
-- job answers: 7 new → results/jobs/<name>.md: auto-placebo-keltner_breakout-v12, auto-placebo-supertrend_ema200_trend-v13, auto-stress-keltner_breakout-v12 …
+- job answers: 8 new → results/jobs/<name>.md: auto-placebo-keltner_breakout-v12, auto-placebo-supertrend_ema200_trend-v13, auto-stress-keltner_breakout-v12 …
 - archived: 1 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-17 · **commodity_strong_year_band_fade** · rejected; 466 events; excess -0.04 R; as a trade -0.44R after costs on 674
 - nothing new: evolver searches, imports, version switches, strategies from formations
