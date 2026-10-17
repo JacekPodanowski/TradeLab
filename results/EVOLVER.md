@@ -3,8 +3,7 @@
 Written by the research worker after each evolver step (T-43), from data/evolver/ (docs/EVOLUTION.md). The chains themselves, round by round: results/EVOLUTIONS.md.
 
 - **waits:** no
-- **noise test:** C-0302 h_ichimoku_tk_cloud@v1: path 76 of 100, 1 of 75 at least as good as its gain +1.430R a trade
-- **climbing:** C-0302/N076 h_ichimoku_tk_cloud@v1, stage variants, e0, round 1, since 2026-10-17T15:57, 120 backtests (0 from backfill cells), 123 queued
+- **climbing:** C-0303 nas100_macd_session@v2, stage variants, e0, round 1, since 2026-10-17T16:13, 14 backtests (1 from backfill cells), 40 queued
 
 ## Last search per family
 
@@ -43,6 +42,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 | gold_turn_of_month | gold_turn_of_month@v1 · costs_v3 · climb4 | 2026-10-14T14:01 | nothing | 0.00 | 48 | 0 | no evolution: no step better on train, at full and half steps |
 | golden_cross_h1_gold | golden_cross_h1_gold@v1 · costs_v3 · climb4 | 2026-10-15T04:45 | nothing | 0.02 | 51 | 0 | no evolution: no step better on train, at full and half steps |
 | golden_master | golden_master@v10 · costs_v3 · climb4 | 2026-10-16T01:07 | nothing | 0.52 | 157 | 0 | no evolution holds on check: at least the base's score there, on a total above 0 |
+| h_ichimoku_tk_cloud | h_ichimoku_tk_cloud@v1 · costs_v3 · climb4 | 2026-10-17T16:13 | noise | 13.67 | 21243 | 14 | the climb finds as much on shuffled prices: gain +1.430R a trade; 2 of 77 shuffled paths at least as good (best +5.318), p ≥ 0.030 > 0.02 |
 | h_turnaround_tuesday | h_turnaround_tuesday@v1 · costs_v3 · climb4 | 2026-10-14T14:01 | nothing | 0.00 | 64 | 0 | no evolution: no step better on train, at full and half steps |
 | ichimoku_dax_kumo | ichimoku_dax_kumo@v1 · costs_v3 · climb4 | 2026-10-15T07:04 | too_few | 0.05 | 297 | 2 | too few trades to check (each evolution under 100 on check) |
 | ichimoku_gold_breakout | ichimoku_gold_breakout@v1 · costs_v3 · climb4 | 2026-10-14T13:50 | too_few | 0.06 | 199 | 1 | too few trades to check (each evolution under 100 on check) |
@@ -123,8 +123,6 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 
 ## Last 30 events
 
-- 2026-10-15T07:01 REFUSED index_trend_hold variant=index_trend_hold@v1 search=C-0287: no evolution: no step better on train, at full and half steps
-- 2026-10-15T07:01 SEARCH ichimoku_dax_kumo variant=ichimoku_dax_kumo@v1 search=C-0288: climb (3Y +4.9R on 124, 5Y +0.3R on 234): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
 - 2026-10-15T07:04 REFUSED ichimoku_dax_kumo variant=ichimoku_dax_kumo@v1 search=C-0288: too few trades to check (each evolution under 100 on check)
 - 2026-10-15T11:01 SEARCH tsmom_sign_12m_monthly variant=tsmom_sign_12m_monthly@v1 search=C-0289: climb (3Y +11.7R on 206, 5Y +9.6R on 321): train 2016-04-01..2023-04-01, check ..2026-04-01, 8 tracks
 - 2026-10-15T11:07 REFUSED tsmom_sign_12m_monthly variant=tsmom_sign_12m_monthly@v1 search=C-0289: no evolution: no step better on train, at full and half steps
@@ -153,3 +151,5 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 - 2026-10-16T23:24 SEARCH keltner_breakout variant=keltner_breakout@v6 search=C-0301: climb (10Y +251.0R on 3454): train 2016-04-01..2023-04-01, check ..2026-04-01, 10 tracks
 - 2026-10-16T23:24 REFUSED keltner_breakout variant=keltner_breakout@v6 search=C-0301: no evolution: no step better on train, at full and half steps
 - 2026-10-17T02:33 SEARCH h_ichimoku_tk_cloud variant=h_ichimoku_tk_cloud@v1 search=C-0302: climb (10Y +146.5R on 7282): train 2016-04-01..2023-04-01, check ..2026-04-01, 10 tracks
+- 2026-10-17T16:13 REFUSED h_ichimoku_tk_cloud variant=h_ichimoku_tk_cloud@v1 search=C-0302: the climb finds as much on shuffled prices: gain +1.430R a trade; 2 of 77 shuffled paths at least as good (best +5.318), p ≥ 0.030 > 0.02
+- 2026-10-17T16:13 SEARCH nas100_macd_session variant=nas100_macd_session@v2 search=C-0303: climb (10Y +20.6R on 648): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
