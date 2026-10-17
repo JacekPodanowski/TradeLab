@@ -4,7 +4,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 
 - **waits:** no
 - **noise test:** C-0302 h_ichimoku_tk_cloud@v1: path 34 of 100, 1 of 33 at least as good as its gain +1.430R a trade
-- **climbing:** C-0302/N034 h_ichimoku_tk_cloud@v1, stage features, e0, round 1, since 2026-10-17T07:07, 10 backtests (0 from backfill cells), 10 queued
+- **climbing:** C-0302/N034 h_ichimoku_tk_cloud@v1, stage variants, e0, round 1, since 2026-10-17T07:07, 120 backtests (0 from backfill cells), 123 queued
 
 ## Last search per family
 
