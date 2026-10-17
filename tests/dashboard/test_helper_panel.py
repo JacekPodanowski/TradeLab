@@ -19,7 +19,7 @@ def hp_client(make_client, tmp_path):
 def test_full_power_is_set_and_ended_from_the_panel(hp_client, tmp_path):
     data = tmp_path / "data"
     html = hp_client.get("/p/helper").text
-    assert "Full power" in html and "12 h" in html and "not running on this PC" in html
+    assert "Full power" in html and "12 h" in html and "no PC helper connected" in html
     assert hp_client.post("/p/helper/full", data={"hours": "3"}).status_code == 403      # the buttons only
     html = hp_client.post("/p/helper/full", data={"hours": "3"}, headers=HX).text
     assert helper.full_until(data) is not None and "full power until" in html
@@ -98,3 +98,15 @@ def test_research_page_renders_the_helper_card_in_place(client):
     html = client.get("/p/research").text
     card = html.split('id="helperCard"', 1)[1].split('<h3 class="rs-sub">VPS</h3>', 1)[0]
     assert "Full power" in card and "Sleep this PC" in card and 'hx-post="/p/helper/full"' in card
+
+
+def test_the_card_shows_a_helper_on_another_machine_from_the_vps_view(tmp_path):
+    """The panel runs on the VPS: no data/helper/state.json there, the helper is the hub's `worker.helper`."""
+    from tradelab.dashboard.helper_panel import ctx
+    now = datetime.now(timezone.utc)
+    h = {"name": "pc", "online": True, "code_ok": True, "cores": 6, "most": 8, "mode": "away", "running": 3, "load": None,
+         "seen": now.isoformat(timespec="seconds")}
+    c = ctx(tmp_path / "data", {"helper": h}, now)
+    assert c["hp_on"] and c["hp"]["mode"] == "away" and c["hp"]["most"] == 8 and len(c["hp"]["running"]) == 3
+    assert not ctx(tmp_path / "data", {"helper": {**h, "online": False}}, now)["hp_on"]
+    assert not ctx(tmp_path / "data", None, now)["hp_on"]

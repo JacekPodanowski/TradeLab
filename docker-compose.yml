@@ -7,10 +7,12 @@
 # (COMPOSE_PROFILES=vps). On the PC a plain `docker compose up -d` starts neither: one token pair can't serve two
 # Traders and one OpenCode login can't serve two harvesters. An emergency Trader on the PC: `docker compose up -d trader`.
 # The Lab's own services (db, lab-sync, research, analyzer) are in the `lab` and `vps` profiles: the VPS runs them, the
-# PC doesn't (one Lab publishes; a PC Lab for development: COMPOSE_PROFILES=lab). The PC runs the panel (`panel`) and
-# the helper (`helper`), which lends its cores to the VPS Lab: COMPOSE_PROFILES=panel,helper (docs/VPS.md phase 2).
+# PC doesn't (one Lab publishes; a PC Lab for development: COMPOSE_PROFILES=lab). The PC runs only
+# the helper (`helper`), which lends its cores to the VPS Lab: COMPOSE_PROFILES=helper (docs/VPS.md phase 2). Since
+# 2026-10-17 the panel runs on the VPS (`vps` profile), not on the PC.
 # Commands: docs/DOCKER.md. Secrets/ports come from .env; behaviour from control/*.yaml.
-# Web ports are bound to 127.0.0.1 only (not reachable from your network).
+# Web ports are bound to 127.0.0.1 only (not reachable from your network); on the VPS the panel, lab-api and the helper
+# link are published on its Tailscale address (LAB_LINK_HOST / DASHBOARD_HOST) and nowhere else.
 # Memory: every container has a cap (RAM_*_MB in .env, defaults below); research's is LAB_RAM_MB (0 = none).
 name: tradelab
 
@@ -113,7 +115,7 @@ services:
 
   helper:                         # the PC lends its cores to the VPS Lab (research/helper.py; docs/VPS.md phase 2)
     <<: *app
-    profiles: [helper]            # the PC only: COMPOSE_PROFILES=panel,helper; needs LAB_TOKEN and LAB_VPS_HOST in .env
+    profiles: [helper]            # the PC only: COMPOSE_PROFILES=helper; needs LAB_TOKEN and LAB_VPS_HOST in .env
     container_name: tradelab-helper
     command: ["nice", "-n", "19", "tradelab", "research", "helper"]
     volumes:
@@ -149,9 +151,10 @@ services:
       retries: 3
       start_period: 20s
 
-  dashboard:                      # web panel -> http://localhost:7777 (docs/FRONTEND.md); the PC's only panel
+  dashboard:                      # web panel -> http://vps1:7777 over Tailscale (docs/FRONTEND.md, docs/VPS.md -> The panel)
     <<: *app
-    profiles: [panel]             # COMPOSE_PROFILES=panel on the PC; the VPS runs none. LAB_URL in .env = read the VPS Lab
+    profiles: [panel, vps]        # the VPS runs it (owner, 2026-10-17); the PC has none: COMPOSE_PROFILES=helper. On the PC
+                                  # `panel` (LAB_URL / LAB_VPS_HOST in .env = read the VPS Lab) is a dev option only
     container_name: tradelab-dashboard
     command: ["tradelab", "dashboard", "--host", "0.0.0.0", "--port", "7777"]
     mem_limit: ${RAM_PANEL_MB:-512}m
@@ -160,7 +163,8 @@ services:
       - ../WebHarvester:/harvester:ro   # read only: the running agent's state and live line (WebHarvester page)
     depends_on: {}                # reads files: starts without the database or the Trader
     environment:
-      DASHBOARD_HOST: ${DASHBOARD_HOST:-127.0.0.1}        # where the port is published (login safety net)
+      DASHBOARD_HOST: ${DASHBOARD_HOST:-127.0.0.1}        # where the port is published (login safety net); the VPS: its
+                                                          # Tailscale address + DASHBOARD_AUTH=login (.env.vps), never public
       DASHBOARD_FIXTURES: ${DASHBOARD_FIXTURES:-0}        # 0 = real data; 1 = the design's sample data
     ports:
       - "${DASHBOARD_HOST:-127.0.0.1}:${DASHBOARD_PORT:-7777}:7777"

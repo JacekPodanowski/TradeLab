@@ -91,10 +91,10 @@ def create_app(settings: Settings | None = None, source=None, lab_client: LabCli
     def work(ctx: dict) -> dict:
         """Both machines' work (T-102): the VPS's cores from its status, this PC's from data/helper/."""
         return {"work": helper_panel.work_line(data, ctx.get("worker"), (ctx.get("st") or {}).get("on")),
-                **helper_panel.ctx(data)}                      # the helper card rendered in place: a live morph keeps it
+                **helper_panel.ctx(data, ctx.get("worker"))}   # the helper card rendered in place: a live morph keeps it
 
     lab_pages.register(app, render, settings.repo_root, data, call, local=work)
-    helper_panel.register(app, render, data)                   # the PC helper: this machine's own (data/helper/)
+    helper_panel.register(app, render, data, call)             # the PC helper: Sleep / Full power are written here (the VPS)
 
     def safe(fn, *a, **k):
         try:
@@ -154,7 +154,7 @@ def create_app(settings: Settings | None = None, source=None, lab_client: LabCli
 
     @app.post("/p/meditate", response_class=HTMLResponse)
     def p_meditate(request: Request, on: bool = Form(...)):
-        """The top bar's zzz (owner, 2026-10-11; T-102): this PC's helper sleeps 2 h (its tasks go back to the VPS,
+        """The top bar's zzz (owner, 2026-10-11; T-102): the PC helper sleeps 2 h (its tasks go back to the VPS,
         its workers exit), or wakes; the VPS keeps researching (its own pause: the Research page)."""
         if request.headers.get("hx-request") != "true":
             return PlainTextResponse("Use the panel's button or POST/DELETE /api/helper/sleep.", status_code=403)

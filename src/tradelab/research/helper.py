@@ -26,9 +26,13 @@ new tasks back (a backtest unit: function and arguments) and runs each in one of
   scripts/pc_load.py (a container sees only Docker's VM) it measures /proc and can't see the owner: never `away`.
   The workers run at the lowest priority Linux has (SCHED_IDLE, scheduler.worker_main) under `nice 19` and
   `cpu_shares: 2` (docker-compose.yml), so the owner's programs win even before a level changes.
+- **The VPS owns the controls** (owner, 2026-10-17: the panel runs on the VPS, the PC has no front end): Sleep and
+  Full power are written on the VPS (the panel, or `tradelab research sleep|full` on the PC through the helper link,
+  remote.Hub.control) in its data/helper/. Every sync answer carries them (`ctl`); the helper mirrors them into its
+  own data/helper/ (`apply_ctl`) and acts on those files, so they hold while the link is down.
 - **Full power** (owner, 2026-10-10): `tradelab research full --for 3h` (1-12 h) or the panel's button writes
   data/helper/full.json: until then the helper ignores the back-off and uses all its cores; the opposite of Sleep.
-- **Sleep** (owner, 2026-10-11; T-102): the PC panel's Sleep and meditation (zzz), or `tradelab research sleep`,
+- **Sleep** (owner, 2026-10-11; T-102): the panel's Sleep and meditation (zzz), or `tradelab research sleep`,
   write data/helper/sleep.json (until a time, or until ended): the helper takes no new task, its running tasks save
   their places and go back to the VPS (a task that doesn't stop within SLEEP_GRACE_S is given back unfinished:
   `returned`, requeued there without counting a death), and its workers exit so the PC is free. Only the PC sleeps:
@@ -160,6 +164,27 @@ def sleep_state(data: Path, now: datetime | None = None) -> dict | None:
 
 def read_state(data: Path) -> dict | None:
     return _read_json(helper_dir(data) / "state.json")
+
+
+# ---------------- the VPS owns the controls ----------------
+CTL_KEYS = ("sleep", "full")
+
+
+def read_ctl(data: Path) -> dict:
+    """The raw Sleep and Full power records ({sleep, full}; None while off) of `data`: the VPS sends its own to the
+    helper in every sync answer."""
+    return {k: _read_json(helper_dir(data) / f"{k}.json") for k in CTL_KEYS}
+
+
+def apply_ctl(data: Path, ctl: dict) -> None:
+    """Make this machine's Sleep and Full power files the VPS's (owner, 2026-10-17: the panel runs on the VPS, so the
+    controls live there; the helper mirrors them and keeps the last ones while the link is down)."""
+    for k in CTL_KEYS:
+        p, rec = helper_dir(data) / f"{k}.json", ctl.get(k)
+        if not isinstance(rec, dict):
+            p.unlink(missing_ok=True)
+        elif _read_json(p) != rec:
+            _write_json(p, rec)
 
 
 # ---------------- the PC's load ----------------
@@ -387,7 +412,7 @@ class Helper:
             self._shed(t)
         free = max(0, self.cores - len(self.slots)) if new_ok and not self.updating else 0
         req = {"name": self.name, "boot": self.boot, "code": self.code, "cores": self.cores, "free": free,
-               "usual": self.gov.usual, "mode": self.mode, "load": self.last_load,
+               "usual": self.gov.usual, "most": self.gov.most, "mode": self.mode, "load": self.last_load,
                "why": self.updating or ((self.last_load or {}).get("why") if self.mode == "backoff" else None),
                "running": {s["lease"]: s["progress"] for s in self.slots.values()},
                "done": list(self.done), "refused": list(self.refused), "died": list(self.died),
@@ -406,6 +431,8 @@ class Helper:
             self.died[len(req["died"]):]
         self.returned = self.returned[len(req["returned"]):]
         self.vps = {k: out.get(k) for k in ("code", "root", "data")}
+        if isinstance(out.get("ctl"), dict):                           # an older VPS sends none: local files stay
+            apply_ctl(self.data, out["ctl"])
         for lid in out.get("stop") or []:                              # requeued on the VPS meanwhile: dropped here
             for n, s in list(self.slots.items()):
                 if s["lease"] == lid:

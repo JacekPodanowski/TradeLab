@@ -209,7 +209,7 @@ class Hub:
             return {"seen": None, "online": False, "cores": 0, "known_cores": self.known_cores} if self.known_cores else None
         online = self.clock() - h["seen"] <= HELPER_GONE_S
         return {"name": h.get("name"), "online": online, "code_ok": h.get("code_ok"), "cores": h.get("cores") if online else 0,
-                "known_cores": self.known_cores, "mode": h.get("mode"), "load": h.get("load"), "running": leased,
+                "known_cores": self.known_cores, "most": h.get("most"), "mode": h.get("mode"), "load": h.get("load"), "running": leased,
                 "seen": datetime.fromtimestamp(h["seen"], UTC).isoformat(timespec="seconds"), "why": h.get("why")}
 
     # ---------- the helper's side (the server's threads) ----------
@@ -229,6 +229,8 @@ class Hub:
                            "mode": req.get("mode"), "load": req.get("load"), "code_ok": code_ok, "why": req.get("why")}
             if req.get("usual"):
                 self.known_cores = int(req["usual"])
+            if req.get("most"):
+                self.helper["most"] = int(req["most"])
             stop = []
             for lid, share in (req.get("running") or {}).items():
                 v = self.leases.get(lid)
@@ -263,8 +265,20 @@ class Hub:
                         v["sent"], v["renewed"] = True, t
                         tasks.append({"lease": lid, "fn": v["fn"], "args": v["args"], "files": v["files"],
                                       "title": v["title"]})
+        from . import helper
         return {"code": self.code, "root": str(self.root), "data": str(self.data), "tasks": tasks,
-                "cancel": self.cancelling, "stop": stop}
+                "cancel": self.cancelling, "stop": stop, "ctl": helper.read_ctl(self.data)}
+
+    def control(self, req: dict) -> dict:
+        """Sleep / Full power for the helper, set from the PC's CLI (the panel writes the same files on the VPS):
+        {"sleep": {hours, on, why}} and / or {"full": {hours}}. Answers the resulting {"ctl": {sleep, full}}."""
+        from . import helper
+        if isinstance(req.get("sleep"), dict):
+            s = req["sleep"]
+            helper.set_sleep(self.data, s.get("hours") or None, on=bool(s.get("on", True)), why=str(s.get("why") or "sleep"))
+        if isinstance(req.get("full"), dict):
+            helper.set_full(self.data, req["full"].get("hours") or None)
+        return {"ctl": helper.read_ctl(self.data)}
 
     def bars(self, req: dict) -> dict:
         """M1 rows [time, o, h, l, c, v] of `symbol` in [start, end) from the VPS's cache (its Trader fills a gap
@@ -328,6 +342,8 @@ def make_handler(hub: Hub):
                     out = hub.sync(req)
                 elif self.path == "/helper/bars":
                     out = hub.bars(req)
+                elif self.path == "/helper/control":
+                    out = hub.control(req)
                 else:
                     return self._send(404, b"", "text/plain")
                 self._send(200, pickle.dumps(out))

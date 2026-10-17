@@ -1,8 +1,9 @@
 """The PC helper on the panel (research/helper.py; docs/CORES.md -> The PC helper, docs/VPS.md -> The PC helps): its
 state, Sleep / Wake, Full power, the top bar's meditation (zzz) and the one work line for both machines ("VPS 4/4 ·
-PC 6/8 (backed off)"). Read and written here, on the PC (data/helper/), never through the lab-api: the helper, its
-Sleep and its Full power belong to this machine (owner, 2026-10-11; T-102). The VPS's own pause is the Research
-page's "Pause VPS research" (control/research.yaml through the lab-api)."""
+PC 6/8 (backed off)"). The panel runs on the VPS (owner, 2026-10-17): Sleep and Full power are written in the VPS's
+data/helper/ and reach the helper in its next sync (helper.apply_ctl); the helper's state is the VPS's view of it
+(remote.Hub.status, `worker.helper`). With the panel on the same machine as the helper (a dev setup) data/helper/
+state.json wins. The VPS's own pause is the Research page's "Pause VPS research" (control/research.yaml)."""
 from __future__ import annotations
 
 from datetime import datetime, timezone
@@ -26,11 +27,24 @@ def _fresh(st: dict | None, now: datetime) -> bool:
         return False
 
 
-def ctx(data: Path, now: datetime | None = None) -> dict:
+def hub_view(h: dict | None, now: datetime) -> dict | None:
+    """The VPS's view of a helper elsewhere (Hub.status) in the shape of data/helper/state.json, for the card."""
+    if not h or not h.get("name"):
+        return None
+    return {"at": h.get("seen") or now.isoformat(timespec="seconds"), "name": h["name"], "mode": h.get("mode") or helper.MODES[0],
+            "cores": int(h.get("cores") or 0), "most": int(h.get("most") or h.get("known_cores") or 0),
+            "load": h.get("load"), "running": [None] * int(h.get("running") or 0), "link": {"ok": True},
+            "updating": None if h.get("code_ok", True) else "updating to the VPS's code"}
+
+
+def ctx(data: Path, worker: dict | None = None, now: datetime | None = None) -> dict:
     now = now or datetime.now(UTC)
     st = helper.read_state(data)
     until = helper.full_until(data, now)
-    return {"hp": st, "hp_on": _fresh(st, now), "hp_full": until.isoformat(timespec="minutes") if until else None,
+    on = _fresh(st, now)
+    if not on and (view := hub_view((worker or {}).get("helper"), now)) and (worker or {}).get("helper", {}).get("online"):
+        st, on = view, True                                    # the helper runs on another machine: the VPS's view
+    return {"hp": st, "hp_on": on, "hp_full": until.isoformat(timespec="minutes") if until else None,
             "hp_sleep": helper.sleep_state(data, now), "hp_hours": (1, 3, 6, 12), "hp_sleep_hours": SLEEP_HOURS,
             "hp_mode_text": helper.MODE_TEXT}
 
@@ -97,9 +111,13 @@ def work_line(data: Path, worker: dict | None, on: bool | None = None, now: date
     return {"vps": v, "pc": p, "text": f"{v['text']} · {p['text']}"}
 
 
-def register(app: FastAPI, render, data: Path) -> None:
+def register(app: FastAPI, render, data: Path, call=None) -> None:
     def card(request: Request):
-        return render(request, "partials/helper_card.html", **ctx(data))
+        try:
+            worker = ((call("cores_ctx") if call else None) or {}).get("worker")
+        except Exception:                                      # noqa: BLE001  the card shows without the VPS's view
+            worker = None
+        return render(request, "partials/helper_card.html", **ctx(data, worker))
 
     def hx(request: Request):
         if request.headers.get("hx-request") != "true":

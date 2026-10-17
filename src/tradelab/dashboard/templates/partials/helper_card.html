@@ -1,5 +1,5 @@
-{# this PC's helper (research/helper.py): Sleep, Wake, Full power and its state, from this PC's data/helper/
-   (dashboard/helper_panel.py); they act on this PC only, the VPS keeps researching #}
+{# the PC helper (research/helper.py): Sleep, Wake, Full power written on the VPS (they reach the helper in its next
+   sync) and its state as the VPS sees it (dashboard/helper_panel.py); the VPS keeps researching #}
 <div class="rs-line">
   <span class="rs-lbl">Sleep this PC</span>
   <div class="btns">
@@ -20,5 +20,5 @@
 </div>
 <div class="rs-line">
   <span class="rs-lbl">PC helper</span>
-  <span class="hint" data-quiet>{% if hp_sleep %}asleep {% if hp_sleep.until %}until {{ hp_sleep.until[11:16] }} UTC{% else %}until woken{% endif %}{% if hp_sleep.why == 'meditate' %} (meditation){% endif %} · {% endif %}{% if hp_full %}full power until {{ hp_full[11:16] }} UTC · {% endif %}{% if not hp %}off: not running on this PC (COMPOSE_PROFILES=panel,helper){% elif not hp_on %}off: the helper container isn't running (last seen {{ hp.at[11:16] }} UTC){% else %}{{ hp.mode }} · {{ hp.cores }} of {{ hp.most }} cores · {{ hp.running | length }} running{% if hp.load and hp.load.others_cpu is not none %} · others {{ hp.load.others_cpu | round | int }}% CPU{% endif %}{% if hp.load and hp.load.free_mb %} · {{ (hp.load.free_mb / 1024) | round(1) }} GB free{% endif %}{% if not hp.link.ok %} · VPS unreachable{% endif %}{% if hp.updating %} · {{ hp.updating }}{% endif %}{% endif %}</span>
+  <span class="hint" data-quiet>{% if hp_sleep %}asleep {% if hp_sleep.until %}until {{ hp_sleep.until[11:16] }} UTC{% else %}until woken{% endif %}{% if hp_sleep.why == 'meditate' %} (meditation){% endif %} · {% endif %}{% if hp_full %}full power until {{ hp_full[11:16] }} UTC · {% endif %}{% if not hp %}off: no PC helper connected (start it on the PC: docker compose up -d helper){% elif not hp_on %}off: the helper container isn't running (last seen {{ hp.at[11:16] }} UTC){% else %}{{ hp.mode }} · {{ hp.cores }} of {{ hp.most }} cores · {{ hp.running | length }} running{% if hp.load and hp.load.others_cpu is not none %} · others {{ hp.load.others_cpu | round | int }}% CPU{% endif %}{% if hp.load and hp.load.free_mb %} · {{ (hp.load.free_mb / 1024) | round(1) }} GB free{% endif %}{% if not hp.link.ok %} · VPS unreachable{% endif %}{% if hp.updating %} · {{ hp.updating }}{% endif %}{% endif %}</span>
 </div>

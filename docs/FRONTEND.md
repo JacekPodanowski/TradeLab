@@ -162,6 +162,8 @@ Every `/api` endpoint, its shape and the refresh rules are in **[API.md → The 
 
 ## 7. Access (no login on localhost)
 
+Since 2026-10-17 the panel runs on the VPS, published on its Tailscale address only (`DASHBOARD_HOST`), with `DASHBOARD_AUTH=login`: http://vps1:7777 ([VPS.md](VPS.md#the-panel-on-the-vps-owner-2026-10-17)).
+
 - `DASHBOARD_AUTH=none` (default): no login. This is safe because the port is bound to `127.0.0.1`.
 - `DASHBOARD_AUTH=login` (for a server): a **proper login page** in the same design, never a browser pop-up or bare input fields:
   - a centred card on `--bg` with the logo, a "Sign in to TradeLab" title, username and password fields with labels, a "Remember me" option and a primary accent button

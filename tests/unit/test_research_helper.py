@@ -305,3 +305,32 @@ def test_a_task_that_doesn_t_stop_is_given_back_and_one_cores_up_again_carries_o
     assert not h.slots and sorted(h.ex.killed) == [1, 2] and len(h.link.calls[-1]["returned"]) == 2
     s_.step(NOW)
     assert sorted(b[0] for b in ev.back) == ["u1", "u2"] and not s_.deaths
+
+
+def test_the_vps_owns_sleep_and_full_power_and_the_helper_mirrors_them(tmp_path):
+    """The panel runs on the VPS: it writes data/helper/ there; the helper copies it from every sync answer."""
+    vps_data, pc_data = tmp_path / "vps" / "data", tmp_path / "pc" / "data"
+    hub = remote.Hub(tmp_path / "vps", vps_data, "tok", code=dict(CODE))
+    h = H.Helper(tmp_path / "pc", pc_data, HubLink(hub), executor=Inline(), usual=2, most=4, code=dict(CODE),
+                 sampler=lambda: s(0), name="pc")
+    assert h.step() and H.sleep_state(pc_data) is None
+    H.set_sleep(vps_data, 2)                                        # the panel's Sleep, on the VPS
+    assert h.step() and H.sleep_state(pc_data) and h.step() and h.mode == "sleep"
+    H.set_full(vps_data, 3)                                         # the newer wins, as on the VPS
+    assert h.step() and H.sleep_state(pc_data) is None and H.full_until(pc_data) is not None
+    h.link = Down()                                                 # the link falls: the last controls hold
+    assert h.step() and H.full_until(pc_data) is not None
+    H.set_full(vps_data, None)
+    h.link = HubLink(hub)
+    assert h.step() and H.full_until(pc_data) is None
+
+
+def test_the_hub_sets_sleep_and_full_power_for_the_pc_s_cli_and_reports_the_helper_s_cores(tmp_path):
+    hub = remote.Hub(tmp_path, tmp_path / "data", "tok", code=dict(CODE))
+    out = hub.control({"sleep": {"hours": 2, "on": True, "why": "sleep"}})["ctl"]
+    assert out["sleep"]["until"] and out["full"] is None
+    out = hub.control({"full": {"hours": 3}})["ctl"]
+    assert out["full"]["until"] and out["sleep"] is None            # exclusive, like the local calls
+    assert hub.control({"full": {"hours": None}})["ctl"] == {"sleep": None, "full": None}
+    hub.sync({"name": "pc", "boot": "b", "code": dict(CODE), "cores": 4, "free": 0, "usual": 2, "most": 8, "mode": "light"})
+    assert hub.status()["most"] == 8

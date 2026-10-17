@@ -634,16 +634,36 @@ def _vps_pull(args) -> int:
     return 0
 
 
+def _helper_control(payload: dict, data) -> int | None:
+    """Sleep / Full power live on the VPS (owner, 2026-10-17): from the owner's PC they go over the helper link and
+    are mirrored here at once. None: no link is set here (the VPS itself, or a dev setup): write the local files."""
+    from .research import helper, remote
+    if remote.enabled():
+        return None
+    try:
+        link = remote.Link.from_env()
+        helper.apply_ctl(data, link.call("/helper/control", payload)["ctl"])
+    except remote.LinkError as e:
+        if "must be set" in str(e):
+            return None
+        print(f"tradelab: the VPS did not take it: {e}", file=sys.stderr)
+        return 1
+    return 0
+
+
 def _research_full(args) -> int:
     """Full power on the PC helper (docs/CORES.md -> The PC helper): all its cores, no back-off, for 1-12 h."""
     from .paths import data_dir
     from .research import config as rc
     from .research import helper
     data = data_dir()
-    if args.off:
-        helper.set_full(data, None)
-    elif args.for_:
-        helper.set_full(data, rc.parse_duration(args.for_).total_seconds() / 3600)
+    if args.off or args.for_:
+        hours = None if args.off else rc.parse_duration(args.for_).total_seconds() / 3600
+        sent = _helper_control({"full": {"hours": hours}}, data)
+        if sent is None:
+            helper.set_full(data, hours)
+        elif sent:
+            return 1
     until = helper.full_until(data)
     print(f"Full power: {'on until ' + until.isoformat(timespec='minutes') if until else 'off'}")
     _helper_line(data)
@@ -651,19 +671,20 @@ def _research_full(args) -> int:
 
 
 def _research_sleep(args) -> int:
-    """This PC's helper sleeps (docs/VPS.md -> The PC helps; T-102): its tasks go back to the VPS, its workers exit.
-    Only the PC: the VPS's own pause is `tradelab research off --for 3h` on the VPS (or the panel's "Pause VPS
+    """The PC helper sleeps (docs/VPS.md -> The PC helps; T-102): its tasks go back to the VPS, its workers exit.
+    Set on the VPS through the helper link (the panel's Sleep is the same). Only the PC: the VPS's own pause is `tradelab research off --for 3h` on the VPS (or the panel's "Pause VPS
     research")."""
     from .paths import data_dir
     from .research import config as rc
     from .research import helper
     data = data_dir()
-    if args.wake:
-        helper.set_sleep(data, on=False)
-    elif args.for_:
-        helper.set_sleep(data, rc.parse_duration(args.for_).total_seconds() / 3600)
-    elif args.on:
-        helper.set_sleep(data, None)
+    if args.wake or args.for_ or args.on:
+        hours = rc.parse_duration(args.for_).total_seconds() / 3600 if args.for_ and not args.wake else None
+        sent = _helper_control({"sleep": {"hours": hours, "on": not args.wake}}, data)
+        if sent is None:
+            helper.set_sleep(data, hours, on=not args.wake)
+        elif sent:
+            return 1
     sl = helper.sleep_state(data)
     print("PC helper sleep: " + ("off (awake)" if sl is None else f"on until {sl['until']}" if sl.get("until")
                                  else "on until woken (`tradelab research sleep --wake`)"))

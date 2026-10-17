@@ -11,7 +11,7 @@ settings and the step-by-step move.
 |---|---|---|
 | 1 | **VPS mode**: one compose file, `LAB_MODE=local\|vps` in `.env`; cores, RAM and disk limits from `.env`; the Trader in the Lab's compose file on the VPS; autodeploy and watchdog by cron; the move (bars, database, state, token) | **done** (T-87) |
 | 2 | **The PC helps**: the VPS coordinator leases tasks to the PC helper over a private link; automatic back-off while the owner uses the PC; a **Full power** button (all cores for 1-12 h, the opposite of Sleep); a separate time estimate per machine ("PC + VPS" and "VPS only") | **done** (T-88), [below](#the-pc-helps-phase-2) |
-| 3 | **One panel, on the PC only**: the panel reads the VPS through a small token-protected `lab-api`; the VPS's resources and limits are in the separate VPS Manager app (Sprzety/VPS), linked from the panel | **done** (T-89), [below](#the-pcs-panel-reads-the-vps-phase-3) |
+| 3 | **One panel** (on the PC until 2026-10-17, now on the VPS: [below](#the-panel-on-the-vps-owner-2026-10-17)): the panel reads the VPS through a small token-protected `lab-api`; the VPS's resources and limits are in the separate VPS Manager app (Sprzety/VPS), linked from the panel | **done** (T-89), [below](#the-pcs-panel-reads-the-vps-phase-3) |
 | 4 | **Cloud-only management**: `control/ops/<id>.yaml` runs allowlisted checks on the VPS (tests in the container, status, log tails) with the answer in `results/ops/<id>.md`; HEALTH carries disk, RAM and restarts; no more Local agent tasks | **done** (T-90), [below](#checks-from-the-cloud-phase-4) |
 
 **Why the PC helps instead of taking over.** The research service already has one coordinator (the planners, the
@@ -146,10 +146,37 @@ is the owner's (it needs the PC, the VPS and `.env`); nothing here reads or prin
    ```
 
    The Lab itself pulls `main` and restarts on new code by itself (`git.pull` in control/bot.yaml), as on the PC.
-7. **The panel** is the PC's (the VPS runs none: the `dashboard` service is in the `panel` profile); it reads the VPS
-   through the `lab-api` ([phase 3](#the-pcs-panel-reads-the-vps-phase-3)). Nothing is published to the internet.
+7. **The panel** runs on the VPS (since 2026-10-17, [below](#the-panel-on-the-vps-owner-2026-10-17)), on the
+   Tailscale address only. Nothing is published to the internet.
+
+## The panel on the VPS (owner, 2026-10-17)
+
+The PC has no front end: the owner often turns Docker off there. The `dashboard` service is in the `vps` profile and
+runs beside the Lab (reads its files directly: with `LAB_MODE=vps` the panel never builds a lab-api client). Open
+**http://vps1:7777** (MagicDNS; or http://100.x.y.z:7777) from the PC, a phone or any device on the tailnet.
+- **Safety, in layers:** (1) the port is published on the VPS's Tailscale address only (`DASHBOARD_HOST` in `.env.vps`,
+  the same address as `LAB_LINK_HOST`): not on the public IP, so nothing outside the tailnet can even connect; (2) the
+  panel's own login (`DASHBOARD_AUTH=login`, argon2, rate-limited, HttpOnly cookie; it refuses to start without a
+  password); (3) recommended in the Tailscale admin console: an ACL that lets only the owner's devices reach
+  `vps1:7777`, and key expiry on every device (a lost phone drops off the tailnet by itself).
+- **Set or change the password** (on the VPS, in the repo folder):
+  `printf '%s
+' 'new-password' | docker compose exec -T dashboard tradelab dashboard set-password --username jacek --password-stdin`
+  (at least 10 characters; every session is logged out).
+- **HTTPS (optional, nicer on a phone):** `sudo tailscale serve --bg --https=443 http://100.x.y.z:7777`, then open
+  `https://vps1.<tailnet>.ts.net` (the panel is published on the Tailscale address, not on 127.0.0.1).
+- **The helper's controls** live on the VPS: the panel's Sleep, Wake, Full power and the top bar's zzz write
+  `data/helper/sleep.json` / `full.json` there; every sync answer to the helper carries them (`ctl`) and the helper
+  mirrors them into its own `data/helper/` (`helper.apply_ctl`), so they hold while the link is down and a phone can put
+  the PC to sleep. `tradelab research sleep|full` on the PC sets the same files through the helper link
+  (`/helper/control`). The helper card shows the helper as the VPS sees it (`worker.helper`). A helper that is off
+  shows as off; start it on the PC when you want it: `docker compose up -d helper` (stop: `docker compose stop helper`).
+- **The PC runs only `helper`** (`COMPOSE_PROFILES=helper`). The `panel` profile stays for development against the VPS
+  (phase 3 below), but its Sleep / Full buttons are then overwritten by the VPS's controls at the next sync.
 
 ## The PC's panel reads the VPS (phase 3)
+
+*(Since 2026-10-17 the panel runs on the VPS; this describes the lab-api link, which the CLI still uses.)*
 
 The panel is **one**, on the PC (`dashboard` service, compose profile `panel`; the VPS runs none). With `LAB_VPS_HOST`
 (or `LAB_URL=http://<address>:7778`) and `LAB_TOKEN` in the PC's `.env`, it takes every page's data from the VPS Lab
@@ -261,7 +288,7 @@ helper](CORES.md#the-pc-helper) for the scheduling):
   "PC 1", "PC 2" … on the Cores card. Shown only: nothing caps the queue.
 
 **The owner's steps** (once, after phase 3's link works):
-1. In the PC's `.env` set `COMPOSE_PROFILES=panel,helper` (`LAB_TOKEN` and `LAB_VPS_HOST` are there already; use the
+1. In the PC's `.env` set `COMPOSE_PROFILES=helper` (the panel is on the VPS now; `LAB_TOKEN` and `LAB_VPS_HOST` are there already; use the
    VPS's Tailscale address 100.x.y.z if the container can't resolve the name). Push `.env`; the VPS needs nothing new.
 2. On the VPS: `docker compose up -d research` (it publishes the helper port on `LAB_LINK_HOST`).
 3. On the PC: `docker compose up -d --build helper`, and the load task (PowerShell, once):

@@ -26,6 +26,8 @@ def _flag(name: str, default: str = "0") -> bool:
 
 def lab_url_from_env() -> str | None:
     """LAB_URL, or built from the PC's LAB_VPS_HOST and LAB_API_PORT (docs/VPS.md: One token, one address ...)."""
+    if (os.environ.get("LAB_MODE") or "").strip().lower() == "vps":
+        return None                                  # the VPS's own panel reads this machine's files, never itself
     url = (os.environ.get("LAB_URL") or "").strip()
     host = (os.environ.get("LAB_VPS_HOST") or "").strip()
     return url or (f"http://{host}:{(os.environ.get('LAB_API_PORT') or '7778').strip()}" if host else None)
