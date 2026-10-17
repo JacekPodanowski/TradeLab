@@ -156,7 +156,10 @@ def validate_file(path, broker: str | None = None, run_python: bool = False, day
         try:
             _, digits, point, pip = synthetic.units(sym)
             t = Track(doc, sym, tf, point=point, pip=pip, digits=digits)
-            entry_orders(track_doc(doc, sym, tf), t)            # stop / limit entries as the backtester reads them
+            orders = entry_orders(track_doc(doc, sym, tf), t, passive_ok=True)   # as the backtester reads them
+            if any(o.get("passive") for o in orders.values()):
+                rep.add("N_PASSIVE_LIMIT", "a limit at the signal price is backtested only: the Trader doesn't place "
+                        "it yet (T-160), so this file can't trade", "open", level="note")
             compiled.append(t)
         except SpecError as e:
             rep.add(e.code, e.message, e.path)

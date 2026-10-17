@@ -171,7 +171,7 @@ def invert(doc: dict, parent: str, today: str | None = None, drop_management: bo
     for side in sides:
         block = copy.deepcopy(op[side])
         order = block.get("order") if isinstance(block, dict) else None
-        if isinstance(order, dict) and order.get("type") in FLIP_ORDER:
+        if isinstance(order, dict) and order.get("type") in FLIP_ORDER and order.get("price") not in (None, ""):
             order["type"] = FLIP_ORDER[order["type"]]           # a buy stop at P = a sell limit at P, and so on
         flipped[OPP[side]] = block
     for side in sides:
@@ -269,7 +269,7 @@ def flip(doc: dict, parent: str, today: str | None = None) -> dict:
     for side in sides:
         block = copy.deepcopy(op[side])
         order = block.get("order") if isinstance(block, dict) else None
-        if isinstance(order, dict) and order.get("type") in FLIP_ORDER:
+        if isinstance(order, dict) and order.get("type") in FLIP_ORDER and order.get("price") not in (None, ""):
             order["type"] = FLIP_ORDER[order["type"]]           # a buy stop at P = a sell limit at P
         flipped[OPP[side]] = block
     for side in sides:

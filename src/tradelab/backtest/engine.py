@@ -61,7 +61,7 @@ from ..strategy.series import BarSeries, split_key
 from ..strategy.spec import load, track_doc
 from ..symbols import trading_day
 from .extra import NONE, Extra, carry, extra_for, spread_factors
-from .fills import SIGN, entry_fill, first_exit, market_exit, passed, pending_fill, r_multiple
+from .fills import SIGN, entry_fill, first_exit, market_exit, passed, passive_fill, pending_fill, r_multiple
 
 UTC = timezone.utc
 STATE_VERSION = 1
@@ -192,7 +192,8 @@ class BackfillEngine:
                 self._at_open(s, bar, cb)
                 self._inside(s, bar, minutes, cb)
             if ready:
-                self._at_close(s, track, j, base + j, days[j], track.may_enter(j))   # in session and warm
+                self._at_close(s, track, j, base + j, days[j], track.may_enter(j),   # in session and warm
+                               (closes[j], spreads[j] if spreads is not None else c.spread))
             else:
                 s["counts"]["not_evaluated_bars"] += 1
             s["done"], s["last"] = t1, [t1, closes[j]]
@@ -248,6 +249,7 @@ class BackfillEngine:
                 "swap_r": round(cnt.get("swap_r", 0.0), 4),
                 "cost_r": round(cnt.get("cost_r", 0.0) / n, 4) if n else None,   # round trip per trade, in R (T-22)
                 "pending_unfilled": sum(1 for q in s["pending"] if q.get("type", "market") != "market"),
+                **({"passive": dict(cnt["passive"])} if "passive" in cnt else {}),
                 "trade_fields": TRADE_FIELDS + (TWIN_FIELDS if self.twin else []), "trade_log": s["trades"],
                 **({"trade_context": s["trade_ctx"]} if "trade_ctx" in s else {})}
 
@@ -293,11 +295,20 @@ class BackfillEngine:
             if q.get("type", "market") == "market":
                 keep.append(q)
                 continue
-            got = pending_fill(q["side"], q["type"], q["price"], bar, minutes, c)
+            passive = q.get("passive")
+            got = (passive_fill(q["side"], q["price"], bar, minutes, c) if passive else
+                   pending_fill(q["side"], q["type"], q["price"], bar, minutes, c))
             if got is None:
                 q["left"] -= 1
                 if q["left"] > 0:
                     keep.append(q)
+                elif passive and q.get("then") == "market":         # the wait is over: a market order at the next open
+                    q["type"] = "market"
+                    _tally(s, "to_market")
+                    keep.append(q)
+                elif passive:
+                    _tally(s, "missed")
+                    self._skip(s, "MISSED")
                 else:
                     self._skip(s, "EXPIRED")
                 continue
@@ -307,6 +318,8 @@ class BackfillEngine:
             if why:
                 self._skip(s, why)
                 continue
+            if passive:
+                _tally(s, "filled")
             p = self._open(s, q, fill, t)
             rest = tuple(x[k:] for x in minutes) if minutes is not None and len(minutes[0]) else None
             if rest is None:
@@ -355,7 +368,9 @@ class BackfillEngine:
         if s["post"] and minutes is not None and len(minutes[0]):    # the rest of this bar, after the exit
             _after(s, bar, minutes, only=s["post"][-1])
 
-    def _at_close(self, s: dict, track: Track, j: int, g: int, day: int | None = None, may: bool = True) -> None:
+    def _at_close(self, s: dict, track: Track, j: int, g: int, day: int | None = None, may: bool = True,
+                  px: tuple[float, float] | None = None) -> None:
+        """`px` = the bar's (bid close, spread): a limit at the signal price starts from it."""
         base = g - j
         for p in s["positions"]:
             if p["closing"]:
@@ -396,12 +411,20 @@ class BackfillEngine:
                 q["ctx"] = {k: (sig.context or {}).get(k) for k in s["context"]}
             spec = (s.get("orders") or {}).get(sig.side)
             if spec:                                                # a stop or limit entry at its price
-                price = self._price(s, track, sig.side, j)
+                if spec.get("passive"):                             # a limit at the signal price: what a market
+                    close, spread = px
+                    price = (close + spread - spec["offset"] if sig.side == "long"     # order pays there, improved
+                             else close + spec["offset"])
+                else:
+                    price = self._price(s, track, sig.side, j)
                 if price is None:
                     self._skip(s, "NO_PRICE")
                     continue
-                s["pending"] = [x for x in s["pending"] if x["side"] != sig.side or x.get("type", "market") == "market"]
+                s["pending"] = [x for x in s["pending"] if x["side"] != sig.side
+                                or (x.get("type", "market") == "market" and not x.get("passive"))]
                 q.update(type=spec["type"], price=price, left=int(spec["expire_bars"]))
+                if spec.get("passive"):
+                    q.update(passive=True, then=spec["then"])
             s["pending"].append(q)
 
     def _r(self, s: dict, p: dict, price: float, t: float, c: Costs, count: bool = False) -> float:
@@ -453,9 +476,10 @@ class BackfillEngine:
     def _orders(self, path: str, symbol: str, tf: str, track: Track, d: dict) -> dict:
         """{side: {type, expire_bars}} of the stop and limit entries; their price expressions compile now
         (strategy/orders.py: the same reading as the Trader's)."""
-        specs = entry_orders(d, track)
+        specs = entry_orders(d, track, passive_ok=True)
         self._prices[(path, symbol, tf)] = specs
-        return {side: {"type": o["type"], "expire_bars": o["expire_bars"]} for side, o in specs.items()}
+        return {side: ({k: o[k] for k in ("type", "passive", "offset", "expire_bars", "then")} if o.get("passive")
+                       else {"type": o["type"], "expire_bars": o["expire_bars"]}) for side, o in specs.items()}
 
     def _price(self, s: dict, track: Track, side: str, j: int) -> float | None:
         key = (s["path"], s["symbol"], s["tf"])
@@ -503,6 +527,12 @@ def _after(s: dict, bar, minutes, only: dict | None = None) -> None:
         s["post"] = keep
     elif not keep:
         s["post"].remove(only)
+
+
+def _tally(s: dict, what: str) -> None:
+    """Limits at the signal price: filled, turned into a market order (then: market), or missed (then: skip)."""
+    n = s["counts"].setdefault("passive", {"filled": 0, "to_market": 0, "missed": 0})
+    n[what] += 1
 
 
 def _settle(s: dict, q: dict) -> None:

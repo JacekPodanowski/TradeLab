@@ -92,6 +92,23 @@ def pending_fill(side: str, kind: str, price: float, bar: tuple[float, float, fl
     return float(t[k]), fill, k
 
 
+def passive_fill(side: str, price: float, bar: tuple[float, float, float, float],
+                 minutes: tuple[np.ndarray, ...] | None, c: Costs) -> tuple[float, float, int] | None:
+    """A limit at the signal price (strategy/orders.py, T-158) inside one bar: (time, fill, index of the fill
+    minute) or None. It fills only when a minute trades THROUGH the price: a long's when the ask (bid + spread)
+    goes below it, a short's when the bid goes above it; a touch is no fill (the queue ahead of us takes it). The
+    fill is the limit's price, never better, even when the minute opens beyond it (no slippage: a limit)."""
+    t0, o, h, lo = bar
+    m = minutes if minutes is not None and len(minutes[0]) else \
+        (np.array([t0]), np.array([o]), np.array([h]), np.array([lo]))
+    t, _, mh, ml = m
+    hit = ml + c.spread < price if side == "long" else mh > price
+    if not hit.any():
+        return None
+    k = int(np.argmax(hit))
+    return float(t[k]), float(price), k
+
+
 def first_exit(side: str, sl: float, tp: float | None, bar: tuple[float, float, float, float],
                minutes: tuple[np.ndarray, ...] | None, c: Costs) -> Exit | None:
     """The first fill of the bracket (sl, tp) inside one bar. `bar` = (open time, open, high, low) in bid
