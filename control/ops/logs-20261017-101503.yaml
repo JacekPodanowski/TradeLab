@@ -1,4 +1,0 @@
-kind: logs
-service: harvester
-lines: 200
-note: "Keeper: harvester timeouts check"

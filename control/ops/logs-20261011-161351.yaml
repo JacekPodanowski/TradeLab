@@ -1,4 +1,0 @@
-kind: logs
-service: research
-lines: 50
-note: "Haiku 1: T-113 read-only check"
