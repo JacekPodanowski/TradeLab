@@ -1,0 +1,92 @@
+# Evolution e2 of nas100_macd_session@v4 (C-0307): for reading only, never loaded, backfilled or traded.
+# The chain's version, if any, is in strategies/nas100_macd_session/; results/EVOLUTIONS.md.
+tsf: '1.2'
+meta:
+  id: nas100_macd_session
+  version: 4e2
+  name: NAS100 H1 MACD crossover in the US session, only in a year moved more than half its volatility
+  author: inventor
+  created: 2026-10-18
+  scope: {type: general}
+  description: '[GENERAL] Works on: NAS100 H1. v1 (the MACD histogram crossing zero, 14:00-20:00 UTC, 2.5 ATR stop,
+    3 ATR target, 48 bars) and one change: a long only while the daily close is above its level of 252 days ago,
+    a short only while it is below (the 12-month return, K-trends-009). v4: v2 and one change: the gate asks a 12-month
+    move of more than 0.5 of the year''s own volatility (ATR(63 d) x √252) in the trade''s direction, not just above
+    0.'
+  tags: [trend, macd, session, d1-gate, invented]
+  lineage:
+    parent: nas100_macd_session@v4
+    origin: evolver
+    created: 2026-10-18T07:15Z
+    changes:
+    - path: evolution.optional_filters.inv_range100_long_min
+      from: 'off'
+      to: 'on'
+      invented: {feature: range100, op: '>=', cut: 0.409, side: long}
+    - {path: params.macd_slow, from: 26, to: 34}
+    evidence:
+      chain: C-0307
+      evolution: 2
+      why: 'the climb (T-69): each step better than the one before on train (decide.climb_better: by the swing score
+        since T-120), the pick at least the base''s score with a total above 0 on check (decide.climb_check)'
+      steps: ['+inv_range100_long_min [invented: range100 >= 0.409 (long)]', macd_slow 26→34]
+      window:
+        train: ['2016-04-01', '2023-04-01']
+        check: ['2023-04-01', '2026-04-01']
+      train:
+        base: {n: 300, total_r: 26.75, r_per_trade: 0.089, score: 1.609}
+        new: {n: 239, total_r: 46.24, r_per_trade: 0.194, score: 3.081}
+      check: {base: null, new: null}
+      invented: ['+inv_range100_long_min [invented: range100 >= 0.409 (long)]']
+  source: tv-nas100-us500-h1-h4-strategy-scripts#1
+market:
+  symbols: [NAS100]
+  timeframes: [H1]
+  context_timeframes: [D1]
+session:
+  timezone: UTC
+  days: [mon, tue, wed, thu, fri]
+  entry_windows:
+  - ['14:00', '20:00']
+  flatten: {before_weekend: false}
+  max_hold: 48h
+params: {macd_fast: 12, macd_slow: 34, macd_signal: 9, atr_len: 14, sl_atr: 2.5, tp_atr: 3.0, max_bars: 48}
+indicators:
+  macd: {fn: macd, fast: $macd_fast, slow: $macd_slow, signal: $macd_signal}
+  atr: {fn: atr, length: $atr_len}
+  mom_d: {fn: roc, length: 252, tf: D1}
+  mom_atr: {fn: atr, length: 63, tf: D1}
+filters:
+  long:
+  - {name: mom12_up, when: mom_d * close > 0.5 * 1587 * mom_atr}
+  - {name: inv_range100_long_min, when: '((close - lowest(low, 100)) / (highest(high, 100) - lowest(low, 100)))
+      >= 0.409'}
+  short:
+  - {name: mom12_down, when: mom_d * close < -0.5 * 1587 * mom_atr}
+open:
+  long:
+    trigger: cross_above(macd.hist, 0)
+    order: {type: market}
+  short:
+    trigger: cross_below(macd.hist, 0)
+    order: {type: market}
+  max_per_day: 4
+  one_position: true
+close:
+  stop_loss: {atr: $sl_atr}
+  take_profit: {atr: $tp_atr}
+evolution:
+  tune:
+    sl_atr: {role: stop, min: 1.5, max: 3.5, step: 0.5}
+    tp_atr: {role: target, min: 1.5, max: 4.0, step: 0.5}
+    macd_fast:
+      role: entry
+      choices: [8, 12, 16]
+    macd_slow:
+      role: entry
+      choices: [21, 26, 34]
+    max_bars: {role: exit, min: 24, max: 96, step: 24}
+  optional_filters:
+  - {name: inv_range100_long_min, when: '((close - lowest(low, 100)) / (highest(high, 100) - lowest(low, 100)))
+      >= 0.409', side: long}
+risk: {size: default}

@@ -3,7 +3,7 @@
 Written by the research worker after each evolver step (T-43), from data/evolver/ (docs/EVOLUTION.md). The chains themselves, round by round: results/EVOLUTIONS.md.
 
 - **waits:** no
-- **climbing:** C-0307 nas100_macd_session@v4, stage variants, e1, round 2, since 2026-10-18T06:39, 68 backtests (1 from backfill cells), 40 queued
+- **climbing:** C-0307 nas100_macd_session@v4, stage variants, e3, round 4, since 2026-10-18T06:39, 174 backtests (1 from backfill cells), 37 queued
 
 ## Last search per family
 
