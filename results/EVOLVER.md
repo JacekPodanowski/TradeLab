@@ -3,7 +3,7 @@
 Written by the research worker after each evolver step (T-43), from data/evolver/ (docs/EVOLUTION.md). The chains themselves, round by round: results/EVOLUTIONS.md.
 
 - **waits:** no
-- **climbing:** nothing
+- **climbing:** C-0307 nas100_macd_session@v4, stage variants, e0, round 1, since 2026-10-18T06:39, 14 backtests (1 from backfill cells), 40 queued
 
 ## Last search per family
 
@@ -123,7 +123,6 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 
 ## Last 30 events
 
-- 2026-10-16T01:07 SEARCH xauusd_h4_breakout_ema variant=xauusd_h4_breakout_ema@v2 search=C-0292: climb (10Y +40.9R on 241): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
 - 2026-10-16T02:16 REFUSED xauusd_h4_breakout_ema variant=xauusd_h4_breakout_ema@v2 search=C-0292: the climb finds as much on shuffled prices: gain +0.997R a trade; 2 of 9 shuffled paths at least as good (best +3.477), p ≥ 0.030 > 0.02
 - 2026-10-16T02:16 SEARCH pgo_breakout_f variant=pgo_breakout_f@v1 search=C-0293: climb (10Y +80.7R on 831): train 2016-04-01..2023-04-01, check ..2026-04-01, 5 tracks
 - 2026-10-16T02:35 REFUSED pgo_breakout_f variant=pgo_breakout_f@v1 search=C-0293: the climb finds as much on shuffled prices: gain +0.806R a trade; 2 of 2 shuffled paths at least as good (best +4.010), p ≥ 0.030 > 0.02
@@ -153,3 +152,4 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 - 2026-10-18T00:41 REFUSED xauusd_h4_donchian variant=xauusd_h4_donchian@v7 search=C-0305: the base on train: 65 trades < 100
 - 2026-10-18T00:41 SEARCH xauusd_h4_breakout_ema variant=xauusd_h4_breakout_ema@v3 search=C-0306: climb (10Y +47.5R on 178): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
 - 2026-10-18T00:41 REFUSED xauusd_h4_breakout_ema variant=xauusd_h4_breakout_ema@v3 search=C-0306: the base on train: 72 trades < 100
+- 2026-10-18T06:39 SEARCH nas100_macd_session variant=nas100_macd_session@v4 search=C-0307: climb (10Y +39.6R on 485): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks

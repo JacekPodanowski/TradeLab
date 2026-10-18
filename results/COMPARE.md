@@ -1,4 +1,4 @@
-# Strategies against their yardsticks (2026-10-18 06:23 UTC)
+# Strategies against their yardsticks (2026-10-18 06:44 UTC)
 
 PLAN.md direction 9 part 2 (src/tradelab/research/compare.py): each trading version and each candidate against what it must beat. A **long-only** version (`drift`) against holding its symbol (results/BASELINES.md); **every** version against its random entries (the timing placebo: the same filters, stop and exits, entering at any moment). Scores are swing scores (total ÷ (daily sd × √days)): at equal swing a higher score earns more, so a strategy's R and a symbol's points compare. A verdict needs ≥ 100 trades in each period; the periods end where the 6-month holdout begins.
 
@@ -64,30 +64,30 @@ Each cell: **the version's score / holding's score · worst drawdown in days of 
 
 | track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
 |---|---|---|---|---|---|
-| GER40 H1 | 283 · 477 · 950 | 3.57 / 0.70 · dd -12 / -18 · trend 0.62 | 3.03 / 0.33 · dd -21 / -27 · trend 0.24 | 3.01 / 0.26 · dd -27 / -45 · trend -0.05 | beats holding |
+| GER40 H1 | 283 · 477 · 950 | 3.57 / 0.70 · dd -12 / -18 · trend 0.62 | 3.03 / 0.33 · dd -21 / -27 · trend 0.30 | 3.01 / 0.26 · dd -27 / -45 · trend 0.20 | beats holding |
 | whole version | 283 · 477 · 950 | 3.57 · dd -12 | 3.03 · dd -21 | 3.01 · dd -27 | no single yardstick |
 
 ### keltner_breakout@v6
 
 | track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
 |---|---|---|---|---|---|
-| BTCUSD H1 | 177 · 270 · 446 | 1.35 / 0.12 · dd -17 / -36 · trend 0.43 | 1.97 / -0.65 · dd -19 / -38 · trend -0.13 | 2.34 · history from 2017-06-19 | no yardstick |
-| BTCUSD H4 | 53 · 81 · 158 | 1.79 / 0.12 · dd -9 / -36 · trend 0.43 | 1.91 / -0.65 · dd -18 / -38 · trend -0.13 | 2.19 · history from 2017-06-19 | under 100 trades |
-| GER40 H1 | 156 · 250 · 506 | 1.41 / 0.70 · dd -19 / -18 · trend 0.62 | 1.21 / 0.33 · dd -22 / -27 · trend 0.24 | 1.40 / 0.26 · dd -33 / -45 · trend -0.05 | beats holding |
-| GER40 H4 | 57 · 85 · 157 | 0.95 / 0.70 · dd -21 / -18 · trend 0.62 | 0.52 / 0.33 · dd -31 / -27 · trend 0.24 | 1.23 / 0.26 · dd -56 / -45 · trend -0.05 | under 100 trades |
+| BTCUSD H1 | 177 · 270 · 446 | 1.35 / 0.12 · dd -17 / -36 · trend 0.67 | 1.97 / -0.65 · dd -19 / -38 · trend 0.41 | 2.34 · history from 2017-06-19 | no yardstick |
+| BTCUSD H4 | 53 · 81 · 158 | 1.79 / 0.12 · dd -9 / -36 · trend 0.67 | 1.91 / -0.65 · dd -18 / -38 · trend 0.41 | 2.19 · history from 2017-06-19 | under 100 trades |
+| GER40 H1 | 156 · 250 · 506 | 1.41 / 0.70 · dd -19 / -18 · trend 0.62 | 1.21 / 0.33 · dd -22 / -27 · trend 0.30 | 1.40 / 0.26 · dd -33 / -45 · trend 0.20 | beats holding |
+| GER40 H4 | 57 · 85 · 157 | 0.95 / 0.70 · dd -21 / -18 · trend 0.62 | 0.52 / 0.33 · dd -31 / -27 · trend 0.30 | 1.23 / 0.26 · dd -56 / -45 · trend 0.20 | under 100 trades |
 | NAS100 H1 | 183 · 299 · 602 | 0.99 / 0.99 · dd -27 / -22 · trend 1.06 | 2.13 / 0.48 · dd -29 / -32 · trend 1.10 | 1.18 / 0.69 · dd -44 / -40 · trend 1.09 | mixed |
 | NAS100 H4 | 64 · 104 · 200 | 0.57 / 0.99 · dd -30 / -22 · trend 1.06 | 0.42 / 0.48 · dd -34 / -32 · trend 1.10 | -0.50 / 0.69 · dd -51 / -40 · trend 1.09 | under 100 trades |
-| XAUUSD H1 | 193 · 311 · 567 | 1.42 / 1.67 · dd -27 / -23 · trend 1.67 | 0.35 / 1.54 · dd -58 / -28 · trend 1.42 | 0.91 / 1.24 · dd -58 / -38 · trend 1.21 | holding is better |
-| XAUUSD H4 | 79 · 111 · 196 | 1.09 / 1.67 · dd -18 / -23 · trend 1.67 | 0.60 / 1.54 · dd -37 / -28 · trend 1.42 | 0.88 / 1.24 · dd -40 / -38 · trend 1.21 | under 100 trades |
-| XTIUSD H1 | 176 · 283 · 487 | -1.73 / 0.20 · dd -77 / -25 · trend 0.42 | -2.57 / 0.30 · dd -111 / -40 · trend 0.26 | -2.70 · history from 2017-07-16 | no yardstick |
-| XTIUSD H4 | 42 · 66 · 135 | 0.64 / 0.20 · dd -16 / -25 · trend 0.42 | -0.05 / 0.30 · dd -42 / -40 · trend 0.26 | -0.31 · history from 2017-07-16 | under 100 trades |
+| XAUUSD H1 | 193 · 311 · 567 | 1.42 / 1.67 · dd -27 / -23 · trend 1.72 | 0.35 / 1.54 · dd -58 / -28 · trend 1.68 | 0.91 / 1.24 · dd -58 / -38 · trend 1.46 | holding is better |
+| XAUUSD H4 | 79 · 111 · 196 | 1.09 / 1.67 · dd -18 / -23 · trend 1.72 | 0.60 / 1.54 · dd -37 / -28 · trend 1.68 | 0.88 / 1.24 · dd -40 / -38 · trend 1.46 | under 100 trades |
+| XTIUSD H1 | 176 · 283 · 487 | -1.73 / 0.20 · dd -77 / -25 · trend 0.42 | -2.57 / 0.30 · dd -111 / -40 · trend 0.44 | -2.70 · history from 2017-07-16 | no yardstick |
+| XTIUSD H4 | 42 · 66 · 135 | 0.64 / 0.20 · dd -16 / -25 · trend 0.42 | -0.05 / 0.30 · dd -42 / -40 · trend 0.44 | -0.31 · history from 2017-07-16 | under 100 trades |
 | whole version | 1180 · 1860 · 3454 | 2.43 · dd -14 | 2.11 · dd -23 | 2.20 · dd -35 | no single yardstick |
 
 ### envelope_reversion_index@v1
 
 | track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
 |---|---|---|---|---|---|
-| GER40 H4 | 50 · 75 · 128 | 0.59 / 0.70 · dd -16 / -18 · trend 0.62 | 0.39 / 0.33 · dd -34 / -27 · trend 0.24 | 0.91 / 0.26 · dd -39 / -45 · trend -0.05 | under 100 trades |
+| GER40 H4 | 50 · 75 · 128 | 0.59 / 0.70 · dd -16 / -18 · trend 0.62 | 0.39 / 0.33 · dd -34 / -27 · trend 0.30 | 0.91 / 0.26 · dd -39 / -45 · trend 0.20 | under 100 trades |
 | NAS100 H4 | 47 · 63 · 110 | 1.83 / 0.99 · dd -17 / -22 · trend 1.06 | 1.31 / 0.48 · dd -20 / -32 · trend 1.10 | 1.07 / 0.69 · dd -42 / -40 · trend 1.09 | under 100 trades |
 | US500 H4 | 39 · 55 · 104 | 0.61 / 0.90 · dd -18 / -24 · trend 0.95 | 0.09 / 0.36 · dd -35 / -29 · trend 0.54 | -0.26 / 0.36 · dd -57 / -35 · trend 0.16 | under 100 trades |
 | whole version | 136 · 193 · 342 | 1.38 · dd -21 | 0.80 · dd -33 | 0.76 · dd -47 | no single yardstick |
@@ -96,167 +96,167 @@ Each cell: **the version's score / holding's score · worst drawdown in days of 
 
 | track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
 |---|---|---|---|---|---|
-| GER40 M1 | 435 · 722 · 1046 | 1.66 / 0.70 · dd -15 / -18 · trend 0.62 | 1.52 / 0.33 · dd -30 / -27 · trend 0.24 | 0.85 / 0.26 · dd -46 / -45 · trend -0.05 | beats holding |
-| GER40 M5 | 607 · 1012 · 1864 | 2.99 / 0.70 · dd -24 / -18 · trend 0.62 | 2.23 / 0.33 · dd -31 / -27 · trend 0.24 | 0.81 / 0.26 · dd -67 / -45 · trend -0.05 | beats holding |
+| GER40 M1 | 435 · 722 · 1046 | 1.66 / 0.70 · dd -15 / -18 · trend 0.62 | 1.52 / 0.33 · dd -30 / -27 · trend 0.30 | 0.85 / 0.26 · dd -46 / -45 · trend 0.20 | beats holding |
+| GER40 M5 | 607 · 1012 · 1864 | 2.99 / 0.70 · dd -24 / -18 · trend 0.62 | 2.23 / 0.33 · dd -31 / -27 · trend 0.30 | 0.81 / 0.26 · dd -67 / -45 · trend 0.20 | beats holding |
 | whole version | 1042 · 1734 · 2910 | 2.80 · dd -18 | 2.23 · dd -27 | 1.03 · dd -58 | no single yardstick |
 
 ### ger40_four_ema_long@v2
 
 | track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
 |---|---|---|---|---|---|
-| GER40 M1 | 435 · 722 · 1046 | 1.61 / 0.70 · dd -11 / -18 · trend 0.62 | 1.40 / 0.33 · dd -24 / -27 · trend 0.24 | 1.33 / 0.26 · dd -29 / -45 · trend -0.05 | beats holding |
-| GER40 M5 | 607 · 1012 · 1864 | 3.05 / 0.70 · dd -18 / -18 · trend 0.62 | 2.54 / 0.33 · dd -28 / -27 · trend 0.24 | 1.49 / 0.26 · dd -61 / -45 · trend -0.05 | beats holding |
+| GER40 M1 | 435 · 722 · 1046 | 1.61 / 0.70 · dd -11 / -18 · trend 0.62 | 1.40 / 0.33 · dd -24 / -27 · trend 0.30 | 1.33 / 0.26 · dd -29 / -45 · trend 0.20 | beats holding |
+| GER40 M5 | 607 · 1012 · 1864 | 3.05 / 0.70 · dd -18 / -18 · trend 0.62 | 2.54 / 0.33 · dd -28 / -27 · trend 0.30 | 1.49 / 0.26 · dd -61 / -45 · trend 0.20 | beats holding |
 | whole version | 1042 · 1734 · 2910 | 2.77 · dd -14 | 2.33 · dd -22 | 1.71 · dd -43 | no single yardstick |
 
 ### ger40_h1_dual_ma_long_trend@v7
 
 | track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
 |---|---|---|---|---|---|
-| GER40 H1 | 283 · 300 · 642 | 3.57 / 0.70 · dd -12 / -18 · trend 0.62 | 3.35 / 0.33 · dd -15 / -27 · trend 0.24 | 2.84 / 0.26 · dd -25 / -45 · trend -0.05 | beats holding |
+| GER40 H1 | 283 · 300 · 642 | 3.57 / 0.70 · dd -12 / -18 · trend 0.62 | 3.35 / 0.33 · dd -15 / -27 · trend 0.30 | 2.84 / 0.26 · dd -25 / -45 · trend 0.20 | beats holding |
 | whole version | 283 · 300 · 642 | 3.57 · dd -12 | 3.35 · dd -15 | 2.84 · dd -25 | no single yardstick |
 
 ### ger40_late_lunch_long@v1
 
 | track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
 |---|---|---|---|---|---|
-| GER40 M30 | 243 · 425 · 808 | 0.89 / 0.70 · dd -26 / -18 · trend 0.62 | 1.32 / 0.33 · dd -26 / -27 · trend 0.24 | 1.08 / 0.26 · dd -42 / -45 · trend -0.05 | beats holding |
+| GER40 M30 | 243 · 425 · 808 | 0.89 / 0.70 · dd -26 / -18 · trend 0.62 | 1.32 / 0.33 · dd -26 / -27 · trend 0.30 | 1.08 / 0.26 · dd -42 / -45 · trend 0.20 | beats holding |
 | whole version | 243 · 425 · 808 | 0.89 · dd -26 | 1.32 · dd -26 | 1.08 · dd -42 | no single yardstick |
 
 ### gold_friday_calendar_long@v1
 
 | track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
 |---|---|---|---|---|---|
-| XAUUSD H1 | 151 · 254 · 507 | 1.42 / 1.67 · dd -18 / -23 · trend 1.67 | 1.34 / 1.54 · dd -26 / -28 · trend 1.42 | 1.88 / 1.24 · dd -28 / -38 · trend 1.21 | mixed |
+| XAUUSD H1 | 151 · 254 · 507 | 1.42 / 1.67 · dd -18 / -23 · trend 1.72 | 1.34 / 1.54 · dd -26 / -28 · trend 1.68 | 1.88 / 1.24 · dd -28 / -38 · trend 1.46 | mixed |
 | whole version | 151 · 254 · 507 | 1.42 · dd -18 | 1.34 · dd -26 | 1.88 · dd -28 | no single yardstick |
 
 ### gold_h4_donchian_2r@v1
 
 | track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
 |---|---|---|---|---|---|
-| XAUUSD H4 | 154 · 226 · 405 | 3.42 / 1.67 · dd -10 / -23 · trend 1.67 | 1.76 / 1.54 · dd -45 / -28 · trend 1.42 | 1.34 / 1.24 · dd -77 / -38 · trend 1.21 | beats holding |
+| XAUUSD H4 | 154 · 226 · 405 | 3.42 / 1.67 · dd -10 / -23 · trend 1.72 | 1.76 / 1.54 · dd -45 / -28 · trend 1.68 | 1.34 / 1.24 · dd -77 / -38 · trend 1.46 | beats holding |
 | whole version | 154 · 226 · 405 | 3.42 · dd -10 | 1.76 · dd -45 | 1.34 · dd -77 | no single yardstick |
 
 ### golden_master@v1
 
 | track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
 |---|---|---|---|---|---|
-| XAUUSD H1 | 141 · 228 · 429 | 2.10 / 1.67 · dd -16 / -23 · trend 1.67 | 1.86 / 1.54 · dd -17 / -28 · trend 1.42 | 0.78 / 1.24 · dd -72 / -38 · trend 1.21 | mixed |
+| XAUUSD H1 | 141 · 228 · 429 | 2.10 / 1.67 · dd -16 / -23 · trend 1.72 | 1.86 / 1.54 · dd -17 / -28 · trend 1.68 | 0.78 / 1.24 · dd -72 / -38 · trend 1.46 | mixed |
 | whole version | 141 · 228 · 429 | 2.10 · dd -16 | 1.86 · dd -17 | 0.78 · dd -72 | no single yardstick |
 
 ### golden_master@v10
 
 | track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
 |---|---|---|---|---|---|
-| XAUUSD H1 | 141 · 183 · 311 | 2.54 / 1.67 · dd -10 / -23 · trend 1.67 | 2.50 / 1.54 · dd -12 / -28 · trend 1.42 | 1.68 / 1.24 · dd -61 / -38 · trend 1.21 | beats holding |
+| XAUUSD H1 | 141 · 183 · 311 | 2.54 / 1.67 · dd -10 / -23 · trend 1.72 | 2.50 / 1.54 · dd -12 / -28 · trend 1.68 | 1.68 / 1.24 · dd -61 / -38 · trend 1.46 | beats holding |
 | whole version | 141 · 183 · 311 | 2.54 · dd -10 | 2.50 · dd -12 | 1.68 · dd -61 | no single yardstick |
 
 ### golden_master@v4
 
 | track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
 |---|---|---|---|---|---|
-| XAUUSD H1 | 142 · 231 · 436 | 2.42 / 1.67 · dd -14 / -23 · trend 1.67 | 2.01 / 1.54 · dd -17 / -28 · trend 1.42 | 0.80 / 1.24 · dd -74 / -38 · trend 1.21 | mixed |
+| XAUUSD H1 | 142 · 231 · 436 | 2.42 / 1.67 · dd -14 / -23 · trend 1.72 | 2.01 / 1.54 · dd -17 / -28 · trend 1.68 | 0.80 / 1.24 · dd -74 / -38 · trend 1.46 | mixed |
 | whole version | 142 · 231 · 436 | 2.42 · dd -14 | 2.01 · dd -17 | 0.80 · dd -74 | no single yardstick |
 
 ### golden_master@v5
 
 | track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
 |---|---|---|---|---|---|
-| XAUUSD H1 | 142 · 232 · 437 | 2.18 / 1.67 · dd -16 / -23 · trend 1.67 | 1.52 / 1.54 · dd -22 / -28 · trend 1.42 | 0.34 / 1.24 · dd -86 / -38 · trend 1.21 | mixed |
+| XAUUSD H1 | 142 · 232 · 437 | 2.18 / 1.67 · dd -16 / -23 · trend 1.72 | 1.52 / 1.54 · dd -22 / -28 · trend 1.68 | 0.34 / 1.24 · dd -86 / -38 · trend 1.46 | mixed |
 | whole version | 142 · 232 · 437 | 2.18 · dd -16 | 1.52 · dd -22 | 0.34 · dd -86 | no single yardstick |
 
 ### golden_master@v7
 
 | track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
 |---|---|---|---|---|---|
-| XAUUSD H1 | 142 · 230 · 435 | 2.67 / 1.67 · dd -10 / -23 · trend 1.67 | 2.47 / 1.54 · dd -16 / -28 · trend 1.42 | 1.17 / 1.24 · dd -76 / -38 · trend 1.21 | mixed |
+| XAUUSD H1 | 142 · 230 · 435 | 2.67 / 1.67 · dd -10 / -23 · trend 1.72 | 2.47 / 1.54 · dd -16 / -28 · trend 1.68 | 1.17 / 1.24 · dd -76 / -38 · trend 1.46 | mixed |
 | whole version | 142 · 230 · 435 | 2.67 · dd -10 | 2.47 · dd -16 | 1.17 · dd -76 | no single yardstick |
 
 ### ichimoku_gold_breakout@v1
 
 | track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
 |---|---|---|---|---|---|
-| XAUUSD H1 | 347 · 547 · 1050 | 2.03 / 1.67 · dd -25 / -23 · trend 1.67 | 0.97 / 1.54 · dd -69 / -28 · trend 1.42 | 0.92 / 1.24 · dd -72 / -38 · trend 1.21 | mixed |
+| XAUUSD H1 | 347 · 547 · 1050 | 2.03 / 1.67 · dd -25 / -23 · trend 1.72 | 0.97 / 1.54 · dd -69 / -28 · trend 1.68 | 0.92 / 1.24 · dd -72 / -38 · trend 1.46 | mixed |
 | whole version | 347 · 547 · 1050 | 2.03 · dd -25 | 0.97 · dd -69 | 0.92 · dd -72 | no single yardstick |
 
 ### keltner_breakout@v12
 
 | track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
 |---|---|---|---|---|---|
-| BTCUSD H1 | 96 · 100 · 174 | 1.54 / 0.12 · dd -12 / -36 · trend 0.43 | 1.43 / -0.65 · dd -16 / -38 · trend -0.13 | 2.02 · history from 2017-06-19 | under 100 trades |
-| BTCUSD H4 | 35 · 36 · 80 | 2.50 / 0.12 · dd -7 / -36 · trend 0.43 | 2.47 / -0.65 · dd -9 / -38 · trend -0.13 | 2.84 · n<100; history from 2017-06-19 | under 100 trades |
-| GER40 H1 | 108 · 114 · 227 | 1.13 / 0.70 · dd -19 / -18 · trend 0.62 | 1.18 / 0.33 · dd -24 / -27 · trend 0.24 | 1.07 / 0.26 · dd -39 / -45 · trend -0.05 | beats holding |
-| GER40 H4 | 46 · 48 · 85 | 0.76 / 0.70 · dd -17 / -18 · trend 0.62 | 0.85 / 0.33 · dd -22 / -27 · trend 0.24 | 1.02 / 0.26 · dd -42 / -45 · trend -0.05 | under 100 trades |
+| BTCUSD H1 | 96 · 100 · 174 | 1.54 / 0.12 · dd -12 / -36 · trend 0.67 | 1.43 / -0.65 · dd -16 / -38 · trend 0.41 | 2.02 · history from 2017-06-19 | under 100 trades |
+| BTCUSD H4 | 35 · 36 · 80 | 2.50 / 0.12 · dd -7 / -36 · trend 0.67 | 2.47 / -0.65 · dd -9 / -38 · trend 0.41 | 2.84 · n<100; history from 2017-06-19 | under 100 trades |
+| GER40 H1 | 108 · 114 · 227 | 1.13 / 0.70 · dd -19 / -18 · trend 0.62 | 1.18 / 0.33 · dd -24 / -27 · trend 0.30 | 1.07 / 0.26 · dd -39 / -45 · trend 0.20 | beats holding |
+| GER40 H4 | 46 · 48 · 85 | 0.76 / 0.70 · dd -17 / -18 · trend 0.62 | 0.85 / 0.33 · dd -22 / -27 · trend 0.30 | 1.02 / 0.26 · dd -42 / -45 · trend 0.20 | under 100 trades |
 | NAS100 H1 | 132 · 178 · 358 | 0.90 / 0.99 · dd -20 / -22 · trend 1.06 | 1.06 / 0.48 · dd -23 / -32 · trend 1.10 | 1.27 / 0.69 · dd -30 / -40 · trend 1.09 | mixed |
 | NAS100 H4 | 55 · 71 · 135 | 0.93 / 0.99 · dd -25 / -22 · trend 1.06 | 1.11 / 0.48 · dd -30 / -32 · trend 1.10 | 1.15 / 0.69 · dd -32 / -40 · trend 1.09 | under 100 trades |
-| XAUUSD H1 | 134 · 177 · 261 | 2.06 / 1.67 · dd -19 / -23 · trend 1.67 | 0.93 / 1.54 · dd -54 / -28 · trend 1.42 | 1.21 / 1.24 · dd -58 / -38 · trend 1.21 | mixed |
-| XAUUSD H4 | 71 · 85 · 118 | 0.88 / 1.67 · dd -24 / -23 · trend 1.67 | 0.44 / 1.54 · dd -36 / -28 · trend 1.42 | 1.11 / 1.24 · dd -37 / -38 · trend 1.21 | under 100 trades |
-| XTIUSD H1 | 25 · 50 · 131 | -0.20 / 0.20 · dd -30 / -25 · trend 0.42 | 0.77 / 0.30 · dd -27 / -40 · trend 0.26 | -0.92 · history from 2017-07-16 | under 100 trades |
-| XTIUSD H4 | 9 · 18 · 51 | 1.36 / 0.20 · dd -3 / -25 · trend 0.42 | 0.84 / 0.30 · dd -18 / -40 · trend 0.26 | -0.19 · n<100; history from 2017-07-16 | under 100 trades |
+| XAUUSD H1 | 134 · 177 · 261 | 2.06 / 1.67 · dd -19 / -23 · trend 1.72 | 0.93 / 1.54 · dd -54 / -28 · trend 1.68 | 1.21 / 1.24 · dd -58 / -38 · trend 1.46 | mixed |
+| XAUUSD H4 | 71 · 85 · 118 | 0.88 / 1.67 · dd -24 / -23 · trend 1.72 | 0.44 / 1.54 · dd -36 / -28 · trend 1.68 | 1.11 / 1.24 · dd -37 / -38 · trend 1.46 | under 100 trades |
+| XTIUSD H1 | 25 · 50 · 131 | -0.20 / 0.20 · dd -30 / -25 · trend 0.42 | 0.77 / 0.30 · dd -27 / -40 · trend 0.44 | -0.92 · history from 2017-07-16 | under 100 trades |
+| XTIUSD H4 | 9 · 18 · 51 | 1.36 / 0.20 · dd -3 / -25 · trend 0.42 | 0.84 / 0.30 · dd -18 / -40 · trend 0.44 | -0.19 · n<100; history from 2017-07-16 | under 100 trades |
 | whole version | 711 · 877 · 1620 | 3.64 · dd -10 | 3.27 · dd -20 | 3.31 · dd -27 | no single yardstick |
 
 ### keltner_breakout@v9
 
 | track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
 |---|---|---|---|---|---|
-| BTCUSD H1 | 164 · 172 · 287 | 1.29 / 0.12 · dd -18 / -36 · trend 0.43 | 1.14 / -0.65 · dd -22 / -38 · trend -0.13 | 1.71 · history from 2017-06-19 | no yardstick |
-| BTCUSD H4 | 49 · 50 · 104 | 1.97 / 0.12 · dd -7 / -36 · trend 0.43 | 1.94 / -0.65 · dd -8 / -38 · trend -0.13 | 2.36 · history from 2017-06-19 | under 100 trades |
-| GER40 H1 | 155 · 162 · 320 | 1.45 / 0.70 · dd -18 / -18 · trend 0.62 | 1.54 / 0.33 · dd -23 / -27 · trend 0.24 | 1.73 / 0.26 · dd -25 / -45 · trend -0.05 | beats holding |
-| GER40 H4 | 57 · 59 · 107 | 0.95 / 0.70 · dd -21 / -18 · trend 0.62 | 1.04 / 0.33 · dd -27 / -27 · trend 0.24 | 1.16 / 0.26 · dd -30 / -45 · trend -0.05 | under 100 trades |
+| BTCUSD H1 | 164 · 172 · 287 | 1.29 / 0.12 · dd -18 / -36 · trend 0.67 | 1.14 / -0.65 · dd -22 / -38 · trend 0.41 | 1.71 · history from 2017-06-19 | no yardstick |
+| BTCUSD H4 | 49 · 50 · 104 | 1.97 / 0.12 · dd -7 / -36 · trend 0.67 | 1.94 / -0.65 · dd -8 / -38 · trend 0.41 | 2.36 · history from 2017-06-19 | under 100 trades |
+| GER40 H1 | 155 · 162 · 320 | 1.45 / 0.70 · dd -18 / -18 · trend 0.62 | 1.54 / 0.33 · dd -23 / -27 · trend 0.30 | 1.73 / 0.26 · dd -25 / -45 · trend 0.20 | beats holding |
+| GER40 H4 | 57 · 59 · 107 | 0.95 / 0.70 · dd -21 / -18 · trend 0.62 | 1.04 / 0.33 · dd -27 / -27 · trend 0.30 | 1.16 / 0.26 · dd -30 / -45 · trend 0.20 | under 100 trades |
 | NAS100 H1 | 178 · 241 · 469 | 0.95 / 0.99 · dd -28 / -22 · trend 1.06 | 1.66 / 0.48 · dd -32 / -32 · trend 1.10 | 1.25 / 0.69 · dd -44 / -40 · trend 1.09 | mixed |
 | NAS100 H4 | 64 · 84 · 154 | 0.57 / 0.99 · dd -30 / -22 · trend 1.06 | 0.86 / 0.48 · dd -36 / -32 · trend 1.10 | 0.60 / 0.69 · dd -38 / -40 · trend 1.09 | under 100 trades |
-| XAUUSD H1 | 193 · 245 · 382 | 1.42 / 1.67 · dd -27 / -23 · trend 1.67 | 0.28 / 1.54 · dd -68 / -28 · trend 1.42 | 1.08 / 1.24 · dd -72 / -38 · trend 1.21 | holding is better |
-| XAUUSD H4 | 79 · 93 · 137 | 1.09 / 1.67 · dd -18 / -23 · trend 1.67 | 0.69 / 1.54 · dd -38 / -28 · trend 1.42 | 1.41 / 1.24 · dd -42 / -38 · trend 1.21 | under 100 trades |
-| XTIUSD H1 | 31 · 86 · 187 | 0.10 / 0.20 · dd -24 / -25 · trend 0.42 | -0.98 / 0.30 · dd -62 / -40 · trend 0.26 | -1.57 · history from 2017-07-16 | under 100 trades |
-| XTIUSD H4 | 11 · 20 · 58 | 1.27 / 0.20 · dd -4 / -25 · trend 0.42 | 0.76 / 0.30 · dd -18 / -40 · trend 0.26 | -0.08 · n<100; history from 2017-07-16 | under 100 trades |
+| XAUUSD H1 | 193 · 245 · 382 | 1.42 / 1.67 · dd -27 / -23 · trend 1.72 | 0.28 / 1.54 · dd -68 / -28 · trend 1.68 | 1.08 / 1.24 · dd -72 / -38 · trend 1.46 | holding is better |
+| XAUUSD H4 | 79 · 93 · 137 | 1.09 / 1.67 · dd -18 / -23 · trend 1.72 | 0.69 / 1.54 · dd -38 / -28 · trend 1.68 | 1.41 / 1.24 · dd -42 / -38 · trend 1.46 | under 100 trades |
+| XTIUSD H1 | 31 · 86 · 187 | 0.10 / 0.20 · dd -24 / -25 · trend 0.42 | -0.98 / 0.30 · dd -62 / -40 · trend 0.44 | -1.57 · history from 2017-07-16 | under 100 trades |
+| XTIUSD H4 | 11 · 20 · 58 | 1.27 / 0.20 · dd -4 / -25 · trend 0.42 | 0.76 / 0.30 · dd -18 / -40 · trend 0.44 | -0.08 · n<100; history from 2017-07-16 | under 100 trades |
 | whole version | 981 · 1212 · 2205 | 3.13 · dd -13 | 2.68 · dd -30 | 2.98 · dd -33 | no single yardstick |
 
 ### keltner_d1_trend@v1
 
 | track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
 |---|---|---|---|---|---|
-| BTCUSD H4 | 16 · 24 · 45 | 1.24 / 0.12 · dd -7 / -36 · trend 0.43 | 1.51 / -0.65 · dd -8 / -38 · trend -0.13 | 1.99 · n<100; history from 2017-06-19 | under 100 trades |
+| BTCUSD H4 | 16 · 24 · 45 | 1.24 / 0.12 · dd -7 / -36 · trend 0.67 | 1.51 / -0.65 · dd -8 / -38 · trend 0.41 | 1.99 · n<100; history from 2017-06-19 | under 100 trades |
 | ETHUSD H4 | 17 · 28 · 49 | 0.79 / -0.41 · dd -17 / -33 · trend 0.06 | 1.17 / -0.56 · dd -19 / -47 · trend 0.14 | 0.89 · n<100; history from 2017-09-25 | under 100 trades |
-| GER40 H4 | 15 · 20 · 45 | 0.30 / 0.70 · dd -17 / -18 · trend 0.62 | 0.37 / 0.33 · dd -21 / -27 · trend 0.24 | -0.82 / 0.26 · dd -82 / -45 · trend -0.05 | under 100 trades |
+| GER40 H4 | 15 · 20 · 45 | 0.30 / 0.70 · dd -17 / -18 · trend 0.62 | 0.37 / 0.33 · dd -21 / -27 · trend 0.30 | -0.82 / 0.26 · dd -82 / -45 · trend 0.20 | under 100 trades |
 | NAS100 H4 | 15 · 24 · 51 | 0.65 / 0.99 · dd -13 / -22 · trend 1.06 | 0.39 / 0.48 · dd -16 / -32 · trend 1.10 | -0.96 / 0.69 · dd -90 / -40 · trend 1.09 | under 100 trades |
 | US500 H4 | 13 · 21 · 47 | 0.95 / 0.90 · dd -15 / -24 · trend 0.95 | 0.49 / 0.36 · dd -19 / -29 · trend 0.54 | -0.78 / 0.36 · dd -85 / -35 · trend 0.16 | under 100 trades |
-| USDJPY H4 | 19 · 30 · 44 | -1.39 / 1.01 · dd -44 / -24 · trend 0.51 | 0.45 / 1.53 · dd -20 / -26 · trend 1.12 | 0.54 / 1.25 · dd -26 / -30 · trend 0.77 | under 100 trades |
+| USDJPY H4 | 19 · 30 · 44 | -1.39 / 1.01 · dd -44 / -24 · trend 0.51 | 0.45 / 1.53 · dd -20 / -26 · trend 1.12 | 0.54 / 1.25 · dd -26 / -30 · trend 1.06 | under 100 trades |
 | XAGUSD H4 | 15 · 24 · 47 | 1.21 / 0.77 · dd -7 / -26 · trend 0.71 | 0.85 / 0.64 · dd -18 / -33 · trend 0.58 | 0.51 / 0.54 · dd -44 / -45 · trend 0.56 | under 100 trades |
-| XAUUSD H4 | 21 · 26 · 49 | 0.56 / 1.67 · dd -13 / -23 · trend 1.67 | 1.07 / 1.54 · dd -16 / -28 · trend 1.42 | 0.90 / 1.24 · dd -28 / -38 · trend 1.21 | under 100 trades |
+| XAUUSD H4 | 21 · 26 · 49 | 0.56 / 1.67 · dd -13 / -23 · trend 1.72 | 1.07 / 1.54 · dd -16 / -28 · trend 1.68 | 0.90 / 1.24 · dd -28 / -38 · trend 1.46 | under 100 trades |
 | whole version | 131 · 197 · 377 | 1.91 · dd -12 | 2.26 · dd -13 | 1.42 · dd -51 | no single yardstick |
 
 ### keltner_d1_trend@v2
 
 | track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
 |---|---|---|---|---|---|
-| BTCUSD H4 | 25 · 38 · 63 | 0.84 / 0.12 · dd -10 / -36 · trend 0.43 | 0.97 / -0.65 · dd -20 / -38 · trend -0.13 | 1.60 · n<100; history from 2017-06-19 | under 100 trades |
+| BTCUSD H4 | 25 · 38 · 63 | 0.84 / 0.12 · dd -10 / -36 · trend 0.67 | 0.97 / -0.65 · dd -20 / -38 · trend 0.41 | 1.60 · n<100; history from 2017-06-19 | under 100 trades |
 | ETHUSD H4 | 25 · 38 · 63 | 0.84 / -0.41 · dd -20 / -33 · trend 0.06 | 1.48 / -0.56 · dd -22 / -47 · trend 0.14 | 1.28 · n<100; history from 2017-09-25 | under 100 trades |
-| GER40 H4 | 21 · 31 · 69 | 0.24 / 0.70 · dd -15 / -18 · trend 0.62 | 0.09 / 0.33 · dd -22 / -27 · trend 0.24 | -1.36 / 0.26 · dd -102 / -45 · trend -0.05 | under 100 trades |
+| GER40 H4 | 21 · 31 · 69 | 0.24 / 0.70 · dd -15 / -18 · trend 0.62 | 0.09 / 0.33 · dd -22 / -27 · trend 0.30 | -1.36 / 0.26 · dd -102 / -45 · trend 0.20 | under 100 trades |
 | NAS100 H4 | 22 · 33 · 75 | 0.65 / 0.99 · dd -14 / -22 · trend 1.06 | 0.88 / 0.48 · dd -17 / -32 · trend 1.10 | -0.36 / 0.69 · dd -75 / -40 · trend 1.09 | under 100 trades |
 | US500 H4 | 21 · 34 · 73 | 0.54 / 0.90 · dd -12 / -24 · trend 0.95 | 0.10 / 0.36 · dd -29 / -29 · trend 0.54 | -0.92 / 0.36 · dd -78 / -35 · trend 0.16 | under 100 trades |
-| USDJPY H4 | 24 · 38 · 65 | -0.02 / 1.01 · dd -30 / -24 · trend 0.51 | 0.99 / 1.53 · dd -17 / -26 · trend 1.12 | 0.98 / 1.25 · dd -30 / -30 · trend 0.77 | under 100 trades |
+| USDJPY H4 | 24 · 38 · 65 | -0.02 / 1.01 · dd -30 / -24 · trend 0.51 | 0.99 / 1.53 · dd -17 / -26 · trend 1.12 | 0.98 / 1.25 · dd -30 / -30 · trend 1.06 | under 100 trades |
 | XAGUSD H4 | 18 · 29 · 61 | 1.24 / 0.77 · dd -5 / -26 · trend 0.71 | 1.16 / 0.64 · dd -10 / -33 · trend 0.58 | 0.92 / 0.54 · dd -36 / -45 · trend 0.56 | under 100 trades |
-| XAUUSD H4 | 28 · 39 · 70 | 0.46 / 1.67 · dd -17 / -23 · trend 1.67 | 0.52 / 1.54 · dd -22 / -28 · trend 1.42 | 0.43 / 1.24 · dd -32 / -38 · trend 1.21 | under 100 trades |
+| XAUUSD H4 | 28 · 39 · 70 | 0.46 / 1.67 · dd -17 / -23 · trend 1.72 | 0.52 / 1.54 · dd -22 / -28 · trend 1.68 | 0.43 / 1.24 · dd -32 / -38 · trend 1.46 | under 100 trades |
 | whole version | 184 · 280 · 539 | 1.82 · dd -11 | 2.22 · dd -12 | 1.48 · dd -53 | no single yardstick |
 
 ### keltner_d1_trend@v3
 
 | track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
 |---|---|---|---|---|---|
-| BTCUSD H4 | 15 · 16 · 33 | 1.32 / 0.12 · dd -5 / -36 · trend 0.43 | 1.26 / -0.65 · dd -8 / -38 · trend -0.13 | 1.58 · n<100; history from 2017-06-19 | under 100 trades |
+| BTCUSD H4 | 15 · 16 · 33 | 1.32 / 0.12 · dd -5 / -36 · trend 0.67 | 1.26 / -0.65 · dd -8 / -38 · trend 0.41 | 1.58 · n<100; history from 2017-06-19 | under 100 trades |
 | ETHUSD H4 | 10 · 17 · 34 | 0.62 / -0.41 · dd -15 / -33 · trend 0.06 | 0.23 / -0.56 · dd -19 / -47 · trend 0.14 | 0.66 · n<100; history from 2017-09-25 | under 100 trades |
-| GER40 H4 | 15 · 16 · 34 | 0.30 / 0.70 · dd -17 / -18 · trend 0.62 | 0.22 / 0.33 · dd -26 / -27 · trend 0.24 | -0.74 / 0.26 · dd -81 / -45 · trend -0.05 | under 100 trades |
+| GER40 H4 | 15 · 16 · 34 | 0.30 / 0.70 · dd -17 / -18 · trend 0.62 | 0.22 / 0.33 · dd -26 / -27 · trend 0.30 | -0.74 / 0.26 · dd -81 / -45 · trend 0.20 | under 100 trades |
 | NAS100 H4 | 14 · 20 · 43 | 0.79 / 0.99 · dd -13 / -22 · trend 1.06 | 0.53 / 0.48 · dd -16 / -32 · trend 1.10 | -0.79 / 0.69 · dd -79 / -40 · trend 1.09 | under 100 trades |
 | US500 H4 | 13 · 14 · 41 | 0.95 / 0.90 · dd -15 / -24 · trend 0.95 | 0.78 / 0.36 · dd -20 / -29 · trend 0.54 | -0.55 / 0.36 · dd -79 / -35 · trend 0.16 | under 100 trades |
-| USDJPY H4 | 16 · 27 · 34 | -1.06 / 1.01 · dd -35 / -24 · trend 0.51 | 0.60 / 1.53 · dd -14 / -26 · trend 1.12 | 0.55 / 1.25 · dd -20 / -30 · trend 0.77 | under 100 trades |
+| USDJPY H4 | 16 · 27 · 34 | -1.06 / 1.01 · dd -35 / -24 · trend 0.51 | 0.60 / 1.53 · dd -14 / -26 · trend 1.12 | 0.55 / 1.25 · dd -20 / -30 · trend 1.06 | under 100 trades |
 | XAGUSD H4 | 11 · 16 · 31 | 1.20 / 0.77 · dd -8 / -26 · trend 0.71 | 1.11 / 0.64 · dd -10 / -33 · trend 0.58 | 0.96 / 0.54 · dd -27 / -45 · trend 0.56 | under 100 trades |
-| XAUUSD H4 | 21 · 26 · 38 | 0.56 / 1.67 · dd -13 / -23 · trend 1.67 | 0.79 / 1.54 · dd -16 / -28 · trend 1.42 | 1.04 / 1.24 · dd -20 / -38 · trend 1.21 | under 100 trades |
+| XAUUSD H4 | 21 · 26 · 38 | 0.56 / 1.67 · dd -13 / -23 · trend 1.72 | 0.79 / 1.54 · dd -16 / -28 · trend 1.68 | 1.04 / 1.24 · dd -20 / -38 · trend 1.46 | under 100 trades |
 | whole version | 115 · 152 · 288 | 2.02 · dd -15 | 2.03 · dd -16 | 1.46 · dd -46 | no single yardstick |
 
 ### usdjpy_spx_selloff_rebound@v1
 
 | track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
 |---|---|---|---|---|---|
-| USDJPY H1 | 179 · 311 · 593 | 1.27 / 1.01 · dd -16 / -24 · trend 0.51 | 0.87 / 1.53 · dd -36 / -26 · trend 1.12 | 1.36 / 1.25 · dd -46 / -30 · trend 0.77 | mixed |
+| USDJPY H1 | 179 · 311 · 593 | 1.27 / 1.01 · dd -16 / -24 · trend 0.51 | 0.87 / 1.53 · dd -36 / -26 · trend 1.12 | 1.36 / 1.25 · dd -46 / -30 · trend 1.06 | mixed |
 | whole version | 179 · 311 · 593 | 1.27 · dd -16 | 0.87 · dd -36 | 1.36 · dd -46 | no single yardstick |
 
 ### volatility_regime_momentum@v1
@@ -266,60 +266,60 @@ Each cell: **the version's score / holding's score · worst drawdown in days of 
 | EURUSD H4 | 42 · 53 · 96 | 0.73 / -0.04 · dd -19 / -28 · trend -0.05 | 0.65 / -0.80 · dd -20 / -58 · trend -0.26 | 0.83 / -0.92 · dd -31 / -80 · trend -0.00 | under 100 trades |
 | NAS100 H4 | 50 · 67 · 139 | 0.88 / 0.99 · dd -20 / -22 · trend 1.06 | 0.83 / 0.48 · dd -23 / -32 · trend 1.10 | 0.29 / 0.69 · dd -60 / -40 · trend 1.09 | under 100 trades |
 | US500 H4 | 47 · 64 · 127 | 1.17 / 0.90 · dd -15 / -24 · trend 0.95 | 0.47 / 0.36 · dd -30 / -29 · trend 0.54 | -0.11 / 0.36 · dd -57 / -35 · trend 0.16 | under 100 trades |
-| USDJPY H4 | 40 · 69 · 110 | -0.37 / 1.01 · dd -29 / -24 · trend 0.51 | 0.56 / 1.53 · dd -28 / -26 · trend 1.12 | -1.12 / 1.25 · dd -89 / -30 · trend 0.77 | under 100 trades |
-| XAUUSD H4 | 60 · 82 · 137 | 1.50 / 1.67 · dd -15 / -23 · trend 1.67 | 1.00 / 1.54 · dd -30 / -28 · trend 1.42 | 0.05 / 1.24 · dd -73 / -38 · trend 1.21 | under 100 trades |
-| XTIUSD H4 | 28 · 40 · 80 | 0.42 / 0.20 · dd -36 / -25 · trend 0.42 | 0.86 / 0.30 · dd -39 / -40 · trend 0.26 | 1.16 · n<100; history from 2017-07-16 | under 100 trades |
+| USDJPY H4 | 40 · 69 · 110 | -0.37 / 1.01 · dd -29 / -24 · trend 0.51 | 0.56 / 1.53 · dd -28 / -26 · trend 1.12 | -1.12 / 1.25 · dd -89 / -30 · trend 1.06 | under 100 trades |
+| XAUUSD H4 | 60 · 82 · 137 | 1.50 / 1.67 · dd -15 / -23 · trend 1.72 | 1.00 / 1.54 · dd -30 / -28 · trend 1.68 | 0.05 / 1.24 · dd -73 / -38 · trend 1.46 | under 100 trades |
+| XTIUSD H4 | 28 · 40 · 80 | 0.42 / 0.20 · dd -36 / -25 · trend 0.42 | 0.86 / 0.30 · dd -39 / -40 · trend 0.44 | 1.16 · n<100; history from 2017-07-16 | under 100 trades |
 | whole version | 267 · 375 · 689 | 1.78 · dd -19 | 1.71 · dd -21 | 0.30 · dd -78 | no single yardstick |
 
 ### williams_r_trend_pullback@v1
 
 | track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
 |---|---|---|---|---|---|
-| BTCUSD H4 | 106 · 151 · 259 | 0.87 / 0.12 · dd -18 / -36 · trend 0.43 | 0.60 / -0.65 · dd -23 / -38 · trend -0.13 | 0.63 · history from 2017-06-19 | no yardstick |
+| BTCUSD H4 | 106 · 151 · 259 | 0.87 / 0.12 · dd -18 / -36 · trend 0.67 | 0.60 / -0.65 · dd -23 / -38 · trend 0.41 | 0.63 · history from 2017-06-19 | no yardstick |
 | EURUSD H4 | 113 · 169 · 322 | -0.39 / -0.04 · dd -23 / -28 · trend -0.05 | -0.93 / -0.80 · dd -56 / -58 · trend -0.26 | -0.76 / -0.92 · dd -65 / -80 · trend -0.00 | mixed |
-| XAUUSD H4 | 144 · 208 · 381 | 1.24 / 1.67 · dd -41 / -23 · trend 1.67 | 1.05 / 1.54 · dd -50 / -28 · trend 1.42 | 0.57 / 1.24 · dd -63 / -38 · trend 1.21 | holding is better |
+| XAUUSD H4 | 144 · 208 · 381 | 1.24 / 1.67 · dd -41 / -23 · trend 1.72 | 1.05 / 1.54 · dd -50 / -28 · trend 1.68 | 0.57 / 1.24 · dd -63 / -38 · trend 1.46 | holding is better |
 | whole version | 363 · 528 · 962 | 0.95 · dd -31 | 0.45 · dd -51 | 0.26 · dd -64 | no single yardstick |
 
 ### xauusd_d1_regime_pullback@v1
 
 | track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
 |---|---|---|---|---|---|
-| XAUUSD H4 | 185 · 242 · 526 | 2.03 / 1.67 · dd -5 / -23 · trend 1.67 | 1.88 / 1.54 · dd -10 / -28 · trend 1.42 | 0.68 / 1.24 · dd -72 / -38 · trend 1.21 | mixed |
+| XAUUSD H4 | 185 · 242 · 526 | 2.03 / 1.67 · dd -5 / -23 · trend 1.72 | 1.88 / 1.54 · dd -10 / -28 · trend 1.68 | 0.68 / 1.24 · dd -72 / -38 · trend 1.46 | mixed |
 | whole version | 185 · 242 · 526 | 2.03 · dd -5 | 1.88 · dd -10 | 0.68 · dd -72 | no single yardstick |
 
 ### xauusd_h4_breakout_ema@v1
 
 | track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
 |---|---|---|---|---|---|
-| XAUUSD H4 | 114 · 168 · 325 | 2.76 / 1.67 · dd -11 / -23 · trend 1.67 | 2.50 / 1.54 · dd -16 / -28 · trend 1.42 | 1.32 / 1.24 · dd -42 / -38 · trend 1.21 | beats holding |
+| XAUUSD H4 | 114 · 168 · 325 | 2.76 / 1.67 · dd -11 / -23 · trend 1.72 | 2.50 / 1.54 · dd -16 / -28 · trend 1.68 | 1.32 / 1.24 · dd -42 / -38 · trend 1.46 | beats holding |
 | whole version | 114 · 168 · 325 | 2.76 · dd -11 | 2.50 · dd -16 | 1.32 · dd -42 | no single yardstick |
 
 ### xauusd_h4_breakout_ema@v2
 
 | track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
 |---|---|---|---|---|---|
-| XAUUSD H4 | 114 · 142 · 241 | 2.76 / 1.67 · dd -12 / -23 · trend 1.67 | 2.73 / 1.54 · dd -21 / -28 · trend 1.42 | 1.91 / 1.24 · dd -30 / -38 · trend 1.21 | beats holding |
+| XAUUSD H4 | 114 · 142 · 241 | 2.76 / 1.67 · dd -12 / -23 · trend 1.72 | 2.73 / 1.54 · dd -21 / -28 · trend 1.68 | 1.91 / 1.24 · dd -30 / -38 · trend 1.46 | beats holding |
 | whole version | 114 · 142 · 241 | 2.76 · dd -12 | 2.73 · dd -21 | 1.91 · dd -30 | no single yardstick |
 
 ### xauusd_h4_donchian@v1
 
 | track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
 |---|---|---|---|---|---|
-| XAUUSD H4 | 103 · 156 · 291 | 3.34 / 1.67 · dd -10 / -23 · trend 1.67 | 2.71 / 1.54 · dd -22 / -28 · trend 1.42 | 1.69 / 1.24 · dd -55 / -38 · trend 1.21 | beats holding |
+| XAUUSD H4 | 103 · 156 · 291 | 3.34 / 1.67 · dd -10 / -23 · trend 1.72 | 2.71 / 1.54 · dd -22 / -28 · trend 1.68 | 1.69 / 1.24 · dd -55 / -38 · trend 1.46 | beats holding |
 | whole version | 103 · 156 · 291 | 3.34 · dd -10 | 2.71 · dd -22 | 1.69 · dd -55 | no single yardstick |
 
 ### xauusd_h4_donchian@v5
 
 | track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
 |---|---|---|---|---|---|
-| XAUUSD H4 | 105 · 160 · 301 | 3.68 / 1.67 · dd -9 / -23 · trend 1.67 | 2.58 / 1.54 · dd -29 / -28 · trend 1.42 | 2.05 / 1.24 · dd -47 / -38 · trend 1.21 | beats holding |
+| XAUUSD H4 | 105 · 160 · 301 | 3.68 / 1.67 · dd -9 / -23 · trend 1.72 | 2.58 / 1.54 · dd -29 / -28 · trend 1.68 | 2.05 / 1.24 · dd -47 / -38 · trend 1.46 | beats holding |
 | whole version | 105 · 160 · 301 | 3.68 · dd -9 | 2.58 · dd -29 | 2.05 · dd -47 | no single yardstick |
 
 ### xauusd_h4_donchian@v6
 
 | track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
 |---|---|---|---|---|---|
-| XAUUSD H4 | 103 · 131 · 215 | 3.34 / 1.67 · dd -11 / -23 · trend 1.67 | 3.07 / 1.54 · dd -23 / -28 · trend 1.42 | 2.00 / 1.24 · dd -38 / -38 · trend 1.21 | beats holding |
+| XAUUSD H4 | 103 · 131 · 215 | 3.34 / 1.67 · dd -11 / -23 · trend 1.72 | 3.07 / 1.54 · dd -23 / -28 · trend 1.68 | 2.00 / 1.24 · dd -38 / -38 · trend 1.46 | beats holding |
 | whole version | 103 · 131 · 215 | 3.34 · dd -11 | 3.07 · dd -23 | 2.00 · dd -38 | no single yardstick |
 
 

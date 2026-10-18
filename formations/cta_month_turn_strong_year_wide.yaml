@@ -1,0 +1,32 @@
+# Written by the Formationer (formations/widen.py): cta_month_turn_strong_year on more symbols and timeframes,
+# because its own test was inconclusive on the full 10 years. Tested like any formation.
+formation: '1'
+id: cta_month_turn_strong_year_wide
+name: 'The month turn in a strong year: the monthly trend books rebalance with it (widened)'
+kind: continuation
+source: {type: widened, ref: cta_month_turn_strong_year, summary: 'cta_month_turn_strong_year on more data: + BTCUSD,
+    ETHUSD, EURJPY, GBPJPY, SOLUSD, XMRUSD, XNGUSD, XRPUSD, H4 (its own test was inconclusive on the full 10 years:
+    inconclusive: excess +0.06 R, q 0.409; as a trade +0.02R after costs on 635). Written by the Formationer 2026-10-18,
+    tested like any formation.'}
+description: 'At 16:00 New York on the month''s last trading day, in a market whose 252-day move is more than half
+  of its yearly volatility (ATR(63 d) x √252): long when the year is up, short when down. Claim: price moves 0.5
+  daily ATR further the same way within 3 days. Proves (with the control): this formation confirmed and its excess
+  above the control''s by more than the intervals; kills: no excess, or the control''s as large (then it is the
+  drift, not the rebalance). Crypto is left out: its month ends at UTC midnight and few products hold it.'
+market:
+  symbols: [NAS100, US500, GER40, UK100, JP225, XAUUSD, XAGUSD, XTIUSD, EURUSD, GBPUSD, USDJPY, AUDUSD, USDCAD,
+    USDCHF, NZDUSD, BTCUSD, ETHUSD, EURJPY, GBPJPY, SOLUSD, XMRUSD, XNGUSD, XRPUSD]
+  timeframes: [H1, H4]
+  context_timeframes: [D1]
+session:
+  timezone: America/New_York
+  windows:
+  - ['16:00', '16:00']
+indicators:
+  atr: {fn: atr, length: 14, tf: D1}
+  m12: {fn: roc, length: 252, tf: D1}
+  atr63: {fn: atr, length: 63, tf: D1}
+detect: {long: 'trading_days_to_month_end() == 0 and time_is("16:00") and m12 * close > 0.5 * 1587 * atr63', short: 'trading_days_to_month_end()
+    == 0 and time_is("16:00") and m12 * close < -0.5 * 1587 * atr63'}
+claim: {horizon: 3d, direction: with, move_atr: 0.5}
+status: testing
