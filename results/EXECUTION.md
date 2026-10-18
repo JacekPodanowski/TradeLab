@@ -1,6 +1,40 @@
-# EXECUTION 2026-10-18T07:51Z (the Execution Lab: what each version pays, and with which entry it would pay less)
+# EXECUTION 2026-10-18T08:16Z (the Execution Lab: what each version pays, and with which entry it would pay less)
 
 From the answered `job: execution` files (research/execution.py; docs/RESEARCH.md → Research jobs). `cost` = the model's round trip a trade in R (config/costs.yaml); `demo slip` = the demo's measured market-entry slippage against the model (results/COSTS.md, n < 30 descriptive). A variant is the version with every entry a limit at the signal price (`limit <k>t <n>b <then>`: k points better, waiting n bars, then market or skip). `saved` = the R a trade the limit saves on the signals both took; `missed` = the version's mean R on the signals the variant never traded (often the best breakouts). **best** = the variant whose swing score beats the version's in every period: a candidate for a new version, which only the better-version switch (placebo, 3x slippage) makes one; it trades only once the Trader places such entries (T-160).
+
+## supertrend_ema200_trend@v9 (job execution-supertrend-v9, 2026-10-18)
+demo slip (market entries): BTCUSD 0.09 vs 5.0 (x0.02, n 20); XAUUSD -0.03 vs 0.05 (x-0.60, n 13)
+best: none beats its own entry in every period
+
+| entry | period | N | mean R/tr ±90% | cost R/tr | score | paired | saved R/tr ±90% | missed (mean R) | filled / to market / missed |
+|---|---|---|---|---|---|---|---|---|---|
+| own (market) | 3Y | 765 | +0.174 ±0.091 | +0.023 | +3.07 | - | - | - | - |
+| own (market) | 5Y | 1202 | +0.123 ±0.066 | +0.025 | +3.00 | - | - | - | - |
+| own (market) | 10Y | 2135 | +0.110 ±0.054 | +0.048 | +3.15 | - | - | - | - |
+| limit 0t 1b market | 3Y | 765 | +0.169 ±0.091 | - | +2.99 | 765 | -0.005 ±0.006 | 0 (-) | 751 / 14 / 0 |
+| limit 0t 1b market | 5Y | 1202 | +0.119 ±0.066 | - | +2.89 | 1202 | -0.004 ±0.004 | 0 (-) | 1174 / 28 / 0 |
+| limit 0t 1b market | 10Y | 2136 | +0.106 ±0.054 | - | +3.04 | 2135 | -0.003 ±0.007 | 0 (-) | 2080 / 56 / 0 |
+| limit 0t 1b skip | 3Y | 752 | +0.165 ±0.092 | - | +2.90 | 751 | +0.003 ±0.002 | 14 (+0.764) | 752 / 0 / 14 |
+| limit 0t 1b skip | 5Y | 1175 | +0.118 ±0.067 | - | +2.85 | 1174 | +0.004 ±0.001 | 28 (+0.456) | 1175 / 0 / 28 |
+| limit 0t 1b skip | 10Y | 2081 | +0.110 ±0.056 | - | +3.10 | 2079 | +0.004 ±0.007 | 56 (+0.208) | 2081 / 0 / 56 |
+| limit 0t 3b market | 3Y | 765 | +0.168 ±0.091 | - | +2.98 | 765 | -0.006 ±0.007 | 0 (-) | 757 / 8 / 0 |
+| limit 0t 3b market | 5Y | 1202 | +0.117 ±0.066 | - | +2.86 | 1202 | -0.006 ±0.005 | 0 (-) | 1183 / 19 / 0 |
+| limit 0t 3b market | 10Y | 2136 | +0.105 ±0.054 | - | +3.02 | 2135 | -0.004 ±0.008 | 0 (-) | 2094 / 42 / 0 |
+| limit 0t 3b skip | 3Y | 757 | +0.164 ±0.091 | - | +2.89 | 757 | +0.003 ±0.002 | 8 (+1.376) | 757 / 0 / 8 |
+| limit 0t 3b skip | 5Y | 1183 | +0.116 ±0.066 | - | +2.80 | 1183 | +0.004 ±0.001 | 19 (+0.795) | 1183 / 0 / 19 |
+| limit 0t 3b skip | 10Y | 2094 | +0.108 ±0.055 | - | +3.05 | 2093 | +0.004 ±0.007 | 42 (+0.372) | 2094 / 0 / 42 |
+| limit 2t 1b market | 3Y | 765 | +0.170 ±0.091 | - | +3.00 | 765 | -0.004 ±0.006 | 0 (-) | 751 / 14 / 0 |
+| limit 2t 1b market | 5Y | 1202 | +0.119 ±0.066 | - | +2.90 | 1202 | -0.004 ±0.004 | 0 (-) | 1173 / 29 / 0 |
+| limit 2t 1b market | 10Y | 2136 | +0.105 ±0.054 | - | +3.03 | 2135 | -0.004 ±0.008 | 0 (-) | 2074 / 62 / 0 |
+| limit 2t 1b skip | 3Y | 752 | +0.166 ±0.092 | - | +2.90 | 751 | +0.003 ±0.002 | 14 (+0.764) | 752 / 0 / 14 |
+| limit 2t 1b skip | 5Y | 1174 | +0.119 ±0.067 | - | +2.86 | 1173 | +0.004 ±0.001 | 29 (+0.434) | 1174 / 0 / 29 |
+| limit 2t 1b skip | 10Y | 2075 | +0.109 ±0.056 | - | +3.07 | 2073 | +0.005 ±0.007 | 62 (+0.263) | 2075 / 0 / 62 |
+| limit 2t 3b market | 3Y | 765 | +0.169 ±0.091 | - | +2.99 | 765 | -0.005 ±0.007 | 0 (-) | 757 / 8 / 0 |
+| limit 2t 3b market | 5Y | 1202 | +0.118 ±0.066 | - | +2.87 | 1202 | -0.006 ±0.005 | 0 (-) | 1182 / 20 / 0 |
+| limit 2t 3b market | 10Y | 2136 | +0.105 ±0.054 | - | +3.01 | 2135 | -0.005 ±0.008 | 0 (-) | 2089 / 47 / 0 |
+| limit 2t 3b skip | 3Y | 757 | +0.165 ±0.091 | - | +2.90 | 757 | +0.003 ±0.002 | 8 (+1.376) | 757 / 0 / 8 |
+| limit 2t 3b skip | 5Y | 1182 | +0.117 ±0.067 | - | +2.82 | 1182 | +0.004 ±0.001 | 20 (+0.746) | 1182 / 0 / 20 |
+| limit 2t 3b skip | 10Y | 2089 | +0.107 ±0.055 | - | +3.01 | 2088 | +0.005 ±0.007 | 47 (+0.442) | 2089 / 0 / 47 |
 
 ## keltner_breakout@v6 (job execution-keltner-v6, 2026-10-18)
 demo slip (market entries): BTCUSD 0.09 vs 5.0 (x0.02, n 20); GER40 0.5 vs 0.6 (x0.83, n 3); NAS100 -0.1 vs 0.5 (x-0.20, n 21); XAUUSD -0.03 vs 0.05 (x-0.60, n 13); XTIUSD -0.0 vs 0.01 (x-0.00, n 13)
