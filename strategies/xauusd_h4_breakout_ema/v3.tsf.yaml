@@ -1,0 +1,110 @@
+# Inventor, 2026-10-18. One change from its parent; the why is in meta.lineage.evidence.
+tsf: '1.2'
+meta:
+  id: xauusd_h4_breakout_ema
+  version: 3
+  name: Gold H4 breakout above the EMA 200, 12-month return above 10%
+  author: inventor
+  created: '2026-10-18'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD H4. Long only. v1 (an H4 close above the channel high above the EMA 200) and one
+    change: no entry while golds 12-month (252 daily bars) return is negative. v3: v2 and one change: the 12-month gate asks
+    a return above 10%, not above 0.'
+  tags:
+  - trend
+  - breakout
+  - gold
+  - h4
+  - invented
+  lineage:
+    parent: xauusd_h4_breakout_ema@v2
+    origin: lab
+    changes:
+    - path: filters.d1_mom12_up.when
+      from: mom_d > 0
+      to: mom_d > 10
+    evidence:
+      why: 'The job trend-mom12-strength-wide (results/jobs/trend-mom12-strength-wide.md, 2026-10-17) on v2''s own trades:
+        the breaks in a year up more than 10% keep 5Y +0.417 ±0.224 on 111 and 10Y +0.267 ±0.173 on 178, swing score 2.94
+        / 2.51 against v2''s 2.73 / 1.91; the removed breaks earn about 0: 5Y +0.093 on 31, 10Y -0.012 on 65. The strength
+        law (K-trends-011), the same change as xauusd_h4_donchian v7 on the sibling rule. A drift candidate: the timing placebo
+        decides. Proves: a higher score on 3Y and 5Y, a 10Y paired gain and timing p <= 0.05; kills: a lower score or under
+        100 trades on 3Y.'
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 240h
+params:
+  channel: 20
+  ema_len: 200
+  sl_atr: 2.0
+  tp_r: 2.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  dc:
+    fn: donchian
+    length: $channel
+  ema200:
+    fn: ema
+    length: $ema_len
+  mom_d:
+    fn: roc
+    length: 252
+    tf: D1
+filters:
+- name: uptrend
+  when: close > ema200
+- name: d1_mom12_up
+  when: mom_d > 10
+open:
+  long:
+    trigger: close > dc.upper[1]
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    r: $tp_r
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+    tp_r:
+      role: exit
+    channel:
+      role: entry
+      choices:
+      - 10
+      - 20
+      - 55
+    ema_len:
+      role: filter
+      choices:
+      - 100
+      - 200
+  constraints: []
+risk:
+  size: default

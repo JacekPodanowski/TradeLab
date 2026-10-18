@@ -1,0 +1,122 @@
+# Inventor, 2026-10-18. One change from its parent; the why is in meta.lineage.evidence.
+tsf: '1.2'
+meta:
+  id: xauusd_h4_donchian
+  version: 7
+  name: Gold H4 Donchian-20 breakout, 200-EMA filter, 2R, 12-month return above 10%
+  author: inventor
+  created: '2026-10-18'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD H4. Long only. v1 (an H4 close above the 20-bar high above the EMA 200, a 2-ATR
+    stop, 2R) and one change: no entry while golds 12-month (252 daily bars) return is negative. v7: v6 and one change: the
+    12-month gate asks a return above 10%, not above 0.'
+  tags:
+  - trend
+  - breakout
+  - gold
+  - invented
+  lineage:
+    parent: xauusd_h4_donchian@v6
+    origin: lab
+    changes:
+    - path: filters.d1_mom12_up.when
+      from: mom_d > 0
+      to: mom_d > 10
+    evidence:
+      why: 'The job trend-mom12-strength-wide (results/jobs/trend-mom12-strength-wide.md, 2026-10-17) on v6''s own trades:
+        the breaks in a year up more than 10% keep 5Y +0.526 ±0.242 on 100 and 10Y +0.312 ±0.190 on 160, swing score 3.40
+        / 2.69 against v6''s 3.07 / 2.00; the removed breaks (a year up 0-10%) lose: 5Y -0.046 on 32, 10Y -0.084 on 60. The
+        strength law (K-trends-011). v6 is a drift candidate (timing p 0.06 / 0.08): the question is whether strength turns
+        the timing placebo below 0.05. Risk: 3Y may fall under 100 trades. Proves: a higher score on 3Y and 5Y, a 10Y paired
+        gain and timing p <= 0.05; kills: a lower score or under 100 trades on 3Y.'
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 336h
+params:
+  channel: 20
+  atr_len: 20
+  ema_len: 200
+  sl_atr: 2.0
+  target_r: 2.0
+indicators:
+  atr:
+    fn: atr
+    length: $atr_len
+  dc:
+    fn: donchian
+    length: $channel
+  ema:
+    fn: ema
+    length: $ema_len
+  mom_d:
+    fn: roc
+    length: 252
+    tf: D1
+filters:
+- name: above_trend_ema
+  when: close > ema[1]
+- name: d1_mom12_up
+  when: mom_d > 10
+open:
+  long:
+    trigger: cross_above(close, dc.upper[1])
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    r: $target_r
+evolution:
+  tune:
+    channel:
+      role: entry
+      choices:
+      - 10
+      - 20
+      - 55
+    atr_len:
+      role: filter
+      choices:
+      - 14
+      - 20
+      - 28
+    ema_len:
+      role: filter
+      choices:
+      - 100
+      - 150
+      - 200
+    sl_atr:
+      role: stop
+      min: 1.5
+      max: 3.0
+      step: 0.5
+    target_r:
+      role: exit
+      min: 1.0
+      max: 3.0
+      step: 0.5
+risk:
+  size: default

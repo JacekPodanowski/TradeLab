@@ -1,0 +1,16 @@
+# Inventor, 2026-10-18 00:20 (directions 1, 2, 9 part 3). trend-mom12-volscaled: the strength gate in units of the year's
+# own volatility (12-month move > 0.5 x ATR(63 days) x √252) beat the % gates on keltner v9 (10Y score 3.87 vs 3.71 at
+# +25%, removed -0.109 on 491) and supertrend v12 (3.70 vs 3.36, removed +0.028). Asked of the library's other trend rules,
+# where the % gates were mixed: the gold H4 breakouts (+10% helped), golden_master and ger40's close trend (the removed
+# side earned more), the daily Keltner, nas100_macd_session (+25% helped) and the coins' daily breakout. A + side with a
+# higher score on 5Y and 10Y and a removed side ~0 or below → a version (one change: the gate in vol units).
+job: filter
+question: "Do the library's other trend rules earn more when the year's move is large against its own volatility?"
+strategies: [xauusd_h4_donchian@v6, xauusd_h4_breakout_ema@v2, golden_master@v10, ger40_h1_dual_ma_long_trend@v7, keltner_d1_trend@v3, nas100_macd_session@v2, crypto_donchian_trend@v2]
+periods: [5Y, 10Y]
+indicators:
+  yvw_m12: {fn: roc, length: 252, tf: D1}
+  yvw_atr: {fn: atr, length: 63, tf: D1}
+filters:
+  volk05: {long: "yvw_m12 * close > 0.5 * 1587 * yvw_atr", short: "yvw_m12 * close < -0.5 * 1587 * yvw_atr"}
+  volk10: {long: "yvw_m12 * close > 1.0 * 1587 * yvw_atr", short: "yvw_m12 * close < -1.0 * 1587 * yvw_atr"}

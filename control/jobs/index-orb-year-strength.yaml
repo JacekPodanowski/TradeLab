@@ -1,0 +1,17 @@
+# Inventor, 2026-10-18 00:20 (direction 1, index_orb). index_orb is the exception to the 12-month law: its breaks
+# against the year earn more (10Y +0.25 vs +0.10, trend-mom12-gate). Is that the quiet years (a range-bound index whose
+# opening range breaks run) or the falling ones (the open's panic)? In vol units: `with05` = with a year moved > 0.5 vol
+# its way, `quiet` = a year within ±0.5 vol, `against05` = against a year moved > 0.5 vol. A side whose score is clearly
+# above base on 5Y and 10Y with ≥ 100 trades → a version (index_orb is cost-fragile: a filter that keeps the bigger
+# moves may also lift the break-even slippage); all three alike → the year carries nothing for the open.
+job: filter
+question: "Do index_orb v2's opening-range breaks earn more in quiet years, or against a strong year?"
+strategies: [index_orb@v2]
+periods: [3Y, 5Y, 10Y]
+indicators:
+  ioy_m12: {fn: roc, length: 252, tf: D1}
+  ioy_atr: {fn: atr, length: 63, tf: D1}
+filters:
+  with05: {long: "ioy_m12 * close > 0.5 * 1587 * ioy_atr", short: "ioy_m12 * close < -0.5 * 1587 * ioy_atr"}
+  quiet: {long: "abs(ioy_m12 * close) < 0.5 * 1587 * ioy_atr", short: "abs(ioy_m12 * close) < 0.5 * 1587 * ioy_atr"}
+  against05: {long: "ioy_m12 * close < -0.5 * 1587 * ioy_atr", short: "ioy_m12 * close > 0.5 * 1587 * ioy_atr"}

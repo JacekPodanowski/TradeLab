@@ -1,0 +1,15 @@
+# Inventor, 2026-10-18 00:20 (direction 1). The vol-scaled strength gate at 0.5 beat 1.0 on both proven trend rules
+# (keltner v9 10Y 3.87 vs 2.72; supertrend v12 3.70 vs 3.35). Where is the best cut? 0.25, 0.75 and 1.5 around it, so
+# the versions v13 / v14 (0.5) are not a lucky threshold: a smooth hump around 0.5 keeps them; a sharp peak at 0.5 alone
+# says luck (every + is counted in the ledger). Read the score on 5Y and 10Y, and what each removed side earns.
+job: filter
+question: "Where is the best threshold of the vol-scaled 12-month gate on keltner_breakout v9 and supertrend v12?"
+strategies: [keltner_breakout@v9, supertrend_ema200_trend@v12]
+periods: [5Y, 10Y]
+indicators:
+  yvf_m12: {fn: roc, length: 252, tf: D1}
+  yvf_atr: {fn: atr, length: 63, tf: D1}
+filters:
+  volk025: {long: "yvf_m12 * close > 0.25 * 1587 * yvf_atr", short: "yvf_m12 * close < -0.25 * 1587 * yvf_atr"}
+  volk075: {long: "yvf_m12 * close > 0.75 * 1587 * yvf_atr", short: "yvf_m12 * close < -0.75 * 1587 * yvf_atr"}
+  volk15: {long: "yvf_m12 * close > 1.5 * 1587 * yvf_atr", short: "yvf_m12 * close < -1.5 * 1587 * yvf_atr"}

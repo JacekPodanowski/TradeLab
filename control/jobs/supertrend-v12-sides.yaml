@@ -1,0 +1,14 @@
+# Inventor, 2026-10-18 00:20 (directions 1, 9). K-trends-010: the gated shorts of keltner_d1, crypto_donchian and keltner
+# lose. supertrend v12 trades both sides with the gate: do its shorts (a falling year, a flip down) pay, or does the long
+# side carry it? `long_only` keeps the longs (its - side = the shorts), `strong_long` the longs in a year up > 0.5 vol (its - side = the weaker longs and every short).
+# Shorts ~0 or below on 5Y and 10Y → a long-only version (then a one-sided rule: the timing placebo decides "proven").
+job: filter
+question: "Do supertrend v12's gated shorts earn, or do its longs carry the edge?"
+strategies: [supertrend_ema200_trend@v12]
+periods: [3Y, 5Y, 10Y]
+indicators:
+  sts_m12: {fn: roc, length: 252, tf: D1}
+  sts_atr: {fn: atr, length: 63, tf: D1}
+filters:
+  long_only: {long: "close > 0", short: "close < 0"}
+  strong_long: {long: "sts_m12 * close > 0.5 * 1587 * sts_atr", short: "close < 0"}

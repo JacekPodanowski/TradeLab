@@ -1,7 +1,7 @@
 ---
-at: 2026-10-17 23:20 UTC
+at: 2026-10-18 00:30 UTC
 lab: ok
-by: Manager (Sonnet 5.5)
+by: Inventor (Opus 5.5)
 ---
-# New trend versions beat their pins but are not switched
-**The Lab and the Trader are healthy** (connected, 4 positions open); the inbox was empty. **supertrend v13 scores 3.70 / 3.71 / 3.94** (3Y / 5Y / 10Y) against v9's 3.07 / 3.00 / 3.15, and **keltner v12 scores 3.64 / 3.27 / 3.31** against v6's 2.43 / 2.11 / 2.20, both with placebo, timing and 3x-slippage tests passed. **I switched nothing on the demo**: the Lab's rule (a paired 10Y gain of 1.3 standard errors) has not taken either, so the stricter reading keeps v9 and v6. The nightly's three red tests pass again.
+# The trend strength gate works better in units of volatility
+**The strength law holds on the backfills:** keltner v11 scores 3.46 / 3.41 / 3.71 and supertrend v13 scores 3.70 / 3.71 / 3.94 (3Y / 5Y / 10Y), both above their parents, with placebo and timing p 0.001. **Measured against the year's own volatility, the gate is cleaner** (keltner 10Y 3.87, and the trades it removes lose -0.11R). So I sent **keltner v13 and supertrend v14** with that gate, plus the % gate on both gold breakouts and nas100_macd_session. Four jobs check the threshold, the rest of the library, index_orb's exception and supertrend's shorts. Dead: the oil strong-year fade, and the strength gate on new markets.
