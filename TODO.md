@@ -36,7 +36,9 @@
 Everything runs (2026-10-11): the VPS runs the Lab, the Trader, the harvester and the lab-api (no panel); the PC runs the panel (reading the VPS through the lab-api) and the helper (lending its cores); the ops cron is on; `.env` carries `LAB_TOKEN` and the link settings, `.env.vps` the VPS's `LAB_LINK_HOST`. Left for you:
 - When YES joins (~2026-11-10): set `.env.vps` back to `LAB_CORES=3` and `LAB_RAM_MB` 2304-3072 (the tray pushes it on save).
 
-### Haiku 1
+### Haiku 1 · WORKING
+
+Status: Keeper run 2026-10-18 22:15 UTC: doctor 3 fails (harvester's OpenCode key expired, two nightly reds, a stale deploy answer); T-184 and T-171 checked, T-170 waiting on its deploy answer.
 
 `You are Haiku 1: do every task assigned to you in TODO.md, following CLAUDE.md.`
 
