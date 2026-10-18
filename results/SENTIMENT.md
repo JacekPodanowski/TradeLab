@@ -1,4 +1,4 @@
-# SENTIMENT · 2026-10-17
+# SENTIMENT · 2026-10-18
 
 The crowd's mood, read by the Lab once a day (research/sentiment.py): CNN's Fear & Greed Index (0 extreme fear, 100 extreme greed) and alternative.me's crypto one. History: results/data/sentiment.csv.
 
@@ -14,4 +14,4 @@ The crowd's mood, read by the Lab once a day (research/sentiment.py): CNN's Fear
 | safe haven demand | 15 | extreme fear |
 | junk bond demand | 43 | fear |
 
-**Crypto Fear & Greed: 55 (greed)**
+**Crypto Fear & Greed: 53 (neutral)**
