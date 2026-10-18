@@ -78,6 +78,7 @@ pointing to its task, with why it matters. The Developer (DEVELOPER.md) takes th
   stay NOT_EVALUATED (its feed loads one symbol; trading.py drops the "XAGUSD:H1" keys). Needs the feed to load them and the
   bar closes to line up across symbols. Only worth it once such a rule proves out.
 - (Researcher) A mood-history statistic (K-mass-007): from results/data/sentiment.csv, how long the index stays under 40 after a close under 25 (and how fast it returns above 50), against random days; a short CLI/report is enough. Would show whether a mood strategy should buy the first extreme-fear close or wait for the index to recover.
+- (Researcher, for the owner's Book, direction 11, part 1-2) Build the Book's map: one daily R stream per trading version and candidate from the backfill cells (results/data/daily_r.csv), then results/BOOK.md with the correlation and clusters over 10Y and in the bad years (gold 2020-22, 2022), each cluster's book swing score and worst drawdown, with the existing risk book (research/risk.py) as the start. Done when BOOK.md is on main and the Researcher can name the clusters.
 
 ## Inventions
 
@@ -177,6 +178,13 @@ go on top; the owner's (`for: owner`) are saved in TODO.md → For you.
    10 proven (I-023) until the owner says how the two books are scored.
 10. **The Execution Lab** (owner-chosen 2026-10-15, IDEAS.md D-03; the Developer's): pay less for the same signals: (1) measured costs (T-157 **done 2026-10-16**: results/COSTS.md nightly; NAS100's
    demo slippage is ~10x the model, job index-orb-v2-measured-slippage), (2) limit entries in the backtester (T-158 **done 2026-10-17**: `order: {type: limit, offset_ticks, wait_bars, then}`, a trade-through fills), (3, 5) the execution job and results/EXECUTION.md (T-159 **done 2026-10-18**: `job: execution`, five jobs for the demo versions; T-173 reads them), (4) the Trader (T-160, once a best entry is switched in).
+11. **The Book: strategies judged and sized as one portfolio** (owner-chosen 2026-10-18, IDEAS.md D-01; **managed by the Researcher**, built by the Developer):
+   (1) daily R streams of every candidate version (results/data/daily_r.csv); (2) the map: correlation and clusters over 10Y and in
+   the bad years, results/BOOK.md; (3) the marginal test: a candidate is worth trading when it raises the book's swing score at
+   equal swing (paired, with its standard error), `decide.book_marginal`; (4) allocation: hierarchical risk parity or equal risk
+   contribution inside the owner's caps, a cluster capped like one strategy, through control/sizing.yaml; (5) the book's own exam
+   (its placebo, worst drawdown in days, the years the trend fell); (6) a panel card. State: not started (2026-10-18); the risk book
+   (results/RISK.md) already sizes the one-bet clusters. The Researcher writes the next part into For the Developer each run.
 
 ## Next improvements (task G, the Inventor's)
 

@@ -102,6 +102,26 @@ raw values for the last year, growing a day at a time) and the crypto index sinc
 precisely enough to be tested (e.g. "after the index falls below 25, US500 rises over the next 20 days more often
 than on random days").
 
+## 3b · The Book: you manage it (owner, 2026-10-18)
+
+The owner chose IDEAS.md D-01, **the Book** (strategies judged and sized as one portfolio), and gave it to you to manage. It is
+your second standing job after the compendium; PLAN.md direction 11 holds its parts. **You own its direction and its
+questions; the Developer builds its code, the Manager applies its verdicts.** Every run, after the laws:
+1. Read the Book's state: results/BOOK.md and results/data/daily_r.csv once they exist, results/RISK.md, results/COMPARE.md,
+   and PLAN.md direction 11 (which part is done, which is next).
+2. **Move it one step.** The next part that is not built → one line in PLAN.md → For the Developer, with the exact question
+   and what counts as done (the Developer builds it in its next run; you write no code). A part that is built → read its
+   answer and decide the next question: which clusters are one bet, which candidate adds to the book, which cap is too loose.
+   Put those as research jobs or formations (the 3-new-tests limit of task 3 counts them).
+3. **Put the Book's finding into the compendium** as a law of how strategies combine (diversification, one bet in a bad year,
+   thin edges adding up), with its status and test, like any other law. Its proof is the book's swing score and worst drawdown
+   in results/BOOK.md, never your own arithmetic on trades.
+4. A verdict for the Manager (a candidate that raises the book at equal swing, a cluster to cap) → one line in
+   PLAN.md → For the Manager; the Manager changes what trades, you never do. Allocation that changes sizing goes through
+   control/sizing.yaml: the Developer's code, the Manager's reviewed step.
+5. Keep the direction's state in PLAN.md (one line: parts done, next part, the book's current score) and say in your RAPORT.md entry
+   what moved.
+
 ## 4 · Finish
 
 0. **RAPORT.md** (owner, 2026-10-15): before the commit, add one entry to your own section of [RAPORT.md](RAPORT.md),
@@ -115,5 +135,5 @@ than on random days").
 
 **You may write:** knowledge/compendium.md; knowledge/history/ (the past states); new rules in knowledge/under_test.md; new formations/ and control/jobs/
 files and new strategy families (with their `{enabled: false}` line in control/portfolio.yaml) that test a law;
-your lines in PLAN.md (Last runs, For the Developer); proposals in IDEAS.md. **Nothing else:** no changes to
+your lines in PLAN.md (Last runs, For the Developer, For the Manager, direction 11's state line); proposals in IDEAS.md. **Nothing else:** no changes to
 existing strategies or what trades, no moving or deleting rules, no TODO.md tasks, no research topics, no code.

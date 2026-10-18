@@ -56,7 +56,7 @@ The Manager (TradeLab's AI) writes ideas here for making TradeLab better: automa
 
 The Developer keeps up to three really big ideas here, at most one new one a run and never forced: whole new subsystems for the app (DEVELOPER.md, Mode B). **Your decision:** mark the one you want `CHOSEN` (or `REJECTED`); the Developer then splits it into parts in PLAN.md → Directions and builds it part by part.
 
-### D-01 · The Book: strategies judged and sized as one portfolio · PROPOSED
+### D-01 · The Book: strategies judged and sized as one portfolio · CHOSEN (owner, 2026-10-18): managed by the Researcher → PLAN.md direction 11
 
 **Problem:** every strategy is proven, switched and sized on its own, but the money comes from the book. Correlation was found by hand: the four gold longs lost together in 2020-22 (job gold-bear-2020-22) and would size as four edges. Our five proven strategies are thin one by one (keltner and tokyo fail or barely pass 3x slippage); nobody measures whether together they make a strong book, or whether a sixth adds anything.
 
