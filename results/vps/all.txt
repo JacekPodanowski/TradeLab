@@ -1,28 +1,28 @@
 ######## summary
-# vpsd diag: vmi3652789 at 2026-10-18T13:10:19+02:00 (uptime 192h0m0s)
+# vpsd diag: vmi3652789 at 2026-10-18T13:30:53+02:00 (uptime 192h20m0s)
 
-cpu      95.7% of 4 cores (3.83 cores), load 3.03, iowait 0.0%, steal 0.0%
-memory   3224 MB used of 7941 MB, available 4717 MB, cache 3919 MB
+cpu      82.6% of 4 cores (3.30 cores), load 2.53, iowait 0.1%, steal 0.0%
+memory   2705 MB used of 7941 MB, available 5237 MB, cache 3625 MB
 swap     60 MB used of 8192 MB, in 0.0 / out 0.0 pages/s
-disk     23.49 GB used of 95.81 GB, read 0 B/s, write 4034560 B/s
-network  in 755 B/s, out 921 B/s
-pressure cpu 42.4%, memory 0.0%, io 0.0% (time something waited, 10 s)
+disk     23.66 GB used of 95.81 GB, read 208896 B/s, write 284672 B/s
+network  in 4465 B/s, out 1701 B/s
+pressure cpu 3.0%, memory 0.0%, io 0.0% (time something waited, 10 s)
 vpsd     15 MB RSS, 0.20% of one core; docker reachable: true
 
 APP       UP   CPU cores  MEMORY
-tradelab  9/9  1.09       2366 MB
-system    0/0  2.74       858 MB
+tradelab  9/9  3.33       1993 MB
+system    0/0  0.00       712 MB
 
 CONTAINER           APP       STATE    HEALTH   CPU   CAP   THROTTLED  MEM      LIMIT    GUARANTEE  PEAK     SWAP  RESTARTS  OOM
 tradelab-analyzer   tradelab  running  -        0.00  -     0.0%       48 MB    2304 MB  -          49 MB    0 MB  2         0
 tradelab-autoheal   tradelab  running  healthy  0.01  -     0.0%       7 MB     64 MB    -          12 MB    0 MB  0         0
-tradelab-dashboard  tradelab  running  healthy  0.05  -     0.0%       65 MB    256 MB   -          124 MB   0 MB  7         0
-tradelab-db         tradelab  running  healthy  0.00  -     0.0%       30 MB    128 MB   64 MB      37 MB    0 MB  0         0
-tradelab-harvester  tradelab  running  -        0.00  -     0.0%       12 MB    1024 MB  -          527 MB   0 MB  13        0
-tradelab-lab-api    tradelab  running  healthy  0.00  -     0.0%       61 MB    256 MB   -          78 MB    0 MB  2         0
-tradelab-lab-sync   tradelab  running  -        0.00  -     0.0%       90 MB    256 MB   -          115 MB   0 MB  2         0
-tradelab-research   tradelab  running  -        0.98  4.00  0.0%       1870 MB  4608 MB  -          4481 MB  0 MB  2         0
-tradelab-trader     tradelab  running  healthy  0.05  -     0.0%       183 MB   512 MB   256 MB     201 MB   0 MB  0         0
+tradelab-dashboard  tradelab  running  healthy  0.00  -     0.0%       65 MB    256 MB   -          124 MB   0 MB  7         0
+tradelab-db         tradelab  running  healthy  0.01  -     0.0%       30 MB    128 MB   64 MB      37 MB    0 MB  0         0
+tradelab-harvester  tradelab  running  -        0.00  -     0.0%       11 MB    1024 MB  -          527 MB   0 MB  13        0
+tradelab-lab-api    tradelab  running  healthy  0.00  -     0.0%       63 MB    256 MB   -          80 MB    0 MB  2         0
+tradelab-lab-sync   tradelab  running  -        0.00  -     0.0%       112 MB   256 MB   -          144 MB   0 MB  2         0
+tradelab-research   tradelab  running  -        3.27  4.00  6.0%       1491 MB  4608 MB  -          4608 MB  0 MB  2         0
+tradelab-trader     tradelab  running  healthy  0.04  -     0.0%       165 MB   512 MB   256 MB     211 MB   0 MB  0         0
 ######## alerts
   "active": [],
   "config": {
@@ -36,7 +36,7 @@ db                28      34      37      0
 harvester        386     619     811      0
 lab-api           63     111     124      0
 lab-sync          99     113     165      0
-research         510    3515    5625     15
+research         507    3515    5625     15
 trader            86     209     224      0
 proposals:
   [crit] analyzer mem_max 2304 -> 3456: OOM-killed in the last 7 days: raise it by at least half (peak 1536 MB)
@@ -86,7 +86,7 @@ Oct 18 12:29:27 vmi3652789 sshd[1705430]: error: maximum authentication attempts
 Oct 18 12:29:33 vmi3652789 sshd[1705492]: error: maximum authentication attempts exceeded for invalid user usuario from 115.160.97.208 port 47924 ssh2 [preauth]
 ## container error lines, 24 h (count)
 tradelab-lab-api 0
-tradelab-research 0
+tradelab-research 8
 tradelab-lab-sync 0
 tradelab-analyzer 0
 tradelab-trader 0
@@ -106,24 +106,24 @@ tradelab-autoheal 0
 /tradelab-autoheal oom=false restarts=0 status=running
 ######## mem
                total        used        free      shared  buff/cache   available
-Mem:            7941        3221         847          14        4289        4719
+Mem:            7941        2717        1726          14        3914        5224
 Swap:           8191          59        8132
   RSS COMMAND
-663040 tradelab
-254780 python3.13
-254308 python3.13
-253876 python3.13
-245848 python3.13
-208620 tradelab
-128288 compile
-122244 compile
-115904 tradelab
+529364 tradelab
+269360 python3.13
+266704 python3.13
+264688 python3.13
+255468 python3.13
+190724 tradelab
+115912 tradelab
+86948 tradelab
+82732 tradelab
 ######## disk
 /dev/sda1        96G   24G   73G  25% /
 TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
 Images          6         5         6.261GB   6.215GB (99%)
 Containers      9         9         2.236GB   0B (0%)
-Local Volumes   2         2         74.11MB   0B (0%)
+Local Volumes   2         2         74.54MB   0B (0%)
 Build Cache     11        0         1.879GB   0B
 ######## analyzer
 {"at":"2026-10-18T07:45:00Z","kind":"brief","trades":97,"open":2,"flags":11,"needs_action":true,"written":["BRIEF.md"],"error":false,"duration_s":18.11,"last_nightly":"2026-10-17T22:15:00Z","peak_mb":1542}

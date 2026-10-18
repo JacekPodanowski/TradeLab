@@ -1,0 +1,88 @@
+# Evolution e1 of apex_180d_breakout_wide@v1 (C-0310): for reading only, never loaded, backfilled or traded.
+# The chain's version, if any, is in strategies/apex_180d_breakout_wide/; results/EVOLUTIONS.md.
+tsf: '1.2'
+meta:
+  id: apex_180d_breakout_wide
+  version: 1e1
+  name: Apex 180-day-high breakout (wide)
+  author: webharvester
+  created: 2026-10-18
+  scope: {type: general}
+  description: '[GENERAL] Works on: BTCUSD, ETHUSD, XRPUSD, SOLUSD, XMRUSD, XAUUSD, XAGUSD, NAS100, US500, GER40,
+    UK100, JP225. Enter the next H4 open when the close is above the previous 180-day (1080-bar) high, with the
+    50-SMA above the 200-SMA; stop 2 ATR; move to break-even at 2R; trail the rest with the 20-bar low. Source:
+    EstebanSP23, crypto_systematic_research (2_strategies/02_apex_no_pyramid). NOT CODED: the source''s volume >
+    1.5x 20-bar-average filter, and its 50%-off-at-2R partial exit (replaced here by break-even-at-2R plus the 20-bar-low
+    trail), because the vocabulary has no volume input and no partial scale-out.
+
+    '
+  tags: [breakout, trend]
+  lineage:
+    parent: apex_180d_breakout_wide@v1
+    origin: evolver
+    created: 2026-10-18T11:24Z
+    changes:
+    - path: evolution.optional_filters.inv_vol_min
+      from: 'off'
+      to: 'on'
+      invented: {feature: vol, op: '>=', cut: 0.932, side: null}
+    evidence:
+      chain: C-0310
+      evolution: 1
+      why: 'the climb (T-69): each step better than the one before on train (decide.climb_better: by the swing score
+        since T-120), the pick at least the base''s score with a total above 0 on check (decide.climb_check)'
+      steps: ['+inv_vol_min [invented: vol >= 0.932]']
+      window:
+        train: ['2016-04-01', '2023-04-01']
+        check: ['2023-04-01', '2026-04-01']
+      train:
+        base: {n: 198, total_r: -34.53, r_per_trade: -0.174, score: -0.72}
+        new: {n: 143, total_r: 11.59, r_per_trade: 0.081, score: 0.25}
+      check: {base: null, new: null}
+      invented: ['+inv_vol_min [invented: vol >= 0.932]']
+  source: sol-eth-h4-d1-rules-with-fees#1
+market:
+  symbols: [BTCUSD, ETHUSD, XRPUSD, SOLUSD, XMRUSD, XAUUSD, XAGUSD, NAS100, US500, GER40, UK100, JP225]
+  timeframes: [H4]
+  context_timeframes: [D1]
+session:
+  timezone: UTC
+  days: [mon, tue, wed, thu, fri, sat, sun]
+  entry_windows:
+  - ['00:00', '23:59']
+  flatten: {before_weekend: false}
+  max_hold: 1440h
+params: {lookback: 1080, sl_atr: 2.0, be_at_r: 2.0, trail_len: 20}
+indicators:
+  atr: {fn: atr, length: 14}
+  dc: {fn: donchian, length: $lookback}
+  sma50: {fn: sma, length: 50}
+  sma200: {fn: sma, length: 200}
+  inv_atr14: {fn: atr, length: 14}
+  inv_atr100: {fn: atr, length: 100}
+filters:
+- {name: up_trend, when: close > sma50 and sma50 > sma200}
+- {name: inv_vol_min, when: (inv_atr14 / inv_atr100) >= 0.932}
+open:
+  long:
+    trigger: close > dc.upper[1]
+    order: {type: market}
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss: {atr: $sl_atr}
+  break_even: {at_r: $be_at_r}
+  trailing: {type: lowest, length: $trail_len, activate_r: $be_at_r}
+evolution:
+  tune:
+    lookback:
+      role: entry
+      choices: [540, 1080, 2160]
+    sl_atr: {role: stop}
+    be_at_r: {role: exit}
+    trail_len:
+      role: exit
+      choices: [10, 20, 40]
+  optional_filters:
+  - {name: inv_vol_min, when: (inv_atr14 / inv_atr100) >= 0.932}
+risk: {size: default}
