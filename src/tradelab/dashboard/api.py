@@ -531,8 +531,8 @@ SENTENCE_END = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9*(])")
 
 
 def manager_review(root: Path) -> dict | None:
-    """research/review.md, the last agent run's short summary (MANAGER.md / INVENTOR.md, end of every run): a front
-    matter (`at`, `lab`, `by`: Manager or Inventor), a `# title`, then one paragraph of at most 5 sentences with the important things in
+    """research/review.md, the last agent run's short summary (EXECUTOR.md / INVENTOR.md, end of every run): a front
+    matter (`at`, `lab`, `by`: Executor or Inventor), a `# title`, then one paragraph of at most 5 sentences with the important things in
     **bold**. More than 5 sentences are cut to 5."""
     p = root / "research" / "review.md"
     try:
@@ -560,7 +560,7 @@ def manager_review(root: Path) -> dict | None:
 
 
 def agent_notes(root: Path, now: datetime) -> dict:
-    """The Manager's notes from research/journal/<date>.md: the latest file is the daily note; its '- ' bullets are
+    """The Executor's notes from research/journal/<date>.md: the latest file is the daily note; its '- ' bullets are
     the "Last night" card; lines like `- 16:00 quick: no action` in today's file are the reviews (docs/FRONTEND.md)."""
     out = {"note": None, "last_night": None, "reviews": [], "experiments": [], "evolution": [],
            "review": manager_review(root)}
@@ -584,7 +584,7 @@ def agent_notes(root: Path, now: datetime) -> dict:
 
 
 def last_publish(root: Path) -> dict | None:
-    """The last commit that touched results/ (what the Manager and GitHub see)."""
+    """The last commit that touched results/ (what the Executor and GitHub see)."""
     import subprocess
     try:
         got = subprocess.run(["git", "log", "-1", "--format=%cI|%h", "--", "results"], cwd=root, capture_output=True,

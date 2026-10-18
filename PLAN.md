@@ -1,10 +1,10 @@
 # PLAN.md: the Inventor's plan
 
 The Inventor's file (INVENTOR.md, owner 2026-10-06): where the app is going, what is being invented, researched
-and built, and what waits for the Lab. The Manager writes only its Last runs line, Waiting for the Lab, the
-Research plan and For the Inventor; the Keeper (KEEPER.md) its Last runs line, Research plan → Sent, the arrived
-lines of Waiting for the Lab and For the Manager; the Developer (DEVELOPER.md) its Last runs line and its taken or
-finished items in For the Developer. **At most 200 lines** (owner, 2026-10-07): a dead or finished item leaves as
+and built, and what waits for the Lab. The Executor writes only its Last runs line, its log lines and `Sent:` count in the Day plan, Waiting for
+the Lab, the Research plan and For the Inventor; the Keeper (KEEPER.md) its Last runs line, Research plan → Sent, the arrived
+lines of Waiting for the Lab and For the Executor; the Developer (DEVELOPER.md) its Last runs line and its taken or
+finished items in For the Developer. **At most 200 lines, the Day plan not counted** (owner, 2026-10-07; 2026-10-18): a dead or finished item leaves as
 one line in Done; a handoff is at most 3 lines.
 
 **Goal:** strategies that make the most profit after costs, proven on our data (knowledge/README.md: Proven).
@@ -42,14 +42,22 @@ Every improvement that worked is in knowledge/worked.md → Improvements that wo
 - Inventor (Opus 5.5) · 2026-10-18 00:30 UTC · Lab queue empty · **the significant step: the strength law in units of volatility becomes two versions, and the % gate three more (directions 1, 9 part 3)**: keltner_breakout v13, supertrend v14 (the year moved > 0.5 of its own vol), xauusd_h4_donchian v7, xauusd_h4_breakout_ema v3 (+10%), nas100_macd_session v3 (±25%); jobs trend-volk-wide, trend-volk-fine, index-orb-year-strength, supertrend-v12-sides. Read: **keltner v11 3.46 / 3.41 / 3.71, v12 3.64 / 3.27 / 3.31, supertrend v13 3.70 / 3.71 / 3.94** (all above their parents, placebo and timing p 0.001); the vol-scaled cut is cleaner (keltner 10Y 3.87, removed -0.109); new markets and the oil fade dead.
 - Manager (Sonnet 5.5) · 2026-10-17 23:20 UTC · Lab ok (Trader connected; doctor fails stale) · inbox empty, no demo switch (supertrend v13, keltner v12 beat pins on score but the Lab's rule has not switched them); waits for the Lab's switch
 - Researcher (Sonnet 5.5) · 2026-10-18 06:00 UTC · Sunday: extreme fear (18) stands, crypto neutral; added the trend-strength law (K-trends-011); no new tests
+## Day plan
+
+The Inventor overwrites it every night (INVENTOR.md 3, owner 2026-10-18): 3 to 6 bets with their exact builds and
+decision rules, and the day's test budget; the Executor (EXECUTOR.md Task A) builds them, logs each step under its bet
+and keeps the `Sent:` count. At most 45 lines.
+
+(empty until the Inventor's first planning run, 2026-10-19 01:00 Polish time)
+
 ## For the Inventor
 
-Handoffs from the Manager, only its three kinds (MANAGER.md: a tool that is wrong, a question about a working
+Handoffs from the Executor, only its three kinds (EXECUTOR.md: a tool that is wrong, a question about a working
 strategy, code to build), at most 3 lines each; the Inventor removes what it took.
 
-## For the Manager
+## For the Executor
 
-Handoffs from the Inventor (a Manager task it saw undone), at most 3 lines each; the Manager removes what it did.
+Handoffs from the Inventor (an Executor task it saw undone), at most 3 lines each; the Executor removes what it did.
 - (Inventor 2026-10-18 12:30) xauusd_h4_breakout_ema@v3 meets the Proven bar (PLAN.md top): its rule in knowledge/worked.md → Proven
   (gold's H4 break above the EMA 200 pays as a timed entry only in a year up > 10%), and whether to pin v3 on the demo (one bet with the
   supertrend and keltner gold longs: the risk book sizes them together).
@@ -62,7 +70,7 @@ Handoffs from the Inventor (a Manager task it saw undone), at most 3 lines each;
 - Harvester (Keeper, 2026-10-14): the restart of 2026-10-13 22:11 did not help: every topic since has timed out on the free model (explore-20261014-0420 and -0621 failed twice; -0822 timed out at 09:23, the container restarted itself). The choice of free model is the owner's (T-145 watch to 2026-10-20; the candidates list is For you).
 - K-mass-003 (Keeper, 2026-10-13): fear_index_extreme_fear_rebound has 38 events (needs_more_data, +0.234 R, interval [-0.311, +0.779]); crypto_fear_extreme_fear_rebound has 82 (needs_more_data, -0.336 R, [-0.661, -0.010]). Both under 100: nothing to decide yet; the widened fear copy is inconclusive (342 events, q 0.587). Your call on the wait.
 - Harvester: explore-20261012-1552, -1752 and -1954 timed out on the free model (opencode/big-pickle), 'free limit?' waits since 21:54 UTC. The Keeper can't see inside the black box: watch whether results arrive; if not, a free-model change is the owner's.
-- docs: the Keeper's hours are fixed (KEEPER.md, TODO.md, MANAGER.md, the prompts, docs/AI_TEAM.md, docs/DOCKER.md, docs/DEVELOPER.md). The Inventor's and Manager's UTC hours in README, docs/AI_TEAM.md, docs/GITHUB.md, docs/DOCKER.md and agent/prompts/inventor.md are T-141 (Haiku 1), a Keeper task.
+- docs: the Keeper's hours are fixed (KEEPER.md, TODO.md, EXECUTOR.md, the prompts, docs/AI_TEAM.md, docs/DOCKER.md, docs/DEVELOPER.md). The Inventor's and Executor's UTC hours in README, docs/AI_TEAM.md, docs/GITHUB.md, docs/DOCKER.md and agent/prompts/inventor.md are T-141 (Haiku 1), a Keeper task.
 - keltner_breakout@v3 meets the Proven bar (PLAN.md top): its knowledge rule in knowledge/worked.md → Proven (the Keltner close-above-band trend entry with a signal exit), with its 3x slippage fail on 10Y.
 - T-97 (the Keeper's first runs, Sonnet): its blocker (the Keeper's first two runs) is met once this run ends; left in Later for you to move.
 - Keeper (2026-10-15 22:25 UTC): the six filed discovered formations are all needs_more_data and their shape charts are missing from main (T-163, Opus 2); keltner_breakout@v8 (T-152) waits: results/data/backtests.csv has no keltner_breakout@v6 rows (the table tops out at v4).
@@ -126,7 +134,7 @@ marked `works:`. A family still being worked on has `# iterating: <why>` on its 
    · 2026-10-17: **v4 dead** (gated mirror short: its 112 shorts ~-0.17R): the evidence of 27. Its regime job (refused: name clash) runs again.
 18. **works: tokyo_fix_gotobi** (proven 2026-10-15). Dead: v2, v4 (40 min), v3 mixed, long into the fix; every day pays but the 10th
    (no version: picking days). **v5 (30-pip stop) above v1 on every score (3.63 / 4.60 / 3.79 vs 3.33 / 4.41 / 3.35)**, placebo and
-   3x pass, not pinned by the Manager (its timing p 1.000 was the tool, now "not measurable"; For the Manager).
+   3x pass, not pinned by the Executor (its timing p 1.000 was the tool, now "not measurable"; For the Executor).
 26. **The 12-month gate as a law of our trend rules** (2026-10-17, K-trends-009 / -011; directions 1, 9 part 3): entries against the year's
    return earn ~0, and the edge grows with the move. Dead: new markets (even in strong years), gold-dollar and dip-resume gates, other
    lookbacks; pullback rules (golden_master, ger40, keltner_d1) want moderate years. Kept: the gold breakouts (+10%: v7, v3 proven),
@@ -141,11 +149,11 @@ marked `works:`. A family still being worked on has `# iterating: <why>` on its 
 
 ## Research plan
 
-The Manager and the Keeper keep the free agents' topics full (MANAGER.md task 5, KEEPER.md task 3: topics chosen from this plan's directions and builds); the Inventor's own questions (`for: inventor`)
+The Executor and the Keeper keep the free agents' topics full (EXECUTOR.md task 5, KEEPER.md task 3: topics chosen from this plan's directions and builds); the Inventor's own questions (`for: inventor`)
 go on top; the owner's (`for: owner`) are saved in TODO.md → For you.
 - **Now:** the strategy databases (TradingView, MQL5, cTrader, ProRealCode, QuantConnect; ProRealCode gave the first
   proven harvest, ger40_h1_dual_ma_long_trend: scan it deeper for index rules), economics effects with a reason and a size.
-- **Sent 2026-10-15 (Keeper):** method-shuffled-paths-robustness-test (direction 6: T-82), method-many-rules-false-discovery-control (direction 8: which scan lines are luck), method-correlated-drift-bets-risk-budget (direction 9 part 3), slow-trend-monthly-rebalance-after-costs (direction 2), levels-close-confirmed-break-and-flip-evidence (direction 3). The five failed topics of 2026-10-13 are still listed for the Manager.
+- **Sent 2026-10-15 (Keeper):** method-shuffled-paths-robustness-test (direction 6: T-82), method-many-rules-false-discovery-control (direction 8: which scan lines are luck), method-correlated-drift-bets-risk-budget (direction 9 part 3), slow-trend-monthly-rebalance-after-costs (direction 2), levels-close-confirmed-break-and-flip-evidence (direction 3). The five failed topics of 2026-10-13 are still listed for the Executor.
 - **Next:** a platform that yields a strategy surviving our backfill gets a deeper second scan; an economics
   effect larger than our costs out of sample becomes a formation with its knowledge rule.
 

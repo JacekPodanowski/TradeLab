@@ -8,8 +8,8 @@ raw log of places the agents found; this file holds the decisions.
 
 1. **queued** · a free agent scans it (its topic in `research/topics.yaml`; the result lands in
    `research/inbox/free/<topic id>.md`, each repo answered in the same short form: licence, verdict, the file).
-2. **reviewed** · the Manager read the agent's answer. Verdict `nothing` → **dropped** (one line, below).
-   Verdict `take` or `maybe` → the Manager opens the repo itself (only the files the answer names) and decides.
+2. **reviewed** · the Executor read the agent's answer. Verdict `nothing` → **dropped** (one line, below).
+   Verdict `take` or `maybe` → the Executor opens the repo itself (only the files the answer names) and decides.
 3. **taking** · something from it is being built into our app (a TOOLS_AUDIT item, a PLAN.md improvement, a
    formation or strategy). Licence first: MIT/BSD/Apache may be adapted with credit in the code; GPL/AGPL,
    paid or "no AI" → describe the method and write our own.
@@ -108,7 +108,7 @@ Topic ids in brackets; ★ = expected most useful, read first when the answer co
   laclance/go-sr (Apache-2.0) · reviewed → maybe: level-detection references for sr_levels (double rule within
   0.3 ATR, no-lookahead S/R); capitafix/Price-Action-Zones-Indicator is GPL-3.0 (method only)
 - JuliusScheuerer/tsmom-backtest (MIT) · **taking** → strategy xauusd_london_continuation (owner session, backfill) and
-  formation xauusd_london_session_continuation (Manager) test the same lead
+  formation xauusd_london_session_continuation (Executor) test the same lead
 - S/R detectors (pablobrocal/pkg-support-resistance MIT, fortunato/pymarket-structure MIT, ednunezg/pytrendline MIT, Reed-Schimmel/support_resistance_finder) · ideas for detectors v2 (T-56: a close-confirmed break, flip and expiry; a double-touch strength score); not taken yet
 
 **Reviewed earlier** (the first scan, 2026-10-05; leads under test, not proven)

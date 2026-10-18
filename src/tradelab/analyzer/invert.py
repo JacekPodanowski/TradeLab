@@ -8,7 +8,7 @@ study clearly points the other way passes `screen.invert_formation` until the cu
 Formationer tests its inverse whenever the move against the claim passes decide.formation, formations/run.py). Only versions that can be inverted are
 judged: as they are (their real R), or without their stop / target moves (their `no_manage` shadow R, the
 matching evidence for `tradelab strategy invert --drop-management`). A candidate is a screen result, never a
-decision: the Manager (or a research job) writes the inverted family and backtests it as its own candidate.
+decision: the Executor (or a research job) writes the inverted family and backtests it as its own candidate.
 Nothing here is recorded in the ledger (it runs every few hours); `strategy invert` counts the flip.
 """
 from __future__ import annotations

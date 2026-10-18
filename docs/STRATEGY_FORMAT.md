@@ -134,7 +134,7 @@ meta:
 
 Rules (checked by `tradelab validate`):
 
-- `meta.scope` is required. The first line of `description` must match it: `[GENERAL] Works on: …` or `[ADJUSTED: <group or symbol> (<symbols>)] Based on <base>.` That way anyone reading the file, including the bot, the Manager or a friend you share it with, sees immediately what it is for.
+- `meta.scope` is required. The first line of `description` must match it: `[GENERAL] Works on: …` or `[ADJUSTED: <group or symbol> (<symbols>)] Based on <base>.` That way anyone reading the file, including the bot, the Executor or a friend you share it with, sees immediately what it is for.
 - An adjusted file may only trade symbols listed in `scope.adjusted_for.symbols`, and its id must be `<base family>_<tag>`.
 - The `tag` is either a group from `config/symbol_groups.yaml` (`au` = gold, `ag` = silver, `fx` = forex majors, `jpy` = yen pairs, `usidx` = US indices, `euidx` = EU indices, `crypto`) or a single lowercase symbol (`nas100`, `eurusd`).
 - An adjusted file is a complete standalone file. It doesn't "inherit" at runtime, so it can be shared on its own. `base` is only there to record where it came from.
@@ -534,7 +534,7 @@ python: |
 - `tradelab validate` compiles the block but **never runs it** unless you pass `--run-python` after reviewing the code; for such a file the synthetic run, the mirror test and the examples are skipped until then.
 - Code **emits Signals only**. It never talks to the broker. Sizing, orders, stop-loss, take-profit, trailing and flatten are always handled by the trader layer, and a stop-loss is still required on every signal. A bug in strategy code can therefore cause a bad signal, but it can't break position management.
 - Any library installed in the bot image can be imported. A call that takes longer than 1 s is logged as a warning (`W-SLOWPY`), and an exception skips that bar for that variant and is logged (`E-PY`). The bot keeps running.
-- The evolver **never** writes or changes Python code. Code changes come from people or the Manager, as a new version, through a reviewed commit or PR.
+- The evolver **never** writes or changes Python code. Code changes come from people or the Executor, as a new version, through a reviewed commit or PR.
 
 ### 3.15 TSF 1.1 blocks (optional)
 
@@ -591,7 +591,7 @@ examples:                                 # golden tests: run by `tradelab valid
 1. Send the one `.tsf.yaml` file. Any version works; it's self-contained, including any code.
 2. The receiver drops it into `strategies/_inbox/`. **The bot never loads anything from `_inbox/`.**
 3. `tradelab validate strategies/_inbox/x.tsf.yaml` checks the schema, compiles the expressions, checks the symbol map, and runs a short backtest. It also prints the `python:` block for review.
-4. **Review = approval.** `tradelab import strategies/_inbox/x.tsf.yaml` moves it to `strategies/<id>/` (as the next free version with `origin: fork` if the family already exists). Commit it, ideally as a PR so the Manager can pre-review the code and you can merge it. Once it's committed to `main`, the bot picks it up.
+4. **Review = approval.** `tradelab import strategies/_inbox/x.tsf.yaml` moves it to `strategies/<id>/` (as the next free version with `origin: fork` if the family already exists). Commit it, ideally as a PR so the Executor can pre-review the code and you can merge it. Once it's committed to `main`, the bot picks it up.
 
 ## 6. Validation errors (examples)
 

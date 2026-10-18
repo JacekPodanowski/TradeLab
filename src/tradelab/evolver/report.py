@@ -1,5 +1,5 @@
 """results/EVOLVER.md (T-43) and results/EVOLUTIONS.md (T-69): what the evolver did, for cloud sessions and the
-Manager, which have no data/.
+Executor, which have no data/.
 
 The research worker writes them after each evolver step (and when the evolver starts or stops waiting), from
 data/evolver/: EVOLVER.md = what it waits for, the chain in progress, per family its last chain (state.json `done`)

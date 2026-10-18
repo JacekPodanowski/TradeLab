@@ -367,7 +367,7 @@ def _sync_worker(args) -> int:
             vps = gitlink.mode != "local"                # the PC leaves LAB.md / SINCE.md to the VPS (they'd block its fast-forwards)
             if vps:
                 write_lab_md(root, data_dir(), git_config(root), gitlink.last_error)   # results/LAB.md, published with results/
-            if vps and time.monotonic() - since_at > 300:   # results/SINCE.md: what changed since the Manager's / Inventor's last run
+            if vps and time.monotonic() - since_at > 300:   # results/SINCE.md: what changed since the Executor's / Inventor's last run
                 since_at = time.monotonic()
                 from .research.since import write_since_md
                 write_since_md(root)
@@ -1252,7 +1252,7 @@ def _ops(args) -> int:
 
 
 def _doctor(args) -> int:
-    """`tradelab doctor` (doctor.py): MANAGER.md Task 1's health list from results/ on main, pass / fail."""
+    """`tradelab doctor` (doctor.py): EXECUTOR.md Task 1's health list from results/ on main, pass / fail."""
     from . import doctor
     from .paths import repo_root
     try:
@@ -1298,7 +1298,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("id")
     p.set_defaults(fn=_ops)
     op.add_parser("clean", help="delete the answered ops files and their answers (one commit)").set_defaults(fn=_ops)
-    p = sub.add_parser("doctor", help="the VPS's health from results/ on main: MANAGER.md Task 1's list, pass / fail "
+    p = sub.add_parser("doctor", help="the VPS's health from results/ on main: EXECUTOR.md Task 1's list, pass / fail "
                                       "(exit 0 all pass, 2 a fail)")
     p.add_argument("--since", help="look for Trader gaps, errors and ops answers since: 8h, 2d or an ISO time (default 24h)")
     p.add_argument("--no-fetch", action="store_true", help="don't fetch main first")
@@ -1467,7 +1467,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--symbol")
     p.add_argument("--tf")
     p.set_defaults(fn=_research_discover)
-    p = rs.add_parser("since", help="results/SINCE.md: what changed since the Manager's and the Inventor's last run")
+    p = rs.add_parser("since", help="results/SINCE.md: what changed since the Executor's and the Inventor's last run")
     p.add_argument("--write", action="store_true", help="write results/SINCE.md (the Lab does it every few minutes)")
     p.set_defaults(fn=_research_since)
     p = rs.add_parser("compare", help="results/COMPARE.md: each trading version and candidate against holding its "

@@ -7,7 +7,7 @@ and the rule), `research/planners.py` (each lane's queue and the one writer of i
 (the lanes, `research.cores`), `research/progress.py` (progress and the save-and-stop point), `research/worker.py`
 (the coordinator), `dashboard/lab_pages.py` `core_columns` (the card).
 
-## How to use it (agents, the Manager, the owner)
+## How to use it (agents, the Executor, the owner)
 
 You never start research yourself: **you give the Lab work by writing a file to `main`**, and the lane that owns
 it picks it up within minutes (at once after a pull, at most 5 minutes later).

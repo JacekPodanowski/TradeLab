@@ -1,7 +1,7 @@
-"""results/SINCE.md (owner, 2026-10-09, I-016): what changed since the Manager's and the Inventor's last run.
+"""results/SINCE.md (owner, 2026-10-09, I-016): what changed since the Executor's and the Inventor's last run.
 
-One section each for the Manager and the Inventor: what the Lab produced since that agent's last commit on `main`
-(`manager:` / `inventor:` commit prefixes; PLAN.md -> Last runs as the fallback), then the decisions left for it;
+One section each for the Executor and the Inventor: what the Lab produced since that agent's last commit on `main`
+(`executor:` (the Manager's `manager:` before 2026-10-18) / `inventor:` commit prefixes; PLAN.md -> Last runs as the fallback), then the decisions left for it;
 after them one card per inbox file. Everything is read from the files the Lab publishes, compared with the same
 files at the agent's last commit (git), so it holds numbers the analyzer wrote and none of its own. At most
 MAX_LINES lines; every line names the report to open. A source another task still builds (the free agents' imports,
@@ -27,7 +27,7 @@ from ..archive import CELL, PERIODS, ROW
 log = logging.getLogger("tradelab.since")
 UTC = timezone.utc
 MAX_LINES = 80
-AGENTS = (("Manager", "manager:"), ("Inventor", "inventor:"))
+AGENTS = (("Executor", "(executor|manager):"), ("Inventor", "inventor:"))
 CAP = {"backfill": 4, "formations": 3, "evolver": 3, "imports": 3, "archive": 3, "switch": 2}     # lines a change
 QUIET, NB = "quiet:", "nb:"          # a change source returns its lines, or QUIET / NB + a label (merged into one line each)
 NOT_BUILT = "not built yet"
@@ -73,7 +73,7 @@ def find_baseline(root: Path, agent: str, prefix: str) -> Baseline:
     """The agent's newest commit with its prefix; else the time in PLAN.md -> Last runs; else none."""
     root = Path(root)
     b = Baseline(root)
-    out = b._git("log", "-1", f"--grep=^{prefix}", "--format=%H\t%cI")
+    out = b._git("log", "-1", "-E", f"--grep=^{prefix}", "--format=%H\t%cI")
     if out and out.strip():
         sha, _, at = out.strip().partition("\t")
         return Baseline(root, sha, at[:16].replace("T", " "))
@@ -207,7 +207,7 @@ def imports(root: Path, base: Baseline) -> list[str] | str:
 
 
 def archived(root: Path, base: Baseline) -> list[str] | str:
-    """New lines in the two ARCHIVE.md files (whoever archived: the Manager, or the Lab once T-68 lands)."""
+    """New lines in the two ARCHIVE.md files (whoever archived: the Executor, or the Lab once T-68 lands)."""
     new = []
     for rel in ("strategies/archive/ARCHIVE.md", "formations/archive/ARCHIVE.md"):
         old = set((base.text(rel) or "").splitlines())
@@ -274,7 +274,7 @@ def candidates(root: Path) -> str:
 
 
 def harvested_survivors(root: Path) -> list[str]:
-    """The free agents' imported drafts that survived (MANAGER.md task 4): a strategy profitable in every backfill
+    """The free agents' imported drafts that survived (EXECUTOR.md task 4): a strategy profitable in every backfill
     period (research/candidates.py), a formation `confirmed`. The intake log says which files were harvested."""
     from .candidates import candidates as cands
     from .intake import latest
@@ -291,7 +291,7 @@ def harvested_survivors(root: Path) -> list[str]:
 
 
 def worked_todo(root: Path) -> str | None:
-    """Improvements-that-worked entries whose why the Lab left for the Manager (T-71 writes `**Why it worked:** TODO`)."""
+    """Improvements-that-worked entries whose why the Lab left for the Executor (T-71 writes `**Why it worked:** TODO`)."""
     todo = [b.splitlines()[0].strip() for b in _read(root, "knowledge/worked.md").split("\n#### ")[1:]
             if "**Why it worked:** TODO" in b.split("\n## ")[0]]
     return f"- worked.md entries marked why TODO: {len(todo)} ({'; '.join(todo[:3])}) → knowledge/worked.md" if todo else None
@@ -371,10 +371,10 @@ def archive_waiting(root: Path) -> list[str]:
 
 def decisions(root: Path, agent: str) -> list[str]:
     lines = []
-    if agent == "Manager":
+    if agent == "Executor":
         lines.append(candidates(root))
         alive = harvested_survivors(root)
-        lines.append("- harvested drafts that survived (review against the item's Rules, MANAGER.md task 4): "
+        lines.append("- harvested drafts that survived (review against the item's Rules, EXECUTOR.md task 4): "
                      + (", ".join(alive[:5]) + (" …" if len(alive) > 5 else "") if alive else "none"))
         lines.append(looks_broken(root))
         lines += archive_waiting(root)
@@ -425,7 +425,7 @@ def inbox(root: Path, room: int) -> list[str]:
     room = max(room, 4)
     lines += cards[:room]
     if len(cards) > room:
-        lines.append(f"- … {len(cards) - room} more files: the Manager's task 4 lists them")
+        lines.append(f"- … {len(cards) - room} more files: the Executor's task 4 lists them")
     return lines
 
 
@@ -454,8 +454,8 @@ def section(root: Path, agent: str, prefix: str) -> list[str]:
 def since_md(root: Path, now: datetime | None = None) -> str:
     now = now or datetime.now(UTC)
     lines = [f"# SINCE · {now:%Y-%m-%d}", "",
-             "What the Lab produced since the Manager's and the Inventor's last run, then the decisions left for each. "
-             "Read this first, open a report only for a line that needs it (MANAGER.md 0, INVENTOR.md 0). "
+             "What the Lab produced since the Executor's and the Inventor's last run, then the decisions left for each. "
+             "Read this first, open a report only for a line that needs it (EXECUTOR.md 0, INVENTOR.md 0). "
              "Written by lab-sync; numbers are the analyzer's.", ""]
     if (Path(root) / "data" / "research" / "status.json").exists():   # how much research waits (with the PC, VPS only)
         from ..codeversion import queue_line

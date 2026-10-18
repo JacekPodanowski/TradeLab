@@ -160,7 +160,7 @@ def test_a_better_version_replaces_the_older_one_with_a_draft_worked_entry(tmp_p
     comp = (root / "knowledge" / "worked.md").read_text(encoding="utf-8")
     assert comp.index("#### fam v2 over v1 · 2026-10-09") < comp.index("#### fam v1 over v0") < comp.index("## Proven")
     assert "filters.h4: none → st.dir@H4 == 1" in comp and "3Y +0.08 ±0.05 → +0.12 ±0.05" in comp and "Placebo p 0.010 (5Y) / 0.002 (10Y)" in comp
-    assert "**Why it worked:** TODO (Manager)" in comp
+    assert "**Why it worked:** TODO (Executor)" in comp
     assert cd.switch_better(root)["switched"] == []                       # v1 is pruned: nothing left to switch
     from tradelab.knowledge import check
     assert check(root)["why"] == ["fam v2 over v1 · 2026-10-09"]

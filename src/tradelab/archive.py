@@ -21,7 +21,7 @@ auto(root): the Lab applies it by itself (owner, 2026-10-09; the research worker
 lists is archived, except a family trading on the demo (`owner`: still the owner's), a pinned one, one marked
 `# iterating`, and whatever **looks broken, not failed** (a cell with 0 trades, under 100 trades over 10Y, a
 formation with no events or no trades, the event study and the backtest further apart than the costs explain):
-those are listed in results/ARCHIVE.md for the Manager. The record: the ARCHIVE.md line with the numbers, plus one
+those are listed in results/ARCHIVE.md for the Executor. The record: the ARCHIVE.md line with the numbers, plus one
 line in knowledge/failed.md (the claim, what tested it, the numbers), or, for a harvested draft (it can be coded
 wrong), an `archived` line in research/intake.jsonl instead. The Lab commits the moves with its results.
 
@@ -218,7 +218,7 @@ def _portfolio_add(root: Path, fam: str) -> None:
     j = i + 1
     while j < len(lines) and lines[j].startswith("  "):
         j += 1
-    lines.insert(j, f"  {fam}: {{enabled: false}}   # restored: backtests only until the Manager enables it\n")
+    lines.insert(j, f"  {fam}: {{enabled: false}}   # restored: backtests only until the Executor enables it\n")
     p.write_text("".join(lines), encoding="utf-8")
 
 
@@ -308,7 +308,7 @@ def suggest(root: Path, today: date | None = None) -> dict[str, list[tuple[str, 
     by the archive rule (the module's docstring); "watch" = the families sent to the Inventor (why, and since when);
     "owner" = a family trading on the demo that the rule would archive;
     "watch_formations" (the same) = a formation the current study left inconclusive on the full period with
-    >= 100 events: no more data is coming, so it becomes a strategy or leaves (MANAGER.md task 1, step 6)."""
+    >= 100 events: no more data is coming, so it becomes a strategy or leaves (EXECUTOR.md task 1, step 6)."""
     from .formations.study import STUDY_V
     root = Path(root)
     out: dict[str, list[tuple[str, str]]] = {"strategies": [], "formations": [], "watch": [], "watch_formations": [],
@@ -479,10 +479,10 @@ def _pinned(root: Path) -> set[str]:
 
 
 def broken(root: Path) -> dict[str, list[tuple[str, str]]]:
-    """{"strategies": [(family, why)], "formations": [(id, why)]}: results that look broken, not failed (MANAGER.md
+    """{"strategies": [(family, why)], "formations": [(id, why)]}: results that look broken, not failed (EXECUTOR.md
     task 2's list): a version with a finished cell of 0 trades, or under min_trades over 10Y ("untestable": the
     rules are too narrow); a formation with no events, events but no trades, or whose event study and backtest are
-    further apart than the costs explain (FAR_APART). Never archived: the Manager decides (a fix, or the Inventor)."""
+    further apart than the costs explain (FAR_APART). Never archived: the Executor decides (a fix, or the Inventor)."""
     root = Path(root)
     out: dict[str, list[tuple[str, str]]] = {"strategies": [], "formations": []}
     mt = rule(root)["min_trades"]
@@ -600,9 +600,9 @@ def auto(root: Path, today: date | None = None) -> dict:
 
 
 def _write_report(root: Path, today: date, archived, left, bad, s) -> None:
-    """results/ARCHIVE.md: what the Lab moved, and what is left for the Manager to read."""
+    """results/ARCHIVE.md: what the Lab moved, and what is left for the Executor to read."""
     lst = lambda rows: rows or ["- nothing"]                          # noqa: E731
-    L = ["# Archive: what the Lab moved, what it left for the Manager", "",
+    L = ["# Archive: what the Lab moved, what it left for the Executor", "",
          "Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; "
          "this page is what is left to read.", "",
          "## Archived in the last pass", *lst([f"- {k} **{n}**: {w}" for k, n, w in archived]), "",

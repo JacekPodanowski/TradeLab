@@ -270,7 +270,7 @@ def test_the_idle_topic_stops_while_twelve_idle_reports_wait_in_the_inbox(tmp_pa
     (inbox / last).write_text("report", encoding="utf-8")
     later = NOW + timedelta(hours=1)
     assert hv._explore(root, work, {}, {}, later) is None                    # twelve: the idle topic waits
-    (inbox / last).unlink()                                                  # the Manager cleared one
+    (inbox / last).unlink()                                                  # the Executor cleared one
     assert hv._explore(root, work, {}, {}, later) is not None
 
 

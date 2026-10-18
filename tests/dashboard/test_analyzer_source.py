@@ -18,7 +18,7 @@ OPT_NUM = (*NUM, type(None))
 
 @pytest.fixture
 def analyzed(tmp_path, monkeypatch):
-    """A Lab with trades on two families, one open position, an error, a gap, a Manager note, then one run."""
+    """A Lab with trades on two families, one open position, an error, a gap, an Executor note, then one run."""
     monkeypatch.delenv("TRADER_URL", raising=False)
     monkeypatch.delenv("BROKER", raising=False)
     lab = SyntheticLab(tmp_path)

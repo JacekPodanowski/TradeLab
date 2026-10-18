@@ -17,7 +17,7 @@ The check reports:
 Results are written in by the tests themselves (owner, 2026-10-06): when a research job is answered or a formation
 gets its verdict, `record_result` puts one line under the `Tested by` line of every rule that names it:
 `**Result (job placebo-orb, 2026-10-07):** index_orb@v1 5Y: beats the placebo (p 0.012, 412 signals) → results/jobs/placebo-orb.md`,
-replacing that test's earlier line. Moving a rule (to worked.md or failed.md) stays a decision (MANAGER.md).
+replacing that test's earlier line. Moving a rule (to worked.md or failed.md) stays a decision (EXECUTOR.md).
 """
 from __future__ import annotations
 
@@ -182,7 +182,7 @@ def check(root: Path) -> dict[str, list[str]]:
             st = states(title, block)
             if st and NEGATIVE not in block and any(s in ("rejected", "archived") for s in st):
                 out["stale"].append(title)
-        # a version switch the Lab drafted (research/candidates.py): the Manager still owes the why and the lesson
+        # a version switch the Lab drafted (research/candidates.py): the Executor still owes the why and the lesson
         out["why"] = [b.splitlines()[0].strip() for b in text.split("\n#### ")[1:]
                       if "**Why it worked:** TODO" in b.split("\n## ")[0]]
     return out

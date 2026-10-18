@@ -1,13 +1,13 @@
-# The free research agents' topics (docs/FREE_RESEARCH.md). The Manager and the Keeper write this list; the Lab runs one
+# The free research agents' topics (docs/FREE_RESEARCH.md). The Executor and the Keeper write this list; the Lab runs one
 # free agent at a time over it (the WebHarvester) and puts each result in research/inbox/free/<id>.md,
-# which the Manager reviews like any inbox file. A topic runs once: to run it again, give it a new id.
+# which the Executor reviews like any inbox file. A topic runs once: to run it again, give it a new id.
 # Remove a topic once its result is reviewed. results/HARVESTER.md shows each topic's state.
 # The order is the priority: the agents take the topic nearest the top first (2026-10-06).
 #
 #   id:     lowercase-with-dashes, at most 80 characters: the result file's name
 #   topic:  what to research (one or two sentences)
 #   searches: your estimate of the web searches it needs: ~10 medium (the default), ~25 big (max 50).
-#             Small questions (1-3 searches) you answer yourself, in your run (MANAGER.md).
+#             Small questions (1-3 searches) you answer yourself, in your run (EXECUTOR.md).
 #   focus / skip / where: optional, one line each
 #
 # GitHub repos first (owner, 2026-10-05): repos with code and published results are the top source.

@@ -6,7 +6,7 @@ How TradeLab is built: the layers, the code map, the journal, who writes where, 
 
 ```
  BRAIN  (iterate here forever)
-   L8 AI Manager    reads results, decides, curates (+ research subagent)      CLAUDE.md, AI_TEAM.md
+   L8 AI Executor    reads results, decides, curates (+ research subagent)      CLAUDE.md, AI_TEAM.md
    L7 Control       control files, git sync, CLI, dashboard
    L6 Evolver       variants, walk-forward validation, promote/retire          EVOLUTION.md
    L5 Analyzer      clean → metrics → findings → reports & charts              REPORTS.md
@@ -29,7 +29,7 @@ How TradeLab is built: the layers, the code map, the journal, who writes where, 
 | L5 Analyzer | `analyzer/` | Clean → metrics → findings → `results/` | ✅ reports + the panel's tables (2026-09-30); segment findings later ([REPORTS.md](REPORTS.md#as-built-2026-09-30)) <!-- NOTE Part 3: status updated for the analyzer --> |
 | L6 Evolver | `evolver/` | Variants within the limits of `control/evolution.yaml` | built (T-06): one step at a time in the research worker |
 | L7 Control | `cli.py`, `dashboard/`, `gitsync.py`, `research/` | CLI, web panel, GitHub link, research mode and backfill | ✅ |
-| L8 AI Manager | `CLAUDE.md` + a routine | The one AI agent; it calls a research subagent to save context and tokens. The Formationer is Python ([AI_TEAM.md](AI_TEAM.md)) | planned |
+| L8 AI Executor | `CLAUDE.md` + a routine | The one AI agent; it calls a research subagent to save context and tokens. The Formationer is Python ([AI_TEAM.md](AI_TEAM.md)) | planned |
 | — | `node/` (the Trader), `sync/` (the Lab's link) | The Trader's API and journal; collect / acknowledge / push / takeover | ✅ |
 
 **Rules between layers:**
@@ -63,7 +63,7 @@ config/             brokers/<name>.yaml (logical → broker symbols) · symbol_g
 control/            bot.yaml · evolution.yaml · portfolio.yaml · research.yaml · agents.yaml
                     symbols.yaml (the symbol policy) · safety.yaml (owner only)
 strategies/         <family>/v<N>.tsf.yaml · _inbox/ (never loaded) · README.md (the catalog)
-results/            published by the Lab (REPORTS.md)       research/  the Manager's notebook
+results/            published by the Lab (REPORTS.md)       research/  the Executor's notebook
 Z_Communication/   the shared partner mailbox, its own git repo, gitignored (COMMUNICATION.md)
                                                                  docker-compose.yml  the Lab + the Trader (one project)
 formations/         formations under test (AI_TEAM.md)      knowledge/      worked / under test / failed rules; compendium.md the Researcher's report
@@ -96,11 +96,11 @@ Uptime counts: a bar the Trader never evaluated (offline, no data) is a `NOT_EVA
 |---|---|---|
 | `results/` | the Lab (analyzer, publisher) | `tradelab git publish` (commits only `git.publish_paths`) |
 | `strategies/<family>/vN` with `origin: lab` | the Lab (evolver) | the same publish |
-| `IDEAS.md` | the Manager (writes), you (decide) | small ideas done and logged; big ones `PROPOSED` → you decide |
-| `control/` (except `safety.yaml`), `research/`, `docs/PARTNER.md` | the Manager, you, the panel | direct commits; the Lab validates and sends settings to the Trader within ~5 minutes |
-| `control/safety.yaml`, `control/symbols.yaml` | **only you** | the Manager proposes symbol changes in IDEAS.md |
-| `strategies/` new families or manual versions | the Manager, you | PR or commit after `tradelab validate` |
-| `src/`, `tests/`, Docker, `docs/` | the Manager (small tested fixes in Manager-writable paths; the rest by PR), you | tests must pass |
+| `IDEAS.md` | the Executor (writes), you (decide) | small ideas done and logged; big ones `PROPOSED` → you decide |
+| `control/` (except `safety.yaml`), `research/`, `docs/PARTNER.md` | the Executor, you, the panel | direct commits; the Lab validates and sends settings to the Trader within ~5 minutes |
+| `control/safety.yaml`, `control/symbols.yaml` | **only you** | the Executor proposes symbol changes in IDEAS.md |
+| `strategies/` new families or manual versions | the Executor, you | PR or commit after `tradelab validate` |
+| `src/`, `tests/`, Docker, `docs/` | the Executor (small tested fixes in Executor-writable paths; the rest by PR), you | tests must pass |
 | `.env` | **only you** | never in git, never printed |
 
 **Config split:** `.env` = technical (secrets, accounts, ports, the real-money lock). `control/*.yaml` = behaviour (risk, strategies, evolution, schedule, git), versioned in git.

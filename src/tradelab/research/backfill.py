@@ -431,7 +431,7 @@ class Backfill:
 
     def note_new_versions(self, cells: list[Cell]) -> None:
         """A new version jumps the queue (every waiting cell of it first), except a free agent's imported draft
-        (`lineage.origin: harvester`, T-64): it waits behind the Inventor's and the Manager's work."""
+        (`lineage.origin: harvester`, T-64): it waits behind the Inventor's and the Executor's work."""
         rows = list(dict.fromkeys(c.row for c in cells))
         paths = {c.row: c.path for c in cells}
         known = self.state.get("known") or []
@@ -822,7 +822,7 @@ class Backfill:
         return {"rows": rows, "regated": regated} if rows else {}
 
     def _cost_csv(self, ch: dict) -> None:
-        """results/data/costs_change.csv: the same before / after numbers per version and period, for the Manager
+        """results/data/costs_change.csv: the same before / after numbers per version and period, for the Executor
         and a cloud session (T-75); removed once no cell is left from an older cost model."""
         import csv
         path = self.results_dir / "data" / "costs_change.csv"

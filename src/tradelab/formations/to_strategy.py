@@ -1,7 +1,7 @@
-"""A formation with a good verdict becomes a strategy by itself (owner, 2026-10-09, I-018; MANAGER.md task 4's recipe).
+"""A formation with a good verdict becomes a strategy by itself (owner, 2026-10-09, I-018; EXECUTOR.md task 4's recipe).
 
 The Lab writes it when a verdict comes in (formations/run.py `apply`) and again every 10 minutes for the verdicts
-already there (the research worker), so the Manager no longer does these rows by hand:
+already there (the research worker), so the Executor no longer does these rows by hand:
 
     confirmed                            the claim as a strategy: `detect` as the entry, the claim's direction, the
                                          stop of the verdict that confirmed it (1 ATR, or the cost-aware bracket) and
@@ -14,7 +14,7 @@ already there (the research worker), so the Manager no longer does these rows by
 The file is `strategies/<formation id>_f/v1.tsf.yaml` (a clashing name: the next free one), `lineage.origin:
 formation`, `meta.source: formation <id>`, the stop and the target as params with a `tune` block. It must pass our
 validator, otherwise it is not written and the formation is listed in results/formations/STRATEGIES.md for the
-Manager. Then `{enabled: false}  # from formation <id> <date>` in control/portfolio.yaml (evolver/portfolio.py is
+Executor. Then `{enabled: false}  # from formation <id> <date>` in control/portfolio.yaml (evolver/portfolio.py is
 the one writer), and the backfill tests it like any version. A formation gets one strategy per verdict class: a
 re-run writes nothing twice. Formations the Lab archived or rejected never get one.
 """
@@ -256,7 +256,7 @@ def _failures(root: Path) -> dict[str, str]:
 
 def write_page(root: Path, new: dict[str, str] | None = None) -> bool:
     """results/formations/STRATEGIES.md: the strategies made from formations, and the formations whose recipe the
-    validator refused (for the Manager). True when written."""
+    validator refused (for the Executor). True when written."""
     root, new = Path(root), new or {}
     have = written(root)
     rows = [f"| {fid} | {cls} | {fam} |" for (fid, cls), fam in sorted(have.items())]
@@ -264,10 +264,10 @@ def write_page(root: Path, new: dict[str, str] | None = None) -> bool:
     for fid, cls in _failures(root).items():
         bad.setdefault(fid, f"not written ({cls}): refused by the validator earlier")
     lines = ["# Strategies made from formations", "",
-             "The Lab writes a strategy from a formation's verdict by MANAGER.md task 4's recipe "
+             "The Lab writes a strategy from a formation's verdict by EXECUTOR.md task 4's recipe "
              "(src/tradelab/formations/to_strategy.py); the backfill tests it like any version.", "",
              "| formation | recipe | strategy |", "|---|---|---|", *(rows or ["| - | - | - |"]), "",
-             "## Not written (the validator refused the file: the Manager fixes the formation or writes the strategy)", "",
+             "## Not written (the validator refused the file: the Executor fixes the formation or writes the strategy)", "",
              *([f"- {fid}: {why}" for fid, why in sorted(bad.items())] or ["- none"]), ""]
     text = "\n".join(lines)
     p = root / PAGE

@@ -91,7 +91,7 @@ return, K-trends-009), 5Y and 10Y (10Y alone when too big), unless a filter job 
 `vol_calm` already names it: where a version earns, by regime, is the next version's filter. `tradelab research candidates [--write]` lists them (and writes what's missing).
 Once both jobs have answered, `switch_better` applies "a better version replaces the older one" (CLAUDE.md task F) and drafts the worked.md entry. The rule (since T-120, owner 2026-10-12: the swing score, `decide.switch_better` via `candidates.better_score`, from the cells' daily R): a higher score on 3Y and 5Y, on 10Y a paired gain at equal swing ≥ 1.3 standard errors, in each of the three ≥ 100 trades, a total above 0 and R a trade after costs ≥ its cost; `objective: total` in control/evolution.yaml brings back the old one (`candidates.better`: total R higher in all three, R a trade not lower on 10Y); `--switch` runs it by hand. The Lab also archives what the rule lists (`tradelab archive auto`, results/ARCHIVE.md).
 
-`control/jobs/<id>.yaml` let the Manager use the Lab as an instrument (`src/tradelab/research/jobs.py`):
+`control/jobs/<id>.yaml` let the Executor use the Lab as an instrument (`src/tradelab/research/jobs.py`):
 
 ```yaml
 job: sweep                        # backtest | sweep | filter | placebo | metalabel | execution  (walkforward, compare, replay: later)

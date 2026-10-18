@@ -3,7 +3,7 @@
     promote  family@vN becomes the champion      `champion: vN`
     retire   the evolver stops it (bad statistics)  `prune: [vN]` + `retired: [vN]`: it stops trading (the Trader's
              bundle skips pruned versions), and it still counts in the 10-variant cap
-    prune    archived (the Manager or the owner)   `prune: [vN]` without `retired`: frees a slot in the cap
+    prune    archived (the Executor or the owner)   `prune: [vN]` without `retired`: frees a slot in the cap
 
     switch   a better version replaces older ones  `pin: [vNew], prune: [vOld…]` (CLAUDE.md task F; the Lab applies it
              itself: research/candidates.py switch_better)
@@ -41,7 +41,7 @@ def pinned(entry: dict, version: int) -> bool:
 
 
 def archived(entry: dict) -> set[str]:
-    """Pruned by the Manager or the owner (not retired by the evolver): these free a slot in the cap."""
+    """Pruned by the Executor or the owner (not retired by the evolver): these free a slot in the cap."""
     return set(_tags(entry, "prune")) - set(_tags(entry, "retired"))
 
 
@@ -134,7 +134,7 @@ def write_switch(root: Path, family: str, new: int, olds: list[int], note: str =
 
 def add_family(root: Path, family: str, note: str = "") -> None:
     """A new one-line entry `family: {enabled: false}` at the end of `families:` (an adjusted family the evolver
-    created, docs/EVOLUTION.md §4a): backtests only until its 10Y backtest proves it and the Manager enables it.
+    created, docs/EVOLUTION.md §4a): backtests only until its 10Y backtest proves it and the Executor enables it.
     Nothing happens when the family has an entry already."""
     path = Path(root) / PORTFOLIO
     text = path.read_text(encoding="utf-8")

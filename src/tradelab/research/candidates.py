@@ -18,7 +18,7 @@ counts. Nothing is ever rewritten: a job file stays as the record of what was as
 
 switch_better (owner, 2026-10-09; CLAUDE.md task F): once a newer version's two jobs have answered, the Lab applies
 "a better version replaces the older one" itself: pin the newer, prune the older, and a draft entry in
-knowledge/worked.md -> Improvements that worked (the Manager adds only the why). "Better" is the swing score
+knowledge/worked.md -> Improvements that worked (the Executor adds only the why). "Better" is the swing score
 (T-120, owner 2026-10-12: on at once, no shadow step; the gate decide.switch_better): a higher score in 3Y and 5Y,
 a 10Y paired gain at equal swing >= 1.3 se, >= 100 trades, total > 0 and the cost guard in each, from the versions'
 daily R (the backfill cells' trade logs in data/research/backfill/); `objective: total` in control/evolution.yaml
@@ -314,7 +314,7 @@ def _change(c) -> str:
 
 
 def _entry(root: Path, fam: str, new: int, olds: list[int], cells, num, today, why: str | None = None) -> str:
-    """The draft Improvements-that-worked entry (the Manager writes only the why and the lesson)."""
+    """The draft Improvements-that-worked entry (the Executor writes only the why and the lesson)."""
     old = max(olds)
     doc = yaml.safe_load((Path(root) / "strategies" / fam / f"v{new}.tsf.yaml").read_text(encoding="utf-8")) or {}
     meta = doc.get("meta") if isinstance(doc.get("meta"), dict) else {}
@@ -331,7 +331,7 @@ def _entry(root: Path, fam: str, new: int, olds: list[int], cells, num, today, w
             f"{num['p']['5Y']:.3f} (5Y) / {num['p']['10Y']:.3f} (10Y); at {STRESS_X}× slippage 5Y {num['stress']['5Y']:+.1f}R, "
             f"10Y {num['stress']['10Y']:+.1f}R.\n"
             + (f"- **The rule's numbers (swing score, T-120):** {why}\n" if why else "") +
-            f"- **Why it worked:** TODO (Manager)\n"
+            f"- **Why it worked:** TODO (Executor)\n"
             f"- **Built by:** {lin.get('origin', 'unknown')}; switched by the Lab, by the rule (CLAUDE.md task F), "
             f"{today.isoformat()}.\n")
 

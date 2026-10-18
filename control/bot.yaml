@@ -1,4 +1,4 @@
-# Bot behaviour. Editable by you and the Manager (applied within ~5 min after git pull).
+# Bot behaviour. Editable by you and the Executor (applied within ~5 min after git pull).
 # Safety limits are NOT here - see control/safety.yaml (owner only).
 
 mode: demo                      # demo | paper (signals only, no orders) | live (also needs ALLOW_LIVE=true in .env)
@@ -16,7 +16,7 @@ schedule:                       # UTC
   analyze_at: "22:15"           # nightly full analysis
   evolve_at: "22:30"
   publish_at: "22:45"
-  brief_every_hours: 4          # results/BRIEF.md for the Manager at 03:45, 07:45, ... 23:45
+  brief_every_hours: 4          # results/BRIEF.md for the Executor at 03:45, 07:45, ... 23:45
   brief_minute: 45              # 15 min before each agent review (00:00, 04:00, ... 20:00)
 
 lab:                            # the Lab <-> Trader link (lab-sync; TODO.md Task 4)
@@ -51,7 +51,7 @@ git:                            # the Lab <-> GitHub link (docs/GITHUB.md). Off 
   fast_every_s: 60              # the minute loop: main's control/ and results/ changes in, ops answers out (gitsync.fast; 0 = off)
 
 
-# The Manager's cadence, model and limits: control/agents.yaml (docs/AI_TEAM.md)
+# The Executor's cadence, model and limits: control/agents.yaml (docs/AI_TEAM.md)
 
 system:
   log_level: INFO               # DEBUG | INFO | WARNING

@@ -15,13 +15,13 @@ When the Lab collects a report (research/harvester.py `sync`), every draft goes 
   formation: `source.harvest`), renamed `h_<name>` on a clash with a family or formation we have or archived, and
   written as `strategies/<name>/v1.tsf.yaml` (+ `{enabled: false}  # harvested <topic> <date>` in
   control/portfolio.yaml) or `formations/<id>.yaml` (`status: untested`); the backfill and the Formationer test
-  it as they test anything, behind the Inventor's and the Manager's new versions (backfill.py);
+  it as they test anything, behind the Inventor's and the Executor's new versions (backfill.py);
 - waiting: while the research queue holds 12 hours or more (data/research/status.json, the scheduler's measured
   speed), the draft is kept in data/research/intake/ and taken at a later sync.
 
 Every outcome is one line in research/intake.jsonl `{name, kind, source, title, date, state, why, file,
 fingerprint}`; the auto-archive (T-68) appends `archived` lines with the numbers, and the agents' brief (T-67) shows
-them their failed drafts. The Manager reviews an imported draft only once it survives its tests (MANAGER.md task 4).
+them their failed drafts. The Executor reviews an imported draft only once it survives its tests (EXECUTOR.md task 4).
 """
 from __future__ import annotations
 
@@ -430,7 +430,7 @@ def section(rows: list[dict]) -> str:
     return "\n".join(["## TradeLab import", "",
                       "The Lab imported each valid draft by itself (T-64): the backfill or the Formationer tests it, the "
                       "auto-archive removes what fails. Review an imported draft against the item's Rules only once it "
-                      "survives (MANAGER.md task 4). Items without a draft: review as usual.", "", *lines]) + "\n"
+                      "survives (EXECUTOR.md task 4). Items without a draft: review as usual.", "", *lines]) + "\n"
 
 
 def report_rows(root: Path, n: int = 20) -> list[str]:

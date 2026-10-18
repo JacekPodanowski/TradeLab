@@ -1,8 +1,8 @@
 {# The WebHarvester page (owner, 2026-10-06; lab_pages.harvester_ctx): the free research agents' state, what they
-   work on now, the topic list in the Manager's order, and their recent results. Read from TradeLab's side only. #}
+   work on now, the topic list in the Executor's order, and their recent results. Read from TradeLab's side only. #}
 <section data-view="harvester" id="harvester">
   <div class="page-h">
-    <div><h1>WebHarvester</h1><p>Free research agents the Lab runs by itself, one topic at a time, in the order of research/topics.yaml. Results land in research/inbox/free/ for the Manager to review.</p></div>
+    <div><h1>WebHarvester</h1><p>Free research agents the Lab runs by itself, one topic at a time, in the order of research/topics.yaml. Results land in research/inbox/free/ for the Executor to review.</p></div>
     <div class="fcounts">{% for st, n in h.counts | dictsort %}<span class="hv-st {{ st | replace(' ', '-') }}">{{ st }} {{ n }}</span>{% endfor %}</div>
   </div>
 
@@ -23,7 +23,7 @@
 
   <div class="grid g-two">
     <div class="card">
-      <div class="card-h"><h2>Topics</h2><span class="hint">the Manager's order · research/topics.yaml</span></div>
+      <div class="card-h"><h2>Topics</h2><span class="hint">the Executor's order · research/topics.yaml</span></div>
       {% if h.rows %}
       <div class="tbl-wrap"><table class="vtable hv-topics">
         <thead><tr><th class="r">#</th><th>Topic</th><th>State</th><th class="r">Budget</th></tr></thead>

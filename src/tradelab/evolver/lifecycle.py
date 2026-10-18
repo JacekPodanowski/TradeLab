@@ -16,7 +16,7 @@ when retired or clearly worse than the champion; the calibrator learns from them
              family gets its next version without the symbol (one change, validated), that version becomes the
              champion (its rules on the other symbols are the champion's) and the old champion is archived
              (`prune`). A pinned general champion is never handed over. When the adjusted family has no active
-             version left, a NEEDS_REVIEW asks the Manager to give the symbol back (a version that adds a symbol
+             version left, a NEEDS_REVIEW asks the Executor to give the symbol back (a version that adds a symbol
              is not the evolver's to write: it only narrows).
 """
 from __future__ import annotations

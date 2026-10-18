@@ -194,7 +194,7 @@ FORMATION_ORDER = {"confirmed": 0, "needs_more_data": 1, "testing": 2, "untested
 
 
 def formation_next(f: dict, wide: str | None = None, downloads: bool = False) -> tuple[str, str]:
-    """(label, css kind): what MANAGER.md task 2 step 4 does with a formation next; `wide` = the status of its
+    """(label, css kind): what EXECUTOR.md task 2 step 4 does with a formation next; `wide` = the status of its
     copy on more data (formations/widen.py), if it has one."""
     from ..formations.run import MIN_EVENTS, outdated
     from ..formations.widen import due
@@ -300,7 +300,7 @@ def _iso(s: str | None) -> datetime | None:
 
 
 def harvester_ctx(root: Path, data: Path, now: datetime | None = None) -> dict:
-    """The WebHarvester page (owner, 2026-10-06): the free research agents' state, the topic list in the Manager's
+    """The WebHarvester page (owner, 2026-10-06): the free research agents' state, the topic list in the Executor's
     order with each topic's state, what the agent works on now, and its recent results with their items. Read only
     from TradeLab's side (CLAUDE.md task B: the WebHarvester is a black box): research/topics.yaml,
     research/inbox/free/, and what the research worker's sync writes, data/research/harvester_status.json (the

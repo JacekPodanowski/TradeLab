@@ -547,4 +547,4 @@ def test_a_dropped_socket_mid_step_is_a_reconnect_not_a_loop_error(tmp_path):
     assert rt.broker is sim and rt._lost_at is None and rows(rt, "event")[-1]["code"] != "LOOP_ERROR"
     evs = [{**r["data"], "time": r["time"]} for r in rt.store.rows(0, 10_000) if r["kind"] == "event"]
     h = health(evs, [], [], [], [], start=datetime.now(UTC) - timedelta(hours=1), end=datetime.now(UTC) + timedelta(minutes=1))
-    assert h["reconnects"] == 1 and not h["errors"]          # the BRIEF: a reconnect, no error to wake the Manager for
+    assert h["reconnects"] == 1 and not h["errors"]          # the BRIEF: a reconnect, no error to wake the Executor for

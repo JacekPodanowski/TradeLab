@@ -52,7 +52,7 @@ All endpoints are served by the dashboard app under `/api`, are read-only unless
 | `GET /api/agent` | `{note: {date, markdown}, reviews: [{time, kind, outcome}], experiments: [{status, id, text}], evolution: [{date, event, detail}]}` |
 | `GET /api/health` | `{uptime_pct, gaps: [...], reconnects, orders_ok, orders_rejected, last_publish, errors: [{code, count, last, example}]}` |
 | `GET /api/review` | `[{id, title, reason, recommended, decision}]` |
-| `POST /api/review/{id}` *(action)* | body `{decision: "keep"\|"pin"\|"prune"}` → `{queued: true, message}`. Writes the decision to `control/portfolio.yaml` and commits it (the same path the Manager uses) |
+| `POST /api/review/{id}` *(action)* | body `{decision: "keep"\|"pin"\|"prune"}` → `{queued: true, message}`. Writes the decision to `control/portfolio.yaml` and commits it (the same path the Executor uses) |
 
 **Trader and Research endpoints** (live Lab state, also in fixture mode):
 

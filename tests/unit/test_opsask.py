@@ -107,7 +107,7 @@ def test_an_answer_to_an_older_content_is_not_taken(world):
 
 
 def test_the_request_text_round_trips(tmp_path):
-    spec = opsask.spec_of("research_sleep", ["for=2h", "reason=disk: almost full"], note="from the Manager")
+    spec = opsask.spec_of("research_sleep", ["for=2h", "reason=disk: almost full"], note="from the Executor")
     assert ops.parse(opsask.text_of(spec)) == spec
     with pytest.raises(opsask.AskError):
         opsask.spec_of("logs", ["research"])

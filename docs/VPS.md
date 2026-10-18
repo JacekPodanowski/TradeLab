@@ -261,7 +261,7 @@ helper](CORES.md#the-pc-helper) for the scheduling):
   has the lowest CPU weight (`cpu_shares: 2`) and is the first the VM's kernel kills when memory runs out
   (`oom_score_adj: 800`; a killed worker's task goes back to the VPS). That ranks it only inside Docker's VM; against
   Windows programs the levels above do the work.
-- **Docker's memory on Windows** (`vmmem` / `VmmemWSL` in Task Manager): the WSL 2 VM keeps memory its programs
+- **Docker's memory on Windows** (`vmmem` / `VmmemWSL` in Task Executor): the WSL 2 VM keeps memory its programs
   once used, so after a night `away` it can hold gigabytes the helper already freed, and the back-off then sees too
   little free RAM. Cap it and let the VM give memory back, in `C:\Users\<you>\.wslconfig`:
 
@@ -406,7 +406,7 @@ newest error group from results/ERRORS.md (read, never collected twice). Every v
 is written; no account number or money. The same facts close the file as one JSON block for the doctor.
 
 **`tradelab doctor [--since 8h]`** fetches `main` and reads `results/` on `origin/main` (`git show`: a branch or an old
-checkout still sees the newest files; `--no-fetch`, or `--local` for the working tree) and prints MANAGER.md Task 1's
+checkout still sees the newest files; `--no-fetch`, or `--local` for the working tree) and prints EXECUTOR.md Task 1's
 list as PASS / FAIL lines: the newest `lab:` commit under 1 h; LAB.md, BRIEF.md (5 h) and HEALTH.md (25 h) on time and
 every Lab worker on main's code with no git error (the PC's dashboard doesn't count); no Trader GAP or RESTART over 30
 min in trading hours, no new Trader error and `stale: none` (HEALTH.md, since `--since`, default 24 h); VPS.md under 40

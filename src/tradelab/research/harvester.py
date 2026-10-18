@@ -6,7 +6,7 @@ queue/<id>.md (a topic), results/<id>.md (their answer), state.json (the runner'
 Two halves:
 
 - run_forever(work)    the `harvester` service. It sees only the WebHarvester repo, never TradeLab, .env or
-                        data/. One agent at a time: the first topic in queue/ (the Manager's order in
+                        data/. One agent at a time: the first topic in queue/ (the Executor's order in
                         topics.yaml, a retried one behind the rest) -> `opencode run` with a free
                         model (Big Pickle only, owner 2026-10-07), told to read researcher.md and write
                         results/<id>.md, for at most TOPIC_LIMIT_S. No result: the runner exits, so Docker
@@ -14,7 +14,7 @@ Two halves:
                         topics failing in a row = the free limit: it waits COOLDOWN, then goes on. While the
                         file `paused` exists (research asleep, owner 2026-10-06) it starts no agent and stops a
                         running one; that topic stays first in the queue, nothing counted. Stdlib only.
-- sync(root, work)     the Lab's half (the research worker, every tick): the Manager's research/topics.yaml ->
+- sync(root, work)     the Lab's half (the research worker, every tick): the Executor's research/topics.yaml ->
                         queue/<id>.md for each topic not yet run; results/<id>.md -> research/inbox/free/<id>.md,
                         then deleted from WebHarvester; brief/ (the only TradeLab files the agents see, three of
                         them since T-67: how.md the format, vocabulary and examples; known.md what to skip, with
@@ -23,7 +23,7 @@ Two halves:
                         (research/intake.py, T-64: the Lab tests them itself; a `## TradeLab import` section under
                         the result); results/HARVESTER.md (the state, the latest imports); the `paused` flag while
                         research is asleep; the daily news topic (`news-<day>`, research/news/, for the
-                        Researcher). The Manager reviews the inbox as before, an imported draft once it
+                        Researcher). The Executor reviews the inbox as before, an imported draft once it
                         survives. For the panel's WebHarvester page it also writes data/research/harvester_status.json
                         (the runner's state, TradeLab's side) and keeps each result's items and sources in
                         data/research/harvester.json, so they stay after the inbox is reviewed.
@@ -51,7 +51,7 @@ MAX_TRIES = 2                    # failed hours before a topic counts as failed 
 LIMIT_AFTER = 2                  # topics failing in a row = the limit
 IDLE_S = 60                      # an empty queue is looked at again after this
 MIN_RESULT_BYTES = 200
-DEFAULT_SEARCHES = 10            # a topic without `searches:` is a medium one (small 1-3 the Manager does itself)
+DEFAULT_SEARCHES = 10            # a topic without `searches:` is a medium one (small 1-3 the Executor does itself)
 MAX_SEARCHES = 50
 MODEL = "opencode/big-pickle"    # the one model the agents use (owner, 2026-10-07: "use Big Pickle only")
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{1,79}$")
@@ -343,7 +343,7 @@ def load_topics(root: Path) -> list[dict]:
 
 
 def searches(t: dict) -> int:
-    """The topic's search budget: the Manager's estimate (`searches:`), DEFAULT_SEARCHES without one, 1..MAX."""
+    """The topic's search budget: the Executor's estimate (`searches:`), DEFAULT_SEARCHES without one, 1..MAX."""
     try:
         n = int(t.get("searches") or DEFAULT_SEARCHES)
     except (TypeError, ValueError):
@@ -355,7 +355,7 @@ ORDER = re.compile(r"^<!-- order: (\d+) -->")
 
 
 def _order(p: Path) -> int:
-    """The topic's place in the Manager's list (written by sync); a file without one goes after the rest."""
+    """The topic's place in the Executor's list (written by sync); a file without one goes after the rest."""
     try:
         m = ORDER.match(p.read_text(encoding="utf-8"))
     except OSError:
@@ -575,14 +575,14 @@ def check_drafts(text: str, root: Path) -> str:
         return ""
     return "\n".join([DRAFT_HEAD, "", "Python ran `tradelab validate` on each draft block (a formation as the "
                       "Formationer compiles it). Valid = it compiles, not that it codes the item's claim: the "
-                      "Manager checks that (MANAGER.md task 4).", "", *lines]) + "\n"
+                      "Executor checks that (EXECUTOR.md task 4).", "", *lines]) + "\n"
 
 
 # ---------------- the idle topic (owner, 2026-10-07) ----------------
 # With nothing waiting in the queue and no agent running, the Lab queues the one idle topic as `explore-<time>`,
 # at most every EXPLORE_EVERY, so the agents never idle; the agent chooses the direction and the sources itself.
 # Its result is reviewed like any (research/inbox/free/). At most EXPLORE_INBOX_MAX idle reports may wait there
-# (owner, 2026-10-10; 12 since 2026-10-12): then the idle topic stops until the Manager has cleared them.
+# (owner, 2026-10-10; 12 since 2026-10-12): then the idle topic stops until the Executor has cleared them.
 EXPLORE_EVERY = timedelta(minutes=10)
 EXPLORE_SEARCHES = 15
 EXPLORE_INBOX_MAX = 12
@@ -829,7 +829,7 @@ def report(topics: list[dict], ledger: dict, st: dict, imports: list[str] | None
     return "\n".join([
         "# HARVESTER: the free research agents", "",
         "The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). "
-        "Results land in research/inbox/free/ for the Manager to review.", "",
+        "Results land in research/inbox/free/ for the Executor to review.", "",
         f"**Agent:** {agent}", "",
         *([f"**One-time converter:** {len(converting)} older report(s) waiting to become draft files "
            f"(research/convert.py): {', '.join(converting)}", ""] if converting else []),
@@ -837,7 +837,7 @@ def report(topics: list[dict], ledger: dict, st: dict, imports: list[str] | None
         "| topic | state |", "|---|---|", *(rows or ["| - | no topics in research/topics.yaml |"]), "",
         *(["## Imports", "",
            "The agents' drafts the Lab took into the library (research/intake.py, research/intake.jsonl): testing = in "
-           "the backfill or the Formationer; the Manager reviews one only once it survives.", "",
+           "the backfill or the Formationer; the Executor reviews one only once it survives.", "",
            "| date | file | from | state |", "|---|---|---|---|", *imports, ""] if imports else [])])
 
 

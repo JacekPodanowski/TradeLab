@@ -1,6 +1,6 @@
 # Reports: compact, grouped, easy to diagnose
 
-Reports are produced automatically by the **analyzer** layer from the cleaned journal. The bot commits them to `results/` in the repo: `BRIEF.md` **every 4 hours**, and everything else every night. They are written for **two readers**: the Manager (few tokens, no hunting) and you (the same data as charts on the web panel at `localhost:7777`).
+Reports are produced automatically by the **analyzer** layer from the cleaned journal. The bot commits them to `results/` in the repo: `BRIEF.md` **every 4 hours**, and everything else every night. They are written for **two readers**: the Executor (few tokens, no hunting) and you (the same data as charts on the web panel at `localhost:7777`).
 
 Rules every report follows:
 
@@ -41,7 +41,7 @@ results/
 ├── EVOLUTIONS.md         every finished climb chain: a row per round (change, train before → after, MFE hints, kept), the check, the pick (T-69)
 ├── evolutions/           each chain's evolutions as <family>_v<N>_e<k>.tsf.yaml, for reading only (never loaded)
 ├── LAB.md                lab-sync: the code each Lab worker runs, git switches, CPU (GITHUB.md §5)
-├── SINCE.md              lab-sync, every few minutes (research/since.py): per agent (Manager, Inventor) what changed since its last
+├── SINCE.md              lab-sync, every few minutes (research/since.py): per agent (Executor, Inventor) what changed since its last
 │                         `manager:` / `inventor:` commit (PLAN.md → Last runs as the fallback), the decisions left for it, one card
 │                         per inbox file; ≤ 80 lines, each names the report to open; a source not built yet says so (T-70); the Inventor's
 │                         decisions flag a version whose backfill equals its parent's to the cent (the change didn't bite)
@@ -77,9 +77,9 @@ results/
     └── 2026-W40/         weekly frozen copy
 ```
 
-## BRIEF.md (every 4 hours, for the Manager)
+## BRIEF.md (every 4 hours, for the Executor)
 
-The quick-review input. It is written at 03:45, 07:45 … 23:45 UTC, before the gate decides whether to wake the Manager, and replaced each time; the previous one moves to `history/brief/`. It has fixed line prefixes and no legend (the legend is the Codes section below, which the Manager knows). Tracks are written `variant SYMBOL@TF`.
+The quick-review input. It is written at 03:45, 07:45 … 23:45 UTC, before the gate decides whether to wake the Executor, and replaced each time; the previous one moves to `history/brief/`. It has fixed line prefixes and no legend (the legend is the Codes section below, which the Executor knows). Tracks are written `variant SYMBOL@TF`.
 
 ```markdown
 # BRIEF 2026-09-28T16:00Z | window 12:00→16:00 | DEMO
@@ -176,7 +176,7 @@ pay `slippage`, a market order `market_slippage` x `slippage`, a limit entry and
 - **Proposals, never the switch:** with ≥ 30 fills of one symbol and type and an interval that excludes the model, the
   suggested config/costs.yaml value (a market order's slippage divided by its `market_slippage` share; the spread's
   good-hours figure x the median ratio). Fewer fills: `descriptive (n < 30)`. A limit or target filled better than
-  the model's 0 is never credited. **Changing config/costs.yaml is the Manager's reviewed step** (it moves every
+  the model's 0 is never credited. **Changing config/costs.yaml is the Executor's reviewed step** (it moves every
   backtest: the reason in its comment).
 - SUMMARY.md → COSTS stays the 30-day per-symbol view that feeds W-SLIP and W-COST.
 
@@ -195,7 +195,7 @@ in the sealed holdout, which only this execution check reads: never a trial, nev
   share with the same exit reason, and the worst 5 pairs. results/data/twin.csv lists every pair, missed and extra.
 - **Verdict:** under 100 pairs `n < 100: descriptive` (CLAUDE.md, Never). From 100, `WORSE than its backtest` when
   the mean R gap is below minus the version's 3Y interval half-width (over all its tracks): a cost the backtest
-  misses, a For you line for the Manager; else `within`.
+  misses, a For you line for the Executor; else `within`.
 
 ## EXECUTION.md (when an execution job closes: the Execution Lab, T-159)
 

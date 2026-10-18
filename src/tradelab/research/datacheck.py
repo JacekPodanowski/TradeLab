@@ -1,7 +1,7 @@
 """A weekly check of the Lab's M1 bars for bad bars (tools audit A-13) → results/DATA.md.
 
 Report only: nothing is changed or dropped. A bad tick can make a fake signal or a fake stop-out in every backtest
-that reads it, so the Manager reads the suspects and decides (a month can be fetched again). Per symbol and month:
+that reads it, so the Executor reads the suspects and decides (a month can be fetched again). Per symbol and month:
 - **broken** bars: high below low, open or close outside [low, high], a price ≤ 0;
 - **spikes**: a bar whose range is over SPIKE_X times the month's median M1 range; a *wick* spike (body under a
   fifth of the range) is the typical bad tick, a big body is usually real news;

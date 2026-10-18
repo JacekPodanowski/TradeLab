@@ -15,7 +15,7 @@ from datetime import datetime, timedelta
 
 from .clean import iso, ts
 
-GAP_E_MIN_S = 30 * 60           # a gap this long wakes the Manager (docs/REPORTS.md NEEDS_ACTION)
+GAP_E_MIN_S = 30 * 60           # a gap this long wakes the Executor (docs/REPORTS.md NEEDS_ACTION)
 RESTART_MIN_S = 120             # a stop shorter than this between two rows isn't a gap
 ERROR_EVENTS = {"LOOP_ERROR", "TRACK_ERROR", "RECONCILE_ERROR", "STOPS_MISSING_CLOSED", "BUNDLE_REFUSED",
                 "BROKER_ERROR", "BROKER_LOST", "BROKER_NOT_CONFIGURED", "LAB_HISTORY_GAP"}

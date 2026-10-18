@@ -1,7 +1,7 @@
 """The `analyzer` service: runs on the schedule in control/bot.yaml (UTC).
 
 - BRIEF every `brief_every_hours` at :`brief_minute` (03:45, 07:45 ... 23:45: 15 min after each journal pull,
-  15 min before each Manager review)
+  15 min before each Executor review)
 - everything at `analyze_at` (22:15)
 - a run the PC slept through happens once on wake: at start, and whenever the loop notices it missed one
 - while research is asleep (the panel's Sleep, meditation; research/schedule.asleep) a due run waits, and runs once

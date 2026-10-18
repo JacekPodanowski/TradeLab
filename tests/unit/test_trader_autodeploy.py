@@ -1,4 +1,4 @@
-"""The Trader updates itself an hour after each Manager run, only when idle (scripts/trader_autodeploy.py)."""
+"""The Trader updates itself an hour after each Executor run, only when idle (scripts/trader_autodeploy.py)."""
 import importlib.util
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -12,10 +12,10 @@ UTC = timezone.utc
 
 def test_it_acts_only_an_hour_after_the_routine_runs():
     days = [datetime(2026, 10, 6, h, 7, tzinfo=UTC) for h in range(24)]
-    assert [d.hour for d in days if D.due(d)] == [0, 1, 3, 9, 17, 18]
+    assert [d.hour for d in days if D.due(d)] == [0, 3, 8, 13, 18]
     warsaw = timezone(timedelta(hours=2))                            # the PC's local time, summer
     assert D.due(datetime(2026, 10, 6, 20, 7, tzinfo=warsaw))        # 18:07 UTC
-    assert not D.due(datetime(2026, 10, 6, 15, 7, tzinfo=warsaw))    # 13:07 UTC
+    assert not D.due(datetime(2026, 10, 6, 16, 7, tzinfo=warsaw))    # 14:07 UTC
 
 
 def test_it_restarts_only_on_new_code_and_an_idle_trader():

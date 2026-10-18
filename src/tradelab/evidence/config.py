@@ -1,7 +1,7 @@
 """control/evidence.yaml: the gates, their steps and every number (docs/EVIDENCE.md §3).
 
 A parameter is a plain value, or `{value, min, max, auto, step}`:
-    value   what the gate uses; the Manager may set it inside [min, max]
+    value   what the gate uses; the Executor may set it inside [min, max]
     min/max the owner's bounds: a value (or a tuned value) outside them is refused with a reason
     auto    the calibrator (calibrate.py) may move it, one `step` at a time, inside the bounds
 A step without `conf` takes its tier's default (`defaults.<tier>.conf`). The commit tier never tunes itself: an

@@ -1,7 +1,7 @@
 {% macro sgn(x, d=2) %}{% if x is none %}<span class="muted">—</span>{% else %}<span class="num {{ 'gain' if x > 0 else 'loss' if x < 0 else '' }}">{{ x | signed(d) }}</span>{% endif %}{% endmacro %}
 {% macro ci(c) %}{% if c and c[0] is not none %}<span class="num ci {{ 'gain' if c[0] > 0 else 'loss' if c[1] < 0 else '' }}">[{{ c[0] | signed(2) }}, {{ c[1] | signed(2) }}]</span>{% else %}<span class="muted">—</span>{% endif %}{% endmacro %}
 <section data-view="formations">
-  <div class="page-h"><div><h1>Formations</h1><p>Patterns under test, best first. Excess = the claim's trade against the same trade on random bars at the same hour and volatility; after costs = the claim traded through the backtester. Next = what the Manager does with it (MANAGER.md task 1, step 6). Click a row for its claim and numbers.</p></div>
+  <div class="page-h"><div><h1>Formations</h1><p>Patterns under test, best first. Excess = the claim's trade against the same trade on random bars at the same hour and volatility; after costs = the claim traded through the backtester. Next = what the Executor does with it (EXECUTOR.md task 1, step 6). Click a row for its claim and numbers.</p></div>
     <div class="fcounts">{% for st, n in counts %}<span class="fst {{ st }}">{{ st | replace('_', ' ') }} {{ n }}</span>{% endfor %}</div></div>
   <div class="card srows">
     <div class="frow-grid srow-head">

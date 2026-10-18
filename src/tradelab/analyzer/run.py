@@ -177,9 +177,9 @@ def run(root: Path, engine, kind: str = "nightly", now: datetime | None = None, 
     dd = reports.drawdown_pct(j.equity)
     why = needs_action(m, new_flags, open_items, state, [t for t in trades if a < t["t_out"] <= now], kill_dd, dd, job)
     why += evolution.why_lines(m.evolution, a, now)          # NOTE T-06: new / promote / retire / cap
-    job["forms"], forms_why = formations_brief(root, a, now)    # NOTE T-08: the FORMS line, a confirmed formation wakes the Manager
+    job["forms"], forms_why = formations_brief(root, a, now)    # NOTE T-08: the FORMS line, a confirmed formation wakes the Executor
     why += forms_why
-    m.evidence = evidence_report.load(root, data)              # NOTE T-19: the EVIDENCE line, a calibrator move wakes the Manager
+    m.evidence = evidence_report.load(root, data)              # NOTE T-19: the EVIDENCE line, a calibrator move wakes the Executor
     job["evidence"] = evidence_report.brief_line(m.evidence)
     why += evidence_report.why_lines(m.evidence, a, now)
     inv_s, inv_f = bt["invert"], invert.formation_candidates(root, data)   # NOTE T-22
@@ -187,7 +187,7 @@ def run(root: Path, engine, kind: str = "nightly", now: datetime | None = None, 
     job["invert"] = invert.brief_line(inv_s, inv_f) if inv_s or inv_f else None
     inv_ids = sorted([c["variant"] for c in inv_s] + [f"formation:{f['formation']}" for f in inv_f])
     why += [f"invert candidate {x} → BRIEF INVERT line (I-012)" for x in inv_ids
-            if x not in set(state.get("invert") or [])]         # a new candidate wakes the Manager once
+            if x not in set(state.get("invert") or [])]         # a new candidate wakes the Executor once
 
     _archive_brief(results, now)
     _write(results / "BRIEF.md", reports.brief(m, (a, now), why, new_flags, j.equity, kill_dd, job))

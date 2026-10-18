@@ -2,8 +2,8 @@
 
 The Lab pulls `main` within minutes and its workers restart on new code by themselves, but the Trader runs from a
 built image: before this, a Trader fix waited for someone to rebuild it by hand (T-53 waited a day). **It runs on the
-VPS** (owner, 2026-10-11: the Trader lives there), from cron every hour at :07 (the script itself picks the hours): it acts only at 00:07, 01:07, 03:07, 09:07, 17:07 and 18:07 UTC, an hour after the routine runs (the Inventor 00:00 and 17:00,
-the Developer 02:00, the Keeper 08:00 and 16:00, the Manager 23:00 UTC), so the Trader restarts at most 6 times a day and only after a routine pushed.
+VPS** (owner, 2026-10-11: the Trader lives there), from cron every hour at :07 (the script itself picks the hours): it acts only at 00:07, 03:07, 08:07, 13:07 and 18:07 UTC, an hour after the routine runs (the Inventor 23:00,
+the Developer 02:00, the Keeper 22:00 and 10:00, the Executor 01:00, 07:00, 12:00 and 17:00 UTC), so the Trader restarts at most 5 times a day and only after a routine pushed.
 
     .venv\\Scripts\\python scripts/trader_autodeploy.py            the scheduled run (does nothing outside its hours)
     .venv\\Scripts\\python scripts/trader_autodeploy.py --now      check and deploy now, whatever the hour
@@ -33,7 +33,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-HOURS_UTC = (0, 1, 3, 9, 17, 18)                # an hour after each routine run (the Inventor 00:00, 17:00; the Developer 02:00; the Keeper 08:00, 16:00; the Manager 23:00)
+HOURS_UTC = (0, 3, 8, 13, 18)                  # an hour after the routine runs (CEST, owner 2026-10-18: the Keeper 22:00 and the Inventor 23:00; the Executor 01:00 and the Developer 02:00; the Executor 07:00; the Keeper 10:00 and the Executor 12:00; the Executor 17:00)
 CODE_PATHS = ("src", "config", "Dockerfile", "pyproject.toml")   # config/: the image copies it
                                                                                   # (broker symbol maps, costs)
 IMAGE = "tradelab-trader:latest"
@@ -72,7 +72,7 @@ def up_command(mode: str = "") -> list[str]:
 
 
 def due(now: datetime, hours=HOURS_UTC) -> bool:
-    """The scheduled slot: the task fires at :07 every hour; act only in the hours after the Manager's runs."""
+    """The scheduled slot: the task fires at :07 every hour; act only in the hours after the routine runs."""
     return now.astimezone(timezone.utc).hour in hours
 
 

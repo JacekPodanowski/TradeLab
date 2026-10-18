@@ -11,7 +11,7 @@ compendium.md; the compendium is now the Researcher's report, "The Nature of Mon
 
 Every time a better version replaced the older one (CLAUDE.md task F: better on 3Y, 5Y and 10Y, its placebo and
 3× slippage tests passed), one entry: what changed, the numbers before and after (the analyzer's), and **why it
-worked**: the mechanism, so the next improvement builds on it (owner, 2026-10-07). Newest first. The Manager writes
+worked**: the mechanism, so the next improvement builds on it (owner, 2026-10-07). Newest first. The Executor writes
 the entry when it switches versions; the Inventor reads this section before it evolves any strategy.
 
 #### supertrend_ema200_trend v7 over v4 · 2026-10-12

@@ -1,10 +1,10 @@
 # IDEAS: improving TradeLab
 
-The Manager (TradeLab's AI) writes ideas here for making TradeLab better: automating work it keeps doing by hand, better data for analysis, saving tokens, fixing oddities, new strategies and research. The results of its daily **tools audit** ([research/TOOLS_AUDIT.md](research/TOOLS_AUDIT.md)) land here too, with the audit number (`A-02`).
+The Executor (TradeLab's AI) writes ideas here for making TradeLab better: automating work it keeps doing by hand, better data for analysis, saving tokens, fixing oddities, new strategies and research. The results of its daily **tools audit** ([research/TOOLS_AUDIT.md](research/TOOLS_AUDIT.md)) land here too, with the audit number (`A-02`).
 
-- **Small** (≤ ~1 h, easy to revert, not foundation code): the Manager does it right away, **commits only after the full test suite passes**, and logs it in **History** as `DONE`.
-- **Big** (everything else: new features, foundation layers, trading behaviour or risk, dependencies, schema, running cost): the Manager adds it under **Open** as `PROPOSED` and waits.
-- **Your decision:** change `PROPOSED` to `APPROVED` or `REJECTED` (optionally with a note), or tell the Manager ("approve I-007"). Approved items get built, and then move to History.
+- **Small** (≤ ~1 h, easy to revert, not foundation code): the Executor does it right away, **commits only after the full test suite passes**, and logs it in **History** as `DONE`.
+- **Big** (everything else: new features, foundation layers, trading behaviour or risk, dependencies, schema, running cost): the Executor adds it under **Open** as `PROPOSED` and waits.
+- **Your decision:** change `PROPOSED` to `APPROVED` or `REJECTED` (optionally with a note), or tell the Executor ("approve I-007"). Approved items get built, and then move to History.
 
 ---
 
@@ -14,11 +14,11 @@ The Manager (TradeLab's AI) writes ideas here for making TradeLab better: automa
 
 **Problem:** TODO.md is the team's shared map, and its rules (sections in order, no id twice, History at most 10 lines, slot headings) break a little in almost every run: this run's own History line made it 11 and only `tradelab todo check` (T-172, 2026-10-17) caught it. The check exists and `tradelab doctor` shows it, but no role file asks for it before a commit, so a broken TODO.md waits for the Keeper's next look (up to 12 hours) while every other routine reads it. T-172's History line says the role files' line waits for the owner's approval; nothing asked for that approval until now.
 
-**Proposal:** one line in the end-of-run steps of INVENTOR.md, DEVELOPER.md, MANAGER.md, KEEPER.md and RESEARCHER.md: "run `tradelab todo check` before the commit; fix what it names". No code: the check is built and clean on today's file.
+**Proposal:** one line in the end-of-run steps of INVENTOR.md, DEVELOPER.md, EXECUTOR.md, KEEPER.md and RESEARCHER.md: "run `tradelab todo check` before the commit; fix what it names". No code: the check is built and clean on today's file.
 
 **Benefit:** TODO.md stays readable for every routine at every run; the Keeper's runs stop spending time on others' bookkeeping slips.
 
-**Effort:** S (five lines, one run) · **Risk:** none (read only; a second of each run) · **Touches:** INVENTOR.md, DEVELOPER.md, MANAGER.md, KEEPER.md, RESEARCHER.md
+**Effort:** S (five lines, one run) · **Risk:** none (read only; a second of each run) · **Touches:** INVENTOR.md, DEVELOPER.md, EXECUTOR.md, KEEPER.md, RESEARCHER.md
 
 **Po ludzku (PL):** **Co jest nie tak:** wspólna lista zadań (TODO.md) co chwilę łamie swoje własne zasady, bo agenci zapominają o porządku; narzędzie, które to sprawdza, już jest, ale żaden agent nie musi go uruchamiać. **Co proponuję:** jedna linijka w instrukcji każdego z pięciu agentów: przed zapisem zmian uruchom sprawdzenie listy i popraw to, co wskaże. **Co grozi, jeśli nic nie zrobimy:** bałagan w liście trwa do następnej wizyty Keepera i myli pozostałych agentów. **Co może pójść źle przy zmianie:** nic: sprawdzenie tylko czyta plik. **Co zyskujemy:** zawsze czytelna lista zadań dla całego zespołu.
 
@@ -28,11 +28,11 @@ The Manager (TradeLab's AI) writes ideas here for making TradeLab better: automa
 
 **Problem:** since the CI went (2026-10-14) every agent tests only what its change reaches, and red tests land on `main` between runs: on 2026-10-15 the Keeper found one (test_the_library_runs_on_synthetic_bars) and the Inventor spent part of its run fixing two. Nobody owns a red test, so the next agent that touches nearby code trips over it and pays for it.
 
-**Proposal:** the Lab runs the full suite once a night on the newest `main` (the research container, the cores' quietest hour, `pytest -q -n 2`, as `tradelab ops ask pytest path=tests` does), writes `results/TESTS.md` (the commit, passed / failed, each red test with the last commit touching its file and that commit's author), and `tradelab doctor` fails on a red one. **The team change:** the Keeper's run reads it first; a red test becomes the Keeper's own small fix when it is a data file (`test_schema[...]`) or a one-line expectation, else a task in an Opus slot for the agent whose commit broke it (KEEPER.md, MANAGER.md, docs/AI_TEAM.md: one line each).
+**Proposal:** the Lab runs the full suite once a night on the newest `main` (the research container, the cores' quietest hour, `pytest -q -n 2`, as `tradelab ops ask pytest path=tests` does), writes `results/TESTS.md` (the commit, passed / failed, each red test with the last commit touching its file and that commit's author), and `tradelab doctor` fails on a red one. **The team change:** the Keeper's run reads it first; a red test becomes the Keeper's own small fix when it is a data file (`test_schema[...]`) or a one-line expectation, else a task in an Opus slot for the agent whose commit broke it (KEEPER.md, EXECUTOR.md, docs/AI_TEAM.md: one line each).
 
 **Benefit:** `main` is green every morning; the Inventor's and the Developer's runs go to inventing and building, not to others' red tests.
 
-**Effort:** S (one Lab schedule entry, one report, one doctor check, three doc lines) · **Risk:** low (read only; a few CPU-minutes a night) · **Touches:** research/ (a nightly task), doctor.py, KEEPER.md, MANAGER.md, docs/AI_TEAM.md
+**Effort:** S (one Lab schedule entry, one report, one doctor check, three doc lines) · **Risk:** low (read only; a few CPU-minutes a night) · **Touches:** research/ (a nightly task), doctor.py, KEEPER.md, EXECUTOR.md, docs/AI_TEAM.md
 
 **Po ludzku (PL):** **Co jest nie tak:** od kiedy nie ma CI, zepsute testy trafiają na `main` i naprawia je ten agent, który akurat na nie wpadnie, kosztem swojej pracy. **Co proponuję:** VPS co noc uruchamia wszystkie testy na najnowszym kodzie i zapisuje wynik w jednym pliku; Keeper rano go czyta i albo sam naprawia drobny błąd, albo daje zadanie agentowi, którego zmiana go zepsuła. **Co grozi, jeśli nic nie zrobimy:** Inventor i Developer dalej tracą czas na cudze błędy, a błąd może tygodniami psuć wyniki. **Co może pójść źle przy zmianie:** nic groźnego: VPS tylko czyta kod, kilka minut procesora w nocy. **Co zyskujemy:** zawsze zielony `main` i jasne, kto co naprawia.
 
@@ -114,9 +114,9 @@ Not proposals yet: moved from TODO.md on 2026-09-30. When one becomes worth buil
 2026-10-09 · I-020 · BIG · APPROVED → DONE (T-82, 2026-10-11: the climb's noise test, decide.climb_noise) · the search run on 100 shuffled price paths (A-27 part 3), after the climb (T-69) and a cost estimate; the 0.02 threshold stays the owner's. **The estimate** (measured 2026-10-11): a climb backtest on train ≈ 9 CPU-s on the VPS, the shuffled path adds 0-2 s; a null chain that finds nothing ≈ 10-50 backtests, so 100 paths ≈ 10 CPU-h ≈ 3 h on the VPS's 4 cores (≈ 10 h if the nulls climb as long as a real chain), and a failing test stops after a few paths; the task's 0.5 h a chain was ~10 times too high, so the full design runs: 100 paths, train only, every family, run before a pick is written
 2026-10-09 · I-021 · BIG · APPROVED → PLAN.md direction 8 (T-81) · formation discovery: unnamed recurring shapes as candidates in formations/discovered/, every candidate counted in the multiple-testing total
 2026-10-09 · the evolver's search rule · DECIDED (owner, brainstorm: "replace its search") · the step-by-step climb (TODO T-69) replaces the +0.10R finding bar, LORD++ and CPCV search: a step counts when it beats the current best on the 7 training years (total and R a trade higher, ≥ 1 standard error, most years) and an evolution is kept only if it also holds on the last 3 years before the holdout; the gates before trading are unchanged
-2026-10-09 · I-018 · MEDIUM · APPROVED → TODO T-72 · a formation with a good verdict becomes a strategy by MANAGER.md task 4's recipe, written and backfilled by the Lab
-2026-10-09 · I-017 · MEDIUM · APPROVED → TODO T-71 · the Lab switches to a better version by the rule and drafts the compendium entry's numbers; the Manager writes why it worked
-2026-10-09 · I-016 · MEDIUM · APPROVED → TODO T-70 · results/SINCE.md: what changed since the Manager's and the Inventor's last run, the decisions left, one card per inbox file
+2026-10-09 · I-018 · MEDIUM · APPROVED → TODO T-72 · a formation with a good verdict becomes a strategy by EXECUTOR.md task 4's recipe, written and backfilled by the Lab
+2026-10-09 · I-017 · MEDIUM · APPROVED → TODO T-71 · the Lab switches to a better version by the rule and drafts the compendium entry's numbers; the Executor writes why it worked
+2026-10-09 · I-016 · MEDIUM · APPROVED → TODO T-70 · results/SINCE.md: what changed since the Executor's and the Inventor's last run, the decisions left, one card per inbox file
 2026-10-02 · loss limit in backtests · DECIDED (owner: "backtester should not have loss limit") · never: backtests take every trade to measure the raw edge; loss limits stay the Trader's live safety (STRATEGY_FORMAT.md §3.10, RESEARCH.md, tools audit A-24)
 2026-10-02 · I-015 · BIG · APPROVED → DONE · (owner: "I approve any improvements to formation testing") a cost-aware bracket: an edge whose 1-ATR trade doesn't confirm is traded once more with a stop of 5 × its round-trip costs (1.5–4 ATR), fixed in advance, the better verdict counts; older verdicts get only this backtest, no new event study
 2026-10-02 · evolver minimum effect · DECIDED (owner: "+0.1 is good enough") · decide.evolver_finding's min_effect_r 0.15 → 0.10R; the rules' version EVIDENCE_V 2, so every family is searched again (cached backtests reused)

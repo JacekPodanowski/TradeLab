@@ -32,7 +32,7 @@ RAPORT's title. A commit window may cover a different number of days than a span
 
 Use the window flag everywhere, always quoted as one argument: `--since="<n> <unit> ago"` for a span (e.g. `--since="3 days ago"`), `-n <N>` for a commit count, `--since="<start date>"` for the RAPORT window. An unquoted span is split into words by the shell and git rejects it.
 
-- **What each agent did:** [RAPORT.md](RAPORT.md), the entries dated inside the window, one section per agent (Inventor, Developer, Keeper, Researcher, Manager, Sessions). This is the agents' own account of their runs: take it as written. Don't search the git log, PLAN.md or the reports to rebuild what an agent did; RAPORT.md already holds it. Open a report only to check one number the brief quotes.
+- **What each agent did:** [RAPORT.md](RAPORT.md), the entries dated inside the window, one section per agent (Inventor, Developer, Keeper, Researcher, Executor, Sessions). This is the agents' own account of their runs: take it as written. Don't search the git log, PLAN.md or the reports to rebuild what an agent did; RAPORT.md already holds it. Open a report only to check one number the brief quotes.
 - **Commits (only when git was read):** `git log origin/main <window> --no-merges --format="%h|%ad|%s" --date=short`. Group by the subject's prefix: `lab:` (the Lab publishing results), `inventor:`, `developer:`, `manager:`, `keeper:`, `researcher:`, `ops:`; no prefix = a session of the owner or a cloud session. **Count the `lab:` commits, don't list them.** They are often most of the count (on 2026-10-13, 285 of 430 commits in 3 days): say so in the header rather than letting the total look like progress.
 - **Strategy switches (what trades):** `git log origin/main <window> -p --format= -- control/portfolio.yaml | grep -E "^\+.*(enabled: true|pin:|prune:)"`: families switched on, pinned or pruned. Ignore the rest of the diff; most of its lines just move.
 - **New files:** `git log origin/main <window> --diff-filter=A --name-only --format= -- strategies/ formations/ ':(exclude)*/archive/*' | sort -u | wc -l`: a count only. Most are harvested drafts and discovery candidates, so never list them; name the ones a History or Last-runs line names.
@@ -42,7 +42,7 @@ Use the window flag everywhere, always quoted as one argument: `--since="<n> <un
 Then read, from the working tree:
 - **TODO.md:** Owner's findings, For you, Current, Later (with **Blocked by:**), and the slots in flight: `grep -nE "^#+ .*· (WORKING|STOPPED)" TODO.md` finds the marked headings (the rules at the top of the file also mention these words, so anchor the grep to headings), then read each one's `Status:` or `Stopped:` line.
 - **IDEAS.md:** the Open section (the `PROPOSED` items waiting for the owner).
-- **PLAN.md:** Goal, Phase 4 target, "Where we stand", Directions (titles), Inventions (titles and their state), For the Inventor / Manager.
+- **PLAN.md:** Goal, Phase 4 target, "Where we stand", Directions (titles), Inventions (titles and their state), For the Inventor / Executor.
 - **knowledge/worked.md:** the count of the Proven entries.
 - **results/SINCE.md:** the Lab's latest changes and the decisions it left.
 
@@ -77,7 +77,7 @@ From RAPORT.md, the window's entries, one block per agent. Each block is a one-l
 - **Inventor:** the overview line, then 3 to 6 bullets: what it invented or built, what came back from the Lab and what that showed, what it decided, what waits. Its numbers come from the reports it cites.
 - **Developer:** the overview line, then 2 to 4 bullets: the task it built, how it was tested, what now works, what's left.
 - **Researcher:** the overview line, then 2 to 4 bullets: the regime in a few words, the laws it added, changed or tested, and their verdicts.
-- **Manager:** 1 to 2 short bullets: its decisions and handoffs.
+- **Executor:** 1 to 2 short bullets: its decisions and handoffs.
 - **Keeper:** one line: how many runs, and "all ok" when every entry is `ok`. Name only the entries that are not `ok`, with what was fixed or asked. Never give an `ok` run its own bullet.
 - **Sessions:** one bullet per entry under Sessions.
 An agent with no entry in the window gets "no run" on one line. Keep each block short when the window is short; a longer window adds the important achievements of its days, never more bullets for the same agent than its limit above.
@@ -100,13 +100,13 @@ Each `· WORKING` slot with its Status line; each `· STOPPED` task with its `St
 This part comes last and is always given in full. It is what blocks the research: the owner's answers unblock the Lab's work. Never shorten it, cut it to fit the screen, or drop a category; write "nothing" on one line for an empty one.
 
 Numbered, so the owner can answer "1 yes":
-- **Every For you item in TODO.md:** title and the decision it asks for, one line each. A demo switch ("Switch X on for the demo?") is the Manager's now (MANAGER.md, the demo account); list it only while it still waits in For you, and say so.
+- **Every For you item in TODO.md:** title and the decision it asks for, one line each. A demo switch ("Switch X on for the demo?") is the Executor's now (EXECUTOR.md, the demo account); list it only while it still waits in For you, and say so.
 - **The owner's findings still open** (TODO.md → Owner's findings), each bullet.
 - **Every IDEAS.md item waiting for APPROVED or REJECTED:** title and the decision asked.
 - **Research waiting on the owner:** any topic or result the Lab cannot continue without an answer.
 
 **The proposal (the last part of the brief, after the numbered list):** for every numbered item, one line on the best way to clear it, and the owner's options. Write it as a proposal, not a question: the best route, why, and what it costs the owner (usually one reply or one click). Give the cheapest route first. Then offer to do it:
-- for each item the agents can do alone (a Manager, Keeper or Developer step, a Sonnet or Haiku task, an edit to TODO.md or IDEAS.md), say which slot would take it and offer to create or start that task;
+- for each item the agents can do alone (an Executor, Keeper or Developer step, a Sonnet or Haiku task, an edit to TODO.md or IDEAS.md), say which slot would take it and offer to create or start that task;
 - for each item only the owner can decide or do (a yes or no on an idea, a key, a step on the PC or the VPS), say exactly what the owner must answer or run, and offer to prepare the rest around it;
 - end with one line that tells the owner how to answer ("say `1 yes, 3 do`" or "all"), and wait for that answer. Do not start any of the work: `/sumup` changes no file (RAPORT.md excepted, on `clear`).
 
@@ -127,7 +127,7 @@ When the window's RAPORT.md entries were part of the brief, ask one question aft
 date. Answer `clear` or `no`." Ask it even when the owner's numbered answer is pending: it is separate.
 
 On `clear` (and only then):
-- For each agent section (Inventor, Developer, Keeper, Researcher, Manager, Sessions) keep its 3 newest entries (the
+- For each agent section (Inventor, Developer, Keeper, Researcher, Executor, Sessions) keep its 3 newest entries (the
   lines starting `- `), remove the rest. Keep every section header and every entry's text exactly as written. A section
   with 3 or fewer entries stays whole.
 - Under `## Audits` at the top of RAPORT.md, replace the line with the last audit date only:

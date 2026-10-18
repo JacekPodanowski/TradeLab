@@ -1,12 +1,14 @@
 # The AI side: limits and permissions (docs/AI_TEAM.md). Owner's answers of 2026-09-29, updated 2026-10-05 and 2026-10-06
-# for the Manager (MANAGER.md), the Inventor (INVENTOR.md, 2026-10-06), the Developer (DEVELOPER.md, 2026-10-09) and the
-# free research agents (docs/FREE_RESEARCH.md).
+# for the Executor (EXECUTOR.md), the Inventor (INVENTOR.md, 2026-10-06), the Developer (DEVELOPER.md, 2026-10-09) and the
+# free research agents (docs/FREE_RESEARCH.md). Owner, 2026-10-18: the Manager became the Executor (Sonnet, 4 runs a day:
+# it builds the Inventor's day plan and keeps the Manager's duties); the Inventor plans once a night and builds nothing.
 # The owner sets the routine times in Central European time: CEST (UTC+2) until 2026-10-25, CET (UTC+1) after. The Polish
-# clock times stay fixed, so the routine crons (UTC) shift by -1 hour on 2026-10-25 (owner, 2026-10-12). The crons below
-# are the CEST ones; from 2026-10-25 they become: Manager "0 0,12 * * *", Keeper "0 11,23 * * *", Inventor "0 1,13 * * *",
-# Developer "0 3 * * *", Researcher "0 5 * * *". Set them on each routine (RemoteTrigger update) on that date.
-# Polish clock times (owner, 2026-10-12): Manager 01:00 and 13:00, Keeper 00:00 and 12:00, Inventor 02:00 and 14:00,
-# Developer 04:00, Researcher 06:00 (owner, 2026-10-12).
+# clock times stay fixed, so the routine crons (UTC) shift by +1 hour on 2026-10-25. The crons below are the CEST ones;
+# from 2026-10-25 they become: Executor "0 2,8,13,18 * * *", Keeper "0 11,23 * * *", Inventor "0 0 * * *",
+# Developer "0 3 * * *", Researcher "0 5 * * *". Set them on each routine (RemoteTrigger update) on that date, and move
+# HOURS_UTC in scripts/trader_autodeploy.py by +1 too.
+# Polish clock times (owner, 2026-10-18): Inventor 01:00, Executor 03:00, 09:00, 14:00 and 19:00, Keeper 00:00 and 12:00,
+# Developer 04:00, Researcher 06:00.
 # Editable by you. The agent may read it, never loosen it.
 
 plan: pro                          # Claude Pro: cloud sessions and routines share its limits
@@ -15,55 +17,57 @@ credits:
   expires: 2026-11-05              # after that the plan's regular usage applies
 paid_usd_per_month: 0              # no API key, no purchased credits: stay inside the subscription
 
-manager:                           # keeps the app healthy and the research flowing (MANAGER.md; owner, 2026-10-06)
+executor:                          # builds the Inventor's day plan, keeps the app healthy and the research flowing (EXECUTOR.md; owner, 2026-10-18: was the Manager)
   model: sonnet                    # Claude Sonnet (currently Sonnet 5.5)
-  effort: medium                   # medium (owner, 2026-10-09; was high for its first runs)
-  routine: "0 11,23 * * *"         # a claude.ai routine at 11:00 and 23:00 UTC (13:00 and 01:00 Polish time) (owner, 2026-10-12: twice a day)
-  routine_name: "TradeLab Manager" # https://claude.ai/code/routines/trig_01KPfqSEA7LeR4iY9ygXKjsy (effort: set on the routine page)
-  max_runs_per_day: 2              # = the schedule; no extra wakes
+  effort: medium
+  routine: "0 1,7,12,17 * * *"     # a claude.ai routine at 01:00, 07:00, 12:00 and 17:00 UTC (03:00, 09:00, 14:00 and 19:00 Polish time)
+  routine_name: "TradeLab Executor" # https://claude.ai/code/routines/trig_01KPfqSEA7LeR4iY9ygXKjsy (the Manager's routine, renamed)
+  max_runs_per_day: 4              # = the schedule; no extra wakes
   lands_on: main                   # commits and pushes straight to main after its tests pass (owner, 2026-10-05)
-  todo_tasks_when_idle: sonnet_slots   # at most 3 a run (owner, 2026-10-09); Haiku slots: the Keeper; Opus tasks: the Developer or a session
-  hands_to_inventor: [wrong_tool, working_strategy_question, code_to_build]   # all else it decides (owner, 2026-10-09)
+  day_plan: builds                 # PLAN.md -> Day plan: every build line, the next step by the plan's decision rules, within its budget
+  invents: false                   # anything the plan didn't foresee -> PLAN.md -> For the Inventor
+  todo_tasks: one_sonnet_per_run   # exactly one Sonnet slot task at the end of every run (owner, 2026-10-18); Haiku slots: the Keeper
+  hands_to_inventor: [off_plan_answer, wrong_tool, working_strategy_question, code_to_build]   # all else it decides
   own_web_research: small          # one fetch to verify a source; anything bigger is a topic for the free agents
   may_do_without_asking:           # demo account only
+    - build_the_day_plan             # strategies, versions, jobs, formations exactly as the plan says, after tradelab validate
     - start_pause_prune_strategies   # control/portfolio.yaml
-    - archive_failed_work            # tradelab archive, by the rules (MANAGER.md, task 2)
+    - archive_failed_work            # tradelab archive, by the rules (EXECUTOR.md, task 2)
     - research_topics_jobs_schedule  # research/topics.yaml, control/jobs/, control/research.yaml
     - new_strategies_and_formations  # from the research and the formation verdicts, after tradelab validate
     - knowledge                      # knowledge/: worked.md (proven), under_test.md (waiting for tests), failed.md
     - small_improvements             # fixes it can finish and test in its run (CLAUDE.md task G)
 
-keeper:                            # keeps the VPS Lab healthy between the Manager's runs, does the Haiku slots (KEEPER.md; owner, 2026-10-11)
+keeper:                            # keeps the VPS Lab healthy between the Executor's runs, does the Haiku slots (KEEPER.md; owner, 2026-10-11)
   model: haiku                     # Claude Haiku (currently Haiku 5.5)
   routine: "0 10,22 * * *"         # a claude.ai routine at 10:00 and 22:00 UTC (12:00 and 00:00 Polish time) (owner, 2026-10-12)
   routine_name: "TradeLab Keeper"  # https://claude.ai/code/routines/trig_012tefiXMJ2vA3KPw9iXMR5f (created 2026-10-11)
   max_runs_per_day: 2
   lands_on: main
   todo_tasks: haiku_slots          # at most 3 a run; never a task marked "PC only." (needs ssh vps1 or the PC)
-  decides_research: false          # no keep / archive, formations, strategies, knowledge, inbox review: PLAN.md -> For the Manager
+  decides_research: false          # no keep / archive, formations, strategies, knowledge, inbox review: PLAN.md -> For the Executor
   may_do_without_asking:           # demo account only
     - health_checks_and_ops_files    # tradelab ops ask (CLAUDE.md -> Managing the VPS): restart, research_sleep by its rules
     - research_topics                # research/topics.yaml: keep >= 5 waiting
     - small_fixes                    # a small, clear code fix with its test (CLAUDE.md task G, small)
 
-inventor:                          # invents strategies nobody publishes, develops the app (INVENTOR.md; owner, 2026-10-06)
+inventor:                          # plans: reads the day, decides, writes the day plan (INVENTOR.md; owner, 2026-10-06, 2026-10-18)
   model: opus                      # Claude Opus (currently Opus 5.5)
-  effort: medium                   # owner, 2026-10-09 (was high)
-  routine: "0 0,12 * * *"          # a claude.ai routine at 00:00 and 12:00 UTC (02:00 and 14:00 Polish time) (owner, 2026-10-12)
+  effort: medium                   # a short run: read, decide, plan (owner, 2026-10-18)
+  routine: "0 23 * * *"            # a claude.ai routine at 23:00 UTC (01:00 Polish time) (owner, 2026-10-18: once a night)
   routine_name: "TradeLab Inventor" # https://claude.ai/code/routines/trig_014AoyCrVnZvSipuDWx4E4wq (effort: set on the routine page)
-  max_runs_per_day: 2
+  max_runs_per_day: 1
   lands_on: main
-  min_new_strategies_per_run: 4    # new families or versions with one real change (owner, 2026-10-07: speed research up)
-  max_new_strategies_per_run: 10   # each thought through: hypothesis and mechanism, not a repeat, costs, testable (INVENTOR.md);
-                                   # one change per version: splitting changes may go past 10 (owner, 2026-10-07)
+  builds: false                    # no strategy files, jobs, formations or code: the Executor and the Developer build
+  day_plan_bets: [3, 6]            # bets a night, each with exact builds and decision rules written in advance
+  day_test_budget: 15              # new versions, jobs and formations the Executor may send in a day (default; never above 25)
   goal: "Phase 4: 10 proven strategies before the owner decides on live money"   # owner, 2026-10-09 (was 5, aim 10)
   own_web_research: small          # a specific search of its own is fine; bigger: a topic with `for: inventor`
   may_do_without_asking:           # demo account only
-    - new_strategies_and_formations  # its inventions, after tradelab validate
-    - research_jobs                  # control/jobs/
+    - plan_strategies_jobs_formations # the day plan; the Executor builds it
     - knowledge                      # a rule with its test
-    - small_and_medium_improvements  # any code, foundation included, done right away with tests (CLAUDE.md task G)
-    - fix_or_rebuild_what_doesnt_work # any size, e.g. the evolver: nothing to lose; broken things fixed fast
+    - mark_for_developer             # the toughest builds, ranked in PLAN.md -> For the Developer
+    - approve_qualifying_big_ideas   # INVENTOR.md, Approvals
   marks_for_developer: true        # the toughest builds, ranked in PLAN.md -> For the Developer (owner, 2026-10-09)
 
 researcher:                        # writes the compendium, "The Nature of Money" (RESEARCHER.md; owner, 2026-10-12)
@@ -74,17 +78,17 @@ researcher:                        # writes the compendium, "The Nature of Money
   routine_name: "TradeLab Researcher" # https://claude.ai/code/routines/trig_01WUhVojwpGnygrWyNw7HoaC (created 2026-10-12; effort: set on the routine page)
   max_runs_per_day: 1
   lands_on: main
-  decides_research: false          # no keep / archive, strategies, portfolio, rule moves: the Manager's
+  decides_research: false          # no keep / archive, strategies, portfolio, rule moves: the Executor's
   may_do_without_asking:           # demo account only
     - compendium                     # knowledge/compendium.md: the market now, the laws, what works and what doesn't
     - law_tests                      # a law as a rule in under_test.md; its formation, research job or new strategy family
                                      # (enabled: false; at most 3 a run)
     - ideas                          # IDEAS.md PROPOSED (big), PLAN.md -> For the Developer (small, medium)
 
-developer:                         # the Inventor's helping hand: one marked task a run, finished and tested (DEVELOPER.md; owner, 2026-10-09)
+developer:                         # the Inventor's builder for the toughest work: one marked task a run, finished and tested (DEVELOPER.md; owner, 2026-10-09)
   model: opus                      # Claude Opus (currently Opus 5.5)
   effort: medium
-  routine: "0 2 * * *"              # a claude.ai routine at 02:00 UTC (04:00 Polish time): after the Inventor's 02:00 Polish run
+  routine: "0 2 * * *"              # a claude.ai routine at 02:00 UTC (04:00 Polish time): after the Inventor's 01:00 Polish run
   routine_name: "TradeLab Developer" # https://claude.ai/code/routines/trig_01U5gjdLJRBJCeJhULK4f1SZ (effort: set on the routine page);
                                    # switched on by the owner on the nights the plan's usage is free (off otherwise)
   max_runs_per_day: 1
@@ -110,9 +114,9 @@ free_research:                     # the WebHarvester: OpenCode's free models, l
   runs_on: lab                     # the harvester service on the PC; nothing runs while the PC is off
   agents_at_once: 1                # one topic at a time, until the topics run out or the free limit
   cooldown_after_limit_hours: 1    # two failures in a row = the free limit? (owner, 2026-10-07: 1 h, was 2)
-  topics: research/topics.yaml     # written by the Manager (the Inventor adds its questions)
+  topics: research/topics.yaml     # written by the Executor and the Keeper (the Inventor adds its questions)
   sees: research/brief/            # copied to WebHarvester/brief/ with failed.md, costs, vocabulary: nothing else of TradeLab
-  results: research/inbox/free/    # reviewed by the Manager
+  results: research/inbox/free/    # reviewed by the Executor
   any_source: true                 # papers, forums, posts, blogs: any lead we can test on our prices
 
 formationer:                       # a Python tool in the research worker, not an agent; 0 tokens

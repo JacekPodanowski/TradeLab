@@ -1,4 +1,4 @@
-# The evidence system: every "is this real?" decision (docs/EVIDENCE.md). Editable by the Manager inside the
+# The evidence system: every "is this real?" decision (docs/EVIDENCE.md). Editable by the Executor inside the
 # bounds; `min` / `max` are the owner's. A parameter is a value or {value, min, max, auto, step}: `auto: true` lets
 # the calibrator move it one `step` at a time inside the bounds (never in the commit tier). A step without `conf`
 # takes its tier's default. Changes here are commits: visible and reversible.

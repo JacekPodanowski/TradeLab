@@ -1,6 +1,6 @@
 """`tradelab ops ask | show | clean`: the asking side of the ops files (ops.py; docs/VPS.md → Checks from the cloud).
 
-A routine or a session with no ssh and no Docker (the Manager, the Inventor, the Developer, a cloud session) looks
+A routine or a session with no ssh and no Docker (the Executor, the Inventor, the Developer, a cloud session) looks
 after the VPS Lab through git alone:
 
     tradelab ops ask stats --wait                       # CPU / memory per container

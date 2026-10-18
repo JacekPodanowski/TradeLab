@@ -15,7 +15,7 @@ model's figure for the same order type and hour (backtest/fills.py: a stop pays 
 
 **A proposal, never the switch:** where >= MIN_FILLS fills of one symbol and type give an interval that excludes
 the model, COSTS.md writes the suggested config/costs.yaml value. Changing config/costs.yaml stays a reviewed step
-(the Manager's): it moves every backtest. Fewer fills are descriptive only. A fill better than a model of 0 (a
+(the Executor's): it moves every backtest. Fewer fills are descriptive only. A fill better than a model of 0 (a
 limit or target filled in our favour) is never credited: the suggestion stays 0.
 """
 from __future__ import annotations
@@ -216,7 +216,7 @@ def report(rows: list[dict], now: datetime) -> str:
              "Every fill the Trader made: price units, the median and its 90% interval (order statistics); slippage "
              "+ = worse for us. The model's figure is backtest/fills.py's for the same order type and hour. A "
              f"proposal needs ≥ {MIN_FILLS} fills and an interval that excludes the model; **changing "
-             "config/costs.yaml is the Manager's reviewed step** (it moves every backtest; say why in its comment). "
+             "config/costs.yaml is the Executor's reviewed step** (it moves every backtest; say why in its comment). "
              "analyzer/costs.py; docs/REPORTS.md → COSTS.", ""]
     lines += ["## Proposals"] + ([f"- {r['symbol']} {NAMES.get(r['type'], r['type'])}: {r['suggest'][0]} "
                                    f"{r['suggest'][1]:.4g} (measured {_g(r['median'])} on {r['n']}, "

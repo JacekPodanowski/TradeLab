@@ -1,5 +1,5 @@
 """The Formationer's reports: results/formations/<id>.md per formation, INDEX.md over all of them, and the
-BRIEF line. Numbers only, R to 2-3 decimals; the Researcher reviews them, the Manager decides.
+BRIEF line. Numbers only, R to 2-3 decimals; the Researcher reviews them, the Executor decides.
 """
 from __future__ import annotations
 
@@ -145,7 +145,7 @@ def write_index(root: Path, data: Path | None = None) -> Path:
 
 def brief(root: Path, a: datetime, b: datetime) -> tuple[str | None, list[str]]:
     """(the BRIEF's FORMS line, WHY lines): `FORMS   confirmed a, b | needs data 3 | rejected 5 | untested 24`,
-    and one WHY per formation confirmed in the window (a..b], so the gate wakes the Manager. No formations: (None, [])."""
+    and one WHY per formation confirmed in the window (a..b], so the gate wakes the Executor. No formations: (None, [])."""
     by: dict[str, list[str]] = {}
     why = []
     for p in files(root):

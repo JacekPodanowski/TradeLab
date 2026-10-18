@@ -113,7 +113,7 @@ def near(m: Model) -> list[str]:
 
 
 def review(m: Model) -> list[dict]:
-    """Items that need the owner or the Manager: each with a recommendation (keep / pin / prune)."""
+    """Items that need the owner or the Executor: each with a recommendation (keep / pin / prune)."""
     items = []
     retire = {v for v, s in m.variants.items() if s["status"] != "retired" and retire_reason(s)}
     for fam in sorted({m.variants[v]["family"] for v in retire}):
@@ -142,7 +142,7 @@ def review(m: Model) -> list[dict]:
 
 
 def decided(target: dict, portfolio: dict) -> str | None:
-    """What control/portfolio.yaml already says about the item (the owner's or the Manager's decision)."""
+    """What control/portfolio.yaml already says about the item (the owner's or the Executor's decision)."""
     entry = portfolio.get(target["family"]) or {}
     if target.get("version") is None:
         return "prune" if entry.get("enabled") is False else None

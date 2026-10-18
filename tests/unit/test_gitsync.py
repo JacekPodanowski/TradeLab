@@ -90,8 +90,8 @@ def test_local_changes_main_touches_are_committed_when_the_labs_else_refused(rep
     sh(lab, "commit", "-qm", "formation")
     sh(lab, "push", "-q", "origin", "main")
     sh(other, "pull", "-q", "origin", "main")
-    (other / "formations" / "f.yaml").write_text("the Manager's note\n" + "".join(f"line {i}\n" for i in range(1, 10)))
-    sh(other, "commit", "-qam", "Manager: note")
+    (other / "formations" / "f.yaml").write_text("the Executor's note\n" + "".join(f"line {i}\n" for i in range(1, 10)))
+    sh(other, "commit", "-qam", "Executor: note")
     sh(other, "push", "-q", "origin", "main")
     # the Formationer wrote its verdict at the end, not committed yet; an unrelated file is dirty too
     (lab / "formations" / "f.yaml").write_text("".join(f"line {i}\n" for i in range(10)) + "results: [pass]\n")
@@ -101,7 +101,7 @@ def test_local_changes_main_touches_are_committed_when_the_labs_else_refused(rep
     r = pull(lab, s, ["results", "formations"])
     assert r["changed"]
     text = (lab / "formations" / "f.yaml").read_text()
-    assert text.startswith("the Manager's note") and text.endswith("results: [pass]\n")      # both kept
+    assert text.startswith("the Executor's note") and text.endswith("results: [pass]\n")      # both kept
     assert (lab / "notes.txt").read_text() == "the owner's work in progress"                 # untouched, uncommitted
     assert "notes.txt" not in sh(lab, "ls-tree", "-r", "--name-only", "HEAD")
     # a local change outside the Lab's paths that main also changed: refused, nothing touched

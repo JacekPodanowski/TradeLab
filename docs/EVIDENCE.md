@@ -81,7 +81,7 @@ gates:
 
 **Who may change what:**
 - **`min` / `max` are the owner's.** They mark the loosest and strictest a value may ever be.
-- **`value`:** the Manager may set it inside the bounds (a commit, like `control/evolution.yaml`), and the calibrator moves it when `auto: true` (§6).
+- **`value`:** the Executor may set it inside the bounds (a commit, like `control/evolution.yaml`), and the calibrator moves it when `auto: true` (§6).
 - **`auto: false`:** freezes a value.
 
 ## 4. Methods: the toolbox
@@ -146,7 +146,7 @@ It is the trial count for `bh`, `online_fdr` and `dsr`, and the calibrator's inp
   - Above 50%, the screen loosens: it is probably dropping good candidates.
 - **Sample sizes:** the trades needed to see an effect of a given size in SD units come from each family's measured SD, so they update themselves as data grows. They're reported, not used as gates.
 - **Honesty:** the calibrator reads only forward demo outcomes (new data). It never reads the holdout or re-reads history, so the tuning can't fit the past. Tier 3 is never tuned.
-- **Visible:** each move is an event (`data/evidence/events.jsonl`). It becomes the BRIEF's `EVIDENCE` line and a table in SUMMARY.md. The Manager can revert a move or freeze a value (`auto: false`).
+- **Visible:** each move is an event (`data/evidence/events.jsonl`). It becomes the BRIEF's `EVIDENCE` line and a table in SUMMARY.md. The Executor can revert a move or freeze a value (`auto: false`).
 
 **What to expect:** the demo produces few forward outcomes (a handful a month at first), so the calibrator moves rarely and slowly. That's by design: a threshold should change only on real evidence.
 

@@ -1,4 +1,4 @@
-"""results/SINCE.md (src/tradelab/research/since.py): what changed since the Manager's and the Inventor's last run."""
+"""results/SINCE.md (src/tradelab/research/since.py): what changed since the Executor's and the Inventor's last run."""
 import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
@@ -51,7 +51,7 @@ def test_baseline_is_the_agents_own_commit(tmp_path):
     _w(root, "a.txt", "1")
     _git(root, "add", "-A")
     _git(root, "commit", "-q", "-m", "Inventor: an owner session, not the routine")
-    assert since.find_baseline(root, "Manager", "manager:").sha
+    assert since.find_baseline(root, "Executor", "manager:").sha
     assert since.find_baseline(root, "Inventor", "inventor:").sha is None      # no routine commit, PLAN.md absent
 
 
@@ -70,7 +70,7 @@ def test_what_changed_since_the_last_run(tmp_path):
     _w(root, "control/portfolio.yaml", "families:\n  old: {enabled: true, pin: [v2], prune: [v1]}\n")
     _w(root, "strategies/archive/ARCHIVE.md", "- 2026-10-01 · **gone** · lost\n- 2026-10-09 · **fresh** · no edge\n")
     text = since.since_md(root, datetime(2026, 10, 9, tzinfo=timezone.utc))
-    man = text.split("## Manager")[1].split("## Inventor")[0]
+    man = text.split("## Executor")[1].split("## Inventor")[0]
     assert "new@v2 (new): 3Y +0.12R/tr ±0.10 on 300" in man
     assert "old@v1" not in man                                    # unchanged rows are not news
     assert "untested → rejected" in man and "aaa" in man
@@ -84,7 +84,7 @@ def test_what_changed_since_the_last_run(tmp_path):
 
 def test_nothing_new_is_one_line(tmp_path):
     root = _repo(tmp_path)
-    man = since.since_md(root).split("## Manager")[1].split("## Inventor")[0]
+    man = since.since_md(root).split("## Executor")[1].split("## Inventor")[0]
     assert "nothing new: backfill, formation verdicts, job answers, evolver searches" in man
     assert man.count("\n") < 14
 
@@ -110,7 +110,7 @@ def test_cards_count_imported_files_once_the_intake_log_exists(tmp_path):
     _w(root, "research/intake.jsonl", '{"name": "a", "state": "imported", "source": "x#1"}\n'
                                       '{"name": "b", "state": "refused", "why": "python block", "source": "z#1"}\n')
     assert "files imported 1" in since.card(root, root / "research" / "inbox" / "free" / "x.md")
-    man = since.since_md(root).split("## Manager")[1].split("## Inventor")[0]
+    man = since.since_md(root).split("## Executor")[1].split("## Inventor")[0]
     assert "b: refused (python block)" in man
     assert "imports" not in man.split("nothing new")[-1] or "T-64" not in man
 

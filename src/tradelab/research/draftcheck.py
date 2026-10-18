@@ -19,7 +19,7 @@ ROW = re.compile(r"^\|\s*([A-Z0-9]{3,12})\s*\|")
 
 def symbols(work: Path) -> list[str]:
     """Our symbols: the first column of brief/costs.md's table (WebHarvester), or control/symbols.yaml's active
-    list when run in TradeLab itself (the Manager checking a formation it wrote)."""
+    list when run in TradeLab itself (the Executor checking a formation it wrote)."""
     p = Path(work) / "brief" / "costs.md"
     try:
         lines = p.read_text(encoding="utf-8").splitlines()

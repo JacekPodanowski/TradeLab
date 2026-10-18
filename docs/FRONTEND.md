@@ -2,7 +2,7 @@
 
 This document is the brief for building TradeLab's web panel (the `dashboard` service). It's written so an agent can build the whole frontend **without Docker, the broker or the bot running**, working from sample data first.
 
-**Status: built and in use** in `src/tradelab/dashboard/` (the `dashboard` service on http://localhost:7777). **The real panel is what we use**: `DASHBOARD_FIXTURES=0` (the default) shows live data. Every page shows real data: the status bar and the Trader, Research and Formations pages read the live Lab state; Overview, Strategies, Trades, Health and Review read the analyzer's tables (`data/analyzer/*.json`, rewritten every 4 hours and nightly by the `analyzer` service); Agent reads the Manager's notes in `research/journal/`. Before the analyzer's first run they show their full layout with "—" and "No data". `DASHBOARD_FIXTURES=1` shows the design's sample data everywhere, only for working on the look.
+**Status: built and in use** in `src/tradelab/dashboard/` (the `dashboard` service on http://localhost:7777). **The real panel is what we use**: `DASHBOARD_FIXTURES=0` (the default) shows live data. Every page shows real data: the status bar and the Trader, Research and Formations pages read the live Lab state; Overview, Strategies, Trades, Health and Review read the analyzer's tables (`data/analyzer/*.json`, rewritten every 4 hours and nightly by the `analyzer` service); Agent reads the Executor's notes in `research/journal/`. Before the analyzer's first run they show their full layout with "—" and "No data". `DASHBOARD_FIXTURES=1` shows the design's sample data everywhere, only for working on the look.
 
 **The real panel is the source of truth for the design.** New pages (like Trader and Research) reuse its tokens, cards and components (`static/tokens.css`, `static/panel.css`, `templates/_macros.html`). The original approved mock-up, [`docs/design/panel-reference.html`](design/panel-reference.html), is kept only as the record of that design; the separate mock-up copy and its `panel-preview` container were removed.
 
@@ -10,7 +10,7 @@ This document is the brief for building TradeLab's web panel (the `dashboard` se
 
 ## 1. Goal
 
-A calm, minimal, dark panel where the owner sees at a glance whether TradeLab is running, how the strategies are doing, and what the Manager decided. It is **read-mostly**: the only actions are the Review buttons (Keep / Pin / Prune). All heavy work (cleaning, statistics) is done by the analyzer; the panel only displays its results.
+A calm, minimal, dark panel where the owner sees at a glance whether TradeLab is running, how the strategies are doing, and what the Executor decided. It is **read-mostly**: the only actions are the Review buttons (Keep / Pin / Prune). All heavy work (cleaning, statistics) is done by the analyzer; the panel only displays its results.
 
 ## 2. Tech stack (decided)
 
@@ -93,7 +93,7 @@ Match the reference for each page. Everything not listed as an action is read-on
 ### Overview
 
 1. **Tiles row:** hero "Account equity" (money, change since start in $ and R), "Today" (R, trades closed), "Last 5 days" (R, % of equity), "Expectancy, all trades" (R per trade, trade count, win rate), "Open risk" (% and $, open positions).
-2. **One row (owner, 2026-10-05): the account equity chart and the Agent review, equal widths.** The chart: cumulative R line in the accent colour with a 9% area fill, and under it each day's R as gain/loss bars on their own scale, faint grid, labelled endpoint, and a crosshair tooltip (date, day R, cumulative R, equity $); range control 30D / 60D / All. The Agent review: `research/review.md`, the Manager's short summary of its last run (MANAGER.md: a title and a summary of at most 5 sentences, the important things in bold; the panel cuts anything longer to 5; the latest daily note until the first review exists), never taller than the chart (it scrolls inside; CSS `contain: size` lets the chart set the row's height), with a link to the Agent page. Below 760 px wide they stack. There is no separate deep-review or "Reviews today" window.
+2. **One row (owner, 2026-10-05): the account equity chart and the Agent review, equal widths.** The chart: cumulative R line in the accent colour with a 9% area fill, and under it each day's R as gain/loss bars on their own scale, faint grid, labelled endpoint, and a crosshair tooltip (date, day R, cumulative R, equity $); range control 30D / 60D / All. The Agent review: `research/review.md`, the Executor's short summary of its last run (EXECUTOR.md: a title and a summary of at most 5 sentences, the important things in bold; the panel cuts anything longer to 5; the latest daily note until the first review exists), never taller than the chart (it scrolls inside; CSS `contain: size` lets the chart set the row's height), with a link to the Agent page. Below 760 px wide they stack. There is no separate deep-review or "Reviews today" window.
 5. **Leaderboard table** (live variants only: no retired version, no archived family): variant (with `GEN` or `ADJ · gold` scope badge), status (champion ■ / challenger □), trades, win %, expectancy with a ▲/▼ marker, 90% CI bar, clustered by trading day (interval coloured gain if fully above 0, loss if fully below, muted otherwise; point in the text colour; "—" with one trading day), PF, max DD in R, last 30 trades E, 30-trade sparkline (muted line, accent endpoint), **timeframe chips** (each TF with its E; best one outlined in accent), flag chip (`RETIRE?`, `W-DECAY` …).
 6. *(The Symbol fit heatmap is gone, owner 2026-10-05: each family's symbols with their verdicts show on the Strategies page.)*
 7. **Flags** (only what needs attention, with a warn stripe) and the **Evolution** list (the last 7 days of promotions, new challengers, dropped symbols or timeframes), then **Open positions** (variant, symbol, side, opened, open R).
@@ -112,7 +112,7 @@ The patterns under test (owner, 2026-10-06), one row each like Strategies, best 
 | Market | the first three symbols (+n) and the timeframes |
 | Events · Excess · 90% CI · q | the event study: the claim's trade in R against the same trade on random bars at the same hour and volatility (a value marked ATR is from an older study, waiting for its re-test), its interval, and the FDR q |
 | After costs | the claim traded through the backtester: R per trade and trades; `screen` when it had no FDR edge |
-| Next | what MANAGER.md task 1 step 6 does with it: build a strategy · strategy: better exits · strategy test · watch: strategy or archive · more symbols or timeframes · archive · re-test queued · test queued / testing now |
+| Next | what EXECUTOR.md task 1 step 6 does with it: build a strategy · strategy: better exits · strategy test · watch: strategy or archive · more symbols or timeframes · archive · re-test queued · test queued / testing now |
 
 A row opens to the description, the verdict line, the claim warnings, the claim (target, stop, horizon), the target hit rate against random bars, the source, and the after-costs table (with the cost-aware bracket when it ran).
 
@@ -140,13 +140,13 @@ Every change rewrites `control/research.yaml` and **commits only that file** (`r
 
 ### WebHarvester
 
-The free research agents (owner, 2026-10-06; [FREE_RESEARCH.md](FREE_RESEARCH.md); `lab_pages.harvester_ctx`). Top: the agent's state (WORKING, IDLE, WAITING for the free models' limit, ASLEEP with research) and tiles for results in 24 h / 7 days, items found, web searches and results waiting for review. **Working on now**: the running topic, its text, budget and minutes so far. **Topics**: research/topics.yaml in the Manager's order, each running / queued (retry n) / to review / reviewed / failed. **Recent work**: the last 12 results, newest first, with their item kinds; click one for where it searched and its items. Read from TradeLab's side only (the WebHarvester is a black box): topics.yaml, research/inbox/free/, and what the research worker's sync writes, `data/research/harvester_status.json` (the runner's state) and `data/research/harvester.json` (each result's items, kept after the inbox is reviewed).
+The free research agents (owner, 2026-10-06; [FREE_RESEARCH.md](FREE_RESEARCH.md); `lab_pages.harvester_ctx`). Top: the agent's state (WORKING, IDLE, WAITING for the free models' limit, ASLEEP with research) and tiles for results in 24 h / 7 days, items found, web searches and results waiting for review. **Working on now**: the running topic, its text, budget and minutes so far. **Topics**: research/topics.yaml in the Executor's order, each running / queued (retry n) / to review / reviewed / failed. **Recent work**: the last 12 results, newest first, with their item kinds; click one for where it searched and its items. Read from TradeLab's side only (the WebHarvester is a black box): topics.yaml, research/inbox/free/, and what the research worker's sync writes, `data/research/harvester_status.json` (the runner's state) and `data/research/harvester.json` (each result's items, kept after the inbox is reviewed).
 
 ### Agent
 
 The latest deep-review note (from `research/journal/<date>.md`), **"Reviews today"** (every 4-hour review: time, quick/deep chip, one-line outcome), and **Experiments** (open or done chip, id, question or verdict). Later: open ideas from `IDEAS.md` awaiting the owner's decision.
 
-The Manager's journal feeds it by two conventions: the newest `research/journal/YYYY-MM-DD.md` is the daily note, and its `- ` bullets (up to 5) are the Overview's "Last night" card; a line like `- 16:00 quick: no action · +2.4R over 9 trades` (or `deep`) in today's file is one review. Experiments and the Evolution list stay empty until the evolver and research jobs exist.
+The Executor's journal feeds it by two conventions: the newest `research/journal/YYYY-MM-DD.md` is the daily note, and its `- ` bullets (up to 5) are the Overview's "Last night" card; a line like `- 16:00 quick: no action · +2.4R over 9 trades` (or `deep`) in today's file is one review. Experiments and the Evolution list stay empty until the evolver and research jobs exist.
 
 ### Health
 
@@ -154,7 +154,7 @@ Tiles (uptime, offline gaps, reconnects, orders ok/rejected, last publish), an *
 
 ### Review
 
-Items needing the owner's decision, each with a one-line reason and **Keep / Pin / Prune** buttons (the recommended one is outlined in accent). Clicking one posts the decision (§6), marks the button as chosen, shows "Prune queued. It will be committed to control/portfolio.yaml." and lowers the nav badge. There are no confirm dialogs: the action is reversible through git, and the Manager sees it on its next review.
+Items needing the owner's decision, each with a one-line reason and **Keep / Pin / Prune** buttons (the recommended one is outlined in accent). Clicking one posts the decision (§6), marks the button as chosen, shows "Prune queued. It will be committed to control/portfolio.yaml." and lowers the nav badge. There are no confirm dialogs: the action is reversible through git, and the Executor sees it on its next review.
 
 ## 6. Data contract (JSON API)
 

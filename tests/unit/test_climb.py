@@ -282,7 +282,7 @@ def test_the_cap_makes_the_family_need_review(tmp_path):
     calls = []
     drive(root, data, fake(calls=calls))
     assert calls == [] and events(data, "NEEDS_REVIEW")
-    PF.write(root, FAM, "prune", 2)                                # the Manager archives one: a slot frees
+    PF.write(root, FAM, "prune", 2)                                # the Executor archives one: a slot frees
     ev = Climber(root, data, now=NOW)
     assert ev.limit(FAM, ev.portfolio()[FAM], ev.versions(FAM)) is None
 

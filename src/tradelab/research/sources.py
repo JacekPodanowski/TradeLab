@@ -2,7 +2,7 @@
 
 Every family, live or archived, is credited to the source of its first version (its lowest vN file's meta):
 `lineage.origin: harvester` → the free agents, `formation` → a formation's good verdict, `evolver` → the evolver;
-otherwise `meta.author` (inventor, manager, researcher, jacek → the owner's sessions). Per source it counts how far
+otherwise `meta.author` (inventor, executor or the old manager, researcher, jacek → the owner's sessions). Per source it counts how far
 its families got on the analyzer's whole-version rows (results/data/backtests.csv, `ALL`): reached 100 trades over
 10Y, a positive 10Y mean, a 10Y interval above 0, the 3Y and 10Y intervals both above 0, and on the demo
 (control/portfolio.yaml `enabled: true`). A family counts by its best version (the highest 10Y mean among those with
@@ -26,7 +26,7 @@ import yaml
 
 VERSION = re.compile(r"^v(\d+)\.tsf\.ya?ml$")
 SOURCES = {"harvester": "free agents (harvested)", "formation": "formations", "evolver": "evolver",
-           "inventor": "Inventor", "manager": "Manager", "researcher": "Researcher", "jacek": "owner's sessions"}
+           "inventor": "Inventor", "manager": "Executor", "executor": "Executor", "researcher": "Researcher", "jacek": "owner's sessions"}
 COLUMNS = ("families", "versions", "archived", "10Y ≥ 100 trades", "10Y > 0", "10Y interval > 0",
            "3Y and 10Y interval > 0", "on the demo")
 

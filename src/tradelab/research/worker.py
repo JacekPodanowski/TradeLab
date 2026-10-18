@@ -233,7 +233,7 @@ class ResearchWorker:
         except Exception as e:                           # noqa: BLE001  never stops the research loop
             log.warning("formations widen: %s", e)
         try:                                             # a formation with a good verdict: its strategy, by the
-            from ..formations.to_strategy import write_all   # Manager's recipe (owner, 2026-10-09)
+            from ..formations.to_strategy import write_all   # Executor's recipe (owner, 2026-10-09)
             made = write_all(self.root)
             if made:
                 log.info("strategies from formations: %s", ", ".join(f"{k} -> {v}" for k, v in made.items()))

@@ -58,5 +58,5 @@ def test_the_report_names_the_families_whose_10y_interval_is_above_zero(tmp_path
     _strategy(tmp_path, "keeper", 1, "manager")
     _rows(tmp_path, _row("keeper@v1", "10Y", 400, 0.10, 0.04))
     text = sources.report(tmp_path)
-    assert "| Manager | 1 | 1 | 0 | 1 | 1 | 1 | 0 | 0 |" in text
-    assert "- Manager: keeper@v1" in text
+    assert "| Executor | 1 | 1 | 0 | 1 | 1 | 1 | 0 | 0 |" in text
+    assert "- Executor: keeper@v1" in text

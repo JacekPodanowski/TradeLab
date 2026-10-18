@@ -333,7 +333,7 @@ def _discover_index(root: Path, data: Path, f: dict) -> None:
 
 
 def _strategy(root: Path, fid: str) -> None:
-    """A verdict that earns a strategy writes it now (formations/to_strategy.py, MANAGER.md task 4's recipe)."""
+    """A verdict that earns a strategy writes it now (formations/to_strategy.py, EXECUTOR.md task 4's recipe)."""
     try:
         from .to_strategy import write_for
         got = write_for(root, fid)

@@ -1,4 +1,4 @@
-"""Research jobs (T-07, docs/RESEARCH.md): the Manager uses the Lab as an instrument.
+"""Research jobs (T-07, docs/RESEARCH.md): the Executor uses the Lab as an instrument.
 
 A job is a file `control/jobs/<id>.yaml`:
 

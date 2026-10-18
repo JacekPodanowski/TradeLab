@@ -1,5 +1,5 @@
 """The evidence system in the reports (docs/EVIDENCE.md §6, docs/REPORTS.md): the BRIEF's EVIDENCE line, SUMMARY's
-EVIDENCE section, and a WHY line when the calibrator moved a value (the Manager checks it and may revert it).
+EVIDENCE section, and a WHY line when the calibrator moved a value (the Executor checks it and may revert it).
 
     EVIDENCE finding α 0.10 (auto) | eta 3 | forward good 2 bad 1 | last move 10-12 α 0.10→0.12 (loosen …)
 """
@@ -54,7 +54,7 @@ def brief_line(ev: dict | None) -> str:
 
 
 def why_lines(ev: dict | None, a: datetime, b: datetime) -> list[str]:
-    """A calibrator move in the window wakes the Manager: it checks the move and may revert it."""
+    """A calibrator move in the window wakes the Executor: it checks the move and may revert it."""
     out = []
     for m in (ev or {}).get("moves") or []:
         if a.isoformat() < (m.get("at") or "") <= b.isoformat():
