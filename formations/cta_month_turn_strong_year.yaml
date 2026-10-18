@@ -28,4 +28,26 @@ detect:
   long: 'trading_days_to_month_end() == 0 and time_is("16:00") and m12 * close > 0.5 * 1587 * atr63'
   short: 'trading_days_to_month_end() == 0 and time_is("16:00") and m12 * close < -0.5 * 1587 * atr63'
 claim: {horizon: 3d, direction: with, move_atr: 0.5}
-status: untested
+status: needs_more_data
+results:
+  tested: '2026-10-18'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 674
+  excess_r: 0.065
+  ci: [0.001, 0.128]
+  p: 0.09306
+  q: 0.409
+  hit: 0.582
+  baseline_hit: 0.512
+  backtest:
+    trades: 635
+    e_r: 0.019
+    ci: [-0.045, 0.082]
+    pf: 1.08
+    total_r: 12.0
+    cost_atr: 0.03
+    bracket: not needed
+    screen: true
+  why: 'inconclusive: excess +0.06 R, q 0.409; as a trade +0.02R after costs on 635'
+  report: results/formations/cta_month_turn_strong_year.md

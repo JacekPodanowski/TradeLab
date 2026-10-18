@@ -1,6 +1,6 @@
 # Formations: the Formationer's verdicts
 
-needs_more_data 15
+needs_more_data 16
 
 Excess = the claim's trade in R before costs vs the same trade on random bars at the same hour and volatility (study 3; a value marked ATR is from an older study, waiting for its re-test); q = Benjamini-Hochberg over every test ever run. Backtest = the claim as a trade after costs (a screen unless the excess passed FDR). Rules: src/tradelab/formations/run.py.
 
@@ -13,6 +13,7 @@ Excess = the claim's trade in R before costs vs the same trade on random bars at
 | [herd_climax_reversal_wide](herd_climax_reversal_wide.md) | needs_more_data | 59 | +0.122 R | [-0.033, +0.277] | - | - | 59 events < 100 |
 | [crypto_extreme_greed_pullback_wide](crypto_extreme_greed_pullback_wide.md) | needs_more_data | 70 | +0.117 R | [-0.288, +0.522] | - | - | 70 events < 100 |
 | [vol_control_relever_wide](vol_control_relever_wide.md) | needs_more_data | 151 | +0.076 R | [-0.060, +0.212] | 0.7672 | +0.080R | inconclusive: excess +0.08 R, q 0.767; as a trade +0.08R after costs on 147 |
+| [cta_month_turn_strong_year](cta_month_turn_strong_year.md) | needs_more_data | 674 | +0.065 R | [+0.001, +0.128] | 0.4090 | +0.019R | inconclusive: excess +0.06 R, q 0.409; as a trade +0.02R after costs on 635 |
 | [disc_usdjpy_h1_252699_up06](disc_usdjpy_h1_252699_up06.md) | needs_more_data | 1226 | +0.065 R | [+0.009, +0.121] | 0.2840 | -0.043R | inconclusive: excess +0.06 R, q 0.284; as a trade -0.04R after costs on 1522 |
 | [disc_ger40_h1_252699_down06](disc_ger40_h1_252699_down06.md) | needs_more_data | 930 | +0.063 R | [-0.008, +0.133] | 0.5439 | -0.025R | inconclusive: excess +0.06 R, q 0.544; as a trade -0.02R after costs on 1187 |
 | [disc_audusd_h4_252699_down01](disc_audusd_h4_252699_down01.md) | needs_more_data | 981 | +0.051 R | [-0.012, +0.114] | 0.6301 | -0.039R | inconclusive: excess +0.05 R, q 0.630; as a trade -0.04R after costs on 1659 |

@@ -28,4 +28,26 @@ detect:
   long: 'trading_days_to_month_end() == 10 and time_is("16:00") and m12 * close > 0.5 * 1587 * atr63'
   short: 'trading_days_to_month_end() == 10 and time_is("16:00") and m12 * close < -0.5 * 1587 * atr63'
 claim: {horizon: 3d, direction: with, move_atr: 0.5}
-status: untested
+status: rejected
+results:
+  tested: '2026-10-18'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 720
+  excess_r: -0.058
+  ci: [-0.116, -0.001]
+  p: 0.09703
+  q: 0.4172
+  hit: 0.419
+  baseline_hit: 0.512
+  backtest:
+    trades: 665
+    e_r: -0.105
+    ci: [-0.164, -0.046]
+    pf: 0.66
+    total_r: -69.7
+    cost_atr: 0.029
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.06 R, 90% CI top -0.00 < 0.1; as a trade -0.10R after costs on 665'
+  report: results/formations/cta_mid_month_strong_year_control.md

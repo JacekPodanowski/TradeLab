@@ -76,6 +76,7 @@ families:
   index_tiny_gap_fade: {enabled: false}   # harvested explore-20261016-0321#1 2026-10-16
   crypto_weekend_monday_continuation_f: {enabled: false}   # from formation crypto_weekend_monday_continuation 2026-10-16
   h_ichimoku_tk_cloud: {enabled: false}   # harvested explore-20261017-0203#1 2026-10-17
+  cta_month_turn_strong_year_f: {enabled: false}   # from formation cta_month_turn_strong_year 2026-10-18
 #  london_breakout: {enabled: true, pin: [v3], prune: [v2, v5], note: "v3 best E after costs"}
 #  rsi2_reversion:  {enabled: false, note: "E CI < 0 in all 4 variants"}
 

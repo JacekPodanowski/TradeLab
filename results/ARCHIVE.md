@@ -3,7 +3,7 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- nothing
+- formation **cta_mid_month_strong_year_control**: rejected; 720 events; excess -0.06 R; as a trade -0.10R after costs on 665
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-18 · **rsi_trend_pullback** · 3Y +0.042R/tr on 1517 works now, but 10Y -159.2R (-0.03R/tr) on 4713: a new regime, or luck?; 7 days with the Inventor, no new version
@@ -136,6 +136,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-10-06 · **fx_ema_cross_daily_trend** · lost money in 2 periods: 1Y -0.2R on 106, 10Y -22.6R (-0.02R/tr ±0.07) on 981 (3Y +0.04, 5Y +0.04 ±0.11)
 - strategy: 2026-10-06 · **double_bottom_measured** · 5Y -0.04R/tr ±0.03 on 2033, 10Y -0.05R/tr ±0.02 on 3737: both long periods below 0 (3Y -0.02 on 1200)
 - strategy: 2026-10-06 · **btc_night_drift** · 3Y -0.02R/tr, 90% CI [-0.052, +0.009] on 734 trades, 1Y -0.03R on 260 (results/data/backtests.csv): no edge after costs; a 1h45m hold pays BTC's ~30-dollar spread and slippage each way, which the published gross effect (Padysak & Vojtko) never covered; stuck in the backfill (5Y/10Y skipped, the 3Y interval touches 0), archived by hand (PLAN improvement 5)
+- formation: 2026-10-18 · **cta_mid_month_strong_year_control** · rejected; 720 events; excess -0.06 R; as a trade -0.10R after costs on 665
 - formation: 2026-10-17 · **vol_control_relever** · superseded by vol_control_relever_wide (the same claim on more data: needs_more_data); 55 events; excess +0.06 R
 - formation: 2026-10-17 · **trend_consensus_flip** · rejected; 767 events; excess +0.01 R; as a trade -0.02R after costs on 863
 - formation: 2026-10-17 · **silver_r12_last_half_hour_momentum** · rejected; 2,450 events; excess +0.00 R; as a trade -0.47R after costs on 2,434

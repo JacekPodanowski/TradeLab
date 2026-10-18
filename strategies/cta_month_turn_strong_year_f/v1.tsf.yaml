@@ -1,0 +1,68 @@
+# Written by the Lab from formation cta_month_turn_strong_year (more_data, 2026-10-18); it is not edited: a change is a v2.
+# The formation's report: results/formations/cta_month_turn_strong_year.md
+tsf: '1.1'
+meta:
+  id: cta_month_turn_strong_year_f
+  version: 1
+  name: 'The month turn in a strong year: the monthly trend books rebalance with it (as a strategy)'
+  author: lab
+  created: '2026-10-18'
+  scope: {type: general}
+  description: '[GENERAL] Works on: NAS100, US500, GER40, UK100, JP225, XAUUSD, XAGUSD, XTIUSD, EURUSD, GBPUSD,
+    USDJPY, AUDUSD, USDCAD, USDCHF, NZDUSD.
+
+    From formation cta_month_turn_strong_year, the Lab''s recipe for a formation whose interval is above 0 but not
+    yet confirmed (formations/to_strategy.py).'
+  tags: [formation, continuation]
+  lineage:
+    parent: null
+    origin: formation
+    changes: []
+    evidence:
+      formation: cta_month_turn_strong_year
+      verdict: more_data
+      why: 'inconclusive: excess +0.06 R, q 0.409; as a trade +0.02R after costs on 635'
+      event_study:
+        events: 674
+        excess_r: 0.065
+        ci: [0.001, 0.128]
+        q: 0.409
+      mini_backtest:
+        trades: 635
+        e_r: 0.019
+        ci: [-0.045, 0.082]
+      report: results/formations/cta_month_turn_strong_year.md
+  source: formation cta_month_turn_strong_year
+market:
+  symbols: [NAS100, US500, GER40, UK100, JP225, XAUUSD, XAGUSD, XTIUSD, EURUSD, GBPUSD, USDJPY, AUDUSD, USDCAD,
+    USDCHF, NZDUSD]
+  timeframes: [H1]
+  context_timeframes: [D1]
+session:
+  timezone: America/New_York
+  entry_windows:
+  - ['16:00', '16:00']
+  max_hold: 3d
+params: {sl_atr: 1.0, tp_atr: 0.5}
+indicators:
+  atr: {fn: atr, length: 14, tf: D1}
+  m12: {fn: roc, length: 252, tf: D1}
+  atr63: {fn: atr, length: 63, tf: D1}
+open:
+  long:
+    trigger: trading_days_to_month_end() == 0 and time_is("16:00") and m12 * close > 0.5 * 1587 * atr63
+    order: {type: market}
+  short:
+    trigger: trading_days_to_month_end() == 0 and time_is("16:00") and m12 * close < -0.5 * 1587 * atr63
+    order: {type: market}
+  one_position: true
+close:
+  stop_loss: {atr: $sl_atr}
+  take_profit: {atr: $tp_atr}
+  time_exit: 3d
+risk: {size: default}
+evolution:
+  tune:
+    sl_atr: {min: 0.5, max: 1.5, step: 0.25}
+    tp_atr: {min: 0.25, max: 0.75, step: 0.1}
+  objective: expectancy_r

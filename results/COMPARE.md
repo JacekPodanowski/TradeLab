@@ -1,4 +1,4 @@
-# Strategies against their yardsticks (2026-10-18 00:08 UTC)
+# Strategies against their yardsticks (2026-10-18 06:23 UTC)
 
 PLAN.md direction 9 part 2 (src/tradelab/research/compare.py): each trading version and each candidate against what it must beat. A **long-only** version (`drift`) against holding its symbol (results/BASELINES.md); **every** version against its random entries (the timing placebo: the same filters, stop and exits, entering at any moment). Scores are swing scores (total ÷ (daily sd × √days)): at equal swing a higher score earns more, so a strategy's R and a symbol's points compare. A verdict needs ≥ 100 trades in each period; the periods end where the 6-month holdout begins.
 
@@ -58,7 +58,7 @@ PLAN.md direction 9 part 2 (src/tradelab/research/compare.py): each trading vers
 
 ## Long-only versions against holding their symbol
 
-Each cell: **the version's score / holding's score · worst drawdown in days of swing, the version's / holding's**; `trend` = the best long-only trend rule's score (sma200, mom12) over the same period.
+Each cell: **the version's score / holding's score · worst drawdown in days of swing, the version's / holding's**; `trend` = the best long-only trend rule's score (sma200, mom12, mom12v) over the same period.
 
 ### ger40_h1_dual_ma_long_trend@v6
 
