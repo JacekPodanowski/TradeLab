@@ -72,6 +72,15 @@ def test_auth_status_names_what_does_not_work(lab):
     assert "github_pat" not in out and "Unauthorized" not in out
 
 
+def test_auth_status_reports_an_expired_opencode_key(lab):
+    root, data = lab
+    logs = "2026-10-18 05:49:41,966 INFO harvester: explore-1 gave no result (This API key has expired. Create a new API key)"
+    ok, out = ops.auth_status(root, data, runner(logs=logs), fetch=gh(), now=NOW)
+    opencode = next(ln for ln in out.splitlines() if ln.startswith("- OpenCode"))
+    assert not ok and "NOT working" in opencode and "say the login failed" in opencode
+    assert "API key" not in out
+
+
 def test_auth_status_trader_offline_or_unreadable(lab):
     root, data = lab
     (data / "lab" / "traders.json").write_text(json.dumps(

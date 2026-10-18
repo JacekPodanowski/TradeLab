@@ -391,7 +391,7 @@ def _github_get(url: str, token: str, timeout: int = 20) -> tuple[int, dict, str
 
 
 LOGIN_FAIL_RE = re.compile(r"(?i)\b(401|403)\b|unauthori[sz]ed|not logged in|invalid (api key|credentials?|token)|login required|"
-                           r"auth(entication|orization)? (failed|error)")
+                           r"auth(entication|orization)? (failed|error)|api key (has )?expired")
 
 
 def _login_broker(data: Path, now: datetime) -> tuple[str, str]:
