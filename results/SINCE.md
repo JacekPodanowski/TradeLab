@@ -26,20 +26,8 @@ Decisions left for the Manager:
 - with the Inventor (7 days): apex_180d_breakout, concretum_donchian_trend, crypto_weekend_monday_continuation_f, ftse_rebalance_auction_short, fx_carry_calm …
 - formations inconclusive on all 10 years: fear_index_extreme_fear_rebound_wide, fear_index_sharp_drop_rebound_wide, trend_crash_rebound_wide, vol_control_relever_wide, disc_audusd_h1_252699_down06 …
 
-## Inventor: since its last run (2026-10-18 00:10, 6a51156)
-- backfill: 5 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
-  - keltner_breakout@v13 (new): 3Y +0.22R/tr ±0.10 on 837 · 5Y +0.21R/tr ±0.10 on 937 · 10Y +0.19R/tr ±0.07 on 1721
-  - supertrend_ema200_trend@v14 (new): 3Y +0.30R/tr ±0.13 on 398 · 5Y +0.27R/tr ±0.13 on 438 · 10Y +0.27R/tr ±0.11 on 717
-  - xauusd_h4_donchian@v7 (new): 3Y +0.58R/tr ±0.25 on 95 · 5Y +0.53R/tr ±0.24 on 100 · 10Y +0.31R/tr ±0.19 on 160
-  - … 2 more
-- job answers: 17 new → results/jobs/<name>.md: auto-placebo-nas100_macd_session-v3, auto-placebo-supertrend_ema200_trend-v14, auto-placebo-xauusd_h4_breakout_ema-v3 …
-- evolver: 3 search(es) → results/EVOLVER.md: 1 kept, 2 refused, 0 error(s)
-  - nas100_macd_session: nothing (no evolution: no step better on train, at full and half steps)
-- drafts from the free agents → research/intake.jsonl: 2 archived
-- archived: 2 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
-  - 2026-10-18 · **gold_pullback_window** · 3Y +0.070R/tr on 1379 works now, but 10Y -596.4R (-0.13R/tr) on 4725: a new regime, or l
-  - 2026-10-18 · **rsi_trend_pullback** · 3Y +0.042R/tr on 1517 works now, but 10Y -159.2R (-0.03R/tr) on 4713: a new regime, or luc
-- nothing new: formation verdicts, version switches, strategies from formations
+## Inventor: since its last run (2026-10-18 06:19, c46c321)
+- nothing new: backfill, formation verdicts, job answers, evolver searches, imports, archived, version switches, strategies from formations
 
 Decisions left for the Inventor:
 - with the Inventor (7 days): apex_180d_breakout, concretum_donchian_trend, crypto_weekend_monday_continuation_f, ftse_rebalance_auction_short, fx_carry_calm …
