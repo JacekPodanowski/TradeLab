@@ -48,6 +48,8 @@ The date of the owner's last audit: when the owner reads the brief and clears th
 
 ## Executor
 
+- 2026-10-18 17:30 UTC · Day plan still empty (the Inventor's first plan comes tonight), inbox empty, nothing past the 3-day limit, no demo switch; topics list unchanged (free research stalled on the expired key). Did T-183: `tradelab validate` refuses a version main already holds.
+
 The Manager's section until 2026-10-18, when the Manager became the Executor (the entries below that date are the Manager's).
 
 - 2026-10-17 23:20 UTC · Lab and Trader ok (doctor's fails are stale snapshots; Trader connected, 4 positions). Inbox empty; no demo switch: supertrend v13 (swing 3.70/3.71/3.94 vs v9 3.07/3.00/3.15) and keltner v12 (3.64/3.27/3.31 vs v6 2.43/2.11/2.20) pass placebo, timing and 3x stress but the Lab's switch rule has not taken them, so I leave the pins. The nightly's 3 red tests pass now.

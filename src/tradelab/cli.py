@@ -1199,7 +1199,8 @@ def _validate(args) -> int:
     from .paths import repo_root
     from .strategy.validate import validate_paths
     broker = args.broker or (broker_name() if args.broker_check else None)
-    reports = validate_paths(args.paths or [str(repo_root() / "strategies")], broker=broker, run_python=args.run_python)
+    reports = validate_paths(args.paths or [str(repo_root() / "strategies")], broker=broker, run_python=args.run_python,
+                              fetch=args.fetch)
     if args.json:
         print(json.dumps([{"file": r.file, "strategy": r.strategy, "ok": r.ok,
                            "issues": [vars(i) for i in r.issues]} for r in reports], indent=1))
@@ -1380,6 +1381,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--broker-check", action="store_true", help="use the main broker (BROKER in .env)")
     p.add_argument("--run-python", action="store_true",
                    help="also run files with a python: block (only after you've reviewed the code)")
+    p.add_argument("--fetch", action="store_true", help="git fetch origin main first, for the taken-version check (T-183)")
     p.add_argument("--json", action="store_true")
     p.set_defaults(fn=_validate)
 

@@ -44,6 +44,7 @@ def _root(tmp: Path, syms: list[str]) -> Path:
 def check(path: Path, work: Path) -> tuple[list[str], list[str]]:
     """(errors, warnings) for one draft file."""
     from ..strategy.validate import validate_file
+    from ..strategy.taken import Main
     from .harvester import _check_formation
     path = Path(path)
     try:
@@ -55,6 +56,9 @@ def check(path: Path, work: Path) -> tuple[list[str], list[str]]:
     syms = symbols(work)
     if not syms:
         return ["no symbol list: brief/costs.md is missing"], []
+    taken = Main.load(work).check(path)               # T-183: skipped without a git checkout (the agents' container)
+    if taken:
+        return [taken], []
     with tempfile.TemporaryDirectory() as t:
         root = _root(Path(t), syms)
         if "detect" in doc or "claim" in doc or path.parent.name == "formations":

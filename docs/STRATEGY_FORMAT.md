@@ -599,6 +599,7 @@ examples:                                 # golden tests: run by `tradelab valid
 |---|---|
 | `E_SCHEMA` | Missing or unknown key, or a wrong type |
 | `E_EXPR` | Expression doesn't compile, or uses an unknown name or function |
+| `E_VERSION_TAKEN` | The file is new here (untracked or added) and `origin/main` already holds that family's version (or, for a job or formation, the id): take the next number (T-183; `strategy/taken.py`) |
 | `E_NO_SL` | `close.stop_loss` is missing |
 | `E_TUNE_NOT_PARAM` | `evolution.tune` or `evolution.fixed` names something that isn't in `params` |
 | `E_CONSTRAINT` | An `evolution.constraints` entry can't be read, names an unknown param, or doesn't hold for the file's values |

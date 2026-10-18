@@ -32,6 +32,7 @@ from .spec import (ALL_TFS, OVERRIDABLE, OVERRIDE_KEY, RESERVED_TOP, TOP_10, TOP
 from . import drop as D
 from . import params as P
 from . import synthetic
+from .taken import Main
 
 ID = re.compile(r"^[a-z0-9_]+$")
 SHADOW = ("static_bracket", "no_manage", "no_be", "no_trailing")
@@ -112,7 +113,7 @@ def groups(root: Path) -> dict:
 
 # ---------------- the checks ----------------
 def validate_file(path, broker: str | None = None, run_python: bool = False, days: int = 20,
-                  root: Path | None = None) -> Report:
+                  root: Path | None = None, main: Main | None = None) -> Report:
     path = Path(path)
     rep = Report(str(path))
     try:
@@ -134,6 +135,9 @@ def validate_file(path, broker: str | None = None, run_python: bool = False, day
         elif k not in TOP_10 + TOP_11:
             rep.add("E_SCHEMA", f"unknown section {k}:", k)
     _meta(rep, doc, path, root)
+    taken = (main or Main.load(root)).check(path)                  # T-183: a version a colleague pushed first
+    if taken:
+        rep.add("E_VERSION_TAKEN", taken, "meta.version")
     _market(rep, doc, root, broker)
     _session(rep, doc)
     _evolution(rep, doc, ver)
@@ -773,4 +777,7 @@ def validate_paths(paths, **kw) -> list[Report]:
                            and ("archive" not in f.parts or p.name == "archive"))    # archive/: only when named
         else:
             files.append(p)
-    return [validate_file(f, **kw) for f in files]
+    fetch = kw.pop("fetch", False)
+    root = kw.get("root") or (_root_of(files[0].resolve()) if files else Path.cwd())
+    main = Main.load(root, fetch=fetch)
+    return [validate_file(f, main=main, **kw) for f in files]
