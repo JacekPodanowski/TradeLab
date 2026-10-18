@@ -2,7 +2,7 @@
 
 What the Lab produced since the Manager's and the Inventor's last run, then the decisions left for each. Read this first, open a report only for a line that needs it (MANAGER.md 0, INVENTOR.md 0). Written by lab-sync; numbers are the analyzer's.
 
-Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only (at the measured speed).
+Research queue: empty: the cores are free.
 
 ## Manager: since its last run (2026-10-17 23:11, 9299e40)
 - backfill: 8 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
@@ -13,7 +13,7 @@ Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only 
 - formation verdicts: 2 new or moved → results/formations/INDEX.md:
   - cta_month_turn_strong_year: needs_more_data (inconclusive: excess +0.06 R, q 0.409; as a trade +0.02R after costs on 635)
   - cta_month_turn_strong_year_wide: needs_more_data (inconclusive: excess +0.05 R, q 0.535; as a trade -0.02R after costs on 1000)
-- job answers: 22 new → results/jobs/<name>.md: auto-placebo-index_orb-v5, auto-placebo-nas100_macd_session-v3, auto-placebo-supertrend_ema200_trend-v14 …
+- job answers: 23 new → results/jobs/<name>.md: auto-placebo-index_orb-v5, auto-placebo-nas100_macd_session-v3, auto-placebo-supertrend_ema200_trend-v14 …
 - evolver: 3 search(es) → results/EVOLVER.md: 1 kept, 2 refused, 0 error(s)
   - nas100_macd_session: noise (the climb finds as much on shuffled prices: gain +2.232R a trade; 2 of 2 shuffled paths at)
 - drafts from the free agents → research/intake.jsonl: 2 archived
@@ -28,18 +28,18 @@ Decisions left for the Manager:
 - survivors to check: bb_rsi_mean_reversion_h4@v1 (both tests answered); bb_rsi_mean_reversion_h4@v2 (both tests answered); envelope_reversion_index@v1 (both tests answered) … (74 in all) → results/BACKFILL.md, results/jobs/
 - harvested drafts that survived (review against the item's Rules, MANAGER.md task 4): xauusd_h4_donchian, xauusd_h4_breakout_ema, golden_master, nas100_macd_session, bb_rsi_mean_reversion_h4 …
 - 'looks broken' items: 9 → results/ARCHIVE.md: strategy apex_180d_breakout: v1: 31 trades over 10Y (under 100): untes; strategy concretum_donchian_trend: v1: 41 trades over 10Y (under 100):; strategy ftse_rebalance_auction_short: v1: 40 trades over 10Y (under 1 …
-- with the Inventor (7 days): apex_180d_breakout, concretum_donchian_trend, crypto_weekend_monday_continuation_f, ftse_rebalance_auction_short, fx_carry_calm …
+- with the Inventor (7 days): apex_180d_breakout, concretum_donchian_trend, crypto_weekend_monday_continuation_f, cta_month_turn_strong_year_f, ftse_rebalance_auction_short …
 - formations inconclusive on all 10 years: cta_month_turn_strong_year_wide, fear_index_extreme_fear_rebound_wide, fear_index_sharp_drop_rebound_wide, trend_crash_rebound_wide, vol_control_relever_wide …
 
 ## Inventor: since its last run (2026-10-18 06:19, c46c321)
 - backfill: 3 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
   - index_orb@v5 (new): 3Y +0.16R/tr ±0.17 on 428 · 5Y +0.19R/tr ±0.14 on 628 · 10Y +0.22R/tr ±0.11 on 1116
   - nas100_macd_session@v4 (new): 3Y +0.07R/tr ±0.12 on 185 · 5Y +0.11R/tr ±0.10 on 269 · 10Y +0.08R/tr ±0.07 on 485
-  - cta_month_turn_strong_year_f@v1 (new): 3Y -0.07R/tr ±0.07 on 236 · 5Y running · 10Y running
+  - cta_month_turn_strong_year_f@v1 (new): 3Y -0.07R/tr ±0.07 on 236 · 5Y -0.04R/tr ±0.05 on 353 · 10Y +0.02R/tr ±0.04 on 635
 - formation verdicts: 2 new or moved → results/formations/INDEX.md:
   - cta_month_turn_strong_year: needs_more_data (inconclusive: excess +0.06 R, q 0.409; as a trade +0.02R after costs on 635)
   - cta_month_turn_strong_year_wide: needs_more_data (inconclusive: excess +0.05 R, q 0.535; as a trade -0.02R after costs on 1000)
-- job answers: 10 new → results/jobs/<name>.md: auto-placebo-index_orb-v5, auto-stress-index_orb-v5, execution-ger40-dual-ma-v6 …
+- job answers: 11 new → results/jobs/<name>.md: auto-placebo-index_orb-v5, auto-stress-index_orb-v5, execution-ger40-dual-ma-v6 …
 - evolver: 1 search(es) → results/EVOLVER.md: 1 kept, 0 refused, 0 error(s)
   - nas100_macd_session: noise (the climb finds as much on shuffled prices: gain +2.232R a trade; 2 of 2 shuffled paths at)
 - archived: 2 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
@@ -49,7 +49,7 @@ Decisions left for the Manager:
 - nothing new: imports, version switches
 
 Decisions left for the Inventor:
-- with the Inventor (7 days): apex_180d_breakout, concretum_donchian_trend, crypto_weekend_monday_continuation_f, ftse_rebalance_auction_short, fx_carry_calm …
+- with the Inventor (7 days): apex_180d_breakout, concretum_donchian_trend, crypto_weekend_monday_continuation_f, cta_month_turn_strong_year_f, ftse_rebalance_auction_short …
 - formations inconclusive on all 10 years: cta_month_turn_strong_year_wide, fear_index_extreme_fear_rebound_wide, fear_index_sharp_drop_rebound_wide, trend_crash_rebound_wide, vol_control_relever_wide …
 
 ## Inbox: nothing waiting
