@@ -7,7 +7,6 @@
  "gaussian_macd_rsi": "2026-10-13",
  "ger40_ma_stack_rsi_engulf_long": "2026-10-12",
  "gold_day_session_trend": "2026-10-12",
- "gold_pullback_window": "2026-10-11",
  "ichimoku_chikou_kijun_di": "2026-10-13",
  "ichimoku_dax_kumo": "2026-10-13",
  "ichimoku_tk_cloud": "2026-10-13",
@@ -20,13 +19,10 @@
  "m15_exhaustion_reversal": "2026-10-15",
  "nas100_macd_us_session": "2026-10-14",
  "pension_rebalance_month_end": "2026-10-15",
- "rsi_trend_pullback": "2026-10-11",
  "tsmom_sign_12m_monthly": "2026-10-15",
  "turtle_fixed_bracket": "2026-10-13",
  "xagusd_h1_ema_cross": "2026-10-17",
  "xauusd_cme_reopen_drift": "2026-10-16",
  "xauusd_h1_trend_follow_or": "2026-10-15",
- "xauusd_vwap_ema_regime": "2026-10-13",
- "xrp_d1_adx_directional": "2026-10-11",
- "xrp_d1_bb_breakout": "2026-10-11"
+ "xauusd_vwap_ema_regime": "2026-10-13"
 }

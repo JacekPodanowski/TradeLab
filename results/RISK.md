@@ -1,4 +1,4 @@
-# RISK · 2026-10-17 00:05 UTC · risk v2
+# RISK · 2026-10-18 00:08 UTC · risk v2
 
 Which strategies are one bet, and does sizing them as one cut the risk? research/risk.py (owner, 2026-10-15). Weekly R of each version's 10Y backfill; the sizing schemes are fitted on the first half of the weeks and scored on the second, all at the same weekly swing of the whole book (units: the book's weekly sd). No strategy is removed for its risk (owner, 2026-10-15); the demo book's verdict sets the demo's sizing by itself (control/sizing.yaml `mode: auto`): equal swing, with the cluster factors when `cluster` wins, or off.
 
@@ -43,32 +43,33 @@ Which strategies are one bet, and does sizing them as one cut the risk? research
 **Cluster factors** (× the equal-swing weight, applied when `cluster` is the demo verdict): ger40_h1_dual_ma_long_trend@v6 1.14, index_orb@v2 1.14, keltner_breakout@v6 0.77, supertrend_ema200_trend@v9 0.77, tokyo_fix_gotobi@v1 1.14
 
 
-## The wide book: 22 strategies
+## The wide book: 23 strategies
 
 **Verdict:** no scheme the Trader can apply beats equal R at the same swing on the second half.
 
 **Who loses together** (weekly corr ≥ 0.30 or quarterly ≥ 0.40):
 
-- one bet: gold_h4_donchian_2r@v1, stoch_daily_breakout_xauusd_h1@v1, xauusd_d1_regime_pullback@v1, xauusd_h4_breakout_ema@v2, xauusd_h4_donchian@v6
+- one bet: gold_h4_donchian_2r@v1, h_ichimoku_tk_cloud@v1, xauusd_h4_breakout_ema@v2, xauusd_h4_donchian@v6
 - one bet: ichimoku_gold_breakout@v1, supertrend_ema200_trend@v9, williams_r_trend_pullback@v1
 - one bet: envelope_reversion_index@v1, volatility_regime_momentum@v1
 - one bet: ger40_four_ema_long@v2, tokyo_fix_gotobi@v1
 - one bet: ger40_h1_dual_ma_long_trend@v6, keltner_breakout@v6
+- one bet: stoch_daily_breakout_xauusd_h1@v1, xauusd_d1_regime_pullback@v1
 
 | scheme | Sharpe | total | worst drawdown | worst 52 weeks | weeks |
 |---|---|---|---|---|---|
-| equal_r | +2.67 | +96.57 | +6.82 | +0.44 | 261 |
-| equal_swing | +2.66 | +96.29 | +7.07 | -1.52 | 261 |
-| cluster | +2.81 | +101.62 | +7.66 | +0.39 | 261 |
-| erc | +2.77 | +100.29 | +6.63 | -0.15 | 261 |
+| equal_r | +2.50 | +90.42 | +6.81 | -0.59 | 261 |
+| equal_swing | +2.65 | +96.00 | +7.62 | -2.17 | 261 |
+| cluster | +2.78 | +100.70 | +7.76 | -0.60 | 261 |
+| erc | +2.75 | +99.58 | +6.70 | -1.46 | 261 |
 
 **Stress windows** (book R in weekly-swing units, full-sample weights):
 
 | window | equal_r | equal_swing | cluster | erc |
 |---|---|---|---|---|
-| gold fall 2020-08..2022-09 | +14.25 | +5.97 | +12.43 | +10.93 |
-| bear 2022 | +3.83 | +3.64 | +5.33 | +5.28 |
-| covid crash 2020-02..04 | +4.81 | +1.24 | -0.65 | +0.66 |
+| gold fall 2020-08..2022-09 | +14.18 | +5.92 | +10.67 | +10.55 |
+| bear 2022 | +5.10 | +3.89 | +5.64 | +5.36 |
+| covid crash 2020-02..04 | +9.28 | +3.12 | +1.25 | +2.46 |
 
 **The most related pairs:**
 
@@ -77,14 +78,14 @@ Which strategies are one bet, and does sizing them as one cut the risk? research
 | xauusd_h4_breakout_ema@v2 | xauusd_h4_donchian@v6 | +0.86 | +0.86 | 523 |
 | gold_h4_donchian_2r@v1 | xauusd_h4_donchian@v6 | +0.58 | +0.71 | 523 |
 | gold_h4_donchian_2r@v1 | xauusd_h4_breakout_ema@v2 | +0.53 | +0.67 | 523 |
+| h_ichimoku_tk_cloud@v1 | xauusd_h4_breakout_ema@v2 | +0.12 | +0.65 | 523 |
 | supertrend_ema200_trend@v9 | williams_r_trend_pullback@v1 | +0.29 | +0.54 | 523 |
+| keltner_d1_trend@v4 | xauusd_h4_donchian@v6 | +0.03 | +0.53 | 523 |
 | ichimoku_gold_breakout@v1 | williams_r_trend_pullback@v1 | +0.12 | +0.53 | 523 |
 | supertrend_ema200_trend@v9 | xauusd_h4_breakout_ema@v2 | +0.14 | +0.52 | 523 |
 | supertrend_ema200_trend@v9 | ichimoku_gold_breakout@v1 | +0.10 | +0.52 | 523 |
-| keltner_d1_trend@v3 | xauusd_h4_donchian@v6 | +0.02 | +0.50 | 523 |
 | stoch_daily_breakout_xauusd_h1@v1 | williams_r_trend_pullback@v1 | +0.16 | +0.49 | 523 |
 | tokyo_fix_gotobi@v1 | ger40_four_ema_long@v2 | +0.06 | +0.49 | 523 |
 | keltner_breakout@v6 | supertrend_ema200_trend@v9 | +0.10 | +0.48 | 523 |
-| xauusd_d1_regime_pullback@v1 | xauusd_h4_donchian@v6 | +0.10 | +0.48 | 523 |
 
-**Cluster factors** (× the equal-swing weight, applied when `cluster` is the demo verdict): bb_rsi_mean_reversion_h4@v2 1.62, envelope_reversion_index@v1 1.00, ger40_four_ema_long@v2 1.11, ger40_h1_dual_ma_long_trend@v6 0.98, ger40_late_lunch_long@v1 1.62, gold_friday_calendar_long@v1 1.62, gold_h4_donchian_2r@v1 0.48, golden_master@v10 1.62, ichimoku_gold_breakout@v1 0.81, index_orb@v2 1.62, keltner_breakout@v6 0.98, keltner_d1_trend@v3 1.62, stoch_daily_breakout_xauusd_h1@v1 0.48, supertrend_ema200_trend@v9 0.81, tokyo_fix_gotobi@v1 1.11, usdjpy_spx_selloff_rebound@v1 1.62, volatility_regime_momentum@v1 1.00, vwap_trend_pullback@v1 1.62, williams_r_trend_pullback@v1 0.81, xauusd_d1_regime_pullback@v1 0.48, xauusd_h4_breakout_ema@v2 0.48, xauusd_h4_donchian@v6 0.48
+**Cluster factors** (× the equal-swing weight, applied when `cluster` is the demo verdict): bb_rsi_mean_reversion_h4@v2 1.56, envelope_reversion_index@v1 0.97, ger40_four_ema_long@v2 1.07, ger40_h1_dual_ma_long_trend@v6 0.95, ger40_late_lunch_long@v1 1.56, gold_friday_calendar_long@v1 1.56, gold_h4_donchian_2r@v1 0.54, golden_master@v10 1.56, h_ichimoku_tk_cloud@v1 0.54, ichimoku_gold_breakout@v1 0.78, index_orb@v2 1.56, keltner_breakout@v6 0.95, keltner_d1_trend@v4 1.56, stoch_daily_breakout_xauusd_h1@v1 1.07, supertrend_ema200_trend@v9 0.78, tokyo_fix_gotobi@v1 1.07, usdjpy_spx_selloff_rebound@v1 1.56, volatility_regime_momentum@v1 0.97, vwap_trend_pullback@v1 1.56, williams_r_trend_pullback@v1 0.78, xauusd_d1_regime_pullback@v1 1.07, xauusd_h4_breakout_ema@v2 0.54, xauusd_h4_donchian@v6 0.54

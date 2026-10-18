@@ -3,9 +3,12 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- nothing
+- strategy **gold_pullback_window**: 3Y +0.070R/tr on 1379 works now, but 10Y -596.4R (-0.13R/tr) on 4725: a new regime, or luck?; 7 days with the Inventor, no new version
+- strategy **rsi_trend_pullback**: 3Y +0.042R/tr on 1517 works now, but 10Y -159.2R (-0.03R/tr) on 4713: a new regime, or luck?; 7 days with the Inventor, no new version
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
+- strategy: 2026-10-18 · **rsi_trend_pullback** · 3Y +0.042R/tr on 1517 works now, but 10Y -159.2R (-0.03R/tr) on 4713: a new regime, or luck?; 7 days with the Inventor, no new version
+- strategy: 2026-10-18 · **gold_pullback_window** · 3Y +0.070R/tr on 1379 works now, but 10Y -596.4R (-0.13R/tr) on 4725: a new regime, or luck?; 7 days with the Inventor, no new version
 - strategy: 2026-10-17 · **xtiusd_tue_thu_range_dip** · 10Y -0.00R/tr ±0.12 on 58 (under 100, 15 months of XTIUSD bars missing): no edge; the abnormal-drop reversal family is closed for oil too (daily_abnormal_return_reversal -0.12R)
 - strategy: 2026-10-17 · **xtiusd_pre_eia_drift** · 3Y -0.12R/tr ±0.07 on 154: loses now, the interval is below 0
 - strategy: 2026-10-17 · **xtiusd_intraday_momentum** · 3Y -0.09R/tr ±0.07 on 773: loses now, the interval is below 0
@@ -134,15 +137,6 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-10-06 · **fx_ema_cross_daily_trend** · lost money in 2 periods: 1Y -0.2R on 106, 10Y -22.6R (-0.02R/tr ±0.07) on 981 (3Y +0.04, 5Y +0.04 ±0.11)
 - strategy: 2026-10-06 · **double_bottom_measured** · 5Y -0.04R/tr ±0.03 on 2033, 10Y -0.05R/tr ±0.02 on 3737: both long periods below 0 (3Y -0.02 on 1200)
 - strategy: 2026-10-06 · **btc_night_drift** · 3Y -0.02R/tr, 90% CI [-0.052, +0.009] on 734 trades, 1Y -0.03R on 260 (results/data/backtests.csv): no edge after costs; a 1h45m hold pays BTC's ~30-dollar spread and slippage each way, which the published gross effect (Padysak & Vojtko) never covered; stuck in the backfill (5Y/10Y skipped, the 3Y interval touches 0), archived by hand (PLAN improvement 5)
-- strategy: 2026-10-03 · **vwap_reversion** · 3Y -0.06R/tr ±0.03 on 2345 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02)
-- strategy: 2026-10-03 · **supertrend_adx** · 3Y -0.06R/tr ±0.02 on 5185 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02)
-- strategy: 2026-10-03 · **squeeze_breakout** · 3Y -0.08R/tr ±0.04 on 2999 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02)
-- strategy: 2026-10-03 · **rsi2_reversion** · 3Y -0.06R/tr ±0.01 on 9811 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02)
-- strategy: 2026-10-03 · **pdh_pdl_sweep** · 3Y -0.14R/tr ±0.04 on 3219 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02)
-- strategy: 2026-10-03 · **london_breakout** · 3Y -0.11R/tr ±0.05 on 1647 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02)
-- strategy: 2026-10-03 · **intraday_momentum** · 3Y -0.08R/tr ±0.04 on 1599 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02)
-- strategy: 2026-10-03 · **ema_pullback** · 3Y -0.10R/tr ±0.02 on 9612 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02)
-- strategy: 2026-10-03 · **donchian_trend** · 3Y -0.05R/tr ±0.04 on 4683 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02)
 - formation: 2026-10-17 · **vol_control_relever** · superseded by vol_control_relever_wide (the same claim on more data: needs_more_data); 55 events; excess +0.06 R
 - formation: 2026-10-17 · **trend_consensus_flip** · rejected; 767 events; excess +0.01 R; as a trade -0.02R after costs on 863
 - formation: 2026-10-17 · **silver_r12_last_half_hour_momentum** · rejected; 2,450 events; excess +0.00 R; as a trade -0.47R after costs on 2,434
@@ -571,29 +565,6 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - formation: 2026-10-06 · **asian_range_judas_swing** · 9,447 events, excess -0.01 R [-0.03,+0.01]; as a trade -0.30R after costs on 14,653
 - formation: 2026-10-05 · **xtiusd_friday_afternoon_long** · no edge: excess +0.02 ATR on 439 Fridays (90% CI [-0.01,+0.04]), q 0.62; 1st half +0.05, 2nd half -0.02: faded
 - formation: 2026-10-05 · **nfp_first15_continuation** · no direction after NFP: excess -0.00 ATR on 192 events (90% CI [-0.10,+0.09]), q 0.98, no symbol or half positive; only volatility: 28% vs 18% reach 0.5 ATR
-- formation: 2026-10-03 · **xtiusd_last_half_hour_momentum** · rejected: no edge: excess -0.02 ATR, 90% CI top -0.00 < 0.1
-- formation: 2026-10-03 · **wide_range_bar_followthrough** · rejected: edge +0.02 ATR (q 0.094) doesn't pay: -0.20R after costs
-- formation: 2026-10-03 · **vwap_reclaim_continuation** · rejected: no edge: excess +0.02 ATR, 90% CI top +0.04 < 0.1
-- formation: 2026-10-03 · **usdjpy_gotobi_prefix_rise** · rejected: edge +0.60 ATR (q 0.005) doesn't pay: -0.50R after costs; with a 2.76-ATR stop -0.19R
-- formation: 2026-10-03 · **rsi2_oversold_uptrend** · rejected: no edge: excess +0.02 ATR, 90% CI top +0.06 < 0.1
-- formation: 2026-10-03 · **round_number_stop_run_fx** · rejected: no edge: excess +0.00 ATR, 90% CI top +0.03 < 0.1
-- formation: 2026-10-03 · **round_number_reaction_gold** · rejected: no edge: excess +0.01 ATR, 90% CI top +0.06 < 0.1
-- formation: 2026-10-03 · **pin_bar_rejection** · rejected: no edge: excess -0.02 ATR, 90% CI top +0.01 < 0.1
-- formation: 2026-10-03 · **pdh_sweep_reversal** · rejected: no edge: excess +0.03 ATR, 90% CI top +0.09 < 0.1
-- formation: 2026-10-03 · **nr7_breakout** (+ its inverse) · rejected (its inverse too): moves the other way: excess -0.02 ATR (q 0.001); the inverse nr7_breakout_inverse: rejected
-- formation: 2026-10-03 · **nas100_orb_breakout** · rejected: edge +0.44 ATR (q 0.075) doesn't pay: -0.14R after costs
-- formation: 2026-10-03 · **nas100_last_half_hour_momentum** · rejected: no edge: excess -0.05 ATR, 90% CI top +0.00 < 0.1
-- formation: 2026-10-03 · **london_fix_reversal** · rejected: no edge: excess +0.03 ATR, 90% CI top +0.08 < 0.1
-- formation: 2026-10-03 · **key_reversal_bar** · rejected: no edge: excess +0.01 ATR, 90% CI top +0.10 < 0.1
-- formation: 2026-10-03 · **inside_bar_breakout** (+ its inverse) · rejected (its inverse too): moves the other way: excess -0.03 ATR (q 0.001); the inverse inside_bar_breakout_inverse: rejected
-- formation: 2026-10-03 · **engulfing_at_extreme** · rejected: no edge: excess -0.04 ATR, 90% CI top -0.01 < 0.1
-- formation: 2026-10-03 · **donchian20_breakout_continuation** · rejected: no edge: excess +0.02 ATR, 90% CI top +0.06 < 0.1
-- formation: 2026-10-03 · **bull_bear_flag** · rejected: no edge: excess +0.02 ATR, 90% CI top +0.07 < 0.1
-- formation: 2026-10-03 · **btc_weekend_monday_fade** · rejected: no edge: excess -0.26 ATR, 90% CI top -0.06 < 0.1
-- formation: 2026-10-03 · **breakout_retest_pd_level** · rejected: no edge: excess -0.01 ATR, 90% CI top +0.06 < 0.1
-- formation: 2026-10-03 · **bb_keltner_squeeze_release** · rejected: no edge: excess +0.01 ATR, 90% CI top +0.04 < 0.1
-- formation: 2026-10-03 · **atr_spike_mean_reversion** · rejected: no edge: excess -0.29 ATR, 90% CI top +0.03 < 0.1
-- formation: 2026-10-03 · **asian_range_london_breakout** · rejected: no edge: excess -0.12 ATR, 90% CI top -0.02 < 0.1
 
 ## Looks broken, not failed (never archived: a fix, or the Inventor)
 - strategy **apex_180d_breakout**: v1: 31 trades over 10Y (under 100): untestable, the rules are too narrow
@@ -618,7 +589,6 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - **gaussian_macd_rsi**: 3Y +0.052R/tr on 123 works now, but 10Y -3.9R (-0.01R/tr) on 455: a new regime, or luck? (with the Inventor since 2026-10-13)
 - **ger40_ma_stack_rsi_engulf_long**: 3Y +0.099R/tr on 182 works now, but 10Y -1.9R (-0.00R/tr) on 537: a new regime, or luck? (with the Inventor since 2026-10-12)
 - **gold_day_session_trend**: 3Y +0.177R/tr on 182 works now, but 10Y -28.0R (-0.03R/tr) on 870: a new regime, or luck? (with the Inventor since 2026-10-12)
-- **gold_pullback_window**: 3Y +0.070R/tr on 1379 works now, but 10Y -596.4R (-0.13R/tr) on 4725: a new regime, or luck? (with the Inventor since 2026-10-11)
 - **ichimoku_chikou_kijun_di**: 3Y +0.043R/tr on 157 works now, but 10Y -32.6R (-0.06R/tr) on 546: a new regime, or luck? (with the Inventor since 2026-10-13)
 - **ichimoku_dax_kumo**: 3Y +0.040R/tr on 124 works now, but 10Y -17.5R (-0.04R/tr) on 470: a new regime, or luck? (with the Inventor since 2026-10-13)
 - **ichimoku_tk_cloud**: 3Y +0.159R/tr on 1451 works now, but 10Y -97.3R (-0.02R/tr) on 4506: a new regime, or luck? (with the Inventor since 2026-10-13)
@@ -631,15 +601,14 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - **m15_exhaustion_reversal**: 10Y done with 17 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-15)
 - **nas100_macd_us_session**: 3Y +0.036R/tr on 371 works now, but 10Y -40.8R (-0.03R/tr) on 1207: a new regime, or luck? (with the Inventor since 2026-10-14)
 - **pension_rebalance_month_end**: 3Y -0.038R/tr on 130 (not above +0.02), but 10Y +0.3R (+0.00R/tr) on 425: an edge that faded? (with the Inventor since 2026-10-15)
-- **rsi_trend_pullback**: 3Y +0.042R/tr on 1517 works now, but 10Y -159.2R (-0.03R/tr) on 4713: a new regime, or luck? (with the Inventor since 2026-10-11)
 - **tsmom_sign_12m_monthly**: 3Y +0.057R/tr on 206 works now, but 10Y -16.9R (-0.02R/tr) on 686: a new regime, or luck? (with the Inventor since 2026-10-15)
 - **turtle_fixed_bracket**: 3Y +0.043R/tr on 280 works now, but 10Y -66.0R (-0.07R/tr) on 891: a new regime, or luck? (with the Inventor since 2026-10-13)
 - **xagusd_h1_ema_cross**: 10Y done with 16 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-17)
 - **xauusd_cme_reopen_drift**: 3Y +0.021R/tr on 609 works now, but 10Y -69.4R (-0.03R/tr) on 2046: a new regime, or luck? (with the Inventor since 2026-10-16)
 - **xauusd_h1_trend_follow_or**: 3Y +0.028R/tr on 735 works now, but 10Y -104.6R (-0.05R/tr) on 2242: a new regime, or luck? (with the Inventor since 2026-10-15)
 - **xauusd_vwap_ema_regime**: 3Y +0.065R/tr on 1219 works now, but 10Y -395.0R (-0.09R/tr) on 4237: a new regime, or luck? (with the Inventor since 2026-10-13)
-- **xrp_d1_adx_directional**: 10Y done with 59 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-11)
-- **xrp_d1_bb_breakout**: 10Y done with 60 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-11)
+- **xrp_d1_adx_directional**: 10Y done with 59 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-18)
+- **xrp_d1_bb_breakout**: 10Y done with 60 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-18)
 
 ## Formations inconclusive on the full period (a strategy test, or archive)
 - **fear_index_extreme_fear_rebound_wide**: inconclusive: excess +0.17 R, q 0.587; as a trade +0.08R after costs on 1024

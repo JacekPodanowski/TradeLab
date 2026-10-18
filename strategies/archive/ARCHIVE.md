@@ -141,3 +141,5 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-17 · **macd_v_70_77** · 10Y -0.036R/tr on 135 (not above +0.02: no edge now), 10Y -4.9R (-0.04R/tr) on 135: none overall
 - 2026-10-17 · **bear_year_breakdown_reversal** · 10Y -0.097R/tr on 155 (not above +0.02: no edge now), 10Y -15.1R (-0.10R/tr) on 155: none overall
 - 2026-10-17 · **xtiusd_tue_thu_range_dip** · 10Y -0.00R/tr ±0.12 on 58 (under 100, 15 months of XTIUSD bars missing): no edge; the abnormal-drop reversal family is closed for oil too (daily_abnormal_return_reversal -0.12R)
+- 2026-10-18 · **gold_pullback_window** · 3Y +0.070R/tr on 1379 works now, but 10Y -596.4R (-0.13R/tr) on 4725: a new regime, or luck?; 7 days with the Inventor, no new version
+- 2026-10-18 · **rsi_trend_pullback** · 3Y +0.042R/tr on 1517 works now, but 10Y -159.2R (-0.03R/tr) on 4713: a new regime, or luck?; 7 days with the Inventor, no new version
