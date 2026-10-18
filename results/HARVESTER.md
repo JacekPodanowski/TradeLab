@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** free limit hit: waiting until 2026-10-18T12:58:42Z
+**Agent:** free limit hit: waiting until 2026-10-18T13:59:59Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -14,11 +14,11 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `crypto-btc-eth-h4-d1-published-trend-rules-b` | failed (2 tries): give it a new id to run it again |
 | `why-intraday-index-edges-vanish-after-costs-b` | failed (2 tries): give it a new id to run it again |
 | `levels-close-confirmed-break-and-flip-evidence` | result in research/inbox/free/levels-close-confirmed-break-and-flip-evidence.md (2026-10-15) · 21 searches of about 10 |
-| `explore-20261018-0752` | failed (2 tries): give it a new id to run it again |
 | `explore-20261018-0854` | failed (2 tries): give it a new id to run it again |
 | `explore-20261018-0956` | failed (2 tries): give it a new id to run it again |
 | `explore-20261018-1057` | failed (2 tries): give it a new id to run it again |
 | `explore-20261018-1158` | failed (2 tries): give it a new id to run it again |
+| `explore-20261018-1258` | failed (2 tries): give it a new id to run it again |
 
 ## Imports
 
