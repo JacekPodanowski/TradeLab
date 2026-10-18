@@ -2,15 +2,15 @@
 
 What the Lab produced since the Manager's and the Inventor's last run, then the decisions left for each. Read this first, open a report only for a line that needs it (MANAGER.md 0, INVENTOR.md 0). Written by lab-sync; numbers are the analyzer's.
 
-Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only (at the measured speed).
+Research queue: empty: the cores are free.
 
 ## Manager: since its last run (2026-10-17 23:11, 9299e40)
 - backfill: 5 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
+  - keltner_breakout@v13 (new): 3Y +0.22R/tr ±0.10 on 837 · 5Y +0.21R/tr ±0.10 on 937 · 10Y +0.19R/tr ±0.07 on 1721
   - supertrend_ema200_trend@v14 (new): 3Y +0.30R/tr ±0.13 on 398 · 5Y +0.27R/tr ±0.13 on 438 · 10Y +0.27R/tr ±0.11 on 717
   - xauusd_h4_donchian@v7 (new): 3Y +0.58R/tr ±0.25 on 95 · 5Y +0.53R/tr ±0.24 on 100 · 10Y +0.31R/tr ±0.19 on 160
-  - xauusd_h4_breakout_ema@v3 (new): 3Y +0.46R/tr ±0.23 on 106 · 5Y +0.42R/tr ±0.22 on 111 · 10Y +0.27R/tr ±0.17 on 178
   - … 2 more
-- job answers: 16 new → results/jobs/<name>.md: auto-placebo-nas100_macd_session-v3, auto-placebo-supertrend_ema200_trend-v14, auto-placebo-xauusd_h4_breakout_ema-v3 …
+- job answers: 17 new → results/jobs/<name>.md: auto-placebo-nas100_macd_session-v3, auto-placebo-supertrend_ema200_trend-v14, auto-placebo-xauusd_h4_breakout_ema-v3 …
 - evolver: 3 search(es) → results/EVOLVER.md: 1 kept, 2 refused, 0 error(s)
   - nas100_macd_session: nothing (no evolution: no step better on train, at full and half steps)
 - drafts from the free agents → research/intake.jsonl: 2 archived
@@ -28,11 +28,11 @@ Decisions left for the Manager:
 
 ## Inventor: since its last run (2026-10-18 00:10, 6a51156)
 - backfill: 5 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
+  - keltner_breakout@v13 (new): 3Y +0.22R/tr ±0.10 on 837 · 5Y +0.21R/tr ±0.10 on 937 · 10Y +0.19R/tr ±0.07 on 1721
   - supertrend_ema200_trend@v14 (new): 3Y +0.30R/tr ±0.13 on 398 · 5Y +0.27R/tr ±0.13 on 438 · 10Y +0.27R/tr ±0.11 on 717
   - xauusd_h4_donchian@v7 (new): 3Y +0.58R/tr ±0.25 on 95 · 5Y +0.53R/tr ±0.24 on 100 · 10Y +0.31R/tr ±0.19 on 160
-  - xauusd_h4_breakout_ema@v3 (new): 3Y +0.46R/tr ±0.23 on 106 · 5Y +0.42R/tr ±0.22 on 111 · 10Y +0.27R/tr ±0.17 on 178
   - … 2 more
-- job answers: 16 new → results/jobs/<name>.md: auto-placebo-nas100_macd_session-v3, auto-placebo-supertrend_ema200_trend-v14, auto-placebo-xauusd_h4_breakout_ema-v3 …
+- job answers: 17 new → results/jobs/<name>.md: auto-placebo-nas100_macd_session-v3, auto-placebo-supertrend_ema200_trend-v14, auto-placebo-xauusd_h4_breakout_ema-v3 …
 - evolver: 3 search(es) → results/EVOLVER.md: 1 kept, 2 refused, 0 error(s)
   - nas100_macd_session: nothing (no evolution: no step better on train, at full and half steps)
 - drafts from the free agents → research/intake.jsonl: 2 archived
