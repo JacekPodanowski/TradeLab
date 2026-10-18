@@ -5,11 +5,11 @@ What the Lab produced since the Executor's and the Inventor's last run, then the
 Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only (at the measured speed).
 
 ## Executor: since its last run (2026-10-17 23:11, 9299e40)
-- backfill: 8 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
+- backfill: 15 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
   - keltner_breakout@v13 (new): 3Y +0.22R/tr ±0.10 on 837 · 5Y +0.21R/tr ±0.10 on 937 · 10Y +0.19R/tr ±0.07 on 1721
   - index_orb@v5 (new): 3Y +0.16R/tr ±0.17 on 428 · 5Y +0.19R/tr ±0.14 on 628 · 10Y +0.22R/tr ±0.11 on 1116
   - supertrend_ema200_trend@v14 (new): 3Y +0.30R/tr ±0.13 on 398 · 5Y +0.27R/tr ±0.13 on 438 · 10Y +0.27R/tr ±0.11 on 717
-  - … 5 more
+  - … 12 more
 - formation verdicts: 2 new or moved → results/formations/INDEX.md:
   - cta_month_turn_strong_year: needs_more_data (inconclusive: excess +0.06 R, q 0.409; as a trade +0.02R after costs on 635)
   - cta_month_turn_strong_year_wide: needs_more_data (inconclusive: excess +0.05 R, q 0.535; as a trade -0.02R after costs on 1000)
