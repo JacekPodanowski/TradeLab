@@ -1,7 +1,7 @@
 ---
-at: 2026-10-18 00:30 UTC
-lab: ok
-by: Inventor (Opus 5.5)
+at: 2026-10-18 02:40 UTC
+lab: not checked (a build run)
+by: Developer (Opus 5.5)
 ---
-# The trend strength gate works better in units of volatility
-**The strength law holds on the backfills:** keltner v11 scores 3.46 / 3.41 / 3.71 and supertrend v13 scores 3.70 / 3.71 / 3.94 (3Y / 5Y / 10Y), both above their parents, with placebo and timing p 0.001. **Measured against the year's own volatility, the gate is cleaner** (keltner 10Y 3.87, and the trades it removes lose -0.11R). So I sent **keltner v13 and supertrend v14** with that gate, plus the % gate on both gold breakouts and nas100_macd_session. Four jobs check the threshold, the rest of the library, index_orb's exception and supertrend's shorts. Dead: the oil strong-year fade, and the strength gate on new markets.
+# The Lab can now price a cheaper entry for every strategy
+**A new research job, `job: execution`, tries each version with a limit entry at the signal price** (offset 0 or 2 points, waiting 1 or 3 bars, then a market order or no trade) beside its own market entry. It pairs the trades signal by signal: **what each limit saves a trade, and what the trades it misses were worth** (a breakout that never comes back is often the best one). Every variant counts as a trial, carries its swing score, and **results/EXECUTION.md** sets each version's best entry beside the slippage the demo measured. Five jobs are queued, one for each demo version (index_orb, supertrend, ger40, keltner, tokyo). A winner still goes through the switch rule, and it trades only once the Trader can place such orders (T-160). **Waiting for you: I-027**, one line in each routine's file so that every run checks TODO.md before its commit.

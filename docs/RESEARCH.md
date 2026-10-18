@@ -94,7 +94,7 @@ Once both jobs have answered, `switch_better` applies "a better version replaces
 `control/jobs/<id>.yaml` let the Manager use the Lab as an instrument (`src/tradelab/research/jobs.py`):
 
 ```yaml
-job: sweep                        # backtest | sweep | filter | placebo | metalabel  (walkforward, compare, replay: later)
+job: sweep                        # backtest | sweep | filter | placebo | metalabel | execution  (walkforward, compare, replay: later)
 question: "Is 10R still best on NAS100 after costs?"
 strategies: [index_orb@v1]        # a sweep: exactly one (or target: family@vN)
 symbols: [NAS100]                 # optional: the version's active symbols; a backtest, filter or placebo may name any other
@@ -126,6 +126,16 @@ job: metalabel
 question: "Can a model skip index_orb's losing trades?"
 strategies: [index_orb@v2]
 periods: [10Y]
+```
+
+- **Execution jobs** (`job: execution`, T-159, the Execution Lab, IDEAS.md D-03 parts 3 and 5; `src/tradelab/research/execution.py`): does a version pay less with a limit entry at the signal price than with its own market entry, and what were the trades a limit misses worth? Each variant is the version with every entry (base and overrides) `order: {type: limit, offset_ticks: k, wait_bars: n, then: market | skip}` (STRATEGY_FORMAT.md §3.8, T-158: a trade-through fills at the limit, a touch is no fill), named `limit <k>t <n>b <then>`; `orders:` sets the grid (default `{offset_ticks: [0, 2], wait_bars: [1, 3], then: [market, skip]}`, 8 variants; k 0-50 points, n 1-20 bars). Its runs keep each trade's signal bar (`backtest(twin=True)`), so the variants' trades pair with the version's by signal and side: per variant and period the **R saved** a paired trade ±90% (the limit's better price, or the fallback's later one), the version's trades the variant **missed** with their mean R (the breakouts that never came back are often the best), the **extra** trades, and the limits filled / turned to market / missed; with the swing score against the version's. **best** = the variant whose score beats the version's in every period on ≥ 100 trades and a total above 0; a screen only: a winner becomes `vN+1` by the better-version switch (placebo, 3x slippage), and it trades once the Trader places such entries (T-160). Every variant is counted for the FDR and keeps its daily R like a sweep's. A version whose own entry is a stop or a priced limit, a mirrored side or a python `on_bar` is refused. results/EXECUTION.md (REPORTS.md) gathers the answers with the demo's measured slippage. Example: `control/jobs/execution-index-orb-v2.yaml`.
+
+```yaml
+job: execution
+question: "Does index_orb@v2 pay less with a limit at the signal price?"
+strategies: [index_orb@v2]
+periods: [3Y, 5Y, 10Y]
+orders: {offset_ticks: [0, 2], wait_bars: [1, 3], then: [market, skip]}    # optional: the default
 ```
 
 - **Cost stress** (`costs:`, tools audit A-25): the job's runs use these values for the named symbols instead of `config/costs.yaml`'s (swaps and the hourly spread factors stay the symbol's own). A stress test only adds costs: a value below the model's, an unknown field or a symbol the job doesn't run is refused. The answer names the stressed costs under its question.

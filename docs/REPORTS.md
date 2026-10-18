@@ -197,6 +197,17 @@ in the sealed holdout, which only this execution check reads: never a trial, nev
   the mean R gap is below minus the version's 3Y interval half-width (over all its tracks): a cost the backtest
   misses, a For you line for the Manager; else `within`.
 
+## EXECUTION.md (when an execution job closes: the Execution Lab, T-159)
+
+`research/execution.py` `report`, from every answered `job: execution` (data/research/jobs/state.json; a version's
+newest job only): per version what it pays now (the model's round trip a trade in R, and the demo's measured
+market-entry slippage per symbol from results/data/costs_measured.csv, T-157) and each entry it was tried with
+(`own (market)`, then `limit <k>t <n>b <then>`): N, mean R ±90%, the swing score, the signals paired with the
+version's, the R saved a paired trade ±90%, the version's trades the limit missed with their mean R, and the limits
+filled / turned to market / missed. **best** = the variant whose score beats the version's in every period on ≥ 100
+trades and a total above 0: a candidate for a new version, made one only by the better-version switch; it trades only
+once the Trader places such entries (T-160). How the job works: RESEARCH.md → Research jobs.
+
 ## REVIEW.md
 
 Items that need a human only. Each has a recommendation and the one-line reason:

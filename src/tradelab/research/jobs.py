@@ -2,7 +2,7 @@
 
 A job is a file `control/jobs/<id>.yaml`:
 
-    job: sweep                       # backtest | sweep | filter | placebo | metalabel
+    job: sweep                       # backtest | sweep | filter | placebo | metalabel | execution
     question: "Is 10R still best on NAS100 after costs?"
     strategies: [index_orb@v1]       # sweep: exactly one; backtest, filter: any number
     symbols: [NAS100]                # optional: the version's active symbols (a backtest or placebo: any active one,
@@ -16,6 +16,7 @@ A job is a file `control/jobs/<id>.yaml`:
     filters: {trend_h4: {long: "big.dir == 1", short: "big.dir == -1"}, room: "lv.count > 2"}   # filter only
     draws: 2000                      # placebo only: random direction draws (200-20000)
     timing: true                     # placebo only: also the random-moment placebo (the `anytime` twin)
+    orders: {offset_ticks: [0, 2], wait_bars: [1, 3], then: [market, skip]}    # execution only (its default grid)
 
 A filter job asks whether a condition (a detector: levels, the trend) makes existing strategies better: each
 filter runs as two variants beside the version itself, `+name` (the version with the filter added: the trades
@@ -44,6 +45,10 @@ whenever it is flat and the version's filters pass (every entry trigger set to t
 and exits; a two-sided version gets one twin per side, `anytime_long` and `anytime_short`), and the version's mean R
 ranks among random sets of as many `anytime` trades per track and side (evidence.stats.timing_placebo). A long-only version in a market that rose beats the direction placebo by the drift
 alone (xauusd_h4_donchian, gold 2016-2026); this asks whether its trigger picks better moments than any moment.
+
+An execution job (T-159, the Execution Lab) asks whether a version pays less with a limit entry at the signal price
+than with its own market entry, and what the trades a limit misses were worth: research/execution.py has the variants,
+the pairing by signal and results/EXECUTION.md. Its variants are counted, keep their daily R and scores like a sweep's.
 
 Every run (strategy or variant x symbol x timeframe x period) goes through backtest.run.backtest; the answer is
 `results/jobs/<id>.md`, and one line of it goes into every knowledge rule whose `Tested by` names the job
@@ -82,10 +87,10 @@ from .backfill import PERIODS, holdout_start, period_range
 
 log = logging.getLogger("tradelab.jobs")
 UTC = timezone.utc
-KINDS = ("backtest", "sweep", "filter", "placebo", "metalabel")
+KINDS = ("backtest", "sweep", "filter", "placebo", "metalabel", "execution")
 LATER = ("walkforward", "compare", "replay")
 KEYS = {"job", "question", "strategies", "target", "symbols", "timeframes", "periods", "params", "costs",
-        "indicators", "filters", "draws", "timing"}
+        "indicators", "filters", "draws", "timing", "orders"}
 COST_KEYS = ("spread", "commission", "slippage")
 MAX_RUNS = 200                         # one job; more is several jobs
 MIN_TRADES = 100                       # below this nothing is concluded (docs/EVOLUTION.md)
@@ -208,12 +213,20 @@ def parse(root: Path, path: Path, now: datetime | None = None) -> Job:
             raise JobError("params: only a sweep varies parameters (job: sweep)")
         if kind != "filter" and (doc.get("filters") or doc.get("indicators")):
             raise JobError("filters: / indicators: belong to a filter job (job: filter)")
+        if kind != "execution" and doc.get("orders") is not None:
+            raise JobError("orders: belongs to an execution job (job: execution)")
         if kind == "sweep":
             variants = _variants(root, name, sdoc, doc.get("params"))
         elif kind == "filter":
             variants = _filter_variants(name, sdoc, doc.get("indicators"), doc.get("filters"), syms[0], tfs[0])
         elif kind == "placebo":
             variants = _placebo_variants(name, sdoc, syms[0], tfs[0], job.timing)
+        elif kind == "execution":
+            from .execution import ExecutionError, variants as execution_variants
+            try:
+                variants = execution_variants(name, sdoc, doc.get("orders"), syms[0], tfs[0])
+            except ExecutionError as e:
+                raise JobError(str(e)) from None
         else:
             variants = {"base": sdoc}
         for v, vdoc in variants.items():
@@ -649,7 +662,8 @@ def open_job(root: Path, data: Path, path: Path, now: datetime | None = None) ->
 
 def unit(job: Job, r: Run) -> tuple:
     """One run as a backtest unit (evolver/pool._one's job tuple), the cost stress included."""
-    kw = ({"costs": job.costs} if job.costs else {}) | ({"features": True} if job.kind == "metalabel" else {})
+    kw = (({"costs": job.costs} if job.costs else {}) | ({"features": True} if job.kind == "metalabel" else {})
+          | ({"twin": True} if job.kind == "execution" else {}))
     return (job.docs[(r.strategy, r.variant)] if r.variant != "base" else str(job.paths[r.strategy]),
             r.symbol, r.tf, r.start.isoformat(), r.end.isoformat(), kw)
 
@@ -666,7 +680,10 @@ def store_run(job: Job, rec: dict, r: Run, got: tuple) -> None:
             fs = s.get("trade_features") or []
             rec["runs"][r.key]["log"] = [[t[0], t[1], t[3], fs[i] if i < len(fs) else None]
                                          for i, t in enumerate(s.get("trade_log") or [])]
-        if job.kind in ("sweep", "filter"):                      # the luck bootstrap's input and each variant's score
+        if job.kind == "execution":                              # signal bar, side, R: the pairing by signal
+            from .execution import trade_log
+            rec["runs"][r.key]["log"] = trade_log(s)
+        if job.kind in ("sweep", "filter", "execution"):         # the luck bootstrap's input and each variant's score
             from ..evolver.score import cell_series
             sr = cell_series(s) or {}
             rec["runs"][r.key]["daily"] = [[d, round(v, 4)] for d, v in sr.items()]
@@ -702,13 +719,24 @@ def close_job(root: Path, data: Path, job: Job) -> str:
         rec["metalabel"] = metalabel_results(root, job, rec)
         _save(data, st)
         _count_meta(data, job, rec)
-    if job.kind in ("sweep", "filter"):
+    if job.kind in ("sweep", "filter", "execution"):
         _count_variants(data, job, rec)
         _save_daily(data, job, rec)
         rec["scores"] = _scores(job, rec)
         for x in rec["runs"].values():
             x.pop("daily", None)
         _save(data, st)
+    if job.kind == "execution":
+        from . import execution
+        rows = execution.results(job, rec)
+        rec["execution"] = {"rows": rows, "best": execution.best(rows)}
+        for x in rec["runs"].values():                           # the pairing is done: the trades leave the state
+            x.pop("log", None)
+        _save(data, st)
+        try:
+            execution.report(root, data)
+        except Exception as e:                                    # noqa: BLE001  the job's answer stands without it
+            log.warning("job %s: results/EXECUTION.md: %s", job.id, e)
     write_answer(root, job, rec)
     try:
         from ..knowledge import record_result
@@ -800,7 +828,7 @@ def _count_variants(data: Path, job: Job, rec: dict) -> None:
 def _keeps_daily(job: Job, r: Run) -> bool:
     """A run whose daily R the luck bootstrap reads: a sweep's variant or a filter's `+`, on a luck period."""
     from .luck import PERIODS as LP
-    return (job.kind in ("sweep", "filter") and r.variant != "base" and not r.variant.startswith("-")
+    return (job.kind in ("sweep", "filter", "execution") and r.variant != "base" and not r.variant.startswith("-")
             and r.period in LP)
 
 
@@ -1014,7 +1042,14 @@ def write_answer(root: Path, job: Job, rec: dict) -> Path:
         lines.append(f"tried {tried} variants besides the version itself: the best of {tried + 1} flatters itself "
                      "(counted for the evolver's FDR in data/research/jobs/variants.jsonl); a difference inside "
                      "the intervals is noise.")
-    scores = rec.get("scores") if job.kind in ("sweep", "filter") else None
+    if job.kind == "execution":
+        lines.append(f"execution: each variant is the version with every entry a limit at the signal price (`limit <k>t "
+                     "<n>b <then>`: k points better than the market order would pay, waiting n bars, then a market "
+                     "order or no trade); a touch is no fill. Its trades pair with the version's by signal: `saved` = "
+                     "the R a trade saved on the signals both traded, `missed` = the version's R on the signals the "
+                     f"variant never traded. Every variant is counted for the evolver's FDR ({tried} here); a winner "
+                     "becomes a version only by the better-version switch (results/EXECUTION.md).")
+    scores = rec.get("scores") if job.kind in ("sweep", "filter", "execution") else None
     if scores is not None:
         lines.append("score = the swing score of the variant's tracks together, total R ÷ (sd of daily R × √days): the "
                      "measure the better-version switch compares (CLAUDE.md task F); a version wins on a higher score, "
@@ -1081,6 +1116,27 @@ def write_answer(root: Path, job: Job, rec: dict) -> Path:
             if m["splits"]:
                 lines.append("| | | reads: " + ", ".join(f"{k} {v}" for k, v in list(m["splits"].items())[:5])
                              + " | | | | | | | | |")
+    if job.kind == "execution":
+        ex = rec.get("execution") or {}
+        lines += ["", "## Execution: each limit entry against the version's own (tracks pooled)",
+                  "| strategy | variant | period | paired | saved R/tr ±90% | missed | missed mean R ±90% | extra | "
+                  "limits filled / to market / missed | score vs base |", "|---|---|---|---|---|---|---|---|---|---|"]
+        base = {(x["strategy"], x["period"]): x.get("score") for x in ex.get("rows") or [] if x["variant"] == "base"}
+        for x in ex.get("rows") or []:
+            if x["variant"] == "base":
+                continue
+            f = lambda m, h: "-" if m is None else f"{m:+.3f}" + (f" ±{h:.3f}" if h is not None else "")  # noqa: E731
+            b, sc = base.get((x["strategy"], x["period"])), x.get("score")
+            vs = "-" if b is None or sc is None else f"{sc - b:+.2f}"
+            lim = x.get("limits") or {}
+            lines.append(f"| {x['strategy']} | {x['variant']} | {x['period']} | {x['paired']} | "
+                         f"{f(x['saved'], x['saved_half'])} | {x['missed']} | {f(x['missed_mean'], x['missed_half'])} | "
+                         f"{x['extra']} | {lim.get('filled', 0)} / {lim.get('to_market', 0)} / {lim.get('missed', 0)} | {vs} |")
+        lines.append("")
+        for strat, pick in (ex.get("best") or {}).items():
+            lines.append(f"best for {strat}: " + (f"**{pick['variant']}** (its swing score beats the version's by "
+                                                  f"{pick['gain']:+.2f} or more in every period)" if pick.get("variant")
+                                                  else "none: no limit entry beats the version's own in every period"))
     lines += ["", "## Runs", "| strategy | variant | symbol | tf | period | N | R | mean R/tr ±90% | PF | max DD R | note |",
               "|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in job.runs:
@@ -1119,6 +1175,10 @@ def summary(root: Path, job: Job, rec: dict, most: int = 6) -> str:
                 tt = timing_placebo(*timing_samples(job, runs, strat, per), draws=job.draws)
                 if tt["n"]:
                     parts[-1] += f", timing: {_timing_verdict(tt)} (p {tt['p']:.3f})"
+    elif job.kind == "execution":
+        for strat, pick in ((rec.get("execution") or {}).get("best") or {}).items():
+            parts.append(f"{strat}: " + (f"best entry {pick['variant']} (score +{pick['gain']:.2f} or more in every "
+                                         "period)" if pick.get("variant") else "no limit entry beats its own"))
     elif job.kind == "metalabel":
         for key, m in (rec.get("metalabel") or {}).items():
             strat, per = key.split("|", 1)

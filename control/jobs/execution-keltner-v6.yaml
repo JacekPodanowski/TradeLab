@@ -1,0 +1,8 @@
+# The Execution Lab, parts 3 and 5 (T-159, IDEAS.md D-03): does this version pay less with a limit entry at the
+# signal price than with its own market entry, and what were the trades a limit misses worth? The default grid
+# (offset 0 / 2 points, wait 1 / 3 bars, then market / skip: 8 variants, each counted for the FDR). The answer and
+# results/EXECUTION.md name the best entry; only the better-version switch makes it a version. Developer 2026-10-18.
+job: execution
+question: "Does keltner_breakout@v6 (on the demo; fails 3x slippage on some tracks) pay less with a limit at the signal price? 5Y and 10Y only: 10 tracks x 9 entries x 3 periods is over the 200-run cap."
+strategies: [keltner_breakout@v6]
+periods: [5Y, 10Y]

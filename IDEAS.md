@@ -10,6 +10,20 @@ The Manager (TradeLab's AI) writes ideas here for making TradeLab better: automa
 
 ## Open: waiting for your decision (newest first)
 
+### I-027 · 2026-10-18 · BIG · PROPOSED (the AI team: the owner's decision): every routine runs `tradelab todo check` before its commit
+
+**Problem:** TODO.md is the team's shared map, and its rules (sections in order, no id twice, History at most 10 lines, slot headings) break a little in almost every run: this run's own History line made it 11 and only `tradelab todo check` (T-172, 2026-10-17) caught it. The check exists and `tradelab doctor` shows it, but no role file asks for it before a commit, so a broken TODO.md waits for the Keeper's next look (up to 12 hours) while every other routine reads it. T-172's History line says the role files' line waits for the owner's approval; nothing asked for that approval until now.
+
+**Proposal:** one line in the end-of-run steps of INVENTOR.md, DEVELOPER.md, MANAGER.md, KEEPER.md and RESEARCHER.md: "run `tradelab todo check` before the commit; fix what it names". No code: the check is built and clean on today's file.
+
+**Benefit:** TODO.md stays readable for every routine at every run; the Keeper's runs stop spending time on others' bookkeeping slips.
+
+**Effort:** S (five lines, one run) · **Risk:** none (read only; a second of each run) · **Touches:** INVENTOR.md, DEVELOPER.md, MANAGER.md, KEEPER.md, RESEARCHER.md
+
+**Po ludzku (PL):** **Co jest nie tak:** wspólna lista zadań (TODO.md) co chwilę łamie swoje własne zasady, bo agenci zapominają o porządku; narzędzie, które to sprawdza, już jest, ale żaden agent nie musi go uruchamiać. **Co proponuję:** jedna linijka w instrukcji każdego z pięciu agentów: przed zapisem zmian uruchom sprawdzenie listy i popraw to, co wskaże. **Co grozi, jeśli nic nie zrobimy:** bałagan w liście trwa do następnej wizyty Keepera i myli pozostałych agentów. **Co może pójść źle przy zmianie:** nic: sprawdzenie tylko czyta plik. **Co zyskujemy:** zawsze czytelna lista zadań dla całego zespołu.
+
+**Your decision:** PROPOSED
+
 ### I-026 · 2026-10-15 · BIG · APPROVED (owner, 2026-10-15) → T-156
 
 **Problem:** since the CI went (2026-10-14) every agent tests only what its change reaches, and red tests land on `main` between runs: on 2026-10-15 the Keeper found one (test_the_library_runs_on_synthetic_bars) and the Inventor spent part of its run fixing two. Nobody owns a red test, so the next agent that touches nearby code trips over it and pays for it.
