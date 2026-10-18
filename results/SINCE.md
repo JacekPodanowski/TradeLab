@@ -2,7 +2,7 @@
 
 What the Lab produced since the Executor's and the Inventor's last run, then the decisions left for each. Read this first, open a report only for a line that needs it (EXECUTOR.md 0, INVENTOR.md 0). Written by lab-sync; numbers are the analyzer's.
 
-Research queue: empty: the cores are free.
+Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only (at the measured speed).
 
 ## Executor: since its last run (2026-10-17 23:11, 9299e40)
 - backfill: 8 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
@@ -33,10 +33,11 @@ Decisions left for the Executor:
 - formations inconclusive on all 10 years: cta_month_turn_strong_year_wide, fear_index_extreme_fear_rebound_wide, fear_index_sharp_drop_rebound_wide, trend_crash_rebound_wide, vol_control_relever_wide …
 
 ## Inventor: since its last run (2026-10-18 06:19, c46c321)
-- backfill: 3 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
+- backfill: 10 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
   - index_orb@v5 (new): 3Y +0.16R/tr ±0.17 on 428 · 5Y +0.19R/tr ±0.14 on 628 · 10Y +0.22R/tr ±0.11 on 1116
   - nas100_macd_session@v4 (new): 3Y +0.07R/tr ±0.12 on 185 · 5Y +0.11R/tr ±0.10 on 269 · 10Y +0.08R/tr ±0.07 on 485
   - cta_month_turn_strong_year_f@v1 (new): 3Y -0.07R/tr ±0.07 on 236 · 5Y -0.04R/tr ±0.05 on 353 · 10Y +0.02R/tr ±0.04 on 635
+  - … 7 more
 - formation verdicts: 2 new or moved → results/formations/INDEX.md:
   - cta_month_turn_strong_year: needs_more_data (inconclusive: excess +0.06 R, q 0.409; as a trade +0.02R after costs on 635)
   - cta_month_turn_strong_year_wide: needs_more_data (inconclusive: excess +0.05 R, q 0.535; as a trade -0.02R after costs on 1000)
