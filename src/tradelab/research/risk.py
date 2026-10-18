@@ -125,6 +125,11 @@ def clusters(names: list[str], wk: dict[str, dict[int, float]], lo: int | None =
     for i, a in enumerate(names):
         for b in names[i + 1:]:
             rel[a, b] = rel[b, a] = related(pair(wk[a], wk[b], lo, hi))
+    return link(names, rel)
+
+
+def link(names: list[str], rel: dict[tuple[str, str], float]) -> list[list[str]]:
+    """Average linkage on any relation (1 = the line; both orders of each pair in `rel`): research/book.py too."""
     groups = [[n] for n in names]
     while len(groups) > 1:
         best, bi, bj = 0.0, -1, -1

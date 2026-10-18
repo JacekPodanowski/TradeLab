@@ -264,6 +264,12 @@ class ResearchWorker:
                 log.info("risk: results/RISK.md written")
         except Exception as e:                           # noqa: BLE001  never stops the research loop
             log.warning("risk: %s", e)
+        try:                                             # the book's map: daily R streams and who goes together
+            from .book import write as book              # (owner-chosen 2026-10-18, PLAN.md direction 11): once a day
+            if book(self.root, self.data, now):
+                log.info("book: results/BOOK.md written")
+        except Exception as e:                           # noqa: BLE001  never stops the research loop
+            log.warning("book: %s", e)
         try:                                             # equal-swing sizing: control/sizing.yaml, once a month
             from .sizing import update                   # (owner, 2026-10-12; I-024)
             if update(self.root):

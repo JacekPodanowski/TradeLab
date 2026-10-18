@@ -1,9 +1,9 @@
 # VPS errors, last 24h
-Written 2026-10-18 10:16 UTC on the VPS from `docker compose logs --since 24h`: errors and tracebacks of every service, grouped by their text (numbers, ids, paths and times stripped), the one most recently seen first. Secrets masked. A closer look: `tradelab ops ask logs service=<service> lines=200 --wait`.
+Written 2026-10-18 14:39 UTC on the VPS from `docker compose logs --since 24h`: errors and tracebacks of every service, grouped by their text (numbers, ids, paths and times stripped), the one most recently seen first. Secrets masked. A closer look: `tradelab ops ask logs service=<service> lines=200 --wait`.
 
-1 group(s), 1 error(s) in total.
+1 group(s), 2 error(s) in total.
 
-## 1. tradelab-dashboard · 1× · first 2026-10-18 10:04:09 UTC · last 2026-10-18 10:04:09 UTC
+## 1. tradelab-dashboard · 2× · first 2026-10-18 10:04:09 UTC · last 2026-10-18 11:53:45 UTC
 ```text
 ERROR:    Exception in ASGI application
                                    ~~~~~~~~~~~^^
@@ -20,5 +20,5 @@ ERROR:    Exception in ASGI application
   File "<frozen importlib._bootstrap>", line 1366, in _find_and_load
   File "<frozen importlib._bootstrap>", line 418, in __enter__
   File "<frozen importlib._bootstrap>", line 346, in acquire
-_frozen_importlib._DeadlockError: deadlock detected by _ModuleLock('<hidden>.analyzer.stats') at 138933852082512
+_frozen_importlib._DeadlockError: deadlock detected by _ModuleLock('<hidden>.analyzer.stats') at 126699942690384
 ```

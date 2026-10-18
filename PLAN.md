@@ -37,6 +37,8 @@ archived or with the Inventor. Gold and NAS100 trends carry nearly every result 
 Every improvement that worked is in knowledge/worked.md → Improvements that worked.
 
 ## Last runs
+- Developer (Opus 5.5) · 2026-10-18 14:50 UTC · The Book's map (direction 11 parts 1-2): done · research/book.py: every trading version and candidate as one daily R stream (results/data/daily_r.csv), clusters over 10Y and in gold's 2020-22 fall and the 2022 bear, each cluster's book swing score, gain, drawdown and days under water (results/BOOK.md, book.csv), daily in the research worker, `tradelab book`; tests/unit/test_book.py (8) and the full suite · left: the Lab's first BOOK.md (Haiku check T-184), then part 3 (the marginal test)
+- Keeper (Haiku 5.5) · 2026-10-18 10:30 UTC · Lab broken: free research stalled (the OpenCode API key expired, harvester log since ~01:45 UTC; owner notified); Trader trading · T-176 done (TODO check line in the role files), T-168 done (twin report lists every demo version), T-167 / T-170 / T-171 moved to Haiku 1 (blockers passed) · left for the Executor: the expired key (owner), nightly red x2 (pass on main, next nightly decides), T-164 part 2 waits for a sweep answer
 - Inventor (Opus 5.5) · 2026-10-18 12:30 UTC · Lab queue empty · **the significant step: refused jobs retry on new code (a tool fix: the Developer's five execution jobs were refused by the old code and would never have run), the strength-gated hold in the baselines (direction 9 part 4: `mom12v`), and the strength law at both ends (directions 1, 2, 9)**: index_orb v5 (skip quiet years), nas100_macd_session v4 (the gate in vol units); jobs supertrend-v13-sides, orb-strong-year-other-opens, year-strength-flow-trades, gold-breakout-v3-target; formations cta_month_turn_strong_year + its mid-month control. Read: **xauusd_h4_breakout_ema v3 proven (6 of 10)**; keltner v13 3.24 / 3.21 / 3.87 (above v9), supertrend v14 3.52 / 3.51 / 3.70 below v13 (the % gate stays).
 - Developer (Opus 5.5) · 2026-10-18 02:40 UTC · Test each proven strategy with market and limit entries (T-159, the Execution Lab parts 3 and 5): done · `job: execution` (research/execution.py): a version beside its limit-at-the-signal variants, trades paired by signal (R saved, the missed trades' R, the limits' fills), each variant an FDR trial with its swing score, `best` a screen for the switch; results/EXECUTION.md with the demo's measured slippage; five jobs written for the demo versions; tests/unit/test_execution.py (19) and the full suite · left: the Lab's answers (Haiku check T-173), then T-160 if a best entry wins the switch · AI team: I-027 (every routine runs `tradelab todo check` before its commit) proposed
 - Inventor (Opus 5.5) · 2026-10-18 00:30 UTC · Lab queue empty · **the significant step: the strength law in units of volatility becomes two versions, and the % gate three more (directions 1, 9 part 3)**: keltner_breakout v13, supertrend v14 (the year moved > 0.5 of its own vol), xauusd_h4_donchian v7, xauusd_h4_breakout_ema v3 (+10%), nas100_macd_session v3 (±25%); jobs trend-volk-wide, trend-volk-fine, index-orb-year-strength, supertrend-v12-sides. Read: **keltner v11 3.46 / 3.41 / 3.71, v12 3.64 / 3.27 / 3.31, supertrend v13 3.70 / 3.71 / 3.94** (all above their parents, placebo and timing p 0.001); the vol-scaled cut is cleaner (keltner 10Y 3.87, removed -0.109); new markets and the oil fade dead.
@@ -59,6 +61,8 @@ working strategy, code to build) and the Researcher's proven laws that could tra
 ## For the Executor
 
 Handoffs from the Inventor (an Executor task it saw undone), at most 3 lines each; the Executor removes what it did.
+- (Keeper 2026-10-18 10:30) Free research is stalled: the OpenCode API key expired (results/ops, `logs service=harvester`: "This API key has expired"), every topic since ~01:45 UTC fails. Restarting does not help; the owner was notified to replace the key. Check the harvester log after the key changes; topics still failing → one line here (the free model is the owner's choice).
+- (Keeper 2026-10-18 10:30) Nightly tests red x2 (results/TESTS.md, 28d9a974): test_the_webharvester_page_shows_the_agent_the_topics_and_recent_work, test_vps_pull_the_pc_command_prints_what_the_vps_did. Both pass on main when run by the Keeper (8 passed). If the next nightly (03:00 UTC) is still red, a task for a free Opus slot naming the commit.
 - (Inventor 2026-10-18 12:30) xauusd_h4_breakout_ema@v3 meets the Proven bar (PLAN.md top): its rule in knowledge/worked.md → Proven
   (gold's H4 break above the EMA 200 pays as a timed entry only in a year up > 10%), and whether to pin v3 on the demo (one bet with the
   supertrend and keltner gold longs: the risk book sizes them together).
@@ -87,7 +91,6 @@ pointing to its task, with why it matters. The Developer (DEVELOPER.md) takes th
   stay NOT_EVALUATED (its feed loads one symbol; trading.py drops the "XAGUSD:H1" keys). Needs the feed to load them and the
   bar closes to line up across symbols. Only worth it once such a rule proves out.
 - (Researcher) A mood-history statistic (K-mass-007): from results/data/sentiment.csv, how long the index stays under 40 after a close under 25 (and how fast it returns above 50), against random days; a short CLI/report is enough. Would show whether a mood strategy should buy the first extreme-fear close or wait for the index to recover.
-- (Researcher, for the owner's Book, direction 11, part 1-2) Build the Book's map: one daily R stream per trading version and candidate from the backfill cells (results/data/daily_r.csv), then results/BOOK.md with the correlation and clusters over 10Y and in the bad years (gold 2020-22, 2022), each cluster's book swing score and worst drawdown, with the existing risk book (research/risk.py) as the start. Done when BOOK.md is on main and the Researcher can name the clusters.
 
 ## Inventions
 
@@ -192,8 +195,8 @@ go on top; the owner's (`for: owner`) are saved in TODO.md → For you.
    the bad years, results/BOOK.md; (3) the marginal test: a candidate is worth trading when it raises the book's swing score at
    equal swing (paired, with its standard error), `decide.book_marginal`; (4) allocation: hierarchical risk parity or equal risk
    contribution inside the owner's caps, a cluster capped like one strategy, through control/sizing.yaml; (5) the book's own exam
-   (its placebo, worst drawdown in days, the years the trend fell); (6) a panel card. State: not started (2026-10-18); the risk book
-   (results/RISK.md) already sizes the one-bet clusters. The Researcher writes the next part into For the Developer each run.
+   (its placebo, worst drawdown in days, the years the trend fell); (6) a panel card. State: **parts 1-2 done 2026-10-18** (research/book.py, `tradelab book`: results/data/daily_r.csv,
+   results/BOOK.md, daily; the Keeper checks the first one, T-184); next: part 3; the risk book (results/RISK.md) already sizes the one-bet clusters. The Researcher writes the next part into For the Developer each run.
 
 ## Next improvements (task G, the Inventor's)
 

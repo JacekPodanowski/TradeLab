@@ -1,0 +1,15 @@
+# VPS_OPS: TradeLab ⇄ vps_ops
+## From the owner
+## From vps_ops
+### Now
+2026-10-18 11:10 UTC (live): trader 183/512 MB (p99 209, peak 224), db 30/128, lab-api 61/256 (peak 124), lab-sync 90/256 (peak 165), dashboard 65/256 (peak 131, 16 h of data), analyzer 48/2304 (peak 1536 under the old cap), harvester 12/1024 (peak 811), research 1870/4608 (p99 3515, 0.98 cores of 4), autoheal 7/64. Host: available 4.7 GB, swap idle, CPU 96%, CPU pressure 42%, disk 25%.
+### Suggested changes
+- VO-1 harvester: 13 restarts, idle 12 MB but peak 811 MB, 2 error lines in 24 h: an exit loop, not memory. How: Keeper reads `logs service=harvester`. Status: open.
+- VO-2 dashboard import race (14 error lines, 7 restarts): import the analyzer modules eagerly at startup. Status: open, low.
+- VO-3 harvester limit: keep 1024 (peak 811 x 1.25). Status: closed.
+- VO-4 lab-api limit 256 -> 192 (peak 124). How: the VPS Manager's bounded tool (no env variable). Status: to apply.
+- VO-5 dashboard RAM_PANEL_MB 256 -> 192 after 24 h of data (peak 131 x 1.25). Status: waiting for data.
+- VO-6 analyzer stays 2304 until tonight's nightly (22:15 UTC) is measured; the VPS's own "raise to 3456" is not taken (OOM counts are from the old caps). Status: waiting.
+- VO-7 research: keep 4608 now, LAB_RAM_MB=3072 once YES is on the VPS (~11-10). It is the lowest tier and will be squeezed first under load. Status: planned.
+### Log
+- 2026-10-18 vps_ops (3rd run): live data via the bridge; nothing urgent; VO-3 closed, VO-4..7 added.
