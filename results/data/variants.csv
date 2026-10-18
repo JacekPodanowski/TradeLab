@@ -11,8 +11,9 @@ pdh_pdl_sweep@v1,pdh_pdl_sweep,1,retired,general,5,40.0,0.1469,1.6154,0.3062,2,-
 rsi2_reversion@v1,rsi2_reversion,1,retired,general,23,60.9,-0.0095,0.7271,0.0804,3,-0.2443,0.2253,0.2253,0.97,-4.2,,0.0527,n<100,,0,,,,
 squeeze_breakout@v1,squeeze_breakout,1,retired,general,6,16.7,-0.7872,0.6008,0.1797,3,-1.3118,-0.2625,-0.2625,0.08,-4.72,,0.0151,n<100,,6,-0.5214,-0.7729,1.2517,0.6359
 supertrend_adx@v1,supertrend_adx,1,retired,general,12,33.3,-0.2383,0.6542,0.38,4,-1.1327,0.6561,0.6561,0.42,-4.89,,0.008,n<100,,0,,,,
+supertrend_ema200_trend@v10,supertrend_ema200_trend,10,challenger,general,1,0.0,-0.392,,,1,,,,0.0,-0.39,,0.0033,n<100,,0,,,,
 supertrend_ema200_trend@v4,supertrend_ema200_trend,4,retired,general,1,0.0,-1.0033,,,1,,,,0.0,-1.0,,0.0046,n<100,,0,,,,
 supertrend_ema200_trend@v7,supertrend_ema200_trend,7,retired,general,3,0.0,-0.8292,0.2956,0.1057,2,-1.4964,-0.162,-0.162,0.0,-2.49,,0.0071,n<100,,0,,,,
-supertrend_ema200_trend@v8,supertrend_ema200_trend,8,challenger,general,2,0.0,-0.5214,0.6628,,1,,,,0.0,-1.04,,0.0071,n<100,,0,,,,
-supertrend_ema200_trend@v9,supertrend_ema200_trend,9,champion,general,1,100.0,0.663,,,1,,,,,0.0,,-0.0117,n<100,,0,,,,
+supertrend_ema200_trend@v8,supertrend_ema200_trend,8,challenger,general,3,0.0,-0.5787,0.4791,0.0764,2,-1.0614,-0.0961,-0.0961,0.0,-1.74,,0.006,n<100,,0,,,,
+supertrend_ema200_trend@v9,supertrend_ema200_trend,9,champion,general,2,50.0,0.1782,0.6857,0.4849,2,-2.8831,3.2394,3.2394,2.16,-0.31,,-0.0139,n<100,,0,,,,
 vwap_reversion@v1,vwap_reversion,1,retired,general,1,100.0,0.4556,,,1,,,,,0.0,,-0.0186,n<100,,1,0.4518,0.4518,,

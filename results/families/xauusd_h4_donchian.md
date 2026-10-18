@@ -1,5 +1,5 @@
-# FAMILY xauusd_h4_donchian | GENERAL | versions 3/10
-[GENERAL] Works on: XAUUSD H4. Long only. v1 (an H4 close above the 20-bar high above the EMA 200, a 2-ATR stop, 2R) and one change: no entry while golds 12-month (252 daily bars) return is negative.
+# FAMILY xauusd_h4_donchian | GENERAL | versions 4/10
+[GENERAL] Works on: XAUUSD H4. Long only. v1 (an H4 close above the 20-bar high above the EMA 200, a 2-ATR stop, 2R) and one change: no entry while golds 12-month (252 daily bars) return is negative. v7: v6 and one change: the 12-month gate asks a return above 10%, not above 0.
 
 ## LINEAGE (live)
 -
@@ -22,8 +22,11 @@
 |xauusd_h4_donchian@v1|XAUUSD@H4|1Y|39|+0.70|+0.31..+1.08|2.7|n<100|
 |xauusd_h4_donchian@v4|XAUUSD@H4|1Y|39|+0.70|+0.31..+1.08|2.7|n<100|
 |xauusd_h4_donchian@v6|XAUUSD@H4|1Y|39|+0.70|+0.31..+1.08|2.7|n<100|
+|xauusd_h4_donchian@v7|XAUUSD@H4|1Y|39|+0.70|+0.31..+1.08|2.7|n<100|
 |xauusd_h4_donchian@v2|XAUUSD@H4|1Y|25|+0.65|+0.13..+1.16|2.4|n<100|
 |xauusd_h4_donchian@v5|XAUUSD@H4|1Y|40|+0.58|+0.23..+0.94|2.8|n<100|
+|xauusd_h4_donchian@v7|XAUUSD@H4|3Y|95|+0.58|+0.33..+0.83|2.2|n<100|
+|xauusd_h4_donchian@v7|XAUUSD@H4|5Y|100|+0.53|+0.28..+0.77|2.1|FAV|
 |xauusd_h4_donchian@v3|XAUUSD@H4|3Y|72|+0.51|+0.08..+0.93|2.1|n<100|
 |xauusd_h4_donchian@v1|XAUUSD@H4|3Y|103|+0.51|+0.27..+0.75|2.0|FAV|
 |xauusd_h4_donchian@v4|XAUUSD@H4|3Y|103|+0.51|+0.27..+0.75|2.0|FAV|
@@ -33,9 +36,6 @@
 |xauusd_h4_donchian@v6|XAUUSD@H4|5Y|131|+0.40|+0.19..+0.61|1.8|FAV|
 |xauusd_h4_donchian@v1|XAUUSD@H4|5Y|156|+0.32|+0.12..+0.51|1.6|FAV|
 |xauusd_h4_donchian@v4|XAUUSD@H4|5Y|156|+0.32|+0.12..+0.51|1.6|FAV|
+|xauusd_h4_donchian@v7|XAUUSD@H4|10Y|160|+0.31|+0.12..+0.50|1.6|FAV|
 |xauusd_h4_donchian@v5|XAUUSD@H4|5Y|160|+0.27|+0.10..+0.44|1.6|FAV|
-|xauusd_h4_donchian@v2|XAUUSD@H4|5Y|116|+0.26|+0.03..+0.48|1.4|FAV|
-|xauusd_h4_donchian@v3|XAUUSD@H4|5Y|118|+0.20|-0.09..+0.49|1.4|OPEN|
-|xauusd_h4_donchian@v6|XAUUSD@H4|10Y|215|+0.19|+0.03..+0.36|1.3|FAV|
-|xauusd_h4_donchian@v5|XAUUSD@H4|10Y|301|+0.15|+0.03..+0.27|1.3|FAV|
-(+4 more → data/backtests.csv)
+(+8 more → data/backtests.csv)

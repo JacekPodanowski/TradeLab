@@ -1,13 +1,13 @@
-# COSTS 2026-10-17T22:15Z (measured on the demo against config/costs.yaml)
+# COSTS 2026-10-18T22:15Z (measured on the demo against config/costs.yaml)
 
-Every fill the Trader made: price units, the median and its 90% interval (order statistics); slippage + = worse for us. The model's figure is backtest/fills.py's for the same order type and hour. A proposal needs ≥ 30 fills and an interval that excludes the model; **changing config/costs.yaml is the Manager's reviewed step** (it moves every backtest; say why in its comment). analyzer/costs.py; docs/REPORTS.md → COSTS.
+Every fill the Trader made: price units, the median and its 90% interval (order statistics); slippage + = worse for us. The model's figure is backtest/fills.py's for the same order type and hour. A proposal needs ≥ 30 fills and an interval that excludes the model; **changing config/costs.yaml is the Executor's reviewed step** (it moves every backtest; say why in its comment). analyzer/costs.py; docs/REPORTS.md → COSTS.
 
 ## Proposals
 - none
 
 ## Slippage by order type
 |symbol|type|N|median|90% CI|model|x model|proposal|
-|BTCUSD|market entry|20|0.09|[-4.68, 8.83]|5|0.02x|descriptive (n < 30)|
+|BTCUSD|market entry|24|-0|[-3.68, 1.24]|5|-0.00x|descriptive (n < 30)|
 |BTCUSD|stop exit|7|4.88|[0.23, 23.83]|10|0.49x|descriptive (n < 30)|
 |EURUSD|market entry|13|1e-05|[-1e-05, 7e-05]|1e-05|1.00x|descriptive (n < 30)|
 |EURUSD|stop exit|2|6.5e-05|-|2e-05|3.25x|descriptive (n < 30)|
@@ -31,7 +31,7 @@ Every fill the Trader made: price units, the median and its 90% interval (order 
 
 ## Spread (at the signal bar's close; x model = measured / the model at each fill's hour)
 |symbol|N|median|90% CI|model|x model|x 90% CI|proposal|
-|BTCUSD|20|5|[5, 5]|20|0.25x|[0.25, 0.25]|descriptive (n < 30)|
+|BTCUSD|24|5|[5, 5]|20|0.25x|[0.25, 0.25]|descriptive (n < 30)|
 |EURUSD|13|1e-05|[1e-05, 1e-05]|2e-05|0.50x|[0.50, 0.50]|descriptive (n < 30)|
 |GBPUSD|9|2e-05|[1e-05, 2e-05]|4e-05|0.50x|[0.25, 0.50]|descriptive (n < 30)|
 |GER40|3|0.5|-|1.8|0.28x|-|descriptive (n < 30)|
@@ -42,6 +42,6 @@ Every fill the Trader made: price units, the median and its 90% interval (order 
 
 ## Spread by local hour (the hours of config/costs.yaml's spread_by_hour; N ≥ 5)
 |symbol|hour|N|median|model|x model|
-|BTCUSD|11|6|5|20|0.25x|
+|BTCUSD|11|8|5|20|0.25x|
 |EURUSD|09|5|1e-05|2e-05|0.50x|
 |NAS100|09|10|0.9|1|0.90x|

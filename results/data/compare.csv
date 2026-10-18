@@ -218,6 +218,12 @@ index_orb@v4,trading,False,NAS100,M5,10Y,2016-04-01,1676,2.8191,-27.8,,,,,,
 index_orb@v4,trading,False,ALL,ALL,3Y,2023-04-01,508,1.2121,-14.6,,,,,,
 index_orb@v4,trading,False,ALL,ALL,5Y,2021-04-01,860,2.0439,-15.6,,,,,,
 index_orb@v4,trading,False,ALL,ALL,10Y,2016-04-01,1676,2.8191,-27.8,,,,,,
+index_orb@v5,trading,False,NAS100,M5,3Y,2023-04-01,428,1.4953,-16.1,,,,,,
+index_orb@v5,trading,False,NAS100,M5,5Y,2021-04-01,628,2.1936,-16.9,,,,,,
+index_orb@v5,trading,False,NAS100,M5,10Y,2016-04-01,1116,3.2094,-21.1,,,,,,
+index_orb@v5,trading,False,ALL,ALL,3Y,2023-04-01,428,1.4953,-16.1,,,,,,
+index_orb@v5,trading,False,ALL,ALL,5Y,2021-04-01,628,2.1936,-16.9,,,,,,
+index_orb@v5,trading,False,ALL,ALL,10Y,2016-04-01,1116,3.2094,-21.1,,,,,,
 keltner_breakout@v10,trading,False,BTCUSD,H1,3Y,2023-04-01,177,1.5118,-17.4,,,,,,
 keltner_breakout@v10,trading,False,BTCUSD,H1,5Y,2021-04-01,234,1.3296,-20.9,,,,,,
 keltner_breakout@v10,trading,False,BTCUSD,H1,10Y,2016-04-01,403,1.4114,-33.8,,,,,,
@@ -425,6 +431,12 @@ keltner_d1_trend@v4,trading,False,XAUUSD,H4,10Y,2016-04-01,51,0.5068,-29.7,,,,,,
 keltner_d1_trend@v4,trading,False,ALL,ALL,3Y,2023-04-01,126,2.0599,-16.3,,,,,,
 keltner_d1_trend@v4,trading,False,ALL,ALL,5Y,2021-04-01,206,1.5371,-29.4,,,,,,
 keltner_d1_trend@v4,trading,False,ALL,ALL,10Y,2016-04-01,400,0.726,-52.5,,,,,,
+nas100_macd_session@v3,trading,False,NAS100,H1,3Y,2023-04-01,113,1.3759,-20.6,,,,,,
+nas100_macd_session@v3,trading,False,NAS100,H1,5Y,2021-04-01,187,1.9277,-20.7,,,,,,
+nas100_macd_session@v3,trading,False,NAS100,H1,10Y,2016-04-01,337,1.7507,-42.5,,,,,,
+nas100_macd_session@v3,trading,False,ALL,ALL,3Y,2023-04-01,113,1.3759,-20.6,,,,,,
+nas100_macd_session@v3,trading,False,ALL,ALL,5Y,2021-04-01,187,1.9277,-20.7,,,,,,
+nas100_macd_session@v3,trading,False,ALL,ALL,10Y,2016-04-01,337,1.7507,-42.5,,,,,,
 stoch_daily_breakout_xauusd_h1@v1,trading,False,XAUUSD,H1,3Y,2023-04-01,229,1.8005,-20.3,,,,,,
 stoch_daily_breakout_xauusd_h1@v1,trading,False,XAUUSD,H1,5Y,2021-04-01,344,1.3334,-36.5,,,,,,
 stoch_daily_breakout_xauusd_h1@v1,trading,False,XAUUSD,H1,10Y,2016-04-01,659,0.5454,-69.2,,,,,,
@@ -491,6 +503,21 @@ supertrend_ema200_trend@v13,trading,False,XAUUSD,H4,10Y,2016-04-01,115,2.3809,-1
 supertrend_ema200_trend@v13,trading,False,ALL,ALL,3Y,2023-04-01,436,3.7031,-14.1,,,,,,
 supertrend_ema200_trend@v13,trading,False,ALL,ALL,5Y,2021-04-01,512,3.7075,-16.6,,,,,,
 supertrend_ema200_trend@v13,trading,False,ALL,ALL,10Y,2016-04-01,815,3.9439,-24.0,,,,,,
+supertrend_ema200_trend@v14,trading,False,BTCUSD,H1,3Y,2023-04-01,123,1.4943,-9.6,,,,,,
+supertrend_ema200_trend@v14,trading,False,BTCUSD,H1,5Y,2021-04-01,143,1.6497,-11.7,,,,,,
+supertrend_ema200_trend@v14,trading,False,BTCUSD,H1,10Y,2016-04-01,249,1.5163,-34.9,,,,,,
+supertrend_ema200_trend@v14,trading,False,BTCUSD,H4,3Y,2023-04-01,57,1.2849,-8.4,,,,,,n<100
+supertrend_ema200_trend@v14,trading,False,BTCUSD,H4,5Y,2021-04-01,67,1.0049,-22.0,,,,,,n<100
+supertrend_ema200_trend@v14,trading,False,BTCUSD,H4,10Y,2016-04-01,117,1.4329,-19.3,,,,,,
+supertrend_ema200_trend@v14,trading,False,XAUUSD,H1,3Y,2023-04-01,143,2.3536,-13.5,,,,,,
+supertrend_ema200_trend@v14,trading,False,XAUUSD,H1,5Y,2021-04-01,150,2.4287,-16.9,,,,,,
+supertrend_ema200_trend@v14,trading,False,XAUUSD,H1,10Y,2016-04-01,230,2.9731,-17.8,,,,,,
+supertrend_ema200_trend@v14,trading,False,XAUUSD,H4,3Y,2023-04-01,75,2.253,-10.2,,,,,,n<100
+supertrend_ema200_trend@v14,trading,False,XAUUSD,H4,5Y,2021-04-01,78,2.255,-14.8,,,,,,n<100
+supertrend_ema200_trend@v14,trading,False,XAUUSD,H4,10Y,2016-04-01,121,2.2523,-18.8,,,,,,
+supertrend_ema200_trend@v14,trading,False,ALL,ALL,3Y,2023-04-01,398,3.5239,-12.3,,,,,,
+supertrend_ema200_trend@v14,trading,False,ALL,ALL,5Y,2021-04-01,438,3.5107,-15.2,,,,,,
+supertrend_ema200_trend@v14,trading,False,ALL,ALL,10Y,2016-04-01,717,3.7041,-27.7,,,,,,
 supertrend_ema200_trend@v8,trading,False,BTCUSD,H1,3Y,2023-04-01,181,0.9774,-15.2,,,,,,
 supertrend_ema200_trend@v8,trading,False,BTCUSD,H1,5Y,2021-04-01,282,1.1511,-20.2,,,,,,
 supertrend_ema200_trend@v8,trading,False,BTCUSD,H1,10Y,2016-04-01,429,1.6929,-22.6,,,,,,
@@ -620,6 +647,12 @@ xauusd_h4_breakout_ema@v2,drift,False,XAUUSD,H4,10Y,2016-04-01,241,1.9103,-30.0,
 xauusd_h4_breakout_ema@v2,drift,False,ALL,ALL,3Y,2023-04-01,114,2.7584,-12.1,,,,,,
 xauusd_h4_breakout_ema@v2,drift,False,ALL,ALL,5Y,2021-04-01,142,2.7304,-21.3,,,,,,
 xauusd_h4_breakout_ema@v2,drift,False,ALL,ALL,10Y,2016-04-01,241,1.9103,-30.0,,,,,,
+xauusd_h4_breakout_ema@v3,drift,False,XAUUSD,H4,3Y,2023-04-01,106,3.1372,-12.4,1.667,-23.0,mom12v,1.72,1.47,
+xauusd_h4_breakout_ema@v3,drift,False,XAUUSD,H4,5Y,2021-04-01,111,2.9386,-15.7,1.543,-28.5,mom12v,1.684,1.396,
+xauusd_h4_breakout_ema@v3,drift,False,XAUUSD,H4,10Y,2016-04-01,178,2.5062,-40.2,1.239,-38.1,mom12v,1.459,1.267,
+xauusd_h4_breakout_ema@v3,drift,False,ALL,ALL,3Y,2023-04-01,106,3.1372,-12.4,,,,,,
+xauusd_h4_breakout_ema@v3,drift,False,ALL,ALL,5Y,2021-04-01,111,2.9386,-15.7,,,,,,
+xauusd_h4_breakout_ema@v3,drift,False,ALL,ALL,10Y,2016-04-01,178,2.5062,-40.2,,,,,,
 xauusd_h4_donchian@v1,drift,False,XAUUSD,H4,3Y,2023-04-01,103,3.3429,-9.7,1.667,-23.0,mom12v,1.72,1.676,
 xauusd_h4_donchian@v1,drift,False,XAUUSD,H4,5Y,2021-04-01,156,2.7143,-22.3,1.543,-28.5,mom12v,1.684,1.171,
 xauusd_h4_donchian@v1,drift,False,XAUUSD,H4,10Y,2016-04-01,291,1.693,-55.1,1.239,-38.1,mom12v,1.459,0.454,
@@ -638,3 +671,21 @@ xauusd_h4_donchian@v6,drift,False,XAUUSD,H4,10Y,2016-04-01,215,1.995,-38.3,1.239
 xauusd_h4_donchian@v6,drift,False,ALL,ALL,3Y,2023-04-01,103,3.3394,-10.6,,,,,,
 xauusd_h4_donchian@v6,drift,False,ALL,ALL,5Y,2021-04-01,131,3.0675,-23.2,,,,,,
 xauusd_h4_donchian@v6,drift,False,ALL,ALL,10Y,2016-04-01,215,1.995,-38.3,,,,,,
+xrp_d1_bb_breakout_wide@v1,drift,False,BTCUSD,H4,3Y,2023-04-01,29,0.3665,-15.2,0.124,-36.0,mom12v,0.668,0.242,n<100
+xrp_d1_bb_breakout_wide@v1,drift,False,BTCUSD,H4,5Y,2021-04-01,41,0.779,-17.1,-0.648,-38.4,mom12v,0.414,1.427,n<100
+xrp_d1_bb_breakout_wide@v1,drift,False,BTCUSD,H4,10Y,2016-04-01,68,1.3181,-23.0,,,,,,n<100; history from 2017-06-19
+xrp_d1_bb_breakout_wide@v1,drift,False,ETHUSD,H4,3Y,2023-04-01,28,0.2931,-18.2,-0.41,-32.8,sma200,0.061,0.703,n<100
+xrp_d1_bb_breakout_wide@v1,drift,False,ETHUSD,H4,5Y,2021-04-01,40,0.44,-22.6,-0.555,-47.1,sma200,0.139,0.995,n<100
+xrp_d1_bb_breakout_wide@v1,drift,False,ETHUSD,H4,10Y,2016-04-01,70,0.2915,-36.6,,,,,,n<100; history from 2017-09-25
+xrp_d1_bb_breakout_wide@v1,drift,False,SOLUSD,H4,3Y,2023-04-01,22,1.4944,-4.9,-0.101,-34.8,mom12v,0.818,1.595,n<100
+xrp_d1_bb_breakout_wide@v1,drift,False,SOLUSD,H4,5Y,2021-04-01,27,1.0679,-16.8,,,,,,n<100; history from 2022-03-14
+xrp_d1_bb_breakout_wide@v1,drift,False,SOLUSD,H4,10Y,2016-04-01,27,1.0679,-16.8,,,,,,n<100; history from 2022-03-14
+xrp_d1_bb_breakout_wide@v1,drift,False,XMRUSD,H4,3Y,2023-04-01,10,0.1011,-14.2,,,,,,n<100; history from 2024-12-09
+xrp_d1_bb_breakout_wide@v1,drift,False,XMRUSD,H4,5Y,2021-04-01,10,0.1011,-14.2,,,,,,n<100; history from 2024-12-09
+xrp_d1_bb_breakout_wide@v1,drift,False,XMRUSD,H4,10Y,2016-04-01,10,0.1011,-14.2,,,,,,n<100; history from 2024-12-09
+xrp_d1_bb_breakout_wide@v1,drift,False,XRPUSD,H4,3Y,2023-04-01,22,0.9883,-3.5,-0.257,-34.9,mom12v,0.635,1.245,n<100
+xrp_d1_bb_breakout_wide@v1,drift,False,XRPUSD,H4,5Y,2021-04-01,36,1.1979,-6.1,-0.568,-45.6,mom12v,0.704,1.766,n<100
+xrp_d1_bb_breakout_wide@v1,drift,False,XRPUSD,H4,10Y,2016-04-01,60,1.5056,-14.5,,,,,,n<100; history from 2016-05-16
+xrp_d1_bb_breakout_wide@v1,drift,False,ALL,ALL,3Y,2023-04-01,111,1.3937,-7.8,,,,,,
+xrp_d1_bb_breakout_wide@v1,drift,False,ALL,ALL,5Y,2021-04-01,154,1.6211,-13.1,,,,,,
+xrp_d1_bb_breakout_wide@v1,drift,False,ALL,ALL,10Y,2016-04-01,235,1.9729,-28.3,,,,,,
