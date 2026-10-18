@@ -2,7 +2,25 @@
 
 The evolver's climb (T-69, docs/EVOLUTION.md §4): from a family's best version, every round tries each tune param one step down and up and each optional filter on or off on **train** (and, T-144, up to 3 invented filters: cuts of the trades' own features, judged at 1.5 standard errors), keeps the steps better than the current best (total and R a trade higher, 80-125% of its trades, the gain >= 1 standard error, >= 60% of the years), combines them, and the round's best is evolution e<k>. **Check** (the last 36 months before the holdout) is read once, after the chain: the pick is the latest evolution at least the base's total and R a trade there, on >= 100 trades. Hints = how far the round's starting trades went (MFE, from the backtest's own record): the why of a change, never its judge.
 
-**Now:** noise test of C-0307 nas100_macd_session@v4: path 2 of 100, 1 of 1 at least as good as its gain +2.232R a trade.
+## nas100_macd_session: C-0307 from nas100_macd_session@v4 · 2026-10-18 · **noise**
+
+the climb finds as much on shuffled prices: gain +2.232R a trade; 2 of 2 shuffled paths at least as good (best +3.316), p ≥ 0.030 > 0.02. Qualified by 10Y +39.6R on 485; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 654 backtests (2 from backfill cells), 2.3 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | +inv_range100_long_min [invented: range100 >= 0.409 (long)] | +26.7R (+0.089R/tr, 300, score 1.61) | +34.9R (+0.142R/tr, 245, score 2.32) | 25 (invented: range20 >= 0.884 (long), range100 >= 0.409 (long), trend >= 2.174 (long); 107 cuts made) | 1 | losers at +1R first 4%, winners' MFE 1.16R, TP 43%, stops back +1R 19% | yes |
+| 2 | e2 | macd_slow 26→34 | +34.9R (+0.142R/tr, 245, score 2.32) | +46.2R (+0.194R/tr, 239, score 3.08) | 26 (invented: trend_d1 <= 15.407 (long), range20 >= 0.919 (long), vol >= 0.861; 84 cuts made) | 1 | losers at +1R first 3%, winners' MFE 1.16R, TP 46%, stops back +1R 20% | yes |
+| 3 | e3 | +inv_vol_long_min [invented: vol >= 0.857 (long)] | +46.2R (+0.194R/tr, 239, score 3.08) | +51.6R (+0.266R/tr, 194, score 3.84) | 25 (invented: vol >= 0.857 (long), trend_d1 <= 15.887 (long), trend_h4 <= 9.008 (long); 78 cuts made) | 1 | losers at +1R first 1%, winners' MFE 1.16R, TP 49%, stops back +1R 20% | yes |
+| 4 | e4 | - | +51.6R (+0.266R/tr, 194, score 3.84) | - | 23 | 0 | losers at +1R first 1%, winners' MFE 1.16R, TP 51%, stops back +1R 14% | no |
+| 5 (½ step) | e4 | - | +51.6R (+0.266R/tr, 194, score 3.84) | - | 6 | 0 | losers at +1R first 1%, winners' MFE 1.16R, TP 51%, stops back +1R 14% | no |
+
+Check (base: +12.9R (+0.070R/tr, 185, score 0.93)):
+
+- e1 (+inv_range100_long_min [invented: range100 >= 0.409 (long)]): train +34.9R (+0.142R/tr, 245, score 2.32), check +14.0R (+0.095R/tr, 147, score 1.13): 147 trades; check score +0.93→+1.13, total +12.9→+14.0R
+- e2 (+inv_range100_long_min [invented: range100 >= 0.409 (long)]; macd_slow 26→34): train +46.2R (+0.194R/tr, 239, score 3.08), check +18.0R (+0.132R/tr, 136, score 1.55): 136 trades; check score +0.93→+1.55, total +12.9→+18.0R
+- e3 (+inv_range100_long_min [invented: range100 >= 0.409 (long)]; macd_slow 26→34; +inv_vol_long_min [invented: vol >= 0.857 (long)]): train +51.6R (+0.266R/tr, 194, score 3.84), check +12.1R (+0.109R/tr, 111, score 1.16): 111 trades; check score +0.93→+1.16, total +12.9→+12.1R ← **the pick**
+
+Noise test (the same climb on shuffled prices): **failed**: gain +2.232 in score; 2 of 2 paths at least as good (their best +3.316), p 0.0297, needs ≤ 0.02 on 100; 433 backtests on noise.
 
 ## xauusd_h4_breakout_ema: C-0306 from xauusd_h4_breakout_ema@v3 · 2026-10-18 · **refused**
 

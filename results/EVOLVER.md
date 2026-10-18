@@ -3,8 +3,7 @@
 Written by the research worker after each evolver step (T-43), from data/evolver/ (docs/EVOLUTION.md). The chains themselves, round by round: results/EVOLUTIONS.md.
 
 - **waits:** no
-- **noise test:** C-0307 nas100_macd_session@v4: path 2 of 100, 1 of 1 at least as good as its gain +2.232R a trade
-- **climbing:** C-0307/N002 nas100_macd_session@v4, stage neighbours, e2, round 3, since 2026-10-18T08:13, 159 backtests (0 from backfill cells), 1 queued
+- **climbing:** nothing
 
 ## Last search per family
 
@@ -62,7 +61,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 | london_breakout>EURUSD | london_breakout@v1>EURUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T17:58 | refused | 0.11 | 28 | 0 | no finding: best +trend_h1_l: d +0.04R < 0.10 p=0.17 (54 tried in the family) |
 | london_breakout>GBPUSD | london_breakout@v1>GBPUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T17:51 | refused | 0.10 | 28 | 0 | no finding: best +trend_h1_l: d +0.07R < 0.10 p=0.0471 (45 tried in the family) |
 | london_breakout_au | london_breakout_au@v1 · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 | 2026-10-06T17:25 | refused | 0.00 | 58 | 0 | no finding: best +adx_min: d +0.05R < 0.10 p=0.0251 (67 tried in the family) |
-| nas100_macd_session | nas100_macd_session@v3 · costs_v3 · climb4 | 2026-10-18T00:41 | nothing | 0.24 | 61 | 1 | no evolution: no step better on train, at full and half steps |
+| nas100_macd_session | nas100_macd_session@v4 · costs_v3 · climb4 | 2026-10-18T08:57 | noise | 2.30 | 654 | 2 | the climb finds as much on shuffled prices: gain +2.232R a trade; 2 of 2 shuffled paths at least as good (best +3.316), p ≥ 0.030 > 0.02 |
 | nas100_macd_us_session | nas100_macd_us_session@v1 · costs_v3 · climb4 | 2026-10-15T06:39 | too_few | 0.03 | 191 | 0 | too few trades to check (each evolution under 100 on check) |
 | nas100_midday_long | nas100_midday_long@v1 · costs_v3 · climb4 | 2026-10-15T06:24 | nothing | 0.05 | 194 | 0 | no evolution holds on check: at least the base's score there, on a total above 0 |
 | nas100_monday_ny_long | nas100_monday_ny_long@v1 · costs_v3 · climb4 | 2026-10-15T04:53 | nothing | 0.03 | 94 | 0 | no evolution: no step better on train, at full and half steps |
@@ -124,7 +123,6 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 
 ## Last 30 events
 
-- 2026-10-16T02:16 REFUSED xauusd_h4_breakout_ema variant=xauusd_h4_breakout_ema@v2 search=C-0292: the climb finds as much on shuffled prices: gain +0.997R a trade; 2 of 9 shuffled paths at least as good (best +3.477), p ≥ 0.030 > 0.02
 - 2026-10-16T02:16 SEARCH pgo_breakout_f variant=pgo_breakout_f@v1 search=C-0293: climb (10Y +80.7R on 831): train 2016-04-01..2023-04-01, check ..2026-04-01, 5 tracks
 - 2026-10-16T02:35 REFUSED pgo_breakout_f variant=pgo_breakout_f@v1 search=C-0293: the climb finds as much on shuffled prices: gain +0.806R a trade; 2 of 2 shuffled paths at least as good (best +4.010), p ≥ 0.030 > 0.02
 - 2026-10-16T02:35 SEARCH keltner_d1_trend variant=keltner_d1_trend@v2 search=C-0294: climb (10Y +65.5R on 539): train 2016-04-01..2023-04-01, check ..2026-04-01, 8 tracks
@@ -154,3 +152,4 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 - 2026-10-18T00:41 SEARCH xauusd_h4_breakout_ema variant=xauusd_h4_breakout_ema@v3 search=C-0306: climb (10Y +47.5R on 178): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
 - 2026-10-18T00:41 REFUSED xauusd_h4_breakout_ema variant=xauusd_h4_breakout_ema@v3 search=C-0306: the base on train: 72 trades < 100
 - 2026-10-18T06:39 SEARCH nas100_macd_session variant=nas100_macd_session@v4 search=C-0307: climb (10Y +39.6R on 485): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
+- 2026-10-18T08:57 REFUSED nas100_macd_session variant=nas100_macd_session@v4 search=C-0307: the climb finds as much on shuffled prices: gain +2.232R a trade; 2 of 2 shuffled paths at least as good (best +3.316), p ≥ 0.030 > 0.02
