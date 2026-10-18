@@ -34,6 +34,7 @@ The date of the owner's last audit: when the owner reads the brief and clears th
 - 2026-10-15 12:40 UTC · Mode B (inventing), run at the owner's request. Built `tradelab research sources` (research/sources.py, 4 tests): which idea sources give families that hold up; it shows 9 of the 11 families with a 10Y interval above 0 are free-agent harvests and none of the Inventor's 12 own families yet (handoffs in PLAN.md to the Inventor and the Manager). Added T-155, matching each demo trade to its backtest twin (Opus 1), and I-026, the Lab's nightly full test run with red tests owned by the Keeper (PROPOSED: an AI-team change). Three big developments wait for the owner's choice in IDEAS.md: D-01 the Book (portfolio layer), D-02 the Event Lab (scheduled events calendar), D-03 the Execution Lab (lower costs).
 
 ## Keeper
+- 2026-10-18 22:15 UTC · Fixed the auth check: the expired OpenCode key read as "works" and now reads NOT working (ops.py, a test); the free research's key is the owner's; T-171 done, T-170 and T-184 waiting on the Trader's update and RISK's run
 
 - 2026-10-18 10:30 UTC · broken: free research stalled (OpenCode key expired; owner notified by phone); T-176 and T-168 done, T-167, T-170, T-171 moved to Haiku 1; the two red nightly tests pass on main (left for the next nightly)
 - 2026-10-17 10:20 UTC · the Lab ok (doctor's 4 fails checked: Trader trading, nightly reds fixed on main); T-166 closed (NAS100 slippage job); harvester still timing out, not restarted again (the owner's choice of free model, For the Manager)
