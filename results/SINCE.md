@@ -35,8 +35,8 @@ Decisions left for the Executor:
 ## Inventor: since its last run (2026-10-18 06:19, c46c321)
 - backfill: 10 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
   - index_orb@v5 (new): 3Y +0.16R/tr ±0.17 on 428 · 5Y +0.19R/tr ±0.14 on 628 · 10Y +0.22R/tr ±0.11 on 1116
-  - nas100_macd_session@v4 (new): 3Y +0.07R/tr ±0.12 on 185 · 5Y +0.11R/tr ±0.10 on 269 · 10Y +0.08R/tr ±0.07 on 485
-  - cta_month_turn_strong_year_f@v1 (new): 3Y -0.07R/tr ±0.07 on 236 · 5Y -0.04R/tr ±0.05 on 353 · 10Y +0.02R/tr ±0.04 on 635
+  - concretum_donchian_trend_wide@v1 (new): 3Y +1.20R/tr ±0.87 on 112 · 5Y +0.47R/tr ±0.59 on 172 · 10Y +0.30R/tr ±0.52 on 316
+  - apex_180d_breakout_wide@v1 (new): 3Y +0.84R/tr ±0.62 on 150 · 5Y +0.47R/tr ±0.48 on 199 · 10Y +0.26R/tr ±0.34 on 348
   - … 7 more
 - formation verdicts: 2 new or moved → results/formations/INDEX.md:
   - cta_month_turn_strong_year: needs_more_data (inconclusive: excess +0.06 R, q 0.409; as a trade +0.02R after costs on 635)
