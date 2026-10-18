@@ -7,7 +7,7 @@ under test, contradicted, not testable yet) and cites its test: proven rules in 
 ones in [failed.md](failed.md), the ones waiting in [under_test.md](under_test.md). Every past market state is kept,
 dated, in [history/](history/).
 
-**First edition:** 2026-10-13. **This edition:** 2026-10-17, Researcher (Sonnet 5.5).
+**First edition:** 2026-10-13. **This edition:** 2026-10-18, Researcher (Sonnet 5.5).
 
 ## Introduction
 
@@ -15,21 +15,21 @@ Markets are crowds that must trade, with money that is borrowed, benchmarked or 
 
 ## The market now
 
-*Edition of 2026-10-17, Researcher (Sonnet 5.5). Today's news file was complete; the previous state is saved in history/2026-10-16.md.*
+*Edition of 2026-10-18 (a Sunday: no market session since the last edition), Researcher (Sonnet 5.5). The news file is Saturday's, written about Friday's close; the previous state is saved in history/2026-10-17.md.*
 
-**The state in one line (my reading):** the contained tech flush became a broad risk-off day: on 16 October the Nasdaq fell 2.15% (its worst week of the run), the S&P 500 1.09% to 7,659 and the VIX jumped 21% to about 20, while the dollar softened and the 10-year stayed near 5.10%; the flush is no longer only chips.
+**The state in one line (my reading):** unchanged since Friday's close: broad risk-off after the tech flush (Nasdaq -2.15%, S&P 500 -1.09% to 7,659, VIX +21% to about 20), a softer dollar and the 10-year near 5.10%; the weekend gives the crowd two days to decide whether Friday was the capitulation or the first leg.
 
-**Fear & Greed:** CNN's index is **18 (extreme fear)**, 32 at the previous close, 46 a week ago, 27 a month ago, 23 a year ago. The crypto index is **55 (greed)** (63 yesterday). Source: results/SENTIMENT.md, results/data/sentiment.csv.
+**Fear & Greed:** CNN's index is **18 (extreme fear)** at Friday's close, 32 the day before, 46 a week ago, 27 a month ago, 23 a year ago. The crypto index is **53 (neutral)** (55 yesterday, 63 on Friday): it trades through the weekend, so it is the only crowd that has already moved. Source: results/SENTIMENT.md, results/data/sentiment.csv.
 
-**The crowd's attitude (my reading):** the index fell 12 points in a day, the second big drop in four days (45, 27, 30, 18), and every CNN indicator but one is now at or near the floor: volatility 4, stock strength 12, breadth 12, options 16, safe-haven demand 15, momentum 24. Only junk-bond demand (43, fear, was 51) is not extreme. Last week's disagreement (greedy credit, fearful breadth) has closed from above: the leaders fell to meet the average stock. This is the first close under 25 since the engine reads the index, so K-mass-003 gets its live case. A crowd this uniformly afraid has already hedged and de-risked; who is left to sell is the open question. Crypto stayed in greed while stocks went to extreme fear: the two crowds are decoupled for now.
+**The crowd's attitude (my reading):** six of CNN's seven indicators sit in extreme fear (volatility 4, strength 12, breadth 12, options 16, safe haven 15, momentum 24); junk-bond demand (43) is the only one outside it. The stock crowd has bought its hedges and cut its risk; the crypto crowd, open all weekend, has already shed its greed (63 to 53) without panic. If Monday opens lower with the stock index still under 25, that is the streak of K-mass-007; a recovery above 25 within days would make Friday the spike.
 
-**What drives it:** fear of an AI-valuation unwind (tech -3%, energy +2.5% on oil near $96-98 and Middle East attacks) on top of hot inflation (US CPI 3.7%, PPI 6.3%, euro-area HICP 3.8%) with rates high (Fed funds 4.00%). The new Fed chair declined to signal the 28 October decision (about 15% odds of a hike), which softened the dollar instead of lifting it: the market reads him as not hiking into a falling stock market.
+**What drives it:** fear of an AI-valuation unwind on top of hot inflation (US CPI 3.7%, PPI 6.3%, euro-area HICP 3.8%) with high rates (Fed funds 4.00%, 10-year 5.10%) and oil near $96 on Middle East attacks. The Fed chair refused to signal the 28 October decision (about 15% odds of a hike), which softened the dollar.
 
-**Our own evidence:** unchanged in kind: keltner_breakout (v9 10Y +0.12R a trade on 2,205, v10 +0.07R on 3,139) leads the newest backfills, h_ichimoku_tk_cloud v1 is near zero (+0.02R on 7,282); 22 items archived in two days, mostly crossover and pattern rules that earned recently but lost over ten years, and two last-half-hour momentum formations on gold and silver were rejected (results/SINCE.md). The sharp-drop test (K-mass-006) answered: inconclusive (below).
+**Our own evidence:** the Lab's overnight backfills favour the trend rules sized by the year's move: keltner_breakout v13 (10Y +0.19R a trade on 1,721) and supertrend_ema200_trend v14 (+0.27R on 717) are new leaders, and two rules that earned recently but lost over ten years (gold_pullback_window, rsi_trend_pullback) were archived. Mean-reversion and pullback rules keep losing over the decade. My reading: in a falling, fearful stock market, trend rules are the winning kind of strategy on our data, and nothing in the data says to buy dips by rule.
 
-**What changed since the last edition:** the index moved from fear (32) to extreme fear (18) and the selling broadened from chips to the whole index. My reading, not a signal.
+**What changed since the last edition:** nothing in prices (weekend); the crypto crowd cooled from greed to neutral.
 
-**The calendar ahead:** 19 Oct bill auctions; 20 Oct German ZEW (expected to fall to 25.8), PBoC; 21 Oct VIX options expiry; 23 Oct flash PMIs, Michigan sentiment; FOMC and BoC 28 Oct, ECB 29 Oct, BoE 29 Oct, BoJ 30 Oct.
+**The calendar ahead:** 19 Oct bill auctions; 20 Oct German ZEW (expected 25.8 from 34.7), PBoC; 21 Oct VIX options expiry; 23 Oct flash PMIs, Michigan sentiment; FOMC and BoC 28 Oct, ECB and BoE 29 Oct, BoJ 30 Oct.
 
 ## General laws: the psychology of the mass
 
@@ -59,6 +59,8 @@ Markets are crowds that must trade, with money that is borrowed, benchmarked or 
 
 **The Nasdaq open is a decision point; no other open is.** *Claim:* the direction of the first 5 minutes at the New York open carries to the day. *Evidence:* ours (K-trends-003, index_orb: 10Y +0.15R on 1,676 trades, placebo p 0.001), but fragile to slippage (break-even about 2 points a fill), and the same rule on gold, oil, bitcoin, the S&P and the DAX opens failed (K-gold-003). *Status:* **proven for NAS100, contradicted elsewhere.** Our real demo slippage on NAS100 is about ten times the model (SUMMARY flag W-SLIP): the largest open threat to this law's profit.
 
+**Trend profit grows with the size of the year's move.** *Claim:* a breakout in the direction of the 12-month return earns more the larger that return, and breaks against the year earn nothing. *Why:* a large yearly move is a crowd with a story (slow diffusion of news, benchmark and mandate buying, herding into winners) that keeps adding; a small move is noise the crowd has not yet joined. *Evidence:* ours: keltner_breakout's breaks with the year earn +0.12R a trade over 10Y, against the year -0.03R; sized by the move (above +25%) +0.22R; in units of the market's own volatility the cut is cleaner (keltner v13 +0.19R on 1,721; supertrend v14 +0.27R on 717); on the new markets and on pullback rules it fails (K-trends-011, K-trends-001). The mechanism matches the published time-series momentum result (Moskowitz, Ooi & Pedersen). *Status:* **under test, supported on gold, crypto and the trend families; not on the other markets** (K-trends-011).
+
 **Slow momentum is weaker than the books say.** *Claim:* 1-12-month moves continue (K-trends-001, Moskowitz et al.). *Evidence:* our tsmom_12m is near zero on ten years (10Y -0.01R a trade). *Status:* **contradicted as a stand-alone strategy** on our symbols; still plausible as a filter (under test).
 
 **Levels, patterns and compression do not predict direction.** Round numbers, previous-day highs and lows, Camarilla pivots, multi-touch support, flags, pin bars, engulfing bars, inside bars, NR7 squeezes, double bottoms: all rejected by event studies on tens of thousands of events (failed.md: K-liquidity-001 to 005, K-volatility-003, the formation list). Several moved prices slightly (a double bottom: +0.07R before costs) but nothing paid after the spread. *Status:* **contradicted.** Why they feel true: the crowd remembers the hits and forgets the misses.
@@ -71,4 +73,4 @@ What survives all our tests, and why (details: worked.md): **one rule on higher-
 
 What fails, in one sentence each: calendar events and fixes (forced flows too small); chart patterns and levels (no information beyond the price); the first-hour momentum of oil and indices (no direction); gap fills and expiry pins (too few events or negative after costs). Our default for any new idea: assume it is a pattern the crowd remembers, and require the placebo to say otherwise.
 
-**Open for tomorrow:** (1) the greed-side mood tests (K-mass-004) still lack events; (2) K-mass-003 has its live case: the index closed at 18 on 16 October; the Lab's widened test will show whether buying here pays; (3) the mild-fear control (K-mass-005) leans the right way but needs the widened copy to reach 100 events; (4) K-mass-007 (the streak) waits for a mood-history statistic.
+**Open for tomorrow:** (1) the greed-side mood tests (K-mass-004) still lack events; (2) K-mass-003 has its live case (18 on 16 October); the widened test still reads inconclusive (+0.17 ATR, interval across 0), the next weeks' prices decide it; Monday's open shows whether the extreme is a streak (K-mass-007) or a spike; (3) the mild-fear control (K-mass-005) leans the right way but needs the widened copy to reach 100 events; (4) K-mass-007 (the streak) waits for a mood-history statistic.
