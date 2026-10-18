@@ -97,7 +97,9 @@ wasted Lab time. **Your laws are yours from idea to verdict.**
    and its expected move: formations/README.md) or a research job `control/jobs/<id>.yaml` (backtest, sweep, filter,
    placebo on an existing family: docs/RESEARCH.md → Research jobs); a strategy `strategies/<family>/v1.tsf.yaml`
    (`{enabled: false}` in control/portfolio.yaml, the law's id and mechanism in `lineage.evidence`) only when the law
-   is a trade and nothing cheaper tests it. Check it (`python -m tradelab.research.draftcheck <file>`, or `tradelab
+   is a trade and nothing cheaper tests it. **Name everything you create `law-*`** (owner, 2026-10-18, so you never
+   collide with the Executor): jobs `control/jobs/law-<id>.yaml`, formations `formations/law-<id>.yaml`, families
+   `strategies/law_<name>/`; never a new version of an existing family (that is the Inventor's plan). Check it (`python -m tradelab.research.draftcheck <file>`, or `tradelab
    validate`) before you push. **At most 3 new tests a run** (retests included), the laws that matter most for profit
    first; every test is a ledger trial like anyone's. Write `**Tested by:**` with its names, so the Lab writes the answer
    under the rule by itself and your next run reads it.
@@ -149,7 +151,7 @@ questions; the Developer builds its code, the Executor applies its verdicts.** E
 
 **You may write:** knowledge/compendium.md; knowledge/history/ (the past states); your rules (`**Owner:** Researcher`)
 in knowledge/under_test.md, and moving them to worked.md or failed.md by the table; new formations/ and control/jobs/
-files and new strategy families (with their `{enabled: false}` line in control/portfolio.yaml) that test your laws;
+files and new strategy families named `law-*` / `law_*` (with their `{enabled: false}` line in control/portfolio.yaml) that test your laws;
 your lines in PLAN.md (Last runs, For the Inventor, For the Developer, For the Executor, direction 11's state line);
 proposals in IDEAS.md. **Nothing else:** no changes to what trades or to other agents' strategies and rules, no
 TODO.md tasks, no research topics, no code.

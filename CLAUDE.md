@@ -16,7 +16,7 @@ TradeLab exists to **make profit**: it finds the trading strategies that make th
 | 06:00 | **Researcher** (owner, 2026-10-12) | Sonnet | Its one job: the compendium, **"The Nature of Money"** ([knowledge/compendium.md](knowledge/compendium.md)), a scientific report on how the markets work, rewritten daily: the market now (the crowd's mood, the news, our results), the laws, what works and what doesn't; big picture, not a technical notebook. **Proves its laws itself** (owner, 2026-10-18): tests them (at most 3 a run), reads the answers, decides its own rules; a proven law that can trade goes to the Inventor; proposes app ideas (IDEAS.md). **Manages the Book** (owner, 2026-10-18: PLAN.md direction 11, strategies judged and sized as one portfolio; the Developer builds its code). Decides no other research | [RESEARCHER.md](RESEARCHER.md) |
 | 03:00, 09:00, 14:00, 19:00 | **Executor** (owner, 2026-10-18: was the Manager) | Sonnet | **Builds the day plan** (every file in it, the next step by its rules, within the budget; off-plan → the Inventor), then the everyday decisions: the owner's findings, the inbox, the demo account, what the Lab archived and switched, the knowledge tests, **the free agents' topics (only it writes them)**; no health checks (the Keeper's); **exactly one Sonnet task of TODO.md at the end of every run**. Invents nothing | [EXECUTOR.md](EXECUTOR.md) |
 
-Polish time is CEST (UTC+2) until 2026-10-25, CET (UTC+1) after; the routines keep these clock times, so their UTC crons shift by +1 on 2026-10-25 (control/agents.yaml). No routine does another's work: they hand over through PLAN.md (For the Inventor / Executor / Developer) and TODO.md's slots.
+Polish time is CEST (UTC+2) until 2026-10-25, CET (UTC+1) after; the routines keep these clock times, so their UTC crons shift by +1 on 2026-10-25 (control/agents.yaml). **Every routine run ends within 1 hour** (owner, 2026-10-18, so runs never overlap): at the hour, commit and push what is finished and hand the rest over (PLAN.md, a TODO.md task). No routine does another's work: they hand over through PLAN.md (For the Inventor / Executor / Developer) and TODO.md's slots.
 
 - **Sessions with the owner:** do the owner's task. **Cloud sessions** (claude.ai/code): code on a branch, merged into `main` when done (Rules of work 9).
 - **Checks on the running Lab** (a test in its container, `research status`, `trader status`, logs, CPU / memory, the size of `data/`, `docker compose ps`, the VPS checkout) and the routine fixes (a restart, the research pause): an **ops file**, `tradelab ops ask <kind> --wait` ([Managing the VPS](#managing-the-vps)). What an ops file cannot do (a real run of a new tool, a rebuild): a TODO.md Haiku slot task marked **PC only.**, run by a Haiku session on the owner's PC with `ssh vps1`.
@@ -28,7 +28,7 @@ Polish time is CEST (UTC+2) until 2026-10-25, CET (UTC+1) after; the routines ke
 - Read, print or copy anything from `.env`. No secrets, account numbers, money amounts or e-mail addresses in anything that leaves the repo.
 - Change `control/safety.yaml`, `control/agents.yaml`, live mode or `ALLOW_LIVE` (unless the owner asks for that change).
 - Run a received strategy's `python:` block before the owner reviewed it (`tradelab validate --run-python`).
-- Conclude anything from fewer than 100 trades, from the 6-month holdout, or from your own arithmetic on raw trades. Read the analyzer's numbers.
+- Conclude anything from fewer than 100 trades (one exception, owner 2026-10-18: the small-sample route to the demo, EXECUTOR.md demo section 2b, at a quarter of the risk), from the 6-month holdout, or from your own arithmetic on raw trades. Read the analyzer's numbers.
 - Use or create anything GitHub Actions without the owner's permission: no workflow, no `.github/workflows/` file, no Actions secret or trigger (owner, 2026-10-14: the routines used up all the free Actions minutes; the CI, brain gate and auto-merge workflows were removed). There is no CI: **every agent runs its tests on its own machine** (a routine or cloud session in its own container, a PC session on the PC, the Lab through `tradelab ops ask pytest`) before it pushes.
 - Commit anything before the tests of what you changed pass (plus `tradelab validate` for strategy changes; the full suite only when needed: Rules of work 10).
 - Report a task to the owner by its id alone: always its title first (Start of every session, 4).
@@ -167,7 +167,7 @@ data/bars/icmarkets/<symbol>/M1/            REAL M1 history from our broker (on 
                                             days: the Lab's topup; never add a second source (research/DATA_SOURCES.md)
 research/  topics.yaml (the free agents' topics)  inbox/free/ (their results)  brief/ (what they see)  owner/ (answers for the owner)
            news/<yyyymmdd>.md (the free agents' daily market news, 14 days, for the Researcher)
-           intake.jsonl (every harvested draft: imported, refused, archived)  dropped.jsonl  leads.jsonl  REPOS.md  TOOLS_AUDIT.md
+           waiting.yaml (each waiting family's last action: `tradelab waiting done`)  intake.jsonl (every harvested draft: imported, refused, archived)  dropped.jsonl  leads.jsonl  REPOS.md  TOOLS_AUDIT.md
            journal/<date>.md (run notes)  review.md (the last run's review: the panel's card)  archive_watch.json (the 7-day watch)
 results/   SINCE.md (read first: what changed since your last run, the decisions left for you)  ops/<id>.md (ops answers)  VPS (one look
            at the VPS)  SENTIMENT (the Fear & Greed indexes today)  ERRORS  TESTS (the nightly full test run, red tests with their last author)  ROLLBACK (only after a rollback)  BACKFILL  EVOLVER  EVOLUTIONS  ARCHIVE  HARVESTER  LAB (workers, research
@@ -178,7 +178,7 @@ Z_Communication/   every partner message: tradelab/ ours · trading_bot/ theirs 
 src/tradelab/  the code: see the Code map below
 tests/     unit/ node/ dashboard/ live/     (a module's tests: grep -rl <module> tests; live/ = real broker, opt-in)
 config/    costs.yaml (spread by hour, commission, slippage, swaps per symbol)  brokers/<name>.yaml  symbol_groups.yaml
-scripts/   test_changed.py (the tests your change reaches)  history_download.py  trader_autodeploy.py (the Trader updates itself;
+scripts/   test_changed.py (the tests your change reaches)  history_download.py  trader_memory.py (what a portfolio costs the Trader's memory)  trader_autodeploy.py (the Trader updates itself;
            its worktree: data/trader-build/)  lab_ops.py (ops files, VPS.md, ERRORS.md)  lab_watchdog.py (restarts a crashed Lab
            service, rollback)  pc_load.py (the PC's load for the helper's back-off)  build_panel_fixtures.py
 docker-compose.yml  the Lab + the Trader, one project (DOCKER.md)   docs/design/  the panel's reference design
@@ -219,6 +219,7 @@ Signposts, so you open the right file first. Each module's docstring says the re
 | The Trader's loop, its API, the bundle | `node/runtime.py`, `node/api.py`, `node/bundle.py` (deployed by `scripts/trader_autodeploy.py`) | ARCHITECTURE.md, API.md |
 | Broker connection, tokens, symbols | `broker/ctrader/` (`adapter.py`, `client.py`, `auth.py`; tests use `fake_server.py`), `config/brokers/` | BROKER.md |
 | The spread logger (IC Markets against Pepperstone EU, measured) | `broker/spreads.py` (`tradelab spreads log`, results/brokers/) | BROKER.md → The spread logger |
+| The waiting list (every family not trading: its state, next action, the 3-day clock), the small-sample route | `research/waiting.py` (`tradelab waiting`, research/waiting.yaml; a doctor line), numbers in control/evidence.yaml → small_sample; the Trader's `size:` in `execution/trading.py` | EVIDENCE.md §10, EXECUTOR.md |
 | Archiving, the knowledge check | `archive.py` (`tradelab archive …`, `archive.auto`), `knowledge.py` (`tradelab knowledge check`) | knowledge/README.md |
 | Candidates' placebo and stress, the better-version switch | `research/candidates.py`, `evolver/portfolio.py` | RESEARCH.md → Research jobs, task F above |
 | A formation becoming a strategy, its widened copy | `formations/to_strategy.py`, `formations/widen.py` | formations/README.md |
@@ -259,6 +260,7 @@ python -m pytest -q tests/unit/test_<area>.py   one test file
 python scripts/test_changed.py --full           all tests in parallel, only when needed (or: docker compose exec lab-sync pytest -q -n auto)
 tradelab validate [file]                        strategy files; must be clean
 tradelab knowledge check · archive suggest       the knowledge rules to move · what the archive rule would take
+tradelab waiting [--due] · waiting done <fam> "…"  every strategy not trading: state, next action, 3-day clock · record an action
 python -m tradelab.research.draftcheck <file>   a draft strategy or formation, as the Lab will import it
 tradelab trader status · research status · research backfill --next family@vN   (on the PC: the VPS's, via the lab-api)
 tradelab doctor                                 the VPS's health from results/ on main, pass / fail (run it first)

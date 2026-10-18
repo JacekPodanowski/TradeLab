@@ -77,6 +77,45 @@ Sonnet. Small. Owner (2026-10-18): the free agents' model stays Big Pickle (`MOD
 #### Add an ops kind that lists the broker's symbols (T-177)
 Sonnet. Medium. Owner approved (2026-10-18). No tool can read IC Markets' full symbol list without the Trader's token or a second cTrader login (which risks logging the Trader out). Add an ops kind `broker_symbols` (allowlist in src/tradelab/ops.py, runner in scripts/lab_ops.py as fits; the ops tables in docs/VPS.md and CLAUDE.md): the Trader's own process (node/api.py `/symbols`) answers, called by the ops runner with the token it already holds; the answer file results/ops/<id>.md has the count and the names, ids and category only (never a token, account id or money). Passing: tests with a fake Trader API (the list, the 401 case, the answer hides secrets); `python scripts/test_changed.py` clean. You do not run it live: the Trader updates itself an hour after the push and a Haiku check (T-178) asks for it. **Files:** src/tradelab/ops.py, scripts/lab_ops.py, node/api.py only if needed, tests/. **Docs:** VPS.md, COMMANDS.md, CLAUDE.md ops table. ⚠ **Careful:** node/ is the Trader's code; keep any route read only and token protected like the others.
 
+#### Give the Researcher its own section in SINCE.md (T-180)
+Sonnet. Small. Owner approved (2026-10-18: Python tools for the AI team). Since 2026-10-18 the Researcher tests its own laws and decides them itself (RESEARCHER.md 3): its rules in knowledge/under_test.md carry the line `**Owner:** Researcher` and name their tests in `**Tested by:**`. results/SINCE.md (src/tradelab/research/since.py) has sections only for the Executor and the Inventor. Add a third, `## Researcher`, after the Inventor's:
+1. Its baseline: the newest commit with the prefix `researcher:` (add `("Researcher", "researcher:")` to `AGENTS`; `find_baseline` already handles prefixes).
+2. Its lines: for every rule with `**Owner:** Researcher`, each named test (formation, job, strategy; parse `**Tested by:**` the way knowledge.py does, reuse its helpers) whose answer is new since the baseline: the formation's status and `results/formations/<id>.md`, the job's `results/jobs/<id>.md`, or the strategy's BACKFILL.md cell, one line each with the rule id and the analyzer's numbers already in those files; then `Decisions left for the Researcher:` the rules whose every test has answered (the knowledge table's cases).
+3. Keep within MAX_LINES (cap the section like the others).
+Passing: tests in tests/unit/test_since.py (a rule with `**Owner:** Researcher` and a formation answered after the `researcher:` commit shows up; one answered before does not; a rule without the owner line is not in the section); `python scripts/test_changed.py` clean.
+**Files:** src/tradelab/research/since.py, tests/unit/test_since.py. **Docs:** RESEARCHER.md 0 (step 3: read results/SINCE.md → Researcher first), docs/AI_TEAM.md if it names SINCE.md's sections.
+
+#### Refuse a strategy version that already exists on main (T-183)
+Sonnet. Small. Owner approved (2026-10-18): two agents (the Executor building the day plan, the Researcher testing its laws) may create the same `strategies/<family>/vN.tsf.yaml` in the same hour. In `tradelab validate` (src/tradelab/strategy/validate.py) add an error `E_VERSION_TAKEN` for a file that is new in the working tree (untracked or added, not on `origin/main`) while `origin/main` already holds a different file at the same path or the same `family` + `version` in another file; the message says "vN of <family> exists on main: take v<highest+1>". Run `git fetch origin main` only when the caller asks (`--fetch`); without git or origin, skip the check with a note. Same check for `control/jobs/<id>.yaml` and `formations/<id>.yaml` ids in `python -m tradelab.research.draftcheck`.
+Passing: tests in tests/unit/test_validate.py on a tmp repo with an `origin/main` (a taken version refused, a new one passes, an edit of an existing file passes); `python scripts/test_changed.py` clean.
+**Files:** src/tradelab/strategy/validate.py, src/tradelab/research/draftcheck.py, tests. **Docs:** docs/STRATEGY_FORMAT.md (validation), docs/COMMANDS.md.
+
+### Sonnet 3
+
+`You are Sonnet 3: do every task assigned to you in TODO.md, following CLAUDE.md.`
+
+**Suggested model:** Sonnet: well-specified work on existing code and data.
+
+#### Show the day plan's state in one table (T-181)
+Sonnet. Medium. Owner approved (2026-10-18: Python tools for the AI team). The Inventor writes PLAN.md → `## Day plan` every night (INVENTOR.md 3: its shape is there): a header `## Day plan · <date> (…) · budget N · Sent: n of N`, bets as `### Bet k · <title>`, and lines `- build now: <path> = …` / `- when … answers: …`. Build `tradelab plan status` (a new module src/tradelab/planstatus.py, the command in cli.py):
+1. Parse the Day plan: the budget, the `Sent:` count, each bet and every path it names (`strategies/<family>/vN.tsf.yaml`, `control/jobs/<id>.yaml`, `formations/<id>.yaml`).
+2. For each path: does the file exist on the working tree; has the Lab answered (a strategy: its rows in results/data/backtests.csv per period with n, R a trade and `score`; a job: results/jobs/<id>.md exists, its first verdict line; a formation: its `status:` and results/formations/<id>.md); print one table per bet: path, built yes/no, answered yes/no, the key numbers.
+3. Count the files named in the plan that exist and were added since the Day plan's date (git log `--diff-filter=A`) and compare with `Sent:`; a difference is a warning line.
+4. Exit 0 when the plan parses (warnings allowed), 2 when it doesn't.
+Passing: tests in tests/unit/test_planstatus.py on a tmp repo with a small PLAN.md, one strategy built and answered, one job built and not answered, one formation not built, a wrong `Sent:` count; `python scripts/test_changed.py` clean.
+Then: EXECUTOR.md Task A step 2 says to run `tradelab plan status` first; INVENTOR.md 1 step 2 the same.
+**Files:** src/tradelab/planstatus.py, src/tradelab/cli.py, tests/unit/test_planstatus.py. **Docs:** docs/COMMANDS.md, CLAUDE.md (Code map: Checks from the cloud), EXECUTOR.md, INVENTOR.md. ⚠ **Careful:** T-182 (next in this slot) reuses this parser.
+
+#### One check every routine runs before its commit (T-182)
+Sonnet. Medium. Do it after T-181 in this slot. Owner approved (2026-10-18; it extends I-027, whose line T-176 adds to the role files). Build `tradelab check` (src/tradelab/check.py, the command in cli.py) that runs, and prints pass / fail lines for:
+1. TODO.md's shape: call the existing `todocheck` (src/tradelab/todocheck.py) and pass its findings through.
+2. PLAN.md's limits: at most 200 lines without the Day plan; the Day plan at most 45 lines; every handoff in For the Inventor / For the Executor / For the Developer at most 3 lines (a bullet and its continuation lines).
+3. Stale locks: a TODO.md slot heading `· WORKING` whose last commit touching that heading (git blame on the line) is older than 6 hours → fail, naming the slot.
+4. The Day plan names a file a `build now` line says was built (its bet log says `built`) but the file doesn't exist (reuse T-181's parser).
+Exit 0 all pass, 2 any fail. Then change the role files' end-of-run line from `tradelab todo check` (T-176) to `tradelab check` (INVENTOR.md, DEVELOPER.md, EXECUTOR.md, KEEPER.md, RESEARCHER.md); if T-176 has not run yet, add the `tradelab check` line yourself and delete T-176 with a History line. `tradelab doctor`'s TODO line may call the same check.
+Passing: tests in tests/unit/test_check.py (each check's pass and fail on tmp files, the 6-hour lock with a fake clock); `python scripts/test_changed.py` clean.
+**Files:** src/tradelab/check.py, src/tradelab/cli.py, tests/unit/test_check.py, the five role files. **Docs:** docs/COMMANDS.md, CLAUDE.md (Commands you use most; Code map).
+
 ### Opus 2
 
 `You are Opus 2: do every task assigned to you in TODO.md, following CLAUDE.md.`
@@ -174,4 +213,3 @@ Haiku (the Keeper). Small. Owner: ignore for now, keep it in mind and observe. *
 2026-10-16 · Review every strategy again under the new engine (T-132) · MEDIUM · DONE · 74 families reviewed, 3 differ from today's pin (index_orb, supertrend_ema200_trend, tokyo_fix_gotobi); research/review_engine.md, the owner's list in For you
 2026-10-16 · Switch on the sizing and climb every family again (T-126) · MEDIUM · DONE · the score rule's switches since T-120 all make sense (supertrend v7, v9 and ger40 v6: higher score and higher 10Y total); no CLIMB_V raise: 3 and 4 (2026-10-14) already climbed every family under the score with T-121's moves; two sizing faults fixed (sizing v3): the monthly step clipped the raw weight against last month's scaled one, and supertrend v9's 10Y row landing after the monthly run left it at weight 1 for a month; the Lab now writes index_orb 0.53, supertrend 0.73, ger40 1.33, tokyo 1.42; check T-170
 2026-10-16 · Run the full test suite on the Lab every night (T-156) · MEDIUM · DONE · research/nightly_tests.py: the research service runs `pytest -q -n 2` once a day after 03:00 UTC (awake only, 30 min) and writes results/TESTS.md (counts, each red test with its last commit and author); `tradelab doctor` fails on a red test or a report over 36 h old; KEEPER.md, EXECUTOR.md, AI_TEAM.md, VPS.md say who fixes what; first night's check is T-171 in Later
-2026-10-16 · Match each demo trade to its backtest twin (T-155) · MEDIUM · DONE · analyzer/twin.py replays every version the demo ran in the last 30 days (backtest/run.py replay, the engine's opt-in fill and signal bar), pairs by signal bar and side (else entry within one bar), counts missed and extra, the R gap with its interval and the entry gap → results/TWIN.md, results/data/twin.csv, nightly; n < 100: descriptive

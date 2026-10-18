@@ -34,7 +34,7 @@ Web research runs on **free agents** (OpenCode's free models) that the Lab launc
 | Duty | Owner | Others only … |
 |---|---|---|
 | What to test next: ideas, versions, jobs, formations, their decision rules, the day's budget | **Inventor** (the day plan) | the Researcher tests its own laws (at most 3 a run); the Executor's tests from the free agents' items; the Developer none |
-| Writing strategy files, jobs and formations | **Executor** | the Researcher for its laws' tests; the Lab for imports, `_f` and `_wide` files; the Inventor never |
+| Writing strategy files, jobs and formations | **Executor** | the Researcher for its laws' tests, only new `law-*` names, never a version of an existing family; the Lab for imports, `_f` and `_wide` files; the Inventor never |
 | Reading test answers and taking the next step | **Executor**, by the plan's rules | the Inventor at night, for the whole day and every handback |
 | Code: small fixes | whoever finds the fault, in their run (CLAUDE.md task G) | |
 | Code: tough builds | **Developer** (ranked by the Inventor) | an Opus session |
@@ -51,7 +51,7 @@ Web research runs on **free agents** (OpenCode's free models) that the Lab launc
 
 ## How they work together
 
-**The day (Polish time):** each run starts on what the one before pushed to `main`.
+**The day (Polish time):** each run starts on what the one before pushed to `main`, and **ends within 1 hour** (owner, 2026-10-18): at the hour it commits what is finished and hands the rest over, so runs never overlap.
 
 ```
 00:00 Keeper     health (fix, restart), up to 3 Haiku tasks, bookkeeping; decisions → For the Executor
