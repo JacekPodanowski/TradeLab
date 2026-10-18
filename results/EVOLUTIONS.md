@@ -2,6 +2,8 @@
 
 The evolver's climb (T-69, docs/EVOLUTION.md §4): from a family's best version, every round tries each tune param one step down and up and each optional filter on or off on **train** (and, T-144, up to 3 invented filters: cuts of the trades' own features, judged at 1.5 standard errors), keeps the steps better than the current best (total and R a trade higher, 80-125% of its trades, the gain >= 1 standard error, >= 60% of the years), combines them, and the round's best is evolution e<k>. **Check** (the last 36 months before the holdout) is read once, after the chain: the pick is the latest evolution at least the base's total and R a trade there, on >= 100 trades. Hints = how far the round's starting trades went (MFE, from the backtest's own record): the why of a change, never its judge.
 
+**Now:** C-0308 cta_month_turn_strong_year_f@v1 (10Y +12.0R on 635), stage variants, e0 after 1 round(s); each round's numbers below once it ends.
+
 ## nas100_macd_session: C-0307 from nas100_macd_session@v4 · 2026-10-18 · **noise**
 
 the climb finds as much on shuffled prices: gain +2.232R a trade; 2 of 2 shuffled paths at least as good (best +3.316), p ≥ 0.030 > 0.02. Qualified by 10Y +39.6R on 485; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 654 backtests (2 from backfill cells), 2.3 h.

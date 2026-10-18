@@ -3,7 +3,7 @@
 Written by the research worker after each evolver step (T-43), from data/evolver/ (docs/EVOLUTION.md). The chains themselves, round by round: results/EVOLUTIONS.md.
 
 - **waits:** no
-- **climbing:** nothing
+- **climbing:** C-0308 cta_month_turn_strong_year_f@v1, stage variants, e0, round 1, since 2026-10-18T09:17, 120 backtests (14 from backfill cells), 144 queued
 
 ## Last search per family
 
@@ -123,7 +123,6 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 
 ## Last 30 events
 
-- 2026-10-16T02:16 SEARCH pgo_breakout_f variant=pgo_breakout_f@v1 search=C-0293: climb (10Y +80.7R on 831): train 2016-04-01..2023-04-01, check ..2026-04-01, 5 tracks
 - 2026-10-16T02:35 REFUSED pgo_breakout_f variant=pgo_breakout_f@v1 search=C-0293: the climb finds as much on shuffled prices: gain +0.806R a trade; 2 of 2 shuffled paths at least as good (best +4.010), p ≥ 0.030 > 0.02
 - 2026-10-16T02:35 SEARCH keltner_d1_trend variant=keltner_d1_trend@v2 search=C-0294: climb (10Y +65.5R on 539): train 2016-04-01..2023-04-01, check ..2026-04-01, 8 tracks
 - 2026-10-16T02:37 REFUSED keltner_d1_trend variant=keltner_d1_trend@v2 search=C-0294: no evolution: no step better on train, at full and half steps
@@ -153,3 +152,4 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 - 2026-10-18T00:41 REFUSED xauusd_h4_breakout_ema variant=xauusd_h4_breakout_ema@v3 search=C-0306: the base on train: 72 trades < 100
 - 2026-10-18T06:39 SEARCH nas100_macd_session variant=nas100_macd_session@v4 search=C-0307: climb (10Y +39.6R on 485): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
 - 2026-10-18T08:57 REFUSED nas100_macd_session variant=nas100_macd_session@v4 search=C-0307: the climb finds as much on shuffled prices: gain +2.232R a trade; 2 of 2 shuffled paths at least as good (best +3.316), p ≥ 0.030 > 0.02
+- 2026-10-18T09:17 SEARCH cta_month_turn_strong_year_f variant=cta_month_turn_strong_year_f@v1 search=C-0308: climb (10Y +12.0R on 635): train 2016-04-01..2023-04-01, check ..2026-04-01, 15 tracks
