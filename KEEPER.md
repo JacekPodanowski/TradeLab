@@ -93,7 +93,7 @@ For the Executor).
    model's task goes to that model's slot. Unsure whether the blocker is gone: leave it and say why in one line in
    For the Executor.
 2. **The knowledge waiting room's clear cases** (EXECUTOR.md → Task 3's table, its first three rows only): `tradelab
-   knowledge check`; a rule whose tests all confirmed, or a negative rule whose test failed → its full text to
+   knowledge check`; never a rule with `**Owner:** Researcher` (it decides its own); a rule whose tests all confirmed, or a negative rule whose test failed → its full text to
    `knowledge/worked.md`; all its tests failed → one line in `knowledge/failed.md`; out of under_test.md.
    Undecided, a retest, or a test that looks broken → the Executor's.
 3. **The Lab digest:** in today's `research/journal/<UTC date>.md`, under `Keeper (Haiku 5.5) · Lab digest <hh>:00`,

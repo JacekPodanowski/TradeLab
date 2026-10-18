@@ -301,7 +301,8 @@ Only with new Lab results since your last run (0.3).
 
 ## Task 3 · Knowledge: empty the waiting room, every run
 
-`tradelab knowledge check`, then decide **each rule in knowledge/under_test.md whose test has answered** (the
+`tradelab knowledge check`, then decide **each rule in knowledge/under_test.md whose test has answered**, except
+the Researcher's (`**Owner:** Researcher`: it decides its own, RESEARCHER.md 3) (the
 Keeper moves the clear cases, the table's first three rows, at 00:00 and 12:00 Polish time: you decide what is left):
 
 | Its tests' answer | Do |

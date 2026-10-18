@@ -177,6 +177,7 @@ comes in only with its test (knowledge/README.md).
 **Applies to:** indices, gold, silver, oil and the major FX pairs, the daily close.
 **Source:** De Bondt & Thaler (1985), Does the Stock Market Overreact?, Journal of Finance 40(3); Brunnermeier & Pedersen (2009), Market Liquidity and Funding Liquidity, Review of Financial Studies 22(6). Our trend_crash_rebound_wide (a fall with a volatility spike) was inconclusive: this is the simpler one-day form.
 **Evidence:** paper.
+**Owner:** Researcher
 **Tested by:** formation herd_climax_reversal
 **Result (formation herd_climax_reversal, 2026-10-13):** needs_more_data (archived): 39 events < 100 → results/formations/herd_climax_reversal.md
 **Use:** if confirmed, a reversal entry after a capitulation day; if flat, a trend filter must not be switched off on panic days.
@@ -186,6 +187,7 @@ comes in only with its test (knowledge/README.md).
 **Applies to:** BTCUSD, ETHUSD (crypto index since 2018); US500, NAS100 (CNN's index since 2021).
 **Source:** Baker & Wurgler (2006), Investor Sentiment and the Cross-Section of Stock Returns, Journal of Finance 61(4); Brown & Cliff (2004), Journal of Empirical Finance 11(1).
 **Evidence:** paper.
+**Owner:** Researcher
 **Tested by:** formation crypto_extreme_greed_pullback (BTCUSD, ETHUSD), formation fear_index_extreme_greed_pullback (US500, NAS100); both read the `sentiment` indicator
 **Result (formation fear_index_extreme_greed_pullback, 2026-10-14):** needs_more_data (archived): 20 events < 100 → results/formations/fear_index_extreme_greed_pullback.md
 **Result (formation crypto_extreme_greed_pullback, 2026-10-14):** needs_more_data (archived): 42 events < 100 → results/formations/crypto_extreme_greed_pullback.md
@@ -196,6 +198,7 @@ comes in only with its test (knowledge/README.md).
 **Applies to:** US500 and NAS100, daily, the index since 2021 (results/data/sentiment.csv); the crypto index since 2018 for BTCUSD.
 **Source:** Brown & Cliff (2004), Investor Sentiment and the Near-Term Stock Market, Journal of Empirical Finance 11(1); Baker & Wurgler (2006), Investor Sentiment and the Cross-Section of Stock Returns, Journal of Finance 61(4).
 **Evidence:** paper.
+**Owner:** Researcher
 **Tested by:** formation fear_index_extreme_fear_rebound (US500, NAS100), formation crypto_fear_extreme_fear_rebound (BTCUSD, ETHUSD); both read the `sentiment` indicator (point in time)
 **Result (formation fear_index_extreme_fear_rebound, 2026-10-13):** needs_more_data (archived): 38 events < 100 → results/formations/fear_index_extreme_fear_rebound.md
 **Result (formation crypto_fear_extreme_fear_rebound, 2026-10-13):** needs_more_data (archived): 82 events < 100 → results/formations/crypto_fear_extreme_fear_rebound.md
@@ -206,6 +209,7 @@ comes in only with its test (knowledge/README.md).
 **Applies to:** US500 and NAS100, daily, the index since 2021 (results/data/sentiment.csv).
 **Source:** Brown & Cliff (2004), Investor Sentiment and the Near-Term Stock Market, Journal of Empirical Finance 11(1); Baker & Wurgler (2006), Journal of Finance 61(4).
 **Evidence:** paper.
+**Owner:** Researcher
 **Tested by:** formation fear_index_mild_fear_control (reads the `sentiment` indicator, point in time)
 **Result (formation fear_index_mild_fear_control, 2026-10-15):** needs_more_data (archived): 66 events < 100 → results/formations/fear_index_mild_fear_control.md
 **Use:** if it pays as much as extreme fear, a fear filter adds nothing over buy-and-hold on stocks; if not, the extreme threshold is the signal.
@@ -215,6 +219,7 @@ comes in only with its test (knowledge/README.md).
 **Applies to:** US500 and NAS100, daily, the index since 2021 (results/data/sentiment.csv).
 **Source:** forced de-risking in Brunnermeier & Pedersen (2009), Market Liquidity and Funding Liquidity, Review of Financial Studies 22(6); the 14 October 2026 case (45 to 27).
 **Evidence:** paper.
+**Owner:** Researcher
 **Tested by:** formation fear_index_sharp_drop_rebound (reads the `sentiment` indicator, point in time)
 **Result (formation fear_index_sharp_drop_rebound, 2026-10-16):** needs_more_data (archived): 64 events < 100 → results/formations/fear_index_sharp_drop_rebound.md
 **Result (widened copy fear_index_sharp_drop_rebound_wide, 2026-10-17):** inconclusive: 576 events, excess -0.01 R, interval [-0.18, +0.15], +0.04R a trade after costs on 896 → results/formations/fear_index_sharp_drop_rebound_wide.md
@@ -225,5 +230,6 @@ comes in only with its test (knowledge/README.md).
 **Applies to:** the index itself, since 2021 (results/data/sentiment.csv); a statistic on the mood series, no price test.
 **Source:** loss aversion and risk limits keep de-risked crowds away (Kahneman & Tversky 1979; Brunnermeier & Pedersen 2009); the 14-16 October 2026 sequence (45, 27, 30, 18).
 **Evidence:** none yet.
+**Owner:** Researcher
 **Tested by:** test being built (PLAN.md For the Developer: a mood-history statistic)
 **Use:** decides whether a mood strategy buys the first extreme-fear close or waits for the index to recover.

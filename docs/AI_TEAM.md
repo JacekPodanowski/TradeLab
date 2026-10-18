@@ -23,7 +23,7 @@ Web research runs on **free agents** (OpenCode's free models) that the Lab launc
 | **Executor** | Sonnet 5.5, effort medium, **03:00, 09:00, 14:00, 19:00** (01:00, 07:00, 12:00, 17:00 UTC) | Builds the day plan's files, reads the Lab's answers and applies the plan's rules within the budget; hands anything off-plan back. Then the everyday decisions: the owner's findings, the inbox, the demo account, archive and switches read, the why of worked.md entries, the knowledge waiting room, formation verdicts → strategies, topics. **Exactly one Sonnet task of TODO.md at the end of every run**. Invents nothing |
 | **Developer** | Opus 5.5, effort medium, **04:00 and 16:00** (02:00, 14:00 UTC), when the owner switches it on | The top item of PLAN.md → For the Developer, finished and tested; none → a sensible Opus build, or Mode B (new tools, up to three big developments in IDEAS.md); a run with no build keeps one AI-team improvement waiting or queued |
 | **Keeper** | Haiku 5.5, **00:00 and 12:00** (22:00 and 10:00 UTC) | The Lab's health, looked at and fixed (ops files, a restart, a small code fix): **the only agent that checks health**; up to 3 tasks of TODO.md's Haiku slots; the bookkeeping by rule; the docs kept true; no topics. **Decides no research**: PLAN.md → For the Executor |
-| **Researcher** | Sonnet 5.5, **06:00** (04:00 UTC) | Rewrites knowledge/compendium.md, "The Nature of Money" (the market now, the laws, what works and what doesn't); its interesting rules to PLAN.md → For the Inventor (it builds no tests); app ideas to IDEAS.md; **manages the Book** (owner, 2026-10-18: PLAN.md direction 11). Decides no other research |
+| **Researcher** | Sonnet 5.5, **06:00** (04:00 UTC) | Rewrites knowledge/compendium.md, "The Nature of Money" (the market now, the laws, what works and what doesn't); **proves its laws itself**: tests them, reads the answers, decides them (owner, 2026-10-18); proven laws that can trade to PLAN.md → For the Inventor; app ideas to IDEAS.md; **manages the Book** (owner, 2026-10-18: PLAN.md direction 11). Decides no other research |
 | **Free research agents** (WebHarvester) | OpenCode free models, launched by the Lab one at a time ($0) | Research the topics (`research/topics.yaml`) and write proposals with draft files; the Lab imports and tests the drafts. See only `brief/`. Never decide |
 | **Formationer** | Python (Lab) | Tests formations against random bars, then a mini-backtest |
 | Analyzer | Python (Lab) | Statistics, reports, and where our own strategies win or lose |
@@ -33,14 +33,14 @@ Web research runs on **free agents** (OpenCode's free models) that the Lab launc
 
 | Duty | Owner | Others only … |
 |---|---|---|
-| What to test next: ideas, versions, jobs, formations, their decision rules, the day's budget | **Inventor** (the day plan) | the Researcher proposes rules in PLAN.md → For the Inventor (the Inventor decides); the Executor's tests from the free agents' items; the Developer none |
-| Writing strategy files, jobs and formations | **Executor** | the Lab for imports, `_f` and `_wide` files; the Inventor and the Researcher never |
+| What to test next: ideas, versions, jobs, formations, their decision rules, the day's budget | **Inventor** (the day plan) | the Researcher tests its own laws (at most 3 a run); the Executor's tests from the free agents' items; the Developer none |
+| Writing strategy files, jobs and formations | **Executor** | the Researcher for its laws' tests; the Lab for imports, `_f` and `_wide` files; the Inventor never |
 | Reading test answers and taking the next step | **Executor**, by the plan's rules | the Inventor at night, for the whole day and every handback |
 | Code: small fixes | whoever finds the fault, in their run (CLAUDE.md task G) | |
 | Code: tough builds | **Developer** (ranked by the Inventor) | an Opus session |
 | The free inbox, imported drafts' coding, `for: owner` answers | **Executor** | |
 | The demo account (on, off, pins), the archive's waiting list, versions worse than their parent | **Executor** | the Lab switches better versions and archives failures by itself |
-| worked.md "why it worked" entries, the knowledge waiting room | **Executor** | the Keeper moves only the clear cases; the Researcher adds laws to under_test.md |
+| worked.md "why it worked" entries, the knowledge waiting room | **Executor** | the Keeper moves only the clear cases; the Researcher decides its own rules (`**Owner:** Researcher`) |
 | The Lab's health | **Keeper** alone (owner, 2026-10-18) | nobody else checks it; an agent whose work hits a problem leaves a Haiku slot task |
 | Topics for the free agents | **Executor** alone (owner, 2026-10-18) | the Inventor's `for: inventor` questions on top |
 | TODO.md Haiku slots · Sonnet slots · Opus slots | **Keeper** · **Executor** (one a run) · **Developer** / a session | |
@@ -76,7 +76,7 @@ the Trader: takes new code at 00:07, 03:07, 08:07, 13:07, 18:07 UTC when idle
 | Executor → Inventor | PLAN.md → For the Inventor | an answer the plan didn't foresee; a tool that looks wrong; a question about a working strategy (proven, a candidate, on the demo); code an idea needs. Everything else the Executor decides (the stricter reading wins when rules conflict) |
 | Inventor → Executor | PLAN.md → For the Executor | an Executor task it saw undone |
 | Inventor → Developer | PLAN.md → For the Developer | the toughest builds, ranked; the Inventor keeps the thinking (what and why), the Developer does the building |
-| Researcher → Inventor | PLAN.md → For the Inventor, `(Researcher)` lines | a law from the compendium that could pay: the rule, why, the cheapest test; the Inventor makes it a bet or declines it |
+| Researcher → Inventor | PLAN.md → For the Inventor, `(Researcher)` lines | a law it proved that could trade or filter our strategies; the Inventor makes it a bet or declines it |
 | Developer → Inventor | PLAN.md → For the Developer (end of list), Last runs | a tough task it met on the way; what it finished and how it was tested |
 | Any agent → Keeper | TODO.md → a Haiku slot | small, well-specified tasks: a check once a result lands, a re-run, a small fix (what to do, what counts as passing); **PC only.** when it needs `ssh vps1`, for a Haiku session on the owner's PC |
 | Keeper → Executor | PLAN.md → For the Executor | what it saw that needs a decision (a result, an inbox near its cap, a fault it couldn't fix) |
