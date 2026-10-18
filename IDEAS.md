@@ -10,7 +10,7 @@ The Manager (TradeLab's AI) writes ideas here for making TradeLab better: automa
 
 ## Open: waiting for your decision (newest first)
 
-### I-027 · 2026-10-18 · BIG · PROPOSED (the AI team: the owner's decision): every routine runs `tradelab todo check` before its commit
+### I-027 · 2026-10-18 · BIG · APPROVED (owner, 2026-10-18) → T-176 (the AI team): every routine runs `tradelab todo check` before its commit
 
 **Problem:** TODO.md is the team's shared map, and its rules (sections in order, no id twice, History at most 10 lines, slot headings) break a little in almost every run: this run's own History line made it 11 and only `tradelab todo check` (T-172, 2026-10-17) caught it. The check exists and `tradelab doctor` shows it, but no role file asks for it before a commit, so a broken TODO.md waits for the Keeper's next look (up to 12 hours) while every other routine reads it. T-172's History line says the role files' line waits for the owner's approval; nothing asked for that approval until now.
 
@@ -22,7 +22,7 @@ The Manager (TradeLab's AI) writes ideas here for making TradeLab better: automa
 
 **Po ludzku (PL):** **Co jest nie tak:** wspólna lista zadań (TODO.md) co chwilę łamie swoje własne zasady, bo agenci zapominają o porządku; narzędzie, które to sprawdza, już jest, ale żaden agent nie musi go uruchamiać. **Co proponuję:** jedna linijka w instrukcji każdego z pięciu agentów: przed zapisem zmian uruchom sprawdzenie listy i popraw to, co wskaże. **Co grozi, jeśli nic nie zrobimy:** bałagan w liście trwa do następnej wizyty Keepera i myli pozostałych agentów. **Co może pójść źle przy zmianie:** nic: sprawdzenie tylko czyta plik. **Co zyskujemy:** zawsze czytelna lista zadań dla całego zespołu.
 
-**Your decision:** PROPOSED
+**Your decision:** APPROVED (owner, 2026-10-18) → T-176
 
 ### I-026 · 2026-10-15 · BIG · APPROVED (owner, 2026-10-15) → T-156
 
@@ -38,7 +38,7 @@ The Manager (TradeLab's AI) writes ideas here for making TradeLab better: automa
 
 **Your decision:** APPROVED (owner, 2026-10-15) → T-156
 
-### I-025 · 2026-10-12 · BIG · PROPOSED
+### I-025 · 2026-10-12 · BIG · REJECTED (owner, 2026-10-18)
 
 **Problem:** the For you question "keep IC Markets, or move to Pepperstone EU?" rests on published spreads (research/owner/pepperstone-vs-ic-markets.md: averages against minimums, undated pages). The spread logger is built (T-136, `tradelab spreads log`) but has no place to run 24/7: a new Lab service is a change to how the system runs.
 
@@ -50,7 +50,7 @@ The Manager (TradeLab's AI) writes ideas here for making TradeLab better: automa
 
 **Po ludzku (PL):** **Co jest nie tak:** wybór brokera opiera się na cenach z ich stron, które bywają nieaktualne i nieporównywalne. **Co proponuję:** mały program na VPS przez 14 dni co minutę zapisuje rzeczywiste spready obu brokerów (nic nie kupuje ani nie sprzedaje); potrzebuje osobnej aplikacji Open API i jej kluczy. **Co grozi, jeśli nic nie zrobimy:** decyzja o prawdziwych pieniądzach na niepewnych liczbach. **Co może pójść źle przy zmianie:** nic dla Tradera: ma własne klucze, a te same klucze program odrzuca. **Co zyskujemy:** zmierzony koszt każdego symbolu o każdej godzinie u obu brokerów.
 
-**Your decision:** PROPOSED
+**Your decision:** REJECTED (owner, 2026-10-18)
 
 ## Big developments: the Developer's projects, up to three (owner chooses one)
 
