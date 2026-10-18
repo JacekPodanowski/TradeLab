@@ -3,7 +3,7 @@
 Written by the research worker after each evolver step (T-43), from data/evolver/ (docs/EVOLUTION.md). The chains themselves, round by round: results/EVOLUTIONS.md.
 
 - **waits:** no
-- **climbing:** C-0308 cta_month_turn_strong_year_f@v1, stage variants, e1, round 2, since 2026-10-18T09:17, 414 backtests (14 from backfill cells), 99 queued
+- **climbing:** nothing
 
 ## Last search per family
 
@@ -14,6 +14,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 | crypto_donchian_trend | crypto_donchian_trend@v2 · costs_v3 · climb4 | 2026-10-15T03:35 | refused | 0.00 | 2 | 0 | the base on train: 77 trades < 100 |
 | crypto_ma_momentum_d1 | crypto_ma_momentum_d1@v1 · costs_v3 · climb4 | 2026-10-14T13:46 | refused | 0.00 | 2 | 0 | the base on train: 79 trades < 100 |
 | crypto_weekend_monday_continuation_f | crypto_weekend_monday_continuation_f@v1 · costs_v3 · climb4 | 2026-10-16T11:52 | nothing | 0.13 | 74 | 2 | no evolution: no step better on train, at full and half steps |
+| cta_month_turn_strong_year_f | cta_month_turn_strong_year_f@v1 · costs_v3 · climb4 | 2026-10-18T09:54 | nothing | 0.62 | 603 | 28 | no evolution holds on check: at least the base's score there, on a total above 0 |
 | d1_breakout_55_h4 | d1_breakout_55_h4@v1 · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 | 2026-10-07T12:32 | error | 0.01 | 9 | 0 | TraderError: HTTP 503: BLOCKED_PAYLOAD_TYPE: You are being rate limited |
 | disc_nas100_h1_252699_up06_f | disc_nas100_h1_252699_up06_f@v1 · costs_v3 · climb4 | 2026-10-15T04:43 | too_few | 0.03 | 101 | 0 | too few trades to check (each evolution under 100 on check) |
 | donchian_trend | donchian_trend@v1 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T13:00 | refused | 0.29 | 98 | 0 | no finding: best -XTIUSD (symbol): d +0.07R < 0.10 p=0.00164 (52 tried in the family) |
@@ -123,7 +124,6 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 
 ## Last 30 events
 
-- 2026-10-16T02:35 REFUSED pgo_breakout_f variant=pgo_breakout_f@v1 search=C-0293: the climb finds as much on shuffled prices: gain +0.806R a trade; 2 of 2 shuffled paths at least as good (best +4.010), p ≥ 0.030 > 0.02
 - 2026-10-16T02:35 SEARCH keltner_d1_trend variant=keltner_d1_trend@v2 search=C-0294: climb (10Y +65.5R on 539): train 2016-04-01..2023-04-01, check ..2026-04-01, 8 tracks
 - 2026-10-16T02:37 REFUSED keltner_d1_trend variant=keltner_d1_trend@v2 search=C-0294: no evolution: no step better on train, at full and half steps
 - 2026-10-16T02:37 SEARCH usd_month_end_hedge_flow variant=usd_month_end_hedge_flow@v1 search=C-0295: climb (10Y +14.4R on 452): train 2016-04-01..2023-04-01, check ..2026-04-01, 4 tracks
@@ -153,3 +153,4 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 - 2026-10-18T06:39 SEARCH nas100_macd_session variant=nas100_macd_session@v4 search=C-0307: climb (10Y +39.6R on 485): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
 - 2026-10-18T08:57 REFUSED nas100_macd_session variant=nas100_macd_session@v4 search=C-0307: the climb finds as much on shuffled prices: gain +2.232R a trade; 2 of 2 shuffled paths at least as good (best +3.316), p ≥ 0.030 > 0.02
 - 2026-10-18T09:17 SEARCH cta_month_turn_strong_year_f variant=cta_month_turn_strong_year_f@v1 search=C-0308: climb (10Y +12.0R on 635): train 2016-04-01..2023-04-01, check ..2026-04-01, 15 tracks
+- 2026-10-18T09:54 REFUSED cta_month_turn_strong_year_f variant=cta_month_turn_strong_year_f@v1 search=C-0308: no evolution holds on check: at least the base's score there, on a total above 0

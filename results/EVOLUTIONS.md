@@ -2,7 +2,19 @@
 
 The evolver's climb (T-69, docs/EVOLUTION.md §4): from a family's best version, every round tries each tune param one step down and up and each optional filter on or off on **train** (and, T-144, up to 3 invented filters: cuts of the trades' own features, judged at 1.5 standard errors), keeps the steps better than the current best (total and R a trade higher, 80-125% of its trades, the gain >= 1 standard error, >= 60% of the years), combines them, and the round's best is evolution e<k>. **Check** (the last 36 months before the holdout) is read once, after the chain: the pick is the latest evolution at least the base's total and R a trade there, on >= 100 trades. Hints = how far the round's starting trades went (MFE, from the backtest's own record): the why of a change, never its judge.
 
-**Now:** C-0308 cta_month_turn_strong_year_f@v1 (10Y +12.0R on 635), stage variants, e1 after 2 round(s); each round's numbers below once it ends.
+## cta_month_turn_strong_year_f: C-0308 from cta_month_turn_strong_year_f@v1 · 2026-10-18 · **nothing**
+
+no evolution holds on check: at least the base's score there, on a total above 0. Qualified by 10Y +12.0R on 635; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 603 backtests (28 from backfill cells), 0.62 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | +inv_vol_short_max [invented: vol <= 0.994 (short)]; +inv_weekday_short_max [invented: weekday <= 1 (short)] | +30.6R (+0.080R/tr, 385, score 1.74) | +38.7R (+0.133R/tr, 290, score 2.90) | 13 (invented: weekday <= 1 (short), vol <= 0.994 (short), range20 <= 0.165 (short); 123 cuts made) | 3 | losers at +1R first 0%, winners' MFE 0.49R, TP 63%, stops back +1R 22% | yes |
+| 2 | e2 | - | +38.7R (+0.133R/tr, 290, score 2.90) | - | 12 | 0 | losers at +1R first 0%, winners' MFE 0.48R, TP 70%, stops back +1R 31% | no |
+| 3 (½ step) | e2 | - | +38.7R (+0.133R/tr, 290, score 2.90) | - | 4 | 0 | losers at +1R first 0%, winners' MFE 0.48R, TP 70%, stops back +1R 31% | no |
+
+Check (base: -16.6R (-0.067R/tr, 248, score -0.99)):
+
+- e1 (+inv_vol_short_max [invented: vol <= 0.994 (short)]; +inv_weekday_short_max [invented: weekday <= 1 (short)]): train +38.7R (+0.133R/tr, 290, score 2.90), check -14.2R (-0.068R/tr, 210, score -0.99): check score -0.99→-0.99, total -16.6→-14.2R: below the base
 
 ## nas100_macd_session: C-0307 from nas100_macd_session@v4 · 2026-10-18 · **noise**
 
