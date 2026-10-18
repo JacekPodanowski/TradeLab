@@ -3,7 +3,7 @@
 Written by the research worker after each evolver step (T-43), from data/evolver/ (docs/EVOLUTION.md). The chains themselves, round by round: results/EVOLUTIONS.md.
 
 - **waits:** no
-- **climbing:** C-0304 nas100_macd_session@v3, stage variants, e0, round 1, since 2026-10-18T00:27, 14 backtests (1 from backfill cells), 40 queued
+- **climbing:** nothing
 
 ## Last search per family
 
@@ -61,7 +61,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 | london_breakout>EURUSD | london_breakout@v1>EURUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T17:58 | refused | 0.11 | 28 | 0 | no finding: best +trend_h1_l: d +0.04R < 0.10 p=0.17 (54 tried in the family) |
 | london_breakout>GBPUSD | london_breakout@v1>GBPUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T17:51 | refused | 0.10 | 28 | 0 | no finding: best +trend_h1_l: d +0.07R < 0.10 p=0.0471 (45 tried in the family) |
 | london_breakout_au | london_breakout_au@v1 · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 | 2026-10-06T17:25 | refused | 0.00 | 58 | 0 | no finding: best +adx_min: d +0.05R < 0.10 p=0.0251 (67 tried in the family) |
-| nas100_macd_session | nas100_macd_session@v2 · costs_v3 · climb4 | 2026-10-17T16:21 | too_few | 0.12 | 116 | 2 | too few trades to check (each evolution under 100 on check) |
+| nas100_macd_session | nas100_macd_session@v3 · costs_v3 · climb4 | 2026-10-18T00:41 | nothing | 0.24 | 61 | 1 | no evolution: no step better on train, at full and half steps |
 | nas100_macd_us_session | nas100_macd_us_session@v1 · costs_v3 · climb4 | 2026-10-15T06:39 | too_few | 0.03 | 191 | 0 | too few trades to check (each evolution under 100 on check) |
 | nas100_midday_long | nas100_midday_long@v1 · costs_v3 · climb4 | 2026-10-15T06:24 | nothing | 0.05 | 194 | 0 | no evolution holds on check: at least the base's score there, on a total above 0 |
 | nas100_monday_ny_long | nas100_monday_ny_long@v1 · costs_v3 · climb4 | 2026-10-15T04:53 | nothing | 0.03 | 94 | 0 | no evolution: no step better on train, at full and half steps |
@@ -117,17 +117,12 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 | williams_r_trend_pullback | williams_r_trend_pullback@v1 · costs_v3 · climb4 | 2026-10-16T02:50 | too_few | 0.09 | 294 | 0 | too few trades to check (each evolution under 100 on check) |
 | xauusd_asia_drift | xauusd_asia_drift@v1 · costs_v3 · climb4 | 2026-10-15T06:55 | nothing | 0.04 | 48 | 0 | no evolution: no step better on train, at full and half steps |
 | xauusd_d1_regime_pullback | xauusd_d1_regime_pullback@v1 · costs_v3 · climb4 | 2026-10-15T04:48 | nothing | 0.01 | 60 | 0 | no evolution: no step better on train, at full and half steps |
-| xauusd_h4_breakout_ema | xauusd_h4_breakout_ema@v2 · costs_v3 · climb4 | 2026-10-16T02:16 | noise | 1.15 | 834 | 0 | the climb finds as much on shuffled prices: gain +0.997R a trade; 2 of 9 shuffled paths at least as good (best +3.477), p ≥ 0.030 > 0.02 |
-| xauusd_h4_donchian | xauusd_h4_donchian@v5 · costs_v3 · climb4 | 2026-10-14T13:46 | nothing | 0.00 | 58 | 0 | no evolution: no step better on train, at full and half steps |
+| xauusd_h4_breakout_ema | xauusd_h4_breakout_ema@v3 · costs_v3 · climb4 | 2026-10-18T00:41 | refused | 0.00 | 1 | 1 | the base on train: 72 trades < 100 |
+| xauusd_h4_donchian | xauusd_h4_donchian@v7 · costs_v3 · climb4 | 2026-10-18T00:41 | refused | 0.00 | 1 | 1 | the base on train: 65 trades < 100 |
 | zz_pending_check | zz_pending_check@v1 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T13:01 | refused | 0.00 | 0 | 0 | evidence (backfill IS): parent n=1, E +0.08 ±-R; needs ≥100 trades |
 
 ## Last 30 events
 
-- 2026-10-15T11:07 REFUSED tsmom_sign_12m_monthly variant=tsmom_sign_12m_monthly@v1 search=C-0289: no evolution: no step better on train, at full and half steps
-- 2026-10-15T14:07 SEARCH pension_rebalance_month_end variant=pension_rebalance_month_end@v1 search=C-0290: climb (10Y +0.3R on 425): train 2016-04-01..2023-04-01, check ..2026-04-01, 5 tracks
-- 2026-10-15T14:11 REFUSED pension_rebalance_month_end variant=pension_rebalance_month_end@v1 search=C-0290: too few trades to check (each evolution under 100 on check)
-- 2026-10-16T00:36 SEARCH golden_master variant=golden_master@v10 search=C-0291: climb (10Y +55.4R on 311): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
-- 2026-10-16T01:07 REFUSED golden_master variant=golden_master@v10 search=C-0291: no evolution holds on check: at least the base's score there, on a total above 0
 - 2026-10-16T01:07 SEARCH xauusd_h4_breakout_ema variant=xauusd_h4_breakout_ema@v2 search=C-0292: climb (10Y +40.9R on 241): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
 - 2026-10-16T02:16 REFUSED xauusd_h4_breakout_ema variant=xauusd_h4_breakout_ema@v2 search=C-0292: the climb finds as much on shuffled prices: gain +0.997R a trade; 2 of 9 shuffled paths at least as good (best +3.477), p ≥ 0.030 > 0.02
 - 2026-10-16T02:16 SEARCH pgo_breakout_f variant=pgo_breakout_f@v1 search=C-0293: climb (10Y +80.7R on 831): train 2016-04-01..2023-04-01, check ..2026-04-01, 5 tracks
@@ -153,3 +148,8 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 - 2026-10-17T16:13 SEARCH nas100_macd_session variant=nas100_macd_session@v2 search=C-0303: climb (10Y +20.6R on 648): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
 - 2026-10-17T16:21 REFUSED nas100_macd_session variant=nas100_macd_session@v2 search=C-0303: too few trades to check (each evolution under 100 on check)
 - 2026-10-18T00:27 SEARCH nas100_macd_session variant=nas100_macd_session@v3 search=C-0304: climb (10Y +31.3R on 337): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
+- 2026-10-18T00:41 REFUSED nas100_macd_session variant=nas100_macd_session@v3 search=C-0304: no evolution: no step better on train, at full and half steps
+- 2026-10-18T00:41 SEARCH xauusd_h4_donchian variant=xauusd_h4_donchian@v7 search=C-0305: climb (10Y +49.9R on 160): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
+- 2026-10-18T00:41 REFUSED xauusd_h4_donchian variant=xauusd_h4_donchian@v7 search=C-0305: the base on train: 65 trades < 100
+- 2026-10-18T00:41 SEARCH xauusd_h4_breakout_ema variant=xauusd_h4_breakout_ema@v3 search=C-0306: climb (10Y +47.5R on 178): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
+- 2026-10-18T00:41 REFUSED xauusd_h4_breakout_ema variant=xauusd_h4_breakout_ema@v3 search=C-0306: the base on train: 72 trades < 100

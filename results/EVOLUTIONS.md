@@ -2,7 +2,28 @@
 
 The evolver's climb (T-69, docs/EVOLUTION.md §4): from a family's best version, every round tries each tune param one step down and up and each optional filter on or off on **train** (and, T-144, up to 3 invented filters: cuts of the trades' own features, judged at 1.5 standard errors), keeps the steps better than the current best (total and R a trade higher, 80-125% of its trades, the gain >= 1 standard error, >= 60% of the years), combines them, and the round's best is evolution e<k>. **Check** (the last 36 months before the holdout) is read once, after the chain: the pick is the latest evolution at least the base's total and R a trade there, on >= 100 trades. Hints = how far the round's starting trades went (MFE, from the backtest's own record): the why of a change, never its judge.
 
-**Now:** C-0304 nas100_macd_session@v3 (10Y +31.3R on 337), stage variants, e0 after 1 round(s); each round's numbers below once it ends.
+## xauusd_h4_breakout_ema: C-0306 from xauusd_h4_breakout_ema@v3 · 2026-10-18 · **refused**
+
+the base on train: 72 trades < 100. Qualified by 10Y +47.5R on 178; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: -; 1 backtests (1 from backfill cells), 0.0 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+
+## xauusd_h4_donchian: C-0305 from xauusd_h4_donchian@v7 · 2026-10-18 · **refused**
+
+the base on train: 65 trades < 100. Qualified by 10Y +49.9R on 160; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: -; 1 backtests (1 from backfill cells), 0.0 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+
+## nas100_macd_session: C-0304 from nas100_macd_session@v3 · 2026-10-18 · **nothing**
+
+no evolution: no step better on train, at full and half steps. Qualified by 10Y +31.3R on 337; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 61 backtests (1 from backfill cells), 0.24 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | - | +16.7R (+0.075R/tr, 224, score 1.16) | - | 25 (invented: trend_d1 >= 6.409 (long), range100 >= 0.677, trend_h4 >= 5.809 (long); 88 cuts made) | 0 | losers at +1R first 4%, winners' MFE 1.16R, TP 42%, stops back +1R 18% | no |
+| 2 (½ step) | e1 | - | +16.7R (+0.075R/tr, 224, score 1.16) | - | 6 | 0 | losers at +1R first 4%, winners' MFE 1.16R, TP 42%, stops back +1R 18% | no |
 
 ## nas100_macd_session: C-0303 from nas100_macd_session@v2 · 2026-10-17 · **too_few**
 
