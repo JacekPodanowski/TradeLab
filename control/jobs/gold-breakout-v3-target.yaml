@@ -1,0 +1,10 @@
+# Inventor, 2026-10-18 12:20 (directions 1, 9). xauusd_h4_breakout_ema v3 (the gold H4 break above the EMA 200 in a year
+# up > 10%) meets the Proven bar this run (timing p 0.005 / 0.038). Its 2R target was set in a book that traded every
+# year; in a strong year gold's legs run further (the trend books size up with the signal, K-trends-011). The 10-bar-low
+# exit failed on the ungated sibling (xauusd_h4_donchian v3): a wider fixed target keeps the stop and asks only how far.
+# A target whose score beats 2R on 5Y and 10Y (≥ 100 trades) → v4 with it; 2R best → the exit stays.
+job: sweep
+question: "Does xauusd_h4_breakout_ema v3 (strong years only) earn more with a 1.5, 2, 2.5 or 3R target (the tune range ends at 3R)?"
+strategies: [xauusd_h4_breakout_ema@v3]
+periods: [3Y, 5Y, 10Y]
+params: {tp_r: [1.5, 2.0, 2.5, 3.0]}

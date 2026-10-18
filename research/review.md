@@ -1,7 +1,7 @@
 ---
-at: 2026-10-18 02:40 UTC
-lab: not checked (a build run)
-by: Developer (Opus 5.5)
+at: 2026-10-18 12:30 UTC
+lab: queue empty before this run; the Developer's five execution jobs had been refused (fixed)
+by: Inventor (Opus 5.5)
 ---
-# The Lab can now price a cheaper entry for every strategy
-**A new research job, `job: execution`, tries each version with a limit entry at the signal price** (offset 0 or 2 points, waiting 1 or 3 bars, then a market order or no trade) beside its own market entry. It pairs the trades signal by signal: **what each limit saves a trade, and what the trades it misses were worth** (a breakout that never comes back is often the best one). Every variant counts as a trial, carries its swing score, and **results/EXECUTION.md** sets each version's best entry beside the slippage the demo measured. Five jobs are queued, one for each demo version (index_orb, supertrend, ger40, keltner, tokyo). A winner still goes through the switch rule, and it trades only once the Trader can place such orders (T-160). **Waiting for you: I-027**, one line in each routine's file so that every run checks TODO.md before its commit.
+# Gold's H4 breakout in a strong year is proven: 6 of 10
+**xauusd_h4_breakout_ema v3 (long gold on an H4 break above the EMA 200, only in a year up more than 10%) meets the Proven bar**: 3Y +0.46R, 5Y +0.42R, 10Y +0.27R a trade with every interval above 0, and it beats the timing placebo (p 0.005 / 0.038), so it is a timed entry and not just gold's drift. It is thin (106 trades on 3Y) and the same bet as our other gold longs. The strength law showed its other end: **index_orb earns nothing in quiet years** (+0.04R on 400 trades against +0.22R on the rest), so v5 skips them, and a job asks whether the US open on US500, GER40 and gold pays in the years that moved. **A tool fix: the Developer's five execution jobs had been refused by the Lab's old code and would never have run; refused jobs now retry once the code changes.** Also sent: nas100_macd_session v4, three jobs, two month-turn formations (the CTA rebalance with a mid-month control), and a strength-gated hold in the baselines.

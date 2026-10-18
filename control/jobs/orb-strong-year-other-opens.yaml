@@ -1,0 +1,17 @@
+# Inventor, 2026-10-18 12:20 (directions 1, 5). index-orb-year-strength: index_orb v2's breaks in a quiet year (the
+# 12-month move within ±0.5 of its own volatility) earn +0.038 on 400 (10Y), the rest +0.222 on 1,116 (score 3.21 vs
+# 2.81; 5Y 2.19 vs 2.06, 3Y 1.50 vs 1.36). Direction 5 is closed "unless a new reason appears": this is one. The US
+# open's breaks on US500 (us500_orb failed 2026-10-07), GER40 (its afternoon, moved by the US open) and gold may fail
+# only in their quiet years. `strong` = a year moved > 0.5 vol either way (the trades it removes: the quiet years).
+# A + side above 0 with ≥ 100 trades on 5Y and 10Y on one symbol → a new market for index_orb v5's rule; else direction 5
+# stays closed for good.
+job: filter
+question: "Does index_orb v2's NY opening-range break earn on US500, GER40 or gold in the years that moved?"
+strategies: [index_orb@v2]
+symbols: [US500, GER40, XAUUSD]
+periods: [3Y, 5Y, 10Y]
+indicators:
+  oso_m12: {fn: roc, length: 252, tf: D1}
+  oso_atr: {fn: atr, length: 63, tf: D1}
+filters:
+  strong: "abs(oso_m12 * close) >= 0.5 * 1587 * oso_atr"

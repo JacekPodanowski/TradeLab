@@ -1,0 +1,31 @@
+# Inventor, 2026-10-18 12:20 (directions 2, 9 part 3; K-trends-011). The control of cta_month_turn_strong_year: the same rule, ten trading days from the turn.
+formation: '1'
+id: cta_mid_month_strong_year_control
+name: "Control: mid-month in a strong year (no rebalance), against the month turn"
+kind: continuation
+source: {type: lead, ref: K-trends-011, summary: 'Invented by the Inventor 2026-10-18. Many trend products (TSMOM funds,
+    CTA replicators, the managed-futures ETFs) rebalance monthly, at the month turn, and size each market by its signal
+    over its volatility (Moskowitz, Ooi & Pedersen 2012; K-trends-001); in a market whose year moved more than half its
+    volatility the signal is strong and a steady trend lowers the volatility, so the rebalance adds in the trend''s
+    direction on the turn. Our trend edge sits in those years (K-trends-011). The plain turn of the month failed
+    (nas100_turn_of_month: stocks only, every year, long only); this one is both ways, every asset class, strong years
+    only, and its mid-month control (the same rule ten trading days earlier) tells the month turn from the drift.'}
+description: 'At 16:00 New York ten trading days before the month''s end (no rebalance date), in a market whose 252-day move is more than half of its yearly volatility (ATR(63 d) x
+  √252): long when the year is up, short when down. Claim: price moves 0.5 daily ATR further the same way within 3
+  days. Proves (with the control): this formation confirmed and its excess above the control''s by more than the
+  intervals; kills: no excess, or the control''s as large (then it is the drift, not the rebalance). Crypto is left
+  out: its month ends at UTC midnight and few products hold it.'
+market:
+  symbols: [NAS100, US500, GER40, UK100, JP225, XAUUSD, XAGUSD, XTIUSD, EURUSD, GBPUSD, USDJPY, AUDUSD, USDCAD, USDCHF, NZDUSD]
+  timeframes: [H1]
+  context_timeframes: [D1]
+session: {timezone: America/New_York, windows: [["16:00", "16:00"]]}
+indicators:
+  atr: {fn: atr, length: 14, tf: D1}
+  m12: {fn: roc, length: 252, tf: D1}
+  atr63: {fn: atr, length: 63, tf: D1}
+detect:
+  long: 'trading_days_to_month_end() == 10 and time_is("16:00") and m12 * close > 0.5 * 1587 * atr63'
+  short: 'trading_days_to_month_end() == 10 and time_is("16:00") and m12 * close < -0.5 * 1587 * atr63'
+claim: {horizon: 3d, direction: with, move_atr: 0.5}
+status: untested

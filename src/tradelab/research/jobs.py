@@ -53,7 +53,8 @@ the pairing by signal and results/EXECUTION.md. Its variants are counted, keep t
 Every run (strategy or variant x symbol x timeframe x period) goes through backtest.run.backtest; the answer is
 `results/jobs/<id>.md`, and one line of it goes into every knowledge rule whose `Tested by` names the job
 (knowledge.record_result: `job <id>`). A bad file is refused with its reason (in the same place), and runs again
-once it is edited (its content hash changes). In the Lab each run is one task on the research scheduler's cores
+once it is edited (its content hash changes) or the code changes (a job written with the code it needs is read once
+by the old code before the workers restart: 2026-10-18, the five execution jobs). In the Lab each run is one task on the research scheduler's cores
 (research/planners.py); runs are saved in data/research/jobs/state.json as they end, so a pause loses at most the
 runs in flight. Every variant a sweep tries is appended to data/research/jobs/variants.jsonl: the evolver
 counts them in its multiple-testing total (docs/EVOLUTION.md). A sweep's or filter's variants on the luck periods
@@ -627,11 +628,31 @@ def _save(data: Path, st: dict) -> None:
     os.replace(tmp, d / "state.json")
 
 
+_CODE: dict[str, str] = {}
+
+
+def code_tree(root: Path) -> str:
+    """The src/ tree this process runs, read once: a worker exits on new code, so it never changes in a process."""
+    k = str(root)
+    if k not in _CODE:
+        from ..codeversion import fingerprint
+        _CODE[k] = fingerprint(root)["src"]
+    return _CODE[k]
+
+
+def _answered(rec: dict, h: str, code: str) -> bool:
+    if rec.get("hash") != h:
+        return False
+    if rec.get("state") == "done":
+        return True                                     # a refusal stands only for the code that refused it
+    return rec.get("state") == "refused" and rec.get("code", "") == code
+
+
 def pending(root: Path, data: Path) -> list[Path]:
-    """Job files not answered yet (new, edited since, or paused)."""
+    """Job files not answered yet (new, edited since, paused, or refused by older code)."""
     st = load_state(data)
-    return [p for p in job_files(root) if (st.get(p.stem) or {}).get("hash") != file_hash(p)
-            or (st.get(p.stem) or {}).get("state") not in ("done", "refused")]
+    code = code_tree(root)
+    return [p for p in job_files(root) if not _answered(st.get(p.stem) or {}, file_hash(p), code)]
 
 
 # ---------------- running ----------------
@@ -646,7 +667,7 @@ def open_job(root: Path, data: Path, path: Path, now: datetime | None = None) ->
     try:
         job = parse(root, path, now)
     except JobError as e:
-        st[path.stem] = {"hash": h, "state": "refused", "reason": str(e),
+        st[path.stem] = {"hash": h, "state": "refused", "reason": str(e), "code": code_tree(root),
                          "finished_at": datetime.now(UTC).isoformat(timespec="seconds")}
         _save(data, st)
         write_refused(root, path.stem, str(e))

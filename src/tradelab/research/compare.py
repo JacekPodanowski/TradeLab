@@ -41,7 +41,7 @@ UTC = timezone.utc
 PERIODS = ("3Y", "5Y", "10Y")
 PLACEBO_PERIODS = ("5Y", "10Y")
 P_MAX = 0.05                         # the timing placebo's p (research/jobs.py PLACEBO_P)
-TRENDS = ("sma200", "mom12")         # the baselines' long-only trend rules
+TRENDS = ("sma200", "mom12", "mom12v")   # the baselines' long-only trend rules
 CSV = Path("results") / "data" / "compare.csv"
 MD = Path("results") / "COMPARE.md"
 COLS = ("version", "kind", "demo", "symbol", "tf", "period", "start", "n", "score", "dd_sd", "hold_score",
@@ -238,7 +238,7 @@ def report(rws: list[dict], tim: dict, min_trades: int, now: datetime, lk: dict 
     drift = [v for v in by if kinds[v][0] == "drift"]
     lines += ["", "## Long-only versions against holding their symbol", "",
               "Each cell: **the version's score / holding's score · worst drawdown in days of swing, the version's / "
-              "holding's**; `trend` = the best long-only trend rule's score (sma200, mom12) over the same period.", ""]
+              "holding's**; `trend` = the best long-only trend rule's score (sma200, mom12, mom12v) over the same period.", ""]
     if not drift:
         lines.append("None now.")
     for v in drift:

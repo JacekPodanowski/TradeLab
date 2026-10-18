@@ -1,0 +1,11 @@
+# Inventor, 2026-10-18 12:20 (directions 1, 9). supertrend-v12-sides: v12's gated shorts earn ~0 (5Y -0.013 on 167, 10Y
+# +0.066 on 301) and its longs alone score higher on 5Y and 10Y (3.26 / 3.59 vs 2.85 / 3.36). But v13 (the gate at ±10%,
+# shorts included) scores above v12's strong longs alone (3.70 / 3.71 / 3.94 vs 3.53 / 3.60 / 3.61): do v13's shorts (a
+# year down > 10%, a flip down) pay? `long_only` keeps the longs (its - side = the shorts). Shorts ~0 on 5Y and 10Y and
+# the longs scoring higher → v15 long only (then one-sided: the timing placebo decides "proven"); else v13 stays.
+job: filter
+question: "Do supertrend v13's gated shorts (a year down more than 10%) earn, or do its longs carry the edge?"
+strategies: [supertrend_ema200_trend@v13]
+periods: [3Y, 5Y, 10Y]
+filters:
+  long_only: {long: "close > 0", short: "close < 0"}

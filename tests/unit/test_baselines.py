@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import csv
+import json
 from datetime import datetime, timedelta, timezone
 
 import numpy as np
@@ -77,6 +78,29 @@ def test_mom12_compares_with_the_close_a_year_before():
     c = np.r_[np.full(bl.WARMUP, 100.0), 90.0, 120.0, 120.0]
     pos = bl.positions(c, "mom12", bl.WARMUP)
     assert pos.tolist() == [0.0, 0.0, 1.0]                      # 100 vs 100: not above; 90: below; 120: above
+
+
+def test_mom12v_needs_the_rise_to_beat_half_the_years_volatility():
+    rng = np.random.default_rng(1)
+    n = bl.WARMUP + 1
+    steady = 100 + 0.1 * np.arange(n) + rng.normal(0, 0.1, n)     # up ~25 in a year, its yearly vol ~2
+    noisy = 100 + rng.normal(0, 1.0, n)                            # yearly vol ~20
+    noisy[-2] = noisy[-2 - bl.MOM_N] + 1.0                         # up 1 over the year: up, but far under half its vol
+    for c, want in ((steady, 1.0), (noisy, 0.0)):
+        assert bl.positions(c, "mom12", n - 1).tolist() == [1.0]
+        assert bl.positions(c, "mom12v", n - 1).tolist() == [want]
+
+
+def test_a_new_rule_makes_the_baselines_due(tmp_path):
+    now = datetime(2026, 10, 18, tzinfo=UTC)
+    p = bl.state_path(tmp_path)
+    p.parent.mkdir(parents=True)
+    p.write_text(json.dumps({"last_run": now.isoformat(), "end": holdout_start(now).date().isoformat(),
+                             "rules": ["hold", "sma200", "mom12"]}))
+    assert bl.due(tmp_path, now)
+    p.write_text(json.dumps({"last_run": now.isoformat(), "end": holdout_start(now).date().isoformat(),
+                             "rules": list(bl.RULES)}))
+    assert not bl.due(tmp_path, now)
 
 
 def test_trend_rule_without_warm_up_has_no_figure():

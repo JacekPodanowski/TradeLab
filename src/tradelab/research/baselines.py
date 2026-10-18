@@ -8,6 +8,8 @@ measured in days of swing (drawdown ÷ the daily sd), both unit-free, so a symbo
     hold     buy at the period's first D1 open, sell at its last D1 close
     sma200   long while the last D1 close is above the 200-day average of D1 closes, else flat
     mom12    long while the last D1 close is above the close 252 D1 bars before it (12-month momentum), else flat
+    mom12v   long while that 12-month rise is more than half the year's own volatility (the sd of the last 63 daily
+             close changes × √252): the strength law (K-trends-011) at the slow end, a strong year held, else flat
 
 One unit held, not compounded (a point is a point in 2016 and 2026); the trend rules decide on a D1 close and fill at
 the next D1 open, so they never see a price before they trade on it. Costs (config/costs.yaml, execution/costs.py)
@@ -40,8 +42,10 @@ import numpy as np
 UTC = timezone.utc
 EVERY_DAYS = 7
 PERIODS = ("3Y", "5Y", "10Y")
-RULES = {"hold": "buy and hold", "sma200": "long above the 200-day average", "mom12": "long while up over 12 months"}
+RULES = {"hold": "buy and hold", "sma200": "long above the 200-day average", "mom12": "long while up over 12 months",
+         "mom12v": "long while up over 12 months by more than half its yearly volatility"}
 SMA_N, MOM_N = 200, 252
+VOL_N, VOL_K = 63, 0.5                 # mom12v: the daily changes its volatility is read from, the share of it needed
 WARMUP = MOM_N + 1                     # D1 bars a trend rule needs before the period starts
 LOAD_BACK = timedelta(days=420)        # calendar days loaded before a period for that warm-up (crypto: 7 bars a week)
 SLACK = timedelta(days=7)
@@ -70,6 +74,10 @@ def positions(close: np.ndarray, rule: str, i0: int) -> np.ndarray | None:
         return (prev > avg).astype(np.float64)
     if rule == "mom12":
         return (prev > close[i0 - 1 - MOM_N:n - 1 - MOM_N]).astype(np.float64)
+    if rule == "mom12v":
+        d = np.diff(close)                                        # d[k] = close[k+1] - close[k]
+        vol = np.array([d[j - 1 - VOL_N:j - 1].std() for j in range(i0, n)]) * math.sqrt(252)   # changes up to j-1
+        return (prev - close[i0 - 1 - MOM_N:n - 1 - MOM_N] > VOL_K * vol).astype(np.float64)
     raise ValueError(f"unknown baseline rule {rule!r}")
 
 
@@ -296,13 +304,13 @@ def _load(data: Path) -> dict:
 
 
 def due(data: Path, now: datetime | None = None) -> bool:
-    """Never run, a week since, or the periods moved (a new month moved the holdout's start)."""
+    """Never run, a week since, the periods moved (a new month moved the holdout's start), or a rule was added."""
     from .backfill import holdout_start
     now = now or datetime.now(UTC)
     st = _load(data)
     last = st.get("last_run")
     return (not last or datetime.fromisoformat(last) <= now - timedelta(days=EVERY_DAYS)
-            or st.get("end") != holdout_start(now).date().isoformat())
+            or st.get("end") != holdout_start(now).date().isoformat() or st.get("rules", list(RULES)[:3]) != list(RULES))
 
 
 def ready(data: Path, now: datetime | None = None) -> bool:
@@ -328,7 +336,8 @@ def step(root: Path, data: Path, now: datetime | None = None) -> str | None:
     p.parent.mkdir(parents=True, exist_ok=True)
     tmp = p.with_suffix(".tmp")
     tmp.write_text(json.dumps({"last_run": now.isoformat(timespec="seconds"),
-                               "end": holdout_start(now).date().isoformat()}), encoding="utf-8")
+                               "end": holdout_start(now).date().isoformat(), "rules": list(RULES)}),
+                   encoding="utf-8")
     os.replace(tmp, p)
     n = sum(1 for r in rows if r.get("total_pct") is not None)
     return f"baselines: {n} of {len(rows)} figures → results/BASELINES.md"

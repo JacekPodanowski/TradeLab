@@ -1,0 +1,18 @@
+# Inventor, 2026-10-18 12:20 (directions 1, 9 part 3). The strength law (K-trends-011) holds for trend entries; index_orb
+# says the opposite end matters for a flow trade at the open: its quiet years earn nothing (index-orb-year-strength).
+# Do our other flow trades share it? tokyo_fix_gotobi (the importers' dollar buying into the 09:55 fix, then its fade)
+# and the GER40 cash-close long (the trend into the 17:30 close) are timed flows, not trends. `quiet` = the 12-month
+# move within ±0.5 of its own volatility; `with05` / `against05` = a year moved > 0.5 vol the trade's way / against it.
+# A - quiet side clearly above base on 5Y and 10Y (≥ 100 trades, the quiet trades below average) → a version skipping
+# quiet years, as index_orb v5; all alike → the year carries nothing for timed flows.
+job: filter
+question: "Do tokyo_fix_gotobi and the GER40 cash-close long earn less in quiet years, like index_orb?"
+strategies: [tokyo_fix_gotobi@v1, ger40_h1_dual_ma_long_trend@v6]
+periods: [3Y, 5Y, 10Y]
+indicators:
+  yfs_m12: {fn: roc, length: 252, tf: D1}
+  yfs_atr: {fn: atr, length: 63, tf: D1}
+filters:
+  quiet: "abs(yfs_m12 * close) < 0.5 * 1587 * yfs_atr"
+  with05: {long: "yfs_m12 * close > 0.5 * 1587 * yfs_atr", short: "yfs_m12 * close < -0.5 * 1587 * yfs_atr"}
+  against05: {long: "yfs_m12 * close < -0.5 * 1587 * yfs_atr", short: "yfs_m12 * close > 0.5 * 1587 * yfs_atr"}

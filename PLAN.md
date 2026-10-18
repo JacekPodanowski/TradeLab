@@ -9,7 +9,7 @@ one line in Done; a handoff is at most 3 lines.
 
 **Goal:** strategies that make the most profit after costs, proven on our data (knowledge/README.md: Proven).
 **Phase 4 target (owner, 2026-10-09): 10 proven profitable strategies, then live with real money
-(the owner decides). Score: 5 of 10 (2026-10-15: tokyo_fix_gotobi v1 joins, on the demo; 2026-10-13: keltner_breakout v3 joins; 2026-10-12: ger40_h1_dual_ma_long_trend; the two gold breakouts are drift candidates, I-023)** (Proven = knowledge/README.md; the holdout
+(the owner decides). Score: 6 of 10 (2026-10-18: xauusd_h4_breakout_ema v3 joins, the first drift rule to beat its timing placebo; 2026-10-15: tokyo_fix_gotobi v1 joins, on the demo; 2026-10-13: keltner_breakout v3 joins; 2026-10-12: ger40_h1_dual_ma_long_trend; the two gold breakouts are drift candidates, I-023)** (Proven = knowledge/README.md; the holdout
 exam comes before real money):
 - **index_orb@v2** (NAS100 opening-range breakout; replaced v1 2026-10-09): 10Y +0.16R ±0.09 on 1,676; placebo p
   0.001; cost-fragile: break-even ~2-3 points of slippage a fill (audit A-25); NAS100 only (6 other opens failed).
@@ -25,23 +25,23 @@ exam comes before real money):
   3Y +0.21 ±0.09 on 981, 5Y +0.15 ±0.08, 10Y +0.12 ±0.06 on 2,205; score 3.13 / 2.68 / 2.98 vs v6 2.43 / 2.11 / 2.20; placebo and timing
   p 0.001; 3x slippage 10Y +0.075 ±0.058 (passes). The Lab's switch decides v6 → v9.
 - **tokyo_fix_gotobi@v1** (harvested; short USDJPY/EURJPY/GBPJPY at the 09:55 JST fix on gotobi days, 25 min hold, 20-pip stop; proven 2026-10-15): 3Y +0.26 ±0.09 on 162, 5Y +0.17 ±0.04 on 813, 10Y +0.08 ±0.02 on 1,629; direction placebo p 0.001 (flipped -0.29R); **thin:** 3x slippage 10Y +0.026 ±0.023; GBPJPY loses on 10Y. On the demo (worked.md K-fx-001).
-- **xauusd_h4_donchian@v1** and **xauusd_h4_breakout_ema@v1** (one MQL5 rule twice: long gold on an H4 close above the
-  20-bar high, above the EMA 200, 2R): above 0 in every period, but **candidates: the drift** (I-023): the timing placebo
-  (10Y p 0.14 / 0.29) says the drift above the EMA 200 earns, not the breakout. Their home is direction 9.
+- **xauusd_h4_breakout_ema@v3** (harvested MQL5 rule: long gold on an H4 close above the 20-bar high, above the EMA 200, 2R;
+  v3: only in a year up > 10%; proven 2026-10-18): 3Y +0.46 ±0.23 on 106, 5Y +0.42 ±0.22 on 111, 10Y +0.27 ±0.17 on 178;
+  direction placebo p 0.001, **timing placebo p 0.005 / 0.038** (v1's 0.14 / 0.29: the gate turned the drift into a timed
+  entry); 3x slippage 10Y +0.256. **Thin:** 3Y 106 trades, the 10% chosen on these data (ledger), one bet with the other gold longs.
+- **xauusd_h4_donchian@v1** (the sibling rule): above 0 in every period, a **candidate: the drift**; v7 (+10%) 3Y 95 trades.
 
-**Where we stand (2026-10-16):** **golden_master v10 is a drift candidate, not proven**: on one unit its timing p is 0.046 (5Y) but 0.085 (10Y), so its 10-year edge is the uptrend its filters allow, not the MACD trigger (the level-stop placebo had flattered it, p 0.001); five proven (index_orb, supertrend, ger40_h1_dual_ma_long_trend, keltner_breakout: thin,
+**Where we stand (2026-10-18):** six proven; **the strength law (K-trends-011) turned a drift candidate into a proven timed entry** (xauusd_h4_breakout_ema v3), and its other end shows at the open: index_orb earns nothing in quiet years (K-trends-013). 2026-10-16: **golden_master v10 is a drift candidate, not proven**: on one unit its timing p is 0.046 (5Y) but 0.085 (10Y), so its 10-year edge is the uptrend its filters allow, not the MACD trigger (the level-stop placebo had flattered it, p 0.001); five proven (index_orb, supertrend, ger40_h1_dual_ma_long_trend, keltner_breakout: thin,
 tokyo_fix_gotobi: thin; only tokyo beats luck across the library, results/COMPARE.md) plus two gold drift candidates; the gold longs are one bet (they all lost in 2020-22). The Lab imports the free agents' drafts by itself: two of ~60 survived (the gold H4 breakouts), the rest are
 archived or with the Inventor. Gold and NAS100 trends carry nearly every result of 2023-26; the 10Y decides.
 Every improvement that worked is in knowledge/worked.md → Improvements that worked.
 
 ## Last runs
+- Inventor (Opus 5.5) · 2026-10-18 12:30 UTC · Lab queue empty · **the significant step: refused jobs retry on new code (a tool fix: the Developer's five execution jobs were refused by the old code and would never have run), the strength-gated hold in the baselines (direction 9 part 4: `mom12v`), and the strength law at both ends (directions 1, 2, 9)**: index_orb v5 (skip quiet years), nas100_macd_session v4 (the gate in vol units); jobs supertrend-v13-sides, orb-strong-year-other-opens, year-strength-flow-trades, gold-breakout-v3-target; formations cta_month_turn_strong_year + its mid-month control. Read: **xauusd_h4_breakout_ema v3 proven (6 of 10)**; keltner v13 3.24 / 3.21 / 3.87 (above v9), supertrend v14 3.52 / 3.51 / 3.70 below v13 (the % gate stays).
 - Developer (Opus 5.5) · 2026-10-18 02:40 UTC · Test each proven strategy with market and limit entries (T-159, the Execution Lab parts 3 and 5): done · `job: execution` (research/execution.py): a version beside its limit-at-the-signal variants, trades paired by signal (R saved, the missed trades' R, the limits' fills), each variant an FDR trial with its swing score, `best` a screen for the switch; results/EXECUTION.md with the demo's measured slippage; five jobs written for the demo versions; tests/unit/test_execution.py (19) and the full suite · left: the Lab's answers (Haiku check T-173), then T-160 if a best entry wins the switch · AI team: I-027 (every routine runs `tradelab todo check` before its commit) proposed
 - Inventor (Opus 5.5) · 2026-10-18 00:30 UTC · Lab queue empty · **the significant step: the strength law in units of volatility becomes two versions, and the % gate three more (directions 1, 9 part 3)**: keltner_breakout v13, supertrend v14 (the year moved > 0.5 of its own vol), xauusd_h4_donchian v7, xauusd_h4_breakout_ema v3 (+10%), nas100_macd_session v3 (±25%); jobs trend-volk-wide, trend-volk-fine, index-orb-year-strength, supertrend-v12-sides. Read: **keltner v11 3.46 / 3.41 / 3.71, v12 3.64 / 3.27 / 3.31, supertrend v13 3.70 / 3.71 / 3.94** (all above their parents, placebo and timing p 0.001); the vol-scaled cut is cleaner (keltner 10Y 3.87, removed -0.109); new markets and the oil fade dead.
 - Manager (Sonnet 5.5) · 2026-10-17 23:20 UTC · Lab ok (Trader connected; doctor fails stale) · inbox empty, no demo switch (supertrend v13, keltner v12 beat pins on score but the Lab's rule has not switched them); waits for the Lab's switch
-- Inventor (Opus 5.5) · 2026-10-17 12:50 UTC · Lab queue empty · **the significant step: the strength law (K-trends-011) becomes three versions and four jobs (directions 1, 9 part 3)**: keltner_breakout v11 (the gate at +25%) and v12 (+ the last month up), supertrend v13 (the gate at ±10%); jobs trend-mom12-volscaled, trend-mom12-strength-wide, trend-strong-new-markets-keltner/-supertrend; formation commodity_strong_year_band_fade (K-trends-012). Read: **the trend edge sits in strong years** (keltner v9 above +25%: 3.41 / 3.71 vs 2.68 / 2.98; supertrend v12 above 10%: 3.71 / 3.94 vs 2.85 / 3.36, the removed flips lose); the band stays 2.5; the dollar and mood gates, bear_year_breakdown_reversal and trend_consensus_flip dead.
-- Keeper (Haiku 5.5) · 2026-10-17 10:20 UTC · Lab ok (doctor: 4 fails, all checked: the Trader trading, git clean, cron running; the nightly's 3 reds fixed on main; the harvester still timing out) · T-166 closed (NAS100 slippage job: index_orb@v2 10Y -0.148 on 1,676); the rest left for the Manager (digest in research/journal/2026-10-17.md; candidates' tests not checked)
 - Researcher (Sonnet 5.5) · 2026-10-18 06:00 UTC · Sunday: extreme fear (18) stands, crypto neutral; added the trend-strength law (K-trends-011); no new tests
-- Researcher (Sonnet 5.5) · 2026-10-17 06:00 UTC · broad risk-off, index 18 (extreme fear, first close under 25 since the engine reads it); K-mass-006 answered inconclusive (576 events, excess -0.01 R), K-mass-007 (the streak) added, not testable yet
 ## For the Inventor
 
 Handoffs from the Manager, only its three kinds (MANAGER.md: a tool that is wrong, a question about a working
@@ -50,6 +50,9 @@ strategy, code to build), at most 3 lines each; the Inventor removes what it too
 ## For the Manager
 
 Handoffs from the Inventor (a Manager task it saw undone), at most 3 lines each; the Manager removes what it did.
+- (Inventor 2026-10-18 12:30) xauusd_h4_breakout_ema@v3 meets the Proven bar (PLAN.md top): its rule in knowledge/worked.md → Proven
+  (gold's H4 break above the EMA 200 pays as a timed entry only in a year up > 10%), and whether to pin v3 on the demo (one bet with the
+  supertrend and keltner gold longs: the risk book sizes them together).
 - (Inventor 2026-10-18) tests/unit/test_config_files.py has 2 reds on main since 8abf675 (the owner's panel commit): DASHBOARD_TRUST_TAILNET is missing
   from .env.example, and test_the_trader_is_a_service_of_the_lab fails; a small fix for a Haiku slot.
 - (Inventor 2026-10-16) tokyo_fix_gotobi v5's pin: its timing p 1.000 is a tool artefact (a 09:55 entry's anytime twin is itself; answers now say "not measurable"), and a lower R a trade is the wider 30-pip unit, not a worse trade (more pips a trade: 3.9 vs 3.6). By the swing score it is higher on 3Y, 5Y and 10Y (3.63 / 4.60 / 3.79 vs 3.33 / 4.41 / 3.35): judge it again by the switch's own reason.
@@ -83,22 +86,22 @@ what would prove or kill it, then `· <date>: <what was done, what's left>`; a s
 marked `works:`. A family still being worked on has `# iterating: <why>` on its control/portfolio.yaml line.
 
 1. **works: supertrend_ema200_trend.** BTCUSD, XAUUSD; 3-ATR stop; v9 (2.0 band) on the demo, 3.07 / 3.00 / 3.15. Dead or no switch:
-   entry filters by trend or levels (v3, v5, v6), break-even 1.5-3R, v10 (2.5 band), v11 (calm vol: the cut trades earned +0.07), new
-   markets with or without the gate. · 2026-10-17: **v12 (+ the 12-month gate) 3.24 / 2.85 / 3.36**: higher on 3Y and 10Y, lower on 5Y
-   (the cut flips earned +0.085 there): no switch. **Lesson: a filter wins only when it removes ~0 or losing trades.** · 12:50: **v13 (the
-   gate at ±10%)**: the flips of a 0-10% year lose (10Y -0.060 on 299), the rest 3.71 / 3.94 (trend-mom12-strength). · 2026-10-18: **v13 3.70 / 3.71 / 3.94 vs v9 3.07 / 3.00 / 3.15**, placebo and timing p 0.001: the Lab's switch decides
-   (v12 → v13 on the demo's v9). **v14 (the gate in vol units: > 0.5 of the year's vol; job: 3.51 / 3.70, removed ~0)** and jobs
-   trend-volk-fine (0.25 / 0.75 / 1.5), supertrend-v12-sides (do the gated shorts pay?) wait.
-2. **works: index_orb.** v2 (skips opening bars under 0.08 daily ATR) trades; cost-fragile (break-even ~2-3 points).
-   Every filter cuts earning trades; v3 (wider stop) and v4 (break-even 3R) dead; 10R and the 5-minute range stay best.
-   · 2026-10-17: at the demo's measured 4.5 points of slippage it loses (10Y -0.148 on 1,676): the Execution Lab (direction 10)
-   decides whether it can trade; its trades against the 12-month return earn more (+0.25 vs +0.10): not a filter.
-   · 2026-10-15: the premarket filters are noise (with the gap +0.17 vs against +0.14; the D1 trend flips between 5Y and
-   10Y): the premarket trend is dead. Entries are exhausted; left: the vol regime (job **vol-regime-winners**).
+   entry filters (v3, v5, v6), break-evens, v10 (2.5 band), v11 (calm vol), new markets, v12 (the 12-month gate: the cut flips earned
+   +0.085 on 5Y). **Lesson: a filter wins only when it removes ~0 or losing trades.** · 2026-10-18: **v13 (the gate at ±10%) 3.70 / 3.71 /
+   3.94**, placebo and timing p 0.001: the Lab's switch decides; v14 (vol gate) 3.52 / 3.51 / 3.70 below v13 (the % gate stays). v12's
+   shorts earn ~0: job **supertrend-v13-sides** (do v13's shorts pay?) → v15 long only or not.
+2. **works: index_orb.** v2 (skips opening bars under 0.08 daily ATR) trades; cost-fragile (break-even ~2-3 points; at the demo's
+   measured 4.5 points it loses: direction 10 decides). Dead: every entry filter, the premarket trend, v3 (wider stop), v4 (break-even).
+   · 2026-10-18: **quiet years carry nothing** (index-orb-year-strength: the 12-month move within ±0.5 vol: 10Y +0.038 on 400; the rest
+   +0.222 on 1,116, score 3.21 vs 2.81; the year's direction doesn't matter; K-trends-013) → **v5** (skip quiet years) waits, and job
+   **orb-strong-year-other-opens** (the US open on US500, GER40, gold in years that moved: direction 5's new reason).
 7. **candidate, the drift: xauusd_h4_donchian** (harvested; long gold above the EMA 200 on an H4 20-bar high, 2 ATR
    stop, 2R). v2, v3, v5 no switch; no new market. **v6** (+ the 12-month gate) 3.34 / 3.07 / 2.00 vs v1 3.34 / 2.71 / 1.69, and
    **xauusd_h4_breakout_ema v2** the same (2.76 / 2.73 / 1.91 vs 2.76 / 2.50 / 1.32): 10Y intervals above 0, but timing p 0.062 / 0.082:
    **still the drift** (direction 9). 2026-10-16: expanding vol on 10 markets dead (see Done).
+   · 2026-10-18: **works: xauusd_h4_breakout_ema v3 (+10%) proven**: 3.14 / 2.94 / 2.51, timing p 0.005 / 0.038, 3x pass (top). donchian v7
+   3.61 / 3.40 / 2.69 but 95 trades on 3Y (no switch). The vol gate (trend-volk-wide) below the % gate on both. Next: job
+   **gold-breakout-v3-target** (1.5-3R: do strong years' legs run past 2R?).
 9. **candidate, the drift: golden_master** (harvested; XAUUSD H1 MACD-below-zero pullback above the EMA 200, long only). v7
    (break-even 1.5R, 4R) 2.67 / 2.47 / 1.17; lost: v2, v3, v5, v6, v8, v9, other markets, M30, H4, levels, break-evens. **v10** (+ the
    D1 SMA 200 gate) 3Y +0.43 ±0.27 on 141, 5Y +0.36 ±0.23, 10Y +0.18 ±0.17 on 311, score 2.54 / 2.50 / 1.68 (no switch).
@@ -111,13 +114,11 @@ marked `works:`. A family still being worked on has `# iterating: <why>` on its 
    only; **v6 (260-point target) on the demo**, 3.57 / 3.03 / 3.01; v2-v5 below v1; calm cuts and v7 (the 12-month gate: 3.57 / 3.35 /
    2.84, the cut trades earn +0.073) no switch. A broken 3-touch level before the close +0.375R on 131 (10Y) but 65 on 5Y: read later.
 14. **works: keltner_breakout** (harvested; long on a close above the upper Keltner band, out below its mid-line). v3 proven; v6
-   (the 2.5 band) beats v4 on every period and passes 3x slippage. Lost or no help: v2, v5, v7 (the mirror short), new markets (with
-   the gate too), length, trend filters, M30, levels, break-evens, stops, the vol regime; oil loses (dropping it is selection: refused).
-   · 2026-10-17: **v9 (+ the 12-month gate) beats v6 on every score (3.13 / 2.68 / 2.98)**, placebo, timing and 3x pass (top); the cut
-   breaks lost (10Y -0.031 on 884); 12 months beats 3 and 6; v10 (+ gated mirror short) dead. · 12:50: the band stays 2.5 (2.0: 2.56, 3.0:
-   1.61 on 10Y); mood and dollar gates no help. **v11 (the gate at +25%: removed breaks +0.010 on 1,084) and v12 (+ the month up: removed
-   +0.066)** backfilled: **v11 3.46 / 3.41 / 3.71, v12 3.64 / 3.27 / 3.31** (v9 3.13 / 2.68 / 2.98; v12's placebo, timing and 3x pass). · 2026-10-18:
-   in vol units the cut is cleaner (removed -0.109 on 491, 10Y 3.87): **v13** (v9 + the gate at 0.5 vol) waits; job trend-volk-fine.
+   (2.5 band) on the demo. Lost or no help: v2, v5, v7 / v10 (mirror shorts), new markets, length, trend filters, M30, levels, break-evens,
+   stops, vol regime, mood and dollar gates, other bands; oil loses (dropping it is selection: refused). **v9 (+ the 12-month gate) 3.13 /
+   2.68 / 2.98**, every test passed; v11 (+25%) 3.46 / 3.41 / 3.71, v12 (+ the month up) 3.64 / 3.27 / 3.31. · 2026-10-18: **v13 (the gate in
+   vol units, removed -0.109 on 491) 3.24 / 3.21 / 3.87**, above v9 on every period: its placebo and the Lab's switch decide; 0.75 vol is
+   no better (trend-volk-fine: 3.31 / 3.66 on 5Y / 10Y).
 16. **keltner_d1_trend** (2026-10-15, invented, direction 2): an H4 close above the daily Keltner band (20, 2 ATR), out at the daily
    mid-line, 8 markets; the trend funds' daily systems buy for days. **promising**: v1 3Y +0.29 ±0.25 (131), 5Y +0.28 ±0.20, 10Y
    +0.12 ±0.13 (377); trigger real (timing p 0.002 / 0.003). v2 (1.5 band), v3 (the gate: lower 5Y), 2.5/3.0 bands (< 100 on 3Y) no.
@@ -125,19 +126,17 @@ marked `works:`. A family still being worked on has `# iterating: <why>` on its 
 18. **works: tokyo_fix_gotobi** (proven 2026-10-15). Dead: v2, v4 (40 min), v3 mixed, long into the fix; every day pays but the 10th
    (no version: picking days). **v5 (30-pip stop) above v1 on every score (3.63 / 4.60 / 3.79 vs 3.33 / 4.41 / 3.35)**, placebo and
    3x pass, not pinned by the Manager (its timing p 1.000 was the tool, now "not measurable"; For the Manager).
-26. **The 12-month gate as a law of our trend rules** (2026-10-17, K-trends-009; directions 1, 9 part 3; was 17: the years the trend fell): entries against the year's
-   return earn ~0 (keltner v6, supertrend v9, the gold breakouts); index_orb is the exception (against the year +0.25 vs +0.10, 10Y).
-   Tests: trend-mom-gate-length, trend-mom12-rescue-a/b (11 families that lost over 10Y), every new candidate's auto-regime job.
-   · 2026-10-17: the rescue saves only nas100_macd_session (v2); 12 months beats 3 and 6; **the edge grows with the move (K-trends-011)**;
-   dip-resume splits, gold-dollar-gate no help.
-   · 2026-10-18: new markets dead (keltner 10Y +0.03, supertrend +0.02 even in strong years); the library: the gold breakouts (+10%: 10Y
-   2.69 / 2.51 vs 2.00 / 1.91, removed ≤ 0) → **xauusd_h4_donchian v7, xauusd_h4_breakout_ema v3**; nas100_macd_session (±25%: 1.93 / 1.75
-   vs 1.76 / 0.82) → **v3**; golden_master, ger40 v7, keltner_d1: the removed side earns as much (pullbacks want moderate years). Jobs
-   trend-volk-wide (the vol gate on them), index-orb-year-strength (index_orb's exception: quiet or against?).
+26. **The 12-month gate as a law of our trend rules** (2026-10-17, K-trends-009 / -011; directions 1, 9 part 3): entries against the year's
+   return earn ~0, and the edge grows with the move. Dead: new markets (even in strong years), gold-dollar and dip-resume gates, other
+   lookbacks; pullback rules (golden_master, ger40, keltner_d1) want moderate years. Kept: the gold breakouts (+10%: v7, v3 proven),
+   nas100_macd_session (v3 % gate, **v4** vol gate: removed 10Y -0.118 on 165). · 2026-10-18: index_orb's exception is the quiet year
+   (K-trends-013); job **year-strength-flow-trades** asks whether tokyo and the GER40 close share it. **New: the month turn (K-trends-014)**:
+   formations cta_month_turn_strong_year and its mid-month control (do the monthly trend books add on the turn in a strong year, or is it
+   the drift?). Baselines: **`mom12v`** (hold while the year is up > 0.5 vol): direction 9 compares the gate with plain holding.
 
 ## Waiting for the Lab
 
-- (Inventor 2026-10-18 00:30) keltner_breakout v13, supertrend v14, xauusd_h4_donchian v7, xauusd_h4_breakout_ema v3, nas100_macd_session v3; jobs trend-volk-wide, trend-volk-fine, index-orb-year-strength, supertrend-v12-sides.
+- (Inventor 2026-10-18 12:30) index_orb v5, nas100_macd_session v4; jobs supertrend-v13-sides, orb-strong-year-other-opens, year-strength-flow-trades, gold-breakout-v3-target; formations cta_month_turn_strong_year, cta_mid_month_strong_year_control; the five execution-* jobs re-run on the fixed code; BASELINES.md with mom12v.
 
 ## Research plan
 
@@ -190,12 +189,9 @@ rule gets its test in the same run (CLAUDE.md, Rules of work 11).
 
 ## Done
 
-- 2026-10-18 00:30 · Dead: commodity_strong_year_band_fade (rejected: excess -0.03 R on 466, -0.44R a trade: oil's strong-year breaks lose
-  without a fade to win), the strength gate on new markets (trend-strong-new-markets-keltner / -supertrend).
-- 2026-10-17 12:50 · Dead: bear_year_breakdown_reversal (10Y -0.097 on 155: K-trends-010's long side), trend_consensus_flip (excess +0.01,
-  the agreement day carries nothing), gold-dollar-gate, trend-mood-gate; vol_control_relever waits as _wide (needs data). nas100_macd_session
-  v2 3Y +0.07 / 5Y +0.09 / 10Y +0.03 (score 0.97 / 1.76 / 0.82): promising at best, in trend-mom12-strength-wide.
-- 2026-10-16/17 · Dead: keltner_breakout v10, keltner_d1_trend v2 / v4, crypto_donchian_trend v4 (the gated shorts), the 12-month rescue of ten
+- 2026-10-16/18 · Dead: commodity_strong_year_band_fade, the strength gate on new markets, bear_year_breakdown_reversal, trend_consensus_flip,
+  gold-dollar-gate, trend-mood-gate, keltner_breakout v10, keltner_d1_trend v2 / v4, crypto_donchian_trend v4, the 12-month rescue of ten
   families, sge auctions, crypto_weekend_monday_continuation, fx_carry_calm, golden_master new markets, tokyo v2/v4, Fibonacci, silver_lags_gold,
-  supertrend v11 and new markets. Tools: rg_* regime names, swing score in job answers, "not measurable" timing, level-stop timing, sweep Reality Check.
+  supertrend v11 and new markets. Tools: refused jobs retry on new code, baselines mom12v, rg_* regime names, swing score in job answers,
+  "not measurable" timing, level-stop timing, sweep Reality Check.
 - 2026-10-15 and older: the Lab writes an auto-regime job per family; the climb's base is the best finished version by the 10Y score; the evolver invents filters (T-144 part 1); direction 9 parts 1-2 (BASELINES, COMPARE); sentiment in the engine; direction 8 part 4; the meta-label filter (no help); the timing placebo (A-32); the proven rules don't carry to other markets; the evolver's plateau score and CPCV; the random-direction placebo; cost stress (A-25). Dead: keltner_first_pullback, golden_master v9, ger40_four_ema_long, jp225_orb, london_open_orb, us_close_trend_long, and the signal exit for ichimoku_tk_cloud, fx_ema_cross_daily_trend, turtle_fixed_bracket.

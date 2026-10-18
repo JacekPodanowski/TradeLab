@@ -326,6 +326,15 @@ def test_a_bad_job_is_refused_with_its_reason(tmp_path, job, reason):
     assert "REFUSED" in (root / "results/jobs/j1.md").read_text() and J.step(root, data, None) is None
 
 
+def test_a_refusal_is_retried_on_new_code(tmp_path, monkeypatch):
+    root = job_repo(tmp_path, {"job": "teleport", "strategies": ["brk@v1"]})
+    data = tmp_path / "data"
+    monkeypatch.setattr(J, "_CODE", {str(root): "old"})
+    assert J.step(root, data, None).startswith("job j1 refused:") and not J.pending(root, data)
+    monkeypatch.setattr(J, "_CODE", {str(root): "new"})        # the workers restarted on code that may know the kind
+    assert [p.stem for p in J.pending(root, data)] == ["j1"]
+
+
 def test_a_role_alone_sweeps_on_its_default_range(tmp_path):
     from tradelab.strategy.params import default_range
     root = job_repo(tmp_path, {"job": "sweep", "strategies": ["brk@v1"], "params": {"rr": [1.0]}})
