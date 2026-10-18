@@ -10,16 +10,17 @@ Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only 
   - index_orb@v5 (new): 3Y +0.16R/tr ±0.17 on 428 · 5Y +0.19R/tr ±0.14 on 628 · 10Y +0.22R/tr ±0.11 on 1116
   - supertrend_ema200_trend@v14 (new): 3Y +0.30R/tr ±0.13 on 398 · 5Y +0.27R/tr ±0.13 on 438 · 10Y +0.27R/tr ±0.11 on 717
   - … 5 more
-- formation verdicts: 1 new or moved → results/formations/INDEX.md:
+- formation verdicts: 2 new or moved → results/formations/INDEX.md:
   - cta_month_turn_strong_year: needs_more_data (inconclusive: excess +0.06 R, q 0.409; as a trade +0.02R after costs on 635)
-- job answers: 17 new → results/jobs/<name>.md: auto-placebo-nas100_macd_session-v3, auto-placebo-supertrend_ema200_trend-v14, auto-placebo-xauusd_h4_breakout_ema-v3 …
+  - cta_month_turn_strong_year_wide: needs_more_data (inconclusive: excess +0.05 R, q 0.535; as a trade -0.02R after costs on 1000)
+- job answers: 19 new → results/jobs/<name>.md: auto-placebo-index_orb-v5, auto-placebo-nas100_macd_session-v3, auto-placebo-supertrend_ema200_trend-v14 …
 - evolver: 3 search(es) → results/EVOLVER.md: 1 kept, 2 refused, 0 error(s)
   - nas100_macd_session: nothing (no evolution: no step better on train, at full and half steps)
 - drafts from the free agents → research/intake.jsonl: 2 archived
-- archived: 3 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- archived: 4 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-18 · **gold_pullback_window** · 3Y +0.070R/tr on 1379 works now, but 10Y -596.4R (-0.13R/tr) on 4725: a new regime, or l
   - 2026-10-18 · **rsi_trend_pullback** · 3Y +0.042R/tr on 1517 works now, but 10Y -159.2R (-0.03R/tr) on 4713: a new regime, or luc
-  - … 1 more
+  - … 2 more
 - strategies made from formations: cta_month_turn_strong_year_f → strategies/
 - nothing new: version switches
 
@@ -28,23 +29,25 @@ Decisions left for the Manager:
 - harvested drafts that survived (review against the item's Rules, MANAGER.md task 4): xauusd_h4_donchian, xauusd_h4_breakout_ema, golden_master, nas100_macd_session, bb_rsi_mean_reversion_h4 …
 - 'looks broken' items: 9 → results/ARCHIVE.md: strategy apex_180d_breakout: v1: 31 trades over 10Y (under 100): untes; strategy concretum_donchian_trend: v1: 41 trades over 10Y (under 100):; strategy ftse_rebalance_auction_short: v1: 40 trades over 10Y (under 1 …
 - with the Inventor (7 days): apex_180d_breakout, concretum_donchian_trend, crypto_weekend_monday_continuation_f, ftse_rebalance_auction_short, fx_carry_calm …
-- formations inconclusive on all 10 years: fear_index_extreme_fear_rebound_wide, fear_index_sharp_drop_rebound_wide, trend_crash_rebound_wide, vol_control_relever_wide, disc_audusd_h1_252699_down06 …
+- formations inconclusive on all 10 years: cta_month_turn_strong_year_wide, fear_index_extreme_fear_rebound_wide, fear_index_sharp_drop_rebound_wide, trend_crash_rebound_wide, vol_control_relever_wide …
 
 ## Inventor: since its last run (2026-10-18 06:19, c46c321)
 - backfill: 3 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
   - index_orb@v5 (new): 3Y +0.16R/tr ±0.17 on 428 · 5Y +0.19R/tr ±0.14 on 628 · 10Y +0.22R/tr ±0.11 on 1116
   - nas100_macd_session@v4 (new): 3Y +0.07R/tr ±0.12 on 185 · 5Y +0.11R/tr ±0.10 on 269 · 10Y +0.08R/tr ±0.07 on 485
-  - cta_month_turn_strong_year_f@v1 (new): 3Y running · 5Y running · 10Y running
-- formation verdicts: 1 new or moved → results/formations/INDEX.md:
+  - cta_month_turn_strong_year_f@v1 (new): 3Y -0.07R/tr ±0.07 on 236 · 5Y running · 10Y running
+- formation verdicts: 2 new or moved → results/formations/INDEX.md:
   - cta_month_turn_strong_year: needs_more_data (inconclusive: excess +0.06 R, q 0.409; as a trade +0.02R after costs on 635)
-- job answers: 1 new → results/jobs/<name>.md: execution-ger40-dual-ma-v6
-- archived: 1 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+  - cta_month_turn_strong_year_wide: needs_more_data (inconclusive: excess +0.05 R, q 0.535; as a trade -0.02R after costs on 1000)
+- job answers: 4 new → results/jobs/<name>.md: auto-placebo-index_orb-v5, auto-stress-index_orb-v5, execution-ger40-dual-ma-v6 …
+- archived: 2 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-18 · **cta_mid_month_strong_year_control** · rejected; 720 events; excess -0.06 R; as a trade -0.10R after costs on 665
+  - 2026-10-18 · **cta_month_turn_strong_year** · superseded by cta_month_turn_strong_year_wide (the same claim on more data: needs_
 - strategies made from formations: cta_month_turn_strong_year_f → strategies/
 - nothing new: evolver searches, imports, version switches
 
 Decisions left for the Inventor:
 - with the Inventor (7 days): apex_180d_breakout, concretum_donchian_trend, crypto_weekend_monday_continuation_f, ftse_rebalance_auction_short, fx_carry_calm …
-- formations inconclusive on all 10 years: fear_index_extreme_fear_rebound_wide, fear_index_sharp_drop_rebound_wide, trend_crash_rebound_wide, vol_control_relever_wide, disc_audusd_h1_252699_down06 …
+- formations inconclusive on all 10 years: cta_month_turn_strong_year_wide, fear_index_extreme_fear_rebound_wide, fear_index_sharp_drop_rebound_wide, trend_crash_rebound_wide, vol_control_relever_wide …
 
 ## Inbox: nothing waiting
