@@ -10,7 +10,7 @@ Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only 
   - xauusd_h4_donchian@v7 (new): 3Y +0.58R/tr ±0.25 on 95 · 5Y +0.53R/tr ±0.24 on 100 · 10Y +0.31R/tr ±0.19 on 160
   - xauusd_h4_breakout_ema@v3 (new): 3Y +0.46R/tr ±0.23 on 106 · 5Y +0.42R/tr ±0.22 on 111 · 10Y +0.27R/tr ±0.17 on 178
   - … 2 more
-- job answers: 10 new → results/jobs/<name>.md: auto-placebo-nas100_macd_session-v3, auto-placebo-supertrend_ema200_trend-v14, auto-placebo-xauusd_h4_breakout_ema-v3 …
+- job answers: 16 new → results/jobs/<name>.md: auto-placebo-nas100_macd_session-v3, auto-placebo-supertrend_ema200_trend-v14, auto-placebo-xauusd_h4_breakout_ema-v3 …
 - evolver: 3 search(es) → results/EVOLVER.md: 1 kept, 2 refused, 0 error(s)
   - nas100_macd_session: nothing (no evolution: no step better on train, at full and half steps)
 - drafts from the free agents → research/intake.jsonl: 2 archived
@@ -32,7 +32,7 @@ Decisions left for the Manager:
   - xauusd_h4_donchian@v7 (new): 3Y +0.58R/tr ±0.25 on 95 · 5Y +0.53R/tr ±0.24 on 100 · 10Y +0.31R/tr ±0.19 on 160
   - xauusd_h4_breakout_ema@v3 (new): 3Y +0.46R/tr ±0.23 on 106 · 5Y +0.42R/tr ±0.22 on 111 · 10Y +0.27R/tr ±0.17 on 178
   - … 2 more
-- job answers: 10 new → results/jobs/<name>.md: auto-placebo-nas100_macd_session-v3, auto-placebo-supertrend_ema200_trend-v14, auto-placebo-xauusd_h4_breakout_ema-v3 …
+- job answers: 16 new → results/jobs/<name>.md: auto-placebo-nas100_macd_session-v3, auto-placebo-supertrend_ema200_trend-v14, auto-placebo-xauusd_h4_breakout_ema-v3 …
 - evolver: 3 search(es) → results/EVOLVER.md: 1 kept, 2 refused, 0 error(s)
   - nas100_macd_session: nothing (no evolution: no step better on train, at full and half steps)
 - drafts from the free agents → research/intake.jsonl: 2 archived
