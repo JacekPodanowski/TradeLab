@@ -1,5 +1,5 @@
-# BACKFILL  2026-10-18 10:38 UTC
-cells 2068: done 2068
+# BACKFILL  2026-10-18 14:15 UTC
+cells 2044: done 2044
 engine: ready
 read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge shows only when the interval stays above 0; ! = data warning (below); 5Y/10Y run first where 3Y is promising or 1Y or 3Y is positive, the other tracks last in the Lab's free time (held = waiting for 3Y, or for its symbol's history to finish downloading); stale = done under an older cost model, running again under costs v3; score = the version's swing score, its total R ÷ (sd of its daily R × √days) over all its tracks: the climb and the switch compare versions by it (CLAUDE.md task F, docs/EVOLUTION.md §4.2)
 
@@ -132,7 +132,6 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | williams_r_trend_pullback@v1 | +29.9R 126tr (+0.24R/tr ±0.23) score +1.60 | +28.4R 363tr (+0.08R/tr ±0.13) score +0.95 | +15.4R 528tr (+0.03R/tr ±0.10) score +0.45 | +11.8R 962tr (+0.01R/tr ±0.07) score +0.26 ! |
 | xagusd_h1_ema_cross@v1 | +3.4R 14tr (+0.24R/tr ±0.61) score +0.65 n<100 | +3.4R 14tr (+0.24R/tr ±0.61) score +0.65 n<100 | +3.4R 14tr (+0.24R/tr ±0.61) score +0.65 n<100 | +3.4R 16tr (+0.22R/tr ±0.56) score +0.64 n<100 |
 | xagusd_h1_ema_cross@v2 | +3.2R 6tr (+0.54R/tr ±0.77) score +1.12 n<100 | +3.7R 8tr (+0.47R/tr ±0.58) score +1.27 n<100 | +2.1R 15tr (+0.14R/tr ±0.41) score +0.57 n<100 | +5.1R 28tr (+0.18R/tr ±0.38) score +0.80 n<100 |
-| xagusd_h1_ema_cross_wide@v1 | -5.8R 64tr (-0.09R/tr ±0.24) score -0.58 n<100 | -39.5R 152tr (-0.26R/tr ±0.14) score -2.87 | -46.9R 256tr (-0.18R/tr ±0.12) score -2.22 | -88.1R 392tr (-0.22R/tr ±0.10) score -3.39 ! |
 | xauusd_cme_reopen_drift@v1 | +11.7R 205tr (+0.06R/tr ±0.05) score +1.82 | +12.5R 609tr (+0.02R/tr ±0.02) score +1.49 | -12.6R 1020tr (-0.01R/tr ±0.02) score -1.27 | -69.4R 2046tr (-0.03R/tr ±0.01) score -4.60 |
 | xauusd_d1_regime_pullback@v1 | +4.3R 41tr (+0.11R/tr ±0.10) score +1.62 n<100 | +8.5R 185tr (+0.05R/tr ±0.04) score +2.03 | +9.8R 242tr (+0.04R/tr ±0.04) score +1.88 | +3.7R 526tr (+0.01R/tr ±0.02) score +0.68 |
 | xauusd_friday_long@v1 | +0.0R 0tr n<100 | +0.0R 0tr n<100 | +0.0R 0tr n<100 | +0.0R 0tr n<100 |
@@ -309,10 +308,6 @@ Data warnings (months without bars or thin ones):
 - vwap_trend_pullback@v1|BTCUSD|H4|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
 - vwap_trend_pullback@v1|ETHUSD|H4|10Y: 17 of 120 months without bars (2016-04 .. 2017-08); 2 thin months (2017-09, 2018-10)
 - williams_r_trend_pullback@v1|BTCUSD|H4|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
-- xagusd_h1_ema_cross_wide@v1|XTIUSD|H1|10Y: 15 of 120 months without bars (2016-04 .. 2017-06); 1 thin months (2017-07)
-- xagusd_h1_ema_cross_wide@v1|XNGUSD|H1|10Y: 15 of 120 months without bars (2016-04 .. 2017-06); 6 thin months (2017-07, 2018-07, 2019-03, 2019-04 ...)
-- xagusd_h1_ema_cross_wide@v1|BTCUSD|H1|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
-- xagusd_h1_ema_cross_wide@v1|ETHUSD|H1|10Y: 17 of 120 months without bars (2016-04 .. 2017-08); 2 thin months (2017-09, 2018-10)
 - xrp_d1_adx_directional@v1|XRPUSD|H4|10Y: 1 of 120 months without bars (2016-04); 54 thin months (2016-05, 2016-06, 2016-07, 2016-08 ...)
 - xrp_d1_adx_directional_wide@v1|XMRUSD|H4|3Y: 20 of 36 months without bars (2023-04 .. 2024-11)
 - xrp_d1_adx_directional_wide@v1|SOLUSD|H4|5Y: 11 of 60 months without bars (2021-04 .. 2022-02); 1 thin months (2022-03)

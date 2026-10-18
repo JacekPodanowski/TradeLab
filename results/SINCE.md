@@ -5,11 +5,11 @@ What the Lab produced since the Executor's and the Inventor's last run, then the
 Research queue: empty: the cores are free.
 
 ## Executor: since its last run (2026-10-17 23:11, 9299e40)
-- backfill: 15 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
+- backfill: 14 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
   - keltner_breakout@v13 (new): 3Y +0.22R/tr ±0.10 on 837 · 5Y +0.21R/tr ±0.10 on 937 · 10Y +0.19R/tr ±0.07 on 1721
   - index_orb@v5 (new): 3Y +0.16R/tr ±0.17 on 428 · 5Y +0.19R/tr ±0.14 on 628 · 10Y +0.22R/tr ±0.11 on 1116
   - supertrend_ema200_trend@v14 (new): 3Y +0.30R/tr ±0.13 on 398 · 5Y +0.27R/tr ±0.13 on 438 · 10Y +0.27R/tr ±0.11 on 717
-  - … 12 more
+  - … 11 more
 - formation verdicts: 2 new or moved → results/formations/INDEX.md:
   - cta_month_turn_strong_year: needs_more_data (inconclusive: excess +0.06 R, q 0.409; as a trade +0.02R after costs on 635)
   - cta_month_turn_strong_year_wide: needs_more_data (inconclusive: excess +0.05 R, q 0.535; as a trade -0.02R after costs on 1000)
@@ -33,11 +33,11 @@ Decisions left for the Executor:
 - formations inconclusive on all 10 years: cta_month_turn_strong_year_wide, fear_index_extreme_fear_rebound_wide, fear_index_sharp_drop_rebound_wide, trend_crash_rebound_wide, vol_control_relever_wide …
 
 ## Inventor: since its last run (2026-10-18 06:19, c46c321)
-- backfill: 10 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
+- backfill: 9 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
   - index_orb@v5 (new): 3Y +0.16R/tr ±0.17 on 428 · 5Y +0.19R/tr ±0.14 on 628 · 10Y +0.22R/tr ±0.11 on 1116
   - concretum_donchian_trend_wide@v1 (new): 3Y +1.20R/tr ±0.87 on 112 · 5Y +0.47R/tr ±0.59 on 172 · 10Y +0.30R/tr ±0.52 on 316
   - apex_180d_breakout_wide@v1 (new): 3Y +0.84R/tr ±0.62 on 150 · 5Y +0.47R/tr ±0.48 on 199 · 10Y +0.26R/tr ±0.34 on 348
-  - … 7 more
+  - … 6 more
 - formation verdicts: 2 new or moved → results/formations/INDEX.md:
   - cta_month_turn_strong_year: needs_more_data (inconclusive: excess +0.06 R, q 0.409; as a trade +0.02R after costs on 635)
   - cta_month_turn_strong_year_wide: needs_more_data (inconclusive: excess +0.05 R, q 0.535; as a trade -0.02R after costs on 1000)
