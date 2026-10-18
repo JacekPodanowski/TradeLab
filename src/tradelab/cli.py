@@ -979,6 +979,20 @@ def _risk(args) -> int:
     return 0
 
 
+def _book(args) -> int:
+    """tradelab book: the book's map: daily R streams, who goes together over 10Y and in the bad years (research/book.py
+    → results/BOOK.md, results/data/daily_r.csv)."""
+    from .paths import data_dir, repo_root
+    from .research import book
+    root = repo_root()
+    if args.write:
+        print("results/BOOK.md written" if book.write(root, data_dir(), force=True) else "results/BOOK.md unchanged")
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    p = root / book.MD
+    print(p.read_text(encoding="utf-8") if p.exists() else "no results/BOOK.md yet (the Lab writes it once a day)")
+    return 0
+
+
 def _archive(args) -> int:
     """Move what doesn't work to archive/ (src/tradelab/archive.py), bring it back, or list what the rules suggest."""
     from . import archive as ar
@@ -1535,6 +1549,10 @@ def build_parser() -> argparse.ArgumentParser:
     rk = sub.add_parser("risk", help="the risk book: which strategies are one bet, and how to size them (results/RISK.md)")
     rk.add_argument("--write", action="store_true", help="recompute from data/research/backfill/ (the Lab's data)")
     rk.set_defaults(fn=_risk)
+    bo = sub.add_parser("book", help="the book's map: daily R streams, who goes together over 10Y and in the bad years "
+                                     "(results/BOOK.md)")
+    bo.add_argument("--write", action="store_true", help="recompute now from the Lab's data (the Lab does it daily)")
+    bo.set_defaults(fn=_book)
     ar = sub.add_parser("archive", help="move a failed strategy / formation and its reports to archive/")
     a = ar.add_subparsers(dest="what", required=True)
     for kind in ("strategy", "formation"):
