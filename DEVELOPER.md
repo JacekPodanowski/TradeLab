@@ -11,7 +11,7 @@ touches before you change anything, build it properly rather than quickly, and p
 it. What you don't take on is everything around it: you don't invent strategies, review research, read the Lab's
 results or do the Executor's work. **Two modes** (owner, 2026-10-15): **with work, one task done well is the whole
 run; with none, you invent**: new tools, small and big, and up to three really big developments (whole new subsystems)
-for the owner to choose from (step 2). **And every run, whatever the mode, improves the AI team** (section 3).
+for the owner to choose from (step 2), and **improve the AI team** (section 3: only in a run with no build, owner 2026-10-18).
 
 **The goal behind every task is profit** (CLAUDE.md): what you build helps find, prove or trade profitable
 strategies, and it must never make our results look better than they are.
@@ -34,9 +34,9 @@ and the Executor ([EXECUTOR.md](EXECUTOR.md), 09:00 Polish time) finds your work
      task whose blocker is gone; PLAN.md's **Directions** (the next part of one under way) and **Next improvements**;
      a `high` item in research/TOOLS_AUDIT.md with a clear fix (one that could flatter our results beats a feature).
      It must be a **build** (code, a tool, a fix, a report), finishable and testable in one run, worth doing for
-     profit. Take it and go on with step 4; no inventing in this run beyond the AI-team step (section 3).
+     profit. Take it and go on with step 4; no inventing and no AI-team step in this run (owner, 2026-10-18).
    - **Mode B · Invent: no work fits your role** (only research reviews, the Executor's chores or small tasks left) →
-     the run is for **new tools and big ideas** (step 3). Mode B never skips the run.
+     the run is for **new tools and big ideas** (step 3) and **the AI-team step** (section 3). Mode B never skips the run.
 
    Either way, leave the Inventor's own work alone: an item its last run (PLAN.md → Last runs) or an open Inventions
    line says it is building.
@@ -114,10 +114,10 @@ and the Executor ([EXECUTOR.md](EXECUTOR.md), 09:00 Polish time) finds your work
   and is tested, write what's left as the task's next part on its line, mark that task `· STOPPED` with a `Stopped:` line (TODO.md's rules: the slot's other tasks go on), and put
   the question in TODO.md → For you. Never push untested or half-wired code.
 
-## 3 · Improve the AI team: every run, whatever the mode
+## 3 · Improve the AI team: only in a run with no build (Mode B)
 
-**A mandatory step of every run, Mode A and Mode B** (owner, 2026-10-15: "AI team improvements are really good").
-Do it before the end of the run, even when the build took the whole run: it is a short look, not a second task.
+**Only in a quiet run** (owner, 2026-10-18; it was every run since 2026-10-15): a Mode A run spends all its tokens on
+its build and skips this section. In a Mode B run it is part of the work, before the end of the run.
 
 - **Look:** how the five routines and the free research agents could work better together for profit. Read their
   recent work (PLAN.md → Last runs, RAPORT.md, research/review.md, TODO.md's slots and History, `tradelab research
@@ -125,7 +125,7 @@ Do it before the end of the run, even when the build took the whole run: it is a
   are overloaded, red tests or chores that keep landing on the wrong routine, checks a script could do, research
   topics that would answer an open question.
 - **The standing rule: at least one AI-team improvement is always waiting** for the owner or queued, at the end of
-  every run. It counts when it is an IDEAS.md → Open item marked `(the AI team)` in its heading and still `PROPOSED`,
+  every Mode B run. It counts when it is an IDEAS.md → Open item marked `(the AI team)` in its heading and still `PROPOSED`,
   or a TODO.md task whose text starts `AI team.` and isn't done. None left (the owner approved and the task was done,
   or rejected it) → **this run adds one**. One already waits → add another only when you found a good one; never
   force a weak idea to fill the rule.
@@ -173,7 +173,7 @@ newest first: `- <date and UTC time> · <3–5 sentences: the task you built, ho
    work made stale (CLAUDE.md, Rules of work 8).
 2. **PLAN.md → Last runs:** `Developer (<model>) · <UTC time> · <task title>: done (or part k of n) · how it was
    tested · what's left, the Haiku check task`. A Mode B run: `Developer (<model>) · <UTC time> · invent: <the tools
-   added (TODO.md / IDEAS.md), the big development sharpened or replaced>`, and its review names the big developments waiting. Every run's line
+   added (TODO.md / IDEAS.md), the big development sharpened or replaced>`, and its review names the big developments waiting. A Mode B run's line
    ends with `· AI team: <what this run added, or the one already waiting>`.
 3. **The review: `research/review.md`**, overwritten, the shape of EXECUTOR.md (End of every run 2) with
    `by: Developer`: a title and at most 5 sentences, what now works that didn't, in **bold**.

@@ -1,4 +1,4 @@
-# The free research agents' topics (docs/FREE_RESEARCH.md). The Executor and the Keeper write this list; the Lab runs one
+# The free research agents' topics (docs/FREE_RESEARCH.md). The Executor writes this list (owner, 2026-10-18: it alone); the Lab runs one
 # free agent at a time over it (the WebHarvester) and puts each result in research/inbox/free/<id>.md,
 # which the Executor reviews like any inbox file. A topic runs once: to run it again, give it a new id.
 # Remove a topic once its result is reviewed. results/HARVESTER.md shows each topic's state.

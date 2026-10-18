@@ -149,7 +149,7 @@ marked `works:`. A family still being worked on has `# iterating: <why>` on its 
 
 ## Research plan
 
-The Executor and the Keeper keep the free agents' topics full (EXECUTOR.md task 5, KEEPER.md task 3: topics chosen from this plan's directions and builds); the Inventor's own questions (`for: inventor`)
+The Executor alone keeps the free agents' topics full (EXECUTOR.md task 5: topics chosen from this plan's bets, directions and builds); the Inventor's own questions (`for: inventor`)
 go on top; the owner's (`for: owner`) are saved in TODO.md → For you.
 - **Now:** the strategy databases (TradingView, MQL5, cTrader, ProRealCode, QuantConnect; ProRealCode gave the first
   proven harvest, ger40_h1_dual_ma_long_trend: scan it deeper for index rules), economics effects with a reason and a size.

@@ -1,7 +1,7 @@
 # Research: the WebHarvester's free agents
 
 Web research runs on **OpenCode's free models**, not on our Claude quota (owner, 2026-10-02/03). The Lab
-runs the agents by itself; the Executor and the Keeper (KEEPER.md, twice a day: topics chosen from PLAN.md) set the
+runs the agents by itself; the Executor (EXECUTOR.md Task 5, the only agent that writes topics) sets the
 topics (the Inventor adds its questions, `for: inventor`) and the Executor reviews the results. Nobody launches a
 research agent by hand any more (the Researcher subagent is retired).
 

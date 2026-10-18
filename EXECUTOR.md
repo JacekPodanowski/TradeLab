@@ -7,8 +7,7 @@ money are found, built and proven fast:
   read what the Lab answered and take the next step by the plan's own decision rules, four times a day;
 - the owner's findings;
 - the inbox kept clear: every incoming report reviewed and cleaned, every run;
-- the Lab's health (the **Keeper** looked at it at 00:00 and 12:00 Polish time: read what it found and left you);
-- the free agents' research turned into formations and strategies;
+- the free agents' research turned into formations and strategies, and **their topics: you are the only one who writes them** (Task 5);
 - what failed archived;
 - the knowledge tests kept up to date;
 - the demo account: which strategies trade on it, switched on and off as the numbers say (the owner handed it over, 2026-10-13);
@@ -30,7 +29,7 @@ not sit idle until morning); the Developer (when on) runs at 04:00. The **Keeper
 keeps the Lab healthy between your runs and does the Haiku slots' small tasks; it decides no research and leaves what
 needs a decision in PLAN.md → For the Executor. Each run follows this file, task by task, then commits and pushes to
 `main`; the Lab picks the work up within minutes. **Keep runs lean:** Tasks 2-5 only when something new arrived for
-them; a quiet run is the day plan, health, the inbox and one TODO task. [CLAUDE.md](CLAUDE.md) is how the project
+them; a quiet run is the day plan, the inbox and one TODO task. **Health is the Keeper's alone** (Task 1). [CLAUDE.md](CLAUDE.md) is how the project
 works: its "Never" list and "Your options" table are hard limits. Partner messages are not part of your run (CLAUDE.md
 task D).
 
@@ -84,7 +83,7 @@ A knowledge rule names its test (`**Tested by:** …`) and its answer is written
    `.venv/bin/tradelab …` and `.venv/bin/python -m pytest …`. You have no `.env`, no `data/`, no Docker: you
    read what the Lab publishes.
 3. **The Lab runs 24/7 on the VPS** (since 2026-10-10, docs/VPS.md): it is always on and publishes every 15
-   minutes, so there is no "online / offline" to check or write. Whether it is **healthy** is Task 1. The PC (its
+   minutes, so there is no "online / offline" to check or write. Whether it is **healthy** is the Keeper's (Task 1). The PC (its
    panel and the helper that lends its cores) is often off: that is normal, never a problem to report.
 3a. **Read `results/SINCE.md` first** (owner, 2026-10-09): the Lab writes it every few minutes, at most ~80 lines: your
    section holds what changed since your last commit (new backfill verdicts, formation verdicts, job answers,
@@ -101,8 +100,6 @@ A knowledge rule names its test (`**Tested by:** …`) and its answer is written
    yourself; one that needs new code or concerns a working strategy: For the Inventor (kinds 2 and 3); a big build:
    an Opus task in TODO.md. Then delete the bullet and add a History line by its title. Too big for the run: leave
    `→ Executor <date>: <done, left>` under it.
-5. **A silent Lab or a stale Trader is a problem now** (the VPS runs 24/7; owner, 2026-10-11): Task 1 says when.
-   One line in the run note and a small task in a Haiku slot for the Keeper (a check on the VPS Lab), never the phone.
 6. **Notifications to the owner's phone: only when really needed** (the PushNotification tool; owner, 2026-10-12):
    **really good news**: a **really good strategy newly proven** under knowledge/README.md's bar, checked by you (a
    clearly strong edge, not a marginal one), or **the proven count reaching a milestone** (5 of 10, 10 of 10; the
@@ -205,37 +202,12 @@ Each run, after the inbox and before Task 1:
 7. **The For you items** "Switch … on for the demo?" in TODO.md are the Executor's now: decide each by this section, then
    delete the item with a History line saying what you did and why.
 
-## Task 1 · Health
+## Task 1 · Health is the Keeper's, not yours (owner, 2026-10-18)
 
-The Lab, the Trader and the harvester run 24/7 on the VPS (docs/VPS.md), so silence is a fault, not the PC
-being off. **The Keeper checked this at 00:00 and 12:00 Polish time** (KEEPER.md): read its PLAN.md → Last runs lines and what it
-left in For the Executor first, act on those, then check what changed since its last run. **Run `tradelab doctor
---since <the Keeper's last run>` first** (T-108): it prints this list as pass / fail lines from `results/` on `main`
-(results/VPS.md: containers, disk, checkout, cron, the Trader, research; LAB, BRIEF, HEALTH, HARVESTER, ERRORS, the
-newest ops answers), each fail with its evidence and the ops kind to look closer with; exit 0 all pass, 2 a fail.
-Open a file yourself only for a fail. The list, in its order (**Nightly tests** last but one: `results/TESTS.md` from the Lab's nightly full run must be green and under 36 h old; a red test is the Keeper's if it is a data file, else a task in a free Opus slot naming the breaking commit):
-
-- **Publishing:** the newest `lab:` commit (`git log -1 --grep '^lab:' --format=%cI`) is under 1 hour old.
-- **Reports on time:** `results/LAB.md` (every worker on the newest commit, no git error), `results/BRIEF.md`
-  (every 4 h) and `results/HEALTH.md` (nightly, 22:15 UTC) are not older than their schedule plus an hour.
-- **The Trader** (`results/HEALTH.md`): no new GAP or RESTART longer than 30 minutes in trading hours since your
-  last run; ERRORS not growing (BROKER_LOST, BUNDLE_REFUSED); BAR DATA `stale: none`.
-- **The VPS** (`results/VPS.md`, ~10 min old at most: every container's state, restarts, memory against its limit):
-  data/ under 80% of its disk limit and the disk under 90%, no container at its memory limit, none down, unhealthy or
-  restarting again and again; the checkout on main with no stale lock; the cron jobs (lab_ops, lab_watchdog,
-  trader_autodeploy) on time with exit 0; the Trader reporting with the Lab's bundle; `results/ERRORS.md` fresh, no
-  error group repeating now.
-- **The harvester** (`results/HARVESTER.md`): an agent running or idle by design, no topic failing again and again.
-- **Checks you asked for** (`results/ops/<id>.md`): read the answers.
-
-**Broken** → look and fix it in this run: **CLAUDE.md → Managing the VPS** is the toolbox. `tradelab ops ask
-<kind> --wait` from here: `logs service=<s>`, `stats`, `git_status` (a stale lock stops publishing), `bundle`,
-`compose_ps`; then the fix: the cause in code (pushed to `main`, the VPS runs it within 5 minutes), `restart
-service=<s>` for a stuck service (once an hour; never the Trader with positions), `research_sleep for=… reason=…`
-when research itself does harm (disk filling). Only what no ops kind does becomes a small task in a TODO.md Haiku
-slot: what to look at and what counts as fixed (the Keeper does it; **PC only.** when it needs `ssh vps1`, for a
-session on the owner's PC). Write it in the
-run note and in review.md's `lab:` line (End of every run, 2). Whether the PC's helper is on is never an item.
+You don't check the Lab's health: no `tradelab doctor`, no logs, restarts or research pauses. The **Keeper** owns it
+(KEEPER.md Task 1, twice a day). When your own work runs into a problem (a job you sent never answers, results stop
+arriving, a file refused for a reason you can't see), write one small task in a TODO.md Haiku slot (what you saw, what
+counts as fixed) and go on. review.md's `lab:` line copies the Keeper's last verdict (PLAN.md → Last runs).
 
 ## Task 2 · Read the results, archive what failed
 
@@ -310,7 +282,7 @@ Only with new Lab results since your last run (0.3).
    - **if all are clones**: keep only the best, archive the rest (the family then has one version);
    - **never**: a version the owner pinned by hand, or one marked `# iterating`. They keep their place, with the reason in the run note. A version the Lab is still testing (its placebo or stress job is open) waits until the answer, and is not archived before it;
    - **the count** after the review (kept, archived, waiting) goes in the run note and in review.md's `lab:` line. A family that is back at 10 versions after new ones are made is reviewed again the same way.
-3. **Candidates' tests** (owner, 2026-10-06; the Keeper applies this rule at 00:00 and 12:00 Polish time, KEEPER.md Task 4: check only one it left you or missed): a version profitable in every backfill period gets its placebo
+3. **Candidates' tests** (owner, 2026-10-06; the Keeper applies this rule at 00:00 and 12:00 Polish time, KEEPER.md Task 3: check only one it left you or missed): a version profitable in every backfill period gets its placebo
    and 3× slippage jobs from the Lab by itself (`results/jobs/auto-placebo-*`, `auto-stress-*`; RESEARCH.md →
    Research jobs). When both answer for a version that doesn't trade yet: the placebo's p ≤ 0.05 on 5Y and 10Y
    **and** the stressed 5Y and 10Y totals above 0 → the demo section decides the switch (owner, 2026-10-13: the owner no longer does it), the numbers go in the run note,
@@ -379,14 +351,30 @@ wait in the inbox): review them like any; there is no topic line to remove.
 Then delete the inbox file and remove its topic from `research/topics.yaml`. Ask of every kept item whether it
 changes one of our working strategies (proven, a candidate, on the demo); if it might, For the Inventor (kind 2).
 
-## Task 5 · Keep the free agents busy
+## Task 5 · Keep the free agents busy (yours alone, owner 2026-10-18)
 
-`research/topics.yaml` is never empty (owner, 2026-10-06). Each run leaves **at least 5 topics waiting**, in this
-order: the Inventor's questions (`for: inventor`, untouched, at the top), gaps from this run (a family that failed
-on one symbol only, a formation that needs a source, an audit item in research/TOOLS_AUDIT.md marked
-`researching`), then strategy-database scans (CLAUDE.md task B: where to look; any timeframe, slow ones
-welcome). Sizes: ~10 searches for a medium topic, ~25 for a big one. Keep PLAN.md → Research plan current
-(what is sent, what it serves).
+`research/topics.yaml` is never empty (owner, 2026-10-06). **You are the only agent who writes topics** (the Inventor
+only adds its own `for: inventor` questions). Each run leaves **at least 5 topics waiting**, topics that **move the
+plan forward**, not random scans: the free agents are a cheap research team, so give them the questions the Inventor
+and the Developer would otherwise have to answer themselves.
+
+1. **Read what the plan needs:** PLAN.md → Day plan and **Directions** (what the Inventor works on), **For the
+   Developer** (the builds waiting), **Research plan** (what is already sent or answered) and **Waiting for the Lab**
+   (what our own tests will answer: never ask the web that). Then `research/topics.yaml`, results/HARVESTER.md (what
+   runs or failed) and research/REPOS.md (the repos not yet scanned).
+2. **Choose, in this order of value:** the Inventor's questions (`for: inventor`, untouched, at the top); **a method
+   the app needs** (how others solved a problem a direction or a waiting build names, best as a GitHub repo with code
+   and published results: ask for the code link, the method in steps, its tests and what it found); **evidence for a
+   bet or direction** (papers and tested rule sets with a mechanism, a sample size and costs); **a gap our results
+   opened** (a family that failed on one symbol only, a formation that needs a source, an audit item marked
+   `researching` in research/TOOLS_AUDIT.md); **a repo from research/REPOS.md** not yet scanned (`repo-<name>`); only
+   then a **strategy-database scan** (CLAUDE.md task B: where to look; slow timeframes welcome). Of what you add in a
+   run, at most half are database scans.
+3. **Write each topic well:** one exact question (what to find, on which symbols and timeframes); `focus:` what we
+   need back (exact rules or the method in steps, trade count, years, costs, code link); `where:` the best sources;
+   `searches:` ~10 (medium) or ~25 (big). A comment above it says what it serves (`# Executor <date>: bet 2`). Never a
+   topic already answered (Research plan, research/dropped.jsonl) or one in knowledge/failed.md.
+4. **Record it:** PLAN.md → Research plan → **Sent <date>:** the ids, each with the bet, direction or build it serves.
 
 ## Task 6 · One Sonnet task from TODO.md, at the end of every run
 
@@ -435,4 +423,4 @@ newest first: `- <date and UTC time> · <1–3 short sentences: the decisions yo
    Anything only the owner can do → TODO.md's "For you".
 
 A run with nothing new from the Lab and an empty inbox is short: the owner's findings, health, topics, a small
-TODO task. `lab:` in review.md is `ok`, or `broken: <what>` (Task 1).
+TODO task. `lab:` in review.md is the Keeper's last verdict (Task 1).

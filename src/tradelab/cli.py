@@ -1252,7 +1252,7 @@ def _ops(args) -> int:
 
 
 def _doctor(args) -> int:
-    """`tradelab doctor` (doctor.py): EXECUTOR.md Task 1's health list from results/ on main, pass / fail."""
+    """`tradelab doctor` (doctor.py): KEEPER.md Task 1's health list from results/ on main, pass / fail."""
     from . import doctor
     from .paths import repo_root
     try:
@@ -1298,7 +1298,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("id")
     p.set_defaults(fn=_ops)
     op.add_parser("clean", help="delete the answered ops files and their answers (one commit)").set_defaults(fn=_ops)
-    p = sub.add_parser("doctor", help="the VPS's health from results/ on main: EXECUTOR.md Task 1's list, pass / fail "
+    p = sub.add_parser("doctor", help="the VPS's health from results/ on main: KEEPER.md Task 1's list, pass / fail "
                                       "(exit 0 all pass, 2 a fail)")
     p.add_argument("--since", help="look for Trader gaps, errors and ops answers since: 8h, 2d or an ISO time (default 24h)")
     p.add_argument("--no-fetch", action="store_true", help="don't fetch main first")

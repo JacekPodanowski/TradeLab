@@ -26,6 +26,8 @@ executor:                          # builds the Inventor's day plan, keeps the a
   lands_on: main                   # commits and pushes straight to main after its tests pass (owner, 2026-10-05)
   day_plan: builds                 # PLAN.md -> Day plan: every build line, the next step by the plan's decision rules, within its budget
   invents: false                   # anything the plan didn't foresee -> PLAN.md -> For the Inventor
+  checks_health: false             # the Keeper alone (owner, 2026-10-18)
+  writes_topics: true              # the only agent that writes research/topics.yaml (owner, 2026-10-18)
   todo_tasks: one_sonnet_per_run   # exactly one Sonnet slot task at the end of every run (owner, 2026-10-18); Haiku slots: the Keeper
   hands_to_inventor: [off_plan_answer, wrong_tool, working_strategy_question, code_to_build]   # all else it decides
   own_web_research: small          # one fetch to verify a source; anything bigger is a topic for the free agents
@@ -47,8 +49,7 @@ keeper:                            # keeps the VPS Lab healthy between the Execu
   todo_tasks: haiku_slots          # at most 3 a run; never a task marked "PC only." (needs ssh vps1 or the PC)
   decides_research: false          # no keep / archive, formations, strategies, knowledge, inbox review: PLAN.md -> For the Executor
   may_do_without_asking:           # demo account only
-    - health_checks_and_ops_files    # tradelab ops ask (CLAUDE.md -> Managing the VPS): restart, research_sleep by its rules
-    - research_topics                # research/topics.yaml: keep >= 5 waiting
+    - health_checks_and_ops_files    # tradelab ops ask (CLAUDE.md -> Managing the VPS): restart, research_sleep by its rules; the only agent that checks health (owner, 2026-10-18)
     - small_fixes                    # a small, clear code fix with its test (CLAUDE.md task G, small)
 
 inventor:                          # plans: reads the day, decides, writes the day plan (INVENTOR.md; owner, 2026-10-06, 2026-10-18)
@@ -114,7 +115,7 @@ free_research:                     # the WebHarvester: OpenCode's free models, l
   runs_on: lab                     # the harvester service on the PC; nothing runs while the PC is off
   agents_at_once: 1                # one topic at a time, until the topics run out or the free limit
   cooldown_after_limit_hours: 1    # two failures in a row = the free limit? (owner, 2026-10-07: 1 h, was 2)
-  topics: research/topics.yaml     # written by the Executor and the Keeper (the Inventor adds its questions)
+  topics: research/topics.yaml     # written by the Executor alone (owner, 2026-10-18; the Inventor adds its questions)
   sees: research/brief/            # copied to WebHarvester/brief/ with failed.md, costs, vocabulary: nothing else of TradeLab
   results: research/inbox/free/    # reviewed by the Executor
   any_source: true                 # papers, forums, posts, blogs: any lead we can test on our prices

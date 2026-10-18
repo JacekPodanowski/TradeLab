@@ -1,4 +1,4 @@
-"""`tradelab doctor`: EXECUTOR.md Task 1's health list as pass / fail lines, from `results/` on `main` (T-108).
+"""`tradelab doctor`: KEEPER.md Task 1's health list as pass / fail lines, from `results/` on `main` (T-108).
 
 A routine runs it first (no ssh, no Docker, no `.env`): it reads what the VPS publishes — results/VPS.md (vpsinfo.py:
 containers, disk, checkout, cron, the Trader, research), LAB.md, BRIEF.md, HEALTH.md, HARVESTER.md, ERRORS.md and the
@@ -20,7 +20,7 @@ from . import vpsinfo
 
 UTC = timezone.utc
 
-# the limits (EXECUTOR.md Task 1)
+# the limits (KEEPER.md Task 1)
 PUBLISH_MAX = timedelta(hours=1)                   # the newest `lab:` commit
 REPORT_MAX = {"LAB.md": (timedelta(hours=25), "changes with the code, a setting or an error, and once a day"),
               "BRIEF.md": (timedelta(hours=5), "every 4 h"),
@@ -181,7 +181,7 @@ def _table(text: str, heading: str) -> list[list[str]]:
     return rows
 
 
-# ---------------- the checks (EXECUTOR.md Task 1, in its order) ----------------
+# ---------------- the checks (KEEPER.md Task 1, in its order) ----------------
 def publishing(src: Source, now: datetime) -> list[Check]:
     at = src.lab_commit_at()
     ok = at is not None and now - at <= PUBLISH_MAX

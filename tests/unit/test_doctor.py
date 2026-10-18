@@ -1,4 +1,4 @@
-"""`tradelab doctor`: EXECUTOR.md Task 1's list from results/ (src/tradelab/doctor.py, T-108). One good set of files,
+"""`tradelab doctor`: KEEPER.md Task 1's list from results/ (src/tradelab/doctor.py, T-108). One good set of files,
 then each check broken in turn."""
 from __future__ import annotations
 
