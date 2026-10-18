@@ -1,6 +1,31 @@
-# EXECUTION 2026-10-18T07:07Z (the Execution Lab: what each version pays, and with which entry it would pay less)
+# EXECUTION 2026-10-18T07:51Z (the Execution Lab: what each version pays, and with which entry it would pay less)
 
 From the answered `job: execution` files (research/execution.py; docs/RESEARCH.md → Research jobs). `cost` = the model's round trip a trade in R (config/costs.yaml); `demo slip` = the demo's measured market-entry slippage against the model (results/COSTS.md, n < 30 descriptive). A variant is the version with every entry a limit at the signal price (`limit <k>t <n>b <then>`: k points better, waiting n bars, then market or skip). `saved` = the R a trade the limit saves on the signals both took; `missed` = the version's mean R on the signals the variant never traded (often the best breakouts). **best** = the variant whose swing score beats the version's in every period: a candidate for a new version, which only the better-version switch (placebo, 3x slippage) makes one; it trades only once the Trader places such entries (T-160).
+
+## keltner_breakout@v6 (job execution-keltner-v6, 2026-10-18)
+demo slip (market entries): BTCUSD 0.09 vs 5.0 (x0.02, n 20); GER40 0.5 vs 0.6 (x0.83, n 3); NAS100 -0.1 vs 0.5 (x-0.20, n 21); XAUUSD -0.03 vs 0.05 (x-0.60, n 13); XTIUSD -0.0 vs 0.01 (x-0.00, n 13)
+best: none beats its own entry in every period
+
+| entry | period | N | mean R/tr ±90% | cost R/tr | score | paired | saved R/tr ±90% | missed (mean R) | filled / to market / missed |
+|---|---|---|---|---|---|---|---|---|---|
+| own (market) | 5Y | 1860 | +0.095 ±0.062 | +0.051 | +2.11 | - | - | - | - |
+| own (market) | 10Y | 3454 | +0.073 ±0.046 | +0.079 | +2.20 | - | - | - | - |
+| limit 0t 1b market | 5Y | 1861 | +0.084 ±0.062 | - | +1.86 | 1859 | -0.010 ±0.008 | 1 (-0.164) | 1800 / 61 / 0 |
+| limit 0t 1b market | 10Y | 3456 | +0.059 ±0.046 | - | +1.77 | 3452 | -0.013 ±0.006 | 2 (-0.276) | 3298 / 158 / 0 |
+| limit 0t 1b skip | 5Y | 1826 | +0.084 ±0.063 | - | +1.85 | 1799 | +0.012 ±0.003 | 61 (+0.612) | 1826 / 0 / 62 |
+| limit 0t 1b skip | 10Y | 3369 | +0.054 ±0.047 | - | +1.60 | 3296 | +0.013 ±0.003 | 158 (+0.479) | 3369 / 0 / 162 |
+| limit 0t 3b market | 5Y | 1861 | +0.082 ±0.062 | - | +1.82 | 1859 | -0.011 ±0.009 | 1 (-0.164) | 1817 / 44 / 0 |
+| limit 0t 3b market | 10Y | 3450 | +0.060 ±0.046 | - | +1.81 | 3446 | -0.013 ±0.007 | 8 (-0.738) | 3334 / 116 / 0 |
+| limit 0t 3b skip | 5Y | 1836 | +0.083 ±0.063 | - | +1.83 | 1816 | +0.012 ±0.003 | 44 (+1.016) | 1836 / 0 / 44 |
+| limit 0t 3b skip | 10Y | 3394 | +0.055 ±0.047 | - | +1.63 | 3335 | +0.014 ±0.003 | 119 (+0.725) | 3394 / 0 / 118 |
+| limit 2t 1b market | 5Y | 1861 | +0.085 ±0.062 | - | +1.89 | 1859 | -0.008 ±0.009 | 1 (-0.164) | 1785 / 76 / 0 |
+| limit 2t 1b market | 10Y | 3455 | +0.058 ±0.046 | - | +1.75 | 3452 | -0.014 ±0.007 | 2 (-0.276) | 3252 / 203 / 0 |
+| limit 2t 1b skip | 5Y | 1819 | +0.088 ±0.063 | - | +1.93 | 1784 | +0.018 ±0.003 | 76 (+0.534) | 1819 / 0 / 77 |
+| limit 2t 1b skip | 10Y | 3343 | +0.056 ±0.047 | - | +1.66 | 3251 | +0.020 ±0.003 | 203 (+0.477) | 3343 / 0 / 211 |
+| limit 2t 3b market | 5Y | 1861 | +0.085 ±0.062 | - | +1.89 | 1858 | -0.008 ±0.010 | 2 (+0.210) | 1811 / 51 / 0 |
+| limit 2t 3b market | 10Y | 3449 | +0.059 ±0.046 | - | +1.80 | 3445 | -0.013 ±0.008 | 9 (-0.591) | 3309 / 141 / 0 |
+| limit 2t 3b skip | 5Y | 1833 | +0.086 ±0.063 | - | +1.90 | 1809 | +0.018 ±0.004 | 51 (+0.955) | 1833 / 0 / 51 |
+| limit 2t 3b skip | 10Y | 3384 | +0.054 ±0.047 | - | +1.62 | 3310 | +0.021 ±0.003 | 144 (+0.804) | 3384 / 0 / 143 |
 
 ## index_orb@v2 (job execution-index-orb-v2, 2026-10-18)
 demo slip (market entries): NAS100 -0.1 vs 0.5 (x-0.20, n 21)

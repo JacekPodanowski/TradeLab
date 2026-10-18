@@ -4,7 +4,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 
 - **waits:** no
 - **noise test:** C-0307 nas100_macd_session@v4: path 1 of 100, 0 of 0 at least as good as its gain +2.232R a trade
-- **climbing:** C-0307/N001 nas100_macd_session@v4, stage variants, e0, round 1, since 2026-10-18T07:38, 14 backtests (0 from backfill cells), 40 queued
+- **climbing:** C-0307/N001 nas100_macd_session@v4, stage variants, e1, round 2, since 2026-10-18T07:38, 70 backtests (0 from backfill cells), 37 queued
 
 ## Last search per family
 
