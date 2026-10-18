@@ -32,26 +32,8 @@ Decisions left for the Executor:
 - with the Inventor (7 days): apex_180d_breakout, concretum_donchian_trend, crypto_weekend_monday_continuation_f, cta_month_turn_strong_year_f, ftse_rebalance_auction_short …
 - formations inconclusive on all 10 years: cta_month_turn_strong_year_wide, fear_index_extreme_fear_rebound_wide, fear_index_sharp_drop_rebound_wide, trend_crash_rebound_wide, vol_control_relever_wide …
 
-## Inventor: since its last run (2026-10-18 06:19, c46c321)
-- backfill: 9 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
-  - index_orb@v5 (new): 3Y +0.16R/tr ±0.17 on 428 · 5Y +0.19R/tr ±0.14 on 628 · 10Y +0.22R/tr ±0.11 on 1116
-  - concretum_donchian_trend_wide@v1 (new): 3Y +1.20R/tr ±0.87 on 112 · 5Y +0.47R/tr ±0.59 on 172 · 10Y +0.30R/tr ±0.52 on 316
-  - apex_180d_breakout_wide@v1 (new): 3Y +0.84R/tr ±0.62 on 150 · 5Y +0.47R/tr ±0.48 on 199 · 10Y +0.26R/tr ±0.34 on 348
-  - … 6 more
-- formation verdicts: 2 new or moved → results/formations/INDEX.md:
-  - cta_month_turn_strong_year: needs_more_data (inconclusive: excess +0.06 R, q 0.409; as a trade +0.02R after costs on 635)
-  - cta_month_turn_strong_year_wide: needs_more_data (inconclusive: excess +0.05 R, q 0.535; as a trade -0.02R after costs on 1000)
-- job answers: 23 new → results/jobs/<name>.md: auto-placebo-concretum_donchian_trend-v1, auto-placebo-index_orb-v5, auto-placebo-xrp_d1_adx_directional-v1 …
-- evolver: 6 search(es) → results/EVOLVER.md: 6 kept, 0 refused, 0 error(s)
-  - apex_180d_breakout_wide: nothing (no evolution holds on check: at least the base's score there, on a total above 0)
-  - concretum_donchian_trend_wide: nothing (no evolution: no step better on train, at full and half steps)
-- drafts from the free agents → research/intake.jsonl: 1 archived
-- archived: 3 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
-  - 2026-10-18 · **xagusd_h1_ema_cross_wide** · 3Y -0.26R/tr ±0.14 on 152: loses now, the interval is below 0
-  - 2026-10-18 · **cta_mid_month_strong_year_control** · rejected; 720 events; excess -0.06 R; as a trade -0.10R after costs on 665
-  - … 1 more
-- strategies made from formations: cta_month_turn_strong_year_f → strategies/
-- nothing new: version switches
+## Inventor: since its last run (2026-10-18 23:05, 337f8f5)
+- nothing new: backfill, formation verdicts, job answers, evolver searches, imports, archived, version switches, strategies from formations
 
 Decisions left for the Inventor:
 - with the Inventor (7 days): apex_180d_breakout, concretum_donchian_trend, crypto_weekend_monday_continuation_f, cta_month_turn_strong_year_f, ftse_rebalance_auction_short …
