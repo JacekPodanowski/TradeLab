@@ -177,7 +177,7 @@ newest first: `- <date and UTC time> · <3–5 sentences: the task you built, ho
    ends with `· AI team: <what this run added, or the one already waiting>`.
 3. **The review: `research/review.md`**, overwritten, the shape of EXECUTOR.md (End of every run 2) with
    `by: Developer`: a title and at most 5 sentences, what now works that didn't, in **bold**.
-4. **Commit and push to `main`**: one commit, `developer: <task title> (<UTC date> 02:00)`; a rejected push →
+4. **Commit and push to `main`**: one commit, `developer: <task title> (<UTC date> 02:00)`. Run `tradelab todo check` before the commit; fix what it names. A rejected push →
    `git pull --rebase origin main`, test again, push. Code the Trader runs reaches it by itself at 07:07 UTC when it
    is idle (docs/DOCKER.md); the Lab's workers restart on new code within minutes.
 5. **Leave the next one ready:** a tough task you met on the way and couldn't take (a bug beside yours, a missing

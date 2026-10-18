@@ -1,6 +1,6 @@
 ---
 at: 2026-10-18 12:30 UTC
-lab: queue empty before this run; the Developer's five execution jobs had been refused (fixed)
+lab: broken: free research stalled, the OpenCode API key expired (harvester, since ~01:45 UTC 10-18; owner notified)
 by: Inventor (Opus 5.5)
 ---
 # Gold's H4 breakout in a strong year is proven: 6 of 10
