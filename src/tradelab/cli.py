@@ -1262,6 +1262,31 @@ def _doctor(args) -> int:
         return 1
 
 
+def _waiting(args) -> int:
+    """`tradelab waiting` (research/waiting.py): every family not trading, its state, next action and last action."""
+    from datetime import date
+    from .paths import repo_root
+    import yaml
+    from .research import waiting as W
+    root = repo_root()
+    if args.action == "done":
+        if not args.family or not args.what:
+            print('waiting done: give the family and what you did: tradelab waiting done <family> "<what>"')
+            return 1
+        known = (yaml.safe_load((root / "control" / "portfolio.yaml").read_text(encoding="utf-8")) or {}).get("families") or {}
+        forms = {p.stem for d in ("formations", "formations/discovered") for p in (root / d).glob("*.yaml")}
+        if args.family not in known and args.family not in forms:
+            print(f"waiting done: {args.family} is neither a family in control/portfolio.yaml nor a formation")
+            return 1
+        W.record(root, args.family, args.what)
+        print(f"waiting: {args.family} acted on today ({args.what}); commit {W.WAITING}")
+        return 0
+    every = W.rows(W.Local(root))
+    rs = [r for r in every if r.due] if args.due else every
+    print(W.render(rs, date.today(), len(every)))
+    return 2 if any(r.due for r in rs) else 0
+
+
 def _todo(args) -> int:
     """`tradelab todo check` (todocheck.py): TODO.md's shape, exit 0 clean, 2 a problem."""
     from . import todocheck
@@ -1304,6 +1329,14 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--no-fetch", action="store_true", help="don't fetch main first")
     p.add_argument("--local", action="store_true", help="read the working tree, not origin/main")
     p.set_defaults(fn=_doctor)
+
+    p = sub.add_parser("waiting", help="the 3-day rule: every strategy and formation not trading, its state, next action "
+                                       "and last action; DUE after 3 days without one (exit 2 when one is due)")
+    p.add_argument("action", choices=("show", "done"), nargs="?", default="show")
+    p.add_argument("family", nargs="?", help="done: the family or the formation id")
+    p.add_argument("what", nargs="?", help="done: what you did, one line")
+    p.add_argument("--due", action="store_true", help="show: only the due ones")
+    p.set_defaults(fn=_waiting)
 
     pt = sub.add_parser("todo", help="TODO.md's shape: sections once and in order, no task id twice, slot headings, "
                                      "History at most 10 lines newest first").add_subparsers(dest="action", required=True)

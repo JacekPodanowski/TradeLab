@@ -10,7 +10,9 @@ strategy, so it gets its two tests at once, without waiting for an agent:
                                       found supertrend's calm flips earn 3x the rest, a split nobody had asked for)
 
 A candidate (results/BACKFILL.md, its first table): all four periods 1Y / 3Y / 5Y / 10Y finished with a total R
-above 0, and at least archive.rule's min_trades from 3Y on. The research worker writes the two job files into
+above 0, and at least archive.rule's min_trades from 3Y on. A version on the small-sample route (research/waiting.py `small_pass`:
+30-99 trades on 10Y, 3Y / 5Y / 10Y above 0, its win rate beating its own break-even win rate; owner, 2026-10-18) gets
+the same jobs. The research worker writes the two job files into
 control/jobs/ (every 10 minutes, beside the knowledge results); the jobs lane runs them on the next free cores and
 the Lab publishes the files with their answers (results/jobs/). A version already covered is skipped: an auto file
 of that name, or any job of the same kind naming it (placebo; a backtest with `costs:`), so an agent's own job
@@ -141,6 +143,8 @@ def write_jobs(root: Path) -> list[str]:
     covered = _covered(root)
     active = active_symbols(root)
     names = candidates(root)
+    from .waiting import small_passers                    # the small-sample route (owner, 2026-10-18): the same two tests
+    names += [n for n in small_passers(root) if n not in names]
     split = _regime_versions(root, names)
     written = []
     for name in names:

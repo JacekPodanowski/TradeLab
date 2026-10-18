@@ -118,12 +118,23 @@ def profit_factor(rs: list[float]) -> float | None:
     return won / lost if lost > 0 else None
 
 
+def breakeven_wr(rs: list[float]) -> float | None:
+    """The win rate (%) at which these wins and losses earn 0: average loss / (average win + average loss). A win
+    rate is worth something only above it (owner, 2026-10-18: a 70% winner with 1R targets and 3R stops loses)."""
+    won = [r for r in rs if r > 0]
+    lost = [-r for r in rs if r < 0]
+    if not won or not lost:
+        return 0.0 if won else None
+    w, l = sum(won) / len(won), sum(lost) / len(lost)
+    return 100.0 * l / (w + l)
+
+
 def summarize(rs: list[float], days: list | None = None) -> dict:
     """Metrics of R results in time order. `days` = the cluster of each trade (its UTC exit day); without it
     every trade is its own cluster (backtest cells that only report R per trade)."""
     n = len(rs)
     if n == 0:
-        return {"n": 0, "wins": 0, "win_rate": None, "e": None, "sd": None, "se": None, "days": 0, "ci_lo": None,
+        return {"n": 0, "wins": 0, "win_rate": None, "be_wr": None, "e": None, "sd": None, "se": None, "days": 0, "ci_lo": None,
                 "ci_hi": None, "ci90_lo": None, "ci90_hi": None, "pf": None, "max_dd_r": 0.0, "e30": None,
                 "total_r": 0.0, "conclusive": False}
     days = days if days is not None else list(range(n))
@@ -133,7 +144,7 @@ def summarize(rs: list[float], days: list | None = None) -> dict:
     lo, hi = interval(e, se, k, CONF)
     lo90, hi90 = interval(e, se, k, 0.90)
     wins = sum(1 for r in rs if r > 0)
-    return {"n": n, "wins": wins, "win_rate": 100.0 * wins / n, "e": e, "sd": sd, "se": se, "days": k,
+    return {"n": n, "wins": wins, "win_rate": 100.0 * wins / n, "be_wr": breakeven_wr(rs), "e": e, "sd": sd, "se": se, "days": k,
             "ci_lo": lo, "ci_hi": hi, "ci90_lo": lo90, "ci90_hi": hi90, "pf": profit_factor(rs),
             "max_dd_r": max_drawdown(rs), "e30": sum(rs[-30:]) / 30 if n >= 30 else None, "total_r": sum(rs),
             "conclusive": n >= MIN_TRADES}

@@ -1,0 +1,90 @@
+# Wider markets for xrp_d1_adx_directional@v1 (owner, 2026-10-18: no profitable strategy hangs on too few trades).
+tsf: '1.2'
+meta:
+  id: xrp_d1_adx_directional_wide
+  version: 1
+  name: XRP Daily ADX/DI Directional (period 8, ADX >= 37) (wide)
+  author: webharvester
+  created: '2026-10-18'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: BTCUSD, ETHUSD, XRPUSD, SOLUSD, XMRUSD. Daily rule, executed here on H4 bars with the D1 bar as context (a slow strategy written
+    on H4 with D1 context). Long when, on the daily close, +DI(8) beats -DI(8) and ADX(8) >= 37; exit when the direction flips
+    or ADX(8) drops below 37. The source has no stop loss; the ATR stop below is TradeLab''s safety addition (strategies must
+    carry one). Source-reported result (Upbit, KRW, 0.5% costs, 2017-09-25 to 2026-09-19, 124 trades): CAGR 106.9%, maxDD
+    -55.2%, Sharpe 1.31. Site''s own caveat: parameters were optimized over the full history, so read it as a relative ranking,
+    not a return target.
+
+    '
+  tags:
+  - trend
+  - momentum
+  - crypto
+  lineage:
+    parent: xrp_d1_adx_directional@v1
+    origin: fork
+    changes:
+    - path: market.symbols
+      why: 'the same rule on every crypto symbol: 59 trades on XRPUSD alone over 10Y are too few to judge (owner session, 2026-10-18)'
+  source: crypto-eth-sol-xrp-h4-d1-published-rules#2
+market:
+  symbols:
+  - BTCUSD
+  - ETHUSD
+  - XRPUSD
+  - SOLUSD
+  - XMRUSD
+  timeframes:
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  - sat
+  - sun
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 30d
+params:
+  adx_min: 37
+  sl_atr: 4.0
+indicators:
+  adx:
+    fn: adx
+    length: 8
+    tf: D1
+  atr:
+    fn: atr
+    length: 14
+    tf: D1
+open:
+  long:
+    trigger: adx.plus_di > adx.minus_di and adx.adx >= $adx_min
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit_when: adx.plus_di < adx.minus_di or adx.adx < $adx_min
+evolution:
+  tune:
+    adx_min:
+      role: filter
+      min: 25
+      max: 45
+      step: 2
+    sl_atr:
+      role: stop
+risk:
+  size: default

@@ -57,6 +57,15 @@ def test_it_gets_a_placebo_and_a_stress_job_once_and_they_parse(tmp_path):
     assert jobs.job_files(root)[0].name == "auto-placebo-good-v1.yaml"
 
 
+def test_a_version_on_the_small_sample_route_gets_the_same_jobs(tmp_path, monkeypatch):
+    from tradelab.research import waiting
+    root = _repo(tmp_path)
+    monkeypatch.setattr(waiting, "small_passers", lambda r: ["thin@v1", "good@v1"])
+    written = cd.write_jobs(root)
+    assert {"auto-placebo-thin-v1", "auto-stress-thin-v1", "auto-placebo-good-v1"} <= set(written)
+    assert written.count("auto-placebo-good-v1") == 1
+
+
 def test_a_version_an_agent_already_tests_gets_no_second_job(tmp_path):
     root = _repo(tmp_path)
     (root / "control" / "jobs" / "placebo-good.yaml").write_text(

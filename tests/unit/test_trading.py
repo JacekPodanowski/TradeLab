@@ -100,7 +100,7 @@ def test_feed_builds_d1_from_h1_on_the_trading_day_and_only_closed_bars():
 
 
 # ---------------- the trading loop ----------------
-def make_trader(tmp_path, sim, bot=None, strategy=None, sizing=None):
+def make_trader(tmp_path, sim, bot=None, strategy=None, sizing=None, line="{enabled: true}"):
     root = tmp_path / "repo"
     for rel in ("control/safety.yaml", "control/symbols.yaml", "config/symbol_groups.yaml"):
         (root / rel).parent.mkdir(parents=True, exist_ok=True)
@@ -109,7 +109,7 @@ def make_trader(tmp_path, sim, bot=None, strategy=None, sizing=None):
     for k, v in (bot or {}).items():
         b[k] = {**b.get(k, {}), **v} if isinstance(v, dict) else v
     (root / "control" / "bot.yaml").write_text(yaml.safe_dump(b), encoding="utf-8")
-    (root / "control" / "portfolio.yaml").write_text("families:\n  test_always: {enabled: true}\n", encoding="utf-8")
+    (root / "control" / "portfolio.yaml").write_text(f"families:\n  test_always: {line}\n", encoding="utf-8")
     if sizing is not None:
         (root / "control" / "sizing.yaml").write_text(yaml.safe_dump(sizing), encoding="utf-8")
     (root / "strategies" / "test_always").mkdir(parents=True)
@@ -285,6 +285,20 @@ def test_sizing_on_scales_the_family_risk_and_rounds_down(tmp_path):
 def test_sizing_never_passes_the_safety_cap(tmp_path):
     out, _ = _opened_risk(tmp_path, {"enabled": True, "weights": {"test_always": 3.0}}, bot={"risk": {"per_trade": 400}})
     assert out == "MAX_RISK_PER_TRADE"                  # 3 x 400 = 1200 > 0.05% of the account
+
+
+def test_a_portfolio_size_trades_a_share_of_the_risk(tmp_path):
+    sim = SimBroker()
+    rt = make_trader(tmp_path / "a", sim, line="{enabled: true, size: 0.25}")
+    tick(rt, sim, next_minute())
+    _, base = _opened_risk(tmp_path / "b", None)
+    assert rows(rt, "open")[0]["risk_money"] == pytest.approx(base[0]["risk_money"] / 4, rel=0.1)
+
+
+def test_portfolio_sizes_take_only_a_share_up_to_1():
+    port = {"families": {"a": {"size": 0.25}, "b": {"size": 2}, "c": {"size": True}, "d": {"size": -1}, "e": "x",
+                         "f": {"enabled": True}}}
+    assert T.portfolio_sizes(port) == {"a": 0.25}
 
 
 def test_sizing_file_loads_defensively(tmp_path):

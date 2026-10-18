@@ -146,7 +146,11 @@ For every bet of yesterday's plan and every handback:
 - **a Researcher's proven law** (For the Inventor, `(Researcher)`): a way to trade it or use it as a filter → a bet
   in tonight's plan; nothing to trade → one line in Done with why. Remove the handoff either way;
 - **a version the Executor archived** for being worse than its parent in every aspect (EXECUTOR.md 2c): read its
-  failed.md line before planning that family again.
+  failed.md line before planning that family again;
+- **the 3-day rule** (owner, 2026-10-18: strategies and formations move, they never hang) is the Executor's: it works
+  the list one by one (EXECUTOR.md → nothing hangs) and you don't read it. You see it only as a **stall handback**
+  in For the Inventor (one item moved three times without getting closer to trading or the archive, or many stuck in
+  one state): answer it with a bet in tonight's plan or a rule to evolve (step 4).
 Then think: what do our numbers say that nobody has used? knowledge/worked.md (build on it), knowledge/failed.md (the
 map), knowledge/compendium.md (the Researcher's laws, untested ones are bets waiting), results/COMPARE.md and
 results/RISK.md.

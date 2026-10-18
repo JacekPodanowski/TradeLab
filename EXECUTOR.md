@@ -11,6 +11,7 @@ money are found, built and proven fast:
 - what failed archived;
 - the knowledge tests kept up to date;
 - the demo account: which strategies trade on it, switched on and off as the numbers say (the owner handed it over, 2026-10-13);
+- **nothing hangs (the 3-day rule):** every strategy and formation is trading, testing or archived; whatever waits for us gets an action at least every 3 days, worked one by one (owner, 2026-10-18; the standing duty below);
 - **one Sonnet task of TODO.md at the end of every run** (owner, 2026-10-18; Task 6); the Haiku slots are the Keeper's.
 
 **You build, the Inventor thinks** (owner, 2026-10-18). The Inventor ([INVENTOR.md](INVENTOR.md), Opus, one short run a
@@ -180,6 +181,15 @@ Each run, after the inbox and before Task 1:
    - no test of that version is still open (its `results/jobs/auto-*` placebo or stress job has answered);
    - a **drift candidate** (I-023: a long-only version whose timing placebo says the drift earns) waits for its timing
      placebo to pass too; it is not switched on on its numbers alone.
+   **2b. The small-sample route** (owner, 2026-10-18: "if they are profitable, we should trade them"): a version with
+   30 to 99 trades on 10Y may go on when `tradelab waiting` shows it `small_pass` (3Y, 5Y and 10Y each above 0, and
+   its win rate beats **its own break-even win rate**, average loss ÷ (average win + average loss), at 90% one-sided:
+   with 1:1 wins and losses that is 20 wins of 30, 25 of 40, 31 of 50, 36 of 60) **and** its placebo (p ≤ 0.05 on 5Y
+   and 10Y) and 3× stress (5Y and 10Y totals above 0) jobs passed (the Lab writes them by itself). It trades at
+   **`size: 0.25`** on its portfolio line (`{enabled: true, pin: [vN], size: 0.25}`, control/evidence.yaml →
+   small_sample.size) until its 10Y backfill has 100 trades; then remove `size:` (or switch it off by step 3). It is
+   "a small-sample candidate", never "proven". A high win rate alone is not enough: 70% wins with 1R targets and 3R
+   stops loses.
    Set `enabled: true` and `pin:` the best version by the swing score (Task 2 step 2d). `prune:` the others you don't
    want trading beside it: two versions trading together open the same signal twice. If you keep both, the run note says why.
 3. **Switch off** (`enabled: false`; the family's line and files stay) a family that trades on the demo when its latest
@@ -201,6 +211,45 @@ Each run, after the inbox and before Task 1:
    for its risk alone (owner, 2026-10-15): risk is limited by size.
 7. **The For you items** "Switch … on for the demo?" in TODO.md are the Executor's now: decide each by this section, then
    delete the item with a History line saying what you did and why.
+
+## Standing duty · nothing hangs: the 3-day rule (owner, 2026-10-18)
+
+**Strategies and formations move; they never hang.** Every strategy family and every formation ends in one of three
+places: **trading** (on the demo), **testing** (in the Lab's hands: a backfill, a job, the Formationer, its `_wide`
+copy), or **archived**. Anything else is waiting for **us**, and **the 3-day rule** holds: it gets an action from you
+at least every 3 days (control/evidence.yaml → small_sample.check_days). **You work them one by one, every run, until
+everything is trading, testing or archived.** The list is yours alone; the Inventor doesn't read it.
+
+Each run, after the demo section:
+
+1. **`tradelab waiting --due`** (research/waiting.py) lists what waits for us, the due ones first: each strategy and
+   formation with its state, its numbers, its last action and the next action. What the Lab is working on runs no
+   clock and is not listed as due.
+2. **Take them one by one, the oldest first**, and move each one a real step by its state:
+   - `small_pass` → its placebo and stress answers, then the demo by step 2b of the demo section;
+   - `profitable` (≥ 100 trades, 3Y / 5Y / 10Y above 0) → the demo decision by step 2; not yet → the step that gets
+     it there (an open job, its interval touching 0: a better version or a filter experiment, Task 2);
+   - `small` (profitable on fewer than 100 trades, not passing) → **more trades first**: a `<family>_wide` family (the
+     same rule on more symbols or timeframes, `origin: fork`, `parent: <family>@vN`; new markets are a new family),
+     as `concretum_donchian_trend_wide` shows; a rule that can't trade more (a calendar event 4 times a year) → a
+     research topic for a sister rule, or it waits on the small-sample route; nothing left to try → the archive;
+   - `few_losing` → the archive (Task 2), or one fixed version when it looks broken (0 trades: the session, the symbol);
+   - `judged` (≥ 100 trades, not above 0 everywhere) → a better version, the evolver, or the archive;
+   - formation `f_confirmed` → its strategy (`<id>_f`) if the Lab has not written it;
+   - formation `f_more_data` (inconclusive or too few events, its widened copy done) → a sharper claim (a new
+     formation on the one market whose by-track rows show the edge), a strategy test, or the archive
+     (`tradelab archive formation <id> --why …`);
+   - formation `f_rejected` still in formations/ → archive it.
+3. **Record each one:** `tradelab waiting done <family or formation id> "<what you did>"` (research/waiting.yaml; a
+   new version file or a formation result counts by itself), committed with the run. "Looked, still waiting for X"
+   counts only when X is named and comes within 3 days; a thing that only waits for us is not an action.
+4. **Too many for one run:** work as many as the run allows, oldest first, and write the count left in the run note;
+   the next run starts where you stopped. The list only grows shorter: a run that ends with more due than it began
+   says why in the review.
+5. **A stall goes to the Inventor** (PLAN.md → For the Inventor, kind 2, one line each): an item that got three actions
+   from you without coming closer to trading or the archive, or five or more stuck in the same state for the same
+   reason (e.g. `small` families with no market left to widen). Then keep working the rest.
+`tradelab doctor` fails "The 3-day rule: strategies and formations move" while one is due.
 
 ## Task 1 · Health is the Keeper's, not yours (owner, 2026-10-18)
 

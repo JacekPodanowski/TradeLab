@@ -22,6 +22,12 @@ archive:                                # the archive rule for families (owner 2
   working_r:     {value: 0.02, min: 0.0, max: 0.05}  # the recent period's R a trade above this = works now
   inventor_days: {value: 7, min: 3, max: 30}         # a family sent to the Inventor is archived after this, unless it acts
 
+small_sample:                           # the small-sample route to the demo (owner 2026-10-18; research/waiting.py, EVIDENCE.md §9):
+  min_trades: {value: 30, min: 30, max: 100}         # 10Y trades from which a version under archive.min_trades may go
+  conf:       {value: 0.90, min: 0.90, max: 0.99}    # its win rate beats its own break-even win rate at this one-sided confidence
+  size:       {value: 0.25, min: 0.1, max: 0.5}      # it trades at this share of the normal risk until it has archive.min_trades
+  check_days: {value: 3, min: 1, max: 3}             # every family not trading and not archived gets an action at least this often
+
 gates:
   # ---------------- tier 1 · screen ----------------
   screen.backfill:                      # a 3Y cell good enough to earn its 5Y / 10Y cells

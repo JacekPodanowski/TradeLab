@@ -205,8 +205,9 @@ services:
       - "127.0.0.1:${TRADER_PORT:-8787}:8787"     # the host's CLI only; never public
     volumes:
       - trader_data:/data
-    mem_limit: 256m
-    mem_reservation: 128m         # its guarantee (T-162): the Trader is the last to be squeezed on a full machine
+    mem_limit: 512m               # owner, 2026-10-18: room for more strategies; ~190 MB base + its bar buffers
+                                  # (scripts/trader_memory.py: what a portfolio needs; 256 MB held ~65 tracks)
+    mem_reservation: 256m         # its guarantee (T-162): the Trader is the last to be squeezed on a full machine
     cpu_shares: 512
     logging: *logging
     labels: ["autoheal=true"]

@@ -88,6 +88,7 @@ class Trading:
         self._said: set[str] = set()
         self._orphans_for: str | None = None   # the bundle whose orphaned waiting entries were cancelled
         self.archived: set[str] = set()        # families the portfolio marks archived: their positions close
+        self.sizes: dict[str, float] = {}      # a family's `size:` on its portfolio line (the small-sample route: 0.25)
         self._archived_for: str | None = None  # the bundle whose archived families' positions were closed
         self._quotes: dict = {}          # one quote per symbol per bar close (quotes subscribe to spots: rate limits)
 
@@ -103,7 +104,9 @@ class Trading:
         from ..research.backfill import warmup_plan
         root = self.rt.bundles.files_dir
         self.bot = _yaml(root / "control" / "bot.yaml")
-        self.archived = set(_yaml(root / "control" / "portfolio.yaml").get("archived") or [])
+        port = _yaml(root / "control" / "portfolio.yaml")
+        self.archived = set(port.get("archived") or [])
+        self.sizes = portfolio_sizes(port)
         self.safety = Safety.load(root / "control" / "safety.yaml")
         self.sizing = Sizing.load(root / "control" / "sizing.yaml")
         active = active_symbols(root)
@@ -303,8 +306,10 @@ class Trading:
         per = float(risk_cfg.get("per_trade", 100))
         risk_money = equity * per / 100 if risk_cfg.get("mode") == "percent" else per
         risk_money *= self.sizing.weight(x.strategy.split("@")[0])   # equal-swing sizing (control/sizing.yaml), 1.0 while off
+        cap = risk_money * 1.5           # a share below never makes the minimum lot refused where a normal trade takes it
+        risk_money *= self.sizes.get(x.strategy.split("@")[0], 1.0)  # the portfolio line's size: (small-sample route)
         sl, tp = info.round_price(s.sl), (info.round_price(s.tp) if s.tp is not None else None)
-        sz = size(risk_money, entry, sl, info, to_acc, max_risk=risk_money * 1.5)
+        sz = size(risk_money, entry, sl, info, to_acc, max_risk=cap)
         if sz.code:
             return sz.code, {"risk": round(sz.risk, 2)}
         book = self._book(equity)
@@ -671,6 +676,18 @@ def close_figures(m: dict, deals) -> dict | None:
             "commission": round(sum(d.commission for d in deals), 2),
             "r": round(pnl / risk, 4) if risk == risk else None,
             "price_r": round(SIGN[m["side"]] * (exit_px - float(m["entry"])) / dist, 4) if dist == dist else None}
+
+
+def portfolio_sizes(port: dict) -> dict[str, float]:
+    """{family: size} of the portfolio lines with a `size:` in (0, 1] (owner, 2026-10-18: a strategy on the small-sample
+    route trades at a share of the normal risk until it has enough trades); anything else is ignored, so a typo can
+    never size a family up."""
+    out = {}
+    for fam, e in ((port or {}).get("families") or {}).items():
+        v = e.get("size") if isinstance(e, dict) else None
+        if isinstance(v, (int, float)) and not isinstance(v, bool) and 0 < v <= 1:
+            out[str(fam)] = float(v)
+    return out
 
 
 def _yaml(p) -> dict:

@@ -2,7 +2,8 @@
 
 A routine runs it first (no ssh, no Docker, no `.env`): it reads what the VPS publishes — results/VPS.md (vpsinfo.py:
 containers, disk, checkout, cron, the Trader, research), LAB.md, BRIEF.md, HEALTH.md, HARVESTER.md, ERRORS.md and the
-newest results/ops/ answers — and prints one line per check. Each fail carries its evidence and the ops kind to look
+newest results/ops/ answers — and prints one line per check. The last check is the 3-day rule
+(research/waiting.py): every strategy and formation that does not trade acted on within 3 days. Each fail carries its evidence and the ops kind to look
 closer with (`tradelab ops ask <kind> --wait`, CLAUDE.md → Managing the VPS). Exit 0 all pass, 2 a fail.
 
 By default it fetches `main` and reads `origin/main` (`git show`), so a branch or an old checkout still sees the
@@ -395,11 +396,28 @@ def ops_answers(src: Source, now: datetime, since: datetime) -> list[Check]:
                   "", "read results/ops/<id>.md; ask again with the same kind" if bad else "")]
 
 
+def waiting(src: Source, now: datetime) -> list[Check]:
+    """The 3-day rule: every strategy and formation that does not trade got an action within small_sample.check_days (research/waiting.py; owner,
+    2026-10-18: no strategy hangs without an action on our side)."""
+    from .research import waiting as W
+    try:
+        rs = W.rows(src, now.date())
+    except (ValueError, OSError) as e:
+        return [Check("The 3-day rule: strategies and formations move", False, f"research/waiting.py: {e}")]
+    due = [r for r in rs if r.due]
+    ev = "; ".join(f"{'' if r.kind == 'strategy' else 'formation '}{r.family} [{r.state}] {'last ' + str(r.last) if r.last else 'never'}" for r in due[:6])
+    return [Check("The 3-day rule: strategies and formations move", not due, (ev + (f" (+{len(due) - 6} more)" if len(due) > 6 else "")) if due
+                  else f"{len(rs)} strategies and formations not trading, every one acted on within 3 days or in the Lab's hands", "",
+                  "run `tradelab waiting`: each due family's next action; then `tradelab waiting done <family> \"<what>\"`"
+                  if due else "")]
+
+
 def run(src: Source, now: datetime | None = None, since: datetime | None = None) -> list[Check]:
     now = now or datetime.now(UTC)
     since = since or now - timedelta(hours=24)
     return [*publishing(src, now), *reports(src, now), *trader(src, now, since), *vps(src, now), *errors(src, now),
-            *harvester(src, now), *nightly_tests(src, now), *todo_shape(src), *ops_answers(src, now, since)]
+            *harvester(src, now), *nightly_tests(src, now), *todo_shape(src), *ops_answers(src, now, since),
+            *waiting(src, now)]
 
 
 def parse_since(text: str | None, now: datetime) -> datetime | None:

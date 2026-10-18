@@ -77,6 +77,13 @@ families:
   crypto_weekend_monday_continuation_f: {enabled: false}   # from formation crypto_weekend_monday_continuation 2026-10-16
   h_ichimoku_tk_cloud: {enabled: false}   # harvested explore-20261017-0203#1 2026-10-17
   cta_month_turn_strong_year_f: {enabled: false}   # from formation cta_month_turn_strong_year 2026-10-18
+  concretum_donchian_trend_wide: {enabled: false}   # wider markets for concretum_donchian_trend@v1 (41 trades on 10Y; owner session, 2026-10-18)
+  apex_180d_breakout_wide: {enabled: false}   # wider markets for apex_180d_breakout@v1 (31 trades on 10Y; owner session, 2026-10-18)
+  xrp_d1_bb_breakout_wide: {enabled: false}   # wider markets for xrp_d1_bb_breakout@v1 (60 trades on 10Y; owner session, 2026-10-18)
+  xrp_d1_adx_directional_wide: {enabled: false}   # wider markets for xrp_d1_adx_directional@v1 (59 trades on 10Y; owner session, 2026-10-18)
+  xagusd_h1_ema_cross_wide: {enabled: false}   # wider markets for xagusd_h1_ema_cross@v2 (28 trades on 10Y; owner session, 2026-10-18)
+  m15_exhaustion_reversal_wide: {enabled: false}   # wider markets for m15_exhaustion_reversal@v1 (17 trades on 10Y; owner session, 2026-10-18)
+  ftse_rebalance_auction_short_wide: {enabled: false}   # wider markets for ftse_rebalance_auction_short@v1 (40 trades on 10Y, 4 events a year; owner session, 2026-10-18)
 #  london_breakout: {enabled: true, pin: [v3], prune: [v2, v5], note: "v3 best E after costs"}
 #  rsi2_reversion:  {enabled: false, note: "E CI < 0 in all 4 variants"}
 

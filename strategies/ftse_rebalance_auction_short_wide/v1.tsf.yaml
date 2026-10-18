@@ -1,0 +1,89 @@
+# Wider markets for ftse_rebalance_auction_short@v1 (owner, 2026-10-18: no profitable strategy hangs on too few trades).
+tsf: '1.2'
+meta:
+  id: ftse_rebalance_auction_short_wide
+  version: 1
+  name: FTSE/STOXX index-rebalance closing-auction short (wide)
+  author: webharvester
+  created: '2026-10-18'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: UK100, GER40. Forced-flow short on FTSE 100 index rebalance days. On the third Friday of March,
+    June, September and December (the FTSE 100 and STOXX quarterly review effective date) passive index funds trade the change
+    in the closing auction, so the index falls into the print: sell in the last cash hour (about 15:30-16:00 London) and buy
+    back after the 16:30 London auction print. Protective ATR stop on every position, flat the same day. Source: KruegerAlgorithms,
+    https://kruegeralgorithms.com/en/research/index-rebalancing-closing-auction — +8.3 bps/event day 2015-2022 (63 days, t
+    2.3), +11.5 bps in the untouched 2023-06/2026 holdout (27 days, t 3.9, 81% positive days), +11.9 bps on real broker ticks
+    (t 4.2), placebo days 0.0 bps. The only pattern of ~897,000 tests to pass the global multiple-testing correction (q =
+    0.002).
+
+    '
+  tags:
+  - forced-flow
+  - calendar
+  - short
+  - close-auction
+  lineage:
+    parent: ftse_rebalance_auction_short@v1
+    origin: fork
+    changes:
+    - path: market.symbols
+      why: 'GER40 added: the STOXX quarterly review takes effect on the same third Friday and the Xetra closing auction follows the same window; 4 events a year cap UK100 alone at ~40 trades in 10Y (owner session, 2026-10-18)'
+  source: explore-20261016-0211#1
+market:
+  symbols:
+  - UK100
+  - GER40
+  timeframes:
+  - M5
+  context_timeframes:
+  - H1
+  - D1
+session:
+  timezone: Europe/London
+  days:
+  - fri
+  entry_windows:
+  - - '15:30'
+    - '16:00'
+  flatten:
+    before_weekend: true
+  max_hold: 2h
+params:
+  sl_atr: 2.0
+  nth: 3
+indicators:
+  atr:
+    fn: atr
+    length: 14
+filters:
+- name: rebalance_day
+  when: nth_weekday($nth, fri) and (month_of_year() == 3 or month_of_year() == 6 or month_of_year() == 9 or month_of_year()
+    == 12)
+open:
+  short:
+    trigger: time_in('15:30','16:00')
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  time_exit: 80m
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+      min: 1.0
+      max: 3.0
+      step: 0.5
+    nth:
+      role: filter
+      choices:
+      - 2
+      - 3
+      - 4
+  constraints: []
+risk:
+  size: default

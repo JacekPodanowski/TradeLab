@@ -187,6 +187,32 @@ rule: it is listed for the owner. Numbers: control/evidence.yaml → `archive` (
 small cost misjudgement (audit A-25). Archived files keep their tests in the ledger; `tradelab archive restore`
 brings one back.
 
+## 10. The small-sample route and the waiting list (owner, 2026-10-18)
+
+"Many strategies are profitable but have few trades; if they are profitable, we should trade them." A version with
+`small_sample.min_trades` (30) to `archive.min_trades` (100) trades on 10Y may trade on the demo when 3Y, 5Y and 10Y
+are each above 0 **and its win rate beats its own break-even win rate**: P(at least its wins | its trades, a coin
+weighted to the break-even rate) ≤ 1 − `conf` (0.90), one-sided binomial (research/waiting.py `judge`). The break-even
+win rate is average loss ÷ (average win + average loss) of the 10Y trades after costs (analyzer/stats.py
+`breakeven_wr`, the `be_wr` and `wins` columns of results/data/backtests.csv): a win rate means nothing without the
+payoff (70% wins with 1R targets and 3R stops loses). With 1:1 wins and losses it asks 20 wins of 30, 25 of 40, 31 of
+50, 36 of 60, 47 of 80. Then the same placebo and 3× stress jobs as any candidate (research/candidates.py), and it
+trades at `size` (0.25) of the normal risk (`size:` on its control/portfolio.yaml line; the Trader takes a share in
+(0, 1] only, and the minimum lot up to a normal trade's cap) until its 10Y has 100 trades. It is a "small-sample
+candidate", never "proven" (knowledge/README.md). Why this is still a test: we have tried hundreds of versions, so a
+dozen look this good on 20–60 trades by luck; the win test, the placebo and the stress cut most of them, and the
+quarter size caps what the rest can cost.
+
+**The 3-day rule** (`tradelab waiting`): strategies and formations move, they never hang. Each is trading, testing
+(in the Lab's hands) or archived; whatever else waits for us is listed with its state (strategies: backfill,
+widened, profitable, small_pass, small, few_losing, judged; formations: f_testing, f_widened, f_strategy,
+f_confirmed, f_more_data, f_rejected), its next action and its last action (the newer of a commit to
+strategies/<family>/ or the formation's file and its line in research/waiting.yaml). Outside the Lab's hands each
+needs an action within `check_days` (3), or `tradelab doctor` fails "The 3-day rule: strategies and formations move";
+the Executor works them one by one (EXECUTOR.md → nothing hangs). The first answer for a profitable family short of trades is **more trades**: a
+`<family>_wide` family, the same rule on more symbols or timeframes. Numbers: control/evidence.yaml → `small_sample`
+(the bounds are the owner's).
+
 ## Sources
 
 - Benjamini & Hochberg (1995), *Controlling the false discovery rate*, JRSS B.

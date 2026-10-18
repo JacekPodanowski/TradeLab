@@ -1,0 +1,136 @@
+# Wider markets for xagusd_h1_ema_cross@v2 (owner, 2026-10-18: no profitable strategy hangs on too few trades).
+tsf: '1.2'
+meta:
+  id: xagusd_h1_ema_cross_wide
+  version: 1
+  name: Silver H1 EMA20/100 cross with ATR-expansion gate and ATR trail (wide)
+  author: webharvester
+  created: '2026-10-18'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAGUSD, XAUUSD, XTIUSD, XNGUSD, BTCUSD, ETHUSD. Both sides. EMA20/EMA100 cross with close on the winning side, ATR(14) expansion
+    gate, stop 1.8 ATR, 2.2-ATR trail active only after ~0.5R profit, London-NY session. Source: https://pineify.app/mql5/silver-xagusd-expert-advisor
+
+    '
+  tags:
+  - trend
+  - silver
+  - cross
+  lineage:
+    parent: xagusd_h1_ema_cross@v2
+    origin: fork
+    changes:
+    - path: market.symbols
+      why: 'the same rule on the volatile commodities and crypto (its relative ATR floor of 0.7% keeps quiet symbols out): 28 trades on XAGUSD over 10Y are too few to judge (owner session, 2026-10-18)'
+  source: slow-fx-carry-trend-gold-swing-rules#2
+market:
+  symbols:
+  - XAGUSD
+  - XAUUSD
+  - XTIUSD
+  - XNGUSD
+  - BTCUSD
+  - ETHUSD
+  timeframes:
+  - H1
+  context_timeframes:
+  - H4
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 07:00
+    - '17:00'
+  flatten:
+    before_weekend: false
+  max_hold: 48h
+params:
+  fast: 20
+  slow: 100
+  atr_len: 14
+  sl_atr: 1.8
+  trail_atr: 2.2
+  activate_r: 0.5
+  min_atr_pct: 0.007
+indicators:
+  ema_fast:
+    fn: ema
+    length: $fast
+  ema_slow:
+    fn: ema
+    length: $slow
+  atr:
+    fn: atr
+    length: $atr_len
+  atr_ma:
+    fn: atr
+    length: 50
+filters:
+- name: atr_floor
+  when: atr > $min_atr_pct * close and atr > atr_ma
+open:
+  long:
+    trigger: cross_above(ema_fast, ema_slow) and close > ema_fast and close > ema_slow
+    order:
+      type: market
+  short:
+    trigger: cross_below(ema_fast, ema_slow) and close < ema_fast and close < ema_slow
+    order:
+      type: market
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  trailing:
+    type: atr
+    mult: $trail_atr
+    activate_r: $activate_r
+evolution:
+  tune:
+    fast:
+      role: entry
+      choices:
+      - 10
+      - 20
+      - 30
+    slow:
+      role: entry
+      choices:
+      - 50
+      - 100
+      - 150
+    atr_len:
+      role: filter
+      choices:
+      - 7
+      - 14
+      - 21
+    sl_atr:
+      role: stop
+      min: 1.2
+      max: 2.5
+      step: 0.3
+    trail_atr:
+      role: exit
+      min: 1.5
+      max: 3.0
+      step: 0.5
+    activate_r:
+      role: exit
+      min: 0.3
+      max: 1.0
+      step: 0.2
+    min_atr_pct:
+      role: filter
+      min: 0.004
+      max: 0.010
+      step: 0.002
+  constraints:
+  - slow > fast
+risk:
+  size: default

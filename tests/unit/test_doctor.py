@@ -131,7 +131,13 @@ def checks(files=None, times=None, lab_at=NOW - timedelta(minutes=10)) -> dict[s
 def test_all_pass_on_good_files():
     cs = checks()
     assert [n for n, c in cs.items() if not c.ok] == []
-    assert len(cs) == 21
+    assert len(cs) == 22
+
+
+def test_the_3_day_rule_fails_while_a_formation_waits_for_us():
+    files = {**good_files(), "formations/a.yaml": "id: a\nstatus: needs_more_data\n"}
+    c = checks(files, {"formations/a.yaml": NOW - timedelta(days=5)})["The 3-day rule: strategies and formations move"]
+    assert not c.ok and "formation a [f_more_data]" in c.evidence and "tradelab waiting" in c.hint
 
 
 def test_publishing_fails_after_an_hour():

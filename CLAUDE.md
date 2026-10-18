@@ -2,6 +2,8 @@
 
 TradeLab exists to **make profit**: it finds the trading strategies that make the most money after costs, proves them on our own data, and trades them (on a demo account until the owner decides on real money). The app is the tool for that, never the goal. **Phase 4 target (owner, 2026-10-09): 10 proven profitable strategies before the owner decides on live real money.** The owner (Jacek) sets direction and approves big steps. **Python does the work; agents decide and build.** This file is for every agent working in the repo: the rules, how the work is done, and where things are.
 
+**The 3-day rule (owner, 2026-10-18): strategies and formations move, they never hang.** Each one is trading, testing (in the Lab's hands) or archived; whatever waits for us gets an action at least every 3 days. The Executor works them one by one until nothing waits (EXECUTOR.md → nothing hangs) and hands the Inventor only a stall; `tradelab waiting` shows it, `tradelab doctor` fails while one is due.
+
 **Names:** the **Trader** is the small, deployable trading bot (24/7 on the VPS). The **Lab** is the VPS too (since 2026-10-11): history, analysis, research, backfill, 24/7. The owner's **PC** only helps: the **PC helper** lending its cores (the panel runs on the VPS since 2026-10-17: http://vps1:7777). Use these names everywhere; how to look after the VPS: [Managing the VPS](#managing-the-vps).
 
 ## Who works here
@@ -219,7 +221,7 @@ Signposts, so you open the right file first. Each module's docstring says the re
 | The Trader's loop, its API, the bundle | `node/runtime.py`, `node/api.py`, `node/bundle.py` (deployed by `scripts/trader_autodeploy.py`) | ARCHITECTURE.md, API.md |
 | Broker connection, tokens, symbols | `broker/ctrader/` (`adapter.py`, `client.py`, `auth.py`; tests use `fake_server.py`), `config/brokers/` | BROKER.md |
 | The spread logger (IC Markets against Pepperstone EU, measured) | `broker/spreads.py` (`tradelab spreads log`, results/brokers/) | BROKER.md → The spread logger |
-| The waiting list (every family not trading: its state, next action, the 3-day clock), the small-sample route | `research/waiting.py` (`tradelab waiting`, research/waiting.yaml; a doctor line), numbers in control/evidence.yaml → small_sample; the Trader's `size:` in `execution/trading.py` | EVIDENCE.md §10, EXECUTOR.md |
+| The 3-day rule's list (every strategy and formation not trading: its state, next action, last action), the small-sample route | `research/waiting.py` (`tradelab waiting`, research/waiting.yaml; a doctor line), numbers in control/evidence.yaml → small_sample; the Trader's `size:` in `execution/trading.py` | EVIDENCE.md §10, EXECUTOR.md |
 | Archiving, the knowledge check | `archive.py` (`tradelab archive …`, `archive.auto`), `knowledge.py` (`tradelab knowledge check`) | knowledge/README.md |
 | Candidates' placebo and stress, the better-version switch | `research/candidates.py`, `evolver/portfolio.py` | RESEARCH.md → Research jobs, task F above |
 | A formation becoming a strategy, its widened copy | `formations/to_strategy.py`, `formations/widen.py` | formations/README.md |
@@ -260,7 +262,7 @@ python -m pytest -q tests/unit/test_<area>.py   one test file
 python scripts/test_changed.py --full           all tests in parallel, only when needed (or: docker compose exec lab-sync pytest -q -n auto)
 tradelab validate [file]                        strategy files; must be clean
 tradelab knowledge check · archive suggest       the knowledge rules to move · what the archive rule would take
-tradelab waiting [--due] · waiting done <fam> "…"  every strategy not trading: state, next action, 3-day clock · record an action
+tradelab waiting [--due] · waiting done <id> "…"   the 3-day rule: every strategy and formation waiting for us · record an action
 python -m tradelab.research.draftcheck <file>   a draft strategy or formation, as the Lab will import it
 tradelab trader status · research status · research backfill --next family@vN   (on the PC: the VPS's, via the lab-api)
 tradelab doctor                                 the VPS's health from results/ on main, pass / fail (run it first)

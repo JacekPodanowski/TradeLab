@@ -52,6 +52,8 @@ Haiku slots about the Lab first (they report a problem, they don't check health)
   error group repeating now.
 - **The harvester** (`results/HARVESTER.md`): an agent running or idle by design, no topic failing again and again.
 - **Checks you asked for** (`results/ops/<id>.md`): read the answers.
+- **The 3-day rule: strategies and formations move:** not yours (owner, 2026-10-18): the Executor works the due ones
+  each run (EXECUTOR.md → nothing hangs); a fail needs nothing from you.
 
 **Read `results/TESTS.md` too** (the Lab's nightly full test run; a red test fails the doctor's "Nightly tests" line): a red test in a data file (`test_schema[...]`, `test_timeframes[...]`) or a one-line expectation is your own small fix, with the test; anything else is a task in a free Opus slot of TODO.md naming the commit that broke it (the table gives each red test's last commit and author).
 Also: **the inbox** (`ls research/inbox/free/`): count the `explore-*` files; at 10 or more write it in PLAN.md →

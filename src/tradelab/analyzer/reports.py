@@ -362,12 +362,13 @@ def backtests_csv(m: Model) -> str:
     buf = io.StringIO()
     w = csv.writer(buf, lineterminator="\n")
     w.writerow(["variant", "symbol", "tf", "period", "start", "end", "n", "e", "sd", "ci_lo", "ci_hi", "pf", "dd", "skipped",
-                "verdict", "data_warning", "score", "sd_day", "tracks"])
+                "verdict", "data_warning", "score", "sd_day", "tracks", "wins", "be_wr"])
     rows = list(m.backtests) + list(getattr(m, "backtest_versions", None) or [])
     for b in sorted(rows, key=lambda b: (b["variant"], b["symbol"] == "ALL", b["symbol"], b["tf"], b["period"])):
         w.writerow([b["variant"], b["symbol"], b["tf"], b["period"], (b.get("start") or "")[:10], (b.get("end") or "")[:10],
                     b["n"], _num(b["e"]), _num(b["sd"]), _num(b["ci_lo"]), _num(b["ci_hi"]), _num(b["pf"], 2),
                     _num(b["max_dd_r"], 2), json.dumps(b["skipped"]) if isinstance(b.get("skipped"), dict) else (b.get("skipped") or ""),
                     ev(b) if b["n"] else "", b.get("data_warning") or "", _num(b.get("score"), 4), _num(b.get("sd_day"), 5),
-                    b.get("tracks") or ""])
+                    b.get("tracks") or "", b.get("wins") if b.get("win_rate") is not None else "",
+                    _num(b.get("be_wr"), 2)])
     return buf.getvalue()
