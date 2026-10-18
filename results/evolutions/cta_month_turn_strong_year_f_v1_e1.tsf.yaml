@@ -1,0 +1,88 @@
+# Evolution e1 of cta_month_turn_strong_year_f@v1 (C-0308): for reading only, never loaded, backfilled or traded.
+# The chain's version, if any, is in strategies/cta_month_turn_strong_year_f/; results/EVOLUTIONS.md.
+tsf: '1.1'
+meta:
+  id: cta_month_turn_strong_year_f
+  version: 1e1
+  name: 'The month turn in a strong year: the monthly trend books rebalance with it (as a strategy)'
+  author: lab
+  created: 2026-10-18
+  scope: {type: general}
+  description: '[GENERAL] Works on: NAS100, US500, GER40, UK100, JP225, XAUUSD, XAGUSD, XTIUSD, EURUSD, GBPUSD,
+    USDJPY, AUDUSD, USDCAD, USDCHF, NZDUSD.
+
+    From formation cta_month_turn_strong_year, the Lab''s recipe for a formation whose interval is above 0 but not
+    yet confirmed (formations/to_strategy.py).'
+  tags: [formation, continuation]
+  lineage:
+    parent: cta_month_turn_strong_year_f@v1
+    origin: evolver
+    created: 2026-10-18T09:36Z
+    changes:
+    - path: evolution.optional_filters.inv_vol_short_max
+      from: 'off'
+      to: 'on'
+      invented: {feature: vol, op: <=, cut: 0.994, side: short}
+    - path: evolution.optional_filters.inv_weekday_short_max
+      from: 'off'
+      to: 'on'
+      invented: {feature: weekday, op: <=, cut: 1.0, side: short}
+    evidence:
+      chain: C-0308
+      evolution: 1
+      why: 'the climb (T-69): each step better than the one before on train (decide.climb_better: by the swing score
+        since T-120), the pick at least the base''s score with a total above 0 on check (decide.climb_check)'
+      steps: ['+inv_vol_short_max [invented: vol <= 0.994 (short)]; +inv_weekday_short_max [invented: weekday <=
+          1 (short)]']
+      window:
+        train: ['2016-04-01', '2023-04-01']
+        check: ['2023-04-01', '2026-04-01']
+      train:
+        base: {n: 385, total_r: 30.62, r_per_trade: 0.08, score: 1.743}
+        new: {n: 290, total_r: 38.65, r_per_trade: 0.133, score: 2.902}
+      check: {base: null, new: null}
+      invented: ['+inv_vol_short_max [invented: vol <= 0.994 (short)]', '+inv_weekday_short_max [invented: weekday
+          <= 1 (short)]']
+  source: formation cta_month_turn_strong_year
+market:
+  symbols: [NAS100, US500, GER40, UK100, JP225, XAUUSD, XAGUSD, XTIUSD, EURUSD, GBPUSD, USDJPY, AUDUSD, USDCAD,
+    USDCHF, NZDUSD]
+  timeframes: [H1]
+  context_timeframes: [D1]
+session:
+  timezone: America/New_York
+  entry_windows:
+  - ['16:00', '16:00']
+  max_hold: 3d
+params: {sl_atr: 1.0, tp_atr: 0.5}
+indicators:
+  atr: {fn: atr, length: 14, tf: D1}
+  m12: {fn: roc, length: 252, tf: D1}
+  atr63: {fn: atr, length: 63, tf: D1}
+  inv_atr14: {fn: atr, length: 14}
+  inv_atr100: {fn: atr, length: 100}
+open:
+  long:
+    trigger: trading_days_to_month_end() == 0 and time_is("16:00") and m12 * close > 0.5 * 1587 * atr63
+    order: {type: market}
+  short:
+    trigger: trading_days_to_month_end() == 0 and time_is("16:00") and m12 * close < -0.5 * 1587 * atr63
+    order: {type: market}
+  one_position: true
+close:
+  stop_loss: {atr: $sl_atr}
+  take_profit: {atr: $tp_atr}
+  time_exit: 3d
+risk: {size: default}
+evolution:
+  tune:
+    sl_atr: {min: 0.5, max: 1.5, step: 0.25}
+    tp_atr: {min: 0.25, max: 0.75, step: 0.1}
+  objective: expectancy_r
+  optional_filters:
+  - {name: inv_vol_short_max, when: (inv_atr14 / inv_atr100) <= 0.994, side: short}
+  - {name: inv_weekday_short_max, when: day_of_week() <= 1, side: short}
+filters:
+  short:
+  - {name: inv_vol_short_max, when: (inv_atr14 / inv_atr100) <= 0.994}
+  - {name: inv_weekday_short_max, when: day_of_week() <= 1}

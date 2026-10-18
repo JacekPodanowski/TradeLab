@@ -1,6 +1,6 @@
 # HARVESTER: the free research agents
 
-The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Manager to review.
+The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
 **Agent:** free limit hit: waiting until 2026-10-18T09:55:54Z
 
@@ -22,7 +22,7 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 
 ## Imports
 
-The agents' drafts the Lab took into the library (research/intake.py, research/intake.jsonl): testing = in the backfill or the Formationer; the Manager reviews one only once it survives.
+The agents' drafts the Lab took into the library (research/intake.py, research/intake.jsonl): testing = in the backfill or the Formationer; the Executor reviews one only once it survives.
 
 | date | file | from | state |
 |---|---|---|---|

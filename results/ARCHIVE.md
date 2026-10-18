@@ -1,4 +1,4 @@
-# Archive: what the Lab moved, what it left for the Manager
+# Archive: what the Lab moved, what it left for the Executor
 
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
