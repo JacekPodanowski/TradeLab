@@ -3,7 +3,7 @@
 {% set gain_usd = none if none_yet or ov.start_equity is none else ov.equity - ov.start_equity %}
 {% set pct5 = none if ov.r_5d is none or not ov.start_equity or ov.risk_per_trade is none else ov.r_5d * ov.risk_per_trade / ov.start_equity * 100 %}
 <div class="card tile hero"><div class="label">Account equity</div><div class="value">{{ ov.equity | usd }}</div>
-  <div class="delta">{% if none_yet %}No data{% else %}{{ ov.cum_r | tri }} {{ gain_usd | signed_usd }} since start · {{ ov.cum_r | r(1) }}{% endif %}</div></div>
+  <div class="delta">{% if none_yet %}No data{% else %}{% if gain_usd is not none %}{{ gain_usd | tri }} {% endif %}{{ gain_usd | signed_usd }} since start · {{ ov.cum_r | r(1) }}{% endif %}</div></div>
 <div class="card tile"><div class="label">Today</div><div class="value">{{ ov.today_r | r(1) }}</div>
   <div class="delta">{% if ov.today_r is none %}No data{% else %}{{ ov.today_r | tri }} {{ ov.today_trades }} trades closed{% endif %}</div></div>
 <div class="card tile"><div class="label">Last 5 days</div><div class="value">{{ ov.r_5d | r(1) }}</div>
