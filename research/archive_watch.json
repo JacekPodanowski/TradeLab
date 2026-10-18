@@ -24,5 +24,7 @@
  "xagusd_h1_ema_cross": "2026-10-17",
  "xauusd_cme_reopen_drift": "2026-10-16",
  "xauusd_h1_trend_follow_or": "2026-10-15",
- "xauusd_vwap_ema_regime": "2026-10-13"
+ "xauusd_vwap_ema_regime": "2026-10-13",
+ "xrp_d1_adx_directional": "2026-10-18",
+ "xrp_d1_bb_breakout": "2026-10-18"
 }

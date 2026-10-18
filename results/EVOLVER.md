@@ -1,9 +1,9 @@
-# EVOLVER · 2026-10-17
+# EVOLVER · 2026-10-18
 
 Written by the research worker after each evolver step (T-43), from data/evolver/ (docs/EVOLUTION.md). The chains themselves, round by round: results/EVOLUTIONS.md.
 
 - **waits:** no
-- **climbing:** nothing
+- **climbing:** C-0304 nas100_macd_session@v3, stage variants, e0, round 1, since 2026-10-18T00:27, 14 backtests (1 from backfill cells), 40 queued
 
 ## Last search per family
 
@@ -123,7 +123,6 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 
 ## Last 30 events
 
-- 2026-10-15T11:01 SEARCH tsmom_sign_12m_monthly variant=tsmom_sign_12m_monthly@v1 search=C-0289: climb (3Y +11.7R on 206, 5Y +9.6R on 321): train 2016-04-01..2023-04-01, check ..2026-04-01, 8 tracks
 - 2026-10-15T11:07 REFUSED tsmom_sign_12m_monthly variant=tsmom_sign_12m_monthly@v1 search=C-0289: no evolution: no step better on train, at full and half steps
 - 2026-10-15T14:07 SEARCH pension_rebalance_month_end variant=pension_rebalance_month_end@v1 search=C-0290: climb (10Y +0.3R on 425): train 2016-04-01..2023-04-01, check ..2026-04-01, 5 tracks
 - 2026-10-15T14:11 REFUSED pension_rebalance_month_end variant=pension_rebalance_month_end@v1 search=C-0290: too few trades to check (each evolution under 100 on check)
@@ -153,3 +152,4 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 - 2026-10-17T16:13 REFUSED h_ichimoku_tk_cloud variant=h_ichimoku_tk_cloud@v1 search=C-0302: the climb finds as much on shuffled prices: gain +1.430R a trade; 2 of 77 shuffled paths at least as good (best +5.318), p ≥ 0.030 > 0.02
 - 2026-10-17T16:13 SEARCH nas100_macd_session variant=nas100_macd_session@v2 search=C-0303: climb (10Y +20.6R on 648): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
 - 2026-10-17T16:21 REFUSED nas100_macd_session variant=nas100_macd_session@v2 search=C-0303: too few trades to check (each evolution under 100 on check)
+- 2026-10-18T00:27 SEARCH nas100_macd_session variant=nas100_macd_session@v3 search=C-0304: climb (10Y +31.3R on 337): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
