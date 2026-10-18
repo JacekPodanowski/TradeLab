@@ -2,7 +2,43 @@
 
 The evolver's climb (T-69, docs/EVOLUTION.md §4): from a family's best version, every round tries each tune param one step down and up and each optional filter on or off on **train** (and, T-144, up to 3 invented filters: cuts of the trades' own features, judged at 1.5 standard errors), keeps the steps better than the current best (total and R a trade higher, 80-125% of its trades, the gain >= 1 standard error, >= 60% of the years), combines them, and the round's best is evolution e<k>. **Check** (the last 36 months before the holdout) is read once, after the chain: the pick is the latest evolution at least the base's total and R a trade there, on >= 100 trades. Hints = how far the round's starting trades went (MFE, from the backtest's own record): the why of a change, never its judge.
 
-**Now:** C-0310 apex_180d_breakout_wide@v1 (10Y +91.3R on 348), stage variants, e1 after 2 round(s); each round's numbers below once it ends.
+## xrp_d1_adx_directional_wide: C-0312 from xrp_d1_adx_directional_wide@v1 · 2026-10-18 · **too_few**
+
+too few trades to check (each evolution under 100 on check). Qualified by 10Y +38.9R on 220; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 292 backtests (8 from backfill cells), 0.04 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | - | +19.8R (+0.159R/tr, 125, score 1.48) | - | 17 (invented: weekday <= 4, vol >= 0.854, trend >= 1.459; 9 cuts made) | 0 | losers at +1R first 4%, winners' MFE 1.19R, TP 0%, stops back +1R 17% | no |
+| 2 (½ step) | e1 | sl_atr 4.0→3.75 | +19.8R (+0.159R/tr, 125, score 1.48) | +21.4R (+0.171R/tr, 125, score 1.51) | 4 | 1 | losers at +1R first 4%, winners' MFE 1.19R, TP 0%, stops back +1R 17% | yes |
+| 3 | e2 | - | +21.4R (+0.171R/tr, 125, score 1.51) | - | 17 (invented: weekday <= 4, vol >= 0.854, trend >= 1.459; 9 cuts made) | 0 | losers at +1R first 4%, winners' MFE 1.27R, TP 0%, stops back +1R 17% | no |
+| 4 (½ step) | e2 | - | +21.4R (+0.171R/tr, 125, score 1.51) | - | 4 | 0 | losers at +1R first 4%, winners' MFE 1.27R, TP 0%, stops back +1R 17% | no |
+
+Check (base: +19.1R (+0.199R/tr, 96, score 0.90)):
+
+- e1 (sl_atr 4.0→3.75): train +21.4R (+0.171R/tr, 125, score 1.51), check +20.3R (+0.211R/tr, 96): 96 trades < 100
+
+## xrp_d1_bb_breakout_wide: C-0311 from xrp_d1_bb_breakout_wide@v1 · 2026-10-18 · **nothing**
+
+no evolution: no step better on train, at full and half steps. Qualified by 10Y +57.7R on 235; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 136 backtests (4 from backfill cells), 0.02 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | - | +25.8R (+0.208R/tr, 124, score 1.46) | - | 18 (invented: hour <= 0, body >= -0.269; 4 cuts made) | 0 | losers at +1R first 5%, winners' MFE 1.75R, TP 0%, stops back +1R 0% | no |
+| 2 (½ step) | e1 | - | +25.8R (+0.208R/tr, 124, score 1.46) | - | 2 | 0 | losers at +1R first 5%, winners' MFE 1.75R, TP 0%, stops back +1R 0% | no |
+
+## apex_180d_breakout_wide: C-0310 from apex_180d_breakout_wide@v1 · 2026-10-18 · **nothing**
+
+no evolution holds on check: at least the base's score there, on a total above 0. Qualified by 10Y +91.3R on 348; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 556 backtests (24 from backfill cells), 0.91 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | +inv_vol_min [invented: vol >= 0.932] | -34.5R (-0.174R/tr, 198, score -0.72) | +11.6R (+0.081R/tr, 143, score 0.25) | 16 (invented: weekday <= 2, vol >= 0.932, range100 <= 0.986; 35 cuts made) | 1 | losers at +1R first 47%, winners' MFE 9.47R, TP 0%, stops back +1R 49% | yes |
+| 2 | e2 | - | +11.6R (+0.081R/tr, 143, score 0.25) | - | 17 (invented: range100 <= 0.991, range20 <= 0.981, trend_h4 >= 2.879; 15 cuts made) | 0 | losers at +1R first 41%, winners' MFE 10.31R, TP 0%, stops back +1R 43% | no |
+| 3 (½ step) | e2 | - | +11.6R (+0.081R/tr, 143, score 0.25) | - | 4 | 0 | losers at +1R first 41%, winners' MFE 10.31R, TP 0%, stops back +1R 43% | no |
+
+Check (base: +125.8R (+0.839R/tr, 150, score 2.13)):
+
+- e1 (+inv_vol_min [invented: vol >= 0.932]): train +11.6R (+0.081R/tr, 143, score 0.25), check +115.8R (+0.912R/tr, 127, score 2.06): check score +2.13→+2.06, total +125.8→+115.8R: below the base
 
 ## concretum_donchian_trend_wide: C-0309 from concretum_donchian_trend_wide@v1 · 2026-10-18 · **nothing**
 

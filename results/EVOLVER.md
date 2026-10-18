@@ -3,12 +3,13 @@
 Written by the research worker after each evolver step (T-43), from data/evolver/ (docs/EVOLUTION.md). The chains themselves, round by round: results/EVOLUTIONS.md.
 
 - **waits:** no
-- **climbing:** C-0310 apex_180d_breakout_wide@v1, stage variants, e1, round 2, since 2026-10-18T10:44, 326 backtests (12 from backfill cells), 158 queued
+- **climbing:** nothing
 
 ## Last search per family
 
 | family | key | at | outcome | hours | backtests | from cells | why |
 |---|---|---|---|---|---|---|---|
+| apex_180d_breakout_wide | apex_180d_breakout_wide@v1 · costs_v3 · climb4 | 2026-10-18T11:38 | nothing | 0.91 | 556 | 24 | no evolution holds on check: at least the base's score there, on a total above 0 |
 | bb_rsi_mean_reversion_h4 | bb_rsi_mean_reversion_h4@v2 · costs_v3 · climb4 | 2026-10-15T04:37 | noise | 0.51 | 1095 | 1 | the climb finds as much on shuffled prices: gain +2.141R a trade; 2 of 4 shuffled paths at least as good (best +3.925), p ≥ 0.030 > 0.02 |
 | chandelier_exit_trend | chandelier_exit_trend@v1 · costs_v3 · climb4 | 2026-10-15T04:06 | too_few | 0.05 | 148 | 2 | too few trades to check (each evolution under 100 on check) |
 | concretum_donchian_trend_wide | concretum_donchian_trend_wide@v1 · costs_v3 · climb4 | 2026-10-18T10:44 | nothing | 0.08 | 218 | 7 | no evolution: no step better on train, at full and half steps |
@@ -121,15 +122,12 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 | xauusd_d1_regime_pullback | xauusd_d1_regime_pullback@v1 · costs_v3 · climb4 | 2026-10-15T04:48 | nothing | 0.01 | 60 | 0 | no evolution: no step better on train, at full and half steps |
 | xauusd_h4_breakout_ema | xauusd_h4_breakout_ema@v3 · costs_v3 · climb4 | 2026-10-18T00:41 | refused | 0.00 | 1 | 1 | the base on train: 72 trades < 100 |
 | xauusd_h4_donchian | xauusd_h4_donchian@v7 · costs_v3 · climb4 | 2026-10-18T00:41 | refused | 0.00 | 1 | 1 | the base on train: 65 trades < 100 |
+| xrp_d1_adx_directional_wide | xrp_d1_adx_directional_wide@v1 · costs_v3 · climb4 | 2026-10-18T11:42 | too_few | 0.04 | 292 | 8 | too few trades to check (each evolution under 100 on check) |
+| xrp_d1_bb_breakout_wide | xrp_d1_bb_breakout_wide@v1 · costs_v3 · climb4 | 2026-10-18T11:40 | nothing | 0.02 | 136 | 4 | no evolution: no step better on train, at full and half steps |
 | zz_pending_check | zz_pending_check@v1 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T13:01 | refused | 0.00 | 0 | 0 | evidence (backfill IS): parent n=1, E +0.08 ±-R; needs ≥100 trades |
 
 ## Last 30 events
 
-- 2026-10-16T02:45 REFUSED usd_month_end_hedge_flow variant=usd_month_end_hedge_flow@v1 search=C-0295: too few trades to check (each evolution under 100 on check)
-- 2026-10-16T02:45 SEARCH williams_r_trend_pullback variant=williams_r_trend_pullback@v1 search=C-0296: climb (10Y +11.8R on 962): train 2016-04-01..2023-04-01, check ..2026-04-01, 3 tracks
-- 2026-10-16T02:50 REFUSED williams_r_trend_pullback variant=williams_r_trend_pullback@v1 search=C-0296: too few trades to check (each evolution under 100 on check)
-- 2026-10-16T03:35 SEARCH index_tiny_gap_fade variant=index_tiny_gap_fade@v1 search=C-0297: climb (3Y +59.6R on 189, 5Y +96.0R on 336): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
-- 2026-10-16T03:37 REFUSED index_tiny_gap_fade variant=index_tiny_gap_fade@v1 search=C-0297: no evolution: no step better on train, at full and half steps
 - 2026-10-16T07:20 SEARCH fx_carry_calm variant=fx_carry_calm@v1 search=C-0298: climb (10Y +2.0R on 225): train 2016-04-01..2023-04-01, check ..2026-04-01, 4 tracks
 - 2026-10-16T07:30 REFUSED fx_carry_calm variant=fx_carry_calm@v1 search=C-0298: too few trades to check (each evolution under 100 on check)
 - 2026-10-16T11:44 SEARCH crypto_weekend_monday_continuation_f variant=crypto_weekend_monday_continuation_f@v1 search=C-0299: climb (3Y +12.3R on 175, 5Y +21.7R on 314): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
@@ -155,3 +153,8 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 - 2026-10-18T10:39 SEARCH concretum_donchian_trend_wide variant=concretum_donchian_trend_wide@v1 search=C-0309: climb (10Y +95.1R on 316): train 2016-04-01..2023-04-01, check ..2026-04-01, 12 tracks
 - 2026-10-18T10:44 REFUSED concretum_donchian_trend_wide variant=concretum_donchian_trend_wide@v1 search=C-0309: no evolution: no step better on train, at full and half steps
 - 2026-10-18T10:44 SEARCH apex_180d_breakout_wide variant=apex_180d_breakout_wide@v1 search=C-0310: climb (10Y +91.3R on 348): train 2016-04-01..2023-04-01, check ..2026-04-01, 12 tracks
+- 2026-10-18T11:38 REFUSED apex_180d_breakout_wide variant=apex_180d_breakout_wide@v1 search=C-0310: no evolution holds on check: at least the base's score there, on a total above 0
+- 2026-10-18T11:38 SEARCH xrp_d1_bb_breakout_wide variant=xrp_d1_bb_breakout_wide@v1 search=C-0311: climb (10Y +57.7R on 235): train 2016-04-01..2023-04-01, check ..2026-04-01, 5 tracks
+- 2026-10-18T11:40 REFUSED xrp_d1_bb_breakout_wide variant=xrp_d1_bb_breakout_wide@v1 search=C-0311: no evolution: no step better on train, at full and half steps
+- 2026-10-18T11:40 SEARCH xrp_d1_adx_directional_wide variant=xrp_d1_adx_directional_wide@v1 search=C-0312: climb (10Y +38.9R on 220): train 2016-04-01..2023-04-01, check ..2026-04-01, 5 tracks
+- 2026-10-18T11:42 REFUSED xrp_d1_adx_directional_wide variant=xrp_d1_adx_directional_wide@v1 search=C-0312: too few trades to check (each evolution under 100 on check)
