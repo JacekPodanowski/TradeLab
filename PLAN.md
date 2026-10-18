@@ -52,8 +52,9 @@ and keeps the `Sent:` count. At most 45 lines.
 
 ## For the Inventor
 
-Handoffs from the Executor, only its three kinds (EXECUTOR.md: a tool that is wrong, a question about a working
-strategy, code to build), at most 3 lines each; the Inventor removes what it took.
+Handoffs from the Executor (EXECUTOR.md: an answer the day plan didn't foresee, a tool that is wrong, a question about a
+working strategy, code to build) and the Researcher's rules worth testing (`(Researcher)` lines, RESEARCHER.md 3), at most
+3 lines each; the Inventor makes each a bet or declines it, and removes what it took.
 
 ## For the Executor
 

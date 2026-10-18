@@ -82,8 +82,8 @@ researcher:                        # writes the compendium, "The Nature of Money
   decides_research: false          # no keep / archive, strategies, portfolio, rule moves: the Executor's
   may_do_without_asking:           # demo account only
     - compendium                     # knowledge/compendium.md: the market now, the laws, what works and what doesn't
-    - law_tests                      # a law as a rule in under_test.md; its formation, research job or new strategy family
-                                     # (enabled: false; at most 3 a run)
+    - law_rules                      # a law as a rule in under_test.md ("test being built"); the interesting ones to
+                                     # PLAN.md -> For the Inventor (at most 3 a run); it builds no tests (owner, 2026-10-18)
     - ideas                          # IDEAS.md PROPOSED (big), PLAN.md -> For the Developer (small, medium)
 
 developer:                         # the Inventor's builder for the toughest work: one marked task a run, finished and tested (DEVELOPER.md; owner, 2026-10-09)

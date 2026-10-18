@@ -127,8 +127,9 @@ sources`). Don't touch a TODO.md slot marked `· WORKING`. The Lab's health is t
 
 1. **results/SINCE.md → Inventor**: what the Lab produced since your last commit and the decisions left for you.
 2. **PLAN.md → Day plan**: the Executor's log under each bet (what it built, what came back, which rule it applied),
-   its `Sent:` count, and **PLAN.md → For the Inventor** (what the Executor or the Keeper handed back: answers the
-   rules didn't foresee, tools that look wrong, questions about working strategies).
+   its `Sent:` count, and **PLAN.md → For the Inventor** (what the Executor handed back: answers the rules didn't
+   foresee, tools that look wrong, questions about working strategies; and **the Researcher's rules**, `(Researcher)`
+   lines: laws from the compendium it thinks could pay).
 3. Open a report (results/BACKFILL.md rows, results/jobs/<id>.md, results/formations/) only for a number a decision needs.
 
 ### 2 · Decide
@@ -142,6 +143,9 @@ For every bet of yesterday's plan and every handback:
   version in tonight's plan, or `# iterating: <why>` on its line in control/portfolio.yaml;
 - **a test that looks wrong** (zero events, event study and backtest far apart, a placebo that can't fail) → the fix
   to For the Developer (top) or a Sonnet task with exact steps; the bet waits for it;
+- **a Researcher's rule** (For the Inventor, `(Researcher)`): worth testing → a bet in tonight's plan (its test
+  named so the Executor writes it into the rule's `**Tested by:**` line); not worth it → one line in Done with why.
+  Remove the handoff either way;
 - **a version the Executor archived** for being worse than its parent in every aspect (EXECUTOR.md 2c): read its
   failed.md line before planning that family again.
 Then think: what do our numbers say that nobody has used? knowledge/worked.md (build on it), knowledge/failed.md (the

@@ -76,23 +76,24 @@ or not testable yet**. A law our tests contradict is rewritten or removed, never
 Improve the report every run: a clearer explanation, a law merged or split, a new law the day's evidence suggests;
 don't rewrite what is still right.
 
-## 3 · Make every law testable
+## 3 · Make every law testable: hand the good ones to the Inventor (owner, 2026-10-18)
 
-A law that can't be tested is an opinion. For each law without a test:
+A law that can't be tested is an opinion. **You don't build tests yourself** (owner, 2026-10-18): the Inventor decides
+what the Lab tests, inside its day budget, so every test is counted once. For each law:
 1. **Write it as a rule** in [knowledge/under_test.md](knowledge/under_test.md), under its topic's heading
-   (`### K-law-nnn · title`, the format in knowledge/README.md) with its `**Tested by:**` line, and cite `K-law-nnn` in the compendium. The Lab writes
-   each test's answer into the rule by itself; the Executor moves it to worked.md or failed.md (you never move rules).
-2. **Build its test from what exists:** a formation `formations/<id>.yaml` (`status: untested`; an event and its
-   expected move: formations/README.md) or a research job `control/jobs/<id>.yaml` (backtest, sweep, filter,
-   placebo: docs/RESEARCH.md → Research jobs). Check it (`python -m tradelab.research.draftcheck <file>`, or
-   `tradelab validate` for a strategy file) before you push. At most **3 new tests a run** (formations, jobs and strategies together): the laws that matter
-   most for profit first.
-   **Or a strategy that trades the law:** `strategies/<family>/v1.tsf.yaml` (`tradelab validate` clean, its law's
-   id and mechanism in `lineage.evidence`, `{enabled: false}` in control/portfolio.yaml): the Lab backfills it on
-   1Y-10Y, and its profit or loss is the law's strongest evidence. Name it in the rule's `**Tested by:**` line.
-3. **A law our tools can't test yet** (e.g. one about the crowd's mood: the engine can't read sentiment yet) →
-   one line in **PLAN.md → For the Developer**: the law, the tool it needs, what the test would show. Status in
-   the compendium: "not testable yet (needs …)".
+   (`### K-law-nnn · title`, the format in knowledge/README.md), with `**Tested by:** test being built (PLAN.md → For
+   the Inventor)`, and cite `K-law-nnn` in the compendium. Once the Inventor plans a test, the Executor names it there;
+   the Lab writes its answer into the rule by itself, and the Executor moves it to worked.md or failed.md (you never
+   move rules).
+2. **An interesting rule → PLAN.md → For the Inventor**, one line each, at most 3 lines (CLAUDE.md: a handoff is at
+   most 3 lines): `(Researcher <date>) K-law-nnn: <the rule in one sentence> · why it should pay (the mechanism, the
+   evidence) · the cheapest test you see (a formation, a job on an existing family, or a strategy)`. **Interesting**
+   means it could make money after costs on our symbols and reach 100 trades or events: a law about how prices move,
+   not only a description. At most 3 a run, the ones that matter most for profit first. The Inventor makes it a bet in
+   its day plan or declines it with one line in Done; a law it declined comes back only with new evidence.
+3. **A law our tools can't test yet** (e.g. one about the crowd's mood the engine can't read) → one line in
+   **PLAN.md → For the Developer**: the law, the tool it needs, what the test would show. Status in the compendium:
+   "not testable yet (needs …)".
 4. **An idea for the app** your research shows we need (a new data source, a new kind of test, a way to trade a
    law): small or medium → PLAN.md → For the Developer; big (CLAUDE.md task G) → **IDEAS.md** under Open as
    `PROPOSED`, the next free I-number, one short plain-Polish paragraph (the format at IDEAS.md's top).
@@ -112,7 +113,7 @@ questions; the Developer builds its code, the Executor applies its verdicts.** E
 2. **Move it one step.** The next part that is not built → one line in PLAN.md → For the Developer, with the exact question
    and what counts as done (the Developer builds it in its next run; you write no code). A part that is built → read its
    answer and decide the next question: which clusters are one bet, which candidate adds to the book, which cap is too loose.
-   Put those as research jobs or formations (the 3-new-tests limit of task 3 counts them).
+   A question that needs a test (a job, a formation) → PLAN.md → For the Inventor like a law (task 3, step 2).
 3. **Put the Book's finding into the compendium** as a law of how strategies combine (diversification, one bet in a bad year,
    thin edges adding up), with its status and test, like any other law. Its proof is the book's swing score and worst drawdown
    in results/BOOK.md, never your own arithmetic on trades.
@@ -127,13 +128,14 @@ questions; the Developer builds its code, the Executor applies its verdicts.** E
 0. **RAPORT.md** (owner, 2026-10-15): before the commit, add one entry to your own section of [RAPORT.md](RAPORT.md),
    newest first: `- <date and UTC time> · <3–5 sentences: the regime in a few words, the laws added, changed or tested and their verdicts, what's left>`.
 1. Write the compendium and the saved state in knowledge/history/ (date and your name and model in its byline: Rules of work 12), plus any rules, tests and
-   PLAN.md lines from task 3. Add your line to PLAN.md → Last runs: `<date time> · Researcher (<model>) · <the
+   PLAN.md lines from task 3 (For the Inventor, For the Developer). Add your line to PLAN.md → Last runs: `<date time> · Researcher (<model>) · <the
    regime in a few words; laws added, changed, tested>`.
 2. `tradelab knowledge check` must list your new rules without MISSING; tests only if you changed code (you
    normally don't).
 3. Commit only your own files by name (`researcher: <date> edition, <what changed>`), pull, push to `main`.
 
-**You may write:** knowledge/compendium.md; knowledge/history/ (the past states); new rules in knowledge/under_test.md; new formations/ and control/jobs/
-files and new strategy families (with their `{enabled: false}` line in control/portfolio.yaml) that test a law;
-your lines in PLAN.md (Last runs, For the Developer, For the Executor, direction 11's state line); proposals in IDEAS.md. **Nothing else:** no changes to
-existing strategies or what trades, no moving or deleting rules, no TODO.md tasks, no research topics, no code.
+**You may write:** knowledge/compendium.md; knowledge/history/ (the past states); new rules in knowledge/under_test.md;
+your lines in PLAN.md (Last runs, For the Inventor, For the Developer, For the Executor, direction 11's state line);
+proposals in IDEAS.md. **Nothing else:** no formations, research jobs or strategy files (the Inventor plans them, the
+Executor builds them), no changes to what trades, no moving or deleting rules, no TODO.md tasks, no research topics,
+no code.
