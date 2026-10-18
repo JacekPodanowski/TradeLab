@@ -3,9 +3,10 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- nothing
+- strategy **xagusd_h1_ema_cross_wide**: 3Y -0.26R/tr ±0.14 on 152: loses now, the interval is below 0
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
+- strategy: 2026-10-18 · **xagusd_h1_ema_cross_wide** · 3Y -0.26R/tr ±0.14 on 152: loses now, the interval is below 0
 - strategy: 2026-10-18 · **rsi_trend_pullback** · 3Y +0.042R/tr on 1517 works now, but 10Y -159.2R (-0.03R/tr) on 4713: a new regime, or luck?; 7 days with the Inventor, no new version
 - strategy: 2026-10-18 · **gold_pullback_window** · 3Y +0.070R/tr on 1379 works now, but 10Y -596.4R (-0.13R/tr) on 4725: a new regime, or luck?; 7 days with the Inventor, no new version
 - strategy: 2026-10-17 · **xtiusd_tue_thu_range_dip** · 10Y -0.00R/tr ±0.12 on 58 (under 100, 15 months of XTIUSD bars missing): no edge; the abnormal-drop reversal family is closed for oil too (daily_abnormal_return_reversal -0.12R)
@@ -571,6 +572,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy **apex_180d_breakout**: v1: 31 trades over 10Y (under 100): untestable, the rules are too narrow
 - strategy **concretum_donchian_trend**: v1: 41 trades over 10Y (under 100): untestable, the rules are too narrow
 - strategy **ftse_rebalance_auction_short**: v1: 40 trades over 10Y (under 100): untestable, the rules are too narrow
+- strategy **ftse_rebalance_auction_short_wide**: v1: 80 trades over 10Y (under 100): untestable, the rules are too narrow
 - strategy **index_event_day_ftse_uk100**: v1: 80 trades over 10Y (under 100): untestable, the rules are too narrow
 - strategy **liquidity_sweep_mtf_xauusd**: v1: 35 trades over 10Y (under 100): untestable, the rules are too narrow
 - strategy **m15_exhaustion_reversal**: v1: 17 trades over 10Y (under 100): untestable, the rules are too narrow
@@ -587,6 +589,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - **crypto_weekend_monday_continuation_f**: 3Y +0.070R/tr on 175 works now, but 10Y -37.3R (-0.06R/tr) on 574: a new regime, or luck? (with the Inventor since 2026-10-16)
 - **cta_month_turn_strong_year_f**: 3Y -0.071R/tr on 236 (not above +0.02), but 10Y +12.0R (+0.02R/tr) on 635: an edge that faded? (with the Inventor since 2026-10-18)
 - **ftse_rebalance_auction_short**: 10Y done with 40 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-16)
+- **ftse_rebalance_auction_short_wide**: 10Y done with 80 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-18)
 - **fx_carry_calm**: 10Y +0.009R/tr on 225 (not above +0.02), but 10Y +2.0R (+0.01R/tr) on 225: an edge that faded? (with the Inventor since 2026-10-16)
 - **gaussian_macd_rsi**: 3Y +0.052R/tr on 123 works now, but 10Y -3.9R (-0.01R/tr) on 455: a new regime, or luck? (with the Inventor since 2026-10-13)
 - **ger40_ma_stack_rsi_engulf_long**: 3Y +0.099R/tr on 182 works now, but 10Y -1.9R (-0.00R/tr) on 537: a new regime, or luck? (with the Inventor since 2026-10-12)

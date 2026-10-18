@@ -3,7 +3,7 @@
 Written by the research worker after each evolver step (T-43), from data/evolver/ (docs/EVOLUTION.md). The chains themselves, round by round: results/EVOLUTIONS.md.
 
 - **waits:** no
-- **climbing:** nothing
+- **climbing:** C-0310 apex_180d_breakout_wide@v1, stage features, e0, round 1, since 2026-10-18T10:44, 12 backtests (12 from backfill cells), 12 queued
 
 ## Last search per family
 
@@ -11,6 +11,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 |---|---|---|---|---|---|---|---|
 | bb_rsi_mean_reversion_h4 | bb_rsi_mean_reversion_h4@v2 · costs_v3 · climb4 | 2026-10-15T04:37 | noise | 0.51 | 1095 | 1 | the climb finds as much on shuffled prices: gain +2.141R a trade; 2 of 4 shuffled paths at least as good (best +3.925), p ≥ 0.030 > 0.02 |
 | chandelier_exit_trend | chandelier_exit_trend@v1 · costs_v3 · climb4 | 2026-10-15T04:06 | too_few | 0.05 | 148 | 2 | too few trades to check (each evolution under 100 on check) |
+| concretum_donchian_trend_wide | concretum_donchian_trend_wide@v1 · costs_v3 · climb4 | 2026-10-18T10:44 | nothing | 0.08 | 218 | 7 | no evolution: no step better on train, at full and half steps |
 | crypto_donchian_trend | crypto_donchian_trend@v2 · costs_v3 · climb4 | 2026-10-15T03:35 | refused | 0.00 | 2 | 0 | the base on train: 77 trades < 100 |
 | crypto_ma_momentum_d1 | crypto_ma_momentum_d1@v1 · costs_v3 · climb4 | 2026-10-14T13:46 | refused | 0.00 | 2 | 0 | the base on train: 79 trades < 100 |
 | crypto_weekend_monday_continuation_f | crypto_weekend_monday_continuation_f@v1 · costs_v3 · climb4 | 2026-10-16T11:52 | nothing | 0.13 | 74 | 2 | no evolution: no step better on train, at full and half steps |
@@ -124,9 +125,6 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 
 ## Last 30 events
 
-- 2026-10-16T02:35 SEARCH keltner_d1_trend variant=keltner_d1_trend@v2 search=C-0294: climb (10Y +65.5R on 539): train 2016-04-01..2023-04-01, check ..2026-04-01, 8 tracks
-- 2026-10-16T02:37 REFUSED keltner_d1_trend variant=keltner_d1_trend@v2 search=C-0294: no evolution: no step better on train, at full and half steps
-- 2026-10-16T02:37 SEARCH usd_month_end_hedge_flow variant=usd_month_end_hedge_flow@v1 search=C-0295: climb (10Y +14.4R on 452): train 2016-04-01..2023-04-01, check ..2026-04-01, 4 tracks
 - 2026-10-16T02:45 REFUSED usd_month_end_hedge_flow variant=usd_month_end_hedge_flow@v1 search=C-0295: too few trades to check (each evolution under 100 on check)
 - 2026-10-16T02:45 SEARCH williams_r_trend_pullback variant=williams_r_trend_pullback@v1 search=C-0296: climb (10Y +11.8R on 962): train 2016-04-01..2023-04-01, check ..2026-04-01, 3 tracks
 - 2026-10-16T02:50 REFUSED williams_r_trend_pullback variant=williams_r_trend_pullback@v1 search=C-0296: too few trades to check (each evolution under 100 on check)
@@ -154,3 +152,6 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 - 2026-10-18T08:57 REFUSED nas100_macd_session variant=nas100_macd_session@v4 search=C-0307: the climb finds as much on shuffled prices: gain +2.232R a trade; 2 of 2 shuffled paths at least as good (best +3.316), p ≥ 0.030 > 0.02
 - 2026-10-18T09:17 SEARCH cta_month_turn_strong_year_f variant=cta_month_turn_strong_year_f@v1 search=C-0308: climb (10Y +12.0R on 635): train 2016-04-01..2023-04-01, check ..2026-04-01, 15 tracks
 - 2026-10-18T09:54 REFUSED cta_month_turn_strong_year_f variant=cta_month_turn_strong_year_f@v1 search=C-0308: no evolution holds on check: at least the base's score there, on a total above 0
+- 2026-10-18T10:39 SEARCH concretum_donchian_trend_wide variant=concretum_donchian_trend_wide@v1 search=C-0309: climb (10Y +95.1R on 316): train 2016-04-01..2023-04-01, check ..2026-04-01, 12 tracks
+- 2026-10-18T10:44 REFUSED concretum_donchian_trend_wide variant=concretum_donchian_trend_wide@v1 search=C-0309: no evolution: no step better on train, at full and half steps
+- 2026-10-18T10:44 SEARCH apex_180d_breakout_wide variant=apex_180d_breakout_wide@v1 search=C-0310: climb (10Y +91.3R on 348): train 2016-04-01..2023-04-01, check ..2026-04-01, 12 tracks

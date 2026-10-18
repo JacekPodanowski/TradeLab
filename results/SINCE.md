@@ -14,21 +14,21 @@ Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only 
   - cta_month_turn_strong_year: needs_more_data (inconclusive: excess +0.06 R, q 0.409; as a trade +0.02R after costs on 635)
   - cta_month_turn_strong_year_wide: needs_more_data (inconclusive: excess +0.05 R, q 0.535; as a trade -0.02R after costs on 1000)
 - job answers: 23 new → results/jobs/<name>.md: auto-placebo-index_orb-v5, auto-placebo-nas100_macd_session-v3, auto-placebo-supertrend_ema200_trend-v14 …
-- evolver: 4 search(es) → results/EVOLVER.md: 2 kept, 2 refused, 0 error(s)
+- evolver: 5 search(es) → results/EVOLVER.md: 3 kept, 2 refused, 0 error(s)
+  - concretum_donchian_trend_wide: nothing (no evolution: no step better on train, at full and half steps)
   - cta_month_turn_strong_year_f: nothing (no evolution holds on check: at least the base's score there, on a total above 0)
-  - nas100_macd_session: noise (the climb finds as much on shuffled prices: gain +2.232R a trade; 2 of 2 shuffled paths at)
-- drafts from the free agents → research/intake.jsonl: 2 archived
-- archived: 4 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- drafts from the free agents → research/intake.jsonl: 3 archived
+- archived: 5 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-18 · **gold_pullback_window** · 3Y +0.070R/tr on 1379 works now, but 10Y -596.4R (-0.13R/tr) on 4725: a new regime, or l
   - 2026-10-18 · **rsi_trend_pullback** · 3Y +0.042R/tr on 1517 works now, but 10Y -159.2R (-0.03R/tr) on 4713: a new regime, or luc
-  - … 2 more
+  - … 3 more
 - strategies made from formations: cta_month_turn_strong_year_f → strategies/
 - nothing new: version switches
 
 Decisions left for the Executor:
-- survivors to check: bb_rsi_mean_reversion_h4@v1 (both tests answered); bb_rsi_mean_reversion_h4@v2 (both tests answered); envelope_reversion_index@v1 (both tests answered) … (74 in all) → results/BACKFILL.md, results/jobs/
+- survivors to check: bb_rsi_mean_reversion_h4@v1 (both tests answered); bb_rsi_mean_reversion_h4@v2 (both tests answered); envelope_reversion_index@v1 (both tests answered) … (75 in all) → results/BACKFILL.md, results/jobs/
 - harvested drafts that survived (review against the item's Rules, EXECUTOR.md task 4): xauusd_h4_donchian, xauusd_h4_breakout_ema, golden_master, nas100_macd_session, bb_rsi_mean_reversion_h4 …
-- 'looks broken' items: 9 → results/ARCHIVE.md: strategy apex_180d_breakout: v1: 31 trades over 10Y (under 100): untes; strategy concretum_donchian_trend: v1: 41 trades over 10Y (under 100):; strategy ftse_rebalance_auction_short: v1: 40 trades over 10Y (under 1 …
+- 'looks broken' items: 10 → results/ARCHIVE.md: strategy apex_180d_breakout: v1: 31 trades over 10Y (under 100): untes; strategy concretum_donchian_trend: v1: 41 trades over 10Y (under 100):; strategy ftse_rebalance_auction_short: v1: 40 trades over 10Y (under 1 …
 - with the Inventor (7 days): apex_180d_breakout, concretum_donchian_trend, crypto_weekend_monday_continuation_f, cta_month_turn_strong_year_f, ftse_rebalance_auction_short …
 - formations inconclusive on all 10 years: cta_month_turn_strong_year_wide, fear_index_extreme_fear_rebound_wide, fear_index_sharp_drop_rebound_wide, trend_crash_rebound_wide, vol_control_relever_wide …
 
@@ -42,14 +42,16 @@ Decisions left for the Executor:
   - cta_month_turn_strong_year: needs_more_data (inconclusive: excess +0.06 R, q 0.409; as a trade +0.02R after costs on 635)
   - cta_month_turn_strong_year_wide: needs_more_data (inconclusive: excess +0.05 R, q 0.535; as a trade -0.02R after costs on 1000)
 - job answers: 11 new → results/jobs/<name>.md: auto-placebo-index_orb-v5, auto-stress-index_orb-v5, execution-ger40-dual-ma-v6 …
-- evolver: 2 search(es) → results/EVOLVER.md: 2 kept, 0 refused, 0 error(s)
+- evolver: 3 search(es) → results/EVOLVER.md: 3 kept, 0 refused, 0 error(s)
+  - concretum_donchian_trend_wide: nothing (no evolution: no step better on train, at full and half steps)
   - cta_month_turn_strong_year_f: nothing (no evolution holds on check: at least the base's score there, on a total above 0)
-  - nas100_macd_session: noise (the climb finds as much on shuffled prices: gain +2.232R a trade; 2 of 2 shuffled paths at)
-- archived: 2 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- drafts from the free agents → research/intake.jsonl: 1 archived
+- archived: 3 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+  - 2026-10-18 · **xagusd_h1_ema_cross_wide** · 3Y -0.26R/tr ±0.14 on 152: loses now, the interval is below 0
   - 2026-10-18 · **cta_mid_month_strong_year_control** · rejected; 720 events; excess -0.06 R; as a trade -0.10R after costs on 665
-  - 2026-10-18 · **cta_month_turn_strong_year** · superseded by cta_month_turn_strong_year_wide (the same claim on more data: needs_
+  - … 1 more
 - strategies made from formations: cta_month_turn_strong_year_f → strategies/
-- nothing new: imports, version switches
+- nothing new: version switches
 
 Decisions left for the Inventor:
 - with the Inventor (7 days): apex_180d_breakout, concretum_donchian_trend, crypto_weekend_monday_continuation_f, cta_month_turn_strong_year_f, ftse_rebalance_auction_short …
