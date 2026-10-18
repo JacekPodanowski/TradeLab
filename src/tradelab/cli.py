@@ -1282,8 +1282,9 @@ def _waiting(args) -> int:
         print(f"waiting: {args.family} acted on today ({args.what}); commit {W.WAITING}")
         return 0
     every = W.rows(W.Local(root))
-    rs = [r for r in every if r.due] if args.due else every
-    print(W.render(rs, date.today(), len(every)))
+    rs = [r for r in every if r.due or r.last_day] if args.due else every
+    rs = rs[:args.top] if args.top else rs
+    print(W.render(rs, date.today(), every))
     return 2 if any(r.due for r in rs) else 0
 
 
@@ -1335,7 +1336,8 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("action", choices=("show", "done"), nargs="?", default="show")
     p.add_argument("family", nargs="?", help="done: the family or the formation id")
     p.add_argument("what", nargs="?", help="done: what you did, one line")
-    p.add_argument("--due", action="store_true", help="show: only the due ones")
+    p.add_argument("--due", action="store_true", help="show: only those over the 3-day limit or on their last day")
+    p.add_argument("--top", type=int, help="show: only the N longest without an action")
     p.set_defaults(fn=_waiting)
 
     pt = sub.add_parser("todo", help="TODO.md's shape: sections once and in order, no task id twice, slot headings, "

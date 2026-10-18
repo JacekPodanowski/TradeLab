@@ -1,6 +1,8 @@
 """The waiting list (owner, 2026-10-18): strategies and formations move, they never hang. THE 3-DAY RULE: every
 strategy and every formation that is not trading, not archived and not in the Lab's hands gets an action from us at
-least every 3 days (`small_sample.check_days`).
+least every 3 days. **3 days is a hard limit** (owner, 2026-10-18): HARD_DAYS below; control/evidence.yaml →
+small_sample.check_days may only make it shorter. The list is sorted by the longest time without an action, so the
+oldest is always on top.
 
 Strategies: every family in control/portfolio.yaml that does not trade (`enabled: false`) and is not archived is on it, with its
 state, the next action that state asks for, and the date of its last action. A family the Lab is still working on
@@ -55,6 +57,7 @@ WAITING = "research/waiting.yaml"
 PERIODS = ("1Y", "3Y", "5Y", "10Y")
 JUDGED = ("3Y", "5Y", "10Y")
 DEFAULTS = {"min_trades": 30, "conf": 0.90, "size": 0.25, "check_days": 3}
+HARD_DAYS = 3                    # the 3-day rule's hard limit (owner, 2026-10-18): no setting makes it longer
 NEXT = {
     "backfill": "nothing: the Lab is backfilling it",
     "widened": "nothing: the Lab is backfilling its _wide copy",
@@ -84,6 +87,13 @@ class Row:
     due: bool
     next: str
     kind: str = "strategy"
+    age: int | None = None                         # days without an action (None: never acted on)
+    clock: bool = True                             # False: in the Lab's hands, no clock
+
+    @property
+    def last_day(self) -> bool:
+        """At the limit today: act now or it is over the limit tomorrow."""
+        return self.clock and not self.due and self.age is not None and self.age >= HARD_DAYS
 
 
 class Local:
@@ -122,6 +132,8 @@ def rule(text: str | None) -> dict:
         if (lo is not None and v < lo) or (hi is not None and v > hi):
             raise ValueError(f"control/evidence.yaml small_sample.{k}: {v} outside the owner's bounds [{lo}, {hi}]")
         out[k] = v
+    if not 1 <= out["check_days"] <= HARD_DAYS:
+        raise ValueError(f"small_sample.check_days {out['check_days']}: the 3-day rule is a hard limit (1 to {HARD_DAYS})")
     mt = (doc.get("archive") or {}).get("min_trades", 100)
     out["full_trades"] = int(mt.get("value") if isinstance(mt, dict) else mt)
     return out
@@ -250,12 +262,12 @@ def rows(src, today: date | None = None) -> list[Row]:
         if at:
             dates.append((at.date(), "a version file changed" if kind == "strategy" else "its file changed (a result or an edit)"))
         last, did = max(dates) if dates else (None, "")
-        due = state not in CLOCK_FREE and (last is None or (today - last).days > rl["check_days"])
-        out.append(Row(fam, ver, state, why, last, did, due, NEXT[state].format(size=rl["size"]), kind))
-    order = {s: i for i, s in enumerate(("small_pass", "profitable", "f_confirmed", "small", "f_more_data", "few_losing",
-                                         "f_rejected", "judged", "widened", "f_widened", "backfill", "f_testing",
-                                         "f_strategy"))}
-    return sorted(out, key=lambda r: (not r.due, order[r.state], r.kind, r.family))
+        clock = state not in CLOCK_FREE
+        age = (today - last).days if last else None
+        due = clock and (age is None or age > rl["check_days"])
+        out.append(Row(fam, ver, state, why, last, did, due, NEXT[state].format(size=rl["size"]), kind, age, clock))
+    # the longest without an action first (never acted on = the longest), then what the Lab holds
+    return sorted(out, key=lambda r: (not r.clock, -(10 ** 6 if r.age is None else r.age), r.kind, r.family))
 
 
 def record(root: Path, family: str, did: str, today: date | None = None) -> None:
@@ -271,15 +283,20 @@ def record(root: Path, family: str, did: str, today: date | None = None) -> None
                  encoding="utf-8")
 
 
-def render(rs: list[Row], today: date, total: int | None = None) -> str:
-    due = [r for r in rs if r.due]
-    lines = [f"Waiting on {today}: {total if total is not None else len(rs)} strategies and formations not trading, "
-             f"{len(due)} DUE (the 3-day rule: no action from us for more than the check days)", ""]
+def render(rs: list[Row], today: date, every: list[Row] | None = None) -> str:
+    """`rs` with the longest without an action on top: OVER = past the 3-day limit, LAST DAY = at it today; the header
+    counts `every` (the whole list when `rs` is a part of it)."""
+    every = rs if every is None else every
+    over, last_day = sum(r.due for r in every), sum(r.last_day for r in every)
+    lines = [f"The 3-day rule on {today}: {len(every)} strategies and formations not "
+             f"trading; {over} OVER the 3-day limit, {last_day} on their LAST DAY. The longest without an action first.", ""]
     for r in rs:
-        last = f"{r.last} ({(today - r.last).days} d, {r.did})" if r.last else "never"
+        mark = "OVER    " if r.due else "LAST DAY" if r.last_day else "        "
+        wait = ("never acted on" if r.age is None else f"{r.age} d without an action") if r.clock else "the Lab's hands"
         name = f"{r.family}@v{r.version}" if r.kind == "strategy" else f"formation {r.family}"
-        lines.append(f"{'DUE ' if r.due else '    '}{name} [{r.state}] {r.why}")
-        lines.append(f"      last action {last} · next: {r.next}")
+        lines.append(f"{mark} {wait:<22} {name} [{r.state}] {r.why}")
+        last = f"{r.last} ({r.did})" if r.last else "never"
+        lines.append(f"{'':32}last action {last} · next: {r.next}")
     return "\n".join(lines)
 
 

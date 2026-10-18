@@ -126,6 +126,23 @@ def test_formations_move_too():
     assert st["a"].due and "70 events" in st["a"].why and not st["b"].due and not st["d"].due and st["e"].due
 
 
+def test_the_longest_without_an_action_comes_first_and_3_days_is_the_limit():
+    rows = periods("a@v1", 300, 0.1, n=150) + periods("b@v1", 300, 0.1, n=150) + periods("c@v1", 300, 0.1, n=150)
+    at = lambda d: datetime(2026, 10, d, tzinfo=timezone.utc)
+    s = src("families:\n  a: {enabled: false}\n  b: {enabled: false}\n  c: {enabled: false}\n", rows,
+            changed={"strategies/a": at(17), "strategies/b": at(10), "strategies/c": at(15)}, versions="abc")
+    rs = W.rows(s, date(2026, 10, 18))
+    assert [r.family for r in rs] == ["b", "c", "a"] and [r.age for r in rs] == [8, 3, 1]
+    assert rs[0].due and not rs[1].due and rs[1].last_day and not rs[2].due and not rs[2].last_day
+    text = W.render(rs[:1], date(2026, 10, 18), rs)
+    assert "3 strategies and formations" in text and "1 OVER" in text and "1 on their LAST DAY" in text
+
+
+def test_no_setting_makes_the_limit_longer_than_3_days():
+    with pytest.raises(ValueError, match="hard limit"):
+        W.rule("small_sample:\n  check_days: {value: 5, min: 1, max: 30}\n")
+
+
 def test_record_writes_the_last_action(tmp_path):
     W.record(tmp_path, "a", "widened", date(2026, 10, 18))
     W.record(tmp_path, "b", "archived", date(2026, 10, 18))

@@ -208,7 +208,8 @@ quarter size caps what the rest can cost.
 widened, profitable, small_pass, small, few_losing, judged; formations: f_testing, f_widened, f_strategy,
 f_confirmed, f_more_data, f_rejected), its next action and its last action (the newer of a commit to
 strategies/<family>/ or the formation's file and its line in research/waiting.yaml). Outside the Lab's hands each
-needs an action within `check_days` (3), or `tradelab doctor` fails "The 3-day rule: strategies and formations move";
+needs an action within `check_days` (3, **a hard limit**: research/waiting.py `HARD_DAYS`, no setting lengthens it;
+the list is sorted by the longest without an action, `OVER` past the limit, `LAST DAY` at it), or `tradelab doctor` fails "The 3-day rule: strategies and formations move";
 the Executor works them one by one (EXECUTOR.md → nothing hangs). The first answer for a profitable family short of trades is **more trades**: a
 `<family>_wide` family, the same rule on more symbols or timeframes. Numbers: control/evidence.yaml → `small_sample`
 (the bounds are the owner's).

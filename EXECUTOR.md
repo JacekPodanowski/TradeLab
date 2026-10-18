@@ -217,15 +217,19 @@ Each run, after the inbox and before Task 1:
 **Strategies and formations move; they never hang.** Every strategy family and every formation ends in one of three
 places: **trading** (on the demo), **testing** (in the Lab's hands: a backfill, a job, the Formationer, its `_wide`
 copy), or **archived**. Anything else is waiting for **us**, and **the 3-day rule** holds: it gets an action from you
-at least every 3 days (control/evidence.yaml → small_sample.check_days). **You work them one by one, every run, until
-everything is trading, testing or archived.** The list is yours alone; the Inventor doesn't read it.
+at least every 3 days. **3 days is a hard limit** (owner, 2026-10-18): nothing may wait for us longer, no setting
+lengthens it (research/waiting.py HARD_DAYS), and an item over it is a failure of your duty, not a backlog. **You
+manage them one by one, every run, the longest without an action first, until everything is trading, testing or
+archived.** The list is yours alone; the Inventor doesn't read it.
 
 Each run, after the demo section:
 
-1. **`tradelab waiting --due`** (research/waiting.py) lists what waits for us, the due ones first: each strategy and
-   formation with its state, its numbers, its last action and the next action. What the Lab is working on runs no
-   clock and is not listed as due.
-2. **Take them one by one, the oldest first**, and move each one a real step by its state:
+1. **`tradelab waiting --due`** (research/waiting.py) lists what waits for us, **sorted by the longest time without
+   an action**: `OVER` = past the 3-day limit, `LAST DAY` = at it today (over it tomorrow); each with its days
+   without an action, its state, its numbers, its last action and the next action (`--top N`: only the N oldest;
+   without `--due`: everything, the Lab's items last). What the Lab is working on runs no clock.
+2. **Take them one by one from the top**: every `OVER` first, then every `LAST DAY`, then the next oldest while the
+   run has time. Move each one a real step by its state:
    - `small_pass` → its placebo and stress answers, then the demo by step 2b of the demo section;
    - `profitable` (≥ 100 trades, 3Y / 5Y / 10Y above 0) → the demo decision by step 2; not yet → the step that gets
      it there (an open job, its interval touching 0: a better version or a filter experiment, Task 2);
