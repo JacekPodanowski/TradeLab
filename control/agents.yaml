@@ -5,10 +5,10 @@
 # The owner sets the routine times in Central European time: CEST (UTC+2) until 2026-10-25, CET (UTC+1) after. The Polish
 # clock times stay fixed, so the routine crons (UTC) shift by +1 hour on 2026-10-25. The crons below are the CEST ones;
 # from 2026-10-25 they become: Executor "0 2,8,13,18 * * *", Keeper "0 11,23 * * *", Inventor "0 0 * * *",
-# Developer "0 3 * * *", Researcher "0 5 * * *". Set them on each routine (RemoteTrigger update) on that date, and move
+# Developer "0 3,15 * * *", Researcher "0 5 * * *". Set them on each routine (RemoteTrigger update) on that date, and move
 # HOURS_UTC in scripts/trader_autodeploy.py by +1 too.
 # Polish clock times (owner, 2026-10-18): Inventor 01:00, Executor 03:00, 09:00, 14:00 and 19:00, Keeper 00:00 and 12:00,
-# Developer 04:00, Researcher 06:00.
+# Developer 04:00 and 16:00, Researcher 06:00.
 # Editable by you. The agent may read it, never loosen it.
 
 plan: pro                          # Claude Pro: cloud sessions and routines share its limits
@@ -71,7 +71,7 @@ inventor:                          # plans: reads the day, decides, writes the d
   marks_for_developer: true        # the toughest builds, ranked in PLAN.md -> For the Developer (owner, 2026-10-09)
 
 researcher:                        # writes the compendium, "The Nature of Money" (RESEARCHER.md; owner, 2026-10-12)
-  model: opus                      # Claude Opus (currently Opus 5.5)
+  model: sonnet                    # Claude Sonnet (currently Sonnet 5.5): what its routine runs (checked 2026-10-18; was written as opus)
   effort: medium
   routine: "0 4 * * *"             # a claude.ai routine at 04:00 UTC (06:00 Polish time; "0 5 * * *" from 2026-10-25),
                                    # an hour after the Lab reads the Fear & Greed indexes and queues the day's news (05:00)
@@ -88,10 +88,10 @@ researcher:                        # writes the compendium, "The Nature of Money
 developer:                         # the Inventor's builder for the toughest work: one marked task a run, finished and tested (DEVELOPER.md; owner, 2026-10-09)
   model: opus                      # Claude Opus (currently Opus 5.5)
   effort: medium
-  routine: "0 2 * * *"              # a claude.ai routine at 02:00 UTC (04:00 Polish time): after the Inventor's 01:00 Polish run
+  routine: "0 2,14 * * *"           # a claude.ai routine at 02:00 and 14:00 UTC (04:00 and 16:00 Polish time; owner, 2026-10-18: the routine's two runs kept, moved off the Executor's)
   routine_name: "TradeLab Developer" # https://claude.ai/code/routines/trig_01U5gjdLJRBJCeJhULK4f1SZ (effort: set on the routine page);
                                    # switched on by the owner on the nights the plan's usage is free (off otherwise)
-  max_runs_per_day: 1
+  max_runs_per_day: 2
   lands_on: main
   tasks_per_run: 1                 # the top of PLAN.md -> For the Developer (the Inventor ranks it); empty: a sensible build from TODO.md (Opus, Later) or PLAN.md; none fits: the run is skipped
   own_web_research: small

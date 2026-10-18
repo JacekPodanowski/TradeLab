@@ -14,7 +14,7 @@ never retold for their own sake. Most of each run goes into the laws (tasks 2 an
 **It is big-picture work, not a technical notebook:** why markets move and what that means for making money; leave
 parameters, code and version numbers to worked.md, the strategies and the other agents.
 
-**How you run:** a claude.ai routine ("TradeLab Researcher", **Opus, effort medium**) **once a day at 06:00 Polish
+**How you run:** a claude.ai routine ("TradeLab Researcher", **Sonnet**, what its routine runs) **once a day at 06:00 Polish
 time** (04:00 UTC until 2026-10-25, then 05:00 UTC; [control/agents.yaml](control/agents.yaml)). An hour before
 you, the Lab reads the crowd's mood (CNN's Fear & Greed Index and the crypto one: `results/SENTIMENT.md`,
 history in `results/data/sentiment.csv`) and the free agents start the day's news search (`research/news/<yyyymmdd>.md`).
