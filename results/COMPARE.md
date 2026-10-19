@@ -1,4 +1,4 @@
-# Strategies against their yardsticks (2026-10-19 01:23 UTC)
+# Strategies against their yardsticks (2026-10-19 07:18 UTC)
 
 PLAN.md direction 9 part 2 (src/tradelab/research/compare.py): each trading version and each candidate against what it must beat. A **long-only** version (`drift`) against holding its symbol (results/BASELINES.md); **every** version against its random entries (the timing placebo: the same filters, stop and exits, entering at any moment). Scores are swing scores (total ÷ (daily sd × √days)): at equal swing a higher score earns more, so a strategy's R and a symbol's points compare. A verdict needs ≥ 100 trades in each period; the periods end where the 6-month holdout begins.
 
@@ -9,7 +9,7 @@ PLAN.md direction 9 part 2 (src/tradelab/research/compare.py): each trading vers
 | index_orb@v5 | trading | yes | – | +0.174 vs +0.077, p 0.018 · +0.206 vs +0.090, p 0.002 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
 | supertrend_ema200_trend@v13 | trading | yes | – | +0.273 vs -0.012, p 0.001 · +0.271 vs -0.038, p 0.001 | beats random entries | 5Y luck can explain it · 10Y mixed |
 | ger40_h1_dual_ma_long_trend@v6 | drift | yes | beats holding: 1 (tracks) | +0.192 vs +0.037, p 0.003 · +0.126 vs +0.012, p 0.002 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
-| keltner_breakout@v6 | drift | yes | beats holding: 1, mixed: 1, holding is better: 1 (tracks) | +0.095 vs -0.018, p 0.001 · +0.073 vs -0.048, p 0.001 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
+| keltner_breakout@v13 | drift | yes | beats holding: 2, mixed: 1 (tracks) | +0.195 vs +0.017, p 0.001 · +0.185 vs -0.009, p 0.001 | beats random entries | not measured yet |
 | tokyo_fix_gotobi@v1 | trading | yes | – | +0.166 vs +0.166, p 1.000 · +0.078 vs +0.078, p 1.000 | not measurable: a fixed-time entry | 5Y beats luck · 10Y mixed |
 | bb_rsi_mean_reversion_h4@v1 | trading |  | – | +0.032 vs -0.022, p 0.033 · +0.003 vs -0.026, p 0.102 | mixed | 5Y luck can explain it · 10Y luck can explain it |
 | bb_rsi_mean_reversion_h4@v2 | trading |  | – | +0.038 vs -0.022, p 0.018 · +0.013 vs -0.025, p 0.038 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
@@ -51,9 +51,6 @@ PLAN.md direction 9 part 2 (src/tradelab/research/compare.py): each trading vers
 | vwap_trend_pullback@v1 | trading |  | – | +0.194 vs -0.045, p 0.001 · +0.072 vs -0.180, p 0.001 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
 | williams_r_trend_pullback@v1 | drift |  | mixed: 1, holding is better: 1 (tracks) | +0.029 vs +0.037, p 0.545 · +0.012 vs +0.013, p 0.490 | no better than random entries: the filters' drift | 5Y luck can explain it · 10Y luck can explain it |
 | xauusd_d1_regime_pullback@v1 | drift |  | mixed: 1 (tracks) | +0.041 vs +0.028, p 0.213 · +0.007 vs +0.009, p 0.600 | no better than random entries: the filters' drift | 5Y luck can explain it · 10Y luck can explain it |
-| xauusd_h4_breakout_ema@v1 | drift |  | beats holding: 1 (tracks) | +0.272 vs +0.137, p 0.028 · +0.100 vs +0.074, p 0.289 | mixed | 5Y luck can explain it · 10Y luck can explain it |
-| xauusd_h4_breakout_ema@v2 | drift |  | beats holding: 1 (tracks) | +0.328 vs +0.132, p 0.009 · +0.170 vs +0.089, p 0.082 | mixed | 5Y luck can explain it · 10Y luck can explain it |
-| xauusd_h4_breakout_ema@v3 | drift |  | beats holding: 1 (tracks) | +0.416 vs +0.148, p 0.005 · +0.267 vs +0.138, p 0.038 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
 | xauusd_h4_donchian@v1 | drift |  | beats holding: 1 (tracks) | +0.318 vs +0.166, p 0.030 · +0.140 vs +0.080, p 0.144 | mixed | 5Y luck can explain it · 10Y luck can explain it |
 | xauusd_h4_donchian@v5 | drift |  | beats holding: 1 (tracks) | +0.271 vs +0.135, p 0.032 · +0.151 vs +0.066, p 0.056 | mixed | 5Y luck can explain it · 10Y luck can explain it |
 | xauusd_h4_donchian@v6 | drift |  | beats holding: 1 (tracks) | +0.398 vs +0.153, p 0.003 · +0.194 vs +0.087, p 0.062 | mixed | 5Y luck can explain it · 10Y luck can explain it |
@@ -70,21 +67,21 @@ Each cell: **the version's score / holding's score · worst drawdown in days of 
 | GER40 H1 | 283 · 477 · 950 | 3.57 / 0.70 · dd -12 / -18 · trend 0.62 | 3.03 / 0.33 · dd -21 / -27 · trend 0.30 | 3.01 / 0.26 · dd -27 / -45 · trend 0.20 | beats holding |
 | whole version | 283 · 477 · 950 | 3.57 · dd -12 | 3.03 · dd -21 | 3.01 · dd -27 | no single yardstick |
 
-### keltner_breakout@v6
+### keltner_breakout@v13
 
 | track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
 |---|---|---|---|---|---|
-| BTCUSD H1 | 177 · 270 · 446 | 1.35 / 0.12 · dd -17 / -36 · trend 0.67 | 1.97 / -0.65 · dd -19 / -38 · trend 0.41 | 2.34 · history from 2017-06-19 | no yardstick |
-| BTCUSD H4 | 53 · 81 · 158 | 1.79 / 0.12 · dd -9 / -36 · trend 0.67 | 1.91 / -0.65 · dd -18 / -38 · trend 0.41 | 2.19 · history from 2017-06-19 | under 100 trades |
-| GER40 H1 | 156 · 250 · 506 | 1.41 / 0.70 · dd -19 / -18 · trend 0.62 | 1.21 / 0.33 · dd -22 / -27 · trend 0.30 | 1.40 / 0.26 · dd -33 / -45 · trend 0.20 | beats holding |
-| GER40 H4 | 57 · 85 · 157 | 0.95 / 0.70 · dd -21 / -18 · trend 0.62 | 0.52 / 0.33 · dd -31 / -27 · trend 0.30 | 1.23 / 0.26 · dd -56 / -45 · trend 0.20 | under 100 trades |
-| NAS100 H1 | 183 · 299 · 602 | 0.99 / 0.99 · dd -27 / -22 · trend 1.06 | 2.13 / 0.48 · dd -29 / -32 · trend 1.10 | 1.18 / 0.69 · dd -44 / -40 · trend 1.09 | mixed |
-| NAS100 H4 | 64 · 104 · 200 | 0.57 / 0.99 · dd -30 / -22 · trend 1.06 | 0.42 / 0.48 · dd -34 / -32 · trend 1.10 | -0.50 / 0.69 · dd -51 / -40 · trend 1.09 | under 100 trades |
-| XAUUSD H1 | 193 · 311 · 567 | 1.42 / 1.67 · dd -27 / -23 · trend 1.72 | 0.35 / 1.54 · dd -58 / -28 · trend 1.68 | 0.91 / 1.24 · dd -58 / -38 · trend 1.46 | holding is better |
-| XAUUSD H4 | 79 · 111 · 196 | 1.09 / 1.67 · dd -18 / -23 · trend 1.72 | 0.60 / 1.54 · dd -37 / -28 · trend 1.68 | 0.88 / 1.24 · dd -40 / -38 · trend 1.46 | under 100 trades |
-| XTIUSD H1 | 176 · 283 · 487 | -1.73 / 0.20 · dd -77 / -25 · trend 0.42 | -2.57 / 0.30 · dd -111 / -40 · trend 0.44 | -2.70 · history from 2017-07-16 | no yardstick |
-| XTIUSD H4 | 42 · 66 · 135 | 0.64 / 0.20 · dd -16 / -25 · trend 0.42 | -0.05 / 0.30 · dd -42 / -40 · trend 0.44 | -0.31 · history from 2017-07-16 | under 100 trades |
-| whole version | 1180 · 1860 · 3454 | 2.43 · dd -14 | 2.11 · dd -23 | 2.20 · dd -35 | no single yardstick |
+| BTCUSD H1 | 131 · 131 · 232 | 1.66 / 0.12 · dd -16 / -36 · trend 0.67 | 1.66 / -0.65 · dd -20 / -38 · trend 0.41 | 2.44 · history from 2017-06-19 | no yardstick |
+| BTCUSD H4 | 43 · 44 · 92 | 2.03 / 0.12 · dd -7 / -36 · trend 0.67 | 1.96 / -0.65 · dd -8 / -38 · trend 0.41 | 2.40 · n<100; history from 2017-06-19 | under 100 trades |
+| GER40 H1 | 143 · 146 · 256 | 1.29 / 0.70 · dd -17 / -18 · trend 0.62 | 1.32 / 0.33 · dd -22 / -27 · trend 0.30 | 1.96 / 0.26 · dd -25 / -45 · trend 0.20 | beats holding |
+| GER40 H4 | 56 · 57 · 91 | 0.59 / 0.70 · dd -22 / -18 · trend 0.62 | 0.58 / 0.33 · dd -28 / -27 · trend 0.30 | 1.06 / 0.26 · dd -33 / -45 · trend 0.20 | under 100 trades |
+| NAS100 H1 | 154 · 204 · 380 | 0.75 / 0.99 · dd -28 / -22 · trend 1.06 | 1.35 / 0.48 · dd -32 / -32 · trend 1.10 | 1.58 / 0.69 · dd -36 / -40 · trend 1.09 | mixed |
+| NAS100 H4 | 55 · 71 · 129 | 0.65 / 0.99 · dd -29 / -22 · trend 1.06 | 0.90 / 0.48 · dd -34 / -32 · trend 1.10 | 0.79 / 0.69 · dd -37 / -40 · trend 1.09 | under 100 trades |
+| XAUUSD H1 | 174 · 183 · 282 | 1.83 / 1.67 · dd -23 / -23 · trend 1.72 | 1.56 / 1.54 · dd -30 / -28 · trend 1.68 | 2.25 / 1.24 · dd -30 / -38 · trend 1.46 | beats holding |
+| XAUUSD H4 | 76 · 79 · 113 | 1.37 / 1.67 · dd -18 / -23 · trend 1.72 | 1.10 / 1.54 · dd -23 / -28 · trend 1.68 | 1.58 / 1.24 · dd -30 / -38 · trend 1.46 | under 100 trades |
+| XTIUSD H1 | 3 · 18 · 110 | -0.69 / 0.20 · dd -27 / -25 · trend 0.42 | -1.72 / 0.30 · dd -80 / -40 · trend 0.44 | -2.15 · history from 2017-07-16 | under 100 trades |
+| XTIUSD H4 | 2 · 4 · 36 | -1.41 / 0.20 · dd -43 / -25 · trend 0.42 | -1.81 / 0.30 · dd -71 / -40 · trend 0.44 | -2.67 · n<100; history from 2017-07-16 | under 100 trades |
+| whole version | 837 · 937 · 1721 | 3.24 · dd -12 | 3.21 · dd -15 | 3.87 · dd -16 | no single yardstick |
 
 ### envelope_reversion_index@v1
 
@@ -290,27 +287,6 @@ Each cell: **the version's score / holding's score · worst drawdown in days of 
 | XAUUSD H4 | 185 · 242 · 526 | 2.03 / 1.67 · dd -5 / -23 · trend 1.72 | 1.88 / 1.54 · dd -10 / -28 · trend 1.68 | 0.68 / 1.24 · dd -72 / -38 · trend 1.46 | mixed |
 | whole version | 185 · 242 · 526 | 2.03 · dd -5 | 1.88 · dd -10 | 0.68 · dd -72 | no single yardstick |
 
-### xauusd_h4_breakout_ema@v1
-
-| track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
-|---|---|---|---|---|---|
-| XAUUSD H4 | 114 · 168 · 325 | 2.76 / 1.67 · dd -11 / -23 · trend 1.72 | 2.50 / 1.54 · dd -16 / -28 · trend 1.68 | 1.32 / 1.24 · dd -42 / -38 · trend 1.46 | beats holding |
-| whole version | 114 · 168 · 325 | 2.76 · dd -11 | 2.50 · dd -16 | 1.32 · dd -42 | no single yardstick |
-
-### xauusd_h4_breakout_ema@v2
-
-| track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
-|---|---|---|---|---|---|
-| XAUUSD H4 | 114 · 142 · 241 | 2.76 / 1.67 · dd -12 / -23 · trend 1.72 | 2.73 / 1.54 · dd -21 / -28 · trend 1.68 | 1.91 / 1.24 · dd -30 / -38 · trend 1.46 | beats holding |
-| whole version | 114 · 142 · 241 | 2.76 · dd -12 | 2.73 · dd -21 | 1.91 · dd -30 | no single yardstick |
-
-### xauusd_h4_breakout_ema@v3
-
-| track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
-|---|---|---|---|---|---|
-| XAUUSD H4 | 106 · 111 · 178 | 3.14 / 1.67 · dd -12 / -23 · trend 1.72 | 2.94 / 1.54 · dd -16 / -28 · trend 1.68 | 2.51 / 1.24 · dd -40 / -38 · trend 1.46 | beats holding |
-| whole version | 106 · 111 · 178 | 3.14 · dd -12 | 2.94 · dd -16 | 2.51 · dd -40 | no single yardstick |
-
 ### xauusd_h4_donchian@v1
 
 | track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
@@ -356,8 +332,6 @@ Of everything we ever backfilled, would the best unskilled tries reach this? (re
 | supertrend_ema200_trend@v13 | 10Y | 815 | +0.148 | 0.97 · 0.63 (172 · 14959) | 0.099 · 0.012 (444 · 42) | mixed |
 | ger40_h1_dual_ma_long_trend@v6 | 5Y | 477 | +0.135 | 0.59 · 0.14 (174 · 14961) | 0.345 · 0.049 (450 · 22) | luck can explain it |
 | ger40_h1_dual_ma_long_trend@v6 | 10Y | 950 | +0.095 | 0.59 · 0.14 (172 · 14959) | 0.374 · 0.030 (444 · 22) | luck can explain it |
-| keltner_breakout@v6 | 5Y | 1860 | +0.059 | 0.42 · 0.06 (174 · 14961) | 0.876 · 0.292 (450 · 45) | luck can explain it |
-| keltner_breakout@v6 | 10Y | 3454 | +0.045 | 0.46 · 0.08 (172 · 14959) | 0.843 · 0.178 (444 · 43) | luck can explain it |
 | tokyo_fix_gotobi@v1 | 5Y | 813 | +0.264 | 1.00 · 1.00 (174 · 14961) | 0.037 · 0.005 (450 · 27) | beats luck |
 | tokyo_fix_gotobi@v1 | 10Y | 1629 | +0.137 | 1.00 · 0.94 (172 · 14959) | 0.225 · 0.034 (444 · 27) | mixed |
 | bb_rsi_mean_reversion_h4@v1 | 5Y | 630 | +0.038 | 0.04 · 0.00 (174 · 14961) | 1.000 · 0.233 (450 · 2) | luck can explain it |
@@ -440,12 +414,6 @@ Of everything we ever backfilled, would the best unskilled tries reach this? (re
 | williams_r_trend_pullback@v1 | 10Y | 962 | +0.009 | 0.01 · 0.00 (172 · 14959) | 1.000 · 0.451 (444 · 4) | luck can explain it |
 | xauusd_d1_regime_pullback@v1 | 5Y | 242 | +0.121 | 0.10 · 0.00 (174 · 14961) | 0.965 · 0.047 (450 · 1) | luck can explain it |
 | xauusd_d1_regime_pullback@v1 | 10Y | 526 | +0.030 | 0.01 · 0.00 (172 · 14959) | 1.000 · 0.290 (444 · 1) | luck can explain it |
-| xauusd_h4_breakout_ema@v1 | 5Y | 168 | +0.193 | 0.41 · 0.07 (174 · 14961) | 0.653 · 0.072 (450 · 15) | luck can explain it |
-| xauusd_h4_breakout_ema@v1 | 10Y | 325 | +0.072 | 0.08 · 0.00 (172 · 14959) | 0.997 · 0.206 (444 · 15) | luck can explain it |
-| xauusd_h4_breakout_ema@v2 | 5Y | 142 | +0.233 | 0.52 · 0.11 (174 · 14961) | 0.520 · 0.062 (450 · 15) | luck can explain it |
-| xauusd_h4_breakout_ema@v2 | 10Y | 241 | +0.122 | 0.20 · 0.02 (172 · 14959) | 0.944 · 0.185 (444 · 15) | luck can explain it |
-| xauusd_h4_breakout_ema@v3 | 5Y | 111 | +0.291 | 0.63 · 0.18 (174 · 14961) | 0.393 · 0.047 (450 · 15) | luck can explain it |
-| xauusd_h4_breakout_ema@v3 | 10Y | 178 | +0.190 | 0.42 · 0.07 (172 · 14959) | 0.672 · 0.105 (444 · 15) | luck can explain it |
 | xauusd_h4_donchian@v1 | 5Y | 156 | +0.217 | 0.50 · 0.10 (174 · 14961) | 0.531 · 0.061 (450 · 13) | luck can explain it |
 | xauusd_h4_donchian@v1 | 10Y | 291 | +0.097 | 0.14 · 0.01 (172 · 14959) | 0.985 · 0.166 (444 · 13) | luck can explain it |
 | xauusd_h4_donchian@v5 | 5Y | 160 | +0.204 | 0.44 · 0.08 (174 · 14961) | 0.611 · 0.069 (450 · 13) | luck can explain it |

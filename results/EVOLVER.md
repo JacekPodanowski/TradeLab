@@ -121,15 +121,13 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 | xauusd_asia_drift | xauusd_asia_drift@v1 · costs_v3 · climb4 | 2026-10-15T06:55 | nothing | 0.04 | 48 | 0 | no evolution: no step better on train, at full and half steps |
 | xauusd_d1_regime_pullback | xauusd_d1_regime_pullback@v1 · costs_v3 · climb4 | 2026-10-15T04:48 | nothing | 0.01 | 60 | 0 | no evolution: no step better on train, at full and half steps |
 | xauusd_h4_breakout_ema | xauusd_h4_breakout_ema@v4 · costs_v3 · climb4 | 2026-10-19T01:42 | refused | 0.00 | 1 | 1 | the base on train: 83 trades < 100 |
-| xauusd_h4_donchian | xauusd_h4_donchian@v7 · costs_v3 · climb4 | 2026-10-18T00:41 | refused | 0.00 | 1 | 1 | the base on train: 65 trades < 100 |
+| xauusd_h4_donchian | xauusd_h4_donchian@v8 · costs_v3 · climb4 | 2026-10-19T07:24 | refused | 0.00 | 1 | 1 | the base on train: 77 trades < 100 |
 | xrp_d1_adx_directional_wide | xrp_d1_adx_directional_wide@v1 · costs_v3 · climb4 | 2026-10-18T11:42 | too_few | 0.04 | 292 | 8 | too few trades to check (each evolution under 100 on check) |
 | xrp_d1_bb_breakout_wide | xrp_d1_bb_breakout_wide@v1 · costs_v3 · climb4 | 2026-10-18T11:40 | nothing | 0.02 | 136 | 4 | no evolution: no step better on train, at full and half steps |
 | zz_pending_check | zz_pending_check@v1 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T13:01 | refused | 0.00 | 0 | 0 | evidence (backfill IS): parent n=1, E +0.08 ±-R; needs ≥100 trades |
 
 ## Last 30 events
 
-- 2026-10-16T12:07 SEARCH keltner_breakout variant=keltner_breakout@v8 search=C-0300: climb (3Y +194.9R on 1004, 5Y +229.8R on 1577): train 2016-04-01..2023-04-01, check ..2026-04-01, 9 tracks
-- 2026-10-16T12:25 REFUSED keltner_breakout variant=keltner_breakout@v8 search=C-0300: no evolution: no step better on train, at full and half steps
 - 2026-10-16T23:24 SEARCH keltner_breakout variant=keltner_breakout@v6 search=C-0301: climb (10Y +251.0R on 3454): train 2016-04-01..2023-04-01, check ..2026-04-01, 10 tracks
 - 2026-10-16T23:24 REFUSED keltner_breakout variant=keltner_breakout@v6 search=C-0301: no evolution: no step better on train, at full and half steps
 - 2026-10-17T02:33 SEARCH h_ichimoku_tk_cloud variant=h_ichimoku_tk_cloud@v1 search=C-0302: climb (10Y +146.5R on 7282): train 2016-04-01..2023-04-01, check ..2026-04-01, 10 tracks
@@ -158,3 +156,5 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 - 2026-10-19T01:42 REFUSED index_orb variant=index_orb@v5 search=C-0313: no evolution: no step better on train, at full and half steps
 - 2026-10-19T01:42 SEARCH xauusd_h4_breakout_ema variant=xauusd_h4_breakout_ema@v4 search=C-0314: climb (10Y +60.1R on 212): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
 - 2026-10-19T01:42 REFUSED xauusd_h4_breakout_ema variant=xauusd_h4_breakout_ema@v4 search=C-0314: the base on train: 83 trades < 100
+- 2026-10-19T07:24 SEARCH xauusd_h4_donchian variant=xauusd_h4_donchian@v8 search=C-0315: climb (10Y +64.7R on 189): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
+- 2026-10-19T07:24 REFUSED xauusd_h4_donchian variant=xauusd_h4_donchian@v8 search=C-0315: the base on train: 77 trades < 100

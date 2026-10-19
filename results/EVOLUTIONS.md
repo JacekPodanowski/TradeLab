@@ -2,6 +2,13 @@
 
 The evolver's climb (T-69, docs/EVOLUTION.md §4): from a family's best version, every round tries each tune param one step down and up and each optional filter on or off on **train** (and, T-144, up to 3 invented filters: cuts of the trades' own features, judged at 1.5 standard errors), keeps the steps better than the current best (total and R a trade higher, 80-125% of its trades, the gain >= 1 standard error, >= 60% of the years), combines them, and the round's best is evolution e<k>. **Check** (the last 36 months before the holdout) is read once, after the chain: the pick is the latest evolution at least the base's total and R a trade there, on >= 100 trades. Hints = how far the round's starting trades went (MFE, from the backtest's own record): the why of a change, never its judge.
 
+## xauusd_h4_donchian: C-0315 from xauusd_h4_donchian@v8 · 2026-10-19 · **refused**
+
+the base on train: 77 trades < 100. Qualified by 10Y +64.7R on 189; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: -; 1 backtests (1 from backfill cells), 0.0 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+
 ## xauusd_h4_breakout_ema: C-0314 from xauusd_h4_breakout_ema@v4 · 2026-10-19 · **refused**
 
 the base on train: 83 trades < 100. Qualified by 10Y +60.1R on 212; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: -; 1 backtests (1 from backfill cells), 0.0 h.
