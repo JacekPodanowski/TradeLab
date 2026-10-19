@@ -82,7 +82,7 @@ the Trader: takes new code at 00:07, 03:07, 08:07, 13:07, 18:07 UTC when idle
 | Keeper → Executor | PLAN.md → For the Executor | what it saw that needs a decision (a result, an inbox near its cap, a fault it couldn't fix) |
 | Any agent → owner | TODO.md → For you, research/review.md, the phone (good news only) | decisions only the owner can make; each run's short review |
 | Inventor, Executor → free agents | research/topics.yaml | the Inventor's questions (`for: inventor`) on top; the Executor keeps ≥ 5 waiting |
-| Lab → everyone | results/SINCE.md | what changed since the Executor's and the Inventor's last commit, and the decisions left for each |
+| Lab → everyone | results/SINCE.md | what changed since the Executor's, the Inventor's and the Researcher's last commit (the Researcher's: the answers to its own rules' tests), and the decisions left for each |
 
 **TODO.md's slots by model:** Haiku tasks are the Keeper's (PC only ones a session's on the owner's PC); Sonnet tasks are the Executor's (exactly one every run; or a session's); Opus tasks are the Developer's (or a session's); the Inventor's own work lives in PLAN.md. A slot marked `· WORKING` is never touched by anyone else.
 

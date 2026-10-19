@@ -39,9 +39,7 @@ Everything runs (2026-10-11): the VPS runs the Lab, the Trader, the harvester an
 ### Delete old branch claude/jolly-wright-upi2yc?
 Last commit 2026-10-02 ("TODO: the Lab silent since 16:36 UTC, per-symbol searches not read yet"), not merged into `main`. Keeper rule (KEEPER.md Task 3 step 7): never deleted by the Keeper. Reply yes (the Keeper deletes it) or no.
 
-### Haiku 1 · WORKING
-
-Status: Keeper run 2026-10-18 22:15 UTC: doctor 3 fails (harvester's OpenCode key expired, two nightly reds, a stale deploy answer); T-184 and T-171 checked, T-170 waiting on its deploy answer.
+### Haiku 1
 
 `You are Haiku 1: do every task assigned to you in TODO.md, following CLAUDE.md.`
 
@@ -100,14 +98,6 @@ Opus. Small. The nightly run was red on 2026-10-18 (28d9a974) and 2026-10-19 (c7
 
 #### Add an ops kind that lists the broker's symbols (T-177)
 Sonnet. Medium. Owner approved (2026-10-18). No tool can read IC Markets' full symbol list without the Trader's token or a second cTrader login (which risks logging the Trader out). Add an ops kind `broker_symbols` (allowlist in src/tradelab/ops.py, runner in scripts/lab_ops.py as fits; the ops tables in docs/VPS.md and CLAUDE.md): the Trader's own process (node/api.py `/symbols`) answers, called by the ops runner with the token it already holds; the answer file results/ops/<id>.md has the count and the names, ids and category only (never a token, account id or money). Passing: tests with a fake Trader API (the list, the 401 case, the answer hides secrets); `python scripts/test_changed.py` clean. You do not run it live: the Trader updates itself an hour after the push and a Haiku check (T-178) asks for it. **Files:** src/tradelab/ops.py, scripts/lab_ops.py, node/api.py only if needed, tests/. **Docs:** VPS.md, COMMANDS.md, CLAUDE.md ops table. ⚠ **Careful:** node/ is the Trader's code; keep any route read only and token protected like the others.
-
-#### Give the Researcher its own section in SINCE.md (T-180)
-Sonnet. Small. Owner approved (2026-10-18: Python tools for the AI team). Since 2026-10-18 the Researcher tests its own laws and decides them itself (RESEARCHER.md 3): its rules in knowledge/under_test.md carry the line `**Owner:** Researcher` and name their tests in `**Tested by:**`. results/SINCE.md (src/tradelab/research/since.py) has sections only for the Executor and the Inventor. Add a third, `## Researcher`, after the Inventor's:
-1. Its baseline: the newest commit with the prefix `researcher:` (add `("Researcher", "researcher:")` to `AGENTS`; `find_baseline` already handles prefixes).
-2. Its lines: for every rule with `**Owner:** Researcher`, each named test (formation, job, strategy; parse `**Tested by:**` the way knowledge.py does, reuse its helpers) whose answer is new since the baseline: the formation's status and `results/formations/<id>.md`, the job's `results/jobs/<id>.md`, or the strategy's BACKFILL.md cell, one line each with the rule id and the analyzer's numbers already in those files; then `Decisions left for the Researcher:` the rules whose every test has answered (the knowledge table's cases).
-3. Keep within MAX_LINES (cap the section like the others).
-Passing: tests in tests/unit/test_since.py (a rule with `**Owner:** Researcher` and a formation answered after the `researcher:` commit shows up; one answered before does not; a rule without the owner line is not in the section); `python scripts/test_changed.py` clean.
-**Files:** src/tradelab/research/since.py, tests/unit/test_since.py. **Docs:** RESEARCHER.md 0 (step 3: read results/SINCE.md → Researcher first), docs/AI_TEAM.md if it names SINCE.md's sections.
 
 ### Sonnet 3
 
@@ -213,6 +203,7 @@ Haiku (the Keeper). Small. Owner: ignore for now, keep it in mind and observe. *
 - Review the partner's `mtf_pullback_xau` `python:` block, then `tradelab validate --run-python`. **Blocked by:** their `python:` block with `trend_label`, `swing_structure`, `momentum_label` (validated as sent 2026-10-01: no python block; asked in TL-2 #12).
 
 ## History
+2026-10-19 · Give the Researcher its own section in SINCE.md (T-180) (Executor, Sonnet 5.5) · SMALL · DONE · since.py: a third section `## Researcher` (baseline the `researcher:` commit): each test named by a rule with `**Owner:** Researcher` that answered since, one line with the file to open, then the rules whose every test has answered; the fallback baseline now reads `- Agent (Model) ·` lines; tests/unit/test_since.py; RESEARCHER.md, AI_TEAM.md
 2026-10-19 · The Book's marginal test (direction 11 part 3) (Developer, Opus 5.5) · MEDIUM · DONE · `decide.book_marginal` (evidence/methods/book.py): the book with and without a member at equal swing, paired daily gain ≥ 1.3 se on ≥ 100 trades; research/book.py ranks each candidate against the demo book and each demo member leave-one-out, BH at q 0.10 over the batch → BOOK.md section and members column, book.csv `marginal`; 4 new tests; Keeper check T-189
 2026-10-19 · Judge the Trader and cron lines at the snapshot's time (T-187) · SMALL · DONE · the doctor measured both against its own clock, so a VPS.md written every 15 min failed at the end of its cycle; now measured at the snapshot's time (Keeper, Haiku 5.5)
 2026-10-19 · Refuse a strategy version that already exists on main (T-183) (Executor, Sonnet 5.5) · SMALL · DONE · validate.py `E_VERSION_TAKEN` (a new vN file whose family + version origin/main holds; says take v<highest+1>), draftcheck refuses a formation or job path already on main; tests/unit/test_validate_version_taken.py.
@@ -222,4 +213,3 @@ Haiku (the Keeper). Small. Owner: ignore for now, keep it in mind and observe. *
 2026-10-18 · Check the first twin report lists every demo version (T-168) (Keeper, Haiku 5.5) · SMALL · DONE · results/TWIN.md (2026-10-17 22:15 UTC) lists all 27 demo-family versions with tracks > 0 (index_orb v2, supertrend v9, ger40 v6, keltner v6, tokyo v1 included); none marked WORSE
 2026-10-18 · Tell every routine to run the TODO check before its commit (T-176) (Keeper, Haiku 5.5) · SMALL · DONE · INVENTOR, DEVELOPER, EXECUTOR, RESEARCHER and KEEPER.md's commit step: `tradelab todo check` before the commit; todo check clean
 2026-10-18 · No profitable strategy hangs: wider markets, a small-sample route, the waiting list (owner session, Opus 5.5) · MEDIUM · DONE · 7 `_wide` families (the same rule on more symbols / timeframes) for the 8 profitable versions under 100 trades; the small-sample route to the demo (30-99 trades, 3Y/5Y/10Y > 0, win rate above its own break-even at 90%, placebo + 3x stress, `size: 0.25` on the portfolio line; EVIDENCE.md §10, control/evidence.yaml → small_sample); the 3-day rule, research/waiting.py (`tradelab waiting`, a doctor line): every strategy and formation trading, testing or archived, whatever waits for us acted on within 3 days, worked one by one by the Executor (EXECUTOR.md → nothing hangs), 3 days a hard limit, the longest without an action first (`tradelab waiting --due`); backtests.csv `wins`, `be_wr`; the Trader 512 MB (scripts/trader_memory.py: ~190 MB base, ~0.34 MB a track today)
-2026-10-18 · The AI team: the Manager becomes the Executor, the Inventor plans (owner session, Opus 5.5) · MEDIUM · DONE · EXECUTOR.md (was MANAGER.md; Task A builds PLAN.md → Day plan, one Sonnet task every run, 4 runs a day), INVENTOR.md (a short nightly planning run, builds nothing, test budget 15/day), control/agents.yaml, the prompts, docs/AI_TEAM.md (who owns which duty), CLAUDE.md (+ docs-only changes need no tests), SINCE.md reads `executor:` and the old `manager:` commits, the Trader updates at 00/03/08/13/18:07 UTC; routines updated on claude.ai

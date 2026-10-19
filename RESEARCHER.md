@@ -27,7 +27,7 @@ history in `results/data/sentiment.csv`) and the free agents start the day's new
 2. **Set up the tools** (~1 min): `python3.12 -m venv .venv && .venv/bin/pip install -q -e ".[test]"`.
 3. **Read what changed since your last edition:** `git log -1 --format=%cI -- knowledge/compendium.md` is its time;
    `git log --since=<it> --name-only --format="%h %s" -- results/ strategies/ formations/ knowledge/ control/portfolio.yaml`
-   shows what the Lab and the agents did since. Then results/SINCE.md (both sections), results/SENTIMENT.md, the
+   shows what the Lab and the agents did since. Then results/SINCE.md (its own Researcher section first: the answers to the tests of your rules, then the Executor's and the Inventor's), results/SENTIMENT.md, the
    newest file in research/news/ (today's may still be running: then use yesterday's and say so in the edition),
    and the compendium itself.
 

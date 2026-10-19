@@ -1,6 +1,6 @@
 """results/SINCE.md (owner, 2026-10-09, I-016): what changed since the Executor's and the Inventor's last run.
 
-One section each for the Executor and the Inventor: what the Lab produced since that agent's last commit on `main`
+One section each for the Executor, the Inventor and the Researcher: what the Lab produced since that agent's last commit on `main`
 (`executor:` (the Manager's `manager:` before 2026-10-18) / `inventor:` commit prefixes; PLAN.md -> Last runs as the fallback), then the decisions left for it;
 after them one card per inbox file. Everything is read from the files the Lab publishes, compared with the same
 files at the agent's last commit (git), so it holds numbers the analyzer wrote and none of its own. At most
@@ -27,7 +27,7 @@ from ..archive import CELL, PERIODS, ROW
 log = logging.getLogger("tradelab.since")
 UTC = timezone.utc
 MAX_LINES = 80
-AGENTS = (("Executor", "(executor|manager):"), ("Inventor", "inventor:"))
+AGENTS = (("Executor", "(executor|manager):"), ("Inventor", "inventor:"), ("Researcher", "researcher:"))
 CAP = {"backfill": 4, "formations": 3, "evolver": 3, "imports": 3, "archive": 3, "switch": 2}     # lines a change
 QUIET, NB = "quiet:", "nb:"          # a change source returns its lines, or QUIET / NB + a label (merged into one line each)
 NOT_BUILT = "not built yet"
@@ -81,7 +81,7 @@ def find_baseline(root: Path, agent: str, prefix: str) -> Baseline:
         plan = (root / "PLAN.md").read_text(encoding="utf-8")
     except OSError:
         return b
-    m = re.search(rf"^- {agent} · (\d{{4}}-\d\d-\d\d)[ T~]+(\d\d:\d\d)", plan, re.M)
+    m = re.search(rf"^- {agent}(?: \([^)]*\))? · (\d{{4}}-\d\d-\d\d)[ T~]+(\d\d:\d\d)", plan, re.M)
     if m:
         sha = (b._git("rev-list", "-1", f"--before={m[1]} {m[2]}", "HEAD") or "").strip()
         if sha:
@@ -431,8 +431,42 @@ def inbox(root: Path, room: int) -> list[str]:
 
 # ---------------- the page ----------------
 
+def researcher_lines(root: Path, base: Baseline) -> list[str]:
+    """The Researcher's own rules (`**Owner:** Researcher` in knowledge/under_test.md): each named test whose answer
+    is new since its last run, one line each with the file to open; then the rules whose every test has answered."""
+    from ..knowledge import REF, TESTED, KIND_OK, _rules
+    new = base.changed("results/jobs", "results/formations", "results/BACKFILL.md")
+    bf = _backfill_rows(_read(root, "results/BACKFILL.md")) != _backfill_rows(base.text("results/BACKFILL.md") or "")
+    lines, ready = [], []
+    for title, block in _rules(_read(root, "knowledge/under_test.md")):
+        if "**Owner:** Researcher" not in block:
+            continue
+        m = TESTED.search(block)
+        refs = [(k, n) for k, n in REF.findall(m[1] if m else "") if k in ("formation", "job", "strategy") and KIND_OK[k](n)]
+        answered = 0
+        for kind, name in refs:
+            rel = f"results/formations/{name}.md" if kind == "formation" else f"results/jobs/{name}.md" if kind == "job" else ""
+            if rel and (Path(root) / rel).exists():
+                answered += 1
+                if new.get(rel, "D") != "D":
+                    head = next((l.lstrip("# ").strip() for l in _read(root, rel).splitlines() if l.strip()), "")
+                    lines.append(f"- {title.split(' ')[0]}: {kind} {name} answered → {rel}: {head[:90]}")
+            elif kind == "strategy" and (Path(root) / "strategies" / name).is_dir():
+                if bf:
+                    lines.append(f"- {title.split(' ')[0]}: strategy {name} backfill moved → results/BACKFILL.md")
+        if refs and answered == len(refs):
+            ready.append(title.split(" ")[0])
+    lines = lines[:CAP["backfill"] + 3] or [QUIET + "answers to the Researcher's tests"]
+    return lines + ["", "Decisions left for the Researcher:", "- rules whose every test has answered (RESEARCHER.md 3): " + (", ".join(ready[:8]) if ready else "none")]
+
+
 def section(root: Path, agent: str, prefix: str) -> list[str]:
     base = find_baseline(root, agent, prefix)
+    if agent == "Researcher":
+        since = f"since its last run ({base.at}, {base.sha[:7]})" if base.sha else "no earlier run found: all of it counts as new"
+        got = researcher_lines(root, base)
+        quiet = got[0].startswith(QUIET)
+        return [f"## Researcher: {since}"] + ([f"- nothing new: {got[0][len(QUIET):]}"] + got[1:] if quiet else got)
     since = f"since its last run ({base.at}, {base.sha[:7]})" if base.sha else "no earlier run found: all of it counts as new"
     lines, quiet, unbuilt = [f"## {agent}: {since}"], [], []
     for fn in (backfill, formations, jobs, evolver, imports, archived, switches, from_formations):

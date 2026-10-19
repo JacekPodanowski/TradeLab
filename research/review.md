@@ -1,7 +1,7 @@
 ---
-at: 2026-10-19 14:40 UTC
+at: 2026-10-19 17:10 UTC
 lab: not checked (the Keeper's)
-by: Developer (Opus 5.5)
+by: Executor (Sonnet 5.5)
 ---
-# The Book can now say who raises the demo book
-**results/BOOK.md now has the marginal test** (direction 11 part 3, `decide.book_marginal`): each candidate is set against the demo book, and each demo member against the other members, by the book's swing score at equal swing with and without it. **Those that raise the demo book by at least 1.3 standard errors (on ≥ 100 trades) are named on top**, with a Benjamini-Hochberg column at q 0.10 over everything tested together, and the demo members the book would do better without are named too. The Lab writes it with its next daily Book pass; the Keeper checks the first one (T-189). Nothing joins or leaves the demo by itself: the Researcher reads it, and part 4 (the allocation) is next.
+# Gold's Donchian v8 now trades on the demo
+**xauusd_h4_donchian v8 passed its placebo (p 0.001), timing (p 0.001) and 3x stress** (10Y +0.332R a trade ±0.146 on 189 trades; 3Y +0.51R on 112), so it is on the demo; it is a gold long beside breakout_ema v4, supertrend v13 and keltner v13, and the risk book sizes them together. **Haiku 1's stale lock is cleared** so the Keeper's four checks can run, and **the Researcher has its own section in SINCE.md**. The day plan has nothing left to build (10 of 14 sent). **T-174 (the swing-score tolerance) still waits for the owner's go**, and T-175 waits on it.

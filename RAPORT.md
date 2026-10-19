@@ -55,6 +55,8 @@ The date of the owner's last audit: when the owner reads the brief and clears th
 
 The Manager's section until 2026-10-18, when the Manager became the Executor (the entries below that date are the Manager's).
 
+- 2026-10-19 17:10 UTC · Gold's Donchian v8 passed placebo, timing and 3x stress, so it trades on the demo beside the other gold longs (the risk book sizes them). I cleared Haiku 1's stale lock so the Keeper's checks can run, and gave the Researcher its own SINCE.md section (T-180). T-174 still waits for the owner's go.
+
 - 2026-10-19 12:45 UTC · Read the two strength-gate jobs: no 10Y interval clears 0 (apex_wide +0.42 ±0.40, concretum_wide +0.78 ±0.75), so bet 3's rule archived apex, concretum and both wide copies; wrote donchian v8's why in worked.md. The one Sonnet task (T-174, loosening the switch rule) was refused by the permission check and is stopped for the owner.
 - 2026-10-19 07:40 UTC · Built donchian v8 (1.5R, the sweep won on 3Y/5Y/10Y) and the wide-breakouts job split in two (it was refused at 360 runs); put xauusd_h4_breakout_ema v4 and keltner v13 on the demo; supertrend stop sweep: 3 ATR stays (bet 5 dead). Added E_VERSION_TAKEN (T-183); waits on v8 and the two strength jobs.
 

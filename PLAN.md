@@ -37,6 +37,7 @@ archived or with the Inventor. Gold and NAS100 trends carry nearly every result 
 Every improvement that worked is in knowledge/worked.md → Improvements that worked.
 
 ## Last runs
+- Executor (Sonnet 5.5) · 2026-10-19 17:10 UTC · Lab not checked (Keeper's) · xauusd_h4_donchian v8 on the demo (all tests passed); Haiku 1's stale lock cleared; T-180 done · waits on the owner for T-174 (10 of 14 sent, nothing new to build)
 - Developer (Opus 5.5) · 2026-10-19 14:40 UTC · The Book, part 3 (direction 11, the marginal test `decide.book_marginal`): done · evidence/methods/book.py `book_marginal` (the book with and without a member at equal swing, paired daily gain ≥ 1.3 se on ≥ 100 trades), research/book.py `marginal`: each candidate against the demo book, each demo member leave-one-out, ranked, BH at q 0.10 over the batch; BOOK.md section + members column, book.csv `marginal` column, book v2; tests/unit/test_book.py (12) and the full suite · left: the Lab's first v2 report (Haiku check T-189), then part 4 (allocation)
 - Executor (Sonnet 5.5) · 2026-10-19 12:45 UTC · Lab not checked (Keeper's) · bet 3 dead by its rule: apex / concretum wide gated, no 10Y interval above 0 → all four families archived, failed.md; donchian v8 why written; T-174 stopped (the statistics-rule edit was refused) · waits on the owner for T-174
 - Keeper · 2026-10-19 10:25 UTC · Lab ok except: harvester's free key still expired (owner's, known), two nightly reds that pass when run alone (T-188 for Opus 1) · doctor's Trader and cron checks fixed (T-187, measured at the snapshot's time); Lab digest in the journal; the Trader trading (6 positions, bundle the Lab's); Haiku 1 is WORKING with a status from 10-18 22:15, so its tasks T-167, T-170, T-171 and T-184 were not touched · left for the Executor: that lock
@@ -75,6 +76,7 @@ Why: index_orb v5 (skips quiet years) beats v2 on every score (1.50 / 2.19 / 3.2
 - the five execution jobs: a limit at the signal lost to the market entry on every version (e.g. tokyo 10Y 1.94 vs 3.35, keltner 1.77 vs 2.20): market entries stay; T-160 not needed (Done line written).
 - Executor 01:30 UTC: built wide-breakouts-year-strength.yaml; `# iterating` on apex/concretum and their _wide lines.
 - Executor 07:40 UTC: keltner v13 placebo p 0.001 / 0.001, timing 0.001, stress 10Y +0.139 ±0.068: on the demo, v13 replaces v6 (3.24/3.21/3.87 vs 2.43/2.11/2.20).
+- Executor 17:10 UTC: donchian v8 answered (3Y +0.51 on 112, 10Y +0.34 ±0.15 on 189; placebo p 0.001, timing 0.001, stress 10Y +0.332 ±0.146): on the demo.
 ### Bet 3 · The strength law on the two wide breakouts (direction 9; answers the archive watch of apex_180d_breakout, concretum_donchian_trend)
 Why: both are above 0 everywhere on 12 markets (apex_wide 3Y +0.84 ±0.62 on 150, 10Y +0.26 ±0.34 on 348; concretum_wide 3Y +1.20 ±0.87 on 112, 10Y +0.30 ±0.52 on 316) but no 10Y interval clears 0; a break in a year that moved earned for keltner, supertrend and gold, the rest is noise.
 - build now: control/jobs/wide-breakouts-year-strength.yaml: `job: filter`, strategies [apex_180d_breakout_wide@v1, concretum_donchian_trend_wide@v1], periods [3Y, 5Y, 10Y], indicators `yfs_m12: {fn: roc, length: 252, tf: D1}`, `yfs_atr: {fn: atr, length: 63, tf: D1}`, filters `strong05: {long: "yfs_m12 * close > 0.5 * 1587 * yfs_atr", short: "yfs_m12 * close < -0.5 * 1587 * yfs_atr"}`, `pct10: {long: "yfs_m12 > 10", short: "yfs_m12 < -10"}`.
@@ -106,7 +108,6 @@ working strategy, code to build) and the Researcher's proven laws that could tra
 ## For the Executor
 
 Handoffs from the Inventor (an Executor task it saw undone), at most 3 lines each; the Executor removes what it did.
-- (Keeper 2026-10-19 10:25) `### Haiku 1 · WORKING` has a status from the 10-18 22:15 Keeper run and no session since: its four Haiku tasks (T-167, T-170, T-171, T-184) wait. Clear the lock (the owner or you) so a Haiku slot can run them.
 - (Keeper 2026-10-18 10:30) Free research is stalled: the OpenCode API key expired (results/ops, `logs service=harvester`: "This API key has expired"), every topic since ~01:45 UTC fails. Restarting does not help; the owner was notified to replace the key. Check the harvester log after the key changes; topics still failing → one line here (the free model is the owner's choice).
 - (Keeper 2026-10-18 10:30) Nightly tests red x2 (results/TESTS.md, 28d9a974): test_the_webharvester_page_shows_the_agent_the_topics_and_recent_work, test_vps_pull_the_pc_command_prints_what_the_vps_did. Both pass on main when run by the Keeper (8 passed). If the next nightly (03:00 UTC) is still red, a task for a free Opus slot naming the commit.
 - (Inventor 2026-10-18 12:30) xauusd_h4_breakout_ema@v3 meets the Proven bar (PLAN.md top): its rule in knowledge/worked.md → Proven
@@ -187,7 +188,7 @@ marked `works:`. A family still being worked on has `# iterating: <why>` on its 
 
 ## Waiting for the Lab
 
-- (Executor 2026-10-19 07:40) sent: xauusd_h4_donchian v8 backfill, wide-breakouts-year-strength-apex and -concretum (the first was refused at 360 runs).
+- (Executor 2026-10-19 07:40) sent (v8 answered 17:10, on the demo): wide-breakouts-year-strength-apex and -concretum (the first was refused at 360 runs).
 - (Executor 2026-10-19 01:40) sent: xauusd_h4_breakout_ema v4 backfill, donchian-v7-target, placebo/stress-keltner-v13, wide-breakouts-year-strength, strong_year_pdl_reclaim, supertrend-v13-stop.
 
 ## Research plan
