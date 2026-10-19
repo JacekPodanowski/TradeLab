@@ -20,4 +20,26 @@ indicators:
   fear_before: {fn: sentiment, field: fear_greed, lag: 6}
 detect: {long: 'time_is("17:00") and fear_before < 25 and fear - fear_before >= 10'}
 claim: {horizon: 28d, direction: with, move_atr: 2.0}
-status: untested
+status: needs_more_data
+results:
+  tested: '2026-10-19'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 108
+  excess_r: -0.221
+  ci: [-0.564, 0.123]
+  p: 0.27298
+  q: 0.6855
+  hit: 0.287
+  baseline_hit: 0.354
+  backtest:
+    trades: 174
+    e_r: -0.075
+    ci: [-0.292, 0.143]
+    pf: 0.89
+    total_r: -13.0
+    cost_atr: 0.02
+    bracket: not needed
+    screen: true
+  why: 'inconclusive: excess -0.22 R, q 0.686; as a trade -0.07R after costs on 174'
+  report: results/formations/law_fear_recovery_confirmed.md
