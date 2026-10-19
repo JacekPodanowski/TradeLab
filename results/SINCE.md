@@ -2,12 +2,12 @@
 
 What the Lab produced since the Executor's and the Inventor's last run, then the decisions left for each. Read this first, open a report only for a line that needs it (EXECUTOR.md 0, INVENTOR.md 0). Written by lab-sync; numbers are the analyzer's.
 
-Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only (at the measured speed).
+Research queue: empty: the cores are free.
 
 ## Executor: since its last run (2026-10-19 07:15, d003c00)
 - backfill: 1 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
   - xauusd_h4_donchian@v8 (new): 3Y +0.51R/tr ±0.19 on 112 · 5Y +0.51R/tr ±0.18 on 117 · 10Y +0.34R/tr ±0.15 on 189
-- job answers: 5 new → results/jobs/<name>.md: auto-placebo-xauusd_h4_donchian-v8, auto-regime-keltner_breakout-v12, auto-regime-xauusd_h4_donchian-v8 …
+- job answers: 6 new → results/jobs/<name>.md: auto-placebo-xauusd_h4_donchian-v8, auto-regime-keltner_breakout-v12, auto-regime-xauusd_h4_donchian-v8 …
 - evolver: 1 search(es) → results/EVOLVER.md: 0 kept, 1 refused, 0 error(s)
 - version switches and improvements → control/portfolio.yaml, knowledge/worked.md: 2
   - xauusd_h4_donchian: pin ['v8'], prune ['v1', 'v2', 'v3', 'v4', 'v5', 'v6'] (was -, ['v2', 'v3', 'v4'])
@@ -29,7 +29,7 @@ Decisions left for the Executor:
 - formation verdicts: 2 new or moved → results/formations/INDEX.md:
   - law_fear_recovery_confirmed: needs_more_data (inconclusive: excess -0.22 R, q 0.686; as a trade -0.07R after costs on 174)
   - law_fear_recovery_confirmed_wide: needs_more_data (inconclusive: excess -0.05 R, q 1.000; as a trade +0.00R after costs on 355)
-- job answers: 15 new → results/jobs/<name>.md: auto-placebo-xauusd_h4_breakout_ema-v4, auto-placebo-xauusd_h4_donchian-v8, auto-regime-index_orb-v5 …
+- job answers: 16 new → results/jobs/<name>.md: auto-placebo-xauusd_h4_breakout_ema-v4, auto-placebo-xauusd_h4_donchian-v8, auto-regime-index_orb-v5 …
 - evolver: 3 search(es) → results/EVOLVER.md: 1 kept, 2 refused, 0 error(s)
   - index_orb: nothing (no evolution: no step better on train, at full and half steps)
 - drafts from the free agents → research/intake.jsonl: 3 archived
