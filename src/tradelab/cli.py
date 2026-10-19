@@ -993,6 +993,17 @@ def _book(args) -> int:
     return 0
 
 
+def _mood(args) -> int:
+    """tradelab mood: is extreme fear a streak or a spike (K-mass-007): episodes of the mood index from
+    results/data/sentiment.csv against random days and plain fear (research/mood.py)."""
+    from .paths import repo_root
+    from .research import mood
+    rows = mood.read(repo_root() / mood.CSV, args.index)
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    print(mood.report(rows, args.index, args.enter, args.stay, args.recover, args.days), end="")
+    return 0
+
+
 def _archive(args) -> int:
     """Move what doesn't work to archive/ (src/tradelab/archive.py), bring it back, or list what the rules suggest."""
     from . import archive as ar
@@ -1553,6 +1564,14 @@ def build_parser() -> argparse.ArgumentParser:
                                      "(results/BOOK.md)")
     bo.add_argument("--write", action="store_true", help="recompute now from the Lab's data (the Lab does it daily)")
     bo.set_defaults(fn=_book)
+    md = sub.add_parser("mood", help="the mood's history: how long extreme fear lasts, against random days "
+                                     "(results/data/sentiment.csv)")
+    md.add_argument("--index", choices=("fear_greed", "crypto"), default="fear_greed")
+    md.add_argument("--enter", type=float, default=25.0, help="an episode: the first close under this")
+    md.add_argument("--stay", type=float, default=40.0, help="count the closes still under this")
+    md.add_argument("--recover", type=float, default=50.0, help="count the closes until back above this")
+    md.add_argument("--days", type=int, default=5, help="the share of episodes under --stay at least this long")
+    md.set_defaults(fn=_mood)
     ar = sub.add_parser("archive", help="move a failed strategy / formation and its reports to archive/")
     a = ar.add_subparsers(dest="what", required=True)
     for kind in ("strategy", "formation"):
