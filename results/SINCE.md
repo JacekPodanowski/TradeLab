@@ -2,14 +2,14 @@
 
 What the Lab produced since the Executor's and the Inventor's last run, then the decisions left for each. Read this first, open a report only for a line that needs it (EXECUTOR.md 0, INVENTOR.md 0). Written by lab-sync; numbers are the analyzer's.
 
-Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only (at the measured speed).
+Research queue: empty: the cores are free.
 
 ## Executor: since its last run (2026-10-19 01:21, 26c08d3)
 - backfill: 1 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
   - xauusd_h4_breakout_ema@v4 (new): 3Y +0.43R/tr ±0.17 on 129 · 5Y +0.43R/tr ±0.17 on 134 · 10Y +0.28R/tr ±0.14 on 212
 - formation verdicts: 1 new or moved → results/formations/INDEX.md:
   - strong_year_pdl_reclaim: rejected (no edge: excess -0.00 R, 90% CI top +0.01 < 0.1; as a trade -0.05R after costs on 3978)
-- job answers: 8 new → results/jobs/<name>.md: auto-placebo-xauusd_h4_breakout_ema-v4, auto-regime-index_orb-v5, auto-regime-supertrend_ema200_trend-v13 …
+- job answers: 10 new → results/jobs/<name>.md: auto-placebo-xauusd_h4_breakout_ema-v4, auto-regime-index_orb-v5, auto-regime-supertrend_ema200_trend-v13 …
 - evolver: 2 search(es) → results/EVOLVER.md: 1 kept, 1 refused, 0 error(s)
   - index_orb: nothing (no evolution: no step better on train, at full and half steps)
 - archived: 1 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
@@ -28,7 +28,7 @@ Decisions left for the Executor:
   - xauusd_h4_breakout_ema@v4 (new): 3Y +0.43R/tr ±0.17 on 129 · 5Y +0.43R/tr ±0.17 on 134 · 10Y +0.28R/tr ±0.14 on 212
 - formation verdicts: 1 new or moved → results/formations/INDEX.md:
   - strong_year_pdl_reclaim: rejected (no edge: excess -0.00 R, 90% CI top +0.01 < 0.1; as a trade -0.05R after costs on 3978)
-- job answers: 8 new → results/jobs/<name>.md: auto-placebo-xauusd_h4_breakout_ema-v4, auto-regime-index_orb-v5, auto-regime-supertrend_ema200_trend-v13 …
+- job answers: 10 new → results/jobs/<name>.md: auto-placebo-xauusd_h4_breakout_ema-v4, auto-regime-index_orb-v5, auto-regime-supertrend_ema200_trend-v13 …
 - evolver: 2 search(es) → results/EVOLVER.md: 1 kept, 1 refused, 0 error(s)
   - index_orb: nothing (no evolution: no step better on train, at full and half steps)
 - drafts from the free agents → research/intake.jsonl: 3 archived
