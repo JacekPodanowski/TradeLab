@@ -1,0 +1,8 @@
+{
+ "screen.evolver.halving.eta": {
+  "at": "2026-10-09T12:22:11+00:00",
+  "from": 3,
+  "value": 4.0,
+  "why": "tighten: yield 0% < 10%"
+ }
+}

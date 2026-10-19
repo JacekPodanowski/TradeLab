@@ -11,6 +11,10 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-10-19 · **gold_day_session_trend** · 3Y +0.177R/tr on 182 works now, but 10Y -28.0R (-0.03R/tr) on 870: a new regime, or luck?; 7 days with the Inventor, no new version
 - strategy: 2026-10-19 · **ger40_ma_stack_rsi_engulf_long** · 3Y +0.099R/tr on 182 works now, but 10Y -1.9R (-0.00R/tr) on 537: a new regime, or luck?; 7 days with the Inventor, no new version
 - strategy: 2026-10-19 · **cta_month_turn_strong_year_f** · month turn +0.02R after costs on 635 (its wide formation -0.02R on 1000), control rejected: the rebalance is the drift, not an edge
+- strategy: 2026-10-19 · **concretum_donchian_trend_wide** · strength gate on 12 markets: 10Y interval still spans 0 (apex_wide +strong05 +0.37 ±0.40 on 279, pct10 +0.42 ±0.40 on 286; concretum_wide pct10 +0.78 ±0.75 on 212, 3Y 97 trades); 2026-10-19
+- strategy: 2026-10-19 · **concretum_donchian_trend** · strength gate on 12 markets: 10Y interval still spans 0 (apex_wide +strong05 +0.37 ±0.40 on 279, pct10 +0.42 ±0.40 on 286; concretum_wide pct10 +0.78 ±0.75 on 212, 3Y 97 trades); 2026-10-19
+- strategy: 2026-10-19 · **apex_180d_breakout_wide** · strength gate on 12 markets: 10Y interval still spans 0 (apex_wide +strong05 +0.37 ±0.40 on 279, pct10 +0.42 ±0.40 on 286; concretum_wide pct10 +0.78 ±0.75 on 212, 3Y 97 trades); 2026-10-19
+- strategy: 2026-10-19 · **apex_180d_breakout** · strength gate on 12 markets: 10Y interval still spans 0 (apex_wide +strong05 +0.37 ±0.40 on 279, pct10 +0.42 ±0.40 on 286; concretum_wide pct10 +0.78 ±0.75 on 212, 3Y 97 trades); 2026-10-19
 - strategy: 2026-10-18 · **xagusd_h1_ema_cross_wide** · 3Y -0.26R/tr ±0.14 on 152: loses now, the interval is below 0
 - strategy: 2026-10-18 · **rsi_trend_pullback** · 3Y +0.042R/tr on 1517 works now, but 10Y -159.2R (-0.03R/tr) on 4713: a new regime, or luck?; 7 days with the Inventor, no new version
 - strategy: 2026-10-18 · **gold_pullback_window** · 3Y +0.070R/tr on 1379 works now, but 10Y -596.4R (-0.13R/tr) on 4725: a new regime, or luck?; 7 days with the Inventor, no new version
@@ -576,8 +580,6 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - formation: 2026-10-05 · **nfp_first15_continuation** · no direction after NFP: excess -0.00 ATR on 192 events (90% CI [-0.10,+0.09]), q 0.98, no symbol or half positive; only volatility: 28% vs 18% reach 0.5 ATR
 
 ## Looks broken, not failed (never archived: a fix, or the Inventor)
-- strategy **apex_180d_breakout**: v1: 31 trades over 10Y (under 100): untestable, the rules are too narrow
-- strategy **concretum_donchian_trend**: v1: 41 trades over 10Y (under 100): untestable, the rules are too narrow
 - strategy **ftse_rebalance_auction_short**: v1: 40 trades over 10Y (under 100): untestable, the rules are too narrow
 - strategy **ftse_rebalance_auction_short_wide**: v1: 80 trades over 10Y (under 100): untestable, the rules are too narrow
 - strategy **index_event_day_ftse_uk100**: v1: 80 trades over 10Y (under 100): untestable, the rules are too narrow
@@ -591,8 +593,6 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - nothing
 
 ## With the Inventor (works now or overall, not both; archived after 7 days without a new version)
-- **apex_180d_breakout**: 10Y done with 31 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-19, iterating)
-- **concretum_donchian_trend**: 10Y done with 41 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-13, iterating)
 - **crypto_weekend_monday_continuation_f**: 3Y +0.070R/tr on 175 works now, but 10Y -37.3R (-0.06R/tr) on 574: a new regime, or luck? (with the Inventor since 2026-10-16)
 - **ftse_rebalance_auction_short**: 10Y done with 40 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-16)
 - **ftse_rebalance_auction_short_wide**: 10Y done with 80 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-18)

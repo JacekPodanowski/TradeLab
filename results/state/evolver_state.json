@@ -1,0 +1,1446 @@
+{
+ "search": null,
+ "done": {
+  "donchian_trend": {
+   "key": "donchian_trend@v1|2023-04-01|costs_v2|ev2",
+   "at": "2026-10-02T13:00:49+00:00",
+   "outcome": "refused",
+   "symbols": {
+    "BTCUSD": 1108,
+    "XAUUSD": 990,
+    "XTIUSD": 1137
+   },
+   "why": "no finding: best -XTIUSD (symbol): d +0.07R < 0.10 p=0.00164 (52 tried in the family)",
+   "search": "S-0057",
+   "duration_s": 1052.4,
+   "backtest_s": 0.0,
+   "backtests": 98,
+   "from_cells": 0
+  },
+  "ema_pullback": {
+   "key": "ema_pullback@v1|2023-04-01|costs_v2|ev2",
+   "at": "2026-10-02T13:52:50+00:00",
+   "outcome": "refused",
+   "symbols": {
+    "XAUUSD": 1114,
+    "NAS100": 1227,
+    "BTCUSD": 2020,
+    "EURUSD": 1085,
+    "XTIUSD": 1210
+   },
+   "why": "no finding: best -XTIUSD (symbol): d +0.02R < 0.10 p=0.0011 (113 tried in the family)",
+   "search": "S-0058",
+   "duration_s": 3058.0,
+   "backtest_s": 0.0,
+   "backtests": 348,
+   "from_cells": 0
+  },
+  "index_orb": {
+   "key": "index_orb@v5|costs_v3|climb4",
+   "at": "2026-10-19T01:42:27+00:00",
+   "outcome": "nothing",
+   "why": "no evolution: no step better on train, at full and half steps",
+   "search": "C-0313",
+   "duration_s": 1189.7,
+   "backtest_s": 317.5,
+   "backtests": 49,
+   "from_cells": 1
+  },
+  "intraday_momentum": {
+   "key": "intraday_momentum@v1|2023-04-01|costs_v2|ev2",
+   "at": "2026-10-02T14:05:41+00:00",
+   "outcome": "refused",
+   "symbols": {
+    "NAS100": 1099
+   },
+   "why": "no finding: best entry_time 15:30\u219215:00: p 0.0231 > level 0.000113 (LORD++ test 18, 0 earlier discoveries) (18 tried in the family)",
+   "search": "S-0060",
+   "duration_s": 452.0,
+   "backtest_s": 0.0,
+   "backtests": 40,
+   "from_cells": 0
+  },
+  "london_breakout": {
+   "key": "london_breakout@v1|2023-04-01|costs_v2|ev2",
+   "at": "2026-10-02T14:21:38+00:00",
+   "outcome": "refused",
+   "symbols": {
+    "EURUSD": 382,
+    "GBPUSD": 412,
+    "XAUUSD": 345
+   },
+   "why": "no finding: best +trend_h1_l: d +0.03R < 0.10 p=0.0758 (36 tried in the family)",
+   "search": "S-0061",
+   "duration_s": 895.2,
+   "backtest_s": 0.0,
+   "backtests": 84,
+   "from_cells": 0
+  },
+  "london_breakout_au": {
+   "key": "london_breakout_au@v1|2021-04-01|costs_v2|ev2|g5|cpcv6",
+   "at": "2026-10-06T17:25:34+00:00",
+   "outcome": "refused",
+   "symbols": {
+    "XAUUSD": 738
+   },
+   "why": "no finding: best +adx_min: d +0.05R < 0.10 p=0.0251 (67 tried in the family)",
+   "search": "S-0110",
+   "duration_s": 3.7,
+   "backtest_s": 0.0,
+   "backtests": 58,
+   "from_cells": 0
+  },
+  "pdh_pdl_sweep": {
+   "key": "pdh_pdl_sweep@v1|2023-04-01|costs_v2|ev2",
+   "at": "2026-10-02T14:48:17+00:00",
+   "outcome": "refused",
+   "symbols": {
+    "EURUSD": 776,
+    "GBPUSD": 830,
+    "XAUUSD": 704
+   },
+   "why": "no finding: best -EURUSD@M5: d +0.03R < 0.10 p=0.0123 (61 tried in the family)",
+   "search": "S-0063",
+   "duration_s": 1152.2,
+   "backtest_s": 0.0,
+   "backtests": 117,
+   "from_cells": 0
+  },
+  "rsi2_reversion": {
+   "key": "rsi2_reversion@v1|2023-04-01|costs_v2|ev2",
+   "at": "2026-10-02T15:16:01+00:00",
+   "outcome": "refused",
+   "symbols": {
+    "EURUSD": 2340,
+    "GBPUSD": 2304,
+    "USDJPY": 2258
+   },
+   "why": "no finding: best -M15 (timeframe): d +0.02R < 0.10 p=0.0329 (81 tried in the family)",
+   "search": "S-0064",
+   "duration_s": 1632.4,
+   "backtest_s": 0.0,
+   "backtests": 172,
+   "from_cells": 0
+  },
+  "squeeze_breakout": {
+   "key": "squeeze_breakout@v1|2023-04-01|costs_v2|ev2",
+   "at": "2026-10-02T15:56:33+00:00",
+   "outcome": "refused",
+   "symbols": {
+    "XAUUSD": 305,
+    "GBPUSD": 338,
+    "NAS100": 389,
+    "BTCUSD": 790,
+    "XTIUSD": 320
+   },
+   "why": "no finding: best min_squeeze_bars 6\u21923: d +0.02R < 0.10 p=0.0479 (76 tried in the family)",
+   "search": "S-0065",
+   "duration_s": 2400.3,
+   "backtest_s": 0.0,
+   "backtests": 266,
+   "from_cells": 0
+  },
+  "supertrend_adx": {
+   "key": "supertrend_adx@v1|2023-04-01|costs_v2|ev2",
+   "at": "2026-10-02T16:32:15+00:00",
+   "outcome": "refused",
+   "symbols": {
+    "BTCUSD": 1031,
+    "NAS100": 583,
+    "XAUUSD": 901,
+    "XTIUSD": 1095
+   },
+   "why": "no finding: best +adx_rising: trades 251 of 3610 < 60% (84 tried in the family)",
+   "search": "S-0066",
+   "duration_s": 2111.5,
+   "backtest_s": 0.0,
+   "backtests": 235,
+   "from_cells": 0
+  },
+  "vwap_reversion": {
+   "key": "vwap_reversion@v1|2023-04-01|costs_v2|ev2",
+   "at": "2026-10-02T12:42:45+00:00",
+   "outcome": "refused",
+   "symbols": {
+    "NAS100": 552,
+    "XAUUSD": 1073
+   },
+   "why": "no finding: best -XAUUSD (symbol): trades 552 of 1625 < 60% (37 tried in the family)",
+   "search": "S-0056",
+   "duration_s": 7042.1,
+   "backtest_s": 0.0,
+   "backtests": 48,
+   "from_cells": 0
+  },
+  "donchian_trend>XTIUSD": {
+   "key": "donchian_trend@v1>XTIUSD|2023-04-01|costs_v2|ev2",
+   "at": "2026-10-02T16:39:13+00:00",
+   "outcome": "refused",
+   "symbols": {
+    "XTIUSD": 1137
+   },
+   "why": "no finding: best channel 20\u219210: d +0.06R < 0.10 p=0.00418 (62 tried in the family)",
+   "search": "S-0067",
+   "duration_s": 385.1,
+   "backtest_s": 0.0,
+   "backtests": 32,
+   "from_cells": 0
+  },
+  "donchian_trend>BTCUSD": {
+   "key": "donchian_trend@v1>BTCUSD|2023-04-01|costs_v2|ev2",
+   "at": "2026-10-02T16:46:40+00:00",
+   "outcome": "refused",
+   "symbols": {
+    "BTCUSD": 1108
+   },
+   "why": "no finding: best adx_min 18\u219216: d +0.02R < 0.10 p=0.0975 (72 tried in the family)",
+   "search": "S-0068",
+   "duration_s": 415.3,
+   "backtest_s": 0.0,
+   "backtests": 32,
+   "from_cells": 0
+  },
+  "donchian_trend>XAUUSD": {
+   "key": "donchian_trend@v1>XAUUSD|2023-04-01|costs_v2|ev2",
+   "at": "2026-10-02T16:54:38+00:00",
+   "outcome": "refused",
+   "symbols": {
+    "XAUUSD": 990
+   },
+   "why": "no finding: best +h4_trend_s: d +0.06R < 0.10 p=0.00262 (82 tried in the family)",
+   "search": "S-0069",
+   "duration_s": 446.1,
+   "backtest_s": 0.0,
+   "backtests": 32,
+   "from_cells": 0
+  },
+  "ema_pullback>BTCUSD": {
+   "key": "ema_pullback@v1>BTCUSD|2023-04-01|costs_v2|ev2",
+   "at": "2026-10-02T17:05:19+00:00",
+   "outcome": "refused",
+   "symbols": {
+    "BTCUSD": 2020
+   },
+   "why": "no finding: best swing_bars 5\u21928: d +0.03R < 0.10 p=0.00361 (126 tried in the family)",
+   "search": "S-0070",
+   "duration_s": 608.8,
+   "backtest_s": 0.0,
+   "backtests": 57,
+   "from_cells": 0
+  },
+  "ema_pullback>NAS100": {
+   "key": "ema_pullback@v1>NAS100|2023-04-01|costs_v2|ev2",
+   "at": "2026-10-02T17:14:56+00:00",
+   "outcome": "refused",
+   "symbols": {
+    "NAS100": 1227
+   },
+   "why": "no finding: best swing_bars 5\u21928: d +0.01R < 0.10 p=0.105 (137 tried in the family)",
+   "search": "S-0071",
+   "duration_s": 544.4,
+   "backtest_s": 0.0,
+   "backtests": 51,
+   "from_cells": 0
+  },
+  "ema_pullback>XTIUSD": {
+   "key": "ema_pullback@v1>XTIUSD|2023-04-01|costs_v2|ev2",
+   "at": "2026-10-02T17:24:32+00:00",
+   "outcome": "refused",
+   "symbols": {
+    "XTIUSD": 1210
+   },
+   "why": "no finding: best +fresh_trend: d +0.04R < 0.10 p=0.0848 (148 tried in the family)",
+   "search": "S-0072",
+   "duration_s": 544.5,
+   "backtest_s": 0.0,
+   "backtests": 51,
+   "from_cells": 0
+  },
+  "ema_pullback>XAUUSD": {
+   "key": "ema_pullback@v1>XAUUSD|2023-04-01|costs_v2|ev2",
+   "at": "2026-10-02T17:34:09+00:00",
+   "outcome": "refused",
+   "symbols": {
+    "XAUUSD": 1114
+   },
+   "why": "no finding: best swing_bars 5\u21928: d +0.02R < 0.10 p=0.0789 (159 tried in the family)",
+   "search": "S-0073",
+   "duration_s": 544.4,
+   "backtest_s": 0.0,
+   "backtests": 51,
+   "from_cells": 0
+  },
+  "ema_pullback>EURUSD": {
+   "key": "ema_pullback@v1>EURUSD|2023-04-01|costs_v2|ev2",
+   "at": "2026-10-02T17:44:50+00:00",
+   "outcome": "refused",
+   "symbols": {
+    "EURUSD": 1085
+   },
+   "why": "no finding: best +fresh_trend: d +0.07R < 0.10 p=0.00776 (172 tried in the family)",
+   "search": "S-0074",
+   "duration_s": 608.4,
+   "backtest_s": 0.0,
+   "backtests": 57,
+   "from_cells": 0
+  },
+  "london_breakout>GBPUSD": {
+   "key": "london_breakout@v1>GBPUSD|2023-04-01|costs_v2|ev2",
+   "at": "2026-10-02T17:51:16+00:00",
+   "outcome": "refused",
+   "symbols": {
+    "GBPUSD": 412
+   },
+   "why": "no finding: best +trend_h1_l: d +0.07R < 0.10 p=0.0471 (45 tried in the family)",
+   "search": "S-0075",
+   "duration_s": 353.3,
+   "backtest_s": 0.0,
+   "backtests": 28,
+   "from_cells": 0
+  },
+  "london_breakout>EURUSD": {
+   "key": "london_breakout@v1>EURUSD|2023-04-01|costs_v2|ev2",
+   "at": "2026-10-02T17:58:12+00:00",
+   "outcome": "refused",
+   "symbols": {
+    "EURUSD": 382
+   },
+   "why": "no finding: best +trend_h1_l: d +0.04R < 0.10 p=0.17 (54 tried in the family)",
+   "search": "S-0076",
+   "duration_s": 383.0,
+   "backtest_s": 0.0,
+   "backtests": 28,
+   "from_cells": 0
+  },
+  "pdh_pdl_sweep>GBPUSD": {
+   "key": "pdh_pdl_sweep@v1>GBPUSD|2023-04-01|costs_v2|ev2",
+   "at": "2026-10-02T18:06:12+00:00",
+   "outcome": "refused",
+   "symbols": {
+    "GBPUSD": 830
+   },
+   "why": "no finding: best -M5 (timeframe): d +0.10R < 0.10 p=0.00451 (73 tried in the family)",
+   "search": "S-0077",
+   "duration_s": 447.4,
+   "backtest_s": 0.0,
+   "backtests": 34,
+   "from_cells": 0
+  },
+  "pdh_pdl_sweep>EURUSD": {
+   "key": "pdh_pdl_sweep@v1>EURUSD|2023-04-01|costs_v2|ev2",
+   "at": "2026-10-02T18:14:12+00:00",
+   "outcome": "refused",
+   "symbols": {
+    "EURUSD": 776
+   },
+   "why": "no finding: best -M5 (timeframe): d +0.10R < 0.10 p=0.00933 (85 tried in the family)",
+   "search": "S-0078",
+   "duration_s": 447.3,
+   "backtest_s": 0.0,
+   "backtests": 34,
+   "from_cells": 0
+  },
+  "pdh_pdl_sweep>XAUUSD": {
+   "key": "pdh_pdl_sweep@v1>XAUUSD|2023-04-01|costs_v2|ev2",
+   "at": "2026-10-02T18:21:09+00:00",
+   "outcome": "refused",
+   "symbols": {
+    "XAUUSD": 704
+   },
+   "why": "no finding: best +rsi_div_l: d +0.00R < 0.10 p=0.16 (96 tried in the family)",
+   "search": "S-0079",
+   "duration_s": 384.9,
+   "backtest_s": 0.0,
+   "backtests": 34,
+   "from_cells": 0
+  },
+  "rsi2_reversion>EURUSD": {
+   "key": "rsi2_reversion@v1>EURUSD|2023-04-01|costs_v2|ev2",
+   "at": "2026-10-02T18:34:40+00:00",
+   "outcome": "refused",
+   "symbols": {
+    "EURUSD": 2340
+   },
+   "why": "no finding: best +not_strong_trend: d +0.02R < 0.10 p=0.0292 (93 tried in the family)",
+   "search": "S-0080",
+   "duration_s": 778.1,
+   "backtest_s": 0.0,
+   "backtests": 52,
+   "from_cells": 0
+  },
+  "rsi2_reversion>GBPUSD": {
+   "key": "rsi2_reversion@v1>GBPUSD|2023-04-01|costs_v2|ev2",
+   "at": "2026-10-02T18:45:56+00:00",
+   "outcome": "refused",
+   "symbols": {
+    "GBPUSD": 2304
+   },
+   "why": "no finding: best -M15 (timeframe): d +0.02R < 0.10 p=0.0533 (105 tried in the family)",
+   "search": "S-0081",
+   "duration_s": 614.2,
+   "backtest_s": 0.0,
+   "backtests": 51,
+   "from_cells": 0
+  },
+  "rsi2_reversion>USDJPY": {
+   "key": "rsi2_reversion@v1>USDJPY|2023-04-01|costs_v2|ev2",
+   "at": "2026-10-02T18:56:12+00:00",
+   "outcome": "refused",
+   "symbols": {
+    "USDJPY": 2258
+   },
+   "why": "no finding: best -M15 (timeframe): d +0.01R < 0.10 p=0.137 (116 tried in the family)",
+   "search": "S-0082",
+   "duration_s": 522.1,
+   "backtest_s": 0.0,
+   "backtests": 49,
+   "from_cells": 0
+  },
+  "squeeze_breakout>BTCUSD": {
+   "key": "squeeze_breakout@v1>BTCUSD|2023-04-01|costs_v2|ev2",
+   "at": "2026-10-02T19:06:27+00:00",
+   "outcome": "refused",
+   "symbols": {
+    "BTCUSD": 790
+   },
+   "why": "no finding: best kc_mult 1.5\u21922.0: d +0.07R < 0.10 p=0.0505 (87 tried in the family)",
+   "search": "S-0083",
+   "duration_s": 521.4,
+   "backtest_s": 0.0,
+   "backtests": 49,
+   "from_cells": 0
+  },
+  "squeeze_breakout>NAS100": {
+   "key": "squeeze_breakout@v1>NAS100|2023-04-01|costs_v2|ev2",
+   "at": "2026-10-02T19:16:43+00:00",
+   "outcome": "refused",
+   "symbols": {
+    "NAS100": 389
+   },
+   "why": "no finding: best min_squeeze_bars 6\u21923: d +0.01R < 0.10 p=0.399 (97 tried in the family)",
+   "search": "S-0084",
+   "duration_s": 521.8,
+   "backtest_s": 0.0,
+   "backtests": 48,
+   "from_cells": 0
+  },
+  "squeeze_breakout>GBPUSD": {
+   "key": "squeeze_breakout@v1>GBPUSD|2023-04-01|costs_v2|ev2",
+   "at": "2026-10-02T19:26:58+00:00",
+   "outcome": "refused",
+   "symbols": {
+    "GBPUSD": 338
+   },
+   "why": "no finding: best min_squeeze_bars 6\u21923: d +0.06R < 0.10 p=0.0564 (107 tried in the family)",
+   "search": "S-0085",
+   "duration_s": 521.5,
+   "backtest_s": 0.0,
+   "backtests": 48,
+   "from_cells": 0
+  },
+  "squeeze_breakout>XTIUSD": {
+   "key": "squeeze_breakout@v1>XTIUSD|2023-04-01|costs_v2|ev2",
+   "at": "2026-10-02T19:38:56+00:00",
+   "outcome": "refused",
+   "symbols": {
+    "XTIUSD": 320
+   },
+   "why": "no finding: best -M15 (timeframe): p 0.0173 > level 1.76e-05 (LORD++ test 118, 0 earlier discoveries) (118 tried in the family)",
+   "search": "S-0086",
+   "duration_s": 623.9,
+   "backtest_s": 0.0,
+   "backtests": 49,
+   "from_cells": 0
+  },
+  "squeeze_breakout>XAUUSD": {
+   "key": "squeeze_breakout@v1>XAUUSD|2023-04-01|costs_v2|ev2",
+   "at": "2026-10-02T19:48:34+00:00",
+   "outcome": "refused",
+   "symbols": {
+    "XAUUSD": 305
+   },
+   "why": "no finding: best kc_mult 1.5\u21921.25: trades 132 of 305 < 60% (128 tried in the family)",
+   "search": "S-0087",
+   "duration_s": 545.4,
+   "backtest_s": 0.0,
+   "backtests": 48,
+   "from_cells": 0
+  },
+  "supertrend_adx>XTIUSD": {
+   "key": "supertrend_adx@v1>XTIUSD|2023-04-01|costs_v2|ev2",
+   "at": "2026-10-02T19:57:43+00:00",
+   "outcome": "refused",
+   "symbols": {
+    "XTIUSD": 1095
+   },
+   "why": "no finding: best +adx_rising: trades 52 of 1095 < 60% (95 tried in the family)",
+   "search": "S-0088",
+   "duration_s": 514.9,
+   "backtest_s": 0.0,
+   "backtests": 48,
+   "from_cells": 0
+  },
+  "supertrend_adx>BTCUSD": {
+   "key": "supertrend_adx@v1>BTCUSD|2023-04-01|costs_v2|ev2",
+   "at": "2026-10-02T20:06:49+00:00",
+   "outcome": "refused",
+   "symbols": {
+    "BTCUSD": 1031
+   },
+   "why": "no finding: best +adx_rising: d +0.09R < 0.10 p=0.225 (105 tried in the family)",
+   "search": "S-0089",
+   "duration_s": 482.6,
+   "backtest_s": 0.0,
+   "backtests": 47,
+   "from_cells": 0
+  },
+  "supertrend_adx>XAUUSD": {
+   "key": "supertrend_adx@v1>XAUUSD|2023-04-01|costs_v2|ev2",
+   "at": "2026-10-02T20:15:55+00:00",
+   "outcome": "refused",
+   "symbols": {
+    "XAUUSD": 901
+   },
+   "why": "no finding: best +adx_rising: trades 74 of 901 < 60% (115 tried in the family)",
+   "search": "S-0090",
+   "duration_s": 512.7,
+   "backtest_s": 0.0,
+   "backtests": 47,
+   "from_cells": 0
+  },
+  "supertrend_adx>NAS100": {
+   "key": "supertrend_adx@v1>NAS100|2023-04-01|costs_v2|ev2",
+   "at": "2026-10-02T20:25:02+00:00",
+   "outcome": "refused",
+   "symbols": {
+    "NAS100": 583
+   },
+   "why": "no finding: best +h4_trend_l: d +0.03R < 0.10 p=0.0134 (124 tried in the family)",
+   "search": "S-0091",
+   "duration_s": 512.8,
+   "backtest_s": 0.0,
+   "backtests": 42,
+   "from_cells": 0
+  },
+  "vwap_reversion>XAUUSD": {
+   "key": "vwap_reversion@v1>XAUUSD|2023-04-01|costs_v2|ev2",
+   "at": "2026-10-02T20:31:27+00:00",
+   "outcome": "refused",
+   "symbols": {
+    "XAUUSD": 1073
+   },
+   "why": "no finding: best +h1_flat: d +0.03R < 0.10 p=0.0619 (44 tried in the family)",
+   "search": "S-0092",
+   "duration_s": 351.2,
+   "backtest_s": 0.0,
+   "backtests": 24,
+   "from_cells": 0
+  },
+  "vwap_reversion>NAS100": {
+   "key": "vwap_reversion@v1>NAS100|2023-04-01|costs_v2|ev2",
+   "at": "2026-10-02T20:37:22+00:00",
+   "outcome": "refused",
+   "symbols": {
+    "NAS100": 552
+   },
+   "why": "no finding: best time_exit 2h\u21921h: d +0.01R < 0.10 p=0.268 (51 tried in the family)",
+   "search": "S-0093",
+   "duration_s": 321.0,
+   "backtest_s": 0.0,
+   "backtests": 24,
+   "from_cells": 0
+  },
+  "zz_pending_check": {
+   "key": "zz_pending_check@v1|2023-04-01|costs_v2|ev2",
+   "at": "2026-10-02T13:01:21+00:00",
+   "outcome": "refused",
+   "symbols": null,
+   "why": "evidence (backfill IS): parent n=1, E +0.08 \u00b1-R; needs \u2265100 trades",
+   "search": null,
+   "duration_s": 0.0,
+   "backtest_s": 0.0,
+   "backtests": 0,
+   "from_cells": 0
+  },
+  "nas100_orb30_break": {
+   "key": "nas100_orb30_break@v1|costs_v3|climb4",
+   "at": "2026-10-15T06:17:28+00:00",
+   "outcome": "noise",
+   "why": "the climb finds as much on shuffled prices: gain +3.479R a trade; 2 of 12 shuffled paths at least as good (best +4.618), p \u2265 0.030 > 0.02",
+   "search": "C-0274",
+   "duration_s": 4615.8,
+   "backtest_s": 11854.7,
+   "backtests": 1670,
+   "from_cells": 0
+  },
+  "nas100_orb_retrace": {
+   "key": "nas100_orb_retrace@v1|2021-04-01|costs_v2|ev2|g5|cpcv6",
+   "at": "2026-10-06T17:25:34+00:00",
+   "outcome": "refused",
+   "symbols": {
+    "NAS100": 245
+   },
+   "why": "no finding: best break_frac 0.25\u21920.0: p 0.136 > level 6.92e-05 (LORD++ test 30, 0 earlier discoveries) (30 tried in the family)",
+   "search": "S-0106",
+   "duration_s": 2.1,
+   "backtest_s": 0.0,
+   "backtests": 22,
+   "from_cells": 0
+  },
+  "nas100_overnight_drift": {
+   "key": "nas100_overnight_drift@v1|2021-04-01|costs_v2|ev2|g5|cpcv6",
+   "at": "2026-10-06T17:25:34+00:00",
+   "outcome": "refused",
+   "symbols": {
+    "NAS100": 859
+   },
+   "why": "no finding: best sl_atr 1.0\u21920.5: d +0.00R < 0.10 p=0.395 (12 tried in the family)",
+   "search": "S-0107",
+   "duration_s": 1.1,
+   "backtest_s": 0.0,
+   "backtests": 10,
+   "from_cells": 0
+  },
+  "tsmom_12m": {
+   "key": "tsmom_12m@v1|costs_v3|climb4",
+   "at": "2026-10-15T06:43:53+00:00",
+   "outcome": "too_few",
+   "why": "too few trades to check (each evolution under 100 on check)",
+   "search": "C-0280",
+   "duration_s": 276.7,
+   "backtest_s": 579.3,
+   "backtests": 492,
+   "from_cells": 7
+  },
+  "xauusd_asia_drift": {
+   "key": "xauusd_asia_drift@v1|costs_v3|climb4",
+   "at": "2026-10-15T06:55:57+00:00",
+   "outcome": "nothing",
+   "why": "no evolution: no step better on train, at full and half steps",
+   "search": "C-0284",
+   "duration_s": 141.6,
+   "backtest_s": 436.7,
+   "backtests": 48,
+   "from_cells": 0
+  },
+  "fx_ema_cross_daily_trend": {
+   "key": "fx_ema_cross_daily_trend@v1|costs_v3|climb4",
+   "at": "2026-10-15T06:53:13+00:00",
+   "outcome": "nothing",
+   "why": "no evolution holds on check: at least the base's score there, on a total above 0",
+   "search": "C-0282",
+   "duration_s": 527.6,
+   "backtest_s": 1630.0,
+   "backtests": 223,
+   "from_cells": 2
+  },
+  "sqpertrend_ema200_trend": {
+   "key": "supertrend_ema200_trend@v2|2021-04-01|costs_v2|ev2|g5|cpcv6",
+   "at": "2026-10-07T12:23:36+00:00",
+   "outcome": "refused",
+   "symbols": {
+    "BTCUSD": 254,
+    "XAUUSD": 251
+   },
+   "why": "no finding: best st_len 10\u219220: d +0.05R < 0.10 p=0.0424 (16 tried in the family)",
+   "search": "S-0116",
+   "duration_s": 31.8,
+   "backtest_s": 122.0,
+   "backtests": 20,
+   "from_cells": 1
+  },
+  "supertrend_ema200_trend>XAUUSD": {
+   "key": "supertrend_ema200_trend@v2>XAUUSD|2021-04-01|costs_v2|ev2|g5|cpcv6|tune2",
+   "at": "2026-10-09T13:16:17+00:00",
+   "outcome": "refused",
+   "symbols": {
+    "XAUUSD": 251
+   },
+   "why": "no finding: best st_mult 3.0\u21925.0: d +0.04R < 0.10 p=0.361 (58 tried in the family)",
+   "search": "S-0132",
+   "duration_s": 6.1,
+   "backtest_s": 7.1,
+   "backtests": 30,
+   "from_cells": 0
+  },
+  "supertrend_ema200_trend>BTCUSD": {
+   "key": "supertrend_ema200_trend@v2>BTCUSD|2021-04-01|costs_v2|ev2|g5|cpcv6|tune2",
+   "at": "2026-10-09T13:16:10+00:00",
+   "outcome": "refused",
+   "symbols": {
+    "BTCUSD": 254
+   },
+   "why": "no finding: best st_len 10\u219220: d +0.06R < 0.10 p=0.125 (48 tried in the family)",
+   "search": "S-0131",
+   "duration_s": 6.5,
+   "backtest_s": 7.3,
+   "backtests": 30,
+   "from_cells": 0
+  },
+  "ger40_orb": {
+   "key": "ger40_orb@v1|2021-04-01|costs_v2|ev2|g5|cpcv6|tune2",
+   "at": "2026-10-09T13:14:48+00:00",
+   "outcome": "refused",
+   "symbols": {
+    "GER40": 533
+   },
+   "why": "no finding: best min_bar_atr 0.05\u21920.15: trades 147 of 533 < 60% (28 tried in the family)",
+   "search": "S-0128",
+   "duration_s": 1.8,
+   "backtest_s": 0.0,
+   "backtests": 20,
+   "from_cells": 0
+  },
+  "d1_breakout_55_h4": {
+   "key": "d1_breakout_55_h4@v1|2021-04-01|costs_v2|ev2|g5|cpcv6",
+   "at": "2026-10-07T12:32:02+00:00",
+   "outcome": "error",
+   "symbols": null,
+   "why": "TraderError: HTTP 503: BLOCKED_PAYLOAD_TYPE: You are being rate limited",
+   "search": "S-0119",
+   "duration_s": 36.4,
+   "backtest_s": 59.1,
+   "backtests": 9,
+   "from_cells": 0
+  },
+  "supertrend_h1_siblings": {
+   "key": "supertrend_h1_siblings@v1|2021-04-01|costs_v2|ev2|g5|cpcv6",
+   "at": "2026-10-07T12:35:54+00:00",
+   "outcome": "error",
+   "symbols": null,
+   "why": "TraderError: HTTP 503: BLOCKED_PAYLOAD_TYPE: You are being rate limited",
+   "search": "S-0120",
+   "duration_s": 32.2,
+   "backtest_s": 0.0,
+   "backtests": 1,
+   "from_cells": 1
+  },
+  "supertrend_ema200_trend": {
+   "key": "supertrend_ema200_trend@v2|costs_v3|climb1",
+   "at": "2026-10-09T19:55:35+00:00",
+   "outcome": "new",
+   "why": "supertrend_ema200_trend@v4: sl_atr 5.0\u21923.0",
+   "search": "C-0141",
+   "duration_s": 308.7,
+   "backtest_s": 817.5,
+   "backtests": 148,
+   "from_cells": 6
+  },
+  "pwh_pwl_sweep_reversal_eurusd_wide_f": {
+   "key": "pwh_pwl_sweep_reversal_eurusd_wide_f@v1|2021-04-01|costs_v2|ev2|g5|cpcv6",
+   "at": "2026-10-09T12:58:23+00:00",
+   "outcome": "refused",
+   "symbols": {
+    "EURUSD": 622
+   },
+   "why": "no finding: best tp_atr 1.5\u21921.95: d +0.02R < 0.10 p=0.205 (10 tried in the family)",
+   "search": "S-0123",
+   "duration_s": 19.1,
+   "backtest_s": 51.5,
+   "backtests": 30,
+   "from_cells": 4
+  },
+  "orb_dynamic_range": {
+   "key": "orb_dynamic_range@v1|costs_v3|climb4",
+   "at": "2026-10-15T05:00:25+00:00",
+   "outcome": "nothing",
+   "why": "no evolution: no step better on train, at full and half steps",
+   "search": "C-0273",
+   "duration_s": 384.0,
+   "backtest_s": 1237.7,
+   "backtests": 72,
+   "from_cells": 2
+  },
+  "ichimoku_intraday": {
+   "key": "ichimoku_intraday@v1|2021-04-01|costs_v2|ev2|g5|cpcv6|tune2",
+   "at": "2026-10-09T14:48:08+00:00",
+   "outcome": "refused",
+   "symbols": {
+    "NAS100": 1237,
+    "XAUUSD": 1061
+   },
+   "why": "no finding: best -XAUUSD@M15: d +0.03R < 0.10 p=0.00568 (10 tried in the family)",
+   "search": "S-0134",
+   "duration_s": 63.1,
+   "backtest_s": 48.3,
+   "backtests": 58,
+   "from_cells": 7
+  },
+  "nas100_midday_long": {
+   "key": "nas100_midday_long@v1|costs_v3|climb4",
+   "at": "2026-10-15T06:24:40+00:00",
+   "outcome": "nothing",
+   "why": "no evolution holds on check: at least the base's score there, on a total above 0",
+   "search": "C-0277",
+   "duration_s": 164.6,
+   "backtest_s": 288.0,
+   "backtests": 194,
+   "from_cells": 0
+  },
+  "opening_range_breakout": {
+   "key": "opening_range_breakout@v1|costs_v3|climb4",
+   "at": "2026-10-15T04:51:45+00:00",
+   "outcome": "nothing",
+   "why": "no evolution: no step better on train, at full and half steps",
+   "search": "C-0271",
+   "duration_s": 211.1,
+   "backtest_s": 553.5,
+   "backtests": 72,
+   "from_cells": 2
+  },
+  "ema200_adx_gold_cross": {
+   "key": "ema200_adx_gold_cross@v1|costs_v3|climb4",
+   "at": "2026-10-15T06:19:10+00:00",
+   "outcome": "nothing",
+   "why": "no evolution: no step better on train, at full and half steps",
+   "search": "C-0275",
+   "duration_s": 102.7,
+   "backtest_s": 184.0,
+   "backtests": 106,
+   "from_cells": 0
+  },
+  "xauusd_h4_donchian": {
+   "key": "xauusd_h4_donchian@v8|costs_v3|climb4",
+   "at": "2026-10-19T07:24:33+00:00",
+   "outcome": "refused",
+   "why": "the base on train: 77 trades < 100",
+   "search": "C-0315",
+   "duration_s": 0.0,
+   "backtest_s": 0.0,
+   "backtests": 1,
+   "from_cells": 1
+  },
+  "xauusd_h4_breakout_ema": {
+   "key": "xauusd_h4_breakout_ema@v4|costs_v3|climb4",
+   "at": "2026-10-19T01:42:27+00:00",
+   "outcome": "refused",
+   "why": "the base on train: 83 trades < 100",
+   "search": "C-0314",
+   "duration_s": 0.0,
+   "backtest_s": 0.0,
+   "backtests": 1,
+   "from_cells": 1
+  },
+  "w52wh_long": {
+   "key": "w52wh_long@v1|costs_v3|climb4",
+   "at": "2026-10-15T03:33:50+00:00",
+   "outcome": "noise",
+   "why": "the climb finds as much on shuffled prices: gain +1.416R a trade; 2 of 64 shuffled paths at least as good (best +1.591), p \u2265 0.030 > 0.02",
+   "search": "C-0254",
+   "duration_s": 48715.0,
+   "backtest_s": 26394.1,
+   "backtests": 3917,
+   "from_cells": 1
+  },
+  "rsi_trend_pullback": {
+   "key": "rsi_trend_pullback@v1|costs_v3|climb4",
+   "at": "2026-10-15T06:37:16+00:00",
+   "outcome": "nothing",
+   "why": "no evolution holds on check: at least the base's score there, on a total above 0",
+   "search": "C-0278",
+   "duration_s": 751.1,
+   "backtest_s": 1746.1,
+   "backtests": 708,
+   "from_cells": 8
+  },
+  "nas100_monday_ny_long": {
+   "key": "nas100_monday_ny_long@v1|costs_v3|climb4",
+   "at": "2026-10-15T04:53:52+00:00",
+   "outcome": "nothing",
+   "why": "no evolution: no step better on train, at full and half steps",
+   "search": "C-0272",
+   "duration_s": 125.0,
+   "backtest_s": 340.6,
+   "backtests": 94,
+   "from_cells": 0
+  },
+  "golden_master": {
+   "key": "golden_master@v10|costs_v3|climb4",
+   "at": "2026-10-16T01:07:35+00:00",
+   "outcome": "nothing",
+   "why": "no evolution holds on check: at least the base's score there, on a total above 0",
+   "search": "C-0291",
+   "duration_s": 1874.5,
+   "backtest_s": 1060.1,
+   "backtests": 157,
+   "from_cells": 0
+  },
+  "crypto_donchian_trend": {
+   "key": "crypto_donchian_trend@v2|costs_v3|climb4",
+   "at": "2026-10-15T03:35:18+00:00",
+   "outcome": "refused",
+   "why": "the base on train: 77 trades < 100",
+   "search": "C-0256",
+   "duration_s": 3.2,
+   "backtest_s": 2.1,
+   "backtests": 2,
+   "from_cells": 0
+  },
+  "nas100_macd_session": {
+   "key": "nas100_macd_session@v4|costs_v3|climb4",
+   "at": "2026-10-18T08:57:29+00:00",
+   "outcome": "noise",
+   "why": "the climb finds as much on shuffled prices: gain +2.232R a trade; 2 of 2 shuffled paths at least as good (best +3.316), p \u2265 0.030 > 0.02",
+   "search": "C-0307",
+   "duration_s": 8275.5,
+   "backtest_s": 5265.7,
+   "backtests": 654,
+   "from_cells": 2
+  },
+  "bb_rsi_mean_reversion_h4": {
+   "key": "bb_rsi_mean_reversion_h4@v2|costs_v3|climb4",
+   "at": "2026-10-15T04:37:08+00:00",
+   "outcome": "noise",
+   "why": "the climb finds as much on shuffled prices: gain +2.141R a trade; 2 of 4 shuffled paths at least as good (best +3.925), p \u2265 0.030 > 0.02",
+   "search": "C-0260",
+   "duration_s": 1850.6,
+   "backtest_s": 3656.6,
+   "backtests": 1095,
+   "from_cells": 1
+  },
+  "ger40_h1_dual_ma_long_trend": {
+   "key": "ger40_h1_dual_ma_long_trend@v6|costs_v3|climb4",
+   "at": "2026-10-14T13:46:04+00:00",
+   "outcome": "nothing",
+   "why": "no evolution: no step better on train, at full and half steps",
+   "search": "C-0237",
+   "duration_s": 4.4,
+   "backtest_s": 0.0,
+   "backtests": 54,
+   "from_cells": 0
+  },
+  "chandelier_exit_trend": {
+   "key": "chandelier_exit_trend@v1|costs_v3|climb4",
+   "at": "2026-10-15T04:06:10+00:00",
+   "outcome": "too_few",
+   "why": "too few trades to check (each evolution under 100 on check)",
+   "search": "C-0259",
+   "duration_s": 183.5,
+   "backtest_s": 323.8,
+   "backtests": 148,
+   "from_cells": 2
+  },
+  "turtle_fixed_bracket": {
+   "key": "turtle_fixed_bracket@v2|costs_v3|climb4",
+   "at": "2026-10-15T06:53:33+00:00",
+   "outcome": "nothing",
+   "why": "no evolution: no step better on train, at full and half steps",
+   "search": "C-0283",
+   "duration_s": 18.3,
+   "backtest_s": 17.1,
+   "backtests": 66,
+   "from_cells": 0
+  },
+  "volatility_regime_momentum": {
+   "key": "volatility_regime_momentum@v1|costs_v3|climb4",
+   "at": "2026-10-15T04:47:08+00:00",
+   "outcome": "nothing",
+   "why": "no evolution: no step better on train, at full and half steps",
+   "search": "C-0269",
+   "duration_s": 113.0,
+   "backtest_s": 185.5,
+   "backtests": 228,
+   "from_cells": 0
+  },
+  "xauusd_d1_regime_pullback": {
+   "key": "xauusd_d1_regime_pullback@v1|costs_v3|climb4",
+   "at": "2026-10-15T04:48:06+00:00",
+   "outcome": "nothing",
+   "why": "no evolution: no step better on train, at full and half steps",
+   "search": "C-0270",
+   "duration_s": 47.3,
+   "backtest_s": 86.9,
+   "backtests": 60,
+   "from_cells": 0
+  },
+  "disc_nas100_h1_252699_up06_f": {
+   "key": "disc_nas100_h1_252699_up06_f@v1|costs_v3|climb4",
+   "at": "2026-10-15T04:43:21+00:00",
+   "outcome": "too_few",
+   "why": "too few trades to check (each evolution under 100 on check)",
+   "search": "C-0265",
+   "duration_s": 95.5,
+   "backtest_s": 175.1,
+   "backtests": 101,
+   "from_cells": 0
+  },
+  "gold_day_session_trend": {
+   "key": "gold_day_session_trend@v1|costs_v3|climb4",
+   "at": "2026-10-15T06:56:41+00:00",
+   "outcome": "nothing",
+   "why": "no evolution: no step better on train, at full and half steps",
+   "search": "C-0285",
+   "duration_s": 37.8,
+   "backtest_s": 67.9,
+   "backtests": 59,
+   "from_cells": 0
+  },
+  "index_trend_hold": {
+   "key": "index_trend_hold@v1|costs_v3|climb4",
+   "at": "2026-10-15T07:01:23+00:00",
+   "outcome": "nothing",
+   "why": "no evolution: no step better on train, at full and half steps",
+   "search": "C-0287",
+   "duration_s": 34.7,
+   "backtest_s": 55.2,
+   "backtests": 121,
+   "from_cells": 0
+  },
+  "ger40_late_lunch_long": {
+   "key": "ger40_late_lunch_long@v1|costs_v3|climb4",
+   "at": "2026-10-14T13:56:21+00:00",
+   "outcome": "too_few",
+   "why": "too few trades to check (each evolution under 100 on check)",
+   "search": "C-0247",
+   "duration_s": 133.3,
+   "backtest_s": 212.4,
+   "backtests": 153,
+   "from_cells": 1
+  },
+  "ger40_four_ema_long": {
+   "key": "ger40_four_ema_long@v2|costs_v3|climb4",
+   "at": "2026-10-14T14:01:23+00:00",
+   "outcome": "nothing",
+   "why": "no evolution: no step better on train, at full and half steps",
+   "search": "C-0251",
+   "duration_s": 68.9,
+   "backtest_s": 135.2,
+   "backtests": 115,
+   "from_cells": 0
+  },
+  "ger40_ma_stack_rsi_engulf_long": {
+   "key": "ger40_ma_stack_rsi_engulf_long@v1|costs_v3|climb4",
+   "at": "2026-10-15T06:44:15+00:00",
+   "outcome": "nothing",
+   "why": "no evolution: no step better on train, at full and half steps",
+   "search": "C-0281",
+   "duration_s": 22.9,
+   "backtest_s": 20.4,
+   "backtests": 59,
+   "from_cells": 0
+  },
+  "ichimoku_silver_h1": {
+   "key": "ichimoku_silver_h1@v1|costs_v3|climb4",
+   "at": "2026-10-14T14:00:16+00:00",
+   "outcome": "refused",
+   "why": "the base on train: 93 trades < 100",
+   "search": "C-0250",
+   "duration_s": 0.1,
+   "backtest_s": 0.0,
+   "backtests": 1,
+   "from_cells": 0
+  },
+  "h_turnaround_tuesday": {
+   "key": "h_turnaround_tuesday@v1|costs_v3|climb4",
+   "at": "2026-10-14T14:01:42+00:00",
+   "outcome": "nothing",
+   "why": "no evolution: no step better on train, at full and half steps",
+   "search": "C-0252",
+   "duration_s": 15.4,
+   "backtest_s": 15.7,
+   "backtests": 64,
+   "from_cells": 0
+  },
+  "keltner_breakout": {
+   "key": "keltner_breakout@v6|costs_v3|climb4",
+   "at": "2026-10-16T23:24:01+00:00",
+   "outcome": "nothing",
+   "why": "no evolution: no step better on train, at full and half steps",
+   "search": "C-0301",
+   "duration_s": 10.0,
+   "backtest_s": 0.0,
+   "backtests": 317,
+   "from_cells": 0
+  },
+  "ichimoku_gold_breakout": {
+   "key": "ichimoku_gold_breakout@v1|costs_v3|climb4",
+   "at": "2026-10-14T13:50:33+00:00",
+   "outcome": "too_few",
+   "why": "too few trades to check (each evolution under 100 on check)",
+   "search": "C-0243",
+   "duration_s": 207.8,
+   "backtest_s": 82.0,
+   "backtests": 199,
+   "from_cells": 1
+  },
+  "rsi2_index_cfd_dip": {
+   "key": "rsi2_index_cfd_dip@v1|costs_v3|climb4",
+   "at": "2026-10-15T04:43:48+00:00",
+   "outcome": "nothing",
+   "why": "no evolution: no step better on train, at full and half steps",
+   "search": "C-0266",
+   "duration_s": 24.6,
+   "backtest_s": 33.8,
+   "backtests": 74,
+   "from_cells": 0
+  },
+  "three_down_close_50sma": {
+   "key": "three_down_close_50sma@v1|costs_v3|climb4",
+   "at": "2026-10-15T04:45:08+00:00",
+   "outcome": "refused",
+   "why": "the base on train: 95 trades < 100",
+   "search": "C-0268",
+   "duration_s": 0.1,
+   "backtest_s": 0.0,
+   "backtests": 2,
+   "from_cells": 0
+  },
+  "ichimoku_dax_kumo": {
+   "key": "ichimoku_dax_kumo@v1|costs_v3|climb4",
+   "at": "2026-10-15T07:04:48+00:00",
+   "outcome": "too_few",
+   "why": "too few trades to check (each evolution under 100 on check)",
+   "search": "C-0288",
+   "duration_s": 197.7,
+   "backtest_s": 384.1,
+   "backtests": 297,
+   "from_cells": 2
+  },
+  "vwap_trend_pullback": {
+   "key": "vwap_trend_pullback@v1|costs_v3|climb4",
+   "at": "2026-10-14T13:46:04+00:00",
+   "outcome": "nothing",
+   "why": "no evolution holds on check: at least the base's score there, on a total above 0",
+   "search": "C-0239",
+   "duration_s": 7.8,
+   "backtest_s": 0.0,
+   "backtests": 140,
+   "from_cells": 0
+  },
+  "gold_friday_calendar_long": {
+   "key": "gold_friday_calendar_long@v1|costs_v3|climb4",
+   "at": "2026-10-14T13:54:07+00:00",
+   "outcome": "too_few",
+   "why": "too few trades to check (each evolution under 100 on check)",
+   "search": "C-0246",
+   "duration_s": 46.2,
+   "backtest_s": 62.2,
+   "backtests": 92,
+   "from_cells": 1
+  },
+  "gold_friday_reversal": {
+   "key": "gold_friday_reversal@v1|costs_v3|climb4",
+   "at": "2026-10-14T13:58:51+00:00",
+   "outcome": "nothing",
+   "why": "no evolution holds on check: at least the base's score there, on a total above 0",
+   "search": "C-0248",
+   "duration_s": 148.0,
+   "backtest_s": 260.2,
+   "backtests": 192,
+   "from_cells": 0
+  },
+  "gold_turn_of_month": {
+   "key": "gold_turn_of_month@v1|costs_v3|climb4",
+   "at": "2026-10-14T14:01:51+00:00",
+   "outcome": "nothing",
+   "why": "no evolution: no step better on train, at full and half steps",
+   "search": "C-0253",
+   "duration_s": 7.6,
+   "backtest_s": 3.9,
+   "backtests": 48,
+   "from_cells": 0
+  },
+  "index_tom_quarter_end": {
+   "key": "index_tom_quarter_end@v1|costs_v3|climb4",
+   "at": "2026-10-15T04:37:08+00:00",
+   "outcome": "refused",
+   "why": "the base on train: 99 trades < 100",
+   "search": "C-0261",
+   "duration_s": 0.1,
+   "backtest_s": 0.0,
+   "backtests": 3,
+   "from_cells": 0
+  },
+  "crypto_ma_momentum_d1": {
+   "key": "crypto_ma_momentum_d1@v1|costs_v3|climb4",
+   "at": "2026-10-14T13:46:04+00:00",
+   "outcome": "refused",
+   "why": "the base on train: 79 trades < 100",
+   "search": "C-0240",
+   "duration_s": 0.0,
+   "backtest_s": 0.0,
+   "backtests": 2,
+   "from_cells": 0
+  },
+  "vol_regime_momentum_d1": {
+   "key": "vol_regime_momentum_d1@v1|costs_v3|climb2",
+   "at": "2026-10-13T13:31:34+00:00",
+   "outcome": "gone",
+   "why": "strategies/vol_regime_momentum_d1/v1.tsf.yaml is gone (archived or removed)",
+   "search": "C-0212",
+   "duration_s": 5659.8,
+   "backtest_s": 414.0,
+   "backtests": 111,
+   "from_cells": 6
+  },
+  "tokyo_fix_gotobi": {
+   "key": "tokyo_fix_gotobi@v1|costs_v3|climb4",
+   "at": "2026-10-14T13:46:04+00:00",
+   "outcome": "nothing",
+   "why": "no evolution: no step better on train, at full and half steps",
+   "search": "C-0236",
+   "duration_s": 4.5,
+   "backtest_s": 0.0,
+   "backtests": 93,
+   "from_cells": 0
+  },
+  "gold_h4_donchian_2r": {
+   "key": "gold_h4_donchian_2r@v1|costs_v3|climb4",
+   "at": "2026-10-14T14:00:16+00:00",
+   "outcome": "too_few",
+   "why": "too few trades to check (each evolution under 100 on check)",
+   "search": "C-0249",
+   "duration_s": 83.6,
+   "backtest_s": 171.3,
+   "backtests": 100,
+   "from_cells": 0
+  },
+  "index_sma200_timing": {
+   "key": "index_sma200_timing@v1|costs_v3|climb4",
+   "at": "2026-10-15T04:40:20+00:00",
+   "outcome": "too_few",
+   "why": "too few trades to check (each evolution under 100 on check)",
+   "search": "C-0262",
+   "duration_s": 171.3,
+   "backtest_s": 402.1,
+   "backtests": 172,
+   "from_cells": 0
+  },
+  "stoch_daily_breakout_xauusd_h1": {
+   "key": "stoch_daily_breakout_xauusd_h1@v1|costs_v3|climb4",
+   "at": "2026-10-15T04:41:34+00:00",
+   "outcome": "nothing",
+   "why": "no evolution: no step better on train, at full and half steps",
+   "search": "C-0264",
+   "duration_s": 23.3,
+   "backtest_s": 17.9,
+   "backtests": 59,
+   "from_cells": 0
+  },
+  "nas100_macd_us_session": {
+   "key": "nas100_macd_us_session@v1|costs_v3|climb4",
+   "at": "2026-10-15T06:39:11+00:00",
+   "outcome": "too_few",
+   "why": "too few trades to check (each evolution under 100 on check)",
+   "search": "C-0279",
+   "duration_s": 110.3,
+   "backtest_s": 148.9,
+   "backtests": 191,
+   "from_cells": 0
+  },
+  "envelope_reversion_index": {
+   "key": "envelope_reversion_index@v1|costs_v3|climb4",
+   "at": "2026-10-15T04:41:04+00:00",
+   "outcome": "nothing",
+   "why": "no evolution: no step better on train, at full and half steps",
+   "search": "C-0263",
+   "duration_s": 39.9,
+   "backtest_s": 83.7,
+   "backtests": 116,
+   "from_cells": 0
+  },
+  "keltner_d1_trend": {
+   "key": "keltner_d1_trend@v2|costs_v3|climb4",
+   "at": "2026-10-16T02:37:18+00:00",
+   "outcome": "nothing",
+   "why": "no evolution: no step better on train, at full and half steps",
+   "search": "C-0294",
+   "duration_s": 101.0,
+   "backtest_s": 166.7,
+   "backtests": 153,
+   "from_cells": 1
+  },
+  "usdjpy_spx_selloff_rebound": {
+   "key": "usdjpy_spx_selloff_rebound@v1|costs_v3|climb4",
+   "at": "2026-10-15T04:02:56+00:00",
+   "outcome": "too_few",
+   "why": "too few trades to check (each evolution under 100 on check)",
+   "search": "C-0258",
+   "duration_s": 106.9,
+   "backtest_s": 184.9,
+   "backtests": 98,
+   "from_cells": 2
+  },
+  "golden_cross_h1_gold": {
+   "key": "golden_cross_h1_gold@v1|costs_v3|climb4",
+   "at": "2026-10-15T04:45:08+00:00",
+   "outcome": "nothing",
+   "why": "no evolution: no step better on train, at full and half steps",
+   "search": "C-0267",
+   "duration_s": 71.0,
+   "backtest_s": 149.6,
+   "backtests": 51,
+   "from_cells": 0
+  },
+  "keltner_first_pullback": {
+   "key": "keltner_first_pullback@v1|costs_v3|climb4",
+   "at": "2026-10-15T07:00:45+00:00",
+   "outcome": "nothing",
+   "why": "no evolution: no step better on train, at full and half steps",
+   "search": "C-0286",
+   "duration_s": 236.5,
+   "backtest_s": 357.4,
+   "backtests": 280,
+   "from_cells": 8
+  },
+  "tsmom_sign_12m_monthly": {
+   "key": "tsmom_sign_12m_monthly@v1|costs_v3|climb4",
+   "at": "2026-10-15T11:07:54+00:00",
+   "outcome": "nothing",
+   "why": "no evolution: no step better on train, at full and half steps",
+   "search": "C-0289",
+   "duration_s": 357.1,
+   "backtest_s": 977.6,
+   "backtests": 176,
+   "from_cells": 0
+  },
+  "pension_rebalance_month_end": {
+   "key": "pension_rebalance_month_end@v1|costs_v3|climb4",
+   "at": "2026-10-15T14:11:32+00:00",
+   "outcome": "too_few",
+   "why": "too few trades to check (each evolution under 100 on check)",
+   "search": "C-0290",
+   "duration_s": 209.0,
+   "backtest_s": 343.3,
+   "backtests": 267,
+   "from_cells": 10
+  },
+  "pgo_breakout_f": {
+   "key": "pgo_breakout_f@v1|costs_v3|climb4",
+   "at": "2026-10-16T02:35:30+00:00",
+   "outcome": "noise",
+   "why": "the climb finds as much on shuffled prices: gain +0.806R a trade; 2 of 2 shuffled paths at least as good (best +4.010), p \u2265 0.030 > 0.02",
+   "search": "C-0293",
+   "duration_s": 1135.4,
+   "backtest_s": 2140.7,
+   "backtests": 937,
+   "from_cells": 10
+  },
+  "usd_month_end_hedge_flow": {
+   "key": "usd_month_end_hedge_flow@v1|costs_v3|climb4",
+   "at": "2026-10-16T02:45:28+00:00",
+   "outcome": "too_few",
+   "why": "too few trades to check (each evolution under 100 on check)",
+   "search": "C-0295",
+   "duration_s": 484.1,
+   "backtest_s": 1017.5,
+   "backtests": 664,
+   "from_cells": 4
+  },
+  "williams_r_trend_pullback": {
+   "key": "williams_r_trend_pullback@v1|costs_v3|climb4",
+   "at": "2026-10-16T02:50:40+00:00",
+   "outcome": "too_few",
+   "why": "too few trades to check (each evolution under 100 on check)",
+   "search": "C-0296",
+   "duration_s": 307.1,
+   "backtest_s": 645.7,
+   "backtests": 294,
+   "from_cells": 0
+  },
+  "index_tiny_gap_fade": {
+   "key": "index_tiny_gap_fade@v1|costs_v3|climb4",
+   "at": "2026-10-16T03:37:22+00:00",
+   "outcome": "nothing",
+   "why": "no evolution: no step better on train, at full and half steps",
+   "search": "C-0297",
+   "duration_s": 114.8,
+   "backtest_s": 273.6,
+   "backtests": 80,
+   "from_cells": 2
+  },
+  "fx_carry_calm": {
+   "key": "fx_carry_calm@v1|costs_v3|climb4",
+   "at": "2026-10-16T07:30:25+00:00",
+   "outcome": "too_few",
+   "why": "too few trades to check (each evolution under 100 on check)",
+   "search": "C-0298",
+   "duration_s": 561.3,
+   "backtest_s": 1493.5,
+   "backtests": 252,
+   "from_cells": 8
+  },
+  "crypto_weekend_monday_continuation_f": {
+   "key": "crypto_weekend_monday_continuation_f@v1|costs_v3|climb4",
+   "at": "2026-10-16T11:52:10+00:00",
+   "outcome": "nothing",
+   "why": "no evolution: no step better on train, at full and half steps",
+   "search": "C-0299",
+   "duration_s": 459.7,
+   "backtest_s": 61.4,
+   "backtests": 74,
+   "from_cells": 2
+  },
+  "h_ichimoku_tk_cloud": {
+   "key": "h_ichimoku_tk_cloud@v1|costs_v3|climb4",
+   "at": "2026-10-17T16:13:30+00:00",
+   "outcome": "noise",
+   "why": "the climb finds as much on shuffled prices: gain +1.430R a trade; 2 of 77 shuffled paths at least as good (best +5.318), p \u2265 0.030 > 0.02",
+   "search": "C-0302",
+   "duration_s": 49204.9,
+   "backtest_s": 58375.0,
+   "backtests": 21243,
+   "from_cells": 14
+  },
+  "cta_month_turn_strong_year_f": {
+   "key": "cta_month_turn_strong_year_f@v1|costs_v3|climb4",
+   "at": "2026-10-18T09:54:29+00:00",
+   "outcome": "nothing",
+   "why": "no evolution holds on check: at least the base's score there, on a total above 0",
+   "search": "C-0308",
+   "duration_s": 2235.4,
+   "backtest_s": 5851.3,
+   "backtests": 603,
+   "from_cells": 28
+  },
+  "concretum_donchian_trend_wide": {
+   "key": "concretum_donchian_trend_wide@v1|costs_v3|climb4",
+   "at": "2026-10-18T10:44:07+00:00",
+   "outcome": "nothing",
+   "why": "no evolution: no step better on train, at full and half steps",
+   "search": "C-0309",
+   "duration_s": 283.9,
+   "backtest_s": 451.5,
+   "backtests": 218,
+   "from_cells": 7
+  },
+  "apex_180d_breakout_wide": {
+   "key": "apex_180d_breakout_wide@v1|costs_v3|climb4",
+   "at": "2026-10-18T11:38:53+00:00",
+   "outcome": "nothing",
+   "why": "no evolution holds on check: at least the base's score there, on a total above 0",
+   "search": "C-0310",
+   "duration_s": 3281.1,
+   "backtest_s": 4537.6,
+   "backtests": 556,
+   "from_cells": 24
+  },
+  "xrp_d1_bb_breakout_wide": {
+   "key": "xrp_d1_bb_breakout_wide@v1|costs_v3|climb4",
+   "at": "2026-10-18T11:40:18+00:00",
+   "outcome": "nothing",
+   "why": "no evolution: no step better on train, at full and half steps",
+   "search": "C-0311",
+   "duration_s": 81.4,
+   "backtest_s": 81.2,
+   "backtests": 136,
+   "from_cells": 4
+  },
+  "xrp_d1_adx_directional_wide": {
+   "key": "xrp_d1_adx_directional_wide@v1|costs_v3|climb4",
+   "at": "2026-10-18T11:42:59+00:00",
+   "outcome": "too_few",
+   "why": "too few trades to check (each evolution under 100 on check)",
+   "search": "C-0312",
+   "duration_s": 156.3,
+   "backtest_s": 151.8,
+   "backtests": 292,
+   "from_cells": 8
+  }
+ },
+ "seq": 315,
+ "lifecycle_day": "2026-10-19",
+ "noise_done": [
+  "C-0141"
+ ]
+}

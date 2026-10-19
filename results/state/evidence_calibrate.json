@@ -1,0 +1,13 @@
+{
+ "last": [
+  {
+   "hold": "moved 2026-10-09: at most one step per 30 days",
+   "key": "screen.evolver.halving.eta"
+  },
+  {
+   "hold": "0 forward outcomes since the last move (needs 10)",
+   "key": "decide.evolver_finding.online_fdr.alpha"
+  }
+ ],
+ "last_run": "2026-10-16T12:22:34+00:00"
+}
