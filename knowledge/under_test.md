@@ -9,33 +9,6 @@ comes in only with its test (knowledge/README.md).
 
 ## Trends
 
-### K-trends-001 · 1-12-month moves tend to continue (time-series momentum)
-**Rule:** A market that rose (fell) over the past 1-12 months tends to keep rising (falling) over the next months; the effect partly reverses beyond about a year.
-**Applies to:** equity indices, FX, commodities and bonds (58 futures, 1965-2009); days to months, so a context filter for us, not an intraday signal.
-**Source:** Moskowitz, T.J., Ooi, Y.H. & Pedersen, L.H. (2012), Time Series Momentum, Journal of Financial Economics 104(2). For BTC: K-crypto-002.
-**Evidence:** paper (widely replicated; the basis of CTA returns, K-algo-006).
-**Tested by:** strategy tsmom_12m (built 2026-10-06; backfill pending)
-**Result (strategy tsmom_12m, 2026-10-10):** v1 1Y +0.192 ±0.184R/tr, 66 trades n<100; 3Y +0.063 ±0.109R/tr, 207 trades; 5Y +0.078 ±0.084R/tr, 348 trades; 10Y -0.012 ±0.058R/tr, 677 trades · v2 1Y +0.170 ±0.132R/tr, 144 trades; 3Y +0.050 ±0.079R/tr, 447 trades; 5Y +0.013 ±0.058R/tr, 753 trades; 10Y -0.045 ±0.043R/tr, 1342 trades · v3 1Y +0.169 ±0.174R/tr, 78 trades n<100; 3Y +0.091 ±0.107R/tr, 242 trades; 5Y +0.085 ±0.080R/tr, 407 trades; 10Y -0.014 ±0.057R/tr, 760 trades → results/BACKFILL.md
-**Use:** optional filter for donchian_trend, supertrend_adx and ema_pullback: trade only in the direction of the sign of the last ~3-month return.
-
-### K-trends-004 · Short horizons reverse, medium horizons continue
-**Rule:** Over a week to a month, past winners tend to underperform past losers (reversal); over 3-12 months they keep outperforming (momentum, K-trends-001).
-**Applies to:** documented mainly on equities, internationally; the horizon split is the standard view across asset classes.
-**Source:** Jegadeesh, N. (1990), Journal of Finance 45(3); Lehmann, B. (1990), Quarterly Journal of Economics 105(1); Jegadeesh, Luo, Subrahmanyam & Titman, Short-Term Reversals and Longer-Term Momentum Around the World, SSRN 4069575.
-**Evidence:** paper.
-**Tested by:** formation nas100_down_week_long (the short-horizon reversal) and strategy tsmom_12m (the medium-horizon continuation)
-**Result (formation nas100_down_week_long, 2026-10-06):** rejected (archived): no edge: excess -0.07 R, 90% CI top +0.02 < 0.1; as a trade -0.09R after costs on 183 → results/formations/nas100_down_week_long.md
-**Result (strategy tsmom_12m, 2026-10-10):** v1 1Y +0.192 ±0.184R/tr, 66 trades n<100; 3Y +0.063 ±0.109R/tr, 207 trades; 5Y +0.078 ±0.084R/tr, 348 trades; 10Y -0.012 ±0.058R/tr, 677 trades · v2 1Y +0.170 ±0.132R/tr, 144 trades; 3Y +0.050 ±0.079R/tr, 447 trades; 5Y +0.013 ±0.058R/tr, 753 trades; 10Y -0.045 ±0.043R/tr, 1342 trades · v3 1Y +0.169 ±0.174R/tr, 78 trades n<100; 3Y +0.091 ±0.107R/tr, 242 trades; 5Y +0.085 ±0.080R/tr, 407 trades; 10Y -0.014 ±0.057R/tr, 760 trades → results/BACKFILL.md
-**Use:** why our reversal family (rsi2_reversion, vwap_reversion, pdh_pdl_sweep) and trend family (donchian_trend, supertrend_adx, ema_pullback) must be judged on their own horizons. No change to any file.
-
-### K-trends-010 · A breakdown inside a falling year loses: the gate's short side does not pay
-**Rule:** The mirror of K-trends-009 fails: a short on a downside break (a band, a channel) taken while the 12-month return is below 0 loses after costs; bear years rally hard and the late shorts are squeezed.
-**Applies to:** keltner_d1_trend (8 markets, the daily band), crypto_donchian_trend (bitcoin, ether), keltner_breakout (the H1/H4 band, weakest).
-**Source:** our own backfills (2026-10-17): keltner_d1_trend v4 10Y +21.5R on 400 against v3 +40.1R on 288 (its shorts about -0.17R), crypto_donchian_trend v4 +55.0R on 163 against v2 +67.8R on 126 (about -0.35R), keltner_breakout v10 +232.9R on 3,139 against v9 +268.7R on 2,205 (about -0.04R); Daniel & Moskowitz 2016 (momentum crashes come from the short side in rebounds) for the mechanism.
-**Evidence:** three versions' totals, not yet a strategy built on it.
-**Tested by:** strategy bear_year_breakdown_reversal (the daily breakdown bought inside a falling year)
-**Result (strategy bear_year_breakdown_reversal, 2026-10-17):** v1 1Y -0.385 ±0.331R/tr, 8 trades n<100; 3Y -0.145 ±0.269R/tr, 15 trades n<100; 5Y +0.033 ±0.140R/tr, 73 trades n<100; 10Y -0.097 ±0.105R/tr, 155 trades → results/BACKFILL.md
-
 ### K-trends-011 · Our trend edge grows with the size of the year's move
 **Rule:** Inside K-trends-009, a trend entry earns in proportion to the strength of the 12-month move: entries in a year moved more than ~10-25% carry the edge, entries in a barely rising (or falling) year earn about 0 or lose after costs.
 **Applies to:** keltner_breakout v9 (BTCUSD, XAUUSD, NAS100, GER40; oil the exception: K-trends-012), supertrend_ema200_trend v12 (BTCUSD, XAUUSD).
@@ -53,14 +26,6 @@ comes in only with its test (knowledge/README.md).
 **Result (job trend-mom12-strength-wide, 2026-10-17):** xauusd_h4_donchian@v6 base 5Y: +0.398 ±0.210R/tr, 131 trades screen ✓; xauusd_h4_donchian@v6 base 10Y: +0.194 ±0.162R/tr, 215 trades screen ✓; xauusd_h4_donchian@v6 +mom12_strong 5Y: +0.526 ±0.242R/tr, 100 trades screen ✓; xauusd_h4_donchian@v6 +mom12_strong 10Y: +0.312 ±0.190R/tr, 160 trades screen ✓; xauusd_h4_donchian@v6 -mom12_strong 5Y: -0.046 ±0.397R/tr, 32 trades n<100; xauusd_h4_donchian@v6 -mom12_strong 10Y: -0.084 ±0.290R/tr, 60 trades n<100; … 64 more → results/jobs/trend-mom12-strength-wide.md
 **Result (job supertrend-v13-sides, 2026-10-18):** supertrend_ema200_trend@v13 base 3Y: +0.298 ±0.127R/tr, 436 trades screen ✓; supertrend_ema200_trend@v13 base 5Y: +0.273 ±0.116R/tr, 512 trades screen ✓; supertrend_ema200_trend@v13 base 10Y: +0.271 ±0.105R/tr, 815 trades screen ✓; supertrend_ema200_trend@v13 +long_only 3Y: +0.289 ±0.131R/tr, 414 trades screen ✓; supertrend_ema200_trend@v13 +long_only 5Y: +0.284 ±0.127R/tr, 431 trades screen ✓; supertrend_ema200_trend@v13 +long_only 10Y: +0.267 ±0.107R/tr, 686 trades screen ✓; … 3 more → results/jobs/supertrend-v13-sides.md
 **Result (job gold-breakout-v3-target, 2026-10-18):** xauusd_h4_breakout_ema@v3 base 3Y: +0.457 ±0.228R/tr, 106 trades screen ✓; xauusd_h4_breakout_ema@v3 base 5Y: +0.417 ±0.224R/tr, 111 trades screen ✓; xauusd_h4_breakout_ema@v3 base 10Y: +0.267 ±0.173R/tr, 178 trades screen ✓; xauusd_h4_breakout_ema@v3 tp_r=1.5 3Y: +0.428 ±0.173R/tr, 129 trades screen ✓; xauusd_h4_breakout_ema@v3 tp_r=1.5 5Y: +0.430 ±0.170R/tr, 134 trades screen ✓; xauusd_h4_breakout_ema@v3 tp_r=1.5 10Y: +0.283 ±0.136R/tr, 212 trades screen ✓; … 6 more → results/jobs/gold-breakout-v3-target.md
-
-### K-trends-012 · Oil and gas rallies in a strong year are sold by the producers' hedges
-**Rule:** In oil and gas, a close above the upper Keltner band while the 12-month return is above +10% is followed by a fall, not a continuation: producers sell their output forward into strong rallies (hedging pressure), so the trend books' buying meets a natural seller.
-**Applies to:** XTIUSD, XNGUSD (H1, H4).
-**Source:** trend-mom12-strength (2026-10-17): keltner v9's oil breaks above +10% lose 10Y -0.247 ±0.160 on 138 (H1); de Roon, Nijman & Veld 2000 (hedging pressure in futures) for the mechanism.
-**Evidence:** one market's losing trades inside a filter job; the reverse trade not yet tested.
-**Tested by:** formation commodity_strong_year_band_fade
-**Result (formation commodity_strong_year_band_fade, 2026-10-17):** rejected (archived): no edge: excess -0.03 R, 90% CI top +0.04 < 0.1; as a trade -0.44R after costs on 674 → results/formations/commodity_strong_year_band_fade.md
 
 ### K-trends-013 · An opening-range break needs a year that moved
 **Rule:** NAS100's NY opening-range break (index_orb) earns only in a year whose 12-month move, either way, is more than half of its own volatility; in a quiet year (within ±0.5 vol) its breaks earn about 0. The year's direction does not matter (with it and against it both pay), unlike the trend rules (K-trends-009).
@@ -126,15 +91,6 @@ comes in only with its test (knowledge/README.md).
 ## Liquidity and stops
 
 ## Algo footprints
-
-### K-algo-006 · Managed-futures (CTA) returns are mostly 1-12-month trend following
-**Rule:** The returns of managed-futures funds and CTAs are largely explained by simple time-series momentum over 1-, 3- and 12-month lookbacks, so their collective flows follow multi-month trends and change slowly.
-**Applies to:** every liquid futures market: indices, FX, gold, oil; days to months.
-**Source:** Hurst, B., Ooi, Y.H. & Pedersen, L.H. (2013), Demystifying Managed Futures, Journal of Investment Management 11(3); the momentum itself: K-trends-001.
-**Evidence:** paper.
-**Tested by:** strategy tsmom_12m (built 2026-10-06: 12-month momentum on all 7 symbols, the CTA core signal; backfill pending)
-**Result (strategy tsmom_12m, 2026-10-10):** v1 1Y +0.192 ±0.184R/tr, 66 trades n<100; 3Y +0.063 ±0.109R/tr, 207 trades; 5Y +0.078 ±0.084R/tr, 348 trades; 10Y -0.012 ±0.058R/tr, 677 trades · v2 1Y +0.170 ±0.132R/tr, 144 trades; 3Y +0.050 ±0.079R/tr, 447 trades; 5Y +0.013 ±0.058R/tr, 753 trades; 10Y -0.045 ±0.043R/tr, 1342 trades · v3 1Y +0.169 ±0.174R/tr, 78 trades n<100; 3Y +0.091 ±0.107R/tr, 242 trades; 5Y +0.085 ±0.080R/tr, 407 trades; 10Y -0.014 ±0.057R/tr, 760 trades → results/BACKFILL.md
-**Use:** CTA flow is a slow tailwind for H1-H4 trend trades in the direction of the multi-month trend (optional filter for donchian_trend, supertrend_adx, ema_pullback), not an intraday signal.
 
 ## Costs and execution (facts our tools are built on)
 

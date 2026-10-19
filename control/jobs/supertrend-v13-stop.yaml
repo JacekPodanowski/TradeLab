@@ -1,0 +1,8 @@
+# Executor (Inventor's day plan 2026-10-19, bet 5), 2026-10-19. The 3-ATR stop was set on v4 (every year); with the strength
+# gate only trending years remain, where a wider stop may hold the flips longer. A value whose score beats 3.0's on 3Y, 5Y
+# and 10Y (>= 100 trades each) -> supertrend_ema200_trend/v15 = v13 + that sl_atr; else stop.
+job: sweep
+question: "Does supertrend_ema200_trend@v13 (strong years) earn more with a 2, 3, 4 or 5 ATR stop?"
+strategies: [supertrend_ema200_trend@v13]
+periods: [3Y, 5Y, 10Y]
+params: {sl_atr: [2.0, 3.0, 4.0, 5.0]}

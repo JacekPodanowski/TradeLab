@@ -1,0 +1,14 @@
+# Executor (Inventor's day plan 2026-10-19, bet 3), 2026-10-19. apex_180d_breakout_wide and concretum_donchian_trend_wide are
+# above 0 everywhere on 12 markets but no 10Y interval clears 0. A break in a year that moved earned for keltner, supertrend
+# and gold (K-trends-011); the rest is noise. A + side with >= 100 trades on 3Y, 5Y and 10Y, a score above base on 5Y and 10Y
+# and its 10Y interval above 0 -> <family>_wide/v2 = v1 + that gate; otherwise both are archived.
+job: filter
+question: "Does the year's strength (a 12-month move of > 0.5 of the yearly vol, or > 10%) rescue the two wide breakouts?"
+strategies: [apex_180d_breakout_wide@v1, concretum_donchian_trend_wide@v1]
+periods: [3Y, 5Y, 10Y]
+indicators:
+  yfs_m12: {fn: roc, length: 252, tf: D1}
+  yfs_atr: {fn: atr, length: 63, tf: D1}
+filters:
+  strong05: {long: "yfs_m12 * close > 0.5 * 1587 * yfs_atr", short: "yfs_m12 * close < -0.5 * 1587 * yfs_atr"}
+  pct10: {long: "yfs_m12 > 10", short: "yfs_m12 < -10"}

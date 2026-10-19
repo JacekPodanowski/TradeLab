@@ -1,0 +1,8 @@
+# Executor (Inventor's day plan 2026-10-19, bet 1), 2026-10-19. xauusd_h4_breakout_ema's 1.5R target scored above 2R in a
+# strong year (gold-breakout-v3-target); the sibling rule, the gated Donchian v7 (3Y only 95 trades), may too.
+# 1.5R with >= 100 trades on 3Y and a score above 2R's on 3Y and 5Y -> v8 = v7 + target_r 1.5; else stop.
+job: sweep
+question: "Does the gated gold Donchian break (v7) earn more, and reach 100 trades on 3Y, with a 1.5R target?"
+strategies: [xauusd_h4_donchian@v7]
+periods: [3Y, 5Y, 10Y]
+params: {target_r: [1.5, 2.0]}

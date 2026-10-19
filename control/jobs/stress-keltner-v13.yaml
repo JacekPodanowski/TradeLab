@@ -1,0 +1,20 @@
+# Executor (Inventor's day plan 2026-10-19, bet 2), 2026-10-19. A copy of the Lab's auto-stress job of keltner_breakout@v12
+# (same five markets), with v13.
+job: backtest
+question: Does keltner_breakout@v13 keep its result at 3 times the model's slippage?
+strategies:
+- keltner_breakout@v13
+periods:
+- 5Y
+- 10Y
+costs:
+  BTCUSD:
+    slippage: 30.0
+  XAUUSD:
+    slippage: 0.3
+  NAS100:
+    slippage: 1.5
+  XTIUSD:
+    slippage: 0.06
+  GER40:
+    slippage: 1.8

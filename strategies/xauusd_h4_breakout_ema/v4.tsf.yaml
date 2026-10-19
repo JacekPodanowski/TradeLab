@@ -1,0 +1,108 @@
+# Executor (Inventor's day plan bet 1), 2026-10-19. One change from its parent; the why is in meta.lineage.evidence.
+tsf: '1.2'
+meta:
+  id: xauusd_h4_breakout_ema
+  version: 4
+  name: Gold H4 breakout above the EMA 200, 12-month return above 10%, 1.5R target
+  author: inventor
+  created: '2026-10-19'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD H4. Long only. v1 (an H4 close above the channel high above the EMA 200) and one
+    change: no entry while golds 12-month (252 daily bars) return is negative. v3: v2 and one change: the 12-month gate asks
+    a return above 10%, not above 0. v4: v3 and one change: the target is 1.5R, not 2R.'
+  tags:
+  - trend
+  - breakout
+  - gold
+  - h4
+  - invented
+  lineage:
+    parent: xauusd_h4_breakout_ema@v3
+    origin: lab
+    changes:
+    - path: params.tp_r
+      from: 2.0
+      to: 1.5
+    evidence:
+      why: 'The job gold-breakout-v3-target (results/jobs/gold-breakout-v3-target.md, 2026-10-18): tp_r 1.5 scores 3.97
+        / 4.00 / 3.37 on 3Y / 5Y / 10Y against 2R''s 3.14 / 2.94 / 2.51, with more trades (3Y 129): in a strong year the
+        legs come fast and often stall at 1.5-2R. Proves: a higher score than v3 on 3Y and 5Y with >= 100 trades each;
+        kills: a lower score or under 100 trades on 3Y (the 1.5R was the sweep''s luck).'
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 240h
+params:
+  channel: 20
+  ema_len: 200
+  sl_atr: 2.0
+  tp_r: 1.5
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  dc:
+    fn: donchian
+    length: $channel
+  ema200:
+    fn: ema
+    length: $ema_len
+  mom_d:
+    fn: roc
+    length: 252
+    tf: D1
+filters:
+- name: uptrend
+  when: close > ema200
+- name: d1_mom12_up
+  when: mom_d > 10
+open:
+  long:
+    trigger: close > dc.upper[1]
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    r: $tp_r
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+    tp_r:
+      role: exit
+    channel:
+      role: entry
+      choices:
+      - 10
+      - 20
+      - 55
+    ema_len:
+      role: filter
+      choices:
+      - 100
+      - 200
+  constraints: []
+risk:
+  size: default

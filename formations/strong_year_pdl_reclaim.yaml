@@ -1,0 +1,24 @@
+# Executor (Inventor's day plan 2026-10-19, bet 4), 2026-10-19. The prior-day sweep failed ungated (pdh_sweep_reversal, excess
+# +0.03 ATR); the strength gate is the one new thing.
+formation: '1'
+id: strong_year_pdl_reclaim
+name: A reclaimed prior-day extreme in a strong year (the trend books buy the dip)
+kind: reversal
+source: {type: lead, ref: PLAN.md bet 4 2026-10-19, summary: 'A dip below yesterday''s low that closes back above it takes the stops beneath; in a year that moved more than half its vol the trend books that sized up buy it back, in a quiet year it is noise (K-trends-011).'}
+description: 'On an H1 bar between 07:00 and 20:00 UTC that trades below the prior day''s low (New York 17:00 rollover) and closes back above it, in a market whose 252-day move is more than half of its yearly volatility (ATR(63 d) x √252): long when the year is up; the mirror above the prior high when down. Claim: price moves 0.5 daily ATR further the same way within 1 day. Proves: confirmed with the strength gate; kills: no excess (the gate does not rescue the sweep).'
+market:
+  symbols: [XAUUSD, XAGUSD, NAS100, US500, GER40, UK100, JP225, BTCUSD, ETHUSD, USDJPY, EURUSD, GBPUSD]
+  timeframes: [H1]
+  context_timeframes: [D1]
+session:
+  timezone: UTC
+  windows:
+  - ['07:00', '20:00']
+indicators:
+  pd: {fn: prev_day, rollover: '17:00', timezone: America/New_York}
+  atr: {fn: atr, length: 14, tf: D1}
+  m12: {fn: roc, length: 252, tf: D1}
+  atr63: {fn: atr, length: 63, tf: D1}
+detect: {long: 'low < pd.low and close > pd.low and m12 * close > 0.5 * 1587 * atr63', short: 'high > pd.high and close < pd.high and m12 * close < -0.5 * 1587 * atr63'}
+claim: {horizon: 1d, direction: with, move_atr: 0.5}
+status: untested

@@ -97,6 +97,31 @@ def test_two_failing_topics_in_a_row_mean_the_limit(tmp_path, monkeypatch):
     assert hv.step(work, models=["m1"], now=later) == "reset"            # then the next topic
 
 
+KEY_EXPIRED = ("\x1b[0mThis API key has expired. Create a new API key in OpenCode Console and replace it in your client "
+               "or secret store.")
+
+
+def test_a_limit_named_by_opencode_waits_at_once_without_counting_the_topic(tmp_path, monkeypatch):
+    root, work = _setup(tmp_path)
+    hv.sync(root, work, root / "data")
+    monkeypatch.setattr(hv, "_agent", lambda cmd, work, timeout_s: KEY_EXPIRED)
+    assert hv.step(work, models=["m1", "m2"], now=NOW) == "limited"      # the first failure, no reset, no second try
+    st = hv.read_state(work)
+    assert st["limited_until"] == "2026-10-03T13:00:00Z" and "API key has expired" in st["limited_message"]
+    assert "tries" not in st["topics"].get("gold-asia", {}) and (work / "queue" / "gold-asia.md").exists()
+    assert hv.step(work, models=["m1"], now=NOW) == "limited"
+    hv._write_state(work, st)
+    root_report = hv.report([], {}, st)
+    assert "free limit hit (This API key has expired" in root_report and "waiting until 2026-10-03T13:00:00Z" in root_report
+
+
+def test_quota_hit_reads_the_reset_time_and_ignores_ordinary_output():
+    msg, wait = hv.quota_hit("working\nRate limit reached. Try again in 3 hours.\n")
+    assert "Rate limit" in msg and wait == timedelta(hours=3)
+    assert hv.quota_hit("Error 429 too many requests")[1] == hv.COOLDOWN
+    assert hv.quota_hit('◈ Exa Web Search "gold asia"\ndone\n') is None
+
+
 def test_an_empty_queue_is_idle(tmp_path):
     work = tmp_path / "w"
     (work / "queue").mkdir(parents=True)

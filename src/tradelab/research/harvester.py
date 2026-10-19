@@ -48,7 +48,10 @@ TOPIC_LIMIT_S = 60 * 60          # one attempt at a topic (owner, 2026-10-07: a 
                                  # free models was a bug); no result -> the container restarts and the topic runs again
 COOLDOWN = timedelta(hours=1)    # after two failures in a row, the free limit? (owner, 2026-10-07: 1 h, was 2)
 MAX_TRIES = 2                    # failed hours before a topic counts as failed (the first resets the container)
-LIMIT_AFTER = 2                  # topics failing in a row = the limit
+LIMIT_AFTER = 2                  # topics failing in a row = the limit (the fallback for a failure with no known text)
+QUOTA_RE = re.compile(r"rate.?limit|\b429\b|quota|usage limit|too many requests|(free|daily|monthly) (usage|tier|limit)"
+                      r"|limit (reached|exceeded)|api key has expired", re.I)
+RESET_RE = re.compile(r"(?:try again|retry|resets?)\D{0,20}?(\d+)\s*(hours?|hrs?|h|minutes?|mins?|m)\b", re.I)
 IDLE_S = 60                      # an empty queue is looked at again after this
 MIN_RESULT_BYTES = 200
 DEFAULT_SEARCHES = 10            # a topic without `searches:` is a medium one (small 1-3 the Executor does itself)
@@ -190,11 +193,28 @@ def _agent(cmd: list[str], work: Path, timeout_s: int) -> str:
                     raise
 
 
+def quota_hit(text: str) -> tuple[str, timedelta] | None:
+    """The free limit named by OpenCode itself (T-179): (the message line, how long to wait) when an attempt's output
+    says the quota, a rate limit or an expired key stopped it, else None. The wait is the reset time the message gives
+    ("try again in 3 hours"), at least COOLDOWN."""
+    for line in text.splitlines():
+        if QUOTA_RE.search(line):
+            clean = re.sub(r"\x1b\[[0-9;]*m", "", line).strip()[:160]
+            m = RESET_RE.search(clean)
+            wait = COOLDOWN
+            if m:
+                n = int(m[1])
+                wait = max(COOLDOWN, timedelta(hours=n) if m[2].lower().startswith("h") else timedelta(minutes=n))
+            return clean, wait
+    return None
+
+
 def run_topic(work: Path, tid: str, models: list[str], opencode: str = "opencode",
               timeout_s: int = RUN_TIMEOUT_S, limit_s: int = TOPIC_LIMIT_S, prompt: str | None = None,
-              min_bytes: int = MIN_RESULT_BYTES) -> tuple[str | None, int]:
+              min_bytes: int = MIN_RESULT_BYTES, signal: dict | None = None) -> tuple[str | None, int]:
     """Try each model until results/<tid>.md appears, for at most limit_s in all. Returns (the model that answered
-    or None, the searches used over every attempt). Raises Paused when research went to sleep meanwhile."""
+    or None, the searches used over every attempt). Raises Paused when research went to sleep meanwhile. A failed
+    attempt whose output names the free limit (quota_hit) fills `signal` (message, wait) and stops the models."""
     out = work / "results" / f"{tid}.md"
     used = 0
     t0 = time.monotonic()
@@ -210,6 +230,12 @@ def run_topic(work: Path, tid: str, models: list[str], opencode: str = "opencode
             text = _agent([opencode, "run", "-m", m, prompt or PROMPT.format(id=tid)], work, min(timeout_s, int(left)))
             used += count_searches(text)
             tail = text[-300:].strip().replace("\n", " ")
+            hit = quota_hit(text)
+            if hit and signal is not None and not (out.exists() and out.stat().st_size >= min_bytes):
+                signal.update(message=hit[0], wait=hit[1])
+                log.warning("harvester: %s on %s hit the free limit: %s; last lines: %s", tid, m, hit[0],
+                            " | ".join(text.strip().splitlines()[-20:])[-1500:])
+                break
         except subprocess.TimeoutExpired:
             tail = "timeout"
         except OSError as e:
@@ -264,17 +290,24 @@ def step(work: Path, opencode: str = "opencode", models: list[str] | None = None
         q = queue[0]
         tid = key = q.stem
         rec, prompt, limit, min_bytes, failed_dir = topics, None, TOPIC_LIMIT_S, MIN_RESULT_BYTES, work / "failed"
-    st.update(running=tid, started=now_iso(), limited_until=None)
+    st.update(running=tid, started=now_iso(), limited_until=None, limited_message=None)
     _write_state(work, st)
     budget = re.search(r"about (\d+) web searches", q.read_text(encoding="utf-8"))
     try:
+        hit: dict = {}
         model, used = run_topic(work, tid, models or free_models(opencode), opencode, limit_s=limit, prompt=prompt,
-                                min_bytes=min_bytes)
+                                min_bytes=min_bytes, signal=hit)
     except Paused:                                       # research asleep: the topic waits, nothing counted
         st["running"] = None
         _write_state(work, st)
         log.info("harvester: %s stopped, research is asleep", tid)
         return "paused"
+    if hit and not model:                                # the limit named by OpenCode: wait at once, the topic is not counted
+        st.update(running=None, limited_until=(now + hit["wait"]).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                  limited_message=hit["message"])
+        _write_state(work, st)
+        log.warning("harvester: free limit hit (%s): waiting until %s", hit["message"], st["limited_until"])
+        return "limited"
     t = rec.setdefault(key, {"tries": 0})
     t["searches"] = t.get("searches", 0) + used
     if budget:
@@ -793,7 +826,7 @@ def sync(root: Path, work: Path | None = None, data: Path | None = None, paused:
     _write_if_changed(root / "results" / "HARVESTER.md", report(topics, ledger, st, intake.report_rows(root), converting))
     snap = {"at": now_iso(), "running": st.get("running"), "started": st.get("started"),
             "live": read_live(work) if st.get("running") else None,
-            "limited_until": st.get("limited_until"), "paused": paused or None,
+            "limited_until": st.get("limited_until"), "limited_message": st.get("limited_message"), "paused": paused or None,
             "waiting": sorted(p.stem for p in (work / "queue").glob("*.md")),
             "topics": {k: {x: v[x] for x in ("status", "tries", "searches", "budget", "last", "model") if x in v}
                        for k, v in (st.get("topics") or {}).items()}}
@@ -808,7 +841,8 @@ def report(topics: list[dict], ledger: dict, st: dict, imports: list[str] | None
     if st.get("running"):
         agent = f"running `{st['running']}` since {st.get('started', '?')}"
     elif st.get("limited_until"):
-        agent = f"free limit hit: waiting until {st['limited_until']}"
+        why = f" ({st['limited_message']})" if st.get("limited_message") else ""
+        agent = f"free limit hit{why}: waiting until {st['limited_until']}"
     rows = []
     explores = sorted(k for k in ledger if k.startswith("explore-"))[-5:]          # the latest explorations
     for t in topics + [{"id": k} for k in explores]:

@@ -1,0 +1,12 @@
+# Executor (Inventor's day plan 2026-10-19, bet 2), 2026-10-19. keltner_breakout@v13 (score 3.24 / 3.21 / 3.87, above v9 and
+# v6) has no placebo job yet: a copy of the Lab's auto-placebo job of v12. Passing (p <= 0.05 on 5Y and 10Y) with the stress
+# job -> the switch question v6 -> v13 (EXECUTOR.md demo section).
+job: placebo
+question: Does keltner_breakout@v13's direction beat a random direction at the same moments and distances?
+strategies:
+- keltner_breakout@v13
+periods:
+- 5Y
+- 10Y
+draws: 2000
+timing: true
