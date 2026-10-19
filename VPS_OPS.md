@@ -11,5 +11,7 @@
 - VO-5 dashboard RAM_PANEL_MB 256 -> 192 after 24 h of data (peak 131 x 1.25). Status: waiting for data.
 - VO-6 analyzer stays 2304 until tonight's nightly (22:15 UTC) is measured; the VPS's own "raise to 3456" is not taken (OOM counts are from the old caps). Status: waiting.
 - VO-7 research: keep 4608 now, LAB_RAM_MB=3072 once YES is on the VPS (~11-10). It is the lowest tier and will be squeezed first under load. Status: planned.
+- VO-8 research limit: the VPS Manager saved 6144 MB but the container recreated at ~02:10 still runs 4608. Handled by the VPS agent, nothing for TradeLab. Status: open.
 ### Log
 - 2026-10-18 vps_ops (3rd run): live data via the bridge; nothing urgent; VO-3 closed, VO-4..7 added.
+- 2026-10-19 vps_ops (4th run): 02:53 UTC data; trader healthy; VO-1/VO-2 still open; built the dormant day/night schedule core.
