@@ -4,7 +4,7 @@ What the Lab produced since the Executor's and the Inventor's last run, then the
 
 Research queue: empty: the cores are free.
 
-## Executor: since its last run (2026-10-19 12:21, 81c629f)
+## Executor: since its last run (2026-10-19 17:12, a13e58e)
 - nothing new: backfill, formation verdicts, job answers, evolver searches, imports, archived, version switches, strategies from formations
 
 Decisions left for the Executor:
@@ -29,7 +29,7 @@ Decisions left for the Executor:
   - 2026-10-19 · **ger40_ma_stack_rsi_engulf_long** · 3Y +0.099R/tr on 182 works now, but 10Y -1.9R (-0.00R/tr) on 537: a new regime
   - 2026-10-19 · **gold_day_session_trend** · 3Y +0.177R/tr on 182 works now, but 10Y -28.0R (-0.03R/tr) on 870: a new regime, or lu
   - … 9 more
-- version switches and improvements → control/portfolio.yaml, knowledge/worked.md: 7
+- version switches and improvements → control/portfolio.yaml, knowledge/worked.md: 8
   - index_orb: pin ['v5'], prune ['v1', 'v2', 'v3'] (was ['v2'], ['v1', 'v3'])
   - supertrend_ema200_trend: pin ['v13'], prune ['v1', 'v2', 'v3', 'v4', 'v5', 'v6', 'v7', 'v9'] (was ['v9'], ['v1', 'v2', 'v3', 'v4',
 - nothing new: strategies from formations
@@ -37,5 +37,11 @@ Decisions left for the Executor:
 Decisions left for the Inventor:
 - with the Inventor (7 days): crypto_weekend_monday_continuation_f, ftse_rebalance_auction_short, ftse_rebalance_auction_short_wide, fx_carry_calm, gaussian_macd_rsi …
 - formations inconclusive on all 10 years: cta_month_turn_strong_year_wide, fear_index_extreme_fear_rebound_wide, fear_index_sharp_drop_rebound_wide, law_fear_recovery_confirmed_wide, trend_crash_rebound_wide …
+
+## Researcher: since its last run (2026-10-19 04:06, f6a6ab2)
+- nothing new: answers to the Researcher's tests
+
+Decisions left for the Researcher:
+- rules whose every test has answered (RESEARCHER.md 3): none
 
 ## Inbox: nothing waiting
