@@ -226,12 +226,20 @@ def test_stale_lock_or_behind_fails():
 
 
 def test_cron_late_or_failing_fails():
-    c = checks(good_files(facts(cron={"lab_ops": {"at": (NOW - timedelta(minutes=30)).isoformat(), "exit": 0},
+    c = checks(good_files(facts(cron={"lab_ops": {"at": (NOW - timedelta(minutes=42)).isoformat(), "exit": 0},
                                       "lab_watchdog": {"at": (NOW - timedelta(minutes=2)).isoformat(), "exit": 1},
                                       "trader_autodeploy": None})))["Cron jobs ran"]
     assert not c.ok
     assert "lab_ops last ran 30 min ago" in c.evidence and "lab_watchdog exited 1" in c.evidence
     assert "trader_autodeploy has no run recorded" in c.evidence
+
+
+def test_trader_and_cron_are_judged_at_the_snapshot_not_at_the_doctor_run():
+    # VPS.md is published every 15 min: a snapshot 12 min old that shows the Trader seen 1 min before it is healthy
+    f = facts(trader={"last_ok": (NOW - timedelta(minutes=13)).isoformat()},
+              cron={"lab_ops": {"at": (NOW - timedelta(minutes=12)).isoformat(), "exit": 0, "seconds": 1}})
+    c = checks(good_files(f))
+    assert c["Trader online, bundle the Lab's"].ok and c["Cron jobs ran"].ok
 
 
 def test_trader_silent_or_bundle_different_fails():

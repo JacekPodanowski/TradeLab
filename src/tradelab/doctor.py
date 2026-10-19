@@ -245,6 +245,7 @@ def vps(src: Source, now: datetime) -> list[Check]:
         return [Check("VPS snapshot (VPS.md)", False, f"{vpsinfo.RESULT} {'missing' if text is None else 'has no facts block'}"
                       " (scripts/lab_ops.py writes it every ~10 min)", "git_status", "then compose_ps")]
     at = _iso(str(f.get("at") or ""))
+    ref = at or now                       # the snapshot's own time: its cron and Trader lines are as of then
     out = [Check("VPS snapshot fresh", at is not None and now - at <= VPS_MAX,
                  f"written {_age(at, now)} (every ~10 min, published every 15)", "git_status", "is the Lab publishing?")]
     cons = f.get("containers") or []
@@ -293,16 +294,16 @@ def vps(src: Source, now: datetime) -> list[Check]:
         at_r = _iso(str((r or {}).get("at") or ""))
         if not r or at_r is None:
             probs.append(f"{name} has no run recorded")
-        elif now - at_r > limit:
-            probs.append(f"{name} last ran {_age(at_r, now).replace(' old', ' ago')}")
+        elif ref - at_r > limit:
+            probs.append(f"{name} last ran {_age(at_r, ref).replace(' old', ' ago')} before the snapshot")
         elif r.get("exit"):
             probs.append(f"{name} exited {r['exit']}")
     out.append(Check("Cron jobs ran", not probs, "; ".join(probs) or "lab_ops, lab_watchdog, trader_autodeploy on time, exit 0",
                      "git_status" if probs else "", "cron itself is seen only on the VPS: a PC-only check (crontab -l)"))
     t, probs = f.get("trader") or {}, []
     seen = _iso(str(t.get("last_ok") or ""))
-    if not t.get("online") or seen is None or now - seen > TRADER_FRESH:
-        probs.append(f"the Trader is not reporting (lab-sync saw it {_age(seen, now).replace(' old', ' ago')})")
+    if not t.get("online") or seen is None or ref - seen > TRADER_FRESH:
+        probs.append(f"the Trader is not reporting (lab-sync saw it {_age(seen, ref).replace(' old', ' ago')} before the snapshot)")
     elif t.get("broker_connected") is False:
         probs.append("the Trader's broker connection is down")
     if t.get("lab_bundle") and t.get("bundle_applied") and t["lab_bundle"] not in (t.get("bundle_applied"), t.get("bundle_pending")):
