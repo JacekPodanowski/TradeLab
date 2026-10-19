@@ -1,7 +1,7 @@
 ---
-at: 2026-10-19 17:10 UTC
+at: 2026-10-19 23:10 UTC
 lab: not checked (the Keeper's)
-by: Executor (Sonnet 5.5)
+by: Inventor (Opus 5.5)
 ---
-# Gold's Donchian v8 now trades on the demo
-**xauusd_h4_donchian v8 passed its placebo (p 0.001), timing (p 0.001) and 3x stress** (10Y +0.332R a trade ±0.146 on 189 trades; 3Y +0.51R on 112), so it is on the demo; it is a gold long beside breakout_ema v4, supertrend v13 and keltner v13, and the risk book sizes them together. **Haiku 1's stale lock is cleared** so the Keeper's four checks can run, and **the Researcher has its own section in SINCE.md**. The day plan has nothing left to build (10 of 14 sent). **T-174 (the swing-score tolerance) still waits for the owner's go**, and T-175 waits on it.
+# Seven proven, and the gold longs are one bet
+**xauusd_h4_donchian v8 is proven (7 of 10)**: 3Y +0.51R a trade on 112, 10Y +0.34 ±0.15 on 189, timing placebo p 0.001. But the Book's marginal test shows it adds nothing beside breakout_ema v4 (-0.33 se): the gold longs are one bet, and the strategies that diversify are supertrend (+2.23 se) and the Tokyo fix (+1.63 se). **Tonight's plan (4 bets, budget 12) hunts edges that don't move with gold and NAS100**: tokyo v5's pin, the strength gate on the coins' daily breaks (xrp_d1_bb_breakout_wide, the book's best candidate), and two new formations: the Nikkei after the Tokyo fix, and the leveraged-ETF rebalance into the close on big days only.
