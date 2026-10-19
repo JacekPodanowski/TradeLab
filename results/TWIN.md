@@ -1,4 +1,4 @@
-# TWIN 2026-10-18T22:15:00Z
+# TWIN 2026-10-19T22:15:00Z
 
 Each demo trade beside its backtest twin, the last 30 days (analyzer/twin.py, docs/REPORTS.md). R gap = demo R - twin R (+ the demo did better); entry gap in R, + the demo paid more. Under 100 pairs nothing is concluded. Pairs, missed and extra trades: data/twin.csv.
 
@@ -11,14 +11,14 @@ Each demo trade beside its backtest twin, the last 30 days (analyzer/twin.py, do
 | index_orb@v3 | 1 | 0 | 0 | 0 | - | - | - | n < 100: descriptive |
 | index_orb@v4 | 1 | 2 | 0 | 0 | +0.125 (-0.680 .. +0.929) | -0.001 | 100% | n < 100: descriptive |
 | index_orb@v5 | 1 | 0 | 0 | 0 | - | - | - | n < 100: descriptive |
-| keltner_breakout@v10 | 10 | 0 | 0 | 0 | - | - | - | n < 100: descriptive |
+| keltner_breakout@v10 | 10 | 1 | 0 | 0 | +0.014 (- .. -) | -0.017 | 100% | n < 100: descriptive |
 | keltner_breakout@v11 | 10 | 0 | 0 | 0 | - | - | - | n < 100: descriptive |
 | keltner_breakout@v12 | 10 | 0 | 0 | 0 | - | - | - | n < 100: descriptive |
 | keltner_breakout@v13 | 10 | 0 | 0 | 0 | - | - | - | n < 100: descriptive |
 | keltner_breakout@v6 | 10 | 0 | 0 | 0 | - | - | - | n < 100: descriptive |
-| keltner_breakout@v9 | 10 | 0 | 0 | 0 | - | - | - | n < 100: descriptive |
-| supertrend_ema200_trend@v10 | 4 | 1 | 0 | 0 | +0.046 (- .. -) | -0.023 | 100% | n < 100: descriptive |
-| supertrend_ema200_trend@v11 | 4 | 0 | 0 | 0 | - | - | - | n < 100: descriptive |
+| keltner_breakout@v9 | 10 | 1 | 0 | 0 | +0.014 (- .. -) | -0.045 | 100% | n < 100: descriptive |
+| supertrend_ema200_trend@v10 | 4 | 2 | 0 | 0 | +0.055 (+0.001 .. +0.108) | -0.042 | 100% | n < 100: descriptive |
+| supertrend_ema200_trend@v11 | 4 | 1 | 0 | 0 | +0.071 (- .. -) | -0.033 | 100% | n < 100: descriptive |
 | supertrend_ema200_trend@v12 | 4 | 0 | 0 | 0 | - | - | - | n < 100: descriptive |
 | supertrend_ema200_trend@v13 | 4 | 0 | 0 | 0 | - | - | - | n < 100: descriptive |
 | supertrend_ema200_trend@v14 | 4 | 0 | 0 | 0 | - | - | - | n < 100: descriptive |
@@ -27,20 +27,23 @@ Each demo trade beside its backtest twin, the last 30 days (analyzer/twin.py, do
 | supertrend_ema200_trend@v5 | 4 | 0 | 0 | 0 | - | - | - | n < 100: descriptive |
 | supertrend_ema200_trend@v6 | 4 | 0 | 0 | 0 | - | - | - | n < 100: descriptive |
 | supertrend_ema200_trend@v7 | 4 | 2 | 0 | 0 | +0.020 (-0.150 .. +0.189) | +0.007 | 100% | n < 100: descriptive |
-| supertrend_ema200_trend@v8 | 4 | 3 | 0 | 0 | +0.044 (-0.003 .. +0.090) | -0.011 | 100% | n < 100: descriptive |
-| supertrend_ema200_trend@v9 | 4 | 2 | 0 | 0 | +0.061 (-0.017 .. +0.138) | -0.020 | 100% | n < 100: descriptive |
+| supertrend_ema200_trend@v8 | 4 | 4 | 0 | 0 | +0.073 (-0.001 .. +0.147) | -0.028 | 75% | n < 100: descriptive |
+| supertrend_ema200_trend@v9 | 4 | 3 | 0 | 0 | +0.067 (+0.039 .. +0.095) | -0.025 | 100% | n < 100: descriptive |
 | tokyo_fix_gotobi@v1 | 3 | 0 | 0 | 0 | - | - | - | n < 100: descriptive |
 | tokyo_fix_gotobi@v2 | 3 | 0 | 0 | 0 | - | - | - | n < 100: descriptive |
 | tokyo_fix_gotobi@v3 | 3 | 0 | 0 | 0 | - | - | - | n < 100: descriptive |
 | tokyo_fix_gotobi@v4 | 3 | 0 | 0 | 0 | - | - | - | n < 100: descriptive |
 | tokyo_fix_gotobi@v5 | 3 | 0 | 0 | 0 | - | - | - | n < 100: descriptive |
+| xauusd_h4_breakout_ema@v4 | 1 | 0 | 0 | 0 | - | - | - | n < 100: descriptive |
+| xauusd_h4_donchian@v7 | 1 | 0 | 0 | 0 | - | - | - | n < 100: descriptive |
+| xauusd_h4_donchian@v8 | 1 | 0 | 0 | 0 | - | - | - | n < 100: descriptive |
 
-## ger40_h1_dual_ma_long_trend@v6 (2026-10-13 .. 2026-10-18)
+## ger40_h1_dual_ma_long_trend@v6 (2026-10-13 .. 2026-10-19)
 Backtest 3Y interval half-width: 0.142R a trade.
 - 2026-10-16T15:00:00Z GER40 H1 long: demo -1.12R (SL), twin -1.01R (SL), gap -0.11R
 - 2026-10-15T15:00:00Z GER40 H1 long: demo +4.04R (TP), twin +3.74R (TP), gap +0.30R
 
-## ger40_h1_dual_ma_long_trend@v7 (2026-10-16 .. 2026-10-18)
+## ger40_h1_dual_ma_long_trend@v7 (2026-10-16 .. 2026-10-19)
 Backtest 3Y interval half-width: 0.142R a trade.
 - 2026-10-16T15:00:00Z GER40 H1 long: demo -1.14R (SL), twin -1.01R (SL), gap -0.13R
 
@@ -50,34 +53,49 @@ Backtest 3Y interval half-width: 0.156R a trade.
 - 2026-10-06T13:35:00Z NAS100 M5 short: demo -1.08R (SL), twin -1.01R (SL), gap -0.08R
 - 2026-10-07T13:35:00Z NAS100 M5 long: demo -1.01R (SL), twin -1.01R (SL), gap +0.00R
 
-## index_orb@v2 (2026-10-07 .. 2026-10-18)
+## index_orb@v2 (2026-10-07 .. 2026-10-19)
 Backtest 3Y interval half-width: 0.158R a trade.
 - 2026-10-13T13:35:00Z NAS100 M5 long: demo +2.08R (FLATTEN), twin +2.25R (FLATTEN), gap -0.17R
 - 2026-10-07T13:35:00Z NAS100 M5 long: demo -1.07R (SL), twin -1.01R (SL), gap -0.05R
 - 2026-10-12T13:35:00Z NAS100 M5 short: demo +0.75R (FLATTEN), twin +0.69R (FLATTEN), gap +0.06R
 - 2026-10-16T13:35:00Z NAS100 M5 short: demo +10.20R (TP), twin +9.81R (TP), gap +0.39R
 
-## index_orb@v4 (2026-10-13 .. 2026-10-18)
+## index_orb@v4 (2026-10-13 .. 2026-10-19)
 Backtest 3Y interval half-width: 0.152R a trade.
 - 2026-10-13T13:35:00Z NAS100 M5 long: demo +2.25R (FLATTEN), twin +2.25R (FLATTEN), gap -0.00R
 - 2026-10-16T13:35:00Z NAS100 M5 short: demo +10.06R (TP), twin +9.81R (TP), gap +0.25R
 
-## supertrend_ema200_trend@v10 (2026-10-15 .. 2026-10-18)
+## keltner_breakout@v10 (2026-10-17 .. 2026-10-19)
+Backtest 3Y interval half-width: 0.097R a trade.
+- 2026-10-19T03:00:00Z BTCUSD H1 long: demo -1.00R (SL), twin -1.02R (SL), gap +0.01R
+
+## keltner_breakout@v9 (2026-10-17 .. 2026-10-19)
+Backtest 3Y interval half-width: 0.105R a trade.
+- 2026-10-19T03:00:00Z BTCUSD H1 long: demo -1.00R (SL), twin -1.02R (SL), gap +0.01R
+
+## supertrend_ema200_trend@v10 (2026-10-15 .. 2026-10-19)
 Backtest 3Y interval half-width: 0.122R a trade.
 - 2026-10-16T16:00:00Z BTCUSD H1 short: demo -0.39R (SIGNAL), twin -0.44R (SIGNAL), gap +0.05R
+- 2026-10-18T15:00:00Z BTCUSD H1 short: demo -0.70R (SIGNAL), twin -0.76R (SIGNAL), gap +0.06R
+
+## supertrend_ema200_trend@v11 (2026-10-15 .. 2026-10-19)
+Backtest 3Y interval half-width: 0.204R a trade.
+- 2026-10-18T14:00:00Z BTCUSD H1 short: demo -0.25R (SIGNAL), twin -0.32R (SIGNAL), gap +0.07R
 
 ## supertrend_ema200_trend@v7 (2026-10-12 .. 2026-10-14)
 Backtest 3Y interval half-width: 0.135R a trade.
 - 2026-10-13T05:00:00Z XAUUSD H1 long: demo -1.01R (SL), twin -1.00R (SL), gap -0.01R
 - 2026-10-12T13:00:00Z BTCUSD H1 short: demo -0.49R (SIGNAL), twin -0.53R (SIGNAL), gap +0.05R
 
-## supertrend_ema200_trend@v8 (2026-10-14 .. 2026-10-18)
+## supertrend_ema200_trend@v8 (2026-10-14 .. 2026-10-19)
 Backtest 3Y interval half-width: 0.155R a trade.
 - 2026-10-14T13:00:00Z XAUUSD H4 short: demo -0.99R (SL), twin -1.00R (SL), gap +0.01R
 - 2026-10-14T14:00:00Z BTCUSD H1 short: demo -0.05R (SIGNAL), twin -0.11R (SIGNAL), gap +0.06R
 - 2026-10-16T18:00:00Z BTCUSD H1 short: demo -0.69R (SIGNAL), twin -0.76R (SIGNAL), gap +0.06R
+- 2026-10-18T15:00:00Z BTCUSD H1 short: demo -0.85R (SIGNAL), twin -1.01R (SL), gap +0.16R
 
-## supertrend_ema200_trend@v9 (2026-10-14 .. 2026-10-18)
+## supertrend_ema200_trend@v9 (2026-10-14 .. 2026-10-19)
 Backtest 3Y interval half-width: 0.093R a trade.
 - 2026-10-16T16:00:00Z BTCUSD H1 short: demo -0.31R (SIGNAL), twin -0.36R (SIGNAL), gap +0.05R
 - 2026-10-14T13:00:00Z BTCUSD H1 short: demo +0.66R (SIGNAL), twin +0.59R (SIGNAL), gap +0.07R
+- 2026-10-18T14:00:00Z BTCUSD H1 short: demo -0.24R (SIGNAL), twin -0.32R (SIGNAL), gap +0.08R

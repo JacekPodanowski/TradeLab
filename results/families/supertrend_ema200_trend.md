@@ -1,20 +1,22 @@
-# FAMILY supertrend_ema200_trend | GENERAL | versions 7/10
+# FAMILY supertrend_ema200_trend | GENERAL | versions 6/10
 [GENERAL] Works on: BTCUSD, XAUUSD. On H1 and H4, go long when the Supertrend (10, 3) flips up while the close is above the EMA 200 (short: the mirror); no target, the trade is held until the Supertrend flips back, with a wide 5-ATR safety stop. Source: "Bitcoin SuperFlip" (TradingView, open source,
 
 ## LINEAGE (live)
 |variant|st|N|WR|E|CI|PF|DD|E30|v|
 |supertrend_ema200_trend@v4|✕|1|0|-1.00|-|0.0|-1.0|-|n<100|
 |supertrend_ema200_trend@v7|✕|3|0|-0.83|-1.50..-0.16|0.0|-2.5|-|n<100|
-|supertrend_ema200_trend@v8|◆|3|0|-0.58|-1.06..-0.10|0.0|-1.7|-|n<100|
-|supertrend_ema200_trend@v9|★|2|50|+0.18|-2.88..+3.24|2.2|-0.3|-|n<100|
-|supertrend_ema200_trend@v10|◆|1|0|-0.39|-|0.0|-0.4|-|n<100|
+|supertrend_ema200_trend@v8|◆|4|0|-0.65|-1.44..+0.15|0.0|-2.6|-|n<100|
+|supertrend_ema200_trend@v9|✕|3|33|+0.04|-2.59..+2.67|1.2|-0.5|-|n<100|
+|supertrend_ema200_trend@v10|◆|2|0|-0.55|-|0.0|-1.1|-|n<100|
+|supertrend_ema200_trend@v11|◆|1|0|-0.25|-|0.0|-0.2|-|n<100|
 
 ## TRACKS (live, by E)
 |variant|track|N|E|CI|v|
-|supertrend_ema200_trend@v9|BTCUSD@H1|2|+0.18|-2.88..+3.24|n<100|
-|supertrend_ema200_trend@v8|BTCUSD@H1|2|-0.37|-2.40..+1.65|n<100|
-|supertrend_ema200_trend@v10|BTCUSD@H1|1|-0.39|-|n<100|
+|supertrend_ema200_trend@v9|BTCUSD@H1|3|+0.04|-2.59..+2.67|n<100|
+|supertrend_ema200_trend@v11|BTCUSD@H1|1|-0.25|-|n<100|
 |supertrend_ema200_trend@v7|BTCUSD@H1|1|-0.49|-|n<100|
+|supertrend_ema200_trend@v8|BTCUSD@H1|3|-0.53|-2.55..+1.49|n<100|
+|supertrend_ema200_trend@v10|BTCUSD@H1|2|-0.55|-|n<100|
 |supertrend_ema200_trend@v7|XAUUSD@H4|1|-0.99|-|n<100|
 |supertrend_ema200_trend@v8|XAUUSD@H4|1|-0.99|-|n<100|
 |supertrend_ema200_trend@v4|BTCUSD@H1|1|-1.00|-|n<100|
@@ -22,13 +24,14 @@
 
 ## EXITS (live)
 |variant|exit|N|avg R|
-|supertrend_ema200_trend@v10|SIGNAL|1|-0.39|
+|supertrend_ema200_trend@v10|SIGNAL|2|-0.55|
+|supertrend_ema200_trend@v11|SIGNAL|1|-0.25|
 |supertrend_ema200_trend@v4|SL|1|-1.00|
 |supertrend_ema200_trend@v7|SIGNAL|1|-0.49|
 |supertrend_ema200_trend@v7|SL|2|-1.00|
-|supertrend_ema200_trend@v8|SIGNAL|2|-0.37|
+|supertrend_ema200_trend@v8|SIGNAL|3|-0.53|
 |supertrend_ema200_trend@v8|SL|1|-0.99|
-|supertrend_ema200_trend@v9|SIGNAL|2|+0.18|
+|supertrend_ema200_trend@v9|SIGNAL|3|+0.04|
 
 ## MANAGEMENT (live; E and SD of the same trades: real, first bracket untouched, no stop/target moves)
 - (no shadow outcomes yet: the Lab's M1 cache must cover the trades)

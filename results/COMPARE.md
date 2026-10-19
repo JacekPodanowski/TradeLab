@@ -1,4 +1,4 @@
-# Strategies against their yardsticks (2026-10-19 08:00 UTC)
+# Strategies against their yardsticks (2026-10-19 22:15 UTC)
 
 PLAN.md direction 9 part 2 (src/tradelab/research/compare.py): each trading version and each candidate against what it must beat. A **long-only** version (`drift`) against holding its symbol (results/BASELINES.md); **every** version against its random entries (the timing placebo: the same filters, stop and exits, entering at any moment). Scores are swing scores (total ÷ (daily sd × √days)): at equal swing a higher score earns more, so a strategy's R and a symbol's points compare. A verdict needs ≥ 100 trades in each period; the periods end where the 6-month holdout begins.
 
@@ -8,6 +8,8 @@ PLAN.md direction 9 part 2 (src/tradelab/research/compare.py): each trading vers
 |---|---|---|---|---|---|---|
 | index_orb@v5 | trading | yes | – | +0.174 vs +0.077, p 0.018 · +0.206 vs +0.090, p 0.002 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
 | supertrend_ema200_trend@v13 | trading | yes | – | +0.273 vs -0.012, p 0.001 · +0.271 vs -0.038, p 0.001 | beats random entries | 5Y luck can explain it · 10Y mixed |
+| xauusd_h4_donchian@v8 | drift | yes | beats holding: 1 (tracks) | +0.505 vs +0.122, p 0.001 · +0.342 vs +0.097, p 0.001 | beats random entries | not measured yet |
+| xauusd_h4_breakout_ema@v4 | drift | yes | beats holding: 1 (tracks) | +0.429 vs +0.138, p 0.001 · +0.283 vs +0.113, p 0.001 | beats random entries | not measured yet |
 | ger40_h1_dual_ma_long_trend@v6 | drift | yes | beats holding: 1 (tracks) | +0.192 vs +0.037, p 0.003 · +0.126 vs +0.012, p 0.002 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
 | keltner_breakout@v13 | drift | yes | beats holding: 2, mixed: 1 (tracks) | +0.195 vs +0.017, p 0.001 · +0.185 vs -0.009, p 0.001 | beats random entries | not measured yet |
 | tokyo_fix_gotobi@v1 | trading | yes | – | +0.166 vs +0.166, p 1.000 · +0.078 vs +0.078, p 1.000 | not measurable: a fixed-time entry | 5Y beats luck · 10Y mixed |
@@ -56,6 +58,20 @@ PLAN.md direction 9 part 2 (src/tradelab/research/compare.py): each trading vers
 ## Long-only versions against holding their symbol
 
 Each cell: **the version's score / holding's score · worst drawdown in days of swing, the version's / holding's**; `trend` = the best long-only trend rule's score (sma200, mom12, mom12v) over the same period.
+
+### xauusd_h4_donchian@v8
+
+| track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
+|---|---|---|---|---|---|
+| XAUUSD H4 | 112 · 117 · 189 | 4.25 / 1.67 · dd -10 / -23 · trend 1.72 | 4.26 / 1.54 · dd -12 / -28 · trend 1.68 | 3.74 / 1.24 · dd -30 / -38 · trend 1.46 | beats holding |
+| whole version | 112 · 117 · 189 | 4.25 · dd -10 | 4.26 · dd -12 | 3.74 · dd -30 | no single yardstick |
+
+### xauusd_h4_breakout_ema@v4
+
+| track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
+|---|---|---|---|---|---|
+| XAUUSD H4 | 129 · 134 · 212 | 3.97 / 1.67 · dd -8 / -23 · trend 1.72 | 4.00 / 1.54 · dd -11 / -28 · trend 1.68 | 3.37 / 1.24 · dd -32 / -38 · trend 1.46 | beats holding |
+| whole version | 129 · 134 · 212 | 3.97 · dd -8 | 4.00 · dd -11 | 3.37 · dd -32 | no single yardstick |
 
 ### ger40_h1_dual_ma_long_trend@v6
 

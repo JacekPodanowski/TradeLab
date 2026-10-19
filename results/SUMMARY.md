@@ -1,4 +1,4 @@
-# SUMMARY 2026-10-18 W42 | DEMO | eq 999,815 (+0.15% 7d, -185 since start; base 1,000,000 demo) | open risk 0.04% | up 99.0%
+# SUMMARY 2026-10-19 W43 | DEMO | eq 999,361 (+0.09% 7d, -639 since start; base 1,000,000 demo) | open risk 0.03% | up 98.9%
 LEGEND N=trades WR=win% E=avg R/trade CI=90% CI of E, clustered by exit day PF=profit factor DD=max DD in R
        E30=last 30 trades cost=spread+slippage+commission in R ★=champion ◆=challenger ✕=retired v=verdict (FAV/AVOID/OPEN; n<100: none yet)
 
@@ -8,26 +8,26 @@ LEGEND N=trades WR=win% E=avg R/trade CI=90% CI of E, clustered by exit day PF=p
 |rsi2_reversion@v1|✕|23|61|-0.01|-0.24..+0.23|1.0|-4.2|-|0.05|n<100|
 |supertrend_adx@v1|✕|12|33|-0.24|-1.13..+0.66|0.4|-4.9|-|0.01|n<100|
 |donchian_trend@v1|✕|10|10|-0.71|-1.31..-0.12|0.1|-7.1|-|0.02|n<100|
-(N<10: 14 variants hidden → data/variants.csv)
+(N<10: 18 variants hidden → data/variants.csv)
 
 ## FLAGS
 |code|item|detail|
 |W-SLIP|NAS100|slippage 3.9048 avg (7.8x the cost model)|
-|W-LOWN|index_orb@v1|3 trades in 19 days|
-|W-LOWN|index_orb@v2|4 trades in 11 days|
-|W-LOWN|intraday_momentum@v1|4 trades in 19 days|
-|W-LOWN|london_breakout@v1|0 trades in 19 days|
-|W-LOWN|london_breakout_au@v1|0 trades in 19 days|
-|W-LOWN|pdh_pdl_sweep@v1|5 trades in 19 days|
-|W-LOWN|squeeze_breakout@v1|6 trades in 19 days|
-|W-LOWN|supertrend_ema200_trend@v2|0 trades in 11 days|
-|W-LOWN|vwap_reversion@v1|1 trades in 19 days|
-|W-LOWN|zz_pending_check@v1|0 trades in 16 days|
-|E-GAP|10-18 15:48|offline 0h37m, 5 positions, 5 resumed|
+|W-LOWN|index_orb@v1|3 trades in 20 days|
+|W-LOWN|index_orb@v2|4 trades in 12 days|
+|W-LOWN|intraday_momentum@v1|4 trades in 20 days|
+|W-LOWN|london_breakout@v1|0 trades in 20 days|
+|W-LOWN|london_breakout_au@v1|0 trades in 20 days|
+|W-LOWN|pdh_pdl_sweep@v1|5 trades in 20 days|
+|W-LOWN|squeeze_breakout@v1|6 trades in 20 days|
+|W-LOWN|supertrend_ema200_trend@v2|0 trades in 12 days|
+|W-LOWN|supertrend_ema200_trend@v4|1 trades in 10 days|
+|W-LOWN|vwap_reversion@v1|1 trades in 20 days|
+|W-LOWN|zz_pending_check@v1|0 trades in 17 days|
 
 ## COSTS (recorded vs config/costs.yaml, price units; slippage last 30 days; by order type and hour → COSTS.md)
 |symbol|N|spread|model|x|slip|model|cost R|
-|BTCUSD|19|5|20|0.2x|-1.7437|10|0.01|
+|BTCUSD|26|5|20|0.2x|-1.5885|10|0.01|
 |EURUSD|13|1e-05|2e-05|0.5x|3.1538e-05|2e-05|0.05|
 |GBPUSD|9|2e-05|4e-05|0.5x|5.5556e-06|3e-05|0.05|
 |GER40|3|0.5|1.2|0.4x|0.33333|0.6|0.01|
@@ -36,7 +36,7 @@ LEGEND N=trades WR=win% E=avg R/trade CI=90% CI of E, clustered by exit day PF=p
 |XAUUSD|13|0.06|0.15|0.4x|-0.20462|0.1|0.01|
 |XTIUSD|13|0.02|0.03|0.7x|0.0038462|0.02|0.02|
 
-## BACKTESTS (backfill before the holdout; 3533 cells; best 8 / worst 4 by E, N≥30; iid CI)
+## BACKTESTS (backfill before the holdout; 3541 cells; best 8 / worst 4 by E, N≥30; iid CI)
 |variant|track|period|N|E|CI|PF|DD|v|
 |keltner_breakout@v12|BTCUSD@H4|3Y|35|+1.20|+0.45..+1.94|3.8|-3.6|n<100|
 |keltner_breakout@v12|BTCUSD@H4|5Y|36|+1.15|+0.42..+1.88|3.7|-3.6|n<100|
@@ -53,9 +53,6 @@ LEGEND N=trades WR=win% E=avg R/trade CI=90% CI of E, clustered by exit day PF=p
 
 ## EVOLUTION 7d
 |when |event    |variant|change|why|
-|10-16|refused|fx_carry_calm@v1|-|too few trades to check (each evolution under 100 on check)|
-|10-16|refused|crypto_weekend_monday_continuation_f@v1|-|no evolution: no step better on train, at full and half steps|
-|10-16|refused|keltner_breakout@v8|-|no evolution: no step better on train, at full and half steps|
 |10-16|refused|keltner_breakout@v6|-|no evolution: no step better on train, at full and half steps|
 |10-17|refused|h_ichimoku_tk_cloud@v1|-|the climb finds as much on shuffled prices: gain +1.430R a trade; 2 of 77 shuffled paths at least as good (best +5.318),|
 |10-17|refused|nas100_macd_session@v2|-|too few trades to check (each evolution under 100 on check)|
@@ -68,7 +65,10 @@ LEGEND N=trades WR=win% E=avg R/trade CI=90% CI of E, clustered by exit day PF=p
 |10-18|refused|apex_180d_breakout_wide@v1|-|no evolution holds on check: at least the base's score there, on a total above 0|
 |10-18|refused|xrp_d1_bb_breakout_wide@v1|-|no evolution: no step better on train, at full and half steps|
 |10-18|refused|xrp_d1_adx_directional_wide@v1|-|too few trades to check (each evolution under 100 on check)|
-(+113 more → data/evolver/events.jsonl)
+|10-19|refused|index_orb@v5|-|no evolution: no step better on train, at full and half steps|
+|10-19|refused|xauusd_h4_breakout_ema@v4|-|the base on train: 83 trades < 100|
+|10-19|refused|xauusd_h4_donchian@v8|-|the base on train: 77 trades < 100|
+(+99 more → data/evolver/events.jsonl)
 
 ## EVIDENCE
 forward outcomes (tier-2 winners on the demo): good 0, bad 0; calibrator last run 2026-10-16T12:22
@@ -99,6 +99,9 @@ forward outcomes (tier-2 winners on the demo): good 0, bad 0; calibrator last ru
 | decide.switch_better.switch_score.z | 1.3 | - | 1 .. 2 |
 | decide.switch_better.switch_score.cost_multiple | 1 | - | 1 .. 3 |
 | decide.switch_better.switch_score.n | 100 | - | 100 .. 1000 |
+| decide.book_marginal.book_marginal.z | 1.3 | - | 1 .. 2 |
+| decide.book_marginal.book_marginal.n | 100 | - | 100 .. 1000 |
+| decide.book_marginal.book_marginal.q | 0.1 | - | 0.05 .. 0.2 |
 | decide.climb_check.floor.n | 100 | - | 100 .. 1000 |
 | decide.climb_noise.climb_noise.paths | 100 | - | 100 .. 1000 |
 | decide.climb_noise.climb_noise.alpha | 0.02 | - | 0.01 .. 0.02 |
@@ -114,7 +117,4 @@ Moves:
 
 Held last run:
 - screen.evolver.halving.eta: moved 2026-10-09: at most one step per 30 days
-- decide.evolver_finding.online_fdr.alpha: 0 forward outcomes since the last move (needs 10)
-
-## ACCOUNT 7d
-trades 18 | E +1.21 | P/L +1,263 | best day +21.1R | worst -1.4R | gaps 41 (total 1h38m) | errors 363 (see HEALTH)
+(cut at 120 lines → data/)

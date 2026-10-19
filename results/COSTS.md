@@ -1,14 +1,15 @@
-# COSTS 2026-10-18T22:15Z (measured on the demo against config/costs.yaml)
+# COSTS 2026-10-19T22:15Z (measured on the demo against config/costs.yaml)
 
 Every fill the Trader made: price units, the median and its 90% interval (order statistics); slippage + = worse for us. The model's figure is backtest/fills.py's for the same order type and hour. A proposal needs ≥ 30 fills and an interval that excludes the model; **changing config/costs.yaml is the Executor's reviewed step** (it moves every backtest; say why in its comment). analyzer/costs.py; docs/REPORTS.md → COSTS.
 
 ## Proposals
-- none
+- BTCUSD spread: spread 5 (measured 5 on 30, 0.25x the model) · **cheaper than the model: it lowers every backtest's costs**
+- BTCUSD market entry: slippage 0.07 (measured 0.035 on 30, 0.01x the model) · **cheaper than the model: it lowers every backtest's costs**
 
 ## Slippage by order type
 |symbol|type|N|median|90% CI|model|x model|proposal|
-|BTCUSD|market entry|24|-0|[-3.68, 1.24]|5|-0.00x|descriptive (n < 30)|
-|BTCUSD|stop exit|7|4.88|[0.23, 23.83]|10|0.49x|descriptive (n < 30)|
+|BTCUSD|market entry|30|0.035|[-0.69, 0.52]|5|0.01x|**slippage 0.07**|
+|BTCUSD|stop exit|10|6.42|[1.18, 15.69]|10|0.64x|descriptive (n < 30)|
 |EURUSD|market entry|13|1e-05|[-1e-05, 7e-05]|1e-05|1.00x|descriptive (n < 30)|
 |EURUSD|stop exit|2|6.5e-05|-|2e-05|3.25x|descriptive (n < 30)|
 |EURUSD|take-profit|2|-1.5e-05|-|0|-|descriptive (n < 30)|
@@ -31,7 +32,7 @@ Every fill the Trader made: price units, the median and its 90% interval (order 
 
 ## Spread (at the signal bar's close; x model = measured / the model at each fill's hour)
 |symbol|N|median|90% CI|model|x model|x 90% CI|proposal|
-|BTCUSD|24|5|[5, 5]|20|0.25x|[0.25, 0.25]|descriptive (n < 30)|
+|BTCUSD|30|5|[5, 5]|20|0.25x|[0.25, 0.25]|**spread 5**|
 |EURUSD|13|1e-05|[1e-05, 1e-05]|2e-05|0.50x|[0.50, 0.50]|descriptive (n < 30)|
 |GBPUSD|9|2e-05|[1e-05, 2e-05]|4e-05|0.50x|[0.25, 0.50]|descriptive (n < 30)|
 |GER40|3|0.5|-|1.8|0.28x|-|descriptive (n < 30)|
