@@ -14,25 +14,8 @@ Decisions left for the Executor:
 - with the Inventor (7 days): crypto_weekend_monday_continuation_f, ftse_rebalance_auction_short, ftse_rebalance_auction_short_wide, fx_carry_calm, gaussian_macd_rsi …
 - formations inconclusive on all 10 years: cta_month_turn_strong_year_wide, fear_index_extreme_fear_rebound_wide, fear_index_sharp_drop_rebound_wide, law_fear_recovery_confirmed_wide, trend_crash_rebound_wide …
 
-## Inventor: since its last run (2026-10-18 23:05, 337f8f5)
-- backfill: 2 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
-  - xauusd_h4_donchian@v8 (new): 3Y +0.51R/tr ±0.19 on 112 · 5Y +0.51R/tr ±0.18 on 117 · 10Y +0.34R/tr ±0.15 on 189
-  - xauusd_h4_breakout_ema@v4 (new): 3Y +0.43R/tr ±0.17 on 129 · 5Y +0.43R/tr ±0.17 on 134 · 10Y +0.28R/tr ±0.14 on 212
-- formation verdicts: 2 new or moved → results/formations/INDEX.md:
-  - law_fear_recovery_confirmed: needs_more_data (inconclusive: excess -0.22 R, q 0.686; as a trade -0.07R after costs on 174)
-  - law_fear_recovery_confirmed_wide: needs_more_data (inconclusive: excess -0.05 R, q 1.000; as a trade +0.00R after costs on 355)
-- job answers: 16 new → results/jobs/<name>.md: auto-placebo-xauusd_h4_breakout_ema-v4, auto-placebo-xauusd_h4_donchian-v8, auto-regime-index_orb-v5 …
-- evolver: 3 search(es) → results/EVOLVER.md: 1 kept, 2 refused, 0 error(s)
-  - index_orb: nothing (no evolution: no step better on train, at full and half steps)
-- drafts from the free agents → research/intake.jsonl: 3 archived
-- archived: 11 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
-  - 2026-10-19 · **ger40_ma_stack_rsi_engulf_long** · 3Y +0.099R/tr on 182 works now, but 10Y -1.9R (-0.00R/tr) on 537: a new regime
-  - 2026-10-19 · **gold_day_session_trend** · 3Y +0.177R/tr on 182 works now, but 10Y -28.0R (-0.03R/tr) on 870: a new regime, or lu
-  - … 9 more
-- version switches and improvements → control/portfolio.yaml, knowledge/worked.md: 8
-  - index_orb: pin ['v5'], prune ['v1', 'v2', 'v3'] (was ['v2'], ['v1', 'v3'])
-  - supertrend_ema200_trend: pin ['v13'], prune ['v1', 'v2', 'v3', 'v4', 'v5', 'v6', 'v7', 'v9'] (was ['v9'], ['v1', 'v2', 'v3', 'v4',
-- nothing new: strategies from formations
+## Inventor: since its last run (2026-10-19 23:08, dcfdda3)
+- nothing new: backfill, formation verdicts, job answers, evolver searches, imports, archived, version switches, strategies from formations
 
 Decisions left for the Inventor:
 - with the Inventor (7 days): crypto_weekend_monday_continuation_f, ftse_rebalance_auction_short, ftse_rebalance_auction_short_wide, fx_carry_calm, gaussian_macd_rsi …
