@@ -469,6 +469,31 @@ def lab_sync_wait(stop, seconds: float, data: Path | None, step_s: float = 2.0) 
         stop.wait(min(step_s, seconds))
 
 
+# data/ files that hold results nobody can recompute (the trial ledger, the evolver's registry), copied under
+# results/state/ so the publish sends them to git: losing data/ then costs no results.
+STATE_FILES = ["evidence/ledger.jsonl", "evidence/events.jsonl", "evidence/tuned.json", "evidence/calibrate.json",
+               "evolver/registry.jsonl", "evolver/chains.jsonl", "evolver/events.jsonl", "evolver/state.json",
+               "research/memory.json"]
+
+
+def mirror_state(root: Path, data: Path | None = None) -> list[str]:
+    """Copy STATE_FILES into results/state/ when they changed; returns the names copied."""
+    import shutil
+    data = data or root / "data"
+    out = root / "results" / "state"
+    copied = []
+    for rel in STATE_FILES:
+        src, dst = data / rel, out / rel.replace("/", "_")
+        try:
+            if src.is_file() and (not dst.exists() or dst.read_bytes() != src.read_bytes()):
+                out.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(src, dst)
+                copied.append(rel)
+        except OSError as e:
+            log.warning("state mirror %s: %s", rel, e)
+    return copied
+
+
 class GitLink:
     """The lab-sync worker's clock for publish, pull and the minute loop (`fast`). LAB_MODE=local: never publishes,
     follows main instead."""
@@ -517,6 +542,7 @@ class GitLink:
                     done["git:fast"] = r
             if cfg["publish"] and self.mode != "local" and (self.last_publish is None or now - self.last_publish >= timedelta(minutes=cfg["publish_every_min"])):
                 self.last_publish = now
+                mirror_state(self.root, self.data)
                 r = publish(self.root, paths=list(cfg["publish_paths"]), s=self.s)
                 if r.get("committed") or r.get("aside"):
                     done["git:publish"] = r

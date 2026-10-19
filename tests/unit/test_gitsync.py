@@ -285,3 +285,14 @@ def test_a_stale_git_lock_is_removed_and_a_fresh_one_is_left(repos):
     os.utime(lock, (old, old))
     s = GitSettings("origin", "main", "")
     assert status(lab, s)["repo"] and not lock.exists()               # every git call of the Lab clears it first
+
+
+def test_mirror_state_copies_changed_files(tmp_path):
+    from tradelab import gitsync
+    (tmp_path / "data/evidence").mkdir(parents=True)
+    (tmp_path / "data/evidence/ledger.jsonl").write_text("a\n")
+    assert gitsync.mirror_state(tmp_path) == ["evidence/ledger.jsonl"]
+    assert (tmp_path / "results/state/evidence_ledger.jsonl").read_text() == "a\n"
+    assert gitsync.mirror_state(tmp_path) == []
+    (tmp_path / "data/evidence/ledger.jsonl").write_text("a\nb\n")
+    assert gitsync.mirror_state(tmp_path) == ["evidence/ledger.jsonl"]
