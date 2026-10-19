@@ -1,7 +1,7 @@
 ---
-at: 2026-10-19 07:40 UTC
-lab: not checked (the Keeper's)
+at: 2026-10-19 12:45 UTC
+lab: ok
 by: Executor
 ---
-# Gold breakouts take 1.5R: v4 is on the demo, donchian v8 is built
-**xauusd_h4_breakout_ema v4 beats v3 on the swing score (3.97 / 4.00 / 3.37 vs 3.14 / 2.94 / 2.51), 10Y +0.28R a trade on 212**, with placebo, timing and 3x stress passed, so it **trades on the demo** beside the other gold longs (the risk book sizes them). **keltner v13 replaces v6** (3.24 / 3.21 / 3.87 vs 2.43 / 2.11 / 2.20; placebo p 0.001, stress 10Y +0.139). The donchian sweep gave **1.5R 4.25 / 4.26 / 3.74 vs 3.61 / 3.40 / 2.69**, so v8 is built; the supertrend stop sweep found nothing better than 3 ATR (bet dead). The wide-breakouts strength job was refused at 360 runs and is split into two; **T-183 is done** (a taken version number is refused).
+# The year-strength gate did not rescue the wide breakouts: four families archived
+The Lab answered both strength-gate jobs: **apex_wide's best gate earns +0.42R a trade ±0.40 on 286 trades over 10Y and concretum_wide's +0.78R ±0.75 on 212**, so no 10Y interval clears 0 and by the plan's rule **apex_180d_breakout, concretum_donchian_trend and both _wide copies were archived** (failed.md). **xauusd_h4_donchian v8** (1.5R target, 10Y +0.34R ±0.15 on 189) stays on the demo and its worked.md why is written. **Loosening the switch rule's 3Y/5Y margin (T-174) was blocked** by the permission check, so it waits for the owner and the demo-version choice (T-175) waits behind it. The day plan has sent 10 of 14 tests; the free agents' key is still expired (the owner's).

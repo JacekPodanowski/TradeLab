@@ -149,3 +149,7 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-19 · **index_trend_hold** · 3Y +0.043R/tr on 362 works now, but 10Y -32.6R (-0.03R/tr) on 1215: a new regime, or luck?; 7 days with the Inventor, no new version
 - 2026-10-19 · **lw_vol_breakout_f** · 3Y +0.025R/tr on 732 works now, but 10Y -5.2R (-0.00R/tr) on 2350: a new regime, or luck?; 7 days with the Inventor, no new version
 - 2026-10-19 · **cta_month_turn_strong_year_f** · month turn +0.02R after costs on 635 (its wide formation -0.02R on 1000), control rejected: the rebalance is the drift, not an edge
+- 2026-10-19 · **apex_180d_breakout** · strength gate on 12 markets: 10Y interval still spans 0 (apex_wide +strong05 +0.37 ±0.40 on 279, pct10 +0.42 ±0.40 on 286; concretum_wide pct10 +0.78 ±0.75 on 212, 3Y 97 trades); 2026-10-19
+- 2026-10-19 · **apex_180d_breakout_wide** · strength gate on 12 markets: 10Y interval still spans 0 (apex_wide +strong05 +0.37 ±0.40 on 279, pct10 +0.42 ±0.40 on 286; concretum_wide pct10 +0.78 ±0.75 on 212, 3Y 97 trades); 2026-10-19
+- 2026-10-19 · **concretum_donchian_trend** · strength gate on 12 markets: 10Y interval still spans 0 (apex_wide +strong05 +0.37 ±0.40 on 279, pct10 +0.42 ±0.40 on 286; concretum_wide pct10 +0.78 ±0.75 on 212, 3Y 97 trades); 2026-10-19
+- 2026-10-19 · **concretum_donchian_trend_wide** · strength gate on 12 markets: 10Y interval still spans 0 (apex_wide +strong05 +0.37 ±0.40 on 279, pct10 +0.42 ±0.40 on 286; concretum_wide pct10 +0.78 ±0.75 on 212, 3Y 97 trades); 2026-10-19

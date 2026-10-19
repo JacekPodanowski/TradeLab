@@ -18,7 +18,7 @@ the entry when it switches versions; the Inventor reads this section before it e
 - **What changed:** params.target_r: 2.0 → 1.5
 - **Before → after (R a trade, after costs):** 3Y +0.51 ±0.24 → +0.51 ±0.19; 5Y +0.40 ±0.21 → +0.51 ±0.18; 10Y +0.19 ±0.16 on 215 trades → +0.34 ±0.15 on 189 (10Y total +41.8R → +64.7R). Placebo p 0.001 (5Y) / 0.001 (10Y); at 3× slippage 5Y +58.2R, 10Y +62.7R.
 - **The rule's numbers (swing score, T-120):** 3Y score 3.34→4.25, 5Y score 3.07→4.26, 10Y score 2.00→3.74, 10Y gain +1.72 se
-- **Why it worked:** TODO (Executor)
+- **Why it worked:** in a strong gold year the legs come fast and often stall at 1.5-2R: a 1.5R target banks them before the fall-back, so more trades finish as wins (10Y total +41.8R → +64.7R, R a trade +0.19 → +0.34) while the swing falls less than the total rises (10Y score 2.00 → 3.74; the same sweep scored 4.25 / 4.26 / 3.74 against 2.0R's 3.61 / 3.40 / 2.69). The trade count fell (215 → 189) because v7's year-strength gate came with the chain. **Lesson:** gold's break is a timing entry in a year that moved; after the gate, the exit is where the next gain was (it matched breakout_ema v4's 1.5R); the next one is the entry or the market, not a further target.
 - **Built by:** lab; switched by the Lab, by the rule (CLAUDE.md task F), 2026-10-19.
 
 #### supertrend_ema200_trend v7 over v4 · 2026-10-12

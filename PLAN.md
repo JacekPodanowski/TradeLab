@@ -37,6 +37,7 @@ archived or with the Inventor. Gold and NAS100 trends carry nearly every result 
 Every improvement that worked is in knowledge/worked.md → Improvements that worked.
 
 ## Last runs
+- Executor (Sonnet 5.5) · 2026-10-19 12:45 UTC · Lab not checked (Keeper's) · bet 3 dead by its rule: apex / concretum wide gated, no 10Y interval above 0 → all four families archived, failed.md; donchian v8 why written; T-174 stopped (the statistics-rule edit was refused) · waits on the owner for T-174
 - Keeper · 2026-10-19 10:25 UTC · Lab ok except: harvester's free key still expired (owner's, known), two nightly reds that pass when run alone (T-188 for Opus 1) · doctor's Trader and cron checks fixed (T-187, measured at the snapshot's time); Lab digest in the journal; the Trader trading (6 positions, bundle the Lab's); Haiku 1 is WORKING with a status from 10-18 22:15, so its tasks T-167, T-170, T-171 and T-184 were not touched · left for the Executor: that lock
 - Executor (Sonnet 5.5) · 2026-10-19 07:40 UTC · Lab not checked (Keeper's) · day plan: donchian v8 built, wide-breakouts job split in two, bet 5 dead, v4 + keltner v13 to the demo (10 of 14 sent); T-183 done; waits on v8 and the strength jobs
 - Researcher (Sonnet 5.5) · 2026-10-19 06:00 UTC · Monday: extreme fear (18) stands, crypto back to greed (59); K-mass-007 supported on 18 episodes (94% streaks), K-mass-006 to failed.md, new K-mass-008 (formation law_fear_recovery_confirmed), first Book law; Book part 3 handed to the Developer
@@ -91,6 +92,7 @@ Why: the 3-ATR stop was set on v4 (every year); with the gate only trending year
 - when it answers: a value whose score beats 3.0's on 3Y, 5Y and 10Y (≥ 100 trades each) → supertrend_ema200_trend/v15 = v13 + `params.sl_atr: <it>`; else stop. (v13's shorts: 10Y +0.288 on 129, they pay: no long-only version.)
 - Executor 01:30 UTC: archived cta_month_turn_strong_year_f (failed.md line). The other 25 on the watch list are past their 7 days: the Lab archives them.
 - Executor 07:40 UTC: supertrend-v13-stop: 3.0 ATR scores 3.70 / 3.71 / 3.94, no other stop beats it on 3Y, 5Y and 10Y (2.0: 3.33/3.22/3.23; 4.0: 3.55/3.53/3.77): dead, v13 keeps 3 ATR.
+- Executor 12:45 UTC: both strength-gate jobs answered: apex_wide +strong05 10Y +0.37 ±0.40 on 279, +pct10 +0.42 ±0.40 on 286; concretum_wide +pct10 10Y +0.78 ±0.75 on 212, 3Y 97 trades: no 10Y interval above 0, so apex, concretum and both _wide archived (failed.md).
 ### Also today (no budget)
 - Archive watch: every family on research/archive_watch.json whose 7 days end on or before today and has no bet above: archive it (failed.md: "no version found in its 7 days"); cta_month_turn_strong_year_f now (month turn +0.02R after costs, control rejected).
 
