@@ -144,3 +144,7 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-18 · **gold_pullback_window** · 3Y +0.070R/tr on 1379 works now, but 10Y -596.4R (-0.13R/tr) on 4725: a new regime, or luck?; 7 days with the Inventor, no new version
 - 2026-10-18 · **rsi_trend_pullback** · 3Y +0.042R/tr on 1517 works now, but 10Y -159.2R (-0.03R/tr) on 4713: a new regime, or luck?; 7 days with the Inventor, no new version
 - 2026-10-18 · **xagusd_h1_ema_cross_wide** · 3Y -0.26R/tr ±0.14 on 152: loses now, the interval is below 0
+- 2026-10-19 · **ger40_ma_stack_rsi_engulf_long** · 3Y +0.099R/tr on 182 works now, but 10Y -1.9R (-0.00R/tr) on 537: a new regime, or luck?; 7 days with the Inventor, no new version
+- 2026-10-19 · **gold_day_session_trend** · 3Y +0.177R/tr on 182 works now, but 10Y -28.0R (-0.03R/tr) on 870: a new regime, or luck?; 7 days with the Inventor, no new version
+- 2026-10-19 · **index_trend_hold** · 3Y +0.043R/tr on 362 works now, but 10Y -32.6R (-0.03R/tr) on 1215: a new regime, or luck?; 7 days with the Inventor, no new version
+- 2026-10-19 · **lw_vol_breakout_f** · 3Y +0.025R/tr on 732 works now, but 10Y -5.2R (-0.00R/tr) on 2350: a new regime, or luck?; 7 days with the Inventor, no new version

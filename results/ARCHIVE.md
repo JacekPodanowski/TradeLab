@@ -6,6 +6,10 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - nothing
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
+- strategy: 2026-10-19 · **lw_vol_breakout_f** · 3Y +0.025R/tr on 732 works now, but 10Y -5.2R (-0.00R/tr) on 2350: a new regime, or luck?; 7 days with the Inventor, no new version
+- strategy: 2026-10-19 · **index_trend_hold** · 3Y +0.043R/tr on 362 works now, but 10Y -32.6R (-0.03R/tr) on 1215: a new regime, or luck?; 7 days with the Inventor, no new version
+- strategy: 2026-10-19 · **gold_day_session_trend** · 3Y +0.177R/tr on 182 works now, but 10Y -28.0R (-0.03R/tr) on 870: a new regime, or luck?; 7 days with the Inventor, no new version
+- strategy: 2026-10-19 · **ger40_ma_stack_rsi_engulf_long** · 3Y +0.099R/tr on 182 works now, but 10Y -1.9R (-0.00R/tr) on 537: a new regime, or luck?; 7 days with the Inventor, no new version
 - strategy: 2026-10-18 · **xagusd_h1_ema_cross_wide** · 3Y -0.26R/tr ±0.14 on 152: loses now, the interval is below 0
 - strategy: 2026-10-18 · **rsi_trend_pullback** · 3Y +0.042R/tr on 1517 works now, but 10Y -159.2R (-0.03R/tr) on 4713: a new regime, or luck?; 7 days with the Inventor, no new version
 - strategy: 2026-10-18 · **gold_pullback_window** · 3Y +0.070R/tr on 1379 works now, but 10Y -596.4R (-0.13R/tr) on 4725: a new regime, or luck?; 7 days with the Inventor, no new version
@@ -584,7 +588,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - nothing
 
 ## With the Inventor (works now or overall, not both; archived after 7 days without a new version)
-- **apex_180d_breakout**: 10Y done with 31 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-12)
+- **apex_180d_breakout**: 10Y done with 31 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-19)
 - **concretum_donchian_trend**: 10Y done with 41 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-13)
 - **crypto_weekend_monday_continuation_f**: 3Y +0.070R/tr on 175 works now, but 10Y -37.3R (-0.06R/tr) on 574: a new regime, or luck? (with the Inventor since 2026-10-16)
 - **cta_month_turn_strong_year_f**: 3Y -0.071R/tr on 236 (not above +0.02), but 10Y +12.0R (+0.02R/tr) on 635: an edge that faded? (with the Inventor since 2026-10-18)
@@ -592,17 +596,13 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - **ftse_rebalance_auction_short_wide**: 10Y done with 80 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-18)
 - **fx_carry_calm**: 10Y +0.009R/tr on 225 (not above +0.02), but 10Y +2.0R (+0.01R/tr) on 225: an edge that faded? (with the Inventor since 2026-10-16)
 - **gaussian_macd_rsi**: 3Y +0.052R/tr on 123 works now, but 10Y -3.9R (-0.01R/tr) on 455: a new regime, or luck? (with the Inventor since 2026-10-13)
-- **ger40_ma_stack_rsi_engulf_long**: 3Y +0.099R/tr on 182 works now, but 10Y -1.9R (-0.00R/tr) on 537: a new regime, or luck? (with the Inventor since 2026-10-12)
-- **gold_day_session_trend**: 3Y +0.177R/tr on 182 works now, but 10Y -28.0R (-0.03R/tr) on 870: a new regime, or luck? (with the Inventor since 2026-10-12)
 - **ichimoku_chikou_kijun_di**: 3Y +0.043R/tr on 157 works now, but 10Y -32.6R (-0.06R/tr) on 546: a new regime, or luck? (with the Inventor since 2026-10-13)
 - **ichimoku_dax_kumo**: 3Y +0.040R/tr on 124 works now, but 10Y -17.5R (-0.04R/tr) on 470: a new regime, or luck? (with the Inventor since 2026-10-13)
 - **ichimoku_tk_cloud**: 3Y +0.159R/tr on 1451 works now, but 10Y -97.3R (-0.02R/tr) on 4506: a new regime, or luck? (with the Inventor since 2026-10-13)
 - **index_event_day_ftse_uk100**: 10Y done with 80 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-15)
 - **index_tiny_gap_fade**: 3Y +0.315R/tr on 189 works now, but 10Y -66.2R (-0.11R/tr) on 599: a new regime, or luck? (with the Inventor since 2026-10-16)
-- **index_trend_hold**: 3Y +0.043R/tr on 362 works now, but 10Y -32.6R (-0.03R/tr) on 1215: a new regime, or luck? (with the Inventor since 2026-10-12)
 - **keltner_first_pullback**: 3Y +0.020R/tr on 415 works now, but 10Y -82.0R (-0.06R/tr) on 1281: a new regime, or luck? (with the Inventor since 2026-10-15)
 - **liquidity_sweep_mtf_xauusd**: 10Y done with 35 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-15)
-- **lw_vol_breakout_f**: 3Y +0.025R/tr on 732 works now, but 10Y -5.2R (-0.00R/tr) on 2350: a new regime, or luck? (with the Inventor since 2026-10-12)
 - **m15_exhaustion_reversal**: 10Y done with 17 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-15)
 - **nas100_macd_us_session**: 3Y +0.036R/tr on 371 works now, but 10Y -40.8R (-0.03R/tr) on 1207: a new regime, or luck? (with the Inventor since 2026-10-14)
 - **pension_rebalance_month_end**: 3Y -0.038R/tr on 130 (not above +0.02), but 10Y +0.3R (+0.00R/tr) on 425: an edge that faded? (with the Inventor since 2026-10-15)
