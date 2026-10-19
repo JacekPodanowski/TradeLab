@@ -3,13 +3,14 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- nothing
+- formation **strong_year_pdl_reclaim**: rejected; 3,979 events; excess -0.01 R; as a trade -0.04R after costs on 3,978
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-19 · **lw_vol_breakout_f** · 3Y +0.025R/tr on 732 works now, but 10Y -5.2R (-0.00R/tr) on 2350: a new regime, or luck?; 7 days with the Inventor, no new version
 - strategy: 2026-10-19 · **index_trend_hold** · 3Y +0.043R/tr on 362 works now, but 10Y -32.6R (-0.03R/tr) on 1215: a new regime, or luck?; 7 days with the Inventor, no new version
 - strategy: 2026-10-19 · **gold_day_session_trend** · 3Y +0.177R/tr on 182 works now, but 10Y -28.0R (-0.03R/tr) on 870: a new regime, or luck?; 7 days with the Inventor, no new version
 - strategy: 2026-10-19 · **ger40_ma_stack_rsi_engulf_long** · 3Y +0.099R/tr on 182 works now, but 10Y -1.9R (-0.00R/tr) on 537: a new regime, or luck?; 7 days with the Inventor, no new version
+- strategy: 2026-10-19 · **cta_month_turn_strong_year_f** · month turn +0.02R after costs on 635 (its wide formation -0.02R on 1000), control rejected: the rebalance is the drift, not an edge
 - strategy: 2026-10-18 · **xagusd_h1_ema_cross_wide** · 3Y -0.26R/tr ±0.14 on 152: loses now, the interval is below 0
 - strategy: 2026-10-18 · **rsi_trend_pullback** · 3Y +0.042R/tr on 1517 works now, but 10Y -159.2R (-0.03R/tr) on 4713: a new regime, or luck?; 7 days with the Inventor, no new version
 - strategy: 2026-10-18 · **gold_pullback_window** · 3Y +0.070R/tr on 1379 works now, but 10Y -596.4R (-0.13R/tr) on 4725: a new regime, or luck?; 7 days with the Inventor, no new version
@@ -141,6 +142,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-10-06 · **fx_ema_cross_daily_trend** · lost money in 2 periods: 1Y -0.2R on 106, 10Y -22.6R (-0.02R/tr ±0.07) on 981 (3Y +0.04, 5Y +0.04 ±0.11)
 - strategy: 2026-10-06 · **double_bottom_measured** · 5Y -0.04R/tr ±0.03 on 2033, 10Y -0.05R/tr ±0.02 on 3737: both long periods below 0 (3Y -0.02 on 1200)
 - strategy: 2026-10-06 · **btc_night_drift** · 3Y -0.02R/tr, 90% CI [-0.052, +0.009] on 734 trades, 1Y -0.03R on 260 (results/data/backtests.csv): no edge after costs; a 1h45m hold pays BTC's ~30-dollar spread and slippage each way, which the published gross effect (Padysak & Vojtko) never covered; stuck in the backfill (5Y/10Y skipped, the 3Y interval touches 0), archived by hand (PLAN improvement 5)
+- formation: 2026-10-19 · **strong_year_pdl_reclaim** · rejected; 3,979 events; excess -0.01 R; as a trade -0.04R after costs on 3,978
 - formation: 2026-10-18 · **cta_month_turn_strong_year** · superseded by cta_month_turn_strong_year_wide (the same claim on more data: needs_more_data); 674 events; excess +0.07 R; as a trade +0.02R after costs on 635
 - formation: 2026-10-18 · **cta_mid_month_strong_year_control** · rejected; 720 events; excess -0.06 R; as a trade -0.10R after costs on 665
 - formation: 2026-10-17 · **vol_control_relever** · superseded by vol_control_relever_wide (the same claim on more data: needs_more_data); 55 events; excess +0.06 R
@@ -588,10 +590,9 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - nothing
 
 ## With the Inventor (works now or overall, not both; archived after 7 days without a new version)
-- **apex_180d_breakout**: 10Y done with 31 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-19)
-- **concretum_donchian_trend**: 10Y done with 41 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-13)
+- **apex_180d_breakout**: 10Y done with 31 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-19, iterating)
+- **concretum_donchian_trend**: 10Y done with 41 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-13, iterating)
 - **crypto_weekend_monday_continuation_f**: 3Y +0.070R/tr on 175 works now, but 10Y -37.3R (-0.06R/tr) on 574: a new regime, or luck? (with the Inventor since 2026-10-16)
-- **cta_month_turn_strong_year_f**: 3Y -0.071R/tr on 236 (not above +0.02), but 10Y +12.0R (+0.02R/tr) on 635: an edge that faded? (with the Inventor since 2026-10-18)
 - **ftse_rebalance_auction_short**: 10Y done with 40 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-16)
 - **ftse_rebalance_auction_short_wide**: 10Y done with 80 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-18)
 - **fx_carry_calm**: 10Y +0.009R/tr on 225 (not above +0.02), but 10Y +2.0R (+0.01R/tr) on 225: an edge that faded? (with the Inventor since 2026-10-16)

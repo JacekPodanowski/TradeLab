@@ -1,4 +1,4 @@
-# Strategies against their yardsticks (2026-10-19 00:01 UTC)
+# Strategies against their yardsticks (2026-10-19 01:23 UTC)
 
 PLAN.md direction 9 part 2 (src/tradelab/research/compare.py): each trading version and each candidate against what it must beat. A **long-only** version (`drift`) against holding its symbol (results/BASELINES.md); **every** version against its random entries (the timing placebo: the same filters, stop and exits, entering at any moment). Scores are swing scores (total ÷ (daily sd × √days)): at equal swing a higher score earns more, so a strategy's R and a symbol's points compare. A verdict needs ≥ 100 trades in each period; the periods end where the 6-month holdout begins.
 
@@ -6,8 +6,8 @@ PLAN.md direction 9 part 2 (src/tradelab/research/compare.py): each trading vers
 
 | version | kind | demo | against holding (long-only tracks) | random entries: real vs anytime R, p (5Y · 10Y) | against random entries | against luck |
 |---|---|---|---|---|---|---|
-| index_orb@v2 | trading | yes | – | +0.154 vs -0.006, p 0.001 · +0.155 vs -0.077, p 0.001 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
-| supertrend_ema200_trend@v9 | trading | yes | – | +0.123 vs -0.012, p 0.001 · +0.110 vs -0.038, p 0.001 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
+| index_orb@v5 | trading | yes | – | +0.174 vs +0.077, p 0.018 · +0.206 vs +0.090, p 0.002 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
+| supertrend_ema200_trend@v13 | trading | yes | – | +0.273 vs -0.012, p 0.001 · +0.271 vs -0.038, p 0.001 | beats random entries | 5Y luck can explain it · 10Y mixed |
 | ger40_h1_dual_ma_long_trend@v6 | drift | yes | beats holding: 1 (tracks) | +0.192 vs +0.037, p 0.003 · +0.126 vs +0.012, p 0.002 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
 | keltner_breakout@v6 | drift | yes | beats holding: 1, mixed: 1, holding is better: 1 (tracks) | +0.095 vs -0.018, p 0.001 · +0.073 vs -0.048, p 0.001 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
 | tokyo_fix_gotobi@v1 | trading | yes | – | +0.166 vs +0.166, p 1.000 · +0.078 vs +0.078, p 1.000 | not measurable: a fixed-time entry | 5Y beats luck · 10Y mixed |
@@ -28,7 +28,6 @@ PLAN.md direction 9 part 2 (src/tradelab/research/compare.py): each trading vers
 | h_ichimoku_tk_cloud@v1 | trading |  | – | +0.045 vs -0.039, p 0.001 · +0.020 vs -0.065, p 0.001 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
 | ichimoku_gold_breakout@v1 | drift |  | mixed: 1 (tracks) | +0.057 vs +0.019, p 0.204 · +0.039 vs -0.009, p 0.074 | no better than random entries: the filters' drift | 5Y luck can explain it · 10Y luck can explain it |
 | index_orb@v4 | trading |  | – | +0.150 vs -0.016, p 0.001 · +0.153 vs -0.082, p 0.001 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
-| index_orb@v5 | trading |  | – | +0.174 vs +0.077, p 0.018 · +0.206 vs +0.090, p 0.002 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
 | keltner_breakout@v10 | trading |  | – | +0.092 vs -0.031, p 0.001 · +0.074 vs -0.066, p 0.001 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
 | keltner_breakout@v12 | drift |  | beats holding: 1, mixed: 2 (tracks) | +0.212 vs +0.009, p 0.001 · +0.156 vs -0.025, p 0.001 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
 | keltner_breakout@v9 | drift |  | beats holding: 1, mixed: 1, holding is better: 1 (tracks) | +0.150 vs -0.005, p 0.001 · +0.122 vs -0.035, p 0.001 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
@@ -41,7 +40,6 @@ PLAN.md direction 9 part 2 (src/tradelab/research/compare.py): each trading vers
 | supertrend_ema200_trend@v10 | trading |  | – | +0.184 vs -0.007, p 0.001 · +0.137 vs -0.036, p 0.001 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
 | supertrend_ema200_trend@v11 | trading |  | – | +0.234 vs -0.009, p 0.001 · +0.203 vs -0.044, p 0.001 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
 | supertrend_ema200_trend@v12 | trading |  | – | +0.170 vs -0.012, p 0.001 · +0.182 vs -0.038, p 0.001 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
-| supertrend_ema200_trend@v13 | trading |  | – | +0.273 vs -0.012, p 0.001 · +0.271 vs -0.038, p 0.001 | beats random entries | 5Y luck can explain it · 10Y mixed |
 | supertrend_ema200_trend@v14 | trading |  | – | +0.275 vs -0.012, p 0.001 · +0.267 vs -0.038, p 0.001 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
 | supertrend_ema200_trend@v8 | trading |  | – | +0.159 vs -0.015, p 0.001 · +0.182 vs -0.044, p 0.001 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
 | tokyo_fix_gotobi@v2 | trading |  | – | +0.140 vs +0.140, p 1.000 · +0.137 vs +0.137, p 1.000 | not measurable: a fixed-time entry | 5Y mixed · 10Y luck can explain it |
@@ -352,10 +350,10 @@ Of everything we ever backfilled, would the best unskilled tries reach this? (re
 
 | version | period | trades | Sharpe/trade | DSR: families · every try (N) | p: library · family (versions) | verdict |
 |---|---|---|---|---|---|---|
-| index_orb@v2 | 5Y | 860 | +0.070 | 0.24 · 0.02 (174 · 14961) | 0.903 · 0.056 (450 · 18) | luck can explain it |
-| index_orb@v2 | 10Y | 1676 | +0.069 | 0.54 · 0.11 (172 · 14959) | 0.493 · 0.017 (444 · 18) | luck can explain it |
-| supertrend_ema200_trend@v9 | 5Y | 1202 | +0.089 | 0.66 · 0.16 (174 · 14961) | 0.364 · 0.063 (450 · 44) | luck can explain it |
-| supertrend_ema200_trend@v9 | 10Y | 2135 | +0.072 | 0.75 · 0.24 (172 · 14959) | 0.302 · 0.056 (444 · 42) | luck can explain it |
+| index_orb@v5 | 5Y | 628 | +0.088 | 0.28 · 0.03 (174 · 14961) | 0.842 · 0.044 (450 · 18) | luck can explain it |
+| index_orb@v5 | 10Y | 1116 | +0.096 | 0.71 · 0.20 (172 · 14959) | 0.277 · 0.004 (444 · 18) | luck can explain it |
+| supertrend_ema200_trend@v13 | 5Y | 512 | +0.172 | 0.93 · 0.46 (174 · 14961) | 0.125 · 0.022 (450 · 44) | luck can explain it |
+| supertrend_ema200_trend@v13 | 10Y | 815 | +0.148 | 0.97 · 0.63 (172 · 14959) | 0.099 · 0.012 (444 · 42) | mixed |
 | ger40_h1_dual_ma_long_trend@v6 | 5Y | 477 | +0.135 | 0.59 · 0.14 (174 · 14961) | 0.345 · 0.049 (450 · 22) | luck can explain it |
 | ger40_h1_dual_ma_long_trend@v6 | 10Y | 950 | +0.095 | 0.59 · 0.14 (172 · 14959) | 0.374 · 0.030 (444 · 22) | luck can explain it |
 | keltner_breakout@v6 | 5Y | 1860 | +0.059 | 0.42 · 0.06 (174 · 14961) | 0.876 · 0.292 (450 · 45) | luck can explain it |
@@ -396,8 +394,6 @@ Of everything we ever backfilled, would the best unskilled tries reach this? (re
 | ichimoku_gold_breakout@v1 | 10Y | 1050 | +0.029 | 0.04 · 0.00 (172 · 14959) | 1.000 · 0.180 (444 · 1) | luck can explain it |
 | index_orb@v4 | 5Y | 860 | +0.070 | 0.23 · 0.02 (174 · 14961) | 0.910 · 0.057 (450 · 18) | luck can explain it |
 | index_orb@v4 | 10Y | 1676 | +0.069 | 0.54 · 0.11 (172 · 14959) | 0.488 · 0.017 (444 · 18) | luck can explain it |
-| index_orb@v5 | 5Y | 628 | +0.088 | 0.28 · 0.03 (174 · 14961) | 0.842 · 0.044 (450 · 18) | luck can explain it |
-| index_orb@v5 | 10Y | 1116 | +0.096 | 0.71 · 0.20 (172 · 14959) | 0.277 · 0.004 (444 · 18) | luck can explain it |
 | keltner_breakout@v10 | 5Y | 1728 | +0.056 | 0.33 · 0.04 (174 · 14961) | 0.920 · 0.317 (450 · 45) | luck can explain it |
 | keltner_breakout@v10 | 10Y | 3139 | +0.045 | 0.42 · 0.07 (172 · 14959) | 0.843 · 0.179 (444 · 43) | luck can explain it |
 | keltner_breakout@v12 | 5Y | 877 | +0.120 | 0.83 · 0.31 (174 · 14961) | 0.257 · 0.054 (450 · 45) | luck can explain it |
@@ -422,8 +418,6 @@ Of everything we ever backfilled, would the best unskilled tries reach this? (re
 | supertrend_ema200_trend@v11 | 10Y | 707 | +0.111 | 0.61 · 0.12 (172 · 14959) | 0.437 · 0.075 (444 · 42) | luck can explain it |
 | supertrend_ema200_trend@v12 | 5Y | 672 | +0.115 | 0.62 · 0.12 (174 · 14961) | 0.452 · 0.089 (450 · 44) | luck can explain it |
 | supertrend_ema200_trend@v12 | 10Y | 1114 | +0.108 | 0.85 · 0.33 (172 · 14959) | 0.221 · 0.035 (444 · 42) | luck can explain it |
-| supertrend_ema200_trend@v13 | 5Y | 512 | +0.172 | 0.93 · 0.46 (174 · 14961) | 0.125 · 0.022 (450 · 44) | luck can explain it |
-| supertrend_ema200_trend@v13 | 10Y | 815 | +0.148 | 0.97 · 0.63 (172 · 14959) | 0.099 · 0.012 (444 · 42) | mixed |
 | supertrend_ema200_trend@v14 | 5Y | 438 | +0.172 | 0.87 · 0.33 (174 · 14961) | 0.171 · 0.027 (450 · 44) | luck can explain it |
 | supertrend_ema200_trend@v14 | 10Y | 717 | +0.146 | 0.93 · 0.47 (172 · 14959) | 0.136 · 0.020 (444 · 42) | luck can explain it |
 | supertrend_ema200_trend@v8 | 5Y | 755 | +0.076 | 0.23 · 0.01 (174 · 14961) | 0.885 · 0.172 (450 · 44) | luck can explain it |

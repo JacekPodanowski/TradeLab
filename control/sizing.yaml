@@ -7,19 +7,19 @@ cluster_budget: true
 why: 'auto: the risk book''s demo verdict is cluster'
 target_sd_day: 1.5934
 weights:
-  index_orb: 0.59
-  supertrend_ema200_trend: 0.812
-  ger40_h1_dual_ma_long_trend: 1.484
-  keltner_breakout: 0.532
-  tokyo_fix_gotobi: 1.581
-updated: '2026-10-16'
+  index_orb: 0.783
+  supertrend_ema200_trend: 0.742
+  ger40_h1_dual_ma_long_trend: 1.507
+  keltner_breakout: 0.363
+  tokyo_fix_gotobi: 1.605
+updated: '2026-10-19'
 from:
   index_orb:
-    version: v2
-    sd_day: 1.8114
+    version: v5
+    sd_day: 1.3847
   supertrend_ema200_trend:
-    version: v9
-    sd_day: 1.3144
+    version: v13
+    sd_day: 0.9838
   ger40_h1_dual_ma_long_trend:
     version: v6
     sd_day: 0.7196

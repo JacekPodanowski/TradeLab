@@ -455,3 +455,4 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-17 · **commodity_strong_year_band_fade** · rejected; 466 events; excess -0.04 R; as a trade -0.44R after costs on 674
 - 2026-10-18 · **cta_mid_month_strong_year_control** · rejected; 720 events; excess -0.06 R; as a trade -0.10R after costs on 665
 - 2026-10-18 · **cta_month_turn_strong_year** · superseded by cta_month_turn_strong_year_wide (the same claim on more data: needs_more_data); 674 events; excess +0.07 R; as a trade +0.02R after costs on 635
+- 2026-10-19 · **strong_year_pdl_reclaim** · rejected; 3,979 events; excess -0.01 R; as a trade -0.04R after costs on 3,978

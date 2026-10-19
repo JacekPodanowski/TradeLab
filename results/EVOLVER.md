@@ -1,9 +1,9 @@
-# EVOLVER · 2026-10-18
+# EVOLVER · 2026-10-19
 
 Written by the research worker after each evolver step (T-43), from data/evolver/ (docs/EVOLUTION.md). The chains themselves, round by round: results/EVOLUTIONS.md.
 
 - **waits:** no
-- **climbing:** nothing
+- **climbing:** C-0313 index_orb@v5, stage variants, e0, round 1, since 2026-10-19T01:22, 11 backtests (1 from backfill cells), 36 queued
 
 ## Last search per family
 
@@ -128,7 +128,6 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 
 ## Last 30 events
 
-- 2026-10-16T07:20 SEARCH fx_carry_calm variant=fx_carry_calm@v1 search=C-0298: climb (10Y +2.0R on 225): train 2016-04-01..2023-04-01, check ..2026-04-01, 4 tracks
 - 2026-10-16T07:30 REFUSED fx_carry_calm variant=fx_carry_calm@v1 search=C-0298: too few trades to check (each evolution under 100 on check)
 - 2026-10-16T11:44 SEARCH crypto_weekend_monday_continuation_f variant=crypto_weekend_monday_continuation_f@v1 search=C-0299: climb (3Y +12.3R on 175, 5Y +21.7R on 314): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
 - 2026-10-16T11:52 REFUSED crypto_weekend_monday_continuation_f variant=crypto_weekend_monday_continuation_f@v1 search=C-0299: no evolution: no step better on train, at full and half steps
@@ -158,3 +157,4 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 - 2026-10-18T11:40 REFUSED xrp_d1_bb_breakout_wide variant=xrp_d1_bb_breakout_wide@v1 search=C-0311: no evolution: no step better on train, at full and half steps
 - 2026-10-18T11:40 SEARCH xrp_d1_adx_directional_wide variant=xrp_d1_adx_directional_wide@v1 search=C-0312: climb (10Y +38.9R on 220): train 2016-04-01..2023-04-01, check ..2026-04-01, 5 tracks
 - 2026-10-18T11:42 REFUSED xrp_d1_adx_directional_wide variant=xrp_d1_adx_directional_wide@v1 search=C-0312: too few trades to check (each evolution under 100 on check)
+- 2026-10-19T01:22 SEARCH index_orb variant=index_orb@v5 search=C-0313: climb (10Y +247.6R on 1116): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
