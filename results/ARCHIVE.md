@@ -3,7 +3,7 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- nothing
+- formation **law_fear_recovery_confirmed**: superseded by law_fear_recovery_confirmed_wide (the same claim on more data: needs_more_data); 108 events; excess -0.22 R; as a trade -0.07R after costs on 174
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-19 · **lw_vol_breakout_f** · 3Y +0.025R/tr on 732 works now, but 10Y -5.2R (-0.00R/tr) on 2350: a new regime, or luck?; 7 days with the Inventor, no new version
@@ -143,6 +143,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-10-06 · **double_bottom_measured** · 5Y -0.04R/tr ±0.03 on 2033, 10Y -0.05R/tr ±0.02 on 3737: both long periods below 0 (3Y -0.02 on 1200)
 - strategy: 2026-10-06 · **btc_night_drift** · 3Y -0.02R/tr, 90% CI [-0.052, +0.009] on 734 trades, 1Y -0.03R on 260 (results/data/backtests.csv): no edge after costs; a 1h45m hold pays BTC's ~30-dollar spread and slippage each way, which the published gross effect (Padysak & Vojtko) never covered; stuck in the backfill (5Y/10Y skipped, the 3Y interval touches 0), archived by hand (PLAN improvement 5)
 - formation: 2026-10-19 · **strong_year_pdl_reclaim** · rejected; 3,979 events; excess -0.01 R; as a trade -0.04R after costs on 3,978
+- formation: 2026-10-19 · **law_fear_recovery_confirmed** · superseded by law_fear_recovery_confirmed_wide (the same claim on more data: needs_more_data); 108 events; excess -0.22 R; as a trade -0.07R after costs on 174
 - formation: 2026-10-18 · **cta_month_turn_strong_year** · superseded by cta_month_turn_strong_year_wide (the same claim on more data: needs_more_data); 674 events; excess +0.07 R; as a trade +0.02R after costs on 635
 - formation: 2026-10-18 · **cta_mid_month_strong_year_control** · rejected; 720 events; excess -0.06 R; as a trade -0.10R after costs on 665
 - formation: 2026-10-17 · **vol_control_relever** · superseded by vol_control_relever_wide (the same claim on more data: needs_more_data); 55 events; excess +0.06 R
@@ -620,6 +621,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - **cta_month_turn_strong_year_wide**: inconclusive: excess +0.05 R, q 0.535; as a trade -0.02R after costs on 1000
 - **fear_index_extreme_fear_rebound_wide**: inconclusive: excess +0.17 R, q 0.587; as a trade +0.08R after costs on 1024
 - **fear_index_sharp_drop_rebound_wide**: inconclusive: excess -0.01 R, q -; as a trade +0.04R after costs on 896
+- **law_fear_recovery_confirmed_wide**: inconclusive: excess -0.05 R, q 1.000; as a trade +0.00R after costs on 355
 - **trend_crash_rebound_wide**: inconclusive: excess -0.00 R, q 0.997; as a trade +0.05R after costs on 337
 - **vol_control_relever_wide**: inconclusive: excess +0.08 R, q 0.767; as a trade +0.08R after costs on 147
 - **disc_audusd_h1_252699_down06**: inconclusive: excess +0.05 R, q 0.598; as a trade -0.03R after costs on 1660

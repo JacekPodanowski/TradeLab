@@ -1,0 +1,51 @@
+# Written by the Formationer (formations/widen.py): law_fear_recovery_confirmed on more symbols and timeframes,
+# because its own test was inconclusive on the full 10 years. Tested like any formation.
+formation: '1'
+id: law_fear_recovery_confirmed_wide
+name: Buy when the fear index confirms a recovery from extreme fear, not at the first extreme close (widened)
+kind: timing
+source: {type: widened, ref: law_fear_recovery_confirmed, summary: 'law_fear_recovery_confirmed on more data: +
+    AUDUSD, EURJPY, GBPJPY, NZDUSD, SOLUSD, USDCAD, USDCHF, XAGUSD, XMRUSD, XNGUSD, XRPUSD, XTIUSD (its own test
+    was inconclusive on the full 10 years: inconclusive: excess -0.22 R, q 0.686; as a trade -0.07R after costs
+    on 174). Written by the Formationer 2026-10-19, tested like any formation.'}
+description: 'At the trading day''s close (the H4 bar closing 17:00 New York) the latest final reading of CNN''s
+  Fear & Greed Index is at least 10 points above its reading five trading days before, and that earlier reading
+  was below 25 (extreme fear). Claim: a long reaches 2 daily ATR before a 1-ATR stop within 4 weeks (20 trading
+  days) more often than at random closes. The mood has turned, so forced sellers are done and re-risking has begun.
+
+  '
+market:
+  symbols: [US500, NAS100, GER40, JP225, UK100, XAUUSD, BTCUSD, ETHUSD, EURUSD, GBPUSD, USDJPY, AUDUSD, EURJPY,
+    GBPJPY, NZDUSD, SOLUSD, USDCAD, USDCHF, XAGUSD, XMRUSD, XNGUSD, XRPUSD, XTIUSD]
+  timeframes: [H4]
+  context_timeframes: [D1]
+session: {timezone: America/New_York}
+indicators:
+  atr: {fn: atr, length: 14, tf: D1}
+  fear: {fn: sentiment, field: fear_greed}
+  fear_before: {fn: sentiment, field: fear_greed, lag: 6}
+detect: {long: 'time_is("17:00") and fear_before < 25 and fear - fear_before >= 10'}
+claim: {horizon: 28d, direction: with, move_atr: 2.0}
+status: needs_more_data
+results:
+  tested: '2026-10-19'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 216
+  excess_r: -0.049
+  ci: [-0.372, 0.274]
+  p: 0.79008
+  q: 1.0
+  hit: 0.338
+  baseline_hit: 0.35
+  backtest:
+    trades: 355
+    e_r: 0.001
+    ci: [-0.171, 0.174]
+    pf: 1.0
+    total_r: 0.4
+    cost_atr: 0.031
+    bracket: not needed
+    screen: true
+  why: 'inconclusive: excess -0.05 R, q 1.000; as a trade +0.00R after costs on 355'
+  report: results/formations/law_fear_recovery_confirmed_wide.md
