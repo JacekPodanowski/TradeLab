@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import math
 import re
+import subprocess
 from dataclasses import dataclass, field
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -134,6 +135,7 @@ def validate_file(path, broker: str | None = None, run_python: bool = False, day
         elif k not in TOP_10 + TOP_11:
             rep.add("E_SCHEMA", f"unknown section {k}:", k)
     _meta(rep, doc, path, root)
+    _version_taken(rep, doc, path, root)
     _market(rep, doc, root, broker)
     _session(rep, doc)
     _evolution(rep, doc, ver)
@@ -175,6 +177,50 @@ def validate_file(path, broker: str | None = None, run_python: bool = False, day
     if not rep.errors:
         _examples(rep, doc, compiled[0])
     return rep
+
+
+def taken_on_main(root: Path, rel: str, pattern: str | None = None) -> list[str] | None:
+    """Files on origin/main that already hold `rel` (or match `pattern`), when `rel` is new in this working tree.
+
+    None: nothing to check (no git, no origin/main, or `rel` is tracked here, i.e. an edit). The check never fetches."""
+    def git(*a):
+        try:
+            return subprocess.run(["git", "-C", str(root), *a], capture_output=True, text=True, timeout=20)
+        except (OSError, subprocess.SubprocessError):
+            return None
+    tracked, tree = git("ls-files", "--error-unmatch", "--", rel), git("ls-tree", "-r", "--name-only", "origin/main")
+    if tracked is None or tree is None or tracked.returncode == 0 or tree.returncode != 0:
+        return None
+    return [n for n in tree.stdout.splitlines() if n == rel or (pattern and re.fullmatch(pattern, n))]
+
+
+def _version_taken(rep, doc, path: Path, root):
+    """E_VERSION_TAKEN: a new vN file whose family + version origin/main already holds (T-183)."""
+    meta = doc.get("meta") or {}
+    mid, ver = meta.get("id"), meta.get("version")
+    if not isinstance(mid, str) or not isinstance(ver, int) or isinstance(ver, bool):
+        return
+    try:
+        rel = path.resolve().relative_to(Path(root).resolve()).as_posix()
+    except ValueError:
+        return
+    hits = taken_on_main(Path(root), rel, rf"strategies/(archive/)?{re.escape(mid)}/v{ver}\.tsf\.yaml")
+    if not hits:
+        return
+    names = taken_on_main_names(Path(root), mid)
+    nxt = max([ver] + names) + 1
+    rep.add("E_VERSION_TAKEN", f"v{ver} of {mid} exists on main ({hits[0]}): take v{nxt}", "meta.version")
+
+
+def taken_on_main_names(root: Path, mid: str) -> list[int]:
+    """The version numbers of a family on origin/main (library and archive)."""
+    try:
+        out = subprocess.run(["git", "-C", str(root), "ls-tree", "-r", "--name-only", "origin/main"],
+                             capture_output=True, text=True, timeout=20).stdout
+    except (OSError, subprocess.SubprocessError):
+        return []
+    return [int(m.group(1)) for n in out.splitlines()
+            if (m := re.fullmatch(rf"strategies/(?:archive/)?{re.escape(mid)}/v(\d+)\.tsf\.yaml", n))]
 
 
 def _meta(rep, doc, path: Path, root):

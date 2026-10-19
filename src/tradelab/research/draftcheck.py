@@ -72,6 +72,18 @@ def check(path: Path, work: Path) -> tuple[list[str], list[str]]:
         return errs, warns
 
 
+def id_taken(path: Path, work: Path) -> str | None:
+    """A formation or job file new here whose path origin/main already holds (T-183), else None."""
+    from ..strategy.validate import taken_on_main
+    try:
+        rel = Path(path).resolve().relative_to(Path(work).resolve()).as_posix()
+    except ValueError:
+        return None
+    if not rel.startswith(("formations/", "control/jobs/")):
+        return None
+    return f"{rel} exists on main: pick another id" if taken_on_main(Path(work), rel) else None
+
+
 def main(argv: list[str]) -> int:
     if not argv:
         print("usage: python -m tradelab.research.draftcheck strategies/<family>/v1.tsf.yaml formations/<id>.yaml ...")
@@ -80,6 +92,7 @@ def main(argv: list[str]) -> int:
     bad = 0
     for a in argv:
         errs, warns = check(Path(a), work)
+        errs += [t] if (t := id_taken(Path(a), work)) else []
         if errs:
             bad += 1
             print(f"FIX  {a}: {len(errs)} error(s)")

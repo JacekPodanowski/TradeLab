@@ -1,7 +1,7 @@
 ---
-at: 2026-10-19 02:30 UTC
+at: 2026-10-19 07:40 UTC
 lab: not checked (the Keeper's)
-by: Developer
+by: Executor
 ---
-# Extreme fear has a history now: `tradelab mood`
-**`tradelab mood` answers K-mass-007's question from results/data/sentiment.csv**: each extreme-fear episode (the first close under 25 once the index was back at or above 40), how many closes it stayed under 40 and took to get back above 50, beside plain fear and random days. Today's reading: **CNN's index, 18 episodes since 2021, 94% stayed under 40 for at least 5 closes** (plain fear 40%, random days 26%); the crypto index, 37 episodes since 2018, 73% (36%, 34%). Both are under 100 episodes, so it describes the streak and proves no law; the Researcher decides what K-mass-007 becomes. `--index crypto` and the thresholds are options; nothing runs on the Lab.
+# Gold breakouts take 1.5R: v4 is on the demo, donchian v8 is built
+**xauusd_h4_breakout_ema v4 beats v3 on the swing score (3.97 / 4.00 / 3.37 vs 3.14 / 2.94 / 2.51), 10Y +0.28R a trade on 212**, with placebo, timing and 3x stress passed, so it **trades on the demo** beside the other gold longs (the risk book sizes them). **keltner v13 replaces v6** (3.24 / 3.21 / 3.87 vs 2.43 / 2.11 / 2.20; placebo p 0.001, stress 10Y +0.139). The donchian sweep gave **1.5R 4.25 / 4.26 / 3.74 vs 3.61 / 3.40 / 2.69**, so v8 is built; the supertrend stop sweep found nothing better than 3 ATR (bet dead). The wide-breakouts strength job was refused at 360 runs and is split into two; **T-183 is done** (a taken version number is refused).

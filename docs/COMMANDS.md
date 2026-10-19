@@ -7,6 +7,7 @@ The `tradelab` CLI. In the Lab's containers prefix `docker compose exec lab-sync
 | Command | Does |
 |---|---|
 | `tradelab validate` | Checks the whole `strategies/` library: schema, expressions on every track, symbols, times, a synthetic run, the mirror test, `examples` ([STRATEGY_FORMAT.md §6](STRATEGY_FORMAT.md#6-validation-errors-examples)) |
+| `tradelab validate strategies/<f>/vN.tsf.yaml` (new) | Also `E_VERSION_TAKEN` when origin/main (as last fetched) already holds that family and version: it says which version to take (T-183) |
 | `tradelab validate strategies/_inbox/x.tsf.yaml` | A received file (the inbox is checked only when named) |
 | `… --run-python` | Also run files with a `python:` block, **only after reviewing the code** |
 | `… --broker icmarkets` / `--broker-check` | Symbols must be mapped at that broker / at the main broker |

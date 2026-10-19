@@ -53,6 +53,8 @@ The date of the owner's last audit: when the owner reads the brief and clears th
 
 The Manager's section until 2026-10-18, when the Manager became the Executor (the entries below that date are the Manager's).
 
+- 2026-10-19 07:40 UTC · Built donchian v8 (1.5R, the sweep won on 3Y/5Y/10Y) and the wide-breakouts job split in two (it was refused at 360 runs); put xauusd_h4_breakout_ema v4 and keltner v13 on the demo; supertrend stop sweep: 3 ATR stays (bet 5 dead). Added E_VERSION_TAKEN (T-183); waits on v8 and the two strength jobs.
+
 - 2026-10-19 01:40 UTC · Built the day plan (7 of 14 tests sent) and moved the demo to supertrend v13 and index_orb v5 (both beat placebo and 3x stress, higher swing score). Archived cta_month_turn_strong_year_f, cleared 5 knowledge rules, and made the harvester spot a quota/expired-key message at once (T-179). Waiting for the Lab's answers.
 - 2026-10-17 23:20 UTC · Lab and Trader ok (doctor's fails are stale snapshots; Trader connected, 4 positions). Inbox empty; no demo switch: supertrend v13 (swing 3.70/3.71/3.94 vs v9 3.07/3.00/3.15) and keltner v12 (3.64/3.27/3.31 vs v6 2.43/2.11/2.20) pass placebo, timing and 3x stress but the Lab's switch rule has not taken them, so I leave the pins. The nightly's 3 red tests pass now.
 - 2026-10-17 11:30 UTC · Cleared the inbox (7 files; 12 drafts, 11 already archived by the Lab, xtiusd_tue_thu_range_dip archived by me), left the demo as it is (keltner v9 is better by the score but the Lab's 10Y gain rule does not switch it), and built `tradelab todo check` with a doctor line (T-172). Waits for the Lab's verdict on h_ichimoku_tk_cloud and the 10 looks-broken items.
