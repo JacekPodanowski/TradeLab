@@ -176,7 +176,7 @@ comes in only with its test (knowledge/README.md).
 **Source:** loss aversion and risk limits keep de-risked crowds away (Kahneman & Tversky 1979; Brunnermeier & Pedersen 2009); the 14-16 October 2026 sequence (45, 27, 30, 18).
 **Evidence:** none yet.
 **Owner:** Researcher
-**Tested by:** `tradelab mood` (research/mood.py, the mood-history statistic)
+**Tested by:** formation law_fear_recovery_confirmed (its consequence, K-mass-008); the statistic itself: `tradelab mood`
 **Result (tradelab mood, 2026-10-19):** supported on 18 episodes (< 100, describes only): 16 of 17 finished episodes stayed under 40 for 5+ closes (94%), plain fear 40%, random days 26%, p < 0.001; crypto 27 of 37 (73%) against 36% and 34%.
 **Use:** decides whether a mood strategy buys the first extreme-fear close or waits for the index to recover.
 
