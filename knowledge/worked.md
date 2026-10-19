@@ -14,6 +14,13 @@ Every time a better version replaced the older one (CLAUDE.md task F: better on 
 worked**: the mechanism, so the next improvement builds on it (owner, 2026-10-07). Newest first. The Executor writes
 the entry when it switches versions; the Inventor reads this section before it evolves any strategy.
 
+#### xauusd_h4_donchian v8 over v6 · 2026-10-19
+- **What changed:** params.target_r: 2.0 → 1.5
+- **Before → after (R a trade, after costs):** 3Y +0.51 ±0.24 → +0.51 ±0.19; 5Y +0.40 ±0.21 → +0.51 ±0.18; 10Y +0.19 ±0.16 on 215 trades → +0.34 ±0.15 on 189 (10Y total +41.8R → +64.7R). Placebo p 0.001 (5Y) / 0.001 (10Y); at 3× slippage 5Y +58.2R, 10Y +62.7R.
+- **The rule's numbers (swing score, T-120):** 3Y score 3.34→4.25, 5Y score 3.07→4.26, 10Y score 2.00→3.74, 10Y gain +1.72 se
+- **Why it worked:** TODO (Executor)
+- **Built by:** lab; switched by the Lab, by the rule (CLAUDE.md task F), 2026-10-19.
+
 #### supertrend_ema200_trend v7 over v4 · 2026-10-12
 - **What changed:** close.break_even: none → at_r: $be_at_r (2.0), lock 0.05R
 - **Before → after (R a trade, after costs):** 3Y +0.21 ±0.14 → +0.21 ±0.14; 5Y +0.14 ±0.11 → +0.14 ±0.11; 10Y +0.17 ±0.09 on 1,312 trades → +0.17 ±0.09 on 1,312 (10Y total +223.3R → +224.7R). Placebo p 0.015 (5Y) / 0.001 (10Y); at 3× slippage 5Y +91.8R, 10Y +178.6R.
