@@ -3,7 +3,7 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- formation **strong_year_pdl_reclaim**: rejected; 3,979 events; excess -0.01 R; as a trade -0.04R after costs on 3,978
+- nothing
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-19 · **lw_vol_breakout_f** · 3Y +0.025R/tr on 732 works now, but 10Y -5.2R (-0.00R/tr) on 2350: a new regime, or luck?; 7 days with the Inventor, no new version

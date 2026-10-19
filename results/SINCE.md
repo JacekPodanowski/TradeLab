@@ -9,10 +9,12 @@ Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only 
   - xauusd_h4_breakout_ema@v4 (new): 3Y +0.43R/tr ±0.17 on 129 · 5Y +0.43R/tr ±0.17 on 134 · 10Y +0.28R/tr ±0.14 on 212
 - formation verdicts: 1 new or moved → results/formations/INDEX.md:
   - strong_year_pdl_reclaim: rejected (no edge: excess -0.00 R, 90% CI top +0.01 < 0.1; as a trade -0.05R after costs on 3978)
-- job answers: 2 new → results/jobs/<name>.md: auto-placebo-xauusd_h4_breakout_ema-v4, wide-breakouts-year-strength
+- job answers: 4 new → results/jobs/<name>.md: auto-placebo-xauusd_h4_breakout_ema-v4, auto-regime-index_orb-v5, auto-regime-supertrend_ema200_trend-v13 …
+- evolver: 2 search(es) → results/EVOLVER.md: 1 kept, 1 refused, 0 error(s)
+  - index_orb: nothing (no evolution: no step better on train, at full and half steps)
 - archived: 1 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-19 · **strong_year_pdl_reclaim** · rejected; 3,979 events; excess -0.01 R; as a trade -0.04R after costs on 3,978
-- nothing new: evolver searches, imports, version switches, strategies from formations
+- nothing new: imports, version switches, strategies from formations
 
 Decisions left for the Executor:
 - survivors to check: bb_rsi_mean_reversion_h4@v1 (both tests answered); bb_rsi_mean_reversion_h4@v2 (both tests answered); envelope_reversion_index@v1 (both tests answered) … (76 in all) → results/BACKFILL.md, results/jobs/
@@ -26,7 +28,9 @@ Decisions left for the Executor:
   - xauusd_h4_breakout_ema@v4 (new): 3Y +0.43R/tr ±0.17 on 129 · 5Y +0.43R/tr ±0.17 on 134 · 10Y +0.28R/tr ±0.14 on 212
 - formation verdicts: 1 new or moved → results/formations/INDEX.md:
   - strong_year_pdl_reclaim: rejected (no edge: excess -0.00 R, 90% CI top +0.01 < 0.1; as a trade -0.05R after costs on 3978)
-- job answers: 2 new → results/jobs/<name>.md: auto-placebo-xauusd_h4_breakout_ema-v4, wide-breakouts-year-strength
+- job answers: 4 new → results/jobs/<name>.md: auto-placebo-xauusd_h4_breakout_ema-v4, auto-regime-index_orb-v5, auto-regime-supertrend_ema200_trend-v13 …
+- evolver: 2 search(es) → results/EVOLVER.md: 1 kept, 1 refused, 0 error(s)
+  - index_orb: nothing (no evolution: no step better on train, at full and half steps)
 - drafts from the free agents → research/intake.jsonl: 3 archived
 - archived: 6 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-19 · **ger40_ma_stack_rsi_engulf_long** · 3Y +0.099R/tr on 182 works now, but 10Y -1.9R (-0.00R/tr) on 537: a new regime
@@ -35,7 +39,7 @@ Decisions left for the Executor:
 - version switches and improvements → control/portfolio.yaml, knowledge/worked.md: 2
   - index_orb: pin ['v5'], prune ['v1', 'v2', 'v3'] (was ['v2'], ['v1', 'v3'])
   - supertrend_ema200_trend: pin ['v13'], prune ['v1', 'v2', 'v3', 'v4', 'v5', 'v6', 'v7', 'v9'] (was ['v9'], ['v1', 'v2', 'v3', 'v4',
-- nothing new: evolver searches, strategies from formations
+- nothing new: strategies from formations
 
 Decisions left for the Inventor:
 - with the Inventor (7 days): apex_180d_breakout, concretum_donchian_trend, crypto_weekend_monday_continuation_f, ftse_rebalance_auction_short, ftse_rebalance_auction_short_wide …
