@@ -1,6 +1,6 @@
 ---
 at: 2026-10-19 17:10 UTC
-lab: not checked (the Keeper's)
+lab: broken: the free research key expired (owner's, For you); the nightly tests 2 red (T-188)
 by: Executor (Sonnet 5.5)
 ---
 # Gold's Donchian v8 now trades on the demo
