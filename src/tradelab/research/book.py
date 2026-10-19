@@ -1,9 +1,9 @@
-"""The Book's map (owner-chosen 2026-10-18, IDEAS.md D-01; PLAN.md direction 11 parts 1-2, managed by the Researcher)
+"""The Book's map (owner-chosen 2026-10-18, IDEAS.md D-01; PLAN.md direction 11 parts 1-3, managed by the Researcher)
 → results/data/daily_r.csv, results/BOOK.md, results/data/book.csv.
 
 The money comes from the book, not from one strategy: thin edges that do not lose together make a far stronger book
 than any of them alone (an equal-swing book of k independent members of equal score scores √k times one), and edges
-that lose together only double the drawdown. This module is the book's first two parts:
+that lose together only double the drawdown. This module is the book's first three parts:
 
     (1) the daily R streams: every trading version and candidate (research/risk.py `books`: the demo book and each
         other family's candidate), its 10Y backfill as one daily series (candidates.version_period, the swing score's
@@ -12,6 +12,10 @@ that lose together only double the drawdown. This module is the book's first two
         each cluster's own book (its members at equal swing: each scaled to a daily sd of 1 over its 10Y) with its
         swing score (evolver/score.py), the mean score of its members, their ratio (the gain of holding them together;
         √k when independent), its worst drawdown (in the book's own daily sd) and its longest spell under water (days)
+    (3) the marginal test (decide.book_marginal, evidence/methods/book.py): each candidate against the demo book, each
+        demo member against the other demo members (leave one out): the book's swing score with and without it at
+        equal swing over 10Y, the paired daily gain in standard errors, ranked; the ones that raise the book by the
+        gate's z, and which of them survive Benjamini-Hochberg over everything tested together (one-sided p of z)
 
 Over 10Y the clusters are the risk book's (weekly R correlated ≥ 0.30 or quarterly ≥ 0.40, average linkage). A bad
 window is too short for quarters, so there two members are one bet when their weekly R correlates ≥ 0.30 over at least
@@ -20,13 +24,15 @@ hides). The scaling is always the full 10Y's (as the risk book's stress windows)
 really held.
 
 Information only, like the risk book: nothing is chosen, so no trial in the evidence ledger, and no strategy is removed,
-paused or sized here (parts 3-4 decide what joins and how much it risks). Read only (data/research/backfill/,
+paused or sized here (the marginal test ranks; the Researcher decides what joins, part 4 how much it risks). The BH
+column is the multiple-testing guard of the batch. Read only (data/research/backfill/,
 control/portfolio.yaml, results/BACKFILL.md). The periods end where the holdout begins (backfill.py), so it stays sealed.
 
-    streams(root, data) -> (names, roles, series)     the members and their daily R
+    streams(root, data) -> (names, roles, series, trades)   the members, their daily R and 10Y trades
     daily_csv(series) / read_daily(root)              results/data/daily_r.csv out and back in
     scaled(series) · drawdown(series) · summary(series)
-    analyse(names, roles, series) -> dict             the map of every window
+    marginal(names, roles, series, trades) -> [dict]  the marginal test, ranked by its gain
+    analyse(names, roles, series, trades) -> dict     the map of every window and the marginal test
     write(root, data, now, force) -> bool             the three files, once a day, when changed
 """
 from __future__ import annotations
@@ -35,12 +41,13 @@ import csv
 import io
 from datetime import date, datetime, timezone
 from pathlib import Path
+from statistics import NormalDist
 
 from ..evolver.score import EPOCH, combine, score, sd_day, to_date
 from . import risk
 
 UTC = timezone.utc
-BOOK_V = 1                              # + 1 when the method changes: today's report is redone at once
+BOOK_V = 2                              # + 1 when the method changes: today's report is redone at once
 MIN_WEEKS_WINDOW = 26                   # the common weeks a correlation inside a bad window needs
 WINDOWS = {"10Y": None,
            "gold fall 2020-08..2022-09": risk.STRESS["gold fall 2020-08..2022-09"],
@@ -48,17 +55,25 @@ WINDOWS = {"10Y": None,
 DAILY = Path("results") / "data" / "daily_r.csv"
 CSV = Path("results") / "data" / "book.csv"
 MD = Path("results") / "BOOK.md"
-COLS = ("window", "kind", "name", "members", "value", "r", "dd", "dd_days", "days", "note")
+COLS = ("window", "kind", "name", "members", "value", "r", "dd", "dd_days", "days", "note", "marginal")
+GATE = "decide.book_marginal"
 
 
 # ---------------- (1) the daily R streams ----------------
-def streams(root: Path, data: Path) -> tuple[list[str], dict[str, str], dict[str, dict[int, float]]]:
-    """(names, {name: "demo" | "candidate"}, {name: {day: R}}): every version of the wide book with a 10Y series."""
+def streams(root: Path, data: Path) -> tuple[list[str], dict[str, str], dict[str, dict[int, float]], dict[str, int]]:
+    """(names, {name: "demo" | "candidate"}, {name: {day: R}}, {name: 10Y trades}): every version of the wide book
+    with a 10Y series."""
+    from .candidates import version_period
     bks = risk.books(root)
     demo = set(bks["demo"])
-    series = risk.load_series(Path(data), bks["wide"])
+    series, trades = {}, {}
+    for n in bks["wide"]:
+        fam, ver = n.split("@v")
+        vp = version_period(Path(data), fam, int(ver), risk.PERIOD)
+        if vp and vp.get("series"):
+            series[n], trades[n] = vp["series"], int(vp["n"])
     names = [n for n in bks["wide"] if series.get(n)]
-    return names, {n: "demo" if n in demo else "candidate" for n in names}, series
+    return names, {n: "demo" if n in demo else "candidate" for n in names}, series, trades
 
 
 def _num(x: float) -> str:
@@ -143,13 +158,57 @@ def _window_pair(a: dict[int, float], b: dict[int, float], lo: int, hi: int) -> 
     return risk._corr(x, y) if len(x) >= MIN_WEEKS_WINDOW else None
 
 
-def analyse(names: list[str], roles: dict[str, str], series: dict[str, dict[int, float]]) -> dict:
-    """{members: {name: summary + role}, windows: {label: {names, pairs, clusters, books, new_pairs}}}."""
+# ---------------- (3) the marginal test ----------------
+def marginal(names: list[str], roles: dict[str, str], series: dict[str, dict[int, float]],
+             trades: dict[str, int] | None = None, root: Path | None = None) -> list[dict]:
+    """Each member through decide.book_marginal: a candidate against the demo book, a demo member against the other
+    demo members. Ranked by the gain's z (best first, untestable last); `fdr` = a discovery by Benjamini-Hochberg at
+    the gate's q over every member tested (one-sided p of z), `ok` = the gate passed."""
+    from ..evidence import gate
+    g = gate(GATE, root)
+    trades = trades or {}
+    demo = [n for n in names if roles.get(n) == "demo"]
+    out = []
+    for n in names:
+        mates = [m for m in demo if m != n]
+        v = g.test(family=n.split("@")[0], subject=f"{n} in the demo book", record=False,
+                   book=[series[m] for m in mates], candidate=series[n], n=trades.get(n))
+        z = v.num.get("z")
+        out.append({"name": n, "role": roles.get(n, "candidate"), "against": len(mates), "ok": v.passed,
+                    "why": v.why, "z": z, "p": None if z is None else 1.0 - NormalDist().cdf(z),
+                    "trades": trades.get(n), **{k: v.num.get(k) for k in ("score_without", "score_with", "gain", "se",
+                                                                         "year_share")}})
+    q = float(rule(root)["q"])
+    cut = bh_cut([r["p"] for r in out], q)
+    for r in out:
+        r["fdr"] = r["p"] is not None and r["p"] <= cut and (r["gain"] or 0.0) > 0
+    out.sort(key=lambda r: (r["z"] is None, -(r["z"] or 0.0), r["name"]))
+    return out
+
+
+def rule(root: Path | None = None) -> dict:
+    """decide.book_marginal's numbers: {z, n, q}."""
+    from ..evidence import gate
+    g = gate(GATE, root)
+    return {k: g.param("book_marginal", k, d) for k, d in (("z", 1.3), ("n", 100), ("q", 0.10))}
+
+
+def bh_cut(ps: list[float | None], q: float) -> float:
+    """Benjamini-Hochberg's largest discovery p-value over every test (untestable ones count as p = 1); -1 = none."""
+    from ..evidence.stats import bh_threshold
+    return bh_threshold([1.0 if p is None else p for p in ps], q)
+
+
+def analyse(names: list[str], roles: dict[str, str], series: dict[str, dict[int, float]],
+            trades: dict[str, int] | None = None, root: Path | None = None) -> dict:
+    """{members: {name: summary + role}, windows: {label: {names, pairs, clusters, books, new_pairs}},
+    marginal: marginal(...)}."""
     raw = {n: series[n] for n in names if series.get(n) and scaled(series[n])}
     names = [n for n in names if n in raw]
     sc = {n: scaled(raw[n]) for n in names}
     wk_all = {n: risk.weekly(raw[n]) for n in names}
-    out = {"members": {n: {**summary(raw[n]), "role": roles.get(n, "candidate")} for n in names}, "windows": {}}
+    out = {"members": {n: {**summary(raw[n]), "role": roles.get(n, "candidate")} for n in names}, "windows": {},
+           "marginal": marginal(names, roles, raw, trades, root), "rule": rule(root)}
     rel10: dict[tuple[str, str], float] = {}
     for label, span in WINDOWS.items():
         lo, hi = ((span[0] - EPOCH).days, (span[1] - EPOCH).days) if span else (None, None)
@@ -194,25 +253,31 @@ def _f(x, nd: int = 2) -> str:
 def report(res: dict, now: datetime) -> tuple[str, str]:
     """(BOOK.md, book.csv) from analyse(...)."""
     mem = res["members"]
+    mg = {r["name"]: r for r in res.get("marginal") or []}
     k_demo = sum(1 for m in mem.values() if m["role"] == "demo")
     md = [f"# BOOK · {now:%Y-%m-%d %H:%M} UTC · book v{BOOK_V}", "",
-          "The book's map (PLAN.md direction 11 parts 1-2; research/book.py; managed by the Researcher): every trading "
+          "The book's map (PLAN.md direction 11 parts 1-3; research/book.py; managed by the Researcher): every trading "
           "version and candidate as one daily R stream of its 10Y backfill (results/data/daily_r.csv), who goes together "
           "over 10Y and in the bad years, and each group's own book: its members at equal swing (each scaled to a daily "
           "sd of 1 over its 10Y). **score** = the swing score of that book (evolver/score.py), **mean** = its members' "
           "own mean score, **gain** = score ÷ mean (about √k for k independent members, 1 for one bet), **drawdown** = "
           "the worst fall in the book's own daily sd, **under water** = its longest spell below a high (days), **R** = "
-          "the members' R summed. Information only: nothing is chosen or sized here.", ""]
+          "the members' R summed. **marginal** = the marginal test's gain in standard errors (below). Information only: "
+          "nothing is chosen or sized here.", ""]
     out = io.StringIO()
     wr = csv.writer(out, lineterminator="\n")
     wr.writerow(COLS)
     md += [f"## The members: {len(mem)} ({k_demo} on the demo, {len(mem) - k_demo} other candidates)", "",
-           "| version | role | 10Y R | days | score | drawdown | under water |", "|---|---|---|---|---|---|---|"]
+           "| version | role | 10Y R | days | score | drawdown | under water | marginal |",
+           "|---|---|---|---|---|---|---|---|"]
     for n, m in sorted(mem.items(), key=lambda kv: (kv[1]["role"] != "demo", -(kv[1]["score"] or -9e9))):
+        x = mg.get(n) or {}
         md.append(f"| {n} | {m['role']} | {_f(m['r'], 1)} | {m['days']} | {_f(m['score'])} | {_dd(m['dd'])} "
-                  f"| {m['dd_days']} |")
-        wr.writerow(("10Y", "member", n, m["role"], _r(m["score"]), _r(m["r"]), _r(m["dd"]), m["dd_days"], m["days"], ""))
+                  f"| {m['dd_days']} | {_mark(x)} |")
+        wr.writerow(("10Y", "member", n, m["role"], _r(m["score"]), _r(m["r"]), _r(m["dd"]), m["dd_days"], m["days"],
+                     _mnote(x), _r(x.get("z"))))
     md.append("")
+    md += _marginal_md(res.get("marginal") or [], res)
     for label, w in res["windows"].items():
         md += [f"## {label}", ""]
         if not w["names"]:
@@ -237,13 +302,13 @@ def report(res: dict, now: datetime) -> tuple[str, str]:
                    "", "**Who lost here:** " + (", ".join(f"{n} {_f(s['r'], 1)}" for n, s in sorted(
                        w["members"].items(), key=lambda kv: kv[1]["r"]) if s["r"] < 0) or "nobody") + "."]
             for a, b in w["new_pairs"]:
-                wr.writerow((label, "new_pair", a, b, "", "", "", "", "", ""))
+                wr.writerow((label, "new_pair", a, b, "", "", "", "", "", "", ""))
             for n, s in w["members"].items():
                 wr.writerow((label, "member", n, mem[n]["role"], _r(s["score"]), _r(s["r"]), _r(s["dd"]), s["dd_days"],
-                             s["days"], ""))
+                             s["days"], "", ""))
         for p in w["pairs"]:
             wr.writerow((label, "pair", p["a"], p["b"], _r(p["week"]), "", "", "", p["weeks"],
-                         f"quarter {p['quarter']:.3f}" if p["quarter"] is not None else ""))
+                         f"quarter {p['quarter']:.3f}" if p["quarter"] is not None else "", ""))
         if label == "10Y":
             demo = [n for n in w["names"] if mem[n]["role"] == "demo"]
             if len(demo) > 1:
@@ -258,6 +323,55 @@ def report(res: dict, now: datetime) -> tuple[str, str]:
                     md.append(f"| {a} | " + " | ".join(cells) + " |")
         md.append("")
     return "\n".join(md).rstrip() + "\n", out.getvalue()
+
+
+def _mark(x: dict) -> str:
+    """The members table's cell: the gain in se, ✓ when the gate passed, ✓✓ when it also survives BH."""
+    if not x or x.get("z") is None:
+        return "-"
+    return f"{x['z']:+.2f}" + (" ✓✓" if x["ok"] and x["fdr"] else " ✓" if x["ok"] else "")
+
+
+def _mnote(x: dict) -> str:
+    if not x or x.get("z") is None:
+        return ""
+    return (f"book {_f(x['score_without'])}→{_f(x['score_with'])}; years {x['year_share']:.0%}; "
+            f"{'pass' if x['ok'] else 'fail'}; fdr {'yes' if x['fdr'] else 'no'}")
+
+
+def _marginal_md(rows: list[dict], res: dict) -> list[str]:
+    """The marginal test's section of BOOK.md: the verdict lines, then every member ranked by its gain."""
+    if not rows:
+        return []
+    z, n, q = (res.get("rule") or rule()).values()
+    demo = (res["windows"].get("10Y") or {}).get("books", {}).get("demo")
+    cand = [r for r in rows if r["role"] != "demo"]
+    up = [r for r in cand if r["ok"]]
+    drag = [r for r in rows if r["role"] == "demo" and r["z"] is not None and r["z"] <= -float(z)]
+    md = ["## The marginal test (10Y)", "",
+          f"Each candidate against the demo book ({sum(1 for r in rows if r['role'] == 'demo')} members"
+          + (f", score {_f(demo['score'])}" if demo else "") + "), each demo member against the other demo members "
+          "(leave one out): the book's swing score without → with it, every member at equal swing; **gain** = the "
+          "paired daily gain of the book with it at equal swing in standard errors, **years** = the share of years "
+          f"it did at least as well. decide.book_marginal: a gain ≥ {float(z):g} se on ≥ {int(n)} trades. **BH** = "
+          f"still a discovery by Benjamini-Hochberg at q {float(q):g} over all {len(rows)} tested together. "
+          "Information for the Researcher: nothing joins or leaves the demo here.", "",
+          f"**Raise the demo book by ≥ {float(z):g} se:** " + (", ".join(
+              f"{r['name']} ({r['z']:+.2f}" + (", BH" if r["fdr"] else "") + ")" for r in up) or "none")
+          + f" ({len(up)} of {len(cand)} candidates).", ""]
+    if drag:
+        md += [f"**Demo members the book does better without** (gain ≤ −{float(z):g} se): "
+               + ", ".join(f"{r['name']} ({r['z']:+.2f})" for r in drag) + ".", ""]
+    md += ["| # | version | role | book without → with | gain (se) | years | gate | BH |",
+           "|---|---|---|---|---|---|---|---|"]
+    for i, r in enumerate(rows, 1):
+        if r["z"] is None:
+            md.append(f"| {i} | {r['name']} | {r['role']} | - | - | - | {r['why']} | - |")
+            continue
+        md.append(f"| {i} | {r['name']} | {r['role']} | {_f(r['score_without'])} → {_f(r['score_with'])} "
+                  f"| {r['z']:+.2f} | {r['year_share']:.0%} | {'pass' if r['ok'] else 'fail'} "
+                  f"| {'yes' if r['fdr'] else 'no'} |")
+    return md + [""]
 
 
 def _dd(x) -> str:
@@ -275,7 +389,7 @@ def _row(name: str, b: dict, members: str | None = None) -> str:
 
 def _csv(wr, label: str, kind: str, name: str, b: dict) -> None:
     wr.writerow((label, kind, name, ";".join(b["members"]), _r(b["score"]), _r(b["r"]), _r(b["dd"]), b["dd_days"],
-                 b["days"], f"mean {b['mean']:.4f}; gain {b['gain']:.3f}" if b["gain"] is not None else ""))
+                 b["days"], f"mean {b['mean']:.4f}; gain {b['gain']:.3f}" if b["gain"] is not None else "", ""))
 
 
 def write(root: Path, data: Path, now: datetime | None = None, force: bool = False) -> bool:
@@ -288,9 +402,9 @@ def write(root: Path, data: Path, now: datetime | None = None, force: bool = Fal
             return False
     except OSError:
         pass
-    names, roles, series = streams(root, data)
+    names, roles, series, trades = streams(root, data)
     daily = daily_csv({n: series[n] for n in names})
-    md, data_csv = report(analyse(names, roles, series), now)
+    md, data_csv = report(analyse(names, roles, series, trades, root), now)
     try:
         if (root / CSV).read_text(encoding="utf-8") == data_csv and (root / DAILY).read_text(encoding="utf-8") == daily:
             return False

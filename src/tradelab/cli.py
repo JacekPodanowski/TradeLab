@@ -980,8 +980,8 @@ def _risk(args) -> int:
 
 
 def _book(args) -> int:
-    """tradelab book: the book's map: daily R streams, who goes together over 10Y and in the bad years (research/book.py
-    → results/BOOK.md, results/data/daily_r.csv)."""
+    """tradelab book: the book's map: daily R streams, who goes together over 10Y and in the bad years, the marginal
+    test (research/book.py → results/BOOK.md, results/data/daily_r.csv)."""
     from .paths import data_dir, repo_root
     from .research import book
     root = repo_root()
@@ -1560,8 +1560,8 @@ def build_parser() -> argparse.ArgumentParser:
     rk = sub.add_parser("risk", help="the risk book: which strategies are one bet, and how to size them (results/RISK.md)")
     rk.add_argument("--write", action="store_true", help="recompute from data/research/backfill/ (the Lab's data)")
     rk.set_defaults(fn=_risk)
-    bo = sub.add_parser("book", help="the book's map: daily R streams, who goes together over 10Y and in the bad years "
-                                     "(results/BOOK.md)")
+    bo = sub.add_parser("book", help="the book's map: daily R streams, who goes together over 10Y and in the bad years, "
+                                     "who raises the demo book (results/BOOK.md)")
     bo.add_argument("--write", action="store_true", help="recompute now from the Lab's data (the Lab does it daily)")
     bo.set_defaults(fn=_book)
     md = sub.add_parser("mood", help="the mood's history: how long extreme fear lasts, against random days "

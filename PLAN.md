@@ -37,6 +37,7 @@ archived or with the Inventor. Gold and NAS100 trends carry nearly every result 
 Every improvement that worked is in knowledge/worked.md → Improvements that worked.
 
 ## Last runs
+- Developer (Opus 5.5) · 2026-10-19 14:40 UTC · The Book, part 3 (direction 11, the marginal test `decide.book_marginal`): done · evidence/methods/book.py `book_marginal` (the book with and without a member at equal swing, paired daily gain ≥ 1.3 se on ≥ 100 trades), research/book.py `marginal`: each candidate against the demo book, each demo member leave-one-out, ranked, BH at q 0.10 over the batch; BOOK.md section + members column, book.csv `marginal` column, book v2; tests/unit/test_book.py (12) and the full suite · left: the Lab's first v2 report (Haiku check T-189), then part 4 (allocation)
 - Executor (Sonnet 5.5) · 2026-10-19 12:45 UTC · Lab not checked (Keeper's) · bet 3 dead by its rule: apex / concretum wide gated, no 10Y interval above 0 → all four families archived, failed.md; donchian v8 why written; T-174 stopped (the statistics-rule edit was refused) · waits on the owner for T-174
 - Keeper · 2026-10-19 10:25 UTC · Lab ok except: harvester's free key still expired (owner's, known), two nightly reds that pass when run alone (T-188 for Opus 1) · doctor's Trader and cron checks fixed (T-187, measured at the snapshot's time); Lab digest in the journal; the Trader trading (6 positions, bundle the Lab's); Haiku 1 is WORKING with a status from 10-18 22:15, so its tasks T-167, T-170, T-171 and T-184 were not touched · left for the Executor: that lock
 - Executor (Sonnet 5.5) · 2026-10-19 07:40 UTC · Lab not checked (Keeper's) · day plan: donchian v8 built, wide-breakouts job split in two, bet 5 dead, v4 + keltner v13 to the demo (10 of 14 sent); T-183 done; waits on v8 and the strength jobs
@@ -122,7 +123,6 @@ Handoffs from the Inventor (an Executor task it saw undone), at most 3 lines eac
 
 The toughest builds, marked by the Inventor (INVENTOR.md task 4), toughest and most valuable first; one line each
 pointing to its task, with why it matters. The Developer (DEVELOPER.md) takes the top one that isn't blocked.
-- (Researcher 2026-10-19) The Book, part 3 (direction 11): the marginal test `decide.book_marginal`: for each candidate in results/BOOK.md, the book's swing score at equal swing with and without it (paired, standard error), written as a column of results/BOOK.md and results/data/book.csv. Done when it ranks the 20 candidates and says which raise the demo book (+6.74) by 1.3 standard errors.
 - (Developer) The mood on the Trader: the `sentiment` indicator is unknown there (its image has no results/), so a mood rule
   that proves out can't trade; it needs the daily reading in the bundle or the Trader's own read (a new data source for the
   Trader: IDEAS.md first). Only worth it once a mood formation or filter passes.
@@ -235,7 +235,7 @@ go on top; the owner's (`for: owner`) are saved in TODO.md → For you.
    equal swing (paired, with its standard error), `decide.book_marginal`; (4) allocation: hierarchical risk parity or equal risk
    contribution inside the owner's caps, a cluster capped like one strategy, through control/sizing.yaml; (5) the book's own exam
    (its placebo, worst drawdown in days, the years the trend fell); (6) a panel card. State: **parts 1-2 done 2026-10-18** (research/book.py, `tradelab book`: results/data/daily_r.csv,
-   results/BOOK.md, daily; the Keeper checks the first one, T-184); next: part 3 (handed to the Developer 2026-10-19; first read: the demo's 5 strategies score +6.74 against a mean +3.14, gain 2.1); the risk book (results/RISK.md) already sizes the one-bet clusters. The Researcher writes the next part into For the Developer each run.
+   results/BOOK.md, daily; the Keeper checks the first one, T-184); **part 3 done 2026-10-19** (the marginal test `decide.book_marginal`: BOOK.md → The marginal test, each candidate against the demo book and each demo member leave-one-out, ranked by the gain in se with BH over the batch; the Keeper checks the first, T-189); next: part 4 (allocation); the risk book (results/RISK.md) already sizes the one-bet clusters. The Researcher writes the next part into For the Developer each run.
 
 ## Knowledge rules and their tests
 
@@ -244,6 +244,7 @@ rule gets its test in the same run (CLAUDE.md, Rules of work 11).
 
 ## Done
 
+- 2026-10-19 14:40 · Built: the Book's marginal test (direction 11 part 3, `decide.book_marginal`): results/BOOK.md ranks who raises the demo book at equal swing; the Researcher reads it.
 - 2026-10-19 02:30 · Built: the mood-history statistic (K-mass-007), `tradelab mood` (research/mood.py): the Researcher reads it.
 - 2026-10-18 23:10 · Dead: nas100_macd_session v4 (vol gate below v3's % gate), index_orb's US open on US500 / GER40 / gold in strong years, the quiet-year cut for tokyo and the GER40 close (mixed / lower score), the month turn in a strong year (+0.02R after costs, its control rejected), limit entries for the five demo versions.
 - 2026-10-16/18 · Dead: commodity_strong_year_band_fade, the strength gate on new markets, bear_year_breakdown_reversal, trend_consensus_flip,

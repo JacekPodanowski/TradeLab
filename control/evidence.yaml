@@ -102,6 +102,11 @@ gates:
     steps:                              # the floors and cost guard in each; placebo, stress and hand pins as before
       - {method: switch_score, z: {value: 1.3, min: 1.0, max: 2.0}, cost_multiple: {value: 1.0, min: 1.0, max: 3.0},
          n: {value: 100, min: 100, max: 1000}}
+  decide.book_marginal:                 # a strategy worth its place in the book (PLAN.md direction 11 part 3; research/book.py):
+    tier: decide                        # the book with it vs without it at equal swing, a paired 10Y gain >= z se, on its
+    steps:                              # floor of trades; q: BH over the batch tested together (a column, not the gate)
+      - {method: book_marginal, z: {value: 1.3, min: 1.0, max: 2.0}, n: {value: 100, min: 100, max: 1000},
+         q: {value: 0.10, min: 0.05, max: 0.20}}
   decide.climb_neighbours:              # a tuned value's neighbours (the current value and one step further) positive too
     tier: decide
     steps:

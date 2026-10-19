@@ -1,7 +1,7 @@
 ---
-at: 2026-10-19 12:45 UTC
-lab: ok
-by: Executor
+at: 2026-10-19 14:40 UTC
+lab: not checked (the Keeper's)
+by: Developer (Opus 5.5)
 ---
-# The year-strength gate did not rescue the wide breakouts: four families archived
-The Lab answered both strength-gate jobs: **apex_wide's best gate earns +0.42R a trade ±0.40 on 286 trades over 10Y and concretum_wide's +0.78R ±0.75 on 212**, so no 10Y interval clears 0 and by the plan's rule **apex_180d_breakout, concretum_donchian_trend and both _wide copies were archived** (failed.md). **xauusd_h4_donchian v8** (1.5R target, 10Y +0.34R ±0.15 on 189) stays on the demo and its worked.md why is written. **Loosening the switch rule's 3Y/5Y margin (T-174) was blocked** by the permission check, so it waits for the owner and the demo-version choice (T-175) waits behind it. The day plan has sent 10 of 14 tests; the free agents' key is still expired (the owner's).
+# The Book can now say who raises the demo book
+**results/BOOK.md now has the marginal test** (direction 11 part 3, `decide.book_marginal`): each candidate is set against the demo book, and each demo member against the other members, by the book's swing score at equal swing with and without it. **Those that raise the demo book by at least 1.3 standard errors (on ≥ 100 trades) are named on top**, with a Benjamini-Hochberg column at q 0.10 over everything tested together, and the demo members the book would do better without are named too. The Lab writes it with its next daily Book pass; the Keeper checks the first one (T-189). Nothing joins or leaves the demo by itself: the Researcher reads it, and part 4 (the allocation) is next.

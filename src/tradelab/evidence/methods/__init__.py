@@ -21,4 +21,4 @@ def method(name: str):
     return reg
 
 
-from . import basic, climb, fdr, holdout, sequential  # noqa: E402,F401  (registers the built-in methods)
+from . import basic, book, climb, fdr, holdout, sequential  # noqa: E402,F401  (registers the built-in methods)

@@ -1,4 +1,4 @@
-"""research/book.py: the book's daily R streams and its map (PLAN.md direction 11 parts 1-2)."""
+"""research/book.py: the book's daily R streams, its map and the marginal test (PLAN.md direction 11 parts 1-3)."""
 import math
 import random
 from datetime import date, datetime, timezone
@@ -92,11 +92,11 @@ def test_a_member_without_swing_or_series_is_left_out():
 
 def test_write_once_a_day_and_only_when_changed(tmp_path, monkeypatch):
     s = lib()
-    monkeypatch.setattr(B, "streams", lambda root, data: (sorted(s), ROLES, s))
+    monkeypatch.setattr(B, "streams", lambda root, data: (sorted(s), ROLES, s, {n: 500 for n in s}))
     now = datetime(2026, 10, 18, 3, tzinfo=timezone.utc)
     assert B.write(tmp_path, tmp_path, now) is True
     md = (tmp_path / B.MD).read_text(encoding="utf-8")
-    assert md.startswith("# BOOK · 2026-10-18 03:00 UTC · book v1") and "## bear 2022" in md and "| C1 | a@v1, b@v1 |" in md
+    assert md.startswith("# BOOK · 2026-10-18 03:00 UTC · book v2") and "## bear 2022" in md and "| C1 | a@v1, b@v1 |" in md
     assert B.read_daily(tmp_path)["a@v1"] == pytest.approx(s["a@v1"], abs=1e-4)
     rows = (tmp_path / B.CSV).read_text(encoding="utf-8").splitlines()
     assert rows[0] == ",".join(B.COLS) and any(r.startswith("10Y,cluster,C1,a@v1;b@v1,") for r in rows)
@@ -105,7 +105,60 @@ def test_write_once_a_day_and_only_when_changed(tmp_path, monkeypatch):
 
 
 def test_an_empty_library_writes_an_empty_map(tmp_path, monkeypatch):
-    monkeypatch.setattr(B, "streams", lambda root, data: ([], {}, {}))
+    monkeypatch.setattr(B, "streams", lambda root, data: ([], {}, {}, {}))
     assert B.write(tmp_path, tmp_path, datetime(2026, 10, 18, tzinfo=timezone.utc)) is True
     assert "## The members: 0" in (tmp_path / B.MD).read_text(encoding="utf-8")
     assert (tmp_path / B.DAILY).read_text(encoding="utf-8") == "date\n"
+
+
+def edges(drifts: dict[str, float], seed=3):
+    """Independent daily edges: {name: drift} at a daily sd of 1."""
+    rnd = random.Random(seed)
+    return {n: {d: rnd.gauss(mu, 1) for d in weekdays()} for n, mu in drifts.items()}
+
+
+def test_a_strong_independent_edge_raises_the_book_and_noise_or_a_duplicate_does_not():
+    s = edges({"a@v1": 0.05, "b@v1": 0.05, "c@v1": 0.05, "good@v1": 0.15, "noise@v1": 0.0})
+    s["copy@v1"] = {d: r + random.Random(d).gauss(0, 0.1) for d, r in s["a@v1"].items()}
+    roles = {n: "demo" if n in ("a@v1", "b@v1", "c@v1") else "candidate" for n in s}
+    rows = {r["name"]: r for r in B.marginal(sorted(s), roles, s, {n: 500 for n in s})}
+    good, noise, copy = rows["good@v1"], rows["noise@v1"], rows["copy@v1"]
+    assert good["ok"] and good["z"] >= 1.3 and good["score_with"] > good["score_without"] and good["against"] == 3
+    assert not noise["ok"] and noise["z"] < 0
+    assert not copy["ok"] and copy["z"] < 1.3            # one bet with a member: it only doubles a's swing
+    assert rows["a@v1"]["against"] == 2                  # a demo member: against the other two (leave one out)
+    order = [r["name"] for r in B.marginal(sorted(s), roles, s)]
+    assert order[0] == "good@v1" and order[-1] == "noise@v1"
+
+
+def test_the_trade_floor_and_a_book_too_small_to_join():
+    s = edges({"a@v1": 0.05, "b@v1": 0.05, "good@v1": 0.15})
+    roles = {"a@v1": "demo", "b@v1": "candidate", "good@v1": "candidate"}
+    rows = {r["name"]: r for r in B.marginal(sorted(s), roles, s, {"a@v1": 500, "b@v1": 500, "good@v1": 60})}
+    assert not rows["good@v1"]["ok"] and "60 trades < 100" in rows["good@v1"]["why"] and rows["good@v1"]["z"] > 1.3
+    assert rows["a@v1"]["z"] is None and "no book to join" in rows["a@v1"]["why"]    # the only demo member
+    assert not rows["a@v1"]["fdr"] and rows["a@v1"]["p"] is None
+
+
+def test_bh_over_the_batch():
+    assert B.bh_cut([0.001, 0.02, 0.5, None], 0.10) == 0.02          # 0.02 ≤ 0.10 × 2/4
+    assert B.bh_cut([0.2, 0.5, None], 0.10) == -1.0
+    s = edges({"a@v1": 0.05, "b@v1": 0.05, "good@v1": 0.2, "noise@v1": 0.0})
+    roles = {"a@v1": "demo", "b@v1": "demo", "good@v1": "candidate", "noise@v1": "candidate"}
+    rows = {r["name"]: r for r in B.marginal(sorted(s), roles, s)}
+    assert rows["good@v1"]["fdr"] and not rows["noise@v1"]["fdr"]
+
+
+def test_the_report_ranks_the_marginal_test(tmp_path, monkeypatch):
+    s = edges({"a@v1": 0.05, "b@v1": 0.05, "good@v1": 0.15, "noise@v1": 0.0})
+    roles = {"a@v1": "demo", "b@v1": "demo", "good@v1": "candidate", "noise@v1": "candidate"}
+    monkeypatch.setattr(B, "streams", lambda root, data: (sorted(s), roles, s, {n: 500 for n in s}))
+    assert B.write(tmp_path, tmp_path, datetime(2026, 10, 19, tzinfo=timezone.utc)) is True
+    md = (tmp_path / B.MD).read_text(encoding="utf-8")
+    assert "## The marginal test (10Y)" in md and "**Raise the demo book by ≥ 1.3 se:** good@v1 (" in md
+    assert "| 1 | good@v1 | candidate |" in md and "(1 of 2 candidates)" in md
+    assert "| marginal |" in md and " ✓" in md.split("| good@v1 | candidate |")[1].split("\n")[0]
+    rows = (tmp_path / B.CSV).read_text(encoding="utf-8").splitlines()
+    assert rows[0].endswith(",note,marginal")
+    good = next(r for r in rows if r.startswith("10Y,member,good@v1,"))
+    assert "pass; fdr" in good and float(good.rsplit(",", 1)[1]) >= 1.3
