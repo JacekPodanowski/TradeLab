@@ -37,6 +37,7 @@ archived or with the Inventor. Gold and NAS100 trends carry nearly every result 
 Every improvement that worked is in knowledge/worked.md → Improvements that worked.
 
 ## Last runs
+- Researcher (Sonnet 5.5) · 2026-10-19 06:00 UTC · Monday: extreme fear (18) stands, crypto back to greed (59); K-mass-007 supported on 18 episodes (94% streaks), K-mass-006 to failed.md, new K-mass-008 (formation law_fear_recovery_confirmed), first Book law; Book part 3 handed to the Developer
 - Developer (Opus 5.5) · 2026-10-19 02:30 UTC · The mood-history statistic (K-mass-007): done · research/mood.py, `tradelab mood [--index fear_greed|crypto]`: each extreme-fear episode (first close under 25 once back at or above 40), its closes under 40 and to above 50, against plain fear and random days (seeded bootstrap), "too few to conclude" under 100 episodes; tests/unit/test_mood.py (9) and the tests cli reaches (221) · today's reading for the Researcher: CNN 18 episodes, 94% stayed under 40 for ≥ 5 closes (plain fear 40%, random days 26%), crypto 37 episodes, 73% (36%, 34%): both under 100, a description · left: nothing (the Researcher decides K-mass-007's status)
 - Executor (Sonnet 5.5) · 2026-10-19 01:40 UTC · Lab not checked (Keeper's) · built the day plan (7 of 14 sent: gold v4, donchian v7 sweep, keltner v13 placebo+stress, wide-breakouts strength job, strong_year_pdl_reclaim, supertrend v13 stop sweep); switched supertrend v13 over v9 and index_orb v5 over v2 on the demo; archived cta_month_turn_strong_year_f; 5 knowledge rules to failed.md; T-179 · waits for the Lab's answers
 - Inventor (Opus 5.5) · 2026-10-18 23:10 UTC · the plan: 5 bets, budget 14 (gold v4 at 1.5R + donchian target sweep; demo switch check for index_orb v5 / supertrend v13, keltner v13 placebo and stress; the strength gate on apex / concretum wide; invention: strong_year_pdl_reclaim; supertrend v13 stop sweep) · read: index_orb v5 beats v2 everywhere (placebo, timing, 3x pass); limits lose to market on all five; v13's shorts pay; nas100_macd_session v4, orb other opens, quiet-year flows, the month turn dead
@@ -112,6 +113,7 @@ Handoffs from the Inventor (an Executor task it saw undone), at most 3 lines eac
 
 The toughest builds, marked by the Inventor (INVENTOR.md task 4), toughest and most valuable first; one line each
 pointing to its task, with why it matters. The Developer (DEVELOPER.md) takes the top one that isn't blocked.
+- (Researcher 2026-10-19) The Book, part 3 (direction 11): the marginal test `decide.book_marginal`: for each candidate in results/BOOK.md, the book's swing score at equal swing with and without it (paired, standard error), written as a column of results/BOOK.md and results/data/book.csv. Done when it ranks the 20 candidates and says which raise the demo book (+6.74) by 1.3 standard errors.
 - (Developer) The mood on the Trader: the `sentiment` indicator is unknown there (its image has no results/), so a mood rule
   that proves out can't trade; it needs the daily reading in the bundle or the Trader's own read (a new data source for the
   Trader: IDEAS.md first). Only worth it once a mood formation or filter passes.
@@ -223,7 +225,7 @@ go on top; the owner's (`for: owner`) are saved in TODO.md → For you.
    equal swing (paired, with its standard error), `decide.book_marginal`; (4) allocation: hierarchical risk parity or equal risk
    contribution inside the owner's caps, a cluster capped like one strategy, through control/sizing.yaml; (5) the book's own exam
    (its placebo, worst drawdown in days, the years the trend fell); (6) a panel card. State: **parts 1-2 done 2026-10-18** (research/book.py, `tradelab book`: results/data/daily_r.csv,
-   results/BOOK.md, daily; the Keeper checks the first one, T-184); next: part 3; the risk book (results/RISK.md) already sizes the one-bet clusters. The Researcher writes the next part into For the Developer each run.
+   results/BOOK.md, daily; the Keeper checks the first one, T-184); next: part 3 (handed to the Developer 2026-10-19; first read: the demo's 5 strategies score +6.74 against a mean +3.14, gain 2.1); the risk book (results/RISK.md) already sizes the one-bet clusters. The Researcher writes the next part into For the Developer each run.
 
 ## Knowledge rules and their tests
 

@@ -170,22 +170,21 @@ comes in only with its test (knowledge/README.md).
 **Result (formation fear_index_mild_fear_control, 2026-10-15):** needs_more_data (archived): 66 events < 100 → results/formations/fear_index_mild_fear_control.md
 **Use:** if it pays as much as extreme fear, a fear filter adds nothing over buy-and-hold on stocks; if not, the extreme threshold is the signal.
 
-### K-mass-006 · A one-day collapse of the fear index is followed by a US stock rebound
-**Rule:** After CNN's Fear & Greed Index closes 8 or more points below its reading of the day before, US500 and NAS100 reach +2 daily ATR before -1 ATR within the next 20 trading days more often than after random days. Tests the speed of the mood, K-mass-003 tests its level.
-**Applies to:** US500 and NAS100, daily, the index since 2021 (results/data/sentiment.csv).
-**Source:** forced de-risking in Brunnermeier & Pedersen (2009), Market Liquidity and Funding Liquidity, Review of Financial Studies 22(6); the 14 October 2026 case (45 to 27).
-**Evidence:** paper.
-**Owner:** Researcher
-**Tested by:** formation fear_index_sharp_drop_rebound (reads the `sentiment` indicator, point in time)
-**Result (formation fear_index_sharp_drop_rebound, 2026-10-16):** needs_more_data (archived): 64 events < 100 → results/formations/fear_index_sharp_drop_rebound.md
-**Result (widened copy fear_index_sharp_drop_rebound_wide, 2026-10-17):** inconclusive: 576 events, excess -0.01 R, interval [-0.18, +0.15], +0.04R a trade after costs on 896 → results/formations/fear_index_sharp_drop_rebound_wide.md
-**Use:** an entry trigger for a long-only mood strategy if it holds; it does not look like holding. 16 October (30 to 18) is a fresh case.
-
 ### K-mass-007 · Extreme fear is a streak, not a spike
 **Rule:** After CNN's Fear & Greed Index closes below 25, it closes below 40 on each of the next 5 trading days in more than half of the cases (not a one-day dip that reverts at once).
 **Applies to:** the index itself, since 2021 (results/data/sentiment.csv); a statistic on the mood series, no price test.
 **Source:** loss aversion and risk limits keep de-risked crowds away (Kahneman & Tversky 1979; Brunnermeier & Pedersen 2009); the 14-16 October 2026 sequence (45, 27, 30, 18).
 **Evidence:** none yet.
 **Owner:** Researcher
-**Tested by:** test being built (PLAN.md For the Developer: a mood-history statistic)
+**Tested by:** `tradelab mood` (research/mood.py, the mood-history statistic)
+**Result (tradelab mood, 2026-10-19):** supported on 18 episodes (< 100, describes only): 16 of 17 finished episodes stayed under 40 for 5+ closes (94%), plain fear 40%, random days 26%, p < 0.001; crypto 27 of 37 (73%) against 36% and 34%.
 **Use:** decides whether a mood strategy buys the first extreme-fear close or waits for the index to recover.
+
+### K-mass-008 · Buy the confirmed recovery from extreme fear, not the first extreme close
+**Rule:** When CNN's Fear & Greed Index has risen 10 or more points over five trading days from a reading under 25, a long on US stocks reaches +2 daily ATR before -1 ATR within the next 20 trading days more often than after random days. The consequence of K-mass-007 (the first extreme close is early).
+**Applies to:** US500 and NAS100, plus DAX, Nikkei, FTSE, gold, bitcoin, ether and the major FX pairs as controls; the index since 2021.
+**Source:** K-mass-007 (our own mood history); Baker & Wurgler (2006), Journal of Finance 61(4).
+**Evidence:** none yet.
+**Owner:** Researcher
+**Tested by:** formation law_fear_recovery_confirmed (reads the `sentiment` indicator, point in time)
+**Use:** the entry for a long-only mood strategy; if inconclusive, K-mass-003 and this rule both go to failed.md at the next read.
