@@ -65,12 +65,8 @@ MAX_BYTES = 40_000
 MAX_LOG_LINES = 500
 TIMEOUT_S = {"pytest": 1800, "research_status": 120, "trader_status": 120, "logs": 120, "du": 600, "compose_ps": 120,
              "stats": 120, "restart": 300, "research_sleep": 120, "research_wake": 120, "git_status": 120,
-<<<<<<< HEAD
-             "env_keys": 30, "bundle": 300, "broker_symbols": 120, "auth_status": 180, "rebuild": 1800, "deployed": 120}
-=======
-             "env_keys": 30, "bundle": 300, "auth_status": 180, "rebuild": 1800, "deployed": 120,
+             "env_keys": 30, "bundle": 300, "broker_symbols": 120, "auth_status": 180, "rebuild": 1800, "deployed": 120,
              "harvester_ping": 180}
->>>>>>> e7aa88ef (harvester ping: a hello to the free model (research harvester ping, ops kind harvester_ping))
 WHERE = {"pytest": "container", "research_status": "container", "trader_status": "container", "du": "container",
          "research_sleep": "container", "research_wake": "container", "bundle": "container", "broker_symbols": "container",
          "logs": "host", "compose_ps": "host", "stats": "host", "restart": "host", "git_status": "host",
