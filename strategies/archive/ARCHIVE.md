@@ -162,3 +162,4 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-20 · **chande_kroll_trend** · 3Y -0.017R/tr on 743 (not above +0.02: no edge now), 10Y -52.9R (-0.02R/tr) on 2436: none overall
 - 2026-10-20 · **elder_ray_bull_bear** · 3Y -0.03R/tr ±0.01 on 4758: loses now, the interval is below 0
 - 2026-10-20 · **nasdaq100_peak_hours** · 3Y +0.019R/tr on 2783 (not above +0.02: no edge now), 10Y -257.1R (-0.03R/tr) on 9086: none overall
+- 2026-10-20 · **eurusd_h1_safe_bot** · 3Y -0.067R/tr on 1011 (not above +0.02: no edge now), 10Y -336.8R (-0.09R/tr) on 3676: none overall

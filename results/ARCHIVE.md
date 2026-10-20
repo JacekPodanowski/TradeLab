@@ -3,9 +3,7 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- strategy **chande_kroll_trend**: 3Y -0.017R/tr on 743 (not above +0.02: no edge now), 10Y -52.9R (-0.02R/tr) on 2436: none overall
-- strategy **elder_ray_bull_bear**: 3Y -0.03R/tr ±0.01 on 4758: loses now, the interval is below 0
-- strategy **nasdaq100_peak_hours**: 3Y +0.019R/tr on 2783 (not above +0.02: no edge now), 10Y -257.1R (-0.03R/tr) on 9086: none overall
+- strategy **eurusd_h1_safe_bot**: 3Y -0.067R/tr on 1011 (not above +0.02: no edge now), 10Y -336.8R (-0.09R/tr) on 3676: none overall
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-20 · **xauusd_vwap_ema_regime** · 3Y +0.065R/tr on 1219 works now, but 10Y -395.0R (-0.09R/tr) on 4237: a new regime, or luck?; 7 days with the Inventor, no new version
@@ -15,6 +13,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-10-20 · **ichimoku_dax_kumo** · 3Y +0.040R/tr on 124 works now, but 10Y -17.5R (-0.04R/tr) on 470: a new regime, or luck?; 7 days with the Inventor, no new version
 - strategy: 2026-10-20 · **ichimoku_chikou_kijun_di** · 3Y +0.043R/tr on 157 works now, but 10Y -32.6R (-0.06R/tr) on 546: a new regime, or luck?; 7 days with the Inventor, no new version
 - strategy: 2026-10-20 · **gaussian_macd_rsi** · 3Y +0.052R/tr on 123 works now, but 10Y -3.9R (-0.01R/tr) on 455: a new regime, or luck?; 7 days with the Inventor, no new version
+- strategy: 2026-10-20 · **eurusd_h1_safe_bot** · 3Y -0.067R/tr on 1011 (not above +0.02: no edge now), 10Y -336.8R (-0.09R/tr) on 3676: none overall
 - strategy: 2026-10-20 · **elder_ray_bull_bear** · 3Y -0.03R/tr ±0.01 on 4758: loses now, the interval is below 0
 - strategy: 2026-10-20 · **chande_kroll_trend** · 3Y -0.017R/tr on 743 (not above +0.02: no edge now), 10Y -52.9R (-0.02R/tr) on 2436: none overall
 - strategy: 2026-10-19 · **lw_vol_breakout_f** · 3Y +0.025R/tr on 732 works now, but 10Y -5.2R (-0.00R/tr) on 2350: a new regime, or luck?; 7 days with the Inventor, no new version

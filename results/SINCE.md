@@ -2,19 +2,17 @@
 
 What the Lab produced since the Executor's and the Inventor's last run, then the decisions left for each. Read this first, open a report only for a line that needs it (EXECUTOR.md 0, INVENTOR.md 0). Written by lab-sync; numbers are the analyzer's.
 
-Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only (at the measured speed).
+Research queue: empty: the cores are free.
 
 ## Executor: since its last run (2026-10-20 12:14, cd74bd8)
-- backfill: 4 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
-  - chande_kroll_trend@v1 (new): 3Y -0.02R/tr ±0.02 on 743 · 5Y -0.01R/tr ±0.02 on 1225 · 10Y -0.02R/tr ±0.01 on 2436
-  - nasdaq100_peak_hours@v1 (new): 3Y +0.02R/tr ±0.03 on 2783 · 5Y +0.01R/tr ±0.02 on 4669 · 10Y -0.03R/tr ±0.02 on 9086
-  - elder_ray_bull_bear@v1 (new): 3Y -0.03R/tr ±0.01 on 4758 · 5Y -0.02R/tr ±0.01 on 7886 · 10Y -0.04R/tr ±0.00 on 16081
-  - … 1 more
-- drafts from the free agents → research/intake.jsonl: 3 archived, 5 imported
-- archived: 3 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- backfill: 2 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
+  - eurusd_h1_safe_bot@v1 (new): 3Y -0.07R/tr ±0.08 on 1011 · 5Y -0.12R/tr ±0.06 on 1899 · 10Y -0.09R/tr ±0.04 on 3676
+  - ict_nas_prebos_retest@v1 (new): 3Y running · 5Y running · 10Y running
+- drafts from the free agents → research/intake.jsonl: 4 archived, 5 imported
+- archived: 4 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-20 · **chande_kroll_trend** · 3Y -0.017R/tr on 743 (not above +0.02: no edge now), 10Y -52.9R (-0.02R/tr) on 2436: none 
   - 2026-10-20 · **elder_ray_bull_bear** · 3Y -0.03R/tr ±0.01 on 4758: loses now, the interval is below 0
-  - … 1 more
+  - … 2 more
 - nothing new: formation verdicts, job answers, evolver searches, version switches, strategies from formations
 
 Decisions left for the Executor:
@@ -25,20 +23,18 @@ Decisions left for the Executor:
 - formations inconclusive on all 10 years: cta_month_turn_strong_year_wide, fear_index_extreme_fear_rebound_wide, fear_index_sharp_drop_rebound_wide, law_fear_recovery_confirmed_wide, trend_crash_rebound_wide …
 
 ## Inventor: since its last run (2026-10-19 23:08, dcfdda3)
-- backfill: 4 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
-  - chande_kroll_trend@v1 (new): 3Y -0.02R/tr ±0.02 on 743 · 5Y -0.01R/tr ±0.02 on 1225 · 10Y -0.02R/tr ±0.01 on 2436
-  - nasdaq100_peak_hours@v1 (new): 3Y +0.02R/tr ±0.03 on 2783 · 5Y +0.01R/tr ±0.02 on 4669 · 10Y -0.03R/tr ±0.02 on 9086
-  - elder_ray_bull_bear@v1 (new): 3Y -0.03R/tr ±0.01 on 4758 · 5Y -0.02R/tr ±0.01 on 7886 · 10Y -0.04R/tr ±0.00 on 16081
-  - … 1 more
+- backfill: 2 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
+  - eurusd_h1_safe_bot@v1 (new): 3Y -0.07R/tr ±0.08 on 1011 · 5Y -0.12R/tr ±0.06 on 1899 · 10Y -0.09R/tr ±0.04 on 3676
+  - ict_nas_prebos_retest@v1 (new): 3Y running · 5Y running · 10Y running
 - formation verdicts: 2 new or moved → results/formations/INDEX.md:
   - nikkei_tokyo_fix_dip: rejected (no edge: excess -0.00 R, 90% CI top +0.00 < 0.1; as a trade -0.04R after costs on 2572)
   - letf_big_day_close: rejected (no edge: excess +0.00 R, 90% CI top +0.02 < 0.1; as a trade -0.02R after costs on 323)
 - job answers: 3 new → results/jobs/<name>.md: auto-regime-tokyo_fix_gotobi-v5, crypto-breaks-year-strength, law-fear-trend-regime
-- drafts from the free agents → research/intake.jsonl: 9 archived, 5 imported
-- archived: 11 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- drafts from the free agents → research/intake.jsonl: 10 archived, 5 imported
+- archived: 12 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-20 · **gaussian_macd_rsi** · 3Y +0.052R/tr on 123 works now, but 10Y -3.9R (-0.01R/tr) on 455: a new regime, or luck?; 7
   - 2026-10-20 · **ichimoku_chikou_kijun_di** · 3Y +0.043R/tr on 157 works now, but 10Y -32.6R (-0.06R/tr) on 546: a new regime, or 
-  - … 9 more
+  - … 10 more
 - version switches and improvements → control/portfolio.yaml, knowledge/worked.md: 2
   - tokyo_fix_gotobi: pin ['v5'], prune ['v1'] (was ['v1'], -)
   - worked.md entry tokyo_fix_gotobi v5 over v1 · 2026-10-20

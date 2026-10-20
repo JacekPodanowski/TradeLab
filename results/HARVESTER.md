@@ -26,7 +26,7 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-10-20 | `strategies/eurusd_h1_safe_bot/v1.tsf.yaml` | ctrader-cbots-gold-fx-h1-h4-scan#1 | testing |
+| 2026-10-20 | `eurusd_h1_safe_bot` | ctrader-cbots-gold-fx-h1-h4-scan#1 | archived: 3Y -0.067R/tr on 1011 (not above +0.02: no edge now), 10Y -336.8R (-0.09R/tr) on |
 | 2026-10-20 | `nasdaq100_peak_hours` | tv-nas100-us500-h1-h4-published-rules-b#2 | archived: 3Y +0.019R/tr on 2783 (not above +0.02: no edge now), 10Y -257.1R (-0.03R/tr) on |
 | 2026-10-20 | `strategies/ict_nas_prebos_retest/v1.tsf.yaml` | tv-nas100-us500-h1-h4-published-rules-b#1 | testing |
 | 2026-10-20 | `chande_kroll_trend` | tv-nas100-us500-h1-h4-published-rules#2 | archived: 3Y -0.017R/tr on 743 (not above +0.02: no edge now), 10Y -52.9R (-0.02R/tr) on 2 |
