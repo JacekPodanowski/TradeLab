@@ -1,0 +1,4 @@
+kind: logs
+service: research
+lines: 300
+note: "Keeper: T-189 and T-190 check, book/risk/sizing warnings"
