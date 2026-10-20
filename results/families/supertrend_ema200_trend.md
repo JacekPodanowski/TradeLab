@@ -5,9 +5,9 @@
 |variant|st|N|WR|E|CI|PF|DD|E30|v|
 |supertrend_ema200_trend@v4|✕|1|0|-1.00|-|0.0|-1.0|-|n<100|
 |supertrend_ema200_trend@v7|✕|3|0|-0.83|-1.50..-0.16|0.0|-2.5|-|n<100|
-|supertrend_ema200_trend@v8|◆|4|0|-0.65|-1.44..+0.15|0.0|-2.6|-|n<100|
+|supertrend_ema200_trend@v8|◆|5|0|-0.73|-1.10..-0.35|0.0|-3.6|-|n<100|
 |supertrend_ema200_trend@v9|✕|3|33|+0.04|-2.59..+2.67|1.2|-0.5|-|n<100|
-|supertrend_ema200_trend@v10|◆|2|0|-0.55|-|0.0|-1.1|-|n<100|
+|supertrend_ema200_trend@v10|◆|3|0|-0.70|-2.03..+0.63|0.0|-2.1|-|n<100|
 |supertrend_ema200_trend@v11|◆|1|0|-0.25|-|0.0|-0.2|-|n<100|
 
 ## TRACKS (live, by E)
@@ -15,8 +15,8 @@
 |supertrend_ema200_trend@v9|BTCUSD@H1|3|+0.04|-2.59..+2.67|n<100|
 |supertrend_ema200_trend@v11|BTCUSD@H1|1|-0.25|-|n<100|
 |supertrend_ema200_trend@v7|BTCUSD@H1|1|-0.49|-|n<100|
-|supertrend_ema200_trend@v8|BTCUSD@H1|3|-0.53|-2.55..+1.49|n<100|
-|supertrend_ema200_trend@v10|BTCUSD@H1|2|-0.55|-|n<100|
+|supertrend_ema200_trend@v8|BTCUSD@H1|4|-0.66|-1.33..+0.01|n<100|
+|supertrend_ema200_trend@v10|BTCUSD@H1|3|-0.70|-2.03..+0.63|n<100|
 |supertrend_ema200_trend@v7|XAUUSD@H4|1|-0.99|-|n<100|
 |supertrend_ema200_trend@v8|XAUUSD@H4|1|-0.99|-|n<100|
 |supertrend_ema200_trend@v4|BTCUSD@H1|1|-1.00|-|n<100|
@@ -25,12 +25,13 @@
 ## EXITS (live)
 |variant|exit|N|avg R|
 |supertrend_ema200_trend@v10|SIGNAL|2|-0.55|
+|supertrend_ema200_trend@v10|SL|1|-1.02|
 |supertrend_ema200_trend@v11|SIGNAL|1|-0.25|
 |supertrend_ema200_trend@v4|SL|1|-1.00|
 |supertrend_ema200_trend@v7|SIGNAL|1|-0.49|
 |supertrend_ema200_trend@v7|SL|2|-1.00|
 |supertrend_ema200_trend@v8|SIGNAL|3|-0.53|
-|supertrend_ema200_trend@v8|SL|1|-0.99|
+|supertrend_ema200_trend@v8|SL|2|-1.02|
 |supertrend_ema200_trend@v9|SIGNAL|3|+0.04|
 
 ## MANAGEMENT (live; E and SD of the same trades: real, first bracket untouched, no stop/target moves)

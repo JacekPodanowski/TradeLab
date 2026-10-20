@@ -143,6 +143,15 @@ ger40_late_lunch_long@v1,drift,False,GER40,M30,10Y,2016-04-01,808,1.0819,-41.5,0
 ger40_late_lunch_long@v1,drift,False,ALL,ALL,3Y,2023-04-01,243,0.8947,-25.9,,,,,,
 ger40_late_lunch_long@v1,drift,False,ALL,ALL,5Y,2021-04-01,425,1.3174,-25.8,,,,,,
 ger40_late_lunch_long@v1,drift,False,ALL,ALL,10Y,2016-04-01,808,1.0819,-41.5,,,,,,
+gold_btc_dual_mom@v1,drift,False,BTCUSD,H4,3Y,2023-04-01,83,0.184,-23.5,0.124,-36.0,mom12v,0.668,0.06,n<100
+gold_btc_dual_mom@v1,drift,False,BTCUSD,H4,5Y,2021-04-01,127,-0.4246,-57.4,-0.648,-38.4,mom12v,0.414,0.223,
+gold_btc_dual_mom@v1,drift,False,BTCUSD,H4,10Y,2016-04-01,238,-0.1454,-52.8,,,,,,history from 2017-06-19
+gold_btc_dual_mom@v1,drift,False,XAUUSD,H4,3Y,2023-04-01,79,2.3885,-14.2,1.667,-23.0,mom12v,1.72,0.722,n<100
+gold_btc_dual_mom@v1,drift,False,XAUUSD,H4,5Y,2021-04-01,115,2.6678,-16.9,1.543,-28.5,mom12v,1.684,1.125,
+gold_btc_dual_mom@v1,drift,False,XAUUSD,H4,10Y,2016-04-01,171,2.1746,-33.5,1.239,-38.1,mom12v,1.459,0.936,
+gold_btc_dual_mom@v1,drift,False,ALL,ALL,3Y,2023-04-01,162,1.8253,-18.7,,,,,,
+gold_btc_dual_mom@v1,drift,False,ALL,ALL,5Y,2021-04-01,242,1.4979,-30.7,,,,,,
+gold_btc_dual_mom@v1,drift,False,ALL,ALL,10Y,2016-04-01,409,1.1612,-54.8,,,,,,
 gold_friday_calendar_long@v1,drift,False,XAUUSD,H1,3Y,2023-04-01,151,1.4198,-17.5,1.667,-23.0,mom12v,1.72,-0.247,
 gold_friday_calendar_long@v1,drift,False,XAUUSD,H1,5Y,2021-04-01,254,1.3397,-26.5,1.543,-28.5,mom12v,1.684,-0.203,
 gold_friday_calendar_long@v1,drift,False,XAUUSD,H1,10Y,2016-04-01,507,1.8799,-27.6,1.239,-38.1,mom12v,1.459,0.641,

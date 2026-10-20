@@ -1,4 +1,4 @@
-# SUMMARY 2026-10-19 W43 | DEMO | eq 999,361 (+0.09% 7d, -639 since start; base 1,000,000 demo) | open risk 0.03% | up 98.9%
+# SUMMARY 2026-10-20 W43 | DEMO | eq 998,744 (+0.01% 7d, -1,256 since start; base 1,000,000 demo) | open risk 0.07% | up 98.8%
 LEGEND N=trades WR=win% E=avg R/trade CI=90% CI of E, clustered by exit day PF=profit factor DD=max DD in R
        E30=last 30 trades cost=spread+slippage+commission in R ★=champion ◆=challenger ✕=retired v=verdict (FAV/AVOID/OPEN; n<100: none yet)
 
@@ -8,35 +8,37 @@ LEGEND N=trades WR=win% E=avg R/trade CI=90% CI of E, clustered by exit day PF=p
 |rsi2_reversion@v1|✕|23|61|-0.01|-0.24..+0.23|1.0|-4.2|-|0.05|n<100|
 |supertrend_adx@v1|✕|12|33|-0.24|-1.13..+0.66|0.4|-4.9|-|0.01|n<100|
 |donchian_trend@v1|✕|10|10|-0.71|-1.31..-0.12|0.1|-7.1|-|0.02|n<100|
-(N<10: 18 variants hidden → data/variants.csv)
+(N<10: 22 variants hidden → data/variants.csv)
 
 ## FLAGS
 |code|item|detail|
-|W-SLIP|NAS100|slippage 3.9048 avg (7.8x the cost model)|
-|W-LOWN|index_orb@v1|3 trades in 20 days|
-|W-LOWN|index_orb@v2|4 trades in 12 days|
-|W-LOWN|intraday_momentum@v1|4 trades in 20 days|
-|W-LOWN|london_breakout@v1|0 trades in 20 days|
-|W-LOWN|london_breakout_au@v1|0 trades in 20 days|
-|W-LOWN|pdh_pdl_sweep@v1|5 trades in 20 days|
-|W-LOWN|squeeze_breakout@v1|6 trades in 20 days|
-|W-LOWN|supertrend_ema200_trend@v2|0 trades in 12 days|
-|W-LOWN|supertrend_ema200_trend@v4|1 trades in 10 days|
-|W-LOWN|vwap_reversion@v1|1 trades in 20 days|
-|W-LOWN|zz_pending_check@v1|0 trades in 17 days|
+|W-SLIP|NAS100|slippage 3.8273 avg (7.7x the cost model)|
+|W-LOWN|index_orb@v1|3 trades in 21 days|
+|W-LOWN|index_orb@v2|4 trades in 13 days|
+|W-LOWN|intraday_momentum@v1|4 trades in 21 days|
+|W-LOWN|london_breakout@v1|0 trades in 21 days|
+|W-LOWN|london_breakout_au@v1|0 trades in 21 days|
+|W-LOWN|pdh_pdl_sweep@v1|5 trades in 21 days|
+|W-LOWN|squeeze_breakout@v1|6 trades in 21 days|
+|W-LOWN|supertrend_ema200_trend@v2|0 trades in 13 days|
+|W-LOWN|supertrend_ema200_trend@v4|1 trades in 11 days|
+|W-LOWN|supertrend_ema200_trend@v5|0 trades in 10 days|
+|W-LOWN|vwap_reversion@v1|1 trades in 21 days|
+|W-LOWN|zz_pending_check@v1|0 trades in 18 days|
 
 ## COSTS (recorded vs config/costs.yaml, price units; slippage last 30 days; by order type and hour → COSTS.md)
 |symbol|N|spread|model|x|slip|model|cost R|
-|BTCUSD|26|5|20|0.2x|-1.5885|10|0.01|
+|BTCUSD|30|5|20|0.2x|-1.4547|10|0.01|
+|EURJPY|3|0.012|0.006|2.0x|0.00033333|0.004|0.10|
 |EURUSD|13|1e-05|2e-05|0.5x|3.1538e-05|2e-05|0.05|
+|GBPJPY|4|0.008|0.012|0.7x|0.00075|0.008|0.09|
 |GBPUSD|9|2e-05|4e-05|0.5x|5.5556e-06|3e-05|0.05|
-|GER40|3|0.5|1.2|0.4x|0.33333|0.6|0.01|
-|NAS100|21|0.9|1|0.9x|3.9048|0.5|0.04|
-|USDJPY|7|0.001|0.003|0.3x|0.0011429|0.003|0.04|
-|XAUUSD|13|0.06|0.15|0.4x|-0.20462|0.1|0.01|
-|XTIUSD|13|0.02|0.03|0.7x|0.0038462|0.02|0.02|
+|GER40|5|0.5|1.2|0.4x|0.1|0.6|0.01|
+|NAS100|22|0.9|1|0.9x|3.8273|0.5|0.04|
+|USDJPY|10|0.0015|0.003|0.5x|0.0009|0.003|0.04|
+(+2 more → data/trades.csv)
 
-## BACKTESTS (backfill before the holdout; 3541 cells; best 8 / worst 4 by E, N≥30; iid CI)
+## BACKTESTS (backfill before the holdout; 3609 cells; best 8 / worst 4 by E, N≥30; iid CI)
 |variant|track|period|N|E|CI|PF|DD|v|
 |keltner_breakout@v12|BTCUSD@H4|3Y|35|+1.20|+0.45..+1.94|3.8|-3.6|n<100|
 |keltner_breakout@v12|BTCUSD@H4|5Y|36|+1.15|+0.42..+1.88|3.7|-3.6|n<100|
@@ -53,9 +55,6 @@ LEGEND N=trades WR=win% E=avg R/trade CI=90% CI of E, clustered by exit day PF=p
 
 ## EVOLUTION 7d
 |when |event    |variant|change|why|
-|10-16|refused|keltner_breakout@v6|-|no evolution: no step better on train, at full and half steps|
-|10-17|refused|h_ichimoku_tk_cloud@v1|-|the climb finds as much on shuffled prices: gain +1.430R a trade; 2 of 77 shuffled paths at least as good (best +5.318),|
-|10-17|refused|nas100_macd_session@v2|-|too few trades to check (each evolution under 100 on check)|
 |10-18|refused|nas100_macd_session@v3|-|no evolution: no step better on train, at full and half steps|
 |10-18|refused|xauusd_h4_donchian@v7|-|the base on train: 65 trades < 100|
 |10-18|refused|xauusd_h4_breakout_ema@v3|-|the base on train: 72 trades < 100|
@@ -68,7 +67,10 @@ LEGEND N=trades WR=win% E=avg R/trade CI=90% CI of E, clustered by exit day PF=p
 |10-19|refused|index_orb@v5|-|no evolution: no step better on train, at full and half steps|
 |10-19|refused|xauusd_h4_breakout_ema@v4|-|the base on train: 83 trades < 100|
 |10-19|refused|xauusd_h4_donchian@v8|-|the base on train: 77 trades < 100|
-(+99 more → data/evolver/events.jsonl)
+|10-20|refused|gold_btc_dual_mom@v1|-|no evolution: no step better on train, at full and half steps|
+|10-20|refused|crypto_multi_lookback_trend@v1|-|too few trades to check (each evolution under 100 on check)|
+|10-20|refused|crypto_donchian_sma_trail_h4@v1|-|no evolution: no step better on train, at full and half steps|
+(+86 more → data/evolver/events.jsonl)
 
 ## EVIDENCE
 forward outcomes (tier-2 winners on the demo): good 0, bad 0; calibrator last run 2026-10-16T12:22
@@ -115,6 +117,4 @@ forward outcomes (tier-2 winners on the demo): good 0, bad 0; calibrator last ru
 Moves:
 - 2026-10-09 screen.evolver.halving.eta 3→4.0: tighten: yield 0% < 10%
 
-Held last run:
-- screen.evolver.halving.eta: moved 2026-10-09: at most one step per 30 days
 (cut at 120 lines → data/)

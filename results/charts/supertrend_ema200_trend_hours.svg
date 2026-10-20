@@ -27,7 +27,7 @@
 <rect x='331' y='45' width='20' height='20' rx='3' fill='#2E292C' fill-opacity='1.0'><title>Mon 13h UTC: E -0.75R, N 2</title></rect>
 <rect x='353' y='45' width='20' height='20' rx='3' fill='#2E292C' fill-opacity='1.0'><title>Mon 14h UTC: no trades</title></rect>
 <rect x='375' y='45' width='20' height='20' rx='3' fill='#2E292C' fill-opacity='1.0'><title>Mon 15h UTC: no trades</title></rect>
-<rect x='397' y='45' width='20' height='20' rx='3' fill='#2E292C' fill-opacity='1.0'><title>Mon 16h UTC: no trades</title></rect>
+<rect x='397' y='45' width='20' height='20' rx='3' fill='#2E292C' fill-opacity='1.0'><title>Mon 16h UTC: E -1.02R, N 1</title></rect>
 <rect x='419' y='45' width='20' height='20' rx='3' fill='#2E292C' fill-opacity='1.0'><title>Mon 17h UTC: no trades</title></rect>
 <rect x='441' y='45' width='20' height='20' rx='3' fill='#2E292C' fill-opacity='1.0'><title>Mon 18h UTC: no trades</title></rect>
 <rect x='463' y='45' width='20' height='20' rx='3' fill='#2E292C' fill-opacity='1.0'><title>Mon 19h UTC: no trades</title></rect>
@@ -37,7 +37,7 @@
 <rect x='551' y='45' width='20' height='20' rx='3' fill='#2E292C' fill-opacity='1.0'><title>Mon 23h UTC: no trades</title></rect>
 <text x='36' y='81' font-size='10' fill='#948A87' text-anchor='end'>Tue</text>
 <rect x='45' y='67' width='20' height='20' rx='3' fill='#2E292C' fill-opacity='1.0'><title>Tue 00h UTC: no trades</title></rect>
-<rect x='67' y='67' width='20' height='20' rx='3' fill='#2E292C' fill-opacity='1.0'><title>Tue 01h UTC: no trades</title></rect>
+<rect x='67' y='67' width='20' height='20' rx='3' fill='#2E292C' fill-opacity='1.0'><title>Tue 01h UTC: E -1.04R, N 1</title></rect>
 <rect x='89' y='67' width='20' height='20' rx='3' fill='#2E292C' fill-opacity='1.0'><title>Tue 02h UTC: no trades</title></rect>
 <rect x='111' y='67' width='20' height='20' rx='3' fill='#2E292C' fill-opacity='1.0'><title>Tue 03h UTC: no trades</title></rect>
 <rect x='133' y='67' width='20' height='20' rx='3' fill='#2E292C' fill-opacity='1.0'><title>Tue 04h UTC: no trades</title></rect>

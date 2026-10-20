@@ -1,4 +1,4 @@
-# Strategies against their yardsticks (2026-10-20 01:17 UTC)
+# Strategies against their yardsticks (2026-10-20 22:15 UTC)
 
 PLAN.md direction 9 part 2 (src/tradelab/research/compare.py): each trading version and each candidate against what it must beat. A **long-only** version (`drift`) against holding its symbol (results/BASELINES.md); **every** version against its random entries (the timing placebo: the same filters, stop and exits, entering at any moment). Scores are swing scores (total ÷ (daily sd × √days)): at equal swing a higher score earns more, so a strategy's R and a symbol's points compare. A verdict needs ≥ 100 trades in each period; the periods end where the 6-month holdout begins.
 
@@ -20,6 +20,7 @@ PLAN.md direction 9 part 2 (src/tradelab/research/compare.py): each trading vers
 | ger40_four_ema_long@v2 | drift |  | beats holding: 2 (tracks) | +0.016 vs +0.010, p 0.017 · +0.008 vs +0.003, p 0.007 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
 | ger40_h1_dual_ma_long_trend@v7 | drift |  | beats holding: 1 (tracks) | +0.284 vs +0.081, p 0.001 · +0.143 vs +0.023, p 0.002 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
 | ger40_late_lunch_long@v1 | drift |  | beats holding: 1 (tracks) | +0.059 vs +0.011, p 0.062 · +0.036 vs -0.014, p 0.018 | mixed | 5Y luck can explain it · 10Y luck can explain it |
+| gold_btc_dual_mom@v1 | drift |  | under 100 trades | +0.065 vs +0.013, p 0.045 · +0.042 vs -0.014, p 0.006 | beats random entries | not measured yet |
 | gold_friday_calendar_long@v1 | drift |  | mixed: 1 (tracks) | +0.061 vs +0.061, p 1.000 · +0.058 vs +0.058, p 1.000 | not measurable: a fixed-time entry | 5Y luck can explain it · 10Y luck can explain it |
 | gold_h4_donchian_2r@v1 | drift |  | beats holding: 1 (tracks) | +0.113 vs +0.066, p 0.207 · +0.066 vs +0.002, p 0.077 | no better than random entries: the filters' drift | 5Y luck can explain it · 10Y luck can explain it |
 | golden_master@v1 | drift |  | mixed: 1 (tracks) | +0.208 vs -0.135, p 0.002 · +0.061 vs -0.193, p 0.001 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
@@ -133,6 +134,14 @@ Each cell: **the version's score / holding's score · worst drawdown in days of 
 |---|---|---|---|---|---|
 | GER40 M30 | 243 · 425 · 808 | 0.89 / 0.70 · dd -26 / -18 · trend 0.62 | 1.32 / 0.33 · dd -26 / -27 · trend 0.30 | 1.08 / 0.26 · dd -42 / -45 · trend 0.20 | beats holding |
 | whole version | 243 · 425 · 808 | 0.89 · dd -26 | 1.32 · dd -26 | 1.08 · dd -42 | no single yardstick |
+
+### gold_btc_dual_mom@v1
+
+| track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
+|---|---|---|---|---|---|
+| BTCUSD H4 | 83 · 127 · 238 | 0.18 / 0.12 · dd -24 / -36 · trend 0.67 | -0.42 / -0.65 · dd -57 / -38 · trend 0.41 | -0.15 · history from 2017-06-19 | under 100 trades |
+| XAUUSD H4 | 79 · 115 · 171 | 2.39 / 1.67 · dd -14 / -23 · trend 1.72 | 2.67 / 1.54 · dd -17 / -28 · trend 1.68 | 2.17 / 1.24 · dd -34 / -38 · trend 1.46 | under 100 trades |
+| whole version | 162 · 242 · 409 | 1.83 · dd -19 | 1.50 · dd -31 | 1.16 · dd -55 | no single yardstick |
 
 ### gold_friday_calendar_long@v1
 

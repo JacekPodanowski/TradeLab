@@ -1,17 +1,37 @@
-# FAMILY tokyo_fix_gotobi | GENERAL | versions 5/10
+# FAMILY tokyo_fix_gotobi | GENERAL | versions 4/10
 [GENERAL] Works on: USDJPY, EURJPY, GBPJPY. On gotobi days (5th/10th/15th/20th/25th, rolled back to the previous business day when they fall on a weekend) and the last business day of the month, sell at the 09:55 JST Tokyo fix and exit 25 minutes later (the 10:20 JST open). 30-pip protective stop (v
 
 ## LINEAGE (live)
--
+|variant|st|N|WR|E|CI|PF|DD|E30|v|
+|tokyo_fix_gotobi@v1|✕|1|0|-1.07|-|0.0|-1.1|-|n<100|
+|tokyo_fix_gotobi@v3|◆|3|0|-0.15|-|0.0|-0.4|-|n<100|
+|tokyo_fix_gotobi@v4|◆|3|0|-0.05|-|0.0|-0.2|-|n<100|
+|tokyo_fix_gotobi@v5|★|3|0|-0.13|-|0.0|-0.4|-|n<100|
 
 ## TRACKS (live, by E)
--
+|variant|track|N|E|CI|v|
+|tokyo_fix_gotobi@v4|GBPJPY@M5|1|-0.03|-|n<100|
+|tokyo_fix_gotobi@v3|USDJPY@M5|1|-0.03|-|n<100|
+|tokyo_fix_gotobi@v4|EURJPY@M5|1|-0.04|-|n<100|
+|tokyo_fix_gotobi@v5|USDJPY@M5|1|-0.05|-|n<100|
+|tokyo_fix_gotobi@v4|USDJPY@M5|1|-0.09|-|n<100|
+|tokyo_fix_gotobi@v5|GBPJPY@M5|1|-0.14|-|n<100|
+|tokyo_fix_gotobi@v3|GBPJPY@M5|1|-0.17|-|n<100|
+|tokyo_fix_gotobi@v5|EURJPY@M5|1|-0.19|-|n<100|
+|tokyo_fix_gotobi@v3|EURJPY@M5|1|-0.24|-|n<100|
+|tokyo_fix_gotobi@v1|GBPJPY@M5|1|-1.07|-|n<100|
 
 ## EXITS (live)
--
+|variant|exit|N|avg R|
+|tokyo_fix_gotobi@v1|SL|1|-1.07|
+|tokyo_fix_gotobi@v3|TIME|3|-0.15|
+|tokyo_fix_gotobi@v4|TIME|3|-0.05|
+|tokyo_fix_gotobi@v5|TIME|3|-0.13|
 
 ## MANAGEMENT (live; E and SD of the same trades: real, first bracket untouched, no stop/target moves)
 - (no shadow outcomes yet: the Lab's M1 cache must cover the trades)
+
+![equity](../charts/tokyo_fix_gotobi_equity.svg) ![hours](../charts/tokyo_fix_gotobi_hours.svg)
 
 ## FINDINGS (live; kept: >= 15 trades, |effect| >= 0.15R, BH q <= 0.1; MFE/MAE checks)
 - (fewer than 15 trades per segment yet)
