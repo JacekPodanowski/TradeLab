@@ -104,7 +104,7 @@ HARVESTER = """# HARVESTER: the free research agents
 | topic | state |
 |---|---|
 | `a` | queued |
-| `b` | failed (2 tries): give it a new id to run it again |
+| `b` | failed (2 tries): `tradelab research harvester rerun` runs it again |
 """
 
 
@@ -264,7 +264,7 @@ def test_harvester_stuck_or_failing_topics_fails():
     files["results/HARVESTER.md"] = HARVESTER.replace("**Agent:** idle", f"**Agent:** running `x` since "
                                                       f"{NOW - timedelta(hours=3):%Y-%m-%dT%H:%M:%SZ}")
     assert not checks(files)["Harvester"].ok
-    files["results/HARVESTER.md"] = HARVESTER + "| `c` | failed (2 tries): give it a new id to run it again |\n"
+    files["results/HARVESTER.md"] = HARVESTER + "| `c` | failed (2 tries): `tradelab research harvester rerun` runs it again |\n"
     c = checks(files)["Harvester"]
     assert not c.ok and "2 topics failed: b, c" in c.evidence
 

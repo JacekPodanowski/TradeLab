@@ -91,9 +91,9 @@ def test_two_failing_topics_in_a_row_mean_the_limit(tmp_path, monkeypatch):
     assert hv.step(work, models=["m1"], now=NOW) == "reset"              # the first failed hour: reset, same topic
     assert hv.step(work, models=["m1"], now=NOW) == "failed"             # its second: out to failed/
     assert len(list((work / "failed").glob("*.md"))) == 1
-    assert hv.read_state(work)["limited_until"] == "2026-10-03T13:00:00Z"   # two failures in a row: the free limit?
+    assert hv.read_state(work)["limited_until"] == "2026-10-03T12:10:00Z"   # two failures in a row: the free limit?
     assert hv.step(work, models=["m1"], now=NOW) == "limited"
-    later = datetime(2026, 10, 3, 13, 1, tzinfo=timezone.utc)
+    later = datetime(2026, 10, 3, 12, 11, tzinfo=timezone.utc)
     assert hv.step(work, models=["m1"], now=later) == "reset"            # then the next topic
 
 
@@ -107,17 +107,17 @@ def test_a_limit_named_by_opencode_waits_at_once_without_counting_the_topic(tmp_
     monkeypatch.setattr(hv, "_agent", lambda cmd, work, timeout_s: KEY_EXPIRED)
     assert hv.step(work, models=["m1", "m2"], now=NOW) == "limited"      # the first failure, no reset, no second try
     st = hv.read_state(work)
-    assert st["limited_until"] == "2026-10-03T13:00:00Z" and "API key has expired" in st["limited_message"]
+    assert st["limited_until"] == "2026-10-03T12:10:00Z" and "API key has expired" in st["limited_message"]
     assert "tries" not in st["topics"].get("gold-asia", {}) and (work / "queue" / "gold-asia.md").exists()
     assert hv.step(work, models=["m1"], now=NOW) == "limited"
     hv._write_state(work, st)
     root_report = hv.report([], {}, st)
-    assert "free limit hit (This API key has expired" in root_report and "waiting until 2026-10-03T13:00:00Z" in root_report
+    assert "free limit hit (This API key has expired" in root_report and "waiting until 2026-10-03T12:10:00Z" in root_report
 
 
-def test_quota_hit_reads_the_reset_time_and_ignores_ordinary_output():
+def test_quota_hit_always_waits_ten_minutes_and_ignores_ordinary_output():
     msg, wait = hv.quota_hit("working\nRate limit reached. Try again in 3 hours.\n")
-    assert "Rate limit" in msg and wait == timedelta(hours=3)
+    assert "Rate limit" in msg and wait == hv.COOLDOWN == timedelta(minutes=10)
     assert hv.quota_hit("Error 429 too many requests")[1] == hv.COOLDOWN
     assert hv.quota_hit('◈ Exa Web Search "gold asia"\ndone\n') is None
 
@@ -395,7 +395,7 @@ def test_ping_ok_when_the_model_says_pong(monkeypatch):
 def test_ping_names_the_free_limit(monkeypatch):
     monkeypatch.setattr(hv.subprocess, "run", _fake_run(err="Error: rate limit reached, try again in 3 hours", code=1))
     ok, line = hv.ping()
-    assert not ok and line.startswith("LIMITED") and "180 min" in line
+    assert not ok and line.startswith("LIMITED") and "10 min" in line
 
 
 def test_ping_no_pong_timeout_and_missing_opencode(monkeypatch):
@@ -406,3 +406,29 @@ def test_ping_no_pong_timeout_and_missing_opencode(monkeypatch):
     assert hv.ping(timeout_s=1)[1].startswith("NO ANSWER")
     monkeypatch.setattr(hv.subprocess, "run", _fake_run(boom=FileNotFoundError("opencode")))
     assert hv.ping()[1].startswith("CANNOT START")
+
+
+# ---------------- rerun: failed topics run again ----------------
+
+def test_rerun_puts_failed_topics_back_and_ends_the_wait(tmp_path, monkeypatch):
+    root, work = _setup(tmp_path)
+    hv.sync(root, work, root / "data")
+    _fake_opencode(monkeypatch, answer_on=())
+    assert hv.step(work, models=["m1"], now=NOW) == "reset"
+    assert hv.step(work, models=["m1"], now=NOW) == "failed"
+    assert hv.step(work, models=["m1"], now=NOW) == "limited"
+    assert hv.ask_rerun(work).startswith("asked to run again")
+    _fake_opencode(monkeypatch, answer_on=("m1",))
+    assert hv.step(work, models=["m1"], now=NOW) == "done"               # no wait, no pause: it runs at once
+    assert not (work / "rerun").exists() and not list((work / "failed").glob("*.md"))
+
+
+def test_rerun_names_and_refuses_bad_ids(tmp_path):
+    work = tmp_path
+    assert hv.ask_rerun(work, ["../x"]).startswith("not topic ids")
+    assert hv.ask_rerun(work, ["b-topic", "a-topic"]).startswith("asked to run again: a-topic, b-topic")
+    st = {"topics": {"a-topic": {"status": "failed"}}}
+    (work / "failed").mkdir()
+    (work / "queue").mkdir()
+    (work / "failed" / "a-topic.md").write_text("x", encoding="utf-8")
+    assert hv.apply_rerun(work, st) == ["a-topic"] and st["topics"] == {} and (work / "queue" / "a-topic.md").exists()

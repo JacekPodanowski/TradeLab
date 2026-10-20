@@ -127,6 +127,7 @@ Every change: tests with the code (Rules of work 10), the one doc it belongs to,
 | `bundle` | the Trader's loaded settings hash against the Lab's | differs: lab-sync pushes within minutes |
 | `auth_status` | each outside login (broker, OpenCode, git push key, Tailscale): works / NOT working / unknown, expiry | **never a value** |
 | `broker_symbols` | the symbol names the broker offers, asked of the Trader | names only, **never a token** |
+| `harvester_rerun [topic=<id>]` | the failed harvester topics (or that one) go back to the queue with their tries cleared, the free-limit wait ends; the runner starts them when its running topic ends | none |
 | `harvester_ping` | a hello to the harvester's free model (Big Pickle) through its own login: OK pong in N s / LIMITED (the free limit) / NO ANSWER / FAILED. **Run it first when the harvester seems stuck** (`tradelab research harvester ping` on the VPS) | none |
 | `env_keys` | the key names in `.env` / `.env.vps`, set or empty | **never a value** |
 | `pytest path=tests/...` | a test file / folder / `file::test` in the research container | 30 min max; waits while asleep |

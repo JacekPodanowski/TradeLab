@@ -144,3 +144,12 @@ def test_harvester_ping_is_a_host_kind_with_a_fixed_command(tmp_path):
     assert cmd == ["docker", "compose", "exec", "-T", "harvester", "python", "-m", "tradelab.research.harvester", "ping"]
     with pytest.raises(ops.OpsError):
         ops.validate({"kind": "harvester_ping", "service": "db"}, tmp_path)
+
+
+def test_harvester_rerun_takes_an_optional_topic_id(tmp_path):
+    from tradelab import ops
+    base = ["docker", "compose", "exec", "-T", "harvester", "python", "-m", "tradelab.research.harvester", "rerun"]
+    assert ops.validate({"kind": "harvester_rerun"}, tmp_path)[1] == base
+    assert ops.validate({"kind": "harvester_rerun", "topic": "tv-nas100"}, tmp_path)[1] == base + ["tv-nas100"]
+    with pytest.raises(ops.OpsError):
+        ops.validate({"kind": "harvester_rerun", "topic": "x; rm -rf"}, tmp_path)

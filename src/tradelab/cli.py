@@ -894,6 +894,18 @@ def _research_harvester(args) -> int:
         except OSError:
             print("no docker here; from anywhere: tradelab ops ask harvester_ping --wait")
             return 2
+    if args.what == "rerun":                         # failed topics (or the named ones) run again, the limit wait ends
+        ids = args.file or []
+        if Path("/.dockerenv").exists():
+            msg = hv.ask_rerun(work, ids)
+            print(msg)
+            return 0 if msg.startswith("asked") else 2
+        cmd = ["docker", "compose", "exec", "-T", "harvester", "python", "-m", "tradelab.research.harvester", "rerun", *ids]
+        try:
+            return subprocess.run(cmd, cwd=root).returncode
+        except OSError:
+            print("no docker here; from anywhere: tradelab ops ask harvester_rerun --wait")
+            return 2
     if args.what == "sync":
         print(json.dumps(hv.sync(root, work, data_dir()), indent=1))
         return 0
@@ -912,7 +924,7 @@ def _research_harvester(args) -> int:
         if not args.file:
             print("usage: tradelab research harvester check research/inbox/free/<id>.md")
             return 2
-        text = Path(args.file).read_text(encoding="utf-8", errors="replace")
+        text = Path(args.file[0]).read_text(encoding="utf-8", errors="replace")
         print(hv.check_drafts(text, root) or "no draft blocks")
         return 0
     st = hv.read_state(work)
@@ -1575,9 +1587,9 @@ def build_parser() -> argparse.ArgumentParser:
                                       "hold up over 10Y, and how many are on the demo")
     p.set_defaults(fn=_research_sources)
     p = rs.add_parser("harvester", help="the free research agents (WebHarvester): status | sync | run | check <inbox file> "
-                                        "| convert (once: the waiting reports into draft files) | ping (does the free model answer?)")
-    p.add_argument("what", choices=("status", "sync", "run", "check", "convert", "ping"), nargs="?", default="status")
-    p.add_argument("file", nargs="?", help="check: an inbox file (research/inbox/free/<id>.md)")
+                                        "| convert (once: the waiting reports into draft files) | ping (does the free model answer?) | rerun [id ...] (the failed topics, or the named ones, run again)")
+    p.add_argument("what", choices=("status", "sync", "run", "check", "convert", "ping", "rerun"), nargs="?", default="status")
+    p.add_argument("file", nargs="*", help="check: an inbox file (research/inbox/free/<id>.md); rerun: topic ids (none = every failed one)")
     p.add_argument("--again", metavar="ID", help="convert: run one job again (a report id, or <id>__<k> for a catalogue part)")
     p.add_argument("--on-host", action="store_true", help="run: allow it outside the harvester container")
     p.add_argument("--dir", help="the WebHarvester repo (default: next to this repo, /harvester in a container)")

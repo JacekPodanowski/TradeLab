@@ -348,7 +348,7 @@ def harvester_ctx(root: Path, data: Path, now: datetime | None = None) -> dict:
         if l.get("status") == "collected":
             return ("to review", "result in the inbox") if (inbox / f"{tid}.md").exists() else ("reviewed", "")
         if s.get("status") == "failed":
-            return "failed", f"{s.get('tries')} tries: give it a new id to run it again"
+            return "failed", f"{s.get('tries')} tries: `tradelab research harvester rerun` runs it again"
         if s.get("tries"):
             return "queued", f"retry {s['tries']}"
         return "queued", ""

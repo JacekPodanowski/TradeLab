@@ -46,12 +46,12 @@ UTC = timezone.utc
 RUN_TIMEOUT_S = 60 * 60          # one agent run (one model, so one run is the whole attempt)
 TOPIC_LIMIT_S = 60 * 60          # one attempt at a topic (owner, 2026-10-07: a topic stuck for 12 h cycling through the
                                  # free models was a bug); no result -> the container restarts and the topic runs again
-COOLDOWN = timedelta(hours=1)    # after two failures in a row, the free limit? (owner, 2026-10-07: 1 h, was 2)
+COOLDOWN = timedelta(minutes=10) # the wait after the free limit (named by OpenCode, or two failures in a row): owner,
+                                 # 2026-10-20: 10 min flat, retry as often as the limit lets us (was 1 h)
 MAX_TRIES = 2                    # failed hours before a topic counts as failed (the first resets the container)
 LIMIT_AFTER = 2                  # topics failing in a row = the limit (the fallback for a failure with no known text)
 QUOTA_RE = re.compile(r"rate.?limit|\b429\b|quota|usage limit|too many requests|(free|daily|monthly) (usage|tier|limit)"
                       r"|limit (reached|exceeded)|api key has expired", re.I)
-RESET_RE = re.compile(r"(?:try again|retry|resets?)\D{0,20}?(\d+)\s*(hours?|hrs?|h|minutes?|mins?|m)\b", re.I)
 IDLE_S = 60                      # an empty queue is looked at again after this
 MIN_RESULT_BYTES = 200
 DEFAULT_SEARCHES = 10            # a topic without `searches:` is a medium one (small 1-3 the Executor does itself)
@@ -195,17 +195,12 @@ def _agent(cmd: list[str], work: Path, timeout_s: int) -> str:
 
 def quota_hit(text: str) -> tuple[str, timedelta] | None:
     """The free limit named by OpenCode itself (T-179): (the message line, how long to wait) when an attempt's output
-    says the quota, a rate limit or an expired key stopped it, else None. The wait is the reset time the message gives
-    ("try again in 3 hours"), at least COOLDOWN."""
+    says the quota, a rate limit or an expired key stopped it, else None. The wait is always COOLDOWN (owner,
+    2026-10-20: try again every 10 min, whatever reset time the message gives)."""
     for line in text.splitlines():
         if QUOTA_RE.search(line):
             clean = re.sub(r"\x1b\[[0-9;]*m", "", line).strip()[:160]
-            m = RESET_RE.search(clean)
-            wait = COOLDOWN
-            if m:
-                n = int(m[1])
-                wait = max(COOLDOWN, timedelta(hours=n) if m[2].lower().startswith("h") else timedelta(minutes=n))
-            return clean, wait
+            return clean, COOLDOWN
     return None
 
 
@@ -273,6 +268,47 @@ def ping(opencode: str = "opencode", timeout_s: int = PING_TIMEOUT_S) -> tuple[b
     return False, f"FAILED: {MODEL} gave no pong after {secs} s (exit {p.returncode}); last lines: {last}"
 
 
+RERUN = "rerun"                  # the flag file: topic ids (one per line) or `failed`, applied at the start of the next step
+
+
+def ask_rerun(work: Path, ids: list[str] | None = None) -> str:
+    """Run topics again (owner, 2026-10-20): the failed ones (`ids` empty) or the named ones. Only a flag is written;
+    the runner applies it between two topics (it alone writes state.json). Returns what was asked."""
+    work = Path(work)
+    bad = [i for i in ids or [] if not ID_RE.match(i)]
+    if bad:
+        return f"not topic ids: {', '.join(bad)}"
+    names = sorted(ids) if ids else ["failed"]
+    tmp = work / (RERUN + ".tmp")
+    tmp.write_text("\n".join(names) + "\n", encoding="utf-8")
+    os.replace(tmp, work / RERUN)
+    return "asked to run again: " + (", ".join(names) if ids else "every failed topic") + " (starts when the running topic ends)"
+
+
+def apply_rerun(work: Path, st: dict) -> list[str]:
+    """The flag of ask_rerun: each named (or every failed) topic leaves failed/ for queue/ with its tries cleared, and
+    the free-limit wait ends. Returns the topic ids put back. The caller saves st."""
+    flag = Path(work) / RERUN
+    if not flag.exists():
+        return []
+    names = [x.strip() for x in flag.read_text(encoding="utf-8").splitlines() if x.strip()]
+    flag.unlink(missing_ok=True)
+    failed_dir, queue = Path(work) / "failed", Path(work) / "queue"
+    ids = sorted(p.stem for p in failed_dir.glob("*.md")) if "failed" in names else [n for n in names if n != "failed"]
+    back = []
+    for tid in ids:
+        src = failed_dir / f"{tid}.md"
+        if not src.exists() or (queue / f"{tid}.md").exists():
+            continue
+        os.replace(src, queue / f"{tid}.md")
+        (st.get("topics") or {}).pop(tid, None)
+        back.append(tid)
+    if back:
+        st.update(limited_until=None, limited_message=None, fails_in_row=0)
+        log.info("harvester: run again: %s", ", ".join(back))
+    return back
+
+
 def _git_commit(work: Path, msg: str) -> None:
     if not (work / ".git").exists():
         return
@@ -298,6 +334,8 @@ def step(work: Path, opencode: str = "opencode", models: list[str] | None = None
         return "paused"
     st = read_state(work)
     topics = st.setdefault("topics", {})
+    if apply_rerun(work, st):
+        _write_state(work, st)
     until = st.get("limited_until")
     if until and datetime.fromisoformat(until.replace("Z", "+00:00")) > now:
         return "limited"
@@ -661,7 +699,8 @@ def _explore(root: Path, work: Path, st: dict, ledger: dict, now: datetime | Non
     until = st.get("limited_until")
     if until and datetime.fromisoformat(until.replace("Z", "+00:00")) > now:
         return None
-    last = max((v.get("at", "") for k, v in ledger.items() if k.startswith("explore-")), default="")
+    last = max([v.get("at", "") for k, v in ledger.items() if k.startswith("explore-")]
+               + [v.get("last", "") for k, v in (st.get("topics") or {}).items() if k.startswith("explore-")], default="")
     if last and now - datetime.fromisoformat(last.replace("Z", "+00:00")) < EXPLORE_EVERY:
         return None
     tid = f"explore-{now:%Y%m%d-%H%M}"
@@ -881,7 +920,7 @@ def report(topics: list[dict], ledger: dict, st: dict, imports: list[str] | None
             if s.get("searches") is not None:
                 what += f" · {s['searches']} searches" + (f" of about {s['budget']}" if s.get("budget") else "")
         elif s.get("status") == "failed":
-            what = f"failed ({s.get('tries')} tries): give it a new id to run it again"
+            what = f"failed ({s.get('tries')} tries): `tradelab research harvester rerun` runs it again"
         elif st.get("running") == tid:
             what = "running"
         else:
@@ -904,6 +943,10 @@ def report(topics: list[dict], ledger: dict, st: dict, imports: list[str] | None
 
 if __name__ == "__main__":                              # the harvester service: python -m tradelab.research.harvester /work
     import sys
+    if sys.argv[1:2] == ["rerun"]:                      # ... exec harvester python -m tradelab.research.harvester rerun [id ...]
+        msg = ask_rerun(Path("/work"), sys.argv[2:])
+        print(msg)
+        sys.exit(0 if msg.startswith("asked") else 2)
     if sys.argv[1:] == ["ping"]:                        # docker compose exec harvester python -m tradelab.research.harvester ping
         ok, line = ping()
         print(line)
