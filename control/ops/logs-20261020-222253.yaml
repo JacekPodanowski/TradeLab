@@ -1,0 +1,4 @@
+kind: logs
+service: research
+lines: 300
+note: "Keeper: T-184 and T-191 check the Book's first map and exam (book warnings after the 14:26 deploy)"
