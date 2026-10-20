@@ -2,22 +2,22 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** free limit hit (Error: This API key has expired. Create a new API key in OpenCode Console and replace it in your client or secret store. Signing in again will not renew this ke): waiting until 2026-10-20T14:40:35Z
+**Agent:** running `news-20261020` since 2026-10-20T14:22:50Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
 | topic | state |
 |---|---|
-| `tv-nas100-us500-h1-h4-published-rules-b` | failed (2 tries): give it a new id to run it again |
-| `ctrader-cbots-gold-fx-h1-h4-scan-b` | failed (2 tries): give it a new id to run it again |
-| `quantconnect-d1-trend-and-carry-rules-after-costs-b` | failed (2 tries): give it a new id to run it again |
-| `crypto-btc-eth-h4-d1-published-trend-rules-b` | failed (2 tries): give it a new id to run it again |
-| `why-intraday-index-edges-vanish-after-costs-b` | failed (2 tries): give it a new id to run it again |
+| `tv-nas100-us500-h1-h4-published-rules-b` | queued |
+| `ctrader-cbots-gold-fx-h1-h4-scan-b` | queued |
+| `quantconnect-d1-trend-and-carry-rules-after-costs-b` | queued |
+| `crypto-btc-eth-h4-d1-published-trend-rules-b` | queued |
+| `why-intraday-index-edges-vanish-after-costs-b` | queued |
 | `levels-close-confirmed-break-and-flip-evidence` | result in research/inbox/free/levels-close-confirmed-break-and-flip-evidence.md (2026-10-15) · 21 searches of about 10 |
-| `explore-20261018-2131` | failed (2 tries): give it a new id to run it again |
-| `explore-20261018-2232` | failed (2 tries): give it a new id to run it again |
-| `explore-20261018-2333` | failed (2 tries): give it a new id to run it again |
-| `explore-20261019-0034` | failed (2 tries): give it a new id to run it again |
+| `explore-20261018-2131` | queued |
+| `explore-20261018-2232` | queued |
+| `explore-20261018-2333` | queued |
+| `explore-20261019-0034` | queued |
 | `explore-20261019-0136` | queued (retry 1) |
 
 ## Imports

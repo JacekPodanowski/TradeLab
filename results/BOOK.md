@@ -1,77 +1,93 @@
-# BOOK · 2026-10-20 00:08 UTC · book v2
+# BOOK · 2026-10-20 14:10 UTC · book v3
 
-The book's map (PLAN.md direction 11 parts 1-3; research/book.py; managed by the Researcher): every trading version and candidate as one daily R stream of its 10Y backfill (results/data/daily_r.csv), who goes together over 10Y and in the bad years, and each group's own book: its members at equal swing (each scaled to a daily sd of 1 over its 10Y). **score** = the swing score of that book (evolver/score.py), **mean** = its members' own mean score, **gain** = score ÷ mean (about √k for k independent members, 1 for one bet), **drawdown** = the worst fall in the book's own daily sd, **under water** = its longest spell below a high (days), **R** = the members' R summed. **marginal** = the marginal test's gain in standard errors (below). Information only: nothing is chosen or sized here.
+The book's map (PLAN.md direction 11 parts 1-3 and 5; research/book.py; managed by the Researcher): every trading version and candidate as one daily R stream of its 10Y backfill (results/data/daily_r.csv), who goes together over 10Y and in the bad years, and each group's own book: its members at equal swing (each scaled to a daily sd of 1 over its 10Y). **score** = the swing score of that book (evolver/score.py), **mean** = its members' own mean score, **gain** = score ÷ mean (about √k for k independent members, 1 for one bet), **drawdown** = the worst fall in the book's own daily sd, **under water** = its longest spell below a high (days), **R** = the members' R summed. **marginal** = the marginal test's gain in standard errors (below). Information only: nothing is chosen or sized here.
 
 ## The members: 25 (7 on the demo, 18 other candidates)
 
 | version | role | 10Y R | days | score | drawdown | under water | marginal |
 |---|---|---|---|---|---|---|---|
-| supertrend_ema200_trend@v13 | demo | +220.5 | 3229 | +3.94 | 24.0 | 347 | +2.58 ✓ |
-| keltner_breakout@v13 | demo | +319.0 | 3230 | +3.87 | 16.5 | 592 | +1.70 ✓ |
-| xauusd_h4_donchian@v8 | demo | +64.7 | 3107 | +3.74 | 30.0 | 1317 | -0.33 |
-| xauusd_h4_breakout_ema@v4 | demo | +60.1 | 3107 | +3.37 | 32.4 | 1303 | -0.72 |
-| tokyo_fix_gotobi@v1 | demo | +126.4 | 3121 | +3.35 | 38.0 | 1544 | +1.93 ✓ |
-| index_orb@v5 | demo | +247.6 | 3103 | +3.21 | 21.1 | 402 | +1.75 ✓ |
-| ger40_h1_dual_ma_long_trend@v6 | demo | +119.5 | 3036 | +3.01 | 27.3 | 889 | +1.47 ✓ |
-| xrp_d1_bb_breakout_wide@v1 | candidate | +57.7 | 3305 | +1.97 | 28.3 | 931 | +1.25 |
-| gold_friday_calendar_long@v1 | candidate | +29.5 | 3107 | +1.88 | 27.6 | 581 | -0.19 |
-| nas100_macd_session@v3 | candidate | +31.3 | 3103 | +1.75 | 42.5 | 968 | -0.06 |
-| ger40_four_ema_long@v2 | candidate | +24.3 | 3036 | +1.71 | 42.7 | 2649 | +0.17 |
-| golden_master@v10 | candidate | +55.4 | 3107 | +1.68 | 61.0 | 2245 | -0.53 |
-| usdjpy_spx_selloff_rebound@v1 | candidate | +42.8 | 3121 | +1.36 | 46.5 | 2115 | +0.52 |
-| gold_h4_donchian_2r@v1 | candidate | +26.5 | 3107 | +1.34 | 77.4 | 2953 | -2.10 |
-| ger40_late_lunch_long@v1 | candidate | +29.0 | 3036 | +1.08 | 41.5 | 1590 | -0.79 |
-| h_ichimoku_tk_cloud@v1 | candidate | +146.5 | 3232 | +1.05 | 59.5 | 894 | -0.79 |
-| vwap_trend_pullback@v1 | candidate | +93.0 | 2852 | +1.03 | 64.9 | 1671 | -0.24 |
-| ichimoku_gold_breakout@v1 | candidate | +40.6 | 3107 | +0.92 | 71.5 | 1475 | -1.59 |
-| envelope_reversion_index@v1 | candidate | +10.8 | 3103 | +0.76 | 46.9 | 1205 | -0.58 |
-| keltner_d1_trend@v4 | candidate | +21.5 | 3231 | +0.73 | 52.5 | 2569 | -0.46 |
-| xauusd_d1_regime_pullback@v1 | candidate | +3.7 | 3107 | +0.68 | 72.3 | 2905 | -0.84 |
-| stoch_daily_breakout_xauusd_h1@v1 | candidate | +10.1 | 3107 | +0.55 | 69.2 | 3292 | -1.67 |
-| bb_rsi_mean_reversion_h4@v2 | candidate | +16.6 | 2648 | +0.48 | 33.4 | 1779 | -0.72 |
-| volatility_regime_momentum@v1 | candidate | +3.9 | 3121 | +0.30 | 78.4 | 2802 | -1.27 |
-| williams_r_trend_pullback@v1 | candidate | +11.8 | 3231 | +0.26 | 62.1 | 2889 | -1.26 |
+| supertrend_ema200_trend@v13 | demo | +220.5 | 3229 | +3.94 | 24.0 | 347 | +2.55 ✓ |
+| keltner_breakout@v13 | demo | +319.0 | 3230 | +3.87 | 16.5 | 592 | +1.66 ✓ |
+| tokyo_fix_gotobi@v5 | demo | +95.4 | 3121 | +3.79 | 36.4 | 1544 | +2.36 ✓ |
+| xauusd_h4_donchian@v8 | demo | +64.7 | 3107 | +3.74 | 30.0 | 1317 | -0.43 |
+| xauusd_h4_breakout_ema@v4 | demo | +60.1 | 3107 | +3.37 | 32.4 | 1303 | -0.82 |
+| index_orb@v5 | demo | +247.6 | 3103 | +3.21 | 21.1 | 402 | +1.73 ✓ |
+| ger40_h1_dual_ma_long_trend@v6 | demo | +119.5 | 3036 | +3.01 | 27.3 | 889 | +1.44 ✓ |
+| xrp_d1_bb_breakout_wide@v1 | candidate | +57.7 | 3305 | +1.97 | 28.3 | 931 | +1.24 |
+| gold_friday_calendar_long@v1 | candidate | +29.5 | 3107 | +1.88 | 27.6 | 581 | -0.24 |
+| nas100_macd_session@v3 | candidate | +31.3 | 3103 | +1.75 | 42.5 | 968 | -0.08 |
+| ger40_four_ema_long@v2 | candidate | +24.3 | 3036 | +1.71 | 42.7 | 2649 | +0.14 |
+| golden_master@v10 | candidate | +55.4 | 3107 | +1.68 | 61.0 | 2245 | -0.57 |
+| usdjpy_spx_selloff_rebound@v1 | candidate | +42.8 | 3121 | +1.36 | 46.5 | 2115 | +0.53 |
+| gold_h4_donchian_2r@v1 | candidate | +26.5 | 3107 | +1.34 | 77.4 | 2953 | -2.19 |
+| ger40_late_lunch_long@v1 | candidate | +29.0 | 3036 | +1.08 | 41.5 | 1590 | -0.83 |
+| h_ichimoku_tk_cloud@v1 | candidate | +146.5 | 3232 | +1.05 | 59.5 | 894 | -0.82 |
+| vwap_trend_pullback@v1 | candidate | +93.0 | 2852 | +1.03 | 64.9 | 1671 | -0.27 |
+| ichimoku_gold_breakout@v1 | candidate | +40.6 | 3107 | +0.92 | 71.5 | 1475 | -1.64 |
+| envelope_reversion_index@v1 | candidate | +10.8 | 3103 | +0.76 | 46.9 | 1205 | -0.60 |
+| keltner_d1_trend@v4 | candidate | +21.5 | 3231 | +0.73 | 52.5 | 2569 | -0.47 |
+| xauusd_d1_regime_pullback@v1 | candidate | +3.7 | 3107 | +0.68 | 72.3 | 2905 | -0.87 |
+| stoch_daily_breakout_xauusd_h1@v1 | candidate | +10.1 | 3107 | +0.55 | 69.2 | 3292 | -1.71 |
+| bb_rsi_mean_reversion_h4@v2 | candidate | +16.6 | 2648 | +0.48 | 33.4 | 1779 | -0.73 |
+| volatility_regime_momentum@v1 | candidate | +3.9 | 3121 | +0.30 | 78.4 | 2802 | -1.26 |
+| williams_r_trend_pullback@v1 | candidate | +11.8 | 3231 | +0.26 | 62.1 | 2889 | -1.27 |
 
 ## The marginal test (10Y)
 
-Each candidate against the demo book (7 members, score +7.95), each demo member against the other demo members (leave one out): the book's swing score without → with it, every member at equal swing; **gain** = the paired daily gain of the book with it at equal swing in standard errors, **years** = the share of years it did at least as well. decide.book_marginal: a gain ≥ 1.3 se on ≥ 100 trades. **BH** = still a discovery by Benjamini-Hochberg at q 0.1 over all 25 tested together. Information for the Researcher: nothing joins or leaves the demo here.
+Each candidate against the demo book (7 members, score +8.09), each demo member against the other demo members (leave one out): the book's swing score without → with it, every member at equal swing; **gain** = the paired daily gain of the book with it at equal swing in standard errors, **years** = the share of years it did at least as well. decide.book_marginal: a gain ≥ 1.3 se on ≥ 100 trades. **BH** = still a discovery by Benjamini-Hochberg at q 0.1 over all 25 tested together. Information for the Researcher: nothing joins or leaves the demo here.
 
 **Raise the demo book by ≥ 1.3 se:** none (0 of 18 candidates).
 
 | # | version | role | book without → with | gain (se) | years | gate | BH |
 |---|---|---|---|---|---|---|---|
-| 1 | supertrend_ema200_trend@v13 | demo | +7.09 → +7.95 | +2.58 | 64% | pass | no |
-| 2 | tokyo_fix_gotobi@v1 | demo | +7.32 → +7.95 | +1.93 | 64% | pass | no |
-| 3 | index_orb@v5 | demo | +7.38 → +7.95 | +1.75 | 55% | pass | no |
-| 4 | keltner_breakout@v13 | demo | +7.39 → +7.95 | +1.70 | 64% | pass | no |
-| 5 | ger40_h1_dual_ma_long_trend@v6 | demo | +7.47 → +7.95 | +1.47 | 64% | pass | no |
-| 6 | xrp_d1_bb_breakout_wide@v1 | candidate | +7.95 → +8.15 | +1.25 | 55% | fail | no |
-| 7 | usdjpy_spx_selloff_rebound@v1 | candidate | +7.95 → +8.11 | +0.52 | 64% | fail | no |
-| 8 | ger40_four_ema_long@v2 | candidate | +7.95 → +8.00 | +0.17 | 55% | fail | no |
-| 9 | nas100_macd_session@v3 | candidate | +7.95 → +7.93 | -0.06 | 45% | fail | no |
-| 10 | gold_friday_calendar_long@v1 | candidate | +7.95 → +7.89 | -0.19 | 55% | fail | no |
-| 11 | vwap_trend_pullback@v1 | candidate | +7.95 → +7.88 | -0.24 | 45% | fail | no |
-| 12 | xauusd_h4_donchian@v8 | demo | +8.05 → +7.95 | -0.33 | 36% | fail | no |
-| 13 | keltner_d1_trend@v4 | candidate | +7.95 → +7.80 | -0.46 | 45% | fail | no |
-| 14 | golden_master@v10 | candidate | +7.95 → +7.79 | -0.53 | 36% | fail | no |
-| 15 | envelope_reversion_index@v1 | candidate | +7.95 → +7.77 | -0.58 | 45% | fail | no |
-| 16 | bb_rsi_mean_reversion_h4@v2 | candidate | +7.95 → +7.74 | -0.72 | 36% | fail | no |
-| 17 | xauusd_h4_breakout_ema@v4 | demo | +8.17 → +7.95 | -0.72 | 36% | fail | no |
-| 18 | h_ichimoku_tk_cloud@v1 | candidate | +7.95 → +7.70 | -0.79 | 45% | fail | no |
-| 19 | ger40_late_lunch_long@v1 | candidate | +7.95 → +7.71 | -0.79 | 45% | fail | no |
-| 20 | xauusd_d1_regime_pullback@v1 | candidate | +7.95 → +7.69 | -0.84 | 36% | fail | no |
-| 21 | williams_r_trend_pullback@v1 | candidate | +7.95 → +7.55 | -1.26 | 27% | fail | no |
-| 22 | volatility_regime_momentum@v1 | candidate | +7.95 → +7.56 | -1.27 | 45% | fail | no |
-| 23 | ichimoku_gold_breakout@v1 | candidate | +7.95 → +7.48 | -1.59 | 36% | fail | no |
-| 24 | stoch_daily_breakout_xauusd_h1@v1 | candidate | +7.95 → +7.45 | -1.67 | 27% | fail | no |
-| 25 | gold_h4_donchian_2r@v1 | candidate | +7.95 → +7.37 | -2.10 | 27% | fail | no |
+| 1 | supertrend_ema200_trend@v13 | demo | +7.24 → +8.09 | +2.55 | 64% | pass | no |
+| 2 | tokyo_fix_gotobi@v5 | demo | +7.32 → +8.09 | +2.36 | 64% | pass | no |
+| 3 | index_orb@v5 | demo | +7.52 → +8.09 | +1.73 | 45% | pass | no |
+| 4 | keltner_breakout@v13 | demo | +7.54 → +8.09 | +1.66 | 64% | pass | no |
+| 5 | ger40_h1_dual_ma_long_trend@v6 | demo | +7.63 → +8.09 | +1.44 | 64% | pass | no |
+| 6 | xrp_d1_bb_breakout_wide@v1 | candidate | +8.09 → +8.28 | +1.24 | 55% | fail | no |
+| 7 | usdjpy_spx_selloff_rebound@v1 | candidate | +8.09 → +8.26 | +0.53 | 64% | fail | no |
+| 8 | ger40_four_ema_long@v2 | candidate | +8.09 → +8.13 | +0.14 | 55% | fail | no |
+| 9 | nas100_macd_session@v3 | candidate | +8.09 → +8.07 | -0.08 | 45% | fail | no |
+| 10 | gold_friday_calendar_long@v1 | candidate | +8.09 → +8.02 | -0.24 | 55% | fail | no |
+| 11 | vwap_trend_pullback@v1 | candidate | +8.09 → +8.01 | -0.27 | 45% | fail | no |
+| 12 | xauusd_h4_donchian@v8 | demo | +8.22 → +8.09 | -0.43 | 36% | fail | no |
+| 13 | keltner_d1_trend@v4 | candidate | +8.09 → +7.94 | -0.47 | 45% | fail | no |
+| 14 | golden_master@v10 | candidate | +8.09 → +7.92 | -0.57 | 36% | fail | no |
+| 15 | envelope_reversion_index@v1 | candidate | +8.09 → +7.91 | -0.60 | 45% | fail | no |
+| 16 | bb_rsi_mean_reversion_h4@v2 | candidate | +8.09 → +7.88 | -0.73 | 36% | fail | no |
+| 17 | h_ichimoku_tk_cloud@v1 | candidate | +8.09 → +7.84 | -0.82 | 45% | fail | no |
+| 18 | xauusd_h4_breakout_ema@v4 | demo | +8.34 → +8.09 | -0.82 | 36% | fail | no |
+| 19 | ger40_late_lunch_long@v1 | candidate | +8.09 → +7.84 | -0.83 | 45% | fail | no |
+| 20 | xauusd_d1_regime_pullback@v1 | candidate | +8.09 → +7.82 | -0.87 | 36% | fail | no |
+| 21 | volatility_regime_momentum@v1 | candidate | +8.09 → +7.70 | -1.26 | 45% | fail | no |
+| 22 | williams_r_trend_pullback@v1 | candidate | +8.09 → +7.69 | -1.27 | 27% | fail | no |
+| 23 | ichimoku_gold_breakout@v1 | candidate | +8.09 → +7.61 | -1.64 | 36% | fail | no |
+| 24 | stoch_daily_breakout_xauusd_h1@v1 | candidate | +8.09 → +7.58 | -1.71 | 27% | fail | no |
+| 25 | gold_h4_donchian_2r@v1 | candidate | +8.09 → +7.49 | -2.19 | 27% | fail | no |
+
+## The book's exam (10Y)
+
+Each book at equal swing and with the risk book's **hrp** weights (full sample, research/risk.py). **Placebo**: every member's daily R given a random sign day by day, 1000 books: the real swing score must beat 95% of them (q95 = the placebo's line). **Worst drawdown**: the deepest fall in the book's own daily sd, from its high to the day it made a new one (days). **The years the trend fell** (2018, 2020, 2021, 2022): the book's swing score in each and in all together. The Researcher decides from it whether hrp replaces equal swing; nothing is sized here.
+
+**The demo book** (7 members):
+
+- Placebo: equal_swing +8.09 vs q95 +1.96, beats 100.0%, p 0.001, **pass**; hrp +7.44 vs q95 +1.77, beats 100.0%, p 0.001, **pass**.
+- Worst drawdown: equal_swing 22.4 sd, 2019-08-25 → 2020-02-20, **179 days** (longest under water 288); hrp 16.3 sd, 2023-05-19 → 2023-10-19, **153 days** (longest under water 332).
+- The years the trend fell: equal_swing 2018 +1.03, 2020 +2.81, 2021 +2.02, 2022 +1.23, all **+3.72**; hrp 2018 +0.64, 2020 +2.42, 2021 +2.13, 2022 +1.79, all **+3.49**.
+
+**The wide book** (25 members):
+
+- Placebo: equal_swing +7.02 vs q95 +1.68, beats 100.0%, p 0.001, **pass**; hrp +5.50 vs q95 +1.65, beats 100.0%, p 0.001, **pass**.
+- Worst drawdown: equal_swing 64.0 sd, 2018-01-24 → 2020-08-26, **945 days** (longest under water 944); hrp 36.9 sd, 2018-07-18 → 2020-08-12, **756 days** (longest under water 755).
+- The years the trend fell: equal_swing 2018 -1.28, 2020 +1.90, 2021 +1.67, 2022 +0.60, all **+1.61**; hrp 2018 +0.06, 2020 +1.02, 2021 +1.25, 2022 +0.96, all **+1.67**.
 
 ## 10Y
 
 | book | members | score | mean | gain | drawdown | under water | R |
 |---|---|---|---|---|---|---|---|
-| the demo book | 7 | +7.95 | +3.50 | +2.27 | 22.4 | 288 | +1157.6 |
-| the wide book | 25 | +6.95 | +1.76 | +3.94 | 64.0 | 944 | +1812.6 |
+| the demo book | 7 | +8.09 | +3.56 | +2.27 | 22.4 | 288 | +1126.6 |
+| the wide book | 25 | +7.02 | +1.78 | +3.94 | 64.0 | 944 | +1781.6 |
 
 **Clusters** (weekly R ≥ 0.30 or quarterly ≥ 0.40, average linkage; singletons are their own bet):
 
@@ -80,7 +96,7 @@ Each candidate against the demo book (7 members, score +7.95), each demo member 
 | C1 | gold_h4_donchian_2r@v1, h_ichimoku_tk_cloud@v1, xauusd_h4_breakout_ema@v4, xauusd_h4_donchian@v8 | +3.47 | +2.38 | +1.46 | 47.1 | 1334 | +297.7 |
 | C2 | ichimoku_gold_breakout@v1, supertrend_ema200_trend@v13, williams_r_trend_pullback@v1 | +2.91 | +1.71 | +1.70 | 69.4 | 1324 | +272.9 |
 | C3 | envelope_reversion_index@v1, volatility_regime_momentum@v1 | +0.70 | +0.53 | +1.32 | 81.2 | 2787 | +14.7 |
-| C4 | ger40_four_ema_long@v2, tokyo_fix_gotobi@v1 | +3.56 | +2.53 | +1.41 | 39.6 | 1652 | +150.8 |
+| C4 | ger40_four_ema_long@v2, tokyo_fix_gotobi@v5 | +3.87 | +2.75 | +1.41 | 38.6 | 1652 | +119.7 |
 | C5 | keltner_breakout@v13, xrp_d1_bb_breakout_wide@v1 | +4.11 | +2.92 | +1.41 | 21.8 | 751 | +376.6 |
 | C6 | stoch_daily_breakout_xauusd_h1@v1, xauusd_d1_regime_pullback@v1 | +0.86 | +0.61 | +1.40 | 88.3 | 3227 | +13.8 |
 | bb_rsi_mean_reversion_h4@v2 | 1 | +0.48 | +0.48 | +1.00 | 33.4 | 1779 | +16.6 |
@@ -98,20 +114,20 @@ Each candidate against the demo book (7 members, score +7.95), each demo member 
 
 | | ger40_h1_dual_ma_long_trend | index_orb | keltner_breakout | supertrend_ema200_trend | tokyo_fix_gotobi | xauusd_h4_breakout_ema | xauusd_h4_donchian |
 |---|---|---|---|---|---|---|---|
-| ger40_h1_dual_ma_long_trend@v6 | 1 | +0.02 (+0.01) | +0.28 (+0.39) | +0.09 (+0.12) | +0.08 (+0.33) | +0.01 (+0.16) | +0.00 (+0.19) |
-| index_orb@v5 | +0.02 (+0.01) | 1 | +0.04 (-0.12) | +0.01 (-0.04) | -0.02 (-0.05) | +0.04 (+0.12) | +0.03 (+0.14) |
+| ger40_h1_dual_ma_long_trend@v6 | 1 | +0.02 (+0.01) | +0.28 (+0.39) | +0.09 (+0.12) | +0.09 (+0.35) | +0.01 (+0.16) | +0.00 (+0.19) |
+| index_orb@v5 | +0.02 (+0.01) | 1 | +0.04 (-0.12) | +0.01 (-0.04) | -0.02 (-0.06) | +0.04 (+0.12) | +0.03 (+0.14) |
 | keltner_breakout@v13 | +0.28 (+0.39) | +0.04 (-0.12) | 1 | +0.14 (+0.41) | +0.04 (+0.40) | +0.24 (+0.40) | +0.25 (+0.31) |
-| supertrend_ema200_trend@v13 | +0.09 (+0.12) | +0.01 (-0.04) | +0.14 (+0.41) | 1 | -0.02 (+0.26) | +0.15 (+0.41) | +0.18 (+0.37) |
-| tokyo_fix_gotobi@v1 | +0.08 (+0.33) | -0.02 (-0.05) | +0.04 (+0.40) | -0.02 (+0.26) | 1 | +0.02 (+0.27) | +0.03 (+0.25) |
-| xauusd_h4_breakout_ema@v4 | +0.01 (+0.16) | +0.04 (+0.12) | +0.24 (+0.40) | +0.15 (+0.41) | +0.02 (+0.27) | 1 | +0.89 (+0.97) |
-| xauusd_h4_donchian@v8 | +0.00 (+0.19) | +0.03 (+0.14) | +0.25 (+0.31) | +0.18 (+0.37) | +0.03 (+0.25) | +0.89 (+0.97) | 1 |
+| supertrend_ema200_trend@v13 | +0.09 (+0.12) | +0.01 (-0.04) | +0.14 (+0.41) | 1 | -0.01 (+0.24) | +0.15 (+0.41) | +0.18 (+0.37) |
+| tokyo_fix_gotobi@v5 | +0.09 (+0.35) | -0.02 (-0.06) | +0.04 (+0.40) | -0.01 (+0.24) | 1 | +0.03 (+0.28) | +0.03 (+0.27) |
+| xauusd_h4_breakout_ema@v4 | +0.01 (+0.16) | +0.04 (+0.12) | +0.24 (+0.40) | +0.15 (+0.41) | +0.03 (+0.28) | 1 | +0.89 (+0.97) |
+| xauusd_h4_donchian@v8 | +0.00 (+0.19) | +0.03 (+0.14) | +0.25 (+0.31) | +0.18 (+0.37) | +0.03 (+0.27) | +0.89 (+0.97) | 1 |
 
 ## gold fall 2020-08..2022-09
 
 | book | members | score | mean | gain | drawdown | under water | R |
 |---|---|---|---|---|---|---|---|
-| the demo book | 7 | +1.50 | +0.48 | +3.09 | 18.3 | 250 | +153.4 |
-| the wide book | 25 | +0.97 | +0.15 | +6.64 | 24.4 | 260 | +267.8 |
+| the demo book | 7 | +1.48 | +0.47 | +3.13 | 18.3 | 250 | +147.1 |
+| the wide book | 25 | +0.96 | +0.14 | +6.74 | 24.4 | 260 | +261.5 |
 
 **Clusters** (weekly R in the window ≥ 0.30 over ≥ 26 weeks, average linkage; singletons are their own bet):
 
@@ -133,7 +149,7 @@ Each candidate against the demo book (7 members, score +7.95), each demo member 
 | nas100_macd_session@v3 | 1 | -0.34 | -0.34 | - | 36.6 | 714 | -3.2 |
 | stoch_daily_breakout_xauusd_h1@v1 | 1 | -0.61 | -0.61 | - | 25.7 | 485 | -4.9 |
 | supertrend_ema200_trend@v13 | 1 | +1.79 | +1.79 | +1.00 | 9.0 | 224 | +48.3 |
-| tokyo_fix_gotobi@v1 | 1 | +1.33 | +1.33 | +1.00 | 19.1 | 442 | +18.2 |
+| tokyo_fix_gotobi@v5 | 1 | +1.25 | +1.25 | +1.00 | 18.2 | 442 | +11.9 |
 | usdjpy_spx_selloff_rebound@v1 | 1 | +0.01 | +0.01 | +1.00 | 32.1 | 644 | +0.2 |
 | volatility_regime_momentum@v1 | 1 | +0.62 | +0.62 | +1.00 | 16.5 | 362 | +3.6 |
 | williams_r_trend_pullback@v1 | 1 | -0.68 | -0.68 | - | 38.3 | 498 | -11.7 |
@@ -146,8 +162,8 @@ Each candidate against the demo book (7 members, score +7.95), each demo member 
 
 | book | members | score | mean | gain | drawdown | under water | R |
 |---|---|---|---|---|---|---|---|
-| the demo book | 7 | +1.28 | +0.38 | +3.35 | 13.5 | 223 | +29.5 |
-| the wide book | 25 | +0.62 | -0.01 | - | 17.5 | 215 | +62.1 |
+| the demo book | 7 | +1.23 | +0.36 | +3.43 | 11.9 | 145 | +21.6 |
+| the wide book | 25 | +0.60 | -0.02 | - | 18.4 | 215 | +54.2 |
 
 **Clusters** (weekly R in the window ≥ 0.30 over ≥ 26 weeks, average linkage; singletons are their own bet):
 
@@ -167,7 +183,7 @@ Each candidate against the demo book (7 members, score +7.95), each demo member 
 | ichimoku_gold_breakout@v1 | 1 | -0.85 | -0.85 | - | 25.2 | 345 | -9.8 |
 | keltner_d1_trend@v4 | 1 | +0.47 | +0.47 | +1.00 | 9.9 | 120 | +5.6 |
 | stoch_daily_breakout_xauusd_h1@v1 | 1 | -0.25 | -0.25 | - | 14.4 | 176 | -1.4 |
-| tokyo_fix_gotobi@v1 | 1 | +1.83 | +1.83 | +1.00 | 7.7 | 66 | +21.9 |
+| tokyo_fix_gotobi@v5 | 1 | +1.67 | +1.67 | +1.00 | 9.6 | 97 | +14.1 |
 | vwap_trend_pullback@v1 | 1 | +0.76 | +0.76 | +1.00 | 13.6 | 178 | +18.1 |
 | williams_r_trend_pullback@v1 | 1 | -1.17 | -1.17 | - | 29.6 | 361 | -10.6 |
 
