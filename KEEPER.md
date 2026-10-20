@@ -51,6 +51,11 @@ Haiku slots about the Lab first (they report a problem, they don't check health)
   trader_autodeploy) on time with exit 0; the Trader reporting with the Lab's bundle; `results/ERRORS.md` fresh, no
   error group repeating now.
 - **The harvester** (`results/HARVESTER.md`): an agent running or idle by design, no topic failing again and again.
+  **And say hello to it** (owner, 2026-10-20): `tradelab ops ask harvester_ping --wait` every run. `OK ... pong` = the
+  free model and its login work. `LIMITED` = the free limit: waiting is right, note it. `NO ANSWER` / `FAILED` (a 401,
+  an expired key) = fix path below: one `restart service=harvester`, ping again; still failing → PLAN.md → For the
+  Executor, and the OpenCode login is the owner's to renew (`opencode auth login`, then `python
+  scripts/opencode_auth_to_env.py`: a **PC only** task). Put the ping line in the run note.
 - **Checks you asked for** (`results/ops/<id>.md`): read the answers.
 - **The 3-day rule: strategies and formations move:** not yours (owner, 2026-10-18): the Executor works the due ones
   each run (EXECUTOR.md → nothing hangs); a fail needs nothing from you.
