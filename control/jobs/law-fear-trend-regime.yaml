@@ -1,0 +1,13 @@
+# Researcher (Sonnet 5.5), 2026-10-20, K-mass-009. Do our proven trend entries earn more when the crowd is afraid?
+# The mood is a regime: fear = high volatility = big moves, which trend rules feed on; greed = quiet drift.
+# CNN's index starts in 2021, so only 3Y and 5Y can answer (earlier bars have no reading: `+` keeps only known days).
+# Read: `+fear` R a trade above base AND `-fear`... on 3Y and 5Y with >= 100 trades each = supported; equal = contradicted.
+job: filter
+question: "Do supertrend v13, keltner v13 and the NAS100 open earn more on entries taken while CNN's Fear & Greed Index is under 40 than when it is 50 or higher?"
+strategies: [supertrend_ema200_trend@v13, keltner_breakout@v13, index_orb@v5]
+periods: [3Y, 5Y]
+indicators:
+  mood: {fn: sentiment, field: fear_greed, lag: 1, max_age: 5}
+filters:
+  fear40: {long: "mood < 40", short: "mood < 40"}
+  calm50: {long: "mood >= 50", short: "mood >= 50"}

@@ -128,48 +128,6 @@ comes in only with its test (knowledge/README.md).
 
 ## Mass psychology (the Researcher, 2026-10-13)
 
-### K-mass-001 · A one-day panic is forced selling and rebounds within a week
-**Rule:** When a market closes a day more than 2.5 daily ATR below the previous close, price recovers at least 0.5 ATR within the next 5 days more often than on random days.
-**Applies to:** indices, gold, silver, oil and the major FX pairs, the daily close.
-**Source:** De Bondt & Thaler (1985), Does the Stock Market Overreact?, Journal of Finance 40(3); Brunnermeier & Pedersen (2009), Market Liquidity and Funding Liquidity, Review of Financial Studies 22(6). Our trend_crash_rebound_wide (a fall with a volatility spike) was inconclusive: this is the simpler one-day form.
-**Evidence:** paper.
-**Owner:** Researcher
-**Tested by:** formation herd_climax_reversal
-**Result (formation herd_climax_reversal, 2026-10-13):** needs_more_data (archived): 39 events < 100 → results/formations/herd_climax_reversal.md
-**Use:** if confirmed, a reversal entry after a capitulation day; if flat, a trend filter must not be switched off on panic days.
-
-### K-mass-004 · Extreme greed does not mark a selling chance, or only a weak one
-**Rule:** After the crypto Fear & Greed Index closes above 75, BTCUSD and ETHUSD fall over the next 4 weeks no more often than after random days; likewise US500 and NAS100 after CNN's index closes above 75. The mirror of K-mass-003: if fear pays and greed does not, a mood strategy is long-only.
-**Applies to:** BTCUSD, ETHUSD (crypto index since 2018); US500, NAS100 (CNN's index since 2021).
-**Source:** Baker & Wurgler (2006), Investor Sentiment and the Cross-Section of Stock Returns, Journal of Finance 61(4); Brown & Cliff (2004), Journal of Empirical Finance 11(1).
-**Evidence:** paper.
-**Owner:** Researcher
-**Tested by:** formation crypto_extreme_greed_pullback (BTCUSD, ETHUSD), formation fear_index_extreme_greed_pullback (US500, NAS100); both read the `sentiment` indicator
-**Result (formation fear_index_extreme_greed_pullback, 2026-10-14):** needs_more_data (archived): 20 events < 100 → results/formations/fear_index_extreme_greed_pullback.md
-**Result (formation crypto_extreme_greed_pullback, 2026-10-14):** needs_more_data (archived): 42 events < 100 → results/formations/crypto_extreme_greed_pullback.md
-**Use:** if greed does predict falls, a short or a risk-reduction filter at extreme greed; if not, mood is used only on the fear side.
-
-### K-mass-003 · After the crowd's fear index falls below 25, stocks rise over the next month more often than on random days
-**Rule:** The days after CNN's Fear & Greed Index closes below 25 (extreme fear), US500 rises over the next 20 trading days more often than after random days; the mirror above 75 (extreme greed) is weaker or absent.
-**Applies to:** US500 and NAS100, daily, the index since 2021 (results/data/sentiment.csv); the crypto index since 2018 for BTCUSD.
-**Source:** Brown & Cliff (2004), Investor Sentiment and the Near-Term Stock Market, Journal of Empirical Finance 11(1); Baker & Wurgler (2006), Investor Sentiment and the Cross-Section of Stock Returns, Journal of Finance 61(4).
-**Evidence:** paper.
-**Owner:** Researcher
-**Tested by:** formation fear_index_extreme_fear_rebound (US500, NAS100), formation crypto_fear_extreme_fear_rebound (BTCUSD, ETHUSD); both read the `sentiment` indicator (point in time)
-**Result (formation fear_index_extreme_fear_rebound, 2026-10-13):** needs_more_data (archived): 38 events < 100 → results/formations/fear_index_extreme_fear_rebound.md
-**Result (formation crypto_fear_extreme_fear_rebound, 2026-10-13):** needs_more_data (archived): 82 events < 100 → results/formations/crypto_fear_extreme_fear_rebound.md
-**Use:** a sizing or entry filter on long-only strategies in extreme fear; today's reading is 46 (neutral), so no signal now.
-
-### K-mass-005 · Only extreme fear pays, not mild fear
-**Rule:** After CNN's Fear & Greed Index closes from 25 up to 40 (fear, not extreme), US500 and NAS100 rise over the next 20 trading days no more often than after random days. The control for K-mass-003: if mild fear pays as much as extreme fear, the buying edge is stocks' drift, not the crowd's fear.
-**Applies to:** US500 and NAS100, daily, the index since 2021 (results/data/sentiment.csv).
-**Source:** Brown & Cliff (2004), Investor Sentiment and the Near-Term Stock Market, Journal of Empirical Finance 11(1); Baker & Wurgler (2006), Journal of Finance 61(4).
-**Evidence:** paper.
-**Owner:** Researcher
-**Tested by:** formation fear_index_mild_fear_control (reads the `sentiment` indicator, point in time)
-**Result (formation fear_index_mild_fear_control, 2026-10-15):** needs_more_data (archived): 66 events < 100 → results/formations/fear_index_mild_fear_control.md
-**Use:** if it pays as much as extreme fear, a fear filter adds nothing over buy-and-hold on stocks; if not, the extreme threshold is the signal.
-
 ### K-mass-007 · Extreme fear is a streak, not a spike
 **Rule:** After CNN's Fear & Greed Index closes below 25, it closes below 40 on each of the next 5 trading days in more than half of the cases (not a one-day dip that reverts at once).
 **Applies to:** the index itself, since 2021 (results/data/sentiment.csv); a statistic on the mood series, no price test.
@@ -181,12 +139,13 @@ comes in only with its test (knowledge/README.md).
 **Result (tradelab mood, 2026-10-19):** supported on 18 episodes (< 100, describes only): 16 of 17 finished episodes stayed under 40 for 5+ closes (94%), plain fear 40%, random days 26%, p < 0.001; crypto 27 of 37 (73%) against 36% and 34%.
 **Use:** decides whether a mood strategy buys the first extreme-fear close or waits for the index to recover.
 
-### K-mass-008 · Buy the confirmed recovery from extreme fear, not the first extreme close
-**Rule:** When CNN's Fear & Greed Index has risen 10 or more points over five trading days from a reading under 25, a long on US stocks reaches +2 daily ATR before -1 ATR within the next 20 trading days more often than after random days. The consequence of K-mass-007 (the first extreme close is early).
-**Applies to:** US500 and NAS100, plus DAX, Nikkei, FTSE, gold, bitcoin, ether and the major FX pairs as controls; the index since 2021.
-**Source:** K-mass-007 (our own mood history); Baker & Wurgler (2006), Journal of Finance 61(4).
+### K-mass-009 · Our trend entries earn more when the crowd is afraid
+**Rule:** Entries of supertrend_ema200_trend v13, keltner_breakout v13 and index_orb v5 taken while CNN's Fear & Greed Index is under 40 earn more R a trade than entries taken while it is 50 or above (3Y and 5Y, ≥ 100 trades each).
+**Applies to:** the demo's trend and open-breakout strategies on their symbols; the index since 2021, so 3Y and 5Y only.
+**Source:** fear is high volatility, and high volatility is where trend rules earn (Moskowitz, Ooi & Pedersen 2012; Brown & Cliff 2004); the Book's need for edges that move with the mood, not with gold.
 **Evidence:** none yet.
 **Owner:** Researcher
-**Tested by:** formation law_fear_recovery_confirmed (reads the `sentiment` indicator, point in time)
-**Result (formation law_fear_recovery_confirmed, 2026-10-19):** needs_more_data (archived): inconclusive: excess -0.22 R, q 0.686; as a trade -0.07R after costs on 174 → results/formations/law_fear_recovery_confirmed.md
-**Use:** the entry for a long-only mood strategy; if inconclusive, K-mass-003 and this rule both go to failed.md at the next read.
+**Tested by:** job law-fear-trend-regime
+**Use:** if fear entries earn clearly more, a sizing step-up in fear for the trend families (the Inventor's plan); if equal, mood is not a trend filter and the mood laws stay descriptive.
+
+
