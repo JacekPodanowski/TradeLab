@@ -153,3 +153,9 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-19 · **apex_180d_breakout_wide** · strength gate on 12 markets: 10Y interval still spans 0 (apex_wide +strong05 +0.37 ±0.40 on 279, pct10 +0.42 ±0.40 on 286; concretum_wide pct10 +0.78 ±0.75 on 212, 3Y 97 trades); 2026-10-19
 - 2026-10-19 · **concretum_donchian_trend** · strength gate on 12 markets: 10Y interval still spans 0 (apex_wide +strong05 +0.37 ±0.40 on 279, pct10 +0.42 ±0.40 on 286; concretum_wide pct10 +0.78 ±0.75 on 212, 3Y 97 trades); 2026-10-19
 - 2026-10-19 · **concretum_donchian_trend_wide** · strength gate on 12 markets: 10Y interval still spans 0 (apex_wide +strong05 +0.37 ±0.40 on 279, pct10 +0.42 ±0.40 on 286; concretum_wide pct10 +0.78 ±0.75 on 212, 3Y 97 trades); 2026-10-19
+- 2026-10-20 · **gaussian_macd_rsi** · 3Y +0.052R/tr on 123 works now, but 10Y -3.9R (-0.01R/tr) on 455: a new regime, or luck?; 7 days with the Inventor, no new version
+- 2026-10-20 · **ichimoku_chikou_kijun_di** · 3Y +0.043R/tr on 157 works now, but 10Y -32.6R (-0.06R/tr) on 546: a new regime, or luck?; 7 days with the Inventor, no new version
+- 2026-10-20 · **ichimoku_dax_kumo** · 3Y +0.040R/tr on 124 works now, but 10Y -17.5R (-0.04R/tr) on 470: a new regime, or luck?; 7 days with the Inventor, no new version
+- 2026-10-20 · **ichimoku_tk_cloud** · 3Y +0.159R/tr on 1451 works now, but 10Y -97.3R (-0.02R/tr) on 4506: a new regime, or luck?; 7 days with the Inventor, no new version
+- 2026-10-20 · **turtle_fixed_bracket** · 3Y +0.043R/tr on 280 works now, but 10Y -66.0R (-0.07R/tr) on 891: a new regime, or luck?; 7 days with the Inventor, no new version
+- 2026-10-20 · **xauusd_vwap_ema_regime** · 3Y +0.065R/tr on 1219 works now, but 10Y -395.0R (-0.09R/tr) on 4237: a new regime, or luck?; 7 days with the Inventor, no new version
