@@ -15,3 +15,4 @@
 ### Log
 - 2026-10-18 vps_ops (3rd run): live data via the bridge; nothing urgent; VO-3 closed, VO-4..7 added.
 - 2026-10-19 vps_ops (4th run): 02:53 UTC data; trader healthy; VO-1/VO-2 still open; built the dormant day/night schedule core.
+- 2026-10-20 vps_ops (5th run): 03:03 UTC data; trader healthy (202/512 MB); research runs 5632 (VO-8 open); built the dormant schedule runner (mode off).
