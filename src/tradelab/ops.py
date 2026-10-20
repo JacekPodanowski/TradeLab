@@ -19,6 +19,8 @@ list built from validated values, run without a shell.
     kind: git_status                                          the VPS checkout: branch, ahead / behind, last pull, locks
     kind: env_keys                                            the names in the VPS's .env (never a value)
     kind: bundle                                              the Trader's loaded settings hash vs the Lab's
+    kind: broker_symbols                                      the symbol names the broker offers, asked of the Trader
+                                                              (its /symbols; never a token or account)
     kind: auth_status                                         does each outside login of the VPS work (never a value)
     kind: rebuild         service: research                  `docker compose up -d --build` of a Lab service whose image
                                                               is out of date; once an hour each; never the Trader or db
@@ -28,7 +30,7 @@ list built from validated values, run without a shell.
     note: free text for whoever reads the answer (optional)
 
 Two runners share this module, each with its own state file so they never write the same one:
-- `container` kinds (pytest, research_status, trader_status, du, research_sleep, research_wake, bundle) run in the
+- `container` kinds (pytest, research_status, trader_status, du, research_sleep, research_wake, bundle, broker_symbols) run in the
   research service (research/worker.py), in a thread; `pytest` waits while research is asleep.
 - `host` kinds (logs, compose_ps, stats, restart, git_status, env_keys, auth_status, rebuild, deployed) need Docker, git or
   the host's .env, so `scripts/lab_ops.py` runs them from the VPS's cron (every minute).
@@ -62,9 +64,9 @@ MAX_BYTES = 40_000
 MAX_LOG_LINES = 500
 TIMEOUT_S = {"pytest": 1800, "research_status": 120, "trader_status": 120, "logs": 120, "du": 600, "compose_ps": 120,
              "stats": 120, "restart": 300, "research_sleep": 120, "research_wake": 120, "git_status": 120,
-             "env_keys": 30, "bundle": 300, "auth_status": 180, "rebuild": 1800, "deployed": 120}
+             "env_keys": 30, "bundle": 300, "broker_symbols": 120, "auth_status": 180, "rebuild": 1800, "deployed": 120}
 WHERE = {"pytest": "container", "research_status": "container", "trader_status": "container", "du": "container",
-         "research_sleep": "container", "research_wake": "container", "bundle": "container",
+         "research_sleep": "container", "research_wake": "container", "bundle": "container", "broker_symbols": "container",
          "logs": "host", "compose_ps": "host", "stats": "host", "restart": "host", "git_status": "host",
          "env_keys": "host", "auth_status": "host", "rebuild": "host", "deployed": "host"}
 # the keys each kind takes: required, optional (`note` is always optional)
@@ -191,7 +193,7 @@ def validate(spec: dict[str, str], root: Path) -> tuple[str, list[str]]:
         if not COMMIT_RE.match(spec["commit"].lower()):
             raise OpsError("commit must be a commit hash (4-40 hex characters)")
         return kind, []
-    if kind in ("research_wake", "git_status", "env_keys", "bundle", "auth_status"):
+    if kind in ("research_wake", "git_status", "env_keys", "bundle", "auth_status", "broker_symbols"):
         return kind, []
     return kind, ["docker", "compose", "ps", "-a"]
 
@@ -340,6 +342,20 @@ def bundle_check(root: Path, data: Path) -> tuple[bool, str]:
                      f"{str(pending)[:12] if pending else 'none'}, status at {tr.get('last_ok')} → "
                      + ("the same" if same else "DIFFERENT: lab-sync pushes it within minutes, or `tradelab trader push`"))
     return ok, "\n".join(lines)
+
+
+def broker_symbols(root: Path, data: Path, env=None) -> tuple[bool, str]:
+    """The symbol names the broker offers, from the Trader's own /symbols (it holds the one broker login)."""
+    from .sync.client import TraderError, TraderUnreachable
+    from .sync.lab import Lab, SyncError
+    lab = Lab(root, data, os.environ if env is None else env)
+    try:
+        client = lab.client("primary")
+        names = client.symbols()
+    except (SyncError, TraderError, TraderUnreachable) as e:
+        return False, f"could not ask the Trader: {e}"
+    names = sorted(str(n) for n in names or [])
+    return bool(names), "\n".join([f"{len(names)} symbols offered by the broker", *names])
 
 
 def _dt(text) -> datetime | None:
@@ -768,6 +784,8 @@ def execute(root: Path, oid: str, text: str, waited_s: float = 0) -> dict:
             return done(*research_pause(root, oid, spec, on=kind == "research_wake"))
         if kind == "bundle":
             return done(*bundle_check(root, data))
+        if kind == "broker_symbols":
+            return done(*broker_symbols(root, data))
         code, out = run(cmd)
         return done(code == 0, out, f"exit {code}")
     except OpsError as e:

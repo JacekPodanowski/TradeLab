@@ -181,3 +181,29 @@ def test_the_research_worker_answers_container_ops_on_the_vps(repo, fake, monkey
     ResearchWorker._ops(stub, True)
     stub.ops_thread.join(5)
     assert (repo / "results" / "ops" / "w1.md").exists()
+
+
+def test_broker_symbols_lists_the_names_the_trader_offers(repo, monkeypatch):
+    from tradelab.sync import client
+    monkeypatch.setattr(client.TraderClient, "symbols", lambda self: ["XAUUSD", "EURUSD"])
+    env = {"TRADER_URL": "http://t:1", "TRADER_TOKEN": "s3cret-token"}
+    ok, out = ops.broker_symbols(repo, repo / "data", env)
+    assert ok and out.splitlines() == ["2 symbols offered by the broker", "EURUSD", "XAUUSD"]
+    assert "s3cret-token" not in out
+
+
+def test_broker_symbols_reports_a_refused_login_and_a_missing_token(repo, monkeypatch):
+    from tradelab.sync import client
+    def refuse(self):
+        raise client.TraderError(401, "bad token")
+    monkeypatch.setattr(client.TraderClient, "symbols", refuse)
+    ok, out = ops.broker_symbols(repo, repo / "data", {"TRADER_URL": "http://t:1", "TRADER_TOKEN": "x"})
+    assert not ok and "bad token" in out
+    ok, out = ops.broker_symbols(repo, repo / "data", {"TRADER_URL": "http://t:1"})
+    assert not ok and "TRADER_TOKEN" in out
+
+
+def test_broker_symbols_is_a_container_kind_without_arguments(repo):
+    put(repo, "s1", "kind: broker_symbols\n")
+    assert ops.kind_of("kind: broker_symbols\n") == "broker_symbols"
+    assert ops.WHERE["broker_symbols"] == "container"

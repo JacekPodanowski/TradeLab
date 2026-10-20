@@ -10,10 +10,10 @@ families:
   xagusd_h1_ema_cross: {enabled: false}   # harvested slow-fx-carry-trend-gold-swing-rules#2 2026-10-09; v2 = relative ATR floor + expansion gate (v1 had 16 trades)
   xauusd_h4_breakout_ema: {enabled: true, pin: [v4], prune: [v1, v2, v3]}   # on the demo (Executor, 2026-10-19: v4 (1.5R) swing score 3Y/5Y/10Y 3.97/4.00/3.37 vs v3 3.14/2.94/2.51; 10Y +0.28R/tr ±0.14 on 212; placebo p 0.001, timing p 0.001, 3x stress 10Y +0.273 ±0.136; drift candidate, timing passed; gold long: the risk book sizes it with supertrend and keltner) # harvested tv-xauusd-h4-trend-scripts#1 2026-10-09
   golden_master: {enabled: false, prune: [v2, v3]}   # v2 (H4 EMA 200) 3Y +36.4R vs v1 +43.0R (5Y, 10Y higher: not better by the rule), v3 (07-20 UTC) below on all (owner, 2026-10-11); harvested tv-xagusd-xauusd-h1-strategy-scripts#1 2026-10-10
-  crypto_donchian_trend: {enabled: false}   # iterating: strength-gate job 2026-10-20; harvested bitcoin-ethereum-h1-h4-published-rules#2 2026-10-10
+  crypto_donchian_trend: {enabled: false}   # harvested bitcoin-ethereum-h1-h4-published-rules#2 2026-10-10
   nas100_macd_session: {enabled: false}   # harvested tv-nas100-us500-h1-h4-strategy-scripts#1 2026-10-11
   bb_rsi_mean_reversion_h4: {enabled: false}   # harvested tv-eurusd-gbpusd-h4-d1-strategy-scripts#1 2026-10-11
-  xrp_d1_bb_breakout: {enabled: false}   # iterating: strength-gate job 2026-10-20; harvested crypto-eth-sol-xrp-h4-d1-published-rules#1 2026-10-11
+  xrp_d1_bb_breakout: {enabled: false}   # harvested crypto-eth-sol-xrp-h4-d1-published-rules#1 2026-10-11
   xrp_d1_adx_directional: {enabled: false}   # harvested crypto-eth-sol-xrp-h4-d1-published-rules#2 2026-10-11
   ger40_h1_dual_ma_long_trend: {enabled: true, pin: [v6], prune: [v1, v2, v3, v4, v5]}   # harvested ger40-xagusd-h1-h4-published-rules#2 2026-10-11; on the demo (Manager, 2026-10-14: proven; v6 has the best swing score on 3Y/5Y/10Y 3.57/3.03/3.01 vs v1 3.28/2.59/2.76; 10Y +0.13R/tr [+0.06,+0.19] on 950; placebo and 3x stress (5Y +74.5R, 10Y +85.9R) passed; one version alone, Trader flat) # Manager 2026-10-16: v7 not pinned: 10Y score 2.84 below v6 3.01, 3Y same trades
   chandelier_exit_trend: {enabled: false}   # harvested trend-exit-and-stop-research-for-breakouts#1 2026-10-11
@@ -64,7 +64,7 @@ families:
   index_tiny_gap_fade: {enabled: false}   # harvested explore-20261016-0321#1 2026-10-16
   crypto_weekend_monday_continuation_f: {enabled: false}   # from formation crypto_weekend_monday_continuation 2026-10-16
   h_ichimoku_tk_cloud: {enabled: false}   # harvested explore-20261017-0203#1 2026-10-17
-  xrp_d1_bb_breakout_wide: {enabled: false}   # iterating: strength-gate job 2026-10-20; wider markets for xrp_d1_bb_breakout@v1 (60 trades on 10Y; owner session, 2026-10-18)
+  xrp_d1_bb_breakout_wide: {enabled: false}   # wider markets for xrp_d1_bb_breakout@v1 (60 trades on 10Y; owner session, 2026-10-18)
   xrp_d1_adx_directional_wide: {enabled: false}   # wider markets for xrp_d1_adx_directional@v1 (59 trades on 10Y; owner session, 2026-10-18)
   m15_exhaustion_reversal_wide: {enabled: false}   # wider markets for m15_exhaustion_reversal@v1 (17 trades on 10Y; owner session, 2026-10-18)
   ftse_rebalance_auction_short_wide: {enabled: false}   # wider markets for ftse_rebalance_auction_short@v1 (40 trades on 10Y, 4 events a year; owner session, 2026-10-18)

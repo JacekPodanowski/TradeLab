@@ -56,6 +56,9 @@ class TraderClient:
     def status(self) -> dict:
         return self._json("GET", "/status")
 
+    def symbols(self) -> list[str]:
+        return self._json("GET", "/symbols", timeout=60)
+
     def export(self, after: int) -> tuple[list[dict], dict]:
         raw, h = self._call("GET", f"/export?after={after}", timeout=120)
         rows = [json.loads(line) for line in raw.decode().splitlines() if line.strip()]

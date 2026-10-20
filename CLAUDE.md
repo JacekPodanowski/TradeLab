@@ -126,6 +126,7 @@ Every change: tests with the code (Rules of work 10), the one doc it belongs to,
 | `git_status` | the VPS checkout: branch, ahead / behind, last fetch, changed files, **lock files and their age** | a lock > 5 min = why results stop publishing |
 | `bundle` | the Trader's loaded settings hash against the Lab's | differs: lab-sync pushes within minutes |
 | `auth_status` | each outside login (broker, OpenCode, git push key, Tailscale): works / NOT working / unknown, expiry | **never a value** |
+| `broker_symbols` | the symbol names the broker offers, asked of the Trader | names only, **never a token** |
 | `env_keys` | the key names in `.env` / `.env.vps`, set or empty | **never a value** |
 | `pytest path=tests/...` | a test file / folder / `file::test` in the research container | 30 min max; waits while asleep |
 | `deployed commit=<sha>` | after you push a fix: does every Lab service and the Trader run it or newer; else who is behind and why | waits up to 15 min |

@@ -39,6 +39,7 @@ archived or with the Inventor. Gold and NAS100 trends carry nearly every result 
 Every improvement that worked is in knowledge/worked.md → Improvements that worked.
 
 ## Last runs
+- Executor (Sonnet 5.5) · 2026-10-20 07:10 UTC · Lab not checked (Keeper's) · day plan: bet 2 dead (no strength gate keeps ≥ 100 trades on 3Y / 5Y), bets 3 and 4 rejected by the formation tests (3 of 12 sent, nothing new to build) · waits on the Inventor's next plan
 - Researcher (Sonnet 5.5) · 2026-10-20 06:00 UTC · Tuesday: extreme fear (23) holds, crypto greed (55); K-mass-001/003/004/005/008 to failed.md (too few independent episodes), new K-mass-009 (job law-fear-trend-regime); Book part 5 handed to the Developer
 - Developer (Opus 5.5) · 2026-10-20 02:30 UTC · The Book, part 4 (direction 11, allocation): done · research/risk.py `hrp` (tree-split HRP + the cluster cap) beside equal R / equal swing / cluster / erc, applicable by the unchanged verdict; risk.csv weights, RISK.md weights table; research/sizing.py applies hrp when it wins (`scheme:`); tests/unit/test_risk.py, test_sizing.py (+8) and every test the change reaches; replay on daily_r.csv: demo stays equal_swing, wide → hrp · left: the Lab's first v3 report (Haiku check T-190), then part 5 (the book's exam)
 - Executor (Sonnet 5.5) · 2026-10-20 01:10 UTC · Lab not checked (Keeper's) · day plan: tokyo v5 pinned on the demo, K-trends-015 written, crypto strength job + 2 formations sent (3 of 12); `tradelab plan status` (T-181) · waits on the job and the two formation verdicts
@@ -72,16 +73,19 @@ Why: xrp_d1_bb_breakout_wide (5 coins, D1 Bollinger 11 / 2.2 break, out at the m
 - when it answers, per strategy: a gate with ≥ 100 trades on 3Y, 5Y and 10Y and a score above the base on 5Y and 10Y → <family>/v2 (xrp: xrp_d1_bb_breakout_wide/v2; crypto_donchian_trend/v5) = parent + that gate as an entry filter, indicators named `mom_d`, `mom_atr` (the form of keltner_breakout v13's `mom12_up`). No gate wins → xrp_d1_bb_breakout_wide/v2 = v1 + `sl_atr: 4.0 → 3.0` is NOT the fallback: stop, remove `# iterating` from the xrp lines (the Lab's archive rule decides) and write one Done line.
 - when a v2 answers: score above v1 on 3Y and 5Y with ≥ 100 trades each → the Lab's placebo / stress decide; a pass → For the Inventor (a demo candidate for the Book). Below → dead, failed.md: "the strength gate doesn't sharpen the coins' daily break".
 · 03:10 Executor: built control/jobs/crypto-breaks-year-strength.yaml, `# iterating` on the three lines (1 sent).
+· 09:10 Executor: read the job: no gate has ≥ 100 trades on 3Y and 5Y (xrp +strong05 61 / 67, crypto +strong05 37 / 42) → bet dead by its rule; `# iterating` removed, failed.md line.
 ### Bet 3 · Invention: Nikkei after the Tokyo fix (directions 3, 11; builds on K-fx-001)
 Why: our one proven flow edge: USD demand runs into the 09:55 JST fix and USDJPY gives it back after. Nikkei futures are held FX-hedged by foreigners and arbitraged against the yen: the post-fix yen bounce should push JP225 down in the next half hour, every weekday (tokyo pays on every day but the 10th). Not a repeat: no JP225 fix test in failed.md. A flow edge on an index the book doesn't hold.
 - build now: formations/nikkei_tokyo_fix_dip.yaml (kind: timing, format of formations/README.md): symbols [JP225], timeframes [M5], context [D1]; session Asia/Tokyo, windows [['09:55', '09:55']]; indicators `atr: {fn: atr, length: 14, tf: D1}`; detect short `time_is("09:55")` (long: none); claim `{horizon: 25m, direction: with, move_atr: 0.15}`; status untested; source type lead, ref "our K-fx-001 (tokyo_fix_gotobi)". Draft check before the commit.
 - when it answers: confirmed → the Lab makes the strategy; log it. Inconclusive → the Lab widens it; nothing more. Rejected, or its inverse confirmed → failed.md one line: "the Tokyo fix doesn't reach the Nikkei" (an inverse that pays: For the Inventor).
 · 03:10 Executor: built formations/nikkei_tokyo_fix_dip.yaml (draft check OK; 1 sent).
+· 09:10 Executor: rejected (excess -0.00 R on 2,572; as a trade -0.04R) → dead, failed.md line (written by the Lab's archive).
 ### Bet 4 · Invention: the leveraged-ETF rebalance on big days only (directions 3, 9 + K-trends-011)
 Why: leveraged ETFs must buy (sell) into the close an amount ∝ the day's return × leverage; on an ordinary day it is noise and failed (nas100_close_momentum, K-algo-003: 10Y -0.03R on 1,488, every day). The one new thing: only days already moved > 1 daily ATR by 15:30 New York, where the rebalance dwarfs the rest of the flow (the strength law, one day long).
 - build now: formations/letf_big_day_close.yaml (kind: flow): symbols [NAS100, US500], timeframes [M5], context [D1]; session America/New_York, windows [['15:30', '15:30']]; indicators `atr: {fn: atr, length: 14, tf: D1}`, `o930: {fn: price_at, time: "09:30", field: open, timezone: America/New_York}`; detect long `time_is("15:30") and close - o930 > 1.0 * atr`, short `time_is("15:30") and o930 - close > 1.0 * atr`; claim `{horizon: 25m, direction: with, move_atr: 0.15}`; status untested; source type paper, ref "Cheng & Madhavan (2009), The dynamics of leveraged and inverse ETFs". Draft check before the commit.
 - when it answers: confirmed → the Lab makes the strategy; log it (NAS100's measured slippage is ~10x the model: results/COSTS.md must be named in the log). Inconclusive → the Lab widens it. Rejected → failed.md: "K-algo-003 fails on big days too: the close's flow is priced".
 · 03:10 Executor: built formations/letf_big_day_close.yaml (draft check OK; 1 sent).
+· 09:10 Executor: rejected (excess +0.00 R on 323; as a trade -0.02R) → dead, K-algo-003 also fails on big days (failed.md line there).
 ### Also today (no budget)
 - Done by its rule: strong_year_pdl_reclaim rejected (excess -0.01 R on 3,979; the Lab archived it): failed.md line if missing.
 
@@ -162,7 +166,7 @@ marked `works:`. A family still being worked on has `# iterating: <why>` on its 
 
 ## Waiting for the Lab
 
-- (Executor 2026-10-20 01:10) sent: crypto-breaks-year-strength (job), formations nikkei_tokyo_fix_dip, letf_big_day_close.
+- (Executor 2026-10-20 09:10) nothing sent this run; the day plan's three tests all answered.
 - (Executor 2026-10-19 07:40) sent (v8 answered 17:10, on the demo): wide-breakouts-year-strength-apex and -concretum (the first was refused at 360 runs).
 - (Executor 2026-10-19 01:40) sent: xauusd_h4_breakout_ema v4 backfill, donchian-v7-target, placebo/stress-keltner-v13, wide-breakouts-year-strength, strong_year_pdl_reclaim, supertrend-v13-stop.
 
@@ -220,6 +224,7 @@ rule gets its test in the same run (CLAUDE.md, Rules of work 11).
 
 ## Done
 
+- 2026-10-20 07:10 · Dead: the strength gate on the coins' daily breaks (no gate keeps ≥ 100 trades on 3Y / 5Y), nikkei_tokyo_fix_dip and letf_big_day_close (both rejected).
 - 2026-10-20 02:30 · Built: the Book's allocation (direction 11 part 4): hierarchical risk parity with each one-bet cluster capped, in the risk book and control/sizing.yaml; the demo stays at equal swing until hrp wins out of sample.
 - 2026-10-19 23:10 · **Proven: xauusd_h4_donchian v8 (7 of 10).** Dead: strong_year_pdl_reclaim (rejected, excess -0.01 R on 3,979), supertrend v13's stop sweep (3 ATR stays), apex / concretum and their _wide (the strength gate didn't clear 10Y). Kept: gold breakout v4 (1.5R), keltner v13, index_orb v5, supertrend v13 on the demo.
 - 2026-10-19 14:40 · Built: the Book's marginal test (direction 11 part 3, `decide.book_marginal`): results/BOOK.md ranks who raises the demo book at equal swing; the Researcher reads it.
