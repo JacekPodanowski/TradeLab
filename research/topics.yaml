@@ -20,14 +20,20 @@ topics:
   # Keeper 2026-10-13: direction 4 (Fibonacci retracements against random levels)
   # Keeper 2026-10-13: direction 2 (slow, low-turnover designs: the one database scan of this batch)
   # Manager 2026-10-14 01:00: new gaps (strategy databases, our symbols)
-  - id: tv-nas100-us500-h1-h4-published-rules-b
-    topic: "TradingView public scripts and strategy descriptions for NAS100 and US500 on H1/H4 with exact entry and exit rules and a stated backtest with costs and 100+ trades. Skip martingale, grid, hedging and closed-source scripts."
+  # Executor 2026-10-20: the Book's lesson (gold and NAS100 are full): edges that do not move with them, direction 11
+  - id: book-diversifiers-fx-rates-commodity-trend-after-costs
+    topic: "Published trend, carry-free momentum or seasonality rules on FX majors, silver, oil, natural gas or equity indices other than NAS100 (GER40, UK100, JP225) on H1 to D1 with out-of-sample results after costs: exact rules, trade counts (100+), years covered, correlation to gold or Nasdaq if reported."
+    focus: "exact rules, trade count, years, costs, whether the edge holds in 2020-22 when gold longs lost"
     searches: 10
-  - id: ctrader-cbots-gold-fx-h1-h4-scan-b
-    topic: "cTrader Algo cBots (ctrader.com/algos) for XAUUSD, EURUSD, GBPUSD, USDJPY on H1/H4 with published rules and verified results. Rules exact enough to code; skip grid and martingale."
+  # Executor 2026-10-20: the strength law (K-trends-011) and the 12-month gate: evidence for or against it
+  - id: strong-year-trend-gate-time-series-momentum-evidence
+    topic: "Papers and tested rule sets on conditioning trend following on the size of the trailing 12-month return in volatility units (strong trends pay, weak ones do not) for commodities, FX, indices and crypto: sample, costs, whether the gate beats plain time-series momentum out of sample."
+    focus: "the exact gate, the markets, the years, after-cost Sharpe with and without the gate"
     searches: 10
-  - id: quantconnect-d1-trend-and-carry-rules-after-costs-b
-    topic: "QuantConnect and Quantpedia strategies on indices, gold, FX and crypto on daily bars (trend, carry, volatility regimes) with out-of-sample results after costs; report trade counts."
+  # Executor 2026-10-20: direction 6 (the evolver): a method for the app
+  - id: repo-strategy-search-overfitting-controls
+    topic: "GitHub repos with code for controlling overfitting in automated trading strategy search (deflated Sharpe, probability of backtest overfitting, combinatorial purged cross-validation, reality check, white noise or shuffled-path tests): licence, the method in steps, tests, what it found."
+    focus: "the code link, licence, the method in steps"
     searches: 10
   - id: crypto-btc-eth-h4-d1-published-trend-rules-b
     topic: "BTC and ETH H4/D1 trend or breakout rules with published out-of-sample results after costs (papers, GitHub repos, TradingView): exact rules, trade counts, the years covered."

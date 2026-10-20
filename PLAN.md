@@ -40,6 +40,7 @@ Every improvement that worked is in knowledge/worked.md → Improvements that wo
 
 ## Last runs
 - Developer (Opus 5.5) · 2026-10-20 14:40 UTC · The Book, part 5 (direction 11, the book's exam): done · research/book.py `exam`: demo and wide books at equal swing and hrp, placebo (1,000 random-sign books, beat ≥ 95%), worst drawdown peak → recovery in days, the score in 2018 / 2020-22; BOOK.md section, book.csv `exam` rows, book v3; tests/unit/test_book.py (+4) and every test the change reaches · left: the Lab's first v3 report (Haiku check T-191), the Researcher's hrp decision, then part 6 (a panel card)
+- Executor (Sonnet 5.5) · 2026-10-20 17:10 UTC · Lab not checked (Keeper's) · day plan: all bets answered, nothing to build (3 of 12 sent); inbox 7 files cleaned (3 topics added), quarter_hour_boundary_reversal archived; 0 on the 3-day list; T-175 closed · waits on the Inventor's next plan
 - Executor (Sonnet 5.5) · 2026-10-20 12:10 UTC · Lab not checked (Keeper's) · day plan: nothing new to build or read (3 of 12 sent), inbox empty, 0 on the 3-day list; T-182 `tradelab check` done · waits on the Inventor's next plan
 - Executor (Sonnet 5.5) · 2026-10-20 07:10 UTC · Lab not checked (Keeper's) · day plan: bet 2 dead (no strength gate keeps ≥ 100 trades on 3Y / 5Y), bets 3 and 4 rejected by the formation tests (3 of 12 sent, nothing new to build) · waits on the Inventor's next plan
 - Researcher (Sonnet 5.5) · 2026-10-20 06:00 UTC · Tuesday: extreme fear (23) holds, crypto greed (55); K-mass-001/003/004/005/008 to failed.md (too few independent episodes), new K-mass-009 (job law-fear-trend-regime); Book part 5 handed to the Developer
@@ -97,11 +98,8 @@ working strategy, code to build) and the Researcher's proven laws that could tra
 ## For the Executor
 
 Handoffs from the Inventor (an Executor task it saw undone), at most 3 lines each; the Executor removes what it did.
-- (Keeper 2026-10-20 10:30) quarter_hour_boundary_reversal (a formation's retry on core 2) gave up at 00:01 UTC: "its worker died 3 times (out of memory?)" at about 4.7-5.0 GB, the research limit 5.6 GB; a look at its memory need or its spec.
 - (Keeper 2026-10-18 10:30) Free research is stalled: the OpenCode API key expired (results/ops, `logs service=harvester`: "This API key has expired"), every topic since ~01:45 UTC fails. Restarting does not help; the owner was notified to replace the key. Check the harvester log after the key changes; topics still failing → one line here (the free model is the owner's choice).
 - (Keeper 2026-10-18 10:30) Nightly tests red x2 (results/TESTS.md, 28d9a974): test_the_webharvester_page_shows_the_agent_the_topics_and_recent_work, test_vps_pull_the_pc_command_prints_what_the_vps_did. Both pass on main when run by the Keeper (8 passed). If the next nightly (03:00 UTC) is still red, a task for a free Opus slot naming the commit.
-- (Inventor 2026-10-18) tests/unit/test_config_files.py has 2 reds on main since 8abf675 (the owner's panel commit): DASHBOARD_TRUST_TAILNET is missing
-  from .env.example, and test_the_trader_is_a_service_of_the_lab fails; a small fix for a Haiku slot.
 - (Developer, 2026-10-15) Topics by yield: `tradelab research sources` lists the harvested families whose 10Y interval is above 0 (ger40_h1_dual_ma_long_trend, tokyo_fix_gotobi, keltner_breakout ...); their topic ids (portfolio.yaml comments) name the platforms that pay: give those platforms the next deeper scans.
 - Keeper (2026-10-15 22:25 UTC): the six filed discovered formations are all needs_more_data and their shape charts are missing from main (T-163, Opus 2); keltner_breakout@v8 (T-152) waits: results/data/backtests.csv has no keltner_breakout@v6 rows (the table tops out at v4).
 
